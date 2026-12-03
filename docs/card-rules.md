@@ -1,0 +1,53 @@
+# Quy tắc thẻ trên hình
+Sếp duyệt ngày 2026-12-03.
+
+Mặc định là **không đặt thẻ**. Một chi tiết phải tự giành được chỗ trên màn hình. Ghi nguồn không tính là thẻ (xem mục 5).
+
+## 1. Chi tiết đắt giá: đạt ít nhất 2 trong 5
+1. **Bất ngờ hoặc tương phản**: trước và sau, nói và thật. Ví dụ "1 Woche" so với "5-7 Stunden".
+2. **Người xem muốn nhớ và kể lại**: kiểu "Bạn có biết…?".
+3. **Nghe khó hình dung, nhìn mới thấy**: thay đổi hoặc so sánh, như nhịp tim 103 → 240, nhiệt độ lên quá 40 °C.
+4. **Điểm lật hoặc mốc chính** của câu chuyện.
+5. **Định vị người, nơi, thời điểm quan trọng**, chỉ ở lần đầu nhắc tới.
+
+## 2. Hạng thẻ
+- **Hạng A**: thẻ lớn, có chuyển động hoặc đồ họa, cho chi tiết đắt nhất.
+- **Hạng B**: chú thích nhỏ góc dưới trái cho người, nơi, thời điểm.
+
+## 3. Luật lọc (áp theo thứ tự)
+1. **Ngân sách cố định**, tính cả hạng A và B:
+   - Video khoảng 2-3 phút: tối đa 5 thẻ.
+   - Video 10-12 phút: tối đa khoảng 10 thẻ.
+2. **Mỗi hồi tối đa 1 thẻ.** Câu chuyện có 5 hồi: mở đầu, chuẩn bị, cao trào, cú lật, kết.
+3. **Phép thử "bỏ đi có mất gì không"**: nếu lời đọc cộng hình đã đủ để hiểu và nhớ, thì bỏ thẻ.
+4. **Thứ tự ưu tiên**: tương phản > con số gây sốc > hình giải thích > tên người.
+   - Tên người chỉ được chú thích khi người đó xuất hiện ít nhất 2 lần hoặc nói một lời trích nguyên văn.
+   - Ngày và nơi đã có trong lời đọc thì không chú thích.
+5. **Hai thẻ cách nhau ít nhất khoảng 20 giây.** Gần hơn thì giữ thẻ có điểm cao hơn.
+6. **Gộp** hai thẻ cùng chủ đề thành một. Ví dụ "162 Tage" làm dòng phụ trong thẻ "2.570 Erdumrundungen".
+
+## 4. Luật trình bày
+- Thẻ không chép lại lời đang đọc, phải thêm thông tin hoặc đổi lời thành hình.
+- Mỗi thẻ chỉ có một con số hoặc một ý.
+- Thẻ hiện đúng lúc giọng đọc nói từ khóa (theo mốc thời gian từng từ) và ở lại ít nhất 2,5 giây.
+- Khoảnh khắc cảm xúc thì để trống cho hình và giọng.
+- Không đưa lên thẻ lời trích không phải nguyên văn.
+- Màu mang nghĩa cố định:
+  - Xanh băng `#8fd3ff`: thông tin.
+  - Đỏ `#ff5a4f`: nguy hiểm, sai, cái chết.
+  - Trắng: nội dung.
+- Thẻ đặt ở góc dưới trái, có dải tối phía sau. Dòng chính cỡ 58 px trở lên, nhãn nhỏ 24 px trở lên (để đọc được trên điện thoại).
+- Thông tin có thể chuyển thành âm thanh (tiếng tim đập, máy đo tim kêu đều) thì dùng âm thanh thay thẻ.
+
+## 5. Ghi nguồn
+- Ghi nguồn đầy đủ ở mô tả video, kèm một màn hình ghi nguồn ở cuối video.
+- Trên hình chỉ giữ chữ nhỏ "Symbolbild" hoặc "KI-Illustration" ở những chỗ dễ gây hiểu nhầm.
+
+## Ví dụ: video Laika 2:13 có 5 thẻ
+| Hồi | Thẻ |
+|---|---|
+| Mở đầu | LAIKA: "45 Jahre später" |
+| Chuẩn bị | "Rückkehr: nicht vorgesehen" + dấu X đỏ |
+| Cao trào | Nhiệt kế vượt 40 °C (điện tim chuyển thành âm thanh) |
+| Cú lật | "1 Woche" bị đóng dấu FALSCH → "5-7 Stunden" |
+| Kết | 2.570 Erdumrundungen (dòng phụ: 162 Tage) |

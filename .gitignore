@@ -1,0 +1,16 @@
+.env
+node_modules/
+.venv/
+out/
+cache/
+episodes/
+media/
+footage-raw/
+**/public/clips/
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.m4a
+.DS_Store
