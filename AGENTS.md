@@ -68,6 +68,7 @@
 - `docs/niche-brief.md`: vì sao chọn ngách, số liệu, rủi ro.
 - `docs/reference-dna.md`: công thức kênh tham chiếu và bài học từ mổ video top.
 - `docs/kho.md`: sổ kho video (mã tập, trạng thái, kênh được giao).
+- `research/agent-pipeline-2026-12-04/de-xuat-v4.md`: bộ máy nhiều agent (phân vai model, luồng một tập, bốn lớp chặn trước bản cuối), Sếp duyệt 2026-12-04. Đây là đầu vào cho trình tạo video của Sếp; không đổi luật nào.
 - `docs/channel-dna.md`: **hiến pháp kênh** (bản 4.5, Sếp duyệt 2026-12-04). Căn cứ và nhật ký QC ở `research/niche-dna-2026-12-04/`.
 - `docs/craft-playbook.md`: sổ tay tay nghề gồm kịch bản, hình, âm thanh, đóng gói, vận hành, đo lường, bài học từ thí nghiệm.
 - `docs/topic-compass.md`: la bàn đề tài gồm quét sóng, lọc, tìm góc mới, mẫu đề xuất có xếp hạng.

@@ -110,6 +110,15 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   11. **Giọng đọc**: giữ Konrad như đã duyệt.
   - Không làm video thí điểm.
 
+- 2026-12-04: Sếp duyệt **bộ máy nhiều agent bản 4** (`research/agent-pipeline-2026-12-04/de-xuat-v4.md`). Học cách phối hợp từ niche AI Story; luật Raumfahrt giữ nguyên.
+  - Bản 1-3 qua QC 3 vòng bằng Gemini 4 Neon High (7,0 → 8,5 → 9,2). Bản 4 gộp các điều chỉnh của Sếp.
+  - **Opus 5.5 giữ 7 khâu cốt lõi**: lọc đề, đóng gói giai đoạn 1, brief, kịch bản, kế hoạch cảnh, thumbnail và metadata, chốt cuối (có chốt mắt các điểm then chốt).
+  - **Gemini 4 Neon High giữ 4 cổng tiếng Đức**: kịch bản, giọng (máy so Whisper với kịch bản trước), từng chương bản nháp, bản cuối.
+  - **GPT 6.2 sol soi toàn bộ hình**.
+  - **Sonnet kéo số vidIQ**, vì vidIQ chỉ nối vào Claude. Bước 1 bắt buộc có số vidIQ; hết credit thì dừng, nhắn Sếp.
+  - **Bốn lớp chặn trước bản cuối**: kiểm kế hoạch, ảnh ghép từng cảnh, nháp theo chương, ghép bản cuối từ cache. Hình render theo cảnh, âm thanh trộn liền cả tập; không render lại cả tập.
+  - Bước Neon High lỗi thì dừng, báo Sếp, không đổi model.
+
 ## Đang chờ
 - Cổng duyệt từng bước (cùng trình tạo video nhiều agent).
 - Logo và banner làm lại; tên các kênh 2-3 của ngách.
