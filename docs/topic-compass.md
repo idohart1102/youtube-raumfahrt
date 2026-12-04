@@ -1,5 +1,5 @@
 # La bàn đề tài Raumzeugen
-Bản 1.4, 2026-12-04. Đây là **tầng 3** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
+Bản 1.5, 2026-12-04. Đây là **tầng 3** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
 
 La bàn **chỉ hướng, không chốt đề**. Sếp chọn đề từ danh sách đề xuất đã xếp hạng. Mọi đề phải nằm trong lời hứa của kênh (hiến pháp Điều 1) và không phạm Điều 3.
 
@@ -101,7 +101,7 @@ Sóng đang bám:
 Góc mới: điều các video khác chưa kể
 Tư liệu: kho video dự kiến (nguồn, số phút ước tính), chỗ phải dùng ảnh AI
 Tiếng gốc (O-Ton): dày / mỏng / không có
-Độ dài dự kiến: 25-30 phút / ngắn hơn (lý do)
+Độ dài dự kiến: 15-20 / 22-26 (chuẩn) / 27-30 phút, kèm số bậc câu hỏi và lý do
 Kiểu cấu trúc gợi ý: K1-K4 (craft-playbook.md A.6)
 Vì sao xếp hạng này: 1-2 câu
 ```
@@ -113,7 +113,7 @@ Vì sao xếp hạng này: 1-2 câu
 | Đà của sóng | 2 |
 | Độ chặt của mối nối với câu chuyện | 2 |
 | Góc mới, ít trùng | 2 |
-| Kịp sóng: độ dài và tốc độ dựng kịp tuổi thọ của sóng | 1 |
+| Kịp sóng: nhóm độ dài dự kiến dựng kịp tuổi thọ của sóng (sóng nóng thường hợp nhóm 15-20 phút) | 1 |
 
 ### Bước 6. Đóng gói
 Sếp chọn đề thì chuyển sang skill `dong-goi` giai đoạn 1 (tiêu đề, thumbnail, phiếu lời hứa).
@@ -155,6 +155,7 @@ Dùng để biết mình đang đứng ở đâu, và để thêm từ khóa qu�
 - Tin tức không có câu chuyện lịch sử đi kèm.
 
 ## Lịch sử la bàn
+- 1.5 (2026-12-04): độ dài 15-30 phút theo hiến pháp 4.4: phiếu ghi nhóm độ dài và số bậc câu hỏi; điểm "kịp sóng" tính theo nhóm độ dài.
 - 1.4 (2026-12-04): vá sau vòng chấm 2: ô bằng chứng có nhánh riêng cho sóng đoán trước; thêm Google Trends vào nguồn dự phòng.
 - 1.3 (2026-12-04): nâng cấp theo đánh giá Gemini:
   - Luôn quét đủ 3 khung đầu.

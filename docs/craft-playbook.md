@@ -1,5 +1,5 @@
 # Sổ tay tay nghề Raumzeugen
-Bản 1.4, 2026-12-04. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
+Bản 1.6, 2026-12-04. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
 
 Cách dùng:
 - Mọi điều ở đây là **mặc định**. Làm khác thì theo **Điều 6 của hiến pháp**: có bằng chứng, hoặc khai báo thí nghiệm.
@@ -75,19 +75,37 @@ Lấy từ video nhiều view nhất của Sternenakte: "Spinne ins All" (con nh
 | 9 | Hài khô, rất ít. Đề thảm họa: tối đa 1-2 chỗ và chỉ trước biến cố. Không bao giờ hài ở đoạn có nạn nhân | Nhện có 4-5 chỗ trong 12 phút. Raumzeugen ít hơn |
 | 10 | Giọng nói, không phải giọng văn viết. Câu hay mở bằng "Und", "Doch", "Dann", "Also" (và, nhưng, rồi, vậy). Lời bình của người kể 2-3 lần mỗi tập | |
 
-### A.4 Khung tập 25-30 phút
+### A.4 Khung tập theo độ dài
+**Chọn nhóm độ dài** (hiến pháp Điều 7). Đề quyết định độ dài, ghi trong phiếu đề xuất:
+| Nhóm | Hợp với | Thang câu hỏi | Chương | Số chữ (135 chữ/phút, trừ phần không lời) |
+|---|---|---|---|---|
+| **15-20 phút** | Một thí nghiệm, một chi tiết lạ, một quyết định, sóng nóng cần làm nhanh | 4-5 bậc, 1-2 đơn vị câu chuyện | 6-8 chương | 15 phút: khoảng 1.750 chữ; 18 phút: khoảng 2.150; 20 phút: khoảng 2.400 (trừ khoảng 2 phút) |
+| **22-26 phút (chuẩn)** | Một sự cố có nhân vật, có điều tra, có hệ quả | 6-7 bậc, 2-3 đơn vị | 8-10 chương | 22 phút: khoảng 2.650; 24 phút: khoảng 2.950; 26 phút: khoảng 3.200 (trừ 2-2,5 phút) |
+| **27-30 phút** | Chuyện lớn, kho tư liệu rất dày, nhiều tầng | 8-9 bậc, 3 đơn vị | 10-11 chương | 27 phút: khoảng 3.350; 30 phút: khoảng 3.750 (trừ 2-2,5 phút) |
+
+**[S]** Căn cứ chọn mức chuẩn:
+- Trong mẫu khoảng 400 video của 13 kênh, nhóm 24-31 phút có view gấp 1,27-1,36 lần trung vị của kênh, cao nhất các nhóm.
+- Trong cùng kênh lớn, video 20-35 phút hơn video 12-20 phút khoảng 1,4 lần.
+- Hit lớn nhất của ngách (Nhện, Leonov, Venera) dài 9-13 phút, đến từ kênh lớn hoặc ăn đúng sóng. Vì vậy chuyện nhỏ, lạ vẫn có chỗ ở nhóm 15-20 phút.
+- Mẫu nhỏ và lẫn yếu tố đề tài. Sau khoảng 8-10 tập, so tổng giờ xem và view/ngày theo nhóm (mục E) rồi chỉnh lại mức chuẩn.
+
+**Khung nhóm 15-20 phút**: dựa trên khung video Nhện (một đơn vị câu chuyện 12 phút), kéo rộng thêm một đơn vị ngắn hoặc nhiều chương bối cảnh hơn.
+- Mốc theo % giữ như bảng dưới, gộp "Đơn vị 3: ý nghĩa" vào phần hậu chuyện.
+- Kết thúc giả 1-2 lần. Câu hỏi thật 4-6 câu. Hook ngắn (30-60 giây).
+
+Phần còn lại của A.4 tả **khung dài**, dùng cho nhóm chuẩn và nhóm dài. Bảng mốc tính cho bản 27 phút; với bản 22-26 phút thì giữ nguyên % và đổi ra phút.
 Ghép hai nguồn:
 - **Tay nghề từng câu và nhịp nhỏ** lấy từ video Nhện.
 - **Khung lớn** lấy từ các video dài thắng. Gần với kênh mình nhất là **Challenger của Akte Ernstfall** (31:42, tư liệu NASA/NARA, 14 chương có tên, 51k view). Thêm Apollo 40 phút của Kosmos Archiv (71,5k và 49,8k).
 
-**Thang câu hỏi.** Mỗi tập có một câu hỏi lớn, chia thành **6-9 bậc** (dạng 25-30 phút, **[T]**).
+**Thang câu hỏi.** Mỗi tập có một câu hỏi lớn, chia thành nhiều bậc: **4-5 bậc** ở nhóm 15-20 phút, **6-7** ở nhóm chuẩn, **8-9** ở nhóm dài (**[T]**).
 - Mỗi bậc được trả lời thì mở ra bậc sau, lớn hơn bậc trước.
 - Video Nhện có 4 bậc trong 12 phút.
 - Video Challenger đi từ "cô ấy là ai" → "vì sao không ai thấy" → "các kỹ sư tìm thấy gì" → "họ có biết mình ngồi trên cái gì không".
 
 Viết thang câu hỏi trước khi viết lời, ghi ở đầu kịch bản.
 
-**Chương.** **Khoảng 9-11 chương, trung bình 2,5-3 phút mỗi chương**, có tên ngắn và cụ thể ("Eis in Florida", tức băng ở Florida).
+**Chương.** Số chương theo bảng nhóm độ dài ở trên, **trung bình 2,5-3 phút mỗi chương**, có tên ngắn và cụ thể ("Eis in Florida", tức băng ở Florida).
 - **[S]** Challenger có 14 chương, trung bình khoảng 2:15 mỗi chương.
 - Mỗi chương thường là một bậc câu hỏi hoặc một bước diễn biến, kết bằng **một câu móc cụ thể**. **[D]** 9/10 video thắng có câu móc cuối chương khoảng 2-3,5 phút một lần; Challenger có khoảng 10 lần trong 31 phút.
 
@@ -119,10 +137,10 @@ Viết thang câu hỏi trước khi viết lời, ghi ở đầu kịch bản.
 - 25 phút: khoảng 3.050 chữ. 27 phút: khoảng 3.350. 30 phút: khoảng 3.750.
 - Konrad phải đo thật từ bản pilot.
 
-**Đề thiếu chất liệu**: không đủ 6 bậc câu hỏi thì làm ngắn hơn (hiến pháp Điều 7). Không kể chậm để kéo dài.
+**Đề thiếu chất liệu**: số bậc câu hỏi không đủ cho nhóm đã chọn thì chuyển xuống nhóm ngắn hơn (hiến pháp Điều 7). Không kể chậm để kéo dài.
 
 ### A.5 Nhịp giữ chân
-| Thiết bị | Mặc định cho 25-30 phút | Căn cứ |
+| Thiết bị | Mặc định cho khung dài (nhóm 15-20 phút: giảm theo tỉ lệ) | Căn cứ |
 |---|---|---|
 | **Cú rẽ nhỏ** (Doch / Aber / allerdings, tức nhưng / tuy nhiên; đổi hướng; hé lộ) | Khoảng 30-60 giây một cú | Nhện khoảng 20 cú trong 11:47 |
 | **Câu móc cuối chương** | Mỗi chương một câu, cụ thể | Challenger khoảng 10 câu trong 31 phút |
@@ -194,26 +212,34 @@ Phần chi tiết của hiến pháp Điều 3 mục 5 và 6:
 ---
 
 ## B. Hình và âm thanh
+Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản test Apollo 13. Gemini so 3 bản cạnh nhau: B 8,5, bản chỉ có tư liệu và nhạc 7,0, bản không nhạc 5,5. Chi tiết ở `research/apollo13-test/ket-qua.md`; mã mẫu ở `pilot/apollo13-test/`. Phong cách B gồm:
+- Tư liệu gốc là nền.
+- Sa bàn giải thích chỗ cơ chế khó (B.3).
+- Tiếng gốc làm điểm ngắt nhịp.
+- Nhạc tự hạ khi có giọng và tắt đúng lúc.
+- SFX gắn với cảnh.
 
 ### B.1 Hình
 - Video tư liệu từ khoảng 80% thời lượng (hiến pháp). Một nguồn cắt thành nhiều cảnh, mỗi đoạn dùng một lần.
 - **Ảnh AI khi không tìm được tư liệu** (Sếp chốt 2026-12-04):
-  - Luôn có chữ nhỏ "KI-Illustration" ở góc màn hình (hiến pháp).
+  - **Không đặt chữ ghi AI trên hình** (hiến pháp Điều 3 mục 9). Ghi việc dùng ảnh AI trong mô tả video.
   - Mặc định:
-    - Phong cách minh họa, không giả làm ảnh chụp tư liệu.
+    - Phong cách minh họa (ví dụ vật thể đất sét trắng trên sa bàn), không giả làm ảnh chụp tư liệu.
     - Không dựng gương mặt người thật nhận diện được. Nếu cần người thì dùng dáng, bóng, góc sau lưng.
     - Thiết bị và trang phục đúng thời đại.
     - Không dùng cho khoảnh khắc có người chết.
   - **[S]** Lý do: lời chê nặng nhất với đối thủ là ảnh AI sai, ví dụ phi hành gia mất mũ trên Mặt Trăng, von Braun sai mặt.
   - Gemini soát riêng từng ảnh AI về lỗi thời đại.
+  - Có sơ đồ hoặc ảnh gốc của NASA cho cùng ý (ví dụ sơ đồ huấn luyện, hình trong Mission Report) thì ưu tiên dùng hình gốc.
 - Không dùng AI để làm nét, tô màu hay "phục chế" tư liệu gốc. Lý do: giữ đúng lời hứa "Originalaufnahmen", và tránh diện nội dung bị chỉnh sửa.
-- Đồ họa dữ liệu (quỹ đạo, dòng thời gian, so sánh) chỉ ở chỗ lời khó hình dung.
+- Đồ họa dữ liệu (quỹ đạo, dòng thời gian, so sánh) chỉ ở chỗ lời khó hình dung. Cơ chế kỹ thuật thì dùng sa bàn (B.3).
 - **Thẻ** theo `card-rules.md`.
   - Ánh xạ 5 hồi của card-rules (mở đầu, chuẩn bị, cao trào, cú lật, kết) sang các mốc ở A.4: mở giữa cảnh và đảo khung → con người và bối cảnh → đơn vị 1 và 2 → lật lớn → hệ quả, ý nghĩa và kết.
   - Ngân sách: tối đa khoảng 18 thẻ, mỗi chương tối đa 2 thẻ, cách nhau ít nhất 30 giây (`card-rules.md`).
   - Không đặt thẻ khi đang chạy phụ đề tiếng gốc.
 - **Phụ đề tiếng gốc**: chữ trắng, nền đen mờ, giữa phía dưới. Lần đầu xuất hiện ghi tên người nói và năm.
-- **Chữ báo giọng tổng hợp**: "Erzählstimme: synthetisch" (giọng kể: tổng hợp), chữ nhỏ ở góc màn hình, hiện 4-5 giây đúng lúc đọc câu nói rõ giọng tổng hợp ở đầu tập. Không tính vào ngân sách thẻ.
+- **Nhãn trên ảnh tư liệu**: chữ nhỏ Menlo ở góc dưới trái khi ảnh chụp ở thời điểm khác lời đang kể (ví dụ "Foto: 17. April 1970" trên ảnh khoang dịch vụ hỏng, khi lời đang kể vụ nổ ngày 13).
+- **Không có chữ báo giọng tổng hợp trên hình** (Sếp chốt 2026-12-04). Nói rõ giọng tổng hợp bằng câu nói ở đầu tập và trong mô tả.
 - **Màu**: nền `#05080f`; xanh băng `#8fd3ff` cho thông tin; đỏ `#ff5a4f` cho nguy hiểm hoặc sai; trắng `#e9eef5`.
 - **Font trong video**: Avenir Next cho chữ chính, Menlo cho nhãn, Georgia nghiêng cho lời trích, ngoặc kép „…". Thumbnail dùng Barlow Condensed (`title-thumbnail-rules.md`).
   - Phải kiểm giấy phép thương mại trước tập 1. Không rõ thì đổi sang font OFL tương đương.
@@ -221,11 +247,54 @@ Phần chi tiết của hiến pháp Điều 3 mục 5 và 6:
 - Tư liệu cũ giữ màu gốc, phủ một lớp hạt nhẹ.
 - Độ dài cảnh: 3-6 giây ở đoạn kịch tính; 6-10 giây ở cảnh tư liệu dài, đoạn giải thích hoặc có tiếng gốc. Một tập 27 phút cần khoảng 200-400 cảnh video không lặp, nên kiểm kê kho tư liệu ngay khi chọn đề.
 - **Cuối video**: màn hình ghi nguồn, rồi màn hình kết 15-20 giây dẫn tới một tập liên quan. Chưa có tập liên quan thì dẫn tới tập mới nhất kèm nút đăng ký.
+- **Soát clip**: lập ảnh ghép khung mỗi 1-3 giây quanh mỗi mốc cắt. Phim 1970 hay có khung nhiễu băng VHS, bảng đo phim, chữ của đài truyền hình. Ảnh ghép mỗi 40 giây không bắt được các lỗi này.
+- Phim 4:3 nằm trong khung 16:9: dò viền đen một lần cho mỗi nguồn ở một cảnh sáng (cảnh tối làm cropdetect sai), cắt viền rồi phóng kín khung.
 
 ### B.2 Âm thanh
-- Giọng theo `AGENTS.md` (Konrad, `eleven_v3`).
-- Nhạc nền nằm dưới giọng 18-20 dB, có ducking (hạ nhạc khi có giọng). Không dùng violin bi lụy kéo dài. **[S]** Nhạc to và nhạc violin từng bị chê.
-- Hiệu ứng âm thanh có chủ đích, ưu tiên âm thật của NASA. Âm lượng thành phẩm -14 LUFS.
+- Giọng theo `AGENTS.md` (Konrad, `eleven_v3`). Mốc từng từ bằng mlx-whisper; mọi mốc cắt hình, SFX và nhạc tính theo mốc này (`prep.py` → `timeline.json`).
+- **Năm lớp**:
+
+  | Lớp | Mức so với giọng | Ghi chú |
+  |---|---|---|
+  | Giọng | 0 dB | |
+  | Tiếng gốc | Ngang giọng | Lọc nhẹ (thông dải khoảng 250-3.800 Hz), phụ đề tiếng Đức |
+  | Nhạc | Dưới giọng **16-18 dB** khi có giọng, lên khoảng 6 dB khi giọng nghỉ quá 1 giây | Tự hạ theo mốc từng từ. **[D]** Kênh cùng kiểu (Sternenakte) để nhạc dưới giọng 15-17 dB; các phim có người đọc thật để 8-10 dB |
+  | Tiếng nền | Khoảng -28 dB | Tiếng ù khoang tàu, nhiễu radio, chạy dưới đoạn lặng để lặng không thành "chết tiếng" |
+  | SFX | Theo cảnh | Xem dưới |
+
+- **Nhạc**:
+  - Nguồn: YouTube Audio Library, loại "Attribution not required" (Sếp chốt 2026-12-04). Kiểm Content ID ở chế độ riêng tư.
+  - Không bỏ nhạc: bản test không nhạc bị chấm thấp nhất vì giọng tổng hợp lộ nhịp máy, SFX nghe trơ.
+  - Đổi bài ở cú rẽ lớn, khoảng 2,5-3 phút một bài.
+  - **Tắt nhạc** khoảng 1 giây trước câu lật lớn, và trong lúc phát tiếng gốc quan trọng. Theo Gemini, đây là điểm đắt nhất của bản B.
+  - Không dùng violin bi lụy kéo dài. **[S]** Nhạc to và nhạc violin từng bị chê.
+- **SFX**: khoảng 1,5-3 điểm/phút, phần lớn là âm "thật" gắn với cảnh:
+  - Tiếng bíp Quindar (2525 Hz mở kênh, 2475 Hz đóng kênh, 250 ms) quanh câu của CAPCOM.
+  - Nhiễu radio lấy từ chính băng NASA.
+  - Tiếng gầm lấy từ phim phóng tàu.
+  - Tiếng trầm đục khi nói tới va chạm hoặc nổ. Tiếng nổ trong chân không không dùng tiếng vang như phim.
+  - Whoosh và tiếng va ở sa bàn để nhỏ. Gemini chê to là "màu trailer"; đã hạ 4 dB.
+  - SFX tự tổng hợp bằng ffmpeg thì không vướng giấy phép.
+- **Tiếng gốc**: làm điểm ngắt nhịp khoảng 2-3 phút một lần.
+  - **Kiểm người nói** bằng cách chép lời riêng từng clip, rồi đối chiếu bản ghi lời AFJ. Whisper cắt theo câu đã gán nhầm câu của Swigert thành của Lovell.
+- **Âm lượng thành phẩm**: -14 LUFS, đỉnh dưới -1,5 dBTP (ffmpeg `loudnorm` sau khi render).
+
+### B.3 Sa bàn giải thích
+- **Khi nào dùng**: chỗ cơ chế kỹ thuật khó hình dung (ví dụ hộp lọc vuông không lắp vừa lỗ tròn).
+  - Mỗi tập 1-3 khối, mỗi khối 8-15 giây.
+  - Tính vào phần khoảng 20% không phải video.
+- **Phong cách**:
+  - Nền `#05080f`, lưới xanh băng mờ, máy quay đẩy chậm.
+  - Vật thể đất sét trắng (ảnh AI qua 9router, nền trong suốt) hoặc hình vẽ bằng code.
+  - Khung nét đứt xanh băng để chỉ hình dạng. Dấu X đỏ cho chỗ "không được".
+  - Nhãn tên vật ngắn, font Menlo, ví dụ KOMMANDOKAPSEL, MONDFÄHRE.
+- **Chuyển động** theo mốc từng từ:
+  - Vật hiện ra đúng lúc lời nhắc tới.
+  - Khung nét đứt hiện ở chữ chỉ hình dạng.
+  - Va và X đỏ ngay sau chữ chốt.
+- **Hướng nâng cấp** (Gemini góp ý, chờ thử):
+  - Đổi sang nét bản vẽ kỹ thuật cho hợp chất phim 1970.
+  - Thêm 3-4 giây sơ đồ luồng khí hoặc cơ chế giải pháp. Ví dụ dùng sơ đồ gốc NASA-S-70-5826.
 
 ---
 
@@ -240,7 +309,7 @@ Phần chi tiết của hiến pháp Điều 3 mục 5 và 6:
   - "Quellen" (nguồn).
   - "Bild- und Tonmaterial" (tư liệu hình và tiếng) kèm giấy phép. Ghi công CC đủ 4 ý, có ghi "bearbeitet" (đã chỉnh sửa).
   - Lời trích nguyên văn kèm người nói và nguồn (§63 UrhG).
-  - Dòng nói rõ giọng tổng hợp.
+  - Dòng nói rõ giọng tổng hợp và việc dùng ảnh AI, nếu có (thay cho chữ trên hình, hiến pháp Điều 3 mục 9).
   - Lời mời đăng ký ở cuối.
 - **Phụ đề CC**: file `.srt` tiếng Đức xuất từ mốc thời gian từng từ.
 - **Danh sách phát** theo vùng đề trong la bàn.
@@ -261,7 +330,7 @@ Phần chi tiết của hiến pháp Điều 3 mục 5 và 6:
   4. Script kiểm (A.9) → TTS → `edl.json` → dựng.
   5. `dong-goi` giai đoạn 2: thumbnail thật.
   6. Gemini duyệt → điền **bảng kiểm hiến pháp** (hiến pháp Điều 9) → đăng riêng tư chờ kiểm Content ID → công khai.
-  - **Mục tiêu: một tập 25-30 phút trong 2-4 ngày** khi bộ mẫu Remotion đã chạy ổn, để kịp sóng (la bàn).
+  - **Mục tiêu: một tập 22-26 phút trong 2-4 ngày; nhóm 15-20 phút nhanh hơn** khi bộ mẫu Remotion đã chạy ổn, để kịp sóng (la bàn).
   - Các tập đầu có thể lâu hơn trong lúc dựng bộ mẫu. Ghi số ngày thực tế của từng bước vào nhật ký để rút ngắn dần.
 - **Gemini 4 duyệt** bản 480p:
   - Dạng dài cắt thành 3 đoạn khoảng 9-10 phút, mỗi đoạn gửi kèm toàn bộ kịch bản.
@@ -279,6 +348,7 @@ Phần chi tiết của hiến pháp Điều 3 mục 5 và 6:
   - Số đo ở ngày 7 và ngày 28.
 
 ## E. Đo lường
+- Ghi **nhóm độ dài** của tập (15-20 / 22-26 / 27-30 phút) để so giữa các nhóm.
 - Ở ngày 7 và ngày 28 ghi: CTR, % thời lượng xem trung bình, AVD, view/ngày, tổng giờ xem, sub/1.000 view, tỉ lệ bình luận.
 - Xem **biểu đồ giữ chân**: những chỗ người xem rời đi nhiều nhất, đối chiếu với kịch bản. Đây là bằng chứng chính cho tay nghề.
 - **Mốc tham chiếu [S]**, để so chứ không phải mục tiêu:
@@ -298,9 +368,14 @@ Phần chi tiết của hiến pháp Điều 3 mục 5 và 6:
 
 | Ngày | Tập | Làm khác điều gì | Giả thuyết | Kết quả (ngày 28) | Quyết định |
 |---|---|---|---|---|---|
-| | | | | | |
+| 2026-12-04 | Test Apollo 13 (58 giây, 3 bản) | Sa bàn, tiếng gốc, nhạc tự hạ và tắt đúng lúc, SFX gắn cảnh | Dễ hiểu và giữ chân hơn bản chỉ có tư liệu và nhạc | Gemini so cạnh nhau: B 8,5 / A 7,0 / C 5,5; chấm riêng gần như ngang nhau | Sếp duyệt B làm mặc định (B.1-B.3) |
 
 ## Lịch sử sổ tay
+- 1.6 (2026-12-04): Sếp duyệt độ dài 15-30 phút, mức chuẩn 22-26 phút. A.4 thêm bảng 3 nhóm độ dài, khung cho nhóm 15-20 phút và số chữ từng nhóm.
+- 1.5 (2026-12-04): Sếp duyệt phong cách dựng B sau bản test Apollo 13:
+  - B.2 viết lại: năm lớp âm thanh, nhạc tự hạ và tắt đúng lúc, SFX gắn cảnh, kiểm người nói ở tiếng gốc.
+  - Thêm B.3 sa bàn giải thích.
+  - Bỏ mọi chữ ghi AI trên hình (hiến pháp 4.3).
 - 1.4 (2026-12-04): vá sau vòng chấm 2 của Gemini:
   - Dời mốc Kết thành 96-100% để chứa màn hình cuối.
   - Kiểm kê kho tư liệu ngay sau khi chọn đề.

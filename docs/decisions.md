@@ -66,6 +66,22 @@
   - Mọi ảnh AI luôn có nhãn "KI-Illustration".
   - QC: Opus tự soát, Gemini chấm 2 vòng (hiến pháp 9,3; sổ tay 9,0; la bàn 9,2; đồng bộ 8,9), rồi vá các lỗi còn lại.
 
+- 2026-12-04: Sếp duyệt **phong cách dựng B** sau bản test Apollo 13 (`research/apollo13-test/ket-qua.md`) và **bỏ mọi chữ ghi AI trên hình** (hiến pháp 4.3, sổ tay 1.5):
+  - Bỏ nhãn "KI-Illustration" và chữ "Erzählstimme: KI-generiert/synthetisch" trên hình. Minh bạch về AI chuyển sang câu nói ở đầu tập, dòng trong mô tả video, và nhãn nội dung tổng hợp của YouTube khi chính sách yêu cầu.
+  - Phong cách B thành mặc định ở sổ tay B.1-B.3: tư liệu là nền, sa bàn giải thích cơ chế, tiếng gốc làm điểm ngắt nhịp, nhạc tự hạ theo giọng và tắt đúng lúc, SFX gắn với cảnh.
+  - Nhạc: YouTube Audio Library (Sếp chốt). Thumbnail vẫn theo `title-thumbnail-rules.md` (luật riêng, chưa đổi).
+  - Thay dòng "Ảnh AI … luôn có chữ nhỏ KI-Illustration" ở các mục trên.
+
+- 2026-12-04: Sếp duyệt **độ dài 15-30 phút, mức chuẩn khoảng 22-26 phút** (hiến pháp 4.4, sổ tay 1.6, la bàn 1.5, `card-rules.md`):
+  - Chất liệu của chuyện quyết định độ dài. Độ dài chốt từ lúc đề xuất đề, kèm số bậc câu hỏi.
+  - 3 nhóm:
+    - 15-20 phút: chi tiết lạ, một thí nghiệm, sóng nóng; 4-5 bậc câu hỏi.
+    - 22-26 phút (chuẩn): sự cố có nhân vật và điều tra; 6-7 bậc.
+    - 27-30 phút: chuyện lớn, kho tư liệu dày; 8-9 bậc.
+  - Căn cứ [S]: nhóm 24-31 phút có view gấp 1,27-1,36 lần trung vị kênh (mẫu 13 kênh). Hit lớn nhất của ngách lại dài 9-13 phút. Sau khoảng 8-10 tập, so tổng giờ xem và view/ngày theo nhóm rồi chỉnh.
+  - Ngân sách thẻ: video 15-20 phút tối đa khoảng 13 thẻ, video 22-30 phút tối đa khoảng 18 thẻ.
+  - Thay độ dài "25-30 phút" ở các mục trên.
+
 ## Đang chờ
 - Giọng đọc: giữ Konrad (đang áp dụng, có nói rõ là giọng tổng hợp) hay thuê người đọc tiếng Đức cho dạng dài.
 - Thông tin pháp nhân cho Impressum.

@@ -3,7 +3,7 @@
 
 ## Nhiệm vụ
 - Sản xuất video dài 16:9, faceless (kênh không lộ mặt), tiếng Đức, cho khán giả Đức, Áo, Thụy Sĩ.
-  - Độ dài chính 25-30 phút. Đề không đủ chất liệu thì làm ngắn hơn, không kể chậm để kéo dài (hiến pháp Điều 7).
+  - Độ dài 15-30 phút, mức chuẩn khoảng 22-26 phút. Chất liệu của chuyện quyết định độ dài; không kể chậm để kéo dài (hiến pháp Điều 7).
 - **Hiến pháp kênh** là `docs/channel-dna.md`. Mọi việc tuân theo hiến pháp. Bên dưới hiến pháp có:
   - Luật chuyên đề (phụ lục hiến pháp): `title-thumbnail-rules.md`, `card-rules.md`.
   - Sổ tay tay nghề `docs/craft-playbook.md` (kèm danh mục kho tư liệu `footage-sources.md`): mặc định; làm khác thì phải có bằng chứng, hoặc khai báo thí nghiệm (hiến pháp Điều 6).
@@ -25,18 +25,18 @@
   - Quét sóng mới nhất (1 ngày → 3 ngày → 1 tuần → 2 tuần → 1 tháng), cả trong ngách lẫn ngách lân cận. Dùng vidIQ khi lấy được dữ liệu.
   - Đưa Sếp 3-5 đề đã xếp hạng, mỗi đề giải thích rõ sóng đang bám. **Sếp chọn đề.**
 - **Kịch bản và kiểm dữ kiện**: Claude, theo `docs/craft-playbook.md` A.
-  - Gồm: thang câu hỏi, khung tập 25-30 phút, kiểu cấu trúc, giọng điều tra quanh "nhân chứng" (tiếng và tài liệu gốc).
+  - Gồm: thang câu hỏi, khung tập theo nhóm độ dài, kiểu cấu trúc, giọng điều tra quanh "nhân chứng" (tiếng và tài liệu gốc).
   - Chạy script tự kiểm trước TTS (A.9). Ghi vào nhật ký tập.
   - Mỗi con số và ngày tháng có nguồn trong `research/<mã tập>/facts.md`.
 - **Tư liệu hình**: video tư liệu là ưu tiên số 1 (`docs/footage-sources.md`).
   - Cắt cảnh bằng ffmpeg (dò điểm cắt) và kiểm bằng ảnh ghép khung hình.
   - Mỗi tập có danh sách cắt dựng `edl.json` và một bảng nguồn.
-- **Dựng**: Remotion. Bản mẫu đã chạy ở `pilot/laika/` (LaikaV4 là bản dùng video).
+- **Dựng**: Remotion theo phong cách B (`craft-playbook.md` B.1-B.3). Mẫu mới nhất: `pilot/apollo13-test/` (bản B: sa bàn, tiếng gốc, nhạc tự hạ theo giọng, SFX). Mẫu cũ: `pilot/laika/`.
 - **Giọng**: Konrad (`vYm4B0DErmDBF04R0grX`), model `eleven_v3`, stability khoảng 0,55, gọi qua `platform/tts` (skill `tts`). Không thêm API key vào dự án.
   - Mốc thời gian từng từ: chạy mlx-whisper tại máy, tắt nối ngữ cảnh. `tts align` có thể lặp ảo.
 - **Ảnh minh họa AI**: dùng khi không tìm được tư liệu thật, nằm trong phần tối đa khoảng 20% không phải video.
   - Gọi qua 9router (`cx/gpt-image-2.6-sunburst`, runbook `operations/runbooks/9router-images.md`).
-  - Luôn ghi "KI-Illustration" chữ nhỏ ở góc màn hình. Mặc định của sổ tay ở `craft-playbook.md` B.1.
+  - Không ghi chữ AI trên hình; nói rõ trong mô tả video (Sếp chốt 2026-12-04). Mặc định của sổ tay ở `craft-playbook.md` B.1.
 - **Duyệt**: Gemini 4 (`agy --model gemini-4-neon-high`) xem và nghe bản dựng 480p trước khi đăng: soi khớp hình với lời, lỗi sai thời đại, lặp cảnh, lỗi đọc. Người duyệt không phải người dựng.
   - Dạng dài cắt thành 3 đoạn khoảng 9-10 phút, mỗi đoạn gửi kèm toàn bộ kịch bản.
   - Chạy không tương tác thì đưa nội dung file thẳng vào lời nhắc, vì chế độ này bị chặn quyền đọc file.
@@ -59,12 +59,12 @@
 9. **GitHub chỉ chứa hệ thống, cấu hình, tài liệu.** Media, tư liệu tải về và thành phẩm để ở máy hoặc trên Drive (đã gitignore).
 10. **Đổi `docs/channel-dna.md`, `docs/card-rules.md`, `docs/title-thumbnail-rules.md` hoặc quyết định trong `docs/decisions.md` phải hỏi Sếp.**
 11. **Dữ kiện có nguồn, không chép đối thủ.** Mọi lời trích có nguồn trong `facts.md`. Không chép câu và khuôn câu đặc trưng của đối thủ (hiến pháp Điều 3 mục 1 và 8). Kịch bản qua bước kiểm ở `craft-playbook.md` A.1 trước khi chạy TTS.
-12. **Minh bạch về AI**: luôn nói rõ giọng kể là giọng tổng hợp; mặc định bằng 3 cách: câu nói ở đầu tập, chữ trên hình, dòng trong mô tả. Ảnh AI luôn có nhãn "KI-Illustration" (hiến pháp Điều 3 mục 3 và 9).
+12. **Minh bạch về AI**: luôn nói rõ giọng kể là giọng tổng hợp và có dùng ảnh AI, bằng câu nói ở đầu tập và dòng trong mô tả; bật nhãn YouTube khi chính sách yêu cầu. **Không đặt chữ ghi AI trên hình** (hiến pháp Điều 3 mục 9, Sếp chốt 2026-12-04).
 
 ## Tài liệu
 - `docs/niche-brief.md`: vì sao chọn ngách, số liệu, rủi ro.
 - `docs/reference-dna.md`: công thức kênh tham chiếu và bài học từ mổ video top.
-- `docs/channel-dna.md`: **hiến pháp kênh** (bản 4.2, Sếp duyệt 2026-12-04). Căn cứ và nhật ký QC ở `research/niche-dna-2026-12-04/`.
+- `docs/channel-dna.md`: **hiến pháp kênh** (bản 4.4, Sếp duyệt 2026-12-04). Căn cứ và nhật ký QC ở `research/niche-dna-2026-12-04/`.
 - `docs/craft-playbook.md`: sổ tay tay nghề gồm kịch bản, hình, âm thanh, đóng gói, vận hành, đo lường, bài học từ thí nghiệm.
 - `docs/topic-compass.md`: la bàn đề tài gồm quét sóng, lọc, tìm góc mới, mẫu đề xuất có xếp hạng.
 - `docs/card-rules.md`: quy tắc đặt thẻ trên hình.

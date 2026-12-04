@@ -1,5 +1,5 @@
 # Quy tắc thẻ trên hình
-Sếp duyệt ngày 2026-12-03. Sửa ngày 2026-12-04 (Sếp duyệt): thêm ngân sách cho video 25-30 phút, sửa mâu thuẫn giữa ngân sách và mật độ theo hồi, nhãn ảnh AI khớp hiến pháp.
+Sếp duyệt ngày 2026-12-03. Sửa ngày 2026-12-04 (Sếp duyệt): thêm ngân sách cho video 15-20 và 22-30 phút, sửa mâu thuẫn giữa ngân sách và mật độ theo hồi, nhãn ảnh AI khớp hiến pháp.
 
 Mặc định là **không đặt thẻ**. Một chi tiết phải tự giành được chỗ trên màn hình. Ghi nguồn không tính là thẻ (xem mục 5).
 
@@ -18,17 +18,18 @@ Mặc định là **không đặt thẻ**. Một chi tiết phải tự giành �
 1. **Ngân sách cố định**, tính cả hạng A và B:
    - Video khoảng 2-3 phút: tối đa 5 thẻ.
    - Video 10-12 phút: tối đa khoảng 10 thẻ.
-   - Video 25-30 phút: tối đa khoảng 18 thẻ.
-   - **Không tính vào ngân sách**: tên chương, chữ báo giọng tổng hợp, nhãn "Symbolbild" và "KI-Illustration", phụ đề tiếng gốc.
+   - Video 15-20 phút: tối đa khoảng 13 thẻ.
+   - Video 22-30 phút: tối đa khoảng 18 thẻ.
+   - **Không tính vào ngân sách**: tên chương, nhãn "Symbolbild", phụ đề tiếng gốc.
 2. **Mật độ theo phần của câu chuyện.** Câu chuyện có 5 hồi: mở đầu, chuẩn bị, cao trào, cú lật, kết.
    - Video khoảng 2-3 phút: mỗi hồi tối đa 1 thẻ.
    - Video 10-12 phút: mỗi hồi tối đa 2 thẻ.
-   - Video 25-30 phút: mỗi chương tối đa 2 thẻ. Cách ánh xạ 5 hồi sang các mốc của tập dài ở `craft-playbook.md` B.1.
+   - Video 15-30 phút: mỗi chương tối đa 2 thẻ. Cách ánh xạ 5 hồi sang các mốc của tập dài ở `craft-playbook.md` B.1.
 3. **Phép thử "bỏ đi có mất gì không"**: nếu lời đọc cộng hình đã đủ để hiểu và nhớ, thì bỏ thẻ.
 4. **Thứ tự ưu tiên**: tương phản > con số gây sốc > hình giải thích > tên người.
    - Tên người chỉ được chú thích khi người đó xuất hiện ít nhất 2 lần hoặc nói một lời trích nguyên văn.
    - Ngày và nơi đã có trong lời đọc thì không chú thích.
-5. **Hai thẻ cách nhau ít nhất khoảng 20 giây** (video 25-30 phút: ít nhất 30 giây). Gần hơn thì giữ thẻ có điểm cao hơn. Không đặt thẻ khi đang chạy phụ đề tiếng gốc.
+5. **Hai thẻ cách nhau ít nhất khoảng 20 giây** (video 15-30 phút: ít nhất 30 giây). Gần hơn thì giữ thẻ có điểm cao hơn. Không đặt thẻ khi đang chạy phụ đề tiếng gốc.
 6. **Gộp** hai thẻ cùng chủ đề thành một. Ví dụ "162 Tage" làm dòng phụ trong thẻ "2.570 Erdumrundungen".
 
 ## 4. Luật trình bày
@@ -46,7 +47,7 @@ Mặc định là **không đặt thẻ**. Một chi tiết phải tự giành �
 
 ## 5. Ghi nguồn
 - Ghi nguồn đầy đủ ở mô tả video, kèm một màn hình ghi nguồn ở cuối video.
-- Mọi ảnh AI luôn có chữ nhỏ "KI-Illustration" ở góc màn hình (hiến pháp Điều 3 mục 3).
+- Không đặt chữ ghi AI trên hình (hiến pháp Điều 3 mục 9, Sếp chốt 2026-12-04). Việc dùng AI ghi trong mô tả video.
 - Giữ chữ nhỏ "Symbolbild" ở cảnh minh họa dễ gây hiểu nhầm (sai vật hoặc sai năm so với lời đọc).
 
 ## Ví dụ: video Laika 2:13 có 5 thẻ

@@ -1,5 +1,5 @@
 # Hiến pháp kênh Raumzeugen
-Bản 4.2, Sếp duyệt 2026-12-04. Bản này thay DNA 3.1 (bản cũ lưu ở `research/niche-dna-2026-12-04/channel-dna-v3.1-luu.md`).
+Bản 4.4, Sếp duyệt 2026-12-04 (4.3: bỏ chữ ghi AI trên hình, nói rõ AI ở lời nói, mô tả và nhãn YouTube; 4.4: độ dài 15-30 phút, mức chuẩn 22-26 phút). Bản này thay DNA 3.1 (bản cũ lưu ở `research/niche-dna-2026-12-04/channel-dna-v3.1-luu.md`).
 
 Mọi việc của kênh tuân theo văn bản này: chọn đề, viết, dựng, đóng gói, đăng. Hiến pháp chỉ quy định **những gì kênh hứa và những gì không bao giờ được làm**. Còn **làm thế nào** thì để cho sáng tạo, có sổ tay tay nghề dẫn đường.
 
@@ -24,13 +24,13 @@ Vi phạm một điều là không đăng. Các điều này tương ứng với
 3. **Video thật là nền.**
    - Video tư liệu chuyển động chiếm ít nhất khoảng 80% thời lượng.
    - Phần còn lại là ảnh tư liệu, đồ họa, và ảnh AI khi không tìm được tư liệu.
-   - **Ảnh AI luôn có nhãn "KI-Illustration" chữ nhỏ ở góc màn hình.**
+   - Ảnh AI không ghi chữ trên hình; nói rõ ở mô tả video (mục 9).
 4. **Đúng thời đại.** Hình khớp năm và sự vật được nhắc. Hình chỉ minh họa thì ghi "Symbolbild".
 5. **Tôn trọng người chết.** Không phô cảnh. Không phát âm thanh ghi lại lúc tổ bay tử nạn. Không dùng nạn nhân làm mồi câu view.
 6. **Đề dính Quốc xã** (V2, Peenemünde, von Braun) phải kể kèm phê phán rõ ràng.
 7. **Không giật tít sai sự thật.** Tiêu đề và thumbnail hứa gì thì video phải trả đúng (`docs/title-thumbnail-rules.md`).
 8. **Không chép đối thủ**: lời, tiêu đề, hình, thumbnail, bảng màu, khuôn câu đặc trưng của đối thủ. Ví dụ cụ thể được cập nhật ở sổ tay A.1 mục 7.
-9. **Minh bạch về AI**: luôn nói rõ cho khán giả biết giọng kể là giọng tổng hợp và ảnh nào là ảnh AI. Cách làm mặc định ở sổ tay A.4, B.1 và C. Bật nhãn nội dung tổng hợp của YouTube khi chính sách yêu cầu.
+9. **Minh bạch về AI**: luôn nói rõ cho khán giả biết giọng kể là giọng tổng hợp và có dùng ảnh AI. **Không đặt chữ ghi AI trên hình** (Sếp chốt 2026-12-04). Nói rõ bằng câu nói ở đầu tập và dòng trong mô tả video; bật nhãn nội dung tổng hợp của YouTube khi chính sách yêu cầu. Cách làm mặc định ở sổ tay A.4, B.1 và C.
 10. **Mỗi tập khác tập trước** ở câu chuyện, cách kể, hình ảnh. Mỗi tập có ít nhất một góc kể, nhân chứng hoặc tư liệu khác với các video tiếng Đức dẫn đầu cùng đề. Ghi điều đó trong nhật ký tập.
 11. **Đủ pháp lý trước khi công khai**: tuân thủ luật Đức (Impressum, ghi công giấy phép) và luật bản quyền của YouTube. Quy trình ở sổ tay D.
 
@@ -66,9 +66,13 @@ Khi hai văn bản mâu thuẫn, tầng trên thắng:
 
 ## Điều 7. Định dạng nền
 - Video dài 16:9, tiếng Đức, faceless (không lộ mặt).
-- **Độ dài chính: 25-30 phút.**
-  - Đề không đủ chất liệu cho 25 phút thì làm ngắn hơn, không kể chậm để kéo dài.
-  - Đó là quyết định biên tập của tập, ghi lý do trong nhật ký.
+- **Độ dài: 15-30 phút, mức chuẩn khoảng 22-26 phút.**
+  - **Chất liệu của chuyện quyết định độ dài**, không phải sự tiện tay. Không kể chậm để kéo dài, không cắt vụn một chuyện lớn.
+  - Độ dài chốt từ lúc đề xuất đề (phiếu la bàn), kèm số bậc câu hỏi, và ghi trong nhật ký tập.
+  - Ba nhóm, chi tiết ở sổ tay A.4:
+    - 15-20 phút: một thí nghiệm, một chi tiết lạ, một quyết định, hoặc sóng nóng cần làm nhanh.
+    - 22-26 phút (chuẩn): một sự cố có nhân vật, có điều tra, có hệ quả.
+    - 27-30 phút: chuyện lớn, kho tư liệu rất dày, nhiều tầng.
 
 ## Điều 8. Vai trò
 - **Sếp**: chọn đề từ danh sách đề xuất; duyệt bản lược tiếng Việt của kịch bản; duyệt sửa hiến pháp; quyết định cuối cùng.
@@ -81,13 +85,13 @@ Mỗi tập điền bảng này vào nhật ký tập. Một ô "không" là ch�
 |---|---|---|
 | 1 | Mọi con số, ngày tháng, lời trích đều có nguồn trong `facts.md`? | |
 | 2 | Mọi tư liệu đều có giấy phép ghi trong bảng nguồn? | |
-| 3 | Video tư liệu chuyển động chiếm từ khoảng 80% thời lượng? Ảnh AI nào cũng có nhãn "KI-Illustration"? | |
+| 3 | Video tư liệu chuyển động chiếm từ khoảng 80% thời lượng? | |
 | 4 | Gemini không thấy lỗi sai thời đại chưa sửa? Cảnh minh họa có nhãn "Symbolbild"? | |
 | 5 | Không phô cảnh cái chết, không phát âm thanh lúc tổ bay tử nạn? | |
 | 6 | Đề dính Quốc xã có phê phán rõ? (ghi "không áp dụng" nếu không dính) | |
 | 7 | Tiêu đề và thumbnail hứa gì, video đã trả đúng? | |
 | 8 | Không có câu, khuôn câu, hình, bảng màu chép của đối thủ? | |
-| 9 | Đã nói rõ giọng tổng hợp và ảnh AI? Đã bật nhãn YouTube nếu chính sách yêu cầu? | |
+| 9 | Đã nói rõ giọng tổng hợp và ảnh AI bằng lời và trong mô tả? Không có chữ ghi AI trên hình? Đã bật nhãn YouTube nếu chính sách yêu cầu? | |
 | 10 | Tập này khác tập trước, và có ít nhất một góc kể, nhân chứng hoặc tư liệu khác với các video tiếng Đức dẫn đầu cùng đề (ghi trong nhật ký)? | |
 | 11 | Impressum có sẵn, đã qua kiểm Content ID ở chế độ riêng tư? | |
 
