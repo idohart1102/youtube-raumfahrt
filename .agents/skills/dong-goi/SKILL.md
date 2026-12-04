@@ -1,13 +1,13 @@
 ---
 name: dong-goi
-description: Đóng gói tập video Raumzeugen gồm góc kể, tiêu đề tiếng Đức, thumbnail, sửa sau đăng, theo docs/title-thumbnail-rules.md v4.3. Dùng khi chọn đề hoặc chốt tiêu đề trước khi viết kịch bản (giai đoạn 1), khi dựng thumbnail sau khi dựng video (giai đoạn 2), hoặc khi sửa tiêu đề hay thumbnail theo CTR sau khi đăng (giai đoạn 3). Không dùng để viết kịch bản.
+description: Đóng gói tập video Raumzeugen gồm góc kể, tiêu đề tiếng Đức, thumbnail, sửa sau đăng, theo docs/title-thumbnail-rules.md v4.4. Dùng khi chọn đề hoặc chốt tiêu đề trước khi viết kịch bản (giai đoạn 1), khi dựng thumbnail sau khi dựng video (giai đoạn 2), hoặc khi sửa tiêu đề hay thumbnail theo CTR sau khi đăng (giai đoạn 3). Không dùng để viết kịch bản.
 ---
 
 # Đóng gói tập Raumzeugen
 
-Luật gốc nằm ở `docs/title-thumbnail-rules.md` (v4.3, Sếp duyệt 2026-12-04). Đọc file đó trước khi làm. Skill này chỉ là quy trình. Nếu skill mâu thuẫn với file luật thì **file luật thắng**. Đổi file luật phải hỏi Sếp.
+Luật gốc nằm ở `docs/title-thumbnail-rules.md` (v4.4, Sếp duyệt 2026-12-04). Đọc file đó trước khi làm. Skill này chỉ là quy trình. Nếu skill mâu thuẫn với file luật thì **file luật thắng**. Đổi file luật phải hỏi Sếp.
 
-Khuôn tiêu đề K1-K10 là khuôn trong file luật, khác với kiểu cấu trúc kịch bản K1-K4 ở `channel-dna.md` mục 6.5. Khi ghi sổ, viết rõ "khuôn tiêu đề K…".
+Khuôn tiêu đề K1-K10 là khuôn trong file luật, khác với kiểu cấu trúc kịch bản K1-K4 ở `docs/craft-playbook.md` A.6. Khi ghi sổ, viết rõ "khuôn tiêu đề K…".
 
 Công cụ:
 - `scripts/check_title.py`: kiểm phần đo được của tiêu đề. Chạy bằng `python3`, không cần cài thêm gì.
@@ -16,6 +16,7 @@ Công cụ:
 - `templates/phieu-loi-hua.md`: mẫu phiếu cho giai đoạn 1.
 - `research/so-dong-goi.md`: sổ của cả kênh, dùng để kiểm luật xoay vòng.
 - vidIQ: `vidiq_upload_image` rồi `vidiq_score_thumbnail`. Lệnh chấm cần một `videoId` cùng chủ đề làm chỗ gắn ảnh, và `title` là tiêu đề của mình.
+- Hết credit vidIQ ở bất kỳ bước nào: báo Sếp để Sếp xác nhận có bỏ qua bước đó được không. Không tự bỏ qua (Sếp chốt 2026-12-04).
 
 ## Giai đoạn 1: trước khi viết kịch bản (chốt lời hứa)
 Đầu ra: `research/<mã tập>/dong-goi.md`, theo mẫu phiếu. Phải trình Sếp duyệt rồi mới viết kịch bản.
@@ -74,7 +75,7 @@ Công cụ:
    - Nếu Test & Compare đang chạy thì dừng thử trước.
    - Mỗi lần chỉ đổi một thứ, ưu tiên tiêu đề dự phòng trong phiếu.
 3. Chờ 72 giờ, so view mỗi giờ trước và sau khi đổi. Ghi kết quả vào sổ (cột "Sửa sau đăng").
-4. Sau 10 tập, tổng hợp sổ thành báo cáo ngắn: các luật v4.3 đứng vững hay cần sửa. Luật nào cần sửa thì đề xuất Sếp.
+4. Sau 10 tập, tổng hợp sổ thành báo cáo ngắn: các luật v4.4 đứng vững hay cần sửa. Luật nào cần sửa thì đề xuất Sếp.
 
 ## Không làm
 - Không chốt tiêu đề có con số chưa có trong `facts.md`.

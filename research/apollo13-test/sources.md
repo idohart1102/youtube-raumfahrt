@@ -1,4 +1,7 @@
 # Bảng nguồn: Apollo 13 test (2026-12-04)
+
+> **Lịch sử (2026-12-04):** các nhãn AI trên hình ghi trong file này là của bản test. Luật hiện hành ở `docs/craft-playbook.md` B.1.
+
 Media nằm ở `projects/youtube/00. Dữ liệu - Nghiên cứu chung/cache/apollo13-test/` (raw/, img/, music/, proof/). Bằng chứng tải về nằm ở proof/: metadata JSON, URL, ngày tải.
 Danh sách cắt dựng ở `pilot/apollo13-test/edl.json`; timeline ở `src/timeline.json`.
 

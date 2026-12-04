@@ -4,6 +4,7 @@
 ## Nhiệm vụ
 - Sản xuất video dài 16:9, faceless (kênh không lộ mặt), tiếng Đức, cho khán giả Đức, Áo, Thụy Sĩ.
   - Độ dài 15-30 phút, mức chuẩn khoảng 22-26 phút. Chất liệu của chuyện quyết định độ dài; không kể chậm để kéo dài (hiến pháp Điều 7).
+  - Sản lượng nhắm khoảng 1 tập/ngày. Tập xong vào **kho** kèm gói đăng; **Sếp lấy từ kho, chọn kênh (2-3 kênh trong ngách) và lịch đăng**. Video và metadata trong kho trung lập về kênh; mỗi video chỉ đăng trên một kênh (hiến pháp Điều 7a, sổ kho `docs/kho.md`).
 - **Hiến pháp kênh** là `docs/channel-dna.md`. Mọi việc tuân theo hiến pháp. Bên dưới hiến pháp có:
   - Luật chuyên đề (phụ lục hiến pháp): `title-thumbnail-rules.md`, `card-rules.md`.
   - Sổ tay tay nghề `docs/craft-playbook.md` (kèm danh mục kho tư liệu `footage-sources.md`): mặc định; làm khác thì phải có bằng chứng, hoặc khai báo thí nghiệm (hiến pháp Điều 6).
@@ -23,7 +24,8 @@
 ## Bộ máy sản xuất
 - **Đề xuất đề**: theo `docs/topic-compass.md`.
   - Quét sóng mới nhất (1 ngày → 3 ngày → 1 tuần → 2 tuần → 1 tháng), cả trong ngách lẫn ngách lân cận. Dùng vidIQ khi lấy được dữ liệu.
-  - Đưa Sếp 3-5 đề đã xếp hạng, mỗi đề giải thích rõ sóng đang bám. **Sếp chọn đề.**
+  - Đưa Sếp 3-5 đề đã xếp hạng, mỗi đề giải thích rõ sóng đang bám. **Sếp chọn đề.** Các cổng duyệt khác sẽ quy định cùng trình tạo video nhiều agent.
+  - Hết credit vidIQ ở bất kỳ bước nào: báo Sếp xác nhận có bỏ qua được không, không tự bỏ qua.
 - **Kịch bản và kiểm dữ kiện**: Claude, theo `docs/craft-playbook.md` A.
   - Gồm: thang câu hỏi, khung tập theo nhóm độ dài, kiểu cấu trúc, giọng điều tra quanh "nhân chứng" (tiếng và tài liệu gốc).
   - Chạy script tự kiểm trước TTS (A.9). Ghi vào nhật ký tập.
@@ -36,17 +38,18 @@
   - Mốc thời gian từng từ: chạy mlx-whisper tại máy, tắt nối ngữ cảnh. `tts align` có thể lặp ảo.
 - **Ảnh minh họa AI**: dùng khi không tìm được tư liệu thật, nằm trong phần tối đa khoảng 20% không phải video.
   - Gọi qua 9router (`cx/gpt-image-2.6-sunburst`, runbook `operations/runbooks/9router-images.md`).
-  - Không ghi chữ AI trên hình; nói rõ trong mô tả video (Sếp chốt 2026-12-04). Mặc định của sổ tay ở `craft-playbook.md` B.1.
-- **Duyệt**: Gemini 4 (`agy --model gemini-4-neon-high`) xem và nghe bản dựng 480p trước khi đăng: soi khớp hình với lời, lỗi sai thời đại, lặp cảnh, lỗi đọc. Người duyệt không phải người dựng.
+  - Ảnh AI **trông như ảnh thật**: nhãn nhỏ "KI-Illustration" ở góc trên phải, độ mờ khoảng 70%. Ảnh AI kiểu minh họa: không nhãn. Thumbnail: không nhãn. Luôn nói rõ trong mô tả (Sếp chốt 2026-12-04, `craft-playbook.md` B.1).
+- **Font video**: Barlow Condensed (tên chương), IBM Plex Sans, IBM Plex Mono, IBM Plex Serif (Google Fonts, OFL), theo `craft-playbook.md` B.1.
+- **Duyệt**: Gemini 4 Neon (`agy --model gemini-4-neon-high`) xem và nghe bản dựng 480p trước khi vào kho: soi khớp hình với lời, lỗi sai thời đại, lặp cảnh, lỗi đọc. Người duyệt không phải người dựng. Đây là người duyệt tiếng Đức duy nhất (không có người bản ngữ).
   - Dạng dài cắt thành 3 đoạn khoảng 9-10 phút, mỗi đoạn gửi kèm toàn bộ kịch bản.
   - Chạy không tương tác thì đưa nội dung file thẳng vào lời nhắc, vì chế độ này bị chặn quyền đọc file.
-- **Trước khi công khai**: đăng ở chế độ riêng tư để chờ kiểm Content ID. Impressum phải có từ tập 1 (hiến pháp Điều 3 mục 11).
+- **Khi đăng** (người đăng làm, lúc lấy từ kho): gắn phần riêng của kênh, cài đặt theo `craft-playbook.md` C.2, đăng chế độ riêng tư chờ kiểm Content ID rồi mới công khai. Impressum do Sếp xử lý ở cấp tài khoản, ngoài quy trình sản xuất.
 
 ## Luật cứng
 1. **Video trước, ảnh sau.**
    - Video tư liệu chuyển động chiếm ít nhất khoảng 80% thời lượng. Ảnh tĩnh và đồ họa chỉ để bổ sung.
    - Một video gốc được cắt thành nhiều cảnh. Mỗi đoạn chỉ dùng một lần, trừ khi thật cần.
-2. **Chỉ nguồn hợp pháp**: phạm vi công cộng (NASA, Cục Lưu trữ Mỹ CC0) hoặc giấy phép cho phép (CC BY/BY-SA có ghi tên). Ghi giấy phép từng nguồn trong bảng nguồn của tập. Không dùng tư liệu chưa rõ bản quyền.
+2. **Chỉ nguồn hợp pháp**: phạm vi công cộng (NASA; Cục Lưu trữ Mỹ NARA thì đọc "Use Restriction" từng hồ sơ) hoặc giấy phép cho phép (CC BY/BY-SA có ghi tên). Ghi giấy phép từng nguồn trong bảng nguồn của tập. Không dùng tư liệu chưa rõ bản quyền.
 3. **Đúng thời đại.**
    - Hình phải khớp năm và sự vật được nhắc.
    - Hình chỉ minh họa thì ghi "Symbolbild".
@@ -59,12 +62,13 @@
 9. **GitHub chỉ chứa hệ thống, cấu hình, tài liệu.** Media, tư liệu tải về và thành phẩm để ở máy hoặc trên Drive (đã gitignore).
 10. **Đổi `docs/channel-dna.md`, `docs/card-rules.md`, `docs/title-thumbnail-rules.md` hoặc quyết định trong `docs/decisions.md` phải hỏi Sếp.**
 11. **Dữ kiện có nguồn, không chép đối thủ.** Mọi lời trích có nguồn trong `facts.md`. Không chép câu và khuôn câu đặc trưng của đối thủ (hiến pháp Điều 3 mục 1 và 8). Kịch bản qua bước kiểm ở `craft-playbook.md` A.1 trước khi chạy TTS.
-12. **Minh bạch về AI**: luôn nói rõ giọng kể là giọng tổng hợp và có dùng ảnh AI, bằng câu nói ở đầu tập và dòng trong mô tả; bật nhãn YouTube khi chính sách yêu cầu. **Không đặt chữ ghi AI trên hình** (hiến pháp Điều 3 mục 9, Sếp chốt 2026-12-04).
+12. **Minh bạch về AI**: luôn nói rõ giọng kể là giọng tổng hợp và có dùng ảnh AI, bằng câu nói ở đầu tập và dòng trong mô tả; bật nhãn YouTube khi chính sách yêu cầu. **Trên hình chỉ có nhãn nhỏ "KI-Illustration" cho ảnh AI trông như thật; thumbnail không nhãn** (hiến pháp Điều 3 mục 9, Sếp chốt 2026-12-04).
 
 ## Tài liệu
 - `docs/niche-brief.md`: vì sao chọn ngách, số liệu, rủi ro.
 - `docs/reference-dna.md`: công thức kênh tham chiếu và bài học từ mổ video top.
-- `docs/channel-dna.md`: **hiến pháp kênh** (bản 4.4, Sếp duyệt 2026-12-04). Căn cứ và nhật ký QC ở `research/niche-dna-2026-12-04/`.
+- `docs/kho.md`: sổ kho video (mã tập, trạng thái, kênh được giao).
+- `docs/channel-dna.md`: **hiến pháp kênh** (bản 4.5, Sếp duyệt 2026-12-04). Căn cứ và nhật ký QC ở `research/niche-dna-2026-12-04/`.
 - `docs/craft-playbook.md`: sổ tay tay nghề gồm kịch bản, hình, âm thanh, đóng gói, vận hành, đo lường, bài học từ thí nghiệm.
 - `docs/topic-compass.md`: la bàn đề tài gồm quét sóng, lọc, tìm góc mới, mẫu đề xuất có xếp hạng.
 - `docs/card-rules.md`: quy tắc đặt thẻ trên hình.
@@ -78,10 +82,11 @@
 ## Trạng thái
 - Khung dự án dựng ngày 2026-12-03.
 - Video thử Laika bản 4 được Gemini chấm 7,0/10, với khoảng 88% thời lượng là video.
-- Nguyên tắc tiêu đề và thumbnail v4.3 đã duyệt ngày 2026-12-04.
-- Ngày 2026-12-04, DNA 3.1 được tách thành 3 tầng: hiến pháp 4.2, sổ tay tay nghề 1.4, la bàn đề tài 1.4. Sếp duyệt hiến pháp 4.2 và bản sửa `card-rules.md` ngày 2026-12-04.
+- Nguyên tắc tiêu đề và thumbnail v4.4 đã duyệt ngày 2026-12-04.
+- Ngày 2026-12-04: hiến pháp 4.5, sổ tay tay nghề 1.9, la bàn đề tài 1.6 (Sếp duyệt sau rà soát tổng thể `research/audit-2026-12-04/`). Đã chốt: giọng Konrad, nhạc YouTube Audio Library, font IBM Plex + Barlow Condensed. Không làm video thí điểm.
 - Chưa chốt:
   - Chưa chọn đề nào; mọi vùng đề mới là định hướng.
-  - Giọng đọc (giữ Konrad hay thuê người đọc).
-  - Thông tin Impressum.
-  - Nhạc nền, giấy phép font, bộ mẫu Remotion dùng chung.
+  - Cổng duyệt từng bước (quy định cùng trình tạo video nhiều agent).
+  - Logo và banner làm lại; tên các kênh 2-3 của ngách.
+  - Shorts: chưa làm.
+  - Bộ mẫu Remotion dùng chung, khung file cho mỗi tập, các script kiểm (A.9, C.3, tỉ lệ video).

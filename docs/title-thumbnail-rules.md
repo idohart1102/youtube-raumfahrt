@@ -233,13 +233,13 @@ Mỗi lần chỉ đổi một thứ (tiêu đề hoặc thumbnail), rồi chờ
    - Tối đa 4 từ, hoặc một cặp tương phản ("DREI MANN · EIN FILTER"). Không lặp chữ đã có trong tiêu đề.
    - In hoa, cao tối thiểu 110 px. Chữ chiếm tối đa khoảng 30% diện tích.
    - Sau chữ phủ một lớp tối mờ từ 60% trở lên để chữ nổi trên ảnh sáng (Mặt Trăng, mây).
-   - Font: một font duy nhất là Barlow Condensed ExtraBold (giấy phép OFL, dùng thương mại được), để nhận diện thống nhất. Video vẫn dùng font theo `channel-dna.md`.
+   - Font: một font duy nhất là Barlow Condensed ExtraBold (giấy phép OFL, dùng thương mại được), để nhận diện thống nhất. Video dùng font theo `craft-playbook.md` B.1 (tên chương cũng dùng Barlow Condensed).
 4. **Màu**:
    - Trắng `#e9eef5` cộng một màu nhấn xanh băng `#8fd3ff`.
    - Đỏ `#ff5a4f` chỉ cho nguy hiểm hoặc con số mất mát.
    - Không dùng cam hay vàng, vì đó là màu nhận diện của Sternenakte và Tiefe & Ferne.
 5. **Dấu riêng: nhãn thời điểm**:
-   - Đặt góc trên trái, font Menlo Bold cao tối thiểu 34 px, trên hộp nền tối `rgba(5,8,15,0.75)`.
+   - Đặt góc trên trái, font IBM Plex Mono Bold (OFL, thay Menlo từ 2026-12-04) cao tối thiểu 34 px, trên hộp nền tối `rgba(5,8,15,0.75)`.
    - Ví dụ `13. APR. 1970 · 321.000 KM`.
    - Số trên nhãn phải có trong `facts.md`.
    - Dài tối đa khoảng 28 ký tự.
@@ -278,7 +278,7 @@ Mỗi lần chỉ đổi một thứ (tiêu đề hoặc thumbnail), rồi chờ
   - **Không ghi chữ AI trên thumbnail** (Sếp chốt 2026-12-04, hiến pháp Điều 3 mục 9). Việc dùng ảnh AI ghi trong mô tả video.
   - Bật nhãn nội dung bị chỉnh sửa hoặc tổng hợp (altered/synthetic content) trong YouTube Studio khi ảnh dựng như thật một sự kiện có thật.
   - Không bao giờ ghi "ảnh thật" lên ảnh AI.
-- **"Symbolbild"** (hình minh họa): ghi nhỏ ở **góc trên phải** (Menlo, nền tối mờ) khi hình không đúng vật hoặc đúng năm được nhắc. Ví dụ dùng tên lửa cùng dòng nhưng khác lần phóng.
+- **"Symbolbild"** (hình minh họa): ghi nhỏ ở **góc trên phải** (IBM Plex Mono, nền tối mờ) khi hình không đúng vật hoặc đúng năm được nhắc. Ví dụ dùng tên lửa cùng dòng nhưng khác lần phóng.
 - **Ghi công ảnh CC** trong mô tả video, gồm đủ 4 ý:
   - Tác giả.
   - Nguồn.
@@ -365,6 +365,6 @@ Không dùng cùng một biến thể ở 2 tập liền nhau, tính theo phươ
    - Đã kiểm "Symbolbild" khi cần.
 6. **Kỹ thuật**:
    - Thumbnail qua thử 168×94 px và trắng đen. Góc dưới phải để trống.
-   - Điểm `vidiq_score_thumbnail` từ 80 trở lên.
+   - Điểm `vidiq_score_thumbnail` từ 80 trở lên. Hết credit vidIQ: báo Sếp để Sếp xác nhận có bỏ qua được không, không tự bỏ qua.
 7. **Đề nhạy cảm**: đề có người chết hoặc dính Quốc xã đã qua mục 2.1 (7), (8) và mục 3.3. Câu trích (K9 hoặc trên thumbnail) đã qua điều kiện của K9.
 8. **Thử A/B**: đã chuẩn bị phương án cho Test & Compare (2 phương án ở 10 tập đầu, sau đó 3).

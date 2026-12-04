@@ -1,5 +1,5 @@
 # Quy tắc thẻ trên hình
-Sếp duyệt ngày 2026-12-03. Sửa ngày 2026-12-04 (Sếp duyệt): thêm ngân sách cho video 15-20 và 22-30 phút, sửa mâu thuẫn giữa ngân sách và mật độ theo hồi, nhãn ảnh AI khớp hiến pháp.
+Sếp duyệt ngày 2026-12-03. Sửa ngày 2026-12-04 (Sếp duyệt): ngân sách theo nhóm độ dài 15-30 phút, mật độ theo chương, nhãn ảnh AI theo hiến pháp 4.5, font nhãn IBM Plex.
 
 Mặc định là **không đặt thẻ**. Một chi tiết phải tự giành được chỗ trên màn hình. Ghi nguồn không tính là thẻ (xem mục 5).
 
@@ -16,15 +16,13 @@ Mặc định là **không đặt thẻ**. Một chi tiết phải tự giành �
 
 ## 3. Luật lọc (áp theo thứ tự)
 1. **Ngân sách cố định**, tính cả hạng A và B:
-   - Video khoảng 2-3 phút: tối đa 5 thẻ.
-   - Video 10-12 phút: tối đa khoảng 10 thẻ.
    - Video 15-20 phút: tối đa khoảng 13 thẻ.
-   - Video 22-30 phút: tối đa khoảng 18 thẻ.
-   - **Không tính vào ngân sách**: tên chương, nhãn "Symbolbild", phụ đề tiếng gốc.
+   - Video trên 20 đến 30 phút: tối đa khoảng 18 thẻ.
+   - Video ngắn hơn (bản thử, clip): tối đa khoảng 1 thẻ mỗi phút.
+   - **Không tính vào ngân sách**: tên chương, nhãn "Symbolbild", nhãn "KI-Illustration", nhãn thời điểm trên ảnh tư liệu, phụ đề tiếng gốc.
 2. **Mật độ theo phần của câu chuyện.** Câu chuyện có 5 hồi: mở đầu, chuẩn bị, cao trào, cú lật, kết.
-   - Video khoảng 2-3 phút: mỗi hồi tối đa 1 thẻ.
-   - Video 10-12 phút: mỗi hồi tối đa 2 thẻ.
-   - Video 15-30 phút: mỗi chương tối đa 2 thẻ. Cách ánh xạ 5 hồi sang các mốc của tập dài ở `craft-playbook.md` B.1.
+   - Video 15-30 phút: mỗi chương tối đa 2 thẻ.
+   - Video ngắn hơn: mỗi hồi tối đa 1-2 thẻ. Cách ánh xạ 5 hồi sang các mốc của tập dài ở `craft-playbook.md` B.1.
 3. **Phép thử "bỏ đi có mất gì không"**: nếu lời đọc cộng hình đã đủ để hiểu và nhớ, thì bỏ thẻ.
 4. **Thứ tự ưu tiên**: tương phản > con số gây sốc > hình giải thích > tên người.
    - Tên người chỉ được chú thích khi người đó xuất hiện ít nhất 2 lần hoặc nói một lời trích nguyên văn.
@@ -47,7 +45,7 @@ Mặc định là **không đặt thẻ**. Một chi tiết phải tự giành �
 
 ## 5. Ghi nguồn
 - Ghi nguồn đầy đủ ở mô tả video, kèm một màn hình ghi nguồn ở cuối video.
-- Không đặt chữ ghi AI trên hình (hiến pháp Điều 3 mục 9, Sếp chốt 2026-12-04). Việc dùng AI ghi trong mô tả video.
+- Ảnh AI trông như ảnh thật: nhãn "KI-Illustration" chữ nhỏ IBM Plex Mono ở góc trên phải, độ mờ khoảng 70% (hiến pháp Điều 3 mục 3). Ảnh AI kiểu minh họa không cần nhãn. Không có chữ báo giọng tổng hợp trên hình. Việc dùng AI luôn ghi trong mô tả video.
 - Giữ chữ nhỏ "Symbolbild" ở cảnh minh họa dễ gây hiểu nhầm (sai vật hoặc sai năm so với lời đọc).
 
 ## Ví dụ: video Laika 2:13 có 5 thẻ

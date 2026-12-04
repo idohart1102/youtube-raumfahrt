@@ -1,4 +1,7 @@
 # Bản test Apollo 13 (dưới 60 giây), 2026-12-04
+
+> **Lịch sử (2026-12-04):** bản test 58 giây này dùng chữ "KI-Illustration" và "Erzählstimme" trên hình và ghi "tập 12 phút". Luật hiện hành: nhãn "KI-Illustration" chỉ cho ảnh AI trông như thật, không có chữ báo giọng trên hình, độ dài 15-30 phút. Xem `docs/craft-playbook.md` B.1 và `docs/channel-dna.md`.
+
 Thử phương án dựng ở `research/edit-study-vikonus-2026-12-04/ke-hoach-test.md`. Gồm 3 bản dựng từ cùng một composition:
 
 | Bản | Hình | Âm thanh |

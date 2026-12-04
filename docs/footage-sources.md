@@ -64,7 +64,7 @@ Cập nhật: 2026-12-04. Kênh có kiếm tiền, nên mọi nguồn được x
 
 ## Quy trình chọn cảnh
 1. Tải nguồn vào `footage-raw/` (đã gitignore). Ghi giấy phép vào bảng nguồn ngay khi tải.
-2. Lập ảnh ghép khung hình mỗi 15-20 giây. Dò điểm cắt bằng `ffmpeg -vf "select='gt(scene,0.3)',showinfo"`.
+2. Lọc nguồn thô bằng ảnh ghép khung hình mỗi 15-20 giây. Soát sát từng mốc cắt theo `craft-playbook.md` B.1 (ảnh ghép 1-3 giây quanh mốc cắt). Dò điểm cắt bằng `ffmpeg -vf "select='gt(scene,0.3)',showinfo"`.
 3. Cắt theo câu kịch bản thành `clips/cNN.mp4`, ghi vào `edl.json` (nguồn, mốc vào, độ dài, mô tả).
 4. Kiểm mỗi đoạn bằng 3 khung (đầu, giữa, cuối): không có bảng clapper, không dính chỗ chuyển cảnh, đúng nội dung.
-5. Gemini 4 duyệt bản dựng. Muốn Gemini nghe được tiếng thì tách file mp3 riêng; chạy headless thì cấp riêng quyền `ffprobe` qua `--settings` và đặt `-p` cuối lệnh. Phim dài trên 20 phút thì cắt thành từng phần khoảng 16 phút.
+5. Gemini 4 Neon duyệt bản dựng theo `craft-playbook.md` D (dạng dài cắt 3 đoạn khoảng 9-10 phút, kèm toàn bộ kịch bản). Mẹo kỹ thuật: muốn Gemini nghe được tiếng thì tách file mp3 riêng; chạy headless thì cấp riêng quyền `ffprobe` qua `--settings` và đặt `-p` cuối lệnh.

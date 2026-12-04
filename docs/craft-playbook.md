@@ -1,5 +1,5 @@
 # Sổ tay tay nghề Raumzeugen
-Bản 1.8, 2026-12-04. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
+Bản 1.9, 2026-12-04. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
 
 Cách dùng:
 - Mọi điều ở đây là **mặc định**. Làm khác thì theo **Điều 6 của hiến pháp**: có bằng chứng, hoặc khai báo thí nghiệm.
@@ -132,7 +132,7 @@ Viết thang câu hỏi trước khi viết lời, ghi ở đầu kịch bản.
 - Chương trình đang chạy (Artemis).
 - "Đồng hồ người còn sống" ("chỉ còn 4 người, đều ngoài 90").
 
-**Số chữ.** Tính ở khoảng 135 chữ/phút, đã gồm khoảng nghỉ. Trừ khoảng 2-2,5 phút cho tiếng gốc (tối đa khoảng 100 giây), màn hình ghi nguồn, màn hình kết.
+**Số chữ.** Tính ở khoảng 135 chữ/phút, đã gồm khoảng nghỉ. Trừ khoảng 2-2,5 phút cho tiếng gốc, màn hình ghi nguồn, màn hình kết. Tập dùng nhiều tiếng gốc hơn thì giảm số chữ tương ứng.
 - **[S]** Nhện đọc 126 chữ/phút, Challenger khoảng 145. Kênh AI đọc 160-170 chữ/phút bị chê "lải nhải".
 - 25 phút: khoảng 3.050 chữ. 27 phút: khoảng 3.350. 30 phút: khoảng 3.750.
 - Konrad phải đo thật từ bản pilot.
@@ -176,7 +176,7 @@ Dịch ý: Tối thứ Hai theo giờ Houston, 13/4/1970. Apollo 13 đã bay g�
 - Trước đoạn tiếng gốc: nói ai đang nói, trong hoàn cảnh nào.
 - Sau đoạn tiếng gốc: nói ý nghĩa của câu đó, không dịch lại từng câu.
 - Tiếng gốc là "nhân chứng" của kênh. Dùng ở chỗ trả lời một bậc câu hỏi hoặc ở cú lật.
-- Mỗi tập có băng NASA thì dùng 3-5 đoạn, mỗi đoạn 5-20 giây, có phụ đề tiếng Đức dịch sát nghĩa (`title-thumbnail-rules.md` K9).
+- **Mật độ tiếng gốc** (một chuẩn duy nhất, dùng chung với B.2): khoảng 2,5-3 phút một đoạn, mỗi đoạn 5-20 giây, có phụ đề tiếng Đức dịch sát nghĩa (`title-thumbnail-rules.md` K9). Theo nhóm độ dài: 15-20 phút có 4-6 đoạn; 22-26 phút có 6-9 đoạn; 27-30 phút có 8-11 đoạn. Tập thiếu băng gốc thì ít hơn.
 - Không phát âm thanh lúc tổ bay tử nạn (hiến pháp Điều 3 mục 5). Được nói rằng băng đó tồn tại, và trích 1 câu ngắn bằng phụ đề nếu thật cần, kèm nguồn.
 
 ### A.9 Kiểm tự động trước khi chạy TTS
@@ -222,7 +222,10 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 ### B.1 Hình
 - Video tư liệu từ khoảng 80% thời lượng (hiến pháp). Một nguồn cắt thành nhiều cảnh, mỗi đoạn dùng một lần.
 - **Ảnh AI khi không tìm được tư liệu** (Sếp chốt 2026-12-04):
-  - **Không đặt chữ ghi AI trên hình** (hiến pháp Điều 3 mục 9). Ghi việc dùng ảnh AI trong mô tả video.
+  - **Ảnh AI trông như ảnh thật**: nhãn "KI-Illustration" chữ nhỏ (IBM Plex Mono, khoảng 22-24 px ở 1080p) ở **góc trên phải**, độ mờ khoảng 70%, hiện suốt thời gian ảnh trên màn hình. Đặt góc trên phải để không đè thẻ và nhãn tư liệu ở góc dưới trái.
+  - **Ảnh AI kiểu minh họa** (sa bàn đất sét trắng, sơ đồ): không cần nhãn.
+  - Thumbnail không ghi nhãn (`title-thumbnail-rules.md`). Mọi trường hợp đều ghi việc dùng ảnh AI trong mô tả video (C.1).
+  - Sa bàn bằng vật thể AI (B.3) là trường hợp được phép theo hiến pháp Điều 3 mục 3, vì đó là phần minh họa cơ chế, không có tư liệu thay thế.
   - Mặc định:
     - Phong cách minh họa (ví dụ vật thể đất sét trắng trên sa bàn), không giả làm ảnh chụp tư liệu.
     - Không dựng gương mặt người thật nhận diện được. Nếu cần người thì dùng dáng, bóng, góc sau lưng.
@@ -235,14 +238,19 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 - Đồ họa dữ liệu (quỹ đạo, dòng thời gian, so sánh) chỉ ở chỗ lời khó hình dung. Cơ chế kỹ thuật thì dùng sa bàn (B.3).
 - **Thẻ** theo `card-rules.md`.
   - Ánh xạ 5 hồi của card-rules (mở đầu, chuẩn bị, cao trào, cú lật, kết) sang các mốc ở A.4: mở giữa cảnh và đảo khung → con người và bối cảnh → đơn vị 1 và 2 → lật lớn → hệ quả, ý nghĩa và kết.
-  - Ngân sách: tối đa khoảng 18 thẻ, mỗi chương tối đa 2 thẻ, cách nhau ít nhất 30 giây (`card-rules.md`).
+  - Ngân sách theo nhóm độ dài ở `card-rules.md` (15-20 phút khoảng 13 thẻ; từ 20 phút khoảng 18 thẻ), mỗi chương tối đa 2 thẻ, cách nhau ít nhất 30 giây.
   - Không đặt thẻ khi đang chạy phụ đề tiếng gốc.
 - **Phụ đề tiếng gốc**: chữ trắng, nền đen mờ, giữa phía dưới. Lần đầu xuất hiện ghi tên người nói và năm.
-- **Nhãn trên ảnh tư liệu**: chữ nhỏ Menlo ở góc dưới trái khi ảnh chụp ở thời điểm khác lời đang kể (ví dụ "Foto: 17. April 1970" trên ảnh khoang dịch vụ hỏng, khi lời đang kể vụ nổ ngày 13).
+- **Nhãn trên ảnh tư liệu**: chữ nhỏ IBM Plex Mono ở góc dưới trái khi ảnh chụp ở thời điểm khác lời đang kể (ví dụ "Foto: 17. April 1970" trên ảnh khoang dịch vụ hỏng, khi lời đang kể vụ nổ ngày 13).
 - **Không có chữ báo giọng tổng hợp trên hình** (Sếp chốt 2026-12-04). Nói rõ giọng tổng hợp bằng câu nói ở đầu tập và trong mô tả.
 - **Màu**: nền `#05080f`; xanh băng `#8fd3ff` cho thông tin; đỏ `#ff5a4f` cho nguy hiểm hoặc sai; trắng `#e9eef5`.
-- **Font trong video**: Avenir Next cho chữ chính, Menlo cho nhãn, Georgia nghiêng cho lời trích, ngoặc kép „…". Thumbnail dùng Barlow Condensed (`title-thumbnail-rules.md`).
-  - Phải kiểm giấy phép thương mại trước tập 1. Không rõ thì đổi sang font OFL tương đương.
+- **Font trong video** (Google Fonts, giấy phép OFL, dùng thương mại được, đủ chữ Đức ä ö ü ß và ngoặc kép „…“; Sếp chốt 2026-12-04):
+  - **Tên chương**: Barlow Condensed SemiBold, cùng họ font với thumbnail để nhận diện thống nhất.
+  - **Chữ chính trên thẻ, phụ đề tiếng gốc**: IBM Plex Sans (Medium cho dòng chính, Regular cho dòng phụ).
+  - **Nhãn** (thời điểm, nơi chốn, "KI-Illustration", "Symbolbild", tên vật trên sa bàn, số liệu): IBM Plex Mono.
+  - **Lời trích**: IBM Plex Serif Italic, ngoặc kép „…“.
+  - Lý do: họ IBM Plex mang chất kỹ thuật, hồ sơ và điện văn của ngành vũ trụ, hợp với giọng "điều tra quanh nhân chứng". Bản Mono gợi bản ghi điện văn NASA. Cả họ đồng bộ nét, đọc rõ trên điện thoại.
+  - Thay cho Avenir Next, Menlo, Georgia (font hệ điều hành, giấy phép thương mại chưa rõ).
 - Không dùng màu cam hoặc vàng hổ phách, thẻ "?" của Sternenakte, hay khuôn của Tiefe & Ferne.
 - Tư liệu cũ giữ màu gốc, phủ một lớp hạt nhẹ.
 - Độ dài cảnh: 3-6 giây ở đoạn kịch tính; 6-10 giây ở cảnh tư liệu dài, đoạn giải thích hoặc có tiếng gốc. Một tập 27 phút cần khoảng 200-400 cảnh video không lặp, nên kiểm kê kho tư liệu ngay khi chọn đề.
@@ -287,7 +295,7 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
   - Nền `#05080f`, lưới xanh băng mờ, máy quay đẩy chậm.
   - Vật thể đất sét trắng (ảnh AI qua 9router, nền trong suốt) hoặc hình vẽ bằng code.
   - Khung nét đứt xanh băng để chỉ hình dạng. Dấu X đỏ cho chỗ "không được".
-  - Nhãn tên vật ngắn, font Menlo, ví dụ KOMMANDOKAPSEL, MONDFÄHRE.
+  - Nhãn tên vật ngắn, font IBM Plex Mono, ví dụ KOMMANDOKAPSEL, MONDFÄHRE.
 - **Chuyển động** theo mốc từng từ:
   - Vật hiện ra đúng lúc lời nhắc tới.
   - Khung nét đứt hiện ở chữ chỉ hình dạng.
@@ -299,7 +307,7 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 ---
 
 ## C. Đóng gói và trang tập
-- **Tiêu đề và thumbnail** theo `title-thumbnail-rules.md` v4.3, làm bằng skill `dong-goi` (Sếp chốt 2026-12-04):
+- **Tiêu đề và thumbnail** theo `title-thumbnail-rules.md` v4.4, làm bằng skill `dong-goi` (Sếp chốt 2026-12-04):
   - **Giai đoạn 1, trước khi viết**: chốt góc kể, tiêu đề (từ 2-3 phương án), ý thumbnail. Xuất "phiếu lời hứa" để kịch bản trả đúng lời hứa.
   - **Giai đoạn 2, sau khi dựng**: dựng thumbnail thật từ đúng tư liệu đã dùng trong video. Đối chiếu tiêu đề với video thật.
   - **Giai đoạn 3, sau khi đăng**: sửa theo mục 2.4 của file luật.
@@ -340,7 +348,7 @@ Quellen
 Bild- und Tonmaterial
 - [kho lưu trữ + "gemeinfrei" (phạm vi công cộng) hoặc giấy phép]
 - [ảnh CC: tác giả, nguồn, giấy phép kèm link, "bearbeitet" (đã chỉnh sửa)]
-- Musik: YouTube Audio Library [bài có yêu cầu ghi công (CC BY): ghi tên bài, tác giả, giấy phép kèm link]
+- Musik: YouTube Audio Library (chỉ loại không cần ghi công)
 
 Zitate
 - „[nguyên văn]“ – [người nói], [nguồn, năm]
@@ -348,9 +356,7 @@ Zitate
 Transparenz
 Die Erzählstimme in diesem Video ist synthetisch erzeugt. [Einige Illustrationen wurden mit KI erstellt und sind keine historischen Aufnahmen.] Archivaufnahmen und Tondokumente stammen aus den oben genannten Originalquellen.
 
-Impressum: [link]
-
-Abonniert Raumzeugen, wenn ihr wissen wollt, wie es wirklich war.
+[KANAL: câu mời đăng ký của kênh được chọn, gắn lúc đăng]
 
 #[ChủĐềChính] #Raumfahrtgeschichte #[TổChức/NơiChốn]
 ```
@@ -366,7 +372,7 @@ Luật cho mô tả:
    - **[S]** Chỉ 14/54 video có chương. Đây là điểm khác biệt rẻ.
 5. **Quellen và Bild- und Tonmaterial bắt buộc** (hiến pháp Điều 3 mục 1, 2, 11). **[S]** Chỉ 19/54 video có mục nguồn rõ.
 6. **Transparenz bắt buộc** (hiến pháp Điều 3 mục 9): luôn nói rõ giọng tổng hợp. Thêm câu về ảnh AI khi tập có dùng. Khi đăng, kiểm mục "Veränderte oder synthetische Inhalte" (nội dung bị chỉnh sửa hoặc tổng hợp) trong YouTube Studio và bật nếu chính sách hiện hành yêu cầu.
-7. **Impressum**: có link ở mọi mô tả, ngoài link trong phần giới thiệu kênh (hiến pháp Điều 3 mục 11).
+7. **Mô tả trung lập về kênh** (hiến pháp Điều 7a): bản trong kho không có tên kênh. Câu mời đăng ký, tag tên kênh, link riêng của kênh (Impressum nếu kênh có) do người đăng gắn vào chỗ `[KANAL]`.
 8. **Đề thảm họa hoặc dính Quốc xã**: tránh từ ngữ gây sốc trong mô tả và tag (ví dụ tả thi thể, "KZ" hay "SS" làm từ khóa) để giảm rủi ro bị giới hạn quảng cáo. Nói sự thật bằng lời trung tính ("Unglück", "Zwangsarbeit").
 9. Lời mời đăng ký 1 câu, đặt cuối, dùng câu đã duyệt ở `channel-page.md`. Không hứa lịch đăng cố định khi chưa chạy ổn định.
 10. Link (danh sách phát, tập liên quan) để sau Transparenz, khi kênh đã có tập liên quan.
@@ -381,7 +387,7 @@ Luật cho mô tả:
   2. Thể loại: `#Raumfahrtgeschichte` hoặc `#Raumfahrt`.
   3. Tổ chức hoặc nơi chốn: `#NASA`, `#ESA`, `#Sowjetunion`, `#DDR`.
 - Hashtag phải đúng nội dung tập. Hashtag không liên quan là siêu dữ liệu gây hiểu lầm (chính sách spam của YouTube).
-- Hashtag tên kênh `#Raumzeugen`: chưa dùng mặc định. Xét lại sau khoảng 10 tập.
+- Hashtag tên kênh: chưa dùng mặc định (video trong kho trung lập về kênh).
 
 **Tag**:
 - **12-20 tag, tổng khoảng 200-350 ký tự** (YouTube giới hạn 500). **[S]** Trung vị ngách là 18 tag, khoảng 250 ký tự.
@@ -391,9 +397,10 @@ Luật cho mô tả:
   3. Thể loại tiếng Đức: "Raumfahrt Doku", "Weltraum Doku deutsch", "Raumfahrtgeschichte", "Dokumentation deutsch", "Archivaufnahmen".
   4. Góc Đức/Áo/Thụy Sĩ nếu có ("Spacelab D1", "DLR").
   5. Biến thể chính tả, phiên âm (Sojus/Soyuz, Koroljow/Korolev) và biến thể không umlaut (Jähn/Jaehn, Raumfähre/Raumfaehre).
-  6. "Raumzeugen".
+  6. Tên kênh: gắn lúc đăng, theo kênh được chọn.
 - **Cấm**: tên kênh đối thủ, từ không liên quan đến tập, từ giật tít, từ đang trend mà tập không nói tới.
-- Khi lấy được dữ liệu vidIQ, kiểm lượng tìm của 3-5 tag đầu bằng `vidiq_keyword_research` và ghi vào nhật ký tập. Không lấy được thì dùng thứ tự trên.
+- Khi lấy được dữ liệu vidIQ, kiểm lượng tìm của 3-5 tag đầu bằng `vidiq_keyword_research` và ghi vào nhật ký tập.
+- **Hết credit vidIQ** ở bất kỳ bước nào (la bàn, tag, chấm thumbnail): báo Sếp để Sếp xác nhận có bỏ qua bước đó được không. Không tự bỏ qua.
 
 **Gợi ý theo vùng đề** (điểm xuất phát, thay theo đề thật):
 | Vùng đề | Hashtag 2-3 | Tag thể loại và bối cảnh |
@@ -427,16 +434,14 @@ Bild- und Tonmaterial
 Transparenz
 Die Erzählstimme in diesem Video ist synthetisch erzeugt. Archivaufnahmen und Tondokumente stammen aus den oben genannten Originalquellen.
 
-Impressum: [link]
-
-Abonniert Raumzeugen, wenn ihr wissen wollt, wie es wirklich war.
+[KANAL]
 
 #Apollo13 #Raumfahrtgeschichte #NASA
 ```
-Tag: `Apollo 13, Apollo 13 Doku, Apollo 13 Unglück, Jim Lovell, Jack Swigert, Fred Haise, Gene Kranz, Mondlandefähre Aquarius, Raumfahrt Doku, Weltraum Doku deutsch, Raumfahrtgeschichte, Dokumentation deutsch, Archivaufnahmen, NASA, Raumzeugen` (15 tag, khoảng 260 ký tự). Câu nói nổi tiếng "Houston, we have a problem" chỉ được thêm làm tag nếu tập thật sự gỡ huyền thoại về câu nói này.
+Tag: `Apollo 13, Apollo 13 Doku, Apollo 13 Unglück, Jim Lovell, Jack Swigert, Fred Haise, Gene Kranz, Mondlandefähre Aquarius, Raumfahrt Doku, Weltraum Doku deutsch, Raumfahrtgeschichte, Dokumentation deutsch, Archivaufnahmen, NASA, [tên kênh]` (15 tag, khoảng 260 ký tự). Câu nói nổi tiếng "Houston, we have a problem" chỉ được thêm làm tag nếu tập thật sự gỡ huyền thoại về câu nói này.
 
 ### C.2 Cài đặt khi đăng (YouTube Studio)
-**Trước tập 1**: xác minh kênh (bằng số điện thoại) và bật tính năng trung cấp và nâng cao (Erweiterte Funktionen). Kênh chưa xác minh không đăng được video dài hơn 15 phút và không dùng được thumbnail tự làm. Kiểm lại điều kiện hiện hành của YouTube.
+**Mỗi kênh, trước video đầu tiên**: xác minh kênh (bằng số điện thoại) và bật tính năng trung cấp và nâng cao (Erweiterte Funktionen). Kênh chưa xác minh không đăng được video dài hơn 15 phút và không dùng được thumbnail tự làm. Kiểm lại điều kiện hiện hành của YouTube.
 
 | Mục | Cài đặt | Lý do |
 |---|---|---|
@@ -452,7 +457,7 @@ Tag: `Apollo 13, Apollo 13 Doku, Apollo 13 Unglück, Jim Lovell, Jack Swigert, F
 
 ### C.3 Kiểm metadata tự động trước khi đăng
 Chạy script trên bản mô tả và danh sách tag, ghi kết quả vào nhật ký tập:
-- Có đủ các mục bắt buộc: chương bắt đầu 0:00 và có từ 3 chương, Quellen, Bild- und Tonmaterial, Transparenz, Impressum.
+- Có đủ các mục bắt buộc: chương bắt đầu 0:00 và có từ 3 chương, Quellen, Bild- und Tonmaterial, Transparenz, chỗ `[KANAL]`. Bản trong kho không chứa tên kênh nào.
 - Câu hỏi lớn hoặc ý chính của dòng 1 nằm trọn trong 150 ký tự đầu của mô tả (đo theo ký tự, không cắt theo dấu chấm, vì ngày tháng và số tiếng Đức có dấu chấm). Không trùng 30 ký tự đầu của tiêu đề. Không có emoji.
 - Số hashtag từ 2 đến 5, tất cả nằm sau phần Transparenz.
 - Số tag từ 12 đến 20, tổng dưới 500 ký tự. Không có tên kênh đối thủ.
@@ -472,22 +477,31 @@ Chạy script trên bản mô tả và danh sách tag, ghi kết quả vào nh�
 ---
 
 ## D. Vận hành
-- **Lịch sản xuất**:
-  1. La bàn đề xuất 3-5 đề đã xếp hạng → **Sếp chọn đề**.
+- **Lịch sản xuất** (các cổng duyệt của Sếp sẽ quy định cùng trình tạo video nhiều agent; hiến pháp Điều 8):
+  1. La bàn đề xuất đề đã xếp hạng → chọn đề.
   2. Kiểm kê kho tư liệu (số phút video dùng được, tiếng gốc, chỗ phải dùng ảnh AI) và `dong-goi` giai đoạn 1 (góc kể, tiêu đề, phiếu lời hứa).
-  3. Kịch bản và `facts.md`, kèm bản lược tiếng Việt → **Sếp duyệt ý**.
+  3. Kịch bản và `facts.md`, kèm bản lược tiếng Việt.
   4. Script kiểm (A.9) → TTS → `edl.json` → dựng.
   5. `dong-goi` giai đoạn 2: thumbnail thật.
-  6. Gemini duyệt → điền **bảng kiểm hiến pháp** (hiến pháp Điều 9) → đăng riêng tư chờ kiểm Content ID → công khai.
-  - **Mục tiêu: một tập 22-26 phút trong 2-4 ngày; nhóm 15-20 phút nhanh hơn** khi bộ mẫu Remotion đã chạy ổn, để kịp sóng (la bàn).
-  - Các tập đầu có thể lâu hơn trong lúc dựng bộ mẫu. Ghi số ngày thực tế của từng bước vào nhật ký để rút ngắn dần.
-- **Gemini 4 duyệt** bản 480p:
+  6. Gemini 4 Neon duyệt → điền **bảng kiểm hiến pháp** (Điều 9) → đóng **gói đăng** → ghi vào **sổ kho**.
+  - **Sản lượng**: nhắm khoảng 1 tập mỗi ngày (hiến pháp Điều 7). Các khâu chạy song song giữa nhiều tập.
+- **Kho video** (hiến pháp Điều 7a):
+  - Mã tập dùng chung cho cả kho: `E001-<đề-ngắn>` (ví dụ `E001-apollo13`), tăng dần, không phụ thuộc kênh.
+  - Gói đăng nằm ở `episodes/<mã>/goi-dang/` (trên máy, không đưa lên GitHub, sao lưu lên Drive):
+    - Video thành phẩm.
+    - Thumbnail (các phương án).
+    - `metadata.md`: tiêu đề (2-3 phương án), mô tả có chỗ `[KANAL]`, hashtag, tag, chương.
+    - Phụ đề `.srt` tiếng Đức.
+    - Bảng nguồn và bằng chứng giấy phép.
+    - Nhật ký tập, có bảng kiểm Điều 9 đã điền.
+  - **Sổ kho** `docs/kho.md` (đưa lên GitHub): mỗi tập một dòng gồm mã, đề, nhóm độ dài, ngày xong, trạng thái (trong kho / đã giao kênh X / đã đăng ngày…), link Drive. Mỗi video chỉ giao cho một kênh.
+  - Khi đăng (Sếp hoặc người được giao): gắn phần `[KANAL]`, cài đặt theo C.2, đăng riêng tư chờ kiểm Content ID rồi mới công khai.
+- **Gemini 4 Neon duyệt** bản 480p (người duyệt tiếng Đức duy nhất, không có người bản ngữ):
   - Dạng dài cắt thành 3 đoạn khoảng 9-10 phút, mỗi đoạn gửi kèm toàn bộ kịch bản.
   - Gemini soi: ảnh sai thời đại (kể cả ảnh AI), khớp hình với lời, lỗi đọc, đơn vị, tên riêng.
   - Chạy không tương tác thì đưa nội dung file thẳng vào lời nhắc.
-- **Pháp lý trước khi công khai** (hiến pháp Điều 3 mục 11): Impressum có link trong phần giới thiệu kênh từ trước tập 1 (§5 DDG). Đăng chế độ riêng tư, chờ YouTube kiểm Content ID xong mới công khai.
 - **Khiếu nại Content ID nhầm** với tư liệu phạm vi công cộng: phản đối, kèm link nguồn NASA hoặc NARA trong bảng nguồn của tập.
-- **Nhật ký tập** `research/<mã tập>/log.md`:
+- **Nhật ký tập** `episodes/<mã>/goi-dang/log.md`, bản sao chữ ở `research/<mã>/log.md`:
   - Sóng đã bám (theo la bàn).
   - Kiểu cấu trúc.
   - Điều mới của tập.
@@ -520,6 +534,12 @@ Chạy script trên bản mô tả và danh sách tag, ghi kết quả vào nh�
 | 2026-12-04 | Test Apollo 13 (58 giây, 3 bản) | Sa bàn, tiếng gốc, nhạc tự hạ và tắt đúng lúc, SFX gắn cảnh | Dễ hiểu và giữ chân hơn bản chỉ có tư liệu và nhạc | Gemini so cạnh nhau: B 8,5 / A 7,0 / C 5,5; chấm riêng gần như ngang nhau | Sếp duyệt B làm mặc định (B.1-B.3) |
 
 ## Lịch sử sổ tay
+- 1.9 (2026-12-04): theo quyết định của Sếp sau rà soát tổng thể:
+  - Nhãn "KI-Illustration" chỉ cho ảnh AI trông như thật (góc trên phải, độ mờ 70%).
+  - Font IBM Plex + Barlow Condensed (OFL).
+  - Kho video, mã tập, gói đăng, sổ kho; mô tả trung lập về kênh (`[KANAL]`); sản lượng khoảng 1 tập/ngày.
+  - Bỏ Impressum khỏi quy trình; cổng duyệt quy định sau.
+  - Gom chuẩn mật độ tiếng gốc về một chỗ; ngân sách thẻ trỏ về `card-rules.md`.
 - 1.8 (2026-12-04): nâng cấp C, Gemini QC 8,5/10 rồi sửa (mẫu Apollo 13 bớt nói quá, câu hỏi nằm trong 150 ký tự đầu, Aufnahmeort, xác minh kênh để đăng video trên 15 phút, tiêu chí bật nhãn AI, vị trí đính chính):
   - Gợi ý hashtag và tag theo vùng đề, kèm một mẫu mô tả đã điền.
   - Thêm C.2 cài đặt khi đăng, C.3 kiểm metadata tự động, C.4 cập nhật và đính chính sau khi đăng.

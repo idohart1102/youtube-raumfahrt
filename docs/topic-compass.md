@@ -1,5 +1,5 @@
 # La bàn đề tài Raumzeugen
-Bản 1.5, 2026-12-04. Đây là **tầng 3** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
+Bản 1.6, 2026-12-04. Đây là **tầng 3** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
 
 La bàn **chỉ hướng, không chốt đề**. Sếp chọn đề từ danh sách đề xuất đã xếp hạng. Mọi đề phải nằm trong lời hứa của kênh (hiến pháp Điều 1) và không phạm Điều 3.
 
@@ -22,7 +22,7 @@ Căn cứ:
 5. **Phải có góc mới.** Cùng đề với video khác thì phải có điều họ chưa kể (hiến pháp Điều 3 mục 10).
 6. **vidIQ là nguồn dữ liệu chính khi lấy được.** Không lấy được thì dùng nguồn khác (tin tức, lịch sự kiện), và ghi rõ đề xuất đó không có số vidIQ.
 
-**Khi nào chạy la bàn**: trước mỗi tập mới, và bất cứ khi nào Sếp yêu cầu. Kết quả ghi vào `research/sóng-<ngày>.md` để lần sau so được sóng nào còn sống.
+**Khi nào chạy la bàn**: với nhịp khoảng 1 tập/ngày, quét sóng mỗi ngày hoặc theo lô (đề xuất cho vài ngày một lần), và bất cứ khi nào Sếp yêu cầu. Hết credit vidIQ thì báo Sếp xác nhận có dùng nguồn dự phòng thay thế được không. Kết quả ghi vào `research/sóng-<ngày>.md` để lần sau so được sóng nào còn sống.
 
 ## 2. Quy trình tìm và xếp hạng đề
 ### Bước 1. Quét sóng theo thứ tự thời gian
@@ -69,9 +69,9 @@ Khi chọn giữa các sóng, **xét độ mới trước, rồi xét đà**. M�
 ### Bước 3. Lọc
 Đề phải qua cả 4 điều:
 1. Nằm trong lời hứa: chuyện có thật của ngành vũ trụ (hiến pháp Điều 1).
-2. Có kho video hợp pháp đủ cho khoảng 80% thời lượng. Chỗ thiếu thì lấp bằng ảnh tư liệu, đồ họa, ảnh AI có nhãn (hiến pháp Điều 3 mục 3).
+2. Có kho video hợp pháp đủ cho khoảng 80% thời lượng. Chỗ thiếu thì lấp bằng ảnh tư liệu, đồ họa, ảnh AI theo hiến pháp Điều 3 mục 3.
 3. Có câu hỏi lớn và một nhân vật để thương (`craft-playbook.md` A.4).
-4. Không trùng đề đã làm. Không trùng góc đã bão hòa: trong 6 tháng có hơn 3 video tiếng Đức vượt trội cùng góc kể thì phải đổi góc.
+4. Không trùng đề đã làm, tính trên **toàn kho** (`docs/kho.md`), không chỉ trên một kênh. Không trùng góc đã bão hòa: trong 6 tháng có hơn 3 video tiếng Đức vượt trội cùng góc kể thì phải đổi góc.
 
 ### Bước 4. Tìm góc mới
 - Xem các video cùng đề đang có (vidIQ outliers, `seedVideoId`). Ghi họ đã kể gì.
@@ -87,7 +87,7 @@ Mỗi lần đề xuất, đưa Sếp **3-5 đề đã xếp hạng**. Mỗi đ�
 
 ```
 #1 [Tên đề] – điểm [x/10]
-Tiêu đề tạm (theo title-thumbnail-rules.md v4.2, chốt sau bằng dong-goi): …
+Tiêu đề tạm (theo title-thumbnail-rules.md v4.4, chốt sau bằng dong-goi): …
 Có số vidIQ: có / không (nếu không, ghi nguồn khác đã dùng)
 Sóng đang bám:
   - Tên sóng: …   Loại: tin tức / đề tài / đoán trước   Khung: 1 ngày / 3 ngày / 1 tuần / 2 tuần / 1 tháng
@@ -155,6 +155,7 @@ Dùng để biết mình đang đứng ở đâu, và để thêm từ khóa qu�
 - Tin tức không có câu chuyện lịch sử đi kèm.
 
 ## Lịch sử la bàn
+- 1.6 (2026-12-04): chống trùng đề trên toàn kho; nhịp quét theo sản lượng khoảng 1 tập/ngày; hết credit vidIQ thì báo Sếp; sửa tham chiếu ảnh AI và luật tiêu đề v4.4.
 - 1.5 (2026-12-04): độ dài 15-30 phút theo hiến pháp 4.4: phiếu ghi nhóm độ dài và số bậc câu hỏi; điểm "kịp sóng" tính theo nhóm độ dài.
 - 1.4 (2026-12-04): vá sau vòng chấm 2: ô bằng chứng có nhánh riêng cho sóng đoán trước; thêm Google Trends vào nguồn dự phòng.
 - 1.3 (2026-12-04): nâng cấp theo đánh giá Gemini:

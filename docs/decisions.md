@@ -1,10 +1,13 @@
 # Quyết định
 
+## Cách đọc
+Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quyết định trước** khi cùng nói về một việc. Bảng hiện hành luôn nằm trong hiến pháp (`channel-dna.md`), sổ tay, la bàn và các file luật, không nằm ở các dòng cũ dưới đây. Các dòng đã bị thay có nhãn "(đã thay)".
+
 ## Đã chốt
 - 2026-12-03: Sếp chốt ngách Raumfahrt-Geschichte. Mở dự án `8. niche Raumfahrt` (tên tạm). Trong Orca, repo đặt tên 2.10 vì 2.8 là repo Nghiên cứu chung và 2.9 dành cho Marken.
 - 2026-12-03: Video tư liệu là ưu tiên số 1. Cắt một nguồn thành nhiều cảnh, hạn chế lặp (Sếp yêu cầu sau khi xem video thử bản 1-3, "như slide trình chiếu").
 - 2026-12-03: Ảnh minh họa AI tạo qua 9router.
-- 2026-12-03: Quy tắc thẻ trên hình theo `card-rules.md` (5 tiêu chí đắt giá, ngân sách, mỗi hồi tối đa 1 thẻ, thẻ không chép lời đọc).
+- 2026-12-03: Quy tắc thẻ trên hình theo `card-rules.md` (5 tiêu chí đắt giá, ngân sách, mỗi hồi tối đa 1 thẻ, thẻ không chép lời đọc). (đã thay: ngân sách và mật độ theo nhóm độ dài, 2026-12-04)
 - 2026-12-03: Giọng Konrad + `eleven_v3` (Gemini 4 chấm cao nhất trong 3 giọng × 3 model, xem nghiên cứu giọng ở repo Nghiên cứu chung `reports/2026-12-03-giong-mau/`).
 
 - 2026-12-04: Sếp duyệt **nguyên tắc tiêu đề và thumbnail** `docs/title-thumbnail-rules.md` v4.2.
@@ -12,7 +15,7 @@
   - Điểm chính:
     - Chọn góc trước khi đóng gói. Áp cho 30 tập đầu: có tên neo lớn, móc DACH gắn biến cố, hoặc thiên thể quen thuộc kèm tư liệu hiếm.
     - Có 9 khuôn tiêu đề, chỉ được lặp sau 2 tập khác khuôn.
-    - Thumbnail dùng ảnh lưu trữ thật, chữ trắng và xanh băng, nhãn thời điểm font Menlo, 3 bố cục xoay vòng.
+    - Thumbnail dùng ảnh lưu trữ thật, chữ trắng và xanh băng, nhãn thời điểm font Menlo (đã thay: IBM Plex Mono, 2026-12-04), 3 bố cục xoay vòng.
     - Điểm vidIQ dưới 80 thì sửa, từ 85 thì dừng. Điểm này không đoán được view.
     - Câu trích thật chỉ dùng làm móc khi biến cố không có người chết.
   - Đổi file này phải hỏi Sếp.
@@ -83,8 +86,31 @@
   - Ngân sách thẻ: video 15-20 phút tối đa khoảng 13 thẻ, video 22-30 phút tối đa khoảng 18 thẻ.
   - Thay độ dài "25-30 phút" ở các mục trên.
 
+- 2026-12-04: Sếp chốt sau **rà soát tổng thể** (`research/audit-2026-12-04/tong-ra-soat.md`), thành hiến pháp 4.5, sổ tay 1.9, la bàn 1.6:
+  1. **Impressum**: bỏ khỏi quy trình sản xuất, Sếp tự xử lý ở cấp tài khoản.
+  2. **Ảnh AI**:
+     - Ảnh AI **trông như ảnh thật** trong video có nhãn nhỏ "KI-Illustration" ở góc màn hình, độ mờ khoảng 70%.
+     - Ảnh AI kiểu minh họa không cần nhãn.
+     - Thumbnail không ghi nhãn.
+     - Luôn nói rõ trong mô tả.
+     - Điều này thay quyết định "bỏ mọi chữ ghi AI trên hình" cùng ngày ở trên.
+  3. **Giấy phép CC BY-SA**: giữ như luật hiện hành.
+  4. **Font video**: Google Fonts, giấy phép OFL. Barlow Condensed cho tên chương; IBM Plex Sans, Mono, Serif cho thẻ, nhãn và lời trích. Nhãn thumbnail đổi từ Menlo sang IBM Plex Mono.
+  5. **Cổng duyệt**: quy định sau, cùng trình tạo video nhiều agent (mỗi agent một model).
+  6. **Sản lượng và kho**:
+     - Nhắm khoảng 1 tập/ngày.
+     - Video vào kho kèm gói đăng. Sếp lấy ra, chọn 1 trong 2-3 kênh của ngách và lịch đăng.
+     - Video và metadata trung lập về kênh (chỗ `[KANAL]`).
+     - Mỗi video chỉ đăng trên một kênh.
+     - Sổ kho ở `docs/kho.md`. Mã tập dạng `E001-<đề>`.
+  7. **Tài sản kênh**: làm lại logo và banner. Kênh 1 là Raumzeugen.
+  8. **Shorts**: chưa làm.
+  9. **Hết credit vidIQ**: báo Sếp xác nhận có bỏ qua bước được không, không tự bỏ qua.
+  10. **Duyệt tiếng Đức**: không có người bản ngữ. Gemini 4 Neon nghe lại và duyệt.
+  11. **Giọng đọc**: giữ Konrad như đã duyệt.
+  - Không làm video thí điểm.
+
 ## Đang chờ
-- Giọng đọc: giữ Konrad (đang áp dụng, có nói rõ là giọng tổng hợp) hay thuê người đọc tiếng Đức cho dạng dài.
-- Thông tin pháp nhân cho Impressum.
-- Bản 5 video Laika theo quy tắc thẻ mới, hoặc làm video thử với một đề Sếp chọn từ la bàn.
-- Nguồn nhạc nền, giấy phép font, bộ mẫu Remotion.
+- Cổng duyệt từng bước (cùng trình tạo video nhiều agent).
+- Logo và banner làm lại; tên các kênh 2-3 của ngách.
+- Bộ mẫu Remotion dùng chung, khung file cho mỗi tập, các script kiểm (A.9, C.3, tỉ lệ video).

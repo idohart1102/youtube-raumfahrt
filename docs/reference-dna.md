@@ -254,7 +254,7 @@ Mổ ngày 04/12 bằng vidIQ (số theo ngày, transcript, 40 bình luận top,
   - Mars 3 (35k): máy móc, Liên Xô, ít người biết.
   - SpaceX (1,3k): chuyện công ty và Elon Musk, ai cũng đã nghe. Thumbnail khác phong cách. Tiêu đề đặt trong ngoặc kép.
   - Kết luận: **chuyện có nhân vật để thương (con vật, con người, chiếc máy được nhân cách hóa) thắng chuyện kỹ thuật hoặc công ty.**
-- **Khuôn kịch bản chung cho kênh mình** (diễn đạt lại, khoảng 10-12 phút, khoảng 1.500 chữ):
+- **Khuôn kịch bản chung cho kênh mình** (lịch sử, đã thay bởi `docs/craft-playbook.md` A; diễn đạt lại, khoảng 10-12 phút, khoảng 1.500 chữ):
   1. **Khoảnh khắc mở** (0-45 giây): một cảnh có ngày giờ và con số, một chi tiết ngược kỳ vọng, rồi một câu hỏi treo tới cuối video.
   2. **Ai, vì sao** (khoảng 20%): người hoặc vật đứng sau sứ mệnh, chèn góc Đức, Áo, Thụy Sĩ ngay ở đây.
   3. **Cơ chế** (khoảng 8%): giải thích điều cần hiểu bằng một phép so sánh đời thường.

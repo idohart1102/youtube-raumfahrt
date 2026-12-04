@@ -1,5 +1,5 @@
 # Hiến pháp kênh Raumzeugen
-Bản 4.4, Sếp duyệt 2026-12-04 (4.3: bỏ chữ ghi AI trên hình, nói rõ AI ở lời nói, mô tả và nhãn YouTube; 4.4: độ dài 15-30 phút, mức chuẩn 22-26 phút). Bản này thay DNA 3.1 (bản cũ lưu ở `research/niche-dna-2026-12-04/channel-dna-v3.1-luu.md`).
+Bản 4.5, Sếp duyệt 2026-12-04 (4.3: bỏ chữ ghi AI trên hình; 4.4: độ dài 15-30 phút, mức chuẩn 22-26 phút; 4.5: nhãn nhỏ cho ảnh AI trông như thật, kho video cho nhiều kênh, Impressum ngoài quy trình). Bản này thay DNA 3.1 (bản cũ lưu ở `research/niche-dna-2026-12-04/channel-dna-v3.1-luu.md`).
 
 Mọi việc của kênh tuân theo văn bản này: chọn đề, viết, dựng, đóng gói, đăng. Hiến pháp chỉ quy định **những gì kênh hứa và những gì không bao giờ được làm**. Còn **làm thế nào** thì để cho sáng tạo, có sổ tay tay nghề dẫn đường.
 
@@ -24,15 +24,15 @@ Vi phạm một điều là không đăng. Các điều này tương ứng với
 3. **Video thật là nền.**
    - Video tư liệu chuyển động chiếm ít nhất khoảng 80% thời lượng.
    - Phần còn lại là ảnh tư liệu, đồ họa, và ảnh AI khi không tìm được tư liệu.
-   - Ảnh AI không ghi chữ trên hình; nói rõ ở mô tả video (mục 9).
+   - Ảnh AI **trông như ảnh thật** trong video có nhãn nhỏ "KI-Illustration" (minh họa AI) ở góc màn hình, độ mờ khoảng 70%. Ảnh AI kiểu minh họa (không giống ảnh chụp) không cần nhãn. Thumbnail không ghi nhãn (Sếp chốt 2026-12-04).
 4. **Đúng thời đại.** Hình khớp năm và sự vật được nhắc. Hình chỉ minh họa thì ghi "Symbolbild".
 5. **Tôn trọng người chết.** Không phô cảnh. Không phát âm thanh ghi lại lúc tổ bay tử nạn. Không dùng nạn nhân làm mồi câu view.
 6. **Đề dính Quốc xã** (V2, Peenemünde, von Braun) phải kể kèm phê phán rõ ràng.
 7. **Không giật tít sai sự thật.** Tiêu đề và thumbnail hứa gì thì video phải trả đúng (`docs/title-thumbnail-rules.md`).
 8. **Không chép đối thủ**: lời, tiêu đề, hình, thumbnail, bảng màu, khuôn câu đặc trưng của đối thủ. Ví dụ cụ thể được cập nhật ở sổ tay A.1 mục 7.
-9. **Minh bạch về AI**: luôn nói rõ cho khán giả biết giọng kể là giọng tổng hợp và có dùng ảnh AI. **Không đặt chữ ghi AI trên hình** (Sếp chốt 2026-12-04). Nói rõ bằng câu nói ở đầu tập và dòng trong mô tả video; bật nhãn nội dung tổng hợp của YouTube khi chính sách yêu cầu. Cách làm mặc định ở sổ tay A.4, B.1 và C.
+9. **Minh bạch về AI**: luôn nói rõ cho khán giả biết giọng kể là giọng tổng hợp và có dùng ảnh AI. Trên hình chỉ có nhãn "KI-Illustration" cho ảnh AI trông như thật (mục 3); không có chữ báo giọng tổng hợp trên hình. Nói rõ bằng câu nói ở đầu tập và dòng trong mô tả video; bật nhãn nội dung tổng hợp của YouTube khi chính sách yêu cầu. Cách làm mặc định ở sổ tay A.4, B.1 và C.
 10. **Mỗi tập khác tập trước** ở câu chuyện, cách kể, hình ảnh. Mỗi tập có ít nhất một góc kể, nhân chứng hoặc tư liệu khác với các video tiếng Đức dẫn đầu cùng đề. Ghi điều đó trong nhật ký tập.
-11. **Đủ pháp lý trước khi công khai**: tuân thủ luật Đức (Impressum, ghi công giấy phép) và luật bản quyền của YouTube. Quy trình ở sổ tay D.
+11. **Đủ pháp lý về bản quyền**: ghi công giấy phép đầy đủ, tuân thủ luật bản quyền của YouTube. Impressum do Sếp xử lý ở cấp tài khoản kênh, nằm ngoài quy trình sản xuất (Sếp chốt 2026-12-04).
 
 ## Điều 4. Vùng tự do sáng tạo
 Những gì dưới đây **không bị hiến pháp quy định**, chỉ cần không phạm Điều 3:
@@ -73,14 +73,21 @@ Khi hai văn bản mâu thuẫn, tầng trên thắng:
     - 15-20 phút: một thí nghiệm, một chi tiết lạ, một quyết định, hoặc sóng nóng cần làm nhanh.
     - 22-26 phút (chuẩn): một sự cố có nhân vật, có điều tra, có hệ quả.
     - 27-30 phút: chuyện lớn, kho tư liệu rất dày, nhiều tầng.
+- **Sản lượng**: nhắm khoảng 1 tập mỗi ngày.
+
+## Điều 7a. Kho video và nhiều kênh
+- Tập làm xong đi vào **kho** kèm gói đăng (sổ tay D). **Sếp lấy từ kho, chọn kênh và lịch đăng.** Ngách có thể có 2-3 kênh, kênh 1 là Raumzeugen.
+- Video và metadata trong kho **trung lập về kênh**. Tên kênh, câu mời đăng ký, tag tên kênh, màn hình kết gắn lúc đăng.
+- **Mỗi video chỉ đăng trên đúng một kênh.** Không đăng lại cùng một video hay bản cắt gần giống sang kênh khác (rủi ro nội dung trùng lặp, tái sử dụng).
+- Mọi kênh lấy video từ kho đều theo hiến pháp này. Điều 3 mục 10 (mỗi tập khác tập trước) áp cho toàn kho, không chỉ từng kênh.
 
 ## Điều 8. Vai trò
-- **Sếp**: chọn đề từ danh sách đề xuất; duyệt bản lược tiếng Việt của kịch bản; duyệt sửa hiến pháp; quyết định cuối cùng.
-- **Claude**: quét sóng và đề xuất đề; nghiên cứu, kiểm dữ kiện; viết kịch bản; tìm tư liệu; dựng; đóng gói; ghi nhật ký và đo số liệu.
-- **Gemini 4**: người duyệt độc lập, không phải người dựng. Xem và nghe bản dựng trước khi đăng.
+- **Sếp**: chọn đề; lấy video từ kho, chọn kênh và lịch đăng; duyệt sửa hiến pháp; quyết định cuối cùng. **Các cổng duyệt từng bước sẽ được quy định cùng trình tạo video** (nhiều agent, mỗi agent một model).
+- **Claude** (và các agent sản xuất): quét sóng và đề xuất đề; nghiên cứu, kiểm dữ kiện; viết kịch bản; tìm tư liệu; dựng; đóng gói; ghi nhật ký và đo số liệu.
+- **Gemini 4 Neon** (`gemini-4-neon-high`): người duyệt độc lập, không phải người dựng. Xem và nghe bản dựng trước khi vào kho. Đây là người duyệt tiếng Đức duy nhất; kênh không có người bản ngữ duyệt (Sếp chốt 2026-12-04).
 
-## Điều 9. Bảng kiểm hiến pháp trước khi đăng
-Mỗi tập điền bảng này vào nhật ký tập. Một ô "không" là chưa được đăng.
+## Điều 9. Bảng kiểm hiến pháp trước khi vào kho
+Mỗi tập điền bảng này vào nhật ký tập. Một ô "không" là chưa được vào kho.
 | # | Câu hỏi | Có/Không |
 |---|---|---|
 | 1 | Mọi con số, ngày tháng, lời trích đều có nguồn trong `facts.md`? | |
@@ -91,9 +98,9 @@ Mỗi tập điền bảng này vào nhật ký tập. Một ô "không" là ch�
 | 6 | Đề dính Quốc xã có phê phán rõ? (ghi "không áp dụng" nếu không dính) | |
 | 7 | Tiêu đề và thumbnail hứa gì, video đã trả đúng? | |
 | 8 | Không có câu, khuôn câu, hình, bảng màu chép của đối thủ? | |
-| 9 | Đã nói rõ giọng tổng hợp và ảnh AI bằng lời và trong mô tả? Không có chữ ghi AI trên hình? Đã bật nhãn YouTube nếu chính sách yêu cầu? | |
+| 9 | Đã nói rõ giọng tổng hợp và ảnh AI bằng lời và trong mô tả? Ảnh AI trông như thật có nhãn "KI-Illustration"? | |
 | 10 | Tập này khác tập trước, và có ít nhất một góc kể, nhân chứng hoặc tư liệu khác với các video tiếng Đức dẫn đầu cùng đề (ghi trong nhật ký)? | |
-| 11 | Impressum có sẵn, đã qua kiểm Content ID ở chế độ riêng tư? | |
+| 11 | Gói đăng đủ (video, thumbnail, metadata trung lập kênh, bảng nguồn, phụ đề) và đã ghi vào sổ kho? | |
 
 ## Điều 10. Sửa hiến pháp
 - Chỉ Sếp sửa hiến pháp và các văn bản nêu ở luật 10 trong `AGENTS.md`.
