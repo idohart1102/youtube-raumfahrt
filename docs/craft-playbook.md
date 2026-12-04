@@ -1,0 +1,321 @@
+# Sổ tay tay nghề Raumzeugen
+Bản 1.4, 2026-12-04. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
+
+Cách dùng:
+- Mọi điều ở đây là **mặc định**. Làm khác thì theo **Điều 6 của hiến pháp**: có bằng chứng, hoặc khai báo thí nghiệm.
+- Những gì Điều 3 của hiến pháp quy định thì không nằm trong phạm vi sổ tay, và không được thí nghiệm.
+
+Căn cứ: 12 kịch bản đã mổ từ 9 kênh, gồm:
+- Video 12 phút: Nhện, Voyager.
+- Video 20-40 phút: Challenger 32 phút, Apollo 40 phút ×2, Duke 30 phút, SSTO 20 phút, Voyager 19-25 phút.
+
+Nghiên cứu nằm ở `research/niche-dna-2026-12-04/` (`script-dissections.md`, `style-reference-spinne.md`, `dna-validation.md`).
+
+Ký hiệu độ tin: **[D]** nhiều kênh, **[S]** tín hiệu mỏng, **[T]** ngoại suy chờ kiểm, **[Q]** quyết định thiết kế của mình.
+
+**Lưu ý chung [S]**: chấm mù 10 video cho thấy điểm kịch bản không dự đoán được view. Đề tài và đóng gói quyết định nhiều hơn. Tay nghề là **sàn chất lượng**: để kịch bản không làm hỏng một đề tốt.
+
+**Khán giả mình phục vụ** (từ bình luận và số liệu ngách, `audience-demand.md`):
+- **[S]** Phần lớn có vẻ là người lớn tuổi ở Đức, Áo, Thụy Sĩ. Họ kể kỷ niệm về năm 1969 và 1986, nhớ Sputnik và Voyager 1977, chịu xem video dài.
+- **[D]** Điều họ ghét nhất là giọng AI và ảnh AI ("KI-Slop", tức rác AI: khoảng 10 chuỗi bình luận ở 4 kênh). Tiếp theo là giật tít.
+- **[S]** Họ cũng ghét nhạc nền to, vào đề chậm, kể lặp, sai năm, sai đơn vị.
+- **[S]** Họ muốn: tiếng gốc có phụ đề, chiều sâu, góc Đức có thật (kể cả góc DDR, tức Đông Đức). Họ chấp nhận AI nếu "được nói trước".
+
+---
+
+## A. Kịch bản
+
+### A.1 Điều cần đạt trước khi chạy TTS
+1. Không xin đăng ký, like, bấm chuông trong lời đọc ở 2 phút đầu. **[S]** Bản chép thua 3k xin đăng ký ở 1:21.
+2. Xưng hô:
+   - Mặc định kể ngôi thứ ba.
+   - Gọi thẳng người xem bằng "ihr" (các bạn) 1-3 lần mỗi tập, gồm cả câu nói rõ giọng tổng hợp.
+   - Không xưng "Sie" (ngài). **[D]** 10/10 video thắng không xưng "Sie".
+3. Không lặp chương, không kể cùng một chuyện hai lần. **[S]**
+4. Bản địa hóa: hệ mét, °C, km/h, tên riêng đọc đúng (thử TTS trước).
+5. Tiêu đề hứa gì thì trả bằng một điều cụ thể trước mốc 75%. Con số trên tiêu đề phải xuất hiện trong 60 giây đầu.
+6. Câu đầu tiên đặt người xem vào giữa một cảnh. Không chào, không "Willkommen".
+7. **Khuôn câu của đối thủ cấm chép** (thuộc hiến pháp Điều 3 mục 8), kể cả khi thay vài chữ:
+   - "Damit hätte die Geschichte enden können." (Câu chuyện đáng lẽ đã có thể kết thúc ở đây.)
+   - "Und damit sind wir wieder bei der Szene vom Anfang." (Và thế là ta quay lại cảnh lúc đầu.)
+   - "Und ganz ehrlich…" (Và thật lòng mà nói…)
+   - "[X] ist nicht hier, weil … [X] ist hier, weil …" ([X] ở đây không phải vì…, mà vì…)
+   - "ein Name, den in Deutschland kaum jemand kennt" (một cái tên ở Đức hầu như không ai biết)
+   - "Die eigentliche Frage war also nicht mehr …, sondern …" (câu hỏi thật không còn là…, mà là…)
+   - Các khuôn tiêu đề trong `title-thumbnail-rules.md` 2.1 mục 9.
+8. Câu sáo bị cấm (giọng kênh giật tít):
+   - "Doch dann geschah etwas Unglaubliches" (rồi chuyện khó tin xảy ra).
+   - "Was dann passierte, ist unfassbar" (điều xảy ra sau đó không thể tin nổi).
+   - "Die Antwort wird euch schockieren" (câu trả lời sẽ khiến các bạn sốc).
+   - "Bleibt bis zum Ende dran" (hãy xem đến cuối).
+
+### A.2 Bản sắc giọng: khác Sternenakte ở đâu
+Giọng mặc định là giọng **người dẫn một cuộc điều tra điềm tĩnh**, đưa người xem tới gần các nhân chứng (tiếng gốc, tài liệu gốc, người trong cuộc).
+
+| | Sternenakte (tham chiếu tay nghề) | Raumzeugen |
+|---|---|---|
+| Nhân vật trung tâm | Con vật, đồ vật dễ thương | Con người ra quyết định dưới áp lực |
+| Chứng cứ | Lời kể lại, ảnh | Tiếng gốc, tài liệu gốc, trích có nguồn |
+| Sắc thái | Ấm, tinh nghịch | Ấm, chính xác, tiết chế. Hài rất ít |
+| Điểm nhấn kết | Hình ảnh thơ | Một câu nói thật, hoặc một hệ quả còn thấy hôm nay |
+
+### A.3 Giọng văn: tay nghề từng câu
+Lấy từ video nhiều view nhất của Sternenakte: "Spinne ins All" (con nhện lên vũ trụ), 679k view. Số đo ở `style-reference-spinne.md`.
+
+| # | Mặc định | Khoảng tham chiếu |
+|---|---|---|
+| 1 | Thì hiện tại kể chuyện (Präsens) cho diễn biến. Quá khứ cho đánh giá, phân tích, hậu chuyện | Video Nhện kể diễn biến ở Präsens suốt, kể cả đoạn năm 2011 |
+| 2 | Câu ngắn | Trung bình 8-10 chữ. Khoảng 1/4 số câu dài ≤5 chữ. Câu ≥20 chữ hiếm (Nhện: 8,6 chữ; 28% câu ≤5 chữ) |
+| 3 | Câu thông tin, rồi câu cụt chốt lại | "Sie tut es nicht." (Nó không làm.) |
+| 4 | Bộ ba: liệt kê ba vế để tạo nhịp | "Kein Muster, keine Speichen, keine Spirale." (Không hoa văn, không nan, không xoắn ốc.) |
+| 5 | Điệp khúc: một vế ngắn lặp ở 2 chỗ, gắn với nhân vật. Tối đa 1 điệp khúc mỗi đơn vị câu chuyện | "…Judith schon." (…Judith thì có.) |
+| 6 | Nhân vật có tên, có vai. Gọi tên thay đại từ. Người đã mất thì gọi tên thật, không đặt biệt danh | Tên nhân vật chính xuất hiện đều suốt tập |
+| 7 | So sánh đời thường: ít nhất 1 lần cho mỗi khái niệm kỹ thuật | Video thắng 10/10 có. Challenger dùng 4 lần: quả bóng, mỏ hàn, nút bít, máy bay chở khách |
+| 8 | Con số ít mà đắt, mỗi số kèm nghĩa của nó. Không chồng quá 2 con số trong một câu | "3.400 đề xuất, chỉ 25 được chọn" |
+| 9 | Hài khô, rất ít. Đề thảm họa: tối đa 1-2 chỗ và chỉ trước biến cố. Không bao giờ hài ở đoạn có nạn nhân | Nhện có 4-5 chỗ trong 12 phút. Raumzeugen ít hơn |
+| 10 | Giọng nói, không phải giọng văn viết. Câu hay mở bằng "Und", "Doch", "Dann", "Also" (và, nhưng, rồi, vậy). Lời bình của người kể 2-3 lần mỗi tập | |
+
+### A.4 Khung tập 25-30 phút
+Ghép hai nguồn:
+- **Tay nghề từng câu và nhịp nhỏ** lấy từ video Nhện.
+- **Khung lớn** lấy từ các video dài thắng. Gần với kênh mình nhất là **Challenger của Akte Ernstfall** (31:42, tư liệu NASA/NARA, 14 chương có tên, 51k view). Thêm Apollo 40 phút của Kosmos Archiv (71,5k và 49,8k).
+
+**Thang câu hỏi.** Mỗi tập có một câu hỏi lớn, chia thành **6-9 bậc** (dạng 25-30 phút, **[T]**).
+- Mỗi bậc được trả lời thì mở ra bậc sau, lớn hơn bậc trước.
+- Video Nhện có 4 bậc trong 12 phút.
+- Video Challenger đi từ "cô ấy là ai" → "vì sao không ai thấy" → "các kỹ sư tìm thấy gì" → "họ có biết mình ngồi trên cái gì không".
+
+Viết thang câu hỏi trước khi viết lời, ghi ở đầu kịch bản.
+
+**Chương.** **Khoảng 9-11 chương, trung bình 2,5-3 phút mỗi chương**, có tên ngắn và cụ thể ("Eis in Florida", tức băng ở Florida).
+- **[S]** Challenger có 14 chương, trung bình khoảng 2:15 mỗi chương.
+- Mỗi chương thường là một bậc câu hỏi hoặc một bước diễn biến, kết bằng **một câu móc cụ thể**. **[D]** 9/10 video thắng có câu móc cuối chương khoảng 2-3,5 phút một lần; Challenger có khoảng 10 lần trong 31 phút.
+
+**Các mốc của một tập 27 phút.** Đây là khung mặc định, các mốc nối tiếp nhau đủ 100%. Dời mốc theo kiểu cấu trúc ở A.6. Phần cơ chế và chương DACH **nằm bên trong** các đơn vị, không cộng thêm.
+| Mốc | % (phút ở bản 27) | Việc phải có | Căn cứ |
+|---|---|---|---|
+| Mở giữa cảnh | 0-3% (0:00-0:50) | Präsens. Một con số hoặc khoảnh khắc gây sốc. Nơi chốn, người hoặc vật trung tâm. **Cài chi tiết #1** | Challenger: "73 giây", cài ngày của bản ghi nhớ (2%). Nhện: 47 giây |
+| Đảo khung, câu hỏi lớn, câu nói rõ giọng tổng hợp | 3-8% (0:50-2:10) | Chuyển sang người và lý do đứng sau. Nêu câu hỏi lớn, hoặc 3 câu hỏi tập sẽ trả lời. Kết đoạn bằng 1 câu nói rõ giọng tổng hợp, viết mới cho mỗi tập | Nhện ở khoảng 13%. Apollo đưa ra 5 câu hỏi trong 2 phút đầu |
+| Con người và bối cảnh | 8-22% (2:10-6:00) | 1-3 nhân vật, mỗi người một chi tiết đời thường. **Cài chi tiết #2** | Challenger: tổ bay, mỗi người một chi tiết, cài "ô cửa sổ" (14%) |
+| Đơn vị 1: biến cố hoặc diễn biến chính | 22-37% (6:00-10:00) | Kể theo từng giây, từng bước. Cơ chế (so sánh đời thường) chen vào nơi cần. Kết bằng **kết thúc giả** hoặc một câu hỏi mới | Challenger: vụ nổ ở 31%; vòng chữ O "phồng như quả bóng" |
+| Đơn vị 2: điều tra, hồi tưởng | 37-63% (10:00-17:00) | Lần theo những cảnh báo và quyết định. Chương DACH (nếu có thật, khoảng 2 phút) chen đúng chỗ. **Trả cài #1**. Kết bằng một kết thúc giả mở sang đỉnh | Challenger trả ngày của bản ghi nhớ ở 54%; Spacelab D1, Oberpfaffenhofen |
+| Đỉnh hoặc lật lớn | 63-75% (17:00-20:15) | Khoảnh khắc quyết định, có chứng cứ (ưu tiên tiếng gốc). Mở ra điều người xem từng tin. Hợp chỗ để dùng "ihr" | **[D]** 7/10 video thắng lật trong khoảng 50-80%. Challenger 71%, Apollo 75% |
+| Hệ quả, cái giá con người | 75-85% (20:15-23:00) | Kể ngắn, tôn trọng. Gỡ huyền thoại #2. **Trả cài #2** | Challenger: gỡ "nổ như bom", trả "ô cửa sổ" |
+| Đơn vị 3: ý nghĩa | 85-94% (23:00-25:20) | Điều tra, phát hiện sau đó, người còn sống hôm nay | Thí nghiệm cốc nước đá của Feynman ở 86% |
+| Hậu chuyện | 94-96% (25:20-25:55) | Đến hôm nay | Challenger: Barbara Morgan bay năm 2007 |
+| Kết | 96-100% (25:55-27:00) | Lời kết dưới 30 giây, chậm lại, quay về hình ảnh mở đầu. Tiếp theo là màn hình ghi nguồn và màn hình kết (khoảng 20-30 giây), đã tính trong phần 2-2,5 phút không lời khi tính số chữ | Challenger kết bằng tờ ghi nhớ "đã viết, đã đọc, rồi cất vào hồ sơ" |
+
+**Hook: hai cách mặc định.**
+- **Ngắn** (30-60 giây): mở giữa cảnh, kết bằng một nhận định hoặc lời hứa. Hợp với đề một sự kiện. Challenger 37 giây, Nhện 47 giây.
+- **Dài** (95-140 giây): liệt kê nhiều điều lạ rồi đưa 3-5 câu hỏi. Hợp với đề lớn nhiều tầng như Apollo. **[S]** Video Apollo thắng của Kosmos Archiv có hook 95-135 giây. Khi dùng hook dài, mốc "đảo khung" dời tới khoảng 2:20-3:00 và câu nói rõ giọng tổng hợp vẫn phải xong trước 3:00.
+
+**Móc hiện tại.** **[D]** 8/10 video thắng có một trong các móc sau:
+- Mốc kỷ niệm.
+- Chương trình đang chạy (Artemis).
+- "Đồng hồ người còn sống" ("chỉ còn 4 người, đều ngoài 90").
+
+**Số chữ.** Tính ở khoảng 135 chữ/phút, đã gồm khoảng nghỉ. Trừ khoảng 2-2,5 phút cho tiếng gốc (tối đa khoảng 100 giây), màn hình ghi nguồn, màn hình kết.
+- **[S]** Nhện đọc 126 chữ/phút, Challenger khoảng 145. Kênh AI đọc 160-170 chữ/phút bị chê "lải nhải".
+- 25 phút: khoảng 3.050 chữ. 27 phút: khoảng 3.350. 30 phút: khoảng 3.750.
+- Konrad phải đo thật từ bản pilot.
+
+**Đề thiếu chất liệu**: không đủ 6 bậc câu hỏi thì làm ngắn hơn (hiến pháp Điều 7). Không kể chậm để kéo dài.
+
+### A.5 Nhịp giữ chân
+| Thiết bị | Mặc định cho 25-30 phút | Căn cứ |
+|---|---|---|
+| **Cú rẽ nhỏ** (Doch / Aber / allerdings, tức nhưng / tuy nhiên; đổi hướng; hé lộ) | Khoảng 30-60 giây một cú | Nhện khoảng 20 cú trong 11:47 |
+| **Câu móc cuối chương** | Mỗi chương một câu, cụ thể | Challenger khoảng 10 câu trong 31 phút |
+| **Câu hỏi thật** (có dấu "?") | 6-10 câu, mỗi câu là một bậc trong thang câu hỏi **[T]** | Nhện 4-5 câu trong 12 phút |
+| **Vòng mở bằng câu khẳng định** | Ưu tiên hơn câu hỏi | Nhện |
+| **Kết thúc giả** | 2-4 lần, đề thảm họa tối đa 2 lần **[T]** | Nhện 1 lần nói thẳng, 2 chỗ ngắt tương tự |
+| **Cài trước, trả sau** | 1-2 cặp | Challenger 2 cặp, video NASA không quay lại 2 cặp |
+| **Gỡ huyền thoại** | 1-2 lần khi đề có huyền thoại thật. Không tự dựng huyền thoại để gỡ | **[D]** 7/10 video thắng |
+| **Đổi sắc thái cảm xúc** | Khoảng 1-2 phút một lần | Nhện |
+| **Khoảng lặng** | 1-1,5 giây sau cú lật và trước câu kết | |
+
+### A.6 Kiểu cấu trúc: thực đơn, không phải khuôn
+Mặc định: hai tập liền nhau dùng hai kiểu khác nhau. Được tạo kiểu mới (K5, K6…); ghi vào đây khi đã dùng.
+
+| Kiểu | Hợp với | Xương sống | Mốc dời so với A.4 |
+|---|---|---|---|
+| **K1 Đếm ngược** | Thảm họa | Phút trước biến cố → biến cố → điều tra những cảnh báo bị bỏ qua → điều đã thay đổi | Biến cố sớm (25-35%), lật ở phần điều tra. Hài tối đa 1-2 chỗ, chỉ trước biến cố |
+| **K2 Giải cứu** | Suýt hỏng (Apollo 13, Gemini 8, cứu Skylab) | Sự cố → 3-4 vấn đề nối tiếp, mỗi vấn đề một lời giải → lời giải cuối → người trong cuộc hôm nay | Mỗi vấn đề là một bậc câu hỏi. Đỉnh ở lời giải cuối |
+| **K3 Câu hỏi lớn** | Chuyện vì sao, thí nghiệm lạ | Câu hỏi → các bậc câu hỏi lớn dần → câu trả lời thật → điều nó nói về thế giới của người xem | Giống video Nhện nhất, nên soát kỹ A.1 mục 7 |
+| **K4 Chân dung** | Con người, góc DACH | Một khoảnh khắc của nhân vật → đời trước sứ mệnh → sứ mệnh → biến cố → người đó sau này | Thang câu hỏi xoay quanh lựa chọn của nhân vật |
+
+### A.7 Đoạn mẫu giọng Raumzeugen
+Kiểu K2, đề Apollo 13, khoảng 50 giây. Đoạn này viết để minh họa giọng; **phải kiểm dữ kiện trong `facts.md` trước khi dùng thật**.
+
+> Montagabend in Houston, der 13. April 1970. Apollo 13 ist seit fast 56 Stunden unterwegs. Die Erde liegt mehr als 300.000 Kilometer hinter ihr. Die Crew hat gerade eine Fernsehübertragung beendet. Kaum ein Sender hat sie gezeigt. Der Flug zum Mond ist Routine geworden. Dann kommt aus Houston eine kleine Bitte. Jack Swigert soll die Tanks umrühren. Er legt die Schalter um. Eineinhalb Minuten lang passiert nichts. Dann ein Knall. Das Raumschiff ruckt. Auf den Anzeigen fällt ein Wert nach dem anderen. Swigert funkt nach unten.
+> `[O-TON: Apollo 13 Air-to-Ground, Swigert | DE: „Okay, Houston, wir hatten hier ein Problem."]`
+> Drei Männer. Ein Raumschiff, das seinen Sauerstoff verliert. Und fast vier Tage bis nach Hause.
+
+Dịch ý: Tối thứ Hai theo giờ Houston, 13/4/1970. Apollo 13 đã bay gần 56 giờ, Trái Đất đã ở xa phía sau hơn 300.000 km. Tổ bay vừa xong một buổi truyền hình mà hầu như không đài nào phát, vì bay lên Mặt Trăng đã thành chuyện thường. Rồi Houston nhờ một việc nhỏ: Jack Swigert khuấy các bình chứa. Anh gạt công tắc. Một phút rưỡi không có gì. Rồi một tiếng nổ. Con tàu giật mạnh. Trên màn hình, chỉ số này đến chỉ số khác tụt xuống. Swigert gọi về mặt đất. *(tiếng gốc: "Okay, Houston, chúng tôi vừa gặp sự cố ở đây.")* Ba người. Một con tàu đang mất oxy. Và gần bốn ngày nữa mới về tới nhà.
+
+### A.8 Viết quanh tiếng gốc
+- Đánh dấu trong kịch bản: `[O-TON: nguồn, mốc giờ | phụ đề DE: "…"]`.
+- Trước đoạn tiếng gốc: nói ai đang nói, trong hoàn cảnh nào.
+- Sau đoạn tiếng gốc: nói ý nghĩa của câu đó, không dịch lại từng câu.
+- Tiếng gốc là "nhân chứng" của kênh. Dùng ở chỗ trả lời một bậc câu hỏi hoặc ở cú lật.
+- Mỗi tập có băng NASA thì dùng 3-5 đoạn, mỗi đoạn 5-20 giây, có phụ đề tiếng Đức dịch sát nghĩa (`title-thumbnail-rules.md` K9).
+- Không phát âm thanh lúc tổ bay tử nạn (hiến pháp Điều 3 mục 5). Được nói rằng băng đó tồn tại, và trích 1 câu ngắn bằng phụ đề nếu thật cần, kèm nguồn.
+
+### A.9 Kiểm tự động trước khi chạy TTS
+Chạy script đo trên kịch bản tiếng Đức, ghi kết quả vào nhật ký tập. Các số này để soát, không phải để chấm điểm:
+- Độ dài câu trung bình, % câu ≤5 chữ, số câu ≥20 chữ.
+- Số dấu "?", số câu có chứa "doch / aber / allerdings / jedoch / sondern" trên mỗi phút. Người viết tự đánh dấu thêm `[RẼ]` cho cú rẽ không có từ khóa.
+- Có xưng "Sie" không. Có câu sáo hay khuôn cấm (A.1 mục 7-8) không.
+- Có đơn vị Mỹ không: "Meilen", "Fuß", "Zoll", "Fahrenheit", "Pfund" (dặm, feet, inch, độ F, pound). Có thì đổi sang hệ mét.
+- Lặp chương, và lời hứa của tiêu đề đã được trả trước 75% chưa. Hai mục này kiểm trên toàn kịch bản.
+
+### A.10 Viết về cái chết và đề dính Quốc xã
+Phần chi tiết của hiến pháp Điều 3 mục 5 và 6:
+- **Từ ngữ**: dùng "Unglück", "Tragödie" (tai nạn, bi kịch), "die letzten Minuten" (những phút cuối). Không tả thi thể. Không dùng cảnh nổ cận làm điểm nhấn.
+- **Độ dài**: đoạn kể sự mất mát 30-60 giây, toàn dữ kiện có nguồn, không nhạc bi. Kết đoạn bằng một hình ảnh dịu. Đây là cách video Nhện và video Challenger làm.
+- **60 giây đầu** không mô tả chi tiết cái chết (lý do quảng cáo, mục F).
+- **Đề dính Quốc xã**:
+  - Nói rõ lao động cưỡng bức ở Mittelbau-Dora, việc von Braun là đảng viên NSDAP và SS.
+  - Không gọi von Braun là "Genie" (thiên tài).
+  - Tiêu đề theo `title-thumbnail-rules.md` 2.1 mục 8.
+  - Mẫu tham khảo: video Apollo 40 phút của Kosmos Archiv kể von Braun kèm phê phán rõ ràng.
+
+### A.11 Bản giao cho dựng
+- Mỗi kịch bản có bản lược tiếng Việt để Sếp duyệt ý (`AGENTS.md`).
+- Đầu kịch bản ghi:
+  - Kiểu cấu trúc.
+  - Thang câu hỏi.
+  - Các cặp cài trước và trả sau.
+  - "Điều mới" của tập.
+  - Thí nghiệm (nếu có).
+- File kịch bản chia theo chương, mỗi câu một dòng. Có các dòng `[O-TON …]`, `[PAUSE 1.5s]`, `[KAPITEL: Tên]`, `[RẼ]`.
+- Từ điển phát âm cho viết tắt: ESA đọc "E-S-A", NSDAP đọc từng chữ. Cắt lượt TTS theo chương.
+
+---
+
+## B. Hình và âm thanh
+
+### B.1 Hình
+- Video tư liệu từ khoảng 80% thời lượng (hiến pháp). Một nguồn cắt thành nhiều cảnh, mỗi đoạn dùng một lần.
+- **Ảnh AI khi không tìm được tư liệu** (Sếp chốt 2026-12-04):
+  - Luôn có chữ nhỏ "KI-Illustration" ở góc màn hình (hiến pháp).
+  - Mặc định:
+    - Phong cách minh họa, không giả làm ảnh chụp tư liệu.
+    - Không dựng gương mặt người thật nhận diện được. Nếu cần người thì dùng dáng, bóng, góc sau lưng.
+    - Thiết bị và trang phục đúng thời đại.
+    - Không dùng cho khoảnh khắc có người chết.
+  - **[S]** Lý do: lời chê nặng nhất với đối thủ là ảnh AI sai, ví dụ phi hành gia mất mũ trên Mặt Trăng, von Braun sai mặt.
+  - Gemini soát riêng từng ảnh AI về lỗi thời đại.
+- Không dùng AI để làm nét, tô màu hay "phục chế" tư liệu gốc. Lý do: giữ đúng lời hứa "Originalaufnahmen", và tránh diện nội dung bị chỉnh sửa.
+- Đồ họa dữ liệu (quỹ đạo, dòng thời gian, so sánh) chỉ ở chỗ lời khó hình dung.
+- **Thẻ** theo `card-rules.md`.
+  - Ánh xạ 5 hồi của card-rules (mở đầu, chuẩn bị, cao trào, cú lật, kết) sang các mốc ở A.4: mở giữa cảnh và đảo khung → con người và bối cảnh → đơn vị 1 và 2 → lật lớn → hệ quả, ý nghĩa và kết.
+  - Ngân sách: tối đa khoảng 18 thẻ, mỗi chương tối đa 2 thẻ, cách nhau ít nhất 30 giây (`card-rules.md`).
+  - Không đặt thẻ khi đang chạy phụ đề tiếng gốc.
+- **Phụ đề tiếng gốc**: chữ trắng, nền đen mờ, giữa phía dưới. Lần đầu xuất hiện ghi tên người nói và năm.
+- **Chữ báo giọng tổng hợp**: "Erzählstimme: synthetisch" (giọng kể: tổng hợp), chữ nhỏ ở góc màn hình, hiện 4-5 giây đúng lúc đọc câu nói rõ giọng tổng hợp ở đầu tập. Không tính vào ngân sách thẻ.
+- **Màu**: nền `#05080f`; xanh băng `#8fd3ff` cho thông tin; đỏ `#ff5a4f` cho nguy hiểm hoặc sai; trắng `#e9eef5`.
+- **Font trong video**: Avenir Next cho chữ chính, Menlo cho nhãn, Georgia nghiêng cho lời trích, ngoặc kép „…". Thumbnail dùng Barlow Condensed (`title-thumbnail-rules.md`).
+  - Phải kiểm giấy phép thương mại trước tập 1. Không rõ thì đổi sang font OFL tương đương.
+- Không dùng màu cam hoặc vàng hổ phách, thẻ "?" của Sternenakte, hay khuôn của Tiefe & Ferne.
+- Tư liệu cũ giữ màu gốc, phủ một lớp hạt nhẹ.
+- Độ dài cảnh: 3-6 giây ở đoạn kịch tính; 6-10 giây ở cảnh tư liệu dài, đoạn giải thích hoặc có tiếng gốc. Một tập 27 phút cần khoảng 200-400 cảnh video không lặp, nên kiểm kê kho tư liệu ngay khi chọn đề.
+- **Cuối video**: màn hình ghi nguồn, rồi màn hình kết 15-20 giây dẫn tới một tập liên quan. Chưa có tập liên quan thì dẫn tới tập mới nhất kèm nút đăng ký.
+
+### B.2 Âm thanh
+- Giọng theo `AGENTS.md` (Konrad, `eleven_v3`).
+- Nhạc nền nằm dưới giọng 18-20 dB, có ducking (hạ nhạc khi có giọng). Không dùng violin bi lụy kéo dài. **[S]** Nhạc to và nhạc violin từng bị chê.
+- Hiệu ứng âm thanh có chủ đích, ưu tiên âm thật của NASA. Âm lượng thành phẩm -14 LUFS.
+
+---
+
+## C. Đóng gói và trang tập
+- **Tiêu đề và thumbnail** theo `title-thumbnail-rules.md` v4.2, làm bằng skill `dong-goi` (Sếp chốt 2026-12-04):
+  - **Giai đoạn 1, trước khi viết**: chốt góc kể, tiêu đề (từ 2-3 phương án), ý thumbnail. Xuất "phiếu lời hứa" để kịch bản trả đúng lời hứa.
+  - **Giai đoạn 2, sau khi dựng**: dựng thumbnail thật từ đúng tư liệu đã dùng trong video. Đối chiếu tiêu đề với video thật.
+  - **Giai đoạn 3, sau khi đăng**: sửa theo mục 2.4 của file luật.
+- **Mô tả**:
+  - 2 dòng đầu tóm câu chuyện.
+  - Mốc chương.
+  - "Quellen" (nguồn).
+  - "Bild- und Tonmaterial" (tư liệu hình và tiếng) kèm giấy phép. Ghi công CC đủ 4 ý, có ghi "bearbeitet" (đã chỉnh sửa).
+  - Lời trích nguyên văn kèm người nói và nguồn (§63 UrhG).
+  - Dòng nói rõ giọng tổng hợp.
+  - Lời mời đăng ký ở cuối.
+- **Phụ đề CC**: file `.srt` tiếng Đức xuất từ mốc thời gian từng từ.
+- **Danh sách phát** theo vùng đề trong la bàn.
+- **Bình luận ghim**: nguồn chính kèm link. Nếu đề liên quan đổ bộ Mặt Trăng, thêm bằng chứng đổ bộ là thật (ảnh LRO). Khi đề gắn với ký ức tập thể (1969, 1986) thì thêm một câu hỏi mời bình luận.
+- **Quảng cáo giữa video**: đặt ở điểm ngắt chương, không cắt ngang cao trào.
+- **Quản lý bình luận**:
+  - Xóa bình luận tô hồng Quốc xã hoặc phủ nhận tội ác.
+  - Với người cho rằng đổ bộ Mặt Trăng là giả: trả lời bình tĩnh bằng bằng chứng có link, không chế giễu.
+  - Trả lời câu hỏi về dữ kiện bằng nguồn, như Akte Ernstfall vẫn làm.
+
+---
+
+## D. Vận hành
+- **Lịch sản xuất**:
+  1. La bàn đề xuất 3-5 đề đã xếp hạng → **Sếp chọn đề**.
+  2. Kiểm kê kho tư liệu (số phút video dùng được, tiếng gốc, chỗ phải dùng ảnh AI) và `dong-goi` giai đoạn 1 (góc kể, tiêu đề, phiếu lời hứa).
+  3. Kịch bản và `facts.md`, kèm bản lược tiếng Việt → **Sếp duyệt ý**.
+  4. Script kiểm (A.9) → TTS → `edl.json` → dựng.
+  5. `dong-goi` giai đoạn 2: thumbnail thật.
+  6. Gemini duyệt → điền **bảng kiểm hiến pháp** (hiến pháp Điều 9) → đăng riêng tư chờ kiểm Content ID → công khai.
+  - **Mục tiêu: một tập 25-30 phút trong 2-4 ngày** khi bộ mẫu Remotion đã chạy ổn, để kịp sóng (la bàn).
+  - Các tập đầu có thể lâu hơn trong lúc dựng bộ mẫu. Ghi số ngày thực tế của từng bước vào nhật ký để rút ngắn dần.
+- **Gemini 4 duyệt** bản 480p:
+  - Dạng dài cắt thành 3 đoạn khoảng 9-10 phút, mỗi đoạn gửi kèm toàn bộ kịch bản.
+  - Gemini soi: ảnh sai thời đại (kể cả ảnh AI), khớp hình với lời, lỗi đọc, đơn vị, tên riêng.
+  - Chạy không tương tác thì đưa nội dung file thẳng vào lời nhắc.
+- **Pháp lý trước khi công khai** (hiến pháp Điều 3 mục 11): Impressum có link trong phần giới thiệu kênh từ trước tập 1 (§5 DDG). Đăng chế độ riêng tư, chờ YouTube kiểm Content ID xong mới công khai.
+- **Khiếu nại Content ID nhầm** với tư liệu phạm vi công cộng: phản đối, kèm link nguồn NASA hoặc NARA trong bảng nguồn của tập.
+- **Nhật ký tập** `research/<mã tập>/log.md`:
+  - Sóng đã bám (theo la bàn).
+  - Kiểu cấu trúc.
+  - Điều mới của tập.
+  - Thí nghiệm và giả thuyết.
+  - Phương án tiêu đề và thumbnail.
+  - Kết quả script kiểm.
+  - Số đo ở ngày 7 và ngày 28.
+
+## E. Đo lường
+- Ở ngày 7 và ngày 28 ghi: CTR, % thời lượng xem trung bình, AVD, view/ngày, tổng giờ xem, sub/1.000 view, tỉ lệ bình luận.
+- Xem **biểu đồ giữ chân**: những chỗ người xem rời đi nhiều nhất, đối chiếu với kịch bản. Đây là bằng chứng chính cho tay nghề.
+- **Mốc tham chiếu [S]**, để so chứ không phải mục tiêu:
+  - Video lịch sử 20-40 phút ở kênh 4-64k sub đạt trần khoảng 50-72k view trong mẫu nghiên cứu.
+  - Like/view ở kênh giọng AI khoảng 0,4-0,9%.
+
+## F. Rủi ro chính sách YouTube
+| Rủi ro | Cách giảm |
+|---|---|
+| Nội dung rập khuôn, không chân thực | Đổi kiểu cấu trúc. Thang câu hỏi riêng cho từng đề. Nghiên cứu riêng (`facts.md`). "Điều mới" ghi trong nhật ký |
+| Nội dung tái sử dụng (tư liệu phạm vi công cộng) | Lời kể phân tích liên tục, đồ họa và phụ đề tự làm. Tư liệu không chạy quá 20 giây mà không có lời hoặc phụ đề, trừ khoảnh khắc lặng có chủ đích |
+| Quảng cáo bị hạn chế (thảm họa, Quốc xã) | 60 giây đầu không mô tả cái chết chi tiết. Không đặt "KZ", "SS" trên tiêu đề. Thumbnail theo luật riêng |
+| Bản quyền bên thứ ba | Universal Newsreel và CC BY-SA ghi rõ trong bảng nguồn. Phỏng vấn có bản quyền chỉ trích ngắn (§51 UrhG) |
+
+## G. Bài học từ thí nghiệm
+**Quy tắc chốt [Q]**: một thí nghiệm thành mặc định mới khi chỉ số mục tiêu (giữ chân ở đoạn thử, AVD hoặc CTR) tốt hơn trung bình 3 tập gần nhất **từ 10% trở lên**, lặp lại ở **ít nhất 2 tập**. Hoặc khi Sếp duyệt dựa trên bằng chứng từ kênh khác. Kém hơn thì ghi lại và bỏ. Khi kênh chưa đủ 3 tập để có trung bình, so với tập trước đó và ghi kết quả là "tạm", chờ đủ dữ liệu mới chốt.
+
+| Ngày | Tập | Làm khác điều gì | Giả thuyết | Kết quả (ngày 28) | Quyết định |
+|---|---|---|---|---|---|
+| | | | | | |
+
+## Lịch sử sổ tay
+- 1.4 (2026-12-04): vá sau vòng chấm 2 của Gemini:
+  - Dời mốc Kết thành 96-100% để chứa màn hình cuối.
+  - Kiểm kê kho tư liệu ngay sau khi chọn đề.
+  - Định nghĩa ký hiệu [Q].
+  - Thêm cách xử lý thí nghiệm khi chưa đủ 3 tập.
+- 1.3 (2026-12-04): nâng cấp theo đánh giá Gemini:
+  - Màn hình ghi nguồn và màn hình kết nằm sau lời kết.
+  - Chữ báo giọng tổng hợp trên hình.
+  - Độ dài cảnh 3-6 hoặc 6-10 giây.
+  - Script kiểm thêm phần dò đơn vị Mỹ.
+  - Thêm quy tắc chốt thí nghiệm. Tập đầu được phép lâu hơn.
+- 1.2 (2026-12-04): Opus soát lại:
+  - Thêm hồ sơ khán giả.
+  - Thêm A.10 (cái chết và đề Quốc xã), phần bị rơi khi tách từ DNA 3.1.
+  - Thêm quản lý bình luận.
+  - Lịch sản xuất thêm 2 bước Sếp chọn đề và duyệt ý, cùng bảng kiểm hiến pháp.
+- 1.1 (2026-12-04): sửa sau QC của Gemini: bảng mốc 25-30 phút nối tiếp đủ 100%, chương 9-11, số chữ trừ 2-2,5 phút, thêm giọng mặc định và mục pháp lý trước khi công khai.
+- 1.0 (2026-12-04): tách từ DNA 3.1. Thêm khung tập 25-30 phút ghép từ video Nhện và các video dài (Challenger, Apollo). Thêm luật ảnh AI khi không tìm được tư liệu theo ý Sếp.

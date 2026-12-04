@@ -1,0 +1,364 @@
+# Nguyên tắc tiêu đề và thumbnail cho Raumzeugen
+Bản v4.2. Sếp duyệt ngày 2026-12-04. Đổi file này phải hỏi Sếp. Lịch sử QC ở `research/packaging-2026-12-04/qc-log.md`.
+
+Dữ liệu:
+- Đợt 1 ở `research/packaging-2026-12-04/dataset.md`: 45 video tiếng Đức cùng ngách trên 100k view, 1 video 82k để đối chứng, 30 thumbnail đã đếm.
+- Đợt 2 ở `dataset-2.md`: so sánh video thắng và thua trong cùng kênh ở 6 kênh, 6 lần đổi tiêu đề hoặc thumbnail làm view tăng gấp đôi, kiểm độ tin của điểm vidIQ.
+- Thử làm và chấm ở `thumb-test.md`.
+
+## 0. Thứ tự quyết định: chọn góc trước, đóng gói sau
+Trong cùng một kênh, cùng phong cách thumbnail và giọng tiêu đề, view vẫn chênh hàng trăm lần giữa các đề. Ví dụ ở Akte Ernstfall: video Schweinfurt 335k, video diễn tập 397 view. Gói đẹp không cứu được một góc yếu. (Đây là tương quan từ mẫu nhỏ ở 6 kênh, xem `dataset-2.md` mục A.)
+
+**Bộ lọc cho 30 tập đầu.** Đề phải đạt ít nhất 1 trong 3 điều kiện sau:
+1. **Tên neo đủ lớn**: sứ mệnh, tàu hoặc người mà khán giả Đức đã biết (Apollo, Challenger, Gagarin, Sojus, ISS, Mondlandung tức cuộc đổ bộ Mặt Trăng). Voyager cũng là tên lớn, nhưng nằm trong danh sách đề Sternenakte đã làm nên không dùng.
+2. **Móc DACH gắn với một biến cố cụ thể**: địa danh, công ty, người Đức, Áo, Thụy Sĩ nằm ngay trong xung đột của câu chuyện. Chỉ có chữ "Deutschland" thì không tính.
+   - Video có địa danh Đức thắng lớn nhất ở Akte Ernstfall: Schweinfurt 335k, Hessen 86k.
+   - NOTLANDUNG: các video về Lufthansa, Hapag-Lloyd, XL Airways Germany đều đạt 2,3-3,8x.
+   - Kosmos Archiv: video lớn nhất "…und warum Deutschland mitflog" (và vì sao nước Đức cũng bay theo) đạt 72k, 241x. Nhưng tiêu đề này có cả "Apollo", nên không quy công riêng cho móc Đức được.
+3. **Thiên thể quen thuộc cộng tư liệu hiếm hoặc câu móc mạnh.**
+   - Thiên thể quen thuộc: Mond, Mars, Venus, Jupiter, Saturn, Pluto (Mặt Trăng, Sao Hỏa, Sao Kim, Sao Mộc, Sao Thổ, Sao Diêm Vương).
+   - Ví dụ: Venera 13 đạt 152k ở Tiefe & Ferne; Pluto 173k ở Mission Unendlichkeit; Mission Lucy (Sao Mộc) 437k ở arte.
+
+Phản ví dụ, để thấy giới hạn của bộ lọc:
+
+| Video | View | Vì sao |
+|---|---|---|
+| Was von Amerika in Deutschland bleibt (những gì của Mỹ còn lại ở Đức) | 798 | Có chữ Đức nhưng không có biến cố |
+| Die Nedelin-Katastrophe (thảm họa Nedelin) | 757 | Tên Liên Xô ít người biết |
+| Tereschkowa verbarg dies… (Tereshkova đã giấu điều này…) | 282 | Tên lớn nhưng tiêu đề giật và mơ hồ |
+
+**Thử bộ lọc trên 100 đề của `docs/topic-backlog.md`** (ngày 2026-12-04):
+- Khoảng 8 đề không đạt điều kiện nào: Voskhod 2 (#10), Nedelin (#24), Intelsat 708 (#25), Genesis (#29), Pioneer (#37), Gaia (#49), Koroljow nếu kể riêng (#60), Buran (#86).
+- Khoảng 8 đề khác bị chặn vì trùng đề Sternenakte đã làm: Voyager (#33-36, #96), Opportunity (#42), nhện (#67), SpaceX.
+- Hơn 80 đề còn lại đi qua bộ lọc.
+
+Nếu đề không đạt điều kiện nào thì đổi góc. Ví dụ kể Nedelin qua chuyện của Gagarin, kể con tàu ít tên qua phần đóng góp của Đức. Nếu không đổi được thì để đề đó cho sau tập 30, khi kênh đã có người theo dõi.
+
+## 1. Rút ra từ dữ liệu
+1. **Tên riêng là điểm neo, không phải thể loại.**
+   - Đếm trên 44 tiêu đề: bỏ #8 vì trùng, bỏ #18 vì dưới 100k.
+   - 34/44 có tên sứ mệnh, tàu hoặc người (Apollo, Voyager, Challenger…). 24/44 đặt tên đó trong 40 ký tự đầu.
+   - Nếu tính cả NASA, Mond, Mars: 39/44 có, 31/44 nằm trong 40 ký tự đầu.
+   - Độ dài trung vị khoảng 60 ký tự khi bỏ hậu tố tên kênh hoặc tên loạt phim sau dấu "|", và khoảng 66 nếu tính nguyên văn. Ngắn nhất 22, dài nhất 96.
+   - Cụm "raumfahrt doku" chỉ có khoảng 6,9k lượt tìm/tháng ở Đức. Tên cụ thể được tìm nhiều hơn: "apollo 11" 12k, "apollo 13" 9,8k.
+   - Số tổng "apollo" (176k) và "mars" (245k) bị nhiễu, vì Apollo còn là tên chuỗi kính mắt và Mars là tên kẹo, nên không dùng làm bằng chứng.
+2. **Bốn kiểu chuyện thắng lặp lại:**
+   - **Suýt hỏng** (fast gescheitert, beinahe, Rettung): Apollo 13 749k, Terra X 434k, NZZ 224k.
+   - **Cái cuối cùng** (letzte Bilder, letzte Mondlandung): Apollo 17 231k, Venera 152k, Opportunity 112k.
+   - **Đếm ngược tới thảm họa** (Sekunden vor dem Unglück): Challenger 506k, Columbia 466k.
+   - **Gỡ huyền thoại** (Fake?, Mythos): Mondlandung 1,53M, Lesch 978k, Quarks 160k.
+
+   Hai kiểu nhỏ hơn:
+   - Con người sau sự kiện: Armstrong "Sie kamen niemals zurück" (họ chưa bao giờ trở về) 715k.
+   - Nhập vai theo thời gian thực: "Du landest auf dem Mars: Sieben Minuten…" (bạn đáp xuống Sao Hỏa: bảy phút…) 129k, breakout 2,1x.
+3. **Kênh nhỏ thắng nhờ một lời hứa rõ.**
+   - Tiefe & Ferne (1,5k sub) có 2 video vượt 100k (2-3x). Cả hai đều nhấn vào tư liệu thật: tiêu đề ghi "echte Aufnahmen" (cảnh quay thật), thumbnail có huy hiệu "ECHTES FOTO" hoặc "ECHTE AUFNAHME".
+   - Sternenakte (1k sub) đạt 678k nhờ một chi tiết lạ có thật.
+
+   Đây là tương quan, chưa chứng minh nhân quả. Raumzeugen dùng trên 80% tư liệu thật, nên lời hứa này là lợi thế có sẵn.
+4. **Giật tít có view nhưng không giữ được kênh.**
+   - "NASA bestätigt…" (NASA xác nhận) đạt 121k và 203k ở hai kênh rất nhỏ (488 và 2,5k sub). Kênh Beweis có nhãn AI.
+   - "…ist IRRE!" (thật điên rồ) đạt 277k ở Kosmos Aktuell (15k sub).
+   - Cả 3 kênh đều nhỏ, view không đi kèm sub.
+   - Kosmos Archiv: video Apollo tít vừa phải đạt 72k. Các bản "…verrät ENDLICH, was er WIRKLICH gesehen hat" (cuối cùng tiết lộ điều ông THẬT SỰ thấy) có vòng tròn đỏ và câu trích bịa chỉ đạt 2-23k.
+   - Giả thuyết (chưa đo trong bộ này): khán giả lớn tuổi, theo bình luận Sternenakte "tôi đã xem lần phóng 1977", quen thẩm mỹ của truyền hình công.
+5. **Thumbnail (đếm 30 cái, dataset mục F):**
+   - 26/30 có tối đa 4 chữ. 4 cái chữ dài đều là kiểu "câu ngắn trên ảnh thật" (Tiefe & Ferne ×3, arte).
+   - 19/30 chỉ có một chủ thể. 11 cái có 2 chủ thể trở lên thường là ghép mặt người với ảnh.
+   - Ba nhóm phong cách:
+     - **Vật thể dựng hình + 1-2 chữ cực to** (Sternenakte, vince, Mars Chroniken).
+     - **Ảnh lưu trữ thật + chữ trắng ở mép dưới** (tagesschau, arte, SWR, NZZ, Tiefe & Ferne).
+     - **Mặt người dẫn + mũi tên** (Niklas, Lesch). Raumzeugen không có người dẫn nên loại nhóm này.
+6. **Chép công thức câu chữ của tiêu đề thắng ở kênh khác thì không thắng, ít nhất ở các kênh nhỏ trong mẫu** (đợt 2; có thể một phần do kênh còn yếu): "Die NASA schickte Bienen/Spinnen…" (NASA gửi ong/nhện…) của Mission Unendlichkeit được 672 và 1.027 view. "…2.000 Quallen…" (2.000 con sứa) của Kosmos Archiv được 632.
+   - "Khuôn" ở đây nghĩa là công thức câu chữ. Cấu trúc chung (ví dụ "câu trích | tên") thì được dùng, nếu câu chữ là của mình.
+7. **Lặp lại chính khuôn hoặc đề của mình thì view giảm dần**:
+   - Apophis: 227k → 104k → 38k.
+   - Pluto: 173k → 10k → 6k.
+   - Unmögliches Universum: một khuôn đạt 282k, năm biến thể sau chỉ được 1-20k.
+8. **Có dấu hiệu câu nói thật trên thumbnail là móc mạnh trong ngách kể thảm họa hàng không** (2 video của NOTLANDUNG, mẫu nhỏ):
+   - „Gute Nacht… Wir sterben“ (chúc ngủ ngon… chúng ta chết đây): 244k, 26x.
+   - „Das Bauchgefühl sagte: Kehr um…“ (linh cảm bảo: quay lại đi): 187k, 28x.
+   - Raumzeugen chỉ học cơ chế này cho tình huống sống sót hoặc suýt hỏng. Câu "Gute Nacht… Wir sterben" là lời của người tử nạn, thuộc loại kênh mình cấm (K9).
+9. **Kiểu sửa tiêu đề sau khi đăng mà view/giờ tăng gấp đôi trở lên** (tương quan sau khi đổi, chưa chứng minh nhân quả; nguồn chỉ liệt kê các lần đổi thắng, không biết bao nhiêu lần đổi làm view giảm): đưa tên lên đầu và rút ngắn; bỏ câu hỏi chung chung "was geschah wirklich?" (chuyện gì thật sự đã xảy ra), thay bằng một chi tiết cụ thể; thêm một mốc thời gian cụ thể; treo tình huống thay vì nói luôn cái kết. Xem mục 2.4.
+
+## 2. Tiêu đề
+
+### 2.1 Luật cứng
+1. **Độ dài**: 45-70 ký tự. Tên sứ mệnh, tàu hoặc người phải nằm trong 40 ký tự đầu, vì điện thoại cắt khoảng 55-60 ký tự.
+   - Với K7 và tên ít người biết, danh xưng neo (điểm 2) nằm trong 40 ký tự đầu là đủ.
+   - Với K9 và dạng `[câu móc] | [Tên]`: phần trước dấu "|" dài tối đa 38 ký tự, để tên bắt đầu trước ký tự 42 và hiển thị trọn trong 55 ký tự đầu.
+   - Ngoại lệ: thêm hậu tố "– Originalaufnahmen" (tư liệu gốc) thì được dài tới 75 ký tự, miễn phần lõi nằm trong 55 ký tự đầu.
+   - Điều kiện dùng hậu tố:
+     - Thumbnail là khung hình thật.
+     - Video có từ 80% tư liệu thật.
+     - Tối đa 1 trên 3 tập.
+   - Không dùng cụm "echte Aufnahmen", vì đó là chữ ký của Tiefe & Ferne.
+2. **Tên còn ít người biết** (Jähn, Merbold, Spacelab, Venera) có hai cách:
+   - Neo bằng danh xưng trước, ví dụ "Der erste Deutsche im All" (người Đức đầu tiên lên vũ trụ).
+   - Dùng dạng `[câu móc] | [Tên] ([năm])`: câu móc đứng trước, tên đứng sau dấu "|".
+
+   Tên riêng vẫn phải có trong tiêu đề.
+3. **Mọi lời hứa trong tiêu đề phải đúng với video.** Con số phải có trong `facts.md` và xuất hiện trong 60 giây đầu video.
+4. **Cấm các từ sau**:
+   - Giật tít: NASA bestätigt, SENSATION, EILMELDUNG, IRRE, schockiert(e) alle, ENDLICH, verrät, "Die Antwort schockierte".
+   - Gợi cảnh rùng rợn: Leichen (xác chết), Horror.
+   - Thời sự: "jetzt" (bây giờ), "neu" (mới), khi video chủ yếu là lịch sử.
+   - Emoji.
+5. **Không in hoa cả một từ.** Chỉ viết tắt mới in hoa: NASA, ISS, ESA, DLR, DDR, N1.
+6. **Chính tả**, áp cho tiêu đề và thumbnail:
+   - Số liệu, năm, khoảng cách, thời lượng viết bằng chữ số (87 Stunden, 13 Jahre).
+   - Trong tiêu đề: số người và số lần từ 1 đến 12 viết bằng chữ (drei Männer, zweimal).
+   - Trên thumbnail và nhãn: luôn dùng chữ số.
+   - Gạch ngang (Gedankenstrich) có cách hai bên " – ". Gạch nối trong từ ghép không có cách ("Mars-Rover").
+   - Ngoặc kép kiểu Đức „…“.
+   - Umlaut viết đúng, không thay bằng ae/oe/ue.
+   - Chữ ß khi in hoa thống nhất viết "SS".
+   - Mạo từ phải chia đúng giống của danh từ: der Funkspruch (bức điện vô tuyến), das Signal (tín hiệu), die Kapsel (khoang tàu).
+7. **Đề có người chết**: dùng Unglück (tai nạn), Tragödie (bi kịch), "die letzten Minuten" (những phút cuối). Không dùng chữ gợi cảnh thi thể.
+8. **Đề dính Quốc xã**: tiêu đề phải có góc phê phán, ví dụ "der Preis" (cái giá), "Zwangsarbeit" (lao động cưỡng bức): `V2: Der Preis der Rakete – Zwangsarbeit in Mittelbau-Dora` (57). Tránh "die dunkle Seite", vì đó là nguyên văn tiêu đề của arte. Các chi tiết nặng như "KZ-Häftlinge" (tù nhân trại tập trung) để trong lời đọc, không đưa lên tiêu đề, vì dễ bị hạn chế quảng cáo. Không tôn vinh kiểu "Genie" (thiên tài).
+9. **Không làm lại đề Sternenakte đã làm**, không dùng khuôn câu của họ:
+   - Không dùng các câu: "ergab keinen Sinn", "Hier ist der Haken", "Hier ist der Grund", "Die gespenstischen letzten Bilder".
+   - Không dùng công thức "Die NASA schickte [con vật/vật] ins All. [Câu lật]" (NASA gửi … lên vũ trụ. [câu lật]).
+   - Không dùng khuôn của Tiefe & Ferne, ở cả tiêu đề lẫn thumbnail:
+     - "Gebaut/Geplant für X Jahre".
+     - Tương phản dạng "dự tính → thực tế".
+     - "– echte Aufnahmen".
+
+### 2.2 Chín khuôn của Raumzeugen
+- Mỗi khuôn chỉ dùng lại sau ít nhất 2 tập khác khuôn.
+- Từ "wirklich" (thật sự) cả kênh dùng tối đa 1 lần mỗi 5 tập.
+- Các ví dụ dưới đây đã đếm ký tự và kiểm dữ kiện, nhưng chưa phải tiêu đề chốt.
+
+| # | Khuôn | Nghĩa | Hợp với đề | Ví dụ (số ký tự) |
+|---|---|---|---|---|
+| K1 | `[Tên]: [N Sekunden/Minuten/Stunden], die über [X] entschieden` | N giây/phút/giờ quyết định số phận X | Thảm họa, suýt hỏng | Apollo 13: 87 Stunden, die über drei Leben entschieden (54) |
+| K2 | `[Tên]: Der/Die/Das letzte [vật hoặc khoảnh khắc] [chi tiết]` | Cái cuối cùng | Tàu kết thúc, phi vụ cuối | Cassini: Das letzte Signal aus der Saturn-Atmosphäre (52) |
+| K3 | `[Tên]: Der/Die [vai trò], [điều lạ có thật]` | Người đã trải qua điều X | Chuyện con người | Sergei Krikaljow: Der Kosmonaut, dessen Land verschwand (55) |
+| K4 | `[Tên]: [Biến cố] – gerettet durch [vật hoặc người]` | Gặp biến cố, được cứu nhờ X | Suýt hỏng | Apollo 12: Zweimal vom Blitz getroffen – gerettet durch einen Schalter (70) |
+| K5 | `[Tên]: Warum [sự việc nghịch lý]` (không có dấu hỏi) | Vì sao X | Bí ẩn có lời giải | N1: Warum die sowjetische Mondrakete viermal scheiterte (55) |
+| K6 | `[Tên]: „[câu nói nổi tiếng]“ – was wirklich geschah` | Câu nói nổi tiếng và điều thật sự xảy ra | Gỡ huyền thoại | Apollo 13: „Houston, wir haben ein Problem“ – was wirklich geschah (66) |
+| K7 | `[Danh xưng DACH] [điều bất ngờ]: [Tên]` | Góc Đức, Áo, Thụy Sĩ | 1/3 số tập | Der erste Deutsche im All kam aus der DDR: Sigmund Jähn (55) |
+| K8 | `[Tin hôm nay]: Was uns [sứ mệnh cũ] schon [năm] gezeigt hat` | Tin mới và điều sứ mệnh cũ đã cho thấy | Móc tin tức 24-72 giờ | Artemis III: Was uns Apollo 9 schon 1969 gezeigt hat (52) |
+| K9 | `„[câu nói thật]“ \| [Tên] ([năm])` | Một câu nói thật từ bộ đàm hoặc từ người trong cuộc | Biến cố có bản ghi chép và **không có người chết** | „Uns ist einfach alles ausgefallen“ \| Apollo 12 (1969) (54; nghĩa: mọi thứ bên chúng tôi đều tắt sạch) |
+
+Điều kiện dùng K9:
+- **Nguồn**: câu nói phải nằm trong bản ghi chép chính thức (NASA, ESA, DLR, lưu trữ công) hoặc trong một nguồn phỏng vấn gốc.
+  - Ghi vào `facts.md`: nguyên văn ở ngôn ngữ gốc (Anh, Nga hoặc Đức), mốc giờ, nguồn.
+  - Mô tả video ghi nguyên văn, tên người nói và nguồn trích. Đây là nghĩa vụ ghi nguồn (Quellenangabe) theo §63 UrhG.
+  - Trích ngắn với mục đích kể và phân tích thì nằm trong quyền trích dẫn (Zitatrecht, §51 UrhG). Video phải thật sự phân tích bối cảnh câu nói, không dùng câu chỉ để làm mồi.
+  - Không cắt câu làm lệch ngữ cảnh.
+- **Dịch**: bản dịch tiếng Đức phải sát nghĩa.
+  - Thành ngữ thì dịch theo nghĩa, không dịch từng chữ. Ví dụ "everything in the world" dịch thành "einfach alles" (tất cả, sạch sành sanh).
+  - Nếu chỉ là diễn ý thì không được đặt trong ngoặc kép.
+- **Đạo đức**: chỉ dùng câu trích làm móc (ở tiêu đề hoặc thumbnail) khi biến cố **không có người chết**.
+  - Biến cố có người chết thì không dùng câu trích làm móc, kể cả khi người nói sống sót. Ví dụ không dùng câu "Obviously a major malfunction" (rõ ràng là một sự cố nghiêm trọng) của Challenger.
+  - Các biến cố thuộc diện cấm: Apollo 1, Challenger, Sojus 1, Sojus 11, Columbia.
+  - Trong lời đọc của video thì vẫn được trích, nếu kể một cách tôn trọng.
+- **Thumbnail**: nếu tiêu đề đã dùng K9 thì thumbnail không lặp lại câu trích. Dùng con số hoặc hình thay vào.
+
+Kiểm dữ kiện các ví dụ:
+- **Apollo 13**: 87 giờ tính từ vụ nổ (khoảng 55:55 giờ bay) tới lúc đáp biển (142:54). Câu thật là "we've had a problem". Tiêu đề cố ý dùng câu trích sai quen thuộc từ phim 1995 ("haben"), rồi video gỡ huyền thoại này.
+- **Cassini**:
+  - Tới Sao Thổ năm 2004. Sứ mệnh chính dự tính 4 năm.
+  - Pha cuối "Grand Finale" gồm 22 vòng bay xuyên giữa vành đai và hành tinh.
+  - Ngày 15/9/2017 tàu được chủ động cho bốc cháy trong khí quyển Sao Thổ, vừa bay vừa gửi dữ liệu tới tín hiệu cuối.
+  - Không gọi là "Absturz" (rơi vỡ, gợi tai nạn).
+- **Krikaljow**: ở trên trạm Mir từ 18/5/1991 tới 25/3/1992, tổng 311 ngày. Liên Xô tan rã tháng 12/1991.
+- **Apollo 12**:
+  - Bị sét đánh hai lần, ở giây 36,5 và giây 52. Được cứu nhờ công tắc SCE→AUX.
+  - Câu ở K9 dịch sát vế cuối lời Pete Conrad trong bản ghi air-to-ground: "Okay, we just lost the platform, gang. I don't know what happened here; we had everything in the world drop out."
+  - Viết tập thật thì phải đối chiếu lại với Apollo Flight Journal.
+  - Cả ba người trên Apollo 12 đều sống sót.
+- "everything in the world" là cách nói nhấn mạnh, nên dịch "einfach alles". "Uns ist … ausgefallen" giữ chủ ngữ "we".
+- **N1**: thất bại cả 4 lần phóng (1969-1972). Không phải lần nào cũng nổ.
+- **Jähn**: bay tàu Sojus 31 ngày 26/8/1978. Cú lật là người Đức đầu tiên lên vũ trụ đến từ Đông Đức, không phải Tây Đức.
+- **K8**: chỉ dùng khi nội dung có liên hệ thật. Apollo 9 (3/1969) thử ghép tàu chỉ huy với tàu đổ bộ trên quỹ đạo Trái Đất. Artemis III bản 2027 là chuyến thử ghép Orion với tàu đổ bộ thương mại, cũng trên quỹ đạo Trái Đất. Phải kiểm lại khi viết tập.
+
+### 2.3 Ghép tiêu đề với thumbnail
+- Thumbnail mang **cảm xúc hoặc con số**. Tiêu đề mang **ngữ cảnh**: tên sứ mệnh và lời hứa. Hai bên không lặp chữ của nhau.
+- Ba bộ mẫu, mỗi bộ ứng với một biến thể ở mục 3.4:
+
+  | Biến thể | Tiêu đề | Chữ thumbnail | Nhãn thời điểm |
+  |---|---|---|---|
+  | A. Vật thể | Apollo 12: Zweimal vom Blitz getroffen – gerettet durch einen Schalter | 36,5 SEKUNDEN | 14. NOV. 1969 · CAPE KENNEDY |
+  | B. Con người | Sergei Krikaljow: Der Kosmonaut, dessen Land verschwand | 311 TAGE | MIR · 1991–1992 |
+  | C. Dữ liệu | Cassini: Das letzte Signal aus der Saturn-Atmosphäre | 22 TAUCHGÄNGE | 15. SEPT. 2017 · SATURN |
+- Con số trên thumbnail, trên nhãn thời điểm và trong tiêu đề phải khớp nhau và khớp `facts.md`.
+- **Thử A/B bằng "Test & Compare" (thử nghiệm A/B) của YouTube**:
+  - Các phương án phải khác nhau rõ về ảnh hoặc chữ nhấn, chọn từ các biến thể A/B/C hợp với đề. Đề thuần kỹ thuật không cần ép có chân dung.
+  - 10 tập đầu dùng 2 phương án, vì kênh mới ít lượt hiển thị, chia 3 thì mỗi phương án quá ít mẫu. Sau đó dùng 3.
+  - Trong lúc thử giữ nguyên tiêu đề. Nếu cần đổi tiêu đề theo luật bên dưới, dừng thử trước rồi mới đổi.
+  - YouTube chọn bản thắng theo tỷ lệ thời gian xem (watch time share), không theo CTR.
+  - Luật xoay vòng ở mục 3.4 tính theo phương án thắng.
+- **Khi nào đổi tiêu đề**:
+  - 10 tập đầu: đổi khi CTR sau 48 giờ dưới 4% và đã có trên 1.000 lượt hiển thị.
+  - Từ tập 11: đổi khi CTR thấp hơn trung vị của 10 tập gần nhất từ 30% trở lên, tính tương đối (ví dụ 5% xuống 3,5%).
+
+### 2.4 Sửa tiêu đề và thumbnail sau khi đăng
+Rút từ 6 lần đổi làm view/giờ tăng gấp đôi trở lên, là tương quan (`dataset-2.md` mục B). Áp dụng khi tiêu đề chạm ngưỡng đổi ở mục 2.3. Nếu Test & Compare đang chạy thì dừng thử trước rồi mới đổi, và không đổi thumbnail bằng tay lúc đang thử.
+
+1. **Tên lên đầu, cắt phần thừa**: "Der österreichische Geländewagen, den …" (chiếc xe địa hình Áo mà…) đổi thành "Puch Haflinger: Der Geländewagen, …" (×5,2).
+2. **Thay câu hỏi chung chung bằng chi tiết cụ thể**: "…– was geschah wirklich?" (chuyện gì thật sự đã xảy ra?) đổi thành "…: Das pinke Auto und die rätselhafte Spur nach Polen" (chiếc xe màu hồng và dấu vết bí ẩn tới Ba Lan) (×2,6).
+3. **Thêm một mốc thời gian hoặc con số cụ thể**: "…Was geschah hier vor 51.000 Jahren?" (chuyện gì đã xảy ra ở đây 51.000 năm trước?) (×2,6).
+4. **Treo tình huống, không nói luôn cái kết**: "Niemand wollte die störrische Eselin der Witwe. Dann stieg der Fluss über die Ufer" (không ai muốn con lừa cái bướng bỉnh của bà góa; rồi nước sông dâng tràn bờ) (×4,7).
+5. **Ví dụ áp vào ngách mình** (giả định):
+   - Trước: "Apollo 12: Was beim Start schiefging" (điều gì đã hỏng lúc phóng).
+   - Sau: "Apollo 12: Zweimal vom Blitz getroffen – gerettet durch einen Schalter".
+   - Áp cách 2 và 3: thay câu chung chung bằng chi tiết cụ thể, thêm con số.
+6. **Thumbnail** (đổi khi CTR chạm ngưỡng ở mục 2.3; vẫn giữ giới hạn 4 từ ở mục 3.1 điểm 3; câu gợi tình huống không đặt trong ngoặc kép, trừ câu nói thật có nguồn): chữ ngắn hơn và to hơn; chuyển sang một câu hỏi hoặc một câu gợi tình huống; bỏ bớt chi tiết phụ.
+
+Mỗi lần chỉ đổi một thứ (tiêu đề hoặc thumbnail), rồi chờ 72 giờ mới đánh giá. Ghi lại lần đổi vào ghi chú của tập.
+
+### 2.5 Không lặp chính mình
+- Không đăng lại cùng một đề dưới tiêu đề gần giống, trừ khi có móc tin tức mới và góc khác hẳn. Lý do: dữ liệu ở mục 1 điểm 7 cho thấy view giảm dần qua mỗi lần lặp.
+- Kể cả khi một khuôn vừa thắng lớn, vẫn giữ luật cách ít nhất 2 tập (mục 2.2), không phá lệ để ăn theo.
+- Không ra ba tập liền cùng một kiểu chuyện (ví dụ ba tập "cái cuối cùng").
+- Không dùng tiêu đề có dấu "|" (K9 hoặc dạng "[móc] | [Tên]") ở 2 tập liền nhau.
+
+## 3. Thumbnail
+
+### 3.1 Thông số và bố cục chung
+1. **Thông số file**:
+   - Khung 1280×720, PNG hoặc JPG dưới 2 MB.
+   - **Để trống góc dưới phải** (khoảng 220×90 px), vì YouTube đặt nhãn thời lượng ở đó.
+2. **Nền là ảnh hoặc khung hình lưu trữ thật** (NASA, Cục Lưu trữ Mỹ, nguồn có giấy phép cho phép). Chỉnh màu tối và cắt còn một chủ thể chính. Vị trí chủ thể theo 3 biến thể ở mục 3.4.
+3. **Chữ chính**:
+   - Tối đa 4 từ, hoặc một cặp tương phản ("DREI MANN · EIN FILTER"). Không lặp chữ đã có trong tiêu đề.
+   - In hoa, cao tối thiểu 110 px. Chữ chiếm tối đa khoảng 30% diện tích.
+   - Sau chữ phủ một lớp tối mờ từ 60% trở lên để chữ nổi trên ảnh sáng (Mặt Trăng, mây).
+   - Font: một font duy nhất là Barlow Condensed ExtraBold (giấy phép OFL, dùng thương mại được), để nhận diện thống nhất. Video vẫn dùng font theo `channel-dna.md`.
+4. **Màu**:
+   - Trắng `#e9eef5` cộng một màu nhấn xanh băng `#8fd3ff`.
+   - Đỏ `#ff5a4f` chỉ cho nguy hiểm hoặc con số mất mát.
+   - Không dùng cam hay vàng, vì đó là màu nhận diện của Sternenakte và Tiefe & Ferne.
+5. **Dấu riêng: nhãn thời điểm**:
+   - Đặt góc trên trái, font Menlo Bold cao tối thiểu 34 px, trên hộp nền tối `rgba(5,8,15,0.75)`.
+   - Ví dụ `13. APR. 1970 · 321.000 KM`.
+   - Số trên nhãn phải có trong `facts.md`.
+   - Dài tối đa khoảng 28 ký tự.
+   - Ngày ghi theo giờ địa phương nơi điều khiển sứ mệnh (giờ Houston cho Apollo, giờ Moskva cho tàu Liên Xô), thống nhất với kịch bản. Ghi quy ước này vào `facts.md`.
+   - Nhãn này là dấu nhận diện phụ, không bắt buộc đọc được ở cỡ nhỏ.
+6. **Ánh sáng và khoảng trống** (rút ra từ lần thử chấm bằng vidIQ, `research/packaging-2026-12-04/thumb-test.md`):
+   - Chủ thể phải sáng. Chỉ làm tối phần nền phía sau chữ, không làm tối cả khung.
+   - Chủ thể chiếm 45-55% khung.
+   - Chân dung không làm nét quá tay. Ảnh độ phân giải thấp thì làm mềm nhẹ.
+   - Chấm bằng `vidiq_score_thumbnail`. Điểm này chỉ đo kỹ thuật: độ nét, độ sáng, độ tương phản, chủ thể có rõ không. Nó **không dự báo view**: video thất bại (397 view) vẫn được 93 điểm, ngang video 335k.
+     - **Dưới 80: bắt buộc sửa** lỗi kỹ thuật mà vidIQ chỉ ra.
+     - **80-84**: xem nhanh các cảnh báo. Đạt bài thử cỡ nhỏ (điểm 7) thì cho qua.
+     - **Từ 85 trở lên**: dừng, không tối ưu điểm thêm.
+     - Không chỉnh ảnh lưu trữ thật cho giống ảnh AI (bão hòa màu, làm nét quá tay) chỉ để lấy điểm.
+7. **Thử cỡ nhỏ**: thu thumbnail về 168×94 px rồi chuyển trắng đen. Phải nhận ra chủ thể và đọc được chữ chính trong 1 giây.
+8. **Câu nói thật trên thumbnail**. Đây là ngoại lệ của điểm 3 (số từ, cỡ chữ và kiểu viết):
+   - Chỉ dùng khi tiêu đề **không** dùng K9.
+   - Tối đa 6 từ, đặt trong ngoặc kép Đức „…“.
+   - Font Barlow Condensed ExtraBold Italic, cao tối thiểu 90 px.
+   - Viết đúng chữ hoa và chữ thường theo chính tả Đức, không in hoa toàn bộ, để phân biệt câu nói với con số.
+   - Áp đủ các điều kiện về nguồn, dịch, pháp lý và đạo đức của K9 (mục 2.2).
+
+### 3.2 Được làm
+- **Chân dung thật trong bối cảnh tư liệu lịch sử** (Zeitgeschichte, tức lịch sử đương đại) cho đề về con người.
+  - Ảnh phải là ảnh NASA phạm vi công cộng hoặc ảnh có giấy phép rõ.
+  - Với người còn sống, chỉ dùng ảnh trong bối cảnh sứ mệnh, không dùng ảnh đời tư.
+- **Đồ họa quỹ đạo hoặc sơ đồ khoảng cách** (Remotion), khi chính con số là câu chuyện.
+- **Ảnh AI**: chỉ dùng khi đã tìm mà không có ảnh thật có giấy phép.
+  - Trước khi dùng AI, tìm theo thứ tự:
+    1. Ảnh NASA chụp chung sứ mệnh.
+    2. Ảnh RIA Novosti hoặc ảnh Liên Xô trên Wikimedia Commons đã gắn rõ CC BY hoặc CC BY-SA.
+    3. Ảnh Bundesarchiv trên Commons (CC BY-SA 3.0 DE).
+    4. Ảnh DLR giấy phép CC BY.
+    5. Ảnh ESA giấy phép CC BY-SA 3.0 IGO.
+  - Ảnh Roscosmos hoặc phim Liên Xô chưa rõ giấy phép thì **không dùng** (`footage-sources.md`).
+  - Ảnh AI phải dựng một cảnh có thật.
+  - Có chữ "KI-Illustration" trên hình, font Menlo, đặt thay chỗ nhãn thời điểm.
+  - Bật nhãn nội dung bị chỉnh sửa hoặc tổng hợp (altered/synthetic content) trong YouTube Studio khi ảnh dựng như thật một sự kiện có thật.
+  - Không bao giờ ghi "ảnh thật" lên ảnh AI.
+- **"Symbolbild"** (hình minh họa): ghi nhỏ ở **góc trên phải** (Menlo, nền tối mờ) khi hình không đúng vật hoặc đúng năm được nhắc. Ví dụ dùng tên lửa cùng dòng nhưng khác lần phóng.
+- **Ghi công ảnh CC** trong mô tả video, gồm đủ 4 ý:
+  - Tác giả.
+  - Nguồn.
+  - Tên giấy phép kèm link.
+  - Ghi chú "bearbeitet" (đã chỉnh sửa), vì thumbnail nào cũng bị cắt, phủ tối, thêm chữ.
+
+  Thiếu ghi công ở Đức có thể bị Abmahnung (thư cảnh cáo đòi bồi thường).
+- **Ưu tiên ảnh nền thumbnail** theo thứ tự: phạm vi công cộng (NASA), CC0, CC BY. Chỉ dùng CC BY-SA khi không còn nguồn khác, vì giấy phép này kéo theo nghĩa vụ chia sẻ tương tự cho thumbnail thành phẩm.
+- **Đề Liên Xô và Đông Đức**: được giữ chữ Kirin có sẵn trên ảnh. Không dùng cờ Liên Xô hoặc huy hiệu Đông Đức làm đồ họa trang trí.
+
+### 3.3 Cấm
+- Vòng tròn đỏ quanh vật không có thật. Mũi tên chỉ vào khoảng trống.
+- Khung tin giả: "EILMELDUNG" (tin khẩn), logo CNN, "LIVE".
+- Đặt logo NASA hoặc ESA làm thành phần đồ họa.
+  - Lý do: theo luật NASA, logo không được dùng để gợi ý NASA bảo trợ.
+  - Logo sẵn có trên bộ đồ bay hoặc thân tàu trong ảnh lưu trữ thì được giữ.
+- Ảnh không rõ giấy phép:
+  - Ảnh ESA không gắn CC BY-SA 3.0 IGO (theo ESA Standard Licence, chỉ cho dùng phi thương mại).
+  - Ảnh DLR hoặc ảnh khác gắn giấy phép NC hoặc ND (cấm thương mại, cấm sửa).
+  - Ảnh trên trang NASA nhưng mục Credit ghi công ty hoặc nhiếp ảnh gia riêng (SpaceX, Boeing, hãng ảnh).
+- Ảnh tĩnh từ phim truyện và diễn viên (Apollo 13 bản 1995, First Man, Gravity): có bản quyền, lại dễ gây hiểu sai sự thật.
+- Câu trích bịa trong ngoặc kép. Câu trích thật phải có nguồn trong `facts.md`.
+- Ghép mặt người đã chết với cảnh nổ hoặc lửa. Đề thảm họa có người chết thì dùng cảnh trước biến cố (bệ phóng, phi hành đoàn vẫy tay), không dùng cảnh nổ cận.
+- Thiết bị sai thời đại, ví dụ ISS trong đề những năm 1960.
+- **Ký hiệu Quốc xã trên thumbnail**:
+  - Gồm chữ thập ngoặc, Sig-Runen (ký hiệu SS dạng rune), cờ Quốc xã.
+  - Cấm tuyệt đối, kể cả khi ký hiệu nằm sẵn trong ảnh lưu trữ: phải cắt bỏ hoặc làm mờ.
+  - Lý do: §86a StGB ở Đức và Verbotsgesetz (luật cấm hoạt động Quốc xã) ở Áo.
+  - Chân dung Hitler cũng cấm trên thumbnail. Lý do ở đây không phải §86a mà là chính sách kiếm tiền của YouTube và hình ảnh kênh.
+  - Trong video chỉ được dùng khi có ngữ cảnh phê phán.
+
+### 3.4 Ba biến thể, xoay vòng
+| Biến thể | Bố cục | Dùng khi |
+|---|---|---|
+| A. Vật thể | Tàu hoặc vật lệch về một bên, chữ ở phía còn lại | Câu chuyện về chiếc máy |
+| B. Con người | Chân dung bên trái, chữ bên phải | Câu chuyện về người |
+| C. Dữ liệu | Sơ đồ, quỹ đạo, con số lớn | Con số là cú lật |
+
+Không dùng cùng một biến thể ở 2 tập liền nhau, tính theo phương án thắng Test & Compare.
+
+## 4. Từ khóa tiếng Đức hay dùng
+| Từ | Nghĩa | Ghi chú |
+|---|---|---|
+| die Raumfahrt | ngành du hành vũ trụ | Từ chung, ít người tìm |
+| der Weltraum / das Weltall / das All | vũ trụ | "ins All" = lên vũ trụ |
+| die Mondlandung | cuộc đổ bộ Mặt Trăng | |
+| die Mondfähre | tàu đổ bộ Mặt Trăng | Không viết "Mondmodul" |
+| die Raumsonde | tàu thăm dò | |
+| die Raumstation | trạm vũ trụ | |
+| der Kosmonaut / der Astronaut | phi hành gia Liên Xô / Mỹ, châu Âu | |
+| das Unglück | tai nạn, thảm họa | Trung tính, tôn trọng |
+| die Katastrophe / das Desaster | thảm họa | Mạnh, hợp video tổng hợp |
+| die Tragödie | bi kịch | Hợp đề có người chết |
+| beinahe / fast gescheitert | suýt thất bại | Kiểu chuyện thắng nhiều nhất |
+| die Rettung / gerettet durch | sự giải cứu / được cứu nhờ | |
+| der/die/das letzte … | … cuối cùng | Chia theo giống danh từ |
+| der Funkspruch / das Signal | bức điện vô tuyến / tín hiệu | |
+| verschollen / überlebt | mất tích / sống sót | |
+| der Wettlauf ins All | cuộc đua vào vũ trụ | |
+| der Kalte Krieg | Chiến tranh Lạnh | 12,6k lượt tìm/tháng |
+| DDR, DLR, ESA, Spacelab, „erster Deutscher im All“ | góc DACH | Neo cho K7 |
+| Originalaufnahmen | tư liệu gốc | Lời hứa chính của kênh. Tránh "echte Aufnahmen" (chữ ký của Tiefe & Ferne) |
+| was wirklich geschah | điều thật sự đã xảy ra | Dùng hạn chế |
+| das Geheimnis / das Rätsel | bí mật / bí ẩn | Chỉ dùng khi video có lời giải |
+
+## 5. Danh sách kiểm trước khi đăng
+0. **Góc kể** (30 tập đầu): đề đạt ít nhất 1 trong 3 điều kiện ở mục 0:
+   - Tên neo đủ lớn.
+   - Móc DACH gắn với một biến cố cụ thể.
+   - Thiên thể quen thuộc (Mặt Trăng, các hành tinh, Pluto) cộng tư liệu hiếm hoặc câu móc mạnh.
+
+   Không chép công thức câu chữ của kênh khác. Không lặp đề hay khuôn của chính mình (mục 2.5).
+1. **Độ dài**: tiêu đề 45-70 ký tự (75 nếu có hậu tố tư liệu gốc). Tên riêng hoặc danh xưng neo (mục 2.1 điểm 2) nằm trong 40 ký tự đầu. Với K9 hoặc dạng "[móc] | [Tên]": phần trước dấu "|" dài tối đa 38 ký tự.
+2. **Từ ngữ**:
+   - Không có từ cấm. Không in hoa cả từ, trừ viết tắt. Mạo từ đúng giống.
+   - Khuôn có "Warum" hoặc "wirklich" phải trả lời được bằng một câu lấy từ `facts.md`.
+3. **Lời hứa**: mỗi lời hứa và con số ở tiêu đề, thumbnail, nhãn thời điểm đều khớp `facts.md` và được trả trong video. Con số xuất hiện trong 60 giây đầu.
+4. **Xoay vòng**: khuôn tiêu đề khác 2 tập trước. Biến thể thumbnail khác tập ngay trước.
+5. **Hình**:
+   - Thumbnail dùng ảnh thật có giấy phép đã ghi vào bảng nguồn.
+   - Ảnh CC đã ghi công trong mô tả video: tác giả, nguồn, giấy phép kèm link, ghi chú "bearbeitet".
+   - Không có ảnh phim truyện.
+   - Nếu dùng AI: đã ghi lý do, có chữ "KI-Illustration" trên hình, đã bật nhãn nội dung tổng hợp.
+   - Đã kiểm "Symbolbild" khi cần.
+6. **Kỹ thuật**:
+   - Thumbnail qua thử 168×94 px và trắng đen. Góc dưới phải để trống.
+   - Điểm `vidiq_score_thumbnail` từ 80 trở lên.
+7. **Đề nhạy cảm**: đề có người chết hoặc dính Quốc xã đã qua mục 2.1 (7), (8) và mục 3.3. Câu trích (K9 hoặc trên thumbnail) đã qua điều kiện của K9.
+8. **Thử A/B**: đã chuẩn bị phương án cho Test & Compare (2 phương án ở 10 tập đầu, sau đó 3).
