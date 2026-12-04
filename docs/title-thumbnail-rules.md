@@ -1,5 +1,5 @@
 # Nguyên tắc tiêu đề và thumbnail cho Raumzeugen
-Bản v4.3. Sếp duyệt ngày 2026-12-04 (v4.3 thêm khuôn K10, Sếp duyệt cùng ngày). Đổi file này phải hỏi Sếp. Lịch sử QC ở `research/packaging-2026-12-04/qc-log.md`.
+Bản v4.4. Sếp duyệt ngày 2026-12-04 (v4.3 thêm khuôn K10; v4.4 bỏ chữ "KI-Illustration" trên thumbnail và bỏ ảnh DLR khỏi danh sách nguồn vì DLR dùng CC BY-NC-ND, Sếp duyệt cùng ngày). Đổi file này phải hỏi Sếp. Lịch sử QC ở `research/packaging-2026-12-04/qc-log.md`.
 
 Dữ liệu:
 - Đợt 1 ở `research/packaging-2026-12-04/dataset.md`: 45 video tiếng Đức cùng ngách trên 100k view, 1 video 82k để đối chứng, 30 thumbnail đã đếm.
@@ -272,11 +272,10 @@ Mỗi lần chỉ đổi một thứ (tiêu đề hoặc thumbnail), rồi chờ
     1. Ảnh NASA chụp chung sứ mệnh.
     2. Ảnh RIA Novosti hoặc ảnh Liên Xô trên Wikimedia Commons đã gắn rõ CC BY hoặc CC BY-SA.
     3. Ảnh Bundesarchiv trên Commons (CC BY-SA 3.0 DE).
-    4. Ảnh DLR giấy phép CC BY.
-    5. Ảnh ESA giấy phép CC BY-SA 3.0 IGO.
+    4. Ảnh ESA giấy phép CC BY-SA 3.0 IGO (kể cả ảnh ESA có ghi DLR trong credit, ví dụ "ESA/DLR/FU Berlin").
   - Ảnh Roscosmos hoặc phim Liên Xô chưa rõ giấy phép thì **không dùng** (`footage-sources.md`).
   - Ảnh AI phải dựng một cảnh có thật.
-  - Có chữ "KI-Illustration" trên hình, font Menlo, đặt thay chỗ nhãn thời điểm.
+  - **Không ghi chữ AI trên thumbnail** (Sếp chốt 2026-12-04, hiến pháp Điều 3 mục 9). Việc dùng ảnh AI ghi trong mô tả video.
   - Bật nhãn nội dung bị chỉnh sửa hoặc tổng hợp (altered/synthetic content) trong YouTube Studio khi ảnh dựng như thật một sự kiện có thật.
   - Không bao giờ ghi "ảnh thật" lên ảnh AI.
 - **"Symbolbild"** (hình minh họa): ghi nhỏ ở **góc trên phải** (Menlo, nền tối mờ) khi hình không đúng vật hoặc đúng năm được nhắc. Ví dụ dùng tên lửa cùng dòng nhưng khác lần phóng.
@@ -362,7 +361,7 @@ Không dùng cùng một biến thể ở 2 tập liền nhau, tính theo phươ
    - Thumbnail dùng ảnh thật có giấy phép đã ghi vào bảng nguồn.
    - Ảnh CC đã ghi công trong mô tả video: tác giả, nguồn, giấy phép kèm link, ghi chú "bearbeitet".
    - Không có ảnh phim truyện.
-   - Nếu dùng AI: đã ghi lý do, có chữ "KI-Illustration" trên hình, đã bật nhãn nội dung tổng hợp.
+   - Nếu dùng AI: đã ghi lý do, không có chữ AI trên thumbnail, đã ghi trong mô tả video, đã bật nhãn nội dung tổng hợp khi chính sách yêu cầu.
    - Đã kiểm "Symbolbild" khi cần.
 6. **Kỹ thuật**:
    - Thumbnail qua thử 168×94 px và trắng đen. Góc dưới phải để trống.

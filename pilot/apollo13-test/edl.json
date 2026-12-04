@@ -1,0 +1,86 @@
+[
+ {
+  "id": "c01",
+  "src": "jsc-tv-LM-Tour.mp4",
+  "in": 1180.0,
+  "dur": 6.2,
+  "desc": "Cửa sổ module Mặt Trăng, Trái Đất lưỡi liềm"
+ },
+ {
+  "id": "c03",
+  "src": "jsc-tv-LM-Tour.mp4",
+  "in": 1306.0,
+  "dur": 3.8,
+  "desc": "Tổ bay trong module Mặt Trăng"
+ },
+ {
+  "id": "c04",
+  "src": "jsc-tv-LM-Tour.mp4",
+  "in": 1327.0,
+  "dur": 3.4,
+  "desc": "Tổ bay chen chúc, cận cảnh"
+ },
+ {
+  "id": "c05",
+  "src": "jsc-onboard-AGGKAAFF.mp4",
+  "in": 1556.0,
+  "dur": 4.8,
+  "desc": "Khoang tối của chặng về"
+ },
+ {
+  "id": "c06",
+  "src": "nasa-KSC-19700417-MH-NAS01-0001-Apollo_13_Splashdown_and_Recovery_B_1373.mp4",
+  "in": 314.0,
+  "dur": 3.7,
+  "desc": "Phòng điều khiển Houston, 17/4/1970"
+ },
+ {
+  "id": "c08",
+  "src": "jsc-onboard-AGGKAAFF.mp4",
+  "in": 643.6,
+  "dur": 2.6,
+  "desc": "Tổ bay cầm vật liệu trắng trong khoang tối"
+ },
+ {
+  "id": "c09",
+  "src": "jsc-onboard-AGGKAAFF.mp4",
+  "in": 841.0,
+  "dur": 2.3,
+  "desc": "Tổ bay đọc checklist"
+ },
+ {
+  "id": "c11",
+  "src": "nasa-KSC-19700417-MH-NAS01-0001-Apollo_13_Splashdown_and_Recovery_B_1373.mp4",
+  "in": 649.2,
+  "dur": 6.8,
+  "desc": "Ba dù chính trên Thái Bình Dương (đoạn sạch, tránh nhiễu băng ở 647-648 giây)"
+ },
+ {
+  "id": "c13",
+  "src": "nasa-KSC-19700417-MH-NAS01-0001-Apollo_13_Splashdown_and_Recovery_B_1373.mp4",
+  "in": 658.2,
+  "dur": 3.6,
+  "desc": "Ba dù chính, đoạn sạch thứ hai"
+ },
+ {
+  "id": "c12",
+  "src": "nasa-KSC-19700417-MH-NAS01-0001-Apollo_13_Splashdown_and_Recovery_B_1373.mp4",
+  "in": 362.0,
+  "dur": 3.5,
+  "desc": "Phòng điều khiển Houston"
+ },
+ {
+  "id": "a01",
+  "src": "jsc-onboard-AGGKAAFF.mp4",
+  "in": 1565.0,
+  "dur": 4.8,
+  "desc": "Khoang tối (chỉ bản A)"
+ },
+ {
+  "id": "a02",
+  "src": "jsc-onboard-AGGKAAFF.mp4",
+  "in": 1622.0,
+  "dur": 4.6,
+  "desc": "Khoang tối (chỉ bản A)"
+ }
+]

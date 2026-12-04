@@ -69,7 +69,8 @@
 - 2026-12-04: Sếp duyệt **phong cách dựng B** sau bản test Apollo 13 (`research/apollo13-test/ket-qua.md`) và **bỏ mọi chữ ghi AI trên hình** (hiến pháp 4.3, sổ tay 1.5):
   - Bỏ nhãn "KI-Illustration" và chữ "Erzählstimme: KI-generiert/synthetisch" trên hình. Minh bạch về AI chuyển sang câu nói ở đầu tập, dòng trong mô tả video, và nhãn nội dung tổng hợp của YouTube khi chính sách yêu cầu.
   - Phong cách B thành mặc định ở sổ tay B.1-B.3: tư liệu là nền, sa bàn giải thích cơ chế, tiếng gốc làm điểm ngắt nhịp, nhạc tự hạ theo giọng và tắt đúng lúc, SFX gắn với cảnh.
-  - Nhạc: YouTube Audio Library (Sếp chốt). Thumbnail vẫn theo `title-thumbnail-rules.md` (luật riêng, chưa đổi).
+  - Nhạc: YouTube Audio Library (Sếp chốt).
+  - Sau đó Sếp chốt **bỏ cả chữ "KI-Illustration" trên thumbnail**: `title-thumbnail-rules.md` lên v4.4, sửa skill `dong-goi` theo.
   - Thay dòng "Ảnh AI … luôn có chữ nhỏ KI-Illustration" ở các mục trên.
 
 - 2026-12-04: Sếp duyệt **độ dài 15-30 phút, mức chuẩn khoảng 22-26 phút** (hiến pháp 4.4, sổ tay 1.6, la bàn 1.5, `card-rules.md`):

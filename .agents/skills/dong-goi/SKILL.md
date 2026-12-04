@@ -53,7 +53,7 @@ Công cụ:
 1. **Đối chiếu tiêu đề với video thật.** Nếu kịch bản đổi hướng hoặc lời hứa chưa được trả thì sửa tiêu đề ngay bây giờ, trước khi dựng thumbnail.
 2. **Chọn ảnh**: lấy đúng khung hình hoặc ảnh đã dùng trong video, có giấy phép trong bảng nguồn.
    - Tư liệu thật có trước, ảnh AI chỉ dùng khi không còn cách khác.
-   - Nếu dùng ảnh AI: có chữ "KI-Illustration" ở góc, bật nhãn nội dung tổng hợp. Nếu hình không đúng vật hoặc đúng năm được nhắc thì ghi "Symbolbild" ở góc.
+   - Nếu dùng ảnh AI: không ghi chữ AI trên thumbnail (luật v4.4); ghi trong mô tả video, bật nhãn nội dung tổng hợp khi chính sách yêu cầu. Nếu hình không đúng vật hoặc đúng năm được nhắc thì ghi "Symbolbild" ở góc.
 3. **Dựng** bằng `render_thumb.py`, mỗi phương án một file spec JSON (xem phần đầu script).
    - Chủ thể phải sáng, chiếm 45-55% khung.
    - Nhãn thời điểm dài tối đa 28 ký tự, theo giờ địa phương nơi điều khiển sứ mệnh.

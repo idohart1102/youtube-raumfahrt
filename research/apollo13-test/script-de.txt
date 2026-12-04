@@ -1,0 +1,21 @@
+# Apollo 13 test, bản cuối (58,2 giây). Mỗi câu một dòng. Dòng [..] là chỉ dẫn dựng.
+[O-TON 1: Swigert 055:55:19-20 "Okay, Houston... we've had a problem here." (Apollo13Highlights 743.8-745.7; ban dau ghi nham la Lovell, Gemini bat loi, da sua)]
+[KAPITEL: seg1]
+Am Abend des 13. April 1970 explodiert an Bord von Apollo 13 ein Sauerstofftank.
+Die Crew rettet sich in die Mondfähre Aquarius.
+Gebaut für zwei Männer. Nicht für drei.
+Mit jedem Atemzug steigt das Kohlendioxid.
+[PAUSE 0.6s]
+[KAPITEL: seg2 – Sa bàn, KI-Illustration]
+Ersatzfilter gibt es genug. In der Kommandokapsel.
+Aber diese Filter sind eckig.
+Die Öffnungen in der Mondfähre sind rund.
+[PAUSE 0.8s] [RẼ]
+[KAPITEL: seg3]
+Houston baut eine Lösung aus dem, was an Bord ist: Klebeband, Plastiktüten, Pappe, ein Schlauch vom Raumanzug.
+Die Crew baut sie nach, Funkspruch für Funkspruch.
+Der Kohlendioxid-Wert fällt fast auf null.
+[PAUSE 1.0s] (bản B: tắt nhạc)
+[KAPITEL: seg4]
+Dreieinhalb Tage nach der Explosion hängt Odyssey an drei Fallschirmen über dem Pazifik.
+[O-TON 2: Kerwin 142:50:06 "Odyssey, Houston. We show you on the mains, it really looks great." + Applaus (Apollo13Highlights 1971.3-1977.0)]
