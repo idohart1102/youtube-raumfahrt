@@ -1,0 +1,39 @@
+# Phiếu lời hứa: <mã tập>
+Giai đoạn 1 của `dong-goi`. Ngày: <YYYY-MM-DD>. Trạng thái: chờ Sếp duyệt / đã duyệt.
+
+## 1. Góc kể (mục 0 của nguyên tắc)
+- Đề: <tên đề, số thứ tự trong backlog>
+- Đạt điều kiện nào: <1 tên neo / 2 móc DACH gắn biến cố / 3 thiên thể + tư liệu hiếm>, vì <…>
+- Trùng đề Sternenakte đã làm: không / có (nếu có thì dừng)
+- Góc kể trong một câu (tiếng Việt): <…>
+
+## 2. Tiêu đề
+| # | Tiêu đề | Khuôn | Ký tự | Kiểm máy | Nghĩa tiếng Việt |
+|---|---|---|---|---|---|
+| 1 | | | | | |
+| 2 | | | | | |
+| 3 | | | | | |
+| 4 | | | | | |
+| 5 | | | | | |
+
+Đề xuất: #<…> (chính), #<…> (dự phòng cho Test & Compare hoặc lần sửa sau đăng). Lý do: <…>
+
+## 3. Ý thumbnail
+| Phương án | Bố cục | Chữ thumbnail | Nhãn thời điểm | Ảnh tư liệu dự kiến (nguồn, giấy phép) |
+|---|---|---|---|---|
+| A | | | | |
+| B | | | | |
+
+- Chữ thumbnail không lặp chữ tiêu đề: đã kiểm bằng `check_title.py --thumb`.
+- Bố cục khác tập trước (sổ `research/so-dong-goi.md`): <…>
+
+## 4. Lời hứa kịch bản phải trả
+| Lời hứa | Ở đâu trong video | Trạng thái dữ kiện |
+|---|---|---|
+| Con số trên tiêu đề hoặc thumbnail: <…> | Trong 60 giây đầu | chưa kiểm / đã có trong `facts.md` |
+| Câu hỏi hoặc tình huống tiêu đề treo: <…> | Trả lời trước mốc 75% | |
+| Chi tiết cụ thể tiêu đề nhắc: <…> | <…> | |
+| Câu trích (nếu dùng K9): nguyên văn, người nói, nguồn, biến cố không có người chết | <…> | |
+
+## 5. Dữ kiện phải kiểm trước khi viết kịch bản
+- <con số, ngày, tên>: nguồn dự kiến <…>

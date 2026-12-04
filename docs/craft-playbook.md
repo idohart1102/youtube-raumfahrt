@@ -230,7 +230,7 @@ Phần chi tiết của hiến pháp Điều 3 mục 5 và 6:
 ---
 
 ## C. Đóng gói và trang tập
-- **Tiêu đề và thumbnail** theo `title-thumbnail-rules.md` v4.2, làm bằng skill `dong-goi` (Sếp chốt 2026-12-04):
+- **Tiêu đề và thumbnail** theo `title-thumbnail-rules.md` v4.3, làm bằng skill `dong-goi` (Sếp chốt 2026-12-04):
   - **Giai đoạn 1, trước khi viết**: chốt góc kể, tiêu đề (từ 2-3 phương án), ý thumbnail. Xuất "phiếu lời hứa" để kịch bản trả đúng lời hứa.
   - **Giai đoạn 2, sau khi dựng**: dựng thumbnail thật từ đúng tư liệu đã dùng trong video. Đối chiếu tiêu đề với video thật.
   - **Giai đoạn 3, sau khi đăng**: sửa theo mục 2.4 của file luật.

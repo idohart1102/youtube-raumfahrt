@@ -1,5 +1,5 @@
 # Nguyên tắc tiêu đề và thumbnail cho Raumzeugen
-Bản v4.2. Sếp duyệt ngày 2026-12-04. Đổi file này phải hỏi Sếp. Lịch sử QC ở `research/packaging-2026-12-04/qc-log.md`.
+Bản v4.3. Sếp duyệt ngày 2026-12-04 (v4.3 thêm khuôn K10, Sếp duyệt cùng ngày). Đổi file này phải hỏi Sếp. Lịch sử QC ở `research/packaging-2026-12-04/qc-log.md`.
 
 Dữ liệu:
 - Đợt 1 ở `research/packaging-2026-12-04/dataset.md`: 45 video tiếng Đức cùng ngách trên 100k view, 1 video 82k để đối chứng, 30 thumbnail đã đếm.
@@ -124,7 +124,7 @@ Nếu đề không đạt điều kiện nào thì đổi góc. Ví dụ kể Ne
      - Tương phản dạng "dự tính → thực tế".
      - "– echte Aufnahmen".
 
-### 2.2 Chín khuôn của Raumzeugen
+### 2.2 Mười khuôn của Raumzeugen
 - Mỗi khuôn chỉ dùng lại sau ít nhất 2 tập khác khuôn.
 - Từ "wirklich" (thật sự) cả kênh dùng tối đa 1 lần mỗi 5 tập.
 - Các ví dụ dưới đây đã đếm ký tự và kiểm dữ kiện, nhưng chưa phải tiêu đề chốt.
@@ -140,6 +140,13 @@ Nếu đề không đạt điều kiện nào thì đổi góc. Ví dụ kể Ne
 | K7 | `[Danh xưng DACH] [điều bất ngờ]: [Tên]` | Góc Đức, Áo, Thụy Sĩ | 1/3 số tập | Der erste Deutsche im All kam aus der DDR: Sigmund Jähn (55) |
 | K8 | `[Tin hôm nay]: Was uns [sứ mệnh cũ] schon [năm] gezeigt hat` | Tin mới và điều sứ mệnh cũ đã cho thấy | Móc tin tức 24-72 giờ | Artemis III: Was uns Apollo 9 schon 1969 gezeigt hat (52) |
 | K9 | `„[câu nói thật]“ \| [Tên] ([năm])` | Một câu nói thật từ bộ đàm hoặc từ người trong cuộc | Biến cố có bản ghi chép và **không có người chết** | „Uns ist einfach alles ausgefallen“ \| Apollo 12 (1969) (54; nghĩa: mọi thứ bên chúng tôi đều tắt sạch) |
+| K10 | `[Tên] [năm]: [thành tựu hoặc tình huống bình thường] – dann [biến cố]` | Đang bình thường thì biến cố ập tới. Treo tình huống, không nói kết cục | Suýt hỏng, biến cố bất ngờ không có người chết | Armstrong 1966: Die erste Kopplung im All – dann drehte sich alles (66; nghĩa: Armstrong 1966: lần ghép tàu đầu tiên trên vũ trụ, rồi mọi thứ quay tròn) |
+
+Điều kiện dùng K10:
+- Căn cứ: kiểu treo tình huống ở mục 2.4 điểm 4. Ví dụ "…Dann stieg der Fluss über die Ufer" (rồi nước sông dâng tràn bờ) tăng view/giờ ×4,7 (`dataset-2.md` mục B; tương quan, một trường hợp). Khuôn này được thêm sau khi chạy thử skill `dong-goi` với đề Gemini 8.
+- Vế sau "dann" chỉ nêu biến cố, không nói kết cục (sống, chết, được cứu).
+- Biến cố phải xuất hiện trong 60 giây đầu video. Cách gỡ biến cố được trả trước mốc 75%.
+- Đề có người chết thì không dùng K10, vì treo hồi hộp quanh cái chết là phô cảnh. Dùng K1 thay vào.
 
 Điều kiện dùng K9:
 - **Nguồn**: câu nói phải nằm trong bản ghi chép chính thức (NASA, ESA, DLR, lưu trữ công) hoặc trong một nguồn phỏng vấn gốc.

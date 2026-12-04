@@ -68,7 +68,7 @@
 - `docs/craft-playbook.md`: sổ tay tay nghề gồm kịch bản, hình, âm thanh, đóng gói, vận hành, đo lường, bài học từ thí nghiệm.
 - `docs/topic-compass.md`: la bàn đề tài gồm quét sóng, lọc, tìm góc mới, mẫu đề xuất có xếp hạng.
 - `docs/card-rules.md`: quy tắc đặt thẻ trên hình.
-- `docs/title-thumbnail-rules.md`: nguyên tắc tiêu đề và thumbnail (v4.2, Sếp duyệt 2026-12-04). Dữ liệu và nhật ký QC ở `research/packaging-2026-12-04/`.
+- `docs/title-thumbnail-rules.md`: nguyên tắc tiêu đề và thumbnail (v4.3, Sếp duyệt 2026-12-04). Dữ liệu và nhật ký QC ở `research/packaging-2026-12-04/`.
 - `docs/channel-page.md`: tên, mô tả, từ khóa kênh.
 - `docs/footage-sources.md`: kho tư liệu hợp pháp và cách lấy (tầng 2, được bổ sung nguồn mới; luật giấy phép ở hiến pháp Điều 3 mục 2).
 - `docs/decisions.md`: quyết định đã chốt và đang chờ.
@@ -78,7 +78,7 @@
 ## Trạng thái
 - Khung dự án dựng ngày 2026-12-03.
 - Video thử Laika bản 4 được Gemini chấm 7,0/10, với khoảng 88% thời lượng là video.
-- Nguyên tắc tiêu đề và thumbnail v4.2 đã duyệt ngày 2026-12-04.
+- Nguyên tắc tiêu đề và thumbnail v4.3 đã duyệt ngày 2026-12-04.
 - Ngày 2026-12-04, DNA 3.1 được tách thành 3 tầng: hiến pháp 4.2, sổ tay tay nghề 1.4, la bàn đề tài 1.4. Sếp duyệt hiến pháp 4.2 và bản sửa `card-rules.md` ngày 2026-12-04.
 - Chưa chốt:
   - Chưa chọn đề nào; mọi vùng đề mới là định hướng.

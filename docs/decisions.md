@@ -16,6 +16,7 @@
     - Điểm vidIQ dưới 80 thì sửa, từ 85 thì dừng. Điểm này không đoán được view.
     - Câu trích thật chỉ dùng làm móc khi biến cố không có người chết.
   - Đổi file này phải hỏi Sếp.
+- 2026-12-04: Sếp duyệt thêm **khuôn tiêu đề K10** `[Tên] [năm]: [thành tựu] – dann [biến cố]` (treo tình huống) vào `title-thumbnail-rules.md`, thành v4.3. Không dùng K10 cho đề có người chết.
 - 2026-12-04: Sếp chốt quy trình đóng gói 3 giai đoạn, dùng skill `dong-goi`:
   1. Trước khi viết kịch bản: chốt góc kể, tiêu đề và ý thumbnail, xuất "phiếu lời hứa".
   2. Sau khi dựng: dựng thumbnail thật.

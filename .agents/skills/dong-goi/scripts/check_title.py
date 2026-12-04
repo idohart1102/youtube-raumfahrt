@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Kiểm máy một tiêu đề Raumzeugen theo docs/title-thumbnail-rules.md (v4.3).
+
+Chỉ kiểm phần đo được. Phần cần đầu óc (đúng dữ kiện, giọng tự nhiên,
+lời hứa trả được) vẫn do người viết và QC kiểm.
+
+Dùng:
+  python3 check_title.py "Tiêu đề" --anchor "Apollo 12" [--thumb "36,5 SEKUNDEN"] [--register research/so-dong-goi.md] [--khuon K4]
+Thoát mã 1 nếu có lỗi LỖI.
+"""
+import argparse, re, sys
+from pathlib import Path
+
+FORBIDDEN = [
+    "nasa bestätigt", "sensation", "eilmeldung", "irre", "schockiert", "endlich",
+    "verrät", "die antwort schockierte", "leichen", "horror",
+    "ergab keinen sinn", "hier ist der haken", "hier ist der grund",
+    "die gespenstischen letzten bilder", "echte aufnahmen", "gebaut für",
+    "geplant für", "die dunkle seite",
+]
+NASA_SCHICKTE = re.compile(r"die nasa schickte .+ ins all", re.I)
+NEWS_WORDS = ["jetzt", "neu"]
+ALLOWED_CAPS = {"NASA", "ISS", "ESA", "DLR", "DDR", "N1", "UdSSR", "USA", "KGB", "CO2", "STS", "SCE", "AUX", "MIR", "JPL", "LRO", "MMX"}
+EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿]")
+STOP = {"der", "die", "das", "und", "ein", "eine", "im", "in", "am", "an", "von", "vom", "zu", "zum", "mit", "auf", "aus", "den", "dem", "des", "es", "ist", "war", "wie", "was", "warum", "für"}
+
+
+def words(t):
+    return {w.lower() for w in re.findall(r"[A-Za-zÄÖÜäöüß0-9]+", t)}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("title")
+    ap.add_argument("--anchor", required=True, help="tên riêng hoặc danh xưng neo, phải nằm trong tiêu đề")
+    ap.add_argument("--thumb", default="", help="chữ trên thumbnail, để kiểm không lặp chữ")
+    ap.add_argument("--register", default="", help="sổ đóng gói để kiểm xoay vòng")
+    ap.add_argument("--khuon", default="", help="khuôn tiêu đề K1-K9 định dùng")
+    ap.add_argument("--suffix", action="store_true", help="có hậu tố '– Originalaufnahmen'")
+    a = ap.parse_args()
+    t = a.title
+    errs, warns = [], []
+    n = len(t)
+    maxlen = 75 if a.suffix else 70
+    if not 45 <= n <= maxlen:
+        errs.append(f"Độ dài {n} ký tự, phải trong 45-{maxlen}.")
+    pos = t.find(a.anchor)
+    if pos < 0:
+        errs.append(f"Không thấy tên neo '{a.anchor}' trong tiêu đề.")
+    elif "|" in t:
+        before = t.split("|")[0].strip()
+        if len(before) > 38:
+            errs.append(f"Phần trước '|' dài {len(before)} ký tự, tối đa 38.")
+        if pos > 41:
+            errs.append(f"Tên neo bắt đầu ở ký tự {pos + 1}, phải trước ký tự 42.")
+    elif pos > 39:
+        errs.append(f"Tên neo bắt đầu ở ký tự {pos + 1}, phải nằm trong 40 ký tự đầu.")
+    low = t.lower()
+    for f in FORBIDDEN:
+        if f in low:
+            errs.append(f"Có từ cấm: '{f}'.")
+    if NASA_SCHICKTE.search(t):
+        errs.append("Dùng công thức 'Die NASA schickte … ins All' (cấm).")
+    for w in NEWS_WORDS:
+        if re.search(rf"\b{w}\b", low):
+            warns.append(f"Có từ thời sự '{w}': chỉ dùng khi video là tin, không phải lịch sử.")
+    if low.count("wirklich"):
+        warns.append("Có 'wirklich': cả kênh tối đa 1 lần mỗi 5 tập, kiểm sổ.")
+    for w in re.findall(r"\b[A-ZÄÖÜ]{3,}\b", t):
+        if w not in ALLOWED_CAPS:
+            errs.append(f"Từ in hoa cả chữ '{w}' (chỉ viết tắt mới in hoa).")
+    if EMOJI.search(t):
+        errs.append("Có emoji.")
+    if re.search(r"\S-\S", t) and " – " not in t and re.search(r"\w - \w", t):
+        errs.append("Dùng ' - ' thay vì gạch ngang ' – '.")
+    if re.search(r'"[^"]+"', t):
+        errs.append('Dùng ngoặc kép "…", phải là „…“.')
+    if "„" in t and "“" not in t:
+        errs.append("Ngoặc kép Đức chưa đóng („…“).")
+    for ae in ["ae", "oe", "ue"]:
+        for w in re.findall(rf"\b\w*{ae}\w*\b", low):
+            if w not in {"neue", "neuen", "treue", "ruecken"} and len(w) > 3:
+                warns.append(f"Kiểm umlaut: '{w}' có thể phải viết ä/ö/ü.")
+    if a.thumb:
+        shared = (words(t) & words(a.thumb)) - STOP
+        if shared:
+            errs.append(f"Chữ thumbnail lặp chữ tiêu đề: {sorted(shared)}.")
+    if a.register and a.khuon:
+        reg = Path(a.register)
+        if reg.exists():
+            rows = [l for l in reg.read_text().splitlines() if l.startswith("| ") and not l.startswith("| Mã")]
+            rows = [r for r in rows if not set(r.replace("|", "").strip()) <= {"-"}]
+            # Cột: | Mã tập | Khuôn | Bố cục | Có dấu | | Tiêu đề | ...
+            last2 = [r.split("|")[2].strip() for r in rows[-2:]] if rows else []
+            if a.khuon in last2:
+                errs.append(f"Khuôn {a.khuon} đã dùng trong 2 tập gần nhất ({last2}).")
+            if "|" in t and rows and rows[-1].split("|")[4].strip().lower() == "có":
+                errs.append("Tập trước cũng dùng tiêu đề có dấu '|'.")
+    print(f"Tiêu đề ({n} ký tự): {t}")
+    for e in errs:
+        print("  LỖI:", e)
+    for w in warns:
+        print("  LƯU Ý:", w)
+    if not errs:
+        print("  ĐẠT phần kiểm máy. Còn phải kiểm dữ kiện, lời hứa và giọng tiếng Đức.")
+    sys.exit(1 if errs else 0)
+
+
+if __name__ == "__main__":
+    main()

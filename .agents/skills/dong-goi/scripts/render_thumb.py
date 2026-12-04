@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Dựng thumbnail Raumzeugen theo docs/title-thumbnail-rules.md mục 3.
+
+Chạy: uv run --with pillow python render_thumb.py spec.json
+spec.json:
+{
+  "out": "episodes/apollo-12/thumb-A.jpg",
+  "layout": "A" | "B" | "C",            # A vật thể bên phải, B chân dung bên phải, C ảnh tràn khung + số liệu
+  "image": "đường dẫn ảnh tư liệu (đã có giấy phép, ghi trong bảng nguồn)",
+  "focus": [0.5, 0.6],                  # điểm giữ khi cắt ảnh (0-1)
+  "lines": [ {"text": "36,5", "size": 260, "color": "white"},
+             {"text": "SEKUNDEN", "size": 160, "color": "ice"} ],
+  "quote": false,                       # true = câu nói thật (mục 3.1 điểm 8): chữ nghiêng, hoa thường theo chính tả
+  "label": "14. NOV. 1969 · CAPE KENNEDY",   # nhãn thời điểm, tối đa ~28 ký tự
+  "corner": null | "Symbolbild" | "KI-Illustration",  # nhãn góc trên phải
+  "ticks": 0, "tick_red": -1,           # layout C: số vạch dữ liệu, vạch thứ mấy tô đỏ (-1 = không)
+  "brightness": 1.0, "saturation": 1.0, "contrast": 1.2
+}
+Ra: ảnh 1280x720 JPG và một tờ kiểm <out>-check.jpg (cỡ lớn, cỡ 168x94 màu, 168x94 trắng đen).
+"""
+import json, sys, urllib.request
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageOps
+
+W, H = 1280, 720
+BG = (5, 8, 15)
+COLORS = {"white": (233, 238, 245), "ice": (143, 211, 255), "red": (255, 90, 79)}
+ROOT = Path(__file__).resolve().parents[4]  # thư mục dự án
+FONT_DIR = ROOT / "cache" / "fonts"
+FONTS = {
+    "eb": "BarlowCondensed-ExtraBold.ttf",
+    "ebi": "BarlowCondensed-ExtraBoldItalic.ttf",
+}
+MENLO = "/System/Library/Fonts/Menlo.ttc"
+
+
+def font(key, size):
+    p = FONT_DIR / FONTS[key]
+    if not p.exists():
+        FONT_DIR.mkdir(parents=True, exist_ok=True)
+        url = f"https://github.com/google/fonts/raw/main/ofl/barlowcondensed/{FONTS[key]}"
+        urllib.request.urlretrieve(url, p)  # giấy phép OFL
+    return ImageFont.truetype(str(p), size)
+
+
+def mono(size):
+    try:
+        return ImageFont.truetype(MENLO, size, index=1)
+    except OSError:
+        return ImageFont.load_default()
+
+
+def cover(im, box, focus):
+    bw, bh = box
+    r = max(bw / im.width, bh / im.height)
+    im = im.resize((int(im.width * r) + 1, int(im.height * r) + 1), Image.LANCZOS)
+    x = int((im.width - bw) * focus[0]); y = int((im.height - bh) * focus[1])
+    return im.crop((x, y, x + bw, y + bh))
+
+
+def grade(im, s):
+    im = ImageEnhance.Color(im).enhance(s.get("saturation", 1.0))
+    im = ImageEnhance.Contrast(im).enhance(s.get("contrast", 1.2))
+    return ImageEnhance.Brightness(im).enhance(s.get("brightness", 1.0))
+
+
+def side_panel(im, width, fade):
+    """Đặt ảnh ở mép phải, mờ dần sang nền tối bên trái."""
+    base = Image.new("RGB", (W, H), BG)
+    base.paste(im, (W - width, 0))
+    mask = Image.new("L", (W, H), 0); d = ImageDraw.Draw(mask)
+    for x in range(W - width, W - width + fade):
+        d.line([(x, 0), (x, H)], fill=int(255 * ((x - (W - width)) / fade) ** 1.4))
+    d.rectangle([W - width + fade, 0, W, H], fill=255)
+    return Image.composite(base, Image.new("RGB", (W, H), BG), mask)
+
+
+def left_scrim(im, width=0.62, alpha=215):
+    g = Image.new("L", (W, H), 0); d = ImageDraw.Draw(g)
+    for x in range(W):
+        t = 1 - x / (W * width)
+        d.line([(x, 0), (x, H)], fill=int(max(0, min(1, t)) * alpha))
+    return Image.composite(Image.new("RGB", (W, H), BG), im, g)
+
+
+def tag(d, text, pos, anchor_right=False):
+    f = mono(34)
+    l, t, r, b = d.textbbox((0, 0), text, font=f)
+    x, y = pos
+    if anchor_right:
+        x = W - r - 50
+    d.rounded_rectangle([x - 14, y - 10, x + r + 14, y + b + 12], 6, fill=(5, 8, 15, 195), outline=(143, 211, 255, 160), width=2)
+    d.text((x, y), text, font=f, fill=COLORS["white"])
+
+
+def main(spec_path):
+    s = json.loads(Path(spec_path).read_text())
+    out = Path(s["out"]); out.parent.mkdir(parents=True, exist_ok=True)
+    src = Image.open(s["image"]).convert("RGB")
+    lay = s.get("layout", "A")
+    if lay == "A":
+        canvas = side_panel(grade(cover(src, (700, H), s.get("focus", [0.5, 0.5])), s), 700, 220)
+    elif lay == "B":
+        canvas = side_panel(grade(cover(src, (680, H), s.get("focus", [0.5, 0.2])), s), 680, 260)
+    else:
+        canvas = left_scrim(grade(cover(src, (W, H), s.get("focus", [0.5, 0.5])), s), 0.65, 225)
+    o = canvas.convert("RGBA"); d = ImageDraw.Draw(o, "RGBA")
+    if s.get("label"):
+        if len(s["label"]) > 28:
+            print("LƯU Ý: nhãn thời điểm dài hơn 28 ký tự")
+        tag(d, s["label"], (36, 32))
+    if s.get("corner"):
+        tag(d, s["corner"], (0, 32), anchor_right=True)
+    fkey = "ebi" if s.get("quote") else "eb"
+    lines = s["lines"]
+    total = sum(l["size"] for l in lines)
+    y = s.get("text_y", max(110, (H - total) // 2 - 20))
+    for l in lines:
+        f = font(fkey, l["size"])
+        d.text((s.get("text_x", 60), y), l["text"], font=f, fill=COLORS.get(l.get("color", "white"), COLORS["white"]))
+        y += d.textbbox((0, 0), l["text"], font=f)[3]
+    n = s.get("ticks", 0)
+    for i in range(n):
+        x = 70 + i * 24
+        col = (255, 90, 79, 255) if i == s.get("tick_red", -1) else (143, 211, 255, 235)
+        d.rounded_rectangle([x, y + 20, x + 12, y + 60], 3, fill=col)
+    img = o.convert("RGB")
+    # góc dưới phải để trống cho nhãn thời lượng: chỉ cảnh báo
+    img.save(out, quality=92)
+    sheet = Image.new("RGB", (640 + 2 * 168 + 60, 380), (30, 30, 30))
+    sheet.paste(img.resize((640, 360)), (10, 10))
+    small = img.resize((168, 94))
+    sheet.paste(small, (670, 10)); sheet.paste(ImageOps.grayscale(small).convert("RGB"), (670 + 188, 10))
+    chk = out.with_name(out.stem + "-check.jpg"); sheet.save(chk, quality=90)
+    print(f"Đã dựng {out} và tờ kiểm {chk}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
