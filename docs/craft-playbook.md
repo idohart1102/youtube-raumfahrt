@@ -1,5 +1,5 @@
 # Sổ tay tay nghề Raumzeugen
-Bản 1.6, 2026-12-04. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
+Bản 1.8, 2026-12-04. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
 
 Cách dùng:
 - Mọi điều ở đây là **mặc định**. Làm khác thì theo **Điều 6 của hiến pháp**: có bằng chứng, hoặc khai báo thí nghiệm.
@@ -303,14 +303,7 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
   - **Giai đoạn 1, trước khi viết**: chốt góc kể, tiêu đề (từ 2-3 phương án), ý thumbnail. Xuất "phiếu lời hứa" để kịch bản trả đúng lời hứa.
   - **Giai đoạn 2, sau khi dựng**: dựng thumbnail thật từ đúng tư liệu đã dùng trong video. Đối chiếu tiêu đề với video thật.
   - **Giai đoạn 3, sau khi đăng**: sửa theo mục 2.4 của file luật.
-- **Mô tả**:
-  - 2 dòng đầu tóm câu chuyện.
-  - Mốc chương.
-  - "Quellen" (nguồn).
-  - "Bild- und Tonmaterial" (tư liệu hình và tiếng) kèm giấy phép. Ghi công CC đủ 4 ý, có ghi "bearbeitet" (đã chỉnh sửa).
-  - Lời trích nguyên văn kèm người nói và nguồn (§63 UrhG).
-  - Dòng nói rõ giọng tổng hợp và việc dùng ảnh AI, nếu có (thay cho chữ trên hình, hiến pháp Điều 3 mục 9).
-  - Lời mời đăng ký ở cuối.
+- **Mô tả, hashtag, tag**: theo C.1 bên dưới.
 - **Phụ đề CC**: file `.srt` tiếng Đức xuất từ mốc thời gian từng từ.
 - **Danh sách phát** theo vùng đề trong la bàn.
 - **Bình luận ghim**: nguồn chính kèm link. Nếu đề liên quan đổ bộ Mặt Trăng, thêm bằng chứng đổ bộ là thật (ảnh LRO). Khi đề gắn với ký ức tập thể (1969, 1986) thì thêm một câu hỏi mời bình luận.
@@ -319,6 +312,162 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
   - Xóa bình luận tô hồng Quốc xã hoặc phủ nhận tội ác.
   - Với người cho rằng đổ bộ Mặt Trăng là giả: trả lời bình tĩnh bằng bằng chứng có link, không chế giễu.
   - Trả lời câu hỏi về dữ kiện bằng nguồn, như Akte Ernstfall vẫn làm.
+
+
+### C.1 Mô tả video, hashtag, tag
+Căn cứ: metadata của 54 video trong ngách (`research/metadata-2026-12-04/mo-ta-hashtag-tag.md`).
+
+**[S]** Metadata không quyết định view: video nhiều view nhất mẫu (980k) không có hashtag nào, và số tag ở nhóm view cao và thấp gần như bằng nhau. Mục đích của mô tả, hashtag và tag là:
+- Giúp tìm kiếm và gợi ý chủ đề cho YouTube.
+- Giữ lời hứa "Geprüfte Geschichte" (lịch sử đã kiểm chứng).
+- Minh bạch về AI.
+
+Không nhồi từ khóa.
+
+**Mô tả: khung mặc định** (tiếng Đức, khoảng 1.200-2.500 ký tự, tối đa 5.000):
+```
+[Dòng 1-2, ≤150 ký tự đầu là phần hiện trước nút "thêm": một cảnh có thời điểm và nơi chốn, cộng câu hỏi lớn của tập. Tên sứ mệnh hoặc nhân vật chính có mặt tự nhiên.]
+
+[Đoạn 2, 2-4 câu: chuyện gì, góc mới của tập, góc Đức/Áo/Thụy Sĩ nếu có. Gợi, không lộ cú lật cuối.]
+
+Kapitel
+0:00 [tên chương 1]
+…
+
+Quellen
+- [báo cáo chính thức, sách, kho lưu trữ; có link khi có]
+
+Bild- und Tonmaterial
+- [kho lưu trữ + "gemeinfrei" (phạm vi công cộng) hoặc giấy phép]
+- [ảnh CC: tác giả, nguồn, giấy phép kèm link, "bearbeitet" (đã chỉnh sửa)]
+- Musik: YouTube Audio Library [bài có yêu cầu ghi công (CC BY): ghi tên bài, tác giả, giấy phép kèm link]
+
+Zitate
+- „[nguyên văn]“ – [người nói], [nguồn, năm]
+
+Transparenz
+Die Erzählstimme in diesem Video ist synthetisch erzeugt. [Einige Illustrationen wurden mit KI erstellt und sind keine historischen Aufnahmen.] Archivaufnahmen und Tondokumente stammen aus den oben genannten Originalquellen.
+
+Impressum: [link]
+
+Abonniert Raumzeugen, wenn ihr wissen wollt, wie es wirklich war.
+
+#[ChủĐềChính] #Raumfahrtgeschichte #[TổChức/NơiChốn]
+```
+
+Luật cho mô tả:
+1. **Dòng đầu là một cảnh**, không lặp tiêu đề, không emoji, không chào hỏi. **[S]** Video kể chuyện tốt mở bằng một cảnh có ngày giờ (Akte Ernstfall: "28. Januar 1986, 11:38 Uhr, Cape Canaveral."). Chỉ 8/54 video lặp tiêu đề.
+2. **Không dùng từ giật tít** ở bất kỳ đâu trong mô tả (danh sách cấm ở `title-thumbnail-rules.md` 2.1 mục 4). Mô tả phải khớp lời hứa của tiêu đề.
+3. **Đề có người chết**: 2 dòng đầu không mô tả chi tiết cái chết.
+4. **Chương**:
+   - Mốc đầu là 0:00, ít nhất 3 chương, mỗi chương từ 10 giây (điều kiện của YouTube).
+   - Tên chương cụ thể, khớp tên chương trên hình. Không dùng "Intro".
+   - Chương chứa cú lật thì đặt tên trung tính, không lộ.
+   - **[S]** Chỉ 14/54 video có chương. Đây là điểm khác biệt rẻ.
+5. **Quellen và Bild- und Tonmaterial bắt buộc** (hiến pháp Điều 3 mục 1, 2, 11). **[S]** Chỉ 19/54 video có mục nguồn rõ.
+6. **Transparenz bắt buộc** (hiến pháp Điều 3 mục 9): luôn nói rõ giọng tổng hợp. Thêm câu về ảnh AI khi tập có dùng. Khi đăng, kiểm mục "Veränderte oder synthetische Inhalte" (nội dung bị chỉnh sửa hoặc tổng hợp) trong YouTube Studio và bật nếu chính sách hiện hành yêu cầu.
+7. **Impressum**: có link ở mọi mô tả, ngoài link trong phần giới thiệu kênh (hiến pháp Điều 3 mục 11).
+8. **Đề thảm họa hoặc dính Quốc xã**: tránh từ ngữ gây sốc trong mô tả và tag (ví dụ tả thi thể, "KZ" hay "SS" làm từ khóa) để giảm rủi ro bị giới hạn quảng cáo. Nói sự thật bằng lời trung tính ("Unglück", "Zwangsarbeit").
+9. Lời mời đăng ký 1 câu, đặt cuối, dùng câu đã duyệt ở `channel-page.md`. Không hứa lịch đăng cố định khi chưa chạy ổn định.
+10. Link (danh sách phát, tập liên quan) để sau Transparenz, khi kênh đã có tập liên quan.
+
+**Hashtag**:
+- Mặc định **3 hashtag ở cuối mô tả** (được 2-5). Không đặt hashtag trong tiêu đề.
+  - **[S]** 3 là trung vị của ngách. Video từ 50k view có trung vị 3 hashtag; kênh AI và kênh giật tít dùng 8-14.
+  - 3 hashtag đầu thường hiện phía trên tiêu đề. Không phải giao diện nào cũng hiện, và nếu video có gắn địa điểm thì không hiện.
+- Hashtag có umlaut (`#SigmundJähn`) dùng được và giữ nguyên chữ có umlaut; YouTube coi `#SigmundJaehn` là hashtag khác, nên đưa biến thể không umlaut vào tag.
+- Thứ tự:
+  1. Chủ đề chính, viết liền, hoa chữ đầu mỗi từ (`#Apollo13`, `#Challenger`, `#SigmundJähn`).
+  2. Thể loại: `#Raumfahrtgeschichte` hoặc `#Raumfahrt`.
+  3. Tổ chức hoặc nơi chốn: `#NASA`, `#ESA`, `#Sowjetunion`, `#DDR`.
+- Hashtag phải đúng nội dung tập. Hashtag không liên quan là siêu dữ liệu gây hiểu lầm (chính sách spam của YouTube).
+- Hashtag tên kênh `#Raumzeugen`: chưa dùng mặc định. Xét lại sau khoảng 10 tập.
+
+**Tag**:
+- **12-20 tag, tổng khoảng 200-350 ký tự** (YouTube giới hạn 500). **[S]** Trung vị ngách là 18 tag, khoảng 250 ký tự.
+- Thứ tự:
+  1. Đề chính: tên tiếng Anh và biến thể tiếng Đức ("Apollo 13", "Apollo 13 Doku", "Apollo 13 Unglück"). Người Đức hay tìm bằng tên sứ mệnh tiếng Anh (`audience-demand.md`).
+  2. Người, tàu, nơi chốn chính (3-6 tag).
+  3. Thể loại tiếng Đức: "Raumfahrt Doku", "Weltraum Doku deutsch", "Raumfahrtgeschichte", "Dokumentation deutsch", "Archivaufnahmen".
+  4. Góc Đức/Áo/Thụy Sĩ nếu có ("Spacelab D1", "DLR").
+  5. Biến thể chính tả, phiên âm (Sojus/Soyuz, Koroljow/Korolev) và biến thể không umlaut (Jähn/Jaehn, Raumfähre/Raumfaehre).
+  6. "Raumzeugen".
+- **Cấm**: tên kênh đối thủ, từ không liên quan đến tập, từ giật tít, từ đang trend mà tập không nói tới.
+- Khi lấy được dữ liệu vidIQ, kiểm lượng tìm của 3-5 tag đầu bằng `vidiq_keyword_research` và ghi vào nhật ký tập. Không lấy được thì dùng thứ tự trên.
+
+**Gợi ý theo vùng đề** (điểm xuất phát, thay theo đề thật):
+| Vùng đề | Hashtag 2-3 | Tag thể loại và bối cảnh |
+|---|---|---|
+| Thảm họa, suýt hỏng | `#Raumfahrtgeschichte #NASA` | Raumfahrt Doku, Unglück, Katastrophe, Archivaufnahmen, Dokumentation deutsch |
+| Apollo, phi hành gia | `#Raumfahrtgeschichte #NASA` hoặc `#Mondlandung` | Mondlandung, Apollo Programm, Astronauten, Weltraum Doku deutsch |
+| Góc Đức, Áo, Thụy Sĩ | `#Raumfahrtgeschichte #DLR` / `#ESA` / `#DDR` | deutsche Raumfahrt, deutsche Astronauten, Spacelab, Interkosmos |
+| Liên Xô, cuộc đua | `#Raumfahrtgeschichte #Sowjetunion` | Wettlauf ins All, sowjetische Raumfahrt, Kosmonauten, Kalter Krieg |
+| Tàu thăm dò, chuyện lạ | `#Raumfahrt #NASA` / `#ESA` | Raumsonde, Weltraum Doku deutsch, Raumfahrtgeschichte |
+
+**Mẫu đã điền** (ví dụ minh họa định dạng, **không phải đề đã chốt**; dữ kiện phải kiểm trong `facts.md` khi làm thật):
+```
+13. April 1970: An Bord von Apollo 13 explodiert ein Sauerstofftank. Wie kommen drei Männer jetzt noch nach Hause?
+
+Jim Lovell, Jack Swigert und Fred Haise sind mehr als 300.000 Kilometer von der Erde entfernt. Strom, Wasser und Sauerstoff werden knapp. In knapp vier Tagen finden die Crew und die Teams in Houston Lösungen für Probleme, die nie jemand geübt hatte. Mit den originalen Funksprüchen der Mission.
+
+Kapitel
+0:00 Montagabend in Houston
+… (theo kịch bản)
+
+Quellen
+- NASA: Apollo 13 Mission Report (1970)
+- NASA: Report of Apollo 13 Review Board (1970)
+- NASA History Office: Apollo Flight Journal, Apollo 13
+
+Bild- und Tonmaterial
+- NASA (gemeinfrei)
+- U.S. National Archives (gemeinfrei)
+- Musik: YouTube Audio Library
+
+Transparenz
+Die Erzählstimme in diesem Video ist synthetisch erzeugt. Archivaufnahmen und Tondokumente stammen aus den oben genannten Originalquellen.
+
+Impressum: [link]
+
+Abonniert Raumzeugen, wenn ihr wissen wollt, wie es wirklich war.
+
+#Apollo13 #Raumfahrtgeschichte #NASA
+```
+Tag: `Apollo 13, Apollo 13 Doku, Apollo 13 Unglück, Jim Lovell, Jack Swigert, Fred Haise, Gene Kranz, Mondlandefähre Aquarius, Raumfahrt Doku, Weltraum Doku deutsch, Raumfahrtgeschichte, Dokumentation deutsch, Archivaufnahmen, NASA, Raumzeugen` (15 tag, khoảng 260 ký tự). Câu nói nổi tiếng "Houston, we have a problem" chỉ được thêm làm tag nếu tập thật sự gỡ huyền thoại về câu nói này.
+
+### C.2 Cài đặt khi đăng (YouTube Studio)
+**Trước tập 1**: xác minh kênh (bằng số điện thoại) và bật tính năng trung cấp và nâng cao (Erweiterte Funktionen). Kênh chưa xác minh không đăng được video dài hơn 15 phút và không dùng được thumbnail tự làm. Kiểm lại điều kiện hiện hành của YouTube.
+
+| Mục | Cài đặt | Lý do |
+|---|---|---|
+| Ngôn ngữ video, ngôn ngữ tiêu đề và mô tả | Deutsch | Để YouTube đề xuất đúng khán giả Đức, Áo, Thụy Sĩ |
+| Phụ đề | Tải lên `.srt` tiếng Đức (C) | Phụ đề tự tạo dễ sai tên riêng |
+| Danh mục | Bildung (giáo dục) | Đúng thể loại phim tài liệu lịch sử |
+| Dành cho trẻ em | Không | Nội dung cho người lớn, có đề thảm họa |
+| Địa điểm quay (Aufnahmeort) | Để trống | Có địa điểm thì địa điểm hiện phía trên tiêu đề thay cho hashtag |
+| Nội dung bị chỉnh sửa hoặc tổng hợp (Veränderte oder synthetische Inhalte) | **Bật** khi có ảnh AI trông như thật về người hoặc sự kiện có thật. Giọng kể tổng hợp không mạo danh người thật, cùng ảnh AI kiểu minh họa (mặc định B.1), thường không bắt buộc. Kiểm lại chính sách hiện hành trước tập 1 | Hiến pháp Điều 3 mục 9 |
+| Chương tự động | Tắt, dùng chương trong mô tả | Tên chương phải khớp kịch bản |
+| Màn hình kết | Theo B.1 (tập liên quan hoặc tập mới nhất kèm nút đăng ký) | |
+| Chế độ hiển thị | Riêng tư, chờ kiểm Content ID xong mới công khai (D) | Hiến pháp Điều 3 mục 11 |
+
+### C.3 Kiểm metadata tự động trước khi đăng
+Chạy script trên bản mô tả và danh sách tag, ghi kết quả vào nhật ký tập:
+- Có đủ các mục bắt buộc: chương bắt đầu 0:00 và có từ 3 chương, Quellen, Bild- und Tonmaterial, Transparenz, Impressum.
+- Câu hỏi lớn hoặc ý chính của dòng 1 nằm trọn trong 150 ký tự đầu của mô tả (đo theo ký tự, không cắt theo dấu chấm, vì ngày tháng và số tiếng Đức có dấu chấm). Không trùng 30 ký tự đầu của tiêu đề. Không có emoji.
+- Số hashtag từ 2 đến 5, tất cả nằm sau phần Transparenz.
+- Số tag từ 12 đến 20, tổng dưới 500 ký tự. Không có tên kênh đối thủ.
+- Không có từ giật tít trong danh sách cấm (`title-thumbnail-rules.md` 2.1 mục 4).
+- Mốc chương tăng dần, mỗi chương dài từ 10 giây, khớp mốc thật trong bản dựng.
+
+### C.4 Cập nhật sau khi đăng
+- Khi có tập mới liên quan: thêm link vào mô tả các tập cũ, và đổi màn hình kết sang tập liên quan.
+- **Khi phát hiện lỗi dữ kiện**:
+  - Ghi "Korrektur:" (đính chính) kèm nội dung đúng và nguồn, và ghi cả ở bình luận ghim:
+    - Lỗi nhỏ: đặt ngay sau đoạn 2, trước "Kapitel", để không đẩy dòng mở đầu xuống dưới nút "thêm".
+    - Lỗi nặng: đặt ở dòng đầu mô tả.
+  - Sửa `facts.md`.
+  - Lỗi nặng (sai người, sai số người chết) thì báo Sếp để quyết định có sửa hay gỡ video.
+- Sửa tiêu đề và thumbnail theo CTR thì làm theo `dong-goi` giai đoạn 3. Mô tả không cần đổi theo, trừ khi lời hứa của tiêu đề đổi.
 
 ---
 
@@ -371,6 +520,10 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 | 2026-12-04 | Test Apollo 13 (58 giây, 3 bản) | Sa bàn, tiếng gốc, nhạc tự hạ và tắt đúng lúc, SFX gắn cảnh | Dễ hiểu và giữ chân hơn bản chỉ có tư liệu và nhạc | Gemini so cạnh nhau: B 8,5 / A 7,0 / C 5,5; chấm riêng gần như ngang nhau | Sếp duyệt B làm mặc định (B.1-B.3) |
 
 ## Lịch sử sổ tay
+- 1.8 (2026-12-04): nâng cấp C, Gemini QC 8,5/10 rồi sửa (mẫu Apollo 13 bớt nói quá, câu hỏi nằm trong 150 ký tự đầu, Aufnahmeort, xác minh kênh để đăng video trên 15 phút, tiêu chí bật nhãn AI, vị trí đính chính):
+  - Gợi ý hashtag và tag theo vùng đề, kèm một mẫu mô tả đã điền.
+  - Thêm C.2 cài đặt khi đăng, C.3 kiểm metadata tự động, C.4 cập nhật và đính chính sau khi đăng.
+- 1.7 (2026-12-04): thêm C.1 (mô tả video, hashtag, tag) từ nghiên cứu metadata 54 video trong ngách. Gemini QC 7,5/10, đã sửa: dấu ngoặc kép Đức, câu về tư liệu gốc, dòng Impressum, ghi công nhạc, bật nhãn AI trong Studio, từ khóa nhạy cảm, biến thể umlaut.
 - 1.6 (2026-12-04): Sếp duyệt độ dài 15-30 phút, mức chuẩn 22-26 phút. A.4 thêm bảng 3 nhóm độ dài, khung cho nhóm 15-20 phút và số chữ từng nhóm.
 - 1.5 (2026-12-04): Sếp duyệt phong cách dựng B sau bản test Apollo 13:
   - B.2 viết lại: năm lớp âm thanh, nhạc tự hạ và tắt đúng lúc, SFX gắn cảnh, kiểm người nói ở tiếng gốc.
