@@ -110,7 +110,7 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   11. **Giọng đọc**: giữ Konrad như đã duyệt.
   - Không làm video thí điểm.
 
-- 2026-12-04: Sếp duyệt **bộ máy nhiều agent bản 4** (`research/agent-pipeline-2026-12-04/de-xuat-v4.md`). Học cách phối hợp từ niche AI Story; luật Raumfahrt giữ nguyên.
+- 2026-12-04: Sếp duyệt **bộ máy nhiều agent bản 4** (nay là `docs/pipeline.md`). Học cách phối hợp từ niche AI Story; luật Raumfahrt giữ nguyên.
   - Bản 1-3 qua QC 3 vòng bằng Gemini 4 Neon High (7,0 → 8,5 → 9,2). Bản 4 gộp các điều chỉnh của Sếp.
   - **Opus 5.5 giữ 7 khâu cốt lõi**: lọc đề, đóng gói giai đoạn 1, brief, kịch bản, kế hoạch cảnh, thumbnail và metadata, chốt cuối (có chốt mắt các điểm then chốt).
   - **Gemini 4 Neon High giữ 4 cổng tiếng Đức**: kịch bản, giọng (máy so Whisper với kịch bản trước), từng chương bản nháp, bản cuối.
@@ -119,7 +119,42 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   - **Bốn lớp chặn trước bản cuối**: kiểm kế hoạch, ảnh ghép từng cảnh, nháp theo chương, ghép bản cuối từ cache. Hình render theo cảnh, âm thanh trộn liền cả tập; không render lại cả tập.
   - Bước Neon High lỗi thì dừng, báo Sếp, không đổi model.
 
+- 2026-12-05: Sếp trả lời rà soát lần 2 (`research/audit-2026-12-04/lan-2-tong-hop.md`); Opus dựng tầng thực thi và chạy thử trọn đường ống trên tập giả.
+  1. **Tầng thực thi do Claude làm**: bộ mẫu Remotion dùng chung `core/remotion/`, 18 script ở `core/scripts/`, 10 skill, tài liệu QC. Xem `docs/pipeline.md` mục 7.
+  2. **Cổng duyệt của Sếp** (Sếp giao Opus đề xuất): Sếp chỉ chặn ở bước chọn đề kèm kênh đích, ở cờ dừng `can_sep`, và khi hết credit vidIQ. Phiếu lời hứa và bản lược tiếng Việt gửi Sếp đọc, không chặn. Chi tiết ở `docs/pipeline.md` mục 0. Sếp đổi lúc nào cũng được.
+  3. **Tiêu đề và thumbnail đi theo video.** Luật xoay vòng (khuôn tiêu đề, bố cục) và mốc "10 tập đầu", "30 tập đầu" tính **theo từng kênh**, tức theo bộ áo.
+  4. **Ảnh AI**: không tìm được tư liệu thật thì tạo ảnh AI, nhưng phải căn cứ tri thức và hình ảnh thực tế (ảnh tham chiếu thật cộng `facts.md`). Hiến pháp 4.6 Điều 3 mục 3.
+  5. **Drive**: tập render xong thì lên `Youtube/10 Raumfahrt (Raumzeugen)/Kho` (đã tạo), giữ trên máy 12 giờ rồi xóa media. Tập đã đăng chuyển sang `Đã đăng/<kênh>`.
+  6. **Hết credit vidIQ: nhắn Sếp nâng gói.** Thay quyết định ngày 2026-12-04 mục 9 ("báo Sếp xác nhận có bỏ qua được không").
+  7. **Nhạc**: Audio Library không có API. Sếp chốt tải trên YouTube qua Chrome, không cần đúng kênh Raumzeugen. Studio vẫn cần một tài khoản có kênh (kênh nào cũng được). Chrome hiện chưa có kênh (`docs/music-library.md`).
+  8. **Tập 1**: chưa bàn ở phiên này.
+  9. **Giọng Konrad** sau 2 vòng nghe mù của Neon High: `eleven_multilingual_v2`, stability 0,45, similarity 0,8, style 0,15, speed 1,0, khoảng 130 chữ/phút (`docs/voice-konrad.md`). Thay `eleven_v3` của ngày 2026-12-03.
+  10. **Số liệu sau đăng**: Sếp tự xem Analytics và phản hồi.
+  11. **Mỗi kênh một bộ áo riêng** (`docs/bo-ao.md`, hiến pháp 4.6 Điều 7a). Kênh đích chốt lúc chọn đề.
+  12. **Dọn phần gây nhiễu**:
+      - Gỡ bản nháp bộ máy v1-v3 và các vòng QC của chúng.
+      - Gỡ mã dựng thử `pilot/` (bộ mẫu `core/remotion/` đã thay thế; kết quả thử còn ở `research/`).
+      - Gỡ bản lưu DNA 3.1.
+      - Tất cả vẫn xem lại được trong lịch sử Git.
+  13. **Chuẩn file xuất theo khuyến nghị YouTube cho 1080p** (Sếp chốt 2026-12-05):
+      - Hình: H.264 High, 2 B-frame, GOP đóng nửa giây, VBR 8 Mbps (khoảng 1,5 GB cho tập 25 phút), BT.709.
+      - Âm: AAC-LC 48 kHz stereo, đặt 384 kbps.
+      - File: MP4, moov ở đầu, không edit list.
+      - Thay mức 16 Mbps lấy theo AI Story. `render.py` kiểm từng mục.
+
+- 2026-12-05: **Sếp duyệt bảng sửa luật tầng 1** (`research/audit-2026-12-04/de-xuat-sua-luat-2026-12-05.md`), sau 3 vòng QC độc lập của tầng thực thi:
+  - Hiến pháp 4.6:
+    - Ảnh AI bám tham chiếu thật.
+    - Mỗi kênh một bộ áo; kênh đích chốt lúc chọn đề; Sếp chọn lịch đăng trên kênh đã định.
+    - Claude phân tích số liệu Sếp đưa.
+  - `title-thumbnail-rules.md` v4.5:
+    - Xoay vòng và các mốc "N tập đầu" tính theo từng kênh, theo thứ tự chốt tiêu đề (sửa sau đăng tính theo thứ tự đăng).
+    - Màu và font thumbnail theo bộ áo.
+    - vidIQ ≥ 80 bắt buộc; hết credit thì nhắn Sếp nâng gói.
+  - `card-rules.md`: mã màu theo bộ áo, nghĩa của màu giữ chung.
+  - Chuẩn file xuất theo khuyến nghị YouTube 1080p (đã ghi ở mục 13 phía trên).
+
 ## Đang chờ
-- Cổng duyệt từng bước (cùng trình tạo video nhiều agent).
-- Logo và banner làm lại; tên các kênh 2-3 của ngách.
-- Bộ mẫu Remotion dùng chung, khung file cho mỗi tập, các script kiểm (A.9, C.3, tỉ lệ video).
+- **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library. Phải xong trước tập thật đầu tiên.
+- Logo và banner làm lại; tên các kênh 2-3 và bộ áo của chúng.
+- rclone đang dùng client_id chung của rclone, sẽ ngừng chạy trong năm 2026. Cần tạo client_id riêng cho remote `youtube-drive`.

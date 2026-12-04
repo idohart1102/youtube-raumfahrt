@@ -4,7 +4,8 @@
 ## Nhiệm vụ
 - Sản xuất video dài 16:9, faceless (kênh không lộ mặt), tiếng Đức, cho khán giả Đức, Áo, Thụy Sĩ.
   - Độ dài 15-30 phút, mức chuẩn khoảng 22-26 phút. Chất liệu của chuyện quyết định độ dài; không kể chậm để kéo dài (hiến pháp Điều 7).
-  - Sản lượng nhắm khoảng 1 tập/ngày. Tập xong vào **kho** kèm gói đăng; **Sếp lấy từ kho, chọn kênh (2-3 kênh trong ngách) và lịch đăng**. Video và metadata trong kho trung lập về kênh; mỗi video chỉ đăng trên một kênh (hiến pháp Điều 7a, sổ kho `docs/kho.md`).
+  - Sản lượng nhắm khoảng 1 tập/ngày. Tập xong vào **kho** trên Drive kèm gói đăng; Sếp lấy từ kho và chọn lịch đăng.
+  - Ngách có 2-3 kênh, **mỗi kênh một bộ áo riêng** (`docs/bo-ao.md`). Kênh đích chốt lúc Sếp chọn đề. Metadata trong kho để chỗ `[KANAL]`; mỗi video chỉ đăng trên một kênh (hiến pháp Điều 7a, sổ kho `docs/kho.md`).
 - **Hiến pháp kênh** là `docs/channel-dna.md`. Mọi việc tuân theo hiến pháp. Bên dưới hiến pháp có:
   - Luật chuyên đề (phụ lục hiến pháp): `title-thumbnail-rules.md`, `card-rules.md`.
   - Sổ tay tay nghề `docs/craft-playbook.md` (kèm danh mục kho tư liệu `footage-sources.md`): mặc định; làm khác thì phải có bằng chứng, hoặc khai báo thí nghiệm (hiến pháp Điều 6).
@@ -19,31 +20,44 @@
 
 ## Ngôn ngữ
 - Trao đổi, báo cáo với Sếp: tiếng Việt, ngắn gọn. Từ tiếng Đức luôn kèm nghĩa tiếng Việt.
-- Nội dung video (kịch bản, tiêu đề, mô tả, thẻ trên hình): tiếng Đức tự nhiên. Mỗi kịch bản có bản lược tiếng Việt để Sếp duyệt ý.
+- Nội dung video (kịch bản, tiêu đề, mô tả, thẻ trên hình): tiếng Đức tự nhiên. Mỗi kịch bản có bản lược tiếng Việt (`script.vi.md`) cho Sếp đọc, không chặn tiến độ.
 
 ## Bộ máy sản xuất
+- **Luồng, phân vai model, cổng, lệnh chạy**: `docs/pipeline.md` (bộ máy bản 4 cộng tầng thực thi). **Skill điều phối: `san-xuat-tap`**. Skill từng bước:
+  - `quet-song` → `tu-lieu` → `dong-goi` (giai đoạn 1) → `viet-kich-ban` → `giong` → `dung-tap` → `dong-goi` (giai đoạn 2) → `qc-tap` → `giao-kho` → `dang-tai`.
+  - Script ở `core/scripts/`, chạy bằng `.venv/bin/python`. Bộ mẫu dựng dùng chung ở `core/remotion/`. Cấu hình ở `core/config.yaml`. Mỗi tập là một thư mục `episodes/<E001_slug>/`.
+- **Opus 5.5 giữ 7 khâu cốt lõi**: lọc đề, đóng gói giai đoạn 1, brief, kịch bản, kế hoạch cảnh, thumbnail và metadata, chốt cuối.
+  - **Gemini 4 Neon High** giữ 4 cổng tiếng Đức: kịch bản, giọng, nháp từng chương, bản cuối.
+  - **GPT 6.2 sol** soi toàn bộ hình. **Sonnet** kéo số vidIQ.
+  - Người làm không tự chấm. Kết quả chấm ghi vào `qa/gates.jsonl` qua script; chỉ Opus ghi ngoại lệ, kèm lý do.
+- **Sếp ở đâu** (`docs/pipeline.md` mục 0):
+  - Sếp **chọn đề kèm kênh đích**.
+  - Sếp quyết khi tập dừng ở cờ `can_sep`, và nâng gói khi hết credit vidIQ.
+  - Phiếu lời hứa và bản lược tiếng Việt gửi Sếp đọc, không chặn.
 - **Đề xuất đề**: theo `docs/topic-compass.md`.
-  - Quét sóng mới nhất (1 ngày → 3 ngày → 1 tuần → 2 tuần → 1 tháng), cả trong ngách lẫn ngách lân cận. Dùng vidIQ khi lấy được dữ liệu.
-  - Đưa Sếp 3-5 đề đã xếp hạng, mỗi đề giải thích rõ sóng đang bám. **Sếp chọn đề.** Các cổng duyệt khác sẽ quy định cùng trình tạo video nhiều agent.
-  - Hết credit vidIQ ở bất kỳ bước nào: báo Sếp xác nhận có bỏ qua được không, không tự bỏ qua.
-- **Kịch bản và kiểm dữ kiện**: Claude, theo `docs/craft-playbook.md` A.
-  - Gồm: thang câu hỏi, khung tập theo nhóm độ dài, kiểu cấu trúc, giọng điều tra quanh "nhân chứng" (tiếng và tài liệu gốc).
-  - Chạy script tự kiểm trước TTS (A.9). Ghi vào nhật ký tập.
-  - Mỗi con số và ngày tháng có nguồn trong `research/<mã tập>/facts.md`.
-- **Tư liệu hình**: video tư liệu là ưu tiên số 1 (`docs/footage-sources.md`).
-  - Cắt cảnh bằng ffmpeg (dò điểm cắt) và kiểm bằng ảnh ghép khung hình.
-  - Mỗi tập có danh sách cắt dựng `edl.json` và một bảng nguồn.
-- **Dựng**: Remotion theo phong cách B (`craft-playbook.md` B.1-B.3). Mẫu mới nhất: `pilot/apollo13-test/` (bản B: sa bàn, tiếng gốc, nhạc tự hạ theo giọng, SFX). Mẫu cũ: `pilot/laika/`.
-- **Giọng**: Konrad (`vYm4B0DErmDBF04R0grX`), model `eleven_v3`, stability khoảng 0,55, gọi qua `platform/tts` (skill `tts`). Không thêm API key vào dự án.
-  - Mốc thời gian từng từ: chạy mlx-whisper tại máy, tắt nối ngữ cảnh. `tts align` có thể lặp ảo.
-- **Ảnh minh họa AI**: dùng khi không tìm được tư liệu thật, nằm trong phần tối đa khoảng 20% không phải video.
-  - Gọi qua 9router (`cx/gpt-image-2.6-sunburst`, runbook `operations/runbooks/9router-images.md`).
-  - Ảnh AI **trông như ảnh thật**: nhãn nhỏ "KI-Illustration" ở góc trên phải, độ mờ khoảng 70%. Ảnh AI kiểu minh họa: không nhãn. Thumbnail: không nhãn. Luôn nói rõ trong mô tả (Sếp chốt 2026-12-04, `craft-playbook.md` B.1).
-- **Font video**: Barlow Condensed (tên chương), IBM Plex Sans, IBM Plex Mono, IBM Plex Serif (Google Fonts, OFL), theo `craft-playbook.md` B.1.
-- **Duyệt**: Gemini 4 Neon (`agy --model gemini-4-neon-high`) xem và nghe bản dựng 480p trước khi vào kho: soi khớp hình với lời, lỗi sai thời đại, lặp cảnh, lỗi đọc. Người duyệt không phải người dựng. Đây là người duyệt tiếng Đức duy nhất (không có người bản ngữ).
-  - Dạng dài cắt thành 3 đoạn khoảng 9-10 phút, mỗi đoạn gửi kèm toàn bộ kịch bản.
-  - Chạy không tương tác thì đưa nội dung file thẳng vào lời nhắc, vì chế độ này bị chặn quyền đọc file.
-- **Khi đăng** (người đăng làm, lúc lấy từ kho): gắn phần riêng của kênh, cài đặt theo `craft-playbook.md` C.2, đăng chế độ riêng tư chờ kiểm Content ID rồi mới công khai. Impressum do Sếp xử lý ở cấp tài khoản, ngoài quy trình sản xuất.
+  - Quét sóng mới nhất (1 ngày → 3 ngày → 1 tuần → 2 tuần → 1 tháng), cả trong ngách lẫn ngách lân cận.
+  - Mỗi đề xếp hạng bắt buộc có số vidIQ (Sonnet kéo, vì vidIQ chỉ nối vào Claude). Đưa Sếp 3-5 đề, mỗi đề giải thích rõ sóng đang bám.
+  - **Hết credit vidIQ** ở bất kỳ bước nào: dừng bước đó, nhắn Sếp nâng gói.
+- **Kịch bản**: Claude, theo `docs/craft-playbook.md` A.
+  - Mọi con số, ngày tháng, lời trích có nguồn trong `episodes/<mã>/facts.md`.
+  - Máy kiểm A.9 (`script_check.py`) trước khi người chấm đọc.
+- **Tư liệu**: video tư liệu là ưu tiên số 1 (`docs/footage-sources.md`). Khai từng nguồn kèm giấy phép trong `footage.yaml` (`footage.py add`).
+- **Giọng**: Konrad (`vYm4B0DErmDBF04R0grX`), `eleven_multilingual_v2`, stability 0,45, similarity 0,8, style 0,15, speed 1,0 (`docs/voice-konrad.md`).
+  - Gọi qua `platform/tts`. Không thêm API key vào dự án.
+  - Từ điển phát âm: `core/lexicon.yaml`. Mốc từng từ bằng mlx-whisper tại máy.
+- **Ảnh AI**: chỉ khi không tìm được tư liệu thật, nằm trong phần tối đa khoảng 20% không phải video.
+  - Phải bám ảnh tham chiếu thật và `facts.md` (Sếp chốt 2026-12-05). Gọi qua 9router (`gen_images.py`).
+  - Ảnh **trông như ảnh thật**: nhãn nhỏ "KI-Illustration" ở góc trên phải, độ mờ khoảng 70%. Ảnh kiểu minh họa: không nhãn. Thumbnail: không nhãn. Luôn nói rõ trong mô tả.
+- **Dựng**: phong cách B (`craft-playbook.md` B.1-B.3), bộ mẫu `core/remotion/`. Màu và font theo bộ áo của kênh (bộ áo raumzeugen: IBM Plex và Barlow Condensed, OFL).
+  - Hình render theo cảnh có cache, âm thanh trộn liền cả tập. Không bao giờ render lại cả tập.
+- **Duyệt bản cuối**: Gemini 4 Neon High xem và nghe bản 480p cắt 3 đoạn, mỗi đoạn kèm toàn bộ kịch bản (`gemini_run.py --role qc-final`). Đây là người duyệt tiếng Đức duy nhất (không có người bản ngữ).
+- **Kho**:
+  - `deliver.py` đưa gói đăng lên Drive `Youtube/10 Raumfahrt (Raumzeugen)/Kho`, ghi `docs/kho.md`.
+  - Media trên máy xóa sau 12 giờ (`deliver.py --purge-due`).
+- **Khi đăng** (người đăng làm, lúc lấy từ kho; skill `dang-tai`):
+  - Gắn phần riêng của kênh. Kênh phải khớp bộ áo.
+  - Cài đặt theo `craft-playbook.md` C.2. Đăng riêng tư chờ kiểm Content ID rồi mới công khai.
+  - Impressum do Sếp xử lý ở cấp tài khoản.
 
 ## Luật cứng
 1. **Video trước, ảnh sau.**
@@ -65,29 +79,40 @@
 12. **Minh bạch về AI**: luôn nói rõ giọng kể là giọng tổng hợp và có dùng ảnh AI, bằng câu nói ở đầu tập và dòng trong mô tả; bật nhãn YouTube khi chính sách yêu cầu. **Trên hình chỉ có nhãn nhỏ "KI-Illustration" cho ảnh AI trông như thật; thumbnail không nhãn** (hiến pháp Điều 3 mục 9, Sếp chốt 2026-12-04).
 
 ## Tài liệu
-- `docs/niche-brief.md`: vì sao chọn ngách, số liệu, rủi ro.
-- `docs/reference-dna.md`: công thức kênh tham chiếu và bài học từ mổ video top.
-- `docs/kho.md`: sổ kho video (mã tập, trạng thái, kênh được giao).
-- `research/agent-pipeline-2026-12-04/de-xuat-v4.md`: bộ máy nhiều agent (phân vai model, luồng một tập, bốn lớp chặn trước bản cuối), Sếp duyệt 2026-12-04. Đây là đầu vào cho trình tạo video của Sếp; không đổi luật nào.
-- `docs/channel-dna.md`: **hiến pháp kênh** (bản 4.5, Sếp duyệt 2026-12-04). Căn cứ và nhật ký QC ở `research/niche-dna-2026-12-04/`.
-- `docs/craft-playbook.md`: sổ tay tay nghề gồm kịch bản, hình, âm thanh, đóng gói, vận hành, đo lường, bài học từ thí nghiệm.
-- `docs/topic-compass.md`: la bàn đề tài gồm quét sóng, lọc, tìm góc mới, mẫu đề xuất có xếp hạng.
-- `docs/card-rules.md`: quy tắc đặt thẻ trên hình.
-- `docs/title-thumbnail-rules.md`: nguyên tắc tiêu đề và thumbnail (v4.4, Sếp duyệt 2026-12-04). Dữ liệu và nhật ký QC ở `research/packaging-2026-12-04/`.
-- `docs/channel-page.md`: tên, mô tả, từ khóa kênh.
-- `docs/footage-sources.md`: kho tư liệu hợp pháp và cách lấy (tầng 2, được bổ sung nguồn mới; luật giấy phép ở hiến pháp Điều 3 mục 2).
-- `docs/decisions.md`: quyết định đã chốt và đang chờ.
-- `docs/topic-backlog.md`: 100 đề tài tham khảo, không phải đề đã chốt. Đề NASA/ESA có kho video dày hơn.
-- `pilot/laika/`: mã Remotion và danh sách cắt dựng của video thử Laika. Media nằm ở `projects/youtube/00. Dữ liệu - Nghiên cứu chung/cache/pilot-laika/`.
+- **Luật**:
+  - `docs/channel-dna.md`: **hiến pháp kênh** (bản 4.6). Căn cứ ở `research/niche-dna-2026-12-04/`.
+  - `docs/title-thumbnail-rules.md`: tiêu đề và thumbnail (v4.5, Sếp duyệt 2026-12-05). Dữ liệu ở `research/packaging-2026-12-04/`.
+  - `docs/card-rules.md`: thẻ trên hình.
+- **Tay nghề và hướng đề**:
+  - `docs/craft-playbook.md`: sổ tay kịch bản, hình, âm thanh, đóng gói, vận hành, đo lường.
+  - `docs/footage-sources.md`: kho tư liệu hợp pháp.
+  - `docs/topic-compass.md`: la bàn đề tài. `docs/topic-backlog.md`: 100 đề tham khảo, không phải đề đã chốt.
+  - `docs/reference-dna.md`: công thức kênh tham chiếu.
+- **Vận hành**:
+  - `docs/pipeline.md`: bộ máy và tầng thực thi.
+  - `docs/review-brief.md`: tờ luật 1 trang cho người chấm, có 20 lỗi vặt.
+  - `docs/qc-checklist.md`: thang điểm từng cổng.
+  - `docs/error-log.md`: sổ lỗi.
+  - `docs/voice-konrad.md`: thông số giọng.
+  - `docs/bo-ao.md`: bộ áo theo kênh.
+  - `docs/music-library.md`: thư viện nhạc.
+- **Kho và kênh**:
+  - `docs/kho.md`: sổ kho. `docs/footage-used.tsv`: đoạn tư liệu đã dùng, máy tự ghi.
+  - `docs/channel-page.md`: tên, mô tả, từ khóa kênh. `research/so-dong-goi.md`: sổ đóng gói.
+  - `docs/decisions.md`: quyết định đã chốt và đang chờ.
+  - `docs/niche-brief.md`: vì sao chọn ngách.
 
 ## Trạng thái
-- Khung dự án dựng ngày 2026-12-03.
-- Video thử Laika bản 4 được Gemini chấm 7,0/10, với khoảng 88% thời lượng là video.
-- Nguyên tắc tiêu đề và thumbnail v4.4 đã duyệt ngày 2026-12-04.
-- Ngày 2026-12-04: hiến pháp 4.5, sổ tay tay nghề 1.9, la bàn đề tài 1.6 (Sếp duyệt sau rà soát tổng thể `research/audit-2026-12-04/`). Đã chốt: giọng Konrad, nhạc YouTube Audio Library, font IBM Plex + Barlow Condensed. Không làm video thí điểm.
-- Chưa chốt:
-  - Chưa chọn đề nào; mọi vùng đề mới là định hướng.
-  - Cổng duyệt từng bước (quy định cùng trình tạo video nhiều agent).
-  - Logo và banner làm lại; tên các kênh 2-3 của ngách.
+- 2026-12-03: khung dự án; chọn ngách.
+- 2026-12-04:
+  - Hiến pháp, sổ tay, la bàn, luật tiêu đề và thumbnail.
+  - Bộ máy bản 4.
+  - Bản thử Laika (7,0/10) và Apollo 13 (phong cách B 8,5/10).
+- 2026-12-05:
+  - Tầng thực thi đủ (bộ mẫu dựng, script, skill, tài liệu QC), chạy thử trọn đường ống trên tập giả.
+  - Giọng Konrad chốt lại sau nghe mù. Thư mục Drive kho đã tạo.
+- Chưa có tập thật nào. Chưa chọn đề.
+- Đang chờ (chi tiết ở `docs/decisions.md`):
+  - Thư viện nhạc (Chrome cần một tài khoản có kênh YouTube, kênh nào cũng được).
+  - Logo và banner; tên và bộ áo của kênh 2-3.
   - Shorts: chưa làm.
-  - Bộ mẫu Remotion dùng chung, khung file cho mỗi tập, các script kiểm (A.9, C.3, tỉ lệ video).

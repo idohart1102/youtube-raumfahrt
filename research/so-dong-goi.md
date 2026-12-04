@@ -4,7 +4,7 @@ Skill `dong-goi` ghi sổ này sau mỗi giai đoạn. `check_title.py --registe
 - Không dùng bố cục thumbnail giống tập ngay trước.
 - Không dùng tiêu đề có dấu "|" ở 2 tập liền nhau.
 
-Chỉ ghi tập đã đăng hoặc đã chốt đăng. Tập đang thử để ở phiếu riêng, không ghi vào sổ.
+Ghi ngay khi chốt tiêu đề ở giai đoạn 1 (để tập gối đầu sau thấy được), theo thứ tự chốt; giai đoạn 2 cập nhật bố cục thumbnail thật; ngày đăng và số liệu điền sau. Xoay vòng tính theo **bộ áo** (= kênh, `docs/bo-ao.md`, Sếp chốt 2026-12-05).
 
-| Mã tập | Khuôn | Bố cục | Có dấu \| | Tiêu đề | Ngày đăng | CTR 48 giờ | Sửa sau đăng | View ngày 7 / 28 |
-|---|---|---|---|---|---|---|---|---|
+| Mã tập | Bộ áo | Khuôn | Bố cục | Có dấu \| | Tiêu đề | Ngày đăng | CTR 48 giờ | Sửa sau đăng | View ngày 7 / 28 |
+|---|---|---|---|---|---|---|---|---|---|

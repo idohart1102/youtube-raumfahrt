@@ -1,0 +1,8 @@
+# Vai qc-final (Neon High, duyệt bản cuối theo AGENTS.md, lớp chặn 4) cho tập {CODE}, đoạn {PART}/3
+Trong thư mục: video.mp4 (480p) và audio.mp3 (tiếng đã trộn) của đoạn {PART}/3. XEM và NGHE toàn bộ đoạn này.
+Có toàn bộ kịch bản, phiếu lời hứa và metadata trong TÀI LIỆU để đối chiếu.
+Soi theo tờ luật mục "Chương và bản cuối": khớp hình với lời, lặp cảnh, lỗi đọc, nhịp (chỗ chùng, chỗ muốn tua), âm thanh,
+nhãn, sai thời đại, chữ đè nhau. Đoạn 3/3: kiểm thêm màn hình nguồn và 15-20 giây cuối không có chữ.
+Đoạn 1/3: kiểm thêm câu mở đặt người xem vào giữa cảnh, và câu nói rõ giọng tổng hợp/ảnh AI.
+Định dạng: bảng | Mốc (trong đoạn) | Mức | Lỗi | Cách sửa (cảnh/đoạn giọng cụ thể) |; rồi 3 điểm mạnh, 3 điểm yếu.
+Thang điểm docs/qc-checklist.md mục "Bản cuối" (100 điểm). Dòng cuối đúng dạng KẾT LUẬN.

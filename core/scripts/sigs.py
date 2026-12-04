@@ -1,0 +1,122 @@
+"""Mã băm "bản hiện tại" của đầu vào từng cổng. Lượt chấm ghi mã này (gate_log in_sha); khi kiểm cổng thì so với
+bản hiện tại: sửa kịch bản, giọng, cảnh, âm thanh hay bản cuối sau khi ĐẠT thì cổng mất ĐẠT và phải chấm lại.
+Không gọi trực tiếp; status.py, render.py, gemini_run.py, gpt_review.py, script_check.py, voice.py dùng.
+"""
+import re
+from pathlib import Path
+
+import rz
+
+
+def _f(ep, *rel):
+    return rz.sha(*[rz.file_sha(ep / r) for r in rel])
+
+
+def voice_sig(ep):
+    sc = rz.parse_script((ep / 'script.de.md').read_text(encoding='utf-8'))
+    ids = [it['id'] for ch in sc['chapters'] for it in ch['items'] if it['type'] == 'seg']
+    return rz.sha([(i, rz.file_sha(ep / 'voice' / f'{i}.mp3')) for i in ids])
+
+
+def chapter_sig(ep, ch):
+    """Hình: băm các đoạn cảnh của chương (đã tính theo mốc tương đối). Tiếng: các mục của audio_plan chạm vào khoảng
+    thời gian của chương, quy về mốc tương đối với đầu chương, cộng băm file nguồn và mã trộn âm. Không băm cả master.wav
+    (chuẩn hóa âm lượng một lần cho cả tập làm mọi mẫu đổi khi sửa một chỗ)."""
+    import render  # noqa: PLC0415  (tránh vòng import)
+    import mix_audio  # noqa: PLC0415
+    epi = rz.load_json(ep / 'build' / 'episode.json')
+    chunks, _ = render.plan_chunks(ep, epi, 'final')
+    cs = [c for c in chunks if c['ch'] == ch]
+    if not cs:
+        return rz.sha('rỗng', ch)
+    F = render.FPS
+    f0, f1 = cs[0]['from'], cs[-1]['to'] + 1
+    t0, t1 = f0 / F, f1 / F
+    fr = lambda v: round(v * F) - f0  # noqa: E731  (mốc → số khung tương đối với đầu chương)
+    plan = rz.load_json(ep / 'build' / 'audio_plan.json', {})
+    items = []
+    for kind in ('voice', 'oton', 'sfx', 'music', 'bed'):
+        for x in plan.get(kind, []):
+            a = x.get('start', x.get('from', 0))
+            b = x.get('to', a + (float(x['dur']) if x.get('dur') else 30))  # mục có độ dài thì không gom nhầm sang chương sau
+            if a < t1 and b > t0:
+                src = ep / x['file'] if x.get('file') and (ep / x['file']).exists() else None
+                fid = rz.file_sha(src) if src else x.get('file') or x.get('name')
+                if kind == 'music':  # bài, mức, chỗ tắt trong chương; không băm "pha" của bài (đoạn nào của bài đang chạy)
+                    items.append((kind, fid, x.get('gain_db'), [[fr(m0), fr(m1)] for m0, m1 in x.get('mute', []) if m0 < t1 and m1 > t0],
+                                  fr(a) if a >= t0 else None, fr(b) if b <= t1 else None))
+                else:
+                    rel_ = {k: (fr(v) if k in ('start', 'from', 'to') and isinstance(v, (int, float)) else v) for k, v in x.items()
+                            if k != 'file'}
+                    items.append((kind, fid, rel_))
+    speech = [[fr(a), fr(b)] for a, b in plan.get('speech', []) if a < t1 and b > t0]
+    return rz.sha([c['hash'] for c in cs], items, speech, rz.file_sha(Path(mix_audio.__file__)), rz.CFG['audio'])
+
+
+def thumbs_sig(ep):
+    return rz.sha([(p.name, rz.file_sha(p)) for p in rz.thumbs(ep)])
+
+
+def current(ep: Path, gate: str):
+    """Trả mã băm đầu vào hiện tại của cổng, hoặc None nếu cổng không gắn với bản cụ thể."""
+    if gate in ('script-machine', 'script'):
+        return _f(ep, 'script.de.md')
+    if gate in ('voice-machine', 'voice'):
+        return voice_sig(ep)
+    if gate == 'facts':
+        return _f(ep, 'facts.md')
+    if gate == 'promise':
+        return _f(ep, 'promise.md')
+    if gate == 'plan-lint':
+        return _f(ep, 'build/episode.json', 'build/audio_plan.json', 'build/cuts.json', 'footage.yaml', 'images.yaml', 'oton.yaml')
+    if gate.startswith('chapter:'):
+        return chapter_sig(ep, gate.split(':', 1)[1])
+    if gate == 'audio-master':
+        return _f(ep, 'build/audio/master.wav', 'build/audio_plan.json')
+    if gate in ('final', 'render-check', 'vs-reference'):
+        return _f(ep, 'render/final.mp4')
+    if gate in ('meta', 'package'):
+        return _f(ep, 'goi-dang/metadata.md', 'goi-dang/chapters.txt')
+    if gate in ('thumbnail', 'thumbnail-gpt', 'thumbnail-vidiq'):
+        return thumbs_sig(ep)
+    return None
+
+
+def asset_missing(ep):
+    """Ảnh AI chưa có dòng ĐẠT đúng mã băm hiện tại trong qa/asset_check.md."""
+    done = (ep / 'qa' / 'asset_check.md').read_text(encoding='utf-8') if (ep / 'qa' / 'asset_check.md').exists() else ''
+    miss = []
+    for k in rz.load_yaml(ep / 'images.yaml'):
+        p = ep / 'media' / 'img' / f'{k}.png'
+        if not p.exists() or not re.search(rf'\|\s*{re.escape(k)}\.png@{rz.file_sha(p, 10)}\s*\|\s*ĐẠT', done):
+            miss.append(k)
+    return miss
+
+
+def thumbs_missing(ep):
+    """Thumbnail chưa có dòng ĐẠT đúng mã băm hiện tại trong qa/thumb_check.md (GPT 6.2 sol)."""
+    done = (ep / 'qa' / 'thumb_check.md').read_text(encoding='utf-8') if (ep / 'qa' / 'thumb_check.md').exists() else ''
+    th = rz.thumbs(ep)
+    if not th:
+        return ['(chưa có thumbnail)']
+    return [p.name for p in th if not re.search(rf'\|\s*{re.escape(p.stem)}\.png@{rz.file_sha(p, 10)}\s*\|\s*ĐẠT', done)]
+
+
+def state(ep, gate):
+    """(ĐẠT?, lý do) theo bản hiện tại, kể cả hai cổng tính theo từng phần tử (sheet, asset)."""
+    if gate == 'sheet':
+        import render  # noqa: PLC0415
+        epi = rz.load_json(ep / 'build' / 'episode.json', {})
+        miss = render.sheet_gate(ep, [s['id'] for s in epi.get('scenes', [])]) if epi else ['(chưa có episode.json)']
+        return (not miss, 'mọi cảnh đã duyệt' if not miss else f'{len(miss)} cảnh chưa duyệt ở bản hiện tại')
+    if gate == 'thumbnail-gpt':
+        miss = thumbs_missing(ep)
+        return (not miss, 'mọi thumbnail ĐẠT' if not miss else f'chưa ĐẠT: {", ".join(miss)}')
+    if gate == 'asset':
+        miss = asset_missing(ep)
+        return (not miss, 'mọi ảnh AI ĐẠT' if not miss else f'chưa ĐẠT: {", ".join(miss)}')
+    try:
+        cur = current(ep, gate)
+    except Exception:  # noqa: BLE001  (thiếu file đầu vào)
+        cur = 'missing'
+    return rz.gate_state(ep, gate, cur)

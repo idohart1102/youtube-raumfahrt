@@ -1,5 +1,5 @@
 # Hiến pháp kênh Raumzeugen
-Bản 4.5, Sếp duyệt 2026-12-04 (4.3: bỏ chữ ghi AI trên hình; 4.4: độ dài 15-30 phút, mức chuẩn 22-26 phút; 4.5: nhãn nhỏ cho ảnh AI trông như thật, kho video cho nhiều kênh, Impressum ngoài quy trình). Bản này thay DNA 3.1 (bản cũ lưu ở `research/niche-dna-2026-12-04/channel-dna-v3.1-luu.md`).
+Bản 4.6, Sếp chốt 2026-12-05 (4.3: bỏ chữ ghi AI trên hình; 4.4: độ dài 15-30 phút, mức chuẩn 22-26 phút; 4.5: nhãn nhỏ cho ảnh AI trông như thật, kho video cho nhiều kênh, Impressum ngoài quy trình; 4.6: ảnh AI bám tham chiếu thật, mỗi kênh một bộ áo). Bản này thay DNA 3.1 (bản cũ xem trong lịch sử Git).
 
 Mọi việc của kênh tuân theo văn bản này: chọn đề, viết, dựng, đóng gói, đăng. Hiến pháp chỉ quy định **những gì kênh hứa và những gì không bao giờ được làm**. Còn **làm thế nào** thì để cho sáng tạo, có sổ tay tay nghề dẫn đường.
 
@@ -19,11 +19,12 @@ Mọi việc của kênh tuân theo văn bản này: chọn đề, viết, dựn
 ## Điều 3. Luật bất biến
 Vi phạm một điều là không đăng. Các điều này tương ứng với luật cứng trong `AGENTS.md`.
 
-1. **Dữ kiện có nguồn.** Mọi con số, ngày tháng, lời trích có nguồn trong `research/<mã tập>/facts.md`. Không bịa lời trích, không cắt câu làm lệch nghĩa.
+1. **Dữ kiện có nguồn.** Mọi con số, ngày tháng, lời trích có nguồn trong `episodes/<mã tập>/facts.md`. Không bịa lời trích, không cắt câu làm lệch nghĩa.
 2. **Tư liệu hợp pháp.** Chỉ dùng phạm vi công cộng hoặc giấy phép cho phép, ghi giấy phép từng nguồn (`docs/footage-sources.md`).
 3. **Video thật là nền.**
    - Video tư liệu chuyển động chiếm ít nhất khoảng 80% thời lượng.
    - Phần còn lại là ảnh tư liệu, đồ họa, và ảnh AI khi không tìm được tư liệu.
+   - **Ảnh AI phải căn cứ tri thức và hình ảnh thực tế** (Sếp chốt 2026-12-05): tạo từ ảnh tham chiếu thật và dữ kiện trong `facts.md`, không bịa chi tiết không có nguồn. Đã có ảnh thật của đúng cảnh thì dùng ảnh thật.
    - Ảnh AI **trông như ảnh thật** trong video có nhãn nhỏ "KI-Illustration" (minh họa AI) ở góc màn hình, độ mờ khoảng 70%. Ảnh AI kiểu minh họa (không giống ảnh chụp) không cần nhãn. Thumbnail không ghi nhãn (Sếp chốt 2026-12-04).
 4. **Đúng thời đại.** Hình khớp năm và sự vật được nhắc. Hình chỉ minh họa thì ghi "Symbolbild".
 5. **Tôn trọng người chết.** Không phô cảnh. Không phát âm thanh ghi lại lúc tổ bay tử nạn. Không dùng nạn nhân làm mồi câu view.
@@ -76,14 +77,15 @@ Khi hai văn bản mâu thuẫn, tầng trên thắng:
 - **Sản lượng**: nhắm khoảng 1 tập mỗi ngày.
 
 ## Điều 7a. Kho video và nhiều kênh
-- Tập làm xong đi vào **kho** kèm gói đăng (sổ tay D). **Sếp lấy từ kho, chọn kênh và lịch đăng.** Ngách có thể có 2-3 kênh, kênh 1 là Raumzeugen.
-- Video và metadata trong kho **trung lập về kênh**. Tên kênh, câu mời đăng ký, tag tên kênh, màn hình kết gắn lúc đăng.
+- Tập làm xong đi vào **kho** kèm gói đăng (sổ tay D). **Sếp lấy từ kho và chọn lịch đăng trên kênh đã định.** Ngách có thể có 2-3 kênh, kênh 1 là Raumzeugen.
+- **Mỗi kênh một bộ áo riêng** (bảng màu, font, kiểu chữ trên hình; `docs/bo-ao.md`, Sếp chốt 2026-12-05) để các kênh không trông như cùng một nơi làm. Kênh đích, tức bộ áo, chốt lúc Sếp chọn đề. Video trong kho mang sẵn bộ áo đó và chỉ đăng trên kênh khớp bộ áo.
+- Metadata trong kho **trung lập về kênh**. Tên kênh, câu mời đăng ký, tag tên kênh, màn hình kết gắn lúc đăng.
 - **Mỗi video chỉ đăng trên đúng một kênh.** Không đăng lại cùng một video hay bản cắt gần giống sang kênh khác (rủi ro nội dung trùng lặp, tái sử dụng).
 - Mọi kênh lấy video từ kho đều theo hiến pháp này. Điều 3 mục 10 (mỗi tập khác tập trước) áp cho toàn kho, không chỉ từng kênh.
 
 ## Điều 8. Vai trò
-- **Sếp**: chọn đề; lấy video từ kho, chọn kênh và lịch đăng; duyệt sửa hiến pháp; quyết định cuối cùng. **Các cổng duyệt từng bước sẽ được quy định cùng trình tạo video** (nhiều agent, mỗi agent một model).
-- **Claude** (và các agent sản xuất): quét sóng và đề xuất đề; nghiên cứu, kiểm dữ kiện; viết kịch bản; tìm tư liệu; dựng; đóng gói; ghi nhật ký và đo số liệu.
+- **Sếp**: chọn đề kèm kênh đích; lấy video từ kho và chọn lịch đăng; duyệt sửa hiến pháp; quyết định cuối cùng. Các điểm Sếp chặn tiến độ ghi ở `docs/pipeline.md` mục 0.
+- **Claude** (và các agent sản xuất): quét sóng và đề xuất đề; nghiên cứu, kiểm dữ kiện; viết kịch bản; tìm tư liệu; dựng; đóng gói; ghi nhật ký; phân tích số liệu Sếp đưa.
 - **Gemini 4 Neon** (`gemini-4-neon-high`): người duyệt độc lập, không phải người dựng. Xem và nghe bản dựng trước khi vào kho. Đây là người duyệt tiếng Đức duy nhất; kênh không có người bản ngữ duyệt (Sếp chốt 2026-12-04).
 
 ## Điều 9. Bảng kiểm hiến pháp trước khi vào kho
@@ -93,7 +95,7 @@ Mỗi tập điền bảng này vào nhật ký tập. Một ô "không" là ch�
 | 1 | Mọi con số, ngày tháng, lời trích đều có nguồn trong `facts.md`? | |
 | 2 | Mọi tư liệu đều có giấy phép ghi trong bảng nguồn? | |
 | 3 | Video tư liệu chuyển động chiếm từ khoảng 80% thời lượng? | |
-| 4 | Gemini không thấy lỗi sai thời đại chưa sửa? Cảnh minh họa có nhãn "Symbolbild"? | |
+| 4 | Người soi hình (GPT 6.2 sol) và người duyệt bản cuối (Gemini 4 Neon High) không còn lỗi sai thời đại chưa sửa? Cảnh minh họa có nhãn "Symbolbild"? | |
 | 5 | Không phô cảnh cái chết, không phát âm thanh lúc tổ bay tử nạn? | |
 | 6 | Đề dính Quốc xã có phê phán rõ? (ghi "không áp dụng" nếu không dính) | |
 | 7 | Tiêu đề và thumbnail hứa gì, video đã trả đúng? | |

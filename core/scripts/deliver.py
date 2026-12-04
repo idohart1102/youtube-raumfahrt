@@ -1,0 +1,239 @@
+"""Giao tập vào kho trên Drive, dọn máy, ghi sổ kho (bộ máy bản 4, bước 6d; GPT 6.2 sol Low chạy, chỉ sau khi Opus chốt).
+
+  .venv/bin/python core/scripts/deliver.py E001 [--dry-run]       # lên Drive, đối chiếu dung lượng, ghi docs/kho.md, hẹn xóa sau 12 giờ
+  .venv/bin/python core/scripts/deliver.py --purge-due [--dry-run] # xóa media trên máy của các tập đã quá hạn giữ (Drive còn khớp)
+  .venv/bin/python core/scripts/deliver.py published E001 --channel Raumzeugen --date 2026-12-20   # Sếp đăng xong: chuyển thư mục, ghi sổ
+  .venv/bin/python core/scripts/deliver.py restore E001        # lấy lại nguyên liệu từ Drive + tải lại tư liệu (sửa sau khi đã dọn máy)
+
+- Chỉ chạy khi qa/signoff.json có và sha khớp bản cuối, metadata, phụ đề, thumbnail hiện tại (chống giao bản chưa chốt).
+- Đích: rclone `<drive.remote>:<drive.kho>/<Mã> - <Tiêu đề chính>/` (config.yaml). Không tạo link công khai.
+- Tên video: `<Mã> - <Tiêu đề chính>.mp4` (bỏ ký tự cấm \\ / : * ? " < > |).
+- Sau khi giao: ghi đoạn tư liệu đã dùng vào docs/footage-used.tsv (máy lọc trùng cho tập sau), purge_at = giờ giao + 12 giờ.
+- Xóa media: mọi file mp4/mov/mp3/wav/png/jpg/webp + build/ + media/ của tập; giữ file chữ (md, yaml, json, srt) để còn sổ sách.
+"""
+import argparse
+import csv
+import datetime as dt
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import rz
+
+D = rz.CFG['drive']
+MEDIA = {'.mp4', '.mov', '.mp3', '.wav', '.png', '.jpg', '.jpeg', '.webp', '.m4a', '.f32'}
+
+
+def title_of(ep):
+    md = (ep / 'goi-dang' / 'metadata.md').read_text(encoding='utf-8')
+    m = re.search(r'^\|\s*1\s*\|\s*([^|]+?)\s*\|', md, re.M)
+    return re.sub(r'[\\/:*?"<>|]', '', m.group(1)).strip() if m else rz.code_of(ep)
+
+
+def lsjson(dest):
+    r = subprocess.run(['rclone', 'lsjson', dest], capture_output=True, text=True)
+    if r.returncode != 0:
+        return None
+    return {x['Name']: x['Size'] for x in json.loads(r.stdout)}
+
+
+def kho_update(code, **cells):
+    p = rz.ROOT / 'docs' / 'kho.md'
+    lines = p.read_text(encoding='utf-8').splitlines()
+    head = next(i for i, l in enumerate(lines) if l.startswith('| Mã |'))
+    cols = [c.strip() for c in lines[head].strip('|').split('|')]
+    for i, l in enumerate(lines):
+        if re.match(rf'^\|\s*{code}\s*\|', l):
+            vals = [c.strip() for c in l.strip('|').split('|')]
+            vals += [''] * (len(cols) - len(vals))
+            for k, v in cells.items():
+                vals[cols.index(k)] = v
+            lines[i] = '| ' + ' | '.join(vals) + ' |'
+            break
+    else:
+        sys.exit(f'không thấy dòng {code} trong docs/kho.md')
+    p.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+
+def drive_url(dest):
+    """Link Drive thật của thư mục tập (chỉ người có quyền mở được; không tạo link công khai)."""
+    parent, name = dest.rsplit('/', 1)
+    r = subprocess.run(['rclone', 'lsjson', '--dirs-only', parent], capture_output=True, text=True)
+    try:
+        hit = next(x for x in json.loads(r.stdout) if x['Name'] == name)
+        return f"https://drive.google.com/drive/folders/{hit['ID']}"
+    except Exception:  # noqa: BLE001
+        return ''
+
+
+def record_music(ep):
+    """Ghi bài nhạc đã dùng theo tập và bộ áo vào docs/music-used.tsv (plan_lint cảnh báo bài lặp trong 5 tập cùng kênh)."""
+    p = rz.ROOT / 'docs' / 'music-used.tsv'
+    code, skin = rz.code_of(ep), rz.status(ep).get('skin') or 'raumzeugen'
+    rows = [l for l in p.read_text(encoding='utf-8').splitlines()[1:] if l and not l.startswith(code + '\t')] if p.exists() else []
+    for m in rz.load_json(ep / 'build' / 'audio_plan.json', {}).get('music', []):
+        rows.append(f"{code}\t{skin}\t{m['file']}")
+    p.write_text('episode\tskin\tfile\n' + '\n'.join(rows) + '\n', encoding='utf-8')
+
+
+def check_signoff(ep):
+    sig = rz.load_json(ep / 'qa' / 'signoff.json')
+    if not sig:
+        sys.exit('chưa có qa/signoff.json: Opus chưa chốt (status.py signoff)')
+    now = {'final_sha': rz.file_sha(ep / 'render' / 'final.mp4', 16), 'metadata_sha': rz.file_sha(ep / 'goi-dang' / 'metadata.md', 16),
+           'srt_sha': rz.file_sha(ep / 'goi-dang' / 'de.srt', 16),
+           'thumbs': {p.name: rz.file_sha(p, 16) for p in rz.thumbs(ep)}}
+    diff = [k for k in now if now[k] != sig.get(k)]
+    if diff:
+        sys.exit(f'file đã đổi sau khi Opus chốt ({", ".join(diff)}): phải chốt lại')
+
+
+def record_footage(ep):
+    p = rz.ROOT / 'docs' / 'footage-used.tsv'
+    new = not p.exists()
+    foot = rz.load_yaml(ep / 'footage.yaml')
+    cuts = rz.load_json(ep / 'build' / 'cuts.json', [])
+    code = rz.code_of(ep)
+    old = [r for r in csv.DictReader(p.open(encoding='utf-8'), delimiter='\t')] if not new else []
+    old = [r for r in old if r['episode'] != code]
+    rows = old + [{'episode': code, 'source': foot[c['src']].get('url') or Path(foot[c['src']]['file']).name,
+                   'in': f"{c['in']:.2f}", 'out': f"{c['in'] + c['dur']:.2f}", 'scene': c['id']} for c in cuts]
+    with p.open('w', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=['episode', 'source', 'in', 'out', 'scene'], delimiter='\t')
+        w.writeheader()
+        w.writerows(rows)
+
+
+def deliver(a):
+    ep = rz.episode_dir(a.episode)
+    rz.guard(ep)
+    check_signoff(ep)
+    code, title = rz.code_of(ep), title_of(ep)
+    dest = f"{D['remote']}:{D['kho']}/{code} - {title}"
+    plan = [(ep / 'render' / 'final.mp4', f'{code} - {title}.mp4'), (ep / 'goi-dang' / 'metadata.md', f'{code}_metadata.md'),
+            (ep / 'goi-dang' / 'de.srt', f'{code}_de.srt'), (ep / 'goi-dang' / 'chapters.txt', f'{code}_kapitel.txt')]
+    plan += [(p, f'{code}_thumb_{p.name}') for p in rz.thumbs(ep)]
+    plan += [(ep / 'footage.yaml', f'{code}_quellen.yaml'), (ep / 'goi-dang' / 'preview.png', f'{code}_chot-mat.png')]
+    miss = [str(s) for s, _ in plan if not s.exists()]
+    if miss:
+        sys.exit('thiếu file: ' + ', '.join(miss))
+    for s, t in plan:
+        print(f'{"(thử) " if a.dry_run else ""}{s.relative_to(ep)} → {dest}/{t}')
+    if a.dry_run:
+        return
+    for s, t in plan:
+        r = subprocess.run(['rclone', 'copyto', str(s), f'{dest}/{t}'], capture_output=True, text=True)
+        if r.returncode != 0:
+            sys.exit(f'rclone lỗi {t}: {r.stderr[-300:]}')
+    # nguyên liệu khó tạo lại (giọng đã duyệt, ảnh AI, ảnh tham chiếu): giữ trên Drive để sửa tập sau khi máy đã dọn
+    for sub in ('voice', 'media/img', 'media/ref'):
+        if (ep / sub).exists() and any((ep / sub).iterdir()):
+            r = subprocess.run(['rclone', 'copy', str(ep / sub), f'{dest}/nguyen-lieu/{sub}'], capture_output=True, text=True)
+            if r.returncode != 0:
+                sys.exit(f'rclone lỗi nguyên liệu {sub}: {r.stderr[-300:]}')
+    sizes = lsjson(dest)
+    bad = [t for s, t in plan if not sizes or sizes.get(t) != s.stat().st_size]
+    if bad:
+        sys.exit(f'dung lượng trên Drive không khớp: {bad}')
+    url = drive_url(dest)
+    record_music(ep)
+    purge = (dt.datetime.now() + dt.timedelta(hours=D['purge_hours'])).isoformat(timespec='minutes')
+    st = rz.set_status(ep, drive_link=dest, drive_url=url, purge_at=purge, step='trong-kho')
+    dur = st.get('duration_s') or 0
+    kho_update(code, **{'Nhóm độ dài': st.get('length_group') or '', 'Thời lượng': f'{int(dur) // 60}:{int(dur) % 60:02d}',
+                        'Ngày xong': rz.now()[:10], 'Trạng thái': 'trong kho', 'Link Drive': url or dest})
+    record_footage(ep)
+    for d in ('qa/runs', 'qa/chapters', 'qa/review', 'build/chunks'):
+        shutil.rmtree(ep / d, ignore_errors=True)
+    rz.log(ep, f'giao kho {dest}; xóa media trên máy sau {purge}')
+    print(f'đã giao {len(plan)} file → {url or dest}; hẹn xóa media {purge}')
+
+
+def purge(a):
+    for sp in sorted(rz.EPISODES.glob('E*/status.yaml')):
+        ep = sp.parent
+        st = rz.status(ep)
+        due = st.get('purge_at')
+        if not due or st.get('purged') or dt.datetime.fromisoformat(due) > dt.datetime.now():
+            continue
+        sizes = lsjson(st['drive_link'])
+        vid = next((k for k in (sizes or {}) if k.endswith('.mp4')), None)
+        if not vid:
+            print(f'{ep.name}: bỏ qua, Drive chưa thấy video ({st["drive_link"]})')
+            continue
+        files = [p for p in ep.rglob('*') if p.is_file() and p.suffix.lower() in MEDIA]
+        mb = sum(p.stat().st_size for p in files) / 2 ** 20
+        print(f'{ep.name}: {"sẽ xóa" if a.dry_run else "xóa"} {len(files)} file media ({mb:,.0f} MiB)')
+        if a.dry_run:
+            continue
+        for p in files:
+            p.unlink()
+        for d in ('build', 'media'):
+            shutil.rmtree(ep / d, ignore_errors=True)
+        rz.set_status(ep, purged=rz.now())
+        rz.log(ep, f'xóa media trên máy ({mb:.0f} MiB), bản gốc ở Drive')
+
+
+def restore(a):
+    """Lấy lại nguyên liệu của tập từ Drive (giọng, ảnh AI, ảnh tham chiếu) để sửa sau khi máy đã dọn; tư liệu thì
+    footage.py refetch. Sau đó: timeline → plan_lint → mix_audio → prep_assets → render các chương cần sửa."""
+    ep = rz.episode_dir(a.episode)
+    dest = rz.status(ep).get('drive_link')
+    if not dest:
+        sys.exit('tập chưa giao kho')
+    for sub in ('voice', 'media/img', 'media/ref'):
+        subprocess.run(['rclone', 'copy', f'{dest}/nguyen-lieu/{sub}', str(ep / sub)], check=False)
+    subprocess.run([sys.executable, str(Path(__file__).parent / 'footage.py'), 'refetch', str(ep)], check=True)
+    rz.set_status(ep, purged='', purge_at='')
+    rz.log(ep, 'lấy lại nguyên liệu từ Drive để sửa tập')
+    print('đã lấy lại nguyên liệu; chạy lại timeline.py, mix_audio.py, prep_assets.py rồi render chương cần sửa')
+
+
+def published(a):
+    ep = rz.episode_dir(a.episode)
+    st = rz.status(ep)
+    ao = (rz.ROOT / 'docs' / 'bo-ao.md').read_text(encoding='utf-8')
+    m = re.search(rf'^\|\s*`{re.escape(st.get("skin", ""))}`\s*\|\s*([^|]+?)\s*\|', ao, re.M)
+    if m and m.group(1).strip() != a.channel:
+        sys.exit(f'video mang bộ áo {st.get("skin")} của kênh {m.group(1).strip()}, không đăng lên {a.channel} (docs/bo-ao.md)')
+    src = st.get('drive_link')
+    dest = f"{D['remote']}:{D['published']}/{a.channel}/{Path(src.split(':', 1)[1]).name}"
+    if not a.dry_run:
+        r = subprocess.run(['rclone', 'moveto', src, dest], capture_output=True, text=True)
+        if r.returncode != 0:
+            sys.exit(f'rclone lỗi: {r.stderr[-300:]}')
+    rz.set_status(ep, channel=a.channel, published=a.date, drive_link=dest, step='da-dang')
+    kho_update(rz.code_of(ep), **{'Trạng thái': f'đã đăng: {a.channel}, {a.date}', 'Link Drive': dest})
+    rz.log(ep, f'Sếp đăng trên {a.channel} ngày {a.date}; Drive chuyển sang {dest}')
+    print('đã ghi đăng:', dest)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('args', nargs='*')
+    ap.add_argument('--purge-due', action='store_true')
+    ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--channel', default='')
+    ap.add_argument('--date', default='')
+    a = ap.parse_args()
+    if a.purge_due:
+        return purge(a)
+    if a.args[:1] == ['restore'] and len(a.args) == 2:
+        a.episode = a.args[1]
+        return restore(a)
+    if a.args[:1] == ['published']:
+        if not (len(a.args) == 2 and a.channel and a.date):
+            sys.exit('published <mã> --channel <kênh> --date <YYYY-MM-DD>')
+        a.episode = a.args[1]
+        return published(a)
+    if len(a.args) != 1:
+        sys.exit('deliver.py <mã> | --purge-due | published <mã> --channel ... --date ...')
+    a.episode = a.args[0]
+    deliver(a)
+
+
+if __name__ == '__main__':
+    main()

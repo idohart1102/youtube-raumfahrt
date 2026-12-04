@@ -1,5 +1,7 @@
 # Nguyên tắc tiêu đề và thumbnail cho Raumzeugen
-Bản v4.4. Sếp duyệt ngày 2026-12-04 (v4.3 thêm khuôn K10; v4.4 bỏ chữ "KI-Illustration" trên thumbnail và bỏ ảnh DLR khỏi danh sách nguồn vì DLR dùng CC BY-NC-ND, Sếp duyệt cùng ngày). Đổi file này phải hỏi Sếp. Lịch sử QC ở `research/packaging-2026-12-04/qc-log.md`.
+Bản v4.5. Sếp duyệt ngày 2026-12-05 (v4.3 thêm khuôn K10; v4.4 bỏ chữ "KI-Illustration" trên thumbnail và bỏ ảnh DLR khỏi danh sách nguồn vì DLR dùng CC BY-NC-ND; v4.5 đếm xoay vòng theo từng kênh, màu và font thumbnail theo bộ áo, hết credit vidIQ thì nhắn Sếp nâng gói).
+
+**Đếm theo kênh** (v4.5, Sếp duyệt 2026-12-05): mọi luật xoay vòng ("2 tập trước", "tập ngay trước", "2 tập liền nhau", "mỗi 5 tập") và mọi mốc "10 tập đầu", "30 tập đầu" tính **riêng cho từng kênh (bộ áo, `docs/bo-ao.md`)**, theo **thứ tự chốt tiêu đề** (giai đoạn 1 của `dong-goi`; sổ `research/so-dong-goi.md` ghi ngay lúc đó). Riêng mốc "10 tập đầu" của việc sửa sau đăng (mục 2.3) tính theo **thứ tự đăng** của kênh đó. Đổi file này phải hỏi Sếp. Lịch sử QC ở `research/packaging-2026-12-04/qc-log.md`.
 
 Dữ liệu:
 - Đợt 1 ở `research/packaging-2026-12-04/dataset.md`: 45 video tiếng Đức cùng ngách trên 100k view, 1 video 82k để đối chứng, 30 thumbnail đã đếm.
@@ -126,7 +128,7 @@ Nếu đề không đạt điều kiện nào thì đổi góc. Ví dụ kể Ne
 
 ### 2.2 Mười khuôn của Raumzeugen
 - Mỗi khuôn chỉ dùng lại sau ít nhất 2 tập khác khuôn.
-- Từ "wirklich" (thật sự) cả kênh dùng tối đa 1 lần mỗi 5 tập.
+- Từ "wirklich" (thật sự) mỗi kênh dùng tối đa 1 lần mỗi 5 tập.
 - Các ví dụ dưới đây đã đếm ký tự và kiểm dữ kiện, nhưng chưa phải tiêu đề chốt.
 
 | # | Khuôn | Nghĩa | Hợp với đề | Ví dụ (số ký tự) |
@@ -233,8 +235,8 @@ Mỗi lần chỉ đổi một thứ (tiêu đề hoặc thumbnail), rồi chờ
    - Tối đa 4 từ, hoặc một cặp tương phản ("DREI MANN · EIN FILTER"). Không lặp chữ đã có trong tiêu đề.
    - In hoa, cao tối thiểu 110 px. Chữ chiếm tối đa khoảng 30% diện tích.
    - Sau chữ phủ một lớp tối mờ từ 60% trở lên để chữ nổi trên ảnh sáng (Mặt Trăng, mây).
-   - Font: một font duy nhất là Barlow Condensed ExtraBold (giấy phép OFL, dùng thương mại được), để nhận diện thống nhất. Video dùng font theo `craft-playbook.md` B.1 (tên chương cũng dùng Barlow Condensed).
-4. **Màu**:
+   - Font theo bộ áo của kênh. Bộ áo raumzeugen: một font duy nhất là Barlow Condensed ExtraBold (giấy phép OFL, dùng thương mại được), để nhận diện thống nhất. Video dùng font theo `craft-playbook.md` B.1 (tên chương cũng dùng Barlow Condensed).
+4. **Màu** theo bộ áo của kênh; nghĩa giữ chung: chữ sáng cộng một màu nhấn, màu đỏ chỉ cho nguy hiểm hoặc con số mất mát. Bộ áo raumzeugen:
    - Trắng `#e9eef5` cộng một màu nhấn xanh băng `#8fd3ff`.
    - Đỏ `#ff5a4f` chỉ cho nguy hiểm hoặc con số mất mát.
    - Không dùng cam hay vàng, vì đó là màu nhận diện của Sternenakte và Tiefe & Ferne.
@@ -356,7 +358,7 @@ Không dùng cùng một biến thể ở 2 tập liền nhau, tính theo phươ
    - Không có từ cấm. Không in hoa cả từ, trừ viết tắt. Mạo từ đúng giống.
    - Khuôn có "Warum" hoặc "wirklich" phải trả lời được bằng một câu lấy từ `facts.md`.
 3. **Lời hứa**: mỗi lời hứa và con số ở tiêu đề, thumbnail, nhãn thời điểm đều khớp `facts.md` và được trả trong video. Con số xuất hiện trong 60 giây đầu.
-4. **Xoay vòng**: khuôn tiêu đề khác 2 tập trước. Biến thể thumbnail khác tập ngay trước.
+4. **Xoay vòng** (tính trong cùng kênh): khuôn tiêu đề khác 2 tập trước. Biến thể thumbnail khác tập ngay trước.
 5. **Hình**:
    - Thumbnail dùng ảnh thật có giấy phép đã ghi vào bảng nguồn.
    - Ảnh CC đã ghi công trong mô tả video: tác giả, nguồn, giấy phép kèm link, ghi chú "bearbeitet".
@@ -365,6 +367,6 @@ Không dùng cùng một biến thể ở 2 tập liền nhau, tính theo phươ
    - Đã kiểm "Symbolbild" khi cần.
 6. **Kỹ thuật**:
    - Thumbnail qua thử 168×94 px và trắng đen. Góc dưới phải để trống.
-   - Điểm `vidiq_score_thumbnail` từ 80 trở lên. Hết credit vidIQ: báo Sếp để Sếp xác nhận có bỏ qua được không, không tự bỏ qua.
+   - Điểm `vidiq_score_thumbnail` từ 80 trở lên. Hết credit vidIQ: nhắn Sếp nâng gói, không tự bỏ qua (Sếp chốt 2026-12-05).
 7. **Đề nhạy cảm**: đề có người chết hoặc dính Quốc xã đã qua mục 2.1 (7), (8) và mục 3.3. Câu trích (K9 hoặc trên thumbnail) đã qua điều kiện của K9.
 8. **Thử A/B**: đã chuẩn bị phương án cho Test & Compare (2 phương án ở 10 tập đầu, sau đó 3).

@@ -1,5 +1,5 @@
 # Sổ tay tay nghề Raumzeugen
-Bản 1.9, 2026-12-04. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
+Bản 1.11, 2026-12-05. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
 
 Cách dùng:
 - Mọi điều ở đây là **mặc định**. Làm khác thì theo **Điều 6 của hiến pháp**: có bằng chứng, hoặc khai báo thí nghiệm.
@@ -77,11 +77,11 @@ Lấy từ video nhiều view nhất của Sternenakte: "Spinne ins All" (con nh
 
 ### A.4 Khung tập theo độ dài
 **Chọn nhóm độ dài** (hiến pháp Điều 7). Đề quyết định độ dài, ghi trong phiếu đề xuất:
-| Nhóm | Hợp với | Thang câu hỏi | Chương | Số chữ (135 chữ/phút, trừ phần không lời) |
+| Nhóm | Hợp với | Thang câu hỏi | Chương | Số chữ (130 chữ/phút, trừ phần không lời) |
 |---|---|---|---|---|
-| **15-20 phút** | Một thí nghiệm, một chi tiết lạ, một quyết định, sóng nóng cần làm nhanh | 4-5 bậc, 1-2 đơn vị câu chuyện | 6-8 chương | 15 phút: khoảng 1.750 chữ; 18 phút: khoảng 2.150; 20 phút: khoảng 2.400 (trừ khoảng 2 phút) |
-| **22-26 phút (chuẩn)** | Một sự cố có nhân vật, có điều tra, có hệ quả | 6-7 bậc, 2-3 đơn vị | 8-10 chương | 22 phút: khoảng 2.650; 24 phút: khoảng 2.950; 26 phút: khoảng 3.200 (trừ 2-2,5 phút) |
-| **27-30 phút** | Chuyện lớn, kho tư liệu rất dày, nhiều tầng | 8-9 bậc, 3 đơn vị | 10-11 chương | 27 phút: khoảng 3.350; 30 phút: khoảng 3.750 (trừ 2-2,5 phút) |
+| **15-20 phút** | Một thí nghiệm, một chi tiết lạ, một quyết định, sóng nóng cần làm nhanh | 4-5 bậc, 1-2 đơn vị câu chuyện | 6-8 chương | 15 phút: khoảng 1.650 chữ; 18 phút: khoảng 2.050; 20 phút: khoảng 2.300 (trừ khoảng 2 phút) |
+| **22-26 phút (chuẩn)** | Một sự cố có nhân vật, có điều tra, có hệ quả | 6-7 bậc, 2-3 đơn vị | 8-10 chương | 22 phút: khoảng 2.550; 24 phút: khoảng 2.850; 26 phút: khoảng 3.100 (trừ 2-2,5 phút) |
+| **27-30 phút** | Chuyện lớn, kho tư liệu rất dày, nhiều tầng | 8-9 bậc, 3 đơn vị | 10-11 chương | 27 phút: khoảng 3.200; 30 phút: khoảng 3.600 (trừ 2-2,5 phút) |
 
 **[S]** Căn cứ chọn mức chuẩn:
 - Trong mẫu khoảng 400 video của 13 kênh, nhóm 24-31 phút có view gấp 1,27-1,36 lần trung vị của kênh, cao nhất các nhóm.
@@ -132,12 +132,11 @@ Viết thang câu hỏi trước khi viết lời, ghi ở đầu kịch bản.
 - Chương trình đang chạy (Artemis).
 - "Đồng hồ người còn sống" ("chỉ còn 4 người, đều ngoài 90").
 
-**Số chữ.** Tính ở khoảng 135 chữ/phút, đã gồm khoảng nghỉ. Trừ khoảng 2-2,5 phút cho tiếng gốc, màn hình ghi nguồn, màn hình kết. Tập dùng nhiều tiếng gốc hơn thì giảm số chữ tương ứng.
+**Số chữ.** Tính ở khoảng 130 chữ/phút, đã gồm khoảng nghỉ (Konrad đo ngày 2026-12-04, `docs/voice-konrad.md`). Trừ khoảng 2-2,5 phút cho tiếng gốc, màn hình ghi nguồn, màn hình kết. Tập dùng nhiều tiếng gốc hơn thì giảm số chữ tương ứng.
 - **[S]** Nhện đọc 126 chữ/phút, Challenger khoảng 145. Kênh AI đọc 160-170 chữ/phút bị chê "lải nhải".
-- 25 phút: khoảng 3.050 chữ. 27 phút: khoảng 3.350. 30 phút: khoảng 3.750.
-- Konrad phải đo thật từ bản pilot.
+- 25 phút: khoảng 2.950 chữ. 27 phút: khoảng 3.200. 30 phút: khoảng 3.600. `script_check.py` ước độ dài theo tốc độ này.
 
-**Đề thiếu chất liệu**: số bậc câu hỏi không đủ cho nhóm đã chọn thì chuyển xuống nhóm ngắn hơn (hiến pháp Điều 7). Không kể chậm để kéo dài.
+**Đề thiếu chất liệu**: số bậc câu hỏi hoặc tư liệu không đủ cho nhóm đã chọn thì Opus tự chuyển xuống nhóm ngắn hơn (hiến pháp Điều 7). Nhóm 15-20 phút vẫn không đủ khoảng 80% video thì trả đề về Sếp. Không kể chậm để kéo dài.
 
 ### A.5 Nhịp giữ chân
 | Thiết bị | Mặc định cho khung dài (nhóm 15-20 phút: giảm theo tỉ lệ) | Căn cứ |
@@ -185,6 +184,7 @@ Chạy script đo trên kịch bản tiếng Đức, ghi kết quả vào nhật
 - Số dấu "?", số câu có chứa "doch / aber / allerdings / jedoch / sondern" trên mỗi phút. Người viết tự đánh dấu thêm `[RẼ]` cho cú rẽ không có từ khóa.
 - Có xưng "Sie" không. Có câu sáo hay khuôn cấm (A.1 mục 7-8) không.
 - Có đơn vị Mỹ không: "Meilen", "Fuß", "Zoll", "Fahrenheit", "Pfund" (dặm, feet, inch, độ F, pound). Có thì đổi sang hệ mét.
+- Có câu nói rõ giọng tổng hợp và ảnh AI ở đầu tập (hiến pháp Điều 3 mục 9) không.
 - Lặp chương, và lời hứa của tiêu đề đã được trả trước 75% chưa. Hai mục này kiểm trên toàn kịch bản.
 
 ### A.10 Viết về cái chết và đề dính Quốc xã
@@ -199,20 +199,20 @@ Phần chi tiết của hiến pháp Điều 3 mục 5 và 6:
   - Mẫu tham khảo: video Apollo 40 phút của Kosmos Archiv kể von Braun kèm phê phán rõ ràng.
 
 ### A.11 Bản giao cho dựng
-- Mỗi kịch bản có bản lược tiếng Việt để Sếp duyệt ý (`AGENTS.md`).
+- Mỗi kịch bản có bản lược tiếng Việt (`script.vi.md`) cho Sếp đọc, không chặn tiến độ (`docs/pipeline.md` mục 0).
 - Đầu kịch bản ghi:
   - Kiểu cấu trúc.
   - Thang câu hỏi.
   - Các cặp cài trước và trả sau.
   - "Điều mới" của tập.
   - Thí nghiệm (nếu có).
-- File kịch bản chia theo chương, mỗi câu một dòng. Có các dòng `[O-TON …]`, `[PAUSE 1.5s]`, `[KAPITEL: Tên]`, `[RẼ]`.
-- Từ điển phát âm cho viết tắt: ESA đọc "E-S-A", NSDAP đọc từng chữ. Cắt lượt TTS theo chương.
+- File kịch bản chia theo chương, mỗi câu một dòng, đoạn văn cách nhau một dòng trống (mỗi đoạn là một lượt TTS). Có các dòng `[O-TON …]`, `[PAUSE 1.5s]`, `[KAPITEL: Tên]`, `[RẼ]`.
+- Từ điển phát âm cho viết tắt: ESA đọc "E-S-A", NSDAP đọc từng chữ. Cắt lượt TTS theo đoạn văn (dòng trống).
 
 ---
 
 ## B. Hình và âm thanh
-Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản test Apollo 13. Gemini so 3 bản cạnh nhau: B 8,5, bản chỉ có tư liệu và nhạc 7,0, bản không nhạc 5,5. Chi tiết ở `research/apollo13-test/ket-qua.md`; mã mẫu ở `pilot/apollo13-test/`. Phong cách B gồm:
+Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản test Apollo 13. Gemini so 3 bản cạnh nhau: B 8,5, bản chỉ có tư liệu và nhạc 7,0, bản không nhạc 5,5. Chi tiết ở `research/apollo13-test/ket-qua.md`; bộ mẫu dựng dùng chung ở `core/remotion/` (bộ áo theo kênh: `docs/bo-ao.md`). Phong cách B gồm:
 - Tư liệu gốc là nền.
 - Sa bàn giải thích chỗ cơ chế khó (B.3).
 - Tiếng gốc làm điểm ngắt nhịp.
@@ -222,17 +222,20 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 ### B.1 Hình
 - Video tư liệu từ khoảng 80% thời lượng (hiến pháp). Một nguồn cắt thành nhiều cảnh, mỗi đoạn dùng một lần.
 - **Ảnh AI khi không tìm được tư liệu** (Sếp chốt 2026-12-04):
-  - **Ảnh AI trông như ảnh thật**: nhãn "KI-Illustration" chữ nhỏ (IBM Plex Mono, khoảng 22-24 px ở 1080p) ở **góc trên phải**, độ mờ khoảng 70%, hiện suốt thời gian ảnh trên màn hình. Đặt góc trên phải để không đè thẻ và nhãn tư liệu ở góc dưới trái.
+  - **Ảnh AI trông như ảnh thật**: nhãn "KI-Illustration" chữ nhỏ (IBM Plex Mono, khoảng 24 px ở 1080p, đúng cỡ tối thiểu của nhãn ở `card-rules.md`) ở **góc trên phải**, độ mờ khoảng 70%, hiện suốt thời gian ảnh trên màn hình. Đặt góc trên phải để không đè thẻ và nhãn tư liệu ở góc dưới trái.
   - **Ảnh AI kiểu minh họa** (sa bàn đất sét trắng, sơ đồ): không cần nhãn.
   - Thumbnail không ghi nhãn (`title-thumbnail-rules.md`). Mọi trường hợp đều ghi việc dùng ảnh AI trong mô tả video (C.1).
   - Sa bàn bằng vật thể AI (B.3) là trường hợp được phép theo hiến pháp Điều 3 mục 3, vì đó là phần minh họa cơ chế, không có tư liệu thay thế.
+  - **Bám tham chiếu thật** (Sếp chốt 2026-12-05, hiến pháp Điều 3 mục 3):
+    - Mỗi ảnh AI khai trong `images.yaml` kèm ảnh tham chiếu thật (`refs`) và dòng dữ kiện (`facts`). Ảnh trông như thật bắt buộc có tham chiếu.
+    - Ảnh tham chiếu là vật hoặc nơi liên quan. Nếu đã có ảnh thật của đúng cảnh thì dùng ảnh thật, vì ảnh AI sẽ chỉ chép lại nó.
   - Mặc định:
-    - Phong cách minh họa (ví dụ vật thể đất sét trắng trên sa bàn), không giả làm ảnh chụp tư liệu.
+    - Khi đủ ý thì dùng phong cách minh họa (ví dụ vật thể đất sét trắng trên sa bàn). Cần cảnh cụ thể trông như thật thì dùng ảnh trông như thật, kèm nhãn.
     - Không dựng gương mặt người thật nhận diện được. Nếu cần người thì dùng dáng, bóng, góc sau lưng.
     - Thiết bị và trang phục đúng thời đại.
     - Không dùng cho khoảnh khắc có người chết.
   - **[S]** Lý do: lời chê nặng nhất với đối thủ là ảnh AI sai, ví dụ phi hành gia mất mũ trên Mặt Trăng, von Braun sai mặt.
-  - Gemini soát riêng từng ảnh AI về lỗi thời đại.
+  - **GPT 6.2 sol** soát từng ảnh AI và toàn bộ ảnh ghép (sai thời đại so với câu lời, nhãn, ảnh có trông như thật không), theo bộ máy bản 4.
   - Có sơ đồ hoặc ảnh gốc của NASA cho cùng ý (ví dụ sơ đồ huấn luyện, hình trong Mission Report) thì ưu tiên dùng hình gốc.
 - Không dùng AI để làm nét, tô màu hay "phục chế" tư liệu gốc. Lý do: giữ đúng lời hứa "Originalaufnahmen", và tránh diện nội dung bị chỉnh sửa.
 - Đồ họa dữ liệu (quỹ đạo, dòng thời gian, so sánh) chỉ ở chỗ lời khó hình dung. Cơ chế kỹ thuật thì dùng sa bàn (B.3).
@@ -241,10 +244,12 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
   - Ngân sách theo nhóm độ dài ở `card-rules.md` (15-20 phút khoảng 13 thẻ; từ 20 phút khoảng 18 thẻ), mỗi chương tối đa 2 thẻ, cách nhau ít nhất 30 giây.
   - Không đặt thẻ khi đang chạy phụ đề tiếng gốc.
 - **Phụ đề tiếng gốc**: chữ trắng, nền đen mờ, giữa phía dưới. Lần đầu xuất hiện ghi tên người nói và năm.
+- **Góc dưới trái** có thể có cùng lúc nhãn "Symbolbild", nhãn thời điểm và thẻ hạng B. Khung dựng xếp chồng: nhãn sát mép, thẻ đặt phía trên nhãn. Đang có phụ đề tiếng gốc thì nhãn chuyển lên góc trên trái.
 - **Nhãn trên ảnh tư liệu**: chữ nhỏ IBM Plex Mono ở góc dưới trái khi ảnh chụp ở thời điểm khác lời đang kể (ví dụ "Foto: 17. April 1970" trên ảnh khoang dịch vụ hỏng, khi lời đang kể vụ nổ ngày 13).
 - **Không có chữ báo giọng tổng hợp trên hình** (Sếp chốt 2026-12-04). Nói rõ giọng tổng hợp bằng câu nói ở đầu tập và trong mô tả.
-- **Màu**: nền `#05080f`; xanh băng `#8fd3ff` cho thông tin; đỏ `#ff5a4f` cho nguy hiểm hoặc sai; trắng `#e9eef5`.
-- **Font trong video** (Google Fonts, giấy phép OFL, dùng thương mại được, đủ chữ Đức ä ö ü ß và ngoặc kép „…“; Sếp chốt 2026-12-04):
+- **Màu và font theo bộ áo của kênh** (`docs/bo-ao.md`). Nghĩa của màu thì giữ chung cho mọi bộ áo: một màu thông tin, một màu nguy hiểm/sai/cái chết, chữ sáng trên nền tối. Hai mục dưới là của **bộ áo raumzeugen**.
+- **Màu** (bộ áo raumzeugen): nền `#05080f`; xanh băng `#8fd3ff` cho thông tin; đỏ `#ff5a4f` cho nguy hiểm hoặc sai; trắng `#e9eef5`.
+- **Font trong video** (bộ áo raumzeugen; Google Fonts, giấy phép OFL, dùng thương mại được, đủ chữ Đức ä ö ü ß và ngoặc kép „…“; Sếp chốt 2026-12-04):
   - **Tên chương**: Barlow Condensed SemiBold, cùng họ font với thumbnail để nhận diện thống nhất.
   - **Chữ chính trên thẻ, phụ đề tiếng gốc**: IBM Plex Sans (Medium cho dòng chính, Regular cho dòng phụ).
   - **Nhãn** (thời điểm, nơi chốn, "KI-Illustration", "Symbolbild", tên vật trên sa bàn, số liệu): IBM Plex Mono.
@@ -254,12 +259,12 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 - Không dùng màu cam hoặc vàng hổ phách, thẻ "?" của Sternenakte, hay khuôn của Tiefe & Ferne.
 - Tư liệu cũ giữ màu gốc, phủ một lớp hạt nhẹ.
 - Độ dài cảnh: 3-6 giây ở đoạn kịch tính; 6-10 giây ở cảnh tư liệu dài, đoạn giải thích hoặc có tiếng gốc. Một tập 27 phút cần khoảng 200-400 cảnh video không lặp, nên kiểm kê kho tư liệu ngay khi chọn đề.
-- **Cuối video**: màn hình ghi nguồn, rồi màn hình kết 15-20 giây dẫn tới một tập liên quan. Chưa có tập liên quan thì dẫn tới tập mới nhất kèm nút đăng ký.
+- **Cuối video**: màn hình ghi nguồn, rồi màn hình kết 15-20 giây dẫn tới một tập liên quan. Chưa có tập liên quan thì dẫn tới tập mới nhất kèm nút đăng ký. Các phần tử màn hình kết gắn lúc đăng theo kênh được chọn; video trong kho chỉ để trống vùng 15-20 giây cuối (hiến pháp Điều 7a).
 - **Soát clip**: lập ảnh ghép khung mỗi 1-3 giây quanh mỗi mốc cắt. Phim 1970 hay có khung nhiễu băng VHS, bảng đo phim, chữ của đài truyền hình. Ảnh ghép mỗi 40 giây không bắt được các lỗi này.
 - Phim 4:3 nằm trong khung 16:9: dò viền đen một lần cho mỗi nguồn ở một cảnh sáng (cảnh tối làm cropdetect sai), cắt viền rồi phóng kín khung.
 
 ### B.2 Âm thanh
-- Giọng theo `AGENTS.md` (Konrad, `eleven_v3`). Mốc từng từ bằng mlx-whisper; mọi mốc cắt hình, SFX và nhạc tính theo mốc này (`prep.py` → `timeline.json`).
+- Giọng Konrad theo `docs/voice-konrad.md` (`eleven_multilingual_v2`, khoảng 130 chữ/phút). Mốc từng từ bằng mlx-whisper; mọi mốc cắt hình, thẻ, SFX và nhạc neo vào chữ trong lời (`edl.json` → `timeline.py`).
 - **Năm lớp**:
 
   | Lớp | Mức so với giọng | Ghi chú |
@@ -286,6 +291,11 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 - **Tiếng gốc**: làm điểm ngắt nhịp khoảng 2-3 phút một lần.
   - **Kiểm người nói** bằng cách chép lời riêng từng clip, rồi đối chiếu bản ghi lời AFJ. Whisper cắt theo câu đã gán nhầm câu của Swigert thành của Lovell.
 - **Âm lượng thành phẩm**: -14 LUFS, đỉnh dưới -1,5 dBTP (ffmpeg `loudnorm` sau khi render).
+- **Chuẩn file xuất** theo khuyến nghị tải lên của YouTube cho 1080p SDR (`support.google.com/youtube/answer/1722171`, Sếp chốt 2026-12-05):
+  - MP4, moov ở đầu file, không edit list.
+  - H.264 High, progressive, 30 fps, 2 B-frame, GOP đóng 15 khung, CABAC, VBR 8 Mbps, 4:2:0, BT.709.
+  - AAC-LC 48 kHz stereo, đặt 384 kbps.
+  - `render.py --final` tự kiểm từng mục.
 
 ### B.3 Sa bàn giải thích
 - **Khi nào dùng**: chỗ cơ chế kỹ thuật khó hình dung (ví dụ hộp lọc vuông không lắp vừa lỗ tròn).
@@ -307,7 +317,7 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 ---
 
 ## C. Đóng gói và trang tập
-- **Tiêu đề và thumbnail** theo `title-thumbnail-rules.md` v4.4, làm bằng skill `dong-goi` (Sếp chốt 2026-12-04):
+- **Tiêu đề và thumbnail** theo `title-thumbnail-rules.md` v4.5, làm bằng skill `dong-goi` (Sếp chốt 2026-12-04):
   - **Giai đoạn 1, trước khi viết**: chốt góc kể, tiêu đề (từ 2-3 phương án), ý thumbnail. Xuất "phiếu lời hứa" để kịch bản trả đúng lời hứa.
   - **Giai đoạn 2, sau khi dựng**: dựng thumbnail thật từ đúng tư liệu đã dùng trong video. Đối chiếu tiêu đề với video thật.
   - **Giai đoạn 3, sau khi đăng**: sửa theo mục 2.4 của file luật.
@@ -400,7 +410,7 @@ Luật cho mô tả:
   6. Tên kênh: gắn lúc đăng, theo kênh được chọn.
 - **Cấm**: tên kênh đối thủ, từ không liên quan đến tập, từ giật tít, từ đang trend mà tập không nói tới.
 - Khi lấy được dữ liệu vidIQ, kiểm lượng tìm của 3-5 tag đầu bằng `vidiq_keyword_research` và ghi vào nhật ký tập.
-- **Hết credit vidIQ** ở bất kỳ bước nào (la bàn, tag, chấm thumbnail): báo Sếp để Sếp xác nhận có bỏ qua bước đó được không. Không tự bỏ qua.
+- **Hết credit vidIQ** ở bất kỳ bước nào (la bàn, tag, chấm thumbnail): dừng bước đó, nhắn Sếp nâng gói. Không tự bỏ qua (Sếp chốt 2026-12-05).
 
 **Gợi ý theo vùng đề** (điểm xuất phát, thay theo đề thật):
 | Vùng đề | Hashtag 2-3 | Tag thể loại và bối cảnh |
@@ -477,8 +487,11 @@ Chạy script trên bản mô tả và danh sách tag, ghi kết quả vào nh�
 ---
 
 ## D. Vận hành
-- **Lịch sản xuất** (các cổng duyệt của Sếp sẽ quy định cùng trình tạo video nhiều agent; hiến pháp Điều 8):
-  1. La bàn đề xuất đề đã xếp hạng → chọn đề.
+- **Luồng chi tiết, phân vai model, bốn lớp chặn và lệnh chạy**: theo `docs/pipeline.md` (bộ máy bản 4 cộng tầng thực thi). Khi lệch nhau thì file đó thắng ở phần vận hành; luật nội dung vẫn theo hiến pháp và sổ tay. Skill điều phối: `san-xuat-tap`. Tóm tắt các cổng:
+  - Neon High chấm kịch bản; máy so Whisper với kịch bản rồi Neon High nghe giọng; GPT 6.2 sol soi ảnh ghép từng cảnh; Neon High kiểm nháp từng chương; Neon High duyệt bản cuối; Opus chốt mắt và điền bảng kiểm Điều 9.
+  - Mỗi tập có `status.yaml` (trần vòng, phút, token, chi phí); quá trần thì dừng, báo Sếp.
+- **Lịch sản xuất** (cổng của Sếp ở `docs/pipeline.md` mục 0; hiến pháp Điều 8):
+  1. La bàn đề xuất đề đã xếp hạng → Sếp chọn đề và kênh đích (bộ áo, `docs/bo-ao.md`).
   2. Kiểm kê kho tư liệu (số phút video dùng được, tiếng gốc, chỗ phải dùng ảnh AI) và `dong-goi` giai đoạn 1 (góc kể, tiêu đề, phiếu lời hứa).
   3. Kịch bản và `facts.md`, kèm bản lược tiếng Việt.
   4. Script kiểm (A.9) → TTS → `edl.json` → dựng.
@@ -486,22 +499,22 @@ Chạy script trên bản mô tả và danh sách tag, ghi kết quả vào nh�
   6. Gemini 4 Neon duyệt → điền **bảng kiểm hiến pháp** (Điều 9) → đóng **gói đăng** → ghi vào **sổ kho**.
   - **Sản lượng**: nhắm khoảng 1 tập mỗi ngày (hiến pháp Điều 7). Các khâu chạy song song giữa nhiều tập.
 - **Kho video** (hiến pháp Điều 7a):
-  - Mã tập dùng chung cho cả kho: `E001-<đề-ngắn>` (ví dụ `E001-apollo13`), tăng dần, không phụ thuộc kênh.
-  - Gói đăng nằm ở `episodes/<mã>/goi-dang/` (trên máy, không đưa lên GitHub, sao lưu lên Drive):
+  - Mã tập dùng chung cho cả kho: `E001`, tăng dần; thư mục `episodes/E001_<slug>/` (ví dụ `E001_apollo13-filter`).
+  - Gói đăng nằm ở `episodes/<mã>/goi-dang/`. File chữ vào Git; video và ảnh để ở máy, `deliver.py` đưa lên Drive `Youtube/10 Raumfahrt (Raumzeugen)/Kho` và xóa media trên máy sau 12 giờ:
     - Video thành phẩm.
     - Thumbnail (các phương án).
     - `metadata.md`: tiêu đề (2-3 phương án), mô tả có chỗ `[KANAL]`, hashtag, tag, chương.
     - Phụ đề `.srt` tiếng Đức.
     - Bảng nguồn và bằng chứng giấy phép.
     - Nhật ký tập, có bảng kiểm Điều 9 đã điền.
-  - **Sổ kho** `docs/kho.md` (đưa lên GitHub): mỗi tập một dòng gồm mã, đề, nhóm độ dài, ngày xong, trạng thái (trong kho / đã giao kênh X / đã đăng ngày…), link Drive. Mỗi video chỉ giao cho một kênh.
+  - **Sổ kho** `docs/kho.md` (đưa lên GitHub): mỗi tập một dòng gồm mã, đề, nhóm độ dài, ngày xong, trạng thái (đang làm / trong kho / đã đăng: kênh, ngày / rút), bộ áo, link Drive. Mỗi video chỉ đăng trên một kênh, đúng bộ áo.
   - Khi đăng (Sếp hoặc người được giao): gắn phần `[KANAL]`, cài đặt theo C.2, đăng riêng tư chờ kiểm Content ID rồi mới công khai.
-- **Gemini 4 Neon duyệt** bản 480p (người duyệt tiếng Đức duy nhất, không có người bản ngữ):
+- **Gemini 4 Neon High duyệt bản cuối** bản 480p (người duyệt tiếng Đức duy nhất, không có người bản ngữ); trước đó đã kiểm từng chương ở bản nháp:
   - Dạng dài cắt thành 3 đoạn khoảng 9-10 phút, mỗi đoạn gửi kèm toàn bộ kịch bản.
-  - Gemini soi: ảnh sai thời đại (kể cả ảnh AI), khớp hình với lời, lỗi đọc, đơn vị, tên riêng.
+  - Neon High soi: khớp hình với lời, lỗi đọc, đơn vị, tên riêng, nhịp và âm thanh, lời hứa của tiêu đề. Phần hình (sai thời đại, nhãn, ảnh AI) đã được GPT 6.2 sol soi ở ảnh ghép; Neon High báo thêm nếu thấy.
   - Chạy không tương tác thì đưa nội dung file thẳng vào lời nhắc.
 - **Khiếu nại Content ID nhầm** với tư liệu phạm vi công cộng: phản đối, kèm link nguồn NASA hoặc NARA trong bảng nguồn của tập.
-- **Nhật ký tập** `episodes/<mã>/goi-dang/log.md`, bản sao chữ ở `research/<mã>/log.md`:
+- **Nhật ký tập** `episodes/<mã>/log.md` (vào Git; máy ghi thêm sổ cổng `qa/gates.jsonl` và `status.yaml`):
   - Sóng đã bám (theo la bàn).
   - Kiểu cấu trúc.
   - Điều mới của tập.
@@ -534,6 +547,8 @@ Chạy script trên bản mô tả và danh sách tag, ghi kết quả vào nh�
 | 2026-12-04 | Test Apollo 13 (58 giây, 3 bản) | Sa bàn, tiếng gốc, nhạc tự hạ và tắt đúng lúc, SFX gắn cảnh | Dễ hiểu và giữ chân hơn bản chỉ có tư liệu và nhạc | Gemini so cạnh nhau: B 8,5 / A 7,0 / C 5,5; chấm riêng gần như ngang nhau | Sếp duyệt B làm mặc định (B.1-B.3) |
 
 ## Lịch sử sổ tay
+- 1.11 (2026-12-05): khớp tầng thực thi và các quyết định Sếp ngày 2026-12-05: giọng `eleven_multilingual_v2` (`docs/voice-konrad.md`); ảnh AI bám tham chiếu thật; hết credit vidIQ thì nhắn Sếp nâng gói; bản lược tiếng Việt không chặn; D trỏ `docs/pipeline.md`; kho lên Drive, giữ máy 12 giờ.
+- 1.10 (2026-12-04): khớp bộ máy bản 4 sau tổng rà soát: GPT 6.2 sol soi hình, các cổng Neon High, `status.yaml`; A.9 thêm kiểm câu nói rõ giọng tổng hợp; nhãn AI 24 px; màn hình kết gắn lúc đăng.
 - 1.9 (2026-12-04): theo quyết định của Sếp sau rà soát tổng thể:
   - Nhãn "KI-Illustration" chỉ cho ảnh AI trông như thật (góc trên phải, độ mờ 70%).
   - Font IBM Plex + Barlow Condensed (OFL).

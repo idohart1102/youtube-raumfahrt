@@ -1,0 +1,32 @@
+# Từ điển phát âm cho TTS (Konrad, model ở core/config.yaml). Chỉ áp vào chữ gửi TTS; kịch bản, phụ đề, metadata giữ chữ gốc.
+# Khóa = chữ viết trong kịch bản (khớp nguyên từ, phân biệt hoa thường). Giá trị = chữ cho máy đọc.
+# Thêm mục mới khi Neon High hoặc máy so Whisper bắt đọc sai (ghi vào docs/error-log.md). Mục nào chưa nghe thử thì ghi "# chưa thử".
+# Cách đọc đã nghe ở bài thử 2026-12-04 (docs/voice-konrad.md): ngày "13. April 1970", giờ "21:07 Uhr", số "321.000",
+# tên Gene Kranz, Jim Lovell đọc đúng. Swigert đọc không đồng nhất, Haise bị Đức hóa thành "Heise" nên có mục dưới.
+entries:
+  # tên người (nghe ở bài thử 2026-12-04)
+  Haise: Hays
+  Swigert: Swaigert
+  # viết tắt đọc từng chữ (sổ tay A.11)
+  ESA: E-S-A
+  ISS: I-S-S
+  NSDAP: N-S-D-A-P
+  SS: S-S                       # chưa thử
+  UdSSR: U-d-S-S-R
+  USA: U-S-A
+  JPL: Jot-Pe-El                # chưa thử
+  KSC: K-S-C                    # chưa thử
+  # tên tên lửa, tàu
+  Saturn V: Saturn Fünf
+  Saturn IB: Saturn Eins-B      # chưa thử
+  S-IVB: S-Vier-B               # chưa thử
+  V2: Vau-Zwei
+  V-2: Vau-Zwei
+  # viết tắt văn bản
+  z. B.: zum Beispiel
+  ca.: circa
+  Mio.: Millionen
+  Mrd.: Milliarden
+  Nr.: Nummer
+  km/h: Kilometer pro Stunde
+  °C: Grad Celsius

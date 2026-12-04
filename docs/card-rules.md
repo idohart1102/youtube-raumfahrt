@@ -1,5 +1,5 @@
 # Quy tắc thẻ trên hình
-Sếp duyệt ngày 2026-12-03. Sửa ngày 2026-12-04 (Sếp duyệt): ngân sách theo nhóm độ dài 15-30 phút, mật độ theo chương, nhãn ảnh AI theo hiến pháp 4.5, font nhãn IBM Plex.
+Sếp duyệt ngày 2026-12-03. Sửa ngày 2026-12-04 (Sếp duyệt): ngân sách theo nhóm độ dài 15-30 phút, mật độ theo chương, nhãn ảnh AI theo hiến pháp 4.5, font nhãn IBM Plex. Sửa ngày 2026-12-05 (Sếp duyệt): mã màu theo bộ áo của kênh, nghĩa của màu giữ chung.
 
 Mặc định là **không đặt thẻ**. Một chi tiết phải tự giành được chỗ trên màn hình. Ghi nguồn không tính là thẻ (xem mục 5).
 
@@ -36,7 +36,7 @@ Mặc định là **không đặt thẻ**. Một chi tiết phải tự giành �
 - Thẻ hiện đúng lúc giọng đọc nói từ khóa (theo mốc thời gian từng từ) và ở lại ít nhất 2,5 giây.
 - Khoảnh khắc cảm xúc thì để trống cho hình và giọng.
 - Không đưa lên thẻ lời trích không phải nguyên văn.
-- Màu mang nghĩa cố định:
+- Màu mang nghĩa cố định; mã màu theo bộ áo của kênh (`docs/bo-ao.md`). Bộ áo raumzeugen:
   - Xanh băng `#8fd3ff`: thông tin.
   - Đỏ `#ff5a4f`: nguy hiểm, sai, cái chết.
   - Trắng: nội dung.

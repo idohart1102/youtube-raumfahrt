@@ -3,7 +3,18 @@ node_modules/
 .venv/
 out/
 cache/
-episodes/
+# tập: file chữ vào Git, media để ở máy và Drive (luật 9)
+episodes/*/media/
+episodes/*/build/
+episodes/*/render/
+episodes/*/qa/runs/
+episodes/*/qa/sheet/
+episodes/*/qa/chapters/
+episodes/*/qa/review/
+episodes/*/qa/preview/
+episodes/**/*.png
+episodes/**/*.jpg
+research/runs/
 media/
 footage-raw/
 **/public/clips/
@@ -14,3 +25,4 @@ footage-raw/
 *.mp3
 *.m4a
 .DS_Store
+__pycache__/

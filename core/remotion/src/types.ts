@@ -1,0 +1,74 @@
+// Hợp đồng dữ liệu giữa máy (core/scripts/timeline.py) và bộ mẫu dựng.
+// File đầu vào: <tập>/build/episode.json (inputProps của composition "Episode").
+// Mọi đường dẫn tương đối với publicDir = <tập>/build/public. Mọi mốc thời gian tính bằng giây, tuyệt đối trong tập.
+// Video không có tiếng: âm thanh trộn liền cả tập bằng core/scripts/mix_audio.py rồi ghép sau (bộ máy bản 4, mục 4).
+
+export type LabelKind = 'ki' | 'symbolbild' | null;
+
+export type Card = {
+  // Thẻ trên hình theo docs/card-rules.md (máy kiểm ngân sách ở plan_lint.py)
+  text: string; // dòng chính, IBM Plex Sans Medium
+  sub?: string; // dòng phụ, IBM Plex Sans Regular
+  kind?: 'fact' | 'quote' | 'place' | 'number';
+  at: number; // giây tuyệt đối
+  dur: number;
+  pos?: 'bl' | 'center' | 'left'; // mặc định 'bl'; kind 'number' mặc định 'center'
+  tone?: 'info' | 'danger'; // (tùy chọn, thêm 2026-12-04) màu viền: xanh băng = thông tin (mặc định), đỏ = nguy hiểm/sai/cái chết (card-rules mục 4)
+};
+
+export type SabaanItem = {
+  src: string; // ảnh vật thể nền trong suốt (img/...png)
+  x: number; // tâm, 0..1 theo bề ngang khung
+  y: number; // tâm, 0..1 theo bề dọc
+  w: number; // bề rộng, 0..1
+  at: number; // giây tuyệt đối vật hiện ra
+  label?: string; // tên vật, IBM Plex Mono, chữ in
+  moveTo?: {x: number; y: number; at: number; dur: number};
+};
+
+export type SabaanMark = {
+  type: 'cross' | 'ring' | 'arrow' | 'dashed-rect';
+  x: number;
+  y: number;
+  w?: number;
+  h?: number;
+  to?: {x: number; y: number}; // cho arrow
+  at: number;
+  color?: 'ice' | 'red';
+};
+
+export type Scene = {
+  id: string; // s001...
+  ch: string; // ch01...
+  start: number;
+  end: number;
+  kind: 'clip' | 'still' | 'doc' | 'ai' | 'sabaan' | 'black';
+  src?: string; // clip: clips/<id>.mp4 (đã cắt sẵn, đúng độ dài, 1920x1080, 30 fps, không tiếng); still/doc/ai: img/...
+  motion?: 'in' | 'out' | 'left' | 'right' | 'none'; // máy quay chậm trên ảnh tĩnh (mặc định 'in')
+  focus?: {at: number; x: number; y: number; scale: number}; // doc: đẩy vào một điểm lúc 'at'
+  label?: LabelKind; // 'ki' = "KI-Illustration" góc trên phải; 'symbolbild' = "Symbolbild" góc dưới trái
+  caption?: string; // nhãn thời điểm/nguồn nhỏ góc dưới trái, ví dụ "Foto: 17. April 1970"
+  sabaan?: {items: SabaanItem[]; marks?: SabaanMark[]};
+  fadeIn?: number; // giây, mặc định 0 (cắt thẳng)
+};
+
+export type Chapter = {id: string; num: number; title: string; start: number; titleDur?: number};
+
+export type OTon = {start: number; dur: number; sub: string; who?: string}; // phụ đề tiếng gốc
+
+export type Episode = {
+  episode: string; // E001
+  skin?: string; // bộ áo theo kênh (skins.ts), mặc định 'raumzeugen'
+  fps: number; // 30
+  width: number; // 1920
+  height: number; // 1080
+  duration: number; // giây
+  scenes: Scene[];
+  chapters: Chapter[];
+  otons: OTon[];
+  cards: Card[];
+  quotes?: {start: number; dur: number; text: string; who: string}[]; // lời trích tài liệu, IBM Plex Serif Italic „…“
+  sources?: {start: number; dur: number; lines: string[]}; // màn hình nguồn cuối tập
+  endscreen: {start: number}; // 15-20 giây cuối: vùng trống, không chữ (hiến pháp Điều 7a)
+  grain?: number; // độ hạt phim 0..0,12, mặc định 0,06
+};

@@ -1,0 +1,25 @@
+---
+name: tu-lieu
+description: Bước 2a của Raumzeugen - kiểm kê, tải và khai giấy phép tư liệu video, ảnh, tiếng gốc cho một tập (footage.yaml, oton.yaml). Dùng ngay sau khi mở tập, hoặc khi kế hoạch cảnh thiếu tư liệu. Không dùng nguồn chưa rõ bản quyền.
+---
+
+# Tư liệu của tập
+Luật: hiến pháp Điều 3 mục 2, 3, 5; `docs/footage-sources.md`; sổ tay B.1.
+
+1. **Tìm (Gemini 4 Neon Low)**: `gemini_run.py --role footage-scout <mã>`.
+   - Ra bảng nguồn: link tải, giấy phép kèm bằng chứng, năm quay, số phút dùng được, cờ băng tử nạn.
+0. Nhóm độ dài lấy từ phiếu đề xuất, ghi lúc mở tập (`new_episode.py --length-group 22-26`); dùng để xét đủ khoảng 80% video.
+2. **Tải (máy hoặc Codex)**: mỗi nguồn một lệnh `footage.py add <mã> --id F01 --url … --license … --credit … --archive … --year … --title … [--kind] [--death-audio]` (`--credit`, `--archive` bắt buộc: màn hình nguồn cuối video dựng từ hai ô này).
+   - Không có giấy phép rõ thì script từ chối.
+   - NARA thì đọc ô "Use Restriction" của từng hồ sơ.
+   - Ghi `crop_at` (giây có cảnh sáng) cho phim 4:3 vào `footage.yaml`.
+3. **Xem nhanh**: `footage.py preview <mã> F01` ra ảnh ghép mỗi 20 giây để chọn đoạn dùng được. `footage.py probe <mã>` cho tổng số phút video thô.
+4. **Tiếng gốc**: khai từng đoạn trong `oton.yaml` (src, in, dur, phụ đề tiếng Đức „…“, who).
+   - **Kiểm người nói** bằng bản ghi lời gốc (Apollo Flight Journal…), ghi vào `speaker_checked`. Không tin Whisper.
+   - Băng ghi lúc tổ bay tử nạn: đánh dấu `death_audio`, không bao giờ phát.
+5. **Opus xem bảng tổng**:
+   - Đủ khoảng 80% video cho nhóm độ dài của tập (khoảng 200-400 cảnh không lặp cho tập 22-27 phút, sổ tay B.1). Thiếu thì tìm thêm. Vẫn thiếu thì Opus tự hạ nhóm độ dài; nhóm 15-20 phút vẫn không đủ thì trả đề về Sếp (`docs/pipeline.md` mục 0).
+   - Ghi kết luận vào `log.md`.
+6. **Ảnh AI** chỉ khi thật sự không có tư liệu: khai trong `images.yaml` (kind, prompt, refs, facts, year) rồi `gen_images.py <mã>`.
+   - Photoreal bắt buộc có ảnh tham chiếu thật. Ảnh tham chiếu là vật hoặc nơi liên quan; nếu đã có ảnh thật của đúng cảnh thì dùng ảnh thật.
+   - Tiếp theo: `gpt_review.py asset <mã>`.

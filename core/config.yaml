@@ -1,0 +1,72 @@
+# Cấu hình bộ máy Raumzeugen (đọc bởi core/scripts/rz.py). Không chứa API key.
+voice:
+  # Konrad, chốt sau bài thử 2026-12-04 (docs/voice-konrad.md)
+  provider: elevenlabs
+  voice_id: vYm4B0DErmDBF04R0grX
+  model: eleven_multilingual_v2   # thắng 2 vòng nghe mù (8,2/10), sạch tiếng thở hơn eleven_v3
+  stability: 0.45
+  similarity: 0.8
+  style: 0.15
+  speed: 1.0
+  min_match: 0.95        # khớp chữ Whisper với lời đọc; tên riêng, số, năm phải khớp 100%
+  words_per_min: 130     # đo ở bài thử 2026-12-04 (135 chữ / 62,3 giây), gồm khoảng nghỉ trong đoạn
+
+timeline:
+  lead_in: 0.8           # giây trước câu đầu
+  seg_gap: 0.45          # giữa hai đoạn giọng trong một chương
+  chapter_gap: 1.3       # giữa hai chương
+  oton_pad: 0.35         # trước và sau tiếng gốc
+  chapter_title_dur: 3.2
+  sources_dur: 6.0       # màn hình nguồn
+  endscreen_dur: 18.0    # vùng trống cuối video cho màn hình kết (hiến pháp Điều 7a)
+
+audio:
+  sr: 48000
+  music_under_voice_db: -18
+  music_gap_boost_db: 6  # giọng nghỉ quá 1 giây
+  bed_db: -28
+  target_lufs: -14
+  true_peak: -1.5
+
+render:
+  fps: 30
+  width: 1920
+  height: 1080
+  # chuẩn khuyến nghị YouTube cho 1080p SDR 30 fps (support.google.com/youtube/answer/1722171): H.264 High, 2 B-frame,
+  # GOP đóng nửa giây (15 khung), CABAC, VBR 8 Mbps, 4:2:0, BT.709; âm AAC-LC 48 kHz stereo 384 kbps; MP4 moov đầu, không edit list
+  final: {videoBitrate: 8M, maxRate: 12M, bufSize: 16M, gop: 15, preset: medium, scale: 1}
+  draft: {crf: 23, preset: veryfast, scale: 0.5}
+
+models:
+  gemini_high: gemini-4-neon-high
+  gemini_med: gemini-4-neon-medium
+  gemini_low: gemini-4-neon-low
+  carbon: gemini-4-carbon-medium
+  gpt_review: gpt-6.2-sol
+  gpt_low: gpt-6.2-sol           # chạy với model_reasoning_effort=low khi giao kho
+  image: cx/gpt-image-2.6-sunburst
+
+caps:          # trần vòng (bộ máy bản 4, mục 6)
+  script: 3
+  voice: 2
+  sheet: 2
+  chapter: 3            # = 2 vòng sửa sau lượt chấm đầu
+  final: 3              # = 2 vòng sửa
+  thumbnail: 3
+
+pass:
+  final_min: 85     # điểm tối thiểu bản cuối, 0 lỗi nặng
+  final_goal: 90
+  chapter_min: 85
+
+drive:
+  remote: youtube-drive
+  kho: "10 Raumfahrt (Raumzeugen)/Kho"
+  published: "10 Raumfahrt (Raumzeugen)/Đã đăng"
+  purge_hours: 12
+
+paths:
+  # tương đối với thư mục gốc IDOHART UNIVERSE (ROOT.parents[2]); không ghi đường dẫn tuyệt đối riêng máy
+  whisper_python: platform/tts/.venv-align/bin/python
+  whisper_model: mlx-community/whisper-large-v3-turbo
+  music_library: projects/youtube/00. Dữ liệu - Nghiên cứu chung/cache/raumfahrt-music

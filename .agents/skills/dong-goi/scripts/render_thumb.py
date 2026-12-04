@@ -31,7 +31,7 @@ FONTS = {
     "eb": "BarlowCondensed-ExtraBold.ttf",
     "ebi": "BarlowCondensed-ExtraBoldItalic.ttf",
 }
-MENLO = "/System/Library/Fonts/Menlo.ttc"
+MONO = ROOT / "core" / "remotion" / "public" / "fonts" / "IBMPlexMono-Bold.ttf"  # nhãn thời điểm: IBM Plex Mono Bold (luật 3.x)
 
 
 def font(key, size):
@@ -45,9 +45,9 @@ def font(key, size):
 
 def mono(size):
     try:
-        return ImageFont.truetype(MENLO, size, index=1)
+        return ImageFont.truetype(str(MONO), size)
     except OSError:
-        return ImageFont.load_default()
+        raise SystemExit(f'thiếu font {MONO} (IBM Plex Mono Bold, OFL)')
 
 
 def cover(im, box, focus):

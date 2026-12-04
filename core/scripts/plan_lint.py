@@ -1,0 +1,210 @@
+"""Lớp chặn 1: kiểm kế hoạch cảnh trước khi có hình (bộ máy bản 4 mục 4). Chạy sau timeline.py.
+
+  .venv/bin/python core/scripts/plan_lint.py E001
+Ghi qa/plan_lint.md và dòng cổng 'plan-lint'. LỖI chặn đường ống máy (prep_assets, render).
+Kiểm: tỉ lệ video (luật 1), ngân sách và mật độ thẻ (card-rules), nhãn (hiến pháp Điều 3 mục 3, 9), đoạn tư liệu dùng
+hai lần (luật 1), trùng tư liệu tập khác trong kho (docs/footage-used.tsv), băng tử nạn (Điều 3 mục 5), giấy phép (luật 2),
+thẻ trùng lời đọc, thẻ đè phụ đề tiếng gốc, vùng màn hình kết trống, độ dài cảnh, khối sa bàn, có nhạc.
+"""
+import argparse
+import csv
+from pathlib import Path
+
+import rz
+import sigs
+
+
+def overlap(a0, a1, b0, b1):
+    return a0 < b1 and b0 < a1
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('episode')
+    a = ap.parse_args()
+    ep = rz.episode_dir(a.episode)
+    rz.guard(ep)
+    b = ep / 'build'
+    tl, epi, cuts, aud = (rz.load_json(b / n) for n in ('timeline.json', 'episode.json', 'cuts.json', 'audio_plan.json'))
+    if not tl:
+        raise SystemExit('chạy timeline.py trước')
+    foot = rz.load_yaml(ep / 'footage.yaml')
+    imgs = rz.load_yaml(ep / 'images.yaml')
+    oton = rz.load_yaml(ep / 'oton.yaml')
+    ctx = {s['id']: s for s in tl['scenes_ctx']}
+    E, W = [], []
+    content_end = tl['sources_start']
+    content = content_end
+    minutes = content / 60
+
+    # 1. tỉ lệ video
+    vid = sum(min(s['end'], content_end) - s['start'] for s in epi['scenes'] if s['kind'] == 'clip' and s['start'] < content_end)
+    ratio = vid / content
+    if ratio < 0.78:
+        E.append(f'video tư liệu chỉ {ratio:.0%} thời lượng (luật 1: từ khoảng 80%)')
+    elif ratio < 0.80:
+        W.append(f'video tư liệu {ratio:.0%}, sát ngưỡng 80%')
+
+    # 2. giấy phép, năm, nhãn
+    used_src = {c['src'] for c in cuts} | {ctx[s['id']]['src'] for s in epi['scenes'] if s['kind'] in ('still', 'doc')}
+    for k in sorted(used_src):
+        f = foot.get(k)
+        if f is None:
+            continue
+        lic = str(f.get('license', '')).strip().lower()
+        if not lic or lic in ('?', 'unknown', 'unklar', 'chưa rõ'):
+            E.append(f'{k}: thiếu giấy phép (luật 2)')
+        if not f.get('year'):
+            W.append(f'{k}: thiếu năm của tư liệu, máy không so được sai thời đại')
+    for s in epi['scenes']:
+        c = ctx[s['id']]
+        src = foot.get(c['src']) if c['src'] else None
+        yr = c.get('year')
+        if src and yr and src.get('year') and int(src['year']) != int(yr) and s.get('label') != 'symbolbild' and not s.get('caption'):
+            E.append(f"{s['id']}: tư liệu năm {src['year']} cho sự kiện năm {yr} mà không có nhãn Symbolbild hay nhãn thời điểm (Điều 3 mục 3)")
+        if s['kind'] == 'ai':
+            i = imgs.get(c['src'])
+            if not i:
+                E.append(f"{s['id']}: cảnh ai nhưng {c['src']} không khai trong images.yaml")
+            elif i.get('kind') == 'photoreal':
+                if s.get('label') != 'ki':
+                    E.append(f"{s['id']}: ảnh AI trông như thật phải có nhãn KI-Illustration")
+                if not i.get('refs'):
+                    E.append(f"{c['src']}: ảnh AI trông như thật phải có ảnh tham chiếu thật (refs), Sếp chốt 2026-12-05")
+        d = min(s['end'], content_end) - s['start']
+        if s['start'] < content_end:
+            if d < 1.2:
+                W.append(f"{s['id']}: cảnh chỉ {d:.1f} s")
+            if s['kind'] == 'clip' and d > 14:
+                W.append(f"{s['id']}: clip dài {d:.1f} s (sổ tay B.1: 3-10 giây)")
+
+    # 3. tư liệu dùng hai lần trong tập; trùng tập khác trong kho
+    by_src = {}
+    for c in cuts:
+        by_src.setdefault(c['src'], []).append(c)
+    plan = {s['id']: s for s in rz.load_json(ep / 'edl.json')['scenes']}
+    for k, lst in by_src.items():
+        lst.sort(key=lambda c: c['in'])
+        for x, y in zip(lst, lst[1:]):
+            if overlap(x['in'], x['in'] + x['dur'], y['in'], y['in'] + y['dur']) and not plan[y['id']].get('reuse_ok'):
+                E.append(f"{x['id']} và {y['id']}: dùng chồng đoạn {k} {y['in']:.1f}s (luật 1; nếu thật cần thì ghi reuse_ok kèm lý do)")
+    idx = rz.ROOT / 'docs' / 'footage-used.tsv'
+    if idx.exists():
+        rows = list(csv.DictReader(idx.open(encoding='utf-8'), delimiter='\t'))
+        me = rz.code_of(ep)
+        for c in cuts:
+            f = foot[c['src']]
+            key = f.get('url') or Path(f['file']).name
+            for r in rows:
+                if r['episode'] != me and r['source'] == key and overlap(c['in'], c['in'] + c['dur'], float(r['in']), float(r['out'])):
+                    W.append(f"{c['id']}: trùng đoạn tư liệu đã dùng ở {r['episode']} ({key} {r['in']}-{r['out']} s); "
+                             'được dùng nếu cần, nhưng tránh để hai tập trông giống nhau (luật 8)')
+                    break
+
+    # 4. băng tử nạn
+    for k, o in oton.items():
+        f = foot.get(o.get('src'), {})
+        if f.get('death_audio') or o.get('death_audio'):
+            E.append(f'{k}: tiếng gốc từ băng ghi lúc tổ bay tử nạn, cấm phát (Điều 3 mục 5)')
+        if not o.get('speaker_checked'):
+            W.append(f'{k}: chưa ghi đã kiểm người nói (speaker_checked), Whisper từng gán nhầm người nói')
+
+    # 5. thẻ
+    cards = sorted(epi['cards'], key=lambda c: c['at'])
+    budget = 13 if minutes <= 20 else 18
+    if minutes < 15:
+        budget = max(1, int(minutes))
+    if len(cards) > budget:
+        E.append(f'{len(cards)} thẻ, vượt ngân sách {budget} cho video {minutes:.1f} phút (card-rules 3.1)')
+    per_ch = {}
+    chs = epi['chapters']
+    for c in cards:
+        ch = [x['id'] for x in chs if x['start'] <= c['at']]
+        per_ch.setdefault(ch[-1] if ch else 'ch00', []).append(c)
+        if c['dur'] < 2.5:
+            E.append(f'thẻ "{c["text"]}" ở lại {c["dur"]} s, tối thiểu 2,5 s (card-rules 4)')
+        for o in epi['otons']:
+            if overlap(c['at'], c['at'] + c['dur'], o['start'], o['start'] + o['dur']):
+                E.append(f'thẻ "{c["text"]}" đè phụ đề tiếng gốc (card-rules 3.5)')
+        if c['at'] + c['dur'] > tl['sources_start']:
+            E.append(f'thẻ "{c["text"]}" nằm trong màn hình nguồn hoặc vùng màn hình kết')
+        near = ' '.join(w['w'] for sg in tl['segs'].values() for w in sg['words'] if abs(w['s'] - c['at']) < 6)
+        nw = {rz.norm_word(x) for x in near.split()}
+        cw = [rz.norm_word(x) for x in (c['text']).split() if rz.norm_word(x)]
+        if cw and all(x in nw for x in cw) and len(cw) >= 3:
+            W.append(f'thẻ "{c["text"]}" có vẻ chép lại lời đang đọc (card-rules 4)')
+    for ch, lst in per_ch.items():
+        if len(lst) > 2:
+            E.append(f'{ch}: {len(lst)} thẻ, tối đa 2 mỗi chương (card-rules 3.2)')
+    gap = 30 if minutes >= 15 else 20
+    for x, y in zip(cards, cards[1:]):
+        if y['at'] - x['at'] < gap:
+            E.append(f'thẻ "{x["text"]}" và "{y["text"]}" cách {y["at"] - x["at"]:.0f} s (< {gap} s, card-rules 3.5)')
+    for q in epi.get('quotes', []):
+        if q['start'] + q['dur'] > tl['sources_start']:
+            E.append(f'lời trích "{q["text"][:30]}" lấn vùng cuối')
+
+    for c in epi['chapters']:  # tên chương nằm trọn trong một cảnh (lỗi gặp ở bản thử E900: chữ đè qua điểm cắt)
+        t0, t1 = c['start'], c['start'] + c.get('titleDur', 3.2)
+        sc = [s for s in epi['scenes'] if s['start'] < t1 and s['end'] > t0]
+        if len(sc) > 1:
+            W.append(f"tên chương {c['id']} ({t0:.1f}-{t1:.1f} s) vắt qua điểm cắt {sc[0]['id']}→{sc[1]['id']}: kéo dài cảnh đầu chương")
+        if sc and sc[0]['kind'] == 'doc':
+            W.append(f"tên chương {c['id']} đặt trên trang tài liệu sáng, khó đọc: mở chương bằng cảnh tư liệu")
+    endscreen = epi['duration'] - epi['endscreen']['start']
+    if endscreen < 15:
+        E.append(f'vùng màn hình kết chỉ {endscreen:.0f} s (cần 15-20 s, sổ tay B.1); chỉ bản thử mới được rút')
+
+    # cảnh gán đúng chương theo thời gian (render ghép chương theo ô ch)
+    chs_t = sorted(epi['chapters'], key=lambda c: c['start'])
+    for s in epi['scenes']:
+        if s['start'] >= content_end:
+            continue
+        exp = [c['id'] for c in chs_t if c['start'] <= s['start'] + 0.05]
+        exp = exp[-1] if exp else (tl['chapters'][0]['id'] if tl['chapters'] else 'ch00')  # cảnh trước lời đầu thuộc chương đầu
+        if s['ch'] != exp and not (exp == 'ch00' and s['ch'] in ('', 'ch00')):
+            E.append(f"{s['id']}: ghi chương {s['ch']} nhưng nằm trong {exp} theo thời gian (bỏ trống ô ch để máy tự gán)")
+
+    # 6. ảnh AI, sa bàn, nhạc
+    ki = sum(1 for s in epi['scenes'] if s.get('label') == 'ki')
+    ill = sum(1 for s in epi['scenes'] if s['kind'] == 'ai' and s.get('label') != 'ki')
+    sab = [s for s in epi['scenes'] if s['kind'] == 'sabaan']
+    if len(sab) > 3:
+        W.append(f'{len(sab)} khối sa bàn (sổ tay B.3: 1-3 khối mỗi tập)')
+    for s in sab:
+        d = s['end'] - s['start']
+        if not 6 <= d <= 18:
+            W.append(f"{s['id']}: sa bàn dài {d:.1f} s (B.3: 8-15 giây)")
+    if not aud['music']:
+        W.append('chưa có nhạc (sổ tay B.2: không bỏ nhạc)')
+    lib = rz.HUB / rz.CFG['paths']['music_library']
+    mu = rz.ROOT / 'docs' / 'music-used.tsv'
+    if mu.exists():  # một bài không quá 2 lần trong 5 tập gần nhất cùng bộ áo (docs/music-library.md)
+        skin = rz.status(ep).get('skin') or 'raumzeugen'
+        rows = [l.split('\t') for l in mu.read_text(encoding='utf-8').splitlines()[1:] if l.count('\t') == 2]
+        eps = [e for e in dict.fromkeys(r[0] for r in rows if r[1] == skin) if e != rz.code_of(ep)][-5:]
+        for m in aud['music']:
+            n = len({r[0] for r in rows if r[0] in eps and r[2] == m['file']})
+            if n >= 2:
+                W.append(f'bài {m["file"]} đã dùng {n} lần trong 5 tập gần nhất của bộ áo {skin}')
+    for m in aud['music']:
+        if not ((ep / m['file']).exists() or (lib / m['file']).exists()):
+            E.append(f'không thấy file nhạc {m["file"]} (trong tập hoặc thư viện nhạc)')
+        if m['to'] - m['from'] > 330:
+            W.append(f'bài {m["file"]} chạy {(m["to"] - m["from"]) / 60:.1f} phút (B.2: đổi bài ở cú rẽ, khoảng 2,5-3 phút)')
+
+    out = ep / 'qa' / 'plan_lint.md'
+    out.write_text('# Lớp chặn 1: kiểm kế hoạch cảnh\n\n'
+                   f'Kết luận: **{"ĐẠT" if not E else "KHÔNG ĐẠT"}** ({len(E)} lỗi, {len(W)} cảnh báo)\n\n'
+                   f'- Nội dung {minutes:.1f} phút, {len(epi["scenes"])} cảnh, video tư liệu {ratio:.1%}\n'
+                   f'- Thẻ {len(cards)}/{budget}; ảnh AI trông như thật {ki} cảnh, minh họa {ill} cảnh; sa bàn {len(sab)} khối\n\n'
+                   '## Lỗi\n' + ''.join(f'- {x}\n' for x in E) + '\n## Cảnh báo\n' + ''.join(f'- {x}\n' for x in W), encoding='utf-8')
+    rz.gate_log(ep, 'plan-lint', 'ĐẠT' if not E else 'KHÔNG ĐẠT', 'plan_lint.py', out, note=f'{len(E)} lỗi',
+                in_sha=sigs.current(ep, 'plan-lint'))
+    rz.set_status(ep, video_ratio=round(ratio, 3), cards=len(cards), ai_images={'ki': ki, 'illustration': ill}, step='4b-ke-hoach')
+    print(out.read_text(encoding='utf-8'))
+    raise SystemExit(0 if not E else 1)
+
+
+if __name__ == '__main__':
+    main()

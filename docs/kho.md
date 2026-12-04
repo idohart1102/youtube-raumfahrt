@@ -1,15 +1,15 @@
 # Sổ kho video
 Theo hiến pháp Điều 7a và sổ tay D.
-- Mỗi tập một dòng. Mã tập dùng chung cho cả kho, không phụ thuộc kênh: `E001-<đề-ngắn>`, tăng dần.
+- Mỗi tập một dòng. Mã tập dùng chung cho cả kho, tăng dần: `E001`; thư mục tập `episodes/E001_<slug>/` (`new_episode.py` tạo).
 - Gói đăng nằm ở `episodes/<mã>/goi-dang/` trên máy (không đưa lên GitHub) và được sao lưu lên Drive.
+- **Mỗi kênh một bộ áo riêng** (Sếp chốt 2026-12-05, `docs/bo-ao.md`). Bộ áo của tập chốt lúc Sếp chọn đề, nên video trong kho đã gắn với kênh đích. Metadata vẫn để `[KANAL]` cho phần riêng của kênh.
 - **Mỗi video chỉ giao cho một kênh.** Đề đã có trong sổ này thì không làm lại cho kênh khác, trừ khi có góc khác hẳn (la bàn bước 3).
 
 Trạng thái:
 - `đang làm`
 - `trong kho` (đã qua bảng kiểm Điều 9)
-- `đã giao: <kênh>`
 - `đã đăng: <kênh>, <ngày>`
 - `rút` (kèm lý do)
 
-| Mã | Đề | Nhóm độ dài | Thời lượng | Ngày xong | Trạng thái | Link Drive | Ghi chú |
-|---|---|---|---|---|---|---|---|
+| Mã | Đề | Góc kể | Bộ áo | Nhóm độ dài | Thời lượng | Ngày xong | Trạng thái | Link Drive | Ghi chú |
+|---|---|---|---|---|---|---|---|---|---|

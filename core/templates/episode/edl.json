@@ -1,0 +1,10 @@
+{
+ "_doc": "Kế hoạch cảnh (Pha 1). Trường của cảnh: core/remotion/src/types.ts và skill dung-tap; cú pháp mốc ở đầu core/scripts/timeline.py. Mốc 'at': '<đoạn>:<từ>[#n][+giây]' | '<đoạn>' | 'o01' | 'o01$' (hết tiếng gốc).",
+ "year": null,
+ "scenes": [],
+ "cards": [],
+ "quotes": [],
+ "music": [],
+ "sfx": [],
+ "bed": []
+}

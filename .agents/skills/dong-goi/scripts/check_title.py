@@ -35,6 +35,7 @@ def main():
     ap.add_argument("--anchor", required=True, help="tên riêng hoặc danh xưng neo, phải nằm trong tiêu đề")
     ap.add_argument("--thumb", default="", help="chữ trên thumbnail, để kiểm không lặp chữ")
     ap.add_argument("--register", default="", help="sổ đóng gói để kiểm xoay vòng")
+    ap.add_argument("--skin", default="raumzeugen", help="bộ áo = kênh; xoay vòng chỉ so các tập cùng bộ áo")
     ap.add_argument("--khuon", default="", help="khuôn tiêu đề K1-K9 định dùng")
     ap.add_argument("--suffix", action="store_true", help="có hậu tố '– Originalaufnahmen'")
     a = ap.parse_args()
@@ -90,12 +91,13 @@ def main():
         if reg.exists():
             rows = [l for l in reg.read_text().splitlines() if l.startswith("| ") and not l.startswith("| Mã")]
             rows = [r for r in rows if not set(r.replace("|", "").strip()) <= {"-"}]
-            # Cột: | Mã tập | Khuôn | Bố cục | Có dấu | | Tiêu đề | ...
-            last2 = [r.split("|")[2].strip() for r in rows[-2:]] if rows else []
+            # Cột: | Mã tập | Bộ áo | Khuôn | Bố cục | Có dấu | | Tiêu đề | ...  (xoay vòng theo kênh = bộ áo)
+            rows = [r for r in rows if r.split("|")[2].strip() == a.skin]
+            last2 = [r.split("|")[3].strip() for r in rows[-2:]] if rows else []
             if a.khuon in last2:
-                errs.append(f"Khuôn {a.khuon} đã dùng trong 2 tập gần nhất ({last2}).")
-            if "|" in t and rows and rows[-1].split("|")[4].strip().lower() == "có":
-                errs.append("Tập trước cũng dùng tiêu đề có dấu '|'.")
+                errs.append(f"Khuôn {a.khuon} đã dùng trong 2 tập gần nhất của bộ áo {a.skin} ({last2}).")
+            if "|" in t and rows and rows[-1].split("|")[5].strip().lower() == "có":
+                errs.append("Tập trước cùng bộ áo cũng dùng tiêu đề có dấu '|'.")
     print(f"Tiêu đề ({n} ký tự): {t}")
     for e in errs:
         print("  LỖI:", e)

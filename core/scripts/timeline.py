@@ -1,0 +1,349 @@
+"""Tính dòng thời gian của tập từ kịch bản + giọng + tiếng gốc + kế hoạch cảnh (edl.json).
+
+  .venv/bin/python core/scripts/timeline.py E001
+Ghi:
+  build/timeline.json     vị trí từng đoạn giọng, tiếng gốc, chương, mốc từng từ tuyệt đối
+  build/episode.json      dữ liệu cho bộ mẫu Remotion (core/remotion/src/types.ts)
+  build/audio_plan.json   kế hoạch trộn âm cho mix_audio.py
+  build/cuts.json         danh sách cắt clip cho prep_assets.py
+  goi-dang/de.srt         phụ đề CC tiếng Đức (lời đọc + phụ đề tiếng gốc)
+  goi-dang/chapters.txt   mốc chương cho mô tả video
+
+Cú pháp mốc "at" trong edl.json:
+  "ch01_2:Knall"        đầu từ đầu tiên trong đoạn ch01_2 bắt đầu bằng "Knall" (không phân biệt hoa thường)
+  "ch01_2:Knall#2"      lần xuất hiện thứ 2
+  "ch01_2:Knall$"       cuối từ đó
+  "ch01_2" / "ch01_2$"  đầu / cuối đoạn
+  "o01" / "o01$"        đầu / cuối tiếng gốc o01
+  "ch03"                đầu chương ch03 (đoạn giọng đầu tiên của chương)
+  "end"                 hết lời (trước màn hình nguồn)
+  Thêm "+0.4" hoặc "-0.3" vào cuối để lệch giây (BẮT BUỘC có phần thập phân, vd "+1.0": "Apollo-13" là chữ, không phải lệch 13 giây).
+  Số thuần (12.5) là giây tuyệt đối (tránh dùng).
+"""
+import argparse
+import re
+import sys
+
+import rz
+
+T = rz.CFG['timeline']
+FPS = rz.CFG['render']['fps']
+
+
+def grid(x, up=False):
+    """Đưa mốc giây về lưới khung hình. Mọi đoạn giọng bắt đầu ở khung nguyên và mọi mốc neo cũng làm tròn theo khung,
+    nên khi phía trước dời thời gian thì mọi khoảng cách phía sau giữ nguyên tính theo khung: cache cảnh, duyệt ảnh ghép
+    và chữ ký chương không đổi (QC vòng 2)."""
+    import math
+    f = math.ceil(x * FPS - 1e-6) if up else round(x * FPS)
+    return round(f / FPS, 6)
+
+
+def align_script(text, wwords):
+    """Gán mốc Whisper cho từng chữ GỐC của kịch bản (phụ đề và mốc neo dùng chữ gốc, không dùng chữ Whisper)."""
+    import difflib
+    toks = text.split()
+    a = [rz.norm_word(t) for t in toks]
+    b = [rz.norm_word(w['w']) for w in wwords]
+    sm = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
+    times = [None] * len(toks)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == 'equal':
+            for k in range(i2 - i1):
+                times[i1 + k] = (wwords[j1 + k]['s'], wwords[j1 + k]['e'])
+        elif j2 > j1 and i2 > i1:  # chia đều khoảng thời gian của cụm khác chữ
+            s0, e0 = wwords[j1]['s'], wwords[j2 - 1]['e']
+            n = i2 - i1
+            for k in range(n):
+                times[i1 + k] = (s0 + (e0 - s0) * k / n, s0 + (e0 - s0) * (k + 1) / n)
+    last = (0.0, 0.0)
+    for k in range(len(times)):  # chữ Whisper bỏ sót: lấy mốc chữ trước
+        times[k] = times[k] or (last[1], last[1] + 0.05)
+        last = times[k]
+    return [{'w': t, 's': round(x[0], 3), 'e': round(x[1], 3)} for t, x in zip(toks, times)]
+
+
+class Anchors:
+    def __init__(self, tl):
+        self.tl = tl
+
+    def __call__(self, ref, what=''):
+        if isinstance(ref, (int, float)):
+            return float(ref)
+        m = re.match(r'^(.*?)([+-]\d+\.\d+)?$', str(ref).strip())
+        base, off = m.group(1), float(m.group(2) or 0)
+        return grid(self._base(base, what) + off)
+
+    def _base(self, b, what):
+        tl = self.tl
+        if b == 'end':
+            return tl['speech_end']
+        if b in tl['otons']:
+            return tl['otons'][b]['start']
+        if b.endswith('$') and b[:-1] in tl['otons']:
+            o = tl['otons'][b[:-1]]
+            return o['start'] + o['dur']
+        if re.fullmatch(r'ch\d\d', b):
+            for c in tl['chapters']:
+                if c['id'] == b:
+                    return c['start']
+        seg, _, word = b.partition(':')
+        end = False
+        if seg.endswith('$') and not word:
+            seg, end = seg[:-1], True
+        if seg not in tl['segs']:
+            sys.exit(f'mốc "{b}" ({what}): không có đoạn/tiếng gốc/chương "{seg}"')
+        s = tl['segs'][seg]
+        if not word:
+            return s['start'] + (s['dur'] if end else 0)
+        if word.endswith('$'):
+            word, end = word[:-1], True
+        n = 1
+        if '#' in word:
+            word, n = word.split('#')[0], int(word.split('#')[1])
+        q = rz.norm_word(word)
+        hits = [w for w in s['words'] if rz.norm_word(w['w']).startswith(q)]
+        if len(hits) < n:
+            sys.exit(f'mốc "{b}" ({what}): không thấy từ "{word}" lần {n} trong {seg}. '
+                     f'Từ có: {" ".join(w["w"] for w in s["words"][:40])}')
+        return hits[n - 1]['e' if end else 's']
+
+
+def place(ep, sc, oton):
+    """Xếp đoạn giọng, tiếng gốc, khoảng lặng nối tiếp nhau."""
+    vdir = ep / 'voice'
+    t = T['lead_in']
+    segs, otons, chapters = {}, {}, []
+    first = True
+    for ch in sc['chapters']:
+        if not first:
+            t = grid(t + T['chapter_gap'], up=True)
+        ch_start = None
+        prev = None
+        for it in ch['items']:
+            if it['type'] == 'seg':
+                if prev == 'seg':
+                    t = grid(t + T['seg_gap'], up=True)
+                mp3 = vdir / f"{it['id']}.mp3"
+                wj = rz.load_json(vdir / f"{it['id']}.words.json")
+                if not mp3.exists() or not wj:
+                    sys.exit(f'thiếu giọng hoặc mốc từ của {it["id"]}: chạy voice.py')
+                d = rz.duration(mp3)
+                t = grid(t, up=True)  # đặt đoạn lên lưới khung TRƯỚC khi tính mốc từng từ (cả khi ngay sau tiếng gốc)
+                words = [{'w': w['w'], 's': round(t + w['s'], 3), 'e': round(t + w['e'], 3)}
+                         for w in align_script(rz.seg_text(it), wj['words'])]
+                segs[it['id']] = {'ch': ch['id'], 'start': t, 'dur': round(d, 3), 'file': f'voice/{it["id"]}.mp3',
+                                  'words': words, 'text': rz.seg_text(it)}
+                ch_start = t if ch_start is None else ch_start
+                t += d
+            elif it['type'] == 'oton':
+                o = oton.get(it['id'])
+                if not o:
+                    sys.exit(f'[O-TON {it["id"]}] chưa khai trong oton.yaml')
+                t = grid(t + T['oton_pad'], up=True)
+                otons[it['id']] = {**o, 'start': t, 'dur': float(o['dur'])}
+                ch_start = t if ch_start is None else ch_start
+                t += float(o['dur']) + T['oton_pad']
+            else:
+                t = grid(t + it['sec'], up=True)
+            prev = it['type']
+        chapters.append({'id': ch['id'], 'num': ch['num'], 'title': ch['title'], 'start': round(ch_start or t, 3)})
+        first = False
+    speech_end = grid(t, up=True)
+    return {'segs': segs, 'otons': otons, 'chapters': chapters, 'speech_end': speech_end}
+
+
+def speech_intervals(tl):
+    iv = [[s['start'], s['start'] + s['dur']] for s in tl['segs'].values()]
+    iv += [[o['start'], o['start'] + o['dur']] for o in tl['otons'].values()]
+    return sorted(iv)
+
+
+def srt_time(x):
+    h, r = divmod(x, 3600)
+    m, s = divmod(r, 60)
+    return f'{int(h):02d}:{int(m):02d}:{int(s):02d},{int(round((s - int(s)) * 1000)):03d}'
+
+
+def make_srt(tl):
+    cues = []
+    for s in tl['segs'].values():
+        line, start = [], None
+        for w in s['words']:
+            start = w['s'] if start is None else start
+            line.append(w)
+            txt = ' '.join(x['w'] for x in line)
+            end_sent = re.search(r'[.!?…:]["“]?$', w['w']) and not re.fullmatch(r'\d+\.', w['w'])
+            if len(txt) >= 38 or end_sent or w is s['words'][-1]:
+                cues.append((start, w['e'], txt))
+                line, start = [], None
+    for o in tl['otons'].values():
+        cues.append((o['start'], o['start'] + o['dur'], f"{o['sub']} ({o.get('who', '').split('·')[0].strip()})"))
+    cues.sort()
+    out = []
+    for i, (a, b, txt) in enumerate(cues, 1):
+        out.append(f'{i}\n{srt_time(a)} --> {srt_time(max(b, a + 0.8))}\n{txt}\n')
+    return '\n'.join(out)
+
+
+def mmss(x):
+    x = int(x)
+    return f'{x // 3600}:{x % 3600 // 60:02d}:{x % 60:02d}' if x >= 3600 else f'{x // 60}:{x % 60:02d}'
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('episode')
+    ap.add_argument('--accept-segments', action='store_true', help='đã soát lại mốc sau khi đoạn giọng đổi số')
+    a = ap.parse_args()
+    ep = rz.episode_dir(a.episode)
+    rz.guard(ep)
+    sc = rz.parse_script((ep / 'script.de.md').read_text(encoding='utf-8'))
+    oton = rz.load_yaml(ep / 'oton.yaml')
+    foot = rz.load_yaml(ep / 'footage.yaml')
+    imgs = rz.load_yaml(ep / 'images.yaml')
+    plan = rz.load_json(ep / 'edl.json')
+    if not plan or not plan.get('scenes'):
+        sys.exit('edl.json chưa có cảnh (Pha 1)')
+    tl = place(ep, sc, oton)
+    # mốc trỏ tới đoạn giọng đã đổi số thứ tự (chèn/xóa đoạn văn phía trước) thì báo, không để neo nhầm đoạn
+    fp_old = rz.load_json(ep / 'build' / 'seg_fp.json', {})
+    fp_new = {k: v['text'][:60] for k, v in tl['segs'].items()}
+    used = {str(x).split(':')[0].rstrip('$') for x in __import__('re').findall(r'"(?:at|from|to)":\s*"(ch\d\d_\d+)', (ep / 'edl.json').read_text(encoding='utf-8'))}
+    moved = sorted(k for k in used if k in fp_old and k in fp_new and fp_old[k] != fp_new[k])
+    if moved and not a.accept_segments:
+        sys.exit('đoạn giọng đã đổi nội dung hoặc số thứ tự, mốc trong edl.json có thể neo nhầm: ' + ', '.join(moved)
+                 + '. Sửa mốc cho đúng đoạn mới rồi chạy lại với --accept-segments')
+    bad_src = [f"{k}: src {o.get('src')}" for k, o in tl['otons'].items() if o.get('src') not in foot]
+    if bad_src:
+        sys.exit('tiếng gốc trỏ tới nguồn không có trong footage.yaml: ' + ', '.join(bad_src))
+    A = Anchors(tl)
+    sources_start = grid(tl['speech_end'] + 1.0)
+    end_start = grid(sources_start + T['sources_dur'])
+    # endscreen_dur chỉ đổi trong bản thử dưới 60 giây; tập thật dùng config (15-20 giây), plan_lint báo nếu dưới 15
+    duration = grid(end_start + plan.get('endscreen_dur', T['endscreen_dur']))
+
+    # ---- cảnh ----
+    scenes, cuts, errors = [], [], []
+    raw = plan['scenes']
+    starts = [0.0 if i == 0 else A(s['at'], s['id']) for i, s in enumerate(raw)]
+    for i, (s, st) in enumerate(zip(raw, starts)):
+        en = starts[i + 1] if i + 1 < len(raw) else duration
+        if en - st < 0.5:
+            errors.append(f"{s['id']}: dài {en - st:.2f} s (mốc không tăng dần hoặc quá ngắn)")
+        kind = s['kind']
+        out = {'id': s['id'], 'ch': s.get('ch') or '', 'start': round(st, 3), 'end': round(en, 3), 'kind': kind}
+        for k in ('motion', 'caption', 'fadeIn'):
+            if k in s:
+                out[k] = s[k]
+        label = s.get('label')
+        if kind == 'clip':
+            f = foot.get(s['src'])
+            if not f:
+                errors.append(f"{s['id']}: nguồn {s['src']} không có trong footage.yaml")
+                continue
+            out['src'] = f"clips/{s['id']}.mp4"
+            cuts.append({'id': s['id'], 'src': s['src'], 'file': f['file'], 'in': float(s['in']), 'dur': round(en - st, 3),
+                         'crop_at': f.get('crop_at'), 'speed': s.get('speed', 1.0)})
+        elif kind in ('still', 'doc', 'ai'):
+            ref = s.get('src') or s.get('img')
+            if ref in imgs:
+                out['src'] = f"img/{ref}.png"
+                if imgs[ref].get('kind') == 'photoreal':
+                    label = 'ki'
+            elif ref in foot:
+                out['src'] = f"img/{ref}{rz.Path(foot[ref]['file']).suffix.lower()}"
+            else:
+                errors.append(f"{s['id']}: ảnh {ref} không có trong footage.yaml/images.yaml")
+                continue
+            if 'focus' in s:
+                fo = s['focus']
+                out['focus'] = {**fo, 'at': A(fo['at'], s['id'])}
+        elif kind == 'sabaan':
+            sb = s.get('sabaan') or {}
+            items = []
+            for it in sb.get('items', []):
+                x = {**it, 'src': f"img/{it['img']}.png", 'at': A(it['at'], s['id'])}
+                x.pop('img', None)
+                if 'moveTo' in it:
+                    x['moveTo'] = {**it['moveTo'], 'at': A(it['moveTo']['at'], s['id'])}
+                items.append(x)
+            marks = [{**m, 'at': A(m['at'], s['id'])} for m in sb.get('marks', [])]
+            out['sabaan'] = {'items': items, 'marks': marks}
+        if label:
+            out['label'] = label
+        # ngữ cảnh cho người soi hình: lời đang đọc và năm của sự kiện
+        line = ' '.join(w['w'] for sg in tl['segs'].values() for w in sg['words'] if st <= w['s'] < en)
+        ot = [f"[TIẾNG GỐC {k}: {o['sub']} ({o.get('who', '')})]" for k, o in tl['otons'].items() if st - 0.5 <= o['start'] < en]
+        out['_line'] = (' '.join(ot) + ' ' + line).strip()[:400]
+        out['_year'] = s.get('year', plan.get('year'))
+        out['_src'] = s.get('src') or s.get('img')
+        scenes.append(out)
+    if errors:
+        sys.exit('LỖI kế hoạch cảnh:\n- ' + '\n- '.join(errors))
+
+    # gán chương cho cảnh theo thời gian nếu người lập kế hoạch bỏ trống
+    chs = tl['chapters']
+    for s in scenes:
+        if not s['ch']:
+            s['ch'] = [c for c in chs if c['start'] <= s['start'] + 0.01][-1]['id'] if any(c['start'] <= s['start'] + 0.01 for c in chs) else chs[0]['id']
+
+    cards = [{**{k: v for k, v in c.items() if k != 'at'}, 'at': A(c['at'], 'card')} for c in plan.get('cards', [])]
+    quotes = [{**{k: v for k, v in q.items() if k != 'at'}, 'start': A(q['at'], 'quote')} for q in plan.get('quotes', [])]
+    ep_otons = [{'start': o['start'], 'dur': o['dur'], 'sub': o['sub'], 'who': o.get('who', '')} for o in tl['otons'].values()]
+
+    lines = sorted({f"{f.get('credit') or f.get('archive')}" for f in foot.values() if f.get('credit') or f.get('archive')})
+    # Không có chữ báo giọng tổng hợp/AI trên hình (hiến pháp Điều 3 mục 9): việc đó nói bằng lời và ghi trong mô tả
+    src_lines = ['QUELLEN'] + [f'Bild- und Tonmaterial: {x}' for x in lines] + \
+        ['Musik: YouTube Audio Library', 'Vollständige Quellen in der Videobeschreibung']
+    episode = {
+        'episode': rz.code_of(ep), 'skin': rz.status(ep).get('skin') or 'raumzeugen', 'fps': rz.CFG['render']['fps'], 'width': rz.CFG['render']['width'],
+        'height': rz.CFG['render']['height'], 'duration': duration,
+        'scenes': [{k: v for k, v in s.items() if not k.startswith('_')} for s in scenes],
+        'chapters': [{'id': c['id'], 'num': c['num'], 'title': c['title'], 'start': c['start'], 'titleDur': T['chapter_title_dur']}
+                     for c in chs if c['num'] > 0],
+        'otons': ep_otons, 'cards': cards, 'quotes': quotes,
+        'sources': {'start': sources_start, 'dur': T['sources_dur'], 'lines': src_lines},
+        'endscreen': {'start': end_start}, 'grain': plan.get('grain', 0.06),
+    }
+
+    # ---- âm thanh ----
+    music = []
+    for m in plan.get('music', []):
+        music.append({'file': m['file'], 'from': A(m['from'], 'music'), 'to': A(m.get('to', 'end'), 'music') if m.get('to') != 'video_end' else duration,
+                      'gain_db': m.get('gain_db', rz.CFG['audio']['music_under_voice_db']), 'offset': m.get('offset', 0.0),
+                      'mute': [[A(x[0], 'music.mute'), A(x[1], 'music.mute')] for x in m.get('mute', [])],
+                      'fade_in': m.get('fade_in', 1.5), 'fade_out': m.get('fade_out', 2.0)})
+    audio_plan = {
+        'duration': duration,
+        'voice': [{'file': s['file'], 'start': s['start'], 'dur': s['dur']} for s in tl['segs'].values()],
+        'oton': [{'id': k, 'file': foot[o['src']]['file'], 'in': float(o['in']), 'dur': o['dur'], 'start': o['start'],
+                  'mute_music': o.get('mute_music', True), 'gain_db': o.get('gain_db', 0)} for k, o in tl['otons'].items()],
+        'music': music,
+        'sfx': [{'name': x.get('name'), 'file': x.get('file'), 'start': A(x['at'], 'sfx') + x.get('offset', 0), 'vol': x.get('vol', 0.5)}
+                for x in plan.get('sfx', [])],
+        'bed': [{'name': b.get('name'), 'file': b.get('file'), 'from': A(b['from'], 'bed'), 'to': A(b['to'], 'bed'),
+                 'db': b.get('db', rz.CFG['audio']['bed_db'])} for b in plan.get('bed', [])],
+        'speech': speech_intervals(tl),
+    }
+
+    b = ep / 'build'
+    rz.save_json(b / 'seg_fp.json', fp_new)
+    rz.save_json(b / 'timeline.json', {**tl, 'sources_start': sources_start, 'endscreen_start': end_start, 'duration': duration,
+                                       'scenes_ctx': [{'id': s['id'], 'ch': s['ch'], 'start': s['start'], 'end': s['end'], 'kind': s['kind'],
+                                                       'label': s.get('label'), 'caption': s.get('caption'), 'line': s['_line'],
+                                                       'year': s['_year'], 'src': s['_src']} for s in scenes]})
+    rz.save_json(b / 'episode.json', episode)
+    rz.save_json(b / 'audio_plan.json', audio_plan)
+    rz.save_json(b / 'cuts.json', cuts)
+    (ep / 'goi-dang').mkdir(exist_ok=True)
+    (ep / 'goi-dang' / 'de.srt').write_text(make_srt(tl), encoding='utf-8')
+    chap_txt = '\n'.join(f"{mmss(0 if i == 0 else c['start'])} {c['title'] or 'Prolog'}" for i, c in enumerate(chs))
+    (ep / 'goi-dang' / 'chapters.txt').write_text(chap_txt + '\n', encoding='utf-8')
+    rz.set_status(ep, duration_s=duration, scenes=len(scenes))
+    print(f'{len(scenes)} cảnh, {len(tl["segs"])} đoạn giọng, {len(tl["otons"])} tiếng gốc, dài {mmss(duration)} '
+          f'(lời hết ở {mmss(tl["speech_end"])})\n{chap_txt}')
+
+
+if __name__ == '__main__':
+    main()

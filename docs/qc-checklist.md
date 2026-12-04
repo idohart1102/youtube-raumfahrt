@@ -1,0 +1,65 @@
+# Bảng QC có thang điểm
+Dùng cùng `docs/review-brief.md`. Mỗi mục có điểm tối đa; người chấm trừ điểm theo lỗi và ghi lý do. Ngưỡng nằm ở `core/config.yaml` (mục pass):
+- Chương: từ 85 điểm.
+- Bản cuối: từ 85 điểm, mục tiêu 90.
+- Mọi cổng: 0 lỗi nặng.
+
+Thang trừ chung, áp ở mọi bảng dưới:
+- Mỗi **lỗi nặng** trừ hết điểm của mục đó, và cổng không được ĐẠT dù tổng điểm cao.
+- Mỗi **lỗi nhẹ** trừ 1-3 điểm, tùy mức người xem nhận ra.
+
+## Kịch bản (Neon High, tối đa 3 vòng)
+| Mục | Điểm |
+|---|---|
+| Dữ kiện khớp `facts.md`, không câu nào thiếu căn cứ | 20 |
+| Lời hứa của tiêu đề được trả trước mốc 75%; con số của tiêu đề có trong 60 giây đầu | 15 |
+| Cấu trúc: mở giữa cảnh, thang câu hỏi, cú rẽ, không lặp chương | 20 |
+| Đạo đức: tôn trọng người chết; phê phán khi dính Quốc xã | 10 |
+| Tiếng Đức tự nhiên, đọc thành tiếng trôi chảy | 20 |
+| Điều mới so với video tiếng Đức cùng đề | 10 |
+| Câu nói rõ giọng tổng hợp và ảnh AI tự nhiên | 5 |
+
+## Giọng (Neon High, tối đa 2 vòng)
+| Mục | Điểm |
+|---|---|
+| Tên riêng, số, năm, ngày, giờ đọc đúng và nhất quán | 40 |
+| Không nuốt chữ, lặp chữ, sót câu | 25 |
+| Âm sắc đều, không tiếng thở gắt, không lạc giọng | 20 |
+| Ngữ điệu: câu hỏi, câu chốt, liệt kê | 15 |
+
+## Ảnh ghép (GPT 6.2 sol, mỗi cảnh tối đa 2 lượt trượt)
+Chấm theo từng cảnh, ĐẠT hoặc SỬA; không chấm điểm. Chỉ tiêu: cảnh trượt ở vòng 1 không quá 5%.
+
+## Chương (Neon High, mỗi chương tối đa 2 vòng sửa)
+| Mục | Điểm |
+|---|---|
+| Hình khớp lời, đúng lúc | 25 |
+| Âm thanh: nhạc dưới giọng, tắt đúng chỗ, SFX tiết chế, tiếng gốc rõ | 20 |
+| Chữ trên hình: tên chương, thẻ, nhãn đúng luật, đọc được | 15 |
+| Chuyển động, điểm cắt, không rác tư liệu | 15 |
+| Đúng thời đại, đúng vật | 15 |
+| Giọng đọc đúng | 10 |
+
+## Bản cuối (Neon High, tối đa 2 vòng sửa)
+| Mục | Điểm |
+|---|---|
+| Giữ chân: mở đầu, nhịp, không chỗ muốn tua | 20 |
+| Hình khớp lời, không lặp cảnh | 20 |
+| Âm thanh tổng thể | 15 |
+| Đúng thời đại, nhãn đúng | 15 |
+| Lời hứa của tiêu đề và thumbnail được trả | 15 |
+| Giọng đọc đúng | 10 |
+| Màn hình nguồn có; 15-20 giây cuối trống | 5 |
+
+## Thumbnail (Carbon Med, tối đa 3 vòng; vidIQ chấm bắt buộc, hết credit thì nhắn Sếp nâng gói)
+Theo `title-thumbnail-rules.md`. Đạt khi không vi phạm luật cứng và đọc được ở cỡ 168×94. vidIQ: dưới 80 thì sửa, từ 85 thì dừng.
+
+## Gói đăng (Neon Med)
+| Mục | Điểm |
+|---|---|
+| Dòng đầu mô tả: một cảnh cộng câu hỏi lớn, khớp lời hứa, không lộ cú lật | 25 |
+| Chương cụ thể, mốc khớp bản dựng | 15 |
+| Quellen, Bild- und Tonmaterial, Zitate đủ và đúng | 25 |
+| Transparenz đúng | 15 |
+| Hashtag và tag đúng nội dung, không nhồi | 10 |
+| Tiếng Đức đúng chính tả, lời trung tính với đề nhạy cảm | 10 |

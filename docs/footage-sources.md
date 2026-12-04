@@ -1,7 +1,7 @@
 # Kho tư liệu hợp pháp và cách lấy
 Cập nhật: 2026-12-04. Kênh có kiếm tiền, nên mọi nguồn được xét theo câu hỏi: **dùng thương mại được không?**
 - Bản đầy đủ có link chính sách, mức xác minh và 17 mục chưa xác minh: `research/edit-study-vikonus-2026-12-04/nguon-tu-lieu-hop-phap.md`.
-- Thứ tự ưu tiên: video > ảnh > đồ họa > ảnh AI (9router; không ghi chữ AI trên hình, nói rõ trong mô tả).
+- Thứ tự ưu tiên: video > ảnh > đồ họa > ảnh AI (9router). Nhãn ảnh AI theo hiến pháp Điều 3 mục 3: ảnh AI trông như thật có nhãn nhỏ "KI-Illustration"; luôn nói rõ trong mô tả.
 - Đây là ghi chép nghiên cứu, không phải tư vấn pháp lý.
 
 ## Tầng A: phạm vi công cộng, dùng thoải mái (vẫn ghi nguồn)
@@ -63,8 +63,7 @@ Cập nhật: 2026-12-04. Kênh có kiếm tiền, nên mọi nguồn được x
 - Apollo 13 (kiểm 2026-12-04): images.nasa.gov có 18 video, gồm phóng, họp báo hủy đổ bộ, hạ cánh xuống biển năm 1970. Trên archive.org có băng âm thanh do JSC đăng và bản `Apollo13AudioMix` (Public Domain Mark). Bản C-SPAN phát lại phim "Houston, We've Got a Problem" thì không dùng; lấy bản gốc từ NARA.
 
 ## Quy trình chọn cảnh
-1. Tải nguồn vào `footage-raw/` (đã gitignore). Ghi giấy phép vào bảng nguồn ngay khi tải.
-2. Lọc nguồn thô bằng ảnh ghép khung hình mỗi 15-20 giây. Soát sát từng mốc cắt theo `craft-playbook.md` B.1 (ảnh ghép 1-3 giây quanh mốc cắt). Dò điểm cắt bằng `ffmpeg -vf "select='gt(scene,0.3)',showinfo"`.
-3. Cắt theo câu kịch bản thành `clips/cNN.mp4`, ghi vào `edl.json` (nguồn, mốc vào, độ dài, mô tả).
-4. Kiểm mỗi đoạn bằng 3 khung (đầu, giữa, cuối): không có bảng clapper, không dính chỗ chuyển cảnh, đúng nội dung.
-5. Gemini 4 Neon duyệt bản dựng theo `craft-playbook.md` D (dạng dài cắt 3 đoạn khoảng 9-10 phút, kèm toàn bộ kịch bản). Mẹo kỹ thuật: muốn Gemini nghe được tiếng thì tách file mp3 riêng; chạy headless thì cấp riêng quyền `ffprobe` qua `--settings` và đặt `-p` cuối lệnh.
+Theo tầng thực thi (`docs/pipeline.md` mục 7):
+- Kiểm kê và tải: skill `tu-lieu` (`footage.py add`, `preview`, `probe`).
+- Chọn đoạn cho từng câu trong `edl.json`, cắt, dò viền đen, lọc khung đen và đứng hình: skill `dung-tap` (`timeline.py`, `prep_assets.py`).
+- Soát quanh mốc cắt: ảnh ghép, GPT 6.2 sol soi. Duyệt bản cuối: Neon High, 3 đoạn 480p.

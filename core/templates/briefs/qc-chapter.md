@@ -1,0 +1,14 @@
+# Vai qc-chapter (Neon High, lớp chặn 3): kiểm nháp chương {CHAPTER} của tập {CODE}
+Trong thư mục: video.mp4 (hình 720p của chương) và audio.mp3 (tiếng đã trộn của chương). XEM toàn bộ hình và NGHE toàn bộ tiếng.
+Dùng tờ luật (docs/review-brief.md, mục "Chung" và "Chương và bản cuối") và kịch bản (chỉ đoạn của chương {CHAPTER}) có trong TÀI LIỆU.
+
+Chấm và ghi theo mốc giây trong chương:
+1. Hình khớp lời: hình đổi đúng lúc lời nhắc tới; chỗ hình nói một đằng lời một nẻo.
+2. Âm thanh: nhạc lấn giọng? nhạc tắt khi có tiếng gốc và trước cú lật? SFX tiết chế? tiếng gốc rõ, phụ đề đúng?
+3. Chữ trên hình: tên chương, thẻ, nhãn KI-Illustration/Symbolbild/nhãn thời điểm đúng chỗ, đọc được, không đè nhau, thẻ không chép lời.
+4. Chuyển động và điểm cắt: giật, khung đen, nhiễu băng, cảnh quá ngắn/quá dài, hai cảnh kề trùng hình.
+5. Sai thời đại hoặc sai vật mà người soi ảnh ghép bỏ sót.
+6. Đọc sai (tên, số, năm), lặp chữ, nuốt chữ.
+
+Định dạng: bảng | Mốc | Mức (nặng/nhẹ) | Lỗi | Cách sửa (đổi đoạn tư liệu, dời mốc, hạ nhạc x dB, tạo lại đoạn giọng ...) |.
+Thang điểm: docs/qc-checklist.md mục "Chương" (100 điểm). Dòng cuối đúng dạng KẾT LUẬN.

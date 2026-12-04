@@ -1,0 +1,34 @@
+# Bộ áo theo kênh
+Sếp chốt 2026-12-05: **mỗi kênh trong ngách một bộ áo riêng**, để các kênh không trông như cùng một nơi làm.
+
+## Bộ áo là gì
+- **Phần đổi theo kênh**: bảng màu, font, xử lý màu phim tư liệu, kiểu tên chương, độ hạt phim. Sau này có thể đổi thêm kiểu thẻ và kiểu chuyển cảnh.
+- **Phần giữ chung**: code dựng (`core/remotion/`) và mọi luật nội dung (hiến pháp, sổ tay, luật thẻ).
+- **Cách khai báo**: mỗi bộ áo là một mục trong `core/remotion/src/skins.ts`. Tập chọn bộ áo qua ô `skin` trong `status.yaml`.
+
+## Nhóm luật áp lên mọi bộ áo
+- Nhãn "KI-Illustration" và "Symbolbild" giữ đúng vị trí, cỡ chữ và độ mờ theo hiến pháp Điều 3 mục 3 và `card-rules.md`.
+- Chữ trên thẻ từ 58 px, nhãn từ 24 px. Font phải có giấy phép OFL hoặc tương đương, đủ ä ö ü ß và ngoặc kép „…“.
+- Không dùng màu cam, vàng hổ phách hay khuôn đồ họa của Sternenakte và Tiefe & Ferne.
+
+## Thumbnail theo bộ áo
+- Thumbnail dùng font và màu nhấn của bộ áo; luật bố cục chung theo `title-thumbnail-rules.md`.
+- Bộ áo raumzeugen: Barlow Condensed ExtraBold, trắng cộng xanh băng, đỏ cho nguy hiểm. `render_thumb.py` của skill `dong-goi` hiện chỉ có bộ áo này.
+- Thêm bộ áo mới thì thêm thông số thumbnail vào `render_thumb.py`, cùng lúc với `skins.ts`.
+
+## Danh sách
+| Bộ áo | Kênh | Màu | Font | Trạng thái |
+|---|---|---|---|---|
+| `raumzeugen` | Raumzeugen | nền #05080f, xanh băng #8fd3ff, đỏ #ff5a4f | Barlow Condensed, IBM Plex Sans/Mono/Serif | đang dùng |
+| (kênh 2) | chưa đặt tên | | | chờ Sếp đặt tên kênh |
+| (kênh 3) | chưa đặt tên | | | chờ Sếp đặt tên kênh |
+
+## Quy trình
+1. **Khi chọn đề**, Sếp chọn luôn kênh đích. Kênh đích quyết định bộ áo: `new_episode.py --skin <bộ áo>`.
+2. **Video trong kho** đã mang bộ áo của kênh đích. Muốn đổi kênh thì chỉ được đổi sang kênh cùng bộ áo, hoặc render lại hình với bộ áo khác. Render lại thì làm lại lớp chặn 3 và 4.
+3. **Thêm bộ áo mới**:
+   - Thêm một mục vào `skins.ts`, kèm font mới nếu có (file vào `core/remotion/public/fonts/`, khai trong `fonts.ts`).
+   - Render một tập giả dưới 60 giây.
+   - GPT 6.2 sol soi ảnh ghép xem nhãn có đúng luật không.
+   - Ghi dòng mới vào bảng trên.
+   - Chỉ sửa giữa hai tập (khóa code trong tập).

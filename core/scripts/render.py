@@ -1,0 +1,321 @@
+"""Render hình theo cảnh có cache, ghép chương để kiểm, ghép bản cuối từ cache (bộ máy bản 4, lớp chặn 3 và 4).
+
+  .venv/bin/python core/scripts/render.py E001 --chapter ch03     # render cảnh của chương (thiếu/đổi) → qa/chapters/ch03.mp4 (720p, có tiếng)
+  .venv/bin/python core/scripts/render.py E001 --chapters         # mọi chương
+  .venv/bin/python core/scripts/render.py E001 --final            # ghép bản cuối từ cache + master.wav → render/final.mp4, kiểm chuẩn,
+                                                                  # cắt 3 đoạn 480p cho Neon High (qa/review/part_N.mp4 + .mp3)
+  .venv/bin/python core/scripts/render.py E001 --draft --chapter ch01   # nháp nửa độ phân giải, bỏ cổng ảnh ghép (chỉ để xem thử)
+  thêm --force s012,s013 để render lại cảnh dù băm không đổi
+
+- Mỗi cảnh = một đoạn mp4 không tiếng ở build/chunks/<id>__<mode>_<băm>.mp4. Băm gồm: dữ liệu cảnh, lớp phủ chồng lên
+  cảnh (tên chương, thẻ, phụ đề tiếng gốc, lời trích, màn nguồn), băm file clip/ảnh, code core/remotion/src, bộ áo, thông số.
+  Băm không đổi thì dùng lại: sửa một cảnh chỉ render lại cảnh đó, không bao giờ render lại cả tập.
+- Cổng ảnh ghép (bản thật): cảnh phải có trong qa/sheet_ok.json với đúng h0 hiện tại, và có bản ghi GPT tương ứng trong
+  qa/gpt_review.jsonl, hoặc có dòng ngoại lệ của Opus trong qa/asset_override.md.
+- Âm thanh: build/audio/master.wav (mix_audio.py), trộn liền cả tập; chương lấy đúng lát cắt của bản này.
+"""
+import argparse
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import rz
+
+REM = rz.CORE / 'remotion'
+FPS = rz.CFG['render']['fps']
+AAC = 'aac'  # AAC-LC của ffmpeg đạt 384 kbps stereo theo khuyến nghị YouTube (aac_at của Apple bị trần 320 kbps)
+
+
+def code_sha():
+    files = sorted(f for f in (REM / 'src').rglob('*') if f.is_file())
+    files += [REM / 'render_chunks.mjs'] + sorted((REM / 'public' / 'fonts').glob('*'))
+    return rz.sha(*[f.read_bytes() for f in files])
+
+
+def overlaps(a0, a1, b0, b1):
+    return a0 < b1 and b0 < a1
+
+
+TIME_KEYS = {'start', 'end', 'at', 'from', 'to'}
+
+
+def rel(x, f0):
+    """Quy mọi mốc giây tuyệt đối về mốc tương đối với khung đầu của cảnh (băm cache không đổi khi cả cảnh chỉ dời
+    thời gian, vd sửa một đoạn giọng ở đầu tập). Khung render ra giống hệt vì bộ mẫu chỉ dùng khoảng cách tới mốc."""
+    if isinstance(x, dict):  # mốc → số khung nguyên tương đối (timeline.py đã đưa mọi mốc về lưới khung)
+        return {k: (round(v * FPS) - f0 if k in TIME_KEYS and isinstance(v, (int, float)) else rel(v, f0)) for k, v in x.items()}
+    if isinstance(x, list):
+        return [rel(v, f0) for v in x]
+    return x
+
+
+def plan_chunks(ep, epi, mode):
+    pub = ep / 'build' / 'public'
+    code = code_sha()
+    opts = rz.CFG['render']['draft' if mode == 'draft' else 'final']
+    out = []
+    for s in epi['scenes']:
+        f0, f1 = round(s['start'] * FPS), round(s['end'] * FPS) - 1
+        a, b = s['start'], s['end']
+        over = {
+            'ch': [c for c in epi['chapters'] if overlaps(c['start'], c['start'] + c.get('titleDur', 3.2), a, b)],
+            'cards': [c for c in epi['cards'] if overlaps(c['at'], c['at'] + c['dur'], a, b)],
+            'otons': [o for o in epi['otons'] if overlaps(o['start'], o['start'] + o['dur'], a, b)],
+            'quotes': [q for q in epi.get('quotes', []) if overlaps(q['start'], q['start'] + q['dur'], a, b)],
+            'src': epi['sources'] if overlaps(epi['sources']['start'], epi['sources']['start'] + epi['sources']['dur'], a, b) else None,
+            'end': epi['endscreen']['start'] if b > epi['endscreen']['start'] else None,
+        }
+        assets = [s.get('src')] + [i['src'] for i in (s.get('sabaan') or {}).get('items', [])]
+        ash = [rz.load_json(pub / (x[:-4] + '.json'), {}).get('hash') if x.startswith('clips/') else rz.file_sha(pub / x)
+               for x in assets if x]
+        h = rz.sha(rel(s, f0), rel(over, f0), ash, code, epi.get('skin'), epi.get('grain'), opts, f1 - f0)
+        out.append({'id': s['id'], 'ch': s['ch'], 'from': f0, 'to': f1, 'hash': h,
+                    'out': str(ep / 'build' / 'chunks' / f"{s['id']}__{mode}_{h}.mp4")})
+    return out, opts
+
+
+def sheet_gate(ep, ids):
+    """Cảnh chưa được GPT 6.2 sol duyệt ở ĐÚNG nội dung hiện tại (h0 tính lại từ episode.json và timeline.json hiện tại,
+    không tin manifest cũ)."""
+    import contact_sheet  # noqa: PLC0415
+    ok = rz.load_json(ep / 'qa' / 'sheet_ok.json', {})
+    epi = rz.load_json(ep / 'build' / 'episode.json')
+    ctx = {c['id']: c for c in rz.load_json(ep / 'build' / 'timeline.json')['scenes_ctx']}
+    man = {s['id']: {'h0': contact_sheet.scene_h0(ep, s, ctx[s['id']])} for s in epi['scenes']}
+    gpt = ep / 'qa' / 'gpt_review.jsonl'
+    pages_ok = set()
+    if gpt.exists():
+        for l in gpt.read_text(encoding='utf-8').splitlines():
+            r = json.loads(l)
+            if r.get('mode') == 'sheet':
+                pages_ok.add(r.get('page_sha'))
+    ov = (ep / 'qa' / 'asset_override.md').read_text(encoding='utf-8') if (ep / 'qa' / 'asset_override.md').exists() else ''
+    miss = []
+    for i in ids:
+        cur = (man.get(i) or {}).get('h0')
+        rec = ok.get(i) or {}
+        overridden = re.search(rf'^\|\s*{i}\s*\|\s*{cur}\s*\|', ov, re.M) if cur else None
+        if not cur or ((rec.get('h0') != cur or rec.get('page_sha') not in pages_ok) and not overridden):
+            miss.append(i)
+    return miss
+
+
+def render_chunks(ep, todo, opts):
+    if not todo:
+        return
+    job = {'comp': 'Episode', 'chunks': [{'id': c['id'], 'from': c['from'], 'to': c['to'], 'out': c['out']} for c in todo],
+           'opts': opts, 'publicDir': str(ep / 'build' / 'public'), 'propsFile': str(ep / 'build' / 'episode.json')}
+    (ep / 'build' / 'chunks').mkdir(parents=True, exist_ok=True)
+    for attempt in range(3):
+        pending = [c for c in job['chunks'] if not Path(c['out']).exists()]
+        if not pending:
+            return
+        with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as f:
+            json.dump({**job, 'chunks': pending}, f)
+        r = subprocess.run(['node', 'render_chunks.mjs', f.name], cwd=REM)
+        if r.returncode == 0:
+            return
+        print(f'render_chunks lỗi lần {attempt + 1}, chạy lại phần còn thiếu')
+    sys.exit('render_chunks lỗi 3 lần')
+
+
+def concat(chunks, audio, out, t0, t1, scale=None, crf=None):
+    with tempfile.TemporaryDirectory() as td:
+        lst = Path(td) / 'l.txt'
+        lst.write_text(''.join(f"file '{c['out']}'\n" for c in chunks))
+        vid = Path(td) / 'v.mp4'
+        rz.ff('-f', 'concat', '-safe', 0, '-i', lst, '-c', 'copy', vid)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        vss = t0 - chunks[0]['from'] / FPS  # mốc trong video ghép (âm thanh luôn tính mốc tuyệt đối của tập)
+        if scale:
+            rz.ff('-ss', f'{vss:.3f}', '-t', f'{t1 - t0:.3f}', '-i', vid, '-ss', f'{t0:.3f}', '-to', f'{t1:.3f}', '-i', audio,
+                  '-map', '0:v', '-map', '1:a',
+                  '-vf', f'scale=-2:{scale}', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', crf or 26,
+                  '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out)
+        else:
+            rz.ff('-i', vid, '-ss', f'{t0:.3f}', '-to', f'{t1:.3f}', '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+                  '-c:a', AAC, '-profile:a', 'aac_low', '-b:a', '384k', '-ar', 48000, '-ac', 2, '-movflags', '+faststart',
+                  '-use_editlist', 0, '-video_track_timescale', '15360', '-shortest', out)
+            # Không edit list (khuyến nghị YouTube) thì khung đầu của H.264 có B-frame hiện ở 2 khung (0,067 s) mà tiếng chạy từ 0,
+            # và MP4 không ghi được thời điểm bắt đầu riêng cho tiếng. Chèn đúng khoảng lặng đó vào đầu tiếng (mã hóa lại phần
+            # tiếng từ master) để nội dung tiếng khớp khung đầu. Phép thử 280 đoạn, 2026-12-05.
+            x = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=start_time',
+                                '-of', 'csv=p=0', str(out)], capture_output=True, text=True).stdout.strip().strip(',')
+            v0 = float(x or 0)
+            if v0 > 0.005:
+                tmp = out.with_name(out.stem + '.sync.mp4')
+                ms = round(v0 * 1000)
+                rz.ff('-i', out, '-ss', f'{t0:.3f}', '-to', f'{t1:.3f}', '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+                      '-af', f'adelay={ms}:all=1', '-c:a', AAC, '-profile:a', 'aac_low', '-b:a', '384k', '-ar', 48000, '-ac', 2,
+                      '-movflags', '+faststart', '-use_editlist', 0, '-video_track_timescale', '15360', tmp)
+                tmp.replace(out)
+
+
+def render_check(p, dur):
+    """Kiểm file cuối theo khuyến nghị tải lên của YouTube cho 1080p SDR (support.google.com/youtube/answer/1722171)."""
+    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries',
+                        'stream=codec_name,profile,width,height,r_frame_rate,pix_fmt,field_order,has_b_frames,color_space,'
+                        'color_primaries,color_transfer,bit_rate,sample_rate,channels:format=duration,bit_rate',
+                        '-of', 'json', str(p)], capture_output=True, text=True)
+    d = json.loads(r.stdout)
+    v = next(s for s in d['streams'] if s.get('width'))
+    a = next(s for s in d['streams'] if s.get('sample_rate'))
+    bad = []
+    want = {'codec_name': 'h264', 'profile': 'High', 'pix_fmt': 'yuv420p', 'field_order': 'progressive', 'r_frame_rate': '30/1',
+            'color_space': 'bt709', 'color_primaries': 'bt709', 'color_transfer': 'bt709'}
+    bad += [f'{k} {v.get(k)} (cần {w})' for k, w in want.items() if v.get(k) != w]
+    if (v['width'], v['height']) != (1920, 1080):
+        bad.append(f"khung {v['width']}x{v['height']}")
+    if int(v.get('has_b_frames', 0)) != 2:
+        bad.append(f"B-frame {v.get('has_b_frames')} (cần 2)")
+    # Mức ĐẶT theo khuyến nghị (8 Mbps VBR) nằm ở config; mã hóa VBR chỉ dùng số bit nội dung cần (cảnh tĩnh, khung đen ít hơn).
+    # Thực đo chỉ là lỗi khi thấp bất thường hoặc vượt trần maxRate.
+    vb = int(v.get('bit_rate') or 0) / 1e6
+    if vb < 2.5 or vb > 12.5:
+        bad.append(f'bitrate hình thực đo {vb:.1f} Mbps bất thường (đặt 8 Mbps VBR, trần 12)')
+    # đồng bộ: tiếng phải dài bằng (khung đầu của hình + độ dài hình), tức đã chèn đúng khoảng lặng bù độ trễ B-frame
+    def _q(sel, key):
+        o = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', sel, '-show_entries', f'stream={key}', '-of', 'csv=p=0',
+                            str(p)], capture_output=True, text=True).stdout.strip().strip(',')
+        return float(o or 0)
+    v0, vd, ad = _q('v', 'start_time'), _q('v', 'duration'), _q('a', 'duration')
+    if abs((v0 + vd) - ad) > 0.04:
+        bad.append(f'hình và tiếng lệch {abs((v0 + vd) - ad) * 1000:.0f} ms (khung đầu {v0:.3f} s)')
+    if a.get('codec_name') != 'aac' or a.get('profile') != 'LC' or int(a['sample_rate']) != 48000 or int(a['channels']) != 2:
+        bad.append('âm phải AAC-LC 48 kHz stereo')
+    ab = int(a.get('bit_rate') or 0) / 1e3
+    # mã hóa đặt 384 kbps đúng khuyến nghị; bộ AAC của ffmpeg chỉ dùng số bit nội dung cần (giọng nói, đoạn lặng: đo được
+    # khoảng 245-320 kbps).
+    if ab < 160:
+        bad.append(f'bitrate âm thực đo {ab:.0f} kbps bất thường (đặt 384)')
+    # duyệt các khối cấp đầu: moov phải đứng trước mdat; quét TOÀN BỘ moov tìm edit list (tập 25 phút moov khoảng 1 MB)
+    import struct  # noqa: PLC0415
+    order, moov = [], b''
+    with p.open('rb') as fh:
+        while True:
+            hd = fh.read(8)
+            if len(hd) < 8:
+                break
+            size, typ = struct.unpack('>I4s', hd)
+            hdr = 8
+            if size == 1:
+                size, hdr = struct.unpack('>Q', fh.read(8))[0], 16
+            order.append(typ)
+            if typ == b'moov':
+                moov = fh.read(size - hdr)
+            else:
+                fh.seek(size - hdr, 1)
+            if size == 0:
+                break
+    if b'moov' not in order or (b'mdat' in order and order.index(b'mdat') < order.index(b'moov')):
+        bad.append('moov không ở đầu file (cần fast start)')
+    if b'elst' in moov:
+        bad.append('có edit list (YouTube khuyên không dùng)')
+    kf = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'frame=key_frame', '-read_intervals', '%+6',
+                         '-of', 'csv=p=0', str(p)], capture_output=True, text=True).stdout.split()
+    idx = [i for i, k in enumerate(kf) if k.strip(',') == '1']
+    if len(idx) > 1 and max(b - a_ for a_, b in zip(idx, idx[1:])) > 15:
+        bad.append('GOP dài hơn nửa giây (cần 15 khung ở 30 fps)')
+    got = float(d['format']['duration'])
+    if abs(got - dur) > 0.5:
+        bad.append(f'độ dài {got:.1f} s, cần {dur:.1f} s')
+    return bad, got
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('episode')
+    ap.add_argument('--chapter', default='')
+    ap.add_argument('--chapters', action='store_true')
+    ap.add_argument('--final', action='store_true')
+    ap.add_argument('--draft', action='store_true')
+    ap.add_argument('--force', default='')
+    a = ap.parse_args()
+    ep = rz.episode_dir(a.episode)
+    rz.guard(ep)
+    import sigs  # noqa: PLC0415
+    ok, why = sigs.state(ep, 'plan-lint')
+    if not ok:
+        sys.exit(f'lớp chặn 1 (plan_lint.py) chưa ĐẠT ở bản hiện tại: {why}')
+    epi = rz.load_json(ep / 'build' / 'episode.json')
+    audio = ep / 'build' / 'audio' / 'master.wav'
+    if not audio.exists():
+        sys.exit('chưa có build/audio/master.wav: chạy mix_audio.py')
+    if rz.load_json(ep / 'build' / 'audio' / 'mix.json', {}).get('plan_sha') != rz.file_sha(ep / 'build' / 'audio_plan.json'):
+        sys.exit('master.wav trộn từ kế hoạch âm thanh cũ (đã chạy lại timeline.py): chạy mix_audio.py trước khi render')
+    mode = 'draft' if a.draft else 'final'
+    chunks, opts = plan_chunks(ep, epi, mode)
+    force = set(filter(None, a.force.split(',')))
+    if a.final:
+        sel = chunks
+    elif a.chapters:
+        sel = chunks
+    elif a.chapter:
+        sel = [c for c in chunks if c['ch'] == a.chapter]
+        if not sel:
+            sys.exit(f'không có cảnh nào thuộc {a.chapter}')
+    else:
+        sys.exit('chọn --chapter chNN, --chapters hoặc --final')
+    if not a.draft:
+        miss = sheet_gate(ep, [c['id'] for c in sel])
+        if miss:
+            sys.exit(f'cổng ảnh ghép: {len(miss)} cảnh chưa được GPT 6.2 sol duyệt ở bản hiện tại '
+                     f'({", ".join(miss[:15])}{" …" if len(miss) > 15 else ""}). Chạy contact_sheet.py rồi gpt_review.py sheet.')
+    cuts = {c['id']: {k: c.get(k) for k in ('src', 'in', 'dur', 'speed')} for c in rz.load_json(ep / 'build' / 'cuts.json', [])}
+    stale = [i for i, spec in cuts.items() if i in {c['id'] for c in sel}
+             and rz.load_json(ep / 'build' / 'public' / 'clips' / f'{i}.json', {}).get('spec') != spec]
+    if stale:
+        sys.exit(f'clip trên đĩa cũ hơn kế hoạch ({", ".join(stale[:10])}): chạy prep_assets.py rồi ảnh ghép')
+    todo = [c for c in sel if c['id'] in force or not Path(c['out']).exists()]
+    if a.final and todo:
+        print(f'CẢNH BÁO: bản cuối còn {len(todo)} cảnh chưa có trong cache (chương chưa qua lớp chặn 3?)')
+        sys.exit('bản cuối chỉ ghép từ các chương đã ĐẠT: render và kiểm chương trước (--chapter)')
+    print(f'render {len(todo)}/{len(sel)} cảnh: {", ".join(c["id"] for c in todo) or "(không, dùng cache)"}')
+    render_chunks(ep, todo, opts)
+    for c in sel:  # dọn bản cũ của cùng cảnh
+        for old in (ep / 'build' / 'chunks').glob(f"{c['id']}__{mode}_*.mp4"):
+            if str(old) != c['out']:
+                old.unlink()
+
+    if a.final:
+        for chid in sorted({c['ch'] for c in chunks}):
+            ok, why = sigs.state(ep, f'chapter:{chid}')
+            if not ok:
+                sys.exit(f"chương {chid} chưa ĐẠT lớp chặn 3 ở bản hiện tại ({why}): gemini_run.py --role qc-chapter")
+        out = ep / 'render' / 'final.mp4'
+        concat(chunks, audio, out, 0, epi['duration'])
+        bad, got = render_check(out, epi['duration'])
+        rz.gate_log(ep, 'render-check', 'ĐẠT' if not bad else 'KHÔNG ĐẠT', 'render.py', note='; '.join(bad) or f'{got:.1f} s',
+                    in_sha=sigs.current(ep, 'render-check'))
+        if bad:
+            sys.exit('render_check: ' + '; '.join(bad))
+        rd = ep / 'qa' / 'review'
+        rd.mkdir(parents=True, exist_ok=True)
+        (rd / 'parts.json').unlink(missing_ok=True)
+        n = 3
+        cuts = [round(epi['duration'] * k / n, 2) for k in range(n + 1)]
+        for k in range(n):
+            concat(chunks, audio, rd / f'part_{k + 1}.mp4', cuts[k], cuts[k + 1], scale=480, crf=28)
+            rz.ff('-ss', cuts[k], '-to', cuts[k + 1], '-i', audio, '-c:a', 'libmp3lame', '-b:a', '128k', rd / f'part_{k + 1}.mp3')
+        rz.save_json(rd / 'parts.json', {'final_sha': rz.file_sha(out, 16), 'cuts': cuts, 'ts': rz.now()})
+        rz.set_status(ep, step='6-ban-cuoi')
+        print(f'{out} ({got:.1f} s) + 3 đoạn 480p ở {rd}')
+        return
+
+    chs = sorted({c['ch'] for c in sel}) if (a.chapters or a.chapter) else []
+    for chid in chs:
+        cs = [c for c in chunks if c['ch'] == chid]
+        t0, t1 = cs[0]['from'] / FPS, (cs[-1]['to'] + 1) / FPS
+        out = ep / 'qa' / 'chapters' / (f'{chid}_draft.mp4' if a.draft else f'{chid}.mp4')  # nháp không bao giờ được chấm
+        concat(cs, audio, out, t0, t1, scale=720, crf=24)
+        if not a.draft:
+            rz.save_json(out.with_suffix('.json'), {'sig': sigs.chapter_sig(ep, chid), 'ts': rz.now()})
+        print(f'{out} ({t1 - t0:.1f} s, {len(cs)} cảnh)')
+    rz.set_status(ep, step='4e-chuong')
+
+
+if __name__ == '__main__':
+    main()
