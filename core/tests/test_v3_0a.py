@@ -100,6 +100,10 @@ def t_coverage(e002: Path, tmp: Path):
     want = {'ch03_4', 'ch04_1', 'ch06_5'}
     case('bảng phủ theo câu: bắt Honolulu, Neuseeland, Kasachstan; không báo câu Telstar đúng hình', want <= flagged and 'ch05_1' not in flagged,
          f'bắt {sorted(flagged)}')
+    import names
+    c = names.candidates(ep)
+    case('thử tên: tên trong khối thực thể (Kwajalein, ca G2 E002) tự vào danh sách phải thử', 'Kwajalein' in c and 'Kasachstan' in c,
+         f'{len(c)} tên')
     rows2 = [r.replace('a: sa bàn Johnston, Hawaii, quỹ đạo Thor | minh họa | sa bàn chiều sâu, F02 |', 'a: bản đồ Johnston, Hawaii | minh họa | bản đồ phẳng, F02 |') for r in rows]
     (ep / 'coverage.md').write_text('\n'.join(rows2) + '\n', encoding='utf-8')
     _, _, E2, _ = coverage.check(ep)

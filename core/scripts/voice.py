@@ -80,6 +80,35 @@ def align(files: list[Path], vdir: Path) -> None:
                     str(vdir), *map(str, files)], check=True)
 
 
+def breaths(mp3, words, floor_db=-32.0):
+    """Tiếng thở/âm rác trong khoảng lặng giữa hai từ (luồng v3, G4; E002 qc-voice v1 chê thở gắt ở ch01_4, ch02_4, ch04_3):
+    khoảng >= 0,25 s mà có đoạn 80-450 ms to hơn floor_db. Chỉ đánh dấu nghi cho Neon High, không tự tạo lại."""
+    import numpy as np  # noqa: PLC0415
+    sr = 16000
+    raw = subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-i', str(mp3), '-ac', '1', '-ar', str(sr), '-f', 's16le', '-'],
+                         capture_output=True).stdout
+    x = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+    out = []
+    for w0, w1 in zip(words, words[1:]):
+        g0, g1 = w0['e'] + 0.04, w1['s'] - 0.04
+        if g1 - g0 < 0.25:
+            continue
+        seg = x[int(g0 * sr):int(g1 * sr)]
+        if not len(seg):
+            continue
+        hop = int(0.02 * sr)
+        rms = np.array([np.sqrt(np.mean(seg[i:i + hop] ** 2) + 1e-12) for i in range(0, max(1, len(seg) - hop), hop)])
+        loud = 20 * np.log10(rms) > floor_db
+        run = best = 0
+        for v in loud:
+            run = run + 1 if v else 0
+            best = max(best, run)
+        if 4 <= best <= 22:
+            out.append({'t': round(g0, 2), 'kind': 'tiếng thở/âm rác', 'crit': False, 'script': f"{w0['w']} … {w1['w']}",
+                        'heard': f'{best * 20} ms to hơn {floor_db:.0f} dB trong khoảng lặng'})
+    return out
+
+
 def compare(expected: str, original: str, words: list[dict]):
     """So bản chép Whisper với chữ GỐC của kịch bản (Whisper viết tên theo chính tả gốc, không theo chữ phiên âm
     của từ điển phát âm). Trả (tỉ lệ khớp, danh sách nghi). Tên nghe gần giống (vd Haise/Hayes) tính là khớp nhưng
@@ -261,6 +290,8 @@ def main():
         if ratio < 0.85:
             low.append(s['id'])
         all_sus += [dict(x, seg=s['id']) for x in sus]
+        if rz.v3(ep):
+            all_sus += [dict(x, seg=s['id']) for x in breaths(vdir / f"{s['id']}.mp3", wj['words'])]
 
     # đoạn dưới 85%: tạo lại 1 lần (TTS hỏng), lần thứ hai vẫn dưới thì để Neon High nghe và báo
     if low and not a.check_only and not a.redo:

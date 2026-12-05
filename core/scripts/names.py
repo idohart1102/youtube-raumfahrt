@@ -94,6 +94,12 @@ def candidates(ep: Path) -> dict[str, str]:
                 add(t, line)
     for t in extra_terms(ep):
         add(t, hit(t) or next((l for l in lines if t in l), t))
+    if rz.v3(ep):  # luồng v3 (G1): mọi tên trong khối thực thể của facts.md có mặt trong kịch bản đều phải thử, không chỉ tên Opus chép tay
+        import coverage  # noqa: PLC0415
+        for t in coverage.entities(ep):
+            h = hit(t)
+            if h:
+                add(t, h)
     keys = sorted(found, key=len, reverse=True)  # bỏ tên con chỉ xuất hiện bên trong một tên dài hơn đã có
     out = {}
     for k in keys:
