@@ -316,13 +316,11 @@ Die gespeicherte Ausrichtung ist weg.
 [O-TON o06]
 
 Erstaunlich ist: Genau dieser Fehler war bekannt.
-Am MIT schreibt Margaret Hamilton mit ihrem Team die Software für Apollo.
-Später erzählt sie eine Geschichte aus dieser Zeit.
-Manchmal nimmt sie ihre kleine Tochter Lauren mit ins Labor.
-Lauren spielt am Simulator und ruft mitten im simulierten Flug Programm 01 auf.
-Der Simulator stürzt ab.
-Hamilton will eine Sperre gegen diesen Fehler einbauen.
-Sie darf aber nur einen Hinweis hinzufügen: Programm 01 nicht im Flug wählen.
+Bedient wird der Bordcomputer über eine kleine Tastatur mit Zahlencodes.
+Margaret Hamilton leitet am MIT die Software für Apollo.
+Hamilton erzählt später, dass genau dieser Fehler im Labor schon einmal einen Simulator zum Absturz gebracht hat.
+Die Software ändern darf sie nicht.
+Sie darf nur einen Hinweis in die Unterlagen schreiben: Programm 01 nicht im Flug wählen.
 Jetzt passiert es wirklich, auf dem Rückweg vom Mond.
 
 [RẼ]

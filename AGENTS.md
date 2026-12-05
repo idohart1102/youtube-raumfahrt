@@ -81,6 +81,10 @@
 10. **Đổi `docs/channel-dna.md`, `docs/card-rules.md`, `docs/title-thumbnail-rules.md` hoặc quyết định trong `docs/decisions.md` phải hỏi MrBeast** (MrBeast quyết thay Sếp từ 2026-12-05). Agent không tự đổi.
 11. **Dữ kiện có nguồn, không chép đối thủ.** Mọi lời trích có nguồn trong `facts.md`. Không chép câu và khuôn câu đặc trưng của đối thủ (hiến pháp Điều 3 mục 1 và 8). Kịch bản qua bước kiểm ở `craft-playbook.md` A.1 trước khi chạy TTS.
 12. **Minh bạch về AI**: từ E002, nội dung video (lời đọc, chữ trên hình, nhãn trên hình) **không có bất kỳ câu hay nhãn nào báo AI**, kể cả câu báo ảnh AI và nhãn "KI-Illustration" (Sếp chốt 2026-12-05; E001 giữ nguyên). Việc dùng AI (giọng, ảnh) chỉ ghi ở dòng minh bạch trong mô tả video; ô nhãn nội dung tổng hợp của YouTube khi đăng vẫn bật theo chính sách. Thumbnail không nhãn (hiến pháp Điều 3 mục 9).
+13. **Dọn ngay đồ bị loại** (Sếp duyệt 2026-12-05), để không tràn ổ:
+   - Video, ảnh, âm thanh bị cổng kiểm loại, **đã có bản thay ĐẠT** và không còn trong danh sách cảnh (`edl.json`), `footage.yaml` (đang dùng), `oton.yaml`, `images.yaml` của tập thì xóa ngay ở bước đó, bằng `core/scripts/prune.py <mã>` (chạy thử trước, `--apply` mới xóa).
+   - Trước khi xóa ghi vào nhật ký tập `episodes/<mã>/log.md`: tên file, nguồn hoặc link gốc, lý do loại (máy tự ghi). Trong `footage.yaml`, `images.yaml`, nguồn bị loại **giữ dòng "đã loại"**: ô `rejected:` (lý do) và `deleted:` (ngày), để không tải lại.
+   - Không xóa: cache dựng của cảnh đã ĐẠT hoặc đang dùng, file tập khác đang dùng, thư viện nhạc chung, thứ ngoài thư mục tập. Luật xóa media 12 giờ sau giao kho (`deliver.py --purge-due`) giữ nguyên.
 
 ## Tài liệu
 - **Luật**:

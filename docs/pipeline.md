@@ -143,6 +143,15 @@ Mục tiêu: lỗi bị bắt càng sớm càng rẻ, **không bao giờ render 
    - Không render lại cả tập lần nào.
    - Ghi `time_min`, `rounds`, `tokens_claude`, chi phí (TTS, 9router, vidIQ, GPT).
 8. **Bản nâng cấp** sau tập 1, 3, rồi mỗi 5 tập, dựa trên `status.yaml`, sổ lỗi và số liệu.
+9. **Dọn ngay đồ bị loại** (AGENTS.md luật cứng 13, Sếp duyệt 2026-12-05): chạy `prune.py <mã>` (chạy thử) rồi `prune.py <mã> --apply` ngay sau các cổng có loại file, khi bản thay đã ĐẠT hoặc Opus đã chốt bản thay:
+   - Bước 2a (chọn tư liệu): Opus đánh `rejected: <lý do>` cho nguồn bị loại trong `footage.yaml` (giữ dòng, link gốc), rồi dọn.
+   - Bước 4a (cổng giọng ĐẠT): đoạn giọng thừa không còn trong kịch bản.
+   - Bước 4c (ảnh ghép, ảnh AI): ảnh AI có `rejected:` trong `images.yaml`; clip của cảnh đã bỏ.
+   - Bước 4e (chấm chương): đoạn render cũ của cảnh đã có bản render mới; bản sao gửi người chấm trong `qa/runs/`.
+   - Lệnh chỉ xóa trong thư mục tập, ghi từng file vào `log.md` trước khi xóa. Gắn tự động vào cuối các script ở cửa sổ sửa code kế tiếp (khóa code trong tập, mục 5.4); tới lúc đó người chạy bước gọi tay.
+10. **Bài học E001 cho bước tư liệu và kế hoạch cảnh** (sổ lỗi 41, 43; sổ tay A.8, B.1, D):
+   - Bước 2a: kiểm ngay có hình chuyển động của **nhân vật chính** với giấy phép rõ. Độ dài đoạn kể về một người hoặc vật phải vừa với lượng hình hợp lệ của họ; thiếu hình thì rút đoạn kể ở bước 3, không lấp bằng ảnh lặp.
+   - Bước 3 và 4b: **6 phút đầu** có tiếng gốc hoặc lời nhân chứng sớm (ít nhất 1-2 đoạn); ảnh tĩnh và sa bàn mỗi thứ dùng 1 lần cả tập, không dồn ở đoạn mở. Kiểm tỉ lệ video theo từng đoạn 6 phút, không chỉ cả tập.
 
 ## 7. Tầng thực thi
 Mọi lệnh chạy từ gốc repo: `.venv/bin/python core/scripts/<script>.py`. Cài lần đầu: `uv venv .venv && uv pip install -p .venv/bin/python -r core/requirements.txt`, rồi `npm install` trong `core/remotion`. Skill điều phối là `san-xuat-tap`; mỗi bước có một skill con.

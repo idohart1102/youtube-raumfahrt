@@ -1,31 +1,24 @@
 {
  "s001": {
-  "h0": "c5c7927866bf",
+  "h0": "259e5223ab2b",
   "by": "gpt-6.2-sol",
-  "page_sha": "e93e126bf97b",
-  "ts": "2026-12-05T10:13:24",
-  "note": "Cả bốn khung đúng bối cảnh phòng điều khiển Apollo 8. Thông tin nguồn ghi năm 1968, trong khi lời dẫn nêu cụ thể 00:10 ngày 25/12 tại Houston."
- },
- "s004": {
-  "h0": "e944f025a657",
-  "by": "gpt-6.2-sol",
-  "page_sha": "7123f6422247",
-  "ts": "2026-12-05T08:54:18",
-  "note": "Cả ba khung là phim Apollo 8 quay bề mặt Mặt Trăng, phù hợp với đoạn kể tàu đang khuất sau Mặt Trăng."
+  "page_sha": "d4b4ce2aac75",
+  "ts": "2026-12-05T13:27:42",
+  "note": ""
  },
  "s005": {
-  "h0": "4acd58ed8f3c",
+  "h0": "626b2ece3b6e",
   "by": "gpt-6.2-sol",
-  "page_sha": "7123f6422247",
-  "ts": "2026-12-05T08:54:18",
-  "note": "Khung cuối hơi mờ và ít chi tiết. Hai khung sát điểm cắt với s004 cho thấy địa hình khác nhau."
+  "page_sha": "d4b4ce2aac75",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Khung cuối mờ hơn hai khung đầu, địa hình khó đọc."
  },
  "s007": {
-  "h0": "35b3197e3b5a",
+  "h0": "205382e45d0b",
   "by": "gpt-6.2-sol",
-  "page_sha": "e93e126bf97b",
-  "ts": "2026-12-05T10:13:24",
-  "note": "Nhãn ghi rõ đây là mô-đun LM-3 của Apollo 9, tháng 3/1969, đủ để dùng minh họa. Khung duy nhất còn hai dải đen rộng hai bên."
+  "page_sha": "d4b4ce2aac75",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Khung ảnh tĩnh có hai dải tối rộng hai bên. Nhãn Apollo 9, tháng 3/1969 làm rõ đây là ảnh minh họa cho lời dẫn về Apollo 8."
  },
  "s010": {
   "h0": "a835f873356d",
@@ -42,11 +35,11 @@
   "note": ""
  },
  "s013": {
-  "h0": "80b4cc151cd2",
+  "h0": "202489bc9e04",
   "by": "gpt-6.2-sol",
-  "page_sha": "e93e126bf97b",
-  "ts": "2026-12-05T10:13:24",
-  "note": "Ba khung đầu rất tối, khó đọc địa hình. Lời dẫn đang nói về ảnh AI nên người xem có thể hiểu nhầm đoạn phim lưu trữ đang chiếu là ảnh AI."
+  "page_sha": "330313e8bc7a",
+  "ts": "2026-12-05T13:31:45",
+  "note": "Cả bốn khung là tư liệu bề mặt Mặt Trăng. Đặt dưới câu nói về minh họa AI dễ khiến người xem tưởng đây là ảnh AI."
  },
  "s014": {
   "h0": "008b5c0ce048",
@@ -70,11 +63,11 @@
   "note": "Ba khung cho thấy nhân viên phòng điều khiển. Nhãn Symbolbild và mốc tháng 12/1968 đủ rõ khi lời đọc nói về danh sách lỗi."
  },
  "s020": {
-  "h0": "b36cdeec6009",
+  "h0": "3432353b33c1",
   "by": "gpt-6.2-sol",
-  "page_sha": "eaa6292aa0cd",
-  "ts": "2026-12-05T10:13:24",
-  "note": "Khung 3 có vài đốm đen nhỏ bên trái tháp phóng. Nhãn ghi rõ ngày phóng 21/12/1968."
+  "page_sha": "ff1854145b62",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Ba khung rollout gần như giống nhau. Ảnh ghép chưa đủ để kết luận clip bị đứng hình. Nhãn tháng 10/1968 khớp tư liệu. [NASA](https://www.nasa.gov/image-article/apollo-8-rollout/)"
  },
  "s022": {
   "h0": "5ead37f726fe",
@@ -84,11 +77,11 @@
   "note": "Ba khung cho thấy phòng điều khiển và có nhãn thời điểm. Điểm cắt từ đồ thị ở s021 sang toàn cảnh phòng rõ ràng."
  },
  "s025": {
-  "h0": "9432acb5ccd6",
+  "h0": "eb94f548d90d",
   "by": "gpt-6.2-sol",
-  "page_sha": "ced2e7b5d5cf",
-  "ts": "2026-12-05T10:13:24",
-  "note": "Khung 1–3 minh họa phòng điều khiển Houston, còn lời nói về văn phòng chương trình Apollo. Nhãn đã ghi địa điểm và tháng quay."
+  "page_sha": "dcd568cb3495",
+  "ts": "2026-12-05T14:34:07",
+  "note": ""
  },
  "s033": {
   "h0": "5328ddb19371",
@@ -98,11 +91,11 @@
   "note": "Khung 1–4 dùng phòng điều khiển tháng 12 để minh họa lời dẫn sang tháng 10. Đã có nhãn «Symbolbild» và tháng quay."
  },
  "s035": {
-  "h0": "19999b49a738",
+  "h0": "c30e8288c250",
   "by": "gpt-6.2-sol",
-  "page_sha": "ced2e7b5d5cf",
-  "ts": "2026-12-05T10:13:24",
-  "note": "Khung 1–4 dùng phòng điều khiển tháng 12 để minh họa đoạn Apollo 7 thành công và NASA bật đèn xanh. Đã có nhãn «Symbolbild» và tháng quay."
+  "page_sha": "a5ab897f998b",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Cả 4 khung dùng phòng điều khiển Houston làm hình minh họa, có nhãn «Symbolbild» và ghi tháng 12/1968."
  },
  "s038": {
   "h0": "bc6aa81d37dd",
@@ -112,11 +105,11 @@
   "note": ""
  },
  "s042": {
-  "h0": "b43b127bdc2f",
+  "h0": "121838b1c9d3",
   "by": "gpt-6.2-sol",
-  "page_sha": "6f3a67354d64",
-  "ts": "2026-12-05T10:13:24",
-  "note": "Ba khung là cảnh trong khoang Apollo 8. Chưa xác định được ngày quay từ ảnh ghép, trong khi lời nêu đêm 24/12. Tấm chữ viết tay ở khung đầu nằm trong khoang."
+  "page_sha": "a5ab897f998b",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Cả 3 khung là tư liệu trong khoang Apollo 8. Từ ảnh ghép chỉ xác nhận được tháng 12/1968. Lời đọc nhắc đêm Giáng sinh."
  },
  "s044": {
   "h0": "6d0388a4472e",
@@ -140,11 +133,11 @@
   "note": ""
  },
  "s052": {
-  "h0": "14bd54897b18",
+  "h0": "acc106e54bd5",
   "by": "gpt-6.2-sol",
-  "page_sha": "530267a0bf38",
-  "ts": "2026-12-05T08:28:30",
-  "note": "Cả 3 khung trong khoang khá tối, khó thấy thao tác của phi hành gia."
+  "page_sha": "330313e8bc7a",
+  "ts": "2026-12-05T13:31:45",
+  "note": "Ba khung trong khoang phù hợp với lời giới thiệu nhiệm vụ của phi hành đoàn."
  },
  "s053": {
   "h0": "95caffce17c9",
@@ -161,46 +154,32 @@
   "note": "Các khung cho thấy phi hành gia thao tác trong khoang, nhưng khó nhận ra kính lục phân khi lời nhắc đến nó."
  },
  "s057": {
-  "h0": "83f40b472709",
+  "h0": "0a7b96a724db",
   "by": "gpt-6.2-sol",
-  "page_sha": "d9e462cc2901",
-  "ts": "2026-12-05T10:13:24",
-  "note": "Cả ba khung có một vệt tối nhỏ sát mép phải. Nhãn «Symbolbild» và ngày phóng đã phân biệt đoạn này với hai chuyến bay trước."
+  "page_sha": "a5ab897f998b",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Cả 3 khung đúng Saturn V AS-503 nhưng cắt mất đỉnh tên lửa khi lời nói về chiều cao. Các khung rất giống nhau, ảnh ghép chưa đủ để xác nhận đứng hình."
  },
  "s060": {
-  "h0": "327f457290ea",
+  "h0": "6c191131caab",
   "by": "gpt-6.2-sol",
-  "page_sha": "d9e462cc2901",
-  "ts": "2026-12-05T10:13:24",
-  "note": ""
- },
- "s061": {
-  "h0": "b10e6104b0d1",
-  "by": "gpt-6.2-sol",
-  "page_sha": "f690346e1364",
-  "ts": "2026-12-05T08:28:30",
-  "note": ""
+  "page_sha": "a5ab897f998b",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Cả 3 khung phòng điều khiển có nhãn «Symbolbild». Các góc máy khác với s035 dù cùng nguồn F09."
  },
  "s065": {
-  "h0": "668dd8a12dd5",
+  "h0": "1ee5e00e1fdb",
   "by": "gpt-6.2-sol",
-  "page_sha": "f690346e1364",
-  "ts": "2026-12-05T08:28:30",
-  "note": "Ba khung tên lửa đang bay lên hợp với câu cất cánh. Cuối lời đã bắt đầu chuyển sang đoạn bay quanh Trái Đất."
+  "page_sha": "aa40820aa4f4",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Cả ba khung cho thấy Apollo 8 đang bay lên, phù hợp với lời kể về vụ phóng."
  },
  "s067": {
-  "h0": "b7d75b25d0e9",
+  "h0": "1ae8ea52a4d6",
   "by": "gpt-6.2-sol",
-  "page_sha": "4c2e6d5f1c78",
-  "ts": "2026-12-05T08:28:30",
-  "note": ""
- },
- "s069": {
-  "h0": "e48fd401085a",
-  "by": "gpt-6.2-sol",
-  "page_sha": "d9e462cc2901",
-  "ts": "2026-12-05T10:13:24",
-  "note": ""
+  "page_sha": "703470c50415",
+  "ts": "2026-12-05T15:47:25",
+  "note": "Cả 3 khung là bản đồ phòng điều khiển Houston có nhãn tháng 12/1968. Hình hợp với đoạn giới thiệu Collins làm CAPCOM, rồi giữ qua câu ông bay với Apollo 11 vào tháng 7/1969. [NASA](https://www.nasa.gov/history/50-years-ago-apollo-8-you-are-go-for-tli/), [NASA](https://www.nasa.gov/missions/apollo/apollo-11-mission-overview/)"
  },
  "s070": {
   "h0": "198a6731de10",
@@ -217,67 +196,60 @@
   "note": "Bốn khung cho thấy phi hành đoàn trong khoang Apollo 8. Hình chưa minh họa chi tiết Trái Đất nhỏ dần qua cửa sổ."
  },
  "s073": {
-  "h0": "9b98c4439b33",
+  "h0": "b8f00bf15a06",
   "by": "gpt-6.2-sol",
-  "page_sha": "13c1e3ccfba7",
-  "ts": "2026-12-05T10:13:24",
-  "note": "Cả 4 khung có nhãn mô phỏng 2013. Hình tái dựng Earthrise ngày 24.12.1968 được dùng để minh họa quỹ đạo dự phòng. [NASA SVS](https://svs.gsfc.nasa.gov/4129/)"
+  "page_sha": "aa40820aa4f4",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Bốn khung mô phỏng gần như giống nhau. Ảnh ghép chưa đủ để xác nhận clip bị đứng hình."
  },
  "s074": {
-  "h0": "00458297b6c2",
+  "h0": "e7fb1e5238aa",
   "by": "gpt-6.2-sol",
-  "page_sha": "13c1e3ccfba7",
-  "ts": "2026-12-05T10:13:24",
-  "note": "Ba khung sa bàn có đúng các vật thể, nhưng chưa thấy đường tàu vòng qua Mặt Trăng."
+  "page_sha": "703470c50415",
+  "ts": "2026-12-05T15:47:25",
+  "note": "Khung minh họa thể hiện rõ nguyên lý đường bay tự trở về. Sơ đồ chiếm ít diện tích nên các mũi tên khó đọc."
  },
  "s077": {
-  "h0": "3d8ed55a121a",
+  "h0": "d365e1467fa5",
   "by": "gpt-6.2-sol",
-  "page_sha": "eb4337e1d765",
-  "ts": "2026-12-05T08:54:18",
-  "note": "Ba khung cho thấy một phi hành gia thao tác trong khoang. Từ ảnh ghép chưa xác minh được danh tính hay thời điểm quay để gắn cảnh với lúc Borman bị ốm."
+  "page_sha": "ea1776ed86e3",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Ba khung cận phi hành gia dễ khiến người xem hiểu đây là Borman đúng lúc lời dẫn nhắc đến ông. Ảnh ghép chưa đủ để xác nhận danh tính hay thời điểm quay."
  },
  "s078": {
-  "h0": "b26d47e18ba7",
+  "h0": "3497fdfc82b0",
   "by": "gpt-6.2-sol",
-  "page_sha": "13c1e3ccfba7",
-  "ts": "2026-12-05T10:13:24",
-  "note": "Bốn khung toàn cảnh phòng điều khiển phù hợp làm hình bối cảnh và có nhãn Houston, tháng 12.1968."
+  "page_sha": "ea1776ed86e3",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Bốn khung tối, chủ yếu thấy phi hành gia thao tác trong cabin. Nhãn tháng 12/1968 phù hợp với bối cảnh, còn các triệu chứng chỉ được kể qua lời dẫn."
  },
  "s079": {
-  "h0": "8836f1e5b15e",
+  "h0": "34be4e4cf97c",
   "by": "gpt-6.2-sol",
-  "page_sha": "13c1e3ccfba7",
-  "ts": "2026-12-05T10:13:24",
-  "note": "Bốn khung đúng bối cảnh khoang Apollo 8, nhưng chưa thấy rõ vật thả nổi như lời đọc."
+  "page_sha": "ea1776ed86e3",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Trong bốn khung, phi hành gia chủ yếu cầm đồ bằng tay. Chưa thấy rõ vật thả tự do trôi qua cabin như lời dẫn mô tả."
  },
  "s085": {
-  "h0": "98a9fc4bb8d8",
+  "h0": "0f42031a3a7a",
   "by": "gpt-6.2-sol",
-  "page_sha": "4c35a06f9fb8",
-  "ts": "2026-12-05T08:28:30",
-  "note": ""
+  "page_sha": "2cc34789d3c6",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Ba khung phòng điều khiển phù hợp với lời dẫn về Houston. Ảnh ghép chưa xác định được lúc ghi hình."
  },
  "s090": {
-  "h0": "824ae45758b0",
+  "h0": "6ef496eb0f0b",
   "by": "gpt-6.2-sol",
-  "page_sha": "4c35a06f9fb8",
-  "ts": "2026-12-05T08:28:30",
+  "page_sha": "2eecd12445e1",
+  "ts": "2026-12-05T13:27:42",
   "note": ""
  },
  "s096": {
-  "h0": "8bfffc57e9b1",
+  "h0": "ec2dbc0f478d",
   "by": "gpt-6.2-sol",
-  "page_sha": "efd7833bff02",
-  "ts": "2026-12-05T10:13:24",
+  "page_sha": "bf367c599125",
+  "ts": "2026-12-05T13:27:42",
   "note": ""
- },
- "s097": {
-  "h0": "1ba7dde3c236",
-  "by": "gpt-6.2-sol",
-  "page_sha": "efd7833bff02",
-  "ts": "2026-12-05T10:13:24",
-  "note": "Cả 4 khung đều thấy Trái Đất trong lúc lời báo trước đoạn mất liên lạc sau Mặt Trăng. Cảnh đã có nhãn mô phỏng và bố cục gần trùng s106. [NASA SVS](https://svs.gsfc.nasa.gov/4129/)"
  },
  "s098": {
   "h0": "fb4649cffc41",
@@ -301,11 +273,11 @@
   "note": "Cả ba khung cho thấy đường chân trời Mặt Trăng, nhưng chưa đủ chi tiết để nhận diện ngọn núi Lovell nhắc đến."
  },
  "s101": {
-  "h0": "ea3399934c92",
+  "h0": "6f9b362c6a03",
   "by": "gpt-6.2-sol",
-  "page_sha": "a068f45aa8cd",
-  "ts": "2026-12-05T08:54:19",
-  "note": "Khung 4 gần như tối đen. Các khung mẫu chưa đủ để xác nhận địa hình là Mount Marilyn."
+  "page_sha": "330313e8bc7a",
+  "ts": "2026-12-05T13:31:45",
+  "note": "Bốn khung cho thấy địa hình Mặt Trăng. Chưa xác nhận được Mount Marilyn trong ảnh ghép."
  },
  "s102": {
   "h0": "0ab39bde37fd",
@@ -329,31 +301,17 @@
   "note": "Khung đầu gần trùng khung cuối s103. Đến khung 3 mới thấy rìa Trái Đất nhô lên."
  },
  "s105": {
-  "h0": "d128df4ed6cf",
+  "h0": "3df3fdd75a66",
   "by": "gpt-6.2-sol",
-  "page_sha": "4829ff91e59d",
-  "ts": "2026-12-05T08:28:30",
-  "note": "Ảnh Earthrise AS08-14-2383 đúng với lời kể. Ở lần xuất hiện đầu, nhãn ảnh chưa được khai nên chuyển từ mô phỏng sang ảnh gốc kém rõ."
+  "page_sha": "72142396da20",
+  "ts": "2026-12-05T15:18:29",
+  "note": "Khung tĩnh đúng ảnh Earthrise AS08-14-2383, khớp lời đọc và nhãn. [NASA](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=2383&mission=AS08&roll=14)"
  },
  "s106": {
   "h0": "b69db567e988",
   "by": "gpt-6.2-sol",
   "page_sha": "efd7833bff02",
   "ts": "2026-12-05T10:13:24",
-  "note": ""
- },
- "s110": {
-  "h0": "64c8062cf50f",
-  "by": "gpt-6.2-sol",
-  "page_sha": "38276c4762e1",
-  "ts": "2026-12-05T08:28:30",
-  "note": "Ba khung đầu tập trung vào một người ở phòng điều khiển. Ảnh ghép chưa đủ để xác định ông có phải Joe Laitin."
- },
- "s113": {
-  "h0": "e7e5c435b8c6",
-  "by": "gpt-6.2-sol",
-  "page_sha": "0b80e7e0cf8e",
-  "ts": "2026-12-05T08:54:19",
   "note": ""
  },
  "s115": {
@@ -371,130 +329,109 @@
   "note": ""
  },
  "s117": {
-  "h0": "eaa0a9e949fa",
+  "h0": "17047cfb3ee4",
   "by": "gpt-6.2-sol",
-  "page_sha": "84d76bb674f4",
-  "ts": "2026-12-05T08:54:19",
+  "page_sha": "c59da3a0fd84",
+  "ts": "2026-12-05T13:27:42",
   "note": ""
  },
  "s121": {
-  "h0": "5d282e683873",
+  "h0": "fc297a243a43",
   "by": "gpt-6.2-sol",
-  "page_sha": "efd7833bff02",
-  "ts": "2026-12-05T10:13:24",
+  "page_sha": "38a36974a97a",
+  "ts": "2026-12-05T13:27:42",
   "note": ""
  },
  "s124": {
-  "h0": "b7148001b754",
+  "h0": "94c0a90bd039",
   "by": "gpt-6.2-sol",
-  "page_sha": "5e00ee7ea023",
-  "ts": "2026-12-05T10:13:24",
+  "page_sha": "38a36974a97a",
+  "ts": "2026-12-05T13:27:42",
   "note": ""
  },
  "s125": {
-  "h0": "5e38afd0eb30",
+  "h0": "92976a1c2115",
   "by": "gpt-6.2-sol",
-  "page_sha": "5e00ee7ea023",
-  "ts": "2026-12-05T10:13:24",
-  "note": ""
+  "page_sha": "38a36974a97a",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Cả bốn khung khá tối, khó thấy mặt nhân viên trực."
  },
  "s128": {
-  "h0": "c293d3621ed4",
+  "h0": "1c0d27c90ab7",
   "by": "gpt-6.2-sol",
-  "page_sha": "ed3df549cea3",
-  "ts": "2026-12-05T08:28:30",
-  "note": ""
+  "page_sha": "703470c50415",
+  "ts": "2026-12-05T15:47:25",
+  "note": "Khung đầu chuyển rõ từ toàn cảnh s127 sang cận bàn điều khiển. Từ 4 khung và hồ sơ nguồn F09, chưa xác minh được ngày 25/12/1968 trên nhãn."
  },
  "s131": {
-  "h0": "b9c2c6348f03",
+  "h0": "90ce4e8f95a4",
   "by": "gpt-6.2-sol",
-  "page_sha": "ed3df549cea3",
-  "ts": "2026-12-05T08:28:30",
-  "note": "Cả 4 khung khá tối, nhưng vẫn thấy phi hành gia và nội thất khoang."
+  "page_sha": "6c2b5af925d1",
+  "ts": "2026-12-05T16:29:13",
+  "note": "Khung 1–2 khá tối. Vẫn nhận ra phi hành gia trong khoang Apollo 8, nhưng khó thấy chi tiết các chai được nhắc trong lời."
  },
  "s133": {
-  "h0": "e09920fac3db",
+  "h0": "7a35386bf772",
   "by": "gpt-6.2-sol",
-  "page_sha": "ae3850bdb2ab",
-  "ts": "2026-12-05T08:28:30",
-  "note": ""
+  "page_sha": "9307ddf63c8c",
+  "ts": "2026-12-05T15:18:29",
+  "note": "Hai khung đầu cho thấy phi hành gia thao tác trong khoang, khung cuối mở rộng góc nhìn. Ảnh ghép chưa đủ để xác nhận thao tác gọi nhầm chương trình."
  },
  "s135": {
-  "h0": "afb69c7af805",
+  "h0": "57afc2f951a0",
   "by": "gpt-6.2-sol",
-  "page_sha": "ae3850bdb2ab",
-  "ts": "2026-12-05T08:28:30",
-  "note": ""
+  "page_sha": "6c2b5af925d1",
+  "ts": "2026-12-05T16:29:13",
+  "note": "Khung 1–4 minh họa bối cảnh phòng điều khiển. Nhãn khai ghi ngày 25/12/1968. Ảnh ghép chưa đủ để xác minh ngày quay."
  },
  "s136": {
-  "h0": "46c733ffe05d",
+  "h0": "df5daad72696",
   "by": "gpt-6.2-sol",
-  "page_sha": "ae3850bdb2ab",
-  "ts": "2026-12-05T08:28:30",
-  "note": "Cả bốn khung là cảnh phòng điều khiển. Trang chỉ ghi năm 1968 nên chưa xác định được ngày quay để đối chiếu với đoạn thoại 25.12.1968."
- },
- "s138": {
-  "h0": "7f88426dac23",
-  "by": "gpt-6.2-sol",
-  "page_sha": "ae3850bdb2ab",
-  "ts": "2026-12-05T08:28:30",
-  "note": "Khung 3 nhòe do lia máy. Cảnh phòng điều khiển đã có nhãn «Symbolbild» cho đoạn kể về Lauren."
+  "page_sha": "6c2b5af925d1",
+  "ts": "2026-12-05T16:29:13",
+  "note": "Khung 1 chuyển rõ từ toàn cảnh s135 sang góc gần hơn. Ảnh ghép chưa đủ để xác minh ngày quay hoặc người đang nói trong đoạn liên lạc."
  },
  "s141": {
-  "h0": "43fc0716433a",
+  "h0": "3588aedaf4b6",
   "by": "gpt-6.2-sol",
-  "page_sha": "2ee132b9d7d6",
-  "ts": "2026-12-05T08:54:19",
-  "note": "Khung 2–4 cho thấy phi hành gia thao tác trong khoang. Ảnh ghép chưa đủ rõ để xác nhận Lovell đang ngắm sao."
- },
- "s143": {
-  "h0": "56e6dd5ebf5b",
-  "by": "gpt-6.2-sol",
-  "page_sha": "5cfea2d211a8",
-  "ts": "2026-12-05T08:54:19",
-  "note": "Cả bốn khung là mô phỏng Earthrise của NASA, đã khai nhãn «Simulation: NASA SVS, 2013». [NASA SVS](https://svs.gsfc.nasa.gov/4129/)"
- },
- "s150": {
-  "h0": "4874ff086b95",
-  "by": "gpt-6.2-sol",
-  "page_sha": "8eda6e9c452a",
-  "ts": "2026-12-05T08:54:19",
-  "note": "Bốn khung cho thấy bên trong khoang Apollo 8. Đoạn trích và thông tin nguồn trên trang chưa xác nhận cảnh được quay lúc động cơ đánh lửa."
+  "page_sha": "cdaa699831e5",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Khung 2–3 khá tối, khó nhận ra thao tác ngắm sao. Tư liệu trong khoang phù hợp với nhãn đã khai."
  },
  "s151": {
   "h0": "ec657cec6339",
   "by": "gpt-6.2-sol",
-  "page_sha": "5e00ee7ea023",
-  "ts": "2026-12-05T10:13:24",
-  "note": "Khung 2–3 gần như giống nhau. Ảnh ghép chưa đủ để xác nhận clip bị đứng hình."
+  "page_sha": "f8d460abd236",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Ba khung cho thấy bối cảnh thu hồi Apollo 8. Nhãn «Bergung, 27. Dezember 1968» xác định rõ tư liệu minh họa cho đoạn kể về điện tín sau khi hạ cánh."
  },
  "s154": {
   "h0": "052b54803f86",
   "by": "gpt-6.2-sol",
-  "page_sha": "20db471db0d4",
-  "ts": "2026-12-05T08:28:30",
-  "note": "Khung ảnh Earthrise có dải đệm tối hai bên, nhưng Trái Đất và đường chân trời Mặt Trăng vẫn rõ."
+  "page_sha": "f8d460abd236",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Khung duy nhất dùng đúng ảnh Earthrise được nhắc trong lời. Hai dải tối hai bên lộ rõ trên nền trời đen."
  },
  "s155": {
   "h0": "4cdfa37808ba",
   "by": "gpt-6.2-sol",
-  "page_sha": "8eda6e9c452a",
-  "ts": "2026-12-05T08:54:19",
-  "note": ""
+  "page_sha": "f8d460abd236",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Khung đầu gần trùng bố cục với s154, nhưng đường chân trời nhảy từ nghiêng sang ngang ngay điểm cắt. Nhãn mô phỏng NASA SVS 2013 đã được khai báo. [NASA SVS](https://svs.gsfc.nasa.gov/4129)"
  },
  "s157": {
   "h0": "89890f912a7b",
   "by": "gpt-6.2-sol",
-  "page_sha": "831fcc1f7d46",
-  "ts": "2026-12-05T10:13:24",
-  "note": "Cả 4 khung là nhà gia đình Lovell, đã khai nhãn Symbolbild và ghi năm tư liệu 1968. Cột năm sự kiện ghi 1968 dù lời nói về năm 2025."
+  "page_sha": "e9e03eecf19d",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Cả bốn khung ngôi nhà đã có nhãn Symbolbild và năm 1968. Ô năm sự kiện vẫn ghi 1968 dù lời nói Lovell mất năm 2025."
  },
  "s003": {
-  "h0": "22a22875288c",
+  "h0": "e796c3ee31d9",
   "by": "gpt-6.2-sol",
-  "page_sha": "e93e126bf97b",
-  "ts": "2026-12-05T10:13:24",
-  "note": "Ba khung cho thấy bề mặt Mặt Trăng và nhãn đã ghi Apollo 8, tháng 12/1968. Năm 1969 là năm phát hành phim nguồn."
+  "page_sha": "d4b4ce2aac75",
+  "ts": "2026-12-05T13:27:42",
+  "note": ""
  },
  "s012": {
   "h0": "1a54e8432c7e",
@@ -511,25 +448,25 @@
   "note": "Ảnh đúng mô-đun LM-3. Nhãn Apollo 9, tháng 3/1969 làm rõ thời điểm chụp."
  },
  "s021": {
-  "h0": "e6de006f4761",
+  "h0": "81491554e795",
   "by": "gpt-6.2-sol",
-  "page_sha": "eaa6292aa0cd",
-  "ts": "2026-12-05T10:13:24",
-  "note": "Ba khung đồ thị gần giống nhau. Ảnh ghép chưa đủ để xác nhận cảnh bị đứng hình. Nhãn ghi rõ phòng điều khiển Houston, tháng 12/1968."
+  "page_sha": "dcd568cb3495",
+  "ts": "2026-12-05T14:34:07",
+  "note": "Cả ba khung đều lóa sáng quanh bệ phóng, nhưng vẫn thấy kết cấu tháp. Nhãn đã ghi rõ ngày phóng."
  },
  "s023": {
-  "h0": "fc8305f9b93b",
+  "h0": "523079bdc4de",
   "by": "gpt-6.2-sol",
-  "page_sha": "da9437f7e1a3",
-  "ts": "2026-12-05T08:54:18",
-  "note": "Chân dung đúng George M. Low. Nhãn «Foto: 1970» làm rõ ảnh chụp sau sự kiện tháng 8/1968."
+  "page_sha": "ff1854145b62",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Đúng chân dung George Low, có nhãn «Foto: 1970» cho lời kể năm 1968. Ảnh dọc để nhiều nền tối hai bên."
  },
  "s026": {
-  "h0": "c02fe8354798",
+  "h0": "320c13cb74f4",
   "by": "gpt-6.2-sol",
-  "page_sha": "da9437f7e1a3",
-  "ts": "2026-12-05T08:54:18",
-  "note": "Cả ba khung tối, khó nhận ra Saturn V. Nhãn đã ghi đây là hình minh họa và nêu ngày phóng."
+  "page_sha": "750da4a15211",
+  "ts": "2026-12-05T14:27:11",
+  "note": "Cả ba khung có chuyển động nhẹ và minh họa đúng tàu mẹ Apollo 8. Nhãn đã ghi đây là mô phỏng năm 2013. [NASA SVS](https://svs.gsfc.nasa.gov/4129/)"
  },
  "s030": {
   "h0": "6bff1aa1e9a4",
@@ -581,66 +518,52 @@
   "note": ""
  },
  "s059": {
-  "h0": "065377c71e39",
+  "h0": "32c906b86c81",
   "by": "gpt-6.2-sol",
-  "page_sha": "8d771c8fd5b2",
-  "ts": "2026-12-05T08:54:18",
-  "note": ""
+  "page_sha": "4149a65fc992",
+  "ts": "2026-12-05T15:55:34",
+  "note": "Khung duy nhất có hai dải đen rộng do ảnh gốc khổ dọc. Ảnh đúng cảnh Apollo 6 cất cánh ngày 4/4/1968. [NASA, trang 7](https://www.nasa.gov/wp-content/uploads/2015/05/may_lagniappe_0.pdf?emrc=d1fe7e#page=7)"
  },
  "s066": {
-  "h0": "92de58b9b1f9",
+  "h0": "582275978961",
   "by": "gpt-6.2-sol",
-  "page_sha": "8d771c8fd5b2",
-  "ts": "2026-12-05T08:54:18",
-  "note": ""
- },
- "s068": {
-  "h0": "0f288c7eeec0",
-  "by": "gpt-6.2-sol",
-  "page_sha": "8d771c8fd5b2",
-  "ts": "2026-12-05T08:54:18",
-  "note": "Khung đầu bị lóa, còn ba khung sau thấy rõ phòng điều khiển Houston."
+  "page_sha": "aa40820aa4f4",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Cả ba khung phòng điều khiển phù hợp với lời dẫn về điện đàm từ Houston."
  },
  "s081": {
-  "h0": "792aafdfa398",
+  "h0": "70e4bfacd4ec",
   "by": "gpt-6.2-sol",
-  "page_sha": "13c1e3ccfba7",
-  "ts": "2026-12-05T10:13:24",
-  "note": "Bốn khung cận nhân viên trực phù hợp với câu hỏi về quyết định quay về. Góc máy khác rõ với toàn cảnh s078."
+  "page_sha": "330313e8bc7a",
+  "ts": "2026-12-05T13:31:45",
+  "note": "Bốn khung phòng điều khiển Houston phù hợp để minh họa đoạn cân nhắc có nên quay về."
  },
  "s084": {
-  "h0": "deee7b969b53",
+  "h0": "8ff8cf7b6eb6",
   "by": "gpt-6.2-sol",
-  "page_sha": "19147bacb090",
-  "ts": "2026-12-05T08:54:19",
-  "note": ""
+  "page_sha": "2cc34789d3c6",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Cả bốn khung bề mặt Mặt Trăng phù hợp với lời kể. Ảnh ghép chưa xác định được vòng bay cụ thể."
  },
  "s086": {
-  "h0": "abaaf128e7ff",
+  "h0": "d94affb9ffcd",
   "by": "gpt-6.2-sol",
-  "page_sha": "19147bacb090",
-  "ts": "2026-12-05T08:54:19",
-  "note": "Khung đầu có góc nhìn mặt trăng gần giống khung cuối s084. Ảnh ghép chưa đủ để xác nhận lặp đoạn."
- },
- "s087": {
-  "h0": "7179011963a3",
-  "by": "gpt-6.2-sol",
-  "page_sha": "93c8e892ae82",
-  "ts": "2026-12-05T10:13:24",
-  "note": "Cả bốn khung cho thấy địa hình Mặt Trăng và có nhãn chỉ rõ Apollo 8, tháng 12/1968."
+  "page_sha": "2cc34789d3c6",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Bốn khung địa hình Mặt Trăng phù hợp làm hình nền cho đoạn thoại vô tuyến. Điểm cắt từ Houston sang Mặt Trăng rõ ràng."
  },
  "s089": {
-  "h0": "16733bb544ad",
+  "h0": "6d039b7c586d",
   "by": "gpt-6.2-sol",
-  "page_sha": "9eaf408213e2",
-  "ts": "2026-12-05T08:54:19",
+  "page_sha": "2eecd12445e1",
+  "ts": "2026-12-05T13:27:42",
   "note": ""
  },
  "s091": {
-  "h0": "46cdb2721bb1",
+  "h0": "74bebf06d5c7",
   "by": "gpt-6.2-sol",
-  "page_sha": "9eaf408213e2",
-  "ts": "2026-12-05T08:54:19",
+  "page_sha": "2eecd12445e1",
+  "ts": "2026-12-05T13:27:42",
   "note": ""
  },
  "s092": {
@@ -651,32 +574,32 @@
   "note": "Ba khung địa hình hố va chạm phù hợp với lời dẫn và đã có nhãn Apollo 8, tháng 12/1968."
  },
  "s093": {
-  "h0": "4a7307a2664b",
+  "h0": "a9b1a7552788",
   "by": "gpt-6.2-sol",
-  "page_sha": "9eaf408213e2",
-  "ts": "2026-12-05T08:54:19",
-  "note": ""
+  "page_sha": "2eecd12445e1",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Khung đầu có góc nhìn bề mặt Mặt Trăng rất giống s091. Ảnh ghép chưa đủ để xác nhận lặp đoạn."
  },
  "s094": {
-  "h0": "727e8c7a338b",
+  "h0": "7812582cdf17",
   "by": "gpt-6.2-sol",
-  "page_sha": "93c8e892ae82",
-  "ts": "2026-12-05T10:13:24",
-  "note": "Ba khung bề mặt Mặt Trăng phù hợp với lời chuyển sau cơ động vào quỹ đạo."
+  "page_sha": "2eecd12445e1",
+  "ts": "2026-12-05T13:27:42",
+  "note": ""
  },
  "s095": {
-  "h0": "dadad7a19827",
+  "h0": "e47d7925ee42",
   "by": "gpt-6.2-sol",
-  "page_sha": "9c8985e3c159",
-  "ts": "2026-12-05T08:54:19",
-  "note": "Khung đầu gần trùng bố cục với khung cuối s094, cùng góc nhìn chéo xuống bề mặt Mặt Trăng."
+  "page_sha": "bf367c599125",
+  "ts": "2026-12-05T13:27:42",
+  "note": ""
  },
  "s111": {
-  "h0": "12caf565061a",
+  "h0": "87bde491cd7f",
   "by": "gpt-6.2-sol",
-  "page_sha": "0b80e7e0cf8e",
-  "ts": "2026-12-05T08:54:19",
-  "note": ""
+  "page_sha": "c59da3a0fd84",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Cả bốn khung là phòng điều khiển Houston cùng thời, đã có nhãn Symbolbild khi lời kể về Joe và Christine Laitin."
  },
  "s114": {
   "h0": "600a67530108",
@@ -686,11 +609,11 @@
   "note": "Ba khung đầu có bố cục gần với s108. Ảnh ghép chỉ cho thấy sự tương đồng về góc nhìn."
  },
  "s120": {
-  "h0": "c988e0288d4d",
+  "h0": "c7cb40b70a18",
   "by": "gpt-6.2-sol",
-  "page_sha": "84d76bb674f4",
-  "ts": "2026-12-05T08:54:19",
-  "note": ""
+  "page_sha": "c59da3a0fd84",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Khung đầu nối cùng góc quét với khung cuối s119, địa hình tiếp tục dịch chuyển."
  },
  "s122": {
   "h0": "1f9b4c0b76a2",
@@ -700,81 +623,53 @@
   "note": "Ảnh minh họa NASA dạng dọc có hai dải đen rộng hai bên. Tàu và luồng phụt vẫn nhìn rõ."
  },
  "s126": {
-  "h0": "8b9c0be4afb4",
+  "h0": "f2e8c57fb7cb",
   "by": "gpt-6.2-sol",
-  "page_sha": "5e00ee7ea023",
-  "ts": "2026-12-05T10:13:24",
+  "page_sha": "38a36974a97a",
+  "ts": "2026-12-05T13:27:42",
   "note": ""
  },
  "s127": {
-  "h0": "587190a9cd96",
+  "h0": "d9b23fc15093",
   "by": "gpt-6.2-sol",
-  "page_sha": "6fee42a6c47c",
-  "ts": "2026-12-05T08:54:19",
-  "note": "Khung đầu chuyển sang góc rộng phòng điều khiển, phân biệt rõ với khung cuối s126. Ảnh ghép chưa xác nhận được ngày quay."
+  "page_sha": "703470c50415",
+  "ts": "2026-12-05T15:47:25",
+  "note": "Cả 4 khung toàn cảnh Houston phù hợp để lót tiếng gốc. Ngày quay đoạn F09 này chưa xác minh được, còn cuộc gọi diễn ra ngày 25/12/1968. [NASA](https://www.nasa.gov/history/50-years-ago-apollo-8-in-lunar-orbit/)"
  },
  "s129": {
-  "h0": "493692ca8d67",
+  "h0": "cdd2db339ffd",
   "by": "gpt-6.2-sol",
-  "page_sha": "6fee42a6c47c",
-  "ts": "2026-12-05T08:54:19",
-  "note": "Các khung trong khoang Apollo 8 phù hợp với đoạn kể tàu bắt đầu hành trình về Trái Đất."
- },
- "s130": {
-  "h0": "75d5839bf07b",
-  "by": "gpt-6.2-sol",
-  "page_sha": "6fee42a6c47c",
-  "ts": "2026-12-05T08:54:19",
-  "note": "Khung đầu gần cùng góc với khung cuối s129. Bốn khung chưa cho thấy rõ món gà tây hay chai brandy."
- },
- "s132": {
-  "h0": "d6b0170454d1",
-  "by": "gpt-6.2-sol",
-  "page_sha": "6fee42a6c47c",
-  "ts": "2026-12-05T08:54:19",
-  "note": "Ba khung trong khoang khá tối, chưa đủ rõ để nhận diện Lovell hoặc thao tác với máy tính."
+  "page_sha": "6569d7b98f3f",
+  "ts": "2026-12-05T13:27:42",
+  "note": ""
  },
  "s134": {
-  "h0": "0b08b7dd7e51",
+  "h0": "d733d634b9d4",
   "by": "gpt-6.2-sol",
-  "page_sha": "2ee132b9d7d6",
-  "ts": "2026-12-05T08:54:19",
-  "note": "Ba khung đầu trong khoang Apollo 8 khá tối, khó thấy thao tác khi lời nhắc đến P01."
- },
- "s137": {
-  "h0": "b1b3541431f3",
-  "by": "gpt-6.2-sol",
-  "page_sha": "2ee132b9d7d6",
-  "ts": "2026-12-05T08:54:19",
-  "note": "Ảnh tập mô phỏng hợp lời và có nhãn. Ảnh ghép cho thấy hai dải tối hai bên."
+  "page_sha": "6c2b5af925d1",
+  "ts": "2026-12-05T16:29:13",
+  "note": "Khung 4 chuyển sang phi hành gia giơ một vật trong khoang, liên hệ với lời về Programm 01 khá lỏng."
  },
  "s142": {
-  "h0": "a9d18dae6d61",
+  "h0": "1eedca3bd735",
   "by": "gpt-6.2-sol",
-  "page_sha": "2ee132b9d7d6",
-  "ts": "2026-12-05T08:54:19",
-  "note": "Hình trong khoang phù hợp với đoạn tàu lấy lại định hướng. Khung đầu đổi góc rõ so với khung cuối s141."
+  "page_sha": "6c2b5af925d1",
+  "ts": "2026-12-05T16:29:13",
+  "note": "Khung 1–4 có góc khoang và ô cửa sáng giống cuối s131. Các khung mẫu chưa đủ để kết luận dùng lại cùng đoạn phim."
  },
  "s144": {
-  "h0": "d3923f5ace97",
+  "h0": "46cfdb6f7b64",
   "by": "gpt-6.2-sol",
-  "page_sha": "5cfea2d211a8",
-  "ts": "2026-12-05T08:54:19",
-  "note": "Ảnh tĩnh đúng cảnh Apollo 8 tái nhập ngày 27/12/1968. Hai mép tối làm ảnh hơi nhỏ trong khung. [NASA](https://www.nasa.gov/history/dec-27-1968-apollo-8-returns-from-the-moon/)"
- },
- "s146": {
-  "h0": "109412939138",
-  "by": "gpt-6.2-sol",
-  "page_sha": "5cfea2d211a8",
-  "ts": "2026-12-05T08:54:19",
-  "note": "Ba khung nhìn xuống biển, vật trắng ở đáy khung khó nhận diện. NASA ghi nhận khoang đáp khi trời còn tối. [Báo cáo NASA](https://www.nasa.gov/wp-content/uploads/static/history/afj/ap08fj/pdf/a08-postlaunch-rep.pdf#page=14)"
+  "page_sha": "cdaa699831e5",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Ảnh tái nhập đúng sự kiện và ngày ghi trên nhãn. Hai dải tối hai bên chiếm gần nửa khung. [NASA](https://www.nasa.gov/specials/apollo50th/photos.html)"
  },
  "s147": {
-  "h0": "7923a8eb73a4",
+  "h0": "7737d1252c30",
   "by": "gpt-6.2-sol",
-  "page_sha": "5cfea2d211a8",
-  "ts": "2026-12-05T08:54:19",
-  "note": "Cả bốn khung toàn cảnh tàu sân bay phù hợp với lời kể về USS Yorktown đón phi hành đoàn. [NASA](https://www.nasa.gov/missions/apollo/part-4-apollo-8-the-return/)"
+  "page_sha": "cdaa699831e5",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Bốn khung toàn cảnh tàu sân bay phù hợp với lời giới thiệu USS Yorktown trong đoạn thu hồi. [NASA](https://www.nasa.gov/history/dec-27-1968-apollo-8-returns-from-the-moon/)"
  },
  "s152": {
   "h0": "bbb62c9f89d6",
@@ -784,32 +679,32 @@
   "note": ""
  },
  "s158": {
-  "h0": "945f83a9b16f",
+  "h0": "947913e4e00a",
   "by": "gpt-6.2-sol",
-  "page_sha": "8eda6e9c452a",
-  "ts": "2026-12-05T08:54:19",
-  "note": "Bốn khung chỉ cho thấy địa hình Mặt Trăng. Thông tin nguồn trên trang mới ghi năm 1968, nên chưa xác nhận đoạn quay phía khuất vào ngày 25/12 mà lời dẫn nêu."
+  "page_sha": "e9e03eecf19d",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Cả bốn khung bề mặt Mặt Trăng khá mềm. Dữ liệu trên trang chỉ xác nhận năm quay, còn lời nêu giờ cụ thể sáng 25/12."
  },
  "s159": {
-  "h0": "9b376d92918a",
+  "h0": "3ef7adea1a2c",
   "by": "gpt-6.2-sol",
-  "page_sha": "831fcc1f7d46",
-  "ts": "2026-12-05T10:13:24",
-  "note": ""
+  "page_sha": "9544f4f69ec2",
+  "ts": "2026-12-05T14:16:39",
+  "note": "Cả bốn khung là cảnh phòng điều khiển, phù hợp với nhãn Houston tháng 12/1968 và bối cảnh lời dẫn. Trang chỉ có s159 nên chưa đối chiếu được điểm cắt với cảnh liền kề."
  },
  "s008": {
-  "h0": "e947b8f414b6",
+  "h0": "35278ceab233",
   "by": "gpt-6.2-sol",
-  "page_sha": "599a03b3bb62",
-  "ts": "2026-12-05T09:03:44",
-  "note": "Ảnh và nhãn khớp đoạn kể về Apollo 13. Lovell nằm ngang trong khung, hơi khó nhận diện."
+  "page_sha": "2dfc15095c39",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Ảnh Lovell trong Aquarius khớp lời và nhãn tháng 4/1970. Hai dải đen hai bên khá rộng."
  },
  "s029": {
-  "h0": "2c298d825964",
+  "h0": "471ab653b3fa",
   "by": "gpt-6.2-sol",
-  "page_sha": "599a03b3bb62",
-  "ts": "2026-12-05T09:03:44",
-  "note": "Cả bốn khung cho thấy bề mặt Mặt Trăng, khớp lời đọc."
+  "page_sha": "2dfc15095c39",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Cả bốn khung cho thấy bề mặt Mặt Trăng và có dịch chuyển nhẹ giữa các khung."
  },
  "s064": {
   "h0": "9d94b9502994",
@@ -819,18 +714,18 @@
   "note": "Cả 4 khung cho thấy Saturn V trên bệ. Năm 1969 là năm phát hành phim. Nhãn ghi đúng ngày phóng Apollo 8. [NASA](https://www.nasa.gov/mission/apollo-8/)"
  },
  "s080": {
-  "h0": "d462193063dd",
+  "h0": "bc6d2575c7d5",
   "by": "gpt-6.2-sol",
-  "page_sha": "9f74f0665381",
-  "ts": "2026-12-05T09:03:44",
-  "note": "Cả 3 khung phòng điều khiển Apollo 8 phù hợp với lời chuyển sang Houston."
+  "page_sha": "53d1be845454",
+  "ts": "2026-12-05T17:47:53",
+  "note": ""
  },
  "s123": {
-  "h0": "6d7330a9f996",
+  "h0": "704202a842f4",
   "by": "gpt-6.2-sol",
-  "page_sha": "9f74f0665381",
-  "ts": "2026-12-05T09:03:44",
-  "note": "Cả 4 khung minh họa tàu Apollo 8 bằng mô phỏng có nhãn. Hình cho thấy ngoại cảnh tàu, còn lời mô tả thao tác mở van. [NASA SVS](https://svs.gsfc.nasa.gov/4129/)"
+  "page_sha": "b9fd41961d72",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Cả bốn khung cho thấy bề mặt Mặt Trăng qua cửa sổ. Nhãn ghi tháng 12/1968, còn 1969 là năm ghi cho phim nguồn."
  },
  "s149": {
   "h0": "bf698e483035",
@@ -840,11 +735,11 @@
   "note": "Khung duy nhất đúng là Lovell trong Aquarius. Bản quét xoay ngang và có hai dải đen hai bên. Ngày chụp cụ thể chưa được xác nhận. [Apollo Flight Journal](https://apollojournals.org/afj/ap13fj/photos/59-r.html)"
  },
  "s040": {
-  "h0": "2c1d1e4e1b6d",
+  "h0": "cca7b3a907c7",
   "by": "gpt-6.2-sol",
-  "page_sha": "a3a7468e243e",
-  "ts": "2026-12-05T09:05:46",
-  "note": "Khung duy nhất có hai dải đen hai bên. Nhãn “LM-3 (Apollo 9), März 1969” đã ghi rõ nhiệm vụ và thời điểm của ảnh. [NASA](https://www.nasa.gov/missions/apollo/apollo-9-mission-details/)"
+  "page_sha": "24b39bc0420f",
+  "ts": "2026-12-05T17:47:53",
+  "note": ""
  },
  "s063": {
   "h0": "70c3a7fcdd85",
@@ -861,25 +756,25 @@
   "note": "Ba khung Trái Đất rất giống nhau. Ảnh ghép chưa đủ để kết luận clip bị đứng hình."
  },
  "s046b": {
-  "h0": "f44b692c3901",
+  "h0": "b5e059271c3e",
   "by": "gpt-6.2-sol",
-  "page_sha": "d9e462cc2901",
-  "ts": "2026-12-05T10:13:24",
-  "note": "Ở mép dưới bên phải, gương mặt người thứ hai bị cắt ngang, hơi phân tán chú ý khỏi Anders."
+  "page_sha": "3e2d70da69e3",
+  "ts": "2026-12-05T14:16:39",
+  "note": "Cả bốn khung phù hợp với tư liệu trong khoang Apollo 8. Nhãn ghi chung là phi hành đoàn tháng 12/1968, phù hợp với mức nhận diện từ ảnh ghép."
  },
  "s088": {
-  "h0": "05d15559b89a",
+  "h0": "b18f7e645733",
   "by": "gpt-6.2-sol",
-  "page_sha": "93c8e892ae82",
-  "ts": "2026-12-05T10:13:24",
-  "note": "Cả bốn khung hơi tối, chi tiết bề mặt mờ. Nhãn bề mặt Mặt Trăng phù hợp với hình minh họa cho lời dẫn."
+  "page_sha": "2eecd12445e1",
+  "ts": "2026-12-05T13:27:42",
+  "note": ""
  },
  "s006": {
-  "h0": "ae1755372b73",
+  "h0": "665c78924378",
   "by": "gpt-6.2-sol",
-  "page_sha": "f5e90475e418",
-  "ts": "2026-12-05T10:16:27",
-  "note": "Ba khung địa hình Mặt Trăng phù hợp với nhãn tư liệu Apollo 8 tháng 12/1968. [Hồ sơ phim NARA](https://www.archives.gov/research/motion-pictures/highlights/as-8-dec-1968-earth-views-lunar-surface-interior-spacecraft-activity)"
+  "page_sha": "d4b4ce2aac75",
+  "ts": "2026-12-05T13:27:42",
+  "note": ""
  },
  "s019": {
   "h0": "9513cf3bf860",
@@ -889,31 +784,297 @@
   "note": "Ba khung đầu gần như đứng yên, khung cuối cận hơn rõ rệt. Bản đồ phòng điều khiển chỉ minh họa gián tiếp cho câu về tàu đổ bộ."
  },
  "s082": {
-  "h0": "2c8b218a42e9",
+  "h0": "e2ed6d0e4a77",
   "by": "gpt-6.2-sol",
-  "page_sha": "f5e90475e418",
-  "ts": "2026-12-05T10:16:27",
-  "note": "Bốn khung trong khoang phù hợp với đoạn kể về phi hành đoàn. Điểm cắt sang chân trời Mặt Trăng có bố cục khác rõ. [Hồ sơ phim NARA](https://www.archives.gov/research/motion-pictures/highlights/as-8-dec-1968-earth-views-lunar-surface-interior-spacecraft-activity)"
- },
- "s083": {
-  "h0": "aff06ba84ed0",
-  "by": "gpt-6.2-sol",
-  "page_sha": "f5e90475e418",
-  "ts": "2026-12-05T10:16:27",
-  "note": "Chân trời Mặt Trăng xuất hiện ngay khung đầu, trong khi lời còn kể ba ngày bay tới. Nhãn tháng 12/1968 đã định thời điểm cho tư liệu."
+  "page_sha": "2cc34789d3c6",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Cả bốn khung trong khoang Apollo 8 phù hợp với lời kể về phi hành đoàn tiếp tục chuyến bay."
  },
  "s119": {
-  "h0": "7a36b53210a5",
+  "h0": "c224434fec7a",
   "by": "gpt-6.2-sol",
-  "page_sha": "f5e90475e418",
-  "ts": "2026-12-05T10:16:27",
-  "note": "Bốn khung bề mặt Mặt Trăng có nhãn Apollo 8 tháng 12/1968. Mốc 1969 trên thẻ là năm của phim tổng hợp."
+  "page_sha": "c59da3a0fd84",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Cả bốn khung minh họa bề mặt Mặt Trăng và đã có nhãn Apollo 8, tháng 12/1968."
  },
  "s148": {
   "h0": "c11a810fb21c",
   "by": "gpt-6.2-sol",
-  "page_sha": "f5e90475e418",
-  "ts": "2026-12-05T10:16:27",
-  "note": "Nhãn «Foto: 17. April 1970» định ngày ảnh hậu quả vụ nổ. Trong khung duy nhất, phần mô-đun hư hại sát mép dưới nên hơi khó đọc. [Ảnh NASA](https://www.nasa.gov/image-article/damaged-apollo-13-service-module-april-17-1970/)"
+  "page_sha": "f8d460abd236",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Khung duy nhất có viền tối hai bên. Nhãn khai báo ghi đúng ngày chụp ảnh hậu quả, 17. April 1970. [NASA](https://www.nasa.gov/image-article/damaged-apollo-13-service-module-april-17-1970/)"
+ },
+ "s031": {
+  "h0": "42310002deba",
+  "by": "gpt-6.2-sol",
+  "page_sha": "ff1854145b62",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Cả ba khung là bề mặt Mặt Trăng quay từ Apollo 8 trong lúc lời kể chuyến Zond 5 chở rùa. Nhãn «Mondoberfläche, Apollo 8, Dezember 1968» ghi rõ chuyến bay và thời điểm của hình minh họa. [NASA](https://www.nasa.gov/history/50-years-ago-on-the-way-to-the-moon-0/)"
+ },
+ "s034": {
+  "h0": "0ce7aba45c63",
+  "by": "gpt-6.2-sol",
+  "page_sha": "ff1854145b62",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Ảnh dọc đúng cảnh Apollo 7 phóng ngày 11/10/1968, với ăng-ten bên trái và tháp phục vụ bên phải. Hai bên ảnh có nền tối. [NASA](https://www.nasa.gov/image-article/apollo-7-launches-october-11-1968/)"
+ },
+ "s076": {
+  "h0": "e0554c590703",
+  "by": "gpt-6.2-sol",
+  "page_sha": "ea1776ed86e3",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Cả bốn khung gần như cùng bố cục. Mức thay đổi nhỏ giữa các khung lấy mẫu chưa đủ để kết luận cảnh bị đứng hình. Nhãn đã khai rõ đây là mô phỏng NASA SVS năm 2013."
+ },
+ "s109": {
+  "h0": "6be617110a74",
+  "by": "gpt-6.2-sol",
+  "page_sha": "bf367c599125",
+  "ts": "2026-12-05T13:27:42",
+  "note": ""
+ },
+ "s118": {
+  "h0": "206d59221499",
+  "by": "gpt-6.2-sol",
+  "page_sha": "c59da3a0fd84",
+  "ts": "2026-12-05T13:27:42",
+  "note": "Khung đầu gần trùng bố cục với khung cuối s117 nhưng địa hình đã đổi. Nguồn ghi năm 1968, chưa xác nhận ngày quay 25/12."
+ },
+ "s004": {
+  "h0": "6b0bde7b1c3a",
+  "by": "gpt-6.2-sol",
+  "page_sha": "110e435fb005",
+  "ts": "2026-12-05T13:29:35",
+  "note": "Cả ba khung mặt trăng minh họa bối cảnh mất liên lạc. Nhãn ghi đúng chuyến bay và tháng 12/1968."
+ },
+ "s061": {
+  "h0": "0d9d1effb6af",
+  "by": "gpt-6.2-sol",
+  "page_sha": "110e435fb005",
+  "ts": "2026-12-05T13:29:35",
+  "note": "Cả bốn khung cho thấy phi hành đoàn ra xe vài giờ trước lúc phóng. Lời đọc «kurz vor 8 Uhr morgens» dễ khiến người xem hiểu đây là giờ lên xe. Cảnh đã có nhãn «Symbolbild». [NASA](https://www.nasa.gov/image-article/launch-day/), [nhật ký đếm ngược](https://www.nasa.gov/wp-content/uploads/2026/01/as08-pao.pdf#page=10)"
+ },
+ "s097": {
+  "h0": "02faa0b43fd5",
+  "by": "gpt-6.2-sol",
+  "page_sha": "110e435fb005",
+  "ts": "2026-12-05T13:29:35",
+  "note": "Vùng bề mặt có hình nêm dịch nhẹ qua bốn khung và phù hợp với lời kể về chặng khuất sóng sau Mặt Trăng."
+ },
+ "s113": {
+  "h0": "fc774ff0f16d",
+  "by": "gpt-6.2-sol",
+  "page_sha": "110e435fb005",
+  "ts": "2026-12-05T13:29:35",
+  "note": "Cả bốn khung là phim 16 mm quay trên tàu. Khi lời chuyển sang khán giả truyền hình, người xem có thể tưởng đây là hình của buổi phát sóng."
+ },
+ "s069": {
+  "h0": "15b2bf7681ea",
+  "by": "gpt-6.2-sol",
+  "page_sha": "72142396da20",
+  "ts": "2026-12-05T15:18:29",
+  "note": "Ảnh đúng tầng S-IVB và đúng ngày. Ảnh chụp sau khi tách tầng, còn lời đang kể lần đánh lửa TLI. [NASA](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=2584&mission=AS08&roll=16)"
+ },
+ "s110": {
+  "h0": "00de98df3e30",
+  "by": "gpt-6.2-sol",
+  "page_sha": "98c113c1df7b",
+  "ts": "2026-12-05T15:18:53",
+  "note": "Cả 4 khung bề mặt Mặt Trăng phù hợp với bối cảnh buổi đọc Genesis của Apollo 8. Trang chỉ có một cảnh nên chưa đối chiếu được điểm cắt."
+ },
+ "s137": {
+  "h0": "774c7aa37653",
+  "by": "gpt-6.2-sol",
+  "page_sha": "697b0caab9d1",
+  "ts": "2026-12-05T17:24:19",
+  "note": ""
+ },
+ "s139b": {
+  "h0": "85a646bc28c8",
+  "by": "gpt-6.2-sol",
+  "page_sha": "b9fd41961d72",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Bốn khung là cảnh trong khoang phù hợp với nhãn Apollo 8. Lời đọc giải thích quy định sử dụng Chương trình 01 khi bay."
+ },
+ "s139c": {
+  "h0": "6c17e4e1dbdd",
+  "by": "gpt-6.2-sol",
+  "page_sha": "6e357e353416",
+  "ts": "2026-12-05T17:14:57",
+  "note": "Khung đầu chiếu khoang tàu thật khi lời kể máy mô phỏng gặp lỗi. Nhãn «An Bord von Apollo 8, Dezember 1968» đã ghi rõ bối cảnh tư liệu."
+ },
+ "s138": {
+  "h0": "b76845f0d38f",
+  "by": "gpt-6.2-sol",
+  "page_sha": "b9fd41961d72",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Khung tĩnh đúng bàn phím DSKY và có nhãn Symbolbild. Ảnh ghép cho thấy dải đen hai bên."
+ },
+ "s002": {
+  "h0": "77a920c1f39d",
+  "by": "gpt-6.2-sol",
+  "page_sha": "2dfc15095c39",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Cả ba khung khớp phòng điều khiển Apollo 8. Ảnh ghép chưa đủ để xác định thời điểm mất tín hiệu."
+ },
+ "s015": {
+  "h0": "59ebfc4eeb32",
+  "by": "gpt-6.2-sol",
+  "page_sha": "2dfc15095c39",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Khung 4 đổi đột ngột sang góc rộng, tối và ám màu."
+ },
+ "s027": {
+  "h0": "db589d582f9f",
+  "by": "gpt-6.2-sol",
+  "page_sha": "2dfc15095c39",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Ba khung Trái Đất khớp nhãn Apollo 8. Các khung gần giống nhau, ảnh ghép chưa đủ để kết luận clip đứng hình. [Hồ sơ phim F02 của NARA](https://www.archives.gov/research/motion-pictures/highlights/as-8-dec-1968-earth-views-lunar-surface-interior-spacecraft-activity)"
+ },
+ "s032": {
+  "h0": "db268f8c822b",
+  "by": "gpt-6.2-sol",
+  "page_sha": "24b39bc0420f",
+  "ts": "2026-12-05T17:47:53",
+  "note": ""
+ },
+ "s039": {
+  "h0": "e11298252ce3",
+  "by": "gpt-6.2-sol",
+  "page_sha": "24b39bc0420f",
+  "ts": "2026-12-05T17:47:53",
+  "note": ""
+ },
+ "s047": {
+  "h0": "4954309f4025",
+  "by": "gpt-6.2-sol",
+  "page_sha": "24b39bc0420f",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Khung Lovell nằm ngang và có viền tối hai bên. Bản quét tư liệu xoay 90° với nóc khoang ở bên trái. [Danh mục Apollo 13, AS13-59-8484](https://apollojournals.org/afj/ap13fj/photos/59-r.html)"
+ },
+ "s055": {
+  "h0": "54e53551b924",
+  "by": "gpt-6.2-sol",
+  "page_sha": "65e4a8c65fbd",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Khung 3–4 khá tối, khó thấy thao tác trên bảng điều khiển."
+ },
+ "s056": {
+  "h0": "920af98e373d",
+  "by": "gpt-6.2-sol",
+  "page_sha": "65e4a8c65fbd",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Khung 1–4 cho thấy đúng Saturn V AS-503. Nhãn tháng 10 phân biệt tư liệu với ngày lên tàu 21/12 trong lời đọc. [NASA](https://www.nasa.gov/history/50-years-ago-apollo-8-rolls-out-to-the-pad/)"
+ },
+ "s062": {
+  "h0": "cabc3c72a3df",
+  "by": "gpt-6.2-sol",
+  "page_sha": "65e4a8c65fbd",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Khung 1–4 là hình minh họa từ phòng điều khiển, có nhãn Houston và ngày 21/12/1968 trong khi phát tiếng đếm ngược từ Kennedy."
+ },
+ "s068": {
+  "h0": "cbe067257891",
+  "by": "gpt-6.2-sol",
+  "page_sha": "65e4a8c65fbd",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Khung 1–4 dễ tạo cảm giác người cầm mic đang nói đúng câu cấp phép TLI. Ảnh ghép chưa đủ để xác nhận hình và tiếng trùng thời điểm. [NASA](https://www.nasa.gov/history/50-years-ago-apollo-8-you-are-go-for-tli/)"
+ },
+ "s072": {
+  "h0": "9b5e1199755c",
+  "by": "gpt-6.2-sol",
+  "page_sha": "65e4a8c65fbd",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Khung tĩnh đúng chủ thể, nhưng nền hai bên lệch sắc đen làm lộ mép ảnh. NASA ghi ngày chụp AS08-16-2593 là 22/12/1968. [NASA](https://science.nasa.gov/earth/earth-observatory/earth-viewed-by-apollo-8-36019/)"
+ },
+ "s075": {
+  "h0": "b98734183d81",
+  "by": "gpt-6.2-sol",
+  "page_sha": "65e4a8c65fbd",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Khung 1–3 dùng góc nhìn rìa Trái Đất từ Apollo 8 làm nền cho lời giải thích quỹ đạo quay về tự do. [NARA](https://www.archives.gov/research/motion-pictures/highlights/as-8-dec-1968-earth-views-lunar-surface-interior-spacecraft-activity)"
+ },
+ "s083": {
+  "h0": "678420b55bc4",
+  "by": "gpt-6.2-sol",
+  "page_sha": "53d1be845454",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Khung 3 có thêm một vệt cong màu cam sát mép dưới, dễ gây phân tâm."
+ },
+ "s087": {
+  "h0": "9c1e1b091391",
+  "by": "gpt-6.2-sol",
+  "page_sha": "53d1be845454",
+  "ts": "2026-12-05T17:47:53",
+  "note": ""
+ },
+ "s107": {
+  "h0": "fa8fb8a9b75c",
+  "by": "gpt-6.2-sol",
+  "page_sha": "53d1be845454",
+  "ts": "2026-12-05T17:47:53",
+  "note": ""
+ },
+ "s112": {
+  "h0": "91653c17602d",
+  "by": "gpt-6.2-sol",
+  "page_sha": "53d1be845454",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Cả 4 khung minh họa bằng bề mặt Mặt Trăng có nhãn. Chi tiết bản văn trên giấy chống cháy chỉ có trong lời đọc."
+ },
+ "s130": {
+  "h0": "d92e4e4388c0",
+  "by": "gpt-6.2-sol",
+  "page_sha": "b9fd41961d72",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Bốn khung cho thấy sinh hoạt trong khoang. Chưa xác nhận được các gói đồ là bữa Giáng sinh hoặc đoạn phim được quay ngày 25/12."
+ },
+ "s132": {
+  "h0": "17f5175a7fca",
+  "by": "gpt-6.2-sol",
+  "page_sha": "b9fd41961d72",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Ba khung trong khoang khá tối, khó nhận diện Lovell hay thao tác trên máy tính."
+ },
+ "s139": {
+  "h0": "e298d708fc4b",
+  "by": "gpt-6.2-sol",
+  "page_sha": "b9fd41961d72",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Ảnh huấn luyện mô phỏng năm 1968 có nhãn Symbolbild phù hợp. Ảnh ghép cho thấy dải đen hai bên."
+ },
+ "s140": {
+  "h0": "d8195b71c2e3",
+  "by": "gpt-6.2-sol",
+  "page_sha": "cdaa699831e5",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Cả ba khung cho thấy sinh hoạt trong khoang Apollo 8, phù hợp với nhãn tháng 12/1968."
+ },
+ "s143": {
+  "h0": "c1915c42c81b",
+  "by": "gpt-6.2-sol",
+  "page_sha": "cdaa699831e5",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Khung 1–3 dùng góc khoang gần giống s141. Cảnh minh họa bối cảnh trên tàu trong khi lời kể chuyển sang công việc của nhóm dưới đất."
+ },
+ "s146": {
+  "h0": "a13b6ec078a2",
+  "by": "gpt-6.2-sol",
+  "page_sha": "cdaa699831e5",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Trong ba khung lấy mẫu, vật thể trắng khó nhận diện và chưa thấy rõ khoảnh khắc khoang chạm nước."
+ },
+ "s153": {
+  "h0": "1e42262819af",
+  "by": "gpt-6.2-sol",
+  "page_sha": "f8d460abd236",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Khung 2 bị mép cửa sổ che một phần tàu. Cảnh USS Yorktown có nhãn ngày nhưng liên hệ lỏng với lời về tạp chí TIME."
+ },
+ "s156": {
+  "h0": "b06bff132b02",
+  "by": "gpt-6.2-sol",
+  "page_sha": "e9e03eecf19d",
+  "ts": "2026-12-05T17:47:53",
+  "note": "Cả bốn khung là tư liệu Mặt Trăng đã ghi tháng 12/1968. Ô năm sự kiện ghi 1968, trong khi lời đang nhắc các năm mất."
  }
 }

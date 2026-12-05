@@ -1,5 +1,6 @@
 # Đề xuất luật "Dọn ngay đồ bị loại" (2026-12-05)
 Sếp duyệt nội dung qua MrBeast ngày 2026-12-05. Bộ lọc quyền tự động của Claude Code chặn agent ghi vào các file luật, nên đoạn dưới đây chờ Sếp dán vào (hoặc cho phép agent ghi). Lệnh dọn `core/scripts/prune.py` đã có.
+**Đã chèn 2026-12-05** vào AGENTS.md (luật cứng 13), docs/pipeline.md (mục 6 điều 9-10), skill tu-lieu, giong, dung-tap (thư mục thật `.agents/skills`, `.claude/skills` là liên kết).
 
 ## 1. `AGENTS.md`, mục "Luật cứng": chèn sau luật 12
 ```

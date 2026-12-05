@@ -14,6 +14,7 @@ Bộ mẫu: `core/remotion/` (bộ áo theo kênh, `docs/bo-ao.md`). Hợp đồ
    - Nhạc đổi bài ở cú rẽ (2,5-3 phút một bài), `mute` khoảng 1 giây trước cú lật lớn. SFX tiết chế, tiếng nền dưới đoạn lặng.
    - Cảnh 3-6 giây ở đoạn kịch tính, 6-10 giây ở đoạn giải thích. Mở mỗi chương bằng cảnh tư liệu đủ dài cho tên chương (3,2 giây).
    - Tư liệu sai vật hoặc sai ngày: `label: "symbolbild"` hoặc `caption: "Foto: 17. April 1970"`.
+   - **6 phút đầu** (bài học E001, sổ lỗi 41, 43): tiếng gốc sớm; mỗi ảnh tĩnh hoặc sa bàn dùng 1 lần cả tập, không dồn ảnh tĩnh ở đoạn mở (tỉ lệ video tính theo từng đoạn 6 phút, không chỉ cả tập).
 2. `HANDOFF.md`: chỗ dùng ảnh AI và lý do, cảnh khó, nhạc theo cú rẽ.
 3. `timeline.py <mã>` rồi `plan_lint.py <mã>` (**lớp chặn 1**). Sửa tới khi ĐẠT.
 
@@ -36,3 +37,4 @@ Bộ mẫu: `core/remotion/` (bộ áo theo kênh, `docs/bo-ao.md`). Hợp đồ
     - Sửa cảnh, render lại riêng chương đó, chấm lại.
     - Kiểm chương nào ngay khi chương đó xong, không đợi cả tập.
 11. 3 tập đầu: Opus chốt mắt đủ ảnh ghép của mọi chương.
+12. **Dọn** (AGENTS.md luật cứng 13): sau khi ảnh ghép ĐẠT, sau mỗi lượt render lại chương và sau khi chương ĐẠT: `prune.py <mã>` rồi `--apply`. Xóa clip của cảnh đã bỏ, đoạn render cũ khi cảnh đã có bản mới, ảnh AI có `rejected:`, bản sao gửi chấm trong `qa/runs/`. Không đụng cache cảnh đang dùng.

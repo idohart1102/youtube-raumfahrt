@@ -17,6 +17,6 @@ Tiêu đề: „Apollo 8: Warum zu Weihnachten 1968 kein Rettungsboot mitflog“
 
 **7. Động cơ (đỉnh)**: 0:10 ngày 25/12, đốt về Trái Đất hơn 3 phút 20 giây, không có gì thay thế được, nhiên liệu tự bốc cháy, chỉ cần hai van mở. Houston chỉ biết qua giờ tín hiệu trở lại. Đúng giờ. Lovell: "Xin thông báo: có ông già Noel" (tiếng gốc). Kết thúc giả.
 
-**8. Một phím bấm nhầm**: Chiều Giáng sinh, Lovell bấm nhầm P01, máy tính tưởng tàu còn ở Florida (tiếng gốc). Con gái Margaret Hamilton từng gây đúng lỗi này trên máy mô phỏng; bà chỉ được ghi chú cảnh báo. Lovell ngắm sao căn lại (trả chi tiết chương 2). Hamilton mất tháng 9/2026. Đáp biển 27/12, USS Yorktown.
+**8. Một phím bấm nhầm**: Chiều Giáng sinh, Lovell bấm nhầm P01, máy tính tưởng tàu còn ở Florida (tiếng gốc). Margaret Hamilton (trưởng bộ phận phần mềm MIT): theo lời bà kể sau này, lỗi này từng làm sập máy mô phỏng trong phòng thí nghiệm; bà không được sửa phần mềm, chỉ được ghi vào tài liệu cảnh báo "không chọn P01 khi đang bay". Lovell ngắm sao căn lại (trả chi tiết chương 2). Hamilton mất tháng 9/2026. Đáp biển 27/12, USS Yorktown.
 
 **9. Điều còn lại**: Apollo 13 năm 1970 mới có "xuồng cứu sinh". Bức điện vô danh "các anh đã cứu năm 1968", TIME chọn họ là nhân vật của năm, lời Anders: đi để khám phá Mặt Trăng, nhưng điều quan trọng nhất khám phá được là Trái Đất. Ba người đều đã mất, Lovell là người cuối (8/2025). Kết: trở lại khoảnh khắc mở đầu, động cơ đánh lửa, ba người về nhà.

@@ -17,3 +17,4 @@ Thông số: `core/config.yaml` mục voice, căn cứ ở `docs/voice-konrad.md
    - Lỗi ngẫu nhiên (lặp, nuốt chữ): `--redo <đoạn>`.
    - Không tạo lại cả tập.
 4. Ghi lỗi đọc mới vào `docs/error-log.md`.
+5. **Dọn** (AGENTS.md luật cứng 13): khi cổng giọng ĐẠT, `prune.py <mã>` rồi `--apply` để xóa đoạn giọng thừa không còn trong kịch bản. Đoạn tạo lại ghi đè tại chỗ nên không để lại bản cũ.

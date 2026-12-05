@@ -20,6 +20,9 @@ Luật: hiến pháp Điều 3 mục 2, 3, 5; `docs/footage-sources.md`; sổ ta
 5. **Opus xem bảng tổng**:
    - Đủ khoảng 80% video cho nhóm độ dài của tập (khoảng 200-400 cảnh không lặp cho tập 22-27 phút, sổ tay B.1). Thiếu thì tìm thêm. Vẫn thiếu thì Opus tự hạ nhóm độ dài; nhóm 15-20 phút vẫn không đủ thì trả đề về MrBeast (`docs/pipeline.md` mục 0).
    - Ghi kết luận vào `log.md`.
+   - **Nhân vật chính có hình chưa** (bài học E001, sổ lỗi 41): kiểm có hình chuyển động của nhân vật chính với giấy phép rõ. Độ dài đoạn kể về họ phải vừa với lượng hình hợp lệ; thiếu thì báo bước kịch bản rút đoạn đó, không lấp bằng ảnh lặp.
+   - **Tiếng gốc cho 6 phút đầu** (sổ lỗi 43): đánh dấu trong `oton.yaml` ít nhất 1-2 đoạn tiếng gốc hoặc lời nhân chứng dùng được sớm.
+   - Nguồn bị loại (sai ngày, sai vật, hỏng, trùng): **giữ dòng** trong `footage.yaml`, thêm `rejected: <lý do>`; khi đã có nguồn thay đạt thì `prune.py <mã>` (chạy thử) rồi `--apply` để xóa file, máy ghi `deleted:` và dòng nhật ký (AGENTS.md luật cứng 13).
 6. **Ảnh AI** chỉ khi thật sự không có tư liệu: khai trong `images.yaml` (kind, prompt, refs, facts, year) rồi `gen_images.py <mã>`.
    - Photoreal bắt buộc có ảnh tham chiếu thật. Ảnh tham chiếu là vật hoặc nơi liên quan; nếu đã có ảnh thật của đúng cảnh thì dùng ảnh thật.
    - Tiếp theo: `gpt_review.py asset <mã>`.

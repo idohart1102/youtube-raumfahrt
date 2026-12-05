@@ -22,3 +22,10 @@ ai03:
   facts: [F14]
   year: 1968
   size: 1024x1024
+ai06:
+  kind: illustration
+  prompt: "Clean technical diagram of a free-return trajectory: Earth on the left, the Moon on the right, a single smooth figure-eight shaped path: the outbound branch leaves Earth on the upper side and runs to the lower side of the Moon, swings counter-clockwise around the far (right) side of the Moon, and the return branch runs from the upper side of the Moon back to the lower side of Earth, the two branches crossing once between Earth and Moon; three small arrowheads all pointing consistently along this single direction of travel; no labels, no text; dark navy background with faint grid."
+  refs: [media/ref/free-return-nasa-1968.jpg]
+  facts: [F14]
+  year: 1968
+  size: 1536x1024

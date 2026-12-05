@@ -1,0 +1,31 @@
+### Báo cáo kiểm nháp chương `ch01` — Tập E001 (*Ein Plan im August*)
+
+Đã xem toàn bộ hình ảnh [video.mp4](file:///Users/admin/IDOHART%20UNIVERSE/projects/youtube/8.%20niche%20Raumfahrt/episodes/E001_apollo8-weihnachten/qa/runs/qc-chapter_ch01_20261205-143512/video.mp4) (1280×720, 30 fps, 163,70 giây) và nghe toàn bộ âm thanh [audio.mp3](file:///Users/admin/IDOHART%20UNIVERSE/projects/youtube/8.%20niche%20Raumfahrt/episodes/E001_apollo8-weihnachten/qa/runs/qc-chapter_ch01_20261205-143512/audio.mp3) (48 kHz, 163,73 giây), đối chiếu với kịch bản chương 1 (`[KAPITEL: Ein Plan im August]`) và tờ luật.
+
+#### 1. Bảng lỗi theo mốc giây
+
+| Mốc | Mức (nặng/nhẹ) | Lỗi | Cách sửa |
+|---|---|---|---|
+| 00:00–00:02 | Nhẹ | Nhãn `Symbolbild / NASA-Pressekonferenz, 1968` hiện cùng lúc ngay sát dưới tiêu đề chương `KAPITEL 1 – Ein Plan im August`, chữ bị tối mờ và hơi rối góc dưới trái. | Trễ thời điểm hiện nhãn nguồn sang 00:03 (sau khi tiêu đề chương tắt) hoặc tăng độ tương phản nền cho nhãn. |
+| 00:00–00:06 | Nhẹ | Lời mở chương nhắc đến Trung tâm Vũ trụ Kennedy và tàu đổ bộ `LM-3`, nhưng 6 giây đầu lại chiếu cảnh họp báo với bảng vẽ quỹ đạo (dù có nhãn `Symbolbild`), chưa khớp bối cảnh nhà xưởng/KSC. | Đổi đoạn 00:00–00:05 sang cảnh toàn cảnh KSC/xưởng lắp ráp tàu đổ bộ, hoặc đẩy cảnh `LM-3` vào sớm hơn khi lời vừa nhắc `"erste Mondfähre"`. |
+| 00:12–00:22 | Nhẹ | Lời kể về kỹ sư kiểm định `LM-3` và danh sách hơn 100 lỗi phần cứng ở Florida, nhưng dùng 3 cảnh phòng điều khiển Houston (`00:12`, `00:15`, `00:17` – gồm cả màn hình radar quỹ đạo) nên minh họa còn gượng. Ngoài ra cảnh `00:17` bỏ mất dòng `Symbolbild` dù dùng cùng loại tư liệu với `00:12` và `00:15`. | Nếu có tư liệu kiểm định phần cứng/tàu đổ bộ trong xưởng thì thay ít nhất cảnh `00:17`; nếu giữ tư liệu Houston thì thêm `Symbolbild` nhất quán cho cảnh `00:17` (và các cảnh dùng minh họa khác thời điểm như `00:32`, `00:50`, `01:25`, `01:30`, `01:32`, `02:22`). |
+| 00:37–00:49 | Nhẹ | Ảnh chân dung tĩnh của George Low giữ nguyên gần 13 giây (vượt ngưỡng 12 giây), gây chùng nhịp. | Cắt bớt hoặc xen một ảnh/tư liệu phụ (ví dụ ảnh George Low làm việc, bản vẽ Apollo hoặc cảnh Houston) từ khoảng 00:44 (khi nhắc đến Viên/di cư sang Mỹ). |
+| 01:04–01:05 | Nhẹ | Khi lời đọc nhấn mạnh `"Sondern bis zum Mond."`, hình vẫn giữ góc nhìn Trái Đất (và sang `01:06` tiếp tục là mây Trái Đất), chưa đổi sang hình Mặt Trăng kịp lúc. | Dời điểm cắt sang hình Mặt Trăng hoặc chuẩn bị chuyển cảnh sớm hơn nếu muốn nhấn câu chốt trước điểm rẽ. |
+| 01:05–01:06 | Nhẹ | Tại dấu `[RẼ]` trước câu `"Der Vorschlag ist kühn."`, nhạc nền chạy đều không có nhịp lắng/ngắt nhẹ để tách ý. | Hạ nhẹ nhạc nền khoảng 3–4 dB hoặc tạo khoảng lặng ngắn 0,5 giây ở 01:05 trước khi vào đoạn phân tích rủi ro. |
+| 01:18–01:29 | Nhẹ | Lời kể về tàu Liên Xô `Sond 5` (tháng 9/1968) chở rùa bay vòng quanh Mặt Trăng, nhưng cả 12 giây chỉ dùng 2 cảnh bề mặt Mặt Trăng của `Apollo 8` (tháng 12/1968); cảnh `01:25` bỏ mất chữ `Symbolbild`. | Bổ sung ảnh tư liệu hợp pháp của `Zond 5` / sơ đồ quỹ đạo hoặc tối thiểu thống nhất gắn `Symbolbild` cho cả `01:25–01:29`. |
+| 01:30–02:26 | Nhẹ | Tần suất quay lại phòng điều khiển Houston quá dày (tổng cộng 11 lần cắt rải khắp chương: `00:12`, `00:15`, `00:17`, `00:32`, `00:50`, `01:30`, `01:32`, `01:36`, `01:49`, `01:53`, `02:22`); tuy không trùng clip nhưng làm motif hình ảnh bị đơn điệu. | Thay 2–3 cảnh Houston (như `01:49–01:56` đoạn Apollo 7 thành công, hoặc `02:22–02:26` đoạn kết ý) bằng tư liệu bay của Apollo 7 hoặc xưởng/tài liệu liên quan. |
+| 02:03 | Nhẹ | Mở đầu cảnh sa bàn là nền lưới tối trống vật thể gần 1 giây trước khi tàu CSM hiện vào ở `02:04`. | Cho mô hình tàu CSM xuất hiện sớm hơn ngay từ đầu cảnh `02:03` để tránh cảm giác màn hình tối trống. |
+| 02:06–02:15 | Nhẹ | Sa bàn `LTA-B` đặt đúng vị trí sau động cơ SPS, thẻ chữ rõ ràng không chép lời, nhưng ô nét đứt hoàn toàn trống rồi hiện dấu `X` đỏ — dễ gây hiểu nhầm vị trí đó bỏ trống hoàn toàn thay vì đang mang khối đối trọng kim loại `LTA-B` nặng 9 tấn. | Vẽ thêm khối hình học đơn giản (màu xám/đất sét) đại diện khối đối trọng `LTA-B` bên trong ô nét đứt khi nhắc `"Testkörper ... LTA-B"` và `"Ballast"`, chỉ đánh dấu gạch chéo/loại bỏ cho yếu tố sự sống/động cơ. |
+
+#### 2. Đánh giá chi tiết theo 6 tiêu chí (Thang 100 điểm)
+
+| Mục | Điểm | Nhận xét |
+|---|---|---|
+| Hình khớp lời, đúng lúc | 20/25 | Các mốc chính khớp tốt (`LM-3`, `Saturn V AS-503`, `George Low`, mô phỏng tàu mẹ CSM, `Apollo 7`, ảnh tổ bay `12. November`, cảnh phóng `Saturn V`, ảnh `Training 1968`). Còn vài đoạn dùng cảnh phòng điều khiển hoặc Mặt Trăng chung chung (`00:12–00:22`, `01:18–01:29`) và sa bàn `LTA-B` chưa thể hiện hình khối đối trọng. |
+| Âm thanh: nhạc dưới giọng, tắt đúng chỗ, SFX tiết chế, tiếng gốc rõ | 19/20 | Chương không có tiếng gốc (`[O-TON]`). Nhạc nền cân bằng tốt, nằm dưới giọng hoàn toàn, không lấn giọng, không có SFX lố kiểu trailer, kết chương gọn. Chỉ thiếu nhịp lắng nhẹ tại điểm `[RẼ]` (`01:05`). |
+| Chữ trên hình: tên chương, thẻ, nhãn đúng luật, đọc được | 13/15 | Tiêu đề chương và thẻ `LTA-B` (`Ballast statt Mondfähre · ca. 9 t`) dễ đọc trên màn hình nhỏ, không chép lời. Mọi tư liệu khác ngày/năm đều có nhãn thời điểm hoặc `Simulation` đầy đủ (không thiếu nhãn bắt buộc). Chỉ cần khắc phục độ mờ của nhãn ở `00:00–00:02` và thống nhất việc dùng chữ `Symbolbild`. |
+| Chuyển động, điểm cắt, không rác tư liệu | 12/15 | Không có khung đen rác, nhiễu băng VHS, logo đài, viền đen 4:3 hay trùng lặp clip. Trừ điểm do ảnh George Low dài ~13 giây (`00:37–00:49`), nhịp trống đầu sa bàn (`02:03`) và dùng quá nhiều cảnh phòng điều khiển Houston (11 cảnh). |
+| Đúng thời đại, đúng vật | 15/15 | Chuẩn xác: đúng tàu `LM-3` (ghi rõ Apollo 9, 3/1969), đúng tên lửa `Saturn IB` cho Apollo 7, đúng `Saturn V AS-503` cho Apollo 8, đúng nhân vật George Low và tổ bay Apollo 8, không lọt thiết bị sai thời đại. |
+| Giọng đọc đúng | 10/10 | Khớp 100% kịch bản chương 1, không nuốt chữ, không lặp chữ. Phát âm chuẩn tên riêng (`George Low`, `Houston`, `Kennedy Space Center`, `LM-3`, `LTA-B`, `Sond 5`), số lượng (`1.400`, `384.000`), ngày tháng năm kiểu Đức và ngữ điệu câu hỏi tự nhiên. |
+
+KẾT LUẬN: ĐẠT; ĐIỂM: 89; LỖI NẶNG: 0

@@ -41,3 +41,69 @@
 | s112 | 5f2fe26cc412 | Opus, phương án A Sếp duyệt 2026-12-05: cảnh hết lượt soi, đã sửa theo góp ý |
 | s139 | feea2f577bf0 | Opus, phương án A Sếp duyệt 2026-12-05: phim trên tàu minh họa chuyện máy mô phỏng (cùng loại thao tác bàn phím) |
 | s156 | b06bff132b02 | Opus, phương án A Sếp duyệt 2026-12-05: cảnh hết lượt soi, đã sửa theo góp ý |
+| s002 | 77a920c1f39d | Opus, MrBeast giao giữ E001: nội dung cảnh không đổi, chỉ đổi độ dài theo giọng mới (Hiuston, ch03_3) |
+| s008 | 35278ceab233 | Opus, MrBeast giao giữ E001: nội dung cảnh không đổi, chỉ đổi độ dài theo giọng mới (Hiuston, ch03_3) |
+| s015 | a3312638c038 | Opus, MrBeast giao giữ E001: nội dung cảnh không đổi, chỉ đổi độ dài theo giọng mới (Hiuston, ch03_3) |
+| s027 | db589d582f9f | Opus, MrBeast giao giữ E001: nội dung cảnh không đổi, chỉ đổi độ dài theo giọng mới (Hiuston, ch03_3) |
+| s056 | 920af98e373d | Opus, MrBeast giao giữ E001: nội dung cảnh không đổi, chỉ đổi độ dài theo giọng mới (Hiuston, ch03_3) |
+| s072 | 9b5e1199755c | Opus, MrBeast giao giữ E001: nội dung cảnh không đổi, chỉ đổi độ dài theo giọng mới (Hiuston, ch03_3) |
+| s075 | b98734183d81 | Opus, MrBeast giao giữ E001: nội dung cảnh không đổi, chỉ đổi độ dài theo giọng mới (Hiuston, ch03_3) |
+| s080 | bc6d2575c7d5 | Opus, MrBeast giao giữ E001: nội dung cảnh không đổi, chỉ đổi độ dài theo giọng mới (Hiuston, ch03_3) |
+| s108 | 47ed30d39e57 | Opus, MrBeast giao giữ E001: nội dung cảnh không đổi, chỉ đổi độ dài theo giọng mới (Hiuston, ch03_3) |
+| s112 | 91653c17602d | Opus, MrBeast giao giữ E001: nội dung cảnh không đổi, chỉ đổi độ dài theo giọng mới (Hiuston, ch03_3) |
+| s123 | 6c825a5bac2e | Opus, MrBeast giao giữ E001: nội dung cảnh không đổi, chỉ đổi độ dài theo giọng mới (Hiuston, ch03_3) |
+| s140 | 008f60682ca2 | Opus, MrBeast giao giữ E001: nội dung cảnh không đổi, chỉ đổi độ dài theo giọng mới (Hiuston, ch03_3) |
+| s037 | bffedf0c5c2a | Opus, MrBeast giao giữ E001: sa bàn LTA-B: không có bản vẽ LTA-B có giấy phép; sa bàn cho thấy chỗ trống của tàu đổ bộ, thẻ ghi LTA-B |
+| s068 | 3ddaebd5b296 | Opus, MrBeast giao giữ E001: lóe sáng nhẹ ở điểm cắt |
+| s069 | 23a9ab2242bd | Opus, MrBeast giao giữ E001: tranh NASA 1968 khổ 4:3, viền hai bên |
+| s083 | 678420b55bc4 | Opus, MrBeast giao giữ E001: xé hình nhẹ 1 khung |
+| s087 | 9c1e1b091391 | Opus, MrBeast giao giữ E001: chuyển sáng ở điểm cắt, lỗi nhẹ |
+| s130 | d92e4e4388c0 | Opus, MrBeast giao giữ E001: minh họa trong khoang, có nhãn thời điểm |
+| s132 | 17f5175a7fca | Opus, MrBeast giao giữ E001: minh họa trong khoang, có nhãn thời điểm |
+| s146 | b0973e1accdd | Opus, MrBeast giao giữ E001: phim vớt thật ngày 27/12, có nhãn |
+| s015 | 59ebfc4eeb32 | Opus, MrBeast giao giữ E001: sửa theo Neon High chương v2 (đổi tư liệu đúng vật/nhãn thời điểm hoặc sa bàn hình số 8) |
+| s074 | e6db7df665b8 | Opus, MrBeast giao giữ E001: sửa theo Neon High chương v2 (đổi tư liệu đúng vật/nhãn thời điểm hoặc sa bàn hình số 8) |
+| s139 | f26159b8c896 | Opus, MrBeast giao giữ E001: sửa theo Neon High chương, nội dung đúng vật/nhãn |
+| s160 | 36bd44c1a0a5 | Opus, MrBeast giao giữ E001: nền đen màn hình kết (hiến pháp Điều 7a) |
+| s137 | bcbbff471805 | Opus, theo MrBeast (lỗi minh họa được ghi ngoại lệ): không có ảnh hay phim Margaret Hamilton/MIT có giấy phép rõ; dùng tư liệu Apollo 8 có nhãn thời điểm |
+| s143 | c0b2d3194d0d | Opus, theo MrBeast (lỗi minh họa được ghi ngoại lệ): không có ảnh hay phim Margaret Hamilton/MIT có giấy phép rõ; dùng tư liệu Apollo 8 có nhãn thời điểm |
+| s072 | 559dd178e8dc | Opus, MrBeast giao giữ E001: sửa theo Neon High chương lượt cuối (đổi tư liệu đúng vật, có nhãn thời điểm) |
+| s123 | 704202a842f4 | Opus, MrBeast giao giữ E001: sửa theo Neon High chương lượt cuối (đổi tư liệu đúng vật, có nhãn thời điểm) |
+| s137 | 181fd1ffa271 | Opus, MrBeast giao giữ E001: sửa theo Neon High chương lượt cuối (đổi tư liệu đúng vật, có nhãn thời điểm) |
+| s139 | 39faa2b64c79 | Opus, MrBeast giao giữ E001: sửa theo Neon High chương lượt cuối (đổi tư liệu đúng vật, có nhãn thời điểm) |
+| s140 | 7ad4a50dcaad | Opus, MrBeast giao giữ E001: sửa theo Neon High chương lượt cuối (đổi tư liệu đúng vật, có nhãn thời điểm) |
+| s143 | 6ab75e772ed5 | Opus, MrBeast giao giữ E001: sửa theo Neon High chương lượt cuối (đổi tư liệu đúng vật, có nhãn thời điểm) |
+| s138 | bc5455ad5e6b | Opus, theo MrBeast: không có tư liệu Hamilton/MIT có giấy phép; cảnh trong khoang Apollo 8 có nhãn thời điểm |
+| s072 | bd63757b6034 | Opus, MrBeast giao giữ E001: sửa theo Neon High chương (tư liệu/minh họa đúng vật, có nhãn) |
+| s139 | 9adfb7196445 | Opus, MrBeast giao giữ E001: sửa theo Neon High chương (tư liệu/minh họa đúng vật, có nhãn) |
+| s140 | 1cade98f9831 | Opus, MrBeast giao giữ E001: sửa theo Neon High chương (tư liệu/minh họa đúng vật, có nhãn) |
+| s138 | 75bb9fc89291 | Opus, theo MrBeast (lỗi minh họa ghi ngoại lệ): ảnh buồng mô phỏng Apollo 1968 minh họa câu về máy mô phỏng; không có ảnh MIT/Hamilton có giấy phép |
+| s068 | cbe067257891 | Opus, MrBeast quyết: ảnh thật đúng vật / đổi đoạn bỏ khung lóe |
+| s139 | ad5a1c1b8008 | Opus, MrBeast quyết luật cũ ch08: đổi đoạn khoang tàu đúng lời (ngắm sao, bỏ bìa HOME MOVIES) |
+| s140 | 637f759807de | Opus, MrBeast quyết luật cũ ch08: đổi đoạn khoang tàu đúng lời (ngắm sao, bỏ bìa HOME MOVIES) |
+| s143 | 07715fecc550 | Opus, MrBeast quyết luật cũ ch08: đổi đoạn khoang tàu đúng lời (ngắm sao, bỏ bìa HOME MOVIES) |
+| s137 | 06f98961e457 | Opus, MrBeast phương án A: chỉ đổi nhãn đồng nhất/độ dài theo giọng MIT mới, nội dung không đổi |
+| s138 | b0e7b44332d6 | Opus, MrBeast phương án A: chỉ đổi nhãn đồng nhất/độ dài theo giọng MIT mới, nội dung không đổi |
+| s139 | 72f6ae153754 | Opus, MrBeast phương án A: chỉ đổi nhãn đồng nhất/độ dài theo giọng MIT mới, nội dung không đổi |
+| s140 | b3cf6f8a4cc7 | Opus, MrBeast phương án A: chỉ đổi nhãn đồng nhất/độ dài theo giọng MIT mới, nội dung không đổi |
+| s143 | 4b47e82fb5ee | Opus, MrBeast phương án A: chỉ đổi nhãn đồng nhất/độ dài theo giọng MIT mới, nội dung không đổi |
+| s146 | a13b6ec078a2 | Opus, MrBeast phương án A: chỉ đổi nhãn đồng nhất/độ dài theo giọng MIT mới, nội dung không đổi |
+| s153 | 607aa3ff77a5 | Opus, MrBeast phương án A: chỉ đổi nhãn đồng nhất/độ dài theo giọng MIT mới, nội dung không đổi |
+| s156 | 4189249aae57 | Opus, MrBeast phương án A: chỉ đổi nhãn đồng nhất/độ dài theo giọng MIT mới, nội dung không đổi |
+| s137 | 1d4dc3eb5f2a | Opus, MrBeast phương án B: ảnh DSKY NASA / buồng mô phỏng có nhãn Symbolbild (luật cứng 2: không có tư liệu Hamilton/MIT có giấy phép rõ ở Đức) |
+| s138 | b43e04e0ccfa | Opus, MrBeast phương án B: ảnh DSKY NASA / buồng mô phỏng có nhãn Symbolbild (luật cứng 2: không có tư liệu Hamilton/MIT có giấy phép rõ ở Đức) |
+| s139 | 43852df0cec5 | Opus, MrBeast phương án B: ảnh DSKY NASA / buồng mô phỏng có nhãn Symbolbild (luật cứng 2: không có tư liệu Hamilton/MIT có giấy phép rõ ở Đức) |
+| s137 | bbbd5637c656 | Opus, MrBeast lối thoát ch08: dựng lại theo lời mới (ảnh DSKY/buồng mô phỏng có Symbolbild, phim thật 12/1968) |
+| s138 | 18662f0056e0 | Opus, MrBeast lối thoát ch08: dựng lại theo lời mới (ảnh DSKY/buồng mô phỏng có Symbolbild, phim thật 12/1968) |
+| s139 | c250319d55e6 | Opus, MrBeast lối thoát ch08: dựng lại theo lời mới (ảnh DSKY/buồng mô phỏng có Symbolbild, phim thật 12/1968) |
+| s140 | 69458fb2581c | Opus, MrBeast lối thoát ch08: dựng lại theo lời mới (ảnh DSKY/buồng mô phỏng có Symbolbild, phim thật 12/1968) |
+| s137 | 774c7aa37653 | Opus, MrBeast duyệt sửa lệch mốc ch08 (DSKY liền qua câu tên Hamilton) |
+| s138 | 50920735ca45 | Opus, MrBeast duyệt sửa lệch mốc ch08 (DSKY liền qua câu tên Hamilton) |
+| s139 | 746dada19e87 | Opus, MrBeast duyệt sửa lệch mốc ch08 (DSKY liền qua câu tên Hamilton) |
+| s139 | f1d6f947e8d1 | Opus, MrBeast duyệt sửa lệch mốc ch08; đã bỏ khung chớp sáng (Opus xem ảnh ghép) |
+| s009 | f513f7c837af | Opus, MrBeast giao giữ E001: sa bàn LTA-B (không có bản vẽ LTA-B có giấy phép), nội dung không đổi, chỉ dịch thời gian sau sửa ch08_3 |
+| s037 | bffedf0c5c2a | Opus, MrBeast giao giữ E001: sa bàn LTA-B (không có bản vẽ LTA-B có giấy phép), nội dung không đổi, chỉ dịch thời gian sau sửa ch08_3 |
+| s043 | 4417904f951e | Opus, MrBeast giao giữ E001: ảnh huấn luyện 11/1968 có nhãn Training 1968, nội dung không đổi |
+| s108 | 47ed30d39e57 | Opus, MrBeast giao giữ E001: phim 16mm trên tàu minh họa buổi phát hình cùng ngày (phương án A Sếp duyệt), nội dung không đổi |
+| s150 | 4874ff086b95 | Opus, MrBeast giao giữ E001: phim trong khoang Apollo 8 cùng sứ mệnh minh họa lúc đánh lửa (phương án A Sếp duyệt: không gắn Symbolbild), nội dung không đổi |
+| s160 | 36bd44c1a0a5 | Opus, MrBeast giao giữ E001: nền đen màn hình kết (hiến pháp Điều 7a), đi sau lời cuối |

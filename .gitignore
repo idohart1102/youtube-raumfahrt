@@ -26,3 +26,4 @@ footage-raw/
 *.m4a
 .DS_Store
 __pycache__/
+.claude/settings.local.json

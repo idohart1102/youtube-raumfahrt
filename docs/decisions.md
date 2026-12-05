@@ -177,6 +177,14 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   - Đã sửa: hiến pháp 4.8 (Điều 3 mục 3, 9; bảng Điều 9 dòng 9), `AGENTS.md` (mục Ảnh AI, luật cứng 12), sổ tay 1.13 (A.9, B.1), `card-rules.md`, `pipeline.md`, `footage-sources.md`, `bo-ao.md`, `review-brief.md`, `qc-checklist.md`, skill `viet-kich-ban`.
   - Chưa sửa (khóa code tới khi E001 signoff, ghi ở `episodes/E002_starfish-prime-1962/HANDOFF.md`): bộ mẫu dựng in nhãn "KI-Illustration" (`core/remotion` Labels, Episode, `timeline.py` gán `label: ki`), `plan_lint.py` đòi nhãn ki cho ảnh photoreal, `script_check.py` đòi câu báo ảnh AI, `gpt_review.py`, `contact_sheet.py`, các tờ brief và mẫu tập.
 
+- 2026-12-05: **E001 qua 3 cổng bằng ngoại lệ Sếp quyết** (MrBeast chuyển lời; Sếp tự chạy lệnh cho 2 cổng Neon).
+  - `chapter:ch08` ở 80 điểm (gắn bản 41037aa9094f): còn lỗi thiếu ảnh Margaret Hamilton có giấy phép rõ (luật cứng 2), không phải lỗi dựng. Đã tìm ảnh NASA tự ghi credit "NASA" trong 20 phút, không có.
+  - `final` ở 84,3 điểm (gắn bản 4a41e433696e): Sếp chấp nhận tập 1 như hiện tại, không sửa chương 0-2.
+  - `vs-reference` 67,3 điểm: Opus ghi ngoại lệ thường theo quyết định trên.
+  - Công cụ mới: `status.py override --by sep`. Chỉ dùng cho cổng Neon High khi Sếp quyết. Lý do phải có "Sếp quyết". Chỉ gắn bản đã chấm ở lượt cuối (in_sha khớp). Sửa bản sau đó thì ngoại lệ mất hiệu lực.
+  - Bài học cho tập sau ở `docs/error-log.md` mục 39-44.
+  - Tên video trong kho giống tiêu đề, ":" đổi thành " –" (`deliver.py`, Sếp yêu cầu).
+
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library. Phải xong trước tập thật đầu tiên.
 - Logo và banner làm lại; tên các kênh 2-3 và bộ áo của chúng.

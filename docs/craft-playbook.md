@@ -1,5 +1,5 @@
 # Sổ tay tay nghề Raumzeugen
-Bản 1.13, 2026-12-05. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
+Bản 1.14, 2026-12-05. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
 
 Cách dùng:
 - Mọi điều ở đây là **mặc định**. Làm khác thì theo **Điều 6 của hiến pháp**: có bằng chứng, hoặc khai báo thí nghiệm.
@@ -175,6 +175,7 @@ Dịch ý: Tối thứ Hai theo giờ Houston, 13/4/1970. Apollo 13 đã bay g�
 - Trước đoạn tiếng gốc: nói ai đang nói, trong hoàn cảnh nào.
 - Sau đoạn tiếng gốc: nói ý nghĩa của câu đó, không dịch lại từng câu.
 - Tiếng gốc là "nhân chứng" của kênh. Dùng ở chỗ trả lời một bậc câu hỏi hoặc ở cú lật.
+- **Tiếng gốc sớm** (bài học E001, sổ lỗi 43): trong 6 phút đầu có ít nhất 1-2 đoạn tiếng gốc hoặc lời nhân chứng có nguồn (băng, phỏng vấn, biên bản). Không để đoạn mở toàn lời kể biên niên.
 - **Mật độ tiếng gốc** (một chuẩn duy nhất, dùng chung với B.2): khoảng 2,5-3 phút một đoạn, mỗi đoạn 5-20 giây, có phụ đề tiếng Đức dịch sát nghĩa (`title-thumbnail-rules.md` K9). Theo nhóm độ dài: 15-20 phút có 4-6 đoạn; 22-26 phút có 6-9 đoạn; 27-30 phút có 8-11 đoạn. Tập thiếu băng gốc thì ít hơn.
 - Không phát âm thanh lúc tổ bay tử nạn (hiến pháp Điều 3 mục 5). Được nói rằng băng đó tồn tại, và trích 1 câu ngắn bằng phụ đề nếu thật cần, kèm nguồn.
 
@@ -258,6 +259,7 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 - Không dùng màu cam hoặc vàng hổ phách, thẻ "?" của Sternenakte, hay khuôn của Tiefe & Ferne.
 - Tư liệu cũ giữ màu gốc, phủ một lớp hạt nhẹ.
 - Độ dài cảnh: 3-6 giây ở đoạn kịch tính; 6-10 giây ở cảnh tư liệu dài, đoạn giải thích hoặc có tiếng gốc. Một tập 27 phút cần khoảng 200-400 cảnh video không lặp, nên kiểm kê kho tư liệu ngay khi chọn đề.
+- **Bài học E001** (sổ lỗi 41): kiểm ngay từ bước tư liệu có hình chuyển động của **nhân vật chính** với giấy phép rõ; độ dài đoạn kể về một người hoặc vật vừa với lượng hình hợp lệ của họ. Mỗi ảnh tĩnh hoặc sa bàn dùng 1 lần cả tập. 6 phút đầu không dồn ảnh tĩnh: tỉ lệ video khoảng 80% tính cho từng đoạn 6 phút, không chỉ cả tập; đầu tập ưu tiên phim (huấn luyện, phóng, họp báo).
 - **Cuối video**: màn hình ghi nguồn, rồi màn hình kết 15-20 giây dẫn tới một tập liên quan. Chưa có tập liên quan thì dẫn tới tập mới nhất kèm nút đăng ký. Các phần tử màn hình kết gắn lúc đăng theo kênh được chọn; video trong kho chỉ để trống vùng 15-20 giây cuối (hiến pháp Điều 7a).
 - **Soát clip**: lập ảnh ghép khung mỗi 1-3 giây quanh mỗi mốc cắt. Phim 1970 hay có khung nhiễu băng VHS, bảng đo phim, chữ của đài truyền hình. Ảnh ghép mỗi 40 giây không bắt được các lỗi này.
 - Phim 4:3 nằm trong khung 16:9: dò viền đen một lần cho mỗi nguồn ở một cảnh sáng (cảnh tối làm cropdetect sai), cắt viền rồi phóng kín khung.
@@ -546,6 +548,7 @@ Chạy script trên bản mô tả và danh sách tag, ghi kết quả vào nh�
 | 2026-12-04 | Test Apollo 13 (58 giây, 3 bản) | Sa bàn, tiếng gốc, nhạc tự hạ và tắt đúng lúc, SFX gắn cảnh | Dễ hiểu và giữ chân hơn bản chỉ có tư liệu và nhạc | Gemini so cạnh nhau: B 8,5 / A 7,0 / C 5,5; chấm riêng gần như ngang nhau | Sếp duyệt B làm mặc định (B.1-B.3) |
 
 ## Lịch sử sổ tay
+- 1.14 (2026-12-05): gộp main: luật cứng 13 dọn media bị loại và bài học E001 (A.8 tiếng gốc trong 6 phút đầu, B.1 hình nhân vật chính và tỉ lệ video đoạn mở), giữ luật báo AI 1.13.
 - 1.13 (2026-12-05): Sếp chốt: từ E002 không còn câu hay nhãn nào báo AI trong video (A.9, B.1 ảnh AI và nhãn); chỉ ghi ở mô tả, ô nhãn YouTube giữ.
 - 1.12 (2026-12-05): Sếp chốt: từ E002 lời đọc và chữ trên hình không nhắc giọng tổng hợp (A.1, A.4, A.9, B.1, C mục 6); minh bạch chỉ ở mô tả và nhãn YouTube; ảnh AI vẫn nói rõ khi có.
 - 1.11 (2026-12-05): khớp tầng thực thi và các quyết định Sếp ngày 2026-12-05: giọng `eleven_multilingual_v2` (`docs/voice-konrad.md`); ảnh AI bám tham chiếu thật; hết credit vidIQ thì nhắn Sếp nâng gói; bản lược tiếng Việt không chặn; D trỏ `docs/pipeline.md`; kho lên Drive, giữ máy 12 giờ.
