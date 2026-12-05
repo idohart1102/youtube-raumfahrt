@@ -31,12 +31,13 @@ cost:
   images: 0
   vidiq_calls: 0
   gpt_calls: 2
-  gemini_calls: 17
+  gemini_calls: 19
 drive_link: ''
 purge_at: ''
 channel: Raumzeugen
 published: ''
-updated: '2026-12-05T18:34:51'
-est_minutes: 16.9
+updated: '2026-12-05T19:08:07'
+est_minutes: 17.2
 cap_bonus:
   thumbnail: 1
+  script: 1

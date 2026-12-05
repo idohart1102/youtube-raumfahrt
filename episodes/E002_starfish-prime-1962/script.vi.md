@@ -1,22 +1,22 @@
 # E002: Bản lược tiếng Việt (cho Sếp và MrBeast đọc, không chặn tiến độ)
 **Tiêu đề**: „Atomwaffe im All: Was uns Starfish Prime schon 1962 gezeigt hat“ (Vũ khí hạt nhân trong vũ trụ: điều Starfish Prime đã cho ta thấy từ năm 1962).
-**Độ dài ước**: khoảng 16,6 phút lời đọc, cộng màn hình nguồn và màn hình kết thành khoảng 17-17,5 phút; 7 chương; 2 đoạn tiếng gốc (Kennedy); không có ảnh AI.
+**Độ dài ước**: khoảng 17,2 phút lời đọc (bản sửa theo bài học E001: thêm 3 tiếng gốc 1962 ở 0:24, 2:54, 4:18; bỏ đoạn Tsar Bomba), cộng màn hình nguồn và màn hình kết thành khoảng 17-17,5 phút; 7 chương; 5 đoạn tiếng gốc (3 đoạn thuyết minh phim JTF-8 năm 1962, 2 đoạn Kennedy); không có ảnh AI.
 
 **Mở đầu**
-- Honolulu, tối Chủ nhật tháng 7/1962, gần 11 giờ đêm. Theo lời một nhân chứng, trên vài sân thượng khách sạn có tiệc ngắm trời.
-- Cách 1.450 km, một tên lửa vừa rời một hòn đảo nhỏ, mang đầu đạn 1,4 megaton (khoảng 90 lần quả bom Hiroshima), để nổ ở độ cao 400 km, ngoài vũ trụ.
+- Honolulu, tối Chủ nhật 8/7/1962, gần 11 giờ đêm. Theo lời một nhân chứng, trên vài sân thượng khách sạn có tiệc ngắm trời.
+- Cách 1.450 km, một tên lửa vừa rời một hòn đảo nhỏ. **Tiếng gốc**: phim quân đội 1962 "Starfish Prime was ready. The missile lifted off…". Tên lửa mang đầu đạn 1,4 megaton (khoảng 90 lần quả bom Hiroshima), để nổ ở độ cao 400 km, ngoài vũ trụ.
 - Ngày hôm sau, ở Florida, một vệ tinh nhỏ sẽ phóng. Không ai trên sân thượng biết hai chuyện này dính vào nhau.
 - Nhảy sang cuối tháng 11/2026: theo báo chí, tình báo phương Tây cảnh báo Nga có thể đưa vệ tinh mang đầu đạn hạt nhân lên quỹ đạo; Moskva bác bỏ. Câu hỏi "vũ khí hạt nhân nổ ngoài vũ trụ thì sao?" không cần tính toán, vì nó đã xảy ra rồi.
 - Lời nhắn ngắn: hình đều từ kho lưu trữ, mọi con số đều có nguồn (không nhắc giọng tổng hợp, Sếp chốt 2026-12-05).
 
 **Chương 1. Hết thời ngừng thử**
-- 8/1961 Liên Xô tuyên bố thử hạt nhân trở lại, sau 3 năm các cường quốc tạm ngừng. 30/10/1961 Liên Xô thử Tsar Bomba 50 megaton.
+- 8/1961 Liên Xô tuyên bố thử hạt nhân trở lại, sau 3 năm các cường quốc tạm ngừng.
 - Tháng 3/1962 Kennedy tuyên bố Mỹ cũng thử lại nếu Moskva không chấp nhận lệnh cấm. Moskva không chấp nhận, và loạt thử lớn nhất của Mỹ bắt đầu: Dominic.
-- Một phần của nó tên là Fishbowl (bể cá vàng), chuyên về độ cao. Quân đội muốn biết vụ nổ ở trên cao làm gì với radar, sóng vô tuyến, tên lửa. Các vụ thử năm 1958 "đo đạc sơ sài, làm vội", nên cần thử lại.
+- Một phần của nó tên là Fishbowl (bể cá vàng), chuyên về độ cao. Quân đội muốn biết vụ nổ ở trên cao làm gì với radar, sóng vô tuyến, tên lửa. **Tiếng gốc**: phim JTF-8 "How feasible was it to test nuclear weapons in outer space?". Các vụ thử năm 1958 "đo đạc sơ sài, làm vội", nên cần thử lại.
 
 **Chương 2. Ba lần thử**
 - Đảo Johnston: xa nơi có người, vì chớp sáng có thể làm lóa mắt người ở rất xa. Tên lửa bắn về phía tây nam, tránh Hawaii. Thử ban đêm, không phải vì nể ai, mà vì máy ảnh chụp cực quang rõ nhất trong bóng tối.
-- Bluegill (đầu tháng 6): radar mất dấu, phải phá hủy; về sau mới biết tên lửa bay đúng đường.
+- Bluegill (đầu tháng 6): radar mất dấu. **Tiếng gốc** phim JTF-8 kể: phải phá hủy tên lửa và đầu đạn, về sau mới biết nó bay đúng đường. "Tên lửa làm đúng mọi thứ, nhưng chẳng giúp gì."
 - Starfish (khoảng 2,5 tuần sau): động cơ tắt ở giây thứ 59, phải phá hủy ở độ cao khoảng 10 km. Mảnh vỡ, có mảnh nhiễm plutonium, rơi xuống đảo và biển; thợ lặn Hải quân vớt khoảng 250 mảnh.
 - Hai lần thử, chưa có số đo nào. Lần tiếp theo chỉ thêm chữ "Prime" vào tên.
 

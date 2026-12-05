@@ -17,3 +17,24 @@ o02:
   sub: '„Eine Reise von tausend Meilen muss mit einem einzigen Schritt beginnen. Meine amerikanischen Mitbürger, lasst uns diesen ersten Schritt tun.“'
   who: John F. Kennedy · 26. Juli 1963
   speaker_checked: 'Wortlaut geprüft gegen American Presidency Project, gleiche Rede: "A journey of a thousand miles must begin with a single step. My fellow Americans, let us take that first step."'
+o03:
+  src: F05
+  in: 250.6
+  dur: 8.7
+  sub: '„Starfish Prime war bereit. Die Rakete hob ab und begann ihre lange, vorprogrammierte Flugbahn.“'
+  who: 'Off-Sprecher des Films „Starfish Prime Event Interim Report by Commander JTF-8“ · 1962'
+  speaker_checked: 'Off-Kommentar des JTF-8-Films (kein Interview, kein Name genannt). Wortlaut aus der Tonspur abgehört (Whisper nur zur Ortung): "Starfish Prime was ready. The missile lifted off and began its long programmed trajectory."'
+o04:
+  src: F05
+  in: 127.1
+  dur: 7.0
+  sub: '„Eine Antwort fehlte noch: Wie machbar war es, Atomwaffen im Weltraum zu testen?“'
+  who: 'Off-Sprecher des Films „Starfish Prime Event Interim Report by Commander JTF-8“ · 1962'
+  speaker_checked: 'Off-Kommentar des JTF-8-Films. Wortlaut aus der Tonspur: "One more answer was needed. How feasible was it to test nuclear weapons in outer space?"'
+o05:
+  src: F04
+  in: 458.3
+  dur: 11.0
+  sub: '„Das Radar der Flugsicherung verlor die Spur. Rakete und Sprengkopf mussten nach langem Flug zerstört werden – auf einer Bahn, die sich später als richtig erwies.“'
+  who: 'Sprecher des Films „JTF-8 Presents Operation Dominic: Johnston Island“ · 1962'
+  speaker_checked: 'Kommentar des JTF-8-Abschlussfilms (Sprecher nicht namentlich belegt, daher ohne Namen). Wortlaut aus der Tonspur: "The range safety tracking radar lost track and it was necessary to destroy both missile and the warhead after a long flight on what was later analyzed to have been the correct trajectory."'

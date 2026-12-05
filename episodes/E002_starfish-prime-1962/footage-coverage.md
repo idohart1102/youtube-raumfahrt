@@ -64,3 +64,23 @@
   - Tìm ảnh tĩnh phạm vi công cộng: Kennedy ký Hiệp ước cấm thử 07/10/1963 (Nhà Trắng); Ariel 1, TRAAC, Transit (NASA, Hải quân).
   - Mốc cắt chính xác.
   - Nhãn "Symbolbild" cho đoạn 22, 31, 36 và cho các quả cầu lửa chưa rõ thuộc vụ nào.
+
+## Bài học E001: kế hoạch hình 6 phút đầu (2026-12-05, sau khi sửa kịch bản, bản 17,2 phút)
+| Mốc (ước) | Đoạn lời | Hình dự kiến | Loại |
+|---|---|---|---|
+| 0:00-0:24 | Honolulu 8/7/1962, sân thượng, đảo, tên lửa vừa phóng | F05 STAR FISH MAUNA LOA (bầu trời Hawaii), F01 bản đồ Thái Bình Dương (khoảng 0:15-0:30), F05 phóng đêm (khoảng 4:00-4:45) | video |
+| 0:24-0:33 | **o03** tiếng gốc F05 („Starfish Prime was ready…“) | Chính đoạn F05 250-259 s (Thor rời bệ) | video + tiếng gốc |
+| 0:33-1:00 | 1,4 Mt, 400 km, vệ tinh ngày mai | F01 quả cầu sáng Starfish (giây 420), F09 quả cầu Telstar (khoảng 0:30) | video |
+| 1:00-1:42 | Tin 11/2026; „ein kurzer Hinweis“ | F13, F11 (NASA hiện đại, vành đai và Trái Đất); không dùng hình đài truyền hình | video hiện đại |
+| 1:42-2:54 | Liên Xô thử lại, Kennedy 1962, Dominic, Fishbowl, câu hỏi radar | F02 (máy bay, chuẩn bị 1962), F01 thẻ „D.O.D. Objectives“ (khoảng 5:45-6:15), radar F01 | video |
+| 2:54-3:01 | **o04** tiếng gốc F05 („How feasible…“) | F05 127-134 s (đúng đoạn phim) | video + tiếng gốc |
+| 3:01-3:17 | Thử 1958 | F01 thẻ Teak, Orange, Yucca (khoảng 4:45) | video |
+| 3:17-4:18 | Johnston, xa dân, ban đêm, Bluegill phóng, radar mất dấu | F04 không ảnh Johnston, F07 Thor, F04 tổ phóng Douglas (khoảng 8:00) | video |
+| 4:18-4:29 | **o05** tiếng gốc F04 (Bluegill bị phá hủy) | F04 458-469 s (Thor bị phá hủy trên trời) | video + tiếng gốc |
+| 4:29-5:22 | Starfish hỏng ở giây 59, plutonium, thợ lặn, „Prime“ | F04 khoảng 7:15-9:45, F01 trực thăng, mảnh vỡ trên bãi (khoảng 13:30-14:15) | video |
+
+- **Tỉ lệ 6 phút đầu: khoảng 100% video chuyển động, 0 ảnh tĩnh.**
+  - Đoạn Tsar Bomba (đoạn duy nhất thiếu video ở phút thứ 2) đã bỏ khỏi kịch bản.
+  - Các đoạn thiếu video còn lại (hiệp ước 1963, 1967, tin 2024-2026) đều ở chương 7, sau phút 14.
+- **Không lặp đoạn tư liệu** trong 6 phút đầu: quả cầu F01 giây 420 dùng một lần ở 0:33-1:00; thumbnail lấy cùng khung là chuyện khác, không tính.
+- **Tiếng gốc** ở 0:24, 2:54, 4:18 (trước đây tiếng gốc đầu tiên ở 14:45).

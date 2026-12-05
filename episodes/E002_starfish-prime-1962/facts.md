@@ -80,6 +80,10 @@ Nguồn chính:
 | F55 | 08/07/1962 là Chủ nhật; 10/07/1962 là thứ Ba | Lịch (tính) |
 | F56 | Kwajalein cách Johnston khoảng 1.400 hải lý (2.600 km) về phía tây | [SP] ("Quick Look") |
 
+| F57 | Phim "Starfish Prime Event Interim Report by Commander JTF-8" (1962), lời thuyết minh: "Starfish Prime was ready. The missile lifted off and began its long programmed trajectory." và "One more answer was needed. How feasible was it to test nuclear weapons in outer space?" | F05 (archive.org StarfishPrimeInterimReportByCommanderJTF8, giây 127-134 và 250-259; lời nghe từ băng tiếng) |
+| F58 | Phim "JTF-8 Presents Operation Dominic: Johnston Island" (1962), lời thuyết minh về Bluegill: "The range safety tracking radar lost track and it was necessary to destroy both missile and the warhead after a long flight on what was later analyzed to have been the correct trajectory." | F04 (archive.org JTF8PresentsOperationDominicJohnstonIsland, giây 458-469); khớp F11 |
+| F59 | Johnston nằm về phía tây-tây nam Hawaii | [SP] ("west-southwest of Hawaii") |
+
 ## Dòng NGHI, chờ kiểm thêm
 - F17 (tiệc "rainbow bomb"): một nguồn lời kể. Nếu dùng thì nói "laut einem Zeitzeugen" (theo lời một nhân chứng).
 - F23: số "ít nhất 6" giữ nguyên như nguồn, **không** dùng "một phần ba số vệ tinh".

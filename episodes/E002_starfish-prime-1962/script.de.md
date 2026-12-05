@@ -14,20 +14,24 @@
 - Điều mới của tập: ba lần hỏng và plutonium trên đảo Johnston; Telstar phóng đúng hôm sau, mang hình Kennedy sang châu Âu rồi chết vì chính vụ thử; ánh sáng tới New Zealand (vợ chồng Neff); phép thử K-3 trên Kazakhstan; đường nối tới Điều IV của Hiệp ước Không gian 1967 và tin 11/2026.
 - Lời hứa của tiêu đề (promise.md): 400 km, 1,4 Megatonnen và tháng 7/1962 trong 60 giây đầu; "điều Starfish cho thấy" trả ở ch03-ch04 (khoảng 25-50%), tóm ba bài học ở cuối ch04.
 - Không dùng ảnh AI. Không có câu nói rõ giọng tổng hợp (Sếp chốt 2026-12-05, từ E002); minh bạch ở mô tả và nhãn YouTube.
+- Bài học E001 (2026-12-05, MrBeast duyệt): tiếng gốc trong 2 phút đầu (o03 ở khoảng 0:20, o04 ở khoảng 2:30, o05 ở khoảng 3:50); bỏ đoạn Tsar Bomba (không có video hợp pháp, nằm ở phút 2).
 - Thí nghiệm (hiến pháp Điều 6): không.
 
 ---
-Honolulu, ein Sonntagabend im Juli 1962.
+Honolulu, Sonntagabend, der 8. Juli 1962.
 Kurz vor elf Uhr.
 Auf einigen Hoteldächern wird gefeiert, so erzählt es später ein Zeitzeuge.
-Die Gäste schauen nach Südwesten, aufs offene Meer.
+Die Gäste schauen nach Westsüdwesten, aufs offene Meer.
 Dort, rund 1.450 Kilometer entfernt, liegt eine winzige Insel.
-Gerade ist von ihr eine Rakete gestartet.
+Von dort ist gerade eine Rakete gestartet.
+Ein Film des US-Militärs hält den Moment fest.
 
-In ihrer Spitze sitzt ein Sprengkopf mit 1,4 Megatonnen Sprengkraft.
+[O-TON o03]
+
+In ihrer Spitze sitzt ein Atomsprengkopf mit 1,4 Megatonnen.
 Das ist etwa neunzigmal so viel wie die Bombe von Hiroshima.
 Er soll nicht über einer Stadt explodieren.
-Und auch nicht über dem Meer.
+Und auch nicht knapp über dem Meer.
 Sondern rund 400 Kilometer hoch.
 Im Weltraum.
 
@@ -44,7 +48,7 @@ Die Antwort muss niemand berechnen.
 Denn es ist schon einmal passiert, in dieser Nacht im Juli 1962.
 
 Ein kurzer Hinweis, bevor wir zurückgehen.
-Alle Bilder stammen aus historischen Archiven, vor allem aus Filmen der US-Regierung von damals.
+Alle historischen Aufnahmen stammen aus Archiven, vor allem aus Filmen der US-Regierung von damals.
 Und jede Zahl, die ihr hört, hat eine Quelle.
 
 [KAPITEL: Das Ende einer Pause]
@@ -53,11 +57,6 @@ Ende August 1961.
 Die Sowjetunion verkündet, dass sie wieder Atomwaffen testen wird.
 Drei Jahre lang hatten die Großmächte stillgehalten.
 Jetzt ist die Pause vorbei.
-
-Und Moskau meint es ernst.
-Am 30. Oktober 1961 zündet die Sowjetunion über der Insel Nowaja Semlja die stärkste Bombe, die je getestet wurde.
-Fünfzig Megatonnen.
-Im Westen nennt man sie später die Zar-Bombe.
 
 Präsident John F. Kennedy steht unter Druck.
 Im März 1962 kündigt er an: Wenn Moskau kein Testverbot akzeptiert, testen auch die USA wieder in der Atmosphäre.
@@ -75,6 +74,10 @@ Die Militärs haben eine Frage, die sie nicht loslässt.
 Was macht eine Atomexplosion dort oben mit Radar, mit Funk, mit anderen Raketen?
 Könnte man damit angreifende Sprengköpfe ausschalten?
 Oder würde man sich selbst blind machen?
+Der Film der Einsatzgruppe nennt noch eine letzte Frage.
+
+[O-TON o04]
+
 Es gab schon Versuche, im Jahr 1958.
 Doch ein interner Bericht nennt sie später schlecht instrumentiert und hastig durchgeführt.
 Die Daten reichen nicht.
@@ -85,7 +88,7 @@ Und mit mehr Sprengkraft.
 Der Ort ist Johnston, ein Atoll mitten im Pazifik.
 Von hier starten die Sprengköpfe auf Thor-Raketen.
 Die Thor ist eigentlich eine Mittelstreckenrakete.
-Hier trägt sie einen Sprengkopf senkrecht nach oben.
+Hier trägt sie einen Sprengkopf fast senkrecht nach oben.
 
 Johnston ist kein Zufall.
 Die Insel liegt weit weg von bewohntem Land.
@@ -101,9 +104,12 @@ Die Rakete startet.
 Doch das Radar verliert sie.
 Niemand kann sagen, wohin sie fliegt.
 Rund um die Insel sind Schiffe und Flugzeuge unterwegs.
-Der Sicherheitsoffizier zieht die Notbremse.
-Rakete und Sprengkopf werden in der Luft zerstört.
-Später stellt sich heraus: Die Thor war auf dem richtigen Kurs.
+Der Abschlussfilm der Einsatzgruppe beschreibt, was dann geschieht.
+
+[O-TON o05]
+
+Die Rakete hat alles richtig gemacht.
+Geholfen hat es ihr nicht.
 
 [PAUSE 0.8s]
 
@@ -132,7 +138,7 @@ Auf Hawaii ist es noch der Abend davor.
 Auf Johnston startet die Thor.
 Diesmal hält das Radar Kontakt.
 Diesmal arbeitet das Triebwerk.
-Rund um die Insel steigen siebenundzwanzig kleinere Raketen mit Messgeräten auf.
+Von der Insel aus steigen siebenundzwanzig kleinere Raketen mit Messgeräten auf.
 Und in der Nähe liegt ein Schiff, das niemand eingeladen hat.
 Ein sowjetisches Forschungsschiff.
 Auch Moskau will sehen, was hier passiert.
