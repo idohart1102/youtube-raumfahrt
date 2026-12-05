@@ -29,7 +29,7 @@ const El: React.FC<{el: IllusEl; startFrame: number}> = ({el, startFrame}) => {
         opacity={el.dashed ? k : 1} strokeLinecap="round" {...common} />;
     }
     case 'circle':
-      return <circle cx={el.x} cy={el.y} r={(el.r ?? 8) * (el.grow ? k : 1)} opacity={el.grow ? 1 : k} {...common} />;
+      return <circle cx={el.x} cy={el.y} r={(el.r ?? 8) * (el.grow ? k : 1)} opacity={el.grow ? 1 : k} strokeDasharray={el.dashed ? '14 10' : undefined} {...common} />;
     case 'rect':
       return <rect x={el.x} y={el.y} width={el.w} height={el.h} opacity={k} {...common} />;
     case 'text':
