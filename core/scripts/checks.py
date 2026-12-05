@@ -161,6 +161,7 @@ def copies(cuts: list[dict], hashes: dict[str, list], thr: int = 28, share: floa
     CÙNG một độ lệch thời gian (bản sao thật của cùng cuộn phim), không chỉ vài khung giống nhau rời rạc."""
     hits = []
     by = {c['id']: c for c in cuts}
+    order = {c['id']: k for k, c in enumerate(cuts)}
     ids = [i for i in hashes if sum(x is not None for x in hashes[i]) >= 3]
     for k, a in enumerate(ids):
         for b in ids[k + 1:]:
@@ -172,16 +173,21 @@ def copies(cuts: list[dict], hashes: dict[str, list], thr: int = 28, share: floa
                 b0, b1 = by[b]['in'], by[b]['in'] + by[b]['dur']
                 if a0 < b1 and b0 < a1:
                     continue
+                # hai cảnh liền nhau trên dòng thời gian, nối tiếp cùng một cú máy trong nguồn: là cắt nối, không phải lặp
+                if order.get(b, -9) - order.get(a, -9) in (1, -1) and (0 <= b0 - a1 < 2.5 or 0 <= a0 - b1 < 2.5):
+                    continue
             ha, hb = hashes[a], hashes[b]
+            same = by[a]['src'] == by[b]['src']
+            t, need = (18, 0.75) if same else (thr, share)  # cùng nguồn: ngưỡng chặt hơn (hoạt hình cùng nền khác nội dung)
             best = 0.0
             for off in range(-len(hb) + 1, len(ha)):
                 pairs = [(ha[i], hb[i - off]) for i in range(max(0, off), min(len(ha), len(hb) + off))]
                 pairs = [(x, y) for x, y in pairs if x is not None and y is not None]
                 if len(pairs) < 3:
                     continue
-                m = sum(1 for x, y in pairs if bin(x ^ y).count('1') <= thr)
+                m = sum(1 for x, y in pairs if bin(x ^ y).count('1') <= t)
                 best = max(best, m / len(pairs) if m >= 3 else 0)
-            if best >= share:
+            if best >= need:
                 hits.append((a, b, best))
     return hits
 

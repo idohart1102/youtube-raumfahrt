@@ -26,7 +26,30 @@ import rz
 import sigs
 
 DATE = re.compile(r'\b(1[89]\d\d|20\d\d)\b|\b\d{1,2}\.\s*(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b')
-KINDS = {'đúng', 'đứng thay', 'thiếu'}
+KINDS = {'đúng', 'đứng thay', 'thiếu', 'minh họa'}
+WPM = 130  # chữ/phút (config voice.words_per_min); ước độ dài đoạn để tính sàn tư liệu dự kiến
+
+
+def entities(ep):
+    """Khối thực thể trong facts.md (luồng v3): tên đúng như trong kịch bản Đức, loại người/nơi/tàu/tổ chức. Dạng:
+    ## Thực thể
+    - Neuseeland | nơi
+    - Samuel Neff | người"""
+    p = ep / 'facts.md'
+    out = {}
+    if not p.exists():
+        return out
+    t = p.read_text(encoding='utf-8')
+    m = re.search(r'^##\s*Thực thể.*?$(.*?)(?=^##\s|\Z)', t, re.M | re.S)
+    for l in (m.group(1).splitlines() if m else []):
+        mm = re.match(r'^\s*[-*]\s*([^|]+?)\s*\|\s*(\S+)', l)
+        if mm:
+            out[mm.group(1).strip()] = mm.group(2).strip()
+    return out
+
+
+def sentences(text):
+    return [x.strip() for x in re.split(r'(?<=[.!?…])\s+', text) if x.strip()]
 
 
 def segs(ep):
@@ -88,14 +111,69 @@ def check(ep):
         if r['kind'] == 'thiếu':
             E.append(f'{i}: chưa có hình hợp lệ: rút hoặc viết lại đoạn lời trước cổng kịch bản (sổ lỗi 39, chương 8 E001)')
             continue
+        if r['kind'] == 'minh họa':  # luồng v3: ô tư liệu ghi cách làm a-d và dữ liệu; ghi chú dẫn dòng facts (F12…)
+            if not re.match(r'^\s*[abcd]\s*:', r['refs']):
+                E.append(f'{i}: dòng minh họa phải ghi cách làm ở ô tư liệu, dạng "a: bản đồ Johnston→Christchurch" (sổ tay B.4)')
+            if r['refs'].strip().startswith('a') and not re.search(r'\bF\d+\b', r['note'] + ' ' + r['refs']):
+                W.append(f'{i}: minh họa cách a chưa dẫn dòng facts (F..) cho dữ liệu trên hình')
+            continue
         if not r['refs']:
             E.append(f'{i}: ô tư liệu trống')
         for x in refs_of(r['refs']):
-            if not x['key'] or x['key'] not in foot:
+            if not x['key'] or x['key'] not in foot:  # (dòng minh họa đã bỏ qua ở trên)
                 E.append(f'{i}: mốc "{x["raw"]}" không khớp khóa nào trong footage.yaml')
         if r['kind'] == 'đứng thay' and DATE.search(text):
             W.append(f'{i}: đoạn đứng thay có năm/ngày trong lời ("{DATE.search(text).group(0)}"): lời không được gán ngày cho hình')
+    if rz.v3(ep):
+        v3_check(ep, ss, rows, E, W)
     return ss, rows, E, W
+
+
+def v3_check(ep, ss, rows, E, W):
+    """Luồng v3 (MrBeast chốt 2026-12-06): câu khẳng định cụ thể không dùng hình đứng thay; sàn tư liệu dự kiến 75% cả tập và 6 phút đầu;
+    có minh họa sa bàn/chiều sâu trước 2:00; trần đứng thay (cảnh báo)."""
+    K = rz.CFG['v3']
+    ent = entities(ep)
+    if not ent:
+        E.append('facts.md chưa có khối "## Thực thể" (tên như trong kịch bản Đức | loại): máy không tìm được câu khẳng định cụ thể')
+    t = 0.0
+    tot = {'tl': 0.0, 'st': 0.0, 'mh': 0.0}
+    first = {'tl': 0.0, 'all': 0.0}
+    deep_early = False
+    for i, text in ss:
+        r = rows.get(i) or {}
+        dur = max(1.0, len(text.split()) / rz.CFG['voice'].get('words_per_min', WPM) * 60)
+        k = r.get('kind')
+        if k in ('đúng', 'đứng thay'):
+            tot['tl'] += dur
+            if k == 'đứng thay':
+                tot['st'] += dur
+        elif k == 'minh họa':
+            tot['mh'] += dur
+            if t < K['depth_before'] and re.search(r'sa bàn|chiều sâu|3d|parallax|nghiêng', (r.get('refs', '') + ' ' + r.get('note', '')).lower()):
+                deep_early = True
+        if t < 360:
+            part = min(dur, 360 - t)
+            first['all'] += part
+            if k in ('đúng', 'đứng thay'):
+                first['tl'] += part
+        if k == 'đứng thay':
+            hit = [(snt, n) for snt in sentences(text) for n in ent if re.search(rf'\b{re.escape(n)}', snt)]
+            if hit:
+                snt, n = hit[0]
+                E.append(f'{i}: câu "{snt[:80]}" nêu {ent[n]} "{n}" mà đoạn chỉ có hình đứng thay: dùng minh họa (loại "minh họa") '
+                         'hoặc viết lại câu (luật câu khẳng định cụ thể, MrBeast chốt 2026-12-06; GPT phán ở --review)')
+        t += dur
+    allt = sum(tot.values()) or 1
+    if tot['tl'] / allt < K['video_min_total']:
+        E.append(f'tư liệu thật dự kiến {tot["tl"] / allt:.0%} cả tập (sàn {K["video_min_total"]:.0%})')
+    if first['all'] and first['tl'] / first['all'] < K['video_min_first6']:
+        E.append(f'tư liệu thật dự kiến {first["tl"] / first["all"]:.0%} trong 6 phút đầu (sàn {K["video_min_first6"]:.0%})')
+    if tot['tl'] and tot['st'] / tot['tl'] > K['stand_in_warn']:
+        (E if K.get('stand_in_error') else W).append(f'đứng thay dự kiến {tot["st"] / tot["tl"]:.0%} thời lượng tư liệu (trần {K["stand_in_warn"]:.0%})')
+    if not deep_early:
+        E.append(f'chưa gán sa bàn/minh họa có chiều sâu cho một đoạn trước {K["depth_before"] // 60}:{K["depth_before"] % 60:02d} '
+                 '(loại "minh họa", ghi chú có "sa bàn" hoặc "chiều sâu")')
 
 
 def frames_strip(ep, foot, ref, out):
@@ -139,18 +217,20 @@ def review(ep, ss, rows):
     items = []
     for i, text in ss:
         r = rows.get(i)
-        if not r or r['kind'] == 'thiếu':
+        if not r or r['kind'] in ('thiếu', 'minh họa'):
             continue
         for k, ref in enumerate(x for x in refs_of(r['refs']) if x['key'] in foot):
             p = run / f'{i}_{k}.jpg'
             if frames_strip(ep, foot, ref, p):
                 items.append((i, text, r, ref, p))
     results = []
+    ent = entities(ep) if rz.v3(ep) else {}
     PAGE = 8
     for n in range(0, len(items), PAGE):
         page = items[n:n + PAGE]
         desc = '\n'.join(f'Ảnh {k + 1} = đoạn {i}, mốc {ref["raw"]} ({foot[ref["key"]].get("title", "")}, năm tư liệu '
                          f'{foot[ref["key"]].get("year", "?")}), người lập khai "{r["kind"]}". LỜI: {text[:400]}'
+                         + (f' | TÊN RIÊNG trong lời: {", ".join(n for n in ent if n in text)}' if ent and any(n in text for n in ent) else '')
                          for k, (i, text, r, ref, _) in enumerate(page))
         prompt = ('Bạn là người soi hình độc lập cho phim tài liệu lịch sử vũ trụ tiếng Đức (tư liệu thật). Mỗi ảnh là 3 khung của một '
                   'mốc tư liệu dự kiến làm hình nền cho một đoạn lời (người xem nghe lời, thấy hình). Câu hỏi: hình có làm người xem hiểu '
@@ -161,6 +241,8 @@ def review(ep, ss, rows):
                   'là chính khoảnh khắc đó (ghi điều người dựng cần tránh trong lời).\n'
                   '- SAI: hình khác hẳn sự kiện/vật lời đang kể (vd cảnh vớt tàu cho đoạn kể cuộc họp lên kế hoạch), sai sứ mệnh/tên lửa '
                   'dễ nhận ra, sai thời đại, có vật hiện đại, hoặc hình đứng thay mà lời gán ngày/giờ cụ thể cho chính hình đó.\n'
+                  '- Luồng v3: nếu lời có câu KHẲNG ĐỊNH một sự việc cụ thể xảy ra ở nơi/người có TÊN RIÊNG (vd "300 đèn đường ở Honolulu '
+                  'tắt", "Liên Xô thử trên Kazakhstan") mà hình chỉ là đứng thay (không phải chính nơi/người đó) thì phán SAI.\n'
                   'Ghi chú một câu tiếng Việt. Không đoán điều không thấy.\n\n' + desc)
         res = gpt_review.codex(prompt, [x[4] for x in page], SCHEMA).get('rows', [])
         gpt_review.jlog(ep, {'mode': 'coverage', 'n': len(page)})
