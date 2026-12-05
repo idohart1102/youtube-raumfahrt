@@ -1,7 +1,7 @@
 # Máy so giọng với kịch bản (bước 4a)
 
 Khớp chữ toàn tập: **98.9%** (ngưỡng 95%); 0 chỗ nghi nặng (tên riêng, số, năm, mất câu); đoạn dưới 85%: không.
-Đoạn vừa tạo: ch04_3 (519 ký tự).
+Đoạn vừa tạo: ch03_3, ch06_5 (999 ký tự).
 
 ## Danh sách nghi cho Neon High (nghe kỹ từng chỗ)
 | Đoạn | Giây trong đoạn | Loại | Kịch bản | Whisper nghe |
@@ -20,8 +20,8 @@ Khớp chữ toàn tập: **98.9%** (ngưỡng 95%); 0 chỗ nghi nặng (tên r
 | ch03_1 | 15.78 | khác | siebenundzwanzig | 27 |
 | ch03_1 | 27.88 | khác | Dreizehn | 13 |
 | ch03_1 | 29.28 | khác | einundvierzig | 41 |
-| ch03_3 | 6.2 | nghe gần giống | Kwajalein. | Quatschalin. |
-| ch03_3 | 25.26 | khác | neunzig | 90 |
+| ch03_3 | 6.22 | nghe gần giống | Kwajalein. | Quajilin. |
+| ch03_3 | 25.86 | khác | neunzig | 90 |
 | ch04_1 | 11.84 | nghe gần giống | Fotometer, | Photometer, |
 | ch04_2 | 18.44 | khác | U-Boot-Jagd. | U -Boot -Jagd. |
 | ch04_4 | 12.28 | khác | Van-Allen-Gürtel, | Van Allen -Gürtel, |
@@ -35,7 +35,7 @@ Khớp chữ toàn tập: **98.9%** (ngưỡng 95%); 0 chỗ nghi nặng (tên r
 | ch06_2 | 3.64 | nghe gần giống | Urraca, | Uraka |
 | ch06_3 | 7.08 | nghe gần giống | Schutzbrillen | Schutzbrille |
 | ch06_4 | 18.48 | nghe gần giống | Longmire, | Longmeier, |
-| ch06_5 | 32.94 | khác | Tausend | 1000 |
+| ch06_5 | 32.34 | khác | Tausend | 1000 |
 | ch06_6 | 3.1 | nghe gần giống | Meer. | mehr. |
 | ch07_4 | 10.38 | khác | US-Senat | US -Senat |
 | ch07_6 | 15.72 | khác | UN-Sicherheitsrat | UN -Sicherheitsrat |
@@ -63,7 +63,7 @@ Khớp chữ toàn tập: **98.9%** (ngưỡng 95%); 0 chỗ nghi nặng (tên r
 | ch02_7 | 100.0% | 7.2 s, 0 nghi nặng |
 | ch03_1 | 96.5% | 37.7 s, 0 nghi nặng |
 | ch03_2 | 100.0% | 12.5 s, 0 nghi nặng |
-| ch03_3 | 98.3% | 26.8 s, 0 nghi nặng |
+| ch03_3 | 98.3% | 27.4 s, 0 nghi nặng |
 | ch03_4 | 100.0% | 24.7 s, 0 nghi nặng |
 | ch03_5 | 100.0% | 23.6 s, 0 nghi nặng |
 | ch04_1 | 100.0% | 22.3 s, 0 nghi nặng |
@@ -80,7 +80,7 @@ Khớp chữ toàn tập: **98.9%** (ngưỡng 95%); 0 chỗ nghi nặng (tên r
 | ch06_2 | 100.0% | 16.6 s, 0 nghi nặng |
 | ch06_3 | 100.0% | 14.7 s, 0 nghi nặng |
 | ch06_4 | 100.0% | 24.7 s, 0 nghi nặng |
-| ch06_5 | 98.9% | 44.5 s, 0 nghi nặng |
+| ch06_5 | 98.9% | 43.6 s, 0 nghi nặng |
 | ch06_6 | 100.0% | 7.7 s, 0 nghi nặng |
 | ch07_1 | 100.0% | 21.5 s, 0 nghi nặng |
 | ch07_2 | 100.0% | 8.4 s, 0 nghi nặng |

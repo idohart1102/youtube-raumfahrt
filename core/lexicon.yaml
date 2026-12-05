@@ -64,9 +64,11 @@ entries:
   # E002 Starfish Prime (nghe thử 2026-12-05, Neon High, bài thử 24 câu ở episodes/E002_starfish-prime-1962/qa/lexicon-test/).
   # Đọc đúng với chữ gốc, KHÔNG cần mục: Starfish Prime, Bluegill, AT&T, Andover, Maine, Conrad Longmire, Los Alamos,
   # Christchurch, Fishbowl, Kingfish, Dominic, Johnston, Urraca, Telstar, Ariel 1, Hawaiis, Oahu, Cape Canaveral,
-  # Van-Allen-Gürtel, Karaganda, Astana, Almaty, live, Thor.
+  # Van-Allen-Gürtel, Almaty, live, Thor.
   TRAAC: Träck                  # nghe thử v1 "Trahk"; v2 ĐÚNG
   Transit 4B: Transit vier B     # thử v1 "vier Bi", v2 "Be"→"bi", v3 "Beh" đúng khi đứng riêng nhưng trong câu E002 ch05_5 thành "Bay"; v4 trên đúng câu: "vier B" ĐÚNG /beː/
-  Kwajalein: Kwadschalin        # nghe thử v1 "-lain"; v2 ĐÚNG
+  Kwajalein: Kwádjelin          # nghe thử v1 "-lain"; v2 "Kwadschalin" ĐÚNG khi đứng riêng nhưng nghe mù trên giọng tập (2026-12-05) SAI "Kwa-tscha-LIIN"; v4 "Kwádjelin" ĐÚNG /ˈkvadʒəliːn/
   Kauai: Kau-a-i                # nghe thử v1 "Ka-wai", v2 "Kau-ai" chỉ 2 âm tiết; v3 ĐÚNG
+  Karaganda: Karagandá          # nghe mù trên giọng tập: "Ka-ra-GAN-da" NGHI; "Karagandá" ĐÚNG, nhấn âm cuối (2026-12-05)
+  Astana: Astanah               # nghe mù trên giọng tập: "As-TA-na" NGHI; "Astanah" ĐÚNG as-ta-NA (2026-12-05)
   Samuel und Ruth Neff: Sämjuel und Rut Neff  # v1 lúc Anh lúc Đức; v2 "Ruth" lúc có th lúc không: chốt "Rut"; v3 ĐÚNG ở câu trong kịch bản

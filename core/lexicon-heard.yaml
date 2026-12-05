@@ -24,14 +24,11 @@ terms:
   Oahu: {say: null, src: "E002 nghe-v1"}
   Cape Canaveral: {say: null, src: "E002 nghe-v1"}
   Van-Allen-Gürtel: {say: null, src: "E002 nghe-v1"}
-  Karaganda: {say: null, src: "E002 nghe-v1"}
-  Astana: {say: null, src: "E002 nghe-v1"}
   Almaty: {say: null, src: "E002 nghe-v1"}
   live: {say: null, src: "E002 nghe-v1"}
   Thor: {say: null, src: "E002 nghe-v1"}
   TRAAC: {say: Träck, src: "E002 nghe-v2"}
   Transit 4B: {say: Transit vier B, src: "E002 nghe-v4 trên đúng câu ch05_5"}
-  Kwajalein: {say: Kwadschalin, src: "E002 nghe-v2"}
   Kauai: {say: Kau-a-i, src: "E002 nghe-v3"}
   Samuel und Ruth Neff: {say: Sämjuel und Rut Neff, src: "E002 nghe-v3, cổng giọng v2 ĐẠT"}
   # E001 Apollo 8: tên đã qua cổng giọng ĐẠT (qc-voice v8-v11) và chấm chương; bài thử giọng 2026-12-04 (docs/voice-konrad.md)
@@ -53,3 +50,16 @@ terms:
   USA: {say: U-S-A, src: "E001 qc-voice ĐẠT"}
   Yorktown: {say: Yorktaun, src: "nghiệm thu đợt 1 trên bản chép E001, qc-lexicon ĐẠT"}
   Borman: {say: Bormen, src: "nghiệm thu đợt 1 trên bản chép E001, qc-lexicon ĐẠT"}
+  Honolulu: {say: null, src: E002 thử tên lượt 4 (qc-lexicon)}
+  Hiroshima: {say: null, src: E002 thử tên lượt 4 (qc-lexicon)}
+  Florida: {say: null, src: E002 thử tên lượt 4 (qc-lexicon)}
+  John F. Kennedy: {say: null, src: E002 thử tên lượt 4 (qc-lexicon)}
+  Hawaii: {say: null, src: E002 thử tên lượt 4 (qc-lexicon)}
+  Kwajalein: {say: Kwádjelin, src: E002 thử tên lượt 4 (qc-lexicon)}
+  Samoa: {say: null, src: E002 thử tên lượt 4 (qc-lexicon)}
+  Tonga: {say: null, src: E002 thử tên lượt 4 (qc-lexicon)}
+  Kasachstan: {say: null, src: E002 thử tên lượt 4 (qc-lexicon)}
+  Karaganda: {say: Karagandá, src: E002 thử tên lượt 4 (qc-lexicon)}
+  Astana: {say: Astanah, src: E002 thử tên lượt 4 (qc-lexicon)}
+  Washington: {say: null, src: E002 thử tên lượt 4 (qc-lexicon)}
+  London: {say: null, src: E002 thử tên lượt 4 (qc-lexicon)}

@@ -1,0 +1,11 @@
+Kết quả nghe mù file [t3.mp3](file:///private/tmp/claude-501/-Users-admin-orca-workspaces-8--niche-Raumfahrt-pollock/e5a2937e-4919-4add-90e2-ca018df49393/scratchpad/lex3/t3.mp3) (địa danh cuối câu nhận diện là **Kwajalein**):
+
+| Câu (mốc) | Chép nguyên văn (như tai nghe) | IPA & Kiểu Đức | Âm tiết / Âm nhấn | Phụ âm giữa | Khán giả Đức nhận ra? Tự nhiên phim tài liệu? | Đánh giá |
+| :--- | :--- | :--- | :--- | :--- | :--- | :---: |
+| **1** (0.0–3.5) | Ein Beobachter steht auf dem Atoll Kwadschilin. | `[ˈkvadʒɪliːn]` *(hoặc `[ˈkvad̥ʒeliːn]`)*<br>**KWA-dschi-lin** | **3**<br>**KWA**-dschi-lin | **Hữu thanh nhẹ** `[dʒ]`/`[d̥ʒ]` *(ngắn, mềm)* | **Có** (gần chuẩn `/ˈkwɑːdʒəlɪn/`). Trôi chảy, không bị liên tưởng sang *Quatsch*; chỉ hơi kéo dài nhẹ `-lin` `[liːn]`. | **ĐÚNG** |
+| **2** (5.0–8.0) | Ein Beobachter steht auf dem Atoll Kwatschelin. | `[ˈkvatʃəliːn]`<br>**KWA-tsche-lin** | **3**<br>**KWA**-tsche-lin | **Vô thanh** `[tʃ]` *(dài, sắc)* | **Đoán ra** nhờ *"Atoll"*, nhưng `[tʃ]` làm nghe rõ như ***"Quatschelin"*** (*Quatsch* = nhảm nhí), kém tự nhiên. | **NGHI** |
+| **3** (9.5–12.5) | Ein Beobachter steht auf dem Atoll Kwadjalein. | `[ˈkvadjalaɪn]`<br>**KWA-dja-lein** | **3**<br>**KWA**-dja-lein | **Hữu thanh** `[dj]` *(không có âm xát)* | **Nhận ra mặt chữ** *Kwajalein*, nhưng đọc vẹt theo chính tả Đức (`-ja-lein` như hậu tố *-lein*), sai chuẩn phát âm thực tế. | **SAI** |
+| **4** (14.0–17.1) | Ein Beobachter steht auf dem Atoll Kwatschelin. | `[ˈkvatʃəliːn]`<br>**KWA-tsche-lin** | **3**<br>**KWA**-tsche-lin | **Vô thanh** `[tʃ]` *(rất mạnh, gắt)* | Tương tự câu 2, `[tʃ]` còn gắt hơn → nghe rất rõ ***"Quatschelin"***, không đạt chuẩn phim tài liệu nghiêm túc. | **NGHI** |
+| **5** (18.6–26.7) | In der anderen Richtung, 2.600 Kilometer westlich von Johnston, steht ein Beobachter auf dem Atoll Kwatschelin. | `[ˈkvatʃəliːn]`<br>**KWA-tsche-lin** | **3**<br>**KWA**-tsche-lin | **Vô thanh** `[tʃ]` *(rõ, dài)* | **Dễ nhận ra** nhờ ngữ cảnh *"westlich von Johnston"*, nhưng vẫn nghe thành ***"Quatschelin"*** — càng lộ khi đặt ngay sau *Johnston* đọc `[dʒ]` hữu thanh tự nhiên. | **NGHI** |
+
+**Tóm tắt ngắn:** Chỉ **Câu 1** đạt tự nhiên nhất (phụ âm giữa mềm/bán hữu thanh, tránh lỗi đồng âm *Quatsch*). **Câu 2, 4, 5** đều bị vô thanh hóa mạnh thành `tsch` (`Quatschelin`). **Câu 3** đọc sai theo mặt chữ Đức (`-dja-lein`).

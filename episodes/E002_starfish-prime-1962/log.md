@@ -71,3 +71,8 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-194705/ch06.mp3 (2.2 MB): bản sao gửi người chấm (qc-voice_20261205-194705); bản gốc còn
 - 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-194705/ch07.mp3 (2.4 MB): bản sao gửi người chấm (qc-voice_20261205-194705); bản gốc còn
 - 2026-12-05T19:49:37 prune.py: đã dọn 24 file, giải phóng 0.03 GB
+- 2026-12-05T20:50:29 thử tên lượt 4: 13 tên (Honolulu, Hiroshima, Florida, John F. Kennedy, Hawaii, Kwajalein, Samoa, Tonga, Kasachstan, Karaganda, Astana, Washington, London), 779 ký tự TTS
+- 2026-12-05T20:52:23 giọng: khớp 98.9%, 0 nghi nặng, tạo 2 đoạn (999 ký tự)
+- 2026-12-05T20:52:23 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261205-205029/T1b-400km.jpg (0.1 MB): bản sao gửi người chấm (qc-lexicon_20261205-205029); bản gốc còn
+- 2026-12-05T20:52:23 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261205-205029/thu.mp3 (1.2 MB): bản sao gửi người chấm (qc-lexicon_20261205-205029); bản gốc còn
+- 2026-12-05T20:52:23 prune.py: đã dọn 2 file, giải phóng 0.00 GB

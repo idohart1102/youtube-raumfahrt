@@ -1,0 +1,119 @@
+[
+ {
+  "n": 1,
+  "term": "Honolulu",
+  "sentence": "Honolulu, Sonntagabend, der 8. Juli 1962.",
+  "sent_to_tts": "Honolulu, Sonntagabend, der 8. Juli 1962.",
+  "lexicon": null,
+  "start": 0.0,
+  "end": 5.0
+ },
+ {
+  "n": 2,
+  "term": "Hiroshima",
+  "sentence": "Das ist etwa neunzigmal so viel wie die Bombe von Hiroshima.",
+  "sent_to_tts": "Das ist etwa neunzigmal so viel wie die Bombe von Hiroshima.",
+  "lexicon": null,
+  "start": 6.2,
+  "end": 10.1
+ },
+ {
+  "n": 3,
+  "term": "Florida",
+  "sentence": "Und am nächsten Tag soll in Florida ein kleiner Satellit starten.",
+  "sent_to_tts": "Und am nächsten Tag soll in Florida ein kleiner Satellit starten.",
+  "lexicon": null,
+  "start": 11.3,
+  "end": 15.4
+ },
+ {
+  "n": 4,
+  "term": "John F. Kennedy",
+  "sentence": "Präsident John F. Kennedy steht unter Druck.",
+  "sent_to_tts": "Präsident John F. Kennedy steht unter Druck.",
+  "lexicon": null,
+  "start": 16.6,
+  "end": 19.5
+ },
+ {
+  "n": 5,
+  "term": "Hawaii",
+  "sentence": "Deshalb sollen die Raketen nach Südwesten fliegen, weg von Hawaii.",
+  "sent_to_tts": "Deshalb sollen die Raketen nach Südwesten fliegen, weg von Hawaii.",
+  "lexicon": null,
+  "start": 20.7,
+  "end": 25.1
+ },
+ {
+  "n": 6,
+  "term": "Kwajalein",
+  "sentence": "In der anderen Richtung, 2.600 Kilometer westlich von Johnston, steht ein Beobachter auf dem Atoll Kwajalein.",
+  "sent_to_tts": "In der anderen Richtung, 2.600 Kilometer westlich von Johnston, steht ein Beobachter auf dem Atoll Kwádjelin.",
+  "lexicon": "Kwádjelin",
+  "start": 26.3,
+  "end": 33.5
+ },
+ {
+  "n": 7,
+  "term": "Samoa",
+  "sentence": "Auch im Süden, bei Samoa und Tonga, leuchtet der Himmel.",
+  "sent_to_tts": "Auch im Süden, bei Samoa und Tonga, leuchtet der Himmel.",
+  "lexicon": null,
+  "start": 34.7,
+  "end": 39.3
+ },
+ {
+  "n": 8,
+  "term": "Tonga",
+  "sentence": "Auch im Süden, bei Samoa und Tonga, leuchtet der Himmel.",
+  "sent_to_tts": "Auch im Süden, bei Samoa und Tonga, leuchtet der Himmel.",
+  "lexicon": null,
+  "start": 40.5,
+  "end": 45.0
+ },
+ {
+  "n": 9,
+  "term": "Kasachstan",
+  "sentence": "Sie macht ihre eigenen Versuche, über Kasachstan.",
+  "sent_to_tts": "Sie macht ihre eigenen Versuche, über Kasachstan.",
+  "lexicon": null,
+  "start": 46.2,
+  "end": 49.5
+ },
+ {
+  "n": 10,
+  "term": "Karaganda",
+  "sentence": "Im Kraftwerk von Karaganda bricht ein Feuer aus.",
+  "sent_to_tts": "Im Kraftwerk von Karagandá bricht ein Feuer aus.",
+  "lexicon": "Karagandá",
+  "start": 50.7,
+  "end": 54.4
+ },
+ {
+  "n": 11,
+  "term": "Astana",
+  "sentence": "Tausend Kilometer Stromkabel zwischen den heutigen Städten Astana und Almaty fallen aus.",
+  "sent_to_tts": "Tausend Kilometer Stromkabel zwischen den heutigen Städten Astanah und Almaty fallen aus.",
+  "lexicon": "Astanah",
+  "start": 55.6,
+  "end": 61.7
+ },
+ {
+  "n": 12,
+  "term": "Washington",
+  "sentence": "Danach verhandeln Washington, Moskau und London.",
+  "sent_to_tts": "Danach verhandeln Washington, Moskau und London.",
+  "lexicon": null,
+  "start": 62.9,
+  "end": 66.4
+ },
+ {
+  "n": 13,
+  "term": "London",
+  "sentence": "Danach verhandeln Washington, Moskau und London.",
+  "sent_to_tts": "Danach verhandeln Washington, Moskau und London.",
+  "lexicon": null,
+  "start": 67.6,
+  "end": 71.2
+ }
+]

@@ -64,3 +64,6 @@
 {"ts": "2026-12-05T20:27:53", "gate": "plan-lint", "round": 12, "verdict": "KHÔNG ĐẠT", "score": null, "by": "plan_lint.py", "out": "qa/plan_lint.md", "out_sha": "31e4232237be", "in_sha": "052b0aa75f11", "note": "1 lỗi"}
 {"ts": "2026-12-05T20:28:01", "gate": "plan-lint", "round": 13, "verdict": "ĐẠT", "score": null, "by": "plan_lint.py", "out": "qa/plan_lint.md", "out_sha": "b0f0ad649592", "in_sha": "ca91f2a3e366", "note": "0 lỗi"}
 {"ts": "2026-12-05T20:28:09", "gate": "sheet-run", "round": 1, "verdict": "KHÔNG ĐẠT", "score": null, "by": "gpt-6.2-sol", "out": "qa/sheet_review.md", "out_sha": "4729065dcce2", "in_sha": null, "note": "67 sửa, 0 bỏ sót, 0 trang lỗi"}
+{"ts": "2026-12-05T20:51:20", "gate": "lexicon", "round": 1, "verdict": "ĐẠT", "score": 100.0, "by": "gemini-4-neon-high", "out": "qa/qc-lexicon_v1.md", "out_sha": "194e9aff999d", "in_sha": "1668a86d4d40", "note": "đúng 13"}
+{"ts": "2026-12-05T20:52:23", "gate": "voice-machine", "round": 6, "verdict": "ĐẠT", "score": 98.9, "by": "voice.py", "out": "qa/voice_check.md", "out_sha": "2cbb81e72cfb", "in_sha": "3e89d5e36a87", "note": "0 nghi nặng"}
+{"ts": "2026-12-05T20:55:07", "gate": "voice", "round": 3, "verdict": "ĐẠT", "score": 97.0, "by": "gemini-4-neon-high", "out": "qa/qc-voice_v3.md", "out_sha": "da346b38e4da", "in_sha": "3e89d5e36a87", "note": "lỗi nặng 0"}
