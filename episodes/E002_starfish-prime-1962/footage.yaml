@@ -278,3 +278,67 @@ I08:
   year: 1962
   kind: image
   death_audio: false
+I09:
+  file: media/raw/I09-Kennedy-Address-26-July-1963-page-1.jpg
+  title: Kennedy Address 26 July 1963 page 1
+  archive: Wikimedia Commons
+  url: (siehe license, Beleg)
+  license: Public Domain (JFK Library / NARA, Office of the Personal Secretary; Beleg https://commons.wikimedia.org/wiki/File:Remarks_of_the_President_in_Nationwide_Radio-TV_Address,_26_July_1963_-_DPLA_-_b007aa78e2de530239fd4a7c13f3f414_(page_1).jpg)
+  credit: JFK Library / NARA
+  year: 1963
+  kind: doc
+  death_audio: false
+I10:
+  file: media/raw/I10-Kennedy-Address-26-July-1963-page-7.jpg
+  title: Kennedy Address 26 July 1963 page 7
+  archive: Wikimedia Commons
+  url: (siehe license, Beleg)
+  license: Public Domain (JFK Library / NARA; Beleg https://commons.wikimedia.org/wiki/File:Remarks_of_the_President_in_Nationwide_Radio-TV_Address,_26_July_1963_-_DPLA_-_b007aa78e2de530239fd4a7c13f3f414_(page_7).jpg)
+  credit: JFK Library / NARA
+  year: 1963
+  kind: doc
+  death_audio: false
+I11:
+  file: media/raw/I11-Signing-Outer-Space-Treaty-1967.jpg
+  title: Signing Outer Space Treaty 1967
+  archive: Wikimedia Commons
+  url: (siehe license, Beleg)
+  license: CC BY 2.0 (ITU; https://creativecommons.org/licenses/by/2.0/; Beleg https://commons.wikimedia.org/wiki/File:Signing_Outer_Space_Treaty.jpg;
+    bearbeitet)
+  credit: ITU, CC BY 2.0
+  year: 1967
+  kind: image
+  death_audio: false
+I12:
+  file: media/raw/I12-White-House-June-2024.jpg
+  title: White House June 2024
+  archive: Wikimedia Commons
+  url: (siehe license, Beleg)
+  license: CC BY-SA 4.0 (DJTechYT; https://creativecommons.org/licenses/by-sa/4.0/; Beleg https://commons.wikimedia.org/wiki/File:The_White_House_June_2024.jpg;
+    bearbeitet)
+  credit: DJTechYT, CC BY-SA 4.0
+  year: 2024
+  kind: image
+  death_audio: false
+I13:
+  file: media/raw/I13-Kremlin-Senate-Palace-2025.jpg
+  title: Kremlin Senate Palace 2025
+  archive: Wikimedia Commons
+  url: (siehe license, Beleg)
+  license: CC BY 4.0 (Juri D.K.; https://creativecommons.org/licenses/by/4.0/; Beleg https://commons.wikimedia.org/wiki/File:Moscow_-_August_2025_-_Kremlin_Wall,_Senate_Palace.jpg;
+    verkleinert)
+  credit: Juri D.K., CC BY 4.0
+  year: 2025
+  kind: image
+  death_audio: false
+I14:
+  file: media/raw/I14-United-Nations-Headquarters-2023.jpg
+  title: United Nations Headquarters 2023
+  archive: Wikimedia Commons
+  url: (siehe license, Beleg)
+  license: CC BY 4.0 (Jakub Hałun; https://creativecommons.org/licenses/by/4.0/; Beleg https://commons.wikimedia.org/wiki/File:Headquarters_of_the_United_Nations,_New_York_City,_20231001_1103_1006.jpg;
+    verkleinert)
+  credit: Jakub Hałun, CC BY 4.0
+  year: 2023
+  kind: image
+  death_audio: false
