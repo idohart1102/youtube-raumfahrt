@@ -171,6 +171,16 @@ def v3_check(ep, ss, rows, E, W):
         E.append(f'tư liệu thật dự kiến {first["tl"] / first["all"]:.0%} trong 6 phút đầu (sàn {K["video_min_first6"]:.0%})')
     if tot['tl'] and tot['st'] / tot['tl'] > K['stand_in_warn']:
         (E if K.get('stand_in_error') else W).append(f'đứng thay dự kiến {tot["st"] / tot["tl"]:.0%} thời lượng tư liệu (trần {K["stand_in_warn"]:.0%})')
+    rank = rz.load_json(ep / 'qa' / 'hook_rank.json', {})
+    if not rank.get('rank'):
+        E.append('chưa xếp hạng hình mở: lập hook.yaml (8-12 ứng viên) rồi gpt_review.py hook <mã> (mục 2.9, Sếp chốt 2026-12-06)')
+    elif ss:
+        top = rank['rank'][:K['hook_top']]
+        cand = {c['id']: c for c in rank.get('candidates', [])}
+        r0 = rows.get(ss[0][0]) or {}
+        keys = {x['key'] for x in refs_of(r0.get('refs', '')) if x.get('key')}
+        if not any((cand.get(k) or {}).get('src') in keys or k in r0.get('refs', '') for k in top):
+            E.append(f'{ss[0][0]}: đoạn lời đầu chưa gán hình mở thuộc {K["hook_top"]} hạng đầu ({", ".join(top)}): hình đẹp nhất đặt ở 0-5 s')
     if not deep_early:
         E.append(f'chưa gán sa bàn/minh họa có chiều sâu cho một đoạn trước {K["depth_before"] // 60}:{K["depth_before"] % 60:02d} '
                  '(loại "minh họa", ghi chú có "sa bàn" hoặc "chiều sâu")')

@@ -22,7 +22,10 @@ v3:            # luồng v3 (docs/decisions.md 2026-12-06; research/pipeline-v3-
   depth_dur: [6, 15]        # độ dài cảnh sa bàn mở đầu
   stand_in_warn: 0.20       # trần đứng thay (thời lượng tư liệu): cảnh báo tới khi MrBeast chốt thành lỗi
   stand_in_error: false
-  short_ok_max: 2
+  min_scene: 3.0           # không cảnh dưới 3 s trên toàn tập (Sếp chốt 2026-12-06), bỏ short_ok
+  hook_cut: [3.0, 5.0]      # cảnh đầu tập kết thúc trong khoảng này (hình đẹp nhất rồi cắt)
+  hook_top: 3               # cảnh 1 và 2 thuộc 3 hạng đầu của qa/hook_rank.json
+  hook_reuse_max: 1         # hình mở dùng lại ở cao trào, ngoài trần reuse_ok (MrBeast chọn 2026-12-06)
   reuse_ok_max: 3           # trần tạm, chốt sau nghiệm thu trên nguồn E002
   sheet_override_max: 5     # dòng ngoại lệ ảnh ghép mỗi tập (trần tạm)
   unflag_max: 6             # lần gỡ cờ dừng cả tập; quá thì 'tập có vấn đề', hỏi MrBeast

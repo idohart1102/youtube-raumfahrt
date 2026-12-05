@@ -86,11 +86,54 @@ def v3_checks(ep, epi, tl, ctx, plan, content_end, E, W):
     if st_t / clip_t > K['stand_in_warn']:
         (E if K.get('stand_in_error') else W).append(
             f'hình đứng thay {st_t / clip_t:.0%} thời lượng tư liệu (trần {K["stand_in_warn"]:.0%}; câu khẳng định cụ thể dùng minh họa)')
-    # cờ miễn có trần
-    n_short = sum(1 for x in plan.values() if x.get('short_ok'))
-    if n_short > K['short_ok_max']:
-        E.append(f'{n_short} cảnh short_ok, tối đa {K["short_ok_max"]} mỗi tập (E002 có 3 cảnh chớp lọt bản cuối)')
-    reuse = [x['id'] for x in plan.values() if x.get('reuse_ok')]
+    # nhịp mở đầu (Sếp chốt 2026-12-06, mục 2.9): không cảnh dưới 3 s; cảnh đầu cắt trong giây 3-5; cảnh 1 và 2 khác cú máy và
+    # thuộc top 3 hình mở do GPT xếp hạng (qa/hook_rank.json)
+    for s in scenes:
+        d = min(s['end'], content_end) - s['start']
+        if s['kind'] != 'black' and d < K['min_scene'] - 0.01:
+            E.append(f"{s['id']}: cảnh {d:.1f} s, dưới {K['min_scene']:.0f} s (cấm trên toàn tập, không còn short_ok)")
+    if any(x.get('short_ok') for x in plan.values()):
+        W.append('edl.json còn cờ short_ok: từ E003 không có tác dụng (bỏ cờ)')
+    c0, c1 = K['hook_cut']
+    if scenes and not (c0 - 0.01 <= scenes[0]['end'] <= c1 + 0.01):
+        E.append(f"cảnh đầu {scenes[0]['id']} kết thúc ở {scenes[0]['end']:.2f} s: phải cắt trong giây {c0:.0f}-{c1:.0f} (luật mở đầu)")
+    cutsd = {c['id']: c for c in rz.load_json(ep / 'build' / 'cuts.json', [])}
+    if len(scenes) >= 2:
+        a, b = cutsd.get(scenes[0]['id']), cutsd.get(scenes[1]['id'])
+        if a and b and a['src'] == b['src'] and -0.5 <= b['in'] - (a['in'] + a['dur']) < 2.5:
+            E.append(f"{scenes[0]['id']} và {scenes[1]['id']} nối tiếp cùng một cú máy ({a['src']}): người xem không thấy chuyển cảnh ở giây 3-5")
+    rank = rz.load_json(ep / 'qa' / 'hook_rank.json', {})
+    if not rank.get('rank'):
+        E.append('chưa có qa/hook_rank.json (gpt_review.py hook <mã>, ứng viên ở hook.yaml): không biết hình đẹp nhất')
+    else:
+        top = rank['rank'][:K['hook_top']]
+        cand = {c['id']: c for c in rank.get('candidates', [])}
+        def in_top(s):
+            c = cutsd.get(s['id'])
+            src = c['src'] if c else (ctx.get(s['id']) or {}).get('src')
+            t = c['in'] if c else None
+            for k in top:
+                x = cand.get(k) or {}
+                if x.get('src') == src and (t is None or x.get('in') is None or x['in'] - 1 <= t <= x['in'] + x.get('dur', 10) + 1):
+                    return k
+            return None
+        for s in scenes[:2]:
+            if s['start'] < 5 and not in_top(s):
+                E.append(f"{s['id']} (0-5 s) không thuộc {K['hook_top']} hạng đầu của qa/hook_rank.json ({', '.join(top)})")
+    hooks = [x['id'] for x in plan.values() if x.get('hook_reuse')]
+    if len(hooks) > K['hook_reuse_max']:
+        E.append(f'{len(hooks)} cảnh hook_reuse, tối đa {K["hook_reuse_max"]} mỗi tập')
+    gok0 = rz.load_json(ep / 'qa' / 'reuse_ok.json', {})
+    for i in hooks:
+        if (gok0.get(i) or {}).get('verdict') != 'KHÁC CẢNH':
+            E.append(f'{i}: hook_reuse chưa có GPT 6.2 sol xác nhận (gpt_review.py reuse)')
+        c, h0 = cutsd.get(i), cutsd.get(scenes[0]['id']) if scenes else None
+        if c and h0 and c['src'] == h0['src'] and abs(c['in'] - h0['in']) < 0.5 and not plan[i].get('source_short'):
+            E.append(f'{i}: hook_reuse trùng hoàn toàn đoạn mở (cùng mốc): lấy mốc khác của cú máy hoặc khác khung; nguồn quá ngắn thì ghi source_short')
+        logt = (ep / 'log.md').read_text(encoding='utf-8') if (ep / 'log.md').exists() else ''
+        if f'hook_reuse {i}' not in logt:
+            rz.log(ep, f'plan_lint: hook_reuse {i} (hình mở dùng lại ở cao trào, MrBeast cho 1 lần/tập)')
+    reuse = [x['id'] for x in plan.values() if x.get('reuse_ok') and not x.get('hook_reuse')]
     if len(reuse) > K['reuse_ok_max']:
         E.append(f'{len(reuse)} cảnh reuse_ok ({", ".join(reuse[:8])}), trần tạm {K["reuse_ok_max"]} mỗi tập (E002 tự khai 12 cảnh, '
                  'bản cuối chê lặp đúng vùng đó)')
@@ -221,7 +264,7 @@ def main():
                     E.append(f"{c['src']}: ảnh AI trông như thật phải có ảnh tham chiếu thật (refs), Sếp chốt 2026-12-05")
         d = min(s['end'], content_end) - s['start']
         if s['start'] < content_end:
-            if d < 1.5 and s['kind'] != 'black' and not _plan.get(s['id'], {}).get('short_ok'):
+            if not V3 and d < 1.5 and s['kind'] != 'black' and not _plan.get(s['id'], {}).get('short_ok'):
                 E.append(f"{s['id']}: cảnh chỉ {d:.1f} s, dưới 1,5 s (người chấm E001 bắt là chớp hình; cố ý thì ghi short_ok)")
             if s['kind'] == 'clip' and d > 12:
                 W.append(f"{s['id']}: clip dài {d:.1f} s (sổ tay B.1: 3-10 giây; tờ luật: trên 12 giây là dài)")
@@ -236,7 +279,7 @@ def main():
     for k, lst in by_src.items():
         lst.sort(key=lambda c: c['in'])
         for x, y in zip(lst, lst[1:]):
-            if overlap(x['in'], x['in'] + x['dur'], y['in'], y['in'] + y['dur']) and not plan[y['id']].get('reuse_ok'):
+            if overlap(x['in'], x['in'] + x['dur'], y['in'], y['in'] + y['dur']) and not any(plan[z['id']].get(k) for z in (x, y) for k in ('reuse_ok', 'hook_reuse')):
                 E.append(f"{x['id']} và {y['id']}: dùng chồng đoạn {k} {y['in']:.1f}s (luật 1; nếu thật cần thì ghi reuse_ok kèm lý do)")
     idx = rz.ROOT / 'docs' / 'footage-used.tsv'
     if idx.exists():
@@ -281,7 +324,7 @@ def main():
     if miss:
         W.append(f'{len(miss)} clip chưa có nguồn trên máy: chưa kiểm trùng giữa các bản sao phim')
     for x, y, r in checks.copies(cuts, checks.dhashes(ep, cuts, foot), same_src=V3):
-        if not (plan.get(x, {}).get('reuse_ok') or plan.get(y, {}).get('reuse_ok')):
+        if not any(plan.get(z, {}).get(k) for z in (x, y) for k in ('reuse_ok', 'hook_reuse')):
             E.append(f"{x} và {y}: hình gần như trùng ({r:.0%} khung): hai bản sao của cùng cuộn phim, hoặc phim gốc tự lặp cú máy ở "
                      'mốc khác (luật 1; E001 Mặt Trăng F01/F02, E002 vòng khói F01 3 lần); đổi một cảnh hoặc ghi reuse_ok (có GPT xác nhận)')
 

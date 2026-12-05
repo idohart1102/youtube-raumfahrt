@@ -1,0 +1,5 @@
+# Ứng viên hình mở 0-5 s (luồng v3, mục 2.9 phương án v3; Sếp chốt 2026-12-06). Opus lập ở bước kịch bản (B3), 8-12 ứng viên:
+# cảnh danh mục có điểm "dep" cao, ảnh tĩnh, hoặc khung minh họa. GPT 6.2 sol xếp hạng: gpt_review.py hook <mã> → qa/hook_rank.json.
+# Tiêu chí: nét, bố cục mạnh, sức gợi đúng chuyện, không chữ phim gốc, không cảnh tử nạn (luật cứng 5).
+candidates:
+  # - {id: h1, src: F05, in: 255.0, dur: 4, note: "Thor rời bệ ban đêm"}

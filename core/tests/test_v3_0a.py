@@ -119,8 +119,33 @@ def t_plan_lint(e002: Path, tmp: Path):
     case('plan_lint trên bản chép E002: bắt lặp đoạn tư liệu trong cùng nguồn', bool(rep) or None,
          f'{len(rep)} cặp (vd {rep[0][:120]})' if rep else 'không có cặp nào (kiểm thủ công: nguồn có trên máy?)')
     case('plan_lint trên bản chép E002: 12 reuse_ok vượt trần 3 và chưa có GPT xác nhận', 'cảnh reuse_ok' in out and 'chưa có GPT 6.2 sol xác nhận' in out)
-    case('plan_lint trên bản chép E002: 3 short_ok vượt trần 2', 'cảnh short_ok, tối đa 2' in out)
+    n3 = sum(1 for l in out.splitlines() if 'dưới 3 s (cấm trên toàn tập' in l)
+    case('nhịp mở đầu: cảnh dưới 3 s bị chặn trên bản chép E002 (55 cảnh theo số đo)', n3 >= 40, f'{n3} cảnh')
+    case('nhịp mở đầu: cảnh đầu E002 (7,4 s) không cắt trong giây 3-5', 'phải cắt trong giây 3-5' in out)
+    case('nhịp mở đầu: s001 và s002 nối tiếp cùng cú máy F02', 'nối tiếp cùng một cú máy' in out)
+    case('nhịp mở đầu: thiếu qa/hook_rank.json là lỗi', 'chưa có qa/hook_rank.json' in out)
     return out
+
+
+def t_hook_gpt(ep: Path):
+    """Gọi GPT 6.2 sol thật (RZ_GPT=1): xếp hạng 8 ứng viên hình mở của E002."""
+    import gpt_review
+    rz.save_yaml(ep / 'hook.yaml', {'candidates': [
+        {'id': 'h1', 'src': 'F05', 'in': 250.6, 'dur': 4, 'note': 'Thor rời bệ ban đêm (Starfish Prime)'},
+        {'id': 'h2', 'src': 'F01', 'in': 418.0, 'dur': 4, 'note': 'quả cầu sáng Starfish trên trời'},
+        {'id': 'h3', 'src': 'F05', 'in': 630.0, 'dur': 4, 'note': 'cực quang nhân tạo nhìn từ Hawaii'},
+        {'id': 'h4', 'src': 'F04', 'in': 460.0, 'dur': 4, 'note': 'Thor bị phá hủy trên trời'},
+        {'id': 'h5', 'src': 'F09', 'in': 30.0, 'dur': 4, 'note': 'vệ tinh Telstar'},
+        {'id': 'h6', 'src': 'F01', 'in': 60.0, 'dur': 4, 'note': 'bản đồ Thái Bình Dương'},
+        {'id': 'h7', 'src': 'F04', 'in': 90.0, 'dur': 4, 'note': 'không ảnh đảo Johnston'},
+        {'id': 'h8', 'src': 'F02', 'in': 1007.0, 'dur': 4, 'note': 'cảnh mở gốc của E002'}]})
+    try:
+        gpt_review.do_hook(argparse.Namespace(), ep)
+    except Exception as e:  # noqa: BLE001
+        return case('gpt_review.py hook xếp hạng ứng viên (GPT thật)', False, str(e)[:200])
+    r = rz.load_json(ep / 'qa' / 'hook_rank.json', {})
+    ok = len(r.get('rank', [])) >= 6 and 'trống' not in r.get('note', '')
+    case('gpt_review.py hook xếp hạng ứng viên (GPT thật, đủ ảnh)', ok, f"hạng {r.get('rank')}; {r.get('note', '')[:160]}")
 
 
 def t_status(tmp: Path):
@@ -213,6 +238,10 @@ def main():
     if e002 and e002.is_dir():
         t_coverage(e002, tmp)
         t_plan_lint(e002, tmp)
+        if os.environ.get('RZ_GPT') == '1':
+            t_hook_gpt(tmp / 'E902_starfish')
+        else:
+            case('gpt_review.py hook (GPT thật)', None, 'đặt RZ_GPT=1 để chạy')
     else:
         case('các ca trên bản chép E002', None, 'chưa đặt RZ_E002')
     bad = [r for r in RESULTS if r[1] == 'KHÔNG ĐẠT']

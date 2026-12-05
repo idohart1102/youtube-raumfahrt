@@ -3,7 +3,8 @@
   .venv/bin/python core/scripts/gpt_review.py sheet E001 [--pages 1,2] [--jobs 4]
   .venv/bin/python core/scripts/gpt_review.py asset E001 [--images ai01,ai02]
   .venv/bin/python core/scripts/gpt_review.py thumb E001            # soi thumbnail (sai thời đại, chữ, nhãn)
-  .venv/bin/python core/scripts/gpt_review.py reuse E003            # (luồng v3) xác nhận cờ reuse_ok: cảnh có thật khác cảnh đã dùng không
+  .venv/bin/python core/scripts/gpt_review.py reuse E003            # (luồng v3) xác nhận cờ reuse_ok / hook_reuse
+  .venv/bin/python core/scripts/gpt_review.py hook E003             # (luồng v3) xếp hạng ứng viên hình mở trong hook.yaml
 
 sheet: mỗi trang qa/sheet/page_NN.jpg một lần gọi, kèm luật soi hình ở docs/review-brief.md mục "Soi hình".
   Cảnh ĐẠT được ghi vào qa/sheet_ok.json kèm h0 của manifest; cảnh SỬA ghi vào qa/sheet_review.md (gộp lỗi theo id).
@@ -246,7 +247,13 @@ def do_reuse(a, ep):
     foot = rz.load_yaml(ep / 'footage.yaml')
     by = {c['id']: c for c in cuts}
     pairs = {}
+    first = cuts[0]['id'] if cuts else None
+    hooks = set()
     for c in cuts:
+        if plan.get(c['id'], {}).get('hook_reuse') and first and c['id'] != first:
+            pairs[c['id']] = first  # hình mở dùng lại ở cao trào (MrBeast cho 1 lần/tập): so với cảnh mở
+            hooks.add(c['id'])
+            continue
         if not plan.get(c['id'], {}).get('reuse_ok'):
             continue
         for d in cuts:
@@ -272,9 +279,15 @@ def do_reuse(a, ep):
                                     str(pub / 'clips' / f'{sid}.mp4'), '-frames:v', '1', '-vf', 'scale=480:-2', str(p)], check=False)
                     if p.exists():
                         ims.append(p)
-            r = codex(f'Ba ảnh đầu là cảnh {i}, ba ảnh sau là cảnh {j} trong cùng một phim tài liệu. Người xem có thấy đây là CÙNG MỘT '
-                      'đoạn phim bị dùng lại không? TRÙNG nếu cùng cú máy, cùng người/vật, cùng góc; KHÁC CẢNH nếu chỉ giống màu, '
-                      'giống nền trời đêm hay cùng loại cảnh. Ghi chú một câu tiếng Việt.', ims, SCHEMA_REUSE)
+            if i in hooks:
+                q = (f'Ba ảnh đầu là cảnh {i} (đoạn cao trào), ba ảnh sau là cảnh mở đầu {j} của cùng phim tài liệu. Hình mở được phép '
+                     'dùng lại ở cao trào một lần, nhưng KHÔNG được trùng hoàn toàn: phải là mốc khác của cùng cú máy hoặc cách cắt khung '
+                     'khác. KHÁC CẢNH nếu khác mốc hoặc khác khung rõ ràng; TRÙNG nếu gần như y hệt từng khung. Ghi chú một câu tiếng Việt.')
+            else:
+                q = (f'Ba ảnh đầu là cảnh {i}, ba ảnh sau là cảnh {j} trong cùng một phim tài liệu. Người xem có thấy đây là CÙNG MỘT '
+                     'đoạn phim bị dùng lại không? TRÙNG nếu cùng cú máy, cùng người/vật, cùng góc; KHÁC CẢNH nếu chỉ giống màu, '
+                     'giống nền trời đêm hay cùng loại cảnh. Ghi chú một câu tiếng Việt.')
+            r = codex(q, ims, SCHEMA_REUSE)
         res[i] = {'verdict': r['verdict'], 'partner': j, 'note': r['note'], 'h': h, 'ts': rz.now(), 'by': MODEL}
         jlog(ep, {'mode': 'reuse', 'scene': i, 'partner': j, 'verdict': r['verdict']})
         print(f"{i} ~ {j}: {r['verdict']} ({r['note']})")
@@ -284,9 +297,55 @@ def do_reuse(a, ep):
     rz.save_json(ep / 'qa' / 'reuse_ok.json', res)
 
 
+SCHEMA_HOOK = {'type': 'object', 'additionalProperties': False, 'required': ['rank', 'note'],
+               'properties': {'rank': {'type': 'array', 'items': {'type': 'string'}}, 'note': {'type': 'string'}}}
+
+
+def do_hook(a, ep):
+    """Xếp hạng ứng viên hình mở 0-5 s trong hook.yaml trên MỘT trang (luồng v3, mục 2.9; Sếp chốt 2026-12-06). Chỉ GPT ghi
+    qa/hook_rank.json; plan_lint và coverage.py đòi cảnh mở thuộc 3 hạng đầu."""
+    from PIL import Image, ImageDraw  # noqa: PLC0415
+    hk = rz.load_yaml(ep / 'hook.yaml') or {}
+    cand = [c for c in (hk.get('candidates') or []) if c and c.get('id') and c.get('src')]
+    if not 3 <= len(cand) <= 14:
+        raise SystemExit(f'hook.yaml cần 8-12 ứng viên (đang {len(cand)})')
+    foot = rz.load_yaml(ep / 'footage.yaml')
+    imgs = rz.load_yaml(ep / 'images.yaml') or {}
+    W, H = 400, 224
+    page = Image.new('RGB', (4 * W, ((len(cand) + 3) // 4) * (H + 26)), (18, 18, 22))
+    d = ImageDraw.Draw(page)
+    with tempfile.TemporaryDirectory() as td:
+        for k, c in enumerate(cand):
+            x, y = (k % 4) * W, (k // 4) * (H + 26)
+            f = (ep / foot[c['src']]['file']) if c['src'] in foot else (ep / 'media' / 'img' / f"{c['src']}.png")
+            p = Path(td) / f'{k}.jpg'
+            t = float(c.get('in') or 0) + float(c.get('dur') or 2) / 2
+            args = ['ffmpeg', '-nostdin', '-loglevel', 'error', '-y'] + (['-ss', f'{t:.2f}'] if c['src'] in foot and
+                                                                          f.suffix.lower() not in ('.jpg', '.png') else [])
+            subprocess.run(args + ['-i', str(f), '-frames:v', '1', '-vf', f'scale={W}:{H}:force_original_aspect_ratio=decrease:force_divisible_by=2,pad={W}:{H}:-1:-1',
+                                   str(p)], check=False)
+            if not p.exists():
+                raise SystemExit(f"không chụp được khung ứng viên {c['id']} ({c['src']} {c.get('in')}): sửa hook.yaml (mốc trong nguồn)")
+            page.paste(Image.open(p).convert('RGB'), (x, y + 26))
+            d.text((x + 6, y + 4), f"{c['id']}  {c['src']} {c.get('in', '')}", fill=(143, 211, 255))
+        sheet = ep / 'qa' / 'hook_sheet.jpg'
+        page.save(sheet, quality=88)
+    r = codex('Đây là các ứng viên cho 5 giây ĐẦU TIÊN của một phim tài liệu lịch sử vũ trụ trên YouTube (khán giả Đức). Xếp hạng TẤT CẢ '
+              'ứng viên từ mạnh nhất tới yếu nhất (trường rank = danh sách id). Tiêu chí: hình nét, bố cục mạnh, gợi đúng câu chuyện, '
+              'người xem muốn xem tiếp; trừ điểm nếu có chữ của phim gốc, logo, khung hỏng; loại khỏi 3 hạng đầu nếu là cảnh tử nạn '
+              'hay thi thể. Ghi chú một câu tiếng Việt vì sao hạng 1. Mô tả ứng viên: '
+              + '; '.join(f"{c['id']}: {c.get('note', '')}" for c in cand), [sheet], SCHEMA_HOOK)
+    ids = {c['id'] for c in cand}
+    rank = [x for x in r['rank'] if x in ids]
+    rz.save_json(ep / 'qa' / 'hook_rank.json', {'rank': rank, 'note': r['note'], 'candidates': cand, 'by': MODEL, 'ts': rz.now(),
+                                                 'sheet_sha': rz.file_sha(sheet)})
+    jlog(ep, {'mode': 'hook', 'rank': rank})
+    print('hạng:', ', '.join(rank), '|', r['note'])
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('mode', choices=['sheet', 'asset', 'thumb', 'reuse'])
+    ap.add_argument('mode', choices=['sheet', 'asset', 'thumb', 'reuse', 'hook'])
     ap.add_argument('episode')
     ap.add_argument('--pages', default='')
     ap.add_argument('--images', default='')
@@ -299,6 +358,8 @@ def main():
             do_sheet(a, ep)
         elif a.mode == 'reuse':
             do_reuse(a, ep)
+        elif a.mode == 'hook':
+            do_hook(a, ep)
         else:
             do_asset(a, ep, thumb=a.mode == 'thumb')
         st = rz.status(ep)
