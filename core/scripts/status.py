@@ -321,8 +321,17 @@ def metrics(ep):
     out['dung'] = {'go_co': len(stops), 'ap_bang': sum('áp bảng mục' in x for _, x in stops),
                    'cho_nguoi': sum(1 for w in waits if w >= 5) + len(sep), 'phut_cho': round(sum(w for w in waits if w >= 5)),
                    'ngoai_le_sep': len(sep)}
+    # thời gian làm thật và thời gian chờ (luồng v3, việc 0.10): xếp mọi sự kiện (lượt cổng, dòng nhật ký có giờ) theo thời gian;
+    # khoảng trống < 15 phút tính là làm, >= 15 phút tính là chờ/dừng (đồng hồ = làm + chờ)
+    ev = sorted({_ts(g['ts']) for g in rz.gates(ep)} | {t for t, _ in lt})
+    gaps = [(b - a).total_seconds() / 60 for a, b in zip(ev, ev[1:])]
+    out['lam_that_phut'] = round(sum(g for g in gaps if g < 15))
+    out['cho_phut'] = round(sum(g for g in gaps if g >= 15))
     tts = sum(int(m.group(1)) for _, x in lt for m in [re.search(r'\((\d+) ký tự(?: TTS)?\)|(\d+) ký tự TTS', x)] if m and m.group(1))
     tts += sum(int(m.group(1)) for _, x in lt for m in [re.search(r', (\d+) ký tự TTS', x)] if m)
+    led = ep / 'qa' / 'tts_ledger.jsonl'
+    if led.exists():
+        tts = max(tts, sum(json.loads(l).get('chars', 0) for l in led.read_text(encoding='utf-8').splitlines() if l.strip()))
     runs = [json.loads(l) for l in (ep / 'qa' / 'gemini_runs.jsonl').read_text(encoding='utf-8').splitlines()] \
         if (ep / 'qa' / 'gemini_runs.jsonl').exists() else []
     gpt = (ep / 'qa' / 'gpt_review.jsonl').read_text(encoding='utf-8').splitlines() if (ep / 'qa' / 'gpt_review.jsonl').exists() else []
@@ -332,6 +341,9 @@ def metrics(ep):
         lex = rz.load_lexicon()
         script_chars = sum(len(rz.tts_text(rz.seg_text(it), lex)) for ch in sc['chapters'] for it in ch['items'] if it['type'] == 'seg')
     neon = sum(1 for r in runs if r.get('model') == rz.CFG['models']['gemini_high'])
+    if script_chars and (ep / 'voice').is_dir() and any((ep / 'voice').glob('*.mp3')) and tts < script_chars:
+        out['tts_ghi_chu'] = f'bộ đếm {tts} ký tự < kịch bản {script_chars}: giọng lượt đầu tạo ở phiên khác hoặc từ cache; tính tối thiểu = kịch bản'
+        tts = script_chars
     out['dung_luong'] = {'tts_ky_tu': tts, 'tts_ky_tu_kich_ban': script_chars, 'tts_gap': round(tts / script_chars, 2) if script_chars else None,
                          'gemini_luot': len(runs), 'gemini_phut': round(sum(r.get('secs') or 0 for r in runs) / 60),
                          'neon_high_luot': neon, 'gpt_ban_ghi': len(gpt),

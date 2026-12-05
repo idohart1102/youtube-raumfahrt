@@ -295,6 +295,9 @@ def main():
     cost = st.get('cost') or {}
     cost['tts_chars'] = int(cost.get('tts_chars') or 0) + chars
     rz.set_status(ep, cost=cost, step='4a-giong', voice_match=round(total, 4))
+    if chars:  # sổ ký tự TTS đã gửi (status.py metrics cộng từ đây; sổ lỗi 60: bộ đếm cũ hụt khi giọng tạo ở phiên khác)
+        with (ep / 'qa' / 'tts_ledger.jsonl').open('a', encoding='utf-8') as f:
+            f.write(__import__('json').dumps({'ts': rz.now(), 'segs': made, 'chars': chars}, ensure_ascii=False) + '\n')
     verdict = 'ĐẠT' if total >= rz.CFG['voice']['min_match'] and not low else 'KHÔNG ĐẠT'
     rz.gate_log(ep, 'voice-machine', verdict, 'voice.py', out, score=round(total * 100, 1), note=f'{len(crit)} nghi nặng',
                 in_sha=sigs.current(ep, 'voice-machine'))
