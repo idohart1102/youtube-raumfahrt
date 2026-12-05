@@ -89,7 +89,7 @@
 ## Tài liệu
 - **Luật**:
   - `docs/channel-dna.md`: **hiến pháp kênh** (bản 4.9). Căn cứ ở `research/niche-dna-2026-12-04/`.
-  - `docs/title-thumbnail-rules.md`: tiêu đề và thumbnail (v4.5, Sếp duyệt 2026-12-05). Dữ liệu ở `research/packaging-2026-12-04/`.
+  - `docs/title-thumbnail-rules.md`: tiêu đề và thumbnail (v4.6, Sếp duyệt 2026-12-05; v4.6 MrBeast chốt). Dữ liệu ở `research/packaging-2026-12-04/`.
   - `docs/card-rules.md`: thẻ trên hình.
 - **Tay nghề và hướng đề**:
   - `docs/craft-playbook.md`: sổ tay kịch bản, hình, âm thanh, đóng gói, vận hành, đo lường.

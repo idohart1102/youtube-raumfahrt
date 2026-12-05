@@ -87,7 +87,7 @@ Mỗi lần đề xuất, gửi MrBeast **3-5 đề đã xếp hạng** để tr
 
 ```
 #1 [Tên đề] – điểm [x/10]
-Tiêu đề tạm (theo title-thumbnail-rules.md v4.5, chốt sau bằng dong-goi): …
+Tiêu đề tạm (theo title-thumbnail-rules.md v4.6, chốt sau bằng dong-goi): …
 Có số vidIQ: có (bắt buộc; hết credit thì báo MrBeast)
 Sóng đang bám:
   - Tên sóng: …   Loại: tin tức / đề tài / đoán trước   Khung: 1 ngày / 3 ngày / 1 tuần / 2 tuần / 1 tháng

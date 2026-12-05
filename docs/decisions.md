@@ -190,7 +190,7 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   - Vẫn giữ việc chọn hình đúng thời đại. Hình đứng thay (đúng loại, khác vật hoặc năm) khai nội bộ `stand_in` trong `edl.json`; `plan_lint` đòi khi năm tư liệu khác năm sự kiện. Lời đoạn đó không khẳng định hình là chính sự kiện; cổng chương soi điểm này. Tính chất ảnh ghi trong nhật ký tập và mô tả khi cần.
   - E001 giữ bản cũ qua cờ legacy (`rz.symbolbild_legacy`). Dựng lại E001 không nhãn: phiên khác làm sau khi core/ mới lên main.
   - Đã sửa: luật cứng 3 (`AGENTS.md`), hiến pháp 4.9 (Điều 3 mục 4, bảng Điều 9 dòng 4), `pipeline.md`, sổ tay 1.15, `card-rules.md`, `bo-ao.md`, `review-brief.md`, `channel-page.md`, skill `dung-tap`; core/ (`rz.py`, `timeline.py`, `plan_lint.py`, `contact_sheet.py`, `gpt_review.py`, briefs `qc-chapter`, `builder-p2`, mẫu `footage.yaml`, Remotion `Episode.tsx`, `types.ts`, `Root.tsx`, `Labels.tsx`).
-  - Chưa đổi: nhãn "Symbolbild" góc thumbnail trong `title-thumbnail-rules.md` (quyết định chỉ nói về hình video); MrBeast quyết nếu muốn bỏ cả ở thumbnail.
+  - Thumbnail (MrBeast chốt cùng ngày): bỏ luôn nhãn "Symbolbild" ở góc thumbnail cho tập mới, `title-thumbnail-rules.md` v4.6. Thumbnail vẫn không được gây hiểu nhầm: ảnh nền khác sự kiện chỉ dùng khi chữ trên thumbnail không khẳng định đó là chính sự kiện. `render_thumb.py` từ chối góc "Symbolbild". T1b của E002 là khung phim thật của Starfish, không bị ảnh hưởng.
 
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library. Phải xong trước tập thật đầu tiên.

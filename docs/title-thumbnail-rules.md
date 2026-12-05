@@ -1,5 +1,5 @@
 # Nguyên tắc tiêu đề và thumbnail cho Raumzeugen
-Bản v4.5. Sếp duyệt ngày 2026-12-05 (v4.3 thêm khuôn K10; v4.4 bỏ chữ "KI-Illustration" trên thumbnail và bỏ ảnh DLR khỏi danh sách nguồn vì DLR dùng CC BY-NC-ND; v4.5 đếm xoay vòng theo từng kênh, màu và font thumbnail theo bộ áo, hết credit vidIQ thì nhắn Sếp nâng gói).
+Bản v4.6. Sếp duyệt ngày 2026-12-05 (v4.6 bỏ nhãn "Symbolbild" ở góc thumbnail từ E002, MrBeast chốt thay Sếp; v4.3 thêm khuôn K10; v4.4 bỏ chữ "KI-Illustration" trên thumbnail và bỏ ảnh DLR khỏi danh sách nguồn vì DLR dùng CC BY-NC-ND; v4.5 đếm xoay vòng theo từng kênh, màu và font thumbnail theo bộ áo, hết credit vidIQ thì nhắn Sếp nâng gói).
 
 **Đếm theo kênh** (v4.5, Sếp duyệt 2026-12-05): mọi luật xoay vòng ("2 tập trước", "tập ngay trước", "2 tập liền nhau", "mỗi 5 tập") và mọi mốc "10 tập đầu", "30 tập đầu" tính **riêng cho từng kênh (bộ áo, `docs/bo-ao.md`)**, theo **thứ tự chốt tiêu đề** (giai đoạn 1 của `dong-goi`; sổ `research/so-dong-goi.md` ghi ngay lúc đó). Riêng mốc "10 tập đầu" của việc sửa sau đăng (mục 2.3) tính theo **thứ tự đăng** của kênh đó. Đổi file này phải hỏi MrBeast (quyết thay Sếp từ 2026-12-05). **Tiêu đề từng video chờ Sếp duyệt qua MrBeast** trước khi chốt; thumbnail MrBeast quyết. Lịch sử QC ở `research/packaging-2026-12-04/qc-log.md`.
 
@@ -280,7 +280,7 @@ Mỗi lần chỉ đổi một thứ (tiêu đề hoặc thumbnail), rồi chờ
   - **Không ghi chữ AI trên thumbnail** (Sếp chốt 2026-12-04, hiến pháp Điều 3 mục 9). Việc dùng ảnh AI ghi trong mô tả video.
   - Bật nhãn nội dung bị chỉnh sửa hoặc tổng hợp (altered/synthetic content) trong YouTube Studio khi ảnh dựng như thật một sự kiện có thật.
   - Không bao giờ ghi "ảnh thật" lên ảnh AI.
-- **"Symbolbild"** (hình minh họa): ghi nhỏ ở **góc trên phải** (IBM Plex Mono, nền tối mờ) khi hình không đúng vật hoặc đúng năm được nhắc. Ví dụ dùng tên lửa cùng dòng nhưng khác lần phóng.
+- **Không nhãn "Symbolbild" hay nhãn ảnh minh họa nào trên thumbnail** (v4.6, MrBeast chốt 2026-12-05 thay Sếp, thống nhất với việc bỏ nhãn minh họa trên hình từ E002; E001 giữ bản cũ). Thumbnail vẫn không được gây hiểu nhầm: ảnh nền khác vật hoặc khác năm với sự kiện chỉ dùng khi chữ trên thumbnail không khẳng định đó là chính sự kiện.
 - **Ghi công ảnh CC** trong mô tả video, gồm đủ 4 ý:
   - Tác giả.
   - Nguồn.
@@ -364,7 +364,7 @@ Không dùng cùng một biến thể ở 2 tập liền nhau, tính theo phươ
    - Ảnh CC đã ghi công trong mô tả video: tác giả, nguồn, giấy phép kèm link, ghi chú "bearbeitet".
    - Không có ảnh phim truyện.
    - Nếu dùng AI: đã ghi lý do, không có chữ AI trên thumbnail, đã ghi trong mô tả video, đã bật nhãn nội dung tổng hợp khi chính sách yêu cầu.
-   - Đã kiểm "Symbolbild" khi cần.
+   - Không có nhãn "Symbolbild" hay nhãn minh họa. Nếu ảnh nền khác vật hoặc khác năm với sự kiện: chữ trên thumbnail không khẳng định đó là chính sự kiện.
 6. **Kỹ thuật**:
    - Thumbnail qua thử 168×94 px và trắng đen. Góc dưới phải để trống.
    - Điểm `vidiq_score_thumbnail` từ 80 trở lên. Hết credit vidIQ: báo MrBeast nạp thêm, không tự bỏ qua (2026-12-05).
