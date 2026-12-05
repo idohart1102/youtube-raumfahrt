@@ -102,6 +102,23 @@ def v3_checks(ep, epi, tl, ctx, plan, content_end, E, W):
         a, b = cutsd.get(scenes[0]['id']), cutsd.get(scenes[1]['id'])
         if a and b and a['src'] == b['src'] and -0.5 <= b['in'] - (a['in'] + a['dur']) < 2.5:
             E.append(f"{scenes[0]['id']} và {scenes[1]['id']} nối tiếp cùng một cú máy ({a['src']}): người xem không thấy chuyển cảnh ở giây 3-5")
+    # danh mục cảnh (B1b, việc 0.1): mỗi đoạn cắt clip nằm trọn trong một cảnh nguồn đã mô tả; cảnh 1 và 2 khác mã cảnh
+    import shots as _shots  # noqa: PLC0415
+    sdb = rz.load_json(ep / 'qa' / 'shots.json', {})
+    if not sdb:
+        E.append('chưa có danh mục cảnh qa/shots.json (shots.py <mã> --src .. --range .., rồi --describe): kế hoạch cảnh chỉ chọn từ cảnh đã mô tả')
+    else:
+        sid_of = {}
+        for s in scenes:
+            c = cutsd.get(s['id'])
+            if c:
+                k = _shots.within(sdb, c['src'], c['in'], c['in'] + c['dur'])
+                sid_of[s['id']] = k
+                if not k:
+                    E.append(f"{s['id']}: đoạn {c['src']} {c['in']:.1f}+{c['dur']:.1f} s không nằm trọn trong một cảnh danh mục đã mô tả "
+                             '(vắt qua điểm cắt của phim gốc, hoặc chưa mô tả)')
+        if len(scenes) >= 2 and sid_of.get(scenes[0]['id']) and sid_of.get(scenes[0]['id']) == sid_of.get(scenes[1]['id']):
+            E.append(f"{scenes[0]['id']} và {scenes[1]['id']} cùng một cảnh danh mục: không có chuyển cảnh thật ở giây 3-5")
     rank = rz.load_json(ep / 'qa' / 'hook_rank.json', {})
     if not rank.get('rank'):
         E.append('chưa có qa/hook_rank.json (gpt_review.py hook <mã>, ứng viên ở hook.yaml): không biết hình đẹp nhất')

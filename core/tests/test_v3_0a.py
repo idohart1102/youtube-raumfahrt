@@ -112,6 +112,7 @@ def t_plan_lint(e002: Path, tmp: Path):
     out = (ep / 'qa' / 'plan_lint.md').read_text(encoding='utf-8') if (ep / 'qa' / 'plan_lint.md').exists() else r.stdout + r.stderr
     (tmp / 'E902_plan_lint.md').write_text(out, encoding='utf-8')
     case('plan_lint trên bản chép E002: chưa có sa bàn trước 2:00 là lỗi', 'chưa có cảnh sa bàn' in out)
+    case('plan_lint trên bản chép E002: chưa có danh mục cảnh là lỗi', 'chưa có danh mục cảnh' in out)
     case('plan_lint trên bản chép E002: đứng thay vượt trần 20% (E002 38% theo số cảnh)', 'hình đứng thay' in out and 'trần 20%' in out)
     case('plan_lint trên bản chép E002: 0 SFX bị cảnh báo', 'SFX 0.0 điểm/phút' in out)
     case('plan_lint trên bản chép E002: còn màn hình QUELLEN là lỗi (episode.json cũ)', 'màn hình nguồn QUELLEN' in out)
@@ -223,6 +224,19 @@ def t_confirm(tmp: Path):
     case('chương qua lượt có phạm vi chưa ĐẠT tới khi có lượt xác nhận toàn chương >= 85', (not scoped_ok) and full_ok, why)
 
 
+def t_shots_gpt(ep: Path):
+    """(RZ_GPT=1) Danh mục cảnh trên F01 của E002 ở đúng ca sổ lỗi 50: đoạn 568,4 s +19 s có thẻ ATTENUATION."""
+    (ep / 'qa' / 'shots.json').unlink(missing_ok=True)
+    r1 = run([str(HERE.parent / 'scripts' / 'shots.py'), str(ep), '--src', 'F01', '--range', '9:20-9:50'], cwd=HERE.parent.parent)
+    r2 = run([str(HERE.parent / 'scripts' / 'shots.py'), str(ep), '--describe'], cwd=HERE.parent.parent)
+    db = rz.load_json(ep / 'qa' / 'shots.json', {})
+    att = [k for k, v in db.items() if 'ATTENUATION' in (v.get('chu') or '')]
+    longest = max((v['end'] - v['start'] for v in db.values()), default=99)
+    case('danh mục cảnh: tách đoạn dài sổ lỗi 50 (cảnh ≤ 8 s) và ghi thẻ ATTENUATION là chữ trên hình',
+         bool(att) and longest <= 8.01 and all('vat' in v for v in db.values()),
+         f'{len(db)} cảnh, dài nhất {longest:.1f} s, có ATTENUATION ở {att}' + ('' if r1.returncode == r2.returncode == 0 else ' (lỗi chạy)'))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--tmp', default='')
@@ -240,6 +254,7 @@ def main():
         t_plan_lint(e002, tmp)
         if os.environ.get('RZ_GPT') == '1':
             t_hook_gpt(tmp / 'E902_starfish')
+            t_shots_gpt(tmp / 'E902_starfish')
         else:
             case('gpt_review.py hook (GPT thật)', None, 'đặt RZ_GPT=1 để chạy')
     else:
