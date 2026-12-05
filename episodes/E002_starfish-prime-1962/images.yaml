@@ -1,5 +1,5 @@
 # Ảnh AI của tập (chỉ khi không có tư liệu thật; nằm trong phần tối đa khoảng 20% không phải video).
-# kind: photoreal (trông như ảnh thật → nhãn "KI-Illustration") | illustration (minh họa, không nhãn) | sabaan (vật thể đất sét, nền trong suốt)
+# kind: photoreal (trông như ảnh thật; từ E002 không nhãn trên hình, chỉ ghi trong mô tả video) | illustration (minh họa, không nhãn) | sabaan (vật thể đất sét, nền trong suốt)
 # refs: ảnh thật hoặc tài liệu để bám (bắt buộc với photoreal, Sếp chốt 2026-12-04); facts: dòng trong facts.md làm căn cứ.
 # year: năm của cảnh. Không dựng gương mặt nhận diện được của người thật; không dùng cho khoảnh khắc có người chết.
 # ai01:

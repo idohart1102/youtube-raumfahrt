@@ -8,17 +8,17 @@ title_approved: 'Atomwaffe im All: Was uns Starfish Prime schon 1962 gezeigt hat
 title_approved_by: Sếp, 2026-12-05 (qua MrBeast); vidIQ 88/100; khuôn tiêu đề K8
 length_group: 15-20
 created: '2026-12-05'
-step: 4a-giong
+step: 4b-ke-hoach
 can_sep: false
 can_sep_reason: ''
-duration_s: null
-video_ratio: null
+duration_s: 1048.333333
+video_ratio: 0.984
 ai_images:
   ki: 0
   illustration: 0
-cards: null
-scenes: null
-first_pass_sheet_fail: null
+cards: 1
+scenes: 257
+first_pass_sheet_fail: 0.261
 final_score: null
 full_rerender: 0
 time_min:
@@ -30,13 +30,13 @@ cost:
   tts_chars: 1256
   images: 0
   vidiq_calls: 0
-  gpt_calls: 2
+  gpt_calls: 3
   gemini_calls: 22
 drive_link: ''
 purge_at: ''
 channel: Raumzeugen
 published: ''
-updated: '2026-12-05T19:49:22'
+updated: '2026-12-05T20:28:09'
 est_minutes: 17.2
 cap_bonus:
   thumbnail: 1

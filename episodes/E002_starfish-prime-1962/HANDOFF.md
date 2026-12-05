@@ -28,3 +28,11 @@ Không sửa core/ ở bước này (luật khóa code khi E001 chưa signoff). 
 - `core/templates/briefs/qc-script.md` tiêu chí 7, `qc-final.md` dòng 6, mẫu `episode/script.de.md` dòng 12: thành "không có câu nào báo AI (giọng, ảnh)".
 - `core/lexicon.yaml` dòng 48 (KI-Illustrationen): giữ, vô hại.
 - Giữ nguyên: `meta_check.py` (mô tả phải nói rõ giọng tổng hợp và ảnh AI nếu có), `qc-package.md`.
+
+## Kế hoạch cảnh Pha 1 (Opus, 2026-12-05)
+- `edl.json`: 257 cảnh, 17:28 tổng (lời hết 17:03), video tư liệu 98,4%, **không ảnh AI**, 3 ảnh tĩnh (I01, I02 Kennedy ký phê chuẩn hiệp ước 07/10/1963, Knudsen, phạm vi công cộng; I03 Ariel 1, NASA). Lớp chặn 1 ĐẠT (2 cảnh báo cảnh ngắn: "Und Telstar?" 1,2 s và cảnh đen cuối).
+- Không nhãn Symbolbild hay nhãn AI. Hình đứng thay khai `stand_in`: hoạt hình DNA (F08, F12), NASA hiện đại (F11, F13) cho tin 2024-2026, cực quang Samoa/Tongatapu cho Christchurch, cảnh Mỹ cho thử nghiệm Liên Xô K-3, Thor 1957-58 (F07), cực quang Starfish dưới lời trích Kennedy 1963 (o01: lời Kennedy "a shaft of light" gọi lại đêm Starfish, lời không nói đó là cảnh bài phát biểu).
+- Cảnh khó: ch03_2 dùng đúng F05 "STAR FISH MAUNA LOA" (bầu trời nhìn từ Hawaii); ch06_1 cháy bệ F04 612 (Bluegill Prime); ch06_4 F05 "KING FISH"; ch07_1 F05 "TIGHT ROPE" (vụ thử cuối 11/1962).
+- Thẻ: 1 (ch07_5, nguyên văn Điều IV tiếng Anh). Tiếng nền "static" dưới đoạn đứt liên lạc Kauai (ch03_4).
+- Nhạc đổi ở cú rẽ: empty-moons (mở) → laniakea (ch01) → event-horizon (ch02_3 Bluegill) → aether (ch03_4 EMP) → beyond (ch04_5, Telstar) → pulsar (ch05_4 Telstar hỏng) → false-vacuum (ch06_5 Kazakhstan) → beyond (sau Kennedy) → empty-moons (ch07_6 câu hỏi quay lại) → natural-light (kết). false-vacuum là lần dùng thứ 3 trong 5 tập (E001 dùng 2): chấp nhận vì cần nhạc căng cho đoạn K-3.
+- Kế hoạch sinh bằng script ở scratchpad (neo theo đầu câu); sửa tay `edl.json` từ giờ.

@@ -145,3 +145,87 @@ F13:
   year: 2016
   kind: video
   death_audio: false
+I01:
+  file: media/raw/I01-Kennedy-signs-Test-Ban-Treaty-1963.jpg
+  title: Kennedy signs Test Ban Treaty 1963
+  archive: Wikimedia Commons / JFK Library
+  url: https://upload.wikimedia.org/wikipedia/commons/e/eb/President_Kennedy_signs_Nuclear_Test_Ban_Treaty%2C_07_October_1963.jpg
+  license: Public Domain (US-Regierungswerk, White House Photographs, Robert L. Knudsen, KN-C30095; Beleg https://commons.wikimedia.org/wiki/File:President_Kennedy_signs_Nuclear_Test_Ban_Treaty,_07_October_1963.jpg)
+  credit: White House / JFK Library (Robert L. Knudsen)
+  year: 1963
+  kind: image
+  death_audio: false
+I02:
+  file: media/raw/I02-Signing-of-the-Nuclear-Test-Ban-Treaty-NARA-194230.jpg
+  title: Signing of the Nuclear Test Ban Treaty NARA 194230
+  archive: Wikimedia Commons / NARA
+  url: https://upload.wikimedia.org/wikipedia/commons/5/5e/Signing_of_the_Nuclear_Test_Ban_Treaty_-_NARA_-_194230.jpg
+  license: Public Domain (US-Regierungswerk, NARA 194230, Robert L. Knudsen; Beleg https://commons.wikimedia.org/wiki/File:Signing_of_the_Nuclear_Test_Ban_Treaty_-_NARA_-_194230.jpg)
+  credit: White House / NARA (Robert L. Knudsen)
+  year: 1963
+  kind: image
+  death_audio: false
+I03:
+  file: media/raw/I03-Ariel-1-satellite.jpg
+  title: Ariel 1 satellite
+  archive: Wikimedia Commons / NASA GSFC
+  url: https://upload.wikimedia.org/wikipedia/commons/5/57/Ariel_1.jpg
+  license: Public Domain (NASA, PD-USGov-NASA; Beleg https://commons.wikimedia.org/wiki/File:Ariel_1.jpg)
+  credit: NASA
+  year: 1962
+  kind: image
+  death_audio: false
+F14:
+  file: media/raw/F14-SVS5258-all-trackable-wActive.webm
+  title: SVS5258 all trackable wActive
+  archive: Wikimedia Commons / NASA SVS
+  url: https://commons.wikimedia.org/wiki/File:Tracking_Satellites_and_Space_Debris_in_Earth_Orbit_(Feb_2024)_(SVS5258_-_all_trackable_wActive_2160p60).webm (1080p-Transcode)
+  license: Public Domain (NASA Scientific Visualization Studio, SVS 5258, Stand Februar 2024; Beleg https://commons.wikimedia.org/wiki/Category:SVS5258
+    und https://svs.gsfc.nasa.gov/5258)
+  credit: NASA SVS
+  year: 2024
+  kind: video
+  death_audio: false
+F15:
+  file: media/raw/F15-SVS5258-starlink.webm
+  title: SVS5258 starlink
+  archive: Wikimedia Commons / NASA SVS
+  url: https://commons.wikimedia.org/wiki/File:Tracking_Satellites_and_Space_Debris_in_Earth_Orbit_(Feb_2024)_(SVS5258_-_starlink_2160p60).webm (1080p-Transcode)
+  license: Public Domain (NASA Scientific Visualization Studio, SVS 5258, Stand Februar 2024; Beleg https://commons.wikimedia.org/wiki/Category:SVS5258
+    und https://svs.gsfc.nasa.gov/5258)
+  credit: NASA SVS
+  year: 2024
+  kind: video
+  death_audio: false
+F16:
+  file: media/raw/F16-SVS5258-all-trackable-closer.webm
+  title: SVS5258 all trackable closer
+  archive: Wikimedia Commons / NASA SVS
+  url: https://commons.wikimedia.org/wiki/File:Tracking_Satellites_and_Space_Debris_in_Earth_Orbit_(Feb_2024)_(SVS5258_-_all_trackable_closer_2160p60).webm (1080p-Transcode)
+  license: Public Domain (NASA Scientific Visualization Studio, SVS 5258, Stand Februar 2024; Beleg https://commons.wikimedia.org/wiki/Category:SVS5258
+    und https://svs.gsfc.nasa.gov/5258)
+  credit: NASA SVS
+  year: 2024
+  kind: video
+  death_audio: false
+F17:
+  file: media/raw/F17-SVS5258-all-trackable.webm
+  title: SVS5258 all trackable
+  archive: Wikimedia Commons / NASA SVS
+  url: https://commons.wikimedia.org/wiki/File:Tracking_Satellites_and_Space_Debris_in_Earth_Orbit_(Feb_2024)_(SVS5258_-_all_trackable_2160p60).webm (1080p-Transcode)
+  license: Public Domain (NASA Scientific Visualization Studio, SVS 5258, Stand Februar 2024; Beleg https://commons.wikimedia.org/wiki/Category:SVS5258
+    und https://svs.gsfc.nasa.gov/5258)
+  credit: NASA SVS
+  year: 2024
+  kind: video
+  death_audio: false
+I04:
+  file: media/raw/I04-Kennedy-address-Test-Ban-Treaty-26-July-1963.jpg
+  title: Kennedy address Test Ban Treaty 26 July 1963
+  archive: Wikimedia Commons / JFK Library
+  url: https://upload.wikimedia.org/wikipedia/commons/d/d7/President_Kennedy_address_on_Test_Ban_Treaty%2C_26_July_1963.jpg
+  license: Public Domain (US-Regierungswerk, Abbie Rowe, National Park Service / JFK Library; Beleg https://commons.wikimedia.org/wiki/File:President_Kennedy_address_on_Test_Ban_Treaty,_26_July_1963.jpg)
+  credit: Abbie Rowe / JFK Library
+  year: 1963
+  kind: image
+  death_audio: false
