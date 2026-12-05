@@ -11,7 +11,7 @@ Sếp duyệt bản 4 ngày 2026-12-04. Tầng thực thi (script, bộ mẫu d�
 |---|---|---|
 | Chọn đề | Agent gửi 3-5 đề đã xếp hạng cho MrBeast; **Sếp duyệt chủ đề** qua MrBeast. MrBeast chốt kênh đích (bộ áo, `docs/bo-ao.md`) | Có |
 | Chốt tiêu đề | Agent gửi MrBeast 3-5 phương án tiếng Đức kèm nghĩa tiếng Việt, điểm vidIQ, khuôn, lý do và phương án đề xuất; **Sếp duyệt tiêu đề** qua MrBeast | Có (chỉ bước chốt tiêu đề) |
-| Đề thiếu tư liệu | Opus tự hạ nhóm độ dài. Nhóm 15-20 phút vẫn không đủ khoảng 80% video thì trả đề về MrBeast | Có (chỉ đề đó) |
+| Đề thiếu tư liệu | Opus tự hạ nhóm độ dài. Nhóm 15-20 phút vẫn không đủ khoảng 75% tư liệu thật thì trả đề về MrBeast | Có (chỉ đề đó) |
 | Thumbnail | MrBeast | Không chờ Sếp |
 | Phiếu lời hứa, bản lược tiếng Việt | Gửi kèm báo cáo cho MrBeast, không chặn | Không |
 | Tập vào kho | MrBeast nhận báo cáo: link Drive, thời lượng, điểm bản cuối, bản lược tiếng Việt | Không |
@@ -53,7 +53,7 @@ Sếp duyệt bản 4 ngày 2026-12-04. Tầng thực thi (script, bộ mẫu d�
 | Nghe giọng (kèm danh sách nghi của máy) | **Gemini 4 Neon High** | Người duyệt tiếng Đức duy nhất; sửa giọng trước khi dựng là rẻ nhất |
 | **Kế hoạch cảnh (Pha 1)** | **Opus 5.5 Med** | Quyết định hình nào đi với câu nào |
 | Sửa gộp sau bảng ảnh (Pha 2) | Gemini 4 Neon Med; leo thang Opus khi sửa code chung hoặc thiết kế lại | Sửa nhỏ, lặp lại |
-| **Soi toàn bộ hình** (sai thời đại so với câu lời, nhãn, ảnh AI có trông như thật không, bảng đo phim, chữ đài TV, watermark, logo) | **GPT 6.2 sol** | Sếp chốt |
+| **Soi toàn bộ hình** (sai thời đại so với câu lời, nhãn, ảnh AI có trông như thật không, bảng đo phim, chữ đài TV, watermark, logo của bên khác, chữ nguồn/credit, minh họa) | **GPT 6.2 sol** | Sếp chốt |
 | Kiểm từng chương bản nháp | **Gemini 4 Neon High** | Bắt lỗi chuyển động, khớp lời, âm thanh trước bản cuối |
 | **Thumbnail, metadata** | **Opus 5.5 Med** | Đóng gói quyết định lượt bấm |
 | Chấm thumbnail | Gemini 4 Carbon Med (tối đa 3 vòng) | Vai AI Story đã kiểm chứng |
@@ -99,8 +99,8 @@ Mục tiêu: lỗi bị bắt càng sớm càng rẻ, **không bao giờ render 
 
 | Lớp | Lúc nào | Bắt cái gì | Ai |
 |---|---|---|---|
-| 1. Kiểm kế hoạch cảnh | Trước khi có hình | Tỉ lệ video từ khoảng 80%, ngân sách thẻ, nhãn, đoạn tư liệu dùng hai lần, cảnh trùng tập khác trong kho, băng tử nạn, thẻ hiện lệch so với từ được nhắc | Máy |
-| 2. Ảnh ghép từng cảnh | Sau khi cắt clip, trước khi render | Sai thời đại, nhãn, ảnh AI lỗi, bảng đo phim, chữ đài TV, watermark, logo, khung đen | Máy lọc, **GPT 6.2 sol** phán |
+| 1. Kiểm kế hoạch cảnh | Trước khi có hình | Tỉ lệ tư liệu thật từ khoảng 75% (cả tập, 6 phút đầu), 70% mỗi đoạn 6 phút sau, sa bàn trước 2:00, không chữ nguồn trên hình (từ E003), ngân sách thẻ, nhãn, đoạn tư liệu dùng hai lần, cảnh trùng tập khác trong kho, băng tử nạn, thẻ hiện lệch so với từ được nhắc | Máy |
+| 2. Ảnh ghép từng cảnh | Sau khi cắt clip, trước khi render | Sai thời đại, nhãn, ảnh AI lỗi, bảng đo phim, chữ đài TV, watermark, logo của bên khác, chữ nguồn/credit, khung đen; minh họa đúng vật, địa lý, số liệu, không giống ảnh thật | Máy lọc, **GPT 6.2 sol** phán |
 | 3. Nháp theo chương | Mỗi chương xong thì kiểm ngay | Chuyển động, điểm cắt, khớp hình với lời, nhạc lấn giọng, tiếng gốc, SFX | **Neon High**, mỗi lần một chương khoảng 2-3 phút |
 | 4. Bản cuối | Sau khi mọi chương ĐẠT | Ghép từ cache, không render lại; máy kiểm âm lượng và chuẩn file; Neon High duyệt lần cuối theo `AGENTS.md` | Máy, **Neon High** |
 

@@ -11,7 +11,7 @@ can_sep: false            # true = dừng tập, báo Sếp
 can_sep_reason: ''
 # đo tự động
 duration_s: null
-video_ratio: null         # tỉ lệ video tư liệu chuyển động (luật 1, từ khoảng 80%)
+video_ratio: null         # tỉ lệ video tư liệu chuyển động (luật 1, từ khoảng 75%, từ E003)
 ai_images: {ki: 0, illustration: 0}
 cards: null
 scenes: null

@@ -8,7 +8,7 @@ Luật: hiến pháp Điều 3 mục 2, 3, 5; `docs/footage-sources.md`; sổ ta
 
 1. **Tìm (Gemini 4 Neon Low)**: `gemini_run.py --role footage-scout <mã>`.
    - Ra bảng nguồn: link tải, giấy phép kèm bằng chứng, năm quay, số phút dùng được, cờ băng tử nạn.
-0. Nhóm độ dài lấy từ phiếu đề xuất, ghi lúc mở tập (`new_episode.py --length-group 22-26`); dùng để xét đủ khoảng 80% video.
+0. Nhóm độ dài lấy từ phiếu đề xuất, ghi lúc mở tập (`new_episode.py --length-group 22-26`); dùng để xét đủ khoảng 75% tư liệu thật.
 2. **Tải (máy hoặc Codex)**: mỗi nguồn một lệnh `footage.py add <mã> --id F01 --url … --license … --credit … --archive … --year … --title … [--kind] [--death-audio]` (`--credit`, `--archive` bắt buộc: màn hình nguồn cuối video dựng từ hai ô này).
    - Không có giấy phép rõ thì script từ chối.
    - NARA thì đọc ô "Use Restriction" của từng hồ sơ.
@@ -18,7 +18,7 @@ Luật: hiến pháp Điều 3 mục 2, 3, 5; `docs/footage-sources.md`; sổ ta
    - **Kiểm người nói** bằng bản ghi lời gốc (Apollo Flight Journal…), ghi vào `speaker_checked`. Không tin Whisper.
    - Băng ghi lúc tổ bay tử nạn: đánh dấu `death_audio`, không bao giờ phát.
 5. **Opus xem bảng tổng**:
-   - Đủ khoảng 80% video cho nhóm độ dài của tập (khoảng 200-400 cảnh không lặp cho tập 22-27 phút, sổ tay B.1). Thiếu thì tìm thêm. Vẫn thiếu thì Opus tự hạ nhóm độ dài; nhóm 15-20 phút vẫn không đủ thì trả đề về MrBeast (`docs/pipeline.md` mục 0).
+   - Đủ khoảng 75% tư liệu thật (cả 6 phút đầu) cho nhóm độ dài của tập (khoảng 200-400 cảnh không lặp cho tập 22-27 phút, sổ tay B.1). Thiếu thì tìm thêm. Vẫn thiếu thì Opus tự hạ nhóm độ dài; nhóm 15-20 phút vẫn không đủ thì trả đề về MrBeast (`docs/pipeline.md` mục 0).
    - Ghi kết luận vào `log.md`.
    - **Nhân vật chính có hình chưa** (bài học E001, sổ lỗi 41): kiểm có hình chuyển động của nhân vật chính với giấy phép rõ. Độ dài đoạn kể về họ phải vừa với lượng hình hợp lệ; thiếu thì báo bước kịch bản rút đoạn đó, không lấp bằng ảnh lặp.
    - **Tiếng gốc cho 6 phút đầu** (sổ lỗi 43): đánh dấu trong `oton.yaml` ít nhất 1-2 đoạn tiếng gốc hoặc lời nhân chứng dùng được sớm.

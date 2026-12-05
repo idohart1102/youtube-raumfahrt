@@ -1,5 +1,5 @@
 # Quy tắc thẻ trên hình
-Sếp duyệt ngày 2026-12-03. Sửa ngày 2026-12-04 (Sếp duyệt): ngân sách theo nhóm độ dài 15-30 phút, mật độ theo chương, nhãn ảnh AI theo hiến pháp 4.5, font nhãn IBM Plex. Sửa ngày 2026-12-05 (Sếp duyệt): mã màu theo bộ áo của kênh, nghĩa của màu giữ chung. Sửa ngày 2026-12-05 (Sếp chốt): từ E002 bỏ nhãn "KI-Illustration", không nhãn nào báo AI trên hình; bỏ cả nhãn "Symbolbild".
+Sếp duyệt ngày 2026-12-03. Sửa ngày 2026-12-04 (Sếp duyệt): ngân sách theo nhóm độ dài 15-30 phút, mật độ theo chương, nhãn ảnh AI theo hiến pháp 4.5, font nhãn IBM Plex. Sửa ngày 2026-12-05 (Sếp duyệt): mã màu theo bộ áo của kênh, nghĩa của màu giữ chung. Sửa ngày 2026-12-05 (Sếp chốt): từ E002 bỏ nhãn "KI-Illustration", không nhãn nào báo AI trên hình; bỏ cả nhãn "Symbolbild". Sửa ngày 2026-12-06 (MrBeast ghi theo quyết định Sếp, từ E003): chữ trong minh họa không tính ngân sách thẻ (tối đa 4 nhãn, 8 chữ mỗi khối); không chữ nguồn, credit, giấy phép trên hình; bỏ màn hình ghi nguồn.
 
 Mặc định là **không đặt thẻ**. Một chi tiết phải tự giành được chỗ trên màn hình. Ghi nguồn không tính là thẻ (xem mục 5).
 
@@ -19,7 +19,7 @@ Mặc định là **không đặt thẻ**. Một chi tiết phải tự giành �
    - Video 15-20 phút: tối đa khoảng 13 thẻ.
    - Video trên 20 đến 30 phút: tối đa khoảng 18 thẻ.
    - Video ngắn hơn (bản thử, clip): tối đa khoảng 1 thẻ mỗi phút.
-   - **Không tính vào ngân sách**: tên chương, nhãn "Symbolbild" và "KI-Illustration" (chỉ E001), nhãn thời điểm trên ảnh tư liệu, phụ đề tiếng gốc.
+   - **Không tính vào ngân sách**: tên chương, nhãn "Symbolbild" và "KI-Illustration" (chỉ E001), nhãn thời điểm trên ảnh tư liệu, phụ đề tiếng gốc, chữ trong cảnh minh họa (từ E003; tối đa 4 nhãn và 8 chữ mỗi khối, vẫn không chép lời đọc), logo kênh.
 2. **Mật độ theo phần của câu chuyện.** Câu chuyện có 5 hồi: mở đầu, chuẩn bị, cao trào, cú lật, kết.
    - Video 15-30 phút: mỗi chương tối đa 2 thẻ.
    - Video ngắn hơn: mỗi hồi tối đa 1-2 thẻ. Cách ánh xạ 5 hồi sang các mốc của tập dài ở `craft-playbook.md` B.1.
@@ -44,7 +44,7 @@ Mặc định là **không đặt thẻ**. Một chi tiết phải tự giành �
 - Thông tin có thể chuyển thành âm thanh (tiếng tim đập, máy đo tim kêu đều) thì dùng âm thanh thay thẻ.
 
 ## 5. Ghi nguồn
-- Ghi nguồn đầy đủ ở mô tả video, kèm một màn hình ghi nguồn ở cuối video.
+- Ghi nguồn đầy đủ ở mô tả video. Từ E003 **không** có màn hình ghi nguồn và **không** có chữ nguồn, credit, giấy phép nào trên hình (kể cả tiền tố "Foto:" ở nhãn thời điểm); nguồn đòi ghi công trên hình thì không dùng (Sếp chốt 2026-12-06). E001-E002 giữ màn hình ghi nguồn cũ cho tới lượt sửa riêng.
 - Từ E002 không có nhãn hay chữ nào báo AI trên hình (bỏ "KI-Illustration"; hiến pháp 4.8 Điều 3 mục 3, 9) (Sếp chốt 2026-12-05, từ E002; E001 giữ nguyên). Việc dùng AI luôn ghi trong mô tả video.
 - Từ E002 không có chữ "Symbolbild" trên hình (Sếp chốt 2026-12-05 sau khi xem E001; E001 giữ bản cũ). Cảnh dễ gây hiểu nhầm thì đổi hình đúng hơn, hoặc khai stand_in và giữ lời không khẳng định.
 

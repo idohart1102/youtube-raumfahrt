@@ -57,7 +57,7 @@ Nếu đề không đạt điều kiện nào thì đổi góc. Ví dụ kể Ne
    - Tiefe & Ferne (1,5k sub) có 2 video vượt 100k (2-3x). Cả hai đều nhấn vào tư liệu thật: tiêu đề ghi "echte Aufnahmen" (cảnh quay thật), thumbnail có huy hiệu "ECHTES FOTO" hoặc "ECHTE AUFNAHME".
    - Sternenakte (1k sub) đạt 678k nhờ một chi tiết lạ có thật.
 
-   Đây là tương quan, chưa chứng minh nhân quả. Raumzeugen dùng trên 80% tư liệu thật, nên lời hứa này là lợi thế có sẵn.
+   Đây là tương quan, chưa chứng minh nhân quả. Raumzeugen dùng từ 75% tư liệu thật trở lên, nên lời hứa này là lợi thế có sẵn.
 4. **Giật tít có view nhưng không giữ được kênh.**
    - "NASA bestätigt…" (NASA xác nhận) đạt 121k và 203k ở hai kênh rất nhỏ (488 và 2,5k sub). Kênh Beweis có nhãn AI.
    - "…ist IRRE!" (thật điên rồ) đạt 277k ở Kosmos Aktuell (15k sub).
@@ -92,7 +92,7 @@ Nếu đề không đạt điều kiện nào thì đổi góc. Ví dụ kể Ne
    - Ngoại lệ: thêm hậu tố "– Originalaufnahmen" (tư liệu gốc) thì được dài tới 75 ký tự, miễn phần lõi nằm trong 55 ký tự đầu.
    - Điều kiện dùng hậu tố:
      - Thumbnail là khung hình thật.
-     - Video có từ 80% tư liệu thật.
+     - Video có từ 75% tư liệu thật (từ E003; trước đó 80%).
      - Tối đa 1 trên 3 tập.
    - Không dùng cụm "echte Aufnahmen", vì đó là chữ ký của Tiefe & Ferne.
 2. **Tên còn ít người biết** (Jähn, Merbold, Spacelab, Venera) có hai cách:

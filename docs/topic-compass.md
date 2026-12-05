@@ -69,7 +69,7 @@ Khi chọn giữa các sóng, **xét độ mới trước, rồi xét đà**. M�
 ### Bước 3. Lọc
 Đề phải qua cả 4 điều:
 1. Nằm trong lời hứa: chuyện có thật của ngành vũ trụ (hiến pháp Điều 1).
-2. Có kho video hợp pháp đủ cho khoảng 80% thời lượng. Chỗ thiếu thì lấp bằng ảnh tư liệu, đồ họa, ảnh AI theo hiến pháp Điều 3 mục 3.
+2. Có kho video hợp pháp đủ cho khoảng 75% thời lượng (cả 6 phút đầu). Chỗ thiếu thì lấp bằng minh họa (4 cách) theo hiến pháp Điều 3 mục 3. Phiếu đề ghi 5-8 cảnh then chốt kèm nguồn hình; đề có hơn 2 cảnh then chốt không có hình phải ghi cách kể bằng minh họa.
 3. Có câu hỏi lớn và một nhân vật để thương (`craft-playbook.md` A.4).
 4. Không trùng đề đã làm, tính trên **toàn kho** (`docs/kho.md`), không chỉ trên một kênh. Không trùng góc đã bão hòa: trong 6 tháng có hơn 3 video tiếng Đức vượt trội cùng góc kể thì phải đổi góc.
 

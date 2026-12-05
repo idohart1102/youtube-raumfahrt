@@ -1,5 +1,5 @@
 # Hiến pháp kênh Raumzeugen
-Bản 4.9, Sếp chốt 2026-12-05 (4.9: bỏ nhãn "Symbolbild" trên hình, hình đứng thay khai nội bộ; 4.8: từ E002 không còn câu hay nhãn nào báo AI trong video, kể cả "KI-Illustration", chỉ ghi ở mô tả; 4.7: lời đọc và chữ trên hình không nhắc giọng tổng hợp, từ E002; 4.3: bỏ chữ ghi AI trên hình; 4.4: độ dài 15-30 phút, mức chuẩn 22-26 phút; 4.5: nhãn nhỏ cho ảnh AI trông như thật, kho video cho nhiều kênh, Impressum ngoài quy trình; 4.6: ảnh AI bám tham chiếu thật, mỗi kênh một bộ áo). Bản này thay DNA 3.1 (bản cũ xem trong lịch sử Git).
+Bản 5.0, MrBeast ghi theo quyết định của Sếp 2026-12-06 (5.0: tư liệu thật ≥ 75% cả tập và 6 phút đầu, minh họa 4 cách cho phần còn lại, sa bàn trước 2:00, không chữ nguồn trên hình, logo R; Điều 8 và 10 khớp luật cứng 10; áp từ E003, logo từ E002). Bản 4.9, Sếp chốt 2026-12-05 (4.9: bỏ nhãn "Symbolbild" trên hình, hình đứng thay khai nội bộ; 4.8: từ E002 không còn câu hay nhãn nào báo AI trong video, kể cả "KI-Illustration", chỉ ghi ở mô tả; 4.7: lời đọc và chữ trên hình không nhắc giọng tổng hợp, từ E002; 4.3: bỏ chữ ghi AI trên hình; 4.4: độ dài 15-30 phút, mức chuẩn 22-26 phút; 4.5: nhãn nhỏ cho ảnh AI trông như thật, kho video cho nhiều kênh, Impressum ngoài quy trình; 4.6: ảnh AI bám tham chiếu thật, mỗi kênh một bộ áo). Bản này thay DNA 3.1 (bản cũ xem trong lịch sử Git).
 
 Mọi việc của kênh tuân theo văn bản này: chọn đề, viết, dựng, đóng gói, đăng. Hiến pháp chỉ quy định **những gì kênh hứa và những gì không bao giờ được làm**. Còn **làm thế nào** thì để cho sáng tạo, có sổ tay tay nghề dẫn đường.
 
@@ -22,11 +22,12 @@ Vi phạm một điều là không đăng. Các điều này tương ứng với
 1. **Dữ kiện có nguồn.** Mọi con số, ngày tháng, lời trích có nguồn trong `episodes/<mã tập>/facts.md`. Không bịa lời trích, không cắt câu làm lệch nghĩa.
 2. **Tư liệu hợp pháp.** Chỉ dùng phạm vi công cộng hoặc giấy phép cho phép, ghi giấy phép từng nguồn (`docs/footage-sources.md`).
 3. **Video thật là nền.**
-   - Video tư liệu chuyển động chiếm ít nhất khoảng 80% thời lượng.
-   - Phần còn lại là ảnh tư liệu, đồ họa, và ảnh AI khi không tìm được tư liệu.
+   - Tư liệu thật chiếm ít nhất khoảng **75%** thời lượng hình, tính cả tập và tính riêng **6 phút đầu**; mỗi đoạn 6 phút sau từ khoảng 70% (Sếp chốt 2026-12-06, từ E003; trước đó 80%).
+   - Phần còn lại là **minh họa** theo 4 cách: dựng bằng code (bản đồ động, quỹ đạo, sơ đồ, dòng thời gian, số liệu), ảnh thật hợp pháp tách nền rồi tạo chuyển động trên sa bàn, vật thể tạo qua 9router rồi tạo chuyển động, mô hình 3D. Hình **rõ là minh họa/sa bàn**, không giả ảnh hay phim thật của sự kiện. Câu kể nơi, người, sự việc cụ thể mà không có tư liệu đúng thì dùng minh họa, không dùng tư liệu đứng thay. Ảnh tư liệu tĩnh và ảnh AI trông như thật vẫn được dùng trong phần này; ảnh AI trông như thật là cách cuối.
+   - Mỗi tập có ít nhất 1 cảnh sa bàn hoặc minh họa có chiều sâu **trước 2:00**.
    - **Ảnh AI phải căn cứ tri thức và hình ảnh thực tế** (Sếp chốt 2026-12-05): tạo từ ảnh tham chiếu thật và dữ kiện trong `facts.md`, không bịa chi tiết không có nguồn. Đã có ảnh thật của đúng cảnh thì dùng ảnh thật.
    - Từ E002, ảnh AI trên hình **không có nhãn báo AI** (bỏ "KI-Illustration") (Sếp chốt 2026-12-05, từ E002; E001 giữ nguyên). Việc dùng ảnh AI ghi trong mô tả video. Ảnh AI trông như thật về người hoặc sự kiện có thật thì bật nhãn nội dung tổng hợp của YouTube khi đăng. Thumbnail không ghi nhãn (Sếp chốt 2026-12-04). Từ hiến pháp 4.9 cũng bỏ nhãn "Symbolbild" trên hình (mục 4).
-4. **Đúng thời đại.** Hình khớp năm và sự vật được nhắc. Hình đứng thay (đúng loại, khác vật hoặc khác năm) **không có nhãn "Symbolbild" hay nhãn ảnh minh họa trên hình** (Sếp chốt 2026-12-05 sau khi xem E001; E001 giữ bản cũ): khai nội bộ trong kế hoạch cảnh (`stand_in`), lời đoạn đó không khẳng định hình là chính sự kiện, tính chất ảnh ghi trong nhật ký tập và mô tả khi cần.
+4. **Đúng thời đại.** Hình khớp năm và sự vật được nhắc. **Không chữ nguồn, credit hay giấy phép trên hình** (Sếp chốt 2026-12-06, từ E003): nguồn chỉ ghi ở hồ sơ nội bộ và mô tả video; nguồn đòi ghi công trên hình thì không dùng. Hình đứng thay (đúng loại, khác vật hoặc khác năm) **không có nhãn "Symbolbild" hay nhãn ảnh minh họa trên hình** (Sếp chốt 2026-12-05 sau khi xem E001; E001 giữ bản cũ): khai nội bộ trong kế hoạch cảnh (`stand_in`), lời đoạn đó không khẳng định hình là chính sự kiện, tính chất ảnh ghi trong nhật ký tập và mô tả khi cần.
 5. **Tôn trọng người chết.** Không phô cảnh. Không phát âm thanh ghi lại lúc tổ bay tử nạn. Không dùng nạn nhân làm mồi câu view.
 6. **Đề dính Quốc xã** (V2, Peenemünde, von Braun) phải kể kèm phê phán rõ ràng.
 7. **Không giật tít sai sự thật.** Tiêu đề và thumbnail hứa gì thì video phải trả đúng (`docs/title-thumbnail-rules.md`).
@@ -84,7 +85,7 @@ Khi hai văn bản mâu thuẫn, tầng trên thắng:
 - Mọi kênh lấy video từ kho đều theo hiến pháp này. Điều 3 mục 10 (mỗi tập khác tập trước) áp cho toàn kho, không chỉ từng kênh.
 
 ## Điều 8. Vai trò
-- **Sếp**: chọn đề kèm kênh đích; lấy video từ kho và chọn lịch đăng; duyệt sửa hiến pháp; quyết định cuối cùng. Các điểm Sếp chặn tiến độ ghi ở `docs/pipeline.md` mục 0.
+- **Sếp**: duyệt chủ đề và tiêu đề từng video; lấy video từ kho và chọn lịch đăng; quyết định cuối cùng. Từ 2026-12-05 Sếp giao **MrBeast** (bot quản lý studio) điều phối và quyết thay mọi việc khác: kênh đích, sửa luật và hiến pháp, ngoại lệ, commit, push. Các điểm Sếp chặn tiến độ ghi ở `docs/pipeline.md` mục 0.
 - **Claude** (và các agent sản xuất): quét sóng và đề xuất đề; nghiên cứu, kiểm dữ kiện; viết kịch bản; tìm tư liệu; dựng; đóng gói; ghi nhật ký; phân tích số liệu Sếp đưa.
 - **Gemini 4 Neon** (`gemini-4-neon-high`): người duyệt độc lập, không phải người dựng. Xem và nghe bản dựng trước khi vào kho. Đây là người duyệt tiếng Đức duy nhất; kênh không có người bản ngữ duyệt (Sếp chốt 2026-12-04).
 
@@ -94,8 +95,8 @@ Mỗi tập điền bảng này vào nhật ký tập. Một ô "không" là ch�
 |---|---|---|
 | 1 | Mọi con số, ngày tháng, lời trích đều có nguồn trong `facts.md`? | |
 | 2 | Mọi tư liệu đều có giấy phép ghi trong bảng nguồn? | |
-| 3 | Video tư liệu chuyển động chiếm từ khoảng 80% thời lượng? | |
-| 4 | Người soi hình (GPT 6.2 sol) và người duyệt bản cuối (Gemini 4 Neon High) không còn lỗi sai thời đại chưa sửa? Hình đứng thay đã khai stand_in và lời không khẳng định đó là chính sự kiện (từ E002 không nhãn Symbolbild trên hình)? | |
+| 3 | Tư liệu thật chiếm từ khoảng 75% thời lượng, cả tập và 6 phút đầu? Có sa bàn hoặc minh họa có chiều sâu trước 2:00? (E001-E002: luật 80% cũ) | |
+| 4 | Không có chữ nguồn, credit, giấy phép nào trên hình (từ E003)? Người soi hình (GPT 6.2 sol) và người duyệt bản cuối (Gemini 4 Neon High) không còn lỗi sai thời đại chưa sửa? Hình đứng thay đã khai stand_in và lời không khẳng định đó là chính sự kiện (từ E002 không nhãn Symbolbild trên hình)? | |
 | 5 | Không phô cảnh cái chết, không phát âm thanh lúc tổ bay tử nạn? | |
 | 6 | Đề dính Quốc xã có phê phán rõ? (ghi "không áp dụng" nếu không dính) | |
 | 7 | Tiêu đề và thumbnail hứa gì, video đã trả đúng? | |
@@ -105,6 +106,6 @@ Mỗi tập điền bảng này vào nhật ký tập. Một ô "không" là ch�
 | 11 | Gói đăng đủ (video, thumbnail, metadata trung lập kênh, bảng nguồn, phụ đề) và đã ghi vào sổ kho? | |
 
 ## Điều 10. Sửa hiến pháp
-- Chỉ Sếp sửa hiến pháp và các văn bản nêu ở luật 10 trong `AGENTS.md`.
+- MrBeast sửa hiến pháp và các văn bản nêu ở luật cứng 10 trong `AGENTS.md`, theo quyền Sếp giao ngày 2026-12-05, **trừ quyền duyệt chủ đề và tiêu đề của Sếp**. Mỗi lần sửa ghi `docs/decisions.md` và báo Sếp trong bản tin 21:00.
 - Đề xuất sửa phải kèm lý do và bằng chứng. Ưu tiên dữ liệu của chính kênh sau khi đã có tập đăng.
 - Sổ tay và la bàn được cập nhật theo kết quả thí nghiệm. Mỗi lần cập nhật ghi một dòng trong mục lịch sử của file đó, và báo MrBeast (người điều phối từ 2026-12-05).

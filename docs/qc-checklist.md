@@ -49,7 +49,7 @@ Chấm theo từng cảnh, ĐẠT hoặc SỬA; không chấm điểm. Chỉ ti�
 | Đúng thời đại, nhãn đúng | 15 |
 | Lời hứa của tiêu đề và thumbnail được trả | 15 |
 | Giọng đọc đúng | 10 |
-| Màn hình nguồn có; 15-20 giây cuối trống | 5 |
+| 15-20 giây cuối trống; không chữ nguồn, credit, giấy phép trên hình (từ E003; E001-E002: màn hình nguồn có) | 5 |
 
 ## Thumbnail (Carbon Med, tối đa 3 vòng; vidIQ chấm bắt buộc, hết credit thì báo MrBeast)
 Theo `title-thumbnail-rules.md`. Đạt khi không vi phạm luật cứng và đọc được ở cỡ 168×94. vidIQ: dưới 80 thì sửa, từ 85 thì dừng.

@@ -1,5 +1,5 @@
 # Sổ tay tay nghề Raumzeugen
-Bản 1.15, 2026-12-05. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
+Bản 1.16, 2026-12-06. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
 
 Cách dùng:
 - Mọi điều ở đây là **mặc định**. Làm khác thì theo **Điều 6 của hiến pháp**: có bằng chứng, hoặc khai báo thí nghiệm.
@@ -121,7 +121,7 @@ Viết thang câu hỏi trước khi viết lời, ghi ở đầu kịch bản.
 | Hệ quả, cái giá con người | 75-85% (20:15-23:00) | Kể ngắn, tôn trọng. Gỡ huyền thoại #2. **Trả cài #2** | Challenger: gỡ "nổ như bom", trả "ô cửa sổ" |
 | Đơn vị 3: ý nghĩa | 85-94% (23:00-25:20) | Điều tra, phát hiện sau đó, người còn sống hôm nay | Thí nghiệm cốc nước đá của Feynman ở 86% |
 | Hậu chuyện | 94-96% (25:20-25:55) | Đến hôm nay | Challenger: Barbara Morgan bay năm 2007 |
-| Kết | 96-100% (25:55-27:00) | Lời kết dưới 30 giây, chậm lại, quay về hình ảnh mở đầu. Tiếp theo là màn hình ghi nguồn và màn hình kết (khoảng 20-30 giây), đã tính trong phần 2-2,5 phút không lời khi tính số chữ | Challenger kết bằng tờ ghi nhớ "đã viết, đã đọc, rồi cất vào hồ sơ" |
+| Kết | 96-100% (25:55-27:00) | Lời kết dưới 30 giây, chậm lại, quay về hình ảnh mở đầu. Tiếp theo là màn hình kết (từ E003 bỏ màn hình ghi nguồn) (khoảng 20-30 giây), đã tính trong phần 2-2,5 phút không lời khi tính số chữ | Challenger kết bằng tờ ghi nhớ "đã viết, đã đọc, rồi cất vào hồ sơ" |
 
 **Hook: hai cách mặc định.**
 - **Ngắn** (30-60 giây): mở giữa cảnh, kết bằng một nhận định hoặc lời hứa. Hợp với đề một sự kiện. Challenger 37 giây, Nhện 47 giây.
@@ -132,11 +132,11 @@ Viết thang câu hỏi trước khi viết lời, ghi ở đầu kịch bản.
 - Chương trình đang chạy (Artemis).
 - "Đồng hồ người còn sống" ("chỉ còn 4 người, đều ngoài 90").
 
-**Số chữ.** Tính ở khoảng 130 chữ/phút, đã gồm khoảng nghỉ (Konrad đo ngày 2026-12-04, `docs/voice-konrad.md`). Trừ khoảng 2-2,5 phút cho tiếng gốc, màn hình ghi nguồn, màn hình kết. Tập dùng nhiều tiếng gốc hơn thì giảm số chữ tương ứng.
+**Số chữ.** Tính ở khoảng 130 chữ/phút, đã gồm khoảng nghỉ (Konrad đo ngày 2026-12-04, `docs/voice-konrad.md`). Trừ khoảng 2-2,5 phút cho tiếng gốc, màn hình kết. Tập dùng nhiều tiếng gốc hơn thì giảm số chữ tương ứng.
 - **[S]** Nhện đọc 126 chữ/phút, Challenger khoảng 145. Kênh AI đọc 160-170 chữ/phút bị chê "lải nhải".
 - 25 phút: khoảng 2.950 chữ. 27 phút: khoảng 3.200. 30 phút: khoảng 3.600. `script_check.py` ước độ dài theo tốc độ này.
 
-**Đề thiếu chất liệu**: số bậc câu hỏi hoặc tư liệu không đủ cho nhóm đã chọn thì Opus tự chuyển xuống nhóm ngắn hơn (hiến pháp Điều 7). Nhóm 15-20 phút vẫn không đủ khoảng 80% video thì trả đề về Sếp. Không kể chậm để kéo dài.
+**Đề thiếu chất liệu**: số bậc câu hỏi hoặc tư liệu không đủ cho nhóm đã chọn thì Opus tự chuyển xuống nhóm ngắn hơn (hiến pháp Điều 7). Nhóm 15-20 phút vẫn không đủ khoảng 75% tư liệu thật thì trả đề về Sếp. Không kể chậm để kéo dài.
 
 ### A.5 Nhịp giữ chân
 | Thiết bị | Mặc định cho khung dài (nhóm 15-20 phút: giảm theo tỉ lệ) | Căn cứ |
@@ -221,7 +221,7 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 - SFX gắn với cảnh.
 
 ### B.1 Hình
-- Video tư liệu từ khoảng 80% thời lượng (hiến pháp). Một nguồn cắt thành nhiều cảnh, mỗi đoạn dùng một lần.
+- Tư liệu thật từ khoảng 75% thời lượng, cả tập và 6 phút đầu; mỗi đoạn 6 phút sau từ khoảng 70% (hiến pháp 5.0, từ E003; E001-E002 luật 80% cũ). Phần còn lại là minh họa (B.3). Một nguồn cắt thành nhiều cảnh, mỗi đoạn dùng một lần.
 - **Ảnh AI khi không tìm được tư liệu** (Sếp chốt 2026-12-04):
   - **Không nhãn báo AI trên hình** (Sếp chốt 2026-12-05, từ E002; E001 giữ nguyên): bỏ nhãn "KI-Illustration" (E001 dùng góc trên phải, mờ 70%). Phân loại `photoreal` / `illustration` trong `images.yaml` vẫn giữ để soi hình và để quyết ô nhãn YouTube.
   - Thumbnail không ghi nhãn (`title-thumbnail-rules.md`). Mọi trường hợp đều ghi việc dùng ảnh AI trong mô tả video (C.1); ảnh AI trông như thật về người hoặc sự kiện có thật thì bật ô nhãn nội dung tổng hợp của YouTube (C.2).
@@ -245,7 +245,7 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
   - Không đặt thẻ khi đang chạy phụ đề tiếng gốc.
 - **Phụ đề tiếng gốc**: chữ trắng, nền đen mờ, giữa phía dưới. Lần đầu xuất hiện ghi tên người nói và năm.
 - **Góc dưới trái** có thể có cùng lúc nhãn thời điểm và thẻ hạng B (từ E002 không còn nhãn "Symbolbild"). Khung dựng xếp chồng: nhãn sát mép, thẻ đặt phía trên nhãn. Đang có phụ đề tiếng gốc thì nhãn chuyển lên góc trên trái.
-- **Nhãn trên ảnh tư liệu**: chữ nhỏ IBM Plex Mono ở góc dưới trái khi ảnh chụp ở thời điểm khác lời đang kể (ví dụ "Foto: 17. April 1970" trên ảnh khoang dịch vụ hỏng, khi lời đang kể vụ nổ ngày 13).
+- **Nhãn trên ảnh tư liệu**: chữ nhỏ IBM Plex Mono ở góc dưới trái khi ảnh chụp ở thời điểm khác lời đang kể (ví dụ "17. April 1970"; từ E003 không tiền tố "Foto:" và không chữ nguồn, credit, giấy phép nào trên hình trên ảnh khoang dịch vụ hỏng, khi lời đang kể vụ nổ ngày 13).
 - **Không có chữ báo giọng tổng hợp trên hình** (Sếp chốt 2026-12-04). Từ E002 lời đọc cũng không nhắc (Sếp chốt 2026-12-05); chỉ ghi trong mô tả và nhãn YouTube.
 - **Màu và font theo bộ áo của kênh** (`docs/bo-ao.md`). Nghĩa của màu thì giữ chung cho mọi bộ áo: một màu thông tin, một màu nguy hiểm/sai/cái chết, chữ sáng trên nền tối. Hai mục dưới là của **bộ áo raumzeugen**.
 - **Màu** (bộ áo raumzeugen): nền `#05080f`; xanh băng `#8fd3ff` cho thông tin; đỏ `#ff5a4f` cho nguy hiểm hoặc sai; trắng `#e9eef5`.
@@ -259,8 +259,8 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 - Không dùng màu cam hoặc vàng hổ phách, thẻ "?" của Sternenakte, hay khuôn của Tiefe & Ferne.
 - Tư liệu cũ giữ màu gốc, phủ một lớp hạt nhẹ.
 - Độ dài cảnh: 3-6 giây ở đoạn kịch tính; 6-10 giây ở cảnh tư liệu dài, đoạn giải thích hoặc có tiếng gốc. Một tập 27 phút cần khoảng 200-400 cảnh video không lặp, nên kiểm kê kho tư liệu ngay khi chọn đề.
-- **Bài học E001** (sổ lỗi 41): kiểm ngay từ bước tư liệu có hình chuyển động của **nhân vật chính** với giấy phép rõ; độ dài đoạn kể về một người hoặc vật vừa với lượng hình hợp lệ của họ. Mỗi ảnh tĩnh hoặc sa bàn dùng 1 lần cả tập. 6 phút đầu không dồn ảnh tĩnh: tỉ lệ video khoảng 80% tính cho từng đoạn 6 phút, không chỉ cả tập; đầu tập ưu tiên phim (huấn luyện, phóng, họp báo).
-- **Cuối video**: màn hình ghi nguồn, rồi màn hình kết 15-20 giây dẫn tới một tập liên quan. Chưa có tập liên quan thì dẫn tới tập mới nhất kèm nút đăng ký. Các phần tử màn hình kết gắn lúc đăng theo kênh được chọn; video trong kho chỉ để trống vùng 15-20 giây cuối (hiến pháp Điều 7a).
+- **Bài học E001** (sổ lỗi 41): kiểm ngay từ bước tư liệu có hình chuyển động của **nhân vật chính** với giấy phép rõ; độ dài đoạn kể về một người hoặc vật vừa với lượng hình hợp lệ của họ. Mỗi ảnh tĩnh hoặc sa bàn dùng 1 lần cả tập. 6 phút đầu không dồn ảnh tĩnh: tỉ lệ tư liệu thật tính cho từng đoạn 6 phút (75% đoạn đầu, 70% đoạn sau, từ E003), không chỉ cả tập; đầu tập ưu tiên phim (huấn luyện, phóng, họp báo).
+- **Cuối video**: màn hình kết (từ E003 không còn màn hình ghi nguồn; nguồn ở mô tả) 15-20 giây dẫn tới một tập liên quan. Chưa có tập liên quan thì dẫn tới tập mới nhất kèm nút đăng ký. Các phần tử màn hình kết gắn lúc đăng theo kênh được chọn; video trong kho chỉ để trống vùng 15-20 giây cuối (hiến pháp Điều 7a).
 - **Soát clip**: lập ảnh ghép khung mỗi 1-3 giây quanh mỗi mốc cắt. Phim 1970 hay có khung nhiễu băng VHS, bảng đo phim, chữ của đài truyền hình. Ảnh ghép mỗi 40 giây không bắt được các lỗi này.
 - Phim 4:3 nằm trong khung 16:9: dò viền đen một lần cho mỗi nguồn ở một cảnh sáng (cảnh tối làm cropdetect sai), cắt viền rồi phóng kín khung.
 
@@ -298,10 +298,10 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
   - AAC-LC 48 kHz stereo, đặt 384 kbps.
   - `render.py --final` tự kiểm từng mục.
 
-### B.3 Sa bàn giải thích
+### B.3 Sa bàn giải thích (từ E003 là một dạng của minh họa B.4)
 - **Khi nào dùng**: chỗ cơ chế kỹ thuật khó hình dung (ví dụ hộp lọc vuông không lắp vừa lỗ tròn).
   - Mỗi tập 1-3 khối, mỗi khối 8-15 giây.
-  - Tính vào phần khoảng 20% không phải video.
+  - Tính vào phần khoảng 25% không phải tư liệu thật.
 - **Phong cách**:
   - Nền `#05080f`, lưới xanh băng mờ, máy quay đẩy chậm.
   - Vật thể đất sét trắng (ảnh AI qua 9router, nền trong suốt) hoặc hình vẽ bằng code.
@@ -316,6 +316,21 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
   - Thêm 3-4 giây sơ đồ luồng khí hoặc cơ chế giải pháp. Ví dụ dùng sơ đồ gốc NASA-S-70-5826.
 
 ---
+
+### B.4 Minh họa (luồng v3, Sếp chốt 2026-12-06, từ E003)
+- **Khi nào**: thứ tự cho một câu: (1) tư liệu đúng; (2) **minh họa** khi câu kể nơi, người, sự việc cụ thể mà không có tư liệu đúng, hoặc khi câu giải thích cơ chế, khoảng cách, quỹ đạo, số liệu; (3) tư liệu đứng thay chỉ dưới câu **không** khẳng định cụ thể; (4) ảnh AI trông như thật là cách cuối. Gán ở bảng phủ tư liệu theo câu (`coverage.py`), trước cổng kịch bản.
+- **Luật "câu khẳng định cụ thể không dùng hình đứng thay"** (MrBeast chốt 2026-12-06). Trần hình đứng thay 20% thời lượng tư liệu: **cảnh báo** cho tới khi thử trên kịch bản E002 đạt (không báo giả ở câu đã ĐẠT), sau đó là lỗi.
+- **4 cách**, ghi `illus_method` (a/b/c/d) và `illus_reason` trong `edl.json`:
+  - a. Dựng bằng code/Remotion: bản đồ động, quỹ đạo, sơ đồ cắt lớp, dòng thời gian, so sánh số liệu. Dữ liệu có dòng `facts.md`.
+  - b. Ảnh thật tách nền + chuyển động (parallax, xoay, ghép lên sa bàn). Chỉ ảnh phạm vi công cộng hoặc CC BY (không CC BY-SA); người chỉ đứng yên, không ghép hành động. Ghi link gốc + giấy phép trong `images.yaml` và `log.md`.
+  - c. Vật thể PNG qua 9router + chuyển động; ghi prompt + model; không trông như ảnh chụp.
+  - d. 3D: sa bàn, mô hình tên lửa, vệ tinh, bệ phóng, Trái Đất.
+- **Phong cách**: rõ là minh họa (nền đồ họa hoặc lưới, màu và font bộ áo), không hạt phim, không viền phim, không giả ảnh/phim thật. Không nhãn, không câu báo AI.
+- **Bắt buộc**: ≥ 1 cảnh sa bàn hoặc minh họa có chiều sâu (máy quay 3D, ≥ 2 lớp parallax, hoặc bản đồ nghiêng) dài 6-15 giây, bắt đầu trước 2:00 (khuyên 0:20-1:45, sau cảnh mở bằng tư liệu thật), gắn với một câu trong lời. Khai trong `edl.json` bằng `depth: true` cho cảnh `sabaan` hoặc `illus`.
+- **Mật độ**: tư liệu thật ≥ 75% cả tập và 6 phút đầu, ≥ 70% mỗi đoạn 6 phút sau; một khối minh họa liền ≤ 30 giây; 8-15 khối mỗi tập 17-20 phút là mức thường.
+- **Chữ trong minh họa**: tiếng Đức, ngắn, không chép lời; tối đa 4 nhãn và 8 chữ mỗi khối; không tính vào ngân sách thẻ (MrBeast chốt 2026-12-06).
+- **Không giống tập cũ**: mỗi tập khác góc máy, chuyển động, màu/ánh sáng, bố cục; máy kiểm trùng giữa các tập (sổ minh họa dùng chung, đợt 0B).
+- **Ai làm, ai chấm**: Opus viết code minh họa mỗi tập trong khâu kế hoạch cảnh; khối dựng dùng chung do worker code làm. Cảnh minh họa qua `plan_lint`, ảnh ghép GPT 6.2 sol (đúng vật, đúng địa lý, tỉ lệ, số liệu, không giống ảnh thật), Neon High ở chương và bản cuối.
 
 ## C. Đóng gói và trang tập
 - **Tiêu đề và thumbnail** theo `title-thumbnail-rules.md` v4.6, làm bằng skill `dong-goi` (Sếp chốt 2026-12-04):
@@ -548,6 +563,7 @@ Chạy script trên bản mô tả và danh sách tag, ghi kết quả vào nh�
 | 2026-12-04 | Test Apollo 13 (58 giây, 3 bản) | Sa bàn, tiếng gốc, nhạc tự hạ và tắt đúng lúc, SFX gắn cảnh | Dễ hiểu và giữ chân hơn bản chỉ có tư liệu và nhạc | Gemini so cạnh nhau: B 8,5 / A 7,0 / C 5,5; chấm riêng gần như ngang nhau | Sếp duyệt B làm mặc định (B.1-B.3) |
 
 ## Lịch sử sổ tay
+- 1.16 (2026-12-06): luồng v3 (MrBeast ghi theo quyết định Sếp, từ E003): tư liệu thật 75% cả tập và 6 phút đầu, 70% đoạn sau; B.4 minh họa 4 cách, sa bàn trước 2:00, luật câu khẳng định cụ thể không dùng hình đứng thay; bỏ màn hình ghi nguồn và tiền tố "Foto:" trên hình.
 - 1.15 (2026-12-05): Sếp chốt sau khi xem E001: bỏ nhãn "Symbolbild" trên hình từ E002 (B.1); hình đứng thay khai stand_in, lời không khẳng định là chính sự kiện.
 - 1.14 (2026-12-05): gộp main: luật cứng 13 dọn media bị loại và bài học E001 (A.8 tiếng gốc trong 6 phút đầu, B.1 hình nhân vật chính và tỉ lệ video đoạn mở), giữ luật báo AI 1.13.
 - 1.13 (2026-12-05): Sếp chốt: từ E002 không còn câu hay nhãn nào báo AI trong video (A.9, B.1 ảnh AI và nhãn); chỉ ghi ở mô tả, ô nhãn YouTube giữ.

@@ -16,7 +16,7 @@ Luật: `docs/topic-compass.md` (đọc trước, toàn bộ). Mỗi lượt ghi
    - Ghi số vào file sóng. Khoảng 3-4 lệnh mỗi đề.
    - **Hết credit**: báo MrBeast nạp thêm (2026-12-05). Không tự bỏ qua, không thay bằng nguồn khác khi MrBeast chưa trả lời.
 3. **Lọc và xếp hạng (Opus)**:
-   - Lọc theo la bàn Bước 3-4: lời hứa của kênh, kho tư liệu đủ khoảng 80% video, trùng kho, đề Sternenakte đã làm, góc mới.
+   - Lọc theo la bàn Bước 3-4: lời hứa của kênh, kho tư liệu đủ khoảng 75% tư liệu thật, 5-8 cảnh then chốt có nguồn hình, trùng kho, đề Sternenakte đã làm, góc mới.
    - Viết 3-5 đề theo mẫu ở la bàn Bước 5. Mỗi đề gồm:
      - Điểm, sóng đang bám và tuổi sóng, số vidIQ.
      - Góc kể, nhóm độ dài, kho tư liệu dự kiến, rủi ro.

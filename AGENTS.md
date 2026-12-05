@@ -23,7 +23,7 @@
 - Nội dung video (kịch bản, tiêu đề, mô tả, thẻ trên hình): tiếng Đức tự nhiên. Mỗi kịch bản có bản lược tiếng Việt (`script.vi.md`) cho Sếp đọc, không chặn tiến độ.
 
 ## Bộ máy sản xuất
-- **Luồng, phân vai model, cổng, lệnh chạy**: `docs/pipeline.md` (bộ máy bản 4 cộng tầng thực thi; đợt 1 bản 5 ở mục 9: thử tên, máy bắt lỗi vặt, chấm chương có phạm vi, bảng quyết định soạn sẵn `core/policy.yaml`). **Skill điều phối: `san-xuat-tap`**. Skill từng bước:
+- **Luồng, phân vai model, cổng, lệnh chạy**: `docs/pipeline.md` (bộ máy bản 4 cộng tầng thực thi; đợt 1 bản 5 ở mục 9; **luồng v3 ở mục 10**, áp từ E003). **Skill điều phối: `san-xuat-tap`**. Skill từng bước:
   - `quet-song` → `tu-lieu` → `dong-goi` (giai đoạn 1) → `viet-kich-ban` → `giong` → `dung-tap` → `dong-goi` (giai đoạn 2) → `qc-tap` → `giao-kho` → `dang-tai`.
   - Script ở `core/scripts/`, chạy bằng `.venv/bin/python`. Bộ mẫu dựng dùng chung ở `core/remotion/`. Cấu hình ở `core/config.yaml`. Mỗi tập là một thư mục `episodes/<E001_slug>/`.
 - **Opus 5.5 giữ 7 khâu cốt lõi**: lọc đề, đóng gói giai đoạn 1, brief, kịch bản, kế hoạch cảnh, thumbnail và metadata, chốt cuối.
@@ -49,7 +49,8 @@
 - **Giọng**: Konrad (`vYm4B0DErmDBF04R0grX`), `eleven_multilingual_v2`, stability 0,45, similarity 0,8, style 0,15, speed 1,0 (`docs/voice-konrad.md`).
   - Gọi qua `platform/tts`. Không thêm API key vào dự án.
   - Từ điển phát âm: `core/lexicon.yaml`. Mốc từng từ bằng mlx-whisper tại máy.
-- **Ảnh AI**: chỉ khi không tìm được tư liệu thật, nằm trong phần tối đa khoảng 20% không phải video.
+- **Minh họa** (phần tối đa khoảng 25% không phải tư liệu thật; Sếp chốt 2026-12-06, từ E003): 4 cách, chọn theo cảnh và ghi lý do trong `edl.json` (`illus_method`, `illus_reason`): (a) dựng bằng code/Remotion, (b) ảnh thật hợp pháp tách nền + chuyển động, (c) asset PNG qua 9router + chuyển động, (d) 3D. Hình rõ là minh họa/sa bàn, không giả ảnh hay phim thật. Opus viết code minh họa mỗi tập trong khâu kế hoạch cảnh. Ảnh thật tách nền ghi nguồn + giấy phép, asset 9router ghi prompt + model trong `images.yaml` và `log.md`. Máy chặn minh họa giống tập cũ.
+- **Ảnh AI**: chỉ khi không tìm được tư liệu thật và minh họa không đủ, nằm trong phần tối đa khoảng 25% không phải tư liệu thật.
   - Phải bám ảnh tham chiếu thật và `facts.md` (Sếp chốt 2026-12-05). Gọi qua 9router (`gen_images.py`).
   - Từ E002: **không có nhãn nào báo AI trên hình** (kể cả "KI-Illustration") và lời đọc không nhắc ảnh AI (Sếp chốt 2026-12-05, từ E002; E001 giữ nguyên). Thumbnail không nhãn. Luôn ghi trong mô tả video; ảnh AI trông như thật về người hoặc sự kiện có thật thì bật nhãn nội dung tổng hợp của YouTube khi đăng.
 - **Dựng**: phong cách B (`craft-playbook.md` B.1-B.3), bộ mẫu `core/remotion/`. Màu và font theo bộ áo của kênh (bộ áo raumzeugen: IBM Plex và Barlow Condensed, OFL).
@@ -65,7 +66,9 @@
 
 ## Luật cứng
 1. **Video trước, ảnh sau.**
-   - Video tư liệu chuyển động chiếm ít nhất khoảng 80% thời lượng. Ảnh tĩnh và đồ họa chỉ để bổ sung.
+   - Tư liệu thật chiếm ít nhất khoảng 75% thời lượng hình, cả tập và 6 phút đầu; mỗi đoạn 6 phút sau từ khoảng 70%; khối minh họa liền tối đa 30 giây (Sếp chốt 2026-12-06, từ E003; E001-E002 luật 80% cũ).
+   - Mỗi tập có ít nhất 1 cảnh sa bàn hoặc minh họa có chiều sâu (6-15 giây) trước 2:00; `plan_lint` kiểm.
+   - Câu kể nơi, người, sự việc cụ thể mà không có tư liệu đúng thì dùng minh họa, không dùng hình đứng thay (bảng phủ tư liệu theo câu, `coverage.py`).
    - Một video gốc được cắt thành nhiều cảnh. Mỗi đoạn chỉ dùng một lần, trừ khi thật cần.
 2. **Chỉ nguồn hợp pháp**: phạm vi công cộng (NASA; Cục Lưu trữ Mỹ NARA thì đọc "Use Restriction" từng hồ sơ) hoặc giấy phép cho phép (CC BY/BY-SA có ghi tên). Ghi giấy phép từng nguồn trong bảng nguồn của tập. Không dùng tư liệu chưa rõ bản quyền.
 3. **Đúng thời đại.**
@@ -85,10 +88,14 @@
    - Video, ảnh, âm thanh bị cổng kiểm loại, **đã có bản thay ĐẠT** và không còn trong danh sách cảnh (`edl.json`), `footage.yaml` (đang dùng), `oton.yaml`, `images.yaml` của tập thì xóa ngay ở bước đó, bằng `core/scripts/prune.py <mã>` (chạy thử trước, `--apply` mới xóa).
    - Trước khi xóa ghi vào nhật ký tập `episodes/<mã>/log.md`: tên file, nguồn hoặc link gốc, lý do loại (máy tự ghi). Trong `footage.yaml`, `images.yaml`, nguồn bị loại **giữ dòng "đã loại"**: ô `rejected:` (lý do) và `deleted:` (ngày), để không tải lại.
    - Không xóa: cache dựng của cảnh đã ĐẠT hoặc đang dùng, file tập khác đang dùng, thư viện nhạc chung, thứ ngoài thư mục tập. Luật xóa media 12 giờ sau giao kho (`deliver.py --purge-due`) giữ nguyên.
+   - Đồ minh họa bị loại (ảnh tách nền, vật thể 9router, bản render cảnh minh họa trượt) theo cùng luật; ghi link gốc hoặc prompt + model trước khi xóa.
+14. **Không chữ nguồn, credit, giấy phép trên hình** (Sếp chốt 2026-12-06, từ E003): nguồn + giấy phép chỉ ở `footage.yaml`, `images.yaml`, `oton.yaml`, `log.md` và mô tả video; không màn hình QUELLEN; chú thích thời điểm không có tiền tố "Foto:"; nguồn đòi ghi công trên hình thì không dùng. `plan_lint` quét chữ trên hình theo mẫu credit.
+15. **Logo chữ R** bản 3 màu, góc phải trên, đậm 85%, mọi tập từ E002, không ident, thumbnail không logo (Sếp chốt 2026-12-06): bước cố định của khâu dựng, ô của bộ áo, vẽ bằng `LogoBug` trong cảnh (ngoài chữ ký cổng chương). Không đề xuất bỏ hay đổi.
+16. **Một tập chạy trên một bản `core/`** (MrBeast chốt 2026-12-06, từ E003): mở tập ghi `core_ver`; không sửa `core/` hay gộp main vào nhánh tập giữa chừng, trừ `status.py upgrade-core` có lý do; mỗi tập một nhánh `ep/E00x-slug` từ origin/main; luật mới ghi rõ "áp từ tập nào".
 
 ## Tài liệu
 - **Luật**:
-  - `docs/channel-dna.md`: **hiến pháp kênh** (bản 4.9). Căn cứ ở `research/niche-dna-2026-12-04/`.
+  - `docs/channel-dna.md`: **hiến pháp kênh** (bản 5.0). Căn cứ ở `research/niche-dna-2026-12-04/`.
   - `docs/title-thumbnail-rules.md`: tiêu đề và thumbnail (v4.6, Sếp duyệt 2026-12-05; v4.6 MrBeast chốt). Dữ liệu ở `research/packaging-2026-12-04/`.
   - `docs/card-rules.md`: thẻ trên hình.
 - **Tay nghề và hướng đề**:
@@ -120,8 +127,9 @@
   - Tầng thực thi đủ (bộ mẫu dựng, script, skill, tài liệu QC), chạy thử trọn đường ống trên tập giả.
   - Giọng Konrad chốt lại sau nghe mù. Thư mục Drive kho đã tạo.
   - Sếp giao MrBeast điều phối; Sếp chỉ duyệt chủ đề và tiêu đề.
-  - E001 (Apollo 8, đêm Giáng sinh) đang dựng.
+  - E001 (Apollo 8, đêm Giáng sinh) và E002 (Starfish Prime) vào kho.
+- 2026-12-06: Sếp và MrBeast duyệt luồng v3 (`research/pipeline-v3-proposal.md`, Fable 5.2 DUYỆT 80/100): danh mục cảnh, bảng phủ theo câu, minh họa 4 cách, sàn tư liệu 75%, sa bàn trước 2:00, không chữ nguồn trên hình, logo R, đóng băng `core/` theo tập. Áp từ E003 (`docs/pipeline.md` mục 10).
 - Đang chờ (chi tiết ở `docs/decisions.md`):
   - Thư viện nhạc (Chrome cần một tài khoản có kênh YouTube, kênh nào cũng được).
-  - Logo và banner; tên và bộ áo của kênh 2-3.
+  - Banner; tên và bộ áo của kênh 2-3. Thư viện nhạc mở rộng (đang 9 bài).
   - Shorts: chưa làm.

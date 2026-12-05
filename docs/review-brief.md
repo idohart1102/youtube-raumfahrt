@@ -19,7 +19,7 @@ Người chấm là phiên mới, không làm ra nội dung đang chấm. Chỉ 
 3. **Ảnh AI**:
    - Từ E002 **không có nhãn báo AI** trên hình: thấy nhãn "KI-Illustration" hay chữ báo AI là lỗi (E001 giữ nhãn cũ). Ảnh khai "illustration" mà trông như ảnh chụp vẫn ghi lại để người đăng bật ô nhãn YouTube.
    - So với ảnh tham chiếu: sai hình dạng, sai số lượng, bịa chi tiết.
-   - Gương mặt nhận diện được của người thật; chữ rác; logo; tay hoặc người méo.
+   - Gương mặt nhận diện được của người thật; chữ rác; logo của bên khác (logo R của kênh ở góc phải trên là hợp lệ); tay hoặc người méo.
    - Dùng cho khoảnh khắc có người chết là lỗi **nặng**.
    - Ảnh AI gần như chép lại một ảnh thật trong tham chiếu (cùng góc, cùng bố cục): loại, dùng thẳng ảnh thật.
 4. **Rác trong tư liệu**:
@@ -56,7 +56,7 @@ Người chấm: Neon High. Xem hình, nghe tiếng đã trộn:
   - SFX tiết chế, không "màu trailer". Tiếng gốc rõ, phụ đề tiếng Đức đúng người nói.
 - **Hình ảnh**: chuyển động mượt, không giật ở mối nối cảnh. Nhãn đúng chỗ, chữ đọc được trên điện thoại.
 - **Nhịp**: chỗ chùng, chỗ muốn tua (ghi mốc giây).
-- **Cuối video**: có màn hình nguồn, sau đó 15-20 giây trống cho màn hình kết.
+- **Cuối video**: 15-20 giây trống cho màn hình kết. Từ E003 không có màn hình nguồn và không chữ nguồn, credit, giấy phép nào trên hình (lỗi nếu có).
 
 ## 20 lỗi vặt hay gặp
 Cập nhật từ `docs/error-log.md` sau mỗi tập.
