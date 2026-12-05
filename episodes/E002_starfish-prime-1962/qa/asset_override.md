@@ -11,3 +11,7 @@
 | s165 | ab3759496e3d | Có caption "Andover, Juli 1962" hiện khi render (lỗi nhẹ, người soi đề nghị đúng nhãn này); ảnh ghép không vẽ caption; Opus 2026-12-05 |
 | s167t | 00ad82270185 | Có caption "Telstar, Aufnahme 1962" hiện khi render (lỗi nhẹ); ảnh ghép không vẽ caption; Opus 2026-12-05 |
 | s232 | 191fc8e331b5 | Có caption "Weißes Haus, Juni 2024" hiện khi render (lỗi nhẹ, người soi đề nghị đúng nhãn này); ảnh ghép không vẽ caption; Opus 2026-12-05 |
+| s105n | 3118047df925 | Không có phim đường phố Honolulu 1962 hợp lệ; cảnh đêm Johnston 1962 khai stand_in, lời không khẳng định là Honolulu. Người duyệt bản cuối (Neon High) chê lỗi nặng vì cảnh trời cam kéo 20 giây ở chỗ này; cảnh đêm này để tách nhịp; Opus 2026-12-06 |
+| s165 | ab3759496e3d | Có caption "Andover, Juli 1962" hiện khi render; ảnh ghép không vẽ caption; Opus 2026-12-06 |
+| s104 | 9a7d1ce3f1de | Trả về đúng bản đã được GPT duyệt và đã ĐẠT chương lượt 4 (MrBeast quyết 2026-12-06); Opus |
+| s117 | b36c8e3e8948 | Trả về đúng bản đã được GPT duyệt và đã ĐẠT chương lượt 4 (MrBeast quyết 2026-12-06); Opus |

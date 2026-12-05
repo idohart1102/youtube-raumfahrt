@@ -462,11 +462,11 @@
   "note": ""
  },
  "s104": {
-  "h0": "9a7d1ce3f1de",
+  "h0": "6bbdb38cc7f8",
   "by": "gpt-6.2-sol",
-  "page_sha": "69c57bb130a5",
-  "ts": "2026-12-05T22:28:21",
-  "note": ""
+  "page_sha": "e40f61566912",
+  "ts": "2026-12-06T00:34:21",
+  "note": "Cả ba khung hoạt họa còn viền đen dọc mỏng."
  },
  "s105": {
   "h0": "31f3a1cd1fb8",
@@ -1638,11 +1638,11 @@
   "note": "Khung đen 1023,2–1048,0 giây là nền dành cho phần nguồn và màn hình kết theo thiết kế dựng."
  },
  "s117": {
-  "h0": "b36c8e3e8948",
+  "h0": "4a0d2584de41",
   "by": "gpt-6.2-sol",
-  "page_sha": "3f0702c1875d",
-  "ts": "2026-12-05T23:13:58",
-  "note": "Bản đồ Thái Bình Dương hợp với lời chuyển sang New Zealand, dù vị trí nước này chưa nổi bật."
+  "page_sha": "e40f61566912",
+  "ts": "2026-12-06T00:34:21",
+  "note": "Cả ba khung là sơ đồ hoạt họa, phù hợp với lời dẫn sang phía bên kia xích đạo."
  },
  "s118m": {
   "h0": "e34e9eb06719",
@@ -1685,5 +1685,19 @@
   "page_sha": "1893a58b2588",
   "ts": "2026-12-05T23:43:36",
   "note": "Ba khung quay một cơ sở Mỹ, dễ bị hiểu là địa điểm ở Kazakhstan. Đã khai đứng thay và câu đọc chỉ nói sự kiện diễn ra trên vùng đất có dân cư."
+ },
+ "s232": {
+  "h0": "191fc8e331b5",
+  "by": "gpt-6.2-sol",
+  "page_sha": "e40f61566912",
+  "ts": "2026-12-06T00:34:21",
+  "note": "Ảnh ngoại cảnh Nhà Trắng chụp tháng 6 dùng khi lời nhắc tuyên bố tháng 2. Mốc ảnh chỉ có trong khai báo nội bộ."
+ },
+ "s167t": {
+  "h0": "00ad82270185",
+  "by": "gpt-6.2-sol",
+  "page_sha": "e40f61566912",
+  "ts": "2026-12-06T00:34:21",
+  "note": "Đúng vệ tinh Telstar. Ảnh chụp năm 1962 dùng khi lời kể lần hỏng cuối tháng 2/1963, mốc ảnh chỉ có trong khai báo nội bộ."
  }
 }

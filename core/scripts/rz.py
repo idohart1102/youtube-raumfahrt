@@ -217,6 +217,12 @@ def gate_state(ep: Path, gate: str, in_sha: str | None = None) -> tuple[bool, st
     if last is None:
         bad = [g for g in G if g['gate'] == gate and _record_valid(ep, g)]
         return False, ('bản ghi không hợp lệ: ' + _record_valid(ep, bad[-1])) if bad else 'chưa chấm'
+    if in_sha and last.get('in_sha') != in_sha:
+        # Sổ lỗi 52: bản hiện tại trùng một bản đã chấm trước đó (vd trả kế hoạch về bản đã ĐẠT sau một lượt thử sửa trượt):
+        # xét lượt chấm cuối CỦA ĐÚNG in_sha này; lượt trượt cùng in_sha mới hơn vẫn tính trượt.
+        same = [g for g in G if g['gate'] == gate and g['verdict'] != 'LỖI' and not _record_valid(ep, g) and g.get('in_sha') == in_sha]
+        if same and same[-1]['verdict'] == 'ĐẠT':
+            return True, f"ĐẠT (lượt {same[-1]['round']}, đúng bản hiện tại)"
     if last['verdict'] != 'ĐẠT':
         return False, f"lượt {last['round']} {last['verdict']}"
     if in_sha and last.get('in_sha') != in_sha:

@@ -347,3 +347,17 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-05T23:57:30 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261205-235238/audio.mp3 (3.3 MB): bản sao gửi người chấm (qc-chapter_ch07_20261205-235238); bản gốc còn
 - 2026-12-05T23:57:30 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261205-235238/video.mp4 (23.5 MB): bản sao gửi người chấm (qc-chapter_ch07_20261205-235238); bản gốc còn
 - 2026-12-05T23:57:30 prune.py: đã dọn 2 file, giải phóng 0.03 GB
+- 2026-12-06T00:05:44 Opus cho ngoại lệ cổng render-check: Lệch 66 ms nằm ở đuôi: hình 0,067 + 1038,188 = 1038,255 s, tiếng 1038,321 s (master 1038,233 + adelay 67 ms + mồi AAC 21 ms). Đầu file khớp (tiếng đã chèn 67 ms bù khung đầu B-frame). Phần dư là lặng ở màn hình kết, không ảnh hưởng đồng bộ lời-hình. Các mục khác của render_check ĐẠT. Sổ lỗi 51; core/ khóa nên không sửa ngưỡng.
+- 2026-12-06T00:33:53 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261205-235842/audio.mp3 (3.3 MB): bản sao gửi người chấm (qc-chapter_ch07_20261205-235842); bản gốc còn
+- 2026-12-06T00:33:53 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261205-235842/video.mp4 (23.0 MB): bản sao gửi người chấm (qc-chapter_ch07_20261205-235842); bản gốc còn
+- 2026-12-06T00:33:53 prune.py: đã dọn 2 file, giải phóng 0.03 GB
+- 2026-12-06T00:40:22 gỡ cờ dừng (thêm 1 lượt cho chapter:ch04): MrBeast quyết: trả kế hoạch cảnh ch03, ch04 về bản đã ĐẠT chương (lượt 4), giữ bản cuối đã chấm 86 (final_sha d3387de083704ef1)
+- 2026-12-06T00:40:59 dọn media bị loại [chunk-cu] build/chunks/s105n__final_8c2199e3d02c.mp4 (8.6 MB): cảnh s105n không còn trong kế hoạch
+- 2026-12-06T00:40:59 dọn media bị loại [clip-bo] build/public/clips/s105n.json (0.0 MB): cảnh s105n không còn trong kế hoạch
+- 2026-12-06T00:40:59 dọn media bị loại [clip-bo] build/public/clips/s105n.mp4 (5.8 MB): cảnh s105n không còn trong kế hoạch
+- 2026-12-06T00:40:59 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261206-003553/audio.mp3 (2.1 MB): bản sao gửi người chấm (qc-chapter_ch03_20261206-003553); bản gốc còn
+- 2026-12-06T00:40:59 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261206-003553/video.mp4 (15.6 MB): bản sao gửi người chấm (qc-chapter_ch03_20261206-003553); bản gốc còn
+- 2026-12-06T00:40:59 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261206-003553/audio.mp3 (2.0 MB): bản sao gửi người chấm (qc-chapter_ch04_20261206-003553); bản gốc còn
+- 2026-12-06T00:40:59 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261206-003553/video.mp4 (12.8 MB): bản sao gửi người chấm (qc-chapter_ch04_20261206-003553); bản gốc còn
+- 2026-12-06T00:40:59 prune.py: đã dọn 7 file, giải phóng 0.05 GB
+- 2026-12-06T00:41:44 Sếp quyết ngoại lệ cổng final (in_sha 0cf00039795e): Sếp quyết 2026-12-06: MrBeast quyết thay Sếp (quyền niche Raumfahrt, Sếp giao 2026-12-05): qc-final 86, người chấm kết luận ĐẠT; 2 lỗi nặng còn lại là giới hạn tư liệu hợp pháp (không có phim Honolulu/Christchurch đêm 09/07/1962), sửa thử làm ch03/ch04 trượt; chấp nhận | bản chấm lượt 1, 86.0 điểm, KHÔNG ĐẠT
