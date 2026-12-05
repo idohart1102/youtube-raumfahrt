@@ -100,9 +100,10 @@ paths:
   whisper_model: mlx-community/whisper-large-v3-turbo
   music_library: projects/youtube/00. Dữ liệu - Nghiên cứu chung/cache/raumfahrt-music
 
-cost_unit:   # giá đơn vị để status.py metrics quy ra tiền (USD). null = chưa biết giá; MrBeast điền khi có hóa đơn.
-  tts_usd_per_1k_chars: null    # ElevenLabs qua platform/tts
-  gemini_usd_per_call: null     # agy (gói thuê bao: để 0 nếu không tính theo lượt)
-  gpt_usd_per_record: null      # codex GPT 6.2 sol
-  image_usd: null               # 9router, mỗi ảnh
-  vidiq_usd_per_call: null
+cost_unit:   # giá đơn vị để status.py metrics quy ra tiền (USD). MrBeast chốt 2026-12-06: theo bảng giá công khai, ghi nguồn và ngày.
+  # Tra ngày 2026-12-06. "ước tính" = không có giá chính xác cho cách kênh gọi dịch vụ (qua gói thuê bao hoặc trạm trung gian).
+  tts_usd_per_1k_chars: 0.10    # ước tính: ElevenLabs API, eleven_multilingual_v2, $0.08-0.10/1k ký tự (elevenlabs.io/pricing/api; các bản tổng hợp tháng 9-11/2026 lệch nhau); kênh gọi qua platform/tts nên giá thật có thể khác
+  gemini_usd_per_call: 0.30     # ước tính: agy chạy theo gói thuê bao (giá biên gần 0); quy đổi theo giá API tương đương cho một lượt xem/nghe 5-6 phút video
+  gpt_usd_per_record: 0.05      # ước tính: codex chạy theo gói thuê bao; quy đổi theo giá API tương đương cho một trang ảnh ghép
+  image_usd: 0.10               # ước tính: 9router, model ảnh gpt-image; giá API công khai khoảng $0.04-0.17/ảnh tùy cỡ và chất lượng
+  vidiq_usd_per_call: 0.10      # ước tính: vidIQ Max $49/tháng (vidiq.com/pricing); hạn mức credit mỗi gói không công bố rõ, chia theo số lượt chấm dự kiến
