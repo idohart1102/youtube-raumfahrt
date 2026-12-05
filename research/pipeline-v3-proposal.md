@@ -281,33 +281,31 @@ Theo trợ giúp YouTube "Disclosing use of GenAI content" (support.google.com/y
 - **E002 (và E001)**: thêm logo vào bộ mẫu làm đổi mã băm mọi cảnh (`render.py:32-35`, `:74` băm toàn bộ `core/remotion/src`), nên muốn E002 có logo thì phải render lại toàn bộ cảnh, ngược luật "không render lại cả tập", và mất hiệu lực các cổng chương, ngoại lệ bản cuối. **Đã chốt** (mục quyết 11): E002 dựng lại một lượt gộp (logo + bỏ QUELLEN + sửa chú thích kiểu credit), do **worker logo E002** làm, không thuộc đợt 0A; MrBeast ghi ngoại lệ luật render; chấm lại ảnh ghép có phạm vi cho cảnh đổi + bản cuối 3 đoạn. Thực tế băm cache sẽ đổi ở **cả 213 cảnh** (0A sửa `core/remotion/src` cho `kind: illus`, cộng logo), nên E002 render lại toàn bộ cảnh; chữ ký cổng chương vẫn giữ nếu bộ mẫu chỉ thêm phần không vẽ cảnh cũ (cần kiểm khi gộp). Bản cuối E002 chấm lại sẽ còn 2 lỗi nặng cũ (Honolulu, New Zealand): MrBeast giữ ngoại lệ cho 2 lỗi đó, chỉ xét lỗi mới. E002 không có danh mục cảnh: dò chữ góc phải trên bằng ảnh ghép. Thứ tự gộp: 0A lên main trước, worker logo gộp sau (giữ `[logo]`). Media E002 hoãn xóa tới 2026-12-12T12:00.
 - **Nghiệm thu**: ảnh ghép vẽ logo đúng góc, đúng 85%; `plan_lint` bắt một thẻ cố ý đặt vào góc phải trên; bộ áo thử không có logo thì không hiện.
 
-### 2.9 Nhịp hình: hook 5 giây, chuyển cảnh 3-5 giây, cấm cảnh dưới 3 giây (Sếp chốt 2026-12-06, từ E003; chờ Fable vòng 4b)
-**Quyết định của Sếp**: (1) 5 giây đầu là hình đẹp nhất tập; (2) cứ 3-5 giây có một lần chuyển cảnh trên toàn tập; (3) không có cảnh dưới 3 giây (bỏ ngoại lệ `short_ok`, kể cả sau `--fix-edges`).
+### 2.9 Nhịp hình mở đầu: hình đẹp nhất trong 5 giây đầu, cắt trong giây 3-5, cấm cảnh dưới 3 giây (Sếp chốt 2026-12-06, từ E003)
+**Quyết định của Sếp** (MrBeast sửa lại lệnh đầu, đã hiểu sai thành nhịp cả tập): (1) 5 giây đầu đặt hình đẹp nhất tập; (2) **trong khoảng giây 3,0-5,0 của video có đúng 1 điểm cắt**: cảnh mở đầu (hình đẹp nhất) dài 3-5 s rồi cắt sang cảnh kế. Đây là luật cho phần mở đầu, **không** phải nhịp cả tập; nhịp phần còn lại giữ theo sổ tay hiện hành (B.1: clip 3-10 s, máy cảnh báo trên 12 s); (3) **không có cảnh dưới 3 s trên toàn tập**, bỏ ngoại lệ `short_ok`, kể cả sau `prep_assets --fix-edges`.
 
-**Số đo hiện tại** (tính từ `build/episode.json`, bỏ màn đen cuối):
-| | Cảnh | Trung bình | Dưới 3 s | Trên 5 s | Trên 8 s | Cảnh ở 0-5 s |
-|---|---|---|---|---|---|---|
-| E001 | 154 | 6,8 s | 0 | 129 | 27 | 1 clip 6,0 s |
-| E002 | 212 | 4,8 s | 55 | 87 | 21 | 1 clip 7,4 s |
-Cả hai tập đều trái luật mới ở nhiều chỗ: E002 có 55 cảnh dưới 3 s và 87 cảnh trên 5 s; E001 gần như mọi cảnh trên 5 s.
+**Số đo hiện tại** (từ `build/episode.json`, bỏ màn đen cuối):
+| | Cảnh | Trung bình | Dưới 3 s | Cảnh đầu |
+|---|---|---|---|---|
+| E001 | 154 | 6,8 s | 0 | 1 clip 6,0 s (không cắt trong 3-5 s) |
+| E002 | 212 | 4,8 s | 55 | 1 clip 7,4 s (không cắt trong 3-5 s) |
+Cả hai tập đều trái hai luật mở đầu; E002 trái luật 3 s ở 55 cảnh.
 
-**Cách áp (đề xuất, ngưỡng vào `config.yaml` `v3.rhythm`)**
+**Cách áp (ngưỡng vào `config.yaml` `v3`)**
 | Luật | Máy kiểm (`plan_lint`, LỖI chặn) | Ghi chú |
 |---|---|---|
-| Không cảnh dưới 3 s | mọi cảnh trước màn hình kết < 3,0 s là LỖI; bỏ `short_ok`; chạy lại `plan_lint` sau `prep_assets --fix-edges` (dời điểm vào không được làm cảnh ngắn đi) | Ngoại lệ duy nhất: màn đen cuối tập (vùng màn hình kết). Tên chương không là cảnh riêng |
-| Clip tư liệu dài tối đa 5 s | clip 5-8 s chỉ được khi có **mốc thay đổi** cách nhau ≤ 5 s; clip > 8 s là LỖI, trừ ngoại lệ tiếng gốc | Mốc thay đổi của clip: (a) danh mục cảnh B1b ghi `motion` (máy quay chuyển động rõ) cho cảnh nguồn; hoặc (b) máy đo khác biệt hình (dHash) giữa hai khung cách 3-5 s vượt ngưỡng (người/vật mới vào khung, máy lia). Không đo được thì coi như không có thay đổi |
-| Ảnh tĩnh, tài liệu | tối đa 5 s; 5-8 s khi có `focus` (đẩy vào chi tiết) giữa chừng | Ken Burns liên tục không tính là thay đổi rõ |
-| Sa bàn/minh họa 6-15 s | khoảng trống giữa hai mốc thay đổi liền nhau ≤ 5 s; mốc = đầu cảnh, lúc mỗi phần tử/vật xuất hiện (`at`), lúc vật dịch (`moveTo`), mốc máy quay đổi hướng, cuối cảnh | Máy đọc từ `edl.json`, không cần xem hình |
-| Ngoại lệ tiếng gốc | cảnh nằm trọn dưới một tiếng gốc có người nói trên hình được dài tới hết tiếng gốc, phải ghi `oton_hold: "<lý do>"`; tối đa 3 cảnh/tập | Sếp cho ngoại lệ có giới hạn |
-| Hook 0-5 s | (a) cảnh phủ 0-5 s phải có điểm "đẹp" thuộc top 3 của các cảnh nguồn được dùng trong tập (GPT 6.2 sol chấm `dep` 1-10 khi lập danh mục cảnh B1b); (b) 0-5 s có ≥ 2 cảnh (đúng nhịp 3-5 s, tức 1-2 lần chuyển); (c) sa bàn bắt buộc trước 2:00 không đặt ở 0-5 s, trừ khi chính nó có điểm đẹp top 3 | Cần danh mục cảnh B1b có ô `dep` (việc 0.1). Khi chưa có danh mục (E001-E002), luật hook chỉ cảnh báo |
-| Neon High chấm nhịp | brief `qc-chapter.md`, `qc-final.md`: chỗ nào quá 5 s không đổi hình, cảnh nào chớp dưới 3 s, 5 giây đầu có phải hình mạnh nhất không | Người chấm vẫn là cổng cuối; máy chặn trước |
+| Cắt trong giây 3-5 | cảnh đầu tập (bắt đầu ở 0) phải kết thúc trong [3,0; 5,0] s; không có điểm cắt nào khác trước 3,0 s (hệ quả của luật 3 s) | `fadeIn` đầu tập không làm dời điểm cắt |
+| Không cảnh dưới 3 s | mọi cảnh trước màn hình kết < 3,0 s là LỖI, bỏ `short_ok`; `prep_assets --fix-edges` tự chạy lại `plan_lint` sau khi dời điểm vào (dời điểm vào không đổi độ dài cảnh, nhưng nếu nguồn không đủ dài thì cảnh bị cắt ngắn) | Ngoại lệ duy nhất: màn đen cuối tập (vùng màn hình kết). Lời ngắn kiểu "Und Telstar?" (E002, 1,2 s) phải gộp vào cảnh kề |
+| Hình đẹp nhất ở 0-5 s | cảnh đầu và cảnh thứ hai (cảnh phủ tới giây 5) có điểm đẹp thuộc **top 3** trong các cảnh nguồn tập dùng. Điểm `dep` (1-10) do GPT 6.2 sol chấm khi mô tả danh mục cảnh B1b, cùng lượt, không thêm lượt riêng. Cảnh đầu là minh họa thì dùng điểm GPT chấm trên ảnh ghép | Chưa có danh mục cảnh (B1b chưa xong) thì luật này là **cảnh báo**, và GPT soi ảnh ghép trang đầu phán "cảnh đầu có phải hình mạnh nhất không" |
+| Sa bàn trước 2:00 | giữ (mục 2.6); **không** đặt ở 0-5 s, trừ khi chính nó có điểm đẹp top 3 | |
+| Neon High | brief `qc-chapter.md` (chương đầu), `qc-final.md` (đoạn 1/3): 5 giây đầu có phải hình mạnh nhất, có cắt trong giây 3-5 không, có cảnh chớp dưới 3 s không | Người chấm vẫn là cổng cuối |
 
 **Ảnh hưởng**
-- Số cảnh: nội dung ~17 phút (~1.000 s) ở trung bình 4 s/cảnh → **khoảng 230-280 cảnh** (E002: 212). Tập 22-26 phút: ~330-380 cảnh.
-- Giờ: kế hoạch cảnh +15-25 phút (nhiều cảnh hơn, tách clip dài); ảnh ghép +2-3 trang GPT; danh mục cảnh thêm ô `dep` và `motion` (không thêm lượt GPT riêng, nằm trong lượt mô tả B1b); render không đổi đáng kể (tổng thời lượng không đổi). Cộng **~0,3-0,5 giờ** vào tầng C (thành 6,6-9,3 giờ cho tập 17-20 phút). Đổi lại: lỗi "cảnh chớp" và "cảnh treo quá lâu" (E002 bản cuối: 20 s cùng một cảnh, 2 cảnh chớp 1 s) bị chặn ở máy.
-- Nguồn tư liệu: cần nhiều cảnh nguồn khác nhau hơn. Tập thiếu tư liệu sẽ dồn vào minh họa có nhịp bên trong; vẫn giữ sàn 75% tư liệu thật.
-- Mâu thuẫn cần nêu: sổ tay B.1 hiện ghi clip "3-10 giây" (sửa thành 3-5, tới 8 khi có thay đổi); `plan_lint` hiện chỉ lỗi dưới 1,5 s và cảnh báo trên 12 s; bảng soạn sẵn `anh-ghep` "kéo cảnh kề" phải tôn trọng trần 5/8 s.
-- Áp cho: từ E003. E001-E002 giữ luật cũ (E002 dựng lại có logo không phải dựng lại nhịp).
+- Số cảnh gần như không đổi (luật chỉ chạm cảnh đầu). Gộp các cảnh dưới 3 s làm giảm nhẹ số cảnh (E002: 55 cảnh phải gộp hoặc kéo dài, tức ~190 cảnh thay vì 212).
+- Giờ: kế hoạch cảnh +5-10 phút (chọn cảnh mở, gộp cảnh ngắn); không thêm lượt GPT (ô `dep` nằm trong lượt mô tả B1b). Tầng C giữ 6,3-8,8 giờ.
+- Lợi: chặn lỗi "cảnh chớp" ở máy (E002 bản cuối còn 2 cảnh chớp 1 s; 3 cờ `short_ok`), và mở đầu mạnh hơn (vs-reference E002 chê 60 giây đầu kể biên niên).
+- Mâu thuẫn đã xử lý: luật v3 cũ "`short_ok` ≤ 2" bỏ; `plan_lint` hiện lỗi dưới 1,5 s đổi thành dưới 3 s cho tập v3; bảng soạn sẵn `anh-ghep` "bỏ cảnh, kéo cảnh kề" vẫn dùng được, kéo cảnh kề không được tạo cảnh dưới 3 s.
+- Áp cho: từ E003. E001-E002 giữ luật cũ.
 
 ---
 
