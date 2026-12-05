@@ -3,6 +3,7 @@
 // Thêm bộ áo mới: thêm một mục ở đây (+ file font OFL vào public/fonts và fonts.ts nếu dùng font mới),
 // ghi vào docs/bo-ao.md, chạy thử một tập giả dưới 60 giây trước khi dùng cho tập thật.
 import {C, FONT, LOOK} from './theme';
+import type {LogoSkin} from './components/LogoBug'; // [logo]
 
 export type Skin = {
   name: string;
@@ -11,6 +12,7 @@ export type Skin = {
   fonts: typeof FONT;
   look: typeof LOOK;
   grain: number;
+  logo?: LogoSkin; // [logo] logo góc phải trên (bug); không có thì không vẽ
 };
 
 export const SKINS: Record<string, Skin> = {
@@ -26,6 +28,7 @@ export const SKINS: Record<string, Skin> = {
     },
     look: {clipFilter: 'saturate(0.9) contrast(1.04)', stillFilter: 'contrast(1.03)', titleWeight: 600, titleCase: 'none', titleKicker: 'KAPITEL'},
     grain: 0.06,
+    logo: {src: 'brand/raumzeugen-r-bug-color-256.png', size: 88, right: 52, top: 44, opacity: 0.85, fade: 0.5}, // [logo] Sếp chốt 2026-12-06: 3 màu, đậm 85%
   },
 };
 

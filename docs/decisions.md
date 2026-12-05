@@ -196,8 +196,12 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   - Duyệt đề + tiêu đề theo lô 2 lần/tuần. Việc đăng Sếp tự quyết, không đưa vào luồng.
   - Áp đợt 1 ngay, dùng được cho E002. Phần 1 và 2 đã áp (bộ máy bản 5, `docs/pipeline.md` mục 9): thử tên trước khi tạo giọng, danh sách tên đã duyệt cho người chấm, máy bắt lỗi vặt trước người chấm, chấm chương lại có phạm vi với sàn 80 (siết 85 khi bản cuối lượt 1 của tập luồng mới gần nhất dưới 85), bảng quyết định soạn sẵn `core/policy.yaml`.
   - Phần 3 của đợt 1 áp cùng ngày, merge sau phần 1-2: phiếu đề theo lô (2 lần/tuần, 5-6 đề, 3 tiêu đề mỗi đề, ≥ 7 đề duyệt/tuần, làn nhanh), bảng phủ tư liệu có GPT soi (`coverage.py`, bắt buộc từ E003 trước cổng kịch bản), so độ giống kịch bản và tiếng gốc 6 phút đầu (`script_check.py`, lỗi chặn từ E003), đo thời gian và chi phí (`status.py metrics`; giá đơn vị `cost_unit` chờ MrBeast điền).
+- 2026-12-06 Sếp chốt: mọi tập từ E002 có logo R 3 màu góc phải trên, đậm 85%.
+  - Bản 3 màu (R trắng, quỹ đạo xanh băng, vệ tinh đỏ), không dùng bản trắng một màu; độ đậm 85% do MrBeast chọn. Logo chốt Orbit-R (`assets/brand/logo-r/`, phương án `research/brand/logo-r/on-video.md`).
+  - Hiện sau hook (từ chương 1) tới trước end screen; ẩn ở tên chương, lời trích, sa bàn, màn nguồn, end screen. Không ident. Thumbnail không logo. E001 giữ nguyên, không dựng lại; E002 dựng lại với logo và thay video trong kho.
+  - MrBeast duyệt thay Sếp (luật 10): hiến pháp 4.10 Điều 7, `title-thumbnail-rules.md` v4.7 mục 3.3, sổ tay 1.16 B.1, `bo-ao.md`. Máy: `core/scripts/logo.py`, bộ áo `skins.ts` ô `logo`, bật mặc định, cờ tắt `status.yaml logo: false`.
 
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library. Phải xong trước tập thật đầu tiên.
-- Logo và banner làm lại; tên các kênh 2-3 và bộ áo của chúng.
+- Banner làm lại (logo đã chốt 2026-12-06, avatar mới chờ Sếp thay trên YouTube Studio); tên các kênh 2-3 và bộ áo của chúng.
 - rclone đang dùng client_id chung của rclone, sẽ ngừng chạy trong năm 2026. Cần tạo client_id riêng cho remote `youtube-drive`.

@@ -24,6 +24,7 @@ import argparse
 import re
 import sys
 
+import logo
 import rz
 
 T = rz.CFG['timeline']
@@ -340,6 +341,7 @@ def main():
                                                        'label': s.get('label'), 'caption': s.get('caption'), 'line': s['_line'],
                                                        'stand_in': s.get('_stand_in'),
                                                        'year': s['_year'], 'src': s['_src']} for s in scenes]})
+    episode['logo'] = logo.plan(ep, episode)  # logo góc phải trên (Sếp chốt 2026-12-06), None ở E001 hoặc khi cờ tắt
     rz.save_json(b / 'episode.json', episode)
     rz.save_json(b / 'audio_plan.json', audio_plan)
     rz.save_json(b / 'cuts.json', cuts)

@@ -73,7 +73,7 @@ def chapter_scenes(ep, ch):
     if not cs:
         return {}
     f0 = cs[0]['from']
-    return {c['id']: [c['hash'], round((c['from'] - f0) / render.FPS, 1), round((c['to'] + 1 - f0) / render.FPS, 1)] for c in cs}
+    return {c['id']: [c['sig'], round((c['from'] - f0) / render.FPS, 1), round((c['to'] + 1 - f0) / render.FPS, 1)] for c in cs}
 
 
 def scoped_floor(ep):

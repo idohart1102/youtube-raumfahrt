@@ -242,3 +242,4 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-05T19:27:54 dọn media bị loại [clip-bo] build/public/clips/s139c.json (0.0 MB): cảnh s139c không còn trong kế hoạch
 - 2026-12-05T19:27:54 dọn media bị loại [clip-bo] build/public/clips/s139c.mp4 (18.3 MB): cảnh s139c không còn trong kế hoạch
 - 2026-12-05T19:27:54 prune.py: đã dọn 2 file, giải phóng 0.02 GB
+- 2026-12-06T01:55:20 purge_at hoãn tới 2026-12-12 theo MrBeast: nghiệm thu v3 + kiểm cắt màn hình QUELLEN

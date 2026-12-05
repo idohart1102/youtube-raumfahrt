@@ -29,10 +29,44 @@ FPS = rz.CFG['render']['fps']
 AAC = 'aac'  # AAC-LC của ffmpeg đạt 384 kbps stereo theo khuyến nghị YouTube (aac_at của Apple bị trần 320 kbps)
 
 
-def code_sha():
+LOGO_TAG = b'[logo]'
+
+
+def code_sha(neutral=False):
+    """Băm code bộ mẫu. neutral=True: bỏ lớp logo góc (components/LogoBug.tsx và mọi dòng mang dấu [logo]) và ảnh
+    public/brand, để chữ ký cổng chương (sigs.chapter_sig) không đổi khi chỉ thêm/sửa lớp logo (sổ lỗi 54, MrBeast duyệt
+    2026-12-06). Băm cache cảnh luôn dùng bản đủ."""
     files = sorted(f for f in (REM / 'src').rglob('*') if f.is_file())
     files += [REM / 'render_chunks.mjs'] + sorted((REM / 'public' / 'fonts').glob('*'))
-    return rz.sha(*[f.read_bytes() for f in files])
+    if not neutral:
+        return rz.sha(*[f.read_bytes() for f in files], *[f.read_bytes() for f in sorted((REM / 'public' / 'brand').glob('*'))])
+    out = []
+    for f in files:
+        if f.name == 'LogoBug.tsx':
+            continue
+        b = f.read_bytes()
+        if f.suffix in ('.ts', '.tsx') and LOGO_TAG in b:
+            b = b''.join(l for l in b.splitlines(keepends=True) if LOGO_TAG not in l)
+        out.append(b)
+    return rz.sha(*out)
+
+
+def link_brand(ep):
+    """Nối tắt core/remotion/public/brand vào build/public/brand của tập (ảnh logo góc)."""
+    p = ep / 'build' / 'public' / 'brand'
+    if not p.exists() and not p.is_symlink():
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.symlink_to(REM / 'public' / 'brand')
+
+
+def logo_local(lg, a, b, f0):
+    """Phần kế hoạch logo ảnh hưởng tới cảnh [a, b) (kể cả 1 giây mờ vào/ra hai bên), quy về khung tương đối."""
+    if not lg:
+        return None
+    w0, w1 = a - 1, b + 1
+    pt = lambda x: round(x * FPS) - f0 if w0 <= x <= w1 else ('<' if x < w0 else '>')  # noqa: E731
+    return [pt(lg['start']), pt(lg['end']), [[pt(x), pt(y)] for x, y in lg['hide'] if x <= w1 and y >= w0],
+            [[pt(x), pt(y)] for x, y in lg.get('boost', []) if x <= w1 and y >= w0]]
 
 
 def overlaps(a0, a1, b0, b1):
@@ -54,7 +88,9 @@ def rel(x, f0):
 
 def plan_chunks(ep, epi, mode):
     pub = ep / 'build' / 'public'
-    code = code_sha()
+    code = code_sha(neutral=True)
+    code_full = code_sha()
+    lg = epi.get('logo')
     opts = rz.CFG['render']['draft' if mode == 'draft' else 'final']
     out = []
     for s in epi['scenes']:
@@ -71,8 +107,10 @@ def plan_chunks(ep, epi, mode):
         assets = [s.get('src')] + [i['src'] for i in (s.get('sabaan') or {}).get('items', [])]
         ash = [rz.load_json(pub / (x[:-4] + '.json'), {}).get('hash') if x.startswith('clips/') else rz.file_sha(pub / x)
                for x in assets if x]
-        h = rz.sha(rel(s, f0), rel(over, f0), ash, code, epi.get('skin'), epi.get('grain'), opts, f1 - f0)
-        out.append({'id': s['id'], 'ch': s['ch'], 'from': f0, 'to': f1, 'hash': h,
+        # sig: mọi thứ trừ lớp logo (chữ ký cổng chương); hash: thêm lớp logo (tên file cache)
+        sig = rz.sha(rel(s, f0), rel(over, f0), ash, code, epi.get('skin'), epi.get('grain'), opts, f1 - f0)
+        h = rz.sha(sig, code_full, logo_local(lg, a, b, f0)) if lg else sig
+        out.append({'id': s['id'], 'ch': s['ch'], 'from': f0, 'to': f1, 'hash': h, 'sig': sig,
                     'out': str(ep / 'build' / 'chunks' / f"{s['id']}__{mode}_{h}.mp4")})
     return out, opts
 
@@ -109,6 +147,7 @@ def render_chunks(ep, todo, opts):
     job = {'comp': 'Episode', 'chunks': [{'id': c['id'], 'from': c['from'], 'to': c['to'], 'out': c['out']} for c in todo],
            'opts': opts, 'publicDir': str(ep / 'build' / 'public'), 'propsFile': str(ep / 'build' / 'episode.json')}
     (ep / 'build' / 'chunks').mkdir(parents=True, exist_ok=True)
+    link_brand(ep)
     for attempt in range(3):
         pending = [c for c in job['chunks'] if not Path(c['out']).exists()]
         if not pending:
