@@ -6,6 +6,7 @@ import type {Scene} from '../types';
 import {C, clamp, ease, toFrame, LOOK} from '../theme';
 import {Vignette} from './Fx';
 import {Sabaan} from './Sabaan';
+import {Illus} from './Illus';
 
 type P = {scene: Scene; d: number};
 
@@ -113,6 +114,9 @@ export const SceneView: React.FC<P & {startFrame: number}> = ({scene, d, startFr
       break;
     case 'sabaan':
       body = <Sabaan scene={scene} d={d} startFrame={startFrame} />;
+      break;
+    case 'illus':
+      body = <Illus scene={scene} d={d} startFrame={startFrame} />;
       break;
     default:
       body = <AbsoluteFill style={{background: C.bg}} />;

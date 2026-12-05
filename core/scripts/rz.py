@@ -52,6 +52,18 @@ def symbolbild_legacy(ep: Path) -> bool:
     return ai_label_legacy(ep)
 
 
+def ep_num(ep: Path) -> int:
+    m = re.match(r'E(\d{3})', Path(ep).name)
+    return int(m.group(1)) if m else 0
+
+
+def v3(ep: Path) -> bool:
+    """True nếu tập theo luồng v3 (research/pipeline-v3-proposal.md, docs/decisions.md 2026-12-06): tư liệu thật 75% cả tập và
+    6 phút đầu, minh họa, sa bàn trước 2:00, không chữ nguồn trên hình, không màn hình QUELLEN. Tập E9xx (tập giả để thử) cũng theo v3."""
+    n = ep_num(ep)
+    return n >= int(CFG.get('v3', {}).get('from', 3))
+
+
 def episode_dir(arg: str | Path) -> Path:
     """Nhận E001, E001_slug hoặc đường dẫn; trả thư mục tập."""
     p = Path(arg)

@@ -37,12 +37,30 @@ export type SabaanMark = {
   color?: 'ice' | 'red';
 };
 
+// Minh họa (craft-playbook.md B.4). Phần tử SVG trên khung 1920x1080; lớp PNG nền trong suốt (img/...png).
+export type IllusEl = {
+  tag: 'path' | 'line' | 'circle' | 'rect' | 'text';
+  at?: number; // giây tuyệt đối phần tử hiện ra
+  dur?: number; // giây mờ vào / vẽ dần (mặc định 0,8)
+  d?: string; // path
+  x?: number; y?: number; x1?: number; y1?: number; x2?: number; y2?: number; r?: number; w?: number; h?: number;
+  text?: string; size?: number; font?: 'mono' | 'sans'; anchor?: 'start' | 'middle' | 'end';
+  color?: string; fill?: string; width?: number; dashed?: boolean; grow?: boolean;
+};
+export type IllusLayer = {src: string; x: number; y: number; w: number; h?: number; depth?: number; pan?: number};
+export type Illus = {
+  method: 'a' | 'b' | 'c' | 'd';
+  items?: IllusEl[];
+  layers?: IllusLayer[];
+  camera?: {from?: {x?: number; y?: number; s?: number; tilt?: number}; to?: {x?: number; y?: number; s?: number; tilt?: number}};
+};
+
 export type Scene = {
   id: string; // s001...
   ch: string; // ch01...
   start: number;
   end: number;
-  kind: 'clip' | 'still' | 'doc' | 'ai' | 'sabaan' | 'black';
+  kind: 'clip' | 'still' | 'doc' | 'ai' | 'sabaan' | 'black' | 'illus'; // illus: minh họa (luồng v3, từ E003)
   src?: string; // clip: clips/<id>.mp4 (đã cắt sẵn, đúng độ dài, 1920x1080, 30 fps, không tiếng); still/doc/ai: img/...
   motion?: 'in' | 'out' | 'left' | 'right' | 'none'; // máy quay chậm trên ảnh tĩnh (mặc định 'in')
   anchor?: {x: number; y: number}; // ảnh tĩnh: phần ảnh giữ lại khi phủ kín khung (0..1, mặc định giữa); plan_lint gợi ý để không cắt mặt
@@ -50,6 +68,7 @@ export type Scene = {
   label?: LabelKind; // 'symbolbild' = "Symbolbild" góc dưới trái, CHỈ vẽ khi Episode.legacySymbolbild (E001); 'ki' = "KI-Illustration" góc trên phải, CHỈ vẽ khi Episode.legacyAiLabel (E001)
   caption?: string; // nhãn thời điểm/nguồn nhỏ góc dưới trái, ví dụ "Foto: 17. April 1970"
   sabaan?: {items: SabaanItem[]; marks?: SabaanMark[]};
+  illus?: Illus; // kind 'illus' (components/Illus.tsx)
   fadeIn?: number; // giây, mặc định 0 (cắt thẳng)
 };
 

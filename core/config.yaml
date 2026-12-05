@@ -12,6 +12,25 @@ voice:
   words_per_min: 130     # đo ở bài thử 2026-12-04 (135 chữ / 62,3 giây), gồm khoảng nghỉ trong đoạn
   audition_from: 3       # từ E003 bắt buộc thử tên (voice.py --audition) trước khi tạo giọng cả tập (bộ máy bản 5)
 
+v3:            # luồng v3 (docs/decisions.md 2026-12-06; research/pipeline-v3-proposal.md), áp từ tập này
+  from: 3
+  video_min_total: 0.75     # tư liệu thật cả tập (Sếp chốt; E001-E002: 0.78 lỗi / 0.80 cảnh báo, luật cũ)
+  video_min_first6: 0.75    # 6 phút đầu (Sếp chốt lại 2026-12-06)
+  video_min_window: 0.70    # mỗi đoạn 6 phút sau
+  illus_block_max: 30       # giây minh họa liền tối đa
+  depth_before: 120         # có >= 1 sa bàn/minh họa có chiều sâu bắt đầu trước giây này
+  depth_dur: [6, 15]        # độ dài cảnh sa bàn mở đầu
+  stand_in_warn: 0.20       # trần đứng thay (thời lượng tư liệu): cảnh báo tới khi MrBeast chốt thành lỗi
+  stand_in_error: false
+  short_ok_max: 2
+  reuse_ok_max: 3           # trần tạm, chốt sau nghiệm thu trên nguồn E002
+  sheet_override_max: 5     # dòng ngoại lệ ảnh ghép mỗi tập (trần tạm)
+  unflag_max: 6             # lần gỡ cờ dừng cả tập; quá thì 'tập có vấn đề', hỏi MrBeast
+  illus_labels_max: 4       # nhãn chữ mỗi khối minh họa
+  illus_words_max: 8
+  # mẫu chữ credit cấm trên hình (luật cứng 14). Tên tổ chức đứng riêng chỉ lỗi khi cả dòng chỉ là tên tổ chức.
+  credit_orgs: [NASA, NARA, ESA, JAXA, Roskosmos, Bundesarchiv, 'U.S. Air Force', USAF, 'U.S. Navy', 'National Archives', AEC, DOE, 'Wikimedia', 'Wikimedia Commons', 'archive.org', 'Getty', 'AP', 'Reuters', 'NASA SVS', 'JSC', 'KSC', 'MSFC']
+
 timeline:
   lead_in: 0.8           # giây trước câu đầu
   seg_gap: 0.45          # giữa hai đoạn giọng trong một chương

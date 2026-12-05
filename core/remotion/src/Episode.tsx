@@ -109,7 +109,8 @@ export const Episode: React.FC<EpisodeProps> = (ep) => {
           })()
         : null}
 
-      <Grain opacity={ep.grain ?? skin.grain} seed={scene ? frame - F(scene.start) : frame - endF} />
+      {/* minh họa không hạt phim (craft-playbook.md B.4: rõ là đồ họa, không giả phim thật) */}
+      <Grain opacity={scene?.kind === 'illus' ? 0 : ep.grain ?? skin.grain} seed={scene ? frame - F(scene.start) : frame - endF} />
     </AbsoluteFill>
   );
 };

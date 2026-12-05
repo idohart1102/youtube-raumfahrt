@@ -191,6 +191,14 @@ def mmss(x):
     return f'{x // 3600}:{x % 3600 // 60:02d}:{x % 60:02d}' if x >= 3600 else f'{x // 60}:{x % 60:02d}'
 
 
+def _depth(il: dict) -> bool:
+    """Minh họa có chiều sâu (luật sa bàn trước 2:00): máy quay nghiêng, hoặc >= 2 lớp PNG khác độ sâu (parallax)."""
+    cam = il.get('camera') or {}
+    tilt = max(abs((cam.get('from') or {}).get('tilt', 0) or 0), abs((cam.get('to') or {}).get('tilt', 0) or 0))
+    depths = {ly.get('depth', 0) for ly in il.get('layers', [])}
+    return tilt >= 8 or len(depths) >= 2 or il.get('method') == 'd'
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('episode')
@@ -219,7 +227,9 @@ def main():
         sys.exit('tiếng gốc trỏ tới nguồn không có trong footage.yaml: ' + ', '.join(bad_src))
     A = Anchors(tl)
     sources_start = grid(tl['speech_end'] + 1.0)
-    end_start = grid(sources_start + T['sources_dur'])
+    # từ E003 không màn hình nguồn trên hình (luật cứng 14, Sếp chốt 2026-12-06): nguồn chỉ ở mô tả video
+    src_dur = 0.0 if rz.v3(ep) else T['sources_dur']
+    end_start = grid(sources_start + src_dur)
     # endscreen_dur chỉ đổi trong bản thử dưới 60 giây; tập thật dùng config (15-20 giây), plan_lint báo nếu dưới 15
     duration = grid(end_start + plan.get('endscreen_dur', T['endscreen_dur']))
 
@@ -274,6 +284,13 @@ def main():
                 items.append(x)
             marks = [{**m, 'at': A(m['at'], s['id'])} for m in sb.get('marks', [])]
             out['sabaan'] = {'items': items, 'marks': marks}
+            if s.get('depth'):
+                out['depth'] = True
+        elif kind == 'illus':  # minh họa (craft-playbook.md B.4): mốc 'at' của phần tử neo theo lời như sa bàn
+            il = s.get('illus') or {}
+            items = [{**it, 'at': A(it['at'], s['id'])} if 'at' in it else dict(it) for it in il.get('items', [])]
+            layers = [{**{k: v for k, v in ly.items() if k != 'img'}, 'src': f"img/{ly['img']}.png"} for ly in il.get('layers', [])]
+            out['illus'] = {'method': il.get('method', 'a'), 'items': items, 'layers': layers, 'camera': il.get('camera') or {}}
         if label:
             out['label'] = label
         # ngữ cảnh cho người soi hình: lời đang đọc và năm của sự kiện
@@ -309,7 +326,7 @@ def main():
         'chapters': [{'id': c['id'], 'num': c['num'], 'title': c['title'], 'start': c['start'], 'titleDur': T['chapter_title_dur']}
                      for c in chs if c['num'] > 0],
         'otons': ep_otons, 'cards': cards, 'quotes': quotes,
-        'sources': {'start': sources_start, 'dur': T['sources_dur'], 'lines': src_lines},
+        'sources': None if rz.v3(ep) else {'start': sources_start, 'dur': T['sources_dur'], 'lines': src_lines},
         'endscreen': {'start': end_start}, 'grain': plan.get('grain', 0.06),
     }
 
@@ -338,7 +355,8 @@ def main():
     rz.save_json(b / 'timeline.json', {**tl, 'sources_start': sources_start, 'endscreen_start': end_start, 'duration': duration,
                                        'scenes_ctx': [{'id': s['id'], 'ch': s['ch'], 'start': s['start'], 'end': s['end'], 'kind': s['kind'],
                                                        'label': s.get('label'), 'caption': s.get('caption'), 'line': s['_line'],
-                                                       'stand_in': s.get('_stand_in'),
+                                                       'stand_in': s.get('_stand_in'), 'illus_method': (s.get('illus') or {}).get('method'),
+                                                       'depth': s.get('depth') or bool(s.get('illus') and _depth(s['illus'])),
                                                        'year': s['_year'], 'src': s['_src']} for s in scenes]})
     rz.save_json(b / 'episode.json', episode)
     rz.save_json(b / 'audio_plan.json', audio_plan)

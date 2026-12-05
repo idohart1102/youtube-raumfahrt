@@ -65,10 +65,10 @@ def plan_chunks(ep, epi, mode):
             'cards': [c for c in epi['cards'] if overlaps(c['at'], c['at'] + c['dur'], a, b)],
             'otons': [o for o in epi['otons'] if overlaps(o['start'], o['start'] + o['dur'], a, b)],
             'quotes': [q for q in epi.get('quotes', []) if overlaps(q['start'], q['start'] + q['dur'], a, b)],
-            'src': epi['sources'] if overlaps(epi['sources']['start'], epi['sources']['start'] + epi['sources']['dur'], a, b) else None,
+            'src': epi['sources'] if epi.get('sources') and overlaps(epi['sources']['start'], epi['sources']['start'] + epi['sources']['dur'], a, b) else None,
             'end': epi['endscreen']['start'] if b > epi['endscreen']['start'] else None,
         }
-        assets = [s.get('src')] + [i['src'] for i in (s.get('sabaan') or {}).get('items', [])]
+        assets = [s.get('src')] + [i['src'] for i in (s.get('sabaan') or {}).get('items', [])] + [l['src'] for l in (s.get('illus') or {}).get('layers', [])]
         ash = [rz.load_json(pub / (x[:-4] + '.json'), {}).get('hash') if x.startswith('clips/') else rz.file_sha(pub / x)
                for x in assets if x]
         h = rz.sha(rel(s, f0), rel(over, f0), ash, code, epi.get('skin'), epi.get('grain'), opts, f1 - f0)
@@ -94,7 +94,17 @@ def sheet_gate(ep, ids):
                 pages_ok.add(r.get('page_sha'))
     ov = (ep / 'qa' / 'asset_override.md').read_text(encoding='utf-8') if (ep / 'qa' / 'asset_override.md').exists() else ''
     miss = []
+    end0 = (epi.get('sources') or {}).get('start') or epi['endscreen']['start']
+    tail_black = {s['id'] for s in epi['scenes'] if s['kind'] == 'black' and s['start'] >= end0 - 0.5}  # sổ lỗi 49
+    if rz.v3(ep):  # trần dòng ngoại lệ ảnh ghép mỗi tập (luồng v3, trần tạm; chốt sau nghiệm thu)
+        n_ov = len(re.findall(r'^\|\s*s\w+\s*\|\s*[0-9a-f]{6,}\s*\|', ov, re.M))
+        cap = rz.CFG['v3']['sheet_override_max']
+        if n_ov > cap:
+            raise SystemExit(f'qa/asset_override.md có {n_ov} dòng ngoại lệ ảnh ghép, quá trần {cap} mỗi tập (luồng v3): '
+                             'cho GPT chấm lại cảnh đó thay vì ghi thêm ngoại lệ, hoặc hỏi MrBeast')
     for i in ids:
+        if i in tail_black:
+            continue
         cur = (man.get(i) or {}).get('h0')
         rec = ok.get(i) or {}
         overridden = re.search(rf'^\|\s*{i}\s*\|\s*{cur}\s*\|', ov, re.M) if cur else None

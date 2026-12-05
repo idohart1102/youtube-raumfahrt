@@ -11,6 +11,7 @@ một cuộn phim (dHash), thẻ đè tên chương. Ảnh và nguồn chưa có
 """
 import argparse
 import csv
+import re
 from pathlib import Path
 
 import rz
@@ -19,6 +20,109 @@ import sigs
 
 def overlap(a0, a1, b0, b1):
     return a0 < b1 and b0 < a1
+
+
+CREDIT_PREFIX = re.compile(r'^\s*(foto|bild|quelle|quellen|video|archiv|credit|courtesy|mit freundlicher genehmigung|aufnahme|'
+                           r'simulation|rekonstruktion|grafik|animation)\s*:', re.I)
+CREDIT_ANY = re.compile(r'©|\(c\)|\bcc[ -]?by\b|\bcc0\b|public domain|gemeinfrei|\blizenz\b|wikimedia|archive\.org|9router|'
+                        r'gpt-image|\bcourtesy\b|\bcredit\b', re.I)
+PHOTO_ID = re.compile(r'\b(AS\d\d-\d+-\d+|S\d\d-\d{4,}|KSC-\d|JSC\d|EC\d\d-\d+|GPN-\d|NARA \d)', re.I)
+
+
+def credit_problem(text: str) -> str | None:
+    """Chữ trên hình mang dạng credit/nguồn/giấy phép (luật cứng 14, từ E003). Tên tổ chức đứng giữa câu (ví dụ
+    "NASA-Pressekonferenz, 1968") vẫn hợp lệ; chỉ lỗi khi có tiền tố credit, chuỗi giấy phép, mã ảnh lưu trữ, hoặc cả dòng là tên tổ chức."""
+    t = (text or '').strip()
+    if not t:
+        return None
+    orgs = [o.lower() for o in rz.CFG.get('v3', {}).get('credit_orgs', [])]
+    if CREDIT_PREFIX.search(t):
+        return 'tiền tố kiểu credit/nguồn ("Foto:", "Quelle:", "Simulation:"…)'
+    if CREDIT_ANY.search(t):
+        return 'chuỗi giấy phép/credit/kho'
+    if PHOTO_ID.search(t):
+        return 'mã ảnh lưu trữ'
+    core = re.sub(r'[\s,;/·|–-]+', ' ', t).strip().lower()
+    if core in orgs or all(w in orgs for w in [x.strip() for x in re.split(r'[/,;|]', t.lower()) if x.strip()]):
+        return 'dòng chỉ gồm tên tổ chức'
+    return None
+
+
+def v3_checks(ep, epi, tl, ctx, plan, content_end, E, W):
+    """Luồng v3 (docs/decisions.md 2026-12-06; craft-playbook.md B.4), từ E003."""
+    K = rz.CFG['v3']
+    scenes = [s for s in epi['scenes'] if s['start'] < content_end]
+    # minh họa: cách làm và lý do; khối liền; nhãn chữ
+    run0 = None
+    for s in scenes + [{'kind': '_end', 'start': content_end, 'end': content_end, 'id': '_'}]:
+        is_ill = s['kind'] in ('illus', 'sabaan')
+        if is_ill and run0 is None:
+            run0 = s['start']
+        if not is_ill and run0 is not None:
+            if s['start'] - run0 > K['illus_block_max'] + 0.05:
+                E.append(f'khối minh họa liền {s["start"] - run0:.1f} s từ {run0:.1f} s (tối đa {K["illus_block_max"]} s, sổ tay B.4)')
+            run0 = None
+        if s['kind'] == 'illus':
+            pl = plan.get(s['id'], {})
+            if (pl.get('illus') or {}).get('method') not in ('a', 'b', 'c', 'd'):
+                E.append(f"{s['id']}: cảnh minh họa thiếu illus.method (a/b/c/d)")
+            if not pl.get('illus_reason'):
+                E.append(f"{s['id']}: cảnh minh họa thiếu illus_reason (vì sao cách này, vì sao không có tư liệu đúng)")
+            texts = [it.get('text', '') for it in (s.get('illus') or {}).get('items', []) if it.get('tag') == 'text']
+            if len(texts) > K['illus_labels_max'] or sum(len(t.split()) for t in texts) > K['illus_words_max']:
+                E.append(f"{s['id']}: {len(texts)} nhãn, {sum(len(t.split()) for t in texts)} chữ trong minh họa "
+                         f"(tối đa {K['illus_labels_max']} nhãn, {K['illus_words_max']} chữ mỗi khối)")
+    # sa bàn hoặc minh họa có chiều sâu trước 2:00
+    lo, hi = K['depth_dur']
+    deep = [s for s in scenes if s['kind'] in ('illus', 'sabaan') and (ctx.get(s['id']) or {}).get('depth')
+            and s['start'] < K['depth_before'] and lo - 0.05 <= s['end'] - s['start'] <= hi + 0.05]
+    if not deep:
+        E.append(f'chưa có cảnh sa bàn hoặc minh họa có chiều sâu ({lo}-{hi} s) bắt đầu trước {K["depth_before"] // 60}:'
+                 f'{K["depth_before"] % 60:02d} (luật cứng 1, Sếp chốt 2026-12-06): khai "depth": true cho sa bàn, hoặc minh họa có '
+                 'camera.tilt >= 8 hay >= 2 lớp khác depth')
+    # hình đứng thay: trần theo thời lượng tư liệu
+    clip_t = sum(min(s['end'], content_end) - s['start'] for s in scenes if s['kind'] == 'clip') or 1
+    st_t = sum(min(s['end'], content_end) - s['start'] for s in scenes if s['kind'] == 'clip' and (ctx.get(s['id']) or {}).get('stand_in'))
+    if st_t / clip_t > K['stand_in_warn']:
+        (E if K.get('stand_in_error') else W).append(
+            f'hình đứng thay {st_t / clip_t:.0%} thời lượng tư liệu (trần {K["stand_in_warn"]:.0%}; câu khẳng định cụ thể dùng minh họa)')
+    # cờ miễn có trần
+    n_short = sum(1 for x in plan.values() if x.get('short_ok'))
+    if n_short > K['short_ok_max']:
+        E.append(f'{n_short} cảnh short_ok, tối đa {K["short_ok_max"]} mỗi tập (E002 có 3 cảnh chớp lọt bản cuối)')
+    reuse = [x['id'] for x in plan.values() if x.get('reuse_ok')]
+    if len(reuse) > K['reuse_ok_max']:
+        E.append(f'{len(reuse)} cảnh reuse_ok ({", ".join(reuse[:8])}), trần tạm {K["reuse_ok_max"]} mỗi tập (E002 tự khai 12 cảnh, '
+                 'bản cuối chê lặp đúng vùng đó)')
+    gok = rz.load_json(ep / 'qa' / 'reuse_ok.json', {})
+    for i in reuse:
+        if (gok.get(i) or {}).get('verdict') != 'KHÁC CẢNH':
+            E.append(f'{i}: reuse_ok chưa có GPT 6.2 sol xác nhận hai khung khác cảnh (qa/reuse_ok.json, gpt_review.py reuse)')
+    # chữ nguồn/credit trên hình
+    texts = [(s['id'], s.get('caption')) for s in scenes] + [('thẻ', c.get('text')) for c in epi['cards']] + \
+        [('thẻ', c.get('sub')) for c in epi['cards']] + [('tiếng gốc', o.get('who')) for o in epi['otons']] + \
+        [(s['id'], it.get('text')) for s in scenes for it in (s.get('illus') or {}).get('items', [])] + \
+        [(s['id'], it.get('label')) for s in scenes for it in (s.get('sabaan') or {}).get('items', [])] + \
+        [('trích', q.get('who')) for q in epi.get('quotes', [])]
+    for where, t in texts:
+        why = credit_problem(t or '')
+        if why:
+            E.append(f'{where}: chữ "{t}" là {why}: không chữ nguồn, credit, giấy phép trên hình (luật cứng 14)')
+    if epi.get('sources'):
+        E.append('còn màn hình nguồn QUELLEN (từ E003 bỏ; chạy lại timeline.py)')
+    # chú thích phải nằm trong cảnh (E002: nhãn Kennedy rơi vào cảnh kỹ thuật viên)
+    for s in scenes:
+        if s.get('caption') and s['end'] - s['start'] < 2.0:
+            W.append(f"{s['id']}: chú thích \"{s['caption']}\" trên cảnh chỉ {s['end'] - s['start']:.1f} s: dễ lệch sang cảnh kế")
+    # vùng logo góc phải trên (bộ áo): thẻ đặt góc phải trên sẽ chồng logo
+    for c in epi['cards']:
+        if c.get('pos') == 'tr':
+            E.append(f'thẻ "{c["text"]}" đặt góc phải trên, chồng vùng logo (luật cứng 15)')
+    # SFX: mật độ (sổ tay B.2: 1,5-3 điểm/phút)
+    aud = rz.load_json(ep / 'build' / 'audio_plan.json', {})
+    per_min = len(aud.get('sfx', [])) / max(1, content_end / 60)
+    if per_min < 1:
+        W.append(f'SFX {per_min:.1f} điểm/phút (sổ tay B.2: 1,5-3; E002 có 0, so kênh mẫu chê âm trường phẳng)')
 
 
 def main():
@@ -40,13 +144,16 @@ def main():
     content = content_end
     minutes = content / 60
 
-    # 1. tỉ lệ video
+    # 1. tỉ lệ video (luồng v3 từ E003: tư liệu thật 75% cả tập và 6 phút đầu, 70% mỗi đoạn sau; E001-E002: 78/80% luật cũ)
+    V3 = rz.v3(ep)
+    K = rz.CFG.get('v3', {})
+    lo_total, lo_first, lo_win = ((K['video_min_total'], K['video_min_first6'], K['video_min_window']) if V3 else (0.78, 0.78, 0.78))
     vid = sum(min(s['end'], content_end) - s['start'] for s in epi['scenes'] if s['kind'] == 'clip' and s['start'] < content_end)
     ratio = vid / content
-    if ratio < 0.78:
-        E.append(f'video tư liệu chỉ {ratio:.0%} thời lượng (luật 1: từ khoảng 80%)')
-    elif ratio < 0.80:
-        W.append(f'video tư liệu {ratio:.0%}, sát ngưỡng 80%')
+    if ratio < lo_total:
+        E.append(f'video tư liệu chỉ {ratio:.0%} thời lượng (luật 1: từ khoảng {lo_total + (0 if V3 else 0.02):.0%})')
+    elif ratio < lo_total + 0.02:
+        W.append(f'video tư liệu {ratio:.0%}, sát ngưỡng {lo_total:.0%}')
     # 1b. tỉ lệ video theo từng đoạn 6 phút (sổ lỗi 41: E001 đạt 80% cả tập nhưng đoạn mở chỉ khoảng 65%)
     WIN = 360.0
     edges = [x * WIN for x in range(int(content_end // WIN) + 1)] + [content_end]
@@ -58,11 +165,14 @@ def main():
         vw = sum(max(0.0, min(s['end'], w1, content_end) - max(s['start'], w0)) for s in epi['scenes'] if s['kind'] == 'clip')
         rw = vw / (w1 - w0)
         tag = f'{int(w0 // 60)}:{int(w0 % 60):02d}-{int(w1 // 60)}:{int(w1 % 60):02d}'
-        if rw < 0.78:
-            E.append(f'đoạn {tag}: video tư liệu chỉ {rw:.0%} (từng đoạn 6 phút phải từ khoảng 80%, nhất là đoạn mở; sổ lỗi 41)')
-        elif rw < 0.80:
-            W.append(f'đoạn {tag}: video tư liệu {rw:.0%}, sát ngưỡng 80%')
+        lo = lo_first if w0 == 0 else lo_win
+        if rw < lo:
+            E.append(f'đoạn {tag}: video tư liệu chỉ {rw:.0%} (đoạn {"đầu" if w0 == 0 else "6 phút"} phải từ khoảng {lo:.0%}; sổ lỗi 41)')
+        elif rw < lo + 0.02:
+            W.append(f'đoạn {tag}: video tư liệu {rw:.0%}, sát ngưỡng {lo:.0%}')
     _plan = {x['id']: x for x in rz.load_json(ep / 'edl.json', {}).get('scenes', [])}
+    if V3:
+        v3_checks(ep, epi, tl, ctx, _plan, content_end, E, W)
     # 1c. mỗi ảnh tĩnh, tài liệu hay sa bàn chỉ dùng 1 lần cả tập (sổ lỗi 41: E001 lặp LM-3, Lovell 3 lần)
     seen = {}
     for s in epi['scenes']:
@@ -170,10 +280,10 @@ def main():
     miss = [c['id'] for c in cuts if not (ep / foot.get(c['src'], {}).get('file', '_')).is_file()]
     if miss:
         W.append(f'{len(miss)} clip chưa có nguồn trên máy: chưa kiểm trùng giữa các bản sao phim')
-    for x, y, r in checks.copies(cuts, checks.dhashes(ep, cuts, foot)):
+    for x, y, r in checks.copies(cuts, checks.dhashes(ep, cuts, foot), same_src=V3):
         if not (plan.get(x, {}).get('reuse_ok') or plan.get(y, {}).get('reuse_ok')):
-            E.append(f"{x} và {y}: hình gần như trùng ({r:.0%} khung) dù khác nguồn: có thể là hai bản sao của cùng cuộn phim "
-                     '(luật 1, E001 lặp đoạn Mặt Trăng F01/F02); đổi một cảnh hoặc ghi reuse_ok kèm lý do')
+            E.append(f"{x} và {y}: hình gần như trùng ({r:.0%} khung): hai bản sao của cùng cuộn phim, hoặc phim gốc tự lặp cú máy ở "
+                     'mốc khác (luật 1; E001 Mặt Trăng F01/F02, E002 vòng khói F01 3 lần); đổi một cảnh hoặc ghi reuse_ok (có GPT xác nhận)')
 
     # 4. băng tử nạn
     for k, o in oton.items():

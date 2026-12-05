@@ -156,7 +156,7 @@ def dhashes(ep: Path, cuts: list[dict], foot: dict) -> dict[str, list]:
     return out
 
 
-def copies(cuts: list[dict], hashes: dict[str, list], thr: int = 28, share: float = 0.6) -> list[tuple[str, str, float]]:
+def copies(cuts: list[dict], hashes: dict[str, list], thr: int = 28, share: float = 0.6, same_src: bool = False) -> list[tuple[str, str, float]]:
     """(cảnh a, cảnh b, tỉ lệ khung trùng) cho cặp cảnh từ hai nguồn khác nhau mà một chuỗi khung liền nhau khớp nhau với
     CÙNG một độ lệch thời gian (bản sao thật của cùng cuộn phim), không chỉ vài khung giống nhau rời rạc."""
     hits = []
@@ -165,7 +165,13 @@ def copies(cuts: list[dict], hashes: dict[str, list], thr: int = 28, share: floa
     for k, a in enumerate(ids):
         for b in ids[k + 1:]:
             if by[a]['src'] == by[b]['src']:
-                continue
+                if not same_src:
+                    continue
+                # luồng v3: cùng nguồn khác mốc (phim gốc tự lặp cú máy; E002 vòng khói F01 3 lần). Chồng mốc đã có luật riêng.
+                a0, a1 = by[a]['in'], by[a]['in'] + by[a]['dur']
+                b0, b1 = by[b]['in'], by[b]['in'] + by[b]['dur']
+                if a0 < b1 and b0 < a1:
+                    continue
             ha, hb = hashes[a], hashes[b]
             best = 0.0
             for off in range(-len(hb) + 1, len(ha)):

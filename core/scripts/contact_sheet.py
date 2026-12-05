@@ -26,7 +26,8 @@ FONTB = rz.CORE / 'remotion' / 'public' / 'fonts' / 'IBMPlexMono-Bold.ttf'
 
 def scene_h0(ep, s, ctx):
     pub = ep / 'build' / 'public'
-    files = [s.get('src')] + [i['src'] for i in (s.get('sabaan') or {}).get('items', [])]
+    files = ([s.get('src')] + [i['src'] for i in (s.get('sabaan') or {}).get('items', [])]
+             + [l['src'] for l in (s.get('illus') or {}).get('layers', [])])
     shas = []
     for f in filter(None, files):
         meta = pub / (str(f)[:-4] + '.json')
@@ -42,7 +43,40 @@ def scene_h0(ep, s, ctx):
                   ctx.get('year'), ctx.get('line'), cut)
 
 
-def grab(ep, s, n):
+def illus_stills(ep, scenes, times_of):
+    """Chụp khung cảnh minh họa bằng chính bộ mẫu dựng (render_chunks.mjs, chế độ stills), để ảnh ghép giống bản render."""
+    import json  # noqa: PLC0415
+    import render  # noqa: PLC0415
+    out = {}
+    stills = []
+    td = Path(tempfile.mkdtemp(prefix='illus_'))
+    for s in scenes:
+        for k, t in enumerate(times_of(s)):
+            p = td / f"{s['id']}_{k}.jpg"
+            stills.append({'frame': round((s['start'] + t) * render.FPS), 'out': str(p)})
+            out.setdefault(s['id'], []).append(p)
+    if not stills:
+        return out
+    job = td / 'job.json'
+    job.write_text(json.dumps({'comp': 'Episode', 'stills': stills, 'publicDir': str(ep / 'build' / 'public'),
+                               'propsFile': str(ep / 'build' / 'episode.json'), 'opts': {'scale': 0.5}}), encoding='utf-8')
+    subprocess.run(['node', str(rz.CORE / 'remotion' / 'render_chunks.mjs'), str(job)], cwd=rz.CORE / 'remotion', check=False)
+    return out
+
+
+def burn_caption(im, text):
+    """Vẽ chú thích thời điểm lên khung như bản render (góc dưới trái), để người soi thấy đúng chữ trên hình."""
+    if not text:
+        return im
+    d = ImageDraw.Draw(im)
+    f = ImageFont.truetype(str(FONTB), 12)
+    w = d.textlength(text, font=f)
+    d.rectangle((6, TH - 24, 14 + w, TH - 6), fill=(5, 8, 15))
+    d.text((10, TH - 22), text, font=f, fill=(233, 238, 245))
+    return im
+
+
+def grab(ep, s, n, illus=None):
     pub = ep / 'build' / 'public'
     d = s['end'] - s['start']
     times = [0.2, d / 2, max(0.2, d - 0.25)] if n == 3 else [0.2 + (d - 0.45) * k / (n - 1) for k in range(n)]
@@ -69,8 +103,18 @@ def grab(ep, s, n):
             canvas = Image.new('RGB', (TW, TH), (5, 8, 15))
             canvas.paste(im, ((TW - im.width) // 2, (TH - im.height) // 2), im)
             out.append(canvas)
+    elif s['kind'] == 'illus' and illus:
+        for p in illus.get(s['id'], []):
+            try:
+                im = Image.open(p).convert('RGB')
+                im.thumbnail((TW, TH))
+                out.append(im)
+            except Exception:  # noqa: BLE001
+                out.append(Image.new('RGB', (TW, TH), (80, 0, 0)))
     else:
         out = [Image.new('RGB', (TW, TH), (5, 8, 15))]
+    if s['kind'] != 'illus':  # cảnh minh họa đã render đủ lớp chữ
+        out = [burn_caption(im, s.get('caption')) for im in out]
     return out
 
 
@@ -96,6 +140,11 @@ def main():
             return
     new_pages = []
     scenes = [s for s in epi['scenes'] if not only or s['id'] in only]  # gồm cả cảnh dưới màn nguồn/màn kết
+    # màn đen cuối tập (vùng màn hình nguồn/kết theo thiết kế) không gửi soi (sổ lỗi 49)
+    end0 = (epi.get('sources') or {}).get('start') or epi['endscreen']['start']
+    scenes = [s for s in scenes if not (s['kind'] == 'black' and s['start'] >= end0 - 0.5)]
+    ill = illus_stills(ep, [s for s in scenes if s['kind'] == 'illus'],
+                       lambda s: [0.3, (s['end'] - s['start']) / 2, max(0.3, s['end'] - s['start'] - 0.3)])
     sd = ep / 'qa' / 'sheet'
     sd.mkdir(parents=True, exist_ok=True)
     if not only:
@@ -117,22 +166,26 @@ def main():
             img = imgs.get(c.get('src') or '', {}) or {}
             lab = {'ki': 'KI-Illustration (chỉ E001)', 'symbolbild': 'Symbolbild (chỉ E001)'}.get(s.get('label') or '', '—')
             if c.get('stand_in'):
-                lab += f" | hình đứng thay (khai nội bộ, không hiện trên hình): {c['stand_in']}"
+                lab += f" | [NỘI BỘ, không hiện trên hình] hình đứng thay: {c['stand_in']}"
+            if s['kind'] == 'illus':
+                lab += f" | minh họa cách {(s.get('illus') or {}).get('method', '?')}"
             head = f"{s['id']} {s['ch']} {s['start']:.1f}-{s['end']:.1f}s {s['kind']}"
             info = (f"nguồn: {c.get('src') or '—'} năm {src.get('year') or img.get('year') or '?'} "
                     f"{(src.get('title') or img.get('kind') or '')[:40]}\n"
-                    f"nhãn: {lab}{' | ' + s['caption'] if s.get('caption') else ''}\n"
+                    f"nhãn: {lab}{' | chữ trên hình (đã vẽ lên khung): ' + s['caption'] if s.get('caption') else ''}\n"
                     f"năm sự kiện trong lời: {c.get('year') or '?'}\nlời: " + c.get('line', ''))
             d.text((10, y), head, font=fb, fill=(143, 211, 255))
             wrapped = [w for ln in info.split('\n') for w in (textwrap.wrap(ln, 50) or [''])][:8]
             d.multiline_text((10, y + 26), '\n'.join(wrapped), font=f,
                              fill=(233, 238, 245), spacing=3)
             n = 4 if s['kind'] == 'clip' and s['end'] - s['start'] > 6 else 3
-            for k, im in enumerate(grab(ep, s, n)[:4]):
+            for k, im in enumerate(grab(ep, s, n, ill)[:4]):
                 page.paste(im, (LEFT + k * (TW + 8), y))
             man[s['id']] = {'page': pno, 'h0': scene_h0(ep, s, c)}
         page.save(sd / f'page_{pno:02d}.jpg', quality=86)
         new_pages.append(pno)
+    keep = {s['id'] for s in epi['scenes']}
+    man = {k: v for k, v in man.items() if k in keep}  # bỏ cảnh đã xóa khỏi kế hoạch (sổ lỗi 48)
     rz.save_json(sd / 'manifest.json', man)
     rz.set_status(ep, step='4c-anh-ghep')
     print(f'{len(scenes)} cảnh, trang mới: {",".join(map(str, new_pages))} → {sd}\n'

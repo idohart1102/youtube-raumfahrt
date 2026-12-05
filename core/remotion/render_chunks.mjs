@@ -5,11 +5,12 @@
 //   chunks: [{id, from, to, out}],        // from/to: khung hình, gồm cả hai đầu; out: đường dẫn .mp4
 //   publicDir: "<tập>/build/public",       // có fonts/ (nối tắt tới core/remotion/public/fonts), clips/, img/
 //   propsFile: "<tập>/build/episode.json",
-//   opts: {scale?, crf? | videoBitrate?/maxRate?/bufSize?, preset?, gop?, concurrency?, jpegQuality?}
+//   opts: {scale?, crf? | videoBitrate?/maxRate?/bufSize?, preset?, gop?, concurrency?, jpegQuality?},
+//   stills?: [{frame, out}]                // (luồng v3) chụp khung đơn .jpg cho ảnh ghép cảnh minh họa; có stills thì bỏ qua chunks
 // }
 // Ra: h264 không tiếng, yuv420p, bt709. Âm thanh trộn riêng (mix_audio.py) rồi ghép sau.
 import {bundle} from '@remotion/bundler';
-import {renderMedia, selectComposition} from '@remotion/renderer';
+import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import {mkdirSync, readFileSync, renameSync, rmSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -60,7 +61,15 @@ const video = {
 
 let frames = 0;
 let busy = 0;
-for (const c of job.chunks) {
+if (job.stills?.length) {
+  for (const st of job.stills) {
+    mkdirSync(path.dirname(st.out), {recursive: true});
+    await renderStill({serveUrl, composition, output: st.out, frame: st.frame, inputProps, imageFormat: 'jpeg', jpegQuality: 85, scale: o.scale ?? 0.5});
+  }
+  console.log(`stills ${job.stills.length}`);
+  process.exit(0);
+}
+for (const c of (job.chunks ?? [])) {
   const t = Date.now();
   mkdirSync(path.dirname(path.resolve(c.out)), {recursive: true});
   // ghi ra file tạm rồi đổi tên: bị ngắt (thiếu RAM) thì không để lại đoạn dở mang tên thật
