@@ -29,7 +29,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]          # repo niche Raumfahrt
-HUB = ROOT.parents[2]                               # thư mục IDOHART UNIVERSE
+HUB = Path(os.environ['RZ_HUB']) if os.environ.get('RZ_HUB') else ROOT.parents[2]  # thư mục IDOHART UNIVERSE; worktree Orca: đặt RZ_HUB
 CORE = ROOT / 'core'
 EPISODES = ROOT / 'episodes'
 CFG = yaml.safe_load((CORE / 'config.yaml').read_text(encoding='utf-8'))
