@@ -11,7 +11,7 @@ const fixture: EpisodeProps = {
   height: 1080,
   duration: 12,
   scenes: [
-    {id: 's001', ch: 'ch01', start: 0, end: 6, kind: 'black', label: 'symbolbild', caption: 'Foto: 17. April 1970'},
+    {id: 's001', ch: 'ch01', start: 0, end: 6, kind: 'black', caption: 'Foto: 17. April 1970'},
     {id: 's002', ch: 'ch01', start: 6, end: 12, kind: 'black'},
   ],
   chapters: [{id: 'ch01', num: 1, title: 'Ein Knall im All', start: 0.3}],

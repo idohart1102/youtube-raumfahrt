@@ -14,8 +14,8 @@ Người chấm là phiên mới, không làm ra nội dung đang chấm. Chỉ 
 Áp cho ảnh ghép từng cảnh, ảnh AI và thumbnail. Người soi: GPT 6.2 sol.
 1. **Sai thời đại** so với năm của sự kiện mà lời đang kể: thiết bị, tàu, trang phục, màu phim, chất lượng hình hiện đại lọt vào cảnh năm cũ. Ví dụ: ISS trong cảnh năm 1970, ảnh HD màu của tàu thời Apollo.
 2. **Sai vật** so với lời. Lời nói tàu A mà hình là tàu B, hoặc nói khoang chỉ huy mà hình là mô-đun Mặt Trăng.
-   - Nếu chỉ là hình minh họa gần đúng thì cảnh phải có nhãn "Symbolbild" hoặc nhãn thời điểm (ví dụ "Foto: 17. April 1970").
-   - Hình không đúng vật hoặc không đúng năm mà không có nhãn là lỗi **nặng**.
+   - Từ E002 không có nhãn "Symbolbild" trên hình. Hình đứng thay (đúng loại, khác vật hoặc năm) phải được khai `stand_in` (ảnh ghép ghi "hình đứng thay") và lời đoạn đó không khẳng định đó là chính sự kiện.
+   - Hình sai vật hoặc sai năm mà không khai stand_in, hoặc lời khẳng định hình là chính sự kiện, là lỗi **nặng**. Thấy nhãn "Symbolbild" ở tập từ E002 cũng là lỗi.
 3. **Ảnh AI**:
    - Từ E002 **không có nhãn báo AI** trên hình: thấy nhãn "KI-Illustration" hay chữ báo AI là lỗi (E001 giữ nhãn cũ). Ảnh khai "illustration" mà trông như ảnh chụp vẫn ghi lại để người đăng bật ô nhãn YouTube.
    - So với ảnh tham chiếu: sai hình dạng, sai số lượng, bịa chi tiết.
@@ -71,7 +71,7 @@ Cập nhật từ `docs/error-log.md` sau mỗi tập.
 9. Thẻ đè phụ đề tiếng gốc.
 10. Tên tiếng Anh bị Đức hóa ("Haise" thành "Heise"); tên đọc không nhất quán giữa hai lần.
 11. "21:07 Uhr", "321.000", "13. April" bị đọc kiểu Anh hoặc Whisper tách số.
-12. Hình tàu hoặc thiết bị đúng loại nhưng sai sứ mệnh hay sai năm, thiếu "Symbolbild".
+12. Hình tàu hoặc thiết bị đúng loại nhưng sai sứ mệnh hay sai năm mà chưa khai stand_in, hoặc lời khẳng định đó là chính sự kiện.
 13. Ảnh chụp sau sự kiện dùng cho lúc sự kiện mà không có nhãn thời điểm.
 14. Ảnh AI phi hành gia mất mũ, sai bộ đồ, sai số người trong khoang.
 15. Từ E002: còn nhãn "KI-Illustration" hoặc câu, chữ báo AI trong video.

@@ -36,7 +36,7 @@ export const Episode: React.FC<EpisodeProps> = (ep) => {
   const inOTon = ep.otons.some((o) => frame >= F(o.start) && frame < F(o.start + o.dur));
   const scene = frame < endF ? ep.scenes.find((s) => frame >= F(s.start) && frame < F(s.end)) : undefined;
   const corner: string[] = [];
-  if (scene?.label === 'symbolbild') corner.push('Symbolbild');
+  if (ep.legacySymbolbild && scene?.label === 'symbolbild') corner.push('Symbolbild'); // chỉ E001
   if (scene?.caption) corner.push(scene.caption);
   const endDark = interpolate(frame, [endF, endF + 12], [0, 1], clamp);
 

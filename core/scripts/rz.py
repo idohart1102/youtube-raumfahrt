@@ -36,7 +36,7 @@ CFG = yaml.safe_load((CORE / 'config.yaml').read_text(encoding='utf-8'))
 
 
 # ---------- tập ----------
-AI_LABEL_LAST_LEGACY = 1  # E001 giữ nhãn KI-Illustration và câu báo AI; từ E002 không báo AI trong nội dung (Sếp chốt 2026-12-05)
+AI_LABEL_LAST_LEGACY = 1  # E001 giữ nhãn KI-Illustration, Symbolbild và câu báo AI; từ E002 không có (Sếp chốt 2026-12-05)
 
 
 def ai_label_legacy(ep: Path) -> bool:
@@ -44,6 +44,12 @@ def ai_label_legacy(ep: Path) -> bool:
     Từ E002 (hiến pháp 4.8 Điều 3 mục 9): lời đọc, chữ và nhãn trên hình không có câu hay nhãn nào báo AI; chỉ ghi ở mô tả."""
     m = re.match(r'E(\d{3})', Path(ep).name)
     return bool(m) and int(m.group(1)) <= AI_LABEL_LAST_LEGACY
+
+
+def symbolbild_legacy(ep: Path) -> bool:
+    """True nếu tập còn nhãn \"Symbolbild\" trên hình (E001). Từ E002 không có nhãn ảnh minh họa nào trên hình (Sếp chốt 2026-12-05
+    sau khi xem E001); tư liệu đứng thay khai nội bộ bằng trường stand_in trong edl.json, lời không được khẳng định hình là chính sự kiện."""
+    return ai_label_legacy(ep)
 
 
 def episode_dir(arg: str | Path) -> Path:

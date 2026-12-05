@@ -26,7 +26,7 @@ Ausführliche Dokus mit Originalaufnahmen der NASA und aus anderen öffentlichen
 
 So arbeiten wir:
 • Jede Zahl und jedes Datum ist belegt – die Quellen stehen in der jeweiligen Videobeschreibung.
-• Was nicht aus dem Archiv stammt, ist gekennzeichnet: Symbolbilder im Bild, KI-Illustrationen in der Videobeschreibung.
+• Was nicht aus dem Archiv stammt oder nur sinnbildlich gezeigt wird, steht in der Videobeschreibung.
 • Katastrophen schildern wir mit Respekt, nicht als Spektakel.
 • Die Erzählstimme wird synthetisch erzeugt.
 
@@ -47,7 +47,7 @@ Jede Folge ist eine ausführliche Dokumentation mit Originalaufnahmen der NASA u
 
 So arbeiten wir:
 • Jede Zahl und jedes Datum ist belegt – die Quellen stehen in der jeweiligen Videobeschreibung.
-• Was nicht aus dem Archiv stammt, ist gekennzeichnet: Symbolbilder im Bild, KI-Illustrationen in der Videobeschreibung.
+• Was nicht aus dem Archiv stammt oder nur sinnbildlich gezeigt wird, steht in der Videobeschreibung.
 • Katastrophen schildern wir mit Respekt, nicht als Spektakel.
 • Die Erzählstimme wird synthetisch erzeugt.
 

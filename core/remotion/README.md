@@ -5,7 +5,7 @@ Dựng **hình** (không tiếng) cho mọi tập theo phong cách B (`docs/craf
 ## Làm gì
 - Composition duy nhất `Episode`; độ dài = `round(duration*fps)` (tính trong `calculateMetadata` từ inputProps).
 - Cảnh: `clip` (OffthreadVideo tắt tiếng, phóng chậm 1,03→1,07, giảm bão hòa nhẹ), `still`/`ai` (máy quay chậm theo `motion`), `doc` (tờ tài liệu trên nền tối, `focus` đẩy vào một điểm), `sabaan` (lưới xanh băng, vật thể hiện theo `at`, `moveTo`, dấu cross/ring/arrow/dashed-rect), `black`.
-- Lớp phủ: viền tối, hạt phim (`grain`, mặc định 0,06), nhãn `KI-Illustration` (trên phải, mờ 70%; chỉ E001, khi `legacyAiLabel`), `Symbolbild` và `caption` (dưới trái, xếp chồng; dời lên trên trái khi có phụ đề tiếng gốc), tên chương (3,2 giây mặc định), thẻ, lời trích, phụ đề tiếng gốc, màn nguồn.
+- Lớp phủ: viền tối, hạt phim (`grain`, mặc định 0,06), nhãn `KI-Illustration` (trên phải, mờ 70%; chỉ E001, khi `legacyAiLabel`), `Symbolbild` (chỉ E001, khi `legacySymbolbild`) và `caption` (dưới trái, xếp chồng; dời lên trên trái khi có phụ đề tiếng gốc), tên chương (3,2 giây mặc định), thẻ, lời trích, phụ đề tiếng gốc, màn nguồn.
 - Từ `endscreen.start` tới hết: không chữ, không lớp phủ (chỉ tối nhẹ viền) để gắn màn hình kết lúc đăng.
 - Font OFL trong `public/fonts/`, nạp bằng FontFace + `delayRender`: không khung nào dùng font dự phòng. Thiếu font thì render báo lỗi.
 - Mọi thứ tính từ số khung và dữ liệu, nên render từng đoạn cho kết quả giống render liền.

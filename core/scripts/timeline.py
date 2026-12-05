@@ -237,6 +237,8 @@ def main():
             if k in s:
                 out[k] = s[k]
         label = s.get('label')
+        if label == 'symbolbild' and not rz.symbolbild_legacy(ep):
+            label = None  # từ E002 không nhãn Symbolbild trên hình; dùng stand_in (nội bộ)
         if kind == 'clip':
             f = foot.get(s['src'])
             if not f:
@@ -279,6 +281,7 @@ def main():
         ot = [f"[TIẾNG GỐC {k}: {o['sub']} ({o.get('who', '')})]" for k, o in tl['otons'].items() if st - 0.5 <= o['start'] < en]
         out['_line'] = (' '.join(ot) + ' ' + line).strip()[:400]
         out['_year'] = s.get('year', plan.get('year'))
+        out['_stand_in'] = s.get('stand_in')
         out['_src'] = s.get('src') or s.get('img')
         scenes.append(out)
     if errors:
@@ -301,6 +304,7 @@ def main():
     episode = {
         'episode': rz.code_of(ep), 'skin': rz.status(ep).get('skin') or 'raumzeugen', 'fps': rz.CFG['render']['fps'], 'width': rz.CFG['render']['width'],
         'height': rz.CFG['render']['height'], 'duration': duration, 'legacyAiLabel': rz.ai_label_legacy(ep),
+        'legacySymbolbild': rz.symbolbild_legacy(ep),
         'scenes': [{k: v for k, v in s.items() if not k.startswith('_')} for s in scenes],
         'chapters': [{'id': c['id'], 'num': c['num'], 'title': c['title'], 'start': c['start'], 'titleDur': T['chapter_title_dur']}
                      for c in chs if c['num'] > 0],
@@ -334,6 +338,7 @@ def main():
     rz.save_json(b / 'timeline.json', {**tl, 'sources_start': sources_start, 'endscreen_start': end_start, 'duration': duration,
                                        'scenes_ctx': [{'id': s['id'], 'ch': s['ch'], 'start': s['start'], 'end': s['end'], 'kind': s['kind'],
                                                        'label': s.get('label'), 'caption': s.get('caption'), 'line': s['_line'],
+                                                       'stand_in': s.get('_stand_in'),
                                                        'year': s['_year'], 'src': s['_src']} for s in scenes]})
     rz.save_json(b / 'episode.json', episode)
     rz.save_json(b / 'audio_plan.json', audio_plan)

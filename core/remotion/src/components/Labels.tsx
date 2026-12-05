@@ -1,4 +1,4 @@
-// Nhãn nhỏ IBM Plex Mono: "Symbolbild" và chú thích góc dưới trái (xếp chồng). "KI-Illustration" góc trên phải chỉ còn cho E001
+// Nhãn nhỏ IBM Plex Mono: chú thích (nhãn thời điểm) góc dưới trái; "Symbolbild" chỉ còn ở E001 (Episode.legacySymbolbild). "KI-Illustration" góc trên phải chỉ còn cho E001
 // (Episode.legacyAiLabel); từ E002 không có nhãn báo AI trên hình (hiến pháp 4.8 Điều 3 mục 9).
 // Khi có phụ đề tiếng gốc, nhãn dưới trái dời lên góc trên trái để không đụng hộp phụ đề.
 import React from 'react';

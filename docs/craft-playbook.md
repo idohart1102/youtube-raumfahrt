@@ -1,5 +1,5 @@
 # Sổ tay tay nghề Raumzeugen
-Bản 1.14, 2026-12-05. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
+Bản 1.15, 2026-12-05. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
 
 Cách dùng:
 - Mọi điều ở đây là **mặc định**. Làm khác thì theo **Điều 6 của hiến pháp**: có bằng chứng, hoặc khai báo thí nghiệm.
@@ -244,7 +244,7 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
   - Ngân sách theo nhóm độ dài ở `card-rules.md` (15-20 phút khoảng 13 thẻ; từ 20 phút khoảng 18 thẻ), mỗi chương tối đa 2 thẻ, cách nhau ít nhất 30 giây.
   - Không đặt thẻ khi đang chạy phụ đề tiếng gốc.
 - **Phụ đề tiếng gốc**: chữ trắng, nền đen mờ, giữa phía dưới. Lần đầu xuất hiện ghi tên người nói và năm.
-- **Góc dưới trái** có thể có cùng lúc nhãn "Symbolbild", nhãn thời điểm và thẻ hạng B. Khung dựng xếp chồng: nhãn sát mép, thẻ đặt phía trên nhãn. Đang có phụ đề tiếng gốc thì nhãn chuyển lên góc trên trái.
+- **Góc dưới trái** có thể có cùng lúc nhãn thời điểm và thẻ hạng B (từ E002 không còn nhãn "Symbolbild"). Khung dựng xếp chồng: nhãn sát mép, thẻ đặt phía trên nhãn. Đang có phụ đề tiếng gốc thì nhãn chuyển lên góc trên trái.
 - **Nhãn trên ảnh tư liệu**: chữ nhỏ IBM Plex Mono ở góc dưới trái khi ảnh chụp ở thời điểm khác lời đang kể (ví dụ "Foto: 17. April 1970" trên ảnh khoang dịch vụ hỏng, khi lời đang kể vụ nổ ngày 13).
 - **Không có chữ báo giọng tổng hợp trên hình** (Sếp chốt 2026-12-04). Từ E002 lời đọc cũng không nhắc (Sếp chốt 2026-12-05); chỉ ghi trong mô tả và nhãn YouTube.
 - **Màu và font theo bộ áo của kênh** (`docs/bo-ao.md`). Nghĩa của màu thì giữ chung cho mọi bộ áo: một màu thông tin, một màu nguy hiểm/sai/cái chết, chữ sáng trên nền tối. Hai mục dưới là của **bộ áo raumzeugen**.
@@ -252,7 +252,7 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 - **Font trong video** (bộ áo raumzeugen; Google Fonts, giấy phép OFL, dùng thương mại được, đủ chữ Đức ä ö ü ß và ngoặc kép „…“; Sếp chốt 2026-12-04):
   - **Tên chương**: Barlow Condensed SemiBold, cùng họ font với thumbnail để nhận diện thống nhất.
   - **Chữ chính trên thẻ, phụ đề tiếng gốc**: IBM Plex Sans (Medium cho dòng chính, Regular cho dòng phụ).
-  - **Nhãn** (thời điểm, nơi chốn, "Symbolbild", tên vật trên sa bàn, số liệu): IBM Plex Mono. Từ E002 không có nhãn "KI-Illustration".
+  - **Nhãn** (thời điểm, nơi chốn, tên vật trên sa bàn, số liệu): IBM Plex Mono. Từ E002 không có nhãn "KI-Illustration" hay "Symbolbild"; hình đứng thay khai `stand_in` trong kế hoạch cảnh.
   - **Lời trích**: IBM Plex Serif Italic, ngoặc kép „…“.
   - Lý do: họ IBM Plex mang chất kỹ thuật, hồ sơ và điện văn của ngành vũ trụ, hợp với giọng "điều tra quanh nhân chứng". Bản Mono gợi bản ghi điện văn NASA. Cả họ đồng bộ nét, đọc rõ trên điện thoại.
   - Thay cho Avenir Next, Menlo, Georgia (font hệ điều hành, giấy phép thương mại chưa rõ).
@@ -548,6 +548,7 @@ Chạy script trên bản mô tả và danh sách tag, ghi kết quả vào nh�
 | 2026-12-04 | Test Apollo 13 (58 giây, 3 bản) | Sa bàn, tiếng gốc, nhạc tự hạ và tắt đúng lúc, SFX gắn cảnh | Dễ hiểu và giữ chân hơn bản chỉ có tư liệu và nhạc | Gemini so cạnh nhau: B 8,5 / A 7,0 / C 5,5; chấm riêng gần như ngang nhau | Sếp duyệt B làm mặc định (B.1-B.3) |
 
 ## Lịch sử sổ tay
+- 1.15 (2026-12-05): Sếp chốt sau khi xem E001: bỏ nhãn "Symbolbild" trên hình từ E002 (B.1); hình đứng thay khai stand_in, lời không khẳng định là chính sự kiện.
 - 1.14 (2026-12-05): gộp main: luật cứng 13 dọn media bị loại và bài học E001 (A.8 tiếng gốc trong 6 phút đầu, B.1 hình nhân vật chính và tỉ lệ video đoạn mở), giữ luật báo AI 1.13.
 - 1.13 (2026-12-05): Sếp chốt: từ E002 không còn câu hay nhãn nào báo AI trong video (A.9, B.1 ảnh AI và nhãn); chỉ ghi ở mô tả, ô nhãn YouTube giữ.
 - 1.12 (2026-12-05): Sếp chốt: từ E002 lời đọc và chữ trên hình không nhắc giọng tổng hợp (A.1, A.4, A.9, B.1, C mục 6); minh bạch chỉ ở mô tả và nhãn YouTube; ảnh AI vẫn nói rõ khi có.

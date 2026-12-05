@@ -46,7 +46,7 @@ export type Scene = {
   src?: string; // clip: clips/<id>.mp4 (đã cắt sẵn, đúng độ dài, 1920x1080, 30 fps, không tiếng); still/doc/ai: img/...
   motion?: 'in' | 'out' | 'left' | 'right' | 'none'; // máy quay chậm trên ảnh tĩnh (mặc định 'in')
   focus?: {at: number; x: number; y: number; scale: number}; // doc: đẩy vào một điểm lúc 'at'
-  label?: LabelKind; // 'symbolbild' = "Symbolbild" góc dưới trái; 'ki' = "KI-Illustration" góc trên phải, CHỈ vẽ khi Episode.legacyAiLabel (E001)
+  label?: LabelKind; // 'symbolbild' = "Symbolbild" góc dưới trái, CHỈ vẽ khi Episode.legacySymbolbild (E001); 'ki' = "KI-Illustration" góc trên phải, CHỈ vẽ khi Episode.legacyAiLabel (E001)
   caption?: string; // nhãn thời điểm/nguồn nhỏ góc dưới trái, ví dụ "Foto: 17. April 1970"
   sabaan?: {items: SabaanItem[]; marks?: SabaanMark[]};
   fadeIn?: number; // giây, mặc định 0 (cắt thẳng)
@@ -63,6 +63,7 @@ export type Episode = {
   width: number; // 1920
   height: number; // 1080
   duration: number; // giây
+  legacySymbolbild?: boolean; // true chỉ ở E001; từ E002 không có nhãn Symbolbild hay nhãn ảnh minh họa trên hình
   legacyAiLabel?: boolean; // true chỉ ở E001 (luật cũ); từ E002 không nhãn báo AI trên hình (hiến pháp 4.8 Điều 3 mục 9)
   scenes: Scene[];
   chapters: Chapter[];

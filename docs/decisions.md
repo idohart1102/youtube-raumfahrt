@@ -185,6 +185,13 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   - Bài học cho tập sau ở `docs/error-log.md` mục 39-44.
   - Tên video trong kho giống tiêu đề, ":" đổi thành " –" (`deliver.py`, Sếp yêu cầu).
 
+- 2026-12-05: **Sếp chốt bỏ nhãn "Symbolbild" trên hình, từ E002** (sau khi xem E001; MrBeast chuyển lời).
+  - Không có thẻ "Symbolbild" hay bất kỳ nhãn ảnh minh họa, ảnh tượng trưng nào trên hình video.
+  - Vẫn giữ việc chọn hình đúng thời đại. Hình đứng thay (đúng loại, khác vật hoặc năm) khai nội bộ `stand_in` trong `edl.json`; `plan_lint` đòi khi năm tư liệu khác năm sự kiện. Lời đoạn đó không khẳng định hình là chính sự kiện; cổng chương soi điểm này. Tính chất ảnh ghi trong nhật ký tập và mô tả khi cần.
+  - E001 giữ bản cũ qua cờ legacy (`rz.symbolbild_legacy`). Dựng lại E001 không nhãn: phiên khác làm sau khi core/ mới lên main.
+  - Đã sửa: luật cứng 3 (`AGENTS.md`), hiến pháp 4.9 (Điều 3 mục 4, bảng Điều 9 dòng 4), `pipeline.md`, sổ tay 1.15, `card-rules.md`, `bo-ao.md`, `review-brief.md`, `channel-page.md`, skill `dung-tap`; core/ (`rz.py`, `timeline.py`, `plan_lint.py`, `contact_sheet.py`, `gpt_review.py`, briefs `qc-chapter`, `builder-p2`, mẫu `footage.yaml`, Remotion `Episode.tsx`, `types.ts`, `Root.tsx`, `Labels.tsx`).
+  - Chưa đổi: nhãn "Symbolbild" góc thumbnail trong `title-thumbnail-rules.md` (quyết định chỉ nói về hình video); MrBeast quyết nếu muốn bỏ cả ở thumbnail.
+
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library. Phải xong trước tập thật đầu tiên.
 - Logo và banner làm lại; tên các kênh 2-3 và bộ áo của chúng.

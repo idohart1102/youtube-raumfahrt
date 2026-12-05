@@ -92,7 +92,7 @@ Thứ tự theo lịch sản xuất ở sổ tay D. Mọi người chấm là ph
 
 **Nhãn trên hình** (hiến pháp Điều 3 mục 3, 4, 9):
 - Ảnh AI (mọi loại) và thumbnail: không nhãn báo AI từ E002 (Sếp chốt 2026-12-05, từ E002; E001 giữ nguyên); E001 giữ "KI-Illustration".
-- Tư liệu thật nhưng không đúng vật hoặc đúng năm được nhắc: "Symbolbild".
+- Tư liệu thật nhưng không đúng vật hoặc đúng năm được nhắc: từ E002 **không nhãn** trên hình; khai `stand_in` trong `edl.json` (plan_lint đòi), lời không khẳng định hình là chính sự kiện (E001 còn "Symbolbild").
 
 ## 4. Bốn lớp chặn trước bản cuối
 Mục tiêu: lỗi bị bắt càng sớm càng rẻ, **không bao giờ render xong cả tập mới phát hiện sai rồi render lại toàn bộ**.

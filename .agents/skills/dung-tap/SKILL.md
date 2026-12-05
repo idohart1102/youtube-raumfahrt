@@ -13,7 +13,7 @@ Bộ mẫu: `core/remotion/` (bộ áo theo kênh, `docs/bo-ao.md`). Hợp đồ
    - Thẻ theo `card-rules.md`: mặc định không có thẻ; có thẻ thì mỗi chương tối đa 2, cách nhau ít nhất 30 giây.
    - Nhạc đổi bài ở cú rẽ (2,5-3 phút một bài), `mute` khoảng 1 giây trước cú lật lớn. SFX tiết chế, tiếng nền dưới đoạn lặng.
    - Cảnh 3-6 giây ở đoạn kịch tính, 6-10 giây ở đoạn giải thích. Mở mỗi chương bằng cảnh tư liệu đủ dài cho tên chương (3,2 giây).
-   - Tư liệu sai vật hoặc sai ngày: `label: "symbolbild"` hoặc `caption: "Foto: 17. April 1970"`.
+   - Tư liệu đứng thay (đúng loại, khác vật hoặc ngày): từ E002 **không nhãn** trên hình; khai `"stand_in": "<năm/vật thật>"` (plan_lint đòi khi năm khác) và giữ lời không khẳng định đó là chính sự kiện. `caption` chỉ cho nhãn thời điểm đúng của chính hình.
    - **6 phút đầu** (bài học E001, sổ lỗi 41, 43): tiếng gốc sớm; mỗi ảnh tĩnh hoặc sa bàn dùng 1 lần cả tập, không dồn ảnh tĩnh ở đoạn mở (tỉ lệ video tính theo từng đoạn 6 phút, không chỉ cả tập).
 2. `HANDOFF.md`: chỗ dùng ảnh AI và lý do, cảnh khó, nhạc theo cú rẽ.
 3. `timeline.py <mã>` rồi `plan_lint.py <mã>` (**lớp chặn 1**). Sửa tới khi ĐẠT.

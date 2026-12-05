@@ -86,8 +86,15 @@ def main():
         c = ctx[s['id']]
         src = foot.get(c['src']) if c['src'] else None
         yr = c.get('year')
-        if src and yr and src.get('year') and int(src['year']) != int(yr) and s.get('label') != 'symbolbild' and not s.get('caption'):
-            E.append(f"{s['id']}: tư liệu năm {src['year']} cho sự kiện năm {yr} mà không có nhãn Symbolbild hay nhãn thời điểm (Điều 3 mục 3)")
+        if rz.symbolbild_legacy(ep):  # E001: luật cũ, nhãn trên hình
+            if src and yr and src.get('year') and int(src['year']) != int(yr) and s.get('label') != 'symbolbild' and not s.get('caption'):
+                E.append(f"{s['id']}: tư liệu năm {src['year']} cho sự kiện năm {yr} mà không có nhãn Symbolbild hay nhãn thời điểm (Điều 3 mục 3)")
+        else:  # từ E002: không nhãn ảnh minh họa trên hình; tư liệu đứng thay khai stand_in (Sếp chốt 2026-12-05)
+            if _plan.get(s['id'], {}).get('label') == 'symbolbild':
+                E.append(f"{s['id']}: từ E002 không có nhãn Symbolbild trên hình; bỏ label, khai stand_in (năm/vật thật của hình)")
+            if src and yr and src.get('year') and int(src['year']) != int(yr) and not c.get('stand_in'):
+                E.append(f"{s['id']}: tư liệu năm {src['year']} cho sự kiện năm {yr}: khai stand_in trong edl.json (năm/vật thật của hình) "
+                         "và giữ lời đoạn đó không khẳng định hình là chính sự kiện (luật cứng 3)")
         if s.get('label') == 'ki' and not rz.ai_label_legacy(ep):
             E.append(f"{s['id']}: từ E002 không có nhãn KI-Illustration hay nhãn báo AI trên hình (hiến pháp 4.8 Điều 3 mục 9)")
         if s['kind'] == 'ai':

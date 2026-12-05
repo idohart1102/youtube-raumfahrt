@@ -1,5 +1,5 @@
 # Kho tư liệu của tập (bước 2a). Mỗi nguồn một mục. Không có giấy phép rõ thì không đưa vào.
-# kind: video | image | doc | audio. year: năm quay/chụp thật (máy so với năm trong lời để đòi nhãn Symbolbild).
+# kind: video | image | doc | audio. year: năm quay/chụp thật (máy so với năm trong lời; khác năm thì kế hoạch cảnh phải khai stand_in).
 # death_audio: true nếu là băng ghi âm lúc tổ bay tử nạn (cấm phát, hiến pháp Điều 3 mục 5).
 # crop_at: giây có cảnh sáng để dò viền đen (phim 4:3).
 # F01:

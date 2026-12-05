@@ -70,7 +70,7 @@
 2. **Chỉ nguồn hợp pháp**: phạm vi công cộng (NASA; Cục Lưu trữ Mỹ NARA thì đọc "Use Restriction" từng hồ sơ) hoặc giấy phép cho phép (CC BY/BY-SA có ghi tên). Ghi giấy phép từng nguồn trong bảng nguồn của tập. Không dùng tư liệu chưa rõ bản quyền.
 3. **Đúng thời đại.**
    - Hình phải khớp năm và sự vật được nhắc.
-   - Hình chỉ minh họa thì ghi "Symbolbild".
+   - Hình đứng thay (đúng loại, khác vật hoặc khác năm): **không có nhãn "Symbolbild" hay nhãn ảnh minh họa nào trên hình** (Sếp chốt 2026-12-05 sau khi xem E001; E001 giữ bản cũ). Khai nội bộ trường `stand_in` trong `edl.json`; lời đoạn đó không khẳng định hình là chính sự kiện; ghi tính chất ảnh trong nhật ký tập và mô tả khi cần.
    - Không để thiết bị hiện đại (ví dụ ISS) lọt vào cảnh của năm cũ.
 4. **Thẻ trên hình theo `docs/card-rules.md`**: mặc định không đặt thẻ. Có ngân sách và giới hạn mật độ theo độ dài video. Thẻ không chép lại lời đọc.
 5. **Đề tài có người chết** kể tôn trọng, không phô cảnh. Không phát âm thanh ghi lại lúc tổ bay tử nạn (hiến pháp Điều 3 mục 5).
@@ -88,7 +88,7 @@
 
 ## Tài liệu
 - **Luật**:
-  - `docs/channel-dna.md`: **hiến pháp kênh** (bản 4.8). Căn cứ ở `research/niche-dna-2026-12-04/`.
+  - `docs/channel-dna.md`: **hiến pháp kênh** (bản 4.9). Căn cứ ở `research/niche-dna-2026-12-04/`.
   - `docs/title-thumbnail-rules.md`: tiêu đề và thumbnail (v4.5, Sếp duyệt 2026-12-05). Dữ liệu ở `research/packaging-2026-12-04/`.
   - `docs/card-rules.md`: thẻ trên hình.
 - **Tay nghề và hướng đề**:
