@@ -243,3 +243,4 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-05T19:27:54 dọn media bị loại [clip-bo] build/public/clips/s139c.mp4 (18.3 MB): cảnh s139c không còn trong kế hoạch
 - 2026-12-05T19:27:54 prune.py: đã dọn 2 file, giải phóng 0.02 GB
 - 2026-12-06T01:55:20 purge_at hoãn tới 2026-12-12 theo MrBeast: nghiệm thu v3 + kiểm cắt màn hình QUELLEN
+- 2026-12-06T02:52:00 cắt màn hình QUELLEN (1044,83-1050,83 s) khỏi bản cuối theo MrBeast: render/final_khong_quellen.mp4, 1062,93 s, hình mã hóa lại x264 8 Mbps GOP 15 (không render lại cảnh), tiếng mờ 0,2 s hai bên điểm nối; đo lại: hình và tiếng cùng dời +0,033 s như bản gốc (tương quan 0,99), màn hình kết 18 s giữ nguyên; chưa thay trên Drive (lệnh rclone bị chặn quyền, chờ MrBeast)
