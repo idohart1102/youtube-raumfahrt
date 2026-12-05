@@ -51,7 +51,7 @@
   - Từ điển phát âm: `core/lexicon.yaml`. Mốc từng từ bằng mlx-whisper tại máy.
 - **Ảnh AI**: chỉ khi không tìm được tư liệu thật, nằm trong phần tối đa khoảng 20% không phải video.
   - Phải bám ảnh tham chiếu thật và `facts.md` (Sếp chốt 2026-12-05). Gọi qua 9router (`gen_images.py`).
-  - Ảnh **trông như ảnh thật**: nhãn nhỏ "KI-Illustration" ở góc trên phải, độ mờ khoảng 70%. Ảnh kiểu minh họa: không nhãn. Thumbnail: không nhãn. Luôn nói rõ trong mô tả.
+  - Từ E002: **không có nhãn nào báo AI trên hình** (kể cả "KI-Illustration") và lời đọc không nhắc ảnh AI (Sếp chốt 2026-12-05, từ E002; E001 giữ nguyên). Thumbnail không nhãn. Luôn ghi trong mô tả video; ảnh AI trông như thật về người hoặc sự kiện có thật thì bật nhãn nội dung tổng hợp của YouTube khi đăng.
 - **Dựng**: phong cách B (`craft-playbook.md` B.1-B.3), bộ mẫu `core/remotion/`. Màu và font theo bộ áo của kênh (bộ áo raumzeugen: IBM Plex và Barlow Condensed, OFL).
   - Hình render theo cảnh có cache, âm thanh trộn liền cả tập. Không bao giờ render lại cả tập.
 - **Duyệt bản cuối**: Gemini 4 Neon High xem và nghe bản 480p cắt 3 đoạn, mỗi đoạn kèm toàn bộ kịch bản (`gemini_run.py --role qc-final`). Đây là người duyệt tiếng Đức duy nhất (không có người bản ngữ).
@@ -80,11 +80,11 @@
 9. **GitHub chỉ chứa hệ thống, cấu hình, tài liệu.** Media, tư liệu tải về và thành phẩm để ở máy hoặc trên Drive (đã gitignore).
 10. **Đổi `docs/channel-dna.md`, `docs/card-rules.md`, `docs/title-thumbnail-rules.md` hoặc quyết định trong `docs/decisions.md` phải hỏi MrBeast** (MrBeast quyết thay Sếp từ 2026-12-05). Agent không tự đổi.
 11. **Dữ kiện có nguồn, không chép đối thủ.** Mọi lời trích có nguồn trong `facts.md`. Không chép câu và khuôn câu đặc trưng của đối thủ (hiến pháp Điều 3 mục 1 và 8). Kịch bản qua bước kiểm ở `craft-playbook.md` A.1 trước khi chạy TTS.
-12. **Minh bạch về AI**: từ E002, lời đọc và chữ trên hình **không** nhắc giọng kể là giọng tổng hợp (Sếp chốt 2026-12-05; E001 giữ nguyên). Việc dùng AI ghi trong mô tả video và bằng nhãn nội dung tổng hợp của YouTube khi đăng; tập có ảnh AI thì vẫn nói rõ có ảnh AI. **Trên hình chỉ có nhãn nhỏ "KI-Illustration" cho ảnh AI trông như thật; thumbnail không nhãn** (hiến pháp Điều 3 mục 9, Sếp chốt 2026-12-04).
+12. **Minh bạch về AI**: từ E002, nội dung video (lời đọc, chữ trên hình, nhãn trên hình) **không có bất kỳ câu hay nhãn nào báo AI**, kể cả câu báo ảnh AI và nhãn "KI-Illustration" (Sếp chốt 2026-12-05; E001 giữ nguyên). Việc dùng AI (giọng, ảnh) chỉ ghi ở dòng minh bạch trong mô tả video; ô nhãn nội dung tổng hợp của YouTube khi đăng vẫn bật theo chính sách. Thumbnail không nhãn (hiến pháp Điều 3 mục 9).
 
 ## Tài liệu
 - **Luật**:
-  - `docs/channel-dna.md`: **hiến pháp kênh** (bản 4.7). Căn cứ ở `research/niche-dna-2026-12-04/`.
+  - `docs/channel-dna.md`: **hiến pháp kênh** (bản 4.8). Căn cứ ở `research/niche-dna-2026-12-04/`.
   - `docs/title-thumbnail-rules.md`: tiêu đề và thumbnail (v4.5, Sếp duyệt 2026-12-05). Dữ liệu ở `research/packaging-2026-12-04/`.
   - `docs/card-rules.md`: thẻ trên hình.
 - **Tay nghề và hướng đề**:

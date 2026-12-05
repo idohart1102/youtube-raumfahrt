@@ -164,10 +164,18 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
 
 - 2026-12-05: **Sếp chốt bỏ câu nói rõ giọng tổng hợp trong video, từ E002** (qua MrBeast).
   - Từ E002, lời đọc và chữ trên hình không nhắc giọng kể là giọng máy hoặc AI. E001 giữ nguyên câu đã có.
-  - Vẫn giữ: dòng minh bạch trong mô tả video, nhãn nội dung tổng hợp của YouTube khi đăng (ô tick lúc tải lên), nhãn "KI-Illustration" cho ảnh AI trông như thật. Tập có ảnh AI thì vẫn nói rõ có ảnh AI.
+  - Vẫn giữ: dòng minh bạch trong mô tả video, nhãn nội dung tổng hợp của YouTube khi đăng (ô tick lúc tải lên). (Phần "giữ nhãn KI-Illustration, vẫn nói rõ ảnh AI" đã thay bởi quyết định ngay dưới.)
   - Thay các dòng cũ: "Nói rõ giọng tổng hợp bằng lời" (2026-12-04) và hiến pháp 4.6 Điều 3 mục 9.
   - Đã sửa: hiến pháp 4.7 (Điều 1 mục 3, Điều 3 mục 9, bảng Điều 9 dòng 9), `AGENTS.md` luật cứng 12, sổ tay 1.12, `qc-checklist.md`, `review-brief.md`, `pipeline.md`, skill `viet-kich-ban`.
   - Chưa sửa (khóa code tới khi E001 signoff, ghi ở `episodes/E002_starfish-prime-1962/HANDOFF.md`): `core/scripts/script_check.py` (đang đòi câu này, lỗi chặn), `core/templates/episode/script.de.md`, `core/templates/briefs/qc-script.md` tiêu chí 7, `qc-final.md`. Tạm thời: Opus ghi ngoại lệ cổng `script-machine`, chấm `qc-script` kèm `--note`.
+
+- 2026-12-05: **Sếp chốt bỏ mọi câu và nhãn báo AI trong video, từ E002** (qua MrBeast; bổ sung quyết định trên).
+  - Lời đọc, chữ trên hình, nhãn trên hình: không còn bất kỳ câu hay nhãn nào báo AI, kể cả câu báo ảnh AI và nhãn "KI-Illustration". E001 giữ nguyên.
+  - Việc dùng AI (giọng, ảnh) chỉ ghi ở dòng minh bạch trong mô tả video. Ô nhãn nội dung tổng hợp của YouTube khi đăng vẫn giữ (luật nền tảng, không hiện trong nội dung).
+  - Nhãn "Symbolbild" (tư liệu thật không đúng vật hoặc năm) vẫn giữ: đó là luật đúng thời đại, không phải nhãn AI.
+  - Thay: hiến pháp 4.5 và 4.7 phần nhãn "KI-Illustration"; các dòng "ảnh AI trông như thật có nhãn KI-Illustration" ở trên.
+  - Đã sửa: hiến pháp 4.8 (Điều 3 mục 3, 9; bảng Điều 9 dòng 9), `AGENTS.md` (mục Ảnh AI, luật cứng 12), sổ tay 1.13 (A.9, B.1), `card-rules.md`, `pipeline.md`, `footage-sources.md`, `bo-ao.md`, `review-brief.md`, `qc-checklist.md`, skill `viet-kich-ban`.
+  - Chưa sửa (khóa code tới khi E001 signoff, ghi ở `episodes/E002_starfish-prime-1962/HANDOFF.md`): bộ mẫu dựng in nhãn "KI-Illustration" (`core/remotion` Labels, Episode, `timeline.py` gán `label: ki`), `plan_lint.py` đòi nhãn ki cho ảnh photoreal, `script_check.py` đòi câu báo ảnh AI, `gpt_review.py`, `contact_sheet.py`, các tờ brief và mẫu tập.
 
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library. Phải xong trước tập thật đầu tiên.

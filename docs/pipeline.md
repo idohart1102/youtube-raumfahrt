@@ -90,9 +90,8 @@ Thứ tự theo lịch sản xuất ở sổ tay D. Mọi người chấm là ph
 | 6d | Đưa vào kho: Drive, ghi dòng `docs/kho.md`, dọn máy; giữ bản cuối 12 giờ rồi mới xóa media | GPT 6.2 sol Low | — | link Drive, trạng thái "trong kho" | Chỉ chạy khi 6c bật cờ |
 | 7 | Số liệu ngày 7 và 28 (sau khi Sếp đăng; Sếp đưa số Analytics) và bài học | Neon Med; Sonnet kéo vidIQ | Sếp | số đo vào `log.md`; bài học vào mục "Bài học từ thí nghiệm" của sổ tay (hiến pháp Điều 6) | — |
 
-**Ba loại nhãn trên hình** (hiến pháp Điều 3 mục 3, 4, 9):
-- Ảnh AI trông như ảnh thật: "KI-Illustration", góc trên phải, độ mờ khoảng 70%.
-- Ảnh AI kiểu minh họa và thumbnail: không nhãn.
+**Nhãn trên hình** (hiến pháp Điều 3 mục 3, 4, 9):
+- Ảnh AI (mọi loại) và thumbnail: không nhãn báo AI từ E002 (Sếp chốt 2026-12-05, từ E002; E001 giữ nguyên); E001 giữ "KI-Illustration".
 - Tư liệu thật nhưng không đúng vật hoặc đúng năm được nhắc: "Symbolbild".
 
 ## 4. Bốn lớp chặn trước bản cuối

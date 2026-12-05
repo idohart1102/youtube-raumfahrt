@@ -1,5 +1,5 @@
 # Sổ tay tay nghề Raumzeugen
-Bản 1.12, 2026-12-05. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
+Bản 1.13, 2026-12-05. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
 
 Cách dùng:
 - Mọi điều ở đây là **mặc định**. Làm khác thì theo **Điều 6 của hiến pháp**: có bằng chứng, hoặc khai báo thí nghiệm.
@@ -184,7 +184,7 @@ Chạy script đo trên kịch bản tiếng Đức, ghi kết quả vào nhật
 - Số dấu "?", số câu có chứa "doch / aber / allerdings / jedoch / sondern" trên mỗi phút. Người viết tự đánh dấu thêm `[RẼ]` cho cú rẽ không có từ khóa.
 - Có xưng "Sie" không. Có câu sáo hay khuôn cấm (A.1 mục 7-8) không.
 - Có đơn vị Mỹ không: "Meilen", "Fuß", "Zoll", "Fahrenheit", "Pfund" (dặm, feet, inch, độ F, pound). Có thì đổi sang hệ mét.
-- Không có câu nhắc giọng tổng hợp trong lời đọc (từ E002, hiến pháp Điều 3 mục 9). Tập có ảnh AI thì có câu nói rõ ảnh AI ở đầu tập.
+- Không có câu nào báo AI trong lời đọc: giọng tổng hợp, ảnh AI (từ E002, hiến pháp Điều 3 mục 9).
 - Lặp chương, và lời hứa của tiêu đề đã được trả trước 75% chưa. Hai mục này kiểm trên toàn kịch bản.
 
 ### A.10 Viết về cái chết và đề dính Quốc xã
@@ -222,9 +222,8 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 ### B.1 Hình
 - Video tư liệu từ khoảng 80% thời lượng (hiến pháp). Một nguồn cắt thành nhiều cảnh, mỗi đoạn dùng một lần.
 - **Ảnh AI khi không tìm được tư liệu** (Sếp chốt 2026-12-04):
-  - **Ảnh AI trông như ảnh thật**: nhãn "KI-Illustration" chữ nhỏ (IBM Plex Mono, khoảng 24 px ở 1080p, đúng cỡ tối thiểu của nhãn ở `card-rules.md`) ở **góc trên phải**, độ mờ khoảng 70%, hiện suốt thời gian ảnh trên màn hình. Đặt góc trên phải để không đè thẻ và nhãn tư liệu ở góc dưới trái.
-  - **Ảnh AI kiểu minh họa** (sa bàn đất sét trắng, sơ đồ): không cần nhãn.
-  - Thumbnail không ghi nhãn (`title-thumbnail-rules.md`). Mọi trường hợp đều ghi việc dùng ảnh AI trong mô tả video (C.1).
+  - **Không nhãn báo AI trên hình** (Sếp chốt 2026-12-05, từ E002; E001 giữ nguyên): bỏ nhãn "KI-Illustration" (E001 dùng góc trên phải, mờ 70%). Phân loại `photoreal` / `illustration` trong `images.yaml` vẫn giữ để soi hình và để quyết ô nhãn YouTube.
+  - Thumbnail không ghi nhãn (`title-thumbnail-rules.md`). Mọi trường hợp đều ghi việc dùng ảnh AI trong mô tả video (C.1); ảnh AI trông như thật về người hoặc sự kiện có thật thì bật ô nhãn nội dung tổng hợp của YouTube (C.2).
   - Sa bàn bằng vật thể AI (B.3) là trường hợp được phép theo hiến pháp Điều 3 mục 3, vì đó là phần minh họa cơ chế, không có tư liệu thay thế.
   - **Bám tham chiếu thật** (Sếp chốt 2026-12-05, hiến pháp Điều 3 mục 3):
     - Mỗi ảnh AI khai trong `images.yaml` kèm ảnh tham chiếu thật (`refs`) và dòng dữ kiện (`facts`). Ảnh trông như thật bắt buộc có tham chiếu.
@@ -252,7 +251,7 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 - **Font trong video** (bộ áo raumzeugen; Google Fonts, giấy phép OFL, dùng thương mại được, đủ chữ Đức ä ö ü ß và ngoặc kép „…“; Sếp chốt 2026-12-04):
   - **Tên chương**: Barlow Condensed SemiBold, cùng họ font với thumbnail để nhận diện thống nhất.
   - **Chữ chính trên thẻ, phụ đề tiếng gốc**: IBM Plex Sans (Medium cho dòng chính, Regular cho dòng phụ).
-  - **Nhãn** (thời điểm, nơi chốn, "KI-Illustration", "Symbolbild", tên vật trên sa bàn, số liệu): IBM Plex Mono.
+  - **Nhãn** (thời điểm, nơi chốn, "Symbolbild", tên vật trên sa bàn, số liệu): IBM Plex Mono. Từ E002 không có nhãn "KI-Illustration".
   - **Lời trích**: IBM Plex Serif Italic, ngoặc kép „…“.
   - Lý do: họ IBM Plex mang chất kỹ thuật, hồ sơ và điện văn của ngành vũ trụ, hợp với giọng "điều tra quanh nhân chứng". Bản Mono gợi bản ghi điện văn NASA. Cả họ đồng bộ nét, đọc rõ trên điện thoại.
   - Thay cho Avenir Next, Menlo, Georgia (font hệ điều hành, giấy phép thương mại chưa rõ).
@@ -547,6 +546,7 @@ Chạy script trên bản mô tả và danh sách tag, ghi kết quả vào nh�
 | 2026-12-04 | Test Apollo 13 (58 giây, 3 bản) | Sa bàn, tiếng gốc, nhạc tự hạ và tắt đúng lúc, SFX gắn cảnh | Dễ hiểu và giữ chân hơn bản chỉ có tư liệu và nhạc | Gemini so cạnh nhau: B 8,5 / A 7,0 / C 5,5; chấm riêng gần như ngang nhau | Sếp duyệt B làm mặc định (B.1-B.3) |
 
 ## Lịch sử sổ tay
+- 1.13 (2026-12-05): Sếp chốt: từ E002 không còn câu hay nhãn nào báo AI trong video (A.9, B.1 ảnh AI và nhãn); chỉ ghi ở mô tả, ô nhãn YouTube giữ.
 - 1.12 (2026-12-05): Sếp chốt: từ E002 lời đọc và chữ trên hình không nhắc giọng tổng hợp (A.1, A.4, A.9, B.1, C mục 6); minh bạch chỉ ở mô tả và nhãn YouTube; ảnh AI vẫn nói rõ khi có.
 - 1.11 (2026-12-05): khớp tầng thực thi và các quyết định Sếp ngày 2026-12-05: giọng `eleven_multilingual_v2` (`docs/voice-konrad.md`); ảnh AI bám tham chiếu thật; hết credit vidIQ thì nhắn Sếp nâng gói; bản lược tiếng Việt không chặn; D trỏ `docs/pipeline.md`; kho lên Drive, giữ máy 12 giờ.
 - 1.10 (2026-12-04): khớp bộ máy bản 4 sau tổng rà soát: GPT 6.2 sol soi hình, các cổng Neon High, `status.yaml`; A.9 thêm kiểm câu nói rõ giọng tổng hợp; nhãn AI 24 px; màn hình kết gắn lúc đăng.

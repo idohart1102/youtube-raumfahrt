@@ -1,5 +1,5 @@
 # Quy tắc thẻ trên hình
-Sếp duyệt ngày 2026-12-03. Sửa ngày 2026-12-04 (Sếp duyệt): ngân sách theo nhóm độ dài 15-30 phút, mật độ theo chương, nhãn ảnh AI theo hiến pháp 4.5, font nhãn IBM Plex. Sửa ngày 2026-12-05 (Sếp duyệt): mã màu theo bộ áo của kênh, nghĩa của màu giữ chung.
+Sếp duyệt ngày 2026-12-03. Sửa ngày 2026-12-04 (Sếp duyệt): ngân sách theo nhóm độ dài 15-30 phút, mật độ theo chương, nhãn ảnh AI theo hiến pháp 4.5, font nhãn IBM Plex. Sửa ngày 2026-12-05 (Sếp duyệt): mã màu theo bộ áo của kênh, nghĩa của màu giữ chung. Sửa ngày 2026-12-05 (Sếp chốt): từ E002 bỏ nhãn "KI-Illustration", không nhãn nào báo AI trên hình.
 
 Mặc định là **không đặt thẻ**. Một chi tiết phải tự giành được chỗ trên màn hình. Ghi nguồn không tính là thẻ (xem mục 5).
 
@@ -19,7 +19,7 @@ Mặc định là **không đặt thẻ**. Một chi tiết phải tự giành �
    - Video 15-20 phút: tối đa khoảng 13 thẻ.
    - Video trên 20 đến 30 phút: tối đa khoảng 18 thẻ.
    - Video ngắn hơn (bản thử, clip): tối đa khoảng 1 thẻ mỗi phút.
-   - **Không tính vào ngân sách**: tên chương, nhãn "Symbolbild", nhãn "KI-Illustration", nhãn thời điểm trên ảnh tư liệu, phụ đề tiếng gốc.
+   - **Không tính vào ngân sách**: tên chương, nhãn "Symbolbild", nhãn "KI-Illustration" (chỉ E001), nhãn thời điểm trên ảnh tư liệu, phụ đề tiếng gốc.
 2. **Mật độ theo phần của câu chuyện.** Câu chuyện có 5 hồi: mở đầu, chuẩn bị, cao trào, cú lật, kết.
    - Video 15-30 phút: mỗi chương tối đa 2 thẻ.
    - Video ngắn hơn: mỗi hồi tối đa 1-2 thẻ. Cách ánh xạ 5 hồi sang các mốc của tập dài ở `craft-playbook.md` B.1.
@@ -45,7 +45,7 @@ Mặc định là **không đặt thẻ**. Một chi tiết phải tự giành �
 
 ## 5. Ghi nguồn
 - Ghi nguồn đầy đủ ở mô tả video, kèm một màn hình ghi nguồn ở cuối video.
-- Ảnh AI trông như ảnh thật: nhãn "KI-Illustration" chữ nhỏ IBM Plex Mono ở góc trên phải, độ mờ khoảng 70% (hiến pháp Điều 3 mục 3). Ảnh AI kiểu minh họa không cần nhãn. Không có chữ báo giọng tổng hợp trên hình. Việc dùng AI luôn ghi trong mô tả video.
+- Từ E002 không có nhãn hay chữ nào báo AI trên hình (bỏ "KI-Illustration"; hiến pháp 4.8 Điều 3 mục 3, 9) (Sếp chốt 2026-12-05, từ E002; E001 giữ nguyên). Việc dùng AI luôn ghi trong mô tả video.
 - Giữ chữ nhỏ "Symbolbild" ở cảnh minh họa dễ gây hiểu nhầm (sai vật hoặc sai năm so với lời đọc).
 
 ## Ví dụ: video Laika 2:13 có 5 thẻ

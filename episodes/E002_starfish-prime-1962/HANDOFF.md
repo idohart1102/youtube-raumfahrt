@@ -16,3 +16,15 @@ Không sửa core/ ở bước này (luật khóa code khi E001 chưa signoff). 
 - `core/templates/briefs/qc-final.md` dòng 6: bỏ kiểm câu nói rõ giọng tổng hợp ở đoạn 1/3.
 - Giữ nguyên: `meta_check.py` (mô tả vẫn phải ghi "synthetisch"), `qc-package.md` (Transparenz trong mô tả), mẫu `goi-dang/metadata.md`.
 - Tạm thời cho E002: cổng `script-machine` dùng ngoại lệ của Opus (`status.py override`), `qc-script` chấm kèm `--note`.
+
+## Sửa trong core/ sau khi E001 signoff, bổ sung (Sếp chốt 2026-12-05: không câu, không nhãn báo AI trong video từ E002)
+- `core/remotion/src/components/Labels.tsx` (KiLabel), `core/remotion/src/Episode.tsx` dòng 62, `core/remotion/src/types.ts` (LabelKind 'ki'), `core/remotion/README.md`: không render nhãn "KI-Illustration" cho tập từ E002 (giữ cho E001, ví dụ cờ theo tập hoặc bộ áo).
+- `core/scripts/timeline.py` dòng 253: không gán `label = 'ki'` cho ảnh photoreal (từ E002).
+- `core/scripts/plan_lint.py` dòng 70-71: bỏ lỗi "ảnh AI trông như thật phải có nhãn KI-Illustration"; đổi thành lỗi nếu cảnh có `label: ki` (từ E002). Giữ yêu cầu refs ảnh tham chiếu thật. Dòng 169-200: thống kê ảnh AI vẫn giữ, chỉ bỏ ý "nhãn".
+- `core/scripts/script_check.py` dòng 34, 96-97 (DISCLOSE_AI): bỏ lỗi "tập có ảnh AI nhưng 90 giây đầu chưa nói rõ"; đổi thành lỗi chặn nếu lời đọc có câu báo AI (DISCLOSE_VOICE hoặc DISCLOSE_AI) với tập từ E002.
+- `core/scripts/gpt_review.py` dòng 192-198 và `core/scripts/contact_sheet.py` dòng 118: bỏ nhắc nhãn "KI-Illustration" trong lời nhắc và nhãn ảnh ghép; người soi bắt lỗi nếu còn nhãn báo AI.
+- `core/scripts/gen_images.py` dòng 8, `core/templates/episode/images.yaml` dòng 2: bỏ "photoreal → khung dựng tự gắn nhãn KI-Illustration"; vẫn giữ phân loại photoreal/illustration (để quyết ô nhãn YouTube).
+- `core/templates/briefs/qc-chapter.md` dòng 8: bỏ "nhãn KI-Illustration" khỏi mục chữ trên hình, thêm "không có nhãn hay chữ báo AI".
+- `core/templates/briefs/qc-script.md` tiêu chí 7, `qc-final.md` dòng 6, mẫu `episode/script.de.md` dòng 12: thành "không có câu nào báo AI (giọng, ảnh)".
+- `core/lexicon.yaml` dòng 48 (KI-Illustrationen): giữ, vô hại.
+- Giữ nguyên: `meta_check.py` (mô tả phải nói rõ giọng tổng hợp và ảnh AI nếu có), `qc-package.md`.

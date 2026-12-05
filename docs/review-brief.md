@@ -17,12 +17,11 @@ Người chấm là phiên mới, không làm ra nội dung đang chấm. Chỉ 
    - Nếu chỉ là hình minh họa gần đúng thì cảnh phải có nhãn "Symbolbild" hoặc nhãn thời điểm (ví dụ "Foto: 17. April 1970").
    - Hình không đúng vật hoặc không đúng năm mà không có nhãn là lỗi **nặng**.
 3. **Ảnh AI**:
-   - Ảnh AI trông như ảnh thật phải có nhãn "KI-Illustration". Ảnh khai "illustration" mà trông như ảnh chụp là lỗi.
+   - Từ E002 **không có nhãn báo AI** trên hình: thấy nhãn "KI-Illustration" hay chữ báo AI là lỗi (E001 giữ nhãn cũ). Ảnh khai "illustration" mà trông như ảnh chụp vẫn ghi lại để người đăng bật ô nhãn YouTube.
    - So với ảnh tham chiếu: sai hình dạng, sai số lượng, bịa chi tiết.
    - Gương mặt nhận diện được của người thật; chữ rác; logo; tay hoặc người méo.
    - Dùng cho khoảnh khắc có người chết là lỗi **nặng**.
    - Ảnh AI gần như chép lại một ảnh thật trong tham chiếu (cùng góc, cùng bố cục): loại, dùng thẳng ảnh thật.
-   - Nhãn "KI-Illustration" do khung dựng gắn lúc render; ảnh AI gốc chưa có nhãn không phải lỗi.
 4. **Rác trong tư liệu**:
    - Khung nhiễu băng VHS, bảng đo phim (test pattern, color bars), đếm ngược đầu phim.
    - Chữ hoặc logo của đài truyền hình, watermark, khung đen, đoạn đứng hình.
@@ -34,7 +33,7 @@ Người chấm là phiên mới, không làm ra nội dung đang chấm. Chỉ 
 9. **Thumbnail** không cần nhãn AI (luật kênh), nhưng vẫn phải đúng thời đại và đúng vật.
 
 ## Kịch bản
-Người chấm: Neon High. Máy đã kiểm khuôn câu cấm, xưng "Sie", đơn vị ở `qa/script_check.md`. Từ E002 lời đọc **không** được nhắc giọng tổng hợp (Sếp chốt 2026-12-05); thấy câu đó thì ghi lỗi. Người chấm soi phần máy không thẩm được:
+Người chấm: Neon High. Máy đã kiểm khuôn câu cấm, xưng "Sie", đơn vị ở `qa/script_check.md`. Từ E002 lời đọc **không** được có câu nào báo AI (giọng tổng hợp, ảnh AI; Sếp chốt 2026-12-05); thấy câu đó thì ghi lỗi. Người chấm soi phần máy không thẩm được:
 - Dữ kiện khớp `facts.md`.
 - Lời hứa của tiêu đề (`promise.md`) được trả trước mốc 75%.
 - Không lặp chương.
@@ -75,7 +74,7 @@ Cập nhật từ `docs/error-log.md` sau mỗi tập.
 12. Hình tàu hoặc thiết bị đúng loại nhưng sai sứ mệnh hay sai năm, thiếu "Symbolbild".
 13. Ảnh chụp sau sự kiện dùng cho lúc sự kiện mà không có nhãn thời điểm.
 14. Ảnh AI phi hành gia mất mũ, sai bộ đồ, sai số người trong khoang.
-15. Ảnh AI kiểu minh họa nhưng trông như ảnh thật mà không gắn nhãn.
+15. Từ E002: còn nhãn "KI-Illustration" hoặc câu, chữ báo AI trong video.
 16. Cùng một đoạn tư liệu dùng hai lần trong tập.
 17. Cảnh quá ngắn (dưới 1,5 giây) gây giật; cảnh tư liệu dài trên 12 giây gây chùng.
 18. Tên chương đặt trên nền quá sáng, khó đọc.

@@ -1,7 +1,7 @@
 # Kho tư liệu hợp pháp và cách lấy
 Cập nhật: 2026-12-04. Kênh có kiếm tiền, nên mọi nguồn được xét theo câu hỏi: **dùng thương mại được không?**
 - Bản đầy đủ có link chính sách, mức xác minh và 17 mục chưa xác minh: `research/edit-study-vikonus-2026-12-04/nguon-tu-lieu-hop-phap.md`.
-- Thứ tự ưu tiên: video > ảnh > đồ họa > ảnh AI (9router). Nhãn ảnh AI theo hiến pháp Điều 3 mục 3: ảnh AI trông như thật có nhãn nhỏ "KI-Illustration"; luôn nói rõ trong mô tả.
+- Thứ tự ưu tiên: video > ảnh > đồ họa > ảnh AI (9router). Từ E002 ảnh AI không có nhãn báo AI trên hình (hiến pháp 4.8 Điều 3 mục 3); luôn ghi trong mô tả.
 - Đây là ghi chép nghiên cứu, không phải tư vấn pháp lý.
 
 ## Tầng A: phạm vi công cộng, dùng thoải mái (vẫn ghi nguồn)

@@ -1,5 +1,5 @@
 # Hiến pháp kênh Raumzeugen
-Bản 4.7, Sếp chốt 2026-12-05 (4.7: lời đọc và chữ trên hình không nhắc giọng tổng hợp, từ E002; 4.3: bỏ chữ ghi AI trên hình; 4.4: độ dài 15-30 phút, mức chuẩn 22-26 phút; 4.5: nhãn nhỏ cho ảnh AI trông như thật, kho video cho nhiều kênh, Impressum ngoài quy trình; 4.6: ảnh AI bám tham chiếu thật, mỗi kênh một bộ áo). Bản này thay DNA 3.1 (bản cũ xem trong lịch sử Git).
+Bản 4.8, Sếp chốt 2026-12-05 (4.8: từ E002 không còn câu hay nhãn nào báo AI trong video, kể cả "KI-Illustration", chỉ ghi ở mô tả; 4.7: lời đọc và chữ trên hình không nhắc giọng tổng hợp, từ E002; 4.3: bỏ chữ ghi AI trên hình; 4.4: độ dài 15-30 phút, mức chuẩn 22-26 phút; 4.5: nhãn nhỏ cho ảnh AI trông như thật, kho video cho nhiều kênh, Impressum ngoài quy trình; 4.6: ảnh AI bám tham chiếu thật, mỗi kênh một bộ áo). Bản này thay DNA 3.1 (bản cũ xem trong lịch sử Git).
 
 Mọi việc của kênh tuân theo văn bản này: chọn đề, viết, dựng, đóng gói, đăng. Hiến pháp chỉ quy định **những gì kênh hứa và những gì không bao giờ được làm**. Còn **làm thế nào** thì để cho sáng tạo, có sổ tay tay nghề dẫn đường.
 
@@ -25,13 +25,13 @@ Vi phạm một điều là không đăng. Các điều này tương ứng với
    - Video tư liệu chuyển động chiếm ít nhất khoảng 80% thời lượng.
    - Phần còn lại là ảnh tư liệu, đồ họa, và ảnh AI khi không tìm được tư liệu.
    - **Ảnh AI phải căn cứ tri thức và hình ảnh thực tế** (Sếp chốt 2026-12-05): tạo từ ảnh tham chiếu thật và dữ kiện trong `facts.md`, không bịa chi tiết không có nguồn. Đã có ảnh thật của đúng cảnh thì dùng ảnh thật.
-   - Ảnh AI **trông như ảnh thật** trong video có nhãn nhỏ "KI-Illustration" (minh họa AI) ở góc màn hình, độ mờ khoảng 70%. Ảnh AI kiểu minh họa (không giống ảnh chụp) không cần nhãn. Thumbnail không ghi nhãn (Sếp chốt 2026-12-04).
+   - Từ E002, ảnh AI trên hình **không có nhãn báo AI** (bỏ "KI-Illustration") (Sếp chốt 2026-12-05, từ E002; E001 giữ nguyên). Việc dùng ảnh AI ghi trong mô tả video. Ảnh AI trông như thật về người hoặc sự kiện có thật thì bật nhãn nội dung tổng hợp của YouTube khi đăng. Thumbnail không ghi nhãn (Sếp chốt 2026-12-04). Nhãn "Symbolbild" cho tư liệu thật không đúng vật hoặc năm vẫn giữ (luật đúng thời đại).
 4. **Đúng thời đại.** Hình khớp năm và sự vật được nhắc. Hình chỉ minh họa thì ghi "Symbolbild".
 5. **Tôn trọng người chết.** Không phô cảnh. Không phát âm thanh ghi lại lúc tổ bay tử nạn. Không dùng nạn nhân làm mồi câu view.
 6. **Đề dính Quốc xã** (V2, Peenemünde, von Braun) phải kể kèm phê phán rõ ràng.
 7. **Không giật tít sai sự thật.** Tiêu đề và thumbnail hứa gì thì video phải trả đúng (`docs/title-thumbnail-rules.md`).
 8. **Không chép đối thủ**: lời, tiêu đề, hình, thumbnail, bảng màu, khuôn câu đặc trưng của đối thủ. Ví dụ cụ thể được cập nhật ở sổ tay A.1 mục 7.
-9. **Minh bạch về AI**: từ E002, lời đọc và chữ trên hình **không** nhắc giọng kể là giọng tổng hợp (Sếp chốt 2026-12-05; E001 giữ câu cũ). Việc dùng AI (giọng và ảnh) ghi bằng dòng trong mô tả video, và bật nhãn nội dung tổng hợp của YouTube khi đăng theo chính sách. Tập có ảnh AI thì vẫn nói rõ có ảnh AI; ảnh AI trông như thật có nhãn "KI-Illustration" (mục 3). Cách làm mặc định ở sổ tay A.4, B.1 và C.
+9. **Minh bạch về AI**: từ E002, nội dung video (lời đọc, chữ và nhãn trên hình) **không có bất kỳ câu hay nhãn nào báo AI**, kể cả giọng tổng hợp, ảnh AI và nhãn "KI-Illustration" (Sếp chốt 2026-12-05, từ E002; E001 giữ nguyên). Việc dùng AI (giọng và ảnh) chỉ ghi ở dòng minh bạch trong mô tả video; ô nhãn nội dung tổng hợp của YouTube khi đăng vẫn bật theo chính sách của nền tảng. Cách làm mặc định ở sổ tay A.4, B.1 và C.
 10. **Mỗi tập khác tập trước** ở câu chuyện, cách kể, hình ảnh. Mỗi tập có ít nhất một góc kể, nhân chứng hoặc tư liệu khác với các video tiếng Đức dẫn đầu cùng đề. Ghi điều đó trong nhật ký tập.
 11. **Đủ pháp lý về bản quyền**: ghi công giấy phép đầy đủ, tuân thủ luật bản quyền của YouTube. Impressum do Sếp xử lý ở cấp tài khoản kênh, nằm ngoài quy trình sản xuất (Sếp chốt 2026-12-04).
 
@@ -100,7 +100,7 @@ Mỗi tập điền bảng này vào nhật ký tập. Một ô "không" là ch�
 | 6 | Đề dính Quốc xã có phê phán rõ? (ghi "không áp dụng" nếu không dính) | |
 | 7 | Tiêu đề và thumbnail hứa gì, video đã trả đúng? | |
 | 8 | Không có câu, khuôn câu, hình, bảng màu chép của đối thủ? | |
-| 9 | Mô tả có dòng minh bạch AI (giọng tổng hợp, ảnh AI nếu có)? Lời và hình không nhắc giọng tổng hợp (từ E002)? Ảnh AI (nếu có) được nói rõ và ảnh trông như thật có nhãn "KI-Illustration"? | |
+| 9 | Mô tả có dòng minh bạch AI (giọng tổng hợp, ảnh AI nếu có)? Từ E002: lời, chữ và nhãn trên hình không có câu hay nhãn nào báo AI (kể cả "KI-Illustration")? Ô nhãn nội dung tổng hợp YouTube đã ghi cho người đăng? | |
 | 10 | Tập này khác tập trước, và có ít nhất một góc kể, nhân chứng hoặc tư liệu khác với các video tiếng Đức dẫn đầu cùng đề (ghi trong nhật ký)? | |
 | 11 | Gói đăng đủ (video, thumbnail, metadata trung lập kênh, bảng nguồn, phụ đề) và đã ghi vào sổ kho? | |
 

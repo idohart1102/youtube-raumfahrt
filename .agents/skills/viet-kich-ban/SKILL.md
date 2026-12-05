@@ -16,7 +16,7 @@ Luật: hiến pháp; sổ tay A (A.1-A.11); `promise.md`; `docs/review-brief.md
    - Phần ghi chú trên dòng `---`.
    - Mỗi câu một dòng, `[KAPITEL: Tên]`, `[O-TON o01]`, `[PAUSE 1.2s]`, `[RẼ]`.
    - Đoạn văn cách nhau một dòng trống, mỗi đoạn 3-8 câu. Mỗi đoạn là một lượt TTS, nên sửa một câu chỉ tạo lại giọng của đoạn đó.
-   - **Không** có câu nói rõ giọng tổng hợp (Sếp chốt 2026-12-05, từ E002). Tập có ảnh AI thì nói rõ ảnh AI trong 90 giây đầu. Minh bạch giọng tổng hợp chỉ ở mô tả và nhãn YouTube.
+   - **Không** có câu nào báo AI (giọng tổng hợp, ảnh AI) trong lời đọc (Sếp chốt 2026-12-05, từ E002). Minh bạch AI chỉ ở mô tả video và ô nhãn YouTube khi đăng.
    - `script_check.py` (core, đang khóa) vẫn đòi câu cũ: tới khi sửa, Opus ghi ngoại lệ cổng `script-machine` bằng `status.py override` kèm lý do; khi chấm `qc-script` truyền `--note` báo tiêu chí 7 đã đổi.
    - Độ dài: khoảng 130 chữ/phút (`docs/voice-konrad.md`). Số chữ theo bảng sổ tay A.4: tập 22-26 phút cần khoảng 2.550-3.100 chữ.
    - Kèm `script.vi.md`: bản lược tiếng Việt cho Sếp và MrBeast đọc, không chặn tiến độ.
