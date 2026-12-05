@@ -263,12 +263,38 @@ def gate_ok(ep: Path, gate: str, in_sha: str | None = None) -> bool:
     return gate_state(ep, gate, in_sha)[0]
 
 
+CORE_VER_PARTS = ('scripts', 'remotion/src', 'remotion/render_chunks.mjs', 'templates', 'config.yaml', 'policy.yaml')
+DATA_SHARED = ('lexicon.yaml', 'lexicon-heard.yaml')  # dữ liệu dùng chung: không tính vào core_ver (sửa giữa tập được)
+
+
+def core_ver() -> str:
+    """Băm code và bộ mẫu của core/ (luồng v3, đóng băng theo tập). Không gồm dữ liệu dùng chung (từ điển phát âm) và các dòng
+    lớp logo mang dấu [logo] (worker logo E002: logo nằm ngoài chữ ký cổng), không gồm __pycache__."""
+    files = []
+    for part in CORE_VER_PARTS:
+        p = CORE / part
+        files += [p] if p.is_file() else sorted(f for f in p.rglob('*') if f.is_file() and '__pycache__' not in f.parts
+                                                  and f.name not in DATA_SHARED and f.suffix != '.pyc')
+    blobs = []
+    for f in files:
+        b = f.read_bytes()
+        if f.suffix in ('.ts', '.tsx') and b'[logo]' in b:
+            b = b''.join(l for l in b.splitlines(keepends=True) if b'[logo]' not in l)
+        if f.name == 'LogoBug.tsx':
+            continue
+        blobs.append(str(f.relative_to(CORE)).encode() + b'\0' + b)
+    return sha(*blobs)
+
+
 def guard(ep: Path) -> None:
-    """Dừng mọi script khi tập đang có cờ can_sep (chờ Sếp)."""
+    """Dừng mọi script khi tập đang có cờ can_sep (chờ Sếp). Luồng v3: dừng khi core/ khác bản tập đã mở (core_ver)."""
     st = status(ep)
     if st.get('can_sep'):
         sys.exit(f"tập {ep.name} đang dừng chờ Sếp (can_sep): {st.get('can_sep_reason')}. "
                  'Sếp quyết xong thì: status.py resume <mã> --reason "..."')
+    if v3(ep) and st.get('core_ver') and st.get('core_ver') != core_ver() and not os.environ.get('RZ_CORE_ANY'):
+        sys.exit(f"core/ đã đổi so với bản tập {ep.name} mở ({st['core_ver']} → {core_ver()}): một tập chạy trên một bản core/ "
+                 '(luật cứng 16). Trả core/ về bản cũ, hoặc MrBeast duyệt: status.py upgrade-core <mã> --reason "MrBeast quyết ..."')
 
 
 # ---------- status.yaml ----------

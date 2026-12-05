@@ -212,6 +212,18 @@ def unflag_count(ep):
     return n
 
 
+def cmd_upgrade_core(a):
+    """Luật cứng 16: tập chạy trên bản core/ lúc mở. Đổi bản giữa tập chỉ khi MrBeast duyệt; ghi log, cổng bị ảnh hưởng tự mất ĐẠT
+    theo mã băm (sigs)."""
+    ep = rz.episode_dir(a.episode)
+    if 'MrBeast quyết' not in a.reason:
+        sys.exit('upgrade-core cần lý do ghi "MrBeast quyết <ngày>: ..."')
+    old, new = rz.status(ep).get('core_ver'), rz.core_ver()
+    rz.set_status(ep, core_ver=new)
+    rz.log(ep, f'upgrade-core {old} → {new}: {a.reason}')
+    print(f'core_ver {old} → {new}')
+
+
 def stop_gate(st):
     reason = st.get('can_sep_reason') or ''
     m = re.match(r'^(\S+) quá trần', reason)
@@ -408,6 +420,9 @@ def main():
     p.add_argument('--reason', required=True)
     p.add_argument('--by', choices=['opus', 'sep', 'mrbeast'], default='opus',
                    help='sep: Sếp quyết; mrbeast: MrBeast quyết thay Sếp; cho qua cổng Neon High ở đúng bản đã chấm')
+    p = sub.add_parser('upgrade-core')
+    p.add_argument('episode')
+    p.add_argument('--reason', required=True)
     p = sub.add_parser('vidiq')
     p.add_argument('episode')
     p.add_argument('--score', type=int, required=True)
@@ -418,7 +433,7 @@ def main():
     p.add_argument('--policy', default='', help='mục trong core/policy.yaml (bảng soạn sẵn); máy kiểm điều kiện và số lần áp')
     p.add_argument('--reason', required=True)
     a = ap.parse_args()
-    globals()[f'cmd_{a.cmd}'](a)
+    globals()[f"cmd_{a.cmd.replace('-', '_')}"](a)
 
 
 if __name__ == '__main__':
