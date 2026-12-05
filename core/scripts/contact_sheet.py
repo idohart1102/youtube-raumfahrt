@@ -115,7 +115,7 @@ def main():
             c = ctx[s['id']]
             src = foot.get(c.get('src') or '', {}) or {}
             img = imgs.get(c.get('src') or '', {}) or {}
-            lab = {'ki': 'KI-Illustration', 'symbolbild': 'Symbolbild'}.get(s.get('label') or '', '—')
+            lab = {'ki': 'KI-Illustration (chỉ E001)', 'symbolbild': 'Symbolbild'}.get(s.get('label') or '', '—')
             head = f"{s['id']} {s['ch']} {s['start']:.1f}-{s['end']:.1f}s {s['kind']}"
             info = (f"nguồn: {c.get('src') or '—'} năm {src.get('year') or img.get('year') or '?'} "
                     f"{(src.get('title') or img.get('kind') or '')[:40]}\n"

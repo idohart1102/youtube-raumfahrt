@@ -5,7 +5,8 @@ Luật (hiến pháp Điều 3 mục 3, sổ tay B.1; Sếp chốt 2026-12-04):
 - Chỉ dùng khi không tìm được tư liệu thật. Ảnh phải căn cứ tham chiếu thực tế: refs (ảnh thật, sơ đồ, tài liệu)
   gửi kèm làm ảnh tham chiếu, cộng dữ kiện trong facts.md (facts: [F12]) chèn vào prompt. photoreal bắt buộc có refs.
 - kind:
-  photoreal    trông như ảnh thật, đúng thời đại → khung dựng tự gắn nhãn "KI-Illustration"
+  photoreal    trông như ảnh thật, đúng thời đại → E001: khung dựng gắn nhãn "KI-Illustration"; từ E002 không nhãn trên hình,
+               người đăng bật ô nhãn nội dung tổng hợp của YouTube (hiến pháp 4.8 Điều 3 mục 9)
   illustration minh họa, không giả ảnh chụp → không nhãn
   sabaan       vật thể đất sét trắng, nền trong suốt cho sa bàn (B.3)
 - Không bịa chi tiết không có trong refs/facts; không gương mặt nhận diện được của người thật; không khoảnh khắc có người chết.

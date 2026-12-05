@@ -189,14 +189,14 @@ def do_asset(a, ep, thumb=False):
         k, v = kv
         refs = [ep / r for r in v.get('refs', []) if (ep / r).exists()][:4]
         prompt = ('Bạn là người duyệt ảnh độc lập (GPT 6.2 sol) cho phim tài liệu lịch sử vũ trụ dựng từ tư liệu thật. '
-                  + ('Ảnh đầu là THUMBNAIL của video (không cần nhãn KI-Illustration theo luật kênh). ' if thumb else
+                  + ('Ảnh đầu là THUMBNAIL của video (luật kênh: không có chữ hay nhãn báo AI trên thumbnail). ' if thumb else
                      'Ảnh ĐẦU TIÊN là ảnh AI cần duyệt; các ảnh sau là ảnh tham chiếu thật (ground truth). ')
                   + f"Loại: {v.get('kind')}; năm của cảnh: {v.get('year', '?')}; mô tả: {str(v.get('prompt', ''))[:1200]}\n\n"
                   f'LUẬT:\n{R}\n\nCÁCH LÀM: (1) liệt kê mọi vật nhìn thấy; (2) với từng vật hỏi: có đúng thời đại và đúng tham chiếu '
                   'không, có bịa chi tiết không; (3) có gương mặt nhận diện được của người thật, chữ rác, logo, watermark không; '
                   '(4) looks_photo = ảnh có dễ bị nhầm là ảnh chụp thật không. '
-                  + ('' if thumb else 'Nhãn "KI-Illustration" do khung dựng gắn lúc render: KHÔNG trừ điểm vì ảnh chưa có nhãn. '
-                     '(5) Nếu ảnh AI gần như chép lại một ảnh tham chiếu thật (cùng góc, cùng bố cục, cùng vật): LOẠI, ghi '
+                  + ('' if thumb else ('Nhãn "KI-Illustration" do khung dựng gắn lúc render (chỉ tập E001): KHÔNG trừ điểm vì ảnh chưa có nhãn. ' if rz.ai_label_legacy(ep) else 'Từ E002 trên hình KHÔNG có nhãn báo AI (hiến pháp 4.8): không đòi nhãn, ảnh có chữ báo AI là lỗi. ')
+                     + '(5) Nếu ảnh AI gần như chép lại một ảnh tham chiếu thật (cùng góc, cùng bố cục, cùng vật): LOẠI, ghi '
                      '"dùng thẳng ảnh thật thay ảnh AI" (luật tư liệu trước). ')
                   + 'LOẠI khi chắc chắn sai. note tiếng Việt, ngắn, kèm cách sửa prompt.')
         try:
@@ -215,7 +215,7 @@ def do_asset(a, ep, thumb=False):
             continue
         note = r['note'].replace('|', '/').replace('\n', ' ')
         if not thumb and v.get('kind') == 'illustration' and r['looks_photo']:
-            r['verdict'], note = 'LOẠI', note + ' | ảnh khai "illustration" nhưng trông như ảnh thật: đổi sang photoreal (có nhãn) hoặc làm lại kiểu minh họa'
+            r['verdict'], note = 'LOẠI', note + ' | ảnh khai "illustration" nhưng trông như ảnh thật: đổi sang photoreal (để người đăng bật ô nhãn YouTube; E001 còn nhãn trên hình) hoặc làm lại kiểu minh họa'
         rows.append(f"| {k}.png@{h} | {r['verdict']} | {note} [{MODEL}] |")
         if r['verdict'] != 'ĐẠT':
             bad.append(k)

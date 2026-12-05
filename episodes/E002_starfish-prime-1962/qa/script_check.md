@@ -1,9 +1,8 @@
 # Kiểm kịch bản bằng máy (A.9)
 
-Kết luận: **KHÔNG ĐẠT** (1 lỗi chặn, 0 cảnh báo)
+Kết luận: **ĐẠT** (0 lỗi chặn, 0 cảnh báo)
 
 ## Lỗi chặn
-- thiếu câu nói rõ giọng tổng hợp trong khoảng 90 giây đầu (hiến pháp Điều 3 mục 9)
 
 ## Cảnh báo
 

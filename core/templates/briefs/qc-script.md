@@ -6,5 +6,5 @@ Máy đã chạy A.9 (qa/script_check.md). Bạn chấm phần máy không thẩ
 4. Đạo đức: tôn trọng người chết (không tả chi tiết thi thể, không phát băng tử nạn); đề dính Quốc xã có phê phán rõ.
 5. Tiếng Đức: tự nhiên với người Đức, ngữ pháp, giống danh từ, câu quá dài khó đọc thành tiếng, từ/viết tắt TTS dễ đọc sai (đề xuất mục cho core/lexicon.yaml).
 6. Điều mới: tập có góc kể, nhân chứng hoặc tư liệu khác video tiếng Đức dẫn đầu cùng đề (theo brief.md).
-7. Câu nói rõ giọng tổng hợp và ảnh AI trong 90 giây đầu nghe tự nhiên, không gượng.
+7. Minh bạch AI: lời đọc KHÔNG có câu nào báo AI (giọng tổng hợp, ảnh AI) (hiến pháp 4.8 Điều 3 mục 9, từ E002; E001 theo luật cũ). Có câu như vậy là lỗi.
 Định dạng: bảng | Dòng/câu | Mức | Lỗi | Sửa thành (tiếng Đức) |. Thang điểm docs/qc-checklist.md mục "Kịch bản". Dòng cuối đúng dạng KẾT LUẬN.

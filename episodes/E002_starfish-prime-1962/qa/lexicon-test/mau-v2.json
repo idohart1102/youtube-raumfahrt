@@ -1,0 +1,42 @@
+[
+ {
+  "n": 1,
+  "term": "TRAAC / Transit 4B",
+  "sentence": "Und zwei amerikanische Satelliten, TRAAC und Transit 4B.",
+  "sent_to_tts": "Und zwei amerikanische Satelliten, Träck und Transit vier Be.",
+  "start": 0.0,
+  "end": 5.4
+ },
+ {
+  "n": 2,
+  "term": "Kwajalein",
+  "sentence": "In der anderen Richtung, 2.600 Kilometer westlich von Johnston, steht ein Beobachter auf dem Atoll Kwajalein.",
+  "sent_to_tts": "In der anderen Richtung, 2.600 Kilometer westlich von Johnston, steht ein Beobachter auf dem Atoll Kwadschalin.",
+  "start": 6.9,
+  "end": 15.0
+ },
+ {
+  "n": 3,
+  "term": "Kauai / Hawaiis",
+  "sentence": "Die Insel Kauai ist telefonisch vom Rest Hawaiis abgeschnitten.",
+  "sent_to_tts": "Die Insel Kau-ai ist telefonisch vom Rest Hawaiis abgeschnitten.",
+  "start": 16.5,
+  "end": 21.3
+ },
+ {
+  "n": 4,
+  "term": "Samuel und Ruth Neff (câu 1)",
+  "sentence": "In einer kleinen Messstation bei Christchurch sitzen Samuel und Ruth Neff.",
+  "sent_to_tts": "In einer kleinen Messstation bei Christchurch sitzen Sämjuel und Ruth Neff.",
+  "start": 22.8,
+  "end": 28.0
+ },
+ {
+  "n": 5,
+  "term": "Samuel und Ruth Neff (câu 2)",
+  "sentence": "Das Ehepaar Samuel und Ruth Neff betreut ein Fotometer.",
+  "sent_to_tts": "Das Ehepaar Sämjuel und Ruth Neff betreut ein Fotometer.",
+  "start": 29.5,
+  "end": 34.3
+ }
+]

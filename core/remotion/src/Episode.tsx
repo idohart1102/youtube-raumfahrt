@@ -59,7 +59,7 @@ export const Episode: React.FC<EpisodeProps> = (ep) => {
         </AbsoluteFill>
       ) : null}
 
-      {scene?.label === 'ki' ? <KiLabel /> : null}
+      {ep.legacyAiLabel && scene?.label === 'ki' ? <KiLabel /> : null}
       <CornerLabels lines={corner} top={inOTon} />
 
       {ep.chapters.map((c) => {

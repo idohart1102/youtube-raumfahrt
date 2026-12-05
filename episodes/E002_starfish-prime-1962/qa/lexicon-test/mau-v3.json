@@ -1,0 +1,34 @@
+[
+ {
+  "n": 1,
+  "term": "TRAAC / Transit 4B",
+  "sentence": "Und zwei amerikanische Satelliten, TRAAC und Transit 4B.",
+  "sent_to_tts": "Und zwei amerikanische Satelliten, Träck und Transit vier Beh.",
+  "start": 0.0,
+  "end": 5.1
+ },
+ {
+  "n": 2,
+  "term": "Kauai / Hawaiis",
+  "sentence": "Die Insel Kauai ist telefonisch vom Rest Hawaiis abgeschnitten.",
+  "sent_to_tts": "Die Insel Kau-a-i ist telefonisch vom Rest Hawaiis abgeschnitten.",
+  "start": 6.6,
+  "end": 11.5
+ },
+ {
+  "n": 3,
+  "term": "Samuel und Ruth Neff (câu 1)",
+  "sentence": "In einer kleinen Messstation bei Christchurch sitzen Samuel und Ruth Neff.",
+  "sent_to_tts": "In einer kleinen Messstation bei Christchurch sitzen Sämjuel und Rut Neff.",
+  "start": 13.0,
+  "end": 18.4
+ },
+ {
+  "n": 4,
+  "term": "Samuel und Ruth Neff (câu 2)",
+  "sentence": "Das Ehepaar Samuel und Ruth Neff betreut ein Fotometer.",
+  "sent_to_tts": "Das Ehepaar Sämjuel und Rut Neff betreut ein Fotometer.",
+  "start": 19.9,
+  "end": 24.4
+ }
+]

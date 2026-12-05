@@ -36,6 +36,16 @@ CFG = yaml.safe_load((CORE / 'config.yaml').read_text(encoding='utf-8'))
 
 
 # ---------- tập ----------
+AI_LABEL_LAST_LEGACY = 1  # E001 giữ nhãn KI-Illustration và câu báo AI; từ E002 không báo AI trong nội dung (Sếp chốt 2026-12-05)
+
+
+def ai_label_legacy(ep: Path) -> bool:
+    """True nếu tập thuộc luật cũ (E001): còn nhãn KI-Illustration trên hình và câu nói rõ giọng tổng hợp/ảnh AI.
+    Từ E002 (hiến pháp 4.8 Điều 3 mục 9): lời đọc, chữ và nhãn trên hình không có câu hay nhãn nào báo AI; chỉ ghi ở mô tả."""
+    m = re.match(r'E(\d{3})', Path(ep).name)
+    return bool(m) and int(m.group(1)) <= AI_LABEL_LAST_LEGACY
+
+
 def episode_dir(arg: str | Path) -> Path:
     """Nhận E001, E001_slug hoặc đường dẫn; trả thư mục tập."""
     p = Path(arg)
@@ -112,6 +122,7 @@ def now() -> str:
 # Mỗi dòng: {ts, gate, round, verdict: ĐẠT|KHÔNG ĐẠT|LỖI, score?, by, out, out_sha, note}
 # Chỉ script chấm (gemini_run.py, gpt_review.py, script/plan/meta check) ghi dòng này. Người làm không tự ghi ĐẠT.
 NO_OVERRIDE = ('script', 'voice', 'chapter', 'final', 'thumbnail-vidiq')  # 4 cổng Neon High: quá trần thì can_sep → Sếp, không có ngoại lệ
+BY_SEP = 'sep (chủ kênh)'  # ngoại lệ cổng Neon High chỉ bằng quyết định của Sếp (status.py override --by sep), gắn đúng một bản
 
 
 def gate_log(ep: Path, gate: str, verdict: str, by: str, out: Path | None = None, score=None, note: str = '', rnd=None,
@@ -181,17 +192,21 @@ def _record_valid(ep: Path, g: dict) -> str:
 
 def gate_state(ep: Path, gate: str, in_sha: str | None = None) -> tuple[bool, str]:
     """(ĐẠT?, lý do). ĐẠT khi lượt chấm hợp lệ cuối cùng ĐẠT và chấm đúng bản hiện tại (in_sha);
-    hoặc Opus ghi ngoại lệ SAU lượt chấm cuối, cho đúng bản hiện tại (không áp cho 4 cổng Neon High)."""
+    hoặc Opus ghi ngoại lệ SAU lượt chấm cuối, cho đúng bản hiện tại (không áp cho 4 cổng Neon High);
+    hoặc Sếp quyết ngoại lệ (BY_SEP) cho đúng cổng đó và đúng bản đã chấm (in_sha bắt buộc khớp)."""
     G = gates(ep)
     idx_last, last = -1, None
     for k, g in enumerate(G):
         if g['gate'] == gate and g['verdict'] != 'LỖI' and not _record_valid(ep, g):
             idx_last, last = k, g
     ov = [(k, g) for k, g in enumerate(G) if g['gate'] == f'override:{gate}']
-    if ov and gate.split(':')[0] not in NO_OVERRIDE:
+    if ov:
         k, o = ov[-1]
-        if k > idx_last and (not in_sha or o.get('in_sha') == in_sha):
-            return True, 'ngoại lệ Opus'
+        if gate.split(':')[0] not in NO_OVERRIDE:
+            if k > idx_last and (not in_sha or o.get('in_sha') == in_sha):
+                return True, 'ngoại lệ Opus'
+        elif o.get('by') == BY_SEP and k > idx_last and in_sha and o.get('in_sha') == in_sha:
+            return True, 'ngoại lệ Sếp quyết'
     if last is None:
         bad = [g for g in G if g['gate'] == gate and _record_valid(ep, g)]
         return False, ('bản ghi không hợp lệ: ' + _record_valid(ep, bad[-1])) if bad else 'chưa chấm'

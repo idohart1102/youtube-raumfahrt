@@ -3,7 +3,7 @@
   .venv/bin/python core/scripts/script_check.py E001
 Ghi qa/script_check.md và một dòng cổng 'script-machine' vào qa/gates.jsonl.
 LỖI chặn (phải sửa trước khi gửi Neon High): khuôn câu đối thủ, câu sáo cấm, xưng "Sie", đơn vị Mỹ, thiếu câu nói rõ
-giọng tổng hợp/ảnh AI trong 90 giây đầu, xin đăng ký trong 2 phút đầu, mở bằng lời chào, [O-TON] chưa khai, độ dài lệch nhóm.
+câu báo AI (E001: thiếu câu nói rõ giọng tổng hợp/ảnh AI trong 90 giây đầu; từ E002: CÓ câu báo AI trong lời), xin đăng ký trong 2 phút đầu, mở bằng lời chào, [O-TON] chưa khai, độ dài lệch nhóm.
 Số đo (độ dài câu, câu hỏi, từ rẽ) chỉ để soát, không chấm điểm.
 """
 import argparse
@@ -91,17 +91,22 @@ def main():
         if re.search(SIE, s) and not re.search(r'„[^“]*\b(Sie|Ihnen)\b[^“]*“', s):
             warns.append(f'nghi xưng "Sie" (A.1 mục 2), xem lại nếu không phải đại từ "họ/cô ấy": "{s[:90]}"')
     head = ' '.join(first90)
-    if not re.search(DISCLOSE_VOICE, head, re.I):
-        errs.append('thiếu câu nói rõ giọng tổng hợp trong khoảng 90 giây đầu (hiến pháp Điều 3 mục 9)')
-    if not re.search(DISCLOSE_AI, head, re.I) and rz.load_yaml(ep / 'images.yaml'):
-        errs.append('tập có ảnh AI nhưng 90 giây đầu chưa nói rõ có dùng ảnh AI')
+    if rz.ai_label_legacy(ep):  # E001: luật cũ, phải nói rõ trong 90 giây đầu
+        if not re.search(DISCLOSE_VOICE, head, re.I):
+            errs.append('thiếu câu nói rõ giọng tổng hợp trong khoảng 90 giây đầu (hiến pháp Điều 3 mục 9, luật E001)')
+        if not re.search(DISCLOSE_AI, head, re.I) and rz.load_yaml(ep / 'images.yaml'):
+            errs.append('tập có ảnh AI nhưng 90 giây đầu chưa nói rõ có dùng ảnh AI (luật E001)')
+    else:  # từ E002: không câu nào báo AI trong lời đọc (hiến pháp 4.8 Điều 3 mục 9)
+        for s in allsent:
+            if re.search(DISCLOSE_VOICE, s, re.I) or re.search(DISCLOSE_AI, s, re.I):
+                errs.append(f'lời đọc có câu báo AI, từ E002 chỉ ghi ở mô tả (hiến pháp 4.8 Điều 3 mục 9): "{s[:90]}"')
     if re.search(SUBSCRIBE, ' '.join(first120), re.I):
         errs.append('xin đăng ký/like trong 2 phút đầu (A.1 mục 1)')
     if allsent and re.search(GREETING, allsent[0], re.I):
         errs.append(f'câu đầu là lời chào (A.1 mục 6): "{allsent[0][:60]}"')
     ihr = len(re.findall(r'\b(ihr|euch|euer|eure[mnrs]?)\b', low))
     if ihr > 6:
-        warns.append(f'gọi "ihr/euch" {ihr} lần; sổ tay khuyên 1-3 lần mỗi tập (tính cả câu nói rõ giọng tổng hợp)')
+        warns.append(f'gọi "ihr/euch" {ihr} lần; sổ tay khuyên 1-3 lần mỗi tập ')
 
     st = rz.status(ep)
     grp = st.get('length_group') or ''

@@ -62,13 +62,15 @@ def main():
         yr = c.get('year')
         if src and yr and src.get('year') and int(src['year']) != int(yr) and s.get('label') != 'symbolbild' and not s.get('caption'):
             E.append(f"{s['id']}: tư liệu năm {src['year']} cho sự kiện năm {yr} mà không có nhãn Symbolbild hay nhãn thời điểm (Điều 3 mục 3)")
+        if s.get('label') == 'ki' and not rz.ai_label_legacy(ep):
+            E.append(f"{s['id']}: từ E002 không có nhãn KI-Illustration hay nhãn báo AI trên hình (hiến pháp 4.8 Điều 3 mục 9)")
         if s['kind'] == 'ai':
             i = imgs.get(c['src'])
             if not i:
                 E.append(f"{s['id']}: cảnh ai nhưng {c['src']} không khai trong images.yaml")
             elif i.get('kind') == 'photoreal':
-                if s.get('label') != 'ki':
-                    E.append(f"{s['id']}: ảnh AI trông như thật phải có nhãn KI-Illustration")
+                if rz.ai_label_legacy(ep) and s.get('label') != 'ki':
+                    E.append(f"{s['id']}: ảnh AI trông như thật phải có nhãn KI-Illustration (luật E001)")
                 if not i.get('refs'):
                     E.append(f"{c['src']}: ảnh AI trông như thật phải có ảnh tham chiếu thật (refs), Sếp chốt 2026-12-05")
         d = min(s['end'], content_end) - s['start']

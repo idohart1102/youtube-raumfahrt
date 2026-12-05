@@ -9,7 +9,7 @@
 
 ---
 Câu đầu đặt người xem vào giữa một cảnh.
-Câu nói rõ giọng tổng hợp và ảnh AI nằm trong khoảng 90 giây đầu (gọi "ihr").
+Không có câu nào báo AI (giọng tổng hợp, ảnh AI) trong lời đọc: chỉ ghi ở mô tả (hiến pháp 4.8 Điều 3 mục 9).
 
 [KAPITEL: Tên chương 1]
 Mỗi câu một dòng.

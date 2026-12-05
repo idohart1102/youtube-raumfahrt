@@ -249,8 +249,10 @@ def main():
             ref = s.get('src') or s.get('img')
             if ref in imgs:
                 out['src'] = f"img/{ref}.png"
-                if imgs[ref].get('kind') == 'photoreal':
-                    label = 'ki'
+                if imgs[ref].get('kind') == 'photoreal' and rz.ai_label_legacy(ep):
+                    label = 'ki'  # chỉ E001; từ E002 không nhãn báo AI trên hình (hiến pháp 4.8 Điều 3 mục 9)
+                elif label == 'ki' and not rz.ai_label_legacy(ep):
+                    label = None
             elif ref in foot:
                 out['src'] = f"img/{ref}{rz.Path(foot[ref]['file']).suffix.lower()}"
             else:
@@ -293,12 +295,12 @@ def main():
     ep_otons = [{'start': o['start'], 'dur': o['dur'], 'sub': o['sub'], 'who': o.get('who', '')} for o in tl['otons'].values()]
 
     lines = sorted({f"{f.get('credit') or f.get('archive')}" for f in foot.values() if f.get('credit') or f.get('archive')})
-    # Không có chữ báo giọng tổng hợp/AI trên hình (hiến pháp Điều 3 mục 9): việc đó nói bằng lời và ghi trong mô tả
+    # Không có chữ báo giọng tổng hợp/AI trên hình (hiến pháp Điều 3 mục 9): từ E002 chỉ ghi trong mô tả video
     src_lines = ['QUELLEN'] + [f'Bild- und Tonmaterial: {x}' for x in lines] + \
         ['Musik: YouTube Audio Library', 'Vollständige Quellen in der Videobeschreibung']
     episode = {
         'episode': rz.code_of(ep), 'skin': rz.status(ep).get('skin') or 'raumzeugen', 'fps': rz.CFG['render']['fps'], 'width': rz.CFG['render']['width'],
-        'height': rz.CFG['render']['height'], 'duration': duration,
+        'height': rz.CFG['render']['height'], 'duration': duration, 'legacyAiLabel': rz.ai_label_legacy(ep),
         'scenes': [{k: v for k, v in s.items() if not k.startswith('_')} for s in scenes],
         'chapters': [{'id': c['id'], 'num': c['num'], 'title': c['title'], 'start': c['start'], 'titleDur': T['chapter_title_dur']}
                      for c in chs if c['num'] > 0],

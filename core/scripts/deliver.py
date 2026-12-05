@@ -7,7 +7,8 @@
 
 - Chỉ chạy khi qa/signoff.json có và sha khớp bản cuối, metadata, phụ đề, thumbnail hiện tại (chống giao bản chưa chốt).
 - Đích: rclone `<drive.remote>:<drive.kho>/<Mã> - <Tiêu đề chính>/` (config.yaml). Không tạo link công khai.
-- Tên video: `<Mã> - <Tiêu đề chính>.mp4` (bỏ ký tự cấm \\ / : * ? " < > |).
+- Tên video: `<Tiêu đề chính>.mp4`, giống tiêu đề (Sếp yêu cầu 2026-12-05): dấu ":" đổi thành " –", bỏ ký tự cấm \\ / * ? " < > |.
+  Tên thật ghi vào cột Ghi chú của docs/kho.md.
 - Sau khi giao: ghi đoạn tư liệu đã dùng vào docs/footage-used.tsv (máy lọc trùng cho tập sau), purge_at = giờ giao + 12 giờ.
 - Xóa media: mọi file mp4/mov/mp3/wav/png/jpg/webp + build/ + media/ của tập; giữ file chữ (md, yaml, json, srt) để còn sổ sách.
 """
@@ -30,7 +31,10 @@ MEDIA = {'.mp4', '.mov', '.mp3', '.wav', '.png', '.jpg', '.jpeg', '.webp', '.m4a
 def title_of(ep):
     md = (ep / 'goi-dang' / 'metadata.md').read_text(encoding='utf-8')
     m = re.search(r'^\|\s*1\s*\|\s*([^|]+?)\s*\|', md, re.M)
-    return re.sub(r'[\\/:*?"<>|]', '', m.group(1)).strip() if m else rz.code_of(ep)
+    if not m:
+        return rz.code_of(ep)
+    t = re.sub(r'\s*:\s*', ' – ', m.group(1).strip())
+    return re.sub(r'[\\/*?"<>|]', '', t).strip()
 
 
 def lsjson(dest):
@@ -38,6 +42,14 @@ def lsjson(dest):
     if r.returncode != 0:
         return None
     return {x['Name']: x['Size'] for x in json.loads(r.stdout)}
+
+
+def file_ids(dest):
+    r = subprocess.run(['rclone', 'lsjson', dest], capture_output=True, text=True)
+    try:
+        return {x['Name']: x.get('ID') for x in json.loads(r.stdout)}
+    except Exception:  # noqa: BLE001
+        return {}
 
 
 def kho_update(code, **cells):
@@ -113,7 +125,8 @@ def deliver(a):
     check_signoff(ep)
     code, title = rz.code_of(ep), title_of(ep)
     dest = f"{D['remote']}:{D['kho']}/{code} - {title}"
-    plan = [(ep / 'render' / 'final.mp4', f'{code} - {title}.mp4'), (ep / 'goi-dang' / 'metadata.md', f'{code}_metadata.md'),
+    video = f'{title}.mp4'
+    plan = [(ep / 'render' / 'final.mp4', video), (ep / 'goi-dang' / 'metadata.md', f'{code}_metadata.md'),
             (ep / 'goi-dang' / 'de.srt', f'{code}_de.srt'), (ep / 'goi-dang' / 'chapters.txt', f'{code}_kapitel.txt')]
     plan += [(p, f'{code}_thumb_{p.name}') for p in rz.thumbs(ep)]
     plan += [(ep / 'footage.yaml', f'{code}_quellen.yaml'), (ep / 'goi-dang' / 'preview.png', f'{code}_chot-mat.png')]
@@ -139,17 +152,21 @@ def deliver(a):
     if bad:
         sys.exit(f'dung lượng trên Drive không khớp: {bad}')
     url = drive_url(dest)
+    vids = file_ids(dest)
+    video_url = f"https://drive.google.com/file/d/{vids[video]}/view" if vids.get(video) else ''
     record_music(ep)
     purge = (dt.datetime.now() + dt.timedelta(hours=D['purge_hours'])).isoformat(timespec='minutes')
-    st = rz.set_status(ep, drive_link=dest, drive_url=url, purge_at=purge, step='trong-kho')
+    st = rz.set_status(ep, drive_link=dest, drive_url=url, drive_video=video, drive_video_url=video_url, purge_at=purge,
+                       step='trong-kho')
     dur = st.get('duration_s') or 0
     kho_update(code, **{'Nhóm độ dài': st.get('length_group') or '', 'Thời lượng': f'{int(dur) // 60}:{int(dur) % 60:02d}',
-                        'Ngày xong': rz.now()[:10], 'Trạng thái': 'trong kho', 'Link Drive': url or dest})
+                        'Ngày xong': rz.now()[:10], 'Trạng thái': 'trong kho', 'Link Drive': url or dest,
+                        'Ghi chú': f'Video: {video}' + (f' ({video_url})' if video_url else '')})
     record_footage(ep)
     for d in ('qa/runs', 'qa/chapters', 'qa/review', 'build/chunks'):
         shutil.rmtree(ep / d, ignore_errors=True)
     rz.log(ep, f'giao kho {dest}; xóa media trên máy sau {purge}')
-    print(f'đã giao {len(plan)} file → {url or dest}; hẹn xóa media {purge}')
+    print(f'đã giao {len(plan)} file → {url or dest}; video: {video} {video_url}; hẹn xóa media {purge}')
 
 
 def purge(a):
