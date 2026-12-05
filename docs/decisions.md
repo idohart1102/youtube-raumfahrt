@@ -192,6 +192,11 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   - Đã sửa: luật cứng 3 (`AGENTS.md`), hiến pháp 4.9 (Điều 3 mục 4, bảng Điều 9 dòng 4), `pipeline.md`, sổ tay 1.15, `card-rules.md`, `bo-ao.md`, `review-brief.md`, `channel-page.md`, skill `dung-tap`; core/ (`rz.py`, `timeline.py`, `plan_lint.py`, `contact_sheet.py`, `gpt_review.py`, briefs `qc-chapter`, `builder-p2`, mẫu `footage.yaml`, Remotion `Episode.tsx`, `types.ts`, `Root.tsx`, `Labels.tsx`).
   - Thumbnail (MrBeast chốt cùng ngày): bỏ luôn nhãn "Symbolbild" ở góc thumbnail cho tập mới, `title-thumbnail-rules.md` v4.6. Thumbnail vẫn không được gây hiểu nhầm: ảnh nền khác sự kiện chỉ dùng khi chữ trên thumbnail không khẳng định đó là chính sự kiện. `render_thumb.py` từ chối góc "Symbolbild". T1b của E002 là khung phim thật của Starfish, không bị ảnh hưởng.
 
+- 2026-12-05: **Sếp duyệt phương án luồng sản xuất v2** (`research/pipeline-v2-proposal.md`, 3 vòng QC Fable 5.2; MrBeast chuyển lời).
+  - Duyệt đề + tiêu đề theo lô 2 lần/tuần. Việc đăng Sếp tự quyết, không đưa vào luồng.
+  - Áp đợt 1 ngay, dùng được cho E002. Phần 1 và 2 đã áp (bộ máy bản 5, `docs/pipeline.md` mục 9): thử tên trước khi tạo giọng, danh sách tên đã duyệt cho người chấm, máy bắt lỗi vặt trước người chấm, chấm chương lại có phạm vi với sàn 80 (siết 85 khi bản cuối lượt 1 của tập luồng mới gần nhất dưới 85), bảng quyết định soạn sẵn `core/policy.yaml`.
+  - Phần 3 của đợt 1 (bảng phủ tư liệu có người chấm, so độ giống kịch bản, tiếng gốc trong 6 phút đầu, đo thời gian và chi phí, phiếu đề theo lô) làm đợt sau.
+
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library. Phải xong trước tập thật đầu tiên.
 - Logo và banner làm lại; tên các kênh 2-3 và bộ áo của chúng.

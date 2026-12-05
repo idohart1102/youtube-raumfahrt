@@ -45,6 +45,7 @@ export type Scene = {
   kind: 'clip' | 'still' | 'doc' | 'ai' | 'sabaan' | 'black';
   src?: string; // clip: clips/<id>.mp4 (đã cắt sẵn, đúng độ dài, 1920x1080, 30 fps, không tiếng); still/doc/ai: img/...
   motion?: 'in' | 'out' | 'left' | 'right' | 'none'; // máy quay chậm trên ảnh tĩnh (mặc định 'in')
+  anchor?: {x: number; y: number}; // ảnh tĩnh: phần ảnh giữ lại khi phủ kín khung (0..1, mặc định giữa); plan_lint gợi ý để không cắt mặt
   focus?: {at: number; x: number; y: number; scale: number}; // doc: đẩy vào một điểm lúc 'at'
   label?: LabelKind; // 'symbolbild' = "Symbolbild" góc dưới trái, CHỈ vẽ khi Episode.legacySymbolbild (E001); 'ki' = "KI-Illustration" góc trên phải, CHỈ vẽ khi Episode.legacyAiLabel (E001)
   caption?: string; // nhãn thời điểm/nguồn nhỏ góc dưới trái, ví dụ "Foto: 17. April 1970"

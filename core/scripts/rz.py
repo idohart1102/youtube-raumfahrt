@@ -148,7 +148,8 @@ def gate_log(ep: Path, gate: str, verdict: str, by: str, out: Path | None = None
         cap += int((status(ep).get('cap_bonus') or {}).get(gate, 0))  # Sếp gỡ can_sep: thêm 1 lượt cho cổng đó
     if verdict == 'KHÔNG ĐẠT' and cap and rnd >= cap:
         set_status(ep, can_sep=True, can_sep_reason=f'{gate} quá trần {cap} lượt chấm')
-        print(f'DỪNG: {gate} đã {rnd}/{cap} lượt không đạt → can_sep: true, báo Sếp.')
+        print(f'DỪNG: {gate} đã {rnd}/{cap} lượt không đạt → can_sep: true. Xem bảng soạn sẵn: status.py policy {code_of(ep)}; '
+              'ngoài bảng thì báo MrBeast.')
     return rec
 
 
@@ -175,7 +176,7 @@ def allowed_by(gate: str):
         'script': [m['gemini_high']], 'voice': [m['gemini_high']], 'chapter': [m['gemini_high']], 'final': [m['gemini_high']],
         'facts': [m['gemini_med'], m['carbon']], 'promise': [m['gemini_med'], m['carbon']], 'package': [m['gemini_med'], m['carbon']],
         'thumbnail': [m['carbon']], 'asset': [m['gpt_review']], 'thumbnail-gpt': [m['gpt_review']],
-        'thumbnail-vidiq': ['vidIQ (Sonnet)'], 'vs-reference': [m['gemini_high']],
+        'thumbnail-vidiq': ['vidIQ (Sonnet)'], 'vs-reference': [m['gemini_high']], 'lexicon': [m['gemini_high']],
     }.get(g, [])
 
 

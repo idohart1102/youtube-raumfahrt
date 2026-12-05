@@ -10,6 +10,7 @@ voice:
   speed: 1.0
   min_match: 0.95        # khớp chữ Whisper với lời đọc; tên riêng, số, năm phải khớp 100%
   words_per_min: 130     # đo ở bài thử 2026-12-04 (135 chữ / 62,3 giây), gồm khoảng nghỉ trong đoạn
+  audition_from: 3       # từ E003 bắt buộc thử tên (voice.py --audition) trước khi tạo giọng cả tập (bộ máy bản 5)
 
 timeline:
   lead_in: 0.8           # giây trước câu đầu
@@ -57,7 +58,10 @@ caps:          # trần vòng (bộ máy bản 4, mục 6)
 pass:
   final_min: 85     # điểm tối thiểu bản cuối, 0 lỗi nặng
   final_goal: 90
-  chapter_min: 85
+  chapter_min: 85            # lượt chấm chương đầu (toàn chương)
+  chapter_scoped_min: 80     # sàn lượt chấm lại có phạm vi (Sếp duyệt phương án v2, 2026-12-05)
+  chapter_deferred_max: 3    # số lỗi "nhẹ-hoãn" tối đa mỗi chương ở lượt có phạm vi
+  scope_from: E002           # tập luồng mới: bản cuối lượt 1 của tập gần nhất dưới final_min thì sàn có phạm vi siết về chapter_min
 
 drive:
   remote: youtube-drive

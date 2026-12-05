@@ -6,14 +6,20 @@ description: Bước 4a của Raumzeugen - tạo giọng Konrad theo đoạn, m�
 # Giọng Konrad
 Thông số: `core/config.yaml` mục voice, căn cứ ở `docs/voice-konrad.md`. Gọi qua `platform/tts`, không có API key trong dự án. Mỗi lần tạo tốn credit.
 
+0. **Thử tên trước** (bộ máy bản 5, bắt buộc từ E003; E002 dùng được nếu còn tạo giọng mới):
+   - Opus đọc kịch bản, ghi tên lạ (người, nơi, tàu, từ tiếng Anh, viết tắt) vào `qa/lexicon-test/terms.txt`, mỗi dòng một tên (rỗng nếu không có). Máy gợi ý thêm ở `qa/lexicon-test/goi-y.md`.
+   - `voice.py <mã> --audition`: máy lấy tên trong terms.txt cộng khóa từ điển, viết tắt, chữ trộn số; bỏ tên đã có trong `core/lexicon-heard.yaml` đúng cách đọc hiện tại; TTS mỗi tên một câu của kịch bản, nối thành `qa/lexicon-test/v<N>/thu.mp3`; tự gọi Neon High nghe mù (`gemini_run.py --role qc-lexicon`, cổng `lexicon`). Tên ĐÚNG tự vào sổ đã nghe.
+   - Tên SAI: sửa mục chung trong `core/lexicon.yaml` theo đề xuất trong `qa/qc-lexicon_v<N>.md` (tránh ei, th, aw, Sp-, Hj-), rồi `--audition` lại (chỉ thử tên còn thiếu). Lượt nghe tốn vài trăm ký tự.
+   - Còn tên chưa đạt thì `voice.py` không tạo giọng cả tập (trừ `--skip-audition "lý do"`, ghi log.md).
 1. `voice.py <mã>`:
    - Tạo các đoạn mới hoặc đã đổi chữ (có cache), căn chữ bằng Whisper, so với chữ gốc.
    - Kết quả ở `qa/voice_check.md`, có danh sách nghi.
    - Đoạn khớp dưới 85% thì máy tự tạo lại 1 lần.
    - Trạng thái "uncertain" của TTS: báo MrBeast, không tự gửi lại.
-2. **Cổng giọng (Neon High, tối đa 2 vòng)**: `gemini_run.py --role qc-voice <mã>`. Nghe toàn bộ, soi danh sách nghi, ghi lỗi theo đoạn.
+2. **Cổng giọng (Neon High, tối đa 2 vòng)**: `gemini_run.py --role qc-voice <mã>`. Nghe toàn bộ, soi danh sách nghi, ghi lỗi theo đoạn. Máy tự lập `qa/lexicon_ok.md` (tên đã duyệt cách đọc) cho người chấm giọng, chương, bản cuối: không chê lại cách đọc đã duyệt.
+   - Quá trần: `status.py policy <mã>` xem bảng soạn sẵn (`core/policy.yaml`: `giong-ten`, `giong-ngau-nhien`); áp bằng `status.py resume <mã> --policy <mục> --reason "..."`. Ngoài bảng thì báo MrBeast.
 3. **Sửa**:
-   - Lỗi đọc tên hoặc viết tắt: thêm vào `core/lexicon.yaml`, rồi `voice.py <mã> --redo <đoạn>`.
+   - Lỗi đọc tên hoặc viết tắt: sửa mục chung trong `core/lexicon.yaml`, thử lại bằng `voice.py <mã> --audition --terms "<tên>"`, rồi `voice.py <mã> --redo <mọi đoạn có tên đó>` một lượt (sổ lỗi 34).
    - Lỗi ngẫu nhiên (lặp, nuốt chữ): `--redo <đoạn>`.
    - Không tạo lại cả tập.
 4. Ghi lỗi đọc mới vào `docs/error-log.md`.

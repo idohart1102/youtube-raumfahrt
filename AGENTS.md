@@ -23,7 +23,7 @@
 - Nội dung video (kịch bản, tiêu đề, mô tả, thẻ trên hình): tiếng Đức tự nhiên. Mỗi kịch bản có bản lược tiếng Việt (`script.vi.md`) cho Sếp đọc, không chặn tiến độ.
 
 ## Bộ máy sản xuất
-- **Luồng, phân vai model, cổng, lệnh chạy**: `docs/pipeline.md` (bộ máy bản 4 cộng tầng thực thi). **Skill điều phối: `san-xuat-tap`**. Skill từng bước:
+- **Luồng, phân vai model, cổng, lệnh chạy**: `docs/pipeline.md` (bộ máy bản 4 cộng tầng thực thi; đợt 1 bản 5 ở mục 9: thử tên, máy bắt lỗi vặt, chấm chương có phạm vi, bảng quyết định soạn sẵn `core/policy.yaml`). **Skill điều phối: `san-xuat-tap`**. Skill từng bước:
   - `quet-song` → `tu-lieu` → `dong-goi` (giai đoạn 1) → `viet-kich-ban` → `giong` → `dung-tap` → `dong-goi` (giai đoạn 2) → `qc-tap` → `giao-kho` → `dang-tai`.
   - Script ở `core/scripts/`, chạy bằng `.venv/bin/python`. Bộ mẫu dựng dùng chung ở `core/remotion/`. Cấu hình ở `core/config.yaml`. Mỗi tập là một thư mục `episodes/<E001_slug>/`.
 - **Opus 5.5 giữ 7 khâu cốt lõi**: lọc đề, đóng gói giai đoạn 1, brief, kịch bản, kế hoạch cảnh, thumbnail và metadata, chốt cuối.

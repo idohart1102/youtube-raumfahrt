@@ -6,6 +6,9 @@
 - Chép ảnh tĩnh (footage.yaml) và ảnh AI (media/img/<id>.png) vào build/public/img/.
 - Nối tắt font của bộ mẫu vào build/public/fonts.
 - Báo khung đen và đoạn đứng hình trong clip (blackdetect, freezedetect) vào qa/asset_flags.md cho người soi hình.
+- Bộ máy bản 5: soi 0,6 giây đầu và cuối mỗi clip (checks.edges): khung gần trắng, nhảy sáng (mối nối, cháy phim), khung đen,
+  out nét so với giữa clip. Ghi qa/asset_edges.json và phần "Hai đầu clip" của qa/asset_flags.md kèm số giây nên dời điểm vào.
+  --fix-edges: tự dời "in" của các cảnh đó trong edl.json (ghi log.md), rồi phải chạy lại timeline.py, plan_lint.py, prep_assets.py.
 """
 import argparse
 import json
@@ -41,6 +44,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('episode')
     ap.add_argument('--jobs', type=int, default=4)
+    ap.add_argument('--fix-edges', action='store_true', help='dời điểm vào các clip có khung hỏng ở hai đầu (sửa edl.json)')
     a = ap.parse_args()
     ep = rz.episode_dir(a.episode)
     rz.guard(ep)
@@ -125,10 +129,49 @@ def main():
         for c, fl in zip(cuts, ex.map(lambda c: flags(pub / 'clips' / f"{c['id']}.mp4"), cuts)):
             if fl:
                 flag_rows.append(f"| {c['id']} | {c['src']} {c['in']:.1f}s | {'; '.join(fl)} |")
+    import checks  # noqa: PLC0415
+    edge_cache = rz.load_json(b / 'edges.json', {})
+
+    def edge(c):
+        meta = rz.load_json(pub / 'clips' / f"{c['id']}.json", {})
+        h = meta.get('hash')
+        if h and h in edge_cache:
+            return edge_cache[h]
+        r = checks.edges(pub / 'clips' / f"{c['id']}.mp4")
+        if h:
+            edge_cache[h] = r
+        return r
+    with ThreadPoolExecutor(a.jobs) as ex:
+        edge_res = dict(zip([c['id'] for c in cuts], ex.map(edge, cuts)))
+    rz.save_json(b / 'edges.json', edge_cache)
+    bad_edges = {k: v for k, v in edge_res.items() if v}
+    rz.save_json(ep / 'qa' / 'asset_edges.json', bad_edges)
+    edge_rows = [f"| {k} | {e['end']} | {e['kind']} ở {e['t']} s | dời điểm vào {e['shift']:+.2f} s |" for k, v in bad_edges.items() for e in v]
     (ep / 'qa').mkdir(exist_ok=True)
     (ep / 'qa' / 'asset_flags.md').write_text('# Máy lọc clip (khung đen, đứng hình)\n\n| Cảnh | Nguồn | Cờ |\n|---|---|---|\n'
-                                              + '\n'.join(flag_rows) + '\n', encoding='utf-8')
-    print(f'{len(cuts)} clip, {len(need_img)} ảnh; {len(flag_rows)} clip có cờ (qa/asset_flags.md)')
+                                              + '\n'.join(flag_rows) + '\n\n## Hai đầu clip (bộ máy bản 5)\n'
+                                              '| Cảnh | Đầu | Lỗi | Cách sửa |\n|---|---|---|---|\n' + '\n'.join(edge_rows) + '\n', encoding='utf-8')
+    print(f'{len(cuts)} clip, {len(need_img)} ảnh; {len(flag_rows)} clip có cờ, {len(bad_edges)} clip hỏng ở hai đầu (qa/asset_flags.md)')
+    if bad_edges and a.fix_edges:
+        edl = rz.load_json(ep / 'edl.json')
+        done = []
+        for sc in edl['scenes']:
+            v = bad_edges.get(sc['id'])
+            if not v or sc.get('kind') != 'clip':
+                continue
+            heads = [e['shift'] for e in v if e['end'] == 'đầu']
+            tails = [e['shift'] for e in v if e['end'] == 'cuối']
+            shift = max(heads) if heads else min(tails)
+            new_in = round(max(0.0, float(sc['in']) + shift), 2)
+            if new_in != float(sc['in']):
+                done.append(f"{sc['id']} {sc['in']}→{new_in}")
+                sc['in'] = new_in
+        if done:
+            rz.save_json(ep / 'edl.json', edl)
+            rz.log(ep, f"prep_assets --fix-edges: dời điểm vào {len(done)} clip có khung hỏng ở hai đầu ({'; '.join(done)})")
+            raise SystemExit(f"đã dời điểm vào {len(done)} clip trong edl.json: chạy lại timeline.py, plan_lint.py, prep_assets.py")
+    elif bad_edges:
+        print('  → xem qa/asset_flags.md mục "Hai đầu clip"; sửa tay hoặc chạy lại với --fix-edges')
     if errs:
         raise SystemExit('LỖI:\n- ' + '\n- '.join(errs))
     import prune  # noqa: PLC0415  luật cứng 13: dọn clip của cảnh đã bỏ cuối bước chuẩn bị dựng

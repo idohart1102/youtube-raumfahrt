@@ -7,7 +7,7 @@ description: Bước 4b-4e của Raumzeugen - kế hoạch cảnh (edl.json), đ
 Bộ mẫu: `core/remotion/` (bộ áo theo kênh, `docs/bo-ao.md`). Hợp đồng dữ liệu: `core/remotion/src/types.ts`. Cú pháp mốc thời gian: đầu file `core/scripts/timeline.py`.
 
 ## Pha 1 (Opus, rồi đóng phiên)
-1. Viết `edl.json`: mỗi cảnh `{id, at, kind, src|img, in, year, label?, caption?, motion?, focus?, sabaan?}`.
+1. Viết `edl.json`: mỗi cảnh `{id, at, kind, src|img, in, year, caption?, motion?, anchor?, focus?, sabaan?, stand_in?, short_ok?, reuse_ok?}`.
    - `at` neo vào từ trong lời, ví dụ `"ch03_2:Knall"`. Neo vào đầu tiếng gốc thì dùng `"o02"`.
    - `year` là năm của sự kiện lời đang kể. Máy so với năm của tư liệu để đòi nhãn.
    - Thẻ theo `card-rules.md`: mặc định không có thẻ; có thẻ thì mỗi chương tối đa 2, cách nhau ít nhất 30 giây.
@@ -16,11 +16,14 @@ Bộ mẫu: `core/remotion/` (bộ áo theo kênh, `docs/bo-ao.md`). Hợp đồ
    - Tư liệu đứng thay (đúng loại, khác vật hoặc ngày): từ E002 **không nhãn** trên hình; khai `"stand_in": "<năm/vật thật>"` (plan_lint đòi khi năm khác) và giữ lời không khẳng định đó là chính sự kiện. `caption` chỉ cho nhãn thời điểm đúng của chính hình.
    - **6 phút đầu** (bài học E001, sổ lỗi 41, 43): tiếng gốc sớm; mỗi ảnh tĩnh hoặc sa bàn dùng 1 lần cả tập, không dồn ảnh tĩnh ở đoạn mở (tỉ lệ video tính theo từng đoạn 6 phút, không chỉ cả tập).
 2. `HANDOFF.md`: chỗ dùng ảnh AI và lý do, cảnh khó, nhạc theo cú rẽ.
-3. `timeline.py <mã>` rồi `plan_lint.py <mã>` (**lớp chặn 1**). Sửa tới khi ĐẠT.
+   - Cảnh dưới 1,5 giây là lỗi máy (chớp hình); cố ý dựng nhanh thì ghi `short_ok: true`. Clip trên 12 giây, ảnh tĩnh trên 10 giây: cảnh báo.
+   - Ảnh tĩnh có người: `plan_lint` dò mặt (Vision của macOS) và báo khi khung Ken Burns cắt mặt; sửa bằng `anchor: {"x": .., "y": ..}` (0..1, phần ảnh giữ lại) theo gợi ý, `motion: "none"` hoặc ảnh cắt rộng hơn.
+3. `timeline.py <mã>` rồi `plan_lint.py <mã>` (**lớp chặn 1**). Sửa tới khi ĐẠT. Từ bộ máy bản 5 lint còn bắt: hai cảnh từ hai bản sao của cùng cuộn phim (dHash, ghi `reuse_ok` nếu cố ý), thẻ hiện khi tên chương còn trên hình, mặt bị cắt. Lần đầu chạy lâu hơn (tính mã băm hình, có cache trong `media/`).
 
 ## Đường ống máy (0 token Claude)
 4. Ảnh AI (nếu có): `gen_images.py <mã>`, rồi `gpt_review.py asset <mã>`.
 5. `prep_assets.py <mã>`: cắt clip, chép ảnh, nối font, gắn cờ khung đen và đứng hình (`qa/asset_flags.md`).
+   - Máy soi 0,6 giây đầu và cuối mỗi clip (khung trắng, mối nối, khung đen, out nét): mục "Hai đầu clip" trong `qa/asset_flags.md`. `prep_assets.py <mã> --fix-edges` tự dời điểm vào trong `edl.json` (ghi log.md), rồi chạy lại `timeline.py`, `plan_lint.py`, `prep_assets.py`. Làm trước khi gửi ảnh ghép cho GPT.
 6. `contact_sheet.py <mã>`, rồi `gpt_review.py sheet <mã>` (**lớp chặn 2**, GPT 6.2 sol). Cảnh ĐẠT tự vào `qa/sheet_ok.json`.
 
 ## Pha 2 (Neon Med, tối đa 2 vòng ảnh ghép)
@@ -33,8 +36,10 @@ Bộ mẫu: `core/remotion/` (bộ áo theo kênh, `docs/bo-ao.md`). Hợp đồ
 ## Âm thanh và nháp theo chương
 8. `mix_audio.py <mã>`: trộn liền cả tập, master -14 LUFS. Nhạc lấy từ thư viện nhạc (`docs/music-library.md`) hoặc `media/music/`.
 9. `render.py <mã> --chapter chNN` (hoặc `--chapters`): render cảnh còn thiếu hoặc đã đổi, ra `qa/chapters/chNN.mp4`.
-10. **Lớp chặn 3**: `gemini_run.py --role qc-chapter <mã> --chapter chNN` (Neon High, ≥ 85 điểm, 0 lỗi nặng, tối đa 2 vòng sửa mỗi chương).
-    - Sửa cảnh, render lại riêng chương đó, chấm lại.
+10. **Lớp chặn 3**: `gemini_run.py --role qc-chapter <mã> --chapter chNN` (Neon High; lượt đầu ≥ 85 điểm, 0 lỗi nặng; tối đa 2 vòng sửa mỗi chương).
+    - Sửa cảnh (cảnh thay mới qua lại ảnh ghép GPT trước khi render), render lại riêng chương đó, chấm lại.
+    - **Chấm lại có phạm vi** (bộ máy bản 5, tự động khi chương đã có lượt KHÔNG ĐẠT): người chấm nhận báo cáo lượt trước, danh sách cảnh đã đổi theo mã băm và `qa/lexicon_ok.md`; báo lỗi cũ còn hay hết, lỗi ở cảnh đổi và mọi lỗi nặng mới; lỗi nhẹ mới ở cảnh không đổi ghi "nhẹ-hoãn". ĐẠT khi 0 lỗi nặng, điểm ≥ sàn 80 (máy siết về 85 khi tập luồng mới gần nhất có bản cuối lượt 1 dưới 85) và nhẹ-hoãn ≤ 3. `--full` để ép chấm toàn chương. Ghi lỗi nhẹ-hoãn vào `docs/error-log.md` nếu lặp lại.
+    - Quá trần: `status.py policy <mã>` xem bảng soạn sẵn (`core/policy.yaml`); áp được thì `status.py resume <mã> --policy <mục> --reason "đã sửa gì"`; không áp được thì báo MrBeast.
     - Kiểm chương nào ngay khi chương đó xong, không đợi cả tập.
 11. 3 tập đầu: Opus chốt mắt đủ ảnh ghép của mọi chương.
 12. **Dọn** (AGENTS.md luật cứng 13): sau khi ảnh ghép ĐẠT, sau mỗi lượt render lại chương và sau khi chương ĐẠT: `prune.py <mã>` rồi `--apply`. Xóa clip của cảnh đã bỏ, đoạn render cũ khi cảnh đã có bản mới, ảnh AI có `rejected:`, bản sao gửi chấm trong `qa/runs/`. Không đụng cache cảnh đang dùng. Từ 2026-12-05 máy tự chạy `prune.auto` ở cuối `footage.py add/probe`, `voice.py`, `prep_assets.py`, `render.py` (ghi log.md trước khi xóa); vẫn chạy tay khi cần.

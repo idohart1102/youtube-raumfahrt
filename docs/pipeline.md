@@ -1,4 +1,4 @@
-# Bộ máy sản xuất Raumzeugen (bộ máy bản 4 + tầng thực thi)
+# Bộ máy sản xuất Raumzeugen (bộ máy bản 4 + tầng thực thi; đợt 1 của bản 5 ở mục 9)
 Sếp duyệt bản 4 ngày 2026-12-04. Tầng thực thi (script, bộ mẫu dựng, skill) dựng ngày 2026-12-05 theo Sếp giao ("bộ thực thi cần đầy đủ để vận hành theo mục tiêu"), đã chạy thử trọn đường ống trên một tập giả.
 - **Luật nội dung** theo `AGENTS.md`, hiến pháp, luật chuyên đề, sổ tay. File này chỉ quy định vận hành; nếu lệch nhau thì luật nội dung thắng.
 - Học **cách phối hợp** từ niche AI Story (chỉ đọc, không sửa repo đó).
@@ -200,3 +200,16 @@ Mọi lệnh chạy từ gốc repo: `.venv/bin/python core/scripts/<script>.py`
 
 ## 8. Bản nâng cấp
 Sau tập 1, 3, rồi mỗi 5 tập: đọc `status.yaml` các tập (thời gian, vòng, chi phí, tỉ lệ trượt ảnh ghép, điểm bản cuối), `docs/error-log.md` và số liệu sau đăng. Đề xuất chỉnh phân vai, ngưỡng và luật máy; trình MrBeast nếu đụng tới luật.
+
+## 9. Bộ máy bản 5, đợt 1 (Sếp duyệt phương án v2 ngày 2026-12-05)
+Căn cứ: `research/pipeline-v2-proposal.md` (rà soát E001: 17 giờ 25 phút, 46 lượt chấm chương, 28 lần gỡ cờ dừng, TTS gấp 2,5 lần kịch bản). Phần 1 và 2 đã áp; phần 3 làm đợt sau.
+| Việc | Lệnh | Khi nào |
+|---|---|---|
+| **Thử tên** trước khi tạo giọng cả tập | Opus ghi `qa/lexicon-test/terms.txt`; `voice.py <mã> --audition` (tự gọi `gemini_run.py --role qc-lexicon`, cổng `lexicon`) | Bước 4a, bắt buộc từ E003 (`voice.audition_from`). Tên ĐÚNG vào `core/lexicon-heard.yaml` |
+| **Tên đã duyệt** cho người chấm | máy tự lập `qa/lexicon_ok.md` trước mỗi lượt qc-voice, qc-chapter, qc-final | Người chấm không chê lại cách đọc đã duyệt (sổ lỗi 37) |
+| **Máy bắt lỗi vặt** ở lớp chặn 1 | `plan_lint.py`: cảnh dưới 1,5 giây là lỗi (trừ `short_ok`), mặt người bị khung ảnh tĩnh cắt (gợi ý `anchor`), hai cảnh từ hai bản sao cùng cuộn phim (dHash), thẻ đè tên chương; clip trên 12 giây, ảnh tĩnh trên 10 giây là cảnh báo | Bước 4b |
+| **Hai đầu clip** | `prep_assets.py`: khung trắng, mối nối, khung đen, out nét ở 0,6 giây đầu/cuối; `--fix-edges` dời điểm vào trong `edl.json` | Bước 4c, trước ảnh ghép GPT |
+| **Chấm chương lại có phạm vi** | tự động khi chương đã có lượt KHÔNG ĐẠT; `--full` ép chấm toàn chương | Bước 4e. ĐẠT: 0 lỗi nặng, điểm ≥ `pass.chapter_scoped_min` (80; siết về 85 khi tập luồng mới gần nhất có bản cuối lượt 1 dưới 85), "nhẹ-hoãn" ≤ 3. Lượt đầu giữ ≥ 85 |
+| **Bảng quyết định soạn sẵn** | `status.py policy <mã>`; `status.py resume <mã> --policy <mục> --reason "..."` | Mọi lần `can_sep`. Bảng `core/policy.yaml`: chỉ thêm lượt hoặc lối thoát, máy kiểm điều kiện và số lần áp; ngoài bảng thì hỏi MrBeast |
+- Ảnh tĩnh có thêm trường `anchor` (bộ mẫu dựng `Scenes.tsx`: `objectPosition`). Đổi bộ mẫu làm đổi mã băm code, các tập dựng sau tự render lại phần bị ảnh hưởng (E001 không dựng lại).
+- Nghiệm thu trên bản chép E001 (không dựng lại video, không đụng bản trong kho): `plan_lint` bắt đúng thẻ "10 Mondumläufe" đè tên chương 6 (sổ lỗi 42), mặt bị cắt ở ảnh George Low và ảnh tổ bay gốc I02 (lỗi cắt đầu Anders), không báo nhầm trùng bản sao trên 155 cảnh, bắt đúng bản chuyển giả của F01; `prep_assets` soi 147 clip trong 43 giây; luật ĐẠT có phạm vi và sàn siết 85 đúng 5/5 tình huống; bảng soạn sẵn từ chối đúng 4/4 tình huống phải hỏi MrBeast; thử tên chạy trọn (TTS 133 ký tự, Neon High nghe, ghi sổ).

@@ -8,7 +8,7 @@ description: Điều phối sản xuất một tập Raumzeugen từ khi Sếp d
 Luật: hiến pháp `docs/channel-dna.md` → luật chuyên đề → sổ tay `docs/craft-playbook.md` → `docs/pipeline.md`. Lệnh chạy bằng `.venv/bin/python core/scripts/<script>.py`.
 
 ## Trước mỗi phiên
-1. `status.py list`: xem các tập đang làm, cờ dừng `can_sep`, cổng còn thiếu. Tập có `can_sep: true` thì báo MrBeast, không tự chạy tiếp.
+1. `status.py list`: xem các tập đang làm, cờ dừng `can_sep`, cổng còn thiếu. Tập có `can_sep: true`: chạy `status.py policy <mã>`; mục nào của bảng soạn sẵn (`core/policy.yaml`) áp được thì làm theo và `status.py resume <mã> --policy <mục> --reason …`; không áp được thì báo MrBeast, không tự chạy tiếp.
 2. `deliver.py --purge-due`: xóa media trên máy của các tập đã giao quá 12 giờ.
 3. Gối đầu: tập N ở bước 4-6, tập N+1 ở bước 2-3, tập N+2 ở bước 1. Máy chỉ render một tập một lúc; tải tư liệu chạy nền.
 
@@ -30,7 +30,9 @@ Luật: hiến pháp `docs/channel-dna.md` → luật chuyên đề → sổ tay
 ## Luật điều phối
 - **Người làm không tự chấm.** Mọi lượt chấm là phiên mới qua `gemini_run.py` hoặc `gpt_review.py`, ghi kết quả có mã băm vào `qa/gates.jsonl`. Không sửa tay sổ cổng.
 - **Ngoại lệ chỉ Opus ghi**, kèm lý do cụ thể: `status.py override <mã> --gate … --reason …`. Ảnh nghi bị chấm nhầm thì ghi vào `qa/asset_override.md`, có h0 của cảnh.
-- **Trần vòng** (config.yaml `caps`, đếm theo lượt chấm; ảnh ghép đếm theo từng cảnh): quá trần thì máy tự đặt `can_sep: true` và mọi script dừng. Báo MrBeast gồm: cổng nào, lỗi lặp lại là gì, đề xuất cách gỡ. MrBeast cho chạy tiếp thì `status.py resume <mã> --reason …`, cổng đó được thêm 1 lượt.
+- **Trần vòng** (config.yaml `caps`, đếm theo lượt chấm; ảnh ghép đếm theo từng cảnh): quá trần thì máy tự đặt `can_sep: true` và mọi script dừng.
+  - **Bảng quyết định soạn sẵn** (bộ máy bản 5, `core/policy.yaml`, MrBeast duyệt một lần): lỗi nhẹ chương, lỗi nặng mới, lối thoát thiếu tư liệu, sửa tên trong từ điển, lỗi giọng ngẫu nhiên, cảnh ảnh ghép trượt 2 lượt. Máy kiểm điều kiện và số lần áp mỗi cổng; bảng chỉ thêm lượt chấm hoặc chọn lối thoát, không ghi ĐẠT.
+  - Ngoài bảng (lỗi nặng lặp lại sau 2 lượt sửa, Neon High lỗi kỹ thuật, bản cuối, kịch bản quá trần, hết lần áp): báo MrBeast gồm cổng nào, lỗi lặp lại là gì, đề xuất cách gỡ. MrBeast cho chạy tiếp thì `status.py resume <mã> --reason …`, cổng đó được thêm 1 lượt.
 - **Dự phòng model**:
   - Bước làm (viết, dựng, đóng gói): model lỗi thì gọi Sonnet đúng vai, ghi lý do vào `log.md`.
   - Bước chấm sản phẩm do Claude làm: không dùng Claude thay. Thử lại; vẫn lỗi thì dùng model khác họ Claude cùng loại việc (hình: GPT 6.2 sol; vai Neon Med: `gemini_run.py --fallback` dùng Gemini 4 Carbon), ghi lý do.

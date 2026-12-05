@@ -5,6 +5,9 @@ Ghi qa/plan_lint.md và dòng cổng 'plan-lint'. LỖI chặn đường ống m
 Kiểm: tỉ lệ video (luật 1), ngân sách và mật độ thẻ (card-rules), nhãn (hiến pháp Điều 3 mục 3, 9), đoạn tư liệu dùng
 hai lần (luật 1), trùng tư liệu tập khác trong kho (docs/footage-used.tsv), băng tử nạn (Điều 3 mục 5), giấy phép (luật 2),
 thẻ trùng lời đọc, thẻ đè phụ đề tiếng gốc, vùng màn hình kết trống, độ dài cảnh, khối sa bàn, có nhạc.
+Bộ máy bản 5 (máy bắt lỗi vặt trước người chấm, checks.py): cảnh dưới 1,5 giây là LỖI (trừ short_ok), cảnh tư liệu dài trên
+12 giây và ảnh tĩnh trên 10 giây là cảnh báo, mặt người bị khung Ken Burns cắt (gợi ý anchor), hai cảnh từ hai bản sao của cùng
+một cuộn phim (dHash), thẻ đè tên chương. Ảnh và nguồn chưa có trên máy thì bỏ qua phần kiểm đó (ghi cảnh báo).
 """
 import argparse
 import csv
@@ -108,10 +111,12 @@ def main():
                     E.append(f"{c['src']}: ảnh AI trông như thật phải có ảnh tham chiếu thật (refs), Sếp chốt 2026-12-05")
         d = min(s['end'], content_end) - s['start']
         if s['start'] < content_end:
-            if d < 1.2:
-                W.append(f"{s['id']}: cảnh chỉ {d:.1f} s")
-            if s['kind'] == 'clip' and d > 14:
-                W.append(f"{s['id']}: clip dài {d:.1f} s (sổ tay B.1: 3-10 giây)")
+            if d < 1.5 and s['kind'] != 'black' and not _plan.get(s['id'], {}).get('short_ok'):
+                E.append(f"{s['id']}: cảnh chỉ {d:.1f} s, dưới 1,5 s (người chấm E001 bắt là chớp hình; cố ý thì ghi short_ok)")
+            if s['kind'] == 'clip' and d > 12:
+                W.append(f"{s['id']}: clip dài {d:.1f} s (sổ tay B.1: 3-10 giây; tờ luật: trên 12 giây là dài)")
+            if s['kind'] in ('still', 'ai') and d > 10:
+                W.append(f"{s['id']}: ảnh tĩnh {d:.1f} s, trên 10 giây (E001: chân dung 13 giây bị chê chùng)")
 
     # 3. tư liệu dùng hai lần trong tập; trùng tập khác trong kho
     by_src = {}
@@ -135,6 +140,40 @@ def main():
                     W.append(f"{c['id']}: trùng đoạn tư liệu đã dùng ở {r['episode']} ({key} {r['in']}-{r['out']} s); "
                              'được dùng nếu cần, nhưng tránh để hai tập trông giống nhau (luật 8)')
                     break
+
+    # 3b. máy bắt lỗi vặt (bộ máy bản 5): mặt bị cắt, trùng bản sao phim
+    import checks  # noqa: PLC0415
+    stills = []
+    for s in epi['scenes']:
+        if s['kind'] in ('still', 'ai') and s['start'] < content_end:
+            k = ctx[s['id']].get('src')
+            f = (ep / 'media' / 'img' / f'{k}.png') if k in imgs else (ep / foot[k]['file']) if k in foot else None
+            if f is not None:
+                stills.append((s, f))
+    have = [f for _, f in stills if f.is_file()]
+    if len(have) < len(stills):
+        W.append(f'{len(stills) - len(have)} ảnh tĩnh chưa có trên máy: chưa kiểm mặt người bị cắt')
+    fr = checks.faces(ep, have) if have else {}
+    if have and not fr:
+        W.append('không dò được mặt người (thiếu swiftc/Vision): chưa kiểm khung ảnh tĩnh')
+    for s, f in stills:
+        rec = fr.get(str(f))
+        pl = _plan.get(s['id'], {})
+        hard, soft, sug = checks.cut_faces(rec, pl.get('motion') or s.get('motion') or 'in', pl.get('anchor'))
+        cur = pl.get('anchor') or {'x': 0.5, 'y': 0.5}
+        hint = (f'ghi "anchor": {{"x": {sug["x"]}, "y": {sug["y"]}}}' if sug and sug != cur
+                else 'dùng ảnh cắt rộng hơn hoặc motion "none" (anchor không cứu được)')
+        if hard:
+            E.append(f"{s['id']}: khung ảnh tĩnh {f.name} cắt {hard} khuôn mặt (lỗi nặng E001 ch01, đầu Anders bị xén): {hint}")
+        elif soft:
+            W.append(f"{s['id']}: khung ảnh tĩnh {f.name} xén đỉnh đầu {soft} người: {hint}")
+    miss = [c['id'] for c in cuts if not (ep / foot.get(c['src'], {}).get('file', '_')).is_file()]
+    if miss:
+        W.append(f'{len(miss)} clip chưa có nguồn trên máy: chưa kiểm trùng giữa các bản sao phim')
+    for x, y, r in checks.copies(cuts, checks.dhashes(ep, cuts, foot)):
+        if not (plan.get(x, {}).get('reuse_ok') or plan.get(y, {}).get('reuse_ok')):
+            E.append(f"{x} và {y}: hình gần như trùng ({r:.0%} khung) dù khác nguồn: có thể là hai bản sao của cùng cuộn phim "
+                     '(luật 1, E001 lặp đoạn Mặt Trăng F01/F02); đổi một cảnh hoặc ghi reuse_ok kèm lý do')
 
     # 4. băng tử nạn
     for k, o in oton.items():
@@ -184,6 +223,9 @@ def main():
         sc = [s for s in epi['scenes'] if s['start'] < t1 and s['end'] > t0]
         if len(sc) > 1:
             W.append(f"tên chương {c['id']} ({t0:.1f}-{t1:.1f} s) vắt qua điểm cắt {sc[0]['id']}→{sc[1]['id']}: kéo dài cảnh đầu chương")
+        for cd in epi['cards']:
+            if overlap(cd['at'], cd['at'] + cd['dur'], t0, t1 + 1.5):
+                E.append(f"thẻ \"{cd['text']}\" hiện lúc tên chương {c['id']} còn trên hình (cách tên chương ≥ 1,5 s; sổ lỗi 42)")
         if sc and sc[0]['kind'] == 'doc':
             W.append(f"tên chương {c['id']} đặt trên trang tài liệu sáng, khó đọc: mở chương bằng cảnh tư liệu")
     endscreen = epi['duration'] - epi['endscreen']['start']

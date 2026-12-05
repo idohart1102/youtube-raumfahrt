@@ -7,6 +7,8 @@
   .venv/bin/python core/scripts/status.py dieu9 E001                 # tạo qa/dieu9.md (bảng kiểm hiến pháp Điều 9) để Opus điền
   .venv/bin/python core/scripts/status.py signoff E001               # chỉ Opus: kiểm đủ cổng + Điều 9, khóa sha bản cuối → bật cờ giao
   .venv/bin/python core/scripts/status.py resume E001 --reason "Sếp cho chạy tiếp"     # gỡ can_sep sau khi Sếp quyết
+  .venv/bin/python core/scripts/status.py policy E002                # tập đang dừng: mục nào của bảng soạn sẵn áp được
+  .venv/bin/python core/scripts/status.py resume E002 --policy chuong-loi-nhe --reason "đã sửa ..."   # áp bảng, không hỏi MrBeast
 """
 import argparse
 import re
@@ -191,16 +193,74 @@ def cmd_vidiq(a):
     print(scores, 'ĐẠT' if ok else 'chưa đạt (mọi thumbnail cần ≥ 80)')
 
 
+def stop_gate(st):
+    reason = st.get('can_sep_reason') or ''
+    m = re.match(r'^(\S+) quá trần', reason)
+    return m.group(1) if m else ('sheet' if reason.startswith('ảnh ghép') else '')
+
+
+def policy_check(ep, key, gate):
+    """'' nếu mục bảng soạn sẵn áp được cho lần dừng hiện tại; ngược lại lý do phải hỏi MrBeast."""
+    P = rz.load_yaml(rz.CORE / 'policy.yaml')
+    m = (P.get('muc') or {}).get(key)
+    st = rz.status(ep)
+    reason = st.get('can_sep_reason') or ''
+    if not st.get('can_sep'):
+        return 'tập không dừng'
+    if m is None:
+        return f'không có mục {key} trong core/policy.yaml'
+    if 'lỗi 2 lần' in reason:
+        return 'cổng Neon High lỗi kỹ thuật: hỏi MrBeast'
+    if not gate or gate.split(':')[0] != m['cong']:
+        return f'mục {key} cho cổng {m["cong"]}, tập đang dừng ở {gate or "?"}'
+    used = len(re.findall(rf'áp bảng mục {re.escape(key)} cho {re.escape(gate)}:', (ep / 'log.md').read_text(encoding='utf-8')))
+    if used >= int(m.get('toi_da', 1)):
+        return f'mục {key} đã áp {used}/{m.get("toi_da", 1)} lần cho {gate}: hỏi MrBeast'
+    G = [g for g in rz.gates(ep) if g['gate'] == gate and g['verdict'] in ('ĐẠT', 'KHÔNG ĐẠT')]
+    sev = [int(x) for x in re.findall(r'lỗi nặng (\d+)', G[-1].get('note') or '')] if G else []
+    if key == 'chuong-loi-nhe' and (not sev or sev[0] != 0):
+        return 'lượt chấm cuối còn lỗi nặng: không phải tình huống "chỉ lỗi nhẹ"'
+    if key in ('chuong-loi-nang-moi', 'chuong-thieu-tu-lieu') and (not sev or sev[0] == 0):
+        return 'lượt chấm cuối không có lỗi nặng: dùng chuong-loi-nhe'
+    return ''
+
+
+def cmd_policy(a):
+    ep = rz.episode_dir(a.episode)
+    st = rz.status(ep)
+    if not st.get('can_sep'):
+        print('tập không dừng')
+        return
+    gate = stop_gate(st)
+    P = rz.load_yaml(rz.CORE / 'policy.yaml')
+    print(f"dừng ở {gate or '?'}: {st.get('can_sep_reason')}")
+    for k, m in (P.get('muc') or {}).items():
+        why = policy_check(ep, k, gate)
+        if not why:
+            print(f'- ÁP ĐƯỢC {k}: {m["dieu_kien"]} → {m["lam"]}')
+        elif m['cong'] == (gate or '').split(':')[0]:
+            print(f'- không áp {k}: {why}')
+    print('Ngoài bảng thì hỏi MrBeast:', '; '.join(P.get('hoi_mrbeast') or []))
+
+
 def cmd_resume(a):
     ep = rz.episode_dir(a.episode)
     st = rz.status(ep)
     bonus = st.get('cap_bonus') or {}
-    m = __import__('re').match(r'^(\S+) quá trần', st.get('can_sep_reason') or '')
-    g = a.gate or (m.group(1) if m else ('sheet' if (st.get('can_sep_reason') or '').startswith('ảnh ghép') else ''))
+    g = a.gate or stop_gate(st)
+    if a.policy:
+        why = policy_check(ep, a.policy, g)
+        if why:
+            sys.exit(f'không áp được bảng mục {a.policy}: {why}. Báo MrBeast (status.py resume không --policy, ghi quyết định MrBeast).')
+        if len(a.reason) < 15:
+            sys.exit('--reason phải ghi đã sửa gì')
     if g:
-        bonus[g] = int(bonus.get(g, 0)) + 1  # Sếp cho chạy tiếp: thêm 1 lượt chấm cho cổng đó
+        bonus[g] = int(bonus.get(g, 0)) + 1  # cho chạy tiếp: thêm 1 lượt chấm cho cổng đó
     rz.set_status(ep, can_sep=False, can_sep_reason='', cap_bonus=bonus)
-    rz.log(ep, f'gỡ cờ dừng (thêm 1 lượt cho {g or "không cổng nào"}): {a.reason}')
+    if a.policy:
+        rz.log(ep, f'gỡ cờ dừng: áp bảng mục {a.policy} cho {g}: {a.reason} (core/policy.yaml, bộ máy bản 5)')
+    else:
+        rz.log(ep, f'gỡ cờ dừng (thêm 1 lượt cho {g or "không cổng nào"}): {a.reason}')
     print('đã gỡ can_sep')
 
 
@@ -208,7 +268,7 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest='cmd', required=True)
     sub.add_parser('list')
-    for n in ('show', 'dieu9', 'signoff'):
+    for n in ('show', 'dieu9', 'signoff', 'policy'):
         sub.add_parser(n).add_argument('episode')
     p = sub.add_parser('override')
     p.add_argument('episode')
@@ -223,6 +283,7 @@ def main():
     p = sub.add_parser('resume')
     p.add_argument('episode')
     p.add_argument('--gate', default='', help='cổng được thêm 1 lượt (mặc định đọc từ lý do dừng)')
+    p.add_argument('--policy', default='', help='mục trong core/policy.yaml (bảng soạn sẵn); máy kiểm điều kiện và số lần áp')
     p.add_argument('--reason', required=True)
     a = ap.parse_args()
     globals()[f'cmd_{a.cmd}'](a)

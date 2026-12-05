@@ -3,6 +3,8 @@
   .venv/bin/python core/scripts/gemini_run.py --role qc-script E001
   .venv/bin/python core/scripts/gemini_run.py --role qc-voice E001
   .venv/bin/python core/scripts/gemini_run.py --role qc-chapter E001 --chapter ch03
+  .venv/bin/python core/scripts/gemini_run.py --role qc-chapter E001 --chapter ch03 --full   # ép chấm lại toàn chương
+  .venv/bin/python core/scripts/gemini_run.py --role qc-lexicon E003     # nghe câu thử tên (voice.py --audition tự gọi)
   .venv/bin/python core/scripts/gemini_run.py --role qc-final E001          # 3 đoạn 480p, mỗi đoạn kèm toàn bộ kịch bản
   .venv/bin/python core/scripts/gemini_run.py --role topic-scout --note "..."   # không cần tập
 Vai, model, file đưa vào: bảng ROLES dưới đây; khuôn hướng dẫn ở core/templates/briefs/<vai>.md.
@@ -12,7 +14,14 @@ Cách chạy (đã thử 2026-12-04):
 - File nghe/xem (mp3, mp4, ảnh) được chép vào thư mục chạy qa/runs/<vai>_<giờ>/; chỉ cho phép lệnh `ffprobe`.
 - Người chấm là phiên mới, chỉ đọc docs/review-brief.md + đúng mục của bước (bộ máy bản 4, mục 6.1).
 - Mọi báo cáo chấm kết thúc bằng dòng: `KẾT LUẬN: ĐẠT|KHÔNG ĐẠT; ĐIỂM: <0-100>; LỖI NẶNG: <số>`. Script đọc dòng này,
-  áp ngưỡng (qc-final ≥ 85 và 0 lỗi nặng; qc-chapter ≥ 85) và ghi sổ cổng. Người dựng không tự ghi ĐẠT.
+  áp ngưỡng (qc-final ≥ 85 và 0 lỗi nặng; qc-chapter lượt đầu ≥ 85) và ghi sổ cổng. Người dựng không tự ghi ĐẠT.
+- Chấm chương có phạm vi (bộ máy bản 5, C6): chương đã có lượt KHÔNG ĐẠT thì lượt sau tự chạy "có phạm vi": người chấm nhận
+  báo cáo lượt trước, danh sách cảnh đã đổi (và cảnh kề) theo mã băm cảnh, và qa/lexicon_ok.md; xem cả chương nhưng chỉ báo
+  lỗi cũ còn hay hết, lỗi ở cảnh đã đổi, và MỌI lỗi nặng mới ở bất kỳ đâu; lỗi nhẹ mới ở cảnh không đổi ghi mức "nhẹ-hoãn".
+  ĐẠT khi 0 lỗi nặng, điểm ≥ sàn (config pass.chapter_scoped_min = 80; siết về pass.chapter_min khi một tập luồng mới gần nhất
+  có bản cuối lượt 1 dưới final_min) và số lỗi nhẹ-hoãn ≤ pass.chapter_deferred_max. --full: ép chấm toàn chương như lượt đầu.
+  Cảnh vừa thay vẫn phải qua ảnh ghép GPT 6.2 sol trước khi render (render.py chặn), tức GPT soi lại cảnh mới trước khi chấm lại.
+- Tên đã duyệt (names.py → qa/lexicon_ok.md) đưa cho người chấm giọng, chương, bản cuối: không chê lại cách đọc đã duyệt.
 Dự phòng (mục 6.4): vai chấm lỗi → thử lại 1 lần; vẫn lỗi với 4 cổng Neon High → can_sep: true, báo Sếp, không đổi model.
 """
 import argparse
@@ -37,18 +46,104 @@ ROLES = {
     'qc-promise': (M['gemini_med'], 'promise', ['docs/title-thumbnail-rules.md', '@promise.md', '@brief.md'], None),
     'qc-script': (M['gemini_high'], 'script', ['docs/qc-checklist.md#Kịch bản', 'docs/review-brief.md', '@qa/script_check.md', '@promise.md', '@brief.md',
                                                '@facts.md', '@oton.yaml', '@script.de.md'], None),
-    'qc-voice': (M['gemini_high'], 'voice', ['docs/qc-checklist.md#Giọng', 'docs/review-brief.md', 'core/lexicon.yaml', '@qa/voice_check.md', '@script.de.md'], 'voice'),
+    'qc-voice': (M['gemini_high'], 'voice', ['docs/qc-checklist.md#Giọng', 'docs/review-brief.md', 'core/lexicon.yaml', '@qa/lexicon_ok.md', '@qa/voice_check.md',
+                                             '@script.de.md'], 'voice'),
+    'qc-lexicon': (M['gemini_high'], 'lexicon', ['core/lexicon.yaml', '@qa/lexicon-test/mau.json'], 'lexicon'),
     'builder-p2': (M['gemini_med'], None, ['@qa/sheet_review.md', '@qa/plan_lint.md', '@footage.yaml', '@images.yaml', '@edl.json'], None),
-    'qc-chapter': (M['gemini_high'], 'chapter', ['docs/qc-checklist.md#Chương', 'docs/review-brief.md', '@script.de.md', '@oton.yaml'], 'chapter'),
+    'qc-chapter': (M['gemini_high'], 'chapter', ['docs/qc-checklist.md#Chương', 'docs/review-brief.md', '@qa/lexicon_ok.md', '@script.de.md', '@oton.yaml'],
+                   'chapter'),
     'qc-thumbnail': (M['carbon'], 'thumbnail', ['docs/qc-checklist.md#Thumbnail', 'docs/title-thumbnail-rules.md', '@promise.md', '@goi-dang/metadata.md'], 'thumb'),
     'qc-package': (M['gemini_med'], 'package', ['docs/qc-checklist.md#Gói đăng', 'docs/review-brief.md', '@qa/meta_check.md', '@promise.md', '@goi-dang/metadata.md',
                                                 '@goi-dang/chapters.txt'], None),
-    'qc-final': (M['gemini_high'], 'final', ['docs/qc-checklist.md#Bản cuối', 'docs/review-brief.md', '@promise.md', '@script.de.md', '@goi-dang/metadata.md'], 'final'),
+    'qc-final': (M['gemini_high'], 'final', ['docs/qc-checklist.md#Bản cuối', 'docs/review-brief.md', '@qa/lexicon_ok.md', '@promise.md', '@script.de.md',
+                                             '@goi-dang/metadata.md'], 'final'),
     'vs-reference': (M['gemini_high'], 'vs-reference', ['docs/reference-dna.md', 'core/templates/briefs/vs-reference-prompt.md'], 'final'),
     'analyst': (M['gemini_med'], None, ['@log.md', '@status.yaml', '@goi-dang/metadata.md'], None),
 }
 CAP_GATE = {'script': 'script', 'voice': 'voice', 'chapter': 'chapter', 'final': 'final', 'thumbnail': 'thumbnail'}
 HIGH_GATES = {'script', 'voice', 'chapter', 'final'}
+LEXI_ROW = re.compile(r'^\|\s*\d+\s*\|\s*([^|]+?)\s*\|\s*\**\s*(ĐÚNG|SAI)\b', re.M)
+
+
+def chapter_scenes(ep, ch):
+    """{id cảnh: (mã băm, giây đầu, giây cuối tương đối với đầu chương)} của chương, theo render.plan_chunks."""
+    import render  # noqa: PLC0415
+    epi = rz.load_json(ep / 'build' / 'episode.json')
+    cs = [c for c in render.plan_chunks(ep, epi, 'final')[0] if c['ch'] == ch]
+    if not cs:
+        return {}
+    f0 = cs[0]['from']
+    return {c['id']: [c['hash'], round((c['from'] - f0) / render.FPS, 1), round((c['to'] + 1 - f0) / render.FPS, 1)] for c in cs}
+
+
+def scoped_floor(ep):
+    """Sàn điểm của lượt chấm chương có phạm vi. Siết về chapter_min khi tập luồng mới gần nhất (mã ≥ pass.scope_from, khác tập
+    này) có bản cuối lượt 1 dưới final_min (Sếp duyệt phương án v2: sàn 80, siết 85 nếu bản cuối lượt 1 dưới 85)."""
+    P = rz.CFG['pass']
+    me = rz.code_of(ep)
+    first = int(str(P.get('scope_from', 'E002')).lstrip('E'))
+    for other in sorted(rz.EPISODES.glob('E*'), reverse=True):
+        code = rz.code_of(other)
+        if code == me or not code[1:].isdigit() or int(code[1:]) < first:
+            continue
+        r1 = [g for g in rz.gates(other) if g['gate'] == 'final' and g['verdict'] != 'LỖI' and g.get('round') == 1]
+        if r1:
+            sc = r1[0].get('score') or 0
+            if sc < P['final_min']:
+                return P['chapter_min'], f'siết về {P["chapter_min"]}: {code} bản cuối lượt 1 được {sc}'
+            return P.get('chapter_scoped_min', 80), f'{code} bản cuối lượt 1 được {sc}'
+    return P.get('chapter_scoped_min', 80), 'chưa có tập luồng mới nào có bản cuối'
+
+
+def scope_block(ep, ch):
+    """(khối lời nhắc phạm vi, số cảnh đổi) nếu chương đã có lượt KHÔNG ĐẠT hợp lệ trước đó; ngược lại (None, 0)."""
+    G = [g for g in rz.gates(ep) if g['gate'] == f'chapter:{ch}' and g['verdict'] in ('ĐẠT', 'KHÔNG ĐẠT') and not rz._record_valid(ep, g)]
+    if not G or G[-1]['verdict'] != 'KHÔNG ĐẠT':
+        return None, 0
+    prev = G[-1]
+    snap = rz.load_json(ep / 'qa' / 'chapter_scenes' / f"{ch}_v{prev['round']}.json", None)
+    now_ = chapter_scenes(ep, ch)
+    if snap is None:  # lượt trước chưa lưu mã băm cảnh (luồng cũ): coi mọi cảnh là đã đổi
+        changed = list(now_)
+    else:
+        changed = [i for i, v in now_.items() if snap.get(i, [None])[0] != v[0]]
+    ids = list(now_)
+    near = sorted({ids[k + d] for k, i in enumerate(ids) if i in changed for d in (-1, 0, 1) if 0 <= k + d < len(ids)}, key=ids.index)
+    fmt = lambda x: f'{int(x // 60):02d}:{x % 60:04.1f}'  # noqa: E731
+    rows = '\n'.join(f"- {i} ({fmt(now_[i][1])}-{fmt(now_[i][2])}){' đã đổi' if i in changed else ' (cảnh kề)'}" for i in near) or \
+        '- không cảnh nào đổi hình (chỉ đổi tiếng: nghe lại các chỗ lỗi âm thanh cũ)'
+    old = (ep / prev['out']).read_text(encoding='utf-8')
+    table = '\n'.join(l for l in old.splitlines() if l.startswith('|') and re.search(r'\|\s*\**\s*(nặng|nhẹ)', l, re.I))
+    return (f'LƯỢT CHẤM LẠI CÓ PHẠM VI (lượt trước: lượt {prev["round"]}, {prev.get("score")} điểm, {prev.get("note")}).\n'
+            f'Cảnh đã đổi từ lượt trước (mốc trong chương):\n{rows}\n\nBảng lỗi lượt trước:\n{table}\n'), len(changed)
+
+
+def scoped_verdict(ep, report, score, severe, n_changed):
+    """Luật ĐẠT của lượt chấm chương có phạm vi: 0 lỗi nặng, điểm ≥ sàn, số dòng "nhẹ-hoãn" ≤ trần. Trả (kết luận, ghi chú)."""
+    floor, why = scoped_floor(ep)
+    hoan = len(re.findall(r'^\|[^|\n]*\|\s*\**\s*nhẹ[\s-]*hoãn', report, re.M | re.I))
+    nmax = int(rz.CFG['pass'].get('chapter_deferred_max', 3))
+    verdict = 'ĐẠT' if severe == 0 and score >= floor and hoan <= nmax else 'KHÔNG ĐẠT'
+    return verdict, f'lỗi nặng {severe}; có phạm vi ({n_changed} cảnh đổi), sàn {floor} ({why}), nhẹ-hoãn {hoan}/{nmax}'
+
+
+def lexicon_results(ep, report):
+    """Ghi tên ĐÚNG của lượt nghe thử vào sổ tên đã nghe (core/lexicon-heard.yaml). Trả (số đúng, danh sách sai)."""
+    import names  # noqa: PLC0415
+    mau = rz.load_json(ep / 'qa' / 'lexicon-test' / 'mau.json', {})
+    by = {it['term']: it for it in mau.get('items', [])}
+    ok, bad = 0, []
+    for term, v in LEXI_ROW.findall(report):
+        term = term.strip('`* ')
+        it = by.get(term)
+        if not it:
+            continue
+        if v.upper() == 'ĐÚNG':
+            names.record(term, it.get('lexicon'), f'{rz.code_of(ep)} thử tên lượt {mau.get("round")} (qc-lexicon)')
+            ok += 1
+        else:
+            bad.append(term)
+    return ok, bad
 
 
 def section(text, head):
@@ -98,7 +193,13 @@ def stage_media(ep, kind, run, chapter):
         shutil.copy2(src, run / 'video.mp4')
         rz.ff('-i', src, '-vn', '-c:a', 'libmp3lame', '-b:a', '128k', run / 'audio.mp3')
         names += ['video.mp4 (hình 720p)', 'audio.mp3 (tiếng của cùng chương, đã trộn)']
-    elif kind == 'thumb':
+    elif kind == 'lexicon':
+        mau = rz.load_json(ep / 'qa' / 'lexicon-test' / 'mau.json', {})
+        src = ep / 'qa' / 'lexicon-test' / mau.get('audio', '')
+        if not mau or not src.is_file():
+            sys.exit('chưa có câu thử: chạy voice.py --audition')
+        shutil.copy2(src, run / 'thu.mp3')
+        names.append(f"thu.mp3 ({len(mau['items'])} câu thử, mỗi câu cách 1,2 giây; mốc từng câu ở mau.json)")
         for p in rz.thumbs(ep):
             shutil.copy2(p, run / p.name)
             names.append(p.name)
@@ -136,6 +237,7 @@ def main():
     ap.add_argument('--chapter', default='')
     ap.add_argument('--note', default='')
     ap.add_argument('--timeout', type=int, default=1500)
+    ap.add_argument('--full', action='store_true', help='qc-chapter: ép chấm toàn chương (không chấm có phạm vi)')
     ap.add_argument('--fallback', action='store_true', help='Neon Med lỗi 2 lần: dùng Gemini 4 Carbon cho vai Neon Med (không áp cho 4 cổng Neon High)')
     a = ap.parse_args()
     model, gate, specs, media = ROLES[a.role]
@@ -165,7 +267,15 @@ def main():
         prev = [g for g in rz.gates(ep) if g['gate'] == gname0 and g['verdict'] == 'KHÔNG ĐẠT' and g.get('in_sha') == in_sha]
         if prev:
             sys.exit(f'{gname0}: bản hiện tại đã bị chấm KHÔNG ĐẠT ở lượt {prev[-1]["round"]}; sửa theo báo cáo rồi mới chấm lại')
+    if ep and a.role in ('qc-voice', 'qc-chapter', 'qc-final'):
+        import names  # noqa: PLC0415
+        names.approved_md(ep)
+    scope, n_changed = (None, 0)
+    if gate == 'chapter' and not a.full:
+        scope, n_changed = scope_block(ep, a.chapter)
     tpl = (rz.CORE / 'templates' / 'briefs' / f'{a.role}.md').read_text(encoding='utf-8')
+    if scope:
+        tpl += '\n\n' + (rz.CORE / 'templates' / 'briefs' / 'qc-chapter-scope.md').read_text(encoding='utf-8') + '\n\n' + scope
     base = ep / 'qa' / 'runs' if ep else rz.ROOT / 'research' / 'runs'
     run = base / f"{a.role}{'_' + a.chapter if a.chapter else ''}_{time.strftime('%Y%m%d-%H%M%S')}"
     run.mkdir(parents=True)
@@ -246,10 +356,20 @@ def main():
     score = round(sum(scores) / len(scores), 1)
     verdict = 'ĐẠT' if all(c == 'ĐẠT' for c in claimed) and severe == 0 else 'KHÔNG ĐẠT'
     need = {'final': rz.CFG['pass']['final_min'], 'chapter': rz.CFG['pass']['chapter_min']}.get(gate)
+    note = f'lỗi nặng {severe}'
+    if gate == 'chapter' and scope:  # lượt có phạm vi: luật ĐẠT riêng (máy áp, không tin chữ ĐẠT/KHÔNG ĐẠT của người chấm)
+        verdict, note = scoped_verdict(ep, reports[0], score, severe, n_changed)
+        need = None
     if need and score < need:
         verdict = 'KHÔNG ĐẠT'
+    if gate == 'lexicon':
+        n_ok, bad = lexicon_results(ep, reports[0])
+        verdict = 'ĐẠT' if not bad and n_ok else 'KHÔNG ĐẠT'
+        note = f'đúng {n_ok}, sai {len(bad)}: {", ".join(bad)}' if bad else f'đúng {n_ok}'
     gname = f'chapter:{a.chapter}' if gate == 'chapter' else gate
-    rz.gate_log(ep, gname, verdict, model, out, score=score, note=f'lỗi nặng {severe}', rnd=rnd, in_sha=in_sha)
+    if gate == 'chapter':  # lưu mã băm cảnh của bản vừa chấm để lượt sau biết cảnh nào đã đổi
+        rz.save_json(ep / 'qa' / 'chapter_scenes' / f'{a.chapter}_v{rnd}.json', chapter_scenes(ep, a.chapter))
+    rz.gate_log(ep, gname, verdict, model, out, score=score, note=note, rnd=rnd, in_sha=in_sha)
     if gate == 'final':
         rz.set_status(ep, final_score=score)
     print(f'{gname} vòng {rnd}: {verdict} ({score} điểm, {severe} lỗi nặng) → {out}')
