@@ -1,0 +1,40 @@
+episode: E002
+slug: starfish-prime-1962
+topic: 'Starfish Prime 1962: Atomtest im All'
+angle: 'Tin Nga và vũ khí hạt nhân trên quỹ đạo: câu trả lời đã có từ 09/07/1962 — loạt Fishbowl, Hawaii, vành đai bức xạ
+  nhân tạo giết vệ tinh (Telstar), dẫn tới các hiệp ước 1963/1967'
+skin: raumzeugen
+title_approved: 'Atomwaffe im All: Was uns Starfish Prime schon 1962 gezeigt hat'
+title_approved_by: Sếp, 2026-12-05 (qua MrBeast); vidIQ 88/100; khuôn tiêu đề K8
+length_group: 15-20
+created: '2026-12-05'
+step: 4a-giong (kịch bản qua cổng; chờ tải tư liệu và làm giọng)
+can_sep: false
+can_sep_reason: ''
+duration_s: null
+video_ratio: null
+ai_images:
+  ki: 0
+  illustration: 0
+cards: null
+scenes: null
+first_pass_sheet_fail: null
+final_score: null
+full_rerender: 0
+time_min:
+  quet-song-loc-de: 45
+  tu-lieu-xac-nhan: 25
+  kich-ban: 95
+tokens_claude: null
+cost:
+  tts_chars: 0
+  images: 0
+  vidiq_calls: 0
+  gpt_calls: 0
+  gemini_calls: 10
+drive_link: ''
+purge_at: ''
+channel: Raumzeugen
+published: ''
+updated: '2026-12-05T15:48:16'
+est_minutes: 16.8

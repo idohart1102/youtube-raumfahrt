@@ -14,3 +14,4 @@ Trạng thái:
 | Mã | Đề | Góc kể | Bộ áo | Nhóm độ dài | Thời lượng | Ngày xong | Trạng thái | Link Drive | Ghi chú |
 |---|---|---|---|---|---|---|---|---|---|
 | E001 | Apollo 8: Weihnachten 1968 am Mond | Chuỗi rủi ro không có xuồng cứu sinh: mọi thứ dựa vào một động cơ SPS; đỉnh ở TEI và câu Santa Claus, sự cố P01 trên đường về | raumzeugen | 15-20 |  |  | đang làm |  |  |
+| E002 | Starfish Prime 1962: Atomtest im All | Tin Nga và vũ khí hạt nhân trên quỹ đạo: câu trả lời đã có từ 09/07/1962 — loạt Fishbowl, Hawaii, vành đai bức xạ nhân tạo giết vệ tinh (Telstar), dẫn tới các hiệp ước 1963/1967 | raumzeugen |  |  |  | đang làm |  |  |

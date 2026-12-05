@@ -1,0 +1,19 @@
+# Tiếng gốc dùng trong tập (sổ tay A.8, B.2). Khai ở đây rồi đặt [O-TON o01] trong kịch bản.
+# src: id nguồn trong footage.yaml. in/dur: giây trong file nguồn. sub: phụ đề tiếng Đức (ngoặc „…“).
+# who: người nói · ngày (đã kiểm người nói bằng bản ghi lời gốc, không tin Whisper). mute_music: tắt nhạc khi phát (mặc định true).
+# A01 = JFK Library JFKWHA-207 (Radio and Television Address on the Nuclear Test Ban Treaty, 26.07.1963, White House Audio, US-Regierungswerk).
+# CHƯA TẢI (bước tu-lieu): mốc in đo lại bằng mốc từng từ khi tải; dur hiện là ước tính theo số chữ.
+o01:
+  src: A01
+  in: null
+  dur: 9.0
+  sub: '„Gestern hat ein Lichtstrahl die Dunkelheit durchschnitten. In Moskau wurden die Verhandlungen über einen Vertrag abgeschlossen, der alle Atomtests in der Atmosphäre, im Weltraum und unter Wasser verbietet.“'
+  who: John F. Kennedy · 26. Juli 1963
+  speaker_checked: 'Wortlaut geprüft gegen American Presidency Project (Radio and Television Address on the Nuclear Test Ban Treaty, 26.07.1963): "Yesterday a shaft of light cut into the darkness. Negotiations were concluded in Moscow on a treaty to ban all nuclear tests in the atmosphere, in outer space, and under water."'
+o02:
+  src: A01
+  in: null
+  dur: 8.0
+  sub: '„Eine Reise von tausend Meilen muss mit einem einzigen Schritt beginnen. Meine amerikanischen Mitbürger, lasst uns diesen ersten Schritt tun.“'
+  who: John F. Kennedy · 26. Juli 1963
+  speaker_checked: 'Wortlaut geprüft gegen American Presidency Project, gleiche Rede: "A journey of a thousand miles must begin with a single step. My fellow Americans, let us take that first step."'
