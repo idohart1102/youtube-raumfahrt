@@ -16,6 +16,32 @@ entries:
   USA: U-S-A
   JPL: Jot-Pe-El                # chưa thử
   KSC: K-S-C                    # chưa thử
+  # E001 Apollo 8 (chưa thử)
+  TLI: T-L-I                    # chưa thử
+  LM-3: El-Em-Drei  # sửa sau qc-voice v1
+  LTA-B: L-T-A-B                # chưa thử
+  MIT: M-I-T                    # chưa thử
+  TIME: Taim                    # chưa thử
+  Borman: Bormen                # chưa thử
+  Anders: Änders                # chưa thử
+  Slayton: Sleyton  # sửa sau qc-voice v2
+  Yorktown: Yorktaun            # chưa thử
+  Zond: Sond                    # chưa thử
+  Transearth: Trans-Erth  # sửa sau qc-voice v2
+  Genesis: Gehnesis  # sửa sau qc-voice v2
+  George Low: Dschordsch Loh    # chưa thử
+  McDivitt: Mäk-Diwitt          # chưa thử
+  Michael Collins: Maikel Kollins  # sửa sau qc-voice v1
+  Collins: Kollins              # chưa thử
+  Deke: Diek                    # chưa thử
+  Laitin: Leyton  # sửa sau qc-voice v3
+  Lauren: Loren                 # chưa thử
+  Margaret Hamilton: Margret Hämilton  # chưa thử
+  USS: U-S-S                    # chưa thử
+  simulierten Flug Programm 01: simulierten Flug, Programm Null Eins  # qc-voice v4: vỡ tiếng ở chỗ nối "Flug Programm"
+  Programm 01: Programm Null Eins  # chưa thử
+  Houstoner Zeit: Ortszeit Houston  # qc-voice v2: "Justoner" mất âm H, "Hjustoner" bị đánh vần H.J.; đọc thành cụm tự nhiên
+  KI-Illustrationen: Ka-I-Illustrationen  # chưa thử
   # tên tên lửa, tàu
   Saturn V: Saturn Fünf
   Saturn IB: Saturn Eins-B      # chưa thử

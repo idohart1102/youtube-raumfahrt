@@ -1,0 +1,74 @@
+Dưới đây là đánh giá phản biện độc lập cho bản đề xuất E002–E005 (không chỉnh sửa file, có đối chiếu dữ kiện bằng kiến thức và tìm kiếm web ngày 5/12/2026).
+
+---
+
+### 1. Xếp hạng, thứ tự, tuân thủ La bàn đề tài v1.8 & Đề bị bỏ sót
+
+* **Chấm điểm lệch thang La bàn:** Thang La bàn gồm: Độ mới/nóng (3) + Đà (2) + Mối nối (2) + Góc mới (2) + Kịp sóng (1).
+  * **#1 Apollo 11 (8,5/10):** Chấm nới tay. Chính đề xuất thừa nhận sóng Apollo ở Đức chỉ có **1 kênh** (Kosmos Archiv), tuổi 2–3 tuần, chỉ 1 video đi ngang và 1 video đang xuống → chưa đạt chuẩn "≥2 kênh" của Bước 2. Tuy nhiên, chọn làm **E002** vẫn hợp lý vì tên neo lớn nhất ngách.
+  * **#2 Apollo 1 (8,0/10):** Thực tế đây mới là đề **đúng chuẩn La bàn nhất** (sóng đoán trước mốc tròn 60 năm 27/1/2027, từ khóa +93,6%, bản EN 1,83M còn tăng, tiếng Đức trống).
+  * **#3 Skylab (7,0/10) và #4 Ham (6,5/10):** Cả hai **không có sóng** (0/7 điểm cho 3 tiêu chí sóng), theo thang La bàn chỉ đạt tối đa ~3/10. Việc đẩy **Ham lên E003** tự mâu thuẫn thẳng với dữ liệu vidIQ chính nhóm kéo về: đề động vật đang chết thảm ở Đức (Kosmos Archiv làm Ham được **326 view**, Laika 501, sứa 633, nhện 605; 0 outlier trong 6 tháng).
+* **Vi phạm Bộ lọc 30 tập đầu (Mục 0 Luật tiêu đề):**
+  * **E003 (Ham)** và **E004 (Skylab)** đều không có tên neo lớn với đại chúng Đức, không có móc DACH, không có thiên thể quen thuộc. Nhắc "nối Pete Conrad (Apollo 12)" cho Skylab nhưng trên tiêu đề hoàn toàn không xuất hiện Apollo hay Conrad.
+* **Thiếu hụt chiến lược & phiếu đề xuất:**
+  * **0/5 tập có góc DACH** (trong khi Mục 0 & khuôn K7 coi DACH là 1/3 nhịp kênh, và video mạnh nhất của Kosmos Archiv đạt 73,4k nhờ móc `"warum Deutschland mitflog"`).
+  * **Lệch nhịp sản xuất:** La bàn nêu nhịp ~1 tập/ngày, nhưng lịch đăng đề xuất kéo từ E001 (12–14/12) tới E005 (20–26/1/2027) — hơn 5 tuần chỉ ra 5 tập. Nếu giữ nhịp 1 tập/ngày, Apollo 1 phải là tập ~E035–E040, không phải E005.
+  * **Thiếu trường bắt buộc của phiếu (Bước 5):** Chưa có "rủi ro gượng ép", "số phút video ước tính / chỗ dùng AI", và "kiểu cấu trúc K1–K4" cho #2–#5; bước quét ngách lân cận (DDR, Chiến tranh Lạnh, cực quang, hàng không) bị bỏ qua ở vidIQ mà không ghi rõ đã bù bằng nguồn dự phòng nào.
+* **Các đề tốt hơn bị bỏ sót ngay trong `vidiq-raw.md`:**
+  1. **Gemini 8 (Neil Armstrong suýt chết khi ghép tàu 1966):** Bị loại không lý do thuyết phục, trong khi `neil armstrong` có 5.527 tìm kiếm/tháng ở Đức, tiếng Đức trống hoàn toàn (0 video), dùng được tên neo cực mạnh mà **không lặp chữ "Apollo"** trên tiêu đề. Thay **E003 (Ham)** bằng Gemini 8 tốt hơn nhiều.
+  2. **Columbia 2003 (kỷ niệm 1/2/2027):** Bị bỏ quên hoàn toàn dù chính `vidiq-raw.md` ghi bản EN mới đăng 28/11/2026 đạt 1,12M (21,8x), NatGeo DE 466k (VPH 48,2 còn chạy), tiếng Đức chưa có bản kể chuyện độc lập.
+  3. **Apollo 13:** Bị bỏ quên hoàn toàn dù có **9.829 lượt tìm/tháng tại Đức** (chỉ sau Apollo 11), 18 tháng qua tiếng Đức chỉ có bản WELT History 29k.
+  4. **Sigmund Jähn (móc DDR/DACH):** Chưa có phim tài liệu dài tiếng Đức nào (chỉ có clip chính trị/đồng hồ Ruhla 17k–42k), đạt Bộ lọc 30 tập đầu và giải bài toán 0/5 tập DACH (có thể thay E004 Skylab).
+
+---
+
+### 2. Lỗi dữ kiện & Khẳng định quá mức
+
+*(Đã tự kiểm qua kiến thức + tìm kiếm web ngày 5/12/2026)*
+
+1. **Apollo 11 – Báo động 1202:**
+   * **Mốc giờ (Chắc chắn):** Tổng cộng có **5 báo động** (4 lần 1202, 1 lần 1201: 102:38:22 [Armstrong gọi 102:38:26], 102:39:02, 102:42:18–19 [1201], 102:42:43, 102:42:58). *Cảnh báo:* tiêu đề từng test vidIQ *"4 Alarme in 4 Minuten"* là **sai số lượng** (5 báo động, không phải 4).
+   * **Vai trò Steve Bales (Chắc chắn — thiếu vế lõi):** Steve Bales đúng 26 tuổi (sinh 12/1942) và là người gọi "Go" lên Gene Kranz, **nhưng bỏ Jack Garman (24 tuổi)** với lý do "chưa có nguồn" là lỗ hổng nghiên cứu nghiêm trọng. Garman (phòng hậu trường SSR) là người tra bảng mã và nói "Go" cho Bales. Đưa một mình Bales lên tiêu đề mà không kể công Garman sẽ bị khán giả kỹ thuật Đức phản ứng.
+   * **Nguyên nhân công tắc SLEW (Chắc chắn — dễ gây hiểu sai):** Để công tắc radar hẹn gặp ở chế độ **SLEW** đúng là có trong quy trình, nhưng bản thân chế độ SLEW không tự làm quá tải; nguyên nhân gốc là **lỗi phần cứng lệch pha nguồn điện 800 Hz** giữa radar và máy tính AGC/CDU khiến radar bắn xung đếm giả ("cycle stealing"). Nếu viết gọn như bản nháp dễ bị hiểu nhầm là Aldrin gạt nhầm công tắc.
+   * **Mốc "60 Sekunden / 30 Sekunden" (Chắc chắn):** Đúng có lời gọi này từ Charlie Duke, nhưng cần lưu ý đó là thời gian tới mốc buộc hủy (Bingo), không phải còn đúng 30 giây là cạn sạch nhiên liệu (thực tế vẫn còn ~20–25 giây dự phòng đáp).
+2. **Apollo 1 (Chắc chắn):** Các dữ kiện `23:31:04,7` đến `23:31:19,4 GMT` (~14,7 giây — tốt khi bỏ mốc "17 Sekunden"), oxy 100% ở `16,7 psi`, cửa Block I mở vào trong đều **chính xác**. Riêng cụm *"21 tháng làm lại khoang Block II"* cần diễn đạt kỹ khi viết kịch bản: Block II đã được thiết kế từ trước cho bay Mặt Trăng; sau tai nạn NASA bỏ Block I có người lái và **tái thiết kế sâu** Block II (cửa mở ra ngoài, đổi hỗn hợp khí trên bệ phóng, đi lại dây điện) mất ~20,5 tháng tới Apollo 7.
+3. **Skylab 1973 (Chắc chắn):** Các mốc giây 63 (14/5/1973), phóng Skylab 2 (25/5), bung dù (26/5), EVA Conrad–Kerwin cắt dải nhôm (7/6) đều **chính xác**. *Cảnh báo:* tiêu đề test vidIQ *"Wie fünf Männer..."* sai dữ kiện (kíp Skylab 2 chỉ có **3 người**). Ngoài ra, tiêu đề chính *"gerettet durch einen Sonnenschirm"* **khẳng định quá mức/nửa sự thật** (dù chỉ cứu nhiệt độ; điện được cứu nhờ EVA ngày 7/6).
+4. **Ham 1961 (Chắc chắn):** Chuyến MR-2 (31/1/1961) kéo dài **16 phút 39 giây** (gần 17 phút — viết "16 Minuten" dễ bị soi). Việc von Braun chèn MR-BD (24/3) là thật, nhưng chính đề xuất thừa nhận *"Shepard lẽ ra bay trước"* chỉ là nhận định sử gia; vậy mà cả 2 phương án tiêu đề đều khẳng định nhân quả quá mạnh.
+5. **Luca Parmitano (Chắc chắn qua web):** Thông tin NASA công bố **Luca Parmitano làm phi công Artemis III ngày 9/6/2026** (bay quỹ đạo Trái Đất năm 2027 cùng Randy Bresnik) là **chính xác**. Các mốc EVA 23 (16/7/2013), ~1,5 lít nước, dấu hiệu từ EVA 22 (9/7/2013), báo cáo NASA 20/12/2013 đều **chính xác**. *Lưu ý:* mốc "23 phút" là khoảng thời gian từ lúc báo nước (~phút 44) đến lúc ra lệnh hủy EVA, không phải toàn bộ thời gian giải cứu (tổng EVA 1 giờ 32 phút) — tránh dùng sai nghĩa nếu tận dụng tiêu đề phương án `"23 Minuten, um einen Astronauten zu retten"`.
+6. **Roman Space Telescope (Chắc chắn qua web):** Ngày công bố ảnh đầu 7/12/2026 là **chính xác**.
+
+---
+
+### 3. Soi từng tiêu đề tiếng Đức theo `title-thumbnail-rules` v4.5
+
+| Tập / Đề | Tiêu đề đề xuất | Kiểm luật v4.5, độ tự nhiên & lời hứa | Đề xuất tốt hơn |
+|---|---|---|---|
+| **E002**<br>Apollo 11 | `Apollo 11: Der Alarm, bei dem ein 26-Jähriger Go sagte` (54 kt, ghi K3) | **LỖI KHUÔN K3:** K3 bắt buộc `[Tên]: Der/Die [vai trò con người]`, không dùng vật/sự kiện (`Der Alarm`). **Không tự nhiên:** `bei dem ... Go sagte` nghe dịch word-by-word, thiếu ngoặc kép Đức `„Go“`. **Rủi ro dữ kiện:** gạt mất Jack Garman. *(Phương án K10 `... – dann kam Alarm 1202` bị **trùng chữ "1202"** với thumbnail, phạm Mục 2.3, và hơi ngược trình tự hạ cánh).* | • **K1 (58 kt, chuẩn luật 2.1.6 dùng chữ số cho thời lượng, không lặp "1202"):** `Apollo 11: 4 Minuten, die über die Mondlandung entschieden`<br>• **K3 chuẩn (60 kt, tự nhiên, tránh chữ "Go"):** `Apollo 11: Der 26-Jährige, der die Mondlandung nicht abbrach`<br>• **K10 (68 kt, đúng dữ kiện):** `Apollo 11 1969: Kurz vor der Landung – dann überlastete der Computer` |
+| **E005**<br>Apollo 1 | `Apollo 1: Die Luke, die sich nicht öffnen ließ` (46 kt, ghi K3) | **LỖI KHUÔN K3:** `Die Luke` (cửa khoang) là đồ vật, không phải vai trò con người! **Điểm cộng:** đạo đức rất chuẩn (tôn trọng, không phô cảnh, không K9/K10), tiếng Đức tự nhiên. *(Phương án `...und die Lehre für den Mond` ngoài khuôn và cụm "bài học cho Mặt Trăng" nghe lạ tai với người Đức).* | • **K5 (58 kt, đúng góc điều tra, cực tự nhiên, tôn trọng, cách E001 tới 3 tập nên đạt xoay vòng):** `Apollo 1: Warum sich die Luke der Kapsel nicht öffnen ließ` |
+| **E004**<br>Skylab | `Skylab 1973: Beim Start beschädigt – gerettet durch einen Sonnenschirm` (70 kt, K4) | **Đạt khuôn K4 nhưng:** (1) **Hứa sai/thiếu nửa sự thật** (dù chỉ cứu nhiệt, không cứu điện); (2) Chạm trần 70 kt → **bị cắt mất chữ đắt nhất `Sonnenschirm`** trên điện thoại (cắt ở ~55 kt); (3) Trượt Bộ lọc 30 tập đầu. *(Phương án K10 63 kt đúng dữ kiện hơn, nhưng `der Schild` đứng trơ dễ bị đọc nhầm giống/nghĩa sang biển báo; nên ghép `Schutzschild`).* | • **K10 (66 kt, rõ ngữ cảnh & tự nhiên):** `Skylab 1973: Die erste Raumstation – dann riss der Schutzschild ab`<br>• **K10 gọn cho mobile (59 kt):** `Skylab 1973: Kaum gestartet – dann riss der Schutzschild ab` |
+| **E003**<br>Ham | `Ham 1961: 16 Minuten, die über Amerikas ersten Raumflug entschieden` (67 kt, K1) | **VI PHẠM Mục 2.1.2:** `Ham` là tên ít người biết nhưng đặt trần đầu tiêu đề (không neo danh xưng, không dùng dạng `\|`). **Phóng đại lời hứa:** 16:39 làm tròn 16 dễ bị soi; Ham chỉ làm chậm chuyến bay Mỹ chứ không "quyết định" nó. *(Phương án K10 `... – dann war Gagarin schneller` **sai luật K10** vì nói luôn kết cục sau `dann`, đồng thời khẳng định nhân quả chưa chắc chắn).* | *(Khuyên bỏ khỏi E003).* Nếu làm dự phòng: **K5 (56 kt, có đủ tên neo Gagarin + NASA + Ham, không khẳng định quá mức):** `Gagarin gegen NASA: Warum Schimpanse Ham die USA bremste` |
+| **Dự phòng**<br>Parmitano | `Luca Parmitano: Der Astronaut, der im All fast ertrank` (54 kt, K3) | **Tiêu đề viết tốt nhất trong bản nháp:** đúng chuẩn K3, tiếng Đức cực tự nhiên, lời hứa trả trọn. **Điểm yếu (Mục 0 & 2.1.2):** `Luca Parmitano` ít người Đức biết hơn `ISS`, đặt tên trần ở đầu làm yếu điểm neo cho kênh mới. | • **K3 có tên neo lớn `ISS` (48 kt):** `ISS 2013: Der Astronaut, der im All fast ertrank`<br>• **K10 giữ cả `ISS` lẫn tên người (63 kt):** `ISS 2013: Routine-Einsatz – dann lief Wasser in Parmitanos Helm` |
+
+* **Luật xoay vòng:** Nếu sửa E002 sang **K1** (hoặc K10), E003 sang đề khác (VD: Gemini 8 dùng K10 hoặc K3), E004 dùng **K10/K4**, E005 dùng **K5** (cách E001 K5 đúng 3 tập) → toàn bộ bảng sẽ sạch khuôn, không trùng K3 hai lần. Lưu ý E001 (Apollo 8) và E002 (Apollo 11) liền nhau đều bắt đầu bằng `Apollo X:` là chấp nhận được để bám cụm Apollo, nhưng tuyệt đối không để E003–E004 dính thêm Apollo nữa.
+
+---
+
+### 4. Rủi ro tư liệu >80% video
+
+1. **Apollo 1 (22–26 phút) — Rủi ro CAO (đề xuất đánh giá quá lạc quan):** Không có video động bên trong khoang lúc cháy; ảnh cháy rụi lại vướng đạo đức và giới hạn quảng cáo YouTube; cấm phát âm thanh lúc tử nạn. Để đạt >80% video thật (~18–21 phút) không bị độn ảnh tĩnh, bắt buộc phải dành tỷ trọng lớn (~45–50% thời lượng) cho phim huấn luyện, điều trần Thượng viện, phim thử nghiệm đốt lửa của NASA sau tai nạn và quá trình làm lại Block II tới Apollo 7.
+2. **Apollo 11 – 1202 (22–26 phút) — Rủi ro TRUNG BÌNH-CAO:** Phim 16mm DAC nhìn qua cửa sổ chỉ dài ~12–13 phút (một góc quay dễ nhàm); **không có video quay cận DSKY hiện mã 1202** và không có hình quay trực tiếp Bales/Garman đúng giây xảy ra sự cố. Phần giải thích kỹ thuật (radar lệch pha, AGC, priority scheduling) sẽ ngốn nhiều đồ họa → dễ tụt xuống dưới ngưỡng 80% nếu kéo lên 22–26 phút. **Nên hạ về nhóm 15–20 phút** hoặc khai thác mạnh phim MIT Instrumentation Lab + LM simulator.
+3. **Skylab 1973 (22–26 phút) — Rủi ro THẤP NHẤT:** Kho phim 16mm màu NASA (phóng Saturn V, tập bể nước Marshall, cảnh quay trạm hư hại ngoài quỹ đạo, bung dù, EVA 7/6, phim *"Skylab: The First 40 Days"*) dư sức lấp >80%. *Lưu ý pháp lý:* bỏ ý định lấy từ kho ESA (năm 1973 ESA chưa thành lập; clip ESA bị dính giấy phép riêng), chỉ cần dùng trực tiếp Public Domain của NASA/NARA.
+4. **Ham 1961 — Rủi ro RẤT CAO:** Video gốc về Ham/MR-2 chỉ khoảng 5–10 phút; kéo dài sẽ phải bù phim Liên Xô cho phần Gagarin (**rủi ro bản quyền tư liệu Liên Xô** — chính đề xuất đã loại Almaz/Krikaljow vì lý do này nhưng lại quên ở đây). Ngoài ra cảnh thử nghiệm tinh tinh rất nhạy cảm với khán giả Đức (Tierschutz) và chính sách YouTube.
+5. **Luca Parmitano (15–20 phút) — Rủi ro TRUNG BÌNH-CAO:** Luồng NASA TV của EVA 23 đơn điệu và không thấy rõ nước trong mũ; phải xen kẽ nhiều B-roll ISS, tập huấn EMU và đồ họa mặt cắt mũ (cẩn thận vượt 20% đồ họa; kiểm giấy phép clip phỏng vấn từ ESA).
+
+---
+
+### Điểm tổng bản đề xuất: **5,5 / 10**
+*(Nghiên cứu vidIQ ban đầu và kỷ luật kiểm chứng vài dữ kiện nhạy cảm tốt, nhưng khâu chọn đề E003–E004, áp khuôn tiêu đề và đánh giá kho tư liệu còn lỗi hệ thống).*
+
+### DANH SÁCH LỖI CHẶN (Phải sửa trước khi trình Sếp)
+1. **Sai khuôn K3 ở cả 2 tiêu đề chủ lực (#1 Apollo 11 và #2 Apollo 1):** Đều đặt sự kiện/đồ vật (`Der Alarm`, `Die Luke`) vào vị trí `[vai trò con người]` của K3 → phải viết lại đúng khuôn (gợi ý: Apollo 11 sang K1/K10 hoặc K3 dùng `Der 26-Jährige`, Apollo 1 sang K5 `Warum sich die Luke der Kapsel nicht öffnen ließ`).
+2. **Đề E003 (Ham 1961) trượt toàn diện:** Tự mâu thuẫn với số liệu vidIQ (đề động vật chết ở Đức, Ham 326 view), trượt Bộ lọc 30 tập đầu, **vi phạm Luật 2.1.2** (đặt tên ít người biết `Ham` trần ở đầu tiêu đề), phương án K10 vi phạm luật K10 (nói kết cục sau `dann`) và quên rủi ro bản quyền tư liệu Liên Xô cho vế Gagarin → **thay E003 bằng đề khác** (ưu tiên **Gemini 8** hoặc **Sigmund Jähn** để có góc DACH).
+3. **E004 (Skylab) chưa đạt Bộ lọc 30 tập đầu & tiêu đề chính hứa sai nửa sự thật:** Tiêu đề 70 ký tự bị cắt mất `Sonnenschirm` trên điện thoại và chỉ đúng một nửa (bỏ qua EVA cứu điện 7/6). Cần chuyển sang phương án K10 đã chỉnh (`Schutzschild`) hoặc thay bằng đề mạnh hơn bị bỏ sót (**Columbia 2003 / Apollo 13 / Sigmund Jähn**).
+4. **Lỗ hổng dữ kiện Apollo 11:** Bắt buộc bổ sung nguồn **Jack Garman** và làm rõ **lỗi phần cứng lệch pha nguồn điện** kết hợp chế độ SLEW (không đổ lỗi nhầm cho công tắc), đồng thời không lặp chữ `"1202"` giữa tiêu đề và thumbnail.
+5. **Chấm lại thang điểm La bàn & hoàn thiện phiếu Bước 5:** Hạ điểm các đề không có sóng về đúng thang (hoặc ghi rõ là "đề biên tập không sóng"), chốt lại mâu thuẫn giữa nhịp 1 tập/ngày với lịch đăng E005 vào 20–26/1/2027, và bổ sung ước tính số phút video thật/chỗ dùng AI cho Apollo 1 và Apollo 11 (cân nhắc rút Apollo 11 về 15–20 phút).

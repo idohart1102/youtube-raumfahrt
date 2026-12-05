@@ -1,27 +1,28 @@
 ---
 name: san-xuat-tap
-description: Điều phối sản xuất một tập Raumzeugen từ khi Sếp chọn đề tới khi vào kho trên Drive, theo bộ máy bản 4 (docs/pipeline.md). Dùng khi bắt đầu tập mới, khi hỏi "tập E00x đang ở đâu", khi chạy tiếp một tập, hoặc khi gối đầu nhiều tập để đạt khoảng 1 tập/ngày. Gọi các skill con theo bước.
+description: Điều phối sản xuất một tập Raumzeugen từ khi Sếp duyệt đề (qua MrBeast) tới khi vào kho trên Drive, theo bộ máy bản 4 (docs/pipeline.md). Dùng khi bắt đầu tập mới, khi hỏi "tập E00x đang ở đâu", khi chạy tiếp một tập, hoặc khi gối đầu nhiều tập để đạt khoảng 1 tập/ngày. Gọi các skill con theo bước.
 ---
 
 # Điều phối một tập (Opus 5.5 giữ vai điều phối)
+**Người điều phối là MrBeast** (bot quản lý studio trong Orca, Sếp giao 2026-12-05). Agent dừng ở cổng nào thì báo MrBeast. Chỉ **chủ đề** và **tiêu đề** chờ Sếp duyệt, qua MrBeast. Mọi việc khác (kênh đích, thumbnail, `can_sep`, sửa luật, commit, push) MrBeast quyết. Chi tiêu không giới hạn. Đăng vẫn do Sếp.
 Luật: hiến pháp `docs/channel-dna.md` → luật chuyên đề → sổ tay `docs/craft-playbook.md` → `docs/pipeline.md`. Lệnh chạy bằng `.venv/bin/python core/scripts/<script>.py`.
 
 ## Trước mỗi phiên
-1. `status.py list`: xem các tập đang làm, cờ dừng `can_sep`, cổng còn thiếu. Tập có `can_sep: true` thì báo Sếp, không tự chạy tiếp.
+1. `status.py list`: xem các tập đang làm, cờ dừng `can_sep`, cổng còn thiếu. Tập có `can_sep: true` thì báo MrBeast, không tự chạy tiếp.
 2. `deliver.py --purge-due`: xóa media trên máy của các tập đã giao quá 12 giờ.
 3. Gối đầu: tập N ở bước 4-6, tập N+1 ở bước 2-3, tập N+2 ở bước 1. Máy chỉ render một tập một lúc; tải tư liệu chạy nền.
 
 ## Các bước và skill
 | Bước | Việc | Skill | Model | Cổng (ghi ở qa/gates.jsonl) |
 |---|---|---|---|---|
-| 1 | Quét sóng, xếp hạng 3-5 đề → **Sếp chọn đề và kênh đích** | `quet-song` | Neon Med quét, Sonnet kéo vidIQ, Opus lọc | Sếp |
+| 1 | Quét sóng, xếp hạng 3-5 đề → **Sếp duyệt chủ đề** (qua MrBeast), MrBeast chốt kênh đích | `quet-song` | Neon Med quét, Sonnet kéo vidIQ, Opus lọc | Sếp (qua MrBeast) |
 | 1→2 | Mở tập: `new_episode.py --slug … --topic … --length-group … --skin <bộ áo của kênh đích>` | | máy | |
 | 2a | Kiểm kê, tải tư liệu, giấy phép | `tu-lieu` | Neon Low, Codex/máy | Opus xem |
-| 2b | Phiếu lời hứa (góc, tiêu đề, ý thumbnail) | `dong-goi` gđ 1 | Opus; Neon Med chấm | `promise` |
+| 2b | Phiếu lời hứa (góc, tiêu đề dự kiến, ý thumbnail); **tiêu đề chờ Sếp duyệt qua MrBeast** trước khi chốt | `dong-goi` gđ 1 | Opus; Neon Med chấm | `promise` |
 | 3 | Số liệu thô, brief, `facts.md`, kịch bản Đức + bản lược Việt | `viet-kich-ban` | Carbon Med, Opus; Neon High chấm | `facts`, `script-machine`, `script` (≤ 3 lượt chấm) |
 | 4a | Giọng Konrad, máy so Whisper, Neon High nghe | `giong` | máy, Neon High | `voice-machine`, `voice` (≤ 2 lượt chấm) |
 | 4b-4e | Kế hoạch cảnh, ảnh AI, ảnh ghép, sửa Pha 2, trộn âm, nháp theo chương | `dung-tap` | Opus Pha 1; GPT 6.2 sol soi; Neon Med Pha 2; Neon High chương | `plan-lint`, `asset`, `sheet` (mỗi cảnh ≤ 2 lượt trượt), `audio-master`, `chapter:chNN` (≤ 3 lượt mỗi chương) |
-| 5 | Thumbnail thật, metadata | `dong-goi` gđ 2 | Opus; GPT 6.2 sol soi; Carbon chấm; vidIQ chấm bắt buộc (Sonnet) | `thumbnail-gpt`, `thumbnail` (≤ 3), `thumbnail-vidiq` (≥ 80), `meta` |
+| 5 | Thumbnail thật, metadata; tiêu đề cuối phải là tiêu đề Sếp đã duyệt (đổi thì gửi duyệt lại) | `dong-goi` gđ 2 | Opus; GPT 6.2 sol soi; Carbon chấm; vidIQ chấm bắt buộc (Sonnet) | `thumbnail-gpt`, `thumbnail` (≤ 3), `thumbnail-vidiq` (≥ 80), `meta` |
 | 6a-6c | Ghép bản cuối, Neon High duyệt, so kênh mẫu, Opus chốt | `qc-tap` | máy, Neon High, Opus | `render-check`, `final` (≤ 3 lượt), `package`, `vs-reference` (3 tập đầu của kênh) |
 | 6d | Giao kho Drive, ghi sổ, hẹn dọn máy | `giao-kho` | GPT 6.2 sol Low | signoff Opus |
 | 7 | Sếp đăng; số liệu ngày 7, 28; bài học | `dang-tai` | Sếp, Sonnet (vidIQ), Neon Med | |
@@ -29,14 +30,14 @@ Luật: hiến pháp `docs/channel-dna.md` → luật chuyên đề → sổ tay
 ## Luật điều phối
 - **Người làm không tự chấm.** Mọi lượt chấm là phiên mới qua `gemini_run.py` hoặc `gpt_review.py`, ghi kết quả có mã băm vào `qa/gates.jsonl`. Không sửa tay sổ cổng.
 - **Ngoại lệ chỉ Opus ghi**, kèm lý do cụ thể: `status.py override <mã> --gate … --reason …`. Ảnh nghi bị chấm nhầm thì ghi vào `qa/asset_override.md`, có h0 của cảnh.
-- **Trần vòng** (config.yaml `caps`, đếm theo lượt chấm; ảnh ghép đếm theo từng cảnh): quá trần thì máy tự đặt `can_sep: true` và mọi script dừng. Báo Sếp gồm: cổng nào, lỗi lặp lại là gì, đề xuất cách gỡ. Sếp cho chạy tiếp thì `status.py resume <mã> --reason …`, cổng đó được thêm 1 lượt.
+- **Trần vòng** (config.yaml `caps`, đếm theo lượt chấm; ảnh ghép đếm theo từng cảnh): quá trần thì máy tự đặt `can_sep: true` và mọi script dừng. Báo MrBeast gồm: cổng nào, lỗi lặp lại là gì, đề xuất cách gỡ. MrBeast cho chạy tiếp thì `status.py resume <mã> --reason …`, cổng đó được thêm 1 lượt.
 - **Dự phòng model**:
   - Bước làm (viết, dựng, đóng gói): model lỗi thì gọi Sonnet đúng vai, ghi lý do vào `log.md`.
   - Bước chấm sản phẩm do Claude làm: không dùng Claude thay. Thử lại; vẫn lỗi thì dùng model khác họ Claude cùng loại việc (hình: GPT 6.2 sol; vai Neon Med: `gemini_run.py --fallback` dùng Gemini 4 Carbon), ghi lý do.
-  - 4 cổng Neon High (kịch bản, giọng, chương, bản cuối): lỗi 2 lần thì `can_sep`, báo Sếp, không đổi model.
-- **Hết credit vidIQ** ở bất kỳ bước nào: dừng bước đó và nhắn Sếp nâng gói (Sếp chốt 2026-12-05).
+  - 4 cổng Neon High (kịch bản, giọng, chương, bản cuối): lỗi 2 lần thì `can_sep`, báo MrBeast, không đổi model.
+- **Hết credit** (vidIQ, TTS, ảnh AI) ở bất kỳ bước nào: báo MrBeast nạp thêm (chi tiêu không giới hạn, 2026-12-05).
 - **Khóa code trong tập**: Chỉ sửa `core/` trong **cửa sổ sửa code**: ngay sau khi tập N được Opus chốt (`status.py signoff`) và trước khi tập kế tiếp vào Pha 1 (bước 4b). Tập đang ở bước 1-4a không bị ảnh hưởng. Mọi cache băm theo code, nên tập dựng sau đó tự render lại đúng phần bị ảnh hưởng. Lỗi phát hiện giữa chừng thì ghi vào `docs/error-log.md` và chờ cửa sổ kế tiếp.
 - **Không bao giờ render lại cả tập.** Sửa cảnh nào chỉ render lại cảnh đó. Phải kiểm lại cả tập khi đổi lời, đổi giọng, sửa code chung, hoặc sửa từ 1/3 số cảnh trở lên.
 - **3 tập đầu kiểm chặt hơn**: Opus chốt mắt đủ ảnh ghép của mọi chương; so kênh mẫu ở cả 3 tập.
-- **Báo Sếp**: khi có đề để chọn; khi tập vào kho (link Drive, thời lượng, điểm bản cuối, bản lược tiếng Việt); khi `can_sep`; khi hết credit vidIQ. Báo ngắn, tiếng Việt.
+- **Báo MrBeast**: khi có đề để Sếp duyệt; khi tới lúc chốt tiêu đề (3-5 phương án tiếng Đức kèm nghĩa tiếng Việt, điểm vidIQ, khuôn, lý do, phương án đề xuất); khi tập vào kho (link Drive, thời lượng, điểm bản cuối, bản lược tiếng Việt); khi `can_sep` hoặc cổng Neon High lỗi; khi hết credit; khi thiếu thứ chỉ Sếp làm được (nhạc Audio Library, rclone). Báo ngắn, tiếng Việt.
 - **Đo mỗi tập**: `status.yaml` ghi thời gian, số vòng, chi phí. Ghi tay `tokens_claude` và `time_min` từng bước vào `status.yaml`. Bản nâng cấp sau tập 1, 3, rồi mỗi 5 tập (`docs/pipeline.md` mục 8).

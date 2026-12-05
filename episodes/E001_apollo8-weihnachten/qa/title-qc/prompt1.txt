@@ -1,0 +1,31 @@
+Du bist unabhängiger Prüfer für YouTube-Titel eines deutschen Raumfahrtgeschichte-Kanals ("Raumzeugen"). Antworte auf VIETNAMESISCH, knapp, Tabellenform. Neue Sitzung, du hast diese Titel nicht geschrieben.
+
+KANAL-DNA (verbindlich):
+- Versprechen: „Originalaufnahmen. Originalton. Geprüfte Geschichte.“ Stimme: ruhiger Ermittler, der Zeugen (Originalton, Dokumente) nahebringt. Ästhetik öffentlich-rechtliches Fernsehen; Publikum eher älter.
+- Verboten: falsche/übertriebene Versprechen (Titel muss vom Video gedeckt sein), Clickbait-Wörter (NASA bestätigt, ENDLICH, verrät, IRRE, schockierte alle, wirklich max. 1x pro 5 Folgen), Großschreibung ganzer Wörter, Kopieren von Formulierungen der Konkurrenz.
+- Titel 45–70 Zeichen, Name (Apollo 8) in den ersten 40 Zeichen, deutsche Anführungszeichen, Zahlen als Ziffern, Personenzahl 1–12 als Wort.
+- Zugelassene Titelmuster: K1 „[Name]: [N Stunden], die über [X] entschieden“; K3 „[Name]: Der/Die [Rolle], [seltsame Tatsache]“; K5 „[Name]: Warum [Paradox]“ (ohne ?); K9 „„[echtes Zitat]“ | [Name] ([Jahr])“; K10 „[Name] [Jahr]: [Normalzustand] – dann [Ereignis]“ (ohne Ausgang). Neue Muster bräuchten Zustimmung des Chefs.
+
+FAKTEN (geprüft): Apollo 8, Start 21.12.1968, erste bemannte Mondumrundung, ohne Mondfähre (also kein „Rettungsboot“ wie später Apollo 13). 10 Umläufe, 20 Stunden 11 Minuten im Mondorbit (24.12. ca. 4 Uhr bis 25.12. ca. 0:10 Uhr Houston-Zeit). Nach dem Einschuss in den Mondorbit gab es nur noch einen Weg heim: das eine SPS-Triebwerk musste hinter dem Mond, ohne Funkkontakt, zünden (TEI). Es zündete einwandfrei; es gab KEINEN tatsächlichen Defekt im Mondorbit. Danach Lovell: „Please be informed, there is a Santa Claus.“ Auf dem Rückweg löschte Lovell versehentlich Navigationsdaten (P01), behoben. Keine Toten.
+Video: 22–26 Min, Struktur „Rettung/Beinahe“: jede Gefahr eine Frage; Höhepunkt die TEI-Zündung und das Santa-Claus-Zitat. Die Zahl im Titel muss in den ersten 60 s fallen.
+
+DATEN DER KONKURRENZ (DE, Ausreißer):
+- Kosmos Archiv „Was die Apollo-Astronauten wirklich auf dem Mond sahen – und warum Deutschland mitflog“ 73k, 241x (Kanal 4,3k, KI-Stimme).
+- Kosmos Archiv „Warum die NASA nach 1972 nie wieder Astronauten zum Mond schickte“ 50k, 19x.
+- Kosmos Archiv „Was Apollo-Astronauten nachts auf dem Mond erlebten – kaum zu glauben“ 23k, 8x.
+- Ältere Gewinner: „Das Apollo 13 Desaster“ 749k; Terra X „5 Gründe warum die Mondlandung fast gescheitert wäre“ 434k; NZZ „Apollo 11: Wie die erste Mondlandung möglich wurde – und doch beinahe scheiterte“ 224k; „Apollo 13 – Rettung im All“ 194k.
+- Clickbait-Varianten („verrät ENDLICH…“, „schockierte alle“) bringen nur 2–23k und sind für uns verboten.
+- Erkenntnis: Gewinner = großer Name + Typ „beinahe gescheitert/Rettung“ oder „was sie erlebten/sahen“. Formulierungen kopieren funktioniert nicht.
+
+KANDIDATEN (vidIQ-Score in Klammern, nur Hinweis):
+T2 „Apollo 8: 20 Stunden zu Weihnachten – drei Leben am seidenen Faden“ (81)  ← Hauptprüfling
+T1 „Apollo 8: 20 Stunden zu Weihnachten – drei Leben im Mondorbit“ (80)
+N1 „Apollo 8: 20 Stunden zu Weihnachten – drei Leben, ein Triebwerk“
+N2 „Apollo 8: Was drei Männer Weihnachten 1968 hinter dem Mond erlebten“ (neues Muster)
+K9 „„Es gibt einen Weihnachtsmann“ | Apollo 8 (1968)“ (79)
+
+AUFGABE:
+1. Prüfe T2 gründlich: Wahrheit/Übertreibung („am seidenen Faden“ bei Mission ohne realen Defekt?), Ton vs. DNA (Boulevard?), natürliches Deutsch, Klarheit auf Handy (erste 55 Zeichen), Nähe zu Gewinner-Typen, Risiko, dass Zuschauer ein Apollo-13-Drama erwarten.
+2. Bewerte jeden Kandidaten 1–10 in: Wahrheit, DNA-Ton, Deutsch, Klickkraft, Passung Gewinner-Typ; Gesamt.
+3. Schlage bis zu 3 verbesserte Titel vor (eigene Formulierung, Regeln oben, mit Zeichenzahl und Muster), die Weihnachten nennen.
+4. Schluss: „EMPFEHLUNG: <Titel>“ und „ERSATZ: <Titel>“ und „SCHWERE FEHLER IN T2: ja/nein“.

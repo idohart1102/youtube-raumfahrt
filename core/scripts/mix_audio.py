@@ -10,11 +10,19 @@ Năm lớp theo sổ tay B.2:
 - Tiếng nền khoảng -28 dB: cabin (ù khoang tàu), static (nhiễu radio), hoặc file.
 - SFX tự tổng hợp bằng ffmpeg (không vướng giấy phép): subhit, whoosh, clunk, quindar_in, quindar_out; hoặc file.
 Cache theo băm của kế hoạch + file: không đổi thì không trộn lại.
+Chặn an toàn (sổ lỗi số 36: mix.wav từng phình 24,6 GB làm đầy ổ):
+- Đầu vào lặp có số vòng hữu hạn (không dùng -stream_loop -1); apad có whole_len, atrim cắt theo số mẫu.
+- Mọi lệnh ghi wav dài có -t (độ dài tập + 1 giây) và -fs; một luồng canh cỡ file, vượt trần thì dừng ffmpeg và xóa file.
+- Không trộn khi ổ còn dưới 10 GiB; trộn xong kiểm độ dài và cỡ file.
 """
 import argparse
 import json
+import math
 import re
+import shutil
 import subprocess
+import threading
+import time
 from pathlib import Path
 
 import numpy as np
@@ -25,6 +33,9 @@ import sigs
 A = rz.CFG['audio']
 SR = A['sr']
 ENV_SR = 1000
+MIN_FREE = A.get('min_free_gib', 10) * 2 ** 30   # dưới mức này không trộn
+MAX_OUT = A.get('max_wav_bytes', 2 * 10 ** 9)     # trần cỡ một file wav đầu ra
+OUT_BPS = SR * 2 * 3                              # wav stereo 24 bit
 
 SFX = {  # công thức tổng hợp (đã dùng ở bản thử Apollo 13; whoosh/clunk đã hạ theo góp ý Gemini)
     'subhit': ['-f', 'lavfi', '-i', 'sine=f=48:d=1.6', '-f', 'lavfi', '-i', 'anoisesrc=c=brown:d=1.6:a=0.6',
@@ -91,7 +102,62 @@ def write_wav_f32(path, data, sr):
     raw.unlink()
 
 
-def master(src, dst):
+def loops(f, need):
+    """Số vòng lặp thêm (hữu hạn) để file dài ít nhất need giây. Không bao giờ -stream_loop -1."""
+    d = rz.duration(f)
+    if d <= 0:
+        raise SystemExit(f'không đọc được độ dài {f}')
+    return str(max(0, math.ceil(need / d) - 1))
+
+
+def check_disk(path):
+    free = shutil.disk_usage(path).free
+    if free < MIN_FREE:
+        raise SystemExit(f'ổ chỉ còn {free / 2 ** 30:.1f} GiB trống (cần ≥ {MIN_FREE / 2 ** 30:.0f} GiB): không trộn')
+
+
+def ff_guarded(args, out, max_s):
+    """Chạy ffmpeg ghi wav `out`, giới hạn -t và -fs; canh cỡ file lúc ghi, vượt trần thì dừng, xóa, báo lỗi."""
+    cap = min(MAX_OUT, int((max_s + 5) * OUT_BPS * 1.05) + 10 ** 6)
+    cmd = ['ffmpeg', '-nostdin', '-y', '-loglevel', 'error'] + [str(a) for a in args] + \
+          ['-t', f'{max_s:.3f}', '-fs', str(cap), str(out)]
+    p = subprocess.Popen(cmd)
+    over = threading.Event()
+
+    def watch():
+        while p.poll() is None:
+            try:
+                too_big = out.exists() and out.stat().st_size > cap
+                low = shutil.disk_usage(out.parent).free < 2 * 2 ** 30
+            except OSError:
+                too_big = low = False
+            if too_big or low:
+                over.set()
+                p.kill()
+                return
+            time.sleep(0.5)
+
+    threading.Thread(target=watch, daemon=True).start()
+    rc = p.wait()
+    size = out.stat().st_size if out.exists() else 0
+    if over.is_set() or size > cap:
+        out.unlink(missing_ok=True)
+        raise SystemExit(f'{out.name} vượt trần {cap / 1e9:.2f} GB hoặc ổ sắp đầy: đã dừng ffmpeg và xóa file')
+    if rc != 0:
+        out.unlink(missing_ok=True)
+        raise SystemExit(f'ffmpeg lỗi (mã {rc}) khi ghi {out.name}')
+    return size
+
+
+def check_out(out, want_s, size):
+    got = rz.duration(out)
+    if abs(got - want_s) > 0.5:
+        out.unlink(missing_ok=True)
+        raise SystemExit(f'{out.name} dài {got:.2f} s, kế hoạch {want_s:.2f} s: đã xóa')
+    print(f'{out.name}: {size / 2 ** 30:.3f} GiB, {got:.3f} s')
+
+
+def master(src, dst, dur):
     T = A['target_lufs']
     base = f'loudnorm=I={T}:TP={A["true_peak"]}:LRA=11'
     r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(src), '-af', base + ':print_format=json', '-f', 'null', '-'],
@@ -99,7 +165,9 @@ def master(src, dst):
     m = json.loads(r.stderr[r.stderr.rfind('{'):r.stderr.rfind('}') + 1])
     af = (f"{base}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
           f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,aresample={SR}")
-    rz.ff('-i', src, '-af', af, '-ac', 2, '-c:a', 'pcm_s24le', dst)
+    check_disk(dst.parent)
+    size = ff_guarded(['-i', src, '-af', af, '-ac', 2, '-c:a', 'pcm_s24le'], dst, dur + 1.0)
+    check_out(dst, dur, size)
     r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(dst), '-af', 'ebur128=peak=true', '-f', 'null', '-'],
                        capture_output=True, text=True)
     tail = r.stderr[r.stderr.rfind('Summary'):]
@@ -133,6 +201,13 @@ def main():
         print('âm thanh không đổi, dùng lại', mst)
         return
 
+    dur_ep = float(plan['duration'])
+    st_dur = rz.status(ep).get('duration_s')
+    if st_dur and abs(float(st_dur) - dur_ep) > 2.0:
+        raise SystemExit(f'độ dài kế hoạch âm thanh {dur_ep:.1f} s lệch status.yaml {float(st_dur):.1f} s: chạy lại timeline.py')
+    if not 60 <= dur_ep <= 3600:
+        raise SystemExit(f'độ dài tập {dur_ep:.1f} s bất thường')
+    check_disk(ad)
     inputs, chains, labels = [], [], []
 
     def add_input(args):
@@ -160,14 +235,15 @@ def main():
     for bd in plan['bed']:
         f = find(bd['file']) if bd.get('file') else synth(bd['name'], BED, ad / 'sfx' / f"bed_{bd['name']}.wav")
         dur = bd['to'] - bd['from']
-        idx = add_input(['-stream_loop', '-1', '-i', str(f)])
+        idx = add_input(['-stream_loop', loops(f, dur), '-i', str(f)])
         delayed(idx, bd['from'], pre=f'atrim=duration={dur:.3f},afade=t=in:d=1.5,afade=t=out:st={max(0, dur - 2):.2f}:d=2,',
                 vol=db(bd['db']))
     for i, m in enumerate(plan['music']):
         env = ad / f'env_{i}.wav'
         write_wav_f32(env, envelope(m, plan), ENV_SR)
         dur = m['to'] - m['from']
-        mi = add_input(['-stream_loop', '-1', '-i', str(find(m['file']))])
+        mf = find(m['file'])
+        mi = add_input(['-stream_loop', loops(mf, m.get('offset', 0) + dur), '-i', str(mf)])
         ei = add_input(['-i', str(env)])
         ms = int(round(m['from'] * 1000))
         chains.append(f'[{mi}:a]aresample={SR},aformat=sample_fmts=fltp:channel_layouts=stereo,'
@@ -175,15 +251,17 @@ def main():
         chains.append(f'[{ei}:a]aresample={SR},aformat=sample_fmts=fltp:channel_layouts=stereo,atrim=duration={dur:.3f}[e{i}]')
         chains.append(f'[m{i}][e{i}]amultiply,adelay={ms}|{ms}[mm{i}]')
         labels.append(f'mm{i}')
+    ns = int(round(dur_ep * SR))  # cắt theo số mẫu, không dựa vào pts (pts lệch khi có đầu vào lặp)
     graph = ';'.join(chains) + ';' + ''.join(f'[{l}]' for l in labels) + \
-        f"amix=inputs={len(labels)}:duration=longest:normalize=0,apad,atrim=duration={plan['duration']:.3f}[out]"
+        f"amix=inputs={len(labels)}:duration=longest:normalize=0,asetpts=N/SR/TB,apad=whole_len={ns},atrim=end_sample={ns}[out]"
     gf = ad / 'graph.txt'
     gf.write_text(graph, encoding='utf-8')
     import resource  # một lệnh ffmpeg mở 100-300 file: nâng giới hạn file mở của tiến trình con (macOS mặc định 256)
     soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
     resource.setrlimit(resource.RLIMIT_NOFILE, (min(max(soft, 4096), hard), hard))
-    rz.ff(*inputs, '-/filter_complex', gf, '-map', '[out]', '-ac', 2, '-c:a', 'pcm_s24le', mix)
-    lufs, peak = master(mix, mst)
+    size = ff_guarded([*inputs, '-/filter_complex', gf, '-map', '[out]', '-ac', 2, '-c:a', 'pcm_s24le'], mix, dur_ep + 1.0)
+    check_out(mix, dur_ep, size)
+    lufs, peak = master(mix, mst, dur_ep)
     rz.save_json(ad / 'mix.json', {'hash': h, 'plan_sha': rz.file_sha(ep / 'build' / 'audio_plan.json'), 'lufs': lufs, 'peak': peak,
                                     'ts': rz.now()})
     ok = abs(lufs - A['target_lufs']) <= 1.0 and peak <= A['true_peak'] + 0.1  # sổ tay B.2: đỉnh dưới -1,5 dBTP

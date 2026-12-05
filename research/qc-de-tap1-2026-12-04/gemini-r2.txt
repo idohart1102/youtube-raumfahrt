@@ -1,0 +1,62 @@
+### 0) Xét lại điểm P01 vòng 1 (trung thực)
+- **Tôi nhận sai ở vòng 1.** Đối chiếu trực tiếp *Apollo 8 Flight Journal*: lúc **106:27:28 GET** (chiều 25/12/1968 giờ Houston / ~23:18 UTC, tức ~17 giờ **sau TEI, trên đường về**), Jim Lovell bấm nhầm **P01** khi định nhập sao 01 (`"For some reason, we suddenly got a Program 01 and a 'No Attitude' light"`), không phải ngày 23/12 lúc ~55h GET. Bản 2 giữ *"trên đường về"* và yêu cầu kiểm giờ bay theo AFJ là chính xác.
+
+---
+
+### 1) Các lỗi vòng 1 đã sửa đạt chưa? Còn lỗi nào?
+- **Đã sửa đạt:**
+  - Áp đúng luật `≥2 kênh`: hạ Apollo 12/J002E3 vì sóng KY26 ở Đức chỉ có 1 kênh và VPH đang rơi mạnh.
+  - Bổ sung dữ liệu xu hướng (`"apollo 8"` +113%, ~6.100 lượt/tháng ở Đức) để xác nhận sóng đoán trước Giáng sinh.
+  - Xóa sạch các tiêu đề sai sự thật/gượng từ vòng 1; thêm sắc thái khoa học ("most likely", tính ngược 1971, preprint Loeb chưa bình duyệt) và cảnh báo bản quyền ảnh/JAXA cho #2.
+- **Lỗi/sạn còn sót:**
+  - **Chưa đóng điều kiện lọc #4 cho #1 Apollo 8:** còn treo việc quét các kênh TV/Doku Đức (Terra X, ARTE, ZDF, Welt/N24, SWR) nhưng đã chốt điểm Góc mới 1,5/2.
+  - **Hụt nút thắt cốt lõi của #1:** tiêu đề chính nhấn *"alles an einem Triebwerk hing"*, nhưng tóm tắt góc kể lại bỏ qua lý do **vì sao chỉ có 1 động cơ** (Apollo 8 bay **không mang tàu đổ bộ LM**, nên không có phương án dự phòng đẩy như Apollo 13).
+  - **Chi tiết mốc thời gian chưa chốt sạch:** ghi *"Borman ốm ngày đầu"* (thực tế triệu chứng nặng rơi vào cuối ngày 1 sang ngày 2, GET ~15–24h — cần kiểm AFJ); ở #3 Hubble vẫn để treo dòng *"Chi phí 'Milliarden' cần kiểm"* trong bản trình duyệt (thực tế lúc phóng 1990 là **~1,5 tỷ USD**).
+  - **Sạn nhỏ ở tiêu đề K9 dự phòng:** đóng ngoặc bằng `"` ASCII thay vì `“` chuẩn Đức; cụm `Apollo 8` chạy từ ký tự 34 đến **41** (lòi 1 ký tự ra ngoài mốc 40 ký tự đầu nếu tính trọn tên neo).
+
+---
+
+### 2) Xếp hạng và bảng điểm có hợp lý, nhất quán với luật không?
+- **Thứ hạng tổng thể (#1 Apollo 8 > #2 Apollo 12 > #3 Hubble):** Hợp lý, nhất quán với luật sóng và lọc 4 điều.
+- **3 điểm chưa nhất quán với luật trong bảng điểm:**
+  - **Phobos 1 sai quy trình lọc & gán sai cột:** vi phạm Lọc 4 điều (tư liệu hợp pháp ~80%) và Luật tư liệu cấm (phim Liên Xô). Đề này phải bị **loại trực tiếp ở cổng lọc (LOẠI)**, không chấm điểm để hòa 5,5 ngang Hubble — và càng không được gán lỗi tư liệu vào cột **Kịp sóng = 0**.
+  - **Hubble chấm Kịp sóng = 1/1 là quá tay:** chính bảng ghi *"sóng Roman 7/12 chưa chắc ở DE, từ khóa −50%"*. Hôm nay 4/12, nếu đợi 8/12 mới xác nhận rồi sản xuất 2–4 ngày (xong 10–12/12) thì đã trễ nhịp tin 7/12 → chỉ nên chấm **0,5** (hoặc ghi *chưa kích hoạt*).
+  - **Apollo 12 chấm Độ mới 1,5 / Kịp sóng 0,5 hơi vênh với nhãn "không bám sóng":** dù không đổi thứ hạng, đã xếp dự trữ vì sóng hỏng thì không nên cộng điểm kịp sóng.
+
+---
+
+### 3) Tiêu đề tiếng Đức: đánh giá & đề xuất
+- **#1 Chính (K5):** `Apollo 8: Warum Weihnachten 1968 alles an einem Triebwerk hing` (62 ký tự)
+  - **Đạt tốt:** tự nhiên, đúng sự thật, chuẩn K5, tên neo ngay đầu. *"alles an einem Triebwerk hing"* rất đắt với tai người Đức. **Giữ làm bản chính.** (Chữ *"Mond"* nên bù rõ bằng hình ảnh/chữ trên thumbnail để người không nhớ Apollo 8 vẫn nhận ra ngay bối cảnh Mặt Trăng.)
+- **#1 Dự phòng (K9):** `„Es gibt einen Weihnachtsmann" | Apollo 8 (1968)` (48 ký tự)
+  - **Chưa ổn hẳn:** sai dấu ngoặc đóng chuẩn Đức (`"`), tên neo kết thúc ở ký tự 41, lại hơi nhạt khi tách khỏi ngữ cảnh và trùng tên chương của Ingenieurswerk.
+  - **Đề xuất sửa (K9, 46 ký tự, phần trước `|` = 28 ký tự, `Apollo 8` ở ký tự 32–39):**
+    - `„Es gibt den Weihnachtsmann“ | Apollo 8 (1968)`
+- **#2 Apollo 12 (K5):** `Apollo 12: Warum 2002 ein unbekanntes Objekt die Erde umkreiste` (63 ký tự)
+  - Đúng luật, đúng sắc thái thận trọng, nhưng *"unbekanntes Objekt"* hơi phẳng.
+  - **Đề xuất sắc hơn (K5, 65 ký tự, vẫn trung thực không khẳng định 100%):**
+    - `Apollo 12: Warum 2002 ein rätselhaftes Objekt um die Erde kreiste`
+- **#3 Hubble (K5):** `Hubble: Warum ein Milliarden-Teleskop 1990 einen Sehfehler hatte` (64 ký tự)
+  - Tự nhiên nhưng *"Milliarden-Teleskop"* dễ bị bắt bẻ (1990 tốn ~1,5 tỷ USD; tuy tiếng Đức đọc *1,5 Milliarden*, ghi rõ vẫn chắc chắn hơn) và *"Sehfehler"* hơi nhẹ.
+  - **Đề xuất chặt & kịch tính hơn (K5, 61 ký tự):**
+    - `Hubble: Warum das 1,5-Milliarden-Teleskop 1990 fast blind war`
+
+---
+
+### 4) Rủi ro chưa nêu (đặc biệt việc đăng tập 1 muộn tới 17–20/12)
+- **Kênh 0 sub dễ "chết nhịp" nếu đăng 17–20/12:** Kênh mới thường cần **5–14 ngày** để thuật toán YouTube tìm đúng tệp khán giả. Đăng 17–20/12 nghĩa là chỉ còn 4–7 ngày trước Heiligabend (24/12): khi thuật toán vừa kịp phân phối rộng thì sóng Giáng sinh đã tắt.
+- **Đặc thù hành vi xem ngày lễ ở Đức (DACH):** Ngày 24–26/12 (Heiligabend + 1./2. Weihnachtsfeiertag), người Đức nghỉ cùng gia đình, lượng xem video tài liệu dài 22–26 phút thường **tụt mạnh** rồi mới nhích lại từ 27–30/12. Nếu chốt Apollo 8 làm tập 1, nên đẩy lên **12–15/12** (đón tuần tăng tốc trước ngày phóng 21/12).
+- **Lãng phí 2 tuần trống kênh:** Hôm nay mới 4/12, sản xuất 2–4 ngày/tập mà đợi tới 17–20/12 mới ra video đầu tiên là bỏ phí gần 2 tuần test kênh. **Phương án chiến lược nên cân nhắc:** ra 1 tập mở kênh sớm (khoảng **8–10/12**, ví dụ đề evergreen ít rủi ro) để YouTube bắt đầu học tệp khán giả, rồi đẩy **Apollo 8 làm tập 2 vào 14–16/12**.
+- **Rủi ro thiếu video chuyển động (motion footage) của Apollo 8:** Tư liệu 16mm *trong khoang* Apollo 8 thực tế ít và rung; phần nổi tiếng nhất là ảnh tĩnh Hasselblad (Earthrise). Để đạt **≥80% video thật** suốt 22–26 phút mà không biến thành slideshow ảnh tĩnh, cần kiểm kho video động NASA/NARA (lắp Saturn V, phòng điều khiển Houston, phóng, thu hồi USS Yorktown) ngay từ đầu.
+- **Bẫy bản quyền tư liệu tái bản & giọng tổng hợp:** Tránh lấy nhầm bản phục chế 4K của bên thứ ba hoặc trích đoạn bản tin CBS/Walter Cronkite 1968 (không thuộc Public Domain). Ngoài ra, cao trào cảm xúc đêm Giáng sinh rất dễ bị "đơ" với giọng tổng hợp — bắt buộc chừa đất cho âm thanh radio gốc NASA gánh cảm xúc.
+
+---
+
+### 5) Chấm điểm & tối đa 5 việc cần sửa
+- **Điểm vòng 2: 7,5/10** (tăng mạnh từ 5,5/10; hướng chọn Apollo 8 đúng, kỷ luật kiểm chứng nguồn tốt).
+- **Đã đủ trình chủ kênh chưa?** **Chưa trình nguyên bản — nhưng đã rất gần.** Xử lý nhanh **5 việc dưới đây** (mất khoảng 1–2 giờ) là **đủ chuẩn trình chủ kênh duyệt sản xuất**:
+  1. **Quét nốt các kênh TV/Doku Đức** (Terra X History, ARTEde, ZDFinfo, Welt/N24, SWR) cho Apollo 8 để đóng điều kiện lọc #4.
+  2. **Đổi kế hoạch lịch đăng:** kéo Apollo 8 lên **12–15/12** (nếu làm tập 1), hoặc đề xuất phương án **tập 1 mở kênh 8–10/12 + Apollo 8 tập 2 ngày 14–16/12**.
+  3. **Sửa bảng điểm đúng luật:** loại **Phobos 1** ở cổng Lọc 4 điều (tách khỏi bảng xếp hạng điểm); hạ cột Kịp sóng của Hubble xuống 0,5.
+  4. **Chốt sạch các đầu mục còn treo:** sửa dấu ngoặc & độ dài K9 dự phòng (`„Es gibt den Weihnachtsmann“ | Apollo 8 (1968)`), chốt chi phí Hubble 1990 (~1,5 tỷ USD), bổ sung chi tiết *"không mang LM dự phòng"* vào góc kể Apollo 8 và kiểm mốc giờ Borman ốm trên AFJ.
+  5. **Kiểm nhanh lượng video động NASA/NARA** của Apollo 8 để xác nhận đủ phủ ~80% thời lượng 22–26 phút mà không sa vào slideshow ảnh tĩnh hay dính nguồn bản quyền thứ ba.

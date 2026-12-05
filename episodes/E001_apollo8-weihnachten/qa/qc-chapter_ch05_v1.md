@@ -1,0 +1,25 @@
+Đã xem toàn bộ [video.mp4](file:///Users/admin/IDOHART%20UNIVERSE/projects/youtube/8.%20niche%20Raumfahrt/episodes/E001_apollo8-weihnachten/qa/runs/qc-chapter_ch05_20261205-095049/video.mp4) (720p, 79,7 giây) và nghe toàn bộ [audio.mp3](file:///Users/admin/IDOHART%20UNIVERSE/projects/youtube/8.%20niche%20Raumfahrt/episodes/E001_apollo8-weihnachten/qa/runs/qc-chapter_ch05_20261205-095049/audio.mp3) (79,7 giây) của chương `ch05` (*Funkstille* – Mất liên lạc).
+
+### Bảng lỗi chi tiết
+
+| Mốc | Mức (nặng/nhẹ) | Lỗi | Cách sửa |
+|---|---|---|---|
+| 00:13.5 | nhẹ | Hai cảnh kề nhau gần như trùng hình, gây nhảy hình (jump-cut): từ cảnh bề mặt Mặt Trăng qua khung cửa sổ trong tiếng gốc (`00:04.3–00:13.5`) cắt thẳng sang một đoạn khác cùng góc cửa sổ nhìn Mặt Trăng (`00:13.5–00:21.2`), kéo dài ~17 giây ít biến đổi. | Đổi đoạn `00:13.5–00:21.2` sang góc tư liệu Mặt Trăng khác hẳn khung hình (hoặc vào sớm hơn cảnh mô phỏng tàu đi vào vùng khuất sau Mặt Trăng) để tránh nhảy hình. |
+| 00:21.5–00:29.5 | nhẹ | Lời nói về động cơ chính kích hoạt để phanh (*„das große Triebwerk zum ersten Mal am Mond zünden. Es soll bremsen“*), nhưng đoạn mô phỏng NASA SVS chỉ cho tàu trôi ngang, loa phụt động cơ chính bị cắt mất phần lớn ở mép trên trái và không minh họa động tác phanh. | Chọn đoạn/góc mô phỏng hoặc sa bàn thấy trọn cụm động cơ chính phía đuôi mô-đun phục vụ (nếu có trong kho tư liệu) hoặc căn lại khung hình để động cơ không bị cắt mép. |
+| 00:37.5–01:07.2 | nhẹ | Cảnh Mặt Trăng qua cửa sổ kéo dài liên tục ~29,7 giây (nhảy hình ở `00:42.5` sang khung gần y hệt rồi giữ liền ~24 giây từ `00:43–01:07`), vượt gấp đôi giới hạn 12 giây/cảnh gây chùng nhịp mạnh; bỏ lỡ nhịp chuyển hình lúc tín hiệu trở lại (`00:37.5–00:41.0`) và suốt cú lật `[RẼ]` (`00:57–01:07`, mất quỹ đạo tự quay về). | Chia nhỏ chuỗi 30 giây này: (1) đưa cảnh kiểm soát viên mỉm cười (đang đặt nhầm ở `01:07.2–01:08.8`) lên `00:37.5–00:41.0` đúng câu *„Dann kommt das Signal zurück / Pünktlich auf die Minute“*; (2) chỉ giữ phim Mặt Trăng ~8–10 giây ở `00:43–00:56` (có thể xen ảnh chụp bề mặt xám Mặt Trăng của Apollo 8); (3) từ `00:57` (`[RẼ]`) chuyển sang sa bàn/đồ họa quỹ đạo mất free-return hoặc cảnh phòng điều khiển/tàu vũ trụ. |
+| 00:56.5–01:00.5 | nhẹ | Nhạc nền không tắt trước cú lật `[RẼ]` (*„Das schwierigste Manöver scheint geschafft. Doch in diesem Moment hat sich etwas Grundlegendes geändert.“*); bản nhạc chạy liền mạch không ngắt từ `00:14` đến `01:19.7`. | Hạ nhỏ dần và tắt hẳn nhạc ngay sau *„Strandsand“* (`00:56.5`) đến ít nhất `01:00.5` (hoặc giữ im lặng/nền tối giản đến hết câu *„geändert“*) để tạo lực nhấn cho cú lật. |
+| 01:07.2–01:08.8 | nặng | Hình ngược hẳn sắc thái lời ở chỗ then chốt: lời đang cảnh báo căng thẳng *„Mit dem Bremsmanöver haben sie diese Bahn verlassen. Ab jetzt führt nur noch ein Weg nach Hause.“* nhưng hình lại cắt sang cận cảnh một kiểm soát viên ở Houston đang cười tươi. | Gỡ đoạn kiểm soát viên cười khỏi `01:07.2–01:08.8` (dời lên `00:37.5–00:41.0` lúc tín hiệu trở lại); thay bằng cảnh kiểm soát viên căng thẳng (`01:08.8` kéo sớm lên) hoặc sa bàn/mô phỏng đường về duy nhất. |
+| 01:12.7–01:15.5 | nhẹ | Khi lời nhắc *„Dasselbe Triebwerk muss in rund 20 Stunden noch einmal zünden“*, hình lại quay về đúng cảnh Mặt Trăng qua cửa sổ đã lặp lại quá dày (~54/80 giây của chương), không gắn với hình ảnh động cơ/tàu. | Thay `01:12.7–01:15.5` bằng cảnh tàu/động cơ chính (khác góc với `00:22`) hoặc cảnh phòng điều khiển căng thẳng, rồi mới cắt sang Mặt Trăng ở `01:15.5–01:19.7` cho hai câu kết *„Wieder hinter dem Mond. Wieder ohne Funk.“*. |
+
+### Nhận xét và chấm điểm (thang 100)
+
+| Mục | Điểm | Ghi chú |
+|---|---|---|
+| Hình khớp lời, đúng lúc | 14/25 | Dính 1 lỗi nặng ở `01:07.2–01:08.8` (cười tươi trên câu cảnh báo then chốt); không đổi hình ở cú lật `[RẼ]` (`00:57–01:07`); thiếu hình tàu/động cơ ở `01:12.7–01:15.5`. |
+| Âm thanh: nhạc dưới giọng, tắt đúng chỗ, SFX tiết chế, tiếng gốc rõ | 16/20 | Giọng đọc nổi rõ, không bị nhạc lấn; nhạc tắt sạch ở tiếng gốc `o02` (`00:04.3–00:13.5`); tiếng gốc rõ, phụ đề khớp `oton.yaml`. Trừ điểm vì nhạc không tắt trước cú lật `[RẼ]` (`00:56.5–01:00.5`). |
+| Chữ trên hình: tên chương, thẻ, nhãn đúng luật, đọc được | 15/15 | `KAPITEL 5 / Funkstille` (`00:00–00:02.6`), phụ đề tiếng gốc (`00:04.3–00:13.5`) và nhãn `Simulation: NASA SVS, 2013` (`00:21.5–00:29.5`) đều rõ, đúng luật, dễ đọc, không đè nhau. |
+| Chuyển động, điểm cắt, không rác tư liệu | 8/15 | Không có viền đen 4:3, nhiễu VHS, logo đài hay khung đen. Tuy nhiên cảnh Mặt Trăng kéo dài gần 30 giây liên tục (`00:37.5–01:07.2`, một cú máy ~24 giây), nhảy hình ở `00:13.5` và `00:42.5`, lặp tư liệu quá nhiều trong chương. |
+| Đúng thời đại, đúng vật | 15/15 | Tư liệu 16mm phòng điều khiển Houston và quỹ đạo Mặt Trăng khớp năm 1968; mô phỏng NASA SVS hiển thị đúng cấu hình Apollo 8 CSM không gắn tàu đổ bộ Mặt Trăng. |
+| Giọng đọc đúng | 10/10 | Konrad đọc chính xác 100% kịch bản `ch05`, đúng tên riêng và số (`Houston`, `Apollo 8`, `Mondorbit`, `Lovell`, `4`, `20`), không lặp hay nuốt chữ. |
+
+KẾT LUẬN: KHÔNG ĐẠT; ĐIỂM: 78; LỖI NẶNG: 1

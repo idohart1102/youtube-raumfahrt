@@ -1,0 +1,30 @@
+### 1) Đánh giá 5 việc từ vòng 2
+- **Quét TV/Doku Đức:** **Đạt.** Đã kiểm các kênh dài và nguồn đài lớn trên YouTube (Terra X History, ARTEde, Quarks/WDR, Stellara, Ingenieurswerk), đủ cơ sở xác nhận thị trường YouTube Đức không bão hòa Apollo 8.
+- **Lịch đăng:** **Đạt.** Kéo Apollo 8 lên **12–14/12** là hợp lý so với mốc hiện tại (4/12) và tốc độ sản xuất 2–4 ngày + bước kiểm Content ID; kịp chạy đà phân phối trước cao điểm 21–25/12 cho kênh 0 sub.
+- **Sửa bảng điểm & loại Phobos ở cổng lọc:** **Đạt.** Phobos 1 bị loại đúng ở cổng lọc (tư liệu tầng C), không lọt vào bảng điểm; Hubble (kịp sóng 0,5 → tổng 5) và Apollo 12 (kịp sóng 0 → tổng 5,5) sửa đúng luật; phép cộng toàn bảng chính xác (8 / 5,5 / 5).
+- **Chốt 4 mục còn treo:** **Đạt cả 4/4.**
+  - *K9 dự phòng:* `„Es gibt den Weihnachtsmann“ | Apollo 8 (1968)` = 46 ký tự (đạt 45–70), phần trước `|` dài 29 ký tự (≤38), tên neo `Apollo 8` bắt đầu từ ký tự 32 (<42), ngoặc kép Đức chuẩn và tự nhiên.
+  - *Chi phí Hubble:* Kiểm chứng xong (ngân sách 1,175 tỷ USD năm 1986; đến lúc phóng 1990 còn ~1,5 tỷ USD) và lỗi lệch 1,3 mm ở null corrector (Ủy ban Allen) → cụm „Milliarden-Teleskop“ chính xác.
+  - *Không có tàu đổ bộ:* Đã bổ sung đúng mốc đổi kế hoạch tháng 8/1968 do LM chưa sẵn sàng → giải thích trọn vẹn vì sao không có „xuồng cứu sinh“ như Apollo 13.
+  - *Giờ Borman ốm:* Chốt „sau ca ngủ đầu tiên“ là đúng dữ kiện và an toàn, tránh nêu sai mốc giờ GET.
+- **Kiểm kho video động Apollo 8:** **Đạt.** Kho nguồn công cộng lõi đủ dày cho tập 22–26 phút đạt ≥80% tư liệu thật (NASA JSC-500 `Go for TLI`, NARA `Debrief: Apollo 8`, 16mm T802327, phát hình Genesis, HD Resource Reel, thu hồi USS Yorktown) và đã khoanh rõ nguồn bản quyền phải loại trừ (CBS/Cronkite, C-SPAN, BBC, Quarks).
+
+---
+
+### 2) Lỗi CHẶN vs. Góp ý nhỏ
+
+**Lỗi CHẶN (sai dữ kiện, sai luật, hứa sai):**
+- **Không còn lỗi chặn.** Các dữ kiện lõi của Apollo 8 (mốc 21/12/1968, đổi kế hoạch tháng 8/1968, 10 vòng quỹ đạo, lời thoại „Santa Claus“ với CAPCOM Ken Mattingly sau TEI, lỗi P01 khoảng GET 106:27 ngày 25/12), dữ kiện Hubble và Apollo 12/J002E3 đều khớp thực tế; tiêu đề (62 / 46 / 65 / 64 ký tự) và bảng điểm tuân đúng luật kênh.
+
+**Góp ý nhỏ (không chặn việc trình chủ kênh, lưu ý khi trình bày/sản xuất):**
+- **Hạ tông khẳng định cạnh tranh:** Tránh viết tuyệt đối „chưa ai kể bằng tiếng Đức“ vì mới quét YouTube (chưa quét hết kho ARD/ZDF Mediathek, ZDFinfo/WELT cũ) và Stellara cũng làm góc „nhiệm vụ chết người“; nên diễn đạt là „chưa có video YouTube Đức nào vượt trội/bão hòa ở góc này“.
+- **Kiểm nguồn video thứ 4 trong kho:** Mục `„Apollo 8 – Countdown and Launch – Full Mission“` chưa ghi mã lưu trữ gốc NASA/NARA; lúc dựng cần xác minh là bản gốc công cộng, không phải bản dựng lại của bên thứ ba có chèn nhạc/lời bình.
+- **Chính xác kỹ thuật khi viết kịch bản:** Chặng đi trước khi vào quỹ đạo Mặt Trăng (LOI), Apollo 8 bay theo quỹ đạo tự hồi (free-return); phải *sau khi đốt LOI* vào quỹ đạo Mặt Trăng thì sinh mạng tổ bay mới hoàn toàn phụ thuộc vào cú đốt TEI của động cơ SPS. Kịch bản cần nói rõ ranh giới này để khớp lời hứa tiêu đề mà không bị người xem rành kỹ thuật bắt bẻ.
+- **Cảnh báo nếu chọn mở kênh sớm bằng Apollo 12 (8–10/12):** Từ tối 4/12 đến 8–10/12 rất sát cho tập đầu tiên chưa định hình quy trình; làm thêm đề 5,5/10 có rủi ro tư liệu ngay trước tập chủ lực dễ làm trễ cửa sổ 12–14/12 của Apollo 8. Nên khuyến nghị rõ chủ kênh vào thẳng Apollo 8 làm tập 1.
+- **Rà trình bày nhỏ:** Tiêu đề K9 bị bọc thành `„„Es gibt…“` dễ gây nhầm khi copy lên YouTube Studio; bảng điểm Apollo 8 thiếu ghi chú ngắn ở 2 ô Đà (1,5) và Mối nối (2); điểm Độ mới 1,5 cho Apollo 12 hơi rộng tay với „sóng“ chỉ có 1 kênh (nhưng không làm lệch xếp hạng).
+
+---
+
+### 3) Chấm điểm & Kết luận
+- **Điểm:** **8,5/10** (tăng từ 7,5/10 ở vòng 2).
+- **Kết luận:** **ĐỦ ĐIỀU KIỆN TRÌNH CHỦ KÊNH CHỌN ĐỀ.** Không cần làm thêm vòng QC đề xuất; chỉ cần mang theo các góp ý nhỏ ở mục 2 sang giai đoạn viết kịch bản và kiểm nguồn dựng cho tập 1 (**Apollo 8**).

@@ -1,0 +1,1727 @@
+1
+00:00:00,800 --> 00:00:04,580
+Erster Weihnachtstag 1968, zehn Minuten
+
+2
+00:00:04,580 --> 00:00:05,760
+nach Mitternacht in Houston.
+
+3
+00:00:06,440 --> 00:00:08,140
+Im Kontrollraum ist es still.
+
+4
+00:00:08,400 --> 00:00:10,520
+Auf den Bildschirmen ist kein Signal zu
+
+5
+00:00:10,520 --> 00:00:11,320
+sehen.
+
+6
+00:00:11,260 --> 00:00:13,160
+Drei Männer sind gerade hinter dem Mond.
+
+7
+00:00:13,620 --> 00:00:15,440
+Dort erreicht sie kein Funkspruch.
+
+8
+00:00:15,720 --> 00:00:18,160
+Und genau jetzt muss ein einziges Triebwerk
+
+9
+00:00:18,160 --> 00:00:18,960
+zünden.
+
+10
+00:00:19,400 --> 00:00:21,880
+Zündet es nicht, gibt es keinen zweiten
+
+11
+00:00:21,880 --> 00:00:22,700
+Weg nach Hause.
+
+12
+00:00:23,100 --> 00:00:25,780
+An Bord ist kein anderes Triebwerk, das
+
+13
+00:00:25,780 --> 00:00:26,700
+stark genug wäre.
+
+14
+00:00:27,140 --> 00:00:30,200
+Und anders als spätere Missionen hat Apollo
+
+15
+00:00:30,200 --> 00:00:31,700
+8 kein Rettungsboot dabei.
+
+16
+00:00:32,140 --> 00:00:34,860
+Keine Mondfähre, in die die Crew bei einem
+
+17
+00:00:34,860 --> 00:00:36,800
+Notfall unterwegs umsteigen könnte.
+
+18
+00:00:37,700 --> 00:00:40,520
+Knapp anderthalb Jahre später rettet genau
+
+19
+00:00:40,520 --> 00:00:43,000
+so eine Fähre die Besatzung von Apollo
+
+20
+00:00:43,000 --> 00:00:43,800
+13.
+
+21
+00:00:45,100 --> 00:00:47,520
+An ihrer Stelle fliegt ein schwerer Testkörper
+
+22
+00:00:47,520 --> 00:00:48,340
+aus Metall mit.
+
+23
+00:00:48,620 --> 00:00:50,280
+Rund 9 Tonnen schwer.
+
+24
+00:00:50,660 --> 00:00:54,120
+Ohne Sauerstoff, ohne Batterien, ohne Antrieb.
+
+25
+00:00:54,640 --> 00:00:57,340
+Warum schickt die NASA drei Menschen ausgerechnet
+
+26
+00:00:57,340 --> 00:00:58,180
+so zum Mond?
+
+27
+00:00:58,420 --> 00:00:59,840
+Und warum zu Weihnachten?
+
+28
+00:01:00,800 --> 00:01:03,060
+Bevor wir zurückgehen, ein Hinweis für
+
+29
+00:01:03,060 --> 00:01:03,860
+euch.
+
+30
+00:01:03,520 --> 00:01:06,380
+Die Erzählstimme in diesem Film ist synthetisch
+
+31
+00:01:06,380 --> 00:01:07,180
+erzeugt.
+
+32
+00:01:07,160 --> 00:01:09,760
+Wo es keine Originalbilder gibt, zeigen
+
+33
+00:01:09,760 --> 00:01:13,280
+wir wenige KI-Illustrationen, fotorealistische
+
+34
+00:01:13,280 --> 00:01:14,820
+Motive sind gekennzeichnet.
+
+35
+00:01:15,100 --> 00:01:17,700
+Alles andere stammt aus historischen Archiven,
+
+36
+00:01:17,960 --> 00:01:21,360
+vor allem von der NASA und dem US-Nationalarchiv.
+
+37
+00:01:21,600 --> 00:01:24,540
+Und jede Zahl in diesem Film hat eine Quelle.
+
+38
+00:01:26,400 --> 00:01:29,240
+Sommer 1968, Florida.
+
+39
+00:01:29,640 --> 00:01:32,020
+Im Kennedy Space Center steht die erste
+
+40
+00:01:32,020 --> 00:01:34,280
+Mondfähre, die Menschen tragen soll.
+
+41
+00:01:34,560 --> 00:01:36,580
+Ihr Name ist LM-3.
+
+42
+00:01:36,980 --> 00:01:39,380
+Die Prüfer gehen sie Teil für Teil durch.
+
+43
+00:01:39,820 --> 00:01:42,480
+Am Ende stehen mehr als hundert ernste
+
+44
+00:01:42,480 --> 00:01:43,520
+Mängel auf ihrer Liste.
+
+45
+00:01:43,820 --> 00:01:47,940
+Für einen Flug im Jahr 1968 ist die Fähre
+
+46
+00:01:47,940 --> 00:01:48,740
+nicht bereit.
+
+47
+00:01:49,600 --> 00:01:52,360
+Damit gerät der ganze Zeitplan ins Wanken.
+
+48
+00:01:52,760 --> 00:01:55,160
+Präsident Kennedy hat die Mondlandung noch
+
+49
+00:01:55,160 --> 00:01:57,180
+vor dem Ende des Jahrzehnts versprochen.
+
+50
+00:01:57,340 --> 00:01:59,680
+Es bleiben nicht einmal anderthalb Jahre.
+
+51
+00:01:59,880 --> 00:02:02,040
+Und ohne Fähre fällt der nächste große
+
+52
+00:02:02,040 --> 00:02:02,840
+Test aus.
+
+53
+00:02:03,600 --> 00:02:07,740
+Am 9. August 1968 hat ein Mann in Houston
+
+54
+00:02:07,740 --> 00:02:08,680
+eine andere Idee.
+
+55
+00:02:09,040 --> 00:02:10,660
+Er heißt George Low.
+
+56
+00:02:10,960 --> 00:02:13,400
+Geboren 1926 in Wien.
+
+57
+00:02:13,660 --> 00:02:16,600
+Er wächst dort auf und wandert 1940 in
+
+58
+00:02:16,600 --> 00:02:17,620
+die USA aus.
+
+59
+00:02:17,940 --> 00:02:20,260
+In Houston leitet er jetzt das Programmbüro
+
+60
+00:02:20,260 --> 00:02:21,540
+für die Apollo-Raumschiffe.
+
+61
+00:02:21,800 --> 00:02:23,240
+Seine Frage ist einfach.
+
+62
+00:02:23,500 --> 00:02:25,880
+Wenn die Fähre nicht fertig ist, warum
+
+63
+00:02:25,880 --> 00:02:27,460
+fliegt das Mutterschiff nicht allein?
+
+64
+00:02:27,640 --> 00:02:29,160
+Und zwar nicht nur um die Erde.
+
+65
+00:02:29,460 --> 00:02:30,800
+Sondern bis zum Mond.
+
+66
+00:02:31,700 --> 00:02:33,120
+Der Vorschlag ist kühn.
+
+67
+00:02:33,380 --> 00:02:35,680
+Bis dahin war kein Mensch weiter als knapp
+
+68
+00:02:35,680 --> 00:02:38,600
+1.400 Kilometer von der Erde entfernt.
+
+69
+00:02:38,800 --> 00:02:42,500
+Der Mond ist rund 384.000 Kilometer weit
+
+70
+00:02:42,500 --> 00:02:43,300
+weg.
+
+71
+00:02:43,060 --> 00:02:44,900
+Doch es gibt noch einen Grund, sich zu
+
+72
+00:02:44,900 --> 00:02:45,700
+beeilen.
+
+73
+00:02:45,680 --> 00:02:49,380
+Im September 1968 fliegt die sowjetische
+
+74
+00:02:49,380 --> 00:02:52,080
+Sonde Sond 5 um den Mond und zurück zur
+
+75
+00:02:52,080 --> 00:02:52,880
+Erde.
+
+76
+00:02:52,760 --> 00:02:55,340
+An Bord sind Schildkröten, und sie überleben
+
+77
+00:02:55,340 --> 00:02:56,140
+die Reise.
+
+78
+00:02:56,120 --> 00:02:58,860
+In den USA wächst die Sorge, dass bald
+
+79
+00:02:58,860 --> 00:03:00,240
+ein Kosmonaut folgen könnte.
+
+80
+00:03:01,133 --> 00:03:03,233
+Trotzdem ist die Entscheidung nicht sicher.
+
+81
+00:03:03,573 --> 00:03:05,873
+Zuerst muss das Raumschiff selbst beweisen,
+
+82
+00:03:06,013 --> 00:03:06,813
+dass es funktioniert.
+
+83
+00:03:07,193 --> 00:03:11,533
+Im Oktober 1968 fliegt Apollo 7 elf Tage
+
+84
+00:03:11,533 --> 00:03:12,333
+lang um die Erde.
+
+85
+00:03:12,553 --> 00:03:15,853
+Es ist der erste bemannte Flug eines Apollo-Raumschiffs.
+
+86
+00:03:16,033 --> 00:03:17,153
+Und er gelingt.
+
+87
+00:03:17,493 --> 00:03:20,273
+Erst danach gibt die Führung der NASA grünes
+
+88
+00:03:20,273 --> 00:03:21,093
+Licht für den Mond.
+
+89
+00:03:22,100 --> 00:03:25,160
+Am 12. November macht die NASA es offiziell.
+
+90
+00:03:25,480 --> 00:03:27,400
+Apollo 8 fliegt zum Mond.
+
+91
+00:03:27,660 --> 00:03:28,940
+Ohne Mondfähre.
+
+92
+00:03:29,180 --> 00:03:31,480
+An ihrem Platz unter dem Raumschiff sitzt
+
+93
+00:03:31,480 --> 00:03:35,020
+ein Testkörper mit dem Namen LTA-B.
+
+94
+00:03:35,400 --> 00:03:37,980
+Er hat keine Tanks für die Crew, keine
+
+95
+00:03:37,980 --> 00:03:39,860
+Batterien, kein Triebwerk.
+
+96
+00:03:40,120 --> 00:03:41,280
+Er ist Ballast.
+
+97
+00:03:41,520 --> 00:03:44,060
+Er sorgt nur dafür, dass die Rakete die
+
+98
+00:03:44,060 --> 00:03:46,080
+Last trägt, für die sie gebaut ist.
+
+99
+00:03:47,000 --> 00:03:49,200
+Damit ist klar, warum kein Rettungsboot
+
+100
+00:03:49,200 --> 00:03:50,000
+mitfliegt.
+
+101
+00:03:49,880 --> 00:03:51,940
+Die Mondfähre ist schlicht nicht fertig.
+
+102
+00:03:52,200 --> 00:03:54,360
+Und die NASA entscheidet, nicht darauf
+
+103
+00:03:54,360 --> 00:03:55,160
+zu warten.
+
+104
+00:03:55,240 --> 00:03:57,640
+Das passende Startfenster liegt im Dezember.
+
+105
+00:03:57,960 --> 00:04:00,820
+So erreicht Apollo 8 den Mond genau an
+
+106
+00:04:00,820 --> 00:04:01,620
+Heiligabend.
+
+107
+00:04:01,700 --> 00:04:04,340
+Die Crew dafür hat die NASA schon im August
+
+108
+00:04:04,340 --> 00:04:05,140
+ausgewählt.
+
+109
+00:04:05,280 --> 00:04:07,500
+Sie muss in wenigen Monaten bereit sein.
+
+110
+00:04:09,133 --> 00:04:11,213
+Die Crew gibt es schon, allerdings für
+
+111
+00:04:11,213 --> 00:04:12,093
+einen anderen Flug.
+
+112
+00:04:12,633 --> 00:04:15,033
+Kommandant ist Frank Borman, Oberst der
+
+113
+00:04:15,033 --> 00:04:17,393
+US-Luftwaffe und früherer Testpilot.
+
+114
+00:04:17,813 --> 00:04:21,233
+Neben ihm sitzt Jim Lovell, Pilot der US-Marine.
+
+115
+00:04:21,553 --> 00:04:22,973
+Die beiden kennen sich gut.
+
+116
+00:04:23,313 --> 00:04:27,633
+Im Dezember 1965 haben sie 14 Tage zusammen
+
+117
+00:04:27,633 --> 00:04:29,793
+in einer engen Gemini-Kapsel verbracht.
+
+118
+00:04:30,153 --> 00:04:32,653
+Der Dritte ist William Anders, genannt
+
+119
+00:04:32,653 --> 00:04:33,453
+Bill.
+
+120
+00:04:33,573 --> 00:04:35,693
+Für ihn ist es der erste Flug ins All.
+
+121
+00:04:35,693 --> 00:04:37,053
+Und Jim Lovell?
+
+122
+00:04:37,233 --> 00:04:40,653
+Im April 1970 wird er Kommandant von Apollo
+
+123
+00:04:40,653 --> 00:04:43,853
+13. Ausgerechnet auf dem Flug, auf dem
+
+124
+00:04:43,853 --> 00:04:45,853
+eine Mondfähre zum Rettungsboot wird.
+
+125
+00:04:46,833 --> 00:04:49,153
+Für den Flug mit der Mondfähre hat eine
+
+126
+00:04:49,153 --> 00:04:51,893
+zweite Crew um James McDivitt monatelang
+
+127
+00:04:51,893 --> 00:04:52,693
+trainiert.
+
+128
+00:04:52,613 --> 00:04:55,273
+Sie bleibt bei der Fähre und fliegt später
+
+129
+00:04:55,273 --> 00:04:58,813
+Apollo 9. Bormans Crew rückt schon im August
+
+130
+00:04:58,813 --> 00:04:59,613
+nach vorn.
+
+131
+00:04:59,953 --> 00:05:02,613
+Ihnen bleiben ungefähr vier Monate, um
+
+132
+00:05:02,613 --> 00:05:04,193
+sich auf den Mond vorzubereiten.
+
+133
+00:05:05,100 --> 00:05:07,300
+Jeder hat an Bord eine feste Aufgabe.
+
+134
+00:05:07,940 --> 00:05:09,260
+Borman führt und fliegt.
+
+135
+00:05:09,840 --> 00:05:11,660
+Anders kümmert sich um die Systeme und
+
+136
+00:05:11,660 --> 00:05:12,460
+um die Kameras.
+
+137
+00:05:12,720 --> 00:05:14,340
+Und Lovell ist der Navigator.
+
+138
+00:05:14,760 --> 00:05:17,580
+Er peilt unterwegs Sterne an, durch einen
+
+139
+00:05:17,580 --> 00:05:19,660
+Sextanten, fast wie ein Seefahrer.
+
+140
+00:05:20,040 --> 00:05:22,300
+Aus diesen Messungen weiß der Bordcomputer,
+
+141
+00:05:22,520 --> 00:05:23,600
+wohin das Schiff zeigt.
+
+142
+00:05:24,000 --> 00:05:25,340
+Merkt euch diese Sterne.
+
+143
+00:05:25,500 --> 00:05:26,600
+Sie werden noch wichtig.
+
+144
+00:05:27,700 --> 00:05:31,080
+Am Morgen des 21. Dezember steigen die
+
+145
+00:05:31,080 --> 00:05:33,340
+drei in eine Rakete, die noch nie Menschen
+
+146
+00:05:33,340 --> 00:05:34,140
+getragen hat.
+
+147
+00:05:35,833 --> 00:05:38,753
+Die Saturn V ist gut 110 Meter hoch.
+
+148
+00:05:39,013 --> 00:05:41,733
+Zweimal ist sie geflogen, beide Male ohne
+
+149
+00:05:41,733 --> 00:05:42,533
+Besatzung.
+
+150
+00:05:42,633 --> 00:05:46,913
+Beim zweiten Flug, im April 1968, gerät
+
+151
+00:05:46,913 --> 00:05:47,713
+sie ins Schwingen.
+
+152
+00:05:48,173 --> 00:05:50,813
+Ingenieure nennen das Pogo, nach dem Springstock.
+
+153
+00:05:51,213 --> 00:05:54,013
+Dazu fallen in der zweiten Stufe zwei Triebwerke
+
+154
+00:05:54,013 --> 00:05:54,813
+aus.
+
+155
+00:05:54,593 --> 00:05:56,873
+Die Fehler werden untersucht und behoben.
+
+156
+00:05:57,373 --> 00:05:59,313
+Erst dann gibt die NASA die Rakete für
+
+157
+00:05:59,313 --> 00:06:00,113
+Menschen frei.
+
+158
+00:06:00,900 --> 00:06:06,340
+21. Dezember 1968, Cape Kennedy, kurz vor
+
+159
+00:06:06,340 --> 00:06:07,240
+8 Uhr morgens.
+
+160
+00:06:08,033 --> 00:06:28,133
+„T minus 15, 14, 13, 12, 11, 10, 9 – Zündsequenz eingeleitet. Die Triebwerke laufen. 4, 3, 2, 1, 0. Freigabe. Abheben. Wir haben abgehoben.“ (Startkommentator, NASA Public Affairs (Launch Control, Kennedy Space Center))
+
+161
+00:06:28,500 --> 00:06:31,920
+Um 7 Uhr 51 Ortszeit hebt Apollo 8 ab.
+
+162
+00:06:32,340 --> 00:06:34,660
+Nach etwa anderthalb Runden um die Erde
+
+163
+00:06:34,660 --> 00:06:36,600
+kommt der Funkspruch, auf den alle warten.
+
+164
+00:06:37,160 --> 00:06:40,060
+Am Mikrofon in Houston sitzt Michael Collins.
+
+165
+00:06:40,420 --> 00:06:42,640
+Ein halbes Jahr später fliegt er selbst
+
+166
+00:06:42,640 --> 00:06:44,080
+mit Apollo 11 zum Mond.
+
+167
+00:06:44,967 --> 00:06:54,767
+„Apollo 8, Houston.“ – „Bitte kommen, Houston.“ – „Apollo 8, ihr habt die Freigabe für TLI. Over.“ – „Roger. Verstanden, Freigabe für TLI.“ (Michael Collins (CapCom) und Frank Borman)
+
+168
+00:06:55,133 --> 00:06:57,033
+Freigabe für TLI.
+
+169
+00:06:57,493 --> 00:06:59,933
+TLI steht für den Schub in Richtung Mond.
+
+170
+00:07:00,173 --> 00:07:02,853
+Die dritte Stufe zündet noch einmal, gut
+
+171
+00:07:02,853 --> 00:07:03,793
+5 Minuten lang.
+
+172
+00:07:04,273 --> 00:07:07,913
+Danach ist Apollo 8 fast 39.000 Kilometer
+
+173
+00:07:07,913 --> 00:07:08,813
+pro Stunde schnell.
+
+174
+00:07:09,113 --> 00:07:11,633
+Zum ersten Mal verlassen Menschen die Umgebung
+
+175
+00:07:11,633 --> 00:07:12,433
+der Erde.
+
+176
+00:07:12,513 --> 00:07:14,653
+Durch die Fenster sehen sie, wie die Erde
+
+177
+00:07:14,653 --> 00:07:15,453
+kleiner wird.
+
+178
+00:07:15,813 --> 00:07:17,573
+Bald passt sie ganz in ein Fenster.
+
+179
+00:07:17,873 --> 00:07:19,933
+Sie sind die ersten Menschen, die ihren
+
+180
+00:07:19,933 --> 00:07:21,893
+Planeten als ganze Kugel sehen.
+
+181
+00:07:22,833 --> 00:07:25,293
+Aber was passiert, wenn unterwegs das große
+
+182
+00:07:25,293 --> 00:07:26,273
+Triebwerk ausfällt?
+
+183
+00:07:26,753 --> 00:07:28,853
+Darauf hat die Bahn selbst eine Antwort.
+
+184
+00:07:29,193 --> 00:07:31,813
+Sie ist so berechnet, dass die Schwerkraft
+
+185
+00:07:31,813 --> 00:07:33,953
+des Mondes das Schiff um ihn herumlenkt.
+
+186
+00:07:34,233 --> 00:07:35,893
+Ganz ohne weiteren Schub.
+
+187
+00:07:36,373 --> 00:07:38,533
+Danach fällt Apollo 8 von allein zurück
+
+188
+00:07:38,533 --> 00:07:39,333
+zur Erde.
+
+189
+00:07:39,493 --> 00:07:41,873
+Fachleute nennen das eine freie Rückkehrbahn.
+
+190
+00:07:42,193 --> 00:07:44,253
+Solange die Crew auf dieser Bahn bleibt,
+
+191
+00:07:44,453 --> 00:07:45,513
+hat sie einen Heimweg.
+
+192
+00:07:45,753 --> 00:07:46,973
+Auch ohne Triebwerk.
+
+193
+00:07:47,453 --> 00:07:49,493
+Doch diese Sicherheit endet am Mond.
+
+194
+00:07:51,333 --> 00:07:53,913
+Etwa 19 Stunden nach dem Start geht es
+
+195
+00:07:53,913 --> 00:07:54,993
+Frank Borman schlecht.
+
+196
+00:07:55,293 --> 00:07:57,453
+Er hat eine Schlaftablette genommen und
+
+197
+00:07:57,453 --> 00:07:58,533
+schläft unruhig.
+
+198
+00:07:58,733 --> 00:07:59,973
+Dann wird ihm übel.
+
+199
+00:08:00,173 --> 00:08:02,813
+Er erbricht sich zweimal und hat Durchfall.
+
+200
+00:08:03,093 --> 00:08:05,453
+In der Schwerelosigkeit ist das mehr als
+
+201
+00:08:05,453 --> 00:08:06,253
+unangenehm.
+
+202
+00:08:06,393 --> 00:08:09,213
+Alles, was nicht festgehalten wird, schwebt
+
+203
+00:08:09,213 --> 00:08:10,013
+durch die Kabine.
+
+204
+00:08:10,933 --> 00:08:13,113
+Die Crew berichtet den Ärzten über eine
+
+205
+00:08:13,113 --> 00:08:14,493
+nicht öffentliche Verbindung.
+
+206
+00:08:14,793 --> 00:08:17,333
+In Houston geht es jetzt um eine ernste
+
+207
+00:08:17,333 --> 00:08:18,133
+Frage.
+
+208
+00:08:18,053 --> 00:08:20,933
+Ist der Kommandant krank genug, um umzukehren?
+
+209
+00:08:21,213 --> 00:08:22,773
+Ein Magen-Darm-Virus?
+
+210
+00:08:22,773 --> 00:08:25,653
+Oder nur die Anpassung an die Schwerelosigkeit?
+
+211
+00:08:25,933 --> 00:08:28,453
+Die Ärzte entscheiden sich für den Weiterflug.
+
+212
+00:08:28,993 --> 00:08:30,393
+Borman erholt sich.
+
+213
+00:08:31,233 --> 00:08:32,553
+Die Reise geht weiter.
+
+214
+00:08:32,813 --> 00:08:35,413
+Drei Tage lang fliegen sie dem Mond entgegen.
+
+215
+00:08:35,673 --> 00:08:39,193
+Am 24. Dezember, kurz vor vier Uhr morgens
+
+216
+00:08:39,193 --> 00:08:41,513
+Houstoner Zeit, ist es so weit.
+
+217
+00:08:41,913 --> 00:08:44,173
+Apollo 8 verschwindet hinter dem Mond.
+
+218
+00:08:46,000 --> 00:08:49,080
+Kurz bevor der Funkkontakt abreißt, verabschiedet
+
+219
+00:08:49,080 --> 00:08:49,880
+sich Houston.
+
+220
+00:08:50,533 --> 00:08:59,733
+„Roger. Gute Reise, Jungs.“ – „Vielen Dank, Leute.“ – „Wir sehen uns auf der anderen Seite.“ (Gerald Carr (CapCom), Bill Anders, Jim Lovell)
+
+221
+00:09:00,100 --> 00:09:02,380
+Hinter dem Mond ist die Crew allein.
+
+222
+00:09:02,640 --> 00:09:05,000
+Kein Funk, kein Rat von der Erde.
+
+223
+00:09:05,540 --> 00:09:07,940
+Genau hier muss das große Triebwerk zum
+
+224
+00:09:07,940 --> 00:09:09,460
+ersten Mal am Mond zünden.
+
+225
+00:09:09,740 --> 00:09:12,480
+Es soll bremsen, damit der Mond das Schiff
+
+226
+00:09:12,480 --> 00:09:13,280
+einfängt.
+
+227
+00:09:13,360 --> 00:09:14,800
+Gut 4 Minuten lang.
+
+228
+00:09:15,700 --> 00:09:17,460
+In Houston kann niemand helfen.
+
+229
+00:09:17,680 --> 00:09:19,660
+Niemand weiß, ob das Triebwerk läuft.
+
+230
+00:09:20,200 --> 00:09:21,980
+Über eine halbe Stunde lang wartet der
+
+231
+00:09:21,980 --> 00:09:22,780
+Kontrollraum.
+
+232
+00:09:22,880 --> 00:09:24,560
+Dann kommt das Signal zurück.
+
+233
+00:09:24,900 --> 00:09:26,140
+Pünktlich auf die Minute.
+
+234
+00:09:26,680 --> 00:09:28,420
+Apollo 8 ist im Mondorbit.
+
+235
+00:09:29,400 --> 00:09:31,920
+Als erste Menschen sehen die drei die Rückseite
+
+236
+00:09:31,920 --> 00:09:33,560
+des Mondes mit eigenen Augen.
+
+237
+00:09:34,160 --> 00:09:36,240
+Lovell beschreibt die Oberfläche über Funk
+
+238
+00:09:36,240 --> 00:09:37,040
+für Houston.
+
+239
+00:09:37,240 --> 00:09:38,760
+Grau, ohne Farbe.
+
+240
+00:09:38,960 --> 00:09:42,160
+Wie Gips, sagt er, oder wie grauer Strandsand.
+
+241
+00:09:43,100 --> 00:09:45,300
+Das schwierigste Manöver scheint geschafft.
+
+242
+00:09:45,540 --> 00:09:48,300
+Doch in diesem Moment hat sich etwas Grundlegendes
+
+243
+00:09:48,300 --> 00:09:49,100
+geändert.
+
+244
+00:09:48,980 --> 00:09:51,200
+Die freie Rückkehrbahn gibt es nicht mehr.
+
+245
+00:09:51,420 --> 00:09:53,600
+Mit dem Bremsmanöver haben sie diese Bahn
+
+246
+00:09:53,600 --> 00:09:54,400
+verlassen.
+
+247
+00:09:54,360 --> 00:09:56,660
+Ab jetzt führt nur noch ein Weg nach Hause.
+
+248
+00:09:57,260 --> 00:09:59,860
+Dasselbe Triebwerk muss in rund 20 Stunden
+
+249
+00:09:59,860 --> 00:10:00,940
+noch einmal zünden.
+
+250
+00:10:01,240 --> 00:10:02,500
+Wieder hinter dem Mond.
+
+251
+00:10:02,780 --> 00:10:03,840
+Wieder ohne Funk.
+
+252
+00:10:05,700 --> 00:10:07,800
+Zehn Runden um den Mond sind geplant.
+
+253
+00:10:08,140 --> 00:10:09,660
+Jede dauert etwa zwei Stunden.
+
+254
+00:10:09,940 --> 00:10:12,580
+Die Crew fotografiert die Oberfläche, auch
+
+255
+00:10:12,580 --> 00:10:14,740
+mögliche Landeplätze für spätere Flüge.
+
+256
+00:10:15,000 --> 00:10:17,400
+Es ist harte Arbeit, und die drei sind
+
+257
+00:10:17,400 --> 00:10:18,200
+müde.
+
+258
+00:10:18,260 --> 00:10:20,280
+Lovell gibt einem markanten Berg auf dem
+
+259
+00:10:20,280 --> 00:10:21,180
+Mond einen Namen.
+
+260
+00:10:21,500 --> 00:10:23,200
+Er benennt ihn nach seiner Frau:
+
+261
+00:10:23,560 --> 00:10:24,360
+Mount Marilyn.
+
+262
+00:10:24,600 --> 00:10:26,000
+Der Name gilt bis heute.
+
+263
+00:10:26,900 --> 00:10:29,480
+In der vierten Runde dreht Borman das Raumschiff.
+
+264
+00:10:29,680 --> 00:10:31,920
+Plötzlich steht etwas über dem Horizont
+
+265
+00:10:31,920 --> 00:10:32,720
+des Mondes.
+
+266
+00:10:32,760 --> 00:10:34,620
+Das Bordtonband läuft mit.
+
+267
+00:10:35,433 --> 00:10:44,433
+„Oh mein Gott! Seht euch das Bild da drüben an! Da kommt die Erde hoch. Wow, ist das schön!“ – „Hey, nicht fotografieren, das ist nicht eingeplant.“ (Bill Anders, dann Frank Borman (Bordtonband DSE))
+
+268
+00:10:44,800 --> 00:10:45,920
+Die Erde geht auf.
+
+269
+00:10:46,480 --> 00:10:48,520
+Anders greift zu einem Farbfilm und drückt
+
+270
+00:10:48,520 --> 00:10:49,320
+ab.
+
+271
+00:10:49,040 --> 00:10:52,200
+Das Bild heißt heute Earthrise, Erdaufgang.
+
+272
+00:10:52,500 --> 00:10:54,740
+In Mitteleuropa ist es da früher Abend,
+
+273
+00:10:55,040 --> 00:10:55,840
+Heiligabend.
+
+274
+00:10:56,020 --> 00:10:58,460
+Wer das Foto gemacht hat, ist lange umstritten.
+
+275
+00:10:59,000 --> 00:11:02,000
+Erst eine Rekonstruktion der NASA aus Bordtonband,
+
+276
+00:11:02,260 --> 00:11:04,260
+Fotos und Mondkarten klärt es.
+
+277
+00:11:04,500 --> 00:11:05,760
+Es war Bill Anders.
+
+278
+00:11:07,200 --> 00:11:09,620
+Am Abend Houstoner Zeit, in der neunten
+
+279
+00:11:09,620 --> 00:11:12,040
+Runde, schaltet die Crew die Fernsehkamera
+
+280
+00:11:12,040 --> 00:11:12,840
+ein.
+
+281
+00:11:12,700 --> 00:11:15,200
+Die NASA hat ihnen nur eine knappe Vorgabe
+
+282
+00:11:15,200 --> 00:11:16,000
+gemacht.
+
+283
+00:11:15,860 --> 00:11:18,100
+Sie sollen etwas Angemessenes sagen.
+
+284
+00:11:18,560 --> 00:11:21,340
+Die drei lesen die ersten zehn Verse aus
+
+285
+00:11:21,340 --> 00:11:22,180
+dem Buch Genesis.
+
+286
+00:11:22,600 --> 00:11:25,020
+Die Idee dazu kommt von der Erde.
+
+287
+00:11:25,660 --> 00:11:28,220
+Ein Bekannter der Crew fragt einen Pressesprecher
+
+288
+00:11:28,220 --> 00:11:29,870
+um Rat, Joe Laitin.
+
+289
+00:11:29,870 --> 00:11:32,380
+Laitin sucht lange nach den richtigen Worten.
+
+290
+00:11:32,700 --> 00:11:35,220
+Seine Frau Christine schlägt vor, ganz
+
+291
+00:11:35,220 --> 00:11:36,320
+am Anfang zu beginnen.
+
+292
+00:11:36,320 --> 00:11:38,380
+Beim ersten Buch der Bibel.
+
+293
+00:11:38,500 --> 00:11:41,040
+Der Text kommt auf feuerfestem Papier in
+
+294
+00:11:41,040 --> 00:11:41,840
+den Flugplan.
+
+295
+00:11:42,020 --> 00:11:45,300
+Die Schöpfungsgeschichte, abwechselnd vorgetragen,
+
+296
+00:11:45,300 --> 00:11:47,360
+über einer grauen Mondlandschaft.
+
+297
+00:11:47,680 --> 00:11:50,420
+Schätzungen zufolge hören und sehen Hunderte
+
+298
+00:11:50,420 --> 00:11:51,540
+Millionen Menschen zu.
+
+299
+00:11:51,840 --> 00:11:53,600
+Am Ende spricht der Kommandant.
+
+300
+00:11:54,400 --> 00:12:06,800
+„Und von der Besatzung von Apollo 8 schließen wir mit: Gute Nacht, viel Glück, frohe Weihnachten und Gott segne euch alle – euch alle auf der guten Erde.“ (Frank Borman)
+
+301
+00:12:07,167 --> 00:12:09,507
+Es ist ein stiller Moment in einem lauten
+
+302
+00:12:09,507 --> 00:12:10,307
+Jahr.
+
+303
+00:12:10,467 --> 00:12:14,807
+1968 war ein Jahr der Attentate, der Proteste
+
+304
+00:12:14,807 --> 00:12:16,007
+und des Krieges.
+
+305
+00:12:16,207 --> 00:12:18,747
+Doch hinter diesem ruhigen Bild steht immer
+
+306
+00:12:18,747 --> 00:12:19,767
+noch die eine Frage.
+
+307
+00:12:20,087 --> 00:12:21,687
+Kommen die drei wieder nach Hause?
+
+308
+00:12:21,967 --> 00:12:23,547
+Die zehnte Runde beginnt.
+
+309
+00:12:23,687 --> 00:12:24,667
+Es ist die letzte.
+
+310
+00:12:26,600 --> 00:12:31,100
+25. Dezember 1968, kurz nach Mitternacht
+
+311
+00:12:31,100 --> 00:12:31,900
+in Houston.
+
+312
+00:12:31,980 --> 00:12:33,980
+Apollo 8 ist wieder hinter dem Mond.
+
+313
+00:12:34,220 --> 00:12:36,260
+Jetzt muss das Haupttriebwerk noch einmal
+
+314
+00:12:36,260 --> 00:12:38,280
+zünden, diesmal für den Heimweg.
+
+315
+00:12:38,540 --> 00:12:41,420
+Dieses Manöver heißt Transearth Injection,
+
+316
+00:12:41,680 --> 00:12:43,180
+der Schub zurück zur Erde.
+
+317
+00:12:43,620 --> 00:12:46,280
+Gut 3 Minuten und 20 Sekunden soll es laufen.
+
+318
+00:12:47,200 --> 00:12:48,800
+Was, wenn es nicht zündet?
+
+319
+00:12:49,020 --> 00:12:51,180
+Dann gibt es an Bord nichts, was es ersetzen
+
+320
+00:12:51,180 --> 00:12:51,980
+kann.
+
+321
+00:12:51,720 --> 00:12:54,540
+Die kleinen Steuerdüsen sind viel zu schwach.
+
+322
+00:12:54,760 --> 00:12:57,020
+Ohne neuen Schub bliebe das Schiff in der
+
+323
+00:12:57,020 --> 00:12:58,340
+Mondumlaufbahn gefangen.
+
+324
+00:12:58,620 --> 00:13:00,820
+Alles hängt an diesem einen Triebwerk.
+
+325
+00:13:01,020 --> 00:13:02,940
+Es ist bewusst einfach gebaut.
+
+326
+00:13:03,280 --> 00:13:05,520
+Seine beiden Treibstoffe entzünden sich
+
+327
+00:13:05,520 --> 00:13:07,400
+von selbst, sobald sie sich berühren.
+
+328
+00:13:07,620 --> 00:13:10,620
+Es braucht keinen Funken, es reicht, wenn
+
+329
+00:13:10,620 --> 00:13:11,800
+sich die Ventile öffnen.
+
+330
+00:13:12,700 --> 00:13:14,820
+In Houston kann wieder niemand zusehen.
+
+331
+00:13:15,040 --> 00:13:17,440
+Nur eins verrät, was hinter dem Mond passiert.
+
+332
+00:13:17,680 --> 00:13:20,200
+Der Zeitpunkt, an dem das Signal zurückkehrt.
+
+333
+00:13:20,460 --> 00:13:23,060
+Hat das Triebwerk richtig gezündet, taucht
+
+334
+00:13:23,060 --> 00:13:25,500
+Apollo 8 genau zur berechneten Minute auf.
+
+335
+00:13:25,760 --> 00:13:26,920
+Die Minuten vergehen.
+
+336
+00:13:27,180 --> 00:13:28,500
+Dann ist das Signal da.
+
+337
+00:13:28,920 --> 00:13:29,720
+Pünktlich.
+
+338
+00:13:29,760 --> 00:13:31,180
+Und Jim Lovell meldet sich.
+
+339
+00:13:32,000 --> 00:13:39,600
+„Roger. Bitte zur Kenntnis nehmen: Es gibt einen Weihnachtsmann.“ – „Bestätigt.“ – „Ihr müsst es am besten wissen.“ (Jim Lovell; „That's affirmative“ unbekannter Sprecher (laut AFJ möglicherweise Flight Director); Ken Mattingly (CapCom))
+
+340
+00:13:41,500 --> 00:13:44,060
+Mit diesem Satz sagt Lovell der Welt, dass
+
+341
+00:13:44,060 --> 00:13:45,440
+das Triebwerk gezündet hat.
+
+342
+00:13:45,700 --> 00:13:48,120
+Seit Stunden hing alles an diesem einen
+
+343
+00:13:48,120 --> 00:13:48,920
+Triebwerk.
+
+344
+00:13:49,020 --> 00:13:50,240
+Es hat funktioniert.
+
+345
+00:13:50,760 --> 00:13:52,880
+Apollo 8 ist auf dem Weg nach Hause.
+
+346
+00:13:53,200 --> 00:13:54,600
+Die Gefahr scheint vorbei.
+
+347
+00:13:56,333 --> 00:13:58,453
+Am ersten Weihnachtstag finden die drei
+
+348
+00:13:58,453 --> 00:14:00,533
+in einem Vorratsbeutel eine Überraschung.
+
+349
+00:14:00,893 --> 00:14:03,453
+Truthahn mit Soße, verpackt in Folie.
+
+350
+00:14:03,793 --> 00:14:06,613
+Dazu kleine Flaschen Brandy, eingepackt
+
+351
+00:14:06,613 --> 00:14:08,073
+von ihrem Chef Deke Slayton.
+
+352
+00:14:08,373 --> 00:14:09,673
+Die Flaschen bleiben zu.
+
+353
+00:14:10,073 --> 00:14:12,513
+Niemand will riskieren, dass bei der Rückkehr
+
+354
+00:14:12,513 --> 00:14:13,313
+etwas schiefgeht.
+
+355
+00:14:14,233 --> 00:14:16,473
+Doch am Nachmittag passiert trotzdem etwas.
+
+356
+00:14:17,313 --> 00:14:18,733
+Lovell sitzt am Bordcomputer.
+
+357
+00:14:19,013 --> 00:14:21,173
+Er will wieder Sterne anpeilen und tippt
+
+358
+00:14:21,173 --> 00:14:22,633
+dafür Zahlen in die Tastatur.
+
+359
+00:14:23,073 --> 00:14:25,273
+Dabei ruft er aus Versehen ein falsches
+
+360
+00:14:25,273 --> 00:14:26,073
+Programm auf.
+
+361
+00:14:26,213 --> 00:14:29,533
+Programm 01. Es ist für den Countdown auf
+
+362
+00:14:29,533 --> 00:14:30,553
+der Startrampe gedacht.
+
+363
+00:14:31,053 --> 00:14:33,653
+Der Computer glaubt plötzlich, das Schiff
+
+364
+00:14:33,653 --> 00:14:34,693
+stehe noch in Florida.
+
+365
+00:14:35,113 --> 00:14:37,193
+Die gespeicherte Ausrichtung ist weg.
+
+366
+00:14:38,000 --> 00:14:46,200
+„Roger. Aus irgendeinem Grund haben wir plötzlich ein Programm 01 und eine ‚No Attitude‘-Leuchte an unserem Computer.“ – „Das bestätigen wir.“ (Jim Lovell und Michael Collins (CapCom))
+
+367
+00:14:46,567 --> 00:14:47,587
+Erstaunlich ist:
+
+368
+00:14:47,967 --> 00:14:49,687
+Genau dieser Fehler war bekannt.
+
+369
+00:14:49,947 --> 00:14:53,327
+Am MIT schreibt Margaret Hamilton mit ihrem
+
+370
+00:14:53,327 --> 00:14:55,067
+Team die Software für Apollo.
+
+371
+00:14:55,527 --> 00:14:57,807
+Später erzählt sie eine Geschichte aus
+
+372
+00:14:57,807 --> 00:14:58,607
+dieser Zeit.
+
+373
+00:14:58,847 --> 00:15:01,067
+Manchmal nimmt sie ihre kleine Tochter
+
+374
+00:15:01,067 --> 00:15:02,367
+Lauren mit ins Labor.
+
+375
+00:15:03,027 --> 00:15:05,547
+Lauren spielt am Simulator und ruft mitten
+
+376
+00:15:05,547 --> 00:15:08,327
+im simulierten Flug Programm 01 auf.
+
+377
+00:15:08,687 --> 00:15:10,307
+Der Simulator stürzt ab.
+
+378
+00:15:10,807 --> 00:15:12,687
+Hamilton will eine Sperre gegen diesen
+
+379
+00:15:12,687 --> 00:15:13,527
+Fehler einbauen.
+
+380
+00:15:13,687 --> 00:15:16,367
+Sie darf aber nur einen Hinweis hinzufügen:
+
+381
+00:15:16,567 --> 00:15:19,127
+Programm 01 nicht im Flug wählen.
+
+382
+00:15:19,327 --> 00:15:22,087
+Jetzt passiert es wirklich, auf dem Rückweg
+
+383
+00:15:22,087 --> 00:15:22,887
+vom Mond.
+
+384
+00:15:23,500 --> 00:15:24,840
+Die Lösung kennt ihr schon.
+
+385
+00:15:25,380 --> 00:15:28,040
+Lovell, der Navigator, sucht wieder seine
+
+386
+00:15:28,040 --> 00:15:28,840
+Sterne.
+
+387
+00:15:28,720 --> 00:15:31,500
+Er peilt sie an, Houston und das Team am
+
+388
+00:15:31,500 --> 00:15:33,960
+MIT helfen mit Daten vom Boden.
+
+389
+00:15:34,540 --> 00:15:36,580
+Nach und nach weiß das Raumschiff wieder,
+
+390
+00:15:36,820 --> 00:15:37,640
+wohin es zeigt.
+
+391
+00:15:38,120 --> 00:15:41,560
+Margaret Hamilton, die im September 2026
+
+392
+00:15:41,560 --> 00:15:44,280
+gestorben ist, hat mit ihrem Team damals
+
+393
+00:15:44,280 --> 00:15:46,900
+einen Fehler aufgefangen, vor dem sie selbst
+
+394
+00:15:46,900 --> 00:15:47,700
+gewarnt hatte.
+
+395
+00:15:48,500 --> 00:15:51,580
+Am 27. Dezember trifft Apollo 8 auf die
+
+396
+00:15:51,580 --> 00:15:52,380
+Atmosphäre.
+
+397
+00:15:52,420 --> 00:15:55,500
+Mit rund 11 Kilometern pro Sekunde, schneller
+
+398
+00:15:55,500 --> 00:15:56,940
+als je ein Mensch zuvor.
+
+399
+00:15:57,220 --> 00:16:01,020
+Um 9 Uhr 51 Houstoner Zeit wassert die
+
+400
+00:16:01,020 --> 00:16:02,120
+Kapsel im Pazifik.
+
+401
+00:16:02,400 --> 00:16:05,640
+Der Flugzeugträger USS Yorktown nimmt die
+
+402
+00:16:05,640 --> 00:16:06,440
+Crew an Bord.
+
+403
+00:16:08,200 --> 00:16:11,720
+Im April 1970 explodiert auf Apollo 13
+
+404
+00:16:11,720 --> 00:16:12,940
+ein Sauerstofftank.
+
+405
+00:16:13,180 --> 00:16:15,880
+Die Crew überlebt, weil sie in ihre Mondfähre
+
+406
+00:16:15,880 --> 00:16:16,680
+umsteigen kann.
+
+407
+00:16:16,980 --> 00:16:19,120
+Erst seitdem spricht man von der Fähre
+
+408
+00:16:19,120 --> 00:16:20,080
+als Rettungsboot.
+
+409
+00:16:20,400 --> 00:16:22,120
+Apollo 8 hatte keins.
+
+410
+00:16:22,460 --> 00:16:25,960
+Zu Weihnachten 1968 hing alles an einem
+
+411
+00:16:25,960 --> 00:16:28,360
+Triebwerk, und das Triebwerk hat gezündet.
+
+412
+00:16:29,133 --> 00:16:31,833
+Nach der Landung bekommt Borman ein Telegramm.
+
+413
+00:16:31,833 --> 00:16:34,173
+Der Absender ist bis heute unbekannt.
+
+414
+00:16:34,713 --> 00:16:35,993
+Sinngemäß steht darin:
+
+415
+00:16:36,193 --> 00:16:40,053
+Danke, ihr habt das Jahr 1968 gerettet.
+
+416
+00:16:40,313 --> 00:16:43,033
+Das Magazin TIME wählt die drei zu den
+
+417
+00:16:43,033 --> 00:16:44,773
+Männern des Jahres 1968.
+
+418
+00:16:46,433 --> 00:16:49,093
+Und das Foto vom Erdaufgang wird eines
+
+419
+00:16:49,093 --> 00:16:50,973
+der bekanntesten Bilder des Jahrhunderts.
+
+420
+00:16:51,273 --> 00:16:53,693
+Bill Anders hat später gesagt, sie seien
+
+421
+00:16:53,693 --> 00:16:55,953
+so weit geflogen, um den Mond zu erkunden.
+
+422
+00:16:56,273 --> 00:16:58,453
+Und das Wichtigste, was sie entdeckt hätten,
+
+423
+00:16:58,973 --> 00:17:00,013
+sei die Erde gewesen.
+
+424
+00:17:01,000 --> 00:17:05,740
+Frank Borman starb 2023, Bill Anders 2024.
+
+425
+00:17:06,720 --> 00:17:10,960
+Jim Lovell starb im August 2025, mit 97
+
+426
+00:17:10,960 --> 00:17:11,760
+Jahren.
+
+427
+00:17:11,720 --> 00:17:13,060
+Er war der Letzte der drei.
+
+428
+00:17:14,500 --> 00:17:18,500
+Erster Weihnachtstag 1968, zehn Minuten
+
+429
+00:17:18,500 --> 00:17:19,960
+nach Mitternacht in Houston.
+
+430
+00:17:20,280 --> 00:17:23,580
+Hinter dem Mond, ohne Funk, ohne Rettungsboot,
+
+431
+00:17:23,820 --> 00:17:25,540
+zündet ein einziges Triebwerk.
+
+432
+00:17:25,700 --> 00:17:27,680
+Und drei Männer kommen nach Hause.

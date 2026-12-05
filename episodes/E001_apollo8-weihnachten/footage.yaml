@@ -1,0 +1,441 @@
+F01:
+  crop: 1440:1080:240:0
+  file: media/raw/F01-Apollo-8-Onboard-16mm-Mags-Q-R-J-H-I-K.mp4
+  title: Apollo 8 Onboard 16mm Mags Q R J H I K
+  archive: NASA JSC / archive.org
+  url: https://archive.org/download/L004323_FR-7209_MSC_Apollo_8_Onboard_Mags_Q_R_J_H_I_and_K.mp4/L004323_FR-7209_MSC_Apollo_8_Onboard_Mags_Q_R_J_H_I_and_K.mp4
+  license: Public Domain (NASA; MSC-Film FR-7209, von NASA JSC hochgeladen; Beleg https://archive.org/details/L004323_FR-7209_MSC_Apollo_8_Onboard_Mags_Q_R_J_H_I_and_K.mp4)
+  credit: NASA
+  year: 1968
+  kind: video
+  death_audio: false
+  crop_at: 300
+F02:
+  file: media/raw/F02-AS-8-Earth-Views-Lunar-Surface-Interior-Spacecraft-Activity.mp4
+  title: AS-8 Earth Views Lunar Surface Interior Spacecraft Activity
+  archive: NARA RG 255
+  url: https://catalog.archives.gov/medialz/mopix/255/WS/255-ws-5-8.mp4
+  license: 'Public Domain (NARA 255-WS-5-8, NAID 77434052, Use Restriction: Unrestricted; Beleg https://catalog.archives.gov/id/77434052)'
+  credit: NASA / National Archives
+  year: 1968
+  kind: video
+  death_audio: false
+  crop_at: 1200
+F07:
+  file: media/raw/F07-Apollo-8-Crew-Departing-MSOB-to-Pad-39A.mp4
+  title: Apollo 8 Crew Departing MSOB to Pad 39A
+  archive: NASA JSC / archive.org
+  url: https://archive.org/download/T803303_A_AS-503-APOLLO-8-CREW-DEPARTING-MSOB-ENROUTE-TO-PAD-39A.mp4/T803303_A_AS-503-APOLLO-8-CREW-DEPARTING-MSOB-ENROUTE-TO-PAD-39A.mp4
+  license: Public Domain (NASA; von NASA JSC hochgeladen; Beleg https://archive.org/details/T803303_A_AS-503-APOLLO-8-CREW-DEPARTING-MSOB-ENROUTE-TO-PAD-39A.mp4)
+  credit: NASA
+  year: 1968
+  kind: video
+  death_audio: false
+  crop_at: 40
+F10:
+  crop: 1440:1080:240:0
+  file: media/raw/F10-Apollo-8-Genesis-Reading-TV-Broadcast.mp4
+  title: Apollo 8 Genesis Reading TV Broadcast
+  archive: NASA JSC / archive.org
+  url: https://archive.org/download/L004447_FR-JSC790_Mag_JSC_Apollo_8_Genesis_Reading.mp4/L004447_FR-JSC790_Mag_JSC_Apollo_8_Genesis_Reading.mp4
+  license: Public Domain (NASA; JSC-790, von NASA JSC hochgeladen; Beleg https://archive.org/details/L004447_FR-JSC790_Mag_JSC_Apollo_8_Genesis_Reading.mp4)
+  credit: NASA
+  year: 1968
+  kind: video
+  death_audio: false
+  crop_at: 60
+F18:
+  crop: 1920:1080:0:0
+  file: media/raw/F18-SVS-4129-Earthrise-Simulation.mp4
+  title: SVS 4129 Earthrise Simulation
+  archive: NASA Goddard SVS
+  url: https://svs.gsfc.nasa.gov/vis/a000000/a004100/a004129/earthrise_1080p30.mp4
+  license: Public Domain (NASA Goddard SVS 4129, Visualisierung Ernie Wright; Beleg https://svs.gsfc.nasa.gov/4129; Simulation,
+    kein Ton)
+  credit: NASA's Scientific Visualization Studio
+  year: 2013
+  kind: video
+  death_audio: false
+A01:
+  file: media/raw/A01-Apollo-8-Audio-Highlights.wav
+  title: Apollo 8 Audio Highlights
+  archive: NASA JSC / archive.org
+  url: https://archive.org/download/Apollo8Highlights/Apollo8Highlights.wav
+  license: Public Domain Mark 1.0 (NASA JSC Houston Audio Control Room; licenseurl creativecommons.org/publicdomain/mark/1.0;
+    Beleg https://archive.org/details/Apollo8Highlights)
+  credit: NASA
+  year: 1968
+  kind: audio
+  death_audio: false
+F19:
+  crop: 1920:1080:0:0
+  file: media/raw/F19-SVS-4129-CSM-Rotation-Simulation.mp4
+  title: SVS 4129 CSM Rotation Simulation
+  archive: NASA Goddard SVS
+  url: https://svs.gsfc.nasa.gov/vis/a000000/a004100/a004129/csm_1080p30.mp4
+  license: Public Domain (NASA Goddard SVS 4129, Visualisierung Ernie Wright; Beleg https://svs.gsfc.nasa.gov/4129; Simulation,
+    kein Ton)
+  credit: NASA's Scientific Visualization Studio
+  year: 2013
+  kind: video
+  death_audio: false
+A02:
+  file: media/raw/A02-AFJ-Apollo-8-Air-to-Ground-106-27-22-P01.mp3
+  title: AFJ Apollo 8 Air-to-Ground 106-27-22 P01
+  archive: NASA JSC / Apollo Flight Journal
+  url: https://apollojournals.org/afj/ap08fj/audio/a08_1062722.mp3
+  license: Public Domain (NASA-Tonband Luft-Boden, Clip von John Stoll, NASA JSC Audio Control Room; gehostet im Apollo Flight
+    Journal apollojournals.org, verlinkt von nasa.gov/history/alsj-and-afj; Beleg https://apollojournals.org/afj/ap08fj/24day5_green.html)
+  credit: NASA
+  year: 1968
+  kind: audio
+  death_audio: false
+A03:
+  file: media/raw/A03-AFJ-Apollo-8-Air-to-Ground-089-34-16-Santa-Claus.mp3
+  title: AFJ Apollo 8 Air-to-Ground 089-34-16 Santa Claus
+  archive: NASA JSC / Apollo Flight Journal
+  url: https://apollojournals.org/afj/ap08fj/audio/a08_0893416.mp3
+  license: Public Domain (NASA-Tonband Luft-Boden, Clip von John Stoll, NASA JSC Audio Control Room; gehostet im Apollo Flight
+    Journal apollojournals.org, verlinkt von nasa.gov/history/alsj-and-afj; Beleg https://apollojournals.org/afj/ap08fj/22b-day4_tei.html)
+  credit: NASA
+  year: 1968
+  kind: audio
+  death_audio: false
+I01:
+  file: media/raw/I01-AS08-14-2383-Earthrise.jpg
+  title: AS08-14-2383 Earthrise
+  archive: NASA JSC / images.nasa.gov
+  url: https://images-assets.nasa.gov/image/as08-14-2383/as08-14-2383~orig.jpg
+  license: Public Domain (NASA; images.nasa.gov as08-14-2383; Beleg https://images.nasa.gov/details/as08-14-2383)
+  credit: NASA
+  year: 1968
+  kind: image
+  death_audio: false
+I02:
+  file: media/raw/I02-S68-50265-Apollo-8-Prime-Crew.jpg
+  title: S68-50265 Apollo 8 Prime Crew
+  archive: NASA JSC / images.nasa.gov
+  url: https://images-assets.nasa.gov/image/S68-50265/S68-50265~orig.jpg
+  license: Public Domain (NASA; images.nasa.gov S68-50265; Beleg https://images.nasa.gov/details/S68-50265)
+  credit: NASA
+  year: 1968
+  kind: image
+  death_audio: false
+I03:
+  file: media/raw/I03-S68-54520-Apollo-8-Crew-Simulator-Training.jpg
+  title: S68-54520 Apollo 8 Crew Simulator Training
+  archive: NASA JSC / images.nasa.gov
+  url: https://images-assets.nasa.gov/image/S68-54520/S68-54520~orig.jpg
+  license: Public Domain (NASA; images.nasa.gov S68-54520; Beleg https://images.nasa.gov/details/S68-54520)
+  credit: NASA
+  year: 1968
+  kind: image
+  death_audio: false
+I04:
+  file: media/raw/I04-S68-51302-Art-Concept-TEI-Burn.jpg
+  title: S68-51302 Art Concept TEI Burn
+  archive: NASA JSC / images.nasa.gov
+  url: https://images-assets.nasa.gov/image/S68-51302/S68-51302~orig.jpg
+  license: Public Domain (NASA; Kuenstlerdarstellung North American Rockwell fuer NASA, images.nasa.gov S68-51302; Beleg https://images.nasa.gov/details/S68-51302;
+    Illustration)
+  credit: NASA / North American Rockwell
+  year: 1968
+  kind: image
+  death_audio: false
+I05:
+  file: media/raw/I05-S68-51304-Art-Concept-Free-Return-TLI.jpg
+  title: S68-51304 Art Concept Free Return TLI
+  archive: NASA JSC / images.nasa.gov
+  url: https://images-assets.nasa.gov/image/S68-51304/S68-51304~orig.jpg
+  license: Public Domain (NASA; Kuenstlerdarstellung North American Rockwell fuer NASA, images.nasa.gov S68-51304; Beleg https://images.nasa.gov/details/S68-51304;
+    Illustration)
+  credit: NASA / North American Rockwell
+  year: 1968
+  kind: image
+  death_audio: false
+I06:
+  file: media/raw/I06-MSFC-0100985-Apollo-Spacecraft-Cutaway.jpg
+  title: MSFC 0100985 Apollo Spacecraft Cutaway
+  archive: NASA MSFC / images.nasa.gov
+  url: https://images-assets.nasa.gov/image/0100985/0100985~orig.jpg
+  license: Public Domain (NASA MSFC; images.nasa.gov 0100985; Beleg https://images.nasa.gov/details/0100985; Schnittzeichnung)
+  credit: NASA
+  year: 1967
+  kind: image
+  death_audio: false
+I08:
+  file: media/raw/I08-S69-15737-Crew-Arrive-USS-Yorktown.jpg
+  title: S69-15737 Crew Arrive USS Yorktown
+  archive: NASA JSC / images.nasa.gov
+  url: https://images-assets.nasa.gov/image/S69-15737/S69-15737~orig.jpg
+  license: Public Domain (NASA; images.nasa.gov S69-15737; Beleg https://images.nasa.gov/details/S69-15737)
+  credit: NASA
+  year: 1968
+  kind: image
+  death_audio: false
+I07:
+  file: media/raw/I07-DSKY-Apollo-Display-Keyboard-NASA-AFRC.jpg
+  title: DSKY Apollo Display Keyboard NASA AFRC
+  archive: NASA Armstrong / Wikimedia Commons
+  url: https://upload.wikimedia.org/wikipedia/commons/b/bd/Apollo_display_and_keyboard_unit_%28DSKY%29_used_on_F-8_DFBW_DVIDS683588.jpg
+  license: 'Public Domain (NASA/Dennis Taylor, NASA Armstrong EC96-43408-1; Commons-Lizenz geprueft via API; Beleg https://commons.wikimedia.org/wiki/File:Apollo_display_and_keyboard_unit_(DSKY)_used_on_F-8_DFBW_DVIDS683588.jpg;
+    Symbolbild: DSKY-Geraet des F-8-Testflugzeugs, nicht Apollo 8)'
+  credit: NASA/Dennis Taylor
+  year: 1996
+  kind: image
+  death_audio: false
+F06:
+  file: media/raw/F06-Apollo-8-Launch-Swing-Arm-Disconnect-Press-Conference.mp4
+  title: Apollo 8 Launch Swing Arm Disconnect Press Conference
+  archive: NASA JSC / archive.org
+  url: https://archive.org/download/T803098_APOLLO-08-LAUNCH-SERVICE-MODULE-SWING-ARM-DISCONNECT_PRESS-CONF.mp4/T803098_APOLLO-08-LAUNCH-SERVICE-MODULE-SWING-ARM-DISCONNECT_PRESS-CONF.mp4
+  license: Public Domain (NASA; von NASA JSC hochgeladen; Beleg https://archive.org/details/T803098_APOLLO-08-LAUNCH-SERVICE-MODULE-SWING-ARM-DISCONNECT_PRESS-CONF.mp4)
+  credit: NASA
+  year: 1968
+  kind: video
+  death_audio: false
+  crop_at: 5280
+F09:
+  file: media/raw/F09-Apollo-8-MOCR-Activity.mp4
+  title: Apollo 8 MOCR Activity
+  archive: NASA JSC / archive.org
+  url: https://archive.org/download/T803096_APOLLO-08-MOCR-ACTIVITY.mp4/T803096_APOLLO-08-MOCR-ACTIVITY.mp4
+  license: Public Domain (NASA; von NASA JSC hochgeladen; Beleg https://archive.org/details/T803096_APOLLO-08-MOCR-ACTIVITY.mp4)
+  credit: NASA
+  year: 1968
+  kind: video
+  death_audio: false
+  crop_at: 780
+F03:
+  file: media/raw/F03-Apollo-8-16mm-Onboard-Film-Mags-T802327.mp4
+  title: Apollo 8 16mm Onboard Film Mags T802327
+  archive: NASA JSC / archive.org
+  url: https://archive.org/download/T802327-APOLLO-08-16MM-ONBOARD-FILM-MAGS.mp4/T802327-APOLLO-08-16MM-ONBOARD-FILM-MAGS.mp4
+  license: Public Domain (NASA; von NASA JSC hochgeladen; Beleg https://archive.org/details/T802327-APOLLO-08-16MM-ONBOARD-FILM-MAGS.mp4)
+  credit: NASA
+  year: 1968
+  kind: video
+  death_audio: false
+  crop_at: 1100
+F17:
+  crop: 702:476:14:0
+  file: media/raw/F17-Apollo-8-Go-For-TLI-JSC-500-Film.mp4
+  title: Apollo 8 Go For TLI JSC-500 Film
+  archive: NASA JSC / archive.org
+  url: https://archive.org/download/Jsc-500Apollo8-goForTli.wmv/Jsc-500Apollo8-goForTli.mp4
+  license: 'Public Domain (NASA-Film JSC-500 "Apollo 8: Go for TLI", 1969, von NASA JSC hochgeladen; Beleg https://archive.org/details/Jsc-500Apollo8-goForTli.wmv;
+    TON STUMM: Erzaehler)'
+  credit: NASA
+  year: 1969
+  kind: video
+  death_audio: false
+  crop_at: 160
+F20:
+  file: media/raw/F20-SVS-4129-Earthrise-Realtime-with-Onboard-Audio.mp4
+  title: SVS 4129 Earthrise Realtime with Onboard Audio
+  archive: NASA Goddard SVS
+  url: https://svs.gsfc.nasa.gov/vis/a000000/a004100/a004129/Earthrise_Realtime_1080.mp4
+  license: Public Domain (NASA Goddard SVS 4129 Realtime-Teil mit Original-Bordtonband Apollo 8; Beleg https://svs.gsfc.nasa.gov/4129;
+    Bild = Simulation)
+  credit: NASA's Scientific Visualization Studio
+  year: 2013
+  kind: video
+  death_audio: false
+F08:
+  file: media/raw/F08-Apollo-8-Crew-Water-Egress-Training.mp4
+  title: Apollo 8 Crew Water Egress Training
+  archive: NASA JSC / archive.org
+  url: https://archive.org/download/T803085_APOLLO-08-CREW-WATER-EGRESS-TRAINING.mp4/T803085_APOLLO-08-CREW-WATER-EGRESS-TRAINING.mp4
+  license: Public Domain (NASA; von NASA JSC hochgeladen; Beleg https://archive.org/details/T803085_APOLLO-08-CREW-WATER-EGRESS-TRAINING.mp4)
+  credit: NASA
+  year: 1968
+  kind: video
+  death_audio: false
+  crop_at: 100
+F11:
+  file: media/raw/F11-Apollo-8-Airborne-Tracking.mp4
+  title: Apollo 8 Airborne Tracking
+  archive: NASA JSC / archive.org
+  url: https://archive.org/download/T803064_APOLLO-08-AIRBORNE-TRACKING.mp4/T803064_APOLLO-08-AIRBORNE-TRACKING.mp4
+  license: Public Domain (NASA; von NASA JSC hochgeladen; Beleg https://archive.org/details/T803064_APOLLO-08-AIRBORNE-TRACKING.mp4)
+  credit: NASA
+  year: 1968
+  kind: video
+  death_audio: false
+  crop_at: 90
+F12:
+  crop: 1440:1080:240:0
+  file: media/raw/F12-Apollo-8-Re-entry-from-Tracking-Aircraft.mp4
+  title: Apollo 8 Re-entry from Tracking Aircraft
+  archive: NASA JSC / archive.org
+  url: https://archive.org/download/T803067_APOLLO-08-RE-ENTRY-SHOT-FROM-TRACKING-AIRCRAFT.mp4/T803067_APOLLO-08-RE-ENTRY-SHOT-FROM-TRACKING-AIRCRAFT.mp4
+  license: Public Domain (NASA; von NASA JSC hochgeladen; Beleg https://archive.org/details/T803067_APOLLO-08-RE-ENTRY-SHOT-FROM-TRACKING-AIRCRAFT.mp4)
+  credit: NASA
+  year: 1968
+  kind: video
+  death_audio: false
+  crop_at: 95
+F13:
+  file: media/raw/F13-Apollo-8-MOCR-During-Splashdown-and-Recovery.mp4
+  title: Apollo 8 MOCR During Splashdown and Recovery
+  archive: NASA JSC / archive.org
+  url: https://archive.org/download/T803304_APOLLO-08-MOCR-ACTIVITY-DURING-SPLASHDOWN-AND-RECOVERY.mp4/T803304_APOLLO-08-MOCR-ACTIVITY-DURING-SPLASHDOWN-AND-RECOVERY.mp4
+  license: Public Domain (NASA; von NASA JSC hochgeladen; Beleg https://archive.org/details/T803304_APOLLO-08-MOCR-ACTIVITY-DURING-SPLASHDOWN-AND-RECOVERY.mp4)
+  credit: NASA
+  year: 1968
+  kind: video
+  death_audio: false
+  crop_at: 10
+F14:
+  file: media/raw/F14-Apollo-8-Recovery-T803099.mp4
+  title: Apollo 8 Recovery T803099
+  archive: NASA JSC / archive.org
+  url: https://archive.org/download/T803099_APOLLO-08-RECOVERY.mp4/T803099_APOLLO-08-RECOVERY.mp4
+  license: Public Domain (NASA; von NASA JSC hochgeladen; Beleg https://archive.org/details/T803099_APOLLO-08-RECOVERY.mp4)
+  credit: NASA
+  year: 1968
+  kind: video
+  death_audio: false
+  crop_at: 380
+F15:
+  file: media/raw/F15-Apollo-8-Recovery-T803303B.mp4
+  title: Apollo 8 Recovery T803303B
+  archive: NASA JSC / archive.org
+  url: https://archive.org/download/T803303_B_APOLLO-08-RECOVERY.mp4/T803303_B_APOLLO-08-RECOVERY.mp4
+  license: Public Domain (NASA; von NASA JSC hochgeladen; Beleg https://archive.org/details/T803303_B_APOLLO-08-RECOVERY.mp4)
+  credit: NASA
+  year: 1968
+  kind: video
+  death_audio: false
+  crop_at: 30
+F16:
+  file: media/raw/F16-Astronaut-Lovell-House.mp4
+  title: Astronaut Lovell House
+  archive: NASA JSC / archive.org
+  url: https://archive.org/download/T803079_ASTRONAUT-LOVELL-HOUSE.mp4/T803079_ASTRONAUT-LOVELL-HOUSE.mp4
+  license: Public Domain (NASA; von NASA JSC hochgeladen; Beleg https://archive.org/details/T803079_ASTRONAUT-LOVELL-HOUSE.mp4)
+  credit: NASA
+  year: 1968
+  kind: video
+  death_audio: false
+  crop_at: 70
+I09:
+  file: media/raw/I09-Apollo-9-Lunar-Module-LM-3-Spider-in-flight.jpg
+  title: Apollo 9 Lunar Module LM-3 Spider in flight
+  archive: NASA Image and Video Library
+  url: https://images-assets.nasa.gov/image/as9-21-3181/as9-21-3181~large.jpg
+  license: Public Domain (NASA, images.nasa.gov as9-21-3181)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+I10:
+  file: media/raw/I10-Apollo-13-Lovell-in-Lunar-Module-Aquarius.jpg
+  title: Apollo 13 Lovell in Lunar Module Aquarius
+  archive: NASA Image and Video Library
+  url: https://images-assets.nasa.gov/image/as13-59-8484/as13-59-8484~large.jpg
+  license: Public Domain (NASA, images.nasa.gov as13-59-8484)
+  credit: NASA
+  year: 1970
+  kind: image
+  death_audio: false
+I11:
+  file: media/raw/I11-Gemini-7-seen-from-Gemini-6-rendezvous.jpg
+  title: Gemini 7 seen from Gemini 6 rendezvous
+  archive: NASA Image and Video Library
+  url: https://images-assets.nasa.gov/image/s65-63198/s65-63198~large.jpg
+  license: Public Domain (NASA, images.nasa.gov s65-63198)
+  credit: NASA
+  year: 1965
+  kind: image
+  death_audio: false
+I12:
+  file: media/raw/I12-Portrait-of-George-M-Low.jpg
+  title: Portrait of George M. Low
+  archive: NASA Image and Video Library
+  url: https://images-assets.nasa.gov/image/LRC-1970-B701_P-01270/LRC-1970-B701_P-01270~large.jpg
+  license: Public Domain (NASA, images.nasa.gov LRC-1970-B701_P-01270)
+  credit: NASA
+  year: 1970
+  kind: image
+  death_audio: false
+I13:
+  file: media/raw/I13-Apollo-8-reentry-photograph-from-aircraft.jpg
+  title: Apollo 8 reentry photograph from aircraft
+  archive: NASA Image and Video Library
+  url: https://images-assets.nasa.gov/image/S69-15592/S69-15592~large.jpg
+  license: Public Domain (NASA, images.nasa.gov S69-15592)
+  credit: NASA
+  year: 1968
+  kind: image
+  death_audio: false
+I14:
+  file: media/raw/I14-Apollo-8-crew-technical-debriefing-MSC-30-Dec-1968.jpg
+  title: Apollo 8 crew technical debriefing MSC 30 Dec 1968
+  archive: NASA Image and Video Library
+  url: https://images-assets.nasa.gov/image/s68-56530/s68-56530~large.jpg
+  license: Public Domain (NASA, images.nasa.gov s68-56530)
+  credit: NASA
+  year: 1968
+  kind: image
+  death_audio: false
+I15:
+  file: media/raw/I15-Apollo-13-Service-Module-and-Lunar-Module-before-reentry.jpg
+  title: Apollo 13 Service Module and Lunar Module before reentry
+  archive: NASA Image and Video Library
+  url: https://images-assets.nasa.gov/image/S70-17646/S70-17646~large.jpg
+  license: Public Domain (NASA, images.nasa.gov S70-17646)
+  credit: NASA
+  year: 1970
+  kind: image
+  death_audio: false
+I16:
+  file: media/raw/I16-Apollo-8-whole-Earth-view-AS08-16-2593.jpg
+  title: Apollo 8 whole Earth view AS08-16-2593
+  archive: NASA Image and Video Library
+  url: https://images-assets.nasa.gov/image/AS08-16-2593/AS08-16-2593~large.jpg
+  license: Public Domain (NASA, images.nasa.gov AS08-16-2593)
+  credit: NASA
+  year: 1968
+  kind: image
+  death_audio: false
+I17:
+  file: media/raw/I17-S68-50265-crew-crop.jpg
+  title: Apollo 8 crew S68-50265 (Ausschnitt)
+  archive: NASA Image and Video Library
+  url: https://images-assets.nasa.gov/image/S68-50265/S68-50265~orig.jpg
+  license: Public Domain (NASA S68-50265, Ausschnitt von I02)
+  credit: NASA
+  year: 1968
+  kind: image
+  death_audio: false
+I18:
+  file: media/raw/I18-S68-50265-Anders-crop.jpg
+  title: Apollo 8 crew S68-50265 (Ausschnitt Anders, Borman)
+  archive: NASA Image and Video Library
+  url: https://images-assets.nasa.gov/image/S68-50265/S68-50265~orig.jpg
+  license: Public Domain (NASA S68-50265, Ausschnitt von I02)
+  credit: NASA
+  year: 1968
+  kind: image
+  death_audio: false
+I20:
+  file: media/raw/I20-Damaged-Apollo-13-Service-Module.jpg
+  title: Damaged Apollo 13 Service Module
+  archive: NASA Image and Video Library
+  url: https://images-assets.nasa.gov/image/as13-59-8500/as13-59-8500~large.jpg
+  license: Public Domain (NASA, images.nasa.gov as13-59-8500)
+  credit: NASA
+  year: 1970
+  kind: image
+  death_audio: false
+I19:
+  file: media/raw/I19-S68-50265-Lovell-crop.jpg
+  title: Apollo 8 crew S68-50265 (Ausschnitt Lovell)
+  archive: NASA Image and Video Library
+  url: https://images-assets.nasa.gov/image/S68-50265/S68-50265~orig.jpg
+  license: Public Domain (NASA S68-50265, Ausschnitt von I02)
+  credit: NASA
+  year: 1968
+  kind: image
+  death_audio: false

@@ -1,0 +1,24 @@
+# Ảnh AI của tập (chỉ khi không có tư liệu thật; nằm trong phần tối đa khoảng 20% không phải video).
+# kind: photoreal (trông như ảnh thật → nhãn "KI-Illustration") | illustration (minh họa, không nhãn) | sabaan (vật thể đất sét, nền trong suốt)
+# E001: chỉ dùng vật thể đất sét cho 2 khối sa bàn (sổ tay B.3): quỹ đạo tự quay về (ch03) và động cơ SPS (ch07). Không có ảnh photoreal.
+ai01:
+  kind: sabaan
+  prompt: "Apollo Command and Service Module (CSM) without lunar module: conical command module on top of the cylindrical service module, large bell-shaped SPS engine nozzle at the rear, RCS thruster quads: exactly four quads, all on ONE ring near the forward end of the service module (close to the command module), spaced 90 degrees apart, so in a side view only two quads are visible (top and bottom) plus at most one facing the viewer; no other quads anywhere else on the body. Side view, horizontal, nozzle pointing right."
+  refs: [media/ref/csm-cutaway-msfc-0100985.jpg]
+  facts: [F02, F10, F29, F53]
+  year: 1968
+  size: 1536x1024
+ai02:
+  kind: sabaan
+  prompt: "The Moon as a small sphere with gentle crater relief, seen from the side."
+  refs: [media/ref/as08-14-2383.jpg]
+  facts: [F14]
+  year: 1968
+  size: 1024x1024
+ai03:
+  kind: sabaan
+  prompt: "The Earth as a sphere with continents and cloud bands carved in relief, seen from the side."
+  refs: [media/ref/as08-14-2383.jpg]
+  facts: [F14]
+  year: 1968
+  size: 1024x1024

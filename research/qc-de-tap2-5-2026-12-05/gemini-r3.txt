@@ -1,0 +1,60 @@
+Đánh giá phản biện độc lập **Vòng 3** cho bản **v3** (đối chiếu với Nhận xét vòng 2, Luật tiêu đề v4.5, La bàn v1.8 và tự kiểm chứng lại dữ kiện Ulf Merbold / STS-9, Apollo 1 qua web):
+
+---
+
+### 1. Kiểm tra 3 lỗi chặn Vòng 2 đã sửa đúng chưa
+1. **Lỗi 1 (Thang điểm La bàn ở E003, E005 và mốc `kịp` của Apollo 1) — ĐÃ SỬA ĐẠT:**
+   - Điểm trần từng tiêu chí đã chuẩn (`E002 = 6,0/10`, `E005 = 8,0/10` với `kịp 1/1`).
+   - E003 và E004 được tách rõ là **đề biên tập, không có sóng (`2/10`, chỉ tính góc mới)** — đúng tinh thần La bàn mục 3.
+2. **Lỗi 2 (Dữ kiện & tiêu đề E003; đảo lịch E004/E005) — SỬA ĐẠT PHẦN CŨ, NHƯNG PHÁT SINH 1 LỖI MỚI Ở MERBOLD:**
+   - Đã sửa đúng cơ chế cháy 2/3 APU trong khoang đuôi (~2 phút trước chạm đất, tổ bay không biết, chỉ phát hiện khi kiểm tra hậu kỳ) và quê quán Greiz (Thüringen).
+   - Tiêu đề E003 rút về 55 ký tự (`Ulf Merbold` nằm trọn trong 48 ký tự đầu), bỏ `mit Feuer an Bord` để không hứa quá đà; đảo Gemini 8 lên E004 và Apollo 1 xuống E005 giúp vừa hợp lịch cất kho 2–6 tuần vừa giãn xoay vòng K5 thành cách 3 tập (`K5 → K3 → | → K10 → K5`).
+   - *Tuy nhiên* phần tiểu sử mới thêm của Merbold lại dính chi tiết chưa kiểm chứng `(đạp xe qua)` (xem mục 2.1).
+3. **Lỗi 3 (Phiếu Bước 5 & chấm `vidiq_score_title`) — ĐÃ SỬA ĐẠT CƠ BẢN:**
+   - Cả 4 tập đã có Thumbnail (đều không lặp chữ tiêu đề, đúng quy tắc `SS` ở `AUSSER KONTROLLE`), số phút video thật ước tính, định mức ảnh AI, bậc câu hỏi, rủi ro gượng ép và điểm vidIQ cho mọi tiêu đề chính (83, 82, 82, 82).
+   - *Sót tiểu tiết (không chặn):* E002 chưa trích `videoId` / ngày đăng / `view/giờ` ngay trong phiếu; E005 thiếu dòng xếp hạng `O-Ton` tổng thể (mỏng/trung bình từ họp báo & điều trần); E004–E005 chưa liệt kê sơ bộ tên các bậc câu hỏi.
+
+---
+
+### 2. Lỗi mới & phân tích sâu (Dữ kiện, Tiêu đề tiếng Đức, Chữ `geflohen`)
+
+#### 2.1. Dữ kiện (nhất là Ulf Merbold)
+- **Sai nguồn kiểm chứng ở chi tiết `(đạp xe qua)` (E003):** v3 đưa chi tiết *"sang Tây Berlin năm 1960 (đạp xe qua)"* vào mục **"Dữ kiện đã kiểm (Britannica, ESA, NASA STS-9)"**. Kiểm tra thực tế cho thấy **cả Britannica, ESA và NASA STS-9 đều không có chi tiết đạp xe**; các nguồn tiểu sử Đức chuẩn (Wikipedia tiếng Đức, Munzinger, Tagesspiegel, Chronik Gera) chỉ ghi ông tới Đông Berlin tháng 11/1960 và *"ging über die damals noch offene Grenze in den Westteil der Stadt"* (đi qua biên giới khu vực lúc đó còn mở). Chi tiết "bicycle" chỉ là dị bản trôi nổi bên nguồn tiếng Anh, không được phép dán nhãn "đã kiểm".
+- **Mốc học đại học 1961–1962 của Merbold (E003):** v3 ghi *"thi lại Abitur 1961, từ 1962 học vật lý ở Stuttgart"* — bỏ qua chặng **học 3 học kỳ tại Tây Berlin** (và bản thân các nguồn Đức có lệch nhẹ giữa mốc chuyển về Stuttgart 1961 vs 1962 sau khi xây Bức tường Berlin 8/1961). Cần đưa mốc này xuống mục "Cần kiểm thêm trong `facts.md`".
+- **Lập luận trái Luật tiêu đề ở E003:** v3 viết *"video lớn nhất ngách tháng này thắng nhờ móc 'Deutschland mitflog'"* để củng cố lý do chọn đề DACH. Chính Luật tiêu đề mục 0 đã cảnh báo ngược lại: tiêu đề đó của Kosmos Archiv có chữ **"Apollo"**, nên **không được quy công riêng cho móc Đức**.
+- **Lỗi từ vựng kỹ thuật nhỏ ở E004 (Gemini 8):** Ghi *"Scott mất chuyến đi bộ ngoài trạm"* → sai từ (Gemini 8 ghép với tầng đích Agena, không phải trạm vũ trụ; phải sửa thành **đi bộ ngoài tàu / EVA**).
+- **E002 (Apollo 11) và E005 (Apollo 1):** Dữ kiện chuẩn xác (Steve Bales sinh 7/10/1942 nên đúng 26 tuổi ngày 20/7/1969; chuỗi 5 báo động 102:38:22–102:42:58; Apollo 1 cháy 23:31:04,7 GMT, vỡ khoang 23:31:19,4 ở 16,7 psi oxy 100%).
+
+#### 2.2. Chữ `geflohen` cho việc sang Tây Berlin năm 1960 có đúng không?
+- **Về lịch sử & pháp lý Đức: KHÔNG SAI, có nguồn đỡ.** Từ luật *Passgesetz* 1957, rời DDR định cư sang Tây không có giấy phép đã là tội hình sự (*Republikflucht*). Tại Tây Đức, người rời DDR qua Tây Berlin trước ngày 13/8/1961 vẫn được gọi chính thức là *DDR-Flüchtlinge*, và báo chí/tiểu sử Đức uy tín (Tagesspiegel, Wikipedia tiếng Đức, DLR) vẫn dùng *Flucht aus der DDR* / *floh 1960 nach West-Berlin*.
+- **Nhưng về tâm lý khán giả YouTube Đức: CÓ RỦI RO KỲ VỌNG (hứa quá nhẹ).** Đặt `Aus der DDR geflohen` ngay đầu tiêu đề khiến đa số người xem Đức liên tưởng tới màn **Mauerflucht** nghẹt thở (vượt Tường Berlin, đào hầm, trốn biên phòng), trong khi tháng 11/1960 chưa có Bức tường và biên giới khu vực ở Berlin còn mở. Nếu giữ từ `geflohen`, **bắt buộc trong 60 giây đầu video phải nêu rõ** mốc cuối 1960 trước khi xây tường và việc rời đi bị coi là *Republikflucht* để khán giả không thấy bị giật tít. *(Tương tự trên thumbnail: `STUDIUM VERBOTEN` là cách gọi báo chí chấp nhận được, nhưng lời đọc phải nói chuẩn là bị từ chối suất học đại học – Studienplatz verwehrt).*
+
+#### 2.3. Soi tiêu đề tiếng Đức (độ tự nhiên, đúng luật, lời hứa)
+- **E002 — `Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte` (53 kt, K3, vidIQ 83):**
+  - Đúng luật cứng (K3, 53 kt, ngoặc kép Đức chuẩn, không trùng `"1202"` với thumbnail).
+  - **Lập luận của v3 về lời hứa rất xác đáng:** bản 83 điểm đúng vai trò của Steve Bales hơn bản `nicht abbrach` (Bales là GUIDO báo "Go" cho Flight Director Kranz, không tự mình quyết định hủy/không hủy).
+  - *Gợn độ tự nhiên:* `trotz Alarm` (thiếu mạo từ/số nhiều) nghe hơi khô kiểu tiêu đề báo ngắn, và không có từ neo phổ thông `Mondlandung`. Vẫn dùng được, nhưng nên để Sếp cân nhắc song song với phương án 81 điểm (hoặc chỉnh nhẹ `trotz Alarms` nếu kiểm lại vidIQ).
+- **E003 — `Aus der DDR geflohen, dann ins All | Ulf Merbold (1983)` (55 kt, dạng `|`, vidIQ 82):**
+  - Đúng luật cứng 2.1.1 & 2.1.2 (phần trước `|` 34 kt ≤ 38; tên hiện trọn trong 48 kt đầu; không trùng `|` với tập liền kề).
+  - *Gợn độ tự nhiên & sức hút:* vế `dann ins All` nhảy cóc 23 năm (1960 → 1983) hơi phẳng kiểu tóm tắt tiểu sử; và rủi ro kỳ vọng ở chữ `geflohen` như đã phân tích ở mục 2.2.
+- **E004 — `Armstrong 1966: Die erste Kopplung im All – dann drehte sich alles` (66 kt, K10, vidIQ 82):** Đạt chuẩn mọi mặt (mẫu chuẩn K10 của Luật v4.5, tiếng Đức mượt, tránh đụng từ khóa AI Gemini).
+- **E005 — `Apollo 1: Warum sich die Luke der Kapsel nicht öffnen ließ` (58 kt, K5, vidIQ 82):** Đạt chuẩn tuyệt đối (tự nhiên, đúng đạo đức, rõ lời hứa điều tra).
+
+---
+
+### 3. Đây đã phải phương án tốt nhất để trình Sếp chưa?
+- **Về bộ khung 4 tập (E002, E004, E005 + xoay vòng + lịch sản xuất):** **RẤT TỐT, gần như tối ưu.** Ba tập E002 (Apollo 11), E004 (Gemini 8), E005 (Apollo 1) đều chắc tay về dữ kiện, tiêu đề, đạo đức, tư liệu NASA dồi dào và khớp nhịp cất kho cho mốc kỷ niệm 60 năm Apollo 1.
+- **Duy nhất vị trí E003 chưa thật sự là phương án tối ưu tuyệt đối — nên trình Sếp 2 lựa chọn ngang hàng (Merbold vs Spacelab D1):**
+  - Chọn **Ulf Merbold (v3)** thì có câu chuyện con người DDR → Tây Đức xúc động, nhưng mang 3 rủi ro lớn cho tập số 3 của kênh mới: (a) không có sóng, không tên neo mạnh; (b) nửa đầu tập kể tuổi trẻ ở DDR gần như không có phim thật về nhân vật (phải lấp bằng B-roll chung Berlin 1960, khó giữ chuẩn 80% tư liệu đặc tả); (c) cú lật cháy APU ở hồi kết hơi tách rời vì Merbold ngồi thụ động.
+  - Ngược lại, **Spacelab D1 (1985)** (đang nằm ở mục Dự phòng) mạnh hơn rõ rệt về sức kéo thuật toán cho giai đoạn 30 tập đầu: có tên neo cực lớn **`Challenger`**, người Đức thực sự làm chủ xung đột (GSOC Oberpfaffenhofen + Furrer & Messerschmid), kho phim NASA STS-61-A dày từ đầu đến cuối, cú lật lịch sử rùng mình (chuyến thành công cuối trước thảm họa 12 tuần sau), và ở Vòng 2 phương án tiêu đề có `Challenger` đã đạt **vidIQ 84** (cao nhất cả lô).
+  - Vì chọn Merbold hay Spacelab D1 là quyết định biên tập (Merbold không phạm luật cứng), bản v3 chỉ cần vá lỗi dữ kiện nhỏ bên dưới và **đưa Spacelab D1 thành phương án B đặt cạnh E003** là đủ chín để trình Sếp duyệt.
+
+---
+
+### Điểm tổng bản v3: **8,5 / 10**
+*(Tiến bộ rõ rệt, giải quyết gọn phần lớn vấn đề của Vòng 2; chỉ còn 1 lỗi kiểm chứng dữ kiện/nguồn ở E003 và vài tiểu tiết cần chải lại trước khi gửi Sếp).*
+
+### DANH SÁCH LỖI CHẶN
+1. **Gán sai nguồn kiểm chứng cho chi tiết chưa xác thực ở E003 (`đạp xe qua`):** Xóa chi tiết `(đạp xe qua)` khỏi mục *"Dữ kiện đã kiểm (Britannica, ESA, NASA STS-9)"* (cả 3 nguồn này không có, nguồn tiểu sử Đức chuẩn chỉ ghi ông đi qua biên giới mở Berlin tháng 11/1960); đồng thời chuyển mốc học Berlin/Stuttgart 1961–1962 sang mục *"Cần kiểm thêm trong `facts.md`"*.
+
+*(Khuyến nghị sửa kèm cho sạch hồ sơ trước khi gửi Sếp, không chặn: bỏ câu quy công `"Deutschland mitflog"` ở E003 vì trái Luật mục 0; sửa `"ngoài trạm"` → `"ngoài tàu"` ở E004; bổ sung dòng `O-Ton` ở E005 và trình kèm phương án thay thế **Spacelab D1 – móc Challenger** ngay cạnh E003 để Sếp chốt).*

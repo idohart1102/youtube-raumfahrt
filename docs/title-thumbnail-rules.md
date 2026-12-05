@@ -1,7 +1,7 @@
 # Nguyên tắc tiêu đề và thumbnail cho Raumzeugen
 Bản v4.5. Sếp duyệt ngày 2026-12-05 (v4.3 thêm khuôn K10; v4.4 bỏ chữ "KI-Illustration" trên thumbnail và bỏ ảnh DLR khỏi danh sách nguồn vì DLR dùng CC BY-NC-ND; v4.5 đếm xoay vòng theo từng kênh, màu và font thumbnail theo bộ áo, hết credit vidIQ thì nhắn Sếp nâng gói).
 
-**Đếm theo kênh** (v4.5, Sếp duyệt 2026-12-05): mọi luật xoay vòng ("2 tập trước", "tập ngay trước", "2 tập liền nhau", "mỗi 5 tập") và mọi mốc "10 tập đầu", "30 tập đầu" tính **riêng cho từng kênh (bộ áo, `docs/bo-ao.md`)**, theo **thứ tự chốt tiêu đề** (giai đoạn 1 của `dong-goi`; sổ `research/so-dong-goi.md` ghi ngay lúc đó). Riêng mốc "10 tập đầu" của việc sửa sau đăng (mục 2.3) tính theo **thứ tự đăng** của kênh đó. Đổi file này phải hỏi Sếp. Lịch sử QC ở `research/packaging-2026-12-04/qc-log.md`.
+**Đếm theo kênh** (v4.5, Sếp duyệt 2026-12-05): mọi luật xoay vòng ("2 tập trước", "tập ngay trước", "2 tập liền nhau", "mỗi 5 tập") và mọi mốc "10 tập đầu", "30 tập đầu" tính **riêng cho từng kênh (bộ áo, `docs/bo-ao.md`)**, theo **thứ tự chốt tiêu đề** (giai đoạn 1 của `dong-goi`; sổ `research/so-dong-goi.md` ghi ngay lúc đó). Riêng mốc "10 tập đầu" của việc sửa sau đăng (mục 2.3) tính theo **thứ tự đăng** của kênh đó. Đổi file này phải hỏi MrBeast (quyết thay Sếp từ 2026-12-05). **Tiêu đề từng video chờ Sếp duyệt qua MrBeast** trước khi chốt; thumbnail MrBeast quyết. Lịch sử QC ở `research/packaging-2026-12-04/qc-log.md`.
 
 Dữ liệu:
 - Đợt 1 ở `research/packaging-2026-12-04/dataset.md`: 45 video tiếng Đức cùng ngách trên 100k view, 1 video 82k để đối chứng, 30 thumbnail đã đếm.
@@ -367,6 +367,6 @@ Không dùng cùng một biến thể ở 2 tập liền nhau, tính theo phươ
    - Đã kiểm "Symbolbild" khi cần.
 6. **Kỹ thuật**:
    - Thumbnail qua thử 168×94 px và trắng đen. Góc dưới phải để trống.
-   - Điểm `vidiq_score_thumbnail` từ 80 trở lên. Hết credit vidIQ: nhắn Sếp nâng gói, không tự bỏ qua (Sếp chốt 2026-12-05).
+   - Điểm `vidiq_score_thumbnail` từ 80 trở lên. Hết credit vidIQ: báo MrBeast nạp thêm, không tự bỏ qua (2026-12-05).
 7. **Đề nhạy cảm**: đề có người chết hoặc dính Quốc xã đã qua mục 2.1 (7), (8) và mục 3.3. Câu trích (K9 hoặc trên thumbnail) đã qua điều kiện của K9.
 8. **Thử A/B**: đã chuẩn bị phương án cho Test & Compare (2 phương án ở 10 tập đầu, sau đó 3).

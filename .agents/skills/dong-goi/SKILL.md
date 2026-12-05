@@ -5,7 +5,7 @@ description: Đóng gói tập video Raumzeugen gồm góc kể, tiêu đề ti�
 
 # Đóng gói tập Raumzeugen
 
-Luật gốc nằm ở `docs/title-thumbnail-rules.md` (v4.5, Sếp duyệt 2026-12-05). Đọc file đó trước khi làm. Skill này chỉ là quy trình. Nếu skill mâu thuẫn với file luật thì **file luật thắng**. Đổi file luật phải hỏi Sếp.
+Luật gốc nằm ở `docs/title-thumbnail-rules.md` (v4.5, Sếp duyệt 2026-12-05). Đọc file đó trước khi làm. Skill này chỉ là quy trình. Nếu skill mâu thuẫn với file luật thì **file luật thắng**. Đổi file luật phải hỏi MrBeast (người điều phối, quyết thay Sếp từ 2026-12-05).
 
 Khuôn tiêu đề K1-K10 là khuôn trong file luật, khác với kiểu cấu trúc kịch bản K1-K4 ở `docs/craft-playbook.md` A.6. Khi ghi sổ, viết rõ "khuôn tiêu đề K…".
 
@@ -16,10 +16,11 @@ Công cụ:
 - `templates/phieu-loi-hua.md`: mẫu phiếu cho giai đoạn 1.
 - `research/so-dong-goi.md`: sổ đóng gói, dùng để kiểm luật xoay vòng. **Ghi dòng ngay khi chốt giai đoạn 1** (trạng thái "đang làm"), để tập gối đầu sau thấy được. **Xoay vòng tính theo kênh, tức theo bộ áo** (`docs/bo-ao.md`): chỉ so với các tập cùng bộ áo, theo thứ tự chốt tiêu đề (Sếp chốt 2026-12-05: tiêu đề và thumbnail đi theo video, kênh đích chốt lúc chọn đề). Mốc "10 tập đầu", "30 tập đầu" cũng đếm theo từng kênh.
 - vidIQ: `vidiq_upload_image` rồi `vidiq_score_thumbnail`. Lệnh chấm cần một `videoId` cùng chủ đề làm chỗ gắn ảnh, và `title` là tiêu đề của mình.
-- Hết credit vidIQ ở bất kỳ bước nào: dừng bước đó và nhắn Sếp nâng gói. Không tự bỏ qua (Sếp chốt 2026-12-05).
+- Hết credit vidIQ ở bất kỳ bước nào: báo MrBeast nạp thêm. Không tự bỏ qua (2026-12-05).
+- **Tiêu đề chờ Sếp duyệt qua MrBeast** (2026-12-05): gửi MrBeast 3-5 phương án tiếng Đức kèm nghĩa tiếng Việt, điểm vidIQ, khuôn, lý do và phương án đề xuất. Không chốt khi chưa có duyệt. Thumbnail do MrBeast quyết, không chờ Sếp.
 
 ## Giai đoạn 1: trước khi viết kịch bản (chốt lời hứa)
-Đầu ra: `episodes/<mã tập>/promise.md`, theo mẫu phiếu. Neon Med chấm (`gemini_run.py --role qc-promise <mã>`). Sếp không phải duyệt trước khi viết. Phiếu gửi kèm báo cáo cho Sếp đọc, không chặn tiến độ (cổng duyệt do Opus đề xuất, Sếp giao 2026-12-05).
+Đầu ra: `episodes/<mã tập>/promise.md`, theo mẫu phiếu. Neon Med chấm (`gemini_run.py --role qc-promise <mã>`). Phiếu gửi kèm báo cáo cho MrBeast, không chặn tiến độ. Riêng tiêu đề trong phiếu là tiêu đề dự kiến: kịch bản được viết tiếp, nhưng tiêu đề chỉ chốt khi Sếp duyệt qua MrBeast.
 
 1. **Góc kể** (mục 0 của file luật):
    - Đề phải đạt 1 trong 3 điều kiện:
@@ -46,7 +47,7 @@ Công cụ:
    - Câu hỏi được trả lời trước mốc 75%.
    - Câu trích (nếu dùng K9) đủ điều kiện: nguyên văn, nguồn, biến cố không có người chết.
 6. **Liệt kê dữ kiện cần kiểm.** Con số nào chưa có nguồn thì đánh dấu "chưa kiểm". Không chốt tiêu đề có con số chưa kiểm.
-7. **Chốt** tiêu đề đề xuất, 1 tiêu đề dự phòng, 2 ý thumbnail. Điểm nào thật sự cần Sếp quyết thì nhắn Sếp; còn lại cứ đi tiếp.
+7. **Gửi duyệt** tiêu đề: 3-5 phương án (gồm phương án đề xuất và dự phòng) gửi MrBeast để trình Sếp; 2 ý thumbnail MrBeast quyết. Các việc khác cứ đi tiếp.
 
 ## Giai đoạn 2: sau khi dựng video (thumbnail thật)
 Đầu ra: thumbnail trong `episodes/<mã tập>/goi-dang/thumb/` (media không vào Git), metadata ở `goi-dang/metadata.md`. Cập nhật phiếu và sổ.
@@ -75,7 +76,7 @@ Công cụ:
    - Nếu Test & Compare đang chạy thì dừng thử trước.
    - Mỗi lần chỉ đổi một thứ, ưu tiên tiêu đề dự phòng trong phiếu.
 3. Chờ 72 giờ, so view mỗi giờ trước và sau khi đổi. Ghi kết quả vào sổ (cột "Sửa sau đăng").
-4. Sau 10 tập, tổng hợp sổ thành báo cáo ngắn: các luật v4.5 đứng vững hay cần sửa. Luật nào cần sửa thì đề xuất Sếp.
+4. Sau 10 tập, tổng hợp sổ thành báo cáo ngắn: các luật v4.5 đứng vững hay cần sửa. Luật nào cần sửa thì đề xuất MrBeast.
 
 ## Không làm
 - Không chốt tiêu đề có con số chưa có trong `facts.md`.

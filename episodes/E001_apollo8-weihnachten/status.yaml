@@ -1,0 +1,39 @@
+episode: E001
+slug: apollo8-weihnachten
+topic: 'Apollo 8: Weihnachten 1968 am Mond'
+angle: 'Chuỗi rủi ro không có xuồng cứu sinh: mọi thứ dựa vào một động cơ SPS; đỉnh ở TEI và câu Santa Claus, sự cố P01 trên
+  đường về'
+skin: raumzeugen
+length_group: 15-20
+created: '2026-12-05'
+step: 4c-anh-ghep
+can_sep: false
+can_sep_reason: ''
+duration_s: 1073.233333
+video_ratio: 0.808
+ai_images:
+  ki: 0
+  illustration: 0
+cards: 5
+scenes: 153
+first_pass_sheet_fail: 0.459
+final_score: null
+full_rerender: 0
+time_min: {}
+tokens_claude: null
+cost:
+  tts_chars: 26303
+  images: 4
+  vidiq_calls: 0
+  gpt_calls: 11
+  gemini_calls: 25
+drive_link: ''
+purge_at: ''
+channel: ''
+published: ''
+updated: '2026-12-05T10:16:27'
+est_minutes: 18.5
+voice_match: 0.9892
+cap_bonus:
+  voice: 3
+  sheet: 3

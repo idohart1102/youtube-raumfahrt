@@ -1,7 +1,7 @@
 # La bàn đề tài Raumzeugen
 Bản 1.8, 2026-12-05. Đây là **tầng 3** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
 
-La bàn **chỉ hướng, không chốt đề**. Sếp chọn đề từ danh sách đề xuất đã xếp hạng. Mọi đề phải nằm trong lời hứa của kênh (hiến pháp Điều 1) và không phạm Điều 3.
+La bàn **chỉ hướng, không chốt đề**. Sếp duyệt chủ đề từ danh sách đề xuất đã xếp hạng, qua MrBeast (người điều phối, từ 2026-12-05); MrBeast chốt kênh đích. Mọi đề phải nằm trong lời hứa của kênh (hiến pháp Điều 1) và không phạm Điều 3.
 
 Căn cứ:
 - `research/niche-dna-2026-12-04/topic-map.md`, `audience-demand.md`.
@@ -20,9 +20,9 @@ Căn cứ:
 3. **Sóng có thể nằm ngoài ngách.** Kết hợp được thì kết hợp: động vật, hàng không, Chiến tranh Lạnh, DDR, công nghệ, thời tiết, kỷ niệm. **Mối nối phải nằm trong chính câu chuyện**, không chỉ trên tiêu đề (hiến pháp Điều 3 mục 7).
 4. **Lời hứa và tư liệu chặn trước.** Sóng nóng mà không phải chuyện có thật của ngành vũ trụ, hoặc không có tư liệu hợp pháp, thì bỏ.
 5. **Phải có góc mới.** Cùng đề với video khác thì phải có điều họ chưa kể (hiến pháp Điều 3 mục 10).
-6. **Mỗi đề trong danh sách xếp hạng bắt buộc có số vidIQ** (bộ máy bản 4, bước 1): video vượt trội cùng đề tiếng Đức, lượng tìm từ khóa, độ bão hòa góc kể. Sonnet kéo số vì vidIQ chỉ nối vào Claude. **Hết credit thì dừng, nhắn Sếp nâng gói** (Sếp chốt 2026-12-05).
+6. **Mỗi đề trong danh sách xếp hạng bắt buộc có số vidIQ** (bộ máy bản 4, bước 1): video vượt trội cùng đề tiếng Đức, lượng tìm từ khóa, độ bão hòa góc kể. Sonnet kéo số vì vidIQ chỉ nối vào Claude. **Hết credit thì báo MrBeast** (2026-12-05).
 
-**Khi nào chạy la bàn**: với nhịp khoảng 1 tập/ngày, quét sóng mỗi ngày hoặc theo lô (đề xuất cho vài ngày một lần), và bất cứ khi nào Sếp yêu cầu. Hết credit vidIQ thì nhắn Sếp nâng gói. Kết quả ghi vào `research/sóng-<ngày>.md` để lần sau so được sóng nào còn sống.
+**Khi nào chạy la bàn**: với nhịp khoảng 1 tập/ngày, quét sóng mỗi ngày hoặc theo lô (đề xuất cho vài ngày một lần), và bất cứ khi nào MrBeast yêu cầu. Hết credit vidIQ thì báo MrBeast. Kết quả ghi vào `research/sóng-<ngày>.md` để lần sau so được sóng nào còn sống.
 
 ## 2. Quy trình tìm và xếp hạng đề
 ### Bước 1. Quét sóng theo thứ tự thời gian
@@ -83,12 +83,12 @@ Khi chọn giữa các sóng, **xét độ mới trước, rồi xét đà**. M�
   - Một hệ quả còn thấy được hôm nay.
 
 ### Bước 5. Xếp hạng đề xuất
-Mỗi lần đề xuất, đưa Sếp **3-5 đề đã xếp hạng**. Mỗi đề có đủ các mục:
+Mỗi lần đề xuất, gửi MrBeast **3-5 đề đã xếp hạng** để trình Sếp duyệt. Mỗi đề có đủ các mục:
 
 ```
 #1 [Tên đề] – điểm [x/10]
 Tiêu đề tạm (theo title-thumbnail-rules.md v4.5, chốt sau bằng dong-goi): …
-Có số vidIQ: có (bắt buộc; hết credit thì nhắn Sếp nâng gói)
+Có số vidIQ: có (bắt buộc; hết credit thì báo MrBeast)
 Sóng đang bám:
   - Tên sóng: …   Loại: tin tức / đề tài / đoán trước   Khung: 1 ngày / 3 ngày / 1 tuần / 2 tuần / 1 tháng
   - Tuổi sóng lúc bắt đầu làm: … ngày (≤3 ngày là lý tưởng)
@@ -103,7 +103,7 @@ Tư liệu: kho video dự kiến (nguồn, số phút ước tính), chỗ ph�
 Tiếng gốc (O-Ton): dày / mỏng / không có
 Độ dài dự kiến: 15-20 / 22-26 (chuẩn) / 27-30 phút, kèm số bậc câu hỏi và lý do
 Kiểu cấu trúc gợi ý: K1-K4 (craft-playbook.md A.6)
-Kênh đích đề xuất: [kênh / bộ áo] (docs/bo-ao.md; Sếp chốt cùng lúc chọn đề)
+Kênh đích đề xuất: [kênh / bộ áo] (docs/bo-ao.md; MrBeast chốt cùng lúc Sếp duyệt đề)
 Vì sao xếp hạng này: 1-2 câu
 ```
 
@@ -117,7 +117,7 @@ Vì sao xếp hạng này: 1-2 câu
 | Kịp sóng: nhóm độ dài dự kiến dựng kịp tuổi thọ của sóng (sóng nóng thường hợp nhóm 15-20 phút) | 1 |
 
 ### Bước 6. Đóng gói
-Sếp chọn đề (kèm kênh đích) thì mở tập bằng `new_episode.py` và chuyển sang skill `san-xuat-tap`: kiểm kê tư liệu (`tu-lieu`) cùng lúc với `dong-goi` giai đoạn 1 (tiêu đề, thumbnail, phiếu lời hứa).
+Sếp duyệt đề và MrBeast chốt kênh đích thì mở tập bằng `new_episode.py` và chuyển sang skill `san-xuat-tap`: kiểm kê tư liệu (`tu-lieu`) cùng lúc với `dong-goi` giai đoạn 1 (tiêu đề, thumbnail, phiếu lời hứa).
 
 ## 3. Vùng đề (bản đồ, không phải tỉ lệ)
 Dùng để biết mình đang đứng ở đâu, và để thêm từ khóa quét sóng.
@@ -156,6 +156,7 @@ Dùng để biết mình đang đứng ở đâu, và để thêm từ khóa qu�
 - Tin tức không có câu chuyện lịch sử đi kèm.
 
 ## Lịch sử la bàn
+- 1.9 (2026-12-05): MrBeast điều phối thay Sếp; Sếp chỉ duyệt chủ đề (và tiêu đề) qua MrBeast; hết credit báo MrBeast.
 - 1.8 (2026-12-05): hết credit vidIQ thì nhắn Sếp nâng gói; mỗi đề đề xuất kèm kênh đích (bộ áo); quét bằng skill `quet-song`.
 - 1.7 (2026-12-04): khớp bộ máy bản 4: vidIQ bắt buộc ở bước 1 (hết credit thì dừng, nhắn Sếp); nhịp khoảng 1 tập/ngày.
 - 1.6 (2026-12-04): chống trùng đề trên toàn kho; nhịp quét theo sản lượng khoảng 1 tập/ngày; hết credit vidIQ thì báo Sếp; sửa tham chiếu ảnh AI và luật tiêu đề v4.4.

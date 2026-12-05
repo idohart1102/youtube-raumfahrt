@@ -1,0 +1,69 @@
+Dưới đây là đánh giá phản biện độc lập **Vòng 2** cho bản đề xuất **v2** (đã tự kiểm dữ kiện Ulf Merbold / STS-9, Steve Bales và Spacelab D1 qua web; đối chiếu với Nhận xét vòng 1, Luật tiêu đề v4.5, La bàn v1.8 và `vidiq-raw.md`).
+
+---
+
+### 1. Kiểm tra các lỗi chặn Vòng 1 đã sửa đúng chưa
+* **Lỗi 1 (Sai khuôn K3 ở Apollo 11 & Apollo 1) — Đã sửa khuôn, còn gợn chất lượng ở E002:**
+  * **Apollo 1 (E004):** Đổi sang K5 (`Apollo 1: Warum sich die Luke der Kapsel nicht öffnen ließ`, 58 kt, vidIQ 82) → **đạt hoàn toàn**.
+  * **Apollo 11 (E002):** Đổi sang K3 có chủ thể người (`Der 26-Jährige`) → hết lỗi sai khuôn, nhưng câu chữ mới yếu hơn rõ rệt bản K3 đã chấm vidIQ (xem mục 2).
+* **Lỗi 2 (E003 Ham) — Đã sửa đạt:** Loại Ham, bổ sung đúng 1 đề DACH (E003) và Gemini 8 (E005).
+* **Lỗi 3 (E004 Skylab) — Đã sửa đạt:** Đẩy Skylab xuống dự phòng và sửa chữ sang `Schutzschild`.
+* **Lỗi 4 (Dữ kiện Apollo 11) — Đã sửa đạt:** Bổ sung Jack Garman, cơ chế radar theo quy trình + lệch pha nguồn điện, làm rõ mốc "Bingo", rút độ dài về 15–20 phút, bỏ trùng `"1202"` với thumbnail. *(Đã kiểm web: Steve Bales sinh **7/10/1942** — bản v2 chính xác hơn cả nhận xét vòng 1).*
+* **Lỗi 5 (Thang điểm La bàn, phiếu Bước 5, nhịp sản xuất vs ngày đăng) — SỬA CHƯA ĐẠT:**
+  * Đã giải thích rõ thứ tự sản xuất vs ngày đăng (hợp lệ với Luật v4.5).
+  * **Tái phạm sai thang điểm La bàn nghiêm trọng:**
+    * **E005 (Gemini 8)** chấm `kịp 1,5→ làm tròn` trong khi **trần tối đa của tiêu chí Kịp sóng là `1` điểm**.
+    * **Cả E003 và E005 đều là đề không có sóng** (`mới 0, đà 0`) nhưng vẫn tự cộng `mối nối 2/2` và `kịp 1–1,5/1`. Không có sóng thì không tồn tại "mối nối với sóng" hay "kịp tuổi thọ sóng" → điểm La bàn thực của hai đề này chỉ là **`2,0/10`** (chỉ có điểm Góc mới), v2 đang tự thổi phồng 3–3,5 điểm.
+    * Ngược lại, **E004 (Apollo 1)** còn 7 tuần tới mốc kỷ niệm (kịp tuyệt đối) nhưng lại bị chấm `kịp 0,5/1` khó hiểu.
+  * **Phiếu Bước 5 còn thiếu trường bắt buộc:** E003 và E005 **thiếu hoàn toàn phương án Thumbnail** (không kiểm được luật không lặp chữ 2.3); thiếu số phút video thật ước tính (chỉ ghi %), dòng ảnh AI (E003, E005), số bậc câu hỏi (E003–E005) và rủi ro gượng ép (E003–E005).
+
+---
+
+### 2. Lỗi mới: Dữ kiện Ulf Merbold / STS-9 & Tiêu đề tiếng Đức mới
+
+#### A. Kiểm chứng dữ kiện Ulf Merbold / STS-9 (qua web: NASA, ESA, DLR, Munzinger)
+* **Đúng:** Phóng 28/11/1983, hạ cánh 8/12/1983 tại Edwards (Spacelab 1 trên *Columbia*); Merbold là phi hành gia ESA đầu tiên, người Tây Đức đầu tiên lên vũ trụ và người không phải Mỹ đầu tiên bay tàu con thoi; hỏng GPC 1 và GPC 2 (tổ bay khởi động lại được GPC 2, GPC 1 chết hẳn) + lỗi 1 IMU (IMU-1), hoãn hạ cánh ~8 giờ (chính xác ~7 giờ 45 phút); rò hydrazine (nứt ăn mòn ứng suất ống phun) làm cháy 2/3 APU (APU 1 & 2) khoảng 2 phút trước khi chạm đất, tổ bay không biết lúc hạ cánh; hệ quả Spacelab D1 (STS-61-A, 1985) bay trên *Challenger* và điều khiển thí nghiệm từ GSOC Oberpfaffenhofen *(lưu ý: trên D1 Merbold là dự bị/mặt đất, 2 người Đức bay là Furrer & Messerschmid)*.
+* **SAI / Thiếu chính xác cần sửa:**
+  1. **"chỉ phát hiện khi mở khoang" → SAI:** Lửa cháy kín trong **khoang kỹ thuật phía đuôi (aft compartment)**; ~15 phút sau khi dừng bánh, hydrazine kẹt trong van còn phát nổ phá hủy van rồi tự tắt. Không phải mở cửa khoang phi hành đoàn là thấy, mà **đội mặt đất chỉ phát hiện thiệt hại cháy nổ khi mở nắp kiểm tra hậu kỳ khoang đuôi (post-flight inspection)** — chính lãnh đạo NASA George Abbey kể John Young khoảng **một ngày sau** mới biết mình đã hạ cánh khi tàu đang cháy. *(Chi tiết kịch tính bị bỏ sót: vụ cháy khiến Columbia phải nằm xưởng đại tu ~18 tháng tại Palmdale).*
+  2. **"một người Stuttgart (lớn lên ở DDR, bỏ sang Tây Đức)" → CHƯA CHÍNH XÁC:** Merbold sinh ngày 20/6/1941 tại **Greiz (Thüringen, thuộc DDR)**; cha mất trong trại đặc biệt Liên Xô năm 1948; đỗ Abitur 1960 nhưng bị cấm vào đại học vì không vào FDJ → tháng 11/1960 **chạy sang Tây Berlin** (học bổ sung tú tài và 3 học kỳ tại Berlin), đến **năm 1962 mới chuyển về Stuttgart** học vật lý và làm tại Viện Max-Planck. Gọi tắt là *"một người Stuttgart"* sẽ bị khán giả Đức (nhất là người Đông Đức/Thüringen) phản ứng ngay.
+  3. **Điểm gãy cấu trúc chuyện (dính Điều kiện 2 Bộ lọc 30 tập đầu):** Trong hai biến cố kịch tính nhất của STS-9 (treo GPC và cháy APU khi hạ cánh), người xử lý là chỉ huy Mỹ John Young & phi công Brewster Shaw; **Merbold là Payload Specialist hoàn toàn thụ động**, không lái tàu và không hay biết tàu cháy. Nếu dựng trọng tâm là "tai nạn suýt chết của Merbold" sẽ dễ bị gượng; phải bám mạnh tuyến tiểu sử DDR → Tây Đức → làm khoa học châu Âu đầu tiên rồi mới cài cú lật ở hồi kết.
+
+#### B. Soi từng tiêu đề tiếng Đức mới
+1. **E002 — `Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte` (53 kt, K3):**
+   * Đạt khuôn K3, đúng chính tả ngoặc kép `„Go“`, không lặp `"1202"`.
+   * **Nhược điểm:** `trotz Alarm „Go“ sagte` nghe khô, hơi dịch sát tiếng Việt và cụt ngữ cảnh với khán giả Đức phổ thông (không giải thích ngay `„Go“` có ý nghĩa sống còn gì cho cuộc đổ bộ). Hơn nữa tiêu đề này **chưa được chạy `vidiq_score_title`** (dù còn ~104 credit), trong khi phương án K3 đã test đạt **81 điểm** ở Round 4 là `Apollo 11: Der 26-Jährige, der die Mondlandung nicht abbrach` (58 kt) tự nhiên, giàu sức nặng và rõ lời hứa hơn hẳn.
+   * *(Ghi chú phương án K1 `4 Minuten...`: 102:38:22–102:42:58 là 4 phút 36 giây, gần 5 phút — cẩn thận lỗi làm tròn tương tự Ham nếu chọn K1).*
+2. **E003 — `Der erste Westdeutsche im All landete mit Feuer an Bord: Ulf Merbold` (68 kt, K7):**
+   * **Cắt mất tên nhân vật trên mobile:** Độ dài 68 kt sát trần 70; `Ulf Merbold` bắt đầu từ **ký tự 58 đến 68** → bị cắt sạch trên điện thoại (ngưỡng cắt 55–60 kt). Tuy Luật 2.1.1 cho phép K7 chỉ cần danh xưng neo trong 40 kt đầu, để rớt hẳn tên nhân vật vẫn làm tiêu đề yếu đi nhiều (so với mẫu K7 chuẩn `...Sigmund Jähn` chỉ 55 kt).
+   * **Lời hứa dễ gây thất vọng (Luật 2.1.3) & tiếng Đức chưa mượt:** `landete mit Feuer an Bord` nghe hơi thô và gợi hình ảnh khoang tàu bốc cháy quanh phi hành gia, trong khi thực tế cháy trong khoang APU phía đuôi, **không có video lửa** và không ai biết lúc đó. Nếu không có vế *"mà không hề hay biết"*, người xem dễ cảm thấy bị câu view. Ngoài ra tiêu đề chính này cũng **chưa chấm `vidiq_score_title`**.
+3. **E004 — `Apollo 1: Warum sich die Luke der Kapsel nicht öffnen ließ` (58 kt, K5, vidIQ 82):** Đạt chuẩn mọi tiêu chí (khuôn, độ tự nhiên, đạo đức, cắt mobile, lời hứa).
+4. **E005 — `Armstrong 1966: Die erste Kopplung im All – dann drehte sich alles` (66 kt, K10, vidIQ 82):** Đạt chuẩn khuôn K10 (chính là mẫu chuẩn của Luật v4.5), tiếng Đức tự nhiên, tránh đụng từ khóa AI Google Gemini. *(Chỉ lưu ý cuối câu `sich alles` hơi chạm mép cắt mobile ~60 kt, chấp nhận được).*
+
+---
+
+### 3. Thứ tự và xoay vòng
+* **Xoay vòng khuôn (tính theo thứ tự chốt tiêu đề — Luật v4.5):** `E001 K5 → E002 K3 → E003 K7 → E004 K5 → E005 K10`. Giữa hai lần K5 có đúng 2 tập khác khuôn (K3, K7), không dùng `|`, không dùng `wirklich` → **đạt luật cứng**.
+* **Hai vấn đề chiến lược về thứ tự & tỷ trọng:**
+  1. **Tồn kho quá sớm ở E004 (Apollo 1):** Ngày hiện tại là **5/12/2026**, lịch đăng Apollo 1 là **20–26/1/2027** (còn ~7 tuần), trong khi La bàn ghi sóng đoán trước chỉ cần chuẩn bị trước **2–6 tuần**. Với nhịp ~1 tập/ngày, dồn công làm một tập dài 22–26 phút ngay ở **E004** rồi cất kho gần 7 tuần là kém tối ưu cho giai đoạn khởi động kênh; nên đẩy **Gemini 8 lên E004** để đăng liền tháng 12, còn **Apollo 1** chuyển xuống làm vào cuối tháng 12 / đầu tháng 1 (vẫn kịp sóng 100%).
+  2. **Lệch màu nội dung (4/5 tập là NASA thập niên 1960 & 3/4 tập mới là "suýt hỏng kỹ thuật"):** E001 Apollo 8, E002 Apollo 11, E004 Apollo 1, E005 Gemini 8 đều là tàu Mỹ 1966–1969; đồng thời E002, E003, E005 đều quay quanh lỗi máy tính/động cơ. Chấp nhận được trong 5 tập đầu để mượn lực tên neo Apollo/Armstrong, nhưng **từ E006 trở đi bắt buộc phải bẻ lái** sang thời hiện đại / tàu thăm dò / ISS (như Parmitano 2013 hoặc Venera/Cassini).
+
+---
+
+### 4. Phương án tốt hơn rõ rệt cho từng vị trí
+* **E002 (Apollo 11 – 1202):** **Giữ đề**, nhưng **đổi tiêu đề chính** sang bản K3 đã có điểm vidIQ 81:
+  * `Apollo 11: Der 26-Jährige, der die Mondlandung nicht abbrach` (58 kt, K3 — giữ nguyên bảng xoay vòng, tự nhiên hơn hẳn, không dùng tiếng Anh `Go`).
+* **E003 (Vị trí góc DACH):** Có **1 phương án cạnh tranh mạnh hơn rõ rệt về sức kéo** là **Spacelab D1 (1985)** — `Spacelab D1: Die deutsche Mission, die mit der Challenger flog` (61 kt, **vidIQ 84 — cao nhất Round 4**): có tên neo cực mạnh `Challenger` (105k tìm kiếm DE), người Đức thật sự làm chủ xung đột (GSOC Oberpfaffenhofen + Furrer/Messerschmid), kho phim NASA sạch, và móc lịch sử rùng mình (chuyến bay thành công cuối cùng trước thảm họa 12 tuần sau).
+  * *Nếu vẫn ưu tiên giữ Ulf Merbold STS-9* (vì muốn dùng khuôn K7 và tận dụng cú lật Đông–Tây Đức), cần chấp nhận đổi cấu trúc cho gọn hoặc dùng dạng `[câu móc] | Ulf Merbold (1983)` (Luật 2.1.2) để giữ tên trong vùng hiển thị mobile và trung thực về vụ cháy ở khoang đuôi (VD: `Im brennenden Shuttle gelandet – ohne es zu wissen | Ulf Merbold` hơi dài 64 kt, hoặc rút K7 thật gọn: `Der erste Westdeutsche im All – und das geheime Feuer: Ulf Merbold` vẫn 66 kt; nếu muốn trọn trên mobile dưới 60 kt, K7 với `Der erste Westdeutsche im All` + `: Ulf Merbold` đã ngốn 42 kt cố định nên cực khó nhét thêm tình tiết lửa — đây là lý do nên cân nhắc nghiêm túc **Spacelab D1** cho E003!).
+* **E004 & E005 (Đảo lịch sản xuất):** Đẩy **Gemini 8** (`Armstrong 1966: Die erste Kopplung im All – dann drehte sich alles`) lên **E004** để đăng ngay trong tháng 12; đưa **Apollo 1** (`Apollo 1: Warum sich die Luke der Kapsel nicht öffnen ließ`) xuống **E005** (hoặc nhóm sản xuất cuối tháng 12) để cất kho đúng khung 2–6 tuần. Lưu ý: nếu đảo E004 = K10, E005 = K5 thì bảng xoay vòng `K5 → K3 → K7 → K10 → K5` còn **rộng hơn cả bản cũ** (cách nhau 3 tập khác khuôn thay vì 2)!
+
+---
+
+### Điểm tổng bản v2: **7,5 / 10**
+*(Tiến bộ rất rõ so với v1 về kỷ luật kiểm chứng Apollo 11, bỏ Ham/Skylab, xử lý đạo đức Apollo 1 và thêm góc DACH + Gemini 8; mất điểm vì lỗi chấm thang La bàn, dữ kiện/tiêu đề chưa chín ở đề mới Merbold và thiếu vài trường bắt buộc của phiếu Bước 5).*
+
+### DANH SÁCH LỖI CHẶN (Phải sửa trước khi trình Sếp)
+1. **Sai thang điểm La bàn ở E003 và E005:** Sửa lỗi chấm vượt trần `kịp 1,5/1` ở E005; bỏ cộng `mối nối 2/2` và `kịp 1–1,5/1` cho hai đề **không có sóng** (đưa về đúng `2,0/10` và ghi rõ là đề biên tập chọn theo Bộ lọc 30 tập đầu/chiến lược kênh, không xếp bằng điểm sóng). Xem lại mốc `kịp 0,5/1` bất hợp lý của E004.
+2. **Lỗi dữ kiện và rủi ro lời hứa/cắt mobile ở E003 (Ulf Merbold / STS-9):**
+   * Sửa dữ kiện sai: lửa APU cháy ở khoang kỹ thuật phía đuôi và nổ van ~15 phút sau hạ cánh, **chỉ phát hiện khi kiểm tra hậu kỳ/mở nắp khoang đuôi (~1 ngày sau tổ bay mới biết)** — bỏ câu *"chỉ phát hiện khi mở khoang"*. Sửa tiểu sử thành sinh tại **Greiz (Thüringen/DDR)**, chạy sang Tây Berlin tháng 11/1960, từ 1962 học và làm việc tại Stuttgart.
+   * Xử lý tiêu đề 68 kt (`Ulf Merbold` bị cắt trên mobile; `mit Feuer an Bord` hứa quá đà so với việc không có phim lửa và Merbold thụ động): hoặc sửa lại tiêu đề/góc kể cho gọn và trung thực, hoặc thay E003 bằng **Spacelab D1 (móc Challenger, vidIQ 84)**.
+3. **Hoàn thiện thiếu sót bắt buộc trước khi trình Sếp:** Bổ sung phương án **Thumbnail** cho E003 và E005 (đảm bảo không lặp chữ tiêu đề); chấm `vidiq_score_title` cho mọi tiêu đề chính mới chưa test (hoặc đổi ngay E002 sang bản K3 đã chấm 81 điểm `Apollo 11: Der 26-Jährige, der die Mondlandung nicht abbrach`); bổ sung đủ số phút video ước tính, chỗ dùng ảnh AI và số bậc câu hỏi cho E003–E005.

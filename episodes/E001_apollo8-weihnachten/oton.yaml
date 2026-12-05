@@ -1,0 +1,54 @@
+# Tiếng gốc dùng trong tập (sổ tay A.8, B.2). Khai ở đây rồi đặt [O-TON o01] trong kịch bản.
+# src: id nguồn trong footage.yaml. in/dur: giây trong file nguồn. sub: phụ đề tiếng Đức (ngoặc „…“).
+# who: người nói · ngày (đã kiểm người nói bằng bản ghi lời gốc, không tin Whisper). mute_music: tắt nhạc khi phát (mặc định true).
+# Mốc in/dur đo bằng mốc từng từ (mlx-whisper, chỉ để định vị), người nói kiểm theo Apollo Flight Journal
+# (apollojournals.org/afj/ap08fj/, trang được nasa.gov/history/alsj-and-afj dẫn tới). Không có băng tử nạn (death_audio false).
+o01:
+  src: A01
+  in: 135.5
+  dur: 9.8
+  sub: '„Apollo 8, Houston.“ – „Bitte kommen, Houston.“ – „Apollo 8, ihr habt die Freigabe für TLI. Over.“ – „Roger. Verstanden, Freigabe für TLI.“'
+  who: Michael Collins (CapCom) und Frank Borman · 21. Dezember 1968
+  speaker_checked: AFJ 02earth_orbit_tli 002:27:20–002:27:27 (Collins / Borman / Collins / Borman)
+o02:
+  src: A01
+  in: 284.5
+  dur: 9.2
+  sub: '„Roger. Gute Reise, Jungs.“ – „Vielen Dank, Leute.“ – „Wir sehen uns auf der anderen Seite.“'
+  who: Gerald Carr (CapCom), Bill Anders, Jim Lovell · 24. Dezember 1968
+  speaker_checked: AFJ 11day3_black_approach 068:57:16 Carr, 068:57:24 Anders ("Thanks a lot, troops"), 068:57:27 Lovell
+o03:
+  src: F20
+  in: 65.4
+  dur: 9.0
+  sub: '„Oh mein Gott! Seht euch das Bild da drüben an! Da kommt die Erde hoch. Wow, ist das schön!“ – „Hey, nicht fotografieren, das ist nicht eingeplant.“'
+  who: Bill Anders, dann Frank Borman (Bordtonband DSE) · 24. Dezember 1968
+  speaker_checked: AFJ 16day4_orbit4 075:47:30 Anders (onboard), 075:47:37 Borman (onboard); Ton = Original-Bordband in NASA SVS 4129 (Realtime-Teil), Bild F20 ist Simulation
+o04:
+  src: A01
+  in: 800.1
+  dur: 12.4
+  sub: '„Und von der Besatzung von Apollo 8 schließen wir mit: Gute Nacht, viel Glück, frohe Weihnachten und Gott segne euch alle – euch alle auf der guten Erde.“'
+  who: Frank Borman · 24. Dezember 1968 (Fernsehsendung aus der Mondumlaufbahn)
+  speaker_checked: AFJ 21day4_orbit9 086:08:07 Borman
+o05:
+  src: A03
+  in: 11.0
+  dur: 7.6
+  sub: '„Roger. Bitte zur Kenntnis nehmen: Es gibt einen Weihnachtsmann.“ – „Bestätigt.“ – „Ihr müsst es am besten wissen.“'
+  who: Jim Lovell; „That's affirmative“ unbekannter Sprecher (laut AFJ möglicherweise Flight Director); Ken Mattingly (CapCom) · 25. Dezember 1968
+  speaker_checked: AFJ 22b-day4_tei 089:34:25 Lovell, 089:34:30 Unidentified (possibly Flight), 089:34:32 Mattingly
+o06:
+  src: A02
+  in: 7.2
+  dur: 8.2
+  sub: '„Roger. Aus irgendeinem Grund haben wir plötzlich ein Programm 01 und eine ‚No Attitude‘-Leuchte an unserem Computer.“ – „Das bestätigen wir.“'
+  who: Jim Lovell und Michael Collins (CapCom) · 25. Dezember 1968
+  speaker_checked: AFJ 24day5_green 106:27:28 Lovell, 106:27:35 Collins
+o07:
+  src: A01
+  in: 0.0
+  dur: 20.1
+  sub: '„T minus 15, 14, 13, 12, 11, 10, 9 – Zündsequenz eingeleitet. Die Triebwerke laufen. 4, 3, 2, 1, 0. Freigabe. Abheben. Wir haben abgehoben.“'
+  who: Startkommentator, NASA Public Affairs (Launch Control, Kennedy Space Center) · 21. Dezember 1968
+  speaker_checked: AFJ 01launch_ascent ("T minus 15 … ignition sequence start", als PAO-Kommentar geführt; Name in AFJ nicht genannt)

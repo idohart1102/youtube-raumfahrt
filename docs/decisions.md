@@ -154,6 +154,14 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   - `card-rules.md`: mã màu theo bộ áo, nghĩa của màu giữ chung.
   - Chuẩn file xuất theo khuyến nghị YouTube 1080p (đã ghi ở mục 13 phía trên).
 
+- 2026-12-05: **Sếp giao MrBeast điều phối Raumfahrt** (MrBeast là bot quản lý studio trong Orca).
+  - Sếp chỉ duyệt **chủ đề** và **tiêu đề** từng video. Agent gửi phương án cho MrBeast, MrBeast trình Sếp. Không chốt khi chưa có duyệt.
+  - MrBeast quyết thay Sếp mọi việc khác: kênh đích, thumbnail, cờ dừng `can_sep`, sửa luật, hiến pháp và quyết định trong file này, commit, push GitHub.
+  - Chi tiêu không giới hạn (TTS, ảnh AI, vidIQ). Hết credit thì báo MrBeast, không dừng chờ Sếp. Thay các dòng "hết credit vidIQ thì nhắn Sếp nâng gói" phía trên.
+  - Đăng video vẫn do Sếp, chưa giao.
+  - Mọi việc Raumfahrt đi qua MrBeast; Sếp không mở phiên trực tiếp nữa. Agent dừng ở cổng nào thì báo MrBeast.
+  - Đã sửa: `AGENTS.md` (mục "Ai điều phối, Sếp ở đâu", luật cứng 10), `docs/pipeline.md` mục 0, la bàn 1.9, `title-thumbnail-rules.md`, sổ tay, `qc-checklist.md`, hiến pháp mục 6 (báo MrBeast), các skill. Chuỗi báo lỗi trong `core/scripts` còn ghi "báo Sếp", sửa ở cửa sổ sửa code kế tiếp; hiểu là báo MrBeast.
+
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library. Phải xong trước tập thật đầu tiên.
 - Logo và banner làm lại; tên các kênh 2-3 và bộ áo của chúng.

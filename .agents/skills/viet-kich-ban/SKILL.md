@@ -18,9 +18,9 @@ Luật: hiến pháp; sổ tay A (A.1-A.11); `promise.md`; `docs/review-brief.md
    - Đoạn văn cách nhau một dòng trống, mỗi đoạn 3-8 câu. Mỗi đoạn là một lượt TTS, nên sửa một câu chỉ tạo lại giọng của đoạn đó.
    - Câu nói rõ giọng tổng hợp (và ảnh AI nếu có) trong 90 giây đầu, gọi "ihr".
    - Độ dài: khoảng 130 chữ/phút (`docs/voice-konrad.md`). Số chữ theo bảng sổ tay A.4: tập 22-26 phút cần khoảng 2.550-3.100 chữ.
-   - Kèm `script.vi.md`: bản lược tiếng Việt cho Sếp đọc, không chặn tiến độ.
+   - Kèm `script.vi.md`: bản lược tiếng Việt cho Sếp và MrBeast đọc, không chặn tiến độ.
 5. **Máy kiểm**: `script_check.py <mã>` phải ĐẠT trước khi gửi người chấm.
 6. **Cổng kịch bản (Neon High, tối đa 3 vòng)**: `gemini_run.py --role qc-script <mã>`.
    - Opus sửa gộp mọi lỗi trong một lượt rồi chạy lại.
-   - Quá 3 vòng thì máy đặt `can_sep`, dừng và báo Sếp.
+   - Quá 3 vòng thì máy đặt `can_sep`, dừng và báo MrBeast.
 7. Tên, số, viết tắt dễ đọc sai: thêm vào `core/lexicon.yaml` **trước** bước giọng.

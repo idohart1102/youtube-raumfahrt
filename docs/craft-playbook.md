@@ -410,7 +410,7 @@ Luật cho mô tả:
   6. Tên kênh: gắn lúc đăng, theo kênh được chọn.
 - **Cấm**: tên kênh đối thủ, từ không liên quan đến tập, từ giật tít, từ đang trend mà tập không nói tới.
 - Khi lấy được dữ liệu vidIQ, kiểm lượng tìm của 3-5 tag đầu bằng `vidiq_keyword_research` và ghi vào nhật ký tập.
-- **Hết credit vidIQ** ở bất kỳ bước nào (la bàn, tag, chấm thumbnail): dừng bước đó, nhắn Sếp nâng gói. Không tự bỏ qua (Sếp chốt 2026-12-05).
+- **Hết credit vidIQ** ở bất kỳ bước nào (la bàn, tag, chấm thumbnail): báo MrBeast nạp thêm. Không tự bỏ qua (2026-12-05).
 
 **Gợi ý theo vùng đề** (điểm xuất phát, thay theo đề thật):
 | Vùng đề | Hashtag 2-3 | Tag thể loại và bối cảnh |
@@ -489,7 +489,7 @@ Chạy script trên bản mô tả và danh sách tag, ghi kết quả vào nh�
 ## D. Vận hành
 - **Luồng chi tiết, phân vai model, bốn lớp chặn và lệnh chạy**: theo `docs/pipeline.md` (bộ máy bản 4 cộng tầng thực thi). Khi lệch nhau thì file đó thắng ở phần vận hành; luật nội dung vẫn theo hiến pháp và sổ tay. Skill điều phối: `san-xuat-tap`. Tóm tắt các cổng:
   - Neon High chấm kịch bản; máy so Whisper với kịch bản rồi Neon High nghe giọng; GPT 6.2 sol soi ảnh ghép từng cảnh; Neon High kiểm nháp từng chương; Neon High duyệt bản cuối; Opus chốt mắt và điền bảng kiểm Điều 9.
-  - Mỗi tập có `status.yaml` (trần vòng, phút, token, chi phí); quá trần thì dừng, báo Sếp.
+  - Mỗi tập có `status.yaml` (trần vòng, phút, token, chi phí); quá trần thì dừng, báo MrBeast.
 - **Lịch sản xuất** (cổng của Sếp ở `docs/pipeline.md` mục 0; hiến pháp Điều 8):
   1. La bàn đề xuất đề đã xếp hạng → Sếp chọn đề và kênh đích (bộ áo, `docs/bo-ao.md`).
   2. Kiểm kê kho tư liệu (số phút video dùng được, tiếng gốc, chỗ phải dùng ảnh AI) và `dong-goi` giai đoạn 1 (góc kể, tiêu đề, phiếu lời hứa).

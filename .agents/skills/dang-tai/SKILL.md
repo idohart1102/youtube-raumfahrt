@@ -17,7 +17,7 @@ description: Bước 7 của Raumzeugen - khi Sếp lấy video từ kho để �
      - Phải dựng lại: `deliver.py restore <mã>` (lấy lại giọng, ảnh AI, ảnh tham chiếu từ Drive và tải lại tư liệu theo `footage.yaml`), sửa cảnh, chạy lại timeline, mix_audio, prep_assets, render các chương bị ảnh hưởng, chấm lại chương và bản cuối, rồi Sếp tải bản mới.
      - Ghi vào `docs/error-log.md`.
 4. **Ngày 7 và 28**:
-   - Sếp đưa số Analytics (CTR, thời lượng xem trung bình, giữ chân 30 giây và 50%, nguồn lượt xem). Sonnet kéo thêm số vidIQ khi còn credit; hết thì nhắn Sếp nâng gói.
+   - Sếp đưa số Analytics (CTR, thời lượng xem trung bình, giữ chân 30 giây và 50%, nguồn lượt xem). Sonnet kéo thêm số vidIQ khi còn credit; hết thì báo MrBeast.
    - Phân tích: `gemini_run.py --role analyst <mã> --note "<số liệu>"`.
    - Ghi số vào `log.md`, bài học vào sổ tay mục G (hiến pháp Điều 6).
 5. **Bản nâng cấp bộ máy** sau tập 1, 3, rồi mỗi 5 tập: dựa trên `status.yaml`, `docs/error-log.md` và số liệu (`docs/pipeline.md` mục 8).

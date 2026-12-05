@@ -18,7 +18,7 @@ Luật: hiến pháp Điều 3 mục 2, 3, 5; `docs/footage-sources.md`; sổ ta
    - **Kiểm người nói** bằng bản ghi lời gốc (Apollo Flight Journal…), ghi vào `speaker_checked`. Không tin Whisper.
    - Băng ghi lúc tổ bay tử nạn: đánh dấu `death_audio`, không bao giờ phát.
 5. **Opus xem bảng tổng**:
-   - Đủ khoảng 80% video cho nhóm độ dài của tập (khoảng 200-400 cảnh không lặp cho tập 22-27 phút, sổ tay B.1). Thiếu thì tìm thêm. Vẫn thiếu thì Opus tự hạ nhóm độ dài; nhóm 15-20 phút vẫn không đủ thì trả đề về Sếp (`docs/pipeline.md` mục 0).
+   - Đủ khoảng 80% video cho nhóm độ dài của tập (khoảng 200-400 cảnh không lặp cho tập 22-27 phút, sổ tay B.1). Thiếu thì tìm thêm. Vẫn thiếu thì Opus tự hạ nhóm độ dài; nhóm 15-20 phút vẫn không đủ thì trả đề về MrBeast (`docs/pipeline.md` mục 0).
    - Ghi kết luận vào `log.md`.
 6. **Ảnh AI** chỉ khi thật sự không có tư liệu: khai trong `images.yaml` (kind, prompt, refs, facts, year) rồi `gen_images.py <mã>`.
    - Photoreal bắt buộc có ảnh tham chiếu thật. Ảnh tham chiếu là vật hoặc nơi liên quan; nếu đã có ảnh thật của đúng cảnh thì dùng ảnh thật.

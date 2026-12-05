@@ -1,0 +1,11 @@
+### Báo cáo chấm phiếu lời hứa — `E001_apollo8-weihnachten` (giai đoạn 1)
+
+| Mục | Mức | Lỗi | Sửa thành |
+|---|---|---|---|
+| Góc kể (mục 0) | Đạt | Không có lỗi. Đạt 2/3 điều kiện (tên neo lớn `Apollo` và thiên thể quen thuộc `Mond` [Mặt Trăng] kèm tư liệu thật); không trùng đề Sternenakte đã làm. | Giữ nguyên. |
+| Tiêu đề chính #1 (mục 2.1, 2.2) | Đạt | Không có lỗi. `Apollo 8: Warum Weihnachten 1968 alles an einem Triebwerk hing` (Apollo 8: Vì sao Giáng sinh 1968 mọi thứ treo vào một động cơ) dài 62 ký tự (chuẩn 45–70), tên ở 8 ký tự đầu, khuôn K5 không dấu hỏi, không từ cấm, chính tả và ngữ pháp tiếng Đức tự nhiên, không vướng xoay vòng (tập 1). | Giữ nguyên. |
+| Tiêu đề dự phòng #2 & tham khảo #3–#5 | Đạt | Không có lỗi cứng. #2 (66 ký tự, K1), #3 (48 ký tự, K9, phần trước `\|` dài 31 ≤ 38 ký tự, không có người chết), #4 (69 ký tự, K10), #5 (63 ký tự, K3) đều đạt luật 2.1 và 2.2. | Giữ #2 làm dự phòng; nếu sau này kích hoạt #2 thì ghi rõ quy ước làm tròn 20 giờ 11 phút thành `20 Stunden` (20 giờ) trong `facts.md`. |
+| Mốc ngày & quy ước múi giờ (mục 3.1 điểm 5) | Nhẹ | Mục 5 chưa ghi yêu cầu chốt quy ước múi giờ Houston (CST) vào `facts.md`. Với Apollo 8, ảnh `Earthrise` (Trái Đất mọc) chụp ngày 24/12 còn lần đốt TEI rơi vào rạng sáng 25/12 theo giờ Houston, dễ lệch ngày với giờ Đức (CET) trên nhãn thời điểm và kịch bản. | Thêm vào mục 5: ghi quy ước múi giờ Houston vào `facts.md` và đối chiếu khớp ngày `24. DEZ. 1968` (24 tháng 12 năm 1968) trên nhãn phương án A với khung hình chọn ở giai đoạn 2. |
+| Ý thumbnail A & B (mục 2.3, 3.1–3.4) | Nhẹ | Hai phương án khác biến thể (A vật thể, B con người), chữ đều 3 từ ≤ 4 từ, không lặp chữ tiêu đề, nguồn NASA phạm vi công cộng. Tuy nhiên: (1) phương án B dùng ảnh chân dung 3 người có rủi ro khó nhận diện khuôn mặt khi thu nhỏ 168×94 px; nhãn `21. DEZ. 1968 · CAPE KENNEDY` (21 tháng 12 năm 1968 · Mũi Kennedy) chạm đúng trần 28 ký tự; (2) chữ `HINTER DEM MOND` (sau lưng Mặt Trăng) ở phương án A trong tiếng Đức thông tục có thành ngữ `hinter dem Mond leben` (lạc hậu), cần nền Mặt Trăng rõ nét để chốt ngay nghĩa đen. | Giai đoạn 2: cắt khung phương án B thật chặt (hoặc chọn cận 1–2 gương mặt nổi bật) rồi kiểm bài thử 168×94 px trắng đen; kiểm kỹ nền phương án A để cụm `HINTER DEM MOND` (sau lưng Mặt Trăng) đọc ngay theo nghĩa vị trí quỹ đạo. |
+
+KẾT LUẬN: ĐẠT; ĐIỂM: 94; LỖI NẶNG: 0.

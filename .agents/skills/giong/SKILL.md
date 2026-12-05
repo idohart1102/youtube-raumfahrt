@@ -10,7 +10,7 @@ Thông số: `core/config.yaml` mục voice, căn cứ ở `docs/voice-konrad.md
    - Tạo các đoạn mới hoặc đã đổi chữ (có cache), căn chữ bằng Whisper, so với chữ gốc.
    - Kết quả ở `qa/voice_check.md`, có danh sách nghi.
    - Đoạn khớp dưới 85% thì máy tự tạo lại 1 lần.
-   - Trạng thái "uncertain" của TTS: báo Sếp, không tự gửi lại.
+   - Trạng thái "uncertain" của TTS: báo MrBeast, không tự gửi lại.
 2. **Cổng giọng (Neon High, tối đa 2 vòng)**: `gemini_run.py --role qc-voice <mã>`. Nghe toàn bộ, soi danh sách nghi, ghi lỗi theo đoạn.
 3. **Sửa**:
    - Lỗi đọc tên hoặc viết tắt: thêm vào `core/lexicon.yaml`, rồi `voice.py <mã> --redo <đoạn>`.

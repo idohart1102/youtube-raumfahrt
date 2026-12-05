@@ -107,4 +107,4 @@ Mỗi tập điền bảng này vào nhật ký tập. Một ô "không" là ch�
 ## Điều 10. Sửa hiến pháp
 - Chỉ Sếp sửa hiến pháp và các văn bản nêu ở luật 10 trong `AGENTS.md`.
 - Đề xuất sửa phải kèm lý do và bằng chứng. Ưu tiên dữ liệu của chính kênh sau khi đã có tập đăng.
-- Sổ tay và la bàn được cập nhật theo kết quả thí nghiệm. Mỗi lần cập nhật ghi một dòng trong mục lịch sử của file đó, và báo Sếp.
+- Sổ tay và la bàn được cập nhật theo kết quả thí nghiệm. Mỗi lần cập nhật ghi một dòng trong mục lịch sử của file đó, và báo MrBeast (người điều phối từ 2026-12-05).

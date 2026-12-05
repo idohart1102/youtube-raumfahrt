@@ -5,11 +5,11 @@
 - Sản xuất video dài 16:9, faceless (kênh không lộ mặt), tiếng Đức, cho khán giả Đức, Áo, Thụy Sĩ.
   - Độ dài 15-30 phút, mức chuẩn khoảng 22-26 phút. Chất liệu của chuyện quyết định độ dài; không kể chậm để kéo dài (hiến pháp Điều 7).
   - Sản lượng nhắm khoảng 1 tập/ngày. Tập xong vào **kho** trên Drive kèm gói đăng; Sếp lấy từ kho và chọn lịch đăng.
-  - Ngách có 2-3 kênh, **mỗi kênh một bộ áo riêng** (`docs/bo-ao.md`). Kênh đích chốt lúc Sếp chọn đề. Metadata trong kho để chỗ `[KANAL]`; mỗi video chỉ đăng trên một kênh (hiến pháp Điều 7a, sổ kho `docs/kho.md`).
+  - Ngách có 2-3 kênh, **mỗi kênh một bộ áo riêng** (`docs/bo-ao.md`). Kênh đích MrBeast chốt lúc chọn đề. Metadata trong kho để chỗ `[KANAL]`; mỗi video chỉ đăng trên một kênh (hiến pháp Điều 7a, sổ kho `docs/kho.md`).
 - **Hiến pháp kênh** là `docs/channel-dna.md`. Mọi việc tuân theo hiến pháp. Bên dưới hiến pháp có:
   - Luật chuyên đề (phụ lục hiến pháp): `title-thumbnail-rules.md`, `card-rules.md`.
   - Sổ tay tay nghề `docs/craft-playbook.md` (kèm danh mục kho tư liệu `footage-sources.md`): mặc định; làm khác thì phải có bằng chứng, hoặc khai báo thí nghiệm (hiến pháp Điều 6).
-  - La bàn đề tài `docs/topic-compass.md`: tìm sóng, xếp hạng đề xuất. Không chốt đề thay Sếp.
+  - La bàn đề tài `docs/topic-compass.md`: tìm sóng, xếp hạng đề xuất. Agent không tự chốt đề: đề do Sếp duyệt qua MrBeast.
 - Mỗi tập kể một chuyện có thật của ngành vũ trụ: sứ mệnh suýt hỏng, thảm họa, tàu thăm dò, con người, chuyện lạ trên quỹ đạo, cuộc đua vũ trụ.
 - Ngách Sếp chốt ngày 2026-12-03 từ `projects/youtube/00. Dữ liệu - Nghiên cứu chung` (hồ sơ `niches/de-raumfahrt-geschichte.md`, 80/100). Bằng chứng: `docs/niche-brief.md`.
 - Kênh tham chiếu để học công thức: Sternenakte (UC5rjGaEcdm-RmuRKcUD1y0A), hồ sơ `docs/reference-dna.md`.
@@ -19,7 +19,7 @@
 - Không sửa repo niche khác.
 
 ## Ngôn ngữ
-- Trao đổi, báo cáo với Sếp: tiếng Việt, ngắn gọn. Từ tiếng Đức luôn kèm nghĩa tiếng Việt.
+- Trao đổi, báo cáo với Sếp và MrBeast: tiếng Việt, ngắn gọn. Từ tiếng Đức luôn kèm nghĩa tiếng Việt.
 - Nội dung video (kịch bản, tiêu đề, mô tả, thẻ trên hình): tiếng Đức tự nhiên. Mỗi kịch bản có bản lược tiếng Việt (`script.vi.md`) cho Sếp đọc, không chặn tiến độ.
 
 ## Bộ máy sản xuất
@@ -30,14 +30,18 @@
   - **Gemini 4 Neon High** giữ 4 cổng tiếng Đức: kịch bản, giọng, nháp từng chương, bản cuối.
   - **GPT 6.2 sol** soi toàn bộ hình. **Sonnet** kéo số vidIQ.
   - Người làm không tự chấm. Kết quả chấm ghi vào `qa/gates.jsonl` qua script; chỉ Opus ghi ngoại lệ, kèm lý do.
-- **Sếp ở đâu** (`docs/pipeline.md` mục 0):
-  - Sếp **chọn đề kèm kênh đích**.
-  - Sếp quyết khi tập dừng ở cờ `can_sep`, và nâng gói khi hết credit vidIQ.
-  - Phiếu lời hứa và bản lược tiếng Việt gửi Sếp đọc, không chặn.
+- **Ai điều phối, Sếp ở đâu** (`docs/pipeline.md` mục 0; Sếp giao 2026-12-05):
+  - **MrBeast** (bot quản lý studio trong Orca) điều phối Raumfahrt thay Sếp. Mọi việc đi qua MrBeast; Sếp không mở phiên trực tiếp.
+  - Sếp chỉ duyệt **chủ đề** và **tiêu đề** từng video. Agent gửi phương án cho MrBeast, MrBeast trình Sếp. Không chốt chủ đề hay tiêu đề khi chưa có duyệt.
+  - MrBeast quyết thay Sếp mọi việc khác: kênh đích, thumbnail, cờ dừng `can_sep`, sửa luật, hiến pháp, `docs/decisions.md`, commit, push.
+  - Agent dừng ở cổng nào (cờ `can_sep`, cổng Neon High lỗi, thiếu thứ chỉ Sếp làm được) thì báo MrBeast.
+  - Chi tiêu không giới hạn (TTS, ảnh AI, vidIQ). Hết credit thì báo MrBeast, không dừng chờ Sếp.
+  - Đăng video vẫn do Sếp.
+  - Phiếu lời hứa và bản lược tiếng Việt gửi kèm báo cáo, không chặn.
 - **Đề xuất đề**: theo `docs/topic-compass.md`.
   - Quét sóng mới nhất (1 ngày → 3 ngày → 1 tuần → 2 tuần → 1 tháng), cả trong ngách lẫn ngách lân cận.
-  - Mỗi đề xếp hạng bắt buộc có số vidIQ (Sonnet kéo, vì vidIQ chỉ nối vào Claude). Đưa Sếp 3-5 đề, mỗi đề giải thích rõ sóng đang bám.
-  - **Hết credit vidIQ** ở bất kỳ bước nào: dừng bước đó, nhắn Sếp nâng gói.
+  - Mỗi đề xếp hạng bắt buộc có số vidIQ (Sonnet kéo, vì vidIQ chỉ nối vào Claude). Gửi MrBeast 3-5 đề để trình Sếp duyệt, mỗi đề giải thích rõ sóng đang bám.
+  - **Hết credit vidIQ** ở bất kỳ bước nào: báo MrBeast nạp thêm.
 - **Kịch bản**: Claude, theo `docs/craft-playbook.md` A.
   - Mọi con số, ngày tháng, lời trích có nguồn trong `episodes/<mã>/facts.md`.
   - Máy kiểm A.9 (`script_check.py`) trước khi người chấm đọc.
@@ -74,7 +78,7 @@
 7. **Không giật tít sai sự thật** kiểu "NASA BESTÄTIGT: Signal…". Tiêu đề phải đúng với nội dung.
 8. **Mỗi tập khác tập trước** ở câu chuyện, cú lật và đồ họa (chính sách inauthentic content, tức nội dung không chân thực, của YouTube).
 9. **GitHub chỉ chứa hệ thống, cấu hình, tài liệu.** Media, tư liệu tải về và thành phẩm để ở máy hoặc trên Drive (đã gitignore).
-10. **Đổi `docs/channel-dna.md`, `docs/card-rules.md`, `docs/title-thumbnail-rules.md` hoặc quyết định trong `docs/decisions.md` phải hỏi Sếp.**
+10. **Đổi `docs/channel-dna.md`, `docs/card-rules.md`, `docs/title-thumbnail-rules.md` hoặc quyết định trong `docs/decisions.md` phải hỏi MrBeast** (MrBeast quyết thay Sếp từ 2026-12-05). Agent không tự đổi.
 11. **Dữ kiện có nguồn, không chép đối thủ.** Mọi lời trích có nguồn trong `facts.md`. Không chép câu và khuôn câu đặc trưng của đối thủ (hiến pháp Điều 3 mục 1 và 8). Kịch bản qua bước kiểm ở `craft-playbook.md` A.1 trước khi chạy TTS.
 12. **Minh bạch về AI**: luôn nói rõ giọng kể là giọng tổng hợp và có dùng ảnh AI, bằng câu nói ở đầu tập và dòng trong mô tả; bật nhãn YouTube khi chính sách yêu cầu. **Trên hình chỉ có nhãn nhỏ "KI-Illustration" cho ảnh AI trông như thật; thumbnail không nhãn** (hiến pháp Điều 3 mục 9, Sếp chốt 2026-12-04).
 
@@ -111,7 +115,8 @@
 - 2026-12-05:
   - Tầng thực thi đủ (bộ mẫu dựng, script, skill, tài liệu QC), chạy thử trọn đường ống trên tập giả.
   - Giọng Konrad chốt lại sau nghe mù. Thư mục Drive kho đã tạo.
-- Chưa có tập thật nào. Chưa chọn đề.
+  - Sếp giao MrBeast điều phối; Sếp chỉ duyệt chủ đề và tiêu đề.
+  - E001 (Apollo 8, đêm Giáng sinh) đang dựng.
 - Đang chờ (chi tiết ở `docs/decisions.md`):
   - Thư viện nhạc (Chrome cần một tài khoản có kênh YouTube, kênh nào cũng được).
   - Logo và banner; tên và bộ áo của kênh 2-3.

@@ -4,16 +4,22 @@ Sếp duyệt bản 4 ngày 2026-12-04. Tầng thực thi (script, bộ mẫu d�
 - Học **cách phối hợp** từ niche AI Story (chỉ đọc, không sửa repo đó).
 - Lịch sử: v1 (7,0/10), v2 (8,5), v3 (9,2) qua 3 vòng QC của Gemini 4 Neon High. v4 gộp các điều chỉnh Sếp duyệt. Bản nháp v1-v3 đã gỡ khỏi repo, xem trong lịch sử Git.
 
-## 0. Sếp ở đâu trong luồng (Opus đề xuất, Sếp giao 2026-12-05)
-| Điểm | Sếp làm gì | Có chặn tiến độ? |
+## 0. Ai quyết ở đâu trong luồng (Sếp giao 2026-12-05)
+**MrBeast** (bot quản lý studio trong Orca) điều phối Raumfahrt thay Sếp. Mọi việc đi qua MrBeast; Sếp không mở phiên trực tiếp. Agent dừng ở cổng nào thì báo MrBeast. Chỉ **chủ đề** và **tiêu đề** chờ Sếp duyệt, qua MrBeast. Chi tiêu (TTS, ảnh AI, vidIQ) không giới hạn.
+
+| Điểm | Ai quyết | Có chặn tiến độ? |
 |---|---|---|
-| Chọn đề | Chọn 1 trong 3-5 đề đã xếp hạng, **kèm kênh đích** (quyết định bộ áo, `docs/bo-ao.md`) | Có |
-| Đề thiếu tư liệu | Opus tự hạ nhóm độ dài. Nhóm 15-20 phút vẫn không đủ khoảng 80% video thì trả đề về Sếp | Có (chỉ đề đó) |
-| Phiếu lời hứa, bản lược tiếng Việt | Đọc nếu muốn, góp ý bất cứ lúc nào | Không |
-| Tập vào kho | Nhận báo cáo: link Drive, thời lượng, điểm bản cuối, bản lược tiếng Việt | Không |
-| Cờ dừng `can_sep` | Quyết khi một cổng quá trần vòng hoặc cổng Neon High lỗi | Có (chỉ tập đó) |
-| Hết credit vidIQ | Nâng gói | Có (chỉ bước cần vidIQ) |
-| Đăng | Lấy video từ kho, đăng trên kênh khớp bộ áo. Đưa số liệu Analytics: CTR và lượt hiển thị sau 48 giờ (để sửa tiêu đề hoặc thumbnail), rồi ngày 7 và 28 | — |
+| Chọn đề | Agent gửi 3-5 đề đã xếp hạng cho MrBeast; **Sếp duyệt chủ đề** qua MrBeast. MrBeast chốt kênh đích (bộ áo, `docs/bo-ao.md`) | Có |
+| Chốt tiêu đề | Agent gửi MrBeast 3-5 phương án tiếng Đức kèm nghĩa tiếng Việt, điểm vidIQ, khuôn, lý do và phương án đề xuất; **Sếp duyệt tiêu đề** qua MrBeast | Có (chỉ bước chốt tiêu đề) |
+| Đề thiếu tư liệu | Opus tự hạ nhóm độ dài. Nhóm 15-20 phút vẫn không đủ khoảng 80% video thì trả đề về MrBeast | Có (chỉ đề đó) |
+| Thumbnail | MrBeast | Không chờ Sếp |
+| Phiếu lời hứa, bản lược tiếng Việt | Gửi kèm báo cáo cho MrBeast, không chặn | Không |
+| Tập vào kho | MrBeast nhận báo cáo: link Drive, thời lượng, điểm bản cuối, bản lược tiếng Việt | Không |
+| Cờ dừng `can_sep` | MrBeast quyết khi một cổng quá trần vòng hoặc cổng Neon High lỗi | Có (chỉ tập đó) |
+| Hết credit (vidIQ, TTS, ảnh AI) | Báo MrBeast nạp thêm | Có (chỉ bước cần credit) |
+| Sửa luật, hiến pháp, `decisions.md`; commit, push | MrBeast | — |
+| Thứ chỉ Sếp làm được (Audio Library, rclone, tài khoản) | Báo MrBeast, MrBeast nhờ Sếp | Có (chỉ bước đó) |
+| Đăng | Sếp (chưa giao): lấy video từ kho, đăng trên kênh khớp bộ áo. Đưa số liệu Analytics: CTR và lượt hiển thị sau 48 giờ (để sửa tiêu đề hoặc thumbnail), rồi ngày 7 và 28 | — |
 
 ## 1. Học được gì từ AI Story
 | # | Cách làm | Áp vào Raumfahrt |
@@ -66,7 +72,7 @@ Thứ tự theo lịch sản xuất ở sổ tay D. Mọi người chấm là ph
 
 | # | Bước | Ai làm | Ai chấm | Đầu ra | Máy kiểm trước |
 |---|---|---|---|---|---|
-| 1 | Quét sóng (1 ngày → 3 ngày → 1 tuần → 2 tuần → 1 tháng), **mỗi đề có số vidIQ**: video vượt trội cùng đề (tiếng Đức), lượng tìm từ khóa, độ bão hòa góc kể. Opus lọc và xếp hạng 3-5 đề → **Sếp chọn đề** | Neon Med quét; Sonnet kéo vidIQ; Opus lọc | Sếp | `research/sóng-<ngày>.md`, phiếu đề xuất | Lọc trùng đề và góc kể với `docs/kho.md`. **Hết credit vidIQ thì dừng, nhắn Sếp nâng gói** (Sếp chốt 2026-12-05) |
+| 1 | Quét sóng (1 ngày → 3 ngày → 1 tuần → 2 tuần → 1 tháng), **mỗi đề có số vidIQ**: video vượt trội cùng đề (tiếng Đức), lượng tìm từ khóa, độ bão hòa góc kể. Opus lọc và xếp hạng 3-5 đề → MrBeast trình, **Sếp duyệt chủ đề**; MrBeast chốt kênh đích | Neon Med quét; Sonnet kéo vidIQ; Opus lọc | Sếp (qua MrBeast) | `research/sóng-<ngày>.md`, phiếu đề xuất | Lọc trùng đề và góc kể với `docs/kho.md`. **Hết credit vidIQ thì báo MrBeast** (2026-12-05) |
 | 2a | Kiểm kê tư liệu: video NASA/NARA/archive.org, băng tiếng gốc, giấy phép từng file, số phút dùng được; tải sẵn bản xem nhanh; đánh dấu băng ghi âm lúc tổ bay tử nạn | Neon Low, Codex | Opus xem cùng bước 2b | `footage.yaml`, `oton.yaml`, bằng chứng giấy phép | Đủ khoảng 80% video cho nhóm độ dài; không nguồn chưa rõ bản quyền |
 | 2b | Đóng gói giai đoạn 1 (`dong-goi`): góc, tiêu đề, phiếu lời hứa | Opus | Neon Med | phiếu lời hứa | `check_title.py` |
 | 3a | Nghiên cứu số liệu thô, nguồn chính thức | Carbon Med | — | `raw.md` | — |
@@ -77,7 +83,7 @@ Thứ tự theo lịch sản xuất ở sổ tay D. Mọi người chấm là ph
 | 4c | Đường ống máy (0 token Claude): cắt clip, tạo ảnh AI khi thiếu tư liệu (9router), ảnh ghép 1-3 giây quanh mốc cắt **kèm câu lời và năm của sự kiện** | máy | **GPT 6.2 sol** soi toàn bộ (lớp chặn 2) | `clips/`, `qa/sheet/`, `qa/sheet_ok.json`, `qa/gpt_review.jsonl` (có sha) | Ảnh trùng, khung đen, đứng hình, nhãn theo khai báo |
 | 4d | Pha 2: sửa gộp 1-2 lượt. Ảnh nghi bị chấm nhầm thì Opus xem và ghi `qa/asset_override.md` ngay tại bước này | Neon Med; Opus cho ngoại lệ | lại 4c | `edl.json` sửa | Mọi cảnh có trong `sheet_ok.json` hoặc `asset_override.md` mới được render |
 | 4e | **Render nháp theo chương**: hình render theo cảnh có cache; âm thanh trộn liền cả tập; chương nào xong thì kiểm chương đó (lớp chặn 3) | máy | **Neon High** từng chương | `qa/chapters/chNN.mp4`, `qa/qc_chNN.md` | Âm lượng, khoảng nhạc so với giọng |
-| 5 | Thumbnail thật từ đúng tư liệu đã dùng; nháp `metadata.md` (tiêu đề, mô tả có `[KANAL]`, tag) | Opus | Carbon Med chấm thumbnail (tối đa 3 vòng); vidIQ chấm thumbnail bắt buộc (≥ 80; Sonnet chạy, ghi bằng `status.py vidiq`), hết credit thì nhắn Sếp nâng gói | `goi-dang/thumb/`, `metadata.md` nháp | — |
+| 5 | Thumbnail thật từ đúng tư liệu đã dùng; nháp `metadata.md` (tiêu đề, mô tả có `[KANAL]`, tag) | Opus | Carbon Med chấm thumbnail (tối đa 3 vòng); vidIQ chấm thumbnail bắt buộc (≥ 80; Sonnet chạy, ghi bằng `status.py vidiq`), hết credit thì báo MrBeast | `goi-dang/thumb/`, `metadata.md` nháp | — |
 | 6a | **Ghép bản cuối** từ các chương đã ĐẠT (không render lại), master -14 LUFS; **Neon High duyệt bản cuối** theo `AGENTS.md`: 480p cắt 3 đoạn 9-10 phút, nghe bản âm thanh đã trộn, kèm toàn bộ kịch bản, phiếu lời hứa và metadata (thumbnail đã chấm riêng ở bước 5); chạy không tương tác thì đưa nội dung file thẳng vào lời nhắc (lớp chặn 4) | máy, Neon High | — | `render/final.mp4`, `qa/qc_final.md` | `render_check`: âm lượng, đỉnh, chuẩn file. Đạt khi ≥ 85 điểm và 0 lỗi nặng; mục tiêu ≥ 90 |
 | 6b | So kênh mẫu (3 tập đầu, rồi mỗi 5 tập) bằng prompt cố định | Neon High | — | `qa/vs_reference.md` | — |
 | 6c | **Opus chốt**: đọc báo cáo QC của Neon; **chốt mắt** 6-8 ảnh ghép ở điểm then chốt (cảnh mở, cú lật lớn, đoạn mất mát, cảnh kết) và `goi-dang/preview.png`; khóa `metadata.md` (mốc chương theo bản cuối), bảng nguồn, `.srt`; điền bảng kiểm hiến pháp Điều 9; bật cờ giao | Opus | Neon Med chấm gói đăng | `goi-dang/` đủ, `log.md` | Script C.3 ĐẠT; mọi cổng ĐẠT |
@@ -121,13 +127,13 @@ Mục tiêu: lỗi bị bắt càng sớm càng rẻ, **không bao giờ render 
 
 ## 6. Luật vận hành
 1. **Người chấm là phiên mới**, chỉ đọc `docs/review-brief.md` cộng đúng mục bảng QC của bước.
-2. **Trần**: máy đếm theo số **lượt chấm** (`core/config.yaml` caps): kịch bản 3, giọng 2, ảnh ghép 2, chương 3, bản cuối 3, thumbnail 3. Quá trần thì máy tự đặt `can_sep: true`. Mọi script dừng tới khi Sếp quyết (`status.py resume`).
+2. **Trần**: máy đếm theo số **lượt chấm** (`core/config.yaml` caps): kịch bản 3, giọng 2, ảnh ghép 2, chương 3, bản cuối 3, thumbnail 3. Quá trần thì máy tự đặt `can_sep: true`. Mọi script dừng tới khi MrBeast quyết (`status.py resume`).
 3. **Gộp lỗi** theo id cảnh trong một lượt; người dựng sửa một lần.
 4. **Dự phòng model**:
    - Bước **làm** (viết, dựng, đóng gói): model lỗi thì gọi Sonnet đúng vai, ghi lý do.
    - Bước **chấm** tác phẩm do Claude làm: không dùng Claude dự phòng. Thử lại; vẫn lỗi thì dùng model khác họ Claude cùng loại việc: phần hình dùng GPT 6.2 sol; vai Neon Med (facts, promise, package) chạy lại với `gemini_run.py --fallback` (Gemini 4 Carbon). Ghi lý do vào `log.md`.
-   - **Bốn cổng Neon High** (kịch bản, giọng, chương, bản cuối): lỗi thì thử lại; vẫn lỗi thì không đổi model, đặt `can_sep: true`, báo Sếp.
-   - Hết credit vidIQ ở bất kỳ bước nào: dừng, nhắn Sếp nâng gói.
+   - **Bốn cổng Neon High** (kịch bản, giọng, chương, bản cuối): lỗi thì thử lại; vẫn lỗi thì không đổi model, đặt `can_sep: true`, báo MrBeast.
+   - Hết credit vidIQ ở bất kỳ bước nào: báo MrBeast nạp thêm.
 5. **Gối đầu để đạt khoảng 1 tập/ngày**: tập N ở bước 4-6, tập N+1 ở bước 2-3, tập N+2 ở bước 1. Máy chỉ render một video một lúc; tải tư liệu chạy nền từ bước 2a.
 6. **Chi phí Opus**: 7 khâu mỗi tập. Riêng chốt mắt ở 6c tốn khoảng 10-15 nghìn token. Đo `tokens_claude` từng tập; nếu chạm giới hạn thì xem lại phân vai ở bản nâng cấp.
 7. **Chỉ tiêu mỗi tập** (ghi vào `status.yaml`):
@@ -185,4 +191,4 @@ Mọi lệnh chạy từ gốc repo: `.venv/bin/python core/scripts/<script>.py`
 - Lỗi phát hiện khi chạy thử và qua các vòng QC đã ghi và đóng trong `docs/error-log.md`.
 
 ## 8. Bản nâng cấp
-Sau tập 1, 3, rồi mỗi 5 tập: đọc `status.yaml` các tập (thời gian, vòng, chi phí, tỉ lệ trượt ảnh ghép, điểm bản cuối), `docs/error-log.md` và số liệu sau đăng. Đề xuất chỉnh phân vai, ngưỡng và luật máy; trình Sếp nếu đụng tới luật.
+Sau tập 1, 3, rồi mỗi 5 tập: đọc `status.yaml` các tập (thời gian, vòng, chi phí, tỉ lệ trượt ảnh ghép, điểm bản cuối), `docs/error-log.md` và số liệu sau đăng. Đề xuất chỉnh phân vai, ngưỡng và luật máy; trình MrBeast nếu đụng tới luật.
