@@ -80,7 +80,8 @@ def main():
         if out.exists() and rz.load_json(meta, {}).get('hash') == h:
             return c['id'], None
         sp = float(c.get('speed', 1.0))
-        vf = (f'crop={crop},scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,'
+        # setpts=PTS-STARTPTS: nguồn MPEG-PS có start_time khác 0 (F09 của E002: 0,168 s) làm '-t' đầu ra cắt hụt clip
+        vf = (f'setpts=PTS-STARTPTS,crop={crop},scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,'
               f'{"setpts=PTS/" + str(sp) + "," if sp != 1.0 else ""}fps=30,format=yuv420p')
         need = c['dur'] * sp + 0.2
         rz.ff('-ss', c['in'], '-t', f'{need:.3f}', '-i', src, '-an', '-vf', vf, '-t', f"{c['dur'] + 0.1:.3f}",
