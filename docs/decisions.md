@@ -195,7 +195,7 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
 - 2026-12-05: **Sếp duyệt phương án luồng sản xuất v2** (`research/pipeline-v2-proposal.md`, 3 vòng QC Fable 5.2; MrBeast chuyển lời).
   - Duyệt đề + tiêu đề theo lô 2 lần/tuần. Việc đăng Sếp tự quyết, không đưa vào luồng.
   - Áp đợt 1 ngay, dùng được cho E002. Phần 1 và 2 đã áp (bộ máy bản 5, `docs/pipeline.md` mục 9): thử tên trước khi tạo giọng, danh sách tên đã duyệt cho người chấm, máy bắt lỗi vặt trước người chấm, chấm chương lại có phạm vi với sàn 80 (siết 85 khi bản cuối lượt 1 của tập luồng mới gần nhất dưới 85), bảng quyết định soạn sẵn `core/policy.yaml`.
-  - Phần 3 của đợt 1 (bảng phủ tư liệu có người chấm, so độ giống kịch bản, tiếng gốc trong 6 phút đầu, đo thời gian và chi phí, phiếu đề theo lô) làm đợt sau.
+  - Phần 3 của đợt 1 áp cùng ngày, merge sau phần 1-2: phiếu đề theo lô (2 lần/tuần, 5-6 đề, 3 tiêu đề mỗi đề, ≥ 7 đề duyệt/tuần, làn nhanh), bảng phủ tư liệu có GPT soi (`coverage.py`, bắt buộc từ E003 trước cổng kịch bản), so độ giống kịch bản và tiếng gốc 6 phút đầu (`script_check.py`, lỗi chặn từ E003), đo thời gian và chi phí (`status.py metrics`; giá đơn vị `cost_unit` chờ MrBeast điền).
 
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library. Phải xong trước tập thật đầu tiên.

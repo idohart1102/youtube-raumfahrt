@@ -202,7 +202,7 @@ Mọi lệnh chạy từ gốc repo: `.venv/bin/python core/scripts/<script>.py`
 Sau tập 1, 3, rồi mỗi 5 tập: đọc `status.yaml` các tập (thời gian, vòng, chi phí, tỉ lệ trượt ảnh ghép, điểm bản cuối), `docs/error-log.md` và số liệu sau đăng. Đề xuất chỉnh phân vai, ngưỡng và luật máy; trình MrBeast nếu đụng tới luật.
 
 ## 9. Bộ máy bản 5, đợt 1 (Sếp duyệt phương án v2 ngày 2026-12-05)
-Căn cứ: `research/pipeline-v2-proposal.md` (rà soát E001: 17 giờ 25 phút, 46 lượt chấm chương, 28 lần gỡ cờ dừng, TTS gấp 2,5 lần kịch bản). Phần 1 và 2 đã áp; phần 3 làm đợt sau.
+Căn cứ: `research/pipeline-v2-proposal.md` (rà soát E001: 17 giờ 25 phút, 46 lượt chấm chương, 28 lần gỡ cờ dừng, TTS gấp 2,5 lần kịch bản). Phần 1 và 2 áp ngày 2026-12-05 (commit 9a52901); phần 3 áp cùng ngày, đợt merge sau (bảng dưới, các dòng đánh dấu phần 3).
 | Việc | Lệnh | Khi nào |
 |---|---|---|
 | **Thử tên** trước khi tạo giọng cả tập | Opus ghi `qa/lexicon-test/terms.txt`; `voice.py <mã> --audition` (tự gọi `gemini_run.py --role qc-lexicon`, cổng `lexicon`) | Bước 4a, bắt buộc từ E003 (`voice.audition_from`). Tên ĐÚNG vào `core/lexicon-heard.yaml` |
@@ -213,3 +213,12 @@ Căn cứ: `research/pipeline-v2-proposal.md` (rà soát E001: 17 giờ 25 phút
 | **Bảng quyết định soạn sẵn** | `status.py policy <mã>`; `status.py resume <mã> --policy <mục> --reason "..."` | Mọi lần `can_sep`. Bảng `core/policy.yaml`: chỉ thêm lượt hoặc lối thoát, máy kiểm điều kiện và số lần áp; ngoài bảng thì hỏi MrBeast |
 - Ảnh tĩnh có thêm trường `anchor` (bộ mẫu dựng `Scenes.tsx`: `objectPosition`). Đổi bộ mẫu làm đổi mã băm code, các tập dựng sau tự render lại phần bị ảnh hưởng (E001 không dựng lại).
 - Nghiệm thu trên bản chép E001 (không dựng lại video, không đụng bản trong kho): `plan_lint` bắt đúng thẻ "10 Mondumläufe" đè tên chương 6 (sổ lỗi 42), mặt bị cắt ở ảnh George Low và ảnh tổ bay gốc I02 (lỗi cắt đầu Anders), không báo nhầm trùng bản sao trên 155 cảnh, bắt đúng bản chuyển giả của F01; `prep_assets` soi 147 clip trong 43 giây; luật ĐẠT có phạm vi và sàn siết 85 đúng 5/5 tình huống; bảng soạn sẵn từ chối đúng 4/4 tình huống phải hỏi MrBeast; thử tên chạy trọn (TTS 133 ký tự, Neon High nghe, ghi sổ).
+
+**Phần 3 của đợt 1**
+| Việc | Lệnh | Khi nào |
+|---|---|---|
+| **Phiếu đề theo lô** | skill `quet-song`: 2 lần/tuần, 5-6 đề, 3 tiêu đề mỗi đề; `new_episode.py --title-approved "..." --title-by "..."` | Sếp duyệt đề và tiêu đề cùng lúc, ≥ 7 đề/tuần; làn nhanh cho sóng nóng |
+| **Bảng phủ tư liệu** | `coverage.py <mã> --init`, Opus điền; `coverage.py <mã> --review` (máy kiểm + GPT 6.2 sol, cổng `coverage`) | Sau nháp kịch bản, trước cổng kịch bản; từ E003 `qc-script` đòi cổng này ĐẠT |
+| **Tiếng gốc 6 phút đầu, độ giống kịch bản** | `script_check.py` | Từ E003 (`script.v5_from`) là lỗi chặn; E001-E002 chỉ cảnh báo |
+| **Đo thời gian và chi phí** | `status.py metrics <mã> [--save]` | Sau mỗi tập (và khi cần). Giá đơn vị ở `core/config.yaml` `cost_unit` (MrBeast điền); bộ đếm vidIQ đã sửa |
+- Nghiệm thu phần 3 trên bản chép E001: `script_check` báo tiếng gốc đầu tiên ở phút 6,5 (đúng bài học vs-reference E001) và bản chép trùng 100% E001; `status.py metrics E001` ra 1.045 phút, 46 lượt chương (10/10 trượt lượt đầu), 28 lần gỡ cờ, khoảng 5,7 giờ chờ người, TTS 33.772 ký tự = 2,47 lần kịch bản; `coverage.py --review` trên 6 đoạn bắt đúng dòng cài sai (cảnh vớt tàu cho đoạn kể kế hoạch tháng 8), nhận mô phỏng SVS là đứng thay, và chỉ ra 2 mốc của E001 thực chất là đứng thay.

@@ -55,6 +55,9 @@ caps:          # trần vòng (bộ máy bản 4, mục 6)
   final: 3              # = 2 vòng sửa
   thumbnail: 3
 
+script:
+  v5_from: 3       # từ E003: thiếu tiếng gốc trong 6 phút đầu và kịch bản giống tập khác là LỖI (trước đó chỉ cảnh báo)
+
 pass:
   final_min: 85     # điểm tối thiểu bản cuối, 0 lỗi nặng
   final_goal: 90
@@ -74,3 +77,10 @@ paths:
   whisper_python: platform/tts/.venv-align/bin/python
   whisper_model: mlx-community/whisper-large-v3-turbo
   music_library: projects/youtube/00. Dữ liệu - Nghiên cứu chung/cache/raumfahrt-music
+
+cost_unit:   # giá đơn vị để status.py metrics quy ra tiền (USD). null = chưa biết giá; MrBeast điền khi có hóa đơn.
+  tts_usd_per_1k_chars: null    # ElevenLabs qua platform/tts
+  gemini_usd_per_call: null     # agy (gói thuê bao: để 0 nếu không tính theo lượt)
+  gpt_usd_per_record: null      # codex GPT 6.2 sol
+  image_usd: null               # 9router, mỗi ảnh
+  vidiq_usd_per_call: null

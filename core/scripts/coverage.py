@@ -1,0 +1,213 @@
+"""Bảng phủ tư liệu theo đoạn lời (bộ máy bản 5, bước B4): đoạn lời nào đã có hình đúng vật, đúng thời điểm, trước cổng kịch bản.
+
+  .venv/bin/python core/scripts/coverage.py E003 --init      # tạo coverage.md từ kịch bản (mỗi đoạn lời một dòng) để Opus điền
+  .venv/bin/python core/scripts/coverage.py E003             # máy kiểm bảng (cổng coverage-machine)
+  .venv/bin/python core/scripts/coverage.py E003 --review    # GPT 6.2 sol soi khung hình của từng dòng (cổng coverage)
+
+Bảng (coverage.md), mỗi đoạn lời (id như ch03_2) một dòng:
+  | Đoạn | Lời (đầu đoạn) | Tư liệu | Loại | Ghi chú |
+  - Tư liệu: một hay nhiều mốc, cách nhau dấu ";", dạng `F05 7:15-7:45` (khóa footage.yaml, phút:giây), hoặc `I02` cho ảnh tĩnh.
+  - Loại: `đúng` (đúng vật, đúng thời điểm), `đứng thay` (đúng loại, khác vật/ngày; lời không được gán ngày cho hình),
+    `thiếu` (chưa có hình hợp lệ).
+Máy: LỖI khi thiếu dòng cho một đoạn, ô tư liệu trống, loại "thiếu" (rút hoặc viết lại đoạn lời trước cổng kịch bản), khóa nguồn
+không có trong footage.yaml; cảnh báo khi đoạn "đứng thay" có năm/ngày cụ thể trong lời.
+GPT 6.2 sol (--review): xem 3 khung của mỗi mốc kèm lời đoạn đó, phán ĐÚNG / ĐỨNG THAY / SAI. ĐẠT khi không dòng nào SAI và
+không dòng "đúng" nào bị phán chỉ là đứng thay mà lời lại gán ngày. Từ E003 (script.v5_from) cổng kịch bản (qc-script) đòi
+cổng coverage ĐẠT ở đúng bản kịch bản và bảng hiện tại.
+"""
+import argparse
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import rz
+import sigs
+
+DATE = re.compile(r'\b(1[89]\d\d|20\d\d)\b|\b\d{1,2}\.\s*(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b')
+KINDS = {'đúng', 'đứng thay', 'thiếu'}
+
+
+def segs(ep):
+    sc = rz.parse_script((ep / 'script.de.md').read_text(encoding='utf-8'))
+    return [(it['id'], rz.seg_text(it)) for ch in sc['chapters'] for it in ch['items'] if it['type'] == 'seg']
+
+
+def parse_table(ep):
+    p = ep / 'coverage.md'
+    rows = {}
+    if not p.exists():
+        return rows
+    for l in p.read_text(encoding='utf-8').splitlines():
+        c = [x.strip() for x in l.strip().strip('|').split('|')]
+        if len(c) >= 4 and re.fullmatch(r'ch\d\d_\d+', c[0]):
+            rows[c[0]] = {'line': c[1], 'refs': c[2], 'kind': c[3].lower().strip('* '), 'note': c[4] if len(c) > 4 else ''}
+    return rows
+
+
+def refs_of(cell):
+    out = []
+    for part in [x.strip() for x in cell.split(';') if x.strip()]:
+        m = re.match(r'^([A-Za-z]+\d+)\s*(?:(\d+):(\d+(?:[.,]\d+)?)\s*[-–]\s*(\d+):(\d+(?:[.,]\d+)?))?', part)
+        if not m:
+            out.append({'raw': part, 'key': None})
+            continue
+        r = {'raw': part, 'key': m.group(1)}
+        if m.group(2):
+            r['t0'] = int(m.group(2)) * 60 + float(m.group(3).replace(',', '.'))
+            r['t1'] = int(m.group(4)) * 60 + float(m.group(5).replace(',', '.'))
+        out.append(r)
+    return out
+
+
+def cmd_init(ep):
+    p = ep / 'coverage.md'
+    if p.exists():
+        sys.exit(f'{p} đã có')
+    rows = ''.join(f'| {i} | {t[:70]}… |  |  |  |\n' for i, t in segs(ep))
+    p.write_text(f'# Bảng phủ tư liệu theo đoạn lời ({rz.code_of(ep)})\n'
+                 'Tư liệu: `F05 7:15-7:45; F01 1:02-1:10` hoặc `I02`. Loại: đúng / đứng thay / thiếu. Cách điền: đầu file '
+                 '`core/scripts/coverage.py`.\n\n| Đoạn | Lời (đầu đoạn) | Tư liệu | Loại | Ghi chú |\n|---|---|---|---|---|\n' + rows,
+                 encoding='utf-8')
+    print(p)
+
+
+def check(ep):
+    foot = rz.load_yaml(ep / 'footage.yaml')
+    rows = parse_table(ep)
+    E, W = [], []
+    ss = segs(ep)
+    for i, text in ss:
+        r = rows.get(i)
+        if not r:
+            E.append(f'{i}: chưa có dòng trong coverage.md')
+            continue
+        if r['kind'] not in KINDS:
+            E.append(f'{i}: loại "{r["kind"]}" không hợp lệ (đúng / đứng thay / thiếu)')
+        if r['kind'] == 'thiếu':
+            E.append(f'{i}: chưa có hình hợp lệ: rút hoặc viết lại đoạn lời trước cổng kịch bản (sổ lỗi 39, chương 8 E001)')
+            continue
+        if not r['refs']:
+            E.append(f'{i}: ô tư liệu trống')
+        for x in refs_of(r['refs']):
+            if not x['key'] or x['key'] not in foot:
+                E.append(f'{i}: mốc "{x["raw"]}" không khớp khóa nào trong footage.yaml')
+        if r['kind'] == 'đứng thay' and DATE.search(text):
+            W.append(f'{i}: đoạn đứng thay có năm/ngày trong lời ("{DATE.search(text).group(0)}"): lời không được gán ngày cho hình')
+    return ss, rows, E, W
+
+
+def frames_strip(ep, foot, ref, out):
+    """3 khung đều nhau trong mốc (hoặc ảnh tĩnh thu nhỏ) ghép ngang thành một ảnh."""
+    f = foot[ref['key']]
+    src = ep / f['file']
+    if not src.is_file():
+        return False
+    if src.suffix.lower() in ('.jpg', '.jpeg', '.png', '.tif', '.tiff', '.webp'):
+        rz.ff('-i', src, '-vf', 'scale=480:-2', '-frames:v', 1, out)
+        return True
+    t0 = ref.get('t0', 0.0)
+    t1 = ref.get('t1', t0 + 10)
+    with tempfile.TemporaryDirectory() as td:
+        ims = []
+        for k, t in enumerate([t0 + (t1 - t0) * q for q in (0.15, 0.5, 0.85)]):
+            p = Path(td) / f'{k}.jpg'
+            subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', f'{t:.2f}', '-i', str(src), '-frames:v', '1',
+                            '-vf', 'scale=480:270:force_original_aspect_ratio=decrease,pad=480:270:(ow-iw)/2:(oh-ih)/2', str(p)])
+            if p.exists():
+                ims.append(p)
+        if not ims:
+            return False
+        args = []
+        for p in ims:
+            args += ['-i', p]
+        rz.ff(*args, '-filter_complex', f'hstack=inputs={len(ims)}' if len(ims) > 1 else 'null', out)
+    return True
+
+
+SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['rows'], 'properties': {'rows': {'type': 'array', 'items': {
+    'type': 'object', 'additionalProperties': False, 'required': ['img', 'verdict', 'note'],
+    'properties': {'img': {'type': 'integer'}, 'verdict': {'type': 'string', 'enum': ['ĐÚNG', 'ĐỨNG THAY', 'SAI']}, 'note': {'type': 'string'}}}}}}
+
+
+def review(ep, ss, rows):
+    import gpt_review  # noqa: PLC0415
+    foot = rz.load_yaml(ep / 'footage.yaml')
+    run = ep / 'qa' / 'runs' / f'coverage_{rz.now().replace(":", "")}'
+    run.mkdir(parents=True, exist_ok=True)
+    items = []
+    for i, text in ss:
+        r = rows.get(i)
+        if not r or r['kind'] == 'thiếu':
+            continue
+        for k, ref in enumerate(x for x in refs_of(r['refs']) if x['key'] in foot):
+            p = run / f'{i}_{k}.jpg'
+            if frames_strip(ep, foot, ref, p):
+                items.append((i, text, r, ref, p))
+    results = []
+    PAGE = 8
+    for n in range(0, len(items), PAGE):
+        page = items[n:n + PAGE]
+        desc = '\n'.join(f'Ảnh {k + 1} = đoạn {i}, mốc {ref["raw"]} ({foot[ref["key"]].get("title", "")}, năm tư liệu '
+                         f'{foot[ref["key"]].get("year", "?")}), người lập khai "{r["kind"]}". LỜI: {text[:400]}'
+                         for k, (i, text, r, ref, _) in enumerate(page))
+        prompt = ('Bạn là người soi hình độc lập cho phim tài liệu lịch sử vũ trụ tiếng Đức (tư liệu thật). Mỗi ảnh là 3 khung của một '
+                  'mốc tư liệu dự kiến làm hình nền cho một đoạn lời (người xem nghe lời, thấy hình). Câu hỏi: hình có làm người xem hiểu '
+                  'sai điều lời đang kể không? Phán mỗi ảnh (trường img = số thứ tự ảnh):\n'
+                  '- ĐÚNG: đúng sứ mệnh/sự kiện, đúng nơi, đúng giai đoạn lời đang kể. Không đòi bằng chứng khớp từng giờ phút: '
+                  'phòng điều khiển, tổ bay, tàu của CHÍNH sứ mệnh đó trong cùng giai đoạn là ĐÚNG.\n'
+                  '- ĐỨNG THAY: đúng loại cảnh nhưng khác vật, khác ngày hoặc là mô phỏng/đồ họa; dùng được khi lời không khẳng định hình '
+                  'là chính khoảnh khắc đó (ghi điều người dựng cần tránh trong lời).\n'
+                  '- SAI: hình khác hẳn sự kiện/vật lời đang kể (vd cảnh vớt tàu cho đoạn kể cuộc họp lên kế hoạch), sai sứ mệnh/tên lửa '
+                  'dễ nhận ra, sai thời đại, có vật hiện đại, hoặc hình đứng thay mà lời gán ngày/giờ cụ thể cho chính hình đó.\n'
+                  'Ghi chú một câu tiếng Việt. Không đoán điều không thấy.\n\n' + desc)
+        res = gpt_review.codex(prompt, [x[4] for x in page], SCHEMA).get('rows', [])
+        gpt_review.jlog(ep, {'mode': 'coverage', 'n': len(page)})
+        for r in res:
+            k = int(r.get('img', 0)) - 1
+            if 0 <= k < len(page):
+                i, _, decl, ref, _ = page[k]
+                results.append({'seg': i, 'ref': ref['raw'], 'decl': decl['kind'], 'verdict': r['verdict'], 'note': r['note']})
+    bad = [r for r in results if r['verdict'] == 'SAI']
+    out = ep / 'qa' / 'coverage_review.md'
+    miss = len(items) - len(results)
+    out.write_text('# GPT 6.2 sol soi bảng phủ tư liệu\n\n| Đoạn | Mốc | Người lập khai | Kết luận | Ghi chú |\n|---|---|---|---|---|\n'
+                   + ''.join(f"| {r['seg']} | {r['ref']} | {r['decl']} | {r['verdict']} | {r['note']} |\n" for r in results)
+                   + (f'\n{miss} mốc không có kết quả (chấm lại sau khi sửa bảng).\n' if miss else ''), encoding='utf-8')
+    ok = not bad and results and not miss
+    rz.gate_log(ep, 'coverage', 'ĐẠT' if ok else 'KHÔNG ĐẠT', rz.CFG['models']['gpt_review'], out,
+                note=f'{len(results)} mốc, {len(bad)} SAI', in_sha=sigs.current(ep, 'coverage'))
+    import shutil  # noqa: PLC0415  ảnh khung tạm gửi người chấm: xóa ngay sau lượt chấm (luật cứng 13), báo cáo đã lưu
+    shutil.rmtree(run, ignore_errors=True)
+    print(f'coverage: {"ĐẠT" if ok else "KHÔNG ĐẠT"} ({len(results)} mốc, {len(bad)} SAI) → {out}')
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('episode')
+    ap.add_argument('--init', action='store_true')
+    ap.add_argument('--review', action='store_true')
+    a = ap.parse_args()
+    ep = rz.episode_dir(a.episode)
+    rz.guard(ep)
+    if a.init:
+        return cmd_init(ep)
+    ss, rows, E, W = check(ep)
+    out = ep / 'qa' / 'coverage_check.md'
+    out.write_text('# Máy kiểm bảng phủ tư liệu (B4)\n\n'
+                   f'Kết luận: **{"ĐẠT" if not E else "KHÔNG ĐẠT"}** ({len(E)} lỗi, {len(W)} cảnh báo); '
+                   f'{sum(1 for r in rows.values() if r["kind"] == "đúng")} đoạn đúng, '
+                   f'{sum(1 for r in rows.values() if r["kind"] == "đứng thay")} đứng thay / {len(ss)} đoạn\n\n'
+                   '## Lỗi\n' + ''.join(f'- {x}\n' for x in E) + '\n## Cảnh báo\n' + ''.join(f'- {x}\n' for x in W), encoding='utf-8')
+    rz.gate_log(ep, 'coverage-machine', 'ĐẠT' if not E else 'KHÔNG ĐẠT', 'coverage.py', out, note=f'{len(E)} lỗi',
+                in_sha=sigs.current(ep, 'coverage-machine'))
+    print(out.read_text(encoding='utf-8'))
+    if E:
+        raise SystemExit(1)
+    if a.review:
+        review(ep, ss, rows)
+
+
+if __name__ == '__main__':
+    main()

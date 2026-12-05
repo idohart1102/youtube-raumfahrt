@@ -63,6 +63,8 @@ def current(ep: Path, gate: str):
         return _f(ep, 'script.de.md')
     if gate in ('voice-machine', 'voice'):
         return voice_sig(ep)
+    if gate in ('coverage', 'coverage-machine'):
+        return _f(ep, 'coverage.md', 'script.de.md', 'footage.yaml')
     if gate == 'lexicon':
         return _f(ep, 'qa/lexicon-test/mau.json')
     if gate == 'facts':

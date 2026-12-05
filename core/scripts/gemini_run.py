@@ -258,6 +258,10 @@ def main():
         ok, why = sigs.state(ep, PRE[gate])
         if not ok:
             sys.exit(f'máy kiểm {PRE[gate]} chưa ĐẠT ở bản hiện tại ({why}): chạy máy kiểm trước người chấm')
+    if gate == 'script' and int((re.match(r'E(\d{3})', ep.name) or [0, '0'])[1]) >= int((rz.CFG.get('script') or {}).get('v5_from', 3)):
+        ok, why = sigs.state(ep, 'coverage')  # bộ máy bản 5 (B4): bảng phủ tư liệu do GPT soi phải ĐẠT trước cổng kịch bản
+        if not ok:
+            sys.exit(f'bảng phủ tư liệu chưa ĐẠT ở bản hiện tại ({why}): coverage.py {rz.code_of(ep)} --review trước cổng kịch bản')
     if gate == 'final':
         ok, why = sigs.state(ep, 'render-check')
         if not ok:
