@@ -24,6 +24,7 @@ Giai đoạn 1 của `dong-goi`. Ngày: 2026-12-05. Trạng thái: **tiêu đề
 - Chữ thumbnail không lặp chữ tiêu đề: đã kiểm bằng `check_title.py --thumb` (ĐẠT).
 - Quy ước múi giờ: UTC (09/07/1962) cho mọi nhãn chung; khi nói về Hawaii dùng giờ địa phương (23:00 ngày 08/07/1962). Thống nhất với `facts.md` (Neon Med góp ý vòng 1).
 - Lực neo chính là móc tin `Atomwaffe im All` (K8) cộng từ khóa +60,2%, không phải tên sứ mệnh đại chúng (Neon Med góp ý vòng 1).
+- Phương án thật (2026-12-05, sau qc-thumbnail v1): chính T2 „NACHT WIRD TAG“ (ảnh Honolulu), Test & Compare T1 „400 KM HOCH“; ý "1,4 MEGATONNEN" bị loại. Xem `goi-dang/thumb/README.md`.
 - Bố cục khác tập trước: E001 dùng A (vật thể), E002 dùng C hoặc B.
 - Không dùng hình nấm hạt nhân giật gân hay màu đỏ "Gefahr" (nguy hiểm). Hình phải là Starfish thật, không lấy vụ nổ khác.
 
