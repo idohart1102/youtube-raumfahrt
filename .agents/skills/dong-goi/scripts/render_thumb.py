@@ -12,7 +12,7 @@ spec.json:
              {"text": "SEKUNDEN", "size": 160, "color": "ice"} ],
   "quote": false,                       # true = câu nói thật (mục 3.1 điểm 8): chữ nghiêng, hoa thường theo chính tả
   "label": "14. NOV. 1969 · CAPE KENNEDY",   # nhãn thời điểm, tối đa ~28 ký tự
-  "corner": null | "Symbolbild",  # nhãn góc trên phải; không ghi chữ AI trên thumbnail (luật v4.4)
+  "corner": null,  # để trống: không chữ AI (v4.4), không "Symbolbild"/nhãn minh họa (v4.6, từ E002)
   "ticks": 0, "tick_red": -1,           # layout C: số vạch dữ liệu, vạch thứ mấy tô đỏ (-1 = không)
   "brightness": 1.0, "saturation": 1.0, "contrast": 1.2
 }
@@ -112,6 +112,8 @@ def main(spec_path):
     if s.get("corner"):
         if "KI" in s["corner"] or "AI" in s["corner"]:
             raise SystemExit("Không ghi chữ AI trên thumbnail (title-thumbnail-rules v4.4); ghi trong mô tả video.")
+        if "symbolbild" in s["corner"].lower() or "illustration" in s["corner"].lower():
+            raise SystemExit("Không ghi \"Symbolbild\" hay nhãn minh họa trên thumbnail (title-thumbnail-rules v4.6, từ E002).")
         tag(d, s["corner"], (0, 32), anchor_right=True)
     fkey = "ebi" if s.get("quote") else "eb"
     lines = s["lines"]

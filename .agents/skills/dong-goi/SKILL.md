@@ -1,11 +1,11 @@
 ---
 name: dong-goi
-description: Đóng gói tập video Raumzeugen gồm góc kể, tiêu đề tiếng Đức, thumbnail, sửa sau đăng, theo docs/title-thumbnail-rules.md v4.5. Dùng khi chọn đề hoặc chốt tiêu đề trước khi viết kịch bản (giai đoạn 1), khi dựng thumbnail sau khi dựng video (giai đoạn 2), hoặc khi sửa tiêu đề hay thumbnail theo CTR sau khi đăng (giai đoạn 3). Không dùng để viết kịch bản.
+description: Đóng gói tập video Raumzeugen gồm góc kể, tiêu đề tiếng Đức, thumbnail, sửa sau đăng, theo docs/title-thumbnail-rules.md v4.6. Dùng khi chọn đề hoặc chốt tiêu đề trước khi viết kịch bản (giai đoạn 1), khi dựng thumbnail sau khi dựng video (giai đoạn 2), hoặc khi sửa tiêu đề hay thumbnail theo CTR sau khi đăng (giai đoạn 3). Không dùng để viết kịch bản.
 ---
 
 # Đóng gói tập Raumzeugen
 
-Luật gốc nằm ở `docs/title-thumbnail-rules.md` (v4.5, Sếp duyệt 2026-12-05). Đọc file đó trước khi làm. Skill này chỉ là quy trình. Nếu skill mâu thuẫn với file luật thì **file luật thắng**. Đổi file luật phải hỏi MrBeast (người điều phối, quyết thay Sếp từ 2026-12-05).
+Luật gốc nằm ở `docs/title-thumbnail-rules.md` (v4.6, Sếp duyệt 2026-12-05). Đọc file đó trước khi làm. Skill này chỉ là quy trình. Nếu skill mâu thuẫn với file luật thì **file luật thắng**. Đổi file luật phải hỏi MrBeast (người điều phối, quyết thay Sếp từ 2026-12-05).
 
 Khuôn tiêu đề K1-K10 là khuôn trong file luật, khác với kiểu cấu trúc kịch bản K1-K4 ở `docs/craft-playbook.md` A.6. Khi ghi sổ, viết rõ "khuôn tiêu đề K…".
 
@@ -55,7 +55,7 @@ Công cụ:
 1. **Đối chiếu tiêu đề với video thật.** Nếu kịch bản đổi hướng hoặc lời hứa chưa được trả thì sửa tiêu đề ngay bây giờ, trước khi dựng thumbnail.
 2. **Chọn ảnh**: lấy đúng khung hình hoặc ảnh đã dùng trong video, có giấy phép trong bảng nguồn.
    - Tư liệu thật có trước, ảnh AI chỉ dùng khi không còn cách khác.
-   - Nếu dùng ảnh AI: không ghi chữ AI trên thumbnail (luật v4.4); ghi trong mô tả video, bật nhãn nội dung tổng hợp khi chính sách yêu cầu. Nếu hình không đúng vật hoặc đúng năm được nhắc thì ghi "Symbolbild" ở góc.
+   - Nếu dùng ảnh AI: không ghi chữ AI trên thumbnail (luật v4.4); ghi trong mô tả video, bật nhãn nội dung tổng hợp khi chính sách yêu cầu. Không ghi "Symbolbild" hay nhãn minh họa ở góc (v4.6); nếu hình không đúng vật hoặc đúng năm được nhắc thì chữ trên thumbnail không được khẳng định đó là chính sự kiện.
 3. **Dựng** bằng `render_thumb.py`, mỗi phương án một file spec JSON (xem phần đầu script).
    - Chủ thể phải sáng, chiếm 45-55% khung.
    - Nhãn thời điểm dài tối đa 28 ký tự, theo giờ địa phương nơi điều khiển sứ mệnh.
