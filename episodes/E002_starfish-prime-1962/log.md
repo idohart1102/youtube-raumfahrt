@@ -46,3 +46,28 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-05T19:46:53 giọng: khớp 98.9%, 0 nghi nặng, tạo 1 đoạn (64 ký tự)
 - 2026-12-05T19:47:00 giọng: khớp 98.9%, 0 nghi nặng, tạo 1 đoạn (519 ký tự)
 - 2026-12-05 Giọng: voice.py (đã có cache TTS; worktree Orca cần RZ_HUB, thêm biến môi trường này vào rz.py). Máy so 98,8%. qc-voice v1 KHÔNG ĐẠT 91 (1 nặng: "Transit 4B" đọc "vier Bay" trong câu ch05_5; 3 nhẹ: tiếng thở ch01_4, ch02_4, ch04_3). Nghe thử 3 cách viết trên đúng câu (Neon High chọn "Transit vier B"), sửa lexicon, tạo lại 4 đoạn; máy so 98,9%, 0 nghi nặng. qc-voice v2 ĐẠT 98 (0 nặng).
+- 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261205-181223/T1-400km.jpg (0.1 MB): bản sao gửi người chấm (qc-thumbnail_20261205-181223); bản gốc còn
+- 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261205-181223/T2-nacht-wird-tag.jpg (0.1 MB): bản sao gửi người chấm (qc-thumbnail_20261205-181223); bản gốc còn
+- 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261205-181223/T3-1-4-megatonnen.jpg (0.1 MB): bản sao gửi người chấm (qc-thumbnail_20261205-181223); bản gốc còn
+- 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261205-182022/T1-400km.jpg (0.1 MB): bản sao gửi người chấm (qc-thumbnail_20261205-182022); bản gốc còn
+- 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261205-182022/T2-nacht-wird-tag.jpg (0.1 MB): bản sao gửi người chấm (qc-thumbnail_20261205-182022); bản gốc còn
+- 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261205-182744/T1b-400km.jpg (0.1 MB): bản sao gửi người chấm (qc-thumbnail_20261205-182744); bản gốc còn
+- 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261205-182744/T2-nacht-wird-tag.jpg (0.1 MB): bản sao gửi người chấm (qc-thumbnail_20261205-182744); bản gốc còn
+- 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261205-183205/T1b-400km.jpg (0.1 MB): bản sao gửi người chấm (qc-thumbnail_20261205-183205); bản gốc còn
+- 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-194019/ch00.mp3 (1.5 MB): bản sao gửi người chấm (qc-voice_20261205-194019); bản gốc còn
+- 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-194019/ch01.mp3 (1.4 MB): bản sao gửi người chấm (qc-voice_20261205-194019); bản gốc còn
+- 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-194019/ch02.mp3 (1.7 MB): bản sao gửi người chấm (qc-voice_20261205-194019); bản gốc còn
+- 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-194019/ch03.mp3 (2.0 MB): bản sao gửi người chấm (qc-voice_20261205-194019); bản gốc còn
+- 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-194019/ch04.mp3 (2.0 MB): bản sao gửi người chấm (qc-voice_20261205-194019); bản gốc còn
+- 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-194019/ch05.mp3 (1.9 MB): bản sao gửi người chấm (qc-voice_20261205-194019); bản gốc còn
+- 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-194019/ch06.mp3 (2.2 MB): bản sao gửi người chấm (qc-voice_20261205-194019); bản gốc còn
+- 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-194019/ch07.mp3 (2.4 MB): bản sao gửi người chấm (qc-voice_20261205-194019); bản gốc còn
+- 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-194705/ch00.mp3 (1.5 MB): bản sao gửi người chấm (qc-voice_20261205-194705); bản gốc còn
+- 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-194705/ch01.mp3 (1.4 MB): bản sao gửi người chấm (qc-voice_20261205-194705); bản gốc còn
+- 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-194705/ch02.mp3 (1.7 MB): bản sao gửi người chấm (qc-voice_20261205-194705); bản gốc còn
+- 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-194705/ch03.mp3 (2.0 MB): bản sao gửi người chấm (qc-voice_20261205-194705); bản gốc còn
+- 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-194705/ch04.mp3 (2.0 MB): bản sao gửi người chấm (qc-voice_20261205-194705); bản gốc còn
+- 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-194705/ch05.mp3 (1.9 MB): bản sao gửi người chấm (qc-voice_20261205-194705); bản gốc còn
+- 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-194705/ch06.mp3 (2.2 MB): bản sao gửi người chấm (qc-voice_20261205-194705); bản gốc còn
+- 2026-12-05T19:49:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-194705/ch07.mp3 (2.4 MB): bản sao gửi người chấm (qc-voice_20261205-194705); bản gốc còn
+- 2026-12-05T19:49:37 prune.py: đã dọn 24 file, giải phóng 0.03 GB
