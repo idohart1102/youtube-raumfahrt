@@ -39,7 +39,7 @@ def cmd_add(a):
         ext = DIRECT.search(a.url).group(1).lower()
         out = raw / f'{a.id}-{slug(a.title)}.{ext}'
         if not out.exists():
-            urllib.request.urlretrieve(a.url, out)
+            fetch(a.url, out)
     else:
         tpl = str(raw / f'{a.id}-{slug(a.title)}.%(ext)s')
         subprocess.run(['yt-dlp', '-f', 'bv*[height<=1080]+ba/b[height<=1080]/b', '--merge-output-format', 'mp4',
@@ -65,7 +65,7 @@ def cmd_refetch(a):
             continue
         out.parent.mkdir(parents=True, exist_ok=True)
         if DIRECT.search(f['url']):
-            urllib.request.urlretrieve(f['url'], out)
+            fetch(f['url'], out)
         else:
             subprocess.run(['yt-dlp', '-f', 'bv*[height<=1080]+ba/b[height<=1080]/b', '--merge-output-format', 'mp4',
                             '-o', str(out), f['url']], check=True)
@@ -87,6 +87,17 @@ def cmd_probe(a):
     prune.auto(ep, 'tu-lieu')
 
 
+def fetch(url, out):
+    """Tải có User-Agent (sổ lỗi 32: Wikimedia Commons trả 403 với urllib mặc định)."""
+    req = urllib.request.Request(url, headers={'User-Agent': 'Raumzeugen-archive-fetch/1.0 (documentary research; python-urllib)'})
+    with urllib.request.urlopen(req, timeout=600) as r, open(out, 'wb') as f:
+        while True:
+            b = r.read(1 << 20)
+            if not b:
+                break
+            f.write(b)
+
+
 def cmd_preview(a):
     ep = rz.episode_dir(a.episode)
     f = rz.load_yaml(ep / 'footage.yaml')[a.id]
@@ -96,9 +107,19 @@ def cmd_preview(a):
     n = max(1, int(rz.duration(p) // 20))
     cols = 6
     rows = (n + cols - 1) // cols
-    rz.ff('-i', p, '-vf', f"fps=1/20,scale=320:-2,drawtext=fontfile={rz.CORE / 'remotion/public/fonts/IBMPlexMono-Bold.ttf'}:"
-          "text='%{pts\\:hms}':x=6:y=6:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6,"
+    # sổ lỗi 31: ffmpeg của máy thiếu drawtext (không freetype): ghép ô bằng ffmpeg, in mốc giờ bằng PIL
+    rz.ff('-i', p, '-vf', f'fps=1/20,scale=320:180:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=320:180:-1:-1,'
           f'tile={cols}x{rows}', '-frames:v', 1, out)
+    from PIL import Image, ImageDraw, ImageFont  # noqa: PLC0415
+    im = Image.open(out).convert('RGB')
+    d = ImageDraw.Draw(im)
+    fnt = ImageFont.truetype(str(rz.CORE / 'remotion/public/fonts/IBMPlexMono-Bold.ttf'), 16)
+    for k in range(n):
+        t = k * 20
+        x, y = (k % cols) * 320 + 6, (k // cols) * 180 + 6
+        d.rectangle((x - 2, y - 2, x + 78, y + 18), fill=(0, 0, 0))
+        d.text((x, y), f'{t // 3600}:{t // 60 % 60:02d}:{t % 60:02d}', font=fnt, fill=(255, 255, 255))
+    im.save(out, quality=88)
     print(out)
 
 
