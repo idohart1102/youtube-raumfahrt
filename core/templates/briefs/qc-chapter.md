@@ -8,7 +8,7 @@ Chấm và ghi theo mốc giây trong chương:
 3. Chữ trên hình: tên chương, thẻ, nhãn thời điểm đúng chỗ (từ E002 không có nhãn Symbolbild hay nhãn ảnh minh họa, không có chữ báo AI; thấy là lỗi). Hình đứng thay (stand_in trong kế hoạch): lời đoạn đó không được khẳng định hình là chính sự kiện; nếu có là lỗi, đọc được, không đè nhau, thẻ không chép lời.
 4. Chuyển động và điểm cắt: giật, khung đen, nhiễu băng, cảnh quá ngắn/quá dài, hai cảnh kề trùng hình.
 5. Sai thời đại hoặc sai vật mà người soi ảnh ghép bỏ sót.
-6. Đọc sai (tên, số, năm), lặp chữ, nuốt chữ.
+6. Đọc sai (tên, số, năm), lặp chữ, nuốt chữ. Tên có trong qa/lexicon_ok.md đã được duyệt cách đọc: KHÔNG chê lại cách đọc đó; chỉ báo khi nghe khác hẳn (sai từ, mất âm tiết, vỡ tiếng, lẫn tên khác).
 
 Định dạng: bảng | Mốc | Mức (nặng/nhẹ) | Lỗi | Cách sửa (đổi đoạn tư liệu, dời mốc, hạ nhạc x dB, tạo lại đoạn giọng ...) |.
 Thang điểm: docs/qc-checklist.md mục "Chương" (100 điểm). Dòng cuối đúng dạng KẾT LUẬN.

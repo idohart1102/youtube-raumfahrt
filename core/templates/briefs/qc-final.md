@@ -4,5 +4,6 @@ Có toàn bộ kịch bản, phiếu lời hứa và metadata trong TÀI LIỆU 
 Soi theo tờ luật mục "Chương và bản cuối": khớp hình với lời, lặp cảnh, lỗi đọc, nhịp (chỗ chùng, chỗ muốn tua), âm thanh,
 nhãn, sai thời đại, chữ đè nhau. Đoạn 3/3: kiểm thêm màn hình nguồn và 15-20 giây cuối không có chữ.
 Đoạn 1/3: kiểm thêm câu mở đặt người xem vào giữa cảnh. Từ E002, lời, chữ và nhãn trên hình không được có câu hay nhãn nào báo AI (hiến pháp 4.8); có là lỗi.
+Tên trong qa/lexicon_ok.md đã được duyệt cách đọc: không chê lại, chỉ báo khi nghe khác hẳn.
 Định dạng: bảng | Mốc (trong đoạn) | Mức | Lỗi | Cách sửa (cảnh/đoạn giọng cụ thể) |; rồi 3 điểm mạnh, 3 điểm yếu.
 Thang điểm docs/qc-checklist.md mục "Bản cuối" (100 điểm). Dòng cuối đúng dạng KẾT LUẬN.

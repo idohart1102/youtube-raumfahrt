@@ -233,7 +233,7 @@ def main():
             errors.append(f"{s['id']}: dài {en - st:.2f} s (mốc không tăng dần hoặc quá ngắn)")
         kind = s['kind']
         out = {'id': s['id'], 'ch': s.get('ch') or '', 'start': round(st, 3), 'end': round(en, 3), 'kind': kind}
-        for k in ('motion', 'caption', 'fadeIn'):
+        for k in ('motion', 'caption', 'fadeIn', 'anchor'):  # anchor {x,y} 0..1: vị trí khung ảnh tĩnh (giữ mặt người, plan_lint)
             if k in s:
                 out[k] = s[k]
         label = s.get('label')

@@ -1,0 +1,55 @@
+# Sổ tên đã nghe đạt (bộ máy bản 5, bước thử tên B6). Máy đọc file này; người chỉ thêm tay khi có bằng chứng nghe.
+# Một mục "đã nghe đạt" khi Neon High nghe câu thử (voice.py --audition, vai qc-lexicon) chấm ĐÚNG, hoặc khi đoạn giọng có tên đó
+# đã qua cổng giọng ĐẠT. "say" = chữ gửi TTS lúc nghe (giá trị trong core/lexicon.yaml; null = đọc chữ gốc, không có mục từ điển).
+# Đổi mục từ điển của một tên thì mục ở đây hết hiệu lực (say khác) và tên đó phải nghe lại.
+# Máy (gemini_run.py --role qc-lexicon) tự ghi thêm; mỗi mục ghi nguồn bằng chứng.
+terms:
+  # E002 Starfish Prime: bài thử 24 câu, Neon High (episodes/E002_starfish-prime-1962/qa/lexicon-test/nghe-v1..v3.md), cổng giọng v2 ĐẠT 98
+  Starfish Prime: {say: null, src: "E002 nghe-v1"}
+  Bluegill: {say: null, src: "E002 nghe-v1"}
+  AT&T: {say: null, src: "E002 nghe-v1"}
+  Andover: {say: null, src: "E002 nghe-v1"}
+  Maine: {say: null, src: "E002 nghe-v1"}
+  Conrad Longmire: {say: null, src: "E002 nghe-v1"}
+  Los Alamos: {say: null, src: "E002 nghe-v1"}
+  Christchurch: {say: null, src: "E002 nghe-v1"}
+  Fishbowl: {say: null, src: "E002 nghe-v1"}
+  Kingfish: {say: null, src: "E002 nghe-v1"}
+  Dominic: {say: null, src: "E002 nghe-v1"}
+  Johnston: {say: null, src: "E002 nghe-v1"}
+  Urraca: {say: null, src: "E002 nghe-v1"}
+  Telstar: {say: null, src: "E002 nghe-v1"}
+  Ariel 1: {say: null, src: "E002 nghe-v1"}
+  Hawaiis: {say: null, src: "E002 nghe-v3"}
+  Oahu: {say: null, src: "E002 nghe-v1"}
+  Cape Canaveral: {say: null, src: "E002 nghe-v1"}
+  Van-Allen-Gürtel: {say: null, src: "E002 nghe-v1"}
+  Karaganda: {say: null, src: "E002 nghe-v1"}
+  Astana: {say: null, src: "E002 nghe-v1"}
+  Almaty: {say: null, src: "E002 nghe-v1"}
+  live: {say: null, src: "E002 nghe-v1"}
+  Thor: {say: null, src: "E002 nghe-v1"}
+  TRAAC: {say: Träck, src: "E002 nghe-v2"}
+  Transit 4B: {say: Transit vier B, src: "E002 nghe-v4 trên đúng câu ch05_5"}
+  Kwajalein: {say: Kwadschalin, src: "E002 nghe-v2"}
+  Kauai: {say: Kau-a-i, src: "E002 nghe-v3"}
+  Samuel und Ruth Neff: {say: Sämjuel und Rut Neff, src: "E002 nghe-v3, cổng giọng v2 ĐẠT"}
+  # E001 Apollo 8: tên đã qua cổng giọng ĐẠT (qc-voice v8-v11) và chấm chương; bài thử giọng 2026-12-04 (docs/voice-konrad.md)
+  Houston: {say: Hiuston, src: "E001 nghe mù Neon High + qc-voice v8 ĐẠT"}
+  Houstoner Zeit: {say: Ortszeit Hiuston, src: "E001 qc-voice ĐẠT"}
+  MIT: {say: Em-Ai-Ti, src: "E001 qc-voice v9 ĐẠT sau qc-chapter ch08 v5"}
+  Slayton: {say: Sleyton, src: "E001 qc-voice ĐẠT"}
+  Transearth: {say: Trans-Erth, src: "E001 qc-voice ĐẠT"}
+  Genesis: {say: Gehnesis, src: "E001 qc-voice ĐẠT"}
+  Laitin: {say: Leyton, src: "E001 qc-voice ĐẠT"}
+  LM-3: {say: El-Em-Drei, src: "E001 qc-voice ĐẠT"}
+  Michael Collins: {say: Maikel Kollins, src: "E001 qc-voice ĐẠT"}
+  Haise: {say: Hays, src: "bài thử giọng 2026-12-04"}
+  Swigert: {say: Swaigert, src: "bài thử giọng 2026-12-04"}
+  Lovell: {say: null, src: "bài thử giọng 2026-12-04, E001 qc-voice ĐẠT"}
+  Gene Kranz: {say: null, src: "bài thử giọng 2026-12-04"}
+  Saturn V: {say: Saturn Fünf, src: "E001 qc-voice ĐẠT"}
+  NASA: {say: null, src: "E001, E002 qc-voice ĐẠT"}
+  USA: {say: U-S-A, src: "E001 qc-voice ĐẠT"}
+  Yorktown: {say: Yorktaun, src: "nghiệm thu đợt 1 trên bản chép E001, qc-lexicon ĐẠT"}
+  Borman: {say: Bormen, src: "nghiệm thu đợt 1 trên bản chép E001, qc-lexicon ĐẠT"}

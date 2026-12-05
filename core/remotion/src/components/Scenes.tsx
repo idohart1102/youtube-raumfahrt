@@ -47,7 +47,8 @@ const Still: React.FC<P> = ({scene, d}) => {
     <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
       <Img
         src={staticFile(scene.src!)}
-        style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${s}) translateX(${x}%)`, filter: LOOK.stillFilter}}
+        style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: scene.anchor ? `${scene.anchor.x * 100}% ${scene.anchor.y * 100}%` : '50% 50%',
+          transform: `scale(${s}) translateX(${x}%)`, filter: LOOK.stillFilter}}
       />
       <Vignette />
     </AbsoluteFill>

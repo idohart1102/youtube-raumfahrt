@@ -3,6 +3,15 @@
   .venv/bin/python core/scripts/voice.py E001                # tạo đoạn mới/đổi chữ, căn chữ, so, ghi qa/voice_check.md
   .venv/bin/python core/scripts/voice.py E001 --redo ch03_2  # tạo lại một đoạn (Neon High bắt lỗi đọc); tốn credit
   .venv/bin/python core/scripts/voice.py E001 --check-only   # chỉ căn chữ và so, không gọi TTS
+  .venv/bin/python core/scripts/voice.py E003 --audition     # THỬ TÊN trước khi tạo giọng cả tập (bộ máy bản 5, bước B6)
+  .venv/bin/python core/scripts/voice.py E003 --audition --terms "Kwajalein,Kauai"   # chỉ thử các tên này
+
+Thử tên (từ E003, config voice.audition_from): Opus ghi tên lạ (người, nơi, tàu, từ tiếng Anh) vào qa/lexicon-test/terms.txt,
+mỗi dòng một tên (file rỗng nếu không có; máy gợi ý ở qa/lexicon-test/goi-y.md). Máy lấy thêm khóa từ điển, viết tắt, chữ trộn số.
+Tên chưa có trong core/lexicon-heard.yaml (hoặc đã đổi mục từ điển) thì: mỗi tên một câu của kịch bản → TTS từng câu → nối thành
+qa/lexicon-test/v<N>/thu.mp3 → Neon High nghe mù (gemini_run.py --role qc-lexicon, máy tự gọi) → tên ĐÚNG vào sổ đã nghe.
+Tên SAI: sửa core/lexicon.yaml theo đề xuất rồi chạy lại --audition (chỉ thử tên còn thiếu). Còn tên chưa nghe đạt thì
+voice.py không tạo giọng cả tập (trừ --skip-audition "lý do", ghi log.md).
 
 - Mỗi đoạn (seg) của script.de.md là một lượt TTS (cắt ở [KAPITEL], [O-TON], [PAUSE]). Chữ gửi TTS đã áp core/lexicon.yaml.
 - Cache theo băm (chữ + thông số giọng): đoạn không đổi thì không gọi lại TTS, không tốn credit.
@@ -104,11 +113,79 @@ def compare(expected: str, original: str, words: list[dict]):
     return matched / max(len(exp), 1), sus
 
 
+def audition_required(ep) -> bool:
+    m = re.match(r'E(\d{3})', ep.name)
+    return bool(m) and int(m.group(1)) >= int(rz.CFG['voice'].get('audition_from', 3))
+
+
+def audition(ep, terms_arg: str) -> None:
+    """Bước thử tên: TTS mỗi tên một câu, nối thành một file, Neon High nghe mù (vai qc-lexicon)."""
+    import names  # noqa: PLC0415
+    d = ep / 'qa' / 'lexicon-test'
+    d.mkdir(parents=True, exist_ok=True)
+    sug = names.suggestions(ep)
+    have = set(names.candidates(ep))
+    (d / 'goi-y.md').write_text('# Gợi ý tên lạ (máy, names.py) — Opus chép tên thật vào terms.txt\n\n'
+                                + ''.join(f'- {t}: {l}\n' for t, l in sug.items() if t not in have), encoding='utf-8')
+    cand = names.candidates(ep)
+    terms = [t.strip() for t in terms_arg.split(',') if t.strip()] if terms_arg else names.pending(ep)
+    if not terms:
+        print('không còn tên nào cần thử (mọi tên đã có trong core/lexicon-heard.yaml đúng cách đọc hiện tại)')
+        return
+    lex = rz.load_lexicon()
+    v = rz.CFG['voice']
+    n = 1 + len(list(d.glob('mau-v*.json')))
+    vd = d / f'v{n}'
+    vd.mkdir(exist_ok=True)
+    items, chars, t = [], 0, 0.0
+    GAP = 1.2
+    parts = []
+    for k, term in enumerate(terms, 1):
+        sent = cand.get(term) or next((l for l in names.spoken_lines(ep) if term in l), term)
+        say = rz.tts_text(sent, lex)
+        out = vd / f'{k:02d}.mp3'
+        tts(say, out, v)
+        chars += len(say)
+        dur = rz.duration(out)
+        items.append({'n': k, 'term': term, 'sentence': sent, 'sent_to_tts': say, 'lexicon': names.say_of(term),
+                      'start': round(t, 1), 'end': round(t + dur, 1)})
+        parts.append(out)
+        t += dur + GAP
+    ins, fl = [], []
+    for k, p in enumerate(parts):  # mỗi câu + 1,2 giây lặng; đưa về cùng định dạng rồi nối
+        ins += ['-i', p]
+        fl.append(f'[{k}:a]aresample=44100,aformat=channel_layouts=mono,apad=pad_dur={GAP}[a{k}]')
+    fl.append(''.join(f'[a{k}]' for k in range(len(parts))) + f'concat=n={len(parts)}:v=0:a=1[o]')
+    rz.ff(*ins, '-filter_complex', ';'.join(fl), '-map', '[o]', '-c:a', 'libmp3lame', '-b:a', '128k', vd / 'thu.mp3')
+    for p in vd.glob('*.mp3'):  # luật cứng 13: giữ file nối để nghe, xóa từng câu lẻ
+        if p.name != 'thu.mp3':
+            p.unlink()
+    rz.save_json(d / f'mau-v{n}.json', items)
+    rz.save_json(d / 'mau.json', {'round': n, 'items': items, 'audio': f'v{n}/thu.mp3'})
+    st = rz.status(ep)
+    cost = st.get('cost') or {}
+    cost['tts_chars'] = int(cost.get('tts_chars') or 0) + chars
+    rz.set_status(ep, cost=cost)
+    rz.log(ep, f'thử tên lượt {n}: {len(items)} tên ({", ".join(terms)}), {chars} ký tự TTS')
+    print(f'thử tên lượt {n}: {len(items)} tên, {chars} ký tự → {vd / "thu.mp3"}; gọi Neon High nghe (qc-lexicon)')
+    r = subprocess.run([sys.executable, str(rz.CORE / 'scripts' / 'gemini_run.py'), '--role', 'qc-lexicon', str(ep)])
+    if r.returncode:
+        sys.exit('qc-lexicon lỗi: xem qa/runs/qc-lexicon_*')
+    left = names.pending(ep) if not terms_arg else [x for x in terms if not names.is_heard(x)]
+    if left:
+        print(f'còn {len(left)} tên chưa đạt: {", ".join(left)} → sửa core/lexicon.yaml theo qa/qc-lexicon_v*.md rồi chạy lại --audition')
+    else:
+        print('mọi tên đã nghe đạt: chạy voice.py để tạo giọng cả tập')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('episode')
     ap.add_argument('--redo', default='', help='id đoạn, cách nhau dấu phẩy: tạo lại dù cache còn')
     ap.add_argument('--check-only', action='store_true')
+    ap.add_argument('--audition', action='store_true', help='thử tên lạ trước khi tạo giọng cả tập (Neon High nghe mù)')
+    ap.add_argument('--terms', default='', help='với --audition: chỉ thử các tên này (cách nhau dấu phẩy)')
+    ap.add_argument('--skip-audition', default='', help='lý do bỏ qua bước thử tên (ghi log.md); chỉ khi thật cần')
     a = ap.parse_args()
     ep = rz.episode_dir(a.episode)
     rz.guard(ep)
@@ -116,6 +193,18 @@ def main():
         ok, why = sigs.state(ep, 'script')
         if not ok:
             sys.exit(f'cổng kịch bản (Neon High) chưa ĐẠT ở bản hiện tại ({why}): chưa được tạo giọng (tốn credit)')
+    if a.audition:
+        return audition(ep, a.terms)
+    if not a.check_only and not a.redo and audition_required(ep):
+        import names  # noqa: PLC0415
+        if not (ep / 'qa' / 'lexicon-test' / 'terms.txt').exists() and not a.skip_audition:
+            sys.exit('chưa có qa/lexicon-test/terms.txt: Opus ghi tên lạ của kịch bản (mỗi dòng một tên; để rỗng nếu không có), '
+                     'rồi chạy voice.py --audition')
+        left = names.pending(ep)
+        if left and not a.skip_audition:
+            sys.exit(f'còn {len(left)} tên chưa nghe đạt ({", ".join(left[:12])}): chạy voice.py {rz.code_of(ep)} --audition trước')
+        if left:
+            rz.log(ep, f'bỏ qua thử tên cho {", ".join(left)}: {a.skip_audition}')
     sc = rz.parse_script((ep / 'script.de.md').read_text(encoding='utf-8'))
     v = rz.CFG['voice']
     lex = rz.load_lexicon()
