@@ -1,12 +1,4 @@
 {
- "s031": [
-  {
-   "end": "cuối",
-   "kind": "mờ hẳn so với phần giữa clip (out nét)",
-   "t": 13.13,
-   "shift": -0.7
-  }
- ],
  "s065": [
   {
    "end": "cuối",
@@ -23,18 +15,20 @@
    "shift": -0.7
   }
  ],
+ "s161a": [
+  {
+   "end": "đầu",
+   "kind": "mờ hẳn so với phần giữa clip (out nét)",
+   "t": 0.43,
+   "shift": 0.53
+  }
+ ],
  "s163": [
   {
    "end": "đầu",
    "kind": "mờ hẳn so với phần giữa clip (out nét)",
    "t": 0.43,
    "shift": 0.53
-  },
-  {
-   "end": "cuối",
-   "kind": "mờ hẳn so với phần giữa clip (out nét)",
-   "t": 3.33,
-   "shift": -0.4
   }
  ],
  "s194b": [

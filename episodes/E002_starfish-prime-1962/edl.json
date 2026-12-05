@@ -116,7 +116,7 @@
    "at": "ch00_3",
    "kind": "clip",
    "src": "F09",
-   "in": 14.0,
+   "in": 14.3,
    "year": 1962
   },
   {
@@ -132,37 +132,37 @@
    "id": "s017",
    "at": "ch00_4:Westliche",
    "kind": "clip",
-   "src": "F11",
-   "in": 0.5,
+   "src": "F16",
+   "in": 4.4,
    "year": 2026,
-   "stand_in": "moderne NASA-Visualisierung (2016/2017), keine Aufnahme des Ereignisses"
+   "stand_in": "NASA-Visualisierung, Stand Februar 2024"
+  },
+  {
+   "id": "s017b",
+   "at": "ch00_4:Russland",
+   "kind": "clip",
+   "src": "F14",
+   "in": 11.8,
+   "year": 2026,
+   "stand_in": "NASA-Visualisierung, Stand Februar 2024"
   },
   {
    "id": "s018",
    "at": "ch00_4:Moskau",
    "kind": "clip",
-   "src": "F13",
-   "in": 38.5,
+   "src": "F17",
+   "in": 1.0,
    "year": 2026,
-   "stand_in": "moderne NASA-Visualisierung (2016/2017), keine Aufnahme des Ereignisses"
+   "stand_in": "NASA-Visualisierung, Stand Februar 2024"
   },
   {
    "id": "s019",
    "at": "ch00_4:Doch",
    "kind": "clip",
-   "src": "F11",
-   "in": 13.0,
+   "src": "F08",
+   "in": 365.0,
    "year": 2026,
-   "stand_in": "moderne NASA-Visualisierung (2016/2017), keine Aufnahme des Ereignisses"
-  },
-  {
-   "id": "s020",
-   "at": "ch00_4:Die#3",
-   "kind": "clip",
-   "src": "F13",
-   "in": 50.0,
-   "year": 2026,
-   "stand_in": "moderne NASA-Visualisierung (2016/2017), keine Aufnahme des Ereignisses"
+   "stand_in": "Animation aus einem Lehrfilm der Defense Nuclear Agency (Jahr unklar), keine Aufnahme des Ereignisses"
   },
   {
    "id": "s021",
@@ -170,14 +170,6 @@
    "kind": "clip",
    "src": "F05",
    "in": 488.5,
-   "year": 1962
-  },
-  {
-   "id": "s022",
-   "at": "ch00_5",
-   "kind": "clip",
-   "src": "F01",
-   "in": 1.7,
    "year": 1962
   },
   {
@@ -209,7 +201,7 @@
    "at": "ch01_1:Ende",
    "kind": "clip",
    "src": "F07",
-   "in": 151.5,
+   "in": 152.5,
    "year": 1961,
    "stand_in": "Trickkarte aus dem US-Luftwaffenfilm 'Thor – The IRBM' (1959)"
   },
@@ -232,8 +224,18 @@
    "stand_in": "US-Bomber, Aufnahme 1962"
   },
   {
-   "id": "s031",
+   "id": "s029k",
    "at": "ch01_2",
+   "kind": "clip",
+   "src": "F10",
+   "in": 21.0,
+   "year": 1962,
+   "caption": "John F. Kennedy, Juli 1962",
+   "stand_in": "Kennedy-Pressekonferenz Juli 1962, nicht die Ankündigung im März 1962"
+  },
+  {
+   "id": "s031",
+   "at": "ch01_2:Wenn",
    "kind": "clip",
    "src": "F02",
    "in": 1113.4,
@@ -285,7 +287,7 @@
    "at": "ch01_3:Hier#2",
    "kind": "clip",
    "src": "F01",
-   "in": 14.5,
+   "in": 25.0,
    "year": 1962
   },
   {
@@ -293,7 +295,7 @@
    "at": "ch01_4",
    "kind": "clip",
    "src": "F01",
-   "in": 350.5,
+   "in": 352.0,
    "year": 1962
   },
   {
@@ -349,8 +351,8 @@
    "id": "s046",
    "at": "ch01_5:Doch",
    "kind": "clip",
-   "src": "F01",
-   "in": 1055.0,
+   "src": "F04",
+   "in": 846.0,
    "year": 1962
   },
   {
@@ -383,7 +385,7 @@
    "at": "ch02_1",
    "kind": "clip",
    "src": "F01",
-   "in": 58.9,
+   "in": 209.4,
    "year": 1962,
    "caption": "Johnston-Atoll, 1962"
   },
@@ -416,8 +418,8 @@
    "id": "s054",
    "at": "ch02_2",
    "kind": "clip",
-   "src": "F01",
-   "in": 209.4,
+   "src": "F02",
+   "in": 1344.8,
    "year": 1962
   },
   {
@@ -525,14 +527,6 @@
    "year": 1962
   },
   {
-   "id": "s068",
-   "at": "ch02_5",
-   "kind": "clip",
-   "src": "F01",
-   "in": 298.0,
-   "year": 1962
-  },
-  {
    "id": "s069",
    "at": "ch02_5:Diesmal",
    "kind": "clip",
@@ -553,8 +547,8 @@
    "id": "s074",
    "at": "ch02_5:Wieder",
    "kind": "clip",
-   "src": "F04",
-   "in": 424.5,
+   "src": "F01",
+   "in": 1031.8,
    "year": 1962
   },
   {
@@ -665,25 +659,24 @@
    "id": "s092",
    "at": "ch03_1:Dreizehn",
    "kind": "clip",
-   "src": "F01",
-   "in": 421.0,
+   "src": "F05",
+   "in": 227.9,
    "year": 1962
   },
   {
-   "id": "s093",
-   "at": "ch03_1:Rund",
+   "id": "s092z",
+   "at": "ch03_1:zündet",
    "kind": "clip",
-   "src": "F08",
-   "in": 360.0,
-   "year": 1962,
-   "stand_in": "Animation aus einem Lehrfilm der Defense Nuclear Agency (Jahr unklar), keine Aufnahme des Ereignisses"
+   "src": "F04",
+   "in": 859.0,
+   "year": 1962
   },
   {
    "id": "s094",
    "at": "ch03_2",
    "kind": "clip",
    "src": "F05",
-   "in": 641.0,
+   "in": 645.5,
    "year": 1962
   },
   {
@@ -691,7 +684,7 @@
    "at": "ch03_2:Ein#2",
    "kind": "clip",
    "src": "F05",
-   "in": 646.2,
+   "in": 650.6,
    "year": 1962
   },
   {
@@ -699,7 +692,7 @@
    "at": "ch03_2:Dann",
    "kind": "clip",
    "src": "F05",
-   "in": 651.5,
+   "in": 655.0,
    "year": 1962
   },
   {
@@ -708,14 +701,6 @@
    "kind": "clip",
    "src": "F05",
    "in": 658.0,
-   "year": 1962
-  },
-  {
-   "id": "s098",
-   "at": "ch03_3",
-   "kind": "clip",
-   "src": "F01",
-   "in": 1194.4,
    "year": 1962
   },
   {
@@ -764,16 +749,8 @@
    "id": "s104",
    "at": "ch03_4",
    "kind": "clip",
-   "src": "F05",
-   "in": 666.0,
-   "year": 1962
-  },
-  {
-   "id": "s105",
-   "at": "ch03_4:In",
-   "kind": "clip",
-   "src": "F08",
-   "in": 1003.0,
+   "src": "F12",
+   "in": 785.0,
    "year": 1962,
    "stand_in": "Animation aus einem Lehrfilm der Defense Nuclear Agency (Jahr unklar), keine Aufnahme des Ereignisses"
   },
@@ -798,7 +775,7 @@
    "at": "ch03_5",
    "kind": "clip",
    "src": "F08",
-   "in": 893.63,
+   "in": 580.0,
    "year": 1962,
    "stand_in": "Animation aus einem Lehrfilm der Defense Nuclear Agency (Jahr unklar), keine Aufnahme des Ereignisses"
   },
@@ -807,7 +784,7 @@
    "at": "ch03_5:Stellt",
    "kind": "clip",
    "src": "F08",
-   "in": 1013.0,
+   "in": 1013.2,
    "year": 1962,
    "stand_in": "Animation aus einem Lehrfilm der Defense Nuclear Agency (Jahr unklar), keine Aufnahme des Ereignisses"
   },
@@ -858,10 +835,10 @@
    "id": "s119",
    "at": "ch04_1:Das",
    "kind": "clip",
-   "src": "F01",
-   "in": 1242.5,
+   "src": "F07",
+   "in": 739.5,
    "year": 1962,
-   "stand_in": "US-Messgerät 1962, nicht das Fotometer der Neffs"
+   "stand_in": "Kontrollraum Cape Canaveral 1958, nicht die Station der Neffs"
   },
   {
    "id": "s120",
@@ -912,10 +889,11 @@
    "id": "s125",
    "at": "ch04_2:Die#2",
    "kind": "clip",
-   "src": "F02",
-   "in": 1258.1,
+   "src": "F05",
+   "in": 605.0,
    "year": 1962,
-   "stand_in": "US-Flugzeug 1962, nicht die neuseeländische Luftwaffe"
+   "stand_in": "Leuchten über Samoa, Starfish-Nacht 1962",
+   "reuse_ok": "dHash trùng giả: khung sáng/tối gần đồng màu từ phim khác, Opus đã xem ảnh ghép, không phải bản sao cùng cuộn"
   },
   {
    "id": "s126",
@@ -958,8 +936,9 @@
    "at": "ch04_3:Auch",
    "kind": "clip",
    "src": "F05",
-   "in": 456.0,
-   "year": 1962
+   "in": 458.0,
+   "year": 1962,
+   "reuse_ok": "dHash trùng giả: khung sáng/tối gần đồng màu từ phim khác, Opus đã xem ảnh ghép, không phải bản sao cùng cuộn"
   },
   {
    "id": "s131",
@@ -984,15 +963,6 @@
    "at": "ch04_4",
    "kind": "clip",
    "src": "F08",
-   "in": 909.5,
-   "year": 1962,
-   "stand_in": "Animation aus einem Lehrfilm der Defense Nuclear Agency (Jahr unklar), keine Aufnahme des Ereignisses"
-  },
-  {
-   "id": "s134",
-   "at": "ch04_4:Unzählige",
-   "kind": "clip",
-   "src": "F08",
    "in": 973.0,
    "year": 1962,
    "stand_in": "Animation aus einem Lehrfilm der Defense Nuclear Agency (Jahr unklar), keine Aufnahme des Ereignisses"
@@ -1013,6 +983,15 @@
    "src": "F01",
    "in": 1143.6,
    "year": 1962
+  },
+  {
+   "id": "s137u",
+   "at": "ch04_4:Und#4",
+   "kind": "clip",
+   "src": "F12",
+   "in": 530.0,
+   "year": 1962,
+   "stand_in": "Animation aus einem Lehrfilm der Defense Nuclear Agency (Jahr unklar), keine Aufnahme des Ereignisses"
   },
   {
    "id": "s138",
@@ -1037,14 +1016,6 @@
    "kind": "clip",
    "src": "F01",
    "in": 714.1,
-   "year": 1962
-  },
-  {
-   "id": "s141",
-   "at": "ch04_5:Sie",
-   "kind": "clip",
-   "src": "F01",
-   "in": 1004.7,
    "year": 1962
   },
   {
@@ -1101,7 +1072,7 @@
    "at": "ch05_1:Sein",
    "kind": "clip",
    "src": "F10",
-   "in": 40.5,
+   "in": 40.3,
    "year": 1962
   },
   {
@@ -1117,7 +1088,7 @@
    "at": "ch05_2:Bedeckt",
    "kind": "clip",
    "src": "F09",
-   "in": 26.6,
+   "in": 25.3,
    "year": 1962
   },
   {
@@ -1149,7 +1120,7 @@
    "at": "ch05_2:Und",
    "kind": "clip",
    "src": "F10",
-   "in": 44.0,
+   "in": 43.2,
    "year": 1962
   },
   {
@@ -1157,7 +1128,7 @@
    "at": "ch05_2:Fernsehen",
    "kind": "clip",
    "src": "F09",
-   "in": 155.0,
+   "in": 158.0,
    "year": 1962
   },
   {
@@ -1173,7 +1144,7 @@
    "at": "ch05_3:Zum",
    "kind": "clip",
    "src": "F09",
-   "in": 172.0,
+   "in": 166.5,
    "year": 1962,
    "caption": "Telstar-Testbild, Juli 1962"
   },
@@ -1199,17 +1170,17 @@
    "at": "ch05_3:Der",
    "kind": "clip",
    "src": "F10",
-   "in": 27.0,
+   "in": 31.5,
    "year": 1962
   },
   {
-   "id": "s161",
+   "id": "s161a",
    "at": "ch05_4",
    "kind": "clip",
-   "src": "F09",
-   "in": 4.0,
+   "src": "F08",
+   "in": 912.0,
    "year": 1962,
-   "stand_in": "Telstar-Animation 1962"
+   "stand_in": "Animation aus einem Lehrfilm der Defense Nuclear Agency (Jahr unklar), keine Aufnahme des Ereignisses"
   },
   {
    "id": "s163",
@@ -1222,59 +1193,40 @@
    "caption": "Telstar, Juli 1962"
   },
   {
-   "id": "s164",
-   "at": "ch05_4:Am",
-   "kind": "clip",
-   "src": "F09",
-   "in": 135.0,
-   "year": 1962,
-   "caption": "Andover, Juli 1962"
-  },
-  {
    "id": "s165",
    "at": "ch05_4:Die",
    "kind": "clip",
-   "src": "F09",
-   "in": 22.7,
+   "src": "F01",
+   "in": 1156.0,
    "year": 1962,
-   "caption": "Bau von Telstar, 1962",
-   "stand_in": "Bau von Telstar 1962, nicht die Reparatur im Dezember"
+   "stand_in": "US-Techniker 1962, nicht das Telstar-Team"
   },
   {
    "id": "s166",
    "at": "ch05_4:Doch",
    "kind": "clip",
-   "src": "F12",
-   "in": 540.0,
+   "src": "F09",
+   "in": 3.9,
    "year": 1963,
-   "stand_in": "Animation aus einem Lehrfilm der Defense Nuclear Agency (Jahr unklar), keine Aufnahme des Ereignisses"
+   "stand_in": "Telstar-Animation 1962"
   },
   {
-   "id": "s167",
+   "id": "s167t",
    "at": "ch05_4:Nach",
-   "kind": "clip",
-   "src": "F12",
-   "in": 600.0,
+   "kind": "still",
+   "src": "I08",
+   "motion": "in",
    "year": 1963,
-   "stand_in": "Animation aus einem Lehrfilm der Defense Nuclear Agency (Jahr unklar), keine Aufnahme des Ereignisses"
+   "stand_in": "Telstar, Aufnahme 1962"
   },
   {
    "id": "s168",
    "at": "ch05_5",
-   "kind": "clip",
-   "src": "F12",
-   "in": 560.0,
+   "kind": "still",
+   "src": "I07",
    "year": 1962,
-   "stand_in": "Animation aus einem Lehrfilm der Defense Nuclear Agency (Jahr unklar), keine Aufnahme des Ereignisses"
-  },
-  {
-   "id": "s169",
-   "at": "ch05_5:In",
-   "kind": "clip",
-   "src": "F12",
-   "in": 590.0,
-   "year": 1962,
-   "stand_in": "Animation aus einem Lehrfilm der Defense Nuclear Agency (Jahr unklar), keine Aufnahme des Ereignisses"
+   "motion": "in",
+   "stand_in": "Zeichnung von Transit 4B und TRAAC im Orbit (US-Energieministerium, um 1961), nicht alle ausgefallenen Satelliten"
   },
   {
    "id": "s171",
@@ -1283,6 +1235,16 @@
    "src": "I03",
    "motion": "in",
    "year": 1962
+  },
+  {
+   "id": "s172t",
+   "at": "ch05_5:Und",
+   "kind": "still",
+   "src": "I06",
+   "motion": "out",
+   "year": 1962,
+   "stand_in": "Transit 4B mit TRAAC vor dem Start, 1961",
+   "caption": "Transit 4B und TRAAC, 1961"
   },
   {
    "id": "s173",
@@ -1298,7 +1260,7 @@
    "at": "ch06_1",
    "kind": "clip",
    "src": "F04",
-   "in": 130.0,
+   "in": 77.0,
    "year": 1962
   },
   {
@@ -1381,15 +1343,6 @@
    "src": "F01",
    "in": 1038.8,
    "year": 1962
-  },
-  {
-   "id": "s187",
-   "at": "ch06_2:Man",
-   "kind": "clip",
-   "src": "F12",
-   "in": 680.0,
-   "year": 1962,
-   "stand_in": "Animation aus einem Lehrfilm der Defense Nuclear Agency (Jahr unklar), keine Aufnahme des Ereignisses"
   },
   {
    "id": "s188",
@@ -1481,10 +1434,10 @@
    "id": "s198",
    "at": "ch06_5:Sie",
    "kind": "clip",
-   "src": "F12",
-   "in": 125.0,
+   "src": "F07",
+   "in": 165.0,
    "year": 1962,
-   "stand_in": "Animation aus einem Lehrfilm der Defense Nuclear Agency (Jahr unklar), keine Aufnahme des Ereignisses"
+   "stand_in": "Trickkarte aus dem US-Luftwaffenfilm 'Thor – The IRBM' (1959)"
   },
   {
    "id": "s199",
@@ -1518,7 +1471,7 @@
    "at": "ch06_5:Aber",
    "kind": "clip",
    "src": "F08",
-   "in": 1149.87,
+   "in": 989.0,
    "year": 1962,
    "stand_in": "Animation aus einem Lehrfilm der Defense Nuclear Agency (Jahr unklar), keine Aufnahme des Ereignisses"
   },
@@ -1527,7 +1480,7 @@
    "at": "ch06_5:Auf",
    "kind": "clip",
    "src": "F08",
-   "in": 989.0,
+   "in": 1003.2,
    "year": 1962,
    "stand_in": "Animation aus einem Lehrfilm der Defense Nuclear Agency (Jahr unklar), keine Aufnahme des Ereignisses"
   },
@@ -1536,7 +1489,7 @@
    "at": "ch06_5:Tausend",
    "kind": "clip",
    "src": "F08",
-   "in": 1181.5,
+   "in": 996.0,
    "year": 1962,
    "stand_in": "Animation aus einem Lehrfilm der Defense Nuclear Agency (Jahr unklar), keine Aufnahme des Ereignisses"
   },
@@ -1544,28 +1497,28 @@
    "id": "s206",
    "at": "ch06_5:Wie",
    "kind": "clip",
-   "src": "F12",
-   "in": 212.0,
+   "src": "F01",
+   "in": 1055.0,
    "year": 1962,
-   "stand_in": "Animation aus einem Lehrfilm der Defense Nuclear Agency (Jahr unklar), keine Aufnahme des Ereignisses"
+   "stand_in": "US-Labor 1962, nicht die späteren Forscher"
   },
   {
    "id": "s207",
    "at": "ch06_6",
    "kind": "clip",
-   "src": "F01",
-   "in": 1012.0,
-   "year": 1962
+   "src": "F05",
+   "in": 219.6,
+   "year": 1962,
+   "stand_in": "Pazifik im Testgebiet, 1962"
   },
   {
-   "id": "s208",
+   "id": "s208b",
    "at": "ch06_6:Über",
    "kind": "clip",
    "src": "F08",
-   "in": 546.5,
+   "in": 965.5,
    "year": 1962,
-   "stand_in": "Animation aus einem Lehrfilm der Defense Nuclear Agency (Jahr unklar), keine Aufnahme des Ereignisses",
-   "reuse_ok": "dHash trùng giả: khung sáng/tối gần đồng màu từ phim khác, Opus đã xem ảnh ghép, không phải bản sao cùng cuộn"
+   "stand_in": "Animation aus einem Lehrfilm der Defense Nuclear Agency (Jahr unklar), keine Aufnahme des Ereignisses"
   },
   {
    "id": "s209",

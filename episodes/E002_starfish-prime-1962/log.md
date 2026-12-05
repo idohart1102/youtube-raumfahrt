@@ -163,3 +163,84 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-05T21:29:43 dọn media bị loại [clip-bo] build/public/clips/s091.mp4 (9.4 MB): cảnh s091 không còn trong kế hoạch
 - 2026-12-05T21:29:43 prune.py: đã dọn 2 file, giải phóng 0.01 GB
 - 2026-12-05T21:30:36 gỡ cờ dừng (thêm 1 lượt cho sheet): MrBeast duyệt: s247 là màn đen cuối tập theo thiết kế (vùng màn hình nguồn và màn hình kết), không phải lỗi hình; 223/224 cảnh ĐẠT
+- 2026-12-05T21:41:04 dọn media bị loại [chunk-cu] build/chunks/s020__final_69497e232f9f.mp4 (2.1 MB): cảnh s020 không còn trong kế hoạch
+- 2026-12-05T21:41:04 dọn media bị loại [chunk-cu] build/chunks/s022__final_f70d884a774b.mp4 (2.2 MB): cảnh s022 không còn trong kế hoạch
+- 2026-12-05T21:41:04 dọn media bị loại [clip-bo] build/public/clips/s020.json (0.0 MB): cảnh s020 không còn trong kế hoạch
+- 2026-12-05T21:41:04 dọn media bị loại [clip-bo] build/public/clips/s020.mp4 (2.9 MB): cảnh s020 không còn trong kế hoạch
+- 2026-12-05T21:41:04 dọn media bị loại [clip-bo] build/public/clips/s022.json (0.0 MB): cảnh s022 không còn trong kế hoạch
+- 2026-12-05T21:41:04 dọn media bị loại [clip-bo] build/public/clips/s022.mp4 (1.9 MB): cảnh s022 không còn trong kế hoạch
+- 2026-12-05T21:41:04 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261205-213541/audio.mp3 (1.7 MB): bản sao gửi người chấm (qc-chapter_ch00_20261205-213541); bản gốc còn
+- 2026-12-05T21:41:04 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261205-213541/video.mp4 (13.3 MB): bản sao gửi người chấm (qc-chapter_ch00_20261205-213541); bản gốc còn
+- 2026-12-05T21:41:04 prune.py: đã dọn 8 file, giải phóng 0.02 GB
+- 2026-12-05T21:41:53 gỡ cờ dừng (thêm 1 lượt cho sheet): Theo quyết định MrBeast 21:31 cho cùng cảnh: s247 là màn đen cuối tập theo thiết kế (màn hình nguồn và màn hình kết); máy chấm lại chỉ vì mốc dời 0,3 s sau khi sửa ch00 (sổ lỗi 49)
+- 2026-12-05T21:47:52 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261205-214159/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch01_20261205-214159); bản gốc còn
+- 2026-12-05T21:47:52 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261205-214159/video.mp4 (11.4 MB): bản sao gửi người chấm (qc-chapter_ch01_20261205-214159); bản gốc còn
+- 2026-12-05T21:47:52 prune.py: đã dọn 2 file, giải phóng 0.01 GB
+- 2026-12-05T21:48:36 gỡ cờ dừng (thêm 1 lượt cho sheet): Theo quyết định MrBeast 21:31: s247 là màn đen cuối tập theo thiết kế; máy gửi lại mỗi lần dựng ảnh ghép (sổ lỗi 49). Từ giờ sửa theo người chấm chương, không chấm lại ảnh ghép cho cảnh nhỏ
+- 2026-12-05T21:54:51 dọn media bị loại [chunk-cu] build/chunks/s068__final_14fd475ec6cd.mp4 (2.9 MB): cảnh s068 không còn trong kế hoạch
+- 2026-12-05T21:54:51 dọn media bị loại [clip-bo] build/public/clips/s068.json (0.0 MB): cảnh s068 không còn trong kế hoạch
+- 2026-12-05T21:54:51 dọn media bị loại [clip-bo] build/public/clips/s068.mp4 (2.9 MB): cảnh s068 không còn trong kế hoạch
+- 2026-12-05T21:54:51 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261205-214845/audio.mp3 (2.0 MB): bản sao gửi người chấm (qc-chapter_ch02_20261205-214845); bản gốc còn
+- 2026-12-05T21:54:51 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261205-214845/video.mp4 (18.0 MB): bản sao gửi người chấm (qc-chapter_ch02_20261205-214845); bản gốc còn
+- 2026-12-05T21:54:51 prune.py: đã dọn 5 file, giải phóng 0.03 GB
+- 2026-12-05T22:02:05 dọn media bị loại [chunk-cu] build/chunks/s093__final_9138217d2cdf.mp4 (3.7 MB): cảnh s093 không còn trong kế hoạch
+- 2026-12-05T22:02:05 dọn media bị loại [chunk-cu] build/chunks/s105__final_371b1ab7609f.mp4 (8.6 MB): cảnh s105 không còn trong kế hoạch
+- 2026-12-05T22:02:05 dọn media bị loại [clip-bo] build/public/clips/s093.json (0.0 MB): cảnh s093 không còn trong kế hoạch
+- 2026-12-05T22:02:05 dọn media bị loại [clip-bo] build/public/clips/s093.mp4 (1.2 MB): cảnh s093 không còn trong kế hoạch
+- 2026-12-05T22:02:05 dọn media bị loại [clip-bo] build/public/clips/s105.json (0.0 MB): cảnh s105 không còn trong kế hoạch
+- 2026-12-05T22:02:05 dọn media bị loại [clip-bo] build/public/clips/s105.mp4 (4.3 MB): cảnh s105 không còn trong kế hoạch
+- 2026-12-05T22:02:05 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261205-215629/audio.mp3 (2.1 MB): bản sao gửi người chấm (qc-chapter_ch03_20261205-215629); bản gốc còn
+- 2026-12-05T22:02:05 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261205-215629/video.mp4 (14.3 MB): bản sao gửi người chấm (qc-chapter_ch03_20261205-215629); bản gốc còn
+- 2026-12-05T22:02:05 prune.py: đã dọn 8 file, giải phóng 0.03 GB
+- 2026-12-05T22:09:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261205-220615/audio.mp3 (2.0 MB): bản sao gửi người chấm (qc-chapter_ch04_20261205-220615); bản gốc còn
+- 2026-12-05T22:09:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261205-220615/video.mp4 (13.6 MB): bản sao gửi người chấm (qc-chapter_ch04_20261205-220615); bản gốc còn
+- 2026-12-05T22:09:13 prune.py: đã dọn 2 file, giải phóng 0.02 GB
+- 2026-12-05T22:12:24 dọn media bị loại [chunk-cu] build/chunks/s134__final_d0949ba6bf31.mp4 (3.3 MB): cảnh s134 không còn trong kế hoạch
+- 2026-12-05T22:12:24 dọn media bị loại [clip-bo] build/public/clips/s134.json (0.0 MB): cảnh s134 không còn trong kế hoạch
+- 2026-12-05T22:12:24 dọn media bị loại [clip-bo] build/public/clips/s134.mp4 (1.2 MB): cảnh s134 không còn trong kế hoạch
+- 2026-12-05T22:12:24 prune.py: đã dọn 3 file, giải phóng 0.00 GB
+- 2026-12-05T22:16:39 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261205-221229/audio.mp3 (2.0 MB): bản sao gửi người chấm (qc-chapter_ch05_20261205-221229); bản gốc còn
+- 2026-12-05T22:16:39 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261205-221229/video.mp4 (17.4 MB): bản sao gửi người chấm (qc-chapter_ch05_20261205-221229); bản gốc còn
+- 2026-12-05T22:16:39 prune.py: đã dọn 2 file, giải phóng 0.02 GB
+- 2026-12-05T22:19:44 dọn media bị loại [chunk-cu] build/chunks/s164__final_6ed22a7168bd.mp4 (3.5 MB): cảnh s164 không còn trong kế hoạch
+- 2026-12-05T22:19:44 dọn media bị loại [chunk-cu] build/chunks/s167__final_39e0d9ef7b7b.mp4 (5.0 MB): cảnh s167 không còn trong kế hoạch
+- 2026-12-05T22:19:44 dọn media bị loại [chunk-cu] build/chunks/s169__final_36dc95fe0e32.mp4 (8.1 MB): cảnh s169 không còn trong kế hoạch
+- 2026-12-05T22:19:44 dọn media bị loại [clip-bo] build/public/clips/s164.json (0.0 MB): cảnh s164 không còn trong kế hoạch
+- 2026-12-05T22:19:44 dọn media bị loại [clip-bo] build/public/clips/s164.mp4 (8.8 MB): cảnh s164 không còn trong kế hoạch
+- 2026-12-05T22:19:44 dọn media bị loại [clip-bo] build/public/clips/s167.json (0.0 MB): cảnh s167 không còn trong kế hoạch
+- 2026-12-05T22:19:44 dọn media bị loại [clip-bo] build/public/clips/s167.mp4 (1.7 MB): cảnh s167 không còn trong kế hoạch
+- 2026-12-05T22:19:44 dọn media bị loại [clip-bo] build/public/clips/s169.json (0.0 MB): cảnh s169 không còn trong kế hoạch
+- 2026-12-05T22:19:44 dọn media bị loại [clip-bo] build/public/clips/s169.mp4 (2.7 MB): cảnh s169 không còn trong kế hoạch
+- 2026-12-05T22:19:44 prune.py: đã dọn 9 file, giải phóng 0.03 GB
+- 2026-12-05T22:26:50 dọn media bị loại [chunk-cu] build/chunks/s187__final_45a1865518a6.mp4 (4.0 MB): cảnh s187 không còn trong kế hoạch
+- 2026-12-05T22:26:50 dọn media bị loại [clip-bo] build/public/clips/s187.json (0.0 MB): cảnh s187 không còn trong kế hoạch
+- 2026-12-05T22:26:50 dọn media bị loại [clip-bo] build/public/clips/s187.mp4 (2.2 MB): cảnh s187 không còn trong kế hoạch
+- 2026-12-05T22:26:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261205-222045/audio.mp3 (2.2 MB): bản sao gửi người chấm (qc-chapter_ch06_20261205-222045); bản gốc còn
+- 2026-12-05T22:26:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261205-222045/video.mp4 (15.3 MB): bản sao gửi người chấm (qc-chapter_ch06_20261205-222045); bản gốc còn
+- 2026-12-05T22:26:50 prune.py: đã dọn 5 file, giải phóng 0.02 GB
+- 2026-12-05T22:29:43 dọn media bị loại [chunk-cu] build/chunks/s098__final_b318be4a27d3.mp4 (7.1 MB): cảnh s098 không còn trong kế hoạch
+- 2026-12-05T22:29:43 dọn media bị loại [chunk-cu] build/chunks/s141__final_6fe096272714.mp4 (5.8 MB): cảnh s141 không còn trong kế hoạch
+- 2026-12-05T22:29:43 dọn media bị loại [chunk-cu] build/chunks/s161__final_1e3e1ee7fac0.mp4 (8.0 MB): cảnh s161 không còn trong kế hoạch
+- 2026-12-05T22:29:43 dọn media bị loại [clip-bo] build/public/clips/s073n.json (0.0 MB): cảnh s073n không còn trong kế hoạch
+- 2026-12-05T22:29:43 dọn media bị loại [clip-bo] build/public/clips/s073n.mp4 (2.0 MB): cảnh s073n không còn trong kế hoạch
+- 2026-12-05T22:29:43 dọn media bị loại [clip-bo] build/public/clips/s088m.json (0.0 MB): cảnh s088m không còn trong kế hoạch
+- 2026-12-05T22:29:43 dọn media bị loại [clip-bo] build/public/clips/s088m.mp4 (8.0 MB): cảnh s088m không còn trong kế hoạch
+- 2026-12-05T22:29:43 dọn media bị loại [clip-bo] build/public/clips/s098.json (0.0 MB): cảnh s098 không còn trong kế hoạch
+- 2026-12-05T22:29:43 dọn media bị loại [clip-bo] build/public/clips/s098.mp4 (3.7 MB): cảnh s098 không còn trong kế hoạch
+- 2026-12-05T22:29:43 dọn media bị loại [clip-bo] build/public/clips/s141.json (0.0 MB): cảnh s141 không còn trong kế hoạch
+- 2026-12-05T22:29:43 dọn media bị loại [clip-bo] build/public/clips/s141.mp4 (4.8 MB): cảnh s141 không còn trong kế hoạch
+- 2026-12-05T22:29:43 dọn media bị loại [clip-bo] build/public/clips/s161.json (0.0 MB): cảnh s161 không còn trong kế hoạch
+- 2026-12-05T22:29:43 dọn media bị loại [clip-bo] build/public/clips/s161.mp4 (2.6 MB): cảnh s161 không còn trong kế hoạch
+- 2026-12-05T22:29:43 prune.py: đã dọn 13 file, giải phóng 0.04 GB
+- 2026-12-05T22:30:34 dọn media bị loại [clip-bo] build/public/clips/s072n.json (0.0 MB): cảnh s072n không còn trong kế hoạch
+- 2026-12-05T22:30:34 dọn media bị loại [clip-bo] build/public/clips/s072n.mp4 (1.4 MB): cảnh s072n không còn trong kế hoạch
+- 2026-12-05T22:30:34 prune.py: đã dọn 2 file, giải phóng 0.00 GB
+- 2026-12-05T22:31:21 gỡ cờ dừng (thêm 1 lượt cho sheet): Theo quyết định MrBeast 21:31: s247 là màn đen cuối tập theo thiết kế, máy gửi lại mỗi lần dựng ảnh ghép (sổ lỗi 49)
+- 2026-12-05T22:32:25 dọn media bị loại [chunk-cu] build/chunks/s208__final_5ad14bd4d828.mp4 (5.4 MB): cảnh s208 không còn trong kế hoạch
+- 2026-12-05T22:32:25 dọn media bị loại [clip-bo] build/public/clips/s208.json (0.0 MB): cảnh s208 không còn trong kế hoạch
+- 2026-12-05T22:32:25 dọn media bị loại [clip-bo] build/public/clips/s208.mp4 (2.8 MB): cảnh s208 không còn trong kế hoạch
+- 2026-12-05T22:32:25 prune.py: đã dọn 3 file, giải phóng 0.01 GB
+- 2026-12-05T22:32:58 gỡ cờ dừng (thêm 1 lượt cho sheet): s247 theo quyết định MrBeast 21:31 (màn đen cuối theo thiết kế); s029k và s163 có caption thời điểm hiện khi render, ảnh ghép không vẽ caption (ghi asset_override.md)
+- 2026-12-05T22:35:18 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261205-223342/audio.mp3 (1.7 MB): bản sao gửi người chấm (qc-chapter_ch00_20261205-223342); bản gốc còn
+- 2026-12-05T22:35:18 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261205-223342/video.mp4 (13.3 MB): bản sao gửi người chấm (qc-chapter_ch00_20261205-223342); bản gốc còn
+- 2026-12-05T22:35:18 prune.py: đã dọn 2 file, giải phóng 0.01 GB

@@ -133,7 +133,7 @@ F11:
   credit: NASA Goddard
   year: 2017
   kind: video
-  crop: 'iw:ih:0:0'  # nền vũ trụ đen làm cropdetect cắt nhầm vào cụm chấm (E002 ảnh ghép lượt 2)
+  crop: iw:ih:0:0
   death_audio: false
 F13:
   file: media/raw/F13-NASA-Supercharging-the-Radiation-Belts.mp4
@@ -187,7 +187,7 @@ F14:
   credit: NASA SVS
   year: 2024
   kind: video
-  crop: 'iw:ih:0:0'  # nền vũ trụ đen làm cropdetect cắt nhầm vào cụm chấm (E002 ảnh ghép lượt 2)
+  crop: iw:ih:0:0
   death_audio: false
 F15:
   file: media/raw/F15-SVS5258-starlink.webm
@@ -200,7 +200,7 @@ F15:
   credit: NASA SVS
   year: 2024
   kind: video
-  crop: 'iw:ih:0:0'  # nền vũ trụ đen làm cropdetect cắt nhầm vào cụm chấm (E002 ảnh ghép lượt 2)
+  crop: iw:ih:0:0
   death_audio: false
 F16:
   file: media/raw/F16-SVS5258-all-trackable-closer.webm
@@ -213,7 +213,7 @@ F16:
   credit: NASA SVS
   year: 2024
   kind: video
-  crop: 'iw:ih:0:0'  # nền vũ trụ đen làm cropdetect cắt nhầm vào cụm chấm (E002 ảnh ghép lượt 2)
+  crop: iw:ih:0:0
   death_audio: false
 F17:
   file: media/raw/F17-SVS5258-all-trackable.webm
@@ -226,7 +226,7 @@ F17:
   credit: NASA SVS
   year: 2024
   kind: video
-  crop: 'iw:ih:0:0'  # nền vũ trụ đen làm cropdetect cắt nhầm vào cụm chấm (E002 ảnh ghép lượt 2)
+  crop: iw:ih:0:0
   death_audio: false
 I04:
   file: media/raw/I04-Kennedy-address-Test-Ban-Treaty-26-July-1963.jpg
@@ -247,4 +247,34 @@ I05:
   credit: Post der UdSSR (1963)
   year: 1963
   kind: doc
+  death_audio: false
+I06:
+  file: media/raw/I06-TRAAC-Transit-4B-USN-710980.jpg
+  title: TRAAC Transit 4B USN 710980
+  archive: Wikimedia Commons / National Museum of the U.S. Navy
+  url: https://upload.wikimedia.org/wikipedia/commons/8/85/TRAAC.jpg
+  license: Public Domain (US Navy, 330-PSA-262-61 / USN 710980, National Museum of the U.S. Navy; Beleg https://commons.wikimedia.org/wiki/File:TRAAC_(330-PSA-262-61,_USN_710980,_21836863865)_(cropped).jpg)
+  credit: U.S. Navy
+  year: 1961
+  kind: image
+  death_audio: false
+I07:
+  file: media/raw/I07-Transit-4B-TRAAC-orbit-drawing-DOE.jpg
+  title: Transit 4B TRAAC orbit drawing DOE
+  archive: Wikimedia Commons / ENERGY.GOV
+  url: https://upload.wikimedia.org/wikipedia/commons/e/ed/HD.6D.462.jpg
+  license: Public Domain (U.S. Department of Energy, HD.6D.462; Beleg https://commons.wikimedia.org/wiki/File:HD.6D.462_(10947384003).jpg)
+  credit: U.S. Department of Energy
+  year: 1961
+  kind: image
+  death_audio: false
+I08:
+  file: media/raw/I08-Telstar-1962.jpg
+  title: Telstar 1962
+  archive: Wikimedia Commons / NASA GRC
+  url: https://upload.wikimedia.org/wikipedia/commons/c/c1/Telstar.jpg
+  license: Public Domain (NASA, PD-USGov-NASA, NASA Glenn; Beleg https://commons.wikimedia.org/wiki/File:Telstar.jpg)
+  credit: NASA
+  year: 1962
+  kind: image
   death_audio: false
