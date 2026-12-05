@@ -1,0 +1,35 @@
+Đã xem toàn bộ [video.mp4](file:///Users/admin/IDOHART%20UNIVERSE/projects/youtube/8.%20niche%20Raumfahrt/episodes/E001_apollo8-weihnachten/qa/runs/qc-chapter_ch08_20261205-164703/video.mp4) (720p, 130,8 giây) và nghe toàn bộ [audio.mp3](file:///Users/admin/IDOHART%20UNIVERSE/projects/youtube/8.%20niche%20Raumfahrt/episodes/E001_apollo8-weihnachten/qa/runs/qc-chapter_ch08_20261205-164703/audio.mp3) (130,8 giây) của chương `ch08` (*Ein falscher Tastendruck*).
+
+### 1. Bảng lỗi theo mốc thời gian
+
+| Mốc | Mức | Lỗi | Cách sửa |
+|---|---|---|---|
+| 0:18–0:26 | Nhẹ | Hình chưa khớp sát hành động: lời kể Lovell ngồi ở máy tính trên tàu và bấm số vào bàn phím, nhưng 0:18–0:22 là cảnh phi hành gia lơ lửng chổng chân lên trần, còn 0:23–0:26 chiếu cảnh cúi xem giấy lặp góc rất giống đoạn 0:04–0:08 (cách nhau 16 giây). | Đổi 0:23–0:26 sang cảnh/ảnh cận trạm điều hướng hoặc bàn phím DSKY (`Symbolbild`) để khớp động tác bấm số và tránh lặp góc quay. |
+| 0:29–0:33 | Nhẹ | Cảnh nền phía sau thẻ `P01` quá tối (đặc biệt 0:30–0:32 gần như đen đặc, chỉ mờ bóng người), giảm chất lượng hình ảnh. | Thay bằng đoạn clip khoang tàu sáng rõ hơn hoặc nâng sáng nhẹ vừa phải (tránh vỡ nhiễu). |
+| 0:35–0:36 | Nhẹ | Cảnh đầu tại phòng điều khiển Houston chỉ kéo dài khoảng ~1 giây (dưới ngưỡng 1,5 giây) rồi cắt ngay sang góc rộng khác cùng phòng, gây giật nhẹ ở điểm cắt. | Bỏ cảnh đệm ~1 giây này và cho cảnh rộng (0:36–0:41) vào thẳng từ 0:35, hoặc kéo dài cảnh đầu lên ≥ 2 giây. |
+| 0:35–0:49 & 1:59–2:03 | Nhẹ | Kiểu dáng nhãn thời điểm/địa điểm không đồng nhất: `Kontrollraum Houston, 25. Dezember 1968` và `Bergung, 27. Dezember 1968` đóng khung hộp viền trắng, trong khi các nhãn cùng loại (`An Bord von Apollo 8...`, `Wiedereintritt, 27. Dezember 1968` ngay trước 1:59) lại là chữ trần không khung. | Chuẩn hóa toàn bộ nhãn thời điểm/địa điểm trong chương về cùng một kiểu hiển thị thống nhất trong mẫu dựng. |
+| 0:50–0:59 | **Nặng** | **Hình không khớp lời ở chỗ then chốt**: lời đang giới thiệu nhân vật và bối cảnh mới quan trọng nhất nửa sau chương (*Margaret Hamilton cùng đội ngũ viết phần mềm Apollo tại MIT*), nhưng màn hình suốt 10 giây lại chiếu ảnh tĩnh Jim Lovell ngắm kính lục phân trong khoang Apollo 8 (`Lovell am Navigationsplatz, Apollo 8, Dezember 1968`). Nhân vật Margaret Hamilton không xuất hiện lần nào trong cả chương. | Đưa ảnh tư liệu thật (phạm vi công cộng NASA/MIT) của Margaret Hamilton / phòng thí nghiệm MIT vào mốc 0:50–0:59; dời ảnh *Lovell am Navigationsplatz* xuống mốc 1:27–1:33 nơi lời kể đúng việc Lovell ngắm sao. |
+| 1:00–1:07 | **Nặng** | **Sai vật/bối cảnh so với lời và thiếu nhãn `Symbolbild`**: lời kể chuyện con gái nhỏ Lauren theo mẹ vào phòng lab MIT và chơi trên máy mô phỏng phần mềm, nhưng hình chiếu ảnh tĩnh 3 phi hành gia mặc đồ du hành nằm trong buồng mô phỏng khoang chỉ huy (CMS) với nhãn `Simulator, 1968` (không có `Symbolbild`). Buồng mô phỏng CMS không phải máy mô phỏng phần mềm AGC ở MIT. | Thay bằng tư liệu đúng bối cảnh phòng lab MIT / máy tính AGC (hoặc đồ họa minh họa/sa bàn); nếu bất đắc dĩ vẫn dùng ảnh CMS thì bắt buộc gắn nhãn `Symbolbild` và cắt ngắn thời lượng. |
+| 0:50–1:16 | Nhẹ | Nhịp chùng do 3 ảnh tĩnh liên tiếp kéo dài 27 giây liền (10s + 8s + 9s); tính thêm ảnh tái nhập 1:51–1:58 (8s), tổng ảnh tĩnh chiếm khoảng 27% thời lượng chương. | Xen kẽ clip chuyển động (tư liệu phòng máy tính/MIT/Houston/khoang tàu) vào giữa 0:50–1:16 để không kéo dài ảnh tĩnh quá 10–12 giây liên tục. |
+| 1:17–1:21 | Nhẹ | Cắt về cảnh trong khoang Apollo 8 sớm khoảng 5 giây khi lời vẫn đang kể chuyện Margaret Hamilton chỉ được phép thêm ghi chú cảnh báo trong tài liệu (đến 1:22 lời mới quay lại tàu trên đường về từ Mặt Trăng). | Giữ hình thuộc mạch MIT/tài liệu/DSKY đến hết câu ở 1:21, chỉ cắt về khoang Apollo 8 đúng mốc 1:22 (*"Jetzt passiert es wirklich..."*). |
+| 1:27–1:33 | Nhẹ | Lời kể *"Lovell, der Navigator, sucht wieder seine Sterne. Er peilt sie an"* nhưng hình chiếu cảnh tối phi hành gia lơ lửng trong khoang thay vì cảnh/ảnh Lovell ở trạm ngắm sao. | Chuyển ảnh `Lovell am Navigationsplatz, Apollo 8, Dezember 1968` (đang đặt nhầm ở 0:50–0:59) về đúng mốc 1:27–1:33. |
+| 1:34–1:47 | Nhẹ | Lời chuyển sang *"Houston und das Team am MIT helfen mit Daten vom Boden"* và nhắc lại Margaret Hamilton (mất 09/2026), nhưng hình vẫn giữ trong khoang Apollo 8; riêng đoạn 1:42–1:47 lặp góc máy/bố cục rất giống đoạn 0:09–0:17 trong cùng chương. | Xen một cảnh ngắn phòng điều khiển Houston ở 1:34–1:37 và ảnh Margaret Hamilton ở 1:40–1:47 thay cho cảnh khoang tàu lặp bố cục. |
+| 1:59–2:03 | Nhẹ | Cảnh vớt/hạ cánh xuống biển (`Bergung, 27. Dezember 1968`) căn khung chưa gọn: cụm dù/bọt trắng trôi sát mép dưới và bị cắt mất phần lớn ở 2:01–2:02, khung hình chủ yếu là mặt biển mờ. | Chọn đoạn rõ khoang tàu/dù hơn từ cùng nguồn tư liệu hoặc điều chỉnh khung hình (pan/crop nhẹ) giữ chủ thể nằm trong vùng an toàn. |
+| 2:00–2:02 | Nhẹ | Giọng đọc lệch nhẹ câu chữ so với kịch bản `script.de.md`: đọc *"Um 9 Uhr 51 Ortszeit Houston"* thay vì *"Um 9 Uhr 51 Houstoner Zeit"*. Ý nghĩa và ngữ pháp tiếng Đức hoàn toàn chính xác, không sai sự thật. | Có thể giữ nguyên bản âm thanh và cập nhật lại `script.de.md` cho khớp (không cần tạo lại giọng). |
+
+### 2. Đánh giá điểm mạnh và bảng điểm (thang 100)
+
+- **Điểm tốt**: Âm thanh trộn rất sạch — nhạc nền luôn nằm dưới giọng Konrad, ngắt nhịp sạch trước cú rẽ 0:18 và tắt hoàn toàn trong đoạn tiếng gốc `o06` (0:41–0:49); SFX tiết chế; tiếng gốc rõ, phụ đề khớp `oton.yaml`, nhãn địa điểm tự động dời lên góc trên trái khi có phụ đề nên không đè chữ; không có rác tư liệu (VHS, logo đài, viền 4:3); phát âm tên riêng, số, ngày, năm tiếng Đức tự nhiên và nhất quán.
+- **Điểm nghẽn cần sửa**: Mạch hình giữa chương (0:50–1:47) bị lệch nặng so với kịch bản — thiếu hoàn toàn hình Margaret Hamilton/MIT, đặt nhầm ảnh Lovell ngắm sao sang đoạn MIT, và dùng ảnh CMS không có nhãn `Symbolbild` cho đoạn bé Lauren chơi máy mô phỏng.
+
+| Mục | Điểm tối đa | Điểm chấm | Ghi chú |
+|---|---:|---:|---|
+| Hình khớp lời, đúng lúc | 25 | 12 | Mở và kết chương tốt; nửa giữa (0:50–1:47) lệch hình–lời nặng ở mạch Hamilton/MIT và Lovell ngắm sao |
+| Âm thanh: nhạc dưới giọng, tắt đúng chỗ, SFX tiết chế, tiếng gốc rõ | 20 | 19 | Trộn âm tốt, nhạc tắt sạch khi phát O-TON, tiếng gốc rõ, SFX gọn |
+| Chữ trên hình: tên chương, thẻ, nhãn đúng luật, đọc được | 15 | 10 | Chữ và thẻ `P01` dễ đọc, không đè nhau; thiếu `Symbolbild` ở 1:00–1:07 và kiểu nhãn đóng khung/chữ trần không đồng nhất |
+| Chuyển động, điểm cắt, không rác tư liệu | 15 | 10 | Không có rác tư liệu; có cảnh cắt ~1s (0:35), chuỗi 27s ảnh tĩnh liên tiếp, cảnh quá tối (0:29–0:33), lặp bố cục khoang tàu và khung 1:59 bị lệch mép |
+| Đúng thời đại, đúng vật | 15 | 9 | Đúng thời đại 1968, nhưng sai vật/bối cảnh ở 1:00–1:07 (CMS thay cho máy mô phỏng MIT) và 0:50–0:59 |
+| Giọng đọc đúng | 10 | 9 | Đọc chuẩn tên riêng, số, năm; chỉ lệch nhẹ cụm *"Ortszeit Houston"* so với kịch bản *"Houstoner Zeit"* |
+| **Tổng** | **100** | **69** | |
+
+KẾT LUẬN: KHÔNG ĐẠT; ĐIỂM: 69; LỖI NẶNG: 2

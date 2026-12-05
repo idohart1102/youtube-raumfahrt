@@ -6,34 +6,43 @@ angle: 'Chuỗi rủi ro không có xuồng cứu sinh: mọi thứ dựa vào m
 skin: raumzeugen
 length_group: 15-20
 created: '2026-12-05'
-step: 4a-giong
-can_sep: true
-can_sep_reason: voice quá trần 7 lượt chấm
-duration_s: 1073.233333
-video_ratio: 0.808
+step: trong-kho
+can_sep: false
+can_sep_reason: ''
+duration_s: 1068.766667
+video_ratio: 0.796
 ai_images:
   ki: 0
   illustration: 0
-cards: 5
-scenes: 153
+cards: 4
+scenes: 155
 first_pass_sheet_fail: 0.459
-final_score: null
+final_score: 84.3
 full_rerender: 0
 time_min: {}
 tokens_claude: null
 cost:
-  tts_chars: 30219
-  images: 4
+  tts_chars: 33772
+  images: 12
   vidiq_calls: 0
-  gpt_calls: 11
-  gemini_calls: 34
-drive_link: ''
-purge_at: ''
+  gpt_calls: 33
+  gemini_calls: 86
+drive_link: youtube-drive:10 Raumfahrt (Raumzeugen)/Kho/E001 - Apollo 8 – Warum zu Weihnachten 1968 kein Rettungsboot mitflog
+purge_at: 2026-12-06T07:27
 channel: ''
 published: ''
-updated: '2026-12-05T11:42:41'
-est_minutes: 18.5
-voice_match: 0.9888
+updated: '2026-12-05T19:27:44'
+est_minutes: 18.4
+voice_match: 0.9901
 cap_bonus:
-  voice: 5
+  voice: 6
   sheet: 3
+  chapter:ch01: 2
+  chapter:ch03: 3
+  chapter:ch06: 1
+  chapter:ch07: 1
+  chapter:ch08: 11
+  script: 1
+drive_url: https://drive.google.com/drive/folders/1Dcg8i2_5D9WGHOx883xuBOWYH0Fwr-Qa
+drive_video: Apollo 8 – Warum zu Weihnachten 1968 kein Rettungsboot mitflog.mp4
+drive_video_url: https://drive.google.com/file/d/12xxHNxrxCoC9BqzNDDvzkZ9Z2hATYWuO/view

@@ -35,8 +35,8 @@ o05:
   src: A03
   in: 11.0
   dur: 7.6
-  sub: '„Roger. Bitte zur Kenntnis nehmen: Es gibt einen Weihnachtsmann.“ – „Bestätigt.“ – „Ihr müsst es am besten wissen.“'
-  who: Jim Lovell; „That's affirmative“ unbekannter Sprecher (laut AFJ möglicherweise Flight Director); Ken Mattingly (CapCom) · 25. Dezember 1968
+  sub: '„Bitte zur Kenntnis nehmen: Es gibt einen Weihnachtsmann.“ – „Bestätigt.“ – „Ihr müsst es am besten wissen.“'
+  who: Jim Lovell, Ken Mattingly (CapCom) · 25. Dezember 1968
   speaker_checked: AFJ 22b-day4_tei 089:34:25 Lovell, 089:34:30 Unidentified (possibly Flight), 089:34:32 Mattingly
 o06:
   src: A02

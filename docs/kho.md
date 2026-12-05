@@ -13,4 +13,4 @@ Trạng thái:
 
 | Mã | Đề | Góc kể | Bộ áo | Nhóm độ dài | Thời lượng | Ngày xong | Trạng thái | Link Drive | Ghi chú |
 |---|---|---|---|---|---|---|---|---|---|
-| E001 | Apollo 8: Weihnachten 1968 am Mond | Chuỗi rủi ro không có xuồng cứu sinh: mọi thứ dựa vào một động cơ SPS; đỉnh ở TEI và câu Santa Claus, sự cố P01 trên đường về | raumzeugen | 15-20 |  |  | đang làm |  |  |
+| E001 | Apollo 8: Weihnachten 1968 am Mond | Chuỗi rủi ro không có xuồng cứu sinh: mọi thứ dựa vào một động cơ SPS; đỉnh ở TEI và câu Santa Claus, sự cố P01 trên đường về | raumzeugen | 15-20 | 17:48 | 2026-12-05 | trong kho | https://drive.google.com/drive/folders/1Dcg8i2_5D9WGHOx883xuBOWYH0Fwr-Qa | Video: Apollo 8 – Warum zu Weihnachten 1968 kein Rettungsboot mitflog.mp4 (https://drive.google.com/file/d/12xxHNxrxCoC9BqzNDDvzkZ9Z2hATYWuO/view) |

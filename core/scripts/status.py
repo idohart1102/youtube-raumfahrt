@@ -3,6 +3,7 @@
   .venv/bin/python core/scripts/status.py list                       # mọi tập: bước, cờ dừng, cổng còn thiếu
   .venv/bin/python core/scripts/status.py show E001                  # chi tiết cổng, số vòng/trần, chi phí
   .venv/bin/python core/scripts/status.py override E001 --gate sheet --reason "..."   # chỉ Opus: ngoại lệ có lý do
+  .venv/bin/python core/scripts/status.py override E001 --gate chapter:ch08 --by sep --reason "Sếp quyết ..."  # cổng Neon: chỉ khi Sếp quyết
   .venv/bin/python core/scripts/status.py dieu9 E001                 # tạo qa/dieu9.md (bảng kiểm hiến pháp Điều 9) để Opus điền
   .venv/bin/python core/scripts/status.py signoff E001               # chỉ Opus: kiểm đủ cổng + Điều 9, khóa sha bản cuối → bật cờ giao
   .venv/bin/python core/scripts/status.py resume E001 --reason "Sếp cho chạy tiếp"     # gỡ can_sep sau khi Sếp quyết
@@ -85,13 +86,36 @@ def cmd_override(a):
     ep = rz.episode_dir(a.episode)
     if len(a.reason) < 15:
         sys.exit('ngoại lệ phải có lý do cụ thể')
-    if a.gate.split(':')[0] in rz.NO_OVERRIDE:
+    neon = a.gate.split(':')[0] in rz.NO_OVERRIDE
+    if a.by == 'sep':
+        return override_sep(a, ep, neon)
+    if neon:
         sys.exit(f'cổng {a.gate} là cổng Neon High: không có ngoại lệ. Quá trần thì can_sep → Sếp quyết (docs/pipeline.md mục 6).')
     if a.gate in ('sheet', 'asset'):
         sys.exit('ngoại lệ ảnh ghép/ảnh AI ghi theo từng cảnh ở qa/asset_override.md (cảnh, h0, lý do), không ghi cả cổng')
     rz.gate_log(ep, f'override:{a.gate}', 'ĐẠT', 'opus (ngoại lệ)', note=a.reason, in_sha=sigs.current(ep, a.gate))
     rz.log(ep, f'Opus cho ngoại lệ cổng {a.gate}: {a.reason}')
     print('đã ghi ngoại lệ')
+
+
+def override_sep(a, ep, neon):
+    """Ngoại lệ cổng Neon High do Sếp quyết (MrBeast chuyển lời). Hẹp: một cổng, đúng bản đã chấm ở lượt cuối
+    (in_sha của lượt đó phải khớp bản hiện tại), lý do phải ghi "Sếp quyết". Sửa bản sau đó thì ngoại lệ mất hiệu lực."""
+    if not neon:
+        sys.exit('--by sep chỉ dùng cho cổng Neon High; cổng khác dùng ngoại lệ Opus thường')
+    if 'Sếp quyết' not in a.reason:
+        sys.exit('ngoại lệ --by sep phải ghi rõ "Sếp quyết <ngày>: ..." trong lý do')
+    G = [g for g in rz.gates(ep) if g['gate'] == a.gate and g['verdict'] != 'LỖI' and not rz._record_valid(ep, g)]
+    if not G:
+        sys.exit(f'cổng {a.gate} chưa có lượt chấm hợp lệ: không có bản nào để Sếp cho qua')
+    last, cur = G[-1], sigs.current(ep, a.gate)
+    if last.get('in_sha') != cur:
+        sys.exit(f'bản hiện tại ({cur}) khác bản đã chấm ở lượt {last["round"]} ({last.get("in_sha")}): '
+                 'đưa về đúng bản đã chấm hoặc chấm lại')
+    note = f'{a.reason} | bản chấm lượt {last["round"]}, {last.get("score")} điểm, {last["verdict"]}'
+    rz.gate_log(ep, f'override:{a.gate}', 'ĐẠT', rz.BY_SEP, note=note, in_sha=cur)
+    rz.log(ep, f'Sếp quyết ngoại lệ cổng {a.gate} (in_sha {cur}): {note}')
+    print(f'đã ghi ngoại lệ Sếp quyết cho {a.gate}, gắn bản {cur}')
 
 
 def cmd_dieu9(a):
@@ -190,6 +214,8 @@ def main():
     p.add_argument('episode')
     p.add_argument('--gate', required=True)
     p.add_argument('--reason', required=True)
+    p.add_argument('--by', choices=['opus', 'sep'], default='opus',
+                   help='sep: Sếp quyết cho qua cổng Neon High ở đúng bản đã chấm (MrBeast chuyển lời)')
     p = sub.add_parser('vidiq')
     p.add_argument('episode')
     p.add_argument('--score', type=int, required=True)

@@ -1,7 +1,7 @@
 # Máy so giọng với kịch bản (bước 4a)
 
-Khớp chữ toàn tập: **98.9%** (ngưỡng 95%); 6 chỗ nghi nặng (tên riêng, số, năm, mất câu); đoạn dưới 85%: không.
-Đoạn vừa tạo: ch00_1, ch03_3, ch05_1, ch05_3, ch05_4, ch07_1, ch07_3, ch08_4, ch09_5 (2085 ký tự).
+Khớp chữ toàn tập: **99.0%** (ngưỡng 95%); 4 chỗ nghi nặng (tên riêng, số, năm, mất câu); đoạn dưới 85%: không.
+Đoạn vừa tạo: không (0 ký tự).
 
 ## Danh sách nghi cho Neon High (nghe kỹ từng chỗ)
 | Đoạn | Giây trong đoạn | Loại | Kịch bản | Whisper nghe |
@@ -19,8 +19,6 @@ Khớp chữ toàn tập: **98.9%** (ngưỡng 95%); 6 chỗ nghi nặng (tên r
 | ch02_2 | 3.64 | nghe gần giống | McDivitt | McDevitt |
 | ch02_3 | 2.84 | nghe gần giống | Borman | Bormen |
 | ch02_3 | 4.74 | nghe gần giống | Anders | Enders |
-| ch03_3 | 0.0 | khác ‼ | Um 7 | Som 7.51 |
-| ch03_3 | 2.0 | thiếu ‼ | 51 |  |
 | ch03_5 | 10.42 | khác | herumlenkt. | herum lenkt. |
 | ch04_1 | 2.86 | nghe gần giống | Borman | Bormen |
 | ch04_2 | 10.68 | khác | Magen-Darm-Virus? | Magen -Darm -Virus |
@@ -36,9 +34,6 @@ Khớp chữ toàn tập: **98.9%** (ngưỡng 95%); 6 chỗ nghi nặng (tên r
 | ch06_4 | 21.68 | nghe gần giống | Laitin. Laitin | Layton. Layton |
 | ch07_1 | 13.54 | khác | Transearth | Trans -Earth |
 | ch08_1 | 16.48 | khác | schiefgeht. | schief geht. |
-| ch08_3 | 5.2 | nghe gần giống | Margaret | Margret |
-| ch08_3 | 14.5 | nghe gần giống | Lauren | Loren |
-| ch08_3 | 16.46 | nghe gần giống | Lauren | Loren |
 | ch08_5 | 9.18 | khác ‼ | 9 | 9.51 |
 | ch08_5 | 10.76 | khác ‼ | 51 Houstoner Zeit | Ortszeit Houston |
 | ch09_2 | 1.36 | nghe gần giống | Borman | Bormen |
@@ -65,7 +60,7 @@ Khớp chữ toàn tập: **98.9%** (ngưỡng 95%); 6 chỗ nghi nặng (tên r
 | ch02_4 | 100.0% | 6.8 s, 0 nghi nặng |
 | ch03_1 | 100.0% | 24.6 s, 0 nghi nặng |
 | ch03_2 | 100.0% | 6.8 s, 0 nghi nặng |
-| ch03_3 | 92.9% | 17.5 s, 2 nghi nặng |
+| ch03_3 | 100.0% | 15.4 s, 0 nghi nặng |
 | ch03_4 | 100.0% | 27.2 s, 0 nghi nặng |
 | ch03_5 | 98.6% | 27.2 s, 0 nghi nặng |
 | ch04_1 | 100.0% | 19.1 s, 0 nghi nặng |
@@ -87,8 +82,8 @@ Khớp chữ toàn tập: **98.9%** (ngưỡng 95%); 6 chỗ nghi nặng (tên r
 | ch07_4 | 100.0% | 13.5 s, 0 nghi nặng |
 | ch08_1 | 97.5% | 17.4 s, 0 nghi nặng |
 | ch08_2 | 100.0% | 23.4 s, 0 nghi nặng |
-| ch08_3 | 100.0% | 36.5 s, 0 nghi nặng |
-| ch08_4 | 100.0% | 26.3 s, 0 nghi nặng |
+| ch08_3 | 100.0% | 31.8 s, 0 nghi nặng |
+| ch08_4 | 100.0% | 23.8 s, 0 nghi nặng |
 | ch08_5 | 90.2% | 18.8 s, 2 nghi nặng |
 | ch09_1 | 100.0% | 20.5 s, 0 nghi nặng |
 | ch09_2 | 100.0% | 16.8 s, 0 nghi nặng |

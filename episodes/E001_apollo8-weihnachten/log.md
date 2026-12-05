@@ -203,3 +203,42 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-114020/ch08.mp3 (2.0 MB): bản sao gửi người chấm (qc-voice_20261205-114020); bản gốc còn
 - 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-114020/ch09.mp3 (1.2 MB): bản sao gửi người chấm (qc-voice_20261205-114020); bản gốc còn
 - 2026-12-05T11:46:20 prune.py: đã dọn 123 file, giải phóng 0.39 GB
+- 2026-12-05T13:18:40 gỡ cờ dừng (thêm 1 lượt cho voice): MrBeast quyết (quyền Sếp giao 2026-12-05): thêm 1 lượt chấm giọng, tạo lại riêng ch03_3 (âm rác đầu đoạn)
+- 2026-12-05T13:18:52 giọng: khớp 98.9%, 6 nghi nặng, tạo 1 đoạn (230 ký tự)
+- 2026-12-05T13:18:58 giọng: khớp 98.9%, 6 nghi nặng, tạo 1 đoạn (230 ký tự)
+- 2026-12-05T13:19:03 giọng: khớp 98.9%, 6 nghi nặng, tạo 1 đoạn (230 ký tự)
+- 2026-12-05T13:19:25 giọng: khớp 99.0%, 4 nghi nặng, tạo 1 đoạn (246 ký tự)
+- 2026-12-05T14:24:52 gỡ cờ dừng (thêm 1 lượt cho chapter:ch01): MrBeast quyết: chapter:ch01 chỉ còn lỗi nhẹ, Opus đã ghi ngoại lệ; chạy tiếp các chương còn lại
+- 2026-12-05T14:33:10 gỡ cờ dừng (thêm 1 lượt cho chapter:ch01): MrBeast quyết: thêm 1 lượt chấm chương ch01, còn lỗi nặng: cảnh họp báo dễ hiểu nhầm là George Low (00:50)
+- 2026-12-05T14:47:14 gỡ cờ dừng (thêm 1 lượt cho chapter:ch03): MrBeast quyết: thêm 1 lượt chấm chương ch03, còn lỗi sau lượt chấm (gom sửa một lần)
+- 2026-12-05T14:57:57 gỡ cờ dừng (thêm 1 lượt cho chapter:ch06): MrBeast quyết: thêm 1 lượt chấm chương ch06, còn lỗi sau lượt chấm (gom sửa một lần)
+- 2026-12-05T15:25:38 gỡ cờ dừng (thêm 1 lượt cho chapter:ch03): MrBeast quyết: thêm 1 lượt chấm chương ch03, còn lỗi sau lượt chấm (gom sửa một lần)
+- 2026-12-05T15:35:17 gỡ cờ dừng (thêm 1 lượt cho chapter:ch07): MrBeast quyết: thêm 1 lượt chấm chương ch07, còn lỗi sau lượt chấm (gom sửa một lần)
+- 2026-12-05T15:40:32 gỡ cờ dừng (thêm 1 lượt cho chapter:ch08): MrBeast quyết: thêm 1 lượt chấm chương ch08, còn lỗi sau lượt chấm (gom sửa một lần)
+- 2026-12-05T15:54:20 gỡ cờ dừng (thêm 1 lượt cho chapter:ch03): MrBeast quyết: thêm 1 lượt cuối chương ch03, còn lỗi nặng Apollo 6 và Trái Đất trọn quả cầu; dùng ảnh thật S68-27364, AS08-16-2593
+- 2026-12-05T15:54:20 MrBeast quyết: chương 3 dùng ảnh thật đúng vật (Apollo 6 S68-27364, Trái Đất AS08-16-2593); chấp nhận video khoảng 79% vì đúng thời đại (luật cứng 3) đặt trên tỉ lệ, plan_lint không báo lỗi (ngưỡng 78%).
+- 2026-12-05T16:06:53 gỡ cờ dừng (thêm 1 lượt cho chapter:ch08): MrBeast quyết (luật cũ): thêm 1 lượt chấm chương ch08
+- 2026-12-05T16:23:40 gỡ cờ dừng (thêm 1 lượt cho chapter:ch08): MrBeast quyết phương án A: sửa lexicon MIT → Em-Ai-Ti, tạo lại đoạn có MIT, thêm 1 lượt cổng giọng rồi 1 lượt cuối chương ch08
+- 2026-12-05T16:24:30 giọng: khớp 99.0%, 4 nghi nặng, tạo 2 đoạn (901 ký tự)
+- 2026-12-05T16:39:01 gỡ cờ dừng (thêm 1 lượt cho chapter:ch08): MrBeast quyết: thêm 1 lượt chương ch08, bỏ ảnh AI DSKY, dùng ảnh thật I07 (Symbolbild) và EC73-3478 (1973)
+- 2026-12-05T16:39:45 Bỏ ảnh AI DSKY (ai05) theo MrBeast; tập còn 2 ảnh AI (ai01 mô hình CSM, ai06 sơ đồ quỹ đạo) nên câu báo ảnh AI đầu tập giữ nguyên; sửa dòng Transparenz trong mô tả cho đúng nội dung.
+- 2026-12-05T16:45:36 gỡ cờ dừng (thêm 1 lượt cho chapter:ch08): MrBeast quyết: thêm 1 lượt chương ch08 với ảnh NASA S69-35097 (đã xem ảnh, đối chiếu chú thích gốc); chương ch09 chấm lại lượt thường
+- 2026-12-05T16:52:07 gỡ cờ dừng (thêm 1 lượt cho chapter:ch08): MrBeast quyết phương án B: đoạn Hamilton dùng ảnh DSKY NASA (Symbolbild) + thẻ tên, buồng mô phỏng gắn Symbolbild; thêm 1 lượt ch08, chấm cùng ch09
+- 2026-12-05T16:58:03 gỡ cờ dừng (thêm 1 lượt cho chapter:ch08): MrBeast quyết: bỏ thẻ P01, thẻ Hamilton đặt lúc đọc tên bà trên ảnh DSKY; thêm 1 lượt ch08, chấm cùng ch09
+- 2026-12-05T17:04:39 gỡ cờ dừng (thêm 1 lượt cho chapter:ch08): MrBeast quyết (lối thoát ch08): sửa kịch bản ch08_3 kể qua máy tính và P01, Hamilton gọn, bỏ tên Lauren; tạo lại đoạn giọng, chấm giọng, trộn âm, thêm 1 lượt ch08
+- 2026-12-05T17:09:07 giọng: khớp 99.0%, 4 nghi nặng, tạo 1 đoạn (534 ký tự)
+- 2026-12-05T17:22:13 gỡ cờ dừng (thêm 1 lượt cho chapter:ch08): MrBeast quyết: thêm 1 lượt chương ch08 (sửa lệch mốc: DSKY liền từ câu bàn phím qua câu tên Hamilton), chấm cùng ch09
+- 2026-12-05T17:30:02 gỡ cờ dừng (thêm 1 lượt cho chapter:ch08): MrBeast quyết: rút đoạn MIT ch08_3 xuống ~12 s (DSKY + thẻ tên, buồng mô phỏng), bỏ chi tiết con gái; chuỗi cổng kịch bản, giọng 1 đoạn, mix, thêm 1 lượt ch08 chấm cùng ch09
+- 2026-12-05T17:34:17 gỡ cờ dừng (thêm 1 lượt cho script): MrBeast duyệt chuỗi sửa ch08_3 (cổng kịch bản, giọng 1 đoạn, mix, chương 8 thêm 1 lượt). Vòng 5 lỗi nặng: gán lời kể cho Hamilton (F34) và sửa 'einbauen' → ghi vào tài liệu; chỉ sửa câu đó.
+- 2026-12-05T17:38:50 giọng: khớp 99.0%, 4 nghi nặng, tạo 1 đoạn (484 ký tự)
+- 2026-12-05T17:55:33 gỡ cờ dừng (thêm 1 lượt cho chapter:ch08): MrBeast quyết: ch08 phương án B (giới hạn 20 phút), không được thì A
+- 2026-12-05T18:00:31 giọng: khớp 99.0%, 4 nghi nặng, tạo 2 đoạn (698 ký tự)
+- 2026-12-05T18:03:51 giọng: khớp 99.0%, 4 nghi nặng, tạo 0 đoạn (0 ký tự)
+- 2026-12-05T18:33:03 Sếp quyết ngoại lệ cổng chapter:ch08 (in_sha 41037aa9094f): Sếp quyết 2026-12-05: chương 8 qua ở 80 điểm; lỗi còn lại là thiếu ảnh Hamilton có giấy phép (luật cứng 2), không phải lỗi dựng | bản chấm lượt 13, 80.0 điểm, KHÔNG ĐẠT
+- 2026-12-05T18:57:26 Sếp quyết ngoại lệ cổng final (in_sha 4a41e433696e): Sếp quyết 2026-12-05: chấp nhận tập 1, ảnh tĩnh như hiện tại là ổn; cho qua bản cuối 84,3 điểm, không sửa chương 0-2 | bản chấm lượt 1, 84.3 điểm, KHÔNG ĐẠT
+- 2026-12-05T18:58:01 Opus cho ngoại lệ cổng vs-reference: Sếp chấp nhận E001 như hiện tại (2026-12-05); 6 phút đầu thiếu tiếng gốc/nhân chứng ghi thành bài học cho tập sau, không sửa E001
+- 2026-12-05T18:58:36 Opus chốt: đủ cổng, Điều 9 đạt, khóa bản cuối c64f3ea0bee6a5a5
+- 2026-12-05T19:27:45 giao kho youtube-drive:10 Raumfahrt (Raumzeugen)/Kho/E001 - Apollo 8 – Warum zu Weihnachten 1968 kein Rettungsboot mitflog; xóa media trên máy sau 2026-12-06T07:27
+- 2026-12-05T19:27:54 dọn media bị loại [clip-bo] build/public/clips/s139c.json (0.0 MB): cảnh s139c không còn trong kế hoạch
+- 2026-12-05T19:27:54 dọn media bị loại [clip-bo] build/public/clips/s139c.mp4 (18.3 MB): cảnh s139c không còn trong kế hoạch
+- 2026-12-05T19:27:54 prune.py: đã dọn 2 file, giải phóng 0.02 GB

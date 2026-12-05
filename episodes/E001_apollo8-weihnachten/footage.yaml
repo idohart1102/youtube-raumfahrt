@@ -439,3 +439,65 @@ I19:
   year: 1968
   kind: image
   death_audio: false
+I21:
+  file: media/raw/I21-Apollo-7-Launch-GPN-2000-001171.jpg
+  title: Apollo 7 Launch GPN-2000-001171
+  archive: NASA / Wikimedia Commons
+  url: https://upload.wikimedia.org/wikipedia/commons/f/f7/Apollo_7_Launch_-_GPN-2000-001171.jpg
+  license: Public Domain (NASA, S68-48788 / GPN-2000-001171; Beleg https://commons.wikimedia.org/wiki/File:Apollo_7_Launch_-_GPN-2000-001171.jpg)
+  credit: NASA
+  year: 1968
+  kind: image
+  death_audio: false
+F05:
+  file: media/raw/F05-Apollo-8-AS-503-Rollout-to-LC-39A.mp4
+  title: Apollo 8 AS-503 Rollout to LC-39A
+  archive: NASA JSC / archive.org
+  url: https://archive.org/download/T803095_APOLLO-08-AS-503-ROLLOUT-TO-LC-39A.mp4/T803095_APOLLO-08-AS-503-ROLLOUT-TO-LC-39A.mp4
+  license: Public Domain (NASA; von NASA JSC hochgeladen; Beleg https://archive.org/details/T803095_APOLLO-08-AS-503-ROLLOUT-TO-LC-39A.mp4)
+  credit: NASA
+  year: 1968
+  kind: video
+  death_audio: false
+  crop: 1440:1080:240:0
+  crop_at: 1200
+I22:
+  file: media/raw/I22-Apollo-6-unmanned-launch-April-1968.jpg
+  title: Apollo 6 unmanned launch April 1968
+  archive: NASA Image and Video Library
+  url: https://images-assets.nasa.gov/image/S68-27364/S68-27364~large.jpg
+  license: Public Domain (NASA, images.nasa.gov S68-27364)
+  credit: NASA
+  year: 1968
+  kind: image
+  death_audio: false
+I23:
+  file: media/raw/I23-Apollo-8-Saturn-V-third-stage-after-separation.jpg
+  title: Apollo 8 Saturn V third stage after separation
+  archive: NASA Image and Video Library
+  url: https://images-assets.nasa.gov/image/as08-16-2584/as08-16-2584~large.jpg
+  license: Public Domain (NASA, images.nasa.gov as08-16-2584)
+  credit: NASA
+  year: 1968
+  kind: image
+  death_audio: false
+I24:
+  file: media/raw/I24-F-8-test-aircraft-with-Apollo-Guidance-Computer.jpg
+  title: F-8 test aircraft with Apollo Guidance Computer
+  archive: NASA Image and Video Library
+  url: https://images-assets.nasa.gov/image/EC73-3478/EC73-3478~large.jpg
+  license: Public Domain (NASA, images.nasa.gov EC73-3478)
+  credit: NASA
+  year: 1973
+  kind: image
+  death_audio: false
+I25:
+  file: media/raw/I25-Lovell-at-Guidance-and-Navigation-station-Apollo-8.jpg
+  title: Lovell at Guidance and Navigation station Apollo 8
+  archive: NASA Image and Video Library
+  url: https://images-assets.nasa.gov/image/S69-35097/S69-35097~large.jpg
+  license: Public Domain (NASA, images.nasa.gov S69-35097)
+  credit: NASA
+  year: 1968
+  kind: image
+  death_audio: false

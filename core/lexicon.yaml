@@ -20,7 +20,7 @@ entries:
   TLI: T-L-I                    # chưa thử
   LM-3: El-Em-Drei  # sửa sau qc-voice v1
   LTA-B: L-T-A-B                # chưa thử
-  MIT: M-I-T                    # chưa thử
+  MIT: Em-Ai-Ti  # E001 qc-chapter ch08 v5: "M-I-T" bị đọc kiểu Đức Em-I-Te
   TIME: Taim                    # chưa thử
   Borman: Bormen                # chưa thử
   Anders: Änders                # chưa thử
@@ -46,6 +46,7 @@ entries:
   # (qc-voice v6), nên dùng mục chung cho mọi đoạn.
   Houston: Hiuston
   KI-Illustrationen: Ka-I-Illustrationen  # chưa thử
+  Um 7 Uhr 51: Um sieben Uhr einundfünfzig  # E001 qc-voice v7: âm rác "Som" đầu đoạn ch03_3
   # tên tên lửa, tàu
   Saturn V: Saturn Fünf
   Saturn IB: Saturn Eins-B      # chưa thử

@@ -35,10 +35,11 @@
    "id": "s004",
    "at": "ch00_1:kein#2",
    "kind": "clip",
-   "src": "F01",
-   "in": 10.35,
+   "src": "F17",
    "year": 1968,
-   "ch": "ch00"
+   "ch": "ch00",
+   "in": 567.5,
+   "caption": "Mondoberfläche, Apollo 8, Dezember 1968"
   },
   {
    "id": "s005",
@@ -56,8 +57,7 @@
    "src": "F01",
    "year": 1968,
    "ch": "ch00",
-   "in": 803.83,
-   "caption": "Mondoberfläche, Apollo 8, Dezember 1968"
+   "in": 803.83
   },
   {
    "id": "s007",
@@ -139,10 +139,11 @@
    "id": "s013",
    "at": "ch00_4:synthetisch",
    "kind": "clip",
-   "src": "F01",
+   "src": "F17",
    "year": 1968,
    "ch": "ch00",
-   "in": 720.7
+   "in": 635.1,
+   "caption": "Mondoberfläche, Apollo 8, Dezember 1968"
   },
   {
    "id": "s014",
@@ -157,10 +158,10 @@
    "id": "s015",
    "at": "ch00_4:NASA",
    "kind": "clip",
-   "src": "F01",
+   "src": "F17",
    "year": 1968,
    "ch": "ch00",
-   "in": 373,
+   "in": 668.63,
    "caption": "Mondoberfläche, Apollo 8, Dezember 1968"
   },
   {
@@ -209,21 +210,21 @@
    "id": "s020",
    "at": "ch01_2",
    "kind": "clip",
-   "src": "F06",
+   "src": "F05",
    "year": 1968,
    "ch": "ch01",
-   "in": 5193.68,
-   "caption": "Start Apollo 8, 21. Dezember 1968"
+   "in": 1240.0,
+   "caption": "Saturn V AS-503, Oktober 1968"
   },
   {
    "id": "s021",
    "at": "ch01_2:Mondlandung",
    "kind": "clip",
-   "src": "F09",
+   "src": "F06",
    "year": 1968,
    "ch": "ch01",
-   "in": 5007.55,
-   "caption": "Kontrollraum Houston, Dezember 1968"
+   "in": 5102.88,
+   "caption": "Start Apollo 8, 21. Dezember 1968"
   },
   {
    "id": "s022",
@@ -242,7 +243,7 @@
    "src": "I12",
    "year": 1968,
    "ch": "ch01",
-   "caption": "George M. Low, Foto: 1970",
+   "caption": "Foto: 1970",
    "motion": "in"
   },
   {
@@ -252,29 +253,28 @@
    "src": "F09",
    "year": 1968,
    "ch": "ch01",
-   "in": 2098.01,
+   "in": 4591.0,
    "caption": "Kontrollraum Houston, Dezember 1968"
   },
   {
    "id": "s026",
    "at": "ch01_3:Seine",
    "kind": "clip",
-   "src": "F06",
-   "in": 5056.2,
+   "src": "F19",
    "year": 1968,
    "ch": "ch01",
-   "label": "symbolbild",
-   "caption": "Saturn V, Apollo 8, 21. Dezember 1968"
+   "in": 137.32,
+   "caption": "Simulation: NASA SVS, 2013"
   },
   {
    "id": "s027",
    "at": "ch01_3:Mutterschiff",
    "kind": "clip",
-   "src": "F01",
-   "in": 842.4,
+   "src": "F02",
+   "in": 40.0,
    "year": 1968,
    "ch": "ch01",
-   "caption": "Apollo 8, Dezember 1968"
+   "caption": "Erde, Apollo 8, Dezember 1968"
   },
   {
    "id": "s028",
@@ -312,10 +312,10 @@
    "at": "ch01_4:5",
    "kind": "clip",
    "src": "F01",
-   "in": 864.5,
    "year": 1968,
    "ch": "ch01",
-   "caption": "Apollo 8, Dezember 1968"
+   "in": 943.2,
+   "caption": "Mondoberfläche, Apollo 8, Dezember 1968"
   },
   {
    "id": "s032",
@@ -341,19 +341,19 @@
   {
    "id": "s034",
    "at": "ch01_5:1968",
-   "kind": "clip",
-   "src": "F06",
+   "kind": "still",
+   "src": "I21",
    "year": 1968,
    "ch": "ch01",
-   "in": 5304.5,
-   "caption": "Start Apollo 8, 21. Dezember 1968"
+   "caption": "Start Apollo 7, 11. Oktober 1968",
+   "motion": "in"
   },
   {
    "id": "s035",
    "at": "ch01_5:eines",
    "kind": "clip",
    "src": "F09",
-   "in": 690.55,
+   "in": 689.5,
    "year": 1968,
    "ch": "ch01",
    "label": "symbolbild",
@@ -381,8 +381,7 @@
       "x": 0.36,
       "y": 0.5,
       "w": 0.5,
-      "at": "ch01_6:An",
-      "label": "APOLLO 8: KOMMANDO- UND SERVICEMODUL"
+      "at": "ch01_6:An"
      }
     ],
     "marks": [
@@ -441,7 +440,7 @@
    "at": "ch01_7:Dezember",
    "kind": "clip",
    "src": "F01",
-   "in": 180.81,
+   "in": 182.6,
    "year": 1968,
    "ch": "ch01",
    "caption": "Apollo 8, Dezember 1968"
@@ -491,10 +490,10 @@
    "at": "ch02_1:Dritte",
    "year": 1968,
    "ch": "ch02",
-   "kind": "still",
-   "src": "I18",
-   "caption": "Bill Anders (links), Foto: November 1968",
-   "motion": "in"
+   "kind": "clip",
+   "src": "F03",
+   "in": 26,
+   "caption": "Crew an Bord von Apollo 8, Dezember 1968"
   },
   {
    "id": "s047",
@@ -530,10 +529,11 @@
    "id": "s052",
    "at": "ch02_3",
    "kind": "clip",
-   "src": "F03",
-   "in": 55.04,
+   "src": "F01",
    "year": 1968,
-   "ch": "ch02"
+   "ch": "ch02",
+   "in": 270.2,
+   "caption": "An Bord von Apollo 8, Dezember 1968"
   },
   {
    "id": "s053",
@@ -566,22 +566,21 @@
    "id": "s056",
    "at": "ch02_4",
    "kind": "clip",
-   "src": "F07",
+   "src": "F05",
    "year": 1968,
    "ch": "ch02",
-   "in": 57.13,
-   "caption": "21. Dezember 1968"
+   "in": 1180.0,
+   "caption": "Saturn V AS-503, Oktober 1968"
   },
   {
    "id": "s057",
    "at": "ch03_1",
    "kind": "clip",
-   "src": "F11",
-   "in": 78.5,
+   "src": "F05",
+   "in": 1201.2,
    "year": 1968,
    "ch": "ch03",
-   "label": "symbolbild",
-   "caption": "Saturn V, Apollo 8, 21. Dezember 1968"
+   "caption": "Saturn V AS-503, Oktober 1968"
   },
   {
    "id": "s058",
@@ -597,20 +596,19 @@
   {
    "id": "s059",
    "at": "ch03_1:Pogo",
-   "kind": "clip",
-   "src": "F06",
-   "in": 2708.21,
+   "kind": "still",
+   "src": "I22",
    "year": 1968,
    "ch": "ch03",
-   "label": "symbolbild",
-   "caption": "NASA-Pressekonferenz, 1968"
+   "caption": "Apollo 6, Start am 4. April 1968",
+   "motion": "in"
   },
   {
    "id": "s060",
    "at": "ch03_1:werden",
    "kind": "clip",
    "src": "F09",
-   "in": 701.74,
+   "in": 700.8,
    "year": 1968,
    "ch": "ch03",
    "label": "symbolbild",
@@ -621,9 +619,11 @@
    "at": "ch03_2",
    "kind": "clip",
    "src": "F07",
-   "in": 27.35,
+   "in": 31.5,
    "year": 1968,
-   "ch": "ch03"
+   "ch": "ch03",
+   "label": "symbolbild",
+   "caption": "Crew von Apollo 8, Dezember 1968"
   },
   {
    "id": "s062",
@@ -678,27 +678,28 @@
    "at": "ch03_3:Michael",
    "kind": "clip",
    "src": "F09",
-   "in": 1119.07,
    "year": 1968,
-   "ch": "ch03"
+   "ch": "ch03",
+   "in": 3483.5,
+   "caption": "Kontrollraum Houston, Dezember 1968"
   },
   {
    "id": "s068",
    "at": "o01",
    "kind": "clip",
    "src": "F09",
-   "in": 3703.11,
    "year": 1968,
-   "ch": "ch03"
+   "ch": "ch03",
+   "in": 3408.21
   },
   {
    "id": "s069",
    "at": "ch03_4",
    "kind": "still",
-   "src": "I05",
+   "src": "I23",
    "year": 1968,
    "ch": "ch03",
-   "caption": "Illustration: NASA, 1968",
+   "caption": "Dritte Stufe S-IVB, Foto: 21. Dezember 1968",
    "motion": "in"
   },
   {
@@ -742,76 +743,15 @@
   {
    "id": "s074",
    "at": "ch03_5:ist",
-   "kind": "sabaan",
+   "kind": "still",
    "year": 1968,
    "ch": "ch03",
-   "sabaan": {
-    "items": [
-     {
-      "img": "ai03",
-      "x": 0.18,
-      "y": 0.5,
-      "w": 0.2,
-      "at": "ch03_5:Sie",
-      "label": "ERDE"
-     },
-     {
-      "img": "ai02",
-      "x": 0.82,
-      "y": 0.5,
-      "w": 0.12,
-      "at": "ch03_5:Schwerkraft",
-      "label": "MOND"
-     },
-     {
-      "img": "ai01",
-      "x": 0.36,
-      "y": 0.36,
-      "w": 0.12,
-      "at": "ch03_5:Sie",
-      "label": "APOLLO 8"
-     }
-    ],
-    "marks": [
-     {
-      "type": "arrow",
-      "x": 0.28,
-      "y": 0.42,
-      "to": {
-       "x": 0.78,
-       "y": 0.34
-      },
-      "at": "ch03_5:Schwerkraft",
-      "color": "ice"
-     },
-     {
-      "type": "arrow",
-      "x": 0.88,
-      "y": 0.4,
-      "to": {
-       "x": 0.88,
-       "y": 0.6
-      },
-      "at": "ch03_5:herumlenkt",
-      "color": "ice"
-     },
-     {
-      "type": "arrow",
-      "x": 0.78,
-      "y": 0.66,
-      "to": {
-       "x": 0.28,
-       "y": 0.58
-      },
-      "at": "ch03_5:Danach",
-      "color": "ice"
-     }
-    ]
-   }
+   "src": "ai06",
+   "motion": "in"
   },
   {
    "id": "s075",
-   "at": "ch03_5:Danach",
+   "at": "ch03_5:Fachleute",
    "kind": "clip",
    "src": "F01",
    "year": 1968,
@@ -842,11 +782,11 @@
    "id": "s078",
    "at": "ch04_1:und",
    "kind": "clip",
-   "src": "F09",
+   "src": "F03",
    "year": 1968,
    "ch": "ch04",
-   "in": 2028.7,
-   "caption": "Kontrollraum Houston, Dezember 1968"
+   "in": 40.0,
+   "caption": "Apollo 8, Dezember 1968"
   },
   {
    "id": "s079",
@@ -871,9 +811,9 @@
    "at": "ch04_2:um",
    "kind": "clip",
    "src": "F09",
-   "in": 2697.6,
    "year": 1968,
    "ch": "ch04",
+   "in": 1035.0,
    "caption": "Kontrollraum Houston, Dezember 1968"
   },
   {
@@ -889,11 +829,11 @@
    "id": "s083",
    "at": "ch04_3",
    "kind": "clip",
-   "src": "F01",
+   "src": "F02",
    "year": 1968,
    "ch": "ch04",
-   "in": 937.7,
-   "caption": "Mondoberfläche, Apollo 8, Dezember 1968"
+   "in": 360.3,
+   "caption": "Mond, Apollo 8, Dezember 1968"
   },
   {
    "id": "s084",
@@ -1021,11 +961,11 @@
    "id": "s097",
    "at": "ch05_5:in#2",
    "kind": "clip",
-   "src": "F19",
+   "src": "F17",
    "year": 1968,
    "ch": "ch05",
-   "in": 160.14,
-   "caption": "Simulation: NASA SVS, 2013"
+   "in": 744.73,
+   "caption": "Mondoberfläche, Apollo 8, Dezember 1968"
   },
   {
    "id": "s098",
@@ -1058,10 +998,11 @@
    "id": "s101",
    "at": "ch06_1:Namen",
    "kind": "clip",
-   "src": "F01",
-   "in": 508.62,
+   "src": "F17",
    "year": 1968,
-   "ch": "ch06"
+   "ch": "ch06",
+   "in": 697.37,
+   "caption": "Mondoberfläche, Apollo 8, Dezember 1968"
   },
   {
    "id": "s102",
@@ -1100,6 +1041,7 @@
    "src": "I01",
    "year": 1968,
    "ch": "ch06",
+   "caption": "Foto: AS08-14-2383, 24. Dezember 1968",
    "motion": "in"
   },
   {
@@ -1144,10 +1086,11 @@
    "id": "s110",
    "at": "ch06_4:Buch",
    "kind": "clip",
-   "src": "F09",
-   "in": 801.19,
+   "src": "F10",
    "year": 1968,
-   "ch": "ch06"
+   "ch": "ch06",
+   "in": 67.0,
+   "caption": "Mondoberfläche, Apollo 8, Dezember 1968"
   },
   {
    "id": "s111",
@@ -1177,7 +1120,8 @@
    "src": "F01",
    "in": 542.39,
    "year": 1968,
-   "ch": "ch06"
+   "ch": "ch06",
+   "caption": "An Bord von Apollo 8, Dezember 1968"
   },
   {
    "id": "s114",
@@ -1285,11 +1229,11 @@
    "id": "s123",
    "at": "ch07_2:selbst",
    "kind": "clip",
-   "src": "F19",
+   "src": "F17",
    "year": 1968,
    "ch": "ch07",
-   "in": 146.8,
-   "caption": "Simulation: NASA SVS, 2013"
+   "in": 732.9,
+   "caption": "Mondoberfläche, Apollo 8, Dezember 1968"
   },
   {
    "id": "s124",
@@ -1334,10 +1278,11 @@
    "id": "s128",
    "at": "ch07_4",
    "kind": "clip",
-   "src": "F02",
-   "in": 32.46,
+   "src": "F09",
    "year": 1968,
-   "ch": "ch07"
+   "ch": "ch07",
+   "in": 3264.5,
+   "caption": "Kontrollraum Houston, 25. Dezember 1968"
   },
   {
    "id": "s129",
@@ -1355,7 +1300,8 @@
    "src": "F01",
    "in": 317.73,
    "year": 1968,
-   "ch": "ch08"
+   "ch": "ch08",
+   "caption": "An Bord von Apollo 8, Dezember 1968"
   },
   {
    "id": "s131",
@@ -1364,7 +1310,8 @@
    "src": "F03",
    "in": 776.27,
    "year": 1968,
-   "ch": "ch08"
+   "ch": "ch08",
+   "caption": "An Bord von Apollo 8, Dezember 1968"
   },
   {
    "id": "s132",
@@ -1373,17 +1320,18 @@
    "src": "F01",
    "in": 1088.17,
    "year": 1968,
-   "ch": "ch08"
+   "ch": "ch08",
+   "caption": "An Bord von Apollo 8, Dezember 1968"
   },
   {
    "id": "s133",
    "at": "ch08_2:anpeilen",
-   "kind": "still",
-   "src": "I07",
+   "kind": "clip",
+   "src": "F01",
    "year": 1968,
    "ch": "ch08",
-   "label": "symbolbild",
-   "motion": "in"
+   "in": 332.8,
+   "caption": "An Bord von Apollo 8, Dezember 1968"
   },
   {
    "id": "s134",
@@ -1393,7 +1341,7 @@
    "in": 1144.9,
    "year": 1968,
    "ch": "ch08",
-   "caption": "Apollo 8, Dezember 1968"
+   "caption": "An Bord von Apollo 8, Dezember 1968"
   },
   {
    "id": "s135",
@@ -1402,7 +1350,8 @@
    "src": "F09",
    "in": 856.41,
    "year": 1968,
-   "ch": "ch08"
+   "ch": "ch08",
+   "caption": "Kontrollraum Houston, 25. Dezember 1968"
   },
   {
    "id": "s136",
@@ -1411,75 +1360,90 @@
    "src": "F09",
    "in": 866.48,
    "year": 1968,
-   "ch": "ch08"
+   "ch": "ch08",
+   "caption": "Kontrollraum Houston, 25. Dezember 1968"
   },
   {
    "id": "s137",
    "at": "ch08_3",
+   "kind": "clip",
+   "src": "F01",
+   "year": 1968,
+   "ch": "ch08",
+   "in": 1152.8,
+   "caption": "An Bord von Apollo 8, Dezember 1968"
+  },
+  {
+   "id": "s138",
+   "at": "ch08_3:Bedient",
+   "kind": "still",
+   "src": "I07",
+   "year": 1968,
+   "ch": "ch08",
+   "caption": "Bedienfeld DSKY",
+   "label": "symbolbild",
+   "motion": "in"
+  },
+  {
+   "id": "s139",
+   "at": "ch08_3:Hamilton#2",
    "kind": "still",
    "src": "I03",
    "year": 1968,
    "ch": "ch08",
    "label": "symbolbild",
-   "caption": "Simulator-Training, 1968",
+   "caption": "Simulator, 1968",
    "motion": "in"
   },
   {
-   "id": "s138",
-   "at": "ch08_3:sie",
-   "kind": "clip",
-   "src": "F09",
-   "in": 877.68,
+   "id": "s139b",
+   "at": "ch08_3:ändern-0.8",
    "year": 1968,
    "ch": "ch08",
-   "label": "symbolbild"
+   "kind": "clip",
+   "src": "F02",
+   "in": 1173.2,
+   "caption": "An Bord von Apollo 8, Dezember 1968"
   },
   {
-   "id": "s139",
-   "at": "ch08_3:ruft",
+   "id": "s140",
+   "at": "ch08_3:Jetzt",
    "kind": "clip",
    "src": "F01",
    "year": 1968,
    "ch": "ch08",
-   "in": 249.4,
-   "caption": "Apollo 8, Dezember 1968"
-  },
-  {
-   "id": "s140",
-   "at": "ch08_3:darf",
-   "kind": "clip",
-   "src": "F09",
-   "in": 2220.0,
-   "year": 1968,
-   "ch": "ch08"
+   "in": 249.2,
+   "caption": "An Bord von Apollo 8, Dezember 1968"
   },
   {
    "id": "s141",
    "at": "ch08_4",
    "kind": "clip",
    "src": "F01",
-   "in": 1065.27,
+   "in": 1094.5,
    "year": 1968,
-   "ch": "ch08"
+   "ch": "ch08",
+   "caption": "An Bord von Apollo 8, Dezember 1968"
   },
   {
    "id": "s142",
    "at": "ch08_4:am",
    "kind": "clip",
    "src": "F01",
-   "in": 1099.16,
+   "in": 1065.27,
    "year": 1968,
-   "ch": "ch08"
+   "ch": "ch08",
+   "caption": "An Bord von Apollo 8, Dezember 1968"
   },
   {
    "id": "s143",
    "at": "ch08_4:die#2",
    "kind": "clip",
-   "src": "F18",
-   "in": 32.31,
+   "src": "F01",
    "year": 1968,
    "ch": "ch08",
-   "caption": "Simulation: NASA SVS, 2013"
+   "in": 1119.8,
+   "caption": "An Bord von Apollo 8, Dezember 1968"
   },
   {
    "id": "s144",
@@ -1496,9 +1460,10 @@
    "at": "ch08_5:zuvor",
    "kind": "clip",
    "src": "F14",
-   "in": 183.09,
    "year": 1968,
-   "ch": "ch08"
+   "ch": "ch08",
+   "in": 216.78,
+   "caption": "Bergung, 27. Dezember 1968"
   },
   {
    "id": "s147",
@@ -1626,6 +1591,12 @@
    "ch": "ch09",
    "in": 2235.83,
    "caption": "Kontrollraum Houston, Dezember 1968"
+  },
+  {
+   "id": "s160",
+   "at": "end+0.2",
+   "kind": "black",
+   "year": 1968
   }
  ],
  "cards": [
@@ -1637,13 +1608,6 @@
    "dur": 4.0
   },
   {
-   "text": "George M. Low",
-   "sub": "* 1926 in Wien · NASA Houston",
-   "kind": "place",
-   "at": "ch01_3:Low",
-   "dur": 3.5
-  },
-  {
    "text": "10 Mondumläufe",
    "sub": "20 Std. 11 Min. im Mondorbit",
    "kind": "number",
@@ -1651,20 +1615,19 @@
    "dur": 3.5
   },
   {
-   "text": "GET 089:19",
-   "sub": "Zündung hinter dem Mond · ohne Funk",
+   "text": "TEI-Zündung",
+   "sub": "hinter dem Mond · ohne Funk",
    "kind": "fact",
    "tone": "danger",
-   "at": "ch07_1:Gut",
+   "at": "ch07_1:Dieses",
    "dur": 3.5
   },
   {
-   "text": "P01",
-   "sub": "Startprogramm – mitten im Flug aufgerufen",
-   "kind": "fact",
-   "tone": "danger",
-   "at": "ch08_2:Programm",
-   "dur": 3.0
+   "text": "Margaret Hamilton",
+   "sub": "MIT Instrumentation Lab · Leiterin Software",
+   "kind": "place",
+   "at": "ch08_3:Margaret",
+   "dur": 3.5
   }
  ],
  "quotes": [],
@@ -1672,20 +1635,14 @@
   {
    "file": "tension/slow-pulse-false-vacuum-decay.mp3",
    "from": "ch00_1-0.8",
-   "to": "ch00_4"
-  },
-  {
-   "file": "calm/reflective-natural-light.mp3",
-   "from": "ch00_4",
-   "to": "ch01_1-1.0",
-   "gain_db": -22,
-   "offset": 40.0
+   "to": "ch00_4",
+   "gain_db": -20
   },
   {
    "file": "neutral/bed-laniakea.mp3",
-   "from": "ch01_1-1.0",
+   "from": "ch00_4",
    "to": "ch02_1-1.0",
-   "gain_db": -21
+   "gain_db": -23
   },
   {
    "file": "neutral/bed-icelandic-arpeggios.mp3",

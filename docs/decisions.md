@@ -162,6 +162,14 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   - Mọi việc Raumfahrt đi qua MrBeast; Sếp không mở phiên trực tiếp nữa. Agent dừng ở cổng nào thì báo MrBeast.
   - Đã sửa: `AGENTS.md` (mục "Ai điều phối, Sếp ở đâu", luật cứng 10), `docs/pipeline.md` mục 0, la bàn 1.9, `title-thumbnail-rules.md`, sổ tay, `qc-checklist.md`, hiến pháp mục 6 (báo MrBeast), các skill. Chuỗi báo lỗi trong `core/scripts` còn ghi "báo Sếp", sửa ở cửa sổ sửa code kế tiếp; hiểu là báo MrBeast.
 
+- 2026-12-05: **E001 qua 3 cổng bằng ngoại lệ Sếp quyết** (MrBeast chuyển lời; Sếp tự chạy lệnh cho 2 cổng Neon).
+  - `chapter:ch08` ở 80 điểm (gắn bản 41037aa9094f): còn lỗi thiếu ảnh Margaret Hamilton có giấy phép rõ (luật cứng 2), không phải lỗi dựng. Đã tìm ảnh NASA tự ghi credit "NASA" trong 20 phút, không có.
+  - `final` ở 84,3 điểm (gắn bản 4a41e433696e): Sếp chấp nhận tập 1 như hiện tại, không sửa chương 0-2.
+  - `vs-reference` 67,3 điểm: Opus ghi ngoại lệ thường theo quyết định trên.
+  - Công cụ mới: `status.py override --by sep`. Chỉ dùng cho cổng Neon High khi Sếp quyết. Lý do phải có "Sếp quyết". Chỉ gắn bản đã chấm ở lượt cuối (in_sha khớp). Sửa bản sau đó thì ngoại lệ mất hiệu lực.
+  - Bài học cho tập sau ở `docs/error-log.md` mục 39-44.
+  - Tên video trong kho giống tiêu đề, ":" đổi thành " –" (`deliver.py`, Sếp yêu cầu).
+
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library. Phải xong trước tập thật đầu tiên.
 - Logo và banner làm lại; tên các kênh 2-3 và bộ áo của chúng.

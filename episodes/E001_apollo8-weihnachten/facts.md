@@ -77,6 +77,8 @@ Mọi con số, ngày, lời trích trong `script.de.md` phải có dòng ở đ
 | F67 | Rùa trên Zond 5 sống sót; giới chức Mỹ lo Liên Xô sắp đưa người bay vòng Mặt Trăng | NSSDCA Zond 5; [SP4205] ch. 11-2 |
 | F68 | Anders phụ trách hệ thống tàu và chụp ảnh; Lovell ngắm sao bằng kính lục phân (sextant) để dẫn đường | [MR] mục 1, 4.1; [AFJ] |
 | F69 | Saturn V bay 2 lần không người trước Apollo 8 (Apollo 4, 11/1967; Apollo 6, 4/1968) | NASA Saturn V: https://www.nasa.gov/reference/saturn-v/ |
+| F77 | Saturn V AS-503 của Apollo 8 được đưa ra bãi 39A ngày 9/10/1968 (dùng cho nhãn hình F05, cảnh tên lửa trên bệ) | [SP4029] mục Apollo 8, "Space vehicle and MLP transferred to launch complex"; F05 cuộn NASA T803095 |
+| F78 | Apollo 7 phóng ngày 11/10/1968 bằng Saturn IB, bãi 34 (dùng cho nhãn ảnh I21) | NASA S68-48788 / GPN-2000-001171; https://www.nasa.gov/mission/apollo-7/ |
 | F70 | TLI do tầng ba S-IVB, sau khoảng một vòng rưỡi quỹ đạo Trái Đất | [MR] mục 3; [AFJ] ngày 1 |
 | F71 | Bác sĩ cân nhắc khả năng nhiễm virus đường ruột (Magen-Darm-Virus) hoặc phản ứng thích nghi không trọng lực | [MR] mục 8 |
 | F72 | Tín hiệu trở lại sau LOI lúc GET 069:33 (khoảng 35 phút sau khi mất) | [MR] bảng 6-I; [AFJ] |
@@ -84,3 +86,5 @@ Mọi con số, ngày, lời trích trong `script.de.md` phải có dòng ở đ
 | F74 | Low ở ASPO (Apollo Spacecraft Program Office) tại Houston năm 1968 | NASA bio George M. Low |
 | F75 | Cửa sổ phóng Apollo 8 là tháng 12/1968 (bắt đầu 21/12, chọn theo điều kiện chiếu sáng vùng đáp tương lai); tới quỹ đạo Mặt Trăng 24/12 | [SP4205] ch. 11-3; [MR] mục 1-2 |
 | F76 | Sond 5 là cách viết tiếng Đức của Zond 5 | de.wikipedia Sond 5 |
+| F79 | Margaret Hamilton lãnh đạo bộ phận phần mềm (Software Engineering Division) của MIT Instrumentation Laboratory, nơi viết phần mềm bay Apollo | NASA: https://www.nasa.gov/people/margaret-hamilton/ (kiểm); MIT News 2016 |
+| F80 | Máy tính dẫn đường Apollo được điều khiển qua bàn phím DSKY bằng mã số (Verb/Noun) | NASA: https://www.nasa.gov/history/afj/compessay.html (AFJ, Apollo Guidance Computer) |
