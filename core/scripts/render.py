@@ -160,7 +160,7 @@ def concat(chunks, audio, out, t0, t1, scale=None, crf=None):
                 ms = round(v0 * 1000)
                 rz.ff('-i', out, '-ss', f'{t0:.3f}', '-to', f'{t1:.3f}', '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
                       '-af', f'adelay={ms}:all=1', '-c:a', AAC, '-profile:a', 'aac_low', '-b:a', '384k', '-ar', 48000, '-ac', 2,
-                      '-movflags', '+faststart', '-use_editlist', 0, '-video_track_timescale', '15360', tmp)
+                      '-movflags', '+faststart', '-use_editlist', 0, '-video_track_timescale', '15360', '-shortest', tmp)  # sổ lỗi 51: cắt đuôi tiếng dư
                 tmp.replace(out)
 
 

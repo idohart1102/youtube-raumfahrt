@@ -228,6 +228,14 @@ def t_confirm(tmp: Path):
     case('chương qua lượt có phạm vi chưa ĐẠT tới khi có lượt xác nhận toàn chương >= 85', (not scoped_ok) and full_ok, why)
 
 
+def t_crop(ep: Path):
+    import prep_assets
+    R = ep / 'media' / 'raw'
+    got = {n: prep_assets.cropdetect(next(R.glob(n + '-*')), t) for n, t in (('F11', 30), ('F14', 20), ('F05', 255), ('F04', 460))}
+    ok = got['F11'] == got['F14'] == 'iw:ih:0:0' and got['F05'] != 'iw:ih:0:0' and got['F04'] != 'iw:ih:0:0'
+    case('dò viền (sổ lỗi 33, 35): không cắt nguồn 16:9 nền đen, vẫn cắt viền phim 4:3', ok, str(got))
+
+
 def t_shots_gpt(ep: Path):
     """(RZ_GPT=1) Danh mục cảnh trên F01 của E002 ở đúng ca sổ lỗi 50: đoạn 568,4 s +19 s có thẻ ATTENUATION."""
     (ep / 'qa' / 'shots.json').unlink(missing_ok=True)
@@ -256,6 +264,7 @@ def main():
     if e002 and e002.is_dir():
         t_coverage(e002, tmp)
         t_plan_lint(e002, tmp)
+        t_crop(tmp / 'E902_starfish')
         if os.environ.get('RZ_GPT') == '1':
             t_hook_gpt(tmp / 'E902_starfish')
             t_shots_gpt(tmp / 'E902_starfish')

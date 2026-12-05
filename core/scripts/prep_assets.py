@@ -23,10 +23,26 @@ import rz
 
 
 def cropdetect(src: Path, at: float) -> str:
-    out = subprocess.run(['ffmpeg', '-nostdin', '-ss', str(at), '-t', '3', '-i', str(src), '-vf', 'cropdetect=24:2:0',
+    """Dò viền đen/xám của phim 4:3 (sổ lỗi 33, 35). Nguồn 16:9 trở lên (mô phỏng SVS nền vũ trụ đen) không dò: cropdetect cắt nhầm
+    nền đen. Ngưỡng 60 để thấy viền xám của phim JSC. Kết quả cắt quá 25% chiều nào thì bỏ (dò sai ở cảnh tối)."""
+    r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,sample_aspect_ratio',
+                        '-of', 'csv=p=0', str(src)], capture_output=True, text=True).stdout.strip().split(',')
+    try:
+        w, h = int(r[0]), int(r[1])
+        sar = [int(x) for x in r[2].split(':')] if len(r) > 2 and ':' in r[2] and r[2] != '0:1' else [1, 1]
+        if w * sar[0] / (h * sar[1]) >= 1.7:
+            return 'iw:ih:0:0'
+    except (ValueError, IndexError, ZeroDivisionError):
+        w = h = 0
+    out = subprocess.run(['ffmpeg', '-nostdin', '-ss', str(at), '-t', '3', '-i', str(src), '-vf', 'cropdetect=60:2:0',
                           '-f', 'null', '-'], capture_output=True, text=True).stderr
     crops = [l.split('crop=')[-1].strip() for l in out.splitlines() if 'crop=' in l]
-    return crops[-1] if crops else 'iw:ih:0:0'
+    if not crops:
+        return 'iw:ih:0:0'
+    m = re.match(r'(\d+):(\d+):', crops[-1])
+    if m and w and h and (int(m.group(1)) < 0.75 * w or int(m.group(2)) < 0.75 * h):
+        return 'iw:ih:0:0'
+    return crops[-1]
 
 
 def flags(clip: Path):
@@ -71,7 +87,7 @@ def main():
         key = f"{c['src']}@{f.get('crop_at')}"
         if key not in crops:
             at = f.get('crop_at') if f.get('crop_at') is not None else max(0.0, rz.duration(src) / 2)
-            crops[key] = f.get('crop') or cropdetect(src, float(at))
+            crops[key] = 'iw:ih:0:0' if f.get('no_crop') else (f.get('crop') or cropdetect(src, float(at)))
     rz.save_json(crops_p, crops)
 
     def cut(c):
