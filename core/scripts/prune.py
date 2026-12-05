@@ -143,6 +143,16 @@ def main():
         if len(items) > 40:
             print(f'  … và {len(items) - 40} file nữa')
         return
+    apply(ep, items)
+
+
+def apply(ep: Path, items) -> tuple[int, int]:
+    """Xóa danh sách đã lọc: ghi log.md TRƯỚC từng file, chỉ trong thư mục tập; đánh deleted: trong footage/images."""
+    for _, p, _ in items:
+        assert ep in p.resolve().parents, p  # không bao giờ ra ngoài thư mục tập
+    tot = sum(size(p) for _, p, _ in items)
+    if not items:
+        return 0, 0
     today = dt.date.today().isoformat()
     foot = rz.load_yaml(ep / 'footage.yaml')
     imgs = rz.load_yaml(ep / 'images.yaml')
@@ -161,6 +171,18 @@ def main():
         rz.save_yaml(ep / 'images.yaml', imgs)
     rz.log(ep, f'prune.py: đã dọn {len(items)} file, giải phóng {tot / 1e9:.2f} GB')
     print(f'đã xóa {len(items)} file, giải phóng {tot / 1e9:.2f} GB')
+    return len(items), tot
+
+
+def auto(ep: Path, step: str) -> None:
+    """Tự dọn ở cuối bước tu-lieu, giong, dung-tap (luật cứng 13, sổ lỗi 41). Không bao giờ làm hỏng bước chính."""
+    try:
+        items, _ = candidates(ep)
+        if items:
+            n, tot = apply(ep, items)
+            print(f'prune (tự động, cuối bước {step}): {n} file, {tot / 1e9:.2f} GB')
+    except Exception as e:  # noqa: BLE001
+        print(f'prune (tự động, cuối bước {step}) bỏ qua: {e}')
 
 
 if __name__ == '__main__':

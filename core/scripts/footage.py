@@ -52,6 +52,8 @@ def cmd_add(a):
                   'credit': a.credit or a.archive, 'year': a.year, 'kind': a.kind, 'death_audio': a.death_audio}
     rz.save_yaml(ep / 'footage.yaml', foot)
     print(f'{a.id}: {out.name} ({rz.duration(out):.0f} s)' if a.kind in ('video', 'audio') else f'{a.id}: {out.name}')
+    import prune  # noqa: PLC0415  luật cứng 13: dọn tư liệu đã đánh rejected cuối bước tư liệu
+    prune.auto(ep, 'tu-lieu')
 
 
 def cmd_refetch(a):
@@ -81,6 +83,8 @@ def cmd_probe(a):
         tot += d if f.get('kind', 'video') == 'video' else 0
         print(f"| {k} | {f.get('kind')} | {f.get('year')} | {f.get('license')} | {d / 60:.1f} ph | {'có' if p.exists() else 'THIẾU'} |")
     print(f'\nTổng video thô: {tot / 60:.0f} phút. Tập 22-26 phút cần khoảng 200-400 cảnh không lặp (sổ tay B.1).')
+    import prune  # noqa: PLC0415
+    prune.auto(ep, 'tu-lieu')
 
 
 def cmd_preview(a):

@@ -130,6 +130,8 @@ def main():
     print(f'{len(cuts)} clip, {len(need_img)} ảnh; {len(flag_rows)} clip có cờ (qa/asset_flags.md)')
     if errs:
         raise SystemExit('LỖI:\n- ' + '\n- '.join(errs))
+    import prune  # noqa: PLC0415  luật cứng 13: dọn clip của cảnh đã bỏ cuối bước chuẩn bị dựng
+    prune.auto(ep, 'dung-tap')
 
 
 if __name__ == '__main__':

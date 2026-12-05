@@ -211,6 +211,8 @@ def main():
                 in_sha=sigs.current(ep, 'voice-machine'))
     rz.log(ep, f'giọng: khớp {total:.1%}, {len(crit)} nghi nặng, tạo {len(made)} đoạn ({chars} ký tự)')
     print(f'{out}: khớp {total:.1%}, {len(crit)} nghi nặng, đoạn thấp: {low or "không"}')
+    import prune  # noqa: PLC0415  luật cứng 13: dọn media bị loại cuối bước giọng
+    prune.auto(ep, 'giong')
 
 
 if __name__ == '__main__':

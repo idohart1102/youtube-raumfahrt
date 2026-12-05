@@ -315,6 +315,8 @@ def main():
             rz.save_json(out.with_suffix('.json'), {'sig': sigs.chapter_sig(ep, chid), 'ts': rz.now()})
         print(f'{out} ({t1 - t0:.1f} s, {len(cs)} cảnh)')
     rz.set_status(ep, step='4e-chuong')
+    import prune  # noqa: PLC0415  luật cứng 13: dọn chunk cũ, clip bỏ, bản sao chấm cuối bước dựng
+    prune.auto(ep, 'dung-tap')
 
 
 if __name__ == '__main__':

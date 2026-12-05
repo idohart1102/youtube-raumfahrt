@@ -44,6 +44,32 @@ def main():
         E.append(f'video tư liệu chỉ {ratio:.0%} thời lượng (luật 1: từ khoảng 80%)')
     elif ratio < 0.80:
         W.append(f'video tư liệu {ratio:.0%}, sát ngưỡng 80%')
+    # 1b. tỉ lệ video theo từng đoạn 6 phút (sổ lỗi 41: E001 đạt 80% cả tập nhưng đoạn mở chỉ khoảng 65%)
+    WIN = 360.0
+    edges = [x * WIN for x in range(int(content_end // WIN) + 1)] + [content_end]
+    if len(edges) >= 3 and edges[-1] - edges[-2] < 120:  # đoạn cuối quá ngắn: gộp vào đoạn trước
+        edges.pop(-2)
+    for w0, w1 in zip(edges, edges[1:]):
+        if w1 - w0 <= 0:
+            continue
+        vw = sum(max(0.0, min(s['end'], w1, content_end) - max(s['start'], w0)) for s in epi['scenes'] if s['kind'] == 'clip')
+        rw = vw / (w1 - w0)
+        tag = f'{int(w0 // 60)}:{int(w0 % 60):02d}-{int(w1 // 60)}:{int(w1 % 60):02d}'
+        if rw < 0.78:
+            E.append(f'đoạn {tag}: video tư liệu chỉ {rw:.0%} (từng đoạn 6 phút phải từ khoảng 80%, nhất là đoạn mở; sổ lỗi 41)')
+        elif rw < 0.80:
+            W.append(f'đoạn {tag}: video tư liệu {rw:.0%}, sát ngưỡng 80%')
+    _plan = {x['id']: x for x in rz.load_json(ep / 'edl.json', {}).get('scenes', [])}
+    # 1c. mỗi ảnh tĩnh, tài liệu hay sa bàn chỉ dùng 1 lần cả tập (sổ lỗi 41: E001 lặp LM-3, Lovell 3 lần)
+    seen = {}
+    for s in epi['scenes']:
+        if s['kind'] in ('still', 'doc', 'ai', 'sabaan') and s['start'] < content_end:
+            key = ctx[s['id']].get('src') or (s.get('sabaan') and 'sa bàn ' + ', '.join(sorted(str(i.get('img') or i.get('src') or '') for i in s['sabaan'].get('items', []))))
+            if key:
+                seen.setdefault(key, []).append(s['id'])
+    for key, ids in seen.items():
+        if len(ids) > 1 and not any(_plan.get(i, {}).get('reuse_ok') for i in ids):
+            E.append(f'ảnh {key} dùng {len(ids)} lần ({", ".join(ids)}): mỗi ảnh tĩnh hoặc sa bàn chỉ 1 lần cả tập (sổ lỗi 41; thật cần thì ghi reuse_ok)')
 
     # 2. giấy phép, năm, nhãn
     used_src = {c['src'] for c in cuts} | {ctx[s['id']]['src'] for s in epi['scenes'] if s['kind'] in ('still', 'doc')}
