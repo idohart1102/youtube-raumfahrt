@@ -133,6 +133,7 @@ F11:
   credit: NASA Goddard
   year: 2017
   kind: video
+  crop: 'iw:ih:0:0'  # nền vũ trụ đen làm cropdetect cắt nhầm vào cụm chấm (E002 ảnh ghép lượt 2)
   death_audio: false
 F13:
   file: media/raw/F13-NASA-Supercharging-the-Radiation-Belts.mp4
@@ -179,45 +180,53 @@ F14:
   file: media/raw/F14-SVS5258-all-trackable-wActive.webm
   title: SVS5258 all trackable wActive
   archive: Wikimedia Commons / NASA SVS
-  url: https://commons.wikimedia.org/wiki/File:Tracking_Satellites_and_Space_Debris_in_Earth_Orbit_(Feb_2024)_(SVS5258_-_all_trackable_wActive_2160p60).webm (1080p-Transcode)
+  url: https://commons.wikimedia.org/wiki/File:Tracking_Satellites_and_Space_Debris_in_Earth_Orbit_(Feb_2024)_(SVS5258_-_all_trackable_wActive_2160p60).webm
+    (1080p-Transcode)
   license: Public Domain (NASA Scientific Visualization Studio, SVS 5258, Stand Februar 2024; Beleg https://commons.wikimedia.org/wiki/Category:SVS5258
     und https://svs.gsfc.nasa.gov/5258)
   credit: NASA SVS
   year: 2024
   kind: video
+  crop: 'iw:ih:0:0'  # nền vũ trụ đen làm cropdetect cắt nhầm vào cụm chấm (E002 ảnh ghép lượt 2)
   death_audio: false
 F15:
   file: media/raw/F15-SVS5258-starlink.webm
   title: SVS5258 starlink
   archive: Wikimedia Commons / NASA SVS
-  url: https://commons.wikimedia.org/wiki/File:Tracking_Satellites_and_Space_Debris_in_Earth_Orbit_(Feb_2024)_(SVS5258_-_starlink_2160p60).webm (1080p-Transcode)
+  url: https://commons.wikimedia.org/wiki/File:Tracking_Satellites_and_Space_Debris_in_Earth_Orbit_(Feb_2024)_(SVS5258_-_starlink_2160p60).webm
+    (1080p-Transcode)
   license: Public Domain (NASA Scientific Visualization Studio, SVS 5258, Stand Februar 2024; Beleg https://commons.wikimedia.org/wiki/Category:SVS5258
     und https://svs.gsfc.nasa.gov/5258)
   credit: NASA SVS
   year: 2024
   kind: video
+  crop: 'iw:ih:0:0'  # nền vũ trụ đen làm cropdetect cắt nhầm vào cụm chấm (E002 ảnh ghép lượt 2)
   death_audio: false
 F16:
   file: media/raw/F16-SVS5258-all-trackable-closer.webm
   title: SVS5258 all trackable closer
   archive: Wikimedia Commons / NASA SVS
-  url: https://commons.wikimedia.org/wiki/File:Tracking_Satellites_and_Space_Debris_in_Earth_Orbit_(Feb_2024)_(SVS5258_-_all_trackable_closer_2160p60).webm (1080p-Transcode)
+  url: https://commons.wikimedia.org/wiki/File:Tracking_Satellites_and_Space_Debris_in_Earth_Orbit_(Feb_2024)_(SVS5258_-_all_trackable_closer_2160p60).webm
+    (1080p-Transcode)
   license: Public Domain (NASA Scientific Visualization Studio, SVS 5258, Stand Februar 2024; Beleg https://commons.wikimedia.org/wiki/Category:SVS5258
     und https://svs.gsfc.nasa.gov/5258)
   credit: NASA SVS
   year: 2024
   kind: video
+  crop: 'iw:ih:0:0'  # nền vũ trụ đen làm cropdetect cắt nhầm vào cụm chấm (E002 ảnh ghép lượt 2)
   death_audio: false
 F17:
   file: media/raw/F17-SVS5258-all-trackable.webm
   title: SVS5258 all trackable
   archive: Wikimedia Commons / NASA SVS
-  url: https://commons.wikimedia.org/wiki/File:Tracking_Satellites_and_Space_Debris_in_Earth_Orbit_(Feb_2024)_(SVS5258_-_all_trackable_2160p60).webm (1080p-Transcode)
+  url: https://commons.wikimedia.org/wiki/File:Tracking_Satellites_and_Space_Debris_in_Earth_Orbit_(Feb_2024)_(SVS5258_-_all_trackable_2160p60).webm
+    (1080p-Transcode)
   license: Public Domain (NASA Scientific Visualization Studio, SVS 5258, Stand Februar 2024; Beleg https://commons.wikimedia.org/wiki/Category:SVS5258
     und https://svs.gsfc.nasa.gov/5258)
   credit: NASA SVS
   year: 2024
   kind: video
+  crop: 'iw:ih:0:0'  # nền vũ trụ đen làm cropdetect cắt nhầm vào cụm chấm (E002 ảnh ghép lượt 2)
   death_audio: false
 I04:
   file: media/raw/I04-Kennedy-address-Test-Ban-Treaty-26-July-1963.jpg
@@ -228,4 +237,14 @@ I04:
   credit: Abbie Rowe / JFK Library
   year: 1963
   kind: image
+  death_audio: false
+I05:
+  file: media/raw/I05-Soviet-stamp-1963-Test-Ban-Treaty-Moscow.jpg
+  title: Soviet stamp 1963 Test Ban Treaty Moscow
+  archive: Wikimedia Commons
+  url: https://upload.wikimedia.org/wikipedia/commons/6/67/The_Soviet_Union_1963_CPA_2943_stamp.jpg
+  license: Public Domain (Briefmarke der Sowjetunion 1963, CPA 2943, amtliches Werk, PD-RU-exempt; Beleg https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1963_CPA_2943_stamp_(Treaty_Banning_Nuclear_Weapon_Tests_in_the_Atmosphere,_in_Outer_Space_and_Under_Water,_Moscow._Treaty_name,_Spasskaya_Tower_and_globe).jpg)
+  credit: Post der UdSSR (1963)
+  year: 1963
+  kind: doc
   death_audio: false

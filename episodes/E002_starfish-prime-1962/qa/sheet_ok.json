@@ -1,1291 +1,1011 @@
 {
  "s001": {
-  "h0": "b9817c6a3c35",
+  "h0": "e8fbcfc4a87e",
   "by": "gpt-6.2-sol",
-  "page_sha": "90d4ebea606d",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ba khung phong cảnh trông khá sáng so với lời mở vào tối Chủ nhật. Địa điểm quay chưa xác minh được từ ảnh ghép."
- },
- "s002": {
-  "h0": "048a5f1465a0",
-  "by": "gpt-6.2-sol",
-  "page_sha": "90d4ebea606d",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Hai khung đầu cho thấy một cơ sở ngoài trời. Ảnh ghép chưa đủ để xác minh ngày quay 8/7/1962."
- },
- "s008": {
-  "h0": "996a4f9d522f",
-  "by": "gpt-6.2-sol",
-  "page_sha": "7c97e9a5e353",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Khung 1–3 cho thấy thiết bị quan sát và nhân viên vận hành. Chưa xác nhận được ngày quay của các khung này."
- },
- "s009": {
-  "h0": "9ce1f4773461",
-  "by": "gpt-6.2-sol",
-  "page_sha": "7c97e9a5e353",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Khung 2–4 khớp lời gốc về lúc tên lửa rời bệ. Còn mép tối mỏng ở hai bên."
- },
- "s011": {
-  "h0": "3c24daaaa93f",
-  "by": "gpt-6.2-sol",
-  "page_sha": "7c97e9a5e353",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung là cùng một quả cầu lửa. Đoạn F01 ở 4:14 chưa có định danh vụ nổ và nằm gần phần nói về các vụ thử năm 1958. [Phim gốc AEC](https://commons.wikimedia.org/wiki/File:High_Altitude_Weapons_Effects_1962_AEC_DOMINIC_STARFISH_PRIME_CHECKMATE_BLUEGILL_KINGFISH_TIGHTROPE.webm)"
- },
- "s012": {
-  "h0": "b1e72088ecdb",
-  "by": "gpt-6.2-sol",
-  "page_sha": "7c97e9a5e353",
-  "ts": "2026-12-05T20:28:09",
+  "page_sha": "8727fc31273e",
+  "ts": "2026-12-05T21:16:30",
   "note": ""
  },
- "s013": {
-  "h0": "1e672242b59a",
+ "s002": {
+  "h0": "45f5b1247328",
   "by": "gpt-6.2-sol",
-  "page_sha": "5d724e6804b4",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung còn viền đen mỏng ở mép phải. Hoạt hình đã khai stand_in."
+  "page_sha": "8727fc31273e",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Khung đầu gần như nối liền khung cuối s001. Máy bay lọt vào khung cuối khi lời vẫn kể về tiệc trên sân thượng."
+ },
+ "s008": {
+  "h0": "e4cb741e9cc5",
+  "by": "gpt-6.2-sol",
+  "page_sha": "44d300e452d4",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Bốn khung phóng còn viền tối mỏng ở hai mép dọc."
+ },
+ "s009": {
+  "h0": "f21bcee87157",
+  "by": "gpt-6.2-sol",
+  "page_sha": "44d300e452d4",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
+ },
+ "s011": {
+  "h0": "601952379323",
+  "by": "gpt-6.2-sol",
+  "page_sha": "44d300e452d4",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
+ },
+ "s012": {
+  "h0": "9a03b21a798d",
+  "by": "gpt-6.2-sol",
+  "page_sha": "44d300e452d4",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Hoạt hình đã khai hình đứng thay. Ba khung còn viền tối mỏng ở mép dọc."
+ },
+ "s013": {
+  "h0": "09d884f7399f",
+  "by": "gpt-6.2-sol",
+  "page_sha": "8244eff9d39b",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
  },
  "s014": {
-  "h0": "0ca07d67f443",
+  "h0": "0d530863469c",
   "by": "gpt-6.2-sol",
-  "page_sha": "5d724e6804b4",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Quả cầu sáng ở khung 2–3 xuất hiện lại ở s096 do F01 chiếu lại cùng góc quay."
- },
- "s015": {
-  "h0": "7f8bd970e575",
-  "by": "gpt-6.2-sol",
-  "page_sha": "5d724e6804b4",
-  "ts": "2026-12-05T20:28:09",
+  "page_sha": "e353fdd3a62c",
+  "ts": "2026-12-05T21:24:28",
   "note": ""
  },
  "s018": {
-  "h0": "1e5408bcf18d",
+  "h0": "d9031ccaa96f",
   "by": "gpt-6.2-sol",
-  "page_sha": "5d724e6804b4",
-  "ts": "2026-12-05T20:28:09",
+  "page_sha": "8244eff9d39b",
+  "ts": "2026-12-05T21:16:30",
   "note": ""
  },
  "s019": {
-  "h0": "b95f17b73e2f",
+  "h0": "37c49c006fb6",
   "by": "gpt-6.2-sol",
-  "page_sha": "4c6fbef00bbe",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "e353fdd3a62c",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Khung đầu lặp gần như cùng bố cục Trái Đất và hai vành màu ở khung cuối s017."
  },
  "s020": {
-  "h0": "51c4bd62d9d9",
+  "h0": "3c47711c4102",
   "by": "gpt-6.2-sol",
-  "page_sha": "4c6fbef00bbe",
-  "ts": "2026-12-05T20:28:09",
+  "page_sha": "48d73a094e09",
+  "ts": "2026-12-05T21:16:30",
   "note": ""
  },
  "s021": {
-  "h0": "3fc0ddc591c4",
+  "h0": "c36bb013d5e4",
   "by": "gpt-6.2-sol",
-  "page_sha": "4c6fbef00bbe",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "48d73a094e09",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung còn viền tối mỏng hai bên."
  },
  "s022": {
-  "h0": "e28e76c913e8",
+  "h0": "437bf63bf31e",
   "by": "gpt-6.2-sol",
-  "page_sha": "4c6fbef00bbe",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung còn viền đen dọc mỏng ở hai mép."
+  "page_sha": "48d73a094e09",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Khung cuối gần như trùng màn khói ở khung đầu s023."
  },
  "s023": {
-  "h0": "26df914ceba4",
+  "h0": "12557e8f1e5b",
   "by": "gpt-6.2-sol",
-  "page_sha": "4c6fbef00bbe",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "48d73a094e09",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Khung đầu gần như trùng khung cuối s022. Ảnh ghép chưa đủ để xác định đoạn khói có bị lặp khi phát."
  },
  "s024": {
-  "h0": "e1a4e480555e",
+  "h0": "e11cf301e802",
   "by": "gpt-6.2-sol",
-  "page_sha": "4c6fbef00bbe",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cắt từ tên lửa đã lên cao ở cuối s023 về tên lửa sát bệ ở khung đầu s024, tạo cảm giác quay lại đầu cú phóng."
+  "page_sha": "48d73a094e09",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
  },
  "s025": {
-  "h0": "f1b16d6e5742",
+  "h0": "fe4f84b47b37",
   "by": "gpt-6.2-sol",
-  "page_sha": "edc8f92e184e",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "f391f2bf24f1",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Ba khung máy bay trên sân đỗ phù hợp làm hình dẫn cho đoạn quay ngược thời gian."
  },
  "s026": {
-  "h0": "ea8a746afe2d",
+  "h0": "16d9a9dc18d8",
   "by": "gpt-6.2-sol",
-  "page_sha": "edc8f92e184e",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung là máy bay trên sân đỗ. Hình hơi lỏng với câu dẫn về vụ phóng, nhưng vẫn cùng bối cảnh Operation Dominic năm 1962."
+  "page_sha": "f391f2bf24f1",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Hoạt họa Thor năm 1959 đã khai hình đứng thay. Lời dẫn kể thông báo của Liên Xô năm 1961 và không gán bản đồ cho thông báo đó."
  },
  "s027": {
-  "h0": "b6cc4a9a4972",
+  "h0": "741d6cbe333f",
   "by": "gpt-6.2-sol",
-  "page_sha": "edc8f92e184e",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "f391f2bf24f1",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cảnh máy bay Mỹ năm 1962 đã khai hình đứng thay cho đoạn nói về ba năm tạm ngừng thử hạt nhân."
  },
  "s028": {
-  "h0": "a7831055edf6",
+  "h0": "002735bf743e",
   "by": "gpt-6.2-sol",
-  "page_sha": "edc8f92e184e",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
- },
- "s029": {
-  "h0": "629fd7cd7937",
-  "by": "gpt-6.2-sol",
-  "page_sha": "edc8f92e184e",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "f391f2bf24f1",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cảnh máy bay năm 1962 đã khai hình đứng thay cho đoạn kể năm 1961. Khung đầu khác rõ khung cuối s027."
  },
  "s031": {
-  "h0": "5a16d592ed21",
+  "h0": "4035f5ce38c5",
   "by": "gpt-6.2-sol",
-  "page_sha": "25d85bfc1d1f",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung cho thấy máy bay USAF, liên hệ gián tiếp với lời về tuyên bố tháng 3."
- },
- "s032": {
-  "h0": "9a2c04826384",
-  "by": "gpt-6.2-sol",
-  "page_sha": "25d85bfc1d1f",
-  "ts": "2026-12-05T20:28:09",
+  "page_sha": "60903d1e1ed1",
+  "ts": "2026-12-05T21:27:18",
   "note": ""
  },
  "s033": {
-  "h0": "fb72d4f4e21f",
+  "h0": "621a5a17d0ec",
   "by": "gpt-6.2-sol",
-  "page_sha": "25d85bfc1d1f",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ba khung đường chân trời tối chuyển sang đoạn Thái Bình Dương, nhưng chưa gợi được việc Moskva bác đề nghị."
+  "page_sha": "89f8b4f6ac89",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Khung 3 hơi mờ khi chuyển sang toàn cảnh trên không, khung 4 đã rõ."
  },
  "s034": {
-  "h0": "03c835229ac9",
+  "h0": "a9ae2f33517c",
   "by": "gpt-6.2-sol",
-  "page_sha": "25d85bfc1d1f",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Khung 3 toàn cảnh bờ biển bị nhòe, khung 4 đã rõ hơn."
+  "page_sha": "89f8b4f6ac89",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
  },
  "s035": {
-  "h0": "f2007d706f93",
+  "h0": "325c73b2b7f6",
   "by": "gpt-6.2-sol",
-  "page_sha": "25d85bfc1d1f",
-  "ts": "2026-12-05T20:28:09",
+  "page_sha": "89f8b4f6ac89",
+  "ts": "2026-12-05T21:16:30",
   "note": ""
  },
  "s036": {
-  "h0": "7cc58c4606ae",
+  "h0": "6f976815309e",
   "by": "gpt-6.2-sol",
-  "page_sha": "25d85bfc1d1f",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "89f8b4f6ac89",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung thẻ tựa «FISH BOWL» còn dải đen hẹp ở hai mép."
  },
  "s037": {
-  "h0": "10d19edadd73",
+  "h0": "7fa367ca5a78",
   "by": "gpt-6.2-sol",
-  "page_sha": "4d41d760e4bc",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Chữ “FISH BOWL” khớp lời “Goldfischglas”. Cả ba khung có mép đen hẹp bên trái."
- },
- "s038": {
-  "h0": "28bede1528e6",
-  "by": "gpt-6.2-sol",
-  "page_sha": "4d41d760e4bc",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ba khung vụ nổ minh họa đúng vế lời phủ định về bom nổ trên biển."
- },
- "s039": {
-  "h0": "191da7af98f2",
-  "by": "gpt-6.2-sol",
-  "page_sha": "4d41d760e4bc",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ba khung nhìn xuống đường băng cho thấy góc quay từ trên cao, nhưng chưa làm rõ độ cao vụ nổ mà lời nhấn mạnh."
- },
- "s040": {
-  "h0": "60f19e021e63",
-  "by": "gpt-6.2-sol",
-  "page_sha": "4d41d760e4bc",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Khung đầu ở giữa đoạn chuyển hình nên chữ “D.O.D. OBJECTIVES” rất mờ. Khung cuối đọc rõ và phù hợp với lời."
- },
- "s041": {
-  "h0": "209b14e629e7",
-  "by": "gpt-6.2-sol",
-  "page_sha": "4d41d760e4bc",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Hai khung ăng-ten và khung kỹ thuật viên vận hành thiết bị phù hợp với vế lời về radar và liên lạc vô tuyến."
- },
- "s042": {
-  "h0": "efeb1736d954",
-  "by": "gpt-6.2-sol",
-  "page_sha": "4d41d760e4bc",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Sơ đồ quỹ đạo trong ba khung phù hợp với câu hỏi giả định về đánh chặn đầu đạn."
- },
- "s043": {
-  "h0": "1e6153d2304f",
-  "by": "gpt-6.2-sol",
-  "page_sha": "6aa99650c740",
-  "ts": "2026-12-05T20:28:09",
+  "page_sha": "78c5c57c4543",
+  "ts": "2026-12-05T21:16:30",
   "note": ""
  },
- "s044": {
-  "h0": "efd42431f7d1",
+ "s038": {
+  "h0": "35c6782fc31e",
   "by": "gpt-6.2-sol",
-  "page_sha": "6aa99650c740",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung còn viền đen mỏng ở hai mép dọc."
+  "page_sha": "78c5c57c4543",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung nhìn từ trên cao xuống đường băng, chỉ gợi gián tiếp độ cao của vụ thử."
+ },
+ "s039": {
+  "h0": "f5984a3303a4",
+  "by": "gpt-6.2-sol",
+  "page_sha": "78c5c57c4543",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Khung đầu bạc sáng và chữ rất mờ. Đến khung cuối mới đọc rõ tiêu đề mục tiêu của Bộ Quốc phòng Mỹ."
+ },
+ "s040": {
+  "h0": "ddf9def5f67a",
+  "by": "gpt-6.2-sol",
+  "page_sha": "78c5c57c4543",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
+ },
+ "s041": {
+  "h0": "37509580612b",
+  "by": "gpt-6.2-sol",
+  "page_sha": "78c5c57c4543",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
+ },
+ "s042": {
+  "h0": "cab8b2e10a14",
+  "by": "gpt-6.2-sol",
+  "page_sha": "78c5c57c4543",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung cho thấy chớp sáng, dễ gợi lóa mắt trong khi lời đang hỏi về nguy cơ làm mù radar của chính mình."
+ },
+ "s043": {
+  "h0": "75a655a8656d",
+  "by": "gpt-6.2-sol",
+  "page_sha": "0bfe9df5b8da",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung có viền tối mỏng ở hai mép dọc. Khung cuối có một chấm đen nhỏ."
+ },
+ "s044": {
+  "h0": "1bb2f56aa467",
+  "by": "gpt-6.2-sol",
+  "page_sha": "0bfe9df5b8da",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả bốn khung còn viền tối mỏng ở hai mép dọc."
  },
  "s045": {
-  "h0": "383cfb23cc9a",
+  "h0": "14f1b0f8a5f4",
   "by": "gpt-6.2-sol",
-  "page_sha": "6aa99650c740",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả bốn khung còn viền đen mỏng ở hai mép dọc."
+  "page_sha": "0bfe9df5b8da",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Lời đọc nêu năm 1958 nhưng cột năm sự kiện ghi 1962. Khung cuối đã mất tên ba thử nghiệm."
  },
  "s046": {
-  "h0": "a4e64db3de72",
+  "h0": "8dd8b9f53af2",
   "by": "gpt-6.2-sol",
-  "page_sha": "6aa99650c740",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Lời nói rõ năm 1958, nhưng cột năm sự kiện ghi 1962. Hai khung đầu là đồ họa hồi cứu các vụ thử."
+  "page_sha": "0bfe9df5b8da",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
  },
  "s048": {
-  "h0": "5b5f22a7ae34",
+  "h0": "9901522966f1",
   "by": "gpt-6.2-sol",
-  "page_sha": "6aa99650c740",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ba khung mẫu gần như giữ nguyên bố cục. Ảnh ghép chưa đủ để xác nhận đoạn đứng hình."
+  "page_sha": "0bfe9df5b8da",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Khung đầu có trời sáng, sang khung giữa nền trời tối hẳn khi bệ phóng bùng sáng."
  },
  "s049": {
-  "h0": "52d12a2c45b1",
+  "h0": "c8b8c73822f0",
   "by": "gpt-6.2-sol",
-  "page_sha": "25b23d0d6d80",
-  "ts": "2026-12-05T20:28:09",
+  "page_sha": "e916b358fdf8",
+  "ts": "2026-12-05T21:16:30",
   "note": ""
  },
  "s051": {
-  "h0": "773c66ad18be",
+  "h0": "145ed35d5d1f",
   "by": "gpt-6.2-sol",
-  "page_sha": "25b23d0d6d80",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung còn dải đen hẹp sát mép hình."
+  "page_sha": "e916b358fdf8",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung có dải đen mỏng ở mép phải. Ba khung gần như trùng nhau, chưa đủ để kết luận clip đứng hình."
  },
  "s052": {
-  "h0": "2459259b6b29",
+  "h0": "ee71163a9a69",
   "by": "gpt-6.2-sol",
-  "page_sha": "25b23d0d6d80",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ba khung lấy mẫu gần như trùng nhau và khó nhận ra tên lửa Thor."
+  "page_sha": "e916b358fdf8",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Đã khai hình đứng thay đúng với câu giới thiệu loại tên lửa. Cả ba khung chủ yếu thấy giàn phóng, khó nhận ra Thor."
  },
  "s053": {
-  "h0": "99c6178cf6f5",
+  "h0": "26b70b5d8682",
   "by": "gpt-6.2-sol",
-  "page_sha": "25b23d0d6d80",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Giàn phóng chiếm phần lớn hình nên Thor khó nhận ra. Hình đứng thay đã được khai và lời đang giới thiệu loại tên lửa."
+  "page_sha": "e916b358fdf8",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung có dải đen mỏng sát mép phải."
  },
  "s054": {
-  "h0": "7c1084785271",
+  "h0": "810900d3eb0e",
   "by": "gpt-6.2-sol",
-  "page_sha": "25b23d0d6d80",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Khung cuối có dây tiền cảnh cắt chéo. Tên lửa và vệt lửa vẫn thấy rõ."
+  "page_sha": "e916b358fdf8",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung chỉ thấy cụm công trình và đường nội bộ, chưa đủ dấu hiệu để xác nhận đây là Johnston như lời dẫn."
  },
  "s055": {
-  "h0": "1a4b51463fea",
+  "h0": "2fb897038cdd",
   "by": "gpt-6.2-sol",
-  "page_sha": "2035dc786e25",
-  "ts": "2026-12-05T20:28:09",
+  "page_sha": "a7e8b40a4518",
+  "ts": "2026-12-05T21:16:30",
   "note": ""
  },
  "s056": {
-  "h0": "7c6d9bf01d2f",
+  "h0": "b2555dd2bd7a",
   "by": "gpt-6.2-sol",
-  "page_sha": "2035dc786e25",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung đều là George Kallis ở bục phát biểu, nên ý đảo nằm xa khu dân cư chưa hiện rõ bằng hình."
- },
- "s057": {
-  "h0": "4088309ffe33",
-  "by": "gpt-6.2-sol",
-  "page_sha": "2035dc786e25",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "a7e8b40a4518",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung định vị được Hawaii và Johnston, nhưng hướng bay về tây nam khó đọc."
  },
  "s058": {
-  "h0": "61cd155c6cee",
+  "h0": "27e3bf7b3098",
   "by": "gpt-6.2-sol",
-  "page_sha": "2035dc786e25",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung cho thấy Hawaii và Johnston, nhưng hướng tây nam khó đọc trên bản đồ."
+  "page_sha": "a7e8b40a4518",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
  },
  "s059": {
-  "h0": "480e2fedf4e5",
+  "h0": "f1c4195aad8a",
   "by": "gpt-6.2-sol",
-  "page_sha": "2035dc786e25",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung có dải đen hẹp ở mép phải."
+  "page_sha": "a7e8b40a4518",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
  },
  "s060": {
-  "h0": "1c33f6e27b09",
+  "h0": "3da75366c3c6",
   "by": "gpt-6.2-sol",
-  "page_sha": "2035dc786e25",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung có dải đen hẹp ở mép phải."
+  "page_sha": "a7e8b40a4518",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung cho thấy công tác chuẩn bị ngoài trời. Chưa đủ dấu hiệu trong ảnh ghép để xác nhận đây là lần thử Bluegill đầu tiên."
  },
  "s061": {
-  "h0": "e766702a95a5",
+  "h0": "d0ef8c824032",
   "by": "gpt-6.2-sol",
-  "page_sha": "a3dbf1ca8a7f",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Các khung ban ngày cho thấy khâu chuẩn bị thiết bị quay, phù hợp với lời giải thích về việc ghi hình ban đêm."
+  "page_sha": "288c1c5339b0",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Bốn khung cho thấy tên lửa rời bệ ban đêm, khớp lời kể. Chưa xác minh được ngày quay của riêng cú phóng."
  },
  "s062": {
-  "h0": "d8cbc73d36a3",
+  "h0": "60c0970dfaf6",
   "by": "gpt-6.2-sol",
-  "page_sha": "a3dbf1ca8a7f",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ba khung cho thấy thiết bị mặt đất đúng thời kỳ. Ảnh ghép chưa đủ để xác định riêng lần thử Bluegill."
+  "page_sha": "288c1c5339b0",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung quay ăng-ten radar dưới trời sáng, trong khi lời kể radar mất dấu sau cú phóng ban đêm. Chưa xác định được ngày quay."
  },
  "s063": {
-  "h0": "8009eb06adf1",
+  "h0": "49a8cf9bc64c",
   "by": "gpt-6.2-sol",
-  "page_sha": "a3dbf1ca8a7f",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ba khung cho thấy tên lửa rời bệ ban đêm, phù hợp với mốc giờ trong lời đọc."
+  "page_sha": "288c1c5339b0",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung cho thấy kỹ thuật viên thao tác trên bàn điều khiển, phù hợp với lời về việc mất dấu tên lửa."
  },
  "s065": {
-  "h0": "60cfdedf9aaf",
+  "h0": "7e13749643be",
   "by": "gpt-6.2-sol",
-  "page_sha": "a3dbf1ca8a7f",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ba khung cho thấy ăng-ten radar đúng thời kỳ. Ảnh ghép chưa xác định được thời điểm quay so với lúc mất dấu."
+  "page_sha": "288c1c5339b0",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Hai khung đầu cho thấy kíp phóng Douglas. Khung cuối chuyển ra đốm sáng xa, phù hợp với đoạn dẫn vào phim của lực lượng đặc nhiệm."
  },
  "s066": {
-  "h0": "7e2263eab328",
+  "h0": "44ded7b2d2ac",
   "by": "gpt-6.2-sol",
-  "page_sha": "a3dbf1ca8a7f",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cảnh kỹ thuật viên thao tác trên bảng điều khiển nối hợp lý từ cảnh radar và phù hợp với lời đọc."
+  "page_sha": "288c1c5339b0",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Bốn khung giữ góc quay xa. Điểm cắt từ s065 đổi rõ vị trí và độ sáng của đốm. Nội dung lời trích khớp mô tả trong [danh mục phim NNSS](https://nnss.gov/wp-content/uploads/NTA-Video-Catalog.pdf#page=79)."
  },
  "s067": {
-  "h0": "fc7dadb001f7",
+  "h0": "275c7e8a35de",
   "by": "gpt-6.2-sol",
-  "page_sha": "0bea7ae7fbbf",
-  "ts": "2026-12-05T20:28:09",
+  "page_sha": "90a8b90d043a",
+  "ts": "2026-12-05T21:16:30",
   "note": ""
  },
  "s068": {
-  "h0": "7e0373ebe5d7",
+  "h0": "4fff44458f90",
   "by": "gpt-6.2-sol",
-  "page_sha": "0bea7ae7fbbf",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "90a8b90d043a",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Khung 3 cắt sang cận cảnh một bộ phận treo, khó xác định có thuộc lần thử thứ hai qua ảnh ghép."
  },
  "s069": {
-  "h0": "81e1c471694b",
+  "h0": "686411ae0cd9",
   "by": "gpt-6.2-sol",
-  "page_sha": "0bea7ae7fbbf",
-  "ts": "2026-12-05T20:28:09",
+  "page_sha": "90a8b90d043a",
+  "ts": "2026-12-05T21:16:30",
   "note": ""
  },
  "s070": {
-  "h0": "8821d4a859d3",
+  "h0": "30aeec089869",
   "by": "gpt-6.2-sol",
-  "page_sha": "0bea7ae7fbbf",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Qua điểm cắt, đốm sáng ở góc dưới phải cuối s069 nhảy lên cao hơn ở khung đầu s070."
- },
- "s071": {
-  "h0": "bada8ad46e01",
-  "by": "gpt-6.2-sol",
-  "page_sha": "0bea7ae7fbbf",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
- },
- "s072": {
-  "h0": "93f1b156ccfe",
-  "by": "gpt-6.2-sol",
-  "page_sha": "0bea7ae7fbbf",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
- },
- "s073": {
-  "h0": "2473387f3790",
-  "by": "gpt-6.2-sol",
-  "page_sha": "44b09e51b053",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "a8216be63809",
+  "ts": "2026-12-05T21:28:55",
+  "note": "Bốn khung cho thấy Thor cất cánh. Khung cuối vẫn thấy luồng phụt, trong khi lời đã kể đến lúc động cơ ngừng và tên lửa vỡ."
  },
  "s074": {
-  "h0": "af79bf9bbd8f",
+  "h0": "57ba86d6979b",
   "by": "gpt-6.2-sol",
-  "page_sha": "44b09e51b053",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Khung đầu là dàn ăng-ten, hai khung sau là tàu biển. Chúng làm nền cho lời kể về 59 giây bay bình thường, nhưng cú cắt trong cảnh hơi đột ngột."
- },
- "s079": {
-  "h0": "b02eec52f69f",
-  "by": "gpt-6.2-sol",
-  "page_sha": "ab9c055425c0",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "818c57e3e153",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung có dải đen mỏng ở mép phải. Thao tác trên bảng điều khiển phù hợp với lời, nhưng ảnh ghép chưa xác nhận đây là lúc phát lệnh hủy."
  },
  "s080": {
-  "h0": "e28dd566be6a",
+  "h0": "e489efd64c5b",
   "by": "gpt-6.2-sol",
-  "page_sha": "ab9c055425c0",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Hai khung đầu có dải đen dọc sát mép phải."
+  "page_sha": "d352b289c8c0",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
  },
  "s081": {
-  "h0": "48ccbb4a6f43",
+  "h0": "19db37ad08cd",
   "by": "gpt-6.2-sol",
-  "page_sha": "ab9c055425c0",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung đều quay xa, khó nhận ra thợ lặn và thao tác trục vớt."
+  "page_sha": "d352b289c8c0",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
  },
  "s082": {
-  "h0": "c4d548aeb695",
+  "h0": "8694357b5857",
   "by": "gpt-6.2-sol",
-  "page_sha": "ab9c055425c0",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung cho thấy một vật hình trụ được hạ xuống, còn lời đang tổng kết hai lần phóng thất bại."
+  "page_sha": "d352b289c8c0",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Hai khung sau còn viền đen mỏng hai bên bảng chữ."
  },
  "s083": {
-  "h0": "42a4bcfdf09b",
+  "h0": "d98f7a455bd6",
   "by": "gpt-6.2-sol",
-  "page_sha": "ab9c055425c0",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "d352b289c8c0",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung còn viền đen mỏng ở mép dọc. Ngày quay riêng của các khung chưa xác định được từ ảnh ghép."
  },
  "s084": {
-  "h0": "a44561c4ed2e",
+  "h0": "fffd0c82ddb0",
   "by": "gpt-6.2-sol",
-  "page_sha": "ab9c055425c0",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "d352b289c8c0",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Ba khung máy bay phù hợp với sắc trời chạng vạng. Địa điểm quay chưa xác định được từ ảnh ghép."
  },
  "s085": {
-  "h0": "3c482d39f4fa",
+  "h0": "5ff996fbc38b",
   "by": "gpt-6.2-sol",
-  "page_sha": "f37da367b3ba",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
- },
- "s086": {
-  "h0": "cac8832cea1e",
-  "by": "gpt-6.2-sol",
-  "page_sha": "f37da367b3ba",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung còn dải tối mỏng ở mép phải."
+  "page_sha": "b028562c80cc",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Hai khung đầu xác lập địa điểm Johnston. Khung cuối hiện địa danh bị cắt sát mép và cả ba khung chưa thấy Thor rời bệ."
  },
  "s087": {
-  "h0": "a0e1b9ab2e50",
+  "h0": "44c8ec65ed34",
   "by": "gpt-6.2-sol",
-  "page_sha": "f37da367b3ba",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ba khung máy bay cất cánh gợi cảnh chạng vạng. Chưa xác nhận được sân bay ở Hawaii từ ảnh ghép."
- },
- "s088": {
-  "h0": "f80baa8c9100",
-  "by": "gpt-6.2-sol",
-  "page_sha": "f37da367b3ba",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Hai khung đầu xác lập bối cảnh Johnston. Khung cuối cắt cụt địa danh ở mép và cả ba khung đều chưa thấy Thor rời bệ."
- },
- "s089": {
-  "h0": "84a7c8617a8c",
-  "by": "gpt-6.2-sol",
-  "page_sha": "f37da367b3ba",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung tập trung vào con tàu và người đứng xem. Chi tiết radar bám mục tiêu chưa được thể hiện rõ."
- },
- "s090": {
-  "h0": "3a2d352d4f22",
-  "by": "gpt-6.2-sol",
-  "page_sha": "f37da367b3ba",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung là cảnh kíp điều khiển, phù hợp làm hình bối cảnh. Mép phải còn dải tối mỏng."
- },
- "s091": {
-  "h0": "df575cca6253",
-  "by": "gpt-6.2-sol",
-  "page_sha": "402e54201b37",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
- },
- "s094": {
-  "h0": "5927bd5c51c1",
-  "by": "gpt-6.2-sol",
-  "page_sha": "402e54201b37",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung có viền đen mỏng hai bên. Lời nhắc Moskva dễ khiến người xem hiểu đây là tàu Liên Xô, nhưng ảnh ghép chưa đủ rõ để xác định tàu."
+  "page_sha": "b028562c80cc",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung cho thấy kíp điều khiển, phù hợp làm cảnh phản ứng. Hoạt động của động cơ chỉ được truyền qua lời."
  },
  "s096": {
-  "h0": "c638c7b94831",
+  "h0": "0d4b36dd6882",
   "by": "gpt-6.2-sol",
-  "page_sha": "402e54201b37",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "59756d0c0719",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung còn viền tối hẹp ở hai mép dọc. Quầng sáng tiếp diễn tự nhiên từ s095."
  },
  "s097": {
-  "h0": "ae10ac774336",
+  "h0": "59f73784dbf6",
   "by": "gpt-6.2-sol",
-  "page_sha": "15a3f32018a3",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Hai khung đầu là bảng địa danh Mauna Loa của phim gốc. Khung cuối cho thấy ánh chớp sát chân trời và còn viền đen dọc mỏng."
+  "page_sha": "a7ba410170f7",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung còn viền đen mỏng ở mép trái. Ánh sáng ở chân trời khớp lời dẫn."
  },
  "s098": {
-  "h0": "2489cd30e54a",
+  "h0": "c46b3cf48c41",
   "by": "gpt-6.2-sol",
-  "page_sha": "15a3f32018a3",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Quầng sáng thay đổi qua ba khung, phù hợp với lời về chớp sáng sát chân trời. Mép phải còn viền đen mỏng."
+  "page_sha": "a7ba410170f7",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả bốn khung bản đồ đều khó đọc vị trí Kwajalein khi lời dẫn nhắc đến đảo san hô này."
  },
  "s099": {
-  "h0": "6bca0260cad4",
+  "h0": "428c692b7e1e",
   "by": "gpt-6.2-sol",
-  "page_sha": "15a3f32018a3",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Khung đầu gần giống khung cuối s098. Quầng sáng tiếp tục biến đổi trong cùng góc máy Mauna Loa."
+  "page_sha": "a7ba410170f7",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Hai khung cuối cho thấy người thao tác ở bàn thiết bị. Chưa thấy rõ động tác ghi chép mà lời dẫn mô tả."
  },
  "s100": {
-  "h0": "85c1c195ca03",
+  "h0": "3577b977a5bb",
   "by": "gpt-6.2-sol",
-  "page_sha": "15a3f32018a3",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Hai phía mốc 373,1 giây gần như cùng bố cục. Quầng sáng còn rõ, khớp với lời kể trời đêm bừng sáng."
- },
- "s101": {
-  "h0": "d67f30c36175",
-  "by": "gpt-6.2-sol",
-  "page_sha": "15a3f32018a3",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả bốn khung là bản đồ Thái Bình Dương, nhưng Kwajalein khó nhận ra khi lời nêu tên đảo san hô."
+  "page_sha": "a7ba410170f7",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
  },
  "s102": {
-  "h0": "ccc4fa775b4a",
+  "h0": "9114504591d0",
   "by": "gpt-6.2-sol",
-  "page_sha": "15a3f32018a3",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Hai khung cuối cho thấy một người cúi xuống bàn thiết bị. Động tác ghi chép và địa điểm Kwajalein chưa xác minh được từ các khung mẫu."
- },
- "s103": {
-  "h0": "baf5dc217353",
-  "by": "gpt-6.2-sol",
-  "page_sha": "0eeadaac2845",
-  "ts": "2026-12-05T20:28:09",
+  "page_sha": "a7ba410170f7",
+  "ts": "2026-12-05T21:16:30",
   "note": ""
  },
  "s104": {
-  "h0": "c7a5ae7b1c5f",
+  "h0": "be9db89b434f",
   "by": "gpt-6.2-sol",
-  "page_sha": "0eeadaac2845",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung còn viền đen mỏng ở mép phải. Hình minh họa đã được khai là hình đứng thay."
- },
- "s105": {
-  "h0": "3c13f15aaf6b",
-  "by": "gpt-6.2-sol",
-  "page_sha": "0eeadaac2845",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
- },
- "s106": {
-  "h0": "080ae84006f0",
-  "by": "gpt-6.2-sol",
-  "page_sha": "0eeadaac2845",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung thiên tím hồng và có vùng trắng cháy lớn, nên sắc đỏ sẫm trong lời chưa hiện rõ."
- },
- "s108": {
-  "h0": "a8902c35f422",
-  "by": "gpt-6.2-sol",
-  "page_sha": "0eeadaac2845",
-  "ts": "2026-12-05T20:28:09",
+  "page_sha": "264d0acd4a5b",
+  "ts": "2026-12-05T21:16:30",
   "note": "Cả ba khung còn dải đen hẹp ở mép trái."
  },
- "s111": {
-  "h0": "9becfa1bf2fd",
+ "s105": {
+  "h0": "31f3a1cd1fb8",
   "by": "gpt-6.2-sol",
-  "page_sha": "9b3a86a17598",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Hai khung đầu cho thấy nhà trạm và ăng-ten. Khung cuối chuyển sang dãy cột ăng-ten, chưa đủ dấu hiệu để nhận diện tuyến vi ba của hãng điện thoại."
- },
- "s114": {
-  "h0": "a49dd2732cc9",
-  "by": "gpt-6.2-sol",
-  "page_sha": "9b3a86a17598",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Hoạt họa đã khai hình đứng thay và phù hợp với lời giải thích về xung điện từ. Khung đầu còn chồng hình, hai khung sau có mép đen mỏng."
- },
- "s115": {
-  "h0": "3256b3a73288",
-  "by": "gpt-6.2-sol",
-  "page_sha": "f25d5174019c",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung có dải tối mỏng sát mép phải. Hoạt họa đã được khai là hình đứng thay."
- },
- "s116": {
-  "h0": "4ee2ab1dd71b",
-  "by": "gpt-6.2-sol",
-  "page_sha": "f25d5174019c",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung có dải tối mỏng sát mép phải. Hình đường dây phù hợp với lời dẫn và đã được khai là hình đứng thay."
- },
- "s117": {
-  "h0": "57e07294e8d3",
-  "by": "gpt-6.2-sol",
-  "page_sha": "f25d5174019c",
-  "ts": "2026-12-05T20:28:09",
+  "page_sha": "cdffdae75a60",
+  "ts": "2026-12-05T21:24:28",
   "note": ""
  },
- "s118": {
-  "h0": "082ca1191ec5",
+ "s111": {
+  "h0": "b820410a6c09",
   "by": "gpt-6.2-sol",
-  "page_sha": "f25d5174019c",
-  "ts": "2026-12-05T20:28:09",
+  "page_sha": "cdffdae75a60",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Hai khung đầu trở lại bố cục đường dây và máy đo của s105. Các ảnh mẫu chưa cho thấy hai cảnh dùng trùng cùng đoạn."
+ },
+ "s114": {
+  "h0": "9428880ba507",
+  "by": "gpt-6.2-sol",
+  "page_sha": "8dea56a6a799",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
+ },
+ "s115": {
+  "h0": "e893818f9fe7",
+  "by": "gpt-6.2-sol",
+  "page_sha": "9e0a2eda45a7",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
+ },
+ "s116": {
+  "h0": "459e99fcfbd7",
+  "by": "gpt-6.2-sol",
+  "page_sha": "9e0a2eda45a7",
+  "ts": "2026-12-05T21:16:30",
   "note": ""
  },
  "s119": {
-  "h0": "42071f16b3f1",
+  "h0": "4c8ae048dd68",
   "by": "gpt-6.2-sol",
-  "page_sha": "f25d5174019c",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
- },
- "s120": {
-  "h0": "6b4c64236d95",
-  "by": "gpt-6.2-sol",
-  "page_sha": "f25d5174019c",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "9e0a2eda45a7",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Hai khung đầu dễ khiến người xem hiểu máy cuộn băng là quang kế. Cảnh đã khai stand_in cho thiết bị đo Mỹ."
  },
  "s121": {
-  "h0": "7e605c819038",
+  "h0": "2b52fba119b6",
   "by": "gpt-6.2-sol",
-  "page_sha": "33f0ffa2a740",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung cho thấy máy bay trên nền trời sáng, hơi lệch với lời chuyển sang New Zealand lúc 9 giờ tối. Hình đứng thay đã được khai."
- },
- "s122": {
-  "h0": "23c16c08e9dd",
-  "by": "gpt-6.2-sol",
-  "page_sha": "33f0ffa2a740",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "836ec6774523",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Khung giữa gần như trống, có thể là một nhịp chuyển trong phim nguồn."
  },
  "s125": {
-  "h0": "83cfbd786e43",
+  "h0": "9ab2d0b86e36",
   "by": "gpt-6.2-sol",
-  "page_sha": "33f0ffa2a740",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Có dải đen mỏng ở mép khung. Bầu trời tối phù hợp với nhịp chờ trước chữ «Doch»."
+  "page_sha": "836ec6774523",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung là máy bay Mỹ đã khai stand_in. Câu kể về không quân New Zealand có thể khiến người xem gán nhầm chiếc máy bay trong hình."
  },
  "s127": {
-  "h0": "02e76773e4bc",
+  "h0": "0e7f8b8e7197",
   "by": "gpt-6.2-sol",
-  "page_sha": "88e88903faa3",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Đã khai hình Samoa dùng thay cho Christchurch. Cả ba khung còn dải tối hẹp ở mép phải."
+  "page_sha": "0342aecaf95a",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Ba khung minh họa đúng từ trường Trái Đất và đã khai stand_in."
  },
  "s128": {
-  "h0": "3b6743f9af76",
+  "h0": "d7af4a318c6d",
   "by": "gpt-6.2-sol",
-  "page_sha": "88e88903faa3",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Từ khung cuối s127 sang khung đầu s128, quầng sáng bên phải thu nhỏ đột ngột. Mép phải vẫn còn dải tối hẹp."
+  "page_sha": "0342aecaf95a",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Khung đầu gần trùng bố cục khung cuối s127, nhưng mũi tên trắng giúp phân biệt hai cảnh."
  },
  "s129": {
-  "h0": "614c534ffd45",
+  "h0": "d43aaf53791e",
   "by": "gpt-6.2-sol",
-  "page_sha": "88e88903faa3",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "0342aecaf95a",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Các khung minh họa chuyển động của hạt dọc đường sức, khớp lời và đã khai stand_in."
  },
  "s131": {
-  "h0": "88c732484608",
+  "h0": "3ce5f2341c9f",
   "by": "gpt-6.2-sol",
-  "page_sha": "88e88903faa3",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
- },
- "s132": {
-  "h0": "05edc52c3305",
-  "by": "gpt-6.2-sol",
-  "page_sha": "88e88903faa3",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "0342aecaf95a",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Bốn khung giữ gần như cùng một sơ đồ suốt 6,2 giây. Sơ đồ phù hợp với lời giải thích."
  },
  "s133": {
-  "h0": "92d536a40bff",
+  "h0": "6167f16cd522",
   "by": "gpt-6.2-sol",
-  "page_sha": "c8bd0db4d660",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "cc14dc720a8c",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung nhấn vào mốc 100 km, nên ý một phần hạt không rơi trở lại chưa rõ qua hình."
  },
  "s134": {
-  "h0": "face5090d42e",
+  "h0": "947610cc0b15",
   "by": "gpt-6.2-sol",
-  "page_sha": "c8bd0db4d660",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "cc14dc720a8c",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Khung đầu còn chữ “DEPOSITION REGION”, trong khi lời đã chuyển sang electron bị giữ trong từ trường."
  },
  "s135": {
-  "h0": "a2b733d8bf87",
+  "h0": "99ab5c493944",
   "by": "gpt-6.2-sol",
-  "page_sha": "c8bd0db4d660",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "cc14dc720a8c",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Khung đầu có quỹ đạo xoắn dọc đường sức. Hai khung sau mất vệt xoắn, nên chuyển động qua lại Bắc–Nam chưa rõ."
  },
  "s136": {
-  "h0": "05ad441491e0",
+  "h0": "b44148d3f7d8",
   "by": "gpt-6.2-sol",
-  "page_sha": "c8bd0db4d660",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "896853e0d5be",
+  "ts": "2026-12-05T21:27:18",
+  "note": "Cả bốn khung giữ gần nguyên sơ đồ BETA TRAPPING. Sơ đồ hợp lời về vành đai bức xạ, còn ảnh mẫu chưa đủ để xác nhận clip bị đứng hình."
  },
  "s139": {
-  "h0": "a9404a44fc54",
+  "h0": "8bf33eae4edc",
   "by": "gpt-6.2-sol",
-  "page_sha": "dc5f5ebf4cb1",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Khung 1 ghi “DEPOSITION REGION”, còn khung 3 hiện chớp sáng. Cơ chế electron bị giữ trong từ trường chưa rõ ngay ở câu này."
+  "page_sha": "76bd19e84adf",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung có viền tối hẹp hai bên."
  },
  "s140": {
-  "h0": "0f53c41de816",
+  "h0": "ef98add8c5b3",
   "by": "gpt-6.2-sol",
-  "page_sha": "dc5f5ebf4cb1",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Khung 1 có quỹ đạo xoắn dọc đường sức. Hai khung sau còn vệt sáng nên chuyển động qua lại Bắc–Nam khó đọc."
- },
- "s141": {
-  "h0": "e996ab63a3d6",
-  "by": "gpt-6.2-sol",
-  "page_sha": "dc5f5ebf4cb1",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung hiện sơ đồ “BETA TRAPPING” có vùng electron bị giữ lâu, phù hợp với lời và mốc 1962."
- },
- "s144": {
-  "h0": "948414f32cb8",
-  "by": "gpt-6.2-sol",
-  "page_sha": "dc5f5ebf4cb1",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung minh họa vệ tinh bay qua vùng bức xạ, phù hợp với câu nói chung về vệ tinh và đã khai hình đứng thay."
- },
- "s145": {
-  "h0": "fe13d4b3573d",
-  "by": "gpt-6.2-sol",
-  "page_sha": "f4804cbc3f8b",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung có dải tối mỏng ở hai mép dọc."
- },
- "s146": {
-  "h0": "a7fed370d161",
-  "by": "gpt-6.2-sol",
-  "page_sha": "f4804cbc3f8b",
-  "ts": "2026-12-05T20:28:09",
+  "page_sha": "76bd19e84adf",
+  "ts": "2026-12-05T21:16:30",
   "note": ""
  },
- "s147": {
-  "h0": "4e544c4eda21",
+ "s141": {
+  "h0": "4aec5e7a75ba",
   "by": "gpt-6.2-sol",
-  "page_sha": "f4804cbc3f8b",
-  "ts": "2026-12-05T20:28:09",
+  "page_sha": "76bd19e84adf",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Khung cuối chuyển sang đường chân trời, làm mờ liên hệ với lời về đường điện và liên lạc vô tuyến."
+ },
+ "s144": {
+  "h0": "6ad95c8ad244",
+  "by": "gpt-6.2-sol",
+  "page_sha": "76bd19e84adf",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
+ },
+ "s145": {
+  "h0": "fd2e5b7c8a17",
+  "by": "gpt-6.2-sol",
+  "page_sha": "1d4a2f3a1b1d",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
+ },
+ "s146": {
+  "h0": "f5dfb5316f69",
+  "by": "gpt-6.2-sol",
+  "page_sha": "1d4a2f3a1b1d",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Khung đầu gần trùng khung cuối s145. Ảnh ghép chưa cho thấy đoạn phóng có bị lặp hay không."
+ },
+ "s147": {
+  "h0": "9751e9646d44",
+  "by": "gpt-6.2-sol",
+  "page_sha": "1d4a2f3a1b1d",
+  "ts": "2026-12-05T21:16:30",
   "note": ""
  },
  "s148": {
-  "h0": "8ae686ecccaa",
+  "h0": "20689dead873",
   "by": "gpt-6.2-sol",
-  "page_sha": "f4804cbc3f8b",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung có dải tối mỏng ở hai mép dọc."
+  "page_sha": "1d4a2f3a1b1d",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
  },
  "s149": {
-  "h0": "deace5333058",
+  "h0": "74e2465d5282",
   "by": "gpt-6.2-sol",
-  "page_sha": "f4804cbc3f8b",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung có dải tối mỏng ở hai mép dọc."
+  "page_sha": "e7da1e3fce88",
+  "ts": "2026-12-05T21:24:28",
+  "note": ""
  },
  "s151": {
-  "h0": "3057c5aba50d",
+  "h0": "3d2906cb80f1",
   "by": "gpt-6.2-sol",
-  "page_sha": "5469380f93ed",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Toàn cảnh bệ phóng ban đêm phù hợp với vụ phóng Telstar ngày 10/7/1962. [Hồ sơ NASA](https://ntrs.nasa.gov/api/citations/19710011034/downloads/19710011034.pdf#page=55)"
+  "page_sha": "e2faf6f4f05f",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung là cảnh phòng điều khiển, dễ khiến người xem tưởng nhóm kỹ thuật viên thuộc AT&T."
  },
  "s152": {
-  "h0": "8f3d7f1e85df",
+  "h0": "4fd5bc2cef81",
   "by": "gpt-6.2-sol",
-  "page_sha": "5469380f93ed",
-  "ts": "2026-12-05T20:28:09",
+  "page_sha": "e2faf6f4f05f",
+  "ts": "2026-12-05T21:16:30",
   "note": ""
  },
  "s153": {
-  "h0": "9ab5a1ba7dc6",
+  "h0": "ae4c0ae2a073",
   "by": "gpt-6.2-sol",
-  "page_sha": "5469380f93ed",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Khung đầu gần trùng khung cuối s152. Ảnh ghép chưa cho thấy có lặp khung hay nhảy hình khi phát."
- },
- "s154": {
-  "h0": "6370c29726b0",
-  "by": "gpt-6.2-sol",
-  "page_sha": "5469380f93ed",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung cho thấy Telstar trong phòng lắp ráp, phù hợp với lời giới thiệu vệ tinh mang theo."
- },
- "s155": {
-  "h0": "9ef6bc42e955",
-  "by": "gpt-6.2-sol",
-  "page_sha": "5469380f93ed",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Hoạt họa tư liệu năm 1962 cho thấy thân cầu và các ô pin của Telstar."
- },
- "s156": {
-  "h0": "5d783a454711",
-  "by": "gpt-6.2-sol",
-  "page_sha": "5469380f93ed",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung chuyển sang sơ đồ tiếp sóng trong lúc lời mô tả hình cầu, kích thước và khối lượng của Telstar."
- },
- "s157": {
-  "h0": "08ec56794679",
-  "by": "gpt-6.2-sol",
-  "page_sha": "00cfa19e89a0",
-  "ts": "2026-12-05T20:28:09",
+  "page_sha": "e2faf6f4f05f",
+  "ts": "2026-12-05T21:16:30",
   "note": ""
  },
- "s158": {
-  "h0": "79a389b73369",
+ "s154": {
+  "h0": "e240b0584b1e",
   "by": "gpt-6.2-sol",
-  "page_sha": "00cfa19e89a0",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung phòng điều khiển minh họa bối cảnh, nhưng không có dấu hiệu nhận diện AT&T."
+  "page_sha": "e2faf6f4f05f",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
+ },
+ "s155": {
+  "h0": "715cf2e1bc73",
+  "by": "gpt-6.2-sol",
+  "page_sha": "e2faf6f4f05f",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Khung cuối gần trùng khung đầu s156, cùng giữ góc máy nhìn vào màn hình CRT."
+ },
+ "s157": {
+  "h0": "e10fc176c7cf",
+  "by": "gpt-6.2-sol",
+  "page_sha": "d17c9d366830",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
  },
  "s159": {
-  "h0": "ac3eb1d94158",
+  "h0": "ceecf75c8fd8",
   "by": "gpt-6.2-sol",
-  "page_sha": "00cfa19e89a0",
-  "ts": "2026-12-05T20:28:09",
+  "page_sha": "d17c9d366830",
+  "ts": "2026-12-05T21:16:30",
   "note": ""
  },
  "s160": {
-  "h0": "979606121bd4",
+  "h0": "29abd7ff4533",
   "by": "gpt-6.2-sol",
-  "page_sha": "00cfa19e89a0",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
- },
- "s162": {
-  "h0": "408f04cfe40a",
-  "by": "gpt-6.2-sol",
-  "page_sha": "00cfa19e89a0",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
- },
- "s165": {
-  "h0": "ef16ef8d0484",
-  "by": "gpt-6.2-sol",
-  "page_sha": "5ccbf7405204",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ba khung phòng điều khiển và thiết bị truyền hình phù hợp với lời dẫn về buổi truyền trực tiếp."
+  "page_sha": "d17c9d366830",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Điểm cắt từ cuối s159 sang đầu s160 giữ Kennedy ở giữa khung và đổi sang cỡ hình gần hơn. Hai bố cục khá giống nhau."
  },
  "s166": {
-  "h0": "da20fa29dc18",
+  "h0": "2bb896d0e96c",
   "by": "gpt-6.2-sol",
-  "page_sha": "5ccbf7405204",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ba khung toàn cảnh cho thấy đúng John F. Kennedy tại bục họp báo."
+  "page_sha": "e2290527f354",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Hoạt họa đã khai là hình đứng thay. Dòng “MULTIPATH” ở hai khung cuối bị xén sát mép trên."
  },
  "s167": {
-  "h0": "14aadc501892",
+  "h0": "e9d32dc517d9",
   "by": "gpt-6.2-sol",
-  "page_sha": "5ccbf7405204",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ba khung tiếp tục minh họa đúng Kennedy. Điểm cắt từ s166 chuyển sang cỡ hình gần hơn rõ ràng."
- },
- "s168": {
-  "h0": "4c55f26deef5",
-  "by": "gpt-6.2-sol",
-  "page_sha": "5ccbf7405204",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung là hoạt họa đã khai hình đứng thay. Mục nguồn F12 ghi 1963, còn ghi chú ghi năm chưa rõ. Ảnh ghép chỉ hiện phần đầu câu lời dẫn."
+  "page_sha": "e2290527f354",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Ba khung cho thấy đồ thị minh họa từ phim huấn luyện, đúng với khai báo hình đứng thay."
  },
  "s169": {
-  "h0": "16a9e5e2a60a",
+  "h0": "afdf4a12809c",
   "by": "gpt-6.2-sol",
-  "page_sha": "7346b6ef332f",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
- },
- "s173": {
-  "h0": "b8cc3c61ee28",
-  "by": "gpt-6.2-sol",
-  "page_sha": "7346b6ef332f",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ở hai khung cuối, dòng «MULTIPATH» của phim gốc bị xén ở mép trên."
+  "page_sha": "b648c2068250",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Cả bốn khung là đồ thị biên độ tín hiệu đã khai hình đứng thay. Hình chỉ minh họa gián tiếp đoạn kể về các vệ tinh lần lượt hỏng."
  },
  "s175": {
-  "h0": "e53328da233a",
+  "h0": "fefee30add91",
   "by": "gpt-6.2-sol",
-  "page_sha": "c4aeb3d3a61c",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung bị xén dòng chữ đầu ở mép trên. Hoạt họa đã khai hình đứng thay."
+  "page_sha": "22abb22c7147",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Ba khung giới thiệu Trung tá George Kallis, phù hợp với câu chuyển về loạt thử tại Johnston."
  },
  "s176": {
-  "h0": "3fb520596aac",
+  "h0": "84d2ab4564d1",
   "by": "gpt-6.2-sol",
-  "page_sha": "c4aeb3d3a61c",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Hai khung sau ghi «HOURS AFTER BURST» trong khi lời chuyển sang các vụ hỏng vệ tinh trong những tháng sau đó. Đồ thị đã khai hình đứng thay."
+  "page_sha": "22abb22c7147",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Ba khung không ảnh cho thấy tên lửa trên bệ ở Johnston. Chưa xác nhận được ngày quay từ đoạn F02."
  },
  "s177": {
-  "h0": "281111bacdf9",
+  "h0": "35d75c05f98d",
   "by": "gpt-6.2-sol",
-  "page_sha": "c4aeb3d3a61c",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ba khung minh họa đường truyền, trong khi lời nhắc pin mặt trời và linh kiện điện tử. Cảnh đã khai hình đứng thay."
+  "page_sha": "22abb22c7147",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Ba khung cho thấy kỹ thuật viên bên tủ điều khiển. Van bị kẹt nằm ngoài khung hình."
  },
  "s178": {
-  "h0": "7ce8b30f58ba",
+  "h0": "16b46d7f9f6c",
   "by": "gpt-6.2-sol",
-  "page_sha": "c4aeb3d3a61c",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ảnh Ariel 1 khớp lời. Hai dải tối hai bên do ảnh ghép thêm khi đặt ảnh tĩnh vào ô xem trước."
+  "page_sha": "22abb22c7147",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Lửa bùng lên quanh chân tên lửa Bluegill Prime khi nó còn trên bệ, khớp lời đọc."
  },
  "s179": {
-  "h0": "cc8f17c58b62",
+  "h0": "d8fc2d04f7e3",
   "by": "gpt-6.2-sol",
-  "page_sha": "c4aeb3d3a61c",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung là sơ đồ trên bản đồ Bắc Mỹ, dễ gây liên tưởng đến vị trí vụ nổ khi lời đang liệt kê vệ tinh Mỹ. Cảnh đã khai hình đứng thay."
- },
- "s180": {
-  "h0": "785f0bad9f44",
-  "by": "gpt-6.2-sol",
-  "page_sha": "c4aeb3d3a61c",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ba khung cận thiết bị gần giống nhau. Kiểm tra clip nguồn cho thấy hình vẫn chuyển động."
+  "page_sha": "896853e0d5be",
+  "ts": "2026-12-05T21:27:18",
+  "note": "Khung 1–3 cho thấy đám cháy tại bệ phóng, khớp lời đọc và mô tả phim tư liệu. Khung cuối chủ yếu là lửa. Cả bốn khung đều không thấy người. [Danh mục phim NNSS](https://nnss.gov/wp-content/uploads/NTA-Video-Catalog.pdf#page=79)"
  },
  "s181": {
-  "h0": "a2bb1b409c77",
+  "h0": "7ba2fe7c10a9",
   "by": "gpt-6.2-sol",
-  "page_sha": "24246c3b7168",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ba khung cho thấy chớp sáng và đám mây nở. Chưa đủ dấu hiệu để định danh vụ nổ từ ảnh ghép."
+  "page_sha": "b8f753c105af",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
  },
  "s182": {
-  "h0": "cd9212fb8fca",
+  "h0": "9ca65f051968",
   "by": "gpt-6.2-sol",
-  "page_sha": "24246c3b7168",
-  "ts": "2026-12-05T20:28:09",
+  "page_sha": "b8f753c105af",
+  "ts": "2026-12-05T21:16:30",
   "note": ""
  },
  "s184": {
-  "h0": "d935412cd0b7",
+  "h0": "3351d7dcc8a3",
   "by": "gpt-6.2-sol",
-  "page_sha": "24246c3b7168",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ba khung cho thấy kỹ thuật viên thao tác ở tủ điều khiển. Không thấy trực tiếp chiếc van được nhắc trong lời."
- },
- "s185": {
-  "h0": "70bcb852c4ba",
-  "by": "gpt-6.2-sol",
-  "page_sha": "24246c3b7168",
-  "ts": "2026-12-05T20:28:09",
+  "page_sha": "b8f753c105af",
+  "ts": "2026-12-05T21:16:30",
   "note": ""
  },
- "s186": {
-  "h0": "557591430c58",
+ "s185": {
+  "h0": "c9271119392e",
   "by": "gpt-6.2-sol",
-  "page_sha": "24246c3b7168",
-  "ts": "2026-12-05T20:28:09",
+  "page_sha": "b8f753c105af",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Hoạt họa đã khai hình đứng thay. Mốc “100 km” ở khung cuối dễ bị hiểu là thông số của Urraca. Mục nguồn ghi 1963, còn ghi chú nội bộ ghi chưa rõ năm."
+ },
+ "s186": {
+  "h0": "ba52720550bc",
+  "by": "gpt-6.2-sol",
+  "page_sha": "b8f753c105af",
+  "ts": "2026-12-05T21:16:30",
   "note": ""
  },
  "s187": {
-  "h0": "389bac6863ec",
+  "h0": "80505cf0548f",
   "by": "gpt-6.2-sol",
-  "page_sha": "f9821aa0b4bc",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Khung 1 gần như trắng xóa, thiết bị chỉ hiện rõ hơn ở khung 2–3."
+  "page_sha": "2b8da69b5959",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Khung 1 là đồ họa phim huấn luyện, đã khai hình đứng thay. Mục nguồn ghi 1963, còn ghi chú nội bộ ghi chưa rõ năm."
  },
  "s188": {
-  "h0": "d95ded69dc02",
+  "h0": "832990d7f7e6",
   "by": "gpt-6.2-sol",
-  "page_sha": "f9821aa0b4bc",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ba khung cho thấy quả cầu lửa phát triển. Ảnh ghép chưa đủ để xác nhận danh tính vụ nổ."
+  "page_sha": "2b8da69b5959",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Khung 2 gần như đen. Khung 3 hiện bảng tư liệu «BLUE GILL / SAMOA», khớp tên vụ thử."
  },
  "s189": {
-  "h0": "bc1340275afc",
+  "h0": "4c77e057ab76",
   "by": "gpt-6.2-sol",
-  "page_sha": "f9821aa0b4bc",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Khung 1–2 cho thấy kết cấu hư hại, khung 3 chuyển sang tháp. Hình phù hợp với đoạn kể hậu quả tại bệ."
+  "page_sha": "2b8da69b5959",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Khung 1 cho thấy một người nhìn qua thiết bị, khung 2–3 là đồ thị. Các khung chưa xác nhận người trong hình có liên quan đến hai binh sĩ trên Johnston."
  },
  "s190": {
-  "h0": "89edcc78a603",
+  "h0": "f0c9c67d26cc",
   "by": "gpt-6.2-sol",
-  "page_sha": "f9821aa0b4bc",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ba khung giữ gần cùng bố cục công trường, vẫn thấy thay đổi nhỏ ở cần cẩu và vùng trời."
+  "page_sha": "2b8da69b5959",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Khung 1–4 cho thấy chớp sáng. Tên nguồn F02 bao quát cả Chiến dịch Dominic, nên các khung này chưa xác nhận đó là Bluegill."
  },
  "s191": {
-  "h0": "c16b82fddbd1",
+  "h0": "f0d42b1fcf58",
   "by": "gpt-6.2-sol",
-  "page_sha": "f9821aa0b4bc",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Khung 1–3 cho thấy tàu và máy bay trong cảnh tư liệu. Lời đọc chỉ nói một thử nghiệm dự kiến bị hủy."
+  "page_sha": "2b8da69b5959",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
  },
  "s192": {
-  "h0": "34e1c526de9c",
+  "h0": "d29bac23028f",
   "by": "gpt-6.2-sol",
-  "page_sha": "f9821aa0b4bc",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Hoạt họa đã khai hình đứng thay. Chữ “100 km” ở khung 4 có thể bị hiểu là độ cao dự kiến của Urraca."
- },
- "s194": {
-  "h0": "a0f69a3190df",
-  "by": "gpt-6.2-sol",
-  "page_sha": "0a7fbd62d18f",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Đã khai hình đứng thay. Khung 2–3 là cảnh viết bảng, còn mô tả nội bộ chỉ ghi hoạt hình."
+  "page_sha": "2b8da69b5959",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Khung 1–2 cho thấy vùng sáng và quả cầu trắng, phù hợp lời kể. Các khung chưa xác nhận góc quay từ Oahu."
  },
  "s197": {
-  "h0": "788d7cb5f4c0",
+  "h0": "e04a8f83eaeb",
   "by": "gpt-6.2-sol",
-  "page_sha": "0a7fbd62d18f",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Chớp sáng khớp đoạn Bluegill trong F04. Khung đầu gần trắng, hai khung sau đã thấy rõ quả cầu sáng."
+  "page_sha": "adf5647e988f",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Các khung chớp sáng đã khai là hình đứng thay, nhưng đặt ngay câu hỏi về Liên Xô nên dễ bị hiểu là tư liệu thử nghiệm của Liên Xô."
  },
  "s199": {
-  "h0": "d38814b2884a",
+  "h0": "95602bc075e5",
   "by": "gpt-6.2-sol",
-  "page_sha": "b7fab2e0af08",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Khung 2–3 hiện bảng chữ gốc «KING FISH», khớp lúc lời giới thiệu Kingfish."
+  "page_sha": "08e49c3e92bd",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung là chớp sáng đã khai hình đứng thay. Lời đọc đúng lúc nêu ngày 22/10/1962 nên hình dễ bị hiểu là tư liệu quay hôm đó."
  },
  "s200": {
-  "h0": "9d70285a3288",
+  "h0": "c70fbc16ace3",
   "by": "gpt-6.2-sol",
-  "page_sha": "b7fab2e0af08",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Khung 1–4 có quả cầu sáng phù hợp với lời mô tả. Ảnh ghép chưa xác nhận được góc quay từ Oahu."
+  "page_sha": "08e49c3e92bd",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
  },
  "s202": {
-  "h0": "149df115b280",
+  "h0": "c367561a8d5f",
   "by": "gpt-6.2-sol",
-  "page_sha": "b7fab2e0af08",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Khung 1–3 cho thấy kỹ thuật viên thao tác trên thiết bị đo cùng thời, phù hợp với lời về việc đo xung điện từ."
+  "page_sha": "08e49c3e92bd",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Ba khung quả cầu sáng đã khai hình đứng thay nhưng thiếu mốc địa lý để làm rõ câu chuyển khỏi bối cảnh đại dương."
  },
  "s203": {
-  "h0": "30d7d2f15cdd",
+  "h0": "6379bf55607d",
   "by": "gpt-6.2-sol",
-  "page_sha": "b7fab2e0af08",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Khung cuối nhảy từ bảng thiết bị sang cảnh phóng giữa lời về lý thuyết của Longmire, ngay trước khi chuyển sang hoạt họa."
- },
- "s204": {
-  "h0": "17c18d6a20ed",
-  "by": "gpt-6.2-sol",
-  "page_sha": "b7fab2e0af08",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Khung 1–3 là hoạt họa giáo trình đã khai hình đứng thay, phù hợp với đoạn chuyển sang giải thích sự hình thành xung điện từ."
+  "page_sha": "b648c2068250",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Hoạt họa đã khai hình đứng thay. Khung cuối có dãy cột trông như đường điện cao thế, dễ gây lẫn khi lời nói về đường dây điện thoại được giám sát."
  },
  "s205": {
-  "h0": "41eee32d6bd5",
+  "h0": "58a25cc0cff9",
   "by": "gpt-6.2-sol",
-  "page_sha": "bf9980ce191a",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ba khung hoạt họa gần như giống nhau. Ảnh ghép chưa đủ để xác nhận clip bị đứng hình."
+  "page_sha": "12bf465d4c7a",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung là quầng nổ minh họa đã khai stand_in. Hình chưa gợi được đường dây điện mà lời đang kể."
  },
  "s206": {
-  "h0": "7ec0f9fd44e5",
+  "h0": "69fa5906687f",
   "by": "gpt-6.2-sol",
-  "page_sha": "bf9980ce191a",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "12bf465d4c7a",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Bốn khung cho thấy các đường đồng mức biến đổi theo thời gian. Đồ họa tư liệu đã khai stand_in."
  },
  "s211": {
-  "h0": "c791b43a65f1",
+  "h0": "c32500320d78",
   "by": "gpt-6.2-sol",
-  "page_sha": "ae313d4b4937",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "2c517f4b171e",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Ba khung máy bay USAF năm 1962 đã khai stand_in. Hình chỉ gợi bối cảnh quân sự trong khi lời kể về thỏa thuận tại Moskva."
  },
  "s212": {
-  "h0": "43a0d91493e3",
+  "h0": "bd35eb537021",
   "by": "gpt-6.2-sol",
-  "page_sha": "ae313d4b4937",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả bốn khung minh họa đường dây trên cột trông như cột điện cao thế, trong khi lời kể nói về đường dây điện thoại. Cảnh đã khai hình đứng thay."
- },
- "s214": {
-  "h0": "468b31b12208",
-  "by": "gpt-6.2-sol",
-  "page_sha": "ae313d4b4937",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ba khung quả cầu sáng đã khai hình đứng thay, nhưng lệch trọng tâm khi lời chuyển sang hàng nghìn kilômét cáp điện."
- },
- "s215": {
-  "h0": "8c9de066f52a",
-  "by": "gpt-6.2-sol",
-  "page_sha": "ae313d4b4937",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Trục trong cả bốn khung ghi độ cao và khoảng cách, trong khi lời chuyển sang mức độ thiệt hại."
+  "page_sha": "2c517f4b171e",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Bốn khung Tightrope năm 1962 đã khai stand_in. Cột năm sự kiện ghi 1962, trong khi câu về hiệp ước nối từ mốc tháng 7/1963 ở s211."
  },
  "s216": {
-  "h0": "eb144eeb3bf1",
+  "h0": "7a9374f5f449",
   "by": "gpt-6.2-sol",
-  "page_sha": "ae313d4b4937",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ba khung máy bay cất cánh không làm rõ khoảng biển giữa Starfish Prime và Hawaii. Lời đọc không xác định chiếc máy bay là đối tượng đang kể."
+  "page_sha": "2c517f4b171e",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Từ khung cuối s215 sang khung đầu s216, quầng sáng đột ngột lớn và sáng hơn. Hình đã khai stand_in và phù hợp với câu kết mang tính ẩn dụ."
  },
  "s217": {
-  "h0": "24aa06057f9e",
+  "h0": "f5604287c508",
   "by": "gpt-6.2-sol",
-  "page_sha": "0dc4f52e1ca0",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Khung đầu gần trắng, hai khung sau chỉ thấy quầng sáng. Hình đã khai đứng thay, nhưng liên hệ với đường dây ở Kazakhstan còn yếu."
+  "page_sha": "bdf324d58ce9",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
  },
  "s218": {
-  "h0": "5db35934d02a",
+  "h0": "0c01ca0b7c5b",
   "by": "gpt-6.2-sol",
-  "page_sha": "0dc4f52e1ca0",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Khung 2–4 gần trắng vì chớp sáng. Chưa đủ căn cứ nhận diện Tightrope từ ảnh ghép vì F05 chứa nhiều vụ thử. [Danh mục tư liệu NNSS](https://nnss.gov/wp-content/uploads/NTA-Video-Catalog.pdf#page=75)"
+  "page_sha": "bdf324d58ce9",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Ảnh lễ ký có viền trắng và khoảng đen hai bên trên trang ghép."
  },
  "s219": {
-  "h0": "6c7af40780ea",
+  "h0": "08b143d3dd77",
   "by": "gpt-6.2-sol",
-  "page_sha": "0dc4f52e1ca0",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung là giàn thiết bị năm 1962 đã khai đứng thay. Hình liên hệ yếu với lời về đàm phán ba bên năm 1963."
+  "page_sha": "bdf324d58ce9",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Ba khung cuối là máy bay đỗ trên sân đỗ, trong khi mô tả stand_in chỉ ghi máy bay trên mây."
  },
  "s221": {
-  "h0": "9792ccf9daea",
+  "h0": "8c3b47b6fd37",
   "by": "gpt-6.2-sol",
-  "page_sha": "0dc4f52e1ca0",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Bốn khung vòng sáng đã khai là hình vụ thử đứng thay cho đoạn nêu phạm vi cấm của hiệp ước."
+  "page_sha": "bdf324d58ce9",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung có dải đen hẹp sát mép, rõ nhất ở mép phải."
  },
  "s223": {
-  "h0": "156f2ef50fd8",
+  "h0": "c6018b2d9991",
   "by": "gpt-6.2-sol",
-  "page_sha": "daa299c321c1",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung còn mép tối mỏng ở hai bên. Hình Samoa 1962 đã khai hình đứng thay và lời giới thiệu đây là hình quen thuộc."
- },
- "s225": {
-  "h0": "8603c1eec43e",
-  "by": "gpt-6.2-sol",
-  "page_sha": "daa299c321c1",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Khung đầu gần giống khung cuối s224, với cùng cụm mây và quầng sáng nhưng sáng hơn."
- },
- "s227": {
-  "h0": "edec91e1ff2e",
-  "by": "gpt-6.2-sol",
-  "page_sha": "daa299c321c1",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
- },
- "s228": {
-  "h0": "8ce385043a7b",
-  "by": "gpt-6.2-sol",
-  "page_sha": "daa299c321c1",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Ảnh Kennedy ký hiệp ước khớp lời, nhưng hai dải đen làm ảnh hiển thị nhỏ."
+  "page_sha": "dfffb36be833",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Tem Liên Xô năm 1963 minh họa đúng hiệp ước được ký tại Moskva."
  },
  "s229": {
-  "h0": "caada2adf8f5",
+  "h0": "aeb1fb0030be",
   "by": "gpt-6.2-sol",
-  "page_sha": "73b909d3928f",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Khung 3–4 chuyển vào khoang thiết bị. Mô tả stand_in hiện chỉ ghi máy bay trên mây."
+  "page_sha": "9e1f3c5f8f91",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Khung đầu gần trùng khung cuối s228, chỉ phóng gần hơn. Khai nội bộ ghi 2016/2017 trong khi nguồn ghi 2024."
  },
  "s231": {
-  "h0": "79b0d43f8078",
+  "h0": "3693853fcbf4",
   "by": "gpt-6.2-sol",
-  "page_sha": "73b909d3928f",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung còn dải đen dọc sát mép hình. Tư liệu Tongatapu 1962 đã khai stand_in."
+  "page_sha": "dc2f7a8aeb41",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung còn dòng ngày giờ UTC ở góc dưới trái của mô phỏng, dễ lẫn với mốc 2024 trong lời."
  },
  "s232": {
-  "h0": "3adac7459303",
+  "h0": "e3f24ec1250e",
   "by": "gpt-6.2-sol",
-  "page_sha": "73b909d3928f",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
- },
- "s238": {
-  "h0": "9cc8e0ffc8a6",
-  "by": "gpt-6.2-sol",
-  "page_sha": "fd8e782eed77",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "9e1f3c5f8f91",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Cả ba khung là minh họa sóng và hạt, liên hệ yếu với lời về tuyên bố của Nhà Trắng tháng 2/2024."
  },
  "s240": {
-  "h0": "a9263e1c86eb",
+  "h0": "883c85a6d138",
   "by": "gpt-6.2-sol",
-  "page_sha": "fd8e782eed77",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung là đồ họa vệ tinh NASA đã khai stand_in. Hình minh họa chủ đề không gian, còn lời nói về tư cách thành viên hiệp ước của Nga."
+  "page_sha": "3ce9123fae30",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Cả ba khung cho thấy vụ nổ năm 1962. F04 là phim tổng hợp nhiều vụ thử, nên ảnh ghép chưa đủ để xác nhận đây là Starfish Prime. [Danh mục tư liệu NNSS](https://nnss.gov/wp-content/uploads/NTA-Video-Catalog.pdf#page=79)"
  },
  "s241": {
-  "h0": "6a980be8fdc6",
+  "h0": "b7eb35b3e154",
   "by": "gpt-6.2-sol",
-  "page_sha": "6690b454548b",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "3ce9123fae30",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Cả ba khung dùng hình đứng thay đã khai. Các chấm xanh biểu thị khoảng 9.300 vệ tinh hoạt động vào tháng 2/2024, dễ bị hiểu là số liệu cho câu «hơn 10.000 hiện nay». [NASA SVS](https://svs.gsfc.nasa.gov/5258)"
  },
  "s242": {
-  "h0": "c216fc5cf26f",
+  "h0": "7a7a519d6cef",
   "by": "gpt-6.2-sol",
-  "page_sha": "6690b454548b",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung sóng và hạt chỉ gợi bối cảnh kỹ thuật, liên hệ lỏng với lời về tuyên bố của Nhà Trắng."
+  "page_sha": "3ce9123fae30",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Cả ba khung chuyển sang lớp chấm cam gồm mọi vật thể được theo dõi, kể cả mảnh vỡ, trong khi lời liệt kê các dịch vụ vệ tinh. [NASA SVS](https://svs.gsfc.nasa.gov/5258)"
  },
  "s243": {
-  "h0": "820b9d2e3512",
+  "h0": "36c312b5587b",
   "by": "gpt-6.2-sol",
-  "page_sha": "6690b454548b",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Khung đầu có quầng sáng dễ gợi hình một vụ nổ ngay khi lời nhắc tới vũ khí. Hai khung sau cho thấy mô phỏng từ quyển rõ hơn."
+  "page_sha": "3ce9123fae30",
+  "ts": "2026-12-05T21:24:28",
+  "note": ""
  },
  "s244": {
-  "h0": "d22716cc4be8",
+  "h0": "399e4e935c40",
   "by": "gpt-6.2-sol",
-  "page_sha": "6690b454548b",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Cả ba khung dùng đồ họa Trái Đất làm hình đứng thay, liên hệ lỏng với lời về lá phiếu phủ quyết tại Hội đồng Bảo an."
- },
- "s245": {
-  "h0": "b6317947c57e",
-  "by": "gpt-6.2-sol",
-  "page_sha": "6690b454548b",
-  "ts": "2026-12-05T20:28:09",
-  "note": "Hai khung cuối giống cảnh quay quả cầu sáng. Ảnh ghép chưa đủ để xác nhận mô tả nội bộ gọi đoạn này là hoạt họa."
- },
- "s247": {
-  "h0": "082c32dd0a9c",
-  "by": "gpt-6.2-sol",
-  "page_sha": "5b0d5aca18b7",
-  "ts": "2026-12-05T20:28:09",
-  "note": ""
+  "page_sha": "3ce9123fae30",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Hai khung cuối vẫn minh họa Telstar tiếp sóng trong đoạn lời nói vệ tinh đã im tiếng."
  },
  "s249": {
   "h0": "e261aedcfd91",
@@ -1328,5 +1048,565 @@
   "page_sha": "e2fc43f0f280",
   "ts": "2026-12-05T20:28:09",
   "note": ""
+ },
+ "s092": {
+  "h0": "2903b3b73b89",
+  "by": "gpt-6.2-sol",
+  "page_sha": "59756d0c0719",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
+ },
+ "s095": {
+  "h0": "93e273b8c474",
+  "by": "gpt-6.2-sol",
+  "page_sha": "c6fee85e04da",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Khung đầu gần trùng khung cuối s094. Vệt sáng sát chân trời và đốm sáng phía trên vẫn ở cùng vị trí."
+ },
+ "s107": {
+  "h0": "7bcc2af36fbc",
+  "by": "gpt-6.2-sol",
+  "page_sha": "cdffdae75a60",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Khung 2–4 cho thấy các dàn ăng-ten, nhưng ảnh ghép chưa đủ để xác nhận chúng thuộc tuyến liên lạc Kauai."
+ },
+ "s109": {
+  "h0": "0674907133cb",
+  "by": "gpt-6.2-sol",
+  "page_sha": "8dea56a6a799",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
+ },
+ "s110": {
+  "h0": "78d248a4e000",
+  "by": "gpt-6.2-sol",
+  "page_sha": "8dea56a6a799",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung hoạt họa còn viền đen mỏng ở mép phải."
+ },
+ "s113": {
+  "h0": "45b05ace4a8e",
+  "by": "gpt-6.2-sol",
+  "page_sha": "a8216be63809",
+  "ts": "2026-12-05T21:28:55",
+  "note": "Ba khung cho thấy nhân viên vận hành thiết bị đo, phù hợp với lời kể về dự đoán của các nhà vật lý."
+ },
+ "s123": {
+  "h0": "63632190e83d",
+  "by": "gpt-6.2-sol",
+  "page_sha": "836ec6774523",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Khung đầu gần trùng bố cục với khung cuối s122, nhưng độ sáng nền đổi rõ ở điểm cắt."
+ },
+ "s124": {
+  "h0": "dc68899fcaa0",
+  "by": "gpt-6.2-sol",
+  "page_sha": "836ec6774523",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
+ },
+ "s126": {
+  "h0": "39b9bb8dd0c5",
+  "by": "gpt-6.2-sol",
+  "page_sha": "836ec6774523",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
+ },
+ "s130": {
+  "h0": "1c7041898753",
+  "by": "gpt-6.2-sol",
+  "page_sha": "0342aecaf95a",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Bảng gốc «STAR FISH / SAMOA» xác định địa điểm của cảnh bầu trời phát sáng ở khung cuối."
+ },
+ "s138": {
+  "h0": "b1f3bfff9144",
+  "by": "gpt-6.2-sol",
+  "page_sha": "cc14dc720a8c",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
+ },
+ "s142": {
+  "h0": "6f778829300c",
+  "by": "gpt-6.2-sol",
+  "page_sha": "76bd19e84adf",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung có viền tối hẹp hai bên."
+ },
+ "s143": {
+  "h0": "3d3fad6f5155",
+  "by": "gpt-6.2-sol",
+  "page_sha": "76bd19e84adf",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
+ },
+ "s150": {
+  "h0": "ed40eb58eb51",
+  "by": "gpt-6.2-sol",
+  "page_sha": "e7da1e3fce88",
+  "ts": "2026-12-05T21:24:28",
+  "note": ""
+ },
+ "s164": {
+  "h0": "4457aa4d1bbb",
+  "by": "gpt-6.2-sol",
+  "page_sha": "e2290527f354",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Ba khung Andover được khai là tư liệu tháng 7, còn lời nêu ngày 23 tháng 11. Ảnh ghép chưa cho thấy nhãn thời điểm."
+ },
+ "s171": {
+  "h0": "bbff1d70b5bb",
+  "by": "gpt-6.2-sol",
+  "page_sha": "b648c2068250",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Ảnh tĩnh khớp với phần lời về Ariel 1. Khi lời chuyển sang TRAAC và Transit 4B, hình vẫn giữ Ariel 1 nên dễ lẫn."
+ },
+ "s183": {
+  "h0": "41af2bb3fa4b",
+  "by": "gpt-6.2-sol",
+  "page_sha": "b8f753c105af",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Ba khung bãi có cần cẩu gần như giống nhau. Ảnh ghép chưa đủ để xác nhận đoạn đứng hình."
+ },
+ "s193": {
+  "h0": "9cbb2d4e6f33",
+  "by": "gpt-6.2-sol",
+  "page_sha": "adf5647e988f",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
+ },
+ "s195": {
+  "h0": "a09b739e5d5f",
+  "by": "gpt-6.2-sol",
+  "page_sha": "adf5647e988f",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung đều cho thấy vệt ngang trên màn đo, nên hình minh họa chưa làm rõ đoạn lời nói về sự hình thành xung."
+ },
+ "s196": {
+  "h0": "660186ce78fb",
+  "by": "gpt-6.2-sol",
+  "page_sha": "adf5647e988f",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung đều nổi bật mốc 40–50 km. Người xem có thể hiểu đó là độ cao của vụ nổ Starfish Prime."
+ },
+ "s198": {
+  "h0": "5dd8191b56c0",
+  "by": "gpt-6.2-sol",
+  "page_sha": "adf5647e988f",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung biểu đồ đã khai là hình đứng thay. Khi lời nhắc Kazakhstan, biểu đồ dễ bị hiểu là số liệu của chính các vụ thử ở đó."
+ },
+ "s201": {
+  "h0": "a9d7c3f46ee2",
+  "by": "gpt-6.2-sol",
+  "page_sha": "08e49c3e92bd",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung là vụ nổ Mỹ đã khai hình đứng thay. Câu so sánh với Starfish Prime dễ khiến người xem gán hình này cho một trong hai vụ đang được nhắc tới."
+ },
+ "s207": {
+  "h0": "5c6b5ceb8963",
+  "by": "gpt-6.2-sol",
+  "page_sha": "12bf465d4c7a",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung cho thấy máy bay cất cánh, lệch ý lời kể về vùng biển giữa Johnston và Hawaii."
+ },
+ "s208": {
+  "h0": "4a7a1494a719",
+  "by": "gpt-6.2-sol",
+  "page_sha": "12bf465d4c7a",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Khung đầu gần trắng, hai khung sau hiện quầng sáng đã khai stand_in. Hình chưa gợi được đường dây và đô thị ở Kazakhstan."
+ },
+ "s210": {
+  "h0": "8515d9bab523",
+  "by": "gpt-6.2-sol",
+  "page_sha": "12bf465d4c7a",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Ba khung cho thấy thiết bị đo của Mỹ năm 1962 đã khai stand_in. Hình lệch ý khi lời chuyển sang đàm phán năm 1963."
+ },
+ "s213": {
+  "h0": "c714a32c21ce",
+  "by": "gpt-6.2-sol",
+  "page_sha": "2c517f4b171e",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Ảnh Kennedy đúng ngày 26/7/1963 theo nguồn đã khai. Khung ảnh còn dải đen hai bên."
+ },
+ "s220": {
+  "h0": "2a55b1d01d07",
+  "by": "gpt-6.2-sol",
+  "page_sha": "bdf324d58ce9",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Từ khung 2 trở đi là tổ bay làm việc trong khoang, chi tiết chưa có trong mô tả stand_in."
+ },
+ "s222": {
+  "h0": "843af8e6405e",
+  "by": "gpt-6.2-sol",
+  "page_sha": "bdf324d58ce9",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
+ },
+ "s224": {
+  "h0": "315c00b9bea8",
+  "by": "gpt-6.2-sol",
+  "page_sha": "a07f17748da3",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Ảnh Kennedy ký văn kiện phê chuẩn đúng chủ đề. Nhãn đã khai ghi ngày 7/10/1963, giúp phân biệt với ngày hiệp ước có hiệu lực 10/10. [Thư viện JFK](https://www.jfklibrary.org/sites/default/files/2018-05/2008Winter.pdf#page=17)"
+ },
+ "s226": {
+  "h0": "b008e203a3de",
+  "by": "gpt-6.2-sol",
+  "page_sha": "a07f17748da3",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Hình đứng thay phù hợp với lời dẫn về hiệp ước. Mốc 2016/2017 trong khai báo nội bộ sai vì hình dùng dữ liệu quỹ đạo tháng 2/2024. [NASA SVS](https://svs.gsfc.nasa.gov/5258)"
+ },
+ "s230": {
+  "h0": "7bdf635fa548",
+  "by": "gpt-6.2-sol",
+  "page_sha": "dc2f7a8aeb41",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
+ },
+ "s233": {
+  "h0": "d3aaf4c418f6",
+  "by": "gpt-6.2-sol",
+  "page_sha": "dc2f7a8aeb41",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
+ },
+ "s234": {
+  "h0": "3015b0e89095",
+  "by": "gpt-6.2-sol",
+  "page_sha": "9e1f3c5f8f91",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Cả ba khung mô phỏng vành đai bức xạ, liên hệ yếu với lời về lá phiếu phủ quyết tại Hội đồng Bảo an."
+ },
+ "s235": {
+  "h0": "440f0c8530df",
+  "by": "gpt-6.2-sol",
+  "page_sha": "8c224ae8a26c",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung đã khai hình đứng thay. Ghi chú nội bộ để năm chưa rõ, trong khi nguồn F08 ghi 1963."
+ },
+ "s236": {
+  "h0": "ae0caf31eff1",
+  "by": "gpt-6.2-sol",
+  "page_sha": "9e1f3c5f8f91",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Cả ba khung minh họa Starlink trong khi câu thoại chỉ nói về cảnh báo tình báo. Khai nội bộ ghi 2016/2017 trong khi nguồn ghi 2024."
+ },
+ "s237": {
+  "h0": "5d57800f087e",
+  "by": "gpt-6.2-sol",
+  "page_sha": "8c224ae8a26c",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
+ },
+ "s239": {
+  "h0": "f0d2c29a69e5",
+  "by": "gpt-6.2-sol",
+  "page_sha": "8c224ae8a26c",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
+ },
+ "s246": {
+  "h0": "4dfa8be36d40",
+  "by": "gpt-6.2-sol",
+  "page_sha": "09f5fee4f4d9",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
+ },
+ "s004": {
+  "h0": "2c693444865b",
+  "by": "gpt-6.2-sol",
+  "page_sha": "8727fc31273e",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Mũi tên ở khung 2–3 đổi từ hướng trái sang hướng lên, dễ bị đọc thành hướng từ Hawaii tới đảo mà lời đang nói."
+ },
+ "s005": {
+  "h0": "fb6af266e024",
+  "by": "gpt-6.2-sol",
+  "page_sha": "8727fc31273e",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung có viền đen dọc mỏng. Góc quay tập trung vào máy bay và đường băng nên khó thấy quy mô của đảo."
+ },
+ "s006": {
+  "h0": "2653b0a843cb",
+  "by": "gpt-6.2-sol",
+  "page_sha": "8727fc31273e",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung còn viền đen dọc mỏng."
+ },
+ "s007": {
+  "h0": "8797484a837c",
+  "by": "gpt-6.2-sol",
+  "page_sha": "44d300e452d4",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
+ },
+ "s010": {
+  "h0": "c81a703d3c14",
+  "by": "gpt-6.2-sol",
+  "page_sha": "44d300e452d4",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Khung cuối có một chấm đen nhỏ sát mép phải quầng sáng."
+ },
+ "s017": {
+  "h0": "a70fe53eb912",
+  "by": "gpt-6.2-sol",
+  "page_sha": "e353fdd3a62c",
+  "ts": "2026-12-05T21:24:28",
+  "note": ""
+ },
+ "s047": {
+  "h0": "95c13e6ef221",
+  "by": "gpt-6.2-sol",
+  "page_sha": "0bfe9df5b8da",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Ba khung gần như cùng bố cục. Ảnh ghép chưa đủ để xác nhận clip đứng hình."
+ },
+ "s050": {
+  "h0": "a2bc08247f3f",
+  "by": "gpt-6.2-sol",
+  "page_sha": "e916b358fdf8",
+  "ts": "2026-12-05T21:16:30",
+  "note": ""
+ },
+ "s064": {
+  "h0": "b0b906d138a9",
+  "by": "gpt-6.2-sol",
+  "page_sha": "288c1c5339b0",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung chỉ thấy máy bay trên biển. Lời nhắc cả tàu và máy bay."
+ },
+ "s076": {
+  "h0": "caad47bf9c8d",
+  "by": "gpt-6.2-sol",
+  "page_sha": "825326fc048e",
+  "ts": "2026-12-05T21:24:28",
+  "note": ""
+ },
+ "s077": {
+  "h0": "63e4d24b9f2c",
+  "by": "gpt-6.2-sol",
+  "page_sha": "818c57e3e153",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung có dải đen mỏng ở mép phải. Cảnh xử lý cấu kiện phù hợp với phần lời kể về các mảnh nhiễm plutoni."
+ },
+ "s078": {
+  "h0": "3abda32ea97f",
+  "by": "gpt-6.2-sol",
+  "page_sha": "818c57e3e153",
+  "ts": "2026-12-05T21:16:30",
+  "note": "Cả ba khung cho thấy hoạt động trên mặt biển từ xa. Thợ lặn và thao tác vớt mảnh vỡ chưa hiện rõ."
+ },
+ "s003": {
+  "h0": "8095840be055",
+  "by": "gpt-6.2-sol",
+  "page_sha": "e353fdd3a62c",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Cả ba khung có viền tối mỏng hai bên. Cảnh tàu ngoài khơi đã khai hình đứng thay."
+ },
+ "s016": {
+  "h0": "4249ca32ef8c",
+  "by": "gpt-6.2-sol",
+  "page_sha": "e353fdd3a62c",
+  "ts": "2026-12-05T21:24:28",
+  "note": ""
+ },
+ "s057": {
+  "h0": "a3da9424652e",
+  "by": "gpt-6.2-sol",
+  "page_sha": "825326fc048e",
+  "ts": "2026-12-05T21:24:28",
+  "note": ""
+ },
+ "s079": {
+  "h0": "78eec4f62a14",
+  "by": "gpt-6.2-sol",
+  "page_sha": "825326fc048e",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Khung đầu nối từ toàn cảnh cuối s076 sang cận cảnh cùng mảnh vỡ. Ảnh ghép chưa đủ để xác nhận có lặp đoạn phim."
+ },
+ "s086": {
+  "h0": "087a84cede44",
+  "by": "gpt-6.2-sol",
+  "page_sha": "c6fee85e04da",
+  "ts": "2026-12-05T21:24:28",
+  "note": ""
+ },
+ "s094": {
+  "h0": "ce0eae170b35",
+  "by": "gpt-6.2-sol",
+  "page_sha": "c6fee85e04da",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Bảng gốc Mauna Loa xác định góc quan sát phù hợp với lời về Hawaii. Các khung có dải tối hẹp ở hai mép."
+ },
+ "s103": {
+  "h0": "69c8bcc3fac9",
+  "by": "gpt-6.2-sol",
+  "page_sha": "cdffdae75a60",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Cả bốn khung hợp lời tả chân trời đỏ. Quầng sáng trông như phim quay, nên chưa xác nhận được mô tả nội bộ là hoạt họa."
+ },
+ "s117": {
+  "h0": "eab3729bc75f",
+  "by": "gpt-6.2-sol",
+  "page_sha": "cdffdae75a60",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Cả ba khung có mép tối hẹp hai bên. Cảnh trời Samoa đã khai đứng thay cho đoạn chuyển lời sang New Zealand."
+ },
+ "s118": {
+  "h0": "ab45e92f3def",
+  "by": "gpt-6.2-sol",
+  "page_sha": "cdffdae75a60",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Hai khung đầu có máy ghi phù hợp với lời về trạm đo. Khung cuối chuyển ra ngoại cảnh tối, khó liên hệ với trạm gần Christchurch."
+ },
+ "s120": {
+  "h0": "74d3ac6b6208",
+  "by": "gpt-6.2-sol",
+  "page_sha": "e7da1e3fce88",
+  "ts": "2026-12-05T21:24:28",
+  "note": ""
+ },
+ "s122": {
+  "h0": "bb312838b3fa",
+  "by": "gpt-6.2-sol",
+  "page_sha": "e7da1e3fce88",
+  "ts": "2026-12-05T21:24:28",
+  "note": ""
+ },
+ "s132": {
+  "h0": "8c82fcba8ae9",
+  "by": "gpt-6.2-sol",
+  "page_sha": "e7da1e3fce88",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Cả bốn khung đều cắt sát nhãn trục ngang ở mép dưới biểu đồ."
+ },
+ "s158": {
+  "h0": "dd79d7eeac8b",
+  "by": "gpt-6.2-sol",
+  "page_sha": "c065c5c0d3da",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Cả ba khung cho thấy phòng điều khiển và kỹ thuật viên, phù hợp với ý truyền hình trực tiếp. Chưa có khung thấy Kennedy hoặc buổi họp báo."
+ },
+ "s161": {
+  "h0": "8aa0f5ff5f7d",
+  "by": "gpt-6.2-sol",
+  "page_sha": "c065c5c0d3da",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Hoạt họa Telstar đã khai đứng thay. Ở hai khung cuối, các nét đứt dễ được hiểu là đường truyền tín hiệu trong lúc lời kể về vành đai bức xạ."
+ },
+ "s163": {
+  "h0": "24724898181b",
+  "by": "gpt-6.2-sol",
+  "page_sha": "c065c5c0d3da",
+  "ts": "2026-12-05T21:24:28",
+  "note": ""
+ },
+ "s165": {
+  "h0": "197227f5c0b8",
+  "by": "gpt-6.2-sol",
+  "page_sha": "c065c5c0d3da",
+  "ts": "2026-12-05T21:24:28",
+  "note": ""
+ },
+ "s168": {
+  "h0": "ac5fe2f5be52",
+  "by": "gpt-6.2-sol",
+  "page_sha": "c065c5c0d3da",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Hoạt họa đã khai đứng thay. Dòng «MULTIPATH» bị cắt sát mép trên ở cả ba khung."
+ },
+ "s173": {
+  "h0": "025e9dbecc53",
+  "by": "gpt-6.2-sol",
+  "page_sha": "b648c2068250",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Các khung cho thấy chớp sáng và đám mây từ tư liệu Operation Dominic năm 1962. Ảnh ghép chưa đủ để xác định vụ nổ cụ thể."
+ },
+ "s209": {
+  "h0": "2f9622a925b0",
+  "by": "gpt-6.2-sol",
+  "page_sha": "a07f17748da3",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Hai khung đầu hiện bảng tên gốc “TIGHT ROPE”, đúng đoạn lời. Bốn khung có dải đen mỏng ở mép trái."
+ },
+ "s214": {
+  "h0": "414bb6836f72",
+  "by": "gpt-6.2-sol",
+  "page_sha": "a07f17748da3",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Ánh sáng Tongatapu năm 1962 đã khai là hình đứng thay. Câu “Lichtstrahl” là ẩn dụ cho kết quả đàm phán ở Moskva năm 1963."
+ },
+ "s215": {
+  "h0": "657b819fb84d",
+  "by": "gpt-6.2-sol",
+  "page_sha": "a07f17748da3",
+  "ts": "2026-12-05T21:24:28",
+  "note": "Khung đầu gần giống khung cuối s214 vì hai cảnh lấy liên tiếp từ cùng cuộn F05. Mốc nguồn nối đúng 700,0 giây."
+ },
+ "s228": {
+  "h0": "f89c9a4c4964",
+  "by": "gpt-6.2-sol",
+  "page_sha": "9e1f3c5f8f91",
+  "ts": "2026-12-05T21:24:28",
+  "note": ""
+ },
+ "s088": {
+  "h0": "61729cdea50b",
+  "by": "gpt-6.2-sol",
+  "page_sha": "ae0ef6814031",
+  "ts": "2026-12-05T21:30:05",
+  "note": "Khung 1–3 có vệt sáng phù hợp với đoạn kể về tên lửa. Khung 4 lóe sáng mạnh, và cả bốn khung mẫu đều chưa cho thấy tàu nghiên cứu Liên Xô được nhắc trong lời."
+ },
+ "s093": {
+  "h0": "1f9d201f2be8",
+  "by": "gpt-6.2-sol",
+  "page_sha": "60903d1e1ed1",
+  "ts": "2026-12-05T21:27:18",
+  "note": "Ba khung là hoạt họa đã khai hình đứng thay. Mục nguồn ghi 1963 trong khi ghi chú nội bộ ghi năm chưa rõ."
+ },
+ "s101": {
+  "h0": "f1febedc4c24",
+  "by": "gpt-6.2-sol",
+  "page_sha": "60903d1e1ed1",
+  "ts": "2026-12-05T21:27:18",
+  "note": "Khung 1–3 chủ yếu trắng sáng, chỉ phớt xanh. Các vòng còn khó thấy trong những khung mẫu."
+ },
+ "s156": {
+  "h0": "da37c7568328",
+  "by": "gpt-6.2-sol",
+  "page_sha": "896853e0d5be",
+  "ts": "2026-12-05T21:27:18",
+  "note": "Ba khung cho thấy ăng-ten mặt đất phù hợp với đoạn Telstar. Bản tin Kennedy on Telstar mang ngày 23/7/1962. [Hồ sơ bản tin](https://www.youtube.com/watch?v=rqlXfaDv0aQ)"
+ },
+ "s227": {
+  "h0": "16c88ba8533f",
+  "by": "gpt-6.2-sol",
+  "page_sha": "896853e0d5be",
+  "ts": "2026-12-05T21:27:18",
+  "note": "Ba khung là đồ họa quỹ đạo đã khai hình đứng thay. Lời nói về mốc hiệu lực năm 1967. Ghi chú nội bộ đề 2016/2017, trong khi SVS 5258 dùng dữ liệu tháng 2/2024. [NASA SVS](https://svs.gsfc.nasa.gov/5258?form=MG0AV3)"
+ },
+ "s238": {
+  "h0": "3fa609f113b8",
+  "by": "gpt-6.2-sol",
+  "page_sha": "896853e0d5be",
+  "ts": "2026-12-05T21:27:18",
+  "note": "Ba khung dùng đồ họa NASA với dữ liệu tháng 2/2024, đã khai hình đứng thay. Lời về phản hồi của Moskva không gán đồ họa này cho năm 2026. [NASA SVS](https://svs.gsfc.nasa.gov/5258?form=MG0AV3)"
+ },
+ "s194b": {
+  "h0": "b8b935c559c5",
+  "by": "gpt-6.2-sol",
+  "page_sha": "896853e0d5be",
+  "ts": "2026-12-05T21:27:18",
+  "note": "Khung 3–4 hiện rõ các mũi tên của hoạt họa đã khai hình đứng thay. Ghi chú nội bộ ghi «Jahr unklar», trong khi danh mục NNSS ghi phim F08 năm 1963. [Danh mục phim NNSS](https://nnss.gov/wp-content/uploads/NTA-Video-Catalog.pdf#page=80)"
+ },
+ "s245": {
+  "h0": "b22f55258d21",
+  "by": "gpt-6.2-sol",
+  "page_sha": "81c238c87eac",
+  "ts": "2026-12-05T21:27:18",
+  "note": "Hai khung đầu dùng hoạt họa Telstar 1962 đã khai hình đứng thay. Khung cuối chuyển sang trạm mặt đất, lệch nhẹ với lời nói về vệ tinh còn trên quỹ đạo."
  }
 }

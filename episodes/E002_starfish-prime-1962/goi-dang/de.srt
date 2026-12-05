@@ -615,1061 +615,1061 @@ In der anderen Richtung, 2.600 Kilometer
 westlich von Johnston, steht ein Beobachter
 
 155
-00:06:21,153 --> 00:06:22,373
+00:06:21,153 --> 00:06:22,473
 auf dem Atoll Kwajalein.
 
 156
-00:06:22,673 --> 00:06:24,393
+00:06:22,653 --> 00:06:24,293
 Er notiert, was er sieht.
 
 157
-00:06:24,573 --> 00:06:25,833
+00:06:24,513 --> 00:06:25,653
 Ein weißer Blitz.
 
 158
-00:06:26,133 --> 00:06:28,513
+00:06:25,933 --> 00:06:28,393
 Eine grüne Kugel, die sich ausdehnt.
 
 159
-00:06:28,973 --> 00:06:31,373
+00:06:28,853 --> 00:06:31,373
 Ringe, die vom Explosionsort nach außen
 
 160
-00:06:31,373 --> 00:06:34,473
+00:06:31,373 --> 00:06:34,433
 rasen und dann stehen bleiben, wie eingefroren.
 
 161
-00:06:34,713 --> 00:06:37,253
+00:06:34,733 --> 00:06:37,613
 Am Ende ist der halbe Osthimmel dunkelrot.
 
 162
-00:06:37,453 --> 00:06:40,253
+00:06:37,833 --> 00:06:40,893
 Und das bleibt so, nicht Sekunden, sondern
 
 163
-00:06:40,253 --> 00:06:41,773
+00:06:40,893 --> 00:06:42,353
 mindestens neunzig Minuten.
 
 164
-00:06:42,900 --> 00:06:45,180
+00:06:43,500 --> 00:06:45,780
 Und dann passiert etwas, das auf keinem
 
 165
-00:06:45,180 --> 00:06:45,980
+00:06:45,780 --> 00:06:46,580
 Plan stand.
 
 166
-00:06:46,140 --> 00:06:48,880
+00:06:46,740 --> 00:06:49,480
 In Honolulu gehen Straßenlaternen aus,
 
 167
-00:06:49,080 --> 00:06:50,220
+00:06:49,680 --> 00:06:50,820
 rund 300 Stück.
 
 168
-00:06:50,900 --> 00:06:53,320
+00:06:51,500 --> 00:06:53,920
 Alarmanlagen schrillen, ohne dass jemand
 
 169
-00:06:53,320 --> 00:06:54,280
+00:06:53,920 --> 00:06:54,880
 eingebrochen ist.
 
 170
-00:06:54,560 --> 00:06:57,100
+00:06:55,160 --> 00:06:57,700
 Eine Richtfunkstrecke der Telefongesellschaft
 
 171
-00:06:57,100 --> 00:06:57,900
+00:06:57,700 --> 00:06:58,500
 fällt aus.
 
 172
-00:06:58,020 --> 00:07:01,400
+00:06:58,620 --> 00:07:02,000
 Die Insel Kauai ist telefonisch vom Rest
 
 173
-00:07:01,400 --> 00:07:02,580
+00:07:02,000 --> 00:07:03,180
 Hawaiis abgeschnitten.
 
 174
-00:07:02,920 --> 00:07:06,540
+00:07:03,520 --> 00:07:07,140
 Fast 1.500 Kilometer von der Explosion
 
 175
-00:07:06,540 --> 00:07:07,340
+00:07:07,140 --> 00:07:07,940
 entfernt.
 
 176
-00:07:08,033 --> 00:07:10,653
+00:07:08,633 --> 00:07:11,253
 Der Grund heißt elektromagnetischer Puls.
 
 177
-00:07:10,973 --> 00:07:13,273
+00:07:11,573 --> 00:07:13,873
 Stellt euch einen riesigen, unsichtbaren
 
 178
-00:07:13,273 --> 00:07:15,813
+00:07:13,873 --> 00:07:16,413
 Stromschlag vor, der durch die Luft rast.
 
 179
-00:07:16,013 --> 00:07:18,333
+00:07:16,613 --> 00:07:18,933
 Er trifft alles, was Kabel und Leitungen
 
 180
-00:07:18,333 --> 00:07:19,133
+00:07:18,933 --> 00:07:19,733
 hat.
 
 181
-00:07:18,913 --> 00:07:20,953
+00:07:19,513 --> 00:07:21,553
 Die Physiker hatten ihn erwartet.
 
 182
-00:07:21,153 --> 00:07:22,453
+00:07:21,753 --> 00:07:23,053
 Aber nicht so stark.
 
 183
-00:07:22,773 --> 00:07:25,693
+00:07:23,373 --> 00:07:26,293
 Viele ihrer eigenen Messgeräte gehen über
 
 184
-00:07:25,693 --> 00:07:26,813
+00:07:26,293 --> 00:07:27,413
 den Messbereich hinaus.
 
 185
-00:07:27,373 --> 00:07:29,513
+00:07:27,973 --> 00:07:30,113
 Ausgerechnet die Messung, um die es hier
 
 186
-00:07:29,513 --> 00:07:31,073
+00:07:30,113 --> 00:07:31,673
 ging, wird dadurch schwierig.
 
 187
-00:07:33,000 --> 00:07:35,500
+00:07:33,600 --> 00:07:36,100
 Auf der anderen Seite des Äquators, in
 
 188
-00:07:35,500 --> 00:07:37,900
+00:07:36,100 --> 00:07:38,500
 Neuseeland, ist es neun Uhr abends.
 
 189
-00:07:38,140 --> 00:07:40,720
+00:07:38,740 --> 00:07:41,320
 In einer kleinen Messstation bei Christchurch
 
 190
-00:07:40,720 --> 00:07:43,020
+00:07:41,320 --> 00:07:43,620
 sitzen Samuel und Ruth Neff.
 
 191
-00:07:43,360 --> 00:07:46,140
+00:07:43,960 --> 00:07:46,740
 Das Ehepaar betreut ein Fotometer, ein
 
 192
-00:07:46,140 --> 00:07:48,280
+00:07:46,740 --> 00:07:48,880
 Gerät, das das schwache Leuchten des Himmels
 
 193
-00:07:48,280 --> 00:07:49,080
+00:07:48,880 --> 00:07:49,680
 misst.
 
 194
-00:07:48,980 --> 00:07:50,340
+00:07:49,580 --> 00:07:50,940
 Die Fachleute nehmen an:
 
 195
-00:07:50,860 --> 00:07:52,640
+00:07:51,460 --> 00:07:53,240
 Christchurch liegt viel zu weit weg.
 
 196
-00:07:52,920 --> 00:07:54,780
+00:07:53,520 --> 00:07:55,380
 Hier wird man kaum etwas bemerken.
 
 197
-00:07:55,733 --> 00:07:58,293
+00:07:56,333 --> 00:07:58,893
 Doch fünf bis zehn Sekunden nach der Explosion
 
 198
-00:07:58,293 --> 00:08:00,653
+00:07:58,893 --> 00:08:01,253
 steigen weiße Strahlen am Himmel auf.
 
 199
-00:08:00,913 --> 00:08:02,853
+00:08:01,513 --> 00:08:03,453
 Nach einer Minute werden sie rötlich.
 
 200
-00:08:03,093 --> 00:08:05,733
+00:08:03,693 --> 00:08:06,333
 Mit bloßem Auge ist das Leuchten etwa zwölf
 
 201
-00:08:05,733 --> 00:08:06,933
+00:08:06,333 --> 00:08:07,533
 Minuten lang zu sehen.
 
 202
-00:08:07,113 --> 00:08:09,193
+00:08:07,713 --> 00:08:09,793
 Die Messwerte bleiben über eine Stunde
 
 203
-00:08:09,193 --> 00:08:09,993
+00:08:09,793 --> 00:08:10,593
 erhöht.
 
 204
-00:08:09,973 --> 00:08:12,553
+00:08:10,573 --> 00:08:13,153
 Die neuseeländische Luftwaffe nutzt das
 
 205
-00:08:12,553 --> 00:08:14,973
+00:08:13,153 --> 00:08:15,573
 Licht sogar für eine Übung zur U-Boot-Jagd.
 
 206
-00:08:15,833 --> 00:08:18,453
+00:08:16,433 --> 00:08:19,053
 Wie kommt Licht von einer Explosion nördlich
 
 207
-00:08:18,453 --> 00:08:20,513
+00:08:19,053 --> 00:08:21,113
 des Äquators bis nach Neuseeland?
 
 208
-00:08:20,793 --> 00:08:23,333
+00:08:21,393 --> 00:08:23,933
 Die Antwort liegt im Magnetfeld der Erde.
 
 209
-00:08:23,833 --> 00:08:26,453
+00:08:24,433 --> 00:08:27,053
 Seine Feldlinien verlaufen wie unsichtbare
 
 210
-00:08:26,453 --> 00:08:28,133
+00:08:27,053 --> 00:08:28,733
 Schienen von Norden nach Süden.
 
 211
-00:08:28,353 --> 00:08:30,853
+00:08:28,953 --> 00:08:31,453
 Die geladenen Teilchen der Bombe folgen
 
 212
-00:08:30,853 --> 00:08:33,413
+00:08:31,453 --> 00:08:34,013
 diesen Schienen, bis auf die Südhalbkugel.
 
 213
-00:08:33,953 --> 00:08:37,433
+00:08:34,553 --> 00:08:38,033
 Auch im Süden, bei Samoa und Tonga, leuchtet
 
 214
-00:08:37,433 --> 00:08:38,233
+00:08:38,033 --> 00:08:38,833
 der Himmel.
 
 215
-00:08:38,073 --> 00:08:41,013
+00:08:38,673 --> 00:08:41,613
 Und noch weiter südlich, über Christchurch,
 
 216
-00:08:41,253 --> 00:08:43,573
+00:08:41,853 --> 00:08:44,173
 kommt eine Welle aus geladenen Teilchen
 
 217
-00:08:43,573 --> 00:08:44,373
+00:08:44,173 --> 00:08:44,973
 an.
 
 218
-00:08:44,333 --> 00:08:46,193
+00:08:44,933 --> 00:08:46,793
 Sie bringt die Luft dort zum Leuchten,
 
 219
-00:08:46,453 --> 00:08:48,933
+00:08:47,053 --> 00:08:49,533
 wie neuseeländische Forscher noch im selben
 
 220
-00:08:48,933 --> 00:08:49,733
+00:08:49,533 --> 00:08:50,333
 Jahr zeigen.
 
 221
-00:08:50,533 --> 00:08:52,673
+00:08:51,133 --> 00:08:53,273
 Aber ein anderer Teil kommt nie herunter.
 
 222
-00:08:53,253 --> 00:08:55,733
+00:08:53,853 --> 00:08:56,333
 Unzählige Elektronen bleiben im Magnetfeld
 
 223
-00:08:55,733 --> 00:08:56,533
+00:08:56,333 --> 00:08:57,133
 gefangen.
 
 224
-00:08:56,473 --> 00:08:59,053
+00:08:57,073 --> 00:08:59,653
 Sie rasen zwischen Nord und Süd hin und
 
 225
-00:08:59,053 --> 00:09:00,573
+00:08:59,653 --> 00:09:01,173
 her, wieder und wieder.
 
 226
-00:09:01,193 --> 00:09:03,733
+00:09:01,793 --> 00:09:04,333
 Damit verstärken sie den inneren Van-Allen-Gürtel,
 
 227
-00:09:03,873 --> 00:09:06,133
+00:09:04,473 --> 00:09:06,733
 die natürliche Strahlungszone um die Erde.
 
 228
-00:09:06,433 --> 00:09:08,613
+00:09:07,033 --> 00:09:09,213
 Und zwar nicht ein bisschen, sondern um
 
 229
-00:09:08,613 --> 00:09:09,973
+00:09:09,213 --> 00:09:10,573
 das Hundertfache und mehr.
 
 230
-00:09:10,213 --> 00:09:12,753
+00:09:10,813 --> 00:09:13,353
 Die Bombe hat einen künstlichen Strahlungsgürtel
 
 231
-00:09:12,753 --> 00:09:13,553
+00:09:13,353 --> 00:09:14,153
 geschaffen.
 
 232
-00:09:13,373 --> 00:09:15,393
+00:09:13,973 --> 00:09:15,993
 Und genau dort fliegen Satelliten.
 
 233
-00:09:16,900 --> 00:09:19,220
+00:09:17,500 --> 00:09:19,820
 Das ist die erste Antwort auf unsere Frage.
 
 234
-00:09:19,500 --> 00:09:22,260
+00:09:20,100 --> 00:09:22,860
 Eine Atomexplosion im All reicht weit über
 
 235
-00:09:22,260 --> 00:09:23,620
+00:09:22,860 --> 00:09:24,220
 den Explosionsort hinaus.
 
 236
-00:09:23,980 --> 00:09:26,620
+00:09:24,580 --> 00:09:27,220
 Sie trifft Stromleitungen und Funkverbindungen,
 
 237
-00:09:26,780 --> 00:09:29,680
+00:09:27,380 --> 00:09:30,280
 die fast 1.500 Kilometer entfernt sind.
 
 238
-00:09:29,940 --> 00:09:31,960
+00:09:30,540 --> 00:09:32,560
 Sie bringt den Himmel bis auf die andere
 
 239
-00:09:31,960 --> 00:09:33,440
+00:09:32,560 --> 00:09:34,040
 Seite der Erde zum Leuchten.
 
 240
-00:09:33,620 --> 00:09:36,040
+00:09:34,220 --> 00:09:36,640
 Und sie hinterlässt etwas, das man nicht
 
 241
-00:09:36,040 --> 00:09:36,840
+00:09:36,640 --> 00:09:37,440
 sieht.
 
 242
-00:09:36,660 --> 00:09:38,080
+00:09:37,260 --> 00:09:38,680
 Etwas, das bleibt.
 
 243
-00:09:39,933 --> 00:09:44,813
+00:09:40,533 --> 00:09:45,413
 Dienstag, 10. Juli 1962. Cape Canaveral,
 
 244
-00:09:45,013 --> 00:09:45,813
+00:09:45,613 --> 00:09:46,413
 Florida.
 
 245
-00:09:45,853 --> 00:09:48,913
+00:09:46,453 --> 00:09:49,513
 Am Tag nach der Explosion hebt eine Delta-Rakete
 
 246
-00:09:48,913 --> 00:09:49,713
+00:09:49,513 --> 00:09:50,313
 ab.
 
 247
-00:09:49,453 --> 00:09:51,353
+00:09:50,053 --> 00:09:51,953
 An Bord ist der Satellit, von dem schon
 
 248
-00:09:51,353 --> 00:09:52,153
+00:09:51,953 --> 00:09:52,753
 die Rede war.
 
 249
-00:09:52,293 --> 00:09:53,933
+00:09:52,893 --> 00:09:54,533
 Sein Name ist Telstar.
 
 250
-00:09:54,900 --> 00:09:57,860
+00:09:55,500 --> 00:09:58,460
 Telstar ist eine Kugel, knapp 90 Zentimeter
 
 251
-00:09:57,860 --> 00:10:00,240
+00:09:58,460 --> 00:10:00,840
 groß, 77 Kilogramm schwer.
 
 252
-00:10:00,700 --> 00:10:03,180
+00:10:01,300 --> 00:10:03,780
 Bedeckt mit 3.600 Solarzellen.
 
 253
-00:10:03,560 --> 00:10:05,720
+00:10:04,160 --> 00:10:06,320
 Bezahlt hat ihn kein Staat, sondern ein
 
 254
-00:10:05,720 --> 00:10:07,800
+00:10:06,320 --> 00:10:08,400
 Telefonkonzern, AT&T.
 
 255
-00:10:08,200 --> 00:10:10,560
+00:10:08,800 --> 00:10:11,160
 Sein Sender ist so schwach, dass am Boden
 
 256
-00:10:10,560 --> 00:10:12,520
+00:10:11,160 --> 00:10:13,120
 riesige Antennen nötig sind, um ihn zu
 
 257
-00:10:12,520 --> 00:10:13,320
+00:10:13,120 --> 00:10:13,920
 hören.
 
 258
-00:10:13,180 --> 00:10:16,560
+00:10:13,780 --> 00:10:17,160
 In Andover, im US-Bundesstaat Maine, steht
 
 259
-00:10:16,560 --> 00:10:19,440
+00:10:17,160 --> 00:10:20,040
 dafür eine Hornantenne, 53 Meter lang.
 
 260
-00:10:19,660 --> 00:10:21,960
+00:10:20,260 --> 00:10:22,560
 Und doch soll diese Kugel etwas schaffen,
 
 261
-00:10:22,140 --> 00:10:23,240
+00:10:22,740 --> 00:10:23,840
 das es noch nie gab.
 
 262
-00:10:23,840 --> 00:10:25,740
+00:10:24,440 --> 00:10:26,340
 Fernsehen live über den Atlantik.
 
 263
-00:10:26,600 --> 00:10:29,040
+00:10:27,200 --> 00:10:29,640
 Am 23. Juli ist es so weit.
 
 264
-00:10:29,200 --> 00:10:31,520
+00:10:29,800 --> 00:10:32,120
 Zum ersten Mal sehen Menschen in Europa
 
 265
-00:10:31,520 --> 00:10:34,040
+00:10:32,120 --> 00:10:34,640
 eine Sendung aus Amerika, in dem Moment,
 
 266
-00:10:34,180 --> 00:10:34,980
+00:10:34,780 --> 00:10:35,580
 in dem sie passiert.
 
 267
-00:10:35,260 --> 00:10:37,860
+00:10:35,860 --> 00:10:38,460
 Am selben Tag wird auch eine Pressekonferenz
 
 268
-00:10:37,860 --> 00:10:40,460
+00:10:38,460 --> 00:10:41,060
 des Präsidenten live nach Europa übertragen.
 
 269
-00:10:40,780 --> 00:10:41,580
+00:10:41,380 --> 00:10:42,180
 John F.
 
 270
-00:10:41,640 --> 00:10:42,440
+00:10:42,240 --> 00:10:43,040
 Kennedy.
 
 271
-00:10:42,260 --> 00:10:44,880
+00:10:42,860 --> 00:10:45,480
 Der Mann, der die Tests im Pazifik genehmigt
 
 272
-00:10:44,880 --> 00:10:45,680
+00:10:45,480 --> 00:10:46,280
 hat.
 
 273
-00:10:46,000 --> 00:10:47,220
+00:10:46,600 --> 00:10:47,820
 Was niemand ahnt:
 
 274
-00:10:47,780 --> 00:10:50,760
+00:10:48,380 --> 00:10:51,360
 Telstar fliegt mitten durch den neuen Strahlungsgürtel.
 
 275
-00:10:51,040 --> 00:10:53,500
+00:10:51,640 --> 00:10:54,100
 Runde um Runde trifft ihn der Teilchenregen.
 
 276
-00:10:53,820 --> 00:10:56,480
+00:10:54,420 --> 00:10:57,080
 Im November zeigt der Befehlskanal erste
 
 277
-00:10:56,480 --> 00:10:57,280
+00:10:57,080 --> 00:10:57,880
 Störungen.
 
 278
-00:10:57,360 --> 00:11:00,560
+00:10:57,960 --> 00:11:01,160
 Am 23. November antwortet er nicht mehr.
 
 279
-00:11:00,820 --> 00:11:03,140
+00:11:01,420 --> 00:11:03,740
 Die Ingenieure bekommen ihn im Dezember
 
 280
-00:11:03,140 --> 00:11:04,240
+00:11:03,740 --> 00:11:04,840
 noch einmal zum Laufen.
 
 281
-00:11:04,540 --> 00:11:09,260
+00:11:05,140 --> 00:11:09,860
 Doch am 21. Februar 1963 fällt der Sender
 
 282
-00:11:09,260 --> 00:11:10,380
+00:11:09,860 --> 00:11:10,980
 endgültig aus.
 
 283
-00:11:10,740 --> 00:11:13,440
+00:11:11,340 --> 00:11:14,040
 Nach nur rund sieben Monaten ist der Star
 
 284
-00:11:13,440 --> 00:11:14,680
+00:11:14,040 --> 00:11:15,280
 des Sommers verstummt.
 
 285
-00:11:15,700 --> 00:11:17,260
+00:11:16,300 --> 00:11:17,860
 Telstar ist nicht allein.
 
 286
-00:11:17,500 --> 00:11:19,880
+00:11:18,100 --> 00:11:20,480
 In den Monaten nach Starfish Prime fallen
 
 287
-00:11:19,880 --> 00:11:21,700
+00:11:20,480 --> 00:11:22,300
 mindestens sechs Satelliten aus.
 
 288
-00:11:22,060 --> 00:11:25,200
+00:11:22,660 --> 00:11:25,800
 Mal sind es die Solarzellen, mal die Elektronik.
 
 289
-00:11:25,480 --> 00:11:29,560
+00:11:26,080 --> 00:11:30,160
 Darunter Ariel 1, der erste Satellit Großbritanniens.
 
 290
-00:11:29,820 --> 00:11:32,760
+00:11:30,420 --> 00:11:33,360
 Und zwei amerikanische Satelliten, TRAAC
 
 291
-00:11:32,760 --> 00:11:34,340
+00:11:33,360 --> 00:11:34,940
 und Transit 4B.
 
 292
-00:11:34,780 --> 00:11:36,700
+00:11:35,380 --> 00:11:37,300
 Die Bombe unterscheidet nicht zwischen
 
 293
-00:11:36,700 --> 00:11:37,680
+00:11:37,300 --> 00:11:38,280
 Freund und Feind.
 
 294
-00:11:37,920 --> 00:11:40,100
+00:11:38,520 --> 00:11:40,700
 Sie trifft auch die Satelliten des Landes,
 
 295
-00:11:40,280 --> 00:11:41,220
+00:11:40,880 --> 00:11:41,820
 das sie gezündet hat.
 
 296
-00:11:43,000 --> 00:11:45,200
+00:11:43,600 --> 00:11:45,800
 Auf Johnston geht die Testserie weiter.
 
 297
-00:11:45,560 --> 00:11:47,820
+00:11:46,160 --> 00:11:48,420
 Ende Juli steht wieder eine Thor auf der
 
 298
-00:11:47,820 --> 00:11:50,100
+00:11:48,420 --> 00:11:50,700
 Rampe, ein neuer Anlauf für Bluegill.
 
 299
-00:11:50,400 --> 00:11:52,040
+00:11:51,000 --> 00:11:52,640
 Diesmal klemmt ein Ventil.
 
 300
-00:11:52,280 --> 00:11:54,320
+00:11:52,880 --> 00:11:54,920
 Treibstoff läuft aus und fängt Feuer.
 
 301
-00:11:54,660 --> 00:11:57,020
+00:11:55,260 --> 00:11:57,620
 Die Rakete steht in Flammen, noch auf der
 
 302
-00:11:57,020 --> 00:11:57,820
+00:11:57,620 --> 00:11:58,420
 Startrampe.
 
 303
-00:11:57,900 --> 00:12:00,340
+00:11:58,500 --> 00:12:00,940
 Der Sicherheitsoffizier gibt den Befehl
 
 304
-00:12:00,340 --> 00:12:01,140
+00:12:00,940 --> 00:12:01,740
 zur Zerstörung.
 
 305
-00:12:01,480 --> 00:12:04,680
+00:12:02,080 --> 00:12:05,280
 Der Sprengkopf zerbricht und verteilt radioaktives
 
 306
-00:12:04,680 --> 00:12:06,160
+00:12:05,280 --> 00:12:06,760
 Material über die Anlage.
 
 307
-00:12:06,460 --> 00:12:08,840
+00:12:07,060 --> 00:12:09,440
 Die ganze Rampe muss dekontaminiert werden.
 
 308
-00:12:09,140 --> 00:12:11,660
+00:12:09,740 --> 00:12:12,260
 Die Tests ruhen danach zweiundachtzig Tage
 
 309
-00:12:11,660 --> 00:12:12,460
+00:12:12,260 --> 00:12:13,060
 lang.
 
 310
-00:12:12,900 --> 00:12:14,960
+00:12:13,500 --> 00:12:15,560
 In dieser Pause wird ein geplanter Versuch
 
 311
-00:12:14,960 --> 00:12:15,760
+00:12:15,560 --> 00:12:16,360
 gestrichen.
 
 312
-00:12:15,680 --> 00:12:18,760
+00:12:16,280 --> 00:12:19,360
 Er hieß Urraca, sollte rund eine Megatonne
 
 313
-00:12:18,760 --> 00:12:21,680
+00:12:19,360 --> 00:12:22,280
 haben und noch höher explodieren, in über
 
 314
-00:12:21,680 --> 00:12:23,240
+00:12:22,280 --> 00:12:23,840
 1.000 Kilometern Höhe.
 
 315
-00:12:23,320 --> 00:12:25,380
+00:12:23,920 --> 00:12:25,980
 Der offizielle Bericht nennt den Grund
 
 316
-00:12:25,380 --> 00:12:26,180
+00:12:25,980 --> 00:12:26,780
 ganz nüchtern.
 
 317
-00:12:26,360 --> 00:12:28,520
+00:12:26,960 --> 00:12:29,120
 Man wolle weitere Schäden an Satelliten
 
 318
-00:12:28,520 --> 00:12:29,320
+00:12:29,120 --> 00:12:29,920
 vermeiden.
 
 319
-00:12:30,000 --> 00:12:32,740
+00:12:30,600 --> 00:12:33,340
 Im Oktober gelingt Bluegill endlich, im
 
 320
-00:12:32,740 --> 00:12:33,560
+00:12:33,340 --> 00:12:34,160
 vierten Anlauf.
 
 321
-00:12:33,860 --> 00:12:36,460
+00:12:34,460 --> 00:12:37,060
 Zwei Soldaten auf Johnston tragen in diesem
 
 322
-00:12:36,460 --> 00:12:38,020
+00:12:37,060 --> 00:12:38,620
 Moment ihre Schutzbrillen nicht.
 
 323
-00:12:38,340 --> 00:12:40,640
+00:12:38,940 --> 00:12:41,240
 Beide erleiden Schäden an der Netzhaut.
 
 324
-00:12:40,860 --> 00:12:43,000
+00:12:41,460 --> 00:12:43,600
 Bei einem von ihnen bleibt die Sehkraft
 
 325
-00:12:43,000 --> 00:12:44,280
+00:12:43,600 --> 00:12:44,880
 dauerhaft eingeschränkt.
 
 326
-00:12:45,133 --> 00:12:47,053
+00:12:45,733 --> 00:12:47,653
 Anfang November folgt Kingfish.
 
 327
-00:12:47,433 --> 00:12:50,013
+00:12:48,033 --> 00:12:50,613
 Von Oahu aus sehen Menschen eine große
 
 328
-00:12:50,013 --> 00:12:52,593
+00:12:50,613 --> 00:12:53,193
 weiße Kugel, die langsam aus dem Meer zu
 
 329
-00:12:52,593 --> 00:12:53,393
+00:12:53,193 --> 00:12:53,993
 steigen scheint.
 
 330
-00:12:53,593 --> 00:12:55,053
+00:12:54,193 --> 00:12:55,653
 Etwa neun Minuten lang.
 
 331
-00:12:55,493 --> 00:12:58,153
+00:12:56,093 --> 00:12:58,753
 Diesmal messen die Forscher den elektromagnetischen
 
 332
-00:12:58,153 --> 00:12:59,313
+00:12:58,753 --> 00:12:59,913
 Puls sorgfältig.
 
 333
-00:12:59,613 --> 00:13:01,873
+00:13:00,213 --> 00:13:02,473
 Aus diesen Daten entwickelt ein Physiker
 
 334
-00:13:01,873 --> 00:13:04,953
+00:13:02,473 --> 00:13:05,553
 aus Los Alamos, Conrad Longmire, eine neue
 
 335
-00:13:04,953 --> 00:13:05,753
+00:13:05,553 --> 00:13:06,353
 Theorie.
 
 336
-00:13:05,653 --> 00:13:07,733
+00:13:06,253 --> 00:13:08,333
 Sie erklärt, wie der Puls entsteht.
 
 337
-00:13:07,853 --> 00:13:09,353
+00:13:08,453 --> 00:13:09,953
 Und sie gilt bis heute.
 
 338
-00:13:10,300 --> 00:13:11,400
+00:13:10,900 --> 00:13:12,140
 Und die Sowjetunion?
 
 339
-00:13:11,580 --> 00:13:14,600
+00:13:12,320 --> 00:13:15,380
 Sie macht ihre eigenen Versuche, über Kasachstan.
 
 340
-00:13:14,840 --> 00:13:19,940
+00:13:15,840 --> 00:13:20,760
 Am 22. Oktober 1962, mitten in der Kubakrise,
 
 341
-00:13:20,600 --> 00:13:23,460
+00:13:21,440 --> 00:13:24,480
 explodiert ein Sprengkopf mit 300 Kilotonnen
 
 342
-00:13:23,460 --> 00:13:25,920
+00:13:24,480 --> 00:13:26,820
 in 290 Kilometern Höhe.
 
 343
-00:13:26,240 --> 00:13:28,300
+00:13:26,960 --> 00:13:29,040
 Viel kleiner als Starfish Prime.
 
 344
-00:13:28,560 --> 00:13:31,580
+00:13:29,540 --> 00:13:32,260
 Aber diesmal nicht über dem Ozean, sondern
 
 345
-00:13:31,580 --> 00:13:32,660
+00:13:32,260 --> 00:13:33,340
 über bewohntem Land.
 
 346
-00:13:33,080 --> 00:13:35,420
+00:13:33,600 --> 00:13:36,000
 Auf einer überwachten Telefonleitung von
 
 347
-00:13:35,420 --> 00:13:38,980
+00:13:36,000 --> 00:13:39,140
 570 Kilometern brennen sämtliche Sicherungen
 
 348
-00:13:38,980 --> 00:13:39,780
+00:13:39,140 --> 00:13:39,940
 durch.
 
 349
-00:13:39,300 --> 00:13:42,560
+00:13:39,440 --> 00:13:42,360
 Im Kraftwerk von Karaganda bricht ein Feuer
 
 350
-00:13:42,560 --> 00:13:43,360
+00:13:42,360 --> 00:13:43,160
 aus.
 
 351
-00:13:43,240 --> 00:13:45,800
+00:13:43,240 --> 00:13:45,460
 Tausend Kilometer Stromkabel zwischen den
 
 352
-00:13:45,800 --> 00:13:48,460
+00:13:45,460 --> 00:13:47,980
 heutigen Städten Astana und Almaty fallen
 
 353
-00:13:48,460 --> 00:13:49,260
+00:13:47,980 --> 00:13:48,780
 aus.
 
 354
-00:13:49,080 --> 00:13:52,040
+00:13:48,680 --> 00:13:51,660
 Wie groß die Schäden waren, erfahren westliche
 
 355
-00:13:52,040 --> 00:13:54,440
+00:13:51,660 --> 00:13:53,680
 Forscher erst nach dem Ende der Sowjetunion.
 
 356
-00:13:55,300 --> 00:13:57,980
+00:13:55,000 --> 00:13:57,680
 Zwischen Starfish Prime und Hawaii lag
 
 357
-00:13:57,980 --> 00:13:58,780
+00:13:57,680 --> 00:13:58,480
 vor allem Meer.
 
 358
-00:13:58,960 --> 00:14:01,520
+00:13:58,660 --> 00:14:01,220
 Über Kasachstan lagen Leitungen, Städte
 
 359
-00:14:01,520 --> 00:14:02,540
+00:14:01,220 --> 00:14:02,240
 und Kraftwerke.
 
 360
-00:14:04,300 --> 00:14:08,380
+00:14:04,000 --> 00:14:08,080
 Anfang November 1962 führen die USA bei
 
 361
-00:14:08,380 --> 00:14:10,760
+00:14:08,080 --> 00:14:10,460
 Johnston ihren letzten Atomtest in der
 
 362
-00:14:10,760 --> 00:14:11,680
+00:14:10,460 --> 00:14:11,380
 Atmosphäre durch.
 
 363
-00:14:11,940 --> 00:14:14,600
+00:14:11,640 --> 00:14:14,300
 Danach verhandeln Washington, Moskau und
 
 364
-00:14:14,600 --> 00:14:15,400
+00:14:14,300 --> 00:14:15,100
 London.
 
 365
-00:14:15,260 --> 00:14:19,580
+00:14:14,960 --> 00:14:19,280
 Im Juli 1963 sind sie sich in Moskau einig.
 
 366
-00:14:19,760 --> 00:14:22,880
+00:14:19,460 --> 00:14:22,580
 Ein Vertrag soll Atomtests in der Atmosphäre,
 
 367
-00:14:23,120 --> 00:14:25,400
+00:14:22,820 --> 00:14:25,100
 unter Wasser und im Weltraum verbieten.
 
 368
-00:14:26,300 --> 00:14:29,460
+00:14:26,000 --> 00:14:29,160
 Am Abend des 26. Juli spricht Kennedy im
 
 369
-00:14:29,460 --> 00:14:30,980
+00:14:29,160 --> 00:14:30,680
 Fernsehen zu den Amerikanern.
 
 370
-00:14:31,120 --> 00:14:33,580
+00:14:30,820 --> 00:14:33,280
 Er wählt dafür ein Bild, das wir aus dieser
 
 371
-00:14:33,580 --> 00:14:34,380
+00:14:33,280 --> 00:14:34,080
 Geschichte kennen.
 
 372
-00:14:35,100 --> 00:14:50,700
+00:14:34,800 --> 00:14:50,400
 „Gestern hat ein Lichtstrahl die Dunkelheit durchschnitten. In Moskau wurden die Verhandlungen über einen Vertrag abgeschlossen, der alle Atomtests in der Atmosphäre, im Weltraum und unter Wasser verbietet.“ (John F. Kennedy)
 
 373
-00:14:51,067 --> 00:14:53,107
+00:14:50,767 --> 00:14:52,807
 Ein Lichtstrahl in der Dunkelheit.
 
 374
-00:14:53,367 --> 00:14:56,307
+00:14:53,067 --> 00:14:56,007
 Ein Jahr zuvor war es eine Bombe, die die
 
 375
-00:14:56,307 --> 00:14:58,407
+00:14:56,007 --> 00:14:58,107
 Nacht über dem Pazifik hell gemacht hat.
 
 376
-00:14:58,687 --> 00:15:00,367
+00:14:58,387 --> 00:15:00,067
 Jetzt ist es ein Vertrag.
 
 377
-00:15:00,687 --> 00:15:03,647
+00:15:00,387 --> 00:15:03,347
 Am Ende seiner Rede zitiert Kennedy ein
 
 378
-00:15:03,647 --> 00:15:05,867
+00:15:03,347 --> 00:15:05,567
 chinesisches Sprichwort über eine lange
 
 379
-00:15:05,867 --> 00:15:08,707
+00:15:05,567 --> 00:15:08,407
 Reise, die mit einem einzigen Schritt beginnt.
 
 380
-00:15:09,433 --> 00:15:18,433
+00:15:09,133 --> 00:15:18,133
 „Eine Reise von tausend Meilen muss mit einem einzigen Schritt beginnen. Meine amerikanischen Mitbürger, lasst uns diesen ersten Schritt tun.“ (John F. Kennedy)
 
 381
-00:15:18,800 --> 00:15:19,840
+00:15:18,500 --> 00:15:19,540
 Ein erster Schritt.
 
 382
-00:15:20,120 --> 00:15:22,040
+00:15:19,820 --> 00:15:21,740
 Nicht mehr, aber auch nicht weniger.
 
 383
-00:15:22,400 --> 00:15:26,900
+00:15:22,100 --> 00:15:26,600
 Am 5. August 1963 wird der Vertrag in Moskau
 
 384
-00:15:26,900 --> 00:15:27,700
+00:15:26,600 --> 00:15:27,400
 unterzeichnet.
 
 385
-00:15:27,820 --> 00:15:30,580
+00:15:27,520 --> 00:15:30,280
 Im September stimmt der US-Senat mit großer
 
 386
-00:15:30,580 --> 00:15:31,380
+00:15:30,280 --> 00:15:31,080
 Mehrheit zu.
 
 387
-00:15:31,480 --> 00:15:35,260
+00:15:31,180 --> 00:15:34,960
 Am 10. Oktober 1963 tritt er in Kraft.
 
 388
-00:15:37,000 --> 00:15:40,040
+00:15:36,700 --> 00:15:39,740
 Vier Jahre später folgt der Weltraumvertrag
 
 389
-00:15:40,040 --> 00:15:41,360
+00:15:39,740 --> 00:15:41,060
 der Vereinten Nationen.
 
 390
-00:15:41,460 --> 00:15:44,880
+00:15:41,160 --> 00:15:44,580
 Er tritt im Oktober 1967 in Kraft.
 
 391
-00:15:45,200 --> 00:15:47,760
+00:15:44,900 --> 00:15:47,460
 In Artikel vier steht ein klarer Satz.
 
 392
-00:15:47,940 --> 00:15:51,540
+00:15:47,640 --> 00:15:51,240
 Kein Staat darf Atomwaffen in eine Umlaufbahn
 
 393
-00:15:51,540 --> 00:15:52,420
+00:15:51,240 --> 00:15:52,120
 um die Erde bringen.
 
 394
-00:15:52,700 --> 00:15:54,980
+00:15:52,400 --> 00:15:54,680
 Auch die Sowjetunion hat ihn unterschrieben.
 
 395
-00:15:55,360 --> 00:15:57,700
+00:15:55,060 --> 00:15:57,400
 Russland ist bis heute Vertragspartei.
 
 396
-00:15:58,533 --> 00:16:00,413
+00:15:58,233 --> 00:16:00,113
 Und trotzdem ist die Frage zurück.
 
 397
-00:16:00,733 --> 00:16:04,673
+00:16:00,433 --> 00:16:04,373
 Im Februar 2024 erklärt das Weiße Haus,
 
 398
-00:16:04,913 --> 00:16:07,993
+00:16:04,613 --> 00:16:07,693
 Russland entwickle eine Anti-Satelliten-Waffe,
 
 399
-00:16:08,173 --> 00:16:10,473
+00:16:07,873 --> 00:16:10,173
 die gegen diesen Vertrag verstoßen würde.
 
 400
-00:16:10,753 --> 00:16:15,393
+00:16:10,453 --> 00:16:15,093
 Im April 2024 legt Russland im UN-Sicherheitsrat
 
 401
-00:16:15,393 --> 00:16:18,333
+00:16:15,093 --> 00:16:18,033
 ein Veto ein, gegen eine Resolution, die
 
 402
-00:16:18,333 --> 00:16:20,953
+00:16:18,033 --> 00:16:20,653
 das Verbot von Atomwaffen im Orbit bekräftigen
 
 403
-00:16:20,953 --> 00:16:21,753
+00:16:20,653 --> 00:16:21,453
 sollte.
 
 404
-00:16:21,753 --> 00:16:25,553
+00:16:21,453 --> 00:16:25,253
 Und im November 2026 berichten Medien von
 
 405
-00:16:25,553 --> 00:16:27,113
+00:16:25,253 --> 00:16:26,813
 den Warnungen der Geheimdienste.
 
 406
-00:16:27,113 --> 00:16:29,773
+00:16:26,813 --> 00:16:29,473
 Was davon stimmt, wissen wir heute nicht.
 
 407
-00:16:30,213 --> 00:16:31,733
+00:16:29,913 --> 00:16:31,433
 Moskau bestreitet es.
 
 408
-00:16:32,600 --> 00:16:34,840
+00:16:32,300 --> 00:16:34,540
 Aber was eine solche Waffe anrichten würde,
 
 409
-00:16:35,160 --> 00:16:35,960
+00:16:34,860 --> 00:16:35,660
 das wissen wir.
 
 410
-00:16:36,320 --> 00:16:39,420
+00:16:36,020 --> 00:16:39,120
 Starfish Prime hat es 1962 gezeigt.
 
 411
-00:16:39,740 --> 00:16:42,720
+00:16:39,440 --> 00:16:42,420
 Heute kreisen mehr als zehntausend aktive
 
 412
-00:16:42,720 --> 00:16:43,880
+00:16:42,420 --> 00:16:43,580
 Satelliten um die Erde.
 
 413
-00:16:44,360 --> 00:16:47,280
+00:16:44,060 --> 00:16:46,980
 Navigation, Wetter, Telefon, Internet.
 
 414
-00:16:49,000 --> 00:16:49,840
+00:16:48,700 --> 00:16:49,540
 Und Telstar?
 
 415
-00:16:50,180 --> 00:16:52,520
+00:16:49,880 --> 00:16:52,220
 Der kleine Satellit, der am Tag nach der
 
 416
-00:16:52,520 --> 00:16:54,960
+00:16:52,220 --> 00:16:54,660
 Bombe startete, ist nie abgestürzt.
 
 417
-00:16:55,140 --> 00:16:56,400
+00:16:54,840 --> 00:16:56,100
 Er ist längst still.
 
 418
-00:16:56,740 --> 00:16:59,140
+00:16:56,440 --> 00:16:58,840
 Aber er kreist noch immer über uns.
 
 419
-00:16:59,420 --> 00:17:01,520
+00:16:59,120 --> 00:17:01,220
 Ein Zeuge aus dem Sommer 1962.

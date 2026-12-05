@@ -1,0 +1,1 @@
+| s247 | — | Màn đen cuối (end+0.2, khoảng 25 s) là vùng màn hình nguồn và màn hình kết theo thiết kế (core/config.yaml sources_dur 6 s, endscreen_dur 18 s; hiến pháp Điều 7a). Không phải lỗi. Opus, 2026-12-05 |
