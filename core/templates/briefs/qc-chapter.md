@@ -6,7 +6,7 @@ Chấm và ghi theo mốc giây trong chương:
 1. Hình khớp lời: hình đổi đúng lúc lời nhắc tới; chỗ hình nói một đằng lời một nẻo.
 2. Âm thanh: nhạc lấn giọng? nhạc tắt khi có tiếng gốc và trước cú lật? SFX tiết chế? tiếng gốc rõ, phụ đề đúng?
 3. Chữ trên hình: tên chương, thẻ, nhãn thời điểm đúng chỗ (từ E002 không có nhãn Symbolbild hay nhãn ảnh minh họa, không có chữ báo AI; thấy là lỗi). Hình đứng thay (stand_in trong kế hoạch): lời đoạn đó không được khẳng định hình là chính sự kiện; nếu có là lỗi, đọc được, không đè nhau, thẻ không chép lời.
-4. Chuyển động và điểm cắt: giật, khung đen, nhiễu băng, cảnh quá ngắn/quá dài, hai cảnh kề trùng hình.
+4. Chuyển động và điểm cắt: giật, khung đen, nhiễu băng, cảnh quá ngắn/quá dài, hai cảnh kề trùng hình. Từ E003: cảnh dưới 3 giây là lỗi; ở chương đầu, 5 giây đầu phải là hình mạnh nhất và có điểm cắt trong giây 3-5.
 5. Sai thời đại hoặc sai vật mà người soi ảnh ghép bỏ sót.
 6. Đọc sai (tên, số, năm), lặp chữ, nuốt chữ. Tên có trong qa/lexicon_ok.md đã được duyệt cách đọc: KHÔNG chê lại cách đọc đó; chỉ báo khi nghe khác hẳn (sai từ, mất âm tiết, vỡ tiếng, lẫn tên khác).
 
