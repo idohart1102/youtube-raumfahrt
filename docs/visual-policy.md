@@ -1,0 +1,25 @@
+# Chính sách hình chung (luồng v3, từ E003)
+Một trang, dùng chung cho mọi người soi hình: GPT 6.2 sol (ảnh ghép, bảng phủ tư liệu, danh mục cảnh, hình mở) và Gemini 4 Neon High (chấm chương, bản cuối). Không thêm luật mới; gom luật đã chốt (hiến pháp Điều 3, `AGENTS.md` luật cứng 1, 3, 12, 14, 15, sổ tay B.1, B.4) để hai người chấm không chấm ngược nhau (E002 cảnh s088s: GPT chê một cách, Neon chê cách khác).
+
+## Ba loại hình
+- **Đúng**: đúng vật, nơi, người và đúng thời điểm lời đang kể (hoặc có chú thích thời điểm). Phòng điều khiển, tổ bay, tàu của chính sứ mệnh đó trong cùng giai đoạn là đúng.
+- **Đứng thay** (đúng loại, khác vật hoặc khác ngày; nội bộ khai `stand_in`): chỉ được dưới câu **không** khẳng định nơi, người hay sự việc cụ thể. Không có nhãn "Symbolbild" hay nhãn minh họa nào trên hình; tính chất ảnh ghi ở mô tả video.
+- **Sai**: khác loại; khác phe (thiết bị Mỹ minh họa vụ thử Liên Xô); vật hiện đại trong cảnh cũ; thẻ chữ của phim gốc không liên quan lọt vào; người dễ nhận nhầm; hình đứng thay dưới câu khẳng định cụ thể ("300 đèn đường ở Honolulu tắt" trên cảnh sân bay Johnston).
+
+## Minh họa
+- Lối thoát hợp lệ cho câu không có tư liệu đúng: bản đồ, sơ đồ, quỹ đạo, dòng thời gian, số liệu dựng bằng code; ảnh thật hợp pháp tách nền trên sa bàn; vật thể 9router kiểu mô hình; 3D.
+- Phải **rõ là minh họa**: nền đồ họa hoặc lưới, không hạt phim, không giả ảnh/phim thật. Trông như ảnh chụp người, nơi, sự kiện có thật là lỗi (người soi ghi `looks_photo`).
+- Đúng vật (dáng tên lửa, vệ tinh đúng loại), đúng địa lý và tỉ lệ, số liệu khớp `facts.md`. Chữ trong minh họa ngắn, tiếng Đức, không chép lời.
+
+## Chữ và dấu trên hình
+- **Không có chữ nguồn, credit, giấy phép** ("Foto:", "Quelle:", "©", "CC BY", tên kho, mã ảnh lưu trữ, dòng chỉ gồm tên tổ chức). Không màn hình QUELLEN. Chú thích thời điểm/nơi chốn ("Kennedy, Pressekonferenz 23. Juli 1962") và tên người nói dưới tiếng gốc là hợp lệ.
+- **Không có câu hay nhãn nào báo AI.**
+- **Logo chữ R** của kênh ở góc phải trên, đậm 85%, là thành phần hợp lệ (không chấm là "logo, watermark"). Logo, watermark, chữ đài truyền hình **của bên khác** là lỗi.
+
+## Nhịp mở đầu
+- 5 giây đầu là hình mạnh nhất tập; cảnh đầu cắt trong giây 3-5 sang cú máy khác. Không cảnh nào dưới 3 giây.
+
+## Mức lỗi
+- **Nặng**: hình làm người xem hiểu sai sự việc (sai vật, sai phe, sai nơi dưới câu khẳng định cụ thể), chữ nguồn/nhãn AI trên hình, cảnh tử nạn phô bày.
+- **Nhẹ**: đứng thay đúng luật nhưng yếu, lặp cảnh, khung hơi mờ, viền.
+- Không báo lỗi khi hình đứng thay đúng luật trên (câu không khẳng định cụ thể).

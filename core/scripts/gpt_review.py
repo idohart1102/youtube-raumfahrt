@@ -43,7 +43,9 @@ def rules():
     t = (rz.ROOT / 'docs' / 'review-brief.md').read_text(encoding='utf-8')
     i = t.find('## Soi hình')
     j = t.find('\n## ', i + 5)
-    return t[i:j if j > 0 else None] if i >= 0 else t[:4000]
+    out = t[i:j if j > 0 else None] if i >= 0 else t[:4000]
+    vp = rz.ROOT / 'docs' / 'visual-policy.md'  # luồng v3: một chính sách hình chung cho GPT và Neon High
+    return out + ('\n\n' + vp.read_text(encoding='utf-8') if vp.exists() else '')
 
 
 def codex(prompt, images, schema, effort='medium', tries=2):
