@@ -8,3 +8,6 @@
 | s163 | 6e86c6b310e8 | Có caption "Telstar, Juli 1962" hiện trên hình khi render; ảnh ghép không vẽ caption; Opus 2026-12-05 |
 | s209 | 622b488e7b9c | Đoạn F05 ngay sau thẻ tên TIGHT ROPE của chính phim gốc (2305 s) là vụ Tightrope; có caption "Tightrope, November 1962"; Opus 2026-12-05 |
 | s247 | a562e7d62cc7 | Màn đen cuối tập theo thiết kế (màn hình nguồn và màn hình kết), MrBeast duyệt 2026-12-05 21:31; Opus 2026-12-05 |
+| s165 | ab3759496e3d | Có caption "Andover, Juli 1962" hiện khi render (lỗi nhẹ, người soi đề nghị đúng nhãn này); ảnh ghép không vẽ caption; Opus 2026-12-05 |
+| s167t | 00ad82270185 | Có caption "Telstar, Aufnahme 1962" hiện khi render (lỗi nhẹ); ảnh ghép không vẽ caption; Opus 2026-12-05 |
+| s232 | 191fc8e331b5 | Có caption "Weißes Haus, Juni 2024" hiện khi render (lỗi nhẹ, người soi đề nghị đúng nhãn này); ảnh ghép không vẽ caption; Opus 2026-12-05 |

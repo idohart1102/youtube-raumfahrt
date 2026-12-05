@@ -17,13 +17,13 @@ Die Frage ist im November 2026 wieder in den Nachrichten. Beantwortet wurde sie 
 
 Kapitel
 0:00 Honolulu, Juli 1962
-1:30 Das Ende einer Pause
-3:09 Drei Anläufe
-5:05 Nachthimmel über Honolulu
-7:14 Das unsichtbare Echo
-9:32 Telstar
-11:36 Die andere Seite
-13:57 Ein Lichtstrahl
+1:45 Das Ende einer Pause
+3:21 Drei Anläufe
+5:24 Nachthimmel über Honolulu
+7:33 Das unsichtbare Echo
+9:40 Telstar
+11:43 Die andere Seite
+13:54 Ein Lichtstrahl
 
 Quellen
 - Defense Nuclear Agency: Operation DOMINIC I, 1962 (DNA 6040F, 1983): https://apps.dtic.mil/sti/tr/pdf/ADA136820.pdf
@@ -44,9 +44,15 @@ Bild- und Tonmaterial
 - U.S. Department of Defense / Joint Task Force 8: „Operation Dominic: Johnston Island“, „Starfish Prime Event Interim Report“ (DOE Nuclear Testing Archive, Internet Archive, gemeinfrei)
 - U.S. Department of Defense / AEC: „High-Altitude Nuclear Weapon Effects“ Teil 1 und 2 (gemeinfrei)
 - Universal Newsreel, U.S. National Archives (gemeinfrei)
-- NASA Goddard Space Flight Center (gemeinfrei)
+- NASA Goddard Space Flight Center und NASA Scientific Visualization Studio (SVS 5258, Stand Februar 2024) (gemeinfrei)
+- Fotos des Weißen Hauses (Robert L. Knudsen, Abbie Rowe), Redemanuskript vom 26. Juli 1963: John F. Kennedy Presidential Library / U.S. National Archives (gemeinfrei)
+- NASA (Telstar, Ariel 1), U.S. Navy (Transit 4B und TRAAC), U.S. Department of Energy (Zeichnung Transit 4B) (gemeinfrei)
+- Briefmarke der UdSSR von 1963 zum Teststoppvertrag (gemeinfrei)
+- „Signing of the Outer Space Treaty“: ITU, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), über Wikimedia Commons, bearbeitet
+- „The White House June 2024“: DJTechYT, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), über Wikimedia Commons, bearbeitet
+- „Moscow – August 2025 – Kremlin Wall, Senate Palace“: Juri D.K., CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), über Wikimedia Commons, bearbeitet
+- „Headquarters of the United Nations, New York City“: Jakub Hałun, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), über Wikimedia Commons, bearbeitet
 - Tonaufnahme der Rede von John F. Kennedy, 26. Juli 1963: John F. Kennedy Presidential Library (gemeinfrei)
-- Foto „Starfish Prime aurora from Honolulu“ (US-Regierung, gemeinfrei, Wikimedia Commons)
 - Musik: YouTube Audio Library
 
 Zitate

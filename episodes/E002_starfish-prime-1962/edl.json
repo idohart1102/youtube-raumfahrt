@@ -720,16 +720,19 @@
    "at": "ch03_2:Mitten",
    "kind": "clip",
    "src": "F05",
-   "in": 658.0,
-   "year": 1962
+   "in": 620.0,
+   "year": 1962,
+   "stand_in": "Leuchten über Samoa, Starfish-Nacht 1962",
+   "reuse_ok": "dHash trùng giả: khung sáng/tối gần đồng màu từ phim khác, Opus đã xem ảnh ghép, không phải bản sao cùng cuộn"
   },
   {
    "id": "s099",
-   "at": "ch03_3:Er",
+   "at": "ch03_3",
    "kind": "clip",
    "src": "F01",
    "in": 401.8,
-   "year": 1962
+   "year": 1962,
+   "stand_in": "US-Messgeräte und Kameras 1962, nicht Kwajalein"
   },
   {
    "id": "s100",
@@ -848,6 +851,15 @@
    "in": 1249.3,
    "year": 1962,
    "stand_in": "US-Messstation mit Messschreiber 1962, nicht die Station bei Christchurch"
+  },
+  {
+   "id": "s118s",
+   "at": "ch04_1:sitzen",
+   "kind": "clip",
+   "src": "F01",
+   "in": 1242.5,
+   "year": 1962,
+   "stand_in": "US-Messgeräte 1962, nicht die Station bei Christchurch"
   },
   {
    "id": "s119c",
@@ -1214,19 +1226,21 @@
    "id": "s165",
    "at": "ch05_4:Die",
    "kind": "clip",
-   "src": "F01",
-   "in": 1156.0,
+   "src": "F10",
+   "in": 5.5,
    "year": 1962,
-   "stand_in": "US-Techniker 1962, nicht das Telstar-Team"
+   "stand_in": "Antenne Andover, Juli 1962",
+   "caption": "Andover, Juli 1962"
   },
   {
    "id": "s167t",
-   "at": "ch05_4:Nach",
+   "at": "ch05_4:Doch",
    "kind": "still",
    "src": "I08",
    "motion": "in",
    "year": 1963,
-   "stand_in": "Telstar, Aufnahme 1962"
+   "stand_in": "Telstar, Aufnahme 1962",
+   "caption": "Telstar, Aufnahme 1962"
   },
   {
    "id": "s168",
@@ -1473,11 +1487,12 @@
    "src": "F07",
    "year": 1962,
    "in": 40.5,
-   "stand_in": "Luftaufnahme einer US-Anlage 1958, nicht Kasachstan"
+   "stand_in": "Luftaufnahme einer US-Anlage 1958, nicht Kasachstan",
+   "caption": "Luftaufnahme USA, 1958"
   },
   {
    "id": "s203",
-   "at": "ch06_5:Auf",
+   "at": "ch06_5:Der#2",
    "kind": "clip",
    "src": "F08",
    "in": 1003.2,
@@ -1485,12 +1500,12 @@
    "stand_in": "Animation aus einem Lehrfilm der Defense Nuclear Agency (Jahr unklar), keine Aufnahme des Ereignisses"
   },
   {
-   "id": "s205",
-   "at": "ch06_5:Tausend",
+   "id": "s206w",
+   "at": "ch06_5:Wie",
    "kind": "clip",
-   "src": "F08",
+   "src": "F12",
+   "in": 160.0,
    "year": 1962,
-   "in": 989.0,
    "stand_in": "Animation aus einem Lehrfilm der Defense Nuclear Agency (Jahr unklar), keine Aufnahme des Ereignisses"
   },
   {
@@ -1644,10 +1659,10 @@
    "id": "s228",
    "at": "ch07_5:In#2",
    "kind": "clip",
-   "src": "F09",
+   "src": "F01",
    "year": 1967,
-   "in": 4.0,
-   "stand_in": "Telstar-Animation 1962"
+   "in": 603.0,
+   "stand_in": "Flugbahn-Animation aus dem AEC-Film 1962, kein Bild des Vertrags"
   },
   {
    "id": "s229",
@@ -1676,6 +1691,15 @@
    "motion": "in",
    "stand_in": "Weißes Haus, Juni 2024",
    "caption": "Weißes Haus, Juni 2024"
+  },
+  {
+   "id": "s233v",
+   "at": "ch07_6:Russland",
+   "kind": "clip",
+   "src": "F14",
+   "in": 0.5,
+   "year": 2024,
+   "stand_in": "NASA-Visualisierung, Stand Februar 2024"
   },
   {
    "id": "s234",

@@ -36,8 +36,8 @@ Cách đọc dưới đây ĐÃ được Neon High nghe duyệt. Người chấm
 | Los Alamos | đọc theo chữ gốc | sổ tên đã nghe (E002 nghe-v1) |
 | Conrad Longmire | đọc theo chữ gốc | sổ tên đã nghe (E002 nghe-v1) |
 | Kasachstan | đọc theo chữ gốc | sổ tên đã nghe (E002 thử tên lượt 4 (qc-lexicon)) |
+| Washington | đọc theo chữ gốc | sổ tên đã nghe (E002 thử tên lượt 4 (qc-lexicon)) |
+| London | đọc theo chữ gốc | sổ tên đã nghe (E002 thử tên lượt 4 (qc-lexicon)) |
 | Karaganda | đọc theo "Karagandá" | sổ tên đã nghe (E002 thử tên lượt 4 (qc-lexicon)) |
 | Astana | đọc theo "Astanah" | sổ tên đã nghe (E002 thử tên lượt 4 (qc-lexicon)) |
 | Almaty | đọc theo chữ gốc | sổ tên đã nghe (E002 nghe-v1) |
-| Washington | đọc theo chữ gốc | sổ tên đã nghe (E002 thử tên lượt 4 (qc-lexicon)) |
-| London | đọc theo chữ gốc | sổ tên đã nghe (E002 thử tên lượt 4 (qc-lexicon)) |

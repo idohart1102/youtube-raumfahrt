@@ -43,7 +43,7 @@
 - Vụ Urraca (khoảng 1 Mt, trên 1.000 km) bị hủy, vì báo cáo nói muốn tránh làm hỏng thêm vệ tinh.
 - Tháng 10 Bluegill thành công ở lần thứ tư. Hai quân nhân không đeo kính bảo hộ bị tổn thương võng mạc, một người không hồi phục hẳn thị lực.
 - Kingfish đầu tháng 11: từ Oahu thấy một quả cầu trắng như nhô lên khỏi biển, khoảng 9 phút. Số đo EMP lần này giúp Conrad Longmire (Los Alamos) lập lý thuyết EMP còn dùng đến nay.
-- Lật: Liên Xô thử trên Kazakhstan. 22/10/1962, giữa khủng hoảng Cuba, đầu đạn 300 kiloton nổ ở 290 km. Nhỏ hơn nhiều, nhưng nổ trên đất liền có người: cầu chì cháy trên toàn bộ 570 km đường điện thoại, nhà máy điện Karaganda bốc cháy, 1.000 km cáp điện Astana-Almaty ngừng. Phương Tây chỉ biết mức thiệt hại sau khi Liên Xô sụp đổ. Giữa Starfish và Hawaii chủ yếu là biển; trên Kazakhstan là dây điện, thành phố, nhà máy.
+- Lật: Liên Xô thử trên Kazakhstan. 22/10/1962, giữa khủng hoảng Cuba, đầu đạn 300 kiloton nổ ở 290 km. Nhỏ hơn nhiều, nhưng nổ trên đất liền có người: xung điện từ đánh vào đường điện thoại và cáp điện dài hàng trăm km, một nhà máy điện bốc cháy. Phương Tây chỉ biết mức thiệt hại sau khi Liên Xô sụp đổ. Giữa Starfish và Hawaii chủ yếu là biển. (Bản sửa 2026-12-05 sau trần chấm chương, MrBeast duyệt: rút chi tiết 570 km, Karaganda, Astana-Almaty và câu chốt về Kazakhstan vì không có tư liệu hình hợp lệ.)
 
 **Chương 7. Một tia sáng**
 - Đầu tháng 11/1962 Mỹ thử lần cuối trong khí quyển. Tháng 7/1963 ba nước thỏa thuận ở Moskva.

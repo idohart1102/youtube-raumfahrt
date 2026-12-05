@@ -286,13 +286,11 @@ Sie macht ihre eigenen Versuche, über Kasachstan.
 Am 22. Oktober 1962, mitten in der Kubakrise, explodiert ein Sprengkopf mit 300 Kilotonnen in 290 Kilometern Höhe.
 Viel kleiner als Starfish Prime.
 Aber diesmal nicht über dem Ozean, sondern über bewohntem Land.
-Auf einer überwachten Telefonleitung von 570 Kilometern brennen sämtliche Sicherungen durch.
-Im Kraftwerk von Karaganda bricht ein Feuer aus.
-Tausend Kilometer Stromkabel zwischen den heutigen Städten Astana und Almaty fallen aus.
+Der Puls trifft Telefonleitungen und Stromkabel über Hunderte Kilometer.
+In einem Kraftwerk bricht ein Feuer aus.
 Wie groß die Schäden waren, erfahren westliche Forscher erst nach dem Ende der Sowjetunion.
 
 Zwischen Starfish Prime und Hawaii lag vor allem Meer.
-Über Kasachstan lagen Leitungen, Städte und Kraftwerke.
 
 [KAPITEL: Ein Lichtstrahl]
 Anfang November 1962 führen die USA bei Johnston ihren letzten Atomtest in der Atmosphäre durch.

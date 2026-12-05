@@ -304,3 +304,46 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-05T23:11:28 dọn media bị loại [clip-bo] build/public/clips/s208b.json (0.0 MB): cảnh s208b không còn trong kế hoạch
 - 2026-12-05T23:11:28 dọn media bị loại [clip-bo] build/public/clips/s208b.mp4 (5.1 MB): cảnh s208b không còn trong kế hoạch
 - 2026-12-05T23:11:28 prune.py: đã dọn 6 file, giải phóng 0.02 GB
+- 2026-12-05T23:30:28 gỡ cờ dừng: áp bảng mục chuong-thieu-tu-lieu cho chapter:ch03: MrBeast duyệt sửa ch03-ch06 sau trần chấm chương. ch06: rút đoạn lời ch06_5 (570 km, Karaganda, Astana-Almaty thành 2 câu ngắn) và câu chốt thứ hai ch06_6 vì không có tư liệu hình hợp lệ cho thiệt hại ở Kazakhstan (core/policy.yaml, bộ máy bản 5)
+- 2026-12-05T23:36:00 giọng: khớp 98.9%, 0 nghi nặng, tạo 2 đoạn (543 ký tự)
+- 2026-12-05T23:36:00 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261205-232512/audio.mp3 (2.0 MB): bản sao gửi người chấm (qc-chapter_ch02_20261205-232512); bản gốc còn
+- 2026-12-05T23:36:00 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261205-232512/video.mp4 (18.3 MB): bản sao gửi người chấm (qc-chapter_ch02_20261205-232512); bản gốc còn
+- 2026-12-05T23:36:00 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261205-232512/audio.mp3 (2.1 MB): bản sao gửi người chấm (qc-chapter_ch03_20261205-232512); bản gốc còn
+- 2026-12-05T23:36:00 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261205-232512/video.mp4 (14.7 MB): bản sao gửi người chấm (qc-chapter_ch03_20261205-232512); bản gốc còn
+- 2026-12-05T23:36:00 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261205-232512/audio.mp3 (2.0 MB): bản sao gửi người chấm (qc-chapter_ch04_20261205-232512); bản gốc còn
+- 2026-12-05T23:36:00 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261205-232512/video.mp4 (12.7 MB): bản sao gửi người chấm (qc-chapter_ch04_20261205-232512); bản gốc còn
+- 2026-12-05T23:36:00 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261205-232512/audio.mp3 (2.0 MB): bản sao gửi người chấm (qc-chapter_ch05_20261205-232512); bản gốc còn
+- 2026-12-05T23:36:00 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261205-232512/video.mp4 (17.4 MB): bản sao gửi người chấm (qc-chapter_ch05_20261205-232512); bản gốc còn
+- 2026-12-05T23:36:00 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261205-232512/audio.mp3 (2.2 MB): bản sao gửi người chấm (qc-chapter_ch06_20261205-232512); bản gốc còn
+- 2026-12-05T23:36:00 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261205-232512/video.mp4 (15.6 MB): bản sao gửi người chấm (qc-chapter_ch06_20261205-232512); bản gốc còn
+- 2026-12-05T23:36:00 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261205-232512/audio.mp3 (3.3 MB): bản sao gửi người chấm (qc-chapter_ch07_20261205-232512); bản gốc còn
+- 2026-12-05T23:36:00 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261205-232512/video.mp4 (23.6 MB): bản sao gửi người chấm (qc-chapter_ch07_20261205-232512); bản gốc còn
+- 2026-12-05T23:36:00 prune.py: đã dọn 12 file, giải phóng 0.12 GB
+- 2026-12-05T23:40:19 dọn media bị loại [chunk-cu] build/chunks/s205__final_a8a4e3e2cacc.mp4 (11.8 MB): cảnh s205 không còn trong kế hoạch
+- 2026-12-05T23:40:19 dọn media bị loại [clip-bo] build/public/clips/s205.json (0.0 MB): cảnh s205 không còn trong kế hoạch
+- 2026-12-05T23:40:19 dọn media bị loại [clip-bo] build/public/clips/s205.mp4 (6.2 MB): cảnh s205 không còn trong kế hoạch
+- 2026-12-05T23:40:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-233600/ch00.mp3 (1.5 MB): bản sao gửi người chấm (qc-voice_20261205-233600); bản gốc còn
+- 2026-12-05T23:40:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-233600/ch01.mp3 (1.4 MB): bản sao gửi người chấm (qc-voice_20261205-233600); bản gốc còn
+- 2026-12-05T23:40:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-233600/ch02.mp3 (1.7 MB): bản sao gửi người chấm (qc-voice_20261205-233600); bản gốc còn
+- 2026-12-05T23:40:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-233600/ch03.mp3 (2.0 MB): bản sao gửi người chấm (qc-voice_20261205-233600); bản gốc còn
+- 2026-12-05T23:40:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-233600/ch04.mp3 (2.0 MB): bản sao gửi người chấm (qc-voice_20261205-233600); bản gốc còn
+- 2026-12-05T23:40:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-233600/ch05.mp3 (1.9 MB): bản sao gửi người chấm (qc-voice_20261205-233600); bản gốc còn
+- 2026-12-05T23:40:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-233600/ch06.mp3 (2.0 MB): bản sao gửi người chấm (qc-voice_20261205-233600); bản gốc còn
+- 2026-12-05T23:40:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-233600/ch07.mp3 (2.4 MB): bản sao gửi người chấm (qc-voice_20261205-233600); bản gốc còn
+- 2026-12-05T23:40:19 prune.py: đã dọn 11 file, giải phóng 0.03 GB
+- 2026-12-05T23:43:13 dọn media bị loại [clip-bo] build/public/clips/s098c.json (0.0 MB): cảnh s098c không còn trong kế hoạch
+- 2026-12-05T23:43:13 dọn media bị loại [clip-bo] build/public/clips/s098c.mp4 (7.4 MB): cảnh s098c không còn trong kế hoạch
+- 2026-12-05T23:43:13 prune.py: đã dọn 2 file, giải phóng 0.01 GB
+- 2026-12-05T23:48:16 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261205-234745/audio.mp3 (2.1 MB): bản sao gửi người chấm (qc-chapter_ch03_20261205-234745); bản gốc còn
+- 2026-12-05T23:48:16 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261205-234745/video.mp4 (15.7 MB): bản sao gửi người chấm (qc-chapter_ch03_20261205-234745); bản gốc còn
+- 2026-12-05T23:48:16 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261205-234745/audio.mp3 (2.0 MB): bản sao gửi người chấm (qc-chapter_ch04_20261205-234745); bản gốc còn
+- 2026-12-05T23:48:16 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261205-234745/video.mp4 (13.0 MB): bản sao gửi người chấm (qc-chapter_ch04_20261205-234745); bản gốc còn
+- 2026-12-05T23:48:16 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261205-234745/audio.mp3 (2.0 MB): bản sao gửi người chấm (qc-chapter_ch05_20261205-234745); bản gốc còn
+- 2026-12-05T23:48:16 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261205-234745/video.mp4 (16.7 MB): bản sao gửi người chấm (qc-chapter_ch05_20261205-234745); bản gốc còn
+- 2026-12-05T23:48:16 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261205-234745/audio.mp3 (2.1 MB): bản sao gửi người chấm (qc-chapter_ch06_20261205-234745); bản gốc còn
+- 2026-12-05T23:48:16 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261205-234745/video.mp4 (14.7 MB): bản sao gửi người chấm (qc-chapter_ch06_20261205-234745); bản gốc còn
+- 2026-12-05T23:48:16 prune.py: đã dọn 8 file, giải phóng 0.07 GB
+- 2026-12-05T23:56:54 gỡ cờ dừng: áp bảng mục chuong-loi-nang-moi cho chapter:ch07: ch07 lượt 3: lỗi nặng mới ở s228 (hoạt hình Telstar dưới câu Điều IV, cảnh đổi ở lượt trước); đổi sang hoạt hình quỹ đạo F01 1962 (core/policy.yaml, bộ máy bản 5)
+- 2026-12-05T23:57:30 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261205-235238/audio.mp3 (3.3 MB): bản sao gửi người chấm (qc-chapter_ch07_20261205-235238); bản gốc còn
+- 2026-12-05T23:57:30 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261205-235238/video.mp4 (23.5 MB): bản sao gửi người chấm (qc-chapter_ch07_20261205-235238); bản gốc còn
+- 2026-12-05T23:57:30 prune.py: đã dọn 2 file, giải phóng 0.03 GB

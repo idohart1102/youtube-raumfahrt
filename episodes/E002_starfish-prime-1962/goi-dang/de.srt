@@ -1347,329 +1347,301 @@ Sie erklärt, wie der Puls entsteht.
 Und sie gilt bis heute.
 
 338
-00:13:10,900 --> 00:13:12,140
+00:13:10,900 --> 00:13:12,000
 Und die Sowjetunion?
 
 339
-00:13:12,320 --> 00:13:15,380
+00:13:12,240 --> 00:13:15,560
 Sie macht ihre eigenen Versuche, über Kasachstan.
 
 340
-00:13:15,840 --> 00:13:20,760
+00:13:16,220 --> 00:13:21,220
 Am 22. Oktober 1962, mitten in der Kubakrise,
 
 341
-00:13:21,440 --> 00:13:24,480
+00:13:21,820 --> 00:13:24,800
 explodiert ein Sprengkopf mit 300 Kilotonnen
 
 342
-00:13:24,480 --> 00:13:26,820
+00:13:24,800 --> 00:13:27,340
 in 290 Kilometern Höhe.
 
 343
-00:13:26,960 --> 00:13:29,040
+00:13:27,620 --> 00:13:29,740
 Viel kleiner als Starfish Prime.
 
 344
-00:13:29,540 --> 00:13:32,260
+00:13:29,960 --> 00:13:32,900
 Aber diesmal nicht über dem Ozean, sondern
 
 345
-00:13:32,260 --> 00:13:33,340
+00:13:32,900 --> 00:13:34,120
 über bewohntem Land.
 
 346
-00:13:33,600 --> 00:13:36,000
-Auf einer überwachten Telefonleitung von
+00:13:34,400 --> 00:13:38,160
+Der Puls trifft Telefonleitungen und Stromkabel
 
 347
-00:13:36,000 --> 00:13:39,140
-570 Kilometern brennen sämtliche Sicherungen
+00:13:38,160 --> 00:13:39,520
+über Hunderte Kilometer.
 
 348
-00:13:39,140 --> 00:13:39,940
-durch.
+00:13:39,940 --> 00:13:42,340
+In einem Kraftwerk bricht ein Feuer aus.
 
 349
-00:13:39,440 --> 00:13:42,360
-Im Kraftwerk von Karaganda bricht ein Feuer
-
-350
-00:13:42,360 --> 00:13:43,160
-aus.
-
-351
-00:13:43,240 --> 00:13:45,460
-Tausend Kilometer Stromkabel zwischen den
-
-352
-00:13:45,460 --> 00:13:47,980
-heutigen Städten Astana und Almaty fallen
-
-353
-00:13:47,980 --> 00:13:48,780
-aus.
-
-354
-00:13:48,680 --> 00:13:51,660
+00:13:42,620 --> 00:13:45,620
 Wie groß die Schäden waren, erfahren westliche
 
-355
-00:13:51,660 --> 00:13:53,680
+350
+00:13:45,620 --> 00:13:48,040
 Forscher erst nach dem Ende der Sowjetunion.
 
-356
-00:13:55,000 --> 00:13:57,680
+351
+00:13:49,000 --> 00:13:51,620
 Zwischen Starfish Prime und Hawaii lag
 
-357
-00:13:57,680 --> 00:13:58,480
+352
+00:13:51,620 --> 00:13:52,460
 vor allem Meer.
 
-358
-00:13:58,660 --> 00:14:01,220
-Über Kasachstan lagen Leitungen, Städte
-
-359
-00:14:01,220 --> 00:14:02,240
-und Kraftwerke.
-
-360
-00:14:04,000 --> 00:14:08,080
+353
+00:13:54,200 --> 00:13:58,280
 Anfang November 1962 führen die USA bei
 
-361
-00:14:08,080 --> 00:14:10,460
+354
+00:13:58,280 --> 00:14:00,660
 Johnston ihren letzten Atomtest in der
 
-362
-00:14:10,460 --> 00:14:11,380
+355
+00:14:00,660 --> 00:14:01,580
 Atmosphäre durch.
 
-363
-00:14:11,640 --> 00:14:14,300
+356
+00:14:01,840 --> 00:14:04,500
 Danach verhandeln Washington, Moskau und
 
-364
-00:14:14,300 --> 00:14:15,100
+357
+00:14:04,500 --> 00:14:05,300
 London.
 
-365
-00:14:14,960 --> 00:14:19,280
+358
+00:14:05,160 --> 00:14:09,480
 Im Juli 1963 sind sie sich in Moskau einig.
 
-366
-00:14:19,460 --> 00:14:22,580
+359
+00:14:09,660 --> 00:14:12,780
 Ein Vertrag soll Atomtests in der Atmosphäre,
 
-367
-00:14:22,820 --> 00:14:25,100
+360
+00:14:13,020 --> 00:14:15,300
 unter Wasser und im Weltraum verbieten.
 
-368
-00:14:26,000 --> 00:14:29,160
+361
+00:14:16,200 --> 00:14:19,360
 Am Abend des 26. Juli spricht Kennedy im
 
-369
-00:14:29,160 --> 00:14:30,680
+362
+00:14:19,360 --> 00:14:20,880
 Fernsehen zu den Amerikanern.
 
-370
-00:14:30,820 --> 00:14:33,280
+363
+00:14:21,020 --> 00:14:23,480
 Er wählt dafür ein Bild, das wir aus dieser
 
-371
-00:14:33,280 --> 00:14:34,080
+364
+00:14:23,480 --> 00:14:24,280
 Geschichte kennen.
 
-372
-00:14:34,800 --> 00:14:50,400
+365
+00:14:25,000 --> 00:14:40,600
 „Gestern hat ein Lichtstrahl die Dunkelheit durchschnitten. In Moskau wurden die Verhandlungen über einen Vertrag abgeschlossen, der alle Atomtests in der Atmosphäre, im Weltraum und unter Wasser verbietet.“ (John F. Kennedy)
 
-373
-00:14:50,767 --> 00:14:52,807
+366
+00:14:40,967 --> 00:14:43,007
 Ein Lichtstrahl in der Dunkelheit.
 
-374
-00:14:53,067 --> 00:14:56,007
+367
+00:14:43,267 --> 00:14:46,207
 Ein Jahr zuvor war es eine Bombe, die die
 
-375
-00:14:56,007 --> 00:14:58,107
+368
+00:14:46,207 --> 00:14:48,307
 Nacht über dem Pazifik hell gemacht hat.
 
-376
-00:14:58,387 --> 00:15:00,067
+369
+00:14:48,587 --> 00:14:50,267
 Jetzt ist es ein Vertrag.
 
-377
-00:15:00,387 --> 00:15:03,347
+370
+00:14:50,587 --> 00:14:53,547
 Am Ende seiner Rede zitiert Kennedy ein
 
-378
-00:15:03,347 --> 00:15:05,567
+371
+00:14:53,547 --> 00:14:55,767
 chinesisches Sprichwort über eine lange
 
-379
-00:15:05,567 --> 00:15:08,407
+372
+00:14:55,767 --> 00:14:58,607
 Reise, die mit einem einzigen Schritt beginnt.
 
-380
-00:15:09,133 --> 00:15:18,133
+373
+00:14:59,333 --> 00:15:08,333
 „Eine Reise von tausend Meilen muss mit einem einzigen Schritt beginnen. Meine amerikanischen Mitbürger, lasst uns diesen ersten Schritt tun.“ (John F. Kennedy)
 
-381
-00:15:18,500 --> 00:15:19,540
+374
+00:15:08,700 --> 00:15:09,740
 Ein erster Schritt.
 
-382
-00:15:19,820 --> 00:15:21,740
+375
+00:15:10,020 --> 00:15:11,940
 Nicht mehr, aber auch nicht weniger.
 
-383
-00:15:22,100 --> 00:15:26,600
+376
+00:15:12,300 --> 00:15:16,800
 Am 5. August 1963 wird der Vertrag in Moskau
 
-384
-00:15:26,600 --> 00:15:27,400
+377
+00:15:16,800 --> 00:15:17,600
 unterzeichnet.
 
-385
-00:15:27,520 --> 00:15:30,280
+378
+00:15:17,720 --> 00:15:20,480
 Im September stimmt der US-Senat mit großer
 
-386
-00:15:30,280 --> 00:15:31,080
+379
+00:15:20,480 --> 00:15:21,280
 Mehrheit zu.
 
-387
-00:15:31,180 --> 00:15:34,960
+380
+00:15:21,380 --> 00:15:25,160
 Am 10. Oktober 1963 tritt er in Kraft.
 
-388
-00:15:36,700 --> 00:15:39,740
+381
+00:15:26,900 --> 00:15:29,940
 Vier Jahre später folgt der Weltraumvertrag
 
-389
-00:15:39,740 --> 00:15:41,060
+382
+00:15:29,940 --> 00:15:31,260
 der Vereinten Nationen.
 
-390
-00:15:41,160 --> 00:15:44,580
+383
+00:15:31,360 --> 00:15:34,780
 Er tritt im Oktober 1967 in Kraft.
 
-391
-00:15:44,900 --> 00:15:47,460
+384
+00:15:35,100 --> 00:15:37,660
 In Artikel vier steht ein klarer Satz.
 
-392
-00:15:47,640 --> 00:15:51,240
+385
+00:15:37,840 --> 00:15:41,440
 Kein Staat darf Atomwaffen in eine Umlaufbahn
 
-393
-00:15:51,240 --> 00:15:52,120
+386
+00:15:41,440 --> 00:15:42,320
 um die Erde bringen.
 
-394
-00:15:52,400 --> 00:15:54,680
+387
+00:15:42,600 --> 00:15:44,880
 Auch die Sowjetunion hat ihn unterschrieben.
 
-395
-00:15:55,060 --> 00:15:57,400
+388
+00:15:45,260 --> 00:15:47,600
 Russland ist bis heute Vertragspartei.
 
-396
-00:15:58,233 --> 00:16:00,113
+389
+00:15:48,433 --> 00:15:50,313
 Und trotzdem ist die Frage zurück.
 
-397
-00:16:00,433 --> 00:16:04,373
+390
+00:15:50,633 --> 00:15:54,573
 Im Februar 2024 erklärt das Weiße Haus,
 
-398
-00:16:04,613 --> 00:16:07,693
+391
+00:15:54,813 --> 00:15:57,893
 Russland entwickle eine Anti-Satelliten-Waffe,
 
-399
-00:16:07,873 --> 00:16:10,173
+392
+00:15:58,073 --> 00:16:00,373
 die gegen diesen Vertrag verstoßen würde.
 
-400
-00:16:10,453 --> 00:16:15,093
+393
+00:16:00,653 --> 00:16:05,293
 Im April 2024 legt Russland im UN-Sicherheitsrat
 
-401
-00:16:15,093 --> 00:16:18,033
+394
+00:16:05,293 --> 00:16:08,233
 ein Veto ein, gegen eine Resolution, die
 
-402
-00:16:18,033 --> 00:16:20,653
+395
+00:16:08,233 --> 00:16:10,853
 das Verbot von Atomwaffen im Orbit bekräftigen
 
-403
-00:16:20,653 --> 00:16:21,453
+396
+00:16:10,853 --> 00:16:11,653
 sollte.
 
-404
-00:16:21,453 --> 00:16:25,253
+397
+00:16:11,653 --> 00:16:15,453
 Und im November 2026 berichten Medien von
 
-405
-00:16:25,253 --> 00:16:26,813
+398
+00:16:15,453 --> 00:16:17,013
 den Warnungen der Geheimdienste.
 
-406
-00:16:26,813 --> 00:16:29,473
+399
+00:16:17,013 --> 00:16:19,673
 Was davon stimmt, wissen wir heute nicht.
 
-407
-00:16:29,913 --> 00:16:31,433
+400
+00:16:20,113 --> 00:16:21,633
 Moskau bestreitet es.
 
-408
-00:16:32,300 --> 00:16:34,540
+401
+00:16:22,500 --> 00:16:24,740
 Aber was eine solche Waffe anrichten würde,
 
-409
-00:16:34,860 --> 00:16:35,660
+402
+00:16:25,060 --> 00:16:25,860
 das wissen wir.
 
-410
-00:16:36,020 --> 00:16:39,120
+403
+00:16:26,220 --> 00:16:29,320
 Starfish Prime hat es 1962 gezeigt.
 
-411
-00:16:39,440 --> 00:16:42,420
+404
+00:16:29,640 --> 00:16:32,620
 Heute kreisen mehr als zehntausend aktive
 
-412
-00:16:42,420 --> 00:16:43,580
+405
+00:16:32,620 --> 00:16:33,780
 Satelliten um die Erde.
 
-413
-00:16:44,060 --> 00:16:46,980
+406
+00:16:34,260 --> 00:16:37,180
 Navigation, Wetter, Telefon, Internet.
 
-414
-00:16:48,700 --> 00:16:49,540
+407
+00:16:38,900 --> 00:16:39,740
 Und Telstar?
 
-415
-00:16:49,880 --> 00:16:52,220
+408
+00:16:40,080 --> 00:16:42,420
 Der kleine Satellit, der am Tag nach der
 
-416
-00:16:52,220 --> 00:16:54,660
+409
+00:16:42,420 --> 00:16:44,860
 Bombe startete, ist nie abgestürzt.
 
-417
-00:16:54,840 --> 00:16:56,100
+410
+00:16:45,040 --> 00:16:46,300
 Er ist längst still.
 
-418
-00:16:56,440 --> 00:16:58,840
+411
+00:16:46,640 --> 00:16:49,040
 Aber er kreist noch immer über uns.
 
-419
-00:16:59,120 --> 00:17:01,220
+412
+00:16:49,320 --> 00:16:51,420
 Ein Zeuge aus dem Sommer 1962.

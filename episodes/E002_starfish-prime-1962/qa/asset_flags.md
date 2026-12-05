@@ -2,7 +2,6 @@
 
 | Cảnh | Nguồn | Cờ |
 |---|---|---|
-| s097 | F05 658.0s | đứng hình từ 1.1 s; đứng hình từ 3.3 s |
 | s119c | F02 1135.0s | khung đen 1.7-5.7 s; đứng hình từ 2.2 s |
 
 ## Hai đầu clip (bộ máy bản 5)

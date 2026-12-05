@@ -1,7 +1,7 @@
 # Máy so giọng với kịch bản (bước 4a)
 
 Khớp chữ toàn tập: **98.9%** (ngưỡng 95%); 0 chỗ nghi nặng (tên riêng, số, năm, mất câu); đoạn dưới 85%: không.
-Đoạn vừa tạo: ch03_3, ch06_5 (999 ký tự).
+Đoạn vừa tạo: ch06_5, ch06_6 (543 ký tự).
 
 ## Danh sách nghi cho Neon High (nghe kỹ từng chỗ)
 | Đoạn | Giây trong đoạn | Loại | Kịch bản | Whisper nghe |
@@ -35,8 +35,7 @@ Khớp chữ toàn tập: **98.9%** (ngưỡng 95%); 0 chỗ nghi nặng (tên r
 | ch06_2 | 3.64 | nghe gần giống | Urraca, | Uraka |
 | ch06_3 | 7.08 | nghe gần giống | Schutzbrillen | Schutzbrille |
 | ch06_4 | 18.48 | nghe gần giống | Longmire, | Longmeier, |
-| ch06_5 | 32.34 | khác | Tausend | 1000 |
-| ch06_6 | 3.1 | nghe gần giống | Meer. | mehr. |
+| ch06_6 | 3.12 | nghe gần giống | Meer. | mehr. |
 | ch07_4 | 10.38 | khác | US-Senat | US -Senat |
 | ch07_6 | 15.72 | khác | UN-Sicherheitsrat | UN -Sicherheitsrat |
 | ch07_7 | 8.76 | khác | zehntausend | 10.000 |
@@ -80,8 +79,8 @@ Khớp chữ toàn tập: **98.9%** (ngưỡng 95%); 0 chỗ nghi nặng (tên r
 | ch06_2 | 100.0% | 16.6 s, 0 nghi nặng |
 | ch06_3 | 100.0% | 14.7 s, 0 nghi nặng |
 | ch06_4 | 100.0% | 24.7 s, 0 nghi nặng |
-| ch06_5 | 98.9% | 43.6 s, 0 nghi nặng |
-| ch06_6 | 100.0% | 7.7 s, 0 nghi nặng |
+| ch06_5 | 100.0% | 37.6 s, 0 nghi nặng |
+| ch06_6 | 100.0% | 3.9 s, 0 nghi nặng |
 | ch07_1 | 100.0% | 21.5 s, 0 nghi nặng |
 | ch07_2 | 100.0% | 8.4 s, 0 nghi nặng |
 | ch07_3 | 100.0% | 18.0 s, 0 nghi nặng |

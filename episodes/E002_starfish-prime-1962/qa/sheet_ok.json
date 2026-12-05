@@ -434,18 +434,18 @@
   "note": "Cả ba khung có dải tối mỏng ở mép phải."
  },
  "s097": {
-  "h0": "f3f39ca3b4a1",
+  "h0": "ac2f7bf8dc63",
   "by": "gpt-6.2-sol",
-  "page_sha": "5fe1f849dbf7",
-  "ts": "2026-12-05T22:31:03",
-  "note": "Cả bốn khung còn dải đen hẹp ở hai mép dọc."
+  "page_sha": "fe099d054a82",
+  "ts": "2026-12-05T23:42:22",
+  "note": "Ba khung vùng trời lóe sáng gần như trùng nhau. Ảnh ghép chưa đủ để xác định clip có đứng hình."
  },
  "s099": {
-  "h0": "428c692b7e1e",
+  "h0": "8f67857f4bdb",
   "by": "gpt-6.2-sol",
-  "page_sha": "a7ba410170f7",
-  "ts": "2026-12-05T21:16:30",
-  "note": "Hai khung cuối cho thấy người thao tác ở bàn thiết bị. Chưa thấy rõ động tác ghi chép mà lời dẫn mô tả."
+  "page_sha": "1893a58b2588",
+  "ts": "2026-12-05T23:43:36",
+  "note": "Bốn khung cho thấy thiết bị đo và máy quay Mỹ năm 1962. Tư liệu đã khai đứng thay cho đoạn kể về người quan sát gần Kwajalein."
  },
  "s100": {
   "h0": "3577b977a5bb",
@@ -819,32 +819,25 @@
   "note": "Khung 1–2 cho thấy vùng sáng và quả cầu trắng, phù hợp lời kể. Các khung chưa xác nhận góc quay từ Oahu."
  },
  "s197": {
-  "h0": "b9996c446dab",
+  "h0": "6bde31e98be8",
   "by": "gpt-6.2-sol",
-  "page_sha": "74e81e924d02",
-  "ts": "2026-12-05T23:09:52",
-  "note": ""
+  "page_sha": "8b33124de8fa",
+  "ts": "2026-12-05T23:42:22",
+  "note": "Cả ba khung chớp sáng trông như phim quay, trong khi hồ sơ khai là hoạt họa đứng thay."
  },
  "s199": {
-  "h0": "95602bc075e5",
+  "h0": "ee6e1e19bb52",
   "by": "gpt-6.2-sol",
-  "page_sha": "08e49c3e92bd",
-  "ts": "2026-12-05T21:16:30",
-  "note": "Cả ba khung là chớp sáng đã khai hình đứng thay. Lời đọc đúng lúc nêu ngày 22/10/1962 nên hình dễ bị hiểu là tư liệu quay hôm đó."
+  "page_sha": "8b33124de8fa",
+  "ts": "2026-12-05T23:42:22",
+  "note": "Ba khung quầng sáng đi cùng lời nêu ngày 22/10/1962. Ảnh ghép chưa đủ để xác nhận đây là hoạt họa như đã khai."
  },
  "s200": {
-  "h0": "c70fbc16ace3",
+  "h0": "295a0863600c",
   "by": "gpt-6.2-sol",
-  "page_sha": "08e49c3e92bd",
-  "ts": "2026-12-05T21:16:30",
+  "page_sha": "8b33124de8fa",
+  "ts": "2026-12-05T23:42:22",
   "note": ""
- },
- "s202": {
-  "h0": "f580b093a506",
-  "by": "gpt-6.2-sol",
-  "page_sha": "74e81e924d02",
-  "ts": "2026-12-05T23:09:52",
-  "note": "Cả ba khung là cơ sở Mỹ đã khai đứng thay. Hình cho thấy đất liền nhưng ít gợi khu dân cư."
  },
  "s206": {
   "h0": "41baf627f79d",
@@ -1148,18 +1141,18 @@
   "note": ""
  },
  "s201": {
-  "h0": "a9d7c3f46ee2",
+  "h0": "d6c8e6fbea15",
   "by": "gpt-6.2-sol",
-  "page_sha": "08e49c3e92bd",
-  "ts": "2026-12-05T21:16:30",
-  "note": "Cả ba khung là vụ nổ Mỹ đã khai hình đứng thay. Câu so sánh với Starfish Prime dễ khiến người xem gán hình này cho một trong hai vụ đang được nhắc tới."
+  "page_sha": "8b33124de8fa",
+  "ts": "2026-12-05T23:42:22",
+  "note": "Ba khung vụ nổ Mỹ đã khai đứng thay. Ở câu so sánh với Starfish Prime, người xem vẫn có thể hiểu đây là vụ thử Liên Xô đang được kể."
  },
  "s207": {
-  "h0": "c0e714613917",
+  "h0": "2a5d20825f43",
   "by": "gpt-6.2-sol",
-  "page_sha": "e04e6e50f605",
-  "ts": "2026-12-05T23:12:35",
-  "note": "Hai khung đầu minh họa được Thái Bình Dương. Hai khung cuối vẫn là trực thăng trên biển, trong khi lời chuyển sang hạ tầng Kazakhstan."
+  "page_sha": "c3770625221c",
+  "ts": "2026-12-05T23:42:22",
+  "note": "Ba khung có mép đen mỏng. Biển vẫn hiện rõ và khớp lời đọc."
  },
  "s210": {
   "h0": "8515d9bab523",
@@ -1413,13 +1406,6 @@
   "ts": "2026-12-05T21:24:28",
   "note": "Cả ba khung cho thấy phòng điều khiển và kỹ thuật viên, phù hợp với ý truyền hình trực tiếp. Chưa có khung thấy Kennedy hoặc buổi họp báo."
  },
- "s165": {
-  "h0": "dc569addbb9a",
-  "by": "gpt-6.2-sol",
-  "page_sha": "4d60a200bc8d",
-  "ts": "2026-12-05T23:09:52",
-  "note": ""
- },
  "s168": {
   "h0": "55150b6ab226",
   "by": "gpt-6.2-sol",
@@ -1449,11 +1435,11 @@
   "note": "Khung đầu gần giống khung cuối s214 vì hai cảnh lấy liên tiếp từ cùng cuộn F05. Mốc nguồn nối đúng 700,0 giây."
  },
  "s228": {
-  "h0": "4a4af56be234",
+  "h0": "3d0ef85605e5",
   "by": "gpt-6.2-sol",
-  "page_sha": "44dbd8aee516",
-  "ts": "2026-12-05T23:09:52",
-  "note": "Các khung cuối nhấn vào đường truyền tín hiệu Telstar, nên hình minh họa quỹ đạo còn gián tiếp. Đã khai hình đứng thay."
+  "page_sha": "8ab6ac268352",
+  "ts": "2026-12-05T23:57:58",
+  "note": ""
  },
  "s088": {
   "h0": "ab5bb27b211b",
@@ -1539,13 +1525,6 @@
   "ts": "2026-12-05T22:28:21",
   "note": "Cả bốn khung còn viền đen mỏng hai bên. Hoạt hình đã được khai là hình đứng thay."
  },
- "s167t": {
-  "h0": "2acf78077fea",
-  "by": "gpt-6.2-sol",
-  "page_sha": "071592756d8c",
-  "ts": "2026-12-05T22:28:21",
-  "note": ""
- },
  "s172t": {
   "h0": "1a75696b2452",
   "by": "gpt-6.2-sol",
@@ -1561,10 +1540,10 @@
   "note": "Ba khung đầu còn viền đen hẹp ở mép phải."
  },
  "s203": {
-  "h0": "1ef29ae8dc5c",
+  "h0": "eba18416f3f2",
   "by": "gpt-6.2-sol",
-  "page_sha": "7deff219d84c",
-  "ts": "2026-12-05T22:31:03",
+  "page_sha": "8b33124de8fa",
+  "ts": "2026-12-05T23:42:22",
   "note": ""
  },
  "s161a": {
@@ -1644,13 +1623,6 @@
   "ts": "2026-12-05T23:12:35",
   "note": "Khung 1 đúng lễ ký Hiệp ước Không gian ngày 27/01/1967. Nhãn ngày ký khớp ảnh. [Tư liệu NASA](https://www.nasa.gov/wp-content/uploads/2023/04/1967.pdf#page=35)"
  },
- "s232": {
-  "h0": "9cf41e4a3491",
-  "by": "gpt-6.2-sol",
-  "page_sha": "4d667dcff4b5",
-  "ts": "2026-12-05T23:12:35",
-  "note": "Ảnh ngoại cảnh Nhà Trắng tháng 6/2024 đã khai hình đứng thay và có caption ghi tháng. Lời kể về tuyên bố tháng 2/2024."
- },
  "s234": {
   "h0": "d4a6c95ca9a2",
   "by": "gpt-6.2-sol",
@@ -1673,11 +1645,11 @@
   "note": "Bản đồ Thái Bình Dương hợp với lời chuyển sang New Zealand, dù vị trí nước này chưa nổi bật."
  },
  "s118m": {
-  "h0": "1d1c38a7ec29",
+  "h0": "e34e9eb06719",
   "by": "gpt-6.2-sol",
-  "page_sha": "0b07710798fd",
-  "ts": "2026-12-05T23:15:08",
-  "note": "Hai khung đầu cho thấy máy ghi đo phù hợp với khai báo hình đứng thay. Khung cuối chuyển sang bóng tháp ngoài trời, làm mạch hình về trạm đo kém rõ."
+  "page_sha": "fe099d054a82",
+  "ts": "2026-12-05T23:42:22",
+  "note": ""
  },
  "s119c": {
   "h0": "0794266af709",
@@ -1685,5 +1657,33 @@
   "page_sha": "5ed559a81ade",
   "ts": "2026-12-05T23:15:31",
   "note": "Hai khung đầu minh họa quầng sáng yếu trên trời đêm, phù hợp với phần lời giải thích máy đo quang. Tư liệu Mỹ năm 1962 đã được khai là hình đứng thay. Khung cuối có vệt trắng sát mép dưới, chưa rõ là gì."
+ },
+ "s118s": {
+  "h0": "33489de821f1",
+  "by": "gpt-6.2-sol",
+  "page_sha": "fe099d054a82",
+  "ts": "2026-12-05T23:42:22",
+  "note": ""
+ },
+ "s206w": {
+  "h0": "d2257e244993",
+  "by": "gpt-6.2-sol",
+  "page_sha": "c3770625221c",
+  "ts": "2026-12-05T23:42:22",
+  "note": "Chữ sát đáy biểu đồ bị cắt nhẹ ở cả bốn khung. Đoạn hoạt họa đã được khai là hình đứng thay."
+ },
+ "s233v": {
+  "h0": "e0ef6d20f144",
+  "by": "gpt-6.2-sol",
+  "page_sha": "c3770625221c",
+  "ts": "2026-12-05T23:42:22",
+  "note": "Các điểm quỹ đạo và chú giải khá khó đọc ở cả ba khung. Hình NASA đã được khai là hình đứng thay."
+ },
+ "s202": {
+  "h0": "d191fc16d35c",
+  "by": "gpt-6.2-sol",
+  "page_sha": "1893a58b2588",
+  "ts": "2026-12-05T23:43:36",
+  "note": "Ba khung quay một cơ sở Mỹ, dễ bị hiểu là địa điểm ở Kazakhstan. Đã khai đứng thay và câu đọc chỉ nói sự kiện diễn ra trên vùng đất có dân cư."
  }
 }
