@@ -13,3 +13,13 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-05 Cổng script vòng 1: KHÔNG ĐẠT 87 (Neon High), 2 lỗi nặng: (1) ch03 đặt 09:00 UTC là giờ phóng thay vì giờ nổ → sửa "kurz vor neun Uhr" và "um neun Uhr Weltzeit zündet"; (2) mốc "nach einer Minute", "über eine Stunde", "kurz nach Mitternacht" chưa có trong facts → bổ sung F11, F20 từ nguồn. Sửa gộp 12 lỗi nhẹ (tiếng Đức, chi tiết thiếu dòng facts: F12, F18, F32, F34, F38-F40). Danh sách đề xuất cho core/lexicon.yaml ghi ở HANDOFF.md (chưa sửa core/ theo luật khóa code).
 - 2026-12-05 Cổng script vòng 2: ĐẠT 94 (Neon High), 0 lỗi nặng, 14 góp ý nhẹ chưa áp (giữ khớp mã băm cổng; áp trước bước giọng thì phải chạy lại script_check và qc-script vòng 3).
 - 2026-12-05 Chấm lại do file đổi sau lượt ĐẠT: promise vòng 2 ĐẠT 91; facts vòng 4 ĐẠT 92. Dừng theo lệnh MrBeast: chưa làm giọng, chưa dựng. Chi phí: 8+2 lượt Gemini, 0 vidIQ, 0 TTS, 0 ảnh AI.
+- 2026-12-05T15:59:34 dọn media bị loại [tu-lieu-loai] media/raw/F06-Operation-Fishbowl-High-Altitude-Weapons-Effects-USAF.ogv (123.5 MB): F06: Bản sao kém của F01 (cùng phim AEC/USAF "High Altitude Weapons Effects", 480x300 màu bạc so với F01 1104x589); bản thay: F01 | nguồn https://archive.org/download/DeclassifiedUSNuclearTestFilm631/Declassified%20US%20Nuclear%20Test%20Film%20%2363%20-%201.ogv
+- 2026-12-05T15:59:34 prune.py: đã dọn 1 file, giải phóng 0.12 GB
+- 2026-12-05 Bước 2a (tải): 12 nguồn trong footage.yaml (F01, F02, F04, F05, F07, F08, F09, F10, F11, F12, F13, A01), tổng video thô 236 phút trước dọn.
+  - Wikimedia chặn urllib (403): F01 và F02 tải trước bằng curl có User-Agent vào đúng tên file, rồi `footage.py add` khai báo.
+  - JFK Library chặn truy cập tự động (Cloudflare), không vượt chặn: A01 lấy bản archive.org jfks19630726 (nguồn JFK Library, bản ghi Nhà Trắng, tác phẩm của chính phủ Mỹ).
+  - Thêm 2 video giải thích của NASA GSFC (F11, F13).
+  - Loại F06 (bản sao kém của F01), dọn bằng prune.py --apply, đã ghi nhật ký trước khi xóa.
+  - Ghi chú năm làm phim: F02 in năm 1965; F08 và F12 có dấu DNA (sau 1971), chỉ dùng như đồ họa.
+- 2026-12-05 oton.yaml: o01 in 91,6 dur 15,6; o02 in 1486,9 dur 9,0 (mlx-whisper định vị, lời theo American Presidency Project). Cổng script và facts vẫn ĐẠT (mã băm không đổi).
+- 2026-12-05 Opus xem ảnh ghép (qa/preview, ffmpeg tự làm vì footage.py preview lỗi drawtext) → footage-coverage.md: 35/45 đoạn có video đúng chủ đề, 3 đoạn Symbolbild, 7 đoạn thiếu video (Tsar Bomba, hiệp ước 1963, Hiệp ước Không gian 1967, tin 2024-2026; khoảng 136 giây lời) → ảnh tĩnh hoặc đồ họa. Ước khoảng 85% video. Dung lượng tập 1,4 GB.

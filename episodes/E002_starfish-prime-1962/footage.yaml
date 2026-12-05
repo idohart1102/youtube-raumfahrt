@@ -1,16 +1,147 @@
-# Kho tư liệu của tập (bước 2a). Mỗi nguồn một mục. Không có giấy phép rõ thì không đưa vào.
-# kind: video | image | doc | audio. year: năm quay/chụp thật (máy so với năm trong lời để đòi nhãn Symbolbild).
-# death_audio: true nếu là băng ghi âm lúc tổ bay tử nạn (cấm phát, hiến pháp Điều 3 mục 5).
-# crop_at: giây có cảnh sáng để dò viền đen (phim 4:3).
-# F01:
-#   file: media/raw/nasa-apollo13-splashdown.mp4
-#   title: Apollo 13 Splashdown and Recovery
-#   archive: NASA KSC / archive.org
-#   url: https://...
-#   license: Public Domain (NASA)
-#   credit: NASA
-#   year: 1970
-#   kind: video
-#   death_audio: false
-#   crop_at: 650
-{}
+F04:
+  file: media/raw/F04-JTF-8-Presents-Operation-Dominic-Johnston-Island.mp4
+  title: JTF-8 Presents Operation Dominic Johnston Island
+  archive: DOE Nuclear Testing Archive / archive.org
+  url: https://archive.org/download/JTF8PresentsOperationDominicJohnstonIsland/JTF-8%20Presents%20Operation%20Dominic%20Johnston%20Island.mp4
+  license: Public Domain (US-Regierungswerk, DoD/JTF-8, NTA 0800065; archive.org Public Domain Mark; Beleg https://archive.org/details/JTF8PresentsOperationDominicJohnstonIsland)
+  credit: U.S. Department of Defense / JTF-8
+  year: 1962
+  kind: video
+  death_audio: false
+F05:
+  file: media/raw/F05-Starfish-Prime-Interim-Report-by-Commander-JTF-8.ogv
+  title: Starfish Prime Interim Report by Commander JTF-8
+  archive: DOE Nuclear Testing Archive / archive.org
+  url: https://archive.org/download/StarfishPrimeInterimReportByCommanderJTF8/Starfish%20Prime%20Interim%20Report%20By%20Commander%20JTF-8.ogv
+  license: Public Domain (US-Regierungswerk, DoD/JTF-8, NTA 0800062; archive.org Public Domain Mark; Beleg https://archive.org/details/StarfishPrimeInterimReportByCommanderJTF8)
+  credit: U.S. Department of Defense / JTF-8
+  year: 1962
+  kind: video
+  death_audio: false
+  note: 'Gồm 4 phim: Interim Report (0:00-7:45, có tiếng), Fishbowl Auroral Sequences có thẻ tên STAR FISH SAMOA / MAUNA LOA
+    / TONGATAPU (khoảng 7:15-12:30), Dominic on Fishbowl Phenomenon, Fishbowl XR Summary (câm)'
+F06:
+  file: media/raw/F06-Operation-Fishbowl-High-Altitude-Weapons-Effects-USAF.ogv
+  title: Operation Fishbowl High Altitude Weapons Effects USAF
+  archive: 'archive.org (Declassified US Nuclear Test Film #63)'
+  url: https://archive.org/download/DeclassifiedUSNuclearTestFilm631/Declassified%20US%20Nuclear%20Test%20Film%20%2363%20-%201.ogv
+  license: Public Domain (US-Regierungswerk, USAF; archive.org Public Domain Mark; Beleg https://archive.org/details/DeclassifiedUSNuclearTestFilm631)
+  credit: U.S. Air Force
+  year: 1962
+  kind: video
+  death_audio: false
+  rejected: 'Bản sao kém của F01 (cùng phim AEC/USAF "High Altitude Weapons Effects", 480x300 màu bạc so với F01 1104x589);
+    bản thay: F01'
+  deleted: '2026-12-05'
+F07:
+  file: media/raw/F07-Thor-The-IRBM.mp4
+  title: Thor The IRBM
+  archive: archive.org
+  url: https://archive.org/download/ThorTheIRBM1959SFP639/Thor%20-%20the%20IRBM%20(1959)_SFP_639.mp4
+  license: Public Domain (US-Regierungswerk, USAF SFP 639; archive.org Public Domain Mark; Beleg https://archive.org/details/ThorTheIRBM1959SFP639)
+  credit: U.S. Air Force
+  year: 1959
+  kind: video
+  death_audio: false
+F08:
+  file: media/raw/F08-High-Altitude-Nuclear-Weapon-Effects-Part-One.ogv
+  title: High Altitude Nuclear Weapon Effects Part One
+  archive: DOE Nuclear Testing Archive / archive.org
+  url: https://archive.org/download/HighAltitudeNuclearWeaponEffectsPartOnePhenomenology/High%20Altitude%20Nuclear%20Weapon%20Effects%20Part%20One%20Phenomenology.ogv
+  license: Public Domain (US-Regierungswerk, DoD/AEC, NTA 0800066; archive.org Public Domain Mark; Beleg https://archive.org/details/HighAltitudeNuclearWeaponEffectsPartOnePhenomenology)
+  credit: U.S. Department of Defense / AEC
+  year: 1963
+  kind: video
+  death_audio: false
+  note: 'Archive ghi 1963 nhưng có dấu Defense Nuclear Agency (lập 1971): năm làm phim chưa chắc. Chỉ dùng phần hoạt hình
+    giải thích, không gán là phim 1962'
+F12:
+  file: media/raw/F12-High-Altitude-Nuclear-Weapon-Effects-Part-Two.ogv
+  title: High Altitude Nuclear Weapon Effects Part Two
+  archive: DOE Nuclear Testing Archive / archive.org
+  url: https://archive.org/download/HighAltitudeNuclearWeaponEffectsPartTwoSystemsInterference/High%20Altitude%20Nuclear%20Weapon%20Effects%20Part%20Two%20Systems%20Interference.ogv
+  license: Public Domain (US-Regierungswerk, DoD/AEC, NTA 0800067; archive.org Public Domain Mark; Beleg https://archive.org/details/HighAltitudeNuclearWeaponEffectsPartTwoSystemsInterference)
+  credit: U.S. Department of Defense / AEC
+  year: 1963
+  kind: video
+  death_audio: false
+  note: 'Archive ghi 1963 nhưng có dấu Defense Nuclear Agency (lập 1971): năm làm phim chưa chắc. Chỉ dùng phần hoạt hình
+    giải thích, không gán là phim 1962'
+F09:
+  file: media/raw/F09-Telstar-Brings-World-Closer-1962.mpeg
+  title: Telstar Brings World Closer 1962
+  archive: archive.org universal_newsreels
+  url: https://archive.org/download/1962-07-12_A_Day_in_History/1962-07-12_A_Day_in_History.mpeg
+  license: Public Domain (Universal Newsreel, NARA; archive.org publicdomain; Beleg https://archive.org/details/1962-07-12_A_Day_in_History;
+    Originalton stumm schalten)
+  credit: Universal Newsreel / National Archives
+  year: 1962
+  kind: video
+  death_audio: false
+F10:
+  file: media/raw/F10-Universal-Newsreel-Kennedy-on-Telstar-1962.mov
+  title: Universal Newsreel Kennedy on Telstar 1962
+  archive: archive.org universal_newsreels
+  url: https://archive.org/download/UniversalNewsreelVolume35Release6007-23-1962/Universal%20Newsreel%20Volume%2035%20Release%2060%2007-23-1962.mov
+  license: Public Domain (Universal Newsreel, NARA-Beschreibung; archive.org Public Domain Mark; Beleg https://archive.org/details/UniversalNewsreelVolume35Release6007-23-1962;
+    Originalton stumm schalten)
+  credit: Universal Newsreel / National Archives
+  year: 1962
+  kind: video
+  death_audio: false
+  note: Chỉ 0:00-1:15 dùng được (Kennedy họp báo qua Telstar); phần sau là golf, điền kinh
+A01:
+  file: media/raw/A01-Kennedy-Address-Nuclear-Test-Ban-Treaty-26-July-1963.mp3
+  title: Kennedy Address Nuclear Test Ban Treaty 26 July 1963
+  archive: JFK Library (JFKWHA-207) / archive.org
+  url: https://archive.org/download/jfks19630726/jfk_1963_0726_testban.mp3
+  license: 'Public Domain (US-Regierungswerk: Fernsehansprache des Präsidenten im Amt, Mitschnitt White House, JFK Library
+    JFKWHA-207; Kopie https://archive.org/details/jfks19630726, Quelle: John F. Kennedy Presidential Library)'
+  credit: John F. Kennedy Presidential Library
+  year: 1963
+  kind: audio
+  death_audio: false
+F01:
+  file: media/raw/F01-High-Altitude-Weapons-Effects-1962.webm
+  title: High Altitude Weapons Effects 1962
+  archive: DOE/LLNL via Wikimedia Commons
+  url: https://upload.wikimedia.org/wikipedia/commons/6/69/High_Altitude_Weapons_Effects_1962_AEC_DOMINIC_STARFISH_PRIME_CHECKMATE_BLUEGILL_KINGFISH_TIGHTROPE.webm
+  license: 'Public Domain (US-Regierungswerk, AEC/USDE; Commons: Public domain; Beleg https://commons.wikimedia.org/wiki/File:High_Altitude_Weapons_Effects_1962_AEC_DOMINIC_STARFISH_PRIME_CHECKMATE_BLUEGILL_KINGFISH_TIGHTROPE.webm)'
+  credit: U.S. Atomic Energy Commission / DOE
+  year: 1962
+  kind: video
+  death_audio: false
+F02:
+  file: media/raw/F02-USAF-Participation-in-Operation-Dominic.webm
+  title: USAF Participation in Operation Dominic
+  archive: DOE via Wikimedia Commons
+  url: https://upload.wikimedia.org/wikipedia/commons/c/cc/USAF_Operation_Dominic.webm
+  license: 'Public Domain (US-Regierungswerk, USAF/AEC; Commons: Public domain; Beleg https://commons.wikimedia.org/wiki/File:USAF_Operation_Dominic.webm)'
+  credit: U.S. Air Force / DOE
+  year: 1962
+  kind: video
+  death_audio: false
+  note: Phim USAF in năm 1965 (bìa "CONFIDENTIAL January 1965"), cảnh quay 1962; phần lớn là đảo Christmas (thả bom), chỉ
+    dùng đoạn Johnston/Thor cho Fishbowl
+F11:
+  file: media/raw/F11-NASA-Van-Allen-Probes-Human-Made-Bubble.mp4
+  title: NASA Van Allen Probes Human-Made Bubble
+  archive: NASA Image and Video Library
+  url: http://images-assets.nasa.gov/video/GSFC_20170517_VanAllen_m12591_Bubble/GSFC_20170517_VanAllen_m12591_Bubble~large.mp4
+  license: 'Public Domain (NASA GSFC; Beleg https://images.nasa.gov/details/GSFC_20170517_VanAllen_m12591_Bubble; Ton stumm:
+    Musik)'
+  credit: NASA Goddard
+  year: 2017
+  kind: video
+  death_audio: false
+F13:
+  file: media/raw/F13-NASA-Supercharging-the-Radiation-Belts.mp4
+  title: NASA Supercharging the Radiation Belts
+  archive: NASA Image and Video Library
+  url: http://images-assets.nasa.gov/video/GSFC_20160815_Radiation_m12328_Belts/GSFC_20160815_Radiation_m12328_Belts~large.mp4
+  license: 'Public Domain (NASA GSFC; Beleg https://images.nasa.gov/details/GSFC_20160815_Radiation_m12328_Belts; Ton stumm:
+    Musik)'
+  credit: NASA Goddard
+  year: 2016
+  kind: video
+  death_audio: false
