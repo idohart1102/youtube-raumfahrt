@@ -36,13 +36,33 @@ muc:
     lam: chép bản cũ sang build/voice_before_<lượt>/ (sổ lỗi 40), tạo lại đúng đoạn đó (tối đa 3 lần mỗi đoạn), thêm 1 lượt
     them: 1
     toi_da: 2
+  chuong-xac-nhan-diem:
+    cong: chapter
+    dieu_kien: lượt xác nhận toàn chương (sau khi qua lượt có phạm vi) 0 lỗi nặng nhưng 80-84 điểm (luật xác nhận giữ >= 85, MrBeast chốt 2026-12-06)
+    lam: sửa gộp các lỗi nhẹ một lần, chấm xác nhận toàn chương lại một lần (gemini_run --full); vẫn dưới 85 thì hỏi MrBeast
+    them: 1
+    toi_da: 1
   anh-ghep:
     cong: sheet
     dieu_kien: cảnh trượt 2 lượt ảnh ghép
-    lam: đổi sang đoạn tư liệu khác hoặc bỏ cảnh (kéo cảnh kề); không cố sửa nhãn hay mốc nữa
+    lam: luồng v3 (từ E003) chỉ được bỏ cảnh, kéo cảnh kề, hoặc dùng minh họa (craft-playbook.md B.4); không đổi sang hình đứng thay khác.
+      Tập E001-E002 đổi sang đoạn tư liệu khác hoặc bỏ cảnh (kéo cảnh kề); không cố sửa nhãn hay mốc nữa
     them: 1
     toi_da: 1
+  ban-cuoi-sua-1-lan:
+    cong: final
+    dieu_kien: bản cuối có lỗi nặng ở cảnh lẻ (không phải lỗi cả chương)
+    lam: sửa một lần, GPT soi ảnh ghép cảnh đổi, chấm chương đó toàn chương; trượt thì trả về in_sha ĐẠT gần nhất (status.py), hỏi MrBeast
+    them: 1
+    toi_da: 1
+  doi-luat-giua-tap:
+    cong: script
+    dieu_kien: Sếp hoặc MrBeast ghi áp ngay một luật mới khi tập đang chạy (mặc định luật mới áp từ tập mở sau)
+    lam: ghi rule_change trong log.md; chấm lại cổng bị ảnh hưởng, cộng 1 lượt cho cổng đó, không tính vào trần
+    them: 1
+    toi_da: 2
 hoi_mrbeast:
+  - "quá trần gỡ cờ/ngoại lệ cả tập (core/config.yaml v3.unflag_max): tập có vấn đề, ghi sổ lỗi"
   - cùng một lỗi nặng còn nguyên sau 2 lượt đã sửa (người chấm và người dựng hiểu khác nhau)
   - cổng Neon High lỗi kỹ thuật 2 lần (luật cũ, không đổi model)
   - bản cuối dưới 85 hoặc còn lỗi nặng sau trần (cổng final)

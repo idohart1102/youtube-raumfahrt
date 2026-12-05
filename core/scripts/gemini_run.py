@@ -366,6 +366,11 @@ def main():
         need = None
     if need and score < need:
         verdict = 'KHÔNG ĐẠT'
+    if gate == 'chapter' and not scope and ep and rz.v3(ep):
+        prev_ok = [g for g in rz.gates(ep) if g['gate'] == f'chapter:{a.chapter}' and g['verdict'] == 'ĐẠT'
+                   and 'có phạm vi' in (g.get('note') or '') and g.get('in_sha') == in_sha]
+        if prev_ok:
+            note += '; xác nhận toàn chương (không tính trần)'
     if gate == 'lexicon':
         n_ok, bad = lexicon_results(ep, reports[0])
         verdict = 'ĐẠT' if not bad and n_ok else 'KHÔNG ĐẠT'

@@ -141,6 +141,7 @@ def now() -> str:
 # Chỉ script chấm (gemini_run.py, gpt_review.py, script/plan/meta check) ghi dòng này. Người làm không tự ghi ĐẠT.
 NO_OVERRIDE = ('script', 'voice', 'chapter', 'final', 'thumbnail-vidiq')  # 4 cổng Neon High: quá trần thì can_sep → Sếp, không có ngoại lệ
 BY_SEP = 'sep (chủ kênh)'  # ngoại lệ cổng Neon High chỉ bằng quyết định của Sếp (status.py override --by sep), gắn đúng một bản
+BY_MRBEAST = 'mrbeast (thay Sếp)'  # MrBeast quyết thay Sếp (quyền giao 2026-12-05); sổ ghi đúng người quyết (sổ lỗi 54 mới)
 
 
 def gate_log(ep: Path, gate: str, verdict: str, by: str, out: Path | None = None, score=None, note: str = '', rnd=None,
@@ -158,6 +159,11 @@ def gate_log(ep: Path, gate: str, verdict: str, by: str, out: Path | None = None
     cap = CFG['caps'].get(gate.split(':')[0])
     if cap:
         cap += int((status(ep).get('cap_bonus') or {}).get(gate, 0))  # Sếp gỡ can_sep: thêm 1 lượt cho cổng đó
+    if verdict == 'KHÔNG ĐẠT' and 'xác nhận toàn chương' in (note or ''):
+        # lượt xác nhận không tính trần (MrBeast chốt 2026-12-06); trượt thì dừng để áp bảng chuong-xac-nhan-diem hoặc hỏi MrBeast
+        set_status(ep, can_sep=True, can_sep_reason=f'{gate} quá trần (lượt xác nhận toàn chương trượt)')
+        print(f'DỪNG: {gate} lượt xác nhận toàn chương trượt → can_sep. status.py policy {code_of(ep)}')
+        return rec
     if verdict == 'KHÔNG ĐẠT' and cap and rnd >= cap:
         set_status(ep, can_sep=True, can_sep_reason=f'{gate} quá trần {cap} lượt chấm')
         print(f'DỪNG: {gate} đã {rnd}/{cap} lượt không đạt → can_sep: true. Xem bảng soạn sẵn: status.py policy {code_of(ep)}; '
@@ -210,6 +216,17 @@ def _record_valid(ep: Path, g: dict) -> str:
 
 
 def gate_state(ep: Path, gate: str, in_sha: str | None = None) -> tuple[bool, str]:
+    ok, why = _gate_state(ep, gate, in_sha)
+    if ok and v3(ep) and gate.startswith('chapter:') and 'ngoại lệ' not in why:
+        # luồng v3: chương qua bằng lượt có phạm vi phải có lượt xác nhận toàn chương (0 lỗi nặng, >= pass.chapter_min) cùng bản
+        G = [g for g in gates(ep) if g['gate'] == gate and g['verdict'] == 'ĐẠT' and not _record_valid(ep, g)
+             and (not in_sha or g.get('in_sha') == in_sha)]
+        if G and 'có phạm vi' in (G[-1].get('note') or ''):
+            return False, 'qua lượt có phạm vi; cần lượt xác nhận toàn chương (gemini_run.py --full), 0 lỗi nặng và >= 85'
+    return ok, why
+
+
+def _gate_state(ep: Path, gate: str, in_sha: str | None = None) -> tuple[bool, str]:
     """(ĐẠT?, lý do). ĐẠT khi lượt chấm hợp lệ cuối cùng ĐẠT và chấm đúng bản hiện tại (in_sha);
     hoặc Opus ghi ngoại lệ SAU lượt chấm cuối, cho đúng bản hiện tại (không áp cho 4 cổng Neon High);
     hoặc Sếp quyết ngoại lệ (BY_SEP) cho đúng cổng đó và đúng bản đã chấm (in_sha bắt buộc khớp)."""
@@ -224,7 +241,7 @@ def gate_state(ep: Path, gate: str, in_sha: str | None = None) -> tuple[bool, st
         if gate.split(':')[0] not in NO_OVERRIDE:
             if k > idx_last and (not in_sha or o.get('in_sha') == in_sha):
                 return True, 'ngoại lệ Opus'
-        elif o.get('by') == BY_SEP and k > idx_last and in_sha and o.get('in_sha') == in_sha:
+        elif o.get('by') in (BY_SEP, BY_MRBEAST) and k > idx_last and in_sha and o.get('in_sha') == in_sha:
             return True, 'ngoại lệ Sếp quyết'
     if last is None:
         bad = [g for g in G if g['gate'] == gate and _record_valid(ep, g)]

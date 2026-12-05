@@ -90,7 +90,7 @@ def cmd_override(a):
     if len(a.reason) < 15:
         sys.exit('ngoại lệ phải có lý do cụ thể')
     neon = a.gate.split(':')[0] in rz.NO_OVERRIDE
-    if a.by == 'sep':
+    if a.by in ('sep', 'mrbeast'):
         return override_sep(a, ep, neon)
     if neon:
         sys.exit(f'cổng {a.gate} là cổng Neon High: không có ngoại lệ. Quá trần thì can_sep → Sếp quyết (docs/pipeline.md mục 6).')
@@ -105,9 +105,14 @@ def override_sep(a, ep, neon):
     """Ngoại lệ cổng Neon High do Sếp quyết (MrBeast chuyển lời). Hẹp: một cổng, đúng bản đã chấm ở lượt cuối
     (in_sha của lượt đó phải khớp bản hiện tại), lý do phải ghi "Sếp quyết". Sửa bản sau đó thì ngoại lệ mất hiệu lực."""
     if not neon:
-        sys.exit('--by sep chỉ dùng cho cổng Neon High; cổng khác dùng ngoại lệ Opus thường')
-    if 'Sếp quyết' not in a.reason:
-        sys.exit('ngoại lệ --by sep phải ghi rõ "Sếp quyết <ngày>: ..." trong lý do')
+        sys.exit(f'--by {a.by} chỉ dùng cho cổng Neon High; cổng khác dùng ngoại lệ Opus thường')
+    who = 'Sếp quyết' if a.by == 'sep' else 'MrBeast quyết'
+    if who not in a.reason:
+        sys.exit(f'ngoại lệ --by {a.by} phải ghi rõ "{who} <ngày>: ..." trong lý do (sổ ghi đúng người quyết)')
+    if rz.v3(ep):  # ngoại lệ tính vào trần gỡ cờ/ngoại lệ cả tập (luồng v3)
+        n = unflag_count(ep)
+        if n >= rz.CFG['v3']['unflag_max']:
+            print(f'lưu ý: tập đã {n} lần gỡ cờ/ngoại lệ (trần {rz.CFG["v3"]["unflag_max"]}): "tập có vấn đề", ghi sổ lỗi')
     G = [g for g in rz.gates(ep) if g['gate'] == a.gate and g['verdict'] != 'LỖI' and not rz._record_valid(ep, g)]
     if not G:
         sys.exit(f'cổng {a.gate} chưa có lượt chấm hợp lệ: không có bản nào để Sếp cho qua')
@@ -115,10 +120,11 @@ def override_sep(a, ep, neon):
     if last.get('in_sha') != cur:
         sys.exit(f'bản hiện tại ({cur}) khác bản đã chấm ở lượt {last["round"]} ({last.get("in_sha")}): '
                  'đưa về đúng bản đã chấm hoặc chấm lại')
-    note = f'{a.reason} | bản chấm lượt {last["round"]}, {last.get("score")} điểm, {last["verdict"]}'
-    rz.gate_log(ep, f'override:{a.gate}', 'ĐẠT', rz.BY_SEP, note=note, in_sha=cur)
-    rz.log(ep, f'Sếp quyết ngoại lệ cổng {a.gate} (in_sha {cur}): {note}')
-    print(f'đã ghi ngoại lệ Sếp quyết cho {a.gate}, gắn bản {cur}')
+    # ghi chú chép nguyên kết luận của cổng (không viết lại thành "người chấm kết luận ĐẠT")
+    note = f'{a.reason} | kết luận cổng lượt {last["round"]}: {last["verdict"]}, {last.get("score")} điểm, {last.get("note") or ""}'
+    rz.gate_log(ep, f'override:{a.gate}', 'ĐẠT', rz.BY_SEP if a.by == 'sep' else rz.BY_MRBEAST, note=note, in_sha=cur)
+    rz.log(ep, f'{who} ngoại lệ cổng {a.gate} (in_sha {cur}): {note}')
+    print(f'đã ghi ngoại lệ {who} cho {a.gate}, gắn bản {cur}')
 
 
 def cmd_dieu9(a):
@@ -198,6 +204,14 @@ def cmd_vidiq(a):
     print(scores, 'ĐẠT' if ok else 'chưa đạt (mọi thumbnail cần ≥ 80)')
 
 
+def unflag_count(ep):
+    """Số lần gỡ cờ dừng và ngoại lệ cổng Neon cả tập (luồng v3: trần cứng cả tập, MrBeast chốt 2026-12-06)."""
+    logt = (ep / 'log.md').read_text(encoding='utf-8') if (ep / 'log.md').exists() else ''
+    n = len(re.findall(r'^- [\dT:-]+ gỡ cờ dừng', logt, re.M))
+    n += sum(1 for g in rz.gates(ep) if g['gate'].startswith('override:') and g.get('by') in (rz.BY_SEP, rz.BY_MRBEAST))
+    return n
+
+
 def stop_gate(st):
     reason = st.get('can_sep_reason') or ''
     m = re.match(r'^(\S+) quá trần', reason)
@@ -225,6 +239,11 @@ def policy_check(ep, key, gate):
     sev = [int(x) for x in re.findall(r'lỗi nặng (\d+)', G[-1].get('note') or '')] if G else []
     if key == 'chuong-loi-nhe' and (not sev or sev[0] != 0):
         return 'lượt chấm cuối còn lỗi nặng: không phải tình huống "chỉ lỗi nhẹ"'
+    if key == 'chuong-xac-nhan-diem':
+        if not sev or sev[0] != 0:
+            return 'lượt chấm cuối còn lỗi nặng: không phải tình huống "chỉ thiếu điểm"'
+        if 'có phạm vi' in (G[-1].get('note') or ''):
+            return 'lượt cuối là lượt có phạm vi, không phải lượt xác nhận toàn chương'
     if key in ('chuong-loi-nang-moi', 'chuong-thieu-tu-lieu') and (not sev or sev[0] == 0):
         return 'lượt chấm cuối không có lỗi nặng: dùng chuong-loi-nhe'
     return ''
@@ -286,7 +305,7 @@ def metrics(ep):
     for t, x in stops:
         prev = [_ts(g['ts']) for g in rz.gates(ep) if g['verdict'] in ('KHÔNG ĐẠT', 'LỖI') and _ts(g['ts']) <= t]
         waits.append(round((t - max(prev)).total_seconds() / 60, 1) if prev else 0)
-    sep = [g for g in rz.gates(ep) if g['gate'].startswith('override:') and g.get('by') == rz.BY_SEP]
+    sep = [g for g in rz.gates(ep) if g['gate'].startswith('override:') and g.get('by') in (rz.BY_SEP, rz.BY_MRBEAST)]
     out['dung'] = {'go_co': len(stops), 'ap_bang': sum('áp bảng mục' in x for _, x in stops),
                    'cho_nguoi': sum(1 for w in waits if w >= 5) + len(sep), 'phut_cho': round(sum(w for w in waits if w >= 5)),
                    'ngoai_le_sep': len(sep)}
@@ -358,6 +377,12 @@ def cmd_resume(a):
             sys.exit(f'không áp được bảng mục {a.policy}: {why}. Báo MrBeast (status.py resume không --policy, ghi quyết định MrBeast).')
         if len(a.reason) < 15:
             sys.exit('--reason phải ghi đã sửa gì')
+    if rz.v3(ep):  # trần cứng cả tập (luồng v3): quá trần thì chỉ MrBeast gỡ, lý do ghi "MrBeast quyết", và ghi sổ lỗi
+        n = unflag_count(ep)
+        cap = rz.CFG['v3']['unflag_max']
+        if n >= cap and 'MrBeast quyết' not in a.reason:
+            sys.exit(f'tập đã gỡ cờ/ngoại lệ {n} lần, trần cả tập {cap} ("tập có vấn đề"): chỉ MrBeast gỡ tiếp, lý do ghi '
+                     '"MrBeast quyết <ngày>: ...", và ghi một dòng sổ lỗi cho nguyên nhân')
     if g:
         bonus[g] = int(bonus.get(g, 0)) + 1  # cho chạy tiếp: thêm 1 lượt chấm cho cổng đó
     rz.set_status(ep, can_sep=False, can_sep_reason='', cap_bonus=bonus)
@@ -381,8 +406,8 @@ def main():
     p.add_argument('episode')
     p.add_argument('--gate', required=True)
     p.add_argument('--reason', required=True)
-    p.add_argument('--by', choices=['opus', 'sep'], default='opus',
-                   help='sep: Sếp quyết cho qua cổng Neon High ở đúng bản đã chấm (MrBeast chuyển lời)')
+    p.add_argument('--by', choices=['opus', 'sep', 'mrbeast'], default='opus',
+                   help='sep: Sếp quyết; mrbeast: MrBeast quyết thay Sếp; cho qua cổng Neon High ở đúng bản đã chấm')
     p = sub.add_parser('vidiq')
     p.add_argument('episode')
     p.add_argument('--score', type=int, required=True)

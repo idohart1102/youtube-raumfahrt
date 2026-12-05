@@ -3,6 +3,7 @@
   .venv/bin/python core/scripts/gpt_review.py sheet E001 [--pages 1,2] [--jobs 4]
   .venv/bin/python core/scripts/gpt_review.py asset E001 [--images ai01,ai02]
   .venv/bin/python core/scripts/gpt_review.py thumb E001            # soi thumbnail (sai thời đại, chữ, nhãn)
+  .venv/bin/python core/scripts/gpt_review.py reuse E003            # (luồng v3) xác nhận cờ reuse_ok: cảnh có thật khác cảnh đã dùng không
 
 sheet: mỗi trang qa/sheet/page_NN.jpg một lần gọi, kèm luật soi hình ở docs/review-brief.md mục "Soi hình".
   Cảnh ĐẠT được ghi vào qa/sheet_ok.json kèm h0 của manifest; cảnh SỬA ghi vào qa/sheet_review.md (gộp lỗi theo id).
@@ -231,9 +232,61 @@ def do_asset(a, ep, thumb=False):
     print('\n'.join(rows) or 'không có ảnh cần duyệt')
 
 
+SCHEMA_REUSE = {'type': 'object', 'additionalProperties': False, 'required': ['verdict', 'note'],
+                'properties': {'verdict': {'type': 'string', 'enum': ['KHÁC CẢNH', 'TRÙNG']}, 'note': {'type': 'string'}}}
+
+
+def do_reuse(a, ep):
+    """Cờ reuse_ok trong edl.json (tắt luật dùng 1 lần và kiểm trùng) chỉ có hiệu lực khi GPT 6.2 sol xem khung của cảnh đó cạnh
+    khung của cảnh nó có thể trùng (cùng nguồn chồng mốc, hoặc dHash gần giống) và phán KHÁC CẢNH (luồng v3; E002 Opus tự khai 12 cờ).
+    Ghi qa/reuse_ok.json {id: {verdict, partner, note, h}}."""
+    import checks  # noqa: PLC0415
+    plan = {s['id']: s for s in rz.load_json(ep / 'edl.json')['scenes']}
+    cuts = rz.load_json(ep / 'build' / 'cuts.json', [])
+    foot = rz.load_yaml(ep / 'footage.yaml')
+    by = {c['id']: c for c in cuts}
+    pairs = {}
+    for c in cuts:
+        if not plan.get(c['id'], {}).get('reuse_ok'):
+            continue
+        for d in cuts:
+            if d['id'] != c['id'] and d['src'] == c['src'] and d['in'] < c['in'] + c['dur'] and c['in'] < d['in'] + d['dur']:
+                pairs[c['id']] = d['id']
+                break
+    for x, y, _ in checks.copies(cuts, checks.dhashes(ep, cuts, foot), same_src=True):
+        for i, j in ((x, y), (y, x)):
+            if plan.get(i, {}).get('reuse_ok') and i not in pairs:
+                pairs[i] = j
+    res = rz.load_json(ep / 'qa' / 'reuse_ok.json', {})
+    pub = ep / 'build' / 'public'
+    for i, j in pairs.items():
+        h = rz.sha(by[i], by[j])
+        if (res.get(i) or {}).get('h') == h:
+            continue
+        with tempfile.TemporaryDirectory() as td:
+            ims = []
+            for sid in (i, j):
+                for k, q in enumerate((0.2, 0.5, 0.8)):
+                    p = Path(td) / f'{sid}_{k}.jpg'
+                    subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', f'{by[sid]["dur"] * q:.2f}', '-i',
+                                    str(pub / 'clips' / f'{sid}.mp4'), '-frames:v', '1', '-vf', 'scale=480:-2', str(p)], check=False)
+                    if p.exists():
+                        ims.append(p)
+            r = codex(f'Ba ảnh đầu là cảnh {i}, ba ảnh sau là cảnh {j} trong cùng một phim tài liệu. Người xem có thấy đây là CÙNG MỘT '
+                      'đoạn phim bị dùng lại không? TRÙNG nếu cùng cú máy, cùng người/vật, cùng góc; KHÁC CẢNH nếu chỉ giống màu, '
+                      'giống nền trời đêm hay cùng loại cảnh. Ghi chú một câu tiếng Việt.', ims, SCHEMA_REUSE)
+        res[i] = {'verdict': r['verdict'], 'partner': j, 'note': r['note'], 'h': h, 'ts': rz.now(), 'by': MODEL}
+        jlog(ep, {'mode': 'reuse', 'scene': i, 'partner': j, 'verdict': r['verdict']})
+        print(f"{i} ~ {j}: {r['verdict']} ({r['note']})")
+    for i in plan:
+        if plan[i].get('reuse_ok') and i not in pairs:
+            res[i] = {'verdict': 'KHÁC CẢNH', 'partner': None, 'note': 'máy không thấy cảnh trùng nào', 'h': None, 'ts': rz.now(), 'by': 'máy'}
+    rz.save_json(ep / 'qa' / 'reuse_ok.json', res)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('mode', choices=['sheet', 'asset', 'thumb'])
+    ap.add_argument('mode', choices=['sheet', 'asset', 'thumb', 'reuse'])
     ap.add_argument('episode')
     ap.add_argument('--pages', default='')
     ap.add_argument('--images', default='')
@@ -244,6 +297,8 @@ def main():
     try:
         if a.mode == 'sheet':
             do_sheet(a, ep)
+        elif a.mode == 'reuse':
+            do_reuse(a, ep)
         else:
             do_asset(a, ep, thumb=a.mode == 'thumb')
         st = rz.status(ep)
