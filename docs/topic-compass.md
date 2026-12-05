@@ -22,7 +22,7 @@ Căn cứ:
 5. **Phải có góc mới.** Cùng đề với video khác thì phải có điều họ chưa kể (hiến pháp Điều 3 mục 10).
 6. **Mỗi đề trong danh sách xếp hạng bắt buộc có số vidIQ** (bộ máy bản 4, bước 1): video vượt trội cùng đề tiếng Đức, lượng tìm từ khóa, độ bão hòa góc kể. Sonnet kéo số vì vidIQ chỉ nối vào Claude. **Hết credit thì báo MrBeast** (2026-12-05).
 
-**Khi nào chạy la bàn**: với nhịp khoảng 1 tập/ngày, quét sóng mỗi ngày hoặc theo lô (đề xuất cho vài ngày một lần), và bất cứ khi nào MrBeast yêu cầu. Hết credit vidIQ thì báo MrBeast. Kết quả ghi vào `research/sóng-<ngày>.md` để lần sau so được sóng nào còn sống.
+**Khi nào chạy la bàn**: theo lô 2 lần mỗi tuần, mỗi phiếu 5-6 đề kèm 3 tiêu đề mỗi đề; Sếp duyệt đề và tiêu đề cùng lúc, ít nhất 7 đề mỗi tuần (bộ máy bản 5, Sếp duyệt 2026-12-05; skill `quet-song`). Làn nhanh cho sóng tin tức nóng (1 đề, duyệt trong ngày), và bất cứ khi nào MrBeast yêu cầu. Hết credit vidIQ thì báo MrBeast. Kết quả ghi vào `research/sóng-<ngày>.md` để lần sau so được sóng nào còn sống.
 
 ## 2. Quy trình tìm và xếp hạng đề
 ### Bước 1. Quét sóng theo thứ tự thời gian

@@ -34,6 +34,8 @@ def main():
     ap.add_argument('--topic', required=True)
     ap.add_argument('--angle', default='')
     ap.add_argument('--length-group', default='', choices=['', '15-20', '22-26', '27-30'], help='nhóm độ dài từ phiếu đề xuất (hiến pháp Điều 7)')
+    ap.add_argument('--title-approved', default='', help='tiêu đề tiếng Đức Sếp đã duyệt cùng đề ở phiếu lô (bộ máy bản 5)')
+    ap.add_argument('--title-by', default='', help='ai duyệt, ngày, nguồn phiếu (vd "Sếp, 2026-12-08, research/phieu-de-2026-12-08.md")')
     ap.add_argument('--skin', default='raumzeugen', help='bộ áo = kênh đích (docs/bo-ao.md); Sếp chỉ định khi chọn đề')
     a = ap.parse_args()
     if not re.fullmatch(r'[a-z0-9-]+', a.slug):
@@ -48,7 +50,8 @@ def main():
             t = f.read_text(encoding='utf-8')
             t = t.replace('{CODE}', code).replace('{SLUG}', a.slug).replace('{TOPIC}', a.topic).replace('{DATE}', rz.now()[:10])
             f.write_text(t, encoding='utf-8')
-    rz.set_status(ep, angle=a.angle, skin=a.skin, length_group=a.length_group, step='2-tu-lieu')
+    rz.set_status(ep, angle=a.angle, skin=a.skin, length_group=a.length_group, step='2-tu-lieu',
+                  **({'title_approved': a.title_approved, 'title_approved_by': a.title_by} if a.title_approved else {}))
     kho_add(code, a.topic, a.angle, a.skin)
     rz.log(ep, f'mở tập {code} ({a.topic}); Sếp chọn đề')
     print(ep)

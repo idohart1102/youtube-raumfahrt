@@ -20,7 +20,11 @@ Luật: hiến pháp; sổ tay A (A.1-A.11); `promise.md`; `docs/review-brief.md
    - `script_check.py` (core, đang khóa) vẫn đòi câu cũ: tới khi sửa, Opus ghi ngoại lệ cổng `script-machine` bằng `status.py override` kèm lý do; khi chấm `qc-script` truyền `--note` báo tiêu chí 7 đã đổi.
    - Độ dài: khoảng 130 chữ/phút (`docs/voice-konrad.md`). Số chữ theo bảng sổ tay A.4: tập 22-26 phút cần khoảng 2.550-3.100 chữ.
    - Kèm `script.vi.md`: bản lược tiếng Việt cho Sếp và MrBeast đọc, không chặn tiến độ.
-5. **Máy kiểm**: `script_check.py <mã>` phải ĐẠT trước khi gửi người chấm.
+5. **Máy kiểm**: `script_check.py <mã>` phải ĐẠT trước khi gửi người chấm. Từ E003 máy còn chặn: 6 phút đầu không có `[O-TON]` (sổ lỗi 43), kịch bản giống tập khác trong kho (chuỗi 5 chữ trùng trên 6% hoặc từ 3 câu dài trùng nguyên văn; luật 8).
+5b. **Bảng phủ tư liệu theo đoạn lời** (bộ máy bản 5, bước B4, bắt buộc từ E003 trước cổng kịch bản):
+   - `coverage.py <mã> --init` tạo `coverage.md`; Opus điền mỗi đoạn: mốc tư liệu (`F05 7:15-7:45; I02`), loại `đúng` / `đứng thay` / `thiếu`.
+   - Đoạn `thiếu`: rút hoặc viết lại đoạn lời ngay (không đợi tới lúc dựng; chương 8 E001 mất 4 giờ vì thiếu hình Hamilton). Đoạn `đứng thay`: lời không gán ngày cho hình.
+   - `coverage.py <mã> --review`: máy kiểm bảng rồi GPT 6.2 sol xem 3 khung mỗi mốc kèm lời đoạn đó (cổng `coverage`). Dòng SAI thì đổi mốc hoặc sửa lời, chạy lại. Kịch bản hoặc bảng đổi thì phải soi lại.
 6. **Cổng kịch bản (Neon High, tối đa 3 vòng)**: `gemini_run.py --role qc-script <mã>`.
    - Opus sửa gộp mọi lỗi trong một lượt rồi chạy lại.
    - Quá 3 vòng thì máy đặt `can_sep`, dừng và báo MrBeast.

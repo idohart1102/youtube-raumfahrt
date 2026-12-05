@@ -5,6 +5,9 @@ Ghi qa/script_check.md và một dòng cổng 'script-machine' vào qa/gates.jso
 LỖI chặn (phải sửa trước khi gửi Neon High): khuôn câu đối thủ, câu sáo cấm, xưng "Sie", đơn vị Mỹ, thiếu câu nói rõ
 câu báo AI (E001: thiếu câu nói rõ giọng tổng hợp/ảnh AI trong 90 giây đầu; từ E002: CÓ câu báo AI trong lời), xin đăng ký trong 2 phút đầu, mở bằng lời chào, [O-TON] chưa khai, độ dài lệch nhóm.
 Số đo (độ dài câu, câu hỏi, từ rẽ) chỉ để soát, không chấm điểm.
+Bộ máy bản 5 (từ E003, config script.v5_from): LỖI khi 6 phút đầu không có [O-TON] nào (sổ lỗi 43, cần 1-2 tiếng gốc
+hoặc lời nhân chứng sớm); so độ giống với kịch bản các tập khác trong episodes/ (luật 8, chống "nội dung hàng loạt"):
+LỖI khi trùng nguyên câu dài (≥ 8 chữ) từ 3 câu trở lên hoặc chuỗi 5 chữ trùng trên 6%; cảnh báo từ 3%.
 """
 import argparse
 import re
@@ -40,6 +43,33 @@ def sentences(text):
     return [s.strip() for s in re.split(r'(?<=[.!?…])\s+(?=[A-ZÄÖÜ„"0-9])', text) if s.strip()]
 
 
+def grams(sents, n=5):
+    toks = [rz.norm_word(w) for s in sents for w in s.split()]
+    toks = [w for w in toks if w]
+    return {tuple(toks[i:i + n]) for i in range(len(toks) - n + 1)}
+
+
+def similarity(ep, allsent):
+    """[(mã tập, tỉ lệ chuỗi 5 chữ của tập này có ở tập kia, các câu dài trùng nguyên văn)], giảm dần."""
+    mine = grams(allsent)
+    long_ = {rz.norm_word(s) and ' '.join(rz.norm_word(w) for w in s.split()) for s in allsent if len(s.split()) >= 8}
+    out = []
+    for other in sorted(rz.EPISODES.glob('E*')):
+        if other.resolve() == ep.resolve() or not (other / 'script.de.md').exists():
+            continue
+        try:
+            osc = rz.parse_script((other / 'script.de.md').read_text(encoding='utf-8'))
+        except Exception:  # noqa: BLE001
+            continue
+        osent = [x for ch in osc['chapters'] for it in ch['items'] if it['type'] == 'seg' for l in it['lines'] for x in sentences(rz.spoken(l))]
+        og = grams(osent)
+        olong = {' '.join(rz.norm_word(w) for w in s.split()) for s in osent if len(s.split()) >= 8}
+        share = len(mine & og) / max(len(mine), 1)
+        same = sorted(long_ & olong)
+        out.append((rz.code_of(other), share, same))
+    return sorted(out, key=lambda x: -x[1])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('episode')
@@ -54,6 +84,7 @@ def main():
 
     # thời gian ước theo số chữ (trước khi có giọng)
     t, first90, first120 = 0.0, [], []
+    oton_times = []
     allsent, chap_words = [], {}
     for ch in sc['chapters']:
         for it in ch['items']:
@@ -69,6 +100,7 @@ def main():
                     allsent += sentences(s)
                     chap_words[ch['id']] = chap_words.get(ch['id'], 0) + n
             elif it['type'] == 'oton':
+                oton_times.append(t)
                 if it['id'] not in oton:
                     errs.append(f"[O-TON {it['id']}] chưa khai trong oton.yaml")
                 else:
@@ -107,6 +139,23 @@ def main():
     ihr = len(re.findall(r'\b(ihr|euch|euer|eure[mnrs]?)\b', low))
     if ihr > 6:
         warns.append(f'gọi "ihr/euch" {ihr} lần; sổ tay khuyên 1-3 lần mỗi tập ')
+
+    # bộ máy bản 5: tiếng gốc trong 6 phút đầu; so độ giống với kịch bản các tập khác
+    m_ep = re.match(r'E(\d{3})', ep.name)
+    v5 = bool(m_ep) and int(m_ep.group(1)) >= int((rz.CFG.get('script') or {}).get('v5_from', 3))
+    early = [x for x in oton_times if x < 360]
+    if not early:
+        (errs if v5 else warns).append(f'6 phút đầu không có tiếng gốc [O-TON] nào (sổ lỗi 43: cần 1-2 tiếng gốc hoặc lời nhân chứng sớm); '
+                                       f'tiếng gốc đầu tiên ở {"phút " + format(oton_times[0] / 60, ".1f") if oton_times else "không có"}')
+    sim = similarity(ep, allsent)
+    for code, share, same in sim:
+        msg = f'giống kịch bản {code}: {share:.1%} chuỗi 5 chữ trùng, {len(same)} câu dài trùng nguyên văn' + (f' (vd "{same[0][:70]}")' if same else '')
+        if share > 0.06 or len(same) >= 3:
+            (errs if v5 else warns).append(msg + ' (luật 8: mỗi tập khác tập trước)')
+        elif share > 0.03 or same:
+            warns.append(msg)
+    rows.append('| Giống tập khác (5 chữ) | ' + (', '.join(f'{c} {sh:.1%}' for c, sh, _ in sim[:4]) or 'chưa có tập khác') + ' |')
+    rows.append(f'| Tiếng gốc trong 6 phút đầu | {len(early)} (mốc ước: {", ".join(format(x / 60, ".1f") for x in oton_times[:4]) or "không"} phút) |')
 
     st = rz.status(ep)
     grp = st.get('length_group') or ''

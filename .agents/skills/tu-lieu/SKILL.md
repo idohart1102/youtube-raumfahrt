@@ -26,3 +26,4 @@ Luật: hiến pháp Điều 3 mục 2, 3, 5; `docs/footage-sources.md`; sổ ta
 6. **Ảnh AI** chỉ khi thật sự không có tư liệu: khai trong `images.yaml` (kind, prompt, refs, facts, year) rồi `gen_images.py <mã>`.
    - Photoreal bắt buộc có ảnh tham chiếu thật. Ảnh tham chiếu là vật hoặc nơi liên quan; nếu đã có ảnh thật của đúng cảnh thì dùng ảnh thật.
    - Tiếp theo: `gpt_review.py asset <mã>`.
+- **Bộ máy bản 5**: kiểm ngay có video/ảnh hợp lệ của **nhân vật và sự kiện chính** (sổ lỗi 39). Bảng phủ tư liệu theo đoạn lời (`coverage.md`, GPT soi) làm sau nháp kịch bản, trước cổng kịch bản (skill `viet-kich-ban` bước 5b).

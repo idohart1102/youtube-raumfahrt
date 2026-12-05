@@ -7,6 +7,7 @@
   .venv/bin/python core/scripts/status.py dieu9 E001                 # tạo qa/dieu9.md (bảng kiểm hiến pháp Điều 9) để Opus điền
   .venv/bin/python core/scripts/status.py signoff E001               # chỉ Opus: kiểm đủ cổng + Điều 9, khóa sha bản cuối → bật cờ giao
   .venv/bin/python core/scripts/status.py resume E001 --reason "Sếp cho chạy tiếp"     # gỡ can_sep sau khi Sếp quyết
+  .venv/bin/python core/scripts/status.py metrics E001               # đo thời gian từng bước, lượt, lần dừng, chờ người, TTS, lượt model, tiền
   .venv/bin/python core/scripts/status.py policy E002                # tập đang dừng: mục nào của bảng soạn sẵn áp được
   .venv/bin/python core/scripts/status.py resume E002 --policy chuong-loi-nhe --reason "đã sửa ..."   # áp bảng, không hỏi MrBeast
 """
@@ -188,6 +189,10 @@ def cmd_vidiq(a):
         m = _re.findall(rf'^\| {_re.escape(p.name)}@{rz.file_sha(p, 10)} \| (\d+)', rows, _re.M)
         scores[p.name] = int(m[-1]) if m else None
     ok = all(v is not None and v >= 80 for v in scores.values()) and bool(scores)
+    st0 = rz.status(ep)  # sửa bộ đếm vidIQ (E001 ghi 0 dù chấm 3 lượt)
+    c0 = st0.get('cost') or {}
+    c0['vidiq_calls'] = int(c0.get('vidiq_calls') or 0) + 1
+    rz.set_status(ep, cost=c0)
     rz.gate_log(ep, 'thumbnail-vidiq', 'ĐẠT' if ok else 'KHÔNG ĐẠT', 'vidIQ (Sonnet)', rec, score=min([v for v in scores.values() if v] or [0]),
                 note=str(scores), in_sha=sigs.current(ep, 'thumbnail-vidiq'))
     print(scores, 'ĐẠT' if ok else 'chưa đạt (mọi thumbnail cần ≥ 80)')
@@ -223,6 +228,105 @@ def policy_check(ep, key, gate):
     if key in ('chuong-loi-nang-moi', 'chuong-thieu-tu-lieu') and (not sev or sev[0] == 0):
         return 'lượt chấm cuối không có lỗi nặng: dùng chuong-loi-nhe'
     return ''
+
+
+STEPS = [  # (bước, tiền tố cổng)
+    ('kich-ban', ('promise', 'facts', 'script-machine', 'script')),
+    ('thu-ten-giong', ('lexicon', 'voice-machine', 'voice')),
+    ('ke-hoach-canh-anh-ghep', ('plan-lint', 'sheet-run', 'asset')),
+    ('thumbnail-metadata', ('thumbnail', 'thumbnail-gpt', 'thumbnail-vidiq', 'meta')),
+    ('cham-chuong', ('chapter:',)),
+    ('ban-cuoi-chot', ('audio-master', 'render-check', 'final', 'vs-reference', 'package')),
+]
+
+
+def _ts(x):
+    import datetime as dt  # noqa: PLC0415
+    return dt.datetime.fromisoformat(x)
+
+
+def metrics(ep):
+    """Số đo một tập từ sổ cổng, nhật ký và lượt chạy model (bộ máy bản 5, đợt 1 phần 3). Không cần ghi tay."""
+    import json  # noqa: PLC0415
+    G = [g for g in rz.gates(ep) if not g['gate'].startswith('override:')]
+    logl = (ep / 'log.md').read_text(encoding='utf-8').splitlines() if (ep / 'log.md').exists() else []
+    lt = [(_ts(m.group(1)), m.group(2)) for l in logl if (m := re.match(r'^- (\d{4}-\d\d-\d\dT[\d:]+) (.*)', l))]
+    out = {'steps': {}, 'gates': {}}
+    for name, pre in STEPS:
+        gs = [g for g in G if any(g['gate'] == p or (p.endswith(':') and g['gate'].startswith(p)) for p in pre)]
+        if gs:
+            t0, t1 = _ts(gs[0]['ts']), _ts(gs[-1]['ts'])
+            out['steps'][name] = {'tu': gs[0]['ts'][11:16], 'den': gs[-1]['ts'][11:16], 'phut': round((t1 - t0).total_seconds() / 60),
+                                  'luot': len(gs), 'truot': sum(g['verdict'] == 'KHÔNG ĐẠT' for g in gs)}
+    for g in G:
+        k = 'chapter' if g['gate'].startswith('chapter:') else g['gate']
+        d = out['gates'].setdefault(k, {'luot': 0, 'truot': 0})
+        d['luot'] += 1
+        d['truot'] += g['verdict'] == 'KHÔNG ĐẠT'
+    chs = {}
+    for g in G:
+        if g['gate'].startswith('chapter:'):
+            c = chs.setdefault(g['gate'][8:], {'luot': 0, 'truot_luot_dau': None})
+            c['luot'] += 1
+            if c['truot_luot_dau'] is None:
+                c['truot_luot_dau'] = g['verdict'] == 'KHÔNG ĐẠT'
+    if chs:
+        out['chuong'] = {'so_chuong': len(chs), 'luot': sum(c['luot'] for c in chs.values()),
+                         'truot_luot_dau': sum(1 for c in chs.values() if c['truot_luot_dau']),
+                         'nhieu_nhat': max(chs.items(), key=lambda kv: kv[1]['luot'])[0]}
+    opened = next((t for t, x in lt if x.startswith('mở tập')), _ts(G[0]['ts']) if G else None)
+    done = next((t for t, x in lt if x.startswith('giao kho')), None)
+    if opened:
+        end = done or (_ts(G[-1]['ts']) if G else opened)
+        out['tong_phut'] = round((end - opened).total_seconds() / 60)
+        out['da_giao_kho'] = bool(done)
+    # dừng: mỗi lần gỡ cờ, thời gian chờ = từ lượt chấm KHÔNG ĐẠT/LỖI gần nhất trước đó tới lúc gỡ
+    stops = [(t, x) for t, x in lt if x.startswith('gỡ cờ dừng')]
+    waits = []
+    for t, x in stops:
+        prev = [_ts(g['ts']) for g in rz.gates(ep) if g['verdict'] in ('KHÔNG ĐẠT', 'LỖI') and _ts(g['ts']) <= t]
+        waits.append(round((t - max(prev)).total_seconds() / 60, 1) if prev else 0)
+    sep = [g for g in rz.gates(ep) if g['gate'].startswith('override:') and g.get('by') == rz.BY_SEP]
+    out['dung'] = {'go_co': len(stops), 'ap_bang': sum('áp bảng mục' in x for _, x in stops),
+                   'cho_nguoi': sum(1 for w in waits if w >= 5) + len(sep), 'phut_cho': round(sum(w for w in waits if w >= 5)),
+                   'ngoai_le_sep': len(sep)}
+    tts = sum(int(m.group(1)) for _, x in lt for m in [re.search(r'\((\d+) ký tự(?: TTS)?\)|(\d+) ký tự TTS', x)] if m and m.group(1))
+    tts += sum(int(m.group(1)) for _, x in lt for m in [re.search(r', (\d+) ký tự TTS', x)] if m)
+    runs = [json.loads(l) for l in (ep / 'qa' / 'gemini_runs.jsonl').read_text(encoding='utf-8').splitlines()] \
+        if (ep / 'qa' / 'gemini_runs.jsonl').exists() else []
+    gpt = (ep / 'qa' / 'gpt_review.jsonl').read_text(encoding='utf-8').splitlines() if (ep / 'qa' / 'gpt_review.jsonl').exists() else []
+    script_chars = 0
+    if (ep / 'script.de.md').exists():
+        sc = rz.parse_script((ep / 'script.de.md').read_text(encoding='utf-8'))
+        lex = rz.load_lexicon()
+        script_chars = sum(len(rz.tts_text(rz.seg_text(it), lex)) for ch in sc['chapters'] for it in ch['items'] if it['type'] == 'seg')
+    neon = sum(1 for r in runs if r.get('model') == rz.CFG['models']['gemini_high'])
+    out['dung_luong'] = {'tts_ky_tu': tts, 'tts_ky_tu_kich_ban': script_chars, 'tts_gap': round(tts / script_chars, 2) if script_chars else None,
+                         'gemini_luot': len(runs), 'gemini_phut': round(sum(r.get('secs') or 0 for r in runs) / 60),
+                         'neon_high_luot': neon, 'gpt_ban_ghi': len(gpt),
+                         'vidiq_luot': sum(1 for g in rz.gates(ep) if g['gate'] == 'thumbnail-vidiq'),
+                         'anh_ai': len(rz.load_yaml(ep / 'images.yaml') or {})}
+    price = rz.CFG.get('cost_unit') or {}
+    d = out['dung_luong']
+    parts = {'tts': (price.get('tts_usd_per_1k_chars'), d['tts_ky_tu'] / 1000), 'gemini': (price.get('gemini_usd_per_call'), d['gemini_luot']),
+             'gpt': (price.get('gpt_usd_per_record'), d['gpt_ban_ghi']), 'anh_ai': (price.get('image_usd'), d['anh_ai']),
+             'vidiq': (price.get('vidiq_usd_per_call'), d['vidiq_luot'])}
+    out['tien_usd'] = {k: (round(p * n, 2) if p is not None else None) for k, (p, n) in parts.items()}
+    known = [v for v in out['tien_usd'].values() if v is not None]
+    out['tien_usd']['tong_da_biet_gia'] = round(sum(known), 2) if known else None
+    return out
+
+
+def cmd_metrics(a):
+    ep = rz.episode_dir(a.episode)
+    m = metrics(ep)
+    if a.save:
+        rz.set_status(ep, metrics=m, time_min={k: v['phut'] for k, v in m['steps'].items()})
+    import yaml  # noqa: PLC0415
+    print(yaml.safe_dump(m, allow_unicode=True, sort_keys=False, width=140))
+    miss = [k for k, v in m.get('tien_usd', {}).items() if v is None and k != 'tong_da_biet_gia']
+    if miss:
+        print(f'chưa có giá đơn vị cho: {", ".join(miss)} (core/config.yaml cost_unit; MrBeast điền)')
 
 
 def cmd_policy(a):
@@ -270,6 +374,9 @@ def main():
     sub.add_parser('list')
     for n in ('show', 'dieu9', 'signoff', 'policy'):
         sub.add_parser(n).add_argument('episode')
+    p = sub.add_parser('metrics')
+    p.add_argument('episode')
+    p.add_argument('--save', action='store_true', help='ghi vào status.yaml (metrics, time_min)')
     p = sub.add_parser('override')
     p.add_argument('episode')
     p.add_argument('--gate', required=True)

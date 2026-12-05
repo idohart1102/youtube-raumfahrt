@@ -176,7 +176,7 @@ def allowed_by(gate: str):
         'script': [m['gemini_high']], 'voice': [m['gemini_high']], 'chapter': [m['gemini_high']], 'final': [m['gemini_high']],
         'facts': [m['gemini_med'], m['carbon']], 'promise': [m['gemini_med'], m['carbon']], 'package': [m['gemini_med'], m['carbon']],
         'thumbnail': [m['carbon']], 'asset': [m['gpt_review']], 'thumbnail-gpt': [m['gpt_review']],
-        'thumbnail-vidiq': ['vidIQ (Sonnet)'], 'vs-reference': [m['gemini_high']], 'lexicon': [m['gemini_high']],
+        'thumbnail-vidiq': ['vidIQ (Sonnet)'], 'vs-reference': [m['gemini_high']], 'lexicon': [m['gemini_high']], 'coverage': [m['gpt_review']], 'coverage-machine': ['coverage.py'],
     }.get(g, [])
 
 
