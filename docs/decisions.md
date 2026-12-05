@@ -162,6 +162,13 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   - Mọi việc Raumfahrt đi qua MrBeast; Sếp không mở phiên trực tiếp nữa. Agent dừng ở cổng nào thì báo MrBeast.
   - Đã sửa: `AGENTS.md` (mục "Ai điều phối, Sếp ở đâu", luật cứng 10), `docs/pipeline.md` mục 0, la bàn 1.9, `title-thumbnail-rules.md`, sổ tay, `qc-checklist.md`, hiến pháp mục 6 (báo MrBeast), các skill. Chuỗi báo lỗi trong `core/scripts` còn ghi "báo Sếp", sửa ở cửa sổ sửa code kế tiếp; hiểu là báo MrBeast.
 
+- 2026-12-05: **Sếp chốt bỏ câu nói rõ giọng tổng hợp trong video, từ E002** (qua MrBeast).
+  - Từ E002, lời đọc và chữ trên hình không nhắc giọng kể là giọng máy hoặc AI. E001 giữ nguyên câu đã có.
+  - Vẫn giữ: dòng minh bạch trong mô tả video, nhãn nội dung tổng hợp của YouTube khi đăng (ô tick lúc tải lên), nhãn "KI-Illustration" cho ảnh AI trông như thật. Tập có ảnh AI thì vẫn nói rõ có ảnh AI.
+  - Thay các dòng cũ: "Nói rõ giọng tổng hợp bằng lời" (2026-12-04) và hiến pháp 4.6 Điều 3 mục 9.
+  - Đã sửa: hiến pháp 4.7 (Điều 1 mục 3, Điều 3 mục 9, bảng Điều 9 dòng 9), `AGENTS.md` luật cứng 12, sổ tay 1.12, `qc-checklist.md`, `review-brief.md`, `pipeline.md`, skill `viet-kich-ban`.
+  - Chưa sửa (khóa code tới khi E001 signoff, ghi ở `episodes/E002_starfish-prime-1962/HANDOFF.md`): `core/scripts/script_check.py` (đang đòi câu này, lỗi chặn), `core/templates/episode/script.de.md`, `core/templates/briefs/qc-script.md` tiêu chí 7, `qc-final.md`. Tạm thời: Opus ghi ngoại lệ cổng `script-machine`, chấm `qc-script` kèm `--note`.
+
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library. Phải xong trước tập thật đầu tiên.
 - Logo và banner làm lại; tên các kênh 2-3 và bộ áo của chúng.

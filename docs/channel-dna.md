@@ -1,5 +1,5 @@
 # Hiến pháp kênh Raumzeugen
-Bản 4.6, Sếp chốt 2026-12-05 (4.3: bỏ chữ ghi AI trên hình; 4.4: độ dài 15-30 phút, mức chuẩn 22-26 phút; 4.5: nhãn nhỏ cho ảnh AI trông như thật, kho video cho nhiều kênh, Impressum ngoài quy trình; 4.6: ảnh AI bám tham chiếu thật, mỗi kênh một bộ áo). Bản này thay DNA 3.1 (bản cũ xem trong lịch sử Git).
+Bản 4.7, Sếp chốt 2026-12-05 (4.7: lời đọc và chữ trên hình không nhắc giọng tổng hợp, từ E002; 4.3: bỏ chữ ghi AI trên hình; 4.4: độ dài 15-30 phút, mức chuẩn 22-26 phút; 4.5: nhãn nhỏ cho ảnh AI trông như thật, kho video cho nhiều kênh, Impressum ngoài quy trình; 4.6: ảnh AI bám tham chiếu thật, mỗi kênh một bộ áo). Bản này thay DNA 3.1 (bản cũ xem trong lịch sử Git).
 
 Mọi việc của kênh tuân theo văn bản này: chọn đề, viết, dựng, đóng gói, đăng. Hiến pháp chỉ quy định **những gì kênh hứa và những gì không bao giờ được làm**. Còn **làm thế nào** thì để cho sáng tạo, có sổ tay tay nghề dẫn đường.
 
@@ -12,7 +12,7 @@ Mọi việc của kênh tuân theo văn bản này: chọn đề, viết, dựn
 ## Điều 2. Giá trị
 1. **Sự thật trên hết.** Một câu chuyện hay không bao giờ được đổi bằng một chi tiết sai.
 2. **Tôn trọng người đã khuất** và gia đình họ.
-3. **Minh bạch với khán giả**: cái gì là tư liệu, cái gì là minh họa, giọng nào là giọng tổng hợp, đều nói rõ.
+3. **Minh bạch với khán giả**: cái gì là tư liệu, cái gì là minh họa, đều nói rõ; việc dùng AI (giọng, ảnh) ghi trong mô tả và nhãn của YouTube.
 4. **Khác biệt, không sao chép.** Học tay nghề của người giỏi, nhưng mọi câu chữ và góc kể là của mình.
 5. **Dữ liệu dẫn đường, sáng tạo quyết định.** Số liệu cho biết người xem cần gì; cách kể là việc của mình.
 
@@ -31,7 +31,7 @@ Vi phạm một điều là không đăng. Các điều này tương ứng với
 6. **Đề dính Quốc xã** (V2, Peenemünde, von Braun) phải kể kèm phê phán rõ ràng.
 7. **Không giật tít sai sự thật.** Tiêu đề và thumbnail hứa gì thì video phải trả đúng (`docs/title-thumbnail-rules.md`).
 8. **Không chép đối thủ**: lời, tiêu đề, hình, thumbnail, bảng màu, khuôn câu đặc trưng của đối thủ. Ví dụ cụ thể được cập nhật ở sổ tay A.1 mục 7.
-9. **Minh bạch về AI**: luôn nói rõ cho khán giả biết giọng kể là giọng tổng hợp và có dùng ảnh AI. Trên hình chỉ có nhãn "KI-Illustration" cho ảnh AI trông như thật (mục 3); không có chữ báo giọng tổng hợp trên hình. Nói rõ bằng câu nói ở đầu tập và dòng trong mô tả video; bật nhãn nội dung tổng hợp của YouTube khi chính sách yêu cầu. Cách làm mặc định ở sổ tay A.4, B.1 và C.
+9. **Minh bạch về AI**: từ E002, lời đọc và chữ trên hình **không** nhắc giọng kể là giọng tổng hợp (Sếp chốt 2026-12-05; E001 giữ câu cũ). Việc dùng AI (giọng và ảnh) ghi bằng dòng trong mô tả video, và bật nhãn nội dung tổng hợp của YouTube khi đăng theo chính sách. Tập có ảnh AI thì vẫn nói rõ có ảnh AI; ảnh AI trông như thật có nhãn "KI-Illustration" (mục 3). Cách làm mặc định ở sổ tay A.4, B.1 và C.
 10. **Mỗi tập khác tập trước** ở câu chuyện, cách kể, hình ảnh. Mỗi tập có ít nhất một góc kể, nhân chứng hoặc tư liệu khác với các video tiếng Đức dẫn đầu cùng đề. Ghi điều đó trong nhật ký tập.
 11. **Đủ pháp lý về bản quyền**: ghi công giấy phép đầy đủ, tuân thủ luật bản quyền của YouTube. Impressum do Sếp xử lý ở cấp tài khoản kênh, nằm ngoài quy trình sản xuất (Sếp chốt 2026-12-04).
 
@@ -100,7 +100,7 @@ Mỗi tập điền bảng này vào nhật ký tập. Một ô "không" là ch�
 | 6 | Đề dính Quốc xã có phê phán rõ? (ghi "không áp dụng" nếu không dính) | |
 | 7 | Tiêu đề và thumbnail hứa gì, video đã trả đúng? | |
 | 8 | Không có câu, khuôn câu, hình, bảng màu chép của đối thủ? | |
-| 9 | Đã nói rõ giọng tổng hợp và ảnh AI bằng lời và trong mô tả? Ảnh AI trông như thật có nhãn "KI-Illustration"? | |
+| 9 | Mô tả có dòng minh bạch AI (giọng tổng hợp, ảnh AI nếu có)? Lời và hình không nhắc giọng tổng hợp (từ E002)? Ảnh AI (nếu có) được nói rõ và ảnh trông như thật có nhãn "KI-Illustration"? | |
 | 10 | Tập này khác tập trước, và có ít nhất một góc kể, nhân chứng hoặc tư liệu khác với các video tiếng Đức dẫn đầu cùng đề (ghi trong nhật ký)? | |
 | 11 | Gói đăng đủ (video, thumbnail, metadata trung lập kênh, bảng nguồn, phụ đề) và đã ghi vào sổ kho? | |
 

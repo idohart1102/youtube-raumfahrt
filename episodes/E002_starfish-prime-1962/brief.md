@@ -47,4 +47,4 @@
 - Đương lượng: "1,4 Megatonnen" kèm so sánh đời thường có nguồn: khoảng 100 lần quả bom Hiroshima (F36).
 - Không phô cảnh nấm hạt nhân. Không hù dọa ("Erde in Gefahr").
 - Phần tin 2026 chỉ nói điều nguồn đã nói, ghi rõ "laut Berichten" (theo các bài báo) và "Moskau weist das zurück" (Moskva bác bỏ).
-- Không dùng ảnh AI (Điều 3 mục 9: câu nói rõ chỉ cần nói giọng tổng hợp).
+- Không dùng ảnh AI. Không có câu nói rõ giọng tổng hợp trong lời (Sếp chốt 2026-12-05, hiến pháp 4.7 Điều 3 mục 9); minh bạch ở mô tả và nhãn YouTube.

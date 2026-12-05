@@ -7,7 +7,7 @@
 - Cách 1.450 km, một tên lửa vừa rời một hòn đảo nhỏ, mang đầu đạn 1,4 megaton (khoảng 90 lần quả bom Hiroshima), để nổ ở độ cao 400 km, ngoài vũ trụ.
 - Ngày hôm sau, ở Florida, một vệ tinh nhỏ sẽ phóng. Không ai trên sân thượng biết hai chuyện này dính vào nhau.
 - Nhảy sang cuối tháng 11/2026: theo báo chí, tình báo phương Tây cảnh báo Nga có thể đưa vệ tinh mang đầu đạn hạt nhân lên quỹ đạo; Moskva bác bỏ. Câu hỏi "vũ khí hạt nhân nổ ngoài vũ trụ thì sao?" không cần tính toán, vì nó đã xảy ra rồi.
-- Câu nói rõ: giọng đọc là giọng tổng hợp, hình đều từ kho lưu trữ, mọi con số đều có nguồn.
+- Lời nhắn ngắn: hình đều từ kho lưu trữ, mọi con số đều có nguồn (không nhắc giọng tổng hợp, Sếp chốt 2026-12-05).
 
 **Chương 1. Hết thời ngừng thử**
 - 8/1961 Liên Xô tuyên bố thử hạt nhân trở lại, sau 3 năm các cường quốc tạm ngừng. 30/10/1961 Liên Xô thử Tsar Bomba 50 megaton.

@@ -13,7 +13,7 @@
   - Kết: Telstar vẫn còn trên quỹ đạo.
 - Điều mới của tập: ba lần hỏng và plutonium trên đảo Johnston; Telstar phóng đúng hôm sau, mang hình Kennedy sang châu Âu rồi chết vì chính vụ thử; ánh sáng tới New Zealand (vợ chồng Neff); phép thử K-3 trên Kazakhstan; đường nối tới Điều IV của Hiệp ước Không gian 1967 và tin 11/2026.
 - Lời hứa của tiêu đề (promise.md): 400 km, 1,4 Megatonnen và tháng 7/1962 trong 60 giây đầu; "điều Starfish cho thấy" trả ở ch03-ch04 (khoảng 25-50%), tóm ba bài học ở cuối ch04.
-- Không dùng ảnh AI; câu nói rõ chỉ nói giọng tổng hợp.
+- Không dùng ảnh AI. Không có câu nói rõ giọng tổng hợp (Sếp chốt 2026-12-05, từ E002); minh bạch ở mô tả và nhãn YouTube.
 - Thí nghiệm (hiến pháp Điều 6): không.
 
 ---
@@ -44,7 +44,6 @@ Die Antwort muss niemand berechnen.
 Denn es ist schon einmal passiert, in dieser Nacht im Juli 1962.
 
 Ein kurzer Hinweis, bevor wir zurückgehen.
-Die Erzählstimme in diesem Film ist synthetisch erzeugt.
 Alle Bilder stammen aus historischen Archiven, vor allem aus Filmen der US-Regierung von damals.
 Und jede Zahl, die ihr hört, hat eine Quelle.
 

@@ -80,11 +80,11 @@
 9. **GitHub chỉ chứa hệ thống, cấu hình, tài liệu.** Media, tư liệu tải về và thành phẩm để ở máy hoặc trên Drive (đã gitignore).
 10. **Đổi `docs/channel-dna.md`, `docs/card-rules.md`, `docs/title-thumbnail-rules.md` hoặc quyết định trong `docs/decisions.md` phải hỏi MrBeast** (MrBeast quyết thay Sếp từ 2026-12-05). Agent không tự đổi.
 11. **Dữ kiện có nguồn, không chép đối thủ.** Mọi lời trích có nguồn trong `facts.md`. Không chép câu và khuôn câu đặc trưng của đối thủ (hiến pháp Điều 3 mục 1 và 8). Kịch bản qua bước kiểm ở `craft-playbook.md` A.1 trước khi chạy TTS.
-12. **Minh bạch về AI**: luôn nói rõ giọng kể là giọng tổng hợp và có dùng ảnh AI, bằng câu nói ở đầu tập và dòng trong mô tả; bật nhãn YouTube khi chính sách yêu cầu. **Trên hình chỉ có nhãn nhỏ "KI-Illustration" cho ảnh AI trông như thật; thumbnail không nhãn** (hiến pháp Điều 3 mục 9, Sếp chốt 2026-12-04).
+12. **Minh bạch về AI**: từ E002, lời đọc và chữ trên hình **không** nhắc giọng kể là giọng tổng hợp (Sếp chốt 2026-12-05; E001 giữ nguyên). Việc dùng AI ghi trong mô tả video và bằng nhãn nội dung tổng hợp của YouTube khi đăng; tập có ảnh AI thì vẫn nói rõ có ảnh AI. **Trên hình chỉ có nhãn nhỏ "KI-Illustration" cho ảnh AI trông như thật; thumbnail không nhãn** (hiến pháp Điều 3 mục 9, Sếp chốt 2026-12-04).
 
 ## Tài liệu
 - **Luật**:
-  - `docs/channel-dna.md`: **hiến pháp kênh** (bản 4.6). Căn cứ ở `research/niche-dna-2026-12-04/`.
+  - `docs/channel-dna.md`: **hiến pháp kênh** (bản 4.7). Căn cứ ở `research/niche-dna-2026-12-04/`.
   - `docs/title-thumbnail-rules.md`: tiêu đề và thumbnail (v4.5, Sếp duyệt 2026-12-05). Dữ liệu ở `research/packaging-2026-12-04/`.
   - `docs/card-rules.md`: thẻ trên hình.
 - **Tay nghề và hướng đề**:

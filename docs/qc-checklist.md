@@ -17,7 +17,7 @@ Thang trừ chung, áp ở mọi bảng dưới:
 | Đạo đức: tôn trọng người chết; phê phán khi dính Quốc xã | 10 |
 | Tiếng Đức tự nhiên, đọc thành tiếng trôi chảy | 20 |
 | Điều mới so với video tiếng Đức cùng đề | 10 |
-| Câu nói rõ giọng tổng hợp và ảnh AI tự nhiên | 5 |
+| Lời đọc không nhắc giọng tổng hợp (từ E002); tập có ảnh AI thì câu nói rõ ảnh AI tự nhiên | 5 |
 
 ## Giọng (Neon High, tối đa 2 vòng)
 | Mục | Điểm |

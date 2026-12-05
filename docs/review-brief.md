@@ -34,7 +34,7 @@ Người chấm là phiên mới, không làm ra nội dung đang chấm. Chỉ 
 9. **Thumbnail** không cần nhãn AI (luật kênh), nhưng vẫn phải đúng thời đại và đúng vật.
 
 ## Kịch bản
-Người chấm: Neon High. Máy đã kiểm khuôn câu cấm, xưng "Sie", đơn vị, câu nói rõ giọng tổng hợp ở `qa/script_check.md`. Người chấm soi phần máy không thẩm được:
+Người chấm: Neon High. Máy đã kiểm khuôn câu cấm, xưng "Sie", đơn vị ở `qa/script_check.md`. Từ E002 lời đọc **không** được nhắc giọng tổng hợp (Sếp chốt 2026-12-05); thấy câu đó thì ghi lỗi. Người chấm soi phần máy không thẩm được:
 - Dữ kiện khớp `facts.md`.
 - Lời hứa của tiêu đề (`promise.md`) được trả trước mốc 75%.
 - Không lặp chương.

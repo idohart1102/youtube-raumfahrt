@@ -1,5 +1,5 @@
 # Sổ tay tay nghề Raumzeugen
-Bản 1.11, 2026-12-05. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
+Bản 1.12, 2026-12-05. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
 
 Cách dùng:
 - Mọi điều ở đây là **mặc định**. Làm khác thì theo **Điều 6 của hiến pháp**: có bằng chứng, hoặc khai báo thí nghiệm.
@@ -29,7 +29,7 @@ Ký hiệu độ tin: **[D]** nhiều kênh, **[S]** tín hiệu mỏng, **[T]**
 1. Không xin đăng ký, like, bấm chuông trong lời đọc ở 2 phút đầu. **[S]** Bản chép thua 3k xin đăng ký ở 1:21.
 2. Xưng hô:
    - Mặc định kể ngôi thứ ba.
-   - Gọi thẳng người xem bằng "ihr" (các bạn) 1-3 lần mỗi tập, gồm cả câu nói rõ giọng tổng hợp.
+   - Gọi thẳng người xem bằng "ihr" (các bạn) 1-3 lần mỗi tập.
    - Không xưng "Sie" (ngài). **[D]** 10/10 video thắng không xưng "Sie".
 3. Không lặp chương, không kể cùng một chuyện hai lần. **[S]**
 4. Bản địa hóa: hệ mét, °C, km/h, tên riêng đọc đúng (thử TTS trước).
@@ -113,7 +113,7 @@ Viết thang câu hỏi trước khi viết lời, ghi ở đầu kịch bản.
 | Mốc | % (phút ở bản 27) | Việc phải có | Căn cứ |
 |---|---|---|---|
 | Mở giữa cảnh | 0-3% (0:00-0:50) | Präsens. Một con số hoặc khoảnh khắc gây sốc. Nơi chốn, người hoặc vật trung tâm. **Cài chi tiết #1** | Challenger: "73 giây", cài ngày của bản ghi nhớ (2%). Nhện: 47 giây |
-| Đảo khung, câu hỏi lớn, câu nói rõ giọng tổng hợp | 3-8% (0:50-2:10) | Chuyển sang người và lý do đứng sau. Nêu câu hỏi lớn, hoặc 3 câu hỏi tập sẽ trả lời. Kết đoạn bằng 1 câu nói rõ giọng tổng hợp, viết mới cho mỗi tập | Nhện ở khoảng 13%. Apollo đưa ra 5 câu hỏi trong 2 phút đầu |
+| Đảo khung, câu hỏi lớn | 3-8% (0:50-2:10) | Chuyển sang người và lý do đứng sau. Nêu câu hỏi lớn, hoặc 3 câu hỏi tập sẽ trả lời. **Không** có câu nói rõ giọng tổng hợp (từ E002, Sếp chốt 2026-12-05) | Nhện ở khoảng 13%. Apollo đưa ra 5 câu hỏi trong 2 phút đầu |
 | Con người và bối cảnh | 8-22% (2:10-6:00) | 1-3 nhân vật, mỗi người một chi tiết đời thường. **Cài chi tiết #2** | Challenger: tổ bay, mỗi người một chi tiết, cài "ô cửa sổ" (14%) |
 | Đơn vị 1: biến cố hoặc diễn biến chính | 22-37% (6:00-10:00) | Kể theo từng giây, từng bước. Cơ chế (so sánh đời thường) chen vào nơi cần. Kết bằng **kết thúc giả** hoặc một câu hỏi mới | Challenger: vụ nổ ở 31%; vòng chữ O "phồng như quả bóng" |
 | Đơn vị 2: điều tra, hồi tưởng | 37-63% (10:00-17:00) | Lần theo những cảnh báo và quyết định. Chương DACH (nếu có thật, khoảng 2 phút) chen đúng chỗ. **Trả cài #1**. Kết bằng một kết thúc giả mở sang đỉnh | Challenger trả ngày của bản ghi nhớ ở 54%; Spacelab D1, Oberpfaffenhofen |
@@ -125,7 +125,7 @@ Viết thang câu hỏi trước khi viết lời, ghi ở đầu kịch bản.
 
 **Hook: hai cách mặc định.**
 - **Ngắn** (30-60 giây): mở giữa cảnh, kết bằng một nhận định hoặc lời hứa. Hợp với đề một sự kiện. Challenger 37 giây, Nhện 47 giây.
-- **Dài** (95-140 giây): liệt kê nhiều điều lạ rồi đưa 3-5 câu hỏi. Hợp với đề lớn nhiều tầng như Apollo. **[S]** Video Apollo thắng của Kosmos Archiv có hook 95-135 giây. Khi dùng hook dài, mốc "đảo khung" dời tới khoảng 2:20-3:00 và câu nói rõ giọng tổng hợp vẫn phải xong trước 3:00.
+- **Dài** (95-140 giây): liệt kê nhiều điều lạ rồi đưa 3-5 câu hỏi. Hợp với đề lớn nhiều tầng như Apollo. **[S]** Video Apollo thắng của Kosmos Archiv có hook 95-135 giây. Khi dùng hook dài, mốc "đảo khung" dời tới khoảng 2:20-3:00.
 
 **Móc hiện tại.** **[D]** 8/10 video thắng có một trong các móc sau:
 - Mốc kỷ niệm.
@@ -184,7 +184,7 @@ Chạy script đo trên kịch bản tiếng Đức, ghi kết quả vào nhật
 - Số dấu "?", số câu có chứa "doch / aber / allerdings / jedoch / sondern" trên mỗi phút. Người viết tự đánh dấu thêm `[RẼ]` cho cú rẽ không có từ khóa.
 - Có xưng "Sie" không. Có câu sáo hay khuôn cấm (A.1 mục 7-8) không.
 - Có đơn vị Mỹ không: "Meilen", "Fuß", "Zoll", "Fahrenheit", "Pfund" (dặm, feet, inch, độ F, pound). Có thì đổi sang hệ mét.
-- Có câu nói rõ giọng tổng hợp và ảnh AI ở đầu tập (hiến pháp Điều 3 mục 9) không.
+- Không có câu nhắc giọng tổng hợp trong lời đọc (từ E002, hiến pháp Điều 3 mục 9). Tập có ảnh AI thì có câu nói rõ ảnh AI ở đầu tập.
 - Lặp chương, và lời hứa của tiêu đề đã được trả trước 75% chưa. Hai mục này kiểm trên toàn kịch bản.
 
 ### A.10 Viết về cái chết và đề dính Quốc xã
@@ -246,7 +246,7 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 - **Phụ đề tiếng gốc**: chữ trắng, nền đen mờ, giữa phía dưới. Lần đầu xuất hiện ghi tên người nói và năm.
 - **Góc dưới trái** có thể có cùng lúc nhãn "Symbolbild", nhãn thời điểm và thẻ hạng B. Khung dựng xếp chồng: nhãn sát mép, thẻ đặt phía trên nhãn. Đang có phụ đề tiếng gốc thì nhãn chuyển lên góc trên trái.
 - **Nhãn trên ảnh tư liệu**: chữ nhỏ IBM Plex Mono ở góc dưới trái khi ảnh chụp ở thời điểm khác lời đang kể (ví dụ "Foto: 17. April 1970" trên ảnh khoang dịch vụ hỏng, khi lời đang kể vụ nổ ngày 13).
-- **Không có chữ báo giọng tổng hợp trên hình** (Sếp chốt 2026-12-04). Nói rõ giọng tổng hợp bằng câu nói ở đầu tập và trong mô tả.
+- **Không có chữ báo giọng tổng hợp trên hình** (Sếp chốt 2026-12-04). Từ E002 lời đọc cũng không nhắc (Sếp chốt 2026-12-05); chỉ ghi trong mô tả và nhãn YouTube.
 - **Màu và font theo bộ áo của kênh** (`docs/bo-ao.md`). Nghĩa của màu thì giữ chung cho mọi bộ áo: một màu thông tin, một màu nguy hiểm/sai/cái chết, chữ sáng trên nền tối. Hai mục dưới là của **bộ áo raumzeugen**.
 - **Màu** (bộ áo raumzeugen): nền `#05080f`; xanh băng `#8fd3ff` cho thông tin; đỏ `#ff5a4f` cho nguy hiểm hoặc sai; trắng `#e9eef5`.
 - **Font trong video** (bộ áo raumzeugen; Google Fonts, giấy phép OFL, dùng thương mại được, đủ chữ Đức ä ö ü ß và ngoặc kép „…“; Sếp chốt 2026-12-04):
@@ -381,7 +381,7 @@ Luật cho mô tả:
    - Chương chứa cú lật thì đặt tên trung tính, không lộ.
    - **[S]** Chỉ 14/54 video có chương. Đây là điểm khác biệt rẻ.
 5. **Quellen và Bild- und Tonmaterial bắt buộc** (hiến pháp Điều 3 mục 1, 2, 11). **[S]** Chỉ 19/54 video có mục nguồn rõ.
-6. **Transparenz bắt buộc** (hiến pháp Điều 3 mục 9): luôn nói rõ giọng tổng hợp. Thêm câu về ảnh AI khi tập có dùng. Khi đăng, kiểm mục "Veränderte oder synthetische Inhalte" (nội dung bị chỉnh sửa hoặc tổng hợp) trong YouTube Studio và bật nếu chính sách hiện hành yêu cầu.
+6. **Transparenz bắt buộc** (hiến pháp Điều 3 mục 9): mô tả luôn nói rõ giọng tổng hợp (lời đọc thì không nhắc, từ E002). Thêm câu về ảnh AI khi tập có dùng. Khi đăng, kiểm mục "Veränderte oder synthetische Inhalte" (nội dung bị chỉnh sửa hoặc tổng hợp) trong YouTube Studio và bật nếu chính sách hiện hành yêu cầu.
 7. **Mô tả trung lập về kênh** (hiến pháp Điều 7a): bản trong kho không có tên kênh. Câu mời đăng ký, tag tên kênh, link riêng của kênh (Impressum nếu kênh có) do người đăng gắn vào chỗ `[KANAL]`.
 8. **Đề thảm họa hoặc dính Quốc xã**: tránh từ ngữ gây sốc trong mô tả và tag (ví dụ tả thi thể, "KZ" hay "SS" làm từ khóa) để giảm rủi ro bị giới hạn quảng cáo. Nói sự thật bằng lời trung tính ("Unglück", "Zwangsarbeit").
 9. Lời mời đăng ký 1 câu, đặt cuối, dùng câu đã duyệt ở `channel-page.md`. Không hứa lịch đăng cố định khi chưa chạy ổn định.
@@ -547,6 +547,7 @@ Chạy script trên bản mô tả và danh sách tag, ghi kết quả vào nh�
 | 2026-12-04 | Test Apollo 13 (58 giây, 3 bản) | Sa bàn, tiếng gốc, nhạc tự hạ và tắt đúng lúc, SFX gắn cảnh | Dễ hiểu và giữ chân hơn bản chỉ có tư liệu và nhạc | Gemini so cạnh nhau: B 8,5 / A 7,0 / C 5,5; chấm riêng gần như ngang nhau | Sếp duyệt B làm mặc định (B.1-B.3) |
 
 ## Lịch sử sổ tay
+- 1.12 (2026-12-05): Sếp chốt: từ E002 lời đọc và chữ trên hình không nhắc giọng tổng hợp (A.1, A.4, A.9, B.1, C mục 6); minh bạch chỉ ở mô tả và nhãn YouTube; ảnh AI vẫn nói rõ khi có.
 - 1.11 (2026-12-05): khớp tầng thực thi và các quyết định Sếp ngày 2026-12-05: giọng `eleven_multilingual_v2` (`docs/voice-konrad.md`); ảnh AI bám tham chiếu thật; hết credit vidIQ thì nhắn Sếp nâng gói; bản lược tiếng Việt không chặn; D trỏ `docs/pipeline.md`; kho lên Drive, giữ máy 12 giờ.
 - 1.10 (2026-12-04): khớp bộ máy bản 4 sau tổng rà soát: GPT 6.2 sol soi hình, các cổng Neon High, `status.yaml`; A.9 thêm kiểm câu nói rõ giọng tổng hợp; nhãn AI 24 px; màn hình kết gắn lúc đăng.
 - 1.9 (2026-12-04): theo quyết định của Sếp sau rà soát tổng thể:
