@@ -6,9 +6,9 @@ angle: 'Chuỗi rủi ro không có xuồng cứu sinh: mọi thứ dựa vào m
 skin: raumzeugen
 length_group: 15-20
 created: '2026-12-05'
-step: 4c-anh-ghep
-can_sep: false
-can_sep_reason: ''
+step: 4a-giong
+can_sep: true
+can_sep_reason: voice quá trần 7 lượt chấm
 duration_s: 1073.233333
 video_ratio: 0.808
 ai_images:
@@ -22,18 +22,18 @@ full_rerender: 0
 time_min: {}
 tokens_claude: null
 cost:
-  tts_chars: 26303
+  tts_chars: 30219
   images: 4
   vidiq_calls: 0
   gpt_calls: 11
-  gemini_calls: 25
+  gemini_calls: 34
 drive_link: ''
 purge_at: ''
 channel: ''
 published: ''
-updated: '2026-12-05T10:16:27'
+updated: '2026-12-05T11:42:41'
 est_minutes: 18.5
-voice_match: 0.9892
+voice_match: 0.9888
 cap_bonus:
-  voice: 3
+  voice: 5
   sheet: 3

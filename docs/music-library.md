@@ -23,5 +23,5 @@ Nguồn đã chốt: **YouTube Audio Library**, loại "Attribution not required
   - Không dùng Pixabay cho tập thật vì rủi ro Content ID.
 
 ## Trạng thái
-- Thư viện **chưa có bài nào**. Đây là việc phải làm trước tập thật đầu tiên. Bản thử chỉ dùng nhạc Pixabay để kiểm máy, không dùng cho tập thật.
-- Chờ Sếp: chuyển Chrome sang một tài khoản đã có kênh, hoặc cho tạo kênh trên tài khoản hiện tại.
+- 2026-12-05: bộ đầu tiên **9 bài** đã tải từ YouTube Audio Library (loại "Attribution not required") bằng tài khoản Google của Sếp có kênh (không phải kênh Raumzeugen). Sổ bài kèm giấy phép từng bài ở `index.md` trong thư mục thư viện. E001 đã trộn bằng bộ này.
+- Còn thiếu so với quy mô 40-60 bài: tải thêm dần khi tập sau cần cảm xúc chưa có. Chưa sao lưu lên Drive `Nhạc`.

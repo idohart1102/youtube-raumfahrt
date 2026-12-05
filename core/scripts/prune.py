@@ -1,0 +1,167 @@
+"""Dọn ngay media bị loại của một tập (luật cứng 13 trong AGENTS.md, Sếp duyệt 2026-12-05), để không tràn ổ.
+
+  .venv/bin/python core/scripts/prune.py E001            # chạy thử: in danh sách sẽ xóa và tổng dung lượng, không xóa gì
+  .venv/bin/python core/scripts/prune.py E001 --apply    # xóa thật; ghi từng file vào episodes/<mã>/log.md TRƯỚC khi xóa
+
+Chỉ xóa thứ đã bị loại VÀ đã có bản thay, không còn được kế hoạch hiện tại dùng:
+1. `chunk-cu`: đoạn render cũ build/chunks/<cảnh>__<mode>_<băm>.mp4 khi cảnh đó đã có đoạn đúng băm hiện tại
+   (bản thay đã render). Đoạn đúng băm hiện tại (cache cảnh đang dùng) không bao giờ bị xóa.
+2. `clip-bo`: clip đã cắt build/public/clips/<cảnh>.* của cảnh không còn trong kế hoạch (build/episode.json).
+3. `tu-lieu-loai`: tư liệu trong footage.yaml có ô `rejected:` (lý do loại) và không còn ai dùng
+   (edl.json, oton.yaml, images.yaml refs). Dòng trong footage.yaml GIỮ NGUYÊN, máy ghi thêm `deleted:` để không tải lại.
+4. `anh-ai-loai`: ảnh AI trong images.yaml có ô `rejected:` và không còn trong edl.json. Dòng giữ, ghi `deleted:`.
+5. `giong-thua`: voice/<đoạn>.mp3 của đoạn không còn trong script.de.md. Chỉ khi cổng giọng ĐẠT ở bản hiện tại.
+6. `ban-sao-cham`: bản sao hình/tiếng gửi người chấm trong qa/runs/*/ (kết quả chấm đã ghi ở qa/ và gates.jsonl;
+   bản gốc vẫn còn). File chữ trong qa/runs giữ nguyên.
+
+Không bao giờ đụng: cache cảnh đang dùng, qa/chapters (bản đang chấm), build/audio, media/raw đang dùng hoặc chưa có
+ô `rejected`, thư viện nhạc chung, file của tập khác, thứ ngoài thư mục tập. Tư liệu tải về nhưng chưa khai trong
+footage.yaml chỉ được liệt kê để Opus quyết (khai rồi đánh `rejected` thì lần sau mới xóa).
+Luật xóa 12 giờ sau giao kho (`deliver.py --purge-due`) giữ nguyên.
+"""
+import argparse
+import datetime as dt
+import json
+import re
+import sys
+from pathlib import Path
+
+import rz
+import sigs
+
+MEDIA = {'.mp4', '.mov', '.webm', '.mp3', '.wav', '.m4a', '.png', '.jpg', '.jpeg', '.webp', '.f32'}
+
+
+def size(p: Path) -> int:
+    return p.stat().st_size if p.exists() else 0
+
+
+def used_ids(ep: Path) -> set:
+    """Mọi mã nguồn (F01, I03, A02, ai01...) còn được edl.json, oton.yaml, images.yaml (refs) dùng."""
+    txt = (ep / 'edl.json').read_text(encoding='utf-8') if (ep / 'edl.json').exists() else ''
+    ids = set(re.findall(r'"(?:src|img)"\s*:\s*"([A-Za-z]+\d+)"', txt))
+    o = rz.load_yaml(ep / 'oton.yaml')
+    ids |= set(re.findall(r'\b([AF]\d{2})\b', json.dumps(o, ensure_ascii=False)))
+    return ids
+
+
+def candidates(ep: Path):
+    out, notes = [], []
+    # 1-2. chunk cũ và clip của cảnh đã bỏ
+    epi = rz.load_json(ep / 'build' / 'episode.json')
+    if epi:
+        import render  # noqa: PLC0415  (chỉ đọc kế hoạch, không render)
+        keep = set()
+        for mode in ('final', 'draft'):
+            plan, _ = render.plan_chunks(ep, epi, mode)
+            keep |= {Path(c['out']).name for c in plan}
+        have = {p.name for p in (ep / 'build' / 'chunks').glob('*.mp4')}
+        cur_ok = {n.split('__')[0] + '__' + n.split('__')[1].split('_')[0] for n in keep & have}
+        for p in sorted((ep / 'build' / 'chunks').glob('*.mp4')):
+            if p.name in keep:
+                continue
+            sid, rest = p.name.split('__', 1)
+            mode = rest.split('_')[0]
+            if f'{sid}__{mode}' in cur_ok:
+                out.append(('chunk-cu', p, f'cảnh {sid} đã có đoạn {mode} đúng băm hiện tại'))
+            elif sid not in {s['id'] for s in epi['scenes']}:
+                out.append(('chunk-cu', p, f'cảnh {sid} không còn trong kế hoạch'))
+        scene_ids = {s['id'] for s in epi['scenes']}
+        for p in sorted((ep / 'build' / 'public' / 'clips').glob('*')):
+            if p.stem not in scene_ids and p.suffix.lower() in MEDIA | {'.json'}:
+                out.append(('clip-bo', p, f'cảnh {p.stem} không còn trong kế hoạch'))
+    else:
+        notes.append('chưa có build/episode.json: bỏ qua chunk và clip')
+
+    used = used_ids(ep)
+    # 3. tư liệu bị loại
+    foot = rz.load_yaml(ep / 'footage.yaml')
+    imgs = rz.load_yaml(ep / 'images.yaml')
+    refs = {r for v in imgs.values() if isinstance(v, dict) for r in (v.get('refs') or [])}
+    for k, f in foot.items():
+        if not isinstance(f, dict) or not f.get('rejected') or f.get('deleted'):
+            continue
+        p = ep / f.get('file', '')
+        if k in used or f.get('file') in refs:
+            notes.append(f'{k} có ô rejected nhưng vẫn đang được dùng: KHÔNG xóa, kiểm lại')
+            continue
+        if p.is_file():
+            out.append(('tu-lieu-loai', p, f"{k}: {f['rejected']} | nguồn {f.get('url', '?')}"))
+    declared = {Path(f.get('file', '')).name for f in foot.values() if isinstance(f, dict)}
+    for p in sorted((ep / 'media' / 'raw').glob('*')):
+        if p.is_file() and p.name not in declared:
+            notes.append(f'chưa khai trong footage.yaml, không xóa: {p.name} ({size(p) / 1e9:.2f} GB)')
+    # 4. ảnh AI bị loại
+    for k, v in imgs.items():
+        if not isinstance(v, dict) or not v.get('rejected') or v.get('deleted'):
+            continue
+        if k in used:
+            notes.append(f'{k} có ô rejected nhưng vẫn trong edl: KHÔNG xóa')
+            continue
+        for p in sorted((ep / 'media' / 'img').glob(f'{k}*')):
+            out.append(('anh-ai-loai', p, f"{k}: {v['rejected']}"))
+    # 5. giọng thừa
+    sc = rz.parse_script((ep / 'script.de.md').read_text(encoding='utf-8')) if (ep / 'script.de.md').exists() else None
+    if sc:
+        segs = {it['id'] for ch in sc['chapters'] for it in ch['items'] if it['type'] == 'seg'}
+        extra = [p for p in sorted((ep / 'voice').glob('*.mp3')) if p.stem not in segs]
+        if extra:
+            ok, why = sigs.state(ep, 'voice')
+            if ok:
+                out += [('giong-thua', p, f'đoạn {p.stem} không còn trong script.de.md') for p in extra]
+            else:
+                notes.append(f'{len(extra)} đoạn giọng thừa, chờ cổng giọng ĐẠT mới xóa ({why})')
+    # 6. bản sao gửi người chấm
+    for p in sorted((ep / 'qa' / 'runs').glob('*/*')):
+        if p.is_file() and p.suffix.lower() in MEDIA:
+            out.append(('ban-sao-cham', p, f'bản sao gửi người chấm ({p.parent.name}); bản gốc còn'))
+    return out, notes
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('episode')
+    ap.add_argument('--apply', action='store_true', help='xóa thật (mặc định chỉ in danh sách)')
+    a = ap.parse_args()
+    ep = rz.episode_dir(a.episode)
+    items, notes = candidates(ep)
+    for p in items:
+        assert ep in p[1].resolve().parents, p  # không bao giờ ra ngoài thư mục tập
+    tot = sum(size(p) for _, p, _ in items)
+    by = {}
+    for kind, p, _ in items:
+        n, s = by.get(kind, (0, 0))
+        by[kind] = (n + 1, s + size(p))
+    print(f"{'XÓA' if a.apply else 'CHẠY THỬ'} {ep.name}: {len(items)} file, {tot / 1e9:.2f} GB")
+    for k, (n, s) in by.items():
+        print(f'  {k}: {n} file, {s / 1e9:.2f} GB')
+    for x in notes:
+        print(f'  ghi chú: {x}')
+    if not a.apply:
+        for kind, p, why in items[:40]:
+            print(f'  - [{kind}] {p.relative_to(ep)} ({size(p) / 1e6:.1f} MB): {why}')
+        if len(items) > 40:
+            print(f'  … và {len(items) - 40} file nữa')
+        return
+    today = dt.date.today().isoformat()
+    foot = rz.load_yaml(ep / 'footage.yaml')
+    imgs = rz.load_yaml(ep / 'images.yaml')
+    for kind, p, why in items:
+        rz.log(ep, f'dọn media bị loại [{kind}] {p.relative_to(ep)} ({size(p) / 1e6:.1f} MB): {why}')
+        p.unlink(missing_ok=True)
+        if kind == 'tu-lieu-loai':
+            k = why.split(':')[0]
+            foot[k]['deleted'] = today
+        if kind == 'anh-ai-loai':
+            k = why.split(':')[0]
+            imgs[k]['deleted'] = today
+    if any(k == 'tu-lieu-loai' for k, _, _ in items):
+        rz.save_yaml(ep / 'footage.yaml', foot)
+    if any(k == 'anh-ai-loai' for k, _, _ in items):
+        rz.save_yaml(ep / 'images.yaml', imgs)
+    rz.log(ep, f'prune.py: đã dọn {len(items)} file, giải phóng {tot / 1e9:.2f} GB')
+    print(f'đã xóa {len(items)} file, giải phóng {tot / 1e9:.2f} GB')
+
+
+if __name__ == '__main__':
+    sys.exit(main())

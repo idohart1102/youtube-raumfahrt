@@ -40,7 +40,11 @@ entries:
   USS: U-S-S                    # chưa thử
   simulierten Flug Programm 01: simulierten Flug, Programm Null Eins  # qc-voice v4: vỡ tiếng ở chỗ nối "Flug Programm"
   Programm 01: Programm Null Eins  # chưa thử
-  Houstoner Zeit: Ortszeit Houston  # qc-voice v2: "Justoner" mất âm H, "Hjustoner" bị đánh vần H.J.; đọc thành cụm tự nhiên
+  Houstoner Zeit: Ortszeit Hiuston  # qc-voice v2: "Justoner" mất âm H, "Hjustoner" bị đánh vần H.J.; qc-chapter v2: "Houston" vẫn nghe như "Justen" → "Hiuston"
+  # Houston: Konrad hay nuốt âm H ("Justen"), tùy ngữ cảnh câu. Nghe mù Neon High 2026-12-05: "Hiuston" có H nhẹ, tự nhiên 5/5;
+  # "Hjuuston" đọc "-ton" cứng; "Hhjuston" thành "Hi-usten" gượng. Áp theo cụm thì các đoạn cũ còn "Justen" bị chê lệch
+  # (qc-voice v6), nên dùng mục chung cho mọi đoạn.
+  Houston: Hiuston
   KI-Illustrationen: Ka-I-Illustrationen  # chưa thử
   # tên tên lửa, tàu
   Saturn V: Saturn Fünf

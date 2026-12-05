@@ -75,3 +75,131 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-05T09:03:58 gỡ cờ dừng (thêm 1 lượt cho sheet): Phương án A Sếp duyệt: lượt soi cuối; sửa s002, s040, s063
 - 2026-12-05T09:05:55 gỡ cờ dừng (thêm 1 lượt cho sheet): Phương án A Sếp duyệt: s002 ghi ngoại lệ Opus (hình minh họa), hết lượt soi
 - 2026-12-05T09:05:58 Lớp chặn 2: vòng 1 lỗi 73/159, vòng 2 lỗi 28/156; Opus sửa 13 cảnh, ghi 20 ngoại lệ theo phương án A Sếp duyệt (không gắn Symbolbild cho hình minh họa cùng sứ mệnh: ngoại lệ hiến pháp Điều 3 mục 4 riêng cho E001).
+- 2026-12-05T11:33:49 giọng: khớp 98.9%, 6 nghi nặng, tạo 5 đoạn (1831 ký tự)
+- 2026-12-05T11:34:01 gỡ cờ dừng (thêm 1 lượt cho voice): MrBeast quyết theo quyền Sếp giao 2026-12-05: Houston bị nuốt âm H (qc-chapter v2 ch01 nặng, ch04 nhẹ); lexicon theo cụm 'Hiuston' (nghe mù Neon High), tạo lại ch01_3, ch04_2, ch04_3, ch06_4, ch08_5; chấm giọng thêm 1 lượt
+- 2026-12-05T11:38:07 gỡ cờ dừng (thêm 1 lượt cho voice): MrBeast quyết (quyền Sếp giao 2026-12-05), phương án C đã duyệt trước: qc-voice v6 chê 7 đoạn còn 'Justen' lệch với đoạn 'Hiuston'; mục lexicon chung Houston→Hiuston, tạo lại mọi đoạn có Houston cho đồng đều; chấm giọng thêm 1 lượt
+- 2026-12-05T11:40:15 giọng: khớp 98.9%, 6 nghi nặng, tạo 9 đoạn (2085 ký tự)
+- 2026-12-05T11:46:20 dọn media bị loại [chunk-cu] build/chunks/s010__final_5e843ab17e6e.mp4 (6.4 MB): cảnh s010 không còn trong kế hoạch
+- 2026-12-05T11:46:20 dọn media bị loại [chunk-cu] build/chunks/s038__final_a9da8e3c08db.mp4 (6.6 MB): cảnh s038 không còn trong kế hoạch
+- 2026-12-05T11:46:20 dọn media bị loại [chunk-cu] build/chunks/s050__final_1c437fe77d7e.mp4 (1.7 MB): cảnh s050 không còn trong kế hoạch
+- 2026-12-05T11:46:20 dọn media bị loại [clip-bo] build/public/clips/s010.json (0.0 MB): cảnh s010 không còn trong kế hoạch
+- 2026-12-05T11:46:20 dọn media bị loại [clip-bo] build/public/clips/s010.mp4 (10.0 MB): cảnh s010 không còn trong kế hoạch
+- 2026-12-05T11:46:20 dọn media bị loại [clip-bo] build/public/clips/s024.json (0.0 MB): cảnh s024 không còn trong kế hoạch
+- 2026-12-05T11:46:20 dọn media bị loại [clip-bo] build/public/clips/s024.mp4 (5.7 MB): cảnh s024 không còn trong kế hoạch
+- 2026-12-05T11:46:20 dọn media bị loại [clip-bo] build/public/clips/s038.json (0.0 MB): cảnh s038 không còn trong kế hoạch
+- 2026-12-05T11:46:20 dọn media bị loại [clip-bo] build/public/clips/s038.mp4 (8.7 MB): cảnh s038 không còn trong kế hoạch
+- 2026-12-05T11:46:20 dọn media bị loại [clip-bo] build/public/clips/s048.json (0.0 MB): cảnh s048 không còn trong kế hoạch
+- 2026-12-05T11:46:20 dọn media bị loại [clip-bo] build/public/clips/s048.mp4 (14.2 MB): cảnh s048 không còn trong kế hoạch
+- 2026-12-05T11:46:20 dọn media bị loại [clip-bo] build/public/clips/s050.json (0.0 MB): cảnh s050 không còn trong kế hoạch
+- 2026-12-05T11:46:20 dọn media bị loại [clip-bo] build/public/clips/s050.mp4 (2.7 MB): cảnh s050 không còn trong kế hoạch
+- 2026-12-05T11:46:20 dọn media bị loại [clip-bo] build/public/clips/s122.json (0.0 MB): cảnh s122 không còn trong kế hoạch
+- 2026-12-05T11:46:20 dọn media bị loại [clip-bo] build/public/clips/s122.mp4 (9.0 MB): cảnh s122 không còn trong kế hoạch
+- 2026-12-05T11:46:20 dọn media bị loại [clip-bo] build/public/clips/s145.json (0.0 MB): cảnh s145 không còn trong kế hoạch
+- 2026-12-05T11:46:20 dọn media bị loại [clip-bo] build/public/clips/s145.mp4 (10.6 MB): cảnh s145 không còn trong kế hoạch
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261205-091029/audio.mp3 (1.4 MB): bản sao gửi người chấm (qc-chapter_ch00_20261205-091029); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261205-091029/video.mp4 (11.7 MB): bản sao gửi người chấm (qc-chapter_ch00_20261205-091029); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261205-105454/audio.mp3 (1.4 MB): bản sao gửi người chấm (qc-chapter_ch00_20261205-105454); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261205-105454/video.mp4 (11.1 MB): bản sao gửi người chấm (qc-chapter_ch00_20261205-105454); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261205-092032/audio.mp3 (2.6 MB): bản sao gửi người chấm (qc-chapter_ch01_20261205-092032); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261205-092032/video.mp4 (18.5 MB): bản sao gửi người chấm (qc-chapter_ch01_20261205-092032); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261205-110318/audio.mp3 (2.6 MB): bản sao gửi người chấm (qc-chapter_ch01_20261205-110318); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261205-110318/video.mp4 (17.9 MB): bản sao gửi người chấm (qc-chapter_ch01_20261205-110318); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261205-092820/audio.mp3 (1.4 MB): bản sao gửi người chấm (qc-chapter_ch02_20261205-092820); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261205-092820/video.mp4 (8.8 MB): bản sao gửi người chấm (qc-chapter_ch02_20261205-092820); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261205-110908/audio.mp3 (1.4 MB): bản sao gửi người chấm (qc-chapter_ch02_20261205-110908); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261205-110908/video.mp4 (8.7 MB): bản sao gửi người chấm (qc-chapter_ch02_20261205-110908); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261205-093734/audio.mp3 (2.2 MB): bản sao gửi người chấm (qc-chapter_ch03_20261205-093734); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261205-093734/video.mp4 (17.6 MB): bản sao gửi người chấm (qc-chapter_ch03_20261205-093734); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261205-111520/audio.mp3 (2.2 MB): bản sao gửi người chấm (qc-chapter_ch03_20261205-111520); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261205-111520/video.mp4 (15.9 MB): bản sao gửi người chấm (qc-chapter_ch03_20261205-111520); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261205-094354/audio.mp3 (0.9 MB): bản sao gửi người chấm (qc-chapter_ch04_20261205-094354); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261205-094354/video.mp4 (8.3 MB): bản sao gửi người chấm (qc-chapter_ch04_20261205-094354); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261205-112117/audio.mp3 (0.9 MB): bản sao gửi người chấm (qc-chapter_ch04_20261205-112117); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261205-112117/video.mp4 (6.6 MB): bản sao gửi người chấm (qc-chapter_ch04_20261205-112117); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261205-095049/audio.mp3 (1.3 MB): bản sao gửi người chấm (qc-chapter_ch05_20261205-095049); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261205-095049/video.mp4 (11.8 MB): bản sao gửi người chấm (qc-chapter_ch05_20261205-095049); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261205-112650/audio.mp3 (1.3 MB): bản sao gửi người chấm (qc-chapter_ch05_20261205-112650); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261205-112650/video.mp4 (12.9 MB): bản sao gửi người chấm (qc-chapter_ch05_20261205-112650); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261205-100014/audio.mp3 (2.3 MB): bản sao gửi người chấm (qc-chapter_ch06_20261205-100014); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261205-100014/video.mp4 (16.9 MB): bản sao gửi người chấm (qc-chapter_ch06_20261205-100014); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261205-113240/audio.mp3 (2.3 MB): bản sao gửi người chấm (qc-chapter_ch06_20261205-113240); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261205-113240/video.mp4 (17.3 MB): bản sao gửi người chấm (qc-chapter_ch06_20261205-113240); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261205-082850/thumb-A.jpg (0.1 MB): bản sao gửi người chấm (qc-thumbnail_20261205-082850); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261205-082850/thumb-B.jpg (0.2 MB): bản sao gửi người chấm (qc-thumbnail_20261205-082850); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261205-085300/I01-crop-AS08-14-2383.jpg (0.2 MB): bản sao gửi người chấm (qc-thumbnail_20261205-085300); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261205-085300/I02-crop-S68-50265.jpg (1.6 MB): bản sao gửi người chấm (qc-thumbnail_20261205-085300); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261205-085300/thumb-A.jpg (0.1 MB): bản sao gửi người chấm (qc-thumbnail_20261205-085300); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261205-085300/thumb-B.jpg (0.2 MB): bản sao gửi người chấm (qc-thumbnail_20261205-085300); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261205-090824/thumb-A.jpg (0.1 MB): bản sao gửi người chấm (qc-thumbnail_20261205-090824); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261205-090824/thumb-B.jpg (0.2 MB): bản sao gửi người chấm (qc-thumbnail_20261205-090824); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-033801/ch00.mp3 (1.3 MB): bản sao gửi người chấm (qc-voice_20261205-033801); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-033801/ch01.mp3 (2.5 MB): bản sao gửi người chấm (qc-voice_20261205-033801); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-033801/ch02.mp3 (1.4 MB): bản sao gửi người chấm (qc-voice_20261205-033801); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-033801/ch03.mp3 (1.6 MB): bản sao gửi người chấm (qc-voice_20261205-033801); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-033801/ch04.mp3 (0.8 MB): bản sao gửi người chấm (qc-voice_20261205-033801); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-033801/ch05.mp3 (1.1 MB): bản sao gửi người chấm (qc-voice_20261205-033801); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-033801/ch06.mp3 (1.9 MB): bản sao gửi người chấm (qc-voice_20261205-033801); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-033801/ch07.mp3 (1.3 MB): bản sao gửi người chấm (qc-voice_20261205-033801); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-033801/ch08.mp3 (1.9 MB): bản sao gửi người chấm (qc-voice_20261205-033801); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-033801/ch09.mp3 (1.3 MB): bản sao gửi người chấm (qc-voice_20261205-033801); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-034610/ch00.mp3 (1.3 MB): bản sao gửi người chấm (qc-voice_20261205-034610); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-034610/ch01.mp3 (2.5 MB): bản sao gửi người chấm (qc-voice_20261205-034610); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-034610/ch02.mp3 (1.3 MB): bản sao gửi người chấm (qc-voice_20261205-034610); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-034610/ch03.mp3 (1.6 MB): bản sao gửi người chấm (qc-voice_20261205-034610); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-034610/ch04.mp3 (0.8 MB): bản sao gửi người chấm (qc-voice_20261205-034610); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-034610/ch05.mp3 (1.1 MB): bản sao gửi người chấm (qc-voice_20261205-034610); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-034610/ch06.mp3 (1.9 MB): bản sao gửi người chấm (qc-voice_20261205-034610); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-034610/ch07.mp3 (1.3 MB): bản sao gửi người chấm (qc-voice_20261205-034610); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-034610/ch08.mp3 (1.9 MB): bản sao gửi người chấm (qc-voice_20261205-034610); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-034610/ch09.mp3 (1.2 MB): bản sao gửi người chấm (qc-voice_20261205-034610); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-075142/ch00.mp3 (1.3 MB): bản sao gửi người chấm (qc-voice_20261205-075142); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-075142/ch01.mp3 (2.5 MB): bản sao gửi người chấm (qc-voice_20261205-075142); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-075142/ch02.mp3 (1.3 MB): bản sao gửi người chấm (qc-voice_20261205-075142); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-075142/ch03.mp3 (1.6 MB): bản sao gửi người chấm (qc-voice_20261205-075142); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-075142/ch04.mp3 (0.8 MB): bản sao gửi người chấm (qc-voice_20261205-075142); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-075142/ch05.mp3 (1.1 MB): bản sao gửi người chấm (qc-voice_20261205-075142); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-075142/ch06.mp3 (1.8 MB): bản sao gửi người chấm (qc-voice_20261205-075142); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-075142/ch07.mp3 (1.2 MB): bản sao gửi người chấm (qc-voice_20261205-075142); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-075142/ch08.mp3 (1.9 MB): bản sao gửi người chấm (qc-voice_20261205-075142); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-075142/ch09.mp3 (1.2 MB): bản sao gửi người chấm (qc-voice_20261205-075142); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-075928/ch00.mp3 (1.3 MB): bản sao gửi người chấm (qc-voice_20261205-075928); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-075928/ch01.mp3 (2.5 MB): bản sao gửi người chấm (qc-voice_20261205-075928); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-075928/ch02.mp3 (1.3 MB): bản sao gửi người chấm (qc-voice_20261205-075928); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-075928/ch03.mp3 (1.6 MB): bản sao gửi người chấm (qc-voice_20261205-075928); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-075928/ch04.mp3 (0.8 MB): bản sao gửi người chấm (qc-voice_20261205-075928); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-075928/ch05.mp3 (1.1 MB): bản sao gửi người chấm (qc-voice_20261205-075928); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-075928/ch06.mp3 (1.8 MB): bản sao gửi người chấm (qc-voice_20261205-075928); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-075928/ch07.mp3 (1.2 MB): bản sao gửi người chấm (qc-voice_20261205-075928); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-075928/ch08.mp3 (1.9 MB): bản sao gửi người chấm (qc-voice_20261205-075928); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-075928/ch09.mp3 (1.2 MB): bản sao gửi người chấm (qc-voice_20261205-075928); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-080307/ch00.mp3 (1.3 MB): bản sao gửi người chấm (qc-voice_20261205-080307); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-080307/ch01.mp3 (2.5 MB): bản sao gửi người chấm (qc-voice_20261205-080307); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-080307/ch02.mp3 (1.3 MB): bản sao gửi người chấm (qc-voice_20261205-080307); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-080307/ch03.mp3 (1.6 MB): bản sao gửi người chấm (qc-voice_20261205-080307); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-080307/ch04.mp3 (0.8 MB): bản sao gửi người chấm (qc-voice_20261205-080307); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-080307/ch05.mp3 (1.1 MB): bản sao gửi người chấm (qc-voice_20261205-080307); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-080307/ch06.mp3 (1.8 MB): bản sao gửi người chấm (qc-voice_20261205-080307); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-080307/ch07.mp3 (1.2 MB): bản sao gửi người chấm (qc-voice_20261205-080307); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-080307/ch08.mp3 (1.9 MB): bản sao gửi người chấm (qc-voice_20261205-080307); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-080307/ch09.mp3 (1.2 MB): bản sao gửi người chấm (qc-voice_20261205-080307); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-113404/ch00.mp3 (1.3 MB): bản sao gửi người chấm (qc-voice_20261205-113404); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-113404/ch01.mp3 (2.6 MB): bản sao gửi người chấm (qc-voice_20261205-113404); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-113404/ch02.mp3 (1.3 MB): bản sao gửi người chấm (qc-voice_20261205-113404); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-113404/ch03.mp3 (1.6 MB): bản sao gửi người chấm (qc-voice_20261205-113404); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-113404/ch04.mp3 (0.8 MB): bản sao gửi người chấm (qc-voice_20261205-113404); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-113404/ch05.mp3 (1.1 MB): bản sao gửi người chấm (qc-voice_20261205-113404); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-113404/ch06.mp3 (1.8 MB): bản sao gửi người chấm (qc-voice_20261205-113404); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-113404/ch07.mp3 (1.2 MB): bản sao gửi người chấm (qc-voice_20261205-113404); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-113404/ch08.mp3 (1.9 MB): bản sao gửi người chấm (qc-voice_20261205-113404); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-113404/ch09.mp3 (1.2 MB): bản sao gửi người chấm (qc-voice_20261205-113404); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-114020/ch00.mp3 (1.3 MB): bản sao gửi người chấm (qc-voice_20261205-114020); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-114020/ch01.mp3 (2.6 MB): bản sao gửi người chấm (qc-voice_20261205-114020); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-114020/ch02.mp3 (1.3 MB): bản sao gửi người chấm (qc-voice_20261205-114020); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-114020/ch03.mp3 (1.7 MB): bản sao gửi người chấm (qc-voice_20261205-114020); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-114020/ch04.mp3 (0.8 MB): bản sao gửi người chấm (qc-voice_20261205-114020); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-114020/ch05.mp3 (1.1 MB): bản sao gửi người chấm (qc-voice_20261205-114020); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-114020/ch06.mp3 (1.8 MB): bản sao gửi người chấm (qc-voice_20261205-114020); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-114020/ch07.mp3 (1.3 MB): bản sao gửi người chấm (qc-voice_20261205-114020); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-114020/ch08.mp3 (2.0 MB): bản sao gửi người chấm (qc-voice_20261205-114020); bản gốc còn
+- 2026-12-05T11:46:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261205-114020/ch09.mp3 (1.2 MB): bản sao gửi người chấm (qc-voice_20261205-114020); bản gốc còn
+- 2026-12-05T11:46:20 prune.py: đã dọn 123 file, giải phóng 0.39 GB
