@@ -361,3 +361,5 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T00:40:59 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261206-003553/video.mp4 (12.8 MB): bản sao gửi người chấm (qc-chapter_ch04_20261206-003553); bản gốc còn
 - 2026-12-06T00:40:59 prune.py: đã dọn 7 file, giải phóng 0.05 GB
 - 2026-12-06T00:41:44 Sếp quyết ngoại lệ cổng final (in_sha 0cf00039795e): Sếp quyết 2026-12-06: MrBeast quyết thay Sếp (quyền niche Raumfahrt, Sếp giao 2026-12-05): qc-final 86, người chấm kết luận ĐẠT; 2 lỗi nặng còn lại là giới hạn tư liệu hợp pháp (không có phim Honolulu/Christchurch đêm 09/07/1962), sửa thử làm ch03/ch04 trượt; chấp nhận | bản chấm lượt 1, 86.0 điểm, KHÔNG ĐẠT
+- 2026-12-06T00:43:48 Opus chốt: đủ cổng, Điều 9 đạt, khóa bản cuối d3387de083704ef1
+- 2026-12-06T00:57:27 giao kho youtube-drive:10 Raumfahrt (Raumzeugen)/Kho/E002 - Atomwaffe im All – Was uns Starfish Prime schon 1962 gezeigt hat; xóa media trên máy sau 2026-12-06T12:57

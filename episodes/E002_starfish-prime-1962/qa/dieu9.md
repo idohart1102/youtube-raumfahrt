@@ -1,0 +1,16 @@
+# Bảng kiểm hiến pháp Điều 9 (E002)
+Opus điền "Có", "Không" hoặc "Không áp dụng", kèm căn cứ (file, cổng, mốc giây).
+
+| # | Câu hỏi | Có/Không | Căn cứ |
+|---|---|---|---|
+| 1 | Mọi con số, ngày tháng, lời trích đều có nguồn trong `facts.md`? | Có | Cổng facts vòng 5 ĐẠT 95; cổng kịch bản vòng 6 ĐẠT 93 (mọi số, ngày, lời trích ở facts.md F01-F59; bản rút ch06 chỉ bỏ chi tiết, không thêm số) |
+| 2 | Mọi tư liệu đều có giấy phép ghi trong bảng nguồn? | Có | footage.yaml: 13 phim, 14 ảnh/tài liệu, 1 tiếng, mỗi dòng có license và Beleg; 4 ảnh CC (ITU CC BY 2.0, DJTechYT CC BY-SA 4.0, Juri D.K. CC BY 4.0, Jakub Hałun CC BY 4.0) ghi công đủ trong metadata.md mục Bild- und Tonmaterial kèm 'bearbeitet' |
+| 3 | Video tư liệu chuyển động chiếm từ khoảng 80% thời lượng? | Có | plan_lint: 91% video tư liệu cả tập; từng đoạn 6 phút ≥ 78-80% (đoạn cuối 80%); 6 phút đầu gần 100% video |
+| 4 | Người soi hình (GPT 6.2 sol) và người duyệt bản cuối (Gemini 4 Neon High) không còn lỗi sai thời đại chưa sửa? Hình đứng thay đã khai stand_in và lời không khẳng định đó là chính sự kiện (từ E002 không nhãn Symbolbild trên hình)? | Có | Ảnh ghép GPT: mọi cảnh đã duyệt hoặc có ngoại lệ ghi lý do ở qa/asset_override.md (caption thời điểm, màn đen cuối, bản đồ khu thử); không nhãn Symbolbild. Hình đứng thay khai stand_in (edl.json), lời không khẳng định. qc-final 86: 2 lỗi nặng còn lại là thiếu tư liệu hợp lệ cho Honolulu/Christchurch đêm 09/07/1962, MrBeast quyết thay Sếp cho qua (gates.jsonl override:final, 2026-12-06) |
+| 5 | Không phô cảnh cái chết, không phát âm thanh lúc tổ bay tử nạn? | Có | Đề không có người chết; chỉ nhắc 2 binh sĩ tổn thương võng mạc (ch06_3), không phô cảnh |
+| 6 | Đề dính Quốc xã có phê phán rõ? (ghi "không áp dụng" nếu không dính) | Không áp dụng | Đề không dính Quốc xã |
+| 7 | Tiêu đề và thumbnail hứa gì, video đã trả đúng? | Có | Phiếu lời hứa promise.md ĐẠT 91; số 09/07/1962, 400 km, 1,4 Mt trong 60 giây đầu; câu hỏi tiêu đề trả lời ở ch04_5 (trước mốc 75%); nối tin 2026 ở ch00_4 và ch07_6. Thumbnail T1b khung phim Starfish thật (F01) |
+| 8 | Không có câu, khuôn câu, hình, bảng màu chép của đối thủ? | Có | vs-reference ĐẠT 75 (không chép); qc-script vòng 6 ĐẠT (mục A.1 khuôn câu đối thủ); bộ áo raumzeugen riêng |
+| 9 | Mô tả có dòng minh bạch AI (giọng tổng hợp, ảnh AI nếu có)? Từ E002: lời, chữ và nhãn trên hình không có câu hay nhãn nào báo AI (kể cả "KI-Illustration")? Ô nhãn nội dung tổng hợp YouTube đã ghi cho người đăng? | Có | metadata.md mục Transparenz ghi giọng tổng hợp; tập không có ảnh AI; script_check từ E002 bắt câu báo AI: 0; ghi chú người đăng về ô nhãn nội dung tổng hợp (mặc định tick) |
+| 10 | Tập này khác tập trước, và có ít nhất một góc kể, nhân chứng hoặc tư liệu khác với các video tiếng Đức dẫn đầu cùng đề (ghi trong nhật ký)? | Có | Khác E001 (Apollo 8 Giáng sinh) ở câu chuyện, cú lật, đồ họa. Khác video tiếng Đức dẫn đầu cùng đề (research/e002-topic-scan-2026-12-05.md): kể qua Telstar (vệ tinh phóng ngày sau vụ nổ), 5 tiếng gốc 1962-1963 (JTF-8, Kennedy), móc tin 11/2026 |
+| 11 | Gói đăng đủ (video, thumbnail, metadata trung lập kênh, bảng nguồn, phụ đề) và đã ghi vào sổ kho? | chờ giao | Gói: render/final.mp4 (17:18), goi-dang/metadata.md (trung lập kênh, [KANAL]), goi-dang/de.srt, goi-dang/thumb/T1b-400km.jpg, chapters.txt; sổ kho do deliver.py ghi sau signoff |
