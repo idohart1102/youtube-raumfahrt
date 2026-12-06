@@ -138,3 +138,4 @@
 {"ts": "2026-12-06T18:42:19", "gate": "thumbnail-vidiq", "round": 6, "verdict": "ĐẠT", "score": 81, "by": "vidIQ (Sonnet)", "out": "qa/vidiq_thumb.md", "out_sha": "77352695bafb", "in_sha": "adc67826299c", "note": "{'PA1-hubble-13mm-vidiq84.jpg': 84, 'PA2-nicollier.jpg': 81}"}
 {"ts": "2026-12-06T18:43:06", "gate": "thumbnail-gpt", "round": 2, "verdict": "ĐẠT", "score": null, "by": "gpt-6.2-sol", "out": "qa/thumb_check.md", "out_sha": "dd263bb836ba", "in_sha": "adc67826299c", "note": "chưa ĐẠT: không"}
 {"ts": "2026-12-06T18:47:35", "gate": "thumbnail", "round": 2, "verdict": "ĐẠT", "score": 92.0, "by": "gemini-4-carbon-medium", "out": "qa/qc-thumbnail_v2.md", "out_sha": "4dc0705b9a87", "in_sha": "adc67826299c", "note": "lỗi nặng 0"}
+{"ts": "2026-12-06T18:50:45", "gate": "plan-lint", "round": 53, "verdict": "ĐẠT", "score": null, "by": "plan_lint.py", "out": "qa/plan_lint.md", "out_sha": "5271955770e2", "in_sha": "97dff1d3c7bd", "note": "0 lỗi"}

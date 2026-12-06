@@ -1,5 +1,5 @@
 # Danh mục cảnh nguồn (E003)
-1023 cảnh, 35 cảnh dưới 2 s (dùng tiết chế: tối đa 3 cảnh ngắn liền nhau, trừ montage_ok).
+1031 cảnh, 35 cảnh dưới 2 s (dùng tiết chế: tối đa 3 cảnh ngắn liền nhau, trừ montage_ok).
 
 | Mã | Dài | Vật | Nơi | Người | Chữ trên hình | CL | Đẹp | Chuyển động | Hỏng |
 |---|---|---|---|---|---|---|---|---|---|
@@ -807,6 +807,15 @@ WF/PC II changeout | 4 | 4 |  |  |
 | F13@1041.7 | 7.8 | Tay máy và hộp chữ nhật dịch sang trái khỏi thân trụ | Khoang tàu mở ra nền không gian | không rõ |  | 3 | 7 | có |  |
 | F13@1049.4 | 7.8 | Hộp chữ nhật nằm giữa hai hình phi hành gia, phía trước thân trụ | Khoang tàu mở ra nền không gian | không rõ |  | 3 | 7 | có |  |
 | F13@1057.2 | 7.8 | Tay máy đưa hộp chữ nhật về phía thân trụ | Khoang tàu mở ra nền không gian | không rõ |  | 3 | 7 | có |  |
+| F13@1215.0 | 7.5 | Mô hình thiết bị hình trụ và cánh tay robot vươn từ khoang tàu | Khoang hàng tàu con thoi trong mô phỏng không gian | không rõ |  | 4 | 8 | có |  |
+| F13@1222.5 | 7.5 | Thiết bị hình trụ dựng đứng cạnh cánh tay robot, góc nhìn lùi dần | Khoang hàng tàu con thoi trong mô phỏng không gian | không rõ |  | 3 | 8 | có | Khung cuối tối dần |
+| F13@1230.0 | 7.5 | Thẻ tiêu đề nền xanh, sau đó hiện mô hình thiết bị hình trụ | Khoang hàng tàu con thoi trong khung cuối | không rõ | Johnson Space Center
+RSU changeout | 4 | 3 |  | Mối nối từ thẻ tiêu đề sang cảnh mô phỏng |
+| F13@1237.5 | 7.5 | Phi hành gia mô phỏng nâng dụng cụ dài về phía lỗ trên thân trụ | Bên ngoài thiết bị hình trụ, cạnh lan can vàng | không rõ |  | 4 | 8 | có |  |
+| F13@1245.0 | 7.5 | Phi hành gia mô phỏng điều chỉnh góc dụng cụ dài tại miệng lỗ | Bên ngoài thiết bị hình trụ, cạnh lan can vàng | không rõ |  | 4 | 8 | có |  |
+| F13@1252.5 | 7.5 | Phi hành gia mô phỏng cầm dụng cụ dài, khung cuối lộ tấm ốp trắng | Bên ngoài thiết bị hình trụ, cạnh lan can vàng | không rõ |  | 4 | 7 | có | Đổi góc nhìn ở khung cuối |
+| F13@1260.0 | 7.5 | Phi hành gia mô phỏng đưa hai tay tới chi tiết vàng cạnh tấm ốp trắng | Bên ngoài thiết bị hình trụ, cạnh lan can vàng | không rõ |  | 4 | 7 | có |  |
+| F13@1267.5 | 7.5 | Phi hành gia mô phỏng thao tác cạnh tấm ốp trắng, rồi xuất hiện cạnh thanh vàng dọc | Bên ngoài thiết bị hình trụ | không rõ |  | 3 | 5 | có | Khung giữa gần đen, sau đó chuyển góc nhìn |
 | F13@1975.0 | 7.5 | Dàn pin mặt trời cạnh nhóm người mặc đồ bảo hộ, rồi cận các ô phản sáng xanh | Khu thử nghiệm trong nhà | không rõ |  | 3 | 8 |  | Cắt từ góc rộng sang cận tấm pin |
 | F13@1982.5 | 7.5 | Các ô pin phản sáng xanh và toàn cảnh dàn pin trên bệ | Khu thử nghiệm trong nhà | không rõ | esa
 The Final Test | 3 | 6 |  | Cắt từ cận tấm pin sang góc rộng |
