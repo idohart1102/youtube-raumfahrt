@@ -257,7 +257,7 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 - **Màu và font theo bộ áo của kênh** (`docs/bo-ao.md`). Nghĩa của màu thì giữ chung cho mọi bộ áo: một màu thông tin, một màu nguy hiểm/sai/cái chết, chữ sáng trên nền tối. Hai mục dưới là của **bộ áo raumzeugen**.
 - **Màu** (bộ áo raumzeugen): nền `#05080f`; xanh băng `#8fd3ff` cho thông tin; đỏ `#ff5a4f` cho nguy hiểm hoặc sai; trắng `#e9eef5`.
 - **Font trong video** (bộ áo raumzeugen; Google Fonts, giấy phép OFL, dùng thương mại được, đủ chữ Đức ä ö ü ß và ngoặc kép „…“; Sếp chốt 2026-12-04):
-  - **Tên chương**: Barlow Condensed SemiBold, cùng họ font với thumbnail để nhận diện thống nhất.
+  - **Tên chương**: Barlow Condensed SemiBold, cùng họ font với thumbnail để nhận diện thống nhất. Trên hình **chỉ ghi tên chương**, không dòng "KAPITEL n" hay số chương (Sếp chốt 2026-12-06, hiệu lực ngay; kiểu phim tài liệu); vạch xanh băng ngắn trên tên chương giữ làm dấu mở chương. Danh sách chương trong mô tả (C.1) giữ nguyên.
   - **Chữ chính trên thẻ, phụ đề tiếng gốc**: IBM Plex Sans (Medium cho dòng chính, Regular cho dòng phụ).
   - **Nhãn** (thời điểm, nơi chốn, tên vật trên sa bàn, số liệu): IBM Plex Mono. Từ E002 không có nhãn "KI-Illustration" hay "Symbolbild"; hình đứng thay khai `stand_in` trong kế hoạch cảnh.
   - **Lời trích**: IBM Plex Serif Italic, ngoặc kép „…“.

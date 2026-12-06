@@ -137,6 +137,7 @@
 - 2026-12-06: Sếp và MrBeast duyệt luồng v3 (`research/pipeline-v3-proposal.md`, Fable 5.2 DUYỆT 80/100): danh mục cảnh, bảng phủ theo câu, minh họa 4 cách, sàn tư liệu 75%, sa bàn trước 2:00, không chữ nguồn trên hình, logo R, đóng băng `core/` theo tập. Áp từ E003 (`docs/pipeline.md` mục 10).
 - 2026-12-06: Sếp chốt trực tiếp: mỗi tập đúng 2 phương án thumbnail, Sếp chọn trên item của tập; phần thumbnail chưa giao kho tới khi Sếp chọn (luật tiêu đề/thumbnail v5.0 mục 3.5, hiến pháp 5.2; máy `status.py thumb-offer/thumb-choice`, `deliver.py thumb`).
 - 2026-12-06: luồng v4 (`research/pipeline-v4-proposal.md`, Fable 5.2 vòng 2 DUYỆT 82/100): áp đợt 4A (`docs/pipeline.md` mục 11); sửa lỗi người chấm chương/bản cuối không nhận tờ luật (sổ lỗi 65). Kiến nghị K1-K5 chờ Sếp quyết.
+- 2026-12-06: Sếp chốt trực tiếp: thẻ chương trên hình chỉ ghi tên chương, không "KAPITEL" hay số chương (hiệu lực ngay; E003-E005 nhận qua `status.py upgrade-core`).
 - Đang chờ (chi tiết ở `docs/decisions.md`):
   - Thư viện nhạc (Chrome cần một tài khoản có kênh YouTube, kênh nào cũng được).
   - Banner; tên và bộ áo của kênh 2-3. Thư viện nhạc mở rộng (đang 9 bài). (Logo R chốt 2026-12-06, đã gắn vào video từ E002.)
