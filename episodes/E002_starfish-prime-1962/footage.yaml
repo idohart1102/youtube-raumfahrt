@@ -342,3 +342,14 @@ I14:
   year: 2023
   kind: image
   death_audio: false
+I15:
+  file: media/raw/I15-NASA-Blue-Marble-Hawaii.png
+  title: 'NASA Blue Marble Shaded Relief + Bathymetry, Hawaii-Inseln (Ausschnitt 18,4-22,9 N, 161,2-153,2 W)'
+  archive: NASA Worldview Snapshots (GIBS)
+  url: https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2004-08-01&BBOX=18.4,-161.2,22.9,-153.2&CRS=EPSG:4326&LAYERS=BlueMarble_ShadedRelief_Bathymetry&FORMAT=image/jpeg&WIDTH=2560&HEIGHT=1440
+  license: 'Public Domain (NASA Earth Observatory / GIBS, US-Regierungswerk; https://www.earthdata.nasa.gov/engage/open-data-services-software/data-use-guidance; bearbeitet - verkleinert, abgedunkelt)'
+  credit: NASA (Blue Marble, GIBS)
+  year: 2004
+  kind: image
+  death_audio: false
+  note: 'Kartengrundlage (Geografie, zeitunabhängig) für Minh họa s002 (cách b, Honolulu-Markierung als Grafik). Geladen 2026-12-06.'

@@ -1,0 +1,372 @@
+{
+ "ts": "2026-12-06T10:18:38",
+ "old": "final_kho_cu.mp4",
+ "old_sha": "750af200f031",
+ "method": "3 khung/cảnh (khung thứ 10, giữa, thứ 10 từ cuối; tua giữa khung; bản cũ dời 2 khung vì luồng hình bắt đầu 0,0667 s) 1080p, sai khác tuyệt đối trung bình RGB ngoài ô logo (ô + lề 24 px), như logo.py carry (sổ lỗi 54); tiếng: PCM s16 48 kHz bản kho cũ so master.wav mới cùng đoạn",
+ "chapters": {
+  "ch01": {
+   "scenes": 23,
+   "frames": 69,
+   "max_mean_diff_outside_logo": 2.092,
+   "at_s": 185.5,
+   "scene": "s045",
+   "frame_offset_old": 3,
+   "over_1_2": [
+    [
+     "s045",
+     185.5,
+     2.09,
+     1.34
+    ]
+   ],
+   "avg": 0.515,
+   "by_kind_max": {
+    "clip": 2.092
+   },
+   "audio_max_sample_diff_vs_old_final": 504,
+   "audio_mean_sample_diff": 8.86,
+   "audio_offset_ms_old_vs_new": 88.33,
+   "audio_samples": 9286396
+  },
+  "ch02": {
+   "scenes": 29,
+   "frames": 87,
+   "max_mean_diff_outside_logo": 4.889,
+   "at_s": 218.67,
+   "scene": "s054",
+   "frame_offset_old": 3,
+   "over_1_2": [
+    [
+     "s054",
+     218.67,
+     4.89,
+     4.89
+    ],
+    [
+     "s067",
+     279.77,
+     1.27,
+     1.27
+    ]
+   ],
+   "avg": 0.64,
+   "by_kind_max": {
+    "clip": 4.889
+   },
+   "audio_max_sample_diff_vs_old_final": 1271,
+   "audio_mean_sample_diff": 9.55,
+   "audio_offset_ms_old_vs_new": 88.33,
+   "audio_samples": 11776004
+  },
+  "ch03": {
+   "scenes": 26,
+   "frames": 78,
+   "max_mean_diff_outside_logo": 3.971,
+   "at_s": 441.43,
+   "scene": "s113",
+   "frame_offset_old": 3,
+   "over_1_2": [
+    [
+     "s086",
+     336.3,
+     2.11,
+     2.11
+    ],
+    [
+     "s096",
+     372.17,
+     1.47,
+     0.72
+    ],
+    [
+     "s099",
+     380.07,
+     1.55,
+     1.55
+    ],
+    [
+     "s102",
+     391.8,
+     3.07,
+     2.18
+    ],
+    [
+     "s103",
+     403.17,
+     1.9,
+     1.16
+    ],
+    [
+     "s113",
+     441.43,
+     3.97,
+     2.27
+    ]
+   ],
+   "avg": 0.647,
+   "by_kind_max": {
+    "clip": 3.971
+   },
+   "audio_max_sample_diff_vs_old_final": 1161,
+   "audio_mean_sample_diff": 9.84,
+   "audio_offset_ms_old_vs_new": 88.33,
+   "audio_samples": 12393600
+  },
+  "ch04": {
+   "scenes": 26,
+   "frames": 78,
+   "max_mean_diff_outside_logo": 7.479,
+   "at_s": 489.13,
+   "scene": "s124",
+   "frame_offset_old": 3,
+   "over_1_2": [
+    [
+     "s124",
+     489.13,
+     7.48,
+     7.48
+    ],
+    [
+     "s131",
+     524.6,
+     1.84,
+     0.81
+    ]
+   ],
+   "avg": 0.59,
+   "by_kind_max": {
+    "clip": 7.479
+   },
+   "audio_max_sample_diff_vs_old_final": 496,
+   "audio_mean_sample_diff": 9.71,
+   "audio_offset_ms_old_vs_new": 88.33,
+   "audio_samples": 12185596
+  },
+  "ch05": {
+   "scenes": 25,
+   "frames": 75,
+   "max_mean_diff_outside_logo": 4.709,
+   "at_s": 602.73,
+   "scene": "s150",
+   "frame_offset_old": 3,
+   "over_1_2": [
+    [
+     "s144",
+     583.97,
+     2.29,
+     1.34
+    ],
+    [
+     "s147",
+     591.47,
+     1.22,
+     1.22
+    ],
+    [
+     "s149",
+     598.4,
+     1.31,
+     1.31
+    ],
+    [
+     "s150",
+     602.73,
+     4.71,
+     3.23
+    ],
+    [
+     "s155",
+     626.87,
+     3.19,
+     3.19
+    ],
+    [
+     "s168",
+     681.17,
+     2.31,
+     2.31
+    ],
+    [
+     "s168",
+     685.73,
+     4.23,
+     3.11
+    ]
+   ],
+   "avg": 0.738,
+   "by_kind_max": {
+    "clip": 4.709,
+    "still": 4.226
+   },
+   "audio_max_sample_diff_vs_old_final": 1964,
+   "audio_mean_sample_diff": 10.6,
+   "audio_offset_ms_old_vs_new": 88.33,
+   "audio_samples": 11814404
+  },
+  "ch06": {
+   "scenes": 28,
+   "frames": 84,
+   "max_mean_diff_outside_logo": 9.871,
+   "at_s": 735.93,
+   "scene": "s184",
+   "frame_offset_old": 3,
+   "over_1_2": [
+    [
+     "s175",
+     707.03,
+     3.92,
+     3.92
+    ],
+    [
+     "s177",
+     711.93,
+     3.34,
+     3.19
+    ],
+    [
+     "s183",
+     733.17,
+     1.83,
+     1.31
+    ],
+    [
+     "s184",
+     735.93,
+     9.87,
+     9.87
+    ]
+   ],
+   "avg": 0.684,
+   "by_kind_max": {
+    "clip": 9.871
+   },
+   "audio_max_sample_diff_vs_old_final": 3333,
+   "audio_mean_sample_diff": 10.46,
+   "audio_offset_ms_old_vs_new": 88.33,
+   "audio_samples": 12537600
+  },
+  "ch07": {
+   "scenes": 34,
+   "frames": 102,
+   "max_mean_diff_outside_logo": 4.079,
+   "at_s": 981.3,
+   "scene": "s238",
+   "frame_offset_old": 3,
+   "over_1_2": [
+    [
+     "s218",
+     889.6,
+     1.21,
+     1.21
+    ],
+    [
+     "s218",
+     890.27,
+     1.29,
+     1.29
+    ],
+    [
+     "s232",
+     952.7,
+     1.64,
+     1.64
+    ],
+    [
+     "s232",
+     954.47,
+     1.91,
+     1.91
+    ],
+    [
+     "s234",
+     963.5,
+     1.97,
+     1.97
+    ],
+    [
+     "s234",
+     966.0,
+     1.92,
+     1.92
+    ],
+    [
+     "s236",
+     974.33,
+     1.36,
+     1.36
+    ],
+    [
+     "s238",
+     980.4,
+     1.97,
+     1.97
+    ],
+    [
+     "s238",
+     981.3,
+     4.08,
+     4.08
+    ],
+    [
+     "s238",
+     982.17,
+     3.59,
+     3.59
+    ]
+   ],
+   "avg": 0.562,
+   "by_kind_max": {
+    "clip": 1.355,
+    "doc": 0.478,
+    "still": 4.079,
+    "black": 0.0
+   },
+   "audio_max_sample_diff_vs_old_final": 8058,
+   "audio_mean_sample_diff": 18.76,
+   "audio_offset_ms_old_vs_new": 88.33,
+   "audio_samples": 19011196
+  }
+ },
+ "carried": {
+  "ch02": {
+   "from_sig": "a58ffd9b33b6",
+   "to_sig": "b3212d1b73a9",
+   "code_commit": "9a52901",
+   "by": "MrBeast quyết",
+   "reason": "MrBeast quyết 2026-12-06: mã bộ mẫu 0A đổi, kế hoạch cảnh/clip/tiếng không đổi; qa/chapter_carry.json: trung bình ngoài ô logo 0,52-0,74/255, cực đại do lệch dưới 1 khung ở cảnh nhanh",
+   "ts": "2026-12-06T10:25:33"
+  },
+  "ch03": {
+   "from_sig": "acc0ad64b449",
+   "to_sig": "a88085840651",
+   "code_commit": "9a52901",
+   "by": "MrBeast quyết",
+   "reason": "MrBeast quyết 2026-12-06: mã bộ mẫu 0A đổi, kế hoạch cảnh/clip/tiếng không đổi; qa/chapter_carry.json: trung bình ngoài ô logo 0,52-0,74/255, cực đại do lệch dưới 1 khung ở cảnh nhanh",
+   "ts": "2026-12-06T10:25:33"
+  },
+  "ch04": {
+   "from_sig": "a38563ca7005",
+   "to_sig": "720e153b8faa",
+   "code_commit": "9a52901",
+   "by": "MrBeast quyết",
+   "reason": "MrBeast quyết 2026-12-06: mã bộ mẫu 0A đổi, kế hoạch cảnh/clip/tiếng không đổi; qa/chapter_carry.json: trung bình ngoài ô logo 0,52-0,74/255, cực đại do lệch dưới 1 khung ở cảnh nhanh",
+   "ts": "2026-12-06T10:25:34"
+  },
+  "ch05": {
+   "from_sig": "e37de0091226",
+   "to_sig": "840c2172c9ee",
+   "code_commit": "9a52901",
+   "by": "MrBeast quyết",
+   "reason": "MrBeast quyết 2026-12-06: mã bộ mẫu 0A đổi, kế hoạch cảnh/clip/tiếng không đổi; qa/chapter_carry.json: trung bình ngoài ô logo 0,52-0,74/255, cực đại do lệch dưới 1 khung ở cảnh nhanh",
+   "ts": "2026-12-06T10:25:34"
+  },
+  "ch06": {
+   "from_sig": "77a38231d974",
+   "to_sig": "a236c61e2e81",
+   "code_commit": "9a52901",
+   "by": "MrBeast quyết",
+   "reason": "MrBeast quyết 2026-12-06: mã bộ mẫu 0A đổi, kế hoạch cảnh/clip/tiếng không đổi; qa/chapter_carry.json: trung bình ngoài ô logo 0,52-0,74/255, cực đại do lệch dưới 1 khung ở cảnh nhanh",
+   "ts": "2026-12-06T10:25:35"
+  }
+ }
+}

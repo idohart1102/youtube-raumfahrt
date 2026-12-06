@@ -2,7 +2,7 @@
 
 Kết luận: **ĐẠT** (0 lỗi, 3 cảnh báo)
 
-- Nội dung 16.9 phút, 211 cảnh, video tư liệu 90.2%
+- Nội dung 16.9 phút, 211 cảnh, video tư liệu 89.5%
 - Thẻ 1/13; ảnh AI trông như thật 0 cảnh, minh họa 0 cảnh; sa bàn 0 khối
 
 ## Lỗi

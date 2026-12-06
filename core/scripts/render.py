@@ -86,9 +86,10 @@ def rel(x, f0):
     return x
 
 
-def plan_chunks(ep, epi, mode):
+def plan_chunks(ep, epi, mode, code=None):
+    """code: mã băm bộ mẫu (neutral) thay cho bản hiện tại; chỉ sigs.chapter_carry dùng để tính lại chữ ký chương với mã cũ."""
     pub = ep / 'build' / 'public'
-    code = code_sha(neutral=True)
+    code = code or code_sha(neutral=True)
     code_full = code_sha()
     lg = epi.get('logo')
     opts = rz.CFG['render']['draft' if mode == 'draft' else 'final']

@@ -101,6 +101,34 @@ def cmd_override(a):
     print('đã ghi ngoại lệ')
 
 
+def cmd_carry(a):
+    """Mang kết quả chấm chương sang bản chỉ khác mã bộ mẫu (sổ lỗi 63). Chỉ cổng chapter:chNN; MrBeast/Sếp duyệt.
+    Máy kiểm: tính lại chữ ký chương với mã bộ mẫu ở --code-commit phải ra đúng bản đã ĐẠT (--from-sig, mặc định bản ĐẠT
+    gần nhất); có số đo khung trong qa/chapter_carry.json; lý do ghi người quyết. Thiếu một điều kiện thì từ chối."""
+    ep = rz.episode_dir(a.episode)
+    who = 'Sếp quyết' if a.by == 'sep' else 'MrBeast quyết'
+    if who not in a.reason or len(a.reason) < 25:
+        sys.exit(f'carry phải ghi rõ "{who} <ngày>: ..." và lý do cụ thể')
+    ch = a.chapter
+    if not re.fullmatch(r'ch\d\d', ch):
+        sys.exit('carry chỉ áp cho cổng chapter:chNN')
+    frm = a.from_sig
+    if not frm:
+        G = [g for g in rz.gates(ep) if g['gate'] in (f'chapter:{ch}', f'override:chapter:{ch}') and g['verdict'] == 'ĐẠT']
+        if not G:
+            sys.exit(f'chapter:{ch} chưa có bản nào ĐẠT')
+        frm = G[-1]['in_sha']
+    rec = {'from_sig': frm, 'to_sig': sigs.chapter_sig(ep, ch), 'code_commit': a.code_commit, 'by': who, 'reason': a.reason, 'ts': rz.now()}
+    got, why = sigs.chapter_carry_check(ep, ch, rec)
+    if not got:
+        sys.exit(f'từ chối carry {ch}: {why}')
+    d = rz.load_json(ep / sigs.CARRY_FILE, {})
+    d.setdefault('carried', {})[ch] = rec
+    rz.save_json(ep / sigs.CARRY_FILE, d)
+    rz.log(ep, f'carry chapter:{ch}: {why} (bản hiện tại {rec["to_sig"]})')
+    print(f'đã carry chapter:{ch}: {why}')
+
+
 def override_sep(a, ep, neon):
     """Ngoại lệ cổng Neon High do Sếp quyết (MrBeast chuyển lời). Hẹp: một cổng, đúng bản đã chấm ở lượt cuối
     (in_sha của lượt đó phải khớp bản hiện tại), lý do phải ghi "Sếp quyết". Sửa bản sau đó thì ngoại lệ mất hiệu lực."""
@@ -432,6 +460,13 @@ def main():
     p.add_argument('--reason', required=True)
     p.add_argument('--by', choices=['opus', 'sep', 'mrbeast'], default='opus',
                    help='sep: Sếp quyết; mrbeast: MrBeast quyết thay Sếp; cho qua cổng Neon High ở đúng bản đã chấm')
+    p = sub.add_parser('carry', help='mang kết quả chấm chương sang bản chỉ khác mã bộ mẫu (sổ lỗi 63)')
+    p.add_argument('episode')
+    p.add_argument('--chapter', required=True)
+    p.add_argument('--code-commit', required=True, help='commit git của core/remotion lúc chấm chương')
+    p.add_argument('--from-sig', default='', help='chữ ký đã chấm ĐẠT (mặc định: bản ĐẠT gần nhất)')
+    p.add_argument('--by', choices=['sep', 'mrbeast'], default='mrbeast')
+    p.add_argument('--reason', required=True)
     p = sub.add_parser('upgrade-core')
     p.add_argument('episode')
     p.add_argument('--reason', required=True)

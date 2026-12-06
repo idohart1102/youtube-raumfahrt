@@ -17,131 +17,40 @@
    "kind": "illus",
    "year": 1962,
    "illus": {
-    "method": "a",
-    "items": [
+    "method": "b",
+    "items": [],
+    "layers": [
      {
-      "tag": "path",
-      "d": "M355,275 a32,26 0 1,0 64,0 a32,26 0 1,0 -64,0",
-      "color": "#8fd3ff",
-      "fill": "#16324a",
-      "width": 3,
-      "at": "ch00_1:Kurz",
-      "dur": 0.9
+      "img": "I15",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "depth": 0
      },
      {
-      "tag": "path",
-      "d": "M235,314 a10,12 0 1,0 20,0 a10,12 0 1,0 -20,0",
-      "color": "#8fd3ff",
-      "fill": "#16324a",
-      "width": 3,
-      "at": "ch00_1:Kurz",
-      "dur": 0.9
-     },
-     {
-      "tag": "path",
-      "d": "M714,420 a30,24 0 1,0 60,0 a30,24 0 1,0 -60,0",
-      "color": "#8fd3ff",
-      "fill": "#16324a",
-      "width": 3,
-      "at": "ch00_1:Kurz",
-      "dur": 0.9
-     },
-     {
-      "tag": "path",
-      "d": "M931,503 a38,9 0 1,0 76,0 a38,9 0 1,0 -76,0",
-      "color": "#8fd3ff",
-      "fill": "#16324a",
-      "width": 3,
-      "at": "ch00_1:Kurz",
-      "dur": 0.9
-     },
-     {
-      "tag": "path",
-      "d": "M975,577 a10,9 0 1,0 20,0 a10,9 0 1,0 -20,0",
-      "color": "#8fd3ff",
-      "fill": "#16324a",
-      "width": 3,
-      "at": "ch00_1:Kurz",
-      "dur": 0.9
-     },
-     {
-      "tag": "path",
-      "d": "M1083,585 a40,24 0 1,0 80,0 a40,24 0 1,0 -80,0",
-      "color": "#8fd3ff",
-      "fill": "#16324a",
-      "width": 3,
-      "at": "ch00_1:Kurz",
-      "dur": 0.9
-     },
-     {
-      "tag": "path",
-      "d": "M1053,646 a8,6 0 1,0 16,0 a8,6 0 1,0 -16,0",
-      "color": "#8fd3ff",
-      "fill": "#16324a",
-      "width": 3,
-      "at": "ch00_1:Kurz",
-      "dur": 0.9
-     },
-     {
-      "tag": "path",
-      "d": "M1242,880 a72,82 0 1,0 144,0 a72,82 0 1,0 -144,0",
-      "color": "#8fd3ff",
-      "fill": "#16324a",
-      "width": 3,
-      "at": "ch00_1:Kurz",
-      "dur": 0.9
-     },
-     {
-      "tag": "circle",
-      "x": 771,
-      "y": 459,
-      "r": 9,
-      "fill": "#ffb347",
-      "color": "#ffb347",
-      "width": 2,
-      "at": "ch00_1:Uhr",
-      "dur": 0.4
-     },
-     {
-      "tag": "circle",
-      "x": 771,
-      "y": 459,
-      "r": 46,
-      "color": "#ffb347",
-      "width": 4,
-      "at": "ch00_1:Uhr",
-      "dur": 0.8,
-      "grow": true
-     },
-     {
-      "tag": "text",
-      "x": 711,
-      "y": 549,
-      "text": "Honolulu",
-      "size": 56,
-      "font": "sans",
-      "color": "white",
-      "anchor": "middle",
-      "at": "ch00_1:Auf",
-      "dur": 0.6
+      "img": "m_honolulu",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "depth": 0
      }
     ],
     "camera": {
      "from": {
-      "s": 1.0,
-      "tilt": 14,
+      "s": 1.05,
+      "tilt": 10,
       "x": 0,
       "y": 0
      },
      "to": {
-      "s": 1.35,
-      "tilt": 20,
-      "x": 113.28000000000031,
-      "y": 60.54060000000004
+      "s": 1.4,
+      "tilt": 14,
+      "x": 79,
+      "y": 79
      }
     }
    },
-   "illus_reason": "Kein legaler Film/Foto von Honolulu in der Nacht des 8. Juli 1962; GPT 6.2 sol (Ảnh ghép 2026-12-06) bemängelt den Pazifik-Abendhimmel unter der konkreten Ortsangabe. Schematische Karte der Hawaii-Inseln mit Honolulu, klar als Grafik erkennbar."
+   "illus_reason": "Kein legaler Film/Foto von Honolulu in der Nacht des 8. Juli 1962; GPT 6.2 sol (Ảnh ghép 2026-12-06) bemängelt den Pazifik-Abendhimmel unter der konkreten Ortsangabe. NASA-Blue-Marble-Relief (PD, I15) als Kartengrund, Honolulu als grafische Markierung; klar als Karte erkennbar."
   },
   {
    "id": "s003",
