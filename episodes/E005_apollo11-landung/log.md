@@ -139,3 +139,4 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T18:28:36 dọn media bị loại [clip-bo] build/public/clips/s228.json (0.0 MB): cảnh s228 không còn trong kế hoạch
 - 2026-12-06T18:28:36 dọn media bị loại [clip-bo] build/public/clips/s228.mp4 (6.3 MB): cảnh s228 không còn trong kế hoạch
 - 2026-12-06T18:28:36 prune.py: đã dọn 14 file, giải phóng 0.06 GB
+- 2026-12-06T18:39:26 gỡ cờ dừng (thêm 1 lượt cho sheet): MrBeast quyết 2026-12-06: lượt 1 ảnh ghép là kế hoạch cũ trước khi đổi phim (cùng mã cảnh, khác nội dung); đây thực chất là lượt đầu của bản mới. Sửa theo nghĩa từng câu rồi soi lại; cổng vẫn phải ĐẠT.

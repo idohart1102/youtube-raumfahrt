@@ -312,3 +312,53 @@ I25:
   year: 1967
   kind: image
   death_audio: false
+I26:
+  file: media/raw/I26-Blick-aus-Eagle-nach-der-Landung-20-07-1969.jpg
+  title: Blick aus Eagle nach der Landung 20.07.1969
+  archive: NASA / images.nasa.gov
+  url: https://images-assets.nasa.gov/image/as11-37-5458/as11-37-5458~large.jpg
+  license: Public Domain (NASA as11-37-5458; images.nasa.gov)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+I27:
+  file: media/raw/I27-Schatten-von-Eagle-auf-der-Mondoberfl-che-20-07-1969.jpg
+  title: Schatten von Eagle auf der Mondoberfläche 20.07.1969
+  archive: NASA / images.nasa.gov
+  url: https://images-assets.nasa.gov/image/as11-37-5505/as11-37-5505~large.jpg
+  license: Public Domain (NASA as11-37-5505; images.nasa.gov)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+I28:
+  file: media/raw/I28-Armstrong-in-Eagle-nach-dem-Ausstieg-21-07-1969.jpg
+  title: Armstrong in Eagle nach dem Ausstieg 21.07.1969
+  archive: NASA / images.nasa.gov
+  url: https://images-assets.nasa.gov/image/as11-37-5528/as11-37-5528~orig.jpg
+  license: Public Domain (NASA as11-37-5528; images.nasa.gov)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+I29:
+  file: media/raw/I29-MOCR-w-hrend-Apollo-11-20-07-1969.jpg
+  title: MOCR während Apollo 11 20.07.1969
+  archive: NASA / images.nasa.gov
+  url: https://images-assets.nasa.gov/image/S69-39593/S69-39593~large.jpg
+  license: Public Domain (NASA S69-39593; images.nasa.gov)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+I30:
+  file: media/raw/I30-MOCR-Innenansicht-20-07-1969-3.jpg
+  title: MOCR Innenansicht 20.07.1969 (3)
+  archive: NASA / images.nasa.gov
+  url: https://images-assets.nasa.gov/image/S69-39815/S69-39815~large.jpg
+  license: Public Domain (NASA S69-39815; images.nasa.gov)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false

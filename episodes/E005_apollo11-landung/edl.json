@@ -200,13 +200,57 @@
    "id": "s013"
   },
   {
-   "at": "ch00_4+10.00",
-   "kind": "clip",
-   "year": 1969,
    "id": "s014",
-   "src": "F01",
-   "in": 1772.8,
-   "speed": 0.5
+   "at": "ch00_4+10.00",
+   "year": 1969,
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "rect",
+      "x": 760,
+      "y": 300,
+      "w": 400,
+      "h": 480,
+      "at": "ch00_4+10.10",
+      "color": "white",
+      "width": 3
+     },
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 460,
+      "text": "1201   GO",
+      "at": "ch00_4+10.60",
+      "size": 44,
+      "font": "mono",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 560,
+      "text": "1202   GO",
+      "at": "ch00_4+11.20",
+      "size": 44,
+      "font": "mono",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Tờ giấy viết tay của Garman (F31) không có ảnh; dựng sơ đồ tờ ghi mã"
   },
   {
    "at": "ch00_5",
@@ -433,36 +477,170 @@
    "in": 31.38
   },
   {
-   "at": "ch01_2+9.50",
-   "kind": "clip",
-   "year": 1969,
    "id": "s023",
-   "src": "F05",
-   "in": 42.37
+   "at": "ch01_2+9.50",
+   "year": 1969,
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "rect",
+      "x": 330,
+      "y": 470,
+      "w": 360,
+      "h": 140,
+      "at": "ch01_2+9.60",
+      "color": "dim",
+      "width": 3
+     },
+     {
+      "tag": "rect",
+      "x": 780,
+      "y": 470,
+      "w": 360,
+      "h": 140,
+      "at": "ch01_2+9.60",
+      "color": "ice",
+      "width": 5
+     },
+     {
+      "tag": "rect",
+      "x": 1230,
+      "y": 470,
+      "w": 360,
+      "h": 140,
+      "at": "ch01_2+9.60",
+      "color": "dim",
+      "width": 3
+     },
+     {
+      "tag": "text",
+      "x": 510,
+      "y": 540,
+      "text": "FLIGHT",
+      "at": "ch01_2+9.70",
+      "size": 40,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "GUIDO",
+      "at": "ch01_2+9.70",
+      "size": 40,
+      "font": "sans",
+      "color": "ice",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 1410,
+      "y": 540,
+      "text": "CAPCOM",
+      "at": "ch01_2+9.70",
+      "size": 40,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Vai GUIDO trong dãy bàn (F05-F07); tránh gán mặt người cụ thể cho GUIDO"
   },
   {
-   "at": "ch01_3",
-   "kind": "clip",
-   "year": 1969,
    "id": "s024",
-   "src": "F05",
-   "in": 77.06
+   "at": "ch01_3",
+   "year": 1969,
+   "kind": "illus",
+   "illus": {
+    "method": "b",
+    "items": [],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.1
+     }
+    },
+    "layers": [
+     {
+      "x": 0.62,
+      "y": 0.5,
+      "w": 0.3,
+      "depth": 1,
+      "img": "cut-bales"
+     }
+    ]
+   },
+   "illus_method": "b",
+   "illus_reason": "Steve Bales (ảnh thật I07, 08/1969) tách lớp đúng lúc đọc tên"
   },
   {
-   "at": "ch01_3+5.00",
-   "kind": "clip",
-   "year": 1969,
    "id": "s025",
-   "src": "F05",
-   "in": 89.81
-  },
-  {
-   "at": "ch01_3+10.00",
-   "kind": "clip",
+   "at": "ch01_3+5.00",
    "year": 1969,
-   "id": "s026",
-   "src": "F05",
-   "in": 105.32
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 470,
+      "text": "OTTUMWA, IOWA · 1942",
+      "at": "ch01_3:Ottumwa",
+      "size": 44,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 610,
+      "text": "NASA · ENDE 1964",
+      "at": "ch01_3:Ende",
+      "size": 44,
+      "font": "sans",
+      "color": "ice",
+      "anchor": "middle"
+     },
+     {
+      "tag": "line",
+      "x1": 560,
+      "y1": 540,
+      "x2": 1360,
+      "y2": 540,
+      "at": "ch01_3:Ottumwa",
+      "color": "dim",
+      "width": 2
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Tiểu sử Bales (F26): nơi sinh, năm vào NASA; không có ảnh đúng"
   },
   {
    "at": "ch01_3+15.00",
@@ -569,13 +747,129 @@
    "speed": 0.5
   },
   {
-   "at": "ch01_6+14.50",
-   "kind": "clip",
-   "year": 1969,
    "id": "s036",
-   "src": "F07",
-   "in": 223.15,
-   "stand_in": "Mission Control der Apollo-Ära (NASA-Film), nicht der Moment selbst"
+   "at": "ch01_6+14.50",
+   "year": 1969,
+   "kind": "illus",
+   "illus": {
+    "method": "b",
+    "items": [
+     {
+      "tag": "text",
+      "x": 260,
+      "y": 700,
+      "text": "GARMAN",
+      "at": "ch01_6+14.50",
+      "size": 34,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 660,
+      "y": 700,
+      "text": "BALES",
+      "at": "ch01_6+14.90",
+      "size": 34,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 1060,
+      "y": 700,
+      "text": "KRANZ",
+      "at": "ch01_6+15.30",
+      "size": 34,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 1460,
+      "y": 700,
+      "text": "DUKE",
+      "at": "ch01_6+15.70",
+      "size": 34,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "line",
+      "x1": 380,
+      "y1": 640,
+      "x2": 540,
+      "y2": 640,
+      "at": "ch01_6+14.50",
+      "color": "ice",
+      "width": 4
+     },
+     {
+      "tag": "line",
+      "x1": 780,
+      "y1": 640,
+      "x2": 940,
+      "y2": 640,
+      "at": "ch01_6+14.90",
+      "color": "ice",
+      "width": 4
+     },
+     {
+      "tag": "line",
+      "x1": 1180,
+      "y1": 640,
+      "x2": 1340,
+      "y2": 640,
+      "at": "ch01_6+15.30",
+      "color": "ice",
+      "width": 4
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    },
+    "layers": [
+     {
+      "x": 0.135,
+      "y": 0.42,
+      "w": 0.14,
+      "depth": 1,
+      "img": "cut-garman"
+     },
+     {
+      "x": 0.345,
+      "y": 0.42,
+      "w": 0.14,
+      "depth": 1,
+      "img": "cut-bales"
+     },
+     {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.14,
+      "depth": 1,
+      "img": "cut-kranz"
+     },
+     {
+      "x": 0.76,
+      "y": 0.42,
+      "w": 0.14,
+      "depth": 1,
+      "img": "cut-duke"
+     }
+    ]
+   },
+   "illus_method": "b",
+   "illus_reason": "Chuỗi truyền quyết định Garman → Bales → Kranz → Duke (F33, F54); ảnh thật tách lớp"
   },
   {
    "at": "ch01_6+19.50",
@@ -586,13 +880,12 @@
    "in": 97.81
   },
   {
-   "at": "ch01_7",
-   "kind": "clip",
-   "year": 1969,
    "id": "s038",
-   "src": "F07",
-   "in": 87.85,
-   "stand_in": "Mission Control der Apollo-Ära (NASA-Film), nicht der Moment selbst"
+   "at": "ch01_7",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F04",
+   "in": 1205.19
   },
   {
    "at": "ch02_1",
@@ -611,12 +904,12 @@
    "in": 147.83
   },
   {
-   "at": "ch02_1+10.00",
-   "kind": "clip",
-   "year": 1969,
    "id": "s041",
-   "src": "F03",
-   "in": 390.06
+   "at": "ch02_1+10.00",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F04",
+   "in": 1156.57
   },
   {
    "at": "ch02_2",
@@ -636,12 +929,12 @@
    "speed": 0.5
   },
   {
-   "at": "ch02_2+10.00",
-   "kind": "clip",
-   "year": 1969,
    "id": "s044",
-   "src": "F03",
-   "in": 558.01
+   "at": "ch02_2+10.00",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F04",
+   "in": 1168.55
   },
   {
    "at": "ch02_2+15.00",
@@ -751,13 +1044,13 @@
    "speed": 0.5
   },
   {
-   "at": "ch02_7+5.00",
-   "kind": "clip",
-   "year": 1969,
    "id": "s057",
-   "src": "F01",
-   "in": 1951.16,
-   "speed": 0.5
+   "at": "ch02_7+5.00",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F04",
+   "in": 1198.98,
+   "stand_in": "Erde über dem Mondhorizont, Apollo-11-Film aus dem Orbit, nicht aus Eagle beim Abstieg"
   },
   {
    "at": "ch02_7+10.00",
@@ -1036,13 +1329,12 @@
    "stand_in": "Mission Control der Apollo-Ära (NASA-Film), nicht der Moment selbst"
   },
   {
-   "at": "ch03_1+15.00",
-   "kind": "clip",
-   "year": 1969,
    "id": "s069",
-   "src": "F01",
-   "in": 1823.33,
-   "speed": 0.5
+   "at": "ch03_1+15.00",
+   "year": 1969,
+   "kind": "still",
+   "img": "I23",
+   "motion": "in"
   },
   {
    "at": "ch03_1+20.00",
@@ -1086,21 +1378,12 @@
    "id": "s071"
   },
   {
-   "at": "ch03_2+10.00",
-   "kind": "clip",
-   "year": 1969,
    "id": "s072",
-   "src": "F01",
-   "in": 1826.03,
-   "speed": 0.5
-  },
-  {
-   "at": "ch03_2+15.00",
-   "kind": "clip",
+   "at": "ch03_2+10.00",
    "year": 1969,
-   "id": "s073",
-   "src": "F05",
-   "in": 114.28
+   "kind": "still",
+   "img": "I22",
+   "motion": "in"
   },
   {
    "at": "ch03_3",
@@ -1135,13 +1418,47 @@
    "id": "s074"
   },
   {
-   "at": "ch03_3+10.00",
-   "kind": "clip",
-   "year": 1969,
    "id": "s075",
-   "src": "F01",
-   "in": 1831.32,
-   "speed": 0.5
+   "at": "ch03_3+10.00",
+   "year": 1969,
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 420,
+      "text": "ÜBUNG · 5.7.1969",
+      "at": "ch03_3+10.20",
+      "size": 36,
+      "font": "mono",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 560,
+      "text": "ABBRUCH",
+      "at": "ch03_3:Abbruch",
+      "size": 96,
+      "font": "sans",
+      "color": "red",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Lệnh hủy trong buổi tập 05/07/1969 (F29); không có hình buổi tập"
   },
   {
    "at": "ch03_4",
@@ -1208,24 +1525,22 @@
    "id": "s077"
   },
   {
-   "at": "ch03_6",
-   "kind": "clip",
-   "year": 1969,
-   "stand_in": "phòng điều khiển Houston thời Apollo (không gán buổi mô phỏng)",
    "id": "s078",
-   "src": "F01",
-   "in": 1834.42,
-   "speed": 0.5
+   "at": "ch03_6",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F07",
+   "in": 117.32,
+   "stand_in": "Kontrollzentrum der Apollo-Ära (NASA-Film), nicht der Übung vom 5. Juli selbst"
   },
   {
-   "at": "ch03_6+5.00",
-   "kind": "clip",
-   "year": 1969,
-   "stand_in": "phòng điều khiển Houston thời Apollo (không gán buổi mô phỏng)",
    "id": "s079",
-   "src": "F01",
-   "in": 1839.31,
-   "speed": 0.5
+   "at": "ch03_6+5.00",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F07",
+   "in": 124.06,
+   "stand_in": "Kontrollzentrum der Apollo-Ära (NASA-Film), nicht der Übung vom 5. Juli selbst"
   },
   {
    "at": "ch03_6+10.00",
@@ -1276,24 +1591,47 @@
    "stand_in": "Mission Control der Apollo-Ära (NASA-Film), nicht der Moment selbst"
   },
   {
-   "at": "ch03_9",
-   "kind": "clip",
-   "year": 1969,
-   "stand_in": "điều phối viên Houston với giấy tờ (không phải lúc soạn danh sách)",
    "id": "s085",
-   "src": "F01",
-   "in": 1847.3,
-   "speed": 0.5
-  },
-  {
-   "at": "ch03_9+5.00",
-   "kind": "clip",
+   "at": "ch03_9",
    "year": 1969,
-   "stand_in": "điều phối viên Houston với giấy tờ (không phải lúc soạn danh sách)",
-   "id": "s086",
-   "src": "F01",
-   "in": 1850.0,
-   "speed": 0.5
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 360,
+      "text": "ALARMCODES",
+      "at": "ch03_9+0.20",
+      "size": 40,
+      "font": "mono",
+      "color": "ice",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "1201 · 1202 · …",
+      "at": "ch03_9:durch",
+      "size": 56,
+      "font": "mono",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Đội rà từng mã báo động (F30, F31); không có hình"
   },
   {
    "at": "ch03_9+10.00",
@@ -1723,39 +2061,6 @@
       "width": 0
      },
      {
-      "tag": "rect",
-      "x": 372,
-      "y": 532,
-      "w": 116,
-      "h": 176,
-      "at": "ch04_4+4.70",
-      "color": "white",
-      "fill": "white",
-      "width": 0
-     },
-     {
-      "tag": "rect",
-      "x": 542,
-      "y": 532,
-      "w": 116,
-      "h": 176,
-      "at": "ch04_4+5.40",
-      "color": "white",
-      "fill": "white",
-      "width": 0
-     },
-     {
-      "tag": "rect",
-      "x": 712,
-      "y": 532,
-      "w": 116,
-      "h": 176,
-      "at": "ch04_4+0.50",
-      "color": "white",
-      "fill": "white",
-      "width": 0
-     },
-     {
       "tag": "text",
       "x": 960,
       "y": 820,
@@ -1764,17 +2069,6 @@
       "size": 40,
       "font": "mono",
       "color": "red",
-      "anchor": "middle"
-     },
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 440,
-      "text": "NEUSTART",
-      "at": "ch04_4+1.90",
-      "size": 40,
-      "font": "mono",
-      "color": "white",
       "anchor": "middle"
      }
     ]
@@ -1884,83 +2178,6 @@
       "y": 532,
       "w": 116,
       "h": 176,
-      "at": "ch04_5+5.40",
-      "color": "ice",
-      "fill": "ice",
-      "width": 0
-     },
-     {
-      "tag": "rect",
-      "x": 542,
-      "y": 532,
-      "w": 116,
-      "h": 176,
-      "at": "ch04_5+0.50",
-      "color": "ice",
-      "fill": "ice",
-      "width": 0
-     },
-     {
-      "tag": "rect",
-      "x": 712,
-      "y": 532,
-      "w": 116,
-      "h": 176,
-      "at": "ch04_5+1.20",
-      "color": "ice",
-      "fill": "ice",
-      "width": 0
-     },
-     {
-      "tag": "rect",
-      "x": 882,
-      "y": 532,
-      "w": 116,
-      "h": 176,
-      "at": "ch04_5+1.90",
-      "color": "ice",
-      "fill": "ice",
-      "width": 0
-     },
-     {
-      "tag": "rect",
-      "x": 1052,
-      "y": 532,
-      "w": 116,
-      "h": 176,
-      "at": "ch04_5+2.60",
-      "color": "ice",
-      "fill": "ice",
-      "width": 0
-     },
-     {
-      "tag": "rect",
-      "x": 1222,
-      "y": 532,
-      "w": 116,
-      "h": 176,
-      "at": "ch04_5+3.30",
-      "color": "ice",
-      "fill": "ice",
-      "width": 0
-     },
-     {
-      "tag": "rect",
-      "x": 1392,
-      "y": 532,
-      "w": 116,
-      "h": 176,
-      "at": "ch04_5+4.00",
-      "color": "ice",
-      "fill": "ice",
-      "width": 0
-     },
-     {
-      "tag": "rect",
-      "x": 372,
-      "y": 532,
-      "w": 116,
-      "h": 176,
       "at": "ch04_5:wichtigen+0.0",
       "color": "white",
       "fill": "white",
@@ -1987,17 +2204,6 @@
       "color": "white",
       "fill": "white",
       "width": 0
-     },
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 820,
-      "text": "KEIN FACH FREI",
-      "at": "ch04_5+1.20",
-      "size": 40,
-      "font": "mono",
-      "color": "red",
-      "anchor": "middle"
      },
      {
       "tag": "text",
@@ -3023,13 +3229,66 @@
    "speed": 0.5
   },
   {
-   "at": "ch06_6+10.00",
-   "kind": "clip",
-   "year": 1969,
    "id": "s150",
-   "src": "F01",
-   "in": 1908.62,
-   "speed": 0.5
+   "at": "ch06_6+10.00",
+   "year": 1969,
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "circle",
+      "cx": 760,
+      "cy": 540,
+      "r": 150,
+      "at": "ch06_6+10.10",
+      "color": "dim",
+      "width": 3
+     },
+     {
+      "tag": "text",
+      "x": 760,
+      "y": 780,
+      "text": "KLEINER KRATER",
+      "at": "ch06_6+10.20",
+      "size": 34,
+      "font": "mono",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "circle",
+      "cx": 1200,
+      "cy": 540,
+      "r": 14,
+      "at": "ch06_6+11.00",
+      "color": "ice",
+      "fill": "ice",
+      "width": 0
+     },
+     {
+      "tag": "text",
+      "x": 1060,
+      "y": 500,
+      "text": "≈ 60 M",
+      "at": "ch06_6+11.20",
+      "size": 34,
+      "font": "mono",
+      "color": "ice",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Sa bàn: Eagle đáp khoảng 60 m sau hố nhỏ Little West Crater (F71); không có hình từ trên"
   },
   {
    "at": "ch06_7",
@@ -3253,40 +3512,58 @@
    "id": "s173"
   },
   {
-   "at": "ch07_9",
-   "kind": "clip",
-   "year": 1969,
    "id": "s174",
-   "src": "F01",
-   "in": 2124.34,
-   "speed": 0.5
+   "at": "ch07_9",
+   "year": 1969,
+   "kind": "still",
+   "img": "I28",
+   "motion": "in",
+   "stand_in": "Armstrong in Eagle nach dem Mondspaziergang (21.07.1969), nicht beim Satz selbst"
   },
   {
-   "at": "o08",
-   "kind": "clip",
-   "year": 1969,
    "id": "s175",
-   "src": "F01",
-   "in": 2108.67,
-   "speed": 0.5
+   "at": "o08",
+   "year": 1969,
+   "kind": "still",
+   "img": "I26",
+   "motion": "in"
   },
   {
-   "at": "o08+3.75",
-   "kind": "clip",
-   "year": 1969,
    "id": "s176",
-   "src": "F01",
-   "in": 2164.49,
-   "speed": 0.5
+   "at": "o08+3.75",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F04",
+   "in": 1216.8
   },
   {
-   "at": "ch07_10",
-   "kind": "clip",
-   "year": 1969,
    "id": "s177",
-   "src": "F03",
-   "in": 655.11,
-   "speed": 0.5
+   "at": "ch07_10",
+   "year": 1969,
+   "kind": "illus",
+   "illus": {
+    "method": "b",
+    "items": [],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.1
+     }
+    },
+    "layers": [
+     {
+      "x": 0.62,
+      "y": 0.5,
+      "w": 0.3,
+      "depth": 1,
+      "img": "cut-duke"
+     }
+    ]
+   },
+   "illus_method": "b",
+   "illus_reason": "Charlie Duke (ảnh thật I17) tách lớp; không có phim Duke lúc nói vấp"
   },
   {
    "at": "o09",
@@ -3307,13 +3584,36 @@
    "speed": 0.5
   },
   {
-   "at": "ch07_11",
-   "kind": "clip",
-   "year": 1969,
-   "stand_in": "Armstrong trong mũ (ngày phóng), lời không gán ngày",
    "id": "s180",
-   "src": "F03",
-   "in": 327.68
+   "at": "ch07_11",
+   "year": 1969,
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "PULS · 150 / MIN",
+      "at": "ch07_11:150",
+      "size": 72,
+      "font": "mono",
+      "color": "red",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Nhịp tim Armstrong 150/phút lúc hạ cánh (F46); không có hình"
   },
   {
    "at": "ch07_11+5.00",
@@ -3344,22 +3644,45 @@
    "speed": 0.5
   },
   {
-   "at": "ch07_12+10.00",
-   "kind": "clip",
-   "year": 1969,
    "id": "s184",
-   "src": "F03",
-   "in": 744.32,
-   "speed": 0.5
+   "at": "ch07_12+10.00",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F07",
+   "in": 130.8,
+   "stand_in": "Kontrollzentrum der Apollo-Ära (NASA-Film), nicht der genannte Moment selbst"
   },
   {
-   "at": "ch07_12+15.00",
-   "kind": "clip",
-   "year": 1969,
    "id": "s185",
-   "src": "F03",
-   "in": 747.02,
-   "speed": 0.5
+   "at": "ch07_12+15.00",
+   "year": 1969,
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "„STAY FOR T1“",
+      "at": "ch07_12+15.20",
+      "size": 64,
+      "font": "sans",
+      "color": "ice",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Lệnh „Stay for T1“ (F68); không có hình"
   },
   {
    "at": "ch07_13",
@@ -3370,31 +3693,78 @@
    "id": "s186"
   },
   {
-   "at": "ch07_13+4.50",
-   "kind": "clip",
-   "year": 1969,
    "id": "s187",
-   "src": "F03",
-   "in": 752.2,
-   "speed": 0.5
-  },
-  {
-   "at": "ch07_13+9.50",
-   "kind": "clip",
+   "at": "ch07_13+4.50",
    "year": 1969,
-   "id": "s188",
-   "src": "F03",
-   "in": 754.9,
-   "speed": 0.5
-  },
-  {
-   "at": "ch07_13+14.50",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s189",
-   "src": "F03",
-   "in": 764.38,
-   "speed": 0.5
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "rect",
+      "x": 1300,
+      "y": 440,
+      "w": 300,
+      "h": 200,
+      "at": "ch07_13+4.60",
+      "color": "dim",
+      "width": 3
+     },
+     {
+      "tag": "text",
+      "x": 1450,
+      "y": 400,
+      "text": "TRIEBWERK",
+      "at": "ch07_13+4.70",
+      "size": 34,
+      "font": "mono",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "line",
+      "x1": 300,
+      "y1": 540,
+      "x2": 1300,
+      "y2": 540,
+      "at": "ch07_13+4.80",
+      "color": "ice",
+      "width": 6
+     },
+     {
+      "tag": "text",
+      "x": 800,
+      "y": 480,
+      "text": "GEFRORENER TREIBSTOFF",
+      "at": "ch07_13:gefriert",
+      "size": 34,
+      "font": "mono",
+      "color": "ice",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 800,
+      "y": 640,
+      "text": "DRUCK ↑",
+      "at": "ch07_13:Druck",
+      "size": 44,
+      "font": "mono",
+      "color": "red",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Nhiên liệu đóng băng trong đường ống sau khi đáp (F69); không có hình"
   },
   {
    "at": "ch08_1",
@@ -3433,22 +3803,36 @@
    "speed": 0.5
   },
   {
-   "at": "ch08_2+10.00",
-   "kind": "clip",
-   "year": 1969,
    "id": "s194",
-   "stand_in": "Mondfähre Eagle im Mondorbit (Aufstiegsstufe, 21.07.1969), nicht der Landeanflug",
-   "src": "F03",
-   "in": 1315.06
-  },
-  {
-   "at": "ch08_2+15.00",
-   "kind": "clip",
+   "at": "ch08_2+10.00",
    "year": 1969,
-   "id": "s195",
-   "src": "F03",
-   "in": 663.65,
-   "speed": 0.5
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "MIT INSTRUMENTATION LAB",
+      "at": "ch08_2:Labor",
+      "size": 56,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Lỗi được tìm ra ở MIT Instrumentation Lab (F50); không có hình"
   },
   {
    "at": "ch08_3",
@@ -3457,15 +3841,6 @@
    "motion": "in",
    "year": 1969,
    "id": "s196"
-  },
-  {
-   "at": "ch08_3+4.50",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s197",
-   "stand_in": "Mondfähre Eagle im Mondorbit (Aufstiegsstufe, 21.07.1969), nicht der Landeanflug",
-   "src": "F03",
-   "in": 1322.83
   },
   {
    "at": "ch08_3+9.50",
@@ -3621,15 +3996,6 @@
    "year": 1969
   },
   {
-   "at": "ch08_6+5.00",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s206",
-   "stand_in": "Mondfähre Eagle im Mondorbit (Aufstiegsstufe, 21.07.1969), nicht der Landeanflug",
-   "src": "F03",
-   "in": 1377.24
-  },
-  {
    "at": "ch08_6+10.00",
    "kind": "clip",
    "year": 1969,
@@ -3646,15 +4012,6 @@
    "year": 1969,
    "stand_in": "LM-1 am Startplatz 1967 (frühere Mondfähre)",
    "id": "s208"
-  },
-  {
-   "at": "ch08_7+4.50",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s209",
-   "stand_in": "Mondfähre Eagle im Mondorbit (Aufstiegsstufe, 21.07.1969), nicht der Landeanflug",
-   "src": "F03",
-   "in": 1385.02
   },
   {
    "at": "ch08_7+9.50",
@@ -4048,6 +4405,17 @@
       "font": "sans",
       "color": "white",
       "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 640,
+      "text": "FREIHEITSMEDAILLE",
+      "at": "ch10_1:Freiheitsmedaille",
+      "size": 40,
+      "font": "sans",
+      "color": "ice",
+      "anchor": "middle"
      }
     ],
     "camera": {
@@ -4063,14 +4431,6 @@
    "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): ảnh I07 (Bales 08/1969) tách lớp + dòng thời gian 13.08.1969 Los Angeles",
    "year": 1969,
    "id": "s236"
-  },
-  {
-   "at": "ch10_1+10.00",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s237",
-   "src": "F03",
-   "in": 901.85
   },
   {
    "at": "ch10_2",
@@ -4137,26 +4497,39 @@
    "id": "s239"
   },
   {
-   "at": "ch10_3+10.00",
-   "kind": "clip",
+   "id": "s241",
+   "at": "ch10_4",
    "year": 1969,
-   "id": "s240",
-   "src": "F03",
-   "in": 906.76
+   "kind": "still",
+   "img": "I29",
+   "motion": "in",
+   "stand_in": "Mission Control am 20.07.1969, hier für Bales’ spätere Laufbahn in Houston, kein bestimmter Tag"
   },
   {
-   "at": "ch10_4",
+   "id": "s242",
+   "at": "ch10_4+10.00",
+   "year": 1969,
    "kind": "illus",
    "illus": {
     "method": "a",
     "items": [
      {
+      "tag": "rect",
+      "x": 760,
+      "y": 280,
+      "w": 400,
+      "h": 480,
+      "at": "ch10_4+10.10",
+      "color": "white",
+      "width": 3
+     },
+     {
       "tag": "text",
       "x": 960,
-      "y": 540,
-      "text": "BALES · GARMAN",
-      "at": "ch10_4+0.30",
-      "size": 44,
+      "y": 840,
+      "text": "JACK GARMAN · 1944–2016",
+      "at": "ch10_4:stirbt",
+      "size": 40,
       "font": "sans",
       "color": "white",
       "anchor": "middle"
@@ -4172,65 +4545,66 @@
     }
    },
    "illus_method": "a",
-   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): hai thẻ chân dung tách lớp I07 → I08 với dòng năm",
-   "year": 1969,
-   "id": "s241"
+   "illus_reason": "Danh sách viết tay Garman giữ lại (F31, F28); không có ảnh"
   },
   {
-   "at": "ch10_4+10.00",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s242",
-   "src": "F03",
-   "in": 913.73
-  },
-  {
-   "at": "ch10_4+15.00",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s243",
-   "src": "F03",
-   "in": 965.38
-  },
-  {
-   "at": "ch10_4+20.00",
-   "kind": "clip",
-   "year": 1969,
    "id": "s244",
-   "src": "F04",
-   "in": 1456.24
+   "at": "ch10_4+20.00",
+   "year": 1969,
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 480,
+      "text": "MARGARET HAMILTON",
+      "at": "ch10_4:Margaret",
+      "size": 56,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 600,
+      "text": "† 30.9.2026 · 90 JAHRE",
+      "at": "ch10_4:gestorben",
+      "size": 40,
+      "font": "mono",
+      "color": "ice",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Margaret Hamilton mất 30/09/2026, 90 tuổi (F67); không có ảnh hợp pháp"
   },
   {
-   "at": "ch10_4+25.00",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s245",
-   "src": "F04",
-   "in": 1465.24
-  },
-  {
-   "at": "ch10_4+30.00",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s246",
-   "src": "F04",
-   "in": 1474.24
-  },
-  {
-   "at": "ch10_5",
-   "kind": "clip",
-   "year": 1969,
    "id": "s247",
-   "src": "F04",
-   "in": 2274.22
+   "at": "ch10_5",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F05",
+   "in": 54.1
   },
   {
-   "at": "ch10_5+5.00",
-   "kind": "clip",
-   "year": 1969,
    "id": "s248",
-   "src": "F04",
-   "in": 2352.49
+   "at": "ch10_5+5.00",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F05",
+   "in": 60.8
   },
   {
    "at": "ch10_5+10.00",
