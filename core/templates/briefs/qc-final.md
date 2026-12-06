@@ -7,3 +7,4 @@ nhãn, sai thời đại, chữ đè nhau. Đoạn 3/3: kiểm thêm 15-20 giây
 Tên trong qa/lexicon_ok.md đã được duyệt cách đọc: không chê lại, chỉ báo khi nghe khác hẳn.
 Định dạng: bảng | Mốc (trong đoạn) | Mức | Lỗi | Cách sửa (cảnh/đoạn giọng cụ thể) |; rồi 3 điểm mạnh, 3 điểm yếu.
 Thang điểm docs/qc-checklist.md mục "Bản cuối" (100 điểm). Dòng cuối đúng dạng KẾT LUẬN.
+Ghi chú của điều phối cho lượt này (nếu có): {NOTE}
