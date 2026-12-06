@@ -32,14 +32,14 @@ Từ khóa chính có trong tiêu đề: có / không (không thì đưa vào th
 Nhánh: <A vidIQ / B miễn phí> (credit lúc kiểm <…>, ước <…>; dùng chung danh sách video mẫu mục 2a: có / không)
 Nguyên lý mượn từ mẫu: <nguyên lý → video mẫu số …>. Phong cách không mượn: <…>
 
-| Phương án | Bố cục | Chữ thumbnail (nghĩa tiếng Việt) | Nhãn thời điểm | Ảnh tư liệu dự kiến (nguồn, giấy phép) | Đối chiếu nguyên tắc kênh (12 dòng) |
+| Phương án | Bố cục | Chữ thumbnail ≤ 6 từ (nghĩa tiếng Việt) | Từ khóa chủ đề + chủ thể (phép thử 1 giây) | Ảnh tư liệu dự kiến (nguồn, giấy phép) | Đối chiếu nguyên tắc kênh (12 dòng) |
 |---|---|---|---|---|---|
 | 1 (khuyên) | | | | | đạt / loại vì dòng … |
 | 2 (khác hướng: chủ thể / bố cục / cảm xúc) | | | | | |
 
 Mâu thuẫn mẫu ngoài ↔ nguyên tắc kênh (cho MrBeast): <mẫu, yếu tố, luật chặn, thay bằng gì / không có>
 
-- Chữ thumbnail không lặp chữ tiêu đề: đã kiểm bằng `check_title.py --thumb`.
+- Chữ thumbnail: có từ khóa chủ đề, ngoài từ khóa không lặp chữ tiêu đề (luật v5.2): đã kiểm bằng `check_title.py --thumb … --topic …`.
 - Bố cục khác tập trước (sổ `research/so-dong-goi.md`), cả 2 phương án: <…>
 - Sếp chọn ở gđ 2 (luật v5.0 mục 3.5), khi đã có ảnh thật.
 

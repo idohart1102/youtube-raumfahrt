@@ -45,7 +45,7 @@ Mặc định là **không đặt thẻ**. Một chi tiết phải tự giành �
 - Thông tin có thể chuyển thành âm thanh (tiếng tim đập, máy đo tim kêu đều) thì dùng âm thanh thay thẻ.
 
 ## 5. Ghi nguồn
-- Ghi nguồn đầy đủ ở mô tả video. Từ E003 **không** có màn hình ghi nguồn và **không** có chữ nguồn, credit, giấy phép nào trên hình (kể cả tiền tố "Foto:" ở nhãn thời điểm); nguồn đòi ghi công trên hình thì không dùng (Sếp chốt 2026-12-06). E001-E002 giữ màn hình ghi nguồn cũ cho tới lượt sửa riêng.
+- Ghi nguồn đầy đủ ở mô tả video, **bằng chữ, không link** (cơ quan/kho + mã hồ sơ hoặc tên phim + giấy phép; Sếp chốt 2026-12-06, mọi tập từ E002; sổ tay C.1 mục 11). Từ E003 **không** có màn hình ghi nguồn và **không** có chữ nguồn, credit, giấy phép nào trên hình (kể cả tiền tố "Foto:" ở nhãn thời điểm); nguồn đòi ghi công trên hình thì không dùng (Sếp chốt 2026-12-06). E001-E002 giữ màn hình ghi nguồn cũ cho tới lượt sửa riêng.
 - Từ E002 không có nhãn hay chữ nào báo AI trên hình (bỏ "KI-Illustration"; hiến pháp 4.8 Điều 3 mục 3, 9) (Sếp chốt 2026-12-05, từ E002; E001 giữ nguyên). Việc dùng AI luôn ghi trong mô tả video.
 - Từ E002 không có chữ "Symbolbild" trên hình (Sếp chốt 2026-12-05 sau khi xem E001; E001 giữ bản cũ). Cảnh dễ gây hiểu nhầm thì đổi hình đúng hơn, hoặc khai stand_in và giữ lời không khẳng định.
 

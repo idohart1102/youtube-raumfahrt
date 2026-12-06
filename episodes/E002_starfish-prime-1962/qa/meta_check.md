@@ -9,4 +9,7 @@ Kết luận: **ĐẠT** (0 lỗi, 0 cảnh báo)
 ## Cảnh báo
 
 ## Số đo
-- Mô tả 4545 ký tự; 3 hashtag; 19 tag (327 ký tự); 8 chương
+- Mô tả 4688 ký tự; 3 hashtag; 19 tag (327 ký tự); 8 chương
+- Từ khóa „Starfish Prime“: 4 lần
+- Từ khóa „Atomwaffe“: 3 lần
+- Từ khóa „Kalter Krieg“: 3 lần

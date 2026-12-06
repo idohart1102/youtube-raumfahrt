@@ -260,7 +260,7 @@ def do_reuse(a, ep):
         if not plan.get(c['id'], {}).get('reuse_ok'):
             continue
         for d in cuts:
-            if d['id'] != c['id'] and d['src'] == c['src'] and d['in'] < c['in'] + c['dur'] and c['in'] < d['in'] + d['dur']:
+            if d['id'] != c['id'] and d['src'] == c['src'] and d['in'] < rz.src_span(c)[1] and c['in'] < rz.src_span(d)[1]:
                 pairs[c['id']] = d['id']
                 break
     for x, y, _ in checks.copies(cuts, checks.dhashes(ep, cuts, foot), same_src=True):

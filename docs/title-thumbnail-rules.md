@@ -1,5 +1,5 @@
 # Nguyên tắc tiêu đề và thumbnail cho Raumzeugen
-Bản v5.0. Sếp duyệt ngày 2026-12-05 (v5.0, 2026-12-06, **Sếp chốt trực tiếp**: mỗi tập đúng 2 phương án thumbnail, phương án 1 là bản MrBeast khuyên, phương án 2 khác hướng rõ, cả 2 qua đủ bước đối chiếu nguyên tắc kênh; **Sếp chọn** trên item của tập, phần thumbnail chưa giao kho tới khi Sếp chọn, bản không được chọn dọn theo luật cứng 13 (mục 3.5); thumbnail không còn do MrBeast quyết; v4.9, 2026-12-06: thứ tự nền thumbnail ảnh thật → asset 9router/minh họa tách nền → ảnh AI khác, cấm mặt người thật do AI vẽ hoặc sửa, ảnh `vidiq_refine_thumbnail` tính là ảnh AI, thiếu credit vidIQ được vào kho với cờ "chưa chấm vidIQ" và chấm bù trước khi đăng, dọn nháp thumbnail bằng `prune.py`; MrBeast quyết thay Sếp; quy trình ở skill `tao-thumbnail`; v4.8, 2026-12-06: mục 1 điểm 6 cho dùng lại cụm mở đầu phổ thông của tiếng Đức, phần ngoặt, con số, chi tiết phải là của mình, ví dụ E003, MrBeast duyệt; v4.7, 2026-12-06: thumbnail không có logo kênh, logo R chỉ ở trong video góc phải trên theo hiến pháp 4.10, MrBeast duyệt thay Sếp; v4.6 bỏ nhãn "Symbolbild" ở góc thumbnail từ E002, MrBeast chốt thay Sếp; v4.3 thêm khuôn K10; v4.4 bỏ chữ "KI-Illustration" trên thumbnail và bỏ ảnh DLR khỏi danh sách nguồn vì DLR dùng CC BY-NC-ND; v4.5 đếm xoay vòng theo từng kênh, màu và font thumbnail theo bộ áo, hết credit vidIQ thì nhắn Sếp nâng gói).
+Bản v5.2. Sếp duyệt ngày 2026-12-05 (v5.2, 2026-12-06, **Sếp chốt trực tiếp**, hiệu lực ngay, mọi tập: **phép thử 1 giây** (mục 3.1 điểm 0), chữ chính **tối đa 6 từ** và **được dùng từ khóa chủ đề dù tiêu đề đã có** (mục 2.3, 3.1 điểm 3), **bỏ ô nhãn thời điểm chữ Mono** trên thumbnail (mục 3.1 điểm 5); căn cứ `research/thumbnail-ctr-proposal.md`, các điểm khác của nghiên cứu vẫn chỉ là đề xuất; v5.1, 2026-12-06: thumbnail không mép cứng, lớp tối sau chữ chuyển mượt 25-35% chiều ngang, mục 3.1, Sếp nhận xét, MrBeast chốt; v5.0, 2026-12-06, **Sếp chốt trực tiếp**: mỗi tập đúng 2 phương án thumbnail, phương án 1 là bản MrBeast khuyên, phương án 2 khác hướng rõ, cả 2 qua đủ bước đối chiếu nguyên tắc kênh; **Sếp chọn** trên item của tập, phần thumbnail chưa giao kho tới khi Sếp chọn, bản không được chọn dọn theo luật cứng 13 (mục 3.5); thumbnail không còn do MrBeast quyết; v4.9, 2026-12-06: thứ tự nền thumbnail ảnh thật → asset 9router/minh họa tách nền → ảnh AI khác, cấm mặt người thật do AI vẽ hoặc sửa, ảnh `vidiq_refine_thumbnail` tính là ảnh AI, thiếu credit vidIQ được vào kho với cờ "chưa chấm vidIQ" và chấm bù trước khi đăng, dọn nháp thumbnail bằng `prune.py`; MrBeast quyết thay Sếp; quy trình ở skill `tao-thumbnail`; v4.8, 2026-12-06: mục 1 điểm 6 cho dùng lại cụm mở đầu phổ thông của tiếng Đức, phần ngoặt, con số, chi tiết phải là của mình, ví dụ E003, MrBeast duyệt; v4.7, 2026-12-06: thumbnail không có logo kênh, logo R chỉ ở trong video góc phải trên theo hiến pháp 4.10, MrBeast duyệt thay Sếp; v4.6 bỏ nhãn "Symbolbild" ở góc thumbnail từ E002, MrBeast chốt thay Sếp; v4.3 thêm khuôn K10; v4.4 bỏ chữ "KI-Illustration" trên thumbnail và bỏ ảnh DLR khỏi danh sách nguồn vì DLR dùng CC BY-NC-ND; v4.5 đếm xoay vòng theo từng kênh, màu và font thumbnail theo bộ áo, hết credit vidIQ thì nhắn Sếp nâng gói).
 
 **Đếm theo kênh** (v4.5, Sếp duyệt 2026-12-05): mọi luật xoay vòng ("2 tập trước", "tập ngay trước", "2 tập liền nhau", "mỗi 5 tập") và mọi mốc "10 tập đầu", "30 tập đầu" tính **riêng cho từng kênh (bộ áo, `docs/bo-ao.md`)**, theo **thứ tự chốt tiêu đề** (giai đoạn 1 của `dong-goi`; sổ `research/so-dong-goi.md` ghi ngay lúc đó). Riêng mốc "10 tập đầu" của việc sửa sau đăng (mục 2.3) tính theo **thứ tự đăng** của kênh đó. Đổi file này phải hỏi MrBeast (quyết thay Sếp từ 2026-12-05). **Tiêu đề từng video chờ Sếp duyệt qua MrBeast** trước khi chốt; **thumbnail Sếp chọn** 1 trong 2 phương án (v5.0, mục 3.5). Lịch sử QC ở `research/packaging-2026-12-04/qc-log.md`.
 
@@ -189,15 +189,18 @@ Kiểm dữ kiện các ví dụ:
 - **K8**: chỉ dùng khi nội dung có liên hệ thật. Apollo 9 (3/1969) thử ghép tàu chỉ huy với tàu đổ bộ trên quỹ đạo Trái Đất. Artemis III bản 2027 là chuyến thử ghép Orion với tàu đổ bộ thương mại, cũng trên quỹ đạo Trái Đất. Phải kiểm lại khi viết tập.
 
 ### 2.3 Ghép tiêu đề với thumbnail
-- Thumbnail mang **cảm xúc hoặc con số**. Tiêu đề mang **ngữ cảnh**: tên sứ mệnh và lời hứa. Hai bên không lặp chữ của nhau.
+- Thumbnail phải cho biết **chủ đề** ngay (phép thử 1 giây, mục 3.1 điểm 0), rồi thêm **cảm xúc, con số hoặc hệ quả**. Tiêu đề mang **ngữ cảnh**: tên sứ mệnh và lời hứa.
+- **Từ khóa chủ đề được trùng tiêu đề** (v5.2, Sếp chốt 2026-12-06): chữ thumbnail được dùng từ khóa chủ đề dù tiêu đề đã có, hoặc từ đồng nghĩa phổ thông hơn (ví dụ tiêu đề „Atomwaffe“ (vũ khí hạt nhân), thumbnail „ATOMBOMBE“ (bom nguyên tử)). Ngoài từ khóa chủ đề, chữ thumbnail không chép lại chữ của tiêu đề. Máy kiểm: `check_title.py "<tiêu đề>" --anchor … --thumb "<chữ>" --topic "<từ khóa 1>,<từ khóa 2>"`.
 - Ba bộ mẫu, mỗi bộ ứng với một biến thể ở mục 3.4:
 
-  | Biến thể | Tiêu đề | Chữ thumbnail | Nhãn thời điểm |
+  | Biến thể | Tiêu đề | Chữ thumbnail (nghĩa) | Từ khóa chủ đề |
   |---|---|---|---|
-  | A. Vật thể | Apollo 12: Zweimal vom Blitz getroffen – gerettet durch einen Schalter | 36,5 SEKUNDEN | 14. NOV. 1969 · CAPE KENNEDY |
-  | B. Con người | Sergei Krikaljow: Der Kosmonaut, dessen Land verschwand | 311 TAGE | MIR · 1991–1992 |
-  | C. Dữ liệu | Cassini: Das letzte Signal aus der Saturn-Atmosphäre | 22 TAUCHGÄNGE | 15. SEPT. 2017 · SATURN |
-- Con số trên thumbnail, trên nhãn thời điểm và trong tiêu đề phải khớp nhau và khớp `facts.md`.
+  | A. Vật thể | Apollo 12: Zweimal vom Blitz getroffen – gerettet durch einen Schalter | BLITZ IN DIE RAKETE (sét đánh vào tên lửa) | Blitz, Rakete |
+  | B. Con người | Sergei Krikaljow: Der Kosmonaut, dessen Land verschwand | KOSMONAUT · 311 TAGE (phi hành gia · 311 ngày) | Kosmonaut |
+  | C. Dữ liệu | Cassini: Das letzte Signal aus der Saturn-Atmosphäre | STURZ IN DEN SATURN (lao vào Sao Thổ) | Saturn |
+
+  (Bảng ví dụ viết lại theo v5.2: chữ có từ khóa chủ đề, không còn cột nhãn thời điểm.)
+- Con số trên thumbnail và trong tiêu đề phải khớp nhau và khớp `facts.md`.
 - **Thử A/B bằng "Test & Compare" (thử nghiệm A/B) của YouTube** (từ v5.0 chỉ khi **Sếp chọn "cả 2"** ở mục 3.5; mặc định kho chỉ giao bản Sếp chọn):
   - Các phương án phải khác nhau rõ về ảnh hoặc chữ nhấn, chọn từ các biến thể A/B/C hợp với đề. Đề thuần kỹ thuật không cần ép có chân dung.
   - Dùng đúng 2 phương án của mục 3.5 (v5.0 bỏ mốc "sau 10 tập dùng 3").
@@ -219,7 +222,7 @@ Rút từ 6 lần đổi làm view/giờ tăng gấp đôi trở lên, là tươ
    - Trước: "Apollo 12: Was beim Start schiefging" (điều gì đã hỏng lúc phóng).
    - Sau: "Apollo 12: Zweimal vom Blitz getroffen – gerettet durch einen Schalter".
    - Áp cách 2 và 3: thay câu chung chung bằng chi tiết cụ thể, thêm con số.
-6. **Thumbnail** (đổi khi CTR chạm ngưỡng ở mục 2.3; vẫn giữ giới hạn 4 từ ở mục 3.1 điểm 3; câu gợi tình huống không đặt trong ngoặc kép, trừ câu nói thật có nguồn): chữ ngắn hơn và to hơn; chuyển sang một câu hỏi hoặc một câu gợi tình huống; bỏ bớt chi tiết phụ.
+6. **Thumbnail** (đổi khi CTR chạm ngưỡng ở mục 2.3; vẫn giữ giới hạn 6 từ và phép thử 1 giây ở mục 3.1 điểm 0 và 3; câu gợi tình huống không đặt trong ngoặc kép, trừ câu nói thật có nguồn): chữ ngắn hơn và to hơn; chuyển sang một câu hỏi hoặc một câu gợi tình huống; bỏ bớt chi tiết phụ.
 
 Mỗi lần chỉ đổi một thứ (tiêu đề hoặc thumbnail), rồi chờ 72 giờ mới đánh giá. Ghi lại lần đổi vào ghi chú của tập.
 
@@ -232,6 +235,11 @@ Mỗi lần chỉ đổi một thứ (tiêu đề hoặc thumbnail), rồi chờ
 ## 3. Thumbnail
 
 ### 3.1 Thông số và bố cục chung
+0. **Phép thử 1 giây** (v5.2, Sếp chốt 2026-12-06, hiệu lực ngay, mọi tập; bắt buộc, làm trước mọi điểm khác):
+   - Che tiêu đề, chỉ nhìn ảnh và chữ trên thumbnail ở cỡ nhỏ (168×94) trong 1 giây, người xem vẫn phải **biết video nói về gì** và **nhận ra ngay chủ thể**.
+   - Chữ chứa ít nhất 1 **từ khóa chủ đề** người xem phổ thông hiểu (ví dụ Atombombe, Mondlandung, Rakete, Raumstation) hoặc tên riêng đã nổi tiếng (Apollo 13, Challenger). Tên mã chuyên môn ít người biết (Starfish Prime, Fishbowl) không được là từ khóa duy nhất. Con số hay ý trừu tượng đứng một mình („1.450 KM ZU SEHEN“, nhìn thấy từ cách 1.450 km) thì trượt.
+   - Chủ thể ảnh nhận ra được: tên lửa, tàu, người, Trái Đất, Mặt Trăng, vụ nổ có hình dạng… Nền chỉ có mây, quầng sáng hay vệt mờ thì trượt.
+   - Trượt là làm lại, dù điểm vidIQ cao (E002: P1c vidIQ 87, PA2n vidIQ 80 đều trượt, Sếp nhận xét 2026-12-06).
 1. **Thông số file**:
    - Khung 1280×720, PNG hoặc JPG dưới 2 MB.
    - **Để trống góc dưới phải** (khoảng 220×90 px), vì YouTube đặt nhãn thời lượng ở đó.
@@ -239,21 +247,20 @@ Mỗi lần chỉ đổi một thứ (tiêu đề hoặc thumbnail), rồi chờ
    - **Thứ tự ưu tiên nền** (v4.9, MrBeast chốt 2026-12-06): (1) ảnh thật / tư liệu thật có giấy phép, ưu tiên đúng khung hình đã dùng trong video; (2) khi không có ảnh thật phù hợp: asset tạo qua 9router hoặc ảnh minh họa tách nền (ảnh thật hợp pháp tách nền, sa bàn, đồ họa dựng bằng code); (3) ảnh AI khác (mục 3.2).
    - Nền loại (2) và (3) **không được trông như ảnh chụp thật của một sự kiện cụ thể đến mức đánh lừa người xem** (vd giả một khoảnh khắc của sứ mệnh có thật như thể là ảnh chụp tại chỗ). Asset 9router ghi prompt + model trong `images.yaml` và `log.md` như minh họa trong video.
 3. **Chữ chính**:
-   - Tối đa 4 từ, hoặc một cặp tương phản ("DREI MANN · EIN FILTER"). Không lặp chữ đã có trong tiêu đề.
+   - **Tối đa 6 từ** (v5.2, Sếp chốt 2026-12-06; đếm theo khoảng trắng); có từ khóa chủ đề theo điểm 0. Một cặp tương phản ("DREI MANN · EIN FILTER") vẫn được.
+   - Từ khóa chủ đề được trùng tiêu đề (mục 2.3); ngoài từ khóa chủ đề không lặp chữ đã có trong tiêu đề.
    - In hoa, cao tối thiểu 110 px. Chữ chiếm tối đa khoảng 30% diện tích.
    - Sau chữ phủ một lớp tối mờ từ 60% trở lên để chữ nổi trên ảnh sáng (Mặt Trăng, mây).
+   - **Không mép cứng** (v5.1, Sếp nhận xét E002 PA1 2026-12-06, MrBeast chốt): ảnh nền trải toàn khung; lớp tối đặc khoảng 90-100% sau khối chữ rồi chuyển mượt sang trong suốt trên khoảng 25-35% chiều ngang, không thấy đường ranh; không dán ảnh cắt khung/mặt nạ tròn lên nền đen để lộ mép dọc. Mẫu `render_thumb.py` mặc định làm vậy (bố cục C `scrim`, A/B chuyển mượt ≥ 30%).
    - Font theo bộ áo của kênh. Bộ áo raumzeugen: một font duy nhất là Barlow Condensed ExtraBold (giấy phép OFL, dùng thương mại được), để nhận diện thống nhất. Video dùng font theo `craft-playbook.md` B.1 (tên chương cũng dùng Barlow Condensed).
 4. **Màu** theo bộ áo của kênh; nghĩa giữ chung: chữ sáng cộng một màu nhấn, màu đỏ chỉ cho nguy hiểm hoặc con số mất mát. Bộ áo raumzeugen:
    - Trắng `#e9eef5` cộng một màu nhấn xanh băng `#8fd3ff`.
    - Đỏ `#ff5a4f` chỉ cho nguy hiểm hoặc con số mất mát.
    - Không dùng cam hay vàng, vì đó là màu nhận diện của Sternenakte và Tiefe & Ferne.
-5. **Dấu riêng: nhãn thời điểm**:
-   - Đặt góc trên trái, font IBM Plex Mono Bold (OFL, thay Menlo từ 2026-12-04) cao tối thiểu 34 px, trên hộp nền tối `rgba(5,8,15,0.75)`.
-   - Ví dụ `13. APR. 1970 · 321.000 KM`.
-   - Số trên nhãn phải có trong `facts.md`.
-   - Dài tối đa khoảng 28 ký tự.
-   - Ngày ghi theo giờ địa phương nơi điều khiển sứ mệnh (giờ Houston cho Apollo, giờ Moskva cho tàu Liên Xô), thống nhất với kịch bản. Ghi quy ước này vào `facts.md`.
-   - Nhãn này là dấu nhận diện phụ, không bắt buộc đọc được ở cỡ nhỏ.
+5. **Không có ô nhãn thời điểm** (v5.2, Sếp chốt 2026-12-06, hiệu lực ngay; thay "Dấu riêng: nhãn thời điểm" IBM Plex Mono của v4.x-v5.1):
+   - Thumbnail không có ô ngày giờ chữ Mono (trông như slide). `render_thumb.py` chặn spec có `label`.
+   - Năm hay ngày nào cần cho thông điệp thì nằm trong chữ chính và tính vào giới hạn 6 từ.
+   - Nhận diện kênh trên thumbnail nhờ font Barlow Condensed, màu bộ áo và ảnh lưu trữ thật. Nhãn thời điểm **trong video** giữ nguyên theo `card-rules.md`.
 6. **Ánh sáng và khoảng trống** (rút ra từ lần thử chấm bằng vidIQ, `research/packaging-2026-12-04/thumb-test.md`):
    - Chủ thể phải sáng. Chỉ làm tối phần nền phía sau chữ, không làm tối cả khung.
    - Chủ thể chiếm 45-55% khung.
@@ -266,7 +273,7 @@ Mỗi lần chỉ đổi một thứ (tiêu đề hoặc thumbnail), rồi chờ
 7. **Thử cỡ nhỏ**: thu thumbnail về 168×94 px rồi chuyển trắng đen. Phải nhận ra chủ thể và đọc được chữ chính trong 1 giây.
 8. **Câu nói thật trên thumbnail**. Đây là ngoại lệ của điểm 3 (số từ, cỡ chữ và kiểu viết):
    - Chỉ dùng khi tiêu đề **không** dùng K9.
-   - Tối đa 6 từ, đặt trong ngoặc kép Đức „…“.
+   - Tối đa 6 từ, đặt trong ngoặc kép Đức „…“. Vẫn phải đạt phép thử 1 giây (điểm 0): câu nói hoặc chủ thể ảnh phải cho biết chủ đề.
    - Font Barlow Condensed ExtraBold Italic, cao tối thiểu 90 px.
    - Viết đúng chữ hoa và chữ thường theo chính tả Đức, không in hoa toàn bộ, để phân biệt câu nói với con số.
    - Áp đủ các điều kiện về nguồn, dịch, pháp lý và đạo đức của K9 (mục 2.2).
@@ -292,7 +299,7 @@ Mỗi lần chỉ đổi một thứ (tiêu đề hoặc thumbnail), rồi chờ
 - **Ghi công ảnh CC** trong mô tả video, gồm đủ 4 ý:
   - Tác giả.
   - Nguồn.
-  - Tên giấy phép kèm link.
+  - Tên đầy đủ giấy phép kèm phiên bản (vd "CC BY 4.0"), **không link** (mô tả không có link nào, Sếp chốt 2026-12-06; sổ tay C.1 mục 11).
   - Ghi chú "bearbeitet" (đã chỉnh sửa), vì thumbnail nào cũng bị cắt, phủ tối, thêm chữ.
 
   Thiếu ghi công ở Đức có thể bị Abmahnung (thư cảnh cáo đòi bồi thường).
@@ -377,18 +384,18 @@ Không dùng cùng một biến thể ở 2 tập liền nhau, tính theo phươ
 2. **Từ ngữ**:
    - Không có từ cấm. Không in hoa cả từ, trừ viết tắt. Mạo từ đúng giống.
    - Khuôn có "Warum" hoặc "wirklich" phải trả lời được bằng một câu lấy từ `facts.md`.
-3. **Lời hứa**: mỗi lời hứa và con số ở tiêu đề, thumbnail, nhãn thời điểm đều khớp `facts.md` và được trả trong video. Con số xuất hiện trong 60 giây đầu.
+3. **Lời hứa**: mỗi lời hứa và con số ở tiêu đề và thumbnail đều khớp `facts.md` và được trả trong video. Con số xuất hiện trong 60 giây đầu.
 4. **Xoay vòng** (tính trong cùng kênh): khuôn tiêu đề khác 2 tập trước. Biến thể thumbnail khác tập ngay trước.
 5. **Hình**:
    - Thumbnail dùng ảnh thật có giấy phép đã ghi vào bảng nguồn.
-   - Ảnh CC đã ghi công trong mô tả video: tác giả, nguồn, giấy phép kèm link, ghi chú "bearbeitet".
+   - Ảnh CC đã ghi công trong mô tả video: tác giả, nguồn, tên đầy đủ giấy phép kèm phiên bản (không link, sổ tay C.1 mục 11), ghi chú "bearbeitet".
    - Không có ảnh phim truyện.
    - Nền theo thứ tự mục 3.1 điểm 2; nền 9router, minh họa hay AI không trông như ảnh chụp thật của một sự kiện cụ thể đến mức đánh lừa.
    - Nếu dùng AI (kể cả ảnh `vidiq_refine_thumbnail`): đã ghi lý do, không có chữ AI trên thumbnail, đã ghi trong mô tả video, đã bật nhãn nội dung tổng hợp khi chính sách yêu cầu.
    - Không có mặt người thật do AI vẽ hoặc sửa; nhân vật minh họa không giống người thật cụ thể (mục 3.3).
    - Không có nhãn "Symbolbild" hay nhãn minh họa. Nếu ảnh nền khác vật hoặc khác năm với sự kiện: chữ trên thumbnail không khẳng định đó là chính sự kiện.
 6. **Kỹ thuật**:
-   - Thumbnail qua thử 168×94 px và trắng đen. Góc dưới phải để trống.
+   - Thumbnail đạt **phép thử 1 giây** (mục 3.1 điểm 0), qua thử 168×94 px và trắng đen. Chữ tối đa 6 từ, có từ khóa chủ đề, không có ô nhãn thời điểm. Góc dưới phải để trống.
    - Điểm `vidiq_score_thumbnail` từ 80 trở lên. Hết credit vidIQ: báo MrBeast nạp thêm, không tự bỏ qua (2026-12-05).
    - **Thiếu credit vidIQ** (v4.9, MrBeast chốt 2026-12-06): tập được xong và vào kho với cờ **"chưa chấm vidIQ"** (`status.py vidiq <mã> --pending --reason "…"`; ghi trong phiếu thumbnail, `log.md`, `qa/signoff.json` và cột Ghi chú của `docs/kho.md`). **Bắt buộc chấm bù trước khi đăng** (skill `dang-tai`); dưới 80 thì làm lại thumbnail trước khi đăng. Lượt chấm thật dưới 80 làm cờ mất hiệu lực.
 7. **Đề nhạy cảm**: đề có người chết hoặc dính Quốc xã đã qua mục 2.1 (7), (8) và mục 3.3. Câu trích (K9 hoặc trên thumbnail) đã qua điều kiện của K9.

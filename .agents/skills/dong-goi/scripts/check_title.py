@@ -33,7 +33,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("title")
     ap.add_argument("--anchor", required=True, help="tên riêng hoặc danh xưng neo, phải nằm trong tiêu đề")
-    ap.add_argument("--thumb", default="", help="chữ trên thumbnail, để kiểm không lặp chữ")
+    ap.add_argument("--thumb", default="", help="chữ trên thumbnail: tối đa 6 từ, không lặp chữ tiêu đề trừ từ khóa chủ đề (luật v5.2)")
+    ap.add_argument("--topic", default="", help="từ khóa chủ đề của thumbnail, cách nhau bằng dấu phẩy; được trùng tiêu đề (luật v5.2 mục 2.3, 3.1 điểm 0)")
     ap.add_argument("--register", default="", help="sổ đóng gói để kiểm xoay vòng")
     ap.add_argument("--skin", default="raumzeugen", help="bộ áo = kênh; xoay vòng chỉ so các tập cùng bộ áo")
     ap.add_argument("--khuon", default="", help="khuôn tiêu đề K1-K9 định dùng")
@@ -83,9 +84,17 @@ def main():
             if w not in {"neue", "neuen", "treue", "ruecken"} and len(w) > 3:
                 warns.append(f"Kiểm umlaut: '{w}' có thể phải viết ä/ö/ü.")
     if a.thumb:
-        shared = (words(t) & words(a.thumb)) - STOP
+        n_thumb = len(a.thumb.split())
+        if n_thumb > 6:
+            errs.append(f"Chữ thumbnail có {n_thumb} từ, tối đa 6 (luật v5.2 mục 3.1 điểm 3).")
+        topic = {w for k in a.topic.split(",") for w in words(k)}
+        if not topic:
+            warns.append("Chưa khai --topic: phép thử 1 giây cần chữ thumbnail có từ khóa chủ đề (luật v5.2 mục 3.1 điểm 0).")
+        elif not (words(a.thumb) & topic):
+            errs.append(f"Chữ thumbnail không có từ khóa chủ đề nào trong {sorted(topic)} (luật v5.2 mục 3.1 điểm 0).")
+        shared = (words(t) & words(a.thumb)) - STOP - topic
         if shared:
-            errs.append(f"Chữ thumbnail lặp chữ tiêu đề: {sorted(shared)}.")
+            errs.append(f"Chữ thumbnail lặp chữ tiêu đề ngoài từ khóa chủ đề: {sorted(shared)}.")
     if a.register and a.khuon:
         reg = Path(a.register)
         if reg.exists():

@@ -102,7 +102,7 @@
 ## Tài liệu
 - **Luật**:
   - `docs/channel-dna.md`: **hiến pháp kênh** (bản 5.4; 4.10 thêm logo R, 5.1 logo hiện liên tục, 5.3 logo 80% và nhãn kiểu phim tài liệu, 5.4 chú thích hình khó hiểu và vai trò người nói vô danh từ E003). Căn cứ ở `research/niche-dna-2026-12-04/`.
-  - `docs/title-thumbnail-rules.md`: tiêu đề và thumbnail (v5.0, Sếp duyệt 2026-12-05; v4.6-v4.9 MrBeast chốt; v5.0 Sếp chốt 2026-12-06: Sếp chọn thumbnail). Dữ liệu ở `research/packaging-2026-12-04/`.
+  - `docs/title-thumbnail-rules.md`: tiêu đề và thumbnail (v5.2, Sếp duyệt 2026-12-05; v4.6-v4.9 MrBeast chốt; v5.0 Sếp chốt 2026-12-06: Sếp chọn thumbnail; v5.2 Sếp chốt 2026-12-06: phép thử 1 giây, chữ ≤ 6 từ, từ khóa chủ đề được trùng tiêu đề, bỏ ô ngày giờ Mono). Nghiên cứu: `research/thumbnail-ctr-proposal.md`. Dữ liệu ở `research/packaging-2026-12-04/`.
   - `docs/card-rules.md`: thẻ trên hình.
 - **Tay nghề và hướng đề**:
   - `docs/craft-playbook.md`: sổ tay kịch bản, hình, âm thanh, đóng gói, vận hành, đo lường.
@@ -140,6 +140,8 @@
 - 2026-12-06: Sếp chốt trực tiếp: thẻ chương trên hình chỉ ghi tên chương, không "KAPITEL" hay số chương (hiệu lực ngay; E003-E005 nhận qua `status.py upgrade-core`).
 - 2026-12-06: Sếp chốt trực tiếp (hiệu lực ngay): logo đậm 0,80; bỏ nhãn giải thích loại hình và nhãn trên hình đứng thay; dấu FALSCH / X đỏ tối đa 1 mỗi tập; nhãn Mono chỉ lần đầu (`plan_lint` bắt; E002 dựng lại và E003-E005 nhận qua `status.py upgrade-core`).
 - 2026-12-06: Sếp chốt trực tiếp (áp từ E003; E001, E002 giữ nguyên): chú thích hình khó hiểu kiểu phim tài liệu (tối đa 3 mỗi phút) và vai trò + nguồn + năm cho người nói không rõ tên, dòng tên to rõ (`plan_lint.caption_checks`, M1b; bộ dựng `labels3`; brief qc-chapter, qc-final).
+- 2026-12-06: Sếp chốt trực tiếp (hiệu lực ngay, mọi tập từ E002): mô tả video không có link nào (nguồn ghi bằng chữ), ≥ 3 từ khóa chính mỗi từ ≥ 3 lần, từ khóa chính nhất trong 150 ký tự đầu (sổ tay C.1 mục 11-12; `meta_check.py`).
+- 2026-12-06: Sếp chốt trực tiếp (hiệu lực ngay, mọi tập): luật thumbnail v5.2: phép thử 1 giây (che tiêu đề vẫn biết chủ đề, chủ thể nhận ra ngay), chữ tối đa 6 từ, được dùng từ khóa chủ đề dù tiêu đề đã có, bỏ ô ngày giờ Mono (`research/thumbnail-ctr-proposal.md`; máy `check_title.py --topic`, `render_thumb.py`). E002 có 2 phương án mới theo luật này (MrBeast xếp cả 2 biến thể C).
 - Đang chờ (chi tiết ở `docs/decisions.md`):
   - Thư viện nhạc (Chrome cần một tài khoản có kênh YouTube, kênh nào cũng được).
   - Banner; tên và bộ áo của kênh 2-3. Thư viện nhạc mở rộng (đang 9 bài). (Logo R chốt 2026-12-06, đã gắn vào video từ E002.)

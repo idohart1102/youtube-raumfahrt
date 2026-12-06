@@ -518,6 +518,33 @@ def floors(ep: Path, who: str = '') -> dict:
     return out
 
 
+SPEED_RANGE = (0.25, 4.0)  # tốc độ phát cảnh clip (edl.json scene.speed); vd phim 16 mm quét 2× phát 0,5× (E005 F01, F03)
+
+
+def clip_speed(c: dict) -> float:
+    """Tốc độ phát của cảnh clip (mặc định 1). prep_assets.py cắt từ nguồn need = dur × speed rồi setpts=PTS/speed."""
+    v = c.get('speed')
+    return 1.0 if v is None else float(v)
+
+
+def speed_problem(v) -> str:
+    """Lý do giá trị speed của cảnh không hợp lệ, hoặc ''."""
+    if v is None:
+        return ''
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return f'speed {v!r} phải là số'
+    if not SPEED_RANGE[0] <= float(v) <= SPEED_RANGE[1]:
+        return f'speed {v} ngoài khoảng {SPEED_RANGE[0]}-{SPEED_RANGE[1]}'
+    return ''
+
+
+def src_span(c: dict) -> tuple[float, float]:
+    """Khoảng nguồn (giây trong file gốc) mà cảnh clip dùng: in .. in + dur × speed, khớp cách prep_assets.py cắt.
+    `dur` là thời lượng trên dòng thời gian của tập (cuts.json); với speed 0,5 cảnh 4 s chỉ lấy 2 s nguồn."""
+    t0 = float(c['in'])
+    return t0, t0 + float(c['dur']) * clip_speed(c)
+
+
 def v4(ep: Path) -> bool:
     """Luồng v4 áp từ tập v4.from (E006). Tập cũ giữ luật máy cũ (luật cứng 16)."""
     return ep_num(ep) >= int((CFG.get('v4') or {}).get('from', 10 ** 6))

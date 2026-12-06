@@ -122,3 +122,17 @@ PA2n-maunaloa-hiro.jpg:
 PA2n-maunaloa-hiro-check.jpg:
   nguon: tờ kiểm
   rejected: bản sao; tờ kiểm ở goi-dang/thumb/
+P1b-1450km.jpg:
+  nguon: base_P1b.png (F01 giây 420,8, AEC 1962, gemeinfrei) + render_thumb.py (P1b.json); vidIQ 86; đã trình Sếp 2026-12-06 lần 1
+  rejected: Sếp nhận xét 2026-12-06 mép dọc cứng như 2 nửa ảnh ghép; thay bằng P1c-1450km.jpg (vidIQ 87)
+P1b-1450km-check.jpg:
+  nguon: tờ kiểm P1b
+  rejected: theo P1b
+base_P1c.png:
+  nguon: F01 giây 420,8 (AEC 1962, gemeinfrei) phóng 900 px cao, quả cầu đặt bên phải, trải toàn khung
+P1c-1450km.jpg:
+  nguon: base_P1c.png + render_thumb.py (P1c.json, scrim solid 0,42 fade 0,30 alpha 245)
+  rejected: bản sao; bản trình ở goi-dang/thumb/P1c-1450km.jpg
+P1c-1450km-check.jpg:
+  nguon: tờ kiểm P1c
+  rejected: bản sao; tờ kiểm ở goi-dang/thumb/

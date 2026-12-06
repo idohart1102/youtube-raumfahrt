@@ -37,7 +37,7 @@ Công cụ:
 3. **Tiêu đề: làm theo skill `dat-tieu-de`** (kiểm credit → nhánh A vidIQ hoặc nhánh B miễn phí; mẫu ≥ 100.000 view → khung thắng → 6-8 nháp đúng sự thật → chấm → top 3, mục tiêu vidIQ ≥ 85). Nếu tiêu đề đã được Sếp duyệt ở phiếu đề theo lô thì chép sang mục 2 của phiếu (bảng mẫu, điểm, tiêu đề duyệt), không làm lại.
    - Đọc sổ để loại khuôn đã dùng ở 2 tập gần nhất; `check_title.py` chạy trong `dat-tieu-de` bước 3.
 4. **Phác ý thumbnail** cho đúng 2 phương án theo skill `tao-thumbnail` (phương án 2 khác hướng rõ: chủ thể, bố cục hoặc cảm xúc) (gđ 1 chỉ cần ý: mục 0-3 và mục 5 của skill đó, dùng chung danh sách video mẫu với bước 3):
-   - Khác bố cục (A vật thể, B chân dung, C dữ liệu) và khác bố cục tập trước cùng kênh; chữ tối đa 4 từ, kèm nghĩa tiếng Việt; kiểm lặp chữ bằng `check_title.py … --thumb "<chữ thumbnail>"`.
+   - Khác bố cục (A vật thể, B chân dung, C dữ liệu) và khác bố cục tập trước cùng kênh; chữ tối đa 6 từ, có từ khóa chủ đề và đạt phép thử 1 giây (luật v5.2 mục 3.1 điểm 0), kèm nghĩa tiếng Việt, không ô nhãn thời điểm; kiểm bằng `check_title.py … --thumb "<chữ thumbnail>" --topic "<từ khóa,…>"`.
    - Ghi ảnh tư liệu dự kiến kèm nguồn và giấy phép (thứ tự mục 3.2 của file luật), nguyên lý mượn từ mẫu, mâu thuẫn mẫu ngoài ↔ nguyên tắc kênh (nếu có).
 5. **Ghi lời hứa** kịch bản phải trả:
    - Con số xuất hiện trong 60 giây đầu.
@@ -56,7 +56,8 @@ Từ E006 (E004, E005 đã làm sớm): dựng thật 2 phương án theo skill 
    - Từ khóa chính (tên neo) không có trong tiêu đề đã duyệt thì thumbnail, câu đầu mô tả và thẻ phải có nó (`dat-tieu-de` mục 6).
 2. **Thumbnail: làm theo skill `tao-thumbnail`** (mẫu thắng → đúng 2 phương án dựng bằng `render_thumb.py` từ đúng ảnh tư liệu đã dùng trong video → chấm vidIQ kèm tiêu đề đã duyệt → **đối chiếu nguyên tắc kênh**, trượt là loại → GPT soi, Carbon chấm → `status.py thumb-offer` → **Sếp chọn** trên item của tập → `status.py thumb-choice`). Nháp ở `goi-dang/thumb-nhap/`, 2 phương án ở `goi-dang/thumb/`; bản không được chọn và nháp bị loại chỉ dọn **sau khi Sếp chọn**, ghi `log.md` trước (skill đó mục 8).
 3. **Chốt**: thumbnail trong kho là bản Sếp chọn (Test & Compare chỉ khi Sếp chọn "cả 2"; luật v5.0 mục 2.3, 3.5).
-   - Viết phần ghi công ảnh CC cho mô tả video: tác giả, nguồn, giấy phép kèm link, ghi "bearbeitet".
+   - Viết phần ghi công ảnh CC cho mô tả video: tác giả, nguồn, tên đầy đủ giấy phép kèm phiên bản, ghi "bearbeitet"; **không link** (sổ tay C.1 mục 11).
+   - Mô tả theo sổ tay C.1 (Sếp chốt 2026-12-06, mọi tập từ E002): **không link nào** (nguồn bằng chữ: cơ quan/kho + mã hồ sơ + giấy phép); chọn **≥ 3 từ khóa chính** (`vidiq_keyword_research`, country DE, nếu có credit; không thì từ phiếu đề/tiêu đề), khai ở khối `## Keywords (keywords_main)` của `metadata.md` (dòng đầu là từ khóa chính nhất); mỗi từ khóa **≥ 3 lần**, tự nhiên; từ khóa chính nhất trong 150 ký tự đầu. `meta_check.py` bắt.
    - Câu trích ghi nguyên văn và người nói (§63 UrhG).
 4. **Ghi sổ** `research/so-dong-goi.md`: mã tập, bộ áo (kênh), khuôn tiêu đề, bố cục, có dấu "|" hay không, tiêu đề, ngày đăng (ghi lúc đăng).
 
