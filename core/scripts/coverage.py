@@ -138,18 +138,28 @@ def v3_check(ep, ss, rows, E, W):
     ent = entities(ep)
     if not ent:
         E.append('facts.md chưa có khối "## Thực thể" (tên như trong kịch bản Đức | loại): máy không tìm được câu khẳng định cụ thể')
+    foot = rz.load_yaml(ep / 'footage.yaml')
     t = 0.0
-    tot = {'tl': 0.0, 'st': 0.0, 'mh': 0.0}
+    tot = {'tl': 0.0, 'st': 0.0, 'mh': 0.0, 'xx': 0.0, 'vid': 0.0}
     first = {'tl': 0.0, 'all': 0.0}
     deep_early = False
     for i, text in ss:
         r = rows.get(i) or {}
         dur = max(1.0, len(text.split()) / rz.CFG['voice'].get('words_per_min', WPM) * 60)
         k = r.get('kind')
-        if k in ('đúng', 'đứng thay'):
+        # sàn tư liệu thật (Sếp chốt 2026-12-06): video tư liệu + ảnh/tài liệu gốc đúng vật, đúng năm có chuyển động camera.
+        # Đoạn "đứng thay" chỉ có ảnh/tài liệu (không mốc video nào) không cộng: ảnh đứng thay không tính sàn (rz.archive_still_problem).
+        fk = [(foot.get(x['key']) or {}).get('kind', 'video') for x in refs_of(r.get('refs', '')) if x.get('key') in foot]
+        has_vid = 'video' in fk
+        real = k == 'đúng' or (k == 'đứng thay' and has_vid)
+        if k == 'đứng thay' and not has_vid:
+            tot['xx'] += dur
+        if k == 'đứng thay':
+            tot['st'] += dur
+        if real:
             tot['tl'] += dur
-            if k == 'đứng thay':
-                tot['st'] += dur
+            if has_vid:
+                tot['vid'] += dur
         elif k == 'minh họa':
             tot['mh'] += dur
             if t < K['depth_before'] and re.search(r'sa bàn|chiều sâu|3d|parallax|nghiêng', (r.get('refs', '') + ' ' + r.get('note', '')).lower()):
@@ -157,7 +167,7 @@ def v3_check(ep, ss, rows, E, W):
         if t < 360:
             part = min(dur, 360 - t)
             first['all'] += part
-            if k in ('đúng', 'đứng thay'):
+            if real:
                 first['tl'] += part
         if k == 'đứng thay':
             hit = [(snt, n) for snt in sentences(text) for n in ent if re.search(rf'\b{re.escape(n)}', snt)]
@@ -166,15 +176,18 @@ def v3_check(ep, ss, rows, E, W):
                 E.append(f'{i}: câu "{snt[:80]}" nêu {ent[n]} "{n}" mà đoạn chỉ có hình đứng thay: dùng minh họa (loại "minh họa") '
                          'hoặc viết lại câu (luật câu khẳng định cụ thể, MrBeast chốt 2026-12-06; GPT phán ở --review)')
         t += dur
-    allt = sum(tot.values()) or 1
+    allt = (tot['tl'] + tot['xx'] + tot['mh']) or 1  # (trước 2026-12-06 cộng nhầm cả tot['st'], phần đứng thay bị tính hai lần ở mẫu)
     F = rz.floors(ep, 'coverage.py')  # sàn chung config v3, hoặc sàn riêng Sếp quyết cho tập (status.yaml floor_override)
     tag = ', sàn riêng Sếp quyết' if F['by'] else ''
+    mix = f'đoạn có video {tot["vid"] / allt:.0%}; ảnh/tài liệu gốc tính sàn từ 2026-12-06'
+    print(f'tư liệu thật dự kiến {tot["tl"] / allt:.0%} cả tập ({mix})')
     if tot['tl'] / allt < F['video_min_total']:
-        E.append(f'tư liệu thật dự kiến {tot["tl"] / allt:.0%} cả tập (sàn {F["video_min_total"]:.0%}{tag})')
+        E.append(f'tư liệu thật dự kiến {tot["tl"] / allt:.0%} cả tập ({mix}; sàn {F["video_min_total"]:.0%}{tag})')
     if first['all'] and first['tl'] / first['all'] < F['video_min_first6']:
         E.append(f'tư liệu thật dự kiến {first["tl"] / first["all"]:.0%} trong 6 phút đầu (sàn {F["video_min_first6"]:.0%}{tag})')
-    if tot['tl'] and tot['st'] / tot['tl'] > K['stand_in_warn']:
-        (E if K.get('stand_in_error') else W).append(f'đứng thay dự kiến {tot["st"] / tot["tl"]:.0%} thời lượng tư liệu (trần {K["stand_in_warn"]:.0%})')
+    shown = tot['tl'] + tot['xx']  # mọi đoạn có hình tư liệu (kể cả ảnh đứng thay không tính sàn)
+    if shown and tot['st'] / shown > K['stand_in_warn']:
+        (E if K.get('stand_in_error') else W).append(f'đứng thay dự kiến {tot["st"] / shown:.0%} thời lượng tư liệu (trần {K["stand_in_warn"]:.0%})')
     rank = rz.load_json(ep / 'qa' / 'hook_rank.json', {})
     if not rank.get('rank'):
         E.append('chưa xếp hạng hình mở: lập hook.yaml (8-12 ứng viên) rồi gpt_review.py hook <mã> (mục 2.9, Sếp chốt 2026-12-06)')

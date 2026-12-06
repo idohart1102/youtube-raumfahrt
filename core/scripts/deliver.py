@@ -4,7 +4,7 @@
   .venv/bin/python core/scripts/deliver.py --purge-due [--dry-run] # xóa media trên máy của các tập đã quá hạn giữ (Drive còn khớp)
   .venv/bin/python core/scripts/deliver.py published E001 --channel Raumzeugen --date 2026-12-20   # Sếp đăng xong: chuyển thư mục, ghi sổ
   .venv/bin/python core/scripts/deliver.py restore E001        # lấy lại nguyên liệu từ Drive + tải lại tư liệu (sửa sau khi đã dọn máy)
-  .venv/bin/python core/scripts/deliver.py thumb E006 [--dry-run]   # giao thumbnail Sếp đã chọn (tập đã vào kho khi Sếp chưa chọn)
+  .venv/bin/python core/scripts/deliver.py thumb E006 [--dry-run]   # giao thumbnail còn treo (vào kho khi chưa có điểm vidIQ)
 
 - Chỉ chạy khi qa/signoff.json có và sha khớp bản cuối, metadata, phụ đề, thumbnail hiện tại (chống giao bản chưa chốt).
 - Đích: rclone `<drive.remote>:<drive.kho>/<Mã> - <Tiêu đề chính>/` (config.yaml). Không tạo link công khai.
@@ -12,9 +12,10 @@
   Tên thật ghi vào cột Ghi chú của docs/kho.md.
 - Sau khi giao: ghi đoạn tư liệu đã dùng vào docs/footage-used.tsv (máy lọc trùng cho tập sau), purge_at = giờ giao + 12 giờ.
 - Xóa media: mọi file mp4/mov/mp3/wav/png/jpg/webp + build/ + media/ của tập; giữ file chữ (md, yaml, json, srt) để còn sổ sách.
-- Thumbnail (luật tiêu đề/thumbnail v5.0, Sếp chốt 2026-12-06): Sếp chọn 1 trong 2 phương án (status.py thumb-choice). Sếp chưa
-  chọn thì phần thumbnail CHƯA giao: video và gói chữ vào kho, sổ kho ghi "THUMBNAIL CHỜ SẾP CHỌN", 2 phương án giữ ở máy (purge
-  không xóa), `published` bị chặn. Sếp chọn xong: `deliver.py thumb <mã>` chỉ giao bản được chọn (đúng mã băm lúc trình Sếp).
+- Thumbnail (luật tiêu đề/thumbnail v5.4, Sếp chốt 2026-12-06, thay v5.0): KHÔNG chờ Sếp chọn. Đã thumb-offer đúng 2 phương án
+  (đúng mã băm lúc trình, đủ cổng, điểm vidIQ trong tên) là giao kho cả 2, tên v5.3 `<mã>_thumb_PA<n>-<mô tả>-vidiq<điểm>-vi-<nghĩa
+  không dấu>.jpg`; Sếp tự chọn khi đăng. Sếp có ghi pick (status.py thumb-choice, không bắt buộc) trước khi giao thì chỉ giao bản
+  được chọn. Thiếu điểm vidIQ thì phần thumbnail chưa giao (giữ ở máy, `deliver.py thumb` sau khi chấm), `published` bị chặn.
 """
 import argparse
 import csv
@@ -104,7 +105,7 @@ def check_signoff(ep):
            'srt_sha': rz.file_sha(ep / 'goi-dang' / 'de.srt', 16),
            'thumbs': {sigs.thumb_base(p.name): rz.file_sha(p, 16) for p in rz.thumbs(ep)}}  # tên gốc: đổi tên theo điểm vidIQ không phải đổi ảnh
     sig = dict(sig, thumbs={sigs.thumb_base(n): h for n, h in (sig.get('thumbs') or {}).items()})
-    if sigs.thumb_choice_active(ep):  # v5.0: sau khi Sếp chọn, bản không chọn được dọn; mỗi file còn lại phải đúng mã băm lúc chốt
+    if sigs.thumb_choice_active(ep):  # v5.0/v5.4: bản không chọn có thể đã dọn (Sếp có ghi pick); file còn lại phải đúng mã băm lúc chốt
         th = now.pop('thumbs')
         bad = [n for n, h in th.items() if (sig.get('thumbs') or {}).get(n) != h]
         if bad:
@@ -126,12 +127,15 @@ def thumb_plan(ep, thumbs):
 
 
 def chosen_thumbs(ep):
-    """Luật v5.0: danh sách file thumbnail được giao (bản Sếp chọn), hoặc None khi Sếp chưa chọn. Tập trước mốc: mọi thumbnail."""
+    """Luật v5.4: danh sách file thumbnail được giao: cả 2 phương án đã thumb-offer (không chờ Sếp chọn), hoặc bản Sếp chọn nếu
+    Sếp có ghi pick; None khi chưa trình đúng 2 phương án. Tập trước mốc: mọi thumbnail."""
     if not sigs.thumb_choice_active(ep):
         return rz.thumbs(ep)
-    pick = sigs.thumb_choice(ep).get('pick')
-    if not pick:
+    tc = sigs.thumb_choice(ep)
+    offer = tc.get('offer') or {}
+    if len(offer) != 2:
         return None
+    pick = tc.get('pick') or [offer[k]['file'] for k in sorted(offer)]
     sig = rz.load_json(ep / 'qa' / 'signoff.json') or {}
     locked = {sigs.thumb_base(k): h for k, h in (sig.get('thumbs') or {}).items()}
     cur = {sigs.thumb_base(p.name): p for p in rz.thumbs(ep)}
@@ -139,7 +143,7 @@ def chosen_thumbs(ep):
     for n in pick:
         p = cur.get(sigs.thumb_base(n))
         if not p:
-            sys.exit(f'thiếu bản Sếp chọn goi-dang/thumb/{n}')
+            sys.exit(f"thiếu goi-dang/thumb/{n} ({'bản Sếp chọn' if tc.get('pick') else 'phương án đã trình'})")
         if locked.get(sigs.thumb_base(n)) != rz.file_sha(p, 16):
             sys.exit(f'{n} khác bản đã trình Sếp và chốt: trình lại')
         out.append(p)
@@ -151,8 +155,13 @@ def kho_note(ep, video, video_url, sig_pending):
     note = f'Video: {video}' + (f' ({video_url})' if video_url else '')
     if sigs.thumb_choice_active(ep):
         tc = sigs.thumb_choice(ep)
-        note += (f"; Thumbnail: Sếp chọn {'+'.join(tc.get('pick_keys') or [])} ({', '.join(tc['pick'])})" if st.get('thumb_delivered')
-                 else '; THUMBNAIL CHỜ SẾP CHỌN: chưa giao, chưa đăng được (deliver.py thumb sau khi Sếp chọn)')
+        if not st.get('thumb_delivered'):
+            if not st.get('thumb_hold_vidiq'):
+                note += '; THUMBNAIL CHƯA GIAO: chưa trình đủ 2 phương án (status.py thumb-offer, rồi deliver.py thumb)'
+        elif tc.get('pick'):
+            note += f"; Thumbnail: Sếp chọn {'+'.join(tc.get('pick_keys') or [])} ({', '.join(tc['pick'])})"
+        else:
+            note += '; Thumbnail: 2 phương án (PA1 khuyên), Sếp chọn khi đăng'
     if st.get('thumb_hold_vidiq') and not st.get('thumb_delivered'):
         note += f"; THUMBNAIL CHƯA VÀO KHO: chưa có điểm vidIQ ({sig_pending or 'chưa chấm'}); chấm rồi deliver.py thumb"
     return note
@@ -186,7 +195,7 @@ def deliver(a):
             (ep / 'goi-dang' / 'de.srt', f'{code}_de.srt'), (ep / 'goi-dang' / 'chapters.txt', f'{code}_kapitel.txt')]
     thumbs = chosen_thumbs(ep)
     if thumbs is None:
-        print('Sếp chưa chọn thumbnail (luật v5.0): giao video và gói chữ, CHƯA giao thumbnail; 2 phương án giữ ở máy')
+        print('chưa trình đúng 2 phương án thumbnail (status.py thumb-offer): giao video và gói chữ, CHƯA giao thumbnail')
     tplan, why_hold = thumb_plan(ep, thumbs or [])
     hold = bool(thumbs) and bool(why_hold)
     if hold:
@@ -233,12 +242,13 @@ def deliver(a):
     for d in ('qa/chapters', 'qa/review', 'build/chunks') + (() if live else ('qa/runs',)):
         shutil.rmtree(ep / d, ignore_errors=True)
     rz.log(ep, f'giao kho {dest}; xóa media trên máy sau {purge}'
-           + ('' if thumbs else f"; thumbnail CHƯA giao ({why_hold if hold else 'chờ Sếp chọn'}), giữ ở máy"))
+           + ('' if thumbs else f"; thumbnail CHƯA giao ({why_hold if hold else 'chưa thumb-offer'}), giữ ở máy"))
     print(f'đã giao {len(plan)} file → {url or dest}; video: {video} {video_url}; hẹn xóa media {purge}')
 
 
 def deliver_thumb(a):
-    """Giao thumbnail Sếp đã chọn cho tập đã vào kho trước khi Sếp chọn (luật v5.0)."""
+    """Giao phần thumbnail còn treo cho tập đã vào kho (thiếu điểm vidIQ, hoặc chưa thumb-offer lúc giao): cả 2 phương án đã
+    trình, hoặc bản Sếp chọn nếu Sếp có ghi pick (luật v5.4)."""
     ep = rz.episode_dir(a.episode)
     st = rz.status(ep)
     dest = st.get('drive_link')
@@ -250,7 +260,7 @@ def deliver_thumb(a):
         sys.exit('chưa có qa/signoff.json')
     thumbs = chosen_thumbs(ep)
     if thumbs is None:
-        sys.exit('Sếp chưa chọn thumbnail: status.py thumb-choice <mã> --pick 1|2 --note "..."')
+        sys.exit('chưa trình đúng 2 phương án thumbnail: status.py thumb-offer <mã> ...')
     code = rz.code_of(ep)
     plan, why_hold = thumb_plan(ep, thumbs)
     if why_hold:
@@ -291,10 +301,10 @@ def purge(a):
             runs = ep / 'qa' / 'runs'
             files = [p for p in files if runs not in p.parents]
             print(f'{ep.name}: CẢNH BÁO có lượt chấm đang chạy: giữ qa/runs, dọn lần sau')
-        if (sigs.thumb_choice_active(ep) or st.get('thumb_hold_vidiq')) and not st.get('thumb_delivered'):  # chờ Sếp chọn / chờ điểm vidIQ
+        if (sigs.thumb_choice_active(ep) or st.get('thumb_hold_vidiq')) and not st.get('thumb_delivered'):  # thumbnail chưa giao
             keep = ep / 'goi-dang' / 'thumb'
             files = [p for p in files if keep not in p.parents and p.name != 'thumb-chon.jpg']
-            print(f'{ep.name}: giữ goi-dang/thumb/ (thumbnail chờ Sếp chọn, chưa giao kho)')
+            print(f'{ep.name}: giữ goi-dang/thumb/ (thumbnail chưa giao kho)')
         mb = sum(p.stat().st_size for p in files) / 2 ** 20
         print(f'{ep.name}: {"sẽ xóa" if a.dry_run else "xóa"} {len(files)} file media ({mb:,.0f} MiB)')
         if a.dry_run:
@@ -332,7 +342,7 @@ def published(a):
     if st.get('thumb_hold_vidiq') and not st.get('thumb_delivered'):
         sys.exit('thumbnail chưa giao kho (chưa có điểm vidIQ): status.py vidiq rồi deliver.py thumb trước khi đăng')
     if sigs.thumb_choice_active(ep) and not st.get('thumb_delivered'):
-        sys.exit('thumbnail chưa giao kho (Sếp chưa chọn, luật v5.0): status.py thumb-choice rồi deliver.py thumb trước khi đăng')
+        sys.exit('thumbnail chưa giao kho (luật v5.4): status.py thumb-offer rồi deliver.py thumb trước khi đăng')
     src = st.get('drive_link')
     dest = f"{D['remote']}:{D['published']}/{a.channel}/{Path(src.split(':', 1)[1]).name}"
     if not a.dry_run:
