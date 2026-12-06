@@ -1,0 +1,18 @@
+A.jpg:
+  nguon: I13 NASA DVIDS 683588 (Apollo DSKY, PD) + chữ „1202“ (render_thumb.py, layout A)
+B.jpg:
+  nguon: I03 NASA S69-39817 (MOCR 20.07.1969, PD), cắt dãy bàn + chữ „27 SEKUNDEN“ (layout C)
+  rejected: Carbon qc-thumbnail v1: 3 lỗi nặng (màn hình hiện EVA sau hạ cánh, 27 không có trong 60 s đầu, chữ chìm); thay bằng B2
+C.jpg:
+  nguon: F01 NASA 16mm onboard film 35:20 (cửa sổ Eagle lúc hạ, PD) + chữ „1202“ (layout C)
+  rejected: vidIQ 71 < 80 (tối, rỗng); MrBeast loại 2026-12-06
+src-F01-2120.png:
+  nguon: khung F01 35:20 trích cho phương án C
+  rejected: nguồn của phương án C đã loại
+src-I03-konsolen.jpg:
+  nguon: cắt từ I03 cho phương án B
+  rejected: nguồn của B đã loại
+B2.jpg:
+  nguon: I15 NASA AS11-44-6581 (Eagle trên quỹ đạo 20/07/1969, PD), cắt sát + chữ „12 MINUTEN“ (layout A)
+src-I15-eagle.jpg:
+  nguon: cắt từ I15 cho phương án B2

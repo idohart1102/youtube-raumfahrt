@@ -40,12 +40,12 @@ Nguồn chính:
 | F21 | Các xung này lấy khoảng 13% thời gian tính toán của máy tính | [EYL] |
 | F22 | Lỗi lệch pha 800 Hz đã được phát hiện khi thử LM-1 ở bãi phóng, được ghi lại nhưng không sửa | [EYL] |
 | F23 | Máy tính hạ cánh có 2K word bộ nhớ ghi được (RAM) và 36K word bộ nhớ cố định | [EYL] |
-| F24 | Chương trình dẫn đường chạy theo chu kỳ 2 giây; khi quá tải đôi lúc thành khoảng 1,5 giây nhưng vẫn ổn định | [GAR] |
+| F24 | Garman: máy tính chạy chu kỳ 2 giây; ở đoạn cuối hạ cánh chuyển sang chu kỳ 1 giây; khi quá tải, „instead of calculating once a second, every once in a while it's calculating every second and a half“ – chậm hơn chút nhưng ổn định | [GAR] tr. 22-24 |
 | F25 | Có tranh luận sau chuyến bay về việc ai sai ở công tắc radar; Fjeld cho rằng tổ bay được huấn luyện như thế do thông tin sai từ MIT, không phải lỗi của Armstrong | [ALSJ] chú thích 102:35:38 |
 | F26 | Steve Bales sinh 07/10/1942 ở Ottumwa (Iowa); 26 tuổi khi Apollo 11 hạ cánh; vào NASA 12/1964; trực sứ mệnh đầu tiên (Gemini 10) năm 23 tuổi | [WB]; [NIX] („a young man, 26 years of age“) |
 | F27 | Bales là sĩ quan dẫn đường (GUIDO) ở hàng đầu (Trench) phòng điều khiển MOCR; quyết định „Go“ hay hủy đối với báo động máy tính thuộc trách nhiệm của ông | [WB]; [ALSJ] 102:38:53 chú thích |
 | F28 | Jack Garman sinh 11/09/1944 ở Oak Park (Illinois), 24 tuổi lúc hạ cánh; chuyên gia máy tính ở phòng hỗ trợ (back room), mất 20/09/2016 ở tuổi 72 | [WG] |
-| F29 | Vài tháng trước Apollo 11 (Garman nhớ là tháng 5 hoặc 6/1969), trong một buổi diễn tập mô phỏng có báo động máy tính, Bales hô hủy hạ cánh – không cần thiết; „it scared everybody to death“ | [GAR] tr. 21; [WG] |
+| F29 | Buổi mô phỏng ngày 05/07/1969, 11 ngày trước khi phóng (Garman năm 2001 nhớ nhầm là tháng 5 hoặc 6/1969), trong một buổi diễn tập mô phỏng có báo động máy tính, Bales hô hủy hạ cánh – không cần thiết; „it scared everybody to death“ | [GAR] tr. 21; [WG]; [MON] Monash Lens 17/07/2019 https://lens.monash.edu/2019/07/17/1375837/koos-control-the-man-who-made-the-apollo-11-moon-landing-possible ; Smithsonian Air & Space „Troubleshooting 101“ https://www.smithsonianmag.com/air-space-magazine/troubleshooting-101-1201-actually-and-1202-too-111339271/ |
 | F30 | Gene Kranz (Flight Director) sau đó: „I want you all to write down every single possible computer alarm that can possibly go wrong.“ | [GAR] tr. 21 |
 | F31 | Garman viết tay danh sách mọi mã báo động và cách xử lý, đặt dưới tấm nhựa trên bàn; ông vẫn giữ một bản | [GAR] tr. 22; [WG] |
 | F32 | Khi báo động đến, Bales hỏi „What is it?“; Garman tra danh sách và nói trên kênh thoại phòng sau: „As long as it doesn't reoccur, it's fine.“ | [GAR] tr. 24 |

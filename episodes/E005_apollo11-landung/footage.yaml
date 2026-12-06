@@ -10,7 +10,7 @@ F01:
   death_audio: false
 F02:
   file: media/raw/F02-Apollo-11-Mission-Control-Center-Film-Rolls.mp4
-  title: Apollo 11 Mission Control Center Film Rolls
+  title: Apollo 11 Launch Control Center (KSC Firing Room) Film Rolls – nicht Houston
   archive: NASA KSC / images.nasa.gov
   url: http://images-assets.nasa.gov/video/KSC-19690716-MH-NAS01-0001-Apollo_11_Mission_Control_Center_Film_Rolls1/KSC-19690716-MH-NAS01-0001-Apollo_11_Mission_Control_Center_Film_Rolls1~large.mp4
   license: Public Domain (NASA; images.nasa.gov KSC-19690716 Apollo 11 MCC Film Rolls)
@@ -27,4 +27,184 @@ F03:
   credit: NASA
   year: 1969
   kind: video
+  death_audio: false
+F04:
+  file: media/raw/F04-Apollo-11-Historical-Footage-B-roll.mp4
+  title: Apollo 11 Historical Footage B-roll
+  archive: NASA KSC / images.nasa.gov
+  url: http://images-assets.nasa.gov/video/KSC-19940705-MH-NAS01-0001-Apollo_11_25th_Historical_Footage_and_Broll-B_0905/KSC-19940705-MH-NAS01-0001-Apollo_11_25th_Historical_Footage_and_Broll-B_0905~orig.mp4
+  license: Public Domain (NASA; images.nasa.gov KSC-19940705 Apollo 11 Historical Footage B-roll)
+  credit: NASA
+  year: 1969
+  kind: video
+  death_audio: false
+F05:
+  file: media/raw/F05-Apollo-Mission-Control-B-roll.mp4
+  title: Apollo Mission Control B-roll
+  archive: NASA JSC / images.nasa.gov
+  url: http://images-assets.nasa.gov/video/jsc2019m000563_Apollo_MissionControl_Media_B_roll/jsc2019m000563_Apollo_MissionControl_Media_B_roll~large.mp4
+  license: Public Domain (NASA JSC jsc2019m000563; nur 1969-Teile)
+  credit: NASA
+  year: 1969
+  kind: video
+  death_audio: false
+I01:
+  file: media/raw/I01-MOCR-Gesamtansicht-20-07-1969.jpg
+  title: MOCR Gesamtansicht 20.07.1969
+  archive: NASA / images.nasa.gov
+  url: http://images-assets.nasa.gov/image/S69-39593/S69-39593~orig.jpg
+  license: Public Domain (NASA S69-39593; images.nasa.gov)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+I02:
+  file: media/raw/I02-MOCR-Innenansicht-20-07-1969-1.jpg
+  title: MOCR Innenansicht 20.07.1969 (1)
+  archive: NASA / images.nasa.gov
+  url: http://images-assets.nasa.gov/image/S69-39815/S69-39815~orig.jpg
+  license: Public Domain (NASA S69-39815; images.nasa.gov)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+I03:
+  file: media/raw/I03-MOCR-Innenansicht-20-07-1969-2.jpg
+  title: MOCR Innenansicht 20.07.1969 (2)
+  archive: NASA / images.nasa.gov
+  url: http://images-assets.nasa.gov/image/S69-39817/S69-39817~orig.jpg
+  license: Public Domain (NASA S69-39817; images.nasa.gov)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+I04:
+  file: media/raw/I04-MOCR-Feier-Ende-Apollo-11.jpg
+  title: MOCR Feier Ende Apollo 11
+  archive: NASA / images.nasa.gov
+  url: http://images-assets.nasa.gov/image/S69-40301/S69-40301~orig.jpg
+  license: Public Domain (NASA S69-40301; images.nasa.gov)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+I05:
+  file: media/raw/I05-Anflug-auf-Landestelle-2-Meer-der-Ruhe.jpg
+  title: Anflug auf Landestelle 2, Meer der Ruhe
+  archive: NASA / images.nasa.gov
+  url: http://images-assets.nasa.gov/image/as11-37-5437/as11-37-5437~orig.jpg
+  license: Public Domain (NASA as11-37-5437; images.nasa.gov)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+I06:
+  file: media/raw/I06-LM-Eagle-Aufstiegsstufe-aus-Columbia.jpg
+  title: LM Eagle Aufstiegsstufe aus Columbia
+  archive: NASA / images.nasa.gov
+  url: http://images-assets.nasa.gov/image/as11-44-6634/as11-44-6634~orig.jpg
+  license: Public Domain (NASA as11-44-6634; images.nasa.gov)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+I07:
+  file: media/raw/I07-Steve-Bales-August-1969.jpg
+  title: Steve Bales August 1969
+  archive: Wikimedia Commons
+  url: https://upload.wikimedia.org/wikipedia/commons/e/e2/Steve_bales.jpg
+  license: CC0 (Commons File:Steve_bales.jpg, NASA Aug 1969)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+I08:
+  file: media/raw/I08-Jack-Garman-Auszeichnung.jpg
+  title: Jack Garman Auszeichnung
+  archive: Wikimedia Commons
+  url: https://upload.wikimedia.org/wikipedia/commons/b/b8/Jack_Garman_NASA_award.jpg
+  license: Public Domain (NASA; Commons File:Jack_Garman_NASA_award.jpg)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+I09:
+  file: media/raw/I09-AGC-DSKY.jpg
+  title: AGC DSKY
+  archive: Wikimedia Commons
+  url: https://upload.wikimedia.org/wikipedia/commons/7/75/Agc_dsky.jpg
+  license: Public Domain (NASA; Commons File:Agc_dsky.jpg)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+I10:
+  file: media/raw/I10-LRO-West-Crater-und-Landestelle.png
+  title: LRO West Crater und Landestelle
+  archive: Wikimedia Commons
+  url: https://upload.wikimedia.org/wikipedia/commons/d/d1/Apollo_11_Landing_Site_%26_West_Crater.png
+  license: Public Domain (NASA LROC; Commons File:Apollo_11_Landing_Site_&_West_Crater.png)
+  credit: NASA
+  year: 2009
+  kind: image
+  death_audio: false
+I11:
+  file: media/raw/I11-Apollo-11-Flugdirektoren.jpg
+  title: Apollo 11 Flugdirektoren
+  archive: Wikimedia Commons
+  url: https://upload.wikimedia.org/wikipedia/commons/c/c2/Apollo_11_Flight_Controllers.jpg
+  license: Public Domain (NASA; Commons File:Apollo_11_Flight_Controllers.jpg)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+I12:
+  file: media/raw/I12-Gene-Kranz-an-Konsole-1965.jpg
+  title: Gene Kranz an Konsole 1965
+  archive: Wikimedia Commons
+  url: https://upload.wikimedia.org/wikipedia/commons/6/60/Eugene_F._Kranz_at_his_console_at_the_NASA_Mission_Control_Center.jpg
+  license: Public Domain (NASA; Commons, Gemini IV Sim 1965)
+  credit: NASA
+  year: 1965
+  kind: image
+  death_audio: false
+F06:
+  file: media/raw/F06-Apollo-11-Mission-Audio-Day-5-Air-to-Ground-Landung.mp3
+  title: Apollo 11 Mission Audio Day 5 (Air-to-Ground Landung)
+  archive: NASA TV / archive.org
+  url: https://archive.org/download/nasa_tv-Apollo_11_Mission_Audio_-_Day_5/Apollo_11_Mission_Audio_-_Day_5.mp3
+  license: Public Domain (NASA TV, Apollo 11 Mission Audio Day 5; archive.org/details/nasa_tv-Apollo_11_Mission_Audio_-_Day_5)
+  credit: NASA
+  year: 1969
+  kind: audio
+  death_audio: false
+I13:
+  file: media/raw/I13-Apollo-DSKY-Flugversuch-F-8-DFBW.jpg
+  title: Apollo DSKY (Flugversuch F-8 DFBW)
+  archive: Wikimedia Commons / DVIDS
+  url: https://upload.wikimedia.org/wikipedia/commons/b/bd/Apollo_display_and_keyboard_unit_%28DSKY%29_used_on_F-8_DFBW_DVIDS683588.jpg
+  license: Public Domain (NASA Dryden/DVIDS 683588; Commons)
+  credit: NASA
+  year: 1972
+  kind: image
+  death_audio: false
+I14:
+  file: media/raw/I14-DSKY-Nahaufnahme.jpg
+  title: DSKY Nahaufnahme
+  archive: Wikimedia Commons
+  url: https://upload.wikimedia.org/wikipedia/commons/e/e2/Dsky.jpg
+  license: Public Domain (NASA; Commons File:Dsky.jpg)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+I15:
+  file: media/raw/I15-LM-Eagle-in-Landekonfiguration-im-Mondorbit-20-07-1969.jpg
+  title: LM Eagle in Landekonfiguration im Mondorbit 20.07.1969
+  archive: NASA / images.nasa.gov
+  url: http://images-assets.nasa.gov/image/as11-44-6581/as11-44-6581~orig.jpg
+  license: Public Domain (NASA AS11-44-6581; images.nasa.gov)
+  credit: NASA
+  year: 1969
+  kind: image
   death_audio: false

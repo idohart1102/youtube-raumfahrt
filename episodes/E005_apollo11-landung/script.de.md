@@ -1,7 +1,7 @@
 # E005 Skript (Deutsch)
 <!-- Phần trên dòng --- là ghi chú cho người làm (sổ tay A.11), máy không đọc. -->
 - Kiểu cấu trúc (A.6): K2 Giải cứu (E003 K4). Sự cố nối tiếp: mất liên lạc → hạ cánh dài → 1202 → 1201 → bãi đá → nhiên liệu → hạ cánh; sau đó điều tra nguyên nhân, gỡ huyền thoại, kết Nixon „Stop / Wait / Go“.
-- Tiêu đề: chờ Sếp chọn (A: „Der 26-Jährige, der trotz Alarm „Go“ sagte“ / B / C). Kịch bản trả được cả 3: „26 Jahre“, „Go“, „12 Minuten“, „erste Mondlandung“ đều có trong 60 giây đầu.
+- Tiêu đề (Sếp chọn 2026-12-06): „Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte“. Kịch bản trả lời hứa: „26 Jahre“, „Go“, „12 Minuten“, „erste Mondlandung“ đều có trong 60 giây đầu.
 - Thang câu hỏi:
   1. Báo động mà trên tàu không ai hiểu nghĩa là gì, và ai phải quyết trong vài giây? (mở)
   2. Vì sao một người 26 tuổi lại ngồi ở chỗ quyết định đó? (ch01)
@@ -30,16 +30,13 @@ Noch nie ist ein Mensch auf dem Mond gelandet.
 Seit fünf Minuten läuft das Triebwerk.
 Dann leuchtet im Cockpit eine Warnlampe auf.
 Auf dem Display des Bordcomputers steht eine Zahl, die keiner der beiden kennt.
-
-[O-TON o01]
-
 Zwölfhundertzwei.
 Ein Programmalarm.
 Armstrong weiß nicht, ob der Computer gleich ausfällt.
 Er weiß nicht, ob er abbrechen muss.
 Er fragt Houston.
 
-[O-TON o02]
+[O-TON o01]
 
 [PAUSE 0.8s]
 
@@ -49,7 +46,7 @@ Er heißt Steve Bales.
 Er ist 26 Jahre alt.
 Und er hat jetzt Sekunden, um zu sagen: Weiter. Oder Abbruch.
 
-Kurz vor dem Start hat er genau so eine Lage schon einmal erlebt.
+Elf Tage vor dem Start hat er genau so eine Lage schon einmal erlebt.
 In einer Übung.
 Damals hat er falsch entschieden.
 Heute hilft ihm ein Kollege aus einem Nebenraum.
@@ -94,12 +91,12 @@ Bales zu Kranz.
 Kranz zu Duke.
 Duke zum Mond.
 
-Und diese Kette ist ein paar Wochen vor dem Start schon einmal gerissen.
+Und diese Kette ist kurz vor dem Start schon einmal gerissen.
 
 [KAPITEL: Die falsche Entscheidung]
 
 Rückblende.
-Frühsommer 1969.
+5. Juli 1969, elf Tage vor dem Start.
 Bevor Apollo 11 fliegt, übt das Kontrollzentrum die Landung wieder und wieder.
 Die Simulationen sind so echt, dass niemand im Raum vorher weiß, was schiefgehen wird.
 Die Ausbilder denken sich Fehler aus.
@@ -174,6 +171,10 @@ Aldrin korrigiert sich gleich selbst: Das war kein Alarm, nur ein Code.
 Houston hat es gesehen.
 Niemand denkt weiter darüber nach.
 
+Als die Verbindung wieder steht, kommt die Freigabe.
+
+[O-TON o10]
+
 Dann zündet das Triebwerk.
 Der Abstieg beginnt.
 
@@ -196,12 +197,10 @@ Und genau in diesem Moment leuchtet die Warnlampe auf.
 
 [KAPITEL: Zwölfhundertzwei]
 
-„Program Alarm“, sagt Armstrong.
+„Programmalarm“, sagt Armstrong.
 Er klingt ruhig.
 Aber man hört die Anspannung.
-„It's a 1202.“
-
-[O-TON o03]
+„Es ist ein 1202.“
 
 In Houston schaut Bales auf seine Daten.
 Was ist ein 1202?
@@ -248,15 +247,16 @@ Er sagt: Go.
 Kranz gibt es weiter an Duke.
 Und Duke funkt zum Mond.
 
-[O-TON o04]
+[O-TON o02]
 
 Vom ersten Alarm bis zum Go vergehen etwa 27 Sekunden.
 
 [PAUSE 0.8s]
 
-Doch nur Sekunden später sagt Aldrin etwas, das in Houston niemand hören will.
-„Same alarm.“
-Der gleiche Alarm.
+Doch nur Sekunden später meldet Aldrin etwas, das in Houston niemand hören will.
+
+[O-TON o03]
+
 Wieder 1202.
 Aldrin hat sogar bemerkt, wann er kommt: immer dann, wenn er eine bestimmte Anzeige auf dem Display aufruft.
 
@@ -269,15 +269,16 @@ Aber wie oft ist ständig?
 Der Alarm kommt.
 Der Computer räumt auf.
 Er fliegt weiter.
-Statt alle zwei Sekunden rechnet er manchmal nur alle eineinhalb bis zwei Sekunden neu.
+In dieser Phase rechnet er eigentlich jede Sekunde neu.
+Jetzt schafft er es manchmal nur alle eineinhalb Sekunden.
 Ein bisschen langsamer.
 Aber stabil.
 
 Also bleibt es beim Go.
 Die Minuten vergehen.
 Neun Minuten nach der Zündung sagt Duke den Satz, auf den alle gewartet haben.
-„You're Go for landing.“
-Freigabe zur Landung.
+Ihr seid Go für die Landung.
+Die Freigabe.
 
 Eagle ist jetzt noch rund 900 Meter hoch.
 Und dann kommt der nächste Alarm.
@@ -295,7 +296,7 @@ Gleiche Art.
 Bales ruft es weiter.
 Und Duke gibt es an die Crew.
 
-[O-TON o05]
+[O-TON o04]
 
 Garman hat später gesagt, er habe seine eigene Stimme durch die Leitungen hallen hören.
 Bumm, bumm, bumm.
@@ -321,8 +322,7 @@ Rundherum liegen Felsbrocken, manche zwei bis drei Meter groß.
 Groß genug, um eine Landestütze zu brechen.
 Groß genug, um die Fähre kippen zu lassen.
 
-„Pretty rocky area“, sagt Armstrong.
-Ziemlich felsige Gegend.
+„Ziemlich felsige Gegend“, sagt Armstrong.
 
 Später schätzt er, wohin ihn der Computer bringen wollte: an den äußeren Hang von West Crater.
 Mitten zwischen die Felsen.
@@ -346,8 +346,7 @@ Er hat die Augen auf den Instrumenten.
 Er liest Armstrong die Zahlen vor.
 Höhe. Sinkrate. Vorwärtsgeschwindigkeit.
 Immer wieder, wie ein Metronom.
-Dazwischen ein einziger Rat: „Ease her down.“
-Lass sie sanft runter.
+Dazwischen ein einziger Rat: Lass sie sanft runter.
 
 In Houston sehen sie nur die Daten.
 Sie sehen, dass Eagle nicht sinkt.
@@ -370,9 +369,8 @@ Oder Armstrong muss abbrechen und zurück in den Orbit.
 In Houston wird es still.
 Duke zählt mit.
 
-[O-TON o06]
+[O-TON o05]
 
-Sechzig Sekunden.
 
 Armstrong hat einen Platz gefunden.
 Glatt, ohne große Steine.
@@ -380,7 +378,9 @@ Er lässt die Fähre sinken.
 Aldrin liest weiter die Zahlen.
 Zwölf Meter.
 Und dann ein Satz, den in Houston noch nie jemand gehört hat, in keiner einzigen Übung.
-„Picking up some dust.“
+
+[O-TON o06]
+
 Das Triebwerk wirbelt Mondstaub auf.
 
 Garman sagt später, in diesem Moment habe er begriffen: Das ist echt.
@@ -408,7 +408,7 @@ Duke ist so erleichtert, dass er sich verspricht.
 
 [O-TON o09]
 
-„Hier sind ein paar Leute, die gleich blau anlaufen. Wir atmen wieder.“
+In Houston hat das ganze Team die Luft angehalten.
 
 Armstrongs Puls liegt bei der Landung bei 150 Schlägen pro Minute.
 So hoch wie bei keinem anderen Kommandanten einer Apollo-Mission.
@@ -417,8 +417,8 @@ Doch ausruhen können sie sich nicht.
 Die beiden bereiten sofort einen Notstart vor.
 Falls an der Fähre etwas nicht stimmt, müssen sie in Minuten wieder hoch.
 Houston prüft die Daten.
-Dann kommt Dukes Ansage: Stay for T1.
-Eagle darf bleiben.
+Dann kommt Dukes Ansage: Eagle darf bleiben.
+Zumindest bis zum ersten Entscheidungspunkt.
 
 [RẼ]
 

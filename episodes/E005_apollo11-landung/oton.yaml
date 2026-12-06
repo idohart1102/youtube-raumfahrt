@@ -1,11 +1,73 @@
 # Tiếng gốc dùng trong tập (sổ tay A.8, B.2). Khai ở đây rồi đặt [O-TON o01] trong kịch bản.
 # src: id nguồn trong footage.yaml. in/dur: giây trong file nguồn. sub: phụ đề tiếng Đức (ngoặc „…“).
-# who: người nói · ngày (đã kiểm người nói bằng bản ghi lời gốc, không tin Whisper). mute_music: tắt nhạc khi phát (mặc định true).
-# o01:
-#   src: F05
-#   in: 743.8
-#   dur: 1.9
-#   sub: „Houston, wir hatten hier ein Problem.“
-#   who: Jack Swigert · 13. April 1970
-#   speaker_checked: AFJ transcript 55:55:20
-{}
+# who: người nói · ngày (đã kiểm người nói bằng bản ghi lời gốc ALSJ, không tin Whisper). Mốc in/dur lấy từ Whisper, Neon High nghe lại ở cổng giọng/chương.
+o01:
+  src: F03
+  in: 712.6
+  dur: 4.0
+  sub: „Sagt uns, was der Programmalarm 1202 bedeutet.“
+  who: Neil Armstrong · 20. Juli 1969
+  speaker_checked: ALSJ 102:38:42 „Give us a reading on the 1202 Program Alarm.“
+o02:
+  src: F03
+  in: 716.6
+  dur: 3.1
+  sub: „Roger. Wir haben euch … Wir sind Go bei diesem Alarm.“
+  who: Charlie Duke (Capcom) · 20. Juli 1969
+  speaker_checked: ALSJ 102:38:53 „Roger. We got you...We're Go on that alarm.“
+o03:
+  src: F06
+  in: 138.9
+  dur: 3.4
+  sub: „Gleicher Alarm. Er scheint zu kommen, wenn wir 16/68 aufrufen.“
+  who: Buzz Aldrin · 20. Juli 1969
+  speaker_checked: ALSJ 102:39:14 „Same alarm, and it appears to come up when we have a 16/68 up.“
+o04:
+  src: F03
+  in: 745.6
+  dur: 9.2
+  sub: „1201.“ – „Roger. 1201-Alarm. Wir sind Go. Gleiche Art. Wir sind Go.“
+  who: Buzz Aldrin, Neil Armstrong, Charlie Duke · 20. Juli 1969
+  speaker_checked: ALSJ 102:42:19-102:42:25 (Aldrin „1201“, Armstrong „1201“, Duke „Roger. 1201 alarm. We're Go. Same type. We're Go.“)
+o05:
+  src: F06
+  in: 371.2
+  dur: 3.0
+  sub: „Sechzig Sekunden.“
+  who: Charlie Duke (Capcom) · 20. Juli 1969
+  speaker_checked: ALSJ 102:45:02 „60 seconds“
+o06:
+  src: F06
+  in: 387.8
+  dur: 4.4
+  sub: „Zwölf Meter, zweieinhalb runter. Wirbeln etwas Staub auf.“
+  who: Buzz Aldrin · 20. Juli 1969
+  speaker_checked: ALSJ 102:45:17 „40 feet, down 2 1/2. Picking up some dust.“
+o07:
+  src: F06
+  in: 404.4
+  dur: 4.0
+  sub: „Kontaktlicht.“
+  who: Buzz Aldrin · 20. Juli 1969
+  speaker_checked: ALSJ 102:45:40 „Contact Light.“
+o08:
+  src: F06
+  in: 432.6
+  dur: 5.9
+  sub: „Houston, hier Basis Tranquility. Der Adler ist gelandet.“
+  who: Neil Armstrong · 20. Juli 1969
+  speaker_checked: ALSJ 102:45:58 „Houston, Tranquility Base here. The Eagle has landed.“
+o09:
+  src: F06
+  in: 438.4
+  dur: 7.4
+  sub: „Roger, Twan… Tranquility, wir haben euch am Boden. Hier sind ein paar Leute, die gleich blau anlaufen. Wir atmen wieder. Vielen Dank.“
+  who: Charlie Duke (Capcom) · 20. Juli 1969
+  speaker_checked: ALSJ 102:46:06
+o10:
+  src: F06
+  in: 89.2
+  dur: 2.9
+  sub: „Eagle, hier Houston, wir hören euch jetzt. Ihr seid Go für den Abstieg mit Triebwerk.“
+  who: Charlie Duke (Capcom) · 20. Juli 1969
+  speaker_checked: ALSJ 102:28:51 „Eagle, Houston. We read you now. You're Go for PDI. Over.“

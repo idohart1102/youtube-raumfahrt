@@ -54,4 +54,4 @@ Thương hiệu lớn (WELT Spacetime 2,6M; Terra X; SWR Duke 212K; ARTE) chỉ 
 ### Đề xuất
 **#1 K3 „Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte“ (83)** — đúng sự thật đã kiểm, khung người cụ thể thắng ở mẫu, ngắn 53 ký tự, „Apollo 11“ ở đầu.
 
-Trạng thái: **chờ Sếp chọn qua MrBeast**.
+Trạng thái: **Sếp chọn A** (2026-12-06, qua MrBeast): „Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte“. vidIQ 83 (dưới mục tiêu 85, đã ghi rõ khi trình).
