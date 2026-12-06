@@ -6,6 +6,7 @@ description: Bước 5-6c của Raumzeugen - thumbnail và metadata, ghép bản
 # QC cuối và chốt
 1. **Thumbnail và metadata (Opus)**: skill `dong-goi` giai đoạn 2.
    - Thumbnail ở `goi-dang/thumb/*.png`. Metadata ở `goi-dang/metadata.md` (bảng Titel, khối Beschreibung có `[KANAL]`, khối Tags).
+   - Titel phải là tiêu đề Sếp đã duyệt (`promise.md` mục 2, skill `dat-tieu-de`). Từ khóa chính không có trong tiêu đề thì phải có trên thumbnail, ở câu đầu Beschreibung và trong Tags (`dat-tieu-de` mục 6).
    - **Chép mốc chương từ `goi-dang/chapters.txt`**, không tự gõ.
    - `gpt_review.py thumb <mã>` (đúng thời đại, đúng vật), rồi `gemini_run.py --role qc-thumbnail <mã>` (tối đa 3 vòng). Chấm vidIQ bắt buộc (Sonnet chạy `vidiq_upload_image` rồi `vidiq_score_thumbnail`), ghi điểm bằng `status.py vidiq <mã> --score <điểm> --thumb <file>`; dưới 80 thì sửa. Hết credit thì báo MrBeast.
    - `meta_check.py <mã>` (C.3), rồi `gemini_run.py --role qc-package <mã>`.

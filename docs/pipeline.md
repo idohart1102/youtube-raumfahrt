@@ -10,7 +10,7 @@ Sếp duyệt bản 4 ngày 2026-12-04. Tầng thực thi (script, bộ mẫu d�
 | Điểm | Ai quyết | Có chặn tiến độ? |
 |---|---|---|
 | Chọn đề | Agent gửi 3-5 đề đã xếp hạng cho MrBeast; **Sếp duyệt chủ đề** qua MrBeast. MrBeast chốt kênh đích (bộ áo, `docs/bo-ao.md`) | Có |
-| Chốt tiêu đề | Agent gửi MrBeast 3-5 phương án tiếng Đức kèm nghĩa tiếng Việt, điểm vidIQ, khuôn, lý do và phương án đề xuất; **Sếp duyệt tiêu đề** qua MrBeast | Có (chỉ bước chốt tiêu đề) |
+| Chốt tiêu đề | Agent làm theo skill `dat-tieu-de` (mẫu vidIQ ≥ 100.000 view, 6-8 nháp, `vidiq_score_title`) rồi gửi MrBeast bảng video mẫu và top 3 tiếng Đức kèm nghĩa tiếng Việt, điểm vidIQ, lý do, ghi chú độ chính xác và phương án khuyên; **Sếp duyệt tiêu đề** qua MrBeast | Có (chỉ bước chốt tiêu đề) |
 | Đề thiếu tư liệu | Opus tự hạ nhóm độ dài. Nhóm 15-20 phút vẫn không đủ khoảng 75% tư liệu thật thì trả đề về MrBeast | Có (chỉ đề đó) |
 | Thumbnail | MrBeast | Không chờ Sếp |
 | Phiếu lời hứa, bản lược tiếng Việt | Gửi kèm báo cáo cho MrBeast, không chặn | Không |
@@ -74,7 +74,7 @@ Thứ tự theo lịch sản xuất ở sổ tay D. Mọi người chấm là ph
 |---|---|---|---|---|---|
 | 1 | Quét sóng (1 ngày → 3 ngày → 1 tuần → 2 tuần → 1 tháng), **mỗi đề có số vidIQ**: video vượt trội cùng đề (tiếng Đức), lượng tìm từ khóa, độ bão hòa góc kể. Opus lọc và xếp hạng 3-5 đề → MrBeast trình, **Sếp duyệt chủ đề**; MrBeast chốt kênh đích | Neon Med quét; Sonnet kéo vidIQ; Opus lọc | Sếp (qua MrBeast) | `research/sóng-<ngày>.md`, phiếu đề xuất | Lọc trùng đề và góc kể với `docs/kho.md`. **Hết credit vidIQ thì báo MrBeast** (2026-12-05) |
 | 2a | Kiểm kê tư liệu: video NASA/NARA/archive.org, băng tiếng gốc, giấy phép từng file, số phút dùng được; tải sẵn bản xem nhanh; đánh dấu băng ghi âm lúc tổ bay tử nạn | Neon Low, Codex | Opus xem cùng bước 2b | `footage.yaml`, `oton.yaml`, bằng chứng giấy phép | Đủ khoảng 80% video cho nhóm độ dài; không nguồn chưa rõ bản quyền |
-| 2b | Đóng gói giai đoạn 1 (`dong-goi`): góc, tiêu đề, phiếu lời hứa | Opus | Neon Med | phiếu lời hứa | `check_title.py` |
+| 2b | Đóng gói giai đoạn 1 (`dong-goi`): góc, tiêu đề (`dat-tieu-de`), phiếu lời hứa | Opus; Sonnet chạy vidIQ | Neon Med | phiếu lời hứa | `check_title.py`, `vidiq_score_title` |
 | 3a | Nghiên cứu số liệu thô, nguồn chính thức | Carbon Med | — | `raw.md` | — |
 | 3b | Brief (thang câu hỏi, kiểu cấu trúc, nhóm độ dài, điều mới, góc DACH) và `facts.md` | Opus | Neon Med chấm cả hai; Opus xử lý dòng nghi | `brief.md`, `facts.md` | Mọi dòng có mã nguồn |
 | 3c | Kịch bản tiếng Đức + bản lược tiếng Việt | Opus | **Neon High** (tối đa 3 vòng): chấm thêm phần máy không thẩm được (tôn trọng người chết, phê phán khi dính Quốc xã, điều mới so với video cùng đề) | `script.de.md`, `script.vi.md` | Script A.9: khuôn câu đối thủ, câu sáo, xưng hô, đơn vị (từ E002 không có câu nói rõ giọng tổng hợp) |
@@ -219,7 +219,7 @@ Căn cứ: `research/pipeline-v2-proposal.md` (rà soát E001: 17 giờ 25 phút
 **Phần 3 của đợt 1**
 | Việc | Lệnh | Khi nào |
 |---|---|---|
-| **Phiếu đề theo lô** | skill `quet-song`: 2 lần/tuần, 5-6 đề, 3 tiêu đề mỗi đề; `new_episode.py --title-approved "..." --title-by "..."` | Sếp duyệt đề và tiêu đề cùng lúc, ≥ 7 đề/tuần; làn nhanh cho sóng nóng |
+| **Phiếu đề theo lô** | skill `quet-song`: 2 lần/tuần, 5-6 đề, 3 tiêu đề mỗi đề (skill `dat-tieu-de`); `new_episode.py --title-approved "..." --title-by "..."` | Sếp duyệt đề và tiêu đề cùng lúc, ≥ 7 đề/tuần; làn nhanh cho sóng nóng |
 | **Bảng phủ tư liệu** | `coverage.py <mã> --init`, Opus điền; `coverage.py <mã> --review` (máy kiểm + GPT 6.2 sol, cổng `coverage`) | Sau nháp kịch bản, trước cổng kịch bản; từ E003 `qc-script` đòi cổng này ĐẠT |
 | **Tiếng gốc 6 phút đầu, độ giống kịch bản** | `script_check.py` | Từ E003 (`script.v5_from`) là lỗi chặn; E001-E002 chỉ cảnh báo |
 | **Đo thời gian và chi phí** | `status.py metrics <mã> [--save]` | Sau mỗi tập (và khi cần). Giá đơn vị ở `core/config.yaml` `cost_unit` (MrBeast điền); bộ đếm vidIQ đã sửa |

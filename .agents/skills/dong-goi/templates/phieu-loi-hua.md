@@ -7,16 +7,25 @@ Giai đoạn 1 của `dong-goi`. Ngày: <YYYY-MM-DD>. Trạng thái: chờ Sếp
 - Trùng đề Sternenakte đã làm: không / có (nếu có thì dừng)
 - Góc kể trong một câu (tiếng Việt): <…>
 
-## 2. Tiêu đề
-| # | Tiêu đề | Khuôn | Ký tự | Kiểm máy | Nghĩa tiếng Việt |
-|---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+## 2. Tiêu đề (skill `dat-tieu-de`)
+Tham số thị trường: LANG=<de>, MIN_VIEWS=<100000>, TOPIC_KW=<…>, NICHE_KW=<…> (nới: <…>)
 
-Đề xuất: #<…> (chính), #<…> (dự phòng cho Test & Compare hoặc lần sửa sau đăng). Lý do: <…>
+### 2a. Video mẫu
+| # | Tiêu đề mẫu (nghĩa tiếng Việt) | Kênh | Người theo dõi | Lượt xem | Breakout | Link |
+|---|---|---|---|---|---|---|
+| 1 | | | | | | |
+
+Khung rút ra: <khung → video mẫu số …>
+
+### 2b. Nháp và điểm
+| # | Tiêu đề | Nghĩa tiếng Việt | Khung / khuôn K | Ký tự | Kiểm máy | vidIQ | Ghi chú độ chính xác |
+|---|---|---|---|---|---|---|---|
+| cũ | | | | | | | |
+| 1 | | | | | | | |
+
+Top 3: #<…>, #<…>, #<…>. Khuyên: #<…>. Lý do: <…>
+Tiêu đề được duyệt: <…> (Sếp, <ngày>, qua MrBeast). Dự phòng cho Test & Compare / sửa sau đăng: #<…>
+Từ khóa chính có trong tiêu đề: có / không (không thì đưa vào thumbnail, câu đầu mô tả, thẻ)
 
 ## 3. Ý thumbnail
 | Phương án | Bố cục | Chữ thumbnail | Nhãn thời điểm | Ảnh tư liệu dự kiến (nguồn, giấy phép) |

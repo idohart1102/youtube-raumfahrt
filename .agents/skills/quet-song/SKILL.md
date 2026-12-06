@@ -6,7 +6,7 @@ description: Bước 1 của Raumzeugen - quét sóng đề tài, kéo số vidI
 # Quét sóng và xếp hạng đề
 Luật: `docs/topic-compass.md` (đọc trước, toàn bộ). Mỗi lượt ghi vào `research/sóng-<YYYY-MM-DD>.md`.
 
-**Nhịp theo lô (bộ máy bản 5, Sếp duyệt 2026-12-05)**: chạy **2 lần mỗi tuần**, mỗi lần một **phiếu 5-6 đề** (`research/phieu-de-<YYYY-MM-DD>.md`); cần Sếp duyệt **ít nhất 7 đề mỗi tuần** (đủ 1 tập/ngày, cộng 2 dự phòng). Mỗi đề trong phiếu kèm **3 tiêu đề tiếng Đức** (nghĩa tiếng Việt, điểm vidIQ `vidiq_score_title`, khuôn, tiêu đề đề xuất) để Sếp duyệt **đề và tiêu đề cùng lúc**. Có **làn nhanh** cho sóng tin tức nóng: 1 đề, gửi ngay, Sếp duyệt trong ngày. Đề bị bác giữ trong danh sách chờ tối đa 2 tuần. Trước khi trình, kiểm nhanh có video thật hợp lệ của nhân vật/sự kiện chính (không trình đề thiếu hình chính, sổ lỗi 39).
+**Nhịp theo lô (bộ máy bản 5, Sếp duyệt 2026-12-05)**: chạy **2 lần mỗi tuần**, mỗi lần một **phiếu 5-6 đề** (`research/phieu-de-<YYYY-MM-DD>.md`); cần Sếp duyệt **ít nhất 7 đề mỗi tuần** (đủ 1 tập/ngày, cộng 2 dự phòng). Mỗi đề trong phiếu kèm **3 tiêu đề tiếng Đức làm theo skill `dat-tieu-de`** (bảng video mẫu vidIQ ≥ 100.000 view, top 3 trong 6-8 nháp đã chấm `vidiq_score_title`, nghĩa tiếng Việt, lý do, ghi chú độ chính xác, phương án khuyên) để Sếp duyệt **đề và tiêu đề cùng lúc**. Có **làn nhanh** cho sóng tin tức nóng: 1 đề, gửi ngay, Sếp duyệt trong ngày. Đề bị bác giữ trong danh sách chờ tối đa 2 tuần. Trước khi trình, kiểm nhanh có video thật hợp lệ của nhân vật/sự kiện chính (không trình đề thiếu hình chính, sổ lỗi 39).
 
 1. **Quét (Gemini 4 Neon Med)**: `gemini_run.py --role topic-scout --note "<khung thời gian, vùng đề ưu tiên, số đề cần>"`.
    - Ra 6-8 đề thô, mỗi đề kèm sóng đang bám, có link và ngày.
@@ -22,4 +22,5 @@ Luật: `docs/topic-compass.md` (đọc trước, toàn bộ). Mỗi lượt ghi
      - Góc kể, nhóm độ dài, kho tư liệu dự kiến, rủi ro.
      - **Kênh đích đề xuất** (bộ áo, `docs/bo-ao.md`).
    - Ghi nghĩa tiếng Việt cho mọi chữ tiếng Đức.
+   - **Tiêu đề**: với mỗi đề lọt phiếu, chạy skill `dat-tieu-de` (Sonnet kéo mẫu và chấm, Opus viết); ghi bảng mẫu, điểm từng nháp, top 3 vào phiếu đề.
 4. **Gửi MrBeast**: phiếu đề (đề + 3 tiêu đề mỗi đề), ngắn gọn. MrBeast trình **Sếp duyệt đề và tiêu đề** và tự chốt kênh đích, rồi mở tập bằng `new_episode.py --slug <slug> --topic "<đề>" --length-group <nhóm> --skin <bộ áo> --title-approved "<tiêu đề Sếp chọn>" --title-by "Sếp, <ngày>, <phiếu>"` và chuyển sang `san-xuat-tap`. Tiêu đề chỉ gửi lại Sếp khi phải đổi so với bản đã duyệt.
