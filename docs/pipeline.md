@@ -5,14 +5,14 @@ Sếp duyệt bản 4 ngày 2026-12-04. Tầng thực thi (script, bộ mẫu d�
 - Lịch sử: v1 (7,0/10), v2 (8,5), v3 (9,2) qua 3 vòng QC của Gemini 4 Neon High. v4 gộp các điều chỉnh Sếp duyệt. Bản nháp v1-v3 đã gỡ khỏi repo, xem trong lịch sử Git.
 
 ## 0. Ai quyết ở đâu trong luồng (Sếp giao 2026-12-05)
-**MrBeast** (bot quản lý studio trong Orca) điều phối Raumfahrt thay Sếp. Mọi việc đi qua MrBeast; Sếp không mở phiên trực tiếp. Agent dừng ở cổng nào thì báo MrBeast. Chỉ **chủ đề** và **tiêu đề** chờ Sếp duyệt, qua MrBeast. Chi tiêu (TTS, ảnh AI, vidIQ) không giới hạn.
+**MrBeast** (bot quản lý studio trong Orca) điều phối Raumfahrt thay Sếp. Mọi việc đi qua MrBeast; Sếp không mở phiên trực tiếp. Agent dừng ở cổng nào thì báo MrBeast. Chỉ **chủ đề** và **tiêu đề** chờ Sếp duyệt, qua MrBeast; **thumbnail Sếp chọn** 1 trong 2 phương án (luật tiêu đề/thumbnail v5.0 mục 3.5, Sếp chốt 2026-12-06). Chi tiêu (TTS, ảnh AI, vidIQ) không giới hạn.
 
 | Điểm | Ai quyết | Có chặn tiến độ? |
 |---|---|---|
 | Chọn đề | Agent gửi 3-5 đề đã xếp hạng cho MrBeast; **Sếp duyệt chủ đề** qua MrBeast. MrBeast chốt kênh đích (bộ áo, `docs/bo-ao.md`) | Có |
 | Chốt tiêu đề | Agent làm theo skill `dat-tieu-de` (mẫu vidIQ ≥ 100.000 view, 6-8 nháp, `vidiq_score_title`) rồi gửi MrBeast bảng video mẫu và top 3 tiếng Đức kèm nghĩa tiếng Việt, điểm vidIQ, lý do, ghi chú độ chính xác và phương án khuyên; **Sếp duyệt tiêu đề** qua MrBeast | Có (chỉ bước chốt tiêu đề) |
 | Đề thiếu tư liệu | Opus tự hạ nhóm độ dài. Nhóm 15-20 phút vẫn không đủ khoảng 75% tư liệu thật thì trả đề về MrBeast | Có (chỉ đề đó) |
-| Thumbnail | MrBeast | Không chờ Sếp |
+| Thumbnail | Agent làm đúng 2 phương án theo skill `tao-thumbnail` (cả 2 qua đối chiếu nguyên tắc kênh và đủ cổng), `status.py thumb-offer`; MrBeast đăng lên item của tập: Needs you, "Sếp chọn thumbnail nào?", khuyên phương án 1, kèm 2 ảnh, chữ dịch tiếng Việt, điểm vidIQ, lý do; **Sếp chọn** (`status.py thumb-choice`) | Không chặn tập; chặn phần thumbnail vào kho (`deliver.py` chưa giao thumbnail, `published` bị chặn) |
 | Phiếu lời hứa, bản lược tiếng Việt | Gửi kèm báo cáo cho MrBeast, không chặn | Không |
 | Tập vào kho | MrBeast nhận báo cáo: link Drive, thời lượng, điểm bản cuối, bản lược tiếng Việt | Không |
 | Cờ dừng `can_sep` | MrBeast quyết khi một cổng quá trần vòng hoặc cổng Neon High lỗi | Có (chỉ tập đó) |
@@ -83,11 +83,11 @@ Thứ tự theo lịch sản xuất ở sổ tay D. Mọi người chấm là ph
 | 4c | Đường ống máy (0 token Claude): cắt clip, tạo ảnh AI khi thiếu tư liệu (9router), ảnh ghép 1-3 giây quanh mốc cắt **kèm câu lời và năm của sự kiện** | máy | **GPT 6.2 sol** soi toàn bộ (lớp chặn 2) | `clips/`, `qa/sheet/`, `qa/sheet_ok.json`, `qa/gpt_review.jsonl` (có sha) | Ảnh trùng, khung đen, đứng hình, nhãn theo khai báo |
 | 4d | Pha 2: sửa gộp 1-2 lượt. Ảnh nghi bị chấm nhầm thì Opus xem và ghi `qa/asset_override.md` ngay tại bước này | Neon Med; Opus cho ngoại lệ | lại 4c | `edl.json` sửa | Mọi cảnh có trong `sheet_ok.json` hoặc `asset_override.md` mới được render |
 | 4e | **Render nháp theo chương**: hình render theo cảnh có cache; âm thanh trộn liền cả tập; chương nào xong thì kiểm chương đó (lớp chặn 3) | máy | **Neon High** từng chương | `qa/chapters/chNN.mp4`, `qa/qc_chNN.md` | Âm lượng, khoảng nhạc so với giọng |
-| 5 | Thumbnail thật từ đúng tư liệu đã dùng, theo skill `tao-thumbnail` (mẫu thắng, đối chiếu nguyên tắc kênh); nháp `metadata.md` (tiêu đề, mô tả có `[KANAL]`, tag) | Opus | Carbon Med chấm thumbnail (tối đa 3 vòng); vidIQ chấm thumbnail bắt buộc (≥ 80; Sonnet chạy, ghi bằng `status.py vidiq`), hết credit thì báo MrBeast và vào kho với cờ "chưa chấm vidIQ" (`status.py vidiq --pending`), chấm bù trước khi đăng (luật v4.9 mục 5.6) | `goi-dang/thumb/`, `metadata.md` nháp | — |
+| 5 | Thumbnail thật từ đúng tư liệu đã dùng, theo skill `tao-thumbnail` (mẫu thắng, đúng 2 phương án, đối chiếu nguyên tắc kênh, trình Sếp chọn); nháp `metadata.md` (tiêu đề, mô tả có `[KANAL]`, tag) | Opus | Carbon Med chấm thumbnail (tối đa 3 vòng); vidIQ chấm thumbnail bắt buộc (≥ 80; Sonnet chạy, ghi bằng `status.py vidiq`), hết credit thì báo MrBeast và vào kho với cờ "chưa chấm vidIQ" (`status.py vidiq --pending`), chấm bù trước khi đăng (luật v4.9 mục 5.6) | `goi-dang/thumb/` (2 phương án), `qa/thumb_choice.json`, `metadata.md` nháp | `status.py thumb-offer`: đúng 2 file, cả 2 đủ cổng |
 | 6a | **Ghép bản cuối** từ các chương đã ĐẠT (không render lại), master -14 LUFS; **Neon High duyệt bản cuối** theo `AGENTS.md`: 480p cắt 3 đoạn 9-10 phút, nghe bản âm thanh đã trộn, kèm toàn bộ kịch bản, phiếu lời hứa và metadata (thumbnail đã chấm riêng ở bước 5); chạy không tương tác thì đưa nội dung file thẳng vào lời nhắc (lớp chặn 4) | máy, Neon High | — | `render/final.mp4`, `qa/qc_final.md` | `render_check`: âm lượng, đỉnh, chuẩn file. Đạt khi ≥ 85 điểm và 0 lỗi nặng; mục tiêu ≥ 90 |
 | 6b | So kênh mẫu (3 tập đầu, rồi mỗi 5 tập) bằng prompt cố định | Neon High | — | `qa/vs_reference.md` | — |
 | 6c | **Opus chốt**: đọc báo cáo QC của Neon; **chốt mắt** 6-8 ảnh ghép ở điểm then chốt (cảnh mở, cú lật lớn, đoạn mất mát, cảnh kết) và `goi-dang/preview.png`; khóa `metadata.md` (mốc chương theo bản cuối), bảng nguồn, `.srt`; điền bảng kiểm hiến pháp Điều 9; bật cờ giao | Opus | Neon Med chấm gói đăng | `goi-dang/` đủ, `log.md` | Script C.3 ĐẠT; mọi cổng ĐẠT |
-| 6d | Đưa vào kho: Drive, ghi dòng `docs/kho.md`, dọn máy; giữ bản cuối 12 giờ rồi mới xóa media | GPT 6.2 sol Low | — | link Drive, trạng thái "trong kho" | Chỉ chạy khi 6c bật cờ |
+| 6d | Đưa vào kho: Drive, ghi dòng `docs/kho.md`, dọn máy; giữ bản cuối 12 giờ rồi mới xóa media. Thumbnail chỉ giao bản Sếp chọn; Sếp chưa chọn thì sổ kho ghi "THUMBNAIL CHỜ SẾP CHỌN", giao sau bằng `deliver.py thumb` | GPT 6.2 sol Low | — | link Drive, trạng thái "trong kho" | Chỉ chạy khi 6c bật cờ; phần thumbnail chỉ khi có `thumb_choice` |
 | 7 | Số liệu ngày 7 và 28 (sau khi Sếp đăng; Sếp đưa số Analytics) và bài học | Neon Med; Sonnet kéo vidIQ | Sếp | số đo vào `log.md`; bài học vào mục "Bài học từ thí nghiệm" của sổ tay (hiến pháp Điều 6) | — |
 
 **Nhãn trên hình** (hiến pháp Điều 3 mục 3, 4, 9):
@@ -168,10 +168,10 @@ Mọi lệnh chạy từ gốc repo: `.venv/bin/python core/scripts/<script>.py`
 | 4c | `gen_images.py`, `prep_assets.py`, `contact_sheet.py`, `gpt_review.py asset/sheet` | Ảnh AI, cắt clip, ảnh ghép; **lớp chặn 2** | máy, GPT 6.2 sol |
 | 4d | `gemini_run.py --role builder-p2` | Sửa gộp Pha 2 | Neon Med |
 | 4e | `mix_audio.py`, `render.py --chapter`, `gemini_run.py --role qc-chapter` | Trộn âm liền, render theo cảnh có cache, nháp chương; **lớp chặn 3** | máy, Neon High |
-| 5 | skill `dong-goi` + `tao-thumbnail`, `gpt_review.py thumb`, `gemini_run.py --role qc-thumbnail / qc-package`, `meta_check.py` | Thumbnail, metadata | Opus, GPT 6.2 sol, Carbon Med, Neon Med |
+| 5 | skill `dong-goi` + `tao-thumbnail`, `gpt_review.py thumb`, `gemini_run.py --role qc-thumbnail / qc-package`, `meta_check.py`, `status.py thumb-offer / thumb-choice` | Thumbnail (2 phương án, Sếp chọn), metadata | Opus, GPT 6.2 sol, Carbon Med, Neon Med, Sếp |
 | 6a-6b | `render.py --final`, `gemini_run.py --role qc-final / vs-reference` | Ghép từ cache, 3 đoạn 480p; **lớp chặn 4** | máy, Neon High |
 | 6c | `preview.py`, `status.py dieu9 / signoff` | Chốt mắt, bảng kiểm Điều 9, khóa mã băm | Opus |
-| 6d | `deliver.py`, `deliver.py --purge-due` | Lên Drive, sổ kho, xóa media sau 12 giờ | GPT 6.2 sol Low |
+| 6d | `deliver.py`, `deliver.py thumb`, `deliver.py --purge-due` | Lên Drive, sổ kho, giao thumbnail Sếp chọn, xóa media sau 12 giờ (giữ 2 phương án khi Sếp chưa chọn) | GPT 6.2 sol Low |
 | 7 | `deliver.py published`, `gemini_run.py --role analyst` | Ghi đăng, bài học | Sếp, Neon Med |
 | mọi lúc | `status.py list / show / override / resume` | Trạng thái, trần vòng, ngoại lệ của Opus | Opus |
 

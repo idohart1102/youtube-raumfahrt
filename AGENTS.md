@@ -26,7 +26,7 @@
 - **Luồng, phân vai model, cổng, lệnh chạy**: `docs/pipeline.md` (bộ máy bản 4 cộng tầng thực thi; đợt 1 bản 5 ở mục 9; **luồng v3 ở mục 10**, áp từ E003). **Skill điều phối: `san-xuat-tap`**. Skill từng bước:
   - `quet-song` → `tu-lieu` → `dong-goi` (giai đoạn 1) → `viet-kich-ban` → `giong` → `dung-tap` → `dong-goi` (giai đoạn 2) → `qc-tap` → `giao-kho` → `dang-tai`.
   - **Tiêu đề**: skill `dat-tieu-de` là chỗ duy nhất quy định cách đặt và chọn (Sếp duyệt 2026-12-06): kiểm credit vidIQ → nhánh A (vidIQ, video dài cùng ngách, tiếng Đức, ≥ 100.000 view, chấm `vidiq_score_title`, top 3 ≥ 85) hoặc nhánh B khi thiếu credit (yt-dlp + thư viện mẫu `research/thu-vien-mau-tieu-de.md`, tự chấm theo luật, chấm bù vidIQ trước khi chốt) → trình top 3. `quet-song` và `dong-goi` gọi nó.
-  - **Thumbnail**: skill `tao-thumbnail` là chỗ duy nhất quy định cách làm và chọn (2026-12-06), cùng phương pháp `dat-tieu-de`: kiểm credit → nhánh A (thumbnail mẫu ≥ 100.000 view, dùng chung danh sách video của `dat-tieu-de`, chấm `vidiq_score_thumbnail` kèm tiêu đề đã duyệt) hoặc nhánh B (yt-dlp + `research/thu-vien-mau-thumbnail.md`, chấm bù trước khi chốt) → 2-3 phương án → **đối chiếu nguyên tắc kênh** (nguyên tắc kênh đứng trên mẫu ngoài; trượt là loại dù điểm cao). `dong-goi` và `qc-tap` gọi nó.
+  - **Thumbnail**: skill `tao-thumbnail` là chỗ duy nhất quy định cách làm và chọn (2026-12-06), cùng phương pháp `dat-tieu-de`: kiểm credit → nhánh A (thumbnail mẫu ≥ 100.000 view, dùng chung danh sách video của `dat-tieu-de`, chấm `vidiq_score_thumbnail` kèm tiêu đề đã duyệt) hoặc nhánh B (yt-dlp + `research/thu-vien-mau-thumbnail.md`, chấm bù trước khi chốt) → **đúng 2 phương án** (1 = bản MrBeast khuyên, 2 = khác hướng rõ về chủ thể, bố cục hoặc cảm xúc) → **đối chiếu nguyên tắc kênh** cho cả 2 (nguyên tắc kênh đứng trên mẫu ngoài; trượt là loại dù điểm cao) → **Sếp chọn** trên item của tập (luật v5.0 mục 3.5, Sếp chốt 2026-12-06). `dong-goi` và `qc-tap` gọi nó.
   - Script ở `core/scripts/`, chạy bằng `.venv/bin/python`. Bộ mẫu dựng dùng chung ở `core/remotion/`. Cấu hình ở `core/config.yaml`. Mỗi tập là một thư mục `episodes/<E001_slug>/`.
 - **Opus 5.5 giữ 7 khâu cốt lõi**: lọc đề, đóng gói giai đoạn 1, brief, kịch bản, kế hoạch cảnh, thumbnail và metadata, chốt cuối.
   - **Gemini 4 Neon High** giữ 4 cổng tiếng Đức: kịch bản, giọng, nháp từng chương, bản cuối.
@@ -34,8 +34,9 @@
   - Người làm không tự chấm. Kết quả chấm ghi vào `qa/gates.jsonl` qua script; chỉ Opus ghi ngoại lệ, kèm lý do.
 - **Ai điều phối, Sếp ở đâu** (`docs/pipeline.md` mục 0; Sếp giao 2026-12-05):
   - **MrBeast** (bot quản lý studio trong Orca) điều phối Raumfahrt thay Sếp. Mọi việc đi qua MrBeast; Sếp không mở phiên trực tiếp.
-  - Sếp chỉ duyệt **chủ đề** và **tiêu đề** từng video. Agent gửi phương án cho MrBeast, MrBeast trình Sếp. Không chốt chủ đề hay tiêu đề khi chưa có duyệt.
-  - MrBeast quyết thay Sếp mọi việc khác: kênh đích, thumbnail, cờ dừng `can_sep`, sửa luật, hiến pháp, `docs/decisions.md`, commit, push.
+  - Sếp chỉ duyệt **chủ đề** và **tiêu đề** từng video, và **chọn thumbnail** (1 trong 2 phương án, Sếp chốt 2026-12-06). Agent gửi phương án cho MrBeast, MrBeast trình Sếp. Không chốt chủ đề hay tiêu đề khi chưa có duyệt.
+  - **Thumbnail**: MrBeast đăng lên item của tập trạng thái Needs you, hỏi "Sếp chọn thumbnail nào?", 2 lựa chọn, khuyên phương án 1, kèm cả 2 ảnh, chữ trên ảnh dịch tiếng Việt, điểm vidIQ, lý do. Tập không dừng chờ; phần thumbnail chưa giao kho tới khi Sếp chọn (`status.py thumb-offer` / `thumb-choice`, `deliver.py` chặn).
+  - MrBeast quyết thay Sếp mọi việc khác: kênh đích, cờ dừng `can_sep`, sửa luật, hiến pháp, `docs/decisions.md`, commit, push.
   - Agent dừng ở cổng nào (cờ `can_sep`, cổng Neon High lỗi, thiếu thứ chỉ Sếp làm được) thì báo MrBeast.
   - Chi tiêu không giới hạn (TTS, ảnh AI, vidIQ). Hết credit thì báo MrBeast, không dừng chờ Sếp.
   - Đăng video vẫn do Sếp.
@@ -93,7 +94,7 @@
    - Trước khi xóa ghi vào nhật ký tập `episodes/<mã>/log.md`: tên file, nguồn hoặc link gốc, lý do loại (máy tự ghi). Trong `footage.yaml`, `images.yaml`, nguồn bị loại **giữ dòng "đã loại"**: ô `rejected:` (lý do) và `deleted:` (ngày), để không tải lại.
    - Không xóa: cache dựng của cảnh đã ĐẠT hoặc đang dùng, file tập khác đang dùng, thư viện nhạc chung, thứ ngoài thư mục tập. Luật xóa media 12 giờ sau giao kho (`deliver.py --purge-due`) giữ nguyên.
    - Đồ minh họa bị loại (ảnh tách nền, vật thể 9router, bản render cảnh minh họa trượt) theo cùng luật; ghi link gốc hoặc prompt + model trước khi xóa.
-   - **Nháp thumbnail** (MrBeast chốt 2026-12-06): ảnh trong `goi-dang/thumb-nhap/` có ô `rejected:` ở `thumb-nhap/nhap.yaml` (kèm `nguon:`) và ảnh mẫu tải về `research/thumb-mau/` bị `prune.py` xóa khi bộ thumbnail chốt ở `goi-dang/thumb/` đã qua đủ cổng; ghi `log.md` trước, dòng `nhap.yaml` giữ với `deleted:`.
+   - **Nháp thumbnail** (MrBeast chốt 2026-12-06; Sếp chốt thêm 2026-12-06, luật v5.0): ảnh trong `goi-dang/thumb-nhap/` có ô `rejected:` ở `thumb-nhap/nhap.yaml` (kèm `nguon:`), ảnh mẫu tải về `research/thumb-mau/` và **phương án Sếp không chọn** trong `goi-dang/thumb/` bị `prune.py` xóa **sau khi Sếp chọn** và bộ thumbnail đã qua đủ cổng; ghi `log.md` trước, dòng `nhap.yaml` / `qa/thumb_choice.json` giữ với `deleted:`. Sếp chưa chọn thì `prune.py` không xóa phương án hay nháp nào.
 14. **Không chữ nguồn, credit, giấy phép trên hình** (Sếp chốt 2026-12-06, từ E003): nguồn + giấy phép chỉ ở `footage.yaml`, `images.yaml`, `oton.yaml`, `log.md` và mô tả video; không màn hình QUELLEN; chú thích thời điểm không có tiền tố "Foto:"; nguồn đòi ghi công trên hình thì không dùng. `plan_lint` quét chữ trên hình theo mẫu credit.
 15. **Logo chữ R** bản 3 màu, góc phải trên, đậm 85%, mọi tập từ E002, không ident, thumbnail không logo (Sếp chốt 2026-12-06): bước cố định của khâu dựng, ô của bộ áo, vẽ bằng `LogoBug` trong cảnh (ngoài chữ ký cổng chương). Không đề xuất bỏ hay đổi.
 16. **Một tập chạy trên một bản `core/`** (MrBeast chốt 2026-12-06, từ E003): mở tập ghi `core_ver`; không sửa `core/` hay gộp main vào nhánh tập giữa chừng, trừ `status.py upgrade-core` có lý do; mỗi tập một nhánh `ep/E00x-slug` từ origin/main; luật mới ghi rõ "áp từ tập nào".
@@ -101,7 +102,7 @@
 ## Tài liệu
 - **Luật**:
   - `docs/channel-dna.md`: **hiến pháp kênh** (bản 5.1; 4.10 thêm logo R, 5.1 logo hiện liên tục). Căn cứ ở `research/niche-dna-2026-12-04/`.
-  - `docs/title-thumbnail-rules.md`: tiêu đề và thumbnail (v4.9, Sếp duyệt 2026-12-05; v4.6-v4.9 MrBeast chốt). Dữ liệu ở `research/packaging-2026-12-04/`.
+  - `docs/title-thumbnail-rules.md`: tiêu đề và thumbnail (v5.0, Sếp duyệt 2026-12-05; v4.6-v4.9 MrBeast chốt; v5.0 Sếp chốt 2026-12-06: Sếp chọn thumbnail). Dữ liệu ở `research/packaging-2026-12-04/`.
   - `docs/card-rules.md`: thẻ trên hình.
 - **Tay nghề và hướng đề**:
   - `docs/craft-playbook.md`: sổ tay kịch bản, hình, âm thanh, đóng gói, vận hành, đo lường.
@@ -134,6 +135,7 @@
   - Sếp giao MrBeast điều phối; Sếp chỉ duyệt chủ đề và tiêu đề.
   - E001 (Apollo 8, đêm Giáng sinh) và E002 (Starfish Prime) vào kho.
 - 2026-12-06: Sếp và MrBeast duyệt luồng v3 (`research/pipeline-v3-proposal.md`, Fable 5.2 DUYỆT 80/100): danh mục cảnh, bảng phủ theo câu, minh họa 4 cách, sàn tư liệu 75%, sa bàn trước 2:00, không chữ nguồn trên hình, logo R, đóng băng `core/` theo tập. Áp từ E003 (`docs/pipeline.md` mục 10).
+- 2026-12-06: Sếp chốt trực tiếp: mỗi tập đúng 2 phương án thumbnail, Sếp chọn trên item của tập; phần thumbnail chưa giao kho tới khi Sếp chọn (luật tiêu đề/thumbnail v5.0 mục 3.5, hiến pháp 5.2; máy `status.py thumb-offer/thumb-choice`, `deliver.py thumb`).
 - Đang chờ (chi tiết ở `docs/decisions.md`):
   - Thư viện nhạc (Chrome cần một tài khoản có kênh YouTube, kênh nào cũng được).
   - Banner; tên và bộ áo của kênh 2-3. Thư viện nhạc mở rộng (đang 9 bài). (Logo R chốt 2026-12-06, đã gắn vào video từ E002.)
