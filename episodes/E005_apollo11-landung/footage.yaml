@@ -71,6 +71,8 @@ I02:
   year: 1969
   kind: image
   death_audio: false
+  rejected: trùng ảnh I30 (cùng S69-39815); dùng I30
+  deleted: '2026-12-07'
 I03:
   file: media/raw/I03-MOCR-Innenansicht-20-07-1969-2.jpg
   title: MOCR Innenansicht 20.07.1969 (2)
@@ -352,6 +354,8 @@ I29:
   year: 1969
   kind: image
   death_audio: false
+  rejected: trùng ảnh I01 (cùng S69-39593, bản nhỏ); dùng I01
+  deleted: '2026-12-07'
 I30:
   file: media/raw/I30-MOCR-Innenansicht-20-07-1969-3.jpg
   title: MOCR Innenansicht 20.07.1969 (3)

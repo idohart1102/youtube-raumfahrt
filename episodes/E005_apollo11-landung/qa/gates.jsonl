@@ -202,3 +202,10 @@
 {"ts": "2026-12-07T00:49:23", "gate": "sheet-run", "round": 7, "verdict": "ĐẠT", "score": null, "by": "gpt-6.2-sol", "out": "qa/sheet_review.md", "out_sha": "5f73e1f67471", "in_sha": null, "note": "0 sửa, 0 bỏ sót, 0 trang lỗi"}
 {"ts": "2026-12-07T00:53:44", "gate": "plan-lint", "round": 92, "verdict": "ĐẠT", "score": null, "by": "plan_lint.py", "out": "qa/plan_lint.md", "out_sha": "ea190424cc38", "in_sha": "1f98f5dbe86c", "note": "0 lỗi"}
 {"ts": "2026-12-07T00:59:21", "gate": "audio-master", "round": 1, "verdict": "ĐẠT", "score": null, "by": "mix_audio.py", "out": null, "out_sha": null, "in_sha": "f0182fb40810", "note": "-14.1 LUFS, đỉnh -1.5 dBTP"}
+{"ts": "2026-12-07T01:02:15", "gate": "plan-lint", "round": 93, "verdict": "ĐẠT", "score": null, "by": "plan_lint.py", "out": "qa/plan_lint.md", "out_sha": "ea190424cc38", "in_sha": "ebc401845ea5", "note": "0 lỗi"}
+{"ts": "2026-12-07T01:03:16", "gate": "prep-assets", "round": 3, "verdict": "ĐẠT", "score": null, "by": "prep_assets.py", "out": null, "out_sha": null, "in_sha": "2b681aadbd54", "note": ""}
+{"ts": "2026-12-07T01:03:36", "gate": "sheet-run", "round": 8, "verdict": "ĐẠT", "score": null, "by": "gpt-6.2-sol", "out": "qa/sheet_review.md", "out_sha": "2e8686a03171", "in_sha": null, "note": "0 sửa, 0 bỏ sót, 0 trang lỗi"}
+{"ts": "2026-12-07T01:04:21", "gate": "meta", "round": 1, "verdict": "KHÔNG ĐẠT", "score": null, "by": "meta_check.py", "out": "qa/meta_check.md", "out_sha": "f64717ac85d0", "in_sha": "3089b4224537", "note": "3 lỗi"}
+{"ts": "2026-12-07T01:04:29", "gate": "meta", "round": 2, "verdict": "KHÔNG ĐẠT", "score": null, "by": "meta_check.py", "out": "qa/meta_check.md", "out_sha": "67f9b87191a4", "in_sha": "75cde833b212", "note": "1 lỗi"}
+{"ts": "2026-12-07T01:04:43", "gate": "meta", "round": 3, "verdict": "ĐẠT", "score": null, "by": "meta_check.py", "out": "qa/meta_check.md", "out_sha": "88185bdc80a2", "in_sha": "2c7b2ccf2fa9", "note": "0 lỗi"}
+{"ts": "2026-12-07T01:05:58", "gate": "package", "round": 1, "verdict": "ĐẠT", "score": 96.0, "by": "gemini-4-neon-medium", "out": "qa/qc-package_v1.md", "out_sha": "839967fbc30b", "in_sha": "2c7b2ccf2fa9", "note": "lỗi nặng 0"}

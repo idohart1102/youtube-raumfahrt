@@ -243,3 +243,7 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T23:38:46 prune.py: đã dọn 2 file, giải phóng 0.01 GB
 - 2026-12-06T23:59:18 upgrade-core fd3a99e3980e → bb1476c6c344: MrBeast quyết 2026-12-06: core 66c1025 chặn soi khi build sai/khung trống, void-round (sổ lỗi 79)
 - 2026-12-07T00:00:57 gpt_review void-round (huỷ lượt trượt tính oan, sổ lỗi 79): s014 5→4, s067 5→4, s177 5→4, s257 2→1, s266 1→0, s267 1→0 [page_46.jpg, page_47.jpg]. Lý do: lượt soi 2026-12-06T23:35 chấm khung trống do ảnh ghép dựng khi prep_assets từ chối (sổ lỗi 79)
+- 2026-12-07T01:00:18 dọn media bị loại [tu-lieu-loai] media/raw/I02-MOCR-Innenansicht-20-07-1969-1.jpg (3.8 MB): I02: trùng ảnh I30 (cùng S69-39815); dùng I30 | nguồn http://images-assets.nasa.gov/image/S69-39815/S69-39815~orig.jpg
+- 2026-12-07T01:00:18 dọn media bị loại [tu-lieu-loai] media/raw/I29-MOCR-w-hrend-Apollo-11-20-07-1969.jpg (0.3 MB): I29: trùng ảnh I01 (cùng S69-39593, bản nhỏ); dùng I01 | nguồn https://images-assets.nasa.gov/image/S69-39593/S69-39593~large.jpg
+- 2026-12-07T01:00:18 prune.py: đã dọn 2 file, giải phóng 0.00 GB
+- 2026-12-07T01:04:46 sàn tư liệu thật riêng của tập (gemini_run.py qc-package): cả tập 60%, 6 phút đầu 65%, mỗi đoạn 6 phút sau 50% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-06: E005 Apollo 11 phim thật 60% cả tập, 6 phút đầu 65%, mỗi đoạn ≥45% (thiếu phim hạ cánh và Houston đúng nghĩa; không dùng phim sai nghĩa); core chỉ nhận sàn đoạn từ 0,5 nên ghi 0,50 (chặt hơn mức Sếp duyệt)
