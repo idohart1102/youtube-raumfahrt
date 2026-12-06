@@ -170,21 +170,17 @@ if MODE == '--pass2':
         return all(not (a < v - 0.05 and b > u + 0.05) for (u, v) in used.get(src, [])) and \
             all(not (src == s and a < e and b > b0) for (s, b0, e) in NOGO)
     def take(src, lo, hi, need):
+        gap = {'F01': 0.2, 'F03': 0.2, 'F04': 4, 'F05': 3, 'F07': 3}.get(src, 3)
         for (s, e) in cat.get(src, []):
             if e <= lo or s >= hi or e - s < need + 0.3:
                 continue
-            a = s + 0.15
-            for (u, v) in sorted(used.get(src, [])):
-                if u - 0.05 <= a < v + 0.1:
-                    a = v + 0.15
-            if a + need > e - 0.1:
-                continue
-            if src == 'F01' and 1750 <= a < 1960:
-                z = [u for (u, v) in used.get('F01', []) if 1750 <= u < 1960]
-                if len(z) >= 12 or any(abs(a - u) < 12 for u in z):
-                    continue
-            gap = {'F01': 0, 'F03': 0, 'F04': 4, 'F05': 3, 'F07': 3}.get(src, 3)
-            if any(not (a >= v + gap or a + need <= u - gap) for (u, v) in used.get(src, [])):
+            busy = sorted((u, v) for (u, v) in used.get(src, []) if v > s - gap and u < e + gap)
+            a = max(s, lo) + 0.15
+            for (u, v) in busy + [(e - 0.1 + gap, e + gap)]:
+                if a + need <= u - gap:
+                    break
+                a = max(a, v + gap)
+            if a + need > min(e, hi) - 0.1:
                 continue
             if free(src, a, a + need):
                 used.setdefault(src, []).append((a, a + need))

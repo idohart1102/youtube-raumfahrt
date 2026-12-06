@@ -124,3 +124,18 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06 17:51 dọn nháp thumbnail (luật 13, MrBeast 2026-12-06): V5.jpg, V6.jpg (I07 Bales, https://upload.wikimedia.org Steve Bales CC0 scan báo 08/1969; vidIQ 32/28, MrBeast dừng hướng Bales) và src-I07-v52.png
 - 2026-12-06T18:03:15 upgrade-core 3270bebbc645 → 65385e7281f1: MrBeast quyết 2026-12-06: ảnh ghép vẽ logo R như lúc render
 - 2026-12-06T18:07:49 plan_lint: hook_reuse s254 (hình mở dùng lại ở cao trào, MrBeast cho 1 lần/tập)
+- 2026-12-06T18:28:36 dọn media bị loại [clip-bo] build/public/clips/s003.json (0.0 MB): cảnh s003 không còn trong kế hoạch
+- 2026-12-06T18:28:36 dọn media bị loại [clip-bo] build/public/clips/s003.mp4 (2.9 MB): cảnh s003 không còn trong kế hoạch
+- 2026-12-06T18:28:36 dọn media bị loại [clip-bo] build/public/clips/s005.json (0.0 MB): cảnh s005 không còn trong kế hoạch
+- 2026-12-06T18:28:36 dọn media bị loại [clip-bo] build/public/clips/s005.mp4 (1.8 MB): cảnh s005 không còn trong kế hoạch
+- 2026-12-06T18:28:36 dọn media bị loại [clip-bo] build/public/clips/s168.json (0.0 MB): cảnh s168 không còn trong kế hoạch
+- 2026-12-06T18:28:36 dọn media bị loại [clip-bo] build/public/clips/s168.mp4 (6.6 MB): cảnh s168 không còn trong kế hoạch
+- 2026-12-06T18:28:36 dọn media bị loại [clip-bo] build/public/clips/s201.json (0.0 MB): cảnh s201 không còn trong kế hoạch
+- 2026-12-06T18:28:36 dọn media bị loại [clip-bo] build/public/clips/s201.mp4 (13.1 MB): cảnh s201 không còn trong kế hoạch
+- 2026-12-06T18:28:36 dọn media bị loại [clip-bo] build/public/clips/s202.json (0.0 MB): cảnh s202 không còn trong kế hoạch
+- 2026-12-06T18:28:36 dọn media bị loại [clip-bo] build/public/clips/s202.mp4 (11.9 MB): cảnh s202 không còn trong kế hoạch
+- 2026-12-06T18:28:36 dọn media bị loại [clip-bo] build/public/clips/s205.json (0.0 MB): cảnh s205 không còn trong kế hoạch
+- 2026-12-06T18:28:36 dọn media bị loại [clip-bo] build/public/clips/s205.mp4 (13.7 MB): cảnh s205 không còn trong kế hoạch
+- 2026-12-06T18:28:36 dọn media bị loại [clip-bo] build/public/clips/s228.json (0.0 MB): cảnh s228 không còn trong kế hoạch
+- 2026-12-06T18:28:36 dọn media bị loại [clip-bo] build/public/clips/s228.mp4 (6.3 MB): cảnh s228 không còn trong kế hoạch
+- 2026-12-06T18:28:36 prune.py: đã dọn 14 file, giải phóng 0.06 GB
