@@ -2279,11 +2279,43 @@
   {
    "id": "s202",
    "at": "ch06_5:Aber",
-   "kind": "clip",
-   "src": "F07",
+   "kind": "illus",
    "year": 1962,
-   "in": 40.5,
-   "stand_in": "Luftaufnahme einer US-Anlage 1958, nicht Kasachstan"
+   "illus": {
+    "method": "b",
+    "items": [],
+    "layers": [
+     {
+      "img": "I16",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "depth": 0
+     },
+     {
+      "img": "m_karaganda",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "depth": 0
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0,
+      "tilt": 8,
+      "x": 0,
+      "y": 0
+     },
+     "to": {
+      "s": 1.12,
+      "tilt": 12,
+      "x": -40,
+      "y": -20
+     }
+    }
+   },
+   "illus_reason": "Kein legaler Film des sowjetischen K-3-Tests über Kasachstan; die bisherige US-Luftaufnahme 1958 führte zum Ortsirrtum (GPT 6.2 sol, Ảnh ghép 2026-12-06). NASA-Blue-Marble-Karte (PD, I16, ohne Aralsee) mit Markierung Karaganda (facts F34), klar als Karte erkennbar. MrBeast 2026-12-06."
   },
   {
    "id": "s203",

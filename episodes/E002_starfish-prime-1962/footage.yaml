@@ -373,3 +373,24 @@ m_honolulu:
   year: 2026
   kind: image
   death_audio: false
+I16:
+  file: media/raw/I16-NASA-Blue-Marble-Kasachstan.png
+  title: 'NASA Blue Marble Shaded Relief + Bathymetry, Kasachstan (Ausschnitt 44,75-56 N, 62-82 O)'
+  archive: NASA Worldview Snapshots (GIBS)
+  url: https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2004-08-01&BBOX=38,50,56,82&CRS=EPSG:4326&LAYERS=BlueMarble_ShadedRelief_Bathymetry&FORMAT=image/jpeg&WIDTH=2560&HEIGHT=1440
+  license: 'Public Domain (NASA Earth Observatory / GIBS, US-Regierungswerk; bearbeitet - Ausschnitt ohne Aralsee (Stand 2004 nicht 1962), verkleinert, abgedunkelt)'
+  credit: NASA (Blue Marble, GIBS)
+  year: 2004
+  kind: image
+  death_audio: false
+  note: 'Kartengrundlage für s202 (Minh họa cách b), Ersatz für F07 Luftaufnahme USA 1958 (GPT 6.2 sol: Ortsirrtum), MrBeast 2026-12-06. Geladen 2026-12-06.'
+m_karaganda:
+  file: media/raw/m_karaganda.png
+  title: 'Kartenmarkierung Karaganda + Beschriftung Kasachstan, Overlay für s202'
+  archive: eigene Darstellung
+  url: '-'
+  license: 'Eigene Grafik (Raumzeugen), per Code (PIL) erzeugt 2026-12-06, kein KI-Bild'
+  credit: eigene Darstellung
+  year: 2026
+  kind: image
+  death_audio: false

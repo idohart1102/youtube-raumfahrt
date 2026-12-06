@@ -426,3 +426,6 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T12:00:31 thumbnail: trình Sếp 2 phương án (P1 P1b-1450km.jpg vidIQ 86, khuyên; P2 PA2n-maunaloa-hiro.jpg vidIQ 80); chờ Sếp chọn, thumbnail chưa giao kho
 - 2026-12-06T13:17:00 upgrade-core None → 7d1ae584bf7c: MrBeast quyết 2026-12-06: Sếp chốt render lại chỉ áp luật hình mới
 - 2026-12-06T13:18:11 upgrade-core 7d1ae584bf7c → c4a6f879378d: MrBeast quyết 2026-12-06: Sếp chốt render lại chỉ áp luật hình mới (gồm 656cd8e tên người nói ở lời trích then chốt)
+- 2026-12-06T13:36:14 E002 miễn N1 (cắt viền đen từng cảnh, mục Fable trong af39441): ghim crop từng nguồn trong footage.yaml bằng crops.json cũ; lý do: Sếp chốt lần render này chỉ áp luật hình mới của Sếp, không QC lại toàn bộ (MrBeast quyết 2026-12-06)
+- 2026-12-06T13:36:14 s202: thay F07 Luftaufnahme USA 1958 (giây 40,5, stand_in) bằng minh họa bản đồ Kasachstan/Karaganda (I16 NASA Blue Marble + m_karaganda), giữ mốc ch06_5:Aber và thời lượng; lý do: GPT 6.2 sol chê hiểu nhầm nơi chốn sau khi bỏ nhãn (MrBeast quyết 2026-12-06)
+- 2026-12-06T13:36:14 ngoại lệ ảnh ghép s029k, s163, s165, s224 (MrBeast quyết 2026-12-06): luật Sếp bỏ nhãn trên hình đứng thay; hình là chính chủ thể, chỉ lệch vài tháng
