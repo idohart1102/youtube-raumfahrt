@@ -27,3 +27,9 @@ footage-raw/
 .DS_Store
 __pycache__/
 .claude/settings.local.json
+# logo: bản nháp và ảnh tham chiếu để ở máy/Drive; bộ chốt ở assets/brand/logo-r
+research/brand/logo-r/gen/
+research/brand/logo-r/ref/
+research/brand/logo-r/work/
+research/brand/logo-r/remotion-demo/node_modules
+research/brand/logo-r/remotion-demo/public/

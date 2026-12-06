@@ -15,6 +15,7 @@ import {CardView} from './components/CardView';
 import {OTonSub} from './components/OTonSub';
 import {Quote} from './components/Quote';
 import {Sources} from './components/Sources';
+import {LogoBug} from './components/LogoBug'; // [logo]
 
 export const CHAPTER_TITLE_DUR = 3.2;
 
@@ -109,6 +110,7 @@ export const Episode: React.FC<EpisodeProps> = (ep) => {
           })()
         : null}
 
+      {ep.logo && skin.logo ? <LogoBug plan={ep.logo} cfg={skin.logo} /> : null /* [logo] logo góc phải trên, dưới lớp hạt phim */}
       {/* minh họa không hạt phim (craft-playbook.md B.4: rõ là đồ họa, không giả phim thật) */}
       <Grain opacity={scene?.kind === 'illus' ? 0 : ep.grain ?? skin.grain} seed={scene ? frame - F(scene.start) : frame - endF} />
     </AbsoluteFill>

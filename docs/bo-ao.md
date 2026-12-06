@@ -2,7 +2,7 @@
 Sếp chốt 2026-12-05: **mỗi kênh trong ngách một bộ áo riêng**, để các kênh không trông như cùng một nơi làm.
 
 ## Bộ áo là gì
-- **Phần đổi theo kênh**: bảng màu, font, xử lý màu phim tư liệu, kiểu tên chương, độ hạt phim. Sau này có thể đổi thêm kiểu thẻ và kiểu chuyển cảnh.
+- **Phần đổi theo kênh**: bảng màu, font, xử lý màu phim tư liệu, kiểu tên chương, độ hạt phim, **logo góc** (ô `logo`: ảnh, cỡ, lề, độ đậm; bộ áo không có ô này thì video không có logo). Sau này có thể đổi thêm kiểu thẻ và kiểu chuyển cảnh.
 - **Phần giữ chung**: code dựng (`core/remotion/`) và mọi luật nội dung (hiến pháp, sổ tay, luật thẻ).
 - **Cách khai báo**: mỗi bộ áo là một mục trong `core/remotion/src/skins.ts`. Tập chọn bộ áo qua ô `skin` trong `status.yaml`.
 
@@ -19,7 +19,7 @@ Sếp chốt 2026-12-05: **mỗi kênh trong ngách một bộ áo riêng**, đ�
 ## Danh sách
 | Bộ áo | Kênh | Màu | Font | Trạng thái |
 |---|---|---|---|---|
-| `raumzeugen` | Raumzeugen | nền #05080f, xanh băng #8fd3ff, đỏ #ff5a4f | Barlow Condensed, IBM Plex Sans/Mono/Serif | đang dùng |
+| `raumzeugen` | Raumzeugen | nền #05080f, xanh băng #8fd3ff, đỏ #ff5a4f; logo R 3 màu góc phải trên, 88 px, đậm 0,85 (từ E002) | Barlow Condensed, IBM Plex Sans/Mono/Serif | đang dùng |
 | (kênh 2) | chưa đặt tên | | | chờ Sếp đặt tên kênh |
 | (kênh 3) | chưa đặt tên | | | chờ Sếp đặt tên kênh |
 

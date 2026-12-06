@@ -51,6 +51,11 @@ audio:
   target_lufs: -14
   true_peak: -1.5
 
+# logo góc phải trên (Sếp chốt 2026-12-06: mọi tập từ E002, R 3 màu, đậm 85%). Thông số ở bộ áo (skins.ts), lúc ẩn/hiện ở
+# core/scripts/logo.py. false = tắt cả hệ; tắt một tập: status.yaml logo: false. E001 luôn tắt (logo.LOGO_FIRST).
+brand:
+  logo: true
+
 render:
   fps: 30
   width: 1920

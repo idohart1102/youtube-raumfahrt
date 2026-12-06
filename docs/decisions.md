@@ -196,6 +196,10 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   - Duyệt đề + tiêu đề theo lô 2 lần/tuần. Việc đăng Sếp tự quyết, không đưa vào luồng.
   - Áp đợt 1 ngay, dùng được cho E002. Phần 1 và 2 đã áp (bộ máy bản 5, `docs/pipeline.md` mục 9): thử tên trước khi tạo giọng, danh sách tên đã duyệt cho người chấm, máy bắt lỗi vặt trước người chấm, chấm chương lại có phạm vi với sàn 80 (siết 85 khi bản cuối lượt 1 của tập luồng mới gần nhất dưới 85), bảng quyết định soạn sẵn `core/policy.yaml`.
   - Phần 3 của đợt 1 áp cùng ngày, merge sau phần 1-2: phiếu đề theo lô (2 lần/tuần, 5-6 đề, 3 tiêu đề mỗi đề, ≥ 7 đề duyệt/tuần, làn nhanh), bảng phủ tư liệu có GPT soi (`coverage.py`, bắt buộc từ E003 trước cổng kịch bản), so độ giống kịch bản và tiếng gốc 6 phút đầu (`script_check.py`, lỗi chặn từ E003), đo thời gian và chi phí (`status.py metrics`; giá đơn vị `cost_unit` chờ MrBeast điền).
+- 2026-12-06 Sếp chốt: mọi tập từ E002 có logo R 3 màu góc phải trên, đậm 85%.
+  - Bản 3 màu (R trắng, quỹ đạo xanh băng, vệ tinh đỏ), không dùng bản trắng một màu; độ đậm 85% do MrBeast chọn. Logo chốt Orbit-R (`assets/brand/logo-r/`, phương án `research/brand/logo-r/on-video.md`).
+  - Hiện sau hook (từ chương 1) tới trước end screen; ẩn ở tên chương, lời trích, sa bàn, màn nguồn, end screen. Không ident. Thumbnail không logo. E001 giữ nguyên, không dựng lại; E002 dựng lại với logo và thay video trong kho.
+  - MrBeast duyệt thay Sếp (luật 10): hiến pháp 4.10 Điều 7, `title-thumbnail-rules.md` v4.7 mục 3.3, sổ tay 1.16 B.1, `bo-ao.md`. Máy: `core/scripts/logo.py`, bộ áo `skins.ts` ô `logo`, bật mặc định, cờ tắt `status.yaml logo: false`.
 
 - 2026-12-06: **Sếp và MrBeast duyệt phương án luồng v3** (`research/pipeline-v3-proposal.md`; Fable 5.2 QC 4 vòng, vòng 4 chấm 80/100, DUYỆT). Áp **từ E003** trừ chỗ ghi khác.
   - **Sếp quyết**: sàn tư liệu thật **75%** cả tập (thay 80%) và **6 phút đầu ≥ 75%**; phần ≤ 25% còn lại là minh họa theo 4 cách (a code/Remotion, b ảnh thật hợp pháp tách nền + chuyển động, c asset PNG qua 9router + chuyển động, d 3D), chọn theo cảnh, ghi lý do; hình rõ là minh họa/sa bàn, không giả ảnh/phim thật; không nhãn/câu báo AI. Bắt buộc ≥ 1 cảnh sa bàn hoặc tương đương có chiều sâu **trước 2:00**, máy kiểm. Thư viện dùng lại chỉ làm khi thật tiết kiệm giờ, phải đẹp; cấm cảnh minh họa giống nhau giữa các tập, máy kiểm.
@@ -209,6 +213,6 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
 
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library. Phải xong trước tập thật đầu tiên.
-- Banner làm lại; tên các kênh 2-3 và bộ áo của chúng. (Logo R đã chốt 2026-12-06, worker logo đưa vào core.)
+- Banner làm lại (logo đã chốt 2026-12-06, avatar mới chờ Sếp thay trên YouTube Studio); tên các kênh 2-3 và bộ áo của chúng.
 - Thư viện nhạc mở rộng lên 40-60 bài (đang 9 bài, E002 dùng lại 7 bài của E001): cần tài khoản Google có kênh YouTube; chặn nhịp 1 tập/ngày từ khoảng E004.
 - rclone đang dùng client_id chung của rclone, sẽ ngừng chạy trong năm 2026. Cần tạo client_id riêng cho remote `youtube-drive`.

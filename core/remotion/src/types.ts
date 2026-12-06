@@ -93,4 +93,5 @@ export type Episode = {
   sources?: {start: number; dur: number; lines: string[]}; // màn hình nguồn cuối tập
   endscreen: {start: number}; // 15-20 giây cuối: vùng trống, không chữ (hiến pháp Điều 7a)
   grain?: number; // độ hạt phim 0..0,12, mặc định 0,06
+  logo?: {start: number; end: number; hide: [number, number][]; boost?: [number, number][]} | null; // [logo] lúc hiện/ẩn logo góc (core/scripts/logo.py); null = tắt (E001, cờ tắt)
 };

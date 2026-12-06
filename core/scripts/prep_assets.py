@@ -75,6 +75,8 @@ def main():
     fonts = pub / 'fonts'
     if not fonts.exists():
         os.symlink(rz.CORE / 'remotion' / 'public' / 'fonts', fonts)
+    import render  # noqa: PLC0415
+    render.link_brand(ep)  # logo kênh (core/remotion/public/brand)
     foot = rz.load_yaml(ep / 'footage.yaml')
     cuts = rz.load_json(b / 'cuts.json', [])
     crops_p = b / 'crops.json'

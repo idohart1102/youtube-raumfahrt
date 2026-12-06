@@ -185,6 +185,8 @@ Mọi lệnh chạy từ gốc repo: `.venv/bin/python core/scripts/<script>.py`
 - **Ảnh AI**: 9router `cx/gpt-image-2.6-sunburst`, ảnh tham chiếu gửi trong trường `images`.
 - **Giọng**: lệnh `tts` của `platform/tts`. Whisper: venv căn chữ của `platform/tts`.
 
+**Logo góc** (Sếp chốt 2026-12-06): bật mặc định mọi tập từ E002 (`core/scripts/logo.py`, timeline.py ghi ô `logo` vào `episode.json`; tắt: `status.yaml logo: false`). Lớp logo không tính vào chữ ký cổng chương; tập đã chấm bản cuối mà thêm logo thì `logo.py carry` so bản cũ/mới để giữ kết quả cổng final, vs-reference (sổ lỗi 54).
+
 **Hợp đồng dữ liệu cho bộ mẫu dựng**: `core/remotion/src/types.ts`. Cú pháp mốc `at` trong `edl.json`: đầu file `core/scripts/timeline.py`.
 
 **Chạy thử trọn đường ống** (2026-12-05, tập giả 54 giây):

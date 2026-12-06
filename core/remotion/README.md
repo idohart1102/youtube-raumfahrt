@@ -7,6 +7,7 @@ Dựng **hình** (không tiếng) cho mọi tập theo phong cách B (`docs/craf
 - Cảnh: `clip` (OffthreadVideo tắt tiếng, phóng chậm 1,03→1,07, giảm bão hòa nhẹ), `still`/`ai` (máy quay chậm theo `motion`), `doc` (tờ tài liệu trên nền tối, `focus` đẩy vào một điểm), `sabaan` (lưới xanh băng, vật thể hiện theo `at`, `moveTo`, dấu cross/ring/arrow/dashed-rect), `black`.
 - Lớp phủ: viền tối, hạt phim (`grain`, mặc định 0,06), nhãn `KI-Illustration` (trên phải, mờ 70%; chỉ E001, khi `legacyAiLabel`), `Symbolbild` (chỉ E001, khi `legacySymbolbild`) và `caption` (dưới trái, xếp chồng; dời lên trên trái khi có phụ đề tiếng gốc), tên chương (3,2 giây mặc định), thẻ, lời trích, phụ đề tiếng gốc, màn nguồn.
 - Từ `endscreen.start` tới hết: không chữ, không lớp phủ (chỉ tối nhẹ viền) để gắn màn hình kết lúc đăng.
+- Logo góc phải trên (`components/LogoBug.tsx`, Sếp chốt 2026-12-06, từ E002): thông số ở bộ áo (`skins.ts` ô `logo`), lúc hiện/ẩn ở `episode.json` ô `logo` do `core/scripts/logo.py` tính; ảnh ở `public/brand/` (nối tắt vào `build/public/brand` của tập). Mọi dòng chạm tới logo ở file khác mang dấu `[logo]`: chữ ký cổng chương bỏ qua lớp này (`render.code_sha(neutral=True)`), nên chỉ thêm/sửa logo không làm mất ĐẠT của chương. Giữ quy ước này khi sửa.
 - Font OFL trong `public/fonts/`, nạp bằng FontFace + `delayRender`: không khung nào dùng font dự phòng. Thiếu font thì render báo lỗi.
 - Mọi thứ tính từ số khung và dữ liệu, nên render từng đoạn cho kết quả giống render liền.
 

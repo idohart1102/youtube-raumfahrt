@@ -141,7 +141,7 @@ def now() -> str:
 # Chỉ script chấm (gemini_run.py, gpt_review.py, script/plan/meta check) ghi dòng này. Người làm không tự ghi ĐẠT.
 NO_OVERRIDE = ('script', 'voice', 'chapter', 'final', 'thumbnail-vidiq')  # 4 cổng Neon High: quá trần thì can_sep → Sếp, không có ngoại lệ
 BY_SEP = 'sep (chủ kênh)'  # ngoại lệ cổng Neon High chỉ bằng quyết định của Sếp (status.py override --by sep), gắn đúng một bản
-BY_MRBEAST = 'mrbeast (thay Sếp)'  # MrBeast quyết thay Sếp (quyền giao 2026-12-05); sổ ghi đúng người quyết (sổ lỗi 54 mới)
+BY_MRBEAST = 'mrbeast (thay Sếp)'  # MrBeast quyết thay Sếp (quyền giao 2026-12-05); sổ ghi đúng người quyết (sổ lỗi 59)
 
 
 def gate_log(ep: Path, gate: str, verdict: str, by: str, out: Path | None = None, score=None, note: str = '', rnd=None,

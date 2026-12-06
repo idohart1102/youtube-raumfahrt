@@ -19,7 +19,8 @@ def voice_sig(ep):
 
 
 def chapter_sig(ep, ch):
-    """Hình: băm các đoạn cảnh của chương (đã tính theo mốc tương đối). Tiếng: các mục của audio_plan chạm vào khoảng
+    """Hình: băm các đoạn cảnh của chương (đã tính theo mốc tương đối), không tính lớp logo góc (render.code_sha neutral;
+    lớp logo do GPT 6.2 sol soi ảnh ghép khung có logo, sổ lỗi 54). Tiếng: các mục của audio_plan chạm vào khoảng
     thời gian của chương, quy về mốc tương đối với đầu chương, cộng băm file nguồn và mã trộn âm. Không băm cả master.wav
     (chuẩn hóa âm lượng một lần cho cả tập làm mọi mẫu đổi khi sửa một chỗ)."""
     import render  # noqa: PLC0415  (tránh vòng import)
@@ -50,7 +51,7 @@ def chapter_sig(ep, ch):
                             if k != 'file'}
                     items.append((kind, fid, rel_))
     speech = [[fr(a), fr(b)] for a, b in plan.get('speech', []) if a < t1 and b > t0]
-    return rz.sha([c['hash'] for c in cs], items, speech, rz.file_sha(Path(mix_audio.__file__)), rz.CFG['audio'])
+    return rz.sha([c['sig'] for c in cs], items, speech, rz.file_sha(Path(mix_audio.__file__)), rz.CFG['audio'])
 
 
 def thumbs_sig(ep):
@@ -77,7 +78,10 @@ def current(ep: Path, gate: str):
         return chapter_sig(ep, gate.split(':', 1)[1])
     if gate == 'audio-master':
         return _f(ep, 'build/audio/master.wav', 'build/audio_plan.json')
-    if gate in ('final', 'render-check', 'vs-reference'):
+    if gate in ('final', 'vs-reference'):  # bản chỉ thêm lớp logo giữ kết quả chấm của bản cũ (logo.py carry, sổ lỗi 54)
+        import logo  # noqa: PLC0415
+        return rz.sha(logo.carried(ep, rz.file_sha(ep / 'render' / 'final.mp4')))
+    if gate == 'render-check':
         return _f(ep, 'render/final.mp4')
     if gate in ('meta', 'package'):
         return _f(ep, 'goi-dang/metadata.md', 'goi-dang/chapters.txt')
