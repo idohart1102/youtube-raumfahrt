@@ -1,0 +1,318 @@
+F01:
+  file: media/raw/F01-Shuttle-Showcase-STS-31-Hubble-Deploy.mov
+  title: Shuttle Showcase STS-31 Hubble Deploy
+  archive: NASA JSC / archive.org
+  url: https://archive.org/download/ShuttleShowcaseSts-31/SS_STS-31_HubbleDeploy_720p.mov
+  license: Public Domain (US-Regierungswerk, NASA JSC; archive.org Public Domain Mark; Beleg https://archive.org/details/ShuttleShowcaseSts-31)
+  credit: NASA
+  year: 1990
+  kind: video
+  death_audio: false
+F02:
+  file: media/raw/F02-STS-61-Post-Flight-Presentation.mp4
+  title: STS-61 Post Flight Presentation
+  archive: NASA JSC Video Collection / archive.org
+  url: https://archive.org/download/JSC1394_STS61_Post_Flight_Press_Conference.wmv/CL-1369_STS-61.mp4
+  license: Public Domain (US-Regierungswerk, NASA JSC1394/CL-1369, hochgeladen von NASA JSC; Beleg https://archive.org/details/JSC1394_STS61_Post_Flight_Press_Conference.wmv)
+  credit: NASA
+  year: 1993
+  kind: video
+  death_audio: false
+F03:
+  file: media/raw/F03-Hubble-Tool-Time-SM1.mp4
+  title: Hubble Tool Time SM1
+  archive: NASA Image and Video Library
+  url: https://images-assets.nasa.gov/video/GSFC_20190423_HST_m13176_TTSM1/GSFC_20190423_HST_m13176_TTSM1~orig.mp4
+  license: 'Public Domain (NASA GSFC, images.nasa.gov GSFC_20190423_HST_m13176_TTSM1; Musik ggf. Fremdmaterial: Ton aus)'
+  credit: NASA Goddard
+  year: 2019
+  kind: video
+  death_audio: false
+F05:
+  file: media/raw/F05-SM1-Highlights-16mm.mp4
+  title: SM1 Highlights 16mm
+  archive: NASA SVS
+  url: https://svs.gsfc.nasa.gov/vis/a010000/a013000/a013082/GSFC_199312xx_HST_m001.mp4
+  license: Public Domain (US-Regierungswerk, NASA Goddard SVS 13082 'Hubble Archive'; Beleg https://svs.gsfc.nasa.gov/13082)
+  credit: NASA Goddard
+  year: 1993
+  kind: video
+  death_audio: false
+F06:
+  file: media/raw/F06-STS-31-Mission-Highlights-Resource-Tape.webm
+  title: STS-31 Mission Highlights Resource Tape
+  archive: NASA SVS
+  url: https://svs.gsfc.nasa.gov/vis/a010000/a013000/a013081/GSFC_1990xxxx_HST_m001.webm
+  license: Public Domain (US-Regierungswerk, NASA Goddard SVS 13081 'Hubble Archive'; Beleg https://svs.gsfc.nasa.gov/13081)
+  credit: NASA
+  year: 1990
+  kind: video
+  death_audio: false
+F07:
+  file: media/raw/F07-Post-SM1-First-Light.webm
+  title: Post-SM1 First Light
+  archive: NASA SVS
+  url: https://svs.gsfc.nasa.gov/vis/a010000/a013000/a013082/First_Light.webm
+  license: Public Domain (US-Regierungswerk, NASA Goddard SVS 13082 'Hubble Archive'; Beleg https://svs.gsfc.nasa.gov/13082)
+  credit: NASA Goddard
+  year: 1994
+  kind: video
+  death_audio: false
+F08:
+  file: media/raw/F08-Press-Conference-1994-01-13.webm
+  title: Press Conference 1994-01-13
+  archive: NASA SVS
+  url: https://svs.gsfc.nasa.gov/vis/a010000/a013000/a013084/GSFC_19940113_HST_m001.webm
+  license: Public Domain (US-Regierungswerk, NASA Goddard SVS 13084 'Hubble Archive'; Beleg https://svs.gsfc.nasa.gov/13084)
+  credit: NASA Goddard
+  year: 1994
+  kind: video
+  death_audio: false
+F09:
+  file: media/raw/F09-STS-61-Flight-Day-4.webm
+  title: STS-61 Flight Day 4
+  archive: NASA SVS
+  url: https://svs.gsfc.nasa.gov/vis/a010000/a013000/a013082/GSFC_19931205_HST_m001.webm
+  license: Public Domain (US-Regierungswerk, NASA Goddard SVS 13082 'Hubble Archive'; Beleg https://svs.gsfc.nasa.gov/13082)
+  credit: NASA
+  year: 1993
+  kind: video
+  death_audio: false
+F10:
+  file: media/raw/F10-STS-61-Flight-Day-6.webm
+  title: STS-61 Flight Day 6
+  archive: NASA SVS
+  url: https://svs.gsfc.nasa.gov/vis/a010000/a013000/a013082/GSFC_19931207_HST_m001.webm
+  license: Public Domain (US-Regierungswerk, NASA Goddard SVS 13082 'Hubble Archive'; Beleg https://svs.gsfc.nasa.gov/13082)
+  credit: NASA
+  year: 1993
+  kind: video
+  death_audio: false
+F11:
+  file: media/raw/F11-STS-61-Flight-Day-8.webm
+  title: STS-61 Flight Day 8
+  archive: NASA SVS
+  url: https://svs.gsfc.nasa.gov/vis/a010000/a013000/a013082/GSFC_19931209_HST_m001.webm
+  license: Public Domain (US-Regierungswerk, NASA Goddard SVS 13082 'Hubble Archive'; Beleg https://svs.gsfc.nasa.gov/13082)
+  credit: NASA
+  year: 1993
+  kind: video
+  death_audio: false
+F12:
+  file: media/raw/F12-STS-61-Flight-Day-1-Launch.webm
+  title: STS-61 Flight Day 1 Launch
+  archive: NASA SVS
+  url: https://svs.gsfc.nasa.gov/vis/a010000/a013000/a013082/GSFC_19931202_HST_m001.webm
+  license: Public Domain (US-Regierungswerk, NASA Goddard SVS 13082 'Hubble Archive'; Beleg https://svs.gsfc.nasa.gov/13082)
+  credit: NASA
+  year: 1993
+  kind: video
+  death_audio: false
+F13:
+  file: media/raw/F13-Pre-SM1-Resource-Reel.webm
+  title: Pre-SM1 Resource Reel
+  archive: NASA SVS
+  url: https://svs.gsfc.nasa.gov/vis/a010000/a013000/a013082/GSFC_1993xxxx_HST_m001.webm
+  license: Public Domain (US-Regierungswerk, NASA Goddard SVS 13082 'Hubble Archive'; Beleg https://svs.gsfc.nasa.gov/13082)
+  credit: NASA
+  year: 1993
+  kind: video
+  death_audio: false
+F14:
+  file: media/raw/F14-Press-Conference-1990-06-27.mp4
+  title: Press Conference 1990-06-27
+  archive: NASA SVS
+  url: https://svs.gsfc.nasa.gov/vis/a010000/a013000/a013083/GSFC_19900627_HST_m001.mp4
+  license: Public Domain (US-Regierungswerk, NASA Goddard SVS 13083 'Hubble Archive'; Beleg https://svs.gsfc.nasa.gov/13083)
+  credit: NASA Goddard
+  year: 1990
+  kind: video
+  death_audio: false
+F15:
+  file: media/raw/F15-STS-61-Flight-Day-3-Capture.webm
+  title: STS-61 Flight Day 3 Capture
+  archive: NASA SVS
+  url: https://svs.gsfc.nasa.gov/vis/a010000/a013000/a013082/GSFC_19931204_HST_m001.webm
+  license: Public Domain (US-Regierungswerk, NASA Goddard SVS 13082 'Hubble Archive'; Beleg https://svs.gsfc.nasa.gov/13082)
+  credit: NASA
+  year: 1993
+  kind: video
+  death_audio: false
+F16:
+  file: media/raw/F16-STS-61-Flight-Day-7-COSTAR.webm
+  title: STS-61 Flight Day 7 COSTAR
+  archive: NASA SVS
+  url: https://svs.gsfc.nasa.gov/vis/a010000/a013000/a013082/GSFC_19931208_HST_m001.webm
+  license: Public Domain (US-Regierungswerk, NASA Goddard SVS 13082 'Hubble Archive'; Beleg https://svs.gsfc.nasa.gov/13082)
+  credit: NASA
+  year: 1993
+  kind: video
+  death_audio: false
+F17:
+  file: media/raw/F17-Nicollier-at-RMS-controls.jpg
+  title: Nicollier at RMS controls
+  archive: NASA Image and Video Library
+  url: http://images-assets.nasa.gov/image/sts061-07-003/sts061-07-003~orig.jpg
+  license: Public Domain (US-Regierungswerk, NASA, images.nasa.gov sts061-07-003; Beleg https://images.nasa.gov/details/sts061-07-003)
+  credit: NASA
+  year: 1993
+  kind: image
+  death_audio: false
+F18:
+  file: media/raw/F18-Thornton-installing-COSTAR.jpg
+  title: Thornton installing COSTAR
+  archive: NASA Image and Video Library
+  url: http://images-assets.nasa.gov/image/sts061-98-000ar/sts061-98-000ar~orig.jpg
+  license: Public Domain (US-Regierungswerk, NASA, images.nasa.gov sts061-98-000ar; Beleg https://images.nasa.gov/details/sts061-98-000ar)
+  credit: NASA
+  year: 1993
+  kind: image
+  death_audio: false
+F19:
+  file: media/raw/F19-STS-61-onboard-crew-portrait.jpg
+  title: STS-61 onboard crew portrait
+  archive: NASA Image and Video Library
+  url: http://images-assets.nasa.gov/image/sts061-05-031/sts061-05-031~orig.jpg
+  license: Public Domain (US-Regierungswerk, NASA, images.nasa.gov sts061-05-031; Beleg https://images.nasa.gov/details/sts061-05-031)
+  credit: NASA
+  year: 1993
+  kind: image
+  death_audio: false
+F20:
+  file: media/raw/F20-M100-before-after.jpg
+  title: M100 before after
+  archive: NASA GRIN / Wikimedia Commons
+  url: https://upload.wikimedia.org/wikipedia/commons/6/66/Hubble_Images_of_M100_Before_and_After_Mirror_Repair_-_GPN-2002-000064.jpg
+  license: Public Domain (NASA GPN-2002-000064, Great Images in NASA; Commons-Prüfung extmetadata 'Public domain')
+  credit: NASA
+  year: 1994
+  kind: image
+  death_audio: false
+F21:
+  file: media/raw/F21-Nancy-Roman-with-OSO-model.jpg
+  title: Nancy Roman with OSO model
+  archive: NASA GRIN / Wikimedia Commons
+  url: https://upload.wikimedia.org/wikipedia/commons/0/06/Dr._Nancy_Roman_-_GPN-2002-000212.jpg
+  license: Public Domain (NASA GPN-2002-000212; Commons extmetadata 'Public domain')
+  credit: NASA
+  year: 1962
+  kind: image
+  death_audio: false
+F22:
+  file: media/raw/F22-Nancy-Roman-with-Hubble-model.jpg
+  title: Nancy Roman with Hubble model
+  archive: NASA / Wikimedia Commons
+  url: https://upload.wikimedia.org/wikipedia/commons/b/b5/Dr_Nancy_Grace_Roman_with_Hubble_Space_Telescope_Model_%282020-35-4666%29.jpg
+  license: Public Domain (NASA 2020-35-4666; Commons extmetadata 'Public domain')
+  credit: NASA
+  year: 1966
+  kind: image
+  death_audio: false
+F23:
+  file: media/raw/F23-Primary-mirror-polishing-Perkin-Elmer.jpg
+  title: Primary mirror polishing Perkin-Elmer
+  archive: NASA Image and Video Library
+  url: http://images-assets.nasa.gov/image/8108126/8108126~orig.jpg
+  license: Public Domain (US-Regierungswerk, NASA, images.nasa.gov 8108126; Beleg https://images.nasa.gov/details/8108126)
+  credit: NASA / MSFC
+  year: 1981
+  kind: image
+  death_audio: false
+F24:
+  file: media/raw/F24-Primary-mirror-inspection-Perkin-Elmer.jpg
+  title: Primary mirror inspection Perkin-Elmer
+  archive: NASA Image and Video Library
+  url: http://images-assets.nasa.gov/image/8109563/8109563~orig.jpg
+  license: Public Domain (US-Regierungswerk, NASA, images.nasa.gov 8109563; Beleg https://images.nasa.gov/details/8109563)
+  credit: NASA / MSFC
+  year: 1981
+  kind: image
+  death_audio: false
+F25:
+  file: media/raw/F25-Roman-launch-drone.mp4
+  title: Roman launch drone
+  archive: NASA Image and Video Library
+  url: http://images-assets.nasa.gov/video/KSC-20260830-MH-SPX01-0001-Roman_Space_Telescope_Launch_ISO_Drone-4K-M26246/KSC-20260830-MH-SPX01-0001-Roman_Space_Telescope_Launch_ISO_Drone-4K-M26246~large.mp4
+  license: Public Domain (US-Regierungswerk, NASA, images.nasa.gov KSC-20260830-MH-SPX01-0001-Roman_Space_Telescope_Launch_ISO_Drone-4K-M26246;
+    Beleg https://images.nasa.gov/details/KSC-20260830-MH-SPX01-0001-Roman_Space_Telescope_Launch_ISO_Drone-4K-M26246) – nur
+    NASA-Aufnahme, keine SpaceX-Kamera
+  credit: NASA
+  year: 2026
+  kind: video
+  death_audio: false
+F26:
+  file: media/raw/F26-Roman-PHSF-broll.mp4
+  title: Roman PHSF broll
+  archive: NASA Image and Video Library
+  url: http://images-assets.nasa.gov/video/KSC-20260731-MH-FMX01-0001-Roman_Space_Telescope_PHSF_Broll-M26246/KSC-20260731-MH-FMX01-0001-Roman_Space_Telescope_PHSF_Broll-M26246~large.mp4
+  license: Public Domain (US-Regierungswerk, NASA, images.nasa.gov KSC-20260731-MH-FMX01-0001-Roman_Space_Telescope_PHSF_Broll-M26246;
+    Beleg https://images.nasa.gov/details/KSC-20260731-MH-FMX01-0001-Roman_Space_Telescope_PHSF_Broll-M26246)
+  credit: NASA
+  year: 2026
+  kind: video
+  death_audio: false
+F27:
+  file: media/raw/F27-Hubble-mirror-turntable.mp4
+  title: Hubble mirror turntable
+  archive: NASA SVS
+  url: http://svs.gsfc.nasa.gov/vis/a010000/a015000/a015072/Hubble_Turntable_4k.mp4
+  license: Public Domain (NASA Goddard SVS 15072; Beleg https://svs.gsfc.nasa.gov/15072; Ton aus)
+  credit: NASA Goddard
+  year: 2026
+  kind: video
+  death_audio: false
+F28:
+  file: media/raw/F28-Roman-mirror-turntable.mp4
+  title: Roman mirror turntable
+  archive: NASA SVS
+  url: http://svs.gsfc.nasa.gov/vis/a010000/a015000/a015072/Roman_Turntable_4k.mp4
+  license: Public Domain (NASA Goddard SVS 15072; Beleg https://svs.gsfc.nasa.gov/15072; Ton aus)
+  credit: NASA Goddard
+  year: 2026
+  kind: video
+  death_audio: false
+F29:
+  file: media/raw/F29-Hubble-footage-1989-11-01.webm
+  title: Hubble footage 1989-11-01
+  archive: NASA SVS
+  url: https://svs.gsfc.nasa.gov/vis/a010000/a013000/a013059/GSFC_19891101_HST_m001.webm
+  license: Public Domain (US-Regierungswerk, NASA Goddard SVS 13059 'Hubble Archive - Pre-Launch'; Beleg https://svs.gsfc.nasa.gov/13059)
+  credit: NASA
+  year: 1989
+  kind: video
+  death_audio: false
+  rejected: 'Phim do Lockheed Missiles & Space Company làm (logo đầu phim, cuối phim ghi "Kennedy Space Center footage courtesy
+    of NASA"): tư liệu bên thứ ba, giấy phép không rõ dù đăng trên NASA SVS; thay bằng F06 (bệ phóng 1990) và F23/F24'
+  deleted: '2026-12-06'
+F30:
+  file: media/raw/F30-Pillars-of-Creation-1995.jpg
+  title: Pillars of Creation 1995
+  archive: NASA Image and Video Library
+  url: http://images-assets.nasa.gov/image/9514774/9514774~orig.jpg
+  license: 'Public Domain (US-Regierungswerk, NASA, images.nasa.gov 9514774; Beleg https://images.nasa.gov/details/9514774)
+    – Bild: NASA, J. Hester, P. Scowen (ASU)'
+  credit: NASA
+  year: 1995
+  kind: image
+  death_audio: false
+F31:
+  file: media/raw/F31-Hubble-Deep-Field-1995.jpg
+  title: Hubble Deep Field 1995
+  archive: NASA Image and Video Library
+  url: http://images-assets.nasa.gov/image/9601396/9601396~orig.jpg
+  license: 'Public Domain (US-Regierungswerk, NASA, images.nasa.gov 9601396; Beleg https://images.nasa.gov/details/9601396)
+    – Bild: R. Williams, HDF Team (STScI), NASA'
+  credit: NASA
+  year: 1995
+  kind: image
+  death_audio: false
+F32:
+  file: media/raw/F32-STS-125-Feustel-moves-COSTAR.jpg
+  title: STS-125 Feustel moves COSTAR
+  archive: NASA Image and Video Library
+  url: http://images-assets.nasa.gov/image/s125e008116/s125e008116~orig.jpg
+  license: Public Domain (US-Regierungswerk, NASA, images.nasa.gov s125e008116; Beleg https://images.nasa.gov/details/s125e008116)
+  credit: NASA
+  year: 2009
+  kind: image
+  death_audio: false

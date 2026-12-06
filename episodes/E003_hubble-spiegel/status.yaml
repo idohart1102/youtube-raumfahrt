@@ -1,0 +1,38 @@
+episode: E003
+slug: hubble-spiegel
+topic: 'Hubble: gương mài sai và chuyến sửa STS-61 (12/1993)'
+angle: Kính 1,5 tỷ USD bị cận do dụng cụ đo trên mặt đất; NASA bị chế giễu; 5 lần EVA tháng 12/1993 lắp COSTAR (cặp kính);
+  Claude Nicollier (Thụy Sĩ) cầm tay máy; móc Roman
+skin: raumzeugen
+length_group: 15-20
+created: '2026-12-06'
+step: 2-tu-lieu
+can_sep: false
+can_sep_reason: ''
+duration_s: null
+video_ratio: null
+ai_images:
+  ki: 0
+  illustration: 0
+cards: null
+scenes: null
+first_pass_sheet_fail: null
+final_score: null
+full_rerender: 0
+time_min: {}
+tokens_claude: null
+cost:
+  tts_chars: 0
+  images: 0
+  vidiq_calls: 0
+  gpt_calls: 1
+  gemini_calls: 5
+drive_link: ''
+purge_at: ''
+channel: ''
+published: ''
+core_ver: e063d119163a
+title_approved: Das wichtigste Teleskop der Welt war blind – wegen 2 Mikrometern
+title_approved_by: Sếp, 2026-12-06, qua MrBeast (msg_d69f19e45e5e), vidIQ 88
+updated: '2026-12-06T11:20:33'
+est_minutes: 15.4

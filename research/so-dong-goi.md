@@ -10,3 +10,4 @@ Ghi ngay khi chốt tiêu đề ở giai đoạn 1 (để tập gối đầu sau
 |---|---|---|---|---|---|---|---|---|---|
 | E001 | raumzeugen | K5 | A | không | Apollo 8: Warum zu Weihnachten 1968 kein Rettungsboot mitflog |  |  |  |  |
 | E002 | raumzeugen | K8 | C (dự kiến) | không | Atomwaffe im All: Was uns Starfish Prime schon 1962 gezeigt hat |  |  |  |  |
+| E003 | raumzeugen | ngoài bảng (Sếp duyệt) | A hoặc B (dự kiến) | không | Das wichtigste Teleskop der Welt war blind – wegen 2 Mikrometern |  |  |  |  |
