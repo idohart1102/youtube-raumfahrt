@@ -1482,5 +1482,19 @@
   "page_sha": "e80b2741bbe4",
   "ts": "2026-12-06T19:05:28",
   "note": "Ba biểu tượng Hubble, Titanic và Hindenburg minh họa đúng các vật được nhắc trong lời."
+ },
+ "p061": {
+  "h0": "aadf2726712b",
+  "by": "gpt-6.2-sol",
+  "page_sha": "a6131fc3b566",
+  "ts": "2026-12-06T19:16:43",
+  "note": "Cả ba khung mô phỏng thay con quay hồi chuyển còn viền đen dọc hai bên."
+ },
+ "p144": {
+  "h0": "7db4bc661deb",
+  "by": "gpt-6.2-sol",
+  "page_sha": "a6131fc3b566",
+  "ts": "2026-12-06T19:16:43",
+  "note": "Cả ba khung cận mặt còn viền đen dọc hai bên. Tư liệu nguồn 1994 đã khai đứng thay và lời dẫn chỉ nói chung về các nhà thiên văn."
  }
 }

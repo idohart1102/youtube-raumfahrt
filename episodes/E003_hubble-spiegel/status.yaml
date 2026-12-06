@@ -7,15 +7,15 @@ skin: raumzeugen
 length_group: 15-20
 created: '2026-12-06'
 step: 4c-anh-ghep
-can_sep: true
-can_sep_reason: 'ảnh ghép: cảnh p046 trượt 5 lượt'
+can_sep: false
+can_sep_reason: ''
 duration_s: 925.933333
 video_ratio: 0.776
 ai_images:
   ki: 0
   illustration: 0
 cards: 0
-scenes: 188
+scenes: 189
 first_pass_sheet_fail: 0.719
 final_score: null
 full_rerender: 0
@@ -25,7 +25,7 @@ cost:
   tts_chars: 22861
   images: 0
   vidiq_calls: 6
-  gpt_calls: 9
+  gpt_calls: 10
   gemini_calls: 24
 drive_link: ''
 purge_at: ''
@@ -34,11 +34,11 @@ published: ''
 core_ver: 133a6513f90c
 title_approved: Das wichtigste Teleskop der Welt war blind – wegen 2 Mikrometern
 title_approved_by: Sếp, 2026-12-06, qua MrBeast (msg_d69f19e45e5e), vidIQ 88
-updated: '2026-12-06T19:13:42'
+updated: '2026-12-06T19:16:43'
 est_minutes: 15.4
 cap_bonus:
   script: 1
   voice: 2
-  sheet: 3
+  sheet: 4
 voice_match: 0.9881
 thumb_choice: chờ Sếp chọn
