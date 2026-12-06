@@ -1,0 +1,20 @@
+[
+ {
+  "n": 1,
+  "term": "Same type",
+  "sentence": "Garman ruft über die Sprechleitung: „Same type!“",
+  "sent_to_tts": "Garmen ruft über die Sprechleitung: „Ssehm taip!“",
+  "lexicon": "Ssehm taip",
+  "start": 0.0,
+  "end": 3.7
+ },
+ {
+  "n": 2,
+  "term": "Same Type",
+  "sentence": "Same Type",
+  "sent_to_tts": "Ssehm Taip",
+  "lexicon": "Ssehm Taip",
+  "start": 4.9,
+  "end": 6.2
+ }
+]

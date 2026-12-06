@@ -73,16 +73,16 @@ entries:
   Astana: Astanah               # nghe mù trên giọng tập: "As-TA-na" NGHI; "Astanah" ĐÚNG as-ta-NA (2026-12-05)
   Samuel und Ruth Neff: Sämjuel und Rut Neff  # v1 lúc Anh lúc Đức; v2 "Ruth" lúc có th lúc không: chốt "Rut"; v3 ĐÚNG ở câu trong kịch bản
   # E005 Apollo 11 Landung (chưa thử; thử ở cổng lexicon)
-  Steve Bales: Stiev Beils       # chưa thử
-  Bales: Beils                   # chưa thử
-  Jack Garman: Dschäck Garmen    # chưa thử
+  Steve Bales: Steve Behls       # qc-lexicon E005 v1: "Beils" thành /aɪ/
+  Bales: Behls                   # qc-lexicon E005 v1
+  Jack Garman: Jack Garmen       # qc-lexicon E005 v1: "Dschäck" thành Tscheck
   Garman: Garmen                 # chưa thử
   Garmans: Garmens               # chưa thử
   Charlie Duke: Tschaarli Djuk   # chưa thử
   Duke: Djuk                     # chưa thử
   Dukes: Djuks                   # chưa thử
-  Buzz Aldrin: Bass Oldrin       # chưa thử
-  Aldrin: Oldrin                 # chưa thử
+  Buzz Aldrin: Buzz Olldrin      # qc-lexicon E005 v1
+  Aldrin: Olldrin                # qc-lexicon E005 v1
   Neil Armstrong: Niel Armstrong # chưa thử
   Armstrongs: Armstrongs         # chưa thử
   Eagle: Iegel                   # chưa thử
@@ -91,19 +91,21 @@ entries:
   Capcom: Käpp-Komm              # chưa thử
   Trench: Trentsch               # chưa thử
   Ottumwa: Ottamwa               # chưa thử
-  Iowa: Ei-o-wa                  # chưa thử
+  Iowa: Aiowa                    # qc-lexicon E005 v1
   Richard Koos: Ritschard Kuhs   # chưa thử
   Koos: Kuhs                     # chưa thử
-  Paul Fjeld: Pohl Fjeld         # chưa thử
-  Lynn Dunseith: Linn Dannsieth  # chưa thử
+  Paul Fjeld: Paul Fjeld         # qc-lexicon E005 v1: giữ gốc
+  Lynn Dunseith: Linn Danssies   # qc-lexicon E005 v1
   Richard Nixon: Ritschard Nixen # chưa thử
   Nixon: Nixen                   # chưa thử
-  West Crater: West Kreiter      # chưa thử
-  Same type: Seim taip           # chưa thử
-  Same Type: Seim Taip           # chưa thử
+  West Crater: West Krehter      # qc-lexicon E005 v1
+  Same type: Ssehm taip          # qc-lexicon E005 v2: S đầu bị hữu thanh
+  Same Type: Ssehm Taip          # qc-lexicon E005 v2
   "1202": Zwölfhundertzwei       # chưa thử
   "1201": Zwölfhunderteins       # chưa thử
   Contact light: Kontäkt lait    # chưa thử
   Oh, my god: Oh, mai gott       # chưa thử
   Cape Kennedy: Keip Kennedy     # chưa thử
   Columbia: Kolumbia             # chưa thử
+  Gene Kranz: Djihn Kranz        # E005 qc-voice v1 (Ge-ne), qc-lexicon v4 (Tschien): "Gene" bị đọc Ge-ne (2 âm tiết) ở 2 đoạn
+  Armstrong hat einen Platz: Nun hat Armstrong einen Platz  # E005 qc-voice v1-v2: TTS bỏ chữ đầu "Armstrong" 2 lần ở ch07_4

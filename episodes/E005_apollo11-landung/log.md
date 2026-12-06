@@ -45,3 +45,58 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T14:10:54 sàn tư liệu thật riêng của tập (coverage.py): cả tập 65%, 6 phút đầu 65%, mỗi đoạn 6 phút sau 60% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-06: E005 Apollo 11 hạ sàn tư liệu thật xuống >65% vì không có tư liệu hợp pháp quay đúng lúc ở Houston
 - 2026-12-06T14:14:17 sàn tư liệu thật riêng của tập (gemini_run.py qc-script): cả tập 65%, 6 phút đầu 65%, mỗi đoạn 6 phút sau 60% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-06: E005 Apollo 11 hạ sàn tư liệu thật xuống >65% vì không có tư liệu hợp pháp quay đúng lúc ở Houston
 - 2026-12-06T14:33:57 gỡ cờ dừng (thêm 1 lượt cho script): MrBeast quyết 2026-12-06: kịch bản chấm lượt 4 sau khi sửa lỗi nặng duy nhất của lượt 3 (Paul Fjeld); điểm 81→91→87, lỗi nặng mỗi lượt khác nhau, không lặp. Cổng vẫn phải ĐẠT, không phải ngoại lệ.
+- 2026-12-06T14:42:34 thử tên lượt 1: 38 tên (Apollo 11, Eagle, Neil Armstrong, Buzz Aldrin, Aldrin, Zwölfhundertzwei, Steve Bales, Bales, Trench, Guidance Officer, GUIDO, Ottumwa, Iowa, Jack Garman, Garman, Capcom, Charlie Duke, Duke, Kennedy Space Center, Saturn fünf, Collins, Columbia, Richard Koos, Koos, Margaret Hamilton, Garmans, Zwölfhunderteins, Same type, West Crater, Armstrongs, Dukes, Paul Fjeld, Lynn Dunseith, Los Angeles, Richard Nixon, Nixon, 26-Jährigen, Same Type), 2162 ký tự TTS
+- 2026-12-06T14:42:34 sàn tư liệu thật riêng của tập (gemini_run.py qc-lexicon): cả tập 65%, 6 phút đầu 65%, mỗi đoạn 6 phút sau 60% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-06: E005 Apollo 11 hạ sàn tư liệu thật xuống >65% vì không có tư liệu hợp pháp quay đúng lúc ở Houston
+- 2026-12-06T14:46:22 thử tên lượt 2: 11 tên (Buzz Aldrin, Aldrin, Steve Bales, Bales, Iowa, Jack Garman, Same type, West Crater, Paul Fjeld, Lynn Dunseith, Same Type), 563 ký tự TTS
+- 2026-12-06T14:48:23 thử tên lượt 3: 2 tên (Same type, Same Type), 59 ký tự TTS
+- 2026-12-06T15:10:04 sàn tư liệu thật riêng của tập (gemini_run.py fact-check): cả tập 65%, 6 phút đầu 65%, mỗi đoạn 6 phút sau 60% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-06: E005 Apollo 11 hạ sàn tư liệu thật xuống >65% vì không có tư liệu hợp pháp quay đúng lúc ở Houston
+- 2026-12-06T15:26:23 giọng: khớp 98.3%, 5 nghi nặng, tạo 1 đoạn (30 ký tự)
+- 2026-12-06T15:32:42 giọng: khớp 98.3%, 5 nghi nặng, tạo 1 đoạn (100 ký tự)
+- 2026-12-06T15:32:42 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-144234/P1-alarm-1202.jpg (0.2 MB): bản sao gửi người chấm (qc-lexicon_20261206-144234); bản gốc còn
+- 2026-12-06T15:32:42 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-144234/P2-abbruch-oder-weiter.jpg (0.1 MB): bản sao gửi người chấm (qc-lexicon_20261206-144234); bản gốc còn
+- 2026-12-06T15:32:42 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-144234/thu.mp3 (3.5 MB): bản sao gửi người chấm (qc-lexicon_20261206-144234); bản gốc còn
+- 2026-12-06T15:32:42 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-144622/P1-alarm-1202.jpg (0.2 MB): bản sao gửi người chấm (qc-lexicon_20261206-144622); bản gốc còn
+- 2026-12-06T15:32:42 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-144622/P2-abbruch-oder-weiter.jpg (0.1 MB): bản sao gửi người chấm (qc-lexicon_20261206-144622); bản gốc còn
+- 2026-12-06T15:32:42 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-144622/thu.mp3 (0.9 MB): bản sao gửi người chấm (qc-lexicon_20261206-144622); bản gốc còn
+- 2026-12-06T15:32:42 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-144823/P1-alarm-1202.jpg (0.2 MB): bản sao gửi người chấm (qc-lexicon_20261206-144823); bản gốc còn
+- 2026-12-06T15:32:42 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-144823/P2-abbruch-oder-weiter.jpg (0.1 MB): bản sao gửi người chấm (qc-lexicon_20261206-144823); bản gốc còn
+- 2026-12-06T15:32:42 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-144823/thu.mp3 (0.1 MB): bản sao gửi người chấm (qc-lexicon_20261206-144823); bản gốc còn
+- 2026-12-06T15:32:42 prune.py: đã dọn 9 file, giải phóng 0.01 GB
+- 2026-12-06T15:32:44 sàn tư liệu thật riêng của tập (gemini_run.py qc-voice): cả tập 65%, 6 phút đầu 65%, mỗi đoạn 6 phút sau 60% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-06: E005 Apollo 11 hạ sàn tư liệu thật xuống >65% vì không có tư liệu hợp pháp quay đúng lúc ở Houston
+- 2026-12-06T15:35:53 thử tên lượt 4: 1 tên (Gene Kranz), 66 ký tự TTS
+- 2026-12-06T15:37:05 thử tên lượt 5: 1 tên (Gene Kranz), 64 ký tự TTS
+- 2026-12-06T15:38:11 giọng: khớp 98.3%, 5 nghi nặng, tạo 3 đoạn (572 ký tự)
+- 2026-12-06T15:38:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-153553/P1-alarm-1202.jpg (0.2 MB): bản sao gửi người chấm (qc-lexicon_20261206-153553); bản gốc còn
+- 2026-12-06T15:38:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-153553/P2-abbruch-oder-weiter.jpg (0.1 MB): bản sao gửi người chấm (qc-lexicon_20261206-153553); bản gốc còn
+- 2026-12-06T15:38:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-153553/thu.mp3 (0.1 MB): bản sao gửi người chấm (qc-lexicon_20261206-153553); bản gốc còn
+- 2026-12-06T15:38:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-153705/P1-alarm-1202.jpg (0.2 MB): bản sao gửi người chấm (qc-lexicon_20261206-153705); bản gốc còn
+- 2026-12-06T15:38:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-153705/P2-abbruch-oder-weiter.jpg (0.1 MB): bản sao gửi người chấm (qc-lexicon_20261206-153705); bản gốc còn
+- 2026-12-06T15:38:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-153705/thu.mp3 (0.1 MB): bản sao gửi người chấm (qc-lexicon_20261206-153705); bản gốc còn
+- 2026-12-06T15:38:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153244/ch00.mp3 (1.3 MB): bản sao gửi người chấm (qc-voice_20261206-153244); bản gốc còn
+- 2026-12-06T15:38:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153244/ch01.mp3 (1.6 MB): bản sao gửi người chấm (qc-voice_20261206-153244); bản gốc còn
+- 2026-12-06T15:38:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153244/ch02.mp3 (1.9 MB): bản sao gửi người chấm (qc-voice_20261206-153244); bản gốc còn
+- 2026-12-06T15:38:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153244/ch03.mp3 (2.0 MB): bản sao gửi người chấm (qc-voice_20261206-153244); bản gốc còn
+- 2026-12-06T15:38:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153244/ch04.mp3 (1.8 MB): bản sao gửi người chấm (qc-voice_20261206-153244); bản gốc còn
+- 2026-12-06T15:38:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153244/ch05.mp3 (1.6 MB): bản sao gửi người chấm (qc-voice_20261206-153244); bản gốc còn
+- 2026-12-06T15:38:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153244/ch06.mp3 (1.8 MB): bản sao gửi người chấm (qc-voice_20261206-153244); bản gốc còn
+- 2026-12-06T15:38:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153244/ch07.mp3 (1.9 MB): bản sao gửi người chấm (qc-voice_20261206-153244); bản gốc còn
+- 2026-12-06T15:38:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153244/ch08.mp3 (2.2 MB): bản sao gửi người chấm (qc-voice_20261206-153244); bản gốc còn
+- 2026-12-06T15:38:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153244/ch09.mp3 (1.2 MB): bản sao gửi người chấm (qc-voice_20261206-153244); bản gốc còn
+- 2026-12-06T15:38:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153244/ch10.mp3 (1.4 MB): bản sao gửi người chấm (qc-voice_20261206-153244); bản gốc còn
+- 2026-12-06T15:38:11 prune.py: đã dọn 17 file, giải phóng 0.02 GB
+- 2026-12-06T15:38:17 giọng: khớp 98.3%, 5 nghi nặng, tạo 0 đoạn (0 ký tự)
+- 2026-12-06T15:41:11 gỡ cờ dừng: áp bảng mục giong-ten cho voice: qc-voice v2 còn 1 lỗi nặng lặp: TTS cắt chữ đầu 'Armstrong' ở ch07_4 (2 lần); thêm mục cụm vào core/lexicon.yaml ('Armstrong hat einen Platz' → 'Nun hat Armstrong einen Platz') và tạo lại ch07_4; lỗi Gene Kranz v1 đã sửa và đạt (core/policy.yaml, bộ máy bản 5)
+- 2026-12-06T15:41:36 giọng: khớp 98.3%, 5 nghi nặng, tạo 1 đoạn (203 ký tự)
+- 2026-12-06T15:41:36 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153817/ch00.mp3 (1.3 MB): bản sao gửi người chấm (qc-voice_20261206-153817); bản gốc còn
+- 2026-12-06T15:41:36 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153817/ch01.mp3 (1.6 MB): bản sao gửi người chấm (qc-voice_20261206-153817); bản gốc còn
+- 2026-12-06T15:41:36 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153817/ch02.mp3 (1.9 MB): bản sao gửi người chấm (qc-voice_20261206-153817); bản gốc còn
+- 2026-12-06T15:41:36 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153817/ch03.mp3 (2.0 MB): bản sao gửi người chấm (qc-voice_20261206-153817); bản gốc còn
+- 2026-12-06T15:41:36 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153817/ch04.mp3 (1.8 MB): bản sao gửi người chấm (qc-voice_20261206-153817); bản gốc còn
+- 2026-12-06T15:41:36 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153817/ch05.mp3 (1.6 MB): bản sao gửi người chấm (qc-voice_20261206-153817); bản gốc còn
+- 2026-12-06T15:41:36 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153817/ch06.mp3 (1.8 MB): bản sao gửi người chấm (qc-voice_20261206-153817); bản gốc còn
+- 2026-12-06T15:41:36 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153817/ch07.mp3 (1.9 MB): bản sao gửi người chấm (qc-voice_20261206-153817); bản gốc còn
+- 2026-12-06T15:41:36 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153817/ch08.mp3 (2.2 MB): bản sao gửi người chấm (qc-voice_20261206-153817); bản gốc còn
+- 2026-12-06T15:41:36 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153817/ch09.mp3 (1.2 MB): bản sao gửi người chấm (qc-voice_20261206-153817); bản gốc còn
+- 2026-12-06T15:41:36 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153817/ch10.mp3 (1.4 MB): bản sao gửi người chấm (qc-voice_20261206-153817); bản gốc còn
+- 2026-12-06T15:41:36 prune.py: đã dọn 11 file, giải phóng 0.02 GB
+- 2026-12-06T15:41:46 giọng: khớp 98.3%, 5 nghi nặng, tạo 0 đoạn (0 ký tự)

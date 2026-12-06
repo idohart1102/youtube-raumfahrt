@@ -1,0 +1,344 @@
+[
+ {
+  "n": 1,
+  "term": "Apollo 11",
+  "sentence": "Apollo 11. Die Mondfähre Eagle sinkt auf den Mond zu.",
+  "sent_to_tts": "Apollo 11. Die Mondfähre Iegel sinkt auf den Mond zu.",
+  "lexicon": null,
+  "start": 0.0,
+  "end": 4.3
+ },
+ {
+  "n": 2,
+  "term": "Eagle",
+  "sentence": "Apollo 11. Die Mondfähre Eagle sinkt auf den Mond zu.",
+  "sent_to_tts": "Apollo 11. Die Mondfähre Iegel sinkt auf den Mond zu.",
+  "lexicon": "Iegel",
+  "start": 5.5,
+  "end": 9.8
+ },
+ {
+  "n": 3,
+  "term": "Neil Armstrong",
+  "sentence": "Zwei Männer stehen darin, Neil Armstrong und Buzz Aldrin.",
+  "sent_to_tts": "Zwei Männer stehen darin, Niel Armstrong und Bass Oldrin.",
+  "lexicon": "Niel Armstrong",
+  "start": 11.0,
+  "end": 15.3
+ },
+ {
+  "n": 4,
+  "term": "Buzz Aldrin",
+  "sentence": "Zwei Männer stehen darin, Neil Armstrong und Buzz Aldrin.",
+  "sent_to_tts": "Zwei Männer stehen darin, Niel Armstrong und Bass Oldrin.",
+  "lexicon": "Bass Oldrin",
+  "start": 16.5,
+  "end": 20.7
+ },
+ {
+  "n": 5,
+  "term": "Aldrin",
+  "sentence": "Zwei Männer stehen darin, Neil Armstrong und Buzz Aldrin.",
+  "sent_to_tts": "Zwei Männer stehen darin, Niel Armstrong und Bass Oldrin.",
+  "lexicon": "Oldrin",
+  "start": 21.9,
+  "end": 26.1
+ },
+ {
+  "n": 6,
+  "term": "Zwölfhundertzwei",
+  "sentence": "Zwölfhundertzwei.",
+  "sent_to_tts": "Zwölfhundertzwei.",
+  "lexicon": null,
+  "start": 27.3,
+  "end": 29.2
+ },
+ {
+  "n": 7,
+  "term": "Steve Bales",
+  "sentence": "Er heißt Steve Bales.",
+  "sent_to_tts": "Er heißt Stiev Beils.",
+  "lexicon": "Stiev Beils",
+  "start": 30.4,
+  "end": 32.4
+ },
+ {
+  "n": 8,
+  "term": "Bales",
+  "sentence": "Er heißt Steve Bales.",
+  "sent_to_tts": "Er heißt Stiev Beils.",
+  "lexicon": "Beils",
+  "start": 33.6,
+  "end": 35.6
+ },
+ {
+  "n": 9,
+  "term": "Trench",
+  "sentence": "Sie nennen ihren Platz den Graben, auf Englisch the Trench.",
+  "sent_to_tts": "Sie nennen ihren Platz den Graben, auf Englisch the Trentsch.",
+  "lexicon": "Trentsch",
+  "start": 36.8,
+  "end": 41.0
+ },
+ {
+  "n": 10,
+  "term": "Guidance Officer",
+  "sentence": "Einer der Plätze dort gehört dem Guidance Officer, kurz GUIDO.",
+  "sent_to_tts": "Einer der Plätze dort gehört dem Gaidenss Offisser, kurz Gaido.",
+  "lexicon": "Gaidenss Offisser",
+  "start": 42.2,
+  "end": 46.9
+ },
+ {
+  "n": 11,
+  "term": "GUIDO",
+  "sentence": "Einer der Plätze dort gehört dem Guidance Officer, kurz GUIDO.",
+  "sent_to_tts": "Einer der Plätze dort gehört dem Gaidenss Offisser, kurz Gaido.",
+  "lexicon": "Gaido",
+  "start": 48.1,
+  "end": 52.8
+ },
+ {
+  "n": 12,
+  "term": "Ottumwa",
+  "sentence": "Geboren im Oktober 1942 in Ottumwa, Iowa.",
+  "sent_to_tts": "Geboren im Oktober 1942 in Ottamwa, Ei-o-wa.",
+  "lexicon": "Ottamwa",
+  "start": 54.0,
+  "end": 59.6
+ },
+ {
+  "n": 13,
+  "term": "Iowa",
+  "sentence": "Geboren im Oktober 1942 in Ottumwa, Iowa.",
+  "sent_to_tts": "Geboren im Oktober 1942 in Ottamwa, Ei-o-wa.",
+  "lexicon": "Ei-o-wa",
+  "start": 60.8,
+  "end": 66.4
+ },
+ {
+  "n": 14,
+  "term": "Jack Garman",
+  "sentence": "Einer dieser Helfer heißt Jack Garman.",
+  "sent_to_tts": "Einer dieser Helfer heißt Dschäck Garmen.",
+  "lexicon": "Dschäck Garmen",
+  "start": 67.6,
+  "end": 70.4
+ },
+ {
+  "n": 15,
+  "term": "Garman",
+  "sentence": "Einer dieser Helfer heißt Jack Garman.",
+  "sent_to_tts": "Einer dieser Helfer heißt Dschäck Garmen.",
+  "lexicon": "Garmen",
+  "start": 71.6,
+  "end": 74.3
+ },
+ {
+  "n": 16,
+  "term": "Capcom",
+  "sentence": "Und nur einer spricht direkt mit der Crew: der Capcom, an diesem Tag der Astronaut Charlie Duke.",
+  "sent_to_tts": "Und nur einer spricht direkt mit der Crew: der Käpp-Komm, an diesem Tag der Astronaut Tschaarli Djuk.",
+  "lexicon": "Käpp-Komm",
+  "start": 75.5,
+  "end": 82.5
+ },
+ {
+  "n": 17,
+  "term": "Charlie Duke",
+  "sentence": "Und nur einer spricht direkt mit der Crew: der Capcom, an diesem Tag der Astronaut Charlie Duke.",
+  "sent_to_tts": "Und nur einer spricht direkt mit der Crew: der Käpp-Komm, an diesem Tag der Astronaut Tschaarli Djuk.",
+  "lexicon": "Tschaarli Djuk",
+  "start": 83.7,
+  "end": 90.6
+ },
+ {
+  "n": 18,
+  "term": "Duke",
+  "sentence": "Und nur einer spricht direkt mit der Crew: der Capcom, an diesem Tag der Astronaut Charlie Duke.",
+  "sent_to_tts": "Und nur einer spricht direkt mit der Crew: der Käpp-Komm, an diesem Tag der Astronaut Tschaarli Djuk.",
+  "lexicon": "Djuk",
+  "start": 91.8,
+  "end": 98.7
+ },
+ {
+  "n": 19,
+  "term": "Kennedy Space Center",
+  "sentence": "16. Juli 1969, Kennedy Space Center in Florida.",
+  "sent_to_tts": "16. Juli 1969, Kennedy Space Center in Florida.",
+  "lexicon": null,
+  "start": 99.9,
+  "end": 105.4
+ },
+ {
+  "n": 20,
+  "term": "Saturn fünf",
+  "sentence": "Eine Saturn fünf hebt ab.",
+  "sent_to_tts": "Eine Saturn fünf hebt ab.",
+  "lexicon": null,
+  "start": 106.6,
+  "end": 109.1
+ },
+ {
+  "n": 21,
+  "term": "Collins",
+  "sentence": "An Bord Neil Armstrong, Buzz Aldrin und Michael Collins.",
+  "sent_to_tts": "An Bord Niel Armstrong, Bass Oldrin und Maikel Kollins.",
+  "lexicon": "Kollins",
+  "start": 110.3,
+  "end": 115.7
+ },
+ {
+  "n": 22,
+  "term": "Columbia",
+  "sentence": "Am 20. Juli trennt sich die Mondfähre Eagle vom Mutterschiff Columbia.",
+  "sent_to_tts": "Am 20. Juli trennt sich die Mondfähre Iegel vom Mutterschiff Kolumbia.",
+  "lexicon": "Kolumbia",
+  "start": 116.9,
+  "end": 122.0
+ },
+ {
+  "n": 23,
+  "term": "Richard Koos",
+  "sentence": "Der Chef der Simulation heißt Richard Koos.",
+  "sent_to_tts": "Der Chef der Simulation heißt Ritschard Kuhs.",
+  "lexicon": "Ritschard Kuhs",
+  "start": 123.2,
+  "end": 127.0
+ },
+ {
+  "n": 24,
+  "term": "Koos",
+  "sentence": "Der Chef der Simulation heißt Richard Koos.",
+  "sent_to_tts": "Der Chef der Simulation heißt Ritschard Kuhs.",
+  "lexicon": "Kuhs",
+  "start": 128.2,
+  "end": 132.0
+ },
+ {
+  "n": 25,
+  "term": "Margaret Hamilton",
+  "sentence": "So hat es das Software-Team am MIT unter Margaret Hamilton gebaut.",
+  "sent_to_tts": "So hat es das Software-Team am Em-Ai-Ti unter Margret Hämilton gebaut.",
+  "lexicon": "Margret Hämilton",
+  "start": 133.2,
+  "end": 138.1
+ },
+ {
+  "n": 26,
+  "term": "Garmans",
+  "sentence": "Garmans Regel lautet: in Ordnung, solange es sich nicht ständig wiederholt.",
+  "sent_to_tts": "Garmens Regel lautet: in Ordnung, solange es sich nicht ständig wiederholt.",
+  "lexicon": "Garmens",
+  "start": 139.3,
+  "end": 144.3
+ },
+ {
+  "n": 27,
+  "term": "Zwölfhunderteins",
+  "sentence": "Zwölfhunderteins.",
+  "sent_to_tts": "Zwölfhunderteins.",
+  "lexicon": null,
+  "start": 145.5,
+  "end": 147.3
+ },
+ {
+  "n": 28,
+  "term": "Same type",
+  "sentence": "Garman ruft über die Sprechleitung: „Same type!“",
+  "sent_to_tts": "Garmen ruft über die Sprechleitung: „Seim taip!“",
+  "lexicon": "Seim taip",
+  "start": 148.5,
+  "end": 152.4
+ },
+ {
+  "n": 29,
+  "term": "West Crater",
+  "sentence": "In der Ausbildung haben sie ihn West Crater genannt.",
+  "sent_to_tts": "In der Ausbildung haben sie ihn West Kreiter genannt.",
+  "lexicon": "West Kreiter",
+  "start": 153.6,
+  "end": 157.0
+ },
+ {
+  "n": 30,
+  "term": "Armstrongs",
+  "sentence": "Armstrongs Puls liegt bei der Landung bei 150 Schlägen pro Minute.",
+  "sent_to_tts": "Armstrongs Puls liegt bei der Landung bei 150 Schlägen pro Minute.",
+  "lexicon": "Armstrongs",
+  "start": 158.2,
+  "end": 163.0
+ },
+ {
+  "n": 31,
+  "term": "Dukes",
+  "sentence": "Dann kommt Dukes Ansage: Eagle darf bleiben.",
+  "sent_to_tts": "Dann kommt Djuks Ansage: Iegel darf bleiben.",
+  "lexicon": "Djuks",
+  "start": 164.2,
+  "end": 168.4
+ },
+ {
+  "n": 32,
+  "term": "Paul Fjeld",
+  "sentence": "Paul Fjeld, der die Landung später für das Apollo-Journal der NASA Sekunde für Sekunde kommentiert hat, sieht es anders.",
+  "sent_to_tts": "Pohl Fjeld, der die Landung später für das Apollo-Journal der NASA Sekunde für Sekunde kommentiert hat, sieht es anders.",
+  "lexicon": "Pohl Fjeld",
+  "start": 169.6,
+  "end": 178.6
+ },
+ {
+  "n": 33,
+  "term": "Lynn Dunseith",
+  "sentence": "Ein Vorgesetzter, Lynn Dunseith, hört es sich nach der Landung an und sagt nur: „Oh mein Gott.“",
+  "sent_to_tts": "Ein Vorgesetzter, Linn Dannsieth, hört es sich nach der Landung an und sagt nur: „Oh mein Gott.“",
+  "lexicon": "Linn Dannsieth",
+  "start": 179.8,
+  "end": 186.7
+ },
+ {
+  "n": 34,
+  "term": "Los Angeles",
+  "sentence": "13. August 1969, Los Angeles.",
+  "sent_to_tts": "13. August 1969, Los Angeles.",
+  "lexicon": null,
+  "start": 187.9,
+  "end": 192.4
+ },
+ {
+  "n": 35,
+  "term": "Richard Nixon",
+  "sentence": "Präsident Richard Nixon verleiht Armstrong, Aldrin und Collins die Freiheitsmedaille.",
+  "sent_to_tts": "Präsident Ritschard Nixen verleiht Armstrong, Oldrin und Kollins die Freiheitsmedaille.",
+  "lexicon": "Ritschard Nixen",
+  "start": 193.6,
+  "end": 199.2
+ },
+ {
+  "n": 36,
+  "term": "Nixon",
+  "sentence": "Präsident Richard Nixon verleiht Armstrong, Aldrin und Collins die Freiheitsmedaille.",
+  "sent_to_tts": "Präsident Ritschard Nixen verleiht Armstrong, Oldrin und Kollins die Freiheitsmedaille.",
+  "lexicon": "Nixen",
+  "start": 200.4,
+  "end": 206.0
+ },
+ {
+  "n": 37,
+  "term": "26-Jährigen",
+  "sentence": "An einen 26-Jährigen, der in einer Übung kurz vorher falsch entschieden hatte.",
+  "sent_to_tts": "An einen 26-Jährigen, der in einer Übung kurz vorher falsch entschieden hatte.",
+  "lexicon": null,
+  "start": 207.2,
+  "end": 212.7
+ },
+ {
+  "n": 38,
+  "term": "Same Type",
+  "sentence": "Same Type",
+  "sent_to_tts": "Seim Taip",
+  "lexicon": "Seim Taip",
+  "start": 213.9,
+  "end": 215.4
+ }
+]

@@ -379,7 +379,6 @@ Und dann sagt Aldrin etwas, das es in keiner Simulation so gab.
 Das Triebwerk wirbelt Mondstaub auf.
 
 Garman sagt später, in diesem Moment habe er begriffen: Das ist echt.
-
 Duke meldet: dreißig Sekunden.
 
 [PAUSE 1.0s]
@@ -414,7 +413,6 @@ Dann kommt Dukes Ansage: Eagle darf bleiben.
 Zumindest bis zum ersten Entscheidungspunkt.
 
 [RẼ]
-
 Und noch einmal wird es ernst.
 Nach der Landung lassen die beiden Druck aus den Tanks ab.
 Dabei gefriert Treibstoff in einer Leitung zum noch heißen Triebwerk.
@@ -447,7 +445,6 @@ Er bekommt bis zu 6400 Zählimpulse pro Sekunde – pro Achse.
 Für eine Antenne, die stillsteht.
 
 [RẼ]
-
 Das frisst etwa 13 Prozent seiner Rechenzeit.
 Für Arbeit, die keiner braucht.
 Und genau diese 13 Prozent fehlen, als im Landeanflug alle Rechnungen gleichzeitig laufen.
@@ -459,7 +456,7 @@ Behoben hat es niemand.
 
 Wer war schuld?
 Nach dem Flug gab es Streit darüber, ob die Crew den Schalter falsch gestellt hat.
-Paul Fjeld, der die Landung später für das Apollo-Journal der NASA Sekunde für Sekunde kommentiert hat, sieht es anders.
+Im Apollo-Journal der NASA, das die Landung später Sekunde für Sekunde kommentiert, steht es anders.
 Die Crew wurde genau so ausgebildet.
 Auf Grundlage falscher Informationen.
 

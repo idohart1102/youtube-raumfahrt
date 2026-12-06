@@ -1,6 +1,6 @@
 # Máy kiểm bảng phủ tư liệu (B4)
 
-Kết luận: **ĐẠT** (0 lỗi, 1 cảnh báo); 65 đoạn đúng, 6 đứng thay / 99 đoạn
+Kết luận: **ĐẠT** (0 lỗi, 1 cảnh báo); 62 đoạn đúng, 6 đứng thay / 96 đoạn
 
 ## Lỗi
 

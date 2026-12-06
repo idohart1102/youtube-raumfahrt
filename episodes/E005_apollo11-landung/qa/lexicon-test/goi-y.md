@@ -1,0 +1,21 @@
+# Gợi ý tên lạ (máy, names.py) — Opus chép tên thật vào terms.txt
+
+- Cockpit: Dann leuchtet im Cockpit eine Warnlampe auf.
+- Display: Auf dem Display des Bordcomputers steht eine Zahl, die keiner der beiden kennt.
+- Computer: Armstrong weiß nicht, ob der Computer gleich ausfällt und er abbrechen muss.
+- Teams: Hinter jedem Platz im Kontrollraum stehen weitere Teams in Nebenräumen.
+- Computerspezialist: Er ist 24 Jahre alt, Computerspezialist.
+- Landeanflug: Einmal muss Collins den Befehl für den Landeanflug weitergeben, weil die Erde Eagle nicht erreicht.
+- Computerfehler: Garman hilft ihnen nach eigener Erinnerung dabei, Computerfehler zu erfinden.
+- Code: Er kennt den Code nicht genau.
+- Ernstfall: Er denkt an den Ernstfall.
+- Computeralarm: „Ich will, dass ihr jeden möglichen Computeralarm aufschreibt, der überhaupt auftreten kann.“
+- Kilobyte: Der Bordcomputer der Mondfähre hat einen Arbeitsspeicher von rund 2000 Wörtern, etwa vier Kilobyte.
+- Handyfoto: Ein einziges Handyfoto ist heute rund tausendmal so groß.
+- Software-Team: So hat es das Software-Team am MIT unter Margaret Hamilton gebaut.
+- Computerspezialisten: Für die Computerspezialisten war dieser Alarm etwas, das eigentlich gar nicht passieren konnte.
+- Rendezvous-Radar: Das Rendezvous-Radar der Mondfähre braucht man eigentlich erst für den Rückflug zum Mutterschiff.
+- Apollo-Journal: Im Apollo-Journal der NASA, das die Landung später Sekunde für Sekunde kommentiert, steht es anders.
+- Dunseith: Ein Vorgesetzter, Lynn Dunseith, hört es sich nach der Landung an und sagt nur: „Oh mein Gott.“
+- Teamleistung: Garman glaubt, er wollte danach allen sagen, dass das Go eine Teamleistung war.
+- Team: Dann holt er Steve Bales nach vorn, für eine Auszeichnung an das ganze Team.

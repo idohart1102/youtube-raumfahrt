@@ -72,26 +72,23 @@ Tư liệu: `F05 7:15-7:45; F01 1:02-1:10` hoặc `I02`. Loại: đúng / đứn
 | ch07_3 | In Houston wird es still. Duke zählt mit.… | I17 | đúng | CAPCOM Duke tại bàn 20/07/1969 (o05) |
 | ch07_4 | Armstrong hat einen Platz gefunden. Glatt, ohne große Steine. Er lässt… | F01 36:06-36:09 | đúng | giây cuối hạ cánh |
 | ch07_5 | Das Triebwerk wirbelt Mondstaub auf.… | F01 36:09-36:12 | đúng | bụi lúc chạm (khung nhòe) |
-| ch07_6 | Garman sagt später, in diesem Moment habe er begriffen: Das ist echt.… | I08 | đúng | Garman |
-| ch07_7 | Duke meldet: dreißig Sekunden.… | F01 36:12-36:15 | đúng | giây cuối |
-| ch07_8 | Neun Sekunden danach berühren die Fühler an den Landebeinen den Boden.… | F03 13:35-13:50 | đúng | mặt đất ngay sau khi chạm (o07) |
-| ch07_9 | Das Triebwerk geht aus. Es ist 20:17 Uhr Weltzeit. In Deutschland ist … | a: thẻ giờ 20:17 UTC / 21:17 MEZ, Chủ nhật | minh họa | F05, F51 |
-| ch07_10 | Dann sagt Armstrong den Satz, den bis heute fast jeder kennt.… | F05 0:00-0:05 | đúng | MOCR (o08) |
-| ch07_11 | Duke ist so erleichtert, dass er sich verspricht.… | I17 | đúng | CAPCOM Duke 20/07/1969 (o09) |
-| ch07_12 | Armstrongs Puls liegt bei der Landung bei 150 Schlägen pro Minute. So … | F03 5:27-5:34 | đứng thay | Armstrong trong mũ (ngày phóng), lời không gán ngày |
-| ch07_13 | Doch ausruhen können sie sich nicht. Die beiden bereiten sofort einen … | F03 13:42-13:50 | đúng | ngay sau khi đáp |
-| ch07_14 | … | F01 34:14-34:30 | đúng | hạ cánh (số 13 % hiện bằng chữ nhỏ ở bước dựng nếu cần) |
-| ch07_15 | Und noch einmal wird es ernst. Nach der Landung lassen die beiden Druc… | F04 20:10-20:16; I19 | đúng | MOCR |
+| ch07_6 | Garman sagt später, in diesem Moment habe er begriffen: Das ist echt. … | I08 | đúng | Garman |
+| ch07_7 | Neun Sekunden danach berühren die Fühler an den Landebeinen den Boden.… | F03 13:35-13:50 | đúng | mặt đất ngay sau khi chạm (o07) |
+| ch07_8 | Das Triebwerk geht aus. Es ist 20:17 Uhr Weltzeit. In Deutschland ist … | a: thẻ giờ 20:17 UTC / 21:17 MEZ, Chủ nhật | minh họa | F05, F51 |
+| ch07_9 | Dann sagt Armstrong den Satz, den bis heute fast jeder kennt.… | F05 0:00-0:05 | đúng | MOCR (o08) |
+| ch07_10 | Duke ist so erleichtert, dass er sich verspricht.… | I17 | đúng | CAPCOM Duke 20/07/1969 (o09) |
+| ch07_11 | Armstrongs Puls liegt bei der Landung bei 150 Schlägen pro Minute. So … | F03 5:27-5:34 | đứng thay | Armstrong trong mũ (ngày phóng), lời không gán ngày |
+| ch07_12 | Doch ausruhen können sie sich nicht. Die beiden bereiten sofort einen … | F03 13:42-13:50 | đúng | ngay sau khi đáp |
+| ch07_13 | Und noch einmal wird es ernst. Nach der Landung lassen die beiden Dru… | F04 20:10-20:16; I19 | đúng | MOCR |
 | ch08_1 | Die Fähre steht. Aber im Kontrollzentrum will jetzt jeder wissen: Was … | F05 1:23-1:29 | đúng | MOCR |
 | ch08_2 | Am Boden weiß es zunächst niemand. Für die Computerspezialisten war di… | F04 20:10-20:16 | đúng | MOCR (không nêu tên người) |
 | ch08_3 | Die Ursache ist ein Schalter. Das Rendezvous-Radar der Mondfähre brauc… | I15 | đúng | Eagle 20/07/1969, thấy ăng-ten radar hẹn gặp; sơ đồ công tắc ngắn ở bước dựng |
 | ch08_4 | Und da liegt ein Fehler, der längst bekannt war. Radar und Computer we… | I06 | đứng thay | tầng cất cánh Eagle có ăng-ten radar (ảnh 21/07/1969); lời không gán ngày |
 | ch08_5 | Bei Apollo 11 laufen sie gegeneinander. Für den Computer sieht es so a… | I15 | đúng | Eagle 20/07/1969, cận ăng-ten radar hẹn gặp |
-| ch08_6 | … | F01 34:14-34:30 | đúng | hạ cánh (số 13 % hiện bằng chữ nhỏ ở bước dựng nếu cần) |
-| ch08_7 | Das frisst etwa 13 Prozent seiner Rechenzeit. Für Arbeit, die keiner b… | F01 34:38-34:46 | đúng | hạ cánh |
-| ch08_8 | Das Bitterste daran: Das Problem war bekannt. Bei Tests der allererste… | I25 | đúng | LM-1 chuẩn bị ở bãi phóng KSC 1967 (nơi lỗi được phát hiện, F22) |
-| ch08_9 | Wer war schuld? Nach dem Flug gab es Streit darüber, ob die Crew den S… | I24; I22 | đúng | tổ bay tập trong buồng mô phỏng LM 1969 (huấn luyện) |
-| ch08_10 | Und noch eine Geschichte hält sich bis heute. Eagle sei mit nur noch w… | a: đồng hồ nhiên liệu: 30 s tới Bingo so với còn khoảng 45 s | minh họa | F43, F45 |
+| ch08_6 | Das frisst etwa 13 Prozent seiner Rechenzeit. Für Arbeit, die keiner … | F01 34:38-34:46 | đúng | hạ cánh |
+| ch08_7 | Das Bitterste daran: Das Problem war bekannt. Bei Tests der allererste… | I25 | đúng | LM-1 chuẩn bị ở bãi phóng KSC 1967 (nơi lỗi được phát hiện, F22) |
+| ch08_8 | Wer war schuld? Nach dem Flug gab es Streit darüber, ob die Crew den S… | I24; I22 | đúng | tổ bay Apollo 11 tập trong buồng mô phỏng LM 1969 (đúng ý huấn luyện; câu không nêu tên người) |
+| ch08_9 | Und noch eine Geschichte hält sich bis heute. Eagle sei mit nur noch w… | a: đồng hồ nhiên liệu: 30 s tới Bingo so với còn khoảng 45 s | minh họa | F43, F45 |
 | ch09_1 | Bleibt die Frage nach dem Go. Hat Steve Bales die erste Mondlandung im… | I07 | đúng | Steve Bales 1969 |
 | ch09_2 | Er selbst hat das nie so erzählt. Später sagt er über Garman: „Ehrlich… | I08 | đúng | chân dung Garman |
 | ch09_3 | Und auch die Übung mit dem falschen Abbruch hat die Landung nicht alle… | I24; F01 35:18-35:26 | đúng | Armstrong mô phỏng LM; hạ cánh |

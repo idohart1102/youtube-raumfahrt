@@ -638,5 +638,69 @@
  "ch10_5|F01 31:59-32:07|đúng|dd08cec5444a": {
   "verdict": "ĐÚNG",
   "note": "Cảnh bề mặt Mặt Trăng nhìn từ tàu Apollo 11 trong lúc hạ xuống khớp với đoạn lời nhắc lại mười hai phút hạ cánh."
+ },
+ "ch07_14|F04 20:10-20:16|đúng|96d3ff0bd6dd": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh phòng điều khiển Apollo 11 phù hợp với lời kể về đội mặt đất quanh lúc Eagle hạ cánh, dù ba khung hình chưa xác nhận đúng lúc đường nhiên liệu bị tắc. [Tư liệu NASA](https://images.nasa.gov/details/KSC-19940705-MH-NAS01-0001-Apollo_11_25th_Historical_Footage_and_Broll-B_0905)"
+ },
+ "ch07_14|I19|đúng|96d3ff0bd6dd": {
+  "verdict": "ĐÚNG",
+  "note": "David Scott ngồi tại bàn điều khiển ở Houston ngày Apollo 11 hạ cánh, đúng bối cảnh đội mặt đất đang theo dõi Eagle. [Kho ảnh NASA](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/images11.html#:~:text=S69-39590)"
+ },
+ "ch08_6|F01 34:38-34:46|đúng|66a9587b7273": {
+  "verdict": "ĐÚNG",
+  "note": "Phim 16 mm quay bề mặt Mặt Trăng qua cửa sổ Eagle đúng pha tiếp cận hạ cánh mà lời dẫn đang kể. [Kho phim NASA](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/video11.html)"
+ },
+ "ch08_7|I25|đúng|60012e37e639": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Ảnh cho thấy công nhân lắp chóp mũi cho Apollo 5 tại bệ phóng, nên tránh lời dẫn khiến người xem tưởng đây là phép thử LM-1 đã phát hiện lỗi. [Kho ảnh NASA](https://www.nasa.gov/gallery/apollo-5/)"
+ },
+ "ch08_8|I24|đúng|c9cb94ec8105": {
+  "verdict": "SAI",
+  "note": "Theo v3, nếu ảnh phủ cả câu nêu đích danh Paul Fjeld thì dễ gán nhầm danh tính, nên đặt cảnh Armstrong trong buồng mô phỏng vào câu nói về huấn luyện tổ bay. [Ảnh NASA](https://nasa.getarchive.net/media/crew-training-apollo-xi-ksc-6d0e2d)"
+ },
+ "ch08_8|I22|đúng|c9cb94ec8105": {
+  "verdict": "SAI",
+  "note": "Theo v3, cảnh Armstrong thao tác trong buồng mô phỏng dễ bị hiểu nhầm khi lời đang giới thiệu Paul Fjeld, nên dùng từ câu nói về cách tổ bay được huấn luyện. [Ảnh NASA](https://www.nasa.gov/image-article/moon-bound-apollo-11-neil-armstrong-lunar-module-simulator/)"
+ },
+ "ch08_8|I24|đúng|cf9e9138eb54": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh Armstrong trong buồng mô phỏng mô-đun Mặt Trăng của Apollo 11 phù hợp với phần lời kể về quá trình huấn luyện tổ bay."
+ },
+ "ch08_8|I22|đúng|cf9e9138eb54": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh Armstrong thao tác trong buồng mô phỏng mô-đun Mặt Trăng của Apollo 11 minh họa đúng giai đoạn huấn luyện mà lời nhắc tới."
+ },
+ "ch07_6|I08|đúng|2a1a76d6690c": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Ảnh đúng là Jack Garman nhận bằng khen từ Chris Kraft, nên chỉ dùng cho phần hồi tưởng của Garman và tránh giữ ảnh sang câu Duke báo còn 30 giây. [NASA](https://www.nasa.gov/image-article/apollo-era-hero-john-jack-garman-dies/)"
+ },
+ "ch07_7|F03 13:35-13:50|đúng|28652c9ebaf1": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Cảnh cho thấy bóng Eagle trên bề mặt sau khi đáp, nên tránh gán hình này cho đúng giây các que cảm biến chạm đất. [Bản chép phim HQ-194](https://www.archives.gov/files/social-media/transcripts/transcript-eagle-has-landed-1969-45017.pdf#page=3)"
+ },
+ "ch07_9|F05 0:00-0:05|đúng|4f61a134b2f7": {
+  "verdict": "ĐÚNG",
+  "note": "Toàn cảnh phòng điều khiển là góc nhìn từ mặt đất phù hợp khi dẫn vào câu báo hạ cánh của Armstrong."
+ },
+ "ch07_10|I17|đúng|5d9255abc92e": {
+  "verdict": "ĐÚNG",
+  "note": "Charlie Duke ở tiền cảnh tại bàn liên lạc của Mission Control trong giai đoạn Apollo 11 hạ cánh. [NASA](https://www.nasa.gov/image-article/spacecraft-communicators-mission-control/)"
+ },
+ "ch07_11|F03 5:27-5:34|đứng thay|ac2079f6144f": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Cận cảnh đội mũ thuộc phần chuẩn bị trước chuyến bay, nên tránh để người xem hiểu đây là hình Armstrong lúc hạ cánh với nhịp tim 150. [Bản chép phim HQ-194](https://www.archives.gov/files/social-media/transcripts/transcript-eagle-has-landed-1969-45017.pdf#page=2)"
+ },
+ "ch07_12|F03 13:42-13:50|đúng|607c9bf228b4": {
+  "verdict": "ĐÚNG",
+  "note": "Bóng của chính tàu Eagle trên bề mặt sau khi đáp phù hợp với đoạn tổ bay và Houston kiểm tra xem tàu có thể ở lại hay không. [Nhật ký Apollo 11 của NASA](https://nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.postland.html)"
+ },
+ "ch07_13|F04 20:10-20:16|đúng|96d3ff0bd6dd": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Cận cảnh các điều phối viên nằm trong phần Eagle đang xuống, nên tránh giới thiệu đây là phản ứng của họ trước sự cố áp suất sau khi đáp. [Tư liệu Apollo 11](https://commons.wikimedia.org/wiki/File%3AApollo_11_25th_Anniversary_%22B%22_Roll_Footage_%28KSC-19690716-MH-NAS01-0001-Apollo_11_Historical_Footage_and_Broll-DVC_1560%29.webm)"
+ },
+ "ch07_13|I19|đúng|96d3ff0bd6dd": {
+  "verdict": "ĐÚNG",
+  "note": "David Scott ngồi tại bàn điều khiển trong ngày Apollo 11 hạ cánh, phù hợp làm hình nền cho phần kể về nhóm theo dõi dưới mặt đất. [Ảnh NASA S69-39590](https://commons.wikimedia.org/wiki/File:Apollo_11_David_Scott_in_Mission_Control.jpg)"
  }
 }

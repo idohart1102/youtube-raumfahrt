@@ -44,7 +44,6 @@ terms:
   Haise: {say: Hays, src: "bài thử giọng 2026-12-04"}
   Swigert: {say: Swaigert, src: "bài thử giọng 2026-12-04"}
   Lovell: {say: null, src: "bài thử giọng 2026-12-04, E001 qc-voice ĐẠT"}
-  Gene Kranz: {say: null, src: "bài thử giọng 2026-12-04"}
   Saturn V: {say: Saturn Fünf, src: "E001 qc-voice ĐẠT"}
   NASA: {say: null, src: "E001, E002 qc-voice ĐẠT"}
   USA: {say: U-S-A, src: "E001 qc-voice ĐẠT"}
@@ -63,3 +62,42 @@ terms:
   Astana: {say: Astanah, src: E002 thử tên lượt 4 (qc-lexicon)}
   Washington: {say: null, src: E002 thử tên lượt 4 (qc-lexicon)}
   London: {say: null, src: E002 thử tên lượt 4 (qc-lexicon)}
+  Apollo 11: {say: null, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Eagle: {say: Iegel, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Neil Armstrong: {say: Niel Armstrong, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Zwölfhundertzwei: {say: null, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Trench: {say: Trentsch, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Guidance Officer: {say: Gaidenss Offisser, src: E005 thử tên lượt 1 (qc-lexicon)}
+  GUIDO: {say: Gaido, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Ottumwa: {say: Ottamwa, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Garman: {say: Garmen, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Capcom: {say: Käpp-Komm, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Charlie Duke: {say: Tschaarli Djuk, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Duke: {say: Djuk, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Kennedy Space Center: {say: null, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Saturn fünf: {say: null, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Collins: {say: Kollins, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Columbia: {say: Kolumbia, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Richard Koos: {say: Ritschard Kuhs, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Koos: {say: Kuhs, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Margaret Hamilton: {say: Margret Hämilton, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Garmans: {say: Garmens, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Zwölfhunderteins: {say: null, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Armstrongs: {say: Armstrongs, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Dukes: {say: Djuks, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Los Angeles: {say: null, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Richard Nixon: {say: Ritschard Nixen, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Nixon: {say: Nixen, src: E005 thử tên lượt 1 (qc-lexicon)}
+  26-Jährigen: {say: null, src: E005 thử tên lượt 1 (qc-lexicon)}
+  Buzz Aldrin: {say: Buzz Olldrin, src: E005 thử tên lượt 2 (qc-lexicon)}
+  Aldrin: {say: Olldrin, src: E005 thử tên lượt 2 (qc-lexicon)}
+  Steve Bales: {say: Steve Behls, src: E005 thử tên lượt 2 (qc-lexicon)}
+  Bales: {say: Behls, src: E005 thử tên lượt 2 (qc-lexicon)}
+  Iowa: {say: Aiowa, src: E005 thử tên lượt 2 (qc-lexicon)}
+  Jack Garman: {say: Jack Garmen, src: E005 thử tên lượt 2 (qc-lexicon)}
+  West Crater: {say: West Krehter, src: E005 thử tên lượt 2 (qc-lexicon)}
+  Paul Fjeld: {say: Paul Fjeld, src: E005 thử tên lượt 2 (qc-lexicon)}
+  Lynn Dunseith: {say: Linn Danssies, src: E005 thử tên lượt 2 (qc-lexicon)}
+  Same type: {say: Ssehm taip, src: E005 thử tên lượt 3 (qc-lexicon)}
+  Same Type: {say: Ssehm Taip, src: E005 thử tên lượt 3 (qc-lexicon)}
+  Gene Kranz: {say: Djihn Kranz, src: E005 thử tên lượt 5 (qc-lexicon)}

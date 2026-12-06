@@ -214,3 +214,6 @@
 {"ts": "2026-12-06T14:28:57", "model": "gpt-6.2-sol", "mode": "coverage", "n": 1}
 {"ts": "2026-12-06T14:35:26", "model": "gpt-6.2-sol", "mode": "coverage", "n": 8}
 {"ts": "2026-12-06T14:35:41", "model": "gpt-6.2-sol", "mode": "coverage", "n": 2}
+{"ts": "2026-12-06T15:09:48", "model": "gpt-6.2-sol", "mode": "coverage", "n": 6}
+{"ts": "2026-12-06T15:14:13", "model": "gpt-6.2-sol", "mode": "coverage", "n": 2}
+{"ts": "2026-12-06T15:28:20", "model": "gpt-6.2-sol", "mode": "coverage", "n": 8}

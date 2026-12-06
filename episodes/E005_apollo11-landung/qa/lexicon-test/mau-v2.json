@@ -1,0 +1,101 @@
+[
+ {
+  "n": 1,
+  "term": "Buzz Aldrin",
+  "sentence": "Zwei Männer stehen darin, Neil Armstrong und Buzz Aldrin.",
+  "sent_to_tts": "Zwei Männer stehen darin, Niel Armstrong und Buzz Olldrin.",
+  "lexicon": "Buzz Olldrin",
+  "start": 0.0,
+  "end": 4.6
+ },
+ {
+  "n": 2,
+  "term": "Aldrin",
+  "sentence": "Zwei Männer stehen darin, Neil Armstrong und Buzz Aldrin.",
+  "sent_to_tts": "Zwei Männer stehen darin, Niel Armstrong und Buzz Olldrin.",
+  "lexicon": "Olldrin",
+  "start": 5.8,
+  "end": 10.3
+ },
+ {
+  "n": 3,
+  "term": "Steve Bales",
+  "sentence": "Er heißt Steve Bales.",
+  "sent_to_tts": "Er heißt Steve Behls.",
+  "lexicon": "Steve Behls",
+  "start": 11.5,
+  "end": 13.7
+ },
+ {
+  "n": 4,
+  "term": "Bales",
+  "sentence": "Er heißt Steve Bales.",
+  "sent_to_tts": "Er heißt Steve Behls.",
+  "lexicon": "Behls",
+  "start": 14.9,
+  "end": 17.0
+ },
+ {
+  "n": 5,
+  "term": "Iowa",
+  "sentence": "Geboren im Oktober 1942 in Ottumwa, Iowa.",
+  "sent_to_tts": "Geboren im Oktober 1942 in Ottamwa, Aiowa.",
+  "lexicon": "Aiowa",
+  "start": 18.2,
+  "end": 23.2
+ },
+ {
+  "n": 6,
+  "term": "Jack Garman",
+  "sentence": "Einer dieser Helfer heißt Jack Garman.",
+  "sent_to_tts": "Einer dieser Helfer heißt Jack Garmen.",
+  "lexicon": "Jack Garmen",
+  "start": 24.4,
+  "end": 26.9
+ },
+ {
+  "n": 7,
+  "term": "Same type",
+  "sentence": "Garman ruft über die Sprechleitung: „Same type!“",
+  "sent_to_tts": "Garmen ruft über die Sprechleitung: „Sehm taip!“",
+  "lexicon": "Sehm taip",
+  "start": 28.1,
+  "end": 32.2
+ },
+ {
+  "n": 8,
+  "term": "West Crater",
+  "sentence": "In der Ausbildung haben sie ihn West Crater genannt.",
+  "sent_to_tts": "In der Ausbildung haben sie ihn West Krehter genannt.",
+  "lexicon": "West Krehter",
+  "start": 33.4,
+  "end": 36.8
+ },
+ {
+  "n": 9,
+  "term": "Paul Fjeld",
+  "sentence": "Paul Fjeld, der die Landung später für das Apollo-Journal der NASA Sekunde für Sekunde kommentiert hat, sieht es anders.",
+  "sent_to_tts": "Paul Fjeld, der die Landung später für das Apollo-Journal der NASA Sekunde für Sekunde kommentiert hat, sieht es anders.",
+  "lexicon": "Paul Fjeld",
+  "start": 38.0,
+  "end": 45.9
+ },
+ {
+  "n": 10,
+  "term": "Lynn Dunseith",
+  "sentence": "Ein Vorgesetzter, Lynn Dunseith, hört es sich nach der Landung an und sagt nur: „Oh mein Gott.“",
+  "sent_to_tts": "Ein Vorgesetzter, Linn Danssies, hört es sich nach der Landung an und sagt nur: „Oh mein Gott.“",
+  "lexicon": "Linn Danssies",
+  "start": 47.1,
+  "end": 53.4
+ },
+ {
+  "n": 11,
+  "term": "Same Type",
+  "sentence": "Same Type",
+  "sent_to_tts": "Sehm Taip",
+  "lexicon": "Sehm Taip",
+  "start": 54.6,
+  "end": 56.4
+ }
+]
