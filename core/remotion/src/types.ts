@@ -48,10 +48,12 @@ export type IllusEl = {
   color?: string; fill?: string; width?: number; dashed?: boolean; grow?: boolean;
 };
 export type IllusLayer = {src: string; x: number; y: number; w: number; h?: number; depth?: number; pan?: number};
+export type Unify = {tint?: string; tintOpacity?: number; blend?: string; grain?: number}; // [optin] lớp phủ đồng bộ sa bàn (components/Unify.tsx)
 export type Illus = {
   method: 'a' | 'b' | 'c' | 'd';
   items?: IllusEl[];
   layers?: IllusLayer[];
+  under?: IllusLayer[]; // [optin] lớp PNG nền, vẽ DƯỚI SVG (edl.json layers[].role: "bg"); layers vẽ trên SVG như cũ (role "subject")
   camera?: {from?: {x?: number; y?: number; s?: number; tilt?: number}; to?: {x?: number; y?: number; s?: number; tilt?: number}};
 };
 
@@ -71,6 +73,7 @@ export type Scene = {
   illus?: Illus; // kind 'illus' (components/Illus.tsx)
   fadeIn?: number; // giây, mặc định 0 (cắt thẳng)
   push?: boolean; // clip: máy đẩy chậm 1,03 → 1,06 (mặc định đứng yên 1,03; chỉ cảnh ≥ 6 s, rà "khuôn mẫu" 2026-12-06 M4)
+  unify?: Unify | false; // [optin] ghi đè lớp phủ đồng bộ của tập cho cảnh này; false = tắt
   modern?: boolean; // nguồn từ năm doc_look.modern_from (1990) hoặc mô phỏng: không lọc màu, không viền tối, không hạt phim (M5)
 };
 
@@ -98,5 +101,6 @@ export type Episode = {
   sources?: {start: number; dur: number; lines: string[]}; // màn hình nguồn cuối tập
   endscreen: {start: number}; // 15-20 giây cuối: vùng trống, không chữ (hiến pháp Điều 7a)
   grain?: number; // độ hạt phim 0..0,12, mặc định 0,06
+  unify?: Unify | null; // [optin] lớp phủ đồng bộ (màu + hạt) cho cảnh sa bàn/minh họa và thẻ chữ trên chúng (luật sa bàn, từ E005)
   logo?: {start: number; end: number; hide: [number, number][]; boost?: [number, number][]} | null; // [logo] lúc hiện/ẩn logo góc (core/scripts/logo.py); null = tắt (E001, cờ tắt)
 };

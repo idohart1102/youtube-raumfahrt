@@ -163,7 +163,7 @@ check('7b doctor.py --strict chạy trọn, mã thoát 0', r.returncode == 0, (r
 # (8) render_concurrency không vào băm
 rsrc = (REPO / 'core' / 'scripts' / 'render.py').read_text(encoding='utf-8')
 check('8 concurrency chỉ thêm vào job khi render, không vào opts băm', "rz.render_concurrency()" in rsrc
-      and "sig = rz.sha(rel(s, f0), rel(over, f0), ash, code, epi.get('skin'), epi.get('grain'), opts, f1 - f0)" in rsrc)
+      and "sig = rz.sha(rel(s, f0), rel(over, f0), ash, code, epi.get('skin'), epi.get('grain'), opts, f1 - f0, *opt)" in rsrc)  # *opt: lớp chọn bật của luật sa bàn, rỗng ở cảnh không dùng
 
 print(f'\n{len(OK)}/{len(OK) + len(BAD)} ĐẠT' + (f'; trượt: {BAD}' if BAD else ''))
 sys.exit(1 if BAD else 0)

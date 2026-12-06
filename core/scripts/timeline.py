@@ -8,6 +8,9 @@ Ghi:
   build/cuts.json         danh sách cắt clip cho prep_assets.py
   goi-dang/de.srt         phụ đề CC tiếng Đức (lời đọc + phụ đề tiếng gốc)
   goi-dang/chapters.txt   mốc chương cho mô tả video
+  build/scene_ids.json    id cảnh đã từng dùng (không cấp lại)
+Id cảnh ổn định (scene_ids.py, sổ lỗi 74): cảnh không đổi giữ id của lần dựng trước dù edl.json sinh lại đánh số khác;
+id đổi thì edl.json được ghi lại với id ổn định. --raw-ids: dùng id như edl.json (hành vi cũ).
 
 Cú pháp mốc "at" trong edl.json:
   "ch01_2:Knall"        đầu từ đầu tiên trong đoạn ch01_2 bắt đầu bằng "Knall" (không phân biệt hoa thường)
@@ -26,6 +29,7 @@ import sys
 
 import logo
 import rz
+import scene_ids
 
 T = rz.CFG['timeline']
 FPS = rz.CFG['render']['fps']
@@ -234,14 +238,29 @@ def _depth(il: dict) -> bool:
     """Minh họa có chiều sâu (luật sa bàn trước 2:00): máy quay nghiêng, hoặc >= 2 lớp PNG khác độ sâu (parallax)."""
     cam = il.get('camera') or {}
     tilt = max(abs((cam.get('from') or {}).get('tilt', 0) or 0), abs((cam.get('to') or {}).get('tilt', 0) or 0))
-    depths = {ly.get('depth', 0) for ly in il.get('layers', [])}
+    depths = {ly.get('depth', 0) for ly in il.get('layers', []) + il.get('under', [])}
     return tilt >= 8 or len(depths) >= 2 or il.get('method') == 'd'
+
+
+def unify_cfg(ep, plan: dict):
+    """Lớp phủ đồng bộ (màu + hạt) cho sa bàn, đồ thị và thẻ chữ trên chúng (luật sa bàn mục 5, Sếp chốt 2026-12-06).
+    Thứ tự: edl.json `unify` (theo tập) > status.yaml `unify` > config sabaan_assets.unify từ tập sabaan_assets.from (E005).
+    false ở edl/status = tắt. Tập trước E005 (E003-E004, core cũ) mặc định tắt: hình cảnh đã đạt không đổi."""
+    K = rz.CFG.get('sabaan_assets') or {}
+    for src in (plan, rz.status(ep)):
+        if 'unify' in (src or {}):
+            v = src['unify']
+            return ({**(K.get('unify') or {}), **v} if isinstance(v, dict) else None) if v else None
+    if rz.ep_num(ep) >= int(K.get('from', 10 ** 6)) and K.get('unify'):
+        return dict(K['unify'])
+    return None
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('episode')
     ap.add_argument('--accept-segments', action='store_true', help='đã soát lại mốc sau khi đoạn giọng đổi số')
+    ap.add_argument('--raw-ids', action='store_true', help='dùng id như edl.json, không ghép id ổn định với lần dựng trước')
     a = ap.parse_args()
     ep = rz.episode_dir(a.episode)
     rz.guard(ep)
@@ -282,6 +301,8 @@ def main():
             errors.append(f"{s['id']}: dài {en - st:.2f} s (mốc không tăng dần hoặc quá ngắn)")
         kind = s['kind']
         out = {'id': s['id'], 'ch': s.get('ch') or '', 'start': round(st, 3), 'end': round(en, 3), 'kind': kind}
+        if 'unify' in s:  # lớp phủ đồng bộ theo cảnh (luật sa bàn): {tint, tintOpacity, blend, grain} ghi đè của tập, false = tắt
+            out['unify'] = s['unify']
         for k in ('motion', 'caption', 'fadeIn', 'anchor'):  # anchor {x,y} 0..1: vị trí khung ảnh tĩnh (giữ mặt người, plan_lint)
             if k in s:
                 out[k] = s[k]
@@ -343,8 +364,17 @@ def main():
         elif kind == 'illus':  # minh họa (craft-playbook.md B.4): mốc 'at' của phần tử neo theo lời như sa bàn
             il = s.get('illus') or {}
             items = [{**it, 'at': A(it['at'], s['id'])} if 'at' in it else dict(it) for it in il.get('items', [])]
-            layers = [{**{k: v for k, v in ly.items() if k != 'img'}, 'src': f"img/{ly['img']}.png"} for ly in il.get('layers', [])]
-            out['illus'] = {'method': il.get('method', 'a'), 'items': items, 'layers': layers, 'camera': il.get('camera') or {}}
+            layers = [{**{k: v for k, v in ly.items() if k not in ('img', 'role')}, 'src': f"img/{ly['img']}.png"} for ly in il.get('layers', [])]
+            out['illus'] = {'method': il.get('method', 'a'), 'items': items, 'camera': il.get('camera') or {},
+                            # thứ tự lớp (luật sa bàn, MrBeast giao 2026-12-06): role "bg" = nền dưới SVG (nhãn, mũi tên, quỹ đạo nằm
+                            # trên), role "subject" hoặc không khai = trên SVG như cũ. Chỉ thêm khóa 'under' khi có lớp nền (băm cũ giữ).
+                            'layers': [ly for ly, r in zip(layers, il.get('layers', [])) if r.get('role', 'subject') != 'bg']}
+            under = [ly for ly, r in zip(layers, il.get('layers', [])) if r.get('role') == 'bg']
+            if under:
+                out['illus']['under'] = under
+            bad = sorted({str(r.get('role')) for r in il.get('layers', []) if r.get('role') not in (None, 'bg', 'subject')})
+            if bad:
+                errors.append(f"{s['id']}: illus.layers role {', '.join(bad)} không hợp lệ (bg | subject)")
         if label:
             out['label'] = label
         # ngữ cảnh cho người soi hình: lời đang đọc và năm của sự kiện
@@ -363,6 +393,16 @@ def main():
     for s in scenes:
         if not s['ch']:
             s['ch'] = [c for c in chs if c['start'] <= s['start'] + 0.01][-1]['id'] if any(c['start'] <= s['start'] + 0.01 for c in chs) else chs[0]['id']
+
+    # id cảnh ổn định (sổ lỗi 74): cảnh không đổi giữ id của lần dựng trước, nên giữ duyệt ảnh ghép và lượt trượt
+    ren, kept, fresh = scene_ids.stabilize(ep, plan, scenes, cuts, keep_raw=a.raw_ids)
+    if ren:
+        rz.save_json(ep / 'edl.json', plan)
+        print(f'id ổn định: {len(ren)} cảnh đổi id trong edl.json theo lần dựng trước: '
+              + ', '.join(f'{k}→{v}' for k, v in list(ren.items())[:40]) + (' …' if len(ren) > 40 else ''))
+    if kept:
+        print(f'id ổn định: giữ {kept} cảnh của lần dựng trước, {fresh} cảnh mới hoặc không ghép được')
+    scene_ids.save_seen(ep, scenes)
 
     cards = [{**{k: v for k, v in c.items() if k != 'at'}, 'at': A(c['at'], 'card')} for c in plan.get('cards', [])]
     quotes = [{**{k: v for k, v in q.items() if k != 'at'}, 'start': A(q['at'], 'quote')} for q in plan.get('quotes', [])]
@@ -389,6 +429,9 @@ def main():
         'sources': None if rz.pace(ep) else {'start': sources_start, 'dur': T['sources_dur'], 'lines': src_lines},
         'endscreen': {'start': end_start}, 'grain': plan.get('grain', 0.06),
     }
+    uni = unify_cfg(ep, plan)
+    if uni:
+        episode['unify'] = uni  # chỉ thêm khóa khi bật: tập khóa core cũ / tắt giữ nguyên episode.json và băm cảnh
 
     # ---- âm thanh ----
     music = []

@@ -21,6 +21,9 @@ Cập nhật: 2026-12-04. Kênh có kiếm tiền, nên mọi nguồn được x
 | **YouTube Audio Library** (loại "Attribution not required") | Nhạc nền, hiệu ứng | YouTube Studio > Audio Library | Nguồn nhạc duy nhất YouTube cam kết không bị Content ID. Chỉ dùng trên YouTube |
 | **Freesound CC0** | Tiếng nền, hiệu ứng | Lọc theo giấy phép | |
 
+- **Mô hình 3D chính thức của NASA** (NASA 3D Resources, `science.nasa.gov/3d-resources`; kho GitHub `nasa/NASA-3D-Resources`): miễn phí, dùng theo hướng dẫn hình ảnh NASA (không dùng logo NASA, không ngụ ý NASA bảo trợ). Dùng để chụp ra PNG nền trong cho sa bàn khi không có ảnh thật cắt được (luật dựng sa bàn, sổ tay B.5 mục 2b). Khai ở `footage.yaml` với `nasa3d: true`, `url`, `license`, góc chụp. Kiểm từng mô hình xem có ghi chú bên thứ ba không.
+- **Ảnh thật cắt nền cho sa bàn** (sổ tay B.5): khai ở `footage.yaml` với `cutout: true`, `from` (mã ảnh gốc), `url`, `license`. Ảnh CC đã cắt/chỉnh ghi công trong mô tả kèm "bearbeitet".
+
 ## Tầng B: dùng được, phải ghi tên hoặc kiểm từng file
 | Nguồn | Điều kiện |
 |---|---|

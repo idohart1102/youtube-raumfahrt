@@ -1,9 +1,11 @@
 """Bước 4c (máy, 0 token Claude): chuẩn bị thư mục public cho Remotion từ build/cuts.json và build/episode.json.
 
   .venv/bin/python core/scripts/prep_assets.py E001 [--jobs 4]
-- Cắt từng clip đúng độ dài cảnh: bỏ viền đen (dò một lần mỗi nguồn ở cảnh sáng `crop_at`), phóng kín 1920x1080,
+- Cắt từng clip đúng độ dài cảnh: bỏ viền đen (dò một lần mỗi nguồn ở cảnh sáng `crop_at` và ở chính đoạn cảnh; cả phim 4:3
+  đóng trong khung 16:9, sổ lỗi 76; crop tay trong footage.yaml thắng dò máy), phóng kín 1920x1080,
   30 fps, không tiếng, H.264 crf 16. Cache theo (nguồn, mốc vào, độ dài, crop, tốc độ): cảnh không đổi thì không cắt lại.
 - Chép ảnh tĩnh (footage.yaml) và ảnh AI (media/img/<id>.png) vào build/public/img/.
+- Luật sa bàn (Sếp chốt 2026-12-06): kiểm mép cắt mọi PNG lớp/vật sa bàn, minh họa (check_cutout.py → qa/cutout.json); chặn từ E005.
 - Nối tắt font của bộ mẫu vào build/public/fonts.
 - Báo khung đen và đoạn đứng hình trong clip (blackdetect, freezedetect) vào qa/asset_flags.md cho người soi hình.
 - Bộ máy bản 5: soi 0,6 giây đầu và cuối mỗi clip (checks.edges): khung gần trắng, nhảy sáng (mối nối, cháy phim), khung đen,
@@ -22,27 +24,77 @@ from pathlib import Path
 import rz
 
 
-def cropdetect(src: Path, at: float) -> str:
-    """Dò viền đen/xám của phim 4:3 (sổ lỗi 33, 35). Nguồn 16:9 trở lên (mô phỏng SVS nền vũ trụ đen) không dò: cropdetect cắt nhầm
-    nền đen. Ngưỡng 60 để thấy viền xám của phim JSC. Kết quả cắt quá 25% chiều nào thì bỏ (dò sai ở cảnh tối)."""
+def _probe(src: Path):
     r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,sample_aspect_ratio',
                         '-of', 'csv=p=0', str(src)], capture_output=True, text=True).stdout.strip().split(',')
     try:
         w, h = int(r[0]), int(r[1])
         sar = [int(x) for x in r[2].split(':')] if len(r) > 2 and ':' in r[2] and r[2] != '0:1' else [1, 1]
-        if w * sar[0] / (h * sar[1]) >= 1.7:
-            return 'iw:ih:0:0'
+        return w, h, w * sar[0] / (h * sar[1])
     except (ValueError, IndexError, ZeroDivisionError):
-        w = h = 0
-    out = subprocess.run(['ffmpeg', '-nostdin', '-ss', str(at), '-t', '3', '-i', str(src), '-vf', 'cropdetect=60:2:0',
+        return 0, 0, 0.0
+
+
+def _detect(src: Path, at: float, dur: float = 3.0):
+    out = subprocess.run(['ffmpeg', '-nostdin', '-ss', f'{max(0.0, at):.2f}', '-t', f'{dur:.2f}', '-i', str(src), '-vf', 'cropdetect=60:2:0',
                           '-f', 'null', '-'], capture_output=True, text=True).stderr
     crops = [l.split('crop=')[-1].strip() for l in out.splitlines() if 'crop=' in l]
-    if not crops:
-        return 'iw:ih:0:0'
-    m = re.match(r'(\d+):(\d+):', crops[-1])
-    if m and w and h and (int(m.group(1)) < 0.75 * w or int(m.group(2)) < 0.75 * h):
-        return 'iw:ih:0:0'
-    return crops[-1]
+    m = re.match(r'(\d+):(\d+):(\d+):(\d+)$', crops[-1]) if crops else None
+    return tuple(map(int, m.groups())) if m else None
+
+
+FULL = 'iw:ih:0:0'
+WIDE = 1.7     # khung từ 16:9: chỉ nhận viền dạng pillarbox/letterbox, đều hai bên, giống nhau ở mọi mẫu
+BAR_MAX = 0.30  # dải viền tối đa mỗi chiều (4:3 trong 16:9 là 25%)
+
+
+def cropdetect(src: Path, at: float, span=None) -> str:
+    """Dò viền đen/xám (sổ lỗi 33, 35, 76). Ngưỡng 60 để thấy viền xám của phim JSC. Crop tay trong footage.yaml (crop, no_crop)
+    luôn được ưu tiên ở main(), hàm này chỉ chạy khi không khai tay.
+    - Khung hẹp (< 1,7, vd phim 4:3): dò ở mốc at như cũ; cắt quá 25% chiều nào thì bỏ (dò sai ở cảnh tối).
+    - Khung rộng (≥ 1,7): trước đây không dò để khỏi cắt nhầm nền vũ trụ đen của mô phỏng SVS, nên phim 4:3 đóng sẵn trong khung
+      16:9 lọt 2 dải đen dọc vào video (E003 sổ lỗi 73). Nay luôn dò, ở 3 mẫu (at và 2 điểm trong span hoặc 20%/80% nguồn), lấy khung
+      rộng nhất, và chỉ nhận khi là viền thật: pillarbox (đủ cao, hụt ngang) hoặc letterbox (đủ ngang, hụt dọc), không cả hai,
+      dải hai bên đều nhau, mỗi dải ≤ 30%, các mẫu lệch nhau ≤ 3%. Nền vũ trụ đen có vật thể chuyển động không thỏa: không cắt."""
+    w, h, dar = _probe(src)
+    if dar < WIDE or not w:
+        c = _detect(src, at)
+        if not c:
+            return FULL
+        if w and h and (c[0] < 0.75 * w or c[1] < 0.75 * h):
+            return FULL
+        return '%d:%d:%d:%d' % c
+    if span:
+        a, b = float(span[0]), float(span[1])
+        pts = [at, a + (b - a) * 0.15, a + (b - a) * 0.7]
+        win = max(0.5, min(3.0, (b - a) / 3))
+    else:
+        d = rz.duration(src) or 0.0
+        pts = [at, d * 0.2, d * 0.8]
+        win = 3.0
+    got = [_detect(src, t, win) for t in pts]
+    got = [c for c in got if c]
+    if not got:
+        return FULL
+    cw, ch, cx, cy = max(got, key=lambda c: c[0] * c[1])  # khung rộng nhất: mẫu nào có hình chạm mép thì không cắt mép đó
+    if any(abs(c[0] - cw) > 0.03 * w or abs(c[1] - ch) > 0.03 * h for c in got):
+        return FULL  # mẫu không giống nhau: hình tối thay đổi, không phải viền cố định
+    pillar = ch >= 0.98 * h and cw < 0.97 * w
+    letter = cw >= 0.98 * w and ch < 0.97 * h
+    if not (pillar or letter):
+        return FULL
+    if pillar and (cw < (1 - 2 * BAR_MAX) * w or abs(cx - (w - cw - cx)) > 0.02 * w + 4):
+        return FULL
+    if letter and (ch < (1 - 2 * BAR_MAX) * h or abs(cy - (h - ch - cy)) > 0.02 * h + 4):
+        return FULL
+    return (f'{cw}:{h}:{cx}:0' if pillar else f'{w}:{ch}:0:{cy}')
+
+
+def source_crop(f: dict, src: Path, at: float) -> str:
+    """Khung cắt của nguồn: khai tay trong footage.yaml (no_crop, crop) luôn thắng dò máy."""
+    if f.get('no_crop'):
+        return FULL
+    return f.get('crop') or cropdetect(src, float(at))
 
 
 def tighter(a: str, b: str) -> str:
@@ -100,29 +152,44 @@ def main():
     cuts = rz.load_json(b / 'cuts.json', [])
     crops_p = b / 'crops.json'
     crops = rz.load_json(crops_p, {})
+    # sổ lỗi 76: kết quả "không cắt" lưu trước bản dò khung rộng (nguồn ≥ 1,7 không được dò) phải dò lại một lần
+    rechk = set(crops.get('_rechecked_v76') or [])
+
+    def need(k, manual=False):
+        if k not in crops:
+            rechk.add(k)
+            return True
+        if crops[k] == FULL and not manual and k not in rechk:
+            rechk.add(k)
+            return True
+        return False
+
     for c in cuts:
         f = foot[c['src']]
         src = ep / f['file']
         if not src.exists():
             raise SystemExit(f"thiếu file nguồn {src} ({c['src']})")
         key = f"{c['src']}@{f.get('crop_at')}"
-        if key not in crops:
+        manual = bool(f.get('no_crop') or f.get('crop'))
+        if need(key, manual) or (manual and crops[key] != source_crop(f, src, 0)):  # khai tay đổi thì theo khai tay
             at = f.get('crop_at') if f.get('crop_at') is not None else max(0.0, rz.duration(src) / 2)
-            crops[key] = 'iw:ih:0:0' if f.get('no_crop') else (f.get('crop') or cropdetect(src, float(at)))
+            crops[key] = source_crop(f, src, at)
         # dò thêm ở chính đoạn cảnh (N1); khai crop tay hoặc no_crop thì giữ như khai
-        if not f.get('no_crop') and not f.get('crop'):
+        if not manual:
             ck = f"{c['src']}@cut{float(c['in']):.2f}"
-            if ck not in crops:
-                here = cropdetect(src, sum(rz.src_span(c)) / 2)  # giữa khoảng nguồn in..in+dur×speed
+            if need(ck):
+                here = cropdetect(src, sum(rz.src_span(c)) / 2, span=rz.src_span(c))  # giữa khoảng nguồn in..in+dur×speed
                 base = crops[key]
                 both = tighter(base, here) if 'iw' not in here else base
                 crops[ck] = inset(both) if 'iw' not in both else both
+    crops['_rechecked_v76'] = sorted(rechk)
     rz.save_json(crops_p, crops)
 
     def cut(c):
         f = foot[c['src']]
         src = ep / f['file']
-        crop = crops.get(f"{c['src']}@cut{float(c['in']):.2f}") or crops[f"{c['src']}@{f.get('crop_at')}"]
+        manual = f.get('no_crop') or f.get('crop')  # khai tay thắng cả bản dò theo đoạn cảnh đã lưu trước đó
+        crop = (None if manual else crops.get(f"{c['src']}@cut{float(c['in']):.2f}")) or crops[f"{c['src']}@{f.get('crop_at')}"]
         h = rz.sha(str(src), src.stat().st_size, c['in'], c['dur'], crop, c.get('speed', 1.0))
         out = pub / 'clips' / f"{c['id']}.mp4"
         meta = pub / 'clips' / f"{c['id']}.json"
@@ -153,7 +220,7 @@ def main():
             need_img.add(s['src'])
         for it in (s.get('sabaan') or {}).get('items', []):
             need_img.add(it['src'])
-        for ly in (s.get('illus') or {}).get('layers', []):  # lớp ảnh của cảnh minh họa (cách b/c), E002 dựng lại 2026-12-06
+        for ly in (s.get('illus') or {}).get('layers', []) + (s.get('illus') or {}).get('under', []):  # lớp ảnh của cảnh minh họa (cách b/c; under = lớp nền dưới SVG)
             need_img.add(ly['src'])
     for rel in sorted(need_img):
         name = Path(rel).stem
@@ -170,6 +237,18 @@ def main():
         dst = pub / rel
         if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
             shutil.copy2(src, dst)
+
+    # LUẬT DỰNG SA BÀN (Sếp chốt 2026-12-06): kiểm mép cắt mọi PNG lớp/vật sa bàn, minh họa (check_cutout.py, qa/cutout.json).
+    # Chặn từ sabaan_assets.from (E005); tập trước chỉ cảnh báo. Sửa: check_cutout.py ep <mã> --soften, hoặc đổi ảnh.
+    import check_cutout  # noqa: PLC0415
+    cut = check_cutout.check_episode(ep)
+    if cut['errors']:
+        if check_cutout.blocking(ep):
+            errs += [f'mép cắt PNG: {e}' for e in cut['errors']]
+        else:
+            print('CẢNH BÁO mép cắt PNG (luật sa bàn; chặn từ E005):\n  ' + '\n  '.join(cut['errors']))
+    for w in cut['warnings']:
+        print(f'  mép cắt PNG: {w}')
 
     flag_rows = []
     with ThreadPoolExecutor(a.jobs) as ex:
