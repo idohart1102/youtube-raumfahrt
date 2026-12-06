@@ -24,6 +24,7 @@ Bản đồ id của edl CHÍNH (sổ lỗi 78, E004: timeline chạy trên edl 
   - Lượt trượt theo dấu vân tay (sig): gpt_review tính lượt của cảnh = max(lượt của id, lượt của mọi id từng mang cùng sig), nên
     cảnh cùng nội dung đổi id vẫn giữ số lượt; cảnh đổi nội dung giữ id theo nguồn/vị trí (bậc 2-3) thì tính tiếp như cũ.
   - Khôi phục id đã lỡ cấp lại: scene_ids.py restore <mã> <id hiện tại>=<id cũ> ... (ghi edl.json + bản đồ, rồi chạy timeline.py).
+  - Cảnh mới thay cảnh cũ cùng vị trí (nội dung đổi thật, id mới): scene_ids.py carry <mã> <id mới>=<id cũ> ... tính tiếp lượt.
 """
 import re
 from collections import Counter
@@ -285,6 +286,33 @@ def restore(ep, pairs, dry=False):
            + ' (id cấp lại nhầm sau lần chạy nháp; lượt và duyệt theo id cũ; chạy timeline.py rồi prep_assets, contact_sheet --stale)')
 
 
+def carry(ep, pairs, dry=False):
+    """Cảnh mới thay cảnh cũ ở cùng vị trí (nội dung đổi thật, id mới) tính tiếp lượt của vị trí: lượt[id mới] = max(lượt[id mới],
+    lượt[id cũ]). pairs: {id hiện tại: id cũ}. Chỉ tăng, không giảm; id cũ giữ dòng của nó. Trả {id: (trước, sau)}."""
+    plan = rz.load_json(ep / 'edl.json')
+    ids = {s['id'] for s in plan['scenes']}
+    miss = [c for c in pairs if c not in ids]
+    if miss:
+        raise SystemExit(f'không có trong edl.json: {", ".join(miss)}')
+    p = ep / 'qa' / 'sheet_rounds.json'
+    rounds = rz.load_json(p, {}) or {}
+    out = {}
+    for c, o in pairs.items():
+        before = int(rounds.get(c, 0) or 0)
+        after = max(before, int(rounds.get(o, 0) or 0))
+        out[c] = (before, after)
+        if after != before:
+            rounds[c] = after
+    if not dry:
+        rz.save_json(p, rounds)
+        rz.log(ep, 'scene_ids carry (lượt theo vị trí): ' + ', '.join(f'{c}←{o} {out[c][0]}→{out[c][1]}' for c, o in pairs.items()))
+        cap = rz.CFG['caps']['sheet'] + int((rz.status(ep).get('cap_bonus') or {}).get('sheet', 0))
+        over = [c for c, (_, n) in out.items() if n >= cap]
+        if over:
+            print(f'chú ý: {", ".join(over)} đã ở trần {cap} lượt: trượt lượt tới là can_sep')
+    return out
+
+
 def main():
     import argparse  # noqa: PLC0415
     ap = argparse.ArgumentParser(description='Id cảnh ổn định: khôi phục id cấp lại nhầm (sổ lỗi 78)')
@@ -293,6 +321,10 @@ def main():
     r.add_argument('episode')
     r.add_argument('pairs', nargs='+')
     r.add_argument('--dry-run', action='store_true')
+    c = sub.add_parser('carry', help='<mã> <id hiện tại>=<id cũ cùng vị trí> ...: tính tiếp lượt trượt của vị trí')
+    c.add_argument('episode')
+    c.add_argument('pairs', nargs='+')
+    c.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
     ep = rz.episode_dir(a.episode)
     pairs = {}
@@ -301,6 +333,11 @@ def main():
         if not c or not o:
             raise SystemExit(f'sai cú pháp {x!r}: cần <id hiện tại>=<id cũ>')
         pairs[c.strip()] = o.strip()
+    if a.cmd == 'carry':
+        out = carry(ep, pairs, dry=a.dry_run)
+        print(('thử: ' if a.dry_run else '') + 'lượt theo vị trí: '
+              + ', '.join(f'{c}←{pairs[c]} {b}→{n}' for c, (b, n) in out.items()))
+        return
     restore(ep, pairs, dry=a.dry_run)
     print(('thử: ' if a.dry_run else '') + f'khôi phục {len(pairs)} id: ' + ', '.join(f'{c}→{o}' for c, o in pairs.items())
           + ('' if a.dry_run else '\ntiếp: timeline.py <mã> → prep_assets.py <mã> → contact_sheet.py <mã> --stale'))

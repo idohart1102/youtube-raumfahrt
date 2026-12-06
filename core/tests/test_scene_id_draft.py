@@ -255,5 +255,13 @@ r = subprocess.run([sys.executable, str(REPO / 'core' / 'scripts' / 'scene_ids.p
                    capture_output=True, text=True, env={**os.environ})
 check('5e restore từ chối id cũ đang là id cảnh khác', r.returncode != 0)
 
+# ---- (6) carry: cảnh mới thay cảnh cũ cùng vị trí (id mới) tính tiếp lượt của vị trí, chỉ tăng
+rz.save_json(ep / 'qa' / 'sheet_rounds.json', {**Rb, 's900': 1})
+out = scene_ids.carry(ep, {'s900': 's102', 's005': 's900'})
+R6 = rz.load_json(ep / 'qa' / 'sheet_rounds.json')
+check('6 carry: s900 nhận lượt của s102 (4), id cũ giữ dòng; không giảm lượt', R6.get('s900') == 4 and R6.get('s102') == 4
+      and R6.get('s005', 0) == 4 and out['s900'] == (1, 4), f'{R6} {out}')
+check('6b carry ghi log.md', 'scene_ids carry (lượt theo vị trí): s900←s102 1→4' in (ep / 'log.md').read_text())
+
 print(f'\n{len(OK)}/{len(OK) + len(BAD)} ĐẠT')
 sys.exit(1 if BAD else 0)
