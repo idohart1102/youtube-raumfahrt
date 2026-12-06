@@ -100,7 +100,8 @@ def do_sheet(a, ep):
     ctx = {c['id']: c for c in rz.load_json(ep / 'build' / 'timeline.json')['scenes_ctx']}
     cur = {s['id']: contact_sheet.scene_h0(ep, s, ctx[s['id']]) for s in epi['scenes']}
     ok = rz.load_json(ep / 'qa' / 'sheet_ok.json', {})
-    man = {k: v for k, v in man.items() if k in cur}  # cảnh đã bỏ khỏi kế hoạch không tính (sổ lỗi 48)
+    tb = contact_sheet.tail_black(epi)  # màn đen vùng màn hình kết: không chấm, không tính lượt (sổ lỗi 49)
+    man = {k: v for k, v in man.items() if k in cur and k not in tb}  # cảnh đã bỏ khỏi kế hoạch không tính (sổ lỗi 48)
     stale_pages = {v['page'] for k, v in man.items() if cur.get(k) != v['h0']}
     want = {v['page'] for k, v in man.items() if (ok.get(k) or {}).get('h0') != cur.get(k)}
     if a.pages:

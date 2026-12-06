@@ -132,8 +132,7 @@ def sheet_gate(ep, ids):
                 pages_ok.add(r.get('page_sha'))
     ov = (ep / 'qa' / 'asset_override.md').read_text(encoding='utf-8') if (ep / 'qa' / 'asset_override.md').exists() else ''
     miss = []
-    end0 = (epi.get('sources') or {}).get('start') or epi['endscreen']['start']
-    tail_black = {s['id'] for s in epi['scenes'] if s['kind'] == 'black' and s['start'] >= end0 - 0.5}  # sổ lỗi 49
+    tail_black = contact_sheet.tail_black(epi)  # sổ lỗi 49
     if rz.v3(ep):  # trần dòng ngoại lệ ảnh ghép mỗi tập (luồng v3, trần tạm; chốt sau nghiệm thu)
         n_ov = len(re.findall(r'^\|\s*s\w+\s*\|\s*[0-9a-f]{6,}\s*\|', ov, re.M))
         cap = rz.CFG['v3']['sheet_override_max']
