@@ -93,6 +93,7 @@
    - Trước khi xóa ghi vào nhật ký tập `episodes/<mã>/log.md`: tên file, nguồn hoặc link gốc, lý do loại (máy tự ghi). Trong `footage.yaml`, `images.yaml`, nguồn bị loại **giữ dòng "đã loại"**: ô `rejected:` (lý do) và `deleted:` (ngày), để không tải lại.
    - Không xóa: cache dựng của cảnh đã ĐẠT hoặc đang dùng, file tập khác đang dùng, thư viện nhạc chung, thứ ngoài thư mục tập. Luật xóa media 12 giờ sau giao kho (`deliver.py --purge-due`) giữ nguyên.
    - Đồ minh họa bị loại (ảnh tách nền, vật thể 9router, bản render cảnh minh họa trượt) theo cùng luật; ghi link gốc hoặc prompt + model trước khi xóa.
+   - **Nháp thumbnail** (MrBeast chốt 2026-12-06): ảnh trong `goi-dang/thumb-nhap/` có ô `rejected:` ở `thumb-nhap/nhap.yaml` (kèm `nguon:`) và ảnh mẫu tải về `research/thumb-mau/` bị `prune.py` xóa khi bộ thumbnail chốt ở `goi-dang/thumb/` đã qua đủ cổng; ghi `log.md` trước, dòng `nhap.yaml` giữ với `deleted:`.
 14. **Không chữ nguồn, credit, giấy phép trên hình** (Sếp chốt 2026-12-06, từ E003): nguồn + giấy phép chỉ ở `footage.yaml`, `images.yaml`, `oton.yaml`, `log.md` và mô tả video; không màn hình QUELLEN; chú thích thời điểm không có tiền tố "Foto:"; nguồn đòi ghi công trên hình thì không dùng. `plan_lint` quét chữ trên hình theo mẫu credit.
 15. **Logo chữ R** bản 3 màu, góc phải trên, đậm 85%, mọi tập từ E002, không ident, thumbnail không logo (Sếp chốt 2026-12-06): bước cố định của khâu dựng, ô của bộ áo, vẽ bằng `LogoBug` trong cảnh (ngoài chữ ký cổng chương). Không đề xuất bỏ hay đổi.
 16. **Một tập chạy trên một bản `core/`** (MrBeast chốt 2026-12-06, từ E003): mở tập ghi `core_ver`; không sửa `core/` hay gộp main vào nhánh tập giữa chừng, trừ `status.py upgrade-core` có lý do; mỗi tập một nhánh `ep/E00x-slug` từ origin/main; luật mới ghi rõ "áp từ tập nào".
@@ -100,7 +101,7 @@
 ## Tài liệu
 - **Luật**:
   - `docs/channel-dna.md`: **hiến pháp kênh** (bản 5.1; 4.10 thêm logo R, 5.1 logo hiện liên tục). Căn cứ ở `research/niche-dna-2026-12-04/`.
-  - `docs/title-thumbnail-rules.md`: tiêu đề và thumbnail (v4.8, Sếp duyệt 2026-12-05; v4.6-v4.8 MrBeast chốt). Dữ liệu ở `research/packaging-2026-12-04/`.
+  - `docs/title-thumbnail-rules.md`: tiêu đề và thumbnail (v4.9, Sếp duyệt 2026-12-05; v4.6-v4.9 MrBeast chốt). Dữ liệu ở `research/packaging-2026-12-04/`.
   - `docs/card-rules.md`: thẻ trên hình.
 - **Tay nghề và hướng đề**:
   - `docs/craft-playbook.md`: sổ tay kịch bản, hình, âm thanh, đóng gói, vận hành, đo lường.

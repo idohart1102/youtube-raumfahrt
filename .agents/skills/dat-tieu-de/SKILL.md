@@ -6,7 +6,7 @@ description: Đặt và chọn tiêu đề video cho kênh Raumzeugen (và kênh
 # Đặt tiêu đề từ mẫu thắng thật (Sếp duyệt phương pháp 2026-12-06)
 Đây là **chỗ duy nhất** quy định cách đặt và chọn tiêu đề. `quet-song`, `dong-goi`, `san-xuat-tap`, `docs/pipeline.md` trỏ về đây. Cách cũ (tự nghĩ vài tiêu đề rồi chấm điểm) bỏ.
 
-Luật gốc vẫn là `docs/title-thumbnail-rules.md` v4.8 (độ dài, từ cấm, khuôn K1-K10, xoay vòng, mục 1 điểm 6 về chép công thức và cụm mở đầu phổ thông). Skill mâu thuẫn với file luật thì **file luật thắng**; đổi file luật phải hỏi MrBeast.
+Luật gốc vẫn là `docs/title-thumbnail-rules.md` v4.9 (độ dài, từ cấm, khuôn K1-K10, xoay vòng, mục 1 điểm 6 về chép công thức và cụm mở đầu phổ thông). Skill mâu thuẫn với file luật thì **file luật thắng**; đổi file luật phải hỏi MrBeast.
 
 Vai: **Sonnet** chạy lệnh vidIQ (vidIQ chỉ nối vào Claude), **Opus** lọc mẫu, viết và chọn tiêu đề.
 

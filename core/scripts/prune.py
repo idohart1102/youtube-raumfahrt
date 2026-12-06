@@ -11,6 +11,11 @@ Chỉ xóa thứ đã bị loại VÀ đã có bản thay, không còn được 
    (edl.json, oton.yaml, images.yaml refs). Dòng trong footage.yaml GIỮ NGUYÊN, máy ghi thêm `deleted:` để không tải lại.
 4. `anh-ai-loai`: ảnh AI trong images.yaml có ô `rejected:` và không còn trong edl.json. Dòng giữ, ghi `deleted:`.
 5. `giong-thua`: voice/<đoạn>.mp3 của đoạn không còn trong script.de.md. Chỉ khi cổng giọng ĐẠT ở bản hiện tại.
+7. `thumb-nhap` (MrBeast chốt 2026-12-06, title-thumbnail-rules v4.9): ảnh nháp thumbnail trong goi-dang/thumb-nhap/ có ô
+   `rejected:` trong goi-dang/thumb-nhap/nhap.yaml (khóa = tên file; ô `nguon:` = ảnh nền/id footage/link mẫu/prompt+model),
+   chỉ khi bộ thumbnail chốt ở goi-dang/thumb/ đã qua đủ cổng (thumbnail, thumbnail-gpt, thumbnail-vidiq hoặc cờ chưa chấm
+   vidIQ). Tờ kiểm <tên>-check.jpg đi cùng bị xóa theo. Dòng nhap.yaml GIỮ, máy ghi `deleted:`. Nháp chưa khai chỉ liệt kê.
+   Ảnh thumbnail mẫu tải về episodes/<mã>/research/thumb-mau/ (ảnh kênh khác, đã ghi thư viện mẫu) xóa cùng lúc.
 6. `ban-sao-cham`: bản sao hình/tiếng gửi người chấm trong qa/runs/*/ (kết quả chấm đã ghi ở qa/ và gates.jsonl;
    bản gốc vẫn còn). File chữ trong qa/runs giữ nguyên.
 
@@ -115,6 +120,27 @@ def candidates(ep: Path):
     for p in sorted((ep / 'qa' / 'runs').glob('*/*')):
         if p.is_file() and p.suffix.lower() in MEDIA:
             out.append(('ban-sao-cham', p, f'bản sao gửi người chấm ({p.parent.name}); bản gốc còn'))
+    # 7. nháp thumbnail bị loại (skill tao-thumbnail mục 8)
+    tn = ep / 'goi-dang' / 'thumb-nhap'
+    drafts = sorted(p for p in tn.glob('*') if p.is_file() and p.suffix.lower() in MEDIA) if tn.exists() else []
+    samples = sorted(p for p in (ep / 'research' / 'thumb-mau').glob('*') if p.is_file() and p.suffix.lower() in MEDIA)
+    if drafts or samples:
+        done, why = sigs.thumbs_done(ep)
+        if not done:
+            notes.append(f'thumb-nhap: chờ bộ thumbnail chốt qua đủ cổng mới xóa ({why})')
+        else:
+            meta = rz.load_yaml(tn / 'nhap.yaml') if (tn / 'nhap.yaml').exists() else {}
+            for p in drafts:
+                base = p.stem[:-6] if p.stem.endswith('-check') else p.stem
+                m = meta.get(p.name) or next((v for k, v in meta.items() if Path(k).stem == base), None)
+                if not isinstance(m, dict) or not m.get('rejected'):
+                    notes.append(f'thumb-nhap: {p.name} chưa có ô rejected trong nhap.yaml, không xóa')
+                    continue
+                if m.get('deleted'):
+                    continue
+                out.append(('thumb-nhap', p, f"{p.name}: {m['rejected']} | nguồn {m.get('nguon', '?')}"))
+            out += [('thumb-nhap', p, f'{p.name}: ảnh thumbnail mẫu của kênh khác, đã ghi thư viện mẫu | nguồn https://www.youtube.com/watch?v={p.stem}')
+                    for p in samples]
     return out, notes
 
 
@@ -156,6 +182,8 @@ def apply(ep: Path, items) -> tuple[int, int]:
     today = dt.date.today().isoformat()
     foot = rz.load_yaml(ep / 'footage.yaml')
     imgs = rz.load_yaml(ep / 'images.yaml')
+    tmeta_p = ep / 'goi-dang' / 'thumb-nhap' / 'nhap.yaml'
+    tmeta = rz.load_yaml(tmeta_p) if tmeta_p.exists() else {}
     for kind, p, why in items:
         rz.log(ep, f'dọn media bị loại [{kind}] {p.relative_to(ep)} ({size(p) / 1e6:.1f} MB): {why}')
         p.unlink(missing_ok=True)
@@ -165,6 +193,10 @@ def apply(ep: Path, items) -> tuple[int, int]:
         if kind == 'anh-ai-loai':
             k = why.split(':')[0]
             imgs[k]['deleted'] = today
+        if kind == 'thumb-nhap' and isinstance(tmeta.get(p.name), dict):
+            tmeta[p.name]['deleted'] = today
+    if any(k == 'thumb-nhap' for k, _, _ in items) and tmeta:
+        rz.save_yaml(tmeta_p, tmeta)
     if any(k == 'tu-lieu-loai' for k, _, _ in items):
         rz.save_yaml(ep / 'footage.yaml', foot)
     if any(k == 'anh-ai-loai' for k, _, _ in items):

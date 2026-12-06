@@ -1,5 +1,5 @@
 # Nguyên tắc tiêu đề và thumbnail cho Raumzeugen
-Bản v4.8. Sếp duyệt ngày 2026-12-05 (v4.8, 2026-12-06: mục 1 điểm 6 cho dùng lại cụm mở đầu phổ thông của tiếng Đức, phần ngoặt, con số, chi tiết phải là của mình, ví dụ E003, MrBeast duyệt; v4.7, 2026-12-06: thumbnail không có logo kênh, logo R chỉ ở trong video góc phải trên theo hiến pháp 4.10, MrBeast duyệt thay Sếp; v4.6 bỏ nhãn "Symbolbild" ở góc thumbnail từ E002, MrBeast chốt thay Sếp; v4.3 thêm khuôn K10; v4.4 bỏ chữ "KI-Illustration" trên thumbnail và bỏ ảnh DLR khỏi danh sách nguồn vì DLR dùng CC BY-NC-ND; v4.5 đếm xoay vòng theo từng kênh, màu và font thumbnail theo bộ áo, hết credit vidIQ thì nhắn Sếp nâng gói).
+Bản v4.9. Sếp duyệt ngày 2026-12-05 (v4.9, 2026-12-06: thứ tự nền thumbnail ảnh thật → asset 9router/minh họa tách nền → ảnh AI khác, cấm mặt người thật do AI vẽ hoặc sửa, ảnh `vidiq_refine_thumbnail` tính là ảnh AI, thiếu credit vidIQ được vào kho với cờ "chưa chấm vidIQ" và chấm bù trước khi đăng, dọn nháp thumbnail bằng `prune.py`; MrBeast quyết thay Sếp; quy trình ở skill `tao-thumbnail`; v4.8, 2026-12-06: mục 1 điểm 6 cho dùng lại cụm mở đầu phổ thông của tiếng Đức, phần ngoặt, con số, chi tiết phải là của mình, ví dụ E003, MrBeast duyệt; v4.7, 2026-12-06: thumbnail không có logo kênh, logo R chỉ ở trong video góc phải trên theo hiến pháp 4.10, MrBeast duyệt thay Sếp; v4.6 bỏ nhãn "Symbolbild" ở góc thumbnail từ E002, MrBeast chốt thay Sếp; v4.3 thêm khuôn K10; v4.4 bỏ chữ "KI-Illustration" trên thumbnail và bỏ ảnh DLR khỏi danh sách nguồn vì DLR dùng CC BY-NC-ND; v4.5 đếm xoay vòng theo từng kênh, màu và font thumbnail theo bộ áo, hết credit vidIQ thì nhắn Sếp nâng gói).
 
 **Đếm theo kênh** (v4.5, Sếp duyệt 2026-12-05): mọi luật xoay vòng ("2 tập trước", "tập ngay trước", "2 tập liền nhau", "mỗi 5 tập") và mọi mốc "10 tập đầu", "30 tập đầu" tính **riêng cho từng kênh (bộ áo, `docs/bo-ao.md`)**, theo **thứ tự chốt tiêu đề** (giai đoạn 1 của `dong-goi`; sổ `research/so-dong-goi.md` ghi ngay lúc đó). Riêng mốc "10 tập đầu" của việc sửa sau đăng (mục 2.3) tính theo **thứ tự đăng** của kênh đó. Đổi file này phải hỏi MrBeast (quyết thay Sếp từ 2026-12-05). **Tiêu đề từng video chờ Sếp duyệt qua MrBeast** trước khi chốt; thumbnail MrBeast quyết. Lịch sử QC ở `research/packaging-2026-12-04/qc-log.md`.
 
@@ -236,6 +236,8 @@ Mỗi lần chỉ đổi một thứ (tiêu đề hoặc thumbnail), rồi chờ
    - Khung 1280×720, PNG hoặc JPG dưới 2 MB.
    - **Để trống góc dưới phải** (khoảng 220×90 px), vì YouTube đặt nhãn thời lượng ở đó.
 2. **Nền là ảnh hoặc khung hình lưu trữ thật** (NASA, Cục Lưu trữ Mỹ, nguồn có giấy phép cho phép). Chỉnh màu tối và cắt còn một chủ thể chính. Vị trí chủ thể theo 3 biến thể ở mục 3.4.
+   - **Thứ tự ưu tiên nền** (v4.9, MrBeast chốt 2026-12-06): (1) ảnh thật / tư liệu thật có giấy phép, ưu tiên đúng khung hình đã dùng trong video; (2) khi không có ảnh thật phù hợp: asset tạo qua 9router hoặc ảnh minh họa tách nền (ảnh thật hợp pháp tách nền, sa bàn, đồ họa dựng bằng code); (3) ảnh AI khác (mục 3.2).
+   - Nền loại (2) và (3) **không được trông như ảnh chụp thật của một sự kiện cụ thể đến mức đánh lừa người xem** (vd giả một khoảnh khắc của sứ mệnh có thật như thể là ảnh chụp tại chỗ). Asset 9router ghi prompt + model trong `images.yaml` và `log.md` như minh họa trong video.
 3. **Chữ chính**:
    - Tối đa 4 từ, hoặc một cặp tương phản ("DREI MANN · EIN FILTER"). Không lặp chữ đã có trong tiêu đề.
    - In hoa, cao tối thiểu 110 px. Chữ chiếm tối đa khoảng 30% diện tích.
@@ -285,6 +287,7 @@ Mỗi lần chỉ đổi một thứ (tiêu đề hoặc thumbnail), rồi chờ
   - **Không ghi chữ AI trên thumbnail** (Sếp chốt 2026-12-04, hiến pháp Điều 3 mục 9). Việc dùng ảnh AI ghi trong mô tả video.
   - Bật nhãn nội dung bị chỉnh sửa hoặc tổng hợp (altered/synthetic content) trong YouTube Studio khi ảnh dựng như thật một sự kiện có thật.
   - Không bao giờ ghi "ảnh thật" lên ảnh AI.
+  - **Ảnh do `vidiq_refine_thumbnail` vẽ lại tính là ảnh AI** (v4.9, MrBeast chốt 2026-12-06): áp thứ tự nền ở mục 3.1 điểm 2 và điều cấm mặt người thật ở mục 3.3. Không chạy refine trên ảnh có mặt người thật. Được dùng gợi ý bố cục của refine để tự dựng lại thumbnail từ ảnh thật.
 - **Không nhãn "Symbolbild" hay nhãn ảnh minh họa nào trên thumbnail** (v4.6, MrBeast chốt 2026-12-05 thay Sếp, thống nhất với việc bỏ nhãn minh họa trên hình từ E002; E001 giữ bản cũ). Thumbnail vẫn không được gây hiểu nhầm: ảnh nền khác vật hoặc khác năm với sự kiện chỉ dùng khi chữ trên thumbnail không khẳng định đó là chính sự kiện.
 - **Ghi công ảnh CC** trong mô tả video, gồm đủ 4 ý:
   - Tác giả.
@@ -309,6 +312,7 @@ Mỗi lần chỉ đổi một thứ (tiêu đề hoặc thumbnail), rồi chờ
   - Ảnh trên trang NASA nhưng mục Credit ghi công ty hoặc nhiếp ảnh gia riêng (SpaceX, Boeing, hãng ảnh).
 - Ảnh tĩnh từ phim truyện và diễn viên (Apollo 13 bản 1995, First Man, Gravity): có bản quyền, lại dễ gây hiểu sai sự thật.
 - Câu trích bịa trong ngoặc kép. Câu trích thật phải có nguồn trong `facts.md`.
+- **Mặt người thật do AI vẽ hoặc AI sửa** (v4.9, MrBeast chốt 2026-12-06), kể cả qua `vidiq_refine_thumbnail`. Người thật (phi hành gia, nhà khoa học, kỹ sư, chính khách…) chỉ xuất hiện trên thumbnail bằng ảnh thật có giấy phép (chỉnh màu, cắt, làm mềm nhẹ theo mục 3.1 điểm 6 thì được; không đổi nét mặt, biểu cảm, tuổi). Nhân vật minh họa không được giống một người thật cụ thể.
 - Ghép mặt người đã chết với cảnh nổ hoặc lửa. Đề thảm họa có người chết thì dùng cảnh trước biến cố (bệ phóng, phi hành đoàn vẫy tay), không dùng cảnh nổ cận.
 - Thiết bị sai thời đại, ví dụ ISS trong đề những năm 1960.
 - **Ký hiệu Quốc xã trên thumbnail**:
@@ -369,10 +373,13 @@ Không dùng cùng một biến thể ở 2 tập liền nhau, tính theo phươ
    - Thumbnail dùng ảnh thật có giấy phép đã ghi vào bảng nguồn.
    - Ảnh CC đã ghi công trong mô tả video: tác giả, nguồn, giấy phép kèm link, ghi chú "bearbeitet".
    - Không có ảnh phim truyện.
-   - Nếu dùng AI: đã ghi lý do, không có chữ AI trên thumbnail, đã ghi trong mô tả video, đã bật nhãn nội dung tổng hợp khi chính sách yêu cầu.
+   - Nền theo thứ tự mục 3.1 điểm 2; nền 9router, minh họa hay AI không trông như ảnh chụp thật của một sự kiện cụ thể đến mức đánh lừa.
+   - Nếu dùng AI (kể cả ảnh `vidiq_refine_thumbnail`): đã ghi lý do, không có chữ AI trên thumbnail, đã ghi trong mô tả video, đã bật nhãn nội dung tổng hợp khi chính sách yêu cầu.
+   - Không có mặt người thật do AI vẽ hoặc sửa; nhân vật minh họa không giống người thật cụ thể (mục 3.3).
    - Không có nhãn "Symbolbild" hay nhãn minh họa. Nếu ảnh nền khác vật hoặc khác năm với sự kiện: chữ trên thumbnail không khẳng định đó là chính sự kiện.
 6. **Kỹ thuật**:
    - Thumbnail qua thử 168×94 px và trắng đen. Góc dưới phải để trống.
    - Điểm `vidiq_score_thumbnail` từ 80 trở lên. Hết credit vidIQ: báo MrBeast nạp thêm, không tự bỏ qua (2026-12-05).
+   - **Thiếu credit vidIQ** (v4.9, MrBeast chốt 2026-12-06): tập được xong và vào kho với cờ **"chưa chấm vidIQ"** (`status.py vidiq <mã> --pending --reason "…"`; ghi trong phiếu thumbnail, `log.md`, `qa/signoff.json` và cột Ghi chú của `docs/kho.md`). **Bắt buộc chấm bù trước khi đăng** (skill `dang-tai`); dưới 80 thì làm lại thumbnail trước khi đăng. Lượt chấm thật dưới 80 làm cờ mất hiệu lực.
 7. **Đề nhạy cảm**: đề có người chết hoặc dính Quốc xã đã qua mục 2.1 (7), (8) và mục 3.3. Câu trích (K9 hoặc trên thumbnail) đã qua điều kiện của K9.
 8. **Thử A/B**: đã chuẩn bị phương án cho Test & Compare (2 phương án ở 10 tập đầu, sau đó 3).

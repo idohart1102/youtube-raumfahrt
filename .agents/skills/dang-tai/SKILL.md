@@ -6,6 +6,7 @@ description: Bước 7 của Raumzeugen - khi Sếp lấy video từ kho để �
 # Đăng và đo
 1. **Trước khi đăng** (người đăng làm, Claude soạn sẵn nếu Sếp cần):
    - Kênh phải khớp bộ áo của video (`docs/bo-ao.md`).
+   - **Thumbnail "chưa chấm vidIQ"** (cột Ghi chú `docs/kho.md`, luật tiêu đề/thumbnail v4.9 mục 5.6): bắt buộc chấm bù trước khi đăng. Sonnet chấm thumbnail trong kho bằng `vidiq_score_thumbnail` (kèm tiêu đề đã duyệt); ≥ 80 thì ghi điểm (`status.py vidiq <mã> --score … --thumb …` nếu media còn, không thì ghi sổ kho + `log.md`) và gỡ cờ; dưới 80 thì làm lại thumbnail theo skill `tao-thumbnail` rồi mới đăng.
    - Thay `[KANAL]` bằng câu mời đăng ký của kênh (`docs/channel-page.md`). Thêm tag tên kênh; gắn màn hình kết và thẻ.
    - Cài đặt theo sổ tay C.2. Đăng **riêng tư** chờ kiểm Content ID xong mới công khai.
    - Bật nhãn "Veränderte oder synthetische Inhalte" nếu chính sách yêu cầu.

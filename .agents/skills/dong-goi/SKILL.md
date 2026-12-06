@@ -5,7 +5,7 @@ description: Đóng gói tập video Raumzeugen gồm góc kể, tiêu đề ti�
 
 # Đóng gói tập Raumzeugen
 
-Luật gốc nằm ở `docs/title-thumbnail-rules.md` (v4.8, Sếp duyệt 2026-12-05). Đọc file đó trước khi làm. Skill này chỉ là quy trình. Nếu skill mâu thuẫn với file luật thì **file luật thắng**. Đổi file luật phải hỏi MrBeast (người điều phối, quyết thay Sếp từ 2026-12-05).
+Luật gốc nằm ở `docs/title-thumbnail-rules.md` (v4.9, Sếp duyệt 2026-12-05). Đọc file đó trước khi làm. Skill này chỉ là quy trình. Nếu skill mâu thuẫn với file luật thì **file luật thắng**. Đổi file luật phải hỏi MrBeast (người điều phối, quyết thay Sếp từ 2026-12-05).
 
 Khuôn tiêu đề K1-K10 là khuôn trong file luật, khác với kiểu cấu trúc kịch bản K1-K4 ở `docs/craft-playbook.md` A.6. Khi ghi sổ, viết rõ "khuôn tiêu đề K…".
 

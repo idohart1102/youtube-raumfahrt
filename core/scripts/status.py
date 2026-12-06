@@ -5,6 +5,8 @@
   .venv/bin/python core/scripts/status.py override E001 --gate sheet --reason "..."   # chỉ Opus: ngoại lệ có lý do
   .venv/bin/python core/scripts/status.py override E001 --gate chapter:ch08 --by sep --reason "Sếp quyết ..."  # cổng Neon: chỉ khi Sếp quyết
   .venv/bin/python core/scripts/status.py dieu9 E001                 # tạo qa/dieu9.md (bảng kiểm hiến pháp Điều 9) để Opus điền
+  .venv/bin/python core/scripts/status.py vidiq E001 --score 86 --thumb A.jpg            # ghi điểm vidiq_score_thumbnail (≥ 80)
+  .venv/bin/python core/scripts/status.py vidiq E001 --pending --reason "hết credit vidIQ"  # cờ chưa chấm vidIQ (v4.9 mục 5.6)
   .venv/bin/python core/scripts/status.py signoff E001               # chỉ Opus: kiểm đủ cổng + Điều 9, khóa sha bản cuối → bật cờ giao
   .venv/bin/python core/scripts/status.py resume E001 --reason "Sếp cho chạy tiếp"     # gỡ can_sep sau khi Sếp quyết
   .venv/bin/python core/scripts/status.py metrics E001               # đo thời gian từng bước, lượt, lần dừng, chờ người, TTS, lượt model, tiền
@@ -56,7 +58,7 @@ def needed(ep):
 
 def missing(ep):
     """Cổng chưa ĐẠT ở BẢN HIỆN TẠI (sigs.state: so mã băm đầu vào, sheet/asset tính theo từng phần tử)."""
-    return [g for g in needed(ep) if not sigs.state(ep, g)[0]]
+    return [g for g in needed(ep) if not (sigs.vidiq_state(ep) if g == 'thumbnail-vidiq' else sigs.state(ep, g))[0]]
 
 
 def cmd_list(a):
@@ -76,7 +78,7 @@ def cmd_show(a):
     caps = rz.CFG['caps']
     print('| Cổng | Kết quả | Vòng/trần | Điểm | Người chấm | Ghi chú |\n|---|---|---|---|---|---|')
     for g in needed(ep):
-        ok, why = sigs.state(ep, g)
+        ok, why = sigs.vidiq_state(ep) if g == 'thumbnail-vidiq' else sigs.state(ep, g)
         x = L.get(g) or {}
         print(f"| {g} | {'ĐẠT' if ok else 'CHƯA'}: {why} | {x.get('round', '')}/{caps.get(g.split(':')[0], '-')} | "
               f"{x.get('score') or ''} | {x.get('by', '')} | {x.get('note', '')} |")
@@ -172,6 +174,10 @@ def cmd_signoff(a):
            'thumbs': {p.name: rz.file_sha(p, 16) for p in rz.thumbs(ep)}}
     if not sig['thumbs']:
         sys.exit('thiếu thumbnail trong goi-dang/thumb/')
+    vok, vwhy = sigs.state(ep, 'thumbnail-vidiq')
+    if not vok:  # vào kho bằng cờ "chưa chấm vidIQ" (v4.9 mục 5.6): ghi vào chốt, sổ kho và nhật ký
+        sig['vidiq_pending'] = (rz.status(ep).get('vidiq_pending') or {}).get('reason', 'chưa chấm vidIQ')
+        rz.log(ep, f"chốt với cờ chưa chấm vidIQ ({sig['vidiq_pending']}): bắt buộc chấm bù trước khi đăng, dưới 80 thì làm lại thumbnail")
     rz.save_json(ep / 'qa' / 'signoff.json', sig)
     rz.set_status(ep, step='6c-chot')
     rz.log(ep, f"Opus chốt: đủ cổng, Điều 9 đạt, khóa bản cuối {sig['final_sha']}")
@@ -181,6 +187,21 @@ def cmd_signoff(a):
 def cmd_vidiq(a):
     """Ghi điểm vidiq_score_thumbnail (Sonnet chạy lệnh vidIQ). Luật: ≥ 80 (title-thumbnail-rules), mỗi thumbnail một dòng."""
     ep = rz.episode_dir(a.episode)
+    if a.pending:
+        if not a.reason:
+            sys.exit('--pending cần --reason (vd "hết credit vidIQ, đã báo MrBeast")')
+        if not rz.thumbs(ep):
+            sys.exit('chưa có thumbnail chốt trong goi-dang/thumb/')
+        rz.set_status(ep, vidiq_pending={'reason': a.reason, 'thumbs_sha': sigs.thumbs_sig(ep), 'ts': rz.now()})
+        rec = ep / 'qa' / 'vidiq_thumb.md'
+        with rec.open('a', encoding='utf-8') as f:
+            for p in rz.thumbs(ep):
+                f.write(f'| {p.name}@{rz.file_sha(p, 10)} | chưa chấm vidIQ | {rz.now()} | {a.reason} |\n')
+        rz.log(ep, f'thumbnail: cờ chưa chấm vidIQ ({a.reason}); chấm bù trước khi đăng (v4.9 mục 5.6)')
+        print('đã ghi cờ chưa chấm vidIQ; tập được chốt và vào kho, chấm bù bắt buộc trước khi đăng')
+        return
+    if a.score is None or not a.thumb:
+        sys.exit('cần --score và --thumb (hoặc --pending --reason)')
     th = ep / 'goi-dang' / 'thumb' / a.thumb
     if not th.exists():
         sys.exit(f'không có {th}')
@@ -201,6 +222,9 @@ def cmd_vidiq(a):
     rz.set_status(ep, cost=c0)
     rz.gate_log(ep, 'thumbnail-vidiq', 'ĐẠT' if ok else 'KHÔNG ĐẠT', 'vidIQ (Sonnet)', rec, score=min([v for v in scores.values() if v] or [0]),
                 note=str(scores), in_sha=sigs.current(ep, 'thumbnail-vidiq'))
+    if ok and rz.status(ep).get('vidiq_pending'):
+        rz.set_status(ep, vidiq_pending=None)
+        rz.log(ep, f'thumbnail: đã chấm bù vidIQ {scores}, gỡ cờ chưa chấm vidIQ')
     print(scores, 'ĐẠT' if ok else 'chưa đạt (mọi thumbnail cần ≥ 80)')
 
 
@@ -437,8 +461,10 @@ def main():
     p.add_argument('--reason', required=True)
     p = sub.add_parser('vidiq')
     p.add_argument('episode')
-    p.add_argument('--score', type=int, required=True)
-    p.add_argument('--thumb', required=True, help='tên file trong goi-dang/thumb/')
+    p.add_argument('--score', type=int)
+    p.add_argument('--thumb', help='tên file trong goi-dang/thumb/')
+    p.add_argument('--pending', action='store_true', help='thiếu credit: cờ "chưa chấm vidIQ" (v4.9 mục 5.6), chấm bù trước khi đăng')
+    p.add_argument('--reason', default='')
     p = sub.add_parser('resume')
     p.add_argument('episode')
     p.add_argument('--gate', default='', help='cổng được thêm 1 lượt (mặc định đọc từ lý do dừng)')

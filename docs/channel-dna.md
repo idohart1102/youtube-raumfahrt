@@ -48,7 +48,7 @@ Những gì dưới đây **không bị hiến pháp quy định**, chỉ cần 
 ## Điều 5. Ba tầng văn bản và thứ bậc
 Khi hai văn bản mâu thuẫn, tầng trên thắng:
 1. **Tầng 1, hiến pháp**: văn bản này, cùng luật cứng trong `AGENTS.md`. Hai luật chuyên đề dưới đây là phụ lục của hiến pháp, có hiệu lực trong phạm vi của nó; nếu mâu thuẫn với văn bản này thì văn bản này thắng:
-   - `docs/title-thumbnail-rules.md`: tiêu đề, thumbnail, ghi công. Thực hiện bằng skill `dong-goi`.
+   - `docs/title-thumbnail-rules.md`: tiêu đề, thumbnail, ghi công. Thực hiện bằng skill `dong-goi`; tiêu đề bằng skill `dat-tieu-de`, thumbnail bằng skill `tao-thumbnail` (`dong-goi` gọi tới) (MrBeast ghi 2026-12-06).
    - `docs/card-rules.md`: thẻ trên hình.
 2. **Tầng 2, sổ tay tay nghề** `docs/craft-playbook.md`: cách viết, dựng, đóng gói, vận hành, đo lường. Đây là mặc định, làm khác thì theo Điều 6.
    - `docs/footage-sources.md` thuộc tầng này: danh mục kho tư liệu và cách lấy, được bổ sung nguồn mới mà không cần sửa hiến pháp. Luật giấy phép nằm ở Điều 3 mục 2.

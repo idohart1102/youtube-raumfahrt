@@ -8,7 +8,7 @@ description: Bước 5-6c của Raumzeugen - thumbnail và metadata, ghép bản
    - Thumbnail ở `goi-dang/thumb/*.png`. Metadata ở `goi-dang/metadata.md` (bảng Titel, khối Beschreibung có `[KANAL]`, khối Tags).
    - Titel phải là tiêu đề Sếp đã duyệt (`promise.md` mục 2, skill `dat-tieu-de`). Từ khóa chính không có trong tiêu đề thì phải có trên thumbnail, ở câu đầu Beschreibung và trong Tags (`dat-tieu-de` mục 6).
    - **Chép mốc chương từ `goi-dang/chapters.txt`**, không tự gõ.
-   - `gpt_review.py thumb <mã>` (đúng thời đại, đúng vật), rồi `gemini_run.py --role qc-thumbnail <mã>` (tối đa 3 vòng). Chấm vidIQ bắt buộc (Sonnet chạy `vidiq_upload_image` rồi `vidiq_score_thumbnail`), ghi điểm bằng `status.py vidiq <mã> --score <điểm> --thumb <file>`; dưới 80 thì sửa. Hết credit thì báo MrBeast.
+   - `gpt_review.py thumb <mã>` (đúng thời đại, đúng vật), rồi `gemini_run.py --role qc-thumbnail <mã>` (tối đa 3 vòng). Chấm vidIQ bắt buộc (Sonnet chạy `vidiq_upload_image` rồi `vidiq_score_thumbnail`), ghi điểm bằng `status.py vidiq <mã> --score <điểm> --thumb <file>`; dưới 80 thì sửa. Hết credit thì báo MrBeast và ghi cờ `status.py vidiq <mã> --pending --reason "…"` (vào kho với cờ "chưa chấm vidIQ", chấm bù trước khi đăng; luật v4.9 mục 5.6). Có bản chốt đạt thì `prune.py <mã>` dọn nháp `goi-dang/thumb-nhap/` (skill `tao-thumbnail` mục 8).
    - `meta_check.py <mã>` (C.3), rồi `gemini_run.py --role qc-package <mã>`.
 2. **Bản cuối**: `render.py <mã> --final`.
    - Ghép từ cache, không render lại; máy kiểm chuẩn file.
