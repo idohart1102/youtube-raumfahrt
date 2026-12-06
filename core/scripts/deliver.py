@@ -153,7 +153,7 @@ def record_footage(ep):
     old = [r for r in csv.DictReader(p.open(encoding='utf-8'), delimiter='\t')] if not new else []
     old = [r for r in old if r['episode'] != code]
     rows = old + [{'episode': code, 'source': foot[c['src']].get('url') or Path(foot[c['src']]['file']).name,
-                   'in': f"{c['in']:.2f}", 'out': f"{c['in'] + c['dur']:.2f}", 'scene': c['id']} for c in cuts]
+                   'in': f"{c['in']:.2f}", 'out': f"{rz.src_span(c)[1]:.2f}", 'scene': c['id']} for c in cuts]
     with p.open('w', encoding='utf-8', newline='') as f:
         w = csv.DictWriter(f, fieldnames=['episode', 'source', 'in', 'out', 'scene'], delimiter='\t')
         w.writeheader()

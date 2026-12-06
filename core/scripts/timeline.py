@@ -304,6 +304,10 @@ def main():
             if not f:
                 errors.append(f"{s['id']}: nguồn {s['src']} không có trong footage.yaml")
                 continue
+            bad = rz.speed_problem(s.get('speed'))
+            if bad:
+                errors.append(f"{s['id']}: {bad} (prep_assets cắt dur × speed giây nguồn; rz.SPEED_RANGE)")
+                continue
             out['src'] = f"clips/{s['id']}.mp4"
             cuts.append({'id': s['id'], 'src': s['src'], 'file': f['file'], 'in': float(s['in']), 'dur': round(en - st, 3),
                          'crop_at': f.get('crop_at'), 'speed': s.get('speed', 1.0)})

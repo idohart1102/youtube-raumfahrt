@@ -147,9 +147,10 @@ def dhashes(ep: Path, cuts: list[dict], foot: dict) -> dict[str, list]:
         src = ep / f.get('file', '')
         if not src.is_file():
             continue
-        k = f"v2|{c['src']}|{src.stat().st_size}|{c['in']:.2f}|{c['dur']:.2f}"
+        t0, t1 = rz.src_span(c)  # khoảng nguồn in..in+dur×speed (khớp prep_assets); speed 1 giữ khóa cache cũ
+        k = f"v2|{c['src']}|{src.stat().st_size}|{t0:.2f}|{t1 - t0:.2f}"
         if k not in cache:
-            cache[k] = _dhash_frames(src, float(c['in']), float(c['dur']))
+            cache[k] = _dhash_frames(src, t0, t1 - t0)
         out[c['id']] = cache[k]
     if cache_p.parent.exists():
         rz.save_json(cache_p, cache)
@@ -169,8 +170,8 @@ def copies(cuts: list[dict], hashes: dict[str, list], thr: int = 28, share: floa
                 if not same_src:
                     continue
                 # luồng v3: cùng nguồn khác mốc (phim gốc tự lặp cú máy; E002 vòng khói F01 3 lần). Chồng mốc đã có luật riêng.
-                a0, a1 = by[a]['in'], by[a]['in'] + by[a]['dur']
-                b0, b1 = by[b]['in'], by[b]['in'] + by[b]['dur']
+                a0, a1 = rz.src_span(by[a])
+                b0, b1 = rz.src_span(by[b])
                 if a0 < b1 and b0 < a1:
                     continue
                 # hai cảnh liền nhau trên dòng thời gian, nối tiếp cùng một cú máy trong nguồn: là cắt nối, không phải lặp

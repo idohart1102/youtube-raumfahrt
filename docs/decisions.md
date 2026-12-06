@@ -282,6 +282,7 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   - Máy: `meta_check.py` (`desc_rules`, áp từ E002), test `core/tests/test_meta_desc.py`. Docs: `craft-playbook.md` 1.23, `title-thumbnail-rules.md` (ghi công CC không link), `card-rules.md` mục 5, `footage-sources.md`, skill `dong-goi`, `qc-tap`, `dang-tai`, mẫu `metadata.md`, brief `qc-package`.
   - Rủi ro đã biết: CC BY 2.0/3.0 về chữ đòi kèm URI giấy phép; mô tả chỉ ghi tên đầy đủ + phiên bản. Ưu tiên ảnh phạm vi công cộng hoặc CC 4.0 từ nay.
   - E002: mô tả viết lại (từ khóa Starfish Prime, Atomwaffe, Kalter Krieg; meta_check ĐẠT), file metadata trong kho Drive cập nhật; video và thumbnail không đổi. E001 (đã vào kho trước luật) giữ nguyên.
+- 2026-12-06 **Sửa máy: cảnh clip có `speed`** (MrBeast giao, lỗi chặn E005): `plan_lint.py` coi khoảng nguồn là `in..in+dur` trong khi `prep_assets.py` cắt `dur × speed`, nên E005 (phim 16 mm Apollo 11 F01, F03 HQ-194 phát 0,5× vì file chạy khoảng 2× tốc độ thật) bị báo giả 82 lỗi chồng đoạn và 46 lỗi vắt qua cảnh danh mục. Mọi chỗ tính khoảng nguồn clip đổi sang `rz.src_span` (`in..in+dur×speed`), speed hợp lệ 0,25-4. Tập không dùng `speed` hành vi không đổi. Áp: E005 nhận qua `status.py upgrade-core`.
 
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library. Phải xong trước tập thật đầu tiên.
