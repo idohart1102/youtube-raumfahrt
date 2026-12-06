@@ -117,11 +117,11 @@ PA2n-maunaloa-mt-check.jpg:
   nguon: tờ kiểm
   rejected: theo PA2n-mt
 PA2n-maunaloa-hiro.jpg:
-  nguon: f05_643.4.png + render_thumb (PA2n-hiro.json), „90× HIROSHIMA“, nhãn „8. JULI 1962 · 23 UHR“; vidIQ 80
-  rejected: bản sao; bản trình ở goi-dang/thumb/PA2n-maunaloa-hiro.jpg
+  nguon: f05_643.4.png + render_thumb (PA2n-hiro.json), „90× HIROSHIMA“, nhãn „8. JULI 1962 · 23 UHR“; vidIQ 80; trình Sếp 2026-12-06
+  rejected: thay bằng PA2-atombombe-strahlung.jpg (luật v5.2 phép thử 1 giây; MrBeast giao 2026-12-06)
 PA2n-maunaloa-hiro-check.jpg:
-  nguon: tờ kiểm
-  rejected: bản sao; tờ kiểm ở goi-dang/thumb/
+  nguon: tờ kiểm PA2n
+  rejected: theo PA2n
 P1b-1450km.jpg:
   nguon: base_P1b.png (F01 giây 420,8, AEC 1962, gemeinfrei) + render_thumb.py (P1b.json); vidIQ 86; đã trình Sếp 2026-12-06 lần 1
   rejected: Sếp nhận xét 2026-12-06 mép dọc cứng như 2 nửa ảnh ghép; thay bằng P1c-1450km.jpg (vidIQ 87)
@@ -131,8 +131,8 @@ P1b-1450km-check.jpg:
 base_P1c.png:
   nguon: F01 giây 420,8 (AEC 1962, gemeinfrei) phóng 900 px cao, quả cầu đặt bên phải, trải toàn khung
 P1c-1450km.jpg:
-  nguon: base_P1c.png + render_thumb.py (P1c.json, scrim solid 0,42 fade 0,30 alpha 245)
-  rejected: bản sao; bản trình ở goi-dang/thumb/P1c-1450km.jpg
+  nguon: base_P1c.png + render_thumb.py (P1c.json, scrim solid 0,42 fade 0,30 alpha 245); vidIQ 87; trình Sếp 2026-12-06 lần 2
+  rejected: thay bằng PA1-atombombe-400km.jpg (luật v5.2 phép thử 1 giây, vidIQ 94; MrBeast giao 2026-12-06)
 P1c-1450km-check.jpg:
   nguon: tờ kiểm P1c
-  rejected: bản sao; tờ kiểm ở goi-dang/thumb/
+  rejected: theo P1c

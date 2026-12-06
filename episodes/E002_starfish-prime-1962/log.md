@@ -450,3 +450,4 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T16:24:57 upgrade-core c4a6f879378d → 620b56e19f58: MrBeast quyết 2026-12-06: E002 đã giao kho, ghim core; các sửa core sau đó (86eba1f, 15334f4, 4ade370) chỉ áp từ E003. Ghim bằng nhánh ep/E002-starfish-prime-1962, core/ = 9e074f8 (bản render kho)
 - 2026-12-06T16:25:05 chốt khi Sếp chưa chọn thumbnail: phần thumbnail chưa giao kho tới khi Sếp chọn (status.py thumb-choice)
 - 2026-12-06T16:25:05 Opus chốt: đủ cổng, Điều 9 đạt, khóa bản cuối 7e12a6fd2ec1c424
+- 2026-12-06T17:31:45 thumbnail: thay 2 phương án trình Sếp (luật v5.2 phép thử 1 giây, worker thumbnail CTR nhánh bonefish, MrBeast giao): P1c-1450km.jpg và PA2n-maunaloa-hiro.jpg chuyển sang goi-dang/thumb-nhap/ với rejected; PA1-atombombe-400km.jpg (bonefish mau-1d, nền F02 giây 1354 USAF PD) và PA2-atombombe-strahlung.jpg (bonefish mau-2c, nền F11 giây 44 NASA Goddard PD) vào goi-dang/thumb/
