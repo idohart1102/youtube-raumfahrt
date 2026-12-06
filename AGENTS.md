@@ -68,8 +68,8 @@
 ## Luật cứng
 1. **Video trước, ảnh sau.**
    - Tư liệu thật chiếm ít nhất khoảng 75% thời lượng hình, cả tập và 6 phút đầu; mỗi đoạn 6 phút sau từ khoảng 70%; khối minh họa liền tối đa 30 giây (Sếp chốt 2026-12-06, từ E003; E001-E002 luật 80% cũ).
-   - Mỗi tập có ít nhất 1 cảnh sa bàn hoặc minh họa có chiều sâu (6-15 giây) trước 2:00; `plan_lint` kiểm.
-   - Mở đầu (Sếp chốt 2026-12-06, từ E003): 5 giây đầu là hình đẹp nhất tập (GPT 6.2 sol xếp hạng ứng viên ở `hook.yaml`), cảnh đầu cắt trong giây 3-5; không cảnh nào dưới 3 giây trên toàn tập.
+   - Mỗi tập có ít nhất 1 cảnh sa bàn hoặc minh họa có chiều sâu (6-15 giây) trước 2:00 (từ E002 bản dựng lại); `plan_lint` kiểm.
+   - Mở đầu và nhịp cảnh (Sếp chốt 2026-12-06, từ E002 bản dựng lại; thay luật "5 giây đầu, cắt giây 3-5, không cảnh dưới 3 giây"): cảnh mở là hình ấn tượng nhất, có tính hook nhất của tập (GPT 6.2 sol xếp hạng ứng viên ở `hook.yaml`, cảnh mở là hạng 1), lần chuyển cảnh đầu nằm trong giây 5-8; cấm cảnh dưới 1 giây; không quá 3 cảnh dưới 2 giây liền nhau, trừ đoạn dựng nhanh có chủ ý khai `montage_ok: "<lý do>"`. `plan_lint` bắt cả ba.
    - Câu kể nơi, người, sự việc cụ thể mà không có tư liệu đúng thì dùng minh họa, không dùng hình đứng thay (bảng phủ tư liệu theo câu, `coverage.py`).
    - Một video gốc được cắt thành nhiều cảnh. Mỗi đoạn chỉ dùng một lần, trừ khi thật cần.
 2. **Chỉ nguồn hợp pháp**: phạm vi công cộng (NASA; Cục Lưu trữ Mỹ NARA thì đọc "Use Restriction" từng hồ sơ) hoặc giấy phép cho phép (CC BY/BY-SA có ghi tên). Ghi giấy phép từng nguồn trong bảng nguồn của tập. Không dùng tư liệu chưa rõ bản quyền.

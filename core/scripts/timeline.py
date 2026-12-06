@@ -229,7 +229,7 @@ def main():
     A = Anchors(tl)
     sources_start = grid(tl['speech_end'] + 1.0)
     # từ E003 không màn hình nguồn trên hình (luật cứng 14, Sếp chốt 2026-12-06): nguồn chỉ ở mô tả video
-    src_dur = 0.0 if rz.v3(ep) else T['sources_dur']
+    src_dur = 0.0 if rz.pace(ep) else T['sources_dur']
     end_start = grid(sources_start + src_dur)
     # endscreen_dur chỉ đổi trong bản thử dưới 60 giây; tập thật dùng config (15-20 giây), plan_lint báo nếu dưới 15
     duration = grid(end_start + plan.get('endscreen_dur', T['endscreen_dur']))
@@ -327,7 +327,7 @@ def main():
         'chapters': [{'id': c['id'], 'num': c['num'], 'title': c['title'], 'start': c['start'], 'titleDur': T['chapter_title_dur']}
                      for c in chs if c['num'] > 0],
         'otons': ep_otons, 'cards': cards, 'quotes': quotes,
-        'sources': None if rz.v3(ep) else {'start': sources_start, 'dur': T['sources_dur'], 'lines': src_lines},
+        'sources': None if rz.pace(ep) else {'start': sources_start, 'dur': T['sources_dur'], 'lines': src_lines},
         'endscreen': {'start': end_start}, 'grain': plan.get('grain', 0.06),
     }
 

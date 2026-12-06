@@ -77,7 +77,7 @@ Cập nhật từ `docs/error-log.md` sau mỗi tập.
 14. Ảnh AI phi hành gia mất mũ, sai bộ đồ, sai số người trong khoang.
 15. Từ E002: còn nhãn "KI-Illustration" hoặc câu, chữ báo AI trong video.
 16. Cùng một đoạn tư liệu dùng hai lần trong tập.
-17. Cảnh quá ngắn gây giật (từ E003: mọi cảnh dưới 3 giây là lỗi; E001-E002: dưới 1,5 giây); cảnh tư liệu dài trên 12 giây gây chùng. Từ E003: 5 giây đầu là hình mạnh nhất tập và có đúng 1 điểm cắt trong giây 3-5.
+17. Cảnh quá ngắn gây giật (từ E002 bản dựng lại: mọi cảnh dưới 1 giây là lỗi, hơn 3 cảnh dưới 2 giây liền nhau là lỗi trừ đoạn dựng nhanh có chủ ý; E001: dưới 1,5 giây); cảnh tư liệu dài trên 12 giây gây chùng. Cảnh mở là hình ấn tượng nhất tập, lần chuyển cảnh đầu trong giây 5-8 (Sếp chốt 2026-12-06).
 18. Tên chương đặt trên nền quá sáng, khó đọc.
 19. Mốc chương trong mô tả không khớp bản dựng thật.
 20. Chữ hoặc nhãn lọt vào vùng màn hình kết 15-20 giây cuối.

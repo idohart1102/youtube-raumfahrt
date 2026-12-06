@@ -5,7 +5,8 @@ Ghi qa/plan_lint.md và dòng cổng 'plan-lint'. LỖI chặn đường ống m
 Kiểm: tỉ lệ video (luật 1), ngân sách và mật độ thẻ (card-rules), nhãn (hiến pháp Điều 3 mục 3, 9), đoạn tư liệu dùng
 hai lần (luật 1), trùng tư liệu tập khác trong kho (docs/footage-used.tsv), băng tử nạn (Điều 3 mục 5), giấy phép (luật 2),
 thẻ trùng lời đọc, thẻ đè phụ đề tiếng gốc, vùng màn hình kết trống, độ dài cảnh, khối sa bàn, có nhạc.
-Bộ máy bản 5 (máy bắt lỗi vặt trước người chấm, checks.py): cảnh dưới 1,5 giây là LỖI (trừ short_ok), cảnh tư liệu dài trên
+Bộ máy bản 5 (máy bắt lỗi vặt trước người chấm, checks.py): cảnh dưới 1,5 giây là LỖI (trừ short_ok; từ E002 bản dựng lại
+theo luật nhịp cảnh Sếp chốt 2026-12-06: cảnh dưới 1 s, chuỗi > 3 cảnh dưới 2 s trừ montage_ok, chuyển cảnh đầu giây 5-8), cảnh tư liệu dài trên
 12 giây và ảnh tĩnh trên 10 giây là cảnh báo, mặt người bị khung Ken Burns cắt (gợi ý anchor), hai cảnh từ hai bản sao của cùng
 một cuộn phim (dHash), thẻ đè tên chương. Ảnh và nguồn chưa có trên máy thì bỏ qua phần kiểm đó (ghi cảnh báo).
 """
@@ -48,6 +49,52 @@ def credit_problem(text: str) -> str | None:
     return None
 
 
+def depth_check(ctx, scenes, E):
+    """Sa bàn hoặc minh họa có chiều sâu 6-15 s bắt đầu trước 2:00 (luật cứng 1; v3 từ E003, E002 bản dựng lại 2026-12-06)."""
+    K = rz.CFG['v3']
+    lo, hi = K['depth_dur']
+    deep = [s for s in scenes if s['kind'] in ('illus', 'sabaan') and (ctx.get(s['id']) or {}).get('depth')
+            and s['start'] < K['depth_before'] and lo - 0.05 <= s['end'] - s['start'] <= hi + 0.05]
+    if not deep:
+        E.append(f'chưa có cảnh sa bàn hoặc minh họa có chiều sâu ({lo}-{hi} s) bắt đầu trước {K["depth_before"] // 60}:'
+                 f'{K["depth_before"] % 60:02d} (luật cứng 1, Sếp chốt 2026-12-06): khai "depth": true cho sa bàn, hoặc minh họa có '
+                 'camera.tilt >= 8 hay >= 2 lớp khác depth')
+
+
+def pace_checks(epi, plan, content_end, E, W):
+    """Nhịp cảnh (Sếp chốt 2026-12-06, config pace, từ E002 bản dựng lại): cấm cảnh dưới 1 s; không quá 3 cảnh dưới 2 s liền nhau
+    trừ đoạn dựng nhanh có chủ ý (mọi cảnh trong chuỗi ghi montage_ok: "<lý do>"); lần chuyển cảnh đầu trong giây 5-8."""
+    P = rz.CFG['pace']
+    scenes = [s for s in epi['scenes'] if s['start'] < content_end and s['kind'] != 'black']
+    dur = lambda s: min(s['end'], content_end) - s['start']  # noqa: E731
+    for s in scenes:
+        if dur(s) < P['min_scene'] - 0.01:
+            E.append(f"{s['id']}: cảnh {dur(s):.2f} s, dưới {P['min_scene']:.0f} s (cấm trên toàn tập, không ngoại lệ)")
+    if any(x.get('short_ok') for x in plan.values()):
+        W.append('edl.json còn cờ short_ok: từ E002 không có tác dụng (dựng nhanh có chủ ý thì ghi montage_ok: "<lý do>")')
+    for x in plan.values():
+        if 'montage_ok' in x and not (isinstance(x['montage_ok'], str) and x['montage_ok'].strip()):
+            E.append(f"{x['id']}: montage_ok phải là lý do bằng chữ (đoạn dựng nhanh có chủ ý, khai rõ)")
+    run = []
+    for s in scenes + [None]:
+        if s is not None and dur(s) < P['short_lt'] - 0.01:
+            run.append(s)
+            continue
+        if len(run) > P['short_run_max']:
+            ok = all(isinstance(plan.get(r['id'], {}).get('montage_ok'), str) and plan[r['id']]['montage_ok'].strip() for r in run)
+            msg = (f"{run[0]['id']}..{run[-1]['id']}: {len(run)} cảnh dưới {P['short_lt']:.0f} s liền nhau từ {run[0]['start']:.1f} s "
+                   f"(tối đa {P['short_run_max']})")
+            if ok:
+                W.append(msg + ': đoạn dựng nhanh có chủ ý (montage_ok), cho qua')
+            else:
+                E.append(msg + ': gộp/kéo dài cảnh, hoặc nếu là dựng nhanh có chủ ý thì ghi montage_ok: "<lý do>" cho mọi cảnh trong chuỗi')
+        run = []
+    c0, c1 = P['hook_cut']
+    if scenes and not (c0 - 0.01 <= scenes[0]['end'] <= c1 + 0.01):
+        E.append(f"lần chuyển cảnh đầu ở {scenes[0]['end']:.2f} s ({scenes[0]['id']}): phải nằm trong giây {c0:.0f}-{c1:.0f} "
+                 "(luật mở đầu, Sếp chốt 2026-12-06)")
+
+
 def v3_checks(ep, epi, tl, ctx, plan, content_end, E, W):
     """Luồng v3 (docs/decisions.md 2026-12-06; craft-playbook.md B.4), từ E003."""
     K = rz.CFG['v3']
@@ -72,36 +119,18 @@ def v3_checks(ep, epi, tl, ctx, plan, content_end, E, W):
             if len(texts) > K['illus_labels_max'] or sum(len(t.split()) for t in texts) > K['illus_words_max']:
                 E.append(f"{s['id']}: {len(texts)} nhãn, {sum(len(t.split()) for t in texts)} chữ trong minh họa "
                          f"(tối đa {K['illus_labels_max']} nhãn, {K['illus_words_max']} chữ mỗi khối)")
-    # sa bàn hoặc minh họa có chiều sâu trước 2:00
-    lo, hi = K['depth_dur']
-    deep = [s for s in scenes if s['kind'] in ('illus', 'sabaan') and (ctx.get(s['id']) or {}).get('depth')
-            and s['start'] < K['depth_before'] and lo - 0.05 <= s['end'] - s['start'] <= hi + 0.05]
-    if not deep:
-        E.append(f'chưa có cảnh sa bàn hoặc minh họa có chiều sâu ({lo}-{hi} s) bắt đầu trước {K["depth_before"] // 60}:'
-                 f'{K["depth_before"] % 60:02d} (luật cứng 1, Sếp chốt 2026-12-06): khai "depth": true cho sa bàn, hoặc minh họa có '
-                 'camera.tilt >= 8 hay >= 2 lớp khác depth')
     # hình đứng thay: trần theo thời lượng tư liệu
     clip_t = sum(min(s['end'], content_end) - s['start'] for s in scenes if s['kind'] == 'clip') or 1
     st_t = sum(min(s['end'], content_end) - s['start'] for s in scenes if s['kind'] == 'clip' and (ctx.get(s['id']) or {}).get('stand_in'))
     if st_t / clip_t > K['stand_in_warn']:
         (E if K.get('stand_in_error') else W).append(
             f'hình đứng thay {st_t / clip_t:.0%} thời lượng tư liệu (trần {K["stand_in_warn"]:.0%}; câu khẳng định cụ thể dùng minh họa)')
-    # nhịp mở đầu (Sếp chốt 2026-12-06, mục 2.9): không cảnh dưới 3 s; cảnh đầu cắt trong giây 3-5; cảnh 1 và 2 khác cú máy và
-    # thuộc top 3 hình mở do GPT xếp hạng (qa/hook_rank.json)
-    for s in scenes:
-        d = min(s['end'], content_end) - s['start']
-        if s['kind'] != 'black' and d < K['min_scene'] - 0.01:
-            E.append(f"{s['id']}: cảnh {d:.1f} s, dưới {K['min_scene']:.0f} s (cấm trên toàn tập, không còn short_ok)")
-    if any(x.get('short_ok') for x in plan.values()):
-        W.append('edl.json còn cờ short_ok: từ E003 không có tác dụng (bỏ cờ)')
-    c0, c1 = K['hook_cut']
-    if scenes and not (c0 - 0.01 <= scenes[0]['end'] <= c1 + 0.01):
-        E.append(f"cảnh đầu {scenes[0]['id']} kết thúc ở {scenes[0]['end']:.2f} s: phải cắt trong giây {c0:.0f}-{c1:.0f} (luật mở đầu)")
+    # hình mở (mục 2.9): cảnh 1 là hạng 1 của qa/hook_rank.json; cảnh 1 và 2 khác cú máy (nhịp cảnh ở pace_checks)
     cutsd = {c['id']: c for c in rz.load_json(ep / 'build' / 'cuts.json', [])}
     if len(scenes) >= 2:
         a, b = cutsd.get(scenes[0]['id']), cutsd.get(scenes[1]['id'])
         if a and b and a['src'] == b['src'] and -0.5 <= b['in'] - (a['in'] + a['dur']) < 2.5:
-            E.append(f"{scenes[0]['id']} và {scenes[1]['id']} nối tiếp cùng một cú máy ({a['src']}): người xem không thấy chuyển cảnh ở giây 3-5")
+            E.append(f"{scenes[0]['id']} và {scenes[1]['id']} nối tiếp cùng một cú máy ({a['src']}): người xem không thấy lần chuyển cảnh đầu")
     # danh mục cảnh (B1b, việc 0.1): mỗi đoạn cắt clip nằm trọn trong một cảnh nguồn đã mô tả; cảnh 1 và 2 khác mã cảnh
     import shots as _shots  # noqa: PLC0415
     sdb = rz.load_json(ep / 'qa' / 'shots.json', {})
@@ -118,10 +147,10 @@ def v3_checks(ep, epi, tl, ctx, plan, content_end, E, W):
                     E.append(f"{s['id']}: đoạn {c['src']} {c['in']:.1f}+{c['dur']:.1f} s không nằm trọn trong một cảnh danh mục đã mô tả "
                              '(vắt qua điểm cắt của phim gốc, hoặc chưa mô tả)')
         if len(scenes) >= 2 and sid_of.get(scenes[0]['id']) and sid_of.get(scenes[0]['id']) == sid_of.get(scenes[1]['id']):
-            E.append(f"{scenes[0]['id']} và {scenes[1]['id']} cùng một cảnh danh mục: không có chuyển cảnh thật ở giây 3-5")
+            E.append(f"{scenes[0]['id']} và {scenes[1]['id']} cùng một cảnh danh mục: không có lần chuyển cảnh đầu thật")
     rank = rz.load_json(ep / 'qa' / 'hook_rank.json', {})
     if not rank.get('rank'):
-        E.append('chưa có qa/hook_rank.json (gpt_review.py hook <mã>, ứng viên ở hook.yaml): không biết hình đẹp nhất')
+        E.append('chưa có qa/hook_rank.json (gpt_review.py hook <mã>, ứng viên ở hook.yaml): không biết hình ấn tượng nhất')
     else:
         top = rank['rank'][:K['hook_top']]
         cand = {c['id']: c for c in rank.get('candidates', [])}
@@ -134,9 +163,9 @@ def v3_checks(ep, epi, tl, ctx, plan, content_end, E, W):
                 if x.get('src') == src and (t is None or x.get('in') is None or x['in'] - 1 <= t <= x['in'] + x.get('dur', 10) + 1):
                     return k
             return None
-        for s in scenes[:2]:
-            if s['start'] < 5 and not in_top(s):
-                E.append(f"{s['id']} (0-5 s) không thuộc {K['hook_top']} hạng đầu của qa/hook_rank.json ({', '.join(top)})")
+        if scenes and not in_top(scenes[0]):
+            E.append(f"{scenes[0]['id']} (cảnh mở) không phải hình ấn tượng nhất: phải thuộc {K['hook_top']} hạng đầu của "
+                     f"qa/hook_rank.json ({', '.join(top)}; Sếp chốt 2026-12-06)")
     hooks = [x['id'] for x in plan.values() if x.get('hook_reuse')]
     if len(hooks) > K['hook_reuse_max']:
         E.append(f'{len(hooks)} cảnh hook_reuse, tối đa {K["hook_reuse_max"]} mỗi tập')
@@ -168,8 +197,6 @@ def v3_checks(ep, epi, tl, ctx, plan, content_end, E, W):
         why = credit_problem(t or '')
         if why:
             E.append(f'{where}: chữ "{t}" là {why}: không chữ nguồn, credit, giấy phép trên hình (luật cứng 14)')
-    if epi.get('sources'):
-        E.append('còn màn hình nguồn QUELLEN (từ E003 bỏ; chạy lại timeline.py)')
     # chú thích phải nằm trong cảnh (E002: nhãn Kennedy rơi vào cảnh kỹ thuật viên)
     for s in scenes:
         if s.get('caption') and s['end'] - s['start'] < 2.0:
@@ -233,6 +260,11 @@ def main():
     _plan = {x['id']: x for x in rz.load_json(ep / 'edl.json', {}).get('scenes', [])}
     if V3:
         v3_checks(ep, epi, tl, ctx, _plan, content_end, E, W)
+    if rz.pace(ep):
+        pace_checks(epi, _plan, content_end, E, W)
+        depth_check(ctx, [s for s in epi['scenes'] if s['start'] < content_end], E)
+        if epi.get('sources'):
+            E.append('còn màn hình nguồn QUELLEN (từ E002 bản dựng lại bỏ; chạy lại timeline.py)')
     # 1c. mỗi ảnh tĩnh, tài liệu hay sa bàn chỉ dùng 1 lần cả tập (sổ lỗi 41: E001 lặp LM-3, Lovell 3 lần)
     seen = {}
     for s in epi['scenes']:
@@ -281,7 +313,7 @@ def main():
                     E.append(f"{c['src']}: ảnh AI trông như thật phải có ảnh tham chiếu thật (refs), Sếp chốt 2026-12-05")
         d = min(s['end'], content_end) - s['start']
         if s['start'] < content_end:
-            if not V3 and d < 1.5 and s['kind'] != 'black' and not _plan.get(s['id'], {}).get('short_ok'):
+            if not rz.pace(ep) and d < 1.5 and s['kind'] != 'black' and not _plan.get(s['id'], {}).get('short_ok'):
                 E.append(f"{s['id']}: cảnh chỉ {d:.1f} s, dưới 1,5 s (người chấm E001 bắt là chớp hình; cố ý thì ghi short_ok)")
             if s['kind'] == 'clip' and d > 12:
                 W.append(f"{s['id']}: clip dài {d:.1f} s (sổ tay B.1: 3-10 giây; tờ luật: trên 12 giây là dài)")

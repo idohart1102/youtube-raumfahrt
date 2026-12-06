@@ -180,7 +180,7 @@ def v3_check(ep, ss, rows, E, W):
         r0 = rows.get(ss[0][0]) or {}
         keys = {x['key'] for x in refs_of(r0.get('refs', '')) if x.get('key')}
         if not any((cand.get(k) or {}).get('src') in keys or k in r0.get('refs', '') for k in top):
-            E.append(f'{ss[0][0]}: đoạn lời đầu chưa gán hình mở thuộc {K["hook_top"]} hạng đầu ({", ".join(top)}): hình đẹp nhất đặt ở 0-5 s')
+            E.append(f'{ss[0][0]}: đoạn lời đầu chưa gán hình mở thuộc {K["hook_top"]} hạng đầu ({", ".join(top)}): hình ấn tượng nhất mở tập, chuyển cảnh đầu trong giây 5-8')
     if not deep_early:
         E.append(f'chưa gán sa bàn/minh họa có chiều sâu cho một đoạn trước {K["depth_before"] // 60}:{K["depth_before"] % 60:02d} '
                  '(loại "minh họa", ghi chú có "sa bàn" hoặc "chiều sâu")')

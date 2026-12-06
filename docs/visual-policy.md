@@ -17,7 +17,8 @@ Một trang, dùng chung cho mọi người soi hình: GPT 6.2 sol (ảnh ghép,
 - **Logo chữ R** của kênh ở góc phải trên, đậm 85%, là thành phần hợp lệ (không chấm là "logo, watermark"). Logo, watermark, chữ đài truyền hình **của bên khác** là lỗi.
 
 ## Nhịp mở đầu
-- 5 giây đầu là hình mạnh nhất tập; cảnh đầu cắt trong giây 3-5 sang cú máy khác. Không cảnh nào dưới 3 giây.
+- Cảnh mở là hình ấn tượng nhất, có tính hook nhất của tập; lần chuyển cảnh đầu nằm trong giây 5-8, sang cú máy khác (Sếp chốt 2026-12-06).
+- Không cảnh nào dưới 1 giây. Không quá 3 cảnh dưới 2 giây liền nhau, trừ đoạn dựng nhanh có chủ ý đã khai (`montage_ok`).
 
 ## Mức lỗi
 - **Nặng**: hình làm người xem hiểu sai sự việc (sai vật, sai phe, sai nơi dưới câu khẳng định cụ thể), chữ nguồn/nhãn AI trên hình, cảnh tử nạn phô bày.

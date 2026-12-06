@@ -7,7 +7,7 @@ description: Bước 4b-4e của Raumzeugen - kế hoạch cảnh (edl.json), đ
 Bộ mẫu: `core/remotion/` (bộ áo theo kênh, `docs/bo-ao.md`). Hợp đồng dữ liệu: `core/remotion/src/types.ts`. Cú pháp mốc thời gian: đầu file `core/scripts/timeline.py`.
 
 ## Pha 1 (Opus, rồi đóng phiên)
-1. Viết `edl.json`: mỗi cảnh `{id, at, kind, src|img, in, year, caption?, motion?, anchor?, focus?, sabaan?, stand_in?, short_ok?, reuse_ok?}`.
+1. Viết `edl.json`: mỗi cảnh `{id, at, kind, src|img, in, year, caption?, motion?, anchor?, focus?, sabaan?, stand_in?, montage_ok?, reuse_ok?}`.
    - `at` neo vào từ trong lời, ví dụ `"ch03_2:Knall"`. Neo vào đầu tiếng gốc thì dùng `"o02"`.
    - `year` là năm của sự kiện lời đang kể. Máy so với năm của tư liệu để đòi nhãn.
    - Thẻ theo `card-rules.md`: mặc định không có thẻ; có thẻ thì mỗi chương tối đa 2, cách nhau ít nhất 30 giây.
@@ -16,7 +16,7 @@ Bộ mẫu: `core/remotion/` (bộ áo theo kênh, `docs/bo-ao.md`). Hợp đồ
    - Tư liệu đứng thay (đúng loại, khác vật hoặc ngày): từ E002 **không nhãn** trên hình; khai `"stand_in": "<năm/vật thật>"` (plan_lint đòi khi năm khác) và giữ lời không khẳng định đó là chính sự kiện. `caption` chỉ cho nhãn thời điểm đúng của chính hình.
    - **6 phút đầu** (bài học E001, sổ lỗi 41, 43): tiếng gốc sớm; mỗi ảnh tĩnh hoặc sa bàn dùng 1 lần cả tập, không dồn ảnh tĩnh ở đoạn mở (tỉ lệ video tính theo từng đoạn 6 phút, không chỉ cả tập).
 2. `HANDOFF.md`: chỗ dùng ảnh AI và lý do, cảnh khó, nhạc theo cú rẽ.
-   - Cảnh dưới 1,5 giây là lỗi máy (chớp hình); cố ý dựng nhanh thì ghi `short_ok: true`. Clip trên 12 giây, ảnh tĩnh trên 10 giây: cảnh báo.
+   - Nhịp cảnh (Sếp chốt 2026-12-06, từ E002 bản dựng lại): cảnh dưới 1 giây là lỗi máy, không ngoại lệ; hơn 3 cảnh dưới 2 giây liền nhau là lỗi, trừ đoạn dựng nhanh có chủ ý: mọi cảnh trong chuỗi ghi `montage_ok: "<lý do>"`. Cảnh mở là hình ấn tượng nhất (hạng 1 `qa/hook_rank.json`), lần chuyển cảnh đầu trong giây 5-8. Sa bàn/minh họa có chiều sâu 6-15 giây trước 2:00. Clip trên 12 giây, ảnh tĩnh trên 10 giây: cảnh báo.
    - Ảnh tĩnh có người: `plan_lint` dò mặt (Vision của macOS) và báo khi khung Ken Burns cắt mặt; sửa bằng `anchor: {"x": .., "y": ..}` (0..1, phần ảnh giữ lại) theo gợi ý, `motion: "none"` hoặc ảnh cắt rộng hơn.
 3. `timeline.py <mã>` rồi `plan_lint.py <mã>` (**lớp chặn 1**). Sửa tới khi ĐẠT. Từ bộ máy bản 5 lint còn bắt: hai cảnh từ hai bản sao của cùng cuộn phim (dHash, ghi `reuse_ok` nếu cố ý), thẻ hiện khi tên chương còn trên hình, mặt bị cắt. Lần đầu chạy lâu hơn (tính mã băm hình, có cache trong `media/`).
 

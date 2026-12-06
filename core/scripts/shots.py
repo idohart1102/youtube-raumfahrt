@@ -5,7 +5,7 @@ mỗi cảnh gộp nhiều cú máy, kế hoạch cảnh E002 trượt 67/257 c�
   .venv/bin/python core/scripts/shots.py E003 --describe          # GPT 6.2 sol mô tả các cảnh chưa mô tả (trang 12 cảnh, 3 khung/cảnh)
   .venv/bin/python core/scripts/shots.py E003 --report            # in qa/shots.md (chỉ mục chữ, vào git)
 
-Dò cảnh bằng ffmpeg (scene > 0,2), cảnh dài trên 8 s chia đôi tới khi <= 8 s; cảnh dưới 3 s đánh dấu "ngắn" (luật cấm cảnh dưới 3 s).
+Dò cảnh bằng ffmpeg (scene > 0,2), cảnh dài trên 8 s chia đôi tới khi <= 8 s; cảnh dưới 2 s đánh dấu "ngắn" (luật nhịp cảnh 2026-12-06: cấm cảnh dưới 1 s, tối đa 3 cảnh dưới 2 s liền nhau).
 GPT ghi mỗi cảnh: vật, nơi, người nhận ra được (chỉ khi có chữ/thẻ tên trên hình), năm nếu thấy, chữ trên hình (thẻ tiêu đề phim gốc),
 chất lượng 1-5, điểm đẹp 1-10 (ứng viên hình mở), có chuyển động máy rõ không, khung hỏng. Khung ở media/shots/ (xóa theo luật 12 giờ
 sau giao kho), danh mục ở qa/shots.json. plan_lint (tập v3) đòi mỗi đoạn cắt clip nằm trọn trong một cảnh đã mô tả.
@@ -54,7 +54,7 @@ def cmd_detect(ep, a):
                 ss, ee = round(s + k * step, 2), round(s + (k + 1) * step, 2)
                 sid = f'{a.src}@{ss:.1f}'
                 if sid not in db:
-                    db[sid] = {'src': a.src, 'start': ss, 'end': ee, 'split': parts > 1, 'short': ee - ss < 3.0}
+                    db[sid] = {'src': a.src, 'start': ss, 'end': ee, 'split': parts > 1, 'short': ee - ss < rz.CFG['pace']['short_lt']}
                     n += 1
         print(f'{a.src} {rg}: {n} cảnh mới')
     rz.save_json(ep / 'qa' / 'shots.json', db)
@@ -111,7 +111,7 @@ def cmd_report(ep, a):
             f"{v.get('chat_luong', '')} | {v.get('dep', '')} | {'có' if v.get('motion') else ''} | {v.get('hong', '')}{' NGẮN' if v.get('short') else ''} |"
             for k, v in sorted(db.items(), key=lambda kv: (kv[1]['src'], kv[1]['start']))]
     short = sum(1 for v in db.values() if v.get('short'))
-    (ep / 'qa' / 'shots.md').write_text(f'# Danh mục cảnh nguồn ({rz.code_of(ep)})\n{len(db)} cảnh, {short} cảnh dưới 3 s (không dùng làm cảnh riêng).\n\n'
+    (ep / 'qa' / 'shots.md').write_text(f'# Danh mục cảnh nguồn ({rz.code_of(ep)})\n{len(db)} cảnh, {short} cảnh dưới 2 s (dùng tiết chế: tối đa 3 cảnh ngắn liền nhau, trừ montage_ok).\n\n'
                                         '| Mã | Dài | Vật | Nơi | Người | Chữ trên hình | CL | Đẹp | Chuyển động | Hỏng |\n|---|---|---|---|---|---|---|---|---|---|\n'
                                         + '\n'.join(rows) + '\n', encoding='utf-8')
     print(ep / 'qa' / 'shots.md')

@@ -22,9 +22,7 @@ v3:            # luồng v3 (docs/decisions.md 2026-12-06; research/pipeline-v3-
   depth_dur: [6, 15]        # độ dài cảnh sa bàn mở đầu
   stand_in_warn: 0.20       # trần đứng thay (thời lượng tư liệu): cảnh báo tới khi MrBeast chốt thành lỗi
   stand_in_error: false
-  min_scene: 3.0           # không cảnh dưới 3 s trên toàn tập (Sếp chốt 2026-12-06), bỏ short_ok
-  hook_cut: [3.0, 5.0]      # cảnh đầu tập kết thúc trong khoảng này (hình đẹp nhất rồi cắt)
-  hook_top: 3               # cảnh 1 và 2 thuộc 3 hạng đầu của qa/hook_rank.json
+  hook_top: 1               # cảnh mở (cảnh 1) là hạng 1 của qa/hook_rank.json: hình ấn tượng nhất, có tính hook nhất (Sếp chốt 2026-12-06)
   hook_reuse_max: 1         # hình mở dùng lại ở cao trào, ngoài trần reuse_ok (MrBeast chọn 2026-12-06)
   reuse_ok_max: 3           # trần tạm, chốt sau nghiệm thu trên nguồn E002
   sheet_override_max: 5     # dòng ngoại lệ ảnh ghép mỗi tập (trần tạm)
@@ -33,6 +31,15 @@ v3:            # luồng v3 (docs/decisions.md 2026-12-06; research/pipeline-v3-
   illus_words_max: 8
   # mẫu chữ credit cấm trên hình (luật cứng 14). Tên tổ chức đứng riêng chỉ lỗi khi cả dòng chỉ là tên tổ chức.
   credit_orgs: [NASA, NARA, ESA, JAXA, Roskosmos, Bundesarchiv, 'U.S. Air Force', USAF, 'U.S. Navy', 'National Archives', AEC, DOE, 'Wikimedia', 'Wikimedia Commons', 'archive.org', 'Getty', 'AP', 'Reuters', 'NASA SVS', 'JSC', 'KSC', 'MSFC']
+
+# nhịp cảnh (Sếp chốt 2026-12-06, thay min_scene 3 s và hook_cut 3-5 s của v3), áp từ E002 bản dựng lại. Kèm theo từ E002:
+# sa bàn/minh họa có chiều sâu trước 2:00 (v3.depth_*) và bỏ màn hình QUELLEN. E001 giữ luật cũ (cảnh dưới 1,5 s, short_ok).
+pace:
+  from: 2
+  min_scene: 1.0            # cấm cảnh dưới 1 giây trên toàn tập, không ngoại lệ
+  short_lt: 2.0             # cảnh "ngắn" là cảnh dưới 2 giây
+  short_run_max: 3          # không quá 3 cảnh ngắn liền nhau, trừ đoạn dựng nhanh có chủ ý: mọi cảnh trong chuỗi ghi montage_ok: "<lý do>"
+  hook_cut: [5.0, 8.0]      # lần chuyển cảnh đầu (cảnh mở kết thúc) nằm trong giây 5-8
 
 timeline:
   lead_in: 0.8           # giây trước câu đầu

@@ -124,9 +124,9 @@ def t_plan_lint(e002: Path, tmp: Path):
     case('plan_lint trên bản chép E002: bắt lặp đoạn tư liệu trong cùng nguồn', bool(rep) or None,
          f'{len(rep)} cặp (vd {rep[0][:120]})' if rep else 'không có cặp nào (kiểm thủ công: nguồn có trên máy?)')
     case('plan_lint trên bản chép E002: 12 reuse_ok vượt trần 3 và chưa có GPT xác nhận', 'cảnh reuse_ok' in out and 'chưa có GPT 6.2 sol xác nhận' in out)
-    n3 = sum(1 for l in out.splitlines() if 'dưới 3 s (cấm trên toàn tập' in l)
-    case('nhịp mở đầu: cảnh dưới 3 s bị chặn trên bản chép E002 (55 cảnh theo số đo)', n3 >= 40, f'{n3} cảnh')
-    case('nhịp mở đầu: cảnh đầu E002 (7,4 s) không cắt trong giây 3-5', 'phải cắt trong giây 3-5' in out)
+    n1 = sum(1 for l in out.splitlines() if 'dưới 1 s (cấm trên toàn tập' in l)
+    case('nhịp cảnh (Sếp chốt 2026-12-06): cảnh dưới 1 s bị chặn, cảnh 1-3 s không còn bị chặn riêng', 'dưới 3 s' not in out, f'{n1} cảnh dưới 1 s')
+    case('nhịp cảnh: cảnh đầu bản chép E002 (7,4 s) nằm trong giây 5-8, không báo', 'lần chuyển cảnh đầu ở' not in out)
     case('nhịp mở đầu: s001 và s002 nối tiếp cùng cú máy F02', 'nối tiếp cùng một cú máy' in out)
     case('nhịp mở đầu: thiếu qa/hook_rank.json là lỗi', 'chưa có qa/hook_rank.json' in out)
     return out

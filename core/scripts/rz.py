@@ -64,6 +64,12 @@ def v3(ep: Path) -> bool:
     return n >= int(CFG.get('v3', {}).get('from', 3))
 
 
+def pace(ep: Path) -> bool:
+    """True nếu tập theo luật nhịp cảnh Sếp chốt 2026-12-06 (config pace, áp từ E002 bản dựng lại): cấm cảnh dưới 1 s, không quá
+    3 cảnh dưới 2 s liền nhau (trừ montage_ok), chuyển cảnh đầu trong giây 5-8; kèm sa bàn có chiều sâu trước 2:00 và bỏ màn QUELLEN."""
+    return ep_num(ep) >= int(CFG.get('pace', {}).get('from', 2))
+
+
 def episode_dir(arg: str | Path) -> Path:
     """Nhận E001, E001_slug hoặc đường dẫn; trả thư mục tập."""
     p = Path(arg)

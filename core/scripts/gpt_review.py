@@ -304,8 +304,8 @@ SCHEMA_HOOK = {'type': 'object', 'additionalProperties': False, 'required': ['ra
 
 
 def do_hook(a, ep):
-    """Xếp hạng ứng viên hình mở 0-5 s trong hook.yaml trên MỘT trang (luồng v3, mục 2.9; Sếp chốt 2026-12-06). Chỉ GPT ghi
-    qa/hook_rank.json; plan_lint và coverage.py đòi cảnh mở thuộc 3 hạng đầu."""
+    """Xếp hạng ứng viên hình mở (cảnh mở, chuyển cảnh đầu trong giây 5-8) trong hook.yaml trên MỘT trang (luồng v3, mục 2.9;
+    Sếp chốt 2026-12-06). Chỉ GPT ghi qa/hook_rank.json; plan_lint và coverage.py đòi cảnh mở là hạng 1 (config v3.hook_top)."""
     from PIL import Image, ImageDraw  # noqa: PLC0415
     hk = rz.load_yaml(ep / 'hook.yaml') or {}
     cand = [c for c in (hk.get('candidates') or []) if c and c.get('id') and c.get('src')]

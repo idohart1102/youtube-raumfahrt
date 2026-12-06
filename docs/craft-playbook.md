@@ -1,5 +1,5 @@
 # Sổ tay tay nghề Raumzeugen
-Bản 1.17, 2026-12-06. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
+Bản 1.19, 2026-12-06. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
 
 Cách dùng:
 - Mọi điều ở đây là **mặc định**. Làm khác thì theo **Điều 6 của hiến pháp**: có bằng chứng, hoặc khai báo thí nghiệm.
@@ -265,7 +265,7 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
   - Thay cho Avenir Next, Menlo, Georgia (font hệ điều hành, giấy phép thương mại chưa rõ).
 - Không dùng màu cam hoặc vàng hổ phách, thẻ "?" của Sternenakte, hay khuôn của Tiefe & Ferne.
 - Tư liệu cũ giữ màu gốc, phủ một lớp hạt nhẹ.
-- Độ dài cảnh: 3-6 giây ở đoạn kịch tính; 6-10 giây ở cảnh tư liệu dài, đoạn giải thích hoặc có tiếng gốc. **Từ E003 không cảnh nào dưới 3 giây** (bỏ `short_ok`). **Mở đầu** (Sếp chốt 2026-12-06): 5 giây đầu là hình đẹp nhất tập (ứng viên ở `hook.yaml`, GPT 6.2 sol xếp hạng, cảnh 1 và 2 thuộc 3 hạng đầu), cảnh đầu dài 3-5 giây rồi cắt sang cú máy khác; hình mở được dùng lại ở cao trào 1 lần (`hook_reuse`, khác mốc hoặc khác khung). Một tập 27 phút cần khoảng 200-400 cảnh video không lặp, nên kiểm kê kho tư liệu ngay khi chọn đề.
+- Độ dài cảnh: 3-6 giây ở đoạn kịch tính; 6-10 giây ở cảnh tư liệu dài, đoạn giải thích hoặc có tiếng gốc. **Nhịp cảnh** (Sếp chốt 2026-12-06, từ E002 bản dựng lại; thay luật cấm cảnh dưới 3 giây): cấm cảnh dưới 1 giây; không quá 3 cảnh dưới 2 giây liền nhau, trừ đoạn dựng nhanh có chủ ý mà mọi cảnh trong chuỗi khai `montage_ok: "<lý do>"` (bỏ `short_ok`). **Mở đầu** (Sếp chốt 2026-12-06): cảnh mở là hình ấn tượng nhất, có tính hook nhất của tập (ứng viên ở `hook.yaml`, GPT 6.2 sol xếp hạng, cảnh mở là hạng 1); lần chuyển cảnh đầu nằm trong giây 5-8, sang cú máy khác; lời đọc trên cảnh mở không khẳng định hình là nơi/sự việc khác (khai `stand_in` nếu cần); hình mở được dùng lại ở cao trào 1 lần (`hook_reuse`, khác mốc hoặc khác khung). Một tập 27 phút cần khoảng 200-400 cảnh video không lặp, nên kiểm kê kho tư liệu ngay khi chọn đề.
 - **Bài học E001** (sổ lỗi 41): kiểm ngay từ bước tư liệu có hình chuyển động của **nhân vật chính** với giấy phép rõ; độ dài đoạn kể về một người hoặc vật vừa với lượng hình hợp lệ của họ. Mỗi ảnh tĩnh hoặc sa bàn dùng 1 lần cả tập. 6 phút đầu không dồn ảnh tĩnh: tỉ lệ tư liệu thật tính cho từng đoạn 6 phút (75% đoạn đầu, 70% đoạn sau, từ E003), không chỉ cả tập; đầu tập ưu tiên phim (huấn luyện, phóng, họp báo).
 - **Cuối video**: màn hình kết (từ E003 không còn màn hình ghi nguồn; nguồn ở mô tả) 15-20 giây dẫn tới một tập liên quan. Chưa có tập liên quan thì dẫn tới tập mới nhất kèm nút đăng ký. Các phần tử màn hình kết gắn lúc đăng theo kênh được chọn; video trong kho chỉ để trống vùng 15-20 giây cuối (hiến pháp Điều 7a).
 - **Soát clip**: lập ảnh ghép khung mỗi 1-3 giây quanh mỗi mốc cắt. Phim 1970 hay có khung nhiễu băng VHS, bảng đo phim, chữ của đài truyền hình. Ảnh ghép mỗi 40 giây không bắt được các lỗi này.
@@ -570,6 +570,7 @@ Chạy script trên bản mô tả và danh sách tag, ghi kết quả vào nh�
 | 2026-12-04 | Test Apollo 13 (58 giây, 3 bản) | Sa bàn, tiếng gốc, nhạc tự hạ và tắt đúng lúc, SFX gắn cảnh | Dễ hiểu và giữ chân hơn bản chỉ có tư liệu và nhạc | Gemini so cạnh nhau: B 8,5 / A 7,0 / C 5,5; chấm riêng gần như ngang nhau | Sếp duyệt B làm mặc định (B.1-B.3) |
 
 ## Lịch sử sổ tay
+- 1.19 (2026-12-06): Sếp chốt nhịp cảnh, từ E002 bản dựng lại (B.1): cấm cảnh dưới 1 giây (thay 3 giây); tối đa 3 cảnh dưới 2 giây liền nhau trừ `montage_ok`; cảnh mở là hình ấn tượng nhất, chuyển cảnh đầu trong giây 5-8 (thay "5 giây đầu, cắt giây 3-5").
 - 1.18 (2026-12-06): Sếp sửa: logo R hiện liên tục từ đầu tới cuối video, không ẩn (B.1; MrBeast duyệt thay Sếp). E002 bản trong kho giữ luật cũ.
 - 1.17 (2026-12-06): luồng v3 (MrBeast ghi theo quyết định Sếp, từ E003): tư liệu thật 75% cả tập và 6 phút đầu, 70% đoạn sau; B.4 minh họa 4 cách, sa bàn trước 2:00, luật câu khẳng định cụ thể không dùng hình đứng thay; bỏ màn hình ghi nguồn và tiền tố "Foto:" trên hình.
 - 1.16 (2026-12-06): Sếp chốt: logo R 3 màu góc phải trên mọi tập từ E002, đậm 85%, thumbnail không logo (B.1; MrBeast duyệt thay Sếp).
