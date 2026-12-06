@@ -8,6 +8,7 @@ F04:
   year: 1962
   kind: video
   death_audio: false
+  crop: '310:212:8:14'  # ghim khung cắt cũ: E002 miễn N1 (MrBeast quyết 2026-12-06)
 F05:
   file: media/raw/F05-Starfish-Prime-Interim-Report-by-Commander-JTF-8.ogv
   title: Starfish Prime Interim Report by Commander JTF-8
@@ -20,6 +21,7 @@ F05:
   death_audio: false
   note: 'Gồm 4 phim: Interim Report (0:00-7:45, có tiếng), Fishbowl Auroral Sequences có thẻ tên STAR FISH SAMOA / MAUNA LOA
     / TONGATAPU (khoảng 7:15-12:30), Dominic on Fishbowl Phenomenon, Fishbowl XR Summary (câm)'
+  crop: '400:300:0:0'  # ghim khung cắt cũ: E002 miễn N1 (MrBeast quyết 2026-12-06)
 F06:
   file: media/raw/F06-Operation-Fishbowl-High-Altitude-Weapons-Effects-USAF.ogv
   title: Operation Fishbowl High Altitude Weapons Effects USAF
@@ -43,6 +45,7 @@ F07:
   year: 1959
   kind: video
   death_audio: false
+  crop: '478:360:0:0'  # ghim khung cắt cũ: E002 miễn N1 (MrBeast quyết 2026-12-06)
 F08:
   file: media/raw/F08-High-Altitude-Nuclear-Weapon-Effects-Part-One.ogv
   title: High Altitude Nuclear Weapon Effects Part One
@@ -55,6 +58,7 @@ F08:
   death_audio: false
   note: 'Archive ghi 1963 nhưng có dấu Defense Nuclear Agency (lập 1971): năm làm phim chưa chắc. Chỉ dùng phần hoạt hình
     giải thích, không gán là phim 1962'
+  crop: '386:266:12:18'  # ghim khung cắt cũ: E002 miễn N1 (MrBeast quyết 2026-12-06)
 F12:
   file: media/raw/F12-High-Altitude-Nuclear-Weapon-Effects-Part-Two.ogv
   title: High Altitude Nuclear Weapon Effects Part Two
@@ -67,6 +71,7 @@ F12:
   death_audio: false
   note: 'Archive ghi 1963 nhưng có dấu Defense Nuclear Agency (lập 1971): năm làm phim chưa chắc. Chỉ dùng phần hoạt hình
     giải thích, không gán là phim 1962'
+  crop: '392:266:8:18'  # ghim khung cắt cũ: E002 miễn N1 (MrBeast quyết 2026-12-06)
 F09:
   file: media/raw/F09-Telstar-Brings-World-Closer-1962.mpeg
   title: Telstar Brings World Closer 1962
@@ -78,6 +83,7 @@ F09:
   year: 1962
   kind: video
   death_audio: false
+  crop: '706:480:6:0'  # ghim khung cắt cũ: E002 miễn N1 (MrBeast quyết 2026-12-06)
 F10:
   file: media/raw/F10-Universal-Newsreel-Kennedy-on-Telstar-1962.mov
   title: Universal Newsreel Kennedy on Telstar 1962
@@ -90,6 +96,7 @@ F10:
   kind: video
   death_audio: false
   note: Chỉ 0:00-1:15 dùng được (Kennedy họp báo qua Telstar); phần sau là golf, điền kinh
+  crop: '1280:720:0:0'  # ghim khung cắt cũ: E002 miễn N1 (MrBeast quyết 2026-12-06)
 A01:
   file: media/raw/A01-Kennedy-Address-Nuclear-Test-Ban-Treaty-26-July-1963.mp3
   title: Kennedy Address Nuclear Test Ban Treaty 26 July 1963
@@ -111,6 +118,7 @@ F01:
   year: 1962
   kind: video
   death_audio: false
+  crop: '1104:588:0:0'  # ghim khung cắt cũ: E002 miễn N1 (MrBeast quyết 2026-12-06)
 F02:
   file: media/raw/F02-USAF-Participation-in-Operation-Dominic.webm
   title: USAF Participation in Operation Dominic
@@ -123,6 +131,7 @@ F02:
   death_audio: false
   note: Phim USAF in năm 1965 (bìa "CONFIDENTIAL January 1965"), cảnh quay 1962; phần lớn là đảo Christmas (thả bom), chỉ
     dùng đoạn Johnston/Thor cho Fishbowl
+  crop: '596:442:42:0'  # ghim khung cắt cũ: E002 miễn N1 (MrBeast quyết 2026-12-06)
 F11:
   file: media/raw/F11-NASA-Van-Allen-Probes-Human-Made-Bubble.mp4
   title: NASA Van Allen Probes Human-Made Bubble
@@ -146,6 +155,7 @@ F13:
   year: 2016
   kind: video
   death_audio: false
+  crop: '1918:864:0:162'  # ghim khung cắt cũ: E002 miễn N1 (MrBeast quyết 2026-12-06)
 I01:
   file: media/raw/I01-Kennedy-signs-Test-Ban-Treaty-1963.jpg
   title: Kennedy signs Test Ban Treaty 1963

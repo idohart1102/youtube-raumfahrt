@@ -49,11 +49,11 @@
   "note": ""
  },
  "s018": {
-  "h0": "df624093291a",
+  "h0": "307b180af1d0",
   "by": "gpt-6.2-sol",
-  "page_sha": "58fa10570962",
-  "ts": "2026-12-05T21:41:45",
-  "note": "Khung đầu gần trùng bố cục với khung cuối s017b, chủ yếu đổi từ xanh sang cam."
+  "page_sha": "b28f5475c099",
+  "ts": "2026-12-06T13:34:32",
+  "note": "Cả ba khung trở lại góc Trái Đất màu cam gần như s016, cùng nguồn F17 và còn chữ tiếng Anh ở góc trái trên."
  },
  "s019": {
   "h0": "1c8d6abded30",
@@ -658,11 +658,11 @@
   "note": ""
  },
  "s157": {
-  "h0": "5af465f7273e",
+  "h0": "c6a20085409d",
   "by": "gpt-6.2-sol",
-  "page_sha": "48fb3264e877",
-  "ts": "2026-12-05T22:28:21",
-  "note": "Khung đầu lặp gần như nguyên bố cục màn CRT và mái vòm ở cuối s155. Cảnh lá cờ phù hợp với nhãn truyền thử Telstar. [NASA](https://www.nasa.gov/history/telstar-opened-era-of-global-satellite-television/)"
+  "page_sha": "b28f5475c099",
+  "ts": "2026-12-06T13:34:32",
+  "note": ""
  },
  "s159": {
   "h0": "ceecf75c8fd8",
@@ -903,11 +903,11 @@
   "note": "Ba khung là bản đồ đường bay tên lửa năm 1959, đã khai hình đứng thay. Hình ít gắn với câu về việc Liên Xô ký hiệp ước năm 1967."
  },
  "s231": {
-  "h0": "87f09a9928e1",
+  "h0": "f59be53a8c11",
   "by": "gpt-6.2-sol",
-  "page_sha": "9b6873ca7896",
-  "ts": "2026-12-05T23:09:52",
-  "note": ""
+  "page_sha": "50ef271a49b6",
+  "ts": "2026-12-06T13:34:32",
+  "note": "Cả ba khung có chữ tiếng Anh nhỏ ở góc trên trái. Minh họa quỹ đạo đã khai đứng thay và hợp với câu chuyển."
  },
  "s240": {
   "h0": "883c85a6d138",
@@ -917,18 +917,18 @@
   "note": "Cả ba khung cho thấy vụ nổ năm 1962. F04 là phim tổng hợp nhiều vụ thử, nên ảnh ghép chưa đủ để xác nhận đây là Starfish Prime. [Danh mục tư liệu NNSS](https://nnss.gov/wp-content/uploads/NTA-Video-Catalog.pdf#page=79)"
  },
  "s241": {
-  "h0": "b7eb35b3e154",
+  "h0": "0c5436a3aaca",
   "by": "gpt-6.2-sol",
-  "page_sha": "3ce9123fae30",
-  "ts": "2026-12-05T21:24:28",
-  "note": "Cả ba khung dùng hình đứng thay đã khai. Các chấm xanh biểu thị khoảng 9.300 vệ tinh hoạt động vào tháng 2/2024, dễ bị hiểu là số liệu cho câu «hơn 10.000 hiện nay». [NASA SVS](https://svs.gsfc.nasa.gov/5258)"
+  "page_sha": "86ac0ae92184",
+  "ts": "2026-12-06T13:34:32",
+  "note": "Cả ba khung còn chú giải tiếng Anh nhỏ. Lớp vệ tinh hoạt động phù hợp với chủ đề, nhưng dữ liệu tháng 2/2024 dễ bị hiểu là dữ liệu của con số năm 2026 trong lời dẫn."
  },
  "s242": {
-  "h0": "e265c465db6d",
+  "h0": "f2dc165caf54",
   "by": "gpt-6.2-sol",
-  "page_sha": "87df61f296cc",
-  "ts": "2026-12-05T23:09:52",
-  "note": ""
+  "page_sha": "86ac0ae92184",
+  "ts": "2026-12-06T13:34:32",
+  "note": "Khung đầu lặp bố cục quỹ đạo của khung cuối s241 và vẫn còn chú giải tiếng Anh nhỏ. Câu hỏi về Telstar là nhịp chuyển chủ đề."
  },
  "s243": {
   "h0": "36c312b5587b",
@@ -1155,11 +1155,11 @@
   "note": "Ba khung cho thấy thiết bị đo của Mỹ năm 1962 đã khai stand_in. Hình lệch ý khi lời chuyển sang đàm phán năm 1963."
  },
  "s213": {
-  "h0": "c714a32c21ce",
+  "h0": "11d68869f87b",
   "by": "gpt-6.2-sol",
-  "page_sha": "2c517f4b171e",
-  "ts": "2026-12-05T21:16:30",
-  "note": "Ảnh Kennedy đúng ngày 26/7/1963 theo nguồn đã khai. Khung ảnh còn dải đen hai bên."
+  "page_sha": "adaccf4b101c",
+  "ts": "2026-12-06T13:34:32",
+  "note": "Ảnh Kennedy và nhãn «26. Juli 1963» khớp lời. Khung tĩnh còn dải đen hai bên."
  },
  "s220": {
   "h0": "2a55b1d01d07",
@@ -1174,13 +1174,6 @@
   "page_sha": "bdf324d58ce9",
   "ts": "2026-12-05T21:16:30",
   "note": ""
- },
- "s224": {
-  "h0": "315c00b9bea8",
-  "by": "gpt-6.2-sol",
-  "page_sha": "a07f17748da3",
-  "ts": "2026-12-05T21:24:28",
-  "note": "Ảnh Kennedy ký văn kiện phê chuẩn đúng chủ đề. Nhãn đã khai ghi ngày 7/10/1963, giúp phân biệt với ngày hiệp ước có hiệu lực 10/10. [Thư viện JFK](https://www.jfklibrary.org/sites/default/files/2018-05/2008Winter.pdf#page=17)"
  },
  "s230": {
   "h0": "7bdf635fa548",
@@ -1204,18 +1197,18 @@
   "note": "Cả ba khung đã khai hình đứng thay. Ghi chú nội bộ để năm chưa rõ, trong khi nguồn F08 ghi 1963."
  },
  "s236": {
-  "h0": "ae0caf31eff1",
+  "h0": "414da0cfcb7f",
   "by": "gpt-6.2-sol",
-  "page_sha": "9e1f3c5f8f91",
-  "ts": "2026-12-05T21:24:28",
-  "note": "Cả ba khung minh họa Starlink trong khi câu thoại chỉ nói về cảnh báo tình báo. Khai nội bộ ghi 2016/2017 trong khi nguồn ghi 2024."
+  "page_sha": "50ef271a49b6",
+  "ts": "2026-12-06T13:34:32",
+  "note": "Ba khung là minh họa quỹ đạo Starlink đã khai đứng thay. Ghi chú nội bộ 2016/2017 sai với mốc dữ liệu tháng 2/2024 của NASA. [NASA SVS 5258](https://svs.gsfc.nasa.gov/5258)"
  },
  "s237": {
-  "h0": "0ef722de5332",
+  "h0": "9bf4f40c60fa",
   "by": "gpt-6.2-sol",
-  "page_sha": "9b6873ca7896",
-  "ts": "2026-12-05T23:09:52",
-  "note": "Ba khung lặp bố cục quỹ đạo của s231 với Trái Đất nhỏ hơn. Ảnh ghép chưa đủ để xác định có dùng lại đúng đoạn cắt hay không."
+  "page_sha": "86ac0ae92184",
+  "ts": "2026-12-06T13:34:32",
+  "note": "Cả ba khung còn dòng chú giải tiếng Anh nhỏ ở góc trên trái. Hình đứng thay phù hợp với câu dẫn."
  },
  "s239": {
   "h0": "f0d2c29a69e5",
@@ -1267,11 +1260,11 @@
   "note": "Khung cuối có một chấm đen nhỏ sát mép phải quầng sáng."
  },
  "s017": {
-  "h0": "92f022e2eb08",
+  "h0": "25f5dba79bc9",
   "by": "gpt-6.2-sol",
-  "page_sha": "58fa10570962",
-  "ts": "2026-12-05T21:41:45",
-  "note": ""
+  "page_sha": "b28f5475c099",
+  "ts": "2026-12-06T13:34:32",
+  "note": "Khung đầu gần trùng bố cục với khung cuối s016. Cả ba khung còn chữ tiếng Anh ở góc trái trên."
  },
  "s047": {
   "h0": "95c13e6ef221",
@@ -1323,11 +1316,11 @@
   "note": "Cả ba khung có viền tối mỏng hai bên. Cảnh tàu ngoài khơi đã khai hình đứng thay."
  },
  "s016": {
-  "h0": "4249ca32ef8c",
+  "h0": "d1e7bbc00951",
   "by": "gpt-6.2-sol",
-  "page_sha": "e353fdd3a62c",
-  "ts": "2026-12-05T21:24:28",
-  "note": ""
+  "page_sha": "b28f5475c099",
+  "ts": "2026-12-06T13:34:32",
+  "note": "Cả ba khung còn chữ tiếng Anh nhỏ ở góc trái trên."
  },
  "s057": {
   "h0": "a3da9424652e",
@@ -1470,11 +1463,11 @@
   "note": "Ba khung là đồ họa quỹ đạo đã khai hình đứng thay. Lời nói về mốc hiệu lực năm 1967. Ghi chú nội bộ đề 2016/2017, trong khi SVS 5258 dùng dữ liệu tháng 2/2024. [NASA SVS](https://svs.gsfc.nasa.gov/5258?form=MG0AV3)"
  },
  "s238": {
-  "h0": "bc755d392b0a",
+  "h0": "25ff1b0313d5",
   "by": "gpt-6.2-sol",
-  "page_sha": "87df61f296cc",
-  "ts": "2026-12-05T23:09:52",
-  "note": "Ảnh Điện Kremlin đã khai đứng thay. Khung có hai dải đen dọc."
+  "page_sha": "86ac0ae92184",
+  "ts": "2026-12-06T13:34:32",
+  "note": "Khung ảnh Điện Kremlin còn dải đen dọc hai mép. Ảnh đã khai đứng thay và câu dẫn chỉ nêu lời phủ nhận của Moskva."
  },
  "s194b": {
   "h0": "b8b935c559c5",
@@ -1491,11 +1484,11 @@
   "note": "Hai khung đầu mô phỏng Telstar tiếp sóng, dễ gợi rằng vệ tinh vẫn hoạt động khi lời chỉ nói nó còn bay trên quỹ đạo. Tư liệu 1962 đã khai đứng thay."
  },
  "s017b": {
-  "h0": "7d07f81b1137",
+  "h0": "2cc7f407bd80",
   "by": "gpt-6.2-sol",
-  "page_sha": "58fa10570962",
-  "ts": "2026-12-05T21:41:45",
-  "note": ""
+  "page_sha": "b28f5475c099",
+  "ts": "2026-12-06T13:34:32",
+  "note": "Cả ba khung còn hai dòng chú giải tiếng Anh nhỏ ở góc trái trên."
  },
  "s072n": {
   "h0": "8fc20e3f0254",
@@ -1519,11 +1512,11 @@
   "note": "Cả bốn khung còn viền đen mỏng hai bên. Hoạt hình đã được khai là hình đứng thay."
  },
  "s172t": {
-  "h0": "1a75696b2452",
+  "h0": "d4c22d36cbf9",
   "by": "gpt-6.2-sol",
-  "page_sha": "071592756d8c",
-  "ts": "2026-12-05T22:28:21",
-  "note": ""
+  "page_sha": "adaccf4b101c",
+  "ts": "2026-12-06T13:34:32",
+  "note": "Hình năm 1961 đã khai đứng thay và phù hợp với câu giới thiệu TRAAC và Transit 4B. Khung tĩnh còn dải đen hai bên."
  },
  "s067": {
   "h0": "8c4a9a03dd41",
@@ -1546,13 +1539,6 @@
   "ts": "2026-12-05T22:31:03",
   "note": "Hoạt họa đã khai là hình đứng thay. Dòng nguồn ghi 1963, còn ghi chú nội bộ ghi “Jahr unklar”."
  },
- "s029k": {
-  "h0": "9e8b8a625e08",
-  "by": "gpt-6.2-sol",
-  "page_sha": "1a57e93706e8",
-  "ts": "2026-12-05T23:09:52",
-  "note": "Họp báo tháng 7 đã khai hình đứng thay và phù hợp với câu giới thiệu Kennedy. Cuối cảnh bắt đầu cụm «Im März», dễ khiến người xem gán mốc tháng 3 cho hình họp báo."
- },
  "s211d": {
   "h0": "9a4fbbff3872",
   "by": "gpt-6.2-sol",
@@ -1573,13 +1559,6 @@
   "page_sha": "9b6873ca7896",
   "ts": "2026-12-05T23:09:52",
   "note": "Ba khung chớp nổ đã khai hình đứng thay cho lời kể về nghị quyết. Mục nguồn ghi 1963, còn mô tả nội bộ ghi «Jahr unklar»."
- },
- "s163": {
-  "h0": "6e86c6b310e8",
-  "by": "gpt-6.2-sol",
-  "page_sha": "e04e6e50f605",
-  "ts": "2026-12-05T23:12:35",
-  "note": "Bốn khung dùng hình Telstar tháng 7 đã khai stand_in. Lời dẫn kể sự cố tháng 11 mà không quy sự cố cho hình đang chiếu."
  },
  "s205": {
   "h0": "39998d4ed2d3",
@@ -1617,11 +1596,11 @@
   "note": "Khung 1 đúng lễ ký Hiệp ước Không gian ngày 27/01/1967. Nhãn ngày ký khớp ảnh. [Tư liệu NASA](https://www.nasa.gov/wp-content/uploads/2023/04/1967.pdf#page=35)"
  },
  "s234": {
-  "h0": "d4a6c95ca9a2",
+  "h0": "36c60a7dc7dd",
   "by": "gpt-6.2-sol",
-  "page_sha": "4d667dcff4b5",
-  "ts": "2026-12-05T23:12:35",
-  "note": "Ảnh trụ sở LHQ năm 2023 đã khai hình đứng thay và có caption ghi năm. Khung dọc để dải đen rộng hai bên."
+  "page_sha": "50ef271a49b6",
+  "ts": "2026-12-06T13:34:32",
+  "note": "Khung duy nhất còn dải đen dọc hai bên. Ảnh trụ sở LHQ năm 2023 đã khai đứng thay cho đoạn nhắc phiên bỏ phiếu năm 2024."
  },
  "s117": {
   "h0": "b36c8e3e8948",
@@ -1659,39 +1638,25 @@
   "note": "Chữ sát đáy biểu đồ bị cắt nhẹ ở cả bốn khung. Đoạn hoạt họa đã được khai là hình đứng thay."
  },
  "s233v": {
-  "h0": "e0ef6d20f144",
+  "h0": "1219fa5b2afd",
   "by": "gpt-6.2-sol",
-  "page_sha": "c3770625221c",
-  "ts": "2026-12-05T23:42:22",
-  "note": "Các điểm quỹ đạo và chú giải khá khó đọc ở cả ba khung. Hình NASA đã được khai là hình đứng thay."
- },
- "s202": {
-  "h0": "d191fc16d35c",
-  "by": "gpt-6.2-sol",
-  "page_sha": "1893a58b2588",
-  "ts": "2026-12-05T23:43:36",
-  "note": "Ba khung quay một cơ sở Mỹ, dễ bị hiểu là địa điểm ở Kazakhstan. Đã khai đứng thay và câu đọc chỉ nói sự kiện diễn ra trên vùng đất có dân cư."
+  "page_sha": "50ef271a49b6",
+  "ts": "2026-12-06T13:34:32",
+  "note": "Hai khung đầu lặp bố cục quỹ đạo cam của s231. Cả ba khung có chữ tiếng Anh nhỏ ở góc trên trái, khung cuối thêm dòng «Active Satellites»."
  },
  "s232": {
-  "h0": "191fc8e331b5",
+  "h0": "de8e2a3b31b2",
   "by": "gpt-6.2-sol",
-  "page_sha": "e40f61566912",
-  "ts": "2026-12-06T00:34:21",
-  "note": "Ảnh ngoại cảnh Nhà Trắng chụp tháng 6 dùng khi lời nhắc tuyên bố tháng 2. Mốc ảnh chỉ có trong khai báo nội bộ."
+  "page_sha": "50ef271a49b6",
+  "ts": "2026-12-06T13:34:32",
+  "note": "Khung duy nhất còn dải đen dọc hai bên. Ảnh ngoại cảnh Nhà Trắng tháng 6 đã khai đứng thay cho đoạn nhắc tuyên bố tháng 2."
  },
  "s167t": {
-  "h0": "00ad82270185",
+  "h0": "1f9940f08bd7",
   "by": "gpt-6.2-sol",
-  "page_sha": "e40f61566912",
-  "ts": "2026-12-06T00:34:21",
-  "note": "Đúng vệ tinh Telstar. Ảnh chụp năm 1962 dùng khi lời kể lần hỏng cuối tháng 2/1963, mốc ảnh chỉ có trong khai báo nội bộ."
- },
- "s165": {
-  "h0": "ab3759496e3d",
-  "by": "gpt-6.2-sol",
-  "page_sha": "eeb189113d29",
-  "ts": "2026-12-06T09:01:39",
-  "note": "Cả ba khung đều ghi «Andover, Juli 1962», giúp người xem phân biệt thời điểm quay ăng-ten với lần khôi phục Telstar vào tháng 12."
+  "page_sha": "adaccf4b101c",
+  "ts": "2026-12-06T13:34:32",
+  "note": "Ảnh năm 1962 cho thấy đúng vệ tinh Telstar được nhắc tới. Khung tĩnh còn dải đen hai bên."
  },
  "s002": {
   "h0": "9a7896b74c1e",
