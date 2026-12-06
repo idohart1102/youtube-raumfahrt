@@ -5,7 +5,7 @@
   .venv/bin/python core/scripts/status.py override E001 --gate sheet --reason "..."   # chỉ Opus: ngoại lệ có lý do
   .venv/bin/python core/scripts/status.py override E001 --gate chapter:ch08 --by sep --reason "Sếp quyết ..."  # cổng Neon: chỉ khi Sếp quyết
   .venv/bin/python core/scripts/status.py dieu9 E001                 # tạo qa/dieu9.md (bảng kiểm hiến pháp Điều 9) để Opus điền
-  .venv/bin/python core/scripts/status.py vidiq E001 --score 86 --thumb A.jpg            # ghi điểm vidiq_score_thumbnail (≥ 80)
+  .venv/bin/python core/scripts/status.py vidiq E001 --score 86 --thumb A.jpg            # ghi điểm vidiq_score_thumbnail (≥ 80); đổi tên A.jpg → A-vidiq86.jpg
   .venv/bin/python core/scripts/status.py vidiq E001 --pending --reason "hết credit vidIQ"  # cờ chưa chấm vidIQ (v4.9 mục 5.6)
   .venv/bin/python core/scripts/status.py thumb-offer E006 --p1 P1.jpg --p2 P2.jpg --why1 "..." --why2 "..."  # trình Sếp 2 phương án (v5.0)
   .venv/bin/python core/scripts/status.py thumb-choice E006 --pick 1 --note "Sếp chọn trên item E006, 2026-12-07"  # ghi lựa chọn của Sếp
@@ -279,14 +279,15 @@ def offer_drift(ep, tc):
     offer = tc.get('offer') or {}
     if len(offer) != 2:
         return 'chưa trình Sếp 2 phương án (status.py thumb-offer)'
-    cur = {p.name: rz.file_sha(p, 16) for p in rz.thumbs(ep)}
-    want = {o['file']: o['sha'] for o in offer.values()}
+    B = sigs.thumb_base  # so theo tên gốc: đổi tên theo điểm vidIQ không phải là đổi ảnh
+    cur = {B(p.name): rz.file_sha(p, 16) for p in rz.thumbs(ep)}
+    want = {B(o['file']): o['sha'] for o in offer.values()}
     extra = [n for n in cur if n not in want]
     changed = [n for n in cur if n in want and cur[n] != want[n]]
     if extra or changed:
         return (f"goi-dang/thumb/ khác cặp đã trình Sếp (thêm: {', '.join(extra) or '-'}; đổi sau khi trình: {', '.join(changed) or '-'}); "
                 'trình lại bằng thumb-offer')
-    keep = tc.get('pick') or list(want)
+    keep = [B(n) for n in tc.get('pick') or []] or list(want)
     lost = [n for n in keep if n not in cur]
     if lost:
         return f"thiếu {', '.join(lost)} trong goi-dang/thumb/ (bản {'Sếp chọn' if tc.get('pick') else 'đang chờ Sếp chọn'})"
@@ -294,14 +295,8 @@ def offer_drift(ep, tc):
 
 
 def vidiq_scores(ep):
-    """Điểm vidIQ mới nhất của từng thumbnail ở bản hiện tại (qa/vidiq_thumb.md); None nếu chưa chấm (cờ chưa chấm vidIQ)."""
-    rec = ep / 'qa' / 'vidiq_thumb.md'
-    rows = rec.read_text(encoding='utf-8') if rec.exists() else ''
-    out = {}
-    for p in rz.thumbs(ep):
-        m = re.findall(rf'^\| {re.escape(p.name)}@{rz.file_sha(p, 10)} \| (\d+)', rows, re.M)
-        out[p.name] = int(m[-1]) if m else None
-    return out
+    """Điểm vidIQ mới nhất của từng thumbnail ở bản hiện tại (sigs.vidiq_scores: so theo tên gốc, bỏ đuôi -vidiq<điểm>)."""
+    return sigs.vidiq_scores(ep)
 
 
 def cmd_thumb_offer(a):
@@ -311,7 +306,16 @@ def cmd_thumb_offer(a):
     ep = rz.episode_dir(a.episode)
     if not sigs.thumb_choice_on(ep):
         sys.exit(f'{ep.name} trước mốc thumb_choice.from: thumbnail theo luật cũ')
+    # tên phương án mang điểm vidIQ và nghĩa tiếng Việt (Sếp chốt 2026-12-06): PA1-x.jpg → PA1-x-vidiq94-vi-bom-nguyen-tu.jpg
+    vi1 = sigs.vi_slug(getattr(a, 'vi1', '')) or sigs.vi_of_text(a.text1)
+    vi2 = sigs.vi_slug(getattr(a, 'vi2', '')) or sigs.vi_of_text(a.text2)
+    if not (vi1 and vi2):
+        sys.exit('thiếu nghĩa tiếng Việt của chữ trên ảnh: --text1/--text2 dạng "CHỮ (nghĩa tiếng Việt)" hoặc --vi1/--vi2 "nghĩa" '
+                 '(tên file phải có -vi-<nghĩa không dấu>, Sếp chốt 2026-12-06)')
+    sigs.tag_thumbs(ep, {a.p1: vi1, a.p2: vi2})
     th = {p.name: p for p in rz.thumbs(ep)}
+    byb = {sigs.thumb_base(n): n for n in th}
+    a.p1, a.p2 = byb.get(sigs.thumb_base(a.p1), a.p1), byb.get(sigs.thumb_base(a.p2), a.p2)
     if a.p1 == a.p2 or set(th) != {a.p1, a.p2}:
         sys.exit(f'goi-dang/thumb/ phải chứa đúng 2 phương án --p1 {a.p1} --p2 {a.p2} (đang có: {", ".join(th) or "trống"}); '
                  'nháp để ở goi-dang/thumb-nhap/')
@@ -326,8 +330,9 @@ def cmd_thumb_offer(a):
                  'kèm một dòng log.md lý do')
     sc = vidiq_scores(ep)
     offer = {}
-    for k, f, why_, txt, src in (('1', a.p1, a.why1, a.text1, a.nguon1), ('2', a.p2, a.why2, a.text2, a.nguon2)):
-        offer[k] = {'file': f, 'sha': rz.file_sha(th[f], 16), 'vidiq': sc.get(f), 'ly_do': why_, 'chu_tren_anh': txt, 'nguon': src}
+    for k, f, why_, txt, src, v in (('1', a.p1, a.why1, a.text1, a.nguon1, vi1), ('2', a.p2, a.why2, a.text2, a.nguon2, vi2)):
+        offer[k] = {'file': f, 'sha': rz.file_sha(th[f], 16), 'vidiq': sc.get(f), 'ly_do': why_, 'chu_tren_anh': txt, 'nguon': src,
+                    'vi': v}
     tc = {'offer': offer, 'recommended': '1', 'offered_ts': rz.now(), 'pick': None}
     rz.save_json(ep / 'qa' / 'thumb_choice.json', tc)
     sheet = ep / 'goi-dang' / 'thumb-chon.jpg'
@@ -416,19 +421,13 @@ def cmd_vidiq(a):
         return
     if a.score is None or not a.thumb:
         sys.exit('cần --score và --thumb (hoặc --pending --reason)')
-    th = ep / 'goi-dang' / 'thumb' / a.thumb
-    if not th.exists():
-        sys.exit(f'không có {th}')
+    th = next((p for p in rz.thumbs(ep) if sigs.thumb_base(p.name) == sigs.thumb_base(a.thumb)), None)  # nhận tên gốc hoặc tên có điểm
+    if not th:
+        sys.exit(f"không có goi-dang/thumb/{a.thumb}")
     rec = ep / 'qa' / 'vidiq_thumb.md'
     with rec.open('a', encoding='utf-8') as f:
-        f.write(f'| {a.thumb}@{rz.file_sha(th, 10)} | {a.score} | {rz.now()} |\n')
-    rows = rec.read_text(encoding='utf-8')
-    thumbs = rz.thumbs(ep)
-    import re as _re
-    scores = {}
-    for p in thumbs:
-        m = _re.findall(rf'^\| {_re.escape(p.name)}@{rz.file_sha(p, 10)} \| (\d+)', rows, _re.M)
-        scores[p.name] = int(m[-1]) if m else None
+        f.write(f'| {th.name}@{rz.file_sha(th, 10)} | {a.score:g} | {rz.now()} |\n')
+    scores = sigs.vidiq_scores(ep)
     ok = all(v is not None and v >= 80 for v in scores.values()) and bool(scores)
     st0 = rz.status(ep)  # sửa bộ đếm vidIQ (E001 ghi 0 dù chấm 3 lượt)
     c0 = st0.get('cost') or {}
@@ -439,7 +438,10 @@ def cmd_vidiq(a):
     if ok and rz.status(ep).get('vidiq_pending'):
         rz.set_status(ep, vidiq_pending=None)
         rz.log(ep, f'thumbnail: đã chấm bù vidIQ {scores}, gỡ cờ chưa chấm vidIQ')
+    moved = sigs.tag_thumbs(ep)  # tên file mang điểm vidIQ (Sếp chốt 2026-12-06)
     print(scores, 'ĐẠT' if ok else 'chưa đạt (mọi thumbnail cần ≥ 80)')
+    for o, n in moved:
+        print(f'đổi tên: {o} → {n}')
 
 
 def unflag_count(ep):
@@ -763,7 +765,7 @@ def main():
     p.add_argument('--reason', required=True, help='"Sếp quyết <ngày>: ..."')
     p = sub.add_parser('vidiq')
     p.add_argument('episode')
-    p.add_argument('--score', type=int)
+    p.add_argument('--score', type=float)
     p.add_argument('--thumb', help='tên file trong goi-dang/thumb/')
     p.add_argument('--pending', action='store_true', help='thiếu credit: cờ "chưa chấm vidIQ" (v4.9 mục 5.6), chấm bù trước khi đăng')
     p.add_argument('--reason', default='')
@@ -774,6 +776,8 @@ def main():
     p.add_argument('--why1', default='')
     p.add_argument('--why2', default='')
     p.add_argument('--text1', default='', help='chữ trên ảnh P1 kèm nghĩa tiếng Việt')
+    p.add_argument('--vi1', default='', help='nghĩa tiếng Việt chữ trên ảnh P1 cho tên file (mặc định lấy phần ngoặc của --text1)')
+    p.add_argument('--vi2', default='', help='như --vi1 cho P2')
     p.add_argument('--text2', default='', help='chữ trên ảnh P2 kèm nghĩa tiếng Việt')
     p.add_argument('--nguon1', default='', help='ảnh nền P1 (id footage/ảnh + giấy phép), để ghi log khi dọn')
     p.add_argument('--nguon2', default='')
