@@ -440,6 +440,35 @@ def cmd_upgrade_core(a):
     print(f'core_ver {old} → {new}')
 
 
+def cmd_floor(a):
+    """Sàn tư liệu thật riêng theo tập (luật cứng 1): ghi ô floor_override của status.yaml. Sàn là luật của Sếp: lý do phải ghi
+    "Sếp quyết <ngày>: ...", không sàn nào dưới rz.FLOOR_MIN. coverage.py, plan_lint.py và người chấm Gemini đọc qua rz.floors().
+    --clear trả tập về sàn chung (config v3)."""
+    ep = rz.episode_dir(a.episode)
+    if a.clear:
+        with rz.ep_lock(ep):
+            st = rz.status(ep)
+            old = st.pop('floor_override', None)
+            st['updated'] = rz.now()
+            rz.save_yaml(ep / 'status.yaml', st)
+        rz.log(ep, f'bỏ sàn tư liệu thật riêng {old}, về sàn chung: {a.reason}')
+        print('đã bỏ floor_override, tập dùng sàn chung')
+        return
+    ov = {k: v for k, v in (('video_min_total', a.total), ('video_min_first6', a.first6), ('video_min_window', a.window))
+          if v is not None}
+    ov['by'] = a.reason
+    bad = rz.floor_problem(ov)
+    if bad:
+        sys.exit(bad)
+    ov['set'] = rz.now()
+    rz.set_status(ep, floor_override=ov)
+    F = rz.floors(ep)
+    rz.log(ep, f'đặt sàn tư liệu thật riêng: cả tập {F["video_min_total"]:.0%}, 6 phút đầu {F["video_min_first6"]:.0%}, '
+               f'mỗi đoạn 6 phút sau {F["video_min_window"]:.0%}; {a.reason}')
+    print(f'floor_override {rz.code_of(ep)}: cả tập {F["video_min_total"]:.0%}, 6 phút đầu {F["video_min_first6"]:.0%}, '
+          f'mỗi đoạn 6 phút sau {F["video_min_window"]:.0%}')
+
+
 def stop_gate(st):
     reason = st.get('can_sep_reason') or ''
     m = re.match(r'^(\S+) quá trần', reason)
@@ -695,6 +724,13 @@ def main():
     p = sub.add_parser('upgrade-core')
     p.add_argument('episode')
     p.add_argument('--reason', required=True)
+    p = sub.add_parser('floor', help='sàn tư liệu thật riêng của tập (chỉ Sếp quyết; luật cứng 1)')
+    p.add_argument('episode')
+    p.add_argument('--total', type=float, help='sàn cả tập (vd 0.65)')
+    p.add_argument('--first6', type=float, help='sàn 6 phút đầu')
+    p.add_argument('--window', type=float, help='sàn mỗi đoạn 6 phút sau')
+    p.add_argument('--clear', action='store_true', help='bỏ sàn riêng, về sàn chung')
+    p.add_argument('--reason', required=True, help='"Sếp quyết <ngày>: ..."')
     p = sub.add_parser('vidiq')
     p.add_argument('episode')
     p.add_argument('--score', type=int)

@@ -131,7 +131,8 @@ def check(ep):
 
 
 def v3_check(ep, ss, rows, E, W):
-    """Luồng v3 (MrBeast chốt 2026-12-06): câu khẳng định cụ thể không dùng hình đứng thay; sàn tư liệu dự kiến 75% cả tập và 6 phút đầu;
+    """Luồng v3 (MrBeast chốt 2026-12-06): câu khẳng định cụ thể không dùng hình đứng thay; sàn tư liệu dự kiến 75% cả tập và 6 phút đầu
+    (hoặc sàn riêng Sếp quyết, rz.floors);
     có minh họa sa bàn/chiều sâu trước 2:00; trần đứng thay (cảnh báo)."""
     K = rz.CFG['v3']
     ent = entities(ep)
@@ -166,10 +167,12 @@ def v3_check(ep, ss, rows, E, W):
                          'hoặc viết lại câu (luật câu khẳng định cụ thể, MrBeast chốt 2026-12-06; GPT phán ở --review)')
         t += dur
     allt = sum(tot.values()) or 1
-    if tot['tl'] / allt < K['video_min_total']:
-        E.append(f'tư liệu thật dự kiến {tot["tl"] / allt:.0%} cả tập (sàn {K["video_min_total"]:.0%})')
-    if first['all'] and first['tl'] / first['all'] < K['video_min_first6']:
-        E.append(f'tư liệu thật dự kiến {first["tl"] / first["all"]:.0%} trong 6 phút đầu (sàn {K["video_min_first6"]:.0%})')
+    F = rz.floors(ep, 'coverage.py')  # sàn chung config v3, hoặc sàn riêng Sếp quyết cho tập (status.yaml floor_override)
+    tag = ', sàn riêng Sếp quyết' if F['by'] else ''
+    if tot['tl'] / allt < F['video_min_total']:
+        E.append(f'tư liệu thật dự kiến {tot["tl"] / allt:.0%} cả tập (sàn {F["video_min_total"]:.0%}{tag})')
+    if first['all'] and first['tl'] / first['all'] < F['video_min_first6']:
+        E.append(f'tư liệu thật dự kiến {first["tl"] / first["all"]:.0%} trong 6 phút đầu (sàn {F["video_min_first6"]:.0%}{tag})')
     if tot['tl'] and tot['st'] / tot['tl'] > K['stand_in_warn']:
         (E if K.get('stand_in_error') else W).append(f'đứng thay dự kiến {tot["st"] / tot["tl"]:.0%} thời lượng tư liệu (trần {K["stand_in_warn"]:.0%})')
     rank = rz.load_json(ep / 'qa' / 'hook_rank.json', {})
