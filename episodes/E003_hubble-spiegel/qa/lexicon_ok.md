@@ -29,6 +29,7 @@ Cách đọc dưới đây ĐÃ được Neon High nghe duyệt. Người chấm
 | Alabama | đọc theo chữ gốc | sổ tên đã nghe (E003 thử tên lượt 1 (qc-lexicon)) |
 | Texas | đọc theo chữ gốc | sổ tên đã nghe (E003 thử tên lượt 1 (qc-lexicon)) |
 | Challenger | đọc theo chữ gốc | sổ tên đã nghe (E003 thử tên lượt 1 (qc-lexicon)) |
+| Endeavour | đọc theo "Endèwwer" | cổng giọng ĐẠT ở bản giọng hiện tại |
 | STS-61 | đọc theo "Es-Te-Es einundsechzig" | sổ tên đã nghe (E003 thử tên lượt 1 (qc-lexicon)) |
 | Richard Covey | đọc theo chữ gốc | sổ tên đã nghe (E003 thử tên lượt 3 (qc-lexicon)) |
 | Covey | đọc theo "Kawwi" | sổ tên đã nghe (E003 thử tên lượt 6 (qc-lexicon)) |

@@ -25,8 +25,8 @@ cost:
   tts_chars: 22861
   images: 0
   vidiq_calls: 6
-  gpt_calls: 10
-  gemini_calls: 24
+  gpt_calls: 13
+  gemini_calls: 25
 drive_link: ''
 purge_at: ''
 channel: ''
@@ -34,7 +34,7 @@ published: ''
 core_ver: 133a6513f90c
 title_approved: Das wichtigste Teleskop der Welt war blind – wegen 2 Mikrometern
 title_approved_by: Sếp, 2026-12-06, qua MrBeast (msg_d69f19e45e5e), vidIQ 88
-updated: '2026-12-06T19:16:43'
+updated: '2026-12-06T19:50:07'
 est_minutes: 15.4
 cap_bonus:
   script: 1

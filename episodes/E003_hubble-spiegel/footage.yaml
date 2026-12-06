@@ -8,6 +8,7 @@ F01:
   year: 1990
   kind: video
   death_audio: false
+  crop: '892:704:194:8'  # phim 4:3 trong khung 16:9: máy bỏ qua dò viền (sổ lỗi 73), Opus đo 2026-12-06
 F02:
   file: media/raw/F02-STS-61-Post-Flight-Presentation.mp4
   title: STS-61 Post Flight Presentation
@@ -38,6 +39,7 @@ F05:
   year: 1993
   kind: video
   death_audio: false
+  crop: '956:708:162:6'  # phim 4:3 trong khung 16:9: máy bỏ qua dò viền (sổ lỗi 73), Opus đo 2026-12-06
 F06:
   file: media/raw/F06-STS-31-Mission-Highlights-Resource-Tape.webm
   title: STS-31 Mission Highlights Resource Tape
@@ -58,6 +60,7 @@ F07:
   year: 1994
   kind: video
   death_audio: false
+  crop: '1404:1056:260:12'  # phim 4:3 trong khung 16:9: máy bỏ qua dò viền (sổ lỗi 73), Opus đo 2026-12-06
 F08:
   file: media/raw/F08-Press-Conference-1994-01-13.webm
   title: Press Conference 1994-01-13
@@ -68,6 +71,7 @@ F08:
   year: 1994
   kind: video
   death_audio: false
+  crop: '1016:704:148:8'  # phim 4:3 trong khung 16:9: máy bỏ qua dò viền (sổ lỗi 73), Opus đo 2026-12-06
 F09:
   file: media/raw/F09-STS-61-Flight-Day-4.webm
   title: STS-61 Flight Day 4
@@ -78,6 +82,7 @@ F09:
   year: 1993
   kind: video
   death_audio: false
+  crop: '932:708:174:6'  # phim 4:3 trong khung 16:9: máy bỏ qua dò viền (sổ lỗi 73), Opus đo 2026-12-06
 F10:
   file: media/raw/F10-STS-61-Flight-Day-6.webm
   title: STS-61 Flight Day 6
@@ -88,6 +93,7 @@ F10:
   year: 1993
   kind: video
   death_audio: false
+  crop: '932:708:174:6'  # phim 4:3 trong khung 16:9: máy bỏ qua dò viền (sổ lỗi 73), Opus đo 2026-12-06
 F11:
   file: media/raw/F11-STS-61-Flight-Day-8.webm
   title: STS-61 Flight Day 8
@@ -98,6 +104,7 @@ F11:
   year: 1993
   kind: video
   death_audio: false
+  crop: '932:708:174:6'  # phim 4:3 trong khung 16:9: máy bỏ qua dò viền (sổ lỗi 73), Opus đo 2026-12-06
 F12:
   file: media/raw/F12-STS-61-Flight-Day-1-Launch.webm
   title: STS-61 Flight Day 1 Launch
@@ -108,6 +115,7 @@ F12:
   year: 1993
   kind: video
   death_audio: false
+  crop: '932:708:174:6'  # phim 4:3 trong khung 16:9: máy bỏ qua dò viền (sổ lỗi 73), Opus đo 2026-12-06
 F13:
   file: media/raw/F13-Pre-SM1-Resource-Reel.webm
   title: Pre-SM1 Resource Reel
@@ -118,6 +126,7 @@ F13:
   year: 1993
   kind: video
   death_audio: false
+  crop: '932:708:174:6'  # phim 4:3 trong khung 16:9: máy bỏ qua dò viền (sổ lỗi 73), Opus đo 2026-12-06
 F14:
   file: media/raw/F14-Press-Conference-1990-06-27.mp4
   title: Press Conference 1990-06-27
@@ -362,6 +371,7 @@ F36:
   year: 1993
   kind: video
   death_audio: false
+  crop: '932:708:174:6'  # phim 4:3 trong khung 16:9: máy bỏ qua dò viền (sổ lỗi 73), Opus đo 2026-12-06
 F37:
   file: media/raw/F37-Roman-Hardware-Highlights-2024.mp4
   title: Roman Hardware Highlights 2024

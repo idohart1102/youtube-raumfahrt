@@ -7,23 +7,24 @@
    "at": "ch00_1-0.80",
    "kind": "clip",
    "src": "F05",
-   "in": 179.83,
-   "year": 1993
+   "in": 175.0,
+   "year": 1993,
+   "speed": 0.88
   },
   {
    "id": "p002",
    "at": "ch00_1:Eine-0.55",
    "kind": "clip",
-   "src": "F05",
-   "in": 164.1,
+   "src": "F34",
+   "in": 1071.4,
    "year": 1993
   },
   {
    "id": "p003",
    "at": "ch00_1:hält",
    "kind": "clip",
-   "src": "F05",
-   "in": 174.3,
+   "src": "F34",
+   "in": 1079.3,
    "year": 1993
   },
   {
@@ -102,9 +103,10 @@
    "id": "p013",
    "at": "ch00_3",
    "kind": "clip",
-   "src": "F33",
-   "in": 621.5,
-   "year": 1981
+   "src": "F41",
+   "in": 246.3,
+   "year": 1990,
+   "stand_in": "Hubble-Montage auf der Erde (VOA 1990)"
   },
   {
    "id": "p014",
@@ -223,7 +225,7 @@
    "at": "ch00_4",
    "kind": "clip",
    "src": "F12",
-   "in": 606.43,
+   "in": 614.3,
    "year": 1993
   },
   {
@@ -1872,7 +1874,7 @@
    "at": "ch05_1:klappt",
    "kind": "clip",
    "src": "F12",
-   "in": 1512.1,
+   "in": 1512.15,
    "year": 1993
   },
   {

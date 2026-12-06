@@ -357,3 +357,8 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T19:16:21 dọn media bị loại [clip-bo] build/public/clips/p062.json (0.0 MB): cảnh p062 không còn trong kế hoạch
 - 2026-12-06T19:16:21 dọn media bị loại [clip-bo] build/public/clips/p062.mp4 (3.9 MB): cảnh p062 không còn trong kế hoạch
 - 2026-12-06T19:16:21 prune.py: đã dọn 2 file, giải phóng 0.00 GB
+- 2026-12-06T19:30:07 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261206-192103/audio.mp3 (1.0 MB): bản sao gửi người chấm (qc-chapter_ch00_20261206-192103); bản gốc còn
+- 2026-12-06T19:30:07 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261206-192103/video.mp4 (7.7 MB): bản sao gửi người chấm (qc-chapter_ch00_20261206-192103); bản gốc còn
+- 2026-12-06T19:30:07 prune.py: đã dọn 2 file, giải phóng 0.01 GB
+- 2026-12-06T19:34:03 prep_assets --fix-edges: dời điểm vào 1 clip có khung hỏng ở hai đầu (p077 1512.1→1511.57)
+- 2026-12-06 Opus: qc-chapter ch00 v1 79 (viền đen 4:3) → khai crop tay 10 nguồn (sổ lỗi 73), xóa đệm crops.json, cắt lại 88 clip; ảnh ghép chấm lại 83 cảnh (79 ĐẠT), sửa p001 (F05 175,0 speed 0,88, trong hook h1), p002 (F34 1071,4), p003 (F34 1079,3), p013 (F41 246,3 stand_in), p077 in 1512,15; s079 thêm ngoại lệ Opus (chú thích MrBeast duyệt), bỏ dòng p050 (đã ĐẠT).

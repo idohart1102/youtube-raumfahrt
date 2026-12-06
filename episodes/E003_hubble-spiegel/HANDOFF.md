@@ -1,19 +1,17 @@
 # Bàn giao E003 (luồng v4, V2: một phiên một bước)
-Cập nhật: 2026-12-06 13:00, sau upgrade-core 469709ac35a1 (luồng v4 + luật thumbnail v5.0).
+Cập nhật: 2026-12-06 tối, bước 4e (render chương).
 
 ## Đang ở đâu
-- Bước 3 (kịch bản): `can_sep: true` (cổng script quá trần 3 lượt). MrBeast duyệt thêm 1 lượt (msg_71b4177786a4); lệnh `status.py resume` bị bộ phân loại quyền chặn, Sếp chạy tay (item 21).
-- Sau khi gỡ cờ: `coverage.py E003` → `--review` (ch03_1 sẽ SAI như cũ: không có hình hợp pháp cho đoạn chế giễu; theo V10 dùng lối thoát minh họa hoặc ngoại lệ Opus) → `gemini_run.py --role qc-script E003` vòng 4 (lời nhắc mới có 6 tiêu chí V11). Trượt chỉ vì lỗi nhẹ: ngoại lệ Opus rồi đi tiếp; lỗi nặng mới: báo MrBeast.
+- Bước 4e: ảnh ghép ĐẠT (lượt 5; p046 p053 p075 p128 theo ngoại lệ Opus `qa/asset_override.md`, MrBeast duyệt). Trộn âm xong (-14 LUFS). Render 9 chương + qc-chapter Neon High đang chạy nền (script `render_qc.sh` ở scratchpad phiên, log `/private/tmp/claude-501/e003_rq/`).
+- Sau đó: sửa theo phiếu `qa/qc-chapter_chNN_vN.md` → bản cuối (`render.py --final`, `qc-final`, `vs-reference`, `qc-package`) → signoff → `deliver.py` (thumbnail chờ Sếp chọn).
 
 ## Xong
-- Tư liệu F01-F32 (F04 bỏ, F29 loại + xóa); raw, brief, facts (F01-F60), promise (qc-promise v2 ĐẠT 88), kịch bản Đức ~1.940 chữ + `script.vi.md`, oton o01-o03 (đã kiểm người nói), hook.yaml (GPT hạng 1: h1 Thornton giữ cánh pin).
-- Bảng phủ: máy ĐẠT; GPT còn 1 SAI ch03_1 (3 ngoại lệ Opus đã ghi).
-- Thử tên: 44/47 đạt; Endeavour (Endèwwer), Musgrave (Mássgrejw) chưa đạt sau 5 vòng → `voice.py --skip-audition`, cổng giọng nghe lại.
-- Thumbnail: 2 phương án ở `goi-dang/thumb/` (P1 Hubble „1,3 MM“ vidIQ 81; P2 Nicollier „HUBBLE-RETTUNG“ vidIQ 81), phiếu `goi-dang/thumb-phieu.md`. Chưa chạy: `gpt_review.py thumb`, `qc-thumbnail`, `status.py thumb-offer` (bị can_sep chặn).
+- Kịch bản (qc-script v4 ĐẠT 89), giọng (qc-voice v4 ĐẠT 97), plan_lint ĐẠT (77,6% tư liệu thật; 0-6 phút 76%; 12:00-15:07 71%).
+- Thumbnail: 2 phương án đã thumb-offer (PA1 Hubble 1,3 mm vidIQ 84; PA2 Nicollier vidIQ 81), chờ Sếp chọn.
+- Metadata `goi-dang/metadata.md`, meta_check ĐẠT (từ khóa Hubble / Teleskop / Nancy Grace Roman).
 
-## Việc dở
-- Giọng: lần chạy đầu lỗi đoạn rỗng do dòng [RẼ] (đã sửa định dạng). Chạy lại qua `heavy.py` sau khi cổng kịch bản ĐẠT.
-- Dựng (4b-4e), render: chỉ khi E002 render xong (máy 16 GB); mọi lệnh nặng bọc `core/scripts/heavy.py run --`.
+## Chú ý
+- KHÔNG chạy `contact_sheet --stale` + `gpt_review sheet` khi còn cảnh ngoại lệ: máy chấm lại và đếm lượt → can_sep (sổ lỗi 72). Cảnh mới: `contact_sheet.py --only <id>` rồi `gpt_review.py sheet --pages <trang mới>`.
 
 ## Quyết định cần nhớ
 - Tiêu đề Sếp duyệt, không đổi. Logo R, nhịp cảnh, không nhãn AI/Symbolbild, không chữ nguồn trên hình.
