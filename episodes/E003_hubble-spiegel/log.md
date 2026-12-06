@@ -426,3 +426,10 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T21:17:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261206-211017/video.mp4 (8.8 MB): bản sao gửi người chấm (qc-chapter_ch08_20261206-211017); bản gốc còn
 - 2026-12-06T21:17:48 prune.py: đã dọn 4 file, giải phóng 0.03 GB
 - 2026-12-06T21:20:15 gỡ cờ dừng (thêm 1 lượt cho chapter:ch05): MrBeast quyết 2026-12-06: lượt 2 ch05 chấm 0 do prep_assets dọn mất media khi Neon đang chấm (sổ lỗi 77), không tính lượt
+- 2026-12-06T21:22:15 upgrade-core a1b6e55d3346 → 96cd789b10eb: MrBeast quyết 2026-12-06: khoá lượt chấm (sổ lỗi 77)
+- 2026-12-06T21:23:59 dọn media bị loại [chunk-cu] build/chunks/p047__final_4c709247b5a7.mp4 (1.5 MB): cảnh p047 không còn trong kế hoạch
+- 2026-12-06T21:23:59 dọn media bị loại [clip-bo] build/public/clips/p047.json (0.0 MB): cảnh p047 không còn trong kế hoạch
+- 2026-12-06T21:23:59 dọn media bị loại [clip-bo] build/public/clips/p047.mp4 (1.8 MB): cảnh p047 không còn trong kế hoạch
+- 2026-12-06T21:23:59 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261206-211932/audio.mp3 (2.4 MB): bản sao gửi người chấm (qc-chapter_ch01_20261206-211932); bản gốc còn
+- 2026-12-06T21:23:59 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261206-211932/video.mp4 (18.5 MB): bản sao gửi người chấm (qc-chapter_ch01_20261206-211932); bản gốc còn
+- 2026-12-06T21:23:59 prune.py: đã dọn 5 file, giải phóng 0.02 GB

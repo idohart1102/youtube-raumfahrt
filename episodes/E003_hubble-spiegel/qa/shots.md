@@ -1,5 +1,5 @@
 # Danh mục cảnh nguồn (E003)
-1031 cảnh, 35 cảnh dưới 2 s (dùng tiết chế: tối đa 3 cảnh ngắn liền nhau, trừ montage_ok).
+1041 cảnh, 35 cảnh dưới 2 s (dùng tiết chế: tối đa 3 cảnh ngắn liền nhau, trừ montage_ok).
 
 | Mã | Dài | Vật | Nơi | Người | Chữ trên hình | CL | Đẹp | Chuyển động | Hỏng |
 |---|---|---|---|---|---|---|---|---|---|
@@ -902,6 +902,16 @@ HST Program Manager | 3 | 4 | có | Vệt nhiễu mảnh ở mép dưới. |
 | F15@753.0 | 7.3 | Thân trụ bọc kim loại và hai tấm pin, với kết cấu xám phía dưới | Bên ngoài tàu vũ trụ | không rõ |  | 3 | 8 |  |  |
 | F15@760.3 | 7.3 | Thân trụ bạc gần thẳng đứng giữa hai tấm pin màu vàng nâu | Bên ngoài tàu vũ trụ | không rõ |  | 3 | 8 |  |  |
 | F15@767.7 | 7.3 | Thân trụ bạc có hai lỗ tròn tối ở phần dưới, cạnh hai tấm pin | Bên ngoài tàu vũ trụ | không rõ |  | 3 | 8 |  |  |
+| F15@1000.0 | 7.9 | Tấm pin mặt trời xám và thanh đỡ sáng nằm chéo khung. | Ngoài không gian | không rõ |  | 3 | 7 | có |  |
+| F15@1007.9 | 7.9 | Tấm pin mặt trời xám, cuối cảnh thấy thêm thân thiết bị ở mép trái. | Ngoài không gian | không rõ |  | 3 | 6 |  | Cắt sang góc khác ở khung cuối. |
+| F15@1015.8 | 7.9 | Tấm pin mặt trời xám nối với thân thiết bị bằng thanh đỡ sáng. | Ngoài không gian | không rõ |  | 3 | 7 |  |  |
+| F15@1023.8 | 7.9 | Tấm pin mặt trời xám và khớp nối sáng, xê dịch nhẹ sang trái trong khung. | Ngoài không gian | không rõ |  | 3 | 7 | có |  |
+| F15@1031.7 | 7.2 | Hai dải pin mặt trời màu cam chạy chéo hai bên thân thiết bị tối. | Ngoài không gian | không rõ |  | 3 | 8 |  |  |
+| F15@1038.9 | 7.2 | Hai dải pin mặt trời màu cam có ô lưới, kẹp hai bên thân thiết bị. | Ngoài không gian | không rõ |  | 3 | 8 |  |  |
+| F15@1046.1 | 7.2 | Hai dải pin mặt trời màu cam và các điểm phản sáng trên thân thiết bị. | Ngoài không gian | không rõ |  | 3 | 8 |  |  |
+| F15@1053.3 | 7.2 | Thân thiết bị tối nằm giữa hai dải pin mặt trời màu cam song song. | Ngoài không gian | không rõ |  | 3 | 8 |  |  |
+| F15@1060.6 | 7.2 | Hai dải pin mặt trời màu cam và thân thiết bị tối dần về cuối cảnh. | Ngoài không gian | không rõ |  | 3 | 7 |  |  |
+| F15@1067.8 | 7.2 | Hai dải pin mặt trời chuyển từ cam sáng sang đỏ sẫm, thân thiết bị chìm trong tối. | Ngoài không gian | không rõ |  | 2 | 6 |  |  |
 | F15@1315.0 | 8.0 | Tấm tròn sáng có chốt giữa, phía trên có thanh ngang và vòng nhỏ | Khu vực thiết bị có lớp bọc phản quang | không rõ |  | 2 | 5 | có |  |
 | F15@1323.0 | 8.0 | Tấm tròn có chốt giữa lớn dần trong khung, mép dưới bị che một phần | Khu vực thiết bị có lớp bọc phản quang | không rõ |  | 2 | 5 | có |  |
 | F15@1331.0 | 8.0 | Tấm tròn sáng và thanh ngang có vòng nhỏ, thấy rõ hơn ở khung cuối | Khu vực thiết bị có lớp bọc phản quang | không rõ |  | 2 | 6 | có | Khung giữa tối rõ rệt, khung cuối sáng lên |

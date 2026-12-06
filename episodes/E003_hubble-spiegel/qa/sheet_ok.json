@@ -553,18 +553,18 @@
   "note": "Ba khung tiếp nối cú phóng, thấy tàu đang lên cao đúng lúc lời nêu STS-61."
  },
  "p079": {
-  "h0": "7ed9eef9020f",
+  "h0": "83e0bbf0eeb9",
   "by": "gpt-6.2-sol",
-  "page_sha": "f7b10ac9d814",
-  "ts": "2026-12-06T18:58:17",
+  "page_sha": "34379c343775",
+  "ts": "2026-12-06T21:29:00",
   "note": ""
  },
  "p080": {
-  "h0": "8c81b04b4a45",
+  "h0": "65434a21b11c",
   "by": "gpt-6.2-sol",
-  "page_sha": "f7b10ac9d814",
-  "ts": "2026-12-06T18:58:17",
-  "note": ""
+  "page_sha": "4a8a4767beea",
+  "ts": "2026-12-06T21:30:56",
+  "note": "Cả ba khung cho thấy cận cảnh cánh pin Hubble từ tư liệu STS-61 năm 1993, phù hợp với lời kể về lúc tàu con thoi áp sát. Logo R có mặt ở cả ba khung."
  },
  "p087": {
   "h0": "9f6e76722494",
@@ -965,19 +965,12 @@
   "ts": "2026-12-06T18:40:47",
   "note": "Khung cuối có ba ô ký tự khó đọc ngay trên ký hiệu thấu kính. Số «1,3 mm» vẫn đọc được."
  },
- "p051": {
-  "h0": "9768becc4565",
-  "by": "gpt-6.2-sol",
-  "page_sha": "17ad459116c4",
-  "ts": "2026-12-06T18:58:17",
-  "note": "Cả ba khung dành phần lớn hình cho một cụm hình trụ, dễ khiến người xem tưởng đó là thiết bị đo được tin cậy. Cảnh đã khai đứng thay."
- },
  "p052": {
-  "h0": "66b2812aadc2",
+  "h0": "4bf53b5aeb82",
   "by": "gpt-6.2-sol",
-  "page_sha": "17ad459116c4",
-  "ts": "2026-12-06T18:58:17",
-  "note": ""
+  "page_sha": "69869e1ae611",
+  "ts": "2026-12-06T21:24:33",
+  "note": "Ba khung gần như giống hệt nhau, tạo cảm giác đứng hình suốt cảnh."
  },
  "p054": {
   "h0": "8f9750106643",
@@ -1302,10 +1295,10 @@
   "note": "Cận cảnh thao tác đã khai đứng thay. Khi nối với p046, cụm «falsch war» vẫn dễ bị gán cho bộ phận đang hiện trên hình."
  },
  "p048": {
-  "h0": "a2bdbf5d89be",
+  "h0": "de04ece0fb7f",
   "by": "gpt-6.2-sol",
-  "page_sha": "17ad459116c4",
-  "ts": "2026-12-06T18:58:17",
+  "page_sha": "69869e1ae611",
+  "ts": "2026-12-06T21:24:33",
   "note": ""
  },
  "p049": {
@@ -1503,5 +1496,12 @@
   "page_sha": "d65a09c88f9b",
   "ts": "2026-12-06T20:53:56",
   "note": "Khung 3 có ba ô vuông lỗi font ngay trên ký hiệu thấu kính."
+ },
+ "p051": {
+  "h0": "258e04e17e0b",
+  "by": "gpt-6.2-sol",
+  "page_sha": "11067a4a0d78",
+  "ts": "2026-12-06T21:26:31",
+  "note": "Cả ba khung khá tối, dầm tiền cảnh che phần lớn xưởng lắp ráp nên hình đứng thay gợi ý yếu về phép đo. Cảnh đã khai đứng thay và lời không chỉ vào thiết bị cụ thể trong hình."
  }
 }

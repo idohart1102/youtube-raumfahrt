@@ -966,10 +966,10 @@
    "id": "p051",
    "at": "ch02_4:Doch",
    "kind": "clip",
-   "src": "F41",
-   "in": 115.1,
-   "year": 1990,
-   "stand_in": "Berechnungen und Teleskop, VOA 1990"
+   "src": "F33",
+   "in": 591.5,
+   "year": 1981,
+   "stand_in": "Montagehalle 1981"
   },
   {
    "id": "p052",
@@ -1906,7 +1906,7 @@
    "at": "ch05_3",
    "kind": "clip",
    "src": "F15",
-   "in": 400.3,
+   "in": 1031.8,
    "year": 1993
   },
   {
@@ -1914,7 +1914,7 @@
    "at": "ch05_3:Covey",
    "kind": "clip",
    "src": "F15",
-   "in": 363.4,
+   "in": 1016.0,
    "year": 1993
   },
   {
