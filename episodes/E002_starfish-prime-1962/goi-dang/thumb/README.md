@@ -15,7 +15,7 @@ Trình Sếp 2026-12-06 qua MrBeast (`status.py thumb-offer`, `goi-dang/thumb-ch
 ## Lần trình 3 (2026-12-06 tối, luật v5.2 phép thử 1 giây) — bộ hiện hành
 | PA | File | Chữ (nghĩa) | Nền (giấy phép) | vidIQ | Carbon v9 | GPT |
 |---|---|---|---|---|---|---|
-| **1 (khuyên)** | `PA1-atombombe-400km.jpg` | „ATOMBOMBE / 400 KM HOCH“ (bom nguyên tử / cao 400 km) | F02 giây 1354, USAF 1962, gemeinfrei | 94 | 91 | ĐẠT |
-| 2 | `PA2-atombombe-strahlung.jpg` | „ATOMBOMBE / STRAHLUNG UM DIE ERDE“ (bom nguyên tử / bức xạ quanh Trái Đất) | F11 giây 44, NASA Goddard SVS, gemeinfrei | 81 | 85 | ĐẠT |
+| **1 (khuyên)** | `PA1-atombombe-400km-vidiq94-vi-bom-nguyen-tu-cao-400-km.jpg` | „ATOMBOMBE / 400 KM HOCH“ (bom nguyên tử / cao 400 km) | F02 giây 1354, USAF 1962, gemeinfrei | 94 | 91 | ĐẠT |
+| 2 | `PA2-atombombe-strahlung-vidiq81-vi-bom-nguyen-tu-buc-xa-quanh-trai-dat.jpg` | „ATOMBOMBE / STRAHLUNG UM DIE ERDE“ (bom nguyên tử / bức xạ quanh Trái Đất) | F11 giây 44, NASA Goddard SVS, gemeinfrei | 81 | 85 | ĐẠT |
 
-- P1c và PA2n (bảng trên) đã chuyển sang `thumb-nhap/` (rejected). Trên Drive, deliver.py thumb sẽ đặt tên `E002_thumb_PA1-atombombe-400km.jpg`, `E002_thumb_PA2-atombombe-strahlung.jpg`.
+- P1c và PA2n (bảng trên) đã chuyển sang `thumb-nhap/` (rejected). Tên file mang điểm vidIQ và nghĩa tiếng Việt (luật v5.3, Sếp chốt 2026-12-06), trên Drive: `E002_thumb_PA1-atombombe-400km-vidiq94-vi-bom-nguyen-tu-cao-400-km.jpg`, `E002_thumb_PA2-atombombe-strahlung-vidiq81-vi-bom-nguyen-tu-buc-xa-quanh-trai-dat.jpg`.
