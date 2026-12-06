@@ -20,6 +20,8 @@ F02:
   kind: video
   death_audio: false
   crop: 956:712:162:4
+  rejected: 'không dùng trong bản dựng: phim phòng phóng KSC, không phải Houston; không cảnh nào dùng (2026-12-07)'
+  deleted: '2026-12-07'
 F03:
   file: media/raw/F03-HQ-194-The-Eagle-Has-Landed.mp4
   title: HQ-194 The Eagle Has Landed
