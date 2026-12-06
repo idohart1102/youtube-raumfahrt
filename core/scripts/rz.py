@@ -573,6 +573,60 @@ def floors(ep: Path, who: str = '') -> dict:
     return out
 
 
+# Sàn tư liệu thật tính cả ảnh/tài liệu gốc có chuyển động camera (Sếp chốt 2026-12-06, mọi tập đang làm và về sau).
+# Cảnh clip (video tư liệu) cộng như cũ. Cảnh still/doc chỉ cộng khi chắc là ảnh chụp / trang tài liệu gốc đúng vật, đúng năm
+# và máy có chuyển động trên đó; không chắc thì không cộng. Không bao giờ cộng: sa bàn (kể cả dựng từ ảnh thật cắt nền),
+# minh họa, đồ họa, ảnh 9router/AI (images.yaml), thẻ chữ, ảnh đứng yên (motion "none").
+ARCHIVE_STILL_KINDS = ('still', 'doc')
+ARCHIVE_FOOT_KINDS = ('image', 'doc')  # footage.yaml kind của ảnh chụp / trang tài liệu gốc
+ARCHIVE_FOOT_NOT = ('cutout', 'nasa3d', 'simulation', 'artwork', 'illustration', 'render', 'ai')  # cờ footage.yaml: không phải ảnh gốc
+
+
+def archive_still_problem(plan_scene: dict, foot: dict, imgs: dict | None = None) -> str:
+    """Lý do cảnh still/doc KHÔNG được cộng vào sàn tư liệu thật, hoặc '' nếu được cộng. Trường edl `archival`:
+    không khai = máy tự xét theo quy tắc dưới; `false` = không cộng (vd ảnh vẽ khái niệm của NASA, sơ đồ dựng sau);
+    `true` = người lập khẳng định là ảnh/tài liệu gốc, nhưng vẫn phải qua mọi điều kiện cứng (không đè được)."""
+    s = plan_scene or {}
+    if s.get('kind') not in ARCHIVE_STILL_KINDS:
+        return f'loại cảnh {s.get("kind")} không phải ảnh/tài liệu'
+    if s.get('archival') is False:
+        return 'edl khai archival: false'
+    ref = s.get('src') or s.get('img')
+    if ref in (imgs or {}) and ref not in (foot or {}):
+        return f'{ref} ở images.yaml (ảnh AI/9router/cắt nền), không phải tư liệu gốc'
+    f = (foot or {}).get(ref)
+    if not f:
+        return f'{ref} không có trong footage.yaml'
+    fk = f.get('kind')
+    if fk not in ARCHIVE_FOOT_KINDS:
+        return f'{ref} footage kind "{fk}" không phải image/doc'
+    bad = [k for k in ARCHIVE_FOOT_NOT if f.get(k)]
+    if bad or s.get('simulation'):
+        return f'{ref} khai {", ".join(bad) or "simulation"} (không phải ảnh gốc)'
+    if s.get('stand_in'):
+        return 'hình đứng thay (khác vật hoặc khác năm)'
+    if s.get('kind') == 'still' and (s.get('motion') or 'in') == 'none':
+        return 'ảnh tĩnh không chuyển động camera (motion "none")'
+    return ''  # doc luôn có máy đẩy chậm (Scenes.tsx Doc); still mặc định motion "in"
+
+
+def real_archive_seconds(scenes: list, plan: dict, foot: dict, imgs: dict | None, end: float,
+                         w0: float = 0.0, w1: float | None = None) -> tuple:
+    """(giây video tư liệu, giây ảnh/tài liệu gốc có chuyển động) trong [w0, min(w1, end)) của episode.json scenes.
+    plan: {id: cảnh edl.json}. Tổng hai số là phần tư liệu thật tính sàn (luật cứng 1)."""
+    hi = end if w1 is None else min(w1, end)
+    vid = arc = 0.0
+    for s in scenes:
+        d = max(0.0, min(s['end'], hi) - max(s['start'], w0))
+        if d <= 0:
+            continue
+        if s['kind'] == 'clip':
+            vid += d
+        elif s['kind'] in ARCHIVE_STILL_KINDS and not archive_still_problem({**(plan.get(s['id']) or {}), 'kind': s['kind']}, foot, imgs):
+            arc += d
+    return vid, arc
+
+
 SPEED_RANGE = (0.25, 4.0)  # tốc độ phát cảnh clip (edl.json scene.speed); vd phim 16 mm quét 2× phát 0,5× (E005 F01, F03)
 
 

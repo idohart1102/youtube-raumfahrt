@@ -85,7 +85,8 @@ def cmd_show(a):
         x = L.get(g) or {}
         print(f"| {g} | {'ĐẠT' if ok else 'CHƯA'}: {why} | {x.get('round', '')}/{caps.get(g.split(':')[0], '-')} | "
               f"{x.get('score') or ''} | {x.get('by', '')} | {x.get('note', '')} |")
-    print(f"\nvideo {st.get('video_ratio')}, {st.get('scenes')} cảnh, thẻ {st.get('cards')}, ảnh AI {st.get('ai_images')}, "
+    print(f"\ntư liệu thật {st.get('real_ratio')} (video thuần {st.get('video_ratio')}, ảnh/tài liệu gốc {st.get('still_ratio')}), "
+          f"{st.get('scenes')} cảnh, thẻ {st.get('cards')}, ảnh AI {st.get('ai_images')}, "
           f"điểm cuối {st.get('final_score')}, chi phí {st.get('cost')}")
     print('Còn thiếu để chốt:', ', '.join(missing(ep)) or 'không')
     if sigs.thumb_choice_active(ep):
