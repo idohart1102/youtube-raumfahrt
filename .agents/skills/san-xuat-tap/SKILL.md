@@ -4,7 +4,7 @@ description: Điều phối sản xuất một tập Raumzeugen từ khi Sếp d
 ---
 
 # Điều phối một tập (Opus 5.5 giữ vai điều phối)
-**Người điều phối là MrBeast** (bot quản lý studio trong Orca, Sếp giao 2026-12-05). Agent dừng ở cổng nào thì báo MrBeast. Chỉ **chủ đề** và **tiêu đề** chờ Sếp duyệt, qua MrBeast. Mọi việc khác (kênh đích, thumbnail, `can_sep`, sửa luật, commit, push) MrBeast quyết. Chi tiêu không giới hạn. Đăng vẫn do Sếp.
+**Người điều phối là MrBeast** (bot quản lý studio trong Orca, Sếp giao 2026-12-05). Agent dừng ở cổng nào thì báo MrBeast. Chỉ **chủ đề** và **tiêu đề** chờ Sếp duyệt, qua MrBeast; **thumbnail Sếp chọn** 1 trong 2 phương án trên item của tập (luật v5.0 mục 3.5, Sếp chốt 2026-12-06; không chặn tập, chỉ chặn phần thumbnail vào kho). Mọi việc khác (kênh đích, `can_sep`, sửa luật, commit, push) MrBeast quyết. Chi tiêu không giới hạn. Đăng vẫn do Sếp.
 Luật: hiến pháp `docs/channel-dna.md` → luật chuyên đề → sổ tay `docs/craft-playbook.md` → `docs/pipeline.md`. Lệnh chạy bằng `.venv/bin/python core/scripts/<script>.py`.
 
 ## Luồng v3 (từ E003; `docs/pipeline.md` mục 10, `research/pipeline-v3-proposal.md`)
@@ -25,13 +25,13 @@ Luật: hiến pháp `docs/channel-dna.md` → luật chuyên đề → sổ tay
 | 1 | Quét sóng, xếp hạng 3-5 đề → **Sếp duyệt chủ đề** (qua MrBeast), MrBeast chốt kênh đích | `quet-song` | Neon Med quét, Sonnet kéo vidIQ, Opus lọc | Sếp (qua MrBeast) |
 | 1→2 | Mở tập: `new_episode.py --slug … --topic … --length-group … --skin <bộ áo của kênh đích>` | | máy | |
 | 2a | Kiểm kê, tải tư liệu, giấy phép | `tu-lieu` | Neon Low, Codex/máy | Opus xem |
-| 2b | Phiếu lời hứa (góc, tiêu đề dự kiến, ý thumbnail); **tiêu đề chờ Sếp duyệt qua MrBeast** trước khi chốt | `dong-goi` gđ 1 | Opus; Neon Med chấm | `promise` |
+| 2b | Phiếu lời hứa (góc, tiêu đề dự kiến, ý thumbnail); tiêu đề làm theo `dat-tieu-de`, **chờ Sếp duyệt qua MrBeast** trước khi chốt | `dong-goi` gđ 1 + `dat-tieu-de` + `tao-thumbnail` (ý) | Opus; Neon Med chấm | `promise` |
 | 3 | Số liệu thô, brief, `facts.md`, kịch bản Đức + bản lược Việt | `viet-kich-ban` | Carbon Med, Opus; Neon High chấm | `facts`, `script-machine`, `coverage-machine`, `coverage` (bảng phủ tư liệu, từ E003), `script` (≤ 3 lượt chấm) |
 | 4a | Giọng Konrad, máy so Whisper, Neon High nghe | `giong` | máy, Neon High | `lexicon` (thử tên, từ E003), `voice-machine`, `voice` (≤ 2 lượt chấm) |
 | 4b-4e | Kế hoạch cảnh, ảnh AI, ảnh ghép, sửa Pha 2, trộn âm, nháp theo chương | `dung-tap` | Opus Pha 1; GPT 6.2 sol soi; Neon Med Pha 2; Neon High chương | `plan-lint`, `asset`, `sheet` (mỗi cảnh ≤ 2 lượt trượt), `audio-master`, `chapter:chNN` (≤ 3 lượt mỗi chương) |
-| 5 | Thumbnail thật, metadata; tiêu đề cuối phải là tiêu đề Sếp đã duyệt (đổi thì gửi duyệt lại) | `dong-goi` gđ 2 | Opus; GPT 6.2 sol soi; Carbon chấm; vidIQ chấm bắt buộc (Sonnet) | `thumbnail-gpt`, `thumbnail` (≤ 3), `thumbnail-vidiq` (≥ 80), `meta` |
+| 5 | Thumbnail thật (đúng 2 phương án), metadata; tiêu đề cuối phải là tiêu đề Sếp đã duyệt (đổi thì gửi duyệt lại); `status.py thumb-offer` → MrBeast hỏi Sếp trên item của tập (không chờ) → `status.py thumb-choice` | `dong-goi` gđ 2 + `tao-thumbnail` | Opus; GPT 6.2 sol soi; Carbon chấm; vidIQ chấm bắt buộc (Sonnet); **Sếp chọn** | `thumbnail-gpt`, `thumbnail` (≤ 3), `thumbnail-vidiq` (≥ 80), `meta`; lựa chọn của Sếp (`qa/thumb_choice.json`) chặn phần thumbnail vào kho |
 | 6a-6c | Ghép bản cuối, Neon High duyệt, so kênh mẫu, Opus chốt | `qc-tap` | máy, Neon High, Opus | `render-check`, `final` (≤ 3 lượt), `package`, `vs-reference` (3 tập đầu của kênh) |
-| 6d | Giao kho Drive, ghi sổ, hẹn dọn máy | `giao-kho` | GPT 6.2 sol Low | signoff Opus |
+| 6d | Giao kho Drive, ghi sổ, hẹn dọn máy; thumbnail chỉ giao khi Sếp đã chọn (`deliver.py thumb` nếu Sếp chọn sau) | `giao-kho` | GPT 6.2 sol Low | signoff Opus; `thumb_choice` cho phần thumbnail |
 | 7 | Sếp đăng; số liệu ngày 7, 28; bài học | `dang-tai` | Sếp, Sonnet (vidIQ), Neon Med | |
 
 ## Luật điều phối
@@ -48,5 +48,5 @@ Luật: hiến pháp `docs/channel-dna.md` → luật chuyên đề → sổ tay
 - **Khóa code trong tập** (từ E003 thay bằng `core_ver` theo tập, luật cứng 16): Chỉ sửa `core/` trong **cửa sổ sửa code**: ngay sau khi tập N được Opus chốt (`status.py signoff`) và trước khi tập kế tiếp vào Pha 1 (bước 4b). Tập đang ở bước 1-4a không bị ảnh hưởng. Mọi cache băm theo code, nên tập dựng sau đó tự render lại đúng phần bị ảnh hưởng. Lỗi phát hiện giữa chừng thì ghi vào `docs/error-log.md` và chờ cửa sổ kế tiếp.
 - **Không bao giờ render lại cả tập.** Sửa cảnh nào chỉ render lại cảnh đó. Phải kiểm lại cả tập khi đổi lời, đổi giọng, sửa code chung, hoặc sửa từ 1/3 số cảnh trở lên.
 - **3 tập đầu kiểm chặt hơn**: Opus chốt mắt đủ ảnh ghép của mọi chương; so kênh mẫu ở cả 3 tập.
-- **Báo MrBeast**: khi có đề để Sếp duyệt; khi tới lúc chốt tiêu đề (3-5 phương án tiếng Đức kèm nghĩa tiếng Việt, điểm vidIQ, khuôn, lý do, phương án đề xuất); khi tập vào kho (link Drive, thời lượng, điểm bản cuối, bản lược tiếng Việt); khi `can_sep` hoặc cổng Neon High lỗi; khi hết credit; khi thiếu thứ chỉ Sếp làm được (nhạc Audio Library, rclone). Báo ngắn, tiếng Việt.
+- **Báo MrBeast**: khi có đề để Sếp duyệt; khi tới lúc chốt tiêu đề (theo `dat-tieu-de` mục 5: bảng video mẫu, top 3 tiếng Đức kèm nghĩa tiếng Việt, điểm vidIQ, lý do, ghi chú độ chính xác, phương án khuyên); khi tập vào kho (link Drive, thời lượng, điểm bản cuối, bản lược tiếng Việt); khi `can_sep` hoặc cổng Neon High lỗi; khi hết credit; khi thiếu thứ chỉ Sếp làm được (nhạc Audio Library, rclone). Báo ngắn, tiếng Việt.
 - **Đo mỗi tập**: `status.yaml` ghi thời gian, số vòng, chi phí. Ghi tay `tokens_claude` và `time_min` từng bước vào `status.yaml`. Bản nâng cấp sau tập 1, 3, rồi mỗi 5 tập (`docs/pipeline.md` mục 8).

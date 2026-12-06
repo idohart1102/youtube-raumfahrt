@@ -41,6 +41,11 @@ pace:
   short_run_max: 3          # không quá 3 cảnh ngắn liền nhau, trừ đoạn dựng nhanh có chủ ý: mọi cảnh trong chuỗi ghi montage_ok: "<lý do>"
   hook_cut: [5.0, 8.0]      # lần chuyển cảnh đầu (cảnh mở kết thúc) nằm trong giây 5-8
 
+# thumbnail Sếp chọn (luật tiêu đề/thumbnail v5.0, Sếp chốt 2026-12-06): đúng 2 phương án, trình Sếp, phần thumbnail chưa giao
+# kho tới khi Sếp chọn (status.py thumb-offer/thumb-choice, deliver.py thumb, prune.py mục 7). E001 đã đăng theo luật cũ.
+thumb_choice:
+  from: 2
+
 timeline:
   lead_in: 0.8           # giây trước câu đầu
   seg_gap: 0.45          # giữa hai đoạn giọng trong một chương

@@ -11,6 +11,15 @@ Chỉ xóa thứ đã bị loại VÀ đã có bản thay, không còn được 
    (edl.json, oton.yaml, images.yaml refs). Dòng trong footage.yaml GIỮ NGUYÊN, máy ghi thêm `deleted:` để không tải lại.
 4. `anh-ai-loai`: ảnh AI trong images.yaml có ô `rejected:` và không còn trong edl.json. Dòng giữ, ghi `deleted:`.
 5. `giong-thua`: voice/<đoạn>.mp3 của đoạn không còn trong script.de.md. Chỉ khi cổng giọng ĐẠT ở bản hiện tại.
+7. `thumb-nhap` (MrBeast chốt 2026-12-06, title-thumbnail-rules v4.9): ảnh nháp thumbnail trong goi-dang/thumb-nhap/ có ô
+   `rejected:` trong goi-dang/thumb-nhap/nhap.yaml (khóa = tên file; ô `nguon:` = ảnh nền/id footage/link mẫu/prompt+model),
+   chỉ khi bộ thumbnail chốt ở goi-dang/thumb/ đã qua đủ cổng (thumbnail, thumbnail-gpt, thumbnail-vidiq hoặc cờ chưa chấm
+   vidIQ). Tờ kiểm <tên>-check.jpg đi cùng bị xóa theo. Dòng nhap.yaml GIỮ, máy ghi `deleted:`. Nháp chưa khai chỉ liệt kê.
+   Ảnh thumbnail mẫu tải về episodes/<mã>/research/thumb-mau/ (ảnh kênh khác, đã ghi thư viện mẫu) xóa cùng lúc.
+   Luật v5.0 (Sếp chốt 2026-12-06, tập từ config thumb_choice.from): Sếp chọn 1 trong 2 phương án. Khi Sếp CHƯA chọn
+   (qa/thumb_choice.json chưa có `pick`) thì không xóa gì của mục 7: không nháp, không ảnh mẫu, không phương án nào.
+   Sếp chọn xong (status.py thumb-choice): xóa thêm `thumb-khong-chon` = phương án không được chọn trong goi-dang/thumb/
+   (ghi log.md trước: tên file, nguồn ảnh nền, lý do), ghi `deleted:` vào qa/thumb_choice.json. Bản Sếp chọn không bao giờ bị xóa.
 6. `ban-sao-cham`: bản sao hình/tiếng gửi người chấm trong qa/runs/*/ (kết quả chấm đã ghi ở qa/ và gates.jsonl;
    bản gốc vẫn còn). File chữ trong qa/runs giữ nguyên.
 
@@ -115,6 +124,40 @@ def candidates(ep: Path):
     for p in sorted((ep / 'qa' / 'runs').glob('*/*')):
         if p.is_file() and p.suffix.lower() in MEDIA:
             out.append(('ban-sao-cham', p, f'bản sao gửi người chấm ({p.parent.name}); bản gốc còn'))
+    # 7. nháp thumbnail bị loại (skill tao-thumbnail mục 8)
+    tn = ep / 'goi-dang' / 'thumb-nhap'
+    drafts = sorted(p for p in tn.glob('*') if p.is_file() and p.suffix.lower() in MEDIA) if tn.exists() else []
+    samples = sorted(p for p in (ep / 'research' / 'thumb-mau').glob('*') if p.is_file() and p.suffix.lower() in MEDIA)
+    tc = sigs.thumb_choice(ep) if sigs.thumb_choice_active(ep) else {}
+    picked = set(tc.get('pick') or [])
+    if sigs.thumb_choice_active(ep) and not picked:
+        if drafts or samples:
+            notes.append('thumb-nhap: Sếp chưa chọn thumbnail (luật v5.0): chưa xóa nháp, ảnh mẫu hay phương án nào')
+    elif drafts or samples or tc.get('offer'):
+        done, why = sigs.thumbs_done(ep)
+        if not done:
+            notes.append(f'thumb-nhap: chờ bộ thumbnail chốt qua đủ cổng mới xóa ({why})')
+        else:
+            meta = rz.load_yaml(tn / 'nhap.yaml') if (tn / 'nhap.yaml').exists() else {}
+            for p in drafts:
+                base = p.stem[:-6] if p.stem.endswith('-check') else p.stem
+                m = meta.get(p.name) or next((v for k, v in meta.items() if Path(k).stem == base), None)
+                if not isinstance(m, dict) or not m.get('rejected'):
+                    notes.append(f'thumb-nhap: {p.name} chưa có ô rejected trong nhap.yaml, không xóa')
+                    continue
+                if m.get('deleted'):
+                    continue
+                out.append(('thumb-nhap', p, f"{p.name}: {m['rejected']} | nguồn {m.get('nguon', '?')}"))
+            out += [('thumb-nhap', p, f'{p.name}: ảnh thumbnail mẫu của kênh khác, đã ghi thư viện mẫu | nguồn https://www.youtube.com/watch?v={p.stem}')
+                    for p in samples]
+            for k, o in (tc.get('offer') or {}).items():  # v5.0: phương án Sếp không chọn
+                p = ep / 'goi-dang' / 'thumb' / o['file']
+                if o['file'] in picked or o.get('deleted') or not p.exists():
+                    continue
+                out.append(('thumb-khong-chon', p, f"{o['file']}: {o.get('rejected') or 'Sếp không chọn'} | nguồn {o.get('nguon') or 'xem goi-dang/thumb-phieu.md'}"))
+                chk = p.with_name(p.stem + '-check' + p.suffix)
+                if chk.exists():
+                    out.append(('thumb-khong-chon', chk, f'{chk.name}: tờ kiểm của {o["file"]} (Sếp không chọn)'))
     return out, notes
 
 
@@ -156,7 +199,12 @@ def apply(ep: Path, items) -> tuple[int, int]:
     today = dt.date.today().isoformat()
     foot = rz.load_yaml(ep / 'footage.yaml')
     imgs = rz.load_yaml(ep / 'images.yaml')
+    tmeta_p = ep / 'goi-dang' / 'thumb-nhap' / 'nhap.yaml'
+    tmeta = rz.load_yaml(tmeta_p) if tmeta_p.exists() else {}
+    tc = sigs.thumb_choice(ep)
     for kind, p, why in items:
+        if kind == 'thumb-khong-chon':
+            assert tc.get('pick') and p.name not in tc['pick'], p  # không bao giờ xóa bản Sếp chọn, hay khi Sếp chưa chọn
         rz.log(ep, f'dọn media bị loại [{kind}] {p.relative_to(ep)} ({size(p) / 1e6:.1f} MB): {why}')
         p.unlink(missing_ok=True)
         if kind == 'tu-lieu-loai':
@@ -165,6 +213,16 @@ def apply(ep: Path, items) -> tuple[int, int]:
         if kind == 'anh-ai-loai':
             k = why.split(':')[0]
             imgs[k]['deleted'] = today
+        if kind == 'thumb-nhap' and isinstance(tmeta.get(p.name), dict):
+            tmeta[p.name]['deleted'] = today
+        if kind == 'thumb-khong-chon':
+            for o in (tc.get('offer') or {}).values():
+                if o['file'] == p.name:
+                    o['deleted'] = today
+    if any(k == 'thumb-khong-chon' for k, _, _ in items):
+        rz.save_json(ep / 'qa' / 'thumb_choice.json', tc)
+    if any(k == 'thumb-nhap' for k, _, _ in items) and tmeta:
+        rz.save_yaml(tmeta_p, tmeta)
     if any(k == 'tu-lieu-loai' for k, _, _ in items):
         rz.save_yaml(ep / 'footage.yaml', foot)
     if any(k == 'anh-ai-loai' for k, _, _ in items):

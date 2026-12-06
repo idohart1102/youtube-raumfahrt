@@ -4,10 +4,12 @@ description: Bước 5-6c của Raumzeugen - thumbnail và metadata, ghép bản
 ---
 
 # QC cuối và chốt
-1. **Thumbnail và metadata (Opus)**: skill `dong-goi` giai đoạn 2.
-   - Thumbnail ở `goi-dang/thumb/*.png`. Metadata ở `goi-dang/metadata.md` (bảng Titel, khối Beschreibung có `[KANAL]`, khối Tags).
+1. **Thumbnail và metadata (Opus)**: skill `dong-goi` giai đoạn 2; thumbnail làm theo skill `tao-thumbnail` (mẫu thắng, đúng 2 phương án, chấm vidIQ, **đối chiếu nguyên tắc kênh**, **Sếp chọn**; luật v5.0 mục 3.5).
+   - 2 phương án ở `goi-dang/thumb/` (đúng 2 file). Metadata ở `goi-dang/metadata.md` (bảng Titel, khối Beschreibung có `[KANAL]`, khối Tags).
+   - Titel phải là tiêu đề Sếp đã duyệt (`promise.md` mục 2, skill `dat-tieu-de`). Từ khóa chính không có trong tiêu đề thì phải có trên thumbnail, ở câu đầu Beschreibung và trong Tags (`dat-tieu-de` mục 6).
    - **Chép mốc chương từ `goi-dang/chapters.txt`**, không tự gõ.
-   - `gpt_review.py thumb <mã>` (đúng thời đại, đúng vật), rồi `gemini_run.py --role qc-thumbnail <mã>` (tối đa 3 vòng). Chấm vidIQ bắt buộc (Sonnet chạy `vidiq_upload_image` rồi `vidiq_score_thumbnail`), ghi điểm bằng `status.py vidiq <mã> --score <điểm> --thumb <file>`; dưới 80 thì sửa. Hết credit thì báo MrBeast.
+   - `gpt_review.py thumb <mã>` (đúng thời đại, đúng vật), rồi `gemini_run.py --role qc-thumbnail <mã>` (tối đa 3 vòng). Chấm vidIQ bắt buộc cho cả 2 (Sonnet chạy `vidiq_upload_image` rồi `vidiq_score_thumbnail`), ghi điểm bằng `status.py vidiq <mã> --score <điểm> --thumb <file>`; dưới 80 thì sửa. Hết credit thì báo MrBeast và ghi cờ `status.py vidiq <mã> --pending --reason "…"` (vào kho với cờ "chưa chấm vidIQ", chấm bù trước khi đăng; luật v4.9 mục 5.6).
+   - **Trình Sếp chọn**: `status.py thumb-offer <mã> --p1 … --p2 … --why1 … --why2 … --text1 … --text2 …`, báo MrBeast đăng câu hỏi "Sếp chọn thumbnail nào?" lên item của tập (Needs you, khuyên phương án 1, kèm 2 ảnh, chữ dịch tiếng Việt, điểm vidIQ, lý do; skill `tao-thumbnail` mục 6). **Không chờ**: làm tiếp bước 2-5. Sếp trả lời thì `status.py thumb-choice <mã> --pick 1|2|both --note "…"`, rồi `prune.py <mã>` dọn bản không chọn và nháp (trước khi Sếp chọn, prune không xóa gì của thumbnail).
    - `meta_check.py <mã>` (C.3), rồi `gemini_run.py --role qc-package <mã>`.
 2. **Bản cuối**: `render.py <mã> --final`.
    - Ghép từ cache, không render lại; máy kiểm chuẩn file.
@@ -20,4 +22,4 @@ description: Bước 5-6c của Raumzeugen - thumbnail và metadata, ghép bản
    - Đọc báo cáo của Neon High.
    - **Chốt mắt** 6-8 khung ở điểm then chốt (mở, cú lật lớn, đoạn mất mát, kết): `preview.py <mã> --at <giây1>,<giây2>,…` (giây trong `render/final.mp4`) → `goi-dang/preview.png`. Opus xem ảnh này.
    - `status.py dieu9 <mã>`, rồi điền `qa/dieu9.md` (11 dòng, có căn cứ). Dòng 11 điền "chờ giao" (sổ kho do `deliver.py` ghi sau khi chốt).
-   - `status.py signoff <mã>`: máy kiểm đủ cổng và Điều 9, khóa mã băm bản cuối, metadata, phụ đề, thumbnail.
+   - `status.py signoff <mã>`: máy kiểm đủ cổng và Điều 9, khóa mã băm bản cuối, metadata, phụ đề, cặp thumbnail đã trình Sếp; ô `thumb_choice` = lựa chọn của Sếp, hoặc rỗng khi Sếp chưa chọn (khi đó `deliver.py` chưa giao thumbnail; `status.py thumb-choice` ghi bù vào ô này).

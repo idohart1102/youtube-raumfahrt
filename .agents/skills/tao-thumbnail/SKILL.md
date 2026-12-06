@@ -1,0 +1,180 @@
+---
+name: tao-thumbnail
+description: Làm và chọn thumbnail cho kênh Raumzeugen (và kênh/ngôn ngữ khác theo tham số thị trường) bằng mẫu thắng thật, cùng phương pháp với dat-tieu-de - kiểm credit vidIQ rồi đi nhánh A (thumbnail video dài cùng ngách từ 100.000 view qua vidIQ, chấm vidiq_score_thumbnail kèm tiêu đề đã duyệt) hoặc nhánh B (yt-dlp + thư viện mẫu, tự chấm theo luật, chấm bù vidIQ trước khi chốt), rút nguyên lý (không chép phong cách kênh khác), làm ĐÚNG 2 phương án (1 = bản MrBeast khuyên, 2 = khác hướng rõ), BẮT BUỘC qua bước đối chiếu nguyên tắc kênh (trượt là loại dù điểm cao), trình Sếp chọn trên item của tập (thumbnail chưa giao kho tới khi Sếp chọn, luật v5.0). Dùng khi phác ý thumbnail (dong-goi gđ 1), dựng thumbnail thật (dong-goi gđ 2 / qc-tap bước 1), hoặc đổi thumbnail sau đăng (dong-goi gđ 3). Không dùng cho tiêu đề.
+---
+
+# Làm thumbnail từ mẫu thắng thật, dưới nguyên tắc kênh, Sếp chọn (2026-12-06; luật v5.0)
+Đây là **chỗ duy nhất** quy định cách làm và chọn thumbnail. `dong-goi` (gđ 1, 2, 3), `qc-tap` bước 1, `san-xuat-tap`, `docs/pipeline.md` trỏ về đây. Phương pháp giống skill `dat-tieu-de` (commit 2bc87fa): kiểm credit → nhánh A vidIQ / nhánh B miễn phí → mẫu ≥ 100.000 view → tổng hợp → đúng 2 phương án → chấm → đối chiếu nguyên tắc kênh → **trình Sếp chọn**.
+
+**Thứ bậc (Sếp đặt, bắt buộc)**: nguyên tắc chung của kênh **đứng trên** mẫu bên ngoài.
+1. Hiến pháp `docs/channel-dna.md` và luật cứng `AGENTS.md`.
+2. `docs/title-thumbnail-rules.md` v5.0 mục 2.3, 3 (có 3.5: hai phương án, Sếp chọn), 5 (luật gốc của thumbnail), `docs/bo-ao.md`.
+3. Skill này.
+4. Mẫu bên ngoài (vidIQ, yt-dlp, thư viện mẫu): chỉ cho **nguyên lý**.
+
+Skill mâu thuẫn với file luật thì **file luật thắng**. Không tự sửa file luật (luật cứng 10); thấy luật thiếu chỗ nào cho thumbnail thì ghi vào phiếu và báo MrBeast. Sáu chỗ luật thumbnail MrBeast chốt 2026-12-06 nằm ở luật v4.9; luật Sếp chọn thumbnail (Sếp chốt trực tiếp 2026-12-06) ở luật v5.0 mục 3.5; cả hai ghi ở `docs/decisions.md`.
+
+Vai: **Sonnet** chạy lệnh vidIQ (vidIQ chỉ nối vào Claude); **Opus** lọc mẫu, làm phương án, đối chiếu nguyên tắc, chọn; **GPT 6.2 sol** soi hình (`gpt_review.py thumb`); **Carbon Med** chấm (`gemini_run.py --role qc-thumbnail`, tối đa 3 vòng); **MrBeast** khuyên phương án 1 và đăng câu hỏi lên item của tập; **Sếp chọn** (luật v5.0 mục 3.5, Sếp chốt 2026-12-06). MrBeast không còn tự chốt thumbnail. Tập không dừng chờ Sếp chọn: chỉ phần thumbnail chưa giao kho.
+
+**Hai nhánh**: **nhánh A** (mặc định) dùng vidIQ; **nhánh B** khi không đủ credit, dùng nguồn miễn phí và không dừng chờ. Bước 2-5 và 7-8 dùng chung. Thiếu credit vẫn báo MrBeast nạp thêm. Cổng `thumbnail-vidiq` (≥ 80): thiếu credit thì tập được xong và vào kho với cờ **"chưa chấm vidIQ"**, bắt buộc chấm bù trước khi đăng (luật v4.9 mục 5.6, mục 4B dưới).
+
+## 0. Tham số thị trường, dùng chung lượt nghiên cứu, chọn nhánh
+Tham số giống bảng `dat-tieu-de` mục 0 (`LANG`, `REGION`, `MIN_VIEWS`, `NICHE_KW`, `BIG_BRANDS`). Kênh mới chỉ thêm dòng ở bảng đó và một bộ áo ở `docs/bo-ao.md`.
+
+**Dùng chung với `dat-tieu-de`** (không tốn credit hai lần):
+- Nếu tập đã có bảng video mẫu của `dat-tieu-de` (phiếu đề `research/phieu-de-<ngày>.md` hoặc `promise.md` mục 2a) thì **dùng lại đúng danh sách video ≥ 100.000 view đó** làm nguồn thumbnail mẫu. Không chạy lại `vidiq_outliers` / `vidiq_youtube_search`.
+- Tốt nhất: khi chạy `dat-tieu-de` bước 1A/1B, gọi luôn bước 1 của skill này trên cùng danh sách (xem ảnh bằng `vidiq_get_images`, 0 credit) và ghi cả hai bảng một lần.
+- Chỉ chạy tìm thêm khi danh sách chung có dưới 5 thumbnail dùng được (vd mẫu chủ đề toàn kênh lớn, hoặc toàn mặt người dẫn).
+
+**Kiểm credit, chọn nhánh** (bước đầu của mọi lượt):
+1. `vidiq_balance`: đọc số credit còn.
+2. Ước credit (giá theo mô tả công cụ ngày 2026-12-06; kiểm lại nếu vidIQ đổi giá):
+
+   | Lệnh | Credit/lệnh | Số lệnh một lượt |
+   |---|---|---|
+   | `vidiq_get_images` | 0 | 1-2 (tối đa 10 ảnh/lệnh) |
+   | `vidiq_upload_image` | 0 | 1 mỗi phương án |
+   | `vidiq_outliers` / `vidiq_youtube_search` | ~5 | 0 nếu dùng chung danh sách `dat-tieu-de`; 2-4 nếu phải tìm thêm |
+   | `vidiq_similar_thumbnails` | 5 | 0-2 (khi cần) |
+   | `vidiq_score_thumbnail` | 5 | 2 phương án × 1-2 vòng |
+   | `vidiq_refine_thumbnail` | 22 | 0-1 (chỉ lấy gợi ý, mục 3) |
+
+   Một lượt thường: **dùng chung danh sách ≈ 15-35 credit**; tìm riêng + refine ≈ 60-80 credit.
+3. Đủ → **nhánh A**. Thiếu → **nhánh B**, báo MrBeast nạp thêm.
+4. Ghi vào phiếu: credit lúc kiểm, số ước, **nhánh đã đi**, có dùng chung danh sách `dat-tieu-de` không.
+
+## 1A. Nhánh A: lấy thumbnail mẫu bằng vidIQ (Sonnet chạy, Opus đọc)
+1. **Danh sách video**: danh sách chung của `dat-tieu-de` (mục 0). Thiếu thì chạy `vidiq_outliers` như `dat-tieu-de` 1A bước 1-2 (`language=LANG`, `minViews=MIN_VIEWS`, video dài, `TOPIC_KW` rồi `NICHE_KW`, `sort=viewCount` và `sort=breakoutScore`).
+2. **Xem ảnh**: `vidiq_get_images` (`kind=youtube_video`, tối đa 10 video/lệnh, `resolution=preview`; cần đọc chữ nhỏ thì `full`, tối đa 3). Opus tự nhìn từng ảnh, không đoán từ tiêu đề.
+3. **Khi cần thêm** (ít mẫu, hoặc muốn kiểm một ý bố cục đã phổ biến chưa): `vidiq_similar_thumbnails` với `videoId` của mẫu tốt nhất, hoặc `description` mô tả ý của mình (vd "archival NASA photo of a space telescope, dark background, one huge number"), lọc `minViews=MIN_VIEWS`. Ý mình trùng gần hết một thumbnail có sẵn thì đổi ý (Điều 3 mục 8).
+4. **Lọc tay (Opus)**: giữ 5-10 thumbnail; bỏ Shorts, lạc ngách, phim truyện. **Ưu tiên kênh vừa/nhỏ có breakout cao** (thắng nhờ đóng gói, không nhờ thương hiệu); `BIG_BRANDS` chỉ để tham khảo.
+5. Sang bước 2 (tổng hợp).
+
+## 1B. Nhánh B: không đủ credit (miễn phí)
+1. **Thư viện mẫu**: đọc `research/thu-vien-mau-thumbnail.md`, lấy dòng cùng chủ đề / cùng ngách / cùng `LANG`.
+2. **Danh sách video**: danh sách chung của `dat-tieu-de` (nhánh nào cũng được). Thiếu thì chạy yt-dlp như `dat-tieu-de` 1B bước 2 (lọc `view_count ≥ MIN_VIEWS`, `duration ≥ 60`, tiếng `LANG`).
+3. **Lấy ảnh thumbnail** (miễn phí; ảnh của người khác, chỉ để xem, không vào Git, không dùng lại):
+   ```sh
+   d=episodes/<mã>/research/thumb-mau; mkdir -p "$d"
+   for id in <id1> <id2> …; do
+     url=$(yt-dlp -j --skip-download "https://www.youtube.com/watch?v=$id" | jq -r '.thumbnail')
+     curl -sSL "$url" -o "$d/$id.jpg"   # dự phòng: https://i.ytimg.com/vi/$id/maxresdefault.jpg (hoặc hqdefault.jpg)
+   done
+   ```
+   Opus mở từng ảnh bằng công cụ đọc ảnh. `vidiq_get_images` tốn 0 credit nên vẫn dùng được nếu vidIQ còn nối.
+4. Số người theo dõi và breakout ước như `dat-tieu-de` 1B bước 3 (ghi "ước (yt-dlp)").
+5. Sang bước 2.
+
+## 2. Tổng hợp mẫu: rút **nguyên lý**, không chép phong cách (Opus)
+Bảng tổng hợp ghi vào phiếu, mỗi thumbnail một dòng:
+
+| Cột | Ghi gì |
+|---|---|
+| Video | tiêu đề (+ nghĩa tiếng Việt), kênh, người theo dõi, view, breakout, link |
+| Bố cục | vị trí chủ thể, chữ; tương ứng biến thể A vật thể / B con người / C dữ liệu (luật 3.4) |
+| Chữ trên ảnh | số chữ, nội dung (+ nghĩa tiếng Việt), cỡ, vị trí |
+| Màu | nền, chữ, màu nhấn |
+| Chủ thể | một hay nhiều; vật, người, sơ đồ; ảnh thật / ảnh AI / dựng 3D / mặt người dẫn |
+| Cảm xúc | căng thẳng, kinh ngạc, cô độc, nguy hiểm… |
+| Bổ sung cho tiêu đề | thumbnail nói điều gì tiêu đề **không** nói (con số, cảm xúc, câu nói thật); có lặp chữ tiêu đề không |
+
+Sau bảng, rút ra hai danh sách:
+- **Nguyên lý mượn được** (chung cho mọi kênh): một chủ thể rõ, độ tương phản, ít chữ (≤ 4 từ), con số lớn, chữ thumbnail bổ sung cho tiêu đề, khoảng trống, ánh sáng chủ thể… Mỗi nguyên lý ghi video mẫu nó lấy từ đó.
+- **Phong cách riêng không mượn** (thuộc nhận diện kênh khác hoặc trái luật mình): màu nhận diện của họ (vd cam/vàng của Sternenakte, Tiefe & Ferne), font đặc trưng, mặt người dẫn + mũi tên, huy hiệu kiểu "ECHTES FOTO"/"echte Aufnahmen" (chữ ký Tiefe & Ferne), ảnh AI dựng vật thể kiểu Sternenakte, vòng tròn đỏ, khung tin giả… Ghi rõ để phương án không trôi về phía đó.
+
+**Lưu thư viện mẫu** `research/thu-vien-mau-thumbnail.md`: thêm mọi thumbnail đã giữ (một dòng mỗi video, khóa là link; đã có thì cập nhật view và ngày). Ảnh tải về không vào Git; thư viện chỉ ghi link ảnh (`https://i.ytimg.com/vi/<id>/hqdefault.jpg`) và mô tả.
+
+## 3. Làm đúng 2 phương án (Opus; luật v5.0 mục 3.5)
+Đầu vào: tiêu đề **đã duyệt** (hoặc tiêu đề dự kiến ở gđ 1), `facts.md`, `footage.yaml`/`images.yaml`, sổ `research/so-dong-goi.md` (biến thể tập trước cùng kênh).
+- **Đúng 2 phương án đem trình Sếp** (nháp thử thì bao nhiêu cũng được, để ở `thumb-nhap/`):
+  - **Phương án 1** = bản MrBeast khuyên: tốt nhất theo điểm vidIQ và bước 5.
+  - **Phương án 2** = bản thay thế **khác hướng rõ**: khác chủ thể (vật ↔ người ↔ dữ liệu), bố cục (biến thể A/B/C) hoặc cảm xúc (vd căng thẳng ↔ cô độc). Chỉ đổi màu, chữ, cỡ, vị trí chữ thì **không** tính; làm lại.
+  - Cả 2 chọn trong biến thể A/B/C hợp đề và **khác biến thể tập ngay trước** cùng kênh (luật 3.4: Sếp chọn bản nào cũng phải đúng xoay vòng). Mỗi phương án ghi nguyên lý nào mượn từ mẫu nào.
+- **Ảnh**: ưu tiên đúng khung hình / ảnh tư liệu thật đã dùng trong video, có giấy phép trong bảng nguồn, theo thứ tự luật 3.2 (phạm vi công cộng NASA → CC0 → CC BY → CC BY-SA khi hết cách). Ảnh AI chỉ khi đã tìm mà không có ảnh thật (mục 5, điểm 4).
+- **Chữ**: ≤ 4 từ hoặc một cặp tương phản; không lặp chữ tiêu đề (`check_title.py "<tiêu đề>" --thumb "<chữ>"`); con số khớp `facts.md` và tiêu đề. Tên neo vắng khỏi tiêu đề thì chữ hoặc chủ thể thumbnail phải nhận ra được nó (`dat-tieu-de` mục 6). Mỗi chữ trên thumbnail luôn kèm **nghĩa tiếng Việt** trong phiếu.
+- **Dựng** bằng `python3`/`uv run --with pillow python .claude/skills/dong-goi/scripts/render_thumb.py <spec>.json` (bố cục A/B/C, font và màu theo bộ áo, nhãn thời điểm IBM Plex Mono). File nháp để ở **`episodes/<mã>/goi-dang/thumb-nhap/`**, không để ở `goi-dang/thumb/` (thư mục đó chỉ chứa bản chốt, `status.py vidiq`/`signoff` đọc nó).
+- Gđ 1 (trước khi viết kịch bản) chỉ cần **ý** phương án (bố cục, chữ, ảnh dự kiến kèm nguồn) ghi vào `promise.md` mục 3; dựng thật ở gđ 2.
+- `vidiq_refine_thumbnail` (22 credit; luật v4.9 mục 3.2): ảnh refine vẽ lại **tính là ảnh AI**, áp thứ tự nền (luật 3.1 điểm 2) và điều cấm mặt người thật (luật 3.3). **Không chạy refine trên ảnh có mặt người thật.** Cách dùng mặc định: lấy **gợi ý bố cục** của refine rồi tự dựng lại từ ảnh thật bằng `render_thumb.py`. Ảnh refine chỉ thành bản chốt khi nền đó vốn được phép là ảnh AI (bậc 3, mục 5 dòng 4) — gần như không bao giờ với ảnh tư liệu thật (luật 3.1 điểm 6).
+
+## 4A. Chấm nhánh A (Sonnet)
+1. `vidiq_upload_image` từng phương án (0 credit) → `imageId`. File cục bộ thì làm theo hướng dẫn của công cụ (gọi không `image` lấy `uploadUrl`, `curl -X PUT --data-binary @file`, gọi lại với `transferId`).
+2. `vidiq_score_thumbnail`: `imageId`, `title` = **tiêu đề đã duyệt** (đúng chữ), `videoId` = một video mẫu cùng chủ đề trong danh sách (chỗ gắn ảnh; ghi lại id đã dùng để các lần chấm so được với nhau). Thumbnail cũ (khi đổi sau đăng) chấm luôn để so.
+3. Ngưỡng theo luật 3.1 điểm 6: **< 80 bắt buộc sửa** lỗi kỹ thuật vidIQ chỉ; **80-84** xem nhanh cảnh báo; **≥ 85 dừng**, không tối ưu thêm. Không làm tối/bão hòa/làm nét ảnh thật cho giống ảnh AI để lấy điểm.
+4. Ghi điểm **từng phương án trong 2 phương án** bằng `.venv/bin/python core/scripts/status.py vidiq <mã> --score <điểm> --thumb <file>` (sau khi chép vào `goi-dang/thumb/`).
+5. Điểm vidIQ chỉ đo kỹ thuật, không dự báo view (luật 3.1 điểm 6): **phương án 1 (khuyên) là bản cao nhất trong số phương án ĐẠT bước 5**; không bao giờ đem trình phương án trượt bước 5 vì điểm cao. Cả 2 phương án cần ≥ 80 (`status.py vidiq` chấm từng file trong `goi-dang/thumb/`).
+
+## 4B. Tự chấm nhánh B (Opus, chưa có điểm vidIQ)
+- Chấm từng phương án theo luật 3.1 (thông số, chữ, màu, chủ thể 45-55%, sáng, thử 168×94 trắng đen ở tờ `*-check.jpg`), 3.4 (xoay vòng), 2.3 (bổ sung tiêu đề), và mức gần nguyên lý thắng ở bước 2. Ghi đạt/không từng tiêu chí, xếp hạng.
+- Mọi phương án ghi **"chưa chấm vidIQ"**.
+- **Chấm bù** (luật v4.9 mục 5.6): có credit lại thì chạy 4A cho cả 2 phương án trước khi trình Sếp (hoặc trước khi chốt tập). Hết credit tới lúc chốt: ghi cờ `.venv/bin/python core/scripts/status.py vidiq <mã> --pending --reason "hết credit vidIQ, đã báo MrBeast"` (máy ghi `log.md`, `qa/vidiq_thumb.md`; `signoff.json` và `deliver.py` ghi cờ vào cột Ghi chú `docs/kho.md`); tập được chốt và vào kho. **Bắt buộc chấm bù trước khi đăng** (skill `dang-tai`): ≥ 80 thì gỡ cờ (`status.py vidiq … --score`, hoặc ghi sổ kho nếu media đã xóa); dưới 80 thì làm lại thumbnail theo skill này (bản mới cũng qua bước 5) trước khi đăng. Lượt chấm thật dưới 80 làm cờ mất hiệu lực. Tập chạy trên `core_ver` cũ chưa có `--pending`: ghi cờ tay vào phiếu, `log.md` và báo MrBeast.
+
+## 5. Đối chiếu nguyên tắc kênh (BẮT BUỘC, Opus; trước khi chốt, sau mọi lần sửa)
+Chạy cho **từng phương án**. **Trượt một dòng là loại**, dù điểm vidIQ cao. Ghi bảng đạt/không vào phiếu.
+
+| # | Kiểm | Căn cứ |
+|---|---|---|
+| 1 | **Nhận diện Raumzeugen**: font bộ áo (Barlow Condensed ExtraBold; câu nói thật: ExtraBold Italic; nhãn thời điểm IBM Plex Mono Bold); màu trắng `#e9eef5` + xanh băng `#8fd3ff`, đỏ `#ff5a4f` **chỉ** cho nguy hiểm / con số mất mát; **không cam, không vàng**; nền tối `#05080f`. Kênh khác: theo bộ áo của kênh đích | luật 3.1 điểm 3-5, `bo-ao.md`, sổ tay B.1 |
+| 2 | **Không logo** R (hay logo kênh nào) trên thumbnail; không logo NASA/ESA làm đồ họa (logo sẵn trên bộ đồ, thân tàu thì được) | luật 3.3, hiến pháp Điều 7 (logo), luật cứng 15 |
+| 3 | **Thứ tự nền** (luật v4.9 3.1 điểm 2): (1) ảnh thật / tư liệu thật có giấy phép, ưu tiên khung hình đã dùng trong video → (2) khi không có ảnh thật phù hợp: asset 9router hoặc ảnh minh họa tách nền → (3) ảnh AI khác. Nền (2), (3) **không trông như ảnh chụp thật của một sự kiện cụ thể đến mức đánh lừa**. Đúng vật, đúng năm; không thiết bị sai thời đại | luật 3.1 điểm 2, 3.2, 3.3; hiến pháp Điều 3 mục 3-4; luật cứng 1, 3 |
+| 4 | **Ảnh AI / asset 9router / ảnh refine vidIQ** (đều theo thứ tự dòng 3): dựng một cảnh có thật, bám ảnh tham chiếu thật và `facts.md`, prompt + model ghi `images.yaml`/`log.md`; không ghi "ảnh thật" lên ảnh AI; ghi trong mô tả; bật nhãn nội dung tổng hợp khi trông như thật | luật 3.2 (v4.9), hiến pháp Điều 3 mục 3, AGENTS "Ảnh AI" |
+| 5 | **Không nhãn AI, không "Symbolbild"**, không nhãn minh họa nào; ảnh khác vật/khác năm thì chữ không khẳng định đó là chính sự kiện | luật 3.2 (v4.4, v4.6), luật cứng 3, 12 |
+| 6 | **Không chữ nguồn, credit, giấy phép** trên thumbnail (ghi công ảnh CC nằm trong mô tả, ghi "bearbeitet") | luật cứng 14, hiến pháp Điều 3 mục 4, luật 3.2 |
+| 7 | **Không giả mạo người thật** (luật v4.9 3.3): người thật (phi hành gia, nhà khoa học…) **chỉ bằng ảnh thật có giấy phép**, trong bối cảnh sứ mệnh (người còn sống không ảnh đời tư); **cấm mặt người thật do AI vẽ hoặc AI sửa** (kể cả refine vidIQ; chỉnh màu, cắt, làm mềm nhẹ thì được); nhân vật minh họa không giống một người thật cụ thể; không ghép mặt người đã chết với lửa/nổ; không câu trích bịa, câu nói thật có nguồn trong `facts.md` và qua điều kiện K9 | luật 3.1 điểm 8, 3.2, 3.3; hiến pháp Điều 3 mục 1, 5 |
+| 8 | **Giấy phép**: ảnh nền có dòng trong `footage.yaml`/`images.yaml`; không ESA ngoài CC BY-SA 3.0 IGO, không NC/ND, không ảnh trang NASA mà credit là hãng riêng, không ảnh phim truyện, không Roscosmos chưa rõ | luật 3.3, luật cứng 2, hiến pháp Điều 3 mục 2, 11 |
+| 9 | **Không hứa điều video không có**: con số, sự việc, cảm xúc trên thumbnail có trong video và `facts.md`; không vòng tròn đỏ/mũi tên vào khoảng trống; không khung tin giả (EILMELDUNG, LIVE) | luật 2.3, 3.3, 5 điểm 3; hiến pháp Điều 3 mục 7; luật cứng 7 |
+| 10 | **Không chép kênh khác**: không màu nhận diện, font, bố cục đặc trưng, huy hiệu, chữ của họ; ý không trùng gần hết một thumbnail có sẵn (`vidiq_similar_thumbnails` khi nghi) | hiến pháp Điều 3 mục 8, AGENTS (kênh tham chiếu), sổ tay A.1 |
+| 11 | **Đề nhạy cảm**: đề có người chết dùng cảnh trước biến cố; không ký hiệu Quốc xã, không chân dung Hitler | luật 3.3, luật cứng 5, 6 |
+| 12 | **Kỹ thuật**: 1280×720, < 2 MB; góc dưới phải trống ~220×90; chữ ≥ 110 px (câu nói ≥ 90 px), ≤ 30% diện tích, lớp tối ≥ 60% sau chữ; chủ thể sáng, chiếm 45-55% khung; nhãn thời điểm ≤ 28 ký tự, giờ địa phương nơi điều khiển sứ mệnh, số có trong `facts.md`; qua thử 168×94 và trắng đen; khác biến thể tập trước cùng kênh | luật 3.1, 3.4, 5 điểm 4, 6 |
+
+**Mẫu ngoài mâu thuẫn với nguyên tắc kênh** (vd mẫu thắng dùng chữ cam, mặt người dẫn, ảnh AI dựng vật thể, huy hiệu "ECHTES FOTO"): **nguyên tắc kênh thắng**. Ghi vào phiếu mục "Mâu thuẫn mẫu ngoài ↔ nguyên tắc kênh": mẫu nào, yếu tố nào, luật nào chặn, mình thay bằng gì. MrBeast đọc mục này; muốn đổi luật thì MrBeast quyết (luật cứng 10), agent không tự đổi.
+
+Sau bước 5 mới chạy hai cổng soi hình: `gpt_review.py thumb <mã>` (đúng thời đại, đúng vật) và `gemini_run.py --role qc-thumbnail <mã>` (Carbon Med, tối đa 3 vòng).
+
+## 6. Trình Sếp chọn (qua MrBeast, trên item của tập; luật v5.0 mục 3.5)
+**Sếp chọn thumbnail**, MrBeast không tự chốt. Điều kiện trước khi trình: `goi-dang/thumb/` chứa **đúng 2 file** (P1, P2), cả 2 ĐẠT bước 5 và đủ cổng (Carbon, GPT, vidIQ ≥ 80 hoặc cờ "chưa chấm vidIQ").
+1. Máy soạn câu hỏi:
+   ```sh
+   .venv/bin/python core/scripts/status.py thumb-offer <mã> --p1 <P1.jpg> --p2 <P2.jpg> \
+     --why1 "<vì sao khuyên>" --why2 "<khác hướng gì so với P1>" \
+     --text1 "<chữ trên ảnh> (<nghĩa tiếng Việt>)" --text2 "<…> (<…>)" --nguon1 "<id ảnh nền + giấy phép>" --nguon2 "<…>"
+   ```
+   Máy kiểm đủ điều kiện, ghi `qa/thumb_choice.json`, `goi-dang/thumb-chon.md` (nội dung câu hỏi) và `goi-dang/thumb-chon.jpg` (ảnh ghép 2 phương án), ghi `log.md`.
+2. Báo MrBeast để đăng lên **item của tập**: trạng thái **Needs you**, câu hỏi **"Sếp chọn thumbnail nào?"**, 2 lựa chọn, **khuyên phương án 1**. Kèm:
+   - cả 2 ảnh (`goi-dang/thumb/<P1>`, `<P2>`, hoặc ảnh ghép `thumb-chon.jpg`);
+   - **tiêu đề đã duyệt** kèm bản dịch tiếng Việt;
+   - từng phương án: **chữ trên ảnh kèm nghĩa tiếng Việt**, nhãn thời điểm, **điểm vidIQ** (nhánh B: "chưa chấm vidIQ" + kết quả tự chấm), **lý do** (P2: khác hướng gì), nguồn ảnh + giấy phép, kết quả bước 5 (đạt cả 12 dòng);
+   - ngắn: nhánh đã đi (A/B), credit, 3-5 dòng mẫu + nguyên lý mượn, mâu thuẫn mẫu ngoài ↔ nguyên tắc kênh và chỗ luật thiếu (nếu có).
+   Không chờ: tập chạy tiếp (bản cuối, chốt, giao video vào kho).
+3. Sếp trả lời → ghi đúng lựa chọn (chỉ Sếp; `--note` ghi Sếp chọn ở đâu, lúc nào):
+   ```sh
+   .venv/bin/python core/scripts/status.py thumb-choice <mã> --pick 1|2|both --note "Sếp chọn trên item <mã>, <ngày giờ>"
+   ```
+   Máy ghi `qa/thumb_choice.json`, ô `thumb_choice` của `qa/signoff.json` (nếu đã chốt), phiếu `goi-dang/thumb-phieu.md`, `log.md`, `status.yaml`. `both` = Sếp muốn chạy Test & Compare cả 2.
+4. Sau đó: `prune.py <mã>` dọn bản không chọn và nháp (mục 8); tập đã vào kho thì `deliver.py thumb <mã>` giao bản Sếp chọn, chưa vào kho thì `deliver.py <mã>` giao luôn.
+5. Sếp không chọn cả hai, muốn làm lại: làm lại theo skill này (2 phương án mới), xóa `qa/thumb_choice.json` kèm một dòng `log.md` lý do, rồi `thumb-offer` lại.
+
+## 7. Ghi lại
+- Phiếu: gđ 1 → `promise.md` mục 3; gđ 2/3 → `episodes/<mã>/goi-dang/thumb-phieu.md` (nhánh, credit, danh sách mẫu, bảng tổng hợp, 2 phương án, điểm, bảng bước 5, mâu thuẫn; mục "Sếp chọn" do `status.py thumb-choice` ghi: chọn gì, Sếp quyết, ngày, căn cứ). Ghi đủ ý của phương án 2 (bố cục, chữ, nguồn ảnh) để dựng lại được sau khi file bị dọn.
+- 2 phương án chép vào `goi-dang/thumb/` (chỉ 2 file đó), chấm và ghi bằng `status.py vidiq`.
+- Sổ đóng gói `research/so-dong-goi.md`: biến thể thumbnail (A/B/C) của phương án Sếp chọn (hoặc thắng Test & Compare khi Sếp chọn cả 2).
+- Mẫu mới vào `research/thu-vien-mau-thumbnail.md`.
+- Ảnh AI / asset 9router (nếu có): `images.yaml` + `log.md` (prompt, model, ảnh tham chiếu). Ghi công ảnh CC: mô tả video (`metadata.md`).
+
+## 8. Dọn media (luật cứng 13, `prune.py` mục 7, MrBeast chốt 2026-12-06)
+- Mỗi nháp trong `goi-dang/thumb-nhap/` có một dòng trong **`goi-dang/thumb-nhap/nhap.yaml`** (khóa = tên file):
+  ```yaml
+  B.jpg:
+    nguon: F07 NASA S90-xxxx (ảnh nền) | hoặc link mẫu | hoặc prompt + model 9router/refine
+    rejected: trượt bước 5 dòng 1 (chữ cam)   # ghi khi loại: trượt dòng #… / điểm thấp / không vào 2 phương án trình Sếp
+  ```
+  Ảnh refine vidIQ không dùng cũng khai vào đây. Tờ kiểm `<tên>-check.jpg` đi theo dòng của ảnh chính.
+- **Chỉ dọn sau khi Sếp chọn** (luật v5.0 mục 3.5 điểm 4): khi Sếp chưa chọn, `prune.py` không xóa phương án nào, không xóa nháp, không xóa ảnh mẫu (chỉ ghi chú "Sếp chưa chọn").
+- Sếp chọn xong và bộ thumbnail đã qua đủ cổng (Carbon `thumbnail`, GPT `thumbnail-gpt`, vidIQ ≥ 80 hoặc cờ "chưa chấm vidIQ"): chạy `.venv/bin/python core/scripts/prune.py <mã>` (chạy thử), rồi `--apply`. Máy **ghi `log.md` trước** từng file (tên file, nguồn, lý do), xóa **bản không được chọn** trong `goi-dang/thumb/` (kèm tờ kiểm, ghi `deleted:` vào `qa/thumb_choice.json`), nháp có ô `rejected:` (ghi `deleted:` vào `nhap.yaml`, dòng giữ lại), và ảnh mẫu tải về `research/thumb-mau/` (đã ghi thư viện mẫu). Nháp chưa khai `rejected` chỉ được liệt kê, không xóa. Bản Sếp chọn không bao giờ bị xóa; Sếp chọn "cả 2" thì giữ cả 2.
+- Tập chạy trên `core_ver` cũ (prune chưa có mục 7 hoặc chưa có luật v5.0): dọn tay theo đúng luật đó, **chỉ sau khi Sếp chọn**: ghi một dòng `- <ngày> dọn thumbnail: <file> | nguồn: … | lý do: …` vào `log.md` rồi mới `rm`.
+- Không xóa bản Sếp chọn trong `goi-dang/thumb/`, ảnh tư liệu nguồn còn dùng trong video, file tập khác. Không tải video mẫu (luật cứng 9); ảnh mẫu, JSON thô không vào Git.
+
+## Ví dụ ghi thư viện (E003 Hubble, mẫu Mars Chroniken)
+- Thumbnail mẫu `X6kweklFQ6A`: mặt người dẫn chống cằm ở giữa, ống kính lớn bên trái, chữ cực to „3.200“ trắng + „MEGAPIXEL“ cam ở góc trên phải.
+- **Mượn**: con số lớn + đơn vị ngắn (2 chữ), một vật kỹ thuật lớn chiếm nửa khung, chữ bổ sung cho tiêu đề (tiêu đề nói "quan trọng nhất", thumbnail nói cỡ con số).
+- **Không mượn**: mặt người dẫn (kênh mình không có, luật 1 điểm 5), chữ cam (cấm, luật 3.1 điểm 4), ảnh dựng 3D thay ảnh thật.
+- Áp cho E003 (chỉ là hướng, chưa phải phương án): ảnh NASA thật nhận ra ngay là Hubble (tên neo vắng khỏi tiêu đề, `dat-tieu-de` mục 6), một con số **khác** của tập có trong `facts.md` (không lặp "2 Mikrometern", "Teleskop", "blind" của tiêu đề), chữ trắng + xanh băng.

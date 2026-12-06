@@ -54,8 +54,36 @@ def chapter_sig(ep, ch):
     return rz.sha([c['sig'] for c in cs], items, speech, rz.file_sha(Path(mix_audio.__file__)), rz.CFG['audio'])
 
 
+def thumb_choice_on(ep) -> bool:
+    """Luật thumbnail v5.0 (Sếp chốt 2026-12-06): mỗi tập đúng 2 phương án, Sếp chọn; phần thumbnail chưa giao kho tới khi
+    Sếp chọn. Áp từ tập config thumb_choice.from (E001 đã đăng theo luật cũ)."""
+    return rz.ep_num(ep) >= int((rz.CFG.get('thumb_choice') or {}).get('from', 2))
+
+
+def thumb_choice_active(ep) -> bool:
+    """Luật v5.0 có hiệu lực cho tập này: từ mốc thumb_choice.from, trừ tập đã chốt (signoff) theo luật cũ mà chưa từng trình Sếp
+    (signoff.json không có ô thumb_choice, không có qa/thumb_choice.json; vd E002 đã vào kho trước 2026-12-06)."""
+    if not thumb_choice_on(ep):
+        return False
+    if thumb_choice(ep).get('offer'):
+        return True
+    so = rz.load_json(ep / 'qa' / 'signoff.json')
+    return not (so and 'thumb_choice' not in so)
+
+
+def thumb_choice(ep) -> dict:
+    """qa/thumb_choice.json: {offer: {'1': {file, sha, vidiq, nguon}, '2': {...}}, recommended, pick: [file…] | None, by, ts, note}."""
+    return rz.load_json(ep / 'qa' / 'thumb_choice.json', {}) or {}
+
+
 def thumbs_sig(ep):
-    return rz.sha([(p.name, rz.file_sha(p)) for p in rz.thumbs(ep)])
+    """Mã băm bộ thumbnail chốt. Sau khi trình Sếp (status.py thumb-offer): nếu goi-dang/thumb/ chỉ còn các file của cặp đã
+    trình, đúng mã băm (vd bản không được chọn đã bị prune.py dọn), vẫn tính theo cả cặp để các cổng đã ĐẠT trên cặp giữ ĐẠT."""
+    cur = {p.name: rz.file_sha(p) for p in rz.thumbs(ep)}
+    offer = {o['file']: o['sha'][:12] for o in (thumb_choice(ep).get('offer') or {}).values()}
+    if offer and cur and all(offer.get(n) == h for n, h in cur.items()):
+        return rz.sha([(n, offer[n]) for n in sorted(offer)])
+    return rz.sha([(n, h) for n, h in sorted(cur.items())])
 
 
 def current(ep: Path, gate: str):
@@ -99,6 +127,33 @@ def asset_missing(ep):
         if not p.exists() or not re.search(rf'\|\s*{re.escape(k)}\.png@{rz.file_sha(p, 10)}\s*\|\s*ĐẠT', done):
             miss.append(k)
     return miss
+
+
+def vidiq_state(ep):
+    """Cổng thumbnail-vidiq (luật tiêu đề/thumbnail v4.9 mục 5.6, MrBeast chốt 2026-12-06): ĐẠT khi điểm vidIQ ≥ 80 đúng bản
+    hiện tại; hoặc cờ "chưa chấm vidIQ" (status.py vidiq --pending, thiếu credit) gắn đúng bộ thumbnail hiện tại và chưa có
+    lượt chấm thật KHÔNG ĐẠT cho bộ đó. Cờ này cho xong tập và vào kho; chấm bù bắt buộc trước khi đăng (skill dang-tai)."""
+    ok, why = state(ep, 'thumbnail-vidiq')
+    if ok:
+        return ok, why
+    pend = rz.status(ep).get('vidiq_pending') or {}
+    cur = thumbs_sig(ep)
+    if pend and pend.get('thumbs_sha') == cur:
+        failed = [g for g in rz.gates(ep) if g['gate'] == 'thumbnail-vidiq' and g.get('in_sha') == cur and g['verdict'] == 'KHÔNG ĐẠT']
+        if not failed:
+            return True, f"chưa chấm vidIQ (cờ: {pend.get('reason')}); chấm bù trước khi đăng"
+    return ok, why
+
+
+def thumbs_done(ep):
+    """Bộ thumbnail chốt ở goi-dang/thumb/ đã qua cả ba cổng (Carbon, GPT, vidIQ hoặc cờ chưa chấm vidIQ)."""
+    if not rz.thumbs(ep):
+        return False, 'chưa có thumbnail chốt trong goi-dang/thumb/'
+    for g in ('thumbnail', 'thumbnail-gpt'):
+        ok, why = state(ep, g)
+        if not ok:
+            return False, f'{g}: {why}'
+    return vidiq_state(ep)
 
 
 def thumbs_missing(ep):

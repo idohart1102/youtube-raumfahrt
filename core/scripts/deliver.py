@@ -4,6 +4,7 @@
   .venv/bin/python core/scripts/deliver.py --purge-due [--dry-run] # xóa media trên máy của các tập đã quá hạn giữ (Drive còn khớp)
   .venv/bin/python core/scripts/deliver.py published E001 --channel Raumzeugen --date 2026-12-20   # Sếp đăng xong: chuyển thư mục, ghi sổ
   .venv/bin/python core/scripts/deliver.py restore E001        # lấy lại nguyên liệu từ Drive + tải lại tư liệu (sửa sau khi đã dọn máy)
+  .venv/bin/python core/scripts/deliver.py thumb E006 [--dry-run]   # giao thumbnail Sếp đã chọn (tập đã vào kho khi Sếp chưa chọn)
 
 - Chỉ chạy khi qa/signoff.json có và sha khớp bản cuối, metadata, phụ đề, thumbnail hiện tại (chống giao bản chưa chốt).
 - Đích: rclone `<drive.remote>:<drive.kho>/<Mã> - <Tiêu đề chính>/` (config.yaml). Không tạo link công khai.
@@ -11,6 +12,9 @@
   Tên thật ghi vào cột Ghi chú của docs/kho.md.
 - Sau khi giao: ghi đoạn tư liệu đã dùng vào docs/footage-used.tsv (máy lọc trùng cho tập sau), purge_at = giờ giao + 12 giờ.
 - Xóa media: mọi file mp4/mov/mp3/wav/png/jpg/webp + build/ + media/ của tập; giữ file chữ (md, yaml, json, srt) để còn sổ sách.
+- Thumbnail (luật tiêu đề/thumbnail v5.0, Sếp chốt 2026-12-06): Sếp chọn 1 trong 2 phương án (status.py thumb-choice). Sếp chưa
+  chọn thì phần thumbnail CHƯA giao: video và gói chữ vào kho, sổ kho ghi "THUMBNAIL CHỜ SẾP CHỌN", 2 phương án giữ ở máy (purge
+  không xóa), `published` bị chặn. Sếp chọn xong: `deliver.py thumb <mã>` chỉ giao bản được chọn (đúng mã băm lúc trình Sếp).
 """
 import argparse
 import csv
@@ -23,6 +27,7 @@ import sys
 from pathlib import Path
 
 import rz
+import sigs
 
 D = rz.CFG['drive']
 MEDIA = {'.mp4', '.mov', '.mp3', '.wav', '.png', '.jpg', '.jpeg', '.webp', '.m4a', '.f32'}
@@ -98,9 +103,45 @@ def check_signoff(ep):
     now = {'final_sha': rz.file_sha(ep / 'render' / 'final.mp4', 16), 'metadata_sha': rz.file_sha(ep / 'goi-dang' / 'metadata.md', 16),
            'srt_sha': rz.file_sha(ep / 'goi-dang' / 'de.srt', 16),
            'thumbs': {p.name: rz.file_sha(p, 16) for p in rz.thumbs(ep)}}
+    if sigs.thumb_choice_active(ep):  # v5.0: sau khi Sếp chọn, bản không chọn được dọn; mỗi file còn lại phải đúng mã băm lúc chốt
+        th = now.pop('thumbs')
+        bad = [n for n, h in th.items() if (sig.get('thumbs') or {}).get(n) != h]
+        if bad:
+            sys.exit(f'thumbnail đã đổi sau khi Opus chốt ({", ".join(bad)}): phải trình Sếp và chốt lại')
     diff = [k for k in now if now[k] != sig.get(k)]
     if diff:
         sys.exit(f'file đã đổi sau khi Opus chốt ({", ".join(diff)}): phải chốt lại')
+
+
+def chosen_thumbs(ep):
+    """Luật v5.0: danh sách file thumbnail được giao (bản Sếp chọn), hoặc None khi Sếp chưa chọn. Tập trước mốc: mọi thumbnail."""
+    if not sigs.thumb_choice_active(ep):
+        return rz.thumbs(ep)
+    pick = sigs.thumb_choice(ep).get('pick')
+    if not pick:
+        return None
+    sig = rz.load_json(ep / 'qa' / 'signoff.json') or {}
+    out = []
+    for n in pick:
+        p = ep / 'goi-dang' / 'thumb' / n
+        if not p.exists():
+            sys.exit(f'thiếu bản Sếp chọn goi-dang/thumb/{n}')
+        if (sig.get('thumbs') or {}).get(n) != rz.file_sha(p, 16):
+            sys.exit(f'{n} khác bản đã trình Sếp và chốt: trình lại')
+        out.append(p)
+    return out
+
+
+def kho_note(ep, video, video_url, sig_pending):
+    st = rz.status(ep)
+    note = f'Video: {video}' + (f' ({video_url})' if video_url else '')
+    if sigs.thumb_choice_active(ep):
+        tc = sigs.thumb_choice(ep)
+        note += (f"; Thumbnail: Sếp chọn {'+'.join(tc.get('pick_keys') or [])} ({', '.join(tc['pick'])})" if st.get('thumb_delivered')
+                 else '; THUMBNAIL CHỜ SẾP CHỌN: chưa giao, chưa đăng được (deliver.py thumb sau khi Sếp chọn)')
+    if sig_pending:
+        note += f"; THUMBNAIL CHƯA CHẤM vidIQ ({sig_pending}): chấm bù trước khi đăng, dưới 80 làm lại"
+    return note
 
 
 def record_footage(ep):
@@ -123,12 +164,16 @@ def deliver(a):
     ep = rz.episode_dir(a.episode)
     rz.guard(ep)
     check_signoff(ep)
+    sig_pending = (rz.load_json(ep / 'qa' / 'signoff.json') or {}).get('vidiq_pending')
     code, title = rz.code_of(ep), title_of(ep)
     dest = f"{D['remote']}:{D['kho']}/{code} - {title}"
     video = f'{title}.mp4'
     plan = [(ep / 'render' / 'final.mp4', video), (ep / 'goi-dang' / 'metadata.md', f'{code}_metadata.md'),
             (ep / 'goi-dang' / 'de.srt', f'{code}_de.srt'), (ep / 'goi-dang' / 'chapters.txt', f'{code}_kapitel.txt')]
-    plan += [(p, f'{code}_thumb_{p.name}') for p in rz.thumbs(ep)]
+    thumbs = chosen_thumbs(ep)
+    if thumbs is None:
+        print('Sếp chưa chọn thumbnail (luật v5.0): giao video và gói chữ, CHƯA giao thumbnail; 2 phương án giữ ở máy')
+    plan += [(p, f'{code}_thumb_{p.name}') for p in thumbs or []]
     plan += [(ep / 'footage.yaml', f'{code}_quellen.yaml'), (ep / 'goi-dang' / 'preview.png', f'{code}_chot-mat.png')]
     miss = [str(s) for s, _ in plan if not s.exists()]
     if miss:
@@ -157,16 +202,52 @@ def deliver(a):
     record_music(ep)
     purge = (dt.datetime.now() + dt.timedelta(hours=D['purge_hours'])).isoformat(timespec='minutes')
     st = rz.set_status(ep, drive_link=dest, drive_url=url, drive_video=video, drive_video_url=video_url, purge_at=purge,
-                       step='trong-kho')
+                       step='trong-kho', thumb_delivered=rz.now() if thumbs else '')
     dur = st.get('duration_s') or 0
     kho_update(code, **{'Nhóm độ dài': st.get('length_group') or '', 'Thời lượng': f'{int(dur) // 60}:{int(dur) % 60:02d}',
                         'Ngày xong': rz.now()[:10], 'Trạng thái': 'trong kho', 'Link Drive': url or dest,
-                        'Ghi chú': f'Video: {video}' + (f' ({video_url})' if video_url else '')})
+                        'Ghi chú': kho_note(ep, video, video_url, sig_pending)})
     record_footage(ep)
     for d in ('qa/runs', 'qa/chapters', 'qa/review', 'build/chunks'):
         shutil.rmtree(ep / d, ignore_errors=True)
-    rz.log(ep, f'giao kho {dest}; xóa media trên máy sau {purge}')
+    rz.log(ep, f'giao kho {dest}; xóa media trên máy sau {purge}'
+           + ('' if thumbs else '; thumbnail CHƯA giao (chờ Sếp chọn), 2 phương án giữ ở máy'))
     print(f'đã giao {len(plan)} file → {url or dest}; video: {video} {video_url}; hẹn xóa media {purge}')
+
+
+def deliver_thumb(a):
+    """Giao thumbnail Sếp đã chọn cho tập đã vào kho trước khi Sếp chọn (luật v5.0)."""
+    ep = rz.episode_dir(a.episode)
+    st = rz.status(ep)
+    dest = st.get('drive_link')
+    if not dest:
+        sys.exit('tập chưa giao kho: chạy deliver.py <mã> (thumbnail Sếp chọn đi cùng)')
+    if st.get('thumb_delivered'):
+        sys.exit(f"thumbnail đã giao ({st['thumb_delivered']})")
+    if not rz.load_json(ep / 'qa' / 'signoff.json'):  # video có thể đã bị purge 12 giờ xóa: chỉ kiểm mã băm thumbnail (chosen_thumbs)
+        sys.exit('chưa có qa/signoff.json')
+    thumbs = chosen_thumbs(ep)
+    if thumbs is None:
+        sys.exit('Sếp chưa chọn thumbnail: status.py thumb-choice <mã> --pick 1|2 --note "..."')
+    code = rz.code_of(ep)
+    plan = [(p, f'{code}_thumb_{p.name}') for p in thumbs]
+    for s, t in plan:
+        print(f'{"(thử) " if a.dry_run else ""}{s.relative_to(ep)} → {dest}/{t}')
+    if a.dry_run:
+        return
+    for s, t in plan:
+        r = subprocess.run(['rclone', 'copyto', str(s), f'{dest}/{t}'], capture_output=True, text=True)
+        if r.returncode != 0:
+            sys.exit(f'rclone lỗi {t}: {r.stderr[-300:]}')
+    sizes = lsjson(dest)
+    bad = [t for s, t in plan if not sizes or sizes.get(t) != s.stat().st_size]
+    if bad:
+        sys.exit(f'dung lượng trên Drive không khớp: {bad}')
+    rz.set_status(ep, thumb_delivered=rz.now())
+    sig_pending = (rz.load_json(ep / 'qa' / 'signoff.json') or {}).get('vidiq_pending')
+    kho_update(code, **{'Ghi chú': kho_note(ep, st.get('drive_video', ''), st.get('drive_video_url', ''), sig_pending)})
+    rz.log(ep, f"giao thumbnail Sếp chọn ({', '.join(p.name for p in thumbs)}) → {dest}")
+    print(f'đã giao thumbnail Sếp chọn: {", ".join(p.name for p in thumbs)}')
 
 
 def purge(a):
@@ -182,6 +263,10 @@ def purge(a):
             print(f'{ep.name}: bỏ qua, Drive chưa thấy video ({st["drive_link"]})')
             continue
         files = [p for p in ep.rglob('*') if p.is_file() and p.suffix.lower() in MEDIA]
+        if sigs.thumb_choice_active(ep) and not st.get('thumb_delivered'):  # v5.0: 2 phương án chờ Sếp chọn, chưa có bản trên Drive
+            keep = ep / 'goi-dang' / 'thumb'
+            files = [p for p in files if keep not in p.parents and p.name != 'thumb-chon.jpg']
+            print(f'{ep.name}: giữ goi-dang/thumb/ (thumbnail chờ Sếp chọn, chưa giao kho)')
         mb = sum(p.stat().st_size for p in files) / 2 ** 20
         print(f'{ep.name}: {"sẽ xóa" if a.dry_run else "xóa"} {len(files)} file media ({mb:,.0f} MiB)')
         if a.dry_run:
@@ -216,6 +301,8 @@ def published(a):
     m = re.search(rf'^\|\s*`{re.escape(st.get("skin", ""))}`\s*\|\s*([^|]+?)\s*\|', ao, re.M)
     if m and m.group(1).strip() != a.channel:
         sys.exit(f'video mang bộ áo {st.get("skin")} của kênh {m.group(1).strip()}, không đăng lên {a.channel} (docs/bo-ao.md)')
+    if sigs.thumb_choice_active(ep) and not st.get('thumb_delivered'):
+        sys.exit('thumbnail chưa giao kho (Sếp chưa chọn, luật v5.0): status.py thumb-choice rồi deliver.py thumb trước khi đăng')
     src = st.get('drive_link')
     dest = f"{D['remote']}:{D['published']}/{a.channel}/{Path(src.split(':', 1)[1]).name}"
     if not a.dry_run:
@@ -241,13 +328,16 @@ def main():
     if a.args[:1] == ['restore'] and len(a.args) == 2:
         a.episode = a.args[1]
         return restore(a)
+    if a.args[:1] == ['thumb'] and len(a.args) == 2:
+        a.episode = a.args[1]
+        return deliver_thumb(a)
     if a.args[:1] == ['published']:
         if not (len(a.args) == 2 and a.channel and a.date):
             sys.exit('published <mã> --channel <kênh> --date <YYYY-MM-DD>')
         a.episode = a.args[1]
         return published(a)
     if len(a.args) != 1:
-        sys.exit('deliver.py <mã> | --purge-due | published <mã> --channel ... --date ...')
+        sys.exit('deliver.py <mã> | thumb <mã> | --purge-due | published <mã> --channel ... --date ...')
     a.episode = a.args[0]
     deliver(a)
 
