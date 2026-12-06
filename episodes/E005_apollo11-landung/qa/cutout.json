@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-06T23:29:26",
+ "ts": "2026-12-06T23:38:08",
  "rows": [
   {
    "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/cut-bales.png",
@@ -25,16 +25,16 @@
    "verdict": "ĐẠT",
    "errors": [],
    "warnings": [
-    "chủ thể chạm biên ảnh 52% chu vi (có thể bị cắt cụt)"
+    "chủ thể chạm biên ảnh 24% chu vi (có thể bị cắt cụt)"
    ],
    "metrics": {
     "alpha": true,
-    "coverage": 0.6845,
+    "coverage": 0.7017,
     "halo_light": 0.0,
     "halo_dark": 0.0,
     "halo": 0.0,
     "soft": 1.0,
-    "touch": 0.519,
+    "touch": 0.235,
     "ring": 0
    },
    "name": "cut-duke"
@@ -167,16 +167,6 @@
    "name": "sab-lm-zeichnung"
   },
   {
-   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/sab-mocr.png",
-   "verdict": "NỀN ĐẶC",
-   "errors": [],
-   "warnings": [],
-   "metrics": {
-    "alpha": false
-   },
-   "name": "sab-mocr"
-  },
-  {
    "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/sab-papier.png",
    "verdict": "NỀN ĐẶC",
    "errors": [],
@@ -185,6 +175,16 @@
     "alpha": false
    },
    "name": "sab-papier"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/sab-papier-notiz.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "sab-papier-notiz"
   },
   {
    "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/sab-terrain-anflug.png",
@@ -210,7 +210,7 @@
  "errors": [],
  "warnings": [
   "cut-bales: chủ thể chạm biên ảnh 33% chu vi (có thể bị cắt cụt)",
-  "cut-duke: chủ thể chạm biên ảnh 52% chu vi (có thể bị cắt cụt)",
+  "cut-duke: chủ thể chạm biên ảnh 24% chu vi (có thể bị cắt cụt)",
   "cut-garman: chủ thể chạm biên ảnh 40% chu vi (có thể bị cắt cụt)",
   "cut-kranz: chủ thể chạm biên ảnh 8% chu vi (có thể bị cắt cụt)",
   "sab-dsky: chủ thể chạm biên ảnh 14% chu vi (có thể bị cắt cụt)",

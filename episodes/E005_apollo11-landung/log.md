@@ -236,3 +236,8 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s213.mp4 (3.0 MB): cảnh s213 không còn trong kế hoạch
 - 2026-12-06T23:29:54 prune.py: đã dọn 24 file, giải phóng 0.06 GB
 - 2026-12-06T23:32:52 gỡ cờ dừng (thêm 1 lượt cho sheet): MrBeast quyết 2026-12-06: s014 đổi hướng (giấy thật, nét bút không đọc được), s067 đổi sang dòng thời gian, s177 tách lại mép mặt Duke; nội dung đã đổi, soi lại. Cổng vẫn phải ĐẠT.
+- 2026-12-06T23:36:43 gỡ cờ dừng (thêm 1 lượt cho sheet): MrBeast quyết 2026-12-06: lượt soi vừa rồi chấm khung trống do chạy ảnh ghép khi prep_assets bị từ chối (lỗi quy trình, không phải nội dung trượt). Soi lại đúng các cảnh đã sửa sau khi plan_lint và prep_assets ĐẠT.
+- 2026-12-06 23:36 SỔ LỖI (quy trình): chạy contact_sheet + gpt_review sheet nối trong cùng lệnh sau prep_assets dù plan_lint trượt (chú thích s236b nhắc lại tên Armstrong) → prep_assets từ chối, ảnh ghép thiếu khung, GPT chấm khung trống, cộng thêm 1 lượt trượt cho s014, s067, s177 (cờ can_sep 'trượt 5 lượt'). Sửa: mỗi bước một lệnh riêng; chỉ chạy ảnh ghép khi plan_lint và prep_assets đều ĐẠT (MrBeast dặn 2026-12-06).
+- 2026-12-06T23:38:46 dọn media bị loại [clip-bo] build/public/clips/s260.json (0.0 MB): cảnh s260 không còn trong kế hoạch
+- 2026-12-06T23:38:46 dọn media bị loại [clip-bo] build/public/clips/s260.mp4 (6.6 MB): cảnh s260 không còn trong kế hoạch
+- 2026-12-06T23:38:46 prune.py: đã dọn 2 file, giải phóng 0.01 GB
