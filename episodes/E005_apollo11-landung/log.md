@@ -177,3 +177,25 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T20:37:48 upgrade-core 10cb4af10832 → a1b6e55d3346: MrBeast quyết 2026-12-06: core luật sa bàn (lớp nền dưới SVG, unify, check_cutout)
 - 2026-12-06 20:38 core luật sa bàn (a1b6e55d3346): làm lại cut-*, sab-* bỏ sắc màu và hạt đóng cứng (core Unify phủ chung); bản trước ghi đè cùng tên.
 - 2026-12-06T21:20:28 upgrade-core a1b6e55d3346 → 96cd789b10eb: MrBeast quyết 2026-12-06: khoá lượt chấm theo tập (sổ lỗi 77)
+- 2026-12-06 23:05 dọn nháp thumbnail loại (luật 13; Sếp chốt 2026-12-06 giao kho cả P1 và P2, không chờ chọn; MrBeast giao dọn ngay). Giữ: goi-dang/thumb/P1-mondlandung-alarm-1202.jpg, P2-houston-abbruch-oder-weiter.jpg, nguồn V1, V7, src-F05-kontrolle.png, các spec .json. Xóa:
+  - goi-dang/thumb-nhap/A1.jpg A1-check.jpg P2k.jpg P2k-check.jpg V2.jpg V2-check.jpg V2b.jpg V2b-check.jpg V2c.jpg V2c-check.jpg V3.jpg V3-check.jpg V4.jpg V4-check.jpg old-P1-alarm-1202.jpg old-P2-abbruch-oder-weiter.jpg src-F01-1936.png src-I15-eagle-v52.jpg src-I17-gruppe.jpg src-F05-26.png: ảnh nguồn/tờ kiểm của nháp loại
+  - (chi tiết) goi-dang/thumb-nhap/A1.jpg: nguon: "I13 DSKY (F-8 1972) + „ALARM 1202“ – vidIQ 93; Carbon v2: DSKY cấu hình CM 1972, lặp chữ Alarm; GPT: thiếu đèn ALT/VEL"
+  - (chi tiết) goi-dang/thumb-nhap/A1-check.jpg: nguon: "I13 DSKY (F-8 1972) + „ALARM 1202“ – vidIQ 93; Carbon v2: DSKY cấu hình CM 1972, lặp chữ Alarm; GPT: thiếu đèn ALT/VEL"
+  - (chi tiết) goi-dang/thumb-nhap/P2k.jpg: nguon: "F05 0:26 (JSC B-roll MCC Apollo, PD) cận mặt Gene Kranz + „ABBRUCH ODER WEITER?“ – vidIQ 89; GPT ĐẠT; Carbon v3: mặt Kranz 35 tuổi dễ nhầm là „26-Jährige“"
+  - (chi tiết) goi-dang/thumb-nhap/P2k-check.jpg: nguon: "F05 0:26 (JSC B-roll MCC Apollo, PD) cận mặt Gene Kranz + „ABBRUCH ODER WEITER?“ – vidIQ 89; GPT ĐẠT; Carbon v3: mặt Kranz 35 tuổi dễ nhầm là „26-Jährige“"
+  - (chi tiết) goi-dang/thumb-nhap/V2.jpg: rejected: "vidIQ 49 (tối, nhiều khoảng trống)" nguon: "I15 Eagle AS11-44-6581 cắt + „MONDLANDUNG: ABBRUCH ODER WEITER?“"
+  - (chi tiết) goi-dang/thumb-nhap/V2-check.jpg: rejected: "vidIQ 49 (tối, nhiều khoảng trống)" nguon: "I15 Eagle AS11-44-6581 cắt + „MONDLANDUNG: ABBRUCH ODER WEITER?“"
+  - (chi tiết) goi-dang/thumb-nhap/V2b.jpg: nguon: "F01 1936 s (phim 16 mm cửa sổ Eagle, NASA PD): bóng Eagle trên mặt trăng vài giây trước chạm đất + „MONDLANDUNG: ABBRUCH ODER WEITER?“ – vidIQ 84 → goi-dang/thumb/P2"
+  - (chi tiết) goi-dang/thumb-nhap/V2b-check.jpg: nguon: "F01 1936 s (phim 16 mm cửa sổ Eagle, NASA PD): bóng Eagle trên mặt trăng vài giây trước chạm đất + „MONDLANDUNG: ABBRUCH ODER WEITER?“ – vidIQ 84 → goi-dang/thumb/P2"
+  - (chi tiết) goi-dang/thumb-nhap/V2c.jpg: rejected: "không chấm; MOCR toàn cảnh đen trắng, chữ đè người" nguon: "I01 MOCR Gesamtansicht 20.07.1969 + „MONDLANDUNG: ABBRUCH ODER WEITER?“"
+  - (chi tiết) goi-dang/thumb-nhap/V2c-check.jpg: rejected: "không chấm; MOCR toàn cảnh đen trắng, chữ đè người" nguon: "I01 MOCR Gesamtansicht 20.07.1969 + „MONDLANDUNG: ABBRUCH ODER WEITER?“"
+  - (chi tiết) goi-dang/thumb-nhap/V3.jpg: rejected: "vidIQ 66 (<80)" nguon: "I17 S69-39601 cắt nhóm Lovell/Haise (MOCR 20.07.1969, PD) + „MONDLANDUNG: ABBRUCH ODER WEITER?“"
+  - (chi tiết) goi-dang/thumb-nhap/V3-check.jpg: rejected: "vidIQ 66 (<80)" nguon: "I17 S69-39601 cắt nhóm Lovell/Haise (MOCR 20.07.1969, PD) + „MONDLANDUNG: ABBRUCH ODER WEITER?“"
+  - (chi tiết) goi-dang/thumb-nhap/V4.jpg: rejected: "vidIQ 55 (<80)" nguon: "I05 AS11-37-5437 (tiếp cận bãi đáp, PD) + „MONDLANDUNG: ABBRUCH ODER WEITER?“"
+  - (chi tiết) goi-dang/thumb-nhap/V4-check.jpg: rejected: "vidIQ 55 (<80)" nguon: "I05 AS11-37-5437 (tiếp cận bãi đáp, PD) + „MONDLANDUNG: ABBRUCH ODER WEITER?“"
+  - (chi tiết) goi-dang/thumb-nhap/old-P1-alarm-1202.jpg: rejected: "luật v5.2 (2026-12-06): thiếu từ khóa chủ đề, có ô nhãn ngày; thay bằng P1-mondlandung-alarm-1202" nguon: "A1: I13 DSKY + „ALARM 1202“ + nhãn 20. JULI 1969 – vidIQ 93"
+  - (chi tiết) goi-dang/thumb-nhap/old-P2-abbruch-oder-weiter.jpg: rejected: "luật v5.2: thiếu từ khóa chủ đề, ô nhãn; mặt Kranz dễ nhầm là Bales (Carbon v3)" nguon: "P2k: F05 0:26 Kranz + „ABBRUCH ODER WEITER?“ – vidIQ 89"
+  - (chi tiết) goi-dang/thumb-nhap/src-F01-1936.png: nguon: "khung F01 1936 s cắt 4:3 cho V2b"
+  - (chi tiết) goi-dang/thumb-nhap/src-I15-eagle-v52.jpg: nguon: "I15 cắt cho V2"
+  - (chi tiết) goi-dang/thumb-nhap/src-I17-gruppe.jpg: nguon: "I17 cắt cho V3"
+  - (chi tiết) goi-dang/thumb-nhap/src-F05-26.png: nguon: "khung F05 0:26"
