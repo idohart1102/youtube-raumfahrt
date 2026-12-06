@@ -7,8 +7,8 @@ skin: raumzeugen
 length_group: 15-20
 created: '2026-12-06'
 step: 4e-chuong
-can_sep: false
-can_sep_reason: ''
+can_sep: true
+can_sep_reason: chapter:ch04 quá trần (lượt xác nhận toàn chương trượt)
 duration_s: 925.933333
 video_ratio: 0.771
 ai_images:
@@ -26,7 +26,7 @@ cost:
   images: 0
   vidiq_calls: 6
   gpt_calls: 32
-  gemini_calls: 46
+  gemini_calls: 51
 drive_link: ''
 purge_at: ''
 channel: ''
@@ -34,7 +34,7 @@ published: ''
 core_ver: 96cd789b10eb
 title_approved: Das wichtigste Teleskop der Welt war blind – wegen 2 Mikrometern
 title_approved_by: Sếp, 2026-12-06, qua MrBeast (msg_d69f19e45e5e), vidIQ 88
-updated: '2026-12-06T22:22:11'
+updated: '2026-12-06T22:31:11'
 est_minutes: 15.4
 cap_bonus:
   script: 1

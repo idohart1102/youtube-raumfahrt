@@ -455,3 +455,6 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T22:04:01 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261206-215715/video.mp4 (9.4 MB): bản sao gửi người chấm (qc-chapter_ch02_20261206-215715); bản gốc còn
 - 2026-12-06T22:04:01 prune.py: đã dọn 8 file, giải phóng 0.04 GB
 - 2026-12-06 Opus: ch02 lượt 5 (MrBeast msg_dbc74b2de81d, sàn 0-6 phút 75%): xem khung mọi cảnh trước khi dùng (sổ lỗi 78); p041→ảnh F38 1982 rồi đổi thành minh họa p152 (gương thật F42 + vị trí Null-Korrektor, luật sa bàn), p040 F27d kéo dài, p048 F41 242,25 (đã xem khung), p051→ảnh F39 1979 (p151), s056 bỏ vòng tròn, p149 nhãn 1,3 mm/Linse/Messstange/Kappe và bỏ 3 ô vòng đệm, nhạc lặng từ 268,6 s tới hết câu rẽ (kiểm sóng âm: −80 dB trở xuống 268,8–269,6 s). 0-6 phút 75,5%.
+- 2026-12-06T22:23:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261206-221946/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch02_20261206-221946); bản gốc còn
+- 2026-12-06T22:23:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261206-221946/video.mp4 (8.1 MB): bản sao gửi người chấm (qc-chapter_ch02_20261206-221946); bản gốc còn
+- 2026-12-06T22:23:22 prune.py: đã dọn 2 file, giải phóng 0.01 GB
