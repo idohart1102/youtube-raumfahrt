@@ -205,3 +205,33 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T23:11:39 dọn media bị loại [clip-bo] build/public/clips/s235.mp4 (7.1 MB): cảnh s235 không còn trong kế hoạch
 - 2026-12-06T23:11:39 prune.py: đã dọn 2 file, giải phóng 0.01 GB
 - 2026-12-06T23:21:02 upgrade-core 96cd789b10eb → fd3a99e3980e: MrBeast quyết 2026-12-06: core 2009924 (id cảnh theo bản đã soi, sàn tính ảnh/tài liệu thật, thumbnail v5.4)
+- 2026-12-06T23:24:42 gỡ cờ dừng (thêm 1 lượt cho sheet): MrBeast quyết 2026-12-06: 12 cảnh 'trượt 3 lượt' là trùng mã với nội dung khác ở hai lượt trước (trước core id cảnh theo vân tay); đây là lượt 1-2 của nội dung hiện tại. Soi lại các cảnh đã sửa; cổng vẫn phải ĐẠT.
+- 2026-12-06T23:28:46 thumbnail: đổi tên theo điểm vidIQ và nghĩa tiếng Việt (Sếp chốt 2026-12-06): P1-mondlandung-alarm-1202.jpg → P1-mondlandung-alarm-1202-vi-cuoc-do-bo-mat-trang-bao-dong-1202.jpg; P2-houston-abbruch-oder-weiter.jpg → P2-houston-abbruch-oder-weiter-vi-houston-huy-bo-hay-tiep-tuc.jpg
+- 2026-12-06T23:29:09 thumbnail: đổi tên theo điểm vidIQ và nghĩa tiếng Việt (Sếp chốt 2026-12-06): P1-mondlandung-alarm-1202-vi-cuoc-do-bo-mat-trang-bao-dong-1202.jpg → P1-mondlandung-alarm-1202-vidiq83-vi-cuoc-do-bo-mat-trang-bao-dong-1202.jpg
+- 2026-12-06T23:29:09 thumbnail: đổi tên theo điểm vidIQ và nghĩa tiếng Việt (Sếp chốt 2026-12-06): P2-houston-abbruch-oder-weiter-vi-houston-huy-bo-hay-tiep-tuc.jpg → P2-houston-abbruch-oder-weiter-vidiq86-vi-houston-huy-bo-hay-tiep-tuc.jpg
+- 2026-12-06T23:29:09 thumbnail: trình 2 phương án (P1 P1-mondlandung-alarm-1202-vidiq83-vi-cuoc-do-bo-mat-trang-bao-dong-1202.jpg vidIQ 83, khuyên; P2 P2-houston-abbruch-oder-weiter-vidiq86-vi-houston-huy-bo-hay-tiep-tuc.jpg vidIQ 86); luật v5.4: giao kho cả 2, Sếp chọn khi đăng
+- 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s023.json (0.0 MB): cảnh s023 không còn trong kế hoạch
+- 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s023.mp4 (8.4 MB): cảnh s023 không còn trong kế hoạch
+- 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s027.json (0.0 MB): cảnh s027 không còn trong kế hoạch
+- 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s027.mp4 (10.3 MB): cảnh s027 không còn trong kế hoạch
+- 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s057.json (0.0 MB): cảnh s057 không còn trong kế hoạch
+- 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s057.mp4 (6.8 MB): cảnh s057 không còn trong kế hoạch
+- 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s070.json (0.0 MB): cảnh s070 không còn trong kế hoạch
+- 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s070.mp4 (5.6 MB): cảnh s070 không còn trong kế hoạch
+- 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s076.json (0.0 MB): cảnh s076 không còn trong kế hoạch
+- 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s076.mp4 (12.7 MB): cảnh s076 không còn trong kế hoạch
+- 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s082.json (0.0 MB): cảnh s082 không còn trong kế hoạch
+- 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s082.mp4 (4.8 MB): cảnh s082 không còn trong kế hoạch
+- 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s087.json (0.0 MB): cảnh s087 không còn trong kế hoạch
+- 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s087.mp4 (2.5 MB): cảnh s087 không còn trong kế hoạch
+- 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s174.json (0.0 MB): cảnh s174 không còn trong kế hoạch
+- 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s174.mp4 (2.2 MB): cảnh s174 không còn trong kế hoạch
+- 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s181.json (0.0 MB): cảnh s181 không còn trong kế hoạch
+- 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s181.mp4 (0.3 MB): cảnh s181 không còn trong kế hoạch
+- 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s187.json (0.0 MB): cảnh s187 không còn trong kế hoạch
+- 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s187.mp4 (2.3 MB): cảnh s187 không còn trong kế hoạch
+- 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s212.json (0.0 MB): cảnh s212 không còn trong kế hoạch
+- 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s212.mp4 (4.0 MB): cảnh s212 không còn trong kế hoạch
+- 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s213.json (0.0 MB): cảnh s213 không còn trong kế hoạch
+- 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s213.mp4 (3.0 MB): cảnh s213 không còn trong kế hoạch
+- 2026-12-06T23:29:54 prune.py: đã dọn 24 file, giải phóng 0.06 GB

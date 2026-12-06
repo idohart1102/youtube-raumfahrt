@@ -1,14 +1,13 @@
 # Lớp chặn 1: kiểm kế hoạch cảnh
 
-Kết luận: **ĐẠT** (0 lỗi, 4 cảnh báo)
+Kết luận: **ĐẠT** (0 lỗi, 2 cảnh báo)
 
-- Nội dung 21.4 phút, 234 cảnh, video tư liệu 61.4%
+- Nội dung 21.4 phút, 229 cảnh, tư liệu thật 63.6% (video thuần 58.4%, ảnh/tài liệu gốc có chuyển động 5.2%; sàn 60%/65%/50%, sàn riêng)
+- Từng đoạn 6 phút: 0:00-6:00 69% (video 62%); 6:00-12:00 58% (video 56%); 12:00-18:00 71% (video 62%); 18:00-21:26 51% (video 51%)
 - Thẻ 0/18; ảnh AI trông như thật 0 cảnh, minh họa 0 cảnh; sa bàn 0 khối
 
 ## Lỗi
 
 ## Cảnh báo
-- video tư liệu 61%, sát ngưỡng 60%
-- đoạn 0:00-6:00: video tư liệu 66%, sát ngưỡng 65%
-- đoạn 18:00-21:26: video tư liệu 51%, sát ngưỡng 50%
+- đoạn 18:00-21:26: tư liệu thật 51% (video 51% + ảnh/tài liệu gốc 0%), sát ngưỡng 50%
 - SFX 0.0 điểm/phút (sổ tay B.2: 1,5-3; E002 có 0, so kênh mẫu chê âm trường phẳng)

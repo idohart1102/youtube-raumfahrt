@@ -1,0 +1,25 @@
+{
+ "offer": {
+  "1": {
+   "file": "P1-mondlandung-alarm-1202-vidiq83-vi-cuoc-do-bo-mat-trang-bao-dong-1202.jpg",
+   "sha": "2210527e41003f6a",
+   "vidiq": 83,
+   "ly_do": "Phép thử 1 giây mạnh nhất: chữ Mondlandung + mã 1202 trên DSKY thật; không gây nhầm danh tính; vidIQ 83, GPT ĐẠT, Carbon v5 ĐẠT",
+   "chu_tren_anh": "MONDLANDUNG / ALARM / 1202 (Cuộc đổ bộ Mặt Trăng / Báo động / 1202)",
+   "nguon": "I13 DSKY NASA DVIDS 683588, PD",
+   "vi": "cuoc-do-bo-mat-trang-bao-dong-1202"
+  },
+  "2": {
+   "file": "P2-houston-abbruch-oder-weiter-vidiq86-vi-houston-huy-bo-hay-tiep-tuc.jpg",
+   "sha": "a9e68fed56b383b2",
+   "vidiq": 86,
+   "ly_do": "Khác hướng: cận mặt Gene Kranz ở Houston 1969 và câu hỏi tình thế; vidIQ 86, GPT ĐẠT, Carbon v5 ĐẠT",
+   "chu_tren_anh": "HOUSTON: ABBRUCH ODER WEITER? (Houston: hủy bỏ hay tiếp tục?)",
+   "nguon": "F05 jsc2019m000563 giây 0:26, NASA JSC PD",
+   "vi": "houston-huy-bo-hay-tiep-tuc"
+  }
+ },
+ "recommended": "1",
+ "offered_ts": "2026-12-06T23:29:09",
+ "pick": null
+}

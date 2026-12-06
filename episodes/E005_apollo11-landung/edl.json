@@ -439,7 +439,7 @@
    "in": 31.38
   },
   {
-   "id": "s023",
+   "id": "s256",
    "at": "ch01_2+9.50",
    "year": 1969,
    "kind": "still",
@@ -937,7 +937,7 @@
    "speed": 0.5
   },
   {
-   "id": "s057",
+   "id": "s257",
    "at": "ch02_7+5.00",
    "year": 1969,
    "kind": "illus",
@@ -1239,42 +1239,72 @@
    "at": "ch03_1",
    "kind": "illus",
    "illus": {
-    "method": "b",
-    "items": [
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 540,
-      "text": "5. JULI 1969 · LETZTE SIMULATION",
-      "at": "ch03_1+0.30",
-      "size": 44,
-      "font": "sans",
-      "color": "white",
-      "anchor": "middle"
-     }
-    ],
+    "method": "a",
     "camera": {
      "from": {
       "s": 1.0
      },
      "to": {
-      "s": 1.06
+      "s": 1.05
      }
     },
-    "layers": [
+    "items": [
      {
-      "img": "sab-mocr",
-      "x": 0.5,
-      "y": 0.5,
-      "w": 1.0,
-      "h": 1.618,
-      "depth": 0,
-      "role": "bg"
+      "tag": "line",
+      "x1": 360,
+      "y1": 560,
+      "x2": 1560,
+      "y2": 560,
+      "at": "ch03_1+0.30",
+      "color": "dim",
+      "width": 3
+     },
+     {
+      "tag": "circle",
+      "x": 600,
+      "y": 560,
+      "r": 12,
+      "at": "ch03_1:Juli",
+      "color": "ice",
+      "fill": "ice",
+      "width": 0
+     },
+     {
+      "tag": "text",
+      "x": 600,
+      "y": 520,
+      "text": "5. JULI · SIMULATION",
+      "at": "ch03_1:Juli",
+      "size": 36,
+      "font": "mono",
+      "color": "ice",
+      "anchor": "middle"
+     },
+     {
+      "tag": "circle",
+      "x": 1380,
+      "y": 560,
+      "r": 12,
+      "at": "ch03_1:Start",
+      "color": "white",
+      "fill": "white",
+      "width": 0
+     },
+     {
+      "tag": "text",
+      "x": 1380,
+      "y": 520,
+      "text": "16. JULI · START",
+      "at": "ch03_1:Start",
+      "size": 36,
+      "font": "mono",
+      "color": "white",
+      "anchor": "middle"
      }
     ]
    },
-   "illus_method": "b",
-   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): lịch 5.7.1969 → 16.7.1969, buồng mô phỏng và phòng điều khiển",
+   "illus_method": "a",
+   "illus_reason": "Dòng thời gian buổi tập 05/07 và ngày phóng 16/07/1969 (F29); không có hình buổi tập",
    "year": 1969,
    "id": "s067"
   },
@@ -1288,7 +1318,7 @@
    "stand_in": "Mission Control der Apollo-Ära (NASA-Film), nicht der Moment selbst"
   },
   {
-   "id": "s069",
+   "id": "s258",
    "at": "ch03_1+15.00",
    "year": 1969,
    "kind": "illus",
@@ -1318,15 +1348,6 @@
    },
    "illus_method": "a",
    "illus_reason": "Nhóm huấn luyện cài lỗi vào buổi tập (F29); không có hình"
-  },
-  {
-   "at": "ch03_1+20.00",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s070",
-   "src": "F07",
-   "in": 144.28,
-   "stand_in": "Mission Control der Apollo-Ära (NASA-Film), nicht der Moment selbst"
   },
   {
    "at": "ch03_2",
@@ -1370,36 +1391,13 @@
    "caption": "Armstrong im LM-Simulator · Juni 1969"
   },
   {
+   "id": "s074",
    "at": "ch03_3",
-   "kind": "illus",
-   "illus": {
-    "method": "a",
-    "items": [
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 540,
-      "text": "ÜBUNG · PROGRAMMALARM",
-      "at": "ch03_3+0.30",
-      "size": 44,
-      "font": "sans",
-      "color": "white",
-      "anchor": "middle"
-     }
-    ],
-    "camera": {
-     "from": {
-      "s": 1.0
-     },
-     "to": {
-      "s": 1.06
-     }
-    }
-   },
-   "illus_method": "a",
-   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): DSKY mô phỏng hiện báo động, tiếng hô \"Abbruch\"",
    "year": 1969,
-   "id": "s074"
+   "kind": "still",
+   "img": "I09",
+   "motion": "in",
+   "stand_in": "DSKY des Apollo-Bordcomputers (Foto), nicht die Simulation vom 5. Juli"
   },
   {
    "id": "s075",
@@ -1445,7 +1443,7 @@
    "illus_reason": "Lệnh hủy trong buổi tập 05/07/1969 (F29); không có hình buổi tập"
   },
   {
-   "id": "s076",
+   "id": "s259",
    "at": "ch03_4",
    "year": 1969,
    "kind": "illus",
@@ -1477,22 +1475,36 @@
    "illus_reason": "Lệnh hủy trong buổi tập là không cần thiết (F29); không có hình"
   },
   {
-   "id": "s077",
+   "id": "s264",
    "at": "ch03_5",
    "year": 1969,
-   "kind": "clip",
-   "src": "F07",
-   "stand_in": "Kontrollzentrum der Apollo-Ära (NASA-Film), nicht die Nachbesprechung der Übung selbst",
-   "in": 124.06
-  },
-  {
-   "id": "s077b",
-   "at": "ch03_5+5.10",
-   "year": 1969,
-   "kind": "clip",
-   "src": "F07",
-   "stand_in": "Kontrollzentrum der Apollo-Ära (NASA-Film), nicht die Nachbesprechung der Übung selbst",
-   "in": 137.54
+   "kind": "illus",
+   "illus_method": "a",
+   "illus_reason": "Buổi rút kinh nghiệm sau buổi tập (F29); không có hình",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "NACHBESPRECHUNG",
+      "at": "ch03_5+0.30",
+      "size": 56,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   }
   },
   {
    "id": "s078",
@@ -1530,17 +1542,33 @@
    "in": 37.15
   },
   {
-   "at": "ch03_8",
-   "kind": "still",
-   "img": "I12",
-   "motion": "in",
+   "id": "s083",
+   "at": "ch03_7+5.00",
    "year": 1969,
-   "anchor": {
-    "x": 0.5,
-    "y": 0.15
-   },
-   "stand_in": "Gene Kranz tại bàn (ảnh 1965), lời không gán ngày",
-   "id": "s083"
+   "kind": "illus",
+   "illus_method": "b",
+   "illus_reason": "Gene Kranz (ảnh thật I12 1965) tách nền, không gán ảnh cho khoảnh khắc 1969",
+   "illus": {
+    "method": "b",
+    "items": [],
+    "layers": [
+     {
+      "img": "cut-kranz",
+      "x": 0.6,
+      "y": 0.5,
+      "w": 0.28,
+      "depth": 0
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.08
+     }
+    }
+   }
   },
   {
    "id": "s084",
@@ -1595,7 +1623,7 @@
    "illus_reason": "Đội rà từng mã báo động (F30, F31); không có hình"
   },
   {
-   "id": "s087",
+   "id": "s261",
    "at": "ch03_9+10.00",
    "year": 1969,
    "kind": "still",
@@ -3391,7 +3419,7 @@
    "id": "s173"
   },
   {
-   "id": "s174",
+   "id": "s175",
    "at": "ch07_9",
    "year": 1969,
    "kind": "still",
@@ -3424,10 +3452,10 @@
     },
     "layers": [
      {
-      "x": 0.62,
+      "x": 0.85,
       "y": 0.5,
       "w": 0.3,
-      "depth": 1,
+      "depth": 0,
       "img": "cut-duke"
      }
     ]
@@ -3545,7 +3573,7 @@
    "illus_reason": "Lệnh „Stay for T1“ (F68); không có hình"
   },
   {
-   "id": "s187",
+   "id": "s262",
    "at": "ch07_13",
    "year": 1969,
    "kind": "illus",
@@ -3872,7 +3900,7 @@
    "id": "s211"
   },
   {
-   "id": "s212",
+   "id": "s069",
    "at": "ch08_8+4.50",
    "year": 1969,
    "kind": "still",
@@ -4267,10 +4295,15 @@
    "kind": "still",
    "img": "I35",
    "motion": "in",
-   "stand_in": "Offizielles Crew-Porträt 1969, nicht das Festessen in Los Angeles"
+   "stand_in": "Offizielles Crew-Porträt 1969, nicht das Festessen in Los Angeles",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.4
+   },
+   "caption": "Armstrong, Collins, Aldrin · 1969"
   },
   {
-   "id": "s238",
+   "id": "s263",
    "at": "ch10_2",
    "year": 1969,
    "kind": "illus",
@@ -4384,7 +4417,7 @@
       "tag": "text",
       "x": 960,
       "y": 960,
-      "text": "JACK GARMAN · 1944–2016",
+      "text": "1944–2016",
       "at": "ch10_4:stirbt",
       "size": 40,
       "font": "sans",

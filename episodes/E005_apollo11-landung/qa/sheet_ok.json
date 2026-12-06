@@ -482,13 +482,6 @@
   "ts": "2026-12-06T23:20:47",
   "note": "Cả ba khung là cận cảnh thiết bị khó nhận ra khi lời chuyển sang giám đốc bay."
  },
- "s083": {
-  "h0": "949707b30ac3",
-  "by": "gpt-6.2-sol",
-  "page_sha": "bccaf6a2b5be",
-  "ts": "2026-12-06T23:20:47",
-  "note": "Khung duy nhất còn hai dải đen dọc hai bên ảnh Kranz. Ảnh năm 1965 đã khai đứng thay và lời dẫn không gắn ảnh với ngày cụ thể."
- },
  "s090": {
   "h0": "e4027b11f009",
   "by": "gpt-6.2-sol",
@@ -1197,11 +1190,11 @@
   "note": "Khung mẫu có hai dải đen rộng dọc hai mép ảnh DSKY."
  },
  "s236": {
-  "h0": "9da8a224832a",
+  "h0": "16497af739c2",
   "by": "gpt-6.2-sol",
-  "page_sha": "199aefb569bb",
-  "ts": "2026-12-06T23:20:47",
-  "note": "Khung đầu còn chữ «Stop, Wait, Go» ở góc trái khi lời đã chuyển sang lễ vinh danh tại Los Angeles."
+  "page_sha": "5ad009a83286",
+  "ts": "2026-12-06T23:31:06",
+  "note": "Khung đầu còn dòng «Stop, Wait, Go» ở góc dưới trái khi lời đã chuyển sang buổi tiệc tại Los Angeles."
  },
  "s239": {
   "h0": "976680e9b24f",
@@ -1274,11 +1267,11 @@
   "note": ""
  },
  "s025": {
-  "h0": "211452158c7b",
+  "h0": "77366802346b",
   "by": "gpt-6.2-sol",
-  "page_sha": "f7735e48e6d2",
-  "ts": "2026-12-06T23:20:47",
-  "note": ""
+  "page_sha": "a39e34149dac",
+  "ts": "2026-12-06T23:31:06",
+  "note": "Dòng thời gian trên nền lưới minh họa rõ phần tiểu sử. Các mốc Ottumwa 1942 và NASA 1964 khớp lời."
  },
  "s036": {
   "h0": "cc002f8fff52",
@@ -1372,11 +1365,11 @@
   "note": "Ba khung mẫu của đoạn tiếng gốc chỉ thấy địa hình qua cửa sổ, thiếu hình Buzz Aldrin ở đầu lời trích."
  },
  "s175": {
-  "h0": "02d7987e7a3c",
+  "h0": "6999a837c05b",
   "by": "gpt-6.2-sol",
-  "page_sha": "d0c2587602b0",
-  "ts": "2026-12-06T23:20:47",
-  "note": "Khung mẫu có dải đen hai bên. Ba giây đầu khối tiếng gốc dùng ảnh nhìn từ Eagle, vắng Armstrong và chưa thấy lý do được khai trên bảng."
+  "page_sha": "c7e9dd4ba15e",
+  "ts": "2026-12-06T23:31:06",
+  "note": "Khung mẫu có dải đen hai bên. Cảnh dùng góc nhìn từ Eagle cho tiếng gốc của Armstrong nhưng chưa khai lý do vắng người nói."
  },
  "s176": {
   "h0": "2651c723ef99",
@@ -1386,11 +1379,11 @@
   "note": ""
  },
  "s180": {
-  "h0": "412f331f6784",
+  "h0": "67f59e3c9ff1",
   "by": "gpt-6.2-sol",
-  "page_sha": "d0c2587602b0",
-  "ts": "2026-12-06T23:20:47",
-  "note": "Hai khung mẫu đầu chỉ thấy nền lưới. Số 150 xuất hiện ở khung mẫu cuối."
+  "page_sha": "c7e9dd4ba15e",
+  "ts": "2026-12-06T23:31:06",
+  "note": ""
  },
  "s184": {
   "h0": "ed7081001897",
@@ -1447,5 +1440,145 @@
   "page_sha": "43d431af520b",
   "ts": "2026-12-06T23:20:47",
   "note": ""
+ },
+ "s010": {
+  "h0": "0a50ae318989",
+  "by": "gpt-6.2-sol",
+  "page_sha": "a39e34149dac",
+  "ts": "2026-12-06T23:31:06",
+  "note": "Chân dung đúng Steve Bales. Ảnh chụp tháng 8/1969, sau sự kiện tháng 7, và còn hai dải tối hai bên."
+ },
+ "s013": {
+  "h0": "9fd1d843e110",
+  "by": "gpt-6.2-sol",
+  "page_sha": "a39e34149dac",
+  "ts": "2026-12-06T23:31:06",
+  "note": "Hai khung cuối đã hiện tờ giấy 1201/1202, rồi điểm cắt sang s014 quay lại cùng tờ giấy trống."
+ },
+ "s021": {
+  "h0": "49d36d49ed5c",
+  "by": "gpt-6.2-sol",
+  "page_sha": "a39e34149dac",
+  "ts": "2026-12-06T23:31:06",
+  "note": "Toàn cảnh MOCR phù hợp lời giới thiệu vị trí GUIDO. Hai mép ảnh còn dải tối hẹp."
+ },
+ "s256": {
+  "h0": "3d1a519922c8",
+  "by": "gpt-6.2-sol",
+  "page_sha": "a39e34149dac",
+  "ts": "2026-12-06T23:31:06",
+  "note": "Ảnh MOCR ngày 20/07/1969 phù hợp bối cảnh quyết định hạ cánh. Ảnh dọc tối và có hai dải tối rộng."
+ },
+ "s072": {
+  "h0": "02fd7c17d337",
+  "by": "gpt-6.2-sol",
+  "page_sha": "bc4fb4d0ba62",
+  "ts": "2026-12-06T23:31:06",
+  "note": "Khung ảnh ghi rõ Armstrong trong LM-Simulator vào tháng 6/1969, phân biệt được với buổi diễn tập tháng 7 trong lời kể."
+ },
+ "s258": {
+  "h0": "8e935707f3f2",
+  "by": "gpt-6.2-sol",
+  "page_sha": "bc4fb4d0ba62",
+  "ts": "2026-12-06T23:31:06",
+  "note": ""
+ },
+ "s259": {
+  "h0": "5b8cf8ddce24",
+  "by": "gpt-6.2-sol",
+  "page_sha": "bc4fb4d0ba62",
+  "ts": "2026-12-06T23:31:06",
+  "note": ""
+ },
+ "s078": {
+  "h0": "4b20632be552",
+  "by": "gpt-6.2-sol",
+  "page_sha": "72bc7f355773",
+  "ts": "2026-12-06T23:31:06",
+  "note": ""
+ },
+ "s081": {
+  "h0": "356e001e0d63",
+  "by": "gpt-6.2-sol",
+  "page_sha": "72bc7f355773",
+  "ts": "2026-12-06T23:31:06",
+  "note": ""
+ },
+ "s084": {
+  "h0": "d52667539b51",
+  "by": "gpt-6.2-sol",
+  "page_sha": "72bc7f355773",
+  "ts": "2026-12-06T23:31:06",
+  "note": ""
+ },
+ "s264": {
+  "h0": "031f1ac6eb10",
+  "by": "gpt-6.2-sol",
+  "page_sha": "72bc7f355773",
+  "ts": "2026-12-06T23:31:06",
+  "note": "Chữ «NACHBESPRECHUNG» xuất hiện khi lời vẫn đang nói về hai máy tính trên tàu."
+ },
+ "s261": {
+  "h0": "4a8237ce0d98",
+  "by": "gpt-6.2-sol",
+  "page_sha": "72bc7f355773",
+  "ts": "2026-12-06T23:31:06",
+  "note": "Khung ảnh DSKY còn hai dải đen dọc hai bên."
+ },
+ "s089": {
+  "h0": "d0e8f21927ad",
+  "by": "gpt-6.2-sol",
+  "page_sha": "c7e9dd4ba15e",
+  "ts": "2026-12-06T23:31:06",
+  "note": ""
+ },
+ "s150": {
+  "h0": "125b95ff0cd3",
+  "by": "gpt-6.2-sol",
+  "page_sha": "c7e9dd4ba15e",
+  "ts": "2026-12-06T23:31:06",
+  "note": ""
+ },
+ "s262": {
+  "h0": "cc8d9db5b94e",
+  "by": "gpt-6.2-sol",
+  "page_sha": "c7e9dd4ba15e",
+  "ts": "2026-12-06T23:31:06",
+  "note": ""
+ },
+ "s069": {
+  "h0": "8ba88dbc2593",
+  "by": "gpt-6.2-sol",
+  "page_sha": "5ad009a83286",
+  "ts": "2026-12-06T23:31:06",
+  "note": "Khung ảnh cho thấy tổ bay Apollo 11 bên thiết bị mô phỏng. Nhãn tháng 6/1969 đặt cảnh vào thời điểm huấn luyện."
+ },
+ "s190": {
+  "h0": "998722f6f042",
+  "by": "gpt-6.2-sol",
+  "page_sha": "5ad009a83286",
+  "ts": "2026-12-06T23:31:06",
+  "note": "Cả ba khung đều là tư liệu phòng điều khiển thời Apollo, phù hợp với lời đọc."
+ },
+ "s242": {
+  "h0": "3601659f85fc",
+  "by": "gpt-6.2-sol",
+  "page_sha": "5ad009a83286",
+  "ts": "2026-12-06T23:31:06",
+  "note": "Hai khung cuối dùng chữ đánh máy trên nền giấy cũ trong khi lời kể về danh sách viết tay của Jack Garman."
+ },
+ "s263": {
+  "h0": "9ca319f3d2b3",
+  "by": "gpt-6.2-sol",
+  "page_sha": "5ad009a83286",
+  "ts": "2026-12-06T23:31:06",
+  "note": "Hai khung cuối dùng thẻ chữ tiếng Đức tóm ý giải thưởng dành cho cả đội, khớp lời đọc."
+ },
+ "s248": {
+  "h0": "6977594781af",
+  "by": "gpt-6.2-sol",
+  "page_sha": "2f74b0c9aeb4",
+  "ts": "2026-12-06T23:31:06",
+  "note": "Cả ba khung cho thấy bề mặt Mặt Trăng qua cửa sổ tàu, phù hợp với đoạn kể về các báo động khi Apollo 11 hạ độ cao. Logo R hiện ở góc phải trên cả ba khung."
  }
 }
