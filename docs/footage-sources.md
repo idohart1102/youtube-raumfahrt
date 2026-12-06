@@ -25,7 +25,7 @@ Cập nhật: 2026-12-04. Kênh có kiếm tiền, nên mọi nguồn được x
 | Nguồn | Điều kiện |
 |---|---|
 | **NASA/JPL-Caltech** (Photojournal) | Ghi "Courtesy NASA/JPL-Caltech". Đọc chú thích để loại ảnh của bên thứ ba (MSSS, ESA, các trường đại học) |
-| **ESA**, chỉ mục ghi rõ **CC BY-SA 3.0 IGO** | Ghi tên đầy đủ, nêu thay đổi, link giấy phép. Dùng clip ngắn, ít sửa (chưa rõ điều kiện ShareAlike áp dụng thế nào với video dài) |
+| **ESA**, chỉ mục ghi rõ **CC BY-SA 3.0 IGO** | Ghi tên đầy đủ, nêu thay đổi, tên đầy đủ giấy phép (mô tả không có link, sổ tay C.1 mục 11). Dùng clip ngắn, ít sửa (chưa rõ điều kiện ShareAlike áp dụng thế nào với video dài) |
 | **ESO** | CC BY 4.0, ghi "ESO". Nhạc trong video không thuộc giấy phép: bỏ tiếng |
 | Flickr `gsfc`, `nasawebbtelescope` | CC BY 4.0 |
 | **Wikimedia Commons** | Kiểm từng file qua API `prop=imageinfo&iiprop=extmetadata`. Thẻ phạm vi công cộng do người dùng gắn, có thể sai |

@@ -1,5 +1,5 @@
 # Nguyên tắc tiêu đề và thumbnail cho Raumzeugen
-Bản v5.0. Sếp duyệt ngày 2026-12-05 (v5.0, 2026-12-06, **Sếp chốt trực tiếp**: mỗi tập đúng 2 phương án thumbnail, phương án 1 là bản MrBeast khuyên, phương án 2 khác hướng rõ, cả 2 qua đủ bước đối chiếu nguyên tắc kênh; **Sếp chọn** trên item của tập, phần thumbnail chưa giao kho tới khi Sếp chọn, bản không được chọn dọn theo luật cứng 13 (mục 3.5); thumbnail không còn do MrBeast quyết; v4.9, 2026-12-06: thứ tự nền thumbnail ảnh thật → asset 9router/minh họa tách nền → ảnh AI khác, cấm mặt người thật do AI vẽ hoặc sửa, ảnh `vidiq_refine_thumbnail` tính là ảnh AI, thiếu credit vidIQ được vào kho với cờ "chưa chấm vidIQ" và chấm bù trước khi đăng, dọn nháp thumbnail bằng `prune.py`; MrBeast quyết thay Sếp; quy trình ở skill `tao-thumbnail`; v4.8, 2026-12-06: mục 1 điểm 6 cho dùng lại cụm mở đầu phổ thông của tiếng Đức, phần ngoặt, con số, chi tiết phải là của mình, ví dụ E003, MrBeast duyệt; v4.7, 2026-12-06: thumbnail không có logo kênh, logo R chỉ ở trong video góc phải trên theo hiến pháp 4.10, MrBeast duyệt thay Sếp; v4.6 bỏ nhãn "Symbolbild" ở góc thumbnail từ E002, MrBeast chốt thay Sếp; v4.3 thêm khuôn K10; v4.4 bỏ chữ "KI-Illustration" trên thumbnail và bỏ ảnh DLR khỏi danh sách nguồn vì DLR dùng CC BY-NC-ND; v4.5 đếm xoay vòng theo từng kênh, màu và font thumbnail theo bộ áo, hết credit vidIQ thì nhắn Sếp nâng gói).
+Bản v5.1. Sếp duyệt ngày 2026-12-05 (v5.1, 2026-12-06: thumbnail không mép cứng, lớp tối sau chữ chuyển mượt 25-35% chiều ngang, mục 3.1, Sếp nhận xét, MrBeast chốt; v5.0, 2026-12-06, **Sếp chốt trực tiếp**: mỗi tập đúng 2 phương án thumbnail, phương án 1 là bản MrBeast khuyên, phương án 2 khác hướng rõ, cả 2 qua đủ bước đối chiếu nguyên tắc kênh; **Sếp chọn** trên item của tập, phần thumbnail chưa giao kho tới khi Sếp chọn, bản không được chọn dọn theo luật cứng 13 (mục 3.5); thumbnail không còn do MrBeast quyết; v4.9, 2026-12-06: thứ tự nền thumbnail ảnh thật → asset 9router/minh họa tách nền → ảnh AI khác, cấm mặt người thật do AI vẽ hoặc sửa, ảnh `vidiq_refine_thumbnail` tính là ảnh AI, thiếu credit vidIQ được vào kho với cờ "chưa chấm vidIQ" và chấm bù trước khi đăng, dọn nháp thumbnail bằng `prune.py`; MrBeast quyết thay Sếp; quy trình ở skill `tao-thumbnail`; v4.8, 2026-12-06: mục 1 điểm 6 cho dùng lại cụm mở đầu phổ thông của tiếng Đức, phần ngoặt, con số, chi tiết phải là của mình, ví dụ E003, MrBeast duyệt; v4.7, 2026-12-06: thumbnail không có logo kênh, logo R chỉ ở trong video góc phải trên theo hiến pháp 4.10, MrBeast duyệt thay Sếp; v4.6 bỏ nhãn "Symbolbild" ở góc thumbnail từ E002, MrBeast chốt thay Sếp; v4.3 thêm khuôn K10; v4.4 bỏ chữ "KI-Illustration" trên thumbnail và bỏ ảnh DLR khỏi danh sách nguồn vì DLR dùng CC BY-NC-ND; v4.5 đếm xoay vòng theo từng kênh, màu và font thumbnail theo bộ áo, hết credit vidIQ thì nhắn Sếp nâng gói).
 
 **Đếm theo kênh** (v4.5, Sếp duyệt 2026-12-05): mọi luật xoay vòng ("2 tập trước", "tập ngay trước", "2 tập liền nhau", "mỗi 5 tập") và mọi mốc "10 tập đầu", "30 tập đầu" tính **riêng cho từng kênh (bộ áo, `docs/bo-ao.md`)**, theo **thứ tự chốt tiêu đề** (giai đoạn 1 của `dong-goi`; sổ `research/so-dong-goi.md` ghi ngay lúc đó). Riêng mốc "10 tập đầu" của việc sửa sau đăng (mục 2.3) tính theo **thứ tự đăng** của kênh đó. Đổi file này phải hỏi MrBeast (quyết thay Sếp từ 2026-12-05). **Tiêu đề từng video chờ Sếp duyệt qua MrBeast** trước khi chốt; **thumbnail Sếp chọn** 1 trong 2 phương án (v5.0, mục 3.5). Lịch sử QC ở `research/packaging-2026-12-04/qc-log.md`.
 
@@ -242,6 +242,7 @@ Mỗi lần chỉ đổi một thứ (tiêu đề hoặc thumbnail), rồi chờ
    - Tối đa 4 từ, hoặc một cặp tương phản ("DREI MANN · EIN FILTER"). Không lặp chữ đã có trong tiêu đề.
    - In hoa, cao tối thiểu 110 px. Chữ chiếm tối đa khoảng 30% diện tích.
    - Sau chữ phủ một lớp tối mờ từ 60% trở lên để chữ nổi trên ảnh sáng (Mặt Trăng, mây).
+   - **Không mép cứng** (v5.1, Sếp nhận xét E002 PA1 2026-12-06, MrBeast chốt): ảnh nền trải toàn khung; lớp tối đặc khoảng 90-100% sau khối chữ rồi chuyển mượt sang trong suốt trên khoảng 25-35% chiều ngang, không thấy đường ranh; không dán ảnh cắt khung/mặt nạ tròn lên nền đen để lộ mép dọc. Mẫu `render_thumb.py` mặc định làm vậy (bố cục C `scrim`, A/B chuyển mượt ≥ 30%).
    - Font theo bộ áo của kênh. Bộ áo raumzeugen: một font duy nhất là Barlow Condensed ExtraBold (giấy phép OFL, dùng thương mại được), để nhận diện thống nhất. Video dùng font theo `craft-playbook.md` B.1 (tên chương cũng dùng Barlow Condensed).
 4. **Màu** theo bộ áo của kênh; nghĩa giữ chung: chữ sáng cộng một màu nhấn, màu đỏ chỉ cho nguy hiểm hoặc con số mất mát. Bộ áo raumzeugen:
    - Trắng `#e9eef5` cộng một màu nhấn xanh băng `#8fd3ff`.
@@ -292,7 +293,7 @@ Mỗi lần chỉ đổi một thứ (tiêu đề hoặc thumbnail), rồi chờ
 - **Ghi công ảnh CC** trong mô tả video, gồm đủ 4 ý:
   - Tác giả.
   - Nguồn.
-  - Tên giấy phép kèm link.
+  - Tên đầy đủ giấy phép kèm phiên bản (vd "CC BY 4.0"), **không link** (mô tả không có link nào, Sếp chốt 2026-12-06; sổ tay C.1 mục 11).
   - Ghi chú "bearbeitet" (đã chỉnh sửa), vì thumbnail nào cũng bị cắt, phủ tối, thêm chữ.
 
   Thiếu ghi công ở Đức có thể bị Abmahnung (thư cảnh cáo đòi bồi thường).
@@ -381,7 +382,7 @@ Không dùng cùng một biến thể ở 2 tập liền nhau, tính theo phươ
 4. **Xoay vòng** (tính trong cùng kênh): khuôn tiêu đề khác 2 tập trước. Biến thể thumbnail khác tập ngay trước.
 5. **Hình**:
    - Thumbnail dùng ảnh thật có giấy phép đã ghi vào bảng nguồn.
-   - Ảnh CC đã ghi công trong mô tả video: tác giả, nguồn, giấy phép kèm link, ghi chú "bearbeitet".
+   - Ảnh CC đã ghi công trong mô tả video: tác giả, nguồn, tên đầy đủ giấy phép kèm phiên bản (không link, sổ tay C.1 mục 11), ghi chú "bearbeitet".
    - Không có ảnh phim truyện.
    - Nền theo thứ tự mục 3.1 điểm 2; nền 9router, minh họa hay AI không trông như ảnh chụp thật của một sự kiện cụ thể đến mức đánh lừa.
    - Nếu dùng AI (kể cả ảnh `vidiq_refine_thumbnail`): đã ghi lý do, không có chữ AI trên thumbnail, đã ghi trong mô tả video, đã bật nhãn nội dung tổng hợp khi chính sách yêu cầu.

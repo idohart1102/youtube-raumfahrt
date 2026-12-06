@@ -394,7 +394,7 @@ def v3_checks(ep, epi, tl, ctx, plan, content_end, E, W):
     cutsd = {c['id']: c for c in rz.load_json(ep / 'build' / 'cuts.json', [])}
     if len(scenes) >= 2:
         a, b = cutsd.get(scenes[0]['id']), cutsd.get(scenes[1]['id'])
-        if a and b and a['src'] == b['src'] and -0.5 <= b['in'] - (a['in'] + a['dur']) < 2.5:
+        if a and b and a['src'] == b['src'] and -0.5 <= b['in'] - rz.src_span(a)[1] < 2.5:
             E.append(f"{scenes[0]['id']} và {scenes[1]['id']} nối tiếp cùng một cú máy ({a['src']}): người xem không thấy lần chuyển cảnh đầu")
     # danh mục cảnh (B1b, việc 0.1): mỗi đoạn cắt clip nằm trọn trong một cảnh nguồn đã mô tả; cảnh 1 và 2 khác mã cảnh
     import shots as _shots  # noqa: PLC0415
@@ -406,10 +406,10 @@ def v3_checks(ep, epi, tl, ctx, plan, content_end, E, W):
         for s in scenes:
             c = cutsd.get(s['id'])
             if c:
-                k = _shots.within(sdb, c['src'], c['in'], c['in'] + c['dur'])
+                k = _shots.within(sdb, c['src'], *rz.src_span(c))  # khoảng nguồn in..in+dur×speed (khớp prep_assets)
                 sid_of[s['id']] = k
                 if not k:
-                    E.append(f"{s['id']}: đoạn {c['src']} {c['in']:.1f}+{c['dur']:.1f} s không nằm trọn trong một cảnh danh mục đã mô tả "
+                    E.append(f"{s['id']}: đoạn {c['src']} {c['in']:.1f}+{rz.src_span(c)[1] - c['in']:.1f} s nguồn không nằm trọn trong một cảnh danh mục đã mô tả "
                              '(vắt qua điểm cắt của phim gốc, hoặc chưa mô tả)')
         if len(scenes) >= 2 and sid_of.get(scenes[0]['id']) and sid_of.get(scenes[0]['id']) == sid_of.get(scenes[1]['id']):
             E.append(f"{scenes[0]['id']} và {scenes[1]['id']} cùng một cảnh danh mục: không có lần chuyển cảnh đầu thật")
@@ -475,6 +475,22 @@ def v3_checks(ep, epi, tl, ctx, plan, content_end, E, W):
     per_min = len(aud.get('sfx', [])) / max(1, content_end / 60)
     if per_min < 1:  # luồng v4 (V11): lỗi từ v4.from; tập cũ vẫn là cảnh báo
         (E if rz.v4(ep) else W).append(f'SFX {per_min:.1f} điểm/phút (sổ tay B.2: 1,5-3; E002 có 0, so kênh mẫu chê âm trường phẳng)')
+
+
+def reuse_errors(cuts, plan):
+    """Luật 1: mỗi đoạn nguồn chỉ dùng một lần. Khoảng nguồn của cảnh clip là in..in+dur×speed (rz.src_span, khớp prep_assets:
+    cảnh 4 s phát 0,5× chỉ lấy 2 s nguồn). Kèm kiểm speed hợp lệ (rz.SPEED_RANGE)."""
+    E, by_src = [], {}
+    for c in cuts:
+        by_src.setdefault(c['src'], []).append(c)
+        if rz.speed_problem(c.get('speed')):
+            E.append(f"{c['id']}: {rz.speed_problem(c.get('speed'))} (cảnh clip phát nhanh/chậm trong khoảng {rz.SPEED_RANGE[0]}-{rz.SPEED_RANGE[1]})")
+    for k, lst in by_src.items():
+        lst.sort(key=lambda c: c['in'])
+        for x, y in zip(lst, lst[1:]):
+            if overlap(*rz.src_span(x), *rz.src_span(y)) and not any((plan.get(z['id']) or {}).get(f) for z in (x, y) for f in ('reuse_ok', 'hook_reuse')):
+                E.append(f"{x['id']} và {y['id']}: dùng chồng đoạn {k} {y['in']:.1f}s (luật 1; nếu thật cần thì ghi reuse_ok kèm lý do)")
+    return E
 
 
 def main():
@@ -596,15 +612,8 @@ def main():
                 W.append(f"{s['id']}: ảnh tĩnh {d:.1f} s, trên 10 giây (E001: chân dung 13 giây bị chê chùng)")
 
     # 3. tư liệu dùng hai lần trong tập; trùng tập khác trong kho
-    by_src = {}
-    for c in cuts:
-        by_src.setdefault(c['src'], []).append(c)
     plan = {s['id']: s for s in rz.load_json(ep / 'edl.json')['scenes']}
-    for k, lst in by_src.items():
-        lst.sort(key=lambda c: c['in'])
-        for x, y in zip(lst, lst[1:]):
-            if overlap(x['in'], x['in'] + x['dur'], y['in'], y['in'] + y['dur']) and not any(plan[z['id']].get(k) for z in (x, y) for k in ('reuse_ok', 'hook_reuse')):
-                E.append(f"{x['id']} và {y['id']}: dùng chồng đoạn {k} {y['in']:.1f}s (luật 1; nếu thật cần thì ghi reuse_ok kèm lý do)")
+    E += reuse_errors(cuts, plan)
     idx = rz.ROOT / 'docs' / 'footage-used.tsv'
     if idx.exists():
         rows = list(csv.DictReader(idx.open(encoding='utf-8'), delimiter='\t'))
@@ -613,7 +622,7 @@ def main():
             f = foot[c['src']]
             key = f.get('url') or Path(f['file']).name
             for r in rows:
-                if r['episode'] != me and r['source'] == key and overlap(c['in'], c['in'] + c['dur'], float(r['in']), float(r['out'])):
+                if r['episode'] != me and r['source'] == key and overlap(*rz.src_span(c), float(r['in']), float(r['out'])):
                     W.append(f"{c['id']}: trùng đoạn tư liệu đã dùng ở {r['episode']} ({key} {r['in']}-{r['out']} s); "
                              'được dùng nếu cần, nhưng tránh để hai tập trông giống nhau (luật 8)')
                     break

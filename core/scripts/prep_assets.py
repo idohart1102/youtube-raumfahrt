@@ -113,7 +113,7 @@ def main():
         if not f.get('no_crop') and not f.get('crop'):
             ck = f"{c['src']}@cut{float(c['in']):.2f}"
             if ck not in crops:
-                here = cropdetect(src, float(c['in']) + float(c['dur']) / 2)
+                here = cropdetect(src, sum(rz.src_span(c)) / 2)  # giữa khoảng nguồn in..in+dur×speed
                 base = crops[key]
                 both = tighter(base, here) if 'iw' not in here else base
                 crops[ck] = inset(both) if 'iw' not in both else both
@@ -209,7 +209,8 @@ def main():
             heads = [e['shift'] for e in v if e['end'] == 'đầu']
             tails = [e['shift'] for e in v if e['end'] == 'cuối']
             shift = max(heads) if heads else min(tails)
-            new_in = round(max(0.0, float(sc['in']) + shift), 2)
+            # shift đo trên clip đã cắt (giây dòng thời gian); đổi sang giây nguồn: × speed (khớp in..in+dur×speed)
+            new_in = round(max(0.0, float(sc['in']) + shift * rz.clip_speed(sc)), 2)
             if new_in != float(sc['in']):
                 done.append(f"{sc['id']} {sc['in']}→{new_in}")
                 sc['in'] = new_in

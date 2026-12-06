@@ -8,13 +8,13 @@ description: Bước 7 của Raumzeugen - khi Sếp lấy video từ kho để �
    - Kênh phải khớp bộ áo của video (`docs/bo-ao.md`).
    - **Thumbnail phải là bản Sếp chọn** (luật v5.0 mục 3.5): sổ kho còn "THUMBNAIL CHỜ SẾP CHỌN" thì chưa đăng; nhắc MrBeast hỏi Sếp trên item của tập, ghi `status.py thumb-choice`, rồi `deliver.py thumb <mã>`. `deliver.py published` chặn khi thumbnail chưa giao. Sếp chọn "cả 2" thì bật Test & Compare với 2 ảnh đó.
    - **Thumbnail "chưa chấm vidIQ"** (cột Ghi chú `docs/kho.md`, luật tiêu đề/thumbnail v4.9 mục 5.6): bắt buộc chấm bù trước khi đăng. Sonnet chấm thumbnail trong kho bằng `vidiq_score_thumbnail` (kèm tiêu đề đã duyệt); ≥ 80 thì ghi điểm (`status.py vidiq <mã> --score … --thumb …` nếu media còn, không thì ghi sổ kho + `log.md`) và gỡ cờ; dưới 80 thì làm lại thumbnail theo skill `tao-thumbnail` (bản mới trình Sếp chọn lại) rồi mới đăng.
-   - Thay `[KANAL]` bằng câu mời đăng ký của kênh (`docs/channel-page.md`). Thêm tag tên kênh; gắn màn hình kết và thẻ.
+   - Thay `[KANAL]` bằng câu mời đăng ký của kênh (`docs/channel-page.md`). Thêm tag tên kênh; gắn màn hình kết và thẻ. **Không thêm link nào vào mô tả** (kể cả link kênh, danh sách phát; Sếp chốt 2026-12-06, sổ tay C.1 mục 11).
    - Cài đặt theo sổ tay C.2. Đăng **riêng tư** chờ kiểm Content ID xong mới công khai.
    - Bật nhãn "Veränderte oder synthetische Inhalte" nếu chính sách yêu cầu.
 2. **Sau khi đăng**: `deliver.py published <mã> --channel <kênh> --date <YYYY-MM-DD>`. Script chuyển thư mục Drive sang "Đã đăng/<kênh>" và ghi `docs/kho.md`, `status.yaml`.
 3. **Sau 48 giờ**: Sếp đưa CTR và số lượt hiển thị (Analytics). Chạm ngưỡng thì làm `dong-goi` giai đoạn 3 (sửa tiêu đề hoặc thumbnail).
    - **Content ID**:
-     - Claim nhầm với tư liệu phạm vi công cộng: phản đối, kèm link nguồn trong `footage.yaml`.
+     - Claim nhầm với tư liệu phạm vi công cộng: phản đối, kèm link nguồn trong `footage.yaml` (gửi trong form phản đối, không đặt vào mô tả).
      - Claim đúng (nhạc hoặc tư liệu của người khác): dùng trình chỉnh sửa của YouTube Studio để cắt, tắt tiếng hoặc thay nhạc ở đoạn đó.
      - Phải dựng lại: `deliver.py restore <mã>` (lấy lại giọng, ảnh AI, ảnh tham chiếu từ Drive và tải lại tư liệu theo `footage.yaml`), sửa cảnh, chạy lại timeline, mix_audio, prep_assets, render các chương bị ảnh hưởng, chấm lại chương và bản cuối, rồi Sếp tải bản mới.
      - Ghi vào `docs/error-log.md`.

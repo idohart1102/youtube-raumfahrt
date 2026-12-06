@@ -1,10 +1,10 @@
 {
  "offer": {
   "1": {
-   "file": "P1b-1450km.jpg",
-   "sha": "be4c9ab33490f852",
-   "vidiq": 86,
-   "ly_do": "vidIQ 86 cao nhất, Carbon 88; quả cầu lửa thật của chính vụ Starfish (cùng đoạn hook mở video); con số khoảng cách bổ sung cho tiêu đề (nhìn thấy từ cách 1.450 km)",
+   "file": "P1c-1450km.jpg",
+   "sha": "0a3a7ce129d0aa12",
+   "vidiq": 87,
+   "ly_do": "vidIQ 87 cao nhất, Carbon 91; quả cầu lửa thật của chính vụ Starfish (cùng đoạn hook mở video); nền trải toàn khung, lớp tối chuyển mượt (sửa mép dọc cứng của bản P1b theo nhận xét Sếp); con số khoảng cách bổ sung cho tiêu đề",
    "chu_tren_anh": "1.450 KM / ZU SEHEN (nhìn thấy được từ cách 1.450 km); nhãn 8. JULI 1962 · 23 UHR HAWAII (8/7/1962, 23 giờ Hawaii)",
    "nguon": "F01 giây 420,8: AEC „High Altitude Weapons Effects“ 1962, gemeinfrei"
   },
@@ -18,6 +18,6 @@
   }
  },
  "recommended": "1",
- "offered_ts": "2026-12-06T12:00:31",
+ "offered_ts": "2026-12-06T16:20:34",
  "pick": null
 }
