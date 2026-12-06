@@ -30,25 +30,67 @@ AAC = 'aac'  # AAC-LC của ffmpeg đạt 384 kbps stereo theo khuyến nghị Y
 
 
 LOGO_TAG = b'[logo]'
+# Lớp chọn bật (luật sa bàn, MrBeast giao 2026-12-06): dòng mang dấu [optin] và file có dòng đầu mang [optin:file] chỉ vẽ khi dữ liệu
+# của nó có mặt (episode.json `unify`, cảnh `unify`, `illus.under`). Chúng không vào băm bộ mẫu chung (code_sha), nên cảnh đã
+# render/đã ĐẠT của tập không dùng lớp này giữ nguyên băm; cảnh dùng lớp này thì băm thêm optin_sha() (uses_optin).
+# Luật viết: dòng [optin] khi thiếu dữ liệu phải không đổi một điểm ảnh nào (chỉ thêm phần tử null hoặc khai báo kiểu).
+OPTIN_TAG = b'[optin]'
+OPTIN_FILE = b'[optin:file]'
+
+
+def _src_files():
+    files = sorted(f for f in (REM / 'src').rglob('*') if f.is_file())
+    return files + [REM / 'render_chunks.mjs'] + sorted((REM / 'public' / 'fonts').glob('*'))
+
+
+def strip_optin(name: str, b: bytes) -> bytes:
+    """Bỏ phần chọn bật khỏi nội dung một file bộ mẫu (dùng chung cho render.code_sha và sigs.code_sha_at)."""
+    if not name.endswith(('.ts', '.tsx')):
+        return b
+    if OPTIN_FILE in b.split(b'\n', 1)[0]:
+        return b''
+    if OPTIN_TAG in b:
+        b = b''.join(l for l in b.splitlines(keepends=True) if OPTIN_TAG not in l)
+    return b
 
 
 def code_sha(neutral=False):
     """Băm code bộ mẫu. neutral=True: bỏ lớp logo góc (components/LogoBug.tsx và mọi dòng mang dấu [logo]) và ảnh
     public/brand, để chữ ký cổng chương (sigs.chapter_sig) không đổi khi chỉ thêm/sửa lớp logo (sổ lỗi 54, MrBeast duyệt
-    2026-12-06). Băm cache cảnh luôn dùng bản đủ."""
-    files = sorted(f for f in (REM / 'src').rglob('*') if f.is_file())
-    files += [REM / 'render_chunks.mjs'] + sorted((REM / 'public' / 'fonts').glob('*'))
+    2026-12-06). Băm cache cảnh luôn dùng bản đủ. Cả hai bản bỏ phần chọn bật [optin] (xem OPTIN_TAG, optin_sha)."""
+    files = _src_files()
     if not neutral:
-        return rz.sha(*[f.read_bytes() for f in files], *[f.read_bytes() for f in sorted((REM / 'public' / 'brand').glob('*'))])
+        return rz.sha(*[strip_optin(f.name, f.read_bytes()) for f in files],
+                      *[f.read_bytes() for f in sorted((REM / 'public' / 'brand').glob('*'))])
     out = []
     for f in files:
         if f.name == 'LogoBug.tsx':
             continue
-        b = f.read_bytes()
+        b = strip_optin(f.name, f.read_bytes())
         if f.suffix in ('.ts', '.tsx') and LOGO_TAG in b:
             b = b''.join(l for l in b.splitlines(keepends=True) if LOGO_TAG not in l)
         out.append(b)
     return rz.sha(*out)
+
+
+def optin_sha():
+    """Băm riêng phần chọn bật (dòng [optin], file [optin:file]) của bộ mẫu."""
+    out = []
+    for f in _src_files():
+        if f.suffix not in ('.ts', '.tsx'):
+            continue
+        b = f.read_bytes()
+        if OPTIN_FILE in b.split(b'\n', 1)[0]:
+            out.append(b)
+        elif OPTIN_TAG in b:
+            out.append(b''.join(l for l in b.splitlines(keepends=True) if OPTIN_TAG in l))
+    return rz.sha(*out)
+
+
+def uses_optin(epi: dict, s: dict) -> bool:
+    """Cảnh có dùng lớp chọn bật: lớp phủ đồng bộ (của tập áp cho cảnh sa bàn/minh họa, như Unify.tsx resolveUnify; hoặc khai
+    riêng ở cảnh) hay lớp PNG nền dưới SVG (illus.under). Cảnh tư liệu của tập bật lớp phủ giữ băm cũ."""
+    return bool((epi.get('unify') and s.get('kind') in ('illus', 'sabaan')) or 'unify' in s or (s.get('illus') or {}).get('under'))
 
 
 def link_brand(ep):
@@ -91,6 +133,7 @@ def plan_chunks(ep, epi, mode, code=None):
     pub = ep / 'build' / 'public'
     code = code or code_sha(neutral=True)
     code_full = code_sha()
+    optin = optin_sha()
     lg = epi.get('logo')
     opts = rz.CFG['render']['draft' if mode == 'draft' else 'final']
     out = []
@@ -105,11 +148,14 @@ def plan_chunks(ep, epi, mode, code=None):
             'src': epi['sources'] if epi.get('sources') and overlaps(epi['sources']['start'], epi['sources']['start'] + epi['sources']['dur'], a, b) else None,
             'end': epi['endscreen']['start'] if b > epi['endscreen']['start'] else None,
         }
-        assets = [s.get('src')] + [i['src'] for i in (s.get('sabaan') or {}).get('items', [])] + [l['src'] for l in (s.get('illus') or {}).get('layers', [])]
+        assets = [s.get('src')] + [i['src'] for i in (s.get('sabaan') or {}).get('items', [])] + [l['src'] for l in (s.get('illus') or {}).get('layers', [])] \
+            + [l['src'] for l in (s.get('illus') or {}).get('under', [])]
         ash = [rz.load_json(pub / (x[:-4] + '.json'), {}).get('hash') if x.startswith('clips/') else rz.file_sha(pub / x)
                for x in assets if x]
         # sig: mọi thứ trừ lớp logo (chữ ký cổng chương); hash: thêm lớp logo (tên file cache)
-        sig = rz.sha(rel(s, f0), rel(over, f0), ash, code, epi.get('skin'), epi.get('grain'), opts, f1 - f0)
+        # lớp chọn bật (luật sa bàn): chỉ cảnh dùng lớp này băm thêm mã lớp + cấu hình phủ của tập; cảnh khác giữ băm cũ
+        opt = [optin, epi.get('unify')] if uses_optin(epi, s) else []
+        sig = rz.sha(rel(s, f0), rel(over, f0), ash, code, epi.get('skin'), epi.get('grain'), opts, f1 - f0, *opt)
         h = rz.sha(sig, code_full, logo_local(lg, a, b, f0)) if lg else sig
         out.append({'id': s['id'], 'ch': s['ch'], 'from': f0, 'to': f1, 'hash': h, 'sig': sig,
                     'out': str(ep / 'build' / 'chunks' / f"{s['id']}__{mode}_{h}.mp4")})

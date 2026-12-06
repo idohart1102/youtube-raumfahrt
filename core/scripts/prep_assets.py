@@ -5,6 +5,7 @@
   đóng trong khung 16:9, sổ lỗi 76; crop tay trong footage.yaml thắng dò máy), phóng kín 1920x1080,
   30 fps, không tiếng, H.264 crf 16. Cache theo (nguồn, mốc vào, độ dài, crop, tốc độ): cảnh không đổi thì không cắt lại.
 - Chép ảnh tĩnh (footage.yaml) và ảnh AI (media/img/<id>.png) vào build/public/img/.
+- Luật sa bàn (Sếp chốt 2026-12-06): kiểm mép cắt mọi PNG lớp/vật sa bàn, minh họa (check_cutout.py → qa/cutout.json); chặn từ E005.
 - Nối tắt font của bộ mẫu vào build/public/fonts.
 - Báo khung đen và đoạn đứng hình trong clip (blackdetect, freezedetect) vào qa/asset_flags.md cho người soi hình.
 - Bộ máy bản 5: soi 0,6 giây đầu và cuối mỗi clip (checks.edges): khung gần trắng, nhảy sáng (mối nối, cháy phim), khung đen,
@@ -219,7 +220,7 @@ def main():
             need_img.add(s['src'])
         for it in (s.get('sabaan') or {}).get('items', []):
             need_img.add(it['src'])
-        for ly in (s.get('illus') or {}).get('layers', []):  # lớp ảnh của cảnh minh họa (cách b/c), E002 dựng lại 2026-12-06
+        for ly in (s.get('illus') or {}).get('layers', []) + (s.get('illus') or {}).get('under', []):  # lớp ảnh của cảnh minh họa (cách b/c; under = lớp nền dưới SVG)
             need_img.add(ly['src'])
     for rel in sorted(need_img):
         name = Path(rel).stem
@@ -236,6 +237,18 @@ def main():
         dst = pub / rel
         if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
             shutil.copy2(src, dst)
+
+    # LUẬT DỰNG SA BÀN (Sếp chốt 2026-12-06): kiểm mép cắt mọi PNG lớp/vật sa bàn, minh họa (check_cutout.py, qa/cutout.json).
+    # Chặn từ sabaan_assets.from (E005); tập trước chỉ cảnh báo. Sửa: check_cutout.py ep <mã> --soften, hoặc đổi ảnh.
+    import check_cutout  # noqa: PLC0415
+    cut = check_cutout.check_episode(ep)
+    if cut['errors']:
+        if check_cutout.blocking(ep):
+            errs += [f'mép cắt PNG: {e}' for e in cut['errors']]
+        else:
+            print('CẢNH BÁO mép cắt PNG (luật sa bàn; chặn từ E005):\n  ' + '\n  '.join(cut['errors']))
+    for w in cut['warnings']:
+        print(f'  mép cắt PNG: {w}')
 
     flag_rows = []
     with ThreadPoolExecutor(a.jobs) as ex:

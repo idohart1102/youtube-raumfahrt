@@ -360,6 +360,19 @@ def pace_checks(epi, plan, content_end, E, W):
                  "(luật mở đầu, Sếp chốt 2026-12-06)")
 
 
+def sabaan_asset_checks(ep, scenes, ctx, E, W):
+    """LUẬT DỰNG SA BÀN (Sếp chốt 2026-12-06, sổ tay B.5, config sabaan_assets): sa bàn minh họa (cảnh illus có chiều sâu) dựng bằng
+    asset PNG nền trong, Remotion chỉ lo chuyển động; không để Remotion tự vẽ khối/đường/mặt phẳng làm chủ thể. Cảnh illus có chiều
+    sâu mà không có lớp PNG nào: lỗi từ tập sabaan_assets.from, cảnh báo ở tập trước (E003-E004 chỉ cảnh sửa mới/còn soi theo luật)."""
+    frm = int((rz.CFG.get('sabaan_assets') or {}).get('from', 10 ** 6))
+    out = E if rz.ep_num(ep) >= frm else W
+    for s in scenes:
+        if s['kind'] == 'illus' and (ctx.get(s['id']) or {}).get('depth') and not ((s.get('illus') or {}).get('layers') or (s.get('illus') or {}).get('under')):
+            out.append(f"{s['id']}: sa bàn minh họa không có lớp PNG nào (Remotion tự vẽ chủ thể): dựng bằng asset PNG nền trong "
+                       '(ảnh thật cắt nền > mô hình 3D NASA > 9router cho vật chung chung), Remotion chỉ lo camera, mũi tên, quỹ đạo, '
+                       'nhãn (luật sa bàn, sổ tay B.5)')
+
+
 def v3_checks(ep, epi, tl, ctx, plan, content_end, E, W):
     """Luồng v3 (docs/decisions.md 2026-12-06; craft-playbook.md B.4), từ E003."""
     K = rz.CFG['v3']
@@ -384,6 +397,7 @@ def v3_checks(ep, epi, tl, ctx, plan, content_end, E, W):
             if len(texts) > K['illus_labels_max'] or sum(len(t.split()) for t in texts) > K['illus_words_max']:
                 E.append(f"{s['id']}: {len(texts)} nhãn, {sum(len(t.split()) for t in texts)} chữ trong minh họa "
                          f"(tối đa {K['illus_labels_max']} nhãn, {K['illus_words_max']} chữ mỗi khối)")
+    sabaan_asset_checks(ep, scenes, ctx, E, W)
     # hình đứng thay: trần theo thời lượng tư liệu
     clip_t = sum(min(s['end'], content_end) - s['start'] for s in scenes if s['kind'] == 'clip') or 1
     st_t = sum(min(s['end'], content_end) - s['start'] for s in scenes if s['kind'] == 'clip' and (ctx.get(s['id']) or {}).get('stand_in'))

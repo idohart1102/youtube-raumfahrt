@@ -17,6 +17,7 @@ import {OTonSub} from './components/OTonSub';
 import {Quote} from './components/Quote';
 import {Sources} from './components/Sources';
 import {LogoBug} from './components/LogoBug'; // [logo]
+import {UnifyLayer, resolveUnify} from './components/Unify'; // [optin]
 
 export const CHAPTER_TITLE_DUR = 3.2;
 // người đọc lời phim vô danh (Off-Sprecher): không hiện tên dưới phụ đề (rà "khuôn mẫu" 2026-12-06, M1)
@@ -145,6 +146,7 @@ export const Episode: React.FC<EpisodeProps> = (ep) => {
           })()
         : null}
 
+      {ep.unify || scene?.unify ? <UnifyLayer cfg={resolveUnify(ep.unify, scene)} seed={scene ? frame - F(scene.start) : 0} /> : null /* [optin] lớp phủ đồng bộ sa bàn, trên cảnh + thẻ + nhãn, dưới logo */}
       {ep.logo && skin.logo ? <LogoBug plan={ep.logo} cfg={skin.logo} /> : null /* [logo] logo góc phải trên, dưới lớp hạt phim */}
       {/* minh họa không hạt phim (craft-playbook.md B.4: rõ là đồ họa, không giả phim thật) */}
       {/* hình hiện đại (nguồn từ 1990) và mô phỏng: không hạt phim (Fable 5.2 SỬA M5) */}
