@@ -9,7 +9,7 @@ step: 4b-ke-hoach
 can_sep: false
 can_sep_reason: ''
 duration_s: 1304.766667
-video_ratio: 0.52
+video_ratio: 0.517
 ai_images:
   ki: 0
   illustration: 0
@@ -31,7 +31,7 @@ purge_at: ''
 channel: ''
 published: ''
 core_ver: 00253c205a35
-updated: '2026-12-07T05:11:22'
+updated: '2026-12-07T05:15:42'
 est_minutes: 22.3
 title_approved: 'Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte'
 title_approved_by: Sếp, 2026-12-06, qua MrBeast (msg_ed61e5a8e620), episodes/E005_apollo11-landung/promise.md
@@ -48,6 +48,6 @@ floor_override:
     đúng nghĩa; không dùng phim sai nghĩa); core chỉ nhận sàn đoạn từ 0,5 nên ghi 0,50 (chặt hơn mức Sếp duyệt)'
   set: '2026-12-06T23:08:52'
 voice_match: 0.9834
-real_ratio: 0.582
+real_ratio: 0.579
 still_ratio: 0.062
 thumb_choice: 2 phương án, Sếp chọn khi đăng

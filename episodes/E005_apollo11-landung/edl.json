@@ -1188,6 +1188,24 @@
    "illus_reason": "Đèn PROG và mã 1202 trên DSKY thật tách nền; cửa sổ lúc này hướng lên trời"
   },
   {
+   "id": "s063",
+   "at": "ch02_10",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F01",
+   "in": 1967.2,
+   "speed": 0.5
+  },
+  {
+   "id": "s064",
+   "at": "ch02_10+5.00",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F01",
+   "in": 1975.2,
+   "speed": 0.5
+  },
+  {
    "at": "ch02_11",
    "kind": "illus",
    "illus": {
@@ -4337,31 +4355,47 @@
    "in": 1174.12
   },
   {
+   "id": "s277",
    "at": "ch09_4+15.00",
-   "kind": "clip",
    "year": 1969,
-   "id": "s233",
-   "src": "F07",
-   "in": 59.95,
-   "stand_in": "Mission Control der Apollo-Ära (NASA-Film), nicht der Moment selbst"
-  },
-  {
-   "id": "s276",
-   "at": "ch09_5",
-   "year": 1969,
-   "kind": "clip",
-   "src": "F07",
-   "stand_in": "Kontrollzentrum der Apollo-Ära (NASA-Film), nicht der Nebenraum an diesem Tag",
-   "in": 213.4
-  },
-  {
-   "id": "s234b",
-   "at": "ch09_5+5.00",
-   "year": 1969,
-   "kind": "clip",
-   "src": "F07",
-   "stand_in": "Kontrollzentrum der Apollo-Ära (NASA-Film), nicht der Nebenraum an diesem Tag",
-   "in": 218.35
+   "kind": "illus",
+   "illus_method": "b",
+   "illus_reason": "Phòng bên cạnh có băng ghi riêng (F36): minh họa cách điệu nét vẽ từ ảnh MOCR thật I30; không có ảnh phòng sau",
+   "illus": {
+    "method": "b",
+    "layers": [
+     {
+      "img": "sab-mocr-stil",
+      "x": 0.5,
+      "y": 0.62,
+      "w": 1.0,
+      "h": 1.618,
+      "depth": 0,
+      "role": "bg"
+     }
+    ],
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 160,
+      "text": "LYNN DUNSEITH",
+      "at": "ch09_5:Dunseith",
+      "size": 48,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.08
+     }
+    }
+   }
   },
   {
    "id": "s255",
