@@ -451,3 +451,5 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T16:25:05 chốt khi Sếp chưa chọn thumbnail: phần thumbnail chưa giao kho tới khi Sếp chọn (status.py thumb-choice)
 - 2026-12-06T16:25:05 Opus chốt: đủ cổng, Điều 9 đạt, khóa bản cuối 7e12a6fd2ec1c424
 - 2026-12-06T17:31:45 thumbnail: thay 2 phương án trình Sếp (luật v5.2 phép thử 1 giây, worker thumbnail CTR nhánh bonefish, MrBeast giao): P1c-1450km.jpg và PA2n-maunaloa-hiro.jpg chuyển sang goi-dang/thumb-nhap/ với rejected; PA1-atombombe-400km.jpg (bonefish mau-1d, nền F02 giây 1354 USAF PD) và PA2-atombombe-strahlung.jpg (bonefish mau-2c, nền F11 giây 44 NASA Goddard PD) vào goi-dang/thumb/
+- 2026-12-06T17:42:02 thumb_check.md: 2 dòng LOẠI của PA1-atombombe-400km và PA2-atombombe-strahlung đánh dấu HỦY (giữ dòng): GPT LOẠI chỉ vì câu dặn chế độ thumb đọc thành không có chữ (sổ lỗi 69); MrBeast quyết sửa câu dặn (main bc74eda, E002 nhận riêng gpt_review.py) và chấm lại
+- 2026-12-06T17:42:35 thumbnail: trình Sếp 2 phương án (P1 PA1-atombombe-400km.jpg vidIQ 94, khuyên; P2 PA2-atombombe-strahlung.jpg vidIQ 81); chờ Sếp chọn, thumbnail chưa giao kho

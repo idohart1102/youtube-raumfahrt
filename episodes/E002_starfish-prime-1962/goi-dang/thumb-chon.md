@@ -2,16 +2,16 @@
 
 Trình trên item của tập (Needs you). Phương án 1 là bản MrBeast khuyên. Thumbnail chưa giao kho tới khi Sếp chọn.
 
-## Phương án 1 (khuyên): `P1c-1450km.jpg`
-- Ảnh: `goi-dang/thumb/P1c-1450km.jpg`
-- Chữ trên ảnh (nghĩa tiếng Việt): 1.450 KM / ZU SEHEN (nhìn thấy được từ cách 1.450 km); nhãn 8. JULI 1962 · 23 UHR HAWAII (8/7/1962, 23 giờ Hawaii)
-- Điểm vidIQ: 87
-- Lý do: vidIQ 87 cao nhất, Carbon 91; quả cầu lửa thật của chính vụ Starfish (cùng đoạn hook mở video); nền trải toàn khung, lớp tối chuyển mượt (sửa mép dọc cứng của bản P1b theo nhận xét Sếp); con số khoảng cách bổ sung cho tiêu đề
+## Phương án 1 (khuyên): `PA1-atombombe-400km.jpg`
+- Ảnh: `goi-dang/thumb/PA1-atombombe-400km.jpg`
+- Chữ trên ảnh (nghĩa tiếng Việt): ATOMBOMBE / 400 KM HOCH (bom nguyên tử / cao 400 km)
+- Điểm vidIQ: 94
+- Lý do: vidIQ 94, Carbon 91, GPT ĐẠT; qua phép thử 1 giây (luật v5.2): phim thật năm 1962 tên lửa Thor rời bệ ban đêm, chữ 4 từ đọc tức thì; con số 400 km nằm trong 60 giây đầu
 
-## Phương án 2: `PA2n-maunaloa-hiro.jpg`
-- Ảnh: `goi-dang/thumb/PA2n-maunaloa-hiro.jpg`
-- Chữ trên ảnh (nghĩa tiếng Việt): 90× / HIROSHIMA (gấp 90 lần Hiroshima); nhãn 8. JULI 1962 · 23 UHR (8/7/1962, 23 giờ)
-- Điểm vidIQ: 80
-- Lý do: khác hướng rõ: toàn cảnh vòm sáng bùng sau sườn núi Mauna Loa nhìn từ mặt đất Hawaii (thay cận cảnh quả cầu lửa), cảm xúc kinh ngạc về sức mạnh thay vì khoảng cách, con số đương lượng 90 lần Hiroshima; vidIQ 80, Carbon 84
+## Phương án 2: `PA2-atombombe-strahlung.jpg`
+- Ảnh: `goi-dang/thumb/PA2-atombombe-strahlung.jpg`
+- Chữ trên ảnh (nghĩa tiếng Việt): ATOMBOMBE / STRAHLUNG UM DIE ERDE (bom nguyên tử / bức xạ quanh Trái Đất)
+- Điểm vidIQ: 81
+- Lý do: khác hướng rõ: hệ quả thay vì khoảnh khắc phóng, đồ họa NASA vành đai bức xạ quanh Trái Đất thay vì phim thật; vidIQ 81, Carbon 85, GPT ĐẠT
 
 Ảnh ghép 2 phương án: `goi-dang/thumb-chon.jpg`

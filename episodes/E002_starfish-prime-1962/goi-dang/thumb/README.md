@@ -11,3 +11,11 @@ Trình Sếp 2026-12-06 qua MrBeast (`status.py thumb-offer`, `goi-dang/thumb-ch
 - Không chữ/nhãn AI, không ảnh AI, không logo.
 - Sau khi Sếp chọn: `status.py thumb-choice E002 --pick 1|2|both`, rồi prune (xóa bản không chọn + nháp rejected), chốt lại, giao thumbnail vào kho.
 - 2026-12-06: P1b (mép dọc cứng, Sếp nhận xét) thay bằng P1c: nền trải toàn khung, lớp tối chuyển mượt; trình lại Sếp; kho Drive ghi đè E002_thumb_PA1-1450km-zu-sehen.jpg (giữ tên). Carbon v8 ĐẠT 88 cho cặp.
+
+## Lần trình 3 (2026-12-06 tối, luật v5.2 phép thử 1 giây) — bộ hiện hành
+| PA | File | Chữ (nghĩa) | Nền (giấy phép) | vidIQ | Carbon v9 | GPT |
+|---|---|---|---|---|---|---|
+| **1 (khuyên)** | `PA1-atombombe-400km.jpg` | „ATOMBOMBE / 400 KM HOCH“ (bom nguyên tử / cao 400 km) | F02 giây 1354, USAF 1962, gemeinfrei | 94 | 91 | ĐẠT |
+| 2 | `PA2-atombombe-strahlung.jpg` | „ATOMBOMBE / STRAHLUNG UM DIE ERDE“ (bom nguyên tử / bức xạ quanh Trái Đất) | F11 giây 44, NASA Goddard SVS, gemeinfrei | 81 | 85 | ĐẠT |
+
+- P1c và PA2n (bảng trên) đã chuyển sang `thumb-nhap/` (rejected). Trên Drive, deliver.py thumb sẽ đặt tên `E002_thumb_PA1-atombombe-400km.jpg`, `E002_thumb_PA2-atombombe-strahlung.jpg`.

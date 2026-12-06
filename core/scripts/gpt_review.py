@@ -178,6 +178,28 @@ def do_sheet(a, ep):
     print(out.read_text(encoding='utf-8')[:3000])
 
 
+# Câu dặn chế độ thumbnail (sổ lỗi 69, MrBeast 2026-12-06): câu cũ "(luật kênh: không có chữ hay nhãn báo AI trên thumbnail)" bị đọc
+# thành "không có chữ", GPT LOẠI thumbnail E002 v5.2 chỉ vì chữ tiêu đề. Chữ hook của kênh là hợp lệ; chỉ cấm chữ/nhãn báo AI.
+THUMB_RULE = ('(luật kênh: KHÔNG được có chữ hay nhãn báo đây là ảnh AI hay nội dung AI, ví dụ "KI", "KI-generiert", "AI image"; '
+              'chữ tiêu đề/hook của kênh in trên thumbnail, ví dụ "ATOMBOMBE / 400 KM HOCH", là bình thường và HỢP LỆ, không được trừ điểm '
+              'hay LOẠI vì có chữ).')
+
+
+def asset_prompt(ep, v: dict, thumb: bool, R: str) -> str:
+    """Câu dặn GPT 6.2 sol cho một ảnh AI (asset) hoặc thumbnail (thumb)."""
+    return ('Bạn là người duyệt ảnh độc lập (GPT 6.2 sol) cho phim tài liệu lịch sử vũ trụ dựng từ tư liệu thật. '
+                  + (f'Ảnh đầu là THUMBNAIL của video {THUMB_RULE} ' if thumb else
+                     'Ảnh ĐẦU TIÊN là ảnh AI cần duyệt; các ảnh sau là ảnh tham chiếu thật (ground truth). ')
+                  + f"Loại: {v.get('kind')}; năm của cảnh: {v.get('year', '?')}; mô tả: {str(v.get('prompt', ''))[:1200]}\n\n"
+                  f'LUẬT:\n{R}\n\nCÁCH LÀM: (1) liệt kê mọi vật nhìn thấy; (2) với từng vật hỏi: có đúng thời đại và đúng tham chiếu '
+                  'không, có bịa chi tiết không; (3) có gương mặt nhận diện được của người thật, chữ rác, logo, watermark không; '
+                  '(4) looks_photo = ảnh có dễ bị nhầm là ảnh chụp thật không. '
+                  + ('' if thumb else ('Nhãn "KI-Illustration" do khung dựng gắn lúc render (chỉ tập E001): KHÔNG trừ điểm vì ảnh chưa có nhãn. ' if rz.ai_label_legacy(ep) else 'Từ E002 trên hình KHÔNG có nhãn báo AI (hiến pháp 4.8): không đòi nhãn, ảnh có chữ báo AI là lỗi. ')
+                     + '(5) Nếu ảnh AI gần như chép lại một ảnh tham chiếu thật (cùng góc, cùng bố cục, cùng vật): LOẠI, ghi '
+                     '"dùng thẳng ảnh thật thay ảnh AI" (luật tư liệu trước). ')
+                  + 'LOẠI khi chắc chắn sai. note tiếng Việt, ngắn, kèm cách sửa prompt.')
+
+
 def do_asset(a, ep, thumb=False):
     if thumb:
         items = {p.stem: {'kind': 'thumbnail', 'file': p} for p in rz.thumbs(ep)}
@@ -194,17 +216,7 @@ def do_asset(a, ep, thumb=False):
     def one(kv):
         k, v = kv
         refs = [ep / r for r in v.get('refs', []) if (ep / r).exists()][:4]
-        prompt = ('Bạn là người duyệt ảnh độc lập (GPT 6.2 sol) cho phim tài liệu lịch sử vũ trụ dựng từ tư liệu thật. '
-                  + ('Ảnh đầu là THUMBNAIL của video (luật kênh: không có chữ hay nhãn báo AI trên thumbnail). ' if thumb else
-                     'Ảnh ĐẦU TIÊN là ảnh AI cần duyệt; các ảnh sau là ảnh tham chiếu thật (ground truth). ')
-                  + f"Loại: {v.get('kind')}; năm của cảnh: {v.get('year', '?')}; mô tả: {str(v.get('prompt', ''))[:1200]}\n\n"
-                  f'LUẬT:\n{R}\n\nCÁCH LÀM: (1) liệt kê mọi vật nhìn thấy; (2) với từng vật hỏi: có đúng thời đại và đúng tham chiếu '
-                  'không, có bịa chi tiết không; (3) có gương mặt nhận diện được của người thật, chữ rác, logo, watermark không; '
-                  '(4) looks_photo = ảnh có dễ bị nhầm là ảnh chụp thật không. '
-                  + ('' if thumb else ('Nhãn "KI-Illustration" do khung dựng gắn lúc render (chỉ tập E001): KHÔNG trừ điểm vì ảnh chưa có nhãn. ' if rz.ai_label_legacy(ep) else 'Từ E002 trên hình KHÔNG có nhãn báo AI (hiến pháp 4.8): không đòi nhãn, ảnh có chữ báo AI là lỗi. ')
-                     + '(5) Nếu ảnh AI gần như chép lại một ảnh tham chiếu thật (cùng góc, cùng bố cục, cùng vật): LOẠI, ghi '
-                     '"dùng thẳng ảnh thật thay ảnh AI" (luật tư liệu trước). ')
-                  + 'LOẠI khi chắc chắn sai. note tiếng Việt, ngắn, kèm cách sửa prompt.')
+        prompt = asset_prompt(ep, v, thumb, R)
         try:
             return k, v, codex(prompt, [v['file'], *refs], SCHEMA_ASSET)
         except Exception as e:  # noqa: BLE001

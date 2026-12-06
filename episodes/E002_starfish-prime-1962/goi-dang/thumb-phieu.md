@@ -47,3 +47,27 @@ Chấm vidIQ: `videoId` gắn ảnh `fQi31mhnGpg` cho mọi phương án. Dữ k
 - **Phương án 2: `PA2n-maunaloa-hiro.jpg`**: „90×“ / „HIROSHIMA“ (gấp 90 lần Hiroshima; lời giây 42-45, facts F36), nhãn „8. JULI 1962 · 23 UHR“ (lời giây 1-7). Bố cục C. Khác P1b: toàn cảnh nhìn từ mặt đất Hawaii thay cận cảnh quả cầu lửa; cảm xúc kinh ngạc về sức mạnh thay vì khoảng cách. Bước 5: 12/12 ĐẠT (nền ảnh thật PD có trong video, chữ trắng + xanh băng, không logo, không AI, không credit, chữ ≥ 110 px, góc dưới phải không chữ).
 - Cổng: GPT ĐẠT cả 2; Carbon v7 ĐẠT 86 (P1b 88, PA2n 84); vidIQ P1b 86, PA2n 80 (cùng videoId fQi31mhnGpg). Credit vidIQ dùng tổng cộng khoảng 75.
 - Đã trình: `status.py thumb-offer` (qa/thumb_choice.json, goi-dang/thumb-chon.md, thumb-chon.jpg). Chờ Sếp chọn.
+
+## 8. Lần trình 3 (2026-12-06 tối): luật v5.2 phép thử 1 giây (worker thumbnail CTR nhánh bonefish, MrBeast giao)
+- **PA1** `goi-dang/thumb/PA1-atombombe-400km.jpg` (bonefish `mau-1d`): „ATOMBOMBE / 400 KM HOCH“ (bom nguyên tử / cao 400 km). Nền F02 giây 1354 (USAF „Participation in Operation Dominic“, PD): Thor rời bệ ban đêm trong chuỗi phóng của Dominic, cảnh video dùng ở s057. vidIQ 94.
+- **PA2** `goi-dang/thumb/PA2-atombombe-strahlung.jpg` (bonefish `mau-2c`): „ATOMBOMBE / STRAHLUNG UM DIE ERDE“ (bom nguyên tử / bức xạ quanh Trái Đất). Nền F11 giây 44 (NASA Goddard SVS, PD), đồ họa vành đai bức xạ, cảnh video dùng ở ch04-ch06. vidIQ 81. Khác hướng PA1: hệ quả (bức xạ quanh Trái Đất, đồ họa) thay vì khoảnh khắc phóng (phim thật).
+- Thay P1c và PA2n (sang thumb-nhap, rejected, log).
+
+| # | Kiểm (skill tao-thumbnail mục 5, 14 dòng) | PA1 | PA2 |
+|---|---|---|---|
+| 1 | Nhận diện Raumzeugen: Barlow Condensed ExtraBold, trắng + xanh băng, không cam/vàng chữ | ĐẠT | ĐẠT |
+| 2 | Không logo | ĐẠT | ĐẠT |
+| 3 | Thứ tự nền: tư liệu thật / đồ họa NASA có giấy phép, đúng vật | ĐẠT (phim USAF 1962) | ĐẠT (đồ họa NASA, rõ là đồ họa) |
+| 4 | Ảnh AI / 9router / refine | không có | không có |
+| 5 | Không nhãn AI, không Symbolbild | ĐẠT | ĐẠT |
+| 6 | Không chữ nguồn/credit | ĐẠT | ĐẠT |
+| 7 | Không giả mạo người thật | ĐẠT (không người) | ĐẠT (không người) |
+| 8 | Giấy phép có dòng trong footage.yaml (F02, F11) | ĐẠT | ĐẠT |
+| 9 | Không hứa điều video không có (400 km: facts F02; vành đai bức xạ nhân tạo: F22) | ĐẠT | ĐẠT |
+| 10 | Không chép kênh khác | ĐẠT | ĐẠT |
+| 11 | Đề nhạy cảm | không áp | không áp |
+| 12 | Kỹ thuật: 1280×720, < 2 MB, chữ ≥ 110 px, thử 168×94 và trắng đen; biến thể khác E001 (A) | ĐẠT (C) | ĐẠT (C) |
+| 13 | Con số móc trong 60 giây đầu (400 km: lời giây 52-54) | ĐẠT | không có số |
+| 14 | Ảnh nền đúng thời điểm/sự vật chữ nói tới | ĐẠT (phóng Thor 1962 cho „400 km hoch“, không khẳng định một lần phóng cụ thể) | ĐẠT (đồ họa vành đai bức xạ cho „Strahlung um die Erde“; đồ họa hiện đại, không giả ảnh) |
+
+- Cổng: GPT 6.2 sol lần 1 LOẠI cả 2 chỉ vì hiểu câu dặn thành „không có chữ“ (sổ lỗi 69); MrBeast quyết sửa câu dặn trên main (bc74eda), E002 nhận riêng gpt_review.py; chấm lại ĐẠT cả 2. Carbon v9 ĐẠT 88, 0 lỗi nặng (PA1 91, PA2 85). vidIQ 94 / 81 (status.py vidiq).
