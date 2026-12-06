@@ -8,6 +8,9 @@ Ghi:
   build/cuts.json         danh sách cắt clip cho prep_assets.py
   goi-dang/de.srt         phụ đề CC tiếng Đức (lời đọc + phụ đề tiếng gốc)
   goi-dang/chapters.txt   mốc chương cho mô tả video
+  build/scene_ids.json    id cảnh đã từng dùng (không cấp lại)
+Id cảnh ổn định (scene_ids.py, sổ lỗi 74): cảnh không đổi giữ id của lần dựng trước dù edl.json sinh lại đánh số khác;
+id đổi thì edl.json được ghi lại với id ổn định. --raw-ids: dùng id như edl.json (hành vi cũ).
 
 Cú pháp mốc "at" trong edl.json:
   "ch01_2:Knall"        đầu từ đầu tiên trong đoạn ch01_2 bắt đầu bằng "Knall" (không phân biệt hoa thường)
@@ -26,6 +29,7 @@ import sys
 
 import logo
 import rz
+import scene_ids
 
 T = rz.CFG['timeline']
 FPS = rz.CFG['render']['fps']
@@ -242,6 +246,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('episode')
     ap.add_argument('--accept-segments', action='store_true', help='đã soát lại mốc sau khi đoạn giọng đổi số')
+    ap.add_argument('--raw-ids', action='store_true', help='dùng id như edl.json, không ghép id ổn định với lần dựng trước')
     a = ap.parse_args()
     ep = rz.episode_dir(a.episode)
     rz.guard(ep)
@@ -363,6 +368,16 @@ def main():
     for s in scenes:
         if not s['ch']:
             s['ch'] = [c for c in chs if c['start'] <= s['start'] + 0.01][-1]['id'] if any(c['start'] <= s['start'] + 0.01 for c in chs) else chs[0]['id']
+
+    # id cảnh ổn định (sổ lỗi 74): cảnh không đổi giữ id của lần dựng trước, nên giữ duyệt ảnh ghép và lượt trượt
+    ren, kept, fresh = scene_ids.stabilize(ep, plan, scenes, cuts, keep_raw=a.raw_ids)
+    if ren:
+        rz.save_json(ep / 'edl.json', plan)
+        print(f'id ổn định: {len(ren)} cảnh đổi id trong edl.json theo lần dựng trước: '
+              + ', '.join(f'{k}→{v}' for k, v in list(ren.items())[:40]) + (' …' if len(ren) > 40 else ''))
+    if kept:
+        print(f'id ổn định: giữ {kept} cảnh của lần dựng trước, {fresh} cảnh mới hoặc không ghép được')
+    scene_ids.save_seen(ep, scenes)
 
     cards = [{**{k: v for k, v in c.items() if k != 'at'}, 'at': A(c['at'], 'card')} for c in plan.get('cards', [])]
     quotes = [{**{k: v for k, v in q.items() if k != 'at'}, 'start': A(q['at'], 'quote')} for q in plan.get('quotes', [])]
