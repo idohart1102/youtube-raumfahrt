@@ -1,0 +1,63 @@
+# Báo cáo kiểm kịch bản (`qc-script`) — Tập E003
+
+## 1. Đánh giá theo 7 mục (`docs/qc-checklist.md` — Kịch bản)
+
+| Mục | Điểm tối đa | Điểm đạt | Nhận xét ngắn |
+|---|---:|---:|---|
+| 1. Dữ kiện khớp `facts.md`, không câu nào thiếu căn cứ | 20 | 13 | Phần lớn dữ kiện lõi khớp, nhưng còn 1 lỗi sai kích thước thiết bị (`Schubladengröße`), con số tiền `Milliarden` (nhiều tỷ) thiếu căn cứ trong `facts.md` và ngược cảnh báo `promise.md`, số `fast zwölf Meter` (gần 12 m) lệch F38 (12,1 m), và nhiều chi tiết nhỏ chưa có dòng trong `facts.md`. |
+| 2. Lời hứa tiêu đề trả trước mốc 75%; con số tiêu đề có trong 60 giây đầu | 15 | 12 | `2,2 Mikrometer` và `1,3 Millimeter` nằm trong 60 giây đầu; lời hứa tiêu đề (vì sao mù vì 2 µm) trả ở ch02 (~24%–35%), cơ chế sửa (COSTAR) trả ở ch04 (~43%–58%). Tuy nhiên: lời giải thích cụ thể `15%` thay vì `70%` rơi vào cuối ch01 (~3:15) thay vì trước 2:00 như `promise.md` cam kết (ảnh hưởng vị trí sa bàn trước 2:00); mốc `1990` hơi quá giây 60; EVA-4 lắp COSTAR ở ~76%–79%. |
+| 3. Cấu trúc: mở giữa cảnh, thang câu hỏi, cú rẽ, không lặp chương | 20 | 17 | Mở giữa cảnh EVA-2 rất cuốn, cú rẽ rõ, các móc cài trước – trả sau (cánh pin, cặp kính, gương Kodak, Nancy Grace Roman) mượt, không lặp chương. Trừ nhẹ: cả bài chỉ có 1 câu hỏi trực tiếp (`Wie kann so etwas passieren?`), chỗ nối `auf der Startrampe ... 1990` → `Am nächsten Tag` ở ch01 bị khựng mạch thời gian, ghi chú đầu file đánh số ch00–ch07 trong khi kịch bản có ch08. |
+| 4. Đạo đức: tôn trọng người chết; phê phán khi dính Quốc xã | 10 | 10 | Challenger chỉ nhắc 1 câu chừng mực, không mô tả thương vong hay băng tử nạn; không có yếu tố Quốc xã. |
+| 5. Tiếng Đức tự nhiên, đọc thành tiếng trôi chảy | 20 | 15 | Văn phong phim tài liệu DACH rất gọn, nhịp đọc tốt. Trừ do lỗi sai nghĩa từ nặng (`Sternbildern` = chòm sao, thay vì ảnh sao), thiếu tân ngữ ở `vergleichen sie mit`, từ `heute` (hôm nay) dùng cho mốc 1993 gây hiểu nhầm Nicollier nay vẫn bay cho ESA, và vài chỗ câu từ/dấu phẩy cần gọt. |
+| 6. Điều mới so với video tiếng Đức cùng đề | 10 | 9 | Đủ hầu hết điểm mới và góc DACH trong `brief.md` (mảng sơn bong 1,3 mm, phép thử phụ bị gạt, gương dự phòng Kodak, COSTAR từ vòi sen khách sạn ở Đức, Claude Nicollier, Dornier Friedrichshafen, ESA 15%, nối Roman 2026). Chỉ thiếu chi tiết Oberth 1923 so với `brief.md`. |
+| 7. Minh bạch AI: lời đọc không có câu nào báo AI (từ E002) | 5 | 5 | Không có bất kỳ câu hay từ nào nhắc AI, giọng tổng hợp hay ảnh AI. |
+| **Tổng** | **100** | **81** | Kịch bản có nền rất tốt nhưng còn **3 lỗi nặng** cần sửa trước khi chạy TTS. |
+
+### Đối chiếu câu trả lời hứa (`promise.md`)
+- **Con số tiêu đề trong 60 giây đầu**: ch00 — *„Sein Rand ist um 2,2 Mikrometer zu flach geschliffen.“* (Mép gương bị mài phẳng hơn 2,2 micromet — ước ~giây 35–45).
+- **Trả lời hứa tiêu đề ("vì sao mù vì 2 micromet", trước mốc 75%)**: ch02 (~28%–35%) — *„Doch an der Kappe war ein winziges Stück Farbe abgeplatzt. Der Laser traf die Kappe statt der Stange. Die Linse landete 1,3 Millimeter zu weit weg.“* (Nhưng ở nắp có một mảnh sơn nhỏ bong ra. Tia laser chiếu vào nắp thay vì thanh đo. Thấu kính nằm lệch xa 1,3 milimet.)
+- **Trả lời câu hỏi treo ("làm sao sửa kính đang bay ở 600 km", trước mốc 75%)**: ch04 (~50%–56%) — *„Kleine Spiegel an Armen, die zusammengeklappt in einen Kasten passen. Im Teleskop fahren sie aus und schieben sich genau vor die Instrumente. Daraus wird COSTAR, ein Kasten etwa so groß wie eine Telefonzelle.“* (Những chiếc gương nhỏ gắn trên tay đòn gập gọn trong một chiếc hộp... thành COSTAR, cỡ một bốt điện thoại.) *(Lưu ý: riêng cảnh thực hiện EVA-4 lắp COSTAR nằm ở ch06, khoảng 76%–79% tổng số chữ).*
+- **Điểm chưa đạt theo bảng 4 `promise.md`**: phần giải thích `"blind"` bằng số `70%` vs `15%` nằm ở cuối ch01 (~phút 3:15), trễ hơn cam kết **trước 2:00** (và kéo theo nguy cơ cảnh sa bàn cầu sai trước 2:00 thiếu lời thuyết minh đi kèm). Nên cân nhắc đưa 2 câu giải thích cầu sai ngắn gọn (`70%` vs `15%`) lên trước 2:00 hoặc chốt lại bố cục sa bàn.
+
+---
+
+## 2. Bảng chi tiết các lỗi cần sửa
+
+| Dòng/câu | Mức | Lỗi | Sửa thành (tiếng Đức) |
+|---|---|---|---|
+| ch03: *„Mit Griffen, Fußhalterungen und Geräten in Schubladengröße, die man herausziehen und austauschen kann.“* | **Nặng** | **Sai sự thật về kích thước & tự mâu thuẫn**: thiết bị của Hubble không có „Schubladengröße“ (kích cỡ ngăn kéo) — WFPC2 nặng 280 kg, COSTAR nặng 290 kg và chính ch04 mô tả *„so groß wie eine Telefonzelle“* (to cỡ bốt điện thoại). Ý đúng là dạng mô-đun rút ra như ngăn kéo (F23). | *„Mit Griffen, Fußhalterungen und Modulen, die man wie Schubladen herausziehen und austauschen kann.“* |
+| ch03: *„Ein Projekt, das Milliarden Dollar gekostet hat, sieht unscharf.“* và *„Ein Teleskop für Milliarden scheint verloren, nach wenigen Monaten im All.“* | **Nặng** | **Con số thiếu căn cứ trong `facts.md` & không an toàn**: `facts.md` không có dòng nào về chi phí; `promise.md` mục 5 cảnh báo mâu thuẫn 1,5 vs 2,5 tỷ USD. Dùng số nhiều „Milliarden“ (nhiều tỷ) khi mốc phóng 1990 thường ghi ~1,5 tỷ USD dễ sai lệch. | Bổ sung nguồn 1,5 tỷ USD vào `facts.md` rồi sửa thành: *„Ein Projekt für über eine Milliarde Dollar sieht unscharf.“* và *„Ein Milliardenprojekt scheint verloren, nach wenigen Monaten im All.“* (hoặc bỏ con số tiền: *„Das teuerste Teleskop seiner Zeit…“*). |
+| ch04: *„Fachleute rechnen ihn aus den unscharfen Sternbildern zurück.“* | **Nặng** | **Sai nghĩa từ vựng tiếng Đức & khoa học**: „Sternbilder“ nghĩa là **chòm sao** (constellation), không phải „ảnh chụp ngôi sao“. Người Đức nghe „chòm sao bị mờ“ sẽ bị vấp ngay ở câu kỹ thuật then chốt. | *„Fachleute rechnen ihn aus den unscharfen Sternaufnahmen zurück.“* |
+| ch00: *„…hält einen Solarflügel fest, fast zwölf Meter lang.“* | Nhẹ | **Lệch hướng làm tròn so với F38**: F38 ghi `12,1 × 2,5 m` (hơn 12 m), nhưng „fast zwölf Meter“ nghĩa là chưa tới 12 m. | *„…hält einen Solarflügel fest, über zwölf Meter lang.“* (hoặc *„rund zwölf Meter lang“*) |
+| ch00: *„Dezember 1993, knapp 600 Kilometer über der Erde.“* | Nhẹ | **Thiếu dòng căn cứ trong `facts.md`**: `facts.md` chỉ có F08b (613–615 km năm 1990), chưa có độ cao quỹ đạo năm 1993 (~590 km). | Giữ câu và bổ sung độ cao STS-61 vào `facts.md`, hoặc sửa thành *„rund 600 Kilometer über der Erde.“* |
+| ch01: *„24. April 1990, Cape Canaveral in Florida.“* | Nhẹ | **Lệch địa điểm với F08**: F08 ghi Kennedy Space Center (tàu con thoi phóng từ KSC, không phải bãi Cape Canaveral Space Force Station). | *„24. April 1990, Kennedy Space Center in Florida.“* |
+| ch01: *„Als Hubble endlich auf der Startrampe steht, ist es 1990. / Am nächsten Tag hebt der Roboterarm Hubble aus der Ladebucht.“* | Nhẹ | **Khựng mạch thời gian**: đặt „Am nächsten Tag“ ngay sau câu Hubble đứng trên bệ phóng dễ gây hiểu nhầm ngày hôm sau ngày đứng trên bệ phóng (bỏ quên vụ phóng đã kể ở đoạn đầu). | *„Am Tag nach dem Start hebt der Roboterarm Hubble aus der Ladebucht.“* |
+| ch01: *„Zwei Astronauten legen schon ihre Raumanzüge an, um notfalls hinauszugehen.“* | Nhẹ | **Chi tiết cụ thể hơn `facts.md`**: F09b chỉ ghi „chuẩn bị EVA dự phòng“, chưa ghi chi tiết mặc đồ. | Bổ sung vào F09b nguồn về việc chuẩn bị/mặc đồ EVA của Sullivan & McCandless, hoặc sửa thành *„Zwei Astronauten machen sich schon für einen Notfall-Ausstieg bereit.“* |
+| ch01: *„Aber die schwachen, fernen Galaxien, für die Hubble gebaut wurde, versinken im Nebel.“* | Nhẹ | **Dễ trùng thuật ngữ thiên văn**: „Nebel“ vừa là sương mù vừa là tinh vân (nebula). Ngoài ra toàn đoạn giải thích `70%` vs `15%` nằm ở phút ~3:15, trễ hơn cam kết `< 2:00` ở `promise.md`. | *„Aber die schwachen, fernen Galaxien, für die Hubble gebaut wurde, gehen im Lichthof unter.“* (và cân nhắc đưa đoạn giải thích `70%` vs `15%` lên trước 2:00). |
+| ch02: *„Ist der Spiegel perfekt, zeigt das Gerät ein sauberes Muster aus geraden Linien.“* / *„Das Gerät zeigte saubere Linien…“* | Nhẹ | **Thiếu căn cứ trong `facts.md`**: F02–F03 không đề cập chi tiết giao thoa kế đường thẳng (đúng vật lý nhưng chưa có dòng trong `facts.md`). | Bổ sung cơ chế giao thoa kế đường thẳng của RNC vào F02/F03 trong `facts.md`, hoặc diễn đạt chung: *„…zeigt das Gerät ein sauberes Lichtmuster.“* |
+| ch02: *„Zwei einfachere Prüfgeräte zeigten schon damals eine Abweichung.“* | Nhẹ | **Thiếu căn cứ cho số „Zwei“**: F05 chỉ ghi „Các phép thử phụ (refractive null corrector, phép đo khác)“, không chốt số 2 thiết bị. | Bổ sung nguồn số lượng cụ thể vào F05, hoặc sửa thành: *„Andere, einfachere Prüfgeräte zeigten schon damals eine Abweichung.“* |
+| ch03: *„Late-Night-Shows machen sich lustig.“* | Nhẹ | **Thiếu căn cứ trong `facts.md`**: không có dòng nào nhắc các chương trình đêm khuya (chỉ có F20 và F21). | Bổ sung nguồn vào `facts.md` hoặc bỏ câu này. |
+| ch03: *„Astronomen versuchen, die Bilder am Computer nachzuschärfen. Bei hellen Objekten hilft das.“* | Nhẹ | **Thiếu căn cứ trong `facts.md`**: F14 không đề cập xử lý ảnh khử nhòe (deconvolution) trên máy tính. | Bổ sung dữ kiện khử nhòe bằng máy tính vào F14 trong `facts.md`. |
+| ch04: *„Dann vergleichen sie mit dem alten Messgerät, das noch in der Fabrik steht.“* | Nhẹ | **Ngữ pháp tiếng Đức**: `vergleichen` cần tân ngữ trực tiếp (Akkusativ). | *„Dann vergleichen sie das Ergebnis mit dem alten Messgerät, das noch in der Fabrik steht.“* |
+| ch05: *„Er war Pilot bei der Schweizer Luftwaffe, heute fliegt er für die ESA.“* | Nhẹ | **Xung đột mốc thời gian**: „heute“ (hôm nay) dễ bị hiểu nhầm là năm 2026 (Nicollier sinh 1944 đã nghỉ hưu), trong khi ch07–ch08 dùng „heute“ cho hiện tại 2026. | *„Er war Pilot bei der Schweizer Luftwaffe, jetzt fliegt er für die ESA.“* (hoặc *„und fliegt nun für die ESA.“*) |
+| ch06: *„Dann schiebt sie COSTAR an seine Stelle, rund 290 Kilogramm, auf der Erde.“* | Nhẹ | **Ngắt dấu phẩy vụn**: dễ làm TTS ngắt nhịp gượng trước „auf der Erde“. | *„Dann schiebt sie COSTAR an seine Stelle – auf der Erde rund 290 Kilogramm schwer.“* |
+| ch06: *„Am Ende stehen 35 Stunden und 28 Minuten draußen, damals ein Rekord.“* | Nhẹ | **Khẩu ngữ hơi cụt** so với văn phong phim tài liệu. | *„Am Ende kommen 35 Stunden und 28 Minuten draußen zusammen, damals ein Rekord.“* |
+| ch07: *„Auf dem Podium sitzt Barbara Mikulski.“* | Nhẹ | **Khớp hình o03**: `oton.yaml` ghi hình F08 cho thấy Mikulski đứng ở bục phát biểu („am Pult“). | *„Am Rednerpult steht Barbara Mikulski.“* |
+| ch08: *„Aber Roman fliegt viel weiter weg…“* | Nhẹ | **Lặp từ nối**: câu ngay trước vừa dùng „aber“ (*„…aber mit einem Bildfeld…“*). | *„Doch Roman fliegt viel weiter weg, rund 1,5 Millionen Kilometer von der Erde entfernt.“* |
+| ch08: *„Deshalb wurde Roman vor dem Start auf der Erde monatelang in Testkammern geprüft.“* | Nhẹ | **Chi tiết vượt F51**: F51 chỉ ghi thử trong buồng chân không nhiệt, chưa ghi thời lượng „monatelang“ (nhiều tháng). | Bổ sung thời lượng thử nghiệm vào F51 trong `facts.md`, hoặc sửa thành *„gründlich in Testkammern geprüft.“* |
+
+---
+
+## 3. Đề xuất mục thêm vào `core/lexicon.yaml` (tránh lỗi TTS Konrad)
+
+Các từ viết tắt, tên riêng tiếng Anh/Pháp và ký hiệu sau đây TTS tiếng Đức (`eleven_multilingual_v2`) rất dễ đọc sai hoặc đọc không nhất quán giữa các chương:
+
+1. **`Roman` (trong `Nancy Grace Roman`, ch01 & ch08)** — **nguy cơ cao nhất**: trong tiếng Đức *Roman* nghĩa là „tiểu thuyết“ (đọc *Ro-mahn*). Cần ép đọc kiểu tên tiếng Anh (*Roh-men*) và kiểm nhất quán cả 2 chương.
+2. **`Hubble`** — tránh bị Đức hóa thành *Hubbel* (âm /u/); chốt phát âm thiên văn chuẩn ở DACH (*Habbel*).
+3. **`Claude Nicollier`** (ch05, ch06) và **`Lausanne`** (ch05) — tên tiếng Pháp Thụy Sĩ (*Klohd Ni-kol-jeh*, *Lo-sann*), tránh đọc kiểu Đức (*Klau-de Ni-kol-li-er*, *Lau-san-ne*).
+4. **`WFPC2`** (ch04, ch06), **`COSTAR`** (ch04, ch06, ch07), **`STS-61`** (ch05), **`NRO`** (ch08), **`M100`** (ch07), **`ESA`** (ch01, ch04, ch05) — chốt cách đọc chữ cái + số nhất quán kiểu Đức (ví dụ `STS-61` → *Es-Te-Es einundsechzig*, `M100` → *Em hundert*, `NRO` → *En-Er-Oh*).
+5. **`2½`** trong *„Die nackte Kanone 2½“* (ch03) — ký tự phân số Unicode dễ làm TTS vấp; nên thay hoặc ánh xạ thành *zwei einhalb*.
+6. **Tên tiếng Anh dễ bị Đức hóa**: `Loren Shriver`, `Douglas Broome`, `Perkin-Elmer`, `Danbury`, `Connecticut` (tránh đọc âm *c* thành *Kon-nek-ti-kut*), `Lew Allen`, `James Crocker`, `Challenger`, `Discovery`, `Endeavour` (tránh đọc *En-de-a-wur*), `Richard Covey`, `Kenneth Bowersox`, `Story Musgrave`, `Kathryn Thornton`, `Tom Akers` (tránh đọc *A-kers*), `Smithsonian`, `Deep Field`.
+7. **Giờ kiểu Đức**: `4:27 Uhr` (ch05) — kiểm đọc *vier Uhr siebenundzwanzig*, không tách số kiểu Anh.
+
+KẾT LUẬN: KHÔNG ĐẠT; ĐIỂM: 81; LỖI NẶNG: 3

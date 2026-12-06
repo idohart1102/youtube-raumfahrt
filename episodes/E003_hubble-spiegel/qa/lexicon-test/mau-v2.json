@@ -1,0 +1,65 @@
+[
+ {
+  "n": 1,
+  "term": "Lew Allen",
+  "sentence": "Eine Untersuchungskommission unter Lew Allen findet den Fehler 1990 im Gerät selbst.",
+  "sent_to_tts": "Eine Untersuchungskommission unter Luh Allen findet den Fehler 1990 im Gerät selbst.",
+  "lexicon": null,
+  "start": 0.0,
+  "end": 6.5
+ },
+ {
+  "n": 2,
+  "term": "Endeavour",
+  "sentence": "Die Raumfähre Endeavour startet in die Nacht.",
+  "sent_to_tts": "Die Raumfähre Endéwwer startet in die Nacht.",
+  "lexicon": "Endéwwer",
+  "start": 7.7,
+  "end": 10.8
+ },
+ {
+  "n": 3,
+  "term": "Richard Covey",
+  "sentence": "An Bord ist Kommandant Richard Covey, dazu Kenneth Bowersox, Story Musgrave, Jeffrey Hoffman, Kathryn Thornton und Tom Akers.",
+  "sent_to_tts": "An Bord ist Kommandant Ritscherd Kavi, dazu Kenneth Bauerssox, Story Massgreyf, Jeffrey Hoffman, Kathryn Thornton und Tom Ejkers.",
+  "lexicon": null,
+  "start": 12.0,
+  "end": 22.0
+ },
+ {
+  "n": 4,
+  "term": "Covey",
+  "sentence": "An Bord ist Kommandant Richard Covey, dazu Kenneth Bowersox, Story Musgrave, Jeffrey Hoffman, Kathryn Thornton und Tom Akers.",
+  "sent_to_tts": "An Bord ist Kommandant Ritscherd Kavi, dazu Kenneth Bauerssox, Story Massgreyf, Jeffrey Hoffman, Kathryn Thornton und Tom Ejkers.",
+  "lexicon": "Kavi",
+  "start": 23.2,
+  "end": 33.3
+ },
+ {
+  "n": 5,
+  "term": "Kenneth Bowersox",
+  "sentence": "An Bord ist Kommandant Richard Covey, dazu Kenneth Bowersox, Story Musgrave, Jeffrey Hoffman, Kathryn Thornton und Tom Akers.",
+  "sent_to_tts": "An Bord ist Kommandant Ritscherd Kavi, dazu Kenneth Bauerssox, Story Massgreyf, Jeffrey Hoffman, Kathryn Thornton und Tom Ejkers.",
+  "lexicon": null,
+  "start": 34.5,
+  "end": 44.5
+ },
+ {
+  "n": 6,
+  "term": "Story Musgrave",
+  "sentence": "An Bord ist Kommandant Richard Covey, dazu Kenneth Bowersox, Story Musgrave, Jeffrey Hoffman, Kathryn Thornton und Tom Akers.",
+  "sent_to_tts": "An Bord ist Kommandant Ritscherd Kavi, dazu Kenneth Bauerssox, Story Massgreyf, Jeffrey Hoffman, Kathryn Thornton und Tom Ejkers.",
+  "lexicon": null,
+  "start": 45.7,
+  "end": 55.8
+ },
+ {
+  "n": 7,
+  "term": "Musgrave",
+  "sentence": "An Bord ist Kommandant Richard Covey, dazu Kenneth Bowersox, Story Musgrave, Jeffrey Hoffman, Kathryn Thornton und Tom Akers.",
+  "sent_to_tts": "An Bord ist Kommandant Ritscherd Kavi, dazu Kenneth Bauerssox, Story Massgreyf, Jeffrey Hoffman, Kathryn Thornton und Tom Ejkers.",
+  "lexicon": "Massgreyf",
+  "start": 57.0,
+  "end": 67.0
+ }
+]

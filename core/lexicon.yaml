@@ -78,14 +78,20 @@ entries:
   NRO: En-Er-O                  # chưa thử
   STS-61: Es-Te-Es einundsechzig  # chưa thử
   M100: Em-Hundert              # chưa thử
-  Endeavour: Endewwer           # chưa thử
+  Endeavour: Endèwwer           # sửa sau qc-lexicon E003 v5 (chưa đạt sau 5 vòng)
   Nicollier: Nikolljee          # chưa thử
-  Covey: Kawwi                  # chưa thử
-  Bowersox: Bauersox            # chưa thử
-  Musgrave: Massgrejw           # chưa thử
+  Covey: Kavvi                  # sửa sau qc-lexicon E003 v2
+  Bowersox: Bauerssox           # sửa sau qc-lexicon E003 v1
+  Musgrave: Mássgrejw           # sửa sau qc-lexicon E003 v5 (chưa đạt sau 5 vòng)
   Akers: Ejkers                 # chưa thử
   Broome: Bruhm                 # chưa thử
   Perkin-Elmer: Pörkin-Elmer    # chưa thử
   Danbury: Dänberi              # chưa thử
   Connecticut: Konnettikatt     # chưa thử
   "2½": zweieinhalb             # chưa thử
+  Roman: Rohmen                 # chưa thử (E003: tên Nancy Grace Roman, không phải "Roman" = tiểu thuyết)
+  Claude: Klohd                 # chưa thử (Claude Nicollier)
+  Lausanne: Losann              # chưa thử
+  Shriver: Schreiwer            # chưa thử
+  Lew: Luh                      # E003 qc-lexicon v1 (Lew Allen)
+  Richard: Ritscherd            # E003 qc-lexicon v1 (Richard Covey)

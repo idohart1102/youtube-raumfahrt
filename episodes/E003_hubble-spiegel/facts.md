@@ -44,7 +44,7 @@ Nguồn chính:
 | F20 | Thượng nghị sĩ Barbara Mikulski (Maryland, chủ tiểu ban ngân sách cấp tiền NASA) gọi Hubble là "techno-turkey" năm 1990 | NYT 1990 / NASA Hubble history; [SVS13084] F08 xác nhận vai trò "I chaired the subcommittee that financed…" |
 | F21 | Phim "The Naked Gun 2½" (1991, tiếng Đức „Die nackte Kanone 2½“): Hubble xuất hiện cạnh Titanic và Hindenburg trong cảnh các thảm họa lịch sử | [W-HST] |
 | F22 | Cánh pin rung (thermal jitter) khi bay qua ranh ngày-đêm; con quay hồi chuyển (gyroscope) hỏng dần, SM1 thay 2 RSU | [W-61]; [ESA-SA]; [NASA-SM1] |
-| F23 | Hubble được thiết kế để phi hành gia bảo dưỡng trên quỹ đạo (tay nắm, chỗ đặt chân, mô-đun thay được) | [W-HST]; [NASA-SM1] |
+| F23 | Hubble được thiết kế ngay từ đầu để phi hành gia bảo dưỡng trên quỹ đạo (tay nắm, chỗ đặt chân, mô-đun thay được). Không phải vệ tinh đầu tiên được sửa trên quỹ đạo: Solar Maximum Mission được sửa ở STS-41-C tháng 4/1984 → lời chỉ nói "entscheidender Vorteil", không nói "kein Teleskop vor ihm" | [W-HST]; [NASA-SM1]; Wikipedia "STS-41-C" https://en.wikipedia.org/wiki/STS-41-C |
 | F24 | Lỗi được tính lại từ ảnh sao và đối chiếu với RNC còn nguyên ở nhà máy; hai cách cho cùng kết quả | [ALLEN]; [NASA-FLAW] |
 | F25 | WFPC2 (JPL) có quang học bên trong sửa lỗi, giống kính đeo mắt; nặng khoảng 280 kg (281 kg) | [NASA-SM1]; ESA/Hubble WFPC2 |
 | F26 | FOC (Faint Object Camera) của ESA do Dornier (Friedrichshafen) làm nhà thầu chính | [ESA-SA] FOC page |
@@ -74,9 +74,15 @@ Nguồn chính:
 | F49 | Kính Nancy Grace Roman: gương chính 2,4 m (cùng cỡ Hubble); phóng 30/08/2026; NASA công bố loạt ảnh đầu tiên ngày 07/12/2026 (họp AGU, 15:30 EST); bản tin NASA https://www.nasa.gov/RomanFirstImages | [W-ROMAN] |
 | F50 | Roman hoạt động quanh điểm L2, cách Trái Đất khoảng 1,5 triệu km; không có tàu bảo dưỡng | [W-ROMAN] |
 | F51 | Roman được thử trong buồng chân không nhiệt trên mặt đất trước khi phóng (Goddard) | [W-ROMAN]; NASA Roman news |
-| F53 | Gương Roman lấy từ phần cứng NRO (Cục Trinh sát Quốc gia Mỹ) tặng NASA năm 2012 (hai kính 2,4 m) | [W-ROMAN]; Wikipedia "2012 National Reconnaissance Office space telescope donation to NASA" |
+| F53 | Gương Roman lấy từ phần cứng NRO (Cục Trinh sát Quốc gia Mỹ) chuyển cho NASA năm 2012: hai cụm quang học kính 2,4 m chưa dùng (optical telescope assemblies, chưa có thiết bị khoa học/thân tàu) → lời: "zwei ungenutzte Teleskop-Optiken" | [W-ROMAN]; Wikipedia "2012 National Reconnaissance Office space telescope donation to NASA" |
 | F54 | WFI của Roman: độ nét tương đương Hubble, trường nhìn 0,28 độ vuông, rộng gấp khoảng 100 lần camera chụp ảnh của Hubble | [W-ROMAN] |
 | F52 | Ảnh sau sửa cũng giúp camera FOC (châu Âu) nét qua COSTAR | [W-COSTAR]; [ESA-SA] FOC |
+| F55 | Đến lúc phóng NASA đã chi khoảng 4,7 tỷ USD (giá 2010) cho dự án → "Milliarden" | [W-HST] (Dunar & Waring) |
+| F56 | Lỗi ổn định, được mô tả kỹ nên giới thiên văn bù một phần bằng xử lý ảnh (deconvolution); vẫn không cứu được vật mờ | [W-HST] (Dunar & Waring 1999, tr. 514-515); [W-COSTAR] |
+| F57 | Danh hài chế giễu NASA và kính | [W-HST] ("comedians to make jokes about NASA and the telescope") |
+| F58 | STS-61 làm việc với Hubble ở độ cao khoảng 570-590 km ("fast 600 km") | [NASA-SM1] (569 km SVS mô tả: "orbiting 353 miles (569 km)"); [W-61] apoapsis 576 km |
+| F59 | Null corrector cho ra mẫu giao thoa sạch khi gương khớp với dụng cụ đo | [ALLEN]; [NASA-FLAW] |
+| F60 | Thử chân không nhiệt của Roman ở Goddard trước khi phóng | [W-ROMAN]; NASA Roman blog 2026 |
 
 ## Thực thể
 - Afrika | nơi

@@ -1,0 +1,33 @@
+{
+ "round": 5,
+ "items": [
+  {
+   "n": 1,
+   "term": "Endeavour",
+   "sentence": "Die Raumfähre Endeavour startet in die Nacht.",
+   "sent_to_tts": "Die Raumfähre Endéwwer startet in die Nacht.",
+   "lexicon": "Endéwwer",
+   "start": 0.0,
+   "end": 3.1
+  },
+  {
+   "n": 2,
+   "term": "Story Musgrave",
+   "sentence": "An Bord ist Kommandant Richard Covey, dazu Kenneth Bowersox, Story Musgrave, Jeffrey Hoffman, Kathryn Thornton und Tom Akers.",
+   "sent_to_tts": "An Bord ist Kommandant Ritscherd Kavvi, dazu Kenneth Bauerssox, Story Mass-grehw, Jeffrey Hoffman, Kathryn Thornton und Tom Ejkers.",
+   "lexicon": null,
+   "start": 4.3,
+   "end": 14.3
+  },
+  {
+   "n": 3,
+   "term": "Musgrave",
+   "sentence": "An Bord ist Kommandant Richard Covey, dazu Kenneth Bowersox, Story Musgrave, Jeffrey Hoffman, Kathryn Thornton und Tom Akers.",
+   "sent_to_tts": "An Bord ist Kommandant Ritscherd Kavvi, dazu Kenneth Bauerssox, Story Mass-grehw, Jeffrey Hoffman, Kathryn Thornton und Tom Ejkers.",
+   "lexicon": "Mass-grehw",
+   "start": 15.5,
+   "end": 25.4
+  }
+ ],
+ "audio": "v5/thu.mp3"
+}

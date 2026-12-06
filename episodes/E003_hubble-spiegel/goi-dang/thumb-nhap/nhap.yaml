@@ -1,0 +1,10 @@
+P1-hubble-13mm.jpg:
+  nguon: F05 (NASA SVS 13082, SM1 16mm, giây 170, phạm vi công cộng)
+P2-nicollier.jpg:
+  nguon: F17 NASA sts061-07-003 (phạm vi công cộng)
+  rejected: vidIQ 70 (<80, bố cục rối); thay bằng P2b cắt sát
+P2-rettung.jpg:
+  nguon: F05 (NASA SVS 13082, giây 181)
+  rejected: người quá nhỏ, không ra biến thể B; không vào 2 phương án
+P2b-nicollier.jpg:
+  nguon: F17 NASA sts061-07-003 cắt sát (phạm vi công cộng)

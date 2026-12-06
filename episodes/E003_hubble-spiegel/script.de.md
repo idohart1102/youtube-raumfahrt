@@ -18,11 +18,11 @@
 - Thí nghiệm (hiến pháp Điều 6): không.
 
 ---
-Dezember 1993, knapp 600 Kilometer über der Erde.
-Eine Astronautin steht auf einem Roboterarm und hält einen Solarflügel fest, fast zwölf Meter lang.
+Dezember 1993, fast 600 Kilometer über der Erde.
+Eine Astronautin steht auf einem Roboterarm und hält einen Solarflügel fest, über zwölf Meter lang.
 Unter ihr zieht Afrika vorbei.
 Dann lässt sie los.
-Der Flügel treibt langsam davon, hinaus in die Dunkelheit.
+Der Flügel treibt langsam davon, hinaus ins All.
 
 [PAUSE 1.0s]
 
@@ -44,13 +44,13 @@ Sie wollen ihm eine Brille aufsetzen.
 [KAPITEL: Erstes Licht]
 
 Rückblende.
-24. April 1990, Cape Canaveral in Florida.
+24. April 1990, Kennedy Space Center in Florida.
 Die Raumfähre Discovery hebt ab.
 An Bord sind fünf Astronauten unter Kommandant Loren Shriver.
 Sie fliegen so hoch wie keine Raumfähre vor ihnen, auf über 600 Kilometer.
 In ihrer Ladebucht liegt ein Zylinder, so groß wie ein Bus: das Hubble-Weltraumteleskop.
 Seit Jahrzehnten haben Astronomen davon geträumt.
-Ein Teleskop über der Luft, die das Licht der Sterne zum Flimmern bringt.
+Ein Teleskop über der Erdatmosphäre, die das Licht der Sterne zum Flimmern bringt.
 
 Die Idee ist alt.
 Bei der NASA treibt in den Sechzigerjahren eine Astronomin den Plan voran: Nancy Grace Roman, die erste Chefin für Astronomie der Behörde.
@@ -62,10 +62,10 @@ Dafür bekommen europäische Astronomen mindestens 15 Prozent der Beobachtungsze
 Der Start verzögert sich immer wieder, um Jahre.
 Als Hubble endlich auf der Startrampe steht, ist es 1990.
 
-Am nächsten Tag hebt der Roboterarm Hubble aus der Ladebucht.
+Am Tag nach dem Start hebt der Roboterarm Hubble aus der Ladebucht.
 Die Solarflügel entfalten sich.
 Doch einer bleibt hängen.
-Zwei Astronauten legen schon ihre Raumanzüge an, um notfalls hinauszugehen.
+Zwei Astronauten machen sich schon für einen Notfall-Ausstieg bereit.
 Dann schaltet die Bodenkontrolle eine Überwachungssoftware ab, und der Flügel rollt sich doch noch aus.
 Der Arm lässt los.
 Hubble fliegt allein.
@@ -86,7 +86,7 @@ Statt etwa 70 Prozent landen nur rund 15 Prozent des Sternenlichts im scharfen K
 Der Rest bildet einen Lichthof drumherum.
 
 Für helle Sterne reicht es noch.
-Aber die schwachen, fernen Galaxien, für die Hubble gebaut wurde, versinken im Nebel.
+Aber die schwachen, fernen Galaxien, für die Hubble gebaut wurde, gehen im Lichthof unter.
 
 [KAPITEL: Ein Fleck schwarzer Farbe]
 
@@ -94,7 +94,7 @@ Wie kann so etwas passieren?
 Den Spiegel schleift die Firma Perkin-Elmer in Danbury, Connecticut.
 2,4 Meter Durchmesser, bis 1981 poliert.
 Um seine Form zu prüfen, baut die Firma ein eigenes Messgerät, einen sogenannten Null-Korrektor.
-Ist der Spiegel perfekt, zeigt das Gerät ein sauberes Muster aus geraden Linien.
+Ist der Spiegel perfekt, zeigt das Gerät ein sauberes Lichtmuster.
 
 Eine Untersuchungskommission unter Lew Allen findet den Fehler 1990 im Gerät selbst.
 Beim Zusammenbau sollte ein Laser die Position einer Linse einmessen.
@@ -105,13 +105,12 @@ Die Linse landete 1,3 Millimeter zu weit weg.
 Um sie dorthin zu bekommen, wurden sogar Unterlegscheiben eingebaut.
 
 [RẼ]
-
 Und dann wurde perfekt geschliffen.
 Nur eben perfekt auf die falsche Form.
-Das Gerät zeigte saubere Linien, weil es selbst falsch war.
+Das Gerät zeigte ein sauberes Muster, weil es selbst falsch war.
 
 Es gab Warnzeichen.
-Zwei einfachere Prüfgeräte zeigten schon damals eine Abweichung.
+Andere, einfachere Prüfgeräte zeigten schon damals eine Abweichung.
 Doch man vertraute dem besten Messgerät mehr als den anderen und legte die Ergebnisse zur Seite.
 Die Kommission schreibt später nüchtern, dass das Gerät nach dem Zusammenbau nie überprüft wurde.
 
@@ -123,9 +122,9 @@ Er liegt bis heute auf der Erde, in einem Museum in Washington.
 [KAPITEL: Die Lachnummer]
 
 Im Sommer 1990 wird Hubble zum Witz.
-Ein Projekt, das Milliarden Dollar gekostet hat, sieht unscharf.
+Ein Projekt, für das die NASA bis zum Start Milliarden ausgegeben hat, sieht unscharf.
 Eine US-Senatorin, die über das Geld der NASA mitentscheidet, nennt das Teleskop einen „Techno-Truthahn“.
-Late-Night-Shows machen sich lustig.
+Komiker machen Witze über die NASA.
 Und im Kinofilm „Die nackte Kanone 2½“ hängt ein Bild von Hubble neben der Titanic und der Hindenburg.
 
 Dazu kommen neue Probleme.
@@ -134,20 +133,19 @@ Kreiselgeräte, die Hubble ausrichten, fallen nach und nach aus.
 Astronomen versuchen, die Bilder am Computer nachzuschärfen.
 Bei hellen Objekten hilft das.
 Aber Licht, das im Schleier verschwunden ist, holt kein Rechner zurück.
-Ein Teleskop für Milliarden scheint verloren, nach wenigen Monaten im All.
+Ein Milliardenprojekt scheint verloren, nach wenigen Monaten im All.
 
 [RẼ]
-
-Doch Hubble hat einen Vorteil, den kein Teleskop vor ihm hatte.
-Es wurde so gebaut, dass Astronauten es im All reparieren können.
-Mit Griffen, Fußhalterungen und Geräten in Schubladengröße, die man herausziehen und austauschen kann.
+Doch Hubble hat einen entscheidenden Vorteil.
+Es wurde von Anfang an so gebaut, dass Astronauten es im All reparieren können.
+Mit Griffen, Fußhalterungen und Modulen, die man wie Schubladen herausziehen und austauschen kann.
 Man muss nur wissen, was man austauscht.
 
 [KAPITEL: Eine Brille aus der Dusche]
 
 Zuerst muss man den Fehler genau kennen.
-Fachleute rechnen ihn aus den unscharfen Sternbildern zurück.
-Dann vergleichen sie mit dem alten Messgerät, das noch in der Fabrik steht.
+Fachleute rechnen ihn aus den unscharfen Sternaufnahmen zurück.
+Dann vergleichen sie das Ergebnis mit dem alten Messgerät, das noch in der Fabrik steht.
 Beide Wege führen zur selben Zahl.
 Und ein Fehler, den man genau kennt, lässt sich ausgleichen.
 Wie bei einem kurzsichtigen Auge: Man braucht eine Linse mit dem gleichen Fehler, nur umgekehrt.
@@ -162,7 +160,6 @@ Für sie gibt es zunächst keinen Platz für eine Korrektur.
 Das Teleskoprohr ist zu eng, um hineinzuklettern.
 
 [RẼ]
-
 Dann kommt ein Treffen in Deutschland.
 Die europäische Raumfahrtagentur ESA hat Experten zusammengerufen, um über Hubble zu beraten.
 Unter ihnen ist der US-Optikingenieur James Crocker.
@@ -182,8 +179,8 @@ In großen Wassertanks in Alabama und Texas, an Nachbauten des Teleskops.
 Hunderte Stunden lang, Handgriff für Handgriff.
 
 Für die NASA geht es um mehr als ein Teleskop.
-Nach dem Unglück der Challenger 1986 und nach dem Spiegel braucht die Behörde einen Erfolg.
-Eine zweite Blamage vor laufenden Kameras kann sie sich nicht leisten.
+Nach dem Unglück der Challenger 1986 und dem Ärger um den Spiegel braucht die Behörde dringend einen Erfolg.
+Ein weiterer Fehlschlag vor laufenden Kameras wäre für sie ein schwerer Schlag.
 
 [KAPITEL: Der Griff]
 
@@ -196,7 +193,7 @@ An Bord ist Kommandant Richard Covey, dazu Kenneth Bowersox, Story Musgrave, Jef
 Und ein Schweizer.
 Claude Nicollier, Jahrgang 1944, der erste Astronaut der Schweiz.
 Er hat in Lausanne Physik studiert und in Genf als Astronom gearbeitet.
-Er war Pilot bei der Schweizer Luftwaffe, heute fliegt er für die ESA.
+Er war Pilot bei der Schweizer Luftwaffe, jetzt fliegt er für die ESA.
 Für Hubble ist er gleich doppelt richtig: Er versteht das Instrument, und er hat ruhige Hände.
 Er hat eine der heikelsten Aufgaben der ganzen Mission.
 Er steuert den Roboterarm.
@@ -237,23 +234,21 @@ Der Flügel treibt davon, ganz langsam, kaum schneller als ein Fußgänger.
 
 Am dritten Tag ziehen Hoffman und Musgrave die alte Kamera heraus.
 Sie hat die Form eines Keils.
-Die neue WFPC2, rund 280 Kilogramm schwer, gleitet in ihre Schiene, mit nur wenigen Millimetern Spiel.
+Die neue WFPC2, rund 280 Kilogramm schwer, gleitet genau in ihre Schiene.
 Vorne an der Kamera sitzt ein empfindlicher Spiegel.
 Eine Berührung, und alles wäre umsonst gewesen.
 
 [RẼ]
-
 Am vierten Tag kommt die Brille.
 Thornton steht auf dem Arm, Nicollier fährt sie in Position.
 Sie zieht das alte Lichtmessgerät aus dem Teleskop.
-Dann schiebt sie COSTAR an seine Stelle, rund 290 Kilogramm, auf der Erde.
+Dann schiebt sie COSTAR an seine Stelle – auf der Erde rund 290 Kilogramm schwer.
 Hier oben schwerelos, aber träge wie ein Kühlschrank.
 Am Boden melden die Techniker: Das Gerät antwortet.
 
 Der fünfte Ausstieg ist Feinarbeit.
 Musgrave und Hoffman tauschen eine Steuerelektronik für die Solarflügel und verlegen neue Kabel für ein Messinstrument.
-Kleine Schrauben dürfen dabei nicht davonfliegen.
-Am Ende stehen 35 Stunden und 28 Minuten draußen, damals ein Rekord.
+Am Ende kommen 35 Stunden und 28 Minuten draußen zusammen, damals ein Rekord.
 Am neunten Flugtag hebt Nicollier das Teleskop aus der Ladebucht und lässt es los.
 Hubble treibt davon, mit neuer Kamera, neuen Flügeln und einer Brille.
 Endeavour landet am 13. Dezember in Florida.
@@ -262,7 +257,7 @@ Ob die Brille passt, weiß da noch niemand.
 
 [KAPITEL: Das Bild]
 
-Mitte Dezember im Institut für Hubble in Baltimore.
+Mitte Dezember am Weltraumteleskop-Institut in Baltimore.
 Astronomen sitzen vor den Bildschirmen und warten auf die ersten Testbilder der neuen Kamera.
 Dann erscheint ein Stern.
 Ein scharfer, kleiner Punkt.
@@ -273,7 +268,7 @@ Nebeneinander: das Zentrum der Galaxie M100, einmal vor, einmal nach der Reparat
 Links ein verschwommener Fleck.
 Rechts Spiralarme, Sternhaufen, Staubbänder.
 
-Auf dem Podium sitzt Barbara Mikulski.
+Am Rednerpult steht Barbara Mikulski.
 Sie ist die Senatorin, die damals vom „Techno-Truthahn“ sprach.
 Sie spricht jetzt von der wichtigsten Kontaktlinse der amerikanischen Geschichte.
 
@@ -299,16 +294,16 @@ Benannt nach der Astronomin, die bei der NASA die Planung von Hubble vorangetrie
 Man nennt sie die Mutter von Hubble.
 
 Der Spiegel von Roman ist so groß wie der von Hubble.
-Er stammt aus Beständen des US-Aufklärungsamts NRO, das der NASA 2012 zwei fertige Teleskope überlassen hat.
+Er stammt aus Beständen des US-Aufklärungsamts NRO, das der NASA 2012 zwei ungenutzte Teleskop-Optiken überlassen hat.
 Roman sieht ähnlich scharf wie Hubble, aber mit einem Bildfeld, das etwa hundertmal so groß ist.
-Aber Roman fliegt viel weiter weg, rund 1,5 Millionen Kilometer von der Erde entfernt.
-Dorthin fliegt keine Raumfähre.
+Doch Roman fliegt viel weiter weg, rund 1,5 Millionen Kilometer von der Erde entfernt.
+Dorthin kann niemand fliegen, um es zu reparieren.
 Niemand kann ihm eine Brille bringen.
-Deshalb wurde Roman vor dem Start auf der Erde monatelang in Testkammern geprüft.
+Deshalb wurde Roman vor dem Start auf der Erde gründlich in Testkammern geprüft.
 
 [PAUSE 1.0s]
 
-Wenn ihr in diesen Tagen die ersten Bilder von Roman seht, dann steckt in ihnen auch diese Geschichte.
-Die Geschichte eines Teleskops, das am Anfang fast nichts erkennen konnte.
+Wenn ihr jetzt die ersten Aufnahmen von Roman seht, dann steckt in ihnen auch diese Geschichte.
+Die Geschichte eines Teleskops, das am Anfang nur verschwommen sah.
 Wegen eines Flecks schwarzer Farbe.
 Und wegen 2,2 Mikrometern.
