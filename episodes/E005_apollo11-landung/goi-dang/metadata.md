@@ -60,7 +60,7 @@ Zitate
 - „Stop, wait, go.“ – sinngemäß nach Richard Nixon, 13. August 1969
 
 Transparenz
-Die Erzählstimme in diesem Video ist mit KI synthetisch erzeugt. Archivaufnahmen und Tondokumente stammen aus den oben genannten Originalquellen der NASA. KI-generierte Bilder wurden nicht verwendet; Grafiken und Modell-Szenen sind aus echten Fotos zusammengesetzt.
+Die Erzählstimme in diesem Video ist synthetisch erzeugt.
 
 [KANAL]
 
