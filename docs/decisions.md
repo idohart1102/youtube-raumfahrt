@@ -221,10 +221,10 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   - **Hook**: cảnh mở là hình ấn tượng nhất, có tính hook nhất của tập (hạng 1 `qa/hook_rank.json` khi tập có xếp hạng); **lần chuyển cảnh đầu nằm trong giây 5-8**. Lời đọc trên cảnh mở không khẳng định hình là nơi/sự việc khác (khai `stand_in` nếu cần).
   - Giữ nguyên: sa bàn/mô hình 3D có chiều sâu trước 2:00 (áp cả E002 bản dựng lại), sàn tư liệu thật 75% (từ E003), không chữ nguồn trên hình và không màn hình QUELLEN (áp cả E002 bản dựng lại), logo R liên tục đầu-cuối.
   - Máy: `core/config.yaml` mục `pace` (from: 2), `rz.pace()`, `plan_lint.pace_checks` và `depth_check`; `timeline.py` bỏ màn hình nguồn từ E002. E001 giữ luật cũ.
+- 2026-12-06 **MrBeast duyệt** (Sếp giao quyền sửa luật): luật tiêu đề v4.8, mục 1 điểm 6 cho dùng lại cụm mở đầu phổ thông của tiếng Đức, không đặc trưng riêng của một kênh (vd "Das wichtigste Teleskop der Welt", "Das mächtigste …"); phần ngoặt, con số, chi tiết phải là của mình, lấy từ nghiên cứu của tập; không chép nguyên tiêu đề hay vế ngoặt của video mẫu. Ví dụ hợp lệ: tiêu đề E003. Quy trình đặt tiêu đề ở skill `dat-tieu-de` (Sếp duyệt phương pháp 2026-12-06).
 
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library. Phải xong trước tập thật đầu tiên.
 - Banner làm lại (logo đã chốt 2026-12-06, avatar mới chờ Sếp thay trên YouTube Studio); tên các kênh 2-3 và bộ áo của chúng.
 - Thư viện nhạc mở rộng lên 40-60 bài (đang 9 bài, E002 dùng lại 7 bài của E001): cần tài khoản Google có kênh YouTube; chặn nhịp 1 tập/ngày từ khoảng E004.
 - rclone đang dùng client_id chung của rclone, sẽ ngừng chạy trong năm 2026. Cần tạo client_id riêng cho remote `youtube-drive`.
-- 2026-12-06 **MrBeast duyệt** (Sếp giao quyền sửa luật): luật tiêu đề v4.8, mục 1 điểm 6 cho dùng lại cụm mở đầu phổ thông của tiếng Đức, không đặc trưng riêng của một kênh (vd "Das wichtigste Teleskop der Welt", "Das mächtigste …"); phần ngoặt, con số, chi tiết phải là của mình, lấy từ nghiên cứu của tập; không chép nguyên tiêu đề hay vế ngoặt của video mẫu. Ví dụ hợp lệ: tiêu đề E003. Quy trình đặt tiêu đề ở skill `dat-tieu-de` (Sếp duyệt phương pháp 2026-12-06).
