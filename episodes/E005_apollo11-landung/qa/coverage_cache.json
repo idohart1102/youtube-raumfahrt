@@ -418,5 +418,185 @@
  "ch10_6|F01 31:59-32:07|đúng|dd08cec5444a": {
   "verdict": "ĐÚNG",
   "note": "Cảnh bề mặt Mặt Trăng nhìn từ tàu Apollo 11 khi hạ độ cao khớp với giai đoạn hạ cánh mà lời dẫn nhắc lại trước những bước chân đầu tiên của Armstrong."
+ },
+ "ch00_1|F01 31:59-32:15|đúng|4eac922b2b24": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh quay qua cửa sổ Eagle đúng pha hạ xuống của Apollo 11, còn đèn báo và màn hình máy tính nằm ngoài khung hình. [Nhật ký NASA](https://nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html)"
+ },
+ "ch00_1|F01 35:34-35:42|đúng|4eac922b2b24": {
+  "verdict": "ĐÚNG",
+  "note": "Các khung cho thấy địa hình Mặt Trăng lướt qua cửa sổ Eagle trong pha hạ xuống, phù hợp làm nền cho lời kể về báo động. [Nhật ký NASA](https://nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html)"
+ },
+ "ch00_2|F05 0:00-0:10|đúng|0544b00d9610": {
+  "verdict": "ĐÚNG",
+  "note": "Các dãy bàn điều khiển có người trực và bảng theo dõi quỹ đạo phù hợp với cảnh phòng điều khiển Houston mà lời đang kể."
+ },
+ "ch00_3|I07|đúng|b5146b730e2a": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Ảnh Steve Bales nhận kỷ niệm chương tháng 8 năm 1969 dùng được để giới thiệu ông, nhưng tránh gán ảnh cho giây phút ông phải quyết định có tiếp tục hạ cánh. [Chú thích ảnh gốc](https://commons.wikimedia.org/wiki/File:Steve_bales.jpg)"
+ },
+ "ch00_4|I07|đúng|4c2415192e53": {
+  "verdict": "SAI",
+  "note": "Ảnh Bales nhận kỷ niệm chương dễ khiến người xem nhầm vật ông cầm với tờ ghi chú viết tay mà lời nhắc tới. [Chú thích ảnh Bales](https://commons.wikimedia.org/wiki/File:Steve_bales.jpg) · [Bản quét ghi chú của Garman](https://honeysucklecreek.net/interviews/jack_garman.html)"
+ },
+ "ch01_5|I08|đúng|cda67862269c": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Cảnh Jack Garman bắt tay Chris Kraft khi nhận giải dùng được để giới thiệu Garman, nhưng tránh gán ảnh cho ca trực hạ cánh. [Chú thích ảnh NASA](https://www.nasa.gov/image-article/apollo-era-hero-john-jack-garman-dies/)"
+ },
+ "ch02_6|F01 30:55-31:11|đúng|4eaa769a8745": {
+  "verdict": "ĐÚNG",
+  "note": "Địa hình có hố va chạm nhìn qua cửa sổ Eagle đúng bối cảnh Armstrong đối chiếu địa hình với bản đồ, dù thao tác đối chiếu nằm ngoài khung hình. [Nhật ký NASA](https://nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html)"
+ },
+ "ch02_8|F01 33:35-33:43|đúng|60e92329d6e8": {
+  "verdict": "ĐÚNG",
+  "note": "Góc nhìn phần lớn tối qua cửa sổ Eagle phù hợp với pha hạ xuống gần lúc báo động 1202 đầu tiên, còn nội dung trao đổi thuộc phần âm thanh. [Thư viện phim NASA](https://history.nasa.gov/wp-content/uploads/static/history/alsj/a11/video11.html)"
+ },
+ "ch02_8|I17|đúng|60e92329d6e8": {
+  "verdict": "ĐÚNG",
+  "note": "Ảnh cho thấy đúng nhóm liên lạc mặt đất của Apollo 11 tại Houston trong lúc Eagle hạ xuống. [NASA](https://www.nasa.gov/image-article/spacecraft-communicators-mission-control/)"
+ },
+ "ch05_4|I17|đúng|9495c3307bc4": {
+  "verdict": "ĐÚNG",
+  "note": "Charlie Duke ở tiền cảnh, đúng người và đúng phòng điều khiển trong giai đoạn Eagle được phép tiếp tục hạ cánh. [NASA](https://www.nasa.gov/image-article/spacecraft-communicators-mission-control/)"
+ },
+ "ch06_4|I10|đúng|ff323549e38c": {
+  "verdict": "ĐÚNG",
+  "note": "Ảnh quỹ đạo chụp năm 2009 cho thấy chính West Crater và vị trí Eagle thực sự đáp xuống, phù hợp với lời kể hồi cứu về địa hình. [LROC](https://lroc.im-ldi.com/images/65)"
+ },
+ "ch07_12|F03 5:27-5:34|đứng thay|ac2079f6144f": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Cận cảnh Armstrong thuộc phần giới thiệu tổ bay trước khi phóng, nên tránh lời dẫn khiến người xem tưởng đây là hình ông lúc chạm đất. [Phim HQ-194](https://docsteach.org/document/the-eagle-has-landed/)"
+ },
+ "ch07_13|F03 13:42-13:50|đúng|d897f6eb79ad": {
+  "verdict": "ĐÚNG",
+  "note": "Bóng Eagle trên bề mặt Mặt Trăng thuộc đoạn ngay sau khi tàu đáp trong HQ-194, phù hợp làm nền cho lời kể về quyết định cho tàu ở lại. [Bản chép lời của NARA](https://www.archives.gov/files/social-media/transcripts/transcript-eagle-has-landed-1969-45017.pdf#page=3)"
+ },
+ "ch07_14|F01 34:14-34:30|đúng|dd29ecf524b0": {
+  "verdict": "ĐÚNG",
+  "note": "Mốc này không có lời dẫn để đối chiếu và cảnh bề mặt Mặt Trăng qua cửa sổ Eagle dùng được làm hình chuyển đoạn. [Phim 16 mm của NASA](https://archive.org/details/Apollo1116mmOnboardFilm)"
+ },
+ "ch07_15|F04 20:10-20:16|đúng|9c9b3b85c9cf": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Cảnh phòng điều khiển nằm trong phần phim về quá trình Eagle hạ xuống, nên tránh lời dẫn gán nét mặt trong hình cho sự cố đường ống sau khi đáp. [Kho tư liệu NASA](https://images.nasa.gov/details/KSC-19940705-MH-NAS01-0001-Apollo_11_25th_Historical_Footage_and_Broll-B_0905)"
+ },
+ "ch07_15|I19|đúng|9c9b3b85c9cf": {
+  "verdict": "ĐÚNG",
+  "note": "Ảnh David Scott tại bàn điều khiển ở Houston ngày Apollo 11 đáp xuống phù hợp với lời kể chung về những người theo dõi tình hình từ mặt đất. [Ảnh NASA S69-39590](https://commons.wikimedia.org/wiki/File:Apollo_11_David_Scott_in_Mission_Control.jpg)"
+ },
+ "ch08_2|F04 20:10-20:16|đúng|5792e1e54315": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh nhân viên phòng điều khiển Apollo 11 phù hợp với lời kể về cảnh báo và quá trình tìm câu trả lời dưới mặt đất."
+ },
+ "ch10_6|F03 16:05-16:13|đúng|dd08cec5444a": {
+  "verdict": "SAI",
+  "note": "Cảnh Buzz Aldrin trên thang Eagle dễ bị hiểu nhầm là những bước chân đầu tiên của Armstrong khi chiếu cùng lời dẫn gọi đích danh ông. [Tư liệu NASA](https://images.nasa.gov/details/as11-40-5868)"
+ },
+ "ch00_1|F01 31:59-32:15|đúng|3a096326bc2f": {
+  "verdict": "ĐÚNG",
+  "note": "Phim 16 mm cho thấy bề mặt Mặt Trăng qua cửa sổ Eagle trong lúc Apollo 11 hạ độ cao, đúng bối cảnh lời dẫn về báo động 1202. [Tư liệu NASA/JSC](https://archive.org/details/Apollo1116mmOnboardFilm)"
+ },
+ "ch00_1|F01 35:34-35:42|đúng|3a096326bc2f": {
+  "verdict": "ĐÚNG",
+  "note": "Đây là góc nhìn qua cửa sổ Eagle ở đoạn muộn hơn của cùng pha hạ cánh Apollo 11. [Phim hạ cánh NASA](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landmov.html)"
+ },
+ "ch00_2|F05 0:00-0:10|đúng|6eaf40f93839": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh các điều phối viên theo dõi màn hình trong phòng điều khiển Apollo ở Houston khớp với điều lời dẫn đang kể. [Tư liệu NASA Johnson](https://www.youtube.com/watch?v=fczAR0Hp7pw)"
+ },
+ "ch02_1|F04 14:23-14:31|đúng|4d898cbc5498": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh Saturn V đang bay lên thuộc đoạn phóng trong cuộn tư liệu Apollo 11 của Kennedy Space Center. [Cuộn phim NASA/KSC](https://commons.wikimedia.org/wiki/File%3AVideo_-_Apollo_11_Historical_Footage_%28KSC-19940705-MH-NAS01-0001-Apollo_11_25th_Historical_Footage_and_Broll-B_0905%29.webm)"
+ },
+ "ch02_1|F05 2:18-2:38|đúng|4d898cbc5498": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh đánh lửa và tay cần số 7 rút khỏi Saturn V phù hợp với lần phóng Apollo 11, với góc cận tay cần cũng xuất hiện trong cuộn phim của Kennedy Space Center. [Cuộn phim NASA/KSC](https://commons.wikimedia.org/wiki/File%3AVideo_-_Apollo_11_Historical_Footage_%28KSC-19940705-MH-NAS01-0001-Apollo_11_25th_Historical_Footage_and_Broll-B_0905%29.webm)"
+ },
+ "ch02_1|F03 6:29-6:53|đúng|4d898cbc5498": {
+  "verdict": "ĐÚNG",
+  "note": "Góc máy từ tháp phóng cho thấy tay cần rút ra khi Saturn V của Apollo 11 rời bệ, đúng giai đoạn lời dẫn. [Phim HQ-194 của NASA](https://www.youtube.com/watch?v=iYElQpV_Uwg)"
+ },
+ "ch03_6|F05 0:10-0:16|đứng thay|4cc0d7b2b55a": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Dùng toàn cảnh phòng điều khiển chính để minh họa bối cảnh, tránh giới thiệu đây là phòng bên cạnh hoặc cảnh ghi lại phản ứng trong buổi mô phỏng mà Garman nhớ lại. [Hồi ức Garman do NASA lưu trữ](https://www.nasa.gov/wp-content/uploads/2025/07/garmanjr-3-27-01.pdf#page=21)"
+ },
+ "ch03_8|I12|đứng thay|548c1f38b7a2": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Ảnh chụp đúng Gene Kranz trong buổi mô phỏng Gemini IV năm 1965, nên tránh gán ảnh cho lúc ông ra chỉ thị chuẩn bị cho Apollo 11. [Chú thích ảnh NASA](https://www.nasa.gov/image-article/flight-director-kranz-console/)"
+ },
+ "ch08_2|F04 20:10-20:16|đúng|d3611e56c262": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Cảnh nhân viên đeo tai nghe minh họa được sự bối rối dưới mặt đất, nhưng nên cắt trước câu nói các kỹ sư tìm ra lỗi tại phòng thí nghiệm."
+ },
+ "ch09_4|I07|đúng|0566ab1b744d": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Chân dung Steve Bales tháng 8 năm 1969 minh họa đúng người, nhưng lời bình nên tránh gợi rằng ảnh được chụp lúc ông đưa ra quyết định Go."
+ },
+ "ch02_1|F04 14:23-14:31|đúng|95cf1842651a": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh Saturn V của Apollo 11 bay lên khớp với phần lời kể về vụ phóng. [Tư liệu NASA](https://images.nasa.gov/details/KSC-19940705-MH-NAS01-0001-Apollo_11_25th_Historical_Footage_and_Broll-B_0905)"
+ },
+ "ch02_1|F05 2:18-2:38|đúng|95cf1842651a": {
+  "verdict": "ĐÚNG",
+  "note": "Toàn cảnh bệ phóng và cận cảnh tay nối rút khỏi Saturn V khớp với vụ phóng Apollo 11 tại Kennedy Space Center. [Tư liệu NASA Johnson](https://www.youtube.com/watch?v=fczAR0Hp7pw&t=138s)"
+ },
+ "ch02_1|F03 6:29-6:53|đúng|95cf1842651a": {
+  "verdict": "ĐÚNG",
+  "note": "Góc máy từ tháp phóng ghi cảnh Saturn V của Apollo 11 rời bệ. [Phim lưu trữ HQ-194](https://www.youtube.com/watch?v=iYElQpV_Uwg)"
+ },
+ "ch02_6|F01 30:55-31:11|đúng|6d608f9e1140": {
+  "verdict": "ĐÚNG",
+  "note": "Các miệng hố nhìn qua cửa sổ phía Aldrin trên Eagle khớp với giai đoạn hạ độ cao đang được kể. [Nhật ký NASA](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html)"
+ },
+ "ch02_10|F01 34:30-34:46|đúng|b31d3719628c": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh qua cửa sổ Eagle thuộc pha hạ độ cao của Apollo 11 và phù hợp làm nền cho lời Armstrong báo mã 1202. [Nhật ký NASA](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html)"
+ },
+ "ch03_6|F05 0:10-0:16|đứng thay|fd9a6f99e560": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Cảnh toàn phòng điều khiển dùng được để minh họa bối cảnh, nhưng lời dựng cần tránh gán hình cho phòng phụ trong hồi ức của Garman hoặc cho phản ứng lúc hủy hạ cánh mô phỏng. [Tư liệu NASA Johnson](https://www.youtube.com/watch?v=fczAR0Hp7pw&t=10s)"
+ },
+ "ch03_9|F05 1:16-1:23|đứng thay|2510ecc34885": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Cảnh ba người theo dõi tại phòng điều khiển dùng được làm nền, nhưng lời dựng cần tránh gán họ là nhóm đang rà và ghi từng mã báo động. [Tư liệu NASA Johnson](https://www.youtube.com/watch?v=fczAR0Hp7pw&t=77s)"
+ },
+ "ch04_8|F01 29:27-29:43|đúng|7fe1450ae9f1": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh bề mặt Mặt Trăng qua cửa sổ Eagle khớp với pha hạ độ cao, còn tình trạng động cơ và dẫn đường do lời dẫn cung cấp. [Nhật ký NASA](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html)"
+ },
+ "ch04_12|F01 35:10-35:18|đúng|65251f5b3b39": {
+  "verdict": "ĐÚNG",
+  "note": "Góc nhìn qua cửa sổ Eagle thuộc đúng pha hạ cánh Apollo 11 mà lời kể đang nói tới. [Nhật ký NASA](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html)"
+ },
+ "ch04_12|I09|đúng|65251f5b3b39": {
+  "verdict": "SAI",
+  "note": "Ảnh chụp cụm DSKY tháo rời chỉ minh họa loại thiết bị, trong khi lời khẳng định một thao tác cụ thể của Aldrin trên Eagle. [Smithsonian](https://www.si.edu/object/display-keyboard-apollo-guidance-computer%3Anasm_A19760811000)"
+ },
+ "ch05_9|F01 35:50-35:58|đúng|42420f810615": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh Eagle tiếp tục bay qua bề mặt Mặt Trăng khớp với pha hạ cánh mà lời đang kể. [Nhật ký NASA](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html)"
+ },
+ "ch06_7|F01 35:42-35:50|đúng|a10fad3b2592": {
+  "verdict": "ĐÚNG",
+  "note": "Góc nhìn qua cửa sổ của chính Eagle phù hợp làm nền cho lời kể về việc Aldrin đọc thông số cho Armstrong trong lúc hạ cánh. [Nhật ký NASA](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html)"
+ },
+ "ch06_8|F01 34:54-35:02|đúng|4fe6d4da92cb": {
+  "verdict": "ĐÚNG",
+  "note": "Tư liệu cho thấy bề mặt Mặt Trăng lướt qua cửa sổ của chính Eagle trong pha hạ cánh, phù hợp với đoạn lời mô tả tàu tiếp tục bay ngang."
+ },
+ "ch07_4|F01 36:06-36:09|đúng|8d13e77b0172": {
+  "verdict": "ĐÚNG",
+  "note": "Khung hình từ Eagle phù hợp với pha hạ thấp cuối cùng, còn độ cao 12 mét không thể xác định riêng từ hình."
+ },
+ "ch08_4|I06|đứng thay|4285cafbf463": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Ảnh tầng cất cánh Eagle lúc tiếp cận Columbia chỉ dùng để minh họa con tàu, nên tránh gán ảnh cho pha hạ cánh hoặc dùng nó như hình trực tiếp của hệ radar và máy tính. [NASA](https://science.nasa.gov/resource/eagles-return/)"
+ },
+ "ch09_3|I24|đúng|edbcfb62bac1": {
+  "verdict": "ĐÚNG",
+  "note": "Ảnh NASA chụp Armstrong trong buồng mô phỏng mô-đun Mặt Trăng tại Kennedy đúng với giai đoạn huấn luyện Apollo 11, còn kịch bản cụ thể của buổi tập chưa được xác nhận. [NASA](https://www.nasa.gov/image-article/moon-bound-apollo-11-neil-armstrong-lunar-module-simulator/)"
+ },
+ "ch09_3|F01 35:18-35:26|đúng|edbcfb62bac1": {
+  "verdict": "ĐÚNG",
+  "note": "Góc nhìn từ tàu Apollo 11 xuống bề mặt Mặt Trăng phù hợp với lời kể về cách tổ bay và trung tâm điều khiển xử lý cảnh báo trong lúc hạ cánh."
  }
 }

@@ -40,3 +40,7 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T13:02:18 upgrade-core 425f120b5f9d → f00c3ef9ec7a: MrBeast quyết 2026-12-06: luồng v4 + thẻ chương bỏ KAPITEL (Sếp chốt); E005 ở bước bảng phủ, chưa có điểm chương hay cache cảnh
 - 2026-12-06T13:20:17 upgrade-core f00c3ef9ec7a → c4a6f879378d: MrBeast quyết 2026-12-06: luật chữ trên hình kiểu phim tài liệu (Sếp chốt); E005 chưa có edl hay cache cảnh
 - 2026-12-06T14:03:04 Opus cho ngoại lệ cổng coverage-machine: Sếp quyết 2026-12-06: E005 sàn tư liệu thật >65% (thiếu tư liệu đúng lúc ở Houston); bản hiện tại 68% cả tập
+- 2026-12-06T14:10:54 upgrade-core c4a6f879378d → 25c76734bbe7: MrBeast quyết 2026-12-06: nhận sàn tư liệu thật riêng (Sếp quyết hạ sàn E005)
+- 2026-12-06T14:10:54 đặt sàn tư liệu thật riêng: cả tập 65%, 6 phút đầu 65%, mỗi đoạn 6 phút sau 60%; Sếp quyết 2026-12-06: E005 Apollo 11 hạ sàn tư liệu thật xuống >65% vì không có tư liệu hợp pháp quay đúng lúc ở Houston
+- 2026-12-06T14:10:54 sàn tư liệu thật riêng của tập (coverage.py): cả tập 65%, 6 phút đầu 65%, mỗi đoạn 6 phút sau 60% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-06: E005 Apollo 11 hạ sàn tư liệu thật xuống >65% vì không có tư liệu hợp pháp quay đúng lúc ở Houston
+- 2026-12-06T14:14:17 sàn tư liệu thật riêng của tập (gemini_run.py qc-script): cả tập 65%, 6 phút đầu 65%, mỗi đoạn 6 phút sau 60% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-06: E005 Apollo 11 hạ sàn tư liệu thật xuống >65% vì không có tư liệu hợp pháp quay đúng lúc ở Houston
