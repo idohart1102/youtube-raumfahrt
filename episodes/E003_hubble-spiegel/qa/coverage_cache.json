@@ -1,0 +1,266 @@
+{
+ "ch00_1|F05 2:55-3:06|đúng|01b7e87e52fb": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh Kathryn Thornton giữ cánh pin Hubble từ tay máy Endeavour thuộc đúng thao tác trước khi thả, và NASA xác định cánh pin ở trên miền bắc Sudan ngay sau khi rời tay. [NASA](https://science.nasa.gov/mission/hubble/overview/hubble-timeline/hubble-servicing-missions-timeline-full-text/)"
+ },
+ "ch00_1|F05 3:09-3:18|đúng|01b7e87e52fb": {
+  "verdict": "ĐÚNG",
+  "note": "Cánh pin Hubble trôi và xoay sau khi được thả trong đúng sự kiện STS-61 mà NASA ghi nhận ở khu vực miền bắc Sudan. [NASA](https://science.nasa.gov/image-detail/solar-panel-separation/)"
+ },
+ "ch00_2|F05 0:50-1:00|đúng|95524855b7ab": {
+  "verdict": "ĐÚNG",
+  "note": "Các khung cho thấy chính Hubble cạnh tay máy trong chuyến bảo dưỡng đầu tiên, phù hợp với đoạn lời giới thiệu kính và giải thích lỗi gương. [Tư liệu NASA](https://svs.gsfc.nasa.gov/13082/)"
+ },
+ "ch00_2|F09 14:15-14:45|đúng|95524855b7ab": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh toàn thân Hubble với hai cánh pin trong ngày bay thứ tư của STS-61 cho thấy đúng chiếc kính đang được nhắc tới. [Tư liệu NASA](https://svs.gsfc.nasa.gov/13082/)"
+ },
+ "ch00_4|F12 10:00-10:15|đúng|961d5234a233": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh tổ bay STS-61 bước ra trong bộ đồ bay màu cam phù hợp với lời giới thiệu nhóm được giao sửa Hubble. [NASA](https://www.nasa.gov/history/30-years-ago-sts-61-the-first-hubble-servicing-mission/)"
+ },
+ "ch00_4|F12 8:20-9:00|đúng|961d5234a233": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh tổ bay STS-61 đi qua hành lang trong ngày phóng khớp với giai đoạn chuẩn bị lên đường sửa Hubble. [NASA](https://www.nasa.gov/history/30-years-ago-sts-61-the-first-hubble-servicing-mission/)"
+ },
+ "ch01_1|F06 3:00-4:40|đúng|9d14fa2d37c2": {
+  "verdict": "ĐÚNG",
+  "note": "Các cảnh tổ bay, bệ phóng và xe đưa đón thuộc phần chuẩn bị phóng của chính sứ mệnh STS-31 tại Kennedy Space Center. [Tư liệu NASA](https://svs.gsfc.nasa.gov/13081/)"
+ },
+ "ch01_1|F06 10:00-11:40|đúng|9d14fa2d37c2": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh Discovery bay lên thuộc đúng vụ phóng STS-31 ngày 24 tháng 4 năm 1990 để đưa Hubble lên quỹ đạo. [Tư liệu NASA](https://svs.gsfc.nasa.gov/13081/)"
+ },
+ "ch01_2|F22|đúng|d206958e7573": {
+  "verdict": "ĐÚNG",
+  "note": "NASA ghi chú đây là ảnh Nancy Grace Roman bên mô hình tiền thân của Hubble năm 1966. [NASA](https://science.nasa.gov/image-detail/ngr2/)"
+ },
+ "ch01_2|F21|đúng|d206958e7573": {
+  "verdict": "ĐÚNG",
+  "note": "Ảnh năm 1962 cho thấy đúng Nancy Grace Roman trong giai đoạn lời kể, bên mô hình OSO. [NASA](https://science.nasa.gov/people/nancy-roman/)"
+ },
+ "ch01_3|F06 6:40-7:00|đúng|a969af415044": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh Discovery trên bệ và phòng điều khiển thuộc giai đoạn chuẩn bị phóng Hubble của STS-31 năm 1990. [NASA](https://science.nasa.gov/svs/hubble-archive-launch-sts-31/)"
+ },
+ "ch01_3|F06 8:00-8:40|đúng|a969af415044": {
+  "verdict": "ĐÚNG",
+  "note": "Các góc quay Discovery trên bệ phóng STS-31 khớp với câu kể Hubble cuối cùng đã lên bệ vào năm 1990. [NASA](https://science.nasa.gov/svs/hubble-archive-launch-sts-31/)"
+ },
+ "ch01_4|F01 0:00-1:20|đúng|71eeb21c1060": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh phòng điều khiển và Hubble cạnh cánh tay robot thuộc đợt triển khai kính từ Discovery trong sứ mệnh STS-31. [NASA](https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/deployment/)"
+ },
+ "ch01_4|F06 30:10-30:40|đúng|71eeb21c1060": {
+  "verdict": "ĐÚNG",
+  "note": "Các khung cho thấy tổ bay STS-31 mặc đồ và chuẩn bị cho khả năng phải ra ngoài tàu trong lúc triển khai Hubble. [NASA](https://science.nasa.gov/svs/hubble-archive-launch-sts-31/)"
+ },
+ "ch01_4|F06 32:00-32:40|đúng|71eeb21c1060": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh cánh pin và phòng điều khiển thuộc đoạn băng NASA đánh dấu sự cố kẹt cánh pin thứ hai của Hubble. [NASA](https://science.nasa.gov/svs/hubble-archive-launch-sts-31/)"
+ },
+ "ch01_4|F06 36:30-37:10|đúng|71eeb21c1060": {
+  "verdict": "ĐÚNG",
+  "note": "Các khung cho thấy Hubble tách khỏi cánh tay robot của Discovery và trôi ra xa trên nền Trái Đất. [NASA](https://science.nasa.gov/svs/hubble-archive-launch-sts-31/)"
+ },
+ "ch01_5|F14 0:20-1:50|đúng|c9661f0decd0": {
+  "verdict": "ĐÚNG",
+  "note": "Bảng tên trong khung hình xác nhận Douglas Broome, đúng người phát biểu tại buổi họp báo NASA ngày 27 tháng 6 năm 1990. [Tư liệu NASA](https://science.nasa.gov/svs/hubble-archive-post-deployment/)"
+ },
+ "ch01_7|F06 36:40-37:10|đúng|945f72e5b6a2": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Cảnh triển khai Hubble từ tàu Discovery dùng được để giới thiệu kính, nhưng tránh để lời dẫn gán quầng sáng che các thiên hà mờ cho hình đang chiếu. [NASA](https://www.nasa.gov/mission/sts-31/)"
+ },
+ "ch01_7|F06 26:00-26:30|đúng|945f72e5b6a2": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Phòng điều khiển và Hubble trong tư liệu STS-31 dùng được làm nền, miễn là lời dẫn tránh gán cho cảnh này việc quan sát hoặc phát hiện quầng sáng. [NASA](https://www.nasa.gov/mission/sts-31/)"
+ },
+ "ch02_1|F24|đúng|315c839f1eab": {
+  "verdict": "ĐÚNG",
+  "note": "Đây là cảnh kiểm tra chính gương chính Hubble tại Perkin-Elmer, phù hợp với đoạn kể về việc chế tạo và kiểm tra gương. [Ảnh NASA](https://science.nasa.gov/image-detail/space-telescope-primary-mirror-being-inspected-mix-file-2/)"
+ },
+ "ch02_3|F24|đúng|1960731a117c": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Ảnh kiểm tra đúng chiếc gương dùng được làm nền nếu lời dẫn tránh gọi đây là cảnh đang mài gương hoặc đang đọc mẫu sáng của bộ hiệu chỉnh triệt tiêu. [Ảnh NASA](https://science.nasa.gov/image-detail/space-telescope-primary-mirror-being-inspected-mix-file-2/)"
+ },
+ "ch02_3|F23|đúng|1960731a117c": {
+  "verdict": "ĐÚNG",
+  "note": "Khung hình cho thấy chính gương Hubble đang được đánh bóng tại Perkin-Elmer, khớp với công đoạn lời dẫn mô tả. [Ảnh NASA](https://science.nasa.gov/image-detail/mirror_polishing/)"
+ },
+ "ch02_4|F24|đúng|d711e951757f": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Ảnh kiểm tra gương dùng được làm nền nếu lời dẫn tránh gán cho cảnh này lần đo phát hiện sai lệch hoặc việc gạt kết quả sang một bên. [Ảnh NASA](https://science.nasa.gov/image-detail/space-telescope-primary-mirror-being-inspected-mix-file-2/)"
+ },
+ "ch03_1|F06 36:40-37:10|đúng|224da649d25d": {
+  "verdict": "SAI",
+  "note": "Cảnh triển khai Hubble của STS-31 lệch sự kiện khi lời kể về những lời chế giễu NASA và cảnh có ảnh Hubble trong phim Die nackte Kanone 2½. [NASA](https://www.nasa.gov/mission/sts-31/)"
+ },
+ "ch03_1|F06 26:00-26:30|đúng|224da649d25d": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Đây là cảnh triển khai Hubble tháng 4 năm 1990, dùng để giới thiệu kính và tránh gán cảnh phòng điều khiển cho lúc NASA phát hiện ảnh mờ hoặc hứng chỉ trích vào mùa hè. [NASA](https://svs.gsfc.nasa.gov/13081/)"
+ },
+ "ch03_2|F09 14:00-14:40|đúng|8ccf8455ca24": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Cảnh Hubble trong chuyến sửa chữa STS-61 cho thấy các cánh pin, nhưng tránh giới thiệu đây là lúc chúng rung khi kính ra khỏi bóng Trái Đất. [NASA](https://svs.gsfc.nasa.gov/13082/)"
+ },
+ "ch03_2|F15 12:00-12:50|đúng|8ccf8455ca24": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Cảnh thu giữ Hubble trong chuyến STS-61 có thể minh họa hình dáng kính và cánh pin, nhưng tránh gán cảnh này cho lúc cánh pin rung hoặc con quay bị hỏng. [NASA](https://svs.gsfc.nasa.gov/13082/)"
+ },
+ "ch03_3|F13 4:20-5:40|đúng|c91c2d7b4466": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Cảnh diễn tập trên mặt đất minh họa cách phi hành gia thao tác với thiết bị, nên tránh giới thiệu đây là cảnh chế tạo Hubble ban đầu hoặc sửa kính trên quỹ đạo. [NASA](https://svs.gsfc.nasa.gov/13082/)"
+ },
+ "ch03_3|F13 16:40-17:40|đúng|c91c2d7b4466": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Hoạt họa thay WFPC2 minh họa cách rút mô-đun khỏi Hubble, nên lời dẫn cần tránh gọi đây là cảnh quay lần thay camera thật. [NASA](https://svs.gsfc.nasa.gov/13082/)"
+ },
+ "ch04_2|F13 12:40-15:20|đúng|b82a02604b8e": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Đây là cảnh lắp thử đúng camera WFPC2 tại Goddard, nên dùng để minh họa việc chuẩn bị camera và tránh gán các thao tác trong hình cho công đoạn mài gương. [NASA](https://svs.gsfc.nasa.gov/13082/)"
+ },
+ "ch04_5|F13 37:30-38:10|đúng|9763ce506dfa": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Hoạt họa minh họa đúng cơ cấu triển khai tay gương của COSTAR, nên tránh giới thiệu đây là cảnh cơ cấu thật bung ra trong Hubble trên quỹ đạo. [NASA](https://svs.gsfc.nasa.gov/13082/)"
+ },
+ "ch04_6|F13 0:00-3:40|đúng|43a05f8790fb": {
+  "verdict": "ĐÚNG",
+  "note": "Đây là cảnh tập dưới nước chuẩn bị cho STS-61 tại Marshall ở Alabama, một trong hai địa điểm lời dẫn nêu. [Kho tư liệu NASA](https://svs.gsfc.nasa.gov/13082/) [Lịch sử STS-61](https://www.nasa.gov/history/30-years-ago-sts-61-the-first-hubble-servicing-mission/)"
+ },
+ "ch04_6|F13 7:40-9:00|đúng|43a05f8790fb": {
+  "verdict": "ĐÚNG",
+  "note": "Đây là cảnh tập dưới nước của STS-61 tại bể WETF ở Houston, Texas, nên dùng ở phần lời kể việc tập luyện và tránh gán riêng khung này cho Alabama. [Nhật ký tư liệu NASA](https://science.nasa.gov/svs/hubble-archive-servicing-mission-1-sts-61/) · [Địa điểm WETF](https://www.nasa.gov/history/40-years-ago-five-months-until-sts-1-launch/)"
+ },
+ "ch04_7|F13 6:00-7:20|đúng|11fd0122451d": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Cảnh tập thực tế ảo trước STS-61 dùng được dưới câu nói về áp lực phải thành công của NASA, nhưng tránh đặt dưới chỗ nhắc trực tiếp tai nạn Challenger năm 1986. [Nhật ký tư liệu NASA](https://science.nasa.gov/svs/hubble-archive-servicing-mission-1-sts-61/)"
+ },
+ "ch04_7|F12 5:20-7:00|đúng|11fd0122451d": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh tổ bay STS-61 chuẩn bị trong ngày phóng khớp với phần lời về áp lực của chuyến sửa Hubble, nên đặt sau câu nhắc tai nạn Challenger. [Tư liệu ngày phóng NASA](https://science.nasa.gov/svs/hubble-archive-servicing-mission-1-sts-61/)"
+ },
+ "ch05_1|F12 25:00-27:40|đúng|1da5bcd6de99": {
+  "verdict": "ĐÚNG",
+  "note": "Đây là cảnh Endeavour bay lên trong đêm ở lần phóng thành công của STS-61 lúc 4 giờ 27 sáng ngày 2 tháng 12 năm 1993 tại Florida. [Tư liệu ngày phóng NASA](https://science.nasa.gov/svs/hubble-archive-servicing-mission-1-sts-61/) · [Hồ sơ STS-61](https://www.nasa.gov/mission/sts-61/)"
+ },
+ "ch05_2|F12 8:20-10:20|đúng|94db28c69d6f": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh tổ bay STS-61 ở hành lang trước giờ phóng phù hợp với phần xướng tên thành viên, dù ba khung chỉ cho thấy một phần tổ bay. [Tư liệu ngày phóng NASA](https://science.nasa.gov/svs/hubble-archive-servicing-mission-1-sts-61/)"
+ },
+ "ch05_2|F17|đúng|94db28c69d6f": {
+  "verdict": "ĐÚNG",
+  "note": "Ảnh cho thấy Claude Nicollier tại trạm điều khiển cánh tay robot trên Endeavour trong chính chuyến STS-61, khớp với lời giới thiệu ông. [Ảnh NASA Hubble](https://www.flickr.com/photos/nasahubble/28127833675)"
+ },
+ "ch05_2|F13 33:20-33:50|đúng|94db28c69d6f": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh phỏng vấn Claude Nicollier trong phòng sạch trước STS-61 hợp với câu giới thiệu vai trò của ông ở ESA và Hubble, còn các câu về Lausanne và Genève kể một giai đoạn khác. [Tư liệu ESA](https://www.esa.int/media/hst-solar-array-replacement-hubble)"
+ },
+ "ch05_3|F15 6:00-6:50|đúng|27418b919af1": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh cánh tay robot của Endeavour giữ Hubble khớp với cuộc thu giữ ngày 4 tháng 12, và hồ sơ ESA xác nhận thao tác bắt diễn ra trên Nam Thái Bình Dương. [Tư liệu ngày bay thứ ba của NASA](https://science.nasa.gov/svs/hubble-archive-servicing-mission-1-sts-61/) · [Tường thuật ESA](https://www.esa.int/missions/about-us/directorates/human-and-robotic-exploration/hubble-telescope-1st-servicing-mission)"
+ },
+ "ch05_3|F15 22:00-23:10|đúng|27418b919af1": {
+  "verdict": "ĐÚNG",
+  "note": "Góc cận từ camera tay máy thuộc cảnh Endeavour bắt Hubble ngày 4 tháng 12. [Tư liệu NASA](https://svs.gsfc.nasa.gov/13082/)"
+ },
+ "ch05_3|F15 5:15-5:35|đúng|27418b919af1": {
+  "verdict": "ĐÚNG",
+  "note": "Phòng điều khiển Houston của STS-61 trong ngày bắt Hubble phù hợp với câu Covey báo tin về Houston. [Lịch sử NASA](https://www.nasa.gov/history/30-years-ago-sts-61-the-first-hubble-servicing-mission/)"
+ },
+ "ch05_4|F15 12:00-12:50|đúng|aa564bb0d9e5": {
+  "verdict": "ĐÚNG",
+  "note": "Hubble dựng đứng trong khoang hàng Endeavour ở tư liệu ngày bay thứ ba, đúng giai đoạn Nicollier đưa kính lên giá đỡ. [Lịch sử NASA](https://www.nasa.gov/history/30-years-ago-sts-61-the-first-hubble-servicing-mission/)"
+ },
+ "ch05_4|F09 15:00-15:40|đúng|aa564bb0d9e5": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Cảnh ngày bay thứ tư cho thấy Hubble đã ở trong khoang, nên đặt dưới câu chuyển sang ngày sửa chữa để tránh gán hình cho thao tác đặt kính của Nicollier hôm trước. [Lịch sử NASA](https://www.nasa.gov/history/30-years-ago-sts-61-the-first-hubble-servicing-mission/)"
+ },
+ "ch06_1|F05 0:28-0:45|đúng|111fab1e2118": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh tay máy đưa phi hành gia tới khoang mở trên Hubble phù hợp với lời tổng quan về vai trò của tay máy trong các chuyến đi bộ ngoài không gian. [Tư liệu NASA](https://svs.gsfc.nasa.gov/13082/)"
+ },
+ "ch06_1|F09 21:00-22:20|đúng|111fab1e2118": {
+  "verdict": "ĐÚNG",
+  "note": "Hai phi hành gia làm việc bên Hubble trong chuyến đi bộ ngoài không gian đầu tiên của STS-61, phù hợp với đoạn giới thiệu các đội luân phiên. [Tư liệu NASA](https://svs.gsfc.nasa.gov/13082/)"
+ },
+ "ch06_2|F09 9:00-9:40|đúng|0a682bc9c76b": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh chuẩn bị trang phục bên trong Endeavour thuộc giai đoạn ngay trước chuyến đi bộ ngoài không gian đầu tiên. [Tư liệu NASA](https://svs.gsfc.nasa.gov/13082/)"
+ },
+ "ch06_2|F09 24:40-25:20|đúng|0a682bc9c76b": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh phi hành gia thao tác bên Hubble thuộc chuyến đi bộ ngoài không gian đầu tiên, còn thao tác siết dây để đóng cửa chưa thể xác nhận từ ba khung hình. [Tư liệu NASA](https://svs.gsfc.nasa.gov/13082/)"
+ },
+ "ch06_3|F05 2:55-3:18|đúng|78f6b9ad4fe8": {
+  "verdict": "ĐÚNG",
+  "note": "Đây là cảnh cánh pin thật của Hubble trôi đi sau khi được thả, và ESA xác nhận Thornton thả cánh này khi tàu bay qua Somalia. [ESA](https://www.esa.int/missions/about-us/directorates/human-and-robotic-exploration/hubble-telescope-1st-servicing-mission)"
+ },
+ "ch06_4|F10 18:40-21:00|đúng|fea9f396f22b": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh thao tác tại khoang camera của Hubble thuộc lần đi bộ ngoài không gian thứ ba, diễn ra vào ngày bay thứ sáu của STS-61. [NASA](https://svs.gsfc.nasa.gov/13082/)"
+ },
+ "ch06_4|F10 24:40-25:40|đúng|fea9f396f22b": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh chiếu đèn vào khoang camera của Hubble thuộc cùng đợt thay WFPC2, dù ba khung chưa cho thấy rõ gương nhỏ ở đầu camera. [NASA](https://svs.gsfc.nasa.gov/13082/)"
+ },
+ "ch06_5|F05 1:20-2:10|đúng|56f1ecb7df9f": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh chuyển thiết bị tại khoang mở của Hubble phù hợp với đợt lắp COSTAR, và lời nên gọi đây là lần đi bộ ngoài không gian thứ tư vì nó diễn ra vào ngày bay thứ bảy. [NASA](https://www.nasa.gov/history/30-years-ago-sts-61-the-first-hubble-servicing-mission/)"
+ },
+ "ch06_5|F18|đúng|56f1ecb7df9f": {
+  "verdict": "ĐÚNG",
+  "note": "Chú thích gốc xác nhận đây là ảnh chụp trong lúc Thornton làm việc lắp COSTAR, dù Hubble và khoang hàng Endeavour phần lớn chìm trong bóng tối. [Ảnh và chú thích gốc](https://nasa.getarchive.net/media/astronaut-kathryn-thornton-during-installation-of-costar-on-hst-8db1b2)"
+ },
+ "ch06_6|F11 0:40-2:00|đúng|5da6843b8df9": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh Endeavour ngày bay thứ tám khớp phần lời về lần đi bộ thứ năm, còn đến câu Nicollier thả Hubble thì cần cắt sang tư liệu ngày bay thứ chín. [NASA](https://svs.gsfc.nasa.gov/13082/)"
+ },
+ "ch06_7|F05 3:40-3:50|đúng|144b74bb3019": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh tay máy rời Hubble phù hợp với lời dẫn về giai đoạn sau sửa chữa, khi kết quả quang học còn chờ kiểm chứng."
+ },
+ "ch07_1|F07 1:40-2:30|đúng|2eb2ee10e2bc": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh nhóm quan sát quanh màn hình thuộc tư liệu First Light sau SM1, và NASA ghi nhận buổi xem ảnh thử đầu tiên tại Baltimore diễn ra ngày 18/12/1993. [Tư liệu NASA](https://svs.gsfc.nasa.gov/13082/) [Niên biểu NASA](https://science.nasa.gov/missions/hubble/hubble-celebrates-30th-anniversary-of-servicing-mission-1/)"
+ },
+ "ch07_2|F07 1:00-1:20|đúng|4cc1d4b332ae": {
+  "verdict": "ĐÚNG",
+  "note": "Tư liệu cho thấy M100 mờ trước sửa chữa rồi rõ nét sau sửa chữa, còn ảnh 2 khớp trực tiếp với lời mô tả hai ảnh đặt cạnh nhau. [NASA](https://svs.gsfc.nasa.gov/13082/)"
+ },
+ "ch07_2|F20|đúng|4cc1d4b332ae": {
+  "verdict": "ĐÚNG",
+  "note": "Đây là cặp ảnh lõi M100 NASA công bố ngày 13/1/1994, với ảnh mờ bên trái và ảnh rõ hơn bên phải. [NASA/JPL](https://www.jpl.nasa.gov/news/the-camera-that-saved-hubble-twice-jpls-wide-field-and-planetary-camera-2/)"
+ },
+ "ch07_3|F08 10:20-11:00|đúng|a580034778e8": {
+  "verdict": "ĐÚNG",
+  "note": "Barbara Mikulski đứng tại bục trong buổi họp báo ngày 13/1/1994 và giơ bảng so sánh trước và sau COSTAR. [NASA](https://science.nasa.gov/missions/hubble/hubble-celebrates-30th-anniversary-of-servicing-mission-1/)"
+ },
+ "ch07_4|F30|đúng|7e17e5ae41a2": {
+  "verdict": "ĐÚNG",
+  "note": "Đây là ảnh gốc năm 1995 của Các Cột Sáng Tạo trong tinh vân Đại Bàng, do Hubble chụp bằng WFPC2. [NASA](https://science.nasa.gov/asset/hubble/1995-hubble-wfpc2-image-of-m16/)"
+ },
+ "ch07_4|F31|đúng|7e17e5ae41a2": {
+  "verdict": "ĐÚNG",
+  "note": "Đây là Hubble Deep Field gốc, được WFPC2 ghi hình tháng 12/1995 và NASA công bố ngày 15/1/1996. [NASA](https://science.nasa.gov/missions/hubble/hubbles-deepest-view-of-the-universe-unveils-bewildering-galaxies-across-billions-of-years/)"
+ },
+ "ch07_4|F32|đúng|7e17e5ae41a2": {
+  "verdict": "ĐÚNG",
+  "note": "Andrew Feustel đang chuyển COSTAR về vị trí cất giữ sau khi tháo khỏi Hubble trong chuyến STS-125 năm 2009. [NASA](https://www.nasa.gov/history/15-years-ago-sts-125-the-final-hubble-servicing-mission/)"
+ },
+ "ch08_1|F25 0:00-0:22|đúng|953e6d05bc43": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh quay từ drone đúng vụ phóng Roman ngày 30/8/2026, còn nếu phim phát trước buổi công bố ngày 7/12 thì lời về những ảnh đầu tiên nên dùng thì tương lai. [Cảnh phóng NASA](https://images.nasa.gov/details/KSC-20260830-MH-SPX01-0001-Roman_Space_Telescope_Launch_ISO_Drone-4K-M26246) · [Lịch công bố NASA](https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/romans-first-images-to-be-revealed/)"
+ },
+ "ch08_1|F26 0:00-0:40|đúng|953e6d05bc43": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh Roman trong phòng sạch trước khi phóng hợp với câu giới thiệu kính, còn câu nêu ngày phóng 30/8 nên đi với cảnh cất cánh ở ảnh 7. [NASA](https://science.nasa.gov/svs/roman-go-for-launch/)"
+ },
+ "ch08_3|F06 36:40-37:10|đúng|14f916a0b9fe": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh triển khai Hubble trong nhiệm vụ STS-31 phù hợp với phần hồi tưởng về buổi đầu của Hubble, nên đặt hình từ câu «Die Geschichte eines Teleskops» để tránh nhầm với Roman."
+ },
+ "ch08_3|F23|đúng|14f916a0b9fe": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh đánh bóng gương chính của Hubble tại Perkin-Elmer minh họa đúng công đoạn chế tạo chiếc gương được nhắc đến, còn vết sơn đen và sai lệch 2,2 micromét không thể nhận ra trong ảnh."
+ }
+}

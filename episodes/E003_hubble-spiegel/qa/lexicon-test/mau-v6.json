@@ -1,0 +1,38 @@
+[
+ {
+  "n": 1,
+  "term": "Nicollier",
+  "sentence": "Claude Nicollier, Jahrgang 1944, der erste Astronaut der Schweiz.",
+  "sent_to_tts": "Klohd Nikoljeh, Jahrgang 1944, der erste Astronaut der Schweiz.",
+  "lexicon": "Nikoljeh",
+  "start": 0.0,
+  "end": 6.3
+ },
+ {
+  "n": 2,
+  "term": "Covey",
+  "sentence": "An Bord ist Kommandant Richard Covey, dazu Kenneth Bowersox, Story Musgrave, Jeffrey Hoffman, Kathryn Thornton und Tom Akers.",
+  "sent_to_tts": "An Bord ist Kommandant Ritscherd Kawwi, dazu Kenneth Bauerssox, Story Massgreyv, Jeffrey Hoffman, Kathryn Thornton und Tom Ejkers.",
+  "lexicon": "Kawwi",
+  "start": 7.5,
+  "end": 17.2
+ },
+ {
+  "n": 3,
+  "term": "Musgrave",
+  "sentence": "An Bord ist Kommandant Richard Covey, dazu Kenneth Bowersox, Story Musgrave, Jeffrey Hoffman, Kathryn Thornton und Tom Akers.",
+  "sent_to_tts": "An Bord ist Kommandant Ritscherd Kawwi, dazu Kenneth Bauerssox, Story Massgreyv, Jeffrey Hoffman, Kathryn Thornton und Tom Ejkers.",
+  "lexicon": "Massgreyv",
+  "start": 18.4,
+  "end": 28.1
+ },
+ {
+  "n": 4,
+  "term": "WFPC2",
+  "sentence": "Eine neue Weitwinkelkamera ist ohnehin schon in Arbeit, die WFPC2.",
+  "sent_to_tts": "Eine neue Weitwinkelkamera ist ohnehin schon in Arbeit, die Weh-Ef-Pe-Ze zwei.",
+  "lexicon": "Weh-Ef-Pe-Ze zwei",
+  "start": 29.3,
+  "end": 34.8
+ }
+]

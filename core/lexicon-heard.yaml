@@ -77,7 +77,6 @@ terms:
   Connecticut: {say: Konnettikatt, src: E003 thử tên lượt 1 (qc-lexicon)}
   Kodak: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
   2½: {say: zweieinhalb, src: E003 thử tên lượt 1 (qc-lexicon)}
-  WFPC2: {say: We-Ef-Pe-Ze zwei, src: E003 thử tên lượt 1 (qc-lexicon)}
   Dornier: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
   Friedrichshafen: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
   James Crocker: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
@@ -91,7 +90,6 @@ terms:
   Tom Akers: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
   Akers: {say: Ejkers, src: E003 thử tên lượt 1 (qc-lexicon)}
   Claude Nicollier: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
-  Nicollier: {say: Nikolljee, src: E003 thử tên lượt 1 (qc-lexicon)}
   Lausanne: {say: Losann, src: E003 thử tên lượt 1 (qc-lexicon)}
   Genf: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
   Südpazifik: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
@@ -106,4 +104,8 @@ terms:
   Lew Allen: {say: null, src: E003 thử tên lượt 2 (qc-lexicon)}
   Kenneth Bowersox: {say: null, src: E003 thử tên lượt 2 (qc-lexicon)}
   Richard Covey: {say: null, src: E003 thử tên lượt 3 (qc-lexicon)}
-  Covey: {say: Kavvi, src: E003 thử tên lượt 3 (qc-lexicon)}
+  Nicollier: {say: Nikoljeh, src: E003 thử tên lượt 6 (qc-lexicon)}
+  Covey: {say: Kawwi, src: E003 thử tên lượt 6 (qc-lexicon)}
+  WFPC2: {say: Weh-Ef-Pe-Ze zwei, src: E003 thử tên lượt 6 (qc-lexicon)}
+  Story Musgrave: {say: null, src: E003 thử tên lượt 7 (qc-lexicon)}
+  Musgrave: {say: null, src: E003 thử tên lượt 9 (qc-lexicon)}

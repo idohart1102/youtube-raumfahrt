@@ -27,3 +27,65 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T12:28:17 upgrade-core 425f120b5f9d → 469709ac35a1: MrBeast quyết 2026-12-06: luồng v4 + luật thumbnail v5.0
 - 2026-12-06T12:43:06 upgrade-core 469709ac35a1 → f00c3ef9ec7a: MrBeast quyết 2026-12-06: thẻ chương bỏ KAPITEL (Sếp chốt)
 - 2026-12-06T13:18:10 upgrade-core f00c3ef9ec7a → c4a6f879378d: MrBeast quyết 2026-12-06: luật chữ trên hình kiểu phim tài liệu (Sếp chốt)
+- 2026-12-06T14:55:47 gỡ cờ dừng (thêm 1 lượt cho script): MrBeast quyết (msg_71b4177786a4), Sếp bảo triển khai 2026-12-06: cho 1 lượt qc-script sau khi sửa 2 câu dữ kiện
+- 2026-12-06T15:03:07 Opus cho ngoại lệ cổng coverage: Bản kịch bản sửa 2 câu dữ kiện (F23, F53): GPT vẫn chỉ 1 SAI ở ch03_1 (đoạn chế giễu 1990). Không có hình hợp pháp cho phim/TV chế giễu; lối thoát minh họa (V10) đã thử nhưng làm tư liệu thật 6 phút đầu tụt 70% (sàn 75%). Giữ nền là chính Hubble 1990, lời không gán hình; 65/66 mốc ĐẠT.
+- 2026-12-06T15:07:24 bỏ qua thử tên cho Endeavour, Story Musgrave, Musgrave: 5 vòng thử tên, Endeavour/Musgrave dao động giữa các đề xuất của Neon High; đặt theo đề xuất vòng 5, cổng giọng nghe lại
+- 2026-12-06T13:30 ch03_1 (đoạn chế giễu 1990): giữ ngoại lệ Opus theo điều kiện MrBeast (msg_ef69ed8f3c16): hình là tư liệu NASA phạm vi công cộng cùng thời (F06 Hubble trên quỹ đạo 1990; ở bước dựng thêm F14 họp báo NASA 27.06.1990), không dùng biếm họa, bìa báo, clip TV. Sàn tư liệu thật dự kiến: cả tập 79%, 6 phút đầu 78% (≥ 75%). Không sửa lời vì kịch bản đã ĐẠT vòng 4 (sửa lời sẽ phải chấm lại, đã hết trần).
+- 2026-12-06T15:15:31 giọng: khớp 98.5%, 5 nghi nặng, tạo 33 đoạn (9612 ký tự)
+- 2026-12-06T15:15:31 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-115303/thu.mp3 (6.0 MB): bản sao gửi người chấm (qc-lexicon_20261206-115303); bản gốc còn
+- 2026-12-06T15:15:31 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-115558/thu.mp3 (1.1 MB): bản sao gửi người chấm (qc-lexicon_20261206-115558); bản gốc còn
+- 2026-12-06T15:15:31 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-115823/thu.mp3 (0.8 MB): bản sao gửi người chấm (qc-lexicon_20261206-115823); bản gốc còn
+- 2026-12-06T15:15:31 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-120015/thu.mp3 (0.5 MB): bản sao gửi người chấm (qc-lexicon_20261206-120015); bản gốc còn
+- 2026-12-06T15:15:31 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-120159/thu.mp3 (0.4 MB): bản sao gửi người chấm (qc-lexicon_20261206-120159); bản gốc còn
+- 2026-12-06T15:15:31 prune.py: đã dọn 5 file, giải phóng 0.01 GB
+- 2026-12-06T15:19:54 thử tên lượt 6: 4 tên (Nicollier, Covey, Musgrave, WFPC2), 401 ký tự TTS
+- 2026-12-06T15:22:28 giọng: khớp 98.8%, 4 nghi nặng, tạo 9 đoạn (2654 ký tự)
+- 2026-12-06T15:22:28 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-151954/P1-hubble-13mm.jpg (0.2 MB): bản sao gửi người chấm (qc-lexicon_20261206-151954); bản gốc còn
+- 2026-12-06T15:22:28 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-151954/P2-nicollier.jpg (0.1 MB): bản sao gửi người chấm (qc-lexicon_20261206-151954); bản gốc còn
+- 2026-12-06T15:22:28 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-151954/thu.mp3 (0.6 MB): bản sao gửi người chấm (qc-lexicon_20261206-151954); bản gốc còn
+- 2026-12-06T15:22:28 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-151545/ch00.mp3 (1.0 MB): bản sao gửi người chấm (qc-voice_20261206-151545); bản gốc còn
+- 2026-12-06T15:22:28 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-151545/ch01.mp3 (2.2 MB): bản sao gửi người chấm (qc-voice_20261206-151545); bản gốc còn
+- 2026-12-06T15:22:28 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-151545/ch02.mp3 (1.5 MB): bản sao gửi người chấm (qc-voice_20261206-151545); bản gốc còn
+- 2026-12-06T15:22:28 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-151545/ch03.mp3 (1.1 MB): bản sao gửi người chấm (qc-voice_20261206-151545); bản gốc còn
+- 2026-12-06T15:22:28 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-151545/ch04.mp3 (2.1 MB): bản sao gửi người chấm (qc-voice_20261206-151545); bản gốc còn
+- 2026-12-06T15:22:28 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-151545/ch05.mp3 (1.2 MB): bản sao gửi người chấm (qc-voice_20261206-151545); bản gốc còn
+- 2026-12-06T15:22:28 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-151545/ch06.mp3 (2.2 MB): bản sao gửi người chấm (qc-voice_20261206-151545); bản gốc còn
+- 2026-12-06T15:22:28 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-151545/ch07.mp3 (1.1 MB): bản sao gửi người chấm (qc-voice_20261206-151545); bản gốc còn
+- 2026-12-06T15:22:28 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-151545/ch08.mp3 (1.2 MB): bản sao gửi người chấm (qc-voice_20261206-151545); bản gốc còn
+- 2026-12-06T15:22:28 prune.py: đã dọn 12 file, giải phóng 0.01 GB
+- 2026-12-06T15:25:21 gỡ cờ dừng: áp bảng mục giong-ten cho voice: Musgrave đọc lệch ở ch06_2, ch06_4, ch06_6 (đúng ở ch05_2, ch06_1): sửa mục chung Musgrave trong lexicon, thử tên, tạo lại mọi đoạn có Musgrave (core/policy.yaml, bộ máy bản 5)
+- 2026-12-06T15:25:32 thử tên lượt 7: 2 tên (Musgrave, Story Musgrave), 260 ký tự TTS
+- 2026-12-06T15:28:02 giọng: khớp 98.6%, 4 nghi nặng, tạo 5 đoạn (1797 ký tự)
+- 2026-12-06T15:28:02 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-152532/P1-hubble-13mm.jpg (0.2 MB): bản sao gửi người chấm (qc-lexicon_20261206-152532); bản gốc còn
+- 2026-12-06T15:28:02 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-152532/P2-nicollier.jpg (0.1 MB): bản sao gửi người chấm (qc-lexicon_20261206-152532); bản gốc còn
+- 2026-12-06T15:28:02 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-152532/thu.mp3 (0.4 MB): bản sao gửi người chấm (qc-lexicon_20261206-152532); bản gốc còn
+- 2026-12-06T15:28:02 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-152232/ch00.mp3 (1.0 MB): bản sao gửi người chấm (qc-voice_20261206-152232); bản gốc còn
+- 2026-12-06T15:28:02 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-152232/ch01.mp3 (2.2 MB): bản sao gửi người chấm (qc-voice_20261206-152232); bản gốc còn
+- 2026-12-06T15:28:02 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-152232/ch02.mp3 (1.5 MB): bản sao gửi người chấm (qc-voice_20261206-152232); bản gốc còn
+- 2026-12-06T15:28:02 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-152232/ch03.mp3 (1.1 MB): bản sao gửi người chấm (qc-voice_20261206-152232); bản gốc còn
+- 2026-12-06T15:28:02 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-152232/ch04.mp3 (2.1 MB): bản sao gửi người chấm (qc-voice_20261206-152232); bản gốc còn
+- 2026-12-06T15:28:02 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-152232/ch05.mp3 (1.2 MB): bản sao gửi người chấm (qc-voice_20261206-152232); bản gốc còn
+- 2026-12-06T15:28:02 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-152232/ch06.mp3 (2.2 MB): bản sao gửi người chấm (qc-voice_20261206-152232); bản gốc còn
+- 2026-12-06T15:28:02 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-152232/ch07.mp3 (1.1 MB): bản sao gửi người chấm (qc-voice_20261206-152232); bản gốc còn
+- 2026-12-06T15:28:02 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-152232/ch08.mp3 (1.2 MB): bản sao gửi người chấm (qc-voice_20261206-152232); bản gốc còn
+- 2026-12-06T15:28:02 prune.py: đã dọn 12 file, giải phóng 0.01 GB
+- 2026-12-06T15:31:09 gỡ cờ dừng: áp bảng mục giong-ten cho voice: Musgrave vẫn đọc lệch ở ch06_1/2/4/6 với Massgrejv (đuôi -ejv vỡ âm): đổi sang cách viết không có cụm ej/ey (Massgrehw), thử tên, tạo lại mọi đoạn có Musgrave (core/policy.yaml, bộ máy bản 5)
+- 2026-12-06T15:31:20 thử tên lượt 8: 2 tên (Musgrave, Story Musgrave), 260 ký tự TTS
+- 2026-12-06T15:33:28 thử tên lượt 9: 2 tên (Musgrave, Story Musgrave), 258 ký tự TTS
+- 2026-12-06T15:35:20 giọng: khớp 98.8%, 4 nghi nặng, tạo 5 đoạn (1792 ký tự)
+- 2026-12-06T15:35:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-153120/P1-hubble-13mm.jpg (0.2 MB): bản sao gửi người chấm (qc-lexicon_20261206-153120); bản gốc còn
+- 2026-12-06T15:35:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-153120/P2-nicollier.jpg (0.1 MB): bản sao gửi người chấm (qc-lexicon_20261206-153120); bản gốc còn
+- 2026-12-06T15:35:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-153120/thu.mp3 (0.4 MB): bản sao gửi người chấm (qc-lexicon_20261206-153120); bản gốc còn
+- 2026-12-06T15:35:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-153328/P1-hubble-13mm.jpg (0.2 MB): bản sao gửi người chấm (qc-lexicon_20261206-153328); bản gốc còn
+- 2026-12-06T15:35:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-153328/P2-nicollier.jpg (0.1 MB): bản sao gửi người chấm (qc-lexicon_20261206-153328); bản gốc còn
+- 2026-12-06T15:35:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261206-153328/thu.mp3 (0.3 MB): bản sao gửi người chấm (qc-lexicon_20261206-153328); bản gốc còn
+- 2026-12-06T15:35:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-152802/ch00.mp3 (1.0 MB): bản sao gửi người chấm (qc-voice_20261206-152802); bản gốc còn
+- 2026-12-06T15:35:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-152802/ch01.mp3 (2.2 MB): bản sao gửi người chấm (qc-voice_20261206-152802); bản gốc còn
+- 2026-12-06T15:35:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-152802/ch02.mp3 (1.5 MB): bản sao gửi người chấm (qc-voice_20261206-152802); bản gốc còn
+- 2026-12-06T15:35:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-152802/ch03.mp3 (1.1 MB): bản sao gửi người chấm (qc-voice_20261206-152802); bản gốc còn
+- 2026-12-06T15:35:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-152802/ch04.mp3 (2.1 MB): bản sao gửi người chấm (qc-voice_20261206-152802); bản gốc còn
+- 2026-12-06T15:35:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-152802/ch05.mp3 (1.2 MB): bản sao gửi người chấm (qc-voice_20261206-152802); bản gốc còn
+- 2026-12-06T15:35:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-152802/ch06.mp3 (2.2 MB): bản sao gửi người chấm (qc-voice_20261206-152802); bản gốc còn
+- 2026-12-06T15:35:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-152802/ch07.mp3 (1.1 MB): bản sao gửi người chấm (qc-voice_20261206-152802); bản gốc còn
+- 2026-12-06T15:35:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-152802/ch08.mp3 (1.2 MB): bản sao gửi người chấm (qc-voice_20261206-152802); bản gốc còn
+- 2026-12-06T15:35:20 prune.py: đã dọn 15 file, giải phóng 0.01 GB
