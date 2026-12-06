@@ -35,7 +35,7 @@ Chấm theo từng cảnh, ĐẠT hoặc SỬA; không chấm điểm. Chỉ ti�
 |---|---|
 | Hình khớp lời, đúng lúc | 25 |
 | Âm thanh: nhạc dưới giọng, tắt đúng chỗ, SFX tiết chế, tiếng gốc rõ | 20 |
-| Chữ trên hình: tên chương (chỉ tên, không "KAPITEL"/số chương), thẻ, nhãn đúng luật (chỉ người/nơi/thời điểm, chỉ lần đầu, không nhãn loại hình, hình đứng thay không nhãn, tối đa 1 dấu FALSCH / X đỏ), đọc được | 15 |
+| Chữ trên hình: tên chương (chỉ tên, không "KAPITEL"/số chương), thẻ, nhãn đúng luật (chỉ người/nơi/thời điểm, chỉ lần đầu, không nhãn loại hình, hình đứng thay không nhãn, tối đa 1 dấu FALSCH / X đỏ), đọc được; từ E003: chú thích hình khó hiểu đúng sự thật, cần thiết, không kiểu slide, hình đứng thay chỉ mô tả đúng cái trong hình; người nói không rõ tên có vai trò + nguồn + năm, dòng tên đọc được trên điện thoại | 15 |
 | Chuyển động, điểm cắt, không rác tư liệu | 15 |
 | Đúng thời đại, đúng vật | 15 |
 | Giọng đọc đúng | 10 |
@@ -46,7 +46,7 @@ Chấm theo từng cảnh, ĐẠT hoặc SỬA; không chấm điểm. Chỉ ti�
 | Giữ chân: mở đầu, nhịp, không chỗ muốn tua | 20 |
 | Hình khớp lời, không lặp cảnh | 20 |
 | Âm thanh tổng thể | 15 |
-| Đúng thời đại, nhãn đúng | 15 |
+| Đúng thời đại, nhãn và chú thích đúng (từ E003: chú thích hình khó hiểu, vai trò người nói vô danh) | 15 |
 | Lời hứa của tiêu đề và thumbnail được trả | 15 |
 | Giọng đọc đúng | 10 |
 | 15-20 giây cuối trống; không chữ nguồn, credit, giấy phép trên hình (từ E003; E001-E002: màn hình nguồn có) | 5 |

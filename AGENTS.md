@@ -80,7 +80,7 @@
    - Hình phải khớp năm và sự vật được nhắc.
    - Hình đứng thay (đúng loại, khác vật hoặc khác năm): **không có nhãn "Symbolbild" hay nhãn ảnh minh họa nào trên hình** (Sếp chốt 2026-12-05 sau khi xem E001; E001 giữ bản cũ). Khai nội bộ trường `stand_in` trong `edl.json`; lời đoạn đó không khẳng định hình là chính sự kiện; ghi tính chất ảnh trong nhật ký tập và mô tả khi cần.
    - Không để thiết bị hiện đại (ví dụ ISS) lọt vào cảnh của năm cũ.
-4. **Thẻ trên hình theo `docs/card-rules.md`**: mặc định không đặt thẻ. Có ngân sách và giới hạn mật độ theo độ dài video. Thẻ không chép lại lời đọc. Nhãn kiểu phim tài liệu (Sếp chốt 2026-12-06, hiệu lực ngay; card-rules mục 6): nhãn chỉ ghi người/nơi/thời điểm, chỉ lần đầu, không giải thích loại hình ("Fernsehbild"…), hình đứng thay không nhãn; dấu FALSCH / X đỏ tối đa 1 mỗi tập.
+4. **Thẻ trên hình theo `docs/card-rules.md`**: mặc định không đặt thẻ. Có ngân sách và giới hạn mật độ theo độ dài video. Thẻ không chép lại lời đọc. Nhãn kiểu phim tài liệu (Sếp chốt 2026-12-06, hiệu lực ngay; card-rules mục 6): nhãn chỉ ghi người/nơi/thời điểm, chỉ lần đầu, không giải thích loại hình ("Fernsehbild"…), hình đứng thay không nhãn; dấu FALSCH / X đỏ tối đa 1 mỗi tập. Từ E003 (Sếp chốt 2026-12-06; card-rules mục 6.6-6.7): chú thích hình khó hiểu một dòng ngắn kiểu phim tài liệu (trường `caption`, tối đa 3 mỗi phút, không 2 trong 10 s, không trong 8 s đầu; hình đứng thay chỉ mô tả đúng cái trong hình); người nói không rõ tên ghi vai trò + nguồn + năm („Sprecher, US-Militärfilm · 1962“), dòng tên to rõ trên điện thoại.
 5. **Đề tài có người chết** kể tôn trọng, không phô cảnh. Không phát âm thanh ghi lại lúc tổ bay tử nạn (hiến pháp Điều 3 mục 5).
 6. **Đề tài dính Quốc xã** (V2, Peenemünde, von Braun) phải kể kèm phê phán.
 7. **Không giật tít sai sự thật** kiểu "NASA BESTÄTIGT: Signal…". Tiêu đề phải đúng với nội dung.
@@ -101,7 +101,7 @@
 
 ## Tài liệu
 - **Luật**:
-  - `docs/channel-dna.md`: **hiến pháp kênh** (bản 5.3; 4.10 thêm logo R, 5.1 logo hiện liên tục, 5.3 logo 80% và nhãn kiểu phim tài liệu). Căn cứ ở `research/niche-dna-2026-12-04/`.
+  - `docs/channel-dna.md`: **hiến pháp kênh** (bản 5.4; 4.10 thêm logo R, 5.1 logo hiện liên tục, 5.3 logo 80% và nhãn kiểu phim tài liệu, 5.4 chú thích hình khó hiểu và vai trò người nói vô danh từ E003). Căn cứ ở `research/niche-dna-2026-12-04/`.
   - `docs/title-thumbnail-rules.md`: tiêu đề và thumbnail (v5.0, Sếp duyệt 2026-12-05; v4.6-v4.9 MrBeast chốt; v5.0 Sếp chốt 2026-12-06: Sếp chọn thumbnail). Dữ liệu ở `research/packaging-2026-12-04/`.
   - `docs/card-rules.md`: thẻ trên hình.
 - **Tay nghề và hướng đề**:
@@ -139,6 +139,7 @@
 - 2026-12-06: luồng v4 (`research/pipeline-v4-proposal.md`, Fable 5.2 vòng 2 DUYỆT 82/100): áp đợt 4A (`docs/pipeline.md` mục 11); sửa lỗi người chấm chương/bản cuối không nhận tờ luật (sổ lỗi 65). Kiến nghị K1-K5 chờ Sếp quyết.
 - 2026-12-06: Sếp chốt trực tiếp: thẻ chương trên hình chỉ ghi tên chương, không "KAPITEL" hay số chương (hiệu lực ngay; E003-E005 nhận qua `status.py upgrade-core`).
 - 2026-12-06: Sếp chốt trực tiếp (hiệu lực ngay): logo đậm 0,80; bỏ nhãn giải thích loại hình và nhãn trên hình đứng thay; dấu FALSCH / X đỏ tối đa 1 mỗi tập; nhãn Mono chỉ lần đầu (`plan_lint` bắt; E002 dựng lại và E003-E005 nhận qua `status.py upgrade-core`).
+- 2026-12-06: Sếp chốt trực tiếp (áp từ E003; E001, E002 giữ nguyên): chú thích hình khó hiểu kiểu phim tài liệu (tối đa 3 mỗi phút) và vai trò + nguồn + năm cho người nói không rõ tên, dòng tên to rõ (`plan_lint.caption_checks`, M1b; bộ dựng `labels3`; brief qc-chapter, qc-final).
 - Đang chờ (chi tiết ở `docs/decisions.md`):
   - Thư viện nhạc (Chrome cần một tài khoản có kênh YouTube, kênh nào cũng được).
   - Banner; tên và bộ áo của kênh 2-3. Thư viện nhạc mở rộng (đang 9 bài). (Logo R chốt 2026-12-06, đã gắn vào video từ E002.)

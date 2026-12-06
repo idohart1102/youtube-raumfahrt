@@ -118,6 +118,25 @@ def scope_block(ep, ch):
             f'Cảnh đã đổi từ lượt trước (mốc trong chương):\n{rows}\n\nBảng lỗi lượt trước:\n{table}\n'), len(changed)
 
 
+def caption_block(ep, ch=None):
+    """Từ E003 (Sếp chốt 2026-12-06): danh sách chú thích trên hình cho người chấm soi (đúng sự thật, có cần không, có giống slide
+    không, hình đứng thay có bị ngụ ý là chính sự kiện không). ch: chỉ cảnh của chương đó, mốc tính trong chương."""
+    tl = rz.load_json(ep / 'build' / 'timeline.json', {}) or {}
+    t0 = 0.0
+    if ch:
+        t0 = next((c['start'] for c in tl.get('chapters', []) if c['id'] == ch), 0.0)
+    rows = []
+    for s in sorted(tl.get('scenes_ctx', []), key=lambda x: x['start']):
+        if not s.get('caption') or (ch and s.get('ch') != ch):
+            continue
+        t = s['start'] - t0
+        st = f"; HÌNH ĐỨNG THAY, hình thật là: {s['stand_in']}" if s.get('stand_in') else ''
+        rows.append(f"- {int(t // 60):02d}:{t % 60:04.1f} {s['id']}: \"{s['caption']}\" (năm sự kiện lời đang kể: {s.get('year')}{st})")
+    if not rows:
+        return '\nCHÚ THÍCH TRÊN HÌNH: không có (hình tự rõ thì đúng là không cần).'
+    return ('\nCHÚ THÍCH TRÊN HÌNH theo kế hoạch cảnh (mốc ' + ('trong chương' if ch else 'trong cả tập') + '):\n' + '\n'.join(rows))
+
+
 def scoped_verdict(ep, report, score, severe, n_changed):
     """Luật ĐẠT của lượt chấm chương có phạm vi: 0 lỗi nặng, điểm ≥ sàn, số dòng "nhẹ-hoãn" ≤ trần. Trả (kết luận, ghi chú)."""
     floor, why = scoped_floor(ep)
@@ -280,6 +299,8 @@ def main():
     tpl = (rz.CORE / 'templates' / 'briefs' / f'{a.role}.md').read_text(encoding='utf-8')
     if scope:
         tpl += '\n\n' + (rz.CORE / 'templates' / 'briefs' / 'qc-chapter-scope.md').read_text(encoding='utf-8') + '\n\n' + scope
+    if ep and a.role in ('qc-chapter', 'qc-final') and rz.labels3(ep):  # chú thích hình khó hiểu (Sếp chốt 2026-12-06, từ E003)
+        tpl += '\n' + caption_block(ep, a.chapter if a.role == 'qc-chapter' else None)
     F = rz.floors(ep, 'gemini_run.py ' + a.role) if ep and rz.v3(ep) else {}
     if F.get('by'):  # sàn riêng Sếp quyết cho tập: người chấm dùng sàn này thay cho 75% / 70% trong luật chung
         tpl += (f"\n\nSÀN TƯ LIỆU THẬT RIÊNG CỦA TẬP NÀY ({F['by']}): cả tập từ khoảng {F['video_min_total']:.0%}, 6 phút đầu "

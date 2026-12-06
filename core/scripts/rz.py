@@ -74,6 +74,12 @@ def symbolbild_legacy(ep: Path) -> bool:
     return ai_label_legacy(ep)
 
 
+def labels3(ep: Path) -> bool:
+    """True từ E003 (config captions.from; Sếp chốt 2026-12-06): chú thích hình khó hiểu kiểu phim tài liệu (một dòng góc dưới trái,
+    hiện ~3,5 s đầu cảnh), người nói vô danh ghi vai trò + nguồn + năm, dòng tên người nói to và rõ hơn. E001-E002 giữ nguyên."""
+    return ep_num(ep) >= int((CFG.get('captions') or {}).get('from', 10 ** 6))
+
+
 def ep_num(ep: Path) -> int:
     m = re.match(r'E(\d{3})', Path(ep).name)
     return int(m.group(1)) if m else 0

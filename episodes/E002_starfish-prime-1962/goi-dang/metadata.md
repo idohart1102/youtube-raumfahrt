@@ -45,8 +45,8 @@ Bild- und Tonmaterial
 - U.S. Department of Defense / AEC: „High-Altitude Nuclear Weapon Effects“ Teil 1 und 2 (gemeinfrei)
 - Universal Newsreel, U.S. National Archives (gemeinfrei)
 - NASA Goddard Space Flight Center und NASA Scientific Visualization Studio (SVS 5258, Stand Februar 2024) (gemeinfrei)
-- Kartengrundlage Hawaii: NASA Blue Marble Shaded Relief und Bathymetrie (NASA Worldview/GIBS, gemeinfrei, bearbeitet)
-- Grafiken (Höhenvergleich 400 km, Kartenmarkierung): eigene Darstellung
+- Kartengrundlagen Hawaii und Kasachstan: NASA Blue Marble Shaded Relief und Bathymetrie (NASA Worldview/GIBS, gemeinfrei, bearbeitet)
+- Grafiken (Höhenvergleich 400 km, Kartenmarkierungen): eigene Darstellung
 - Fotos des Weißen Hauses (Robert L. Knudsen, Abbie Rowe), Redemanuskript vom 26. Juli 1963: John F. Kennedy Presidential Library / U.S. National Archives (gemeinfrei)
 - NASA (Telstar, Ariel 1), U.S. Navy (Transit 4B und TRAAC), U.S. Department of Energy (Zeichnung Transit 4B) (gemeinfrei)
 - Briefmarke der UdSSR von 1963 zum Teststoppvertrag (gemeinfrei)

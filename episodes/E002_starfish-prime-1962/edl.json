@@ -1031,7 +1031,6 @@
    "src": "F10",
    "in": 21.0,
    "year": 1962,
-   "caption": "John F. Kennedy, Juli 1962",
    "stand_in": "Kennedy-Pressekonferenz Juli 1962, nicht die Ankündigung im März 1962"
   },
   {
@@ -1977,7 +1976,7 @@
    "src": "F09",
    "in": 166.5,
    "year": 1962,
-   "caption": "Telstar-Testbild, Juli 1962"
+   "caption": "Telstar, Juli 1962"
   },
   {
    "id": "s158",
@@ -2020,8 +2019,7 @@
    "src": "F09",
    "in": 102.9,
    "year": 1962,
-   "stand_in": "Telstar als Lichtpunkt am Himmel, Juli 1962",
-   "caption": "Telstar, Juli 1962"
+   "stand_in": "Telstar als Lichtpunkt am Himmel, Juli 1962"
   },
   {
    "id": "s165",
@@ -2030,8 +2028,7 @@
    "src": "F10",
    "in": 5.5,
    "year": 1962,
-   "stand_in": "Antenne Andover, Juli 1962",
-   "caption": "Andover, Juli 1962"
+   "stand_in": "Antenne Andover, Juli 1962"
   },
   {
    "id": "s167t",
@@ -2040,8 +2037,7 @@
    "src": "I08",
    "motion": "in",
    "year": 1963,
-   "stand_in": "Telstar, Aufnahme 1962",
-   "caption": "Telstar, Aufnahme 1962"
+   "stand_in": "Telstar, Aufnahme 1962"
   },
   {
    "id": "s168",
@@ -2067,8 +2063,7 @@
    "src": "I06",
    "motion": "out",
    "year": 1962,
-   "stand_in": "Transit 4B mit TRAAC vor dem Start, 1961",
-   "caption": "Transit 4B und TRAAC, 1961"
+   "stand_in": "Transit 4B mit TRAAC vor dem Start, 1961"
   },
   {
    "id": "s173",
@@ -2284,12 +2279,43 @@
   {
    "id": "s202",
    "at": "ch06_5:Aber",
-   "kind": "clip",
-   "src": "F07",
+   "kind": "illus",
    "year": 1962,
-   "in": 40.5,
-   "stand_in": "Luftaufnahme einer US-Anlage 1958, nicht Kasachstan",
-   "caption": "Luftaufnahme USA, 1958"
+   "illus": {
+    "method": "b",
+    "items": [],
+    "layers": [
+     {
+      "img": "I16",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "depth": 0
+     },
+     {
+      "img": "m_karaganda",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "depth": 0
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0,
+      "tilt": 8,
+      "x": 0,
+      "y": 0
+     },
+     "to": {
+      "s": 1.12,
+      "tilt": 12,
+      "x": -40,
+      "y": -20
+     }
+    }
+   },
+   "illus_reason": "Kein legaler Film des sowjetischen K-3-Tests über Kasachstan; die bisherige US-Luftaufnahme 1958 führte zum Ortsirrtum (GPT 6.2 sol, Ảnh ghép 2026-12-06). NASA-Blue-Marble-Karte (PD, I16, ohne Aralsee) mit Markierung Karaganda (facts F34), klar als Karte erkennbar. MrBeast 2026-12-06."
   },
   {
    "id": "s203",
@@ -2359,7 +2385,7 @@
    "src": "I04",
    "motion": "in",
    "year": 1963,
-   "caption": "Kennedy, 26. Juli 1963"
+   "caption": "26. Juli 1963"
   },
   {
    "id": "s214",
@@ -2444,8 +2470,7 @@
    "kind": "still",
    "src": "I01",
    "motion": "out",
-   "year": 1963,
-   "caption": "Washington, 7. Oktober 1963"
+   "year": 1963
   },
   {
    "id": "s226",
@@ -2490,8 +2515,7 @@
    "src": "I12",
    "year": 2024,
    "motion": "in",
-   "stand_in": "Weißes Haus, Juni 2024",
-   "caption": "Weißes Haus, Juni 2024"
+   "stand_in": "Weißes Haus, Juni 2024"
   },
   {
    "id": "s233v",
@@ -2509,8 +2533,7 @@
    "src": "I14",
    "year": 2024,
    "motion": "in",
-   "stand_in": "UN-Hauptquartier New York, 2023",
-   "caption": "UN-Hauptquartier New York, 2023"
+   "stand_in": "UN-Hauptquartier New York, 2023"
   },
   {
    "id": "s235g",
@@ -2692,5 +2715,13 @@
    "to": "ch03_4$"
   }
  ],
- "grain": 0.06
+ "grain": 0.06,
+ "otons": {
+  "o01": {
+   "speaker": true
+  },
+  "o02": {
+   "speaker": true
+  }
+ }
 }
