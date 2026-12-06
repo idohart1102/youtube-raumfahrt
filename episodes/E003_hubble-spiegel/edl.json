@@ -745,14 +745,84 @@
    "stand_in": "Animation des Hubble-Hauptspiegels (NASA 2026), nicht die Aufnahme von 1981"
   },
   {
-   "id": "p041",
-   "at": "ch02_1:Um",
-   "kind": "clip",
-   "src": "F40",
-   "in": 237.15,
-   "year": 1983,
-   "stand_in": "Modell der Teleskop-Optik, USIA 1983",
-   "caption": "Space Telescope, Ausstellung 1983"
+   "id": "p152",
+   "at": "ch02_1:baut",
+   "kind": "illus",
+   "year": 1981,
+   "illus_method": "b",
+   "illus_reason": "Vom Null-Korrektor gibt es keine freie Aufnahme; echtes NASA-Foto des Hauptspiegels (F42 aus F24, freigestellt) mit markierter Position des Prüfgeräts vor dem Spiegel (facts F02, F59); Remotion nur Linie, Markierung, Beschriftung.",
+   "illus": {
+    "method": "b",
+    "camera": {
+     "from": {
+      "s": 1.06,
+      "tilt": 4
+     },
+     "to": {
+      "s": 1.0,
+      "tilt": 2
+     }
+    },
+    "layers": [
+     {
+      "img": "F42",
+      "x": 0.7766,
+      "y": 0.5,
+      "w": 0.124,
+      "h": 0.6667
+     }
+    ],
+    "items": [
+     {
+      "tag": "line",
+      "x1": 766,
+      "y1": 540,
+      "x2": 1374,
+      "y2": 540,
+      "color": "ice",
+      "width": 3,
+      "dashed": true,
+      "grow": true,
+      "at": "ch02_1:Messgerät",
+      "dur": 0.8
+     },
+     {
+      "tag": "circle",
+      "x": 720,
+      "y": 540,
+      "r": 46,
+      "color": "ice",
+      "width": 4,
+      "at": "ch02_1:Messgerät",
+      "dur": 0.6,
+      "fill": "rgba(143,211,255,0.15)"
+     },
+     {
+      "tag": "text",
+      "x": 720,
+      "y": 450,
+      "text": "Null-Korrektor",
+      "color": "ice",
+      "size": 44,
+      "at": "ch02_1:Null-Korrektor",
+      "dur": 0.6,
+      "anchor": "middle",
+      "font": "mono"
+     },
+     {
+      "tag": "text",
+      "x": 1491,
+      "y": 960,
+      "text": "Spiegel",
+      "color": "white",
+      "size": 38,
+      "at": "ch02_1:baut",
+      "dur": 0.6,
+      "anchor": "middle",
+      "font": "mono"
+     }
+    ]
+   }
   },
   {
    "id": "p042",
@@ -886,51 +956,6 @@
       "font": "sans"
      },
      {
-      "tag": "rect",
-      "x": 470,
-      "y": 400,
-      "w": 20,
-      "h": 40,
-      "color": "white",
-      "width": 3,
-      "at": "ch02_2:Unterlegscheiben",
-      "dur": 0.6
-     },
-     {
-      "tag": "rect",
-      "x": 500,
-      "y": 400,
-      "w": 20,
-      "h": 40,
-      "color": "white",
-      "width": 3,
-      "at": "ch02_2:Unterlegscheiben+0.2",
-      "dur": 0.6
-     },
-     {
-      "tag": "rect",
-      "x": 530,
-      "y": 400,
-      "w": 20,
-      "h": 40,
-      "color": "white",
-      "width": 3,
-      "at": "ch02_2:Unterlegscheiben+0.4",
-      "dur": 0.6
-     },
-     {
-      "tag": "text",
-      "x": 260,
-      "y": 470,
-      "text": "Laser",
-      "color": "red",
-      "size": 34,
-      "at": "ch02_2:Laser",
-      "dur": 0.5,
-      "anchor": "start",
-      "font": "mono"
-     },
-     {
       "tag": "text",
       "x": 575,
       "y": 470,
@@ -944,12 +969,24 @@
      },
      {
       "tag": "text",
-      "x": 510,
-      "y": 380,
-      "text": "Unterlegscheiben",
+      "x": 1170,
+      "y": 470,
+      "text": "Messstange",
       "color": "white",
       "size": 34,
-      "at": "ch02_2:Unterlegscheiben",
+      "at": "ch02_2:Messstange",
+      "dur": 0.5,
+      "anchor": "middle",
+      "font": "mono"
+     },
+     {
+      "tag": "text",
+      "x": 1605,
+      "y": 440,
+      "text": "Kappe",
+      "color": "white",
+      "size": 34,
+      "at": "ch02_2:Kappe",
       "dur": 0.5,
       "anchor": "middle",
       "font": "mono"
@@ -980,10 +1017,10 @@
    "id": "p048",
    "at": "ch02_3:falsch#2",
    "kind": "clip",
-   "src": "F40",
-   "in": 32.6,
-   "year": 1983,
-   "stand_in": "Reinraum 1983"
+   "src": "F41",
+   "in": 242.25,
+   "year": 1990,
+   "stand_in": "Montage der Teleskopstruktur, VOA 1990"
   },
   {
    "id": "p049",
@@ -1003,13 +1040,16 @@
    "year": 1990
   },
   {
-   "id": "p051",
-   "at": "ch02_4:Doch",
-   "kind": "clip",
-   "src": "F40",
-   "in": 229.9,
-   "year": 1983,
-   "stand_in": "Modell der Teleskop-Optik, USIA 1983"
+   "id": "p151",
+   "at": "ch02_4:dem",
+   "kind": "still",
+   "src": "F39",
+   "year": 1979,
+   "motion": "in",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.55
+   }
   },
   {
    "id": "p053",
@@ -1110,16 +1150,6 @@
       "dur": 0.6,
       "anchor": "middle",
       "font": "mono"
-     },
-     {
-      "tag": "circle",
-      "x": 1360,
-      "y": 560,
-      "r": 170,
-      "color": "ice",
-      "width": 3,
-      "at": "ch02_5:Museum",
-      "dur": 0.8
      }
     ]
    },
@@ -2796,7 +2826,7 @@
    "mute": [
     [
      "ch02_3-1.1",
-     "ch02_3+0.1"
+     "ch02_3:Form+0.5"
     ]
    ]
   },

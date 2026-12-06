@@ -444,3 +444,14 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T21:44:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261206-213609/video.mp4 (10.9 MB): bản sao gửi người chấm (qc-chapter_ch05_20261206-213609); bản gốc còn
 - 2026-12-06T21:44:13 prune.py: đã dọn 5 file, giải phóng 0.02 GB
 - 2026-12-06 Opus: ch05 lượt 3 ĐẠT 96. ch02 lượt cuối (MrBeast cho, sửa 7 mục): p038 F33 570,2 tranh vẽ 1981; p040 F27d (F27 đảo sáng, nền tối); p041 F40 237,15 mô hình quang học 1983 + chú thích; p048 F40 32,6; p051 F40 229,9 (gộp p052); p149 thêm nhãn Laser/Linse/Unterlegscheiben (giữ hình); s056 thêm chữ Smithsonian + camera; nhạc ch02 lặng 1 s trước câu rẽ. Không dùng F39 cho gương Kodak vì F39 là gương Perkin-Elmer (sai vật). Chú thích p149 giữ 3,5 s (core cố định).
+- 2026-12-06T22:01:03 gỡ cờ dừng (thêm 1 lượt cho chapter:ch02): MrBeast quyết 2026-12-06: ch02 lượt 4 78, 1 lỗi nặng (p048 chọn cảnh theo danh mục không xem khung, sai bối cảnh). Lượt 5 sau cùng: sửa lỗi nặng, thay hình đứng thay yếu bằng ảnh thật Perkin-Elmer 1979-1982 có chuyển động camera, mọi cảnh đổi phải xem khung trước
+- 2026-12-06T22:04:01 dọn media bị loại [chunk-cu] build/chunks/p041__final_ab8e669fb891.mp4 (6.8 MB): cảnh p041 không còn trong kế hoạch
+- 2026-12-06T22:04:01 dọn media bị loại [chunk-cu] build/chunks/p051__final_8968b1688994.mp4 (6.2 MB): cảnh p051 không còn trong kế hoạch
+- 2026-12-06T22:04:01 dọn media bị loại [clip-bo] build/public/clips/p041.json (0.0 MB): cảnh p041 không còn trong kế hoạch
+- 2026-12-06T22:04:01 dọn media bị loại [clip-bo] build/public/clips/p041.mp4 (8.0 MB): cảnh p041 không còn trong kế hoạch
+- 2026-12-06T22:04:01 dọn media bị loại [clip-bo] build/public/clips/p051.json (0.0 MB): cảnh p051 không còn trong kế hoạch
+- 2026-12-06T22:04:01 dọn media bị loại [clip-bo] build/public/clips/p051.mp4 (6.5 MB): cảnh p051 không còn trong kế hoạch
+- 2026-12-06T22:04:01 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261206-215715/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch02_20261206-215715); bản gốc còn
+- 2026-12-06T22:04:01 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261206-215715/video.mp4 (9.4 MB): bản sao gửi người chấm (qc-chapter_ch02_20261206-215715); bản gốc còn
+- 2026-12-06T22:04:01 prune.py: đã dọn 8 file, giải phóng 0.04 GB
+- 2026-12-06 Opus: ch02 lượt 5 (MrBeast msg_dbc74b2de81d, sàn 0-6 phút 75%): xem khung mọi cảnh trước khi dùng (sổ lỗi 78); p041→ảnh F38 1982 rồi đổi thành minh họa p152 (gương thật F42 + vị trí Null-Korrektor, luật sa bàn), p040 F27d kéo dài, p048 F41 242,25 (đã xem khung), p051→ảnh F39 1979 (p151), s056 bỏ vòng tròn, p149 nhãn 1,3 mm/Linse/Messstange/Kappe và bỏ 3 ô vòng đệm, nhạc lặng từ 268,6 s tới hết câu rẽ (kiểm sóng âm: −80 dB trở xuống 268,8–269,6 s). 0-6 phút 75,5%.

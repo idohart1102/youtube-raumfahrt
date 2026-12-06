@@ -15,5 +15,5 @@
 | Cảnh | Đầu | Lỗi | Cách sửa |
 |---|---|---|---|
 | p040 | đầu | khung đen ở 0.57 s | dời điểm vào +0.67 s |
-| p040 | cuối | khung đen ở 4.2 s | dời điểm vào -0.67 s |
+| p040 | cuối | khung đen ở 6.2 s | dời điểm vào -0.67 s |
 | p077 | cuối | mờ hẳn so với phần giữa clip (out nét) ở 4.17 s | dời điểm vào -0.60 s |

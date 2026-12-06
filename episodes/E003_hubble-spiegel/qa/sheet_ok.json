@@ -28,11 +28,11 @@
   "note": "Ảnh đánh bóng gương Perkin‑Elmer năm 1981 khớp lời. Khung mẫu có hai dải đen dọc và chưa thấy logo R."
  },
  "s056": {
-  "h0": "45fd3b5ef2ca",
+  "h0": "3bc9c3e593f1",
   "by": "gpt-6.2-sol",
-  "page_sha": "ed0423afba5c",
-  "ts": "2026-12-06T21:44:51",
-  "note": "Khung đầu chỉ có nền tối và logo R. Hai khung sau minh họa đúng gương Perkin-Elmer và gương dự phòng Kodak. [Hồ sơ gương Kodak của Smithsonian](https://airandspace.si.edu/collection-objects/mirror-primary-backup-hubble-space-telescope/nasm_A20010288000)"
+  "page_sha": "89ce1be12276",
+  "ts": "2026-12-06T22:09:58",
+  "note": "Khung đầu chỉ có nền đen và logo R. Hai khung sau minh họa đúng hai gương, với địa điểm khớp thông tin của [Smithsonian](https://airandspace.si.edu/stories/editorial/reflecting-12-months-conservation-museum)."
  },
  "s071": {
   "h0": "5f536ecc49c9",
@@ -931,18 +931,11 @@
   "note": "Khung ảnh kiểm tra gương còn dải đen dọc hai mép."
  },
  "p040": {
-  "h0": "d2820d67ef98",
+  "h0": "e77a6d92ed22",
   "by": "gpt-6.2-sol",
-  "page_sha": "295af1da1ea4",
-  "ts": "2026-12-06T21:44:51",
-  "note": "Cả ba khung khá tối, khó nhận ra thân Hubble. Bảng ghi năm sự kiện là 2026 trong khi lời nhắc mốc đánh bóng 1981."
- },
- "p042": {
-  "h0": "6aef11410b56",
-  "by": "gpt-6.2-sol",
-  "page_sha": "6f7659f6b5a3",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Hai khung đầu cho thấy chi tiết trên bề mặt, khung cuối mở ra toàn cảnh gương. Mẫu sáng mà lời mô tả chưa hiện rõ."
+  "page_sha": "072b647ad574",
+  "ts": "2026-12-06T22:09:58",
+  "note": ""
  },
  "p043": {
   "h0": "07a403b80ec0",
@@ -1288,11 +1281,11 @@
   "note": "Cận cảnh thao tác đã khai đứng thay. Khi nối với p046, cụm «falsch war» vẫn dễ bị gán cho bộ phận đang hiện trên hình."
  },
  "p048": {
-  "h0": "a2d6ff628a77",
+  "h0": "cb9d4beafe16",
   "by": "gpt-6.2-sol",
-  "page_sha": "295af1da1ea4",
-  "ts": "2026-12-06T21:44:51",
-  "note": "Cả ba khung cho thấy người mặc đồ phi hành gia. Hình đứng thay đã khai hợp lệ nhưng liên hệ với các dấu hiệu cảnh báo còn yếu."
+  "page_sha": "072b647ad574",
+  "ts": "2026-12-06T22:09:58",
+  "note": ""
  },
  "p049": {
   "h0": "f53360158b86",
@@ -1407,11 +1400,11 @@
   "note": "Chú thích ở góc dưới trái khung 1 rất nhỏ."
  },
  "p050": {
-  "h0": "f034f2d40134",
+  "h0": "685c98e179b9",
   "by": "gpt-6.2-sol",
-  "page_sha": "e80b2741bbe4",
-  "ts": "2026-12-06T19:05:28",
-  "note": "Cận cảnh bề mặt phản chiếu phù hợp với câu nhắc đến sai lệch. Ba khung đều có chuyển động nhẹ."
+  "page_sha": "072b647ad574",
+  "ts": "2026-12-06T22:09:58",
+  "note": ""
  },
  "p058": {
   "h0": "1e53655626f5",
@@ -1491,10 +1484,10 @@
   "note": "Ba khung cận lặp lại cùng mô hình và góc nhìn của p041."
  },
  "p149": {
-  "h0": "9cc9b9d3e549",
+  "h0": "409f76a7d5e2",
   "by": "gpt-6.2-sol",
-  "page_sha": "e4cdfd425f00",
-  "ts": "2026-12-06T21:48:36",
+  "page_sha": "072b647ad574",
+  "ts": "2026-12-06T22:09:58",
   "note": ""
  },
  "p041": {
@@ -1503,5 +1496,26 @@
   "page_sha": "753cfde9489b",
   "ts": "2026-12-06T21:52:41",
   "note": "Cả 4 khung của hình đứng thay còn nhãn “Space Telescope, Ausstellung 1983” ở góc dưới trái."
+ },
+ "p151": {
+  "h0": "d960edb68dcd",
+  "by": "gpt-6.2-sol",
+  "page_sha": "89ce1be12276",
+  "ts": "2026-12-06T22:09:58",
+  "note": "Khung duy nhất còn viền đen dọc hai bên. Ảnh đúng gương chính Hubble đang được mài năm 1979. [NASA](https://science.nasa.gov/image-detail/27712253493-88ceb3ca91-o/)"
+ },
+ "p042": {
+  "h0": "6aef11410b56",
+  "by": "gpt-6.2-sol",
+  "page_sha": "001a13ccf83e",
+  "ts": "2026-12-06T22:14:42",
+  "note": "Hai khung đầu cho thấy cận cảnh gương, nhưng mẫu sáng mà lời nhắc đến chưa hiện rõ."
+ },
+ "p152": {
+  "h0": "95ef35265295",
+  "by": "gpt-6.2-sol",
+  "page_sha": "8ff83a5cdf6d",
+  "ts": "2026-12-06T22:17:04",
+  "note": ""
  }
 }
