@@ -4,7 +4,7 @@ Tư liệu: `F05 7:15-7:45; F01 1:02-1:10` hoặc `I02`. Loại: đúng / đứn
 | Đoạn | Lời (đầu đoạn) | Tư liệu | Loại | Ghi chú |
 |---|---|---|---|---|
 | ch00_1 | Sonntag, 20. Juli 1969. In Deutschland ist es kurz nach neun Uhr abend… | F01 31:59-32:15; F01 35:34-35:42 | đúng | hạ cánh qua cửa sổ Eagle; hình mở h2 |
-| ch00_2 | Die Antwort muss von der Erde kommen. In Houston schauen Dutzende Inge… | F05 0:00-0:10 | đúng | toàn cảnh MOCR Houston thời Apollo 11 |
+| ch00_2 | Die Antwort muss aus Houston kommen.… | F05 0:00-0:10 | đúng | toàn cảnh MOCR Houston thời Apollo 11 |
 | ch00_3 | Für diesen Alarm ist einer von ihnen zuständig. Er heißt Steve Bales. … | I07 | đúng | chân dung Steve Bales 1969 (giới thiệu người, không gán nơi) |
 | ch00_4 | Elf Tage vor dem Start hat er genau so eine Lage schon einmal erlebt. … | a: tờ danh sách mã báo động viết tay (đồ họa), chân dung Bales tách lớp | minh họa | F29, F31 (cách b) |
 | ch00_5 | Das ist die Geschichte der letzten zwölf Minuten vor der ersten Mondla… | a: sa bàn chiều sâu: đường hạ cánh Eagle trên địa hình Mặt Trăng, 5 điểm báo động đỏ, West Crater, đồng hồ nhiên liệu | minh họa | sa bàn trước 2:00 (6-15 s); F04 F12 F17 F39 F43 trong facts |
@@ -59,7 +59,7 @@ Tư liệu: `F05 7:15-7:45; F01 1:02-1:10` hoặc `I02`. Loại: đúng / đứn
 | ch05_8 | Garman hat später gesagt, er habe seine eigenen Worte durch die Leitun… | a: chuỗi Garman → Bales → Duke, ba nhịp "Same type" | minh họa | F33 |
 | ch05_9 | Zwei weitere Zwölfhundertzwei folgen. Insgesamt fünf Alarme. Fünfmal s… | F01 35:50-35:58 | đúng | hạ cánh |
 | ch05_10 | Aber jetzt hat Neil Armstrong ein ganz anderes Problem.… | F01 35:58-36:06 | đúng | hạ cánh |
-| ch06_1 | Er schaut aus dem Fenster. Der Computer steuert die Fähre automatisch … | F01 36:06-36:14; F03 12:32-12:47 | đúng | hạ cánh (bản HQ-194 cùng cuộn, khác đoạn) |
+| ch06_1 | Armstrong schaut aus dem Fenster. Der Computer steuert die Fähre autom… | F01 30:55-31:11 | đúng | mốc địa hình qua cửa sổ |
 | ch06_2 | Ein Krater, rund 165 Meter breit, länger als ein Fußballfeld. In der A… | I10 | đúng | ảnh LRO của chính West Crater và chỗ đáp (vật đúng; lời không gán năm) |
 | ch06_3 | „Ziemlich felsige Gegend“, sagt Armstrong.… | F03 12:39-12:55 | đúng | vùng đá gồ ghề lúc hạ |
 | ch06_4 | Später schätzt er, wohin ihn der Computer bringen wollte: an den äußer… | I10 | đúng | ảnh LRO West Crater, cận sườn đông bắc (vật đúng) |
@@ -101,5 +101,4 @@ Tư liệu: `F05 7:15-7:45; F01 1:02-1:10` hoặc `I02`. Loại: đúng / đứn
 | ch10_2 | Dann holt er Steve Bales nach vorn, für eine Auszeichnung an das ganze… | a: dòng thời gian 13.08.1969 Los Angeles, giải thưởng tập thể 400.000 người | minh họa | F48, F56 |
 | ch10_3 | Nixon nennt ihn einen jungen Mann von 26 Jahren. Und er sagt einen Sat… | a: trích lời Nixon „Stop … Wait … Go“, thẻ chữ | minh họa | F48 |
 | ch10_4 | Steve Bales bleibt bei der NASA und wird später stellvertretender Leit… | a: hai thẻ chân dung tách lớp I07 → I08 với dòng năm | minh họa | F59, F28, F60 |
-| ch10_5 | Seine handgeschriebene Liste hat er aufgehoben. 2001 erzählt er: Eine … | a: tờ danh sách viết tay (trở lại) | minh họa | F31 |
-| ch10_6 | Wenn ihr das nächste Mal die Bilder von Armstrongs ersten Schritten se… | F01 31:59-32:07 | đúng | quay lại hình mở: Eagle đang hạ |
+| ch10_5 | Wenn ihr das nächste Mal die Bilder von Armstrongs ersten Schritten se… | F01 31:59-32:07 | đúng | quay lại hình mở: Eagle đang hạ |

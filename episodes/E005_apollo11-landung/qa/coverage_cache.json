@@ -598,5 +598,45 @@
  "ch09_3|F01 35:18-35:26|đúng|edbcfb62bac1": {
   "verdict": "ĐÚNG",
   "note": "Góc nhìn từ tàu Apollo 11 xuống bề mặt Mặt Trăng phù hợp với lời kể về cách tổ bay và trung tâm điều khiển xử lý cảnh báo trong lúc hạ cánh."
+ },
+ "ch00_2|F05 0:00-0:10|đúng|7963c1e3848b": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh phòng điều khiển Apollo tại Houston phù hợp với câu nói rằng câu trả lời phải đến từ Houston. [NASA](https://www.nasa.gov/emd/apollo-mission-control-center-restoration/)"
+ },
+ "ch02_7|F01 32:23-32:39|đúng|b26063855853": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh quay từ Eagle cho thấy mặt trăng trượt ra khỏi khung khi tàu xoay, phù hợp với đoạn kể về cú xoay dù ba khung chưa thấy Trái Đất hay số đo radar. [Nhật ký NASA](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html)"
+ },
+ "ch06_1|F01 30:55-31:11|đúng|79cb944733b6": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Đây là góc quay qua cửa sổ phía Aldrin ở đoạn hạ độ cao sớm hơn, nên tránh giới thiệu địa hình trong khung là điểm đáp Armstrong vừa nhìn thấy. [Nhật ký NASA](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html)"
+ },
+ "ch06_5|F03 12:47-12:55|đúng|586778c3000e": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh địa hình lướt sát dưới cửa sổ Eagle phù hợp với pha Armstrong điều khiển tàu bay qua vùng miệng hố, còn tốc độ và chế độ lái là thông tin do lời kể cung cấp. [Nhật ký NASA](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html)"
+ },
+ "ch07_13|F03 13:42-13:50|đúng|607c9bf228b4": {
+  "verdict": "ĐÚNG",
+  "note": "Bóng Eagle trên bề mặt nhìn từ cửa sổ tàu phù hợp với đoạn ngay sau khi tiếp đất, lúc tổ bay chờ quyết định cho ở lại của Houston. [Bản chép phim NARA](https://www.archives.gov/files/social-media/transcripts/transcript-eagle-has-landed-1969-45017.pdf#page=3) · [Nhật ký NASA](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html)"
+ },
+ "ch08_3|I15|đúng|831d3a4f6b3c": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Ảnh chụp Eagle ngay sau khi tách tàu mẹ, nên tránh nói ảnh cho thấy vị trí công tắc radar trong lúc hạ độ cao. [Danh mục ảnh NASA](https://nasa.gov/wp-content/uploads/static/history/alsj/a11/images11.html)"
+ },
+ "ch08_5|I15|đúng|e26eb85db5e0": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Ảnh cho thấy chính Eagle trên quỹ đạo trước khi hạ độ cao, nên tránh gán ảnh cho thời điểm máy tính nhận xung sai từ radar. [Danh mục ảnh NASA](https://nasa.gov/wp-content/uploads/static/history/alsj/a11/images11.html)"
+ },
+ "ch08_9|I24|đúng|c9cb94ec8105": {
+  "verdict": "ĐÚNG",
+  "note": "Ảnh tư liệu ghi lại Armstrong tập trong buồng mô phỏng Eagle tại Kennedy, đúng với phần lời nói về việc huấn luyện của tổ bay. [Ảnh NASA](https://images.nasa.gov/details/S69-38678)"
+ },
+ "ch08_9|I22|đúng|c9cb94ec8105": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh Armstrong trong buồng mô phỏng mô-đun Mặt Trăng của Apollo 11 khớp với phần lời nói về cách tổ bay được huấn luyện."
+ },
+ "ch10_5|F01 31:59-32:07|đúng|dd08cec5444a": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh bề mặt Mặt Trăng nhìn từ tàu Apollo 11 trong lúc hạ xuống khớp với đoạn lời nhắc lại mười hai phút hạ cánh."
  }
 }
