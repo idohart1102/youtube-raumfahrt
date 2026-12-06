@@ -1,11 +1,12 @@
 # Lớp chặn 1: kiểm kế hoạch cảnh
 
-Kết luận: **ĐẠT** (0 lỗi, 10 cảnh báo)
+Kết luận: **KHÔNG ĐẠT** (1 lỗi, 10 cảnh báo)
 
 - Nội dung 21.4 phút, 254 cảnh, video tư liệu 75.4%
 - Thẻ 0/18; ảnh AI trông như thật 0 cảnh, minh họa 0 cảnh; sa bàn 0 khối
 
 ## Lỗi
+- s160: đoạn F04 917.6+5.0 s không nằm trọn trong một cảnh danh mục đã mô tả (vắt qua điểm cắt của phim gốc, hoặc chưa mô tả)
 
 ## Cảnh báo
 - SFX 0.0 điểm/phút (sổ tay B.2: 1,5-3; E002 có 0, so kênh mẫu chê âm trường phẳng)
