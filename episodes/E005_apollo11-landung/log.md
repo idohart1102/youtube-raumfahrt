@@ -122,3 +122,5 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T17:49:12 upgrade-core 56cf58985491 → 3270bebbc645: MrBeast quyết 2026-12-06: so lặp hình trên vùng động khi camera cố định
 - 2026-12-06T17:49:33 gỡ cờ dừng (thêm 1 lượt cho thumbnail): MrBeast quyết 2026-12-06: thêm 1 lượt chấm thumbnail cho P2 làm lại bằng ảnh thật Steve Bales 1969 (I07) cắt sát; P1 đã ĐẠT. Cổng vẫn phải ĐẠT, không ngoại lệ.
 - 2026-12-06 17:51 dọn nháp thumbnail (luật 13, MrBeast 2026-12-06): V5.jpg, V6.jpg (I07 Bales, https://upload.wikimedia.org Steve Bales CC0 scan báo 08/1969; vidIQ 32/28, MrBeast dừng hướng Bales) và src-I07-v52.png
+- 2026-12-06T18:03:15 upgrade-core 3270bebbc645 → 65385e7281f1: MrBeast quyết 2026-12-06: ảnh ghép vẽ logo R như lúc render
+- 2026-12-06T18:07:49 plan_lint: hook_reuse s254 (hình mở dùng lại ở cao trào, MrBeast cho 1 lần/tập)
