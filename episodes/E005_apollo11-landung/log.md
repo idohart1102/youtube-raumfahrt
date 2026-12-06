@@ -115,3 +115,4 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T16:03:38 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-154146/ch10.mp3 (1.4 MB): bản sao gửi người chấm (qc-voice_20261206-154146); bản gốc còn
 - 2026-12-06T16:03:38 prune.py: đã dọn 12 file, giải phóng 0.02 GB
 - 2026-12-06T16:04:55 prep_assets --fix-edges: dời điểm vào 1 clip có khung hỏng ở hai đầu (s160 918.27→917.57)
+- 2026-12-06T16:07:09 upgrade-core 25c76734bbe7 → b6c9ed2777fa: MrBeast quyết 2026-12-06: Sếp chốt chú thích người nói + hình khó hiểu (main 86eba1f); E005 chưa render, chưa có điểm chương
