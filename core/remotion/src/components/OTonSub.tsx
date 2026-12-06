@@ -1,7 +1,8 @@
 // Phụ đề tiếng gốc: chữ trắng trên hộp đen mờ, giữa phía dưới; tên người nói chữ mono xanh băng.
 // Kiểu phụ đề TV Đức (rà "khuôn mẫu" 2026-12-06, Fable 5.2 SỬA M1-M2): không ngoặc kép bao ngoài; mỗi khối tối đa 2 dòng
-// (~42 ký tự/dòng, ≤ 84 ký tự), khối dài tự chia theo câu/dấu phẩy, thời lượng chia theo số ký tự; tên người nói chỉ hiện khi
-// Episode bảo (khối đầu của người có tên; người đọc lời phim vô danh không hiện).
+// (~42 ký tự/dòng, ≤ 84 ký tự), khối dài tự chia theo câu/dấu phẩy, thời lượng chia theo số ký tự; tên người nói + ngày chỉ ở
+// khối đầu tiên của lời trích, và chỉ khi Episode bảo (timeline.who_plan, Sếp chốt 2026-12-06: lần đầu người đó nói, lời trích
+// then chốt, người nói quay lại sau người khác hoặc sau ~60 s; người đọc lời phim vô danh không hiện).
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {C, FONT} from '../theme';

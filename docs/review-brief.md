@@ -63,7 +63,7 @@ Người chấm: Neon High. Xem hình, nghe tiếng đã trộn:
 - **Hình khớp lời**: hình đổi đúng lúc lời nhắc tới. Thẻ hiện đúng lúc từ khóa và không chép lại lời đọc.
 - **Âm thanh**:
   - Nhạc dưới giọng, không lấn. Nhạc tắt trước cú lật và khi có tiếng gốc.
-  - SFX tiết chế, không "màu trailer". Tiếng gốc rõ, phụ đề tiếng Đức đúng người nói.
+  - SFX tiết chế, không "màu trailer". Tiếng gốc rõ, phụ đề tiếng Đức đúng người nói. Phụ đề tối đa 2 dòng, không ngoặc kép; tên người nói + ngày chỉ ở khối đầu của lời trích đầu tiên của người đó, lời trích then chốt (tối đa 3) và khi người đó nói lại sau người khác hoặc sau ~60 s (Sếp chốt 2026-12-06). Tên lặp ở mọi khối, hoặc thiếu tên khi người nói quay lại, là lỗi nhẹ.
 - **Hình ảnh**: chuyển động mượt, không giật ở mối nối cảnh. Nhãn đúng chỗ, chữ đọc được trên điện thoại.
 - **Nhịp**: chỗ chùng, chỗ muốn tua (ghi mốc giây).
 - **Cuối video**: 15-20 giây trống cho màn hình kết. Từ E003 không có màn hình nguồn và không chữ nguồn, credit, giấy phép nào trên hình (lỗi nếu có).

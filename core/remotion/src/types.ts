@@ -76,7 +76,7 @@ export type Scene = {
 
 export type Chapter = {id: string; num: number; title: string; start: number; titleDur?: number};
 
-export type OTon = {start: number; dur: number; sub: string; who?: string}; // phụ đề tiếng gốc
+export type OTon = {start: number; dur: number; sub: string; who?: string; showWho?: boolean}; // phụ đề tiếng gốc; showWho: timeline.who_plan (Sếp chốt 2026-12-06)
 
 export type Episode = {
   episode: string; // E001

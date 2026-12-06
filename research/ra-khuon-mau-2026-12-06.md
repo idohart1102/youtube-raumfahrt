@@ -23,7 +23,7 @@ Máy bắt được trên dữ liệu thật:
 ## B. Fable 5.2 vòng 1 (11 SỬA / 2 GIỮ), không đụng luật Sếp chốt
 | Mục | Ảnh chứng | Quyết | Đã làm (commit 2) |
 |---|---|---|---|
-| M1 Dòng dưới phụ đề tiếng gốc là tên phim dài, lặp ở mọi khối | `c_oton.jpg` | SỬA | Tên người nói chỉ hiện ở khối đầu và ẩn người đọc vô danh (`OTonSub`, `Episode`). `plan_lint` báo lỗi khi tên người nói dài quá 32 ký tự hoặc mang tên phim. |
+| M1 Dòng dưới phụ đề tiếng gốc là tên phim dài, lặp ở mọi khối | `c_oton.jpg` | SỬA | Sếp chỉnh 2026-12-06: tên + ngày ở khối đầu của lời trích đầu tiên, lời trích then chốt (≤ 3) và khi người nói quay lại; ẩn người đọc vô danh (`OTonSub`, `Episode`). `plan_lint` báo lỗi khi tên người nói dài quá 32 ký tự hoặc mang tên phim. |
 | M2 Phụ đề trong ngoặc kép, 4-5 dòng | `e002_t0867.jpg` | SỬA | Bỏ ngoặc kép. Tự chia khối ≤ 84 ký tự (2 dòng), khung rộng tối đa 1100 px. |
 | M3 Tiếng gốc Kennedy trên hình không phải Kennedy | `e002_t0867.jpg` | SỬA | 3 giây đầu khối phải là cảnh khai `speaker: true`, hoặc khai `speaker_absent` kèm lý do (`plan_lint`, từ E003). |
 | M4 Mọi clip zoom chậm và có viền tối đồng loạt | 172 khung | SỬA | Clip đứng yên ở 1,03, chỉ đẩy chậm khi khai `push` (cảnh từ 6 s, tối đa 1/5 số clip). Viền tối giảm 0,55 → 0,25. |
@@ -48,6 +48,6 @@ Lệch so với phiếu Fable:
 - **Máy kiểm `doc_look`** áp từ E003.
 - **E003-E005** nhận qua `status.py upgrade-core` ở ranh giới bước, trước khi render chương. Lệnh này đổi mã băm cảnh và clip (`prep_assets`), nên render lại theo cảnh, không render lại cả tập.
 - **Dữ liệu E003-E005 cần bổ sung**:
-  - `speaker: true` cho cảnh người nói.
+  - `speaker_shot: true` cho cảnh người nói (M3); `edl.json` `otons.<id>.speaker: true` cho tối đa 3 lời trích then chốt (Sếp chốt 2026-12-06).
   - `focus` cho cảnh tài liệu.
   - `who` gọn (để trống với người đọc vô danh).

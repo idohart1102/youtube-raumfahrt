@@ -10,6 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'scripts'))
 import plan_lint as PL  # noqa: E402
 import prep_assets as PA  # noqa: E402
+import timeline as TL  # noqa: E402
 
 R = []
 
@@ -42,8 +43,8 @@ def main():
     ot = [{'start': 1, 'dur': 8, 'sub': 'Gestern…', 'who': 'John F. Kennedy · 1963'}]
     E, _ = run([sc(1, 0, 10)], otons=ot, oton={'o01': {'sub': 'Gestern…', 'who': 'John F. Kennedy · 1963'}})
     case('M3 tiếng gốc không hình người nói bị bắt', any('M3' in e for e in E))
-    E, _ = run([sc(1, 0, 10, speaker=True)], otons=ot, oton={'o01': {'sub': 'Gestern…', 'who': 'John F. Kennedy · 1963'}})
-    case('M3 có speaker: cho qua', not any('M3' in e for e in E))
+    E, _ = run([sc(1, 0, 10, speaker_shot=True)], otons=ot, oton={'o01': {'sub': 'Gestern…', 'who': 'John F. Kennedy · 1963'}})
+    case('M3 có speaker_shot: cho qua', not any('M3' in e for e in E))
     E, _ = run([sc(1, 0, 10)], otons=ot, oton={'o01': {'sub': 'Gestern…', 'who': 'John F. Kennedy · 1963', 'speaker_absent': 'chỉ có bản ghi âm'}})
     case('M3 speaker_absent có lý do: cho qua', not any('M3' in e for e in E))
     E, _ = run([sc(1, 0, 10)], otons=[{'start': 1, 'dur': 8, 'sub': 'x', 'who': ''}])
@@ -68,6 +69,24 @@ def main():
     # M6
     _, W = run([sc(1, 0, 4, caption='Tightrope, November 1962')], chapters=[{'id': 'ch02', 'start': 0, 'titleDur': 3.2}])
     case('M6 nhãn trùng tên chương: cảnh báo', any('M6' in w for w in W))
+    # tên người nói + ngày (Sếp chốt 2026-12-06): lần đầu, then chốt, quay lại sau người khác hoặc > 60 s
+    K = 'John F. Kennedy · 26. Juli 1963'
+    ots = {'o01': {'start': 10, 'dur': 8, 'who': K}, 'o02': {'start': 30, 'dur': 6, 'who': K},
+           'o03': {'start': 50, 'dur': 6, 'who': 'Sprecher des Films'}, 'o04': {'start': 70, 'dur': 6, 'who': K},
+           'o05': {'start': 90, 'dur': 6, 'who': K}, 'o06': {'start': 200, 'dur': 6, 'who': K}, 'o07': {'start': 210, 'dur': 5, 'who': K}}
+    sh = TL.who_plan(ots, {'o07'})
+    case('tên: lần đầu hiện (o01)', 'o01' in sh)
+    case('tên: cùng người nói tiếp trong 60 s không hiện (o02, o05)', 'o02' not in sh and 'o05' not in sh, str(sorted(sh)))
+    case('tên: người đọc vô danh không hiện (o03)', 'o03' not in sh)
+    case('tên: quay lại sau người khác nói hiện (o04)', 'o04' in sh)
+    case('tên: quay lại sau > 60 s hiện (o06)', 'o06' in sh)
+    case('tên: lời trích then chốt hiện (o07)', 'o07' in sh)
+    E = []
+    PL.key_oton_checks({'otons': {f'o0{i}': {'speaker': True} for i in range(1, 5)}}, {f'o0{i}': {'who': K} for i in range(1, 5)}, E)
+    case('then chốt: 4 > trần 3 bị bắt', any('tối đa 3' in e for e in E))
+    E = []
+    PL.key_oton_checks({'otons': {'o03': {'speaker': True}, 'o09': {'speaker': True}}}, {'o03': {'who': 'Sprecher des Films'}}, E)
+    case('then chốt: id lạ và người vô danh bị bắt', len(E) == 2, '; '.join(E))
     # N1
     case('N1 chọn khung cắt chặt hơn', PA.tighter('704:480:8:0', '676:480:22:0') == '676:480:22:0')
     case('N1 cắt thêm mép 1%', PA.inset('704:480:8:0') == '692:472:14:4')
