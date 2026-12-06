@@ -317,16 +317,16 @@
    "id": "p024",
    "at": "ch01_2:Ihren",
    "kind": "clip",
-   "src": "F06",
-   "in": 1305.25,
-   "year": 1990
+   "src": "F33",
+   "in": 120.1,
+   "year": 1981
   },
   {
    "id": "p025",
    "at": "ch01_3",
    "kind": "clip",
    "src": "F33",
-   "in": 127.2,
+   "in": 570.1,
    "year": 1981
   },
   {
@@ -397,8 +397,8 @@
    "id": "s031",
    "at": "ch01_4+17.35",
    "kind": "clip",
-   "src": "F01",
-   "in": 40.16,
+   "src": "F06",
+   "in": 1602.9,
    "year": 1990
   },
   {
@@ -473,7 +473,7 @@
    "kind": "illus",
    "year": 1990,
    "illus": {
-    "method": "a",
+    "method": "b",
     "camera": {
      "from": {
       "s": 1.12,
@@ -490,19 +490,10 @@
     },
     "items": [
      {
-      "tag": "path",
-      "d": "M1480,220 Q1640,540 1480,860",
-      "color": "white",
-      "width": 8,
-      "at": "ch01_6:Bei",
-      "dur": 1.0,
-      "grow": true
-     },
-     {
       "tag": "line",
       "x1": 200,
       "y1": 470,
-      "x2": 1550,
+      "x2": 1374,
       "y2": 470,
       "color": "ice",
       "width": 3,
@@ -514,7 +505,7 @@
       "tag": "line",
       "x1": 200,
       "y1": 610,
-      "x2": 1550,
+      "x2": 1374,
       "y2": 610,
       "color": "ice",
       "width": 3,
@@ -524,9 +515,9 @@
      },
      {
       "tag": "line",
-      "x1": 1550,
+      "x1": 1374,
       "y1": 470,
-      "x2": 700,
+      "x2": 860,
       "y2": 540,
       "color": "ice",
       "width": 3,
@@ -536,9 +527,9 @@
      },
      {
       "tag": "line",
-      "x1": 1550,
+      "x1": 1374,
       "y1": 610,
-      "x2": 700,
+      "x2": 860,
       "y2": 540,
       "color": "ice",
       "width": 3,
@@ -550,7 +541,7 @@
       "tag": "line",
       "x1": 200,
       "y1": 280,
-      "x2": 1505,
+      "x2": 1390,
       "y2": 280,
       "color": "red",
       "width": 3,
@@ -562,7 +553,7 @@
       "tag": "line",
       "x1": 200,
       "y1": 800,
-      "x2": 1505,
+      "x2": 1390,
       "y2": 800,
       "color": "red",
       "width": 3,
@@ -572,9 +563,9 @@
      },
      {
       "tag": "line",
-      "x1": 1505,
+      "x1": 1390,
       "y1": 280,
-      "x2": 860,
+      "x2": 700,
       "y2": 540,
       "color": "red",
       "width": 3,
@@ -584,9 +575,9 @@
      },
      {
       "tag": "line",
-      "x1": 1505,
+      "x1": 1390,
       "y1": 800,
-      "x2": 860,
+      "x2": 700,
       "y2": 540,
       "color": "red",
       "width": 3,
@@ -596,7 +587,7 @@
      },
      {
       "tag": "circle",
-      "x": 700,
+      "x": 860,
       "y": 540,
       "r": 10,
       "color": "ice",
@@ -607,7 +598,7 @@
      },
      {
       "tag": "circle",
-      "x": 860,
+      "x": 700,
       "y": 540,
       "r": 10,
       "color": "red",
@@ -686,18 +677,20 @@
       "anchor": "start",
       "font": "sans"
      }
+    ],
+    "layers": [
+     {
+      "img": "F42",
+      "x": 0.7766,
+      "y": 0.5,
+      "w": 0.124,
+      "h": 0.6667
+     }
     ]
    },
-   "illus_reason": "Strahlengang der sphärischen Aberration ist nicht filmbar; schematische Zeichnung (Spiegel, Strahlen aus Mitte und Rand, zwei Brennpunkte, Lichthof) nach facts F01, F13.",
-   "caption": "Licht vom Spiegelrand trifft neben dem Brennpunkt der Mitte"
-  },
-  {
-   "id": "p037",
-   "at": "ch01_6:Der#2",
-   "kind": "clip",
-   "src": "F06",
-   "in": 2160.12,
-   "year": 1990
+   "illus_reason": "Strahlengang der sphärischen Aberration ist nicht filmbar; echtes NASA-Foto des Hubble-Hauptspiegels (Perkin-Elmer 1981, F24, freigestellt = F42) als Spiegel, Strahlen/Brennpunkte/Lichthof als Remotion-Linien (Luật sa bàn 2026-12-06), nach facts F01, F13, F61.",
+   "caption": "Licht vom Spiegelrand trifft neben dem Brennpunkt der Mitte",
+   "illus_method": "b"
   },
   {
    "id": "s040",
@@ -1769,23 +1762,23 @@
    "kind": "clip",
    "src": "F13",
    "in": 2259.56,
-   "year": 1993,
-   "caption": "Spiegelarme von COSTAR"
+   "year": 1993
   },
   {
    "id": "s080",
    "at": "ch04_5+5.50",
    "kind": "clip",
    "src": "F13",
-   "in": 2266.77,
-   "year": 1993
+   "in": 2274.4,
+   "year": 1993,
+   "caption": "Spiegelarme von COSTAR"
   },
   {
    "id": "s081",
    "at": "ch04_5+11.00",
    "kind": "clip",
    "src": "F13",
-   "in": 2274.45,
+   "in": 2266.7,
    "year": 1993
   },
   {
@@ -1825,32 +1818,35 @@
    "at": "ch04_6:Hunderte",
    "kind": "clip",
    "src": "F13",
-   "in": 755.12,
+   "in": 538.0,
    "year": 1993
   },
   {
    "id": "s086",
    "at": "ch04_7",
    "kind": "clip",
-   "src": "F13",
-   "in": 365.5,
-   "year": 1993
+   "src": "F06",
+   "in": 1940.5,
+   "year": 1990,
+   "stand_in": "Kontrollzentrum Houston 1990"
   },
   {
    "id": "s087",
    "at": "ch04_7+5.50",
    "kind": "clip",
-   "src": "F13",
-   "in": 372.21,
-   "year": 1993
+   "src": "F06",
+   "in": 386.2,
+   "year": 1990,
+   "stand_in": "Raumfähre auf der Startrampe 1990"
   },
   {
    "id": "s088",
    "at": "ch04_7+11.00",
    "kind": "clip",
-   "src": "F13",
-   "in": 379.75,
-   "year": 1993
+   "src": "F06",
+   "in": 194.7,
+   "year": 1990,
+   "stand_in": "Astronauten vor Kameras 1990"
   },
   {
    "id": "p075",
@@ -1904,10 +1900,10 @@
   {
    "id": "s095",
    "at": "ch05_2+11.00",
-   "kind": "clip",
-   "src": "F12",
-   "in": 527.14,
-   "year": 1993
+   "kind": "still",
+   "src": "F17",
+   "year": 1993,
+   "motion": "in"
   },
   {
    "id": "s096",
@@ -1937,8 +1933,8 @@
    "id": "s099",
    "at": "ch05_2+33.00",
    "kind": "clip",
-   "src": "F12",
-   "in": 558.94,
+   "src": "F09",
+   "in": 1307.1,
    "year": 1993
   },
   {
@@ -2180,31 +2176,24 @@
    "at": "ch06_5",
    "kind": "clip",
    "src": "F05",
-   "in": 102.7,
+   "in": 129.9,
    "year": 1993
   },
   {
    "id": "p100",
    "at": "ch06_5:Thornton",
-   "kind": "still",
-   "src": "F18",
-   "year": 1993,
-   "motion": "in"
-  },
-  {
-   "id": "p101",
-   "at": "ch06_5:Sie#2",
    "kind": "clip",
-   "src": "F05",
-   "in": 75.4,
-   "year": 1993
+   "src": "F09",
+   "year": 1993,
+   "in": 1231.9,
+   "stand_in": "Astronaut am Roboterarm, STS-61, Dezember 1993"
   },
   {
    "id": "p102",
    "at": "ch06_5:Dann",
    "kind": "clip",
    "src": "F05",
-   "in": 115.6,
+   "in": 137.9,
    "year": 1993
   },
   {
@@ -2212,7 +2201,7 @@
    "at": "ch06_5:Hier",
    "kind": "clip",
    "src": "F05",
-   "in": 122.7,
+   "in": 143.4,
    "year": 1993
   },
   {
@@ -2228,7 +2217,7 @@
    "at": "ch06_6",
    "kind": "clip",
    "src": "F05",
-   "in": 137.9,
+   "in": 88.8,
    "year": 1993
   },
   {
@@ -2260,7 +2249,7 @@
    "at": "ch06_6:damals",
    "kind": "clip",
    "src": "F05",
-   "in": 133.9,
+   "in": 109.1,
    "year": 1993
   },
   {
@@ -2273,7 +2262,7 @@
   },
   {
    "id": "p111",
-   "at": "ch06_6:lässt",
+   "at": "ch06_6:Ladebucht",
    "kind": "clip",
    "src": "F35",
    "in": 1505.9,

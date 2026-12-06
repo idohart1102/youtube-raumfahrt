@@ -83,6 +83,7 @@ Nguồn chính:
 | F58 | STS-61 làm việc với Hubble ở độ cao khoảng 570-590 km ("fast 600 km") | [NASA-SM1] (569 km SVS mô tả: "orbiting 353 miles (569 km)"); [W-61] apoapsis 576 km |
 | F59 | Null corrector cho ra mẫu giao thoa sạch khi gương khớp với dụng cụ đo | [ALLEN]; [NASA-FLAW] |
 | F60 | Thử chân không nhiệt của Roman ở Goddard trước khi phóng | [W-ROMAN]; NASA Roman blog 2026 |
+| F61 | Cầu sai của Hubble: rìa gương quá phẳng nên tia từ rìa hội tụ xa gương hơn tia gần trục; hai tiêu điểm lệch khoảng 38 mm (chỉ dùng cho hướng tia trên sơ đồ p036, lời không nói số này) | [ALLEN] (paraxial vs marginal focus); [NASA-FLAW] |
 
 ## Thực thể
 - Afrika | nơi

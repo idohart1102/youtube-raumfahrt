@@ -362,3 +362,39 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T19:30:07 prune.py: đã dọn 2 file, giải phóng 0.01 GB
 - 2026-12-06T19:34:03 prep_assets --fix-edges: dời điểm vào 1 clip có khung hỏng ở hai đầu (p077 1512.1→1511.57)
 - 2026-12-06 Opus: qc-chapter ch00 v1 79 (viền đen 4:3) → khai crop tay 10 nguồn (sổ lỗi 73), xóa đệm crops.json, cắt lại 88 clip; ảnh ghép chấm lại 83 cảnh (79 ĐẠT), sửa p001 (F05 175,0 speed 0,88, trong hook h1), p002 (F34 1071,4), p003 (F34 1079,3), p013 (F41 246,3 stand_in), p077 in 1512,15; s079 thêm ngoại lệ Opus (chú thích MrBeast duyệt), bỏ dòng p050 (đã ĐẠT).
+- 2026-12-06T19:56:10 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261206-195432/audio.mp3 (1.0 MB): bản sao gửi người chấm (qc-chapter_ch00_20261206-195432); bản gốc còn
+- 2026-12-06T19:56:10 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261206-195432/video.mp4 (9.2 MB): bản sao gửi người chấm (qc-chapter_ch00_20261206-195432); bản gốc còn
+- 2026-12-06T19:56:10 prune.py: đã dọn 2 file, giải phóng 0.01 GB
+- 2026-12-06T20:00:46 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261206-195610/audio.mp3 (2.4 MB): bản sao gửi người chấm (qc-chapter_ch01_20261206-195610); bản gốc còn
+- 2026-12-06T20:00:46 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261206-195610/video.mp4 (19.9 MB): bản sao gửi người chấm (qc-chapter_ch01_20261206-195610); bản gốc còn
+- 2026-12-06T20:00:46 prune.py: đã dọn 2 file, giải phóng 0.02 GB
+- 2026-12-06T20:04:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261206-200047/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch02_20261206-200047); bản gốc còn
+- 2026-12-06T20:04:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261206-200047/video.mp4 (8.7 MB): bản sao gửi người chấm (qc-chapter_ch02_20261206-200047); bản gốc còn
+- 2026-12-06T20:04:11 prune.py: đã dọn 2 file, giải phóng 0.01 GB
+- 2026-12-06T20:09:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261206-200411/audio.mp3 (1.1 MB): bản sao gửi người chấm (qc-chapter_ch03_20261206-200411); bản gốc còn
+- 2026-12-06T20:09:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261206-200411/video.mp4 (9.5 MB): bản sao gửi người chấm (qc-chapter_ch03_20261206-200411); bản gốc còn
+- 2026-12-06T20:09:25 prune.py: đã dọn 2 file, giải phóng 0.01 GB
+- 2026-12-06T20:12:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261206-200926/audio.mp3 (2.1 MB): bản sao gửi người chấm (qc-chapter_ch04_20261206-200926); bản gốc còn
+- 2026-12-06T20:12:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261206-200926/video.mp4 (11.1 MB): bản sao gửi người chấm (qc-chapter_ch04_20261206-200926); bản gốc còn
+- 2026-12-06T20:12:48 prune.py: đã dọn 2 file, giải phóng 0.01 GB
+- 2026-12-06T20:18:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261206-201248/audio.mp3 (1.3 MB): bản sao gửi người chấm (qc-chapter_ch05_20261206-201248); bản gốc còn
+- 2026-12-06T20:18:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261206-201248/video.mp4 (12.5 MB): bản sao gửi người chấm (qc-chapter_ch05_20261206-201248); bản gốc còn
+- 2026-12-06T20:18:19 prune.py: đã dọn 2 file, giải phóng 0.01 GB
+- 2026-12-06T20:21:07 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261206-201819/audio.mp3 (2.3 MB): bản sao gửi người chấm (qc-chapter_ch06_20261206-201819); bản gốc còn
+- 2026-12-06T20:21:07 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261206-201819/video.mp4 (17.4 MB): bản sao gửi người chấm (qc-chapter_ch06_20261206-201819); bản gốc còn
+- 2026-12-06T20:21:07 prune.py: đã dọn 2 file, giải phóng 0.02 GB
+- 2026-12-06T20:24:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261206-202107/audio.mp3 (1.3 MB): bản sao gửi người chấm (qc-chapter_ch07_20261206-202107); bản gốc còn
+- 2026-12-06T20:24:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261206-202107/video.mp4 (10.5 MB): bản sao gửi người chấm (qc-chapter_ch07_20261206-202107); bản gốc còn
+- 2026-12-06T20:24:22 prune.py: đã dọn 2 file, giải phóng 0.01 GB
+- 2026-12-06T20:28:58 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261206-202422/audio.mp3 (1.6 MB): bản sao gửi người chấm (qc-chapter_ch08_20261206-202422); bản gốc còn
+- 2026-12-06T20:28:58 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261206-202422/video.mp4 (8.8 MB): bản sao gửi người chấm (qc-chapter_ch08_20261206-202422); bản gốc còn
+- 2026-12-06T20:28:58 prune.py: đã dọn 2 file, giải phóng 0.01 GB
+- 2026-12-06T20:31:25 dọn media bị loại [chunk-cu] build/chunks/p037__final_2f030ad02f49.mp4 (3.6 MB): cảnh p037 không còn trong kế hoạch
+- 2026-12-06T20:31:25 dọn media bị loại [clip-bo] build/public/clips/p037.json (0.0 MB): cảnh p037 không còn trong kế hoạch
+- 2026-12-06T20:31:25 dọn media bị loại [clip-bo] build/public/clips/p037.mp4 (4.5 MB): cảnh p037 không còn trong kế hoạch
+- 2026-12-06T20:31:25 prune.py: đã dọn 3 file, giải phóng 0.01 GB
+- 2026-12-06T20:35:01 dọn media bị loại [chunk-cu] build/chunks/p101__final_577553925434.mp4 (3.2 MB): cảnh p101 không còn trong kế hoạch
+- 2026-12-06T20:35:01 dọn media bị loại [clip-bo] build/public/clips/p101.json (0.0 MB): cảnh p101 không còn trong kế hoạch
+- 2026-12-06T20:35:01 dọn media bị loại [clip-bo] build/public/clips/p101.mp4 (8.9 MB): cảnh p101 không còn trong kế hoạch
+- 2026-12-06T20:35:01 prune.py: đã dọn 3 file, giải phóng 0.01 GB
+- 2026-12-06 Opus: sửa ch01 (p036 sơ đồ: hướng hội tụ đúng + gương thật F42 tách nền từ F24, bỏ p037 kéo minh họa; p024 p025 s031), ch04 (s079-s081 xếp lại hoạt hình COSTAR, chú thích sang s080; s086-s088 F06 1990 stand_in; p074 F13 538), ch05 (s095 ảnh F17 Nicollier, s099 F09 tay máy), ch06 (p099-p109 đúng cảnh COSTAR F05 129-147, p101 bỏ, p100 F09 stand_in, p111 dời mốc) theo qc-chapter v1; ảnh ghép chấm lại.

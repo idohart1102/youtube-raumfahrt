@@ -424,3 +424,14 @@ F41:
   year: 1990
   kind: video
   death_audio: false
+F42:
+  file: media/raw/F42-Hubble-mirror-1981-cutout.png
+  title: Hubble primary mirror 1981, freigestellt (aus F24)
+  archive: NASA Image and Video Library
+  url: https://images.nasa.gov/details/8109563
+  license: Public Domain (US-Regierungswerk, NASA, images.nasa.gov 8109563; Beleg https://images.nasa.gov/details/8109563) – bearbeitet (freigestellt, um 90° gedreht; Hände der Techniker am hinteren Rand weggeschnitten)
+  credit: NASA
+  year: 1981
+  kind: image
+  death_audio: false
+  note: 'Ảnh thật tách nền (cách b) cho sơ đồ p036, Opus 2026-12-06, mặt nạ elip bằng PIL; kiểm mép bằng mắt trên nền #05080f: không viền trắng, không răng cưa'
