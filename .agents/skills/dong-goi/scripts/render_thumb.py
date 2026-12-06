@@ -8,10 +8,10 @@ spec.json:
   "layout": "A" | "B" | "C",            # A vật thể bên phải, B chân dung bên phải, C ảnh tràn khung + số liệu
   "image": "đường dẫn ảnh tư liệu (đã có giấy phép, ghi trong bảng nguồn)",
   "focus": [0.5, 0.6],                  # điểm giữ khi cắt ảnh (0-1)
-  "lines": [ {"text": "36,5", "size": 260, "color": "white"},
-             {"text": "SEKUNDEN", "size": 160, "color": "ice"} ],
+  "lines": [ {"text": "BLITZ IN", "size": 200, "color": "white"},
+             {"text": "DIE RAKETE", "size": 160, "color": "ice"} ],   # tối đa 6 từ, có từ khóa chủ đề (v5.2)
   "quote": false,                       # true = câu nói thật (mục 3.1 điểm 8): chữ nghiêng, hoa thường theo chính tả
-  "label": "14. NOV. 1969 · CAPE KENNEDY",   # nhãn thời điểm, tối đa ~28 ký tự
+  # "label": bỏ từ luật v5.2 (2026-12-06): thumbnail không có ô nhãn thời điểm; spec có "label" thì máy chặn
   "corner": null,  # để trống: không chữ AI (v4.4), không "Symbolbild"/nhãn minh họa (v4.6, từ E002)
   "ticks": 0, "tick_red": -1,           # layout C: số vạch dữ liệu, vạch thứ mấy tô đỏ (-1 = không)
   "brightness": 1.0, "saturation": 1.0, "contrast": 1.2,
@@ -127,9 +127,11 @@ def main(spec_path):
                   gradient_scrim(img, sc.get("solid", 0.36), sc.get("fade", 0.30), sc.get("alpha", 245)))
     o = canvas.convert("RGBA"); d = ImageDraw.Draw(o, "RGBA")
     if s.get("label"):
-        if len(s["label"]) > 28:
-            print("LƯU Ý: nhãn thời điểm dài hơn 28 ký tự")
-        tag(d, s["label"], (36, 32))
+        raise SystemExit("Không có ô nhãn thời điểm trên thumbnail (title-thumbnail-rules v5.2 mục 3.1 điểm 5, Sếp chốt "
+                         "2026-12-06): bỏ ô 'label'; năm/ngày cần cho thông điệp thì đưa vào chữ chính.")
+    n_words = sum(len(l["text"].split()) for l in s["lines"])
+    if n_words > 6:
+        raise SystemExit(f"Chữ thumbnail có {n_words} từ, tối đa 6 (title-thumbnail-rules v5.2 mục 3.1 điểm 3).")
     if s.get("corner"):
         if "KI" in s["corner"] or "AI" in s["corner"]:
             raise SystemExit("Không ghi chữ AI trên thumbnail (title-thumbnail-rules v4.4); ghi trong mô tả video.")

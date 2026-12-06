@@ -37,3 +37,6 @@ research/brand/logo-r/remotion-demo/public/
 # luồng v4: khóa ghi theo tập, file tạm khi ghi status.yaml nguyên tử
 episodes/*/qa/.lock
 episodes/**/.*.tmp
+# nghiên cứu thumbnail CTR 2026-12-06: ảnh mẫu, khung tư liệu, font để ở máy (luật 9)
+research/thumbnail-ctr-2026-12-06/*.jpg
+research/thumbnail-ctr-2026-12-06/src/

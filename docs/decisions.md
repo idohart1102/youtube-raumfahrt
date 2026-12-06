@@ -281,6 +281,13 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   - **Chuẩn SEO**: ≥ 3 từ khóa chính (vidIQ `keyword_research` DE khi có credit, không thì từ phiếu đề/tiêu đề), khai khối `## Keywords (keywords_main)` trong `metadata.md`; mỗi từ khóa ≥ 3 lần, tự nhiên; từ khóa chính nhất trong 150 ký tự đầu. Giữ chương có mốc giờ, Transparenz, hashtag hợp lệ.
   - Máy: `meta_check.py` (`desc_rules`, áp từ E002), test `core/tests/test_meta_desc.py`. Docs: `craft-playbook.md` 1.23, `title-thumbnail-rules.md` (ghi công CC không link), `card-rules.md` mục 5, `footage-sources.md`, skill `dong-goi`, `qc-tap`, `dang-tai`, mẫu `metadata.md`, brief `qc-package`.
   - Rủi ro đã biết: CC BY 2.0/3.0 về chữ đòi kèm URI giấy phép; mô tả chỉ ghi tên đầy đủ + phiên bản. Ưu tiên ảnh phạm vi công cộng hoặc CC 4.0 từ nay.
+
+- 2026-12-06 **Sếp chốt: luật thumbnail v5.2** (qua MrBeast, hiệu lực ngay, mọi tập; `title-thumbnail-rules.md` mục 2.3, 3.1 điểm 0, 3, 5; skill `tao-thumbnail`, `dong-goi`; máy `check_title.py --topic`, `render_thumb.py`):
+  - **Phép thử 1 giây**: che tiêu đề, chỉ nhìn ảnh + chữ vẫn biết chủ đề, chủ thể nhận ra ngay.
+  - Chữ chính **tối đa 6 từ** (Sếp sửa từ 5 thành 6 cùng ngày); **được dùng từ khóa chủ đề dù tiêu đề đã có** (hoặc từ đồng nghĩa), bỏ phần cấm lặp chữ tiêu đề cho từ khóa chủ đề.
+  - **Bỏ ô ngày giờ chữ Mono** (nhãn thời điểm) trên thumbnail; nhãn thời điểm trong video giữ nguyên.
+  - Căn cứ: Sếp xem 13 thumbnail viral cùng ngách, nhận xét 2 phương án E002 (P1c „1.450 KM ZU SEHEN“, PA2n „90× HIROSHIMA“) chưa đạt; nghiên cứu 71 thumbnail `research/thumbnail-ctr-proposal.md`. Các điểm khác của nghiên cứu (màu, con số, bảng kiểm M1-M9) vẫn chỉ là đề xuất.
+  - E002: 2 phương án mới thay P1c và PA2n: mẫu 1 „ATOMBOMBE / 400 KM HOCH“ (vidIQ 94), mẫu 2 „ATOMBOMBE / STRAHLUNG UM DIE ERDE“ (vidIQ 81). **MrBeast quyết**: mẫu 1 xếp biến thể C (con số 400 km là cú lật, theo tiền lệ P1c), không phạm 3.4; mẫu 2 cũng C.
   - E002: mô tả viết lại (từ khóa Starfish Prime, Atomwaffe, Kalter Krieg; meta_check ĐẠT), file metadata trong kho Drive cập nhật; video và thumbnail không đổi. E001 (đã vào kho trước luật) giữ nguyên.
 - 2026-12-06 **Sửa máy: cảnh clip có `speed`** (MrBeast giao, lỗi chặn E005): `plan_lint.py` coi khoảng nguồn là `in..in+dur` trong khi `prep_assets.py` cắt `dur × speed`, nên E005 (phim 16 mm Apollo 11 F01, F03 HQ-194 phát 0,5× vì file chạy khoảng 2× tốc độ thật) bị báo giả 82 lỗi chồng đoạn và 46 lỗi vắt qua cảnh danh mục. Mọi chỗ tính khoảng nguồn clip đổi sang `rz.src_span` (`in..in+dur×speed`), speed hợp lệ 0,25-4. Tập không dùng `speed` hành vi không đổi. Áp: E005 nhận qua `status.py upgrade-core`.
 
