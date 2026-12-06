@@ -39,3 +39,4 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/src-F05-28.png | nguồn: ảnh nguồn cắt từ footage.yaml (F01/I03/I15/I07/F05) | lý do: nguồn của phương án đã loại
 - 2026-12-06T13:02:18 upgrade-core 425f120b5f9d → f00c3ef9ec7a: MrBeast quyết 2026-12-06: luồng v4 + thẻ chương bỏ KAPITEL (Sếp chốt); E005 ở bước bảng phủ, chưa có điểm chương hay cache cảnh
 - 2026-12-06T13:20:17 upgrade-core f00c3ef9ec7a → c4a6f879378d: MrBeast quyết 2026-12-06: luật chữ trên hình kiểu phim tài liệu (Sếp chốt); E005 chưa có edl hay cache cảnh
+- 2026-12-06T14:03:04 Opus cho ngoại lệ cổng coverage-machine: Sếp quyết 2026-12-06: E005 sàn tư liệu thật >65% (thiếu tư liệu đúng lúc ở Houston); bản hiện tại 68% cả tập

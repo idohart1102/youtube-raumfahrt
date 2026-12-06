@@ -9,4 +9,8 @@
 #   facts: [F12]
 #   year: 1970
 #   size: 1536x1024
-{}
+# Lớp ảnh thật tách khung (minh họa cách b, sơ đồ chuỗi quyết định). Không vẽ lại bằng AI; chỉ cắt khung, chuyển xám, viền mờ.
+cut-garman: {file: media/img/cut-garman.png, kind: illustration, method: b, src: I08, license: "Public Domain (NASA)", note: "cắt từ ảnh Garman nhận giải"}
+cut-bales: {file: media/img/cut-bales.png, kind: illustration, method: b, src: I07, license: "CC0", note: "cắt từ ảnh Bales 08/1969"}
+cut-kranz: {file: media/img/cut-kranz.png, kind: illustration, method: b, src: I12, license: "Public Domain (NASA)", note: "Kranz tại bàn 1965"}
+cut-duke: {file: media/img/cut-duke.png, kind: illustration, method: b, src: I17, license: "Public Domain (NASA S69-39601)", note: "Duke tại bàn CAPCOM 20/07/1969"}
