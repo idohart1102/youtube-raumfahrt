@@ -2,11 +2,11 @@
 
 Trình trên item của tập (Needs you). Phương án 1 là bản MrBeast khuyên. Thumbnail chưa giao kho tới khi Sếp chọn.
 
-## Phương án 1 (khuyên): `P1b-1450km.jpg`
-- Ảnh: `goi-dang/thumb/P1b-1450km.jpg`
+## Phương án 1 (khuyên): `P1c-1450km.jpg`
+- Ảnh: `goi-dang/thumb/P1c-1450km.jpg`
 - Chữ trên ảnh (nghĩa tiếng Việt): 1.450 KM / ZU SEHEN (nhìn thấy được từ cách 1.450 km); nhãn 8. JULI 1962 · 23 UHR HAWAII (8/7/1962, 23 giờ Hawaii)
-- Điểm vidIQ: 86
-- Lý do: vidIQ 86 cao nhất, Carbon 88; quả cầu lửa thật của chính vụ Starfish (cùng đoạn hook mở video); con số khoảng cách bổ sung cho tiêu đề (nhìn thấy từ cách 1.450 km)
+- Điểm vidIQ: 87
+- Lý do: vidIQ 87 cao nhất, Carbon 91; quả cầu lửa thật của chính vụ Starfish (cùng đoạn hook mở video); nền trải toàn khung, lớp tối chuyển mượt (sửa mép dọc cứng của bản P1b theo nhận xét Sếp); con số khoảng cách bổ sung cho tiêu đề
 
 ## Phương án 2: `PA2n-maunaloa-hiro.jpg`
 - Ảnh: `goi-dang/thumb/PA2n-maunaloa-hiro.jpg`

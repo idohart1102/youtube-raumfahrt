@@ -14,7 +14,8 @@ spec.json:
   "label": "14. NOV. 1969 · CAPE KENNEDY",   # nhãn thời điểm, tối đa ~28 ký tự
   "corner": null,  # để trống: không chữ AI (v4.4), không "Symbolbild"/nhãn minh họa (v4.6, từ E002)
   "ticks": 0, "tick_red": -1,           # layout C: số vạch dữ liệu, vạch thứ mấy tô đỏ (-1 = không)
-  "brightness": 1.0, "saturation": 1.0, "contrast": 1.2
+  "brightness": 1.0, "saturation": 1.0, "contrast": 1.2,
+  "scrim": {"solid": 0.36, "fade": 0.30, "alpha": 245}  # layout C: lớp tối đặc sau chữ rồi chuyển mượt (mặc định từ 2026-12-06)
 }
 Ra: ảnh 1280x720 JPG và một tờ kiểm <out>-check.jpg (cỡ lớn, cỡ 168x94 màu, 168x94 trắng đen).
 """
@@ -64,18 +65,35 @@ def grade(im, s):
     return ImageEnhance.Brightness(im).enhance(s.get("brightness", 1.0))
 
 
+def smooth(t):
+    t = max(0.0, min(1.0, t))
+    return t * t * (3 - 2 * t)
+
+
+def gradient_scrim(im, solid=0.36, fade=0.30, alpha=245):
+    """Lớp tối từ trái: đặc (alpha) tới `solid` chiều ngang (sau khối chữ), rồi chuyển mượt (smoothstep) sang trong suốt trong
+    `fade` chiều ngang. Không có đường ranh (Sếp nhận xét E002 PA1 2026-12-06: mép dọc cứng làm thumbnail như 2 nửa ảnh ghép)."""
+    g = Image.new("L", (W, H), 0); d = ImageDraw.Draw(g)
+    x0, x1 = W * solid, W * (solid + fade)
+    for x in range(W):
+        d.line([(x, 0), (x, H)], fill=int(alpha * (1 - smooth((x - x0) / max(1, x1 - x0)))))
+    return Image.composite(Image.new("RGB", (W, H), BG), im, g)
+
+
 def side_panel(im, width, fade):
-    """Đặt ảnh ở mép phải, mờ dần sang nền tối bên trái."""
+    """Bố cục A/B: ảnh phủ phần phải rồi chuyển mượt về nền tối bên trái (không mép cứng). `fade` tối thiểu 30% chiều ngang."""
     base = Image.new("RGB", (W, H), BG)
     base.paste(im, (W - width, 0))
+    fade = max(fade, int(W * 0.30))
+    x0 = W - width
     mask = Image.new("L", (W, H), 0); d = ImageDraw.Draw(mask)
-    for x in range(W - width, W - width + fade):
-        d.line([(x, 0), (x, H)], fill=int(255 * ((x - (W - width)) / fade) ** 1.4))
-    d.rectangle([W - width + fade, 0, W, H], fill=255)
+    for x in range(W):
+        d.line([(x, 0), (x, H)], fill=int(255 * smooth((x - x0) / fade)))
     return Image.composite(base, Image.new("RGB", (W, H), BG), mask)
 
 
 def left_scrim(im, width=0.62, alpha=215):
+    """Giữ cho spec cũ ("scrim": "linear"); mặc định từ 2026-12-06 là gradient_scrim."""
     g = Image.new("L", (W, H), 0); d = ImageDraw.Draw(g)
     for x in range(W):
         t = 1 - x / (W * width)
@@ -103,7 +121,10 @@ def main(spec_path):
     elif lay == "B":
         canvas = side_panel(grade(cover(src, (680, H), s.get("focus", [0.5, 0.2])), s), 680, 260)
     else:
-        canvas = left_scrim(grade(cover(src, (W, H), s.get("focus", [0.5, 0.5])), s), 0.65, 225)
+        img = grade(cover(src, (W, H), s.get("focus", [0.5, 0.5])), s)
+        sc = s.get("scrim", {})
+        canvas = (left_scrim(img, 0.65, 225) if sc == "linear" else
+                  gradient_scrim(img, sc.get("solid", 0.36), sc.get("fade", 0.30), sc.get("alpha", 245)))
     o = canvas.convert("RGBA"); d = ImageDraw.Draw(o, "RGBA")
     if s.get("label"):
         if len(s["label"]) > 28:
