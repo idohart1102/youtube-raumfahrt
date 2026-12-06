@@ -4620,7 +4620,8 @@
    "to": "ch07_1"
   },
   {
-   "file": "tension/cinematic-in-battery.mp3",
+   "file": "tension/slow-pulse-rapid-unscheduled-disassembly.mp3",
+   "offset": 250.0,
    "from": "ch07_1",
    "to": "o08"
   },
@@ -4630,7 +4631,8 @@
    "to": "ch08_1"
   },
   {
-   "file": "tension/cinematic-risen.mp3",
+   "file": "mystery/space-ambient-singularity.mp3",
+   "offset": 105.0,
    "from": "ch08_1",
    "to": "ch09_1"
   },
