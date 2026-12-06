@@ -11,6 +11,9 @@ Ghi:
   build/scene_ids.json    id cảnh đã từng dùng (không cấp lại)
 Id cảnh ổn định (scene_ids.py, sổ lỗi 74): cảnh không đổi giữ id của lần dựng trước dù edl.json sinh lại đánh số khác;
 id đổi thì edl.json được ghi lại với id ổn định. --raw-ids: dùng id như edl.json (hành vi cũ).
+Chạy nháp (sổ lỗi 78): --plan <edl nháp> (đọc nháp thay edl.json, ngụ ý --draft) hoặc --draft (edl.json đang là nháp): build/ vẫn
+ghi để đo, nhưng không ghi lại edl, không đổi bản đồ id của edl chính (build/scene_ids.json 'main', 'seen'). Ghép id luôn ưu tiên
+bản đã soi gần nhất của edl chính (qa/scene_map.json), nên trả edl chính về rồi chạy lại thì cảnh không đổi giữ id cũ.
 
 Cú pháp mốc "at" trong edl.json:
   "ch01_2:Knall"        đầu từ đầu tiên trong đoạn ch01_2 bắt đầu bằng "Knall" (không phân biệt hoa thường)
@@ -261,21 +264,26 @@ def main():
     ap.add_argument('episode')
     ap.add_argument('--accept-segments', action='store_true', help='đã soát lại mốc sau khi đoạn giọng đổi số')
     ap.add_argument('--raw-ids', action='store_true', help='dùng id như edl.json, không ghép id ổn định với lần dựng trước')
+    ap.add_argument('--draft', action='store_true', help='edl đang chạy là nháp: không ghi lại edl, không đổi bản đồ id của edl chính')
+    ap.add_argument('--plan', help='đọc kế hoạch cảnh nháp từ tệp này thay edl.json (ngụ ý --draft)')
     a = ap.parse_args()
+    if a.plan:
+        a.draft = True
     ep = rz.episode_dir(a.episode)
     rz.guard(ep)
     sc = rz.parse_script((ep / 'script.de.md').read_text(encoding='utf-8'))
     oton = rz.load_yaml(ep / 'oton.yaml')
     foot = rz.load_yaml(ep / 'footage.yaml')
     imgs = rz.load_yaml(ep / 'images.yaml')
-    plan = rz.load_json(ep / 'edl.json')
+    plan_path = rz.Path(a.plan).resolve() if a.plan else ep / 'edl.json'
+    plan = rz.load_json(plan_path)
     if not plan or not plan.get('scenes'):
         sys.exit('edl.json chưa có cảnh (Pha 1)')
     tl = place(ep, sc, oton)
     # mốc trỏ tới đoạn giọng đã đổi số thứ tự (chèn/xóa đoạn văn phía trước) thì báo, không để neo nhầm đoạn
     fp_old = rz.load_json(ep / 'build' / 'seg_fp.json', {})
     fp_new = {k: v['text'][:60] for k, v in tl['segs'].items()}
-    used = {str(x).split(':')[0].rstrip('$') for x in __import__('re').findall(r'"(?:at|from|to)":\s*"(ch\d\d_\d+)', (ep / 'edl.json').read_text(encoding='utf-8'))}
+    used = {str(x).split(':')[0].rstrip('$') for x in __import__('re').findall(r'"(?:at|from|to)":\s*"(ch\d\d_\d+)', plan_path.read_text(encoding='utf-8'))}
     moved = sorted(k for k in used if k in fp_old and k in fp_new and fp_old[k] != fp_new[k])
     if moved and not a.accept_segments:
         sys.exit('đoạn giọng đã đổi nội dung hoặc số thứ tự, mốc trong edl.json có thể neo nhầm: ' + ', '.join(moved)
@@ -396,13 +404,16 @@ def main():
 
     # id cảnh ổn định (sổ lỗi 74): cảnh không đổi giữ id của lần dựng trước, nên giữ duyệt ảnh ghép và lượt trượt
     ren, kept, fresh = scene_ids.stabilize(ep, plan, scenes, cuts, keep_raw=a.raw_ids)
-    if ren:
+    if ren and not a.draft:
         rz.save_json(ep / 'edl.json', plan)
         print(f'id ổn định: {len(ren)} cảnh đổi id trong edl.json theo lần dựng trước: '
               + ', '.join(f'{k}→{v}' for k, v in list(ren.items())[:40]) + (' …' if len(ren) > 40 else ''))
     if kept:
         print(f'id ổn định: giữ {kept} cảnh của lần dựng trước, {fresh} cảnh mới hoặc không ghép được')
-    scene_ids.save_seen(ep, scenes)
+    if a.draft:
+        print('NHÁP: build/ là của edl nháp (chỉ để đo); bản đồ id của edl chính không đổi, edl không ghi lại')
+    else:
+        scene_ids.save_seen(ep, scenes, cuts)
 
     cards = [{**{k: v for k, v in c.items() if k != 'at'}, 'at': A(c['at'], 'card')} for c in plan.get('cards', [])]
     quotes = [{**{k: v for k, v in q.items() if k != 'at'}, 'start': A(q['at'], 'quote')} for q in plan.get('quotes', [])]

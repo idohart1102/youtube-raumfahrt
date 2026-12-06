@@ -136,6 +136,10 @@ def do_sheet(a, ep):
     with ThreadPoolExecutor(a.jobs) as ex:
         results = list(ex.map(one, pages))
     rounds = rz.load_json(ep / 'qa' / 'sheet_rounds.json', {})
+    # lượt theo dấu vân tay cảnh (sổ lỗi 78): cảnh cùng nội dung đổi id vẫn giữ số lượt, đổi id không lách được trần
+    import scene_ids  # noqa: PLC0415
+    sig_ids = scene_ids.reviewed(ep).get('sig_ids') or {}
+    desc = {o['id']: o for o in scene_ids.previous(ep)}
     rows, passed, missed, errs = [], [], [], []
     cap = rz.CFG['caps']['sheet'] + int((rz.status(ep).get('cap_bonus') or {}).get('sheet', 0))
     over = []
@@ -156,7 +160,7 @@ def do_sheet(a, ep):
                 passed.append(sid)
             else:
                 ok.pop(sid, None)
-                rounds[sid] = rounds.get(sid, 0) + 1
+                rounds[sid] = scene_ids.carried_rounds(rounds, sig_ids, desc, sid) + 1
                 if rounds[sid] >= cap:
                     over.append(sid)
                 rows.append(f"| {p.name} | {sid} | [{s['severity']}] {s['issue']} | {s['fix']} |".replace('\n', ' '))
@@ -164,6 +168,7 @@ def do_sheet(a, ep):
                   'scenes': scenes})
     rz.save_json(ep / 'qa' / 'sheet_ok.json', ok)
     rz.save_json(ep / 'qa' / 'sheet_rounds.json', rounds)
+    scene_ids.snapshot(ep)  # bản đã soi của edl chính: timeline.py ghép id theo bản này, không theo lần chạy nháp (sổ lỗi 78)
     out = ep / 'qa' / 'sheet_review.md'
     out.write_text(f'# Soi ảnh ghép ({MODEL}, {rz.now()})\n\nTrang: {", ".join(p.name for p, *_ in results)}\n\n'
                    f'## Cần sửa ({len(rows)})\n| Trang | Cảnh | Lỗi | Cách sửa |\n|---|---|---|---|\n' + '\n'.join(rows) +
