@@ -5,7 +5,7 @@ description: Đóng gói tập video Raumzeugen gồm góc kể, tiêu đề ti�
 
 # Đóng gói tập Raumzeugen
 
-Luật gốc nằm ở `docs/title-thumbnail-rules.md` (v5.0, Sếp duyệt 2026-12-05; v5.0 Sếp chốt 2026-12-06: Sếp chọn thumbnail). Đọc file đó trước khi làm. Skill này chỉ là quy trình. Nếu skill mâu thuẫn với file luật thì **file luật thắng**. Đổi file luật phải hỏi MrBeast (người điều phối, quyết thay Sếp từ 2026-12-05).
+Luật gốc nằm ở `docs/title-thumbnail-rules.md` (v5.0, Sếp duyệt 2026-12-05; v5.0 Sếp chốt 2026-12-06: 2 phương án thumbnail; v5.4 Sếp chốt 2026-12-06: không chờ Sếp chọn, giao kho cả 2, Sếp chọn khi đăng). Đọc file đó trước khi làm. Skill này chỉ là quy trình. Nếu skill mâu thuẫn với file luật thì **file luật thắng**. Đổi file luật phải hỏi MrBeast (người điều phối, quyết thay Sếp từ 2026-12-05).
 
 Khuôn tiêu đề K1-K10 là khuôn trong file luật, khác với kiểu cấu trúc kịch bản K1-K4 ở `docs/craft-playbook.md` A.6. Khi ghi sổ, viết rõ "khuôn tiêu đề K…".
 
@@ -15,10 +15,10 @@ Công cụ:
   - Font Barlow Condensed (giấy phép OFL) tự tải về `cache/fonts/`.
 - `templates/phieu-loi-hua.md`: mẫu phiếu cho giai đoạn 1.
 - `research/so-dong-goi.md`: sổ đóng gói, dùng để kiểm luật xoay vòng. **Ghi dòng ngay khi chốt giai đoạn 1** (trạng thái "đang làm"), để tập gối đầu sau thấy được. **Xoay vòng tính theo kênh, tức theo bộ áo** (`docs/bo-ao.md`): chỉ so với các tập cùng bộ áo, theo thứ tự chốt tiêu đề (Sếp chốt 2026-12-05: tiêu đề và thumbnail đi theo video, kênh đích chốt lúc chọn đề). Mốc "10 tập đầu", "30 tập đầu" cũng đếm theo từng kênh.
-- **Cách làm và chọn thumbnail nằm ở skill `tao-thumbnail`** (2026-12-06): kiểm credit → nhánh A vidIQ (thumbnail mẫu ≥ 100.000 view, dùng chung danh sách video của `dat-tieu-de`, chấm `vidiq_score_thumbnail` kèm tiêu đề đã duyệt) hoặc nhánh B (yt-dlp + `research/thu-vien-mau-thumbnail.md`, chấm bù trước khi chốt) → **đúng 2 phương án** (1 = bản MrBeast khuyên, 2 = khác hướng rõ) → **đối chiếu nguyên tắc kênh** (trượt là loại dù điểm cao) → **trình Sếp chọn** trên item của tập (luật v5.0 mục 3.5). Skill này không tự đặt quy trình thumbnail riêng.
+- **Cách làm và chọn thumbnail nằm ở skill `tao-thumbnail`** (2026-12-06): kiểm credit → nhánh A vidIQ (thumbnail mẫu ≥ 100.000 view, dùng chung danh sách video của `dat-tieu-de`, chấm `vidiq_score_thumbnail` kèm tiêu đề đã duyệt) hoặc nhánh B (yt-dlp + `research/thu-vien-mau-thumbnail.md`, chấm bù trước khi chốt) → **đúng 2 phương án** (1 = bản MrBeast khuyên, 2 = khác hướng rõ) → **đối chiếu nguyên tắc kênh** (trượt là loại dù điểm cao) → `thumb-offer`, **giao kho cả 2**, Sếp chọn khi đăng (luật v5.4 mục 3.5). Skill này không tự đặt quy trình thumbnail riêng.
 - Hết credit vidIQ ở bất kỳ bước nào: báo MrBeast nạp thêm. Không tự bỏ qua (2026-12-05). Không đủ credit thì tiêu đề đi nhánh B của `dat-tieu-de`, thumbnail đi nhánh B của `tao-thumbnail` (yt-dlp + thư viện mẫu, chấm bù vidIQ trước khi chốt).
 - **Cách đặt và chọn tiêu đề nằm ở skill `dat-tieu-de`** (Sếp duyệt phương pháp 2026-12-06): lấy mẫu vidIQ từ 100.000 view, rút khung thắng, 6-8 nháp, chấm `vidiq_score_title`, trình top 3. Skill này không tự đặt quy trình tiêu đề riêng.
-- **Tiêu đề chờ Sếp duyệt qua MrBeast** (2026-12-05): gửi theo mục 5 của `dat-tieu-de`. Không chốt khi chưa có duyệt. **Thumbnail Sếp chọn** 1 trong 2 phương án (luật v5.0 mục 3.5, Sếp chốt 2026-12-06): tập không dừng chờ, nhưng phần thumbnail chưa giao kho tới khi Sếp chọn.
+- **Tiêu đề chờ Sếp duyệt qua MrBeast** (2026-12-05): gửi theo mục 5 của `dat-tieu-de`. Không chốt khi chưa có duyệt. **Thumbnail: 2 phương án, Sếp chọn khi đăng** (luật v5.4 mục 3.5, Sếp chốt 2026-12-06): không chờ Sếp chọn; trình đủ 2 phương án đạt cổng (có điểm vidIQ trong tên) là giao kho cả 2.
 
 ## Giai đoạn 1: trước khi viết kịch bản (chốt lời hứa)
 Đầu ra: `episodes/<mã tập>/promise.md`, theo mẫu phiếu. Neon Med chấm (`gemini_run.py --role qc-promise <mã>`). Phiếu gửi kèm báo cáo cho MrBeast, không chặn tiến độ. Riêng tiêu đề trong phiếu là tiêu đề dự kiến: kịch bản được viết tiếp, nhưng tiêu đề chỉ chốt khi Sếp duyệt qua MrBeast.
@@ -44,18 +44,18 @@ Công cụ:
    - Câu hỏi được trả lời trước mốc 75%.
    - Câu trích (nếu dùng K9) đủ điều kiện: nguyên văn, nguồn, biến cố không có người chết.
 6. **Liệt kê dữ kiện cần kiểm.** Con số nào chưa có nguồn thì đánh dấu "chưa kiểm". Không chốt tiêu đề có con số chưa kiểm.
-7. **Gửi duyệt** tiêu đề theo `dat-tieu-de` mục 5 (bảng video mẫu, top 3 kèm nghĩa tiếng Việt, điểm vidIQ, lý do, ghi chú độ chính xác, 1 phương án khuyên); 2 ý thumbnail gửi kèm cho biết hướng (Sếp chọn ở gđ 2, khi đã có ảnh thật). Các việc khác cứ đi tiếp.
+7. **Gửi duyệt** tiêu đề theo `dat-tieu-de` mục 5 (bảng video mẫu, top 3 kèm nghĩa tiếng Việt, điểm vidIQ, lý do, ghi chú độ chính xác, 1 phương án khuyên); 2 ý thumbnail gửi kèm cho biết hướng (gđ 2 dựng thật 2 phương án, giao kho cả 2, Sếp chọn khi đăng). Các việc khác cứ đi tiếp.
 
 ## Giai đoạn 1b (luồng v4): thumbnail sớm, ngay khi cổng bảng phủ ĐẠT
-Từ E006 (E004, E005 đã làm sớm): dựng thật 2 phương án theo skill `tao-thumbnail` (mục 3 "gđ 1b", thứ tự cổng V6, xoay vòng V5b), song song với bước giọng; ảnh nền từ mốc tư liệu đã gán trong `coverage.md`; `goi-dang/metadata.md` nháp trước khi gửi Carbon; `status.py thumb-offer` để Sếp chọn trong lúc tập dựng. Giai đoạn 2 khi đó chỉ kiểm lại: tiêu đề vẫn đúng video, nguồn ảnh nền còn trong `edl.json`, chữ/số trên ảnh có trong bản cuối.
+Từ E006 (E004, E005 đã làm sớm): dựng thật 2 phương án theo skill `tao-thumbnail` (mục 3 "gđ 1b", thứ tự cổng V6, xoay vòng V5b), song song với bước giọng; ảnh nền từ mốc tư liệu đã gán trong `coverage.md`; `goi-dang/metadata.md` nháp trước khi gửi Carbon; `status.py thumb-offer` khóa cặp trong lúc tập dựng (không chờ Sếp chọn). Giai đoạn 2 khi đó chỉ kiểm lại: tiêu đề vẫn đúng video, nguồn ảnh nền còn trong `edl.json`, chữ/số trên ảnh có trong bản cuối.
 
 ## Giai đoạn 2: sau khi dựng video (thumbnail thật)
 Đầu ra: thumbnail trong `episodes/<mã tập>/goi-dang/thumb/` (media không vào Git), metadata ở `goi-dang/metadata.md`. Cập nhật phiếu và sổ.
 
 1. **Đối chiếu tiêu đề với video thật.** Nếu kịch bản đổi hướng hoặc lời hứa chưa được trả thì đặt lại tiêu đề theo `dat-tieu-de` (chấm cả tiêu đề cũ để so) và gửi Sếp duyệt lại, trước khi dựng thumbnail.
    - Từ khóa chính (tên neo) không có trong tiêu đề đã duyệt thì thumbnail, câu đầu mô tả và thẻ phải có nó (`dat-tieu-de` mục 6).
-2. **Thumbnail: làm theo skill `tao-thumbnail`** (mẫu thắng → đúng 2 phương án dựng bằng `render_thumb.py` từ đúng ảnh tư liệu đã dùng trong video → chấm vidIQ kèm tiêu đề đã duyệt → **đối chiếu nguyên tắc kênh**, trượt là loại → GPT soi, Carbon chấm → `status.py thumb-offer` → **Sếp chọn** trên item của tập → `status.py thumb-choice`). Nháp ở `goi-dang/thumb-nhap/`, 2 phương án ở `goi-dang/thumb/`; bản không được chọn và nháp bị loại chỉ dọn **sau khi Sếp chọn**, ghi `log.md` trước (skill đó mục 8).
-3. **Chốt**: thumbnail trong kho là bản Sếp chọn (Test & Compare chỉ khi Sếp chọn "cả 2"; luật v5.0 mục 2.3, 3.5).
+2. **Thumbnail: làm theo skill `tao-thumbnail`** (mẫu thắng → đúng 2 phương án dựng bằng `render_thumb.py` từ đúng ảnh tư liệu đã dùng trong video → chấm vidIQ kèm tiêu đề đã duyệt → **đối chiếu nguyên tắc kênh**, trượt là loại → GPT soi, Carbon chấm → `status.py thumb-offer` → giao kho cả 2, Sếp chọn khi đăng; `status.py thumb-choice` chỉ khi Sếp có chọn). Nháp ở `goi-dang/thumb-nhap/`, 2 phương án ở `goi-dang/thumb/`; nháp bị loại dọn **ngay khi đã thumb-offer đủ cổng**, ghi `log.md` trước; 2 bản đã trình giữ nguyên (skill đó mục 8).
+3. **Chốt**: kho có cả 2 phương án (tên v5.3), Sếp chọn 1 lúc đăng (Test & Compare chỉ khi Sếp chọn "cả 2"; luật v5.4 mục 2.3, 3.5).
    - Viết phần ghi công ảnh CC cho mô tả video: tác giả, nguồn, tên đầy đủ giấy phép kèm phiên bản, ghi "bearbeitet"; **không link** (sổ tay C.1 mục 11).
    - Mô tả theo sổ tay C.1 (Sếp chốt 2026-12-06, mọi tập từ E002): **không link nào** (nguồn bằng chữ: cơ quan/kho + mã hồ sơ + giấy phép); chọn **≥ 3 từ khóa chính** (`vidiq_keyword_research`, country DE, nếu có credit; không thì từ phiếu đề/tiêu đề), khai ở khối `## Keywords (keywords_main)` của `metadata.md` (dòng đầu là từ khóa chính nhất); mỗi từ khóa **≥ 3 lần**, tự nhiên; từ khóa chính nhất trong 150 ký tự đầu. `meta_check.py` bắt.
    - Câu trích ghi nguyên văn và người nói (§63 UrhG).
@@ -67,7 +67,7 @@ Từ E006 (E004, E005 đã làm sớm): dựng thật 2 phương án theo skill 
    - Từ tập 11: thấp hơn trung vị CTR của 10 tập gần nhất từ 30% trở lên.
 2. Nếu chạm ngưỡng thì sửa theo mục 2.4:
    - Nếu Test & Compare đang chạy thì dừng thử trước.
-   - Mỗi lần chỉ đổi một thứ, ưu tiên tiêu đề dự phòng trong phiếu (top 3 của `dat-tieu-de`) hoặc thumbnail dự phòng (dựng lại phương án 2 theo ý ghi trong phiếu `thumb-phieu.md`, vì file đã bị dọn); cần mới thì chạy lại skill tương ứng (thumbnail mới vẫn qua bước đối chiếu nguyên tắc kênh). **Thumbnail thay sau đăng cũng do Sếp chọn**: trình Sếp như `tao-thumbnail` mục 6 trước khi đổi trên YouTube.
+   - Mỗi lần chỉ đổi một thứ, ưu tiên tiêu đề dự phòng trong phiếu (top 3 của `dat-tieu-de`) hoặc thumbnail dự phòng (dựng lại phương án 2 theo ý ghi trong phiếu `thumb-phieu.md`, vì file đã bị dọn); cần mới thì chạy lại skill tương ứng (thumbnail mới vẫn qua bước đối chiếu nguyên tắc kênh). **Thumbnail thay sau đăng cũng do Sếp chọn**: đưa 2 phương án như `tao-thumbnail` mục 6, Sếp chọn trước khi đổi trên YouTube.
 3. Chờ 72 giờ, so view mỗi giờ trước và sau khi đổi. Ghi kết quả vào sổ (cột "Sửa sau đăng").
 4. Sau 10 tập, tổng hợp sổ thành báo cáo ngắn: các luật v4.5 đứng vững hay cần sửa. Luật nào cần sửa thì đề xuất MrBeast.
 

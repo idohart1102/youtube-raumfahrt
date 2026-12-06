@@ -7,8 +7,8 @@
   .venv/bin/python core/scripts/status.py dieu9 E001                 # tạo qa/dieu9.md (bảng kiểm hiến pháp Điều 9) để Opus điền
   .venv/bin/python core/scripts/status.py vidiq E001 --score 86 --thumb A.jpg            # ghi điểm vidiq_score_thumbnail (≥ 80); đổi tên A.jpg → A-vidiq86.jpg
   .venv/bin/python core/scripts/status.py vidiq E001 --pending --reason "hết credit vidIQ"  # cờ chưa chấm vidIQ (v4.9 mục 5.6)
-  .venv/bin/python core/scripts/status.py thumb-offer E006 --p1 P1.jpg --p2 P2.jpg --why1 "..." --why2 "..."  # trình Sếp 2 phương án (v5.0)
-  .venv/bin/python core/scripts/status.py thumb-choice E006 --pick 1 --note "Sếp chọn trên item E006, 2026-12-07"  # ghi lựa chọn của Sếp
+  .venv/bin/python core/scripts/status.py thumb-offer E006 --p1 P1.jpg --p2 P2.jpg --why1 "..." --why2 "..."  # trình 2 phương án (v5.4: giao kho cả 2, Sếp chọn khi đăng)
+  .venv/bin/python core/scripts/status.py thumb-choice E006 --pick 1 --note "Sếp chọn trên item E006, 2026-12-07"  # không bắt buộc: Sếp có chọn thì ghi lại
   .venv/bin/python core/scripts/status.py signoff E001               # chỉ Opus: kiểm đủ cổng + Điều 9, khóa sha bản cuối → bật cờ giao
   .venv/bin/python core/scripts/status.py resume E001 --reason "Sếp cho chạy tiếp"     # gỡ can_sep sau khi Sếp quyết
   .venv/bin/python core/scripts/status.py metrics E001               # đo thời gian từng bước, lượt, lần dừng, chờ người, TTS, lượt model, tiền
@@ -90,8 +90,8 @@ def cmd_show(a):
     print('Còn thiếu để chốt:', ', '.join(missing(ep)) or 'không')
     if sigs.thumb_choice_active(ep):
         tc = sigs.thumb_choice(ep)
-        print('Thumbnail (v5.0, Sếp chọn):', 'chưa trình Sếp' if not tc.get('offer') else
-              (f"Sếp chọn {tc['pick']}" if tc.get('pick') else 'chờ Sếp chọn: chưa giao thumbnail vào kho'))
+        print('Thumbnail (v5.4, 2 phương án):', 'chưa thumb-offer' if not tc.get('offer') else
+              (f"Sếp chọn {tc['pick']}" if tc.get('pick') else 'đã trình 2 phương án: giao kho cả 2, Sếp chọn khi đăng'))
 
 
 def cmd_override(a):
@@ -263,7 +263,7 @@ def cmd_signoff(a):
             print('CẢNH BÁO thumbnail: ' + '; '.join(tw))
         sig['thumb_choice'] = tc.get('pick')
         if not tc.get('pick'):
-            rz.log(ep, 'chốt khi Sếp chưa chọn thumbnail: phần thumbnail chưa giao kho tới khi Sếp chọn (status.py thumb-choice)')
+            rz.log(ep, 'chốt với 2 phương án thumbnail (luật v5.4): giao kho cả 2, Sếp chọn khi đăng')
     vok, vwhy = sigs.state(ep, 'thumbnail-vidiq')
     if not vok:  # vào kho bằng cờ "chưa chấm vidIQ" (v4.9 mục 5.6): ghi vào chốt, sổ kho và nhật ký
         sig['vidiq_pending'] = (rz.status(ep).get('vidiq_pending') or {}).get('reason', 'chưa chấm vidIQ')
@@ -274,8 +274,9 @@ def cmd_signoff(a):
     print('đã chốt; giao kho: core/scripts/deliver.py', rz.code_of(ep))
 
 
-def offer_drift(ep, tc):
-    """'' nếu goi-dang/thumb/ khớp cặp đã trình Sếp (đủ 2 file, hoặc sau khi Sếp chọn chỉ còn bản được chọn), ngược lại lý do."""
+def offer_drift(ep, tc, allow_missing=False):
+    """'' nếu goi-dang/thumb/ khớp cặp đã trình Sếp (đủ 2 file, hoặc sau khi Sếp chọn chỉ còn bản được chọn), ngược lại lý do.
+    allow_missing: thumbnail đã giao kho (máy có thể đã dọn 12 giờ), chỉ kiểm file còn ở máy không lệch cặp đã trình."""
     offer = tc.get('offer') or {}
     if len(offer) != 2:
         return 'chưa trình Sếp 2 phương án (status.py thumb-offer)'
@@ -289,7 +290,7 @@ def offer_drift(ep, tc):
                 'trình lại bằng thumb-offer')
     keep = [B(n) for n in tc.get('pick') or []] or list(want)
     lost = [n for n in keep if n not in cur]
-    if lost:
+    if lost and not allow_missing:
         return f"thiếu {', '.join(lost)} trong goi-dang/thumb/ (bản {'Sếp chọn' if tc.get('pick') else 'đang chờ Sếp chọn'})"
     return ''
 
@@ -350,7 +351,8 @@ def cmd_thumb_offer(a):
         print('không ghép được ảnh xem nhanh:', e)
     vi = lambda o: o['vidiq'] if o['vidiq'] is not None else 'chưa chấm vidIQ'  # noqa: E731
     md = [f'# {rz.code_of(ep)}: Sếp chọn thumbnail nào?', '',
-          'Trình trên item của tập (Needs you). Phương án 1 là bản MrBeast khuyên. Thumbnail chưa giao kho tới khi Sếp chọn.', '']
+          'Trình trên item của tập. Phương án 1 là bản MrBeast khuyên. Luật v5.4: không chờ Sếp chọn, giao kho cả 2 '
+          '(tên mang điểm vidIQ và nghĩa tiếng Việt), Sếp chọn khi đăng.', '']
     for k in ('1', '2'):
         o = offer[k]
         md += [f"## Phương án {k}{' (khuyên)' if k == '1' else ''}: `{o['file']}`",
@@ -360,15 +362,16 @@ def cmd_thumb_offer(a):
     if sheet:
         md += [f'Ảnh ghép 2 phương án: `goi-dang/{sheet.name}`', '']
     (ep / 'goi-dang' / 'thumb-chon.md').write_text('\n'.join(md), encoding='utf-8')
-    rz.set_status(ep, thumb_choice='chờ Sếp chọn')
-    rz.log(ep, f"thumbnail: trình Sếp 2 phương án (P1 {a.p1} vidIQ {vi(offer['1'])}, khuyên; P2 {a.p2} vidIQ {vi(offer['2'])}); "
-               'chờ Sếp chọn, thumbnail chưa giao kho')
+    rz.set_status(ep, thumb_choice='2 phương án, Sếp chọn khi đăng')
+    rz.log(ep, f"thumbnail: trình 2 phương án (P1 {a.p1} vidIQ {vi(offer['1'])}, khuyên; P2 {a.p2} vidIQ {vi(offer['2'])}); "
+               'luật v5.4: giao kho cả 2, Sếp chọn khi đăng')
     print((ep / 'goi-dang' / 'thumb-chon.md').read_text(encoding='utf-8'))
 
 
 def cmd_thumb_choice(a):
-    """Ghi lựa chọn của Sếp (chỉ Sếp chọn thumbnail, luật v5.0). Ghi qa/thumb_choice.json, phiếu goi-dang/thumb-phieu.md,
-    log.md, status.yaml, và trường thumb_choice của qa/signoff.json nếu tập đã chốt. Bản không được chọn để prune.py dọn."""
+    """Ghi lựa chọn của Sếp nếu Sếp có chọn (không bắt buộc từ luật v5.4: giao kho cả 2, Sếp chọn khi đăng). Ghi
+    qa/thumb_choice.json, phiếu goi-dang/thumb-phieu.md, log.md, status.yaml, và trường thumb_choice của qa/signoff.json nếu
+    tập đã chốt. Chưa giao kho thì deliver.py chỉ giao bản được chọn; bản không được chọn để prune.py dọn ở máy."""
     ep = rz.episode_dir(a.episode)
     tc = sigs.thumb_choice(ep)
     if len(tc.get('offer') or {}) != 2:
@@ -378,7 +381,7 @@ def cmd_thumb_choice(a):
     keys = ['1', '2'] if a.pick == 'both' else [a.pick]
     pick = [tc['offer'][k]['file'] for k in keys]
     tc0 = dict(tc, pick=pick)
-    why = offer_drift(ep, tc0)
+    why = offer_drift(ep, tc0, allow_missing=bool(rz.status(ep).get('thumb_delivered')))
     if why:
         sys.exit(f'không ghi được lựa chọn: {why}')
     tc.update(pick=pick, pick_keys=keys, by='sep', ts=rz.now(), note=a.note)
@@ -399,8 +402,10 @@ def cmd_thumb_choice(a):
                 + ''.join(f"- Không chọn: {o['file']}: dọn theo luật cứng 13 (prune.py)\n" for k, o in tc['offer'].items() if k not in keys))
     rz.set_status(ep, thumb_choice=label)
     rz.log(ep, f'thumbnail: Sếp chọn {label} ({", ".join(pick)}). {a.note}')
-    print(f'đã ghi: Sếp chọn {label}. Tiếp: prune.py {rz.code_of(ep)} (dọn bản không chọn và nháp), '
-          f"rồi {'deliver.py thumb' if rz.status(ep).get('drive_link') else 'deliver.py'} {rz.code_of(ep)}")
+    st = rz.status(ep)
+    nxt = ('kho đã có cả 2 phương án, không giao lại' if st.get('thumb_delivered')
+           else f"rồi {'deliver.py thumb' if st.get('drive_link') else 'deliver.py'} {rz.code_of(ep)} (chỉ giao bản được chọn)")
+    print(f'đã ghi: Sếp chọn {label}. Tiếp: prune.py {rz.code_of(ep)} (dọn bản không chọn và nháp ở máy), {nxt}')
 
 
 def cmd_vidiq(a):
@@ -769,7 +774,7 @@ def main():
     p.add_argument('--thumb', help='tên file trong goi-dang/thumb/')
     p.add_argument('--pending', action='store_true', help='thiếu credit: cờ "chưa chấm vidIQ" (v4.9 mục 5.6), chấm bù trước khi đăng')
     p.add_argument('--reason', default='')
-    p = sub.add_parser('thumb-offer', help='trình Sếp đúng 2 phương án thumbnail (luật v5.0)')
+    p = sub.add_parser('thumb-offer', help='trình đúng 2 phương án thumbnail (luật v5.4: giao kho cả 2, Sếp chọn khi đăng)')
     p.add_argument('episode')
     p.add_argument('--p1', required=True, help='phương án 1 (bản MrBeast khuyên), tên file trong goi-dang/thumb/')
     p.add_argument('--p2', required=True, help='phương án 2 (khác hướng rõ), tên file trong goi-dang/thumb/')
@@ -781,7 +786,7 @@ def main():
     p.add_argument('--text2', default='', help='chữ trên ảnh P2 kèm nghĩa tiếng Việt')
     p.add_argument('--nguon1', default='', help='ảnh nền P1 (id footage/ảnh + giấy phép), để ghi log khi dọn')
     p.add_argument('--nguon2', default='')
-    p = sub.add_parser('thumb-choice', help='ghi lựa chọn thumbnail của Sếp (luật v5.0)')
+    p = sub.add_parser('thumb-choice', help='ghi lựa chọn thumbnail nếu Sếp có chọn (không bắt buộc, luật v5.4)')
     p.add_argument('episode')
     p.add_argument('--pick', required=True, choices=['1', '2', 'both'], help='both: Sếp chọn chạy Test & Compare cả 2')
     p.add_argument('--note', required=True, help='Sếp chọn ở đâu, lúc nào')
