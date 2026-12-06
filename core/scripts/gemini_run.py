@@ -280,6 +280,11 @@ def main():
     tpl = (rz.CORE / 'templates' / 'briefs' / f'{a.role}.md').read_text(encoding='utf-8')
     if scope:
         tpl += '\n\n' + (rz.CORE / 'templates' / 'briefs' / 'qc-chapter-scope.md').read_text(encoding='utf-8') + '\n\n' + scope
+    F = rz.floors(ep, 'gemini_run.py ' + a.role) if ep and rz.v3(ep) else {}
+    if F.get('by'):  # sàn riêng Sếp quyết cho tập: người chấm dùng sàn này thay cho 75% / 70% trong luật chung
+        tpl += (f"\n\nSÀN TƯ LIỆU THẬT RIÊNG CỦA TẬP NÀY ({F['by']}): cả tập từ khoảng {F['video_min_total']:.0%}, 6 phút đầu "
+                f"từ khoảng {F['video_min_first6']:.0%}, mỗi đoạn 6 phút sau từ khoảng {F['video_min_window']:.0%}. Chấm tỉ lệ "
+                'tư liệu thật theo sàn này, thay cho sàn chung 75% / 70% ở các luật trên. Mọi luật khác giữ nguyên.')
     base = ep / 'qa' / 'runs' if ep else rz.ROOT / 'research' / 'runs'
     run = base / f"{a.role}{'_' + a.chapter if a.chapter else ''}_{time.strftime('%Y%m%d-%H%M%S')}"
     run.mkdir(parents=True)

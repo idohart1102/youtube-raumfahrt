@@ -419,10 +419,11 @@ def main():
     content = content_end
     minutes = content / 60
 
-    # 1. tỉ lệ video (luồng v3 từ E003: tư liệu thật 75% cả tập và 6 phút đầu, 70% mỗi đoạn sau; E001-E002: 78/80% luật cũ)
+    # 1. tỉ lệ video (luồng v3 từ E003: tư liệu thật 75% cả tập và 6 phút đầu, 70% mỗi đoạn sau, trừ sàn riêng Sếp quyết
+    #    theo tập ở rz.floors; E001-E002: 78/80% luật cũ)
     V3 = rz.v3(ep)
-    K = rz.CFG.get('v3', {})
-    lo_total, lo_first, lo_win = ((K['video_min_total'], K['video_min_first6'], K['video_min_window']) if V3 else (0.78, 0.78, 0.78))
+    F = rz.floors(ep, 'plan_lint.py') if V3 else {}  # sàn chung config v3, hoặc sàn riêng Sếp quyết (status.yaml floor_override)
+    lo_total, lo_first, lo_win = ((F['video_min_total'], F['video_min_first6'], F['video_min_window']) if V3 else (0.78, 0.78, 0.78))
     vid = sum(min(s['end'], content_end) - s['start'] for s in epi['scenes'] if s['kind'] == 'clip' and s['start'] < content_end)
     ratio = vid / content
     if ratio < lo_total:
