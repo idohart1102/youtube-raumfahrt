@@ -188,16 +188,33 @@ def make_srt(tl):
 
 
 ANON_WHO = re.compile(r'sprecher|erzähler|kommentar|des films|narrator', re.I)
+# người nói không rõ tên ghi bằng vai trò (Sếp chốt 2026-12-06, từ E003): "Sprecher, US-Militärfilm · 1962", "Reporter, CBS · 1969"
+ROLE_WHO = re.compile(r'^\s*(sprecher(in)?|erzähler(in)?|kommentator(in)?|kommentar|reporter(in)?|moderator(in)?|korrespondent(in)?|'
+                      r'ansager(in)?|stimme|narrator|off-sprecher(in)?)\b', re.I)
 
 
-def who_plan(otons: dict, key_ids, gap: float = 60.0) -> set:
+def who_key(who: str, roles: bool = False):
+    """Khóa người nói: tên (trước '·' và dấu phẩy đầu). roles=True (từ E003): người vô danh ghi vai trò + nguồn là một người nói,
+    khóa = "vai trò, nguồn" (người đọc lời của hai phim khác nhau là hai người). None = không hiện tên."""
+    w = str(who or '').strip()
+    if not w:
+        return None
+    head = w.split('·')[0].strip().lower()
+    if roles and ROLE_WHO.search(w):
+        return re.sub(r'\s+', ' ', head) if ',' in head else None
+    if ANON_WHO.search(w):
+        return None
+    return head.split(',')[0].strip()
+
+
+def who_plan(otons: dict, key_ids, gap: float = 60.0, roles: bool = False) -> set:
     """Khối tiếng gốc nào hiện tên người nói + ngày dưới khối phụ đề đầu tiên (Sếp chốt 2026-12-06):
     lần đầu người đó nói; lời trích then chốt (edl.json otons.<id>.speaker: true); người đó quay lại sau khi có người khác nói
-    (tiếng gốc khác xen giữa) hoặc cách lần nói trước trên `gap` giây. Người đọc lời phim vô danh không hiện tên."""
+    (tiếng gốc khác xen giữa) hoặc cách lần nói trước trên `gap` giây. roles=False (E001-E002): người đọc lời phim vô danh không
+    hiện. roles=True (từ E003, Sếp chốt 2026-12-06): người vô danh hiện vai trò + nguồn + năm theo cùng luật lần đầu/quay lại."""
     show, last_end, prev = set(), {}, None
     for k, o in sorted(otons.items(), key=lambda kv: kv[1]['start']):
-        w = str(o.get('who') or '').strip()
-        sk = w.split('·')[0].split(',')[0].strip().lower() if w and not ANON_WHO.search(w) else None
+        sk = who_key(o.get('who'), roles)
         if sk:
             first = sk not in last_end
             back = not first and (prev != sk or o['start'] - last_end[sk] > gap)
@@ -346,7 +363,8 @@ def main():
     cards = [{**{k: v for k, v in c.items() if k != 'at'}, 'at': A(c['at'], 'card')} for c in plan.get('cards', [])]
     quotes = [{**{k: v for k, v in q.items() if k != 'at'}, 'start': A(q['at'], 'quote')} for q in plan.get('quotes', [])]
     key_ids = {k for k, v in (plan.get('otons') or {}).items() if (v or {}).get('speaker')}
-    shown = who_plan(tl['otons'], key_ids, float((rz.CFG.get('doc_look') or {}).get('who_return_gap', 60)))
+    L3 = rz.labels3(ep)  # từ E003: chú thích hình khó hiểu, vai trò người nói vô danh, dòng tên to rõ (Sếp chốt 2026-12-06)
+    shown = who_plan(tl['otons'], key_ids, float((rz.CFG.get('doc_look') or {}).get('who_return_gap', 60)), roles=L3)
     ep_otons = [{'start': o['start'], 'dur': o['dur'], 'sub': o['sub'], 'who': o.get('who', ''), 'showWho': k in shown}
                 for k, o in tl['otons'].items()]
 
@@ -358,6 +376,8 @@ def main():
         'episode': rz.code_of(ep), 'skin': rz.status(ep).get('skin') or 'raumzeugen', 'fps': rz.CFG['render']['fps'], 'width': rz.CFG['render']['width'],
         'height': rz.CFG['render']['height'], 'duration': duration, 'legacyAiLabel': rz.ai_label_legacy(ep),
         'legacySymbolbild': rz.symbolbild_legacy(ep),
+        **({'labels3': True, 'captionShow': float(rz.CFG['captions'].get('show', 3.5)),
+            'captionFade': float(rz.CFG['captions'].get('fade', 0.5))} if L3 else {}),
         'scenes': [{k: v for k, v in s.items() if not k.startswith('_')} for s in scenes],
         'chapters': [{'id': c['id'], 'num': c['num'], 'title': c['title'], 'start': c['start'], 'titleDur': T['chapter_title_dur']}
                      for c in chs if c['num'] > 0],

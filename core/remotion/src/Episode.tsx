@@ -10,7 +10,7 @@ import {useFonts} from './fonts';
 import {applySkin} from './skins';
 import {Grain, Vignette} from './components/Fx';
 import {SceneView} from './components/Scenes';
-import {CornerLabels, KiLabel} from './components/Labels';
+import {CornerLabels, DocCaption, KiLabel} from './components/Labels';
 import {ChapterTitle} from './components/ChapterTitle';
 import {CardView} from './components/CardView';
 import {OTonSub} from './components/OTonSub';
@@ -43,7 +43,21 @@ export const Episode: React.FC<EpisodeProps> = (ep) => {
   const inTitle = ep.chapters.some((c) => frame >= F(c.start) && frame < F(c.start + (c.titleDur ?? CHAPTER_TITLE_DUR) + 0.3));
   const corner: string[] = [];
   if (ep.legacySymbolbild && scene?.label === 'symbolbild') corner.push('Symbolbild'); // chỉ E001
-  if (scene?.caption && !inTitle) corner.push(scene.caption);
+  if (scene?.caption && !inTitle && !ep.labels3) corner.push(scene.caption);
+  // từ E003 (Sếp chốt 2026-12-06): chú thích hiện captionShow giây đầu cảnh, mờ vào/ra; tên chương đang hiện thì dời tới sau tên chương
+  let capOpacity = 0;
+  if (ep.labels3 && scene?.caption) {
+    const titleEnd = Math.max(
+      scene.start,
+      ...ep.chapters
+        .filter((c) => c.start < scene.end && c.start + (c.titleDur ?? CHAPTER_TITLE_DUR) + 0.3 > scene.start)
+        .map((c) => c.start + (c.titleDur ?? CHAPTER_TITLE_DUR) + 0.3),
+    );
+    const a = F(titleEnd);
+    const b = Math.min(F(titleEnd + (ep.captionShow ?? 3.5)), F(scene.end), endF);
+    const fd = Math.max(1, Math.min(F(ep.captionFade ?? 0.5), Math.floor((b - a) / 2)));
+    if (b - a > 2 && frame >= a && frame < b) capOpacity = interpolate(frame, [a, a + fd, b - fd, b], [0, 1, 1, 0], clamp);
+  }
   // tên người nói + ngày dưới khối phụ đề đầu tiên của lời trích: timeline.who_plan quyết (o.showWho; Sếp chốt 2026-12-06: lần đầu,
   // lời trích then chốt, người nói quay lại). Dữ liệu cũ thiếu showWho: lần đầu mỗi người có tên; người đọc vô danh không hiện (M1)
   const whoFirst = new Set<number>();
@@ -82,6 +96,7 @@ export const Episode: React.FC<EpisodeProps> = (ep) => {
 
       {ep.legacyAiLabel && scene?.label === 'ki' ? <KiLabel /> : null}
       <CornerLabels lines={corner} top={inOTon} />
+      {ep.labels3 && scene?.caption ? <DocCaption text={scene.caption} opacity={capOpacity} top={inOTon} /> : null}
 
       {ep.chapters.map((c) => {
         const sp = span(c.start, c.titleDur ?? CHAPTER_TITLE_DUR);
@@ -114,7 +129,7 @@ export const Episode: React.FC<EpisodeProps> = (ep) => {
         const sp = span(o.start, o.dur);
         return sp ? (
           <Sequence key={`o${i}`} {...sp} name={`O-Ton ${i + 1}`}>
-            <OTonSub sub={o.sub} who={o.who} showWho={o.showWho ?? whoFirst.has(i)} d={sp.durationInFrames} />
+            <OTonSub sub={o.sub} who={o.who} showWho={o.showWho ?? whoFirst.has(i)} d={sp.durationInFrames} strong={!!ep.labels3} />
           </Sequence>
         ) : null;
       })}
