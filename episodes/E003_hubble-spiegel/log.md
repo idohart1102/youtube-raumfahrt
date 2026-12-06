@@ -408,3 +408,15 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T20:53:35 dọn media bị loại [clip-bo] build/public/clips/p044.mp4 (4.8 MB): cảnh p044 không còn trong kế hoạch
 - 2026-12-06T20:53:35 prune.py: đã dọn 3 file, giải phóng 0.02 GB
 - 2026-12-06 Opus: upgrade-core a1b6e55d3346 (MrBeast); s087 s088 p126 mất ĐẠT do dò viền mới → chấm lại ĐẠT; nâng tư liệu thật 0-6 phút 75% → 78,1% (p056→p146 F08 Mikulski 1994 stand_in, ngoại lệ Opus; p145 F08 642,3 bảng ảnh mờ thay phần minh họa p036); p044 được máy cấp mã p149 (scene_ids), chấm lại ĐẠT.
+- 2026-12-06 MrBeast: p146 (Mikulski 1994 dưới câu Senatorin 1990) không được có nhãn ngày/chú thích/khối tên; đã kiểm: không có (episode.json, nguồn F08 596,7 không bảng tên).
+- 2026-12-06T21:09:09 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261206-210246/audio.mp3 (2.4 MB): bản sao gửi người chấm (qc-chapter_ch01_20261206-210246); bản gốc còn
+- 2026-12-06T21:09:09 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261206-210246/video.mp4 (19.2 MB): bản sao gửi người chấm (qc-chapter_ch01_20261206-210246); bản gốc còn
+- 2026-12-06T21:09:09 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261206-210250/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch02_20261206-210250); bản gốc còn
+- 2026-12-06T21:09:09 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261206-210250/video.mp4 (8.7 MB): bản sao gửi người chấm (qc-chapter_ch02_20261206-210250); bản gốc còn
+- 2026-12-06T21:09:09 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261206-210536/audio.mp3 (1.1 MB): bản sao gửi người chấm (qc-chapter_ch03_20261206-210536); bản gốc còn
+- 2026-12-06T21:09:09 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261206-210536/video.mp4 (10.0 MB): bản sao gửi người chấm (qc-chapter_ch03_20261206-210536); bản gốc còn
+- 2026-12-06T21:09:09 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261206-210641/audio.mp3 (2.1 MB): bản sao gửi người chấm (qc-chapter_ch04_20261206-210641); bản gốc còn
+- 2026-12-06T21:09:09 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261206-210641/video.mp4 (11.3 MB): bản sao gửi người chấm (qc-chapter_ch04_20261206-210641); bản gốc còn
+- 2026-12-06T21:09:09 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261206-210907/audio.mp3 (1.3 MB): bản sao gửi người chấm (qc-chapter_ch05_20261206-210907); bản gốc còn
+- 2026-12-06T21:09:09 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261206-210907/video.mp4 (10.7 MB): bản sao gửi người chấm (qc-chapter_ch05_20261206-210907); bản gốc còn
+- 2026-12-06T21:09:09 prune.py: đã dọn 10 file, giải phóng 0.07 GB
