@@ -4,6 +4,8 @@ f01_420.3.png:
   deleted: '2026-12-06'
 f01_420.8.png:
   nguon: F01 giây 420,8 (AEC 1962, gemeinfrei), nền của P1/P1b
+  rejected: bản nháp đã loại ở các vòng trước, không còn trong phương án đang dùng (Sếp chọn PA1; MrBeast duyệt dọn 2026-12-06)
+  deleted: '2026-12-06'
 f01_446.6.png:
   nguon: F01 giây 446,6 (AEC 1962, gemeinfrei), khung trích để chọn nền
   rejected: không dùng (chọn khung 447,4)
@@ -26,6 +28,8 @@ P2-300laternen.jpg:
   deleted: '2026-12-06'
 base_P1b.png:
   nguon: dựng từ f01_420.8.png (cắt vuông, phóng 900 px, mặt nạ tròn mềm)
+  rejected: bản nháp đã loại ở các vòng trước, không còn trong phương án đang dùng (Sếp chọn PA1; MrBeast duyệt dọn 2026-12-06)
+  deleted: '2026-12-06'
 P1b-1450km.jpg:
   nguon: base_P1b.png (F01 giây 420,8, AEC 1962, gemeinfrei) + render_thumb.py (P1b.json); vidIQ 86; đã trình Sếp 2026-12-06
     lần 1
@@ -38,8 +42,12 @@ P1b-1450km-check.jpg:
 T1b-400km.jpg:
   nguon: F01 giây 420 (AEC 1962, gemeinfrei), thumbnail kho cũ 2026-12-05; dự phòng theo lệnh MrBeast 2026-12-06, không trình
     Sếp
+  rejected: bản nháp đã loại ở các vòng trước, không còn trong phương án đang dùng (Sếp chọn PA1; MrBeast duyệt dọn 2026-12-06)
+  deleted: '2026-12-06'
 T1b-400km-check.jpg:
   nguon: tờ kiểm của T1b-400km.jpg (dự phòng)
+  rejected: bản nháp đã loại ở các vòng trước, không còn trong phương án đang dùng (Sếp chọn PA1; MrBeast duyệt dọn 2026-12-06)
+  deleted: '2026-12-06'
 f09_38.png:
   nguon: F09 giây 38 (Universal Newsreel „Telstar Brings World Closer“ 1962, NARA, gemeinfrei), khử xen dòng, 4:3, nền PA2
   rejected: nền của hướng Telstar đã loại
@@ -121,6 +129,8 @@ PA2t-himmel-mt-check.jpg:
 f05_643.4.png:
   nguon: F05 giây 643,4 (DoD/JTF-8 „Starfish Prime Interim Report“ kèm Fishbowl Auroral Sequences, đoạn STAR FISH MAUNA LOA,
     gemeinfrei), cắt viền phim, phóng lanczos; nền PA2n (cùng đoạn cảnh s094 của video)
+  rejected: bản nháp đã loại ở các vòng trước, không còn trong phương án đang dùng (Sếp chọn PA1; MrBeast duyệt dọn 2026-12-06)
+  deleted: '2026-12-06'
 PA2m-maunaloa-hiro.jpg:
   nguon: f05_643.4.png + render_thumb (PA2m-hiro.json)
   rejected: vidIQ 73 (ánh sáng, khoảng trống), thay bằng PA2n
@@ -156,6 +166,8 @@ PA2n-maunaloa-hiro-check.jpg:
   deleted: '2026-12-06'
 base_P1c.png:
   nguon: F01 giây 420,8 (AEC 1962, gemeinfrei) phóng 900 px cao, quả cầu đặt bên phải, trải toàn khung
+  rejected: bản nháp đã loại ở các vòng trước, không còn trong phương án đang dùng (Sếp chọn PA1; MrBeast duyệt dọn 2026-12-06)
+  deleted: '2026-12-06'
 P1c-1450km.jpg:
   nguon: base_P1c.png + render_thumb.py (P1c.json, scrim solid 0,42 fade 0,30 alpha 245); vidIQ 87; trình Sếp 2026-12-06 lần
     2
