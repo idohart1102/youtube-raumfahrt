@@ -25,3 +25,4 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T12:12:44 Opus cho ngoại lệ cổng coverage: Bản kịch bản sửa định dạng [RẼ] + góp ý nhẹ qc-script v2: GPT vẫn chỉ 1 SAI ở ch03_1 (đoạn chế giễu 1990), cùng lý do 2 ngoại lệ trước: không có hình hợp pháp của phim/TV chế giễu; nền là chính Hubble 1990, lời không gán hình. 65/66 mốc ĐẠT.
 - 2026-12-06T12:40 can_sep cổng kịch bản (quá trần 3 lượt): MrBeast duyệt cho 1 lượt (msg_71b4177786a4); đã sửa 2 câu + nguồn facts F23/F53. Lệnh status.py resume bị bộ phân loại quyền chặn, đã báo MrBeast (msg_e4cb3680a865), chờ người có quyền chạy.
 - 2026-12-06T12:28:17 upgrade-core 425f120b5f9d → 469709ac35a1: MrBeast quyết 2026-12-06: luồng v4 + luật thumbnail v5.0
+- 2026-12-06T12:43:06 upgrade-core 469709ac35a1 → f00c3ef9ec7a: MrBeast quyết 2026-12-06: thẻ chương bỏ KAPITEL (Sếp chốt)
