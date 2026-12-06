@@ -227,3 +227,4 @@
 {"ts": "2026-12-06T11:56:00", "gate": "thumbnail-vidiq", "round": 6, "verdict": "ĐẠT", "score": 80, "by": "vidIQ (Sonnet)", "out": "qa/vidiq_thumb.md", "out_sha": "89fc97c0945c", "in_sha": "1f441fc3b373", "note": "{'P1b-1450km.jpg': 86, 'PA2n-maunaloa-hiro.jpg': 80}"}
 {"ts": "2026-12-06T11:56:12", "gate": "thumbnail-gpt", "round": 5, "verdict": "ĐẠT", "score": null, "by": "gpt-6.2-sol", "out": "qa/thumb_check.md", "out_sha": "695f859a42bd", "in_sha": "1f441fc3b373", "note": "chưa ĐẠT: không"}
 {"ts": "2026-12-06T12:00:20", "gate": "thumbnail", "round": 7, "verdict": "ĐẠT", "score": 86.0, "by": "gemini-4-carbon-medium", "out": "qa/qc-thumbnail_v7.md", "out_sha": "60e19df2f166", "in_sha": "1f441fc3b373", "note": "lỗi nặng 0"}
+{"ts": "2026-12-06T13:18:05", "gate": "plan-lint", "round": 83, "verdict": "KHÔNG ĐẠT", "score": null, "by": "plan_lint.py", "out": "qa/plan_lint.md", "out_sha": "4e785763b483", "in_sha": "d68780e9ba78", "note": "16 lỗi"}
