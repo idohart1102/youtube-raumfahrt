@@ -225,10 +225,10 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 - **Logo góc (bug)** (Sếp chốt 2026-12-06, hiến pháp Điều 7; phương án gốc `research/brand/logo-r/on-video.md`):
   - Mọi tập từ E002: logo R **3 màu** `raumzeugen-r-bug-color-256.png` (bóng mềm xanh đêm), góc phải trên, cạnh ảnh 88 px ở 1080p, lề phải 52 px, lề trên 44 px, đậm 0,85, mờ vào/ra 0,5 giây. Không bay, không xoay, không ident.
   - Cảnh có vùng quanh logo sáng (độ sáng trung bình từ 130/255, máy đo trên tư liệu) thì logo tự thêm quầng tối xanh đêm để đủ tương phản (GPT soi E002: logo trơn thiếu tương phản trên trời sáng). Không đổi cỡ, màu, độ đậm.
-  - Hiện từ đầu chương 1 (sau hook) tới đầu end screen. Ẩn ở tên chương, lời trích toàn màn, sa bàn, màn nguồn, end screen; cảnh tư liệu có chữ thật ở góc phải trên thì thêm id cảnh vào `logo_hide` trong `edl.json`.
-  - Máy làm sẵn, **bật mặc định**: thông số ở bộ áo (`core/remotion/src/skins.ts`, ô `logo`), lúc hiện/ẩn ở `core/scripts/logo.py` (timeline.py ghi vào `episode.json`), bộ vẽ `components/LogoBug.tsx`. Tắt một tập: `status.yaml` `logo: false`; tắt cả hệ: `config.yaml` `brand.logo: false`. E001 tắt cố định (cờ legacy).
+  - **Hiện liên tục từ khung đầu tới khung cuối** (Sếp sửa 2026-12-06): cả hook, tên chương, lời trích, sa bàn, màn nguồn, end screen. Không ẩn ở đâu, không mờ vào/ra. Phần tử đồ họa nào (thẻ, tên chương, màn nguồn, nhãn sa bàn) đụng góc phải trên thì dời phần tử đó, không dời hay ẩn logo. Tư liệu có chữ thật nằm dưới logo: chọn cảnh/khung khác. (Luật cũ chỉ áp cho E002 bản trong kho.)
+  - Máy làm sẵn, **bật mặc định**: thông số ở bộ áo (`core/remotion/src/skins.ts`, ô `logo`), cảnh cần quầng tối ở `core/scripts/logo.py` (timeline.py ghi vào `episode.json`), bộ vẽ `components/LogoBug.tsx`. Tắt một tập: `status.yaml` `logo: false`; tắt cả hệ: `config.yaml` `brand.logo: false`. E001 tắt cố định (cờ legacy).
   - Thumbnail không có logo (`title-thumbnail-rules.md` 3.3). Watermark kênh của YouTube Studio (góc phải dưới) do Sếp bật khi đăng, file `raumzeugen-r-watermark-150.png`.
-  - Kiểm: GPT 6.2 sol soi ảnh ghép khung có logo (cảnh sáng, cảnh tối, cảnh có chữ góc phải, thẻ chương, end screen): logo rõ, không đè chữ, ẩn đúng chỗ.
+  - Kiểm: GPT 6.2 sol soi ảnh ghép khung có logo (cảnh sáng, cảnh tối, cảnh có chữ góc phải, giây đầu, thẻ chương, màn nguồn, end screen): logo rõ, có mặt ở mọi khung, không đè chữ.
 - **Ảnh AI khi không tìm được tư liệu** (Sếp chốt 2026-12-04):
   - **Không nhãn báo AI trên hình** (Sếp chốt 2026-12-05, từ E002; E001 giữ nguyên): bỏ nhãn "KI-Illustration" (E001 dùng góc trên phải, mờ 70%). Phân loại `photoreal` / `illustration` trong `images.yaml` vẫn giữ để soi hình và để quyết ô nhãn YouTube.
   - Thumbnail không ghi nhãn (`title-thumbnail-rules.md`). Mọi trường hợp đều ghi việc dùng ảnh AI trong mô tả video (C.1); ảnh AI trông như thật về người hoặc sự kiện có thật thì bật ô nhãn nội dung tổng hợp của YouTube (C.2).
@@ -570,6 +570,7 @@ Chạy script trên bản mô tả và danh sách tag, ghi kết quả vào nh�
 | 2026-12-04 | Test Apollo 13 (58 giây, 3 bản) | Sa bàn, tiếng gốc, nhạc tự hạ và tắt đúng lúc, SFX gắn cảnh | Dễ hiểu và giữ chân hơn bản chỉ có tư liệu và nhạc | Gemini so cạnh nhau: B 8,5 / A 7,0 / C 5,5; chấm riêng gần như ngang nhau | Sếp duyệt B làm mặc định (B.1-B.3) |
 
 ## Lịch sử sổ tay
+- 1.18 (2026-12-06): Sếp sửa: logo R hiện liên tục từ đầu tới cuối video, không ẩn (B.1; MrBeast duyệt thay Sếp). E002 bản trong kho giữ luật cũ.
 - 1.17 (2026-12-06): luồng v3 (MrBeast ghi theo quyết định Sếp, từ E003): tư liệu thật 75% cả tập và 6 phút đầu, 70% đoạn sau; B.4 minh họa 4 cách, sa bàn trước 2:00, luật câu khẳng định cụ thể không dùng hình đứng thay; bỏ màn hình ghi nguồn và tiền tố "Foto:" trên hình.
 - 1.16 (2026-12-06): Sếp chốt: logo R 3 màu góc phải trên mọi tập từ E002, đậm 85%, thumbnail không logo (B.1; MrBeast duyệt thay Sếp).
 - 1.15 (2026-12-05): Sếp chốt sau khi xem E001: bỏ nhãn "Symbolbild" trên hình từ E002 (B.1); hình đứng thay khai stand_in, lời không khẳng định là chính sự kiện.

@@ -55,7 +55,7 @@
   - Từ E002: **không có nhãn nào báo AI trên hình** (kể cả "KI-Illustration") và lời đọc không nhắc ảnh AI (Sếp chốt 2026-12-05, từ E002; E001 giữ nguyên). Thumbnail không nhãn. Luôn ghi trong mô tả video; ảnh AI trông như thật về người hoặc sự kiện có thật thì bật nhãn nội dung tổng hợp của YouTube khi đăng.
 - **Dựng**: phong cách B (`craft-playbook.md` B.1-B.3), bộ mẫu `core/remotion/`. Màu và font theo bộ áo của kênh (bộ áo raumzeugen: IBM Plex và Barlow Condensed, OFL).
   - Hình render theo cảnh có cache, âm thanh trộn liền cả tập. Không bao giờ render lại cả tập.
-  - **Logo R 3 màu góc phải trên, đậm 85%**, mọi tập từ E002 (Sếp chốt 2026-12-06): bật mặc định (`core/scripts/logo.py`, bộ áo `skins.ts` ô `logo`), tắt bằng `status.yaml logo: false`; E001 không logo. Thumbnail không logo.
+  - **Logo R 3 màu góc phải trên, đậm 85%**, mọi tập từ E002 (Sếp chốt 2026-12-06): bật mặc định (`core/scripts/logo.py`, bộ áo `skins.ts` ô `logo`), tắt bằng `status.yaml logo: false`; hiện liên tục từ giây đầu tới giây cuối, không ẩn ở đâu (Sếp sửa 2026-12-06); E001 không logo, E002 bản kho theo luật cũ. Thumbnail không logo.
 - **Duyệt bản cuối**: Gemini 4 Neon High xem và nghe bản 480p cắt 3 đoạn, mỗi đoạn kèm toàn bộ kịch bản (`gemini_run.py --role qc-final`). Đây là người duyệt tiếng Đức duy nhất (không có người bản ngữ).
 - **Kho**:
   - `deliver.py` đưa gói đăng lên Drive `Youtube/10 Raumfahrt (Raumzeugen)/Kho`, ghi `docs/kho.md`.
@@ -97,7 +97,7 @@
 
 ## Tài liệu
 - **Luật**:
-  - `docs/channel-dna.md`: **hiến pháp kênh** (bản 5.0; 4.10 thêm logo R). Căn cứ ở `research/niche-dna-2026-12-04/`.
+  - `docs/channel-dna.md`: **hiến pháp kênh** (bản 5.1; 4.10 thêm logo R, 5.1 logo hiện liên tục). Căn cứ ở `research/niche-dna-2026-12-04/`.
   - `docs/title-thumbnail-rules.md`: tiêu đề và thumbnail (v4.7, Sếp duyệt 2026-12-05; v4.6-v4.7 MrBeast chốt). Dữ liệu ở `research/packaging-2026-12-04/`.
   - `docs/card-rules.md`: thẻ trên hình.
 - **Tay nghề và hướng đề**:

@@ -8,9 +8,9 @@ Phương án gốc: research/brand/logo-r/on-video.md.
   * cả hệ: config.yaml  brand.logo: false
   * một tập: status.yaml  logo: false  (hoặc edl.json  "logo": false)
   * E001 tắt qua cờ legacy (LOGO_FIRST = 2), giống nhãn KI/Symbolbild.
-- Hiện từ đầu chương 1 (sau hook, theo on-video.md) tới đầu vùng end screen.
-- Ẩn: tên chương, lời trích toàn màn, sa bàn, màn nguồn, end screen, và cảnh liệt kê tay trong edl.json
-  "logo_hide": ["s123", ...] (tư liệu có chữ thật ở góc phải trên).
+- Sếp sửa 2026-12-06: logo hiện LIÊN TỤC từ khung đầu tới khung cuối (hook, tên chương, lời trích, sa bàn, màn nguồn,
+  end screen). Không ẩn ở đâu, không mờ vào/ra. Phần tử nào đụng góc phải trên thì dời phần tử đó, không dời logo.
+  (Luật cũ, E002 bản trong kho: hiện từ chương 1, ẩn ở tên chương, màn nguồn, end screen.)
 - timeline.py gọi plan() khi dựng episode.json. Tập đã có episode.json (không chạy lại timeline):
     .venv/bin/python core/scripts/logo.py E002 --write     # ghi ô logo, rồi chạy lại plan_lint.py
 - Thêm logo vào tập ĐÃ chấm bản cuối (vd E002): render lại cảnh (cache theo cảnh; cổng chương không đổi vì chữ ký chương
@@ -22,8 +22,8 @@ Phương án gốc: research/brand/logo-r/on-video.md.
 - Kiểm lớp logo bằng mắt GPT 6.2 sol (sau khi có render/final.mp4):
     .venv/bin/python core/scripts/logo.py sheet E002          # qa/logo/: trang khung tiêu biểu + trang góc phải trên của mọi cảnh
     .venv/bin/python core/scripts/logo.py review E002         # GPT 6.2 sol soi từng trang → qa/logo_check.md
-  Trang 0: khung đầy đủ ở cảnh sáng nhất, tối nhất (vùng góc phải trên), tên chương, lời trích, màn nguồn, end screen.
-  Trang 1..n: góc phải trên (640x360) giữa mỗi cảnh trong khoảng logo hiện. Cảnh có chữ bị logo đè: thêm id vào edl.json logo_hide.
+  Trang 0: khung đầy đủ ở giây đầu, cảnh sáng nhất, tối nhất (vùng góc phải trên), tên chương, lời trích, màn nguồn, end screen.
+  Trang 1..n: góc phải trên (640x360) giữa mỗi cảnh. Logo đè chữ của tư liệu: báo MrBeast (đổi cảnh), không ẩn logo.
 """
 import argparse
 import json
@@ -91,7 +91,17 @@ def _region_lum(ep: Path, s: dict) -> float:
 
 def plan(ep: Path, epi: dict):
     """Ô "logo" của episode.json: {start, end, hide, boost} (giây tuyệt đối) hoặc None nếu tắt.
-    boost: cảnh có vùng quanh logo sáng (từ BRIGHT): logo thêm quầng tối để đủ tương phản."""
+    Sếp sửa 2026-12-06: logo phủ cả video, hide luôn rỗng. boost: cảnh có vùng quanh logo sáng (từ BRIGHT): quầng tối."""
+    if not on(ep):
+        return None
+    dur = epi['duration']
+    boost = [[s['start'], s['end']] for s in epi['scenes'] if _region_lum(ep, s) >= BRIGHT]
+    return {'start': 0.0, 'end': round(dur, 3), 'hide': [], 'boost': [[round(a, 3), round(b, 3)] for a, b in boost]}
+
+
+def plan_v1(ep: Path, epi: dict):
+    """Luật cũ (E002 bản trong kho, 2026-12-06 sáng): hiện từ chương 1, ẩn ở tên chương, lời trích, sa bàn, màn nguồn,
+    end screen. Giữ để đối chiếu, không dùng."""
     if not on(ep):
         return None
     chs = sorted(epi.get('chapters', []), key=lambda c: c['start'])
@@ -203,9 +213,7 @@ def sheet(ep: Path):
     font = ImageFont.truetype(str(rz.CORE / 'remotion/public/fonts/IBMPlexMono-Bold.ttf'), 22)
 
     def vis(t):
-        if not (lg['start'] <= t < lg['end']):
-            return False
-        return not any(a - 0.6 <= t <= b + 0.6 for a, b in lg['hide'])
+        return lg['start'] <= t <= lg['end'] and not any(a <= t <= b for a, b in lg['hide'])
 
     # góc phải trên giữa mỗi cảnh có logo
     crops = []
@@ -218,17 +226,17 @@ def sheet(ep: Path):
         lum = float(np.asarray(c.convert('L'), float)[: 200, 400:].mean())
         crops.append((s['id'], t, c, lum, im))
     # trang 0: khung đầy đủ tiêu biểu
-    pick = []
+    pick = [('giây đầu (phải hiện)', 0.1, None)]
     by = sorted(crops, key=lambda x: x[3])
     pick += [(f'{x[0]} sáng nhất ({x[3]:.0f})', x[1], x[4]) for x in by[-3:][::-1]]
     pick += [(f'{x[0]} tối nhất ({x[3]:.0f})', x[1], x[4]) for x in by[:2]]
     ch = [c for c in epi['chapters']][:2]
-    pick += [(f'tên chương {c["num"]} (phải ẩn)', round(c['start'] + 1.6, 2), None) for c in ch]
+    pick += [(f'tên chương {c["num"]} (phải hiện)', round(c['start'] + 1.6, 2), None) for c in ch]
     for q in (epi.get('quotes') or [])[:1]:
-        pick.append(('lời trích (phải ẩn)', round(q['start'] + q['dur'] / 2, 2), None))
+        pick.append(('lời trích (phải hiện)', round(q['start'] + q['dur'] / 2, 2), None))
     if epi.get('sources'):
-        pick.append(('màn nguồn (phải ẩn)', round(epi['sources']['start'] + epi['sources']['dur'] / 2, 2), None))
-    pick.append(('end screen (phải ẩn)', round(epi['endscreen']['start'] + 5, 2), None))
+        pick.append(('màn nguồn (phải hiện)', round(epi['sources']['start'] + epi['sources']['dur'] / 2, 2), None))
+    pick.append(('end screen (phải hiện)', round(epi['endscreen']['start'] + 5, 2), None))
     W, H = 960, 540
     page = Image.new('RGB', (W * 2, (H + 36) * ((len(pick) + 1) // 2)), (20, 20, 20))
     d = ImageDraw.Draw(page)
@@ -265,7 +273,8 @@ PROMPT_LOGO = (
     'quỹ đạo xanh băng, chấm vệ tinh đỏ, đậm 85%, đặt ở góc phải trên (cạnh 88 px, lề phải 52, lề trên 44). Luật: logo phải hiện rõ '
     'trên cảnh sáng lẫn tối; không được đè lên chữ, số, chú thích có sẵn trong tư liệu hay chữ đồ họa; không đụng vùng nút YouTube '
     '(thanh điều khiển ở dưới, watermark kênh góc phải dưới, nút thẻ "i" sát mép phải trên, tức logo phải cách mép phải đủ xa); '
-    'phải ẨN (không thấy logo) ở khung tên chương, lời trích toàn màn, màn nguồn QUELLEN và end screen. {kind} '
+    'logo phải HIỆN ở MỌI khung, kể cả giây đầu, tên chương, lời trích toàn màn, màn nguồn và end screen (thiếu logo là lỗi); '
+    'nếu chữ đồ họa của kênh đụng logo thì là lỗi của chữ đồ họa. {kind} '
     'Mỗi ô có nhãn vàng "<id> @ mốc". Trả JSON: items = mỗi ô một dòng (id lấy đúng chữ trước dấu @; trang khung tiêu biểu dùng cả nhãn), '
     'verdict ĐẠT hoặc SỬA, issue ngắn bằng tiếng Việt (rỗng nếu ĐẠT). size_ok: logo có cỡ và độ đậm hợp lý (đọc được, không lấn tư liệu). '
     'note: nhận xét chung ngắn. Không bỏ sót ô nào.')
@@ -281,7 +290,7 @@ def review(ep: Path):
     pages = sorted(d.glob('page_*.jpg'))
 
     def one(p):
-        kind = ('Trang này là các khung đầy đủ tiêu biểu (cảnh sáng, tối, tên chương, màn nguồn, end screen).' if p.name == 'page_00.jpg'
+        kind = ('Trang này là các khung đầy đủ tiêu biểu (giây đầu, cảnh sáng, tối, tên chương, màn nguồn, end screen).' if p.name == 'page_00.jpg'
                 else 'Trang này là ô cắt góc phải trên (640x360 của khung 1080p, phóng 0,75) giữa từng cảnh; logo nằm ở góc phải trên mỗi ô.')
         return p, gpt_review.codex(PROMPT_LOGO.format(kind=kind), [p], SCHEMA_LOGO)
 

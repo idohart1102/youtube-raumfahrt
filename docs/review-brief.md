@@ -25,7 +25,7 @@ Người chấm là phiên mới, không làm ra nội dung đang chấm. Chỉ 
 4. **Rác trong tư liệu**:
    - Khung nhiễu băng VHS, bảng đo phim (test pattern, color bars), đếm ngược đầu phim.
    - Chữ hoặc logo của đài truyền hình, watermark, khung đen, đoạn đứng hình.
-   - **Logo R của chính kênh** ở góc phải trên (từ E002) là đúng luật, không phải lỗi. Lỗi khi logo đè chữ của tư liệu, hiện trong tên chương, lời trích, sa bàn, màn nguồn, end screen, hoặc thiếu ở tập từ E002.
+   - **Logo R của chính kênh** ở góc phải trên (từ E002) là đúng luật, không phải lỗi. Logo phải có mặt ở MỌI khung từ giây đầu tới giây cuối, kể cả tên chương, lời trích, màn nguồn, end screen (Sếp sửa 2026-12-06; riêng E002 bản trong kho theo luật cũ). Lỗi khi thiếu logo, hoặc chữ đồ họa hay chữ tư liệu nằm dưới logo.
    - Viền đen 4:3 chưa cắt, hình bị kéo méo.
 5. **Điểm cắt**: hai cảnh kề nhau gần như trùng hình; nhảy hình khó chịu; cùng một đoạn tư liệu dùng lại.
 6. **Cái chết**: không phô xác, không phô cận cảnh vụ nổ có người trong tàu. Thảm họa chỉ được kể bằng toàn cảnh xa, phòng điều khiển, người thân, tài liệu.

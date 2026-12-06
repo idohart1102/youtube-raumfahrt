@@ -1,6 +1,7 @@
 // Composition "Episode": dựng hình cả tập từ episode.json (xem types.ts). Không có tiếng.
 // Thứ tự lớp: cảnh -> nhãn -> tên chương -> thẻ -> lời trích -> phụ đề tiếng gốc -> màn nguồn -> hạt phim.
 // Từ endscreen.start tới hết: không chữ, không lớp phủ nào (chỉ tối nhẹ viền), để gắn màn hình kết lúc đăng.
+// [logo] Ngoại lệ: logo R góc phải trên hiện liên tục cả video, kể cả hook, tên chương, màn nguồn, end screen (Sếp sửa 2026-12-06).
 import React from 'react';
 import {AbsoluteFill, Sequence, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {Episode as EpisodeProps} from './types';

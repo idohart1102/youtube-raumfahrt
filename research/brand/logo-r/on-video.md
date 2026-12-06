@@ -3,6 +3,8 @@ Ngày 2026-12-06. Người viết: Opus 5.5. Trạng thái: **đề xuất, chư
 
 Bộ file: `assets/brand/logo-r/` (bản thắng Orbit-R). Component minh hoạ: `assets/brand/logo-r/remotion/LogoBug.tsx`, `LogoIdent.tsx`. Bản dựng thử: `research/brand/logo-r/remotion-demo/` (render ra `work/logo-demo.mp4`, 10 giây trên tư liệu E001, không vào Git).
 
+> **Sếp sửa 2026-12-06 (thay mục 1 về lúc hiện/ẩn và mục 3 về end screen):** logo R bản **3 màu** (không phải trắng một màu), 88 px, đậm **0,85**, góc phải trên, quầng tối tự động ở cảnh sáng, hiện **liên tục từ giây đầu tới giây cuối**: cả hook, tên chương, lời trích, sa bàn, màn nguồn, end screen. Không ẩn ở đâu, không mờ vào/ra, không ident. Phần tử nào đụng góc phải trên thì dời phần tử đó, không dời logo. E002 bản trong kho theo luật cũ (ẩn ở tên chương, màn nguồn, end screen). Thumbnail không logo. Áp vào `core/` (`LogoBug.tsx`, `logo.py`), MrBeast duyệt thay Sếp.
+
 ## Nguyên tắc
 - Kênh bán sự tin cậy của tư liệu gốc. Logo phải **lặng**: nhỏ, trắng một màu, hơi trong, không động trong lúc kể.
 - Không chồng lên chữ trên hình. Thẻ, nhãn thời điểm, tên người đều nằm **góc dưới trái** (`card-rules.md`). Phụ đề tiếng gốc ở giữa dưới. Nút và thanh điều khiển YouTube ở dưới. Watermark kênh của YouTube Studio ở **góc phải dưới**. Vì vậy logo trong video đặt **góc phải trên**: góc duy nhất còn trống.
