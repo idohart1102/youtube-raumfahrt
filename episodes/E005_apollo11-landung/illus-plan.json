@@ -32,28 +32,6 @@
     "width": 5
    },
    {
-    "tag": "text",
-    "x": 140,
-    "y": 120,
-    "text": "PDI 102:33",
-    "at": "ch00_4:zwölf",
-    "size": 26,
-    "font": "mono",
-    "color": "ice",
-    "anchor": "middle"
-   },
-   {
-    "tag": "text",
-    "x": 1690,
-    "y": 930,
-    "text": "TOUCHDOWN 102:45:40",
-    "at": "ch00_4:zwölf+3.0",
-    "size": 26,
-    "font": "mono",
-    "color": "ice",
-    "anchor": "end"
-   },
-   {
     "tag": "circle",
     "x": 820,
     "y": 250,
@@ -104,28 +82,6 @@
     "width": 4
    },
    {
-    "tag": "text",
-    "x": 860,
-    "y": 215,
-    "text": "1202 · 1202",
-    "at": "ch00_4:Alarmen",
-    "size": 24,
-    "font": "mono",
-    "color": "red",
-    "anchor": "middle"
-   },
-   {
-    "tag": "text",
-    "x": 1420,
-    "y": 520,
-    "text": "1201 · 1202 · 1202",
-    "at": "ch00_4:Alarmen+1.0",
-    "size": 24,
-    "font": "mono",
-    "color": "red",
-    "anchor": "middle"
-   },
-   {
     "tag": "circle",
     "x": 1560,
     "y": 840,
@@ -137,6 +93,28 @@
    },
    {
     "tag": "text",
+    "x": 140,
+    "y": 120,
+    "text": "PDI",
+    "at": "ch00_4:zwölf",
+    "size": 26,
+    "font": "mono",
+    "color": "ice",
+    "anchor": "start"
+   },
+   {
+    "tag": "text",
+    "x": 860,
+    "y": 215,
+    "text": "1202",
+    "at": "ch00_4:Alarmen",
+    "size": 28,
+    "font": "mono",
+    "color": "red",
+    "anchor": "middle"
+   },
+   {
+    "tag": "text",
     "x": 1560,
     "y": 770,
     "text": "WEST CRATER",
@@ -145,6 +123,17 @@
     "font": "mono",
     "color": "white",
     "anchor": "middle"
+   },
+   {
+    "tag": "text",
+    "x": 120,
+    "y": 910,
+    "text": "TREIBSTOFF",
+    "at": "ch00_4:Tankanzeige",
+    "size": 22,
+    "font": "mono",
+    "color": "ice",
+    "anchor": "start"
    },
    {
     "tag": "rect",
@@ -166,17 +155,6 @@
     "color": "red",
     "fill": "red",
     "width": 0
-   },
-   {
-    "tag": "text",
-    "x": 120,
-    "y": 910,
-    "text": "TREIBSTOFF",
-    "at": "ch00_4:Tankanzeige",
-    "size": 22,
-    "font": "mono",
-    "color": "ice",
-    "anchor": "start"
    }
   ]
  },
@@ -463,28 +441,6 @@
     "width": 0
    },
    {
-    "tag": "text",
-    "x": 960,
-    "y": 820,
-    "text": "1202 – KEIN FACH FREI",
-    "at": "ch04_4:1202",
-    "size": 40,
-    "font": "mono",
-    "color": "red",
-    "anchor": "middle"
-   },
-   {
-    "tag": "text",
-    "x": 960,
-    "y": 440,
-    "text": "NEUSTART",
-    "at": "ch04_5:startet",
-    "size": 40,
-    "font": "mono",
-    "color": "white",
-    "anchor": "middle"
-   },
-   {
     "tag": "rect",
     "x": 372,
     "y": 532,
@@ -519,35 +475,24 @@
    },
    {
     "tag": "text",
-    "x": 457,
-    "y": 760,
-    "text": "NAVIGATION",
-    "at": "ch04_5:Navigation",
-    "size": 20,
+    "x": 960,
+    "y": 820,
+    "text": "KEIN FACH FREI",
+    "at": "ch04_4:Zwölfhundertzwei",
+    "size": 40,
     "font": "mono",
-    "color": "ice",
+    "color": "red",
     "anchor": "middle"
    },
    {
     "tag": "text",
-    "x": 627,
-    "y": 760,
-    "text": "STEUERUNG",
-    "at": "ch04_5:Steuerung",
-    "size": 20,
+    "x": 960,
+    "y": 440,
+    "text": "NEUSTART",
+    "at": "ch04_5:startet",
+    "size": 40,
     "font": "mono",
-    "color": "ice",
-    "anchor": "middle"
-   },
-   {
-    "tag": "text",
-    "x": 797,
-    "y": 760,
-    "text": "TRIEBWERK",
-    "at": "ch04_5:Triebwerk",
-    "size": 20,
-    "font": "mono",
-    "color": "ice",
+    "color": "white",
     "anchor": "middle"
    }
   ]
@@ -565,17 +510,6 @@
     "width": 4
    },
    {
-    "tag": "text",
-    "x": 120,
-    "y": 250,
-    "text": "RADAR · 800 Hz",
-    "at": "ch08_4:800",
-    "size": 28,
-    "font": "mono",
-    "color": "ice",
-    "anchor": "start"
-   },
-   {
     "tag": "path",
     "d": "M120,656.4 L140,636.9 L160,630.0 L180,636.9 L200,656.4 L220,685.6 L240,720.0 L260,754.4 L280,783.6 L300,803.1 L320,810.0 L340,803.1 L360,783.6 L380,754.4 L400,720.0 L420,685.6 L440,656.4 L460,636.9 L480,630.0 L500,636.9 L520,656.4 L540,685.6 L560,720.0 L580,754.4 L600,783.6 L620,803.1 L640,810.0 L660,803.1 L680,783.6 L700,754.4 L720,720.0 L740,685.6 L760,656.4 L780,636.9 L800,630.0 L820,636.9 L840,656.4 L860,685.6 L880,720.0 L900,754.4 L920,783.6 L940,803.1 L960,810.0 L980,803.1 L1000,783.6 L1020,754.4 L1040,720.0 L1060,685.6 L1080,656.4 L1100,636.9 L1120,630.0 L1140,636.9 L1160,656.4 L1180,685.6 L1200,720.0 L1220,754.4 L1240,783.6 L1260,803.1 L1280,810.0 L1300,803.1 L1320,783.6 L1340,754.4 L1360,720.0 L1380,685.6 L1400,656.4 L1420,636.9 L1440,630.0 L1460,636.9 L1480,656.4 L1500,685.6 L1520,720.0 L1540,754.4 L1560,783.6 L1580,803.1 L1600,810.0 L1620,803.1 L1640,783.6 L1660,754.4 L1680,720.0 L1700,685.6 L1720,656.4 L1740,636.9 L1760,630.0 L1780,636.9 L1800,656.4",
     "at": "ch08_4:gleiche",
@@ -586,8 +520,19 @@
    {
     "tag": "text",
     "x": 120,
+    "y": 250,
+    "text": "RADAR",
+    "at": "ch08_4:800",
+    "size": 28,
+    "font": "mono",
+    "color": "ice",
+    "anchor": "start"
+   },
+   {
+    "tag": "text",
+    "x": 120,
     "y": 590,
-    "text": "COMPUTER · 800 Hz",
+    "text": "COMPUTER",
     "at": "ch08_4:gleiche",
     "size": 28,
     "font": "mono",
@@ -598,7 +543,7 @@
     "tag": "text",
     "x": 960,
     "y": 1000,
-    "text": "GLEICHE FREQUENZ · FALSCHER TAKT",
+    "text": "FALSCHER TAKT",
     "at": "ch08_4:Takt",
     "size": 34,
     "font": "mono",
@@ -633,17 +578,6 @@
     "width": 0
    },
    {
-    "tag": "text",
-    "x": 1195,
-    "y": 460,
-    "text": "BINGO",
-    "at": "ch08_10:Grenze",
-    "size": 30,
-    "font": "mono",
-    "color": "red",
-    "anchor": "middle"
-   },
-   {
     "tag": "line",
     "x1": 1195,
     "y1": 470,
@@ -655,9 +589,20 @@
    },
    {
     "tag": "text",
+    "x": 1195,
+    "y": 460,
+    "text": "BINGO",
+    "at": "ch08_10:Grenze",
+    "size": 30,
+    "font": "mono",
+    "color": "red",
+    "anchor": "middle"
+   },
+   {
+    "tag": "text",
     "x": 960,
     "y": 660,
-    "text": "≈ 45 SEKUNDEN ÜBRIG (INKL. ABBRUCH-RESERVE)",
+    "text": "≈ 45 SEKUNDEN ÜBRIG",
     "at": "ch08_10:45",
     "size": 34,
     "font": "mono",
@@ -672,102 +617,95 @@
   "items": [
    {
     "tag": "text",
-    "x": 560,
-    "y": 260,
-    "text": "1106  →  …",
-    "at": "+0.00",
-    "size": 36,
-    "font": "mono",
-    "color": "dim",
-    "anchor": "start"
-   },
-   {
-    "tag": "text",
-    "x": 560,
-    "y": 330,
-    "text": "1107  →  …",
-    "at": "+0.25",
-    "size": 36,
-    "font": "mono",
-    "color": "dim",
-    "anchor": "start"
-   },
-   {
-    "tag": "text",
-    "x": 560,
-    "y": 400,
-    "text": "1201  →  GO, solange nicht ständig",
-    "at": "+0.50",
-    "size": 36,
+    "x": 700,
+    "y": 420,
+    "text": "1201  GO",
+    "at": "+0.3",
+    "size": 48,
     "font": "mono",
     "color": "white",
     "anchor": "start"
    },
    {
     "tag": "text",
-    "x": 560,
-    "y": 470,
-    "text": "1202  →  GO, solange nicht ständig",
-    "at": "+0.75",
-    "size": 36,
+    "x": 700,
+    "y": 520,
+    "text": "1202  GO",
+    "at": "+0.8",
+    "size": 48,
     "font": "mono",
     "color": "white",
     "anchor": "start"
    },
    {
-    "tag": "text",
-    "x": 560,
-    "y": 540,
-    "text": "1210  →  …",
-    "at": "+1.00",
-    "size": 36,
-    "font": "mono",
+    "tag": "line",
+    "x1": 640,
+    "y1": 320,
+    "x2": 1300,
+    "y2": 320,
+    "at": "+0.0",
     "color": "dim",
-    "anchor": "start"
+    "width": 2
    },
    {
-    "tag": "text",
-    "x": 560,
-    "y": 610,
-    "text": "1211  →  …",
-    "at": "+1.25",
-    "size": 36,
-    "font": "mono",
+    "tag": "line",
+    "x1": 640,
+    "y1": 380,
+    "x2": 1300,
+    "y2": 380,
+    "at": "+0.1",
     "color": "dim",
-    "anchor": "start"
+    "width": 2
    },
    {
-    "tag": "text",
-    "x": 560,
-    "y": 680,
-    "text": "1302  →  …",
-    "at": "+1.50",
-    "size": 36,
-    "font": "mono",
+    "tag": "line",
+    "x1": 640,
+    "y1": 440,
+    "x2": 1300,
+    "y2": 440,
+    "at": "+0.2",
     "color": "dim",
-    "anchor": "start"
+    "width": 2
    },
    {
-    "tag": "text",
-    "x": 560,
-    "y": 750,
-    "text": "1501  →  …",
-    "at": "+1.75",
-    "size": 36,
-    "font": "mono",
+    "tag": "line",
+    "x1": 640,
+    "y1": 500,
+    "x2": 1300,
+    "y2": 500,
+    "at": "+0.3",
     "color": "dim",
-    "anchor": "start"
+    "width": 2
    },
    {
-    "tag": "text",
-    "x": 560,
-    "y": 820,
-    "text": "1502  →  …",
-    "at": "+2.00",
-    "size": 36,
-    "font": "mono",
+    "tag": "line",
+    "x1": 640,
+    "y1": 560,
+    "x2": 1300,
+    "y2": 560,
+    "at": "+0.4",
     "color": "dim",
-    "anchor": "start"
+    "width": 2
+   },
+   {
+    "tag": "line",
+    "x1": 640,
+    "y1": 620,
+    "x2": 1300,
+    "y2": 620,
+    "at": "+0.5",
+    "color": "dim",
+    "width": 2
+   },
+   {
+    "tag": "line",
+    "x1": 640,
+    "y1": 680,
+    "x2": 1300,
+    "y2": 680,
+    "at": "+0.6",
+    "color": "dim",
+    "width": 2
    }
   ]
  }

@@ -1,0 +1,2295 @@
+1
+00:00:00,800 --> 00:00:05,200
+Sonntag, 20. Juli 1969. In Deutschland
+
+2
+00:00:05,200 --> 00:00:07,340
+ist es kurz nach neun Uhr abends.
+
+3
+00:00:07,620 --> 00:00:10,700
+Apollo 11. Die Mondfähre Eagle sinkt auf
+
+4
+00:00:10,700 --> 00:00:11,500
+den Mond zu.
+
+5
+00:00:11,700 --> 00:00:14,280
+Zwei Männer stehen darin, Neil Armstrong
+
+6
+00:00:14,280 --> 00:00:15,520
+und Buzz Aldrin.
+
+7
+00:00:16,040 --> 00:00:18,080
+Seit fünf Minuten läuft das Triebwerk.
+
+8
+00:00:18,420 --> 00:00:20,740
+Dann leuchtet im Cockpit eine Warnlampe
+
+9
+00:00:20,740 --> 00:00:21,540
+auf.
+
+10
+00:00:21,460 --> 00:00:23,780
+Auf dem Display des Bordcomputers steht
+
+11
+00:00:23,780 --> 00:00:26,060
+eine Zahl, die keiner der beiden kennt.
+
+12
+00:00:26,960 --> 00:00:27,760
+Zwölfhundertzwei.
+
+13
+00:00:28,200 --> 00:00:29,380
+Ein Programmalarm.
+
+14
+00:00:29,920 --> 00:00:32,160
+Armstrong weiß nicht, ob der Computer gleich
+
+15
+00:00:32,160 --> 00:00:33,880
+ausfällt und er abbrechen muss.
+
+16
+00:00:34,180 --> 00:00:35,480
+Er fragt Houston.
+
+17
+00:00:36,400 --> 00:00:40,400
+„Sagt uns, was der Programmalarm 1202 bedeutet.“ (Neil Armstrong)
+
+18
+00:00:41,600 --> 00:00:43,760
+Die Antwort muss aus Houston kommen.
+
+19
+00:00:44,700 --> 00:00:47,380
+Für diesen Alarm ist einer von ihnen zuständig.
+
+20
+00:00:47,600 --> 00:00:49,020
+Er heißt Steve Bales.
+
+21
+00:00:49,400 --> 00:00:51,380
+Er ist 26 Jahre alt.
+
+22
+00:00:51,540 --> 00:00:53,900
+Und er hat jetzt Sekunden, um zu sagen:
+
+23
+00:00:54,020 --> 00:00:54,820
+Weiter.
+
+24
+00:00:54,660 --> 00:00:55,780
+Oder Abbruch.
+
+25
+00:00:56,700 --> 00:00:59,240
+Elf Tage vor dem Start hat er genau so
+
+26
+00:00:59,240 --> 00:01:00,900
+eine Lage schon einmal erlebt.
+
+27
+00:01:01,120 --> 00:01:01,960
+In einer Übung.
+
+28
+00:01:02,520 --> 00:01:04,120
+Damals hat er falsch entschieden.
+
+29
+00:01:04,480 --> 00:01:07,180
+Heute hilft ihm ein Kollege aus einem Nebenraum.
+
+30
+00:01:07,180 --> 00:01:09,880
+Und ein von Hand beschriebenes Blatt Papier.
+
+31
+00:01:10,800 --> 00:01:13,100
+Das ist die Geschichte der letzten zwölf
+
+32
+00:01:13,100 --> 00:01:15,040
+Minuten vor der ersten Mondlandung.
+
+33
+00:01:15,240 --> 00:01:18,800
+Von fünf Alarmen, einem Feld voller Felsbrocken
+
+34
+00:01:18,800 --> 00:01:21,960
+und einer Tankanzeige, die gegen null läuft.
+
+35
+00:01:22,100 --> 00:01:24,780
+Und von den Menschen am Boden, die in diesen
+
+36
+00:01:24,780 --> 00:01:26,740
+Minuten „Go“ sagen mussten.
+
+37
+00:01:28,500 --> 00:01:29,680
+Houston, Texas.
+
+38
+00:01:30,260 --> 00:01:32,180
+Das Kontrollzentrum der NASA.
+
+39
+00:01:32,620 --> 00:01:35,440
+In der vordersten Reihe sitzen die Fachleute
+
+40
+00:01:35,440 --> 00:01:37,140
+für Flugbahn und Steuerung.
+
+41
+00:01:37,380 --> 00:01:40,260
+Sie nennen ihren Platz den Graben, auf
+
+42
+00:01:40,260 --> 00:01:41,460
+Englisch the Trench.
+
+43
+00:01:42,500 --> 00:01:44,740
+Einer der Plätze dort gehört dem Guidance
+
+44
+00:01:44,740 --> 00:01:46,220
+Officer, kurz GUIDO.
+
+45
+00:01:46,420 --> 00:01:48,880
+Er überwacht die Navigation des Raumschiffs.
+
+46
+00:01:49,100 --> 00:01:50,440
+Und den Bordcomputer.
+
+47
+00:01:50,780 --> 00:01:52,860
+Wenn der Computer Probleme macht, muss
+
+48
+00:01:52,860 --> 00:01:55,440
+der GUIDO entscheiden, ob die Landung weitergehen
+
+49
+00:01:55,440 --> 00:01:56,240
+darf.
+
+50
+00:01:56,700 --> 00:02:00,820
+Am 20. Juli 1969 ist das Steve Bales.
+
+51
+00:02:01,000 --> 00:02:05,200
+Geboren im Oktober 1942 in Ottumwa, Iowa.
+
+52
+00:02:05,700 --> 00:02:08,020
+Sein Vater ist Hausmeister an einer Schule,
+
+53
+00:02:08,480 --> 00:02:09,540
+seine Mutter Friseurin.
+
+54
+00:02:10,060 --> 00:02:13,020
+Ende 1964 fängt er bei der NASA an.
+
+55
+00:02:13,480 --> 00:02:16,480
+Mit 23 sitzt er zum ersten Mal bei einer
+
+56
+00:02:16,480 --> 00:02:18,040
+echten Mission an der Konsole.
+
+57
+00:02:18,833 --> 00:02:20,533
+Doch Bales sitzt nicht allein.
+
+58
+00:02:20,793 --> 00:02:23,033
+Hinter jedem Platz im Kontrollraum stehen
+
+59
+00:02:23,033 --> 00:02:24,693
+weitere Teams in Nebenräumen.
+
+60
+00:02:25,053 --> 00:02:27,913
+Sie hören mit, rechnen nach und sprechen
+
+61
+00:02:27,913 --> 00:02:29,993
+über eine eigene Leitung mit ihren Kollegen
+
+62
+00:02:29,993 --> 00:02:30,793
+vorn.
+
+63
+00:02:30,713 --> 00:02:33,053
+Im Kontrollraum selbst hört man sie nicht.
+
+64
+00:02:34,000 --> 00:02:36,560
+Einer dieser Helfer heißt Jack Garman.
+
+65
+00:02:36,720 --> 00:02:40,120
+Er ist 24 Jahre alt, Computerspezialist.
+
+66
+00:02:40,360 --> 00:02:42,920
+Er kennt die Software der Mondfähre so
+
+67
+00:02:42,920 --> 00:02:44,480
+gut wie kaum jemand in Houston.
+
+68
+00:02:45,433 --> 00:02:48,833
+Ganz oben in der Hierarchie steht der Flugdirektor,
+
+69
+00:02:49,093 --> 00:02:50,133
+Gene Kranz.
+
+70
+00:02:50,333 --> 00:02:52,853
+Und nur einer spricht direkt mit der Crew:
+
+71
+00:02:53,133 --> 00:02:56,333
+der Capcom, an diesem Tag der Astronaut
+
+72
+00:02:56,333 --> 00:02:57,153
+Charlie Duke.
+
+73
+00:02:57,473 --> 00:02:59,913
+Jede Entscheidung läuft also über eine
+
+74
+00:02:59,913 --> 00:03:00,713
+Kette.
+
+75
+00:03:00,793 --> 00:03:01,893
+Garman zu Bales.
+
+76
+00:03:02,253 --> 00:03:03,413
+Bales zu Kranz.
+
+77
+00:03:03,853 --> 00:03:05,003
+Kranz zu Duke.
+
+78
+00:03:05,003 --> 00:03:06,093
+Duke zum Mond.
+
+79
+00:03:07,033 --> 00:03:09,233
+An diesem Sonntag wird sie auf die Probe
+
+80
+00:03:09,233 --> 00:03:10,033
+gestellt.
+
+81
+00:03:11,500 --> 00:03:15,880
+16. Juli 1969, Kennedy Space Center in
+
+82
+00:03:15,880 --> 00:03:16,680
+Florida.
+
+83
+00:03:16,600 --> 00:03:18,280
+Eine Saturn fünf hebt ab.
+
+84
+00:03:18,540 --> 00:03:21,880
+An Bord Neil Armstrong, Buzz Aldrin und
+
+85
+00:03:21,880 --> 00:03:22,720
+Michael Collins.
+
+86
+00:03:23,080 --> 00:03:25,760
+Drei Tage später erreichen sie die Umlaufbahn
+
+87
+00:03:25,760 --> 00:03:26,560
+um den Mond.
+
+88
+00:03:27,333 --> 00:03:30,173
+Am 20. Juli trennt sich die Mondfähre Eagle
+
+89
+00:03:30,173 --> 00:03:31,393
+vom Mutterschiff Columbia.
+
+90
+00:03:31,873 --> 00:03:33,293
+Collins bleibt im Orbit.
+
+91
+00:03:33,673 --> 00:03:35,873
+Armstrong und Aldrin sinken tiefer.
+
+92
+00:03:36,353 --> 00:03:38,293
+Eagle fliegt zuerst mit den Fenstern nach
+
+93
+00:03:38,293 --> 00:03:39,093
+unten.
+
+94
+00:03:38,913 --> 00:03:40,933
+Die beiden Männer stehen und sehen den
+
+95
+00:03:40,933 --> 00:03:43,473
+Mond unter sich vorbeiziehen, Krater um
+
+96
+00:03:43,473 --> 00:03:44,273
+Krater.
+
+97
+00:03:44,173 --> 00:03:46,233
+Sie suchen die Landmarken, die sie vorher
+
+98
+00:03:46,233 --> 00:03:47,453
+auf Karten gelernt haben.
+
+99
+00:03:48,300 --> 00:03:50,740
+Von Anfang an ist die Verbindung schlecht.
+
+100
+00:03:51,040 --> 00:03:52,840
+Immer wieder reißt der Funk ab.
+
+101
+00:03:53,360 --> 00:03:55,520
+Houston verliert die Daten der Fähre.
+
+102
+00:03:56,060 --> 00:03:58,160
+Einmal muss Collins den Befehl für den
+
+103
+00:03:58,160 --> 00:04:00,600
+Landeanflug weitergeben, weil die Erde
+
+104
+00:04:00,600 --> 00:04:01,560
+Eagle nicht erreicht.
+
+105
+00:04:02,500 --> 00:04:04,580
+Als die Verbindung wieder steht, kommt
+
+106
+00:04:04,580 --> 00:04:05,380
+die Freigabe.
+
+107
+00:04:06,167 --> 00:04:09,067
+„Eagle, hier Houston, wir hören euch jetzt. Ihr seid Go für den Abstieg mit Triebwerk.“ (Charlie Duke)
+
+108
+00:04:09,433 --> 00:04:11,293
+Dann zündet das Triebwerk.
+
+109
+00:04:11,613 --> 00:04:13,133
+Der Abstieg beginnt.
+
+110
+00:04:14,033 --> 00:04:16,373
+Armstrong schaut aus dem Fenster und vergleicht
+
+111
+00:04:16,373 --> 00:04:18,173
+die Krater unter ihm mit seinen Karten.
+
+112
+00:04:18,373 --> 00:04:19,193
+Er merkt:
+
+113
+00:04:19,353 --> 00:04:20,473
+Sie sind zu früh dran.
+
+114
+00:04:20,793 --> 00:04:22,733
+Die Fähre ist schneller als geplant.
+
+115
+00:04:23,013 --> 00:04:25,873
+Sie werden zu weit fliegen, über das Zielgebiet
+
+116
+00:04:25,873 --> 00:04:26,673
+hinaus.
+
+117
+00:04:26,813 --> 00:04:27,933
+Später wird man messen:
+
+118
+00:04:28,173 --> 00:04:30,013
+rund sechseinhalb Kilometer weiter.
+
+119
+00:04:31,000 --> 00:04:33,380
+Dreieinhalb Minuten nach der Zündung dreht
+
+120
+00:04:33,380 --> 00:04:35,040
+Armstrong die Fähre auf den Rücken.
+
+121
+00:04:35,300 --> 00:04:37,720
+Jetzt zeigen die Fenster nach oben, ins
+
+122
+00:04:37,720 --> 00:04:38,520
+Schwarze.
+
+123
+00:04:38,440 --> 00:04:40,580
+Im Fenster steht plötzlich die Erde.
+
+124
+00:04:40,940 --> 00:04:43,560
+Unten am Rumpf erfasst das Landeradar den
+
+125
+00:04:43,560 --> 00:04:45,820
+Boden – und zeigt einen Unterschied zum
+
+126
+00:04:45,820 --> 00:04:46,620
+Computer.
+
+127
+00:04:46,720 --> 00:04:48,160
+Fast 900 Meter.
+
+128
+00:04:49,100 --> 00:04:50,560
+Aldrin meldet die Zahl.
+
+129
+00:04:50,980 --> 00:04:52,920
+Armstrong will wissen, ob man das auch
+
+130
+00:04:52,920 --> 00:04:53,720
+unten sieht.
+
+131
+00:04:53,900 --> 00:04:55,160
+Ja, kommt die Antwort.
+
+132
+00:04:56,200 --> 00:04:58,580
+Und genau in diesem Moment leuchtet die
+
+133
+00:04:58,580 --> 00:04:59,560
+Warnlampe auf.
+
+134
+00:05:00,500 --> 00:05:02,580
+„Programmalarm“, sagt Armstrong.
+
+135
+00:05:02,920 --> 00:05:03,940
+Er klingt ruhig.
+
+136
+00:05:04,080 --> 00:05:05,620
+Aber man hört die Anspannung.
+
+137
+00:05:05,800 --> 00:05:07,700
+„Es ist ein Zwölfhundertzwei.“
+
+138
+00:05:08,800 --> 00:05:11,500
+In Houston schaut Bales auf seine Daten.
+
+139
+00:05:11,840 --> 00:05:13,620
+Was ist ein Zwölfhundertzwei?
+
+140
+00:05:13,960 --> 00:05:16,640
+Er fragt nach hinten, über die Sprechleitung.
+
+141
+00:05:17,600 --> 00:05:20,400
+Denn Bales hat genau so einen Moment schon
+
+142
+00:05:20,400 --> 00:05:21,240
+einmal erlebt.
+
+143
+00:05:23,033 --> 00:05:23,953
+Rückblende.
+
+144
+00:05:24,133 --> 00:05:28,073
+5. Juli 1969, elf Tage vor dem Start.
+
+145
+00:05:28,673 --> 00:05:31,833
+Bevor Apollo 11 fliegt, übt das Kontrollzentrum
+
+146
+00:05:31,833 --> 00:05:33,473
+die Landung wieder und wieder.
+
+147
+00:05:33,953 --> 00:05:36,533
+Die Simulationen sind so echt, dass niemand
+
+148
+00:05:36,533 --> 00:05:38,693
+im Raum vorher weiß, was schiefgehen wird.
+
+149
+00:05:39,173 --> 00:05:41,273
+Die Ausbilder denken sich Fehler aus.
+
+150
+00:05:41,973 --> 00:05:44,173
+Garman hilft ihnen nach eigener Erinnerung
+
+151
+00:05:44,173 --> 00:05:46,253
+dabei, Computerfehler zu erfinden.
+
+152
+00:05:47,200 --> 00:05:49,900
+Es ist die letzte Simulation einer Mondlandung
+
+153
+00:05:49,900 --> 00:05:50,920
+vor dem echten Flug.
+
+154
+00:05:51,220 --> 00:05:54,100
+Der Chef der Simulation heißt Richard Koos.
+
+155
+00:05:54,520 --> 00:05:56,620
+Einer seiner Leute will unbedingt noch
+
+156
+00:05:56,620 --> 00:05:58,180
+einen Computerfehler einbauen.
+
+157
+00:05:58,720 --> 00:05:59,720
+Koos fragt nach:
+
+158
+00:06:00,000 --> 00:06:02,180
+Bist du sicher, dass das keinen Abbruch
+
+159
+00:06:02,180 --> 00:06:02,980
+auslöst?
+
+160
+00:06:02,960 --> 00:06:04,300
+Der Mann ist sich sicher.
+
+161
+00:06:05,233 --> 00:06:07,353
+Mitten im Anflug meldet der simulierte
+
+162
+00:06:07,353 --> 00:06:09,153
+Bordcomputer einen Programmalarm.
+
+163
+00:06:10,073 --> 00:06:11,933
+Zwölfhundertzwei oder zwölfhunderteins,
+
+164
+00:06:12,233 --> 00:06:14,533
+so genau weiß Koos es später nicht mehr.
+
+165
+00:06:15,133 --> 00:06:16,233
+Bales hat Sekunden.
+
+166
+00:06:16,513 --> 00:06:18,113
+Er kennt den Code nicht genau.
+
+167
+00:06:18,353 --> 00:06:19,353
+Und er ruft:
+
+168
+00:06:19,353 --> 00:06:20,173
+Abbruch.
+
+169
+00:06:21,033 --> 00:06:22,833
+Die Landung wird abgebrochen.
+
+170
+00:06:23,133 --> 00:06:24,993
+Dabei wäre das gar nicht nötig gewesen.
+
+171
+00:06:25,213 --> 00:06:26,653
+Der Alarm war harmlos.
+
+172
+00:06:27,600 --> 00:06:30,100
+In der Nachbesprechung sagt Koos zu Bales:
+
+173
+00:06:30,280 --> 00:06:33,000
+Du hattest zwei Hinweise, und du hast sie
+
+174
+00:06:33,000 --> 00:06:33,800
+nicht genutzt.
+
+175
+00:06:34,120 --> 00:06:36,460
+Beide Computer an Bord zeigten normale
+
+176
+00:06:36,460 --> 00:06:37,260
+Werte.
+
+177
+00:06:37,800 --> 00:06:39,620
+Garman erinnert sich später:
+
+178
+00:06:39,880 --> 00:06:42,220
+Im Nebenraum dachte man sich zuerst nichts
+
+179
+00:06:42,220 --> 00:06:43,020
+dabei.
+
+180
+00:06:42,860 --> 00:06:44,760
+Für sie war es nur eine Übung.
+
+181
+00:06:45,000 --> 00:06:47,560
+Aber im Kontrollraum hat der Abbruch alle
+
+182
+00:06:47,560 --> 00:06:48,640
+zu Tode erschreckt.
+
+183
+00:06:48,820 --> 00:06:50,600
+Vor allem den Flugdirektor.
+
+184
+00:06:51,533 --> 00:06:53,713
+Gene Kranz denkt nicht an die Übung.
+
+185
+00:06:53,893 --> 00:06:55,613
+Er denkt an den Ernstfall.
+
+186
+00:06:55,853 --> 00:06:58,233
+Und er gibt eine klare Anweisung.
+
+187
+00:06:59,100 --> 00:07:01,880
+„Ich will, dass ihr jeden möglichen Computeralarm
+
+188
+00:07:01,880 --> 00:07:04,100
+aufschreibt, der überhaupt auftreten kann.“
+
+189
+00:07:04,340 --> 00:07:06,660
+So hat Garman den Satz später zitiert.
+
+190
+00:07:07,400 --> 00:07:08,800
+Also setzen sie sich hin.
+
+191
+00:07:08,960 --> 00:07:11,260
+Sie gehen alle Alarmcodes durch, einen
+
+192
+00:07:11,260 --> 00:07:12,060
+nach dem anderen.
+
+193
+00:07:12,360 --> 00:07:14,840
+Auch die, die eigentlich nie auftreten
+
+194
+00:07:14,840 --> 00:07:15,640
+können.
+
+195
+00:07:15,440 --> 00:07:17,300
+Für jeden Alarm notieren sie:
+
+196
+00:07:17,480 --> 00:07:18,840
+Was bedeutet er?
+
+197
+00:07:19,100 --> 00:07:20,540
+Ist der Computer dann tot?
+
+198
+00:07:20,860 --> 00:07:21,980
+Was müssen wir tun?
+
+199
+00:07:22,900 --> 00:07:25,080
+Garman schreibt die Antworten mit der Hand
+
+200
+00:07:25,080 --> 00:07:25,880
+auf.
+
+201
+00:07:25,620 --> 00:07:27,960
+Er legt die Liste unter die Plastikfolie
+
+202
+00:07:27,960 --> 00:07:28,760
+auf seinem Pult.
+
+203
+00:07:28,980 --> 00:07:31,600
+Da liegt sie, als Apollo 11 startet.
+
+204
+00:07:31,740 --> 00:07:33,180
+Und da liegt sie auch jetzt.
+
+205
+00:07:35,000 --> 00:07:36,720
+Garman schaut auf seine Liste.
+
+206
+00:07:36,720 --> 00:07:38,320
+Und findet den Code.
+
+207
+00:07:39,400 --> 00:07:41,400
+Um zu verstehen, was er dort liest, muss
+
+208
+00:07:41,400 --> 00:07:43,240
+man wissen, was für ein Computer an Bord
+
+209
+00:07:43,240 --> 00:07:44,040
+ist.
+
+210
+00:07:43,760 --> 00:07:46,220
+Der Bordcomputer der Mondfähre hat einen
+
+211
+00:07:46,220 --> 00:07:48,700
+Arbeitsspeicher von rund 2000 Wörtern,
+
+212
+00:07:49,000 --> 00:07:50,380
+etwa vier Kilobyte.
+
+213
+00:07:50,720 --> 00:07:53,920
+Ein einziges Handyfoto ist heute rund tausendmal
+
+214
+00:07:53,920 --> 00:07:54,720
+so groß.
+
+215
+00:07:55,400 --> 00:07:57,920
+Der Computer rechnet die Navigation in
+
+216
+00:07:57,920 --> 00:07:58,720
+Takten.
+
+217
+00:07:58,580 --> 00:08:00,340
+Alle zwei Sekunden schaut er nach:
+
+218
+00:08:00,560 --> 00:08:03,120
+Wo bin ich, wie schnell, wohin?
+
+219
+00:08:03,420 --> 00:08:05,280
+Garman hat das später so beschrieben:
+
+220
+00:08:05,500 --> 00:08:07,920
+Es ist, als würde man über die Straße gehen
+
+221
+00:08:07,920 --> 00:08:10,420
+und nur alle zwei Sekunden die Augen öffnen.
+
+222
+00:08:11,333 --> 00:08:13,713
+Für jede Aufgabe braucht der Computer einen
+
+223
+00:08:13,713 --> 00:08:15,153
+kleinen Platz im Speicher.
+
+224
+00:08:15,433 --> 00:08:17,673
+Stellt euch einen Schreibtisch mit wenigen
+
+225
+00:08:17,673 --> 00:08:18,773
+Ablagefächern vor.
+
+226
+00:08:19,013 --> 00:08:21,453
+Wenn mehr Aufträge kommen als Fächer frei
+
+227
+00:08:21,453 --> 00:08:23,113
+sind, ist der Tisch voll.
+
+228
+00:08:23,453 --> 00:08:26,273
+Dann meldet der Computer Zwölfhundertzwei:
+
+229
+00:08:26,453 --> 00:08:27,713
+kein Fach mehr frei.
+
+230
+00:08:28,800 --> 00:08:30,700
+Und dann tut er etwas Kluges.
+
+231
+00:08:30,940 --> 00:08:32,060
+Er räumt den Tisch ab.
+
+232
+00:08:32,300 --> 00:08:35,440
+Er startet neu, in Bruchteilen einer Sekunde.
+
+233
+00:08:35,760 --> 00:08:38,140
+Und legt nur die wichtigen Aufgaben wieder
+
+234
+00:08:38,140 --> 00:08:38,940
+hin:
+
+235
+00:08:38,920 --> 00:08:41,220
+Navigation, Steuerung, Triebwerk.
+
+236
+00:08:41,480 --> 00:08:42,660
+Alles andere wartet.
+
+237
+00:08:43,700 --> 00:08:46,720
+So hat es das Software-Team am MIT unter
+
+238
+00:08:46,720 --> 00:08:48,020
+Margaret Hamilton gebaut.
+
+239
+00:08:49,100 --> 00:08:50,420
+Für Garman heißt das:
+
+240
+00:08:50,640 --> 00:08:52,800
+Solange der Alarm nicht ständig kommt,
+
+241
+00:08:53,160 --> 00:08:54,360
+fliegt der Computer weiter.
+
+242
+00:08:54,660 --> 00:08:56,560
+Er sagt es Bales über die Leitung.
+
+243
+00:08:56,880 --> 00:08:58,860
+„Solange es sich nicht wiederholt, ist
+
+244
+00:08:58,860 --> 00:08:59,660
+es in Ordnung.“
+
+245
+00:09:00,500 --> 00:09:02,600
+Die übrigen Daten sehen gut aus.
+
+246
+00:09:02,820 --> 00:09:04,220
+Die Fähre fliegt stabil.
+
+247
+00:09:04,540 --> 00:09:05,800
+Das Triebwerk läuft.
+
+248
+00:09:06,100 --> 00:09:07,500
+Die Navigation stimmt.
+
+249
+00:09:08,700 --> 00:09:09,720
+Bales sagt:
+
+250
+00:09:09,720 --> 00:09:10,520
+Go.
+
+251
+00:09:10,920 --> 00:09:12,520
+Kranz gibt es weiter an Duke.
+
+252
+00:09:12,520 --> 00:09:14,320
+Und Duke funkt zum Mond.
+
+253
+00:09:15,167 --> 00:09:18,267
+„Roger. Wir haben euch … Wir sind Go bei diesem Alarm.“ (Charlie Duke)
+
+254
+00:09:18,633 --> 00:09:21,673
+Vom ersten Alarm bis zum Go vergehen etwa
+
+255
+00:09:21,673 --> 00:09:23,173
+27 Sekunden.
+
+256
+00:09:24,400 --> 00:09:26,740
+Doch nur Sekunden später meldet Aldrin
+
+257
+00:09:26,740 --> 00:09:29,180
+etwas, das in Houston niemand hören will.
+
+258
+00:09:29,900 --> 00:09:33,300
+„Gleicher Alarm. Er scheint zu kommen, wenn wir 16/68 aufrufen.“ (Buzz Aldrin)
+
+259
+00:09:33,667 --> 00:09:35,287
+Wieder Zwölfhundertzwei.
+
+260
+00:09:35,287 --> 00:09:37,867
+Aldrin hat sogar bemerkt, wann er kommt:
+
+261
+00:09:38,147 --> 00:09:40,587
+immer dann, wenn er eine bestimmte Anzeige
+
+262
+00:09:40,587 --> 00:09:41,967
+auf dem Display aufruft.
+
+263
+00:09:43,800 --> 00:09:45,000
+Jetzt wird es eng.
+
+264
+00:09:45,560 --> 00:09:46,680
+Garmans Regel lautet:
+
+265
+00:09:46,860 --> 00:09:49,360
+in Ordnung, solange es sich nicht ständig
+
+266
+00:09:49,360 --> 00:09:50,160
+wiederholt.
+
+267
+00:09:50,180 --> 00:09:51,920
+Aber wie oft ist ständig?
+
+268
+00:09:52,900 --> 00:09:54,140
+Der Alarm kommt.
+
+269
+00:09:54,400 --> 00:09:55,780
+Der Computer räumt auf.
+
+270
+00:09:56,020 --> 00:09:56,940
+Er fliegt weiter.
+
+271
+00:09:57,260 --> 00:09:59,580
+In dieser Phase rechnet er eigentlich jede
+
+272
+00:09:59,580 --> 00:10:00,380
+Sekunde neu.
+
+273
+00:10:00,560 --> 00:10:03,180
+Jetzt schafft er es manchmal nur alle eineinhalb
+
+274
+00:10:03,180 --> 00:10:03,980
+Sekunden.
+
+275
+00:10:03,920 --> 00:10:05,180
+Ein bisschen langsamer.
+
+276
+00:10:05,400 --> 00:10:06,240
+Aber stabil.
+
+277
+00:10:07,233 --> 00:10:10,013
+Sechs Minuten und 25 Sekunden nach der
+
+278
+00:10:10,013 --> 00:10:12,273
+Zündung nimmt das Triebwerk wie geplant
+
+279
+00:10:12,273 --> 00:10:13,073
+Schub zurück.
+
+280
+00:10:13,473 --> 00:10:14,913
+Aldrin spürt es sofort.
+
+281
+00:10:15,213 --> 00:10:18,213
+Im echten Flug, funkt er, fühlt sich das
+
+282
+00:10:18,213 --> 00:10:19,793
+besser an als im Simulator.
+
+283
+00:10:20,900 --> 00:10:22,760
+Also bleibt es beim Go.
+
+284
+00:10:23,020 --> 00:10:23,940
+Die Minuten vergehen.
+
+285
+00:10:24,280 --> 00:10:26,340
+Neun Minuten nach der Zündung sagt Duke
+
+286
+00:10:26,340 --> 00:10:28,180
+den Satz, auf den alle gewartet haben.
+
+287
+00:10:28,400 --> 00:10:30,060
+Ihr seid Go für die Landung.
+
+288
+00:10:30,260 --> 00:10:31,060
+Die Freigabe.
+
+289
+00:10:31,833 --> 00:10:34,613
+Eagle ist jetzt noch rund 900 Meter hoch.
+
+290
+00:10:34,813 --> 00:10:36,633
+Und dann kommt der nächste Alarm.
+
+291
+00:10:37,033 --> 00:10:38,713
+Diesmal ein anderer Code.
+
+292
+00:10:39,553 --> 00:10:40,353
+Zwölfhunderteins.
+
+293
+00:10:41,200 --> 00:10:42,460
+Ein neuer Code heißt:
+
+294
+00:10:42,460 --> 00:10:44,400
+Vielleicht ein neues Problem.
+
+295
+00:10:44,700 --> 00:10:46,960
+Aber Garman hat auch diesen auf seiner
+
+296
+00:10:46,960 --> 00:10:47,760
+Liste.
+
+297
+00:10:47,900 --> 00:10:50,180
+Zwölfhunderteins bedeutet fast dasselbe.
+
+298
+00:10:50,440 --> 00:10:52,820
+Ein anderer Bereich im Speicher ist voll.
+
+299
+00:10:53,320 --> 00:10:55,080
+Gleiche Ursache, gleiche Lösung.
+
+300
+00:10:56,000 --> 00:10:58,120
+Garman ruft über die Sprechleitung:
+
+301
+00:10:58,120 --> 00:10:59,480
+„Same type!“
+
+302
+00:10:59,740 --> 00:11:00,640
+Gleiche Art.
+
+303
+00:11:01,120 --> 00:11:02,180
+Bales ruft es weiter.
+
+304
+00:11:02,480 --> 00:11:05,000
+In Sekunden läuft der Ruf die Kette entlang.
+
+305
+00:11:05,733 --> 00:11:14,933
+„1201.“ – „Roger. 1201-Alarm. Wir sind Go. Gleiche Art. Wir sind Go.“ (Aldrin, Armstrong, Duke)
+
+306
+00:11:15,300 --> 00:11:18,000
+Garman hat später gesagt, er habe seine
+
+307
+00:11:18,000 --> 00:11:20,100
+eigenen Worte durch die Leitungen hallen
+
+308
+00:11:20,100 --> 00:11:20,900
+hören.
+
+309
+00:11:20,820 --> 00:11:21,960
+Bumm, bumm, bumm.
+
+310
+00:11:22,180 --> 00:11:23,540
+Von hinten nach vorn.
+
+311
+00:11:23,760 --> 00:11:25,300
+Von Houston zum Mond.
+
+312
+00:11:26,233 --> 00:11:28,553
+Zwei weitere Zwölfhundertzwei folgen.
+
+313
+00:11:28,793 --> 00:11:30,493
+Insgesamt fünf Alarme.
+
+314
+00:11:31,093 --> 00:11:33,073
+Fünfmal startet der Computer neu.
+
+315
+00:11:33,293 --> 00:11:35,193
+Und fünfmal fliegt er weiter.
+
+316
+00:11:36,100 --> 00:11:38,840
+Aber jetzt hat Neil Armstrong ein ganz
+
+317
+00:11:38,840 --> 00:11:39,640
+anderes Problem.
+
+318
+00:11:41,500 --> 00:11:43,260
+Armstrong schaut aus dem Fenster.
+
+319
+00:11:43,540 --> 00:11:46,220
+Der Computer steuert die Fähre automatisch
+
+320
+00:11:46,220 --> 00:11:47,400
+auf einen Landepunkt zu.
+
+321
+00:11:47,660 --> 00:11:49,320
+Und Armstrong sieht, wohin.
+
+322
+00:11:50,233 --> 00:11:53,833
+Ein Krater, rund 165 Meter breit, länger
+
+323
+00:11:53,833 --> 00:11:55,033
+als ein Fußballfeld.
+
+324
+00:11:55,313 --> 00:11:58,073
+In der Ausbildung haben sie ihn West Crater
+
+325
+00:11:58,073 --> 00:11:58,873
+genannt.
+
+326
+00:11:59,093 --> 00:12:01,873
+Rundherum liegen Felsbrocken, manche zwei
+
+327
+00:12:01,873 --> 00:12:03,053
+bis drei Meter groß.
+
+328
+00:12:03,413 --> 00:12:06,073
+Groß genug, um eine Landestütze zu brechen.
+
+329
+00:12:06,433 --> 00:12:08,893
+Groß genug, um die Fähre kippen zu lassen.
+
+330
+00:12:10,000 --> 00:12:13,000
+„Ziemlich felsige Gegend“, sagt Armstrong.
+
+331
+00:12:14,100 --> 00:12:16,300
+Später schätzt er, wohin ihn der Computer
+
+332
+00:12:16,300 --> 00:12:17,100
+bringen wollte:
+
+333
+00:12:17,280 --> 00:12:19,600
+an den äußeren Hang von West Crater.
+
+334
+00:12:19,920 --> 00:12:21,420
+Mitten zwischen die Felsen.
+
+335
+00:12:21,640 --> 00:12:24,460
+Ein Computer, der gerade fünfmal neu gestartet
+
+336
+00:12:24,460 --> 00:12:25,940
+ist, weiß davon nichts.
+
+337
+00:12:26,300 --> 00:12:28,460
+Er rechnet nur mit dem Zielpunkt, den man
+
+338
+00:12:28,460 --> 00:12:29,260
+ihm gegeben hat.
+
+339
+00:12:29,700 --> 00:12:30,700
+Augen hat er keine.
+
+340
+00:12:31,600 --> 00:12:33,580
+Er nimmt die Steuerung halb in die Hand.
+
+341
+00:12:33,960 --> 00:12:36,560
+Den Computer lässt er weiter die Sinkrate
+
+342
+00:12:36,560 --> 00:12:37,360
+regeln.
+
+343
+00:12:37,300 --> 00:12:39,480
+Aber die Richtung bestimmt jetzt er.
+
+344
+00:12:40,100 --> 00:12:42,960
+Statt abzubremsen, hält er Eagle fast aufrecht
+
+345
+00:12:42,960 --> 00:12:45,540
+und lässt sie über den Krater hinwegfliegen.
+
+346
+00:12:45,820 --> 00:12:48,580
+Mit etwa 64 Kilometern pro Stunde.
+
+347
+00:12:49,533 --> 00:12:52,093
+Kurz darauf taucht hinter dem großen Krater
+
+348
+00:12:52,093 --> 00:12:53,213
+noch ein kleinerer auf.
+
+349
+00:12:53,713 --> 00:12:55,513
+Armstrong sieht ihn und sagt nur:
+
+350
+00:12:55,713 --> 00:12:57,413
+Wir werden genau drüber sein.
+
+351
+00:12:57,673 --> 00:12:59,413
+Auch über diesen fliegt er hinweg.
+
+352
+00:12:59,653 --> 00:13:02,613
+Am Ende setzt er Eagle rund 60 Meter dahinter
+
+353
+00:13:02,613 --> 00:13:03,413
+ab.
+
+354
+00:13:03,800 --> 00:13:05,500
+Aldrin schaut kaum nach draußen.
+
+355
+00:13:05,820 --> 00:13:07,700
+Er hat die Augen auf den Instrumenten.
+
+356
+00:13:07,840 --> 00:13:09,960
+Er liest Armstrong die Zahlen vor.
+
+357
+00:13:10,320 --> 00:13:11,120
+Höhe.
+
+358
+00:13:11,300 --> 00:13:12,100
+Sinkrate.
+
+359
+00:13:12,600 --> 00:13:13,860
+Vorwärtsgeschwindigkeit.
+
+360
+00:13:14,180 --> 00:13:16,340
+Immer wieder, wie ein Metronom.
+
+361
+00:13:16,800 --> 00:13:18,520
+Dazwischen ein einziger Rat:
+
+362
+00:13:18,920 --> 00:13:20,120
+Lass sie sanft runter.
+
+363
+00:13:21,200 --> 00:13:23,100
+Auf den Bildschirmen am Boden sieht man
+
+364
+00:13:23,100 --> 00:13:23,900
+nur Zahlen.
+
+365
+00:13:23,980 --> 00:13:25,200
+Und die Zahlen zeigen:
+
+366
+00:13:25,660 --> 00:13:27,180
+Eagle sinkt kaum noch.
+
+367
+00:13:27,400 --> 00:13:28,200
+Sie fliegt.
+
+368
+00:13:28,380 --> 00:13:29,760
+Weiter und weiter.
+
+369
+00:13:29,980 --> 00:13:32,580
+Und mit jeder Sekunde verbrennt sie Treibstoff,
+
+370
+00:13:32,800 --> 00:13:34,220
+den sie für die Landung braucht.
+
+371
+00:13:36,000 --> 00:13:38,320
+„Wie steht's mit dem Treibstoff?“, fragt
+
+372
+00:13:38,320 --> 00:13:39,120
+Armstrong.
+
+373
+00:13:39,340 --> 00:13:41,260
+„Acht Prozent“, sagt Aldrin.
+
+374
+00:13:42,133 --> 00:13:44,273
+Kurz darauf leuchtet die nächste Lampe
+
+375
+00:13:44,273 --> 00:13:45,073
+auf.
+
+376
+00:13:44,833 --> 00:13:46,033
+Die Tankanzeige.
+
+377
+00:13:46,313 --> 00:13:47,833
+Ab jetzt läuft eine Uhr.
+
+378
+00:13:48,093 --> 00:13:50,493
+Wenn sie bei null ist, bleiben noch zwanzig
+
+379
+00:13:50,493 --> 00:13:51,293
+Sekunden.
+
+380
+00:13:51,433 --> 00:13:53,553
+Entweder Eagle steht dann auf dem Boden.
+
+381
+00:13:53,753 --> 00:13:56,253
+Oder Armstrong muss abbrechen und zurück
+
+382
+00:13:56,253 --> 00:13:57,053
+in den Orbit.
+
+383
+00:13:58,000 --> 00:13:59,600
+In Houston wird es still.
+
+384
+00:13:59,960 --> 00:14:01,320
+Duke zählt mit.
+
+385
+00:14:02,100 --> 00:14:05,100
+„Sechzig Sekunden.“ (Charlie Duke)
+
+386
+00:14:06,047 --> 00:14:07,547
+Armstrong hat einen Platz gefunden.
+
+387
+00:14:07,807 --> 00:14:09,587
+Glatt, ohne große Steine.
+
+388
+00:14:09,767 --> 00:14:11,187
+Er lässt die Fähre sinken.
+
+389
+00:14:11,647 --> 00:14:13,127
+Aldrin liest weiter die Zahlen.
+
+390
+00:14:13,667 --> 00:14:14,467
+Zwölf Meter.
+
+391
+00:14:14,627 --> 00:14:17,127
+Und dann sagt Aldrin etwas, das es in keiner
+
+392
+00:14:17,127 --> 00:14:18,307
+Simulation so gab.
+
+393
+00:14:19,100 --> 00:14:23,500
+„Zwölf Meter, knapp ein Meter pro Sekunde runter. Wirbeln etwas Staub auf.“ (Buzz Aldrin)
+
+394
+00:14:23,867 --> 00:14:26,367
+Das Triebwerk wirbelt Mondstaub auf.
+
+395
+00:14:27,400 --> 00:14:30,280
+Garman sagt später, in diesem Moment habe
+
+396
+00:14:30,280 --> 00:14:31,080
+er begriffen:
+
+397
+00:14:31,120 --> 00:14:32,100
+Das ist echt.
+
+398
+00:14:32,840 --> 00:14:33,640
+Duke meldet:
+
+399
+00:14:33,560 --> 00:14:35,000
+dreißig Sekunden.
+
+400
+00:14:36,500 --> 00:14:39,260
+Neun Sekunden danach berühren die Fühler
+
+401
+00:14:39,260 --> 00:14:40,760
+an den Landebeinen den Boden.
+
+402
+00:14:41,700 --> 00:14:45,700
+„Kontaktlicht.“ (Buzz Aldrin)
+
+403
+00:14:46,067 --> 00:14:47,567
+Das Triebwerk geht aus.
+
+404
+00:14:47,827 --> 00:14:50,107
+Es ist 20:17 Uhr Weltzeit.
+
+405
+00:14:50,367 --> 00:14:53,727
+In Deutschland ist es 21:17 Uhr an einem
+
+406
+00:14:53,727 --> 00:14:54,647
+Sonntagabend.
+
+407
+00:14:55,600 --> 00:14:58,440
+Dann sagt Armstrong den Satz, den bis heute
+
+408
+00:14:58,440 --> 00:14:59,360
+fast jeder kennt.
+
+409
+00:15:00,200 --> 00:15:06,100
+„Houston, hier Basis Tranquility. Der Adler ist gelandet.“ (Neil Armstrong)
+
+410
+00:15:07,700 --> 00:15:10,420
+Duke ist so erleichtert, dass er sich verspricht.
+
+411
+00:15:11,333 --> 00:15:18,733
+„Roger, Twan… Tranquility, wir haben euch am Boden. Hier sind ein paar Leute, die gleich blau anlaufen. Wir atmen wieder. Vielen Dank.“ (Charlie Duke)
+
+412
+00:15:19,100 --> 00:15:21,520
+Armstrongs Puls liegt bei der Landung bei
+
+413
+00:15:21,520 --> 00:15:23,560
+150 Schlägen pro Minute.
+
+414
+00:15:23,820 --> 00:15:26,440
+So hoch wie bei keinem anderen Kommandanten
+
+415
+00:15:26,440 --> 00:15:27,500
+einer Apollo-Mission.
+
+416
+00:15:28,500 --> 00:15:30,560
+Doch ausruhen können sie sich nicht.
+
+417
+00:15:30,880 --> 00:15:33,460
+Die beiden bereiten sofort einen Notstart
+
+418
+00:15:33,460 --> 00:15:34,260
+vor.
+
+419
+00:15:34,040 --> 00:15:36,020
+Falls an der Fähre etwas nicht stimmt,
+
+420
+00:15:36,400 --> 00:15:38,480
+müssen sie innerhalb von Minuten wieder
+
+421
+00:15:38,480 --> 00:15:39,280
+hoch.
+
+422
+00:15:39,120 --> 00:15:40,520
+Houston prüft die Daten.
+
+423
+00:15:41,180 --> 00:15:42,620
+Dann kommt Dukes Ansage:
+
+424
+00:15:43,080 --> 00:15:44,120
+Eagle darf bleiben.
+
+425
+00:15:44,660 --> 00:15:47,260
+Zumindest bis zum ersten Entscheidungspunkt.
+
+426
+00:15:48,100 --> 00:15:49,760
+Und noch einmal wird es ernst.
+
+427
+00:15:50,080 --> 00:15:52,040
+Nach der Landung lassen die beiden Druck
+
+428
+00:15:52,040 --> 00:15:53,120
+aus den Tanks ab.
+
+429
+00:15:53,720 --> 00:15:55,960
+Dabei gefriert Treibstoff in einer Leitung
+
+430
+00:15:55,960 --> 00:15:57,500
+zum noch heißen Triebwerk.
+
+431
+00:15:57,740 --> 00:15:59,520
+In der Leitung steigt der Druck.
+
+432
+00:15:59,860 --> 00:16:02,180
+Fast eine Stunde lang sorgen sich die Leute
+
+433
+00:16:02,180 --> 00:16:03,820
+am Boden, was passiert.
+
+434
+00:16:04,200 --> 00:16:06,300
+Dann löst sich die Sperre von selbst.
+
+435
+00:16:08,133 --> 00:16:09,213
+Die Fähre steht.
+
+436
+00:16:09,453 --> 00:16:12,033
+Aber im Kontrollzentrum will jetzt jeder
+
+437
+00:16:12,033 --> 00:16:12,833
+wissen:
+
+438
+00:16:12,573 --> 00:16:14,353
+Was war mit dem Computer los?
+
+439
+00:16:15,400 --> 00:16:17,260
+Am Boden weiß es zunächst niemand.
+
+440
+00:16:17,660 --> 00:16:19,900
+Für die Computerspezialisten war dieser
+
+441
+00:16:19,900 --> 00:16:22,680
+Alarm etwas, das eigentlich gar nicht passieren
+
+442
+00:16:22,680 --> 00:16:23,480
+konnte.
+
+443
+00:16:23,380 --> 00:16:26,200
+Es dauert ungefähr einen Tag, bis die Antwort
+
+444
+00:16:26,200 --> 00:16:27,000
+kommt.
+
+445
+00:16:26,860 --> 00:16:29,160
+Sie kommt aus dem Labor, das den Computer
+
+446
+00:16:29,160 --> 00:16:29,960
+gebaut hat:
+
+447
+00:16:30,180 --> 00:16:32,160
+Dort finden die Hardware-Ingenieure den
+
+448
+00:16:32,160 --> 00:16:32,960
+Fehler.
+
+449
+00:16:33,433 --> 00:16:34,973
+Die Ursache ist ein Schalter.
+
+450
+00:16:35,293 --> 00:16:37,413
+Das Rendezvous-Radar der Mondfähre braucht
+
+451
+00:16:37,413 --> 00:16:39,293
+man eigentlich erst für den Rückflug zum
+
+452
+00:16:39,293 --> 00:16:40,093
+Mutterschiff.
+
+453
+00:16:40,113 --> 00:16:42,373
+Laut Checkliste steht sein Schalter beim
+
+454
+00:16:42,373 --> 00:16:44,953
+Landeanflug aber nicht auf Computer, sondern
+
+455
+00:16:44,953 --> 00:16:46,193
+in einer anderen Stellung.
+
+456
+00:16:47,000 --> 00:16:49,260
+Und da liegt ein Fehler, der längst bekannt
+
+457
+00:16:49,260 --> 00:16:50,060
+war.
+
+458
+00:16:50,040 --> 00:16:52,540
+Radar und Computer werden mit Wechselstrom
+
+459
+00:16:52,540 --> 00:16:54,220
+von 800 Hertz versorgt.
+
+460
+00:16:54,500 --> 00:16:56,900
+Beide Quellen haben die gleiche Frequenz.
+
+461
+00:16:57,160 --> 00:16:59,540
+Aber niemand hat festgelegt, dass sie auch
+
+462
+00:16:59,540 --> 00:17:00,820
+im gleichen Takt schwingen.
+
+463
+00:17:01,700 --> 00:17:04,160
+Bei Apollo 11 laufen sie gegeneinander.
+
+464
+00:17:04,420 --> 00:17:07,200
+Für den Computer sieht es so aus, als würde
+
+465
+00:17:07,200 --> 00:17:09,660
+sich die Radarantenne ununterbrochen bewegen.
+
+466
+00:17:09,840 --> 00:17:13,280
+Er bekommt bis zu 6400 Zählimpulse pro
+
+467
+00:17:13,280 --> 00:17:14,860
+Sekunde – pro Achse.
+
+468
+00:17:15,140 --> 00:17:17,300
+Für eine Antenne, die stillsteht.
+
+469
+00:17:18,200 --> 00:17:21,140
+Das frisst etwa 13 Prozent seiner Rechenzeit.
+
+470
+00:17:21,320 --> 00:17:23,380
+Für Arbeit, die keiner braucht.
+
+471
+00:17:23,720 --> 00:17:26,800
+Und genau diese 13 Prozent fehlen, als
+
+472
+00:17:26,800 --> 00:17:29,160
+im Landeanflug alle Rechnungen gleichzeitig
+
+473
+00:17:29,160 --> 00:17:29,960
+laufen.
+
+474
+00:17:30,633 --> 00:17:32,053
+Das Bitterste daran:
+
+475
+00:17:32,353 --> 00:17:33,933
+Das Problem war bekannt.
+
+476
+00:17:34,233 --> 00:17:36,973
+Bei Tests der allerersten Mondfähre ist
+
+477
+00:17:36,973 --> 00:17:37,953
+es schon aufgefallen.
+
+478
+00:17:38,113 --> 00:17:39,713
+Man hat es dokumentiert.
+
+479
+00:17:40,233 --> 00:17:41,473
+Behoben hat es niemand.
+
+480
+00:17:42,500 --> 00:17:43,400
+Wer war schuld?
+
+481
+00:17:43,680 --> 00:17:46,400
+Nach dem Flug gab es Streit darüber, ob
+
+482
+00:17:46,400 --> 00:17:48,440
+die Crew den Schalter falsch gestellt hat.
+
+483
+00:17:48,780 --> 00:17:51,560
+Im Apollo-Journal der NASA, das die Landung
+
+484
+00:17:51,560 --> 00:17:53,600
+später Sekunde für Sekunde kommentiert,
+
+485
+00:17:53,900 --> 00:17:54,700
+steht es anders.
+
+486
+00:17:55,040 --> 00:17:57,440
+Die Crew wurde genau so ausgebildet.
+
+487
+00:17:57,620 --> 00:17:59,620
+Auf Grundlage falscher Informationen.
+
+488
+00:18:00,800 --> 00:18:02,680
+Und noch eine Geschichte hält sich bis
+
+489
+00:18:02,680 --> 00:18:03,480
+heute.
+
+490
+00:18:03,540 --> 00:18:05,880
+Eagle sei mit nur noch wenigen Sekunden
+
+491
+00:18:05,880 --> 00:18:07,080
+Treibstoff gelandet.
+
+492
+00:18:07,360 --> 00:18:08,720
+Das stimmt so nicht.
+
+493
+00:18:09,000 --> 00:18:11,620
+Die dreißig Sekunden, die Duke ansagt,
+
+494
+00:18:12,040 --> 00:18:14,840
+zählen bis zu jener Grenze, ab der Armstrong
+
+495
+00:18:14,840 --> 00:18:17,000
+noch zwanzig Sekunden zum Landen hätte.
+
+496
+00:18:17,260 --> 00:18:19,420
+Die Auswertung nach dem Flug ergab:
+
+497
+00:18:19,640 --> 00:18:22,820
+Rund 350 Kilogramm Treibstoff waren übrig.
+
+498
+00:18:23,180 --> 00:18:26,400
+Genug für etwa 45 Sekunden, die Reserve
+
+499
+00:18:26,400 --> 00:18:27,960
+für einen Abbruch eingerechnet.
+
+500
+00:18:28,680 --> 00:18:29,480
+Knapp.
+
+501
+00:18:29,120 --> 00:18:31,340
+Aber nicht so knapp, wie es oft erzählt
+
+502
+00:18:31,340 --> 00:18:32,140
+wird.
+
+503
+00:18:33,400 --> 00:18:34,840
+Bleibt die Frage nach dem Go.
+
+504
+00:18:35,200 --> 00:18:38,040
+Hat Steve Bales die erste Mondlandung im
+
+505
+00:18:38,040 --> 00:18:39,060
+Alleingang gerettet?
+
+506
+00:18:40,100 --> 00:18:41,960
+Er selbst hat das nie so erzählt.
+
+507
+00:18:42,240 --> 00:18:43,820
+Später sagt er über Garman:
+
+508
+00:18:44,340 --> 00:18:46,440
+„Ehrlich gesagt hat Jack, der diese Dinge
+
+509
+00:18:46,440 --> 00:18:49,260
+auswendig kannte, schon ‚Das ist okay‘
+
+510
+00:18:49,260 --> 00:18:51,520
+gesagt, bevor ich mich überhaupt erinnern
+
+511
+00:18:51,520 --> 00:18:53,980
+konnte, zu welcher Gruppe der Alarm gehört.“
+
+512
+00:18:55,000 --> 00:18:57,460
+Und auch die Übung mit dem falschen Abbruch
+
+513
+00:18:57,460 --> 00:18:59,160
+hat die Landung nicht allein gerettet.
+
+514
+00:18:59,520 --> 00:19:01,620
+Richard Koos, der Chef der Simulation,
+
+515
+00:19:02,120 --> 00:19:03,960
+hält es sogar für einen Irrtum, das zu
+
+516
+00:19:03,960 --> 00:19:04,760
+glauben.
+
+517
+00:19:04,660 --> 00:19:06,720
+Armstrong wäre auch so weitergeflogen,
+
+518
+00:19:06,980 --> 00:19:08,840
+weil die Fähre sich gut anfühlte.
+
+519
+00:19:09,140 --> 00:19:10,680
+Was die Übung gebracht hat:
+
+520
+00:19:10,920 --> 00:19:13,180
+Am Boden wusste man, was der Alarm bedeutet.
+
+521
+00:19:13,540 --> 00:19:16,520
+Und Crew und Kontrollzentrum redeten nicht
+
+522
+00:19:16,520 --> 00:19:17,400
+aneinander vorbei.
+
+523
+00:19:18,400 --> 00:19:21,220
+Die Verantwortung für das Go trug trotzdem
+
+524
+00:19:21,220 --> 00:19:22,020
+Bales.
+
+525
+00:19:21,940 --> 00:19:24,560
+Hätte er Abbruch gesagt, hätte die Kette
+
+526
+00:19:24,560 --> 00:19:25,920
+diesen Ruf weitergegeben.
+
+527
+00:19:26,360 --> 00:19:28,140
+Garman meinte Jahrzehnte später:
+
+528
+00:19:28,680 --> 00:19:30,960
+Hätte Steve Abbruch gerufen, hätten sie
+
+529
+00:19:30,960 --> 00:19:32,540
+die Landung vielleicht abgebrochen.
+
+530
+00:19:32,800 --> 00:19:33,600
+Vielleicht.
+
+531
+00:19:33,660 --> 00:19:34,720
+Niemand weiß es.
+
+532
+00:19:35,600 --> 00:19:38,160
+Im Nebenraum lief an diesem Tag ein eigenes
+
+533
+00:19:38,160 --> 00:19:38,960
+Tonband mit.
+
+534
+00:19:39,100 --> 00:19:41,840
+Ein Vorgesetzter, Lynn Dunseith, hört es
+
+535
+00:19:41,840 --> 00:19:43,740
+sich nach der Landung an und sagt nur:
+
+536
+00:19:44,000 --> 00:19:44,900
+„Oh mein Gott.“
+
+537
+00:19:45,520 --> 00:19:48,060
+Garman glaubt, er wollte danach allen sagen,
+
+538
+00:19:48,340 --> 00:19:50,340
+dass das Go eine Teamleistung war.
+
+539
+00:19:52,300 --> 00:19:56,180
+13. August 1969, Los Angeles.
+
+540
+00:19:56,580 --> 00:19:59,260
+Ein Festessen für die Besatzung von Apollo
+
+541
+00:19:59,260 --> 00:20:02,660
+11. Präsident Richard Nixon verleiht Armstrong,
+
+542
+00:20:03,080 --> 00:20:05,680
+Aldrin und Collins die Freiheitsmedaille.
+
+543
+00:20:06,600 --> 00:20:08,820
+Dann holt er Steve Bales nach vorn, für
+
+544
+00:20:08,820 --> 00:20:10,620
+eine Auszeichnung an das ganze Team.
+
+545
+00:20:11,400 --> 00:20:13,960
+Stellvertretend, so Nixon, für 400.000
+
+546
+00:20:13,960 --> 00:20:14,760
+Menschen.
+
+547
+00:20:15,233 --> 00:20:18,353
+Nixon nennt ihn einen jungen Mann von 26
+
+548
+00:20:18,353 --> 00:20:19,153
+Jahren.
+
+549
+00:20:18,913 --> 00:20:20,933
+Und er sagt einen Satz über ihn.
+
+550
+00:20:21,113 --> 00:20:24,053
+Das sei der junge Mann, der „Go“ gesagt
+
+551
+00:20:24,053 --> 00:20:26,413
+hat – als die Computer verwirrt schienen
+
+552
+00:20:26,413 --> 00:20:29,753
+und er „Stopp“ oder „Warte“ hätte sagen
+
+553
+00:20:29,753 --> 00:20:30,553
+können.
+
+554
+00:20:31,600 --> 00:20:34,200
+Steve Bales bleibt bei der NASA und wird
+
+555
+00:20:34,200 --> 00:20:37,080
+später stellvertretender Leiter der Flugoperationen
+
+556
+00:20:37,080 --> 00:20:37,880
+in Houston.
+
+557
+00:20:38,260 --> 00:20:40,500
+Jack Garman steigt bei der NASA bis in
+
+558
+00:20:40,500 --> 00:20:41,640
+die Führungsebene auf.
+
+559
+00:20:42,120 --> 00:20:44,480
+Seine handgeschriebene Liste hat er aufgehoben.
+
+560
+00:20:45,200 --> 00:20:46,820
+2001 erzählt er:
+
+561
+00:20:47,240 --> 00:20:49,600
+Eine Kopie hat er noch immer, unter einer
+
+562
+00:20:49,600 --> 00:20:50,440
+Plastikfolie.
+
+563
+00:20:50,640 --> 00:20:54,100
+Er stirbt 2016, mit 72 Jahren.
+
+564
+00:20:54,100 --> 00:20:57,300
+Und Margaret Hamilton, deren Team die Software
+
+565
+00:20:57,300 --> 00:21:01,900
+gebaut hat, ist am 30. September 2026 gestorben,
+
+566
+00:21:02,040 --> 00:21:03,180
+mit 90 Jahren.
+
+567
+00:21:04,133 --> 00:21:06,153
+Wenn ihr das nächste Mal die Bilder von
+
+568
+00:21:06,153 --> 00:21:08,373
+Armstrongs ersten Schritten seht, dann
+
+569
+00:21:08,373 --> 00:21:10,313
+denkt an die zwölf Minuten davor.
+
+570
+00:21:10,573 --> 00:21:13,413
+An fünf Alarme, die an Bord niemand verstand.
+
+571
+00:21:13,773 --> 00:21:17,253
+An einen 26-Jährigen, der in einer Übung
+
+572
+00:21:17,253 --> 00:21:19,233
+kurz vorher falsch entschieden hatte.
+
+573
+00:21:19,233 --> 00:21:22,593
+Und an ein Blatt Papier, das dafür sorgte,
+
+574
+00:21:22,833 --> 00:21:24,613
+dass er es diesmal nicht tat.

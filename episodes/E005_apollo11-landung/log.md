@@ -100,3 +100,4 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T15:41:36 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153817/ch10.mp3 (1.4 MB): bản sao gửi người chấm (qc-voice_20261206-153817); bản gốc còn
 - 2026-12-06T15:41:36 prune.py: đã dọn 11 file, giải phóng 0.02 GB
 - 2026-12-06T15:41:46 giọng: khớp 98.3%, 5 nghi nặng, tạo 0 đoạn (0 ký tự)
+- 2026-12-06T15:45:58 sàn tư liệu thật riêng của tập (plan_lint.py): cả tập 65%, 6 phút đầu 65%, mỗi đoạn 6 phút sau 60% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-06: E005 Apollo 11 hạ sàn tư liệu thật xuống >65% vì không có tư liệu hợp pháp quay đúng lúc ở Houston

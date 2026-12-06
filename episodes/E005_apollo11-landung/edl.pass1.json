@@ -1,0 +1,4556 @@
+{
+ "_doc": "Kế hoạch cảnh (Pha 1). Trường của cảnh: core/remotion/src/types.ts và skill dung-tap; cú pháp mốc ở đầu core/scripts/timeline.py. Mốc 'at': '<đoạn>:<từ>[#n][+giây]' | '<đoạn>' | 'o01' | 'o01$' (hết tiếng gốc).",
+ "year": 1969,
+ "scenes": [
+  {
+   "at": "ch00_1",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1919,
+    1927
+   ],
+   "chpool": "ch00",
+   "year": 1969,
+   "id": "s001"
+  },
+  {
+   "at": "ch00_1+6.20",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2134,
+    2142
+   ],
+   "chpool": "ch00",
+   "year": 1969,
+   "id": "s002"
+  },
+  {
+   "at": "ch00_1+11.20",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1919,
+    1935
+   ],
+   "chpool": "ch00",
+   "year": 1969,
+   "id": "s003"
+  },
+  {
+   "at": "ch00_1+16.20",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2134,
+    2142
+   ],
+   "chpool": "ch00",
+   "year": 1969,
+   "id": "s004"
+  },
+  {
+   "at": "ch00_1+21.20",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1919,
+    1935
+   ],
+   "chpool": "ch00",
+   "year": 1969,
+   "id": "s005"
+  },
+  {
+   "at": "ch00_1+26.20",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2134,
+    2142
+   ],
+   "chpool": "ch00",
+   "year": 1969,
+   "id": "s006"
+  },
+  {
+   "at": "ch00_1+31.20",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1919,
+    1935
+   ],
+   "chpool": "ch00",
+   "year": 1969,
+   "id": "s007"
+  },
+  {
+   "at": "o01",
+   "kind": "clip",
+   "want": [
+    "F03",
+    700,
+    735
+   ],
+   "year": 1969,
+   "id": "s008"
+  },
+  {
+   "at": "ch00_2",
+   "kind": "clip",
+   "want": [
+    "F05",
+    0,
+    10
+   ],
+   "chpool": "ch00",
+   "year": 1969,
+   "id": "s009"
+  },
+  {
+   "at": "ch00_3",
+   "kind": "still",
+   "img": "I07",
+   "motion": "in",
+   "year": 1969,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.1
+   },
+   "id": "s010"
+  },
+  {
+   "at": "ch00_3+4.50",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch00",
+   "year": 1969,
+   "id": "s011"
+  },
+  {
+   "at": "ch00_3+9.50",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch00",
+   "year": 1969,
+   "id": "s012"
+  },
+  {
+   "at": "ch00_4",
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 700,
+      "y": 420,
+      "text": "1201  GO",
+      "at": "ch00_4+0.30",
+      "size": 48,
+      "font": "mono",
+      "color": "white",
+      "anchor": "start"
+     },
+     {
+      "tag": "text",
+      "x": 700,
+      "y": 520,
+      "text": "1202  GO",
+      "at": "ch00_4+0.80",
+      "size": 48,
+      "font": "mono",
+      "color": "white",
+      "anchor": "start"
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 320,
+      "x2": 1300,
+      "y2": 320,
+      "at": "ch00_4+0.00",
+      "color": "dim",
+      "width": 2
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 380,
+      "x2": 1300,
+      "y2": 380,
+      "at": "ch00_4+0.10",
+      "color": "dim",
+      "width": 2
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 440,
+      "x2": 1300,
+      "y2": 440,
+      "at": "ch00_4+0.20",
+      "color": "dim",
+      "width": 2
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 500,
+      "x2": 1300,
+      "y2": 500,
+      "at": "ch00_4+0.30",
+      "color": "dim",
+      "width": 2
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 560,
+      "x2": 1300,
+      "y2": 560,
+      "at": "ch00_4+0.40",
+      "color": "dim",
+      "width": 2
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 620,
+      "x2": 1300,
+      "y2": 620,
+      "at": "ch00_4+0.50",
+      "color": "dim",
+      "width": 2
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 680,
+      "x2": 1300,
+      "y2": 680,
+      "at": "ch00_4+0.60",
+      "color": "dim",
+      "width": 2
+     }
+    ]
+   },
+   "illus_method": "a",
+   "illus_reason": "Không có ảnh tờ danh sách của Garman (F31); tái hiện dạng đồ họa, không giả ảnh giấy thật",
+   "year": 1969,
+   "id": "s013"
+  },
+  {
+   "at": "ch00_4+10.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch00",
+   "year": 1969,
+   "id": "s014"
+  },
+  {
+   "at": "ch00_5",
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "camera": {
+     "from": {
+      "s": 1.0,
+      "tilt": 18
+     },
+     "to": {
+      "s": 1.12,
+      "x": -60,
+      "tilt": 8
+     }
+    },
+    "items": [
+     {
+      "tag": "path",
+      "d": "M0,860 C200,840 320,880 520,850 S860,830 1040,860 S1380,900 1520,840 C1600,820 1640,870 1700,900 L1760,880 C1800,860 1860,870 1920,860",
+      "at": "ch00_5+0.50",
+      "dur": 1.2,
+      "color": "dim",
+      "width": 4
+     },
+     {
+      "tag": "path",
+      "d": "M80,140 C520,170 980,300 1360,560 C1500,660 1600,760 1665,850",
+      "at": "ch00_5:zwölf",
+      "dur": 3.5,
+      "color": "ice",
+      "width": 5
+     },
+     {
+      "tag": "circle",
+      "x": 820,
+      "y": 250,
+      "r": 14,
+      "at": "ch00_5:Alarmen+0.00",
+      "color": "red",
+      "grow": true,
+      "width": 4
+     },
+     {
+      "tag": "circle",
+      "x": 900,
+      "y": 280,
+      "r": 14,
+      "at": "ch00_5:Alarmen+0.25",
+      "color": "red",
+      "grow": true,
+      "width": 4
+     },
+     {
+      "tag": "circle",
+      "x": 1330,
+      "y": 540,
+      "r": 14,
+      "at": "ch00_5:Alarmen+0.50",
+      "color": "red",
+      "grow": true,
+      "width": 4
+     },
+     {
+      "tag": "circle",
+      "x": 1390,
+      "y": 585,
+      "r": 14,
+      "at": "ch00_5:Alarmen+0.75",
+      "color": "red",
+      "grow": true,
+      "width": 4
+     },
+     {
+      "tag": "circle",
+      "x": 1420,
+      "y": 610,
+      "r": 14,
+      "at": "ch00_5:Alarmen+1.00",
+      "color": "red",
+      "grow": true,
+      "width": 4
+     },
+     {
+      "tag": "circle",
+      "x": 1560,
+      "y": 840,
+      "r": 55,
+      "at": "ch00_5:Felsbrocken",
+      "dashed": true,
+      "color": "white",
+      "width": 3
+     },
+     {
+      "tag": "text",
+      "x": 140,
+      "y": 120,
+      "text": "PDI",
+      "at": "ch00_5:zwölf",
+      "size": 26,
+      "font": "mono",
+      "color": "ice",
+      "anchor": "start"
+     },
+     {
+      "tag": "text",
+      "x": 860,
+      "y": 215,
+      "text": "1202",
+      "at": "ch00_5:Alarmen",
+      "size": 28,
+      "font": "mono",
+      "color": "red",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 1560,
+      "y": 770,
+      "text": "WEST CRATER",
+      "at": "ch00_5:Felsbrocken",
+      "size": 24,
+      "font": "mono",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 120,
+      "y": 910,
+      "text": "TREIBSTOFF",
+      "at": "ch00_5:Tankanzeige",
+      "size": 22,
+      "font": "mono",
+      "color": "ice",
+      "anchor": "start"
+     },
+     {
+      "tag": "rect",
+      "x": 120,
+      "y": 930,
+      "w": 360,
+      "h": 26,
+      "at": "ch00_5:Tankanzeige",
+      "color": "ice",
+      "width": 2
+     },
+     {
+      "tag": "rect",
+      "x": 122,
+      "y": 932,
+      "w": 28,
+      "h": 22,
+      "at": "ch00_5:Tankanzeige+0.6",
+      "color": "red",
+      "fill": "red",
+      "width": 0
+     }
+    ]
+   },
+   "illus_method": "a",
+   "illus_reason": "Không có hình toàn cảnh đường hạ cánh; sa bàn cho người xem biết 12 phút, 5 báo động, bãi đá và nhiên liệu trước khi kể chi tiết (luật sa bàn trước 2:00)",
+   "year": 1969,
+   "depth": true,
+   "id": "s015"
+  },
+  {
+   "at": "ch00_5+10.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch00",
+   "year": 1969,
+   "id": "s016"
+  },
+  {
+   "at": "ch00_5+13.85",
+   "kind": "clip",
+   "year": 1969,
+   "chpool": "ch00",
+   "id": "s017"
+  },
+  {
+   "at": "ch01_1",
+   "kind": "still",
+   "img": "I01",
+   "motion": "in",
+   "year": 1969,
+   "id": "s018"
+  },
+  {
+   "at": "ch01_1+4.50",
+   "kind": "clip",
+   "want": [
+    "F05",
+    0,
+    16
+   ],
+   "chpool": "ch01",
+   "year": 1969,
+   "id": "s019"
+  },
+  {
+   "at": "ch01_1+9.50",
+   "kind": "clip",
+   "want": [
+    "F05",
+    0,
+    16
+   ],
+   "chpool": "ch01",
+   "year": 1969,
+   "id": "s020"
+  },
+  {
+   "at": "ch01_2",
+   "kind": "still",
+   "img": "I09",
+   "motion": "in",
+   "year": 1969,
+   "id": "s021"
+  },
+  {
+   "at": "ch01_2+4.50",
+   "kind": "clip",
+   "want": [
+    "F05",
+    37,
+    47
+   ],
+   "chpool": "ch01",
+   "year": 1969,
+   "id": "s022"
+  },
+  {
+   "at": "ch01_2+9.50",
+   "kind": "clip",
+   "want": [
+    "F05",
+    37,
+    47
+   ],
+   "chpool": "ch01",
+   "year": 1969,
+   "id": "s023"
+  },
+  {
+   "at": "ch01_3",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch01",
+   "year": 1969,
+   "id": "s024"
+  },
+  {
+   "at": "ch01_3+5.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch01",
+   "year": 1969,
+   "id": "s025"
+  },
+  {
+   "at": "ch01_3+10.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch01",
+   "year": 1969,
+   "id": "s026"
+  },
+  {
+   "at": "ch01_3+15.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch01",
+   "year": 1969,
+   "id": "s027"
+  },
+  {
+   "at": "ch01_3+20.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch01",
+   "year": 1969,
+   "id": "s028"
+  },
+  {
+   "at": "ch01_4",
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "SƠ ĐỒ PHÒNG ĐIỀU KHIỂN VÀ CÁC",
+      "at": "ch01_4+0.30",
+      "size": 44,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): sơ đồ phòng điều khiển và các phòng hỗ trợ phía sau, đường thoại riêng",
+   "year": 1969,
+   "id": "s029"
+  },
+  {
+   "at": "ch01_4+10.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch01",
+   "year": 1969,
+   "id": "s030"
+  },
+  {
+   "at": "ch01_5",
+   "kind": "still",
+   "img": "I08",
+   "motion": "in",
+   "year": 1969,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.25
+   },
+   "id": "s031"
+  },
+  {
+   "at": "ch01_5+4.50",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch01",
+   "year": 1969,
+   "id": "s032"
+  },
+  {
+   "at": "ch01_6",
+   "kind": "still",
+   "img": "I11",
+   "motion": "in",
+   "year": 1969,
+   "id": "s033"
+  },
+  {
+   "at": "ch01_6+4.50",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch01",
+   "year": 1969,
+   "id": "s034"
+  },
+  {
+   "at": "ch01_6+9.50",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch01",
+   "year": 1969,
+   "id": "s035"
+  },
+  {
+   "at": "ch01_6+14.50",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch01",
+   "year": 1969,
+   "id": "s036"
+  },
+  {
+   "at": "ch01_6+19.50",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch01",
+   "year": 1969,
+   "id": "s037"
+  },
+  {
+   "at": "ch01_7",
+   "kind": "clip",
+   "want": [
+    "F05",
+    83,
+    89
+   ],
+   "chpool": "ch01",
+   "year": 1969,
+   "id": "s038"
+  },
+  {
+   "at": "ch02_1",
+   "kind": "clip",
+   "want": [
+    "F04",
+    863,
+    871
+   ],
+   "chpool": "ch02",
+   "year": 1969,
+   "id": "s039"
+  },
+  {
+   "at": "ch02_1+5.00",
+   "kind": "clip",
+   "want": [
+    "F05",
+    138,
+    158
+   ],
+   "chpool": "ch02",
+   "year": 1969,
+   "id": "s040"
+  },
+  {
+   "at": "ch02_1+10.00",
+   "kind": "clip",
+   "want": [
+    "F03",
+    389,
+    413
+   ],
+   "chpool": "ch02",
+   "year": 1969,
+   "id": "s041"
+  },
+  {
+   "at": "ch02_2",
+   "kind": "clip",
+   "want": [
+    "F03",
+    550,
+    573
+   ],
+   "chpool": "ch02",
+   "year": 1969,
+   "id": "s042"
+  },
+  {
+   "at": "ch02_2+5.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1807,
+    1823
+   ],
+   "chpool": "ch02",
+   "year": 1969,
+   "id": "s043"
+  },
+  {
+   "at": "ch02_2+10.00",
+   "kind": "clip",
+   "want": [
+    "F03",
+    550,
+    573
+   ],
+   "chpool": "ch02",
+   "year": 1969,
+   "id": "s044"
+  },
+  {
+   "at": "ch02_2+15.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1807,
+    1823
+   ],
+   "chpool": "ch02",
+   "year": 1969,
+   "id": "s045"
+  },
+  {
+   "at": "ch02_3",
+   "kind": "clip",
+   "want": [
+    "F04",
+    1210,
+    1216
+   ],
+   "chpool": "ch02",
+   "year": 1969,
+   "id": "s046"
+  },
+  {
+   "at": "ch02_3+5.00",
+   "kind": "clip",
+   "want": [
+    "F05",
+    112,
+    118
+   ],
+   "chpool": "ch02",
+   "year": 1969,
+   "id": "s047"
+  },
+  {
+   "at": "ch02_3+10.00",
+   "kind": "clip",
+   "want": [
+    "F04",
+    1210,
+    1216
+   ],
+   "chpool": "ch02",
+   "year": 1969,
+   "id": "s048"
+  },
+  {
+   "at": "ch02_4",
+   "kind": "clip",
+   "want": [
+    "F05",
+    89,
+    96
+   ],
+   "chpool": "ch02",
+   "year": 1969,
+   "id": "s049"
+  },
+  {
+   "at": "o10",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1754,
+    1790
+   ],
+   "year": 1969,
+   "id": "s050"
+  },
+  {
+   "at": "ch02_5",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1753,
+    1767
+   ],
+   "chpool": "ch02",
+   "year": 1969,
+   "id": "s051"
+  },
+  {
+   "at": "ch02_6",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1855,
+    1871
+   ],
+   "chpool": "ch02",
+   "year": 1969,
+   "id": "s052"
+  },
+  {
+   "at": "ch02_6+5.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1855,
+    1871
+   ],
+   "chpool": "ch02",
+   "year": 1969,
+   "id": "s053"
+  },
+  {
+   "at": "ch02_6+10.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1855,
+    1871
+   ],
+   "chpool": "ch02",
+   "year": 1969,
+   "id": "s054"
+  },
+  {
+   "at": "ch02_6+15.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1855,
+    1871
+   ],
+   "chpool": "ch02",
+   "year": 1969,
+   "id": "s055"
+  },
+  {
+   "at": "ch02_7",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1943,
+    1959
+   ],
+   "chpool": "ch02",
+   "year": 1969,
+   "id": "s056"
+  },
+  {
+   "at": "ch02_7+5.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1943,
+    1959
+   ],
+   "chpool": "ch02",
+   "year": 1969,
+   "id": "s057"
+  },
+  {
+   "at": "ch02_7+10.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1943,
+    1959
+   ],
+   "chpool": "ch02",
+   "year": 1969,
+   "id": "s058"
+  },
+  {
+   "at": "ch02_7+15.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1943,
+    1959
+   ],
+   "chpool": "ch02",
+   "year": 1969,
+   "id": "s059"
+  },
+  {
+   "at": "ch02_8",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2015,
+    2023
+   ],
+   "chpool": "ch02",
+   "year": 1969,
+   "id": "s060"
+  },
+  {
+   "at": "ch02_8+5.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2015,
+    2023
+   ],
+   "chpool": "ch02",
+   "year": 1969,
+   "id": "s061"
+  },
+  {
+   "at": "ch02_9",
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "DSKY SÁNG ĐÈN PROG, SỐ 1202",
+      "at": "ch02_9+0.30",
+      "size": 44,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): DSKY sáng đèn PROG, số 1202",
+   "year": 1969,
+   "id": "s062"
+  },
+  {
+   "at": "ch02_10",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2070,
+    2086
+   ],
+   "chpool": "ch02",
+   "year": 1969,
+   "id": "s063"
+  },
+  {
+   "at": "ch02_10+5.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2070,
+    2086
+   ],
+   "chpool": "ch02",
+   "year": 1969,
+   "id": "s064"
+  },
+  {
+   "at": "ch02_11",
+   "kind": "illus",
+   "illus": {
+    "method": "b",
+    "layers": [
+     {
+      "x": 0.135,
+      "y": 0.42,
+      "w": 0.14,
+      "depth": 1,
+      "img": "cut-garman"
+     },
+     {
+      "x": 0.345,
+      "y": 0.42,
+      "w": 0.14,
+      "depth": 1,
+      "img": "cut-bales"
+     },
+     {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.14,
+      "depth": 1,
+      "img": "cut-kranz"
+     },
+     {
+      "x": 0.76,
+      "y": 0.42,
+      "w": 0.14,
+      "depth": 1,
+      "img": "cut-duke"
+     }
+    ],
+    "items": [
+     {
+      "tag": "text",
+      "x": 260,
+      "y": 700,
+      "text": "GARMAN",
+      "at": "ch02_11+0.00",
+      "size": 34,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 660,
+      "y": 700,
+      "text": "BALES",
+      "at": "ch02_11+0.40",
+      "size": 34,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 1060,
+      "y": 700,
+      "text": "KRANZ",
+      "at": "ch02_11+0.80",
+      "size": 34,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 1460,
+      "y": 700,
+      "text": "DUKE",
+      "at": "ch02_11+1.20",
+      "size": 34,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "line",
+      "x1": 380,
+      "y1": 640,
+      "x2": 540,
+      "y2": 640,
+      "at": "ch02_11+0.50",
+      "color": "ice",
+      "width": 4
+     },
+     {
+      "tag": "line",
+      "x1": 780,
+      "y1": 640,
+      "x2": 940,
+      "y2": 640,
+      "at": "ch02_11+0.90",
+      "color": "ice",
+      "width": 4
+     },
+     {
+      "tag": "line",
+      "x1": 1180,
+      "y1": 640,
+      "x2": 1340,
+      "y2": 640,
+      "at": "ch02_11+1.30",
+      "color": "ice",
+      "width": 4
+     }
+    ]
+   },
+   "illus_method": "b",
+   "illus_reason": "Không có hình kênh thoại phòng sau; sơ đồ dùng ảnh thật tách lớp (I08, I07, I11, I17) cho chuỗi người truyền quyết định",
+   "year": 1969,
+   "id": "s065"
+  },
+  {
+   "at": "ch02_12",
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "CHUYỂN CẢNH HỒI TƯỞNG: LỊCH LÙI VỀ",
+      "at": "ch02_12+0.30",
+      "size": 44,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): chuyển cảnh hồi tưởng: lịch lùi về 5.7.1969",
+   "year": 1969,
+   "id": "s066"
+  },
+  {
+   "at": "ch03_1",
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "LỊCH 5.7.1969 16.7.1969, BUỒNG MÔ PHỎNG VÀ",
+      "at": "ch03_1+0.30",
+      "size": 44,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): lịch 5.7.1969 → 16.7.1969, buồng mô phỏng và phòng điều khiển",
+   "year": 1969,
+   "id": "s067"
+  },
+  {
+   "at": "ch03_1+10.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch03",
+   "year": 1969,
+   "id": "s068"
+  },
+  {
+   "at": "ch03_1+15.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch03",
+   "year": 1969,
+   "id": "s069"
+  },
+  {
+   "at": "ch03_1+20.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch03",
+   "year": 1969,
+   "id": "s070"
+  },
+  {
+   "at": "ch03_2",
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "SƠ ĐỒ BUỔI MÔ PHỎNG: BÀN SIMSUP",
+      "at": "ch03_2+0.30",
+      "size": 44,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): sơ đồ buổi mô phỏng: bàn SimSup (Koos) cài lỗi máy tính vào buồng mô phỏng LM",
+   "year": 1969,
+   "id": "s071"
+  },
+  {
+   "at": "ch03_2+10.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch03",
+   "year": 1969,
+   "id": "s072"
+  },
+  {
+   "at": "ch03_2+15.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch03",
+   "year": 1969,
+   "id": "s073"
+  },
+  {
+   "at": "ch03_3",
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "DSKY MÔ PHỎNG HIỆN BÁO ĐỘNG, TIẾNG",
+      "at": "ch03_3+0.30",
+      "size": 44,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): DSKY mô phỏng hiện báo động, tiếng hô \"Abbruch\"",
+   "year": 1969,
+   "id": "s074"
+  },
+  {
+   "at": "ch03_3+10.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch03",
+   "year": 1969,
+   "id": "s075"
+  },
+  {
+   "at": "ch03_4",
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "SƠ ĐỒ MÔ PHỎNG: LỆNH \"ABBRUCH\", QUỸ",
+      "at": "ch03_4+0.30",
+      "size": 44,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): sơ đồ mô phỏng: lệnh \"Abbruch\", quỹ đạo hạ cánh bị cắt",
+   "year": 1969,
+   "id": "s076"
+  },
+  {
+   "at": "ch03_5",
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "HAI MÀN HÌNH MÁY TÍNH CHÍNH VÀ",
+      "at": "ch03_5+0.30",
+      "size": 44,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): hai màn hình máy tính chính và máy dự phòng cùng số liệu bình thường, chỉ đèn báo động sáng",
+   "year": 1969,
+   "id": "s077"
+  },
+  {
+   "at": "ch03_6",
+   "kind": "clip",
+   "want": [
+    "F05",
+    10,
+    16
+   ],
+   "chpool": "ch03",
+   "year": 1969,
+   "stand_in": "phòng điều khiển Houston thời Apollo (không gán buổi mô phỏng)",
+   "id": "s078"
+  },
+  {
+   "at": "ch03_6+5.00",
+   "kind": "clip",
+   "want": [
+    "F05",
+    10,
+    16
+   ],
+   "chpool": "ch03",
+   "year": 1969,
+   "stand_in": "phòng điều khiển Houston thời Apollo (không gán buổi mô phỏng)",
+   "id": "s079"
+  },
+  {
+   "at": "ch03_6+10.00",
+   "kind": "clip",
+   "want": [
+    "F05",
+    10,
+    16
+   ],
+   "chpool": "ch03",
+   "year": 1969,
+   "stand_in": "phòng điều khiển Houston thời Apollo (không gán buổi mô phỏng)",
+   "id": "s080"
+  },
+  {
+   "at": "ch03_7",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch03",
+   "year": 1969,
+   "id": "s081"
+  },
+  {
+   "at": "ch03_7+5.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch03",
+   "year": 1969,
+   "id": "s082"
+  },
+  {
+   "at": "ch03_8",
+   "kind": "still",
+   "img": "I12",
+   "motion": "in",
+   "year": 1969,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.15
+   },
+   "stand_in": "Gene Kranz tại bàn (ảnh 1965), lời không gán ngày",
+   "id": "s083"
+  },
+  {
+   "at": "ch03_8+4.50",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch03",
+   "year": 1969,
+   "id": "s084"
+  },
+  {
+   "at": "ch03_9",
+   "kind": "clip",
+   "want": [
+    "F05",
+    76,
+    83
+   ],
+   "chpool": "ch03",
+   "year": 1969,
+   "stand_in": "điều phối viên Houston với giấy tờ (không phải lúc soạn danh sách)",
+   "id": "s085"
+  },
+  {
+   "at": "ch03_9+5.00",
+   "kind": "clip",
+   "want": [
+    "F05",
+    76,
+    83
+   ],
+   "chpool": "ch03",
+   "year": 1969,
+   "stand_in": "điều phối viên Houston với giấy tờ (không phải lúc soạn danh sách)",
+   "id": "s086"
+  },
+  {
+   "at": "ch03_9+10.00",
+   "kind": "clip",
+   "want": [
+    "F05",
+    76,
+    83
+   ],
+   "chpool": "ch03",
+   "year": 1969,
+   "stand_in": "điều phối viên Houston với giấy tờ (không phải lúc soạn danh sách)",
+   "id": "s087"
+  },
+  {
+   "at": "ch03_10",
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 700,
+      "y": 420,
+      "text": "1201  GO",
+      "at": "ch03_10+0.30",
+      "size": 48,
+      "font": "mono",
+      "color": "white",
+      "anchor": "start"
+     },
+     {
+      "tag": "text",
+      "x": 700,
+      "y": 520,
+      "text": "1202  GO",
+      "at": "ch03_10+0.80",
+      "size": 48,
+      "font": "mono",
+      "color": "white",
+      "anchor": "start"
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 320,
+      "x2": 1300,
+      "y2": 320,
+      "at": "ch03_10+0.00",
+      "color": "dim",
+      "width": 2
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 380,
+      "x2": 1300,
+      "y2": 380,
+      "at": "ch03_10+0.10",
+      "color": "dim",
+      "width": 2
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 440,
+      "x2": 1300,
+      "y2": 440,
+      "at": "ch03_10+0.20",
+      "color": "dim",
+      "width": 2
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 500,
+      "x2": 1300,
+      "y2": 500,
+      "at": "ch03_10+0.30",
+      "color": "dim",
+      "width": 2
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 560,
+      "x2": 1300,
+      "y2": 560,
+      "at": "ch03_10+0.40",
+      "color": "dim",
+      "width": 2
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 620,
+      "x2": 1300,
+      "y2": 620,
+      "at": "ch03_10+0.50",
+      "color": "dim",
+      "width": 2
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 680,
+      "x2": 1300,
+      "y2": 680,
+      "at": "ch03_10+0.60",
+      "color": "dim",
+      "width": 2
+     }
+    ]
+   },
+   "illus_method": "a",
+   "illus_reason": "Không có ảnh tờ danh sách của Garman (F31); tái hiện dạng đồ họa, không giả ảnh giấy thật",
+   "year": 1969,
+   "id": "s088"
+  },
+  {
+   "at": "ch04_1",
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 700,
+      "y": 420,
+      "text": "1201  GO",
+      "at": "ch04_1+0.30",
+      "size": 48,
+      "font": "mono",
+      "color": "white",
+      "anchor": "start"
+     },
+     {
+      "tag": "text",
+      "x": 700,
+      "y": 520,
+      "text": "1202  GO",
+      "at": "ch04_1+0.80",
+      "size": 48,
+      "font": "mono",
+      "color": "white",
+      "anchor": "start"
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 320,
+      "x2": 1300,
+      "y2": 320,
+      "at": "ch04_1+0.00",
+      "color": "dim",
+      "width": 2
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 380,
+      "x2": 1300,
+      "y2": 380,
+      "at": "ch04_1+0.10",
+      "color": "dim",
+      "width": 2
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 440,
+      "x2": 1300,
+      "y2": 440,
+      "at": "ch04_1+0.20",
+      "color": "dim",
+      "width": 2
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 500,
+      "x2": 1300,
+      "y2": 500,
+      "at": "ch04_1+0.30",
+      "color": "dim",
+      "width": 2
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 560,
+      "x2": 1300,
+      "y2": 560,
+      "at": "ch04_1+0.40",
+      "color": "dim",
+      "width": 2
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 620,
+      "x2": 1300,
+      "y2": 620,
+      "at": "ch04_1+0.50",
+      "color": "dim",
+      "width": 2
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 680,
+      "x2": 1300,
+      "y2": 680,
+      "at": "ch04_1+0.60",
+      "color": "dim",
+      "width": 2
+     }
+    ]
+   },
+   "illus_method": "a",
+   "illus_reason": "Không có ảnh tờ danh sách của Garman (F31); tái hiện dạng đồ họa, không giả ảnh giấy thật",
+   "year": 1969,
+   "id": "s089"
+  },
+  {
+   "at": "ch04_2",
+   "kind": "still",
+   "img": "I13",
+   "motion": "in",
+   "year": 1969,
+   "stand_in": "DSKY Apollo (I13 chụp 1972, lời không gán ngày)",
+   "id": "s090"
+  },
+  {
+   "at": "ch04_2+4.50",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch04",
+   "year": 1969,
+   "id": "s091"
+  },
+  {
+   "at": "ch04_2+9.50",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch04",
+   "year": 1969,
+   "id": "s092"
+  },
+  {
+   "at": "ch04_3",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2126,
+    2134
+   ],
+   "chpool": "ch04",
+   "year": 1969,
+   "id": "s093"
+  },
+  {
+   "at": "ch04_3+5.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2126,
+    2134
+   ],
+   "chpool": "ch04",
+   "year": 1969,
+   "id": "s094"
+  },
+  {
+   "at": "ch04_3+10.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2126,
+    2134
+   ],
+   "chpool": "ch04",
+   "year": 1969,
+   "id": "s095"
+  },
+  {
+   "at": "ch04_4",
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "rect",
+      "x": 360,
+      "y": 520,
+      "w": 140,
+      "h": 200,
+      "at": "ch04_4:Für",
+      "color": "ice",
+      "width": 3
+     },
+     {
+      "tag": "rect",
+      "x": 530,
+      "y": 520,
+      "w": 140,
+      "h": 200,
+      "at": "ch04_4:Für",
+      "color": "ice",
+      "width": 3
+     },
+     {
+      "tag": "rect",
+      "x": 700,
+      "y": 520,
+      "w": 140,
+      "h": 200,
+      "at": "ch04_4:Für",
+      "color": "ice",
+      "width": 3
+     },
+     {
+      "tag": "rect",
+      "x": 870,
+      "y": 520,
+      "w": 140,
+      "h": 200,
+      "at": "ch04_4:Für",
+      "color": "ice",
+      "width": 3
+     },
+     {
+      "tag": "rect",
+      "x": 1040,
+      "y": 520,
+      "w": 140,
+      "h": 200,
+      "at": "ch04_4:Für",
+      "color": "ice",
+      "width": 3
+     },
+     {
+      "tag": "rect",
+      "x": 1210,
+      "y": 520,
+      "w": 140,
+      "h": 200,
+      "at": "ch04_4:Für",
+      "color": "ice",
+      "width": 3
+     },
+     {
+      "tag": "rect",
+      "x": 1380,
+      "y": 520,
+      "w": 140,
+      "h": 200,
+      "at": "ch04_4:Für",
+      "color": "ice",
+      "width": 3
+     },
+     {
+      "tag": "rect",
+      "x": 372,
+      "y": 532,
+      "w": 116,
+      "h": 176,
+      "at": "ch04_4:Aufträge+0.0",
+      "color": "ice",
+      "fill": "ice",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 542,
+      "y": 532,
+      "w": 116,
+      "h": 176,
+      "at": "ch04_4:Aufträge+0.3",
+      "color": "ice",
+      "fill": "ice",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 712,
+      "y": 532,
+      "w": 116,
+      "h": 176,
+      "at": "ch04_4:Aufträge+0.6",
+      "color": "ice",
+      "fill": "ice",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 882,
+      "y": 532,
+      "w": 116,
+      "h": 176,
+      "at": "ch04_4:Aufträge+0.9",
+      "color": "ice",
+      "fill": "ice",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 1052,
+      "y": 532,
+      "w": 116,
+      "h": 176,
+      "at": "ch04_4:Aufträge+1.2",
+      "color": "ice",
+      "fill": "ice",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 1222,
+      "y": 532,
+      "w": 116,
+      "h": 176,
+      "at": "ch04_4:Aufträge+1.5",
+      "color": "ice",
+      "fill": "ice",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 1392,
+      "y": 532,
+      "w": 116,
+      "h": 176,
+      "at": "ch04_4:Aufträge+1.8",
+      "color": "ice",
+      "fill": "ice",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 372,
+      "y": 532,
+      "w": 116,
+      "h": 176,
+      "at": "ch04_4+4.70",
+      "color": "white",
+      "fill": "white",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 542,
+      "y": 532,
+      "w": 116,
+      "h": 176,
+      "at": "ch04_4+5.40",
+      "color": "white",
+      "fill": "white",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 712,
+      "y": 532,
+      "w": 116,
+      "h": 176,
+      "at": "ch04_4+0.50",
+      "color": "white",
+      "fill": "white",
+      "width": 0
+     },
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 820,
+      "text": "KEIN FACH FREI",
+      "at": "ch04_4:Zwölfhundertzwei",
+      "size": 40,
+      "font": "mono",
+      "color": "red",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 440,
+      "text": "NEUSTART",
+      "at": "ch04_4+1.90",
+      "size": 40,
+      "font": "mono",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ]
+   },
+   "illus_method": "a",
+   "illus_reason": "So sánh đời thường cho core set/1202 (F19); không có hình bộ nhớ AGC",
+   "year": 1969,
+   "id": "s096"
+  },
+  {
+   "at": "ch04_4+10.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch04",
+   "year": 1969,
+   "id": "s097"
+  },
+  {
+   "at": "ch04_4+15.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch04",
+   "year": 1969,
+   "id": "s098"
+  },
+  {
+   "at": "ch04_5",
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "rect",
+      "x": 360,
+      "y": 520,
+      "w": 140,
+      "h": 200,
+      "at": "ch04_5+0.50",
+      "color": "ice",
+      "width": 3
+     },
+     {
+      "tag": "rect",
+      "x": 530,
+      "y": 520,
+      "w": 140,
+      "h": 200,
+      "at": "ch04_5+1.20",
+      "color": "ice",
+      "width": 3
+     },
+     {
+      "tag": "rect",
+      "x": 700,
+      "y": 520,
+      "w": 140,
+      "h": 200,
+      "at": "ch04_5+1.90",
+      "color": "ice",
+      "width": 3
+     },
+     {
+      "tag": "rect",
+      "x": 870,
+      "y": 520,
+      "w": 140,
+      "h": 200,
+      "at": "ch04_5+2.60",
+      "color": "ice",
+      "width": 3
+     },
+     {
+      "tag": "rect",
+      "x": 1040,
+      "y": 520,
+      "w": 140,
+      "h": 200,
+      "at": "ch04_5+3.30",
+      "color": "ice",
+      "width": 3
+     },
+     {
+      "tag": "rect",
+      "x": 1210,
+      "y": 520,
+      "w": 140,
+      "h": 200,
+      "at": "ch04_5+4.00",
+      "color": "ice",
+      "width": 3
+     },
+     {
+      "tag": "rect",
+      "x": 1380,
+      "y": 520,
+      "w": 140,
+      "h": 200,
+      "at": "ch04_5+4.70",
+      "color": "ice",
+      "width": 3
+     },
+     {
+      "tag": "rect",
+      "x": 372,
+      "y": 532,
+      "w": 116,
+      "h": 176,
+      "at": "ch04_5+5.40",
+      "color": "ice",
+      "fill": "ice",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 542,
+      "y": 532,
+      "w": 116,
+      "h": 176,
+      "at": "ch04_5+0.50",
+      "color": "ice",
+      "fill": "ice",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 712,
+      "y": 532,
+      "w": 116,
+      "h": 176,
+      "at": "ch04_5+1.20",
+      "color": "ice",
+      "fill": "ice",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 882,
+      "y": 532,
+      "w": 116,
+      "h": 176,
+      "at": "ch04_5+1.90",
+      "color": "ice",
+      "fill": "ice",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 1052,
+      "y": 532,
+      "w": 116,
+      "h": 176,
+      "at": "ch04_5+2.60",
+      "color": "ice",
+      "fill": "ice",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 1222,
+      "y": 532,
+      "w": 116,
+      "h": 176,
+      "at": "ch04_5+3.30",
+      "color": "ice",
+      "fill": "ice",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 1392,
+      "y": 532,
+      "w": 116,
+      "h": 176,
+      "at": "ch04_5+4.00",
+      "color": "ice",
+      "fill": "ice",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 372,
+      "y": 532,
+      "w": 116,
+      "h": 176,
+      "at": "ch04_5:wichtigen+0.0",
+      "color": "white",
+      "fill": "white",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 542,
+      "y": 532,
+      "w": 116,
+      "h": 176,
+      "at": "ch04_5:wichtigen+0.3",
+      "color": "white",
+      "fill": "white",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 712,
+      "y": 532,
+      "w": 116,
+      "h": 176,
+      "at": "ch04_5:wichtigen+0.6",
+      "color": "white",
+      "fill": "white",
+      "width": 0
+     },
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 820,
+      "text": "KEIN FACH FREI",
+      "at": "ch04_5+1.20",
+      "size": 40,
+      "font": "mono",
+      "color": "red",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 440,
+      "text": "NEUSTART",
+      "at": "ch04_5:startet",
+      "size": 40,
+      "font": "mono",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ]
+   },
+   "illus_method": "a",
+   "illus_reason": "So sánh đời thường cho core set/1202 (F19); không có hình bộ nhớ AGC",
+   "year": 1969,
+   "id": "s099"
+  },
+  {
+   "at": "ch04_5+10.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch04",
+   "year": 1969,
+   "id": "s100"
+  },
+  {
+   "at": "ch04_6",
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "SƠ ĐỒ ƯU TIÊN TÁC VỤ ,",
+      "at": "ch04_6+0.30",
+      "size": 44,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): sơ đồ ưu tiên tác vụ (không ảnh người), dòng chữ tên nhóm phần mềm",
+   "year": 1969,
+   "id": "s101"
+  },
+  {
+   "at": "ch04_7",
+   "kind": "illus",
+   "illus": {
+    "method": "b",
+    "layers": [
+     {
+      "x": 0.135,
+      "y": 0.42,
+      "w": 0.14,
+      "depth": 1,
+      "img": "cut-garman"
+     },
+     {
+      "x": 0.345,
+      "y": 0.42,
+      "w": 0.14,
+      "depth": 1,
+      "img": "cut-bales"
+     },
+     {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.14,
+      "depth": 1,
+      "img": "cut-kranz"
+     },
+     {
+      "x": 0.76,
+      "y": 0.42,
+      "w": 0.14,
+      "depth": 1,
+      "img": "cut-duke"
+     }
+    ],
+    "items": [
+     {
+      "tag": "text",
+      "x": 260,
+      "y": 700,
+      "text": "GARMAN",
+      "at": "ch04_7+0.00",
+      "size": 34,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 660,
+      "y": 700,
+      "text": "BALES",
+      "at": "ch04_7+0.40",
+      "size": 34,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 1060,
+      "y": 700,
+      "text": "KRANZ",
+      "at": "ch04_7+0.80",
+      "size": 34,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 1460,
+      "y": 700,
+      "text": "DUKE",
+      "at": "ch04_7+1.20",
+      "size": 34,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "line",
+      "x1": 380,
+      "y1": 640,
+      "x2": 540,
+      "y2": 640,
+      "at": "ch04_7+0.50",
+      "color": "ice",
+      "width": 4
+     },
+     {
+      "tag": "line",
+      "x1": 780,
+      "y1": 640,
+      "x2": 940,
+      "y2": 640,
+      "at": "ch04_7+0.90",
+      "color": "ice",
+      "width": 4
+     },
+     {
+      "tag": "line",
+      "x1": 1180,
+      "y1": 640,
+      "x2": 1340,
+      "y2": 640,
+      "at": "ch04_7+1.30",
+      "color": "ice",
+      "width": 4
+     }
+    ]
+   },
+   "illus_method": "b",
+   "illus_reason": "Không có hình kênh thoại phòng sau; sơ đồ dùng ảnh thật tách lớp (I08, I07, I11, I17) cho chuỗi người truyền quyết định",
+   "year": 1969,
+   "id": "s102"
+  },
+  {
+   "at": "ch04_8",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1767,
+    1783
+   ],
+   "chpool": "ch04",
+   "year": 1969,
+   "id": "s103"
+  },
+  {
+   "at": "ch04_8+5.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1767,
+    1783
+   ],
+   "chpool": "ch04",
+   "year": 1969,
+   "id": "s104"
+  },
+  {
+   "at": "ch04_9",
+   "kind": "illus",
+   "illus": {
+    "method": "b",
+    "layers": [
+     {
+      "x": 0.135,
+      "y": 0.42,
+      "w": 0.14,
+      "depth": 1,
+      "img": "cut-garman"
+     },
+     {
+      "x": 0.345,
+      "y": 0.42,
+      "w": 0.14,
+      "depth": 1,
+      "img": "cut-bales"
+     },
+     {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.14,
+      "depth": 1,
+      "img": "cut-kranz"
+     },
+     {
+      "x": 0.76,
+      "y": 0.42,
+      "w": 0.14,
+      "depth": 1,
+      "img": "cut-duke"
+     }
+    ],
+    "items": [
+     {
+      "tag": "text",
+      "x": 260,
+      "y": 700,
+      "text": "GARMAN",
+      "at": "ch04_9+0.00",
+      "size": 34,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 660,
+      "y": 700,
+      "text": "BALES",
+      "at": "ch04_9+0.40",
+      "size": 34,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 1060,
+      "y": 700,
+      "text": "KRANZ",
+      "at": "ch04_9+0.80",
+      "size": 34,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 1460,
+      "y": 700,
+      "text": "DUKE",
+      "at": "ch04_9+1.20",
+      "size": 34,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "line",
+      "x1": 380,
+      "y1": 640,
+      "x2": 540,
+      "y2": 640,
+      "at": "ch04_9+0.50",
+      "color": "ice",
+      "width": 4
+     },
+     {
+      "tag": "line",
+      "x1": 780,
+      "y1": 640,
+      "x2": 940,
+      "y2": 640,
+      "at": "ch04_9+0.90",
+      "color": "ice",
+      "width": 4
+     },
+     {
+      "tag": "line",
+      "x1": 1180,
+      "y1": 640,
+      "x2": 1340,
+      "y2": 640,
+      "at": "ch04_9+1.30",
+      "color": "ice",
+      "width": 4
+     }
+    ]
+   },
+   "illus_method": "b",
+   "illus_reason": "Không có hình kênh thoại phòng sau; sơ đồ dùng ảnh thật tách lớp (I08, I07, I11, I17) cho chuỗi người truyền quyết định",
+   "year": 1969,
+   "id": "s105"
+  },
+  {
+   "at": "o02",
+   "kind": "still",
+   "img": "I17",
+   "motion": "in",
+   "speaker_shot": true,
+   "anchor": {
+    "x": 0.35,
+    "y": 0.15
+   },
+   "year": 1969,
+   "id": "s106"
+  },
+  {
+   "at": "ch04_10",
+   "kind": "clip",
+   "want": [
+    "F05",
+    96,
+    105
+   ],
+   "chpool": "ch04",
+   "year": 1969,
+   "id": "s107"
+  },
+  {
+   "at": "ch04_11",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2102,
+    2110
+   ],
+   "chpool": "ch04",
+   "year": 1969,
+   "id": "s108"
+  },
+  {
+   "at": "o03",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2094,
+    2118
+   ],
+   "year": 1969,
+   "id": "s109"
+  },
+  {
+   "at": "ch04_12",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2110,
+    2118
+   ],
+   "chpool": "ch04",
+   "year": 1969,
+   "id": "s110"
+  },
+  {
+   "at": "ch04_12+5.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2110,
+    2118
+   ],
+   "chpool": "ch04",
+   "year": 1969,
+   "id": "s111"
+  },
+  {
+   "at": "ch05_1",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1839,
+    1855
+   ],
+   "chpool": "ch05",
+   "year": 1969,
+   "id": "s112"
+  },
+  {
+   "at": "ch05_1+5.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1839,
+    1855
+   ],
+   "chpool": "ch05",
+   "year": 1969,
+   "id": "s113"
+  },
+  {
+   "at": "ch05_2",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2094,
+    2102
+   ],
+   "chpool": "ch05",
+   "year": 1969,
+   "id": "s114"
+  },
+  {
+   "at": "ch05_2+5.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2094,
+    2102
+   ],
+   "chpool": "ch05",
+   "year": 1969,
+   "id": "s115"
+  },
+  {
+   "at": "ch05_2+10.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2094,
+    2102
+   ],
+   "chpool": "ch05",
+   "year": 1969,
+   "id": "s116"
+  },
+  {
+   "at": "ch05_3",
+   "kind": "clip",
+   "want": [
+    "F03",
+    665,
+    681
+   ],
+   "chpool": "ch05",
+   "year": 1969,
+   "id": "s117"
+  },
+  {
+   "at": "ch05_3+5.00",
+   "kind": "clip",
+   "want": [
+    "F03",
+    665,
+    681
+   ],
+   "chpool": "ch05",
+   "year": 1969,
+   "id": "s118"
+  },
+  {
+   "at": "ch05_3+10.00",
+   "kind": "clip",
+   "want": [
+    "F03",
+    665,
+    681
+   ],
+   "chpool": "ch05",
+   "year": 1969,
+   "id": "s119"
+  },
+  {
+   "at": "ch05_4",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch05",
+   "year": 1969,
+   "id": "s120"
+  },
+  {
+   "at": "ch05_4+5.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch05",
+   "year": 1969,
+   "id": "s121"
+  },
+  {
+   "at": "ch05_5",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2142,
+    2150
+   ],
+   "chpool": "ch05",
+   "year": 1969,
+   "id": "s122"
+  },
+  {
+   "at": "ch05_5+5.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2142,
+    2150
+   ],
+   "chpool": "ch05",
+   "year": 1969,
+   "id": "s123"
+  },
+  {
+   "at": "ch05_6",
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 700,
+      "y": 420,
+      "text": "1201  GO",
+      "at": "ch05_6+0.30",
+      "size": 48,
+      "font": "mono",
+      "color": "white",
+      "anchor": "start"
+     },
+     {
+      "tag": "text",
+      "x": 700,
+      "y": 520,
+      "text": "1202  GO",
+      "at": "ch05_6+0.80",
+      "size": 48,
+      "font": "mono",
+      "color": "white",
+      "anchor": "start"
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 320,
+      "x2": 1300,
+      "y2": 320,
+      "at": "ch05_6+0.00",
+      "color": "dim",
+      "width": 2
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 380,
+      "x2": 1300,
+      "y2": 380,
+      "at": "ch05_6+0.10",
+      "color": "dim",
+      "width": 2
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 440,
+      "x2": 1300,
+      "y2": 440,
+      "at": "ch05_6+0.20",
+      "color": "dim",
+      "width": 2
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 500,
+      "x2": 1300,
+      "y2": 500,
+      "at": "ch05_6+0.30",
+      "color": "dim",
+      "width": 2
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 560,
+      "x2": 1300,
+      "y2": 560,
+      "at": "ch05_6+0.40",
+      "color": "dim",
+      "width": 2
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 620,
+      "x2": 1300,
+      "y2": 620,
+      "at": "ch05_6+0.50",
+      "color": "dim",
+      "width": 2
+     },
+     {
+      "tag": "line",
+      "x1": 640,
+      "y1": 680,
+      "x2": 1300,
+      "y2": 680,
+      "at": "ch05_6+0.60",
+      "color": "dim",
+      "width": 2
+     }
+    ]
+   },
+   "illus_method": "a",
+   "illus_reason": "Không có ảnh tờ danh sách của Garman (F31); tái hiện dạng đồ họa, không giả ảnh giấy thật",
+   "year": 1969,
+   "id": "s124"
+  },
+  {
+   "at": "ch05_6+10.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch05",
+   "year": 1969,
+   "id": "s125"
+  },
+  {
+   "at": "ch05_7",
+   "kind": "illus",
+   "illus": {
+    "method": "b",
+    "layers": [
+     {
+      "x": 0.135,
+      "y": 0.42,
+      "w": 0.14,
+      "depth": 1,
+      "img": "cut-garman"
+     },
+     {
+      "x": 0.345,
+      "y": 0.42,
+      "w": 0.14,
+      "depth": 1,
+      "img": "cut-bales"
+     },
+     {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.14,
+      "depth": 1,
+      "img": "cut-kranz"
+     },
+     {
+      "x": 0.76,
+      "y": 0.42,
+      "w": 0.14,
+      "depth": 1,
+      "img": "cut-duke"
+     }
+    ],
+    "items": [
+     {
+      "tag": "text",
+      "x": 260,
+      "y": 700,
+      "text": "GARMAN",
+      "at": "ch05_7+0.00",
+      "size": 34,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 660,
+      "y": 700,
+      "text": "BALES",
+      "at": "ch05_7+0.40",
+      "size": 34,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 1060,
+      "y": 700,
+      "text": "KRANZ",
+      "at": "ch05_7+0.80",
+      "size": 34,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 1460,
+      "y": 700,
+      "text": "DUKE",
+      "at": "ch05_7+1.20",
+      "size": 34,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "line",
+      "x1": 380,
+      "y1": 640,
+      "x2": 540,
+      "y2": 640,
+      "at": "ch05_7+0.50",
+      "color": "ice",
+      "width": 4
+     },
+     {
+      "tag": "line",
+      "x1": 780,
+      "y1": 640,
+      "x2": 940,
+      "y2": 640,
+      "at": "ch05_7+0.90",
+      "color": "ice",
+      "width": 4
+     },
+     {
+      "tag": "line",
+      "x1": 1180,
+      "y1": 640,
+      "x2": 1340,
+      "y2": 640,
+      "at": "ch05_7+1.30",
+      "color": "ice",
+      "width": 4
+     }
+    ]
+   },
+   "illus_method": "b",
+   "illus_reason": "Không có hình kênh thoại phòng sau; sơ đồ dùng ảnh thật tách lớp (I08, I07, I11, I17) cho chuỗi người truyền quyết định",
+   "year": 1969,
+   "id": "s126"
+  },
+  {
+   "at": "o04",
+   "kind": "clip",
+   "want": [
+    "F03",
+    735,
+    765
+   ],
+   "year": 1969,
+   "id": "s127"
+  },
+  {
+   "at": "o04+4.78",
+   "kind": "clip",
+   "year": 1969,
+   "chpool": "ch04",
+   "id": "s128"
+  },
+  {
+   "at": "ch05_8",
+   "kind": "illus",
+   "illus": {
+    "method": "b",
+    "layers": [
+     {
+      "x": 0.135,
+      "y": 0.42,
+      "w": 0.14,
+      "depth": 1,
+      "img": "cut-garman"
+     },
+     {
+      "x": 0.345,
+      "y": 0.42,
+      "w": 0.14,
+      "depth": 1,
+      "img": "cut-bales"
+     },
+     {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.14,
+      "depth": 1,
+      "img": "cut-kranz"
+     },
+     {
+      "x": 0.76,
+      "y": 0.42,
+      "w": 0.14,
+      "depth": 1,
+      "img": "cut-duke"
+     }
+    ],
+    "items": [
+     {
+      "tag": "text",
+      "x": 260,
+      "y": 700,
+      "text": "GARMAN",
+      "at": "ch05_8+0.00",
+      "size": 34,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 660,
+      "y": 700,
+      "text": "BALES",
+      "at": "ch05_8+0.40",
+      "size": 34,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 1060,
+      "y": 700,
+      "text": "KRANZ",
+      "at": "ch05_8+0.80",
+      "size": 34,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 1460,
+      "y": 700,
+      "text": "DUKE",
+      "at": "ch05_8+1.20",
+      "size": 34,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "line",
+      "x1": 380,
+      "y1": 640,
+      "x2": 540,
+      "y2": 640,
+      "at": "ch05_8+0.50",
+      "color": "ice",
+      "width": 4
+     },
+     {
+      "tag": "line",
+      "x1": 780,
+      "y1": 640,
+      "x2": 940,
+      "y2": 640,
+      "at": "ch05_8+0.90",
+      "color": "ice",
+      "width": 4
+     },
+     {
+      "tag": "line",
+      "x1": 1180,
+      "y1": 640,
+      "x2": 1340,
+      "y2": 640,
+      "at": "ch05_8+1.30",
+      "color": "ice",
+      "width": 4
+     }
+    ]
+   },
+   "illus_method": "b",
+   "illus_reason": "Không có hình kênh thoại phòng sau; sơ đồ dùng ảnh thật tách lớp (I08, I07, I11, I17) cho chuỗi người truyền quyết định",
+   "year": 1969,
+   "id": "s129"
+  },
+  {
+   "at": "ch05_9",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2150,
+    2158
+   ],
+   "chpool": "ch05",
+   "year": 1969,
+   "id": "s130"
+  },
+  {
+   "at": "ch05_9+5.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2150,
+    2158
+   ],
+   "chpool": "ch05",
+   "year": 1969,
+   "id": "s131"
+  },
+  {
+   "at": "ch05_10",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2158,
+    2166
+   ],
+   "chpool": "ch05",
+   "year": 1969,
+   "id": "s132"
+  },
+  {
+   "at": "ch06_1",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1855,
+    1871
+   ],
+   "chpool": "ch06",
+   "year": 1969,
+   "id": "s133"
+  },
+  {
+   "at": "ch06_1+5.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1855,
+    1871
+   ],
+   "chpool": "ch06",
+   "year": 1969,
+   "id": "s134"
+  },
+  {
+   "at": "ch06_2",
+   "kind": "still",
+   "img": "I10",
+   "motion": "in",
+   "year": 1969,
+   "stand_in": "LRO-Aufnahme 2009 des echten West Crater (Objekt richtig, Jahr 2009)",
+   "id": "s135"
+  },
+  {
+   "at": "ch06_2+4.50",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch06",
+   "year": 1969,
+   "id": "s136"
+  },
+  {
+   "at": "ch06_2+9.50",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch06",
+   "year": 1969,
+   "id": "s137"
+  },
+  {
+   "at": "ch06_2+14.50",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch06",
+   "year": 1969,
+   "id": "s138"
+  },
+  {
+   "at": "ch06_3",
+   "kind": "clip",
+   "want": [
+    "F03",
+    759,
+    775
+   ],
+   "chpool": "ch06",
+   "year": 1969,
+   "id": "s139"
+  },
+  {
+   "at": "ch06_4",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch06",
+   "year": 1969,
+   "id": "s140"
+  },
+  {
+   "at": "ch06_4+5.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch06",
+   "year": 1969,
+   "id": "s141"
+  },
+  {
+   "at": "ch06_4+10.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch06",
+   "year": 1969,
+   "id": "s142"
+  },
+  {
+   "at": "ch06_4+15.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch06",
+   "year": 1969,
+   "id": "s143"
+  },
+  {
+   "at": "ch06_5",
+   "kind": "clip",
+   "want": [
+    "F03",
+    767,
+    775
+   ],
+   "chpool": "ch06",
+   "year": 1969,
+   "id": "s144"
+  },
+  {
+   "at": "ch06_5+5.00",
+   "kind": "clip",
+   "want": [
+    "F03",
+    767,
+    775
+   ],
+   "chpool": "ch06",
+   "year": 1969,
+   "id": "s145"
+  },
+  {
+   "at": "ch06_5+10.00",
+   "kind": "clip",
+   "want": [
+    "F03",
+    767,
+    775
+   ],
+   "chpool": "ch06",
+   "year": 1969,
+   "id": "s146"
+  },
+  {
+   "at": "ch06_5+15.00",
+   "kind": "clip",
+   "want": [
+    "F03",
+    767,
+    775
+   ],
+   "chpool": "ch06",
+   "year": 1969,
+   "id": "s147"
+  },
+  {
+   "at": "ch06_6",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2150,
+    2158
+   ],
+   "chpool": "ch06",
+   "year": 1969,
+   "id": "s148"
+  },
+  {
+   "at": "ch06_6+5.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2150,
+    2158
+   ],
+   "chpool": "ch06",
+   "year": 1969,
+   "id": "s149"
+  },
+  {
+   "at": "ch06_6+10.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2150,
+    2158
+   ],
+   "chpool": "ch06",
+   "year": 1969,
+   "id": "s150"
+  },
+  {
+   "at": "ch06_7",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2142,
+    2150
+   ],
+   "chpool": "ch06",
+   "year": 1969,
+   "id": "s151"
+  },
+  {
+   "at": "ch06_7+5.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2142,
+    2150
+   ],
+   "chpool": "ch06",
+   "year": 1969,
+   "id": "s152"
+  },
+  {
+   "at": "ch06_7+10.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2142,
+    2150
+   ],
+   "chpool": "ch06",
+   "year": 1969,
+   "id": "s153"
+  },
+  {
+   "at": "ch06_7+15.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2142,
+    2150
+   ],
+   "chpool": "ch06",
+   "year": 1969,
+   "id": "s154"
+  },
+  {
+   "at": "ch06_8",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2094,
+    2102
+   ],
+   "chpool": "ch06",
+   "year": 1969,
+   "id": "s155"
+  },
+  {
+   "at": "ch06_8+5.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2094,
+    2102
+   ],
+   "chpool": "ch06",
+   "year": 1969,
+   "id": "s156"
+  },
+  {
+   "at": "ch06_8+10.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2094,
+    2102
+   ],
+   "chpool": "ch06",
+   "year": 1969,
+   "id": "s157"
+  },
+  {
+   "at": "ch07_1",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2142,
+    2150
+   ],
+   "chpool": "ch07",
+   "year": 1969,
+   "id": "s158"
+  },
+  {
+   "at": "ch07_2",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1879,
+    1887
+   ],
+   "chpool": "ch07",
+   "year": 1969,
+   "id": "s159"
+  },
+  {
+   "at": "ch07_2+5.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1887,
+    1895
+   ],
+   "chpool": "ch07",
+   "year": 1969,
+   "id": "s160"
+  },
+  {
+   "at": "ch07_2+10.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1879,
+    1887
+   ],
+   "chpool": "ch07",
+   "year": 1969,
+   "id": "s161"
+  },
+  {
+   "at": "ch07_3",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch07",
+   "year": 1969,
+   "id": "s162"
+  },
+  {
+   "at": "o05",
+   "kind": "clip",
+   "want": [
+    "F05",
+    0,
+    138
+   ],
+   "year": 1969,
+   "id": "s163"
+  },
+  {
+   "at": "ch07_4",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2166,
+    2169
+   ],
+   "chpool": "ch07",
+   "year": 1969,
+   "id": "s164"
+  },
+  {
+   "at": "ch07_4+5.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2166,
+    2169
+   ],
+   "chpool": "ch07",
+   "year": 1969,
+   "id": "s165"
+  },
+  {
+   "at": "ch07_4+10.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2166,
+    2169
+   ],
+   "chpool": "ch07",
+   "year": 1969,
+   "id": "s166"
+  },
+  {
+   "at": "o06",
+   "kind": "clip",
+   "want": [
+    "F03",
+    800,
+    815
+   ],
+   "year": 1969,
+   "id": "s167"
+  },
+  {
+   "at": "ch07_5",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2169,
+    2172
+   ],
+   "chpool": "ch07",
+   "year": 1969,
+   "id": "s168"
+  },
+  {
+   "at": "ch07_6",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch07",
+   "year": 1969,
+   "id": "s169"
+  },
+  {
+   "at": "ch07_6+5.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch07",
+   "year": 1969,
+   "id": "s170"
+  },
+  {
+   "at": "ch07_7",
+   "kind": "clip",
+   "want": [
+    "F03",
+    815,
+    830
+   ],
+   "chpool": "ch07",
+   "year": 1969,
+   "id": "s171"
+  },
+  {
+   "at": "o07",
+   "kind": "clip",
+   "want": [
+    "F03",
+    807,
+    830
+   ],
+   "year": 1969,
+   "id": "s172"
+  },
+  {
+   "at": "ch07_8",
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "THẺ GIỜ 20:17 UTC / 21:17 MEZ,",
+      "at": "ch07_8+0.30",
+      "size": 44,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): thẻ giờ 20:17 UTC / 21:17 MEZ, Chủ nhật",
+   "year": 1969,
+   "id": "s173"
+  },
+  {
+   "at": "ch07_9",
+   "kind": "clip",
+   "want": [
+    "F05",
+    0,
+    5
+   ],
+   "chpool": "ch07",
+   "year": 1969,
+   "id": "s174"
+  },
+  {
+   "at": "o08",
+   "kind": "clip",
+   "want": [
+    "F05",
+    0,
+    16
+   ],
+   "year": 1969,
+   "id": "s175"
+  },
+  {
+   "at": "o08+3.75",
+   "kind": "clip",
+   "year": 1969,
+   "chpool": "ch04",
+   "id": "s176"
+  },
+  {
+   "at": "ch07_10",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch07",
+   "year": 1969,
+   "id": "s177"
+  },
+  {
+   "at": "o09",
+   "kind": "clip",
+   "want": [
+    "F05",
+    0,
+    138
+   ],
+   "year": 1969,
+   "id": "s178"
+  },
+  {
+   "at": "o09+3.88",
+   "kind": "clip",
+   "year": 1969,
+   "chpool": "ch04",
+   "id": "s179"
+  },
+  {
+   "at": "ch07_11",
+   "kind": "clip",
+   "want": [
+    "F03",
+    327,
+    334
+   ],
+   "chpool": "ch07",
+   "year": 1969,
+   "stand_in": "Armstrong trong mũ (ngày phóng), lời không gán ngày",
+   "id": "s180"
+  },
+  {
+   "at": "ch07_11+5.00",
+   "kind": "clip",
+   "want": [
+    "F03",
+    327,
+    334
+   ],
+   "chpool": "ch07",
+   "year": 1969,
+   "stand_in": "Armstrong trong mũ (ngày phóng), lời không gán ngày",
+   "id": "s181"
+  },
+  {
+   "at": "ch07_12",
+   "kind": "clip",
+   "want": [
+    "F03",
+    822,
+    830
+   ],
+   "chpool": "ch07",
+   "year": 1969,
+   "id": "s182"
+  },
+  {
+   "at": "ch07_12+5.00",
+   "kind": "clip",
+   "want": [
+    "F03",
+    822,
+    830
+   ],
+   "chpool": "ch07",
+   "year": 1969,
+   "id": "s183"
+  },
+  {
+   "at": "ch07_12+10.00",
+   "kind": "clip",
+   "want": [
+    "F03",
+    822,
+    830
+   ],
+   "chpool": "ch07",
+   "year": 1969,
+   "id": "s184"
+  },
+  {
+   "at": "ch07_12+15.00",
+   "kind": "clip",
+   "want": [
+    "F03",
+    822,
+    830
+   ],
+   "chpool": "ch07",
+   "year": 1969,
+   "id": "s185"
+  },
+  {
+   "at": "ch07_13",
+   "kind": "still",
+   "img": "I19",
+   "motion": "in",
+   "year": 1969,
+   "id": "s186"
+  },
+  {
+   "at": "ch07_13+4.50",
+   "kind": "clip",
+   "want": [
+    "F04",
+    1210,
+    1216
+   ],
+   "chpool": "ch07",
+   "year": 1969,
+   "id": "s187"
+  },
+  {
+   "at": "ch07_13+9.50",
+   "kind": "clip",
+   "want": [
+    "F04",
+    1210,
+    1216
+   ],
+   "chpool": "ch07",
+   "year": 1969,
+   "id": "s188"
+  },
+  {
+   "at": "ch07_13+14.50",
+   "kind": "clip",
+   "want": [
+    "F04",
+    1210,
+    1216
+   ],
+   "chpool": "ch07",
+   "year": 1969,
+   "id": "s189"
+  },
+  {
+   "at": "ch08_1",
+   "kind": "clip",
+   "want": [
+    "F05",
+    83,
+    89
+   ],
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s190"
+  },
+  {
+   "at": "ch08_1+5.00",
+   "kind": "clip",
+   "want": [
+    "F05",
+    83,
+    89
+   ],
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s191"
+  },
+  {
+   "at": "ch08_2",
+   "kind": "clip",
+   "want": [
+    "F04",
+    1210,
+    1216
+   ],
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s192"
+  },
+  {
+   "at": "ch08_2+5.00",
+   "kind": "clip",
+   "want": [
+    "F04",
+    1210,
+    1216
+   ],
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s193"
+  },
+  {
+   "at": "ch08_2+10.00",
+   "kind": "clip",
+   "want": [
+    "F04",
+    1210,
+    1216
+   ],
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s194"
+  },
+  {
+   "at": "ch08_2+15.00",
+   "kind": "clip",
+   "want": [
+    "F04",
+    1210,
+    1216
+   ],
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s195"
+  },
+  {
+   "at": "ch08_3",
+   "kind": "still",
+   "img": "I15",
+   "motion": "in",
+   "year": 1969,
+   "id": "s196"
+  },
+  {
+   "at": "ch08_3+4.50",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s197"
+  },
+  {
+   "at": "ch08_3+9.50",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s198"
+  },
+  {
+   "at": "ch08_4",
+   "kind": "still",
+   "img": "I06",
+   "motion": "in",
+   "year": 1969,
+   "stand_in": "tầng cất cánh Eagle có ăng-ten radar (ảnh 21/07/1969); lời không gán ngày",
+   "id": "s199"
+  },
+  {
+   "at": "ch08_4+4.50",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s200"
+  },
+  {
+   "at": "ch08_4+9.50",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s201"
+  },
+  {
+   "at": "ch08_5",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s202"
+  },
+  {
+   "at": "ch08_5+5.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s203"
+  },
+  {
+   "at": "ch08_5+10.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s204"
+  },
+  {
+   "at": "ch08_6",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2078,
+    2086
+   ],
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s205"
+  },
+  {
+   "at": "ch08_6+5.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2078,
+    2086
+   ],
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s206"
+  },
+  {
+   "at": "ch08_6+10.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2078,
+    2086
+   ],
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s207"
+  },
+  {
+   "at": "ch08_7",
+   "kind": "still",
+   "img": "I25",
+   "motion": "in",
+   "year": 1969,
+   "stand_in": "LM-1 am Startplatz 1967 (frühere Mondfähre)",
+   "id": "s208"
+  },
+  {
+   "at": "ch08_7+4.50",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s209"
+  },
+  {
+   "at": "ch08_7+9.50",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s210"
+  },
+  {
+   "at": "ch08_8",
+   "kind": "still",
+   "img": "I24",
+   "motion": "in",
+   "year": 1969,
+   "id": "s211"
+  },
+  {
+   "at": "ch08_8+4.50",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s212"
+  },
+  {
+   "at": "ch08_8+9.50",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s213"
+  },
+  {
+   "at": "ch08_8+14.50",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s214"
+  },
+  {
+   "at": "ch08_9",
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "rect",
+      "x": 260,
+      "y": 480,
+      "w": 1400,
+      "h": 60,
+      "at": "ch08_9+0.50",
+      "color": "ice",
+      "width": 3
+     },
+     {
+      "tag": "rect",
+      "x": 262,
+      "y": 482,
+      "w": 930,
+      "h": 56,
+      "at": "ch08_9:dreißig",
+      "color": "ice",
+      "fill": "ice",
+      "width": 0
+     },
+     {
+      "tag": "line",
+      "x1": 1195,
+      "y1": 470,
+      "x2": 1195,
+      "y2": 560,
+      "at": "ch08_9:Grenze",
+      "color": "red",
+      "width": 4
+     },
+     {
+      "tag": "text",
+      "x": 1195,
+      "y": 460,
+      "text": "BINGO",
+      "at": "ch08_9:Grenze",
+      "size": 30,
+      "font": "mono",
+      "color": "red",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 660,
+      "text": "≈ 45 SEKUNDEN ÜBRIG",
+      "at": "ch08_9:45",
+      "size": 34,
+      "font": "mono",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ]
+   },
+   "illus_method": "a",
+   "illus_reason": "Giải thích mốc Bingo và 45 giây còn lại (F42, F43, F45)",
+   "year": 1969,
+   "id": "s215"
+  },
+  {
+   "at": "ch08_9+10.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s216"
+  },
+  {
+   "at": "ch08_9+15.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s217"
+  },
+  {
+   "at": "ch08_9+20.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s218"
+  },
+  {
+   "at": "ch08_9+25.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch08",
+   "year": 1969,
+   "id": "s219"
+  },
+  {
+   "at": "ch08_9+28.80",
+   "kind": "clip",
+   "year": 1969,
+   "chpool": "ch08",
+   "id": "s220"
+  },
+  {
+   "at": "ch09_1",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch09",
+   "year": 1969,
+   "id": "s221"
+  },
+  {
+   "at": "ch09_2",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch09",
+   "year": 1969,
+   "id": "s222"
+  },
+  {
+   "at": "ch09_2+5.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch09",
+   "year": 1969,
+   "id": "s223"
+  },
+  {
+   "at": "ch09_2+10.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch09",
+   "year": 1969,
+   "id": "s224"
+  },
+  {
+   "at": "ch09_3",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2118,
+    2126
+   ],
+   "chpool": "ch09",
+   "year": 1969,
+   "id": "s225"
+  },
+  {
+   "at": "ch09_3+5.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2118,
+    2126
+   ],
+   "chpool": "ch09",
+   "year": 1969,
+   "id": "s226"
+  },
+  {
+   "at": "ch09_3+10.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2118,
+    2126
+   ],
+   "chpool": "ch09",
+   "year": 1969,
+   "id": "s227"
+  },
+  {
+   "at": "ch09_3+15.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2118,
+    2126
+   ],
+   "chpool": "ch09",
+   "year": 1969,
+   "id": "s228"
+  },
+  {
+   "at": "ch09_3+20.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    2118,
+    2126
+   ],
+   "chpool": "ch09",
+   "year": 1969,
+   "id": "s229"
+  },
+  {
+   "at": "ch09_4",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch09",
+   "year": 1969,
+   "id": "s230"
+  },
+  {
+   "at": "ch09_4+5.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch09",
+   "year": 1969,
+   "id": "s231"
+  },
+  {
+   "at": "ch09_4+10.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch09",
+   "year": 1969,
+   "id": "s232"
+  },
+  {
+   "at": "ch09_4+15.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch09",
+   "year": 1969,
+   "id": "s233"
+  },
+  {
+   "at": "ch09_5",
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "MÁY BĂNG PHÒNG SAU PHÁT LẠI KÊNH",
+      "at": "ch09_5+0.30",
+      "size": 44,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): máy băng phòng sau phát lại kênh thoại, vạch sóng âm",
+   "year": 1969,
+   "id": "s234"
+  },
+  {
+   "at": "ch09_5+10.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch09",
+   "year": 1969,
+   "id": "s235"
+  },
+  {
+   "at": "ch10_1",
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "ẢNH I07 TÁCH LỚP + DÒNG THỜI",
+      "at": "ch10_1+0.30",
+      "size": 44,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): ảnh I07 (Bales 08/1969) tách lớp + dòng thời gian 13.08.1969 Los Angeles",
+   "year": 1969,
+   "id": "s236"
+  },
+  {
+   "at": "ch10_1+10.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch10",
+   "year": 1969,
+   "id": "s237"
+  },
+  {
+   "at": "ch10_2",
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "DÒNG THỜI GIAN 13.08.1969 LOS ANGELES, GIẢI",
+      "at": "ch10_2+0.30",
+      "size": 44,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): dòng thời gian 13.08.1969 Los Angeles, giải thưởng tập thể 400.000 người",
+   "year": 1969,
+   "id": "s238"
+  },
+  {
+   "at": "ch10_3",
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "TRÍCH LỜI NIXON „STOP … WAIT …",
+      "at": "ch10_3+0.30",
+      "size": 44,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): trích lời Nixon „Stop … Wait … Go“, thẻ chữ",
+   "year": 1969,
+   "id": "s239"
+  },
+  {
+   "at": "ch10_3+10.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch10",
+   "year": 1969,
+   "id": "s240"
+  },
+  {
+   "at": "ch10_4",
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "HAI THẺ CHÂN DUNG TÁCH LỚP I07",
+      "at": "ch10_4+0.30",
+      "size": 44,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): hai thẻ chân dung tách lớp I07 → I08 với dòng năm",
+   "year": 1969,
+   "id": "s241"
+  },
+  {
+   "at": "ch10_4+10.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch10",
+   "year": 1969,
+   "id": "s242"
+  },
+  {
+   "at": "ch10_4+15.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch10",
+   "year": 1969,
+   "id": "s243"
+  },
+  {
+   "at": "ch10_4+20.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch10",
+   "year": 1969,
+   "id": "s244"
+  },
+  {
+   "at": "ch10_4+25.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch10",
+   "year": 1969,
+   "id": "s245"
+  },
+  {
+   "at": "ch10_4+30.00",
+   "kind": "clip",
+   "want": null,
+   "chpool": "ch10",
+   "year": 1969,
+   "id": "s246"
+  },
+  {
+   "at": "ch10_5",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1919,
+    1927
+   ],
+   "chpool": "ch10",
+   "year": 1969,
+   "id": "s247"
+  },
+  {
+   "at": "ch10_5+5.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1919,
+    1927
+   ],
+   "chpool": "ch10",
+   "year": 1969,
+   "id": "s248"
+  },
+  {
+   "at": "ch10_5+10.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1919,
+    1927
+   ],
+   "chpool": "ch10",
+   "year": 1969,
+   "id": "s249"
+  },
+  {
+   "at": "ch10_5+15.00",
+   "kind": "clip",
+   "want": [
+    "F01",
+    1919,
+    1927
+   ],
+   "chpool": "ch10",
+   "year": 1969,
+   "id": "s250"
+  },
+  {
+   "at": "ch10_5+20.01",
+   "kind": "clip",
+   "year": 1969,
+   "chpool": "ch10",
+   "id": "s251"
+  },
+  {
+   "at": "ch10_5+25.01",
+   "kind": "clip",
+   "year": 1969,
+   "chpool": "ch10",
+   "id": "s252"
+  },
+  {
+   "at": "ch10_5+30.02",
+   "kind": "clip",
+   "year": 1969,
+   "chpool": "ch10",
+   "id": "s253"
+  },
+  {
+   "at": "ch10_5+35.03",
+   "kind": "clip",
+   "year": 1969,
+   "chpool": "ch10",
+   "id": "s254"
+  }
+ ],
+ "cards": [],
+ "quotes": [],
+ "music": [
+  {
+   "file": "tension/slow-pulse-false-vacuum-decay.mp3",
+   "from": "ch00_1-0.8",
+   "to": "ch01_1-1.0",
+   "gain_db": -20
+  },
+  {
+   "file": "neutral/bed-icelandic-arpeggios.mp3",
+   "from": "ch01_1-1.0",
+   "to": "ch02_1",
+   "gain_db": -23
+  },
+  {
+   "file": "mystery/space-ambient-aether.mp3",
+   "from": "ch02_1",
+   "to": "ch03_1"
+  },
+  {
+   "file": "calm/reflective-pulsar.mp3",
+   "from": "ch03_1",
+   "to": "ch04_1"
+  },
+  {
+   "file": "tension/dark-pulse-the-empty-moons-of-jupiter.mp3",
+   "from": "ch04_1",
+   "to": "ch06_1"
+  },
+  {
+   "file": "tension/slow-pulse-false-vacuum-decay.mp3",
+   "offset": 90.0,
+   "from": "ch06_1",
+   "to": "o08"
+  },
+  {
+   "file": "hopeful/restrained-beyond.mp3",
+   "from": "o08$",
+   "to": "ch08_1"
+  },
+  {
+   "file": "mystery/space-ambient-event-horizon.mp3",
+   "from": "ch08_1",
+   "to": "ch09_1"
+  },
+  {
+   "file": "neutral/bed-laniakea.mp3",
+   "from": "ch09_1",
+   "to": "ch10_1"
+  },
+  {
+   "file": "calm/reflective-natural-light.mp3",
+   "from": "ch10_1",
+   "to": "video_end",
+   "fade_out": 4.0
+  }
+ ],
+ "sfx": [],
+ "bed": [],
+ "otons": {
+  "o02": {
+   "speaker": true
+  },
+  "o08": {
+   "speaker": true
+  },
+  "o09": {
+   "speaker": true
+  }
+ }
+}
