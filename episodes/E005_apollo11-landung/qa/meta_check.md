@@ -8,10 +8,10 @@ Kết luận: **ĐẠT** (0 lỗi, 2 cảnh báo)
 
 ## Cảnh báo
 - từ khóa „Apollo 11“ xuất hiện 10 lần: coi chừng nhồi từ khóa
-- từ khóa „NASA“ xuất hiện 19 lần: coi chừng nhồi từ khóa
+- từ khóa „NASA“ xuất hiện 18 lần: coi chừng nhồi từ khóa
 
 ## Số đo
-- Mô tả 3787 ký tự; 3 hashtag; 18 tag (250 ký tự); 11 chương
+- Mô tả 3771 ký tự; 3 hashtag; 18 tag (250 ký tự); 11 chương
 - Từ khóa „Mondlandung“: 3 lần
 - Từ khóa „Apollo 11“: 10 lần
-- Từ khóa „NASA“: 19 lần
+- Từ khóa „NASA“: 18 lần

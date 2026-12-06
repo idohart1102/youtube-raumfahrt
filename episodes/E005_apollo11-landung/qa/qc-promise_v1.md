@@ -1,0 +1,17 @@
+### Báo cáo chấm phiếu lời hứa tập E005 (vai `qc-promise`)
+
+Đã đối chiếu trực tiếp [promise.md](file:///Users/admin/orca/workspaces/8.%20niche%20Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/promise.md), [brief.md](file:///Users/admin/orca/workspaces/8.%20niche%20Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/brief.md), [facts.md](file:///Users/admin/orca/workspaces/8.%20niche%20Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/facts.md) và [so-dong-goi.md](file:///Users/admin/orca/workspaces/8.%20niche%20Raumfahrt/leatherjacket/research/so-dong-goi.md) theo [title-thumbnail-rules.md](file:///Users/admin/orca/workspaces/8.%20niche%20Raumfahrt/leatherjacket/docs/title-thumbnail-rules.md).
+
+**Tóm tắt các hạng mục đạt:**
+- **Góc kể (mục 0):** Đạt điều kiện 1 (tên neo lớn `Apollo 11`, `Mondlandung`) và điều kiện 3 (Mặt Trăng + câu móc xử lý sự cố 1202/1201 trong 12 phút hạ cánh); không trùng đề Sternenakte.
+- **Tiêu đề đã chốt (mục 2.1):** `Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte` — 53 ký tự (trong khung 45–70), tên `Apollo 11` ở ký tự 1–9 (trong 40 ký tự đầu), không từ cấm, không in hoa cả từ, chính tả Đức và ngoặc kép `„Go“` chuẩn, ngữ pháp và cách diễn đạt tiếng Đức tự nhiên. Không thuộc đề có người chết hay Quốc xã. (Điểm vidIQ 83 dưới mục tiêu 85 nhưng đã chạy đủ 2 vòng và Sếp duyệt chọn A ngày 2026-12-06.)
+- **Khuôn & xoay vòng (mục 2.2, 2.5):** Khuôn **K3** hợp lệ, không dấu `|`, không lặp 2 tập gần nhất cùng kênh `raumzeugen` trong [so-dong-goi.md](file:///Users/admin/orca/workspaces/8.%20niche%20Raumfahrt/leatherjacket/research/so-dong-goi.md) (E001 dùng K5, E002 dùng K8).
+- **Nguồn con số:** `Apollo 11` (F01, `[A11]`) và `26-Jährige` (Steve Bales sinh 07/10/1942, 26 tuổi ngày 20/07/1969 — F26, `[WB]`, `[NIX]`) đều có nguồn xác minh trong [facts.md](file:///Users/admin/orca/workspaces/8.%20niche%20Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/facts.md).
+
+| Mục | Mức | Lỗi | Sửa thành |
+|---|---|---|---|
+| Ý thumbnail & xoay vòng bố cục (mục 2.3, 3.1, 3.4, 3.5) | Nặng | `promise.md` thiếu hoàn toàn mục phác ý thumbnail (không có biến thể A/B/C, chủ thể ảnh, chữ chính dự kiến ≤ 6 từ đạt phép thử 1 giây, định hướng 2 phương án khác hướng và đối chiếu khác tập trước). Dù [so-dong-goi.md](file:///Users/admin/orca/workspaces/8.%20niche%20Raumfahrt/leatherjacket/research/so-dong-goi.md#L13) ghi bố cục `A` (khác `C` của E002), trong `promise.md` không có nội dung ý thumbnail để kiểm chứng. | Bổ sung mục `## 3. Ý thumbnail` vào `promise.md`: nêu rõ 2 hướng khác nhau đều khác biến thể `C` của tập ngay trước (E002), ví dụ PA1 biến thể A (vật thể: tàu Eagle / màn hình DSKY mã 1202) và PA2 biến thể B (con người: chân dung tư liệu thật Steve Bales/phòng điều khiển), kèm chữ dự kiến ≤ 6 từ có từ khóa chủ đề (`MONDLANDUNG` / `APOLLO 11`), không lặp phần còn lại của tiêu đề, không có ô nhãn thời điểm. |
+| Con số tiêu đề trong 60 giây đầu (mục 2.1 điểm 3) | Nhẹ | `promise.md` và `brief.md` chưa chốt yêu cầu đưa chi tiết con số trên tiêu đề (`26-Jährige`, Steve Bales 26 tuổi) vào 60 giây đầu video. | Ghi rõ lưu ý trong `promise.md` / `brief.md` rằng chi tiết tuổi 26 của Steve Bales và lệnh `Go` phải xuất hiện trong 60 giây đầu kịch bản. |
+| Đồng bộ tiêu đề ở `brief.md` | Nhẹ | `brief.md` vẫn ghi tiêu đề đang „chờ Sếp chọn“, chưa khớp với trạng thái đã chốt A trong `promise.md`. | Cập nhật dòng Tiêu đề trong `brief.md` thành `Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte`. |
+
+KẾT LUẬN: KHÔNG ĐẠT; ĐIỂM: 72; LỖI NẶNG: 1

@@ -55,3 +55,11 @@ Thương hiệu lớn (WELT Spacetime 2,6M; Terra X; SWR Duke 212K; ARTE) chỉ 
 **#1 K3 „Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte“ (83)** — đúng sự thật đã kiểm, khung người cụ thể thắng ở mẫu, ngắn 53 ký tự, „Apollo 11“ ở đầu.
 
 Trạng thái: **Sếp chọn A** (2026-12-06, qua MrBeast): „Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte“. vidIQ 83 (dưới mục tiêu 85, đã ghi rõ khi trình).
+
+## 3. Ý thumbnail (skill tao-thumbnail, luật v5.2-v5.4)
+- Tập ngay trước cùng kênh (E002) dùng biến thể C; E005 dùng A và B, khác C.
+- **PA1, biến thể A (vật thể)**: bàn phím DSKY thật của máy tính Apollo (I13, NASA PD), chữ „MONDLANDUNG / ALARM / 1202“ (Cuộc đổ bộ Mặt Trăng / Báo động / 1202), 3 từ, có từ khóa chủ đề Mondlandung, đạt phép thử 1 giây; không ô nhãn thời điểm. vidIQ 83.
+- **PA2, biến thể B (con người)**: cận mặt Gene Kranz ở Houston 1969 (F05, NASA JSC PD), chữ „HOUSTON: ABBRUCH ODER WEITER?“ (Houston: hủy bỏ hay tiếp tục?), 4 từ, có từ khóa Houston; người trong ảnh đặt ở phòng điều khiển, không gợi là người 26 tuổi. vidIQ 86.
+- Ngoài từ khóa chủ đề, chữ thumbnail không lặp chữ tiêu đề; không logo, không chữ nguồn, không nhãn AI.
+- Cả 2 qua GPT và Carbon (qc-thumbnail v5 ĐẠT 89); thumb-offer đã ghi; giao kho cả 2, Sếp chọn khi đăng (v5.4).
+- Con số tiêu đề trong 60 giây đầu: „Er ist 26 Jahre alt“ ở giây 49 của bản dựng.

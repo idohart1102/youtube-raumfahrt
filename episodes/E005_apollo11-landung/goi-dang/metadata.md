@@ -14,7 +14,7 @@ Mondlandung, 20. Juli 1969: Im Landeanflug meldet der Bordcomputer von Apollo 11
 
 Wir erzählen die letzten zwölf Minuten der Mondlandung mit den Originalfilmen und Tonaufnahmen der NASA: fünf Programmalarme, ein 26-jähriger Guidance Officer namens Steve Bales, ein handgeschriebener Zettel von Jack Garman im Nebenraum, ein Geröllfeld am West Crater und die letzten Sekunden Treibstoff. Dazu die Übung elf Tage vor dem Start, in der Bales genau so einen Alarm schon einmal falsch beantwortet hatte.
 
-Am Ende steht die Frage, wer die erste Mondlandung wirklich gerettet hat, und eine Antwort, die bis heute bei der NASA erzählt wird: Es war ein Team.
+Am Ende steht die Frage, wer die erste Mondlandung wirklich möglich gemacht hat – und warum im Kontrollraum niemand allein entschied.
 
 Kapitel
 0:00 Prolog

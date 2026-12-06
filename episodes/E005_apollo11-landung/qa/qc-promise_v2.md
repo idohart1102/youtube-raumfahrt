@@ -1,0 +1,13 @@
+### Đánh giá phiếu lời hứa tập E005 (Apollo 11 – đóng gói giai đoạn 1)
+
+| Mục | Mức | Lỗi | Sửa thành |
+|---|---|---|---|
+| Góc kể (mục 0) | Đạt | Đạt điều kiện 1 (tên neo lớn: *Apollo 11*, *Mondlandung*) và điều kiện 3 (thiên thể quen thuộc *Mond* + câu móc mạnh về báo động 1202/1201 trong 12 phút hạ cánh); không trùng đề Sternenakte. | Giữ nguyên. |
+| Tiêu đề – Luật cứng 2.1 | Đạt | `Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte` dài 53 ký tự (chuẩn 45–70), tên neo `Apollo 11` ở ký tự 1–9 (trong 40 ký tự đầu); không từ cấm, không in hoa cả từ; chính tả Đức chuẩn (`26-Jährige`, `„Go“`, `trotz Alarm`); tiếng Đức tự nhiên; đề không có người chết hay yếu tố Quốc xã. | Giữ nguyên (lưu ý: vidIQ 83 dưới ngưỡng mục tiêu 85 nhưng đã qua 2 vòng viết thêm, ghi rõ khi trình và đã được Sếp duyệt chọn). |
+| Khuôn & xoay vòng (mục 2.2, 2.5) | Đạt | Khuôn K3 hợp lệ, không dấu `\|`, không dùng `wirklich`. Đối chiếu [so-dong-goi.md](file:///Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/research/so-dong-goi.md): 2 tập gần nhất cùng kênh `raumzeugen` là E001 (K5) và E002 (K8) → không lặp khuôn. | Giữ nguyên. |
+| Nguồn con số & lời hứa (mục 2.1.3) | Đạt | Đối chiếu [facts.md](file:///Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/facts.md): Steve Bales 26 tuổi (F26, `[WB]`/`[NIX]`), quyết định „Go“ giữa báo động (F14, F17, F27, F48); tuổi 26 và lệnh „Go“ xuất hiện ở giây 49 (trong 60 giây đầu). | Giữ nguyên. |
+| Ý thumbnail – Xoay vòng & thông số (mục 3.1, 3.4, 3.5) | Đạt | Tập ngay trước cùng kênh (E002) dùng bố cục C; E005 dùng PA1 (biến thể A – vật thể DSKY) và PA2 (biến thể B – chân dung Gene Kranz) đều khác C, khác hướng rõ; ảnh thật NASA PD; chữ ≤ 6 từ (3 từ và 4 từ), không ô nhãn thời điểm, không logo, không chữ nguồn, không nhãn AI. | Giữ nguyên. |
+| Chữ PA1 lặp từ tiêu đề (mục 2.3, 3.1.3) | Nhẹ | Chữ PA1 `MONDLANDUNG / ALARM / 1202` có từ `ALARM` trùng với `Alarm` trong tiêu đề, nhưng mục 3 của `promise.md` chỉ nêu `Mondlandung` là từ khóa chủ đề và khẳng định „không lặp chữ tiêu đề“. | Ghi rõ `Alarm` cũng là từ khóa chủ đề của tập trong phiếu/tham số `--topic`, hoặc thay bằng chữ không trùng nếu cần chỉnh ở bước sau. |
+| PA2 & lý do xếp hạng khuyên (mục 3.5.1) | Nhẹ | PA2 (vidIQ 86) dùng chân dung Gene Kranz đặt cạnh tiêu đề „Der 26-Jährige“ có rủi ro nhỏ khiến người xem lướt nhanh nhầm Kranz là người 26 tuổi; ngoài ra `promise.md` chưa giải thích ngắn vì sao PA1 (vidIQ 83) được xếp làm bản khuyên trên PA2 (vidIQ 86). | Bổ sung 1 dòng giải thích lý do chọn PA1 làm bản khuyên (chủ thể DSKY + từ khóa `MONDLANDUNG` đạt phép thử 1 giây rõ hơn và tránh nhầm nhân vật với tiêu đề). |
+
+KẾT LUẬN: ĐẠT; ĐIỂM: 92; LỖI NẶNG: 0.

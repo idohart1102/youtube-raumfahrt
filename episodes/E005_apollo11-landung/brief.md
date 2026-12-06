@@ -1,5 +1,5 @@
 # Brief E005: Apollo 11 – 12 phút hạ cánh, báo động 1202/1201
-- **Tiêu đề**: chờ Sếp chọn (promise.md mục 2; khuyên A „Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte“).
+- **Tiêu đề**: „Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte“ (Sếp chọn A, 2026-12-06; promise.md mục 2). Tuổi 26 và lệnh „Go“ phải có trong 60 giây đầu (kịch bản: „Er ist 26 Jahre alt“ ở giây 49, „Weiter“/„Go“ ngay sau).
 - **Nhóm độ dài**: 22-26 phút. Kịch bản ~2.850 chữ + 9 đoạn tiếng gốc (~1 phút) → khoảng 23 phút. Sóng Apollo còn 2-4 tuần: làm gọn, không kéo dài.
 - **Kiểu cấu trúc (A.6)**: K2 Giải cứu (E003 K4). Mở giữa cảnh báo động đầu (102:38:26), lùi về Houston và buổi mô phỏng cuối, đi xuôi tới chạm đất, rồi điều tra nguyên nhân và gỡ huyền thoại, kết Nixon 13/08/1969.
 - **Thang câu hỏi**: báo động là gì, ai quyết → vì sao người 26 tuổi ngồi đó → họ từng sai ở đâu → 1202 là gì → khi nào Go thành Abort → máy tính đưa tàu tới đâu → đủ nhiên liệu không → nguyên nhân và vì sao không ai sửa.
