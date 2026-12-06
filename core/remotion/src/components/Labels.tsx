@@ -60,7 +60,14 @@ export const DocCaption: React.FC<{text: string; opacity: number; top: boolean}>
           lineHeight: 1.2,
           letterSpacing: 0.5,
           color: C.white,
-          whiteSpace: 'nowrap',
+          // ≤ 70 ký tự (config captions.chars_max) luôn vừa một dòng; chặn an toàn: không tràn khung 1920, tối đa 2 dòng
+          maxWidth: 1920 - 2 * SAFE.x,
+          boxSizing: 'border-box',
+          whiteSpace: 'normal',
+          overflow: 'hidden',
+          display: '-webkit-box',
+          WebkitBoxOrient: 'vertical',
+          WebkitLineClamp: 2,
           textShadow: '0 1px 2px rgba(0,0,0,0.95), 0 0 10px rgba(0,0,0,0.7)',
         }}
       >
