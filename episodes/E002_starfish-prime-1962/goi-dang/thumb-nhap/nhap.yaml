@@ -1,27 +1,40 @@
-# Nháp thumbnail E002 (skill tao-thumbnail, 2026-12-06). Khóa = tên file.
 f01_420.3.png:
   nguon: F01 giây 420,3 (AEC „High Altitude Weapons Effects“ 1962, gemeinfrei), khung trích để chọn nền
   rejected: không dùng (chọn khung 420,8)
+  deleted: '2026-12-06'
 f01_420.8.png:
   nguon: F01 giây 420,8 (AEC 1962, gemeinfrei), nền của P1/P1b
 f01_446.6.png:
   nguon: F01 giây 446,6 (AEC 1962, gemeinfrei), khung trích để chọn nền
   rejected: không dùng (chọn khung 447,4)
+  deleted: '2026-12-06'
 f01_447.4.png:
   nguon: F01 giây 447,4 (AEC 1962, gemeinfrei), nền của P2
+  rejected: nền của P2 đã loại (vidIQ 48)
+  deleted: '2026-12-06'
 f01_448.6.png:
   nguon: F01 giây 448,6 (AEC 1962, gemeinfrei), khung trích để chọn nền
   rejected: không dùng
+  deleted: '2026-12-06'
 base_P1.png:
   nguon: dựng từ f01_420.8.png (cắt vuông, mặt nạ tròn mềm, lệch phải)
   rejected: thua P1b (vidIQ 81 < 86, quá nhiều khoảng trống)
+  deleted: '2026-12-06'
 P1-1450km.jpg:
   nguon: base_P1.png + render_thumb.py (P1.json)
   rejected: thua P1b (vidIQ 81 < 86, quá nhiều khoảng trống)
+  deleted: '2026-12-06'
 P2-300laternen.jpg:
   nguon: f01_447.4.png + render_thumb.py (P2.json)
   rejected: vidIQ 48 (tương phản thấp, thiếu móc)
+  deleted: '2026-12-06'
 base_P1b.png:
   nguon: dựng từ f01_420.8.png (cắt vuông, phóng 900 px, mặt nạ tròn mềm)
 P1b-1450km.jpg:
   nguon: base_P1b.png + render_thumb.py (P1b.json); bản ứng viên đã chép vào goi-dang/thumb/
+  rejected: bản sao; bản chốt (MrBeast chọn 2026-12-06) nằm ở goi-dang/thumb/P1b-1450km.jpg
+  deleted: '2026-12-06'
+P1b-1450km-check.jpg:
+  nguon: tờ kiểm của P1b-1450km.jpg
+  rejected: bản sao; tờ kiểm ở goi-dang/thumb/P1b-1450km-check.jpg
+  deleted: '2026-12-06'

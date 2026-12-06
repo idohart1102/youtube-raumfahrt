@@ -401,3 +401,23 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T10:51:24 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261206-102635/audio.mp3 (3.2 MB): bản sao gửi người chấm (qc-chapter_ch07_20261206-102635); bản gốc còn
 - 2026-12-06T10:51:24 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261206-102635/video.mp4 (22.8 MB): bản sao gửi người chấm (qc-chapter_ch07_20261206-102635); bản gốc còn
 - 2026-12-06T10:51:24 prune.py: đã dọn 6 file, giải phóng 0.05 GB
+- 2026-12-06T11:05:23 dọn media bị loại [thumb-nhap] goi-dang/thumb-nhap/P1-1450km-check.jpg (0.1 MB): P1-1450km-check.jpg: thua P1b (vidIQ 81 < 86, quá nhiều khoảng trống) | nguồn base_P1.png + render_thumb.py (P1.json)
+- 2026-12-06T11:05:23 dọn media bị loại [thumb-nhap] goi-dang/thumb-nhap/P1-1450km.jpg (0.1 MB): P1-1450km.jpg: thua P1b (vidIQ 81 < 86, quá nhiều khoảng trống) | nguồn base_P1.png + render_thumb.py (P1.json)
+- 2026-12-06T11:05:23 dọn media bị loại [thumb-nhap] goi-dang/thumb-nhap/P1b-1450km-check.jpg (0.1 MB): P1b-1450km-check.jpg: bản sao; tờ kiểm ở goi-dang/thumb/P1b-1450km-check.jpg | nguồn tờ kiểm của P1b-1450km.jpg
+- 2026-12-06T11:05:23 dọn media bị loại [thumb-nhap] goi-dang/thumb-nhap/P1b-1450km.jpg (0.1 MB): P1b-1450km.jpg: bản sao; bản chốt (MrBeast chọn 2026-12-06) nằm ở goi-dang/thumb/P1b-1450km.jpg | nguồn base_P1b.png + render_thumb.py (P1b.json); bản ứng viên đã chép vào goi-dang/thumb/
+- 2026-12-06T11:05:23 dọn media bị loại [thumb-nhap] goi-dang/thumb-nhap/P2-300laternen-check.jpg (0.0 MB): P2-300laternen-check.jpg: vidIQ 48 (tương phản thấp, thiếu móc) | nguồn f01_447.4.png + render_thumb.py (P2.json)
+- 2026-12-06T11:05:23 dọn media bị loại [thumb-nhap] goi-dang/thumb-nhap/P2-300laternen.jpg (0.1 MB): P2-300laternen.jpg: vidIQ 48 (tương phản thấp, thiếu móc) | nguồn f01_447.4.png + render_thumb.py (P2.json)
+- 2026-12-06T11:05:23 dọn media bị loại [thumb-nhap] goi-dang/thumb-nhap/base_P1.png (0.4 MB): base_P1.png: thua P1b (vidIQ 81 < 86, quá nhiều khoảng trống) | nguồn dựng từ f01_420.8.png (cắt vuông, mặt nạ tròn mềm, lệch phải)
+- 2026-12-06T11:05:23 dọn media bị loại [thumb-nhap] goi-dang/thumb-nhap/f01_420.3.png (0.4 MB): f01_420.3.png: không dùng (chọn khung 420,8) | nguồn F01 giây 420,3 (AEC „High Altitude Weapons Effects“ 1962, gemeinfrei), khung trích để chọn nền
+- 2026-12-06T11:05:23 dọn media bị loại [thumb-nhap] goi-dang/thumb-nhap/f01_446.6.png (0.3 MB): f01_446.6.png: không dùng (chọn khung 447,4) | nguồn F01 giây 446,6 (AEC 1962, gemeinfrei), khung trích để chọn nền
+- 2026-12-06T11:05:23 dọn media bị loại [thumb-nhap] goi-dang/thumb-nhap/f01_447.4.png (0.3 MB): f01_447.4.png: nền của P2 đã loại (vidIQ 48) | nguồn F01 giây 447,4 (AEC 1962, gemeinfrei), nền của P2
+- 2026-12-06T11:05:23 dọn media bị loại [thumb-nhap] goi-dang/thumb-nhap/f01_448.6.png (0.3 MB): f01_448.6.png: không dùng | nguồn F01 giây 448,6 (AEC 1962, gemeinfrei), khung trích để chọn nền
+- 2026-12-06T11:05:23 prune.py: đã dọn 11 file, giải phóng 0.00 GB
+- 2026-12-06T11:07:13 Opus chốt: đủ cổng, Điều 9 đạt, khóa bản cuối 50b046b40db57685
+- 2026-12-06T11:07:23 giao kho lại bản dựng lại 2026-12-06 (hook F01 chuyển cảnh 5,68 s, bản đồ Honolulu, sa bàn 400 km, logo R liên tục, bỏ QUELLEN; qc-final 89,7): ghi đè video cũ cùng tên (ID 1H3JCQHEsJB_YOkXDvuqK1pE-NsNjUXcz, md5 73f83e3c94d42a046f976e70601277f8, final_sha 750af200f031, luật logo cũ); thumbnail chính P1b-1450km, Test & Compare T1b-400km (MrBeast chọn)
+- 2026-12-06T11:42:41 giao kho youtube-drive:10 Raumfahrt (Raumzeugen)/Kho/E002 - Atomwaffe im All – Was uns Starfish Prime schon 1962 gezeigt hat; xóa media trên máy sau 2026-12-06T23:42
+- 2026-12-06T11:43:04 Drive kho: gỡ E002_thumb_P1b-1450km.jpg (ID 1DY_yykNrAp3IZgzMe317y6OO4655s1qX, 102898 B; nguồn F01 giây 420,8, render_thumb P1b.json), lý do: Sếp đổi luật 2026-12-06, thumbnail do Sếp chọn giữa 2 phương án, chưa giao thumbnail mới; bản trên máy goi-dang/thumb/P1b-1450km.jpg giữ. T1b-400km cũ giữ trong kho làm dự phòng
+- 2026-12-06T11:43:04 Drive kho: gỡ E002_khung-logo.png (ID 1nMBC2kB7CLXdhzsUdcaep3AnItwUmehj), lý do: ảnh khung logo theo luật cũ (ẩn ở tên chương, màn nguồn), không khớp video mới logo liên tục; khung mới ở E002_chot-mat.png
+- 2026-12-06T11:43:04 Drive kho: thay E002_metadata.md: dòng thumbnail ghi CHƯA CHỐT (Sếp chọn giữa 2 phương án)
+- 2026-12-06T11:43:04 dọn render bị loại: render/final_kho_cu.mp4 (bản kho cũ 750af200f031, luật logo cũ, có QUELLEN), lý do: đã đo carry (qa/chapter_carry.json) và đã thay bằng bản mới trên Drive cùng ID
+- 2026-12-06T11:43:04 purge_at hoãn tới 2026-12-12T12:00: còn làm thumbnail phương án 2 (cần media/raw), giữ như MrBeast hẹn trước

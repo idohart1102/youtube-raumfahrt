@@ -80,6 +80,6 @@ Starfish Prime, Starfish Prime 1962, Atomtest im Weltraum, Atombombe im All, Ato
   - Theo sổ tay C.2, ô này thường không bắt buộc. Người đăng kiểm lại chính sách hiện hành rồi tick nếu YouTube yêu cầu cho giọng tổng hợp.
   - Mặc định đề xuất: **tick**, để an toàn và nhất quán với dòng Transparenz.
 - Nội dung video không có câu hay nhãn nào báo AI (hiến pháp 4.8 Điều 3 mục 9); dòng Transparenz trong mô tả là chỗ duy nhất.
-- Thumbnail: `goi-dang/thumb/` (phương án chọn và phương án Test & Compare ghi ở `goi-dang/thumb/README.md`).
+- Thumbnail: CHƯA CHỐT. Sếp chọn giữa 2 phương án (luật mới 2026-12-06): PA1 `P1b-1450km.jpg` („1.450 KM ZU SEHEN“), PA2 đang làm (khác hướng). Bản cũ `T1b-400km.jpg` trong kho là dự phòng, chưa phải bản chốt.
 - Góp ý nhẹ qc-package v1 chưa áp: đổi tên chương ("Das Ende einer Pause", "Ein Lichtstrahl") phải đổi cả tên chương trên hình, tức kịch bản; cổng script đã hết trần nên giữ nguyên. Tên bài SRF lấy theo đường dẫn, cần kiểm lại tiêu đề chính xác khi chạy lại qc-package.
 - Danh mục Bildung; ngôn ngữ Deutsch; phụ đề `.srt` tiếng Đức; đăng riêng tư chờ kiểm Content ID (sổ tay C.2).
