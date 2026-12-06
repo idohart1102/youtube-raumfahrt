@@ -174,3 +174,5 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06 quyết định cảnh minh họa E005 (MrBeast): asset mới sab-dsky.png (I13 tách chủ thể), sab-kernspeicher.png (I31 Commons Agc_rope.jpg PD, mô-đun lõi từ AGC, tách chủ thể), sab-lm-zeichnung.png (I32 NASA MSFC 0101207, cắt hình LM, tách chủ thể), sab-papier.png (I34 Flickr Commons trang giấy trơn, không giới hạn bản quyền); cùng sắc lạnh và hạt chung. I33 (Commons AGC LM-2, CC BY 2.0) tải về nhưng không dùng: loại, chờ prune.
 - 2026-12-06T20:30:33 dọn media bị loại [tu-lieu-loai] media/raw/I33-AGC-aus-LM-2.jpg (2.4 MB): I33: tải về nhưng không dùng; thay bằng I31 PD (2026-12-06) | nguồn https://upload.wikimedia.org/wikipedia/commons/1/1f/Apollo_Guidance_Computer_%28AGC%29.jpg
 - 2026-12-06T20:30:33 prune.py: đã dọn 1 file, giải phóng 0.00 GB
+- 2026-12-06T20:37:48 upgrade-core 10cb4af10832 → a1b6e55d3346: MrBeast quyết 2026-12-06: core luật sa bàn (lớp nền dưới SVG, unify, check_cutout)
+- 2026-12-06 20:38 core luật sa bàn (a1b6e55d3346): làm lại cut-*, sab-* bỏ sắc màu và hạt đóng cứng (core Unify phủ chung); bản trước ghi đè cùng tên.
