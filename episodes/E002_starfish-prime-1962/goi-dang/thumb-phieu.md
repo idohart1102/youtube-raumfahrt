@@ -71,3 +71,8 @@ Chấm vidIQ: `videoId` gắn ảnh `fQi31mhnGpg` cho mọi phương án. Dữ k
 | 14 | Ảnh nền đúng thời điểm/sự vật chữ nói tới | ĐẠT (phóng Thor 1962 cho „400 km hoch“, không khẳng định một lần phóng cụ thể) | ĐẠT (đồ họa vành đai bức xạ cho „Strahlung um die Erde“; đồ họa hiện đại, không giả ảnh) |
 
 - Cổng: GPT 6.2 sol lần 1 LOẠI cả 2 chỉ vì hiểu câu dặn thành „không có chữ“ (sổ lỗi 69); MrBeast quyết sửa câu dặn trên main (bc74eda), E002 nhận riêng gpt_review.py; chấm lại ĐẠT cả 2. Carbon v9 ĐẠT 88, 0 lỗi nặng (PA1 91, PA2 85). vidIQ 94 / 81 (status.py vidiq).
+
+## Sếp chọn (2026-12-06T19:10)
+- Chọn: phương án 1: PA1-atombombe-400km-vidiq94-vi-bom-nguyen-tu-cao-400-km.jpg
+- Người quyết: Sếp. Căn cứ: Sếp chọn PA1 (ATOMBOMBE / 400 KM HOCH, vidIQ 94) làm thumbnail chính, báo qua MrBeast 2026-12-06; PA2 giữ trên Drive kho làm phương án Test & Compare
+- Không chọn: PA2-atombombe-strahlung-vidiq81-vi-bom-nguyen-tu-buc-xa-quanh-trai-dat.jpg: dọn theo luật cứng 13 (prune.py)

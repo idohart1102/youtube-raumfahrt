@@ -19,3 +19,7 @@ Trình Sếp 2026-12-06 qua MrBeast (`status.py thumb-offer`, `goi-dang/thumb-ch
 | 2 | `PA2-atombombe-strahlung-vidiq81-vi-bom-nguyen-tu-buc-xa-quanh-trai-dat.jpg` | „ATOMBOMBE / STRAHLUNG UM DIE ERDE“ (bom nguyên tử / bức xạ quanh Trái Đất) | F11 giây 44, NASA Goddard SVS, gemeinfrei | 81 | 85 | ĐẠT |
 
 - P1c và PA2n (bảng trên) đã chuyển sang `thumb-nhap/` (rejected). Tên file mang điểm vidIQ và nghĩa tiếng Việt (luật v5.3, Sếp chốt 2026-12-06), trên Drive: `E002_thumb_PA1-atombombe-400km-vidiq94-vi-bom-nguyen-tu-cao-400-km.jpg`, `E002_thumb_PA2-atombombe-strahlung-vidiq81-vi-bom-nguyen-tu-buc-xa-quanh-trai-dat.jpg`.
+
+## Sếp chọn (2026-12-06)
+- Thumbnail chính: PA1 `PA1-atombombe-400km-vidiq94-vi-bom-nguyen-tu-cao-400-km.jpg` („ATOMBOMBE / 400 KM HOCH“, vidIQ 94), đã giao kho (`deliver.py thumb`), Drive ID 1E3k-b4_VaASNBnmLdZujUegC-vdwfkIZ.
+- PA2 đã xoá ở máy (prune, log.md), **giữ trên Drive** `E002_thumb_PA2-…-vidiq81-….jpg` (ID 1i8_6T_Mu0lPVwweDJoSkSleFQ8xdYkMu) làm phương án Test & Compare.

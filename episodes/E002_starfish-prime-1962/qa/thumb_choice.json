@@ -14,10 +14,20 @@
    "vidiq": 81,
    "ly_do": "khác hướng rõ: hệ quả thay vì khoảnh khắc phóng, đồ họa NASA vành đai bức xạ quanh Trái Đất thay vì phim thật; vidIQ 81, Carbon 85, GPT ĐẠT",
    "chu_tren_anh": "ATOMBOMBE / STRAHLUNG UM DIE ERDE (bom nguyên tử / bức xạ quanh Trái Đất)",
-   "nguon": "F11 giây 44: NASA Goddard / SVS, gemeinfrei"
+   "nguon": "F11 giây 44: NASA Goddard / SVS, gemeinfrei",
+   "rejected": "Sếp chọn phương án 1 (2026-12-06), không chọn phương án 2",
+   "deleted": "2026-12-06"
   }
  },
  "recommended": "1",
  "offered_ts": "2026-12-06T17:42:35",
- "pick": null
+ "pick": [
+  "PA1-atombombe-400km-vidiq94-vi-bom-nguyen-tu-cao-400-km.jpg"
+ ],
+ "pick_keys": [
+  "1"
+ ],
+ "by": "sep",
+ "ts": "2026-12-06T19:10:50",
+ "note": "Sếp chọn PA1 (ATOMBOMBE / 400 KM HOCH, vidIQ 94) làm thumbnail chính, báo qua MrBeast 2026-12-06; PA2 giữ trên Drive kho làm phương án Test & Compare"
 }

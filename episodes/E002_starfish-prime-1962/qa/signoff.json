@@ -1,12 +1,14 @@
 {
- "ts": "2026-12-06T16:25:03",
+ "ts": "2026-12-06T19:10:40",
  "by": "opus",
  "final_sha": "7e12a6fd2ec1c424",
- "metadata_sha": "0c2025447f79cb3b",
+ "metadata_sha": "91d097aa38144230",
  "srt_sha": "93d4b17ece92821d",
  "thumbs": {
-  "P1c-1450km.jpg": "0a3a7ce129d0aa12",
-  "PA2n-maunaloa-hiro.jpg": "c468937070ad8c5c"
+  "PA1-atombombe-400km-vidiq94-vi-bom-nguyen-tu-cao-400-km.jpg": "91094e5d60e6aa22",
+  "PA2-atombombe-strahlung-vidiq81-vi-bom-nguyen-tu-buc-xa-quanh-trai-dat.jpg": "2202eaf54f35d2b6"
  },
- "thumb_choice": null
+ "thumb_choice": [
+  "PA1-atombombe-400km-vidiq94-vi-bom-nguyen-tu-cao-400-km.jpg"
+ ]
 }

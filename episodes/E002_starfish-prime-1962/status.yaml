@@ -8,7 +8,7 @@ title_approved: 'Atomwaffe im All: Was uns Starfish Prime schon 1962 gezeigt hat
 title_approved_by: Sếp, 2026-12-05 (qua MrBeast); vidIQ 88/100; khuôn tiêu đề K8
 length_group: 15-20
 created: '2026-12-05'
-step: 6c-chot
+step: trong-kho
 can_sep: false
 can_sep_reason: ''
 duration_s: 1032.233333
@@ -31,13 +31,13 @@ cost:
   images: 0
   vidiq_calls: 7
   gpt_calls: 33
-  gemini_calls: 83
+  gemini_calls: 84
 drive_link: youtube-drive:10 Raumfahrt (Raumzeugen)/Kho/E002 - Atomwaffe im All – Was uns Starfish Prime schon 1962 gezeigt
   hat
 purge_at: 2026-12-07T03:04
 channel: Raumzeugen
 published: ''
-updated: '2026-12-06T17:42:35'
+updated: '2026-12-06T19:12:41'
 est_minutes: 17.0
 cap_bonus:
   thumbnail: 2
@@ -52,6 +52,6 @@ drive_url: https://drive.google.com/drive/folders/1MMNo0lNYWIZx7Tj_07nXpbseibYCS
 drive_video: Atomwaffe im All – Was uns Starfish Prime schon 1962 gezeigt hat.mp4
 drive_video_url: https://drive.google.com/file/d/1H3JCQHEsJB_YOkXDvuqK1pE-NsNjUXcz/view
 logo_version: R 3 màu, đậm 0,85 (2026-12-06)
-thumb_choice: chờ Sếp chọn
+thumb_choice: phương án 1
 core_ver: 620b56e19f58
-thumb_delivered: ''
+thumb_delivered: '2026-12-06T19:11:40'
