@@ -421,3 +421,6 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T11:43:04 Drive kho: thay E002_metadata.md: dòng thumbnail ghi CHƯA CHỐT (Sếp chọn giữa 2 phương án)
 - 2026-12-06T11:43:04 dọn render bị loại: render/final_kho_cu.mp4 (bản kho cũ 750af200f031, luật logo cũ, có QUELLEN), lý do: đã đo carry (qa/chapter_carry.json) và đã thay bằng bản mới trên Drive cùng ID
 - 2026-12-06T11:43:04 purge_at hoãn tới 2026-12-12T12:00: còn làm thumbnail phương án 2 (cần media/raw), giữ như MrBeast hẹn trước
+- 2026-12-06T11:47:15 thumbnail: chuyển goi-dang/thumb/T1b-400km.jpg (+check) sang goi-dang/thumb-nhap/ làm dự phòng (MrBeast: giữ T1b, không trình); thêm PA2c-telstar-stumm.jpg vào goi-dang/thumb/ làm phương án 2 (luật v5.0)
+- 2026-12-06T11:53:01 gỡ cờ dừng (thêm 1 lượt cho thumbnail): MrBeast quyết 2026-12-06: PA2c Telstar trượt luật 3.4 và 2.1.3, làm PA2 mới trong luật
+- 2026-12-06T12:00:31 thumbnail: trình Sếp 2 phương án (P1 P1b-1450km.jpg vidIQ 86, khuyên; P2 PA2n-maunaloa-hiro.jpg vidIQ 80); chờ Sếp chọn, thumbnail chưa giao kho

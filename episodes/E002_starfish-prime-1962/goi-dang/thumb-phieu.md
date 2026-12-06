@@ -39,3 +39,11 @@ Chấm vidIQ: `videoId` gắn ảnh `fQi31mhnGpg` cho mọi phương án. Dữ k
 ## 6. Khuyên
 - Chính: **P1b** (vidIQ cao nhất trong số ĐẠT bước 5, theo skill mục 4A.5). Test & Compare: **T1b** (Carbon 88).
 - Chờ MrBeast chọn. Chưa đưa vào kho.
+
+## 7. Cập nhật 2026-12-06 chiều: luật v5.0 (Sếp chọn 1 trong 2)
+- Lệnh MrBeast: P1b là phương án 1; T1b cùng nền và bố cục nên không đủ khác hướng, giữ làm dự phòng, không trình.
+- Hướng Telstar (PA2c, „7 MONATE / DANN / STUMM“ = 7 tháng rồi câm lặng; F09 Universal Newsreel 1962): vidIQ 79, GPT ĐẠT, Carbon v6 72 / 3 lỗi nặng (bố cục A trùng E001, luật 3.4; số/nhãn không có trong 60 giây đầu, luật 2.1.3; mép nhiễu góc dưới phải). MrBeast loại.
+- Hướng bầu trời rực sáng (MrBeast chọn): F01 giây 447,4 cho vidIQ 31-41 (ảnh mờ, khoảng trống) → đổi sang F05 giây 643,4 (vòm sáng sau sườn Mauna Loa, cùng đoạn cảnh s094). „90× HIROSHIMA“ vidIQ 80 (giữ), „1,4 MEGATONNEN“ 79 (loại).
+- **Phương án 2: `PA2n-maunaloa-hiro.jpg`**: „90×“ / „HIROSHIMA“ (gấp 90 lần Hiroshima; lời giây 42-45, facts F36), nhãn „8. JULI 1962 · 23 UHR“ (lời giây 1-7). Bố cục C. Khác P1b: toàn cảnh nhìn từ mặt đất Hawaii thay cận cảnh quả cầu lửa; cảm xúc kinh ngạc về sức mạnh thay vì khoảng cách. Bước 5: 12/12 ĐẠT (nền ảnh thật PD có trong video, chữ trắng + xanh băng, không logo, không AI, không credit, chữ ≥ 110 px, góc dưới phải không chữ).
+- Cổng: GPT ĐẠT cả 2; Carbon v7 ĐẠT 86 (P1b 88, PA2n 84); vidIQ P1b 86, PA2n 80 (cùng videoId fQi31mhnGpg). Credit vidIQ dùng tổng cộng khoảng 75.
+- Đã trình: `status.py thumb-offer` (qa/thumb_choice.json, goi-dang/thumb-chon.md, thumb-chon.jpg). Chờ Sếp chọn.
