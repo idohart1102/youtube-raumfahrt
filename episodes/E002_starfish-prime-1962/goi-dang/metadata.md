@@ -1,5 +1,5 @@
 # Metadata E002 (bản trong kho, trung lập về kênh)
-Viết 2026-12-05, **trước khi có giọng và bản dựng**.
+Viết 2026-12-05, **trước khi có giọng và bản dựng**. Mô tả viết lại 2026-12-06 theo luật mô tả mới (không link, 3 từ khóa chính × ≥ 3 lần; Sếp chốt 2026-12-06).
 - Mốc chương là **ước tính tạm** (130 chữ/phút, cộng tiếng gốc và khoảng lặng). Sau `timeline.py` phải chép lại từ `goi-dang/chapters.txt`, rồi chạy lại `meta_check.py` và `qc-package`.
 - Tiêu đề #1 Sếp đã duyệt, không đổi.
 
@@ -11,9 +11,11 @@ Viết 2026-12-05, **trước khi có giọng và bản dựng**.
 
 ## Beschreibung
 ```
-8. Juli 1962, kurz vor 23 Uhr: Über Honolulu wird die Nacht zum Tag. Was passiert, wenn eine Atomwaffe im Weltraum explodiert?
+8. Juli 1962, kurz vor 23 Uhr: Starfish Prime explodiert 400 Kilometer über dem Pazifik, und über Honolulu wird die Nacht zum Tag. Was richtet eine Atomwaffe im Weltraum an?
 
-Die Frage ist im November 2026 wieder in den Nachrichten. Beantwortet wurde sie schon einmal: mit Starfish Prime, einem amerikanischen Atomtest in rund 400 Kilometern Höhe. Wir erzählen die Geschichte mit den Originalfilmen der US-Regierung: von zwei gescheiterten Starts über das Licht am Himmel zwischen Hawaii und Neuseeland bis hin zu einem unsichtbaren Strahlungsgürtel und dem Satelliten Telstar, der am Tag nach der Explosion startete. Am Ende steht ein Vertrag, der bis heute gilt.
+Die Frage ist im November 2026 wieder in den Nachrichten: Westliche Geheimdienste warnen, Russland könnte eine Atomwaffe auf eine Umlaufbahn bringen; Moskau bestreitet das. Beantwortet wurde sie schon einmal, mitten im Kalten Krieg. Wir erzählen die Geschichte von Starfish Prime mit den Originalfilmen der US-Regierung: von zwei gescheiterten Starts über das Licht am Himmel zwischen Hawaii und Neuseeland bis hin zu einem unsichtbaren Strahlungsgürtel und dem Satelliten Telstar, der am Tag nach der Explosion startete.
+
+Starfish Prime gehörte zur Serie Operation Dominic, mit der die USA 1962 auf die neuen sowjetischen Atomtests antworteten. Der Kalte Krieg hatte das Wettrüsten bis ins All getragen. Am Ende steht ein Vertrag aus dem Kalten Krieg, der bis heute gilt.
 
 Kapitel
 0:00 Honolulu, Juli 1962
@@ -26,34 +28,34 @@ Kapitel
 13:54 Ein Lichtstrahl
 
 Quellen
-- Defense Nuclear Agency: Operation DOMINIC I, 1962 (DNA 6040F, 1983): https://apps.dtic.mil/sti/tr/pdf/ADA136820.pdf
+- Defense Nuclear Agency: Operation DOMINIC I, 1962 (Bericht DNA 6040F, 1983)
 - U.S. Department of Energy: United States Nuclear Tests, July 1945 through September 1992 (DOE/NV-209 Rev. 16)
-- H. Hoerlin, Los Alamos: United States High-Altitude Test Experiences (LA-6405, 1976): https://www.osti.gov/biblio/7133241
-- C. N. Vittitoe, Sandia: Did High-Altitude EMP Cause the Hawaiian Streetlight Incident? (SAND89-1179, 1989): https://www.osti.gov/biblio/6151435
-- NASA: Telstar I (NASA SP-32, 1963): https://ntrs.nasa.gov/citations/19640001902
-- J. F. Kennedy: Radio and Television Address on the Nuclear Test Ban Treaty, 26. Juli 1963 (American Presidency Project; JFK Library)
+- H. Hoerlin, Los Alamos: United States High-Altitude Test Experiences (Bericht LA-6405, 1976)
+- C. N. Vittitoe, Sandia: Did High-Altitude EMP Cause the Hawaiian Streetlight Incident? (Bericht SAND89-1179, 1989)
+- NASA: Telstar I (NASA SP-32, 1963)
+- J. F. Kennedy: Radio and Television Address on the Nuclear Test Ban Treaty, 26. Juli 1963 (American Presidency Project; John F. Kennedy Presidential Library)
 - Vereinte Nationen (UNOOSA): Weltraumvertrag von 1967, Artikel IV
-- UN-Sicherheitsrat, 9616. Sitzung, 24. April 2024 (S/PV.9616)
+- UN-Sicherheitsrat, 9616. Sitzung, 24. April 2024 (Protokoll S/PV.9616)
 - ESA Space Environment Report 2025
-- ZDFheute: „Medienberichte: Russland soll Atomwaffe im All vorbereiten“ (November 2026): https://www.zdfheute.de/politik/ausland/russland-atomwaffe-weltraum-berichte-100.html
-- SRF News: „Bald Atombombe im All? Russland sorgt mit Nuklearplänen für Nervosität“ (November 2026): https://www.srf.ch/news/international/bald-atombombe-im-all-russland-sorgt-mit-nuklearplaenen-fuer-nervositaet
+- ZDFheute: „Medienberichte: Russland soll Atomwaffe im All vorbereiten“ (November 2026)
+- SRF News: „Bald Atombombe im All? Russland sorgt mit Nuklearplänen für Nervosität“ (November 2026)
 
 Bild- und Tonmaterial
-- U.S. Atomic Energy Commission / U.S. Department of Energy: „High Altitude Weapons Effects“ (1962), über Wikimedia Commons (gemeinfrei)
-- U.S. Air Force: „USAF Participation in Operation Dominic“, „Thor: The IRBM“ (gemeinfrei)
-- U.S. Department of Defense / Joint Task Force 8: „Operation Dominic: Johnston Island“, „Starfish Prime Event Interim Report“ (DOE Nuclear Testing Archive, Internet Archive, gemeinfrei)
-- U.S. Department of Defense / AEC: „High-Altitude Nuclear Weapon Effects“ Teil 1 und 2 (gemeinfrei)
+- U.S. Atomic Energy Commission / U.S. Department of Energy: Film „High Altitude Weapons Effects“ (1962), über Wikimedia Commons (gemeinfrei)
+- U.S. Air Force: Filme „USAF Participation in Operation Dominic“ und „Thor: The IRBM“ (gemeinfrei)
+- U.S. Department of Defense / Joint Task Force 8: Filme „Operation Dominic: Johnston Island“ und „Starfish Prime Event Interim Report“ (DOE Nuclear Testing Archive, Internet Archive, gemeinfrei)
+- U.S. Department of Defense / AEC: Film „High-Altitude Nuclear Weapon Effects“, Teil 1 und 2 (gemeinfrei)
 - Universal Newsreel, U.S. National Archives (gemeinfrei)
-- NASA Goddard Space Flight Center und NASA Scientific Visualization Studio (SVS 5258, Stand Februar 2024) (gemeinfrei)
+- NASA Goddard Space Flight Center und NASA Scientific Visualization Studio (Visualisierung SVS 5258, Stand Februar 2024, gemeinfrei)
 - Kartengrundlagen Hawaii und Kasachstan: NASA Blue Marble Shaded Relief und Bathymetrie (NASA Worldview/GIBS, gemeinfrei, bearbeitet)
 - Grafiken (Höhenvergleich 400 km, Kartenmarkierungen): eigene Darstellung
 - Fotos des Weißen Hauses (Robert L. Knudsen, Abbie Rowe), Redemanuskript vom 26. Juli 1963: John F. Kennedy Presidential Library / U.S. National Archives (gemeinfrei)
 - NASA (Telstar, Ariel 1), U.S. Navy (Transit 4B und TRAAC), U.S. Department of Energy (Zeichnung Transit 4B) (gemeinfrei)
 - Briefmarke der UdSSR von 1963 zum Teststoppvertrag (gemeinfrei)
-- „Signing of the Outer Space Treaty“: ITU, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), über Wikimedia Commons, bearbeitet
-- „The White House June 2024“: DJTechYT, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), über Wikimedia Commons, bearbeitet
-- „Moscow – August 2025 – Kremlin Wall, Senate Palace“: Juri D.K., CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), über Wikimedia Commons, bearbeitet
-- „Headquarters of the United Nations, New York City“: Jakub Hałun, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), über Wikimedia Commons, bearbeitet
+- „Signing of the Outer Space Treaty“: ITU, über Wikimedia Commons, Lizenz Creative Commons Namensnennung 2.0 generisch (CC BY 2.0), bearbeitet
+- „The White House June 2024“: DJTechYT, über Wikimedia Commons, Lizenz Creative Commons Namensnennung – Weitergabe unter gleichen Bedingungen 4.0 International (CC BY-SA 4.0), bearbeitet
+- „Moscow – August 2025 – Kremlin Wall, Senate Palace“: Juri D.K., über Wikimedia Commons, Lizenz Creative Commons Namensnennung 4.0 International (CC BY 4.0), bearbeitet
+- „Headquarters of the United Nations, New York City“: Jakub Hałun, über Wikimedia Commons, Lizenz Creative Commons Namensnennung 4.0 International (CC BY 4.0), bearbeitet
 - Tonaufnahme der Rede von John F. Kennedy, 26. Juli 1963: John F. Kennedy Presidential Library (gemeinfrei)
 - Musik: YouTube Audio Library
 
@@ -69,6 +71,14 @@ Die Erzählstimme in diesem Video ist synthetisch erzeugt. Archivaufnahmen und T
 #StarfishPrime #Raumfahrtgeschichte #KalterKrieg
 ```
 
+## Keywords (keywords_main)
+```
+Starfish Prime
+Atomwaffe
+Kalter Krieg
+```
+Từ khóa chính theo luật mô tả 2026-12-06 (dòng đầu là từ khóa chính nhất). Nguồn: vidIQ keyword_research 2026-12-06, DE: „starfish prime“ 3.499 lượt tìm/tháng ở Đức; „atomwaffen“ 38.220/tháng toàn cầu (tiếng Đức); „kalter krieg“ 12.535/tháng ở Đức, +60 %.
+
 ## Tags
 ```
 Starfish Prime, Starfish Prime 1962, Atomtest im Weltraum, Atombombe im All, Atomwaffe Weltraum, Operation Dominic, Operation Fishbowl, Johnston Atoll, Telstar, Telstar 1, Van-Allen-Gürtel, elektromagnetischer Puls, EMP, Kalter Krieg, Weltraumvertrag, Raumfahrt Doku, Raumfahrtgeschichte, Dokumentation deutsch, Archivaufnahmen
@@ -82,4 +92,5 @@ Starfish Prime, Starfish Prime 1962, Atomtest im Weltraum, Atombombe im All, Ato
 - Nội dung video không có câu hay nhãn nào báo AI (hiến pháp 4.8 Điều 3 mục 9); dòng Transparenz trong mô tả là chỗ duy nhất.
 - Thumbnail: CHƯA CHỐT. Sếp chọn giữa 2 phương án (luật mới 2026-12-06): PA1 `P1c-1450km.jpg` („1.450 KM ZU SEHEN“), PA2 đang làm (khác hướng). Bản cũ `T1b-400km.jpg` trong kho là dự phòng, chưa phải bản chốt.
 - Góp ý nhẹ qc-package v1 chưa áp: đổi tên chương ("Das Ende einer Pause", "Ein Lichtstrahl") phải đổi cả tên chương trên hình, tức kịch bản; cổng script đã hết trần nên giữ nguyên. Tên bài SRF lấy theo đường dẫn, cần kiểm lại tiêu đề chính xác khi chạy lại qc-package.
+- Link gốc của các nguồn (bỏ khỏi mô tả theo luật 2026-12-06) vẫn ở `facts.md`, `footage.yaml`, `images.yaml`; dùng khi trả lời bình luận hoặc phản đối Content ID.
 - Danh mục Bildung; ngôn ngữ Deutsch; phụ đề `.srt` tiếng Đức; đăng riêng tư chờ kiểm Content ID (sổ tay C.2).

@@ -276,6 +276,13 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   - Mẫu `.agents/skills/dong-goi/scripts/render_thumb.py` mặc định: bố cục C `scrim: {solid 0,36, fade 0,30, alpha 245}` (spec cũ muốn dốc tuyến tính thì ghi `"scrim": "linear"`); bố cục A/B chuyển mượt ≥ 30% chiều ngang. Áp ngay, mọi tập.
   - E002: P1b thay bằng P1c (cùng chữ, nhãn, nguồn F01 giây 420,8), vidIQ 87 (cũ 86), Carbon 91 (cũ 88), GPT ĐẠT; đã trình lại Sếp, ghi đè file PA1 trong kho.
 
+- 2026-12-06 **Sếp chốt: luật mô tả video** (hiệu lực ngay, mọi tập từ E002; MrBeast giao; sổ tay C.1 mục 11-12, C.3):
+  - Mô tả **không có link nào** (không URL, "www.", tên miền, kể cả link giấy phép CC). Nguồn vẫn ghi đủ bằng chữ: cơ quan/kho + mã hồ sơ/tên phim + giấy phép. Link gốc giữ ở `facts.md`, `footage.yaml`, `images.yaml`, `oton.yaml`.
+  - **Chuẩn SEO**: ≥ 3 từ khóa chính (vidIQ `keyword_research` DE khi có credit, không thì từ phiếu đề/tiêu đề), khai khối `## Keywords (keywords_main)` trong `metadata.md`; mỗi từ khóa ≥ 3 lần, tự nhiên; từ khóa chính nhất trong 150 ký tự đầu. Giữ chương có mốc giờ, Transparenz, hashtag hợp lệ.
+  - Máy: `meta_check.py` (`desc_rules`, áp từ E002), test `core/tests/test_meta_desc.py`. Docs: `craft-playbook.md` 1.23, `title-thumbnail-rules.md` (ghi công CC không link), `card-rules.md` mục 5, `footage-sources.md`, skill `dong-goi`, `qc-tap`, `dang-tai`, mẫu `metadata.md`, brief `qc-package`.
+  - Rủi ro đã biết: CC BY 2.0/3.0 về chữ đòi kèm URI giấy phép; mô tả chỉ ghi tên đầy đủ + phiên bản. Ưu tiên ảnh phạm vi công cộng hoặc CC 4.0 từ nay.
+  - E002: mô tả viết lại (từ khóa Starfish Prime, Atomwaffe, Kalter Krieg; meta_check ĐẠT), file metadata trong kho Drive cập nhật; video và thumbnail không đổi. E001 (đã vào kho trước luật) giữ nguyên.
+
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library. Phải xong trước tập thật đầu tiên.
 - Banner làm lại (logo đã chốt 2026-12-06, avatar mới chờ Sếp thay trên YouTube Studio); tên các kênh 2-3 và bộ áo của chúng.

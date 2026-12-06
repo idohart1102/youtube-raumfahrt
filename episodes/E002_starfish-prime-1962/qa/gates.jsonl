@@ -245,3 +245,6 @@
 {"ts": "2026-12-06T16:20:25", "gate": "thumbnail", "round": 8, "verdict": "ĐẠT", "score": 88.0, "by": "gemini-4-carbon-medium", "out": "qa/qc-thumbnail_v8.md", "out_sha": "6664ac0941ee", "in_sha": "7f4d77f89f19", "note": "lỗi nặng 0"}
 {"ts": "2026-12-06T16:21:12", "gate": "meta", "round": 9, "verdict": "ĐẠT", "score": null, "by": "meta_check.py", "out": "qa/meta_check.md", "out_sha": "5ce2cdbc11c3", "in_sha": "860b93bd8a7c", "note": "0 lỗi"}
 {"ts": "2026-12-06T16:22:45", "gate": "package", "round": 6, "verdict": "ĐẠT", "score": 94.0, "by": "gemini-4-neon-medium", "out": "qa/qc-package_v6.md", "out_sha": "3479c25dd12c", "in_sha": "860b93bd8a7c", "note": "lỗi nặng 0"}
+{"ts": "2026-12-06T16:50:37", "gate": "meta", "round": 10, "verdict": "KHÔNG ĐẠT", "score": null, "by": "meta_check.py", "out": "qa/meta_check.md", "out_sha": "3b86d15fe3d6", "in_sha": "99cad9e9f6e3", "note": "1 lỗi"}
+{"ts": "2026-12-06T16:50:43", "gate": "meta", "round": 11, "verdict": "ĐẠT", "score": null, "by": "meta_check.py", "out": "qa/meta_check.md", "out_sha": "ace61f24d4d8", "in_sha": "15828dbcecad", "note": "0 lỗi"}
+{"ts": "2026-12-06T16:51:49", "gate": "meta", "round": 12, "verdict": "ĐẠT", "score": null, "by": "meta_check.py", "out": "qa/meta_check.md", "out_sha": "f428e1ce5049", "in_sha": "81b3056206d1", "note": "0 lỗi"}

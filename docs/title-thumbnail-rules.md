@@ -293,7 +293,7 @@ Mỗi lần chỉ đổi một thứ (tiêu đề hoặc thumbnail), rồi chờ
 - **Ghi công ảnh CC** trong mô tả video, gồm đủ 4 ý:
   - Tác giả.
   - Nguồn.
-  - Tên giấy phép kèm link.
+  - Tên đầy đủ giấy phép kèm phiên bản (vd "CC BY 4.0"), **không link** (mô tả không có link nào, Sếp chốt 2026-12-06; sổ tay C.1 mục 11).
   - Ghi chú "bearbeitet" (đã chỉnh sửa), vì thumbnail nào cũng bị cắt, phủ tối, thêm chữ.
 
   Thiếu ghi công ở Đức có thể bị Abmahnung (thư cảnh cáo đòi bồi thường).
@@ -382,7 +382,7 @@ Không dùng cùng một biến thể ở 2 tập liền nhau, tính theo phươ
 4. **Xoay vòng** (tính trong cùng kênh): khuôn tiêu đề khác 2 tập trước. Biến thể thumbnail khác tập ngay trước.
 5. **Hình**:
    - Thumbnail dùng ảnh thật có giấy phép đã ghi vào bảng nguồn.
-   - Ảnh CC đã ghi công trong mô tả video: tác giả, nguồn, giấy phép kèm link, ghi chú "bearbeitet".
+   - Ảnh CC đã ghi công trong mô tả video: tác giả, nguồn, tên đầy đủ giấy phép kèm phiên bản (không link, sổ tay C.1 mục 11), ghi chú "bearbeitet".
    - Không có ảnh phim truyện.
    - Nền theo thứ tự mục 3.1 điểm 2; nền 9router, minh họa hay AI không trông như ảnh chụp thật của một sự kiện cụ thể đến mức đánh lừa.
    - Nếu dùng AI (kể cả ảnh `vidiq_refine_thumbnail`): đã ghi lý do, không có chữ AI trên thumbnail, đã ghi trong mô tả video, đã bật nhãn nội dung tổng hợp khi chính sách yêu cầu.

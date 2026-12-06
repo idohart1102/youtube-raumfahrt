@@ -140,6 +140,7 @@
 - 2026-12-06: Sếp chốt trực tiếp: thẻ chương trên hình chỉ ghi tên chương, không "KAPITEL" hay số chương (hiệu lực ngay; E003-E005 nhận qua `status.py upgrade-core`).
 - 2026-12-06: Sếp chốt trực tiếp (hiệu lực ngay): logo đậm 0,80; bỏ nhãn giải thích loại hình và nhãn trên hình đứng thay; dấu FALSCH / X đỏ tối đa 1 mỗi tập; nhãn Mono chỉ lần đầu (`plan_lint` bắt; E002 dựng lại và E003-E005 nhận qua `status.py upgrade-core`).
 - 2026-12-06: Sếp chốt trực tiếp (áp từ E003; E001, E002 giữ nguyên): chú thích hình khó hiểu kiểu phim tài liệu (tối đa 3 mỗi phút) và vai trò + nguồn + năm cho người nói không rõ tên, dòng tên to rõ (`plan_lint.caption_checks`, M1b; bộ dựng `labels3`; brief qc-chapter, qc-final).
+- 2026-12-06: Sếp chốt trực tiếp (hiệu lực ngay, mọi tập từ E002): mô tả video không có link nào (nguồn ghi bằng chữ), ≥ 3 từ khóa chính mỗi từ ≥ 3 lần, từ khóa chính nhất trong 150 ký tự đầu (sổ tay C.1 mục 11-12; `meta_check.py`).
 - Đang chờ (chi tiết ở `docs/decisions.md`):
   - Thư viện nhạc (Chrome cần một tài khoản có kênh YouTube, kênh nào cũng được).
   - Banner; tên và bộ áo của kênh 2-3. Thư viện nhạc mở rộng (đang 9 bài). (Logo R chốt 2026-12-06, đã gắn vào video từ E002.)

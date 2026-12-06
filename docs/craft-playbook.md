@@ -1,5 +1,5 @@
 # Sổ tay tay nghề Raumzeugen
-Bản 1.19, 2026-12-06. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
+Bản 1.23, 2026-12-06. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
 
 Cách dùng:
 - Mọi điều ở đây là **mặc định**. Làm khác thì theo **Điều 6 của hiến pháp**: có bằng chứng, hoặc khai báo thí nghiệm.
@@ -356,7 +356,7 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 - **Mô tả, hashtag, tag**: theo C.1 bên dưới.
 - **Phụ đề CC**: file `.srt` tiếng Đức xuất từ mốc thời gian từng từ.
 - **Danh sách phát** theo vùng đề trong la bàn.
-- **Bình luận ghim**: nguồn chính kèm link. Nếu đề liên quan đổ bộ Mặt Trăng, thêm bằng chứng đổ bộ là thật (ảnh LRO). Khi đề gắn với ký ức tập thể (1969, 1986) thì thêm một câu hỏi mời bình luận.
+- **Bình luận ghim**: nguồn chính (ghi bằng chữ như trong mô tả; mô tả không có link, luật C.1 mục 11). Nếu đề liên quan đổ bộ Mặt Trăng, thêm bằng chứng đổ bộ là thật (ảnh LRO). Khi đề gắn với ký ức tập thể (1969, 1986) thì thêm một câu hỏi mời bình luận.
 - **Quảng cáo giữa video**: đặt ở điểm ngắt chương, không cắt ngang cao trào.
 - **Quản lý bình luận**:
   - Xóa bình luận tô hồng Quốc xã hoặc phủ nhận tội ác.
@@ -374,22 +374,26 @@ Căn cứ: metadata của 54 video trong ngách (`research/metadata-2026-12-04/m
 
 Không nhồi từ khóa.
 
+**Luật Sếp chốt 2026-12-06 (hiệu lực ngay, mọi tập từ E002; `meta_check.py` bắt):** mô tả **không có link nào** (mục 11) và **chuẩn SEO theo từ khóa chính** (mục 12).
+
 **Mô tả: khung mặc định** (tiếng Đức, khoảng 1.200-2.500 ký tự, tối đa 5.000):
 ```
-[Dòng 1-2, ≤150 ký tự đầu là phần hiện trước nút "thêm": một cảnh có thời điểm và nơi chốn, cộng câu hỏi lớn của tập. Tên sứ mệnh hoặc nhân vật chính có mặt tự nhiên.]
+[Dòng 1-2, ≤150 ký tự đầu là phần hiện trước nút "mehr" (thêm): một cảnh có thời điểm và nơi chốn, cộng câu hỏi lớn của tập. Từ khóa chính nhất có mặt tự nhiên trong 150 ký tự này.]
 
 [Đoạn 2, 2-4 câu: chuyện gì, góc mới của tập, góc Đức/Áo/Thụy Sĩ nếu có. Gợi, không lộ cú lật cuối.]
+
+[Đoạn 3 tùy chọn, 2-3 câu: bối cảnh (sứ mệnh, thời kỳ, tổ chức), chỗ tự nhiên cho từ khóa chính lần 2-3.]
 
 Kapitel
 0:00 [tên chương 1]
 …
 
 Quellen
-- [báo cáo chính thức, sách, kho lưu trữ; có link khi có]
+- [báo cáo chính thức, sách, kho lưu trữ: tên cơ quan/tác giả + tên tài liệu + mã hồ sơ + năm; KHÔNG link]
 
 Bild- und Tonmaterial
-- [kho lưu trữ + "gemeinfrei" (phạm vi công cộng) hoặc giấy phép]
-- [ảnh CC: tác giả, nguồn, giấy phép kèm link, "bearbeitet" (đã chỉnh sửa)]
+- [kho lưu trữ + tên phim/mã hồ sơ + "gemeinfrei" (phạm vi công cộng) hoặc giấy phép, vd "NASA, Film S69-xxxx, gemeinfrei"; KHÔNG link]
+- [ảnh CC: tác giả, nguồn, tên đầy đủ giấy phép kèm phiên bản (vd "Creative Commons Namensnennung 4.0 International (CC BY 4.0)"), "bearbeitet" (đã chỉnh sửa); KHÔNG link]
 - Musik: YouTube Audio Library (chỉ loại không cần ghi công)
 
 Zitate
@@ -414,10 +418,17 @@ Luật cho mô tả:
    - **[S]** Chỉ 14/54 video có chương. Đây là điểm khác biệt rẻ.
 5. **Quellen và Bild- und Tonmaterial bắt buộc** (hiến pháp Điều 3 mục 1, 2, 11). **[S]** Chỉ 19/54 video có mục nguồn rõ.
 6. **Transparenz bắt buộc** (hiến pháp Điều 3 mục 9): mô tả luôn nói rõ giọng tổng hợp (lời đọc thì không nhắc, từ E002). Thêm câu về ảnh AI khi tập có dùng. Khi đăng, kiểm mục "Veränderte oder synthetische Inhalte" (nội dung bị chỉnh sửa hoặc tổng hợp) trong YouTube Studio và bật nếu chính sách hiện hành yêu cầu.
-7. **Mô tả trung lập về kênh** (hiến pháp Điều 7a): bản trong kho không có tên kênh. Câu mời đăng ký, tag tên kênh, link riêng của kênh (Impressum nếu kênh có) do người đăng gắn vào chỗ `[KANAL]`.
+7. **Mô tả trung lập về kênh** (hiến pháp Điều 7a): bản trong kho không có tên kênh. Câu mời đăng ký và tag tên kênh do người đăng gắn vào chỗ `[KANAL]`, không kèm link (mục 11; Impressum Sếp xử lý ở cấp tài khoản).
 8. **Đề thảm họa hoặc dính Quốc xã**: tránh từ ngữ gây sốc trong mô tả và tag (ví dụ tả thi thể, "KZ" hay "SS" làm từ khóa) để giảm rủi ro bị giới hạn quảng cáo. Nói sự thật bằng lời trung tính ("Unglück", "Zwangsarbeit").
 9. Lời mời đăng ký 1 câu, đặt cuối, dùng câu đã duyệt ở `channel-page.md`. Không hứa lịch đăng cố định khi chưa chạy ổn định.
-10. Link (danh sách phát, tập liên quan) để sau Transparenz, khi kênh đã có tập liên quan.
+10. Tập liên quan, danh sách phát: không đặt link trong mô tả (mục 11); dùng màn hình kết, thẻ YouTube và danh sách phát.
+11. **Không link trong mô tả** (Sếp chốt 2026-12-06, hiệu lực ngay, mọi tập từ E002): không URL, không "www.", không tên miền (kể cả "nasa.gov", "archive.org"), kể cả link giấy phép CC. Nguồn vẫn ghi đủ nhưng bằng chữ: tên cơ quan/kho + mã hồ sơ hoặc tên phim + giấy phép (vd "NASA, Film S69-xxxx, gemeinfrei"). Link gốc vẫn giữ ở `facts.md`, `footage.yaml`, `images.yaml`, `oton.yaml` để trả lời bình luận, phản đối Content ID. Lưu ý giấy phép: CC 4.0 cho ghi công "theo cách hợp lý" nên tên đầy đủ + phiên bản là đủ; CC 2.0/3.0 về chữ đòi kèm URI giấy phép, nên ưu tiên ảnh phạm vi công cộng hoặc CC 4.0, và khi phải dùng CC 2.0/3.0 thì ghi tên đầy đủ + phiên bản giấy phép.
+12. **Chuẩn SEO theo từ khóa chính** (Sếp chốt 2026-12-06, hiệu lực ngay, mọi tập từ E002):
+    - Chọn **ít nhất 3 từ khóa chính** tiếng Đức. Có credit vidIQ thì lấy từ `vidiq_keyword_research` (country DE; ưu tiên lượng tìm ở Đức, đang tăng, đúng nội dung tập); hết credit thì lấy từ phiếu đề và tiêu đề đã duyệt, ghi "chưa kiểm vidIQ".
+    - Khai trong `goi-dang/metadata.md` ở khối `## Keywords (keywords_main)` (khối ```, mỗi dòng một từ khóa, **dòng đầu là từ khóa chính nhất**), ghi nguồn số liệu ngay dưới khối.
+    - **Mỗi từ khóa xuất hiện ít nhất 3 lần** trong mô tả (máy đếm cả biến cách tiếng Đức như "Kalten Krieg", không đếm hashtag và từ ghép), rải tự nhiên qua đoạn mở, đoạn 2-3, chương và nguồn. Không nhồi: quá 8 lần máy cảnh báo; không lặp câu chỉ để đếm.
+    - **Từ khóa chính nhất nằm trong 1-2 câu đầu**, trong 150 ký tự đầu (phần trước nút "mehr").
+    - Vẫn giữ: danh sách chương có mốc giờ, dòng Transparenz (câu báo dùng AI), hashtag hợp lệ (mục Hashtag bên dưới).
 
 **Hashtag**:
 - Mặc định **3 hashtag ở cuối mô tả** (được 2-5). Không đặt hashtag trong tiêu đề.
@@ -505,9 +516,10 @@ Chạy script trên bản mô tả và danh sách tag, ghi kết quả vào nh�
 - Số tag từ 12 đến 20, tổng dưới 500 ký tự. Không có tên kênh đối thủ.
 - Không có từ giật tít trong danh sách cấm (`title-thumbnail-rules.md` 2.1 mục 4).
 - Mốc chương tăng dần, mỗi chương dài từ 10 giây, khớp mốc thật trong bản dựng.
+- Từ E002 (Sếp chốt 2026-12-06): mô tả không có URL, "www." hay tên miền; khối `## Keywords` khai từ 3 từ khóa chính; mỗi từ khóa từ 3 lần trong mô tả (không tính hashtag); từ khóa đầu nằm trong 150 ký tự đầu; quá 8 lần thì cảnh báo nhồi. Test: `core/tests/test_meta_desc.py`.
 
 ### C.4 Cập nhật sau khi đăng
-- Khi có tập mới liên quan: thêm link vào mô tả các tập cũ, và đổi màn hình kết sang tập liên quan.
+- Khi có tập mới liên quan: đổi màn hình kết và thẻ YouTube của các tập cũ sang tập liên quan (mô tả không có link, C.1 mục 11).
 - **Khi phát hiện lỗi dữ kiện**:
   - Ghi "Korrektur:" (đính chính) kèm nội dung đúng và nguồn, và ghi cả ở bình luận ghim:
     - Lỗi nhỏ: đặt ngay sau đoạn 2, trước "Kapitel", để không đẩy dòng mở đầu xuống dưới nút "thêm".
@@ -579,6 +591,7 @@ Chạy script trên bản mô tả và danh sách tag, ghi kết quả vào nh�
 | 2026-12-04 | Test Apollo 13 (58 giây, 3 bản) | Sa bàn, tiếng gốc, nhạc tự hạ và tắt đúng lúc, SFX gắn cảnh | Dễ hiểu và giữ chân hơn bản chỉ có tư liệu và nhạc | Gemini so cạnh nhau: B 8,5 / A 7,0 / C 5,5; chấm riêng gần như ngang nhau | Sếp duyệt B làm mặc định (B.1-B.3) |
 
 ## Lịch sử sổ tay
+- 1.23 (2026-12-06): Sếp chốt, hiệu lực ngay, mọi tập từ E002 (C.1 mục 11-12, C.3): mô tả không có link nào (nguồn ghi bằng chữ: cơ quan/kho + mã hồ sơ + giấy phép); ít nhất 3 từ khóa chính (vidIQ keyword_research nếu có credit), mỗi từ khóa từ 3 lần, từ khóa chính nhất trong 150 ký tự đầu; khai ở `## Keywords` của `metadata.md`; `meta_check.py` bắt.
 - 1.22 (2026-12-06): Sếp chốt, áp từ E003 (B.1): chú thích hình khó hiểu một dòng kiểu phim tài liệu (tối đa 3 mỗi phút, không 2 trong 10 s, không trong 8 s đầu, hình đứng thay chỉ mô tả đúng cái trong hình); người nói không rõ tên ghi vai trò + nguồn + năm; dòng tên người nói to, chữ trắng.
 - 1.21 (2026-12-06): rà "khuôn mẫu / kênh AI" trên E002, Fable 5.2 vòng 1 SỬA (B.1): phụ đề tiếng gốc 2 dòng không ngoặc kép, tên người nói ở lời trích đầu/then chốt/quay lại (Sếp chốt), hình người nói khi có tiếng gốc; tư liệu chạy thẳng, viền tối nhẹ, hình hiện đại không hạt phim; tài liệu phải đẩy vào dòng được kể; trần đứng thay theo nguồn; dò viền đen từng cảnh. Máy kiểm từ E003 (`doc_look`).
 - 1.20 (2026-12-06): Sếp chốt, hiệu lực ngay: logo đậm 0,80 (thay 0,85); nhãn Mono chỉ người/nơi/thời điểm, chỉ lần đầu, không giải thích loại hình, không trên hình đứng thay; dấu FALSCH / X đỏ tối đa 1 mỗi tập (B.1, B.3).

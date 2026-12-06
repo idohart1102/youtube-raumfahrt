@@ -1,8 +1,13 @@
 """Kiểm metadata trước khi vào kho (sổ tay C.1, C.3; title-thumbnail-rules 2.1).
 
   .venv/bin/python core/scripts/meta_check.py E001
-Đọc goi-dang/metadata.md (mục "## Titel" bảng, "## Beschreibung" khối ```, "## Tags" khối ```) và goi-dang/chapters.txt
-(mốc thật từ timeline.py). Ghi qa/meta_check.md + dòng cổng 'meta'.
+Đọc goi-dang/metadata.md (mục "## Titel" bảng, "## Beschreibung" khối ```, "## Tags" khối ```, "## Keywords" khối ```)
+và goi-dang/chapters.txt (mốc thật từ timeline.py). Ghi qa/meta_check.md + dòng cổng 'meta'.
+
+Luật mô tả Sếp chốt 2026-12-06 (hiệu lực ngay, mọi tập từ E002; sổ tay C.1 mục 11-12):
+- Mô tả không có link nào: không URL, không "www.", không tên miền. Nguồn ghi bằng chữ (cơ quan/kho + mã hồ sơ + giấy phép).
+- Khai ít nhất 3 từ khóa chính ở khối "## Keywords" (mỗi dòng một từ khóa, dòng đầu là từ khóa chính nhất); mỗi từ khóa
+  xuất hiện ít nhất 3 lần trong mô tả (không tính hashtag); từ khóa đầu nằm trong 150 ký tự đầu (phần trước nút "mehr").
 """
 import argparse
 import re
@@ -22,8 +27,68 @@ ABBR = {'NASA', 'ISS', 'ESA', 'DLR', 'DDR', 'N1', 'USA', 'UdSSR', 'JPL', 'KSC', 
 
 
 def block(text, head):
-    m = re.search(rf'^## {head}\s*\n```[^\n]*\n(.*?)\n```', text, re.S | re.M)
+    m = re.search(rf'^## {head}[^\n]*\n```[^\n]*\n(.*?)\n```', text, re.S | re.M)
     return m.group(1) if m else ''
+
+
+# luật mô tả 2026-12-06: không link, từ khóa chính
+DESC_RULES_FROM = 2          # áp từ E002
+KW_MIN, KW_REPEAT, KW_STUFF = 3, 3, 8
+TLD = (r'de|at|ch|com|org|net|gov|edu|mil|int|eu|uk|io|info|tv|be|fr|it|nl|ru|us|me|ly|gl|gle|co|app|news|online|site|'
+       r'html?|php|pdf')
+URL_RE = re.compile(rf'(https?://|\bwww\.|\b[a-z0-9][a-z0-9-]*(\.[a-z0-9-]+)*\.({TLD})\b(?!-))', re.I)
+
+
+def url_hits(desc):
+    """Mọi chuỗi trông như link trong mô tả: http(s)://, www., tên miền (vd nasa.gov, archive.org)."""
+    out = []
+    for m in URL_RE.finditer(desc):
+        a, b = desc.rfind('\n', 0, m.start()) + 1, desc.find('\n', m.end())
+        out.append(desc[a:b if b >= 0 else None].strip())
+    return list(dict.fromkeys(out))
+
+
+def keywords(md):
+    """Từ khóa chính khai ở khối "## Keywords" (mỗi dòng hoặc cách nhau dấu phẩy; dòng đầu là từ khóa chính nhất)."""
+    raw = block(md, 'Keywords')
+    return [k.strip() for k in re.split(r'[,\n]', raw) if k.strip() and not k.strip().startswith('#')]
+
+
+def _stem(w):
+    w = w.lower()
+    if len(w) > 4:
+        w = re.sub(r'(en|er|es|em|e|n|s)$', '', w)
+    return w
+
+
+def kw_pattern(kw):
+    """Khớp từ khóa có biến cách tiếng Đức (Kalter Krieg ~ Kalten Krieges, Atomwaffe ~ Atomwaffen); không khớp giữa từ ghép."""
+    words = re.findall(r'[\wÄÖÜäöüß]+', kw)
+    body = r'[\s\-]+'.join(re.escape(_stem(w)) + r'[a-zäöüß]{0,3}' for w in words)
+    return re.compile(rf'(?<![\w#]){body}(?!\w)', re.I)
+
+
+def kw_count(desc, kw):
+    text = re.sub(r'(?<!\w)#\w+', ' ', desc)   # hashtag không tính
+    return len(kw_pattern(kw).findall(text))
+
+
+def desc_rules(desc, kws):
+    """Lỗi và cảnh báo theo luật mô tả 2026-12-06. Trả (E, W, counts)."""
+    E, W = [], []
+    for h in url_hits(desc):
+        E.append(f'mô tả có link/tên miền (luật 2026-12-06: nguồn ghi bằng chữ, không link): „{h[:90]}“')
+    if len(kws) < KW_MIN:
+        E.append(f'khai {len(kws)} từ khóa chính ở khối "## Keywords" (cần từ {KW_MIN})')
+    counts = {k: kw_count(desc, k) for k in kws}
+    for k, n in counts.items():
+        if n < KW_REPEAT:
+            E.append(f'từ khóa chính „{k}“ xuất hiện {n} lần trong mô tả (cần từ {KW_REPEAT}, không tính hashtag)')
+        elif n > KW_STUFF:
+            W.append(f'từ khóa „{k}“ xuất hiện {n} lần: coi chừng nhồi từ khóa')
+    if kws and not kw_pattern(kws[0]).search(desc[:150]):
+        E.append(f'từ khóa chính nhất „{kws[0]}“ không nằm trong 150 ký tự đầu mô tả (phần trước nút „mehr“)')
+    return E, W, counts
 
 
 def secs(ts):
@@ -93,6 +158,12 @@ def main():
     for nm in ('Raumzeugen',):
         if nm.lower() in (desc + tags_raw).lower():
             E.append(f'bản trong kho có tên kênh "{nm}" (gắn lúc đăng qua [KANAL])')
+    kws = keywords(md)
+    counts = {}
+    if rz.ep_num(ep) >= DESC_RULES_FROM:
+        e2, w2, counts = desc_rules(desc, kws)
+        E += e2
+        W += w2
     if len(desc) > 5000:
         E.append(f'mô tả {len(desc)} ký tự > 5.000')
 
@@ -135,7 +206,8 @@ def main():
     out.write_text('# Kiểm metadata bằng máy (C.3)\n\n'
                    f'Tiêu đề ({n} ký tự): {title}\n\nKết luận: **{"ĐẠT" if not E else "KHÔNG ĐẠT"}** ({len(E)} lỗi, {len(W)} cảnh báo)\n\n'
                    '## Lỗi\n' + ''.join(f'- {x}\n' for x in E) + '\n## Cảnh báo\n' + ''.join(f'- {x}\n' for x in W) +
-                   f'\n## Số đo\n- Mô tả {len(desc)} ký tự; {len(tags_h)} hashtag; {len(tags)} tag ({tot} ký tự); {len(ch_desc)} chương\n',
+                   f'\n## Số đo\n- Mô tả {len(desc)} ký tự; {len(tags_h)} hashtag; {len(tags)} tag ({tot} ký tự); {len(ch_desc)} chương\n'
+                   + ''.join(f'- Từ khóa „{k}“: {n} lần\n' for k, n in counts.items()),
                    encoding='utf-8')
     rz.gate_log(ep, 'meta', 'ĐẠT' if not E else 'KHÔNG ĐẠT', 'meta_check.py', out, note=f'{len(E)} lỗi',
                 in_sha=sigs.current(ep, 'meta'))
