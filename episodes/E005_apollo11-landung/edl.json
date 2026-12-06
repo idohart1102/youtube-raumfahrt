@@ -165,7 +165,7 @@
     },
     "layers": [
      {
-      "img": "sab-papier",
+      "img": "sab-papier-notiz",
       "x": 0.5,
       "y": 0.5,
       "w": 0.3,
@@ -174,33 +174,10 @@
       "role": "bg"
      }
     ],
-    "items": [
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 430,
-      "text": "1201   GO",
-      "at": "ch00_4+10.60",
-      "size": 44,
-      "font": "mono",
-      "color": "#1d1a16",
-      "anchor": "middle"
-     },
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 540,
-      "text": "1202   GO",
-      "at": "ch00_4+11.20",
-      "size": 44,
-      "font": "mono",
-      "color": "#1d1a16",
-      "anchor": "middle"
-     }
-    ]
+    "items": []
    },
    "illus_method": "b",
-   "illus_reason": "Thẻ minh họa trên ảnh thật trang giấy trơn (I34); chữ đánh máy theo facts (F31), không phải tài liệu gốc của Garman"
+   "illus_reason": "Tờ giấy thật (I34) với nét bút mờ không đọc được: minh họa tờ viết tay, không giả tài liệu gốc của Garman (MrBeast chọn 2026-12-06)"
   },
   {
    "at": "ch00_5",
@@ -1391,7 +1368,7 @@
    "caption": "Armstrong im LM-Simulator · Juni 1969"
   },
   {
-   "id": "s074",
+   "id": "s265",
    "at": "ch03_3",
    "year": 1969,
    "kind": "still",
@@ -1475,7 +1452,7 @@
    "illus_reason": "Lệnh hủy trong buổi tập là không cần thiết (F29); không có hình"
   },
   {
-   "id": "s264",
+   "id": "s266",
    "at": "ch03_5",
    "year": 1969,
    "kind": "illus",
@@ -1542,7 +1519,7 @@
    "in": 37.15
   },
   {
-   "id": "s083",
+   "id": "s267",
    "at": "ch03_7+5.00",
    "year": 1969,
    "kind": "illus",
@@ -4290,17 +4267,48 @@
   },
   {
    "id": "s236b",
-   "at": "ch10_1:Präsident",
+   "at": "ch10_1:Festessen",
    "year": 1969,
    "kind": "still",
    "img": "I35",
    "motion": "in",
-   "stand_in": "Offizielles Crew-Porträt 1969, nicht das Festessen in Los Angeles",
+   "stand_in": "Offizielles Crew-Porträt 1969 (die genannte Besatzung), nicht das Festessen selbst",
    "anchor": {
     "x": 0.5,
     "y": 0.4
-   },
-   "caption": "Armstrong, Collins, Aldrin · 1969"
+   }
+  },
+  {
+   "id": "s236c",
+   "at": "ch10_1:Präsident",
+   "year": 1969,
+   "kind": "illus",
+   "illus_method": "a",
+   "illus_reason": "Nixon trao Huân chương Tự do cho tổ bay (F48); không có ảnh buổi lễ",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "FREIHEITSMEDAILLE",
+      "at": "ch10_1:Freiheitsmedaille",
+      "size": 56,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   }
   },
   {
    "id": "s263",
@@ -4333,6 +4341,15 @@
    },
    "illus_method": "a",
    "illus_reason": "Nixon trao giải cho cả đội qua Bales (F48, F56); không có ảnh buổi lễ"
+  },
+  {
+   "id": "s263b",
+   "at": "ch10_2:Stellvertretend",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F03",
+   "in": 2238.95,
+   "stand_in": "Kontrollzentrum Houston während Apollo 11 (NASA-Film), steht für das Team, nicht die Ehrung in Los Angeles"
   },
   {
    "at": "ch10_3",

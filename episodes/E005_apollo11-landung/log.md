@@ -235,3 +235,4 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s213.json (0.0 MB): cảnh s213 không còn trong kế hoạch
 - 2026-12-06T23:29:54 dọn media bị loại [clip-bo] build/public/clips/s213.mp4 (3.0 MB): cảnh s213 không còn trong kế hoạch
 - 2026-12-06T23:29:54 prune.py: đã dọn 24 file, giải phóng 0.06 GB
+- 2026-12-06T23:32:52 gỡ cờ dừng (thêm 1 lượt cho sheet): MrBeast quyết 2026-12-06: s014 đổi hướng (giấy thật, nét bút không đọc được), s067 đổi sang dòng thời gian, s177 tách lại mép mặt Duke; nội dung đã đổi, soi lại. Cổng vẫn phải ĐẠT.

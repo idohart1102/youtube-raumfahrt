@@ -132,7 +132,7 @@
    "ch": "ch00",
    "kind": "illus",
    "start": 66.7,
-   "sig": "fd1b791980e7",
+   "sig": "3582ae3522ea",
    "foot": null
   },
   {
@@ -700,7 +700,7 @@
    "ch": "ch03",
    "kind": "illus",
    "start": 323.033,
-   "sig": "46bececaa048",
+   "sig": "b32939e6049f",
    "foot": null
   },
   {
@@ -743,12 +743,15 @@
    ]
   },
   {
-   "id": "s074",
+   "id": "s265",
    "ch": "ch03",
-   "kind": "illus",
+   "kind": "still",
    "start": 365.233,
-   "sig": "ff0b75b61dc3",
-   "foot": null
+   "sig": "3ae9212545df",
+   "foot": [
+    "still",
+    "I09"
+   ]
   },
   {
    "id": "s075",
@@ -767,23 +770,11 @@
    "foot": null
   },
   {
-   "id": "s260",
-   "ch": "ch03",
-   "kind": "clip",
-   "start": 387.6,
-   "sig": "c8494446a570",
-   "foot": [
-    "clip",
-    "F07",
-    124.06
-   ]
-  },
-  {
-   "id": "s264",
+   "id": "s266",
    "ch": "ch03",
    "kind": "illus",
-   "start": 392.7,
-   "sig": "d1a864a7a484",
+   "start": 387.6,
+   "sig": "743155f65d8b",
    "foot": null
   },
   {
@@ -835,15 +826,12 @@
    ]
   },
   {
-   "id": "s083",
+   "id": "s267",
    "ch": "ch03",
-   "kind": "still",
+   "kind": "illus",
    "start": 416.533,
-   "sig": "2ecb1bdd915e",
-   "foot": [
-    "still",
-    "I12"
-   ]
+   "sig": "1656e281d2e2",
+   "foot": null
   },
   {
    "id": "s084",
@@ -1873,7 +1861,7 @@
    "ch": "ch07",
    "kind": "illus",
    "start": 907.7,
-   "sig": "efa88507c435",
+   "sig": "726ad800431b",
    "foot": null
   },
   {
@@ -2396,7 +2384,7 @@
    "ch": "ch10",
    "kind": "still",
    "start": 1199.933,
-   "sig": "12fbedd1b2aa",
+   "sig": "debddda5b780",
    "foot": [
     "still",
     "I35"
@@ -3229,7 +3217,28 @@
   ],
   "d06b70a984f7": [
    "s254"
+  ],
+  "3582ae3522ea": [
+   "s014"
+  ],
+  "b32939e6049f": [
+   "s067"
+  ],
+  "3ae9212545df": [
+   "s265"
+  ],
+  "743155f65d8b": [
+   "s266"
+  ],
+  "1656e281d2e2": [
+   "s267"
+  ],
+  "726ad800431b": [
+   "s177"
+  ],
+  "debddda5b780": [
+   "s236b"
   ]
  },
- "ts": "2026-12-06T23:31:06"
+ "ts": "2026-12-06T23:35:40"
 }
