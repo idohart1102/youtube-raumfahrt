@@ -20,8 +20,9 @@ Chỉ xóa thứ đã bị loại VÀ đã có bản thay, không còn được 
    (qa/thumb_choice.json chưa có `pick`) thì không xóa gì của mục 7: không nháp, không ảnh mẫu, không phương án nào.
    Sếp chọn xong (status.py thumb-choice): xóa thêm `thumb-khong-chon` = phương án không được chọn trong goi-dang/thumb/
    (ghi log.md trước: tên file, nguồn ảnh nền, lý do), ghi `deleted:` vào qa/thumb_choice.json. Bản Sếp chọn không bao giờ bị xóa.
-6. `ban-sao-cham`: bản sao hình/tiếng gửi người chấm trong qa/runs/*/ (kết quả chấm đã ghi ở qa/ và gates.jsonl;
-   bản gốc vẫn còn). File chữ trong qa/runs giữ nguyên.
+6. `ban-sao-cham`: bản sao hình/tiếng gửi người chấm trong qa/runs/ (kết quả chấm đã ghi ở qa/ và gates.jsonl;
+   bản gốc vẫn còn). File chữ trong qa/runs giữ nguyên. Đang có lượt chấm chạy (khóa rz.review_lock ở qa/.cham-dang-chay/,
+   sổ lỗi 77) thì bỏ qua cả mục này, in cảnh báo, không lỗi.
 
 Không bao giờ đụng: cache cảnh đang dùng, qa/chapters (bản đang chấm), build/audio, media/raw đang dùng hoặc chưa có
 ô `rejected`, thư viện nhạc chung, file của tập khác, thứ ngoài thư mục tập. Tư liệu tải về nhưng chưa khai trong
@@ -121,7 +122,11 @@ def candidates(ep: Path):
             else:
                 notes.append(f'{len(extra)} đoạn giọng thừa, chờ cổng giọng ĐẠT mới xóa ({why})')
     # 6. bản sao gửi người chấm
-    for p in sorted((ep / 'qa' / 'runs').glob('*/*')):
+    live = rz.active_reviews(ep)  # sổ lỗi 77: đang có lượt chấm thì không đụng qa/runs (người chấm đang xem/nghe các bản sao)
+    if live:
+        notes.append(f"ban-sao-cham: CẢNH BÁO có {len(live)} lượt chấm đang chạy "
+                     f"({', '.join(x.get('who', '?') for x in live)}): bỏ qua dọn qa/runs lần này")
+    for p in [] if live else sorted((ep / 'qa' / 'runs').glob('*/*')):
         if p.is_file() and p.suffix.lower() in MEDIA:
             out.append(('ban-sao-cham', p, f'bản sao gửi người chấm ({p.parent.name}); bản gốc còn'))
     # 7. nháp thumbnail bị loại (skill tao-thumbnail mục 8)
@@ -193,6 +198,10 @@ def apply(ep: Path, items) -> tuple[int, int]:
     """Xóa danh sách đã lọc: ghi log.md TRƯỚC từng file, chỉ trong thư mục tập; đánh deleted: trong footage/images."""
     for _, p, _ in items:
         assert ep in p.resolve().parents, p  # không bao giờ ra ngoài thư mục tập
+    runs = (ep / 'qa' / 'runs').resolve()
+    if any(runs in p.resolve().parents for _, p, _ in items) and rz.active_reviews(ep):  # lượt chấm bắt đầu sau lúc lập danh sách
+        print('prune: CẢNH BÁO có lượt chấm đang chạy: bỏ qua các file trong qa/runs')
+        items = [x for x in items if runs not in x[1].resolve().parents]
     tot = sum(size(p) for _, p, _ in items)
     if not items:
         return 0, 0
@@ -235,7 +244,10 @@ def apply(ep: Path, items) -> tuple[int, int]:
 def auto(ep: Path, step: str) -> None:
     """Tự dọn ở cuối bước tu-lieu, giong, dung-tap (luật cứng 13, sổ lỗi 41). Không bao giờ làm hỏng bước chính."""
     try:
-        items, _ = candidates(ep)
+        items, notes = candidates(ep)
+        for x in notes:
+            if 'CẢNH BÁO' in x:  # sổ lỗi 77: lượt chấm đang chạy, đã bỏ qua qa/runs
+                print(f'prune (tự động, cuối bước {step}): {x}')
         if items:
             n, tot = apply(ep, items)
             print(f'prune (tự động, cuối bước {step}): {n} file, {tot / 1e9:.2f} GB')

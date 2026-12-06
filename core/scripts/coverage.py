@@ -315,7 +315,8 @@ def main():
     if E:
         raise SystemExit(1)
     if a.review:
-        review(ep, ss, rows, full=a.full)
+        with rz.review_lock(ep, 'coverage'):  # sổ lỗi 77: ảnh khung gửi GPT nằm ở qa/runs; bước dọn không đụng khi đang chấm
+            review(ep, ss, rows, full=a.full)
 
 
 if __name__ == '__main__':
