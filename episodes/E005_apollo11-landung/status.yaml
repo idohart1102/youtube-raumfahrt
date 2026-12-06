@@ -5,16 +5,16 @@ angle: 'Echtzeit-Störfall: Programmalarme, GO-Entscheidung, Handsteuerung über
 skin: raumzeugen
 length_group: 22-26
 created: '2026-12-06'
-step: 4b-ke-hoach
+step: 4c-anh-ghep
 can_sep: false
 can_sep_reason: ''
 duration_s: 1304.766667
-video_ratio: 0.517
+video_ratio: 0.514
 ai_images:
   ki: 0
   illustration: 0
 cards: 0
-scenes: 219
+scenes: 217
 first_pass_sheet_fail: 0.87
 final_score: null
 full_rerender: 0
@@ -24,14 +24,14 @@ cost:
   tts_chars: 8666
   images: 0
   vidiq_calls: 10
-  gpt_calls: 17
-  gemini_calls: 41
+  gpt_calls: 21
+  gemini_calls: 42
 drive_link: ''
 purge_at: ''
 channel: ''
 published: ''
 core_ver: 00253c205a35
-updated: '2026-12-07T05:15:42'
+updated: '2026-12-07T06:59:16'
 est_minutes: 22.3
 title_approved: 'Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte'
 title_approved_by: Sếp, 2026-12-06, qua MrBeast (msg_ed61e5a8e620), episodes/E005_apollo11-landung/promise.md
@@ -41,13 +41,12 @@ cap_bonus:
   voice: 1
   sheet: 4
 floor_override:
-  video_min_total: 0.6
-  video_min_first6: 0.65
+  video_min_total: 0.55
+  video_min_first6: 0.55
   video_min_window: 0.5
-  by: 'Sếp quyết 2026-12-06: E005 Apollo 11 phim thật 60% cả tập, 6 phút đầu 65%, mỗi đoạn ≥45% (thiếu phim hạ cánh và Houston
-    đúng nghĩa; không dùng phim sai nghĩa); core chỉ nhận sàn đoạn từ 0,5 nên ghi 0,50 (chặt hơn mức Sếp duyệt)'
-  set: '2026-12-06T23:08:52'
+  by: 'Sếp quyết 2026-12-07 (duyệt phương án a): kho phim NASA đúng nghĩa đã hết, ưu tiên hình đúng nghĩa'
+  set: '2026-12-07T06:38:38'
 voice_match: 0.9834
-real_ratio: 0.579
-still_ratio: 0.062
+real_ratio: 0.574
+still_ratio: 0.06
 thumb_choice: 2 phương án, Sếp chọn khi đăng

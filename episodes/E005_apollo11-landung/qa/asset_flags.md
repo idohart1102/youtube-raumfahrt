@@ -2,8 +2,9 @@
 
 | Cảnh | Nguồn | Cờ |
 |---|---|---|
-| s137 | F01 2001.8s | đứng hình từ 0.0 s |
-| s138 | F01 2007.1s | đứng hình từ 2.8 s |
+| s060 | F01 1983.1s | đứng hình từ 0.0 s; đứng hình từ 4.7 s |
+| s063 | F01 1967.2s | đứng hình từ 0.0 s |
+| s064 | F01 1975.2s | đứng hình từ 0.0 s |
 
 ## Hai đầu clip (bộ máy bản 5)
 | Cảnh | Đầu | Lỗi | Cách sửa |

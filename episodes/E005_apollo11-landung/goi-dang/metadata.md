@@ -26,7 +26,7 @@ Kapitel
 11:41 Das Geröllfeld
 13:36 Sechzig Sekunden
 16:08 Der Schalter
-18:33 Der Nebenraum
+18:34 Der Nebenraum
 19:52 Stop, Wait, Go
 
 Quellen

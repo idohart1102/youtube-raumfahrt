@@ -42,11 +42,11 @@
   "note": "Cả ba khung vẫn nhìn qua cửa sổ Eagle khi vào tiếng gốc của Charlie Duke. Khung đầu cũng gần trùng khung cuối s049."
  },
  "s065": {
-  "h0": "c0a99241dc45",
+  "h0": "8cd7f69dcd08",
   "by": "gpt-6.2-sol",
-  "page_sha": "74d4dcbca5bf",
-  "ts": "2026-12-07T00:46:49",
-  "note": "Cả ba khung lặp bố cục bốn chân dung của s036. Khung giữa và cuối lặp cả đường nối."
+  "page_sha": "7dc4b4c80c50",
+  "ts": "2026-12-07T06:45:56",
+  "note": "Khung 2–3 nối cả bốn người bằng các đoạn thẳng, nên chưa rõ Bales đang hỏi ngược về phía Garman."
  },
  "s088": {
   "h0": "f61322edddf6",
@@ -56,11 +56,11 @@
   "note": "Hai khung sau dùng chữ kiểu đánh máy cho danh sách mà lời kể mô tả là viết tay."
  },
  "s105": {
-  "h0": "d5e934ed62b4",
+  "h0": "cf1586011a52",
   "by": "gpt-6.2-sol",
-  "page_sha": "1333bbf3d9aa",
-  "ts": "2026-12-07T00:46:49",
-  "note": "Khung giữa và cuối lặp bố cục s102, khó phân biệt lượt Bales nói «Go» và lượt Kranz chuyển lời cho Duke."
+  "page_sha": "7dc4b4c80c50",
+  "ts": "2026-12-07T06:45:56",
+  "note": "Khung 2–3 lặp sơ đồ và nhãn tên của s102, chưa thấy lệnh Go được chuyển qua từng người."
  },
  "s106": {
   "h0": "9a62c307e1d0",
@@ -77,32 +77,25 @@
   "note": ""
  },
  "s126": {
-  "h0": "22b46f4523f2",
+  "h0": "e60dedb8a052",
   "by": "gpt-6.2-sol",
-  "page_sha": "1333bbf3d9aa",
-  "ts": "2026-12-07T00:46:49",
-  "note": "Ba khung lặp sơ đồ đã dùng. Ở khung giữa và cuối, đường nối chưa làm rõ hướng truyền câu «Same type!»."
+  "page_sha": "7dc4b4c80c50",
+  "ts": "2026-12-07T06:45:56",
+  "note": "Khung 2–3 lặp sơ đồ và nhãn tên, các đoạn nối cùng hiện nên chưa thấy tín hiệu chạy dọc chuỗi."
  },
  "s129": {
-  "h0": "4d8b70add1e2",
+  "h0": "c7359d5f6d17",
   "by": "gpt-6.2-sol",
-  "page_sha": "1333bbf3d9aa",
-  "ts": "2026-12-07T00:46:49",
-  "note": "Ba khung gần như trùng s126. Khung giữa và cuối dừng ở bốn người trong khi lời kể tín hiệu đi từ Houston tới Mặt Trăng."
- },
- "s178": {
-  "h0": "62c1459c3f7a",
-  "by": "gpt-6.2-sol",
-  "page_sha": "d0c2587602b0",
-  "ts": "2026-12-06T23:20:47",
-  "note": "Ba giây đầu khối tiếng gốc của Charlie Duke chiếu bề mặt Mặt Trăng. Bảng chưa ghi lý do vắng người nói."
+  "page_sha": "ad18f5a1f14a",
+  "ts": "2026-12-07T06:45:56",
+  "note": "Sơ đồ Garman → Bales → Kranz → Duke minh họa rõ đường truyền lời qua Houston."
  },
  "s179": {
-  "h0": "a4c3c6514f0e",
+  "h0": "28169c9da827",
   "by": "gpt-6.2-sol",
-  "page_sha": "d0c2587602b0",
-  "ts": "2026-12-06T23:20:47",
-  "note": "Khung đầu gần trùng khung cuối s178, cùng góc nhìn và cùng nguồn F03."
+  "page_sha": "0d850accdf0f",
+  "ts": "2026-12-07T06:45:56",
+  "note": ""
  },
  "s191": {
   "h0": "cf499c4d74db",
@@ -140,11 +133,11 @@
   "note": ""
  },
  "s215": {
-  "h0": "bed965ca2c8d",
+  "h0": "f301d4b6deb4",
   "by": "gpt-6.2-sol",
-  "page_sha": "57fc35808678",
-  "ts": "2026-12-06T18:38:31",
-  "note": ""
+  "page_sha": "0d850accdf0f",
+  "ts": "2026-12-07T06:45:56",
+  "note": "Khung 2–3 đặt «≈ 45 SEKUNDEN ÜBRIG» ngay dưới thanh có vạch «BINGO», nên mốc mà con số 45 giây áp dụng chưa rõ."
  },
  "s001": {
   "h0": "243c5a919031",
@@ -398,13 +391,6 @@
   "ts": "2026-12-06T23:20:47",
   "note": "Khung đầu gần như trùng khung cuối s058, nên điểm cắt khó nhận ra."
  },
- "s060": {
-  "h0": "234a43db9554",
-  "by": "gpt-6.2-sol",
-  "page_sha": "f6914c94b1d4",
-  "ts": "2026-12-06T23:20:47",
-  "note": "Khung đầu gần như trùng khung cuối s059."
- },
  "s061": {
   "h0": "5b6d8ba0c066",
   "by": "gpt-6.2-sol",
@@ -413,25 +399,25 @@
   "note": "Khung đầu vẫn gần như trùng khung cuối s060."
  },
  "s062": {
-  "h0": "5fb3453a97b2",
+  "h0": "4a3242e257b5",
   "by": "gpt-6.2-sol",
-  "page_sha": "f6914c94b1d4",
-  "ts": "2026-12-06T23:20:47",
-  "note": "Ở khung cuối, đèn vàng hiện rõ nhưng dòng chữ vàng bị cắt ở mép dưới."
+  "page_sha": "deab5a3e3253",
+  "ts": "2026-12-07T06:56:28",
+  "note": "Khung cuối có đèn PROG sáng đúng ý lời dẫn. Khung đầu lặp lại bố cục DSKY của đoạn mở."
  },
  "s063": {
-  "h0": "52f6b1cd66f4",
+  "h0": "e86ac01466c5",
   "by": "gpt-6.2-sol",
-  "page_sha": "f6914c94b1d4",
-  "ts": "2026-12-06T23:20:47",
+  "page_sha": "eefafb4a4c65",
+  "ts": "2026-12-07T06:45:56",
   "note": ""
  },
  "s064": {
-  "h0": "40d0fb77e095",
+  "h0": "50e95efccbe4",
   "by": "gpt-6.2-sol",
-  "page_sha": "c1f9b213ace5",
-  "ts": "2026-12-06T23:20:47",
-  "note": ""
+  "page_sha": "eefafb4a4c65",
+  "ts": "2026-12-07T06:45:56",
+  "note": "Khung đầu s064 gần như trùng khung cuối s063, khiến điểm cắt ở 305,5 giây khó nhận ra."
  },
  "s066": {
   "h0": "651edf7632ff",
@@ -853,20 +839,6 @@
   "ts": "2026-12-06T23:20:47",
   "note": "Khung đầu sáng và nhòe rõ hơn khung cuối s153, tạo cú nhảy nhẹ. Cảnh dài 2,4 giây."
  },
- "s155": {
-  "h0": "cc439d815634",
-  "by": "gpt-6.2-sol",
-  "page_sha": "b94bef66af29",
-  "ts": "2026-12-06T23:20:47",
-  "note": "Khung đầu trở lại góc cửa sổ rất giống s153 khi lời chuyển sang màn hình dưới mặt đất."
- },
- "s156": {
-  "h0": "a6e8b02e23d8",
-  "by": "gpt-6.2-sol",
-  "page_sha": "f65ee0fda612",
-  "ts": "2026-12-06T18:38:31",
-  "note": ""
- },
  "s157": {
   "h0": "0e8aa25c2b42",
   "by": "gpt-6.2-sol",
@@ -1197,11 +1169,11 @@
   "note": "Dòng «Stop, Wait, Go» còn ở góc trái dưới trong hai khung đầu, chồng thời gian với thẻ ngày và địa điểm ở khung giữa."
  },
  "s239": {
-  "h0": "976680e9b24f",
+  "h0": "22222ad6515b",
   "by": "gpt-6.2-sol",
-  "page_sha": "43d431af520b",
-  "ts": "2026-12-06T23:20:47",
-  "note": ""
+  "page_sha": "acf49f3c20c1",
+  "ts": "2026-12-07T06:45:56",
+  "note": "Cả 3 khung dùng ảnh Steve Bales nhận kỷ niệm chương ở Iowa dưới lời Nixon tại buổi lễ ở Los Angeles, nên dễ lẫn hai dịp. [Ảnh gốc](https://commons.wikimedia.org/wiki/File:Steve_bales.jpg), [biên bản Quốc hội](https://www.govinfo.gov/content/pkg/GPO-CRECB-1969-pt19/pdf/GPO-CRECB-1969-pt19-2-2.pdf#page=2)."
  },
  "s241": {
   "h0": "46f5017a5c8f",
@@ -1274,10 +1246,10 @@
   "note": "Dòng thời gian trên nền lưới minh họa rõ phần tiểu sử. Các mốc Ottumwa 1942 và NASA 1964 khớp lời."
  },
  "s036": {
-  "h0": "50cab1878c76",
+  "h0": "26ad595f698f",
   "by": "gpt-6.2-sol",
-  "page_sha": "74d4dcbca5bf",
-  "ts": "2026-12-07T00:46:49",
+  "page_sha": "eefafb4a4c65",
+  "ts": "2026-12-07T06:45:56",
   "note": ""
  },
  "s038": {
@@ -1344,11 +1316,11 @@
   "note": "Khung giữa và cuối lặp cách hiện ô của s096. Bước dọn chỗ khi khởi động lại chưa rõ trong các khung mẫu."
  },
  "s102": {
-  "h0": "808e46d62ac0",
+  "h0": "4581b3ad18ba",
   "by": "gpt-6.2-sol",
-  "page_sha": "1333bbf3d9aa",
-  "ts": "2026-12-07T00:46:49",
-  "note": "Ở khung giữa và cuối, đường nối hiện trên cả bốn chân dung nên khó thấy lượt Garman báo cho Bales."
+  "page_sha": "7dc4b4c80c50",
+  "ts": "2026-12-07T06:45:56",
+  "note": "Khung 2–3 lặp bố cục và nhãn tên của s065, chưa thể hiện lượt Garman trả lời Bales."
  },
  "s103": {
   "h0": "542b19be84de",
@@ -1372,11 +1344,11 @@
   "note": "Khung mẫu có dải đen hai bên. Cảnh dùng góc nhìn từ Eagle cho tiếng gốc của Armstrong nhưng chưa khai lý do vắng người nói."
  },
  "s176": {
-  "h0": "2651c723ef99",
+  "h0": "d0ad3b15d630",
   "by": "gpt-6.2-sol",
-  "page_sha": "d0c2587602b0",
-  "ts": "2026-12-06T23:20:47",
-  "note": ""
+  "page_sha": "ad18f5a1f14a",
+  "ts": "2026-12-07T06:45:56",
+  "note": "Hai khung phòng điều khiển và khung cuối nhìn xuống bề mặt Mặt Trăng phù hợp với tư liệu Apollo 11 đã khai."
  },
  "s180": {
   "h0": "67f59e3c9ff1",
@@ -1449,11 +1421,11 @@
   "note": "Chân dung đúng Steve Bales. Ảnh chụp tháng 8/1969, sau sự kiện tháng 7, và còn hai dải tối hai bên."
  },
  "s013": {
-  "h0": "9fd1d843e110",
+  "h0": "e3512a50e783",
   "by": "gpt-6.2-sol",
-  "page_sha": "a39e34149dac",
-  "ts": "2026-12-06T23:31:06",
-  "note": "Hai khung cuối đã hiện tờ giấy 1201/1202, rồi điểm cắt sang s014 quay lại cùng tờ giấy trống."
+  "page_sha": "f8c24c176fe2",
+  "ts": "2026-12-07T06:45:56",
+  "note": "Khung đầu ở 56,7 giây gần như chỉ thấy nền lưới. Hai khung sau hiện rõ ngày diễn tập."
  },
  "s021": {
   "h0": "49d36d49ed5c",
@@ -1463,11 +1435,11 @@
   "note": "Toàn cảnh MOCR phù hợp lời giới thiệu vị trí GUIDO. Hai mép ảnh còn dải tối hẹp."
  },
  "s256": {
-  "h0": "3d1a519922c8",
+  "h0": "49e6e3501ff3",
   "by": "gpt-6.2-sol",
-  "page_sha": "a39e34149dac",
-  "ts": "2026-12-06T23:31:06",
-  "note": "Ảnh MOCR ngày 20/07/1969 phù hợp bối cảnh quyết định hạ cánh. Ảnh dọc tối và có hai dải tối rộng."
+  "page_sha": "deab5a3e3253",
+  "ts": "2026-12-07T06:56:28",
+  "note": "Ảnh MOCR ngày 20.07.1969 phù hợp với đoạn nói về GUIDO. Khung mẫu có hai dải tối rộng hai bên ảnh dọc."
  },
  "s072": {
   "h0": "02fd7c17d337",
@@ -1484,11 +1456,11 @@
   "note": ""
  },
  "s259": {
-  "h0": "5b8cf8ddce24",
+  "h0": "d6cd04f421a4",
   "by": "gpt-6.2-sol",
-  "page_sha": "bc4fb4d0ba62",
-  "ts": "2026-12-06T23:31:06",
-  "note": ""
+  "page_sha": "7dc4b4c80c50",
+  "ts": "2026-12-07T06:45:56",
+  "note": "Khung 2–3 hiện «ALARM: HARMLOS» trên nền lưới, đúng ý câu kết về báo động."
  },
  "s078": {
   "h0": "4b20632be552",
@@ -1519,11 +1491,11 @@
   "note": "Chữ «NACHBESPRECHUNG» xuất hiện khi lời vẫn đang nói về hai máy tính trên tàu."
  },
  "s261": {
-  "h0": "4a8237ce0d98",
+  "h0": "177aebd0c43b",
   "by": "gpt-6.2-sol",
-  "page_sha": "72bc7f355773",
-  "ts": "2026-12-06T23:31:06",
-  "note": "Khung ảnh DSKY còn hai dải đen dọc hai bên."
+  "page_sha": "7dc4b4c80c50",
+  "ts": "2026-12-07T06:45:56",
+  "note": "Khung mẫu cho thấy sơ đồ DSKY của mô-đun Mặt Trăng, phù hợp với câu hỏi về máy tính."
  },
  "s089": {
   "h0": "d0e8f21927ad",
@@ -1617,11 +1589,11 @@
   "note": "Cả ba khung thể hiện rõ chân dung cắt nền trên lưới. Chưa xác minh được danh tính hoặc ngày chụp từ trang ảnh ghép."
  },
  "s177": {
-  "h0": "e6ebc9a51474",
+  "h0": "5b6128bdd86c",
   "by": "gpt-6.2-sol",
-  "page_sha": "a469a3ca9f91",
-  "ts": "2026-12-07T00:46:49",
-  "note": "Nhân vật bị cắt sát mép phải ở cả ba khung, rõ nhất ở khung cuối khi mép hình cắt qua mặt."
+  "page_sha": "3c39bf2455bf",
+  "ts": "2026-12-07T06:53:49",
+  "note": "Charlie Duke nằm sát mép phải ở cả ba khung, đến khung cuối thì mặt bị cắt một phần."
  },
  "s236b": {
   "h0": "4eed32ff39ed",
@@ -1631,11 +1603,11 @@
   "note": ""
  },
  "s236c": {
-  "h0": "c3823702509a",
+  "h0": "b18d5fb31f3c",
   "by": "gpt-6.2-sol",
-  "page_sha": "a469a3ca9f91",
-  "ts": "2026-12-07T00:46:49",
-  "note": "Hai khung đầu chỉ có nền lưới và logo R. Chữ «FREIHEITSMEDAILLE» chỉ thấy ở khung cuối."
+  "page_sha": "0d850accdf0f",
+  "ts": "2026-12-07T06:45:56",
+  "note": ""
  },
  "s263b": {
   "h0": "a265c6bb4ec2",
@@ -1650,5 +1622,89 @@
   "page_sha": "0e6880881e46",
   "ts": "2026-12-07T00:49:23",
   "note": "Cả ba khung cho thấy Trái Đất trên nền trời đen, khớp ý chính của lời bình. Lưới nền làm rõ đây là minh họa và logo R hiện đủ trong ba khung."
+ },
+ "s271": {
+  "h0": "663999bec7f3",
+  "by": "gpt-6.2-sol",
+  "page_sha": "f8c24c176fe2",
+  "ts": "2026-12-07T06:45:56",
+  "note": "Đúng ảnh Charlie Duke. Cả ba khung để lộ mép cắt cứng ở tay áo và thân, rõ hơn ở khung cuối. [Ảnh NASA gốc](https://www.nasa.gov/image-article/spacecraft-communicators-mission-control/)"
+ },
+ "s272": {
+  "h0": "f0efbec856fa",
+  "by": "gpt-6.2-sol",
+  "page_sha": "eefafb4a4c65",
+  "ts": "2026-12-07T06:45:56",
+  "note": ""
+ },
+ "s273": {
+  "h0": "f3f492145960",
+  "by": "gpt-6.2-sol",
+  "page_sha": "ad18f5a1f14a",
+  "ts": "2026-12-07T06:45:56",
+  "note": "Khung đầu có dải đen hẹp ở mép trái. Nhãn 2009 phân biệt thời điểm chụp ảnh quỹ đạo với sự kiện năm 1969. [Ảnh đối chiếu NASA](https://science.nasa.gov/photojournal/high-noon-at-tranquility-base/)"
+ },
+ "s277": {
+  "h0": "78b2bc443c78",
+  "by": "gpt-6.2-sol",
+  "page_sha": "0d850accdf0f",
+  "ts": "2026-12-07T06:45:56",
+  "note": ""
+ },
+ "s060": {
+  "h0": "55eb02cb62e8",
+  "by": "gpt-6.2-sol",
+  "page_sha": "be0ec8defd1e",
+  "ts": "2026-12-07T06:53:49",
+  "note": "Cả bốn khung rất tối, chỉ thấy một phần mép cửa sổ. Góc nhìn tối phù hợp với đoạn Eagle hạ độ cao quanh báo động 1202. [NASA](https://nasa.gov/wp-content/uploads/static/history/alsj/a11/video11.html)"
+ },
+ "s269": {
+  "h0": "628090fa029f",
+  "by": "gpt-6.2-sol",
+  "page_sha": "be0ec8defd1e",
+  "ts": "2026-12-07T06:53:49",
+  "note": "Khung duy nhất còn dải đen dọc hai mép. Ảnh lễ ngày 24.07 đã khai đứng thay hợp lệ cho câu nói chung về đội mặt đất."
+ },
+ "s155": {
+  "h0": "c7e1284000d6",
+  "by": "gpt-6.2-sol",
+  "page_sha": "3c39bf2455bf",
+  "ts": "2026-12-07T06:53:49",
+  "note": ""
+ },
+ "s156": {
+  "h0": "7b4409028ca3",
+  "by": "gpt-6.2-sol",
+  "page_sha": "3c39bf2455bf",
+  "ts": "2026-12-07T06:53:49",
+  "note": "Khung đầu gần trùng bố cục với khung cuối s155."
+ },
+ "s239b": {
+  "h0": "a6cf89ce2fb9",
+  "by": "gpt-6.2-sol",
+  "page_sha": "deab5a3e3253",
+  "ts": "2026-12-07T06:56:28",
+  "note": "Cả ba khung lặp lại bố cục DSKY đã dùng, trong khi lời nói về khả năng yêu cầu dừng hoặc chờ."
+ },
+ "s279": {
+  "h0": "79097450886d",
+  "by": "gpt-6.2-sol",
+  "page_sha": "3c39bf2455bf",
+  "ts": "2026-12-07T06:53:49",
+  "note": ""
+ },
+ "s274": {
+  "h0": "dc77e4800d9f",
+  "by": "gpt-6.2-sol",
+  "page_sha": "deab5a3e3253",
+  "ts": "2026-12-07T06:56:28",
+  "note": "Hai khung sau để trống màn hình trong đoạn Aldrin đọc độ cao, tốc độ hạ và tốc độ tiến. Hình DSKY cũng đã xuất hiện trước đó."
+ },
+ "s268": {
+  "h0": "04a7ffbc8ad6",
+  "by": "gpt-6.2-sol",
+  "page_sha": "76e2c3f6cfd0",
+  "ts": "2026-12-07T06:59:16",
+  "note": "Khung cuối hiện đúng mã 01202, nhưng mã hơi nhỏ so với toàn khung."
  }
 }
