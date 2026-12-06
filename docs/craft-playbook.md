@@ -1,5 +1,5 @@
 # Sổ tay tay nghề Raumzeugen
-Bản 1.23, 2026-12-06. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
+Bản 1.24, 2026-12-06. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
 
 Cách dùng:
 - Mọi điều ở đây là **mặc định**. Làm khác thì theo **Điều 6 của hiến pháp**: có bằng chứng, hoặc khai báo thí nghiệm.
@@ -320,7 +320,7 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
   - Tính vào phần khoảng 25% không phải tư liệu thật.
 - **Phong cách**:
   - Nền `#05080f`, lưới xanh băng mờ, máy quay đẩy chậm.
-  - Vật thể đất sét trắng (ảnh AI qua 9router, nền trong suốt) hoặc hình vẽ bằng code.
+  - Vật thể đất sét trắng (ảnh AI qua 9router, nền trong suốt) hoặc hình vẽ bằng code. **Từ luật dựng sa bàn (Sếp chốt 2026-12-06, B.5)**: chủ thể là asset PNG nền trong theo thứ tự ảnh thật cắt nền → mô hình 3D NASA → 9router (chỉ vật chung chung); code chỉ vẽ camera, mũi tên, quỹ đạo, nhãn.
   - Khung nét đứt xanh băng để chỉ hình dạng. Dấu X đỏ cho chỗ "không được", tối đa 1 dấu X/FALSCH mỗi tập (Sếp chốt 2026-12-06).
   - Nhãn tên vật ngắn, font IBM Plex Mono, ví dụ KOMMANDOKAPSEL, MONDFÄHRE.
 - **Chuyển động** theo mốc từng từ:
@@ -346,7 +346,21 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 - **Mật độ**: tư liệu thật ≥ 75% cả tập và 6 phút đầu, ≥ 70% mỗi đoạn 6 phút sau; một khối minh họa liền ≤ 30 giây; 8-15 khối mỗi tập 17-20 phút là mức thường.
 - **Chữ trong minh họa**: tiếng Đức, ngắn, không chép lời; tối đa 4 nhãn và 8 chữ mỗi khối; không tính vào ngân sách thẻ (MrBeast chốt 2026-12-06).
 - **Không giống tập cũ**: mỗi tập khác góc máy, chuyển động, màu/ánh sáng, bố cục; máy kiểm trùng giữa các tập (sổ minh họa dùng chung, đợt 0B).
-- **Ai làm, ai chấm**: Opus viết code minh họa mỗi tập trong khâu kế hoạch cảnh; khối dựng dùng chung do worker code làm. Cảnh minh họa qua `plan_lint`, ảnh ghép GPT 6.2 sol (đúng vật, đúng địa lý, tỉ lệ, số liệu, không giống ảnh thật), Neon High ở chương và bản cuối.
+- **Ai làm, ai chấm**: Opus viết code minh họa mỗi tập trong khâu kế hoạch cảnh; khối dựng dùng chung do worker code làm. Cảnh minh họa qua `plan_lint`, ảnh ghép GPT 6.2 sol (đúng vật, đúng địa lý, tỉ lệ, số liệu, không giống ảnh thật; từ luật B.5 thêm "đúng chi tiết" và "đồng bộ"), Neon High ở chương và bản cuối.
+- **Sa bàn** (cảnh `sabaan`, hoặc `illus` có chiều sâu) theo luật dựng sa bàn B.5; luật B.5 đứng trên các dòng B.3, B.4 nói về cách vẽ chủ thể và hạt.
+
+### B.5 Luật dựng sa bàn / minh họa (Sếp chốt 2026-12-06, hiệu lực ngay)
+**Áp dụng**: E003 (đang dựng bản cuối) chỉ cảnh phải sửa mới; E004 các cảnh còn soi/sửa; E005 trở đi từ đầu. E001, E002 giữ nguyên. Máy (`config.yaml` khối `sabaan_assets`, `from: 5`) chặn từ E005; E003-E004 chỉ cảnh báo, Opus chạy kiểm tay cho cảnh sửa. Tập nhận phần máy qua `status.py upgrade-core` (luật cứng 16).
+1. **Asset PNG + Remotion lo chuyển động.** Sa bàn minh họa dựng bằng asset PNG nền trong; Remotion chỉ lo camera đẩy/lia, mũi tên, quỹ đạo, nhãn. Không để Remotion tự vẽ khối, đường, mặt phẳng làm **chủ thể** (lộ đồ họa máy). `plan_lint` (`sabaan_asset_checks`): cảnh minh họa có chiều sâu mà không có lớp PNG nào là lỗi từ E005.
+   - **Thứ tự lớp**: mỗi lớp PNG trong `edl.json` `illus.layers[]` khai `role`: `"bg"` = nền (địa hình, bầu trời, Trái Đất) vẽ **dưới** SVG nên nhãn, mũi tên, đường bay luôn nổi trên; `"subject"` (mặc định khi không khai, như cũ) = vẽ trên SVG. Máy ghi lớp nền vào `illus.under` của `episode.json`.
+2. **Thứ tự lấy asset**: (a) ảnh thật (NASA/phạm vi công cộng hoặc CC hợp lệ) cắt chủ thể, nền trong; (b) mô hình 3D chính thức của NASA (miễn phí, công cộng, `footage-sources.md`) chụp ra PNG, nếu có; (c) PNG nền trong tạo bằng 9router.
+3. **9router chỉ cho thứ không cần đúng chi tiết** (địa hình, bầu trời, Trái Đất, mây, vật chung chung). Tàu/thiết bị thật có tên (Saturn V, LM Eagle, Vostok...) không dùng 9router; buộc phải dùng thì đối chiếu ảnh gốc (`refs` trong `images.yaml`) và phải qua mục soi "đúng chi tiết" (`review-brief.md` Soi hình mục 11).
+4. **Kiểm mép cắt tự động** mọi PNG cắt nền: `check_cutout.py` (viền trắng/tối, răng cưa, chủ thể chạm biên khung). `prep_assets.py` tự chạy cho mọi lớp/vật sa bàn, minh họa của tập (`qa/cutout.json`, chặn từ E005). Mép xấu: `check_cutout.py ep <mã> --soften` (khử viền, mềm alpha, ghi `log.md`), vẫn trượt thì đổi ảnh.
+5. **Đồng bộ**: một lớp phủ chung (màu + hạt nhẹ đều) cho cả sa bàn, đồ thị và thẻ chữ, nhãn nằm trên chúng: `config.yaml sabaan_assets.unify` (bật mặc định từ E005; ghi đè theo tập ở `edl.json`/`status.yaml` `unify`, theo cảnh bằng `unify` của cảnh, `false` = tắt). Đây là lớp hòa asset khác nguồn, không phải giả phim cũ: không viền phim, không rung, không xước (thay dòng "không hạt phim" của B.4 cho sa bàn). Ảnh ghép soi thêm mục "đồng bộ" (hướng sáng, tỉ lệ, độ hạt).
+6. **Kho asset chung của niche**: asset PNG đạt đưa vào `config.yaml paths.asset_library` (ngoài Git, luật cứng 9) bằng `check_cutout.py lib-add` (đòi nguồn + giấy phép từng file, chặn asset chưa đạt kiểm mép, chặn 9router cho tàu có tên); `index.yaml` trong kho ghi nguồn, giấy phép, cách làm, chỉnh sửa. Tập sau tìm trong kho trước khi cắt hay tạo mới.
+7. **Ảnh CC đã cắt/chỉnh**: ghi công trong mô tả như luật hiện hành (C.1 mục 11: tác giả, nguồn, tên đầy đủ giấy phép, không link), kèm "bearbeitet".
+8. **Tính sàn tư liệu thật**: giữ nguyên định nghĩa của core: sàn 75/75/70% (`plan_lint.py` mục 1) chỉ đếm cảnh `clip` (video tư liệu). Cảnh sa bàn dựng từ ảnh thật là tư liệu thật được dùng lại (nguồn hợp pháp ở `footage.yaml`, không phải ảnh AI, không tính vào phần "ảnh AI"), nhưng theo cách tính hiện có vẫn nằm trong phần tối đa khoảng 25% không phải video, như ảnh tĩnh. Asset 9router không bao giờ tính là tư liệu thật. Asset ảnh thật/3D NASA khai ở `footage.yaml` (có `license`, `url`, `cutout: true` hoặc `nasa3d: true`); asset 9router khai ở `images.yaml`.
+9. **Dọn đồ bị loại** (luật cứng 13) vẫn áp: asset/PNG bị loại đã có bản thay đạt, không còn trong danh sách cảnh: ghi `log.md` (tên file, nguồn, lý do) rồi xóa ngay (`prune.py`).
 
 ## C. Đóng gói và trang tập
 - **Tiêu đề và thumbnail** theo `title-thumbnail-rules.md` v4.9, làm bằng skill `dong-goi` (Sếp chốt 2026-12-04; cách đặt tiêu đề ở skill `dat-tieu-de`, cách làm thumbnail ở skill `tao-thumbnail`, 2026-12-06):
@@ -591,6 +605,7 @@ Chạy script trên bản mô tả và danh sách tag, ghi kết quả vào nh�
 | 2026-12-04 | Test Apollo 13 (58 giây, 3 bản) | Sa bàn, tiếng gốc, nhạc tự hạ và tắt đúng lúc, SFX gắn cảnh | Dễ hiểu và giữ chân hơn bản chỉ có tư liệu và nhạc | Gemini so cạnh nhau: B 8,5 / A 7,0 / C 5,5; chấm riêng gần như ngang nhau | Sếp duyệt B làm mặc định (B.1-B.3) |
 
 ## Lịch sử sổ tay
+- 1.24 (2026-12-06): Sếp chốt, hiệu lực ngay (E003 cảnh sửa mới, E004 cảnh còn soi/sửa, E005 trở đi từ đầu; E001-E002 giữ nguyên): thêm B.5 luật dựng sa bàn / minh họa (asset PNG + Remotion lo chuyển động, thứ tự asset, 9router chỉ cho vật chung chung, kiểm mép cắt `check_cutout.py`, lớp phủ đồng bộ, thứ tự lớp nền dưới SVG, kho asset chung, "bearbeitet", sàn giữ định nghĩa core, dọn đồ bị loại).
 - 1.23 (2026-12-06): Sếp chốt, hiệu lực ngay, mọi tập từ E002 (C.1 mục 11-12, C.3): mô tả không có link nào (nguồn ghi bằng chữ: cơ quan/kho + mã hồ sơ + giấy phép); ít nhất 3 từ khóa chính (vidIQ keyword_research nếu có credit), mỗi từ khóa từ 3 lần, từ khóa chính nhất trong 150 ký tự đầu; khai ở `## Keywords` của `metadata.md`; `meta_check.py` bắt.
 - 1.22 (2026-12-06): Sếp chốt, áp từ E003 (B.1): chú thích hình khó hiểu một dòng kiểu phim tài liệu (tối đa 3 mỗi phút, không 2 trong 10 s, không trong 8 s đầu, hình đứng thay chỉ mô tả đúng cái trong hình); người nói không rõ tên ghi vai trò + nguồn + năm; dòng tên người nói to, chữ trắng.
 - 1.21 (2026-12-06): rà "khuôn mẫu / kênh AI" trên E002, Fable 5.2 vòng 1 SỬA (B.1): phụ đề tiếng gốc 2 dòng không ngoặc kép, tên người nói ở lời trích đầu/then chốt/quay lại (Sếp chốt), hình người nói khi có tiếng gốc; tư liệu chạy thẳng, viền tối nhẹ, hình hiện đại không hạt phim; tài liệu phải đẩy vào dòng được kể; trần đứng thay theo nguồn; dò viền đen từng cảnh. Máy kiểm từ E003 (`doc_look`).

@@ -11,6 +11,7 @@ Một trang, dùng chung cho mọi người soi hình: GPT 6.2 sol (ảnh ghép,
 - Lối thoát hợp lệ cho câu không có tư liệu đúng: bản đồ, sơ đồ, quỹ đạo, dòng thời gian, số liệu dựng bằng code; ảnh thật hợp pháp tách nền trên sa bàn; vật thể 9router kiểu mô hình; 3D.
 - Phải **rõ là minh họa**: nền đồ họa hoặc lưới, không hạt phim, không giả ảnh/phim thật. Trông như ảnh chụp người, nơi, sự kiện có thật là lỗi (người soi ghi `looks_photo`).
 - Đúng vật (dáng tên lửa, vệ tinh đúng loại), đúng địa lý và tỉ lệ, số liệu khớp `facts.md`. Chữ trong minh họa ngắn, tiếng Đức, không chép lời.
+- **Sa bàn** (luật dựng sa bàn, Sếp chốt 2026-12-06; sổ tay B.5): chủ thể là asset PNG nền trong (ảnh thật cắt nền → mô hình 3D NASA → 9router chỉ cho vật chung chung), máy chỉ vẽ camera, mũi tên, quỹ đạo, nhãn. Tàu/thiết bị thật có tên phải **đúng chi tiết** so với ảnh gốc. Các lớp phải **đồng bộ** (hướng sáng, tỉ lệ, độ hạt, có lớp phủ màu + hạt chung), mép cắt sạch (không viền, không răng cưa).
 
 ## Chữ và dấu trên hình
 - **Không có chữ nguồn, credit, giấy phép** ("Foto:", "Quelle:", "©", "CC BY", tên kho, mã ảnh lưu trữ, dòng chỉ gồm tên tổ chức). Không màn hình QUELLEN. Chú thích thời điểm/nơi chốn ("Kennedy, Pressekonferenz 23. Juli 1962") và tên người nói dưới tiếng gốc là hợp lệ.

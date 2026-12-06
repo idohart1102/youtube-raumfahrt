@@ -32,7 +32,7 @@ FONTB = rz.CORE / 'remotion' / 'public' / 'fonts' / 'IBMPlexMono-Bold.ttf'
 def scene_h0(ep, s, ctx):
     pub = ep / 'build' / 'public'
     files = ([s.get('src')] + [i['src'] for i in (s.get('sabaan') or {}).get('items', [])]
-             + [l['src'] for l in (s.get('illus') or {}).get('layers', [])])
+             + [l['src'] for l in (s.get('illus') or {}).get('layers', []) + (s.get('illus') or {}).get('under', [])])
     shas = []
     for f in filter(None, files):
         meta = pub / (str(f)[:-4] + '.json')

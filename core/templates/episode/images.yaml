@@ -1,6 +1,9 @@
 # Ảnh AI của tập (chỉ khi không có tư liệu thật; nằm trong phần tối đa khoảng 25% không phải tư liệu thật; ưu tiên minh họa 4 cách trước ảnh AI trông như thật).
 # kind: photoreal (trông như ảnh thật; từ E002 không nhãn trên hình, ghi ở mô tả và bật ô nhãn YouTube) | illustration (minh họa) | sabaan (vật thể đất sét, nền trong suốt)
 # refs: ảnh thật hoặc tài liệu để bám (bắt buộc với photoreal, Sếp chốt 2026-12-04); facts: dòng trong facts.md làm căn cứ.
+# Luật dựng sa bàn (Sếp chốt 2026-12-06, sổ tay B.5): asset 9router chỉ cho vật không cần đúng chi tiết (địa hình, bầu trời,
+# Trái Đất, mây, vật chung chung). Tàu/thiết bị thật có tên: dùng ảnh thật cắt nền hoặc mô hình 3D NASA (khai ở footage.yaml);
+# buộc phải 9router thì có refs ảnh gốc và qua mục soi "đúng chi tiết". Mọi PNG nền trong qua check_cutout.py.
 # year: năm của cảnh. Không dựng gương mặt nhận diện được của người thật; không dùng cho khoảnh khắc có người chết.
 # ai01:
 #   kind: photoreal

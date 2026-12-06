@@ -68,6 +68,7 @@ export const Illus: React.FC<{scene: Scene; d: number; startFrame: number}> = ({
         transformOrigin: '50% 60%'}}>
         <AbsoluteFill style={{backgroundImage: `linear-gradient(${GRID} 1px, transparent 1px), linear-gradient(90deg, ${GRID} 1px, transparent 1px)`,
           backgroundSize: '80px 80px'}} />
+        {(il.under ?? []).map((ly, i) => <Layer key={`u${i}`} ly={ly} k={k} />) /* [optin] lớp nền dưới SVG (role "bg"): nhãn, mũi tên, quỹ đạo nằm trên */}
         <svg viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}}>
           {(il.items ?? []).map((el, i) => <El key={i} el={el} startFrame={startFrame} />)}
         </svg>

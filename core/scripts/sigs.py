@@ -188,6 +188,7 @@ def code_sha_at(commit: str) -> str:
         b = r.stdout
         if f.endswith('LogoBug.tsx'):
             continue
+        b = render.strip_optin(f, b)  # phần chọn bật [optin] không vào băm bộ mẫu (render.code_sha)
         if f.endswith(('.ts', '.tsx')) and render.LOGO_TAG in b:
             b = b''.join(l for l in b.splitlines(keepends=True) if render.LOGO_TAG not in l)
         out.append(b)
