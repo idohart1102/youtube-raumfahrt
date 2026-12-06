@@ -199,3 +199,5 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
   - (chi tiết) goi-dang/thumb-nhap/src-I15-eagle-v52.jpg: nguon: "I15 cắt cho V2"
   - (chi tiết) goi-dang/thumb-nhap/src-I17-gruppe.jpg: nguon: "I17 cắt cho V3"
   - (chi tiết) goi-dang/thumb-nhap/src-F05-26.png: nguon: "khung F05 0:26"
+- 2026-12-06T23:08:52 đặt sàn tư liệu thật riêng: cả tập 60%, 6 phút đầu 65%, mỗi đoạn 6 phút sau 50%; Sếp quyết 2026-12-06: E005 Apollo 11 phim thật 60% cả tập, 6 phút đầu 65%, mỗi đoạn ≥45% (thiếu phim hạ cánh và Houston đúng nghĩa; không dùng phim sai nghĩa); core chỉ nhận sàn đoạn từ 0,5 nên ghi 0,50 (chặt hơn mức Sếp duyệt)
+- 2026-12-06T23:09:52 sàn tư liệu thật riêng của tập (plan_lint.py): cả tập 60%, 6 phút đầu 65%, mỗi đoạn 6 phút sau 50% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-06: E005 Apollo 11 phim thật 60% cả tập, 6 phút đầu 65%, mỗi đoạn ≥45% (thiếu phim hạ cánh và Houston đúng nghĩa; không dùng phim sai nghĩa); core chỉ nhận sàn đoạn từ 0,5 nên ghi 0,50 (chặt hơn mức Sếp duyệt)

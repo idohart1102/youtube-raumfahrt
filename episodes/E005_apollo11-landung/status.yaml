@@ -9,12 +9,12 @@ step: 4b-ke-hoach
 can_sep: false
 can_sep_reason: ''
 duration_s: 1304.166667
-video_ratio: 0.609
+video_ratio: 0.614
 ai_images:
   ki: 0
   illustration: 0
 cards: 0
-scenes: 233
+scenes: 234
 first_pass_sheet_fail: 0.87
 final_score: null
 full_rerender: 0
@@ -31,7 +31,7 @@ purge_at: ''
 channel: ''
 published: ''
 core_ver: 96cd789b10eb
-updated: '2026-12-06T21:20:31'
+updated: '2026-12-06T23:09:53'
 est_minutes: 22.3
 title_approved: 'Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte'
 title_approved_by: Sếp, 2026-12-06, qua MrBeast (msg_ed61e5a8e620), episodes/E005_apollo11-landung/promise.md
@@ -41,9 +41,10 @@ cap_bonus:
   voice: 1
   sheet: 1
 floor_override:
-  video_min_total: 0.65
+  video_min_total: 0.6
   video_min_first6: 0.65
-  video_min_window: 0.6
-  by: 'Sếp quyết 2026-12-06: E005 Apollo 11 hạ sàn tư liệu thật xuống >65% vì không có tư liệu hợp pháp quay đúng lúc ở Houston'
-  set: '2026-12-06T14:10:54'
+  video_min_window: 0.5
+  by: 'Sếp quyết 2026-12-06: E005 Apollo 11 phim thật 60% cả tập, 6 phút đầu 65%, mỗi đoạn ≥45% (thiếu phim hạ cánh và Houston
+    đúng nghĩa; không dùng phim sai nghĩa); core chỉ nhận sàn đoạn từ 0,5 nên ghi 0,50 (chặt hơn mức Sếp duyệt)'
+  set: '2026-12-06T23:08:52'
 voice_match: 0.9834

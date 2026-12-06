@@ -4192,13 +4192,20 @@
    "id": "s234"
   },
   {
-   "id": "s235",
+   "id": "s255",
    "at": "ch09_5+10.00",
-   "kind": "still",
-   "img": "I14",
-   "motion": "in",
    "year": 1969,
-   "stand_in": "Bedienfeld mit DSKY in einer Kommandokapsel (Museumsstück), nicht der Nebenraum"
+   "kind": "clip",
+   "src": "F05",
+   "in": 77.06
+  },
+  {
+   "id": "s235b",
+   "at": "ch09_5+13.40",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F05",
+   "in": 89.81
   },
   {
    "at": "ch10_1",
