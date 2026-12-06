@@ -34,13 +34,14 @@ Nguyên lý mượn từ mẫu: <nguyên lý → video mẫu số …>. Phong c�
 
 | Phương án | Bố cục | Chữ thumbnail (nghĩa tiếng Việt) | Nhãn thời điểm | Ảnh tư liệu dự kiến (nguồn, giấy phép) | Đối chiếu nguyên tắc kênh (12 dòng) |
 |---|---|---|---|---|---|
-| A | | | | | đạt / loại vì dòng … |
-| B | | | | | |
+| 1 (khuyên) | | | | | đạt / loại vì dòng … |
+| 2 (khác hướng: chủ thể / bố cục / cảm xúc) | | | | | |
 
 Mâu thuẫn mẫu ngoài ↔ nguyên tắc kênh (cho MrBeast): <mẫu, yếu tố, luật chặn, thay bằng gì / không có>
 
 - Chữ thumbnail không lặp chữ tiêu đề: đã kiểm bằng `check_title.py --thumb`.
-- Bố cục khác tập trước (sổ `research/so-dong-goi.md`): <…>
+- Bố cục khác tập trước (sổ `research/so-dong-goi.md`), cả 2 phương án: <…>
+- Sếp chọn ở gđ 2 (luật v5.0 mục 3.5), khi đã có ảnh thật.
 
 ## 4. Lời hứa kịch bản phải trả
 | Lời hứa | Ở đâu trong video | Trạng thái dữ kiện |

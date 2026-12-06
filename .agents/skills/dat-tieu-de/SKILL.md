@@ -93,7 +93,7 @@ Gửi MrBeast, tiếng Việt, ngắn:
 2. **Các phương án** (top 3 + tiêu đề cũ nếu có): tiêu đề tiếng Đức, **bản dịch tiếng Việt (bắt buộc với mọi tiêu đề)**, điểm vidIQ (nhánh B: kết quả tự chấm, ghi "chưa chấm vidIQ"), khung/khuôn, lý do, ghi chú độ chính xác (con số, mốc, nguồn trong `facts.md`).
 3. **Khuyên 1 phương án**, nói vì sao.
 
-Không chốt khi chưa có duyệt. Thumbnail không chờ Sếp (MrBeast quyết), làm theo skill `tao-thumbnail`.
+Không chốt khi chưa có duyệt. Thumbnail làm theo skill `tao-thumbnail`: đúng 2 phương án, **Sếp chọn** trên item của tập (luật v5.0 mục 3.5); không chặn tập, chỉ chặn phần thumbnail vào kho.
 
 ## 6. Từ khóa chính vắng khỏi tiêu đề
 Nếu từ khóa chính (tên neo, vd "Hubble") không có trong tiêu đề được chọn thì **bắt buộc** đưa nó vào: chữ hoặc chủ thể nhận ra được trên thumbnail, câu đầu mô tả video, và thẻ (tags). `dong-goi` gđ 2 và `qc-tap` kiểm điểm này.

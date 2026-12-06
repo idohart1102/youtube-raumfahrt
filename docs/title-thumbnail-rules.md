@@ -1,7 +1,7 @@
 # Nguyên tắc tiêu đề và thumbnail cho Raumzeugen
-Bản v4.9. Sếp duyệt ngày 2026-12-05 (v4.9, 2026-12-06: thứ tự nền thumbnail ảnh thật → asset 9router/minh họa tách nền → ảnh AI khác, cấm mặt người thật do AI vẽ hoặc sửa, ảnh `vidiq_refine_thumbnail` tính là ảnh AI, thiếu credit vidIQ được vào kho với cờ "chưa chấm vidIQ" và chấm bù trước khi đăng, dọn nháp thumbnail bằng `prune.py`; MrBeast quyết thay Sếp; quy trình ở skill `tao-thumbnail`; v4.8, 2026-12-06: mục 1 điểm 6 cho dùng lại cụm mở đầu phổ thông của tiếng Đức, phần ngoặt, con số, chi tiết phải là của mình, ví dụ E003, MrBeast duyệt; v4.7, 2026-12-06: thumbnail không có logo kênh, logo R chỉ ở trong video góc phải trên theo hiến pháp 4.10, MrBeast duyệt thay Sếp; v4.6 bỏ nhãn "Symbolbild" ở góc thumbnail từ E002, MrBeast chốt thay Sếp; v4.3 thêm khuôn K10; v4.4 bỏ chữ "KI-Illustration" trên thumbnail và bỏ ảnh DLR khỏi danh sách nguồn vì DLR dùng CC BY-NC-ND; v4.5 đếm xoay vòng theo từng kênh, màu và font thumbnail theo bộ áo, hết credit vidIQ thì nhắn Sếp nâng gói).
+Bản v5.0. Sếp duyệt ngày 2026-12-05 (v5.0, 2026-12-06, **Sếp chốt trực tiếp**: mỗi tập đúng 2 phương án thumbnail, phương án 1 là bản MrBeast khuyên, phương án 2 khác hướng rõ, cả 2 qua đủ bước đối chiếu nguyên tắc kênh; **Sếp chọn** trên item của tập, phần thumbnail chưa giao kho tới khi Sếp chọn, bản không được chọn dọn theo luật cứng 13 (mục 3.5); thumbnail không còn do MrBeast quyết; v4.9, 2026-12-06: thứ tự nền thumbnail ảnh thật → asset 9router/minh họa tách nền → ảnh AI khác, cấm mặt người thật do AI vẽ hoặc sửa, ảnh `vidiq_refine_thumbnail` tính là ảnh AI, thiếu credit vidIQ được vào kho với cờ "chưa chấm vidIQ" và chấm bù trước khi đăng, dọn nháp thumbnail bằng `prune.py`; MrBeast quyết thay Sếp; quy trình ở skill `tao-thumbnail`; v4.8, 2026-12-06: mục 1 điểm 6 cho dùng lại cụm mở đầu phổ thông của tiếng Đức, phần ngoặt, con số, chi tiết phải là của mình, ví dụ E003, MrBeast duyệt; v4.7, 2026-12-06: thumbnail không có logo kênh, logo R chỉ ở trong video góc phải trên theo hiến pháp 4.10, MrBeast duyệt thay Sếp; v4.6 bỏ nhãn "Symbolbild" ở góc thumbnail từ E002, MrBeast chốt thay Sếp; v4.3 thêm khuôn K10; v4.4 bỏ chữ "KI-Illustration" trên thumbnail và bỏ ảnh DLR khỏi danh sách nguồn vì DLR dùng CC BY-NC-ND; v4.5 đếm xoay vòng theo từng kênh, màu và font thumbnail theo bộ áo, hết credit vidIQ thì nhắn Sếp nâng gói).
 
-**Đếm theo kênh** (v4.5, Sếp duyệt 2026-12-05): mọi luật xoay vòng ("2 tập trước", "tập ngay trước", "2 tập liền nhau", "mỗi 5 tập") và mọi mốc "10 tập đầu", "30 tập đầu" tính **riêng cho từng kênh (bộ áo, `docs/bo-ao.md`)**, theo **thứ tự chốt tiêu đề** (giai đoạn 1 của `dong-goi`; sổ `research/so-dong-goi.md` ghi ngay lúc đó). Riêng mốc "10 tập đầu" của việc sửa sau đăng (mục 2.3) tính theo **thứ tự đăng** của kênh đó. Đổi file này phải hỏi MrBeast (quyết thay Sếp từ 2026-12-05). **Tiêu đề từng video chờ Sếp duyệt qua MrBeast** trước khi chốt; thumbnail MrBeast quyết. Lịch sử QC ở `research/packaging-2026-12-04/qc-log.md`.
+**Đếm theo kênh** (v4.5, Sếp duyệt 2026-12-05): mọi luật xoay vòng ("2 tập trước", "tập ngay trước", "2 tập liền nhau", "mỗi 5 tập") và mọi mốc "10 tập đầu", "30 tập đầu" tính **riêng cho từng kênh (bộ áo, `docs/bo-ao.md`)**, theo **thứ tự chốt tiêu đề** (giai đoạn 1 của `dong-goi`; sổ `research/so-dong-goi.md` ghi ngay lúc đó). Riêng mốc "10 tập đầu" của việc sửa sau đăng (mục 2.3) tính theo **thứ tự đăng** của kênh đó. Đổi file này phải hỏi MrBeast (quyết thay Sếp từ 2026-12-05). **Tiêu đề từng video chờ Sếp duyệt qua MrBeast** trước khi chốt; **thumbnail Sếp chọn** 1 trong 2 phương án (v5.0, mục 3.5). Lịch sử QC ở `research/packaging-2026-12-04/qc-log.md`.
 
 Dữ liệu:
 - Đợt 1 ở `research/packaging-2026-12-04/dataset.md`: 45 video tiếng Đức cùng ngách trên 100k view, 1 video 82k để đối chứng, 30 thumbnail đã đếm.
@@ -198,9 +198,9 @@ Kiểm dữ kiện các ví dụ:
   | B. Con người | Sergei Krikaljow: Der Kosmonaut, dessen Land verschwand | 311 TAGE | MIR · 1991–1992 |
   | C. Dữ liệu | Cassini: Das letzte Signal aus der Saturn-Atmosphäre | 22 TAUCHGÄNGE | 15. SEPT. 2017 · SATURN |
 - Con số trên thumbnail, trên nhãn thời điểm và trong tiêu đề phải khớp nhau và khớp `facts.md`.
-- **Thử A/B bằng "Test & Compare" (thử nghiệm A/B) của YouTube**:
+- **Thử A/B bằng "Test & Compare" (thử nghiệm A/B) của YouTube** (từ v5.0 chỉ khi **Sếp chọn "cả 2"** ở mục 3.5; mặc định kho chỉ giao bản Sếp chọn):
   - Các phương án phải khác nhau rõ về ảnh hoặc chữ nhấn, chọn từ các biến thể A/B/C hợp với đề. Đề thuần kỹ thuật không cần ép có chân dung.
-  - 10 tập đầu dùng 2 phương án, vì kênh mới ít lượt hiển thị, chia 3 thì mỗi phương án quá ít mẫu. Sau đó dùng 3.
+  - Dùng đúng 2 phương án của mục 3.5 (v5.0 bỏ mốc "sau 10 tập dùng 3").
   - Trong lúc thử giữ nguyên tiêu đề. Nếu cần đổi tiêu đề theo luật bên dưới, dừng thử trước rồi mới đổi.
   - YouTube chọn bản thắng theo tỷ lệ thời gian xem (watch time share), không theo CTR.
   - Luật xoay vòng ở mục 3.4 tính theo phương án thắng.
@@ -329,7 +329,17 @@ Mỗi lần chỉ đổi một thứ (tiêu đề hoặc thumbnail), rồi chờ
 | B. Con người | Chân dung bên trái, chữ bên phải | Câu chuyện về người |
 | C. Dữ liệu | Sơ đồ, quỹ đạo, con số lớn | Con số là cú lật |
 
-Không dùng cùng một biến thể ở 2 tập liền nhau, tính theo phương án thắng Test & Compare.
+Không dùng cùng một biến thể ở 2 tập liền nhau, tính theo phương án Sếp chọn (mục 3.5), hoặc phương án thắng Test & Compare khi Sếp chọn chạy cả 2. Cả 2 phương án trình Sếp đều phải khác biến thể tập ngay trước cùng kênh, để Sếp chọn bản nào cũng đúng luật xoay vòng.
+
+### 3.5 Hai phương án, Sếp chọn (v5.0, Sếp chốt 2026-12-06)
+1. **Đúng 2 phương án mỗi tập** (quy trình ở skill `tao-thumbnail`):
+   - **Phương án 1** là bản MrBeast khuyên: tốt nhất theo điểm vidIQ và bước đối chiếu nguyên tắc kênh.
+   - **Phương án 2** là bản thay thế **khác hướng rõ**: khác chủ thể, bố cục (biến thể A/B/C) hoặc cảm xúc. Chỉ đổi màu, đổi chữ, đổi cỡ hay dời chữ thì không tính là khác hướng.
+   - **Cả 2** qua đủ bảng đối chiếu nguyên tắc kênh (`tao-thumbnail` mục 5) và đủ cổng (Carbon `thumbnail`, GPT `thumbnail-gpt`, vidIQ ≥ 80 hoặc cờ "chưa chấm vidIQ" theo mục 5 điểm 6). Bản trượt không được đem trình làm "phương án 2 cho đủ".
+2. **Trình Sếp trên item của tập** (MrBeast đăng): trạng thái Needs you, câu hỏi **"Sếp chọn thumbnail nào?"**, 2 lựa chọn, **khuyên phương án 1**; kèm cả 2 ảnh, chữ trên ảnh kèm nghĩa tiếng Việt, điểm vidIQ, lý do của từng phương án. Máy soạn sẵn bằng `status.py thumb-offer` (`goi-dang/thumb-chon.md`, ảnh ghép `goi-dang/thumb-chon.jpg`). Sếp có thể chọn "cả 2" để chạy Test & Compare.
+3. **Phần thumbnail chưa giao kho tới khi Sếp chọn** (cổng máy): `status.py thumb-choice` ghi lựa chọn vào `qa/thumb_choice.json`, ô `thumb_choice` của `qa/signoff.json`, phiếu `goi-dang/thumb-phieu.md` và `log.md`. Sếp chưa chọn thì `deliver.py` chỉ giao video và gói chữ, sổ kho ghi "THUMBNAIL CHỜ SẾP CHỌN", 2 phương án giữ ở máy (không bị xóa 12 giờ), `deliver.py published` bị chặn; chọn xong thì `deliver.py thumb <mã>` giao đúng bản được chọn. Tập không dừng chờ: video, kịch bản, chốt cuối vẫn chạy.
+4. **Dọn** (luật cứng 13): sau khi Sếp chọn, `prune.py` xóa bản không được chọn, nháp có ô `rejected:` và ảnh mẫu tải về, ghi `log.md` trước khi xóa. **Khi Sếp chưa chọn, `prune.py` không xóa phương án nào, không xóa nháp**. Ý của bản không được chọn vẫn nằm trong phiếu (bố cục, chữ, nguồn ảnh) để dựng lại khi cần (mục 2.4).
+5. Áp từ: mọi tập chưa giao thumbnail vào kho tính từ 2026-12-06 (máy: `core/config.yaml` `thumb_choice.from: 2`). Tập chạy trên `core_ver` cũ: xem `docs/decisions.md` ngày 2026-12-06 (luật v5.0).
 
 ## 4. Từ khóa tiếng Đức hay dùng
 | Từ | Nghĩa | Ghi chú |
@@ -382,4 +392,4 @@ Không dùng cùng một biến thể ở 2 tập liền nhau, tính theo phươ
    - Điểm `vidiq_score_thumbnail` từ 80 trở lên. Hết credit vidIQ: báo MrBeast nạp thêm, không tự bỏ qua (2026-12-05).
    - **Thiếu credit vidIQ** (v4.9, MrBeast chốt 2026-12-06): tập được xong và vào kho với cờ **"chưa chấm vidIQ"** (`status.py vidiq <mã> --pending --reason "…"`; ghi trong phiếu thumbnail, `log.md`, `qa/signoff.json` và cột Ghi chú của `docs/kho.md`). **Bắt buộc chấm bù trước khi đăng** (skill `dang-tai`); dưới 80 thì làm lại thumbnail trước khi đăng. Lượt chấm thật dưới 80 làm cờ mất hiệu lực.
 7. **Đề nhạy cảm**: đề có người chết hoặc dính Quốc xã đã qua mục 2.1 (7), (8) và mục 3.3. Câu trích (K9 hoặc trên thumbnail) đã qua điều kiện của K9.
-8. **Thử A/B**: đã chuẩn bị phương án cho Test & Compare (2 phương án ở 10 tập đầu, sau đó 3).
+8. **Thumbnail Sếp chọn** (v5.0, mục 3.5): đã trình Sếp đúng 2 phương án (cả 2 qua đủ bước đối chiếu nguyên tắc kênh và cổng); Sếp đã chọn; thumbnail trong kho là bản Sếp chọn (sổ kho không còn "THUMBNAIL CHỜ SẾP CHỌN"). Test & Compare chỉ khi Sếp chọn "cả 2".

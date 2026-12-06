@@ -111,8 +111,36 @@ def chapter_carry_check(ep, ch, rec=None):
     return rec['from_sig'], f'carry từ {rec["from_sig"]} (mã bộ mẫu {rec["code_commit"]}), {rec["by"]}: {rec["reason"]}'
 
 
+def thumb_choice_on(ep) -> bool:
+    """Luật thumbnail v5.0 (Sếp chốt 2026-12-06): mỗi tập đúng 2 phương án, Sếp chọn; phần thumbnail chưa giao kho tới khi
+    Sếp chọn. Áp từ tập config thumb_choice.from (E001 đã đăng theo luật cũ)."""
+    return rz.ep_num(ep) >= int((rz.CFG.get('thumb_choice') or {}).get('from', 2))
+
+
+def thumb_choice_active(ep) -> bool:
+    """Luật v5.0 có hiệu lực cho tập này: từ mốc thumb_choice.from, trừ tập đã chốt (signoff) theo luật cũ mà chưa từng trình Sếp
+    (signoff.json không có ô thumb_choice, không có qa/thumb_choice.json; vd E002 đã vào kho trước 2026-12-06)."""
+    if not thumb_choice_on(ep):
+        return False
+    if thumb_choice(ep).get('offer'):
+        return True
+    so = rz.load_json(ep / 'qa' / 'signoff.json')
+    return not (so and 'thumb_choice' not in so)
+
+
+def thumb_choice(ep) -> dict:
+    """qa/thumb_choice.json: {offer: {'1': {file, sha, vidiq, nguon}, '2': {...}}, recommended, pick: [file…] | None, by, ts, note}."""
+    return rz.load_json(ep / 'qa' / 'thumb_choice.json', {}) or {}
+
+
 def thumbs_sig(ep):
-    return rz.sha([(p.name, rz.file_sha(p)) for p in rz.thumbs(ep)])
+    """Mã băm bộ thumbnail chốt. Sau khi trình Sếp (status.py thumb-offer): nếu goi-dang/thumb/ chỉ còn các file của cặp đã
+    trình, đúng mã băm (vd bản không được chọn đã bị prune.py dọn), vẫn tính theo cả cặp để các cổng đã ĐẠT trên cặp giữ ĐẠT."""
+    cur = {p.name: rz.file_sha(p) for p in rz.thumbs(ep)}
+    offer = {o['file']: o['sha'][:12] for o in (thumb_choice(ep).get('offer') or {}).values()}
+    if offer and cur and all(offer.get(n) == h for n, h in cur.items()):
+        return rz.sha([(n, offer[n]) for n in sorted(offer)])
+    return rz.sha([(n, h) for n, h in sorted(cur.items())])
 
 
 def current(ep: Path, gate: str):
