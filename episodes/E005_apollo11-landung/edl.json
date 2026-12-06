@@ -437,12 +437,12 @@
    "speed": 0.5
   },
   {
+   "id": "s018",
    "at": "ch01_1",
-   "kind": "still",
-   "img": "I01",
-   "motion": "in",
    "year": 1969,
-   "id": "s018"
+   "kind": "clip",
+   "src": "F05",
+   "in": 83.35
   },
   {
    "at": "ch01_1+4.50",
@@ -1461,36 +1461,13 @@
    "illus_reason": "Lệnh hủy trong buổi tập 05/07/1969 (F29); không có hình buổi tập"
   },
   {
+   "id": "s076",
    "at": "ch03_4",
-   "kind": "illus",
-   "illus": {
-    "method": "a",
-    "items": [
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 540,
-      "text": "ABBRUCH – OHNE NOT",
-      "at": "ch03_4+0.30",
-      "size": 44,
-      "font": "sans",
-      "color": "white",
-      "anchor": "middle"
-     }
-    ],
-    "camera": {
-     "from": {
-      "s": 1.0
-     },
-     "to": {
-      "s": 1.06
-     }
-    }
-   },
-   "illus_method": "a",
-   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): sơ đồ mô phỏng: lệnh \"Abbruch\", quỹ đạo hạ cánh bị cắt",
    "year": 1969,
-   "id": "s076"
+   "kind": "clip",
+   "src": "F05",
+   "stand_in": "Kontrollzentrum während Apollo 11 (NASA-Film), nicht die Übung vom 5. Juli",
+   "in": 105.32
   },
   {
    "at": "ch03_5",
@@ -1538,9 +1515,9 @@
    "at": "ch03_6+5.00",
    "year": 1969,
    "kind": "clip",
-   "src": "F07",
-   "in": 124.06,
-   "stand_in": "Kontrollzentrum der Apollo-Ära (NASA-Film), nicht der Übung vom 5. Juli selbst"
+   "src": "F05",
+   "stand_in": "Kontrollzentrum während Apollo 11 (NASA-Film), nicht die Übung vom 5. Juli",
+   "in": 5.37
   },
   {
    "at": "ch03_6+10.00",
@@ -4433,36 +4410,13 @@
    "id": "s236"
   },
   {
+   "id": "s238",
    "at": "ch10_2",
-   "kind": "illus",
-   "illus": {
-    "method": "a",
-    "items": [
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 540,
-      "text": "13. AUGUST 1969 · LOS ANGELES",
-      "at": "ch10_2+0.30",
-      "size": 44,
-      "font": "sans",
-      "color": "white",
-      "anchor": "middle"
-     }
-    ],
-    "camera": {
-     "from": {
-      "s": 1.0
-     },
-     "to": {
-      "s": 1.06
-     }
-    }
-   },
-   "illus_method": "a",
-   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): dòng thời gian 13.08.1969 Los Angeles, giải thưởng tập thể 400.000 người",
    "year": 1969,
-   "id": "s238"
+   "kind": "still",
+   "img": "I04",
+   "motion": "in",
+   "stand_in": "Feier im Kontrollzentrum am 24.07.1969, nicht die Ehrung in Los Angeles"
   },
   {
    "at": "ch10_3",

@@ -9,7 +9,7 @@ step: 4b-ke-hoach
 can_sep: false
 can_sep_reason: ''
 duration_s: 1304.166667
-video_ratio: 0.6
+video_ratio: 0.609
 ai_images:
   ki: 0
   illustration: 0
@@ -31,7 +31,7 @@ purge_at: ''
 channel: ''
 published: ''
 core_ver: 65385e7281f1
-updated: '2026-12-06T18:46:07'
+updated: '2026-12-06T18:49:22'
 est_minutes: 22.3
 title_approved: 'Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte'
 title_approved_by: Sếp, 2026-12-06, qua MrBeast (msg_ed61e5a8e620), episodes/E005_apollo11-landung/promise.md
