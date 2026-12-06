@@ -21,6 +21,11 @@ Một trang, dùng chung cho mọi người soi hình: GPT 6.2 sol (ảnh ghép,
 - Cảnh mở là hình ấn tượng nhất, có tính hook nhất của tập; lần chuyển cảnh đầu nằm trong giây 5-8, sang cú máy khác (Sếp chốt 2026-12-06).
 - Không cảnh nào dưới 1 giây. Không quá 3 cảnh dưới 2 giây liền nhau, trừ đoạn dựng nhanh có chủ ý đã khai (`montage_ok`).
 
+## Dấu hiệu khuôn mẫu (rà E002 2026-12-06, Fable 5.2 vòng 1)
+- Chữ nước ngoài của phim nguồn chiếm > 15% khung: lỗi nhẹ (trừ ≤ 2 s khi lời kể đúng chữ đó). Dải đen sót ở mép: lỗi nhẹ.
+- Quá 1 dấu X đỏ / FALSCH cả tập: lỗi. Hook 60 s đầu và nền tên chương phải nhận ra chủ thể.
+- Tiếng gốc của người có tên mà không thấy người đó (3 s đầu khối): lỗi nhẹ, trừ khi khai lý do.
+
 ## Mức lỗi
 - **Nặng**: hình làm người xem hiểu sai sự việc (sai vật, sai phe, sai nơi dưới câu khẳng định cụ thể), chữ nguồn/nhãn AI trên hình, cảnh tử nạn phô bày.
 - **Nhẹ**: đứng thay đúng luật nhưng yếu, lặp cảnh, khung hơi mờ, viền.

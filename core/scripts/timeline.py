@@ -247,6 +247,17 @@ def main():
         for k in ('motion', 'caption', 'fadeIn', 'anchor'):  # anchor {x,y} 0..1: vị trí khung ảnh tĩnh (giữ mặt người, plan_lint)
             if k in s:
                 out[k] = s[k]
+        if kind == 'clip' and s.get('push'):  # máy đẩy chậm trên clip (mặc định đứng yên; rà "khuôn mẫu" 2026-12-06 M4)
+            out['push'] = True
+        # hình hiện đại hoặc mô phỏng: không lọc màu, viền tối, hạt phim (M5). Năm từ footage/images, cờ simulation khai tay.
+        _ref = s.get('src') or s.get('img')
+        _y = (foot.get(_ref) or imgs.get(_ref) or {}).get('year')
+        try:
+            _modern = int(str(_y)[:4]) >= int((rz.CFG.get('doc_look') or {}).get('modern_from', 1990))
+        except ValueError:
+            _modern = False
+        if kind in ('clip', 'still') and (_modern or s.get('simulation') or (foot.get(_ref) or {}).get('simulation')):
+            out['modern'] = True
         label = s.get('label')
         if label == 'symbolbild' and not rz.symbolbild_legacy(ep):
             label = None  # từ E002 không nhãn Symbolbild trên hình; dùng stand_in (nội bộ)

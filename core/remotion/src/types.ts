@@ -70,6 +70,8 @@ export type Scene = {
   sabaan?: {items: SabaanItem[]; marks?: SabaanMark[]};
   illus?: Illus; // kind 'illus' (components/Illus.tsx)
   fadeIn?: number; // giây, mặc định 0 (cắt thẳng)
+  push?: boolean; // clip: máy đẩy chậm 1,03 → 1,06 (mặc định đứng yên 1,03; chỉ cảnh ≥ 6 s, rà "khuôn mẫu" 2026-12-06 M4)
+  modern?: boolean; // nguồn từ năm doc_look.modern_from (1990) hoặc mô phỏng: không lọc màu, không viền tối, không hạt phim (M5)
 };
 
 export type Chapter = {id: string; num: number; title: string; start: number; titleDur?: number};

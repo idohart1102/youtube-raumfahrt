@@ -144,6 +144,83 @@ def label_checks(epi, tl, ctx, plan, content_end, E, W):
             seen_key.setdefault(k, where)
 
 
+ANON_WHO = re.compile(r'sprecher|erzähler|kommentar|des films|narrator', re.I)
+
+
+def doc_look_checks(epi, ctx, plan, oton, content_end, E, W):
+    """Hình kiểu phim tài liệu (rà "khuôn mẫu / kênh AI" trên E002, Fable 5.2 vòng 1 SỬA, config doc_look; từ doc_look.from)."""
+    K = rz.CFG['doc_look']
+    scenes = [s for s in epi['scenes'] if s['start'] < content_end]
+    # M1: tên người nói ngắn, không tên phim; người đọc lời phim vô danh để trống (bộ dựng cũng ẩn)
+    for k, o in (oton or {}).items():
+        w = str(o.get('who') or '').strip()
+        if not w or ANON_WHO.search(w) and not re.search(r'„|"|film', w, re.I):
+            continue
+        if re.search(r'des films|film\b|„|"|“', w, re.I) or len(w) > K['who_max']:
+            E.append(f'{k}: tên người nói "{w}" dài/kiểu credit: chỉ "Tên · năm" ≤ {K["who_max"]} ký tự, không tên phim; người đọc lời '
+                     'phim vô danh để trống (rà khuôn mẫu M1)')
+    # M3: khối tiếng gốc của người có tên mở bằng hình người đó
+    for i, o in enumerate(epi['otons']):
+        w = (o.get('who') or '').strip()
+        if not w or ANON_WHO.search(w):
+            continue
+        src = [k for k, x in (oton or {}).items() if x.get('sub') == o['sub']]
+        if src and (oton[src[0]].get('speaker_absent') or '').strip():
+            continue
+        t0, t1 = o['start'], o['start'] + min(K['speaker_open'], o['dur'])
+        ok = any(plan.get(s['id'], {}).get('speaker') for s in scenes if s['start'] < t1 and s['end'] > t0)
+        if not ok:
+            E.append(f'tiếng gốc "{w}" lúc {t0:.1f} s: {K["speaker_open"]:.0f} giây đầu không có hình người nói (khai speaker: true cho '
+                     'cảnh người đó, hoặc speaker_absent: "<lý do>" trong oton.yaml) (rà khuôn mẫu M3)')
+    # M4: push chỉ cảnh dài, tối đa 1/5 clip
+    clips = [s for s in scenes if s['kind'] == 'clip']
+    pushed = [s for s in clips if s.get('push')]
+    for s in pushed:
+        if s['end'] - s['start'] < K['push_min'] - 0.01:
+            E.append(f"{s['id']}: push trên cảnh {s['end'] - s['start']:.1f} s (chỉ cảnh từ {K['push_min']:.0f} s) (rà khuôn mẫu M4)")
+    if clips and len(pushed) / len(clips) > K['push_share_max']:
+        E.append(f'{len(pushed)}/{len(clips)} clip có push (tối đa {K["push_share_max"]:.0%}): tư liệu chạy thẳng (rà khuôn mẫu M4)')
+    # M7: tài liệu phải đẩy vào dòng được kể, ít cảnh tài liệu mỗi chương
+    per_ch = {}
+    for s in scenes:
+        if s['kind'] != 'doc':
+            continue
+        per_ch.setdefault(s['ch'], []).append(s['id'])
+        f = s.get('focus')
+        if not f or f.get('scale', 1) < K['doc_focus_scale'] or f['at'] - s['start'] > K['doc_focus_within'] + 0.01:
+            E.append(f"{s['id']}: cảnh tài liệu phải có focus phóng ≥ {K['doc_focus_scale']} bắt đầu trong {K['doc_focus_within']} s đầu "
+                     '(đẩy vào dòng được kể; tờ nhỏ giữa nền đen là hình chết) (rà khuôn mẫu M7)')
+    for ch, ids in per_ch.items():
+        if len(ids) > K['doc_per_chapter_max']:
+            E.append(f'{ch}: {len(ids)} cảnh tài liệu ({", ".join(ids)}), tối đa {K["doc_per_chapter_max"]} mỗi chương (rà khuôn mẫu M7)')
+    # M9: một nguồn đứng thay không lấn tập
+    clip_t = sum(min(s['end'], content_end) - s['start'] for s in clips) or 1
+    by_src, run, prev = {}, 0, None
+    for s in clips:
+        c = ctx.get(s['id']) or {}
+        st = c.get('stand_in') or plan.get(s['id'], {}).get('stand_in')
+        src = c.get('src')
+        if st and src:
+            by_src[src] = by_src.get(src, 0) + min(s['end'], content_end) - s['start']
+            run = run + 1 if prev == src else 1
+            prev = src
+            if run == K['stand_in_run_max'] + 1:
+                E.append(f"{s['id']}: hơn {K['stand_in_run_max']} cảnh đứng thay liền nhau cùng nguồn {src} (rà khuôn mẫu M9)")
+        else:
+            run, prev = 0, None
+    for src, t in by_src.items():
+        if t / clip_t > K['stand_in_src_max']:
+            E.append(f'nguồn {src} đứng thay {t / clip_t:.0%} thời lượng tư liệu (tối đa {K["stand_in_src_max"]:.0%} mỗi nguồn; E002 lặp '
+                     'một hoạt hình ~30 cảnh) (rà khuôn mẫu M9)')
+    # M6: nhãn trên cảnh mở chương bị bộ dựng ẩn khi tên chương còn hiện
+    for c in epi['chapters']:
+        t1 = c['start'] + c.get('titleDur', 3.2) + 0.3
+        for s in scenes:
+            if s.get('caption') and s['start'] < t1 and s['end'] > c['start'] and s['end'] - t1 < 2.0:
+                W.append(f"{s['id']}: nhãn \"{s['caption']}\" trùng tên chương {c['id']}: bộ dựng ẩn nhãn tới khi tên chương tắt, còn "
+                         f"{max(0.0, s['end'] - t1):.1f} s; dời nhãn sang cảnh sau (rà khuôn mẫu M6)")
+
+
 def depth_check(ctx, scenes, E):
     """Sa bàn hoặc minh họa có chiều sâu 6-15 s bắt đầu trước 2:00 (luật cứng 1; v3 từ E003, E002 bản dựng lại 2026-12-06)."""
     K = rz.CFG['v3']
@@ -362,6 +439,8 @@ def main():
             E.append('còn màn hình nguồn QUELLEN (từ E002 bản dựng lại bỏ; chạy lại timeline.py)')
     if rz.ep_num(ep) >= int(rz.CFG.get('labels', {}).get('from', 2)):
         label_checks(epi, tl, ctx, _plan, content_end, E, W)
+    if rz.ep_num(ep) >= int(rz.CFG.get('doc_look', {}).get('from', 10 ** 6)):
+        doc_look_checks(epi, ctx, _plan, oton, content_end, E, W)
     # 1c. mỗi ảnh tĩnh, tài liệu hay sa bàn chỉ dùng 1 lần cả tập (sổ lỗi 41: E001 lặp LM-3, Lovell 3 lần)
     seen = {}
     for s in epi['scenes']:

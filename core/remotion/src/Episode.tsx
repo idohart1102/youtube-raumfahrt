@@ -19,6 +19,8 @@ import {Sources} from './components/Sources';
 import {LogoBug} from './components/LogoBug'; // [logo]
 
 export const CHAPTER_TITLE_DUR = 3.2;
+// người đọc lời phim vô danh (Off-Sprecher): không hiện tên dưới phụ đề (rà "khuôn mẫu" 2026-12-06, M1)
+export const ANON_WHO = /sprecher|erzähler|kommentar|des films|narrator/i;
 
 export const Episode: React.FC<EpisodeProps> = (ep) => {
   const skin = applySkin(ep.skin); // phải chạy trước khi vẽ lớp con
@@ -37,9 +39,25 @@ export const Episode: React.FC<EpisodeProps> = (ep) => {
 
   const inOTon = ep.otons.some((o) => frame >= F(o.start) && frame < F(o.start + o.dur));
   const scene = frame < endF ? ep.scenes.find((s) => frame >= F(s.start) && frame < F(s.end)) : undefined;
+  // rà "khuôn mẫu" 2026-12-06 (Fable 5.2 SỬA M6): không vẽ nhãn góc khi tên chương đang hiện (+0,3 s), tránh hai lớp chữ chồng nhau
+  const inTitle = ep.chapters.some((c) => frame >= F(c.start) && frame < F(c.start + (c.titleDur ?? CHAPTER_TITLE_DUR) + 0.3));
   const corner: string[] = [];
   if (ep.legacySymbolbild && scene?.label === 'symbolbild') corner.push('Symbolbild'); // chỉ E001
-  if (scene?.caption) corner.push(scene.caption);
+  if (scene?.caption && !inTitle) corner.push(scene.caption);
+  // tên người nói dưới phụ đề tiếng gốc: chỉ khối đầu của mỗi người có tên; người đọc lời phim vô danh không hiện (M1)
+  const whoFirst = new Set<number>();
+  {
+    const seen = new Set<string>();
+    ep.otons.forEach((o, i) => {
+      const w = (o.who ?? '').trim();
+      if (!w || ANON_WHO.test(w)) return;
+      const k = w.split(/[·,(]/)[0].trim().toLowerCase();
+      if (!seen.has(k)) {
+        seen.add(k);
+        whoFirst.add(i);
+      }
+    });
+  }
   const endDark = interpolate(frame, [endF, endF + 12], [0, 1], clamp);
 
   return (
@@ -95,7 +113,7 @@ export const Episode: React.FC<EpisodeProps> = (ep) => {
         const sp = span(o.start, o.dur);
         return sp ? (
           <Sequence key={`o${i}`} {...sp} name={`O-Ton ${i + 1}`}>
-            <OTonSub sub={o.sub} who={o.who} d={sp.durationInFrames} />
+            <OTonSub sub={o.sub} who={o.who} showWho={whoFirst.has(i)} d={sp.durationInFrames} />
           </Sequence>
         ) : null;
       })}
@@ -113,7 +131,8 @@ export const Episode: React.FC<EpisodeProps> = (ep) => {
 
       {ep.logo && skin.logo ? <LogoBug plan={ep.logo} cfg={skin.logo} /> : null /* [logo] logo góc phải trên, dưới lớp hạt phim */}
       {/* minh họa không hạt phim (craft-playbook.md B.4: rõ là đồ họa, không giả phim thật) */}
-      <Grain opacity={scene?.kind === 'illus' ? 0 : ep.grain ?? skin.grain} seed={scene ? frame - F(scene.start) : frame - endF} />
+      {/* hình hiện đại (nguồn từ 1990) và mô phỏng: không hạt phim (Fable 5.2 SỬA M5) */}
+      <Grain opacity={scene?.kind === 'illus' || scene?.modern ? 0 : ep.grain ?? skin.grain} seed={scene ? frame - F(scene.start) : frame - endF} />
     </AbsoluteFill>
   );
 };

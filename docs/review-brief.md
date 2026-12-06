@@ -33,6 +33,7 @@ Người chấm là phiên mới, không làm ra nội dung đang chấm. Chỉ 
 7. **Sa bàn** (loại `sabaan`): vật thể đất sét trắng trên nền tối có lưới là minh họa theo luật kênh (sổ tay B.3). Không cần nhãn, không bắt nó giống ảnh thật. Chỉ kiểm hình dạng có đúng điều lời đang giải thích không (ví dụ hộp vuông và lỗ tròn).
 8. **Ngày, không chỉ năm**: tư liệu quay ngày khác với ngày lời đang kể (ví dụ phim ngày 17 dùng cho sự kiện ngày 13) thì phải có nhãn thời điểm.
 9. **Thumbnail** không cần nhãn AI (luật kênh), nhưng vẫn phải đúng thời đại và đúng vật.
+10. **Dấu hiệu khuôn mẫu** (rà E002 2026-12-06, Fable 5.2): (a) bảng chữ hay tiêu đề tiếng nước ngoài của phim nguồn chiếm hơn 15% khung là lỗi nhẹ (cắt tránh hoặc `anchor`), trừ ≤ 2 giây khi lời kể đúng chữ đó; chữ giao diện nhỏ ở mép thì phóng cắt; (b) đếm dấu X đỏ / FALSCH trên ảnh ghép cả tập: quá 1 là lỗi; (c) 60 giây đầu và cảnh nền tên chương phải nhận ra chủ thể (không phải vệt sáng nhòe, nền trắng trơn); cảnh nhòe nơi khác tối đa 4 giây; (d) dải đen dọc mép hình còn sót là lỗi nhẹ.
 
 ## Kịch bản
 Người chấm: Neon High. Máy đã kiểm khuôn câu cấm, xưng "Sie", đơn vị ở `qa/script_check.md`. Từ E002 lời đọc **không** được có câu nào báo AI (giọng tổng hợp, ảnh AI; Sếp chốt 2026-12-05); thấy câu đó thì ghi lỗi. Người chấm soi phần máy không thẩm được:
