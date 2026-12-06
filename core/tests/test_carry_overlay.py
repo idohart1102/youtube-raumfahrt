@@ -80,6 +80,20 @@ def main():
 
     got4, why4 = sigs.chapter_carry_check(ep, 'ch06', rec_for(ep, 'ch06'))
     case('ch06 (s202 đổi từ clip sang bản đồ): từ chối', got4 is None, why4)
+    r6 = rec_for(ep, 'ch06', allow_scenes=['s202'], reason='MrBeast quyết thử')
+    got6, why6 = sigs.chapter_carry_check(ep, 'ch06', r6)
+    case('ch06 với allow_scenes s202 (GPT đã duyệt, người quyết): qua', got6, why6)
+    case('allow_scenes mà lý do không ghi người quyết: từ chối', sigs.chapter_carry_check(ep, 'ch06', {**r6, 'reason': 'thử'})[0] is None)
+    okp = ep / 'qa' / 'sheet_ok.json'
+    raw_ok = okp.read_bytes()
+    try:
+        ok = json.loads(raw_ok)
+        ok.pop('s202', None)
+        okp.write_text(json.dumps(ok), encoding='utf-8')
+        got7, why7 = sigs.chapter_carry_check(ep, 'ch06', r6)
+        case('allow_scenes s202 khi GPT chưa duyệt ảnh ghép s202 (giả): từ chối', got7 is None, why7)
+    finally:
+        okp.write_bytes(raw_ok)
     case('thiếu bằng chứng Neon: từ chối', sigs.chapter_carry_check(ep, 'ch02', rec_for(ep, 'ch02', neon='qa/khong-co.md'))[0] is None)
     case('thiếu người duyệt: từ chối', sigs.chapter_carry_check(ep, 'ch02', rec_for(ep, 'ch02', by=''))[0] is None)
     case('chữ ký đổi sau khi ghi carry: từ chối', sigs.chapter_carry_check(ep, 'ch02', rec_for(ep, 'ch02', to_sig='khac'))[0] is None)

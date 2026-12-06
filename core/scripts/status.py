@@ -133,7 +133,8 @@ def cmd_carry(a):
             if len(p_) == 2:
                 clips[p_[0].removesuffix('.json')] = p_[1]
         rec = {'mode': 'overlay', 'from_sig': frm, 'to_sig': sigs.chapter_sig(ep, ch), 'base_commit': a.base_commit,
-               'base_clips': clips, 'gpt': a.gpt, 'neon': a.neon, 'by': who, 'reason': a.reason, 'ts': rz.now()}
+               'base_clips': clips, 'gpt': a.gpt, 'neon': a.neon, 'by': who, 'reason': a.reason, 'ts': rz.now(),
+               'allow_scenes': [x for x in a.allow_scene.split(',') if x]}
         got, why = sigs.chapter_carry_check(ep, ch, rec)
         if not got:
             sys.exit(f'từ chối carry {ch}: {why}')
@@ -716,6 +717,8 @@ def main():
     p.add_argument('--base-clips', default='', help='overlay: file "<cảnh>.json <hash>" chụp mã băm clip bản đã chấp nhận')
     p.add_argument('--gpt', default='', help='overlay: file bằng chứng GPT soi khung đổi (trong thư mục tập)')
     p.add_argument('--neon', default='', help='overlay: file bằng chứng Neon High xem nhanh (trong thư mục tập)')
+    p.add_argument('--allow-scene', default='', help='overlay: cảnh đổi hình thật theo quyết định người duyệt (vd s202), phải được GPT '
+                   'duyệt ảnh ghép ở bản hiện tại; giữ id và mốc')
     p.add_argument('--from-sig', default='', help='chữ ký đã chấm ĐẠT (mặc định: bản ĐẠT gần nhất)')
     p.add_argument('--by', choices=['sep', 'mrbeast'], default='mrbeast')
     p.add_argument('--reason', required=True)

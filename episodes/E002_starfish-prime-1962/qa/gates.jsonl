@@ -236,3 +236,4 @@
 {"ts": "2026-12-06T14:40:01", "gate": "meta", "round": 7, "verdict": "ĐẠT", "score": null, "by": "meta_check.py", "out": "qa/meta_check.md", "out_sha": "2358adf3858e", "in_sha": "7ab84a80d5e2", "note": "0 lỗi"}
 {"ts": "2026-12-06T14:40:09", "gate": "meta", "round": 8, "verdict": "ĐẠT", "score": null, "by": "meta_check.py", "out": "qa/meta_check.md", "out_sha": "5ce2cdbc11c3", "in_sha": "1b8fe508cfaf", "note": "0 lỗi"}
 {"ts": "2026-12-06T14:41:17", "gate": "package", "round": 5, "verdict": "ĐẠT", "score": 94.0, "by": "gemini-4-neon-medium", "out": "qa/qc-package_v5.md", "out_sha": "46e76f9eec27", "in_sha": "1b8fe508cfaf", "note": "lỗi nặng 0"}
+{"ts": "2026-12-06T14:45:08", "gate": "render-check", "round": 5, "verdict": "ĐẠT", "score": null, "by": "render.py", "out": null, "out_sha": null, "in_sha": "6adf4cc7480a", "note": "1032.3 s"}

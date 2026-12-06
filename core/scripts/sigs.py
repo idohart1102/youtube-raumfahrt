@@ -125,12 +125,13 @@ def _git_text(rel: str, commit: str) -> str | None:
     return r.stdout if r.returncode == 0 else None
 
 
-def overlay_neutral(ep, ch, edl: dict, oton: dict) -> str:
+def overlay_neutral(ep, ch, edl: dict, oton: dict, skip=()) -> str:
     """Băm phần KHÔNG phải lớp chữ phủ của một chương: thứ tự và nội dung cảnh (bỏ OVERLAY_SCENE), nhạc/SFX/nền của edl,
     tiếng gốc (bỏ OVERLAY_OTON). Chương lấy theo build/episode.json hiện tại (id cảnh ổn định)."""
     import yaml  # noqa: PLC0415,F401
     chs = {s['id']: s['ch'] for s in rz.load_json(ep / 'build' / 'episode.json')['scenes']}
-    sc = [{k: v for k, v in s.items() if k not in OVERLAY_SCENE} for s in edl.get('scenes', []) if chs.get(s['id']) == ch]
+    sc = [({k: v for k, v in s.items() if k not in OVERLAY_SCENE} if s['id'] not in skip else {'id': s['id'], 'at': s.get('at')})
+          for s in edl.get('scenes', []) if chs.get(s['id']) == ch]
     ot = {k: {kk: vv for kk, vv in (v or {}).items() if kk not in OVERLAY_OTON} for k, v in (oton or {}).items()}
     au = {k: edl.get(k) for k in ('music', 'sfx', 'bed', 'cards', 'quotes')}
     return rz.sha(sc, ot, au)
@@ -157,14 +158,22 @@ def _carry_overlay(ep, ch, rec, d):
     if e0 is None or o0 is None:
         return None, f'không đọc được edl.json/oton.yaml ở commit {rec["base_commit"]}'
     import json  # noqa: PLC0415
-    n0 = overlay_neutral(ep, ch, json.loads(e0), yaml.safe_load(o0))
-    n1 = overlay_neutral(ep, ch, rz.load_json(ep / 'edl.json'), rz.load_yaml(ep / 'oton.yaml'))
+    allow = rec.get('allow_scenes') or []
+    if allow:  # cảnh đổi hình thật theo quyết định người duyệt: chỉ cảnh nêu tên, giữ id và mốc, GPT đã duyệt ảnh ghép đúng bản hiện tại
+        import render  # noqa: PLC0415
+        if 'quyết' not in rec['reason']:
+            return None, 'allow_scenes cần lý do ghi người quyết'
+        miss = render.sheet_gate(ep, allow)
+        if miss:
+            return None, f'cảnh {", ".join(miss)} chưa được GPT duyệt ảnh ghép ở bản hiện tại'
+    n0 = overlay_neutral(ep, ch, json.loads(e0), yaml.safe_load(o0), allow)
+    n1 = overlay_neutral(ep, ch, rz.load_json(ep / 'edl.json'), rz.load_yaml(ep / 'oton.yaml'), allow)
     if n0 != n1:
         return None, (f'kế hoạch {ch} khác bản {rec["base_commit"]} ngoài lớp chữ phủ (cảnh, thứ tự, mốc, nguồn hoặc tiếng đổi): '
                       'không carry được, phải chấm lại hoặc ngoại lệ')
     pub = ep / 'build' / 'public'
     for s in rz.load_json(ep / 'build' / 'episode.json')['scenes']:
-        if s['ch'] != ch or s['kind'] != 'clip':
+        if s['ch'] != ch or s['kind'] != 'clip' or s['id'] in allow:
             continue
         h = rz.load_json(pub / 'clips' / f"{s['id']}.json", {}).get('hash')
         if rec['base_clips'].get(s['id']) != h:
