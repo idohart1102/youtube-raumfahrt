@@ -4,10 +4,13 @@
   .venv/bin/python core/scripts/contact_sheet.py E001 --only s012,s013   # chỉ dựng lại các cảnh đã sửa
 Mỗi hàng một cảnh: id, chương, mốc, loại, nguồn (năm, tên), nhãn khai báo, năm của sự kiện trong lời, lời đang đọc,
 và 3-4 khung lấy mỗi 1-3 giây (đầu, giữa, cuối). Khung cuối hàng trên và khung đầu hàng dưới cho thấy điểm cắt.
+Tập có logo (logo.on: từ E002, status.yaml logo không false): mọi ô ảnh ghép có logo R vẽ đúng như LogoBug lúc render
+(ảnh, cỡ, lề, độ đậm của bộ áo trong skins.ts, tỉ lệ theo cỡ ô); cảnh minh họa chụp bằng bộ mẫu dựng nên đã có sẵn (sổ lỗi 70).
 Người phán là GPT 6.2 sol (gpt_review.py sheet). Duyệt ghi vào qa/sheet_ok.json kèm h0 (băm nội dung cảnh);
 cảnh đổi nội dung thì mất duyệt. Người dựng không tự ghi duyệt; ngoại lệ chỉ Opus ghi ở qa/asset_override.md.
 """
 import argparse
+import re
 import subprocess
 import tempfile
 import textwrap
@@ -77,7 +80,52 @@ def burn_caption(im, text):
     return im
 
 
-def grab(ep, s, n, illus=None):
+RENDER_W = 1920  # khung gốc của bản render; ô ảnh ghép thu nhỏ theo tỉ lệ TW / RENDER_W
+LOGO_DEFAULT = {'src': 'brand/raumzeugen-r-bug-color-256.png', 'size': 88, 'right': 52, 'top': 44, 'opacity': 0.8}
+
+
+def skin_logo(name='raumzeugen'):
+    """Ô logo của bộ áo trong skins.ts (cùng nguồn với LogoBug). Bộ áo không có ô logo: None. Không đọc được bộ áo: mặc định."""
+    ts = (rz.CORE / 'remotion' / 'src' / 'skins.ts').read_text(encoding='utf-8')
+    blk = re.search(rf"\n  {re.escape(name)}: \{{(.*?)\n  \}},", ts, re.S)
+    if not blk:
+        return dict(LOGO_DEFAULT)
+    m = re.search(r"\n    logo: \{(.*?)\}", blk.group(1))
+    if not m:
+        return None
+    out = {k: (v.strip("'") if v.startswith("'") else float(v))
+           for k, v in re.findall(r"(\w+):\s*('[^']*'|[\d.]+)", m.group(1))}
+    return {**LOGO_DEFAULT, **out}
+
+
+def logo_stamp(ep, epi):
+    """Lớp logo RGBA cỡ ô (TW x TH) như LogoBug vẽ trên khung render, hoặc None nếu tập không có logo."""
+    import logo  # noqa: PLC0415
+    if not logo.on(ep):
+        return None
+    cfg = skin_logo(epi.get('skin') or rz.status(ep).get('skin') or 'raumzeugen')
+    if not cfg:
+        return None
+    src = next((p for p in (ep / 'build' / 'public' / cfg['src'], rz.CORE / 'remotion' / 'public' / cfg['src']) if p.exists()), None)
+    if not src:
+        raise SystemExit(f"thiếu ảnh logo {cfg['src']} (bộ áo): ảnh ghép không logo sẽ bị soi trượt")
+    # dựng lớp logo ở khung gốc 1920x1080 đúng như LogoBug (right/top/size/opacity), rồi thu nhỏ cả lớp về cỡ ô: hình học khớp bản render
+    lg = Image.open(src).convert('RGBA').resize((round(cfg['size']),) * 2, Image.LANCZOS)
+    lg.putalpha(lg.getchannel('A').point(lambda v: round(v * cfg['opacity'])))
+    layer = Image.new('RGBA', (RENDER_W, RENDER_W * 9 // 16), (0, 0, 0, 0))
+    layer.paste(lg, (RENDER_W - round(cfg['right'] + cfg['size']), round(cfg['top'])))
+    return layer.resize((TW, TH), Image.LANCZOS)
+
+
+def burn_logo(im, stamp):
+    if stamp is None:
+        return im
+    if im.size != stamp.size:  # ô nhỏ hơn cỡ chuẩn: lớp logo theo cỡ ô
+        stamp = stamp.resize(im.size, Image.LANCZOS)
+    return Image.alpha_composite(im.convert('RGBA'), stamp).convert('RGB')
+
+
+def grab(ep, s, n, illus=None, stamp=None):
     pub = ep / 'build' / 'public'
     d = s['end'] - s['start']
     times = [0.2, d / 2, max(0.2, d - 0.25)] if n == 3 else [0.2 + (d - 0.45) * k / (n - 1) for k in range(n)]
@@ -115,7 +163,7 @@ def grab(ep, s, n, illus=None):
     else:
         out = [Image.new('RGB', (TW, TH), (5, 8, 15))]
     if s['kind'] != 'illus':  # cảnh minh họa đã render đủ lớp chữ
-        out = [burn_caption(im, s.get('caption')) for im in out]
+        out = [burn_logo(burn_caption(im, s.get('caption')), stamp) for im in out]  # cảnh minh họa: bộ dựng đã vẽ logo
     return out
 
 
@@ -160,6 +208,7 @@ def main():
         for p in sd.glob('page_*.jpg'):
             p.unlink()
     man = rz.load_json(sd / 'manifest.json', {}) if only else {}
+    stamp = logo_stamp(ep, epi)
     f = ImageFont.truetype(str(FONT), 17)
     fb = ImageFont.truetype(str(FONTB), 19)
     start_page = max([v['page'] for v in man.values()], default=0) + 1
@@ -188,7 +237,7 @@ def main():
             d.multiline_text((10, y + 26), '\n'.join(wrapped), font=f,
                              fill=(233, 238, 245), spacing=3)
             n = 4 if s['kind'] == 'clip' and s['end'] - s['start'] > 6 else 3
-            for k, im in enumerate(grab(ep, s, n, ill)[:4]):
+            for k, im in enumerate(grab(ep, s, n, ill, stamp)[:4]):
                 page.paste(im, (LEFT + k * (TW + 8), y))
             man[s['id']] = {'page': pno, 'h0': scene_h0(ep, s, c)}
         page.save(sd / f'page_{pno:02d}.jpg', quality=86)
