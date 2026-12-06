@@ -28,11 +28,16 @@ Top 3: #<…>, #<…>, #<…>. Khuyên: #<…>. Lý do: <…>
 Tiêu đề được duyệt: <…> (Sếp, <ngày>, qua MrBeast). Dự phòng cho Test & Compare / sửa sau đăng: #<…>
 Từ khóa chính có trong tiêu đề: có / không (không thì đưa vào thumbnail, câu đầu mô tả, thẻ)
 
-## 3. Ý thumbnail
-| Phương án | Bố cục | Chữ thumbnail | Nhãn thời điểm | Ảnh tư liệu dự kiến (nguồn, giấy phép) |
-|---|---|---|---|---|
-| A | | | | |
-| B | | | | |
+## 3. Ý thumbnail (skill `tao-thumbnail`)
+Nhánh: <A vidIQ / B miễn phí> (credit lúc kiểm <…>, ước <…>; dùng chung danh sách video mẫu mục 2a: có / không)
+Nguyên lý mượn từ mẫu: <nguyên lý → video mẫu số …>. Phong cách không mượn: <…>
+
+| Phương án | Bố cục | Chữ thumbnail (nghĩa tiếng Việt) | Nhãn thời điểm | Ảnh tư liệu dự kiến (nguồn, giấy phép) | Đối chiếu nguyên tắc kênh (12 dòng) |
+|---|---|---|---|---|---|
+| A | | | | | đạt / loại vì dòng … |
+| B | | | | | |
+
+Mâu thuẫn mẫu ngoài ↔ nguyên tắc kênh (cho MrBeast): <mẫu, yếu tố, luật chặn, thay bằng gì / không có>
 
 - Chữ thumbnail không lặp chữ tiêu đề: đã kiểm bằng `check_title.py --thumb`.
 - Bố cục khác tập trước (sổ `research/so-dong-goi.md`): <…>

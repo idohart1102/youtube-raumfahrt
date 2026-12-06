@@ -4,7 +4,7 @@ description: Bước 5-6c của Raumzeugen - thumbnail và metadata, ghép bản
 ---
 
 # QC cuối và chốt
-1. **Thumbnail và metadata (Opus)**: skill `dong-goi` giai đoạn 2.
+1. **Thumbnail và metadata (Opus)**: skill `dong-goi` giai đoạn 2; thumbnail làm theo skill `tao-thumbnail` (mẫu thắng, chấm vidIQ, **đối chiếu nguyên tắc kênh** trước khi chốt).
    - Thumbnail ở `goi-dang/thumb/*.png`. Metadata ở `goi-dang/metadata.md` (bảng Titel, khối Beschreibung có `[KANAL]`, khối Tags).
    - Titel phải là tiêu đề Sếp đã duyệt (`promise.md` mục 2, skill `dat-tieu-de`). Từ khóa chính không có trong tiêu đề thì phải có trên thumbnail, ở câu đầu Beschreibung và trong Tags (`dat-tieu-de` mục 6).
    - **Chép mốc chương từ `goi-dang/chapters.txt`**, không tự gõ.

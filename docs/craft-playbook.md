@@ -340,7 +340,7 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 - **Ai làm, ai chấm**: Opus viết code minh họa mỗi tập trong khâu kế hoạch cảnh; khối dựng dùng chung do worker code làm. Cảnh minh họa qua `plan_lint`, ảnh ghép GPT 6.2 sol (đúng vật, đúng địa lý, tỉ lệ, số liệu, không giống ảnh thật), Neon High ở chương và bản cuối.
 
 ## C. Đóng gói và trang tập
-- **Tiêu đề và thumbnail** theo `title-thumbnail-rules.md` v4.6, làm bằng skill `dong-goi` (Sếp chốt 2026-12-04):
+- **Tiêu đề và thumbnail** theo `title-thumbnail-rules.md` v4.8, làm bằng skill `dong-goi` (Sếp chốt 2026-12-04; cách đặt tiêu đề ở skill `dat-tieu-de`, cách làm thumbnail ở skill `tao-thumbnail`, 2026-12-06):
   - **Giai đoạn 1, trước khi viết**: chốt góc kể, tiêu đề (từ 2-3 phương án), ý thumbnail. Xuất "phiếu lời hứa" để kịch bản trả đúng lời hứa.
   - **Giai đoạn 2, sau khi dựng**: dựng thumbnail thật từ đúng tư liệu đã dùng trong video. Đối chiếu tiêu đề với video thật.
   - **Giai đoạn 3, sau khi đăng**: sửa theo mục 2.4 của file luật.

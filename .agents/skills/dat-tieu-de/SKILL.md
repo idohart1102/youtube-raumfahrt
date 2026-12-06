@@ -1,6 +1,6 @@
 ---
 name: dat-tieu-de
-description: Đặt và chọn tiêu đề video cho kênh Raumzeugen (và kênh/ngôn ngữ khác theo tham số thị trường) bằng mẫu thắng thật - kiểm credit vidIQ rồi đi nhánh A (vidIQ outliers/search video dài cùng ngách từ 100.000 view, chấm vidiq_score_title) hoặc nhánh B (yt-dlp + thư viện mẫu, tự chấm theo luật, chấm bù vidIQ sau), rút khung thắng, viết 6-8 nháp đúng sự thật, trình Sếp top 3 qua MrBeast. Dùng mỗi khi cần tiêu đề - phiếu đề theo lô (quet-song), phiếu lời hứa (dong-goi gđ 1), đổi tiêu đề sau dựng (dong-goi gđ 2) hoặc sửa sau đăng (dong-goi gđ 3). Không dùng cho thumbnail.
+description: Đặt và chọn tiêu đề video cho kênh Raumzeugen (và kênh/ngôn ngữ khác theo tham số thị trường) bằng mẫu thắng thật - kiểm credit vidIQ rồi đi nhánh A (vidIQ outliers/search video dài cùng ngách từ 100.000 view, chấm vidiq_score_title) hoặc nhánh B (yt-dlp + thư viện mẫu, tự chấm theo luật, chấm bù vidIQ sau), rút khung thắng, viết 6-8 nháp đúng sự thật, trình Sếp top 3 qua MrBeast. Dùng mỗi khi cần tiêu đề - phiếu đề theo lô (quet-song), phiếu lời hứa (dong-goi gđ 1), đổi tiêu đề sau dựng (dong-goi gđ 2) hoặc sửa sau đăng (dong-goi gđ 3). Không dùng cho thumbnail (skill tao-thumbnail, dùng chung danh sách video mẫu).
 ---
 
 # Đặt tiêu đề từ mẫu thắng thật (Sếp duyệt phương pháp 2026-12-06)
@@ -44,7 +44,8 @@ Vai: **Sonnet** chạy lệnh vidIQ (vidIQ chỉ nối vào Claude), **Opus** l�
    - Bảng video mẫu: tiêu đề (kèm nghĩa tiếng Việt), kênh, số người theo dõi, lượt xem, breakout (x lần), khung, link.
    - **Chủ đề nào đang kéo view** trong ngách (từ kết quả `NICHE_KW`), **khung tiêu đề nào thắng**, **kênh nhỏ nào bứt phá**.
    - Từ bảng tổng hợp này mới chọn khung và viết tiêu đề cho tập (bước 2-3), rồi chấm ở bước 4A.
-5. **Lưu vào thư viện mẫu chung** `research/thu-vien-mau-tieu-de.md`: thêm mọi video mẫu đã giữ (một dòng mỗi video, đúng cột của file; video đã có thì cập nhật view, không thêm trùng). Đây là nguồn cho nhánh B và các lượt sau.
+5. **Thumbnail dùng chung lượt này**: danh sách video mẫu ở đây cũng là nguồn thumbnail mẫu của skill `tao-thumbnail` (xem ảnh bằng `vidiq_get_images`, 0 credit), để không chạy outliers/search lần hai.
+6. **Lưu vào thư viện mẫu chung** `research/thu-vien-mau-tieu-de.md`: thêm mọi video mẫu đã giữ (một dòng mỗi video, đúng cột của file; video đã có thì cập nhật view, không thêm trùng). Đây là nguồn cho nhánh B và các lượt sau.
 
 ## 1B. Nhánh B: không đủ credit vidIQ (nguồn miễn phí, không tốn credit)
 1. **Thư viện mẫu**: đọc `research/thu-vien-mau-tieu-de.md`, lấy các dòng cùng chủ đề hoặc cùng ngách, cùng `LANG`.
@@ -92,7 +93,7 @@ Gửi MrBeast, tiếng Việt, ngắn:
 2. **Các phương án** (top 3 + tiêu đề cũ nếu có): tiêu đề tiếng Đức, **bản dịch tiếng Việt (bắt buộc với mọi tiêu đề)**, điểm vidIQ (nhánh B: kết quả tự chấm, ghi "chưa chấm vidIQ"), khung/khuôn, lý do, ghi chú độ chính xác (con số, mốc, nguồn trong `facts.md`).
 3. **Khuyên 1 phương án**, nói vì sao.
 
-Không chốt khi chưa có duyệt. Thumbnail không chờ Sếp (MrBeast quyết).
+Không chốt khi chưa có duyệt. Thumbnail không chờ Sếp (MrBeast quyết), làm theo skill `tao-thumbnail`.
 
 ## 6. Từ khóa chính vắng khỏi tiêu đề
 Nếu từ khóa chính (tên neo, vd "Hubble") không có trong tiêu đề được chọn thì **bắt buộc** đưa nó vào: chữ hoặc chủ thể nhận ra được trên thumbnail, câu đầu mô tả video, và thẻ (tags). `dong-goi` gđ 2 và `qc-tap` kiểm điểm này.
