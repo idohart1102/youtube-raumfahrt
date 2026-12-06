@@ -1,5 +1,5 @@
 # Danh mục cảnh nguồn (E003)
-982 cảnh, 34 cảnh dưới 2 s (dùng tiết chế: tối đa 3 cảnh ngắn liền nhau, trừ montage_ok).
+1023 cảnh, 35 cảnh dưới 2 s (dùng tiết chế: tối đa 3 cảnh ngắn liền nhau, trừ montage_ok).
 
 | Mã | Dài | Vật | Nơi | Người | Chữ trên hình | CL | Đẹp | Chuyển động | Hỏng |
 |---|---|---|---|---|---|---|---|---|---|
@@ -323,9 +323,13 @@ Wide Field Planetary
 Camera 2 wide field view of
 Galaxy M100 | 3 | 5 |  | Mối nối từ thẻ tiêu đề sang ảnh tĩnh. |
 | F07@57.0 | 7.0 | Thiên hà M100 hiện mờ ở hai khung đầu, rõ các nhánh xoắn ở khung cuối. |  | không rõ |  | 3 | 7 |  | Hai khung đầu mờ, có chuyển ảnh. |
+| F07@58.0 | 6.7 | Thiên hà xoắn ốc có lõi vàng sáng và các nhánh xanh trắng | Không gian | không rõ |  | 3 | 8 |  | Hai khung đầu nhòe và lóa ở lõi |
 | F07@64.0 | 7.0 | Ảnh thiên hà M100 với lõi vàng cam và các nhánh xoắn xanh trắng. |  | không rõ |  | 4 | 8 |  | Ảnh tĩnh suốt ba khung. |
+| F07@64.7 | 6.7 | Thiên hà xoắn ốc có lõi cam và nhiều đốm xanh trắng dọc các nhánh | Không gian | không rõ |  | 4 | 8 |  | Hình đứng qua ba khung |
 | F07@71.0 | 7.0 | Ảnh toàn thiên hà thu nhỏ trên nền ảnh ghép dạng bậc, rồi hiện vùng lõi lớn hơn. |  | không rõ |  | 4 | 7 | có | Có mối chuyển giữa ảnh toàn thiên hà và ảnh ghép. |
+| F07@71.5 | 6.7 | Thiên hà xoắn ốc, chuyển sang ảnh có lõi hồng và các dải bụi cong | Không gian | không rõ |  | 3 | 6 |  | Có mối cắt giữa hai ảnh. Ảnh sau có mảng đen bậc thang ở góc trên phải |
 | F07@78.0 | 7.0 | Ảnh ghép thiên hà dạng bậc với lõi hồng sáng lệch về bên phải. |  | không rõ |  | 3 | 6 |  | Ảnh tĩnh suốt ba khung. |
+| F07@78.2 | 6.7 | Thiên hà xoắn ốc có lõi hồng lệch phải và các dải bụi xám cong quanh lõi | Không gian | không rõ |  | 3 | 6 |  | Hình đứng qua ba khung, có mảng đen bậc thang ở góc trên phải |
 | F07@84.9 | 6.9 | Thẻ tiêu đề chữ trắng giữa nền đen. |  | không rõ | HST B-Roll Scenes | 4 | 2 |  | Khung đầu đen, hai khung sau giữ thẻ tiêu đề. |
 | F07@91.8 | 6.9 | Một nhóm người tụ quanh màn hình CRT, người ngồi áo trắng đưa tay về phía bàn máy. | Phòng có các bàn máy tính. | không rõ |  | 3 | 5 |  | Khung đầu đen, sau đó cắt vào cảnh trong phòng. |
 | F07@98.8 | 6.9 | Cận nhóm người cúi nhìn về bên phải, cuối cảnh thấy một người đeo kính và mặc áo ca rô. | Trong phòng. | không rõ |  | 4 | 7 | có |  |
@@ -899,6 +903,23 @@ HST Program Manager | 3 | 4 | có | Vệt nhiễu mảnh ở mép dưới. |
 | F15@1371.0 | 8.0 | Vòng tròn ở giữa vạch trắng, trên tấm cong sáng | không rõ | không rõ |  | 3 | 6 | có | Nhiễu hạt nhẹ |
 | F15@1379.0 | 8.0 | Cụm vòng tròn và vạch ngang gần cân giữa khung | không rõ | không rõ |  | 3 | 6 |  | Nhiễu hạt nhẹ |
 | F15@1387.0 | 8.0 | Vòng tròn và vạch sáng nằm giữa cụm thiết bị tối | không rõ | không rõ |  | 3 | 6 |  | Nhiễu hạt nhẹ |
+| F16@35.0 | 4.2 | Cụm thiết bị bọc bạc và dây cáp uốn vòng | Bên ngoài kết cấu kim loại, nền đen | không rõ | FLIGHT DAY 7 | 4 | 6 | có |  |
+| F16@39.2 | 4.2 | Cụm kim loại có lỗ tròn dịch sang trái phía trên bó cáp | Bên ngoài kết cấu kim loại, nền đen | không rõ | FLIGHT DAY 7 | 4 | 7 | có |  |
+| F16@43.4 | 6.8 | Các dãy bàn điều khiển và màn hình xanh trên tường | Phòng điều khiển, góc cao | không rõ |  | 3 | 8 |  |  |
+| F16@50.1 | 6.8 | Màn hình tường chuyển sang hình cầu xanh phía trên các dãy bàn | Phòng điều khiển, góc cao | không rõ |  | 3 | 8 | có |  |
+| F16@56.9 | 6.8 | Người áo trắng cử động tay trước bàn điều khiển, màn hình tường hiện hình cầu xanh | Phòng điều khiển, góc cao | không rõ |  | 3 | 8 | có |  |
+| F16@63.7 | 6.8 | Người áo trắng vươn tay qua bàn, các màn hình sáng dọc dãy ghế | Phòng điều khiển, góc cao | không rõ |  | 3 | 8 | có |  |
+| F16@70.5 | 6.8 | Các dãy bàn điều khiển, có người xuất hiện ở mép phải tiền cảnh | Phòng điều khiển, góc cao | không rõ |  | 3 | 7 | có |  |
+| F16@77.2 | 7.8 | Người mặc áo tối giơ một tờ giấy cạnh các dãy bàn | Phòng điều khiển, góc nhìn ngang qua các bàn | không rõ |  | 2 | 5 | có |  |
+| F16@85.1 | 7.8 | Người mặc áo tối cầm giấy di chuyển gần kệ hồ sơ | Phòng điều khiển, góc nhìn ngang qua các bàn | không rõ |  | 2 | 5 | có |  |
+| F16@92.9 | 7.8 | Hai người đổi vị trí ở dãy bàn phía sau, giấy tờ phủ các bàn phía trước | Phòng điều khiển, góc nhìn ngang qua các bàn | không rõ |  | 2 | 5 | có |  |
+| F16@100.8 | 7.0 | Người áo xanh nhạt cúi về phía bàn cạnh người áo hồng | Phòng điều khiển, góc chéo dọc dãy bàn | không rõ |  | 3 | 7 | có |  |
+| F16@107.8 | 7.0 | Người áo xanh nhạt dịch sang phải, người áo hồng quay theo | Phòng điều khiển, góc chéo dọc dãy bàn | không rõ |  | 3 | 7 | có |  |
+| F16@114.8 | 7.0 | Dãy bàn điều khiển và màn hình CRT. Người áo xanh nhạt ở tiền cảnh đứng dậy. | Phòng điều khiển, nhìn từ trên cao | không rõ |  | 3 | 7 | có |  |
+| F16@121.9 | 7.0 | Người áo xanh nhạt bước dọc lối giữa các bàn, ngang qua người áo hồng đang ngồi. | Phòng điều khiển | không rõ |  | 3 | 7 | có |  |
+| F16@128.9 | 7.0 | Người áo xanh nhạt đứng cạnh bàn đầy giấy rồi cúi về phía người áo hồng. | Phòng điều khiển | không rõ |  | 3 | 7 | có |  |
+| F16@135.9 | 7.0 | Người áo xanh nhạt hạ mình xuống ghế và ngả lưng. Phía sau là các dãy màn hình. | Phòng điều khiển | không rõ |  | 3 | 6 | có |  |
+| F16@143.0 | 7.0 | Người áo xanh nhạt ngồi ngả lưng ở tiền cảnh. Người áo tối ở dãy giữa đổi tư thế. | Phòng điều khiển | không rõ |  | 3 | 6 | có |  |
 | F25@0.0 | 7.3 | Tên lửa rời bệ, luồng lửa sáng và khói cuộn sát đất | Bệ phóng cạnh vùng nước | không rõ |  | 4 | 10 | có |  |
 | F25@7.3 | 7.3 | Tên lửa vút lên với cột lửa dài | Phía trên vùng nước xen các dải đất | không rõ |  | 4 | 9 | có |  |
 | F25@14.7 | 7.3 | Cận thân tên lửa đang bay lên, lửa sáng rực dưới đuôi | Phía trên vùng nước và dải đất | không rõ |  | 4 | 9 | có |  |
@@ -1116,3 +1137,27 @@ OPTICAL ALIGNMENT AT L3HARRIS | 4 | 7 | có |  |
 | F37@99.5 | 4.5 | Logo ghép từ các ô vuông trắng, có quầng sáng xanh trên nền xanh đậm |  | không rõ | ROMAN
 SPACE TELESCOPE | 4 | 5 | có |  |
 | F37@104.0 | 6.0 | Màn hình đen |  | không rõ |  | 1 | 1 |  | Đen cả ba khung |
+| F40@0.0 | 5.8 | Bảng đếm ngược, hình vệ tinh và rìa Trái Đất |  | không rõ | 5 → 3
+SPACE TELESCOPE
+3. 58 | 4 | 3 | có | Khung cuối đen |
+| F40@5.8 | 0.0 | Cụm tròn lớn dựng nghiêng trên giá đỡ, có thang bên cạnh | Phòng lắp ráp | không rõ |  | 3 | 7 |  | Ba khung trùng nhau, thời lượng ghi 0.0 s NGẮN |
+| F40@13.0 | 4.9 | Mặt tròn phản chiếu trên giá đỡ, có bóng người di chuyển | Phòng lắp ráp | không rõ |  | 4 | 8 | có |  |
+| F40@17.9 | 3.5 | Tay người mặc đồ bảo hộ trắng thao tác trên cụm thiết bị | Bàn thao tác trong phòng | không rõ |  | 3 | 6 | có |  |
+| F40@21.4 | 2.0 | Mặt người đeo kính bảo hộ và bàn tay nhìn qua lỗ tròn |  | không rõ |  | 4 | 9 | có |  |
+| F40@23.4 | 4.6 | Vòng kim loại và khối trụ lớn nhìn từ trên cao | Sàn xưởng | không rõ |  | 3 | 7 | có |  |
+| F40@28.0 | 4.6 | Khối trụ lớn có nắp kim loại, hai người đi ngang chân trụ | Sàn xưởng | không rõ |  | 3 | 7 | có |  |
+| F40@32.5 | 7.5 | Hai người mặc bộ đồ trắng cồng kềnh, đội mũ kín, cạnh khoang mở | Cạnh một khoang thiết bị | không rõ |  | 3 | 8 | có |  |
+| F41@115.0 | 6.2 | Công thức viết tay trên nền tối, tiếp đến người thao tác với kính thiên văn | Bên trong vòm quan sát ở khung cuối | không rõ | "x′ = (x − vt)/√(1 − (v/c)²)
+t′ = (t − (v/c²)x)/√(1 − (v/c)²)
+E = mc²" | 3 | 4 |  | Mối nối sang cảnh kính thiên văn ở khung cuối |
+| F41@121.2 | 6.2 | Ống kính thiên văn đặt chéo, một người thao tác ở đầu thấp | Bên trong vòm quan sát | không rõ |  | 4 | 8 | có |  |
+| F41@127.5 | 6.2 | Vành răng và trục đỡ kính thiên văn, chồng dần lên hình mái vòm | Đài quan sát | không rõ |  | 4 | 7 | có | Chồng hình chuyển cảnh ở khung cuối |
+| F41@133.8 | 6.2 | Mái vòm đài quan sát hé mở, nổi trên nền trời và bóng cây | Bên ngoài đài quan sát | không rõ |  | 3 | 8 | có |  |
+| F41@215.0 | 4.1 | Đĩa lớn sáng bóng có lỗ giữa, cạnh một người mặc đồ bảo hộ | Khu làm việc có lan can kim loại | không rõ |  | 3 | 7 | có | Cắt sang cận cảnh lỗ ở khung cuối |
+| F41@219.1 | 4.1 | Cận cảnh lỗ tròn viền vàng nhạt trên mặt đĩa phản chiếu |  | không rõ |  | 4 | 7 | có |  |
+| F41@223.2 | 6.3 | Tấm tròn có chốt trên mặt đĩa lớn, sau đó thấy cả đĩa dựng trên giá | Gian làm việc có thang | không rõ |  | 3 | 8 | có | Cắt sang góc rộng ở khung cuối |
+| F41@229.5 | 6.3 | Đĩa phản chiếu dựng đứng, sau đó là cụm trụ và dây ống dưới một tấm tròn | Gian lắp ráp | không rõ |  | 3 | 8 | có | Đổi góc giữa khung đầu và khung giữa |
+| F41@235.9 | 6.3 | Cụm trụ và dây ống dưới tấm tròn, có người mặc đồ bảo hộ xung quanh | Khu lắp ráp có vách trắng | không rõ |  | 3 | 6 | có |  |
+| F41@242.2 | 4.0 | Khoang tròn lót vật liệu ánh bạc, có chi tiết tròn đen ở giữa | Bên trong một kết cấu hình trụ | không rõ |  | 3 | 7 |  |  |
+| F41@246.2 | 6.9 | Khung giàn kim loại hình trụ cạnh một khối bọc bạc, có người mặc đồ bảo hộ đứng quanh | Gian lắp ráp có vách trắng | không rõ |  | 3 | 7 | có |  |
+| F41@253.1 | 6.9 | Khung giàn hình trụ, rồi một viền cong xanh trắng trên nền tối | Gian lắp ráp ở hai khung đầu | không rõ |  | 3 | 7 | có | Cắt sang cảnh nền tối ở khung cuối |

@@ -319,3 +319,17 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T17:54:38 gỡ cờ dừng: áp bảng mục anh-ghep cho sheet: 24 cảnh trượt 2 lượt ảnh ghép: bỏ cảnh/kéo cảnh kề hoặc thay minh họa theo B.4, không đổi sang hình đứng thay khác (core/policy.yaml, bộ máy bản 5)
 - 2026-12-06T18:30 MrBeast quyết (msg_3c0d3239aa39): sàn video 6 phút đầu dùng đúng luật 75% cho E003 (bỏ đệm 78%); không ngoại lệ cho cảnh Hubble 1990 làm nền chung; lỗi ảnh ghép thiếu logo (sổ lỗi 70) sửa core trên main, sau upgrade-core các cảnh chỉ trượt vì logo được thêm 1 lượt soi.
 - 2026-12-06T18:02:57 thumbnail: trình Sếp 2 phương án (P1 P1-hubble-13mm.jpg vidIQ 84, khuyên; P2 P2-nicollier.jpg vidIQ 81); chờ Sếp chọn, thumbnail chưa giao kho
+- 2026-12-06T18:03:12 upgrade-core 56cf58985491 → 65385e7281f1: MrBeast quyết 2026-12-06: ảnh ghép vẽ logo (sổ lỗi 70)
+- 2026-12-06T19:00 Gộp main 83f5e05, upgrade-core 56cf58985491 → 65385e7281f1 (MrBeast quyết: ảnh ghép vẽ logo, sổ lỗi 70). Cảnh chỉ trượt vì logo được thêm 1 lượt soi (MrBeast duyệt, lý do: lượt trước trượt chỉ vì ảnh ghép thiếu logo, sổ lỗi 70).
+- 2026-12-06T18:08:52 dọn media bị loại [clip-bo] build/public/clips/s057.json (0.0 MB): cảnh s057 không còn trong kế hoạch
+- 2026-12-06T18:08:52 dọn media bị loại [clip-bo] build/public/clips/s057.mp4 (3.6 MB): cảnh s057 không còn trong kế hoạch
+- 2026-12-06T18:08:52 dọn media bị loại [clip-bo] build/public/clips/s058.json (0.0 MB): cảnh s058 không còn trong kế hoạch
+- 2026-12-06T18:08:52 dọn media bị loại [clip-bo] build/public/clips/s058.mp4 (4.8 MB): cảnh s058 không còn trong kế hoạch
+- 2026-12-06T18:08:52 dọn media bị loại [clip-bo] build/public/clips/s059.json (0.0 MB): cảnh s059 không còn trong kế hoạch
+- 2026-12-06T18:08:52 dọn media bị loại [clip-bo] build/public/clips/s059.mp4 (4.7 MB): cảnh s059 không còn trong kế hoạch
+- 2026-12-06T18:08:52 dọn media bị loại [clip-bo] build/public/clips/s060.json (0.0 MB): cảnh s060 không còn trong kế hoạch
+- 2026-12-06T18:08:52 dọn media bị loại [clip-bo] build/public/clips/s060.mp4 (2.8 MB): cảnh s060 không còn trong kế hoạch
+- 2026-12-06T18:08:52 dọn media bị loại [clip-bo] build/public/clips/s061.json (0.0 MB): cảnh s061 không còn trong kế hoạch
+- 2026-12-06T18:08:52 dọn media bị loại [clip-bo] build/public/clips/s061.mp4 (2.3 MB): cảnh s061 không còn trong kế hoạch
+- 2026-12-06T18:08:52 prune.py: đã dọn 10 file, giải phóng 0.02 GB
+- 2026-12-06T19:40 Pha 2 lượt 3: thêm F40 (USIA 1983) và F41 (VOA Science World 1990, có cảnh gương chính trong phòng sạch), đoạn chế giễu ch03_1 thay 2 cảnh trượt 2 lượt bằng minh họa (thẻ trích 'Techno-Truthahn', khung Hubble/Titanic/Hindenburg) theo bảng soạn sẵn anh-ghep; các cảnh trượt lượt trước chỉ vì ảnh ghép thiếu logo được soi thêm 1 lượt (MrBeast duyệt, sổ lỗi 70). plan_lint ĐẠT: video 79,3% cả tập, 76% 0-6 phút, ≥70% các đoạn sau.

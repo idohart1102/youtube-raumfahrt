@@ -102,9 +102,9 @@
    "id": "p013",
    "at": "ch00_3",
    "kind": "clip",
-   "src": "F06",
-   "in": 2177.32,
-   "year": 1990
+   "src": "F33",
+   "in": 621.5,
+   "year": 1981
   },
   {
    "id": "p014",
@@ -278,9 +278,9 @@
    "id": "p020",
    "at": "ch01_1:Seit",
    "kind": "clip",
-   "src": "F33",
-   "in": 127.2,
-   "year": 1981
+   "src": "F06",
+   "in": 1262.24,
+   "year": 1990
   },
   {
    "id": "p021",
@@ -294,44 +294,40 @@
    "id": "p022",
    "at": "ch01_2",
    "kind": "clip",
-   "src": "F06",
-   "in": 530.76,
+   "src": "F41",
+   "in": 121.3,
    "year": 1990
   },
   {
    "id": "p023",
    "at": "ch01_2:Bei",
-   "kind": "clip",
-   "src": "F06",
-   "in": 536.41,
-   "year": 1990
+   "kind": "still",
+   "src": "F21",
+   "year": 1962,
+   "motion": "in",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.35
+   }
   },
   {
    "id": "p024",
-   "at": "ch01_2:Nancy",
-   "kind": "still",
-   "src": "F22",
-   "year": 1966,
-   "motion": "in"
-  },
-  {
-   "id": "p025",
    "at": "ch01_2:Ihren",
    "kind": "clip",
    "src": "F06",
-   "in": 544.37,
+   "in": 1305.25,
    "year": 1990
+  },
+  {
+   "id": "p025",
+   "at": "ch01_3",
+   "kind": "clip",
+   "src": "F33",
+   "in": 127.2,
+   "year": 1981
   },
   {
    "id": "p026",
-   "at": "ch01_3",
-   "kind": "clip",
-   "src": "F06",
-   "in": 1402.6,
-   "year": 1990
-  },
-  {
-   "id": "p027",
    "at": "ch01_3:Europa",
    "kind": "clip",
    "src": "F06",
@@ -339,7 +335,7 @@
    "year": 1990
   },
   {
-   "id": "p028",
+   "id": "p027",
    "at": "ch01_3:Dafür",
    "kind": "clip",
    "src": "F06",
@@ -347,7 +343,7 @@
    "year": 1990
   },
   {
-   "id": "p029",
+   "id": "p028",
    "at": "ch01_3:Der#4",
    "kind": "clip",
    "src": "F33",
@@ -355,7 +351,7 @@
    "year": 1981
   },
   {
-   "id": "p030",
+   "id": "p029",
    "at": "ch01_3:Als",
    "kind": "clip",
    "src": "F06",
@@ -403,7 +399,7 @@
    "year": 1990
   },
   {
-   "id": "p031",
+   "id": "p030",
    "at": "ch01_5",
    "kind": "clip",
    "src": "F14",
@@ -411,7 +407,7 @@
    "year": 1990
   },
   {
-   "id": "p032",
+   "id": "p031",
    "at": "ch01_5:Die#3",
    "kind": "clip",
    "src": "F14",
@@ -419,35 +415,35 @@
    "year": 1990
   },
   {
-   "id": "p033",
+   "id": "p032",
    "at": "ch01_5:Sie",
    "kind": "clip",
-   "src": "F06",
-   "in": 1262.24,
+   "src": "F14",
+   "in": 147.3,
+   "year": 1990
+  },
+  {
+   "id": "p033",
+   "at": "ch01_5:Um",
+   "kind": "clip",
+   "src": "F14",
+   "in": 100.7,
    "year": 1990
   },
   {
    "id": "p034",
-   "at": "ch01_5:Um",
+   "at": "ch01_5:Man",
    "kind": "clip",
-   "src": "F06",
-   "in": 1305.25,
+   "src": "F14",
+   "in": 182.9,
    "year": 1990
   },
   {
    "id": "p035",
-   "at": "ch01_5:Man",
-   "kind": "clip",
-   "src": "F06",
-   "in": 1325.64,
-   "year": 1990
-  },
-  {
-   "id": "p036",
    "at": "ch01_5:Hubble-Programmleiter",
    "kind": "clip",
-   "src": "F06",
-   "in": 1332.58,
+   "src": "F14",
+   "in": 108.4,
    "year": 1990
   },
   {
@@ -469,7 +465,7 @@
    "speaker_shot": true
   },
   {
-   "id": "p037",
+   "id": "p036",
    "at": "ch01_6",
    "kind": "illus",
    "year": 1990,
@@ -669,11 +665,11 @@
    "caption": "Licht vom Spiegelrand trifft neben dem Brennpunkt der Mitte"
   },
   {
-   "id": "p038",
+   "id": "p037",
    "at": "ch01_6:Der#2",
    "kind": "clip",
    "src": "F06",
-   "in": 2187.06,
+   "in": 2160.12,
    "year": 1990
   },
   {
@@ -693,7 +689,7 @@
    "year": 1990
   },
   {
-   "id": "p039",
+   "id": "p038",
    "at": "ch02_1",
    "kind": "clip",
    "src": "F33",
@@ -701,7 +697,7 @@
    "year": 1981
   },
   {
-   "id": "p040",
+   "id": "p039",
    "at": "ch02_1:Perkin-Elmer",
    "kind": "still",
    "src": "F24",
@@ -709,7 +705,7 @@
    "motion": "in"
   },
   {
-   "id": "p041",
+   "id": "p040",
    "at": "ch02_1:2,4",
    "kind": "clip",
    "src": "F27",
@@ -718,7 +714,7 @@
    "stand_in": "Animation des Hubble-Hauptspiegels (NASA 2026), nicht die Aufnahme von 1981"
   },
   {
-   "id": "p042",
+   "id": "p041",
    "at": "ch02_1:Um",
    "kind": "clip",
    "src": "F33",
@@ -726,23 +722,23 @@
    "year": 1981
   },
   {
-   "id": "p043",
+   "id": "p042",
    "at": "ch02_1:Ist",
-   "kind": "still",
-   "src": "F38",
-   "year": 1982,
-   "motion": "in"
+   "kind": "clip",
+   "src": "F41",
+   "in": 223.3,
+   "year": 1990
+  },
+  {
+   "id": "p043",
+   "at": "ch02_2",
+   "kind": "clip",
+   "src": "F41",
+   "in": 235.95,
+   "year": 1990
   },
   {
    "id": "p044",
-   "at": "ch02_2",
-   "kind": "clip",
-   "src": "F33",
-   "in": 605.8,
-   "year": 1981
-  },
-  {
-   "id": "p045",
    "at": "ch02_2:Beim",
    "kind": "illus",
    "year": 1990,
@@ -895,49 +891,44 @@
    "caption": "Prüfgerät für Hubbles Hauptspiegel, Perkin-Elmer 1981"
   },
   {
-   "id": "p046",
+   "id": "p045",
    "at": "ch02_3",
-   "kind": "still",
-   "src": "F23",
-   "year": 1981,
-   "motion": "none",
-   "anchor": {
-    "x": 0.5,
-    "y": 0.0
-   }
+   "kind": "clip",
+   "src": "F40",
+   "in": 13.1,
+   "year": 1983
+  },
+  {
+   "id": "p046",
+   "at": "ch02_3:Das",
+   "kind": "clip",
+   "src": "F41",
+   "in": 246.3,
+   "year": 1990
   },
   {
    "id": "p047",
-   "at": "ch02_3:Das",
+   "at": "ch02_4",
    "kind": "clip",
-   "src": "F27",
-   "in": 0.2,
-   "year": 2026,
-   "stand_in": "Animation des Hubble-Teleskops (NASA 2026), kein Bild des Messgeräts"
+   "src": "F40",
+   "in": 32.6,
+   "year": 1983
   },
   {
    "id": "p048",
-   "at": "ch02_4",
+   "at": "ch02_4:Doch",
    "kind": "clip",
-   "src": "F33",
-   "in": 637.2,
-   "year": 1981
+   "src": "F14",
+   "in": 214.4,
+   "year": 1990
   },
   {
    "id": "p049",
-   "at": "ch02_4:Doch",
-   "kind": "clip",
-   "src": "F06",
-   "in": 1365.74,
-   "year": 1990
-  },
-  {
-   "id": "p050",
    "at": "ch02_4:Die#2",
    "kind": "clip",
-   "src": "F06",
-   "in": 1376.15,
-   "year": 1990
+   "src": "F33",
+   "in": 605.8,
+   "year": 1981
   },
   {
    "id": "s056",
@@ -1022,47 +1013,198 @@
    "illus_reason": "Kein freies Foto des Kodak-Ersatzspiegels (Smithsonian-Aufnahmen nicht gemeinfrei); Vergleich als Profilzeichnung (facts F07)."
   },
   {
-   "id": "s057",
+   "id": "p050",
    "at": "ch03_1",
    "kind": "clip",
    "src": "F06",
    "in": 2211.85,
-   "year": 1990
-  },
-  {
-   "id": "s058",
-   "at": "ch03_1+3.64",
-   "kind": "clip",
-   "src": "F06",
-   "in": 2215.79,
-   "year": 1990
-  },
-  {
-   "id": "s059",
-   "at": "ch03_1+9.14",
-   "kind": "clip",
-   "src": "F06",
-   "in": 2223.03,
-   "year": 1990
-  },
-  {
-   "id": "s060",
-   "at": "ch03_1+14.64",
-   "kind": "clip",
-   "src": "F06",
-   "in": 1562.57,
-   "year": 1990
-  },
-  {
-   "id": "s061",
-   "at": "ch03_1+19.91",
-   "kind": "clip",
-   "src": "F06",
-   "in": 1568.14,
-   "year": 1990
+   "year": 1990,
+   "stand_in": "Hubble im Orbit 1990 als allgemeines Bild, nicht die Reaktion selbst"
   },
   {
    "id": "p051",
+   "at": "ch03_1:Projekt",
+   "kind": "clip",
+   "src": "F06",
+   "in": 2167.01,
+   "year": 1990,
+   "stand_in": "Hubble im Orbit 1990 als allgemeines Bild"
+  },
+  {
+   "id": "p052",
+   "at": "ch03_1:Eine",
+   "kind": "illus",
+   "year": 1990,
+   "illus": {
+    "method": "a",
+    "camera": {
+     "from": {
+      "s": 1.08,
+      "tilt": 6
+     },
+     "to": {
+      "s": 1.0,
+      "tilt": 3
+     }
+    },
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 520,
+      "text": "„Techno-Truthahn“",
+      "color": "white",
+      "size": 110,
+      "at": "ch03_1:Eine",
+      "dur": 0.6,
+      "anchor": "middle",
+      "font": "sans"
+     },
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 640,
+      "text": "US-Senatorin 1990",
+      "color": "ice",
+      "size": 48,
+      "at": "ch03_1:nennt",
+      "dur": 0.6,
+      "anchor": "middle",
+      "font": "sans"
+     }
+    ]
+   },
+   "illus_reason": "Zitat einer Senatorin 1990 (facts F20); kein freies Bild der Äußerung, daher als Zitatkarte."
+  },
+  {
+   "id": "p053",
+   "at": "ch03_1:Komiker",
+   "kind": "clip",
+   "src": "F06",
+   "in": 1562.57,
+   "year": 1990,
+   "stand_in": "Kontrollraum 1990, allgemeines Bild"
+  },
+  {
+   "id": "p054",
+   "at": "ch03_1:Und",
+   "kind": "illus",
+   "year": 1990,
+   "illus": {
+    "method": "a",
+    "camera": {
+     "from": {
+      "s": 1.08,
+      "tilt": 6
+     },
+     "to": {
+      "s": 1.0,
+      "tilt": 3
+     }
+    },
+    "items": [
+     {
+      "tag": "rect",
+      "x": 260,
+      "y": 380,
+      "w": 400,
+      "h": 300,
+      "color": "white",
+      "width": 5,
+      "at": "ch03_1:Bild",
+      "dur": 0.6
+     },
+     {
+      "tag": "path",
+      "d": "M330,540 L590,500 L590,560 L330,580 Z",
+      "color": "white",
+      "width": 4,
+      "at": "ch03_1:Bild+0.2",
+      "dur": 0.8,
+      "grow": true
+     },
+     {
+      "tag": "text",
+      "x": 460,
+      "y": 760,
+      "text": "Hubble",
+      "color": "white",
+      "size": 46,
+      "at": "ch03_1:Hubble#2",
+      "dur": 0.6,
+      "anchor": "middle",
+      "font": "sans"
+     },
+     {
+      "tag": "rect",
+      "x": 760,
+      "y": 380,
+      "w": 400,
+      "h": 300,
+      "color": "white",
+      "width": 5,
+      "at": "ch03_1:Titanic",
+      "dur": 0.6
+     },
+     {
+      "tag": "path",
+      "d": "M800,580 L1120,580 L1080,620 L840,620 Z M880,580 L880,520 M960,580 L960,510 M1040,580 L1040,520",
+      "color": "white",
+      "width": 4,
+      "at": "ch03_1:Titanic+0.1",
+      "dur": 0.8,
+      "grow": true
+     },
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 760,
+      "text": "Titanic",
+      "color": "white",
+      "size": 46,
+      "at": "ch03_1:Titanic+0.2",
+      "dur": 0.6,
+      "anchor": "middle",
+      "font": "sans"
+     },
+     {
+      "tag": "rect",
+      "x": 1260,
+      "y": 380,
+      "w": 400,
+      "h": 300,
+      "color": "white",
+      "width": 5,
+      "at": "ch03_1:Hindenburg",
+      "dur": 0.6
+     },
+     {
+      "tag": "path",
+      "d": "M1300,530 Q1460,450 1620,530 Q1460,610 1300,530 Z",
+      "color": "white",
+      "width": 4,
+      "at": "ch03_1:Hindenburg+0.1",
+      "dur": 0.8,
+      "grow": true
+     },
+     {
+      "tag": "text",
+      "x": 1460,
+      "y": 760,
+      "text": "Hindenburg",
+      "color": "white",
+      "size": 46,
+      "at": "ch03_1:Hindenburg+0.2",
+      "dur": 0.6,
+      "anchor": "middle",
+      "font": "sans"
+     }
+    ]
+   },
+   "illus_reason": "Szene aus dem Kinofilm (urheberrechtlich geschützt, nicht verwendbar); schematische Galerie-Wand mit drei Rahmen (facts F21)."
+  },
+  {
+   "id": "p055",
    "at": "ch03_2",
    "kind": "clip",
    "src": "F06",
@@ -1070,31 +1212,31 @@
    "year": 1990
   },
   {
-   "id": "p052",
+   "id": "p056",
    "at": "ch03_2:Teleskop",
    "kind": "clip",
    "src": "F06",
-   "in": 1398.64,
+   "in": 1325.64,
    "year": 1990
   },
   {
-   "id": "p053",
+   "id": "p057",
    "at": "ch03_2:Kreiselgeräte",
    "kind": "clip",
    "src": "F06",
-   "in": 1537.38,
+   "in": 1332.58,
    "year": 1990
   },
   {
-   "id": "p054",
+   "id": "p058",
    "at": "ch03_2:Astronomen",
    "kind": "clip",
    "src": "F06",
-   "in": 1542.05,
+   "in": 1940.5,
    "year": 1990
   },
   {
-   "id": "p055",
+   "id": "p059",
    "at": "ch03_2:Bei",
    "kind": "clip",
    "src": "F06",
@@ -1102,19 +1244,19 @@
    "year": 1990
   },
   {
-   "id": "p056",
+   "id": "p060",
    "at": "ch03_2:Aber",
    "kind": "clip",
    "src": "F06",
-   "in": 2160.12,
+   "in": 1365.74,
    "year": 1990
   },
   {
-   "id": "p057",
+   "id": "p061",
    "at": "ch03_2:Ein",
    "kind": "clip",
    "src": "F06",
-   "in": 2167.01,
+   "in": 1376.15,
    "year": 1990
   },
   {
@@ -1150,7 +1292,7 @@
    "year": 1993
   },
   {
-   "id": "p058",
+   "id": "p062",
    "at": "ch04_1",
    "kind": "illus",
    "year": 1990,
@@ -1258,11 +1400,11 @@
    "illus_reason": "Die Rückrechnung des Fehlers aus Sternaufnahmen ist ein Rechenweg ohne Bild; schematisch: unscharfer Stern → Spiegelprofil → gleicher Wert wie das Messgerät (facts F24)."
   },
   {
-   "id": "p059",
+   "id": "p063",
    "at": "ch04_1:Wie",
    "kind": "clip",
    "src": "F06",
-   "in": 1607.95,
+   "in": 1402.61,
    "year": 1990
   },
   {
@@ -1291,7 +1433,7 @@
    "year": 1993
   },
   {
-   "id": "p060",
+   "id": "p064",
    "at": "ch04_3",
    "kind": "illus",
    "year": 1990,
@@ -1402,11 +1544,11 @@
    "illus_reason": "Innenaufbau von Hubble mit den achsialen Instrumenten ist nicht filmbar; Schnittzeichnung, die europäische Kamera (FOC, Dornier) markiert (facts F26, F27)."
   },
   {
-   "id": "p061",
+   "id": "p065",
    "at": "ch04_3:Teleskoprohr",
    "kind": "clip",
    "src": "F06",
-   "in": 1591.5,
+   "in": 1345.8,
    "year": 1990
   },
   {
@@ -1561,7 +1703,7 @@
    "year": 1993
   },
   {
-   "id": "p062",
+   "id": "p066",
    "at": "ch04_6",
    "kind": "clip",
    "src": "F13",
@@ -1569,7 +1711,7 @@
    "year": 1993
   },
   {
-   "id": "p063",
+   "id": "p067",
    "at": "ch04_6:Und",
    "kind": "clip",
    "src": "F13",
@@ -1577,23 +1719,23 @@
    "year": 1993
   },
   {
-   "id": "p064",
+   "id": "p068",
    "at": "ch04_6:trainieren",
    "kind": "clip",
    "src": "F13",
-   "in": 304.38,
+   "in": 459.9,
    "year": 1993
   },
   {
-   "id": "p065",
+   "id": "p069",
    "at": "ch04_6:In#3",
    "kind": "clip",
    "src": "F13",
-   "in": 489.19,
+   "in": 509.6,
    "year": 1993
   },
   {
-   "id": "p066",
+   "id": "p070",
    "at": "ch04_6:Hunderte",
    "kind": "clip",
    "src": "F13",
@@ -1625,23 +1767,23 @@
    "year": 1993
   },
   {
-   "id": "p067",
+   "id": "p071",
    "at": "ch05_1",
    "kind": "clip",
    "src": "F12",
-   "in": 1419.42,
+   "in": 482.9,
    "year": 1993
   },
   {
-   "id": "p068",
+   "id": "p072",
    "at": "ch05_1:Am#2",
    "kind": "clip",
    "src": "F12",
-   "in": 1462.72,
+   "in": 496.5,
    "year": 1993
   },
   {
-   "id": "p069",
+   "id": "p073",
    "at": "ch05_1:klappt",
    "kind": "clip",
    "src": "F12",
@@ -1649,7 +1791,7 @@
    "year": 1993
   },
   {
-   "id": "p070",
+   "id": "p074",
    "at": "ch05_1:Mission",
    "kind": "clip",
    "src": "F12",
@@ -1713,43 +1855,43 @@
    "year": 1993
   },
   {
-   "id": "p071",
+   "id": "p075",
    "at": "ch05_3",
-   "kind": "clip",
-   "src": "F15",
-   "in": 363.4,
-   "year": 1993
-  },
-  {
-   "id": "p072",
-   "at": "ch05_3:Covey",
-   "kind": "clip",
-   "src": "F15",
-   "in": 1339.1,
-   "year": 1993
-  },
-  {
-   "id": "p073",
-   "at": "ch05_3:Dann",
-   "kind": "clip",
-   "src": "F15",
-   "in": 1315.1,
-   "year": 1993
-  },
-  {
-   "id": "p074",
-   "at": "ch05_3:Elf",
    "kind": "clip",
    "src": "F15",
    "in": 400.3,
    "year": 1993
   },
   {
-   "id": "p075",
-   "at": "ch05_3:Covey#2",
+   "id": "p076",
+   "at": "ch05_3:Covey",
+   "kind": "clip",
+   "src": "F15",
+   "in": 363.4,
+   "year": 1993
+  },
+  {
+   "id": "p077",
+   "at": "ch05_3:Dann",
+   "kind": "clip",
+   "src": "F15",
+   "in": 1339.1,
+   "year": 1993
+  },
+  {
+   "id": "p078",
+   "at": "ch05_3:Elf",
    "kind": "clip",
    "src": "F15",
    "in": 753.1,
+   "year": 1993
+  },
+  {
+   "id": "p079",
+   "at": "ch05_3:Covey#2",
+   "kind": "clip",
+   "src": "F15",
+   "in": 340.5,
    "year": 1993
   },
   {
@@ -1771,7 +1913,7 @@
    "speaker_shot": true
   },
   {
-   "id": "p076",
+   "id": "p080",
    "at": "ch05_4",
    "kind": "clip",
    "src": "F15",
@@ -1779,7 +1921,7 @@
    "year": 1993
   },
   {
-   "id": "p077",
+   "id": "p081",
    "at": "ch05_4:Die#2",
    "kind": "clip",
    "src": "F15",
@@ -1811,7 +1953,7 @@
    "year": 1993
   },
   {
-   "id": "p078",
+   "id": "p082",
    "at": "ch06_2",
    "kind": "clip",
    "src": "F09",
@@ -1819,7 +1961,7 @@
    "year": 1993
   },
   {
-   "id": "p079",
+   "id": "p083",
    "at": "ch06_2:Sie",
    "kind": "clip",
    "src": "F09",
@@ -1827,7 +1969,7 @@
    "year": 1993
   },
   {
-   "id": "p080",
+   "id": "p084",
    "at": "ch06_2:Am#2",
    "kind": "clip",
    "src": "F09",
@@ -1835,7 +1977,7 @@
    "year": 1993
   },
   {
-   "id": "p081",
+   "id": "p085",
    "at": "ch06_2:Mit#2",
    "kind": "clip",
    "src": "F09",
@@ -1843,7 +1985,7 @@
    "year": 1993
   },
   {
-   "id": "p082",
+   "id": "p086",
    "at": "ch06_2:bis",
    "kind": "clip",
    "src": "F09",
@@ -1851,7 +1993,7 @@
    "year": 1993
   },
   {
-   "id": "p083",
+   "id": "p087",
    "at": "ch06_3",
    "kind": "clip",
    "src": "F34",
@@ -1859,7 +2001,7 @@
    "year": 1993
   },
   {
-   "id": "p084",
+   "id": "p088",
    "at": "ch06_3:Einer",
    "kind": "clip",
    "src": "F34",
@@ -1867,7 +2009,7 @@
    "year": 1993
   },
   {
-   "id": "p085",
+   "id": "p089",
    "at": "ch06_3:Thornton",
    "kind": "clip",
    "src": "F34",
@@ -1875,7 +2017,7 @@
    "year": 1993
   },
   {
-   "id": "p086",
+   "id": "p090",
    "at": "ch06_3:bis",
    "kind": "clip",
    "src": "F34",
@@ -1883,7 +2025,7 @@
    "year": 1993
   },
   {
-   "id": "p087",
+   "id": "p091",
    "at": "ch06_3:Bei#2",
    "kind": "clip",
    "src": "F34",
@@ -1891,7 +2033,7 @@
    "year": 1993
   },
   {
-   "id": "p088",
+   "id": "p092",
    "at": "ch06_3:Über",
    "kind": "clip",
    "src": "F34",
@@ -1899,7 +2041,7 @@
    "year": 1993
   },
   {
-   "id": "p089",
+   "id": "p093",
    "at": "ch06_3:Der#2",
    "kind": "clip",
    "src": "F34",
@@ -1907,7 +2049,7 @@
    "year": 1993
   },
   {
-   "id": "p090",
+   "id": "p094",
    "at": "ch06_3:kaum",
    "kind": "clip",
    "src": "F34",
@@ -1947,7 +2089,7 @@
    "year": 1993
   },
   {
-   "id": "p091",
+   "id": "p095",
    "at": "ch06_5",
    "kind": "clip",
    "src": "F05",
@@ -1955,7 +2097,7 @@
    "year": 1993
   },
   {
-   "id": "p092",
+   "id": "p096",
    "at": "ch06_5:Thornton",
    "kind": "still",
    "src": "F18",
@@ -1963,7 +2105,7 @@
    "motion": "in"
   },
   {
-   "id": "p093",
+   "id": "p097",
    "at": "ch06_5:Sie#2",
    "kind": "clip",
    "src": "F05",
@@ -1971,7 +2113,7 @@
    "year": 1993
   },
   {
-   "id": "p094",
+   "id": "p098",
    "at": "ch06_5:Dann",
    "kind": "clip",
    "src": "F05",
@@ -1979,7 +2121,7 @@
    "year": 1993
   },
   {
-   "id": "p095",
+   "id": "p099",
    "at": "ch06_5:Hier",
    "kind": "clip",
    "src": "F05",
@@ -1987,15 +2129,15 @@
    "year": 1993
   },
   {
-   "id": "p096",
+   "id": "p100",
    "at": "ch06_5:Am#2",
    "kind": "clip",
-   "src": "F15",
-   "in": 340.5,
+   "src": "F16",
+   "in": 63.8,
    "year": 1993
   },
   {
-   "id": "p097",
+   "id": "p101",
    "at": "ch06_6",
    "kind": "clip",
    "src": "F05",
@@ -2003,7 +2145,7 @@
    "year": 1993
   },
   {
-   "id": "p098",
+   "id": "p102",
    "at": "ch06_6:Musgrave",
    "kind": "clip",
    "src": "F05",
@@ -2011,7 +2153,7 @@
    "year": 1993
   },
   {
-   "id": "p099",
+   "id": "p103",
    "at": "ch06_6:Kabel",
    "kind": "clip",
    "src": "F05",
@@ -2019,7 +2161,7 @@
    "year": 1993
   },
   {
-   "id": "p100",
+   "id": "p104",
    "at": "ch06_6:Am",
    "kind": "clip",
    "src": "F05",
@@ -2027,7 +2169,7 @@
    "year": 1993
   },
   {
-   "id": "p101",
+   "id": "p105",
    "at": "ch06_6:damals",
    "kind": "clip",
    "src": "F05",
@@ -2035,7 +2177,7 @@
    "year": 1993
   },
   {
-   "id": "p102",
+   "id": "p106",
    "at": "ch06_6:neunten",
    "kind": "clip",
    "src": "F35",
@@ -2043,7 +2185,7 @@
    "year": 1993
   },
   {
-   "id": "p103",
+   "id": "p107",
    "at": "ch06_6:lässt",
    "kind": "clip",
    "src": "F35",
@@ -2051,7 +2193,7 @@
    "year": 1993
   },
   {
-   "id": "p104",
+   "id": "p108",
    "at": "ch06_6:Hubble",
    "kind": "clip",
    "src": "F35",
@@ -2059,7 +2201,7 @@
    "year": 1993
   },
   {
-   "id": "p105",
+   "id": "p109",
    "at": "ch06_6:Endeavour",
    "kind": "clip",
    "src": "F02",
@@ -2067,7 +2209,7 @@
    "year": 1993
   },
   {
-   "id": "p106",
+   "id": "p110",
    "at": "ch06_7",
    "kind": "clip",
    "src": "F02",
@@ -2107,7 +2249,7 @@
    "year": 1994
   },
   {
-   "id": "p107",
+   "id": "p111",
    "at": "ch07_2",
    "kind": "clip",
    "src": "F08",
@@ -2115,7 +2257,7 @@
    "year": 1994
   },
   {
-   "id": "p108",
+   "id": "p112",
    "at": "ch07_2:Nebeneinander-0.30",
    "kind": "still",
    "src": "F20",
@@ -2124,15 +2266,15 @@
    "caption": "Galaxie M100 vor und nach der Reparatur, 1993"
   },
   {
-   "id": "p109",
-   "at": "ch07_2:Links",
+   "id": "p113",
+   "at": "ch07_2:Rechts",
    "kind": "clip",
-   "src": "F08",
-   "in": 642.3,
+   "src": "F07",
+   "in": 64.8,
    "year": 1994
   },
   {
-   "id": "p110",
+   "id": "p114",
    "at": "ch07_3",
    "kind": "clip",
    "src": "F08",
@@ -2140,7 +2282,7 @@
    "year": 1994
   },
   {
-   "id": "p111",
+   "id": "p115",
    "at": "ch07_3:Sie#2",
    "kind": "clip",
    "src": "F08",
@@ -2175,15 +2317,16 @@
    "speaker_shot": true
   },
   {
-   "id": "p112",
+   "id": "p116",
    "at": "ch07_4",
    "kind": "clip",
    "src": "F35",
    "in": 863.1,
-   "year": 1993
+   "year": 1993,
+   "stand_in": "Hubble nach der Reparatur, Dezember 1993"
   },
   {
-   "id": "p113",
+   "id": "p117",
    "at": "ch07_4:Die#3",
    "kind": "still",
    "src": "F30",
@@ -2195,7 +2338,7 @@
    }
   },
   {
-   "id": "p114",
+   "id": "p118",
    "at": "ch07_4:Das",
    "kind": "still",
    "src": "F31",
@@ -2207,15 +2350,16 @@
    }
   },
   {
-   "id": "p115",
+   "id": "p119",
    "at": "ch07_4:Spätere",
    "kind": "clip",
    "src": "F35",
    "in": 1663.9,
-   "year": 1993
+   "year": 1993,
+   "stand_in": "Hubble nach der Reparatur, Dezember 1993"
   },
   {
-   "id": "p116",
+   "id": "p120",
    "at": "ch07_4:2009",
    "kind": "still",
    "src": "F32",
@@ -2223,16 +2367,59 @@
    "motion": "in"
   },
   {
-   "id": "p117",
+   "id": "p121",
    "at": "ch07_4:Genau",
-   "kind": "still",
-   "src": "F39",
-   "year": 1979,
-   "motion": "in",
-   "stand_in": "Hubbles Hauptspiegel beim Schleifen 1979, nicht der Kodak-Ersatzspiegel"
+   "kind": "illus",
+   "year": 1994,
+   "illus": {
+    "method": "a",
+    "camera": {
+     "from": {
+      "s": 1.08,
+      "tilt": 6
+     },
+     "to": {
+      "s": 1.0,
+      "tilt": 3
+     }
+    },
+    "items": [
+     {
+      "tag": "path",
+      "d": "M660,420 Q960,600 1260,420",
+      "color": "white",
+      "width": 7,
+      "at": "ch07_4:Genau",
+      "dur": 0.8,
+      "grow": true
+     },
+     {
+      "tag": "path",
+      "d": "M1160,474 Q1220,440 1260,420",
+      "color": "ice",
+      "width": 6,
+      "at": "ch07_4:Spiegel",
+      "dur": 0.8,
+      "grow": true
+     },
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 720,
+      "text": "Kodak",
+      "color": "ice",
+      "size": 54,
+      "at": "ch07_4:Spiegel+0.3",
+      "dur": 0.6,
+      "anchor": "middle",
+      "font": "sans"
+     }
+    ]
+   },
+   "illus_reason": "Kein freies Foto des Kodak-Ersatzspiegels; Rückgriff auf die Profilzeichnung (facts F07)."
   },
   {
-   "id": "p118",
+   "id": "p122",
    "at": "ch08_1",
    "kind": "clip",
    "src": "F26",
@@ -2240,7 +2427,7 @@
    "year": 2026
   },
   {
-   "id": "p119",
+   "id": "p123",
    "at": "ch08_1:August",
    "kind": "clip",
    "src": "F25",
@@ -2248,15 +2435,16 @@
    "year": 2026
   },
   {
-   "id": "p120",
+   "id": "p124",
    "at": "ch08_1:In",
    "kind": "clip",
    "src": "F26",
    "in": 44.19,
-   "year": 2026
+   "year": 2026,
+   "stand_in": "Roman vor dem Start 2026; die ersten Bilder erscheinen erst am 7.12.2026"
   },
   {
-   "id": "p121",
+   "id": "p125",
    "at": "ch08_1:Es#2",
    "kind": "clip",
    "src": "F26",
@@ -2264,19 +2452,15 @@
    "year": 2026
   },
   {
-   "id": "p122",
+   "id": "p126",
    "at": "ch08_1:Benannt",
    "kind": "still",
-   "src": "F21",
-   "year": 1962,
-   "motion": "in",
-   "anchor": {
-    "x": 0.5,
-    "y": 0.35
-   }
+   "src": "F22",
+   "year": 1966,
+   "motion": "in"
   },
   {
-   "id": "p123",
+   "id": "p127",
    "at": "ch08_2",
    "kind": "illus",
    "year": 2026,
@@ -2374,7 +2558,31 @@
    "illus_reason": "Größenvergleich der beiden 2,4-Meter-Spiegel als Grafik (facts F49, F53, F54); kein Foto zeigt beide Spiegel nebeneinander."
   },
   {
-   "id": "p124",
+   "id": "p128",
+   "at": "ch08_2:Er",
+   "kind": "clip",
+   "src": "F37",
+   "in": 91.25,
+   "year": 2024
+  },
+  {
+   "id": "p129",
+   "at": "ch08_2:Er+1.80",
+   "kind": "clip",
+   "src": "F37",
+   "in": 96.75,
+   "year": 2024
+  },
+  {
+   "id": "p130",
+   "at": "ch08_2:Er+4.50",
+   "kind": "clip",
+   "src": "F26",
+   "in": 36.62,
+   "year": 2026
+  },
+  {
+   "id": "p131",
    "at": "ch08_2:Roman#2",
    "kind": "clip",
    "src": "F28",
@@ -2382,7 +2590,7 @@
    "year": 2026
   },
   {
-   "id": "p125",
+   "id": "p132",
    "at": "ch08_2:Doch",
    "kind": "clip",
    "src": "F25",
@@ -2390,15 +2598,15 @@
    "year": 2026
   },
   {
-   "id": "p126",
+   "id": "p133",
    "at": "ch08_2:Dorthin",
    "kind": "clip",
-   "src": "F35",
-   "in": 1748.3,
-   "year": 1993
+   "src": "F28",
+   "in": 8.1,
+   "year": 2026
   },
   {
-   "id": "p127",
+   "id": "p134",
    "at": "ch08_2:Deshalb",
    "kind": "clip",
    "src": "F37",
@@ -2406,7 +2614,7 @@
    "year": 2024
   },
   {
-   "id": "p128",
+   "id": "p135",
    "at": "ch08_2:Deshalb+1.90",
    "kind": "clip",
    "src": "F37",
@@ -2414,7 +2622,7 @@
    "year": 2024
   },
   {
-   "id": "p129",
+   "id": "p136",
    "at": "ch08_2:Testkammern",
    "kind": "clip",
    "src": "F26",
@@ -2422,36 +2630,72 @@
    "year": 2026
   },
   {
-   "id": "p130",
+   "id": "p137",
    "at": "ch08_3",
+   "kind": "clip",
+   "src": "F26",
+   "in": 30.02,
+   "year": 2026
+  },
+  {
+   "id": "p138",
+   "at": "ch08_3:Die#3",
    "kind": "clip",
    "src": "F35",
    "in": 1585.3,
    "year": 1993
   },
   {
-   "id": "p131",
-   "at": "ch08_3:Die#3",
-   "kind": "clip",
-   "src": "F06",
-   "in": 1418.4,
-   "year": 1990
-  },
-  {
-   "id": "p132",
+   "id": "p139",
    "at": "ch08_3:Wegen",
-   "kind": "clip",
-   "src": "F35",
-   "in": 1710.0,
-   "year": 1993
-  },
-  {
-   "id": "p133",
-   "at": "ch08_3:Und",
-   "kind": "clip",
-   "src": "F35",
-   "in": 1817.4,
-   "year": 1993
+   "kind": "illus",
+   "year": 1993,
+   "illus": {
+    "method": "a",
+    "camera": {
+     "from": {
+      "s": 1.08,
+      "tilt": 6
+     },
+     "to": {
+      "s": 1.0,
+      "tilt": 3
+     }
+    },
+    "items": [
+     {
+      "tag": "path",
+      "d": "M520,300 Q960,560 1400,300",
+      "color": "white",
+      "width": 7,
+      "at": "ch08_3:Wegen",
+      "dur": 0.8,
+      "grow": true
+     },
+     {
+      "tag": "path",
+      "d": "M1250,372 Q1335,350 1400,334",
+      "color": "red",
+      "width": 6,
+      "at": "ch08_3:Farbe",
+      "dur": 0.8,
+      "grow": true
+     },
+     {
+      "tag": "text",
+      "x": 1460,
+      "y": 345,
+      "text": "2,2 µm",
+      "color": "white",
+      "size": 58,
+      "at": "ch08_3:2,2",
+      "dur": 0.6,
+      "anchor": "middle",
+      "font": "sans"
+     }
+    ]
+   },
+   "illus_reason": "Rückgriff auf den Schleiffehler (facts F01) als Schlussbild; kein Film zeigt ihn."
   },
   {
    "id": "s168",

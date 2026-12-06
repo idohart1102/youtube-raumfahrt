@@ -388,3 +388,25 @@ F39:
   year: 1979
   kind: image
   death_audio: false
+F40:
+  file: media/raw/F40-Space-Telescope-news-story-1983.mp4
+  title: Space Telescope news story 1983
+  archive: NASA SVS / NARA
+  url: https://svs.gsfc.nasa.gov/vis/a010000/a013000/a013059/GSFC_1983xxxx_HST_m001.mp4
+  license: Public Domain (US-Regierungswerk, U.S. Information Agency / International Communication Agency 1983, NARA 58585
+    '306-TVSF-4'; Beleg https://svs.gsfc.nasa.gov/13059, https://catalog.archives.gov/id/58585; Ton aus)
+  credit: USIA
+  year: 1983
+  kind: video
+  death_audio: false
+F41:
+  file: media/raw/F41-Science-World-167-Hubble-1990.mp4
+  title: Science World 167 Hubble 1990
+  archive: NASA SVS / NARA
+  url: https://svs.gsfc.nasa.gov/vis/a010000/a013000/a013059/GSFC_1990xxxx_HST_m001.mp4
+  license: Public Domain (US-Regierungswerk, Broadcasting Board of Governors / VOA 'Science World' Ep. 167, 1990, NARA 77179472;
+    Beleg https://svs.gsfc.nasa.gov/13059, https://catalog.archives.gov/id/77179472; Ton aus)
+  credit: VOA
+  year: 1990
+  kind: video
+  death_audio: false
