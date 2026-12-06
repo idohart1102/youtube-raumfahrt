@@ -623,7 +623,7 @@ def metrics(ep):
                          'gemini_luot': len(runs), 'gemini_phut': round(sum(r.get('secs') or 0 for r in runs) / 60),
                          'neon_high_luot': neon, 'gpt_ban_ghi': len(gpt),
                          'vidiq_luot': sum(1 for g in rz.gates(ep) if g['gate'] == 'thumbnail-vidiq'),
-                         'anh_ai': len(rz.load_yaml(ep / 'images.yaml') or {})}
+                         'anh_ai': len(rz.ai_images(ep))}  # chỉ ảnh AI (origin, sổ lỗi 80)
     price = rz.CFG.get('cost_unit') or {}
     d = out['dung_luong']
     parts = {'tts': (price.get('tts_usd_per_1k_chars'), d['tts_ky_tu'] / 1000), 'gemini': (price.get('gemini_usd_per_call'), d['gemini_luot']),

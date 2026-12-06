@@ -125,6 +125,10 @@ idx = rz.load_yaml(SCR / 'lib' / 'index.yaml')
 row = idx.get('mond-seitlich') or {}
 check('9e vào kho + index.yaml có nguồn, giấy phép, bearbeitet, real_footage',
       dst.exists() and row.get('license') == 'PD (NASA)' and row.get('real_footage') is True and 'bearbeitet' in row.get('edit', ''), row)
+check('9e2 index.yaml ghi origin real_cutout, không tool (sổ lỗi 80)', row.get('origin') == 'real_cutout' and 'tool' not in row, row)
+cc.lib_add(clean, 'wolken-c', 'Wolken', 'c', '9router', 'eigene', prompt='p', model='m1', episode='E905')
+row = (rz.load_yaml(SCR / 'lib' / 'index.yaml') or {}).get('wolken-c') or {}
+check('9e3 asset 9router: origin ai + tool 9router/<model>', row.get('origin') == 'ai' and row.get('tool') == '9router/m1', row)
 check('9f không ghi đè id đã có', must_fail(lambda: cc.lib_add(clean, 'mond-seitlich', 'x', 'a', 's', 'l')))
 
 # 10: plan_lint sa bàn không có PNG

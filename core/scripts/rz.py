@@ -68,6 +68,67 @@ def ai_label_legacy(ep: Path) -> bool:
     return bool(m) and int(m.group(1)) <= AI_LABEL_LAST_LEGACY
 
 
+# ---------- nguồn gốc từng mục images.yaml (sổ lỗi 80) ----------
+# Từ luật sa bàn (2026-12-06) images.yaml chứa cả ảnh thật cắt nền, mô hình 3D NASA lẫn ảnh 9router. Trường `origin` khai rõ:
+#   real_cutout = ảnh thật (PD/CC) cắt nền · nasa3d = mô hình 3D NASA chụp ra PNG · ai = ảnh 9router/AI (kèm `tool`).
+# Thiếu `origin` hoặc giá trị lạ: máy cảnh báo và coi như ảnh AI (an toàn, không lỡ giấu ảnh AI trong mô tả).
+# Khai real_cutout/nasa3d mà mục có dấu hiệu AI rõ (prompt, kind photoreal, chữ 9router) thì vẫn coi như AI.
+IMG_ORIGINS = ('real_cutout', 'nasa3d', 'ai')
+IMG_REAL = ('real_cutout', 'nasa3d')
+_ORIGIN_STRIP = re.compile(r',[ \t]*(?:origin|tool):[ \t]*(?:"[^"\n]*"|[^,}\n]+?)[ \t]*(?=[,}])'
+                           r'|^[ \t]+(?:origin|tool):[^\n]*\n', re.M)
+
+
+def image_origin(name: str, it: dict | None) -> tuple[str, list[str]]:
+    """(nguồn máy dùng: real_cutout | nasa3d | ai, [vấn đề]). Không chắc thì 'ai'."""
+    it = it if isinstance(it, dict) else {}
+    o = it.get('origin')
+    if o is None and it.get('source') in IMG_ORIGINS:  # chấp nhận `source: <loại>` làm tên khác của origin
+        o = it.get('source')
+    if o not in IMG_ORIGINS:
+        why = f'giá trị lạ "{o}"' if o else 'thiếu trường origin'
+        return 'ai', [f'{name}: {why} (real_cutout | nasa3d | ai), máy coi như ảnh AI; khai bằng images_origin.py']
+    blob = ' '.join(str(it.get(k) or '') for k in ('tool', 'model', 'method', 'note', 'source')).lower()
+    ai_sign = bool(it.get('prompt')) or it.get('kind') == 'photoreal' or '9router' in blob
+    if o == 'ai':
+        return 'ai', ([] if it.get('tool') else [f'{name}: origin ai thiếu `tool` (công cụ 9router, vd 9router/<model>)'])
+    if ai_sign:
+        return 'ai', [f'{name}: khai origin {o} nhưng có dấu hiệu AI (prompt/photoreal/9router), máy coi như ảnh AI']
+    P = []
+    if not it.get('license'):
+        P.append(f'{name}: origin {o} thiếu `license`')
+    if not any(it.get(k) for k in ('src', 'source', 'url')):
+        P.append(f'{name}: origin {o} thiếu nguồn (`src` mã footage, `source` hoặc `url`)')
+    return o, P
+
+
+def image_origins(ep: Path) -> tuple[dict, list[str]]:
+    """({tên: nguồn} của mọi mục images.yaml còn file (bỏ mục đã `deleted`), [vấn đề])."""
+    imgs = load_yaml(Path(ep) / 'images.yaml') or {}
+    out, P = {}, []
+    for k, v in imgs.items():
+        if isinstance(v, dict) and v.get('deleted'):
+            continue
+        o, p = image_origin(str(k), v)
+        out[k] = o
+        P += p
+    return out, P
+
+
+def ai_images(ep: Path) -> list[str]:
+    """Tên các mục images.yaml máy coi là ảnh AI (origin ai, thiếu origin, hoặc có dấu hiệu AI)."""
+    return [k for k, o in image_origins(ep)[0].items() if o == 'ai']
+
+
+def images_yaml_sha(p: Path, n: int = 12) -> str:
+    """Mã băm images.yaml bỏ qua trường `origin`/`tool` (thêm trường nguồn không làm hỏng cổng plan-lint, prep-assets đã ĐẠT).
+    File không có hai trường này cho đúng mã như file_sha."""
+    p = Path(p)
+    if not p.exists():
+        return 'missing'
+    return hashlib.sha256(_ORIGIN_STRIP.sub('', p.read_bytes().decode('utf-8')).encode('utf-8')).hexdigest()[:n]
+
+
 def symbolbild_legacy(ep: Path) -> bool:
     """True nếu tập còn nhãn \"Symbolbild\" trên hình (E001). Từ E002 không có nhãn ảnh minh họa nào trên hình (Sếp chốt 2026-12-05
     sau khi xem E001); tư liệu đứng thay khai nội bộ bằng trường stand_in trong edl.json, lời không được khẳng định hình là chính sự kiện."""

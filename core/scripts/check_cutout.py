@@ -6,6 +6,8 @@
   .venv/bin/python core/scripts/check_cutout.py lib-add a.png --id saturn-v-side --subject "Saturn V, nhìn ngang" \
         --method a|b|c --source "<nơi lấy, mã hồ sơ>" --license "PD (NASA)" [--url ...] [--edit "bearbeitet: freigestellt"] \
         [--prompt ... --model ...]                                                   đưa asset ĐẠT vào kho asset chung của niche
+  index.yaml của kho ghi `origin` (a → real_cutout, b → nasa3d, c → ai kèm `tool: 9router/<model>`), cùng trường với images.yaml
+  của tập: chép asset từ kho vào images.yaml thì chép cả `origin`/`tool`, `license`, `source` (meta_check chỉ coi origin ai là ảnh AI).
 
 Đo trên kênh alpha (không cần model):
 - **Nền trong**: không có kênh alpha hoặc alpha đặc toàn ảnh: trượt ở chế độ `file`; ở chế độ `ep` coi là lớp nền đặc, bỏ qua.
@@ -243,6 +245,8 @@ def lib_add(src: Path, aid: str, subject: str, method: str, source: str, license
     shutil.copy2(src, dst)
     idx[aid] = {k: v for k, v in {
         'file': dst.name, 'subject': subject, 'method': {'a': 'ảnh thật cắt nền', 'b': 'mô hình 3D NASA', 'c': '9router'}[method],
+        'origin': {'a': 'real_cutout', 'b': 'nasa3d', 'c': 'ai'}[method],  # cùng trường images.yaml (sổ lỗi 80)
+        'tool': f'9router/{model}' if method == 'c' else '',
         'source': source, 'url': url, 'license': license_, 'edit': edit, 'prompt': prompt, 'model': model,
         'real_footage': method in ('a', 'b'), 'from_episode': episode, 'added': date.today().isoformat(),
         'cutout': {k2: r['metrics'][k2] for k2 in ('halo', 'soft')}}.items() if v not in ('', None)}
