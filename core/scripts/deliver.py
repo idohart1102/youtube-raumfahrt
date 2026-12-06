@@ -123,6 +123,7 @@ def deliver(a):
     ep = rz.episode_dir(a.episode)
     rz.guard(ep)
     check_signoff(ep)
+    sig_pending = (rz.load_json(ep / 'qa' / 'signoff.json') or {}).get('vidiq_pending')
     code, title = rz.code_of(ep), title_of(ep)
     dest = f"{D['remote']}:{D['kho']}/{code} - {title}"
     video = f'{title}.mp4'
@@ -161,7 +162,8 @@ def deliver(a):
     dur = st.get('duration_s') or 0
     kho_update(code, **{'Nhóm độ dài': st.get('length_group') or '', 'Thời lượng': f'{int(dur) // 60}:{int(dur) % 60:02d}',
                         'Ngày xong': rz.now()[:10], 'Trạng thái': 'trong kho', 'Link Drive': url or dest,
-                        'Ghi chú': f'Video: {video}' + (f' ({video_url})' if video_url else '')})
+                        'Ghi chú': f'Video: {video}' + (f' ({video_url})' if video_url else '')
+                        + (f"; THUMBNAIL CHƯA CHẤM vidIQ ({sig_pending}): chấm bù trước khi đăng, dưới 80 làm lại" if sig_pending else '')})
     record_footage(ep)
     for d in ('qa/runs', 'qa/chapters', 'qa/review', 'build/chunks'):
         shutil.rmtree(ep / d, ignore_errors=True)

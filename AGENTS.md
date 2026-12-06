@@ -25,6 +25,8 @@
 ## Bộ máy sản xuất
 - **Luồng, phân vai model, cổng, lệnh chạy**: `docs/pipeline.md` (bộ máy bản 4 cộng tầng thực thi; đợt 1 bản 5 ở mục 9; **luồng v3 ở mục 10**, áp từ E003). **Skill điều phối: `san-xuat-tap`**. Skill từng bước:
   - `quet-song` → `tu-lieu` → `dong-goi` (giai đoạn 1) → `viet-kich-ban` → `giong` → `dung-tap` → `dong-goi` (giai đoạn 2) → `qc-tap` → `giao-kho` → `dang-tai`.
+  - **Tiêu đề**: skill `dat-tieu-de` là chỗ duy nhất quy định cách đặt và chọn (Sếp duyệt 2026-12-06): kiểm credit vidIQ → nhánh A (vidIQ, video dài cùng ngách, tiếng Đức, ≥ 100.000 view, chấm `vidiq_score_title`, top 3 ≥ 85) hoặc nhánh B khi thiếu credit (yt-dlp + thư viện mẫu `research/thu-vien-mau-tieu-de.md`, tự chấm theo luật, chấm bù vidIQ trước khi chốt) → trình top 3. `quet-song` và `dong-goi` gọi nó.
+  - **Thumbnail**: skill `tao-thumbnail` là chỗ duy nhất quy định cách làm và chọn (2026-12-06), cùng phương pháp `dat-tieu-de`: kiểm credit → nhánh A (thumbnail mẫu ≥ 100.000 view, dùng chung danh sách video của `dat-tieu-de`, chấm `vidiq_score_thumbnail` kèm tiêu đề đã duyệt) hoặc nhánh B (yt-dlp + `research/thu-vien-mau-thumbnail.md`, chấm bù trước khi chốt) → 2-3 phương án → **đối chiếu nguyên tắc kênh** (nguyên tắc kênh đứng trên mẫu ngoài; trượt là loại dù điểm cao). `dong-goi` và `qc-tap` gọi nó.
   - Script ở `core/scripts/`, chạy bằng `.venv/bin/python`. Bộ mẫu dựng dùng chung ở `core/remotion/`. Cấu hình ở `core/config.yaml`. Mỗi tập là một thư mục `episodes/<E001_slug>/`.
 - **Opus 5.5 giữ 7 khâu cốt lõi**: lọc đề, đóng gói giai đoạn 1, brief, kịch bản, kế hoạch cảnh, thumbnail và metadata, chốt cuối.
   - **Gemini 4 Neon High** giữ 4 cổng tiếng Đức: kịch bản, giọng, nháp từng chương, bản cuối.
@@ -91,6 +93,7 @@
    - Trước khi xóa ghi vào nhật ký tập `episodes/<mã>/log.md`: tên file, nguồn hoặc link gốc, lý do loại (máy tự ghi). Trong `footage.yaml`, `images.yaml`, nguồn bị loại **giữ dòng "đã loại"**: ô `rejected:` (lý do) và `deleted:` (ngày), để không tải lại.
    - Không xóa: cache dựng của cảnh đã ĐẠT hoặc đang dùng, file tập khác đang dùng, thư viện nhạc chung, thứ ngoài thư mục tập. Luật xóa media 12 giờ sau giao kho (`deliver.py --purge-due`) giữ nguyên.
    - Đồ minh họa bị loại (ảnh tách nền, vật thể 9router, bản render cảnh minh họa trượt) theo cùng luật; ghi link gốc hoặc prompt + model trước khi xóa.
+   - **Nháp thumbnail** (MrBeast chốt 2026-12-06): ảnh trong `goi-dang/thumb-nhap/` có ô `rejected:` ở `thumb-nhap/nhap.yaml` (kèm `nguon:`) và ảnh mẫu tải về `research/thumb-mau/` bị `prune.py` xóa khi bộ thumbnail chốt ở `goi-dang/thumb/` đã qua đủ cổng; ghi `log.md` trước, dòng `nhap.yaml` giữ với `deleted:`.
 14. **Không chữ nguồn, credit, giấy phép trên hình** (Sếp chốt 2026-12-06, từ E003): nguồn + giấy phép chỉ ở `footage.yaml`, `images.yaml`, `oton.yaml`, `log.md` và mô tả video; không màn hình QUELLEN; chú thích thời điểm không có tiền tố "Foto:"; nguồn đòi ghi công trên hình thì không dùng. `plan_lint` quét chữ trên hình theo mẫu credit.
 15. **Logo chữ R** bản 3 màu, góc phải trên, đậm 85%, mọi tập từ E002, không ident, thumbnail không logo (Sếp chốt 2026-12-06): bước cố định của khâu dựng, ô của bộ áo, vẽ bằng `LogoBug` trong cảnh (ngoài chữ ký cổng chương). Không đề xuất bỏ hay đổi.
 16. **Một tập chạy trên một bản `core/`** (MrBeast chốt 2026-12-06, từ E003): mở tập ghi `core_ver`; không sửa `core/` hay gộp main vào nhánh tập giữa chừng, trừ `status.py upgrade-core` có lý do; mỗi tập một nhánh `ep/E00x-slug` từ origin/main; luật mới ghi rõ "áp từ tập nào".
@@ -98,7 +101,7 @@
 ## Tài liệu
 - **Luật**:
   - `docs/channel-dna.md`: **hiến pháp kênh** (bản 5.1; 4.10 thêm logo R, 5.1 logo hiện liên tục). Căn cứ ở `research/niche-dna-2026-12-04/`.
-  - `docs/title-thumbnail-rules.md`: tiêu đề và thumbnail (v4.7, Sếp duyệt 2026-12-05; v4.6-v4.7 MrBeast chốt). Dữ liệu ở `research/packaging-2026-12-04/`.
+  - `docs/title-thumbnail-rules.md`: tiêu đề và thumbnail (v4.9, Sếp duyệt 2026-12-05; v4.6-v4.9 MrBeast chốt). Dữ liệu ở `research/packaging-2026-12-04/`.
   - `docs/card-rules.md`: thẻ trên hình.
 - **Tay nghề và hướng đề**:
   - `docs/craft-playbook.md`: sổ tay kịch bản, hình, âm thanh, đóng gói, vận hành, đo lường.
@@ -115,7 +118,7 @@
   - `docs/music-library.md`: thư viện nhạc.
 - **Kho và kênh**:
   - `docs/kho.md`: sổ kho. `docs/footage-used.tsv`: đoạn tư liệu đã dùng, máy tự ghi.
-  - `docs/channel-page.md`: tên, mô tả, từ khóa kênh. `research/so-dong-goi.md`: sổ đóng gói.
+  - `docs/channel-page.md`: tên, mô tả, từ khóa kênh. `research/so-dong-goi.md`: sổ đóng gói. `research/thu-vien-mau-tieu-de.md`: thư viện mẫu tiêu đề dùng chung (skill `dat-tieu-de`). `research/thu-vien-mau-thumbnail.md`: thư viện mẫu thumbnail (skill `tao-thumbnail`).
   - `docs/decisions.md`: quyết định đã chốt và đang chờ.
   - `docs/niche-brief.md`: vì sao chọn ngách.
 

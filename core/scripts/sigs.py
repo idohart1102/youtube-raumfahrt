@@ -163,6 +163,33 @@ def asset_missing(ep):
     return miss
 
 
+def vidiq_state(ep):
+    """Cổng thumbnail-vidiq (luật tiêu đề/thumbnail v4.9 mục 5.6, MrBeast chốt 2026-12-06): ĐẠT khi điểm vidIQ ≥ 80 đúng bản
+    hiện tại; hoặc cờ "chưa chấm vidIQ" (status.py vidiq --pending, thiếu credit) gắn đúng bộ thumbnail hiện tại và chưa có
+    lượt chấm thật KHÔNG ĐẠT cho bộ đó. Cờ này cho xong tập và vào kho; chấm bù bắt buộc trước khi đăng (skill dang-tai)."""
+    ok, why = state(ep, 'thumbnail-vidiq')
+    if ok:
+        return ok, why
+    pend = rz.status(ep).get('vidiq_pending') or {}
+    cur = thumbs_sig(ep)
+    if pend and pend.get('thumbs_sha') == cur:
+        failed = [g for g in rz.gates(ep) if g['gate'] == 'thumbnail-vidiq' and g.get('in_sha') == cur and g['verdict'] == 'KHÔNG ĐẠT']
+        if not failed:
+            return True, f"chưa chấm vidIQ (cờ: {pend.get('reason')}); chấm bù trước khi đăng"
+    return ok, why
+
+
+def thumbs_done(ep):
+    """Bộ thumbnail chốt ở goi-dang/thumb/ đã qua cả ba cổng (Carbon, GPT, vidIQ hoặc cờ chưa chấm vidIQ)."""
+    if not rz.thumbs(ep):
+        return False, 'chưa có thumbnail chốt trong goi-dang/thumb/'
+    for g in ('thumbnail', 'thumbnail-gpt'):
+        ok, why = state(ep, g)
+        if not ok:
+            return False, f'{g}: {why}'
+    return vidiq_state(ep)
+
+
 def thumbs_missing(ep):
     """Thumbnail chưa có dòng ĐẠT đúng mã băm hiện tại trong qa/thumb_check.md (GPT 6.2 sol)."""
     done = (ep / 'qa' / 'thumb_check.md').read_text(encoding='utf-8') if (ep / 'qa' / 'thumb_check.md').exists() else ''

@@ -7,22 +7,37 @@ Giai đoạn 1 của `dong-goi`. Ngày: <YYYY-MM-DD>. Trạng thái: chờ Sếp
 - Trùng đề Sternenakte đã làm: không / có (nếu có thì dừng)
 - Góc kể trong một câu (tiếng Việt): <…>
 
-## 2. Tiêu đề
-| # | Tiêu đề | Khuôn | Ký tự | Kiểm máy | Nghĩa tiếng Việt |
+## 2. Tiêu đề (skill `dat-tieu-de`)
+Nhánh: <A vidIQ / B miễn phí> (credit lúc kiểm <…>, ước cần <…>; nhánh B: chấm bù vidIQ ngày <…>)
+Tham số thị trường: LANG=<de>, MIN_VIEWS=<100000>, TOPIC_KW=<…>, NICHE_KW=<…> (nới: <…>)
+
+### 2a. Video mẫu
+| # | Tiêu đề mẫu (nghĩa tiếng Việt) | Kênh | Người theo dõi | Lượt xem | Breakout | Link |
+|---|---|---|---|---|---|---|
+| 1 | | | | | | |
+
+Khung rút ra: <khung → video mẫu số …>
+
+### 2b. Nháp và điểm
+| # | Tiêu đề | Nghĩa tiếng Việt | Khung / khuôn K | Ký tự | Kiểm máy | vidIQ (nhánh B: tự chấm, "chưa chấm vidIQ") | Ghi chú độ chính xác |
+|---|---|---|---|---|---|---|---|
+| cũ | | | | | | | |
+| 1 | | | | | | | |
+
+Top 3: #<…>, #<…>, #<…>. Khuyên: #<…>. Lý do: <…>
+Tiêu đề được duyệt: <…> (Sếp, <ngày>, qua MrBeast). Dự phòng cho Test & Compare / sửa sau đăng: #<…>
+Từ khóa chính có trong tiêu đề: có / không (không thì đưa vào thumbnail, câu đầu mô tả, thẻ)
+
+## 3. Ý thumbnail (skill `tao-thumbnail`)
+Nhánh: <A vidIQ / B miễn phí> (credit lúc kiểm <…>, ước <…>; dùng chung danh sách video mẫu mục 2a: có / không)
+Nguyên lý mượn từ mẫu: <nguyên lý → video mẫu số …>. Phong cách không mượn: <…>
+
+| Phương án | Bố cục | Chữ thumbnail (nghĩa tiếng Việt) | Nhãn thời điểm | Ảnh tư liệu dự kiến (nguồn, giấy phép) | Đối chiếu nguyên tắc kênh (12 dòng) |
 |---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+| A | | | | | đạt / loại vì dòng … |
+| B | | | | | |
 
-Đề xuất: #<…> (chính), #<…> (dự phòng cho Test & Compare hoặc lần sửa sau đăng). Lý do: <…>
-
-## 3. Ý thumbnail
-| Phương án | Bố cục | Chữ thumbnail | Nhãn thời điểm | Ảnh tư liệu dự kiến (nguồn, giấy phép) |
-|---|---|---|---|---|
-| A | | | | |
-| B | | | | |
+Mâu thuẫn mẫu ngoài ↔ nguyên tắc kênh (cho MrBeast): <mẫu, yếu tố, luật chặn, thay bằng gì / không có>
 
 - Chữ thumbnail không lặp chữ tiêu đề: đã kiểm bằng `check_title.py --thumb`.
 - Bố cục khác tập trước (sổ `research/so-dong-goi.md`): <…>

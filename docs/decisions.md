@@ -221,6 +221,15 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   - **Hook**: cảnh mở là hình ấn tượng nhất, có tính hook nhất của tập (hạng 1 `qa/hook_rank.json` khi tập có xếp hạng); **lần chuyển cảnh đầu nằm trong giây 5-8**. Lời đọc trên cảnh mở không khẳng định hình là nơi/sự việc khác (khai `stand_in` nếu cần).
   - Giữ nguyên: sa bàn/mô hình 3D có chiều sâu trước 2:00 (áp cả E002 bản dựng lại), sàn tư liệu thật 75% (từ E003), không chữ nguồn trên hình và không màn hình QUELLEN (áp cả E002 bản dựng lại), logo R liên tục đầu-cuối.
   - Máy: `core/config.yaml` mục `pace` (from: 2), `rz.pace()`, `plan_lint.pace_checks` và `depth_check`; `timeline.py` bỏ màn hình nguồn từ E002. E001 giữ luật cũ.
+- 2026-12-06 **MrBeast duyệt** (Sếp giao quyền sửa luật): luật tiêu đề v4.8, mục 1 điểm 6 cho dùng lại cụm mở đầu phổ thông của tiếng Đức, không đặc trưng riêng của một kênh (vd "Das wichtigste Teleskop der Welt", "Das mächtigste …"); phần ngoặt, con số, chi tiết phải là của mình, lấy từ nghiên cứu của tập; không chép nguyên tiêu đề hay vế ngoặt của video mẫu. Ví dụ hợp lệ: tiêu đề E003. Quy trình đặt tiêu đề ở skill `dat-tieu-de` (Sếp duyệt phương pháp 2026-12-06).
+- 2026-12-06 **MrBeast quyết 6 chỗ luật thumbnail** (Sếp giao quyền sửa luật/hiến pháp, luật cứng 10), `title-thumbnail-rules.md` v4.9, quy trình ở skill `tao-thumbnail`:
+  1. **Nền thumbnail**: ảnh thật / tư liệu thật có giấy phép → asset 9router hoặc ảnh minh họa tách nền (khi không có ảnh thật phù hợp) → ảnh AI khác. Nền 9router/minh họa không được trông như ảnh chụp thật của một sự kiện cụ thể đến mức đánh lừa (mục 3.1 điểm 2).
+  2. **Cấm mặt người thật do AI vẽ hoặc AI sửa** trên thumbnail; người thật chỉ bằng ảnh thật có giấy phép; nhân vật minh họa không giống người thật cụ thể (mục 3.3).
+  3. **Ảnh `vidiq_refine_thumbnail` vẽ lại tính là ảnh AI**: áp điểm 1 và 2; không refine ảnh có mặt người thật; được dùng gợi ý bố cục của refine để tự làm lại (mục 3.2).
+  4. **Thiếu credit vidIQ** (mục 5.6): tập được xong và vào kho với cờ "chưa chấm vidIQ" (phiếu, `log.md`, `signoff.json`, `docs/kho.md`); bắt buộc chấm bù trước khi đăng; dưới 80 thì làm lại thumbnail trước khi đăng. Máy: `status.py vidiq <mã> --pending --reason`, `sigs.vidiq_state`, `deliver.py` ghi cờ vào sổ kho, `dang-tai` kiểm.
+  5. **Dọn nháp thumbnail**: luật cứng 13 và `prune.py` quét `goi-dang/thumb-nhap/` (ô `rejected:` trong `thumb-nhap/nhap.yaml`, xóa khi bộ thumbnail chốt đã qua đủ cổng) và ảnh mẫu `research/thumb-mau/`; ghi `log.md` trước khi xóa, giữ dòng với `deleted:`. Chạy thử trên thư mục giả.
+  6. **Hiến pháp Điều 5**: thumbnail "thực hiện bằng skill `tao-thumbnail` (`dong-goi` gọi tới)".
+  - Áp từ: luật 1-3 cho mọi thumbnail làm từ 2026-12-06. Phần máy (điểm 4, 5) có ở bản `core/` từ commit này; tập đang chạy trên `core_ver` cũ (luật cứng 16) thiếu credit thì báo MrBeast (cờ ghi tay vào phiếu, `log.md`, sổ kho; hoặc `status.py upgrade-core`), nháp thumbnail dọn tay theo skill `tao-thumbnail` mục 8.
 
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library. Phải xong trước tập thật đầu tiên.
