@@ -693,6 +693,15 @@
    "illus_method": "b"
   },
   {
+   "id": "p145",
+   "at": "ch01_6:Der#2",
+   "kind": "clip",
+   "src": "F08",
+   "in": 642.3,
+   "year": 1994,
+   "stand_in": "Vergleichstafel der NASA mit dem unscharfen Sternbild von 1990 (gezeigt 1994)"
+  },
+  {
    "id": "s040",
    "at": "ch01_7",
    "kind": "clip",
@@ -758,7 +767,7 @@
    "year": 1990
   },
   {
-   "id": "p044",
+   "id": "p149",
    "at": "ch02_2:Beim",
    "kind": "illus",
    "year": 1990,
@@ -1089,50 +1098,13 @@
    "stand_in": "Hubble im Orbit 1990 als allgemeines Bild"
   },
   {
-   "id": "p056",
+   "id": "p146",
    "at": "ch03_1:Eine",
-   "kind": "illus",
-   "year": 1990,
-   "illus": {
-    "method": "a",
-    "camera": {
-     "from": {
-      "s": 1.08,
-      "tilt": 6
-     },
-     "to": {
-      "s": 1.0,
-      "tilt": 3
-     }
-    },
-    "items": [
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 520,
-      "text": "„Techno-Truthahn“",
-      "color": "white",
-      "size": 110,
-      "at": "ch03_1:Eine",
-      "dur": 0.6,
-      "anchor": "middle",
-      "font": "sans"
-     },
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 640,
-      "text": "US-Senatorin 1990",
-      "color": "ice",
-      "size": 48,
-      "at": "ch03_1:nennt",
-      "dur": 0.6,
-      "anchor": "middle",
-      "font": "sans"
-     }
-    ]
-   },
-   "illus_reason": "Zitat einer Senatorin 1990 (facts F20); kein freies Bild der Äußerung, daher als Zitatkarte."
+   "kind": "clip",
+   "year": 1994,
+   "src": "F08",
+   "in": 596.7,
+   "stand_in": "Barbara Mikulski, Pressekonferenz 1994"
   },
   {
    "id": "p057",

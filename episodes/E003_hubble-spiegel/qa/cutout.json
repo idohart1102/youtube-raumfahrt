@@ -1,0 +1,24 @@
+{
+ "ts": "2026-12-06T20:52:54",
+ "rows": [
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/wahoo/episodes/E003_hubble-spiegel/media/raw/F42-Hubble-mirror-1981-cutout.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.8681,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 0
+   },
+   "name": "F42"
+  }
+ ],
+ "errors": [],
+ "warnings": []
+}

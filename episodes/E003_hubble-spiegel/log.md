@@ -398,3 +398,13 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T20:35:01 dọn media bị loại [clip-bo] build/public/clips/p101.mp4 (8.9 MB): cảnh p101 không còn trong kế hoạch
 - 2026-12-06T20:35:01 prune.py: đã dọn 3 file, giải phóng 0.01 GB
 - 2026-12-06 Opus: sửa ch01 (p036 sơ đồ: hướng hội tụ đúng + gương thật F42 tách nền từ F24, bỏ p037 kéo minh họa; p024 p025 s031), ch04 (s079-s081 xếp lại hoạt hình COSTAR, chú thích sang s080; s086-s088 F06 1990 stand_in; p074 F13 538), ch05 (s095 ảnh F17 Nicollier, s099 F09 tay máy), ch06 (p099-p109 đúng cảnh COSTAR F05 129-147, p101 bỏ, p100 F09 stand_in, p111 dời mốc) theo qc-chapter v1; ảnh ghép chấm lại.
+- 2026-12-06T20:38:25 upgrade-core 133a6513f90c → a1b6e55d3346: MrBeast quyết 2026-12-06: Sếp chốt luật sa bàn, sửa p036 (msg_a3678396c176)
+- 2026-12-06T20:45:12 dọn media bị loại [chunk-cu] build/chunks/p056__final_8fd4d3631d03.mp4 (5.6 MB): cảnh p056 không còn trong kế hoạch
+- 2026-12-06T20:45:12 dọn media bị loại [clip-bo] build/public/clips/p056.json (0.0 MB): cảnh p056 không còn trong kế hoạch
+- 2026-12-06T20:45:12 dọn media bị loại [clip-bo] build/public/clips/p056.mp4 (3.4 MB): cảnh p056 không còn trong kế hoạch
+- 2026-12-06T20:45:12 prune.py: đã dọn 3 file, giải phóng 0.01 GB
+- 2026-12-06T20:53:35 dọn media bị loại [chunk-cu] build/chunks/p044__final_c963c03f9a8a.mp4 (18.4 MB): cảnh p044 không còn trong kế hoạch
+- 2026-12-06T20:53:35 dọn media bị loại [clip-bo] build/public/clips/p044.json (0.0 MB): cảnh p044 không còn trong kế hoạch
+- 2026-12-06T20:53:35 dọn media bị loại [clip-bo] build/public/clips/p044.mp4 (4.8 MB): cảnh p044 không còn trong kế hoạch
+- 2026-12-06T20:53:35 prune.py: đã dọn 3 file, giải phóng 0.02 GB
+- 2026-12-06 Opus: upgrade-core a1b6e55d3346 (MrBeast); s087 s088 p126 mất ĐẠT do dò viền mới → chấm lại ĐẠT; nâng tư liệu thật 0-6 phút 75% → 78,1% (p056→p146 F08 Mikulski 1994 stand_in, ngoại lệ Opus; p145 F08 642,3 bảng ảnh mờ thay phần minh họa p036); p044 được máy cấp mã p149 (scene_ids), chấm lại ĐẠT.

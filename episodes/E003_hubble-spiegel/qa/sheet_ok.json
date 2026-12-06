@@ -70,17 +70,17 @@
   "note": ""
  },
  "s087": {
-  "h0": "8a1d986a7a41",
+  "h0": "56ee2b92c23b",
   "by": "gpt-6.2-sol",
-  "page_sha": "7725baef5976",
-  "ts": "2026-12-06T20:32:39",
-  "note": ""
+  "page_sha": "43ec69c86773",
+  "ts": "2026-12-06T20:45:46",
+  "note": "Khung 3 đã tan sang cảnh mặt trời sát chân trời, làm mất chủ thể tàu con thoi ở cuối cảnh."
  },
  "s088": {
-  "h0": "032de508fcbd",
+  "h0": "0a8e03629d7b",
   "by": "gpt-6.2-sol",
-  "page_sha": "7725baef5976",
-  "ts": "2026-12-06T20:32:39",
+  "page_sha": "43ec69c86773",
+  "ts": "2026-12-06T20:45:46",
   "note": ""
  },
  "s090": {
@@ -1218,11 +1218,11 @@
   "note": "Khung 2–3 hiện chữ «Kodak» dưới đường cong để định danh gương trong sơ đồ."
  },
  "p126": {
-  "h0": "141af9b00005",
+  "h0": "30f4ab9d3be3",
   "by": "gpt-6.2-sol",
-  "page_sha": "bf4fa80c46f7",
-  "ts": "2026-12-06T18:58:17",
-  "note": "Cả ba khung có dải đen mỏng ở mép trên và dưới. Cuối cảnh đã nghe «Am 30.» trên hình Roman trong phòng sạch trước phóng."
+  "page_sha": "6eb6d098f1e4",
+  "ts": "2026-12-06T20:45:46",
+  "note": "Cả ba khung cho thấy kính Roman trong phòng sạch, phù hợp với lời giới thiệu kính mới. Logo R hiện rõ ở góc phải trên."
  },
  "p129": {
   "h0": "106029e9f4a0",
@@ -1414,11 +1414,11 @@
   "note": "Cả ba khung Hubble còn dải đen dọc mỏng ở hai mép."
  },
  "p036": {
-  "h0": "bd3095067634",
+  "h0": "db4c50050f9f",
   "by": "gpt-6.2-sol",
-  "page_sha": "b48f86f93904",
-  "ts": "2026-12-06T20:32:39",
-  "note": "Dòng chữ ở góc dưới trái khung đầu rất nhỏ. Hai khung sau đã dùng tia màu để phân biệt hai tiêu điểm."
+  "page_sha": "43ec69c86773",
+  "ts": "2026-12-06T20:45:46",
+  "note": "Chú thích ở góc dưới trái khung 1 rất nhỏ."
  },
  "p050": {
   "h0": "f034f2d40134",
@@ -1482,5 +1482,26 @@
   "page_sha": "a1ae3e220bf1",
   "ts": "2026-12-06T20:35:35",
   "note": ""
+ },
+ "p100": {
+  "h0": "9200936c60e0",
+  "by": "gpt-6.2-sol",
+  "page_sha": "43ec69c86773",
+  "ts": "2026-12-06T20:45:46",
+  "note": ""
+ },
+ "p145": {
+  "h0": "ce326a625000",
+  "by": "gpt-6.2-sol",
+  "page_sha": "43ec69c86773",
+  "ts": "2026-12-06T20:45:46",
+  "note": ""
+ },
+ "p149": {
+  "h0": "7ea0f7b4c4e4",
+  "by": "gpt-6.2-sol",
+  "page_sha": "d65a09c88f9b",
+  "ts": "2026-12-06T20:53:56",
+  "note": "Khung 3 có ba ô vuông lỗi font ngay trên ký hiệu thấu kính."
  }
 }
