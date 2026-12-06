@@ -89,3 +89,13 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T15:35:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-152802/ch07.mp3 (1.1 MB): bản sao gửi người chấm (qc-voice_20261206-152802); bản gốc còn
 - 2026-12-06T15:35:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-152802/ch08.mp3 (1.2 MB): bản sao gửi người chấm (qc-voice_20261206-152802); bản gốc còn
 - 2026-12-06T15:35:20 prune.py: đã dọn 15 file, giải phóng 0.01 GB
+- 2026-12-06T15:55:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153520/ch00.mp3 (1.0 MB): bản sao gửi người chấm (qc-voice_20261206-153520); bản gốc còn
+- 2026-12-06T15:55:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153520/ch01.mp3 (2.2 MB): bản sao gửi người chấm (qc-voice_20261206-153520); bản gốc còn
+- 2026-12-06T15:55:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153520/ch02.mp3 (1.5 MB): bản sao gửi người chấm (qc-voice_20261206-153520); bản gốc còn
+- 2026-12-06T15:55:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153520/ch03.mp3 (1.1 MB): bản sao gửi người chấm (qc-voice_20261206-153520); bản gốc còn
+- 2026-12-06T15:55:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153520/ch04.mp3 (2.1 MB): bản sao gửi người chấm (qc-voice_20261206-153520); bản gốc còn
+- 2026-12-06T15:55:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153520/ch05.mp3 (1.2 MB): bản sao gửi người chấm (qc-voice_20261206-153520); bản gốc còn
+- 2026-12-06T15:55:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153520/ch06.mp3 (2.2 MB): bản sao gửi người chấm (qc-voice_20261206-153520); bản gốc còn
+- 2026-12-06T15:55:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153520/ch07.mp3 (1.1 MB): bản sao gửi người chấm (qc-voice_20261206-153520); bản gốc còn
+- 2026-12-06T15:55:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153520/ch08.mp3 (1.2 MB): bản sao gửi người chấm (qc-voice_20261206-153520); bản gốc còn
+- 2026-12-06T15:55:11 prune.py: đã dọn 9 file, giải phóng 0.01 GB

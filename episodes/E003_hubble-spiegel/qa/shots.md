@@ -1,5 +1,5 @@
 # Danh mục cảnh nguồn (E003)
-699 cảnh, 17 cảnh dưới 2 s (dùng tiết chế: tối đa 3 cảnh ngắn liền nhau, trừ montage_ok).
+713 cảnh, 17 cảnh dưới 2 s (dùng tiết chế: tối đa 3 cảnh ngắn liền nhau, trừ montage_ok).
 
 | Mã | Dài | Vật | Nơi | Người | Chữ trên hình | CL | Đẹp | Chuyển động | Hỏng |
 |---|---|---|---|---|---|---|---|---|---|
@@ -809,3 +809,20 @@ More Info (website): www.nasa.gov/kennedy | 3 | 3 |  |  |
 | F26@75.5 | 5.4 | Thiết bị dạng vệ tinh trên bệ, thân bọc bạc và các tấm pin sẫm màu. | Trong nhà xưởng, phía sau có cờ Mỹ. | không rõ | NASA | 4 | 8 | có |  |
 | F26@80.9 | 4.5 | Cận cảnh góc ghép hai mặt pin sẫm màu, có nẹp kim loại và các ô vuông nhỏ. | không rõ | không rõ |  | 4 | 7 | có |  |
 | F26@85.5 | 4.5 | Cận cảnh phần trên của hai mặt pin, với các miếng trắng hình chữ nhật hai bên góc ghép. | không rõ | không rõ |  | 4 | 7 | có |  |
+| F33@120.0 | 7.1 | Kính thiên văn không gian dạng ống, nắp tròn mở và hai tấm pin | Nền sao | không rõ |  | 3 | 8 | có | Chuyển sang cận cảnh ống kính ở khung cuối |
+| F33@127.1 | 7.1 | Ống kính thiên văn dài trên giá đỡ |  | không rõ |  | 2 | 5 | có |  |
+| F33@134.3 | 7.1 | Ống kính thiên văn trên chân đỡ, sau đó là mái vòm với mặt trời ló bên rìa | Bên ngoài đài quan sát, có hàng cây | không rõ |  | 3 | 8 | có | Nối từ ống kính sang mái vòm, khung cuối có hình chồng |
+| F33@141.4 | 7.1 | Mái vòm ngược sáng và khung kính thiên văn lớn dưới khe mở | Đài quan sát | không rõ |  | 2 | 6 | có | Khung đầu chồng hình mái vòm và kết cấu bên trong |
+| F33@148.6 | 7.1 | Khung tròn, giàn đỡ và thân kính thiên văn lớn | Bên trong mái vòm đài quan sát | không rõ |  | 3 | 7 | có |  |
+| F33@155.7 | 7.2 | Thân và khung kính thiên văn nhìn từ dưới, nắng ló qua mép kết cấu | Bên trong mái vòm, nhìn lên khe mở | không rõ |  | 3 | 8 | có | Đổi góc ở khung cuối |
+| F33@162.9 | 7.1 | Kết cấu ngược sáng, bộ phận quang học tròn và dải sao xanh |  | không rõ |  | 3 | 7 |  | Chồng hình khi chuyển từ kết cấu sang dải sao |
+| F33@570.0 | 7.1 | Kính thiên văn không gian với tấm pin dang rộng, sau đó là giàn kính lớn | Nền sao, rồi bên trong đài quan sát | không rõ |  | 3 | 8 | có | Khung giữa chồng hình hai cảnh |
+| F33@577.1 | 7.1 | Các dầm tối của kính thiên văn, phía sau có một mảng sáng cong | Bên trong đài quan sát | không rõ |  | 2 | 4 | có |  |
+| F33@584.3 | 7.1 | Dầm kính thiên văn ở tiền cảnh và sàn có lan can phía sau | Bên trong đài quan sát | không rõ |  | 2 | 5 | có |  |
+| F33@591.4 | 7.1 | Người đứng tựa lan can, nhìn qua khoảng trống giữa các dầm | Sàn cao bên trong đài quan sát | James Westphal | PROFESSOR JAMES WESTPHAL
+California Institute of Technology | 2 | 5 | có |  |
+| F33@598.6 | 7.1 | Người tựa lan can, sau đó là thiết bị hình trụ dựng đứng có chữ NASA | Sàn cao trong đài quan sát, rồi một gian cao chứa thiết bị | James Westphal | PROFESSOR JAMES WESTPHAL
+California Institute of Technology
+NASA | 3 | 5 | có | Cắt sang thiết bị hình trụ ở khung cuối |
+| F33@605.7 | 7.1 | Cụm thiết bị hình trụ dựng dọc, đế có logo NASA | Khoang hẹp có vách hai bên | không rõ | NASA | 2 | 6 |  | Ba khung gần như giống hệt nhau |
+| F33@612.9 | 7.1 | Cụm thiết bị hình trụ có logo NASA. Khung cuối có người đeo kính, mặc áo ca rô cạnh một kết cấu cong lớn | Khoang hẹp ở hai khung đầu | không rõ | NASA | 2 | 5 |  | Cắt sang góc khác ở khung cuối |

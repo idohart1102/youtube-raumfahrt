@@ -316,3 +316,14 @@ F32:
   year: 2009
   kind: image
   death_audio: false
+F33:
+  file: media/raw/F33-NASA-at-Work-Space-Telescope-1981.webm
+  title: NASA at Work Space Telescope 1981
+  archive: NASA SVS / NARA
+  url: https://svs.gsfc.nasa.gov/vis/a010000/a013000/a013059/GSFC_1981xxxx_HST_m001.webm
+  license: 'Public Domain (US-Regierungswerk, NASA Marshall Space Flight Center 1981, NARA 517-BBG-29508 ''NASA at Work: Space
+    Telescope and Spacelab''; Beleg https://svs.gsfc.nasa.gov/13059, https://catalog.archives.gov/id/77180613)'
+  credit: NASA MSFC
+  year: 1981
+  kind: video
+  death_audio: false
