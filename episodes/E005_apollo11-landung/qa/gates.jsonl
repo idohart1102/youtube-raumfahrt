@@ -177,3 +177,4 @@
 {"ts": "2026-12-06T18:46:07", "gate": "plan-lint", "round": 75, "verdict": "KHÔNG ĐẠT", "score": null, "by": "plan_lint.py", "out": "qa/plan_lint.md", "out_sha": "d29935c13bb3", "in_sha": "7cc24ddea69e", "note": "7 lỗi"}
 {"ts": "2026-12-06T18:47:57", "gate": "plan-lint", "round": 76, "verdict": "KHÔNG ĐẠT", "score": null, "by": "plan_lint.py", "out": "qa/plan_lint.md", "out_sha": "e8935a47c588", "in_sha": "49346bf423a9", "note": "4 lỗi"}
 {"ts": "2026-12-06T18:49:22", "gate": "plan-lint", "round": 77, "verdict": "KHÔNG ĐẠT", "score": null, "by": "plan_lint.py", "out": "qa/plan_lint.md", "out_sha": "8fc374b9d3e8", "in_sha": "a6b30cdb243f", "note": "3 lỗi"}
+{"ts": "2026-12-06T19:37:39", "gate": "plan-lint", "round": 78, "verdict": "KHÔNG ĐẠT", "score": null, "by": "plan_lint.py", "out": "qa/plan_lint.md", "out_sha": "8fc374b9d3e8", "in_sha": "a6b30cdb243f", "note": "3 lỗi"}
