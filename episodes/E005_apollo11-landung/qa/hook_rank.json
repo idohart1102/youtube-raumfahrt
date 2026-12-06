@@ -1,0 +1,90 @@
+{
+ "rank": [
+  "h2",
+  "h1",
+  "h8",
+  "h3",
+  "h5",
+  "h6",
+  "h9",
+  "h4",
+  "h7",
+  "h10"
+ ],
+ "note": "Hố bầu dục nổi rõ trên nền xám và lướt sát mép cửa sổ Eagle, đưa người xem thẳng vào khoảnh khắc hạ cánh và khiến họ muốn biết con tàu sẽ đáp ở đâu.",
+ "candidates": [
+  {
+   "id": "h1",
+   "src": "F01",
+   "in": 2134.8,
+   "dur": 5,
+   "note": "Bề mặt Mặt Trăng lướt dưới cửa sổ Eagle lúc hạ (16mm, 20/07/1969), hõm lớn hiện ra"
+  },
+  {
+   "id": "h2",
+   "src": "F01",
+   "in": 1919.0,
+   "dur": 5,
+   "note": "Hố bầu dục lớn lướt qua dưới cửa sổ Eagle lúc hạ"
+  },
+  {
+   "id": "h3",
+   "src": "F01",
+   "in": 2158.7,
+   "dur": 5,
+   "note": "Hố lõm sáng giữa nền xám sát mép cửa sổ, gần cuối hạ cánh"
+  },
+  {
+   "id": "h4",
+   "src": "F01",
+   "in": 1951.0,
+   "dur": 5,
+   "note": "Mép cong bề mặt quét chéo qua khung, dải sáng trên nền đen (lúc Eagle xoay mình)"
+  },
+  {
+   "id": "h5",
+   "src": "F05",
+   "in": 25.4,
+   "dur": 5,
+   "note": "Cận mặt điều phối viên Houston đeo tai nghe ngước nhìn căng thẳng (MCC 1969)"
+  },
+  {
+   "id": "h6",
+   "src": "F04",
+   "in": 863.4,
+   "dur": 5,
+   "note": "Saturn V bay lên, đuôi lửa cam (16/07/1969)"
+  },
+  {
+   "id": "h7",
+   "src": "F05",
+   "in": 138.3,
+   "dur": 5,
+   "note": "Saturn V rời bệ, lửa và khói lan ở chân bệ"
+  },
+  {
+   "id": "h8",
+   "src": "F03",
+   "in": 389.9,
+   "dur": 5,
+   "note": "Giàn đỏ xoay ra, Saturn V nhấc khỏi bệ nhìn từ trên cao"
+  },
+  {
+   "id": "h9",
+   "src": "F01",
+   "in": 2390.9,
+   "dur": 4,
+   "note": "Trái Đất mọc trên đường chân trời Mặt Trăng qua cửa sổ Eagle"
+  },
+  {
+   "id": "h10",
+   "src": "F05",
+   "in": 1.0,
+   "dur": 5,
+   "note": "Toàn cảnh phòng điều khiển Houston, dãy bàn và bảng đồ thị lớn (1969)"
+  }
+ ],
+ "by": "gpt-6.2-sol",
+ "ts": "2026-12-06T12:24:09",
+ "sheet_sha": "f00bef37a28b"
+}

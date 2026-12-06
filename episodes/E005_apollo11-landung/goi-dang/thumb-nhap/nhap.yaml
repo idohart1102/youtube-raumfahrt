@@ -1,18 +1,69 @@
 A.jpg:
+  rejected: MrBeast loại 2026-12-06 (xem thumb-phieu / log.md)
   nguon: I13 NASA DVIDS 683588 (Apollo DSKY, PD) + chữ „1202“ (render_thumb.py, layout A)
+  deleted: 2026-12-06
 B.jpg:
+  rejected: MrBeast loại 2026-12-06 (xem thumb-phieu / log.md)
   nguon: I03 NASA S69-39817 (MOCR 20.07.1969, PD), cắt dãy bàn + chữ „27 SEKUNDEN“ (layout C)
-  rejected: Carbon qc-thumbnail v1: 3 lỗi nặng (màn hình hiện EVA sau hạ cánh, 27 không có trong 60 s đầu, chữ chìm); thay bằng B2
+  deleted: 2026-12-06
 C.jpg:
+  rejected: MrBeast loại 2026-12-06 (xem thumb-phieu / log.md)
   nguon: F01 NASA 16mm onboard film 35:20 (cửa sổ Eagle lúc hạ, PD) + chữ „1202“ (layout C)
-  rejected: vidIQ 71 < 80 (tối, rỗng); MrBeast loại 2026-12-06
+  deleted: 2026-12-06
 src-F01-2120.png:
+  rejected: MrBeast loại 2026-12-06 (xem thumb-phieu / log.md)
   nguon: khung F01 35:20 trích cho phương án C
-  rejected: nguồn của phương án C đã loại
+  deleted: 2026-12-06
 src-I03-konsolen.jpg:
+  rejected: MrBeast loại 2026-12-06 (xem thumb-phieu / log.md)
   nguon: cắt từ I03 cho phương án B
-  rejected: nguồn của B đã loại
+  deleted: 2026-12-06
 B2.jpg:
+  rejected: MrBeast loại 2026-12-06 (xem thumb-phieu / log.md)
   nguon: I15 NASA AS11-44-6581 (Eagle trên quỹ đạo 20/07/1969, PD), cắt sát + chữ „12 MINUTEN“ (layout A)
+  deleted: 2026-12-06
 src-I15-eagle.jpg:
+  rejected: MrBeast loại 2026-12-06 (xem thumb-phieu / log.md)
   nguon: cắt từ I15 cho phương án B2
+  deleted: 2026-12-06
+A1.jpg:
+  nguon: I13 DSKY (F-8 1972) + „ALARM 1202“ – vidIQ 93; Carbon v2: DSKY cấu hình CM 1972, lặp chữ Alarm; GPT: thiếu đèn ALT/VEL
+A2.jpg:
+  rejected: MrBeast loại 2026-12-06 (xem thumb-phieu / log.md)
+  nguon: I13 + „1202 ALARM“ – vidIQ 93
+  deleted: 2026-12-06
+A3.jpg:
+  rejected: MrBeast loại 2026-12-06 (xem thumb-phieu / log.md)
+  nguon: I13 + „ALARM 1202!“ – vidIQ 92
+  deleted: 2026-12-06
+P2.jpg:
+  rejected: MrBeast loại 2026-12-06 (xem thumb-phieu / log.md)
+  nguon: I07 Bales (CC0, scan báo 08/1969) + „ABBRUCH ODER WEITER?“ – vidIQ 76
+  deleted: 2026-12-06
+P2b.jpg:
+  rejected: MrBeast loại 2026-12-06 (xem thumb-phieu / log.md)
+  nguon: I07 cắt sát + „ABBRUCH ODER WEITER?“ – vidIQ 84; Carbon v2: ảnh quét vỡ hạt, Bales cười ở lễ trao giải
+  deleted: 2026-12-06
+P3.jpg:
+  rejected: MrBeast loại 2026-12-06 (xem thumb-phieu / log.md)
+  nguon: I10 LRO West Crater + „FELSEN STATT LANDEPLATZ“ – không chấm (ảnh có chữ chú thích sẵn, tối)
+  deleted: 2026-12-06
+P2k.jpg:
+  nguon: F05 0:26 (JSC B-roll MCC Apollo, PD) cận mặt Gene Kranz + „ABBRUCH ODER WEITER?“ – vidIQ 89; GPT ĐẠT; Carbon v3: mặt Kranz 35 tuổi dễ nhầm là „26-Jährige“
+E1.jpg:
+  rejected: MrBeast loại 2026-12-06 (xem thumb-phieu / log.md)
+  nguon: I15 Eagle + „ALARM 1202“ – vidIQ 79; Carbon v3: tối, lặp Alarm; GPT LOẠI (chữ phủ)
+  deleted: 2026-12-06
+E1b.jpg:
+  rejected: MrBeast loại 2026-12-06 (xem thumb-phieu / log.md)
+  nguon: I15 cắt sát + „ALARM 1202“ – vidIQ 70
+  deleted: 2026-12-06
+E2.jpg:
+  rejected: MrBeast loại 2026-12-06 (xem thumb-phieu / log.md)
+  nguon: I15 + „WARNUNG 1202“ – vidIQ 61
+
+  deleted: 2026-12-06
+src-F05-kontrolle.png:
+  nguon: F05 0:26 cắt 4:3 cho P2k
+src-F05-26.png:
+  nguon: khung F05 0:26

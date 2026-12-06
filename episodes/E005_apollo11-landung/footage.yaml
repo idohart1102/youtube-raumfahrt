@@ -208,3 +208,103 @@ I15:
   year: 1969
   kind: image
   death_audio: false
+I16:
+  file: media/raw/I16-LM-DSKY-Mondf-hre.jpg
+  title: LM DSKY (Mondfähre)
+  archive: Wikimedia Commons
+  url: https://upload.wikimedia.org/wikipedia/commons/f/fc/LM_guidance_computer_control_panel.jpg
+  license: Public Domain (NASA; Commons File:LM_guidance_computer_control_panel.jpg)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+F07:
+  file: media/raw/F07-Apollo-Digest-Series-Mission-Control-Houston-MOCR-Apollo-ra.mp4
+  title: 'Apollo Digest Series: Mission Control (Houston MOCR, Apollo-Ära)'
+  archive: NASA / images.nasa.gov
+  url: http://images-assets.nasa.gov/video/NDTV000910_Apollo_Digest_Series_Mission_Control/NDTV000910_Apollo_Digest_Series_Mission_Control~large.mp4
+  license: 'Public Domain (NASA, Apollo Digest Series: Mission Control; images.nasa.gov NDTV000910)'
+  credit: NASA
+  year: 1969
+  kind: video
+  death_audio: false
+I17:
+  file: media/raw/I17-CAPCOMs-Duke-Lovell-Haise-im-MOCR-20-07-1969.jpg
+  title: CAPCOMs Duke, Lovell, Haise im MOCR 20.07.1969
+  archive: NASA / images.nasa.gov
+  url: http://images-assets.nasa.gov/image/S69-39601/S69-39601~orig.jpg
+  license: Public Domain (NASA S69-39601; images.nasa.gov)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+I19:
+  file: media/raw/I19-David-Scott-an-Konsole-MOCR-20-07-1969.jpg
+  title: David Scott an Konsole MOCR 20.07.1969
+  archive: NASA / images.nasa.gov
+  url: http://images-assets.nasa.gov/image/S69-39590/S69-39590~orig.jpg
+  license: Public Domain (NASA S69-39590; images.nasa.gov)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+I20:
+  file: media/raw/I20-MOCR-Feier-Ende-Apollo-11-2.jpg
+  title: MOCR Feier Ende Apollo 11 (2)
+  archive: NASA / images.nasa.gov
+  url: http://images-assets.nasa.gov/image/S69-40023/S69-40023~orig.jpg
+  license: Public Domain (NASA S69-40023; images.nasa.gov)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+I21:
+  file: media/raw/I21-MOCR-Feier-NASA-Leitung-schwenkt-Fahnen.jpg
+  title: 'MOCR Feier: NASA-Leitung schwenkt Fahnen'
+  archive: NASA / images.nasa.gov
+  url: http://images-assets.nasa.gov/image/s69-40024/s69-40024~orig.jpg
+  license: Public Domain (NASA s69-40024; images.nasa.gov)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+I22:
+  file: media/raw/I22-Armstrong-im-LM-Simulator-19-06-1969.jpg
+  title: Armstrong im LM-Simulator 19.06.1969
+  archive: NASA / images.nasa.gov
+  url: http://images-assets.nasa.gov/image/S69-38677/S69-38677~orig.jpg
+  license: Public Domain (NASA S69-38677; images.nasa.gov)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+I23:
+  file: media/raw/I23-Apollo-11-Crew-probt-Landung-im-Simulator.jpg
+  title: Apollo-11-Crew probt Landung im Simulator
+  archive: NASA / images.nasa.gov
+  url: http://images-assets.nasa.gov/image/69pc-296/69pc-296~orig.jpg
+  license: Public Domain (NASA 69pc-296; images.nasa.gov)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+I24:
+  file: media/raw/I24-Armstrong-LM-Simulation-KSC.jpg
+  title: Armstrong LM-Simulation KSC
+  archive: NASA / images.nasa.gov
+  url: http://images-assets.nasa.gov/image/S69-38678/S69-38678~orig.jpg
+  license: Public Domain (NASA S69-38678; images.nasa.gov)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+I25:
+  file: media/raw/I25-204LM-1-Vorbereitung-am-Startplatz-KSC-1967.jpg
+  title: 204LM-1 Vorbereitung am Startplatz KSC 1967
+  archive: NASA MSFC / images.nasa.gov
+  url: http://images-assets.nasa.gov/image/6762209/6762209~orig.jpg
+  license: Public Domain (NASA 6762209; images.nasa.gov)
+  credit: NASA
+  year: 1967
+  kind: image
+  death_audio: false

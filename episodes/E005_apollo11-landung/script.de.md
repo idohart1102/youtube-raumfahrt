@@ -120,9 +120,7 @@ Dabei wäre das gar nicht nötig gewesen.
 Der Alarm war harmlos.
 
 In der Nachbesprechung sagt Koos zu Bales: Du hattest zwei Hinweise, und du hast sie nicht genutzt.
-Der zweite Computer an Bord, der Notcomputer für den Abbruch, zeigte die gleichen Werte wie der Hauptcomputer.
-Beide waren normal.
-Der Alarm war das einzige Zeichen für ein Problem.
+Beide Computer an Bord zeigten normale Werte.
 
 Garman erinnert sich später, dass dieser Moment alle zu Tode erschreckt hat.
 Nicht die Leute im Nebenraum.
@@ -140,9 +138,6 @@ Also setzen sie sich hin.
 Sie gehen den ganzen Code durch, Alarm für Alarm.
 Auch die, die eigentlich nie auftreten können.
 Für jeden Alarm notieren sie: Was bedeutet er? Ist der Computer dann tot? Was müssen wir tun?
-
-Für eine weitere Übung ist keine Zeit mehr.
-Also arbeiten Bales, Garman und Leute vom MIT Regeln aus, was bei welchem Alarm zu tun ist.
 
 Garman schreibt die Antworten mit der Hand auf.
 Er legt die Liste unter die Plastikscheibe auf seinem Pult.

@@ -3,3 +3,37 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 
 - 2026-12-06T10:23:00 mở tập E005 (Apollo 11: 12 Minuten Landeanflug und die Alarme 1202/1201 (Steve Bales, Jack Garman)); Sếp chọn đề
 - 2026-12-06T10:37:39 upgrade-core e063d119163a → 05c4aa6c9dab: MrBeast quyết 2026-12-06: merge main (skill tao-thumbnail, luật v4.9) trước dong-goi; tập đang ở bước 2-3, chưa có cache dựng
+- 2026-12-06T11:24:56 upgrade-core 05c4aa6c9dab → 425f120b5f9d: MrBeast quyết 2026-12-06: luật thumbnail v5.0 (Sếp chốt); tập ở bước 3, chưa có điểm chương hay cache cảnh
+- 2026-12-06T11:43:04 gỡ cờ dừng (thêm 1 lượt cho thumbnail): MrBeast quyết 2026-12-06: thumbnail do Sếp chọn giữa 2 phương án (luật v5.0); cờ thumbnail không chặn kịch bản và dựng. Thêm lượt chấm thumbnail để trình Sếp.
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/A.jpg | nguồn: xem goi-dang/thumb-nhap/nhap.yaml mục A.jpg | lý do: MrBeast loại 2026-12-06 (trượt cổng Carbon/GPT hoặc vidIQ < 80, hoặc thay bằng A1/P2k)
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/A-check.jpg | nguồn: xem goi-dang/thumb-nhap/nhap.yaml mục A.jpg | lý do: MrBeast loại 2026-12-06 (trượt cổng Carbon/GPT hoặc vidIQ < 80, hoặc thay bằng A1/P2k)
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/B.jpg | nguồn: xem goi-dang/thumb-nhap/nhap.yaml mục B.jpg | lý do: MrBeast loại 2026-12-06 (trượt cổng Carbon/GPT hoặc vidIQ < 80, hoặc thay bằng A1/P2k)
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/B-check.jpg | nguồn: xem goi-dang/thumb-nhap/nhap.yaml mục B.jpg | lý do: MrBeast loại 2026-12-06 (trượt cổng Carbon/GPT hoặc vidIQ < 80, hoặc thay bằng A1/P2k)
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/B2.jpg | nguồn: xem goi-dang/thumb-nhap/nhap.yaml mục B2.jpg | lý do: MrBeast loại 2026-12-06 (trượt cổng Carbon/GPT hoặc vidIQ < 80, hoặc thay bằng A1/P2k)
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/B2-check.jpg | nguồn: xem goi-dang/thumb-nhap/nhap.yaml mục B2.jpg | lý do: MrBeast loại 2026-12-06 (trượt cổng Carbon/GPT hoặc vidIQ < 80, hoặc thay bằng A1/P2k)
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/C.jpg | nguồn: xem goi-dang/thumb-nhap/nhap.yaml mục C.jpg | lý do: MrBeast loại 2026-12-06 (trượt cổng Carbon/GPT hoặc vidIQ < 80, hoặc thay bằng A1/P2k)
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/C-check.jpg | nguồn: xem goi-dang/thumb-nhap/nhap.yaml mục C.jpg | lý do: MrBeast loại 2026-12-06 (trượt cổng Carbon/GPT hoặc vidIQ < 80, hoặc thay bằng A1/P2k)
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/E1.jpg | nguồn: xem goi-dang/thumb-nhap/nhap.yaml mục E1.jpg | lý do: MrBeast loại 2026-12-06 (trượt cổng Carbon/GPT hoặc vidIQ < 80, hoặc thay bằng A1/P2k)
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/E1-check.jpg | nguồn: xem goi-dang/thumb-nhap/nhap.yaml mục E1.jpg | lý do: MrBeast loại 2026-12-06 (trượt cổng Carbon/GPT hoặc vidIQ < 80, hoặc thay bằng A1/P2k)
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/E1b.jpg | nguồn: xem goi-dang/thumb-nhap/nhap.yaml mục E1b.jpg | lý do: MrBeast loại 2026-12-06 (trượt cổng Carbon/GPT hoặc vidIQ < 80, hoặc thay bằng A1/P2k)
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/E1b-check.jpg | nguồn: xem goi-dang/thumb-nhap/nhap.yaml mục E1b.jpg | lý do: MrBeast loại 2026-12-06 (trượt cổng Carbon/GPT hoặc vidIQ < 80, hoặc thay bằng A1/P2k)
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/E2.jpg | nguồn: xem goi-dang/thumb-nhap/nhap.yaml mục E2.jpg | lý do: MrBeast loại 2026-12-06 (trượt cổng Carbon/GPT hoặc vidIQ < 80, hoặc thay bằng A1/P2k)
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/E2-check.jpg | nguồn: xem goi-dang/thumb-nhap/nhap.yaml mục E2.jpg | lý do: MrBeast loại 2026-12-06 (trượt cổng Carbon/GPT hoặc vidIQ < 80, hoặc thay bằng A1/P2k)
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/P2.jpg | nguồn: xem goi-dang/thumb-nhap/nhap.yaml mục P2.jpg | lý do: MrBeast loại 2026-12-06 (trượt cổng Carbon/GPT hoặc vidIQ < 80, hoặc thay bằng A1/P2k)
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/P2-check.jpg | nguồn: xem goi-dang/thumb-nhap/nhap.yaml mục P2.jpg | lý do: MrBeast loại 2026-12-06 (trượt cổng Carbon/GPT hoặc vidIQ < 80, hoặc thay bằng A1/P2k)
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/P2b.jpg | nguồn: xem goi-dang/thumb-nhap/nhap.yaml mục P2b.jpg | lý do: MrBeast loại 2026-12-06 (trượt cổng Carbon/GPT hoặc vidIQ < 80, hoặc thay bằng A1/P2k)
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/P2b-check.jpg | nguồn: xem goi-dang/thumb-nhap/nhap.yaml mục P2b.jpg | lý do: MrBeast loại 2026-12-06 (trượt cổng Carbon/GPT hoặc vidIQ < 80, hoặc thay bằng A1/P2k)
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/P3.jpg | nguồn: xem goi-dang/thumb-nhap/nhap.yaml mục P3.jpg | lý do: MrBeast loại 2026-12-06 (trượt cổng Carbon/GPT hoặc vidIQ < 80, hoặc thay bằng A1/P2k)
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/P3-check.jpg | nguồn: xem goi-dang/thumb-nhap/nhap.yaml mục P3.jpg | lý do: MrBeast loại 2026-12-06 (trượt cổng Carbon/GPT hoặc vidIQ < 80, hoặc thay bằng A1/P2k)
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/A2.jpg | nguồn: xem goi-dang/thumb-nhap/nhap.yaml mục A2.jpg | lý do: MrBeast loại 2026-12-06 (trượt cổng Carbon/GPT hoặc vidIQ < 80, hoặc thay bằng A1/P2k)
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/A2-check.jpg | nguồn: xem goi-dang/thumb-nhap/nhap.yaml mục A2.jpg | lý do: MrBeast loại 2026-12-06 (trượt cổng Carbon/GPT hoặc vidIQ < 80, hoặc thay bằng A1/P2k)
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/A3.jpg | nguồn: xem goi-dang/thumb-nhap/nhap.yaml mục A3.jpg | lý do: MrBeast loại 2026-12-06 (trượt cổng Carbon/GPT hoặc vidIQ < 80, hoặc thay bằng A1/P2k)
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/A3-check.jpg | nguồn: xem goi-dang/thumb-nhap/nhap.yaml mục A3.jpg | lý do: MrBeast loại 2026-12-06 (trượt cổng Carbon/GPT hoặc vidIQ < 80, hoặc thay bằng A1/P2k)
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/src-F01-2120.png | nguồn: ảnh nguồn cắt từ footage.yaml (F01/I03/I15/I07/F05) | lý do: nguồn của phương án đã loại
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/src-I03-konsolen.jpg | nguồn: ảnh nguồn cắt từ footage.yaml (F01/I03/I15/I07/F05) | lý do: nguồn của phương án đã loại
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/src-I15-eagle.jpg | nguồn: ảnh nguồn cắt từ footage.yaml (F01/I03/I15/I07/F05) | lý do: nguồn của phương án đã loại
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/src-I15-eagle2.jpg | nguồn: ảnh nguồn cắt từ footage.yaml (F01/I03/I15/I07/F05) | lý do: nguồn của phương án đã loại
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/src-I07-bales.jpg | nguồn: ảnh nguồn cắt từ footage.yaml (F01/I03/I15/I07/F05) | lý do: nguồn của phương án đã loại
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/src-F05-25.png | nguồn: ảnh nguồn cắt từ footage.yaml (F01/I03/I15/I07/F05) | lý do: nguồn của phương án đã loại
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/src-F05-27.png | nguồn: ảnh nguồn cắt từ footage.yaml (F01/I03/I15/I07/F05) | lý do: nguồn của phương án đã loại
+- 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/src-F05-28.png | nguồn: ảnh nguồn cắt từ footage.yaml (F01/I03/I15/I07/F05) | lý do: nguồn của phương án đã loại
