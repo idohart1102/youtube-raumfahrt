@@ -1,10 +1,2337 @@
 {
  "_doc": "Kế hoạch cảnh (Pha 1). Trường của cảnh: core/remotion/src/types.ts và skill dung-tap; cú pháp mốc ở đầu core/scripts/timeline.py. Mốc 'at': '<đoạn>:<từ>[#n][+giây]' | '<đoạn>' | 'o01' | 'o01$' (hết tiếng gốc).",
- "year": null,
- "scenes": [],
+ "year": 1993,
+ "scenes": [
+  {
+   "id": "s001",
+   "at": "ch00_1-0.80",
+   "kind": "clip",
+   "src": "F05",
+   "in": 179.83,
+   "year": 1993
+  },
+  {
+   "id": "s002",
+   "at": "ch00_1+4.60",
+   "kind": "clip",
+   "src": "F05",
+   "in": 174.37,
+   "year": 1993
+  },
+  {
+   "id": "s003",
+   "at": "ch00_1+9.81",
+   "kind": "clip",
+   "src": "F05",
+   "in": 191.52,
+   "year": 1993
+  },
+  {
+   "id": "s004",
+   "at": "ch00_1+15.31",
+   "kind": "clip",
+   "src": "F09",
+   "in": 840.15,
+   "year": 1993
+  },
+  {
+   "id": "s005",
+   "at": "ch00_2",
+   "kind": "clip",
+   "src": "F05",
+   "in": 50.12,
+   "year": 1993
+  },
+  {
+   "id": "s006",
+   "at": "ch00_2+4.42",
+   "kind": "clip",
+   "src": "F05",
+   "in": 54.92,
+   "year": 1993
+  },
+  {
+   "id": "s007",
+   "at": "ch00_2+8.36",
+   "kind": "clip",
+   "src": "F09",
+   "in": 855.25,
+   "year": 1993
+  },
+  {
+   "id": "s008",
+   "at": "ch00_2+13.86",
+   "kind": "clip",
+   "src": "F09",
+   "in": 862.89,
+   "year": 1993
+  },
+  {
+   "id": "s009",
+   "at": "ch00_2+19.36",
+   "kind": "clip",
+   "src": "F09",
+   "in": 901.06,
+   "year": 1993
+  },
+  {
+   "id": "s010",
+   "at": "ch00_3",
+   "kind": "illus",
+   "year": 1993,
+   "illus": {
+    "method": "a",
+    "camera": {
+     "from": {
+      "s": 1.35,
+      "tilt": 16,
+      "x": -60,
+      "y": -30
+     },
+     "to": {
+      "s": 1.1,
+      "tilt": 9,
+      "x": 0,
+      "y": 0
+     }
+    },
+    "items": [
+     {
+      "tag": "path",
+      "d": "M520,300 Q960,560 1400,300",
+      "color": "white",
+      "width": 7,
+      "at": "ch00_3:Gemacht",
+      "dur": 1.2,
+      "grow": true
+     },
+     {
+      "tag": "path",
+      "d": "M1250,372 Q1340,330 1400,300",
+      "color": "ice",
+      "width": 5,
+      "at": "ch00_3:Jahre",
+      "dur": 0.6,
+      "dashed": true,
+      "grow": true
+     },
+     {
+      "tag": "path",
+      "d": "M1250,372 Q1335,350 1400,334",
+      "color": "red",
+      "width": 6,
+      "at": "ch00_3:Erde",
+      "dur": 0.6,
+      "grow": true
+     },
+     {
+      "tag": "text",
+      "x": 1460,
+      "y": 345,
+      "text": "2,2 µm",
+      "color": "white",
+      "size": 58,
+      "at": "ch00_3:Erde+0.5",
+      "dur": 0.6,
+      "anchor": "start",
+      "font": "sans"
+     },
+     {
+      "tag": "rect",
+      "x": 840,
+      "y": 700,
+      "w": 240,
+      "h": 90,
+      "color": "ice",
+      "width": 4,
+      "at": "ch00_3:Messgerät",
+      "dur": 0.6
+     },
+     {
+      "tag": "circle",
+      "x": 960,
+      "y": 745,
+      "r": 26,
+      "color": "white",
+      "width": 4,
+      "at": "ch00_3:Linse",
+      "dur": 0.6
+     },
+     {
+      "tag": "line",
+      "x1": 960,
+      "y1": 745,
+      "x2": 1010,
+      "y2": 745,
+      "color": "red",
+      "width": 6,
+      "at": "ch00_3:Millimeter",
+      "dur": 0.5,
+      "grow": true
+     },
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 860,
+      "text": "1,3 mm",
+      "color": "red",
+      "size": 52,
+      "at": "ch00_3:Millimeter+0.3",
+      "dur": 0.6,
+      "anchor": "middle",
+      "font": "sans"
+     }
+    ]
+   },
+   "illus_reason": "Kein Film/Foto zeigt den Schleiffehler (2,2 µm) oder das Messgerät von 1981; schematische Tiefen-Darstellung (Sa bàn) von Spiegelquerschnitt und Messgerät, klar als Grafik erkennbar (facts F01, F02).",
+   "depth": true
+  },
+  {
+   "id": "s011",
+   "at": "ch00_4",
+   "kind": "clip",
+   "src": "F12",
+   "in": 606.43,
+   "year": 1993
+  },
+  {
+   "id": "s012",
+   "at": "ch00_4+5.50",
+   "kind": "clip",
+   "src": "F12",
+   "in": 503.29,
+   "year": 1993
+  },
+  {
+   "id": "s013",
+   "at": "ch01_1",
+   "kind": "clip",
+   "src": "F06",
+   "in": 180.15,
+   "year": 1990
+  },
+  {
+   "id": "s014",
+   "at": "ch01_1+5.50",
+   "kind": "clip",
+   "src": "F06",
+   "in": 194.7,
+   "year": 1990
+  },
+  {
+   "id": "s015",
+   "at": "ch01_1+11.00",
+   "kind": "clip",
+   "src": "F06",
+   "in": 210.28,
+   "year": 1990
+  },
+  {
+   "id": "s016",
+   "at": "ch01_1+16.50",
+   "kind": "clip",
+   "src": "F06",
+   "in": 218.08,
+   "year": 1990
+  },
+  {
+   "id": "s017",
+   "at": "ch01_1+22.00",
+   "kind": "clip",
+   "src": "F06",
+   "in": 233.66,
+   "year": 1990
+  },
+  {
+   "id": "s018",
+   "at": "ch01_1+27.50",
+   "kind": "clip",
+   "src": "F06",
+   "in": 241.45,
+   "year": 1990
+  },
+  {
+   "id": "s019",
+   "at": "ch01_2",
+   "kind": "still",
+   "src": "F22",
+   "motion": "in",
+   "year": 1966
+  },
+  {
+   "id": "s020",
+   "at": "ch01_2+5.50",
+   "kind": "still",
+   "src": "F21",
+   "motion": "in",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.35
+   },
+   "year": 1962
+  },
+  {
+   "id": "s021",
+   "at": "ch01_2+11.00",
+   "kind": "clip",
+   "src": "F06",
+   "in": 1262.27,
+   "year": 1990
+  },
+  {
+   "id": "s022",
+   "at": "ch01_3",
+   "kind": "clip",
+   "src": "F06",
+   "in": 400.87,
+   "year": 1990
+  },
+  {
+   "id": "s023",
+   "at": "ch01_3+5.50",
+   "kind": "clip",
+   "src": "F06",
+   "in": 408.18,
+   "year": 1990
+  },
+  {
+   "id": "s024",
+   "at": "ch01_3+11.00",
+   "kind": "clip",
+   "src": "F06",
+   "in": 414.59,
+   "year": 1990
+  },
+  {
+   "id": "s025",
+   "at": "ch01_3+15.87",
+   "kind": "clip",
+   "src": "F06",
+   "in": 484.84,
+   "year": 1990
+  },
+  {
+   "id": "s026",
+   "at": "ch01_3+21.13",
+   "kind": "clip",
+   "src": "F06",
+   "in": 491.16,
+   "year": 1990
+  },
+  {
+   "id": "s027",
+   "at": "ch01_4",
+   "kind": "clip",
+   "src": "F01",
+   "in": 17.15,
+   "year": 1990
+  },
+  {
+   "id": "s028",
+   "at": "ch01_4+4.09",
+   "kind": "clip",
+   "src": "F01",
+   "in": 21.54,
+   "year": 1990
+  },
+  {
+   "id": "s029",
+   "at": "ch01_4+9.59",
+   "kind": "clip",
+   "src": "F01",
+   "in": 31.8,
+   "year": 1990
+  },
+  {
+   "id": "s030",
+   "at": "ch01_4+13.31",
+   "kind": "clip",
+   "src": "F01",
+   "in": 35.82,
+   "year": 1990
+  },
+  {
+   "id": "s031",
+   "at": "ch01_4+17.35",
+   "kind": "clip",
+   "src": "F01",
+   "in": 40.16,
+   "year": 1990
+  },
+  {
+   "id": "s032",
+   "at": "ch01_5",
+   "kind": "clip",
+   "src": "F06",
+   "in": 1269.26,
+   "year": 1990
+  },
+  {
+   "id": "s033",
+   "at": "ch01_5+5.50",
+   "kind": "clip",
+   "src": "F06",
+   "in": 1276.25,
+   "year": 1990
+  },
+  {
+   "id": "s034",
+   "at": "ch01_5+11.00",
+   "kind": "clip",
+   "src": "F06",
+   "in": 1283.24,
+   "year": 1990
+  },
+  {
+   "id": "s035",
+   "at": "ch01_5+16.50",
+   "kind": "clip",
+   "src": "F06",
+   "in": 1290.23,
+   "year": 1990
+  },
+  {
+   "id": "s036",
+   "at": "ch01_5+22.00",
+   "kind": "clip",
+   "src": "F06",
+   "in": 1297.76,
+   "year": 1990
+  },
+  {
+   "id": "s037",
+   "at": "o01",
+   "kind": "clip",
+   "src": "F14",
+   "in": 121.0,
+   "year": 1990,
+   "speaker_shot": true
+  },
+  {
+   "id": "s038",
+   "at": "o01+2.86",
+   "kind": "clip",
+   "src": "F14",
+   "in": 123.91,
+   "year": 1990,
+   "speaker_shot": true
+  },
+  {
+   "id": "s039",
+   "at": "ch01_6",
+   "kind": "illus",
+   "year": 1990,
+   "illus": {
+    "method": "a",
+    "camera": {
+     "from": {
+      "s": 1.12,
+      "tilt": 6,
+      "x": 0,
+      "y": 0
+     },
+     "to": {
+      "s": 1.0,
+      "tilt": 3,
+      "x": 0,
+      "y": 0
+     }
+    },
+    "items": [
+     {
+      "tag": "path",
+      "d": "M1560,220 Q1400,540 1560,860",
+      "color": "white",
+      "width": 8,
+      "at": "ch01_6:Bei",
+      "dur": 1.0,
+      "grow": true
+     },
+     {
+      "tag": "line",
+      "x1": 200,
+      "y1": 470,
+      "x2": 1478,
+      "y2": 470,
+      "color": "ice",
+      "width": 3,
+      "at": "ch01_6:Licht",
+      "dur": 0.6,
+      "grow": true
+     },
+     {
+      "tag": "line",
+      "x1": 200,
+      "y1": 610,
+      "x2": 1478,
+      "y2": 610,
+      "color": "ice",
+      "width": 3,
+      "at": "ch01_6:Licht",
+      "dur": 0.6,
+      "grow": true
+     },
+     {
+      "tag": "line",
+      "x1": 1478,
+      "y1": 470,
+      "x2": 700,
+      "y2": 540,
+      "color": "ice",
+      "width": 3,
+      "at": "ch01_6:Mitte",
+      "dur": 0.7,
+      "grow": true
+     },
+     {
+      "tag": "line",
+      "x1": 1478,
+      "y1": 610,
+      "x2": 700,
+      "y2": 540,
+      "color": "ice",
+      "width": 3,
+      "at": "ch01_6:Mitte",
+      "dur": 0.7,
+      "grow": true
+     },
+     {
+      "tag": "line",
+      "x1": 200,
+      "y1": 280,
+      "x2": 1540,
+      "y2": 280,
+      "color": "red",
+      "width": 3,
+      "at": "ch01_6:Rand",
+      "dur": 0.6,
+      "grow": true
+     },
+     {
+      "tag": "line",
+      "x1": 200,
+      "y1": 800,
+      "x2": 1540,
+      "y2": 800,
+      "color": "red",
+      "width": 3,
+      "at": "ch01_6:Rand",
+      "dur": 0.6,
+      "grow": true
+     },
+     {
+      "tag": "line",
+      "x1": 1540,
+      "y1": 280,
+      "x2": 860,
+      "y2": 540,
+      "color": "red",
+      "width": 3,
+      "at": "ch01_6:anderen",
+      "dur": 0.7,
+      "grow": true
+     },
+     {
+      "tag": "line",
+      "x1": 1540,
+      "y1": 800,
+      "x2": 860,
+      "y2": 540,
+      "color": "red",
+      "width": 3,
+      "at": "ch01_6:anderen",
+      "dur": 0.7,
+      "grow": true
+     },
+     {
+      "tag": "circle",
+      "x": 700,
+      "y": 540,
+      "r": 10,
+      "color": "ice",
+      "width": 3,
+      "at": "ch01_6:Mitte+0.6",
+      "dur": 0.6,
+      "fill": "rgba(143,211,255,0.9)"
+     },
+     {
+      "tag": "circle",
+      "x": 860,
+      "y": 540,
+      "r": 10,
+      "color": "red",
+      "width": 3,
+      "at": "ch01_6:anderen+0.6",
+      "dur": 0.6,
+      "fill": "rgba(255,90,79,0.9)"
+     },
+     {
+      "tag": "text",
+      "x": 700,
+      "y": 420,
+      "text": "Soll 70 %",
+      "color": "ice",
+      "size": 52,
+      "at": "ch01_6:70",
+      "dur": 0.6,
+      "anchor": "middle",
+      "font": "sans"
+     },
+     {
+      "tag": "text",
+      "x": 860,
+      "y": 700,
+      "text": "Ist 15 %",
+      "color": "red",
+      "size": 52,
+      "at": "ch01_6:15",
+      "dur": 0.6,
+      "anchor": "middle",
+      "font": "sans"
+     },
+     {
+      "tag": "circle",
+      "x": 780,
+      "y": 540,
+      "r": 90,
+      "color": "white",
+      "width": 2,
+      "at": "ch01_6:Rest",
+      "dur": 0.6,
+      "fill": "rgba(233,238,245,0.12)"
+     },
+     {
+      "tag": "circle",
+      "x": 780,
+      "y": 540,
+      "r": 160,
+      "color": "white",
+      "width": 2,
+      "at": "ch01_6:Lichthof",
+      "dur": 0.6,
+      "fill": "rgba(233,238,245,0.06)"
+     }
+    ]
+   },
+   "illus_reason": "Strahlengang der sphärischen Aberration ist nicht filmbar; schematische Zeichnung (Spiegel, Strahlen aus Mitte und Rand, zwei Brennpunkte, Lichthof) nach facts F01, F13."
+  },
+  {
+   "id": "s040",
+   "at": "ch01_7",
+   "kind": "clip",
+   "src": "F06",
+   "in": 2200.15,
+   "year": 1990
+  },
+  {
+   "id": "s041",
+   "at": "ch01_7+5.50",
+   "kind": "clip",
+   "src": "F06",
+   "in": 2206.0,
+   "year": 1990
+  },
+  {
+   "id": "s042",
+   "at": "ch02_1",
+   "kind": "still",
+   "src": "F24",
+   "motion": "in",
+   "year": 1981
+  },
+  {
+   "id": "s043",
+   "at": "ch02_1+5.50",
+   "kind": "clip",
+   "src": "F06",
+   "in": 1305.28,
+   "year": 1990
+  },
+  {
+   "id": "s044",
+   "at": "ch02_1+11.00",
+   "kind": "clip",
+   "src": "F06",
+   "in": 1311.49,
+   "year": 1990
+  },
+  {
+   "id": "s045",
+   "at": "ch02_1+16.50",
+   "kind": "clip",
+   "src": "F06",
+   "in": 1318.58,
+   "year": 1990
+  },
+  {
+   "id": "s046",
+   "at": "ch02_2",
+   "kind": "illus",
+   "year": 1990,
+   "illus": {
+    "method": "a",
+    "camera": {
+     "from": {
+      "s": 1.15,
+      "tilt": 8,
+      "x": 0,
+      "y": 0
+     },
+     "to": {
+      "s": 1.0,
+      "tilt": 4,
+      "x": 0,
+      "y": 0
+     }
+    },
+    "items": [
+     {
+      "tag": "rect",
+      "x": 760,
+      "y": 500,
+      "w": 820,
+      "h": 30,
+      "color": "white",
+      "width": 4,
+      "at": "ch02_2:Zusammenbau",
+      "dur": 0.6
+     },
+     {
+      "tag": "rect",
+      "x": 1560,
+      "y": 470,
+      "w": 90,
+      "h": 90,
+      "color": "white",
+      "width": 4,
+      "at": "ch02_2:Messstange",
+      "dur": 0.6,
+      "fill": "rgba(5,8,15,1)"
+     },
+     {
+      "tag": "line",
+      "x1": 240,
+      "y1": 515,
+      "x2": 1580,
+      "y2": 515,
+      "color": "red",
+      "width": 4,
+      "at": "ch02_2:Laser",
+      "dur": 1.0,
+      "grow": true
+     },
+     {
+      "tag": "line",
+      "x1": 1580,
+      "y1": 515,
+      "x2": 1680,
+      "y2": 515,
+      "color": "ice",
+      "width": 3,
+      "at": "ch02_2:Ende",
+      "dur": 0.5,
+      "dashed": true,
+      "grow": true
+     },
+     {
+      "tag": "circle",
+      "x": 1588,
+      "y": 500,
+      "r": 9,
+      "color": "red",
+      "width": 3,
+      "at": "ch02_2:abgeplatzt",
+      "dur": 0.6,
+      "fill": "rgba(255,90,79,1)"
+     },
+     {
+      "tag": "circle",
+      "x": 520,
+      "y": 515,
+      "r": 40,
+      "color": "ice",
+      "width": 4,
+      "at": "ch02_2:Linse",
+      "dur": 0.6
+     },
+     {
+      "tag": "line",
+      "x1": 520,
+      "y1": 600,
+      "x2": 600,
+      "y2": 600,
+      "color": "red",
+      "width": 6,
+      "at": "ch02_2:Linse#2",
+      "dur": 0.6,
+      "grow": true
+     },
+     {
+      "tag": "text",
+      "x": 560,
+      "y": 680,
+      "text": "1,3 mm",
+      "color": "red",
+      "size": 56,
+      "at": "ch02_2:1,3",
+      "dur": 0.6,
+      "anchor": "middle",
+      "font": "sans"
+     },
+     {
+      "tag": "rect",
+      "x": 470,
+      "y": 400,
+      "w": 20,
+      "h": 40,
+      "color": "white",
+      "width": 3,
+      "at": "ch02_2:Unterlegscheiben",
+      "dur": 0.6
+     },
+     {
+      "tag": "rect",
+      "x": 500,
+      "y": 400,
+      "w": 20,
+      "h": 40,
+      "color": "white",
+      "width": 3,
+      "at": "ch02_2:Unterlegscheiben+0.2",
+      "dur": 0.6
+     },
+     {
+      "tag": "rect",
+      "x": 530,
+      "y": 400,
+      "w": 20,
+      "h": 40,
+      "color": "white",
+      "width": 3,
+      "at": "ch02_2:Unterlegscheiben+0.4",
+      "dur": 0.6
+     }
+    ]
+   },
+   "illus_reason": "Vom Reflective Null Corrector und der abgeplatzten Farbe gibt es keine freie Aufnahme; Ablauf nach dem Allen-Bericht schematisch nachgezeichnet (facts F02, F03)."
+  },
+  {
+   "id": "s047",
+   "at": "ch02_2+26.00",
+   "kind": "clip",
+   "src": "F14",
+   "in": 175.15,
+   "year": 1990
+  },
+  {
+   "id": "s048",
+   "at": "ch02_3",
+   "kind": "still",
+   "src": "F23",
+   "motion": "none",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.0
+   },
+   "year": 1981
+  },
+  {
+   "id": "s049",
+   "at": "ch02_3+5.50",
+   "kind": "clip",
+   "src": "F06",
+   "in": 1325.67,
+   "year": 1990
+  },
+  {
+   "id": "s050",
+   "at": "ch02_4",
+   "kind": "clip",
+   "src": "F06",
+   "in": 1332.61,
+   "year": 1990
+  },
+  {
+   "id": "s051",
+   "at": "ch02_4+5.50",
+   "kind": "clip",
+   "src": "F06",
+   "in": 1339.24,
+   "year": 1990
+  },
+  {
+   "id": "s052",
+   "at": "ch02_4+11.00",
+   "kind": "clip",
+   "src": "F06",
+   "in": 1345.87,
+   "year": 1990
+  },
+  {
+   "id": "s053",
+   "at": "ch02_4+16.50",
+   "kind": "clip",
+   "src": "F06",
+   "in": 1352.51,
+   "year": 1990
+  },
+  {
+   "id": "s054",
+   "at": "ch02_5",
+   "kind": "illus",
+   "year": 1990,
+   "illus": {
+    "method": "a",
+    "camera": {
+     "from": {
+      "s": 1.08,
+      "tilt": 5
+     },
+     "to": {
+      "s": 1.0,
+      "tilt": 2
+     }
+    },
+    "items": [
+     {
+      "tag": "path",
+      "d": "M220,420 Q560,640 900,420",
+      "color": "white",
+      "width": 7,
+      "at": "ch02_5:Bittere",
+      "dur": 0.9,
+      "grow": true
+     },
+     {
+      "tag": "path",
+      "d": "M800,474 Q870,450 900,436",
+      "color": "red",
+      "width": 6,
+      "at": "ch02_5:Bittere+0.6",
+      "dur": 0.5,
+      "grow": true
+     },
+     {
+      "tag": "text",
+      "x": 560,
+      "y": 760,
+      "text": "Perkin-Elmer",
+      "color": "red",
+      "size": 54,
+      "at": "ch02_5:Bittere+0.8",
+      "dur": 0.6,
+      "anchor": "middle",
+      "font": "sans"
+     },
+     {
+      "tag": "path",
+      "d": "M1020,420 Q1360,640 1700,420",
+      "color": "white",
+      "width": 7,
+      "at": "ch02_5:Kodak",
+      "dur": 0.9,
+      "grow": true
+     },
+     {
+      "tag": "path",
+      "d": "M1600,474 Q1660,440 1700,420",
+      "color": "ice",
+      "width": 6,
+      "at": "ch02_5:richtige",
+      "dur": 0.5,
+      "grow": true
+     },
+     {
+      "tag": "text",
+      "x": 1360,
+      "y": 760,
+      "text": "Kodak",
+      "color": "ice",
+      "size": 54,
+      "at": "ch02_5:Kodak+0.4",
+      "dur": 0.6,
+      "anchor": "middle",
+      "font": "sans"
+     }
+    ]
+   },
+   "illus_reason": "Kein freies Foto des Kodak-Ersatzspiegels (Smithsonian-Aufnahmen nicht gemeinfrei); Vergleich als Profilzeichnung (facts F07)."
+  },
+  {
+   "id": "s055",
+   "at": "ch03_1",
+   "kind": "clip",
+   "src": "F06",
+   "in": 2211.85,
+   "year": 1990
+  },
+  {
+   "id": "s056",
+   "at": "ch03_1+3.64",
+   "kind": "clip",
+   "src": "F06",
+   "in": 2215.79,
+   "year": 1990
+  },
+  {
+   "id": "s057",
+   "at": "ch03_1+9.14",
+   "kind": "clip",
+   "src": "F06",
+   "in": 2223.03,
+   "year": 1990
+  },
+  {
+   "id": "s058",
+   "at": "ch03_1+14.64",
+   "kind": "clip",
+   "src": "F06",
+   "in": 1562.57,
+   "year": 1990
+  },
+  {
+   "id": "s059",
+   "at": "ch03_1+19.91",
+   "kind": "clip",
+   "src": "F06",
+   "in": 1568.14,
+   "year": 1990
+  },
+  {
+   "id": "s060",
+   "at": "ch03_2",
+   "kind": "clip",
+   "src": "F15",
+   "in": 723.78,
+   "year": 1993
+  },
+  {
+   "id": "s061",
+   "at": "ch03_2+5.50",
+   "kind": "clip",
+   "src": "F15",
+   "in": 731.12,
+   "year": 1993
+  },
+  {
+   "id": "s062",
+   "at": "ch03_2+11.00",
+   "kind": "clip",
+   "src": "F15",
+   "in": 738.46,
+   "year": 1993
+  },
+  {
+   "id": "s063",
+   "at": "ch03_2+16.50",
+   "kind": "clip",
+   "src": "F15",
+   "in": 745.79,
+   "year": 1993
+  },
+  {
+   "id": "s064",
+   "at": "ch03_2+22.00",
+   "kind": "clip",
+   "src": "F15",
+   "in": 753.13,
+   "year": 1993
+  },
+  {
+   "id": "s065",
+   "at": "ch03_3",
+   "kind": "clip",
+   "src": "F13",
+   "in": 263.39,
+   "year": 1993
+  },
+  {
+   "id": "s066",
+   "at": "ch03_3+5.32",
+   "kind": "clip",
+   "src": "F13",
+   "in": 269.01,
+   "year": 1993
+  },
+  {
+   "id": "s067",
+   "at": "ch03_3+10.11",
+   "kind": "clip",
+   "src": "F13",
+   "in": 274.1,
+   "year": 1993
+  },
+  {
+   "id": "s068",
+   "at": "ch03_3+14.90",
+   "kind": "clip",
+   "src": "F13",
+   "in": 279.19,
+   "year": 1993
+  },
+  {
+   "id": "s069",
+   "at": "ch04_1",
+   "kind": "illus",
+   "year": 1990,
+   "illus": {
+    "method": "a",
+    "camera": {
+     "from": {
+      "s": 1.1,
+      "tilt": 5
+     },
+     "to": {
+      "s": 1.0,
+      "tilt": 2
+     }
+    },
+    "items": [
+     {
+      "tag": "circle",
+      "x": 400,
+      "y": 540,
+      "r": 18,
+      "color": "white",
+      "width": 3,
+      "at": "ch04_1:Zuerst",
+      "dur": 0.6,
+      "fill": "rgba(233,238,245,0.9)"
+     },
+     {
+      "tag": "circle",
+      "x": 400,
+      "y": 540,
+      "r": 80,
+      "color": "white",
+      "width": 2,
+      "at": "ch04_1:Zuerst+0.3",
+      "dur": 0.6,
+      "fill": "rgba(233,238,245,0.15)"
+     },
+     {
+      "tag": "circle",
+      "x": 400,
+      "y": 540,
+      "r": 150,
+      "color": "white",
+      "width": 2,
+      "at": "ch04_1:Zuerst+0.6",
+      "dur": 0.6,
+      "fill": "rgba(233,238,245,0.07)"
+     },
+     {
+      "tag": "line",
+      "x1": 600,
+      "y1": 540,
+      "x2": 860,
+      "y2": 540,
+      "color": "ice",
+      "width": 4,
+      "at": "ch04_1:Sternaufnahmen",
+      "dur": 0.6,
+      "grow": true
+     },
+     {
+      "tag": "path",
+      "d": "M900,360 Q1150,560 1400,360",
+      "color": "white",
+      "width": 6,
+      "at": "ch04_1:zurück",
+      "dur": 0.8,
+      "grow": true
+     },
+     {
+      "tag": "path",
+      "d": "M1320,410 Q1370,390 1400,378",
+      "color": "red",
+      "width": 6,
+      "at": "ch04_1:zurück+0.5",
+      "dur": 0.5,
+      "grow": true
+     },
+     {
+      "tag": "rect",
+      "x": 1180,
+      "y": 760,
+      "w": 220,
+      "h": 80,
+      "color": "ice",
+      "width": 4,
+      "at": "ch04_1:Messgerät",
+      "dur": 0.6
+     },
+     {
+      "tag": "text",
+      "x": 1150,
+      "y": 300,
+      "text": "2,2 µm",
+      "color": "red",
+      "size": 56,
+      "at": "ch04_1:selben",
+      "dur": 0.6,
+      "anchor": "middle",
+      "font": "sans"
+     }
+    ]
+   },
+   "illus_reason": "Die Rückrechnung des Fehlers aus Sternaufnahmen ist ein Rechenweg ohne Bild; schematisch: unscharfer Stern → Spiegelprofil → gleicher Wert wie das Messgerät (facts F24)."
+  },
+  {
+   "id": "s070",
+   "at": "ch04_1+20.00",
+   "kind": "clip",
+   "src": "F06",
+   "in": 1365.77,
+   "year": 1990
+  },
+  {
+   "id": "s071",
+   "at": "ch04_2",
+   "kind": "clip",
+   "src": "F13",
+   "in": 761.9,
+   "year": 1993
+  },
+  {
+   "id": "s072",
+   "at": "ch04_2+5.21",
+   "kind": "clip",
+   "src": "F13",
+   "in": 767.41,
+   "year": 1993
+  },
+  {
+   "id": "s073",
+   "at": "ch04_2+10.41",
+   "kind": "clip",
+   "src": "F13",
+   "in": 772.91,
+   "year": 1993
+  },
+  {
+   "id": "s074",
+   "at": "ch04_3",
+   "kind": "illus",
+   "year": 1990,
+   "illus": {
+    "method": "a",
+    "camera": {
+     "from": {
+      "s": 1.12,
+      "tilt": 8
+     },
+     "to": {
+      "s": 1.0,
+      "tilt": 4
+     }
+    },
+    "items": [
+     {
+      "tag": "rect",
+      "x": 300,
+      "y": 400,
+      "w": 1000,
+      "h": 280,
+      "color": "white",
+      "width": 5,
+      "at": "ch04_3:Instrumente",
+      "dur": 0.6
+     },
+     {
+      "tag": "path",
+      "d": "M1290,410 Q1250,540 1290,670",
+      "color": "white",
+      "width": 6,
+      "at": "ch04_3:Instrumente+0.3",
+      "dur": 0.6,
+      "grow": true
+     },
+     {
+      "tag": "rect",
+      "x": 1320,
+      "y": 410,
+      "w": 120,
+      "h": 80,
+      "color": "white",
+      "width": 3,
+      "at": "ch04_3:schwieriger",
+      "dur": 0.6
+     },
+     {
+      "tag": "rect",
+      "x": 1320,
+      "y": 500,
+      "w": 120,
+      "h": 80,
+      "color": "red",
+      "width": 4,
+      "at": "ch04_3:Kamera",
+      "dur": 0.6
+     },
+     {
+      "tag": "rect",
+      "x": 1320,
+      "y": 590,
+      "w": 120,
+      "h": 80,
+      "color": "white",
+      "width": 3,
+      "at": "ch04_3:schwieriger+0.3",
+      "dur": 0.6
+     },
+     {
+      "tag": "text",
+      "x": 1380,
+      "y": 760,
+      "text": "FOC · Dornier",
+      "color": "red",
+      "size": 48,
+      "at": "ch04_3:Dornier",
+      "dur": 0.6,
+      "anchor": "middle",
+      "font": "sans"
+     },
+     {
+      "tag": "line",
+      "x1": 500,
+      "y1": 360,
+      "x2": 500,
+      "y2": 400,
+      "color": "ice",
+      "width": 4,
+      "at": "ch04_3:Teleskoprohr",
+      "dur": 0.4,
+      "grow": true
+     },
+     {
+      "tag": "line",
+      "x1": 500,
+      "y1": 720,
+      "x2": 500,
+      "y2": 680,
+      "color": "ice",
+      "width": 4,
+      "at": "ch04_3:Teleskoprohr",
+      "dur": 0.4,
+      "grow": true
+     }
+    ]
+   },
+   "illus_reason": "Innenaufbau von Hubble mit den achsialen Instrumenten ist nicht filmbar; Schnittzeichnung, die europäische Kamera (FOC, Dornier) markiert (facts F26, F27)."
+  },
+  {
+   "id": "s075",
+   "at": "ch04_3+12.00",
+   "kind": "clip",
+   "src": "F06",
+   "in": 2160.15,
+   "year": 1990
+  },
+  {
+   "id": "s076",
+   "at": "ch04_4",
+   "kind": "illus",
+   "year": 1990,
+   "illus": {
+    "method": "a",
+    "camera": {
+     "from": {
+      "s": 1.1,
+      "tilt": 6
+     },
+     "to": {
+      "s": 1.0,
+      "tilt": 3
+     }
+    },
+    "items": [
+     {
+      "tag": "line",
+      "x1": 760,
+      "y1": 220,
+      "x2": 760,
+      "y2": 860,
+      "color": "white",
+      "width": 6,
+      "at": "ch04_4:Dann",
+      "dur": 1.2,
+      "grow": true
+     },
+     {
+      "tag": "rect",
+      "x": 730,
+      "y": 700,
+      "w": 60,
+      "h": 40,
+      "color": "ice",
+      "width": 4,
+      "at": "ch04_4:Dusche",
+      "dur": 0.6
+     },
+     {
+      "tag": "rect",
+      "x": 730,
+      "y": 330,
+      "w": 60,
+      "h": 40,
+      "color": "ice",
+      "width": 4,
+      "at": "ch04_4:hochschieben",
+      "dur": 0.6
+     },
+     {
+      "tag": "line",
+      "x1": 790,
+      "y1": 350,
+      "x2": 900,
+      "y2": 300,
+      "color": "ice",
+      "width": 5,
+      "at": "ch04_4:kippen",
+      "dur": 0.5,
+      "grow": true
+     },
+     {
+      "tag": "line",
+      "x1": 790,
+      "y1": 350,
+      "x2": 790,
+      "y2": 260,
+      "color": "ice",
+      "width": 5,
+      "at": "ch04_4:klappen",
+      "dur": 0.5,
+      "grow": true
+     },
+     {
+      "tag": "line",
+      "x1": 1200,
+      "y1": 600,
+      "x2": 1380,
+      "y2": 480,
+      "color": "white",
+      "width": 5,
+      "at": "ch04_4:klappen+1.5",
+      "dur": 0.6,
+      "grow": true
+     },
+     {
+      "tag": "circle",
+      "x": 1390,
+      "y": 470,
+      "r": 18,
+      "color": "ice",
+      "width": 3,
+      "at": "ch04_4:klappen+1.8",
+      "dur": 0.6,
+      "fill": "rgba(143,211,255,0.8)"
+     },
+     {
+      "tag": "line",
+      "x1": 1200,
+      "y1": 600,
+      "x2": 1380,
+      "y2": 720,
+      "color": "white",
+      "width": 5,
+      "at": "ch04_4:klappen+2.1",
+      "dur": 0.6,
+      "grow": true
+     },
+     {
+      "tag": "circle",
+      "x": 1390,
+      "y": 730,
+      "r": 18,
+      "color": "ice",
+      "width": 3,
+      "at": "ch04_4:klappen+2.4",
+      "dur": 0.6,
+      "fill": "rgba(143,211,255,0.8)"
+     }
+    ]
+   },
+   "illus_reason": "Von der Idee unter der Dusche gibt es kein Bild; Zeichnung des verschiebbaren Duschkopfs und des daraus abgeleiteten Klapparm-Prinzips (facts F28, F29)."
+  },
+  {
+   "id": "s077",
+   "at": "ch04_5",
+   "kind": "clip",
+   "src": "F13",
+   "in": 2259.56,
+   "year": 1993
+  },
+  {
+   "id": "s078",
+   "at": "ch04_5+5.50",
+   "kind": "clip",
+   "src": "F13",
+   "in": 2266.77,
+   "year": 1993
+  },
+  {
+   "id": "s079",
+   "at": "ch04_5+11.00",
+   "kind": "clip",
+   "src": "F13",
+   "in": 2274.45,
+   "year": 1993
+  },
+  {
+   "id": "s080",
+   "at": "ch04_6",
+   "kind": "clip",
+   "src": "F13",
+   "in": 459.98,
+   "year": 1993
+  },
+  {
+   "id": "s081",
+   "at": "ch04_6+5.50",
+   "kind": "clip",
+   "src": "F13",
+   "in": 467.49,
+   "year": 1993
+  },
+  {
+   "id": "s082",
+   "at": "ch04_6+11.00",
+   "kind": "clip",
+   "src": "F13",
+   "in": 475.01,
+   "year": 1993
+  },
+  {
+   "id": "s083",
+   "at": "ch04_6+16.50",
+   "kind": "clip",
+   "src": "F13",
+   "in": 489.22,
+   "year": 1993
+  },
+  {
+   "id": "s084",
+   "at": "ch04_7",
+   "kind": "clip",
+   "src": "F13",
+   "in": 365.5,
+   "year": 1993
+  },
+  {
+   "id": "s085",
+   "at": "ch04_7+5.50",
+   "kind": "clip",
+   "src": "F13",
+   "in": 372.21,
+   "year": 1993
+  },
+  {
+   "id": "s086",
+   "at": "ch04_7+11.00",
+   "kind": "clip",
+   "src": "F13",
+   "in": 379.75,
+   "year": 1993
+  },
+  {
+   "id": "s087",
+   "at": "ch05_1",
+   "kind": "clip",
+   "src": "F12",
+   "in": 1512.18,
+   "year": 1993
+  },
+  {
+   "id": "s088",
+   "at": "ch05_1+5.50",
+   "kind": "clip",
+   "src": "F12",
+   "in": 1519.29,
+   "year": 1993
+  },
+  {
+   "id": "s089",
+   "at": "ch05_1+11.00",
+   "kind": "clip",
+   "src": "F12",
+   "in": 1526.41,
+   "year": 1993
+  },
+  {
+   "id": "s090",
+   "at": "ch05_1+16.10",
+   "kind": "clip",
+   "src": "F12",
+   "in": 1533.52,
+   "year": 1993
+  },
+  {
+   "id": "s091",
+   "at": "ch05_2",
+   "kind": "clip",
+   "src": "F12",
+   "in": 511.24,
+   "year": 1993
+  },
+  {
+   "id": "s092",
+   "at": "ch05_2+5.50",
+   "kind": "clip",
+   "src": "F12",
+   "in": 519.19,
+   "year": 1993
+  },
+  {
+   "id": "s093",
+   "at": "ch05_2+11.00",
+   "kind": "clip",
+   "src": "F12",
+   "in": 527.14,
+   "year": 1993
+  },
+  {
+   "id": "s094",
+   "at": "ch05_2+16.50",
+   "kind": "clip",
+   "src": "F12",
+   "in": 535.09,
+   "year": 1993
+  },
+  {
+   "id": "s095",
+   "at": "ch05_2+22.00",
+   "kind": "clip",
+   "src": "F12",
+   "in": 543.04,
+   "year": 1993
+  },
+  {
+   "id": "s096",
+   "at": "ch05_2+27.50",
+   "kind": "clip",
+   "src": "F12",
+   "in": 550.99,
+   "year": 1993
+  },
+  {
+   "id": "s097",
+   "at": "ch05_2+33.00",
+   "kind": "clip",
+   "src": "F12",
+   "in": 558.94,
+   "year": 1993
+  },
+  {
+   "id": "s098",
+   "at": "ch05_3",
+   "kind": "clip",
+   "src": "F15",
+   "in": 1339.15,
+   "year": 1993
+  },
+  {
+   "id": "s099",
+   "at": "ch05_3+5.50",
+   "kind": "clip",
+   "src": "F09",
+   "in": 908.7,
+   "year": 1993
+  },
+  {
+   "id": "s100",
+   "at": "ch05_3+11.00",
+   "kind": "clip",
+   "src": "F09",
+   "in": 915.22,
+   "year": 1993
+  },
+  {
+   "id": "s101",
+   "at": "o02",
+   "kind": "clip",
+   "src": "F15",
+   "in": 324.4,
+   "year": 1993,
+   "speaker_shot": true
+  },
+  {
+   "id": "s102",
+   "at": "o02+2.64",
+   "kind": "clip",
+   "src": "F15",
+   "in": 327.09,
+   "year": 1993,
+   "speaker_shot": true
+  },
+  {
+   "id": "s103",
+   "at": "ch05_4",
+   "kind": "clip",
+   "src": "F09",
+   "in": 934.79,
+   "year": 1993
+  },
+  {
+   "id": "s104",
+   "at": "ch05_4+4.88",
+   "kind": "clip",
+   "src": "F09",
+   "in": 939.97,
+   "year": 1993
+  },
+  {
+   "id": "s105",
+   "at": "ch06_1",
+   "kind": "clip",
+   "src": "F05",
+   "in": 31.86,
+   "year": 1993
+  },
+  {
+   "id": "s106",
+   "at": "ch06_1+5.50",
+   "kind": "clip",
+   "src": "F05",
+   "in": 38.64,
+   "year": 1993
+  },
+  {
+   "id": "s107",
+   "at": "ch06_1+11.00",
+   "kind": "clip",
+   "src": "F09",
+   "in": 1266.79,
+   "year": 1993
+  },
+  {
+   "id": "s108",
+   "at": "ch06_2",
+   "kind": "clip",
+   "src": "F09",
+   "in": 540.15,
+   "year": 1993
+  },
+  {
+   "id": "s109",
+   "at": "ch06_2+5.50",
+   "kind": "clip",
+   "src": "F09",
+   "in": 547.65,
+   "year": 1993
+  },
+  {
+   "id": "s110",
+   "at": "ch06_2+11.00",
+   "kind": "clip",
+   "src": "F09",
+   "in": 555.15,
+   "year": 1993
+  },
+  {
+   "id": "s111",
+   "at": "ch06_2+16.50",
+   "kind": "clip",
+   "src": "F09",
+   "in": 562.65,
+   "year": 1993
+  },
+  {
+   "id": "s112",
+   "at": "ch06_3",
+   "kind": "clip",
+   "src": "F05",
+   "in": 185.39,
+   "year": 1993
+  },
+  {
+   "id": "s113",
+   "at": "ch06_3+5.50",
+   "kind": "clip",
+   "src": "F05",
+   "in": 45.41,
+   "year": 1993
+  },
+  {
+   "id": "s114",
+   "at": "ch06_3+9.91",
+   "kind": "clip",
+   "src": "F05",
+   "in": 59.16,
+   "year": 1993
+  },
+  {
+   "id": "s115",
+   "at": "ch06_3+13.85",
+   "kind": "clip",
+   "src": "F05",
+   "in": 63.4,
+   "year": 1993
+  },
+  {
+   "id": "s116",
+   "at": "ch06_3+19.35",
+   "kind": "clip",
+   "src": "F09",
+   "in": 1273.52,
+   "year": 1993
+  },
+  {
+   "id": "s117",
+   "at": "ch06_3+24.85",
+   "kind": "clip",
+   "src": "F09",
+   "in": 1280.25,
+   "year": 1993
+  },
+  {
+   "id": "s118",
+   "at": "ch06_4",
+   "kind": "clip",
+   "src": "F10",
+   "in": 1120.04,
+   "year": 1993
+  },
+  {
+   "id": "s119",
+   "at": "ch06_4+5.50",
+   "kind": "clip",
+   "src": "F10",
+   "in": 1127.49,
+   "year": 1993
+  },
+  {
+   "id": "s120",
+   "at": "ch06_4+11.00",
+   "kind": "clip",
+   "src": "F10",
+   "in": 1157.31,
+   "year": 1993
+  },
+  {
+   "id": "s121",
+   "at": "ch06_4+16.50",
+   "kind": "clip",
+   "src": "F10",
+   "in": 1164.81,
+   "year": 1993
+  },
+  {
+   "id": "s122",
+   "at": "ch06_5",
+   "kind": "clip",
+   "src": "F05",
+   "in": 82.14,
+   "year": 1993
+  },
+  {
+   "id": "s123",
+   "at": "ch06_5+5.50",
+   "kind": "clip",
+   "src": "F05",
+   "in": 88.8,
+   "year": 1993
+  },
+  {
+   "id": "s124",
+   "at": "ch06_5+11.00",
+   "kind": "clip",
+   "src": "F05",
+   "in": 102.72,
+   "year": 1993
+  },
+  {
+   "id": "s125",
+   "at": "ch06_5+16.50",
+   "kind": "clip",
+   "src": "F05",
+   "in": 109.12,
+   "year": 1993
+  },
+  {
+   "id": "s126",
+   "at": "ch06_6",
+   "kind": "clip",
+   "src": "F11",
+   "in": 49.16,
+   "year": 1993
+  },
+  {
+   "id": "s127",
+   "at": "ch06_6+5.50",
+   "kind": "clip",
+   "src": "F11",
+   "in": 56.52,
+   "year": 1993
+  },
+  {
+   "id": "s128",
+   "at": "ch06_6+11.00",
+   "kind": "clip",
+   "src": "F11",
+   "in": 78.61,
+   "year": 1993
+  },
+  {
+   "id": "s129",
+   "at": "ch06_6+16.50",
+   "kind": "clip",
+   "src": "F11",
+   "in": 85.97,
+   "year": 1993
+  },
+  {
+   "id": "s130",
+   "at": "ch06_6+22.00",
+   "kind": "clip",
+   "src": "F11",
+   "in": 93.34,
+   "year": 1993
+  },
+  {
+   "id": "s131",
+   "at": "ch06_6+27.50",
+   "kind": "clip",
+   "src": "F11",
+   "in": 100.7,
+   "year": 1993
+  },
+  {
+   "id": "s132",
+   "at": "ch06_7",
+   "kind": "clip",
+   "src": "F09",
+   "in": 1286.98,
+   "year": 1993
+  },
+  {
+   "id": "s133",
+   "at": "ch07_1",
+   "kind": "clip",
+   "src": "F07",
+   "in": 112.71,
+   "year": 1994
+  },
+  {
+   "id": "s134",
+   "at": "ch07_1+5.50",
+   "kind": "clip",
+   "src": "F07",
+   "in": 119.62,
+   "year": 1994
+  },
+  {
+   "id": "s135",
+   "at": "ch07_1+11.00",
+   "kind": "clip",
+   "src": "F07",
+   "in": 126.52,
+   "year": 1994
+  },
+  {
+   "id": "s136",
+   "at": "ch07_1+13.50",
+   "kind": "clip",
+   "src": "F07",
+   "in": 130.89,
+   "year": 1994
+  },
+  {
+   "id": "s137",
+   "at": "ch07_2",
+   "kind": "still",
+   "src": "F20",
+   "motion": "in",
+   "year": 1994
+  },
+  {
+   "id": "s138",
+   "at": "ch07_2+5.50",
+   "kind": "clip",
+   "src": "F09",
+   "in": 1293.7,
+   "year": 1993
+  },
+  {
+   "id": "s139",
+   "at": "ch07_2+11.00",
+   "kind": "clip",
+   "src": "F09",
+   "in": 1300.43,
+   "year": 1993
+  },
+  {
+   "id": "s140",
+   "at": "ch07_2+16.50",
+   "kind": "clip",
+   "src": "F09",
+   "in": 1307.16,
+   "year": 1993
+  },
+  {
+   "id": "s141",
+   "at": "ch07_3",
+   "kind": "clip",
+   "src": "F09",
+   "in": 1324.98,
+   "year": 1993
+  },
+  {
+   "id": "s142",
+   "at": "ch07_3+5.50",
+   "kind": "clip",
+   "src": "F11",
+   "in": 36.49,
+   "year": 1993
+  },
+  {
+   "id": "s143",
+   "at": "o03",
+   "kind": "clip",
+   "src": "F08",
+   "in": 608.1,
+   "year": 1994,
+   "speaker_shot": true
+  },
+  {
+   "id": "s144",
+   "at": "o03+3.65",
+   "kind": "clip",
+   "src": "F08",
+   "in": 611.8,
+   "year": 1994,
+   "speaker_shot": true
+  },
+  {
+   "id": "s145",
+   "at": "o03+11.05",
+   "kind": "clip",
+   "src": "F08",
+   "in": 619.2,
+   "year": 1994,
+   "speaker_shot": true
+  },
+  {
+   "id": "s146",
+   "at": "ch07_4",
+   "kind": "still",
+   "src": "F30",
+   "motion": "in",
+   "year": 1995
+  },
+  {
+   "id": "s147",
+   "at": "ch07_4+5.50",
+   "kind": "still",
+   "src": "F31",
+   "motion": "in",
+   "year": 1995
+  },
+  {
+   "id": "s148",
+   "at": "ch07_4+11.00",
+   "kind": "still",
+   "src": "F32",
+   "motion": "in",
+   "year": 2009
+  },
+  {
+   "id": "s149",
+   "at": "ch07_4+16.50",
+   "kind": "clip",
+   "src": "F11",
+   "in": 108.06,
+   "year": 1993
+  },
+  {
+   "id": "s150",
+   "at": "ch07_4+22.00",
+   "kind": "clip",
+   "src": "F11",
+   "in": 115.42,
+   "year": 1993
+  },
+  {
+   "id": "s151",
+   "at": "ch08_1",
+   "kind": "clip",
+   "src": "F25",
+   "in": 0.15,
+   "year": 2026
+  },
+  {
+   "id": "s152",
+   "at": "ch08_1+5.50",
+   "kind": "clip",
+   "src": "F25",
+   "in": 7.48,
+   "year": 2026
+  },
+  {
+   "id": "s153",
+   "at": "ch08_1+11.00",
+   "kind": "clip",
+   "src": "F26",
+   "in": 7.15,
+   "year": 2026
+  },
+  {
+   "id": "s154",
+   "at": "ch08_1+16.47",
+   "kind": "clip",
+   "src": "F26",
+   "in": 12.92,
+   "year": 2026
+  },
+  {
+   "id": "s155",
+   "at": "ch08_1+20.22",
+   "kind": "clip",
+   "src": "F26",
+   "in": 16.97,
+   "year": 2026
+  },
+  {
+   "id": "s156",
+   "at": "ch08_1+22.70",
+   "kind": "clip",
+   "src": "F26",
+   "in": 21.02,
+   "year": 2026
+  },
+  {
+   "id": "s157",
+   "at": "ch08_2",
+   "kind": "illus",
+   "year": 2026,
+   "illus": {
+    "method": "a",
+    "camera": {
+     "from": {
+      "s": 1.1,
+      "tilt": 6
+     },
+     "to": {
+      "s": 1.0,
+      "tilt": 3
+     }
+    },
+    "items": [
+     {
+      "tag": "circle",
+      "x": 620,
+      "y": 520,
+      "r": 230,
+      "color": "white",
+      "width": 6,
+      "at": "ch08_2:Spiegel",
+      "dur": 0.6
+     },
+     {
+      "tag": "circle",
+      "x": 620,
+      "y": 520,
+      "r": 40,
+      "color": "white",
+      "width": 3,
+      "at": "ch08_2:Spiegel+0.3",
+      "dur": 0.6
+     },
+     {
+      "tag": "text",
+      "x": 620,
+      "y": 830,
+      "text": "Hubble 1990",
+      "color": "white",
+      "size": 52,
+      "at": "ch08_2:Hubble",
+      "dur": 0.6,
+      "anchor": "middle",
+      "font": "sans"
+     },
+     {
+      "tag": "circle",
+      "x": 1300,
+      "y": 520,
+      "r": 230,
+      "color": "ice",
+      "width": 6,
+      "at": "ch08_2:Hubble+0.6",
+      "dur": 0.6
+     },
+     {
+      "tag": "circle",
+      "x": 1300,
+      "y": 520,
+      "r": 40,
+      "color": "ice",
+      "width": 3,
+      "at": "ch08_2:Hubble+0.9",
+      "dur": 0.6
+     },
+     {
+      "tag": "text",
+      "x": 1300,
+      "y": 830,
+      "text": "Roman 2026",
+      "color": "ice",
+      "size": 52,
+      "at": "ch08_2:Hubble+0.9",
+      "dur": 0.6,
+      "anchor": "middle",
+      "font": "sans"
+     },
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 530,
+      "text": "2,4 m",
+      "color": "white",
+      "size": 56,
+      "at": "ch08_2:NRO",
+      "dur": 0.6,
+      "anchor": "middle",
+      "font": "sans"
+     }
+    ]
+   },
+   "illus_reason": "Größenvergleich der beiden 2,4-Meter-Spiegel als Grafik (facts F49, F53, F54); kein Foto zeigt beide Spiegel nebeneinander."
+  },
+  {
+   "id": "s158",
+   "at": "ch08_2+14.00",
+   "kind": "clip",
+   "src": "F26",
+   "in": 44.22,
+   "year": 2026
+  },
+  {
+   "id": "s159",
+   "at": "ch08_2+19.50",
+   "kind": "clip",
+   "src": "F26",
+   "in": 50.35,
+   "year": 2026
+  },
+  {
+   "id": "s160",
+   "at": "ch08_2+23.80",
+   "kind": "clip",
+   "src": "F26",
+   "in": 54.95,
+   "year": 2026
+  },
+  {
+   "id": "s161",
+   "at": "ch08_2+28.10",
+   "kind": "clip",
+   "src": "F26",
+   "in": 59.55,
+   "year": 2026
+  },
+  {
+   "id": "s162",
+   "at": "ch08_2+33.20",
+   "kind": "clip",
+   "src": "F26",
+   "in": 64.95,
+   "year": 2026
+  },
+  {
+   "id": "s163",
+   "at": "ch08_3",
+   "kind": "clip",
+   "src": "F26",
+   "in": 25.53,
+   "year": 2026
+  },
+  {
+   "id": "s164",
+   "at": "ch08_3+4.22",
+   "kind": "clip",
+   "src": "F26",
+   "in": 30.05,
+   "year": 2026
+  },
+  {
+   "id": "s165",
+   "at": "ch08_3+9.72",
+   "kind": "clip",
+   "src": "F26",
+   "in": 36.65,
+   "year": 2026
+  },
+  {
+   "id": "s166",
+   "at": "end+0.2",
+   "kind": "black",
+   "year": 2026
+  }
+ ],
  "cards": [],
  "quotes": [],
- "music": [],
+ "music": [
+  {
+   "file": "tension/dark-pulse-the-empty-moons-of-jupiter.mp3",
+   "from": "ch00_1-0.8",
+   "to": "ch01_1-1.0",
+   "gain_db": -20
+  },
+  {
+   "file": "neutral/bed-laniakea.mp3",
+   "from": "ch01_1-1.0",
+   "to": "ch02_1",
+   "gain_db": -23
+  },
+  {
+   "file": "mystery/space-ambient-event-horizon.mp3",
+   "from": "ch02_1",
+   "to": "ch03_1"
+  },
+  {
+   "file": "mystery/space-ambient-aether.mp3",
+   "from": "ch03_1",
+   "to": "ch04_4"
+  },
+  {
+   "file": "neutral/bed-icelandic-arpeggios.mp3",
+   "from": "ch04_4",
+   "to": "ch05_1",
+   "gain_db": -23
+  },
+  {
+   "file": "tension/slow-pulse-false-vacuum-decay.mp3",
+   "from": "ch05_1",
+   "to": "ch06_5"
+  },
+  {
+   "file": "hopeful/restrained-beyond.mp3",
+   "from": "ch06_5",
+   "to": "ch07_1"
+  },
+  {
+   "file": "calm/reflective-pulsar.mp3",
+   "from": "ch07_1",
+   "to": "ch08_1"
+  },
+  {
+   "file": "calm/reflective-natural-light.mp3",
+   "from": "ch08_1",
+   "to": "video_end",
+   "fade_out": 4.0
+  }
+ ],
  "sfx": [],
- "bed": []
+ "bed": [],
+ "otons": {
+  "o01": {
+   "speaker": true
+  },
+  "o02": {
+   "speaker": true
+  },
+  "o03": {
+   "speaker": true
+  }
+ }
 }
