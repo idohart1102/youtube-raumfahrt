@@ -26,7 +26,7 @@ X['ch01_6']={'year':1990,'max':14.7,'reason':'Strahlengang der sphärischen Aber
   C(700,540,10,I,'ch01_6:Mitte+0.6',3,'rgba(143,211,255,0.9)'), C(860,540,10,R,'ch01_6:anderen+0.6',3,'rgba(255,90,79,0.9)'),
   T(700,420,'Soll 70 %',I,'ch01_6:70',52), T(860,700,'Ist 15 %',R,'ch01_6:15',52),
   C(780,540,90,W,'ch01_6:Rest',2,'rgba(233,238,245,0.12)'), C(780,540,160,W,'ch01_6:Lichthof',2,'rgba(233,238,245,0.06)')]}}
-X['ch02_2']={'year':1990,'max':26.0,'after':'F14 2:55-4:45','reason':'Vom Reflective Null Corrector und der abgeplatzten Farbe gibt es keine freie Aufnahme; Ablauf nach dem Allen-Bericht schematisch nachgezeichnet (facts F02, F03).',
+X['ch02_2']={'year':1990,'max':15.0,'after':'F33 2:00-2:50; F33 9:30-10:20','reason':'Vom Reflective Null Corrector und der abgeplatzten Farbe gibt es keine freie Aufnahme; Ablauf nach dem Allen-Bericht schematisch nachgezeichnet (facts F02, F03).',
  'illus':{'method':'a','camera':{'from':{'s':1.15,'tilt':8,'x':0,'y':0},'to':{'s':1.0,'tilt':4,'x':0,'y':0}},'items':[
   Rc(760,500,820,30,W,'ch02_2:Zusammenbau',4),
   Rc(1560,470,90,90,W,'ch02_2:Messstange',4,'rgba(5,8,15,1)'),

@@ -67,7 +67,7 @@ def pool_from(refs):
     return out
 
 FALL = {
-    1990: 'F06 21:00-27:00; F06 30:00-33:00; F06 36:00-39:00',
+    1990: 'F33 2:00-2:50; F33 9:30-10:20; F06 21:00-27:00; F06 30:00-33:00; F06 36:00-39:00',
     1993: 'F09 14:00-15:45; F15 11:55-12:55; F05 0:40-1:10; F15 5:10-6:55; F09 21:00-22:30; F11 0:30-2:10',
     2026: 'F26 0:00-1:30',
 }
@@ -179,6 +179,16 @@ seg_start = {k: v['start'] for k, v in tl['segs'].items()}
 oton_start = {k: v['start'] for k, v in tl['otons'].items()}
 out = []
 SHOTMAP = {}
+CAPS = {('ch01_6', 'illus'): 'Licht vom Spiegelrand trifft neben dem Brennpunkt der Mitte',
+        ('ch02_2', 'illus'): 'Prüfgerät für Hubbles Hauptspiegel, Perkin-Elmer 1981',
+        ('ch04_2', 'F13'): 'Die neue Kamera WFPC2 im Reinraum, 1993',
+        ('ch04_5', 'F13'): 'COSTAR mit kleinen Spiegeln an ausklappbaren Armen',
+        ('ch07_2', 'F20'): 'Galaxie M100 vor und nach der Reparatur, 1993'}
+capdone = set()
+for s_ in scenes:
+    key = (s_['_seg'], 'illus' if s_['kind'] == 'illus' else s_.get('src'))
+    if key in CAPS and key not in capdone:
+        s_['caption'] = CAPS[key]; capdone.add(key)
 for i, s in enumerate(scenes):
     t = s.pop('_t'); seg = s.pop('_seg'); SHOTMAP[f's{i + 1:03d}'] = s.pop('_shot', None); s.pop('_len', None)
     if seg == 'END':
@@ -208,7 +218,36 @@ edl['music'] = [
     {'file': 'calm/reflective-pulsar.mp3', 'from': 'ch07_1', 'to': 'ch08_1'},
     {'file': 'calm/reflective-natural-light.mp3', 'from': 'ch08_1', 'to': 'video_end', 'fade_out': 4.0},
 ]
-edl['cards'] = []; edl['quotes'] = []; edl['sfx'] = []; edl['bed'] = []
+edl['cards'] = []; edl['quotes'] = []
+edl['sfx'] = [
+ {'name': 'whoosh', 'at': 'ch00_1:lässt', 'vol': 0.35},
+ {'name': 'subhit', 'at': 'ch00_2:2,2', 'vol': 0.45},
+ {'name': 'subhit', 'at': 'ch00_3:1,3', 'vol': 0.4},
+ {'name': 'whoosh', 'at': 'ch01_1', 'vol': 0.3},
+ {'name': 'subhit', 'at': 'ch01_1:hebt', 'vol': 0.5},
+ {'name': 'clunk', 'at': 'ch01_4:hebt', 'vol': 0.35},
+ {'name': 'clunk', 'at': 'ch01_4:Arm', 'vol': 0.35},
+ {'name': 'subhit', 'at': 'ch01_5:Schleier', 'vol': 0.4},
+ {'name': 'whoosh', 'at': 'ch02_1', 'vol': 0.3},
+ {'name': 'subhit', 'at': 'ch02_2:landete', 'vol': 0.45},
+ {'name': 'clunk', 'at': 'ch02_2:Unterlegscheiben', 'vol': 0.3},
+ {'name': 'whoosh', 'at': 'ch03_1', 'vol': 0.3},
+ {'name': 'whoosh', 'at': 'ch04_1', 'vol': 0.3},
+ {'name': 'clunk', 'at': 'ch04_4:klappen', 'vol': 0.3},
+ {'name': 'whoosh', 'at': 'ch05_1', 'vol': 0.3},
+ {'name': 'subhit', 'at': 'ch05_1:startet', 'vol': 0.55},
+ {'name': 'clunk', 'at': 'ch05_3:greift', 'vol': 0.4},
+ {'name': 'quindar_in', 'at': 'o02-0.30', 'vol': 0.25},
+ {'name': 'quindar_out', 'at': 'o02$+0.05', 'vol': 0.25},
+ {'name': 'whoosh', 'at': 'ch06_1', 'vol': 0.3},
+ {'name': 'clunk', 'at': 'ch06_2:Riegel', 'vol': 0.35},
+ {'name': 'whoosh', 'at': 'ch06_3:lässt', 'vol': 0.3},
+ {'name': 'clunk', 'at': 'ch06_5:schiebt', 'vol': 0.4},
+ {'name': 'whoosh', 'at': 'ch07_1', 'vol': 0.3},
+ {'name': 'subhit', 'at': 'ch07_1:Kein', 'vol': 0.45},
+ {'name': 'whoosh', 'at': 'ch08_1', 'vol': 0.3},
+]
+edl['bed'] = [{'name': 'static', 'from': 'o02-0.3', 'to': 'o02$'}]
 json.dump(edl, open(EP / 'edl.json', 'w'), ensure_ascii=False, indent=1)
 json.dump(SHOTMAP, open('/private/tmp/claude-501/shotmap.json', 'w'))
 print(len(out), 'cảnh;', sum(1 for s in out if s['kind'] == 'illus'), 'minh họa;', sum(1 for s in out if s['kind'] == 'still'), 'ảnh tĩnh')
