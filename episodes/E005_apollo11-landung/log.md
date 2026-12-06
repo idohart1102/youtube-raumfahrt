@@ -204,3 +204,4 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T23:11:39 dọn media bị loại [clip-bo] build/public/clips/s235.json (0.0 MB): cảnh s235 không còn trong kế hoạch
 - 2026-12-06T23:11:39 dọn media bị loại [clip-bo] build/public/clips/s235.mp4 (7.1 MB): cảnh s235 không còn trong kế hoạch
 - 2026-12-06T23:11:39 prune.py: đã dọn 2 file, giải phóng 0.01 GB
+- 2026-12-06T23:21:02 upgrade-core 96cd789b10eb → fd3a99e3980e: MrBeast quyết 2026-12-06: core 2009924 (id cảnh theo bản đã soi, sàn tính ảnh/tài liệu thật, thumbnail v5.4)

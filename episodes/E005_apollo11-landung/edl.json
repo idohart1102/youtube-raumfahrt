@@ -423,12 +423,12 @@
    "in": 19.27
   },
   {
+   "id": "s021",
    "at": "ch01_2",
-   "kind": "still",
-   "img": "I09",
-   "motion": "in",
    "year": 1969,
-   "id": "s021"
+   "kind": "still",
+   "img": "I01",
+   "motion": "in"
   },
   {
    "at": "ch01_2+4.50",
@@ -442,55 +442,13 @@
    "id": "s023",
    "at": "ch01_2+9.50",
    "year": 1969,
-   "kind": "illus",
-   "illus": {
-    "method": "b",
-    "camera": {
-     "from": {
-      "s": 1.0
-     },
-     "to": {
-      "s": 1.06
-     }
-    },
-    "layers": [
-     {
-      "img": "sab-mocr",
-      "x": 0.5,
-      "y": 0.5,
-      "w": 1.0,
-      "h": 1.618,
-      "depth": 0,
-      "role": "bg"
-     }
-    ],
-    "items": [
-     {
-      "tag": "rect",
-      "x": 0,
-      "y": 0,
-      "w": 1920,
-      "h": 150,
-      "at": "ch01_2+9.50",
-      "color": "rgba(5,8,15,0.6)",
-      "fill": "rgba(5,8,15,0.6)",
-      "width": 0
-     },
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 95,
-      "text": "FLIGHT · GUIDO · CAPCOM",
-      "at": "ch01_2+9.70",
-      "size": 44,
-      "font": "mono",
-      "color": "ice",
-      "anchor": "middle"
-     }
-    ]
-   },
-   "illus_method": "b",
-   "illus_reason": "Ảnh MOCR thật 20/07/1969 (I30, S69-39815); nhãn chung các vai, không chỉ bàn cụ thể"
+   "kind": "still",
+   "img": "I30",
+   "motion": "in",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.75
+   }
   },
   {
    "id": "s024",
@@ -532,8 +490,8 @@
      {
       "tag": "text",
       "x": 960,
-      "y": 470,
-      "text": "OTTUMWA, IOWA · 1942",
+      "y": 440,
+      "text": "OTTUMWA 1942",
       "at": "ch01_3:Ottumwa",
       "size": 44,
       "font": "sans",
@@ -543,8 +501,8 @@
      {
       "tag": "text",
       "x": 960,
-      "y": 610,
-      "text": "NASA · ENDE 1964",
+      "y": 560,
+      "text": "NASA 1964",
       "at": "ch01_3:Ende",
       "size": 44,
       "font": "sans",
@@ -552,11 +510,22 @@
       "anchor": "middle"
      },
      {
+      "tag": "text",
+      "x": 960,
+      "y": 680,
+      "text": "GEMINI 10",
+      "at": "ch01_3:23",
+      "size": 44,
+      "font": "sans",
+      "color": "ice",
+      "anchor": "middle"
+     },
+     {
       "tag": "line",
-      "x1": 560,
-      "y1": 540,
-      "x2": 1360,
-      "y2": 540,
+      "x1": 660,
+      "y1": 500,
+      "x2": 1260,
+      "y2": 500,
       "at": "ch01_3:Ottumwa",
       "color": "dim",
       "width": 2
@@ -572,15 +541,7 @@
     }
    },
    "illus_method": "a",
-   "illus_reason": "Tiểu sử Bales (F26): nơi sinh, năm vào NASA; không có ảnh đúng"
-  },
-  {
-   "at": "ch01_3+15.00",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s027",
-   "src": "F05",
-   "in": 126.49
+   "illus_reason": "Tiểu sử Bales (F26): sinh 1942 Ottumwa, vào NASA 1964, trực lần đầu Gemini 10 năm 23 tuổi; không có ảnh đúng"
   },
   {
    "at": "ch01_3+20.00",
@@ -979,10 +940,41 @@
    "id": "s057",
    "at": "ch02_7+5.00",
    "year": 1969,
-   "kind": "clip",
-   "src": "F04",
-   "in": 1198.98,
-   "stand_in": "Erde über dem Mondhorizont, Apollo-11-Film aus dem Orbit, nicht aus Eagle beim Abstieg"
+   "kind": "illus",
+   "illus": {
+    "method": "b",
+    "items": [],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    },
+    "layers": [
+     {
+      "img": "sab-terrain-anflug",
+      "x": 0.5,
+      "y": 0.85,
+      "w": 1.1,
+      "h": 1.5884,
+      "depth": 0,
+      "role": "bg"
+     },
+     {
+      "img": "sab-erde",
+      "x": 0.7,
+      "y": 0.3,
+      "w": 0.14,
+      "h": 0.2807,
+      "depth": 1,
+      "role": "subject"
+     }
+    ]
+   },
+   "illus_method": "b",
+   "illus_reason": "Trái Đất hiện trong cửa sổ Eagle: minh họa ghép ảnh thật Trái Đất (AS11-36-5337, I36) trên địa hình (I05); không có ảnh đúng khoảnh khắc"
   },
   {
    "at": "ch02_7+10.00",
@@ -1247,7 +1239,7 @@
    "at": "ch03_1",
    "kind": "illus",
    "illus": {
-    "method": "a",
+    "method": "b",
     "items": [
      {
       "tag": "text",
@@ -1268,9 +1260,20 @@
      "to": {
       "s": 1.06
      }
-    }
+    },
+    "layers": [
+     {
+      "img": "sab-mocr",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "h": 1.618,
+      "depth": 0,
+      "role": "bg"
+     }
+    ]
    },
-   "illus_method": "a",
+   "illus_method": "b",
    "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): lịch 5.7.1969 → 16.7.1969, buồng mô phỏng và phòng điều khiển",
    "year": 1969,
    "id": "s067"
@@ -1288,9 +1291,33 @@
    "id": "s069",
    "at": "ch03_1+15.00",
    "year": 1969,
-   "kind": "still",
-   "img": "I23",
-   "motion": "in"
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "EINGEBAUTE FEHLER",
+      "at": "ch03_1:Fehler",
+      "size": 56,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Nhóm huấn luyện cài lỗi vào buổi tập (F29); không có hình"
   },
   {
    "at": "ch03_1+20.00",
@@ -1339,7 +1366,8 @@
    "year": 1969,
    "kind": "still",
    "img": "I22",
-   "motion": "in"
+   "motion": "in",
+   "caption": "Armstrong im LM-Simulator · Juni 1969"
   },
   {
    "at": "ch03_3",
@@ -1420,13 +1448,6 @@
    "id": "s076",
    "at": "ch03_4",
    "year": 1969,
-   "kind": "clip",
-   "src": "F05",
-   "stand_in": "Kontrollzentrum während Apollo 11 (NASA-Film), nicht die Übung vom 5. Juli",
-   "in": 105.32
-  },
-  {
-   "at": "ch03_5",
    "kind": "illus",
    "illus": {
     "method": "a",
@@ -1435,11 +1456,11 @@
       "tag": "text",
       "x": 960,
       "y": 540,
-      "text": "BEIDE COMPUTER: NORMAL",
-      "at": "ch03_5+0.30",
-      "size": 44,
+      "text": "ALARM: HARMLOS",
+      "at": "ch03_4:harmlos",
+      "size": 64,
       "font": "sans",
-      "color": "white",
+      "color": "ice",
       "anchor": "middle"
      }
     ],
@@ -1453,9 +1474,25 @@
     }
    },
    "illus_method": "a",
-   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): hai màn hình máy tính chính và máy dự phòng cùng số liệu bình thường, chỉ đèn báo động sáng",
+   "illus_reason": "Lệnh hủy trong buổi tập là không cần thiết (F29); không có hình"
+  },
+  {
+   "id": "s077",
+   "at": "ch03_5",
    "year": 1969,
-   "id": "s077"
+   "kind": "clip",
+   "src": "F07",
+   "stand_in": "Kontrollzentrum der Apollo-Ära (NASA-Film), nicht die Nachbesprechung der Übung selbst",
+   "in": 124.06
+  },
+  {
+   "id": "s077b",
+   "at": "ch03_5+5.10",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F07",
+   "stand_in": "Kontrollzentrum der Apollo-Ära (NASA-Film), nicht die Nachbesprechung der Übung selbst",
+   "in": 137.54
   },
   {
    "id": "s078",
@@ -1463,8 +1500,8 @@
    "year": 1969,
    "kind": "clip",
    "src": "F07",
-   "in": 117.32,
-   "stand_in": "Kontrollzentrum der Apollo-Ära (NASA-Film), nicht der Übung vom 5. Juli selbst"
+   "stand_in": "Kontrollzentrum der Apollo-Ära (NASA-Film), nicht die Nachbesprechung der Übung selbst",
+   "in": 223.15
   },
   {
    "id": "s079",
@@ -1485,21 +1522,12 @@
    "in": 176.42
   },
   {
-   "at": "ch03_7",
-   "kind": "clip",
-   "year": 1969,
    "id": "s081",
-   "src": "F01",
-   "in": 1842.01,
-   "speed": 0.5
-  },
-  {
-   "at": "ch03_7+5.00",
-   "kind": "clip",
+   "at": "ch03_7",
    "year": 1969,
-   "id": "s082",
+   "kind": "clip",
    "src": "F05",
-   "in": 134.49
+   "in": 37.15
   },
   {
    "at": "ch03_8",
@@ -1515,13 +1543,13 @@
    "id": "s083"
   },
   {
-   "at": "ch03_8+4.50",
-   "kind": "clip",
-   "year": 1969,
    "id": "s084",
+   "at": "ch03_8+4.50",
+   "year": 1969,
+   "kind": "clip",
    "src": "F07",
-   "in": 183.78,
-   "stand_in": "Mission Control der Apollo-Ära (NASA-Film), nicht der Moment selbst"
+   "stand_in": "Kontrollzentrum der Apollo-Ära (NASA-Film), nicht der genannte Moment selbst",
+   "in": 83.32
   },
   {
    "id": "s085",
@@ -1567,14 +1595,13 @@
    "illus_reason": "Đội rà từng mã báo động (F30, F31); không có hình"
   },
   {
-   "at": "ch03_9+10.00",
-   "kind": "clip",
-   "year": 1969,
-   "stand_in": "điều phối viên Houston với giấy tờ (không phải lúc soạn danh sách)",
    "id": "s087",
-   "src": "F01",
-   "in": 1871.27,
-   "speed": 0.5
+   "at": "ch03_9+10.00",
+   "year": 1969,
+   "kind": "still",
+   "img": "I14",
+   "motion": "in",
+   "stand_in": "DSKY des gleichen Typs (Foto), nicht der Moment der Übung"
   },
   {
    "at": "ch03_10",
@@ -3065,10 +3092,10 @@
     "layers": [
      {
       "img": "sab-terrain-lro",
-      "x": 0.552,
-      "y": 0.611,
-      "w": 1.0,
-      "h": 1.7778,
+      "x": 0.974,
+      "y": 0.821,
+      "w": 2.0,
+      "h": 3.5556,
       "depth": 0,
       "role": "bg"
      }
@@ -3076,8 +3103,8 @@
     "items": [
      {
       "tag": "circle",
-      "x": 292,
-      "y": 487,
+      "x": 334,
+      "y": 540,
       "r": 26,
       "at": "ch06_6+10.20",
       "color": "ice",
@@ -3086,30 +3113,61 @@
      },
      {
       "tag": "text",
-      "x": 292,
-      "y": 440,
+      "x": 334,
+      "y": 490,
       "text": "EAGLE",
-      "at": "ch06_6+10.40",
+      "at": "ch06_6+10.30",
       "size": 34,
       "font": "mono",
       "color": "ice",
       "anchor": "middle"
      },
      {
-      "tag": "text",
-      "x": 1636,
-      "y": 930,
-      "text": "WEST CRATER",
+      "tag": "circle",
+      "x": 618,
+      "y": 540,
+      "r": 60,
       "at": "ch06_6+10.80",
-      "size": 34,
+      "color": "white",
+      "width": 3,
+      "dashed": true
+     },
+     {
+      "tag": "text",
+      "x": 618,
+      "y": 640,
+      "text": "KLEINER KRATER",
+      "at": "ch06_6+10.90",
+      "size": 30,
       "font": "mono",
       "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "line",
+      "x1": 362,
+      "y1": 540,
+      "x2": 556,
+      "y2": 540,
+      "at": "ch06_6+11.20",
+      "color": "ice",
+      "width": 3
+     },
+     {
+      "tag": "text",
+      "x": 460,
+      "y": 590,
+      "text": "≈ 60 M",
+      "at": "ch06_6+11.30",
+      "size": 30,
+      "font": "mono",
+      "color": "ice",
       "anchor": "middle"
      }
     ]
    },
    "illus_method": "b",
-   "illus_reason": "Bãi đáp và West Crater trên ảnh LRO 2009 (I10, đã xóa chữ in sẵn); nhãn chung, không chỉ hố nhỏ"
+   "illus_reason": "Bãi đáp trên ảnh LRO 2009 (I10): Eagle và hố nhỏ Little West Crater khoảng 60 m về phía đông (F71); vị trí hố nhỏ ước theo thước ảnh"
   },
   {
    "at": "ch06_7",
@@ -3337,15 +3395,6 @@
    "at": "ch07_9",
    "year": 1969,
    "kind": "still",
-   "img": "I28",
-   "motion": "in",
-   "stand_in": "Armstrong in Eagle nach dem Mondspaziergang (21.07.1969), nicht beim Satz selbst"
-  },
-  {
-   "id": "s175",
-   "at": "o08",
-   "year": 1969,
-   "kind": "still",
    "img": "I26",
    "motion": "in"
   },
@@ -3437,16 +3486,6 @@
    "illus_reason": "Nhịp tim Armstrong 150/phút lúc hạ cánh (F46); không có hình"
   },
   {
-   "at": "ch07_11+5.00",
-   "kind": "clip",
-   "year": 1969,
-   "stand_in": "Armstrong trong mũ (ngày phóng), lời không gán ngày",
-   "id": "s181",
-   "src": "F03",
-   "in": 694.59,
-   "speed": 0.5
-  },
-  {
    "at": "ch07_12",
    "kind": "clip",
    "year": 1969,
@@ -3506,16 +3545,8 @@
    "illus_reason": "Lệnh „Stay for T1“ (F68); không có hình"
   },
   {
-   "at": "ch07_13",
-   "kind": "still",
-   "img": "I19",
-   "motion": "in",
-   "year": 1969,
-   "id": "s186"
-  },
-  {
    "id": "s187",
-   "at": "ch07_13+4.50",
+   "at": "ch07_13",
    "year": 1969,
    "kind": "illus",
    "illus": {
@@ -3578,13 +3609,12 @@
    "illus_reason": "Hình LM trong sơ đồ chính thức NASA MSFC 0101207 (I32); mũi tên và nhãn chung vùng tầng hạ cánh (F69)"
   },
   {
-   "at": "ch08_1",
-   "kind": "clip",
-   "year": 1969,
    "id": "s190",
-   "src": "F03",
-   "in": 775.83,
-   "speed": 0.5
+   "at": "ch08_1",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F05",
+   "in": 25.56
   },
   {
    "at": "ch08_1+5.00",
@@ -3842,22 +3872,13 @@
    "id": "s211"
   },
   {
-   "at": "ch08_8+4.50",
-   "kind": "clip",
-   "year": 1969,
    "id": "s212",
-   "stand_in": "Mondfähre Eagle im Mondorbit (Aufstiegsstufe, 21.07.1969), nicht der Landeanflug",
-   "src": "F03",
-   "in": 1392.79
-  },
-  {
-   "at": "ch08_8+9.50",
-   "kind": "clip",
+   "at": "ch08_8+4.50",
    "year": 1969,
-   "id": "s213",
-   "stand_in": "Mondfähre Eagle im Mondorbit (Aufstiegsstufe, 21.07.1969), nicht der Landeanflug",
-   "src": "F03",
-   "in": 1400.56
+   "kind": "still",
+   "img": "I23",
+   "motion": "in",
+   "caption": "Training der Apollo-11-Crew · Juni 1969"
   },
   {
    "at": "ch08_8+14.50",
@@ -4223,17 +4244,6 @@
       "font": "sans",
       "color": "white",
       "anchor": "middle"
-     },
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 640,
-      "text": "FREIHEITSMEDAILLE",
-      "at": "ch10_1:Freiheitsmedaille",
-      "size": 40,
-      "font": "sans",
-      "color": "ice",
-      "anchor": "middle"
      }
     ],
     "camera": {
@@ -4251,13 +4261,45 @@
    "id": "s236"
   },
   {
+   "id": "s236b",
+   "at": "ch10_1:Präsident",
+   "year": 1969,
+   "kind": "still",
+   "img": "I35",
+   "motion": "in",
+   "stand_in": "Offizielles Crew-Porträt 1969, nicht das Festessen in Los Angeles"
+  },
+  {
    "id": "s238",
    "at": "ch10_2",
    "year": 1969,
-   "kind": "still",
-   "img": "I04",
-   "motion": "in",
-   "stand_in": "Feier im Kontrollzentrum am 24.07.1969, nicht die Ehrung in Los Angeles"
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "AUSZEICHNUNG FÜR DAS GANZE TEAM",
+      "at": "ch10_2+0.30",
+      "size": 48,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Nixon trao giải cho cả đội qua Bales (F48, F56); không có ảnh buổi lễ"
   },
   {
    "at": "ch10_3",
@@ -4327,6 +4369,17 @@
      }
     ],
     "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 200,
+      "text": "JACK GARMAN",
+      "at": "ch10_4+10.10",
+      "size": 48,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
      {
       "tag": "text",
       "x": 960,
@@ -4421,8 +4474,9 @@
    "at": "ch10_5+5.00",
    "year": 1969,
    "kind": "clip",
-   "src": "F05",
-   "in": 60.8
+   "src": "F01",
+   "speed": 0.5,
+   "in": 1823.33
   },
   {
    "at": "ch10_5+10.00",
