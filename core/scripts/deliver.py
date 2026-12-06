@@ -227,7 +227,10 @@ def deliver(a):
                         'Ngày xong': rz.now()[:10], 'Trạng thái': 'trong kho', 'Link Drive': url or dest,
                         'Ghi chú': kho_note(ep, video, video_url, sig_pending)})
     record_footage(ep)
-    for d in ('qa/runs', 'qa/chapters', 'qa/review', 'build/chunks'):
+    live = rz.active_reviews(ep)  # sổ lỗi 77: lượt chấm đang chạy thì giữ qa/runs (bản sao người chấm đang xem/nghe)
+    if live:
+        print(f"CẢNH BÁO: {len(live)} lượt chấm đang chạy ({', '.join(x.get('who', '?') for x in live)}): giữ qa/runs, dọn sau")
+    for d in ('qa/chapters', 'qa/review', 'build/chunks') + (() if live else ('qa/runs',)):
         shutil.rmtree(ep / d, ignore_errors=True)
     rz.log(ep, f'giao kho {dest}; xóa media trên máy sau {purge}'
            + ('' if thumbs else f"; thumbnail CHƯA giao ({why_hold if hold else 'chờ Sếp chọn'}), giữ ở máy"))
@@ -284,6 +287,10 @@ def purge(a):
             print(f'{ep.name}: bỏ qua, Drive chưa thấy video ({st["drive_link"]})')
             continue
         files = [p for p in ep.rglob('*') if p.is_file() and p.suffix.lower() in MEDIA]
+        if rz.active_reviews(ep):  # sổ lỗi 77: không xóa bản sao trong qa/runs khi lượt chấm còn chạy
+            runs = ep / 'qa' / 'runs'
+            files = [p for p in files if runs not in p.parents]
+            print(f'{ep.name}: CẢNH BÁO có lượt chấm đang chạy: giữ qa/runs, dọn lần sau')
         if (sigs.thumb_choice_active(ep) or st.get('thumb_hold_vidiq')) and not st.get('thumb_delivered'):  # chờ Sếp chọn / chờ điểm vidIQ
             keep = ep / 'goi-dang' / 'thumb'
             files = [p for p in files if keep not in p.parents and p.name != 'thumb-chon.jpg']

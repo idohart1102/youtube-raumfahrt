@@ -469,6 +469,61 @@ def ep_lock(ep: Path):
             fcntl.flock(f, fcntl.LOCK_UN)
 
 
+REVIEW_LOCK_DIR = ('qa', '.cham-dang-chay')  # ngoài qa/runs, để bước dọn qa/runs không xóa luôn khóa
+
+
+@contextlib.contextmanager
+def review_lock(ep: Path | None, who: str, run: Path | None = None):
+    """Đánh dấu một lượt chấm đang chạy của tập (sổ lỗi 77): gemini_run (chấm chương, bản cuối, giọng…) và gpt_review đặt
+    khi bắt đầu, gỡ khi xong. Mỗi lượt một file khóa giữ flock suốt lượt; tiến trình chết thì hệ điều hành tự nhả flock,
+    nên khóa tự hết hạn (active_reviews dọn file cũ). Bước dọn (prune, deliver) thấy khóa sống thì không đụng qa/runs."""
+    if ep is None:
+        yield
+        return
+    d = ep.joinpath(*REVIEW_LOCK_DIR)
+    d.mkdir(parents=True, exist_ok=True)
+    p = d / f'{re.sub(r"[^A-Za-z0-9_.-]", "_", who)}_{os.getpid()}_{threading.get_ident()}.lock'
+    tmp = p.with_suffix('.tmp')  # khóa flock xong mới đổi tên thành .lock: bên kiểm không bao giờ thấy .lock chưa ai giữ
+    f = open(tmp, 'w', encoding='utf-8')
+    try:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        f.write(json.dumps({'who': who, 'pid': os.getpid(), 'run': str(run or ''), 'start': now()}, ensure_ascii=False))
+        f.flush()
+        os.replace(tmp, p)
+        yield p
+    finally:
+        try:
+            p.unlink(missing_ok=True)
+            tmp.unlink(missing_ok=True)
+        finally:
+            fcntl.flock(f, fcntl.LOCK_UN)
+            f.close()
+
+
+def active_reviews(ep: Path) -> list[dict]:
+    """Các lượt chấm còn sống của tập. File khóa không còn ai giữ flock (tiến trình đã chết) thì xóa và bỏ qua."""
+    d = ep.joinpath(*REVIEW_LOCK_DIR)
+    out = []
+    for p in sorted(d.glob('*.lock')) if d.exists() else []:
+        try:
+            f = open(p, 'r+', encoding='utf-8')
+        except FileNotFoundError:
+            continue
+        with f:
+            try:
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                try:
+                    info = json.loads(f.read() or '{}')
+                except (ValueError, OSError):
+                    info = {}
+                out.append({'file': str(p), **info})
+                continue
+            p.unlink(missing_ok=True)  # khóa mồ côi: tiến trình chết giữa chừng
+            fcntl.flock(f, fcntl.LOCK_UN)
+    return out
+
+
 FLOOR_KEYS = ('video_min_total', 'video_min_first6', 'video_min_window')
 FLOOR_MIN = 0.5            # không tập nào được đặt sàn tư liệu thật dưới mức này
 FLOOR_AUTH = 'Sếp quyết'   # sàn là luật của Sếp: ô floor_override chỉ có hiệu lực khi `by` ghi đúng quyết định của Sếp

@@ -372,6 +372,11 @@ def main():
     a = ap.parse_args()
     ep = rz.episode_dir(a.episode)
     rz.guard(ep)
+    with rz.review_lock(ep, f'gpt_review_{a.mode}'):  # sổ lỗi 77: bước dọn không đụng qa/runs khi đang có lượt chấm
+        run_mode(a, ep)
+
+
+def run_mode(a, ep):
     try:
         if a.mode == 'sheet':
             do_sheet(a, ep)
