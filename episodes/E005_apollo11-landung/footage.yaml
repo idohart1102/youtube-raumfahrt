@@ -8,6 +8,7 @@ F01:
   year: 1969
   kind: video
   death_audio: false
+  crop: 640:470:105:5
 F02:
   file: media/raw/F02-Apollo-11-Mission-Control-Center-Film-Rolls.mp4
   title: Apollo 11 Launch Control Center (KSC Firing Room) Film Rolls – nicht Houston
@@ -18,6 +19,7 @@ F02:
   year: 1969
   kind: video
   death_audio: false
+  crop: 956:712:162:4
 F03:
   file: media/raw/F03-HQ-194-The-Eagle-Has-Landed.mp4
   title: HQ-194 The Eagle Has Landed
@@ -48,6 +50,7 @@ F05:
   year: 1969
   kind: video
   death_audio: false
+  crop: 960:708:159:6
 I01:
   file: media/raw/I01-MOCR-Gesamtansicht-20-07-1969.jpg
   title: MOCR Gesamtansicht 20.07.1969
@@ -228,6 +231,7 @@ F07:
   year: 1969
   kind: video
   death_audio: false
+  crop: 1420:1060:250:10
 I17:
   file: media/raw/I17-CAPCOMs-Duke-Lovell-Haise-im-MOCR-20-07-1969.jpg
   title: CAPCOMs Duke, Lovell, Haise im MOCR 20.07.1969

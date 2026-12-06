@@ -21,16 +21,12 @@ for v in cat.values():
     v.sort()
 
 # vùng phim dự phòng theo chương (đúng thời đại; Houston = MOCR Apollo 11 F05, MOCR thời Apollo F07 là đứng thay)
-POOL = {'ch00': [('F01', 1750, 2175)], 'ch01': [('F05', 0, 138), ('F07', 37, 120), ('F07', 140, 330)],
-        'ch02': [('F04', 260, 920), ('F03', 300, 600), ('F01', 1750, 2175)],
-        'ch03': [('F07', 37, 120), ('F07', 140, 330), ('F05', 0, 138)],
-        'ch04': [('F01', 1750, 2175), ('F03', 640, 790), ('F05', 0, 138)],
-        'ch05': [('F01', 1750, 2175), ('F03', 640, 790), ('F05', 0, 138)],
-        'ch06': [('F01', 1750, 2175), ('F03', 640, 830)],
-        'ch07': [('F01', 1750, 2175), ('F03', 790, 830), ('F05', 0, 138)],
-        'ch08': [('F01', 1750, 2175), ('F03', 640, 790), ('F04', 1140, 1300)],
-        'ch09': [('F05', 0, 138), ('F07', 140, 330), ('F01', 1750, 2175)],
-        'ch10': [('F04', 1800, 2366), ('F03', 1300, 1500), ('F01', 1750, 2175)]}
+DESC = [('F01', 1750, 2175), ('F03', 640, 830)]
+HOU = [('F05', 0, 138), ('F07', 37, 120), ('F07', 140, 330)]
+POOL = {'ch00': DESC, 'ch01': HOU, 'ch02': DESC, 'ch03': HOU, 'ch04': DESC, 'ch05': DESC, 'ch06': DESC, 'ch07': DESC,
+        'ch08': DESC, 'ch09': HOU, 'ch10': [('F03', 840, 1000), ('F04', 1450, 1620), ('F04', 2272, 2366), ('F05', 0, 138)] + DESC}
+SLOW = {'F01': 0.5, 'F03': 0.5}
+LMORB = [('F03', 1314, 1460), ('F04', 1700, 1760), ('F04', 1140, 1195), ('F03', 540, 600), ('F03', 1200, 1235), ('F04', 1670, 1700), ('F01', 2175, 2240), ('F01', 2370, 2400)]
 NOGO = [('F07', 120, 140), ('F05', 248, 400), ('F07', 260, 300)]  # Goddard, phòng phục dựng 2019, bản đồ thu hồi
 
 def parse(srcs):
@@ -83,8 +79,15 @@ if MODE == '--pass1':
             if key == 'kette':  # bỏ nút EAGLE để còn 4 nhãn
                 il['items'] = [it for it in il['items'] if it.get('text') != 'EAGLE' and not (it.get('tag') == 'line' and it.get('x2', 0) > 1600)]
             return trim_labels(il), reason, depth
-        txt = re.sub(r'\(.*?\)', '', desc).replace('→', ' ').strip()
-        txt = ' '.join(txt.split()[:7]).upper()
+        CARD = [('lịch 5.7', '5. JULI 1969 · LETZTE SIMULATION'), ('sơ đồ buổi mô phỏng', 'ÜBUNG MIT EINGEBAUTEM FEHLER'),
+                ('dsky mô phỏng', 'ÜBUNG · PROGRAMMALARM'), ('lệnh \"abbruch\"', 'ABBRUCH – OHNE NOT'), ('abbruch', 'ABBRUCH – OHNE NOT'),
+                ('hai màn hình', 'BEIDE COMPUTER: NORMAL'), ('prog', 'PROG · ZWÖLFHUNDERTZWEI'), ('ưu tiên', 'WICHTIGES ZUERST'),
+                ('20:17', '20:17 UTC · 21:17 MEZ'), ('máy băng', 'TONBAND IM NEBENRAUM'), ('los angeles', '13. AUGUST 1969 · LOS ANGELES'),
+                ('400.000', 'FÜR 400.000 MENSCHEN'), ('nixon', '„STOPP“ · „WARTE“ · „GO“'), ('chân dung', 'BALES · GARMAN'),
+                ('alsj', 'APOLLO LUNAR SURFACE JOURNAL'), ('mã 500', 'CODE 500'), ('phòng hỗ trợ', 'KONTROLLRAUM · NEBENRÄUME'), ('chuyển cảnh hồi tưởng', '5. JULI 1969')]
+        txt = next((v for k2, v in CARD if k2 in d), None)
+        if txt is None:
+            raise SystemExit(f'thiếu thẻ chữ tiếng Đức cho minh họa: {desc}')
         il = {'method': 'a', 'items': [{'tag': 'text', 'x': 960, 'y': 540, 'text': txt, 'at': f'{sid}+{off + 0.3:.2f}', 'size': 44,
                                         'font': 'sans', 'color': 'white', 'anchor': 'middle'}], 'camera': {'from': {'s': 1.0}, 'to': {'s': 1.06}}}
         return il, f'Minh họa (không có tư liệu hợp pháp đúng lúc): {desc}', False
@@ -178,9 +181,9 @@ if MODE == '--pass2':
                 continue
             if src == 'F01' and 1750 <= a < 1960:
                 z = [u for (u, v) in used.get('F01', []) if 1750 <= u < 1960]
-                if len(z) >= 7 or any(abs(a - u) < 25 for u in z):
+                if len(z) >= 12 or any(abs(a - u) < 12 for u in z):
                     continue
-            gap = {'F01': 10, 'F03': 6, 'F04': 6, 'F05': 5, 'F07': 5}.get(src, 6)
+            gap = {'F01': 0, 'F03': 0, 'F04': 4, 'F05': 3, 'F07': 3}.get(src, 3)
             if any(not (a >= v + gap or a + need <= u - gap) for (u, v) in used.get(src, [])):
                 continue
             if free(src, a, a + need):
@@ -188,9 +191,11 @@ if MODE == '--pass2':
                 return round(a, 2)
         return None
     out = []; short = []
+    USED_ST = {s.get('img') for s in edl['scenes'] if s['kind'] == 'still'}
     for sc in edl['scenes']:
         if sc['kind'] != 'clip':
             out.append(sc); continue
+        sc_id, sc_at = sc['id'], sc['at']
         need = real.get(sc['id'], 5.0)
         if need > 7.6:
             short.append(sc['id'])
@@ -201,27 +206,38 @@ if MODE == '--pass2':
         cands += POOL.get(sc.get('chpool', 'ch04'), POOL['ch04'])
         got = None
         hist = [x for x in out if x['kind'] == 'clip'][-3:]
-        avoid = hist[0]['src'] if len(hist) == 3 and all(h.get('stand_in') and h.get('src') == hist[0].get('src') for h in hist) else None
+        avoid = hist[0].get('src') if len(hist) == 3 and all(h.get('stand_in') and h.get('src') == hist[0].get('src') for h in hist) else None
         if avoid:
             cands = [c for c in cands if c[0] != avoid]
         for (src, lo, hi) in cands:
-            r = take(src, lo, hi, need)
+            r = take(src, lo, hi, need * SLOW.get(src, 1.0) if (src, lo, hi) in DESC else need)
             if r is not None:
                 got = (src, r); break
         if not got:
-            for (src, lo, hi) in [('F01', 1750, 2400), ('F03', 300, 1500), ('F04', 0, 2366), ('F07', 37, 330), ('F05', 0, 248), ('F03', 1500, 2820)]:
-                r = take(src, lo, hi, need)
+            for (src, lo, hi) in DESC + HOU + LMORB:
+                r = take(src, lo, hi, need * SLOW.get(src, 1.0) if (src, lo, hi) in DESC else need)
                 if r is not None:
                     got = (src, r); break
+            if got and (got[0], ) and any(got[0] == s and lo <= got[1] <= hi for (s, lo, hi) in LMORB):
+                sc['stand_in'] = 'Mondfähre Eagle im Mondorbit (Aufstiegsstufe, 21.07.1969), nicht der Landeanflug'
         sc.pop('want', None); sc.pop('chpool', None)
         if sc['id'] == 's001':
             got = ('F01', 1919.0); used.setdefault('F01', []).append((1919.0, 1919.0 + need))
         if got:
             sc['src'], sc['in'] = got[0], got[1]
+            if (got[0] in SLOW) and any(got[0] == s and lo <= got[1] <= hi for (s, lo, hi) in DESC):
+                sc['speed'] = SLOW[got[0]]
             if got[0] == 'F07':
                 sc.setdefault('stand_in', 'Mission Control der Apollo-Ära (NASA-Film), nicht der Moment selbst')
         else:
-            print('KHÔNG CẤP ĐƯỢC', sc['id'], need)
+            spare = [i for i in ('I02', 'I03', 'I22', 'I23', 'I20', 'I21', 'I04', 'I05') if i not in USED_ST]
+            if spare:
+                im = spare[0]; USED_ST.add(im)
+                sc.clear(); sc.update(dict(id=sc_id, at=sc_at, kind='still', img=im, motion='in', year=1969))
+                if im in ('I20', 'I21', 'I04'):
+                    sc['stand_in'] = 'Feier im Kontrollzentrum am 24.07.1969'
+            else:
+                print('KHÔNG CẤP ĐƯỢC', sc['id'], need)
         out.append(sc)
     edl['scenes'] = out
     json.dump(edl, open(EP / 'edl.json', 'w'), ensure_ascii=False, indent=1)

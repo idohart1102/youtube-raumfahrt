@@ -1,0 +1,233 @@
+{
+ "s013": {
+  "h0": "6094599a4726",
+  "by": "gpt-6.2-sol",
+  "page_sha": "982004bb61f6",
+  "ts": "2026-12-06T16:37:34",
+  "note": "Khung đầu ở 56,7 giây chỉ có vài nét mờ, khó nhận ra chủ thể. Hai khung sau đọc được mã 1201 và 1202."
+ },
+ "s015": {
+  "h0": "054ff8fbeb02",
+  "by": "gpt-6.2-sol",
+  "page_sha": "982004bb61f6",
+  "ts": "2026-12-06T16:37:34",
+  "note": ""
+ },
+ "s031": {
+  "h0": "94feeb0a79ca",
+  "by": "gpt-6.2-sol",
+  "page_sha": "e40fc2ad02cf",
+  "ts": "2026-12-06T16:37:34",
+  "note": "Ảnh trao thưởng đúng người được giới thiệu. Bảng ghép tạo trước khi phủ logo R và thêm nền quanh ảnh tĩnh."
+ },
+ "s032": {
+  "h0": "e8e07f1b979c",
+  "by": "gpt-6.2-sol",
+  "page_sha": "e40fc2ad02cf",
+  "ts": "2026-12-06T16:37:34",
+  "note": ""
+ },
+ "s033": {
+  "h0": "c1d45fc9ae98",
+  "by": "gpt-6.2-sol",
+  "page_sha": "e40fc2ad02cf",
+  "ts": "2026-12-06T16:37:34",
+  "note": "Khung ảnh nhóm có chú thích chung, nên khó nhận ra Gene Kranz khi lời gọi tên ông."
+ },
+ "s034": {
+  "h0": "f6c3b4e26858",
+  "by": "gpt-6.2-sol",
+  "page_sha": "e40fc2ad02cf",
+  "ts": "2026-12-06T16:37:34",
+  "note": ""
+ },
+ "s036": {
+  "h0": "dc8d3431b68c",
+  "by": "gpt-6.2-sol",
+  "page_sha": "e40fc2ad02cf",
+  "ts": "2026-12-06T16:37:34",
+  "note": ""
+ },
+ "s050": {
+  "h0": "e66da5961556",
+  "by": "gpt-6.2-sol",
+  "page_sha": "0074902610b9",
+  "ts": "2026-12-06T16:37:34",
+  "note": "Cả ba khung nhìn xuống Mặt Trăng phù hợp với đoạn liên lạc Eagle–Houston. Hồ sơ tiếng gốc đã khai lý do Charlie Duke vắng hình. Ảnh ghép lấy khung trước lớp logo R."
+ },
+ "s065": {
+  "h0": "20bdf6c6a862",
+  "by": "gpt-6.2-sol",
+  "page_sha": "cda5836fde47",
+  "ts": "2026-12-06T16:37:34",
+  "note": "Ở hai khung sau, tên dưới hai chân dung bên trái khó đọc vì sát vùng ảnh sáng."
+ },
+ "s088": {
+  "h0": "a03329621b74",
+  "by": "gpt-6.2-sol",
+  "page_sha": "80bd8c3ce032",
+  "ts": "2026-12-06T16:37:34",
+  "note": ""
+ },
+ "s089": {
+  "h0": "e53d3106417d",
+  "by": "gpt-6.2-sol",
+  "page_sha": "80bd8c3ce032",
+  "ts": "2026-12-06T16:37:34",
+  "note": "Khung đầu quay về danh sách gần trống ngay sau khung cuối s088 đã hiện hai mã. Hai khung sau lặp lại danh sách."
+ },
+ "s096": {
+  "h0": "63dec5b7bb94",
+  "by": "gpt-6.2-sol",
+  "page_sha": "d26a1db30432",
+  "ts": "2026-12-06T16:37:34",
+  "note": "Khung 2–3 đã hiện chữ «NEUSTART» trong khi lời vẫn đang giải thích các ô nhớ."
+ },
+ "s099": {
+  "h0": "00db6e6cc17f",
+  "by": "gpt-6.2-sol",
+  "page_sha": "f962964ba66f",
+  "ts": "2026-12-06T16:37:34",
+  "note": ""
+ },
+ "s102": {
+  "h0": "a648cc473231",
+  "by": "gpt-6.2-sol",
+  "page_sha": "f962964ba66f",
+  "ts": "2026-12-06T16:37:34",
+  "note": "Ở khung giữa và cuối, tên dưới hai chân dung bên trái khó đọc vì chồng lên chân dung."
+ },
+ "s105": {
+  "h0": "fd8c1560c16c",
+  "by": "gpt-6.2-sol",
+  "page_sha": "dbdfade74557",
+  "ts": "2026-12-06T16:37:34",
+  "note": "Sơ đồ dùng ảnh thật tách khung. Ở cả ba khung, ô Kranz chủ yếu hiện bàn điều khiển, mặt ông bị khuất ở mép trái."
+ },
+ "s106": {
+  "h0": "58e82bbf88e8",
+  "by": "gpt-6.2-sol",
+  "page_sha": "dbdfade74557",
+  "ts": "2026-12-06T16:37:34",
+  "note": "Ảnh đúng Charlie Duke tại Houston trong pha hạ cánh, khớp người nói và ngày trên nhãn. Ảnh ghép lấy trực tiếp tư liệu nên cần kiểm logo R trên bản render. [NASA](https://www.nasa.gov/gallery/charles-m-duke-jr/)"
+ },
+ "s124": {
+  "h0": "1ea85f83b0fc",
+  "by": "gpt-6.2-sol",
+  "page_sha": "57b8a26af3f6",
+  "ts": "2026-12-06T16:37:34",
+  "note": ""
+ },
+ "s126": {
+  "h0": "75da0aaedb5b",
+  "by": "gpt-6.2-sol",
+  "page_sha": "57b8a26af3f6",
+  "ts": "2026-12-06T16:37:34",
+  "note": "Ở khung giữa và cuối, ảnh đè lên chữ GARMAN và BALES, mặt Kranz sát mép ô, các tên lặp lại từ sơ đồ trước."
+ },
+ "s129": {
+  "h0": "ba18256beefa",
+  "by": "gpt-6.2-sol",
+  "page_sha": "fab304a4f7e5",
+  "ts": "2026-12-06T16:37:34",
+  "note": ""
+ },
+ "s175": {
+  "h0": "d917d52beebd",
+  "by": "gpt-6.2-sol",
+  "page_sha": "90da1d186ff7",
+  "ts": "2026-12-06T16:37:34",
+  "note": "Ba khung đều là đĩa Mặt Trăng. Không thấy Armstrong trong 3 giây đầu tiếng gốc và không thấy logo R trong các khung lấy mẫu."
+ },
+ "s176": {
+  "h0": "4c2db852a687",
+  "by": "gpt-6.2-sol",
+  "page_sha": "90da1d186ff7",
+  "ts": "2026-12-06T16:37:34",
+  "note": "Không thấy logo R ở góc phải trên trong cả ba khung lấy mẫu."
+ },
+ "s178": {
+  "h0": "368c21c3bc7e",
+  "by": "gpt-6.2-sol",
+  "page_sha": "90da1d186ff7",
+  "ts": "2026-12-06T16:37:34",
+  "note": "Ba khung đều là địa hình Mặt Trăng. Không thấy Charlie Duke trong 3 giây đầu tiếng gốc và không thấy logo R trong các khung lấy mẫu."
+ },
+ "s179": {
+  "h0": "6bee78731404",
+  "by": "gpt-6.2-sol",
+  "page_sha": "90da1d186ff7",
+  "ts": "2026-12-06T16:37:34",
+  "note": "Cảnh phòng điều khiển nối hợp ngữ cảnh. Không thấy logo R trong cả ba khung lấy mẫu."
+ },
+ "s181": {
+  "h0": "59908f89d53a",
+  "by": "gpt-6.2-sol",
+  "page_sha": "db9140142d88",
+  "ts": "2026-12-06T16:37:34",
+  "note": "Cả ba khung cho thấy hai phi hành gia bên cờ. Mô tả stand_in ghi Armstrong đội mũ ngày phóng. Khung cuối gần trùng bố cục với đầu s182. Chưa thấy logo R trong mẫu."
+ },
+ "s186": {
+  "h0": "9c0c7e9c8a46",
+  "by": "gpt-6.2-sol",
+  "page_sha": "db9140142d88",
+  "ts": "2026-12-06T16:37:34",
+  "note": "Ảnh David Scott tại MOCR cùng giai đoạn phù hợp làm hình phòng điều khiển. Khung mẫu có dải đen hai mép và chưa thấy logo R. Các khung trên trang chỉ cho phép kiểm logo tại những thời điểm được lấy mẫu."
+ },
+ "s188": {
+  "h0": "7c16016cc2f4",
+  "by": "gpt-6.2-sol",
+  "page_sha": "3707ff19c20e",
+  "ts": "2026-12-06T16:37:34",
+  "note": "Không thấy logo R ở góc phải trên trong cả ba khung mẫu."
+ },
+ "s189": {
+  "h0": "38cf2f2d81cd",
+  "by": "gpt-6.2-sol",
+  "page_sha": "3707ff19c20e",
+  "ts": "2026-12-06T16:37:34",
+  "note": "Khung cuối và khung đầu s190 gần trùng bố cục mô-đun trên nền Mặt Trăng. Không thấy logo R trong các khung mẫu."
+ },
+ "s191": {
+  "h0": "5139ff51c9d4",
+  "by": "gpt-6.2-sol",
+  "page_sha": "3707ff19c20e",
+  "ts": "2026-12-06T16:37:34",
+  "note": "Cả ba khung cho thấy nhóm người mặc đồ trắng quanh thiết bị, liên hệ với câu hỏi về máy tính còn yếu. Không thấy logo R trong các khung mẫu."
+ },
+ "s192": {
+  "h0": "9c896116c811",
+  "by": "gpt-6.2-sol",
+  "page_sha": "3707ff19c20e",
+  "ts": "2026-12-06T16:37:34",
+  "note": "Cả ba khung quay lại góc mô-đun trên nền Mặt Trăng đã dùng ở s189–s190, trong khi lời chuyển sang các chuyên gia dưới đất. Không thấy logo R trong các khung mẫu."
+ },
+ "s207": {
+  "h0": "232871af115c",
+  "by": "gpt-6.2-sol",
+  "page_sha": "850749c092a3",
+  "ts": "2026-12-06T16:37:34",
+  "note": "Phòng điều khiển phù hợp với đoạn lời. Cả ba khung thiếu logo R."
+ },
+ "s208": {
+  "h0": "e681a69fe220",
+  "by": "gpt-6.2-sol",
+  "page_sha": "850749c092a3",
+  "ts": "2026-12-06T16:37:34",
+  "note": "Ảnh đã khai đứng thay vẫn mang nhãn «Erste Mondfähre LM-1, 1967» ở góc trái dưới. Hai mép có nền đen và góc phải trên thiếu logo R."
+ },
+ "s210": {
+  "h0": "28e4c9ea6c64",
+  "by": "gpt-6.2-sol",
+  "page_sha": "850749c092a3",
+  "ts": "2026-12-06T16:37:34",
+  "note": "Cả ba khung là cận cảnh kết cấu khó nhận diện, liên hệ yếu với câu nói lỗi vẫn chưa được khắc phục. Thiếu logo R."
+ },
+ "s215": {
+  "h0": "b87e26e48cfe",
+  "by": "gpt-6.2-sol",
+  "page_sha": "238e54d417e4",
+  "ts": "2026-12-06T16:37:34",
+  "note": ""
+ }
+}

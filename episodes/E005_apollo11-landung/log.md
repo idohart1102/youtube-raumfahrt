@@ -116,3 +116,4 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T16:03:38 prune.py: đã dọn 12 file, giải phóng 0.02 GB
 - 2026-12-06T16:04:55 prep_assets --fix-edges: dời điểm vào 1 clip có khung hỏng ở hai đầu (s160 918.27→917.57)
 - 2026-12-06T16:07:09 upgrade-core 25c76734bbe7 → b6c9ed2777fa: MrBeast quyết 2026-12-06: Sếp chốt chú thích người nói + hình khó hiểu (main 86eba1f); E005 chưa render, chưa có điểm chương
+- 2026-12-06T16:09:58 upgrade-core b6c9ed2777fa → 1e7e6eafd964: MrBeast quyết 2026-12-06: Sếp sửa chú thích tối đa 10 chữ (main 15334f4); E005 chưa render
