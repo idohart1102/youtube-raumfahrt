@@ -8,6 +8,8 @@ Tập có logo (logo.on: từ E002, status.yaml logo không false): mọi ô ả
 (ảnh, cỡ, lề, độ đậm của bộ áo trong skins.ts, tỉ lệ theo cỡ ô); cảnh minh họa chụp bằng bộ mẫu dựng nên đã có sẵn (sổ lỗi 70).
 Người phán là GPT 6.2 sol (gpt_review.py sheet). Duyệt ghi vào qa/sheet_ok.json kèm h0 (băm nội dung cảnh);
 cảnh đổi nội dung thì mất duyệt. Người dựng không tự ghi duyệt; ngoại lệ chỉ Opus ghi ở qa/asset_override.md.
+--stale chỉ lấy cảnh chưa duyệt ở bản hiện tại, trừ cảnh có ngoại lệ còn hiệu lực (h0 khớp). Id cảnh ổn định giữa các lần
+dựng lại kế hoạch (scene_ids.py, timeline.py): cảnh không đổi giữ id và h0, nên chỉ cảnh mới/đổi vào trang soi (sổ lỗi 74, 75).
 """
 import argparse
 import re
@@ -44,6 +46,23 @@ def scene_h0(ep, s, ctx):
         cut = {**cut, 'dur': round(cut['dur'] * render.FPS)}  # độ dài theo số khung, không theo giây làm tròn
     return rz.sha(render.rel({k: v for k, v in s.items() if k not in ('start', 'end')}, f0), nf, shas,
                   ctx.get('year'), ctx.get('line'), cut)
+
+
+def overrides(ep) -> dict:
+    """Dòng ngoại lệ ảnh ghép của Opus ở qa/asset_override.md: {id cảnh: {h0, ...}} (bảng | cảnh | h0 | lý do |)."""
+    f = ep / 'qa' / 'asset_override.md'
+    out = {}
+    if f.exists():
+        for sid, h in re.findall(r'^\|\s*([A-Za-z_]\w*)\s*\|\s*([0-9a-f]{6,})\s*\|', f.read_text(encoding='utf-8'), re.M):
+            out.setdefault(sid, set()).add(h)
+    return out
+
+
+def overridden(ep, cur: dict) -> set:
+    """Cảnh có ngoại lệ CÒN hiệu lực: h0 trong dòng ngoại lệ khớp h0 hiện tại (cur: {id: h0}). Cảnh này không vào --stale,
+    không gửi GPT chấm lại, không cộng lượt trượt (sổ lỗi 75: E003 p046 bị đếm lượt 5). Cảnh đổi nội dung thì ngoại lệ hết hiệu lực."""
+    ov = overrides(ep)
+    return {i for i, h in cur.items() if h and h in ov.get(i, ())}
 
 
 def illus_stills(ep, scenes, times_of):
@@ -191,7 +210,8 @@ def main():
     only = set(filter(None, a.only.split(',')))
     if a.stale:
         ok = rz.load_json(ep / 'qa' / 'sheet_ok.json', {})
-        only = {s['id'] for s in epi['scenes'] if (ok.get(s['id']) or {}).get('h0') != scene_h0(ep, s, ctx[s['id']])}
+        cur = {s['id']: scene_h0(ep, s, ctx[s['id']]) for s in epi['scenes']}
+        only = {i for i, h in cur.items() if (ok.get(i) or {}).get('h0') != h} - overridden(ep, cur)
         if not only:
             print('mọi cảnh đã duyệt ở bản hiện tại')
             return

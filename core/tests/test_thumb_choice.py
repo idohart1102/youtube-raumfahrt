@@ -94,7 +94,7 @@ assert not [i for i in items if i[0].startswith('thumb')], items
 assert any('Sếp chưa chọn' in n for n in notes)
 ok('prune: Sếp chưa chọn → không xóa nháp, ảnh mẫu, phương án nào')
 status.cmd_signoff(ns(episode=str(ep)))
-so = rz.load_json(ep / 'qa/signoff.json'); assert so['thumb_choice'] is None and set(so['thumbs']) == {'P1.png', 'P2.png'}
+so = rz.load_json(ep / 'qa/signoff.json'); assert so['thumb_choice'] is None and set(so['thumbs']) == {'P1-vidiq87-vi-1-450-km.png', 'P2-vidiq82-vi-mot-minh.png'}
 ok('signoff khi chưa chọn: thumb_choice = null, khóa cả cặp')
 deliver.deliver(ns(episode=str(ep), dry_run=False))
 up = sorted(p.name for p in (SCR / 'drive/kho').rglob('*') if p.is_file())
@@ -107,28 +107,28 @@ expect_exit(deliver.published, ns(episode=str(ep), channel='Raumzeugen', date='2
 ok('published chặn khi thumbnail chưa giao')
 rz.set_status(ep, purge_at=(dt.datetime.now() - dt.timedelta(hours=1)).isoformat(timespec='minutes'))
 deliver.purge(ns(dry_run=False))
-assert (ep / 'goi-dang/thumb/P1.png').exists() and (ep / 'goi-dang/thumb/P2.png').exists() and not (ep / 'render/final.mp4').exists()
+assert (ep / 'goi-dang/thumb/P1-vidiq87-vi-1-450-km.png').exists() and (ep / 'goi-dang/thumb/P2-vidiq82-vi-mot-minh.png').exists() and not (ep / 'render/final.mp4').exists()
 ok('purge 12 giờ: xóa media, giữ 2 phương án chờ Sếp chọn')
 expect_exit(status.cmd_thumb_choice, ns(episode=str(ep), pick='2', note='ngắn'), contains='--note'); ok('thumb-choice cần --note')
 status.cmd_thumb_choice(ns(episode=str(ep), pick='2', note='Sếp chọn trên item E901, 2026-12-07 09:00'))
-assert rz.load_json(ep / 'qa/signoff.json')['thumb_choice'] == ['P2.png']
+assert rz.load_json(ep / 'qa/signoff.json')['thumb_choice'] == ['P2-vidiq82-vi-mot-minh.png']
 assert 'Sếp chọn' in (ep / 'goi-dang/thumb-phieu.md').read_text() and 'Sếp chọn phương án 2' in (ep / 'log.md').read_text()
 ok('thumb-choice: ghi signoff.json thumb_choice, phiếu, log')
 items, notes = prune.candidates(ep)
 kinds = sorted((k, p.name) for k, p, _ in items)
 print('  prune sẽ xóa:', kinds)
-assert kinds == [('thumb-khong-chon', 'P1.png')], kinds   # nháp, ảnh mẫu đã bị purge 12 giờ xóa (luật cũ giữ nguyên)
+assert kinds == [('thumb-khong-chon', 'P1-vidiq87-vi-1-450-km.png')], kinds   # nháp, ảnh mẫu đã bị purge 12 giờ xóa (luật cũ giữ nguyên)
 prune.apply(ep, items)
 lg = (ep / 'log.md').read_text()
-assert '[thumb-khong-chon] goi-dang/thumb/P1.png' in lg and 'F07 NASA PD' in lg
-assert not (ep / 'goi-dang/thumb/P1.png').exists() and (ep / 'goi-dang/thumb/P2.png').exists()
+assert '[thumb-khong-chon] goi-dang/thumb/P1-vidiq87-vi-1-450-km.png' in lg and 'F07 NASA PD' in lg
+assert not (ep / 'goi-dang/thumb/P1-vidiq87-vi-1-450-km.png').exists() and (ep / 'goi-dang/thumb/P2-vidiq82-vi-mot-minh.png').exists()
 assert sigs.thumb_choice(ep)['offer']['1']['deleted']
 assert sigs.thumbs_done(ep)[0], sigs.thumbs_done(ep)
 ok('prune sau khi chọn (tập đã purge): xóa P1 không chọn, giữ P2; log trước; cổng vẫn ĐẠT')
 deliver.deliver_thumb(ns(episode=str(ep), dry_run=False))
 up = sorted(p.name for p in (SCR / 'drive/kho').rglob('*thumb*'))
-assert up == ['E901_thumb_P2.png'], up
-assert 'Thumbnail: Sếp chọn 2 (P2.png)' in (root / 'docs/kho.md').read_text()
+assert up == ['E901_thumb_P2-vidiq82-vi-mot-minh.png'], up
+assert 'Thumbnail: Sếp chọn 2 (P2-vidiq82-vi-mot-minh.png)' in (root / 'docs/kho.md').read_text()
 ok('deliver.py thumb: chỉ giao bản Sếp chọn, sổ kho ghi lựa chọn')
 deliver.published(ns(episode=str(ep), channel='Raumzeugen', date='2026-12-20', dry_run=True))
 ok('published được sau khi giao thumbnail')
@@ -137,20 +137,20 @@ ok('published được sau khi giao thumbnail')
 ep = mk('E902'); gates_pass(ep); offer(ep)
 status.cmd_thumb_choice(ns(episode=str(ep), pick='1', note='Sếp chọn trên item E902, 2026-12-07 10:00'))
 items = prune.candidates(ep)[0]; kinds = sorted((k, p.name) for k, p, _ in items); print('  prune sẽ xóa:', kinds)
-assert kinds == [('thumb-khong-chon', 'P2-check.png'), ('thumb-khong-chon', 'P2.png'), ('thumb-nhap', 'D1.png'), ('thumb-nhap', 'abcDEF12345.jpg')], kinds
+assert kinds == [('thumb-khong-chon', 'P2-vidiq82-vi-mot-minh-check.png'), ('thumb-khong-chon', 'P2-vidiq82-vi-mot-minh.png'), ('thumb-nhap', 'D1.png'), ('thumb-nhap', 'abcDEF12345.jpg')], kinds
 prune.apply(ep, items)
 assert (ep / 'goi-dang/thumb-nhap/D2.png').exists() and rz.load_yaml(ep / 'goi-dang/thumb-nhap/nhap.yaml')['D1.png']['deleted']
-assert not (ep / 'goi-dang/thumb/P2.png').exists() and not (ep / 'goi-dang/thumb/P2-check.png').exists()
+assert not (ep / 'goi-dang/thumb/P2-vidiq82-vi-mot-minh.png').exists() and not (ep / 'goi-dang/thumb/P2-check.png').exists()
 status.cmd_signoff(ns(episode=str(ep)))
-assert rz.load_json(ep / 'qa/signoff.json')['thumb_choice'] == ['P1.png']
+assert rz.load_json(ep / 'qa/signoff.json')['thumb_choice'] == ['P1-vidiq87-vi-1-450-km.png']
 deliver.deliver(ns(episode=str(ep), dry_run=False))
 up = sorted(p.name for p in (SCR / 'drive/kho').rglob('E902_thumb*'))
-assert up == ['E902_thumb_P1.png'] and rz.status(ep).get('thumb_delivered'), up
+assert up == ['E902_thumb_P1-vidiq87-vi-1-450-km.png'] and rz.status(ep).get('thumb_delivered'), up
 ok('Sếp chọn trước khi chốt: prune xóa P2 + tờ kiểm, signoff vẫn đủ cổng, deliver giao đúng P1')
 
 # ---- C: sửa ảnh sau khi trình Sếp
 ep = mk('E903'); gates_pass(ep); offer(ep)
-img(ep / 'goi-dang/thumb/P1.png', '#ffffff')
+img(ep / 'goi-dang/thumb/P1-vidiq87-vi-1-450-km.png', '#ffffff')
 expect_exit(status.cmd_signoff, ns(episode=str(ep)), contains='')
 expect_exit(status.cmd_thumb_choice, ns(episode=str(ep), pick='1', note='Sếp chọn trên item E903, 2026-12-07'), contains='khác cặp')
 ok('sửa ảnh sau khi trình: signoff và thumb-choice bị chặn')

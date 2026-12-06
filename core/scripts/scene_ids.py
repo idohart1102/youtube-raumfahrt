@@ -1,0 +1,179 @@
+"""Id cảnh ổn định giữa các lần dựng lại kế hoạch cảnh (sổ lỗi 74, MrBeast giao 2026-12-06; áp từ tập nhận core này).
+
+Lỗi cũ: mỗi lần sinh lại edl.json, cảnh bị đánh số lại theo thứ tự. h0 (băm cảnh của ảnh ghép, contact_sheet.scene_h0) chứa id
+và tên clip theo id, nên cả tập mất duyệt (E004: 213/246 cảnh soi lại), GPT bắt lỗi mới ở cảnh đã ĐẠT, chạm trần can_sep.
+
+Cách làm (timeline.py gọi, sau khi tính xong cảnh, trước khi ghi build/):
+  cảnh mới được ghép với cảnh của lần dựng trước (build/episode.json + cuts.json + timeline.json cũ) theo 3 bậc:
+    1. băm nội dung không chứa id (sig): cùng hình, cùng nguồn + điểm vào, cùng độ dài khung, cùng lời, cùng năm → giữ id cũ;
+    2. nguồn + điểm vào (clip) hoặc nguồn (ảnh), duy nhất ở cả hai phía → giữ id cũ (nội dung đổi nên h0 đổi, soi lại,
+       lượt trượt đi theo cảnh);
+    3. cùng chương, cùng loại, mốc đầu lệch ≤ 1 giây (cảnh sửa tại chỗ) → giữ id cũ.
+  Cảnh không ghép được giữ id ghi trong edl.json nếu id đó chưa từng dùng, không thì nhận id mới (tiền tố phổ biến nhất, số kế
+  tiếp). Id đã dùng (build cũ, build/scene_ids.json, qa/sheet_ok.json, qa/sheet_rounds.json) không cấp lại cho cảnh khác,
+  để cảnh mới không thừa hưởng duyệt hay lượt trượt của cảnh cũ.
+  Id đổi thì edl.json được ghi lại với id ổn định (plan_lint, gpt_review đọc edl.json theo id), danh sách đổi in ra màn hình.
+Công thức h0 KHÔNG đổi: cảnh không đổi giữ id thì giữ nguyên duyệt trong qa/sheet_ok.json, lượt ở qa/sheet_rounds.json.
+"""
+import re
+from collections import Counter
+
+import rz
+
+FPS = rz.CFG['render']['fps']
+NEAR = 1.0  # giây: bậc 3, cảnh sửa tại chỗ
+
+
+def _rel(x, f0):
+    import render  # noqa: PLC0415
+    return render.rel(x, f0)
+
+
+def sig(scene: dict, cut: dict | None, line: str, year) -> str:
+    """Băm nội dung cảnh không chứa id (và không chứa tên clip theo id)."""
+    s = {k: v for k, v in scene.items() if k not in ('id', 'start', 'end') and not k.startswith('_')}
+    if scene.get('kind') == 'clip':
+        s.pop('src', None)
+    f0 = round(scene['start'] * FPS)
+    nf = round(scene['end'] * FPS) - f0
+    c = {k: (cut or {}).get(k) for k in ('src', 'in', 'speed')} if cut else None
+    return rz.sha(_rel(s, f0), nf, c, year, line)
+
+
+def foot_key(scene: dict, cut: dict | None, ref):
+    if scene.get('kind') == 'clip' and cut:
+        return ('clip', cut.get('src'), round(float(cut.get('in') or 0), 2))
+    if scene.get('kind') in ('still', 'doc', 'ai') and ref:
+        return (scene['kind'], ref)
+    return None
+
+
+def describe(scenes, cuts, ctx):
+    """scenes: cảnh dạng episode.json; cuts: {id: cut}; ctx: {id: {'line','year','src'}} → danh sách mô tả để ghép."""
+    out = []
+    for s in scenes:
+        c = cuts.get(s['id'])
+        x = ctx.get(s['id']) or {}
+        out.append({'id': s['id'], 'ch': s.get('ch'), 'kind': s.get('kind'), 'start': s['start'],
+                    'sig': sig(s, c, x.get('line', ''), x.get('year')), 'foot': foot_key(s, c, x.get('src'))})
+    return out
+
+
+def previous(ep):
+    """Mô tả cảnh của lần dựng trước, đọc từ build/ cũ (không cần tệp trạng thái riêng)."""
+    b = ep / 'build'
+    epi = rz.load_json(b / 'episode.json', {}) or {}
+    tl = rz.load_json(b / 'timeline.json', {}) or {}
+    if not epi.get('scenes') or not tl.get('scenes_ctx'):
+        return []
+    cuts = {c['id']: c for c in rz.load_json(b / 'cuts.json', []) or []}
+    ctx = {c['id']: c for c in tl['scenes_ctx']}
+    return describe(epi['scenes'], cuts, ctx)
+
+
+def used_ids(ep, old) -> set:
+    st = rz.load_json(ep / 'build' / 'scene_ids.json', {}) or {}
+    out = set(st.get('seen') or []) | {o['id'] for o in old}
+    for f in ('sheet_ok.json', 'sheet_rounds.json'):
+        out |= set((rz.load_json(ep / 'qa' / f, {}) or {}).keys())
+    return out
+
+
+def match(old, new):
+    """Trả {chỉ số cảnh mới: id cũ}. Ghép 1-1, theo bậc 1 → 2 → 3."""
+    got, taken = {}, set()
+    # bậc 1: sig (cảnh trùng sig thì ghép theo thứ tự)
+    pool = {}
+    for o in old:
+        pool.setdefault(o['sig'], []).append(o['id'])
+    for i, n in enumerate(new):
+        lst = pool.get(n['sig'])
+        while lst:
+            oid = lst.pop(0)
+            if oid not in taken:
+                got[i] = oid
+                taken.add(oid)
+                break
+    # bậc 2: nguồn + điểm vào, duy nhất ở cả hai phía
+    oc = Counter(o['foot'] for o in old if o['foot'])
+    nc = Counter(n['foot'] for n in new if n['foot'])
+    by_foot = {o['foot']: o['id'] for o in old if o['foot'] and oc[o['foot']] == 1}
+    for i, n in enumerate(new):
+        if i in got or not n['foot'] or nc[n['foot']] != 1:
+            continue
+        oid = by_foot.get(n['foot'])
+        if oid and oid not in taken:
+            got[i] = oid
+            taken.add(oid)
+    # bậc 3: cùng chương, cùng loại, mốc đầu gần nhất trong NEAR giây
+    for i, n in enumerate(new):
+        if i in got:
+            continue
+        cand = [o for o in old if o['id'] not in taken and o['ch'] == n['ch'] and o['kind'] == n['kind']
+                and abs(o['start'] - n['start']) <= NEAR]
+        if cand:
+            oid = min(cand, key=lambda o: abs(o['start'] - n['start']))['id']
+            got[i] = oid
+            taken.add(oid)
+    return got
+
+
+def _split(i):
+    m = re.match(r'^([A-Za-z_]*)(\d+)$', str(i))
+    return (m.group(1), m.group(2)) if m else (None, None)
+
+
+def assign(old, new, edl_ids, used):
+    """Id ổn định cho từng cảnh mới. edl_ids: id ghi trong edl.json (theo thứ tự cảnh)."""
+    got = match(old, new)
+    ids = [None] * len(new)
+    taken = set(got.values())
+    for i, oid in got.items():
+        ids[i] = oid
+    pref = Counter(_split(x)[0] for x in (list(used) + list(edl_ids)) if _split(x)[0] is not None)
+    prefix = pref.most_common(1)[0][0] if pref else 's'
+    nums = [int(_split(x)[1]) for x in (set(used) | set(edl_ids) | taken) if _split(x)[0] == prefix]
+    nxt = max(nums, default=0) + 1
+    width = max([3] + [len(_split(x)[1]) for x in edl_ids if _split(x)[0] == prefix])
+    for i, eid in enumerate(edl_ids):
+        if ids[i] is not None:
+            continue
+        if eid not in used and eid not in taken and eid not in ids:
+            ids[i] = eid
+        else:
+            ids[i] = f'{prefix}{nxt:0{width}d}'
+            nxt += 1
+        taken.add(ids[i])
+    return ids, got
+
+
+def stabilize(ep, plan, scenes, cuts, keep_raw=False):
+    """Đổi id trong scenes/cuts (và plan['scenes']) sang id ổn định. Trả (ids_đổi {cũ_edl: mới}, số giữ, số mới)."""
+    old = previous(ep)
+    if keep_raw or not old:
+        return {}, 0, len(scenes)
+    cmap = {c['id']: c for c in cuts}
+    new = describe(scenes, cmap, {s['id']: {'line': s.get('_line', ''), 'year': s.get('_year'), 'src': s.get('_src')}
+                                   for s in scenes})
+    edl_ids = [s['id'] for s in scenes]
+    ids, got = assign(old, new, edl_ids, used_ids(ep, old))
+    ren = {a: b for a, b in zip(edl_ids, ids) if a != b}
+    if ren:
+        by_old = {s['id']: s for s in plan['scenes']}
+        for s, nid in zip(scenes, ids):
+            raw = by_old.get(s['id'])
+            if s['kind'] == 'clip':
+                s['src'] = f'clips/{nid}.mp4'
+                if s['id'] in cmap:
+                    cmap[s['id']]['id'] = nid
+            if raw is not None:
+                raw['id'] = nid
+            s['id'] = nid
+    return ren, len(got), len(scenes) - len(got)
+
+
+def save_seen(ep, scenes):
+    p = ep / 'build' / 'scene_ids.json'
+    st = rz.load_json(p, {}) or {}
+    st['seen'] = sorted(set(st.get('seen') or []) | {s['id'] for s in scenes})
+    rz.save_json(p, st)
