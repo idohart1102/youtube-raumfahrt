@@ -425,3 +425,4 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T11:53:01 gỡ cờ dừng (thêm 1 lượt cho thumbnail): MrBeast quyết 2026-12-06: PA2c Telstar trượt luật 3.4 và 2.1.3, làm PA2 mới trong luật
 - 2026-12-06T12:00:31 thumbnail: trình Sếp 2 phương án (P1 P1b-1450km.jpg vidIQ 86, khuyên; P2 PA2n-maunaloa-hiro.jpg vidIQ 80); chờ Sếp chọn, thumbnail chưa giao kho
 - 2026-12-06T13:17:00 upgrade-core None → 7d1ae584bf7c: MrBeast quyết 2026-12-06: Sếp chốt render lại chỉ áp luật hình mới
+- 2026-12-06T13:18:11 upgrade-core 7d1ae584bf7c → c4a6f879378d: MrBeast quyết 2026-12-06: Sếp chốt render lại chỉ áp luật hình mới (gồm 656cd8e tên người nói ở lời trích then chốt)
