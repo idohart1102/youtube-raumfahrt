@@ -446,3 +446,14 @@ F27d:
   kind: video
   death_audio: false
   note: 'Opus 2026-12-06: bản dẫn xuất của F27 cho p040 (MrBeast: bỏ nền trắng chói), ffmpeg lutyuv đảo độ sáng'
+F43:
+  file: media/raw/F43-europe-bluemarble.jpg
+  title: Mitteleuropa, NASA Blue Marble Shaded Relief + Bathymetry
+  archive: NASA Worldview/GIBS
+  url: https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&LAYERS=BlueMarble_ShadedRelief_Bathymetry&CRS=EPSG:4326&BBOX=40,-6,60,24&FORMAT=image/jpeg&WIDTH=1920&HEIGHT=1280
+  license: Public Domain (NASA Blue Marble, NASA Earth Observatory/GIBS; US-Regierungswerk) – bearbeitet
+  credit: NASA
+  year: 2004
+  kind: image
+  death_audio: false
+  note: 'Opus 2026-12-06: bản đồ nền cho s078a (họp ESA ở Đức 1990), không vẽ biên giới'

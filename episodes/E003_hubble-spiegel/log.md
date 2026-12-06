@@ -458,3 +458,21 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T22:23:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261206-221946/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch02_20261206-221946); bản gốc còn
 - 2026-12-06T22:23:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261206-221946/video.mp4 (8.1 MB): bản sao gửi người chấm (qc-chapter_ch02_20261206-221946); bản gốc còn
 - 2026-12-06T22:23:22 prune.py: đã dọn 2 file, giải phóng 0.01 GB
+- 2026-12-06T22:32:00 gỡ cờ dừng (thêm 1 lượt cho chapter:ch04): MrBeast quyết 2026-12-06: ch04 trượt xác nhận toàn chương (82, 1 lỗi nặng s078 minh hoạ Remotion tự vẽ đứng yên). Dựng lại s078 theo luật sa bàn mới, sửa 4 lỗi nhẹ, chấm lại
+- 2026-12-06T22:36:44 dọn media bị loại [chunk-cu] build/chunks/p070__final_4818afa041d7.mp4 (4.9 MB): cảnh p070 không còn trong kế hoạch
+- 2026-12-06T22:36:44 dọn media bị loại [clip-bo] build/public/clips/p070.json (0.0 MB): cảnh p070 không còn trong kế hoạch
+- 2026-12-06T22:36:44 dọn media bị loại [clip-bo] build/public/clips/p070.mp4 (3.0 MB): cảnh p070 không còn trong kế hoạch
+- 2026-12-06T22:36:44 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261206-222339/audio.mp3 (1.0 MB): bản sao gửi người chấm (qc-chapter_ch00_20261206-222339); bản gốc còn
+- 2026-12-06T22:36:44 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261206-222339/video.mp4 (9.2 MB): bản sao gửi người chấm (qc-chapter_ch00_20261206-222339); bản gốc còn
+- 2026-12-06T22:36:44 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261206-222345/audio.mp3 (2.4 MB): bản sao gửi người chấm (qc-chapter_ch01_20261206-222345); bản gốc còn
+- 2026-12-06T22:36:44 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261206-222345/video.mp4 (18.5 MB): bản sao gửi người chấm (qc-chapter_ch01_20261206-222345); bản gốc còn
+- 2026-12-06T22:36:44 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261206-222710/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch02_20261206-222710); bản gốc còn
+- 2026-12-06T22:36:44 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261206-222710/video.mp4 (8.1 MB): bản sao gửi người chấm (qc-chapter_ch02_20261206-222710); bản gốc còn
+- 2026-12-06T22:36:44 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261206-222815/audio.mp3 (2.1 MB): bản sao gửi người chấm (qc-chapter_ch04_20261206-222815); bản gốc còn
+- 2026-12-06T22:36:44 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261206-222815/video.mp4 (11.3 MB): bản sao gửi người chấm (qc-chapter_ch04_20261206-222815); bản gốc còn
+- 2026-12-06T22:36:44 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261206-223209/audio.mp3 (1.3 MB): bản sao gửi người chấm (qc-chapter_ch05_20261206-223209); bản gốc còn
+- 2026-12-06T22:36:44 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261206-223209/video.mp4 (10.9 MB): bản sao gửi người chấm (qc-chapter_ch05_20261206-223209); bản gốc còn
+- 2026-12-06T22:36:44 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261206-223212/audio.mp3 (2.3 MB): bản sao gửi người chấm (qc-chapter_ch06_20261206-223212); bản gốc còn
+- 2026-12-06T22:36:44 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261206-223212/video.mp4 (17.2 MB): bản sao gửi người chấm (qc-chapter_ch06_20261206-223212); bản gốc còn
+- 2026-12-06T22:36:44 prune.py: đã dọn 15 file, giải phóng 0.09 GB
+- 2026-12-06 Opus: xác nhận toàn chương ch05 94, ch06 93 ĐẠT. ch04 (MrBeast msg_c21f40ba9c95): không có ảnh thật PD của Crocker/họp ESA 1990 (NASA images chỉ có ảnh 2010); s078 dựng lại = bản đồ NASA Blue Marble F43 (lớp nền role bg) + dấu Đức + nhãn; p153 vòi sen sa bàn 9router ai01 (cx/gpt-image-2.6-sunburst, check_cutout ĐẠT) + mũi tên; p066 camera; p068 nhãn ESA-Kamera · Dornier; s081 chậm 0,7 thay p070. Ảnh ghép ĐẠT (đã xem khung).

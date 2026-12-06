@@ -49,11 +49,11 @@
   "note": ""
  },
  "s078": {
-  "h0": "3734747aef4f",
+  "h0": "73e3764bf6f4",
   "by": "gpt-6.2-sol",
-  "page_sha": "81b3ca1d9d8f",
-  "ts": "2026-12-06T16:36:34",
-  "note": "Hai khung đầu chỉ có một nét dọc, chưa gợi được cuộc họp ESA hay James Crocker mà lời đang kể."
+  "page_sha": "90c6446dd893",
+  "ts": "2026-12-06T22:41:11",
+  "note": ""
  },
  "s085": {
   "h0": "97d8aad07b34",
@@ -448,10 +448,10 @@
   "note": "Cả ba khung có nhãn Mono «Spiegelarme von COSTAR» ở góc dưới trái. Nhãn gọi tên bộ phận, ngoài nhóm người, nơi và thời điểm."
  },
  "s081": {
-  "h0": "191eb742fb6a",
+  "h0": "a3822af7fe90",
   "by": "gpt-6.2-sol",
-  "page_sha": "7725baef5976",
-  "ts": "2026-12-06T20:32:39",
+  "page_sha": "90c6446dd893",
+  "ts": "2026-12-06T22:41:11",
   "note": ""
  },
  "p063": {
@@ -468,19 +468,12 @@
   "ts": "2026-12-06T18:58:17",
   "note": ""
  },
- "p066": {
-  "h0": "3f69626532da",
-  "by": "gpt-6.2-sol",
-  "page_sha": "39fbd6528b4b",
-  "ts": "2026-12-06T19:05:28",
-  "note": "Khung mở tên chương chỉ có một chấm mờ, khó nhận ra ảnh sao. Hai khung sau minh họa rõ sai lệch 2,2 µm ở rìa gương. [NASA](https://science.nasa.gov/missions/hubble/nasa-provides-venerable-hubble-hardware-to-smithsonian/)"
- },
  "p068": {
-  "h0": "91cf94564238",
+  "h0": "46521cb61dce",
   "by": "gpt-6.2-sol",
-  "page_sha": "37e059fb09e2",
-  "ts": "2026-12-06T18:58:17",
-  "note": "Khung 2–3 làm rõ vị trí của FOC trên sơ đồ Hubble."
+  "page_sha": "90c6446dd893",
+  "ts": "2026-12-06T22:41:11",
+  "note": "Mẫu đầu cảnh chỉ thấy nền tối và logo R. Ảnh ghép chưa cho biết khoảng nền trống kéo dài bao lâu."
  },
  "p069": {
   "h0": "695ea2729910",
@@ -1517,5 +1510,19 @@
   "page_sha": "8ff83a5cdf6d",
   "ts": "2026-12-06T22:17:04",
   "note": ""
+ },
+ "p153": {
+  "h0": "61e4ad5267b6",
+  "by": "gpt-6.2-sol",
+  "page_sha": "90c6446dd893",
+  "ts": "2026-12-06T22:41:11",
+  "note": ""
+ },
+ "p066": {
+  "h0": "6950c708962c",
+  "by": "gpt-6.2-sol",
+  "page_sha": "b638bff87df7",
+  "ts": "2026-12-06T22:44:50",
+  "note": "Khung 1 chỉ có một chấm mờ sau tên chương, khó nhận ra ảnh sao. Ở khung 2–3, ô chữ nhật trống chưa gợi được thiết bị đo mà lời nhắc tới."
  }
 }

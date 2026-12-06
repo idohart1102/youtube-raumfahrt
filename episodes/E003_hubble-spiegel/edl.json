@@ -1435,12 +1435,15 @@
     "method": "a",
     "camera": {
      "from": {
-      "s": 1.1,
-      "tilt": 5
+      "s": 1.0,
+      "tilt": 5,
+      "x": 0
      },
      "to": {
-      "s": 1.0,
-      "tilt": 2
+      "s": 1.12,
+      "tilt": 1,
+      "x": 40,
+      "y": -10
      }
     },
     "items": [
@@ -1634,7 +1637,7 @@
       "tag": "text",
       "x": 1380,
       "y": 760,
-      "text": "FOC · Dornier",
+      "text": "ESA-Kamera · Dornier",
       "color": "red",
       "size": 48,
       "at": "ch04_3:Dornier",
@@ -1684,125 +1687,149 @@
    "kind": "illus",
    "year": 1990,
    "illus": {
-    "method": "a",
+    "method": "b",
     "camera": {
      "from": {
-      "s": 1.1,
-      "tilt": 6
+      "s": 1.0,
+      "tilt": 0
      },
      "to": {
-      "s": 1.0,
-      "tilt": 3
+      "s": 1.35,
+      "tilt": 0,
+      "x": -90,
+      "y": -40
      }
     },
+    "layers": [
+     {
+      "img": "F43",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "h": 1.1852,
+      "role": "bg"
+     }
+    ],
     "items": [
      {
-      "tag": "line",
-      "x1": 760,
-      "y1": 220,
-      "x2": 760,
-      "y2": 860,
-      "color": "white",
-      "width": 6,
-      "at": "ch04_4:Dann",
-      "dur": 1.2,
-      "grow": true
-     },
-     {
-      "tag": "rect",
-      "x": 730,
-      "y": 700,
-      "w": 60,
-      "h": 40,
+      "tag": "circle",
+      "x": 1056,
+      "y": 576,
+      "r": 22,
       "color": "ice",
       "width": 4,
-      "at": "ch04_4:Dusche",
-      "dur": 0.6
-     },
-     {
-      "tag": "rect",
-      "x": 730,
-      "y": 330,
-      "w": 60,
-      "h": 40,
-      "color": "ice",
-      "width": 4,
-      "at": "ch04_4:hochschieben",
-      "dur": 0.6
-     },
-     {
-      "tag": "line",
-      "x1": 790,
-      "y1": 350,
-      "x2": 900,
-      "y2": 300,
-      "color": "ice",
-      "width": 5,
-      "at": "ch04_4:kippen",
-      "dur": 0.5,
-      "grow": true
-     },
-     {
-      "tag": "line",
-      "x1": 790,
-      "y1": 350,
-      "x2": 790,
-      "y2": 260,
-      "color": "ice",
-      "width": 5,
-      "at": "ch04_4:klappen",
-      "dur": 0.5,
-      "grow": true
-     },
-     {
-      "tag": "line",
-      "x1": 1200,
-      "y1": 600,
-      "x2": 1380,
-      "y2": 480,
-      "color": "white",
-      "width": 5,
-      "at": "ch04_4:klappen+1.5",
+      "at": "ch04_4:Deutschland",
       "dur": 0.6,
-      "grow": true
+      "fill": "rgba(143,211,255,0.85)"
      },
      {
       "tag": "circle",
-      "x": 1390,
+      "x": 1056,
+      "y": 576,
+      "r": 90,
+      "color": "ice",
+      "width": 3,
+      "at": "ch04_4:Deutschland+0.3",
+      "dur": 0.8
+     },
+     {
+      "tag": "text",
+      "x": 1056,
       "y": 470,
-      "r": 18,
-      "color": "ice",
-      "width": 3,
-      "at": "ch04_4:klappen+1.8",
-      "dur": 0.6,
-      "fill": "rgba(143,211,255,0.8)"
-     },
-     {
-      "tag": "line",
-      "x1": 1200,
-      "y1": 600,
-      "x2": 1380,
-      "y2": 720,
+      "text": "ESA-Treffen, Deutschland",
       "color": "white",
-      "width": 5,
-      "at": "ch04_4:klappen+2.1",
+      "size": 44,
+      "at": "ch04_4:ESA",
       "dur": 0.6,
-      "grow": true
-     },
-     {
-      "tag": "circle",
-      "x": 1390,
-      "y": 730,
-      "r": 18,
-      "color": "ice",
-      "width": 3,
-      "at": "ch04_4:klappen+2.4",
-      "dur": 0.6,
-      "fill": "rgba(143,211,255,0.8)"
+      "anchor": "middle",
+      "font": "mono"
      }
     ]
    },
-   "illus_reason": "Von der Idee unter der Dusche gibt es kein Bild; Zeichnung des verschiebbaren Duschkopfs und des daraus abgeleiteten Klapparm-Prinzips (facts F28, F29)."
+   "illus_reason": "Vom ESA-Treffen und von James Crocker gibt es kein freies Bild aus der Zeit; echte NASA-Karte (Blue Marble, F43) mit Markierung Deutschland, Remotion nur Kamera, Markierung, Beschriftung (facts F28).",
+   "illus_method": "b"
+  },
+  {
+   "id": "p153",
+   "at": "ch04_4:Eines",
+   "kind": "illus",
+   "year": 1990,
+   "illus_method": "c",
+   "illus_reason": "Von der Idee unter der Dusche gibt es kein Bild; neutrales Modell eines Duschkopfs an einer Schiebestange (9router, cx/gpt-image-2.6-sunburst, images.yaml ai01), Bewegungen als Pfeile (facts F28, F29).",
+   "illus": {
+    "method": "c",
+    "camera": {
+     "from": {
+      "s": 1.08,
+      "tilt": 3
+     },
+     "to": {
+      "s": 1.0,
+      "tilt": 1
+     }
+    },
+    "layers": [
+     {
+      "img": "ai01",
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.25,
+      "h": 0.6667
+     }
+    ],
+    "items": [
+     {
+      "tag": "line",
+      "x1": 720,
+      "y1": 780,
+      "x2": 720,
+      "y2": 420,
+      "color": "ice",
+      "width": 6,
+      "at": "ch04_4:hochschieben",
+      "dur": 0.8,
+      "grow": true
+     },
+     {
+      "tag": "path",
+      "d": "M700,460 L720,420 L740,460",
+      "color": "ice",
+      "width": 6,
+      "at": "ch04_4:hochschieben+0.6",
+      "dur": 0.3
+     },
+     {
+      "tag": "path",
+      "d": "M1110,240 Q1180,330 1110,430",
+      "color": "ice",
+      "width": 6,
+      "at": "ch04_4:kippen",
+      "dur": 0.6,
+      "grow": true
+     },
+     {
+      "tag": "path",
+      "d": "M1060,250 Q960,170 860,240",
+      "color": "white",
+      "width": 6,
+      "at": "ch04_4:klappen",
+      "dur": 0.7,
+      "grow": true
+     },
+     {
+      "tag": "text",
+      "x": 864,
+      "y": 980,
+      "text": "hoch · kippen · klappen",
+      "color": "ice",
+      "size": 40,
+      "at": "ch04_4:hochschieben",
+      "dur": 0.6,
+      "anchor": "middle",
+      "font": "mono"
+     }
+    ]
+   }
   },
   {
    "id": "s079",
@@ -1827,15 +1854,8 @@
    "kind": "clip",
    "src": "F13",
    "in": 2266.7,
-   "year": 1993
-  },
-  {
-   "id": "p070",
-   "at": "ch04_6",
-   "kind": "clip",
-   "src": "F13",
-   "in": 790.6,
-   "year": 1993
+   "year": 1993,
+   "speed": 0.7
   },
   {
    "id": "p071",
