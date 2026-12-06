@@ -85,6 +85,6 @@ Cập nhật từ `docs/error-log.md` sau mỗi tập.
 15. Từ E002: còn nhãn "KI-Illustration" hoặc câu, chữ báo AI trong video.
 16. Cùng một đoạn tư liệu dùng hai lần trong tập.
 17. Cảnh quá ngắn gây giật (từ E002 bản dựng lại: mọi cảnh dưới 1 giây là lỗi, hơn 3 cảnh dưới 2 giây liền nhau là lỗi trừ đoạn dựng nhanh có chủ ý; E001: dưới 1,5 giây); cảnh tư liệu dài trên 12 giây gây chùng. Cảnh mở là hình ấn tượng nhất tập, lần chuyển cảnh đầu trong giây 5-8 (Sếp chốt 2026-12-06).
-18. Tên chương đặt trên nền quá sáng, khó đọc.
+18. Tên chương đặt trên nền quá sáng, khó đọc; tên chương trên hình có chữ "KAPITEL" hoặc số chương (Sếp chốt 2026-12-06, hiệu lực ngay: chỉ ghi tên chương).
 19. Mốc chương trong mô tả không khớp bản dựng thật.
 20. Chữ hoặc nhãn lọt vào vùng màn hình kết 15-20 giây cuối.

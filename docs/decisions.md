@@ -248,6 +248,11 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   - **M5**: `rclone` client_id riêng thuộc tài khoản Sếp, để nguyên ở mục Đang chờ.
   - **M6** duyệt: E003-E005 (trên `core_ver` cũ) bọc lệnh nặng bằng `heavy.py` của main (`heavy.py run --what <việc> --ep <mã> -- <lệnh>`) để dùng chung hàng đợi việc nặng toàn máy.
 
+- 2026-12-06 **Sếp chốt trực tiếp: thẻ chương không ghi "KAPITEL" hay số chương** (luật cứng 10 thỏa vì Sếp quyết; hiệu lực ngay, không chờ đợt gộp M2). Tên chương trên hình chỉ ghi tên/nội dung chương, kiểu phim tài liệu. Danh sách chương trong mô tả YouTube giữ nguyên. Dòng phụ kiểu phim tài liệu (năm, địa điểm) chưa làm, để việc khác.
+  - Máy: `core/remotion` bỏ dòng kicker (`theme.ts`, `skins.ts` bỏ ô `titleKicker`; `ChapterTitle.tsx` chỉ còn vạch xanh băng và tên chương, neo đáy nên tên chương giữ chỗ cũ); font, màu bộ áo không đổi. `plan_lint.py` báo lỗi tên chương mở bằng "Kapitel"/"Teil n"/"1."/"II.".
+  - Docs: `card-rules.md` mục 3.1, `craft-playbook.md` B.1, `bo-ao.md`, `review-brief.md` lỗi vặt 18, `qc-checklist.md`, `core/remotion/README.md`.
+  - Áp cho tập nào: đổi `core/remotion/src` làm đổi mã băm mọi cảnh và chữ ký chương. E001, E002 (trong kho) không dựng lại. **E003, E004, E005** (chưa render chương) phải `status.py upgrade-core <mã> --reason "MrBeast quyết 2026-12-06: thẻ chương bỏ KAPITEL (Sếp chốt)"` trước bước render chương (4d-4e) để nhận; worker của từng tập tự chạy ở ranh giới bước, gộp chung với M3. Tập mở từ commit này nhận sẵn.
+
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library. Phải xong trước tập thật đầu tiên.
 - Banner làm lại (logo đã chốt 2026-12-06, avatar mới chờ Sếp thay trên YouTube Studio); tên các kênh 2-3 và bộ áo của chúng.

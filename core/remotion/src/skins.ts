@@ -26,7 +26,7 @@ export const SKINS: Record<string, Skin> = {
       mono: '"IBM Plex Mono", monospace',
       serif: '"IBM Plex Serif", serif',
     },
-    look: {clipFilter: 'saturate(0.9) contrast(1.04)', stillFilter: 'contrast(1.03)', titleWeight: 600, titleCase: 'none', titleKicker: 'KAPITEL'},
+    look: {clipFilter: 'saturate(0.9) contrast(1.04)', stillFilter: 'contrast(1.03)', titleWeight: 600, titleCase: 'none'},
     grain: 0.06,
     logo: {src: 'brand/raumzeugen-r-bug-color-256.png', size: 88, right: 52, top: 44, opacity: 0.85, fade: 0}, // [logo] Sếp chốt 2026-12-06: 3 màu, đậm 85%; Sếp sửa 2026-12-06: hiện liên tục cả video, không ẩn, không mờ
   },
