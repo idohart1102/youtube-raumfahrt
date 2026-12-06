@@ -123,7 +123,7 @@ Cả hai đều có ô „8. JULI 1962 · 23 UHR …“ (8/7/1962, 23 giờ) ki�
   - Skill `dong-goi` (dòng chữ thumbnail) và mẫu `templates/phieu-loi-hua.md`.
   - `check_title.py`: thêm `--topic`, chặn khi quá 6 từ, chặn khi không có từ khóa chủ đề, chỉ chặn lặp chữ ngoài từ khóa chủ đề.
   - `render_thumb.py`: chặn `label`, chặn khi quá 6 từ, đổi ví dụ trong phần ghi chú đầu file.
-- **Còn lại cho MrBeast**: ghi dòng quyết định v5.2 vào `docs/decisions.md` và dòng trạng thái vào `AGENTS.md`. Agent bị chặn quyền sửa hai file này (luật cứng 10).
+- **Đã ghi thêm** (MrBeast giao 2026-12-06): dòng quyết định v5.2 trong `docs/decisions.md`, dòng trạng thái và phiên bản luật trong `AGENTS.md`.
   - `docs/bo-ao.md` dòng 10 và `card-rules.md` nói về nhãn thời điểm **trong video**, không đổi.
   - `status.py thumb-offer` không vẽ nhãn, không cần sửa.
   - Phép thử cỡ nhỏ cũ (3.1 điểm 7) giữ nguyên làm bước kỹ thuật; điểm 0 là bước nội dung.
@@ -177,7 +177,7 @@ Tiêu đề đã duyệt: „Atomwaffe im All: Was uns Starfish Prime schon 1962
 | Phép thử 1 giây (tự chấm; cần cổng M9 hoặc người chấm độc lập xác nhận) | Chủ đề: Y. Chủ thể: Y (tên lửa phóng; ở cỡ nhỏ khối lửa nổi hơn thân tên lửa). **Đạt** | Chủ đề: Y. Chủ thể: Y (Trái Đất). **Đạt** |
 | Từ khóa chủ đề (`check_title.py --topic Atombombe,Atomwaffe`) | Đạt | Đạt |
 | vidIQ (`vidiq_score_thumbnail`; chỗ gắn là video tagesschau fQi31mhnGpg, không phải video của kênh; điểm chỉ so được trong cùng lượt chấm) | **94** | **81** |
-| Biến thể 3.4 | **Cần MrBeast quyết.** Tên lửa lệch phải, chữ trái: hình thức giống A (vật thể). Nhưng con số 400 km là cú lật, giống tiền lệ P1c („1.450 KM“ trên ảnh tràn khung, xếp C, qua cổng Carbon), nên có thể xếp C. `docs/kho.md` ghi E001 và E002 cùng kênh raumzeugen, E001 là A. Nếu xếp A thì mẫu 1 phạm 3.4 | C (sơ đồ vành đai bức xạ), khác E001 |
+| Biến thể 3.4 | **C** (MrBeast quyết 2026-12-06: con số 400 km là cú lật, theo tiền lệ P1c); khác E001 (A), không phạm 3.4 | C (sơ đồ vành đai bức xạ), khác E001 |
 
 Hai bản cũ, chấm cùng lượt để so: PA1 `cu-PA1-P1c-1450km.jpg` vidIQ 87; PA2 `cu-PA2-PA2n-maunaloa-hiro.jpg` vidIQ 80. Ảnh gốc ở `pollock/episodes/E002_starfish-prime-1962/goi-dang/thumb/` được chép sang, không bị đụng.
 
