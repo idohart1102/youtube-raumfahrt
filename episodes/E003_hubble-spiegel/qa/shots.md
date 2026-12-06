@@ -1,5 +1,5 @@
 # Danh mục cảnh nguồn (E003)
-965 cảnh, 34 cảnh dưới 2 s (dùng tiết chế: tối đa 3 cảnh ngắn liền nhau, trừ montage_ok).
+982 cảnh, 34 cảnh dưới 2 s (dùng tiết chế: tối đa 3 cảnh ngắn liền nhau, trừ montage_ok).
 
 | Mã | Dài | Vật | Nơi | Người | Chữ trên hình | CL | Đẹp | Chuyển động | Hỏng |
 |---|---|---|---|---|---|---|---|---|---|
@@ -612,6 +612,19 @@ FLIGHT DAY 8 | 3 | 6 | có | Có mối nối từ huy hiệu sang cảnh Trái �
 | F12@614.2 | 7.9 | Đoàn phi hành gia đi về phía xe bạc có sọc đỏ | Khu đón xe ngoài tòa nhà, ban đêm | không rõ | NASA | 3 | 8 | có |  |
 | F12@622.1 | 7.9 | Cửa xe mở, phi hành gia và nhóm người tập trung bên cửa | Bên hông xe, ngoài trời ban đêm | không rõ | NASA
 7 | 3 | 6 | có |  |
+| F12@1410.0 | 3.7 | Các dãy bàn điều khiển có người ngồi làm việc, cờ Mỹ treo phía trên. | Phòng điều khiển. | không rõ |  | 3 | 7 |  | Viền đen hai bên. |
+| F12@1413.7 | 5.6 | Đồng hồ đếm ngược phát sáng cạnh cột cờ. | Ngoài trời ban đêm. | không rõ | -00:01:34 / -00:01:32 / -00:01:30 | 2 | 7 | có | Phần lớn khung hình tối. |
+| F12@1419.3 | 5.7 | Tàu con thoi dựng đứng cạnh tháp có đèn đỏ. | Bệ phóng ban đêm. | không rõ |  | 3 | 8 |  |  |
+| F12@1425.0 | 5.6 | Tàu con thoi và bình nhiên liệu màu cam nổi bật cạnh tháp. | Bệ phóng ban đêm. | không rõ |  | 3 | 8 |  |  |
+| F12@1430.6 | 4.8 | Cận cảnh các miệng vòi động cơ, hơi trắng cuộn bên dưới. | Bên dưới đuôi tàu con thoi. | không rõ | 170 | 3 | 8 | có | Viền đen hai bên, hình hơi nhiễu. |
+| F12@1435.4 | 6.8 | Toàn cảnh từ xa của tàu con thoi được chiếu sáng cạnh tháp. | Bệ phóng ban đêm. | không rõ |  | 2 | 6 |  | Viền đen hai bên, mép ảnh ám tím. |
+| F12@1442.2 | 6.8 | Tàu con thoi trên bệ, với các đốm đèn đỏ quanh tháp và đèn xanh phía dưới. | Bệ phóng ban đêm. | không rõ |  | 2 | 6 |  | Viền đen hai bên, mép ảnh ám tím. |
+| F12@1449.0 | 6.8 | Toàn cảnh tàu con thoi và tháp, thân tàu sáng giữa khung tối. | Bệ phóng ban đêm. | không rõ |  | 2 | 6 |  | Viền đen hai bên, mép ảnh ám tím. |
+| F12@1455.8 | 6.8 | Tàu con thoi dựng đứng cạnh tháp giàn, đèn chiếu nổi trên nền trời đêm. | Bệ phóng | không rõ |  | 2 | 7 |  | Ám tím ở viền ảnh. |
+| F12@1462.6 | 6.7 | Cận cảnh các miệng vòi phun dưới đuôi tàu, hơi trắng cuộn bên dưới. | Bên dưới đuôi tàu tại bệ phóng | không rõ | 170 | 3 | 6 | có |  |
+| F12@1469.3 | 6.7 | Cận cảnh các miệng vòi phun dưới đuôi tàu, hơi trắng lan rộng về bên phải. | Bên dưới đuôi tàu tại bệ phóng | không rõ | 170 | 3 | 6 | có |  |
+| F12@1476.0 | 7.0 | Toàn cảnh tàu con thoi và tháp giàn trong đêm, chỉ một phần thân tàu được chiếu sáng. | Bệ phóng | không rõ |  | 2 | 5 |  |  |
+| F12@1483.0 | 7.0 | Tàu con thoi dựng đứng cạnh tháp giàn, vài đốm đèn hiện quanh chân bệ. | Bệ phóng | không rõ |  | 2 | 5 |  |  |
 | F12@1490.0 | 1.6 | Tàu con thoi và tháp phóng nhìn từ xa | Bệ phóng ban đêm | không rõ |  | 2 | 5 |  |  NGẮN |
 | F12@1491.6 | 6.0 | Các loa phụt động cơ và luồng hơi bên dưới | Dưới đuôi tàu con thoi | không rõ | 170 | 3 | 6 | có |  |
 | F12@1497.6 | 4.0 | Tia lửa bung thành chùm dưới các loa phụt | Dưới đuôi tàu con thoi | không rõ | 170 | 3 | 8 | có |  |
@@ -912,6 +925,10 @@ More Info (website): www.nasa.gov/kennedy | 3 | 3 |  |  |
 | F26@75.5 | 5.4 | Thiết bị dạng vệ tinh trên bệ, thân bọc bạc và các tấm pin sẫm màu. | Trong nhà xưởng, phía sau có cờ Mỹ. | không rõ | NASA | 4 | 8 | có |  |
 | F26@80.9 | 4.5 | Cận cảnh góc ghép hai mặt pin sẫm màu, có nẹp kim loại và các ô vuông nhỏ. | không rõ | không rõ |  | 4 | 7 | có |  |
 | F26@85.5 | 4.5 | Cận cảnh phần trên của hai mặt pin, với các miếng trắng hình chữ nhật hai bên góc ghép. | không rõ | không rõ |  | 4 | 7 | có |  |
+| F27@0.0 | 8.0 | Kính viễn vọng không gian dạng ống với hai tấm pin Mặt Trời, hiện qua nhiều góc. | Nền trắng xám. | không rõ |  | 4 | 8 | có |  |
+| F27@8.0 | 8.0 | Thân kính viễn vọng được làm mờ để làm nổi bật một đĩa tròn có quầng xanh. | Nền trắng xám. | không rõ |  | 3 | 7 | có |  |
+| F28@0.0 | 8.0 | Thiết bị không gian thân góc cạnh, có ăng-ten chảo, hiện qua nhiều góc. | Nền trắng. | không rõ |  | 4 | 7 | có |  |
+| F28@8.0 | 8.0 | Thân thiết bị được làm mờ để làm nổi bật một đĩa đen viền đỏ. | Nền trắng. | không rõ |  | 3 | 8 | có |  |
 | F33@120.0 | 7.1 | Kính thiên văn không gian dạng ống, nắp tròn mở và hai tấm pin | Nền sao | không rõ |  | 3 | 8 | có | Chuyển sang cận cảnh ống kính ở khung cuối |
 | F33@127.1 | 7.1 | Ống kính thiên văn dài trên giá đỡ |  | không rõ |  | 2 | 5 | có |  |
 | F33@134.3 | 7.1 | Ống kính thiên văn trên chân đỡ, sau đó là mái vòm với mặt trời ló bên rìa | Bên ngoài đài quan sát, có hàng cây | không rõ |  | 3 | 8 | có | Nối từ ống kính sang mái vòm, khung cuối có hình chồng |

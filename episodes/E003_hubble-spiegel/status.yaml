@@ -10,12 +10,12 @@ step: 4b-ke-hoach
 can_sep: false
 can_sep_reason: ''
 duration_s: 925.933333
-video_ratio: 0.777
+video_ratio: 0.799
 ai_images:
   ki: 0
   illustration: 0
 cards: 0
-scenes: 179
+scenes: 188
 first_pass_sheet_fail: 0.719
 final_score: null
 full_rerender: 0
@@ -31,10 +31,10 @@ drive_link: ''
 purge_at: ''
 channel: ''
 published: ''
-core_ver: 1e7e6eafd964
+core_ver: 56cf58985491
 title_approved: Das wichtigste Teleskop der Welt war blind – wegen 2 Mikrometern
 title_approved_by: Sếp, 2026-12-06, qua MrBeast (msg_d69f19e45e5e), vidIQ 88
-updated: '2026-12-06T17:33:44'
+updated: '2026-12-06T17:44:20'
 est_minutes: 15.4
 cap_bonus:
   script: 1

@@ -191,3 +191,5 @@
 {"ts": "2026-12-06T17:27:48", "model": "gpt-6.2-sol", "mode": "shots", "n": 12}
 {"ts": "2026-12-06T17:28:25", "model": "gpt-6.2-sol", "mode": "shots", "n": 12}
 {"ts": "2026-12-06T17:28:37", "model": "gpt-6.2-sol", "mode": "shots", "n": 2}
+{"ts": "2026-12-06T17:35:32", "model": "gpt-6.2-sol", "mode": "shots", "n": 12}
+{"ts": "2026-12-06T17:35:52", "model": "gpt-6.2-sol", "mode": "shots", "n": 5}

@@ -368,3 +368,23 @@ F37:
   year: 2024
   kind: video
   death_audio: false
+F38:
+  file: media/raw/F38-Technicians-inspect-primary-mirror-1982.jpg
+  title: Technicians inspect primary mirror 1982
+  archive: NASA Image and Video Library
+  url: http://images-assets.nasa.gov/image/8218871/8218871~orig.jpg
+  license: Public Domain (US-Regierungswerk, NASA MSFC, images.nasa.gov 8218871; Beleg https://images.nasa.gov/details/8218871)
+  credit: NASA / MSFC
+  year: 1982
+  kind: image
+  death_audio: false
+F39:
+  file: media/raw/F39-Primary-mirror-1979.jpg
+  title: Primary mirror 1979
+  archive: NASA Image and Video Library
+  url: http://images-assets.nasa.gov/image/7995584/7995584~orig.jpg
+  license: Public Domain (US-Regierungswerk, NASA MSFC, images.nasa.gov 7995584; Beleg https://images.nasa.gov/details/7995584)
+  credit: NASA / MSFC
+  year: 1979
+  kind: image
+  death_audio: false
