@@ -176,3 +176,4 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T20:30:33 prune.py: đã dọn 1 file, giải phóng 0.00 GB
 - 2026-12-06T20:37:48 upgrade-core 10cb4af10832 → a1b6e55d3346: MrBeast quyết 2026-12-06: core luật sa bàn (lớp nền dưới SVG, unify, check_cutout)
 - 2026-12-06 20:38 core luật sa bàn (a1b6e55d3346): làm lại cut-*, sab-* bỏ sắc màu và hạt đóng cứng (core Unify phủ chung); bản trước ghi đè cùng tên.
+- 2026-12-06T21:20:28 upgrade-core a1b6e55d3346 → 96cd789b10eb: MrBeast quyết 2026-12-06: khoá lượt chấm theo tập (sổ lỗi 77)
