@@ -325,9 +325,10 @@
    "id": "p025",
    "at": "ch01_3",
    "kind": "clip",
-   "src": "F33",
-   "in": 570.1,
-   "year": 1981
+   "src": "F41",
+   "in": 253.2,
+   "year": 1990,
+   "stand_in": "Montage von Hubble, VOA 1990"
   },
   {
    "id": "p026",
@@ -937,17 +938,8 @@
    "stand_in": "Teleskopstruktur 1983, nicht das Messgerät"
   },
   {
-   "id": "p047",
-   "at": "ch02_3:falsch#2",
-   "kind": "clip",
-   "src": "F40",
-   "in": 21.5,
-   "year": 1983,
-   "stand_in": "Arbeit am Teleskop 1983"
-  },
-  {
    "id": "p048",
-   "at": "ch02_4",
+   "at": "ch02_3:falsch#2",
    "kind": "clip",
    "src": "F41",
    "in": 215.1,
@@ -974,19 +966,19 @@
    "id": "p051",
    "at": "ch02_4:Doch",
    "kind": "clip",
-   "src": "F40",
-   "in": 28.1,
-   "year": 1983,
-   "stand_in": "Teleskopstruktur 1983"
+   "src": "F41",
+   "in": 115.1,
+   "year": 1990,
+   "stand_in": "Berechnungen und Teleskop, VOA 1990"
   },
   {
    "id": "p052",
    "at": "ch02_4:und",
    "kind": "clip",
-   "src": "F41",
-   "in": 229.6,
-   "year": 1990,
-   "stand_in": "Hauptspiegel im Reinraum"
+   "src": "F33",
+   "in": 629.4,
+   "year": 1981,
+   "stand_in": "Montagehalle 1981"
   },
   {
    "id": "p053",
