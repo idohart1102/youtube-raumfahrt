@@ -1,11 +1,12 @@
 {
- "ts": "2026-12-06T11:07:13",
+ "ts": "2026-12-06T15:01:29",
  "by": "opus",
- "final_sha": "50b046b40db57685",
- "metadata_sha": "9074cd6f6202f2d2",
+ "final_sha": "7e12a6fd2ec1c424",
+ "metadata_sha": "b5524bdf4bdd7d10",
  "srt_sha": "93d4b17ece92821d",
  "thumbs": {
   "P1b-1450km.jpg": "be4c9ab33490f852",
-  "T1b-400km.jpg": "0c04d2179ec0805b"
- }
+  "PA2n-maunaloa-hiro.jpg": "c468937070ad8c5c"
+ },
+ "thumb_choice": null
 }

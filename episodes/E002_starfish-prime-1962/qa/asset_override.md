@@ -16,3 +16,7 @@
 | s104 | 9a7d1ce3f1de | Trả về đúng bản đã được GPT duyệt và đã ĐẠT chương lượt 4 (MrBeast quyết 2026-12-06); Opus |
 | s117 | b36c8e3e8948 | Trả về đúng bản đã được GPT duyệt và đã ĐẠT chương lượt 4 (MrBeast quyết 2026-12-06); Opus |
 | s247 | 51a540ff2c77 | MrBeast quyết 2026-12-06: màn đen vùng end screen theo hiến pháp Điều 7a, không phải lỗi hình; lặp lại ngoại lệ đã duyệt 2026-12-05 sau khi bỏ màn QUELLEN; Opus ghi theo lệnh MrBeast |
+| s029k | 05fdb7205439 | MrBeast quyết 2026-12-06: luật Sếp bỏ nhãn trên hình đứng thay; hình là chính chủ thể được nói tới, chỉ lệch vài tháng, không gây hiểu nhầm về sự việc (Kennedy); Opus ghi theo lệnh MrBeast |
+| s163 | 32f03792cf09 | MrBeast quyết 2026-12-06: luật Sếp bỏ nhãn trên hình đứng thay; hình là chính chủ thể được nói tới, chỉ lệch vài tháng, không gây hiểu nhầm về sự việc (Telstar); Opus ghi theo lệnh MrBeast |
+| s165 | 24a4479f68c9 | MrBeast quyết 2026-12-06: luật Sếp bỏ nhãn trên hình đứng thay; hình là chính chủ thể được nói tới, chỉ lệch vài tháng, không gây hiểu nhầm về sự việc (ăng-ten Andover chính là ăng-ten được nhắc); Opus ghi theo lệnh MrBeast |
+| s224 | 240a74368d5f | MrBeast quyết 2026-12-06: luật Sếp bỏ nhãn trên hình đứng thay; hình là chính chủ thể được nói tới, chỉ lệch vài tháng, không gây hiểu nhầm về sự việc (lỗi nhẹ: ảnh ký 7/10/1963, nhãn lặp đã bỏ theo luật); Opus ghi theo lệnh MrBeast |

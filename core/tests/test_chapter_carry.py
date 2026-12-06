@@ -27,8 +27,13 @@ def main():
     rec = (d.get('carried') or {}).get('ch02')
     if not rec:
         sys.exit('E002 chưa carry ch02 (status.py carry E002 --chapter ch02 ...)')
-    got, why = sigs.chapter_carry_check(ep, 'ch02')
-    case('ch02 carry hợp lệ, cổng chương ĐẠT ở bản hiện tại', bool(got) and rz.gate_state(ep, 'chapter:ch02', sigs.current(ep, 'chapter:ch02'))[0], why)
+    if rec.get('mode') == 'overlay':  # từ 2026-12-06 tối E002 carry theo overlay (sổ lỗi 68): dựng bản ghi chế độ code để thử ca từ chối
+        print('[BỎ QUA] ca hợp lệ chế độ code: ch02 hiện carry chế độ overlay (test_carry_overlay.py)')
+        rec = {'from_sig': 'a58ffd9b33b6', 'to_sig': sigs.chapter_sig(ep, 'ch02'), 'code_commit': '9a52901', 'by': 'MrBeast quyết',
+               'reason': 'thử'}
+    else:
+        got, why = sigs.chapter_carry_check(ep, 'ch02')
+        case('ch02 carry hợp lệ, cổng chương ĐẠT ở bản hiện tại', bool(got) and rz.gate_state(ep, 'chapter:ch02', sigs.current(ep, 'chapter:ch02'))[0], why)
 
     epi = rz.load_json(ep / 'build' / 'episode.json')
     sc = next(s for s in epi['scenes'] if s['ch'] == 'ch02' and s['kind'] == 'clip')
@@ -38,14 +43,13 @@ def main():
         j = json.loads(raw)
         j['hash'] = 'gia-' + str(j.get('hash'))
         cj.write_text(json.dumps(j), encoding='utf-8')
-        got2, why2 = sigs.chapter_carry_check(ep, 'ch02')
-        st = rz.gate_state(ep, 'chapter:ch02', sigs.current(ep, 'chapter:ch02'))[0]
-        case(f'đổi clip {sc["id"]} (giả) thì carry bị từ chối và cổng ch02 mất ĐẠT', got2 is None and not st, why2)
+        got2, why2 = sigs.chapter_carry_check(ep, 'ch02', rec)
+        case(f'đổi clip {sc["id"]} (giả) thì carry chế độ code bị từ chối', got2 is None, why2)
         got3, why3 = sigs.chapter_carry_check(ep, 'ch02', {k: v for k, v in rec.items() if k != 'to_sig'})
         case('ghi carry mới trên clip đã đổi: tính lại với mã cũ không ra bản đã chấm, từ chối', got3 is None and 'khác bản đã chấm' in why3, why3)
     finally:
         cj.write_bytes(raw)
-    case('trả clip về như cũ thì carry hợp lệ lại', bool(sigs.chapter_carry_check(ep, 'ch02')[0]))
+    case('trả clip về như cũ: carry hiện hành (overlay/code) của ch02 vẫn hợp lệ', bool(sigs.chapter_carry_check(ep, 'ch02')[0]))
 
     rec7 = {'from_sig': 'f96e4785480c', 'to_sig': sigs.chapter_sig(ep, 'ch07'), 'code_commit': rec['code_commit'],
             'by': 'MrBeast quyết', 'reason': 'thử'}

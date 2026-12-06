@@ -12,6 +12,9 @@ một cuộn phim (dHash), thẻ đè tên chương. Ảnh và nguồn chưa có
 Nhãn kiểu phim tài liệu (Sếp chốt 2026-12-06, hiệu lực ngay, từ E002 bản dựng lại; label_checks): không nhãn giải thích loại hình
 (Fernsehbild, Aufnahme, Animation…), không nhãn trên hình đứng thay, lời ở cảnh đứng thay không chỉ thẳng vào hình, dấu FALSCH / X đỏ
 tối đa labels.stamp_max mỗi tập, nhãn Mono người/nơi/thời điểm chỉ ở lần đầu (không lặp).
+Từ E003 (Sếp chốt 2026-12-06, config captions; caption_checks, doc_look_checks M1b): chú thích hình khó hiểu một dòng ngắn, không ở hook
+8 s đầu, cách nhau từ 10 s, tối đa 3 trong mỗi phút, hình đứng thay chỉ mô tả đúng cái trong hình; người nói không rõ tên ghi
+"Vai trò, nguồn · năm".
 """
 import argparse
 import csv
@@ -91,8 +94,9 @@ def label_keys(text: str) -> set:
     return keys
 
 
-def label_checks(epi, tl, ctx, plan, content_end, E, W):
-    """Nhãn trên hình kiểu phim tài liệu (Sếp chốt 2026-12-06, hiệu lực ngay, config labels; từ E002 bản dựng lại)."""
+def label_checks(epi, tl, ctx, plan, content_end, E, W, l3=False):
+    """Nhãn trên hình kiểu phim tài liệu (Sếp chốt 2026-12-06, hiệu lực ngay, config labels; từ E002 bản dựng lại).
+    l3 (từ E003, rz.labels3): hình đứng thay được mang chú thích mô tả đúng cái trong hình, caption_checks kiểm thay mục (2b)."""
     L = rz.CFG.get('labels', {})
     scenes = [s for s in epi['scenes'] if s['start'] < content_end]
     stand = lambda s: (ctx.get(s['id']) or {}).get('stand_in') or plan.get(s['id'], {}).get('stand_in')  # noqa: E731
@@ -106,7 +110,7 @@ def label_checks(epi, tl, ctx, plan, content_end, E, W):
                      'không ghi Fernsehbild, Aufnahme, Animation… (Sếp chốt 2026-12-06)')
     # (2b) không nhãn trên hình đứng thay (nhãn gắn tên vật/sứ mệnh/năm khác lên hình là lộ hình thay, kiểu kênh khuôn mẫu)
     for s in scenes:
-        if s.get('caption') and stand(s):
+        if s.get('caption') and stand(s) and not l3:
             E.append(f"{s['id']}: hình đứng thay (stand_in) mang nhãn \"{s['caption']}\": bỏ nhãn; hình đứng thay không nhãn nào "
                      "(Sếp chốt 2026-12-06)")
     # (2c) lời ở cảnh đứng thay không chỉ thẳng vào hình
@@ -145,9 +149,18 @@ def label_checks(epi, tl, ctx, plan, content_end, E, W):
 
 
 ANON_WHO = re.compile(r'sprecher|erzähler|kommentar|des films|narrator', re.I)
+ROLE_WHO = re.compile(r'^\s*(sprecher(in)?|erzähler(in)?|kommentator(in)?|kommentar|reporter(in)?|moderator(in)?|korrespondent(in)?|'
+                      r'ansager(in)?|stimme|narrator|off-sprecher(in)?)\b', re.I)  # giống timeline.ROLE_WHO
+# "Vai trò, nguồn · năm" (Sếp chốt 2026-12-06, từ E003): "Sprecher, US-Militärfilm · 1962", "Reporter, CBS · 20. Juli 1969"
+ROLE_FMT = re.compile(r'^[^,·]+,\s*[^,·]+?\s+·\s+.*\b(1[89]\d\d|20\d\d)$')
 
 
-def key_oton_checks(edl, oton, E):
+def role_who_ok(who) -> bool:
+    w = str(who or '').strip()
+    return bool(ROLE_WHO.search(w) and ROLE_FMT.match(w))
+
+
+def key_oton_checks(edl, oton, E, roles=False):
     """Lời trích then chốt (Sếp chốt 2026-12-06): edl.json otons.<id>.speaker: true hiện lại tên người nói + ngày; tối đa
     doc_look.key_oton_max mỗi tập, id phải có trong oton.yaml, người nói phải có tên (không phải người đọc vô danh)."""
     keys = [k for k, v in (edl.get('otons') or {}).items() if (v or {}).get('speaker')]
@@ -159,17 +172,32 @@ def key_oton_checks(edl, oton, E):
         o = (oton or {}).get(k)
         if o is None:
             E.append(f'edl.json otons.{k}.speaker: không có {k} trong oton.yaml')
-        elif not str(o.get('who') or '').strip() or ANON_WHO.search(str(o.get('who'))):
+        elif not str(o.get('who') or '').strip() or (ANON_WHO.search(str(o.get('who'))) and not (roles and role_who_ok(o.get('who')))):
             E.append(f'edl.json otons.{k}.speaker: tiếng gốc {k} không có người nói có tên, không hiện tên được')
 
 
-def doc_look_checks(epi, ctx, plan, oton, content_end, E, W):
-    """Hình kiểu phim tài liệu (rà "khuôn mẫu / kênh AI" trên E002, Fable 5.2 vòng 1 SỬA, config doc_look; từ doc_look.from)."""
+def doc_look_checks(epi, ctx, plan, oton, content_end, E, W, roles=False):
+    """Hình kiểu phim tài liệu (rà "khuôn mẫu / kênh AI" trên E002, Fable 5.2 vòng 1 SỬA, config doc_look; từ doc_look.from).
+    roles (từ E003, rz.labels3; Sếp chốt 2026-12-06): người nói không rõ tên ghi vai trò + nguồn + năm thay vì để trống (M1b)."""
     K = rz.CFG['doc_look']
     scenes = [s for s in epi['scenes'] if s['start'] < content_end]
     # M1: tên người nói ngắn, không tên phim; người đọc lời phim vô danh để trống (bộ dựng cũng ẩn)
+    # M1b (từ E003): người vô danh ghi "Vai trò, nguồn · năm", ví dụ "Sprecher, US-Militärfilm · 1962" (không tên phim trong ngoặc)
     for k, o in (oton or {}).items():
         w = str(o.get('who') or '').strip()
+        if roles:
+            rmax = int(rz.CFG['captions'].get('role_who_max', 44))
+            if not w:
+                E.append(f'{k}: tiếng gốc không ghi người nói: người không rõ tên ghi vai trò + nguồn + năm, ví dụ '
+                         '"Sprecher, US-Militärfilm · 1962" (Sếp chốt 2026-12-06, M1b)')
+                continue
+            if ROLE_WHO.search(w) or ANON_WHO.search(w):
+                if not role_who_ok(w) or re.search(r'„|"|“|”', w) or len(w) > rmax:
+                    E.append(f'{k}: người nói vô danh "{w}": ghi đúng "Vai trò, nguồn · năm" ≤ {rmax} ký tự, không tên phim trong ngoặc, '
+                             'ví dụ "Sprecher, US-Militärfilm · 1962" (Sếp chốt 2026-12-06, M1b)')
+                elif credit_problem(w):
+                    E.append(f'{k}: người nói "{w}" mang dạng credit ({credit_problem(w)}) (luật cứng 14, M1b)')
+                continue
         if not w or ANON_WHO.search(w) and not re.search(r'„|"|film', w, re.I):
             continue
         if re.search(r'des films|film\b|„|"|“', w, re.I) or len(w) > K['who_max']:
@@ -235,6 +263,55 @@ def doc_look_checks(epi, ctx, plan, oton, content_end, E, W):
             if s.get('caption') and s['start'] < t1 and s['end'] > c['start'] and s['end'] - t1 < 2.0:
                 W.append(f"{s['id']}: nhãn \"{s['caption']}\" trùng tên chương {c['id']}: bộ dựng ẩn nhãn tới khi tên chương tắt, còn "
                          f"{max(0.0, s['end'] - t1):.1f} s; dời nhãn sang cảnh sau (rà khuôn mẫu M6)")
+
+
+SLIDE = re.compile(r'\n|^\s*([•▪►▶→✓✔·*–—-]|\d+[.)])\s|[A-Za-zÄÖÜäöüß)]:\s|\||[✓✔►▶→]')
+YEAR = re.compile(r'\b(1[89]\d\d|20\d\d)\b')
+
+
+def caption_checks(epi, ctx, plan, foot, content_end, E, W):
+    """Chú thích hình khó hiểu kiểu phim tài liệu (Sếp chốt 2026-12-06, áp từ E003; config captions; card-rules mục 6.7).
+    Trường caption trên cảnh edl.json: một dòng ngắn mô tả hình (cái gì, ở đâu, khi nào), góc dưới trái, hiện captions.show giây
+    đầu cảnh. Kiểm: độ dài, kiểu slide, cảnh đủ dài, không ở hook, khoảng cách, mật độ, hình đứng thay không ngụ ý chính sự kiện.
+    Cần hay không và đúng sự thật: người chấm (qc-chapter, qc-final) soi."""
+    K = rz.CFG['captions']
+    caps = sorted(((s['start'], s) for s in epi['scenes'] if s.get('caption') and s['start'] < content_end), key=lambda x: x[0])
+    for t, s in caps:
+        c = s['caption'].strip()
+        words = [w for w in re.findall(r"[^\s,·/]+", c) if not re.fullmatch(r'[\d.:–-]+', w)]
+        if len(words) > K['words_max'] or len(c) > K['chars_max']:
+            E.append(f"{s['id']}: chú thích \"{c}\" dài ({len(words)} chữ, {len(c)} ký tự): một dòng ngắn tối đa {K['words_max']} chữ "
+                     f"(không tính năm/số), {K['chars_max']} ký tự (Sếp chốt 2026-12-06)")
+        if SLIDE.search(c):
+            E.append(f"{s['id']}: chú thích \"{c}\" kiểu slide (xuống dòng, gạch đầu dòng, dấu hai chấm hay tiêu đề): chỉ một dòng mô tả "
+                     'hình, kiểu phim tài liệu (Sếp chốt 2026-12-06)')
+        if s['end'] - s['start'] < K['scene_min'] - 0.01:
+            E.append(f"{s['id']}: chú thích trên cảnh {s['end'] - s['start']:.1f} s (cần từ {K['scene_min']} s để kịp đọc) (Sếp chốt 2026-12-06)")
+        if t < K['hook_free'] - 0.01:
+            E.append(f"{s['id']}: chú thích lúc {t:.1f} s, trong hook {K['hook_free']:.0f} s đầu: để hình mở tự nói (Sếp chốt 2026-12-06)")
+        # hình đứng thay: chú thích chỉ mô tả đúng cái trong hình, năm (nếu ghi) phải là năm thật của tư liệu
+        st = (ctx.get(s['id']) or {}).get('stand_in') or plan.get(s['id'], {}).get('stand_in')
+        if st:
+            src = (foot or {}).get((ctx.get(s['id']) or {}).get('src') or '') or {}
+            yrs = YEAR.findall(c)
+            ev = (ctx.get(s['id']) or {}).get('year') or plan.get(s['id'], {}).get('year')
+            if yrs and src.get('year') and any(int(y) != int(src['year']) for y in yrs):
+                E.append(f"{s['id']}: hình đứng thay (tư liệu năm {src['year']}) nhưng chú thích \"{c}\" ghi năm {', '.join(yrs)}: chú thích "
+                         'chỉ mô tả đúng cái trong hình, không ngụ ý đó là chính sự kiện (Sếp chốt 2026-12-06)')
+            elif yrs and ev and not src.get('year') and any(int(y) == int(ev) for y in yrs):
+                W.append(f"{s['id']}: hình đứng thay, chú thích \"{c}\" ghi năm sự kiện {ev} mà nguồn không khai năm: kiểm lại")
+            else:
+                W.append(f"{s['id']}: hình đứng thay mang chú thích \"{c}\" (stand_in: {st}): người chấm soi chú thích chỉ mô tả cái trong hình")
+    for (t0, a), (t1, b) in zip(caps, caps[1:]):
+        if t1 - t0 < K['gap_min'] - 0.01:
+            E.append(f"{b['id']}: chú thích cách chú thích trước ({a['id']}) {t1 - t0:.1f} s (tối thiểu {K['gap_min']:.0f} s) (Sếp chốt 2026-12-06)")
+    win, mx = float(K.get('window', 60)), int(K['per_min'])
+    for i, (t0, a) in enumerate(caps):
+        inwin = [b for t1, b in caps[i:] if t1 - t0 < win - 0.01]
+        if len(inwin) > mx:
+            E.append(f"{len(inwin)} chú thích trong {win:.0f} s từ {t0:.0f} s ({', '.join(b['id'] for b in inwin)}): tối đa {mx} mỗi phút; "
+                     'chỉ chú thích hình người xem khó tự hiểu (Sếp chốt 2026-12-06)')
+            break
 
 
 def depth_check(ctx, scenes, E):
@@ -419,10 +496,11 @@ def main():
     content = content_end
     minutes = content / 60
 
-    # 1. tỉ lệ video (luồng v3 từ E003: tư liệu thật 75% cả tập và 6 phút đầu, 70% mỗi đoạn sau; E001-E002: 78/80% luật cũ)
+    # 1. tỉ lệ video (luồng v3 từ E003: tư liệu thật 75% cả tập và 6 phút đầu, 70% mỗi đoạn sau, trừ sàn riêng Sếp quyết
+    #    theo tập ở rz.floors; E001-E002: 78/80% luật cũ)
     V3 = rz.v3(ep)
-    K = rz.CFG.get('v3', {})
-    lo_total, lo_first, lo_win = ((K['video_min_total'], K['video_min_first6'], K['video_min_window']) if V3 else (0.78, 0.78, 0.78))
+    F = rz.floors(ep, 'plan_lint.py') if V3 else {}  # sàn chung config v3, hoặc sàn riêng Sếp quyết (status.yaml floor_override)
+    lo_total, lo_first, lo_win = ((F['video_min_total'], F['video_min_first6'], F['video_min_window']) if V3 else (0.78, 0.78, 0.78))
     vid = sum(min(s['end'], content_end) - s['start'] for s in epi['scenes'] if s['kind'] == 'clip' and s['start'] < content_end)
     ratio = vid / content
     if ratio < lo_total:
@@ -453,12 +531,15 @@ def main():
         depth_check(ctx, [s for s in epi['scenes'] if s['start'] < content_end], E)
         if epi.get('sources'):
             E.append('còn màn hình nguồn QUELLEN (từ E002 bản dựng lại bỏ; chạy lại timeline.py)')
+    L3 = rz.labels3(ep)  # từ E003: chú thích hình khó hiểu + vai trò người nói vô danh (Sếp chốt 2026-12-06)
     if rz.ep_num(ep) >= int(rz.CFG.get('labels', {}).get('from', 2)):
-        label_checks(epi, tl, ctx, _plan, content_end, E, W)
+        label_checks(epi, tl, ctx, _plan, content_end, E, W, l3=L3)
     if rz.ep_num(ep) >= int(rz.CFG.get('labels', {}).get('from', 2)):
-        key_oton_checks(rz.load_json(ep / 'edl.json', {}), oton, E)
+        key_oton_checks(rz.load_json(ep / 'edl.json', {}), oton, E, roles=L3)
     if rz.ep_num(ep) >= int(rz.CFG.get('doc_look', {}).get('from', 10 ** 6)):
-        doc_look_checks(epi, ctx, _plan, oton, content_end, E, W)
+        doc_look_checks(epi, ctx, _plan, oton, content_end, E, W, roles=L3)
+    if L3:
+        caption_checks(epi, ctx, _plan, foot, content_end, E, W)
     # 1c. mỗi ảnh tĩnh, tài liệu hay sa bàn chỉ dùng 1 lần cả tập (sổ lỗi 41: E001 lặp LM-3, Lovell 3 lần)
     seen = {}
     for s in epi['scenes']:

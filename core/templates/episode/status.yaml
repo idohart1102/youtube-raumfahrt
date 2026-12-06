@@ -9,6 +9,7 @@ created: '{DATE}'
 step: '1-de'              # 1-de, 2-tu-lieu, 2-dong-goi, 3-kich-ban, 4a-giong, 4b-ke-hoach, 4c-anh-ghep, 4e-chuong, 5-thumb, 6-ban-cuoi, 6c-chot, 6d-kho, trong-kho, da-dang
 can_sep: false            # true = dừng tập, báo Sếp
 can_sep_reason: ''
+# floor_override: sàn tư liệu thật riêng (chỉ Sếp quyết): ghi bằng status.py floor <mã> ..., không sửa tay
 # đo tự động
 duration_s: null
 video_ratio: null         # tỉ lệ video tư liệu chuyển động (luật 1, từ khoảng 75%, từ E003)

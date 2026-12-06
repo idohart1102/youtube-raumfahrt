@@ -48,7 +48,15 @@ export const chunkSub = (text: string, max = SUB_MAX): string[] => {
   return out;
 };
 
-export const OTonSub: React.FC<{sub: string; who?: string; showWho?: boolean; d: number}> = ({sub, who, showWho = true, d}) => {
+// strong (từ E003, Episode.labels3; Sếp chốt 2026-12-06): dòng tên/vai trò to hơn (34 px ở 1080p, ~15 px ở 480p), chữ trắng đậm vừa
+// thay chữ xanh băng nhỏ (bản E002 khó đọc trên điện thoại); người vô danh ghi "Sprecher, US-Militärfilm · 1962".
+export const OTonSub: React.FC<{sub: string; who?: string; showWho?: boolean; d: number; strong?: boolean}> = ({
+  sub,
+  who,
+  showWho = true,
+  d,
+  strong = false,
+}) => {
   const frame = useCurrentFrame();
   const o = useFade(d, 6, 6);
   const chunks = chunkSub(sub);
@@ -65,9 +73,17 @@ export const OTonSub: React.FC<{sub: string; who?: string; showWho?: boolean; d:
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
       <div style={{position: 'absolute', left: 0, right: 0, bottom: OTON_BOTTOM, display: 'flex', justifyContent: 'center', opacity: o}}>
-        <div style={{background: 'rgba(0,0,0,0.62)', padding: '14px 30px 12px', maxWidth: 1100, textAlign: 'center'}}>
+        <div style={{background: strong ? 'rgba(0,0,0,0.7)' : 'rgba(0,0,0,0.62)', padding: '14px 30px 12px', maxWidth: 1100, textAlign: 'center'}}>
           <div style={{fontFamily: FONT.sans, fontWeight: 500, fontSize: 46, lineHeight: 1.25, color: C.white}}>{chunks[idx]}</div>
-          {who && showWho && idx === 0 ? <div style={{fontFamily: FONT.mono, fontWeight: 400, fontSize: 24, color: C.ice, marginTop: 6}}>{who}</div> : null}
+          {who && showWho && idx === 0 ? (
+            strong ? (
+              <div style={{fontFamily: FONT.mono, fontWeight: 500, fontSize: 34, lineHeight: 1.2, color: C.white, marginTop: 10, letterSpacing: 0.3}}>
+                {who}
+              </div>
+            ) : (
+              <div style={{fontFamily: FONT.mono, fontWeight: 400, fontSize: 24, color: C.ice, marginTop: 6}}>{who}</div>
+            )
+          ) : null}
         </div>
       </div>
     </AbsoluteFill>
