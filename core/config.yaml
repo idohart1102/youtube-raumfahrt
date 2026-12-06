@@ -78,8 +78,10 @@ labels:
 doc_look:
   from: 3
   modern_from: 1990         # nguồn từ năm này hoặc khai simulation: không lọc màu, viền tối, hạt phim
-  who_max: 32               # tên người nói dưới phụ đề tiếng gốc: "Tên · năm", không tên phim
-  speaker_open: 3.0         # giây đầu khối tiếng gốc của người có tên phải là hình người đó (cảnh khai speaker: true)
+  who_max: 36               # tên người nói dưới phụ đề tiếng gốc: "Tên · ngày", không tên phim
+  who_return_gap: 60        # người nói quay lại sau hơn 60 s (hoặc sau người khác) thì hiện lại tên (Sếp chốt 2026-12-06)
+  key_oton_max: 3           # lời trích then chốt edl.json otons.<id>.speaker: true, tối đa mỗi tập (Sếp chốt 2026-12-06)
+  speaker_open: 3.0         # giây đầu khối tiếng gốc của người có tên phải là hình người đó (cảnh khai speaker_shot: true)
   push_min: 6.0             # clip đẩy chậm (push) chỉ cho cảnh từ 6 s
   push_share_max: 0.20      # tối đa 1/5 số clip có push
   doc_focus_scale: 2.2      # cảnh tài liệu phải đẩy vào dòng được kể, phóng từ 2,2

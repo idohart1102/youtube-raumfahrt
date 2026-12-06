@@ -187,6 +187,27 @@ def make_srt(tl):
     return '\n'.join(out)
 
 
+ANON_WHO = re.compile(r'sprecher|erzähler|kommentar|des films|narrator', re.I)
+
+
+def who_plan(otons: dict, key_ids, gap: float = 60.0) -> set:
+    """Khối tiếng gốc nào hiện tên người nói + ngày dưới khối phụ đề đầu tiên (Sếp chốt 2026-12-06):
+    lần đầu người đó nói; lời trích then chốt (edl.json otons.<id>.speaker: true); người đó quay lại sau khi có người khác nói
+    (tiếng gốc khác xen giữa) hoặc cách lần nói trước trên `gap` giây. Người đọc lời phim vô danh không hiện tên."""
+    show, last_end, prev = set(), {}, None
+    for k, o in sorted(otons.items(), key=lambda kv: kv[1]['start']):
+        w = str(o.get('who') or '').strip()
+        sk = w.split('·')[0].split(',')[0].strip().lower() if w and not ANON_WHO.search(w) else None
+        if sk:
+            first = sk not in last_end
+            back = not first and (prev != sk or o['start'] - last_end[sk] > gap)
+            if first or back or k in key_ids:
+                show.add(k)
+            last_end[sk] = o['start'] + float(o['dur'])
+        prev = sk if sk else f'_anon{k}'
+    return show
+
+
 def mmss(x):
     x = int(x)
     return f'{x // 3600}:{x % 3600 // 60:02d}:{x % 60:02d}' if x >= 3600 else f'{x // 60}:{x % 60:02d}'
@@ -324,7 +345,10 @@ def main():
 
     cards = [{**{k: v for k, v in c.items() if k != 'at'}, 'at': A(c['at'], 'card')} for c in plan.get('cards', [])]
     quotes = [{**{k: v for k, v in q.items() if k != 'at'}, 'start': A(q['at'], 'quote')} for q in plan.get('quotes', [])]
-    ep_otons = [{'start': o['start'], 'dur': o['dur'], 'sub': o['sub'], 'who': o.get('who', '')} for o in tl['otons'].values()]
+    key_ids = {k for k, v in (plan.get('otons') or {}).items() if (v or {}).get('speaker')}
+    shown = who_plan(tl['otons'], key_ids, float((rz.CFG.get('doc_look') or {}).get('who_return_gap', 60)))
+    ep_otons = [{'start': o['start'], 'dur': o['dur'], 'sub': o['sub'], 'who': o.get('who', ''), 'showWho': k in shown}
+                for k, o in tl['otons'].items()]
 
     lines = sorted({f"{f.get('credit') or f.get('archive')}" for f in foot.values() if f.get('credit') or f.get('archive')})
     # Không có chữ báo giọng tổng hợp/AI trên hình (hiến pháp Điều 3 mục 9): từ E002 chỉ ghi trong mô tả video

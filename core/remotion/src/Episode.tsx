@@ -44,7 +44,8 @@ export const Episode: React.FC<EpisodeProps> = (ep) => {
   const corner: string[] = [];
   if (ep.legacySymbolbild && scene?.label === 'symbolbild') corner.push('Symbolbild'); // chỉ E001
   if (scene?.caption && !inTitle) corner.push(scene.caption);
-  // tên người nói dưới phụ đề tiếng gốc: chỉ khối đầu của mỗi người có tên; người đọc lời phim vô danh không hiện (M1)
+  // tên người nói + ngày dưới khối phụ đề đầu tiên của lời trích: timeline.who_plan quyết (o.showWho; Sếp chốt 2026-12-06: lần đầu,
+  // lời trích then chốt, người nói quay lại). Dữ liệu cũ thiếu showWho: lần đầu mỗi người có tên; người đọc vô danh không hiện (M1)
   const whoFirst = new Set<number>();
   {
     const seen = new Set<string>();
@@ -113,7 +114,7 @@ export const Episode: React.FC<EpisodeProps> = (ep) => {
         const sp = span(o.start, o.dur);
         return sp ? (
           <Sequence key={`o${i}`} {...sp} name={`O-Ton ${i + 1}`}>
-            <OTonSub sub={o.sub} who={o.who} showWho={whoFirst.has(i)} d={sp.durationInFrames} />
+            <OTonSub sub={o.sub} who={o.who} showWho={o.showWho ?? whoFirst.has(i)} d={sp.durationInFrames} />
           </Sequence>
         ) : null;
       })}

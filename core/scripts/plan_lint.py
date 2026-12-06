@@ -147,6 +147,22 @@ def label_checks(epi, tl, ctx, plan, content_end, E, W):
 ANON_WHO = re.compile(r'sprecher|erzähler|kommentar|des films|narrator', re.I)
 
 
+def key_oton_checks(edl, oton, E):
+    """Lời trích then chốt (Sếp chốt 2026-12-06): edl.json otons.<id>.speaker: true hiện lại tên người nói + ngày; tối đa
+    doc_look.key_oton_max mỗi tập, id phải có trong oton.yaml, người nói phải có tên (không phải người đọc vô danh)."""
+    keys = [k for k, v in (edl.get('otons') or {}).items() if (v or {}).get('speaker')]
+    mx = int((rz.CFG.get('doc_look') or {}).get('key_oton_max', 3))
+    if len(keys) > mx:
+        E.append(f'{len(keys)} lời trích then chốt (edl.json otons.*.speaker: {", ".join(keys)}), tối đa {mx} mỗi tập: chỉ đỉnh, cú lật '
+                 '(Sếp chốt 2026-12-06)')
+    for k in keys:
+        o = (oton or {}).get(k)
+        if o is None:
+            E.append(f'edl.json otons.{k}.speaker: không có {k} trong oton.yaml')
+        elif not str(o.get('who') or '').strip() or ANON_WHO.search(str(o.get('who'))):
+            E.append(f'edl.json otons.{k}.speaker: tiếng gốc {k} không có người nói có tên, không hiện tên được')
+
+
 def doc_look_checks(epi, ctx, plan, oton, content_end, E, W):
     """Hình kiểu phim tài liệu (rà "khuôn mẫu / kênh AI" trên E002, Fable 5.2 vòng 1 SỬA, config doc_look; từ doc_look.from)."""
     K = rz.CFG['doc_look']
@@ -168,9 +184,9 @@ def doc_look_checks(epi, ctx, plan, oton, content_end, E, W):
         if src and (oton[src[0]].get('speaker_absent') or '').strip():
             continue
         t0, t1 = o['start'], o['start'] + min(K['speaker_open'], o['dur'])
-        ok = any(plan.get(s['id'], {}).get('speaker') for s in scenes if s['start'] < t1 and s['end'] > t0)
+        ok = any(plan.get(s['id'], {}).get('speaker_shot') for s in scenes if s['start'] < t1 and s['end'] > t0)
         if not ok:
-            E.append(f'tiếng gốc "{w}" lúc {t0:.1f} s: {K["speaker_open"]:.0f} giây đầu không có hình người nói (khai speaker: true cho '
+            E.append(f'tiếng gốc "{w}" lúc {t0:.1f} s: {K["speaker_open"]:.0f} giây đầu không có hình người nói (khai speaker_shot: true cho '
                      'cảnh người đó, hoặc speaker_absent: "<lý do>" trong oton.yaml) (rà khuôn mẫu M3)')
     # M4: push chỉ cảnh dài, tối đa 1/5 clip
     clips = [s for s in scenes if s['kind'] == 'clip']
@@ -439,6 +455,8 @@ def main():
             E.append('còn màn hình nguồn QUELLEN (từ E002 bản dựng lại bỏ; chạy lại timeline.py)')
     if rz.ep_num(ep) >= int(rz.CFG.get('labels', {}).get('from', 2)):
         label_checks(epi, tl, ctx, _plan, content_end, E, W)
+    if rz.ep_num(ep) >= int(rz.CFG.get('labels', {}).get('from', 2)):
+        key_oton_checks(rz.load_json(ep / 'edl.json', {}), oton, E)
     if rz.ep_num(ep) >= int(rz.CFG.get('doc_look', {}).get('from', 10 ** 6)):
         doc_look_checks(epi, ctx, _plan, oton, content_end, E, W)
     # 1c. mỗi ảnh tĩnh, tài liệu hay sa bàn chỉ dùng 1 lần cả tập (sổ lỗi 41: E001 lặp LM-3, Lovell 3 lần)
