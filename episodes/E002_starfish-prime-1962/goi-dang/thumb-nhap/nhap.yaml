@@ -1,0 +1,27 @@
+# Nháp thumbnail E002 (skill tao-thumbnail, 2026-12-06). Khóa = tên file.
+f01_420.3.png:
+  nguon: F01 giây 420,3 (AEC „High Altitude Weapons Effects“ 1962, gemeinfrei), khung trích để chọn nền
+  rejected: không dùng (chọn khung 420,8)
+f01_420.8.png:
+  nguon: F01 giây 420,8 (AEC 1962, gemeinfrei), nền của P1/P1b
+f01_446.6.png:
+  nguon: F01 giây 446,6 (AEC 1962, gemeinfrei), khung trích để chọn nền
+  rejected: không dùng (chọn khung 447,4)
+f01_447.4.png:
+  nguon: F01 giây 447,4 (AEC 1962, gemeinfrei), nền của P2
+f01_448.6.png:
+  nguon: F01 giây 448,6 (AEC 1962, gemeinfrei), khung trích để chọn nền
+  rejected: không dùng
+base_P1.png:
+  nguon: dựng từ f01_420.8.png (cắt vuông, mặt nạ tròn mềm, lệch phải)
+  rejected: thua P1b (vidIQ 81 < 86, quá nhiều khoảng trống)
+P1-1450km.jpg:
+  nguon: base_P1.png + render_thumb.py (P1.json)
+  rejected: thua P1b (vidIQ 81 < 86, quá nhiều khoảng trống)
+P2-300laternen.jpg:
+  nguon: f01_447.4.png + render_thumb.py (P2.json)
+  rejected: vidIQ 48 (tương phản thấp, thiếu móc)
+base_P1b.png:
+  nguon: dựng từ f01_420.8.png (cắt vuông, phóng 900 px, mặt nạ tròn mềm)
+P1b-1450km.jpg:
+  nguon: base_P1b.png + render_thumb.py (P1b.json); bản ứng viên đã chép vào goi-dang/thumb/

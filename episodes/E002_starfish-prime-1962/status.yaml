@@ -29,15 +29,15 @@ tokens_claude: null
 cost:
   tts_chars: 3577
   images: 0
-  vidiq_calls: 0
-  gpt_calls: 25
-  gemini_calls: 69
+  vidiq_calls: 1
+  gpt_calls: 26
+  gemini_calls: 73
 drive_link: youtube-drive:10 Raumfahrt (Raumzeugen)/Kho/E002 - Atomwaffe im All – Was uns Starfish Prime schon 1962 gezeigt
   hat
 purge_at: 2026-12-12T12:00
 channel: Raumzeugen
 published: ''
-updated: '2026-12-06T10:53:02'
+updated: '2026-12-06T11:03:58'
 est_minutes: 17.0
 cap_bonus:
   thumbnail: 1
