@@ -67,3 +67,45 @@ src-F05-kontrolle.png:
   nguon: "F05 0:26 cắt 4:3 cho P2k"
 src-F05-26.png:
   nguon: "khung F05 0:26"
+old-P1-alarm-1202.jpg:
+  rejected: "luật v5.2 (2026-12-06): thiếu từ khóa chủ đề, có ô nhãn ngày; thay bằng P1-mondlandung-alarm-1202"
+  nguon: "A1: I13 DSKY + „ALARM 1202“ + nhãn 20. JULI 1969 – vidIQ 93"
+old-P2-abbruch-oder-weiter.jpg:
+  rejected: "luật v5.2: thiếu từ khóa chủ đề, ô nhãn; mặt Kranz dễ nhầm là Bales (Carbon v3)"
+  nguon: "P2k: F05 0:26 Kranz + „ABBRUCH ODER WEITER?“ – vidIQ 89"
+V2.jpg:
+  rejected: "vidIQ 49 (tối, nhiều khoảng trống)"
+  nguon: "I15 Eagle AS11-44-6581 cắt + „MONDLANDUNG: ABBRUCH ODER WEITER?“"
+V2c.jpg:
+  rejected: "không chấm; MOCR toàn cảnh đen trắng, chữ đè người"
+  nguon: "I01 MOCR Gesamtansicht 20.07.1969 + „MONDLANDUNG: ABBRUCH ODER WEITER?“"
+V1.jpg:
+  nguon: "I13 DSKY (NASA DVIDS 683588, PD; cùng loại DSKY Block II như trên Eagle) + „MONDLANDUNG ALARM 1202“ – vidIQ 83 → goi-dang/thumb/P1"
+V2b.jpg:
+  nguon: "F01 1936 s (phim 16 mm cửa sổ Eagle, NASA PD): bóng Eagle trên mặt trăng vài giây trước chạm đất + „MONDLANDUNG: ABBRUCH ODER WEITER?“ – vidIQ 84 → goi-dang/thumb/P2"
+src-F01-1936.png:
+  nguon: "khung F01 1936 s cắt 4:3 cho V2b"
+src-I15-eagle-v52.jpg:
+  nguon: "I15 cắt cho V2"
+V3.jpg:
+  rejected: "vidIQ 66 (<80)"
+  nguon: "I17 S69-39601 cắt nhóm Lovell/Haise (MOCR 20.07.1969, PD) + „MONDLANDUNG: ABBRUCH ODER WEITER?“"
+V4.jpg:
+  rejected: "vidIQ 55 (<80)"
+  nguon: "I05 AS11-37-5437 (tiếp cận bãi đáp, PD) + „MONDLANDUNG: ABBRUCH ODER WEITER?“"
+src-I17-gruppe.jpg:
+  nguon: "I17 cắt cho V3"
+V5.jpg:
+  rejected: "vidIQ 32 (<80)"
+  nguon: "I07 Bales (CC0, scan báo 08/1969) cắt sát, xám, giảm hạt hqdn3d + unsharp nhẹ, mép mờ + „MONDLANDUNG: ABBRUCH ODER WEITER?“"
+  deleted: "2026-12-06"
+V6.jpg:
+  rejected: "vidIQ 28 (<80)"
+  nguon: "I07 Bales như V5 + „MONDLANDUNG: SEINE ENTSCHEIDUNG“"
+  deleted: "2026-12-06"
+src-I07-v52.png:
+  nguon: "I07 cắt + lọc thường cho V5/V6"
+V2b.jpg (bản P2 cũ trong thumb/):
+  rejected: "Carbon v4 loại (nền mờ, thanh cửa sổ, trùng biến thể C với E002); GPT loại"
+V7.jpg:
+  nguon: "P2k làm lại theo v5.2: F05 0:26 (JSC B-roll MCC Apollo 11, PD) cận mặt Gene Kranz + „HOUSTON: ABBRUCH ODER WEITER?“, không ô ngày → goi-dang/thumb/P2 (MrBeast chọn 2026-12-06)"

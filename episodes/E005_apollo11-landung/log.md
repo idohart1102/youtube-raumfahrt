@@ -117,3 +117,8 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T16:04:55 prep_assets --fix-edges: dời điểm vào 1 clip có khung hỏng ở hai đầu (s160 918.27→917.57)
 - 2026-12-06T16:07:09 upgrade-core 25c76734bbe7 → b6c9ed2777fa: MrBeast quyết 2026-12-06: Sếp chốt chú thích người nói + hình khó hiểu (main 86eba1f); E005 chưa render, chưa có điểm chương
 - 2026-12-06T16:09:58 upgrade-core b6c9ed2777fa → 1e7e6eafd964: MrBeast quyết 2026-12-06: Sếp sửa chú thích tối đa 10 chữ (main 15334f4); E005 chưa render
+- 2026-12-06T17:29:42 upgrade-core 1e7e6eafd964 → 56cf58985491: MrBeast quyết 2026-12-06: sửa plan_lint đọc speed của cảnh clip
+- 2026-12-06T17:36:38 sàn tư liệu thật riêng của tập (gemini_run.py qc-thumbnail): cả tập 65%, 6 phút đầu 65%, mỗi đoạn 6 phút sau 60% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-06: E005 Apollo 11 hạ sàn tư liệu thật xuống >65% vì không có tư liệu hợp pháp quay đúng lúc ở Houston
+- 2026-12-06T17:49:12 upgrade-core 56cf58985491 → 3270bebbc645: MrBeast quyết 2026-12-06: so lặp hình trên vùng động khi camera cố định
+- 2026-12-06T17:49:33 gỡ cờ dừng (thêm 1 lượt cho thumbnail): MrBeast quyết 2026-12-06: thêm 1 lượt chấm thumbnail cho P2 làm lại bằng ảnh thật Steve Bales 1969 (I07) cắt sát; P1 đã ĐẠT. Cổng vẫn phải ĐẠT, không ngoại lệ.
+- 2026-12-06 17:51 dọn nháp thumbnail (luật 13, MrBeast 2026-12-06): V5.jpg, V6.jpg (I07 Bales, https://upload.wikimedia.org Steve Bales CC0 scan báo 08/1969; vidIQ 32/28, MrBeast dừng hướng Bales) và src-I07-v52.png
