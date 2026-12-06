@@ -1,0 +1,37 @@
+Đã xem trực tiếp toàn bộ `video.mp4` (`00:00–01:36`) và nghe toàn bộ `audio.mp3` của chương `ch02` (*„Ein Fleck schwarzer Farbe“* – *„Một chấm sơn đen“*), đối chiếu với kịch bản, tờ luật và danh sách lỗi lượt 3.
+
+### 1. Rà soát các lỗi lượt trước đã khắc phục (không đưa vào bảng lỗi)
+- `00:00–00:03` (`p038`): **Đã hết.** Nền tên chương đã đổi sang hình kính Hubble ngoài không gian, chủ thể rõ, độ tương phản tốt cho chữ trắng `Ein Fleck schwarzer Farbe` (không có chữ `KAPITEL` hay số chương).
+- `00:07–00:10` (`p040`): **Đã hết.** Đoạn 3D Hubble đã chuyển sang nền đen đồng bộ tông tối của kênh, làm nổi mặt gương chính phát sáng xanh dương rõ ràng.
+- `01:04–01:05` (`p048` lỗi chớp/lặp cũ với `p050`): **Đã hết lỗi chớp/lặp cũ**, nhưng cảnh thay thế mới cho `p048` lại mắc **lỗi nặng mới** (ghi trong bảng).
+- `01:13.1–01:15.6` (`p052`): **Đã hết.** Cảnh người đàn ông áo caro mấp máy miệng đã được gỡ bỏ hoàn toàn.
+
+### 2. Rà soát chú thích trên hình (từ E003) & Logo R
+- `00:11.2` (`p041` – `Space Telescope, Ausstellung 1983`): đúng bản chất hình đứng thay (không ngụ ý là `Null-Korrektor`), cần thiết vì góc cận trong ống kính khó tự nhận ra, một dòng Mono gọn không giống slide; tuy nhiên nửa sau chữ (`Ausstellung 1983`) nằm đè lên mảng sáng trắng chói nên khó đọc trên điện thoại (ghi trong bảng).
+- `00:28.8` (`p149` – `Prüfgerät für Hubbles Hauptspiegel, Perkin-Elmer 1981`): đúng sự thật với sơ đồ, không giống slide, đọc rõ trên nền tối; nhưng vẫn tắt quá sớm từ `00:31` (~2 giây thay vì ~3,5 giây, ghi trong bảng).
+- **Logo R**: hiện liên tục ở góc phải trên xuyên suốt chương (`00:00–01:36`), không có chữ nguồn/credit/nhãn AI hay `Symbolbild`.
+- **Giọng đọc**: rõ, tự nhiên, toàn bộ tên riêng và số/năm (`Perkin-Elmer`, `Danbury`, `Connecticut`, `Lew Allen`, `Kodak`, `Washington`, `2,4 Meter`, `1981`, `1990`, `1,3 Millimeter`) khớp `qa/lexicon_ok.md`, không nuốt/lặp chữ.
+
+### 3. Bảng lỗi hiện tại
+
+| Mốc | Mức (nặng/nhẹ) | Lỗi | Cách sửa |
+|---|---|---|---|
+| `00:11–00:14` | nhẹ | **Lỗi mới ở cảnh đã đổi (`p041`):** Chú thích `Space Telescope, Ausstellung 1983` (*Kính viễn vọng không gian, triển lãm 1983*) có phần `Ausstellung 1983` nằm trực tiếp lên vùng sáng trắng chói ở nền nên bị lóa, khó đọc ở cỡ điện thoại; ngoài ra hình mô hình ống kính triển lãm vẫn chỉ là hình đứng thay yếu cho lời giới thiệu thiết bị đo `Null-Korrektor` (*bộ hiệu chuẩn không*). | Đổi `p041` sang tư liệu thật kỹ thuật viên/thiết bị kiểm tra quang học trong phòng sạch (khi đó không cần chú thích đứng thay), hoặc nếu giữ `p041` thì thêm dải bóng nền tối nhẹ dưới chú thích và tránh dùng lại clip này ở `p051`. |
+| `00:22` | nhẹ | **Còn lỗi cũ (`p042`, cảnh kề):** Cuối `p042` ngay trước điểm cắt `00:22.6` vẫn giữ nguyên cú chuyển cảnh nội tại ~1 giây chiếu gương dựng đứng cùng 3 kỹ thuật viên mặc đồ trắng quay lưng, gây giật nhịp cắt. | Cắt đuôi `p042` dừng trước điểm chuyển cảnh nội tại (tại `~00:21.5`) và kéo dài phần cú máy cận mặt gương phía trước hoặc dời mốc cắt `p043` sớm hơn ~1 giây. |
+| `00:28.8–00:30` | nhẹ | **Còn lỗi cũ (`p149`, đã đổi):** Chú thích `Prüfgerät für Hubbles Hauptspiegel, Perkin-Elmer 1981` (*Thiết bị kiểm tra gương chính Hubble, Perkin-Elmer 1981*) vẫn biến mất ngay từ `00:31` (chỉ hiện ~2 giây, ngắn hơn chuẩn ~3,5 giây nên khó đọc hết). | Kéo dài thời gian hiển thị chú thích lên ~3,5 giây (tới `00:32.3`) hoặc rút ngắn cụm chữ cho đọc kịp. |
+| `00:29–00:53` | nhẹ | **Còn lỗi cũ một phần (`p149`, đã đổi):** Đã bổ sung 3 nhãn `Laser`, `Linse` (*thấu kính*), `Unterlegscheiben` (*vòng đệm*), nhưng vẫn thiếu 2 nhãn then chốt bên phải là `Messstange` (*thanh đo*) và `Kappe` (*nắp*); tại `00:45–00:48` chưa có đường nét đứt/bóng mờ ở vị trí đúng để thấy rõ độ dịch chuyển `1,3 mm`; toàn bộ sơ đồ 24,7 giây vẫn là đường nét đơn phẳng do máy vẽ (lộ đồ họa máy theo luật dựng sa bàn cho cảnh sửa mới E003). | Bổ sung nhãn `Messstange` và `Kappe`, vẽ thêm vị trí đúng (nét đứt) cạnh vị trí lệch `1,3 mm` từ `00:45`, và nâng cấp thành phần chính sang asset PNG/hình kỹ thuật có chiều sâu đồng bộ ánh sáng. |
+| `00:53` | nhẹ | **Còn lỗi cũ (âm thanh):** Ngay trước điểm cú rẽ `[RẼ]` (*„Und dann wurde perfekt geschliffen…“* – *„Và rồi người ta mài hoàn hảo…“*), nhạc nền vẫn chưa ngắt hẳn tạo khoảng lặng mà còn đuôi âm rồi dội hợp âm sáng lên ngay khi câu chuyển ý bắt đầu. | Hạ/cắt nhạc nền về im lặng hẳn 0,8–1,2 giây ngay trước `00:53` và chỉ cho nhạc vào lại sau vế *„…auf die falsche Form.“* (*„…theo đúng hình dạng sai.“*). |
+| `01:01.5–01:05.1` | **nặng** | **Lỗi nặng mới ở cảnh đã đổi (`p048`):** **Sai thời đại và sai vật/bối cảnh.** Cảnh thay thế chiếu 2 phi hành gia mặc bộ đồ EVA trắng tập luyện dưới bể nước (thấy rõ ánh sáng xanh dưới nước và luồng bọt khí nổi lên) – đây là tư liệu tập luyện cho sứ mệnh sửa chữa STS-61 giai đoạn 1992–1993, trong khi lời đang kể chuyện thiết bị đo quang học sai và dấu hiệu cảnh báo tại nhà máy Perkin-Elmer năm 1981 (*„…weil es selbst falsch war. Es gab Warnzeichen.“*). | Thay ngay `p048` bằng tư liệu phòng sạch/kiểm tra quang học trên mặt đất thời kỳ chế tạo gương (1979–1981), sạch điểm cắt nội tại và không trùng với `p050`. |
+| `01:09.6–01:15.6` | nhẹ | **Còn lỗi cũ ở cảnh đã đổi (`p051`):** **Lặp tư liệu lần 2 trong cùng chương** – cảnh mới dùng lại chính đoạn clip mô hình triển lãm 1983 đã phát ở `p041` (`00:11.2–00:17.7`); ngoài ra 3 giây đầu (`01:10–01:12`) là khung cận cực mờ và lóa trắng không nhận ra vật thể, sau đó (`01:13–01:15`) lùi ra đúng khung hình giống hệt `00:11–00:12`, và không khớp lời *„vertraute dem besten Messgerät… und legte die Ergebnisse zur Seite“* (*„tin thiết bị đo tốt nhất… và gạt các kết quả sang một bên“*). | Đổi `p051` sang tư liệu phòng sạch/kỹ thuật viên làm việc với bảng số liệu hoặc cụm quang học hoàn toàn chưa dùng trong tập. |
+| `01:32–01:36` | nhẹ | **Còn lỗi cũ một phần / lỗi đồ họa ở cảnh đã đổi (`s056`):** Đã thêm dòng `heute: Smithsonian, Washington` (*ngày nay: Smithsonian, Washington*) ở `01:34`, nhưng vòng tròn xanh nhạt hiện kèm ở `01:34–01:36` cắt ngang thô qua đường cong gương trắng và chạm sát đỉnh chữ `Kodak`; đồng thời cả cảnh đồ họa 2 đường cong vẫn kéo dài 14,5 giây (`01:22–01:36`) khá tĩnh ở 5 giây cuối. | Tốt nhất cắt sang ảnh/tư liệu thật gương dự phòng Kodak trưng bày tại bảo tàng Smithsonian (Washington) từ `01:31.5` tới hết chương; nếu giữ đồ họa thì bỏ hoặc bố trí lại vòng tròn xanh để không cắt ngang đường cong và chữ `Kodak`. |
+
+### 4. Chấm điểm theo thang 100 (`docs/qc-checklist.md` mục Chương)
+- **Hình khớp lời, đúng lúc:** 18/25 *(trừ mạnh vì `p048` lệch hoàn toàn bối cảnh; trừ nhẹ `p041`, `p051`, `p149`, `s056`)*
+- **Âm thanh:** 18/20 *(nhạc dưới giọng gọn, SFX tiết chế; trừ 2 điểm do chưa ngắt nhạc trước `[RẼ]` tại `00:53`)*
+- **Chữ trên hình:** 12/15 *(tên chương sạch, không vi phạm nhãn AI/credit; trừ 3 điểm do độ tương phản chú thích `p041`, thời lượng chú thích `p149`, thiếu 2 nhãn bộ phận `p149`, vòng tròn chạm chữ `Kodak` ở `s056`)*
+- **Chuyển động, điểm cắt, không rác tư liệu:** 11/15 *(Logo R đầy đủ, đã xóa lỗi `p052`; trừ 4 điểm do `p051` lặp `p041` + 3 giây đầu mờ lóa, `00:22` còn chớp ~1 giây, `s056` dài tĩnh)*
+- **Đúng thời đại, đúng vật:** 9/15 *(trừ 6 điểm vì lỗi nặng `p048` đưa cảnh phi hành gia tập lặn STS-61 vào đoạn năm 1981)*
+- **Giọng đọc đúng:** 10/10 *(chuẩn xác toàn bộ, khớp `lexicon_ok.md`)*
+- **Số lỗi nhẹ-hoãn ở cảnh không đổi:** 0.
+
+KẾT LUẬN: KHÔNG ĐẠT; ĐIỂM: 78; LỖI NẶNG: 1
