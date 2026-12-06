@@ -11,12 +11,12 @@ Kết luận: **ĐẠT** (0 lỗi chặn, 1 cảnh báo)
 | Mục | Giá trị |
 |---|---|
 | Giống tập khác (5 chữ) | E001 0.0%, E002 0.0% |
-| Tiếng gốc trong 6 phút đầu | 1 (mốc ước: 0.6, 6.9, 10.1, 10.3 phút) |
-| Độ dài ước | 22.6 phút (2828 chữ, 130 chữ/phút) |
-| Số câu | 372; trung bình 7.6 chữ; ≤5 chữ 36%; ≥20 chữ 4 |
+| Tiếng gốc trong 6 phút đầu | 2 (mốc ước: 0.6, 4.2, 9.8, 10.0 phút) |
+| Độ dài ước | 22.2 phút (2777 chữ, 130 chữ/phút) |
+| Số câu | 363; trung bình 7.7 chữ; ≤5 chữ 34%; ≥20 chữ 4 |
 | Câu hỏi | 11 (0.5/phút) |
 | Từ rẽ + [RẼ] | 17 (0.8/phút) |
 | Gọi ihr/euch | 4 |
-| Chương | ch00 (mở đầu): 192 chữ, ch01 Der Graben: 225 chữ, ch02 Die falsche Entscheidung: 334 chữ, ch03 Abstieg: 243 chữ, ch04 Zwölfhundertzwei: 346 chữ, ch05 Same Type: 199 chữ, ch06 Das Geröllfeld: 265 chữ, ch07 Sechzig Sekunden: 290 chữ, ch08 Der Schalter: 324 chữ, ch09 Der Nebenraum: 214 chữ, ch10 Stop, Wait, Go: 196 chữ |
+| Chương | ch00 (mở đầu): 193 chữ, ch01 Der Graben: 221 chữ, ch02 Abstieg: 293 chữ, ch03 Die falsche Entscheidung: 299 chữ, ch04 Zwölfhundertzwei: 288 chữ, ch05 Same Type: 236 chữ, ch06 Das Geröllfeld: 262 chữ, ch07 Sechzig Sekunden: 289 chữ, ch08 Der Schalter: 325 chữ, ch09 Der Nebenraum: 189 chữ, ch10 Stop, Wait, Go: 182 chữ |
 
 Máy không kiểm: lặp chương, lời hứa trả trước 75%, tôn trọng người chết, phê phán khi dính Quốc xã, điều mới so với video cùng đề. Neon High chấm các mục này ở cổng kịch bản.

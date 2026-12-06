@@ -24,6 +24,7 @@
 
 ---
 Sonntag, 20. Juli 1969.
+In Deutschland ist es kurz nach neun Uhr abends.
 Eine Mondfähre namens Eagle sinkt auf den Mond zu.
 Zwei Männer stehen darin, Neil Armstrong und Buzz Aldrin.
 Noch nie ist ein Mensch auf dem Mond gelandet.
@@ -41,7 +42,9 @@ Er fragt Houston.
 [PAUSE 0.8s]
 
 Die Antwort muss von der Erde kommen.
-In Houston sitzt ein junger Ingenieur vor einem Bildschirm voller Zahlen.
+Im Kontrollzentrum in Houston schauen Dutzende Ingenieure auf Bildschirme voller Zahlen.
+
+Für diesen Alarm ist einer von ihnen zuständig.
 Er heißt Steve Bales.
 Er ist 26 Jahre alt.
 Und er hat jetzt Sekunden, um zu sagen: Weiter. Oder Abbruch.
@@ -79,7 +82,7 @@ Hinter jedem Platz im Kontrollraum stehen weitere Teams in Nebenräumen.
 Sie hören mit, rechnen nach und flüstern über eine eigene Sprechleitung.
 Im Kontrollraum selbst hört man sie nicht.
 
-In einem dieser Nebenräume sitzt Jack Garman.
+Einer dieser Helfer heißt Jack Garman.
 Er ist 24 Jahre alt, Computerspezialist.
 Er kennt die Software der Mondfähre so gut wie kaum jemand in Houston.
 
@@ -91,7 +94,64 @@ Bales zu Kranz.
 Kranz zu Duke.
 Duke zum Mond.
 
-Und diese Kette ist kurz vor dem Start schon einmal gerissen.
+An diesem Sonntag wird sie auf die Probe gestellt.
+
+[KAPITEL: Abstieg]
+
+
+16. Juli 1969, Cape Kennedy in Florida.
+Eine Saturn V hebt ab.
+An Bord Neil Armstrong, Buzz Aldrin und Michael Collins.
+Drei Tage später erreichen sie die Umlaufbahn um den Mond.
+
+Am 20. Juli trennt sich die Mondfähre Eagle vom Mutterschiff Columbia.
+Collins bleibt im Orbit.
+Armstrong und Aldrin sinken tiefer.
+Eagle fliegt zuerst mit den Fenstern nach unten.
+Die beiden Männer stehen und sehen den Mond unter sich vorbeiziehen, Krater um Krater.
+Sie suchen die Landmarken, die sie vorher auf Karten gelernt haben.
+
+Von Anfang an ist die Verbindung schlecht.
+Immer wieder reißt der Funk ab.
+Houston verliert die Daten der Fähre.
+Einmal muss Collins den Befehl für den Landeanflug weitergeben, weil die Erde Eagle nicht erreicht.
+
+Als die Verbindung wieder steht, kommt die Freigabe.
+
+[O-TON o10]
+
+Dann zündet das Triebwerk.
+Der Abstieg beginnt.
+
+Armstrong schaut aus dem Fenster und vergleicht die Krater unter ihm mit seinen Karten.
+Er merkt: Sie sind zu früh dran.
+Die Fähre ist schneller als geplant.
+Sie werden zu weit hinten landen, jenseits des Zielgebiets.
+Später wird man messen: rund sechseinhalb Kilometer weiter.
+
+Dreieinhalb Minuten nach der Zündung dreht Armstrong die Fähre auf den Rücken.
+Jetzt zeigen die Fenster nach oben, ins Schwarze.
+Im Fenster steht plötzlich die Erde.
+Und das Landeradar unten am Rumpf fängt den Boden ein.
+Und zeigt einen Unterschied zum Computer.
+Fast 900 Meter.
+
+Aldrin meldet die Zahl.
+Armstrong will wissen, ob man das auch unten sieht.
+Ja, kommt die Antwort.
+
+Und genau in diesem Moment leuchtet die Warnlampe auf.
+
+„Programmalarm“, sagt Armstrong.
+Er klingt ruhig.
+Aber man hört die Anspannung.
+„Es ist ein 1202.“
+
+In Houston schaut Bales auf seine Daten.
+Was ist ein 1202?
+Er fragt nach hinten, über die Sprechleitung.
+
+Denn Bales hat genau so einen Moment schon einmal erlebt.
 
 [KAPITEL: Die falsche Entscheidung]
 
@@ -142,64 +202,9 @@ Für jeden Alarm notieren sie: Was bedeutet er? Ist der Computer dann tot? Was m
 Garman schreibt die Antworten mit der Hand auf.
 Er legt die Liste unter die Plastikscheibe auf seinem Pult.
 Da liegt sie, als Apollo 11 startet.
-
-[KAPITEL: Abstieg]
-
-16. Juli 1969, Cape Kennedy in Florida.
-Eine Saturn V hebt ab.
-An Bord Neil Armstrong, Buzz Aldrin und Michael Collins.
-Drei Tage später erreichen sie die Umlaufbahn um den Mond.
-
-Am 20. Juli trennt sich die Mondfähre Eagle vom Mutterschiff Columbia.
-Collins bleibt im Orbit.
-Armstrong und Aldrin sinken tiefer.
-
-Von Anfang an ist die Verbindung schlecht.
-Immer wieder reißt der Funk ab.
-Houston verliert die Daten der Fähre.
-Einmal muss Collins den Befehl für den Landeanflug weitergeben, weil die Erde Eagle nicht erreicht.
-
-Kurz davor meldet Aldrin noch etwas Kleines.
-Der Computer hat einen Code aus der Fünfhunderter-Reihe gezeigt.
-Diese Codes haben mit dem Radar zu tun.
-Aldrin korrigiert sich gleich selbst: Das war kein Alarm, nur ein Code.
-Houston hat es gesehen.
-Niemand denkt weiter darüber nach.
-
-Als die Verbindung wieder steht, kommt die Freigabe.
-
-[O-TON o10]
-
-Dann zündet das Triebwerk.
-Der Abstieg beginnt.
-
-Armstrong schaut aus dem Fenster und vergleicht die Krater unter ihm mit seinen Karten.
-Er merkt: Sie sind zu früh dran.
-Die Fähre ist schneller als geplant.
-Sie werden zu weit hinten landen, jenseits des Zielgebiets.
-Später wird man messen: rund sechseinhalb Kilometer weiter.
-
-Gleichzeitig wird die Erde größer im Fenster.
-Eagle hat sich gedreht, das Landeradar fängt den Boden ein.
-Und zeigt einen Unterschied zum Computer.
-Fast 900 Meter.
-
-Aldrin meldet die Zahl nach Houston.
-Armstrong will wissen, ob die Leute am Boden das sehen.
-Sie sehen es.
-
-Und genau in diesem Moment leuchtet die Warnlampe auf.
+Und da liegt sie auch jetzt.
 
 [KAPITEL: Zwölfhundertzwei]
-
-„Programmalarm“, sagt Armstrong.
-Er klingt ruhig.
-Aber man hört die Anspannung.
-„Es ist ein 1202.“
-
-In Houston schaut Bales auf seine Daten.
-Was ist ein 1202?
-Er fragt nach hinten, über die Sprechleitung.
 
 Garman schaut auf seine Liste.
 Und findet den Code.
@@ -223,17 +228,14 @@ Er startet neu, in Bruchteilen einer Sekunde.
 Und legt nur die wichtigen Aufgaben wieder hin: Navigation, Steuerung, Triebwerk.
 Alles andere wartet.
 
-Das ist kein Zufall.
-Geschrieben wurde die Software am MIT in Cambridge bei Boston.
-Die Software-Abteilung leitete dort Margaret Hamilton.
-Ihr Team hat die Programme so gebaut, dass sie im Notfall Unwichtiges fallen lassen und das Wichtige weiterrechnen.
+So hat es das Software-Team am MIT unter Margaret Hamilton gebaut.
 Hamilton ist am 30. September 2026 gestorben, mit 90 Jahren.
 
 Für Garman heißt das: Solange der Alarm nicht ständig kommt, fliegt der Computer weiter.
 Er sagt es Bales über die Leitung.
 „Solange es sich nicht wiederholt, ist es in Ordnung.“
 
-Bales prüft den Rest.
+Die übrigen Daten sehen gut aus.
 Die Fähre dreht sich nicht.
 Das Triebwerk läuft.
 Die Navigation stimmt.
@@ -268,6 +270,10 @@ In dieser Phase rechnet er eigentlich jede Sekunde neu.
 Jetzt schafft er es manchmal nur alle eineinhalb Sekunden.
 Ein bisschen langsamer.
 Aber stabil.
+
+Sechs Minuten und 25 Sekunden nach der Zündung nimmt das Triebwerk wie geplant Schub zurück.
+Aldrin spürt es sofort.
+Im echten Flug, funkt er, fühlt sich das besser an als im Simulator.
 
 Also bleibt es beim Go.
 Die Minuten vergehen.
@@ -343,8 +349,8 @@ Höhe. Sinkrate. Vorwärtsgeschwindigkeit.
 Immer wieder, wie ein Metronom.
 Dazwischen ein einziger Rat: Lass sie sanft runter.
 
-In Houston sehen sie nur die Daten.
-Sie sehen, dass Eagle nicht sinkt.
+Auf den Bildschirmen am Boden sieht man nur Zahlen.
+Und die Zahlen zeigen: Eagle sinkt nicht.
 Sie fliegt.
 Weiter und weiter.
 Und mit jeder Sekunde verbrennt sie Treibstoff, den sie für die Landung braucht.
@@ -403,7 +409,6 @@ Duke ist so erleichtert, dass er sich verspricht.
 
 [O-TON o09]
 
-In Houston hat das ganze Team die Luft angehalten.
 
 Armstrongs Puls liegt bei der Landung bei 150 Schlägen pro Minute.
 So hoch wie bei keinem anderen Kommandanten einer Apollo-Mission.
@@ -429,10 +434,10 @@ Dann löst sich die Sperre von selbst.
 Die Fähre steht.
 Aber im Kontrollzentrum will jetzt jeder wissen: Was war mit dem Computer los?
 
-In Houston weiß es niemand.
-Für Garman und seine Kollegen war dieser Alarm etwas, das eigentlich gar nicht passieren konnte.
+Am Boden weiß es zunächst niemand.
+Für die Computerspezialisten war dieser Alarm etwas, das eigentlich gar nicht passieren konnte.
 Es dauert ungefähr einen Tag, bis die Antwort kommt.
-Sie kommt vom MIT, wo die Software geschrieben wurde.
+Sie kommt von den Ingenieuren, die die Software geschrieben haben.
 
 Die Ursache ist ein Schalter.
 Das Rendezvous-Radar der Mondfähre braucht man eigentlich erst für den Rückflug zum Mutterschiff.
@@ -494,13 +499,9 @@ Garman meinte Jahrzehnte später: Hätte Steve abgebrochen, hätten sie vielleic
 Vielleicht.
 Niemand weiß es.
 
-Nach der Landung passiert noch etwas Kleines.
-Die Leute im Nebenraum haben ihre Sprechleitung mit einem eigenen Tonbandgerät aufgenommen.
-Ein Vorgesetzter, Lynn Dunseith, kommt herein und lässt sich das Band vorspielen.
-Er hört die Stimmen, die vorn im Kontrollraum niemand gehört hat.
-„Oh, my god“, sagt er.
-Dann geht er zurück nach vorn.
-Garman glaubt, um allen zu sagen, dass das Go eine Teamleistung war.
+Im Nebenraum lief an diesem Tag ein eigenes Tonband mit.
+Ein Vorgesetzter, Lynn Dunseith, hört es sich nach der Landung an und sagt nur: „Oh, my god.“
+Garman glaubt, er wollte danach allen sagen, dass das Go eine Teamleistung war.
 
 [KAPITEL: Stop, Wait, Go]
 
@@ -508,9 +509,8 @@ Garman glaubt, um allen zu sagen, dass das Go eine Teamleistung war.
 Ein Festessen für die Besatzung von Apollo 11.
 Präsident Richard Nixon verleiht Armstrong, Aldrin und Collins die Freiheitsmedaille.
 
-Dann holt er einen weiteren Mann nach vorn.
-Steve Bales soll eine Auszeichnung für das gesamte Team der Flugkontrolle entgegennehmen.
-Stellvertretend, so sagt es Nixon, für 400.000 Menschen, die an dem Programm gearbeitet haben.
+Dann holt er Steve Bales nach vorn, für eine Auszeichnung an das ganze Team.
+Stellvertretend, so Nixon, für 400.000 Menschen.
 
 Nixon nennt ihn einen jungen Mann von 26 Jahren.
 Und er sagt einen Satz über ihn.

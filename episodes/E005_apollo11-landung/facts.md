@@ -88,6 +88,9 @@ Nguồn chính:
 | F69 | Sau khi xả áp, nhiên liệu kẹt trong ống bị đóng băng, chặn đường tới động cơ còn nóng; áp suất trong ống tăng gần một giờ, mặt đất lo lắng; cuối cùng tự thông | [ALSJ] chú thích Fjeld 102:47 |
 | F70 | Armstrong (sau chuyến bay): „My guess is that the outer northeast slope of West Crater is where it was taking us.“ | [ALSJ] chú thích 102:42:32 |
 | F71 | Armstrong: „Gonna be right over that crater“ (102:44:25) – hố nhỏ khoảng 60 m phía đông chỗ đáp, gọi là Little West Crater; Aldrin: „Ease her down“ (102:43:52) | [ALSJ] |
+| F72 | Ban đầu Eagle bay úp (cửa sổ nhìn xuống mặt Trăng), tổ bay theo dõi mốc địa hình (landmark tracking); 102:36:46 Armstrong „Rolling over“ – lật ngửa, khoảng 3,5 phút sau đánh lửa; 102:38:04 radar hạ cánh bắt sóng; 102:38:20 Aldrin „Got the Earth straight out our front window.“ | [ALSJ] |
+| F73 | Giảm lực đẩy theo kế hoạch ở 6 phút 25 giây sau đánh lửa (Duke „6 plus 25, throttle down“ 102:39:01); Aldrin 102:39:38 „You can feel it in here when it throttles down. Better than the (stationary) simulator.“ | [ALSJ] |
+| F74 | Báo động đầu 102:38:26 GET = 20/07/1969 20:10:26 UTC = 21:10 MEZ (Tây Đức, không giờ mùa hè) → „kurz nach neun Uhr abends“ | phép tính từ F01 (phóng 13:32:00 UTC) và F12 |
 
 ## Thực thể
 - Apollo 11 | sự việc

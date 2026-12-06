@@ -37,3 +37,4 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/src-F05-25.png | nguồn: ảnh nguồn cắt từ footage.yaml (F01/I03/I15/I07/F05) | lý do: nguồn của phương án đã loại
 - 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/src-F05-27.png | nguồn: ảnh nguồn cắt từ footage.yaml (F01/I03/I15/I07/F05) | lý do: nguồn của phương án đã loại
 - 2026-12-06 dọn thumbnail: goi-dang/thumb-nhap/src-F05-28.png | nguồn: ảnh nguồn cắt từ footage.yaml (F01/I03/I15/I07/F05) | lý do: nguồn của phương án đã loại
+- 2026-12-06T13:02:18 upgrade-core 425f120b5f9d → f00c3ef9ec7a: MrBeast quyết 2026-12-06: luồng v4 + thẻ chương bỏ KAPITEL (Sếp chốt); E005 ở bước bảng phủ, chưa có điểm chương hay cache cảnh
