@@ -10,7 +10,11 @@
 #   year: 1970
 #   size: 1536x1024
 # Lớp ảnh thật tách khung (minh họa cách b, sơ đồ chuỗi quyết định). Không vẽ lại bằng AI; chỉ cắt khung, chuyển xám, viền mờ.
-cut-garman: {file: media/img/cut-garman.png, kind: illustration, method: b, src: I08, license: "Public Domain (NASA)", note: "cắt từ ảnh Garman nhận giải"}
-cut-bales: {file: media/img/cut-bales.png, kind: illustration, method: b, src: I07, license: "CC0", note: "cắt từ ảnh Bales 08/1969"}
-cut-kranz: {file: media/img/cut-kranz.png, kind: illustration, method: b, src: I12, license: "Public Domain (NASA)", note: "Kranz tại bàn 1965"}
-cut-duke: {file: media/img/cut-duke.png, kind: illustration, method: b, src: I17, license: "Public Domain (NASA S69-39601)", note: "Duke tại bàn CAPCOM 20/07/1969"}
+cut-garman: {file: media/img/cut-garman.png, kind: illustration, method: b, src: I08, license: "Public Domain (NASA)", note: "tách chủ thể (Apple Vision) từ ảnh Garman nhận giải, xám, hạt chung"}
+cut-bales: {file: media/img/cut-bales.png, kind: illustration, method: b, src: I07, license: "CC0", note: "tách chủ thể (Apple Vision) từ ảnh Bales 08/1969, xám, hạt chung"}
+cut-kranz: {file: media/img/cut-kranz.png, kind: illustration, method: b, src: I12, license: "Public Domain (NASA)", note: "tách chủ thể (Apple Vision), Kranz tại bàn 1965, xám, hạt chung"}
+cut-duke: {file: media/img/cut-duke.png, kind: illustration, method: b, src: I17, license: "Public Domain (NASA S69-39601)", note: "tách chủ thể (Apple Vision), Duke tại bàn CAPCOM 20/07/1969, xám, hạt chung"}
+# Asset sa bàn theo luật Sếp chốt 2026-12-06: ảnh thật tách chủ thể, PNG nền trong suốt; một lớp màu và hạt chung (sắc lạnh 0.92/0.97/1.04, hạt sigma 6, seed 1969).
+sab-eagle: {file: media/img/sab-eagle.png, kind: sabaan, method: b, src: I15, license: "Public Domain (NASA AS11-44-6581)", year: 1969, note: "Eagle trong cấu hình hạ cánh 20/07/1969, tách chủ thể (Apple Vision), bearbeitet"}
+sab-terrain-anflug: {file: media/img/sab-terrain-anflug.png, kind: sabaan, method: b, src: I05, license: "Public Domain (NASA AS11-37-5437)", year: 1969, note: "địa hình tiếp cận bãi đáp 2, cắt bỏ khung cửa sổ LM, xám, hạt chung, bearbeitet"}
+sab-terrain-lro: {file: media/img/sab-terrain-lro.png, kind: sabaan, method: b, src: I10, license: "Public Domain (NASA/GSFC/Arizona State University, LRO)", year: 2009, note: "bãi đáp Apollo 11 và West Crater nhìn từ LRO 2009; xóa chữ in sẵn bằng inpaint, xám, hạt chung, bearbeitet"}
