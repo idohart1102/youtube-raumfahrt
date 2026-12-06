@@ -91,6 +91,8 @@ def chapter_carry_check(ep, ch, rec=None):
     rec = rec if rec is not None else (d.get('carried') or {}).get(ch)
     if not rec:
         return None, 'không có dòng carried'
+    if rec.get('mode') == 'overlay':
+        return _carry_overlay(ep, ch, rec, d)
     if not (str(rec.get('by') or '').strip() and str(rec.get('reason') or '').strip()):
         return None, 'dòng carried thiếu người duyệt hoặc lý do'
     if not (d.get('chapters') or {}).get(ch):
@@ -109,6 +111,71 @@ def chapter_carry_check(ep, ch, rec=None):
     if not ok:
         return None, f'bản {rec["from_sig"]} chưa ĐẠT cổng chapter:{ch} ({why})'
     return rec['from_sig'], f'carry từ {rec["from_sig"]} (mã bộ mẫu {rec["code_commit"]}), {rec["by"]}: {rec["reason"]}'
+
+
+# Trường chỉ là lớp chữ phủ hoặc ghi chú nội bộ: được phép khác khi carry chế độ overlay (sổ lỗi 68, MrBeast 2026-12-06).
+OVERLAY_SCENE = {'caption', 'label', 'speaker_shot', 'stand_in', 'illus_reason', 'reuse_ok', 'short_ok', 'montage_ok', 'hook_reuse',
+                 'note', 'source_short'}
+OVERLAY_OTON = {'speaker', 'speaker_checked', 'speaker_absent', 'note'}
+
+
+def _git_text(rel: str, commit: str) -> str | None:
+    import subprocess  # noqa: PLC0415
+    r = subprocess.run(['git', '-C', str(rz.ROOT), 'show', f'{commit}:{rel}'], capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def overlay_neutral(ep, ch, edl: dict, oton: dict) -> str:
+    """Băm phần KHÔNG phải lớp chữ phủ của một chương: thứ tự và nội dung cảnh (bỏ OVERLAY_SCENE), nhạc/SFX/nền của edl,
+    tiếng gốc (bỏ OVERLAY_OTON). Chương lấy theo build/episode.json hiện tại (id cảnh ổn định)."""
+    import yaml  # noqa: PLC0415,F401
+    chs = {s['id']: s['ch'] for s in rz.load_json(ep / 'build' / 'episode.json')['scenes']}
+    sc = [{k: v for k, v in s.items() if k not in OVERLAY_SCENE} for s in edl.get('scenes', []) if chs.get(s['id']) == ch]
+    ot = {k: {kk: vv for kk, vv in (v or {}).items() if kk not in OVERLAY_OTON} for k, v in (oton or {}).items()}
+    au = {k: edl.get(k) for k in ('music', 'sfx', 'bed', 'cards', 'quotes')}
+    return rz.sha(sc, ot, au)
+
+
+def _carry_overlay(ep, ch, rec, d):
+    """Carry chế độ overlay (sổ lỗi 68): bản hiện tại chỉ khác bản gốc (base_commit, đã được chấp nhận) ở lớp chữ phủ (nhãn,
+    tên người nói, thẻ chương, logo) và mã bộ mẫu; clip từng cảnh, thứ tự cảnh, mốc, tiếng trùng. Bắt buộc có bằng chứng GPT
+    soi khung đổi và Neon High xem nhanh quanh cảnh đứng thay bỏ nhãn, người duyệt và lý do."""
+    for k in ('by', 'reason', 'base_commit', 'base_clips', 'gpt', 'neon', 'from_sig'):
+        if not rec.get(k):
+            return None, f'carry overlay thiếu {k}'
+    for k in ('gpt', 'neon'):
+        if not (ep / rec[k]).exists():
+            return None, f'carry overlay: không thấy bằng chứng {k} ({rec[k]})'
+    if not (d.get('chapters') or {}).get(ch):
+        return None, f'chưa có số đo của {ch} trong {CARRY_FILE}'
+    cur = chapter_sig(ep, ch)
+    if rec.get('to_sig') and cur != rec['to_sig']:
+        return None, f'bản hiện tại {cur} đã đổi sau khi ghi carry ({rec["to_sig"]})'
+    rel = str(ep.relative_to(rz.ROOT))
+    import yaml  # noqa: PLC0415
+    e0, o0 = _git_text(f'{rel}/edl.json', rec['base_commit']), _git_text(f'{rel}/oton.yaml', rec['base_commit'])
+    if e0 is None or o0 is None:
+        return None, f'không đọc được edl.json/oton.yaml ở commit {rec["base_commit"]}'
+    import json  # noqa: PLC0415
+    n0 = overlay_neutral(ep, ch, json.loads(e0), yaml.safe_load(o0))
+    n1 = overlay_neutral(ep, ch, rz.load_json(ep / 'edl.json'), rz.load_yaml(ep / 'oton.yaml'))
+    if n0 != n1:
+        return None, (f'kế hoạch {ch} khác bản {rec["base_commit"]} ngoài lớp chữ phủ (cảnh, thứ tự, mốc, nguồn hoặc tiếng đổi): '
+                      'không carry được, phải chấm lại hoặc ngoại lệ')
+    pub = ep / 'build' / 'public'
+    for s in rz.load_json(ep / 'build' / 'episode.json')['scenes']:
+        if s['ch'] != ch or s['kind'] != 'clip':
+            continue
+        h = rz.load_json(pub / 'clips' / f"{s['id']}.json", {}).get('hash')
+        if rec['base_clips'].get(s['id']) != h:
+            return None, f"clip {s['id']} khác bản gốc ({rec['base_clips'].get(s['id'])} → {h}): không carry được"
+    ok, why = rz.gate_state(ep, 'voice', voice_sig(ep))
+    if not ok:
+        return None, f'giọng đã đổi sau khi duyệt ({why})'
+    ok, why = rz.gate_state(ep, f'chapter:{ch}', rec['from_sig'])
+    if not ok:
+        return None, f'bản {rec["from_sig"]} chưa ĐẠT cổng chapter:{ch} ({why})'
+    return rec['from_sig'], f'carry overlay từ {rec["from_sig"]} (gốc {rec["base_commit"]}), {rec["by"]}: {rec["reason"]}'
 
 
 def thumb_choice_on(ep) -> bool:

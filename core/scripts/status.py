@@ -122,6 +122,27 @@ def cmd_carry(a):
     if not re.fullmatch(r'ch\d\d', ch):
         sys.exit('carry chỉ áp cho cổng chapter:chNN')
     frm = a.from_sig
+    if a.mode == 'overlay':
+        cur_rec = (rz.load_json(ep / sigs.CARRY_FILE, {}).get('carried') or {}).get(ch) or {}
+        if not frm:  # bản đang được chấp nhận: carry cũ còn hiệu lực, hoặc lượt ĐẠT/ngoại lệ gần nhất
+            G = [g for g in rz.gates(ep) if g['gate'] in (f'chapter:{ch}', f'override:chapter:{ch}') and g['verdict'] == 'ĐẠT']
+            frm = cur_rec.get('from_sig') or (G[-1]['in_sha'] if G else '')
+        clips = {}
+        for l in open(a.base_clips, encoding='utf-8'):
+            p_ = l.split()
+            if len(p_) == 2:
+                clips[p_[0].removesuffix('.json')] = p_[1]
+        rec = {'mode': 'overlay', 'from_sig': frm, 'to_sig': sigs.chapter_sig(ep, ch), 'base_commit': a.base_commit,
+               'base_clips': clips, 'gpt': a.gpt, 'neon': a.neon, 'by': who, 'reason': a.reason, 'ts': rz.now()}
+        got, why = sigs.chapter_carry_check(ep, ch, rec)
+        if not got:
+            sys.exit(f'từ chối carry {ch}: {why}')
+        d = rz.load_json(ep / sigs.CARRY_FILE, {})
+        d.setdefault('carried', {})[ch] = rec
+        rz.save_json(ep / sigs.CARRY_FILE, d)
+        rz.log(ep, f'carry overlay chapter:{ch}: {why} (bản hiện tại {rec["to_sig"]})')
+        print(f'đã carry chapter:{ch}: {why}')
+        return
     if not frm:
         G = [g for g in rz.gates(ep) if g['gate'] in (f'chapter:{ch}', f'override:chapter:{ch}') and g['verdict'] == 'ĐẠT']
         if not G:
@@ -688,7 +709,13 @@ def main():
     p = sub.add_parser('carry', help='mang kết quả chấm chương sang bản chỉ khác mã bộ mẫu (sổ lỗi 63)')
     p.add_argument('episode')
     p.add_argument('--chapter', required=True)
-    p.add_argument('--code-commit', required=True, help='commit git của core/remotion lúc chấm chương')
+    p.add_argument('--code-commit', default='', help='commit git của core/remotion lúc chấm chương (chế độ code)')
+    p.add_argument('--mode', choices=['code', 'overlay'], default='code',
+                   help='code: chỉ mã bộ mẫu đổi (sổ lỗi 63); overlay: chỉ lớp chữ phủ đổi (sổ lỗi 68)')
+    p.add_argument('--base-commit', default='', help='overlay: commit có edl.json/oton.yaml của bản đã được chấp nhận')
+    p.add_argument('--base-clips', default='', help='overlay: file "<cảnh>.json <hash>" chụp mã băm clip bản đã chấp nhận')
+    p.add_argument('--gpt', default='', help='overlay: file bằng chứng GPT soi khung đổi (trong thư mục tập)')
+    p.add_argument('--neon', default='', help='overlay: file bằng chứng Neon High xem nhanh (trong thư mục tập)')
     p.add_argument('--from-sig', default='', help='chữ ký đã chấm ĐẠT (mặc định: bản ĐẠT gần nhất)')
     p.add_argument('--by', choices=['sep', 'mrbeast'], default='mrbeast')
     p.add_argument('--reason', required=True)

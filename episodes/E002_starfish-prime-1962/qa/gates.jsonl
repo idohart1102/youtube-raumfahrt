@@ -233,3 +233,6 @@
 {"ts": "2026-12-06T13:34:32", "gate": "sheet-run", "round": 23, "verdict": "KHÔNG ĐẠT", "score": null, "by": "gpt-6.2-sol", "out": "qa/sheet_review.md", "out_sha": "4d2fbf663524", "in_sha": null, "note": "5 sửa, 0 bỏ sót, 0 trang lỗi"}
 {"ts": "2026-12-06T13:37:15", "gate": "plan-lint", "round": 86, "verdict": "ĐẠT", "score": null, "by": "plan_lint.py", "out": "qa/plan_lint.md", "out_sha": "eeb48212eaae", "in_sha": "c26484e62705", "note": "0 lỗi"}
 {"ts": "2026-12-06T13:43:39", "gate": "sheet-run", "round": 24, "verdict": "KHÔNG ĐẠT", "score": null, "by": "gpt-6.2-sol", "out": "qa/sheet_review.md", "out_sha": "49194130e694", "in_sha": null, "note": "4 sửa, 0 bỏ sót, 0 trang lỗi"}
+{"ts": "2026-12-06T14:40:01", "gate": "meta", "round": 7, "verdict": "ĐẠT", "score": null, "by": "meta_check.py", "out": "qa/meta_check.md", "out_sha": "2358adf3858e", "in_sha": "7ab84a80d5e2", "note": "0 lỗi"}
+{"ts": "2026-12-06T14:40:09", "gate": "meta", "round": 8, "verdict": "ĐẠT", "score": null, "by": "meta_check.py", "out": "qa/meta_check.md", "out_sha": "5ce2cdbc11c3", "in_sha": "1b8fe508cfaf", "note": "0 lỗi"}
+{"ts": "2026-12-06T14:41:17", "gate": "package", "round": 5, "verdict": "ĐẠT", "score": 94.0, "by": "gemini-4-neon-medium", "out": "qa/qc-package_v5.md", "out_sha": "46e76f9eec27", "in_sha": "1b8fe508cfaf", "note": "lỗi nặng 0"}
