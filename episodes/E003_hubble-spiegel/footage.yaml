@@ -327,3 +327,44 @@ F33:
   year: 1981
   kind: video
   death_audio: false
+  crop: 704:468:8:6
+F34:
+  file: media/raw/F34-STS-61-Flight-Day-5-EVA-2.webm
+  title: STS-61 Flight Day 5 EVA-2
+  archive: NASA SVS
+  url: https://svs.gsfc.nasa.gov/vis/a010000/a013000/a013082/GSFC_19931206_HST_m001.webm
+  license: Public Domain (US-Regierungswerk, NASA Goddard SVS 13082 'Hubble Archive'; Beleg https://svs.gsfc.nasa.gov/13082)
+  credit: NASA
+  year: 1993
+  kind: video
+  death_audio: false
+F35:
+  file: media/raw/F35-STS-61-Flight-Day-9-Release.webm
+  title: STS-61 Flight Day 9 Release
+  archive: NASA SVS
+  url: https://svs.gsfc.nasa.gov/vis/a010000/a013000/a013082/GSFC_19931210_HST_m001.webm
+  license: Public Domain (US-Regierungswerk, NASA Goddard SVS 13082 'Hubble Archive'; Beleg https://svs.gsfc.nasa.gov/13082)
+  credit: NASA
+  year: 1993
+  kind: video
+  death_audio: false
+F36:
+  file: media/raw/F36-STS-61-Flight-Day-10-11-Landing.webm
+  title: STS-61 Flight Day 10-11 Landing
+  archive: NASA SVS
+  url: https://svs.gsfc.nasa.gov/vis/a010000/a013000/a013082/GSFC_19931211_HST_m001.webm
+  license: Public Domain (US-Regierungswerk, NASA Goddard SVS 13082 'Hubble Archive'; Beleg https://svs.gsfc.nasa.gov/13082)
+  credit: NASA
+  year: 1993
+  kind: video
+  death_audio: false
+F37:
+  file: media/raw/F37-Roman-Hardware-Highlights-2024.mp4
+  title: Roman Hardware Highlights 2024
+  archive: NASA Image and Video Library
+  url: http://images-assets.nasa.gov/video/NASAsRomanSpaceTelescopeHardwareHighlightsSpring2024_1080/NASAsRomanSpaceTelescopeHardwareHighlightsSpring2024_1080~orig.mp4
+  license: Public Domain (NASA Goddard, images.nasa.gov NASAsRomanSpaceTelescopeHardwareHighlightsSpring2024_1080; Ton aus)
+  credit: NASA Goddard
+  year: 2024
+  kind: video
+  death_audio: false

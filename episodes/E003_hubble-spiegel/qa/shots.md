@@ -1,5 +1,5 @@
 # Danh mục cảnh nguồn (E003)
-713 cảnh, 17 cảnh dưới 2 s (dùng tiết chế: tối đa 3 cảnh ngắn liền nhau, trừ montage_ok).
+965 cảnh, 34 cảnh dưới 2 s (dùng tiết chế: tối đa 3 cảnh ngắn liền nhau, trừ montage_ok).
 
 | Mã | Dài | Vật | Nơi | Người | Chữ trên hình | CL | Đẹp | Chuyển động | Hỏng |
 |---|---|---|---|---|---|---|---|---|---|
@@ -24,6 +24,18 @@ April 24, 1990 | 4 | 4 | có | Có mối chuyển từ thẻ tiêu đề sang c�
 | F01@69.0 | 5.5 | Trái Đất và cánh tay máy, rồi chuyển sang đồ họa tiêu đề xanh. | Ngoài không gian ở hai khung đầu. | không rõ | UTTLE / SHOWC | 4 | 7 | có | Mối cắt sang tiêu đề ở khung cuối, chữ bị cắt ở mép hình. |
 | F01@74.5 | 5.5 | Tiêu đề vàng trên nền đồ họa xanh có hình tàu con thoi. |  | không rõ | SHUTTLE
 SHOWCASE | 4 | 3 | có | Khung cuối đen. |
+| F02@1190.0 | 2.7 | Phi hành gia mặc đồ cam cầm tờ giấy cạnh bảng điều khiển. | Buồng lái tàu con thoi | không rõ |  | 3 | 7 | có |  |
+| F02@1192.7 | 4.3 | Cận mặt phi hành gia mặc đồ cam, cười rồi cúi nhìn xuống. Người phía sau nâng một vật trong suốt. | Bên trong tàu con thoi | không rõ |  | 3 | 8 | có | Cháy sáng trên mặt và tóc. |
+| F02@1197.0 | 4.4 | Một chấm sáng và hai vệt cong dịch chuyển trên nền tối. |  | không rõ | [Chữ góc trên trái không đọc rõ] | 2 | 4 | có |  |
+| F02@1201.3 | 6.9 | Hai vệt trắng cong đổi hình, cùng một đốm sáng sát mép dưới. |  | không rõ | [Chữ góc trên trái không đọc rõ] | 2 | 5 | có | Nhiễu sọc ở mép trái. |
+| F02@1208.2 | 6.9 | Bóng tàu con thoi lướt qua các dải mây trong hình đen trắng. | Bầu trời có mây | không rõ |  | 3 | 7 | có |  |
+| F02@1215.1 | 6.9 | Bóng tàu con thoi lớn dần giữa nền trời sáng. | Bầu trời | không rõ |  | 3 | 6 | có |  |
+| F02@1222.0 | 7.2 | Tàu con thoi nhìn từ sau, ba miệng động cơ và càng đáp hiện rõ khi tàu hạ thấp dần. | Trên đường băng ban đêm | không rõ |  | 4 | 9 | có |  |
+| F02@1229.2 | 7.2 | Ánh đèn xanh lóe hình sao trượt sang trái, để lộ bóng tàu con thoi. | Đường băng ban đêm | không rõ |  | 2 | 6 | có | Lóa đèn che phần lớn chủ thể ở đầu cảnh. |
+| F02@1236.3 | 7.2 | Tàu con thoi lăn trên đường băng, thân và đuôi nổi trong ánh đèn xanh. | Đường băng ban đêm | không rõ | 6 | 3 | 8 | có |  |
+| F02@1243.5 | 7.2 | Tàu con thoi tiếp tục lăn. Dù hãm tròn bung phía sau. | Đường băng ban đêm | không rõ | 7 | 3 | 8 | có |  |
+| F02@1250.7 | 7.2 | Tàu con thoi kéo dù hãm, sau đó hiện huy hiệu tròn có hình tàu và ngôi sao. | Đường băng ban đêm, sau đó là nền đen | không rõ | MUSGRAVE COVEY BOWERSOX AKERS THORNTON NICOLLIER HOFFMAN | 3 | 5 | có | Chuyển sang huy hiệu tĩnh rồi kết bằng khung đen. |
+| F02@1257.8 | 7.2 | Biểu trưng NASA màu xanh, trắng và đỏ. | Nền đen | không rõ | NASA | 4 | 4 |  | Biểu trưng tĩnh, cuối hàng là khung đen. |
 | F05@0.0 | 5.0 | Thẻ tiêu đề NASA có hình kính Hubble và rìa Trái Đất |  | không rõ | HST Archival Film Highlights:
 Servicing Mission 1 Highlights (SM1)
 Highlights from upconverted 16mm film B-roll of
@@ -377,6 +389,48 @@ AFTER COSTAR | 3 | 5 | có |  |
 | F09@928.1 | 6.5 | Kính viễn vọng nghiêng trên nền mây, tấm pin đỏ bên phải lộ mặt rộng hơn. | Không gian, cung Trái Đất xanh trắng phía sau. | không rõ |  | 3 | 8 | có |  |
 | F09@934.6 | 5.2 | Thiết bị hình trụ phản sáng, hai tấm lớn vươn sang hai bên | Ngoài không gian, Trái Đất phủ mây phía sau | không rõ |  | 3 | 9 | có |  |
 | F09@939.8 | 5.2 | Thiết bị hình trụ và hai tấm lớn, một bộ phận thon bên phải | Ngoài không gian, Trái Đất phủ mây phía sau | không rõ |  | 3 | 8 | có |  |
+| F09@960.0 | 5.6 | Thiết bị không gian hình trụ phản sáng, hai bên có các tấm phẳng | Không gian, phía trên vùng mây của Trái Đất | không rõ |  | 3 | 8 |  |  |
+| F09@965.6 | 5.6 | Thiết bị không gian hình trụ nằm giữa các tấm phẳng sẫm màu | Không gian, với mây Trái Đất phía sau | không rõ |  | 3 | 8 |  |  |
+| F09@971.3 | 7.4 | Bề mặt phủ vật liệu bạc với một mép gập hé ra | Bên ngoài thiết bị | không rõ |  | 3 | 5 | có |  |
+| F09@978.7 | 7.4 | Mép tấm phủ dịch chuyển, lộ một khe tối | Bên ngoài thiết bị | không rõ |  | 3 | 5 | có |  |
+| F09@986.1 | 7.4 | Tấm phủ bạc và khe tối, góc nhìn dịch dọc theo mép thiết bị | Bên ngoài thiết bị | không rõ |  | 3 | 5 | có |  |
+| F09@993.5 | 7.4 | Bề mặt thiết bị với chi tiết tròn xuất hiện ở khung giữa | Bên ngoài thiết bị | không rõ |  | 3 | 5 | có |  |
+| F09@1000.9 | 7.8 | Mảng vỏ sáng dưới khung kim loại, mũ phi hành gia dần ló ra | Bên ngoài tàu vũ trụ | không rõ |  | 3 | 5 | có |  |
+| F09@1008.7 | 7.8 | Phi hành gia mặc đồ trắng, kính mũ ánh vàng, dịch ra khỏi mép khung kim loại | Bên ngoài tàu vũ trụ | không rõ |  | 3 | 7 | có |  |
+| F09@1016.4 | 7.8 | Phi hành gia xoay người, để lộ ba lô trắng hình hộp | Bên ngoài tàu vũ trụ, sát mảng vỏ sáng | không rõ |  | 3 | 7 | có |  |
+| F09@1024.2 | 7.8 | Phi hành gia duỗi người sang phải, bóng đổ chéo trên bề mặt sáng | Bên ngoài tàu vũ trụ | không rõ |  | 3 | 7 | có |  |
+| F09@1032.0 | 7.8 | Phi hành gia và ba lô trắng dịch dần ra mép dưới bên phải | Bên ngoài tàu vũ trụ | không rõ |  | 3 | 6 | có |  |
+| F09@1039.7 | 7.2 | Cụm thiết bị có hộp trắng và các chi tiết tròn, cạnh một kết cấu dài bọc bạc | Bên ngoài tàu vũ trụ | không rõ |  | 3 | 6 | có |  |
+| F09@1046.9 | 7.2 | Phi hành gia mặc đồ trắng dịch vào từ mép trái, cạnh cụm thiết bị | Bên ngoài tàu vũ trụ | không rõ |  | 3 | 6 | có |  |
+| F09@1054.1 | 7.2 | Phi hành gia cử động ở góc dưới trái, bên cạnh cụm thiết bị và kết cấu bọc bạc | Bên ngoài tàu vũ trụ | không rõ |  | 3 | 6 | có |  |
+| F09@1061.3 | 7.2 | Phi hành gia và ba lô trắng dịch về mép trái, cụm thiết bị ở giữa | Bên ngoài tàu vũ trụ | không rõ |  | 3 | 6 | có |  |
+| F09@1068.5 | 7.2 | Cụm thiết bị và kết cấu bọc bạc, nền đen dần mở rộng phía trên | Bên ngoài tàu vũ trụ | không rõ |  | 3 | 6 | có |  |
+| F09@1075.7 | 7.2 | Cụm thiết bị sát kết cấu bọc bạc, đốm sáng xanh trắng hiện trên nền đen | Bên ngoài tàu vũ trụ | không rõ |  | 3 | 7 | có |  |
+| F09@1082.9 | 7.2 | Đốm sáng xanh trắng dịch sang phải trên nền đen, phía trên cụm thiết bị | Bên ngoài tàu vũ trụ | không rõ |  | 3 | 7 | có |  |
+| F09@1090.1 | 7.2 | Phi hành gia với ba lô trắng cạnh cần bọc trắng | Bên ngoài tàu vũ trụ, trên nền không gian đen | không rõ |  | 3 | 8 | có |  |
+| F09@1097.3 | 7.2 | Phi hành gia ở giữa khung, sát cần bọc trắng | Bên ngoài tàu vũ trụ, cạnh thành khoang | không rõ |  | 3 | 8 | có |  |
+| F09@1104.5 | 7.4 | Cần bọc trắng vươn qua cụm thiết bị phủ lớp cách nhiệt đỏ nâu | Khoang thiết bị mở của tàu vũ trụ | không rõ |  | 3 | 6 |  |  |
+| F09@1111.9 | 7.4 | Cần trắng ở tiền cảnh, phi hành gia bắt đầu lọt vào mép trái | Khoang thiết bị mở của tàu vũ trụ | không rõ |  | 3 | 6 | có |  |
+| F09@1119.3 | 7.4 | Phi hành gia di chuyển dọc mép trái, cạnh cụm thiết bị đỏ nâu | Khoang thiết bị mở của tàu vũ trụ | không rõ |  | 3 | 7 | có |  |
+| F09@1126.7 | 7.4 | Phi hành gia hiện rõ hơn ở góc trên trái, cần trắng chiếm tiền cảnh | Khoang thiết bị mở của tàu vũ trụ | không rõ |  | 3 | 7 | có |  |
+| F09@1134.1 | 7.4 | Phi hành gia cạnh thanh vịn, phía trên cụm thiết bị màu vàng đồng | Khoang thiết bị mở của tàu vũ trụ | không rõ |  | 3 | 7 | có |  |
+| F09@1141.5 | 6.1 | Khối trụ lớn trên cụm thiết bị sáng, cạnh cần khớp vươn từ bên phải | Bên ngoài tàu vũ trụ, trên nền không gian đen | không rõ |  | 2 | 6 | có |  |
+| F09@1147.6 | 6.1 | Phi hành gia ở đầu cần khớp, cạnh chân khối trụ lớn | Bên ngoài tàu vũ trụ, trên nền không gian đen | không rõ |  | 2 | 6 | có |  |
+| F09@1153.7 | 6.1 | Phi hành gia đổi tư thế gần đầu cần, phía trên cụm thiết bị sáng | Bên ngoài tàu vũ trụ, trên nền không gian đen | không rõ |  | 2 | 6 | có |  |
+| F09@1159.7 | 7.2 | Phi hành gia với ba lô trắng cạnh thân trụ phản sáng | Bên ngoài tàu vũ trụ, cạnh cụm thiết bị | không rõ |  | 2 | 7 |  |  |
+| F09@1166.9 | 7.2 | Phi hành gia dịch nhẹ cạnh thân trụ có vệt sáng chéo | Bên ngoài tàu vũ trụ, cạnh cụm thiết bị | không rõ |  | 2 | 7 | có |  |
+| F09@1174.1 | 7.2 | Phi hành gia cạnh thiết bị hình trụ phản sáng | Bên ngoài tàu vũ trụ | không rõ |  | 2 | 7 |  | Hình tối, hơi nhiễu |
+| F09@1181.2 | 7.3 | Phi hành gia quay lưng cạnh thân trụ có lỗ tròn tối | Khoang hàng mở của tàu vũ trụ | không rõ | our | 3 | 6 |  |  |
+| F09@1188.5 | 7.3 | Phi hành gia đeo ba lô trắng sát thân trụ ánh bạc | Khoang hàng mở của tàu vũ trụ | không rõ | our | 3 | 6 |  |  |
+| F09@1195.9 | 7.3 | Phi hành gia cạnh thân trụ, bên dưới là cụm thiết bị đỏ | Khoang hàng mở của tàu vũ trụ | không rõ | our | 3 | 6 |  |  |
+| F09@1203.2 | 7.3 | Thân trụ dịch sang phải cạnh phi hành gia | Khoang hàng mở của tàu vũ trụ | không rõ | our | 3 | 7 | có |  |
+| F09@1210.5 | 7.3 | Phi hành gia đưa tay xuống khi thân trụ dịch ra mép phải | Khoang hàng mở của tàu vũ trụ | không rõ | our | 3 | 8 | có |  |
+| F09@1217.8 | 7.3 | Phi hành gia duỗi tay, mép thân trụ trượt ra khỏi hình | Khoang hàng mở của tàu vũ trụ | không rõ | our | 3 | 7 | có |  |
+| F09@1225.1 | 6.7 | Thiết bị hình trụ có hai tấm phẳng, phi hành gia ở đầu cánh tay máy | Phía trên khoang hàng mở của tàu vũ trụ | không rõ |  | 3 | 8 | có |  |
+| F09@1231.8 | 6.7 | Phi hành gia đổi tư thế ở đầu cánh tay máy bên thân trụ | Phía trên khoang hàng mở của tàu vũ trụ | không rõ |  | 3 | 8 | có |  |
+| F09@1238.5 | 6.7 | Phi hành gia nghiêng người trên đầu cánh tay máy cạnh thân trụ | Phía trên khoang hàng mở của tàu vũ trụ | không rõ |  | 3 | 8 | có |  |
+| F09@1245.2 | 7.4 | Phi hành gia xoay người gần nằm ngang trên cụm thiết bị đỏ | Khoang hàng mở của tàu vũ trụ | không rõ | our | 3 | 7 | có |  |
+| F09@1252.6 | 7.4 | Phi hành gia nằm ngang cạnh cụm thiết bị đỏ và tấm chữ nhật tối | Khoang hàng mở của tàu vũ trụ | không rõ | our | 3 | 7 | có |  |
 | F09@1260.0 | 6.6 | Găng tay trắng cạnh cụm thiết bị bọc vật liệu đỏ bóng | Bên ngoài tàu vũ trụ | không rõ |  | 2 | 5 | có |  |
 | F09@1266.6 | 6.7 | Phi hành gia đeo ba lô trắng, đôi chân người thứ hai ở mép phải | Bên ngoài tàu vũ trụ | không rõ |  | 3 | 6 | có |  |
 | F09@1273.4 | 6.7 | Phi hành gia nghiêng người cạnh thành tàu, đôi chân người thứ hai ở bên phải | Bên ngoài tàu vũ trụ | không rõ |  | 3 | 6 | có |  |
@@ -402,6 +456,55 @@ AFTER COSTAR | 3 | 5 | có |  |
 vour | 3 | 6 |  |  |
 | F09@1523.1 | 6.9 | Phi hành gia cạnh cánh tay rô-bốt và các tấm phủ đỏ ánh kim | Khoang hàng tàu con thoi | không rõ | SA
 vour | 3 | 6 | có |  |
+| F09@1530.0 | 6.5 | Phi hành gia mặc đồ trắng cạnh các khoang phủ lá kim loại đỏ. | Bên ngoài tàu vũ trụ | không rõ | SA
+vour | 3 | 6 | có |  |
+| F09@1536.5 | 6.5 | Phi hành gia đưa tay về phía khoang khi nắp đỏ mở, để lộ phần bên trong. | Bên ngoài tàu vũ trụ | không rõ | SA
+vour | 3 | 8 | có |  |
+| F09@1543.0 | 6.5 | Phi hành gia cúi xuống, đưa tay vào khoang thiết bị đang mở. | Bên ngoài tàu vũ trụ | không rõ | SA
+vour | 3 | 7 | có |  |
+| F09@1549.5 | 7.8 | Phi hành gia cúi sát cụm thiết bị kim loại rồi xoay người, để lộ ba lô trắng. | Bên ngoài tàu vũ trụ | không rõ |  | 3 | 8 | có |  |
+| F09@1557.3 | 7.8 | Phi hành gia đeo ba lô trắng dịch sang trái dọc theo cụm thiết bị. | Bên ngoài tàu vũ trụ | không rõ |  | 3 | 7 | có |  |
+| F09@1565.1 | 7.8 | Phi hành gia khuất dần ở mép trái, để lộ các thanh đỡ và cụm thiết bị. | Bên ngoài tàu vũ trụ | không rõ |  | 3 | 5 | có |  |
+| F09@1572.8 | 7.3 | Kết cấu hình trụ nằm chéo khung, với phi hành gia nhỏ cạnh cánh tay trắng. | Ngoài không gian | không rõ |  | 2 | 7 | có |  |
+| F09@1580.1 | 7.3 | Phi hành gia đổi tư thế bên sườn kết cấu hình trụ, phía trên tấm ốp xám. | Ngoài không gian | không rõ |  | 2 | 6 | có |  |
+| F09@1587.4 | 7.3 | Phi hành gia ở bên trái thân trụ, cạnh tấm ốp xám và một lỗ tròn tối. | Ngoài không gian | không rõ |  | 2 | 6 |  |  |
+| F09@1594.7 | 7.3 | Thân trụ tối với tấm ốp xám ở giữa và phi hành gia gần cánh tay trắng. | Ngoài không gian | không rõ |  | 2 | 6 |  |  |
+| F09@1602.0 | 7.3 | Phi hành gia ở cạnh các thanh ngang trên thân trụ, phía trên tấm ốp xám. | Ngoài không gian | không rõ |  | 2 | 6 |  |  |
+| F09@1609.3 | 7.3 | Thân trụ dịch trong khung, để lộ thêm phần kim loại phản sáng ở phía trên. | Ngoài không gian | không rõ |  | 2 | 7 | có |  |
+| F09@1616.5 | 7.3 | Thân thiết bị hình trụ, tay đòn trắng và một người mặc bộ đồ vũ trụ. | Ngoài không gian, sát thân thiết bị. | không rõ |  | 2 | 5 | có |  |
+| F09@1623.8 | 7.8 | Người mặc bộ đồ vũ trụ trắng cạnh thân thiết bị và tấm phẳng màu nâu. | Ngoài không gian, thấy đường cong Trái Đất phía sau. | không rõ |  | 3 | 8 | có |  |
+| F09@1631.6 | 7.7 | Người mặc bộ đồ vũ trụ trắng xoay nhẹ cạnh thân thiết bị, phía trên tay đòn trắng. | Ngoài không gian, thấy Trái Đất và mây phía sau. | không rõ |  | 3 | 7 | có |  |
+| F09@1639.3 | 7.8 | Người mặc bộ đồ vũ trụ trắng ở giữa thân thiết bị và tấm phẳng màu nâu. | Ngoài không gian, thấy Trái Đất phía dưới. | không rõ |  | 3 | 7 | có |  |
+| F09@1647.1 | 7.8 | Người mặc bộ đồ vũ trụ trắng nghiêng mình sát thân thiết bị hình trụ. | Ngoài không gian, thấy Trái Đất phía sau tấm màu nâu. | không rõ |  | 3 | 7 | có |  |
+| F09@1654.8 | 7.7 | Người mặc bộ đồ vũ trụ trắng đổi tư thế cạnh thân thiết bị và tay đòn trắng. | Ngoài không gian, thấy mây trên Trái Đất phía dưới. | không rõ |  | 3 | 7 | có |  |
+| F09@1662.6 | 7.8 | Người mặc bộ đồ vũ trụ trắng cạnh mép tấm phẳng màu nâu và thân thiết bị. | Ngoài không gian, thấy đường cong Trái Đất phía sau. | không rõ |  | 3 | 7 | có |  |
+| F09@1670.3 | 6.0 | Tấm phẳng màu nâu chiếm nửa phải khung, người mặc bộ đồ vũ trụ ở gần mép trái của tấm. | Ngoài không gian, sát thân thiết bị. | không rõ |  | 3 | 8 | có |  |
+| F09@1676.3 | 6.0 | Người mặc bộ đồ vũ trụ trắng cạnh thân thiết bị, tay đòn trắng đi chéo từ góc dưới. | Ngoài không gian, cạnh tấm phẳng màu nâu. | không rõ |  | 3 | 7 | có |  |
+| F09@1682.3 | 6.0 | Tấm phẳng màu nâu, tay đòn trắng và người mặc bộ đồ vũ trụ sát thân thiết bị. | Ngoài không gian, sát thân thiết bị. | không rõ |  | 3 | 7 |  |  |
+| F09@1688.3 | 7.7 | Người mặc bộ đồ vũ trụ trắng cúi cạnh cụm kim loại có điểm sáng đỏ cam. | Bên ngoài kết cấu kim loại, nền tối. | không rõ |  | 2 | 6 | có |  |
+| F09@1695.9 | 7.7 | Người mặc bộ đồ vũ trụ trắng đổi tư thế bên cụm thiết bị có ánh đỏ cam. | Bên ngoài kết cấu kim loại, nền tối. | không rõ |  | 2 | 6 | có |  |
+| F09@1703.6 | 7.7 | Cụm thiết bị có khối sáng dịch xuống bên trái, cạnh các tấm kim loại phản quang. | Bên ngoài tàu, trên nền đen. | không rõ |  | 2 | 5 | có |  |
+| F09@1711.2 | 7.9 | Cụm thiết bị màu sáng với các thanh dài vươn chéo, cạnh giàn kim loại ánh vàng. | Bên ngoài tàu, trên nền đen. | không rõ |  | 2 | 6 | có |  |
+| F09@1719.1 | 7.9 | Cánh tay cơ khí vươn chéo từ cụm thiết bị sáng ra vùng tối. | Bên ngoài tàu, cạnh giàn kim loại ánh vàng. | không rõ |  | 2 | 5 | có |  |
+| F09@1727.1 | 7.9 | Cánh tay cơ khí và một vòng dây ở bên phải cụm thiết bị. | Bên ngoài tàu, cạnh giàn kim loại ánh vàng. | không rõ |  | 2 | 5 | có |  |
+| F09@1735.0 | 7.9 | Giàn kim loại ánh vàng và cánh tay cơ khí, có điểm lóe sáng ở mép dưới trái. | Bên ngoài tàu, trên nền đen. | không rõ |  | 2 | 6 | có |  |
+| F09@1742.9 | 6.7 | Cụm thiết bị dạng hộp trước bề mặt trắng bo tròn, cạnh vách kim loại. | Bên ngoài tàu, với nền đen ở bên phải. | không rõ |  | 3 | 7 | có |  |
+| F09@1749.6 | 6.7 | Cụm thiết bị dạng hộp và các khớp kim loại trước bề mặt trắng bo tròn. | Bên ngoài tàu, sát vách kim loại có tay vịn vàng. | không rõ |  | 3 | 7 | có |  |
+| F09@1756.2 | 6.7 | Cụm cơ khí trước bề mặt trắng, với tay vịn vàng ở góc dưới trái. | Bên ngoài tàu, dọc vách kim loại. | không rõ |  | 3 | 7 | có |  |
+| F09@1762.9 | 6.7 | Hộp thiết bị màu xám và cụm khớp cơ khí nổi trên bề mặt trắng bo tròn. | Bên ngoài tàu, cạnh vách kim loại. | không rõ |  | 3 | 7 | có |  |
+| F09@1769.5 | 6.7 | Cụm khớp cơ khí dịch sang phải trước bề mặt trắng bo tròn. | Bên ngoài tàu, cạnh vách kim loại. | không rõ |  | 3 | 7 | có |  |
+| F09@1776.2 | 7.9 | Phi hành gia mặc đồ trắng cúi sát một ô tròn tối có viền kim loại. | Bên ngoài tàu, cạnh tấm vách trắng. | không rõ |  | 4 | 8 | có |  |
+| F09@1784.1 | 7.9 | Phi hành gia mặc đồ trắng duỗi tay về phía ô tròn viền kim loại. | Bên ngoài tàu, cạnh tấm vách trắng. | không rõ |  | 4 | 9 | có |  |
+| F09@1792.0 | 7.9 | Phi hành gia áo trắng cúi sát miệng tròn đen trên vỏ kim loại. | Bên ngoài tàu vũ trụ | không rõ | NASA | 4 | 8 | có |  |
+| F09@1799.9 | 7.9 | Phi hành gia đưa tay lên mép tấm ốp trắng cạnh miệng tròn. | Bên ngoài tàu vũ trụ | không rõ | NASA | 4 | 8 | có |  |
+| F09@1807.8 | 5.7 | Hai phi hành gia cạnh thân trụ kim loại có hai lỗ tròn, một người nằm ngang trong khung. | Khoang hàng của tàu vũ trụ | không rõ |  | 3 | 8 | có |  |
+| F09@1813.5 | 5.7 | Hai phi hành gia giữ vị trí sát thân trụ, một người tựa gần lỗ tròn phía trên. | Khoang hàng của tàu vũ trụ | không rõ |  | 3 | 7 |  |  |
+| F09@1819.2 | 5.7 | Hai phi hành gia cạnh thân trụ phản sáng và tay vịn vàng. | Khoang hàng của tàu vũ trụ | không rõ |  | 3 | 7 |  |  |
+| F09@1824.9 | 7.1 | Cận cảnh ba lô trắng khi phi hành gia vươn tay xuống sát ba lô của người bên dưới. | Bên ngoài tàu vũ trụ | không rõ | NASA | 4 | 8 | có |  |
+| F09@1832.0 | 7.1 | Khung hình mở rộng, lộ hai phi hành gia cạnh thân trụ và cụm thiết bị bên trái. | Khoang hàng của tàu vũ trụ | không rõ | NASA | 3 | 8 | có |  |
+| F09@1839.1 | 7.1 | Một phi hành gia đưa tay về phía vỏ trụ, người kia ở ngay phía trên. | Khoang hàng của tàu vũ trụ | không rõ | Unit | 3 | 7 | có |  |
+| F09@1846.2 | 7.1 | Hai phi hành gia nép sát thân trụ, cạnh lỗ tròn lớn và các thanh vịn. | Khoang hàng của tàu vũ trụ | không rõ | Unit | 3 | 7 | có |  |
+| F09@1853.3 | 6.7 | Cụm thiết bị cơ khí trong bóng tối với một mảng phản sáng bên phải. |  | không rõ |  | 1 | 3 |  |  |
 | F10@1110.0 | 5.0 | Phi hành gia cạnh cánh tay rô-bốt và thiết bị hình trụ đặt chéo khung | Khoang hàng tàu con thoi, nền không gian đen | không rõ |  | 4 | 8 |  |  |
 | F10@1115.0 | 4.9 | Phi hành gia và cụm thiết bị trắng bên thân trụ có các lỗ tròn | Khoang hàng tàu con thoi, nền không gian đen | không rõ |  | 4 | 8 | có |  |
 | F10@1119.9 | 7.4 | Thiết bị hình trụ ở giữa khung, phi hành gia và cánh tay rô-bốt bên phải | Khoang hàng tàu con thoi, rìa cong Trái Đất ở mép trên | không rõ |  | 3 | 8 | có |  |
@@ -819,10 +922,180 @@ More Info (website): www.nasa.gov/kennedy | 3 | 3 |  |  |
 | F33@570.0 | 7.1 | Kính thiên văn không gian với tấm pin dang rộng, sau đó là giàn kính lớn | Nền sao, rồi bên trong đài quan sát | không rõ |  | 3 | 8 | có | Khung giữa chồng hình hai cảnh |
 | F33@577.1 | 7.1 | Các dầm tối của kính thiên văn, phía sau có một mảng sáng cong | Bên trong đài quan sát | không rõ |  | 2 | 4 | có |  |
 | F33@584.3 | 7.1 | Dầm kính thiên văn ở tiền cảnh và sàn có lan can phía sau | Bên trong đài quan sát | không rõ |  | 2 | 5 | có |  |
+| F33@590.0 | 7.9 | Sàn có lan can, nhìn qua các dầm lớn | Bên trong kết cấu kim loại | James Westphal | PROFESSOR JAMES WESTPHAL
+California Institute of Technology | 2 | 4 | có |  |
 | F33@591.4 | 7.1 | Người đứng tựa lan can, nhìn qua khoảng trống giữa các dầm | Sàn cao bên trong đài quan sát | James Westphal | PROFESSOR JAMES WESTPHAL
 California Institute of Technology | 2 | 5 | có |  |
+| F33@597.9 | 7.9 | Người tựa lan can, cuối hàng chuyển sang thiết bị hình trụ | Sàn kim loại và khoang thiết bị | James Westphal | PROFESSOR JAMES WESTPHAL
+California Institute of Technology
+NASA | 3 | 4 | có | Cắt cảnh ở khung cuối |
 | F33@598.6 | 7.1 | Người tựa lan can, sau đó là thiết bị hình trụ dựng đứng có chữ NASA | Sàn cao trong đài quan sát, rồi một gian cao chứa thiết bị | James Westphal | PROFESSOR JAMES WESTPHAL
 California Institute of Technology
 NASA | 3 | 5 | có | Cắt sang thiết bị hình trụ ở khung cuối |
 | F33@605.7 | 7.1 | Cụm thiết bị hình trụ dựng dọc, đế có logo NASA | Khoang hẹp có vách hai bên | không rõ | NASA | 2 | 6 |  | Ba khung gần như giống hệt nhau |
 | F33@612.9 | 7.1 | Cụm thiết bị hình trụ có logo NASA. Khung cuối có người đeo kính, mặc áo ca rô cạnh một kết cấu cong lớn | Khoang hẹp ở hai khung đầu | không rõ | NASA | 2 | 5 |  | Cắt sang góc khác ở khung cuối |
+| F33@613.6 | 7.9 | Thiết bị hình trụ mang chữ NASA, chuyển sang người đứng bên kết cấu cong lớn | Khoang thiết bị và bên trong kết cấu kim loại | không rõ | NASA | 3 | 6 |  | Chồng hình chuyển cảnh ở khung giữa |
+| F33@621.4 | 7.9 | Người đeo kính, mặc áo ca rô, đứng cạnh kết cấu cong lớn | Bên trong kết cấu kim loại | không rõ |  | 3 | 6 |  |  |
+| F33@629.3 | 7.9 | Người mặc áo ca rô trước vành cong và các thanh giằng chéo | Bên trong kết cấu kim loại | không rõ |  | 3 | 6 |  |  |
+| F33@637.1 | 7.9 | Người đeo kính đứng dưới các dầm, cạnh vành cong lớn | Bên trong kết cấu kim loại | không rõ |  | 3 | 6 |  |  |
+| F34@910.0 | 1.5 | Thiết bị hình trụ dựng dọc, phía trên có một thanh kim loại sáng. | Ngoài không gian. | không rõ |  | 3 | 6 |  |  NGẮN |
+| F34@911.5 | 7.6 | Cụm thiết bị trắng bạc nối với một tay đòn chéo, phía trên có mép tấm hình chữ nhật. | Ngoài không gian. | không rõ |  | 3 | 7 |  |  |
+| F34@919.1 | 7.6 | Tay đòn chéo và cụm thiết bị trắng bạc, bên dưới có các đoạn cáp cong. | Ngoài không gian. | không rõ |  | 3 | 7 |  |  |
+| F34@926.6 | 7.6 | Cụm thiết bị trắng bạc với tay đòn chéo và các vòng cáp nổi trên nền tối. | Ngoài không gian. | không rõ |  | 3 | 7 |  |  |
+| F34@934.2 | 7.6 | Tay đòn chéo dẫn tới cụm thiết bị trắng bạc, với khung kim loại lộ rõ bên dưới. | Ngoài không gian. | không rõ |  | 3 | 7 |  |  |
+| F34@941.8 | 7.6 | Cụm thiết bị trắng bạc và các vòng cáp dưới mép tấm hình chữ nhật. | Ngoài không gian. | không rõ |  | 3 | 7 |  |  |
+| F34@949.3 | 7.6 | Cụm thiết bị và tay đòn chéo, với một vệt xanh mờ sát mép dưới. | Ngoài không gian. | không rõ |  | 3 | 7 |  |  |
+| F34@956.9 | 7.6 | Cụm thiết bị trắng bạc và tay đòn chéo, phía dưới có một dải sáng xanh mảnh. | Ngoài không gian. | không rõ |  | 3 | 7 |  |  |
+| F34@964.5 | 7.6 | Cụm thiết bị và các vòng cáp nổi phía trên dải xanh ở mép dưới. | Ngoài không gian. | không rõ |  | 3 | 7 |  |  |
+| F34@972.0 | 7.6 | Tay đòn và cụm thiết bị trắng bạc tạo đường chéo phía trên một cung xanh. | Ngoài không gian. | không rõ |  | 3 | 8 | có |  |
+| F34@979.6 | 7.6 | Cụm thiết bị trắng bạc và tay đòn chéo, với cung xanh sáng dần lộ ở mép dưới. | Ngoài không gian. | không rõ |  | 3 | 8 | có |  |
+| F34@987.1 | 7.6 | Cụm thiết bị trắng bạc và khung cáp nằm phía trên cung xanh sáng rõ. | Ngoài không gian. | không rõ |  | 3 | 8 | có |  |
+| F34@994.7 | 7.6 | Cánh tay cơ khí và cụm thiết bị trắng, với mép xanh của Trái Đất phía dưới | Ngoài không gian, phía trên Trái Đất | không rõ |  | 3 | 7 |  |  |
+| F34@1002.3 | 7.6 | Cánh tay cơ khí vươn chéo vào cụm thiết bị trắng, bên dưới một tấm lớn | Ngoài không gian, phía trên Trái Đất | không rõ |  | 3 | 7 |  |  |
+| F34@1009.8 | 7.6 | Cụm thiết bị trắng và khung kim loại nổi trên viền xanh của Trái Đất | Ngoài không gian, phía trên Trái Đất | không rõ |  | 3 | 7 |  |  |
+| F34@1017.4 | 7.6 | Cánh tay cơ khí và cụm thiết bị trắng, với vùng xanh sáng ở góc dưới phải | Ngoài không gian, phía trên Trái Đất | không rõ |  | 3 | 7 |  |  |
+| F34@1025.0 | 7.6 | Cụm thiết bị trắng và cánh tay cơ khí trước mép Trái Đất ánh xanh tím | Ngoài không gian, phía trên Trái Đất | không rõ |  | 3 | 8 |  |  |
+| F34@1032.5 | 7.6 | Cánh tay cơ khí và cụm thiết bị trắng nằm chéo trên dải sáng xanh tím | Ngoài không gian, phía trên Trái Đất | không rõ |  | 3 | 8 |  |  |
+| F34@1040.1 | 7.6 | Cụm thiết bị trắng và cánh tay cơ khí trước vùng sáng của Trái Đất ở góc dưới phải | Ngoài không gian, phía trên Trái Đất | không rõ |  | 3 | 8 |  |  |
+| F34@1047.7 | 7.9 | Toàn cảnh tấm lớn màu tối và cánh tay cơ khí trên nền Trái Đất | Ngoài không gian, phía trên Trái Đất | không rõ |  | 2 | 6 |  |  |
+| F34@1055.5 | 7.9 | Tấm lớn màu tối, cánh tay cơ khí và đầu khớp nhỏ trên nền xanh nhạt | Ngoài không gian, phía trên Trái Đất | không rõ |  | 2 | 6 |  |  |
+| F34@1063.4 | 7.9 | Tấm lớn màu tối và cánh tay cơ khí, với mây trên Trái Đất ở góc dưới phải | Ngoài không gian, phía trên Trái Đất | không rõ |  | 2 | 6 | có |  |
+| F34@1071.3 | 7.9 | Cánh tay cơ khí và đầu khớp nhỏ nổi trên nền mây sáng, dưới tấm lớn màu tối | Ngoài không gian, phía trên Trái Đất | không rõ |  | 2 | 6 | có |  |
+| F34@1079.2 | 7.9 | Tấm lớn màu tối và cánh tay cơ khí trước vùng mây ánh tím nhạt | Ngoài không gian, phía trên Trái Đất | không rõ |  | 2 | 6 | có |  |
+| F34@1087.0 | 7.9 | Tay đòn kim loại và cụm thiết bị trên nền rìa cong Trái Đất | Ngoài không gian, nhìn về Trái Đất | không rõ |  | 2 | 5 | có |  |
+| F34@1094.9 | 7.9 | Cụm thiết bị ở đầu cần mảnh, phía trên vành Trái Đất có mây | Ngoài không gian, nhìn về Trái Đất | không rõ |  | 2 | 5 | có |  |
+| F34@1102.8 | 7.9 | Tay đòn tối ở góc dưới trái và đầu cần dịch về mép phải | Ngoài không gian, nhìn về Trái Đất | không rõ |  | 2 | 5 | có |  |
+| F34@1110.7 | 7.9 | Đầu cần trượt ra mép phải, một chi tiết sáng nhỏ hiện gần mép trên | Ngoài không gian, nhìn về Trái Đất | không rõ |  | 2 | 5 | có |  |
+| F34@1118.5 | 7.9 | Đầu cần từ mép phải đi vào khung, bên dưới chi tiết sáng nhỏ ở mép trên | Ngoài không gian, nhìn về Trái Đất | không rõ |  | 2 | 6 | có |  |
+| F34@1126.4 | 7.9 | Cần mảnh và cụm thiết bị ở đầu cần nổi trên nền mây xanh tím | Ngoài không gian, nhìn về Trái Đất | không rõ |  | 3 | 6 | có |  |
+| F34@1134.3 | 7.9 | Cụm thiết bị ở đầu cần dịch lên bên phải dọc theo rìa cong Trái Đất | Ngoài không gian, nhìn về Trái Đất | không rõ |  | 3 | 6 | có |  |
+| F34@1142.2 | 7.9 | Cụm thiết bị và các thanh mảnh tiến sát góc trên phải, phía trên dải mây | Ngoài không gian, nhìn về Trái Đất | không rõ |  | 2 | 5 | có |  |
+| F34@1150.0 | 7.9 | Vành Trái Đất phủ mây, với tay đòn tối ở dưới trái và đầu cần khuất dần ở trên phải | Ngoài không gian, nhìn về Trái Đất | không rõ |  | 2 | 5 | có |  |
+| F34@1157.9 | 7.9 | Tấm chữ nhật màu nâu gắn với một cần mảnh hiện dần khi vành Trái Đất đổi góc | Ngoài không gian, nhìn về Trái Đất | không rõ |  | 3 | 7 | có |  |
+| F34@1165.8 | 7.9 | Tấm chữ nhật nâu hiện rõ, có thanh mảnh ngang qua giữa, trên nền vành Trái Đất | Ngoài không gian, nhìn về Trái Đất | không rõ |  | 3 | 8 | có |  |
+| F34@1173.7 | 7.9 | Tấm chữ nhật sẫm nghiêng dần và dịch sang phải trên nền mây Trái Đất | Ngoài không gian, nhìn về Trái Đất | không rõ |  | 3 | 7 | có |  |
+| F34@1181.5 | 7.9 | Vệ tinh với hai tấm chữ nhật sẫm màu xoay dần nghiêng cạnh. | Ngoài không gian, sát đường cong Trái Đất trong khung hình. | không rõ |  | 3 | 7 | có |  |
+| F34@1189.4 | 7.9 | Vệ tinh xoay từ dáng mảnh sang góc thấy rõ hai tấm chữ nhật. | Ngoài không gian, trên nền rìa Trái Đất. | không rõ |  | 3 | 8 | có |  |
+| F34@1197.3 | 7.9 | Vệ tinh xoay, hai tấm chữ nhật lần lượt bắt sáng rồi tối đi. | Ngoài không gian, ngay vùng rìa Trái Đất trong khung hình. | không rõ |  | 3 | 8 | có |  |
+| F34@1205.2 | 7.9 | Vệ tinh sẫm màu xoay thành một vệt mảnh dọc rìa Trái Đất. | Ngoài không gian, trên nền Trái Đất xanh tím. | không rõ |  | 2 | 5 | có |  |
+| F34@1213.0 | 7.9 | Vệ tinh nhỏ xoay, mặt tấm ánh nâu hiện lên rồi mờ dần. | Ngoài không gian, sát đường cong Trái Đất trong khung hình. | không rõ |  | 2 | 6 | có |  |
+| F34@1220.9 | 7.9 | Vệ tinh rất mờ, cuối cảnh hiện thành một vệt sáng gần thẳng đứng. | Ngoài không gian, sát rìa Trái Đất trong khung hình. | không rõ |  | 2 | 4 | có |  |
+| F34@1228.8 | 7.9 | Vệ tinh nhỏ ló sáng khi xoay rồi chìm dần vào nền tối. | Ngoài không gian, ngay trên đường cong Trái Đất trong khung hình. | không rõ |  | 2 | 5 | có |  |
+| F34@1236.7 | 7.6 | Vệ tinh xoay, để lộ hai tấm chữ nhật có độ sáng khác nhau. | Ngoài không gian, rìa Trái Đất chạy chéo ở góc dưới trái. | không rõ |  | 3 | 8 | có |  |
+| F34@1244.3 | 7.6 | Vệ tinh xoay với một tấm ánh nâu sáng rõ, phần còn lại chìm trong bóng tối. | Ngoài không gian, rìa Trái Đất ở góc dưới trái. | không rõ |  | 3 | 7 | có |  |
+| F34@1251.9 | 7.6 | Vệ tinh xoay qua góc nhìn nghiêng cạnh rồi lộ hai tấm ánh nâu. | Ngoài không gian, rìa Trái Đất ở góc dưới trái. | không rõ |  | 3 | 7 | có |  |
+| F34@1259.5 | 7.6 | Vệ tinh xoay với hai tấm xếp gần thẳng đứng, tấm trên sáng màu đồng. | Ngoài không gian, rìa Trái Đất ở góc dưới trái. | không rõ |  | 3 | 8 | có |  |
+| F34@1267.2 | 7.6 | Vệ tinh xoay từ mặt tấm ánh nâu qua góc nhìn nghiêng cạnh rồi lộ hai tấm xám. | Ngoài không gian, rìa Trái Đất ở góc dưới trái. | không rõ |  | 3 | 8 | có |  |
+| F34@1274.8 | 7.6 | Vệ tinh nhỏ có hai tấm chữ nhật, một tấm ánh tím | Ngoài không gian, rìa xanh của Trái Đất ở góc dưới trái | không rõ |  | 3 | 6 | có |  |
+| F34@1282.4 | 7.6 | Vệ tinh xoay dần, tấm sáng thu lại thành một vệt hẹp | Ngoài không gian, rìa xanh của Trái Đất ở góc dưới trái | không rõ |  | 2 | 4 | có |  |
+| F35@795.0 | 0.8 | Cận thân thiết bị phủ lớp bạc nhăn và một phần tấm pin | Ngoài không gian | không rõ |  | 2 | 4 |  |  NGẮN |
+| F35@795.8 | 7.5 | Thiết bị thân trụ ánh bạc với hai dãy pin màu hổ phách | Ngoài không gian, Trái Đất phủ mây chiếm nửa trên khung | không rõ |  | 3 | 8 | có |  |
+| F35@803.3 | 7.5 | Thiết bị thân trụ nghiêng chéo giữa hai dãy pin màu hổ phách | Ngoài không gian, vùng mây sáng trên Trái Đất ở phía sau | không rõ |  | 3 | 8 | có |  |
+| F35@810.7 | 7.5 | Thân trụ ánh bạc và hai dãy pin, một phần thân khuất dưới mép khung | Ngoài không gian, đường cong Trái Đất ở nửa trên khung | không rõ |  | 3 | 8 | có |  |
+| F35@818.2 | 7.5 | Thiết bị thân trụ và hai dãy pin dịch sang phải trong khung | Ngoài không gian, vùng mây sáng gần góc trên phải | không rõ |  | 3 | 8 | có |  |
+| F35@825.6 | 7.5 | Thiết bị thân trụ với hai dãy pin gần giữa khung, một phần kết cấu sáng ở mép dưới | Ngoài không gian, rìa Trái Đất cong phía sau thiết bị | không rõ |  | 3 | 8 | có |  |
+| F35@833.1 | 7.5 | Thân trụ ánh bạc ở giữa khung, hai dãy pin tạo thành bố cục chéo | Ngoài không gian, dải Trái Đất xanh xám ở phía trên | không rõ |  | 3 | 8 | có |  |
+| F35@840.6 | 7.5 | Thiết bị thân trụ gần giữa khung với hai dãy pin màu hổ phách | Ngoài không gian, rìa Trái Đất và mây ở phía trên | không rõ |  | 3 | 8 | có |  |
+| F35@848.0 | 7.5 | Thiết bị thân trụ và hai dãy pin có các đường ô sáng | Ngoài không gian, dải mây trên Trái Đất ở phía trên | không rõ |  | 3 | 8 | có |  |
+| F35@855.5 | 7.5 | Thiết bị thân trụ và hai dãy pin màu hổ phách giữ gần nguyên vị trí trong khung | Ngoài không gian, rìa Trái Đất phía sau phần trên của thiết bị | không rõ |  | 3 | 8 | có |  |
+| F35@863.0 | 7.3 | Thiết bị hình trụ với hai tấm pin mặt trời tối | Ngoài không gian, trước đường cong Trái Đất phủ mây | không rõ |  | 2 | 7 |  |  |
+| F35@870.3 | 7.4 | Thiết bị hình trụ nằm giữa hai tấm pin mặt trời | Ngoài không gian, Trái Đất phủ mây ở phía sau | không rõ |  | 2 | 7 |  |  |
+| F35@877.7 | 7.3 | Thiết bị hình trụ và hai tấm pin in bóng trước Trái Đất | Ngoài không gian, thấy rìa cong của Trái Đất | không rõ |  | 2 | 7 |  |  |
+| F35@1495.0 | 5.4 | Cụm thiết bị bọc lá kim loại, có thanh ngang đen và dấu tròn ở giữa |  | không rõ |  | 3 | 5 | có |  |
+| F35@1500.4 | 5.4 | Cụm thiết bị bọc lá kim loại dịch sang trái khung hình |  | không rõ |  | 2 | 4 | có |  |
+| F35@1505.8 | 7.9 | Thiết bị không gian thân trụ bạc và hai tấm pin màu cam, khung hình nghiêng | Ngoài không gian | không rõ |  | 4 | 8 | có |  |
+| F35@1513.7 | 7.9 | Thiết bị thân trụ bạc nằm chéo giữa hai tấm pin màu cam | Ngoài không gian | không rõ |  | 4 | 8 | có |  |
+| F35@1521.7 | 7.9 | Thiết bị thân bạc với hai tấm pin màu cam hiện rõ trên nền đen | Ngoài không gian | không rõ |  | 4 | 9 | có |  |
+| F35@1529.6 | 7.9 | Thiết bị thân bạc và tấm pin màu cam mờ đi khi ánh sáng lóe mạnh | Ngoài không gian | không rõ |  | 2 | 5 | có | Lóa mạnh, khung giữa gần như đen |
+| F35@1537.5 | 8.0 | Thiết bị thân trụ bạc và hai tấm pin màu cam dưới quầng lóe xanh | Ngoài không gian | không rõ |  | 3 | 7 | có | Lóa xanh ở góc dưới trái, quầng đỏ sát mép trên |
+| F35@1545.5 | 7.9 | Thiết bị thân bạc nằm chéo giữa hai tấm pin màu cam | Ngoài không gian | không rõ |  | 4 | 8 | có | Quầng lóe màu ở rìa khung |
+| F35@1553.4 | 7.9 | Thiết bị thân trụ bạc với hai tấm pin màu cam và vệt sáng xanh phía dưới | Ngoài không gian | không rõ |  | 4 | 8 | có | Quầng lóe xanh ở phía dưới và quầng đỏ sát mép trên |
+| F35@1561.4 | 7.9 | Thiết bị thân trụ bạc với hai tấm pin mặt trời màu đồng, nằm chéo khung | Không gian | không rõ |  | 3 | 8 | có |  |
+| F35@1569.3 | 7.9 | Thiết bị thân trụ bạc với hai tấm pin màu đồng và quầng sáng tím bên dưới | Không gian | không rõ |  | 3 | 8 | có |  |
+| F35@1577.2 | 7.9 | Thiết bị thân trụ bạc với hai tấm pin, trên nền tối ánh xanh | Không gian | không rõ |  | 3 | 8 | có |  |
+| F35@1585.2 | 7.9 | Thiết bị thân trụ bạc nhỏ dần trong khung, với hai tấm pin màu đồng | Không gian | không rõ |  | 3 | 7 | có |  |
+| F35@1593.1 | 7.9 | Thiết bị thân trụ bạc với hai tấm pin ánh cam, quầng sáng xanh tím đổi rõ | Không gian | không rõ |  | 3 | 8 | có |  |
+| F35@1601.1 | 8.0 | Thiết bị thân trụ bạc và hai tấm pin cam nổi bật trên nền đen | Không gian | không rõ |  | 4 | 8 | có | Vệt ngang mảnh sát mép trên |
+| F35@1609.0 | 7.9 | Thiết bị thân trụ bạc với hai tấm pin cam, có đốm tím phía trên | Không gian | không rõ |  | 4 | 7 | có | Vệt ngang mảnh sát mép trên |
+| F35@1617.0 | 7.9 | Thiết bị thân trụ bạc với hai tấm pin cam, chiếm phần nhỏ giữa khung | Không gian | không rõ |  | 4 | 7 | có | Vệt ngang mảnh sát mép trên |
+| F35@1624.9 | 7.9 | Thiết bị thân trụ bạc với hai tấm pin chuyển từ cam sang vàng | Không gian | không rõ |  | 4 | 7 | có | Vệt ngang mảnh sát mép trên |
+| F35@1632.8 | 7.9 | Thiết bị thân trụ bạc với hai tấm pin vàng cam giữa nền đen rộng | Không gian | không rõ |  | 3 | 7 | có | Vệt ngang mảnh sát mép trên |
+| F35@1640.8 | 7.7 | Cận cảnh thân trụ bạc gần thẳng đứng, tấm pin nâu cam ở bên trái | Không gian | không rõ |  | 3 | 8 |  | Vệt ngang mảnh sát mép trên |
+| F35@1648.5 | 7.7 | Cận cảnh thân trụ bạc với tấm pin nâu cam bên trái và dải đốm sáng ở góc phải | Không gian | không rõ |  | 3 | 8 |  | Vệt ngang mảnh sát mép trên |
+| F35@1656.1 | 7.7 | Thiết bị hình trụ bạc với tấm pin mặt trời màu nâu và cánh tay cơ khí bên phải | Ngoài không gian | không rõ |  | 3 | 8 |  |  |
+| F35@1663.8 | 7.7 | Thiết bị hình trụ bạc với tấm pin nâu lớn bên trái | Ngoài không gian | không rõ |  | 3 | 8 |  |  |
+| F35@1671.5 | 7.7 | Thiết bị hình trụ bạc và đầu cánh tay cơ khí sát thân | Ngoài không gian | không rõ |  | 3 | 8 |  |  |
+| F35@1679.2 | 7.7 | Đầu cánh tay cơ khí lùi khỏi thiết bị hình trụ bạc | Ngoài không gian | không rõ |  | 3 | 8 | có |  |
+| F35@1686.8 | 7.7 | Thiết bị hình trụ bạc với tấm pin nâu và cánh tay cơ khí ở góc phải | Ngoài không gian | không rõ |  | 3 | 8 | có |  |
+| F35@1694.5 | 7.7 | Thân trụ bạc có mảng xanh xám và lỗ tròn tối | Ngoài không gian | không rõ |  | 3 | 7 |  |  |
+| F35@1702.2 | 7.7 | Thiết bị hình trụ bạc với tấm pin nâu ở hai bên | Ngoài không gian | không rõ |  | 3 | 7 |  |  |
+| F35@1709.9 | 7.7 | Thiết bị hình trụ bạc bắt đầu nhỏ dần trong khung | Ngoài không gian | không rõ |  | 3 | 8 | có |  |
+| F35@1717.5 | 7.7 | Thiết bị hình trụ bạc với hai tấm pin nâu thu nhỏ dần | Ngoài không gian | không rõ |  | 3 | 8 | có |  |
+| F35@1725.2 | 7.7 | Thiết bị hình trụ bạc phản sáng, nhỏ dần trên nền đen | Ngoài không gian | không rõ |  | 3 | 8 | có |  |
+| F35@1732.9 | 7.7 | Thiết bị hình trụ bạc nhỏ dần cạnh cánh tay cơ khí ở góc phải | Ngoài không gian | không rõ |  | 3 | 7 | có |  |
+| F35@1740.6 | 7.7 | Thiết bị hình trụ bạc với hai tấm pin nâu thu nhỏ thêm trên nền đen | Ngoài không gian | không rõ |  | 3 | 7 | có |  |
+| F35@1748.2 | 7.7 | Thiết bị không gian thân bạc với hai tấm pin màu cam | Không gian | không rõ |  | 3 | 8 | có |  |
+| F35@1755.9 | 7.7 | Thiết bị thân bạc và hai tấm pin cam, cạnh rìa Trái Đất | Không gian, rìa Trái Đất ở góc trên phải | không rõ |  | 3 | 8 | có |  |
+| F35@1763.6 | 7.7 | Thiết bị thân bạc với hai tấm pin cam, nhỏ dần trong khung | Không gian, rìa Trái Đất ở góc trên phải | không rõ |  | 3 | 7 | có |  |
+| F35@1771.3 | 7.7 | Thiết bị không gian có hai tấm pin cam, chuyển sang góc thấy mặt tròn trắng | Không gian, có rìa Trái Đất ở khung đầu | không rõ |  | 3 | 6 | có | Mối cắt giữa khung đầu và khung giữa |
+| F35@1778.9 | 7.7 | Thiết bị có mặt tròn trắng và hai tấm pin cam nổi trên nền tối | Không gian | không rõ |  | 3 | 7 | có |  |
+| F35@1786.6 | 7.7 | Thiết bị mặt tròn sáng với hai tấm pin cam hai bên | Không gian | không rõ |  | 3 | 7 | có |  |
+| F35@1794.3 | 7.7 | Thiết bị mặt tròn trắng và hai tấm pin cam dịch nhẹ trong khung | Không gian | không rõ |  | 3 | 7 | có |  |
+| F35@1802.0 | 7.7 | Thiết bị có mặt tròn sáng và hai tấm pin cam trên nền đen | Không gian | không rõ |  | 3 | 7 | có |  |
+| F35@1809.7 | 7.7 | Thiết bị mặt tròn trắng với hai tấm pin cam nằm thấp trong khung | Không gian | không rõ |  | 3 | 6 | có |  |
+| F35@1817.3 | 7.7 | Thiết bị thân tối và hai tấm pin vàng, nhỏ giữa nền tối ngả xanh | Không gian | không rõ |  | 2 | 5 | có |  |
+| F37@0.0 | 7.7 | Thẻ tiêu đề phim, chữ trắng căn giữa trên nền đen | không rõ | không rõ | NASA'S Roman Space Telescope Hardware Highlights:
+Spring 2024
+
+Documentation Category | 4 | 2 |  |  |
+| F37@7.7 | 7.7 | Thẻ tiêu đề phim ở khung đầu, sau đó màn hình đen | không rõ | không rõ | NASA'S Roman Space Telescope Hardware Highlights:
+Spring 2024
+
+Documentation Category | 2 | 1 |  | Khung giữa và khung cuối đen |
+| F37@15.4 | 7.7 | Cụm nhà lớn màu trắng, bãi xe và đường nội bộ | Khu nhà giữa vùng nhiều cây xanh, nhìn từ trên cao | không rõ | SPRING 2024 | 4 | 7 | có |  |
+| F37@23.2 | 2.0 | Tấm lớn sẫm màu treo bằng cáp, nhìn từ dưới lên | Phòng sạch có cầu trục | không rõ |  | 4 | 8 | có |  |
+| F37@25.2 | 1.7 | Tấm chữ nhật đỏ sẫm dựng nghiêng trên giá trắng có bánh xe | Phòng sạch trần cao | không rõ |  | 5 | 8 | có |  NGẮN |
+| F37@26.9 | 3.5 | Tấm chắn có lưới ô đỏ đen và người mặc đồ phòng sạch cúi bên giá đỡ | Phòng sạch | không rõ | SOLAR ARRAY SUN SHIELD
+FLIGHT HARDWARE ARRIVAL | 4 | 6 | có |  |
+| F37@30.4 | 4.8 | Dãy tấm đen trên giàn trắng, với các tấm có lỗ dựng đứng ở giữa | Phòng lắp ráp rộng | không rõ |  | 4 | 9 | có |  |
+| F37@35.2 | 1.7 | Xe chở kiện lớn và bóng người ra hiệu cạnh cửa | Cửa xưởng mở ra ngoài trời | không rõ |  | 3 | 7 | có |  NGẮN |
+| F37@36.9 | 4.4 | Thùng trắng cỡ lớn treo bằng dây cẩu, cạnh sàn nâng màu xanh | Xưởng có cửa cuốn | không rõ | OUTER BARREL ASSEMBLY
+FLIGHT HARDWARE ARRIVAL | 4 | 6 | có |  |
+| F37@41.3 | 1.8 | Khối lớn bọc màng hiện dần qua ô mở, nhìn từ dưới lên | Bên trong xưởng | không rõ |  | 3 | 7 | có |  NGẮN |
+| F37@43.2 | 1.4 | Khối bọc màng trong có đai đỏ, phía trên hai người đội mũ bảo hộ | Khu vực lắp ráp trong xưởng | không rõ |  | 3 | 7 | có |  NGẮN |
+| F37@44.6 | 2.6 | Khối nhiều cạnh bọc màng được nâng lên, cạnh sàn nâng đỏ | Xưởng trần cao có dầm vàng | không rõ |  | 4 | 9 | có |  |
+| F37@47.2 | 2.0 | Khối lớn bọc màng trong, quấn đai đỏ và treo trên cao | Xưởng trần cao | không rõ |  | 4 | 8 |  |  |
+| F37@49.2 | 3.3 | Nắp dạng màng bạc đen trên giàn kim loại, xung quanh có người mặc đồ phòng sạch | Buồng thử có vách cong tối màu | không rõ | DEPLOYABLE APERTURE COVER
+TEST CHAMBER DEPLOYMENT | 3 | 7 | có |  |
+| F37@52.5 | 2.7 | Cụm thiết bị phủ bạt đen trên bệ tròn, có thang bên cạnh. | Buồng kỹ thuật tối có vách cong. | không rõ |  | 3 | 8 | có |  |
+| F37@55.3 | 2.0 | Thiết bị phủ bạt đen treo trên khung nâng màu vàng. | Phòng sạch có cờ Mỹ. | không rõ | WIDE FIELD INSTRUMENT
+ENVIRONMENTAL TESTING AT BAE | 3 | 6 | có |  |
+| F37@57.3 | 1.6 | Thiết bị phủ bạt đen được nâng lên khỏi bệ có hốc chữ nhật. | Phòng sạch. | không rõ | WIDE FIELD INSTRUMENT
+ENVIRONMENTAL TESTING AT BAE | 4 | 6 | có |  NGẮN |
+| F37@58.9 | 0.3 | Khung nâng và thiết bị treo ở góc trên trái, phía dưới là bệ trống. | Phòng sạch có cờ Mỹ. | không rõ |  | 4 | 5 | có |  NGẮN |
+| F37@59.2 | 1.9 | Cẩu trần đưa thiết bị phủ bạt về phía cuối phòng. | Phòng sạch có cờ Mỹ. | không rõ |  | 4 | 7 | có |  NGẮN |
+| F37@61.2 | 2.0 | Thiết bị bọc bạc cạnh xe nâng người màu xanh và cửa buồng tròn cỡ lớn. | Nhà xưởng trần cao. | không rõ |  | 4 | 8 | có |  |
+| F37@63.2 | 0.8 | Nhân viên mặc đồ bảo hộ đẩy thiết bị bọc bạc về phía cửa buồng tròn. | Nhà xưởng trước cửa buồng tròn. | không rõ |  | 4 | 9 | có |  NGẮN |
+| F37@64.0 | 3.2 | Thiết bị bọc bạc lăn xa dần về phía cửa buồng tròn đang mở. | Nhà xưởng trước cửa buồng tròn. | không rõ |  | 4 | 8 | có |  |
+| F37@67.2 | 2.0 | Ô tô bạc chạy qua tiền cảnh, xe đầu kéo trắng ở phía sau. | Đường ngoài trời cạnh cổng và hàng cây. | không rõ | CORONAGRAPH INS
+ARRIVAL FROM JPL AND TES | 4 | 6 | có |  NGẮN |
+| F37@69.2 | 2.0 | Kiện thiết bị bọc bạc trong thùng xe đang mở, có người đứng sát kiện. | Cửa sau thùng xe tải. | không rõ | CORONAGRAPH INSTRUMENT
+ARRIVAL FROM JPL AND TESTING | 4 | 6 | có |  |
+| F37@71.2 | 2.0 | Kiện thiết bị bọc bạc trên đế có bánh, bên dưới có càng nâng. | Mé cửa thùng xe tải, nhìn từ thấp lên. | không rõ |  | 3 | 7 | có |  NGẮN |
+| F37@73.2 | 2.0 | Kiện thiết bị phủ màng bạc dưới vỏ thùng trắng, cạnh nhân viên đeo găng xanh. | Khu thao tác trong nhà. | không rõ |  | 4 | 7 | có |  |
+| F37@75.2 | 2.0 | Thiết bị bọc bạc trong khung kim loại, có tấm phủ xanh phía trên | Phòng sạch | không rõ |  | 4 | 7 | có |  |
+| F37@77.2 | 2.1 | Cụm thiết bị bọc bạc treo trước tấm đen lớn | Phòng sạch có logo NASA trên tường | không rõ | NASA | 4 | 8 | có |  |
+| F37@79.3 | 3.9 | Toàn cảnh sàn lắp ráp với cụm thiết bị đen dựng đứng và nhiều người qua lại | Phòng sạch, góc nhìn từ trên cao | không rõ |  | 4 | 8 | có |  |
+| F37@83.2 | 2.0 | Cụm thiết bị lộ dây vàng và ống bạc, đang được thao tác bằng tay đeo găng xanh | Phòng sạch | không rõ |  | 5 | 9 | có |  |
+| F37@85.2 | 1.8 | Người mặc đồ bảo hộ dưới ánh xanh bên cụm thiết bị phản sáng | Khu vực lắp ráp tối | không rõ |  | 2 | 4 | có |  NGẮN |
+| F37@87.0 | 4.2 | Cụm kính thiên văn dựng đứng trong khoang cao, máy quay ngước lên | Khoang căn chỉnh quang học tại L3Harris | không rõ | OPTICAL TELESCOPE ASSEMBLY
+OPTICAL ALIGNMENT AT L3HARRIS | 4 | 7 | có |  |
+| F37@91.2 | 2.0 | Vòng tròn lớn có mặt phản chiếu và ống đen ở giữa | Bên trong cụm kính thiên văn | không rõ |  | 4 | 9 | có |  |
+| F37@93.2 | 1.9 | Cận cảnh ống đen và các thanh đỡ trước mặt phản chiếu | Bên trong cụm kính thiên văn | không rõ |  | 3 | 6 | có |  NGẮN |
+| F37@95.1 | 0.6 | Cụm kính thiên văn dựng đứng, có người mặc đồ bảo hộ ở chân cụm | Khoang lắp ráp cao | không rõ |  | 4 | 8 |  |  NGẮN |
+| F37@95.7 | 0.0 | Mặt gương tròn với ống đen ở tâm và các thanh đỡ cắt ngang | Bên trong cụm kính thiên văn | không rõ |  | 4 | 8 |  | Ba khung mẫu trông trùng nhau NGẮN |
+| F37@96.2 | 0.5 | Vành tròn đen nhìn từ dưới lên, cạnh trụ xám và các thanh giằng chéo | Khoang lắp ráp | không rõ |  | 4 | 7 |  |  NGẮN |
+| F37@96.7 | 2.8 | Các vòng tròn lồng nhau và mặt phản chiếu ở tâm cụm kính thiên văn | Bên trong cụm kính thiên văn | không rõ |  | 4 | 9 | có |  |
+| F37@99.5 | 4.5 | Logo ghép từ các ô vuông trắng, có quầng sáng xanh trên nền xanh đậm |  | không rõ | ROMAN
+SPACE TELESCOPE | 4 | 5 | có |  |
+| F37@104.0 | 6.0 | Màn hình đen |  | không rõ |  | 1 | 1 |  | Đen cả ba khung |

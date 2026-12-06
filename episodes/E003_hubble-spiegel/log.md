@@ -101,3 +101,5 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T15:55:11 prune.py: đã dọn 9 file, giải phóng 0.01 GB
 - 2026-12-06T16:06:37 upgrade-core c4a6f879378d → b6c9ed2777fa: MrBeast quyết 2026-12-06: Sếp chốt chú thích người nói + hình khó hiểu (main 86eba1f)
 - 2026-12-06T16:13:20 upgrade-core b6c9ed2777fa → 1e7e6eafd964: MrBeast quyết 2026-12-06: Sếp sửa chú thích tối đa 10 chữ (main 15334f4)
+- 2026-12-06T16:28:37 prep_assets --fix-edges: dời điểm vào 1 clip có khung hỏng ở hai đầu (s001 179.83→179.63)
+- 2026-12-06T16:30 Sàn tư liệu sau khi thêm F33 (NASA MSFC 1981) và rút minh họa ch02_2 còn 15 s: đoạn 0-6 phút video tư liệu 78,1% (tính cả ảnh tĩnh thật 84,2%), cả tập 81,1%. 5 chú thích hình khó hiểu; 26 điểm SFX tự tổng hợp. Core 1e7e6eafd964.
