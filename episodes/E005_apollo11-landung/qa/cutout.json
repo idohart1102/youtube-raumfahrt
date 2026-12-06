@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-06T23:38:08",
+ "ts": "2026-12-07T00:48:17",
  "rows": [
   {
    "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/cut-bales.png",
@@ -114,7 +114,7 @@
    "name": "sab-eagle"
   },
   {
-   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/sab-erde.png",
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/sab-erde-stil.png",
    "verdict": "ĐẠT",
    "errors": [],
    "warnings": [
@@ -130,7 +130,7 @@
     "touch": 0.062,
     "ring": 0
    },
-   "name": "sab-erde"
+   "name": "sab-erde-stil"
   },
   {
    "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/sab-kernspeicher.png",
@@ -205,6 +205,23 @@
     "alpha": false
    },
    "name": "sab-terrain-lro"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/sab-terrain-stil.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.0599,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.028,
+    "ring": 0
+   },
+   "name": "sab-terrain-stil"
   }
  ],
  "errors": [],
@@ -214,6 +231,6 @@
   "cut-garman: chủ thể chạm biên ảnh 40% chu vi (có thể bị cắt cụt)",
   "cut-kranz: chủ thể chạm biên ảnh 8% chu vi (có thể bị cắt cụt)",
   "sab-dsky: chủ thể chạm biên ảnh 14% chu vi (có thể bị cắt cụt)",
-  "sab-erde: chủ thể chạm biên ảnh 6% chu vi (có thể bị cắt cụt)"
+  "sab-erde-stil: chủ thể chạm biên ảnh 6% chu vi (có thể bị cắt cụt)"
  ]
 }

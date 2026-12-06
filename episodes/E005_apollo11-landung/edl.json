@@ -931,7 +931,7 @@
     },
     "layers": [
      {
-      "img": "sab-terrain-anflug",
+      "img": "sab-terrain-stil",
       "x": 0.5,
       "y": 0.85,
       "w": 1.1,
@@ -940,7 +940,7 @@
       "role": "bg"
      },
      {
-      "img": "sab-erde",
+      "img": "sab-erde-stil",
       "x": 0.7,
       "y": 0.3,
       "w": 0.14,
@@ -951,7 +951,7 @@
     ]
    },
    "illus_method": "b",
-   "illus_reason": "Trái Đất hiện trong cửa sổ Eagle: minh họa ghép ảnh thật Trái Đất (AS11-36-5337, I36) trên địa hình (I05); không có ảnh đúng khoảnh khắc"
+   "illus_reason": "Minh họa cách điệu (nét vẽ địa hình I05, Trái Đất I36 tách mảng màu): Trái Đất hiện trong cửa sổ Eagle; không có ảnh đúng khoảnh khắc"
   },
   {
    "at": "ch02_7+10.00",

@@ -42,11 +42,11 @@
   "note": "Cả ba khung vẫn nhìn qua cửa sổ Eagle khi vào tiếng gốc của Charlie Duke. Khung đầu cũng gần trùng khung cuối s049."
  },
  "s065": {
-  "h0": "dd556b879e14",
+  "h0": "c0a99241dc45",
   "by": "gpt-6.2-sol",
-  "page_sha": "c1f9b213ace5",
-  "ts": "2026-12-06T23:20:47",
-  "note": "Ở cả ba khung, mép ảnh tách nền cắt cụt mặt và vai nhân vật ngoài cùng bên phải."
+  "page_sha": "74d4dcbca5bf",
+  "ts": "2026-12-07T00:46:49",
+  "note": "Cả ba khung lặp bố cục bốn chân dung của s036. Khung giữa và cuối lặp cả đường nối."
  },
  "s088": {
   "h0": "f61322edddf6",
@@ -56,11 +56,11 @@
   "note": "Hai khung sau dùng chữ kiểu đánh máy cho danh sách mà lời kể mô tả là viết tay."
  },
  "s105": {
-  "h0": "fa97b2a0635f",
+  "h0": "d5e934ed62b4",
   "by": "gpt-6.2-sol",
-  "page_sha": "5d4239856632",
-  "ts": "2026-12-06T23:20:47",
-  "note": "Cả ba khung lặp bố cục s102 và vẫn lộ cạnh cắt ở chân dung Duke."
+  "page_sha": "1333bbf3d9aa",
+  "ts": "2026-12-07T00:46:49",
+  "note": "Khung giữa và cuối lặp bố cục s102, khó phân biệt lượt Bales nói «Go» và lượt Kranz chuyển lời cho Duke."
  },
  "s106": {
   "h0": "9a62c307e1d0",
@@ -77,18 +77,18 @@
   "note": ""
  },
  "s126": {
-  "h0": "c2d6748c1cbd",
+  "h0": "22b46f4523f2",
   "by": "gpt-6.2-sol",
-  "page_sha": "889d43c32d7b",
-  "ts": "2026-12-06T23:20:47",
-  "note": "Cả ba khung đều thấy ảnh người ngoài cùng bên phải bị cắt cụt ở mép lớp ảnh."
+  "page_sha": "1333bbf3d9aa",
+  "ts": "2026-12-07T00:46:49",
+  "note": "Ba khung lặp sơ đồ đã dùng. Ở khung giữa và cuối, đường nối chưa làm rõ hướng truyền câu «Same type!»."
  },
  "s129": {
-  "h0": "b1b5927b5dec",
+  "h0": "4d8b70add1e2",
   "by": "gpt-6.2-sol",
-  "page_sha": "889d43c32d7b",
-  "ts": "2026-12-06T23:20:47",
-  "note": "Ba khung lặp bố cục bốn người và diễn tiến đường nối đã thấy ở s126. Ảnh người ngoài cùng bên phải vẫn bị cắt cụt."
+  "page_sha": "1333bbf3d9aa",
+  "ts": "2026-12-07T00:46:49",
+  "note": "Ba khung gần như trùng s126. Khung giữa và cuối dừng ở bốn người trong khi lời kể tín hiệu đi từ Houston tới Mặt Trăng."
  },
  "s178": {
   "h0": "62c1459c3f7a",
@@ -1190,11 +1190,11 @@
   "note": "Khung mẫu có hai dải đen rộng dọc hai mép ảnh DSKY."
  },
  "s236": {
-  "h0": "16497af739c2",
+  "h0": "da8ddf0bfffc",
   "by": "gpt-6.2-sol",
-  "page_sha": "5ad009a83286",
-  "ts": "2026-12-06T23:31:06",
-  "note": "Khung đầu còn dòng «Stop, Wait, Go» ở góc dưới trái khi lời đã chuyển sang buổi tiệc tại Los Angeles."
+  "page_sha": "a469a3ca9f91",
+  "ts": "2026-12-07T00:46:49",
+  "note": "Dòng «Stop, Wait, Go» còn ở góc trái dưới trong hai khung đầu, chồng thời gian với thẻ ngày và địa điểm ở khung giữa."
  },
  "s239": {
   "h0": "976680e9b24f",
@@ -1274,11 +1274,11 @@
   "note": "Dòng thời gian trên nền lưới minh họa rõ phần tiểu sử. Các mốc Ottumwa 1942 và NASA 1964 khớp lời."
  },
  "s036": {
-  "h0": "cc002f8fff52",
+  "h0": "50cab1878c76",
   "by": "gpt-6.2-sol",
-  "page_sha": "64380f030ed7",
-  "ts": "2026-12-06T23:20:47",
-  "note": "Ở cả ba khung, mép cắt dọc của ảnh ngoài cùng bên phải làm cụt một phần đầu và thân người."
+  "page_sha": "74d4dcbca5bf",
+  "ts": "2026-12-07T00:46:49",
+  "note": ""
  },
  "s038": {
   "h0": "c1a4aa1de7d1",
@@ -1344,11 +1344,11 @@
   "note": "Khung giữa và cuối lặp cách hiện ô của s096. Bước dọn chỗ khi khởi động lại chưa rõ trong các khung mẫu."
  },
  "s102": {
-  "h0": "9b641dba5840",
+  "h0": "808e46d62ac0",
   "by": "gpt-6.2-sol",
-  "page_sha": "5d4239856632",
-  "ts": "2026-12-06T23:20:47",
-  "note": "Cả ba khung đều lộ cạnh cắt dọc ở chân dung ngoài cùng bên phải."
+  "page_sha": "1333bbf3d9aa",
+  "ts": "2026-12-07T00:46:49",
+  "note": "Ở khung giữa và cuối, đường nối hiện trên cả bốn chân dung nên khó thấy lượt Garman báo cho Bales."
  },
  "s103": {
   "h0": "542b19be84de",
@@ -1568,11 +1568,11 @@
   "note": "Hai khung cuối dùng chữ đánh máy trên nền giấy cũ trong khi lời kể về danh sách viết tay của Jack Garman."
  },
  "s263": {
-  "h0": "9ca319f3d2b3",
+  "h0": "d1de59c34c9b",
   "by": "gpt-6.2-sol",
-  "page_sha": "5ad009a83286",
-  "ts": "2026-12-06T23:31:06",
-  "note": "Hai khung cuối dùng thẻ chữ tiếng Đức tóm ý giải thưởng dành cho cả đội, khớp lời đọc."
+  "page_sha": "a469a3ca9f91",
+  "ts": "2026-12-07T00:46:49",
+  "note": ""
  },
  "s248": {
   "h0": "6977594781af",
@@ -1580,5 +1580,75 @@
   "page_sha": "2f74b0c9aeb4",
   "ts": "2026-12-06T23:31:06",
   "note": "Cả ba khung cho thấy bề mặt Mặt Trăng qua cửa sổ tàu, phù hợp với đoạn kể về các báo động khi Apollo 11 hạ độ cao. Logo R hiện ở góc phải trên cả ba khung."
+ },
+ "s014": {
+  "h0": "1764746e3625",
+  "by": "gpt-6.2-sol",
+  "page_sha": "74d4dcbca5bf",
+  "ts": "2026-12-07T00:46:49",
+  "note": ""
+ },
+ "s067": {
+  "h0": "14fed7567dad",
+  "by": "gpt-6.2-sol",
+  "page_sha": "74d4dcbca5bf",
+  "ts": "2026-12-07T00:46:49",
+  "note": "Khung đầu hiện tên chương trên nền lưới trống, chưa có chủ thể. Mốc mô phỏng chỉ xuất hiện ở khung giữa."
+ },
+ "s265": {
+  "h0": "0a572df1c26c",
+  "by": "gpt-6.2-sol",
+  "page_sha": "74d4dcbca5bf",
+  "ts": "2026-12-07T00:46:49",
+  "note": "Khung duy nhất còn dải tối dọc hai mép ảnh DSKY."
+ },
+ "s266": {
+  "h0": "2744b4405fff",
+  "by": "gpt-6.2-sol",
+  "page_sha": "1333bbf3d9aa",
+  "ts": "2026-12-07T00:46:49",
+  "note": "Khung đầu chỉ có nền lưới. Hai khung sau giữ chữ «NACHBESPRECHUNG» trong khi lời đã chuyển sang hai dấu hiệu Koos nêu."
+ },
+ "s267": {
+  "h0": "009c270c793b",
+  "by": "gpt-6.2-sol",
+  "page_sha": "1333bbf3d9aa",
+  "ts": "2026-12-07T00:46:49",
+  "note": "Cả ba khung thể hiện rõ chân dung cắt nền trên lưới. Chưa xác minh được danh tính hoặc ngày chụp từ trang ảnh ghép."
+ },
+ "s177": {
+  "h0": "e6ebc9a51474",
+  "by": "gpt-6.2-sol",
+  "page_sha": "a469a3ca9f91",
+  "ts": "2026-12-07T00:46:49",
+  "note": "Nhân vật bị cắt sát mép phải ở cả ba khung, rõ nhất ở khung cuối khi mép hình cắt qua mặt."
+ },
+ "s236b": {
+  "h0": "4eed32ff39ed",
+  "by": "gpt-6.2-sol",
+  "page_sha": "a469a3ca9f91",
+  "ts": "2026-12-07T00:46:49",
+  "note": ""
+ },
+ "s236c": {
+  "h0": "c3823702509a",
+  "by": "gpt-6.2-sol",
+  "page_sha": "a469a3ca9f91",
+  "ts": "2026-12-07T00:46:49",
+  "note": "Hai khung đầu chỉ có nền lưới và logo R. Chữ «FREIHEITSMEDAILLE» chỉ thấy ở khung cuối."
+ },
+ "s263b": {
+  "h0": "a265c6bb4ec2",
+  "by": "gpt-6.2-sol",
+  "page_sha": "a469a3ca9f91",
+  "ts": "2026-12-07T00:46:49",
+  "note": ""
+ },
+ "s257": {
+  "h0": "1f6d183bf28c",
+  "by": "gpt-6.2-sol",
+  "page_sha": "0e6880881e46",
+  "ts": "2026-12-07T00:49:23",
+  "note": "Cả ba khung cho thấy Trái Đất trên nền trời đen, khớp ý chính của lời bình. Lưới nền làm rõ đây là minh họa và logo R hiện đủ trong ba khung."
  }
 }

@@ -596,7 +596,7 @@
    "ch": "ch02",
    "kind": "illus",
    "start": 276.0,
-   "sig": "8e911e0e3bbe",
+   "sig": "a31df471d1ff",
    "foot": null
   },
   {
@@ -2376,27 +2376,47 @@
    "ch": "ch10",
    "kind": "illus",
    "start": 1192.3,
-   "sig": "d20f97afefbb",
+   "sig": "d59cf3584fa7",
    "foot": null
   },
   {
    "id": "s236b",
    "ch": "ch10",
    "kind": "still",
-   "start": 1199.933,
-   "sig": "debddda5b780",
+   "start": 1197.067,
+   "sig": "f4c6d529baf0",
    "foot": [
     "still",
     "I35"
    ]
   },
   {
+   "id": "s236c",
+   "ch": "ch10",
+   "kind": "illus",
+   "start": 1199.933,
+   "sig": "7e361d89126f",
+   "foot": null
+  },
+  {
    "id": "s263",
    "ch": "ch10",
    "kind": "illus",
    "start": 1206.6,
-   "sig": "5835dd482da5",
+   "sig": "c4caa48d7d1e",
    "foot": null
+  },
+  {
+   "id": "s263b",
+   "ch": "ch10",
+   "kind": "clip",
+   "start": 1211.4,
+   "sig": "ef0aeddb35f1",
+   "foot": [
+    "clip",
+    "F03",
+    2238.95
+   ]
   },
   {
    "id": "s239",
@@ -3238,7 +3258,25 @@
   ],
   "debddda5b780": [
    "s236b"
+  ],
+  "d59cf3584fa7": [
+   "s236"
+  ],
+  "f4c6d529baf0": [
+   "s236b"
+  ],
+  "7e361d89126f": [
+   "s236c"
+  ],
+  "c4caa48d7d1e": [
+   "s263"
+  ],
+  "ef0aeddb35f1": [
+   "s263b"
+  ],
+  "a31df471d1ff": [
+   "s257"
   ]
  },
- "ts": "2026-12-06T23:35:40"
+ "ts": "2026-12-07T00:49:23"
 }

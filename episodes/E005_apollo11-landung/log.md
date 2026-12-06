@@ -241,3 +241,5 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T23:38:46 dọn media bị loại [clip-bo] build/public/clips/s260.json (0.0 MB): cảnh s260 không còn trong kế hoạch
 - 2026-12-06T23:38:46 dọn media bị loại [clip-bo] build/public/clips/s260.mp4 (6.6 MB): cảnh s260 không còn trong kế hoạch
 - 2026-12-06T23:38:46 prune.py: đã dọn 2 file, giải phóng 0.01 GB
+- 2026-12-06T23:59:18 upgrade-core fd3a99e3980e → bb1476c6c344: MrBeast quyết 2026-12-06: core 66c1025 chặn soi khi build sai/khung trống, void-round (sổ lỗi 79)
+- 2026-12-07T00:00:57 gpt_review void-round (huỷ lượt trượt tính oan, sổ lỗi 79): s014 5→4, s067 5→4, s177 5→4, s257 2→1, s266 1→0, s267 1→0 [page_46.jpg, page_47.jpg]. Lý do: lượt soi 2026-12-06T23:35 chấm khung trống do ảnh ghép dựng khi prep_assets từ chối (sổ lỗi 79)
