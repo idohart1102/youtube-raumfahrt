@@ -6,7 +6,7 @@ angle: Kính 1,5 tỷ USD bị cận do dụng cụ đo trên mặt đất; NASA
 skin: raumzeugen
 length_group: 15-20
 created: '2026-12-06'
-step: 4c-anh-ghep
+step: trong-kho
 can_sep: false
 can_sep_reason: ''
 duration_s: 925.933333
@@ -17,7 +17,7 @@ ai_images:
 cards: 0
 scenes: 186
 first_pass_sheet_fail: 0.719
-final_score: 91.0
+final_score: 89.7
 full_rerender: 0
 time_min: {}
 tokens_claude: null
@@ -26,15 +26,15 @@ cost:
   images: 3
   vidiq_calls: 6
   gpt_calls: 40
-  gemini_calls: 63
-drive_link: ''
-purge_at: ''
+  gemini_calls: 71
+drive_link: youtube-drive:10 Raumfahrt (Raumzeugen)/Kho/E003 - Das wichtigste Teleskop der Welt war blind – wegen 2 Mikrometern
+purge_at: 2026-12-07T13:22
 channel: ''
 published: ''
 core_ver: 96cd789b10eb
 title_approved: Das wichtigste Teleskop der Welt war blind – wegen 2 Mikrometern
 title_approved_by: Sếp, 2026-12-06, qua MrBeast (msg_d69f19e45e5e), vidIQ 88
-updated: '2026-12-06T23:34:30'
+updated: '2026-12-07T01:22:32'
 est_minutes: 15.4
 cap_bonus:
   script: 1
@@ -45,3 +45,8 @@ cap_bonus:
   chapter:ch04: 1
 voice_match: 0.9881
 thumb_choice: cả 2 (Test & Compare)
+drive_url: https://drive.google.com/drive/folders/1IqIodWRlmDiOvXxT6659ltkjShlQKJIr
+drive_video: Das wichtigste Teleskop der Welt war blind – wegen 2 Mikrometern.mp4
+drive_video_url: https://drive.google.com/file/d/1eMGUvv5_7QdNZE2arIeK0yYgSkg_JVJJ/view
+thumb_delivered: '2026-12-07T01:22:32'
+thumb_hold_vidiq: false

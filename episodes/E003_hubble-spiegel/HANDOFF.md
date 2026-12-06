@@ -1,17 +1,14 @@
 # Bàn giao E003 (luồng v4, V2: một phiên một bước)
-Cập nhật: 2026-12-06 tối, bước 4e (render chương).
+Cập nhật: 2026-12-07, đã giao kho.
 
 ## Đang ở đâu
-- Bước 4e: ảnh ghép ĐẠT (lượt 5; p046 p053 p075 p128 theo ngoại lệ Opus `qa/asset_override.md`, MrBeast duyệt). Trộn âm xong (-14 LUFS). Render 9 chương + qc-chapter Neon High đang chạy nền (script `render_qc.sh` ở scratchpad phiên, log `/private/tmp/claude-501/e003_rq/`).
-- Sau đó: sửa theo phiếu `qa/qc-chapter_chNN_vN.md` → bản cuối (`render.py --final`, `qc-final`, `vs-reference`, `qc-package`) → signoff → `deliver.py` (thumbnail chờ Sếp chọn).
+- XONG, đã vào kho 2026-12-07: https://drive.google.com/drive/folders/1IqIodWRlmDiOvXxT6659ltkjShlQKJIr (video „Das wichtigste Teleskop der Welt war blind – wegen 2 Mikrometern.mp4“, 15:26). Media trên máy hẹn xóa 2026-12-07T13:22 (`deliver.py --purge-due`).
+- Thumbnail: giao cả 2 phương án (thumb-choice both, Sếp chọn khi đăng).
+- Việc còn lại thuộc bước 7 (dang-tai, Sếp đăng).
 
-## Xong
-- Kịch bản (qc-script v4 ĐẠT 89), giọng (qc-voice v4 ĐẠT 97), plan_lint ĐẠT (77,6% tư liệu thật; 0-6 phút 76%; 12:00-15:07 71%).
-- Thumbnail: 2 phương án đã thumb-offer (PA1 Hubble 1,3 mm vidIQ 84; PA2 Nicollier vidIQ 81), chờ Sếp chọn.
-- Metadata `goi-dang/metadata.md`, meta_check ĐẠT (từ khóa Hubble / Teleskop / Nancy Grace Roman).
-
-## Chú ý
-- KHÔNG chạy `contact_sheet --stale` + `gpt_review sheet` khi còn cảnh ngoại lệ: máy chấm lại và đếm lượt → can_sep (sổ lỗi 72). Cảnh mới: `contact_sheet.py --only <id>` rồi `gpt_review.py sheet --pages <trang mới>`.
+## Kết quả cổng
+- 9 chương ĐẠT (kèm xác nhận toàn chương): ch00 92, ch01 87, ch02 92, ch03 89, ch04 93, ch05 94, ch06 93, ch07 92, ch08 92.
+- qc-final v2 89,7; vs-reference v2 75,3; qc-package v2 93; facts v2 88; asset ai01 ĐẠT. Tư liệu thật 77,1% (0-6 phút 75,5%).
 
 ## Quyết định cần nhớ
 - Tiêu đề Sếp duyệt, không đổi. Logo R, nhịp cảnh, không nhãn AI/Symbolbild, không chữ nguồn trên hình.
