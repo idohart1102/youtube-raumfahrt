@@ -16,7 +16,7 @@ Công cụ:
 - `templates/phieu-loi-hua.md`: mẫu phiếu cho giai đoạn 1.
 - `research/so-dong-goi.md`: sổ đóng gói, dùng để kiểm luật xoay vòng. **Ghi dòng ngay khi chốt giai đoạn 1** (trạng thái "đang làm"), để tập gối đầu sau thấy được. **Xoay vòng tính theo kênh, tức theo bộ áo** (`docs/bo-ao.md`): chỉ so với các tập cùng bộ áo, theo thứ tự chốt tiêu đề (Sếp chốt 2026-12-05: tiêu đề và thumbnail đi theo video, kênh đích chốt lúc chọn đề). Mốc "10 tập đầu", "30 tập đầu" cũng đếm theo từng kênh.
 - vidIQ: `vidiq_upload_image` rồi `vidiq_score_thumbnail`. Lệnh chấm cần một `videoId` cùng chủ đề làm chỗ gắn ảnh, và `title` là tiêu đề của mình.
-- Hết credit vidIQ ở bất kỳ bước nào: báo MrBeast nạp thêm. Không tự bỏ qua (2026-12-05).
+- Hết credit vidIQ ở bất kỳ bước nào: báo MrBeast nạp thêm. Không tự bỏ qua (2026-12-05). Riêng tiêu đề: không đủ credit thì đi nhánh B của `dat-tieu-de` (yt-dlp + thư viện mẫu, chấm bù vidIQ trước khi chốt nếu tập chưa đăng).
 - **Cách đặt và chọn tiêu đề nằm ở skill `dat-tieu-de`** (Sếp duyệt phương pháp 2026-12-06): lấy mẫu vidIQ từ 100.000 view, rút khung thắng, 6-8 nháp, chấm `vidiq_score_title`, trình top 3. Skill này không tự đặt quy trình tiêu đề riêng.
 - **Tiêu đề chờ Sếp duyệt qua MrBeast** (2026-12-05): gửi theo mục 5 của `dat-tieu-de`. Không chốt khi chưa có duyệt. Thumbnail do MrBeast quyết, không chờ Sếp.
 
@@ -34,7 +34,7 @@ Công cụ:
    - Xem đề đã có ai làm.
    - Tránh trùng câu chữ tiêu đề của họ.
    - Tìm chi tiết họ bỏ sót.
-3. **Tiêu đề: làm theo skill `dat-tieu-de`** (mẫu vidIQ ≥ 100.000 view → khung thắng → 6-8 nháp đúng sự thật → `vidiq_score_title` → top 3, mục tiêu ≥ 85). Nếu tiêu đề đã được Sếp duyệt ở phiếu đề theo lô thì chép sang mục 2 của phiếu (bảng mẫu, điểm, tiêu đề duyệt), không làm lại.
+3. **Tiêu đề: làm theo skill `dat-tieu-de`** (kiểm credit → nhánh A vidIQ hoặc nhánh B miễn phí; mẫu ≥ 100.000 view → khung thắng → 6-8 nháp đúng sự thật → chấm → top 3, mục tiêu vidIQ ≥ 85). Nếu tiêu đề đã được Sếp duyệt ở phiếu đề theo lô thì chép sang mục 2 của phiếu (bảng mẫu, điểm, tiêu đề duyệt), không làm lại.
    - Đọc sổ để loại khuôn đã dùng ở 2 tập gần nhất; `check_title.py` chạy trong `dat-tieu-de` bước 3.
 4. **Phác ý thumbnail** cho 2 phương án, khác bố cục (A vật thể, B chân dung, C dữ liệu), và khác bố cục của tập trước:
    - Chữ tối đa 4 từ.

@@ -8,6 +8,7 @@ Giai đoạn 1 của `dong-goi`. Ngày: <YYYY-MM-DD>. Trạng thái: chờ Sếp
 - Góc kể trong một câu (tiếng Việt): <…>
 
 ## 2. Tiêu đề (skill `dat-tieu-de`)
+Nhánh: <A vidIQ / B miễn phí> (credit lúc kiểm <…>, ước cần <…>; nhánh B: chấm bù vidIQ ngày <…>)
 Tham số thị trường: LANG=<de>, MIN_VIEWS=<100000>, TOPIC_KW=<…>, NICHE_KW=<…> (nới: <…>)
 
 ### 2a. Video mẫu
@@ -18,7 +19,7 @@ Tham số thị trường: LANG=<de>, MIN_VIEWS=<100000>, TOPIC_KW=<…>, NICHE_
 Khung rút ra: <khung → video mẫu số …>
 
 ### 2b. Nháp và điểm
-| # | Tiêu đề | Nghĩa tiếng Việt | Khung / khuôn K | Ký tự | Kiểm máy | vidIQ | Ghi chú độ chính xác |
+| # | Tiêu đề | Nghĩa tiếng Việt | Khung / khuôn K | Ký tự | Kiểm máy | vidIQ (nhánh B: tự chấm, "chưa chấm vidIQ") | Ghi chú độ chính xác |
 |---|---|---|---|---|---|---|---|
 | cũ | | | | | | | |
 | 1 | | | | | | | |

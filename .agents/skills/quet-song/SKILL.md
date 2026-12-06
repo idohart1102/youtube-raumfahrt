@@ -22,5 +22,5 @@ Luật: `docs/topic-compass.md` (đọc trước, toàn bộ). Mỗi lượt ghi
      - Góc kể, nhóm độ dài, kho tư liệu dự kiến, rủi ro.
      - **Kênh đích đề xuất** (bộ áo, `docs/bo-ao.md`).
    - Ghi nghĩa tiếng Việt cho mọi chữ tiếng Đức.
-   - **Tiêu đề**: với mỗi đề lọt phiếu, chạy skill `dat-tieu-de` (Sonnet kéo mẫu và chấm, Opus viết); ghi bảng mẫu, điểm từng nháp, top 3 vào phiếu đề.
+   - **Tiêu đề**: với mỗi đề lọt phiếu, chạy skill `dat-tieu-de` (kiểm credit trước: nhánh A vidIQ, thiếu credit thì nhánh B yt-dlp + thư viện mẫu `research/thu-vien-mau-tieu-de.md`); ghi nhánh đã đi, bảng tổng hợp, điểm từng nháp, top 3 vào phiếu đề.
 4. **Gửi MrBeast**: phiếu đề (đề + 3 tiêu đề mỗi đề), ngắn gọn. MrBeast trình **Sếp duyệt đề và tiêu đề** và tự chốt kênh đích, rồi mở tập bằng `new_episode.py --slug <slug> --topic "<đề>" --length-group <nhóm> --skin <bộ áo> --title-approved "<tiêu đề Sếp chọn>" --title-by "Sếp, <ngày>, <phiếu>"` và chuyển sang `san-xuat-tap`. Tiêu đề chỉ gửi lại Sếp khi phải đổi so với bản đã duyệt.

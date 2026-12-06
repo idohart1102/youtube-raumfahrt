@@ -25,7 +25,7 @@
 ## Bộ máy sản xuất
 - **Luồng, phân vai model, cổng, lệnh chạy**: `docs/pipeline.md` (bộ máy bản 4 cộng tầng thực thi; đợt 1 bản 5 ở mục 9; **luồng v3 ở mục 10**, áp từ E003). **Skill điều phối: `san-xuat-tap`**. Skill từng bước:
   - `quet-song` → `tu-lieu` → `dong-goi` (giai đoạn 1) → `viet-kich-ban` → `giong` → `dung-tap` → `dong-goi` (giai đoạn 2) → `qc-tap` → `giao-kho` → `dang-tai`.
-  - **Tiêu đề**: skill `dat-tieu-de` là chỗ duy nhất quy định cách đặt và chọn (Sếp duyệt 2026-12-06): mẫu vidIQ video dài cùng ngách, tiếng Đức, ≥ 100.000 view → khung thắng → 6-8 nháp đúng sự thật → `vidiq_score_title` → trình top 3 (≥ 85). `quet-song` và `dong-goi` gọi nó.
+  - **Tiêu đề**: skill `dat-tieu-de` là chỗ duy nhất quy định cách đặt và chọn (Sếp duyệt 2026-12-06): kiểm credit vidIQ → nhánh A (vidIQ, video dài cùng ngách, tiếng Đức, ≥ 100.000 view, chấm `vidiq_score_title`, top 3 ≥ 85) hoặc nhánh B khi thiếu credit (yt-dlp + thư viện mẫu `research/thu-vien-mau-tieu-de.md`, tự chấm theo luật, chấm bù vidIQ trước khi chốt) → trình top 3. `quet-song` và `dong-goi` gọi nó.
   - Script ở `core/scripts/`, chạy bằng `.venv/bin/python`. Bộ mẫu dựng dùng chung ở `core/remotion/`. Cấu hình ở `core/config.yaml`. Mỗi tập là một thư mục `episodes/<E001_slug>/`.
 - **Opus 5.5 giữ 7 khâu cốt lõi**: lọc đề, đóng gói giai đoạn 1, brief, kịch bản, kế hoạch cảnh, thumbnail và metadata, chốt cuối.
   - **Gemini 4 Neon High** giữ 4 cổng tiếng Đức: kịch bản, giọng, nháp từng chương, bản cuối.
@@ -116,7 +116,7 @@
   - `docs/music-library.md`: thư viện nhạc.
 - **Kho và kênh**:
   - `docs/kho.md`: sổ kho. `docs/footage-used.tsv`: đoạn tư liệu đã dùng, máy tự ghi.
-  - `docs/channel-page.md`: tên, mô tả, từ khóa kênh. `research/so-dong-goi.md`: sổ đóng gói.
+  - `docs/channel-page.md`: tên, mô tả, từ khóa kênh. `research/so-dong-goi.md`: sổ đóng gói. `research/thu-vien-mau-tieu-de.md`: thư viện mẫu tiêu đề dùng chung (skill `dat-tieu-de`).
   - `docs/decisions.md`: quyết định đã chốt và đang chờ.
   - `docs/niche-brief.md`: vì sao chọn ngách.
 
