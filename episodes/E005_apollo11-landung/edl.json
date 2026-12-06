@@ -21,22 +21,58 @@
    "speed": 0.5
   },
   {
+   "id": "s268",
    "at": "ch00_1+16.20",
-   "kind": "clip",
    "year": 1969,
-   "id": "s004",
-   "src": "F01",
-   "in": 1759.41,
-   "speed": 0.5
-  },
-  {
-   "at": "ch00_1+26.20",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s006",
-   "src": "F01",
-   "in": 1767.4,
-   "speed": 0.5
+   "kind": "illus",
+   "illus": {
+    "method": "b",
+    "items": [
+     {
+      "tag": "rect",
+      "x": 817,
+      "y": 365,
+      "w": 82,
+      "h": 32,
+      "at": "ch00_1:Warnlampe",
+      "color": "#f2b233",
+      "fill": "#f2b233",
+      "width": 2
+     },
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 1010,
+      "text": "1202",
+      "at": "ch00_1:Zwölfhundertzwei",
+      "size": 44,
+      "font": "mono",
+      "color": "#f2b233",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.1
+     }
+    },
+    "layers": [
+     {
+      "img": "sab-dsky",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45,
+      "h": 0.6612,
+      "depth": 0,
+      "role": "bg"
+     }
+    ]
+   },
+   "illus_method": "b",
+   "illus_reason": "Đèn báo và mã 1202 trên DSKY thật (I13) tách nền; thay khung cửa sổ chói trắng"
   },
   {
    "at": "ch00_1+31.20",
@@ -95,58 +131,36 @@
    "speed": 0.5
   },
   {
+   "id": "s013",
    "at": "ch00_4",
+   "year": 1969,
    "kind": "illus",
    "illus": {
-    "method": "b",
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "ÜBUNG · 5. JULI 1969",
+      "at": "ch00_4+0.20",
+      "size": 48,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
     "camera": {
      "from": {
       "s": 1.0
      },
      "to": {
-      "s": 1.05
+      "s": 1.06
      }
-    },
-    "layers": [
-     {
-      "img": "sab-papier",
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.3,
-      "h": 0.7739,
-      "depth": 0,
-      "role": "bg"
-     }
-    ],
-    "items": [
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 430,
-      "text": "1201  GO",
-      "at": "ch00_4+0.30",
-      "size": 44,
-      "font": "mono",
-      "color": "#1d1a16",
-      "anchor": "middle"
-     },
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 540,
-      "text": "1202  GO",
-      "at": "ch00_4+0.80",
-      "size": 44,
-      "font": "mono",
-      "color": "#1d1a16",
-      "anchor": "middle"
-     }
-    ]
+    }
    },
-   "illus_method": "b",
-   "illus_reason": "Thẻ minh họa trên ảnh thật trang giấy trơn (I34); chữ đánh máy theo facts (F31), không phải tài liệu gốc của Garman",
-   "year": 1969,
-   "id": "s013"
+   "illus_method": "a",
+   "illus_reason": "Buổi tập 05/07/1969 (F29); không có hình buổi tập"
   },
   {
    "id": "s014",
@@ -358,22 +372,12 @@
    "id": "s015"
   },
   {
+   "id": "s269",
    "at": "ch00_5+10.00",
-   "kind": "clip",
    "year": 1969,
-   "id": "s016",
-   "src": "F01",
-   "in": 1775.39,
-   "speed": 0.5
-  },
-  {
-   "at": "ch00_5+13.85",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s017",
-   "src": "F01",
-   "in": 1777.51,
-   "speed": 0.5
+   "kind": "still",
+   "img": "I19",
+   "motion": "in"
   },
   {
    "id": "s018",
@@ -408,16 +412,8 @@
    "motion": "in"
   },
   {
-   "at": "ch01_2+4.50",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s022",
-   "src": "F05",
-   "in": 31.38
-  },
-  {
    "id": "s256",
-   "at": "ch01_2+9.50",
+   "at": "ch01_2+4.50",
    "year": 1969,
    "kind": "still",
    "img": "I30",
@@ -426,6 +422,90 @@
     "x": 0.5,
     "y": 0.75
    }
+  },
+  {
+   "id": "s270",
+   "at": "ch01_2+9.50",
+   "year": 1969,
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "rect",
+      "x": 330,
+      "y": 470,
+      "w": 360,
+      "h": 140,
+      "at": "ch01_2+9.60",
+      "color": "dim",
+      "width": 3
+     },
+     {
+      "tag": "rect",
+      "x": 780,
+      "y": 470,
+      "w": 360,
+      "h": 140,
+      "at": "ch01_2+9.60",
+      "color": "ice",
+      "width": 5
+     },
+     {
+      "tag": "rect",
+      "x": 1230,
+      "y": 470,
+      "w": 360,
+      "h": 140,
+      "at": "ch01_2+9.60",
+      "color": "dim",
+      "width": 3
+     },
+     {
+      "tag": "text",
+      "x": 510,
+      "y": 540,
+      "text": "FLIGHT",
+      "at": "ch01_2+9.70",
+      "size": 40,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "GUIDO",
+      "at": "ch01_2+9.70",
+      "size": 40,
+      "font": "sans",
+      "color": "ice",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 1410,
+      "y": 540,
+      "text": "CAPCOM",
+      "at": "ch01_2+9.70",
+      "size": 40,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Vai GUIDO trong dãy bàn (sơ đồ), không gán mặt người cho GUIDO"
   },
   {
    "id": "s024",
@@ -608,13 +688,35 @@
    "stand_in": "Mission Control der Apollo-Ära (NASA-Film), nicht der Moment selbst"
   },
   {
+   "id": "s271",
    "at": "ch01_6+9.50",
-   "kind": "clip",
    "year": 1969,
-   "id": "s035",
-   "src": "F01",
-   "in": 1779.64,
-   "speed": 0.5
+   "kind": "illus",
+   "illus": {
+    "method": "b",
+    "items": [],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.08
+     }
+    },
+    "layers": [
+     {
+      "img": "cut-duke",
+      "x": 0.8,
+      "y": 0.5,
+      "w": 0.3,
+      "h": 0.6838,
+      "depth": 0,
+      "role": "subject"
+     }
+    ]
+   },
+   "illus_method": "b",
+   "illus_reason": "Charlie Duke (ảnh thật I17) tách nền, đúng lúc đọc tên Duke"
   },
   {
    "id": "s036",
@@ -627,7 +729,7 @@
      {
       "tag": "text",
       "x": 260,
-      "y": 700,
+      "y": 690,
       "text": "GARMAN",
       "at": "ch01_6+14.50",
       "size": 34,
@@ -638,7 +740,7 @@
      {
       "tag": "text",
       "x": 660,
-      "y": 700,
+      "y": 690,
       "text": "BALES",
       "at": "ch01_6+14.90",
       "size": 34,
@@ -649,7 +751,7 @@
      {
       "tag": "text",
       "x": 1060,
-      "y": 700,
+      "y": 690,
       "text": "KRANZ",
       "at": "ch01_6+15.30",
       "size": 34,
@@ -660,7 +762,7 @@
      {
       "tag": "text",
       "x": 1460,
-      "y": 700,
+      "y": 690,
       "text": "DUKE",
       "at": "ch01_6+15.70",
       "size": 34,
@@ -709,32 +811,36 @@
     },
     "layers": [
      {
+      "img": "cut-garman",
       "x": 0.135,
-      "y": 0.42,
-      "w": 0.14,
-      "depth": 1,
-      "img": "cut-garman"
+      "y": 0.3962,
+      "w": 0.1,
+      "h": 0.3002,
+      "depth": 0
      },
      {
+      "img": "cut-bales",
       "x": 0.345,
-      "y": 0.42,
-      "w": 0.14,
-      "depth": 1,
-      "img": "cut-bales"
+      "y": 0.4102,
+      "w": 0.1,
+      "h": 0.2723,
+      "depth": 0
      },
      {
+      "img": "cut-kranz",
       "x": 0.55,
-      "y": 0.42,
-      "w": 0.14,
-      "depth": 1,
-      "img": "cut-kranz"
+      "y": 0.3803,
+      "w": 0.1,
+      "h": 0.332,
+      "depth": 0
      },
      {
+      "img": "cut-duke",
       "x": 0.76,
-      "y": 0.42,
-      "w": 0.14,
-      "depth": 1,
-      "img": "cut-duke"
+      "y": 0.4323,
+      "w": 0.1,
+      "h": 0.2279,
+      "depth": 0
      }
     ]
    },
@@ -954,67 +1060,86 @@
    "illus_reason": "Minh họa cách điệu (nét vẽ địa hình I05, Trái Đất I36 tách mảng màu): Trái Đất hiện trong cửa sổ Eagle; không có ảnh đúng khoảnh khắc"
   },
   {
+   "id": "s272",
    "at": "ch02_7+10.00",
-   "kind": "clip",
    "year": 1969,
-   "id": "s058",
-   "src": "F01",
-   "in": 1799.36,
-   "speed": 0.5
-  },
-  {
-   "at": "ch02_7+15.00",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s059",
-   "src": "F01",
-   "in": 1802.06,
-   "speed": 0.5
-  },
-  {
-   "at": "ch02_8",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s060",
-   "src": "F01",
-   "in": 1803.81,
-   "speed": 0.5
-  },
-  {
-   "at": "ch02_8+5.00",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s061",
-   "src": "F01",
-   "in": 1812.55,
-   "speed": 0.5
-  },
-  {
-   "at": "ch02_9",
    "kind": "illus",
    "illus": {
     "method": "b",
+    "items": [
+     {
+      "tag": "line",
+      "x1": 1152,
+      "y1": 862,
+      "x2": 1152,
+      "y2": 1040,
+      "at": "ch02_7:Landeradar",
+      "color": "ice",
+      "width": 5,
+      "dashed": true
+     },
+     {
+      "tag": "text",
+      "x": 420,
+      "y": 820,
+      "text": "LANDERADAR",
+      "at": "ch02_7+10.00",
+      "size": 40,
+      "font": "mono",
+      "color": "ice",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 420,
+      "y": 900,
+      "text": "≈ 900 M",
+      "at": "ch02_7:Meter",
+      "size": 48,
+      "font": "mono",
+      "color": "red",
+      "anchor": "middle"
+     }
+    ],
     "camera": {
      "from": {
       "s": 1.0
      },
      "to": {
-      "s": 1.1,
-      "x": 60,
-      "y": 40
+      "s": 1.06
      }
     },
     "layers": [
      {
-      "img": "sab-dsky",
-      "x": 0.5,
+      "img": "sab-lm-zeichnung",
+      "x": 0.6,
       "y": 0.5,
-      "w": 0.45,
-      "h": 0.6612,
+      "w": 0.33,
+      "h": 0.7094,
       "depth": 0,
       "role": "bg"
      }
-    ],
+    ]
+   },
+   "illus_method": "b",
+   "illus_reason": "Radar hạ cánh dưới thân LM đo mặt đất, lệch khoảng 900 m (F11); hình LM vẽ kỹ thuật NASA (I32)"
+  },
+  {
+   "id": "s060",
+   "at": "ch02_8",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F04",
+   "stand_in": "Aldrin an Bord von Apollo 11 (NASA-Film aus dem Flug), nicht der Moment im Landeanflug",
+   "in": 1044.9
+  },
+  {
+   "id": "s062",
+   "at": "ch02_9",
+   "year": 1969,
+   "kind": "illus",
+   "illus": {
+    "method": "b",
     "items": [
      {
       "tag": "rect",
@@ -1032,36 +1157,35 @@
       "x": 960,
       "y": 1010,
       "text": "PROG · 1202",
-      "at": "ch02_9:Warnlampe",
-      "size": 40,
+      "at": "ch02_10:Zwölfhundertzwei",
+      "size": 44,
       "font": "mono",
       "color": "#f2b233",
       "anchor": "middle"
      }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.1
+     }
+    },
+    "layers": [
+     {
+      "img": "sab-dsky",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45,
+      "h": 0.6612,
+      "depth": 0,
+      "role": "bg"
+     }
     ]
    },
    "illus_method": "b",
-   "illus_reason": "Ảnh DSKY thật (I13) tách nền; đèn PROG sáng do Remotion",
-   "year": 1969,
-   "id": "s062"
-  },
-  {
-   "at": "ch02_10",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s063",
-   "src": "F01",
-   "in": 2071.01,
-   "speed": 0.5
-  },
-  {
-   "at": "ch02_10+5.00",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s064",
-   "src": "F01",
-   "in": 2079.0,
-   "speed": 0.5
+   "illus_reason": "Đèn PROG và mã 1202 trên DSKY thật tách nền; cửa sổ lúc này hướng lên trời"
   },
   {
    "at": "ch02_11",
@@ -1070,39 +1194,43 @@
     "method": "b",
     "layers": [
      {
+      "img": "cut-garman",
       "x": 0.135,
-      "y": 0.42,
-      "w": 0.14,
-      "depth": 1,
-      "img": "cut-garman"
+      "y": 0.3962,
+      "w": 0.1,
+      "h": 0.3002,
+      "depth": 0
      },
      {
+      "img": "cut-bales",
       "x": 0.345,
-      "y": 0.42,
-      "w": 0.14,
-      "depth": 1,
-      "img": "cut-bales"
+      "y": 0.4102,
+      "w": 0.1,
+      "h": 0.2723,
+      "depth": 0
      },
      {
+      "img": "cut-kranz",
       "x": 0.55,
-      "y": 0.42,
-      "w": 0.14,
-      "depth": 1,
-      "img": "cut-kranz"
+      "y": 0.3803,
+      "w": 0.1,
+      "h": 0.332,
+      "depth": 0
      },
      {
+      "img": "cut-duke",
       "x": 0.76,
-      "y": 0.42,
-      "w": 0.14,
-      "depth": 1,
-      "img": "cut-duke"
+      "y": 0.4323,
+      "w": 0.1,
+      "h": 0.2279,
+      "depth": 0
      }
     ],
     "items": [
      {
       "tag": "text",
       "x": 260,
-      "y": 700,
+      "y": 690,
       "text": "GARMAN",
       "at": "ch02_11+0.00",
       "size": 34,
@@ -1113,7 +1241,7 @@
      {
       "tag": "text",
       "x": 660,
-      "y": 700,
+      "y": 690,
       "text": "BALES",
       "at": "ch02_11+0.40",
       "size": 34,
@@ -1124,7 +1252,7 @@
      {
       "tag": "text",
       "x": 1060,
-      "y": 700,
+      "y": 690,
       "text": "KRANZ",
       "at": "ch02_11+0.80",
       "size": 34,
@@ -1135,7 +1263,7 @@
      {
       "tag": "text",
       "x": 1460,
-      "y": 700,
+      "y": 690,
       "text": "DUKE",
       "at": "ch02_11+1.20",
       "size": 34,
@@ -1432,7 +1560,7 @@
       "x": 960,
       "y": 540,
       "text": "ALARM: HARMLOS",
-      "at": "ch03_4:harmlos",
+      "at": "ch03_4+0.30",
       "size": 64,
       "font": "sans",
       "color": "ice",
@@ -1604,9 +1732,8 @@
    "at": "ch03_9+10.00",
    "year": 1969,
    "kind": "still",
-   "img": "I14",
-   "motion": "in",
-   "stand_in": "DSKY des gleichen Typs (Foto), nicht der Moment der Übung"
+   "img": "I16",
+   "motion": "in"
   },
   {
    "at": "ch03_10",
@@ -2172,39 +2299,43 @@
     "method": "b",
     "layers": [
      {
+      "img": "cut-garman",
       "x": 0.135,
-      "y": 0.42,
-      "w": 0.14,
-      "depth": 1,
-      "img": "cut-garman"
+      "y": 0.3962,
+      "w": 0.1,
+      "h": 0.3002,
+      "depth": 0
      },
      {
+      "img": "cut-bales",
       "x": 0.345,
-      "y": 0.42,
-      "w": 0.14,
-      "depth": 1,
-      "img": "cut-bales"
+      "y": 0.4102,
+      "w": 0.1,
+      "h": 0.2723,
+      "depth": 0
      },
      {
+      "img": "cut-kranz",
       "x": 0.55,
-      "y": 0.42,
-      "w": 0.14,
-      "depth": 1,
-      "img": "cut-kranz"
+      "y": 0.3803,
+      "w": 0.1,
+      "h": 0.332,
+      "depth": 0
      },
      {
+      "img": "cut-duke",
       "x": 0.76,
-      "y": 0.42,
-      "w": 0.14,
-      "depth": 1,
-      "img": "cut-duke"
+      "y": 0.4323,
+      "w": 0.1,
+      "h": 0.2279,
+      "depth": 0
      }
     ],
     "items": [
      {
       "tag": "text",
       "x": 260,
-      "y": 700,
+      "y": 690,
       "text": "GARMAN",
       "at": "ch04_7+0.00",
       "size": 34,
@@ -2215,7 +2346,7 @@
      {
       "tag": "text",
       "x": 660,
-      "y": 700,
+      "y": 690,
       "text": "BALES",
       "at": "ch04_7+0.40",
       "size": 34,
@@ -2226,7 +2357,7 @@
      {
       "tag": "text",
       "x": 1060,
-      "y": 700,
+      "y": 690,
       "text": "KRANZ",
       "at": "ch04_7+0.80",
       "size": 34,
@@ -2237,7 +2368,7 @@
      {
       "tag": "text",
       "x": 1460,
-      "y": 700,
+      "y": 690,
       "text": "DUKE",
       "at": "ch04_7+1.20",
       "size": 34,
@@ -2307,39 +2438,43 @@
     "method": "b",
     "layers": [
      {
+      "img": "cut-garman",
       "x": 0.135,
-      "y": 0.42,
-      "w": 0.14,
-      "depth": 1,
-      "img": "cut-garman"
+      "y": 0.3962,
+      "w": 0.1,
+      "h": 0.3002,
+      "depth": 0
      },
      {
+      "img": "cut-bales",
       "x": 0.345,
-      "y": 0.42,
-      "w": 0.14,
-      "depth": 1,
-      "img": "cut-bales"
+      "y": 0.4102,
+      "w": 0.1,
+      "h": 0.2723,
+      "depth": 0
      },
      {
+      "img": "cut-kranz",
       "x": 0.55,
-      "y": 0.42,
-      "w": 0.14,
-      "depth": 1,
-      "img": "cut-kranz"
+      "y": 0.3803,
+      "w": 0.1,
+      "h": 0.332,
+      "depth": 0
      },
      {
+      "img": "cut-duke",
       "x": 0.76,
-      "y": 0.42,
-      "w": 0.14,
-      "depth": 1,
-      "img": "cut-duke"
+      "y": 0.4323,
+      "w": 0.1,
+      "h": 0.2279,
+      "depth": 0
      }
     ],
     "items": [
      {
       "tag": "text",
       "x": 260,
-      "y": 700,
+      "y": 690,
       "text": "GARMAN",
       "at": "ch04_9+0.00",
       "size": 34,
@@ -2350,7 +2485,7 @@
      {
       "tag": "text",
       "x": 660,
-      "y": 700,
+      "y": 690,
       "text": "BALES",
       "at": "ch04_9+0.40",
       "size": 34,
@@ -2361,7 +2496,7 @@
      {
       "tag": "text",
       "x": 1060,
-      "y": 700,
+      "y": 690,
       "text": "KRANZ",
       "at": "ch04_9+0.80",
       "size": 34,
@@ -2372,7 +2507,7 @@
      {
       "tag": "text",
       "x": 1460,
-      "y": 700,
+      "y": 690,
       "text": "DUKE",
       "at": "ch04_9+1.20",
       "size": 34,
@@ -2653,39 +2788,43 @@
     "method": "b",
     "layers": [
      {
+      "img": "cut-garman",
       "x": 0.135,
-      "y": 0.42,
-      "w": 0.14,
-      "depth": 1,
-      "img": "cut-garman"
+      "y": 0.3962,
+      "w": 0.1,
+      "h": 0.3002,
+      "depth": 0
      },
      {
+      "img": "cut-bales",
       "x": 0.345,
-      "y": 0.42,
-      "w": 0.14,
-      "depth": 1,
-      "img": "cut-bales"
+      "y": 0.4102,
+      "w": 0.1,
+      "h": 0.2723,
+      "depth": 0
      },
      {
+      "img": "cut-kranz",
       "x": 0.55,
-      "y": 0.42,
-      "w": 0.14,
-      "depth": 1,
-      "img": "cut-kranz"
+      "y": 0.3803,
+      "w": 0.1,
+      "h": 0.332,
+      "depth": 0
      },
      {
+      "img": "cut-duke",
       "x": 0.76,
-      "y": 0.42,
-      "w": 0.14,
-      "depth": 1,
-      "img": "cut-duke"
+      "y": 0.4323,
+      "w": 0.1,
+      "h": 0.2279,
+      "depth": 0
      }
     ],
     "items": [
      {
       "tag": "text",
       "x": 260,
-      "y": 700,
+      "y": 690,
       "text": "GARMAN",
       "at": "ch05_7+0.00",
       "size": 34,
@@ -2696,7 +2835,7 @@
      {
       "tag": "text",
       "x": 660,
-      "y": 700,
+      "y": 690,
       "text": "BALES",
       "at": "ch05_7+0.40",
       "size": 34,
@@ -2707,7 +2846,7 @@
      {
       "tag": "text",
       "x": 1060,
-      "y": 700,
+      "y": 690,
       "text": "KRANZ",
       "at": "ch05_7+0.80",
       "size": 34,
@@ -2718,7 +2857,7 @@
      {
       "tag": "text",
       "x": 1460,
-      "y": 700,
+      "y": 690,
       "text": "DUKE",
       "at": "ch05_7+1.20",
       "size": 34,
@@ -2788,39 +2927,43 @@
     "method": "b",
     "layers": [
      {
+      "img": "cut-garman",
       "x": 0.135,
-      "y": 0.42,
-      "w": 0.14,
-      "depth": 1,
-      "img": "cut-garman"
+      "y": 0.3962,
+      "w": 0.1,
+      "h": 0.3002,
+      "depth": 0
      },
      {
+      "img": "cut-bales",
       "x": 0.345,
-      "y": 0.42,
-      "w": 0.14,
-      "depth": 1,
-      "img": "cut-bales"
+      "y": 0.4102,
+      "w": 0.1,
+      "h": 0.2723,
+      "depth": 0
      },
      {
+      "img": "cut-kranz",
       "x": 0.55,
-      "y": 0.42,
-      "w": 0.14,
-      "depth": 1,
-      "img": "cut-kranz"
+      "y": 0.3803,
+      "w": 0.1,
+      "h": 0.332,
+      "depth": 0
      },
      {
+      "img": "cut-duke",
       "x": 0.76,
-      "y": 0.42,
-      "w": 0.14,
-      "depth": 1,
-      "img": "cut-duke"
+      "y": 0.4323,
+      "w": 0.1,
+      "h": 0.2279,
+      "depth": 0
      }
     ],
     "items": [
      {
       "tag": "text",
       "x": 260,
-      "y": 700,
+      "y": 690,
       "text": "GARMAN",
       "at": "ch05_8+0.00",
       "size": 34,
@@ -2831,7 +2974,7 @@
      {
       "tag": "text",
       "x": 660,
-      "y": 700,
+      "y": 690,
       "text": "BALES",
       "at": "ch05_8+0.40",
       "size": 34,
@@ -2842,7 +2985,7 @@
      {
       "tag": "text",
       "x": 1060,
-      "y": 700,
+      "y": 690,
       "text": "KRANZ",
       "at": "ch05_8+0.80",
       "size": 34,
@@ -2853,7 +2996,7 @@
      {
       "tag": "text",
       "x": 1460,
-      "y": 700,
+      "y": 690,
       "text": "DUKE",
       "at": "ch05_8+1.20",
       "size": 34,
@@ -2944,40 +3087,60 @@
    "speed": 0.5
   },
   {
+   "id": "s273",
    "at": "ch06_2",
-   "kind": "still",
-   "img": "I10",
-   "motion": "in",
    "year": 1969,
-   "stand_in": "LRO-Aufnahme 2009 des echten West Crater (Objekt richtig, Jahr 2009)",
-   "id": "s135"
-  },
-  {
-   "at": "ch06_2+4.50",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s136",
-   "src": "F01",
-   "in": 1999.1,
-   "speed": 0.5
-  },
-  {
-   "at": "ch06_2+9.50",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s137",
-   "src": "F01",
-   "in": 2001.8,
-   "speed": 0.5
-  },
-  {
-   "at": "ch06_2+14.50",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s138",
-   "src": "F01",
-   "in": 2007.09,
-   "speed": 0.5
+   "kind": "illus",
+   "illus": {
+    "method": "b",
+    "items": [
+     {
+      "tag": "circle",
+      "x": 1636,
+      "y": 813,
+      "r": 150,
+      "at": "ch06_2+0.30",
+      "color": "ice",
+      "width": 4,
+      "grow": true
+     },
+     {
+      "tag": "text",
+      "x": 1500,
+      "y": 1010,
+      "text": "WEST CRATER",
+      "at": "ch06_2+0.60",
+      "size": 38,
+      "font": "mono",
+      "color": "ice",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.35,
+      "x": -300,
+      "y": -120
+     }
+    },
+    "layers": [
+     {
+      "img": "sab-terrain-lro",
+      "x": 0.552,
+      "y": 0.611,
+      "w": 1.0,
+      "h": 1.7778,
+      "depth": 0,
+      "role": "bg"
+     }
+    ]
+   },
+   "illus_method": "b",
+   "illus_reason": "West Crater trên ảnh LRO (I10, đã xóa chữ in sẵn); không có ảnh từ Eagle lúc đó",
+   "caption": "West Crater von oben · 2009"
   },
   {
    "at": "ch06_3",
@@ -3175,58 +3338,53 @@
    "illus_reason": "Bãi đáp trên ảnh LRO 2009 (I10): Eagle và hố nhỏ Little West Crater khoảng 60 m về phía đông (F71); vị trí hố nhỏ ước theo thước ảnh"
   },
   {
+   "id": "s274",
    "at": "ch06_7",
-   "kind": "clip",
    "year": 1969,
-   "id": "s151",
-   "src": "F01",
-   "in": 2121.64,
-   "speed": 0.5
+   "kind": "illus",
+   "illus": {
+    "method": "b",
+    "items": [],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.1
+     }
+    },
+    "layers": [
+     {
+      "img": "sab-dsky",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45,
+      "h": 0.6612,
+      "depth": 0,
+      "role": "bg"
+     }
+    ]
+   },
+   "illus_method": "b",
+   "illus_reason": "Aldrin đọc số trên màn hình máy tính (DSKY thật tách nền); không nhìn ra ngoài"
   },
   {
-   "at": "ch06_7+5.00",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s152",
-   "src": "F01",
-   "in": 2132.13,
-   "speed": 0.5
-  },
-  {
-   "at": "ch06_7+10.00",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s153",
-   "src": "F01",
-   "in": 2140.12,
-   "speed": 0.5
-  },
-  {
-   "at": "ch06_7+15.00",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s154",
-   "src": "F01",
-   "in": 1877.67,
-   "speed": 0.5
-  },
-  {
-   "at": "ch06_8",
-   "kind": "clip",
-   "year": 1969,
    "id": "s155",
-   "src": "F01",
-   "in": 2148.11,
-   "speed": 0.5
+   "at": "ch06_8",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F07",
+   "stand_in": "Kontrollzentrum der Apollo-Ära (NASA-Film), nicht der genannte Moment selbst",
+   "in": 203.3
   },
   {
-   "at": "ch06_8+5.00",
-   "kind": "clip",
-   "year": 1969,
    "id": "s156",
-   "src": "F01",
-   "in": 2156.1,
-   "speed": 0.5
+   "at": "ch06_8+5.00",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F07",
+   "stand_in": "Kontrollzentrum der Apollo-Ära (NASA-Film), nicht der genannte Moment selbst",
+   "in": 208.35
   },
   {
    "at": "ch06_8+10.00",
@@ -3441,22 +3599,22 @@
    "illus_reason": "Charlie Duke (ảnh thật I17) tách lớp; không có phim Duke lúc nói vấp"
   },
   {
-   "at": "o09",
-   "kind": "clip",
-   "year": 1969,
    "id": "s178",
+   "at": "o09",
+   "year": 1969,
+   "kind": "clip",
    "src": "F03",
-   "in": 670.76,
-   "speed": 0.5
+   "stand_in": "Kontrollzentrum Houston während Apollo 11 (NASA-Film), nicht genau dieser Moment",
+   "in": 2245.25
   },
   {
-   "at": "o09+3.88",
-   "kind": "clip",
-   "year": 1969,
    "id": "s179",
+   "at": "o09+3.88",
+   "year": 1969,
+   "kind": "clip",
    "src": "F03",
-   "in": 678.64,
-   "speed": 0.5
+   "stand_in": "Kontrollzentrum Houston während Apollo 11 (NASA-Film), nicht genau dieser Moment",
+   "in": 2251.55
   },
   {
    "id": "s180",
@@ -3491,22 +3649,13 @@
    "illus_reason": "Nhịp tim Armstrong 150/phút lúc hạ cánh (F46); không có hình"
   },
   {
+   "id": "s275",
    "at": "ch07_12",
-   "kind": "clip",
    "year": 1969,
-   "id": "s182",
-   "src": "F03",
-   "in": 731.27,
-   "speed": 0.5
-  },
-  {
-   "at": "ch07_12+5.00",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s183",
-   "src": "F03",
-   "in": 741.42,
-   "speed": 0.5
+   "kind": "still",
+   "img": "I28",
+   "motion": "in",
+   "stand_in": "Armstrong in Eagle nach dem Mondspaziergang (21.07.1969), nicht beim Notstart-Vorbereiten"
   },
   {
    "id": "s184",
@@ -3906,7 +4055,7 @@
       "y": 480,
       "w": 1400,
       "h": 60,
-      "at": "ch08_9+0.50",
+      "at": "ch08_9+0.30",
       "color": "ice",
       "width": 3
      },
@@ -3927,7 +4076,7 @@
       "y1": 470,
       "x2": 1195,
       "y2": 560,
-      "at": "ch08_9:Grenze",
+      "at": "ch08_9+0.30",
       "color": "red",
       "width": 4
      },
@@ -3936,7 +4085,7 @@
       "x": 1195,
       "y": 460,
       "text": "BINGO",
-      "at": "ch08_9:Grenze",
+      "at": "ch08_9+0.30",
       "size": 30,
       "font": "mono",
       "color": "red",
@@ -3947,10 +4096,21 @@
       "x": 960,
       "y": 660,
       "text": "≈ 45 SEKUNDEN ÜBRIG",
-      "at": "ch08_9:45",
+      "at": "ch08_9+0.30",
       "size": 34,
       "font": "mono",
       "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 420,
+      "y": 450,
+      "text": "TREIBSTOFF",
+      "at": "ch08_9+0.30",
+      "size": 34,
+      "font": "mono",
+      "color": "ice",
       "anchor": "middle"
      }
     ],
@@ -4186,36 +4346,22 @@
    "stand_in": "Mission Control der Apollo-Ära (NASA-Film), nicht der Moment selbst"
   },
   {
+   "id": "s276",
    "at": "ch09_5",
-   "kind": "illus",
-   "illus": {
-    "method": "a",
-    "items": [
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 540,
-      "text": "TONBAND IM NEBENRAUM",
-      "at": "ch09_5+0.30",
-      "size": 44,
-      "font": "sans",
-      "color": "white",
-      "anchor": "middle"
-     }
-    ],
-    "camera": {
-     "from": {
-      "s": 1.0
-     },
-     "to": {
-      "s": 1.06
-     }
-    }
-   },
-   "illus_method": "a",
-   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): máy băng phòng sau phát lại kênh thoại, vạch sóng âm",
    "year": 1969,
-   "id": "s234"
+   "kind": "clip",
+   "src": "F07",
+   "stand_in": "Kontrollzentrum der Apollo-Ära (NASA-Film), nicht der Nebenraum an diesem Tag",
+   "in": 213.4
+  },
+  {
+   "id": "s234b",
+   "at": "ch09_5+5.00",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F07",
+   "stand_in": "Kontrollzentrum der Apollo-Ära (NASA-Film), nicht der Nebenraum an diesem Tag",
+   "in": 218.35
   },
   {
    "id": "s255",
@@ -4293,7 +4439,7 @@
       "x": 960,
       "y": 540,
       "text": "FREIHEITSMEDAILLE",
-      "at": "ch10_1:Freiheitsmedaille",
+      "at": "ch10_1:Präsident",
       "size": 56,
       "font": "sans",
       "color": "white",
@@ -4352,21 +4498,55 @@
    "stand_in": "Kontrollzentrum Houston während Apollo 11 (NASA-Film), steht für das Team, nicht die Ehrung in Los Angeles"
   },
   {
+   "id": "s239",
    "at": "ch10_3",
+   "year": 1969,
    "kind": "illus",
    "illus": {
-    "method": "a",
-    "items": [
+    "method": "b",
+    "items": [],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.1
+     }
+    },
+    "layers": [
      {
-      "tag": "text",
-      "x": 960,
-      "y": 540,
-      "text": "„STOPP“ · „WARTE“ · „GO“",
-      "at": "ch10_3+0.30",
-      "size": 44,
-      "font": "sans",
-      "color": "white",
-      "anchor": "middle"
+      "img": "cut-bales",
+      "x": 0.62,
+      "y": 0.5,
+      "w": 0.26,
+      "h": 0.708,
+      "depth": 0,
+      "role": "subject"
+     }
+    ]
+   },
+   "illus_method": "b",
+   "illus_reason": "Steve Bales (ảnh thật I07) tách nền dưới lời Nixon về chàng trai 26 tuổi"
+  },
+  {
+   "id": "s239b",
+   "at": "ch10_3:verwirrt",
+   "year": 1969,
+   "kind": "illus",
+   "illus_method": "b",
+   "illus_reason": "Máy tính bối rối: DSKY thật tách nền, đèn PROG sáng",
+   "illus": {
+    "method": "b",
+    "items": [],
+    "layers": [
+     {
+      "img": "sab-dsky",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45,
+      "h": 0.6612,
+      "depth": 0,
+      "role": "bg"
      }
     ],
     "camera": {
@@ -4374,14 +4554,10 @@
       "s": 1.0
      },
      "to": {
-      "s": 1.06
+      "s": 1.08
      }
     }
-   },
-   "illus_method": "a",
-   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): trích lời Nixon „Stop … Wait … Go“, thẻ chữ",
-   "year": 1969,
-   "id": "s239"
+   }
   },
   {
    "id": "s241",

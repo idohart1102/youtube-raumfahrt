@@ -1631,665 +1631,665 @@ Dann sagt Armstrong den Satz, den bis heute
 fast jeder kennt.
 
 409
-00:15:00,200 --> 00:15:06,100
+00:15:00,200 --> 00:15:06,700
 „Houston, hier Basis Tranquility. Der Adler ist gelandet.“ (Neil Armstrong)
 
 410
-00:15:07,700 --> 00:15:10,420
+00:15:08,300 --> 00:15:11,020
 Duke ist so erleichtert, dass er sich verspricht.
 
 411
-00:15:11,333 --> 00:15:18,733
+00:15:11,933 --> 00:15:19,333
 „Roger, Twan… Tranquility, wir haben euch am Boden. Hier sind ein paar Leute, die gleich blau anlaufen. Wir atmen wieder. Vielen Dank.“ (Charlie Duke)
 
 412
-00:15:19,100 --> 00:15:21,520
+00:15:19,700 --> 00:15:22,120
 Armstrongs Puls liegt bei der Landung bei
 
 413
-00:15:21,520 --> 00:15:23,560
+00:15:22,120 --> 00:15:24,160
 150 Schlägen pro Minute.
 
 414
-00:15:23,820 --> 00:15:26,440
+00:15:24,420 --> 00:15:27,040
 So hoch wie bei keinem anderen Kommandanten
 
 415
-00:15:26,440 --> 00:15:27,500
+00:15:27,040 --> 00:15:28,100
 einer Apollo-Mission.
 
 416
-00:15:28,500 --> 00:15:30,560
+00:15:29,100 --> 00:15:31,160
 Doch ausruhen können sie sich nicht.
 
 417
-00:15:30,880 --> 00:15:33,460
+00:15:31,480 --> 00:15:34,060
 Die beiden bereiten sofort einen Notstart
 
 418
-00:15:33,460 --> 00:15:34,260
+00:15:34,060 --> 00:15:34,860
 vor.
 
 419
-00:15:34,040 --> 00:15:36,020
+00:15:34,640 --> 00:15:36,620
 Falls an der Fähre etwas nicht stimmt,
 
 420
-00:15:36,400 --> 00:15:38,480
+00:15:37,000 --> 00:15:39,080
 müssen sie innerhalb von Minuten wieder
 
 421
-00:15:38,480 --> 00:15:39,280
+00:15:39,080 --> 00:15:39,880
 hoch.
 
 422
-00:15:39,120 --> 00:15:40,520
+00:15:39,720 --> 00:15:41,120
 Houston prüft die Daten.
 
 423
-00:15:41,180 --> 00:15:42,620
+00:15:41,780 --> 00:15:43,220
 Dann kommt Dukes Ansage:
 
 424
-00:15:43,080 --> 00:15:44,120
+00:15:43,680 --> 00:15:44,720
 Eagle darf bleiben.
 
 425
-00:15:44,660 --> 00:15:47,260
+00:15:45,260 --> 00:15:47,860
 Zumindest bis zum ersten Entscheidungspunkt.
 
 426
-00:15:48,100 --> 00:15:49,760
+00:15:48,700 --> 00:15:50,360
 Und noch einmal wird es ernst.
 
 427
-00:15:50,080 --> 00:15:52,040
+00:15:50,680 --> 00:15:52,640
 Nach der Landung lassen die beiden Druck
 
 428
-00:15:52,040 --> 00:15:53,120
+00:15:52,640 --> 00:15:53,720
 aus den Tanks ab.
 
 429
-00:15:53,720 --> 00:15:55,960
+00:15:54,320 --> 00:15:56,560
 Dabei gefriert Treibstoff in einer Leitung
 
 430
-00:15:55,960 --> 00:15:57,500
+00:15:56,560 --> 00:15:58,100
 zum noch heißen Triebwerk.
 
 431
-00:15:57,740 --> 00:15:59,520
+00:15:58,340 --> 00:16:00,120
 In der Leitung steigt der Druck.
 
 432
-00:15:59,860 --> 00:16:02,180
+00:16:00,460 --> 00:16:02,780
 Fast eine Stunde lang sorgen sich die Leute
 
 433
-00:16:02,180 --> 00:16:03,820
+00:16:02,780 --> 00:16:04,420
 am Boden, was passiert.
 
 434
-00:16:04,200 --> 00:16:06,300
+00:16:04,800 --> 00:16:06,900
 Dann löst sich die Sperre von selbst.
 
 435
-00:16:08,133 --> 00:16:09,213
+00:16:08,733 --> 00:16:09,813
 Die Fähre steht.
 
 436
-00:16:09,453 --> 00:16:12,033
+00:16:10,053 --> 00:16:12,633
 Aber im Kontrollzentrum will jetzt jeder
 
 437
-00:16:12,033 --> 00:16:12,833
+00:16:12,633 --> 00:16:13,433
 wissen:
 
 438
-00:16:12,573 --> 00:16:14,353
+00:16:13,173 --> 00:16:14,953
 Was war mit dem Computer los?
 
 439
-00:16:15,400 --> 00:16:17,260
+00:16:16,000 --> 00:16:17,860
 Am Boden weiß es zunächst niemand.
 
 440
-00:16:17,660 --> 00:16:19,900
+00:16:18,260 --> 00:16:20,500
 Für die Computerspezialisten war dieser
 
 441
-00:16:19,900 --> 00:16:22,680
+00:16:20,500 --> 00:16:23,280
 Alarm etwas, das eigentlich gar nicht passieren
 
 442
-00:16:22,680 --> 00:16:23,480
+00:16:23,280 --> 00:16:24,080
 konnte.
 
 443
-00:16:23,380 --> 00:16:26,200
+00:16:23,980 --> 00:16:26,800
 Es dauert ungefähr einen Tag, bis die Antwort
 
 444
-00:16:26,200 --> 00:16:27,000
+00:16:26,800 --> 00:16:27,600
 kommt.
 
 445
-00:16:26,860 --> 00:16:29,160
+00:16:27,460 --> 00:16:29,760
 Sie kommt aus dem Labor, das den Computer
 
 446
-00:16:29,160 --> 00:16:29,960
+00:16:29,760 --> 00:16:30,560
 gebaut hat:
 
 447
-00:16:30,180 --> 00:16:32,160
+00:16:30,780 --> 00:16:32,760
 Dort finden die Hardware-Ingenieure den
 
 448
-00:16:32,160 --> 00:16:32,960
+00:16:32,760 --> 00:16:33,560
 Fehler.
 
 449
-00:16:33,433 --> 00:16:34,973
+00:16:34,033 --> 00:16:35,573
 Die Ursache ist ein Schalter.
 
 450
-00:16:35,293 --> 00:16:37,413
+00:16:35,893 --> 00:16:38,013
 Das Rendezvous-Radar der Mondfähre braucht
 
 451
-00:16:37,413 --> 00:16:39,293
+00:16:38,013 --> 00:16:39,893
 man eigentlich erst für den Rückflug zum
 
 452
-00:16:39,293 --> 00:16:40,093
+00:16:39,893 --> 00:16:40,693
 Mutterschiff.
 
 453
-00:16:40,113 --> 00:16:42,373
+00:16:40,713 --> 00:16:42,973
 Laut Checkliste steht sein Schalter beim
 
 454
-00:16:42,373 --> 00:16:44,953
+00:16:42,973 --> 00:16:45,553
 Landeanflug aber nicht auf Computer, sondern
 
 455
-00:16:44,953 --> 00:16:46,193
+00:16:45,553 --> 00:16:46,793
 in einer anderen Stellung.
 
 456
-00:16:47,000 --> 00:16:49,260
+00:16:47,600 --> 00:16:49,860
 Und da liegt ein Fehler, der längst bekannt
 
 457
-00:16:49,260 --> 00:16:50,060
+00:16:49,860 --> 00:16:50,660
 war.
 
 458
-00:16:50,040 --> 00:16:52,540
+00:16:50,640 --> 00:16:53,140
 Radar und Computer werden mit Wechselstrom
 
 459
-00:16:52,540 --> 00:16:54,220
+00:16:53,140 --> 00:16:54,820
 von 800 Hertz versorgt.
 
 460
-00:16:54,500 --> 00:16:56,900
+00:16:55,100 --> 00:16:57,500
 Beide Quellen haben die gleiche Frequenz.
 
 461
-00:16:57,160 --> 00:16:59,540
+00:16:57,760 --> 00:17:00,140
 Aber niemand hat festgelegt, dass sie auch
 
 462
-00:16:59,540 --> 00:17:00,820
+00:17:00,140 --> 00:17:01,420
 im gleichen Takt schwingen.
 
 463
-00:17:01,700 --> 00:17:04,160
+00:17:02,300 --> 00:17:04,760
 Bei Apollo 11 laufen sie gegeneinander.
 
 464
-00:17:04,420 --> 00:17:07,200
+00:17:05,020 --> 00:17:07,800
 Für den Computer sieht es so aus, als würde
 
 465
-00:17:07,200 --> 00:17:09,660
+00:17:07,800 --> 00:17:10,260
 sich die Radarantenne ununterbrochen bewegen.
 
 466
-00:17:09,840 --> 00:17:13,280
+00:17:10,440 --> 00:17:13,880
 Er bekommt bis zu 6400 Zählimpulse pro
 
 467
-00:17:13,280 --> 00:17:14,860
+00:17:13,880 --> 00:17:15,460
 Sekunde – pro Achse.
 
 468
-00:17:15,140 --> 00:17:17,300
+00:17:15,740 --> 00:17:17,900
 Für eine Antenne, die stillsteht.
 
 469
-00:17:18,200 --> 00:17:21,140
+00:17:18,800 --> 00:17:21,740
 Das frisst etwa 13 Prozent seiner Rechenzeit.
 
 470
-00:17:21,320 --> 00:17:23,380
+00:17:21,920 --> 00:17:23,980
 Für Arbeit, die keiner braucht.
 
 471
-00:17:23,720 --> 00:17:26,800
+00:17:24,320 --> 00:17:27,400
 Und genau diese 13 Prozent fehlen, als
 
 472
-00:17:26,800 --> 00:17:29,160
+00:17:27,400 --> 00:17:29,760
 im Landeanflug alle Rechnungen gleichzeitig
 
 473
-00:17:29,160 --> 00:17:29,960
+00:17:29,760 --> 00:17:30,560
 laufen.
 
 474
-00:17:30,633 --> 00:17:32,053
+00:17:31,233 --> 00:17:32,653
 Das Bitterste daran:
 
 475
-00:17:32,353 --> 00:17:33,933
+00:17:32,953 --> 00:17:34,533
 Das Problem war bekannt.
 
 476
-00:17:34,233 --> 00:17:36,973
+00:17:34,833 --> 00:17:37,573
 Bei Tests der allerersten Mondfähre ist
 
 477
-00:17:36,973 --> 00:17:37,953
+00:17:37,573 --> 00:17:38,553
 es schon aufgefallen.
 
 478
-00:17:38,113 --> 00:17:39,713
+00:17:38,713 --> 00:17:40,313
 Man hat es dokumentiert.
 
 479
-00:17:40,233 --> 00:17:41,473
+00:17:40,833 --> 00:17:42,073
 Behoben hat es niemand.
 
 480
-00:17:42,500 --> 00:17:43,400
+00:17:43,100 --> 00:17:44,000
 Wer war schuld?
 
 481
-00:17:43,680 --> 00:17:46,400
+00:17:44,280 --> 00:17:47,000
 Nach dem Flug gab es Streit darüber, ob
 
 482
-00:17:46,400 --> 00:17:48,440
+00:17:47,000 --> 00:17:49,040
 die Crew den Schalter falsch gestellt hat.
 
 483
-00:17:48,780 --> 00:17:51,560
+00:17:49,380 --> 00:17:52,160
 Im Apollo-Journal der NASA, das die Landung
 
 484
-00:17:51,560 --> 00:17:53,600
+00:17:52,160 --> 00:17:54,200
 später Sekunde für Sekunde kommentiert,
 
 485
-00:17:53,900 --> 00:17:54,700
+00:17:54,500 --> 00:17:55,300
 steht es anders.
 
 486
-00:17:55,040 --> 00:17:57,440
+00:17:55,640 --> 00:17:58,040
 Die Crew wurde genau so ausgebildet.
 
 487
-00:17:57,620 --> 00:17:59,620
+00:17:58,220 --> 00:18:00,220
 Auf Grundlage falscher Informationen.
 
 488
-00:18:00,800 --> 00:18:02,680
+00:18:01,400 --> 00:18:03,280
 Und noch eine Geschichte hält sich bis
 
 489
-00:18:02,680 --> 00:18:03,480
+00:18:03,280 --> 00:18:04,080
 heute.
 
 490
-00:18:03,540 --> 00:18:05,880
+00:18:04,140 --> 00:18:06,480
 Eagle sei mit nur noch wenigen Sekunden
 
 491
-00:18:05,880 --> 00:18:07,080
+00:18:06,480 --> 00:18:07,680
 Treibstoff gelandet.
 
 492
-00:18:07,360 --> 00:18:08,720
+00:18:07,960 --> 00:18:09,320
 Das stimmt so nicht.
 
 493
-00:18:09,000 --> 00:18:11,620
+00:18:09,600 --> 00:18:12,220
 Die dreißig Sekunden, die Duke ansagt,
 
 494
-00:18:12,040 --> 00:18:14,840
+00:18:12,640 --> 00:18:15,440
 zählen bis zu jener Grenze, ab der Armstrong
 
 495
-00:18:14,840 --> 00:18:17,000
+00:18:15,440 --> 00:18:17,600
 noch zwanzig Sekunden zum Landen hätte.
 
 496
-00:18:17,260 --> 00:18:19,420
+00:18:17,860 --> 00:18:20,020
 Die Auswertung nach dem Flug ergab:
 
 497
-00:18:19,640 --> 00:18:22,820
+00:18:20,240 --> 00:18:23,420
 Rund 350 Kilogramm Treibstoff waren übrig.
 
 498
-00:18:23,180 --> 00:18:26,400
+00:18:23,780 --> 00:18:27,000
 Genug für etwa 45 Sekunden, die Reserve
 
 499
-00:18:26,400 --> 00:18:27,960
+00:18:27,000 --> 00:18:28,560
 für einen Abbruch eingerechnet.
 
 500
-00:18:28,680 --> 00:18:29,480
+00:18:29,280 --> 00:18:30,080
 Knapp.
 
 501
-00:18:29,120 --> 00:18:31,340
+00:18:29,720 --> 00:18:31,940
 Aber nicht so knapp, wie es oft erzählt
 
 502
-00:18:31,340 --> 00:18:32,140
+00:18:31,940 --> 00:18:32,740
 wird.
 
 503
-00:18:33,400 --> 00:18:34,840
+00:18:34,000 --> 00:18:35,440
 Bleibt die Frage nach dem Go.
 
 504
-00:18:35,200 --> 00:18:38,040
+00:18:35,800 --> 00:18:38,640
 Hat Steve Bales die erste Mondlandung im
 
 505
-00:18:38,040 --> 00:18:39,060
+00:18:38,640 --> 00:18:39,660
 Alleingang gerettet?
 
 506
-00:18:40,100 --> 00:18:41,960
+00:18:40,700 --> 00:18:42,560
 Er selbst hat das nie so erzählt.
 
 507
-00:18:42,240 --> 00:18:43,820
+00:18:42,840 --> 00:18:44,420
 Später sagt er über Garman:
 
 508
-00:18:44,340 --> 00:18:46,440
+00:18:44,940 --> 00:18:47,040
 „Ehrlich gesagt hat Jack, der diese Dinge
 
 509
-00:18:46,440 --> 00:18:49,260
+00:18:47,040 --> 00:18:49,860
 auswendig kannte, schon ‚Das ist okay‘
 
 510
-00:18:49,260 --> 00:18:51,520
+00:18:49,860 --> 00:18:52,120
 gesagt, bevor ich mich überhaupt erinnern
 
 511
-00:18:51,520 --> 00:18:53,980
+00:18:52,120 --> 00:18:54,580
 konnte, zu welcher Gruppe der Alarm gehört.“
 
 512
-00:18:55,000 --> 00:18:57,460
+00:18:55,600 --> 00:18:58,060
 Und auch die Übung mit dem falschen Abbruch
 
 513
-00:18:57,460 --> 00:18:59,160
+00:18:58,060 --> 00:18:59,760
 hat die Landung nicht allein gerettet.
 
 514
-00:18:59,520 --> 00:19:01,620
+00:19:00,120 --> 00:19:02,220
 Richard Koos, der Chef der Simulation,
 
 515
-00:19:02,120 --> 00:19:03,960
+00:19:02,720 --> 00:19:04,560
 hält es sogar für einen Irrtum, das zu
 
 516
-00:19:03,960 --> 00:19:04,760
+00:19:04,560 --> 00:19:05,360
 glauben.
 
 517
-00:19:04,660 --> 00:19:06,720
+00:19:05,260 --> 00:19:07,320
 Armstrong wäre auch so weitergeflogen,
 
 518
-00:19:06,980 --> 00:19:08,840
+00:19:07,580 --> 00:19:09,440
 weil die Fähre sich gut anfühlte.
 
 519
-00:19:09,140 --> 00:19:10,680
+00:19:09,740 --> 00:19:11,280
 Was die Übung gebracht hat:
 
 520
-00:19:10,920 --> 00:19:13,180
+00:19:11,520 --> 00:19:13,780
 Am Boden wusste man, was der Alarm bedeutet.
 
 521
-00:19:13,540 --> 00:19:16,520
+00:19:14,140 --> 00:19:17,120
 Und Crew und Kontrollzentrum redeten nicht
 
 522
-00:19:16,520 --> 00:19:17,400
+00:19:17,120 --> 00:19:18,000
 aneinander vorbei.
 
 523
-00:19:18,400 --> 00:19:21,220
+00:19:19,000 --> 00:19:21,820
 Die Verantwortung für das Go trug trotzdem
 
 524
-00:19:21,220 --> 00:19:22,020
+00:19:21,820 --> 00:19:22,620
 Bales.
 
 525
-00:19:21,940 --> 00:19:24,560
+00:19:22,540 --> 00:19:25,160
 Hätte er Abbruch gesagt, hätte die Kette
 
 526
-00:19:24,560 --> 00:19:25,920
+00:19:25,160 --> 00:19:26,520
 diesen Ruf weitergegeben.
 
 527
-00:19:26,360 --> 00:19:28,140
+00:19:26,960 --> 00:19:28,740
 Garman meinte Jahrzehnte später:
 
 528
-00:19:28,680 --> 00:19:30,960
+00:19:29,280 --> 00:19:31,560
 Hätte Steve Abbruch gerufen, hätten sie
 
 529
-00:19:30,960 --> 00:19:32,540
+00:19:31,560 --> 00:19:33,140
 die Landung vielleicht abgebrochen.
 
 530
-00:19:32,800 --> 00:19:33,600
+00:19:33,400 --> 00:19:34,200
 Vielleicht.
 
 531
-00:19:33,660 --> 00:19:34,720
+00:19:34,260 --> 00:19:35,320
 Niemand weiß es.
 
 532
-00:19:35,600 --> 00:19:38,160
+00:19:36,200 --> 00:19:38,760
 Im Nebenraum lief an diesem Tag ein eigenes
 
 533
-00:19:38,160 --> 00:19:38,960
+00:19:38,760 --> 00:19:39,560
 Tonband mit.
 
 534
-00:19:39,100 --> 00:19:41,840
+00:19:39,700 --> 00:19:42,440
 Ein Vorgesetzter, Lynn Dunseith, hört es
 
 535
-00:19:41,840 --> 00:19:43,740
+00:19:42,440 --> 00:19:44,340
 sich nach der Landung an und sagt nur:
 
 536
-00:19:44,000 --> 00:19:44,900
+00:19:44,600 --> 00:19:45,500
 „Oh mein Gott.“
 
 537
-00:19:45,520 --> 00:19:48,060
+00:19:46,120 --> 00:19:48,660
 Garman glaubt, er wollte danach allen sagen,
 
 538
-00:19:48,340 --> 00:19:50,340
+00:19:48,940 --> 00:19:50,940
 dass das Go eine Teamleistung war.
 
 539
-00:19:52,300 --> 00:19:56,180
+00:19:52,900 --> 00:19:56,780
 13. August 1969, Los Angeles.
 
 540
-00:19:56,580 --> 00:19:59,260
+00:19:57,180 --> 00:19:59,860
 Ein Festessen für die Besatzung von Apollo
 
 541
-00:19:59,260 --> 00:20:02,660
+00:19:59,860 --> 00:20:03,260
 11. Präsident Richard Nixon verleiht Armstrong,
 
 542
-00:20:03,080 --> 00:20:05,680
+00:20:03,680 --> 00:20:06,280
 Aldrin und Collins die Freiheitsmedaille.
 
 543
-00:20:06,600 --> 00:20:08,820
+00:20:07,200 --> 00:20:09,420
 Dann holt er Steve Bales nach vorn, für
 
 544
-00:20:08,820 --> 00:20:10,620
+00:20:09,420 --> 00:20:11,220
 eine Auszeichnung an das ganze Team.
 
 545
-00:20:11,400 --> 00:20:13,960
+00:20:12,000 --> 00:20:14,560
 Stellvertretend, so Nixon, für 400.000
 
 546
-00:20:13,960 --> 00:20:14,760
+00:20:14,560 --> 00:20:15,360
 Menschen.
 
 547
-00:20:15,233 --> 00:20:18,353
+00:20:15,833 --> 00:20:18,953
 Nixon nennt ihn einen jungen Mann von 26
 
 548
-00:20:18,353 --> 00:20:19,153
+00:20:18,953 --> 00:20:19,753
 Jahren.
 
 549
-00:20:18,913 --> 00:20:20,933
+00:20:19,513 --> 00:20:21,533
 Und er sagt einen Satz über ihn.
 
 550
-00:20:21,113 --> 00:20:24,053
+00:20:21,713 --> 00:20:24,653
 Das sei der junge Mann, der „Go“ gesagt
 
 551
-00:20:24,053 --> 00:20:26,413
+00:20:24,653 --> 00:20:27,013
 hat – als die Computer verwirrt schienen
 
 552
-00:20:26,413 --> 00:20:29,753
+00:20:27,013 --> 00:20:30,353
 und er „Stopp“ oder „Warte“ hätte sagen
 
 553
-00:20:29,753 --> 00:20:30,553
+00:20:30,353 --> 00:20:31,153
 können.
 
 554
-00:20:31,600 --> 00:20:34,200
+00:20:32,200 --> 00:20:34,800
 Steve Bales bleibt bei der NASA und wird
 
 555
-00:20:34,200 --> 00:20:37,080
+00:20:34,800 --> 00:20:37,680
 später stellvertretender Leiter der Flugoperationen
 
 556
-00:20:37,080 --> 00:20:37,880
+00:20:37,680 --> 00:20:38,480
 in Houston.
 
 557
-00:20:38,260 --> 00:20:40,500
+00:20:38,860 --> 00:20:41,100
 Jack Garman steigt bei der NASA bis in
 
 558
-00:20:40,500 --> 00:20:41,640
+00:20:41,100 --> 00:20:42,240
 die Führungsebene auf.
 
 559
-00:20:42,120 --> 00:20:44,480
+00:20:42,720 --> 00:20:45,080
 Seine handgeschriebene Liste hat er aufgehoben.
 
 560
-00:20:45,200 --> 00:20:46,820
+00:20:45,800 --> 00:20:47,420
 2001 erzählt er:
 
 561
-00:20:47,240 --> 00:20:49,600
+00:20:47,840 --> 00:20:50,200
 Eine Kopie hat er noch immer, unter einer
 
 562
-00:20:49,600 --> 00:20:50,440
+00:20:50,200 --> 00:20:51,040
 Plastikfolie.
 
 563
-00:20:50,640 --> 00:20:54,100
+00:20:51,240 --> 00:20:54,700
 Er stirbt 2016, mit 72 Jahren.
 
 564
-00:20:54,100 --> 00:20:57,300
+00:20:54,700 --> 00:20:57,900
 Und Margaret Hamilton, deren Team die Software
 
 565
-00:20:57,300 --> 00:21:01,900
+00:20:57,900 --> 00:21:02,500
 gebaut hat, ist am 30. September 2026 gestorben,
 
 566
-00:21:02,040 --> 00:21:03,180
+00:21:02,640 --> 00:21:03,780
 mit 90 Jahren.
 
 567
-00:21:04,133 --> 00:21:06,153
+00:21:04,733 --> 00:21:06,753
 Wenn ihr das nächste Mal die Bilder von
 
 568
-00:21:06,153 --> 00:21:08,373
+00:21:06,753 --> 00:21:08,973
 Armstrongs ersten Schritten seht, dann
 
 569
-00:21:08,373 --> 00:21:10,313
+00:21:08,973 --> 00:21:10,913
 denkt an die zwölf Minuten davor.
 
 570
-00:21:10,573 --> 00:21:13,413
+00:21:11,173 --> 00:21:14,013
 An fünf Alarme, die an Bord niemand verstand.
 
 571
-00:21:13,773 --> 00:21:17,253
+00:21:14,373 --> 00:21:17,853
 An einen 26-Jährigen, der in einer Übung
 
 572
-00:21:17,253 --> 00:21:19,233
+00:21:17,853 --> 00:21:19,833
 kurz vorher falsch entschieden hatte.
 
 573
-00:21:19,233 --> 00:21:22,593
+00:21:19,833 --> 00:21:23,193
 Und an ein Blatt Papier, das dafür sorgte,
 
 574
-00:21:22,833 --> 00:21:24,613
+00:21:23,433 --> 00:21:25,213
 dass er es diesmal nicht tat.

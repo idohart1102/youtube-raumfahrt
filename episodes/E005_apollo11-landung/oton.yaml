@@ -34,7 +34,7 @@ o04:
   speaker_checked: ALSJ 102:42:19-102:42:25 (Aldrin „1201“, Armstrong „1201“, Duke „Roger. 1201 alarm. We're Go. Same type. We're Go.“)
 o05:
   src: F06
-  in: 371.2
+  in: 372.9
   dur: 3.0
   sub: „Sechzig Sekunden.“
   who: Charlie Duke · 1969
@@ -50,7 +50,7 @@ o06:
   speaker_checked: ALSJ 102:45:17 „40 feet, down 2 1/2. Picking up some dust.“
 o07:
   src: F06
-  in: 404.4
+  in: 411.4
   dur: 4.0
   sub: „Kontaktlicht.“
   who: Buzz Aldrin · 1969
@@ -58,8 +58,8 @@ o07:
   speaker_checked: ALSJ 102:45:40 „Contact Light.“
 o08:
   src: F06
-  in: 432.6
-  dur: 5.9
+  in: 432.0
+  dur: 6.5
   sub: „Houston, hier Basis Tranquility. Der Adler ist gelandet.“
   who: Neil Armstrong · 1969
   speaker_absent: "Funkverkehr Mondfähre/Houston, kein Film vom Sprecher in diesem Moment"
