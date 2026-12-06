@@ -35,7 +35,7 @@ Chấm theo từng cảnh, ĐẠT hoặc SỬA; không chấm điểm. Chỉ ti�
 |---|---|
 | Hình khớp lời, đúng lúc | 25 |
 | Âm thanh: nhạc dưới giọng, tắt đúng chỗ, SFX tiết chế, tiếng gốc rõ | 20 |
-| Chữ trên hình: tên chương (chỉ tên, không "KAPITEL"/số chương), thẻ, nhãn đúng luật, đọc được | 15 |
+| Chữ trên hình: tên chương (chỉ tên, không "KAPITEL"/số chương), thẻ, nhãn đúng luật (chỉ người/nơi/thời điểm, chỉ lần đầu, không nhãn loại hình, hình đứng thay không nhãn, tối đa 1 dấu FALSCH / X đỏ), đọc được | 15 |
 | Chuyển động, điểm cắt, không rác tư liệu | 15 |
 | Đúng thời đại, đúng vật | 15 |
 | Giọng đọc đúng | 10 |

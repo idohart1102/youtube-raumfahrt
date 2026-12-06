@@ -1,5 +1,5 @@
 # Quy tắc thẻ trên hình
-Sếp duyệt ngày 2026-12-03. Sửa ngày 2026-12-04 (Sếp duyệt): ngân sách theo nhóm độ dài 15-30 phút, mật độ theo chương, nhãn ảnh AI theo hiến pháp 4.5, font nhãn IBM Plex. Sửa ngày 2026-12-05 (Sếp duyệt): mã màu theo bộ áo của kênh, nghĩa của màu giữ chung. Sửa ngày 2026-12-05 (Sếp chốt): từ E002 bỏ nhãn "KI-Illustration", không nhãn nào báo AI trên hình; bỏ cả nhãn "Symbolbild". Sửa ngày 2026-12-06 (MrBeast ghi theo quyết định Sếp, từ E003): chữ trong minh họa không tính ngân sách thẻ (tối đa 4 nhãn, 8 chữ mỗi khối); không chữ nguồn, credit, giấy phép trên hình; bỏ màn hình ghi nguồn. Sửa ngày 2026-12-06 (Sếp chốt, hiệu lực ngay): tên chương trên hình chỉ ghi tên chương, không chữ "KAPITEL" và không số chương.
+Sếp duyệt ngày 2026-12-03. Sửa ngày 2026-12-04 (Sếp duyệt): ngân sách theo nhóm độ dài 15-30 phút, mật độ theo chương, nhãn ảnh AI theo hiến pháp 4.5, font nhãn IBM Plex. Sửa ngày 2026-12-05 (Sếp duyệt): mã màu theo bộ áo của kênh, nghĩa của màu giữ chung. Sửa ngày 2026-12-05 (Sếp chốt): từ E002 bỏ nhãn "KI-Illustration", không nhãn nào báo AI trên hình; bỏ cả nhãn "Symbolbild". Sửa ngày 2026-12-06 (MrBeast ghi theo quyết định Sếp, từ E003): chữ trong minh họa không tính ngân sách thẻ (tối đa 4 nhãn, 8 chữ mỗi khối); không chữ nguồn, credit, giấy phép trên hình; bỏ màn hình ghi nguồn. Sửa ngày 2026-12-06 (Sếp chốt, hiệu lực ngay): tên chương trên hình chỉ ghi tên chương, không chữ "KAPITEL" và không số chương. Sửa ngày 2026-12-06 (Sếp chốt, hiệu lực ngay): thêm mục 6 nhãn kiểu phim tài liệu (không nhãn loại hình, không nhãn trên hình đứng thay, dấu FALSCH / X đỏ tối đa 1 mỗi tập, nhãn Mono chỉ lần đầu).
 
 Mặc định là **không đặt thẻ**. Một chi tiết phải tự giành được chỗ trên màn hình. Ghi nguồn không tính là thẻ (xem mục 5).
 
@@ -8,7 +8,7 @@ Mặc định là **không đặt thẻ**. Một chi tiết phải tự giành �
 2. **Người xem muốn nhớ và kể lại**: kiểu "Bạn có biết…?".
 3. **Nghe khó hình dung, nhìn mới thấy**: thay đổi hoặc so sánh, như nhịp tim 103 → 240, nhiệt độ lên quá 40 °C.
 4. **Điểm lật hoặc mốc chính** của câu chuyện.
-5. **Định vị người, nơi, thời điểm quan trọng**, chỉ ở lần đầu nhắc tới.
+5. **Định vị người, nơi, thời điểm quan trọng**, chỉ ở lần đầu nhắc tới (nhãn Mono cũng vậy, mục 6).
 
 ## 2. Hạng thẻ
 - **Hạng A**: thẻ lớn, có chuyển động hoặc đồ họa, cho chi tiết đắt nhất.
@@ -49,7 +49,16 @@ Mặc định là **không đặt thẻ**. Một chi tiết phải tự giành �
 - Từ E002 không có nhãn hay chữ nào báo AI trên hình (bỏ "KI-Illustration"; hiến pháp 4.8 Điều 3 mục 3, 9) (Sếp chốt 2026-12-05, từ E002; E001 giữ nguyên). Việc dùng AI luôn ghi trong mô tả video.
 - Từ E002 không có chữ "Symbolbild" trên hình (Sếp chốt 2026-12-05 sau khi xem E001; E001 giữ bản cũ). Cảnh dễ gây hiểu nhầm thì đổi hình đúng hơn, hoặc khai stand_in và giữ lời không khẳng định.
 
+## 6. Nhãn kiểu phim tài liệu (Sếp chốt 2026-12-06, hiệu lực ngay; áp từ E002 bản dựng lại, `plan_lint` bắt)
+Phim tài liệu truyền hình Đức (Terra X, ZDF History, ARTE) chỉ ghi người, nơi, thời điểm một lần rồi để hình tự nói. Nhãn lặp, nhãn giải thích loại hình, dấu đóng dày đặc là dấu hiệu kênh khuôn mẫu.
+1. **Không nhãn giải thích loại hình**: nhãn chỉ ghi người, nơi, thời điểm; không "Fernsehbild", "Testbild", "Aufnahme", "Luftaufnahme", "Foto", "Animation", "Visualisierung", "Simulation", "Rekonstruktion", "Zeichnung", "Trickkarte", "Modell".
+2. **Hình đứng thay không mang nhãn nào** (kể cả nhãn thời điểm/nơi chốn, tên sứ mệnh, vật hay năm khác). Lời ở cảnh đứng thay không chỉ thẳng vào hình ("hier sehen wir", "dieses Foto", "zu sehen ist") và không khẳng định hình là chính sự kiện (luật cứng 3). Cần nói rõ hình là gì thì đổi hình đúng hoặc dùng minh họa.
+3. **Dấu đóng kiểu FALSCH / X đỏ** (dấu X trên sa bàn, chữ FALSCH/✗ trong minh họa hay thẻ): giữ nhưng dùng rất ít, **tối đa 1 mỗi tập** (`config.yaml labels.stamp_max`), để cho cú lật lớn nhất.
+4. **Nhãn Mono người/nơi/thời điểm chỉ ở lần đầu** người hay nơi đó xuất hiện; không lặp cùng nhãn, không gắn lại tên người/nơi đã có nhãn (thẻ `place` tính chung). Ngày khác của cùng người/nơi mà thật cần thì chỉ ghi ngày, không lặp tên.
+5. **Tên dưới phụ đề tiếng gốc** (không tính ngân sách thẻ): tên người nói + ngày ("Tên · ngày", ≤ 36 ký tự, không tên phim) chỉ ở **khối phụ đề đầu tiên** của lời trích, và chỉ ở lời trích **quan trọng**: (1) lần đầu người đó nói; (2) lời trích then chốt của tập (đỉnh, cú lật) do Opus đánh dấu `edl.json` → `otons: {"<id>": {"speaker": true}}`, tối đa 3 mỗi tập; (3) người đó nói lại sau khi đã có người khác nói (tiếng gốc khác xen giữa) hoặc cách lần trước trên ~60 giây. Người đọc lời phim vô danh không ghi tên. Máy tự quyết (`timeline.who_plan`), `plan_lint` kiểm trần và id (Sếp chốt 2026-12-06, hiệu lực ngay).
+
 ## Ví dụ: video Laika 2:13 có 5 thẻ
+Bản thử trước luật mục 6: nay chỉ giữ một trong hai dấu (X đỏ hoặc FALSCH), chọn dấu cho cú lật.
 | Hồi | Thẻ |
 |---|---|
 | Mở đầu | LAIKA: "45 Jahre später" |

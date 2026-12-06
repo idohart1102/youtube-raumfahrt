@@ -1,4 +1,4 @@
-// Logo góc màn hình (bug) của kênh. Sếp chốt 2026-12-06: mọi tập từ E002 có logo R 3 màu góc phải trên, đậm 85%.
+// Logo góc màn hình (bug) của kênh. Sếp chốt 2026-12-06: mọi tập từ E002 có logo R 3 màu góc phải trên, đậm 80% (Sếp đổi từ 85%, 2026-12-06).
 // Thông số ảnh, cỡ, lề, độ đậm nằm ở bộ áo (skins.ts, ô logo); bộ áo không có logo thì không vẽ.
 // Sếp sửa 2026-12-06: logo hiện LIÊN TỤC từ khung đầu tới khung cuối (hook, tên chương, lời trích, màn nguồn, end screen),
 // không ẩn, không mờ vào/ra, không động. Phần tử nào đụng góc phải trên thì dời phần tử đó, không dời logo.

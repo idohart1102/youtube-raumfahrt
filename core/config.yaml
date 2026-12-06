@@ -21,7 +21,7 @@ v3:            # luồng v3 (docs/decisions.md 2026-12-06; research/pipeline-v3-
   depth_before: 120         # có >= 1 sa bàn/minh họa có chiều sâu bắt đầu trước giây này
   depth_dur: [6, 15]        # độ dài cảnh sa bàn mở đầu
   stand_in_warn: 0.20       # trần đứng thay (thời lượng tư liệu): cảnh báo tới khi MrBeast chốt thành lỗi
-  stand_in_error: false
+  stand_in_error: true      # rà "khuôn mẫu" 2026-12-06 (Fable 5.2 SỬA M9, MrBeast quyết): E002 lặp một hoạt hình ~30 cảnh
   hook_top: 1               # cảnh mở (cảnh 1) là hạng 1 của qa/hook_rank.json: hình ấn tượng nhất, có tính hook nhất (Sếp chốt 2026-12-06)
   hook_reuse_max: 1         # hình mở dùng lại ở cao trào, ngoài trần reuse_ok (MrBeast chọn 2026-12-06)
   reuse_ok_max: 3           # trần tạm, chốt sau nghiệm thu trên nguồn E002
@@ -66,6 +66,30 @@ pace:
   short_run_max: 3          # không quá 3 cảnh ngắn liền nhau, trừ đoạn dựng nhanh có chủ ý: mọi cảnh trong chuỗi ghi montage_ok: "<lý do>"
   hook_cut: [5.0, 8.0]      # lần chuyển cảnh đầu (cảnh mở kết thúc) nằm trong giây 5-8
 
+# nhãn trên hình kiểu phim tài liệu (Sếp chốt 2026-12-06, hiệu lực ngay; áp từ E002 bản dựng lại, cùng mốc với pace):
+# không nhãn giải thích loại hình, không nhãn trên hình đứng thay, lời ở cảnh đứng thay không chỉ vào hình,
+# dấu FALSCH / X đỏ tối đa stamp_max mỗi tập, nhãn Mono (người/nơi/thời điểm) chỉ ở lần đầu (plan_lint.label_checks).
+labels:
+  from: 2
+  stamp_max: 1
+
+# hình kiểu phim tài liệu (rà "khuôn mẫu / kênh AI" trên E002, Fable 5.2 vòng 1 SỬA, 2026-12-06; research/ra-khuon-mau-2026-12-06.md).
+# Bộ dựng (Remotion) áp cho mọi tập render bằng core mới; máy kiểm (plan_lint.doc_look_checks) áp từ tập 'from'.
+doc_look:
+  from: 3
+  modern_from: 1990         # nguồn từ năm này hoặc khai simulation: không lọc màu, viền tối, hạt phim
+  who_max: 36               # tên người nói dưới phụ đề tiếng gốc: "Tên · ngày", không tên phim
+  who_return_gap: 60        # người nói quay lại sau hơn 60 s (hoặc sau người khác) thì hiện lại tên (Sếp chốt 2026-12-06)
+  key_oton_max: 3           # lời trích then chốt edl.json otons.<id>.speaker: true, tối đa mỗi tập (Sếp chốt 2026-12-06)
+  speaker_open: 3.0         # giây đầu khối tiếng gốc của người có tên phải là hình người đó (cảnh khai speaker_shot: true)
+  push_min: 6.0             # clip đẩy chậm (push) chỉ cho cảnh từ 6 s
+  push_share_max: 0.20      # tối đa 1/5 số clip có push
+  doc_focus_scale: 2.2      # cảnh tài liệu phải đẩy vào dòng được kể, phóng từ 2,2
+  doc_focus_within: 1.5     # bắt đầu đẩy trong 1,5 s đầu cảnh
+  doc_per_chapter_max: 2
+  stand_in_src_max: 0.08    # một nguồn đứng thay tối đa 8% thời lượng tư liệu
+  stand_in_run_max: 3       # tối đa 3 cảnh đứng thay liền nhau cùng nguồn
+
 # thumbnail Sếp chọn (luật tiêu đề/thumbnail v5.0, Sếp chốt 2026-12-06): đúng 2 phương án, trình Sếp, phần thumbnail chưa giao
 # kho tới khi Sếp chọn (status.py thumb-offer/thumb-choice, deliver.py thumb, prune.py mục 7). E001 đã đăng theo luật cũ.
 thumb_choice:
@@ -88,7 +112,7 @@ audio:
   target_lufs: -14
   true_peak: -1.5
 
-# logo góc phải trên (Sếp chốt 2026-12-06: mọi tập từ E002, R 3 màu, đậm 85%). Thông số ở bộ áo (skins.ts), lúc ẩn/hiện ở
+# logo góc phải trên (Sếp chốt 2026-12-06: mọi tập từ E002, R 3 màu, đậm 80%; Sếp đổi từ 85% cùng ngày). Thông số ở bộ áo (skins.ts), lúc ẩn/hiện ở
 # core/scripts/logo.py. false = tắt cả hệ; tắt một tập: status.yaml logo: false. E001 luôn tắt (logo.LOGO_FIRST).
 brand:
   logo: true

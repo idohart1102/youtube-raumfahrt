@@ -16,6 +16,7 @@ Người chấm là phiên mới, không làm ra nội dung đang chấm. Chỉ 
 2. **Sai vật** so với lời. Lời nói tàu A mà hình là tàu B, hoặc nói khoang chỉ huy mà hình là mô-đun Mặt Trăng.
    - Từ E002 không có nhãn "Symbolbild" trên hình. Hình đứng thay (đúng loại, khác vật hoặc năm) phải được khai `stand_in` (ảnh ghép ghi "hình đứng thay") và lời đoạn đó không khẳng định đó là chính sự kiện.
    - Hình sai vật hoặc sai năm mà không khai stand_in, hoặc lời khẳng định hình là chính sự kiện, là lỗi **nặng**. Thấy nhãn "Symbolbild" ở tập từ E002 cũng là lỗi.
+   - Hình đứng thay **không mang nhãn nào** (kể cả nhãn thời điểm/nơi, tên sứ mệnh khác); nhãn chỉ ghi người/nơi/thời điểm, chỉ lần đầu, không giải thích loại hình (Sếp chốt 2026-12-06; `card-rules.md` mục 6).
 3. **Ảnh AI**:
    - Từ E002 **không có nhãn báo AI** trên hình: thấy nhãn "KI-Illustration" hay chữ báo AI là lỗi (E001 giữ nhãn cũ). Ảnh khai "illustration" mà trông như ảnh chụp vẫn ghi lại để người đăng bật ô nhãn YouTube.
    - So với ảnh tham chiếu: sai hình dạng, sai số lượng, bịa chi tiết.
@@ -25,13 +26,14 @@ Người chấm là phiên mới, không làm ra nội dung đang chấm. Chỉ 
 4. **Rác trong tư liệu**:
    - Khung nhiễu băng VHS, bảng đo phim (test pattern, color bars), đếm ngược đầu phim.
    - Chữ hoặc logo của đài truyền hình, watermark, khung đen, đoạn đứng hình.
-   - **Logo R của chính kênh** ở góc phải trên (từ E002) là đúng luật, không phải lỗi. Logo phải có mặt ở MỌI khung từ giây đầu tới giây cuối, kể cả tên chương, lời trích, màn nguồn, end screen (Sếp sửa 2026-12-06; riêng E002 bản trong kho theo luật cũ). Lỗi khi thiếu logo, hoặc chữ đồ họa hay chữ tư liệu nằm dưới logo.
+   - **Logo R của chính kênh** ở góc phải trên (từ E002) là đúng luật, không phải lỗi. Logo (đậm 80%, Sếp đổi từ 85% ngày 2026-12-06) phải có mặt ở MỌI khung từ giây đầu tới giây cuối, kể cả tên chương, lời trích, màn nguồn, end screen (Sếp sửa 2026-12-06; riêng E002 bản trong kho theo luật cũ). Lỗi khi thiếu logo, hoặc chữ đồ họa hay chữ tư liệu nằm dưới logo.
    - Viền đen 4:3 chưa cắt, hình bị kéo méo.
 5. **Điểm cắt**: hai cảnh kề nhau gần như trùng hình; nhảy hình khó chịu; cùng một đoạn tư liệu dùng lại.
 6. **Cái chết**: không phô xác, không phô cận cảnh vụ nổ có người trong tàu. Thảm họa chỉ được kể bằng toàn cảnh xa, phòng điều khiển, người thân, tài liệu.
 7. **Sa bàn** (loại `sabaan`): vật thể đất sét trắng trên nền tối có lưới là minh họa theo luật kênh (sổ tay B.3). Không cần nhãn, không bắt nó giống ảnh thật. Chỉ kiểm hình dạng có đúng điều lời đang giải thích không (ví dụ hộp vuông và lỗ tròn).
 8. **Ngày, không chỉ năm**: tư liệu quay ngày khác với ngày lời đang kể (ví dụ phim ngày 17 dùng cho sự kiện ngày 13) thì phải có nhãn thời điểm.
 9. **Thumbnail** không cần nhãn AI (luật kênh), nhưng vẫn phải đúng thời đại và đúng vật.
+10. **Dấu hiệu khuôn mẫu** (rà E002 2026-12-06, Fable 5.2): (a) bảng chữ hay tiêu đề tiếng nước ngoài của phim nguồn chiếm hơn 15% khung là lỗi nhẹ (cắt tránh hoặc `anchor`), trừ ≤ 2 giây khi lời kể đúng chữ đó; chữ giao diện nhỏ ở mép thì phóng cắt; (b) đếm dấu X đỏ / FALSCH trên ảnh ghép cả tập: quá 1 là lỗi; (c) 60 giây đầu và cảnh nền tên chương phải nhận ra chủ thể (không phải vệt sáng nhòe, nền trắng trơn); cảnh nhòe nơi khác tối đa 4 giây; (d) dải đen dọc mép hình còn sót là lỗi nhẹ.
 
 ## Kịch bản
 Người chấm: Neon High. Máy đã kiểm khuôn câu cấm, xưng "Sie", đơn vị ở `qa/script_check.md`. Từ E002 lời đọc **không** được có câu nào báo AI (giọng tổng hợp, ảnh AI; Sếp chốt 2026-12-05); thấy câu đó thì ghi lỗi. Người chấm soi phần máy không thẩm được:
@@ -61,7 +63,7 @@ Người chấm: Neon High. Xem hình, nghe tiếng đã trộn:
 - **Hình khớp lời**: hình đổi đúng lúc lời nhắc tới. Thẻ hiện đúng lúc từ khóa và không chép lại lời đọc.
 - **Âm thanh**:
   - Nhạc dưới giọng, không lấn. Nhạc tắt trước cú lật và khi có tiếng gốc.
-  - SFX tiết chế, không "màu trailer". Tiếng gốc rõ, phụ đề tiếng Đức đúng người nói.
+  - SFX tiết chế, không "màu trailer". Tiếng gốc rõ, phụ đề tiếng Đức đúng người nói. Phụ đề tối đa 2 dòng, không ngoặc kép; tên người nói + ngày chỉ ở khối đầu của lời trích đầu tiên của người đó, lời trích then chốt (tối đa 3) và khi người đó nói lại sau người khác hoặc sau ~60 s (Sếp chốt 2026-12-06). Tên lặp ở mọi khối, hoặc thiếu tên khi người nói quay lại, là lỗi nhẹ.
 - **Hình ảnh**: chuyển động mượt, không giật ở mối nối cảnh. Nhãn đúng chỗ, chữ đọc được trên điện thoại.
 - **Nhịp**: chỗ chùng, chỗ muốn tua (ghi mốc giây).
 - **Cuối video**: 15-20 giây trống cho màn hình kết. Từ E003 không có màn hình nguồn và không chữ nguồn, credit, giấy phép nào trên hình (lỗi nếu có).
@@ -80,7 +82,7 @@ Cập nhật từ `docs/error-log.md` sau mỗi tập.
 10. Tên tiếng Anh bị Đức hóa ("Haise" thành "Heise"); tên đọc không nhất quán giữa hai lần.
 11. "21:07 Uhr", "321.000", "13. April" bị đọc kiểu Anh hoặc Whisper tách số.
 12. Hình tàu hoặc thiết bị đúng loại nhưng sai sứ mệnh hay sai năm mà chưa khai stand_in, hoặc lời khẳng định đó là chính sự kiện.
-13. Ảnh chụp sau sự kiện dùng cho lúc sự kiện mà không có nhãn thời điểm.
+13. Ảnh chụp sau sự kiện dùng cho lúc sự kiện mà không có nhãn thời điểm. Ngược lại (Sếp chốt 2026-12-06, hiệu lực ngay): nhãn lặp lại người/nơi đã có nhãn; nhãn giải thích loại hình ("Fernsehbild", "Aufnahme", "Animation"…); nhãn trên hình đứng thay; lời ở cảnh đứng thay chỉ thẳng vào hình ("hier sehen wir"); quá 1 dấu FALSCH / X đỏ trong tập.
 14. Ảnh AI phi hành gia mất mũ, sai bộ đồ, sai số người trong khoang.
 15. Từ E002: còn nhãn "KI-Illustration" hoặc câu, chữ báo AI trong video.
 16. Cùng một đoạn tư liệu dùng hai lần trong tập.

@@ -10,17 +10,21 @@ import {Illus} from './Illus';
 
 type P = {scene: Scene; d: number};
 
+// Tư liệu chạy thẳng như phim tài liệu (rà "khuôn mẫu" 2026-12-06, Fable 5.2 SỬA M4): đứng yên ở 1,03 (đủ cắt mép);
+// đẩy chậm 1,03 → 1,06 chỉ khi cảnh khai push (plan_lint: cảnh ≥ 6 s, tối đa 1/5 số clip). Viền tối nhẹ (CLIP_VIG).
+// Hình hiện đại/mô phỏng (scene.modern): không lọc màu, không viền tối (M5).
+const CLIP_VIG = {k: 0.25, inner: 65};
 const Clip: React.FC<P> = ({scene, d}) => {
   const frame = useCurrentFrame();
-  const sc = interpolate(frame, [0, Math.max(1, d)], [1.03, 1.07], clamp);
+  const sc = scene.push ? interpolate(frame, [0, Math.max(1, d)], [1.03, 1.06], clamp) : 1.03;
   return (
     <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
       <OffthreadVideo
         src={staticFile(scene.src!)}
         muted
-        style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${sc})`, filter: LOOK.clipFilter}}
+        style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${sc})`, filter: scene.modern ? undefined : LOOK.clipFilter}}
       />
-      <Vignette />
+      {scene.modern ? null : <Vignette {...CLIP_VIG} />}
     </AbsoluteFill>
   );
 };
@@ -49,9 +53,9 @@ const Still: React.FC<P> = ({scene, d}) => {
       <Img
         src={staticFile(scene.src!)}
         style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: scene.anchor ? `${scene.anchor.x * 100}% ${scene.anchor.y * 100}%` : '50% 50%',
-          transform: `scale(${s}) translateX(${x}%)`, filter: LOOK.stillFilter}}
+          transform: `scale(${s}) translateX(${x}%)`, filter: scene.modern ? undefined : LOOK.stillFilter}}
       />
-      <Vignette />
+      {scene.modern ? null : <Vignette {...CLIP_VIG} />}
     </AbsoluteFill>
   );
 };
@@ -86,7 +90,7 @@ const Doc: React.FC<P & {startFrame: number}> = ({scene, d, startFrame}) => {
             background: '#f2efe6',
             padding: 24,
             boxShadow: '0 20px 60px rgba(0,0,0,0.6)',
-            filter: 'contrast(1.05) sepia(0.12)',
+            filter: 'contrast(1.05)', // bỏ sepia giả (M7)
           }}
         />
       </AbsoluteFill>
