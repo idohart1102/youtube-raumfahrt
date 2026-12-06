@@ -447,3 +447,6 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T16:16:43 thumbnail PA1: thay P1b-1450km.jpg (mép dọc cứng giữa nền đen và quả cầu lửa, Sếp nhận xét 2026-12-06) bằng P1c-1450km.jpg (cùng chữ, nhãn, nguồn F01 giây 420,8; nền trải toàn khung, lớp tối chuyển mượt); P1b chuyển sang thumb-nhap/ với rejected
 - 2026-12-06T16:20:34 thumbnail: trình Sếp 2 phương án (P1 P1c-1450km.jpg vidIQ 87, khuyên; P2 PA2n-maunaloa-hiro.jpg vidIQ 80); chờ Sếp chọn, thumbnail chưa giao kho
 - 2026-12-06T16:20:43 Drive kho: ghi đè E002_thumb_PA1-1450km-zu-sehen.jpg (bản cũ = P1b, mép dọc cứng) bằng P1c-1450km.jpg (lớp tối chuyển mượt; vidIQ 87, GPT ĐẠT, Carbon 91); giữ tên file; PA2 giữ nguyên
+- 2026-12-06T16:24:57 upgrade-core c4a6f879378d → 620b56e19f58: MrBeast quyết 2026-12-06: E002 đã giao kho, ghim core; các sửa core sau đó (86eba1f, 15334f4, 4ade370) chỉ áp từ E003. Ghim bằng nhánh ep/E002-starfish-prime-1962, core/ = 9e074f8 (bản render kho)
+- 2026-12-06T16:25:05 chốt khi Sếp chưa chọn thumbnail: phần thumbnail chưa giao kho tới khi Sếp chọn (status.py thumb-choice)
+- 2026-12-06T16:25:05 Opus chốt: đủ cổng, Điều 9 đạt, khóa bản cuối 7e12a6fd2ec1c424

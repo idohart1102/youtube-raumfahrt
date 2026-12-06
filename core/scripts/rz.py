@@ -74,12 +74,6 @@ def symbolbild_legacy(ep: Path) -> bool:
     return ai_label_legacy(ep)
 
 
-def labels3(ep: Path) -> bool:
-    """True từ E003 (config captions.from; Sếp chốt 2026-12-06): chú thích hình khó hiểu kiểu phim tài liệu (một dòng góc dưới trái,
-    hiện ~3,5 s đầu cảnh), người nói vô danh ghi vai trò + nguồn + năm, dòng tên người nói to và rõ hơn. E001-E002 giữ nguyên."""
-    return ep_num(ep) >= int((CFG.get('captions') or {}).get('from', 10 ** 6))
-
-
 def ep_num(ep: Path) -> int:
     m = re.match(r'E(\d{3})', Path(ep).name)
     return int(m.group(1)) if m else 0
@@ -467,55 +461,6 @@ def ep_lock(ep: Path):
         finally:
             held[key] = 0
             fcntl.flock(f, fcntl.LOCK_UN)
-
-
-FLOOR_KEYS = ('video_min_total', 'video_min_first6', 'video_min_window')
-FLOOR_MIN = 0.5            # không tập nào được đặt sàn tư liệu thật dưới mức này
-FLOOR_AUTH = 'Sếp quyết'   # sàn là luật của Sếp: ô floor_override chỉ có hiệu lực khi `by` ghi đúng quyết định của Sếp
-
-
-def floor_problem(ov) -> str:
-    """Lý do ô floor_override (status.yaml) không hợp lệ, hoặc '' nếu hợp lệ."""
-    if not isinstance(ov, dict):
-        return 'floor_override phải là bảng {video_min_total, video_min_first6, video_min_window, by}'
-    if FLOOR_AUTH not in str(ov.get('by') or ''):
-        return f'floor_override thiếu "{FLOOR_AUTH}" trong `by`: sàn tư liệu thật chỉ Sếp hạ được'
-    vals = {k: ov[k] for k in FLOOR_KEYS if ov.get(k) is not None}
-    if not vals:
-        return 'floor_override không có sàn nào (video_min_total / video_min_first6 / video_min_window)'
-    for k, v in vals.items():
-        if isinstance(v, bool) or not isinstance(v, (int, float)) or not FLOOR_MIN <= float(v) <= 1:
-            return f'floor_override.{k} = {v!r}: phải là số từ {FLOOR_MIN} tới 1'
-    bad = set(ov) - set(FLOOR_KEYS) - {'by', 'set'}
-    return f'floor_override có ô lạ: {", ".join(sorted(bad))}' if bad else ''
-
-
-def floors(ep: Path, who: str = '') -> dict:
-    """Sàn tư liệu thật hiệu lực của tập (luật cứng 1): config v3.video_min_*, đè bằng ô floor_override của status.yaml nếu có và
-    hợp lệ (Sếp quyết riêng tập, vd E005 Apollo 11 >65%, Sếp quyết 2026-12-06). Trả {video_min_total, video_min_first6,
-    video_min_window, by}; `by` rỗng khi dùng sàn chung. Có `who` (tên script) thì khi dùng sàn riêng in một dòng và ghi log tập
-    (mỗi bộ sàn ghi một lần). Ô không hợp lệ thì bỏ qua, in cảnh báo, giữ sàn chung."""
-    K = CFG.get('v3', {})
-    out = {k: float(K[k]) for k in FLOOR_KEYS}
-    out['by'] = ''
-    ov = status(ep).get('floor_override') if (Path(ep) / 'status.yaml').exists() else None
-    if not ov:
-        return out
-    bad = floor_problem(ov)
-    if bad:
-        print(f'CẢNH BÁO {code_of(ep)}: {bad}; dùng sàn chung (status.py floor <mã> ... --reason "Sếp quyết ...")', file=sys.stderr)
-        return out
-    out.update({k: float(ov[k]) for k in FLOOR_KEYS if ov.get(k) is not None})
-    out['by'] = str(ov['by'])
-    if who:
-        line = (f'sàn tư liệu thật riêng của tập ({who}): cả tập {out["video_min_total"]:.0%}, 6 phút đầu '
-                f'{out["video_min_first6"]:.0%}, mỗi đoạn 6 phút sau {out["video_min_window"]:.0%} (sàn chung '
-                f'{K["video_min_total"]:.0%}/{K["video_min_first6"]:.0%}/{K["video_min_window"]:.0%}); {out["by"]}')
-        print(line)
-        logp = Path(ep) / 'log.md'
-        if line not in (logp.read_text(encoding='utf-8') if logp.exists() else ''):
-            log(ep, line)
-    return out
 
 
 def v4(ep: Path) -> bool:

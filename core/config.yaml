@@ -90,21 +90,6 @@ doc_look:
   stand_in_src_max: 0.08    # một nguồn đứng thay tối đa 8% thời lượng tư liệu
   stand_in_run_max: 3       # tối đa 3 cảnh đứng thay liền nhau cùng nguồn
 
-# chú thích hình khó hiểu + vai trò người nói vô danh (Sếp chốt 2026-12-06, áp từ E003; E001-E002 giữ nguyên; card-rules mục 6.6-6.7).
-# Bộ dựng (episode.json labels3) và máy kiểm (plan_lint.caption_checks, doc_look_checks M1b) áp từ tập 'from'.
-captions:
-  from: 3
-  words_max: 10             # tối đa 10 chữ, không tính năm/số (Sếp sửa 2026-12-06, thay 6; "Photometer, Neuseeland 1962")
-  chars_max: 70             # Mono 32 px: 70 ký tự rộng ~1365 px, mép phải ~1493 < 1856 (khung 1920, lề 64): một dòng
-  show: 3.5                 # giây hiện ở đầu cảnh (mờ vào/ra), không suốt cảnh
-  fade: 0.5
-  scene_min: 2.5            # cảnh ngắn hơn: không kịp đọc, không chú thích
-  per_min: 3                # tối đa 3 chú thích trong mọi khung 60 s liên tiếp (Sếp chốt 2026-12-06, thay ~1/phút)
-  window: 60
-  gap_min: 10               # hai chú thích cách nhau ít nhất 10 s
-  hook_free: 8.0            # không chú thích trong 8 s đầu (hook, lần chuyển cảnh đầu giây 5-8)
-  role_who_max: 44          # "Sprecher, US-Militärfilm · 1962": vai trò + nguồn + năm
-
 # thumbnail Sếp chọn (luật tiêu đề/thumbnail v5.0, Sếp chốt 2026-12-06): đúng 2 phương án, trình Sếp, phần thumbnail chưa giao
 # kho tới khi Sếp chọn (status.py thumb-offer/thumb-choice, deliver.py thumb, prune.py mục 7). E001 đã đăng theo luật cũ.
 thumb_choice:

@@ -66,7 +66,7 @@ export type Scene = {
   anchor?: {x: number; y: number}; // ảnh tĩnh: phần ảnh giữ lại khi phủ kín khung (0..1, mặc định giữa); plan_lint gợi ý để không cắt mặt
   focus?: {at: number; x: number; y: number; scale: number}; // doc: đẩy vào một điểm lúc 'at'
   label?: LabelKind; // 'symbolbild' = "Symbolbild" góc dưới trái, CHỈ vẽ khi Episode.legacySymbolbild (E001); 'ki' = "KI-Illustration" góc trên phải, CHỈ vẽ khi Episode.legacyAiLabel (E001)
-  caption?: string; // nhãn người/nơi/thời điểm nhỏ góc dưới trái. Từ E003 (Episode.labels3): chú thích hình khó hiểu một dòng, ví dụ "Radarstation Andover, Maine", hiện captionShow giây đầu cảnh
+  caption?: string; // nhãn thời điểm/nguồn nhỏ góc dưới trái, ví dụ "Foto: 17. April 1970"
   sabaan?: {items: SabaanItem[]; marks?: SabaanMark[]};
   illus?: Illus; // kind 'illus' (components/Illus.tsx)
   fadeIn?: number; // giây, mặc định 0 (cắt thẳng)
@@ -87,9 +87,6 @@ export type Episode = {
   duration: number; // giây
   legacySymbolbild?: boolean; // true chỉ ở E001; từ E002 không có nhãn Symbolbild hay nhãn ảnh minh họa trên hình
   legacyAiLabel?: boolean; // true chỉ ở E001 (luật cũ); từ E002 không nhãn báo AI trên hình (hiến pháp 4.8 Điều 3 mục 9)
-  labels3?: boolean; // từ E003 (Sếp chốt 2026-12-06): chú thích một dòng không hộp, mờ vào/ra ở đầu cảnh; dòng tên người nói to, tương phản rõ
-  captionShow?: number; // giây chú thích hiện ở đầu cảnh (config captions.show, 3,5)
-  captionFade?: number; // giây mờ vào/ra (config captions.fade, 0,5)
   scenes: Scene[];
   chapters: Chapter[];
   otons: OTon[];
