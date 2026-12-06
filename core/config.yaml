@@ -94,8 +94,8 @@ doc_look:
 # Bộ dựng (episode.json labels3) và máy kiểm (plan_lint.caption_checks, doc_look_checks M1b) áp từ tập 'from'.
 captions:
   from: 3
-  words_max: 6              # một dòng ngắn: tối đa 6 chữ, không tính năm/số ("Photometer, Neuseeland 1962")
-  chars_max: 42
+  words_max: 10             # tối đa 10 chữ, không tính năm/số (Sếp sửa 2026-12-06, thay 6; "Photometer, Neuseeland 1962")
+  chars_max: 70             # Mono 32 px: 70 ký tự rộng ~1365 px, mép phải ~1493 < 1856 (khung 1920, lề 64): một dòng
   show: 3.5                 # giây hiện ở đầu cảnh (mờ vào/ra), không suốt cảnh
   fade: 0.5
   scene_min: 2.5            # cảnh ngắn hơn: không kịp đọc, không chú thích
