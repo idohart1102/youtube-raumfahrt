@@ -28,11 +28,11 @@
   "note": "Ảnh đánh bóng gương Perkin‑Elmer năm 1981 khớp lời. Khung mẫu có hai dải đen dọc và chưa thấy logo R."
  },
  "s056": {
-  "h0": "2205c14e0302",
+  "h0": "45fd3b5ef2ca",
   "by": "gpt-6.2-sol",
-  "page_sha": "96851905b5a0",
-  "ts": "2026-12-06T16:36:34",
-  "note": ""
+  "page_sha": "ed0423afba5c",
+  "ts": "2026-12-06T21:44:51",
+  "note": "Khung đầu chỉ có nền tối và logo R. Hai khung sau minh họa đúng gương Perkin-Elmer và gương dự phòng Kodak. [Hồ sơ gương Kodak của Smithsonian](https://airandspace.si.edu/collection-objects/mirror-primary-backup-hubble-space-telescope/nasm_A20010288000)"
  },
  "s071": {
   "h0": "5f536ecc49c9",
@@ -553,11 +553,11 @@
   "note": "Ba khung tiếp nối cú phóng, thấy tàu đang lên cao đúng lúc lời nêu STS-61."
  },
  "p079": {
-  "h0": "83e0bbf0eeb9",
+  "h0": "f38dc9d82dea",
   "by": "gpt-6.2-sol",
-  "page_sha": "34379c343775",
-  "ts": "2026-12-06T21:29:00",
-  "note": ""
+  "page_sha": "a8471be1de84",
+  "ts": "2026-12-06T21:35:40",
+  "note": "Cả ba khung cho thấy Hubble và có logo R ở góc phải trên. Tư liệu STS‑61 ngày bay thứ ba khớp với sự kiện Endeavour thu hồi Hubble ngày 4/12/1993. [Kho tư liệu NASA](https://svs.gsfc.nasa.gov/13082/)"
  },
  "p080": {
   "h0": "65434a21b11c",
@@ -917,11 +917,11 @@
   "note": "Khung đầu gần như trùng khung cuối s040, với Hubble và tay máy ở cùng vị trí trong bố cục."
  },
  "p038": {
-  "h0": "229feab083ea",
+  "h0": "fd2436fbf027",
   "by": "gpt-6.2-sol",
-  "page_sha": "defdcb5eefb6",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung tối, phần thiết bị lộ ra ít nên khó nhận ra gương hoặc công đoạn gia công."
+  "page_sha": "295af1da1ea4",
+  "ts": "2026-12-06T21:44:51",
+  "note": ""
  },
  "p039": {
   "h0": "7837f9a43c61",
@@ -931,18 +931,11 @@
   "note": "Khung ảnh kiểm tra gương còn dải đen dọc hai mép."
  },
  "p040": {
-  "h0": "ff96d606fa69",
+  "h0": "d2820d67ef98",
   "by": "gpt-6.2-sol",
-  "page_sha": "6f7659f6b5a3",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung đều cho thấy gương chính được tô nổi trong mô hình Hubble. Logo R khó thấy trên nền trắng."
- },
- "p041": {
-  "h0": "abee973a76dd",
-  "by": "gpt-6.2-sol",
-  "page_sha": "6f7659f6b5a3",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả bốn khung đều tối, khó nhận ra thiết bị khi lời giới thiệu bộ hiệu chỉnh quang học."
+  "page_sha": "295af1da1ea4",
+  "ts": "2026-12-06T21:44:51",
+  "note": "Cả ba khung khá tối, khó nhận ra thân Hubble. Bảng ghi năm sự kiện là 2026 trong khi lời nhắc mốc đánh bóng 1981."
  },
  "p042": {
   "h0": "6aef11410b56",
@@ -1295,11 +1288,11 @@
   "note": "Cận cảnh thao tác đã khai đứng thay. Khi nối với p046, cụm «falsch war» vẫn dễ bị gán cho bộ phận đang hiện trên hình."
  },
  "p048": {
-  "h0": "de04ece0fb7f",
+  "h0": "a2d6ff628a77",
   "by": "gpt-6.2-sol",
-  "page_sha": "69869e1ae611",
-  "ts": "2026-12-06T21:24:33",
-  "note": ""
+  "page_sha": "295af1da1ea4",
+  "ts": "2026-12-06T21:44:51",
+  "note": "Cả ba khung cho thấy người mặc đồ phi hành gia. Hình đứng thay đã khai hợp lệ nhưng liên hệ với các dấu hiệu cảnh báo còn yếu."
  },
  "p049": {
   "h0": "f53360158b86",
@@ -1490,18 +1483,25 @@
   "ts": "2026-12-06T21:09:43",
   "note": ""
  },
- "p149": {
-  "h0": "7ea0f7b4c4e4",
-  "by": "gpt-6.2-sol",
-  "page_sha": "d65a09c88f9b",
-  "ts": "2026-12-06T20:53:56",
-  "note": "Khung 3 có ba ô vuông lỗi font ngay trên ký hiệu thấu kính."
- },
  "p051": {
-  "h0": "258e04e17e0b",
+  "h0": "5a1151e20168",
   "by": "gpt-6.2-sol",
-  "page_sha": "11067a4a0d78",
-  "ts": "2026-12-06T21:26:31",
-  "note": "Cả ba khung khá tối, dầm tiền cảnh che phần lớn xưởng lắp ráp nên hình đứng thay gợi ý yếu về phép đo. Cảnh đã khai đứng thay và lời không chỉ vào thiết bị cụ thể trong hình."
+  "page_sha": "e4cdfd425f00",
+  "ts": "2026-12-06T21:48:36",
+  "note": "Ba khung cận lặp lại cùng mô hình và góc nhìn của p041."
+ },
+ "p149": {
+  "h0": "9cc9b9d3e549",
+  "by": "gpt-6.2-sol",
+  "page_sha": "e4cdfd425f00",
+  "ts": "2026-12-06T21:48:36",
+  "note": ""
+ },
+ "p041": {
+  "h0": "c9905b2dd177",
+  "by": "gpt-6.2-sol",
+  "page_sha": "753cfde9489b",
+  "ts": "2026-12-06T21:52:41",
+  "note": "Cả 4 khung của hình đứng thay còn nhãn “Space Telescope, Ausstellung 1983” ở góc dưới trái."
  }
 }

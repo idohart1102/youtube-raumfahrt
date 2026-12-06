@@ -435,3 +435,14 @@ F42:
   kind: image
   death_audio: false
   note: 'Ảnh thật tách nền (cách b) cho sơ đồ p036, Opus 2026-12-06, mặt nạ elip bằng PIL; kiểm mép bằng mắt trên nền #05080f: không viền trắng, không răng cưa'
+F27d:
+  file: media/raw/F27d-Hubble-mirror-turntable-dark.mp4
+  title: Hubble mirror turntable, dunkler Hintergrund (aus F27)
+  archive: NASA SVS
+  url: http://svs.gsfc.nasa.gov/vis/a010000/a015000/a015072/Hubble_Turntable_4k.mp4
+  license: Public Domain (NASA Goddard SVS 15072; Beleg https://svs.gsfc.nasa.gov/15072; Ton aus) – bearbeitet (Helligkeit invertiert, Hintergrund dunkel, 0-20 s)
+  credit: NASA Goddard
+  year: 2026
+  kind: video
+  death_audio: false
+  note: 'Opus 2026-12-06: bản dẫn xuất của F27 cho p040 (MrBeast: bỏ nền trắng chói), ffmpeg lutyuv đảo độ sáng'

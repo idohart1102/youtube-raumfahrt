@@ -1,4 +1,18 @@
 {
+ "p040": [
+  {
+   "end": "đầu",
+   "kind": "khung đen",
+   "t": 0.57,
+   "shift": 0.67
+  },
+  {
+   "end": "cuối",
+   "kind": "khung đen",
+   "t": 4.2,
+   "shift": -0.67
+  }
+ ],
  "p077": [
   {
    "end": "cuối",

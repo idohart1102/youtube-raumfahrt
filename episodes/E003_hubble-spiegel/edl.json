@@ -723,8 +723,9 @@
    "at": "ch02_1",
    "kind": "clip",
    "src": "F33",
-   "in": 577.2,
-   "year": 1981
+   "in": 570.2,
+   "year": 1981,
+   "stand_in": "Zeichnung des Weltraumteleskops, NASA-Film 1981"
   },
   {
    "id": "p039",
@@ -738,7 +739,7 @@
    "id": "p040",
    "at": "ch02_1:2,4",
    "kind": "clip",
-   "src": "F27",
+   "src": "F27d",
    "in": 8.1,
    "year": 2026,
    "stand_in": "Animation des Hubble-Hauptspiegels (NASA 2026), nicht die Aufnahme von 1981"
@@ -747,9 +748,11 @@
    "id": "p041",
    "at": "ch02_1:Um",
    "kind": "clip",
-   "src": "F33",
-   "in": 584.4,
-   "year": 1981
+   "src": "F40",
+   "in": 237.15,
+   "year": 1983,
+   "stand_in": "Modell der Teleskop-Optik, USIA 1983",
+   "caption": "Space Telescope, Ausstellung 1983"
   },
   {
    "id": "p042",
@@ -914,6 +917,42 @@
       "width": 3,
       "at": "ch02_2:Unterlegscheiben+0.4",
       "dur": 0.6
+     },
+     {
+      "tag": "text",
+      "x": 260,
+      "y": 470,
+      "text": "Laser",
+      "color": "red",
+      "size": 34,
+      "at": "ch02_2:Laser",
+      "dur": 0.5,
+      "anchor": "start",
+      "font": "mono"
+     },
+     {
+      "tag": "text",
+      "x": 575,
+      "y": 470,
+      "text": "Linse",
+      "color": "ice",
+      "size": 34,
+      "at": "ch02_2:Linse",
+      "dur": 0.5,
+      "anchor": "start",
+      "font": "mono"
+     },
+     {
+      "tag": "text",
+      "x": 510,
+      "y": 380,
+      "text": "Unterlegscheiben",
+      "color": "white",
+      "size": 34,
+      "at": "ch02_2:Unterlegscheiben",
+      "dur": 0.5,
+      "anchor": "middle",
+      "font": "mono"
      }
     ]
    },
@@ -941,9 +980,10 @@
    "id": "p048",
    "at": "ch02_3:falsch#2",
    "kind": "clip",
-   "src": "F41",
-   "in": 215.1,
-   "year": 1990
+   "src": "F40",
+   "in": 32.6,
+   "year": 1983,
+   "stand_in": "Reinraum 1983"
   },
   {
    "id": "p049",
@@ -966,19 +1006,10 @@
    "id": "p051",
    "at": "ch02_4:Doch",
    "kind": "clip",
-   "src": "F33",
-   "in": 591.5,
-   "year": 1981,
-   "stand_in": "Montagehalle 1981"
-  },
-  {
-   "id": "p052",
-   "at": "ch02_4:und",
-   "kind": "clip",
-   "src": "F33",
-   "in": 629.4,
-   "year": 1981,
-   "stand_in": "Montagehalle 1981"
+   "src": "F40",
+   "in": 229.9,
+   "year": 1983,
+   "stand_in": "Modell der Teleskop-Optik, USIA 1983"
   },
   {
    "id": "p053",
@@ -1002,8 +1033,9 @@
       "tilt": 5
      },
      "to": {
-      "s": 1.0,
-      "tilt": 2
+      "s": 1.18,
+      "tilt": 2,
+      "x": -120
      }
     },
     "items": [
@@ -1066,6 +1098,28 @@
       "dur": 0.6,
       "anchor": "middle",
       "font": "sans"
+     },
+     {
+      "tag": "text",
+      "x": 1360,
+      "y": 860,
+      "text": "heute: Smithsonian, Washington",
+      "color": "white",
+      "size": 40,
+      "at": "ch02_5:Museum",
+      "dur": 0.6,
+      "anchor": "middle",
+      "font": "mono"
+     },
+     {
+      "tag": "circle",
+      "x": 1360,
+      "y": 560,
+      "r": 170,
+      "color": "ice",
+      "width": 3,
+      "at": "ch02_5:Museum",
+      "dur": 0.8
      }
     ]
    },
@@ -2738,7 +2792,13 @@
   {
    "file": "mystery/space-ambient-event-horizon.mp3",
    "from": "ch02_1",
-   "to": "ch03_1"
+   "to": "ch03_1",
+   "mute": [
+    [
+     "ch02_3-1.1",
+     "ch02_3+0.1"
+    ]
+   ]
   },
   {
    "file": "mystery/space-ambient-aether.mp3",

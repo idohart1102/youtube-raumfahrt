@@ -433,3 +433,14 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T21:23:59 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261206-211932/audio.mp3 (2.4 MB): bản sao gửi người chấm (qc-chapter_ch01_20261206-211932); bản gốc còn
 - 2026-12-06T21:23:59 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261206-211932/video.mp4 (18.5 MB): bản sao gửi người chấm (qc-chapter_ch01_20261206-211932); bản gốc còn
 - 2026-12-06T21:23:59 prune.py: đã dọn 5 file, giải phóng 0.02 GB
+- 2026-12-06T21:35:10 gỡ cờ dừng (thêm 1 lượt cho chapter:ch02): MrBeast quyết 2026-12-06: ch02 lượt 3 79 điểm, 0 lỗi nặng; thêm 1 lượt cuối để sửa 7 lỗi nhẹ trong phiếu qc-chapter_ch02_v3 (cú máy tối F33, lặp p048/p050, p052 mấp máy miệng, nhãn sa bàn p149, nền trắng 3D, đồ hoạ đứng yên cuối chương, lặng nhạc trước câu rẽ)
+- 2026-12-06T21:36:09 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261206-213148/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch02_20261206-213148); bản gốc còn
+- 2026-12-06T21:36:09 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261206-213148/video.mp4 (8.6 MB): bản sao gửi người chấm (qc-chapter_ch02_20261206-213148); bản gốc còn
+- 2026-12-06T21:36:09 prune.py: đã dọn 2 file, giải phóng 0.01 GB
+- 2026-12-06T21:44:13 dọn media bị loại [chunk-cu] build/chunks/p052__final_e9640960c19a.mp4 (2.5 MB): cảnh p052 không còn trong kế hoạch
+- 2026-12-06T21:44:13 dọn media bị loại [clip-bo] build/public/clips/p052.json (0.0 MB): cảnh p052 không còn trong kế hoạch
+- 2026-12-06T21:44:13 dọn media bị loại [clip-bo] build/public/clips/p052.mp4 (1.8 MB): cảnh p052 không còn trong kế hoạch
+- 2026-12-06T21:44:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261206-213609/audio.mp3 (1.3 MB): bản sao gửi người chấm (qc-chapter_ch05_20261206-213609); bản gốc còn
+- 2026-12-06T21:44:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261206-213609/video.mp4 (10.9 MB): bản sao gửi người chấm (qc-chapter_ch05_20261206-213609); bản gốc còn
+- 2026-12-06T21:44:13 prune.py: đã dọn 5 file, giải phóng 0.02 GB
+- 2026-12-06 Opus: ch05 lượt 3 ĐẠT 96. ch02 lượt cuối (MrBeast cho, sửa 7 mục): p038 F33 570,2 tranh vẽ 1981; p040 F27d (F27 đảo sáng, nền tối); p041 F40 237,15 mô hình quang học 1983 + chú thích; p048 F40 32,6; p051 F40 229,9 (gộp p052); p149 thêm nhãn Laser/Linse/Unterlegscheiben (giữ hình); s056 thêm chữ Smithsonian + camera; nhạc ch02 lặng 1 s trước câu rẽ. Không dùng F39 cho gương Kodak vì F39 là gương Perkin-Elmer (sai vật). Chú thích p149 giữ 3,5 s (core cố định).

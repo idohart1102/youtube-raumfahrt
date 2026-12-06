@@ -1,5 +1,5 @@
 # Danh mục cảnh nguồn (E003)
-1041 cảnh, 35 cảnh dưới 2 s (dùng tiết chế: tối đa 3 cảnh ngắn liền nhau, trừ montage_ok).
+1048 cảnh, 36 cảnh dưới 2 s (dùng tiết chế: tối đa 3 cảnh ngắn liền nhau, trừ montage_ok).
 
 | Mã | Dài | Vật | Nơi | Người | Chữ trên hình | CL | Đẹp | Chuyển động | Hỏng |
 |---|---|---|---|---|---|---|---|---|---|
@@ -967,6 +967,8 @@ More Info (website): www.nasa.gov/kennedy | 3 | 3 |  |  |
 | F26@85.5 | 4.5 | Cận cảnh phần trên của hai mặt pin, với các miếng trắng hình chữ nhật hai bên góc ghép. | không rõ | không rõ |  | 4 | 7 | có |  |
 | F27@0.0 | 8.0 | Kính viễn vọng không gian dạng ống với hai tấm pin Mặt Trời, hiện qua nhiều góc. | Nền trắng xám. | không rõ |  | 4 | 8 | có |  |
 | F27@8.0 | 8.0 | Thân kính viễn vọng được làm mờ để làm nổi bật một đĩa tròn có quầng xanh. | Nền trắng xám. | không rõ |  | 3 | 7 | có |  |
+| F27d@0.0 | 8.0 | Kính viễn vọng thân trụ màu bạc, hai cánh pin mặt trời và nắp ống mở. | Nền đen. | không rõ |  | 5 | 8 | có |  |
+| F27d@8.0 | 8.0 | Kính viễn vọng hiện mờ, với một đĩa sáng trắng viền xanh ở thân ống. | Nền đen. | không rõ |  | 2 | 6 | có |  |
 | F28@0.0 | 8.0 | Thiết bị không gian thân góc cạnh, có ăng-ten chảo, hiện qua nhiều góc. | Nền trắng. | không rõ |  | 4 | 7 | có |  |
 | F28@8.0 | 8.0 | Thân thiết bị được làm mờ để làm nổi bật một đĩa đen viền đỏ. | Nền trắng. | không rõ |  | 3 | 8 | có |  |
 | F33@120.0 | 7.1 | Kính thiên văn không gian dạng ống, nắp tròn mở và hai tấm pin | Nền sao | không rõ |  | 3 | 8 | có | Chuyển sang cận cảnh ống kính ở khung cuối |
@@ -1166,6 +1168,11 @@ SPACE TELESCOPE
 | F40@23.4 | 4.6 | Vòng kim loại và khối trụ lớn nhìn từ trên cao | Sàn xưởng | không rõ |  | 3 | 7 | có |  |
 | F40@28.0 | 4.6 | Khối trụ lớn có nắp kim loại, hai người đi ngang chân trụ | Sàn xưởng | không rõ |  | 3 | 7 | có |  |
 | F40@32.5 | 7.5 | Hai người mặc bộ đồ trắng cồng kềnh, đội mũ kín, cạnh khoang mở | Cạnh một khoang thiết bị | không rõ |  | 3 | 8 | có |  |
+| F40@220.0 | 2.6 | Người đàn ông đeo kính, mặc áo vest sáng màu, đang nói. | Trước phông trưng bày hình kính thiên văn và thiết bị vũ trụ. | không rõ |  | 3 | 5 |  |  |
+| F40@222.6 | 7.3 | Mô hình kính thiên văn dạng khung trụ trên bệ trắng, từ góc chéo chuyển dần sang chính diện. | Khu trưng bày có các bảng ảnh vũ trụ. | không rõ | NASA Space Telescope ESA | 3 | 8 | có |  |
+| F40@229.8 | 7.3 | Cận cảnh trụ đen bên trong mô hình kính thiên văn. Khung hình mở rộng dần, lộ vành tròn và một phần đĩa sáng phía trên. |  | không rõ |  | 2 | 5 | có |  |
+| F40@237.1 | 7.3 | Miệng tròn của mô hình kính thiên văn, với đĩa sáng và các thanh đỡ. Khung hình mở rộng dần. | Trước phông trưng bày hình ảnh vũ trụ. | không rõ | A | 3 | 8 | có |  |
+| F40@244.4 | 1.4 | Khung hình đen. |  | không rõ |  | 1 | 1 |  | Cả ba khung đều đen. NGẮN |
 | F41@115.0 | 6.2 | Công thức viết tay trên nền tối, tiếp đến người thao tác với kính thiên văn | Bên trong vòm quan sát ở khung cuối | không rõ | "x′ = (x − vt)/√(1 − (v/c)²)
 t′ = (t − (v/c²)x)/√(1 − (v/c)²)
 E = mc²" | 3 | 4 |  | Mối nối sang cảnh kính thiên văn ở khung cuối |
