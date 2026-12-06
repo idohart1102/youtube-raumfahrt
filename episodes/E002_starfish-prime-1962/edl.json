@@ -6,19 +6,142 @@
    "id": "s001",
    "at": "ch00_1",
    "kind": "clip",
-   "src": "F02",
-   "in": 1007.0,
+   "src": "F01",
+   "in": 419.2,
    "year": 1962,
-   "stand_in": "Abendhimmel über dem Pazifik, Aufnahme 1962 (nicht Honolulu)"
+   "stand_in": "Feuerball eines Höhentests aus dem AEC-Film 'High Altitude Weapons Effects' (1962), Hook-Bild; Ton nennt nur Ort und Zeit, behauptet nicht, das Bild sei aus Honolulu"
   },
   {
    "id": "s002",
-   "at": "ch00_1:Auf",
-   "kind": "clip",
-   "src": "F02",
-   "in": 1014.6,
+   "at": "ch00_1:Kurz",
+   "kind": "illus",
    "year": 1962,
-   "stand_in": "Abendhimmel über dem Pazifik, Aufnahme 1962 (nicht Honolulu)"
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "path",
+      "d": "M355,275 a32,26 0 1,0 64,0 a32,26 0 1,0 -64,0",
+      "color": "#8fd3ff",
+      "fill": "#16324a",
+      "width": 3,
+      "at": "ch00_1:Kurz",
+      "dur": 0.9
+     },
+     {
+      "tag": "path",
+      "d": "M235,314 a10,12 0 1,0 20,0 a10,12 0 1,0 -20,0",
+      "color": "#8fd3ff",
+      "fill": "#16324a",
+      "width": 3,
+      "at": "ch00_1:Kurz",
+      "dur": 0.9
+     },
+     {
+      "tag": "path",
+      "d": "M714,420 a30,24 0 1,0 60,0 a30,24 0 1,0 -60,0",
+      "color": "#8fd3ff",
+      "fill": "#16324a",
+      "width": 3,
+      "at": "ch00_1:Kurz",
+      "dur": 0.9
+     },
+     {
+      "tag": "path",
+      "d": "M931,503 a38,9 0 1,0 76,0 a38,9 0 1,0 -76,0",
+      "color": "#8fd3ff",
+      "fill": "#16324a",
+      "width": 3,
+      "at": "ch00_1:Kurz",
+      "dur": 0.9
+     },
+     {
+      "tag": "path",
+      "d": "M975,577 a10,9 0 1,0 20,0 a10,9 0 1,0 -20,0",
+      "color": "#8fd3ff",
+      "fill": "#16324a",
+      "width": 3,
+      "at": "ch00_1:Kurz",
+      "dur": 0.9
+     },
+     {
+      "tag": "path",
+      "d": "M1083,585 a40,24 0 1,0 80,0 a40,24 0 1,0 -80,0",
+      "color": "#8fd3ff",
+      "fill": "#16324a",
+      "width": 3,
+      "at": "ch00_1:Kurz",
+      "dur": 0.9
+     },
+     {
+      "tag": "path",
+      "d": "M1053,646 a8,6 0 1,0 16,0 a8,6 0 1,0 -16,0",
+      "color": "#8fd3ff",
+      "fill": "#16324a",
+      "width": 3,
+      "at": "ch00_1:Kurz",
+      "dur": 0.9
+     },
+     {
+      "tag": "path",
+      "d": "M1242,880 a72,82 0 1,0 144,0 a72,82 0 1,0 -144,0",
+      "color": "#8fd3ff",
+      "fill": "#16324a",
+      "width": 3,
+      "at": "ch00_1:Kurz",
+      "dur": 0.9
+     },
+     {
+      "tag": "circle",
+      "x": 771,
+      "y": 459,
+      "r": 9,
+      "fill": "#ffb347",
+      "color": "#ffb347",
+      "width": 2,
+      "at": "ch00_1:Uhr",
+      "dur": 0.4
+     },
+     {
+      "tag": "circle",
+      "x": 771,
+      "y": 459,
+      "r": 46,
+      "color": "#ffb347",
+      "width": 4,
+      "at": "ch00_1:Uhr",
+      "dur": 0.8,
+      "grow": true
+     },
+     {
+      "tag": "text",
+      "x": 711,
+      "y": 549,
+      "text": "Honolulu",
+      "size": 56,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle",
+      "at": "ch00_1:Auf",
+      "dur": 0.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0,
+      "tilt": 14,
+      "x": 0,
+      "y": 0
+     },
+     "to": {
+      "s": 1.35,
+      "tilt": 20,
+      "x": 113.28000000000031,
+      "y": 60.54060000000004
+     }
+    }
+   },
+   "illus_reason": "Kein legaler Film/Foto von Honolulu in der Nacht des 8. Juli 1962; GPT 6.2 sol (Ảnh ghép 2026-12-06) bemängelt den Pazifik-Abendhimmel unter der konkreten Ortsangabe. Schematische Karte der Hawaii-Inseln mit Honolulu, klar als Grafik erkennbar."
   },
   {
    "id": "s003",
@@ -89,27 +212,796 @@
   {
    "id": "s011",
    "at": "ch00_2:Er",
-   "kind": "clip",
-   "src": "F01",
-   "in": 103.1,
-   "year": 1962
-  },
-  {
-   "id": "s012",
-   "at": "ch00_2:Sondern",
-   "kind": "clip",
-   "src": "F08",
-   "in": 350.5,
+   "kind": "illus",
    "year": 1962,
-   "stand_in": "Animation aus einem Lehrfilm der Defense Nuclear Agency (Jahr unklar), keine Aufnahme des Ereignisses"
-  },
-  {
-   "id": "s013",
-   "at": "ch00_2:Im",
-   "kind": "clip",
-   "src": "F01",
-   "in": 419.2,
-   "year": 1962
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "circle",
+      "x": 629,
+      "y": 118,
+      "r": 2.6,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 156,
+      "y": 443,
+      "r": 2.1,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 129,
+      "y": 426,
+      "r": 1.6,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 835,
+      "y": 64,
+      "r": 1.7,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 818,
+      "y": 537,
+      "r": 1.7,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 440,
+      "y": 452,
+      "r": 3.1,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1105,
+      "y": 268,
+      "r": 3.2,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 108,
+      "y": 716,
+      "r": 2.0,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 291,
+      "y": 107,
+      "r": 2.0,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1554,
+      "y": 148,
+      "r": 2.5,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1221,
+      "y": 257,
+      "r": 2.4,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 138,
+      "y": 67,
+      "r": 1.9,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1299,
+      "y": 297,
+      "r": 2.0,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1121,
+      "y": 304,
+      "r": 2.0,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1513,
+      "y": 508,
+      "r": 1.9,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1100,
+      "y": 348,
+      "r": 3.0,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1391,
+      "y": 212,
+      "r": 3.2,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 242,
+      "y": 335,
+      "r": 2.8,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 306,
+      "y": 377,
+      "r": 1.6,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1276,
+      "y": 513,
+      "r": 2.5,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1666,
+      "y": 255,
+      "r": 2.7,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1137,
+      "y": 384,
+      "r": 2.3,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1599,
+      "y": 705,
+      "r": 2.3,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1269,
+      "y": 59,
+      "r": 2.7,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1237,
+      "y": 655,
+      "r": 2.9,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 555,
+      "y": 275,
+      "r": 2.6,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 62,
+      "y": 404,
+      "r": 1.8,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 240,
+      "y": 64,
+      "r": 2.8,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 263,
+      "y": 205,
+      "r": 2.2,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1658,
+      "y": 80,
+      "r": 2.3,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1053,
+      "y": 570,
+      "r": 2.9,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1644,
+      "y": 226,
+      "r": 2.2,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 694,
+      "y": 584,
+      "r": 3.1,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 304,
+      "y": 149,
+      "r": 1.9,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 459,
+      "y": 352,
+      "r": 2.5,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 514,
+      "y": 23,
+      "r": 2.2,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 714,
+      "y": 380,
+      "r": 3.1,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1318,
+      "y": 356,
+      "r": 2.5,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1291,
+      "y": 55,
+      "r": 3.0,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1486,
+      "y": 624,
+      "r": 2.9,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 758,
+      "y": 271,
+      "r": 1.7,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1212,
+      "y": 60,
+      "r": 1.6,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 412,
+      "y": 133,
+      "r": 2.1,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 119,
+      "y": 20,
+      "r": 1.8,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 211,
+      "y": 298,
+      "r": 1.5,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1664,
+      "y": 479,
+      "r": 1.8,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 494,
+      "y": 254,
+      "r": 2.1,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 251,
+      "y": 657,
+      "r": 3.2,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 896,
+      "y": 320,
+      "r": 1.6,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 212,
+      "y": 282,
+      "r": 2.0,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1578,
+      "y": 136,
+      "r": 1.5,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1808,
+      "y": 447,
+      "r": 1.7,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1041,
+      "y": 37,
+      "r": 2.4,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1860,
+      "y": 740,
+      "r": 2.7,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 511,
+      "y": 266,
+      "r": 1.8,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1471,
+      "y": 386,
+      "r": 2.8,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 640,
+      "y": 164,
+      "r": 2.9,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1872,
+      "y": 736,
+      "r": 2.9,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 1558,
+      "y": 547,
+      "r": 1.9,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 993,
+      "y": 241,
+      "r": 1.5,
+      "fill": "rgba(233,238,245,0.6)",
+      "width": 0,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 960,
+      "y": 2720,
+      "r": 2050,
+      "color": "rgba(143,211,255,0.10)",
+      "width": 44,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 960,
+      "y": 2720,
+      "r": 2016,
+      "color": "rgba(143,211,255,0.40)",
+      "width": 16,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "circle",
+      "x": 960,
+      "y": 2720,
+      "r": 2000,
+      "color": "#8fd3ff",
+      "fill": "#0c2033",
+      "width": 4,
+      "at": "ch00_2:Er",
+      "dur": 0.3
+     },
+     {
+      "tag": "path",
+      "d": "M674,736 L674,696 L696,696 L696,736 M700,736 L700,670 L722,670 L722,736 M726,736 L726,686 L748,686 L748,736 M752,736 L752,648 L774,648 L774,736 M778,736 L778,702 L800,702 L800,736 ",
+      "color": "white",
+      "width": 4,
+      "at": "ch00_2:Stadt",
+      "dur": 0.6
+     },
+     {
+      "tag": "line",
+      "x1": 660,
+      "y1": 622,
+      "x2": 820,
+      "y2": 752,
+      "color": "red",
+      "width": 9,
+      "at": "ch00_2:explodieren",
+      "dur": 0.4
+     },
+     {
+      "tag": "line",
+      "x1": 820,
+      "y1": 622,
+      "x2": 660,
+      "y2": 752,
+      "color": "red",
+      "width": 9,
+      "at": "ch00_2:explodieren+0.15",
+      "dur": 0.4
+     },
+     {
+      "tag": "path",
+      "d": "M1100,727 q22,-16 45,0 t45,0 t45,0 t45,0",
+      "color": "ice",
+      "width": 4,
+      "at": "ch00_2:Meer",
+      "dur": 0.5
+     },
+     {
+      "tag": "circle",
+      "x": 1190,
+      "y": 693,
+      "r": 20,
+      "color": "white",
+      "width": 4,
+      "at": "ch00_2:Meer",
+      "dur": 0.4,
+      "grow": true
+     },
+     {
+      "tag": "line",
+      "x1": 1120,
+      "y1": 623,
+      "x2": 1260,
+      "y2": 749,
+      "color": "red",
+      "width": 9,
+      "at": "ch00_2:Meer+0.3",
+      "dur": 0.4
+     },
+     {
+      "tag": "line",
+      "x1": 1260,
+      "y1": 623,
+      "x2": 1120,
+      "y2": 749,
+      "color": "red",
+      "width": 9,
+      "at": "ch00_2:Meer+0.45",
+      "dur": 0.4
+     },
+     {
+      "tag": "circle",
+      "x": 960,
+      "y": 720,
+      "r": 9,
+      "fill": "white",
+      "color": "white",
+      "width": 2,
+      "at": "ch00_2:Sondern",
+      "dur": 0.4
+     },
+     {
+      "tag": "line",
+      "x1": 960,
+      "y1": 720,
+      "x2": 960,
+      "y2": 594,
+      "color": "white",
+      "width": 4,
+      "at": "ch00_2:rund",
+      "dur": 1.0
+     },
+     {
+      "tag": "circle",
+      "x": 960,
+      "y": 594,
+      "r": 34,
+      "color": "#ffb347",
+      "width": 6,
+      "at": "ch00_2:400",
+      "dur": 0.6,
+      "grow": true
+     },
+     {
+      "tag": "circle",
+      "x": 960,
+      "y": 594,
+      "r": 9,
+      "fill": "#ffb347",
+      "color": "#ffb347",
+      "width": 2,
+      "at": "ch00_2:400",
+      "dur": 0.4
+     },
+     {
+      "tag": "text",
+      "x": 1020,
+      "y": 614,
+      "text": "400 km",
+      "size": 64,
+      "color": "white",
+      "at": "ch00_2:Kilometer",
+      "dur": 0.6
+     },
+     {
+      "tag": "circle",
+      "x": 960,
+      "y": 2720,
+      "r": 2126,
+      "color": "rgba(255,179,71,0.6)",
+      "width": 3,
+      "dashed": true,
+      "at": "ch00_2:Im",
+      "dur": 0.8
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.7,
+      "tilt": 24,
+      "y": -40,
+      "x": 0
+     },
+     "to": {
+      "s": 1.25,
+      "tilt": 10,
+      "y": 20,
+      "x": 0
+     }
+    }
+   },
+   "illus_reason": "Höhenvergleich Stadt / Meer / 400 km gibt es nicht als Filmaufnahme; Sa-bàn mit Erdkrümmung im echten Maßstab (Erdradius 6.371 km) macht die Höhe begreifbar. Klar als Grafik erkennbar.",
+   "depth": true
   },
   {
    "id": "s014",

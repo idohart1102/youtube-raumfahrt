@@ -376,3 +376,10 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T03:50:39 giao kho lại bản có logo: https://drive.google.com/file/d/1H3JCQHEsJB_YOkXDvuqK1pE-NsNjUXcz/view (giữ tên file), ảnh khung E002_khung-logo.png; Opus chốt lại signoff (đủ cổng)
 - 2026-12-06T08:13:17 logo: E002 bản trong kho theo LUẬT CŨ (hiện từ chương 1, ẩn ở tên chương, màn nguồn, end screen); Sếp sửa 2026-12-06: từ nay logo hiện liên tục cả video, không ẩn. Theo lệnh MrBeast KHÔNG dựng lại E002, giữ nguyên bản trong kho.
 - 2026-12-06T08:13:17 dọn file thử luật logo mới (scratchpad logo-test: dau.mp4, chuong1.mp4, nguon.mp4, endscreen.mp4, ảnh khung, episode.json tạm), lý do: chỉ để kiểm logo có mặt ở giây đầu, tên chương 1, màn nguồn, end screen (đạt)
+- 2026-12-06T08:57:53 dọn media bị loại [chunk-cu] build/chunks/s012__final_ad5eeabfb6b3.mp4 (2.7 MB): cảnh s012 không còn trong kế hoạch
+- 2026-12-06T08:57:53 dọn media bị loại [chunk-cu] build/chunks/s013__final_f3b40c125156.mp4 (1.7 MB): cảnh s013 không còn trong kế hoạch
+- 2026-12-06T08:57:53 dọn media bị loại [clip-bo] build/public/clips/s012.json (0.0 MB): cảnh s012 không còn trong kế hoạch
+- 2026-12-06T08:57:53 dọn media bị loại [clip-bo] build/public/clips/s012.mp4 (1.2 MB): cảnh s012 không còn trong kế hoạch
+- 2026-12-06T08:57:53 dọn media bị loại [clip-bo] build/public/clips/s013.json (0.0 MB): cảnh s013 không còn trong kế hoạch
+- 2026-12-06T08:57:53 dọn media bị loại [clip-bo] build/public/clips/s013.mp4 (1.6 MB): cảnh s013 không còn trong kế hoạch
+- 2026-12-06T08:57:53 prune.py: đã dọn 6 file, giải phóng 0.01 GB
