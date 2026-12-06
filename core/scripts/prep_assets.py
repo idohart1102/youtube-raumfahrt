@@ -45,6 +45,25 @@ def cropdetect(src: Path, at: float) -> str:
     return crops[-1]
 
 
+def tighter(a: str, b: str) -> str:
+    """Chọn khung cắt chặt hơn (diện tích nhỏ hơn) giữa dò ở mốc nguồn và dò ở chính đoạn cảnh (rà "khuôn mẫu" 2026-12-06, Fable
+    5.2 SỬA N1: E002 còn dải đen 20-50 px ở mép vì phim cũ đổi khung giữa cuộn, dò một lần mỗi nguồn không đủ)."""
+    def area(c):
+        m = re.match(r'(\d+):(\d+):', c)
+        return int(m.group(1)) * int(m.group(2)) if m else 10 ** 12
+    return a if area(a) <= area(b) else b
+
+
+def inset(crop: str, k: float = 0.01) -> str:
+    """Cắt thêm k mỗi mép quanh khung dò được: mép mềm của viền đen phim cũ không lọt vào hình (N1)."""
+    m = re.match(r'(\d+):(\d+):(\d+):(\d+)$', crop)
+    if not m:
+        return crop
+    w, h, x, y = map(int, m.groups())
+    dx, dy = int(w * k) // 2 * 2, int(h * k) // 2 * 2
+    return f'{w - 2 * dx}:{h - 2 * dy}:{x + dx}:{y + dy}'
+
+
 def flags(clip: Path):
     r = subprocess.run(['ffmpeg', '-nostdin', '-i', str(clip), '-vf', 'blackdetect=d=0.25:pix_th=0.08,freezedetect=n=0.003:d=1.5',
                         '-f', 'null', '-'], capture_output=True, text=True).stderr
@@ -90,12 +109,20 @@ def main():
         if key not in crops:
             at = f.get('crop_at') if f.get('crop_at') is not None else max(0.0, rz.duration(src) / 2)
             crops[key] = 'iw:ih:0:0' if f.get('no_crop') else (f.get('crop') or cropdetect(src, float(at)))
+        # dò thêm ở chính đoạn cảnh (N1); khai crop tay hoặc no_crop thì giữ như khai
+        if not f.get('no_crop') and not f.get('crop'):
+            ck = f"{c['src']}@cut{float(c['in']):.2f}"
+            if ck not in crops:
+                here = cropdetect(src, float(c['in']) + float(c['dur']) / 2)
+                base = crops[key]
+                both = tighter(base, here) if 'iw' not in here else base
+                crops[ck] = inset(both) if 'iw' not in both else both
     rz.save_json(crops_p, crops)
 
     def cut(c):
         f = foot[c['src']]
         src = ep / f['file']
-        crop = crops[f"{c['src']}@{f.get('crop_at')}"]
+        crop = crops.get(f"{c['src']}@cut{float(c['in']):.2f}") or crops[f"{c['src']}@{f.get('crop_at')}"]
         h = rz.sha(str(src), src.stat().st_size, c['in'], c['dur'], crop, c.get('speed', 1.0))
         out = pub / 'clips' / f"{c['id']}.mp4"
         meta = pub / 'clips' / f"{c['id']}.json"

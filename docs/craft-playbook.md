@@ -223,7 +223,7 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 ### B.1 Hình
 - Tư liệu thật từ khoảng 75% thời lượng, cả tập và 6 phút đầu; mỗi đoạn 6 phút sau từ khoảng 70% (hiến pháp 5.0, từ E003; E001-E002 luật 80% cũ). Phần còn lại là minh họa (B.3). Một nguồn cắt thành nhiều cảnh, mỗi đoạn dùng một lần.
 - **Logo góc (bug)** (Sếp chốt 2026-12-06, hiến pháp Điều 7; phương án gốc `research/brand/logo-r/on-video.md`):
-  - Mọi tập từ E002: logo R **3 màu** `raumzeugen-r-bug-color-256.png` (bóng mềm xanh đêm), góc phải trên, cạnh ảnh 88 px ở 1080p, lề phải 52 px, lề trên 44 px, đậm 0,85, mờ vào/ra 0,5 giây. Không bay, không xoay, không ident.
+  - Mọi tập từ E002: logo R **3 màu** `raumzeugen-r-bug-color-256.png` (bóng mềm xanh đêm), góc phải trên, cạnh ảnh 88 px ở 1080p, lề phải 52 px, lề trên 44 px, đậm 0,80 (Sếp đổi từ 0,85 ngày 2026-12-06), đứng yên, không mờ vào/ra. Không bay, không xoay, không ident.
   - Cảnh có vùng quanh logo sáng (độ sáng trung bình từ 130/255, máy đo trên tư liệu) thì logo tự thêm quầng tối xanh đêm để đủ tương phản (GPT soi E002: logo trơn thiếu tương phản trên trời sáng). Không đổi cỡ, màu, độ đậm.
   - **Hiện liên tục từ khung đầu tới khung cuối** (Sếp sửa 2026-12-06): cả hook, tên chương, lời trích, sa bàn, màn nguồn, end screen. Không ẩn ở đâu, không mờ vào/ra. Phần tử đồ họa nào (thẻ, tên chương, màn nguồn, nhãn sa bàn) đụng góc phải trên thì dời phần tử đó, không dời hay ẩn logo. Tư liệu có chữ thật nằm dưới logo: chọn cảnh/khung khác. (Luật cũ chỉ áp cho E002 bản trong kho.)
   - Máy làm sẵn, **bật mặc định**: thông số ở bộ áo (`core/remotion/src/skins.ts`, ô `logo`), cảnh cần quầng tối ở `core/scripts/logo.py` (timeline.py ghi vào `episode.json`), bộ vẽ `components/LogoBug.tsx`. Tắt một tập: `status.yaml` `logo: false`; tắt cả hệ: `config.yaml` `brand.logo: false`. E001 tắt cố định (cờ legacy).
@@ -251,8 +251,15 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
   - Ngân sách theo nhóm độ dài ở `card-rules.md` (15-20 phút khoảng 13 thẻ; từ 20 phút khoảng 18 thẻ), mỗi chương tối đa 2 thẻ, cách nhau ít nhất 30 giây.
   - Không đặt thẻ khi đang chạy phụ đề tiếng gốc.
 - **Phụ đề tiếng gốc**: chữ trắng, nền đen mờ, giữa phía dưới. Lần đầu xuất hiện ghi tên người nói và năm.
+  - Kiểu phụ đề TV Đức (rà "khuôn mẫu" 2026-12-06, Fable 5.2 SỬA; bộ dựng tự làm): không ngoặc kép bao ngoài; mỗi khối tối đa 2 dòng, ≤ 84 ký tự, câu dài tự chia theo câu/dấu phẩy; tên người nói + ngày ("Tên · ngày", ≤ 36 ký tự, không tên phim) chỉ ở **khối phụ đề đầu tiên** của lời trích, và chỉ ở lời trích **quan trọng**: (1) lần đầu người đó nói; (2) lời trích then chốt của tập (đỉnh, cú lật) do Opus đánh dấu `edl.json` → `otons: {"<id>": {"speaker": true}}`, tối đa 3 mỗi tập; (3) người đó nói lại sau khi đã có người khác nói (tiếng gốc khác xen giữa) hoặc cách lần trước trên ~60 giây. Người đọc lời phim vô danh không ghi tên. Máy tự quyết (`timeline.who_plan`), `plan_lint` kiểm trần và id (Sếp chốt 2026-12-06, hiệu lực ngay); `oton.yaml` `who` của người đọc vô danh để trống.
+  - Khối tiếng gốc của người có tên mở bằng **hình người đó** trong 3 giây đầu (cảnh khai `speaker_shot: true`; khác `otons.<id>.speaker` là cờ lời trích then chốt); không có hình thì khai `speaker_absent: "<lý do>"` trong `oton.yaml` (từ E003, `plan_lint`).
+- **Tư liệu chạy thẳng** (rà "khuôn mẫu" 2026-12-06, Fable 5.2 SỬA, bộ dựng từ core mới): clip đứng yên ở 1,03 (đủ cắt mép), không zoom chậm mặc định; đẩy chậm 1,03 → 1,06 chỉ khi cảnh khai `push: true`, cảnh từ 6 s, tối đa 1/5 số clip. Viền tối nhẹ (0,25). Hình hiện đại (nguồn từ 1990) và mô phỏng (`simulation: true`): không lọc màu, không viền tối, không hạt phim. Viền đen phim cũ dò ở từng cảnh, cắt thêm 1% mép (`prep_assets`).
+- **Tài liệu gốc** (`doc`): phải đẩy vào dòng được kể (`focus.scale` ≥ 2,2, bắt đầu trong 1,5 s đầu), tối đa 2 cảnh tài liệu mỗi chương, không sepia giả (từ E003, `plan_lint`).
+- **Hình đứng thay**: một nguồn đứng thay ≤ 8% thời lượng tư liệu, ≤ 3 cảnh liền nhau cùng nguồn; trần đứng thay 20% là **lỗi** (MrBeast quyết theo phiếu Fable, từ E003; E002 lặp một hoạt hình khoảng 30 cảnh).
+- **Nhãn góc khi mở chương**: bộ dựng không vẽ nhãn góc khi tên chương đang hiện; nhãn cần thiết thì đặt ở cảnh sau.
 - **Góc dưới trái** có thể có cùng lúc nhãn thời điểm và thẻ hạng B (từ E002 không còn nhãn "Symbolbild"). Khung dựng xếp chồng: nhãn sát mép, thẻ đặt phía trên nhãn. Đang có phụ đề tiếng gốc thì nhãn chuyển lên góc trên trái.
 - **Nhãn trên ảnh tư liệu**: chữ nhỏ IBM Plex Mono ở góc dưới trái khi ảnh chụp ở thời điểm khác lời đang kể (ví dụ "17. April 1970"; từ E003 không tiền tố "Foto:" và không chữ nguồn, credit, giấy phép nào trên hình trên ảnh khoang dịch vụ hỏng, khi lời đang kể vụ nổ ngày 13).
+- **Nhãn kiểu phim tài liệu** (Sếp chốt 2026-12-06, hiệu lực ngay; `card-rules.md` mục 6, `plan_lint` bắt): nhãn Mono chỉ ghi **người, nơi, thời điểm**, chỉ ở **lần đầu** người/nơi đó xuất hiện (E001 lặp "Mondoberfläche, Apollo 8, Dezember 1968" hơn 20 lần là kiểu kênh khuôn mẫu); không chữ giải thích loại hình ("Fernsehbild", "Testbild", "Aufnahme", "Animation", "Visualisierung"); hình đứng thay không mang nhãn nào; dấu FALSCH / X đỏ tối đa 1 mỗi tập, để cho cú lật lớn nhất.
 - **Không có chữ báo giọng tổng hợp trên hình** (Sếp chốt 2026-12-04). Từ E002 lời đọc cũng không nhắc (Sếp chốt 2026-12-05); chỉ ghi trong mô tả và nhãn YouTube.
 - **Màu và font theo bộ áo của kênh** (`docs/bo-ao.md`). Nghĩa của màu thì giữ chung cho mọi bộ áo: một màu thông tin, một màu nguy hiểm/sai/cái chết, chữ sáng trên nền tối. Hai mục dưới là của **bộ áo raumzeugen**.
 - **Màu** (bộ áo raumzeugen): nền `#05080f`; xanh băng `#8fd3ff` cho thông tin; đỏ `#ff5a4f` cho nguy hiểm hoặc sai; trắng `#e9eef5`.
@@ -312,7 +319,7 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 - **Phong cách**:
   - Nền `#05080f`, lưới xanh băng mờ, máy quay đẩy chậm.
   - Vật thể đất sét trắng (ảnh AI qua 9router, nền trong suốt) hoặc hình vẽ bằng code.
-  - Khung nét đứt xanh băng để chỉ hình dạng. Dấu X đỏ cho chỗ "không được".
+  - Khung nét đứt xanh băng để chỉ hình dạng. Dấu X đỏ cho chỗ "không được", tối đa 1 dấu X/FALSCH mỗi tập (Sếp chốt 2026-12-06).
   - Nhãn tên vật ngắn, font IBM Plex Mono, ví dụ KOMMANDOKAPSEL, MONDFÄHRE.
 - **Chuyển động** theo mốc từng từ:
   - Vật hiện ra đúng lúc lời nhắc tới.
@@ -570,6 +577,8 @@ Chạy script trên bản mô tả và danh sách tag, ghi kết quả vào nh�
 | 2026-12-04 | Test Apollo 13 (58 giây, 3 bản) | Sa bàn, tiếng gốc, nhạc tự hạ và tắt đúng lúc, SFX gắn cảnh | Dễ hiểu và giữ chân hơn bản chỉ có tư liệu và nhạc | Gemini so cạnh nhau: B 8,5 / A 7,0 / C 5,5; chấm riêng gần như ngang nhau | Sếp duyệt B làm mặc định (B.1-B.3) |
 
 ## Lịch sử sổ tay
+- 1.21 (2026-12-06): rà "khuôn mẫu / kênh AI" trên E002, Fable 5.2 vòng 1 SỬA (B.1): phụ đề tiếng gốc 2 dòng không ngoặc kép, tên người nói ở lời trích đầu/then chốt/quay lại (Sếp chốt), hình người nói khi có tiếng gốc; tư liệu chạy thẳng, viền tối nhẹ, hình hiện đại không hạt phim; tài liệu phải đẩy vào dòng được kể; trần đứng thay theo nguồn; dò viền đen từng cảnh. Máy kiểm từ E003 (`doc_look`).
+- 1.20 (2026-12-06): Sếp chốt, hiệu lực ngay: logo đậm 0,80 (thay 0,85); nhãn Mono chỉ người/nơi/thời điểm, chỉ lần đầu, không giải thích loại hình, không trên hình đứng thay; dấu FALSCH / X đỏ tối đa 1 mỗi tập (B.1, B.3).
 - 1.19 (2026-12-06): Sếp chốt nhịp cảnh, từ E002 bản dựng lại (B.1): cấm cảnh dưới 1 giây (thay 3 giây); tối đa 3 cảnh dưới 2 giây liền nhau trừ `montage_ok`; cảnh mở là hình ấn tượng nhất, chuyển cảnh đầu trong giây 5-8 (thay "5 giây đầu, cắt giây 3-5").
 - 1.18 (2026-12-06): Sếp sửa: logo R hiện liên tục từ đầu tới cuối video, không ẩn (B.1; MrBeast duyệt thay Sếp). E002 bản trong kho giữ luật cũ.
 - 1.17 (2026-12-06): luồng v3 (MrBeast ghi theo quyết định Sếp, từ E003): tư liệu thật 75% cả tập và 6 phút đầu, 70% đoạn sau; B.4 minh họa 4 cách, sa bàn trước 2:00, luật câu khẳng định cụ thể không dùng hình đứng thay; bỏ màn hình ghi nguồn và tiền tố "Foto:" trên hình.

@@ -1,6 +1,6 @@
 """Logo góc màn hình (bug) của kênh: tính lúc hiện/ẩn và ghi vào build/episode.json (ô "logo").
 
-Sếp chốt 2026-12-06: mọi tập từ E002 có logo R 3 màu (R trắng, quỹ đạo xanh băng, vệ tinh đỏ) góc phải trên, đậm 85%.
+Sếp chốt 2026-12-06: mọi tập từ E002 có logo R 3 màu (R trắng, quỹ đạo xanh băng, vệ tinh đỏ) góc phải trên, đậm 80% (Sếp đổi từ 85%, 2026-12-06).
 Ảnh, cỡ, lề, độ đậm: bộ áo (core/remotion/src/skins.ts, ô logo). Bộ vẽ: core/remotion/src/components/LogoBug.tsx.
 Phương án gốc: research/brand/logo-r/on-video.md.
 
@@ -270,7 +270,7 @@ SCHEMA_LOGO = {
 
 PROMPT_LOGO = (
     'Bạn soi lớp logo góc màn hình của một video tài liệu YouTube tiếng Đức (kênh Raumzeugen), ảnh 1080p. Logo kênh là chữ R trắng, '
-    'quỹ đạo xanh băng, chấm vệ tinh đỏ, đậm 85%, đặt ở góc phải trên (cạnh 88 px, lề phải 52, lề trên 44). Luật: logo phải hiện rõ '
+    'quỹ đạo xanh băng, chấm vệ tinh đỏ, đậm 80%, đặt ở góc phải trên (cạnh 88 px, lề phải 52, lề trên 44). Luật: logo phải hiện rõ '
     'trên cảnh sáng lẫn tối; không được đè lên chữ, số, chú thích có sẵn trong tư liệu hay chữ đồ họa; không đụng vùng nút YouTube '
     '(thanh điều khiển ở dưới, watermark kênh góc phải dưới, nút thẻ "i" sát mép phải trên, tức logo phải cách mép phải đủ xa); '
     'logo phải HIỆN ở MỌI khung, kể cả giây đầu, tên chương, lời trích toàn màn, màn nguồn và end screen (thiếu logo là lỗi); '
