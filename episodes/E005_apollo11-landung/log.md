@@ -142,3 +142,35 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T18:39:26 gỡ cờ dừng (thêm 1 lượt cho sheet): MrBeast quyết 2026-12-06: lượt 1 ảnh ghép là kế hoạch cũ trước khi đổi phim (cùng mã cảnh, khác nội dung); đây thực chất là lượt đầu của bản mới. Sửa theo nghĩa từng câu rồi soi lại; cổng vẫn phải ĐẠT.
 - 2026-12-06T19:37:31 upgrade-core 65385e7281f1 → 10cb4af10832: MrBeast quyết 2026-12-06: id cảnh ổn định, ngoại lệ không chấm lại, dò viền 4:3 (sổ lỗi 74-76)
 - 2026-12-06 luật sa bàn mới (Sếp chốt, MrBeast giao): thay media/img/cut-garman.png, cut-bales.png, cut-kranz.png, cut-duke.png (bản cũ: cắt khung bầu dục mép mờ, cut-bales có viền trắng; nguồn I08, I07, I12, I17) bằng bản tách chủ thể nền trong suốt (Apple Vision VNGenerateForegroundInstanceMask, xám, sắc lạnh và hạt chung seed 1969, co mép 1 px + làm mềm 0,8 px). Thêm sab-eagle.png (I15 AS11-44-6581 tách chủ thể), sab-terrain-anflug.png (I05 AS11-37-5437 cắt bỏ khung cửa sổ LM), sab-terrain-lro.png (I10 LRO, xóa chữ in sẵn "Apollo 11 Site", "West Crater", thước 200 m bằng inpaint, bearbeitet).
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s026.json (0.0 MB): cảnh s026 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s026.mp4 (9.8 MB): cảnh s026 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s073.json (0.0 MB): cảnh s073 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s073.mp4 (7.4 MB): cảnh s073 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s086.json (0.0 MB): cảnh s086 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s086.mp4 (2.3 MB): cảnh s086 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s188.json (0.0 MB): cảnh s188 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s188.mp4 (2.4 MB): cảnh s188 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s189.json (0.0 MB): cảnh s189 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s189.mp4 (6.4 MB): cảnh s189 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s195.json (0.0 MB): cảnh s195 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s195.mp4 (1.2 MB): cảnh s195 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s197.json (0.0 MB): cảnh s197 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s197.mp4 (9.0 MB): cảnh s197 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s206.json (0.0 MB): cảnh s206 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s206.mp4 (8.2 MB): cảnh s206 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s209.json (0.0 MB): cảnh s209 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s209.mp4 (6.6 MB): cảnh s209 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s237.json (0.0 MB): cảnh s237 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s237.mp4 (6.2 MB): cảnh s237 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s240.json (0.0 MB): cảnh s240 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s240.mp4 (10.1 MB): cảnh s240 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s243.json (0.0 MB): cảnh s243 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s243.mp4 (4.5 MB): cảnh s243 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s245.json (0.0 MB): cảnh s245 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s245.mp4 (5.6 MB): cảnh s245 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s246.json (0.0 MB): cảnh s246 không còn trong kế hoạch
+- 2026-12-06T20:29:15 dọn media bị loại [clip-bo] build/public/clips/s246.mp4 (3.2 MB): cảnh s246 không còn trong kế hoạch
+- 2026-12-06T20:29:15 prune.py: đã dọn 28 file, giải phóng 0.08 GB
+- 2026-12-06 quyết định cảnh minh họa E005 (MrBeast): asset mới sab-dsky.png (I13 tách chủ thể), sab-kernspeicher.png (I31 Commons Agc_rope.jpg PD, mô-đun lõi từ AGC, tách chủ thể), sab-lm-zeichnung.png (I32 NASA MSFC 0101207, cắt hình LM, tách chủ thể), sab-papier.png (I34 Flickr Commons trang giấy trơn, không giới hạn bản quyền); cùng sắc lạnh và hạt chung. I33 (Commons AGC LM-2, CC BY 2.0) tải về nhưng không dùng: loại, chờ prune.
+- 2026-12-06T20:30:33 dọn media bị loại [tu-lieu-loai] media/raw/I33-AGC-aus-LM-2.jpg (2.4 MB): I33: tải về nhưng không dùng; thay bằng I31 PD (2026-12-06) | nguồn https://upload.wikimedia.org/wikipedia/commons/1/1f/Apollo_Guidance_Computer_%28AGC%29.jpg
+- 2026-12-06T20:30:33 prune.py: đã dọn 1 file, giải phóng 0.00 GB

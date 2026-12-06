@@ -362,3 +362,45 @@ I30:
   year: 1969
   kind: image
   death_audio: false
+I31:
+  file: media/raw/I31-AGC-Kernspeicher-Modul.jpg
+  title: AGC Kernspeicher-Modul
+  archive: Wikimedia Commons
+  url: https://upload.wikimedia.org/wikipedia/commons/f/fb/Agc_rope.jpg
+  license: Public Domain (Commons File:Agc_rope.jpg)
+  credit: Wikimedia Commons (gemeinfrei)
+  year: 1966
+  kind: image
+  death_audio: false
+I32:
+  file: media/raw/I32-LM-Konfiguration-Schemazeichnung.jpg
+  title: LM Konfiguration Schemazeichnung
+  archive: NASA / images.nasa.gov
+  url: https://images-assets.nasa.gov/image/0101207/0101207~orig.jpg
+  license: Public Domain (NASA MSFC 0101207)
+  credit: NASA
+  year: 1967
+  kind: image
+  death_audio: false
+I33:
+  file: media/raw/I33-AGC-aus-LM-2.jpg
+  title: AGC aus LM-2
+  archive: Wikimedia Commons
+  url: https://upload.wikimedia.org/wikipedia/commons/1/1f/Apollo_Guidance_Computer_%28AGC%29.jpg
+  license: CC BY 2.0 (Steve Jurvetson; Commons File:Apollo_Guidance_Computer_(AGC).jpg)
+  credit: Steve Jurvetson, CC BY 2.0, bearbeitet
+  year: 1968
+  kind: image
+  death_audio: false
+  rejected: tải về nhưng không dùng; thay bằng I31 PD (2026-12-06)
+  deleted: '2026-12-06'
+I34:
+  file: media/raw/I34-Leere-Seite-Papier.jpg
+  title: Leere Seite Papier
+  archive: Wikimedia Commons / Flickr Commons
+  url: https://upload.wikimedia.org/wikipedia/commons/f/f6/Blank_page%2C_brown_paper_texture_%2814802136533%29.jpg
+  license: No known copyright restrictions (Flickr Commons; Commons File:Blank_page,_brown_paper_texture_(14802136533).jpg)
+  credit: Internet Archive Book Images (gemeinfrei)
+  year: 1900
+  kind: image
+  death_audio: false
