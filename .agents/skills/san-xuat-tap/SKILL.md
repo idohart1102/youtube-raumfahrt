@@ -4,7 +4,7 @@ description: Điều phối sản xuất một tập Raumzeugen từ khi Sếp d
 ---
 
 # Điều phối một tập (Opus 5.5 giữ vai điều phối)
-**Người điều phối là MrBeast** (bot quản lý studio trong Orca, Sếp giao 2026-12-05). Agent dừng ở cổng nào thì báo MrBeast. Chỉ **chủ đề** và **tiêu đề** chờ Sếp duyệt, qua MrBeast. Mọi việc khác (kênh đích, thumbnail, `can_sep`, sửa luật, commit, push) MrBeast quyết. Chi tiêu không giới hạn. Đăng vẫn do Sếp.
+**Người điều phối là MrBeast** (bot quản lý studio trong Orca, Sếp giao 2026-12-05). Agent dừng ở cổng nào thì báo MrBeast. Chỉ **chủ đề** và **tiêu đề** chờ Sếp duyệt, qua MrBeast; **thumbnail Sếp chọn** 1 trong 2 phương án trên item của tập (luật v5.0 mục 3.5, Sếp chốt 2026-12-06; không chặn tập, chỉ chặn phần thumbnail vào kho). Mọi việc khác (kênh đích, `can_sep`, sửa luật, commit, push) MrBeast quyết. Chi tiêu không giới hạn. Đăng vẫn do Sếp.
 Luật: hiến pháp `docs/channel-dna.md` → luật chuyên đề → sổ tay `docs/craft-playbook.md` → `docs/pipeline.md`. Lệnh chạy bằng `.venv/bin/python core/scripts/<script>.py`.
 
 ## Luồng v3 (từ E003; `docs/pipeline.md` mục 10, `research/pipeline-v3-proposal.md`)
@@ -29,9 +29,9 @@ Luật: hiến pháp `docs/channel-dna.md` → luật chuyên đề → sổ tay
 | 3 | Số liệu thô, brief, `facts.md`, kịch bản Đức + bản lược Việt | `viet-kich-ban` | Carbon Med, Opus; Neon High chấm | `facts`, `script-machine`, `coverage-machine`, `coverage` (bảng phủ tư liệu, từ E003), `script` (≤ 3 lượt chấm) |
 | 4a | Giọng Konrad, máy so Whisper, Neon High nghe | `giong` | máy, Neon High | `lexicon` (thử tên, từ E003), `voice-machine`, `voice` (≤ 2 lượt chấm) |
 | 4b-4e | Kế hoạch cảnh, ảnh AI, ảnh ghép, sửa Pha 2, trộn âm, nháp theo chương | `dung-tap` | Opus Pha 1; GPT 6.2 sol soi; Neon Med Pha 2; Neon High chương | `plan-lint`, `asset`, `sheet` (mỗi cảnh ≤ 2 lượt trượt), `audio-master`, `chapter:chNN` (≤ 3 lượt mỗi chương) |
-| 5 | Thumbnail thật, metadata; tiêu đề cuối phải là tiêu đề Sếp đã duyệt (đổi thì gửi duyệt lại) | `dong-goi` gđ 2 + `tao-thumbnail` | Opus; GPT 6.2 sol soi; Carbon chấm; vidIQ chấm bắt buộc (Sonnet) | `thumbnail-gpt`, `thumbnail` (≤ 3), `thumbnail-vidiq` (≥ 80), `meta` |
+| 5 | Thumbnail thật (đúng 2 phương án), metadata; tiêu đề cuối phải là tiêu đề Sếp đã duyệt (đổi thì gửi duyệt lại); `status.py thumb-offer` → MrBeast hỏi Sếp trên item của tập (không chờ) → `status.py thumb-choice` | `dong-goi` gđ 2 + `tao-thumbnail` | Opus; GPT 6.2 sol soi; Carbon chấm; vidIQ chấm bắt buộc (Sonnet); **Sếp chọn** | `thumbnail-gpt`, `thumbnail` (≤ 3), `thumbnail-vidiq` (≥ 80), `meta`; lựa chọn của Sếp (`qa/thumb_choice.json`) chặn phần thumbnail vào kho |
 | 6a-6c | Ghép bản cuối, Neon High duyệt, so kênh mẫu, Opus chốt | `qc-tap` | máy, Neon High, Opus | `render-check`, `final` (≤ 3 lượt), `package`, `vs-reference` (3 tập đầu của kênh) |
-| 6d | Giao kho Drive, ghi sổ, hẹn dọn máy | `giao-kho` | GPT 6.2 sol Low | signoff Opus |
+| 6d | Giao kho Drive, ghi sổ, hẹn dọn máy; thumbnail chỉ giao khi Sếp đã chọn (`deliver.py thumb` nếu Sếp chọn sau) | `giao-kho` | GPT 6.2 sol Low | signoff Opus; `thumb_choice` cho phần thumbnail |
 | 7 | Sếp đăng; số liệu ngày 7, 28; bài học | `dang-tai` | Sếp, Sonnet (vidIQ), Neon Med | |
 
 ## Luật điều phối
