@@ -9,5 +9,5 @@ Ghi ngay khi chốt tiêu đề ở giai đoạn 1 (để tập gối đầu sau
 | Mã tập | Bộ áo | Khuôn | Bố cục | Có dấu \| | Tiêu đề | Ngày đăng | CTR 48 giờ | Sửa sau đăng | View ngày 7 / 28 |
 |---|---|---|---|---|---|---|---|---|---|
 | E001 | raumzeugen | K5 | A | không | Apollo 8: Warum zu Weihnachten 1968 kein Rettungsboot mitflog |  |  |  |  |
-| E002 | raumzeugen | K8 | C (dự kiến) | không | Atomwaffe im All: Was uns Starfish Prime schon 1962 gezeigt hat |  |  |  |  |
+| E002 | raumzeugen | K8 | C (P1b „1.450 KM ZU SEHEN“ chờ MrBeast chọn; T1b cũ) | không | Atomwaffe im All: Was uns Starfish Prime schon 1962 gezeigt hat |  |  |  |  |
 | E003 | raumzeugen | ngoài bảng (Sếp duyệt) | A hoặc B (dự kiến) | không | Das wichtigste Teleskop der Welt war blind – wegen 2 Mikrometern |  |  |  |  |

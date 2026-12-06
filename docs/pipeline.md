@@ -1,4 +1,4 @@
-# Bộ máy sản xuất Raumzeugen (bộ máy bản 4 + tầng thực thi; đợt 1 của bản 5 ở mục 9)
+# Bộ máy sản xuất Raumzeugen (bộ máy bản 4 + tầng thực thi; đợt 1 của bản 5 ở mục 9; luồng v3 mục 10; luồng v4 mục 11)
 Sếp duyệt bản 4 ngày 2026-12-04. Tầng thực thi (script, bộ mẫu dựng, skill) dựng ngày 2026-12-05 theo Sếp giao ("bộ thực thi cần đầy đủ để vận hành theo mục tiêu"), đã chạy thử trọn đường ống trên một tập giả.
 - **Luật nội dung** theo `AGENTS.md`, hiến pháp, luật chuyên đề, sổ tay. File này chỉ quy định vận hành; nếu lệch nhau thì luật nội dung thắng.
 - Học **cách phối hợp** từ niche AI Story (chỉ đọc, không sửa repo đó).
@@ -52,7 +52,7 @@ Sếp duyệt bản 4 ngày 2026-12-04. Tầng thực thi (script, bộ mẫu d�
 | QC kịch bản | **Gemini 4 Neon High** | Cổng tiếng Đức quan trọng nhất; sửa chữ lúc này rẻ hơn sửa sau khi có giọng |
 | Nghe giọng (kèm danh sách nghi của máy) | **Gemini 4 Neon High** | Người duyệt tiếng Đức duy nhất; sửa giọng trước khi dựng là rẻ nhất |
 | **Kế hoạch cảnh (Pha 1)** | **Opus 5.5 Med** | Quyết định hình nào đi với câu nào |
-| Sửa gộp sau bảng ảnh (Pha 2) | Gemini 4 Neon Med; leo thang Opus khi sửa code chung hoặc thiết kế lại | Sửa nhỏ, lặp lại |
+| Sửa gộp sau bảng ảnh (Pha 2) | **Opus 5.5**, đọc phiếu chấm gốc (luồng v4; vai `builder-p2` của Neon Med 0 lượt ở E001-E002, không dùng) | Sửa cảnh cần phán đoán |
 | **Soi toàn bộ hình** (sai thời đại so với câu lời, nhãn, ảnh AI có trông như thật không, bảng đo phim, chữ đài TV, watermark, logo của bên khác, chữ nguồn/credit, minh họa) | **GPT 6.2 sol** | Sếp chốt |
 | Kiểm từng chương bản nháp | **Gemini 4 Neon High** | Bắt lỗi chuyển động, khớp lời, âm thanh trước bản cuối |
 | **Thumbnail, metadata** | **Opus 5.5 Med** | Đóng gói quyết định lượt bấm |
@@ -60,7 +60,7 @@ Sếp duyệt bản 4 ngày 2026-12-04. Tầng thực thi (script, bộ mẫu d�
 | Chấm gói đăng | Gemini 4 Neon Med | Kiểm theo danh mục |
 | Duyệt bản cuối (theo `AGENTS.md`) | **Gemini 4 Neon High** | Luật bắt buộc |
 | **Chốt mắt, bảng kiểm Điều 9, bật cờ giao** | **Opus 5.5 Med** | Chốt cuối |
-| Đưa vào kho, dọn máy | GPT 6.2 sol Low | Việc máy móc |
+| Chạy vòng máy tầng C (render, gửi chấm chương, ghi `qa/fixlist_chNN.md` trỏ dòng phiếu gốc), đưa vào kho, dọn máy | **Sonnet 5.5** (luồng v4; không sửa cảnh, không ghi ngoại lệ, không chốt) | Việc máy móc, ngữ cảnh nhỏ |
 | Phân tích số liệu và bài học | Gemini 4 Neon Med (số vidIQ do Sonnet kéo) | |
 
 **Opus giữ 7 khâu cốt lõi**: lọc đề, đóng gói giai đoạn 1, brief, kịch bản, kế hoạch cảnh, thumbnail và metadata, chốt cuối.
@@ -73,7 +73,7 @@ Thứ tự theo lịch sản xuất ở sổ tay D. Mọi người chấm là ph
 | # | Bước | Ai làm | Ai chấm | Đầu ra | Máy kiểm trước |
 |---|---|---|---|---|---|
 | 1 | Quét sóng (1 ngày → 3 ngày → 1 tuần → 2 tuần → 1 tháng), **mỗi đề có số vidIQ**: video vượt trội cùng đề (tiếng Đức), lượng tìm từ khóa, độ bão hòa góc kể. Opus lọc và xếp hạng 3-5 đề → MrBeast trình, **Sếp duyệt chủ đề**; MrBeast chốt kênh đích | Neon Med quét; Sonnet kéo vidIQ; Opus lọc | Sếp (qua MrBeast) | `research/sóng-<ngày>.md`, phiếu đề xuất | Lọc trùng đề và góc kể với `docs/kho.md`. **Hết credit vidIQ thì báo MrBeast** (2026-12-05) |
-| 2a | Kiểm kê tư liệu: video NASA/NARA/archive.org, băng tiếng gốc, giấy phép từng file, số phút dùng được; tải sẵn bản xem nhanh; đánh dấu băng ghi âm lúc tổ bay tử nạn | Neon Low, Codex | Opus xem cùng bước 2b | `footage.yaml`, `oton.yaml`, bằng chứng giấy phép | Đủ khoảng 80% video cho nhóm độ dài; không nguồn chưa rõ bản quyền |
+| 2a | Kiểm kê tư liệu: video NASA/NARA/archive.org, băng tiếng gốc, giấy phép từng file, số phút dùng được; tải sẵn bản xem nhanh; đánh dấu băng ghi âm lúc tổ bay tử nạn | Neon Low, Codex | Opus xem cùng bước 2b | `footage.yaml`, `oton.yaml`, bằng chứng giấy phép | Đủ khoảng 75% tư liệu thật cho nhóm độ dài; không nguồn chưa rõ bản quyền |
 | 2b | Đóng gói giai đoạn 1 (`dong-goi`): góc, tiêu đề (`dat-tieu-de`), ý thumbnail (`tao-thumbnail`), phiếu lời hứa | Opus; Sonnet chạy vidIQ | Neon Med | phiếu lời hứa | `check_title.py`, `vidiq_score_title` |
 | 3a | Nghiên cứu số liệu thô, nguồn chính thức | Carbon Med | — | `raw.md` | — |
 | 3b | Brief (thang câu hỏi, kiểu cấu trúc, nhóm độ dài, điều mới, góc DACH) và `facts.md` | Opus | Neon Med chấm cả hai; Opus xử lý dòng nghi | `brief.md`, `facts.md` | Mọi dòng có mã nguồn |
@@ -81,13 +81,13 @@ Thứ tự theo lịch sản xuất ở sổ tay D. Mọi người chấm là ph
 | 4a | **Giọng**: TTS Konrad theo đoạn văn (mỗi đoạn văn một lượt) → mlx-whisper tại máy (tắt nối ngữ cảnh) lấy mốc từng từ → **máy so bản chép với kịch bản**, lập danh sách nghi (tên riêng, số, năm, câu mất) kèm mốc giờ → **Neon High nghe toàn bộ một lượt, soi kỹ danh sách nghi** → đoạn lỗi thì chỉ tạo lại đoạn đó | máy, Neon High | — | `voice/`, `qa/voice_check.md` | Khớp chữ toàn tập ≥ 95%; đoạn dưới 85% thì máy tự tạo lại 1 lần; kiểm người nói ở tiếng gốc |
 | 4b | **Kế hoạch cảnh (Pha 1)** trên bộ mẫu Remotion dùng chung: đoạn tư liệu cho từng câu, tiếng gốc, thẻ, sa bàn, chỗ cần ảnh AI, nhạc theo cú rẽ; `edl.json`, `HANDOFF.md`; xong thì đóng phiên | Opus | — | `edl.json`, `HANDOFF.md` | **Lớp chặn 1** (mục 4) |
 | 4c | Đường ống máy (0 token Claude): cắt clip, tạo ảnh AI khi thiếu tư liệu (9router), ảnh ghép 1-3 giây quanh mốc cắt **kèm câu lời và năm của sự kiện** | máy | **GPT 6.2 sol** soi toàn bộ (lớp chặn 2) | `clips/`, `qa/sheet/`, `qa/sheet_ok.json`, `qa/gpt_review.jsonl` (có sha) | Ảnh trùng, khung đen, đứng hình, nhãn theo khai báo |
-| 4d | Pha 2: sửa gộp 1-2 lượt. Ảnh nghi bị chấm nhầm thì Opus xem và ghi `qa/asset_override.md` ngay tại bước này | Neon Med; Opus cho ngoại lệ | lại 4c | `edl.json` sửa | Mọi cảnh có trong `sheet_ok.json` hoặc `asset_override.md` mới được render |
+| 4d | Pha 2: sửa gộp 1-2 lượt. Ảnh nghi bị chấm nhầm thì Opus xem và ghi `qa/asset_override.md` ngay tại bước này | Opus (luồng v4); Opus cho ngoại lệ | lại 4c | `edl.json` sửa | Mọi cảnh có trong `sheet_ok.json` hoặc `asset_override.md` mới được render |
 | 4e | **Render nháp theo chương**: hình render theo cảnh có cache; âm thanh trộn liền cả tập; chương nào xong thì kiểm chương đó (lớp chặn 3) | máy | **Neon High** từng chương | `qa/chapters/chNN.mp4`, `qa/qc_chNN.md` | Âm lượng, khoảng nhạc so với giọng |
 | 5 | Thumbnail thật từ đúng tư liệu đã dùng, theo skill `tao-thumbnail` (mẫu thắng, đúng 2 phương án, đối chiếu nguyên tắc kênh, trình Sếp chọn); nháp `metadata.md` (tiêu đề, mô tả có `[KANAL]`, tag) | Opus | Carbon Med chấm thumbnail (tối đa 3 vòng); vidIQ chấm thumbnail bắt buộc (≥ 80; Sonnet chạy, ghi bằng `status.py vidiq`), hết credit thì báo MrBeast và vào kho với cờ "chưa chấm vidIQ" (`status.py vidiq --pending`), chấm bù trước khi đăng (luật v4.9 mục 5.6) | `goi-dang/thumb/` (2 phương án), `qa/thumb_choice.json`, `metadata.md` nháp | `status.py thumb-offer`: đúng 2 file, cả 2 đủ cổng |
 | 6a | **Ghép bản cuối** từ các chương đã ĐẠT (không render lại), master -14 LUFS; **Neon High duyệt bản cuối** theo `AGENTS.md`: 480p cắt 3 đoạn 9-10 phút, nghe bản âm thanh đã trộn, kèm toàn bộ kịch bản, phiếu lời hứa và metadata (thumbnail đã chấm riêng ở bước 5); chạy không tương tác thì đưa nội dung file thẳng vào lời nhắc (lớp chặn 4) | máy, Neon High | — | `render/final.mp4`, `qa/qc_final.md` | `render_check`: âm lượng, đỉnh, chuẩn file. Đạt khi ≥ 85 điểm và 0 lỗi nặng; mục tiêu ≥ 90 |
 | 6b | So kênh mẫu (3 tập đầu, rồi mỗi 5 tập) bằng prompt cố định | Neon High | — | `qa/vs_reference.md` | — |
 | 6c | **Opus chốt**: đọc báo cáo QC của Neon; **chốt mắt** 6-8 ảnh ghép ở điểm then chốt (cảnh mở, cú lật lớn, đoạn mất mát, cảnh kết) và `goi-dang/preview.png`; khóa `metadata.md` (mốc chương theo bản cuối), bảng nguồn, `.srt`; điền bảng kiểm hiến pháp Điều 9; bật cờ giao | Opus | Neon Med chấm gói đăng | `goi-dang/` đủ, `log.md` | Script C.3 ĐẠT; mọi cổng ĐẠT |
-| 6d | Đưa vào kho: Drive, ghi dòng `docs/kho.md`, dọn máy; giữ bản cuối 12 giờ rồi mới xóa media. Thumbnail chỉ giao bản Sếp chọn; Sếp chưa chọn thì sổ kho ghi "THUMBNAIL CHỜ SẾP CHỌN", giao sau bằng `deliver.py thumb` | GPT 6.2 sol Low | — | link Drive, trạng thái "trong kho" | Chỉ chạy khi 6c bật cờ; phần thumbnail chỉ khi có `thumb_choice` |
+| 6d | Đưa vào kho: Drive, ghi dòng `docs/kho.md`, dọn máy; giữ bản cuối 12 giờ rồi mới xóa media. Thumbnail chỉ giao bản Sếp chọn; Sếp chưa chọn thì sổ kho ghi "THUMBNAIL CHỜ SẾP CHỌN", giao sau bằng `deliver.py thumb` | Sonnet 5.5 (luồng v4) | — | link Drive, trạng thái "trong kho" | Chỉ chạy khi 6c bật cờ; phần thumbnail chỉ khi có `thumb_choice` |
 | 7 | Số liệu ngày 7 và 28 (sau khi Sếp đăng; Sếp đưa số Analytics) và bài học | Neon Med; Sonnet kéo vidIQ | Sếp | số đo vào `log.md`; bài học vào mục "Bài học từ thí nghiệm" của sổ tay (hiến pháp Điều 6) | — |
 
 **Nhãn trên hình** (hiến pháp Điều 3 mục 3, 4, 9):
@@ -121,7 +121,7 @@ Mục tiêu: lỗi bị bắt càng sớm càng rẻ, **không bao giờ render 
    - Khung đen, đứng hình quá lâu; đoạn tư liệu dùng hai lần.
    - Âm lượng, đỉnh; vùng màn hình kết phải trống.
 3. **Tờ "20 lỗi vặt hay gặp"** trong `docs/review-brief.md` cho người chấm, cập nhật từ sổ lỗi sau mỗi tập.
-4. **Khóa code trong tập**: Chỉ sửa `core/` trong **cửa sổ sửa code**: ngay sau khi tập N được Opus chốt (`status.py signoff`) và trước khi tập kế tiếp vào Pha 1 (bước 4b). Tập đang ở bước 1-4a không bị ảnh hưởng. Mọi cache băm theo code, nên tập dựng sau đó tự render lại đúng phần bị ảnh hưởng. Lỗi phát hiện giữa chừng thì ghi vào `docs/error-log.md` và chờ cửa sổ kế tiếp.
+4. **Khóa code theo tập** (luật cứng 16, thay luật khóa code cũ từ E003): mỗi tập chạy trên bản `core/` ghi ở `core_ver` lúc mở tập, nhánh riêng `ep/E00x-slug`; `core/` chỉ đổi trên main. Tập đang chạy chỉ nhận bản mới qua `status.py upgrade-core` có lý do (MrBeast quyết). Lỗi phát hiện giữa tập thì ghi `docs/error-log.md`; nhịp đưa thay đổi lên main theo mục 11 (V14). Mọi cache băm theo code, nên tập nâng bản tự render lại đúng phần bị ảnh hưởng.
 5. **3 tập đầu kiểm chặt hơn**: Opus chốt mắt đủ bảng ảnh của mọi chương; so kênh mẫu ở cả 3 tập. Ổn định rồi mới nới.
 
 ## 6. Luật vận hành
@@ -133,7 +133,7 @@ Mục tiêu: lỗi bị bắt càng sớm càng rẻ, **không bao giờ render 
    - Bước **chấm** tác phẩm do Claude làm: không dùng Claude dự phòng. Thử lại; vẫn lỗi thì dùng model khác họ Claude cùng loại việc: phần hình dùng GPT 6.2 sol; vai Neon Med (facts, promise, package) chạy lại với `gemini_run.py --fallback` (Gemini 4 Carbon). Ghi lý do vào `log.md`.
    - **Bốn cổng Neon High** (kịch bản, giọng, chương, bản cuối): lỗi thì thử lại; vẫn lỗi thì không đổi model, đặt `can_sep: true`, báo MrBeast.
    - Hết credit vidIQ ở bất kỳ bước nào: báo MrBeast nạp thêm.
-5. **Gối đầu để đạt khoảng 1 tập/ngày**: tập N ở bước 4-6, tập N+1 ở bước 2-3, tập N+2 ở bước 1. Máy chỉ render một video một lúc; tải tư liệu chạy nền từ bước 2a.
+5. **Gối đầu** (luồng v4, mục 11): mục tiêu tối thiểu 2 tập/ngày (Sếp đặt 2026-12-06), cần 3 làn tập chạy song song cộng MrBeast; đạt chắc khi có phần cứng (`research/pipeline-v4-proposal.md` mục 3.2, 4; kiến nghị K1). Trên Mac mini M2 16 GB: tối đa 3 làn, máy chỉ chạy Raumfahrt. Việc nặng (render, Whisper, nén nguồn) chạy lần lượt qua hàng đợi `heavy.py`; tải tư liệu chạy nền từ bước 2a.
 6. **Chi phí Opus**: 7 khâu mỗi tập. Riêng chốt mắt ở 6c tốn khoảng 10-15 nghìn token. Đo `tokens_claude` từng tập; nếu chạm giới hạn thì xem lại phân vai ở bản nâng cấp.
 7. **Chỉ tiêu mỗi tập** (ghi vào `status.yaml`):
    - Kịch bản ≤ 3 vòng.
@@ -148,7 +148,7 @@ Mục tiêu: lỗi bị bắt càng sớm càng rẻ, **không bao giờ render 
    - Bước 4a (cổng giọng ĐẠT): đoạn giọng thừa không còn trong kịch bản.
    - Bước 4c (ảnh ghép, ảnh AI): ảnh AI có `rejected:` trong `images.yaml`; clip của cảnh đã bỏ.
    - Bước 4e (chấm chương): đoạn render cũ của cảnh đã có bản render mới; bản sao gửi người chấm trong `qa/runs/`.
-   - Lệnh chỉ xóa trong thư mục tập, ghi từng file vào `log.md` trước khi xóa. Gắn tự động vào cuối các script ở cửa sổ sửa code kế tiếp (khóa code trong tập, mục 5.4); tới lúc đó người chạy bước gọi tay.
+   - Lệnh chỉ xóa trong thư mục tập, ghi từng file vào `log.md` trước khi xóa. Máy tự chạy `prune.auto` ở cuối `footage.py add/probe`, `voice.py`, `prep_assets.py`, `render.py` (từ 2026-12-05); vẫn chạy tay khi cần.
 10. **Bài học E001 cho bước tư liệu và kế hoạch cảnh** (sổ lỗi 41, 43; sổ tay A.8, B.1, D):
    - Bước 2a: kiểm ngay có hình chuyển động của **nhân vật chính** với giấy phép rõ. Độ dài đoạn kể về một người hoặc vật phải vừa với lượng hình hợp lệ của họ; thiếu hình thì rút đoạn kể ở bước 3, không lấp bằng ảnh lặp.
    - Bước 3 và 4b: **6 phút đầu** có tiếng gốc hoặc lời nhân chứng sớm (ít nhất 1-2 đoạn); ảnh tĩnh và sa bàn mỗi thứ dùng 1 lần cả tập, không dồn ở đoạn mở. Kiểm tỉ lệ video theo từng đoạn 6 phút, không chỉ cả tập.
@@ -166,12 +166,12 @@ Mọi lệnh chạy từ gốc repo: `.venv/bin/python core/scripts/<script>.py`
 | 4a | `voice.py`, `gemini_run.py --role qc-voice` | Giọng, so Whisper, nghe | máy, Neon High |
 | 4b | `timeline.py`, `plan_lint.py` | Dòng thời gian, phụ đề `.srt`, mốc chương; **lớp chặn 1** | Opus viết `edl.json`; máy |
 | 4c | `gen_images.py`, `prep_assets.py`, `contact_sheet.py`, `gpt_review.py asset/sheet` | Ảnh AI, cắt clip, ảnh ghép; **lớp chặn 2** | máy, GPT 6.2 sol |
-| 4d | `gemini_run.py --role builder-p2` | Sửa gộp Pha 2 | Neon Med |
+| 4d | Opus sửa `edl.json` theo `qa/sheet_review.md` (vai `builder-p2` còn trong máy, luồng v4 không dùng) | Sửa gộp Pha 2 | Opus |
 | 4e | `mix_audio.py`, `render.py --chapter`, `gemini_run.py --role qc-chapter` | Trộn âm liền, render theo cảnh có cache, nháp chương; **lớp chặn 3** | máy, Neon High |
 | 5 | skill `dong-goi` + `tao-thumbnail`, `gpt_review.py thumb`, `gemini_run.py --role qc-thumbnail / qc-package`, `meta_check.py`, `status.py thumb-offer / thumb-choice` | Thumbnail (2 phương án, Sếp chọn), metadata | Opus, GPT 6.2 sol, Carbon Med, Neon Med, Sếp |
 | 6a-6b | `render.py --final`, `gemini_run.py --role qc-final / vs-reference` | Ghép từ cache, 3 đoạn 480p; **lớp chặn 4** | máy, Neon High |
 | 6c | `preview.py`, `status.py dieu9 / signoff` | Chốt mắt, bảng kiểm Điều 9, khóa mã băm | Opus |
-| 6d | `deliver.py`, `deliver.py thumb`, `deliver.py --purge-due` | Lên Drive, sổ kho, giao thumbnail Sếp chọn, xóa media sau 12 giờ (giữ 2 phương án khi Sếp chưa chọn) | GPT 6.2 sol Low |
+| 6d | `deliver.py`, `deliver.py thumb`, `deliver.py --purge-due` | Lên Drive, sổ kho, giao thumbnail Sếp chọn, xóa media sau 12 giờ (giữ 2 phương án khi Sếp chưa chọn) | Sonnet 5.5 |
 | 7 | `deliver.py published`, `gemini_run.py --role analyst` | Ghi đăng, bài học | Sếp, Neon Med |
 | mọi lúc | `status.py list / show / override / resume` | Trạng thái, trần vòng, ngoại lệ của Opus | Opus |
 
@@ -242,3 +242,28 @@ Căn cứ: `research/pipeline-v3-proposal.md` (rà soát E001-E002, QC Fable 5.2
 - **Cũng đã làm trong 0A**: danh mục cảnh `shots.py <mã> --src F05 --range 0:00-12:00` rồi `--describe` (GPT 6.2 sol mô tả vật, nơi, người, chữ trên hình, điểm đẹp, chuyển động; `plan_lint` đòi đoạn cắt nằm trọn trong một cảnh danh mục); `docs/visual-policy.md` chèn vào lời nhắc GPT và tài liệu Neon High; thử tên lấy cả khối thực thể `facts.md`; `voice.py` đánh dấu nghi tiếng thở; ảnh xem trước không cần `drawtext` (sổ lỗi 31), tải có User-Agent (32), dò viền bỏ qua nguồn 16:9 (33, 35), cắt đuôi tiếng dư (51), cột nhóm độ dài ở sổ kho (30); `cost_unit` theo bảng giá công khai (ước tính, có nguồn); sổ ký tự TTS `qa/tts_ledger.jsonl`.
 - **Còn lại** (xem `research/pipeline-v3-proposal.md` mục 4): chép lời phim gốc bằng mlx-whisper vào danh mục cảnh (0.16); chuyển từ điển và các sổ dùng chung sang thư mục hub, sao lưu hub lên Drive khi giao kho (phần dữ liệu của 0.3); `status.py metrics` đo thời gian làm thật chưa đạt nghiệm thu (đo theo khoảng trống 15 phút ra 5,9 giờ làm cho E002, đếm tay 7,8 giờ: cần agent ghi mốc bắt đầu/kết thúc bước); dò tiếng thở chưa có mẫu xấu để nghiệm thu; toàn bộ đợt 0B (3D `@remotion/three`, ảnh tách nền, sổ minh họa dùng chung và kiểm trùng minh họa giữa các tập).
 - **Luật dọn media bị loại giữ nguyên** (luật cứng 13): xóa ngay video, ảnh, âm thanh bị cổng loại khi đã có bản thay ĐẠT và không còn trong `edl.json`, `footage.yaml`, `oton.yaml`, `images.yaml`; ghi nhật ký tập (tên file, nguồn/link, lý do) trước khi xóa; không xóa cache cảnh đã ĐẠT, file tập khác, thư viện nhạc chung, thứ ngoài thư mục tập. Đồ minh họa bị loại theo cùng luật.
+
+## 11. Luồng v4 (áp đầy đủ từ E006; Fable 5.2 vòng 2 DUYỆT 82/100)
+Căn cứ: `research/pipeline-v4-proposal.md` (rà soát E001-E005; mục tiêu Sếp: tối thiểu 2 tập/ngày, chất lượng > thời gian > token) và 2 phiếu QC `research/pipeline-v4-qc-r1.md`, `-r2.md`. Không đổi luật nào Sếp đã chốt; v4 đổi thứ tự, song song, người chạy, ngữ cảnh, sửa lỗi máy và thêm kiểm tra. Máy: `core/config.yaml` khối `v4` (`from: 6`). Tập E003-E005 áp theo bảng mục 5 của đề xuất: đổi phiên/người chạy chỉ ở ranh giới bước; phần chạm `core/` chỉ khi MrBeast cho `status.py upgrade-core`.
+
+| Mã | Việc | Lệnh / file |
+|---|---|---|
+| V1 | Neon High chương và bản cuối nhận `review-brief.md` + `visual-policy.md` (sửa thiếu dấu phẩy, sổ lỗi 65; lên main 2026-12-06) | `gemini_run.py`; `doctor.py` kiểm mọi file trong `ROLES` |
+| V2 | **Một phiên một bước**: 8 phiên (tư liệu; kịch bản; thumbnail sớm; giọng; Pha 1 + minh họa; máy + ảnh ghép + Pha 2; vòng chương; bản cuối + chốt + kho). Phiên đọc `AGENTS.md`, skill của bước, `HANDOFF.md` + `log.md` của tập và đúng mục luật skill trỏ tới; cuối phiên ghi `HANDOFF.md` (xong gì, file nào, việc dở, quyết định). Chỉ chuyển phiên khi bước xong | skill `san-xuat-tap` |
+| V3 | **Sonnet 5.5 chạy vòng máy** tầng C (render, gửi chấm chương, `qa/fixlist_chNN.md` là mục lục trỏ dòng của phiếu chấm gốc, giao kho). Không sửa cảnh, không ghi ngoại lệ, không chốt. Pha 2 do Opus, đọc phiếu gốc | skill `dung-tap`, `giao-kho` |
+| V4 | **Dùng đúng phiếu đề theo lô hiện hành** (2 lô/tuần, 5-6 đề, mỗi đề top 3 tiêu đề; Sếp duyệt đề + tiêu đề cùng lúc). Làn nhanh và lúc lô hết đề: mở tập khi mới duyệt chủ đề (`status.yaml` chưa có `title_approved`), chỉ làm tư liệu + facts tới khi Sếp duyệt tiêu đề. Tăng số đề mỗi lô là kiến nghị K4 | skill `quet-song`; `new_episode.py --title-approved` |
+| V5 | **Thumbnail sớm (gđ 1b)**: ngay khi cổng bảng phủ ĐẠT; ảnh nền từ mốc tư liệu đã gán trong `coverage.md`; `goi-dang/metadata.md` nháp (Titel + câu đầu Beschreibung) trước khi gửi Carbon; `thumb-offer` sớm để Sếp chọn trong lúc dựng. Từ E006 **signoff chặn** khi nguồn ảnh nền của phương án đã trình không còn trong `edl.json`; chữ/số trên thumbnail Opus đối chiếu với bản cuối ở bước chốt mắt (Điều 9 dòng 7) | skill `dong-goi`, `tao-thumbnail`; `status.py signoff` |
+| V5b | **Xoay vòng khi chạy song song (đúng luật 3.4, không đổi luật)**: "tập liền nhau" theo thứ tự chốt tiêu đề (trong lô: thứ tự phiếu lô). Tập trước chưa có lựa chọn của Sếp thì cả 2 phương án của tập sau tránh mọi biến thể tập trước đã trình. Giữ chỗ biến thể trong `research/so-dong-goi.md` ngay khi bắt đầu phiên thumbnail; đổi biến thể thì ghi lại trước khi dựng | skill `tao-thumbnail`, `dong-goi` |
+| V6 | Thứ tự cổng thumbnail: máy (`render_thumb.py`, tờ `-check.jpg`, `check_title.py --thumb` bắt chữ lặp tiêu đề) → Opus tự kiểm bảng bước 5 của `tao-thumbnail` (thêm 2 dòng Carbon hay chê: số trên ảnh có trong 60 giây đầu, ảnh nền đúng thời điểm) + đối chiếu nguyên tắc kênh → vidIQ ≥ 80 → GPT → **Carbon chỉ cho 2 phương án cuối** | skill `tao-thumbnail` |
+| V7 | **Chấm chương song song** tối đa 3 lượt Neon High; chương render xong là gửi chấm. An toàn nhờ khóa ghi theo tập (`rz.ep_lock`); tập trên `core_ver` cũ chấm tuần tự | `gemini_run.py --role qc-chapter` (nhiều tiến trình) |
+| V8 | Lượt chấm độc lập chạy song song: fact-check ∥ qc-promise; GPT hook/bảng phủ chạy nền; qc-package ∥ qc-final ∥ vs-reference | skill `viet-kich-ban`, `qc-tap` |
+| V9 | **Bảng phủ chấm lại có phạm vi**: dòng không đổi giữ kết luận cũ (kể cả SAI); chỉ gửi GPT dòng mới/đổi; `--full` soi lại cả bảng | `coverage.py --review [--full]`, `qa/coverage_cache.json` |
+| V10 | Lối thoát cho câu khẳng định cụ thể không có tư liệu hợp pháp: đổi sang minh họa hoặc viết lại câu trước khi tính tới ngoại lệ (mục soạn sẵn `phu-khong-tu-lieu-hop-phap` trong `policy.yaml` chờ MrBeast duyệt) | skill `viet-kich-ban` |
+| V11 | Cổng kịch bản chấm thêm **6 tiêu chí kênh mẫu** (`review-brief.md` mục "Kịch bản"); **SFX dưới 1 điểm/phút là lỗi** `plan_lint` từ E006 | `review-brief.md`, `plan_lint.py` |
+| V12 | **Hàng đợi việc nặng toàn máy** (render, Whisper, nén nguồn, chụp minh họa): một việc một lúc, chờ khi RAM trống/swap/ổ dưới ngưỡng (`config v4.heavy`); Remotion 3 luồng ban ngày, 4 ban đêm (không vào mã băm cảnh). Tập trên `core_ver` cũ chỉ dùng `heavy.py` của main làm vỏ bọc lệnh khi MrBeast cho | `heavy.py run --what … -- <lệnh>`, `heavy.py status`; `rz.heavy_slot` trong `render.py`, `voice.py`, `contact_sheet.py` |
+| V13 | **Khám máy và bảng làn**: RAM, swap, ổ, tiến trình, hàng đợi nặng; mọi tập trên mọi worktree (bước suy từ sổ cổng, cờ dừng, `core_ver`, hạn xóa media); chữ luật cũ còn sót (`config v4.retired`); worktree thiếu nối tắt `.venv`/`node_modules`; vai Gemini trỏ file có thật | `doctor.py [--strict] [--no-board]` |
+| V14 | **Đưa thay đổi lên main**: (a) luật Sếp chốt trực tiếp có hiệu lực ngay, MrBeast ghi `decisions.md` tập nào áp và cho `upgrade-core` tập chưa qua bước liên quan; (b) mọi thay đổi khác (luật MrBeast, skill, `core/`) gộp vào main 2 đợt/ngày (12:30, 21:00); tập đang chạy chỉ `upgrade-core` khi chưa vào 4b, trừ ngoại lệ có lý do MrBeast ghi (luật cứng 16), vd nhận bản sửa V1 trước 4e; lỗi máy chặn tập thì đợt khẩn | MrBeast |
+| V15 | **Worktree không cần tiền tố lệnh**: `rz.HUB` tự suy ra thư mục IDOHART UNIVERSE từ thư mục `.git` chung của repo chính (biến `RZ_HUB` chỉ còn để ghi đè), nên lệnh `.venv/bin/python core/scripts/...` khớp mẫu quyền. Quyền dùng chung cho mọi worktree là kiến nghị K5 | `rz.py`, `doctor.py` |
+
+**Lịch máy**: 2 tập/ngày cần 3 làn tập + MrBeast (`research/pipeline-v4-proposal.md` mục 3.2). Trên Mac mini M2 16 GB dùng chung với dự án khác: khoảng 1 tập/ngày; M2 dành riêng Raumfahrt, 3 làn: chạm 2 tập/ngày theo tính toán nhưng không dư RAM; máy 32-48 GB dành riêng + SSD 2 TB: 2-2,5 tập/ngày (kiến nghị K1).
+**Đo**: `status.py metrics <mã>` có thêm `token_claude` (lượt, đọc/ghi ngữ cảnh, đầu ra; từ nhật ký phiên Claude của worktree tập, khoảng mở tập → giao kho). Ước v4 (chờ đo E006-E008): làm thật 9-12 giờ, token đọc ngữ cảnh 120-220 triệu mỗi tập.

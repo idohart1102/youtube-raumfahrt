@@ -16,7 +16,7 @@ Căn cứ:
 2. **Ưu tiên sóng mới nhất và nóng nhất.**
    - Lý tưởng: sóng xuất hiện **không quá 3 ngày** tính đến lúc bắt đầu làm.
    - Không có thì lùi khung (Bước 1), miễn là sóng **còn sống** (đang lên hoặc đi ngang) lúc bắt đầu làm.
-   - Sản xuất nhắm khoảng 1 tập/ngày, gối đầu 3 tập (`docs/pipeline.md` mục 6). Sóng tin tức chỉ sống 2-3 ngày nên khó kịp; sóng đề tài và sóng đoán trước an toàn hơn.
+   - Sản xuất nhắm tối thiểu 2 tập/ngày (Sếp đặt 2026-12-06, kèm điều kiện phần cứng), gối đầu 3 làn tập (`docs/pipeline.md` mục 6). Sóng tin tức chỉ sống 2-3 ngày nên khó kịp; sóng đề tài và sóng đoán trước an toàn hơn.
 3. **Sóng có thể nằm ngoài ngách.** Kết hợp được thì kết hợp: động vật, hàng không, Chiến tranh Lạnh, DDR, công nghệ, thời tiết, kỷ niệm. **Mối nối phải nằm trong chính câu chuyện**, không chỉ trên tiêu đề (hiến pháp Điều 3 mục 7).
 4. **Lời hứa và tư liệu chặn trước.** Sóng nóng mà không phải chuyện có thật của ngành vũ trụ, hoặc không có tư liệu hợp pháp, thì bỏ.
 5. **Phải có góc mới.** Cùng đề với video khác thì phải có điều họ chưa kể (hiến pháp Điều 3 mục 10).

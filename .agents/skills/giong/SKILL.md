@@ -12,7 +12,7 @@ Thông số: `core/config.yaml` mục voice, căn cứ ở `docs/voice-konrad.md
    - Tên SAI: sửa mục chung trong `core/lexicon.yaml` theo đề xuất trong `qa/qc-lexicon_v<N>.md` (tránh ei, th, aw, Sp-, Hj-), rồi `--audition` lại (chỉ thử tên còn thiếu). Lượt nghe tốn vài trăm ký tự.
    - Còn tên chưa đạt thì `voice.py` không tạo giọng cả tập (trừ `--skip-audition "lý do"`, ghi log.md).
 1. `voice.py <mã>`:
-   - Tạo các đoạn mới hoặc đã đổi chữ (có cache), căn chữ bằng Whisper, so với chữ gốc.
+   - Tạo các đoạn mới hoặc đã đổi chữ (có cache), căn chữ bằng Whisper, so với chữ gốc. Whisper tự xếp vào hàng đợi việc nặng toàn máy (luồng v4, `core_ver` mới); tập cũ bọc lệnh bằng `heavy.py run --what whisper --ep <mã> -- <lệnh>` khi MrBeast cho.
    - Kết quả ở `qa/voice_check.md`, có danh sách nghi.
    - Đoạn khớp dưới 85% thì máy tự tạo lại 1 lần.
    - Trạng thái "uncertain" của TTS: báo MrBeast, không tự gửi lại.

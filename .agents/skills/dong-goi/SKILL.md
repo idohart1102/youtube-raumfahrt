@@ -46,6 +46,9 @@ Công cụ:
 6. **Liệt kê dữ kiện cần kiểm.** Con số nào chưa có nguồn thì đánh dấu "chưa kiểm". Không chốt tiêu đề có con số chưa kiểm.
 7. **Gửi duyệt** tiêu đề theo `dat-tieu-de` mục 5 (bảng video mẫu, top 3 kèm nghĩa tiếng Việt, điểm vidIQ, lý do, ghi chú độ chính xác, 1 phương án khuyên); 2 ý thumbnail gửi kèm cho biết hướng (Sếp chọn ở gđ 2, khi đã có ảnh thật). Các việc khác cứ đi tiếp.
 
+## Giai đoạn 1b (luồng v4): thumbnail sớm, ngay khi cổng bảng phủ ĐẠT
+Từ E006 (E004, E005 đã làm sớm): dựng thật 2 phương án theo skill `tao-thumbnail` (mục 3 "gđ 1b", thứ tự cổng V6, xoay vòng V5b), song song với bước giọng; ảnh nền từ mốc tư liệu đã gán trong `coverage.md`; `goi-dang/metadata.md` nháp trước khi gửi Carbon; `status.py thumb-offer` để Sếp chọn trong lúc tập dựng. Giai đoạn 2 khi đó chỉ kiểm lại: tiêu đề vẫn đúng video, nguồn ảnh nền còn trong `edl.json`, chữ/số trên ảnh có trong bản cuối.
+
 ## Giai đoạn 2: sau khi dựng video (thumbnail thật)
 Đầu ra: thumbnail trong `episodes/<mã tập>/goi-dang/thumb/` (media không vào Git), metadata ở `goi-dang/metadata.md`. Cập nhật phiếu và sổ.
 

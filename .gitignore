@@ -33,3 +33,7 @@ research/brand/logo-r/ref/
 research/brand/logo-r/work/
 research/brand/logo-r/remotion-demo/node_modules
 research/brand/logo-r/remotion-demo/public/
+.venv
+# luồng v4: khóa ghi theo tập, file tạm khi ghi status.yaml nguyên tử
+episodes/*/qa/.lock
+episodes/**/.*.tmp

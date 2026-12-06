@@ -208,8 +208,8 @@ def v3_checks(ep, epi, tl, ctx, plan, content_end, E, W):
     # SFX: mật độ (sổ tay B.2: 1,5-3 điểm/phút)
     aud = rz.load_json(ep / 'build' / 'audio_plan.json', {})
     per_min = len(aud.get('sfx', [])) / max(1, content_end / 60)
-    if per_min < 1:
-        W.append(f'SFX {per_min:.1f} điểm/phút (sổ tay B.2: 1,5-3; E002 có 0, so kênh mẫu chê âm trường phẳng)')
+    if per_min < 1:  # luồng v4 (V11): lỗi từ v4.from; tập cũ vẫn là cảnh báo
+        (E if rz.v4(ep) else W).append(f'SFX {per_min:.1f} điểm/phút (sổ tay B.2: 1,5-3; E002 có 0, so kênh mẫu chê âm trường phẳng)')
 
 
 def main():

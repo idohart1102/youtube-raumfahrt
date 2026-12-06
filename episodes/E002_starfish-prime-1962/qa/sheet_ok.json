@@ -1,17 +1,10 @@
 {
  "s001": {
-  "h0": "e8fbcfc4a87e",
+  "h0": "4c362ff02910",
   "by": "gpt-6.2-sol",
-  "page_sha": "8727fc31273e",
-  "ts": "2026-12-05T21:16:30",
-  "note": ""
- },
- "s002": {
-  "h0": "45f5b1247328",
-  "by": "gpt-6.2-sol",
-  "page_sha": "8727fc31273e",
-  "ts": "2026-12-05T21:16:30",
-  "note": "Khung đầu gần như nối liền khung cuối s001. Máy bay lọt vào khung cuối khi lời vẫn kể về tiệc trên sân thượng."
+  "page_sha": "eeb189113d29",
+  "ts": "2026-12-06T09:01:39",
+  "note": "Ba khung quả cầu lửa đã khai hình đứng thay. Lời mở không xác định góc quay là ở Honolulu. Cú cắt đầu ở 5,7 giây."
  },
  "s008": {
   "h0": "e4cb741e9cc5",
@@ -28,11 +21,11 @@
   "note": ""
  },
  "s011": {
-  "h0": "601952379323",
+  "h0": "e8fd470fc2ed",
   "by": "gpt-6.2-sol",
-  "page_sha": "44d300e452d4",
-  "ts": "2026-12-05T21:16:30",
-  "note": ""
+  "page_sha": "42eba7effb58",
+  "ts": "2026-12-06T09:01:39",
+  "note": "Ba khung có logo R. Sơ đồ ở khung cuối gạch bỏ vị trí trên thành phố và sát mặt biển, rồi đánh dấu độ cao 400 km, khớp lời Đức."
  },
  "s012": {
   "h0": "9a03b21a798d",
@@ -462,11 +455,11 @@
   "note": ""
  },
  "s104": {
-  "h0": "6bbdb38cc7f8",
+  "h0": "9a7d1ce3f1de",
   "by": "gpt-6.2-sol",
-  "page_sha": "e40f61566912",
-  "ts": "2026-12-06T00:34:21",
-  "note": "Cả ba khung hoạt họa còn viền đen dọc mỏng."
+  "page_sha": "eeb189113d29",
+  "ts": "2026-12-06T09:01:39",
+  "note": "Cả bốn khung có viền tối hẹp ở hai mép. Đoạn hoạt họa đã khai hình đứng thay và câu đọc chỉ dẫn vào diễn biến."
  },
  "s105": {
   "h0": "31f3a1cd1fb8",
@@ -1630,19 +1623,12 @@
   "ts": "2026-12-05T23:12:35",
   "note": "Ảnh trụ sở LHQ năm 2023 đã khai hình đứng thay và có caption ghi năm. Khung dọc để dải đen rộng hai bên."
  },
- "s247": {
-  "h0": "a562e7d62cc7",
-  "by": "gpt-6.2-sol",
-  "page_sha": "4d667dcff4b5",
-  "ts": "2026-12-05T23:12:35",
-  "note": "Khung đen 1023,2–1048,0 giây là nền dành cho phần nguồn và màn hình kết theo thiết kế dựng."
- },
  "s117": {
-  "h0": "4a0d2584de41",
+  "h0": "b36c8e3e8948",
   "by": "gpt-6.2-sol",
-  "page_sha": "e40f61566912",
-  "ts": "2026-12-06T00:34:21",
-  "note": "Cả ba khung là sơ đồ hoạt họa, phù hợp với lời dẫn sang phía bên kia xích đạo."
+  "page_sha": "eeb189113d29",
+  "ts": "2026-12-06T09:01:39",
+  "note": "Cả ba khung cho thấy bản đồ Thái Bình Dương, nhưng khó xác định New Zealand khi lời đọc nêu địa danh này."
  },
  "s118m": {
   "h0": "e34e9eb06719",
@@ -1699,5 +1685,19 @@
   "page_sha": "e40f61566912",
   "ts": "2026-12-06T00:34:21",
   "note": "Đúng vệ tinh Telstar. Ảnh chụp năm 1962 dùng khi lời kể lần hỏng cuối tháng 2/1963, mốc ảnh chỉ có trong khai báo nội bộ."
+ },
+ "s165": {
+  "h0": "ab3759496e3d",
+  "by": "gpt-6.2-sol",
+  "page_sha": "eeb189113d29",
+  "ts": "2026-12-06T09:01:39",
+  "note": "Cả ba khung đều ghi «Andover, Juli 1962», giúp người xem phân biệt thời điểm quay ăng-ten với lần khôi phục Telstar vào tháng 12."
+ },
+ "s002": {
+  "h0": "9a7896b74c1e",
+  "by": "gpt-6.2-sol",
+  "page_sha": "d3afd64cc498",
+  "ts": "2026-12-06T09:09:57",
+  "note": "Cả ba khung dùng bản đồ minh họa để định vị Honolulu. Logo R hiện rõ ở góc phải trên."
  }
 }

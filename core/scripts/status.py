@@ -18,6 +18,7 @@
 import argparse
 import re
 import sys
+from pathlib import Path
 
 import rz
 import sigs
@@ -109,6 +110,34 @@ def cmd_override(a):
     print('đã ghi ngoại lệ')
 
 
+def cmd_carry(a):
+    """Mang kết quả chấm chương sang bản chỉ khác mã bộ mẫu (sổ lỗi 63). Chỉ cổng chapter:chNN; MrBeast/Sếp duyệt.
+    Máy kiểm: tính lại chữ ký chương với mã bộ mẫu ở --code-commit phải ra đúng bản đã ĐẠT (--from-sig, mặc định bản ĐẠT
+    gần nhất); có số đo khung trong qa/chapter_carry.json; lý do ghi người quyết. Thiếu một điều kiện thì từ chối."""
+    ep = rz.episode_dir(a.episode)
+    who = 'Sếp quyết' if a.by == 'sep' else 'MrBeast quyết'
+    if who not in a.reason or len(a.reason) < 25:
+        sys.exit(f'carry phải ghi rõ "{who} <ngày>: ..." và lý do cụ thể')
+    ch = a.chapter
+    if not re.fullmatch(r'ch\d\d', ch):
+        sys.exit('carry chỉ áp cho cổng chapter:chNN')
+    frm = a.from_sig
+    if not frm:
+        G = [g for g in rz.gates(ep) if g['gate'] in (f'chapter:{ch}', f'override:chapter:{ch}') and g['verdict'] == 'ĐẠT']
+        if not G:
+            sys.exit(f'chapter:{ch} chưa có bản nào ĐẠT')
+        frm = G[-1]['in_sha']
+    rec = {'from_sig': frm, 'to_sig': sigs.chapter_sig(ep, ch), 'code_commit': a.code_commit, 'by': who, 'reason': a.reason, 'ts': rz.now()}
+    got, why = sigs.chapter_carry_check(ep, ch, rec)
+    if not got:
+        sys.exit(f'từ chối carry {ch}: {why}')
+    d = rz.load_json(ep / sigs.CARRY_FILE, {})
+    d.setdefault('carried', {})[ch] = rec
+    rz.save_json(ep / sigs.CARRY_FILE, d)
+    rz.log(ep, f'carry chapter:{ch}: {why} (bản hiện tại {rec["to_sig"]})')
+    print(f'đã carry chapter:{ch}: {why}')
+
+
 def override_sep(a, ep, neon):
     """Ngoại lệ cổng Neon High do Sếp quyết (MrBeast chuyển lời). Hẹp: một cổng, đúng bản đã chấm ở lượt cuối
     (in_sha của lượt đó phải khớp bản hiện tại), lý do phải ghi "Sếp quyết". Sửa bản sau đó thì ngoại lệ mất hiệu lực."""
@@ -149,6 +178,24 @@ def cmd_dieu9(a):
     print(p)
 
 
+SRC_KEY = re.compile(r'\b([FI]\d{2,3})\b')
+
+
+def thumb_source_warn(ep, tc) -> list[str]:
+    """Luồng v4 (V5): mỗi phương án thumbnail đã trình ghi nguồn ảnh nền (ô nguon, vd "I21 NASA sl4-143-4706"); mã nguồn đó phải còn
+    trong edl.json (src, img, lớp minh họa). Trả danh sách cảnh báo; rỗng khi khớp hoặc không đọc được mã nguồn."""
+    edl = ep / 'edl.json'
+    if not edl.exists():
+        return []
+    used = set(re.findall(r'"([FI]\d{2,3})"', edl.read_text(encoding='utf-8')))
+    out = []
+    for k, o in sorted((tc or {}).get('offer', {}).items()):
+        m = SRC_KEY.search(str(o.get('nguon') or ''))
+        if m and m.group(1) not in used:
+            out.append(f'phương án {k} ({o.get("file")}): ảnh nền {m.group(1)} không còn trong edl.json')
+    return out
+
+
 def cmd_signoff(a):
     ep = rz.episode_dir(a.episode)
     st = rz.status(ep)
@@ -186,6 +233,12 @@ def cmd_signoff(a):
         if why:
             sys.exit(f'thumbnail (v5.0): {why}')
         sig['thumbs'] = {o['file']: o['sha'] for o in tc['offer'].values()}
+        tw = thumb_source_warn(ep, tc)  # luồng v4 (V5): thumbnail làm sớm, ảnh nền phải còn trong video
+        if tw:
+            if rz.v4(ep) and (rz.CFG.get('v4') or {}).get('thumb_source_block', True):
+                sys.exit('thumbnail (v4): ' + '; '.join(tw) + '. Làm lại phương án đó, qua đủ cổng, trình Sếp lại (thumb-offer)')
+            rz.log(ep, 'CẢNH BÁO thumbnail: ' + '; '.join(tw) + ' (Opus đối chiếu ở bước chốt mắt)')
+            print('CẢNH BÁO thumbnail: ' + '; '.join(tw))
         sig['thumb_choice'] = tc.get('pick')
         if not tc.get('pick'):
             rz.log(ep, 'chốt khi Sếp chưa chọn thumbnail: phần thumbnail chưa giao kho tới khi Sếp chọn (status.py thumb-choice)')
@@ -520,7 +573,44 @@ def metrics(ep):
     out['tien_usd'] = {k: (round(p * n, 2) if p is not None else None) for k, (p, n) in parts.items()}
     known = [v for v in out['tien_usd'].values() if v is not None]
     out['tien_usd']['tong_da_biet_gia'] = round(sum(known), 2) if known else None
+    if opened:
+        out['token_claude'] = claude_tokens(opened, done or (_ts(G[-1]['ts']) if G else opened))
     return out
+
+
+def claude_tokens(t0, t1) -> dict:
+    """Luồng v4: token Claude của worktree tập trong khoảng mở tập → giao kho, đọc nhật ký phiên ~/.claude/projects/<thư mục>/.
+    Giờ nhật ký là UTC; giờ tập là giờ máy. Chỉ đếm khi một worktree chạy một tập (luật cứng 16: một tập một nhánh)."""
+    import datetime as dt  # noqa: PLC0415
+    import json  # noqa: PLC0415
+    d = Path.home() / '.claude' / 'projects' / re.sub(r'[^A-Za-z0-9]', '-', str(rz.ROOT))
+    tot = {'luot': 0, 'doc_ngu_canh': 0, 'ghi_ngu_canh': 0, 'dau_ra': 0}
+    if not d.exists():
+        return tot
+    a, b = (t.astimezone(dt.timezone.utc) if t.tzinfo else t.astimezone().astimezone(dt.timezone.utc) for t in (t0, t1))
+    seen = set()
+    for f in list(d.glob('*.jsonl')) + list(d.glob('*/subagents/*.jsonl')):
+        for line in f.open(encoding='utf-8', errors='ignore'):
+            if '"usage"' not in line:
+                continue
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            m = r.get('message') or {}
+            u = m.get('usage') if isinstance(m, dict) else None
+            ts = r.get('timestamp')
+            if not u or not ts or m.get('id') in seen:
+                continue
+            t = dt.datetime.fromisoformat(ts.replace('Z', '+00:00'))
+            if not a <= t <= b:
+                continue
+            seen.add(m.get('id'))
+            tot['luot'] += 1
+            tot['doc_ngu_canh'] += u.get('cache_read_input_tokens') or 0
+            tot['ghi_ngu_canh'] += (u.get('cache_creation_input_tokens') or 0) + (u.get('input_tokens') or 0)
+            tot['dau_ra'] += u.get('output_tokens') or 0
+    return tot
 
 
 def cmd_metrics(a):
@@ -595,6 +685,13 @@ def main():
     p.add_argument('--reason', required=True)
     p.add_argument('--by', choices=['opus', 'sep', 'mrbeast'], default='opus',
                    help='sep: Sếp quyết; mrbeast: MrBeast quyết thay Sếp; cho qua cổng Neon High ở đúng bản đã chấm')
+    p = sub.add_parser('carry', help='mang kết quả chấm chương sang bản chỉ khác mã bộ mẫu (sổ lỗi 63)')
+    p.add_argument('episode')
+    p.add_argument('--chapter', required=True)
+    p.add_argument('--code-commit', required=True, help='commit git của core/remotion lúc chấm chương')
+    p.add_argument('--from-sig', default='', help='chữ ký đã chấm ĐẠT (mặc định: bản ĐẠT gần nhất)')
+    p.add_argument('--by', choices=['sep', 'mrbeast'], default='mrbeast')
+    p.add_argument('--reason', required=True)
     p = sub.add_parser('upgrade-core')
     p.add_argument('episode')
     p.add_argument('--reason', required=True)

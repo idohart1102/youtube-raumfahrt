@@ -4,7 +4,7 @@ description: Bước 5-6c của Raumzeugen - thumbnail và metadata, ghép bản
 ---
 
 # QC cuối và chốt
-1. **Thumbnail và metadata (Opus)**: skill `dong-goi` giai đoạn 2; thumbnail làm theo skill `tao-thumbnail` (mẫu thắng, đúng 2 phương án, chấm vidIQ, **đối chiếu nguyên tắc kênh**, **Sếp chọn**; luật v5.0 mục 3.5).
+1. **Thumbnail và metadata (Opus)**: luồng v4 làm thumbnail sớm ở gđ 1b (skill `tao-thumbnail`, ngay khi cổng bảng phủ ĐẠT); tới đây chỉ kiểm lại nguồn ảnh nền còn trong `edl.json` và làm metadata. Tập chưa làm sớm thì làm như cũ: skill `dong-goi` giai đoạn 2; thumbnail làm theo skill `tao-thumbnail` (mẫu thắng, đúng 2 phương án, chấm vidIQ, **đối chiếu nguyên tắc kênh**, **Sếp chọn**; luật v5.0 mục 3.5).
    - 2 phương án ở `goi-dang/thumb/` (đúng 2 file). Metadata ở `goi-dang/metadata.md` (bảng Titel, khối Beschreibung có `[KANAL]`, khối Tags).
    - Titel phải là tiêu đề Sếp đã duyệt (`promise.md` mục 2, skill `dat-tieu-de`). Từ khóa chính không có trong tiêu đề thì phải có trên thumbnail, ở câu đầu Beschreibung và trong Tags (`dat-tieu-de` mục 6).
    - **Chép mốc chương từ `goi-dang/chapters.txt`**, không tự gõ.
@@ -14,12 +14,13 @@ description: Bước 5-6c của Raumzeugen - thumbnail và metadata, ghép bản
 2. **Bản cuối**: `render.py <mã> --final`.
    - Ghép từ cache, không render lại; máy kiểm chuẩn file.
    - Cắt 3 đoạn 480p vào `qa/review/`.
-3. **Lớp chặn 4 (Neon High)**: `gemini_run.py --role qc-final <mã>`.
+3. **Lớp chặn 4 (Neon High)**: `gemini_run.py --role qc-final <mã>`. Luồng v4: chạy song song với `qc-package` và `vs-reference` (khi bắt buộc), mỗi lượt một tiến trình.
    - 3 lượt, mỗi lượt kèm toàn bộ kịch bản, phiếu lời hứa, metadata.
    - Đạt khi ≥ 85 điểm và 0 lỗi nặng; mục tiêu ≥ 90. Tối đa 2 vòng sửa; mỗi lần sửa là sửa cảnh, render chương, rồi ghép lại.
 4. **So kênh mẫu**: `gemini_run.py --role vs-reference <mã>`. Bắt buộc ở 3 tập đầu của mỗi kênh (máy chặn chốt). Sau đó tự giác làm mỗi 5 tập (máy không chặn).
 5. **Opus chốt (bước 6c)**:
    - Đọc báo cáo của Neon High.
    - **Chốt mắt** 6-8 khung ở điểm then chốt (mở, cú lật lớn, đoạn mất mát, kết): `preview.py <mã> --at <giây1>,<giây2>,…` (giây trong `render/final.mp4`) → `goi-dang/preview.png`. Opus xem ảnh này.
+   - **Đối chiếu thumbnail với bản cuối** (luồng v4, V5; Điều 9 dòng 7): chữ và số trên 2 phương án đã trình có trong video; nguồn ảnh nền (ô `nguon` ở `qa/thumb_choice.json`) còn trong `edl.json`. Từ E006 `signoff` tự chặn khi nguồn lạc; E004, E005 (đã trình thumbnail trước khi có `edl.json`) Opus kiểm tay ở bước này. Lệch thì làm lại phương án đó, qua đủ cổng, `thumb-offer` lại.
    - `status.py dieu9 <mã>`, rồi điền `qa/dieu9.md` (11 dòng, có căn cứ). Dòng 11 điền "chờ giao" (sổ kho do `deliver.py` ghi sau khi chốt).
    - `status.py signoff <mã>`: máy kiểm đủ cổng và Điều 9, khóa mã băm bản cuối, metadata, phụ đề, cặp thumbnail đã trình Sếp; ô `thumb_choice` = lựa chọn của Sếp, hoặc rỗng khi Sếp chưa chọn (khi đó `deliver.py` chưa giao thumbnail; `status.py thumb-choice` ghi bù vào ô này).

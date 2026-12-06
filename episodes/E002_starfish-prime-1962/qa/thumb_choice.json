@@ -1,0 +1,23 @@
+{
+ "offer": {
+  "1": {
+   "file": "P1b-1450km.jpg",
+   "sha": "be4c9ab33490f852",
+   "vidiq": 86,
+   "ly_do": "vidIQ 86 cao nhất, Carbon 88; quả cầu lửa thật của chính vụ Starfish (cùng đoạn hook mở video); con số khoảng cách bổ sung cho tiêu đề (nhìn thấy từ cách 1.450 km)",
+   "chu_tren_anh": "1.450 KM / ZU SEHEN (nhìn thấy được từ cách 1.450 km); nhãn 8. JULI 1962 · 23 UHR HAWAII (8/7/1962, 23 giờ Hawaii)",
+   "nguon": "F01 giây 420,8: AEC „High Altitude Weapons Effects“ 1962, gemeinfrei"
+  },
+  "2": {
+   "file": "PA2n-maunaloa-hiro.jpg",
+   "sha": "c468937070ad8c5c",
+   "vidiq": 80,
+   "ly_do": "khác hướng rõ: toàn cảnh vòm sáng bùng sau sườn núi Mauna Loa nhìn từ mặt đất Hawaii (thay cận cảnh quả cầu lửa), cảm xúc kinh ngạc về sức mạnh thay vì khoảng cách, con số đương lượng 90 lần Hiroshima; vidIQ 80, Carbon 84",
+   "chu_tren_anh": "90× / HIROSHIMA (gấp 90 lần Hiroshima); nhãn 8. JULI 1962 · 23 UHR (8/7/1962, 23 giờ)",
+   "nguon": "F05 giây 643,4: DoD/JTF-8 „Starfish Prime Interim Report“ (đoạn Fishbowl Auroral Sequences, STAR FISH MAUNA LOA), gemeinfrei"
+  }
+ },
+ "recommended": "1",
+ "offered_ts": "2026-12-06T12:00:31",
+ "pick": null
+}

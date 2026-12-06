@@ -9,10 +9,11 @@ Luật: hiến pháp Điều 3 mục 2, 3, 5; `docs/footage-sources.md`; sổ ta
 1. **Tìm (Gemini 4 Neon Low)**: `gemini_run.py --role footage-scout <mã>`.
    - Ra bảng nguồn: link tải, giấy phép kèm bằng chứng, năm quay, số phút dùng được, cờ băng tử nạn.
 0. Nhóm độ dài lấy từ phiếu đề xuất, ghi lúc mở tập (`new_episode.py --length-group 22-26`); dùng để xét đủ khoảng 75% tư liệu thật.
-2. **Tải (máy hoặc Codex)**: mỗi nguồn một lệnh `footage.py add <mã> --id F01 --url … --license … --credit … --archive … --year … --title … [--kind] [--death-audio]` (`--credit`, `--archive` bắt buộc: màn hình nguồn cuối video dựng từ hai ô này).
+2. **Tải (máy hoặc Codex)**: mỗi nguồn một lệnh `footage.py add <mã> --id F01 --url … --license … --credit … --archive … --year … --title … [--kind] [--death-audio]` (`--credit`, `--archive` bắt buộc: dùng cho dòng nguồn trong mô tả video và hồ sơ nội bộ; không có màn hình nguồn hay chữ credit trên hình, luật cứng 14).
    - Không có giấy phép rõ thì script từ chối.
    - NARA thì đọc ô "Use Restriction" của từng hồ sơ.
    - Ghi `crop_at` (giây có cảnh sáng) cho phim 4:3 vào `footage.yaml`.
+   - **Nguồn lớn hơn 1,5 GB** (luồng v4): nén lại cùng độ phân giải, H.264 CRF 18, qua hàng đợi việc nặng: `heavy.py run --what nen-nguon --ep <mã> -- ffmpeg -i <gốc> -c:v libx264 -crf 18 -preset slow -c:a copy <mới>`; ghi `log.md` (link gốc vẫn ở `footage.yaml`), rồi xóa file gốc theo luật cứng 13.
 3. **Xem nhanh**: `footage.py preview <mã> F01` ra ảnh ghép mỗi 20 giây để chọn đoạn dùng được. `footage.py probe <mã>` cho tổng số phút video thô.
 4. **Tiếng gốc**: khai từng đoạn trong `oton.yaml` (src, in, dur, phụ đề tiếng Đức „…“, who).
    - **Kiểm người nói** bằng bản ghi lời gốc (Apollo Flight Journal…), ghi vào `speaker_checked`. Không tin Whisper.

@@ -60,7 +60,8 @@ def illus_stills(ep, scenes, times_of):
     job = td / 'job.json'
     job.write_text(json.dumps({'comp': 'Episode', 'stills': stills, 'publicDir': str(ep / 'build' / 'public'),
                                'propsFile': str(ep / 'build' / 'episode.json'), 'opts': {'scale': 0.5}}), encoding='utf-8')
-    subprocess.run(['node', str(rz.CORE / 'remotion' / 'render_chunks.mjs'), str(job)], cwd=rz.CORE / 'remotion', check=False)
+    with rz.heavy_slot('chup-minh-hoa', rz.code_of(ep)):  # luồng v4 (V12)
+        subprocess.run(['node', str(rz.CORE / 'remotion' / 'render_chunks.mjs'), str(job)], cwd=rz.CORE / 'remotion', check=False)
     return out
 
 
@@ -118,6 +119,14 @@ def grab(ep, s, n, illus=None):
     return out
 
 
+def tail_black(epi) -> set:
+    """Cảnh màn đen chạm vùng màn hình nguồn/màn hình kết cuối tập (trống theo thiết kế, hiến pháp Điều 7a): không gửi soi,
+    không tính lượt trượt (sổ lỗi 49). So theo điểm KẾT của cảnh: khi bỏ màn QUELLEN, màn đen bắt đầu sau lời cuối, có thể trước
+    vùng màn hình kết vài trăm ms (E002 2026-12-06: s247 bắt đầu 0,8 s trước endscreen.start)."""
+    end0 = (epi.get('sources') or {}).get('start') or epi['endscreen']['start']
+    return {s['id'] for s in epi['scenes'] if s['kind'] == 'black' and s['end'] > end0 + 0.5}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('episode')
@@ -141,8 +150,8 @@ def main():
     new_pages = []
     scenes = [s for s in epi['scenes'] if not only or s['id'] in only]  # gồm cả cảnh dưới màn nguồn/màn kết
     # màn đen cuối tập (vùng màn hình nguồn/kết theo thiết kế) không gửi soi (sổ lỗi 49)
-    end0 = (epi.get('sources') or {}).get('start') or epi['endscreen']['start']
-    scenes = [s for s in scenes if not (s['kind'] == 'black' and s['start'] >= end0 - 0.5)]
+    tb = tail_black(epi)
+    scenes = [s for s in scenes if s['id'] not in tb]
     ill = illus_stills(ep, [s for s in scenes if s['kind'] == 'illus'],
                        lambda s: [0.3, (s['end'] - s['start']) / 2, max(0.3, s['end'] - s['start'] - 0.3)])
     sd = ep / 'qa' / 'sheet'
