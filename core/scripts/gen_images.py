@@ -122,6 +122,8 @@ def main():
     (ep / 'media' / 'img').mkdir(parents=True, exist_ok=True)
     only = set(filter(None, a.only.split(',')))
     redo = set(filter(None, a.redo.split(',')))
+    # chỉ mục ảnh AI có prompt; ảnh thật cắt nền / mô hình 3D NASA (origin real_cutout, nasa3d) không bao giờ tạo bằng 9router
+    jobs = {i: v for i, v in jobs.items() if isinstance(v, dict) and v.get('prompt') and rz.image_origin(i, v)[0] == 'ai'}
     todo = [i for i in jobs if (not only or i in only) and (i in redo or not (ep / 'media' / 'img' / f'{i}.png').exists())]
     if not todo:
         print('không có ảnh cần tạo')

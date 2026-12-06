@@ -91,6 +91,53 @@ def desc_rules(desc, kws):
     return E, W, counts
 
 
+AI_IMG_WORDS = re.compile(r'Bild|Illustration|Grafik|Modell|Szene|Animation|erstellt|generiert|erzeugt', re.I)
+VOICE_WORDS = re.compile(r'Stimme|Sprecher|Erzähl|Ton\b|Vertonung', re.I)
+NEG_WORDS = re.compile(r'\b(kein\w*|ohne)\b[^.]*\bKI\b|\bKI\b[^.]{0,60}\bnicht\b|\bnicht\s+(mit|durch|von)\s+KI\b', re.I)
+CC_RE = re.compile(r'\bCC[ -]?BY|Creative Commons', re.I)
+
+
+def ai_image_claim(desc: str) -> bool:
+    """Mô tả có câu khẳng định dùng ảnh AI (câu có „KI“ nói về hình, không phải câu về giọng, không phủ định)."""
+    for s in re.split(r'(?<=[.!?])\s+|\n', desc):
+        if re.search(r'\bKI\b', s) and AI_IMG_WORDS.search(s) and not VOICE_WORDS.search(s) and not NEG_WORDS.search(s):
+            return True
+    return False
+
+
+def image_checks(ep, desc):
+    """Ảnh trong images.yaml theo trường `origin` (sổ lỗi 80): chỉ ảnh AI (origin ai, thiếu origin, dấu hiệu AI) đòi câu
+    báo ảnh AI ở Transparenz; ảnh thật cắt nền / mô hình 3D NASA đòi ghi công như tư liệu (ảnh CC: „Creative Commons“ +
+    „bearbeitet“, sổ tay C.1 mục 11, B.5 mục 7). Trả (lỗi, cảnh báo)."""
+    E, W = [], []
+    imgs = rz.load_yaml(ep / 'images.yaml') or {}
+    origins, probs = rz.image_origins(ep)
+    W += [f'images.yaml: {p}' for p in probs]
+    ai = [k for k, o in origins.items() if o == 'ai']
+    claim = ai_image_claim(desc)
+    if ai and not claim:
+        E.append(f'tập có ảnh AI ({", ".join(map(str, ai[:6]))}{"…" if len(ai) > 6 else ""}) mà Transparenz chưa có câu '
+                 'nói rõ ảnh nào làm bằng KI')
+    if not ai and claim:
+        W.append('mô tả nói có ảnh KI nhưng images.yaml không có ảnh AI (mọi mục khai origin real_cutout/nasa3d): '
+                 'sửa Transparenz cho đúng sự thật')
+    low = desc.lower()
+    for k, o in origins.items():
+        if o not in rz.IMG_REAL:
+            continue
+        it = imgs.get(k) or {}
+        lic = str(it.get('license') or '')
+        if CC_RE.search(lic) and not re.search(r'\bCC0\b', lic):
+            if 'creative commons' not in low:
+                E.append(f'{k}: ảnh CC ({lic}) cắt nền, mô tả chưa ghi tên đầy đủ giấy phép „Creative Commons …“ (C.1 mục 11)')
+            if 'bearbeitet' not in low:
+                E.append(f'{k}: ảnh CC ({lic}) đã cắt/chỉnh, mô tả chưa ghi „bearbeitet“ (sổ tay B.5 mục 7)')
+        for f in ('credit', 'author'):
+            if it.get(f) and str(it[f]).lower() not in low:
+                E.append(f'{k}: mô tả chưa ghi công „{it[f]}“ (trường {f} trong images.yaml)')
+    return E, W
+
+
 def secs(ts):
     p = [int(x) for x in ts.split(':')]
     return p[0] * 3600 + p[1] * 60 + p[2] if len(p) == 3 else p[0] * 60 + p[1]
@@ -146,9 +193,9 @@ def main():
         E.append('thiếu chỗ [KANAL] (bản trong kho trung lập về kênh)')
     if not re.search(r'synthetisch', desc):
         E.append('Transparenz chưa nói rõ giọng tổng hợp')
-    imgs = rz.load_yaml(ep / 'images.yaml')
-    if imgs and not re.search(r'\bKI\b', desc):
-        E.append('tập có ảnh AI mà mô tả chưa nói rõ (Transparenz)')
+    e3, w3 = image_checks(ep, desc)
+    E += e3
+    W += w3
     for pat in BANNED:
         if re.search(pat, desc, re.I):
             E.append(f'mô tả có từ cấm "{pat}"')

@@ -124,7 +124,8 @@ def tag_thumbs(ep, vi: dict | None = None) -> list:
 
 
 def _f(ep, *rel):
-    return rz.sha(*[rz.file_sha(ep / r) for r in rel])
+    # images.yaml: bỏ qua trường origin/tool (sổ lỗi 80), file chưa có hai trường này cho đúng mã cũ
+    return rz.sha(*[rz.images_yaml_sha(ep / r) if r == 'images.yaml' else rz.file_sha(ep / r) for r in rel])
 
 
 def voice_sig(ep):

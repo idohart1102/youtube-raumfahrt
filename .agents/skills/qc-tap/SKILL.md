@@ -10,7 +10,7 @@ description: Bước 5-6c của Raumzeugen - thumbnail và metadata, ghép bản
    - **Chép mốc chương từ `goi-dang/chapters.txt`**, không tự gõ.
    - `gpt_review.py thumb <mã>` (đúng thời đại, đúng vật), rồi `gemini_run.py --role qc-thumbnail <mã>` (tối đa 3 vòng). Chấm vidIQ bắt buộc cho cả 2 (Sonnet chạy `vidiq_upload_image` rồi `vidiq_score_thumbnail`), ghi điểm bằng `status.py vidiq <mã> --score <điểm> --thumb <file>`; dưới 80 thì sửa. Hết credit thì báo MrBeast và ghi cờ `status.py vidiq <mã> --pending --reason "…"` (vào kho với cờ "chưa chấm vidIQ", chấm bù trước khi đăng; luật v4.9 mục 5.6).
    - **Trình 2 phương án** (luật v5.4): `status.py thumb-offer <mã> --p1 … --p2 … --why1 … --why2 … --text1 … --text2 …`, báo MrBeast 2 phương án trong báo cáo tập (khuyên phương án 1, kèm 2 ảnh, chữ dịch tiếng Việt, điểm vidIQ, lý do; skill `tao-thumbnail` mục 6). **Không hỏi, không chờ**: làm tiếp bước 2-5; `prune.py <mã>` dọn nháp bị loại ngay khi offer đủ cổng và có điểm vidIQ; `deliver.py` giao cả 2, Sếp chọn khi đăng. Sếp có báo chọn thì `status.py thumb-choice <mã> --pick 1|2|both --note "…"` (không bắt buộc).
-   - `meta_check.py <mã>` (C.3; từ E002 bắt cả link trong mô tả và từ khóa chính ≥ 3 × ≥ 3 lần, sổ tay C.1 mục 11-12), rồi `gemini_run.py --role qc-package <mã>`.
+   - `meta_check.py <mã>` (C.3; từ E002 bắt cả link trong mô tả và từ khóa chính ≥ 3 × ≥ 3 lần, sổ tay C.1 mục 11-12; câu ảnh KI chỉ đòi khi `images.yaml` có mục `origin: ai` hoặc thiếu `origin`, ảnh CC cắt nền đòi „Creative Commons“ + „bearbeitet“, sổ lỗi 80), rồi `gemini_run.py --role qc-package <mã>`.
 2. **Bản cuối**: `render.py <mã> --final`.
    - Ghép từ cache, không render lại; máy kiểm chuẩn file.
    - Cắt 3 đoạn 480p vào `qa/review/`.
