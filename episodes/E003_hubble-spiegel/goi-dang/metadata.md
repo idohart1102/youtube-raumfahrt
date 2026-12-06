@@ -43,7 +43,9 @@ Bild- und Tonmaterial
 - Voice of America: „Science World“, Folge 167 (1990, U.S. National Archives) (gemeinfrei)
 - NASA Image and Video Library: STS-61 (sts061-98-000ar), STS-125 (s125e008116), Säulen der Schöpfung (9514774), Deep Field (9601396), Nancy Grace Roman Space Telescope 2024 und 2026 (gemeinfrei)
 - NASA, Great Images in NASA: M100 vor und nach der Reparatur (GPN-2002-000064), Nancy Grace Roman (GPN-2002-000212, 2020-35-4666) (gemeinfrei)
-- Grafiken und Modelle (Lichtweg im Spiegel, Prüfgerät, Zeitleisten): eigene Darstellung
+- NASA Blue Marble, Kartengrundlage Mitteleuropa (NASA Worldview/GIBS, gemeinfrei, bearbeitet)
+- Foto des Hauptspiegels 8109563 freigestellt und gedreht (NASA, gemeinfrei, bearbeitet)
+- Grafiken (Lichtweg im Spiegel, Prüfgerät, Karte, Spiegelvergleich): eigene Darstellung; Modell eines Duschkopfs: KI-generierte Illustration
 - Musik: YouTube Audio Library
 
 Zitate
@@ -52,7 +54,7 @@ Zitate
 - „The trouble with Hubble is over.“ – Barbara Mikulski, NASA-Pressekonferenz vom 13. Januar 1994
 
 Transparenz
-Die Erzählstimme in diesem Video ist synthetisch erzeugt. Archivaufnahmen und Tondokumente stammen aus den oben genannten Originalquellen.
+Die Erzählstimme in diesem Video ist synthetisch erzeugt. Eine Illustration (Modell eines Duschkopfs) wurde mit KI erstellt und ist keine historische Aufnahme. Archivaufnahmen und Tondokumente stammen aus den oben genannten Originalquellen.
 
 [KANAL]
 
@@ -73,7 +75,7 @@ Hubble, Hubble Teleskop, Hubble Space Telescope, Hubble Weltraumteleskop, Hubble
 ```
 
 ## Ghi chú cho người đăng (không đưa lên YouTube)
-- Ô nhãn nội dung AI của YouTube ("Veränderte oder synthetische Inhalte"): tập không có ảnh AI; giọng kể tổng hợp không mạo danh người thật. Mặc định đề xuất: tick, nhất quán với dòng Transparenz.
+- Ô nhãn nội dung AI của YouTube ("Veränderte oder synthetische Inhalte"): tập có 1 minh họa AI (vòi sen kiểu mô hình đất sét, không giống ảnh thật, không người thật); giọng kể tổng hợp không mạo danh người thật. Mặc định đề xuất: tick, nhất quán với dòng Transparenz.
 - Nội dung video không có câu hay nhãn nào báo AI; dòng Transparenz là chỗ duy nhất.
 - Góc DACH: Claude Nicollier (Thụy Sĩ), Dornier Friedrichshafen (FOC), cuộc họp ESA ở Đức (ý COSTAR).
 - Thumbnail: chờ Sếp chọn 1 trong 2 phương án (`goi-dang/thumb-chon.md`); chưa giao kho tới khi Sếp chọn.

@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-06T22:43:31",
+ "ts": "2026-12-06T23:33:28",
  "rows": [
   {
    "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/wahoo/episodes/E003_hubble-spiegel/media/raw/F42-Hubble-mirror-1981-cutout.png",
@@ -25,13 +25,13 @@
    "warnings": [],
    "metrics": {
     "alpha": true,
-    "coverage": 0.1541,
-    "halo_light": 0.006,
+    "coverage": 0.1443,
+    "halo_light": 0.0,
     "halo_dark": 0.0,
-    "halo": 0.006,
-    "soft": 0.999,
+    "halo": 0.0,
+    "soft": 1.0,
     "touch": 0.0,
-    "ring": 6250
+    "ring": 9012
    },
    "name": "ai01"
   }

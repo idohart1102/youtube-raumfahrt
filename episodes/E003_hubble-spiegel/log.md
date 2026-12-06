@@ -476,3 +476,18 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T22:36:44 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261206-223212/video.mp4 (17.2 MB): bản sao gửi người chấm (qc-chapter_ch06_20261206-223212); bản gốc còn
 - 2026-12-06T22:36:44 prune.py: đã dọn 15 file, giải phóng 0.09 GB
 - 2026-12-06 Opus: xác nhận toàn chương ch05 94, ch06 93 ĐẠT. ch04 (MrBeast msg_c21f40ba9c95): không có ảnh thật PD của Crocker/họp ESA 1990 (NASA images chỉ có ảnh 2010); s078 dựng lại = bản đồ NASA Blue Marble F43 (lớp nền role bg) + dấu Đức + nhãn; p153 vòi sen sa bàn 9router ai01 (cx/gpt-image-2.6-sunburst, check_cutout ĐẠT) + mũi tên; p066 camera; p068 nhãn ESA-Kamera · Dornier; s081 chậm 0,7 thay p070. Ảnh ghép ĐẠT (đã xem khung).
+- 2026-12-06T23:05:24 thumbnail: Sếp chọn cả 2 (Test & Compare) (PA1-hubble-13mm-vidiq84-vi-hubble-1-3-milimet.jpg, PA2-nicollier-vidiq81-vi-cuoc-giai-cuu-hubble.jpg). Sếp chốt 2026-12-06 (qua MrBeast, msg_c64c3014e25c): giao kho cả 2 phương án, Sếp chọn khi đăng
+- 2026-12-06 Opus: ai01 tạo lại (prompt mới, GPT asset loại vì quầng mép) rồi xử lý alpha (ngưỡng 200, co 1 px, làm mềm 0,7 px) để bỏ viền bán trong suốt.
+- 2026-12-06T23:34:06 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261206-224803/audio.mp3 (2.1 MB): bản sao gửi người chấm (qc-chapter_ch04_20261206-224803); bản gốc còn
+- 2026-12-06T23:34:06 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261206-224803/video.mp4 (12.4 MB): bản sao gửi người chấm (qc-chapter_ch04_20261206-224803); bản gốc còn
+- 2026-12-06T23:34:06 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261206-225112/audio.mp3 (2.1 MB): bản sao gửi người chấm (qc-chapter_ch04_20261206-225112); bản gốc còn
+- 2026-12-06T23:34:06 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261206-225112/video.mp4 (12.4 MB): bản sao gửi người chấm (qc-chapter_ch04_20261206-225112); bản gốc còn
+- 2026-12-06T23:34:06 dọn media bị loại [thumb-nhap] goi-dang/thumb-nhap/P1-hubble-13mm-check.jpg (0.1 MB): P1-hubble-13mm-check.jpg: bản có nhãn thời điểm Mono, bỏ theo luật v5.2 | nguồn ?
+- 2026-12-06T23:34:06 dọn media bị loại [thumb-nhap] goi-dang/thumb-nhap/P1-hubble-13mm.jpg (0.2 MB): P1-hubble-13mm.jpg: bản có nhãn thời điểm Mono, bỏ theo luật v5.2 | nguồn ?
+- 2026-12-06T23:34:06 dọn media bị loại [thumb-nhap] goi-dang/thumb-nhap/P2-nicollier-check.jpg (0.1 MB): P2-nicollier-check.jpg: vidIQ 70 (<80, bố cục rối); thay bằng P2b cắt sát | nguồn F17 NASA sts061-07-003 (phạm vi công cộng)
+- 2026-12-06T23:34:06 dọn media bị loại [thumb-nhap] goi-dang/thumb-nhap/P2-nicollier.jpg (0.2 MB): P2-nicollier.jpg: vidIQ 70 (<80, bố cục rối); thay bằng P2b cắt sát | nguồn F17 NASA sts061-07-003 (phạm vi công cộng)
+- 2026-12-06T23:34:06 dọn media bị loại [thumb-nhap] goi-dang/thumb-nhap/P2-rettung-check.jpg (0.1 MB): P2-rettung-check.jpg: người quá nhỏ, không ra biến thể B; không vào 2 phương án | nguồn F05 (NASA SVS 13082, giây 181)
+- 2026-12-06T23:34:06 dọn media bị loại [thumb-nhap] goi-dang/thumb-nhap/P2-rettung.jpg (0.1 MB): P2-rettung.jpg: người quá nhỏ, không ra biến thể B; không vào 2 phương án | nguồn F05 (NASA SVS 13082, giây 181)
+- 2026-12-06T23:34:06 dọn media bị loại [thumb-nhap] goi-dang/thumb-nhap/P2b-nicollier-check.jpg (0.1 MB): P2b-nicollier-check.jpg: bản có nhãn thời điểm Mono, bỏ theo luật v5.2 | nguồn F17 NASA sts061-07-003 cắt sát
+- 2026-12-06T23:34:06 dọn media bị loại [thumb-nhap] goi-dang/thumb-nhap/P2b-nicollier.jpg (0.1 MB): P2b-nicollier.jpg: bản có nhãn thời điểm Mono, bỏ theo luật v5.2 | nguồn F17 NASA sts061-07-003 cắt sát
+- 2026-12-06T23:34:06 prune.py: đã dọn 12 file, giải phóng 0.03 GB

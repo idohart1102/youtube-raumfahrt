@@ -11,7 +11,7 @@
 #   size: 1536x1024
 ai01:
   kind: sabaan
-  prompt: "A hand-held shower head mounted on a vertical sliding wall rail bar, with a hinged holder that lets the head slide up and down, tilt, and fold flat against the wall. Simple 1990 hotel bathroom fitting, no tiles, no water, no person. Side three-quarter view, whole rail visible top to bottom."
+  prompt: "A hand-held shower head on a vertical sliding wall rail bar, with a hinged holder: the head slides up and down the rail, tilts, and folds flat against the wall. Simple 1990 hotel bathroom fitting, no tiles, no water, no person. Front three-quarter view, whole rail visible top to bottom, evenly lit."
   refs: []
   facts: [F28]
   year: 1990

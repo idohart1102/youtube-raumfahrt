@@ -53,3 +53,7 @@ Tiêu đề đã duyệt: „Das wichtigste Teleskop der Welt war blind – wege
 
 ## Sếp chọn
 (chờ; ghi bằng `status.py thumb-choice`)
+
+## Sếp chọn (2026-12-06T23:05)
+- Chọn: cả 2 (Test & Compare): PA1-hubble-13mm-vidiq84-vi-hubble-1-3-milimet.jpg, PA2-nicollier-vidiq81-vi-cuoc-giai-cuu-hubble.jpg
+- Người quyết: Sếp. Căn cứ: Sếp chốt 2026-12-06 (qua MrBeast, msg_c64c3014e25c): giao kho cả 2 phương án, Sếp chọn khi đăng
