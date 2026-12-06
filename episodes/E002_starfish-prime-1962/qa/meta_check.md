@@ -9,4 +9,4 @@ Kết luận: **ĐẠT** (0 lỗi, 0 cảnh báo)
 ## Cảnh báo
 
 ## Số đo
-- Mô tả 4335 ký tự; 3 hashtag; 19 tag (327 ký tự); 8 chương
+- Mô tả 4527 ký tự; 3 hashtag; 19 tag (327 ký tự); 8 chương

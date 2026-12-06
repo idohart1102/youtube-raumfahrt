@@ -353,3 +353,13 @@ I15:
   kind: image
   death_audio: false
   note: 'Kartengrundlage (Geografie, zeitunabhängig) für Minh họa s002 (cách b, Honolulu-Markierung als Grafik). Geladen 2026-12-06.'
+m_honolulu:
+  file: media/raw/m_honolulu.png
+  title: 'Kartenmarkierung Honolulu (Ring + Schrift), Overlay für Minh họa s002'
+  archive: eigene Darstellung
+  url: '-'
+  license: 'Eigene Grafik (Raumzeugen), per Code (PIL) erzeugt 2026-12-06, kein KI-Bild, keine Fremdrechte'
+  credit: eigene Darstellung
+  year: 2026
+  kind: image
+  death_audio: false

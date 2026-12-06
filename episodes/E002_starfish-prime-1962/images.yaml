@@ -9,9 +9,4 @@
 #   facts: [F12]
 #   year: 1970
 #   size: 1536x1024
-m_honolulu:
-  kind: illustration
-  prompt: 'KHÔNG phải ảnh AI: vẽ bằng code (PIL) ngày 2026-12-06, lớp trong suốt điểm Honolulu (vòng cam + chữ IBM Plex Sans) đặt trên bản đồ NASA I12 cho minh họa s002 (cách b)'
-  model: code (PIL), không dùng 9router
-  year: 1962
-  size: 1920x1080
+{}
