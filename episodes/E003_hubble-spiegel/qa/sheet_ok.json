@@ -454,54 +454,47 @@
   "ts": "2026-12-06T17:53:16",
   "note": "Khung giữa và cuối cho thấy rõ tay gương COSTAR. Có dải đen hai bên và không thấy logo R."
  },
- "p062": {
-  "h0": "95c1142750b8",
-  "by": "gpt-6.2-sol",
-  "page_sha": "3d18d1b0ecdd",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Khung 2–3 thể hiện rõ đây là sơ đồ. Số 2,2 µm ở khung 3 khớp hồ sơ tập."
- },
  "p063": {
-  "h0": "1fce5f294bb4",
+  "h0": "4f2ede9bffea",
   "by": "gpt-6.2-sol",
-  "page_sha": "3d18d1b0ecdd",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Các khung Hubble từ STS-31 khớp mốc 1990. Lời dùng ví von về kính cận để giải thích nguyên lý hiệu chỉnh."
+  "page_sha": "0588e1792f67",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung còn dải đen dọc. Cận mặt từ First Light minh họa yếu cho câu nói về hiệu quả làm nét với vật thể sáng."
  },
  "p065": {
-  "h0": "c5748089c7bc",
+  "h0": "dcb1fb33678b",
   "by": "gpt-6.2-sol",
-  "page_sha": "c7a8eac79af3",
-  "ts": "2026-12-06T18:40:47",
+  "page_sha": "0588e1792f67",
+  "ts": "2026-12-06T18:58:17",
   "note": ""
  },
  "p066": {
-  "h0": "cc35b7c3c7be",
+  "h0": "3f69626532da",
   "by": "gpt-6.2-sol",
-  "page_sha": "c7a8eac79af3",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung còn viền đen dọc. Góc quay phòng sạch chưa đủ rõ để nhận ra máy đo ánh sáng được nhắc trong lời."
+  "page_sha": "39fbd6528b4b",
+  "ts": "2026-12-06T19:05:28",
+  "note": "Khung mở tên chương chỉ có một chấm mờ, khó nhận ra ảnh sao. Hai khung sau minh họa rõ sai lệch 2,2 µm ở rìa gương. [NASA](https://science.nasa.gov/missions/hubble/nasa-provides-venerable-hubble-hardware-to-smithsonian/)"
  },
  "p068": {
-  "h0": "063926381cb9",
+  "h0": "91cf94564238",
   "by": "gpt-6.2-sol",
-  "page_sha": "baed70f0e45b",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung còn viền đen dọc. Cảnh tập dưới nước khớp lời."
+  "page_sha": "37e059fb09e2",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Khung 2–3 làm rõ vị trí của FOC trên sơ đồ Hubble."
  },
  "p069": {
-  "h0": "5aab04e48ad2",
+  "h0": "695ea2729910",
   "by": "gpt-6.2-sol",
-  "page_sha": "baed70f0e45b",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Khung đầu nối sang góc rất giống khung cuối p068. Cả ba khung còn viền đen dọc."
+  "page_sha": "37e059fb09e2",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Các khung ngoại cảnh Hubble từ STS-31 phù hợp với đoạn lời về thân kính."
  },
  "p070": {
-  "h0": "d468a417a831",
+  "h0": "764ed76cb536",
   "by": "gpt-6.2-sol",
-  "page_sha": "baed70f0e45b",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung chủ yếu thấy thiết bị và giàn đỡ, khó thấy thao tác ứng với câu «Handgriff für Handgriff». Còn viền đen dọc."
+  "page_sha": "37e059fb09e2",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung còn dải đen hai mép. Góc quay phòng sạch khó nhận ra thiết bị đo sáng được nhắc trong lời."
  },
  "s093": {
   "h0": "07fc59e8341f",
@@ -546,179 +539,179 @@
   "note": "Khung đầu gần trùng khung cuối s107 dù điểm cắt nhảy qua 1,28 giây tư liệu. Cả ba khung còn dải đen hai bên."
  },
  "p077": {
-  "h0": "627719eeb546",
+  "h0": "0927e72539ec",
   "by": "gpt-6.2-sol",
-  "page_sha": "a5bf1e437469",
-  "ts": "2026-12-06T18:40:47",
-  "note": ""
+  "page_sha": "f7b10ac9d814",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung phóng đêm còn viền đen 4:3 ở hai mép."
  },
  "p078": {
-  "h0": "5e55dc6e5613",
+  "h0": "839e31eff9fb",
   "by": "gpt-6.2-sol",
-  "page_sha": "a5bf1e437469",
-  "ts": "2026-12-06T18:40:47",
-  "note": ""
+  "page_sha": "f7b10ac9d814",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung tàu bay lên còn viền đen 4:3 ở hai mép."
  },
  "p079": {
-  "h0": "2b120c1e9754",
+  "h0": "7ed9eef9020f",
   "by": "gpt-6.2-sol",
-  "page_sha": "a5bf1e437469",
-  "ts": "2026-12-06T18:40:47",
+  "page_sha": "f7b10ac9d814",
+  "ts": "2026-12-06T18:58:17",
   "note": ""
  },
  "p080": {
-  "h0": "28e0b78b2072",
+  "h0": "8c81b04b4a45",
   "by": "gpt-6.2-sol",
-  "page_sha": "04310c639439",
-  "ts": "2026-12-06T18:40:47",
+  "page_sha": "f7b10ac9d814",
+  "ts": "2026-12-06T18:58:17",
   "note": ""
  },
  "p087": {
-  "h0": "0426839dc63f",
+  "h0": "be365ea38856",
   "by": "gpt-6.2-sol",
-  "page_sha": "21776139d34f",
-  "ts": "2026-12-06T18:40:47",
-  "note": ""
+  "page_sha": "45a3697ffacb",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung còn dải đen dọc mép trái, thấy rõ ranh giới ở nửa dưới."
  },
  "p088": {
-  "h0": "e1186a4f33ac",
+  "h0": "9423dda7d517",
   "by": "gpt-6.2-sol",
-  "page_sha": "21776139d34f",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung khá tối. Vẫn thấy cánh pin, nhưng chỗ cong khó nhận ra."
+  "page_sha": "45a3697ffacb",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung còn dải đen hai bên. Góc cận chưa đủ rõ để xác nhận thao tác đóng cửa Hubble."
  },
  "p089": {
-  "h0": "b02430b26728",
+  "h0": "1fb358a77588",
   "by": "gpt-6.2-sol",
-  "page_sha": "21776139d34f",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Khung đầu gần như trùng khung cuối p088. Ba khung mẫu chưa cho thấy rõ thao tác tháo cánh pin."
+  "page_sha": "5ab87103455a",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung có viền đen dọc hai bên tư liệu 4:3."
  },
  "p090": {
-  "h0": "e9802af738a6",
+  "h0": "fecbf5718972",
   "by": "gpt-6.2-sol",
-  "page_sha": "05a1a4f92a9e",
-  "ts": "2026-12-06T18:40:47",
-  "note": ""
+  "page_sha": "5ab87103455a",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung còn viền đen hai bên. Vị trí chốt cửa khó thấy ở góc này."
  },
  "p091": {
-  "h0": "5e2de690c7e0",
+  "h0": "0765e93609b2",
   "by": "gpt-6.2-sol",
-  "page_sha": "05a1a4f92a9e",
-  "ts": "2026-12-06T18:40:47",
-  "note": ""
+  "page_sha": "5ab87103455a",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung cho thấy phi hành gia thao tác cạnh cụm pin Mặt Trời, phù hợp đoạn giới thiệu EVA-2."
  },
  "p092": {
-  "h0": "f6c317c0f170",
+  "h0": "1fedbde54c15",
   "by": "gpt-6.2-sol",
-  "page_sha": "05a1a4f92a9e",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung còn dải đen mảnh ở mép trái. Các khung mẫu cho thấy tấm pin, nhưng chưa thấy rõ khoảnh khắc buông tay."
+  "page_sha": "5ab87103455a",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung khá tối, khó nhìn ra chỗ cánh pin bị cong."
  },
  "p093": {
-  "h0": "59835041d5d4",
+  "h0": "72a0698e3bb6",
   "by": "gpt-6.2-sol",
-  "page_sha": "05a1a4f92a9e",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung còn dải đen mảnh ở mép trái, thấy rõ cạnh nền Trái Đất."
+  "page_sha": "5ab87103455a",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Khung đầu gần như trùng khung cuối p092. Ba khung cũng khó thấy thao tác Thornton tháo hoặc giữ cánh pin."
  },
  "p094": {
-  "h0": "b122be79247d",
+  "h0": "8f48b073a310",
   "by": "gpt-6.2-sol",
-  "page_sha": "05a1a4f92a9e",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung còn dải đen mảnh ở mép trái."
+  "page_sha": "5ab87103455a",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Ba khung nối tiếp góc nhìn EVA-2 với rìa Trái Đất sáng. Thời điểm Mặt Trời mọc chưa thể xác nhận từ các khung mẫu."
  },
  "p095": {
-  "h0": "a6abb7f37058",
+  "h0": "b0959316064b",
   "by": "gpt-6.2-sol",
-  "page_sha": "05a1a4f92a9e",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung còn hai dải đen dọc rõ ở hai bên hình tư liệu 4:3."
+  "page_sha": "93fc511a4df8",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Hai khung đầu khó thấy cánh pin. Khung cuối thấy cánh pin gần như nhìn nghiêng."
  },
  "p097": {
-  "h0": "7a8c375f48c4",
+  "h0": "7f97627e8eb8",
   "by": "gpt-6.2-sol",
-  "page_sha": "7a7b97aa156f",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung còn viền đen dọc. Góc rộng khiến thao tác rút quang kế HSP khó nhận ra."
+  "page_sha": "93fc511a4df8",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung thấy rõ cánh pin đang trôi. Còn dải đen mảnh ở mép dọc."
  },
  "p098": {
-  "h0": "576f991ba598",
+  "h0": "b6045453ce25",
   "by": "gpt-6.2-sol",
-  "page_sha": "7a7b97aa156f",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung còn viền đen dọc. Khó thấy rõ COSTAR đi vào khoang."
+  "page_sha": "93fc511a4df8",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung tiếp nối cảnh cánh pin trôi. Còn dải đen mảnh ở mép dọc."
  },
  "p105": {
-  "h0": "75d3979618ad",
+  "h0": "f2e59eae1d2b",
   "by": "gpt-6.2-sol",
-  "page_sha": "5229ffd90198",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung còn viền đen dọc hai mép."
+  "page_sha": "da9f69fda233",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung còn viền đen dọc. Ở khung cuối, vùng tối che nhiều hơn và phi hành gia nhỏ đi."
  },
  "p106": {
-  "h0": "818fa379042c",
+  "h0": "e236f86c9b2b",
   "by": "gpt-6.2-sol",
-  "page_sha": "5229ffd90198",
-  "ts": "2026-12-06T18:40:47",
-  "note": ""
+  "page_sha": "da9f69fda233",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung còn viền đen dọc. Góc toàn cho thấy hai phi hành gia nhưng khó đọc thao tác trên cụm điện tử."
  },
  "p107": {
-  "h0": "da26aebc04fc",
+  "h0": "15f38731bafb",
   "by": "gpt-6.2-sol",
-  "page_sha": "5229ffd90198",
-  "ts": "2026-12-06T18:40:47",
-  "note": ""
+  "page_sha": "ff85c39b24bd",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung còn viền đen 4:3 hai bên."
  },
  "p108": {
-  "h0": "330fbe85cc5b",
+  "h0": "d2b8d177004d",
   "by": "gpt-6.2-sol",
-  "page_sha": "d1256ad1d104",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung đúng cảnh Hubble rời Endeavour, còn dải đen mỏng ở mép trái."
+  "page_sha": "ff85c39b24bd",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung còn viền đen 4:3 hai bên."
  },
  "p110": {
-  "h0": "2e0a71c2b634",
+  "h0": "34b32ad03b02",
   "by": "gpt-6.2-sol",
-  "page_sha": "d1256ad1d104",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Góc sau Endeavour có càng đáp mở nối tiếp hợp lý cảnh tiếp cận ở p109."
+  "page_sha": "ff85c39b24bd",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung còn dải đen mỏng ở hai mép dọc."
  },
  "p111": {
-  "h0": "5e84b2ca41f9",
+  "h0": "5585f89dedcb",
   "by": "gpt-6.2-sol",
-  "page_sha": "d1256ad1d104",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Ba khung họp báo khớp mốc NASA công bố kết quả ngày 13.01.1994. [NASA](https://www.nasa.gov/feature/27-key-images-in-hubble-history/)"
+  "page_sha": "ff85c39b24bd",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung còn dải đen mỏng, thấy rõ ở mép trái."
  },
  "p116": {
-  "h0": "315746f8d38a",
+  "h0": "be542eff0470",
   "by": "gpt-6.2-sol",
-  "page_sha": "b3a46e77b26e",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung còn dải đen mỏng dọc hai mép."
+  "page_sha": "83ccd3b5f9d6",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Ảnh M100 đúng thứ tự trước và sau sửa chữa. Chú thích 1993 khớp năm chụp của cả hai ảnh. NASA công bố cặp ảnh ngày 13.01.1994. [Ngày chụp và công bố của NASA](https://science.nasa.gov/asset/hubble/pictures-of-galaxy-m100-with-hubbles-old-and-new-optics/)"
  },
  "p121": {
-  "h0": "c9052e0c40bb",
+  "h0": "ed60e586ec17",
   "by": "gpt-6.2-sol",
-  "page_sha": "21ee136f253e",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung rõ là sơ đồ. Hai khung cuối ghi Kodak, đúng với gương dự phòng được nhắc tới. [Smithsonian](https://www.si.edu/object/mirror-primary-backup-hubble-space-telescope%3Anasm_A20010288000)"
+  "page_sha": "7cd9775858ff",
+  "ts": "2026-12-06T18:58:17",
+  "note": ""
  },
  "p122": {
-  "h0": "15f79474a724",
+  "h0": "0922c2548384",
   "by": "gpt-6.2-sol",
-  "page_sha": "21ee136f253e",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Ba khung toàn cảnh Roman tại PHSF phù hợp với câu giới thiệu kính mới. Hình phóng vào ở p123 khi lời đọc tiếp ngày phóng. [NASA SVS](https://svs.gsfc.nasa.gov/15071/)"
+  "page_sha": "7cd9775858ff",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Nguồn khai Hubble Deep Field 1995. Khung thu nhỏ chưa đủ để xác nhận đúng bản ảnh."
  },
  "p123": {
-  "h0": "d05c166044f9",
+  "h0": "b9466bd4484f",
   "by": "gpt-6.2-sol",
-  "page_sha": "21ee136f253e",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Ba khung drone đúng vụ phóng Roman ngày 30/08/2026. [NASA](https://images.nasa.gov/details/KSC-20260830-MH-SPX01-0001-Roman_Space_Telescope_Launch_ISO_Drone-4K-M26246)"
+  "page_sha": "39fbd6528b4b",
+  "ts": "2026-12-06T19:05:28",
+  "note": "Ba khung là mô hình 3D đúng kính Hubble. Ở cuối cảnh, lời đã sang đoạn tháo COSTAR năm 2009, còn ảnh Feustel xuất hiện ở p124. [NASA SVS](https://svs.gsfc.nasa.gov/15072)"
  },
  "p001": {
   "h0": "62588551ff04",
@@ -728,11 +721,11 @@
   "note": "Cả ba khung còn viền đen dọc hai mép. Cánh pin và tay máy nhận ra ngay."
  },
  "p003": {
-  "h0": "43a2f6c2894d",
+  "h0": "4f6663dc9444",
   "by": "gpt-6.2-sol",
-  "page_sha": "fb00f8b198eb",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung cho thấy Hubble và cánh pin của cùng sứ mệnh, với viền đen dọc hai mép."
+  "page_sha": "f600d8c544d3",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung thấy rõ cánh pin mặt trời và tay máy, nhưng còn viền đen dọc hai bên."
  },
  "p004": {
   "h0": "16664168662b",
@@ -986,54 +979,40 @@
   "ts": "2026-12-06T18:40:47",
   "note": "Khung cuối có ba ô ký tự khó đọc ngay trên ký hiệu thấu kính. Số «1,3 mm» vẫn đọc được."
  },
- "p050": {
-  "h0": "14b3c8925eda",
-  "by": "gpt-6.2-sol",
-  "page_sha": "b00920279243",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả 3 khung là cảnh trong khoang Discovery. Khai hình đứng thay hợp lệ, nhưng mô tả nội bộ ghi Hubble trên quỹ đạo và cảnh minh họa khá xa ý bị chế giễu. [Băng STS-31](https://svs.gsfc.nasa.gov/13081)"
- },
  "p051": {
-  "h0": "eae71e1d73b5",
+  "h0": "9768becc4565",
   "by": "gpt-6.2-sol",
-  "page_sha": "b00920279243",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả 3 khung là cận người đeo tai nghe. Hình đứng thay đã khai, nhưng mô tả nội bộ ghi Hubble trên quỹ đạo và hình chưa gợi được lỗi ảnh mờ. [Băng STS-31](https://svs.gsfc.nasa.gov/13081)"
+  "page_sha": "17ad459116c4",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung dành phần lớn hình cho một cụm hình trụ, dễ khiến người xem tưởng đó là thiết bị đo được tin cậy. Cảnh đã khai đứng thay."
  },
  "p052": {
-  "h0": "cf2dc9caa4d7",
+  "h0": "66b2812aadc2",
   "by": "gpt-6.2-sol",
-  "page_sha": "d3eb8eb934eb",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Thẻ trích dẫn khớp lời đọc. Dòng người nói và năm ở khung cuối phù hợp. [NASA](https://science.nasa.gov/mission/hubble/impacts-and-benefits/comeback-story/)"
- },
- "p053": {
-  "h0": "80b1f6d612f9",
-  "by": "gpt-6.2-sol",
-  "page_sha": "d3eb8eb934eb",
-  "ts": "2026-12-06T18:40:47",
+  "page_sha": "17ad459116c4",
+  "ts": "2026-12-06T18:58:17",
   "note": ""
  },
  "p054": {
-  "h0": "0ef48fe40b2e",
+  "h0": "8f9750106643",
   "by": "gpt-6.2-sol",
-  "page_sha": "d3eb8eb934eb",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Hai khung đầu chỉ có nền và logo. Biểu tượng Hubble ở khung cuối khó nhận ra. Bảng ghi năm sự kiện 1990, còn phim ra mắt năm 1991. [Paramount](https://www.paramount.com/movies/the-naked-gun-2-12-the-smell-of-fear)"
+  "page_sha": "10fdba27f4d2",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Ba khung trong khoang tàu STS-31 là hình đứng thay đã khai cho lời kể chung về Hubble."
  },
  "p055": {
-  "h0": "680c2e56b707",
+  "h0": "2025512fc455",
   "by": "gpt-6.2-sol",
-  "page_sha": "d3eb8eb934eb",
-  "ts": "2026-12-06T18:40:47",
-  "note": ""
+  "page_sha": "10fdba27f4d2",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Hai khung đầu tiếp tục góc nhìn trong khoang như p054. Cú cắt ít đổi hình và chưa làm rõ ý Hubble cho ảnh mờ."
  },
  "p056": {
-  "h0": "f2133a32b480",
+  "h0": "2cf89ef846c7",
   "by": "gpt-6.2-sol",
-  "page_sha": "d3eb8eb934eb",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung là cảnh trong khoang Discovery cùng sứ mệnh. Hình chỉ hỗ trợ gián tiếp cho lời về Hubble ra khỏi bóng Trái Đất."
+  "page_sha": "10fdba27f4d2",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Thẻ chữ khớp lời kể. NASA xác nhận Barbara Mikulski gọi Hubble là “techno-turkey”. [NASA](https://science.nasa.gov/mission/hubble/impacts-and-benefits/comeback-story/)"
  },
  "s067": {
   "h0": "f3378da77b6b",
@@ -1085,53 +1064,39 @@
   "note": "Cả ba khung còn viền đen dọc. Góc rộng nhà xưởng khó cho thấy chi tiết gương mà lời đang kể."
  },
  "p064": {
-  "h0": "57d48dbafc23",
+  "h0": "555e8ed7ab3a",
   "by": "gpt-6.2-sol",
-  "page_sha": "c7a8eac79af3",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Khung đầu chỉ có nền tối và logo R. Sơ đồ xuất hiện ở hai khung sau."
- },
- "p067": {
-  "h0": "97d3175b2a72",
-  "by": "gpt-6.2-sol",
-  "page_sha": "c7a8eac79af3",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung còn viền đen dọc. Cú cận kỹ thuật viên phù hợp với đoạn lời về công việc trong phòng sạch."
+  "page_sha": "0588e1792f67",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung còn dải đen dọc ở hai mép."
  },
  "p072": {
-  "h0": "eee041e83c68",
+  "h0": "ffe3ab87fd43",
   "by": "gpt-6.2-sol",
-  "page_sha": "baed70f0e45b",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Toàn cảnh bệ phóng phù hợp với mốc 2/12 lúc 4:27. Cả ba khung còn viền đen dọc. [Hồ sơ STS-61 của NASA](https://www.nasa.gov/mission/sts-61/)"
+  "page_sha": "2bea04c64fce",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung huấn luyện dưới nước còn viền đen hai bên."
  },
  "p073": {
-  "h0": "96460ae5f3e2",
+  "h0": "121b364cba44",
   "by": "gpt-6.2-sol",
-  "page_sha": "baed70f0e45b",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Ba khung cho thấy Endeavour cất cánh trong đêm, khớp lời. Còn viền đen dọc hai bên."
+  "page_sha": "2bea04c64fce",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Khung đầu gần trùng khung cuối p072, cùng phi hành gia bên tay vịn. Cả ba khung còn viền đen."
  },
  "p074": {
-  "h0": "0ea0e382e0c3",
+  "h0": "755830ce83c8",
   "by": "gpt-6.2-sol",
-  "page_sha": "a5bf1e437469",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung cảnh phóng STS-61 còn dải đen dọc hai mép."
- },
- "p075": {
-  "h0": "26918bb0a3c4",
-  "by": "gpt-6.2-sol",
-  "page_sha": "a5bf1e437469",
-  "ts": "2026-12-06T18:40:47",
-  "note": ""
+  "page_sha": "2bea04c64fce",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung còn viền đen. Góc rộng chỉ thấy thiết bị nên câu «Handgriff für Handgriff» ít được minh họa."
  },
  "p076": {
-  "h0": "f27d735a5370",
+  "h0": "45457e302493",
   "by": "gpt-6.2-sol",
-  "page_sha": "a5bf1e437469",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Khung đầu p076 gần trùng bố cục với khung cuối p075. Hubble vẫn ở giữa và tay máy vẫn vươn từ phải vào."
+  "page_sha": "2bea04c64fce",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Toàn cảnh bệ phóng phù hợp với lời dẫn vào buổi phóng ngày 2/12. Cả ba khung còn viền đen hai bên."
  },
  "s103": {
   "h0": "25924b8c5357",
@@ -1148,220 +1113,381 @@
   "note": "Khung đầu gần trùng khung cuối s103, cùng góc toàn phòng điều khiển."
  },
  "p081": {
-  "h0": "e65ed49f9d88",
+  "h0": "1568ea86e2bc",
   "by": "gpt-6.2-sol",
-  "page_sha": "04310c639439",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Khung đầu gần trùng khung cuối p080, vẫn cùng góc Hubble trong khoang hàng."
+  "page_sha": "f7b10ac9d814",
+  "ts": "2026-12-06T18:58:17",
+  "note": ""
  },
  "p082": {
-  "h0": "261d0a99e403",
+  "h0": "b7e61f517d4b",
   "by": "gpt-6.2-sol",
-  "page_sha": "04310c639439",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả 4 khung còn viền đen dọc hai bên. Ngày 5/12 khớp với cách ghi của [kho tư liệu NASA](https://svs.gsfc.nasa.gov/13082/)."
+  "page_sha": "f7b10ac9d814",
+  "ts": "2026-12-06T18:58:17",
+  "note": ""
  },
  "p083": {
-  "h0": "82cc95a47867",
+  "h0": "2134f4cad89b",
   "by": "gpt-6.2-sol",
-  "page_sha": "04310c639439",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả 3 khung còn viền đen dọc hai bên. Độ chi tiết của ảnh ghép chưa đủ để nhận ra cụm con quay."
+  "page_sha": "45a3697ffacb",
+  "ts": "2026-12-06T18:58:17",
+  "note": ""
  },
  "p084": {
-  "h0": "533ddcdb9333",
+  "h0": "63aebcedbb26",
   "by": "gpt-6.2-sol",
-  "page_sha": "21776139d34f",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung có viền đen 4:3 ở hai mép."
+  "page_sha": "45a3697ffacb",
+  "ts": "2026-12-06T18:58:17",
+  "note": ""
  },
  "p085": {
-  "h0": "f1b636cb37e9",
+  "h0": "2d9197fd83b2",
   "by": "gpt-6.2-sol",
-  "page_sha": "21776139d34f",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung có viền đen hai bên. Thấy hai phi hành gia cạnh cửa Hubble, nhưng dây siết khó nhìn ở góc rộng."
+  "page_sha": "45a3697ffacb",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Khung đầu gần trùng khung cuối p084. Cảnh vẫn giữ hình Hubble ngày 4/12 khi lời chuyển sang công việc ngày 5/12. [NASA SVS](https://svs.gsfc.nasa.gov/13082/)"
  },
  "p086": {
-  "h0": "b45b3e98311b",
+  "h0": "1594df088f22",
   "by": "gpt-6.2-sol",
-  "page_sha": "21776139d34f",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung có viền đen hai bên. Góc rộng khó thấy lúc chốt gài."
+  "page_sha": "45a3697ffacb",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả bốn khung còn dải đen dọc hai bên."
  },
  "p096": {
-  "h0": "9feda3ffed7e",
+  "h0": "903e457161a8",
   "by": "gpt-6.2-sol",
-  "page_sha": "7a7b97aa156f",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Ảnh duy nhất có hai dải đen dọc. Thornton và đầu tay máy chìm trong vùng tối."
+  "page_sha": "93fc511a4df8",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung cho thấy cánh pin đã rời tay. Các khung mẫu chưa bắt được động tác thả ở câu «lässt sie los»."
  },
  "p099": {
-  "h0": "644c7a406666",
+  "h0": "8849c1990a11",
   "by": "gpt-6.2-sol",
-  "page_sha": "7a7b97aa156f",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Khung đầu gần như trùng khung cuối p098. Cả ba khung còn viền đen dọc."
+  "page_sha": "93fc511a4df8",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung thấy Thornton và hộp COSTAR. Hai mép dọc còn dải đen. [NASA](https://www.nasa.gov/history/30-years-ago-sts-61-the-first-hubble-servicing-mission/)"
  },
  "p100": {
-  "h0": "b07bd1fe8eee",
+  "h0": "6d3243c37e48",
   "by": "gpt-6.2-sol",
-  "page_sha": "7a7b97aa156f",
-  "ts": "2026-12-06T18:40:47",
-  "note": ""
+  "page_sha": "93fc511a4df8",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Khung ảnh đứng có hai dải tối rộng. Thấy cánh tay robot nhưng khó nhận ra Thornton."
  },
  "p101": {
-  "h0": "07b28aa2b1f6",
+  "h0": "fa9466ee1fc2",
   "by": "gpt-6.2-sol",
-  "page_sha": "7a7b97aa156f",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Ba khung cho thấy phi hành gia thao tác cạnh Hubble. Ảnh ghép chưa đủ để xác nhận người trong hình và lần EVA."
+  "page_sha": "da9f69fda233",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung còn dải đen dọc hai mép. Góc rộng khó thấy rõ thao tác rút thiết bị."
  },
  "p102": {
-  "h0": "3ce59893bb5a",
+  "h0": "702b11f1739f",
   "by": "gpt-6.2-sol",
-  "page_sha": "5229ffd90198",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung còn viền đen dọc hai mép."
+  "page_sha": "da9f69fda233",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung còn dải đen dọc hai mép."
  },
  "p103": {
-  "h0": "0acede56f2a6",
+  "h0": "0f92dae85ab3",
   "by": "gpt-6.2-sol",
-  "page_sha": "5229ffd90198",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung cận cảnh còn viền đen dọc hai mép."
+  "page_sha": "da9f69fda233",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Khung đầu gần trùng khung cuối p102. Điểm cắt bỏ qua khoảng 1,6 giây trong cùng cú máy. Cả ba khung còn viền đen dọc."
  },
  "p104": {
-  "h0": "d38fc5671d8e",
+  "h0": "a47368f23460",
   "by": "gpt-6.2-sol",
-  "page_sha": "5229ffd90198",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung còn viền đen dọc và lặp góc máy toàn cảnh của p102."
+  "page_sha": "da9f69fda233",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung phòng điều khiển phù hợp với lời kể. F16 thuộc ngày lắp COSTAR, 08/12/1993. [NASA SVS](https://svs.gsfc.nasa.gov/13082/#:~:text=STS%2D61%20Flight%20Day%207%20Highlights)"
  },
  "p109": {
-  "h0": "64588c3d1dcd",
+  "h0": "801fcd3c6d88",
   "by": "gpt-6.2-sol",
-  "page_sha": "d1256ad1d104",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Ba khung cho thấy tàu con thoi đang tiếp cận. NASA ghi Endeavour hạ cánh tại Florida ngày 13.12.1993. [NASA STS-61](https://www.nasa.gov/mission/sts-61/)"
+  "page_sha": "ff85c39b24bd",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung còn viền đen 4:3 hai bên."
  },
  "p112": {
-  "h0": "2430c3241363",
+  "h0": "59b609f8e366",
   "by": "gpt-6.2-sol",
-  "page_sha": "d1256ad1d104",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cặp ảnh M100 đúng thứ tự trước–sau. Cả hai ảnh được chụp năm 1993 và công bố ngày 13.01.1994. [NASA Science](https://science.nasa.gov/asset/hubble/pictures-of-galaxy-m100-with-hubbles-old-and-new-optics/)"
+  "page_sha": "ff85c39b24bd",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung còn dải đen mỏng ở hai mép dọc."
  },
  "p113": {
-  "h0": "3b805aa0e7c8",
+  "h0": "21236b2e00ca",
   "by": "gpt-6.2-sol",
-  "page_sha": "d1256ad1d104",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung còn dải đen dọc hai bên, các nhánh xoắn vẫn nhận ra được."
+  "page_sha": "83ccd3b5f9d6",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung thấy rõ dáng tàu. Tông trắng đen phù hợp với các góc quay hồng ngoại khi Endeavour hạ cánh ban đêm ngày 13.12.1993. [Báo cáo STS-61 của NASA](https://ntrs.nasa.gov/api/citations/19940019586/downloads/19940019586.pdf#page=124)"
  },
  "p114": {
-  "h0": "1b92c49f357b",
+  "h0": "a82845066d5a",
   "by": "gpt-6.2-sol",
-  "page_sha": "b3a46e77b26e",
-  "ts": "2026-12-06T18:40:47",
-  "note": ""
+  "page_sha": "83ccd3b5f9d6",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Góc sát đuôi tàu ở khung đầu tạo điểm cắt rõ với toàn cảnh p113. Cú máy cùng đợt hạ cánh phù hợp với lời kể về lúc hiệu quả sửa Hubble còn bỏ ngỏ."
  },
  "p115": {
-  "h0": "ff9402b7f4cf",
+  "h0": "1746b45f4047",
   "by": "gpt-6.2-sol",
-  "page_sha": "b3a46e77b26e",
-  "ts": "2026-12-06T18:40:47",
-  "note": ""
+  "page_sha": "83ccd3b5f9d6",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung cho thấy diễn giả tại buổi công bố kết quả ngày 13.01.1994, khớp lời đọc. [Thông cáo NASA cùng ngày](https://science.nasa.gov/missions/hubble/picture-perfect-hubbles-new-improved-optics-probe-the-core-of-a-distant-galaxy/)"
  },
  "p120": {
-  "h0": "a1a1c9d30ce8",
+  "h0": "8646e904517a",
   "by": "gpt-6.2-sol",
-  "page_sha": "21ee136f253e",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Khung duy nhất đúng cảnh Feustel di chuyển COSTAR trong chuyến STS-125 năm 2009. [NASA](https://www.nasa.gov/wp-content/uploads/2015/05/ksc_spm_april2015.pdf#page=14)"
+  "page_sha": "7cd9775858ff",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung có dải đen mảnh ở mép trái. Hubble hơi chìm trong bóng tối nhưng vẫn nhận ra được."
  },
  "p125": {
-  "h0": "5dc9d34b80ea",
+  "h0": "35cab1f7a491",
   "by": "gpt-6.2-sol",
-  "page_sha": "21ee136f253e",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Khung đầu cắt từ phần trên xuống phần dưới của cùng kính Roman, nên điểm cắt từ p124 hơi gắt trong bản hiện tại."
+  "page_sha": "bf4fa80c46f7",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Khung 2–3 hiện chữ «Kodak» dưới đường cong để định danh gương trong sơ đồ."
  },
  "p126": {
-  "h0": "3a3c5a225bd3",
+  "h0": "141af9b00005",
   "by": "gpt-6.2-sol",
-  "page_sha": "f16fb81604ef",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Ảnh tĩnh đúng người và đúng mốc 1966, Nancy Grace Roman bên mô hình tiền thân của Hubble. [Ảnh NASA](https://science.nasa.gov/image-detail/ngr2/)"
- },
- "p128": {
-  "h0": "8118ceab9ef4",
-  "by": "gpt-6.2-sol",
-  "page_sha": "f16fb81604ef",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Các khung cho thấy cụm quang học Roman, phù hợp với câu dẫn về nguồn gốc của gương."
+  "page_sha": "bf4fa80c46f7",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung có dải đen mỏng ở mép trên và dưới. Cuối cảnh đã nghe «Am 30.» trên hình Roman trong phòng sạch trước phóng."
  },
  "p129": {
-  "h0": "821610c6b2ee",
+  "h0": "106029e9f4a0",
   "by": "gpt-6.2-sol",
-  "page_sha": "f16fb81604ef",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Khung đầu đổi sang góc nhìn dọc trục cụm quang học Roman, tiếp nối câu nói về NRO."
+  "page_sha": "39fbd6528b4b",
+  "ts": "2026-12-06T19:05:28",
+  "note": "Cả ba khung đúng kính Nancy Grace Roman khi lời giới thiệu tên. Cú cắt từ phần trên của kính ở p128 sang phần dưới ở p129 đổi rõ bố cục."
  },
  "p131": {
-  "h0": "b60e94f3138a",
+  "h0": "545b9a37f0af",
   "by": "gpt-6.2-sol",
-  "page_sha": "f16fb81604ef",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Bốn khung xoay cho thấy kính Roman, đúng chủ thể của câu so sánh với Hubble."
+  "page_sha": "45c3f12625fd",
+  "ts": "2026-12-06T19:05:28",
+  "note": "Khung đầu tại 854,0 s chỉ có nền tối và logo R. Hai khung sau ghi đúng đường kính gương 2,4 m. [Thông số NASA](https://science.nasa.gov/mission/roman-space-telescope/frequently-asked-questions/)"
  },
  "p132": {
-  "h0": "82d409960576",
+  "h0": "e03b0d656cf6",
   "by": "gpt-6.2-sol",
-  "page_sha": "976cc94ab3c6",
-  "ts": "2026-12-06T18:40:47",
+  "page_sha": "5b6bcadc2a28",
+  "ts": "2026-12-06T18:58:17",
   "note": ""
  },
  "p133": {
-  "h0": "0c30f4921164",
+  "h0": "113a5529ed72",
   "by": "gpt-6.2-sol",
-  "page_sha": "976cc94ab3c6",
-  "ts": "2026-12-06T18:40:47",
-  "note": ""
- },
- "p134": {
-  "h0": "5d66e6f2bcf7",
-  "by": "gpt-6.2-sol",
-  "page_sha": "976cc94ab3c6",
-  "ts": "2026-12-06T18:40:47",
+  "page_sha": "5b6bcadc2a28",
+  "ts": "2026-12-06T18:58:17",
   "note": ""
  },
  "p135": {
-  "h0": "ed94286bf457",
+  "h0": "6770cfc31fe2",
   "by": "gpt-6.2-sol",
-  "page_sha": "976cc94ab3c6",
-  "ts": "2026-12-06T18:40:47",
-  "note": ""
+  "page_sha": "5b6bcadc2a28",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Bốn khung mô hình Roman xoay đúng chủ thể. Tới đoạn «hundertmal», hình chưa cho thấy chênh lệch trường nhìn."
  },
  "p137": {
-  "h0": "f4a8a51e048f",
+  "h0": "726907db8f32",
   "by": "gpt-6.2-sol",
-  "page_sha": "976cc94ab3c6",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung là cận thân Roman. Cảnh đúng chủ thể nhưng chỉ minh họa gián tiếp cho cụm «die ersten Aufnahmen von Roman»."
+  "page_sha": "9088f4ab71e6",
+  "ts": "2026-12-06T18:58:17",
+  "note": ""
  },
  "p138": {
-  "h0": "639f0a9633dc",
+  "h0": "e8df28478c44",
   "by": "gpt-6.2-sol",
-  "page_sha": "ef7b317f7c6c",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Cả ba khung Hubble còn dải đen mỏng ở mép dọc."
+  "page_sha": "9088f4ab71e6",
+  "ts": "2026-12-06T18:58:17",
+  "note": ""
  },
  "p139": {
-  "h0": "b8244429bc7c",
+  "h0": "903ca547e3ee",
   "by": "gpt-6.2-sol",
-  "page_sha": "ef7b317f7c6c",
-  "ts": "2026-12-06T18:40:47",
-  "note": "Khung cuối ghi rõ 2,2 µm, khớp lời đọc. Điểm cắt sang sơ đồ rõ ràng."
+  "page_sha": "9088f4ab71e6",
+  "ts": "2026-12-06T18:58:17",
+  "note": ""
+ },
+ "p143": {
+  "h0": "14678d2d7569",
+  "by": "gpt-6.2-sol",
+  "page_sha": "4c20b2364904",
+  "ts": "2026-12-06T18:58:17",
+  "note": ""
+ },
+ "p002": {
+  "h0": "7fa74478f1bb",
+  "by": "gpt-6.2-sol",
+  "page_sha": "f600d8c544d3",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung còn viền đen dọc. Cú toàn thấy rõ Hubble và tay máy, nhưng khó nhận ra phi hành gia."
+ },
+ "p022": {
+  "h0": "6cee52ed32a5",
+  "by": "gpt-6.2-sol",
+  "page_sha": "f600d8c544d3",
+  "ts": "2026-12-06T18:58:17",
+  "note": ""
+ },
+ "p047": {
+  "h0": "12d083d50a14",
+  "by": "gpt-6.2-sol",
+  "page_sha": "f600d8c544d3",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cận cảnh thao tác đã khai đứng thay. Khi nối với p046, cụm «falsch war» vẫn dễ bị gán cho bộ phận đang hiện trên hình."
+ },
+ "p048": {
+  "h0": "a2bdbf5d89be",
+  "by": "gpt-6.2-sol",
+  "page_sha": "17ad459116c4",
+  "ts": "2026-12-06T18:58:17",
+  "note": ""
+ },
+ "p049": {
+  "h0": "f53360158b86",
+  "by": "gpt-6.2-sol",
+  "page_sha": "17ad459116c4",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Khung đầu cận tay thao tác, dễ gợi rằng đây là một trong các thiết bị kiểm tra được nhắc tới. Cảnh đã khai đứng thay."
+ },
+ "p057": {
+  "h0": "aa33b7f88263",
+  "by": "gpt-6.2-sol",
+  "page_sha": "10fdba27f4d2",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Ba khung phòng điều khiển gợi bối cảnh NASA. Hình đứng thay đã khai nhưng liên hệ yếu với lời kể về các diễn viên hài."
+ },
+ "p059": {
+  "h0": "d91df030fc0d",
+  "by": "gpt-6.2-sol",
+  "page_sha": "10fdba27f4d2",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Ba khung tư liệu STS-31 năm 1990 cho thấy cánh pin Mặt Trời của Hubble, đúng bộ phận lời đang kể."
+ },
+ "p060": {
+  "h0": "49ffa476fb4a",
+  "by": "gpt-6.2-sol",
+  "page_sha": "0588e1792f67",
+  "ts": "2026-12-06T18:58:17",
+  "note": ""
+ },
+ "p061": {
+  "h0": "aadf2726712b",
+  "by": "gpt-6.2-sol",
+  "page_sha": "0588e1792f67",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung còn dải đen dọc. Hoạt họa thay con quay minh họa gián tiếp cho lời kể về các con quay lần lượt hỏng."
+ },
+ "s079": {
+  "h0": "44ba5c73d0b9",
+  "by": "gpt-6.2-sol",
+  "page_sha": "37e059fb09e2",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung mô phỏng COSTAR còn dải đen dọc hai mép."
+ },
+ "p071": {
+  "h0": "cfa5a05769ca",
+  "by": "gpt-6.2-sol",
+  "page_sha": "2bea04c64fce",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung phòng sạch còn viền đen dọc hai bên."
+ },
+ "p117": {
+  "h0": "b3e8042ebb88",
+  "by": "gpt-6.2-sol",
+  "page_sha": "83ccd3b5f9d6",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung có dải đen dọc hai mép. Phần ảnh M100 vẫn cho thấy các tay xoắn và dải bụi đúng lời đọc."
+ },
+ "p118": {
+  "h0": "7a83dd49bb0e",
+  "by": "gpt-6.2-sol",
+  "page_sha": "83ccd3b5f9d6",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả bốn khung cho thấy Barbara Mikulski trước micro, khớp người được nêu trong lời đọc."
+ },
+ "p119": {
+  "h0": "9405e1dfff7f",
+  "by": "gpt-6.2-sol",
+  "page_sha": "7cd9775858ff",
+  "ts": "2026-12-06T18:58:17",
+  "note": ""
+ },
+ "p124": {
+  "h0": "255128efa4d3",
+  "by": "gpt-6.2-sol",
+  "page_sha": "39fbd6528b4b",
+  "ts": "2026-12-06T19:05:28",
+  "note": "Khung duy nhất đúng cảnh Andrew Feustel di chuyển COSTAR trong chuyến STS-125 năm 2009. [NASA](https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/)"
+ },
+ "p127": {
+  "h0": "83cf4727dc68",
+  "by": "gpt-6.2-sol",
+  "page_sha": "bf4fa80c46f7",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Ba khung cất cánh phù hợp với cảnh drone vụ phóng Roman ngày 30.08.2026. [Tư liệu NASA](https://images.nasa.gov/details/KSC-20260830-MH-SPX01-0001-Roman_Space_Telescope_Launch_ISO_Drone-4K-M26246)"
+ },
+ "p130": {
+  "h0": "69d37d41faad",
+  "by": "gpt-6.2-sol",
+  "page_sha": "45c3f12625fd",
+  "ts": "2026-12-06T19:05:28",
+  "note": "Khung duy nhất đúng người và đúng mốc 1966. [Ảnh lưu trữ NASA](https://science.nasa.gov/image-detail/ngr2/)"
+ },
+ "p136": {
+  "h0": "33c9e2c8deb4",
+  "by": "gpt-6.2-sol",
+  "page_sha": "5b6bcadc2a28",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Bốn khung cất cánh phù hợp với lời về hành trình của Roman. NASA xác nhận vụ phóng năm 2026. Góc quay F25 chưa được xác minh riêng từ ảnh ghép. [NASA – Roman Launch](https://science.nasa.gov/mission/roman-space-telescope/roman-launch/)"
+ },
+ "p140": {
+  "h0": "86b467209fc0",
+  "by": "gpt-6.2-sol",
+  "page_sha": "9088f4ab71e6",
+  "ts": "2026-12-06T18:58:17",
+  "note": ""
+ },
+ "p141": {
+  "h0": "00c0fc85f7c7",
+  "by": "gpt-6.2-sol",
+  "page_sha": "9088f4ab71e6",
+  "ts": "2026-12-06T18:58:17",
+  "note": ""
+ },
+ "p142": {
+  "h0": "7396bd2e0907",
+  "by": "gpt-6.2-sol",
+  "page_sha": "9088f4ab71e6",
+  "ts": "2026-12-06T18:58:17",
+  "note": "Cả ba khung Hubble còn dải đen dọc mỏng ở hai mép."
+ },
+ "p036": {
+  "h0": "3b14bf7554af",
+  "by": "gpt-6.2-sol",
+  "page_sha": "e80b2741bbe4",
+  "ts": "2026-12-06T19:05:28",
+  "note": "Dòng tiếng Đức ở góc dưới trái khung đầu rất nhỏ và lặp ý lời đọc."
+ },
+ "p050": {
+  "h0": "f034f2d40134",
+  "by": "gpt-6.2-sol",
+  "page_sha": "e80b2741bbe4",
+  "ts": "2026-12-06T19:05:28",
+  "note": "Cận cảnh bề mặt phản chiếu phù hợp với câu nhắc đến sai lệch. Ba khung đều có chuyển động nhẹ."
+ },
+ "p058": {
+  "h0": "1e53655626f5",
+  "by": "gpt-6.2-sol",
+  "page_sha": "e80b2741bbe4",
+  "ts": "2026-12-06T19:05:28",
+  "note": "Ba biểu tượng Hubble, Titanic và Hindenburg minh họa đúng các vật được nhắc trong lời."
  }
 }

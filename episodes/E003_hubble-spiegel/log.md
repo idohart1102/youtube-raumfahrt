@@ -341,3 +341,14 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T20:10 Đổi tên 2 phương án thumbnail theo luật v5.3 (P1→PA1, P2→PA2, máy gắn -vidiq và -vi-); xóa qa/thumb_choice.json cũ để thumb-offer lại (Sếp chưa chọn).
 - 2026-12-06T18:42:19 thumbnail: đổi tên theo điểm vidIQ và nghĩa tiếng Việt (Sếp chốt 2026-12-06): PA1-hubble-13mm-vidiq84.jpg → PA1-hubble-13mm-vidiq84-vi-hubble-1-3-milimet.jpg; PA2-nicollier-vidiq81.jpg → PA2-nicollier-vidiq81-vi-cuoc-giai-cuu-hubble.jpg
 - 2026-12-06T18:47:35 thumbnail: trình Sếp 2 phương án (P1 PA1-hubble-13mm-vidiq84-vi-hubble-1-3-milimet.jpg vidIQ 84, khuyên; P2 PA2-nicollier-vidiq81-vi-cuoc-giai-cuu-hubble.jpg vidIQ 81); chờ Sếp chọn, thumbnail chưa giao kho
+- 2026-12-06T18:53:06 prep_assets --fix-edges: dời điểm vào 1 clip có khung hỏng ở hai đầu (p133 96.75→96.62)
+- 2026-12-06T19:04:23 dọn media bị loại [clip-bo] build/public/clips/p067.json (0.0 MB): cảnh p067 không còn trong kế hoạch
+- 2026-12-06T19:04:23 dọn media bị loại [clip-bo] build/public/clips/p067.mp4 (8.2 MB): cảnh p067 không còn trong kế hoạch
+- 2026-12-06T19:04:23 dọn media bị loại [clip-bo] build/public/clips/p132.json (0.0 MB): cảnh p132 không còn trong kế hoạch
+- 2026-12-06T19:04:23 dọn media bị loại [clip-bo] build/public/clips/p132.mp4 (4.0 MB): cảnh p132 không còn trong kế hoạch
+- 2026-12-06T19:04:23 dọn media bị loại [clip-bo] build/public/clips/p133.json (0.0 MB): cảnh p133 không còn trong kế hoạch
+- 2026-12-06T19:04:23 dọn media bị loại [clip-bo] build/public/clips/p133.mp4 (5.7 MB): cảnh p133 không còn trong kế hoạch
+- 2026-12-06T19:04:23 dọn media bị loại [clip-bo] build/public/clips/p134.json (0.0 MB): cảnh p134 không còn trong kế hoạch
+- 2026-12-06T19:04:23 dọn media bị loại [clip-bo] build/public/clips/p134.mp4 (4.7 MB): cảnh p134 không còn trong kế hoạch
+- 2026-12-06T19:04:23 prune.py: đã dọn 8 file, giải phóng 0.02 GB
+- 2026-12-06 Pha 2 lượt 5 (Opus): ảnh ghép 9 cảnh ĐẠT; p046, p053, p075, p128 trượt lại → ngoại lệ Opus ở `qa/asset_override.md` (5 dòng, kèm p050 đã ĐẠT); p062 trượt 2 lượt → bỏ cảnh, kéo p061 (F13 hoạt hình NASA 1993, in 1258.5) phủ câu „Astronomen versuchen…“ theo luật MrBeast (cảnh vẫn trượt thì bỏ, kéo cảnh kề). Trước đó bỏ p067 (kéo minh họa ch04_1), p132-p134 (kéo minh họa ch08_2 qua câu NRO), p124 dời tới „COSTAR“, p130 tới „Astronomin“ để giữ sàn 12:00-15:07 ≥ 70%.

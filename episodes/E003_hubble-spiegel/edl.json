@@ -489,7 +489,7 @@
     "items": [
      {
       "tag": "path",
-      "d": "M1560,220 Q1400,540 1560,860",
+      "d": "M1480,220 Q1640,540 1480,860",
       "color": "white",
       "width": 8,
       "at": "ch01_6:Bei",
@@ -500,7 +500,7 @@
       "tag": "line",
       "x1": 200,
       "y1": 470,
-      "x2": 1478,
+      "x2": 1550,
       "y2": 470,
       "color": "ice",
       "width": 3,
@@ -512,7 +512,7 @@
       "tag": "line",
       "x1": 200,
       "y1": 610,
-      "x2": 1478,
+      "x2": 1550,
       "y2": 610,
       "color": "ice",
       "width": 3,
@@ -522,7 +522,7 @@
      },
      {
       "tag": "line",
-      "x1": 1478,
+      "x1": 1550,
       "y1": 470,
       "x2": 700,
       "y2": 540,
@@ -534,7 +534,7 @@
      },
      {
       "tag": "line",
-      "x1": 1478,
+      "x1": 1550,
       "y1": 610,
       "x2": 700,
       "y2": 540,
@@ -548,7 +548,7 @@
       "tag": "line",
       "x1": 200,
       "y1": 280,
-      "x2": 1540,
+      "x2": 1505,
       "y2": 280,
       "color": "red",
       "width": 3,
@@ -560,7 +560,7 @@
       "tag": "line",
       "x1": 200,
       "y1": 800,
-      "x2": 1540,
+      "x2": 1505,
       "y2": 800,
       "color": "red",
       "width": 3,
@@ -570,7 +570,7 @@
      },
      {
       "tag": "line",
-      "x1": 1540,
+      "x1": 1505,
       "y1": 280,
       "x2": 860,
       "y2": 540,
@@ -582,7 +582,7 @@
      },
      {
       "tag": "line",
-      "x1": 1540,
+      "x1": 1505,
       "y1": 800,
       "x2": 860,
       "y2": 540,
@@ -1152,7 +1152,7 @@
    "id": "p058",
    "at": "ch03_1:Und",
    "kind": "illus",
-   "year": 1990,
+   "year": 1991,
    "illus": {
     "method": "a",
     "camera": {
@@ -1174,17 +1174,8 @@
       "h": 300,
       "color": "white",
       "width": 5,
-      "at": "ch03_1:Bild",
+      "at": "ch03_1:Und",
       "dur": 0.6
-     },
-     {
-      "tag": "path",
-      "d": "M330,540 L590,500 L590,560 L330,580 Z",
-      "color": "white",
-      "width": 4,
-      "at": "ch03_1:Bild+0.2",
-      "dur": 0.8,
-      "grow": true
      },
      {
       "tag": "text",
@@ -1193,7 +1184,7 @@
       "text": "Hubble",
       "color": "white",
       "size": 46,
-      "at": "ch03_1:Hubble#2",
+      "at": "ch03_1:Und+0.4",
       "dur": 0.6,
       "anchor": "middle",
       "font": "sans"
@@ -1206,7 +1197,7 @@
       "h": 300,
       "color": "white",
       "width": 5,
-      "at": "ch03_1:Titanic",
+      "at": "ch03_1:Und+0.4",
       "dur": 0.6
      },
      {
@@ -1214,7 +1205,7 @@
       "d": "M800,580 L1120,580 L1080,620 L840,620 Z M880,580 L880,520 M960,580 L960,510 M1040,580 L1040,520",
       "color": "white",
       "width": 4,
-      "at": "ch03_1:Titanic+0.1",
+      "at": "ch03_1:Und+0.4",
       "dur": 0.8,
       "grow": true
      },
@@ -1225,7 +1216,7 @@
       "text": "Titanic",
       "color": "white",
       "size": 46,
-      "at": "ch03_1:Titanic+0.2",
+      "at": "ch03_1:Und+0.4",
       "dur": 0.6,
       "anchor": "middle",
       "font": "sans"
@@ -1238,7 +1229,7 @@
       "h": 300,
       "color": "white",
       "width": 5,
-      "at": "ch03_1:Hindenburg",
+      "at": "ch03_1:Und+0.4",
       "dur": 0.6
      },
      {
@@ -1246,7 +1237,7 @@
       "d": "M1300,530 Q1460,450 1620,530 Q1460,610 1300,530 Z",
       "color": "white",
       "width": 4,
-      "at": "ch03_1:Hindenburg+0.1",
+      "at": "ch03_1:Und+0.4",
       "dur": 0.8,
       "grow": true
      },
@@ -1257,10 +1248,43 @@
       "text": "Hindenburg",
       "color": "white",
       "size": 46,
-      "at": "ch03_1:Hindenburg+0.2",
+      "at": "ch03_1:Und+0.4",
       "dur": 0.6,
       "anchor": "middle",
       "font": "sans"
+     },
+     {
+      "tag": "rect",
+      "x": 400,
+      "y": 500,
+      "w": 120,
+      "h": 50,
+      "color": "white",
+      "width": 4,
+      "at": "ch03_1:Und",
+      "dur": 0.5
+     },
+     {
+      "tag": "rect",
+      "x": 300,
+      "y": 505,
+      "w": 90,
+      "h": 40,
+      "color": "ice",
+      "width": 3,
+      "at": "ch03_1:Und",
+      "dur": 0.5
+     },
+     {
+      "tag": "rect",
+      "x": 530,
+      "y": 505,
+      "w": 90,
+      "h": 40,
+      "color": "ice",
+      "width": 3,
+      "at": "ch03_1:Und",
+      "dur": 0.5
      }
     ]
    },
@@ -1287,18 +1311,9 @@
    "at": "ch03_2:Kreiselgeräte",
    "kind": "clip",
    "src": "F13",
-   "in": 1260.1,
+   "in": 1258.5,
    "year": 1993,
    "stand_in": "NASA-Animation 1993 zum Austausch der Kreiselgeräte"
-  },
-  {
-   "id": "p062",
-   "at": "ch03_2:Astronomen",
-   "kind": "clip",
-   "src": "F07",
-   "in": 98.9,
-   "year": 1994,
-   "stand_in": "Astronomen am Bildschirm, STScI 1993"
   },
   {
    "id": "p063",
@@ -1466,14 +1481,6 @@
     ]
    },
    "illus_reason": "Die Rückrechnung des Fehlers aus Sternaufnahmen ist ein Rechenweg ohne Bild; schematisch: unscharfer Stern → Spiegelprofil → gleicher Wert wie das Messgerät (facts F24)."
-  },
-  {
-   "id": "p067",
-   "at": "ch04_1:Wie",
-   "kind": "clip",
-   "src": "F06",
-   "in": 1365.74,
-   "year": 1990
   },
   {
    "id": "s073",
@@ -2429,7 +2436,7 @@
   },
   {
    "id": "p124",
-   "at": "ch07_4:2009",
+   "at": "ch07_4:COSTAR",
    "kind": "still",
    "src": "F32",
    "year": 2009,
@@ -2522,7 +2529,7 @@
   },
   {
    "id": "p130",
-   "at": "ch08_1:Benannt",
+   "at": "ch08_1:Astronomin",
    "kind": "still",
    "src": "F22",
    "year": 1966,
@@ -2625,31 +2632,6 @@
     ]
    },
    "illus_reason": "Größenvergleich der beiden 2,4-Meter-Spiegel als Grafik (facts F49, F53, F54); kein Foto zeigt beide Spiegel nebeneinander."
-  },
-  {
-   "id": "p132",
-   "at": "ch08_2:Er",
-   "kind": "clip",
-   "src": "F37",
-   "in": 91.25,
-   "year": 2024
-  },
-  {
-   "id": "p133",
-   "at": "ch08_2:Er+1.80",
-   "kind": "clip",
-   "src": "F37",
-   "in": 96.75,
-   "year": 2024
-  },
-  {
-   "id": "p134",
-   "at": "ch08_2:Er+4.50",
-   "kind": "clip",
-   "src": "F26",
-   "in": 36.62,
-   "year": 2026,
-   "stand_in": "Roman 2026, nicht die Übergabe 2012"
   },
   {
    "id": "p135",
