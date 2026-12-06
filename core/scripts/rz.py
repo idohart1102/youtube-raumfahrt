@@ -17,19 +17,41 @@ Cấu trúc một tập (docs/pipeline.md mục "Khung file"):
 """
 from __future__ import annotations
 
+import contextlib
 import datetime as dt
+import fcntl
 import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import threading
+import time
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]          # repo niche Raumfahrt
-HUB = Path(os.environ['RZ_HUB']) if os.environ.get('RZ_HUB') else ROOT.parents[2]  # thư mục IDOHART UNIVERSE; worktree Orca: đặt RZ_HUB
+def _hub() -> Path:
+    """Thư mục IDOHART UNIVERSE (platform/tts, thư viện nhạc). Luồng v4 (V15): tự suy ra cả ở worktree Orca, qua thư mục .git chung
+    của repo chính, để lệnh không cần tiền tố RZ_HUB=... (tiền tố làm lệnh không khớp mẫu quyền). RZ_HUB chỉ còn là ghi đè."""
+    if os.environ.get('RZ_HUB'):
+        return Path(os.environ['RZ_HUB'])
+    if (ROOT.parents[2] / 'platform').exists():
+        return ROOT.parents[2]
+    try:
+        common = subprocess.run(['git', '-C', str(ROOT), 'rev-parse', '--path-format=absolute', '--git-common-dir'],
+                                capture_output=True, text=True, timeout=5).stdout.strip()
+        if common and (Path(common).parent.parents[2] / 'platform').exists():
+            return Path(common).parent.parents[2]
+    except (OSError, subprocess.SubprocessError, IndexError):
+        pass
+    return ROOT.parents[2]
+
+
+HUB = _hub()
 CORE = ROOT / 'core'
 EPISODES = ROOT / 'episodes'
 CFG = yaml.safe_load((CORE / 'config.yaml').read_text(encoding='utf-8'))
@@ -93,7 +115,10 @@ def load_yaml(p: Path, default=None):
 
 
 def save_yaml(p: Path, data) -> None:
-    p.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False, width=120), encoding='utf-8')
+    """Ghi nguyên tử (file tạm rồi đổi tên): tiến trình khác đọc cùng lúc không thấy file ghi dở (luồng v4, chấm song song)."""
+    tmp = p.with_name(f'.{p.name}.{os.getpid()}.tmp')
+    tmp.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False, width=120), encoding='utf-8')
+    os.replace(tmp, p)
 
 
 def load_json(p: Path, default=None):
@@ -155,13 +180,14 @@ def gate_log(ep: Path, gate: str, verdict: str, by: str, out: Path | None = None
     """Ghi một lượt chấm. in_sha = mã băm của ĐÚNG bản được chấm (sigs.py); đổi bản sau đó thì ĐẠT mất hiệu lực."""
     q = ep / 'qa'
     q.mkdir(parents=True, exist_ok=True)
-    if rnd is None:
-        rnd = 1 + sum(1 for g in gates(ep) if g['gate'] == gate and g['verdict'] != 'LỖI')
-    rec = {'ts': now(), 'gate': gate, 'round': rnd, 'verdict': verdict, 'score': score, 'by': by,
-           'out': str(out.relative_to(ep)) if out else None, 'out_sha': file_sha(out) if out else None,
-           'in_sha': in_sha, 'note': note}
-    with (q / 'gates.jsonl').open('a', encoding='utf-8') as f:
-        f.write(json.dumps(rec, ensure_ascii=False) + '\n')
+    with ep_lock(ep):  # luồng v4: đếm lượt và ghi trong cùng một khóa, chấm chương song song không trùng số lượt
+        if rnd is None:
+            rnd = 1 + sum(1 for g in gates(ep) if g['gate'] == gate and g['verdict'] != 'LỖI')
+        rec = {'ts': now(), 'gate': gate, 'round': rnd, 'verdict': verdict, 'score': score, 'by': by,
+               'out': str(out.relative_to(ep)) if out else None, 'out_sha': file_sha(out) if out else None,
+               'in_sha': in_sha, 'note': note}
+        with (q / 'gates.jsonl').open('a', encoding='utf-8') as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + '\n')
     cap = CFG['caps'].get(gate.split(':')[0])
     if cap:
         cap += int((status(ep).get('cap_bonus') or {}).get(gate, 0))  # Sếp gỡ can_sep: thêm 1 lượt cho cổng đó
@@ -309,12 +335,13 @@ def status(ep: Path) -> dict:
 
 
 def set_status(ep: Path, **kw) -> dict:
-    st = status(ep)
-    for k, v in kw.items():
-        st[k] = v
-    st['updated'] = now()
-    save_yaml(ep / 'status.yaml', st)
-    return st
+    with ep_lock(ep):  # luồng v4: nhiều lượt chấm song song không ghi đè nhau
+        st = status(ep)
+        for k, v in kw.items():
+            st[k] = v
+        st['updated'] = now()
+        save_yaml(ep / 'status.yaml', st)
+        return st
 
 
 def log(ep: Path, line: str) -> None:
@@ -402,3 +429,137 @@ def tts_text(text: str, lex=None) -> str:
 
 def norm_word(w: str) -> str:
     return re.sub(r'[^\wäöüß]', '', w.lower())
+
+
+# ---------- luồng v4: khóa ghi theo tập, hàng đợi việc nặng toàn máy (research/pipeline-v4-proposal.md V7, V12) ----------
+
+_LOCKS = threading.local()
+
+
+@contextlib.contextmanager
+def ep_lock(ep: Path):
+    """Khóa ghi status.yaml / gates.jsonl của một tập, để nhiều lượt chấm chạy song song (V7) không ghi đè nhau.
+    Gọi lồng nhau trong cùng tiến trình thì không khóa lại (flock theo file mở sẽ tự chặn chính mình)."""
+    held = getattr(_LOCKS, 'held', None)
+    if held is None:
+        held = _LOCKS.held = {}
+    key = str(ep.resolve())
+    if held.get(key):
+        held[key] += 1
+        try:
+            yield
+        finally:
+            held[key] -= 1
+        return
+    p = ep / 'qa' / '.lock'
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with open(p, 'a') as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        held[key] = 1
+        try:
+            yield
+        finally:
+            held[key] = 0
+            fcntl.flock(f, fcntl.LOCK_UN)
+
+
+def v4(ep: Path) -> bool:
+    """Luồng v4 áp từ tập v4.from (E006). Tập cũ giữ luật máy cũ (luật cứng 16)."""
+    return ep_num(ep) >= int((CFG.get('v4') or {}).get('from', 10 ** 6))
+
+
+def machine_state() -> dict:
+    """RAM trống (gồm bộ nhớ có thể lấy lại), swap đã dùng, ổ trống của thư mục tập. Chỉ macOS; máy khác trả None."""
+    out = {'ram_free_gb': None, 'swap_used_gb': None, 'disk_free_gb': round(shutil.disk_usage(EPISODES if EPISODES.exists() else ROOT).free / 2 ** 30, 1)}
+    try:
+        vm = subprocess.run(['vm_stat'], capture_output=True, text=True, timeout=5).stdout
+        page = int(re.search(r'page size of (\d+)', vm).group(1))
+        pages = {k: int(v) for k, v in re.findall(r'^(Pages [a-z ]+):\s+(\d+)\.', vm, re.M)}
+        free = pages.get('Pages free', 0) + pages.get('Pages inactive', 0) + pages.get('Pages speculative', 0) + pages.get('Pages purgeable', 0)
+        out['ram_free_gb'] = round(free * page / 2 ** 30, 1)
+        sw = subprocess.run(['sysctl', '-n', 'vm.swapusage'], capture_output=True, text=True, timeout=5).stdout
+        m = re.search(r'used = ([\d.]+)M', sw)
+        out['swap_used_gb'] = round(float(m.group(1)) / 1024, 1) if m else None
+    except (OSError, AttributeError, subprocess.SubprocessError, ValueError):
+        pass
+    return out
+
+
+def heavy_lock_path() -> Path:
+    return Path(os.environ.get('RZ_HEAVY_LOCK') or Path.home() / '.raumzeugen' / 'heavy.lock')
+
+
+def heavy_holder() -> dict | None:
+    p = heavy_lock_path().with_suffix('.holder.json')
+    h = load_json(p, None) if p.exists() else None
+    if h and h.get('pid'):
+        try:
+            os.kill(int(h['pid']), 0)
+        except (OSError, ValueError):
+            return None
+    return h
+
+
+def heavy_ready(st: dict | None = None) -> str:
+    """'' khi máy đủ chỗ cho một việc nặng; ngược lại là lý do phải chờ (ngưỡng ở config v4.heavy)."""
+    k = (CFG.get('v4') or {}).get('heavy') or {}
+    st = st or machine_state()
+    why = []
+    if st['ram_free_gb'] is not None and st['ram_free_gb'] < k.get('ram_free_min_gb', 2.5):
+        why.append(f"RAM trống {st['ram_free_gb']} GB < {k.get('ram_free_min_gb', 2.5)}")
+    if st['swap_used_gb'] is not None and st['swap_used_gb'] > k.get('swap_max_gb', 4.0):
+        why.append(f"swap {st['swap_used_gb']} GB > {k.get('swap_max_gb', 4.0)}")
+    if st['disk_free_gb'] < k.get('disk_free_min_gb', 20):
+        why.append(f"ổ trống {st['disk_free_gb']} GB < {k.get('disk_free_min_gb', 20)}")
+    return '; '.join(why)
+
+
+@contextlib.contextmanager
+def heavy_slot(what: str, ep_code: str = ''):
+    """Giữ hàng đợi việc nặng toàn máy trong lúc chạy (V12). Lồng nhau (RZ_HEAVY_HELD) thì không lấy lại."""
+    if os.environ.get('RZ_HEAVY_HELD'):
+        yield
+        return
+    k = (CFG.get('v4') or {}).get('heavy') or {}
+    lp = heavy_lock_path()
+    lp.parent.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+    with open(lp, 'a') as f:
+        said = False
+        while True:
+            try:
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                if not said:
+                    print(f'hàng đợi nặng: đang chờ ({json.dumps(heavy_holder() or "việc khác đang giữ", ensure_ascii=False)})', flush=True)
+                    said = True
+                time.sleep(k.get('poll_s', 15))
+        try:
+            wait_max = k.get('wait_max_min', 60) * 60
+            while (why := heavy_ready()) and time.time() - t0 < wait_max:
+                print(f'hàng đợi nặng: máy chưa đủ chỗ ({why}), chờ', flush=True)
+                time.sleep(k.get('poll_s', 15) * 2)
+            if why:
+                print(f'CẢNH BÁO hàng đợi nặng: chờ quá {wait_max // 60} phút, vẫn chạy {what} ({why})', flush=True)
+            hp = lp.with_suffix('.holder.json')
+            hp.write_text(json.dumps({'pid': os.getpid(), 'what': what, 'ep': ep_code, 'ts': now(), 'root': str(ROOT)},
+                                     ensure_ascii=False), encoding='utf-8')
+            os.environ['RZ_HEAVY_HELD'] = '1'
+            try:
+                yield
+            finally:
+                os.environ.pop('RZ_HEAVY_HELD', None)
+                hp.unlink(missing_ok=True)
+        finally:
+            fcntl.flock(f, fcntl.LOCK_UN)
+
+
+def render_concurrency() -> int | None:
+    """Số luồng Remotion: ban ngày ít (agent đang chạy, RAM 16 GB), ban đêm nhiều. Không vào mã băm cảnh."""
+    k = (CFG.get('v4') or {}).get('render_concurrency') or {}
+    if not k:
+        return None
+    h = dt.datetime.now().hour
+    a, b = k.get('night_hours', [0, 7])
+    return k.get('night') if a <= h < b else k.get('day')

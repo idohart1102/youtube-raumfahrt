@@ -4,7 +4,7 @@
 ## Nhiệm vụ
 - Sản xuất video dài 16:9, faceless (kênh không lộ mặt), tiếng Đức, cho khán giả Đức, Áo, Thụy Sĩ.
   - Độ dài 15-30 phút, mức chuẩn khoảng 22-26 phút. Chất liệu của chuyện quyết định độ dài; không kể chậm để kéo dài (hiến pháp Điều 7).
-  - Sản lượng nhắm khoảng 1 tập/ngày. Tập xong vào **kho** trên Drive kèm gói đăng; Sếp lấy từ kho và chọn lịch đăng.
+  - Sản lượng: mục tiêu **tối thiểu 2 tập/ngày** (Sếp đặt 2026-12-06); đạt chắc khi có phần cứng (`research/pipeline-v4-proposal.md` mục 3.2, 4, kiến nghị K1); Mac mini M2 16 GB dùng chung hiện tại khoảng 1 tập/ngày. Tập xong vào **kho** trên Drive kèm gói đăng; Sếp lấy từ kho và chọn lịch đăng.
   - Ngách có 2-3 kênh, **mỗi kênh một bộ áo riêng** (`docs/bo-ao.md`). Kênh đích MrBeast chốt lúc chọn đề. Metadata trong kho để chỗ `[KANAL]`; mỗi video chỉ đăng trên một kênh (hiến pháp Điều 7a, sổ kho `docs/kho.md`).
 - **Hiến pháp kênh** là `docs/channel-dna.md`. Mọi việc tuân theo hiến pháp. Bên dưới hiến pháp có:
   - Luật chuyên đề (phụ lục hiến pháp): `title-thumbnail-rules.md`, `card-rules.md`.
@@ -23,7 +23,7 @@
 - Nội dung video (kịch bản, tiêu đề, mô tả, thẻ trên hình): tiếng Đức tự nhiên. Mỗi kịch bản có bản lược tiếng Việt (`script.vi.md`) cho Sếp đọc, không chặn tiến độ.
 
 ## Bộ máy sản xuất
-- **Luồng, phân vai model, cổng, lệnh chạy**: `docs/pipeline.md` (bộ máy bản 4 cộng tầng thực thi; đợt 1 bản 5 ở mục 9; **luồng v3 ở mục 10**, áp từ E003). **Skill điều phối: `san-xuat-tap`**. Skill từng bước:
+- **Luồng, phân vai model, cổng, lệnh chạy**: `docs/pipeline.md` (bộ máy bản 4 cộng tầng thực thi; đợt 1 bản 5 ở mục 9; **luồng v3 ở mục 10**, áp từ E003; **luồng v4 ở mục 11**, áp đầy đủ từ E006: một phiên một bước, Sonnet chạy vòng máy, thumbnail sớm, chấm chương song song, hàng đợi việc nặng `heavy.py`, khám máy `doctor.py`). **Skill điều phối: `san-xuat-tap`**. Skill từng bước:
   - `quet-song` → `tu-lieu` → `dong-goi` (giai đoạn 1) → `viet-kich-ban` → `giong` → `dung-tap` → `dong-goi` (giai đoạn 2) → `qc-tap` → `giao-kho` → `dang-tai`.
   - **Tiêu đề**: skill `dat-tieu-de` là chỗ duy nhất quy định cách đặt và chọn (Sếp duyệt 2026-12-06): kiểm credit vidIQ → nhánh A (vidIQ, video dài cùng ngách, tiếng Đức, ≥ 100.000 view, chấm `vidiq_score_title`, top 3 ≥ 85) hoặc nhánh B khi thiếu credit (yt-dlp + thư viện mẫu `research/thu-vien-mau-tieu-de.md`, tự chấm theo luật, chấm bù vidIQ trước khi chốt) → trình top 3. `quet-song` và `dong-goi` gọi nó.
   - **Thumbnail**: skill `tao-thumbnail` là chỗ duy nhất quy định cách làm và chọn (2026-12-06), cùng phương pháp `dat-tieu-de`: kiểm credit → nhánh A (thumbnail mẫu ≥ 100.000 view, dùng chung danh sách video của `dat-tieu-de`, chấm `vidiq_score_thumbnail` kèm tiêu đề đã duyệt) hoặc nhánh B (yt-dlp + `research/thu-vien-mau-thumbnail.md`, chấm bù trước khi chốt) → **đúng 2 phương án** (1 = bản MrBeast khuyên, 2 = khác hướng rõ về chủ thể, bố cục hoặc cảm xúc) → **đối chiếu nguyên tắc kênh** cho cả 2 (nguyên tắc kênh đứng trên mẫu ngoài; trượt là loại dù điểm cao) → **Sếp chọn** trên item của tập (luật v5.0 mục 3.5, Sếp chốt 2026-12-06). `dong-goi` và `qc-tap` gọi nó.
@@ -136,6 +136,7 @@
   - E001 (Apollo 8, đêm Giáng sinh) và E002 (Starfish Prime) vào kho.
 - 2026-12-06: Sếp và MrBeast duyệt luồng v3 (`research/pipeline-v3-proposal.md`, Fable 5.2 DUYỆT 80/100): danh mục cảnh, bảng phủ theo câu, minh họa 4 cách, sàn tư liệu 75%, sa bàn trước 2:00, không chữ nguồn trên hình, logo R, đóng băng `core/` theo tập. Áp từ E003 (`docs/pipeline.md` mục 10).
 - 2026-12-06: Sếp chốt trực tiếp: mỗi tập đúng 2 phương án thumbnail, Sếp chọn trên item của tập; phần thumbnail chưa giao kho tới khi Sếp chọn (luật tiêu đề/thumbnail v5.0 mục 3.5, hiến pháp 5.2; máy `status.py thumb-offer/thumb-choice`, `deliver.py thumb`).
+- 2026-12-06: luồng v4 (`research/pipeline-v4-proposal.md`, Fable 5.2 vòng 2 DUYỆT 82/100): áp đợt 4A (`docs/pipeline.md` mục 11); sửa lỗi người chấm chương/bản cuối không nhận tờ luật (sổ lỗi 65). Kiến nghị K1-K5 chờ Sếp quyết.
 - Đang chờ (chi tiết ở `docs/decisions.md`):
   - Thư viện nhạc (Chrome cần một tài khoản có kênh YouTube, kênh nào cũng được).
   - Banner; tên và bộ áo của kênh 2-3. Thư viện nhạc mở rộng (đang 9 bài). (Logo R chốt 2026-12-06, đã gắn vào video từ E002.)

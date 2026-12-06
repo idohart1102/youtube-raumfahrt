@@ -76,8 +76,9 @@ def align(files: list[Path], vdir: Path) -> None:
     py = rz.HUB / rz.CFG['paths']['whisper_python']
     if not py.exists():
         sys.exit(f'không thấy Python căn chữ {py}')
-    subprocess.run([str(py), '-I', str(rz.CORE / 'scripts' / 'whisper_words.py'), rz.CFG['paths']['whisper_model'],
-                    str(vdir), *map(str, files)], check=True)
+    with rz.heavy_slot('whisper', vdir.parent.name[:4]):  # luồng v4 (V12): hàng đợi việc nặng toàn máy
+        subprocess.run([str(py), '-I', str(rz.CORE / 'scripts' / 'whisper_words.py'), rz.CFG['paths']['whisper_model'],
+                        str(vdir), *map(str, files)], check=True)
 
 
 def breaths(mp3, words, floor_db=-32.0):

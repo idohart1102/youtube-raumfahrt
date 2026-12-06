@@ -154,8 +154,10 @@ def sheet_gate(ep, ids):
 def render_chunks(ep, todo, opts):
     if not todo:
         return
+    conc = rz.render_concurrency()  # luồng v4: số luồng Remotion theo giờ, chỉ vào job, không vào opts đã băm (plan_chunks)
     job = {'comp': 'Episode', 'chunks': [{'id': c['id'], 'from': c['from'], 'to': c['to'], 'out': c['out']} for c in todo],
-           'opts': opts, 'publicDir': str(ep / 'build' / 'public'), 'propsFile': str(ep / 'build' / 'episode.json')}
+           'opts': {**opts, 'concurrency': conc} if conc else opts, 'publicDir': str(ep / 'build' / 'public'),
+           'propsFile': str(ep / 'build' / 'episode.json')}
     (ep / 'build' / 'chunks').mkdir(parents=True, exist_ok=True)
     link_brand(ep)
     for attempt in range(3):
@@ -164,7 +166,8 @@ def render_chunks(ep, todo, opts):
             return
         with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as f:
             json.dump({**job, 'chunks': pending}, f)
-        r = subprocess.run(['node', 'render_chunks.mjs', f.name], cwd=REM)
+        with rz.heavy_slot('render', rz.code_of(ep)):  # luồng v4 (V12): hàng đợi việc nặng toàn máy
+            r = subprocess.run(['node', 'render_chunks.mjs', f.name], cwd=REM)
         if r.returncode == 0:
             return
         print(f'render_chunks lỗi lần {attempt + 1}, chạy lại phần còn thiếu')

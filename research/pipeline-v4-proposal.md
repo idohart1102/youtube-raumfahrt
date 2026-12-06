@@ -1,5 +1,5 @@
 # Phương án luồng sản xuất v4 cho Raumzeugen (bản trình MrBeast)
-Người viết: Opus 5.5 (worker rà soát, effort High), 2026-12-06. Trạng thái: **đề xuất, bản sửa sau QC vòng 1, chưa áp** (riêng V1, sửa thiếu dấu phẩy, đã sửa trên nhánh rà soát theo lời khuyên của Fable vòng 1 và chờ cùng đợt đẩy lên main). Trong lúc rà soát không đụng các worker đang làm E002-E005 (chỉ đọc).
+Người viết: Opus 5.5 (worker rà soát, effort High), 2026-12-06. Trạng thái: **Fable 5.2 vòng 2 DUYỆT 82/100 (có điều kiện); đã áp đợt 4A** (mục 5, 8). V1 lên main riêng trước (commit 09e35ac). Trong lúc rà soát không đụng các worker đang làm E002-E005 (chỉ đọc).
 Mục tiêu Sếp đặt (thứ tự khi đánh đổi: **chất lượng > thời gian > token**): luồng trôi, ít điểm chờ người, ít vòng chấm lại, hết xung đột luật/skill/script; **tối thiểu 2 tập/ngày**; tối ưu thời gian và token mà không giảm chất lượng.
 
 **Căn cứ đã đọc**: `AGENTS.md`; `docs/` (channel-dna 5.2, pipeline mục 0-10, craft-playbook, title-thumbnail-rules v5.0, card-rules, decisions, qc-checklist, review-brief, error-log #1-#64, footage-sources, kho, visual-policy, music-library); 12 skill `.agents/skills/*`; `core/scripts/*` (đọc kỹ `status.py`, `gemini_run.py`, `render.py`, `render_chunks.mjs`, `coverage.py`, `rz.py`, `script_check.py`), `core/config.yaml`, `core/policy.yaml`, `core/templates/briefs/vs-reference-prompt.md`; `research/pipeline-v2-*.md`, `pipeline-v3-*.md` (đề xuất + 7 phiếu QC Fable). **Số liệu thật** (chỉ đọc, từ worktree của từng tập): `status.py metrics` E001, E002 (pollock), E003 (wahoo), E004 (tuna), E005 (leatherjacket); `log.md`, `qa/gates.jsonl`, `qa/gemini_runs.jsonl`, `qa/qc-chapter_*_v1.md`, `qa/qc-thumbnail_v*.md` (E005), `qa/vs-reference_v2.md` (E002); nhật ký phiên Claude `~/.claude/projects/*Raumfahrt*/*.jsonl` (đếm lượt và token); `git log origin/main`; đo máy (`vm_stat`, `sysctl vm.swapusage`, `df`, `ps`, `du`).
@@ -27,7 +27,7 @@ Mục tiêu Sếp đặt (thứ tự khi đánh đổi: **chất lượng > th�
 7. **Máy**: RAM 16 GB đang dùng 13,7 GB, swap 3,6/5,1 GB khi **chưa render**; 8-10 tiến trình `claude` (3,1 GB) và 28-29 tiến trình `codex` (2,2 GB), gồm cả dự án khác. Ổ còn **27 GB**; một tập dùng 4-15 GB; E001 vẫn chiếm 14 GB ở thư mục repo chính (`IDOHART UNIVERSE/.../episodes/E001_*`) vì lịch xóa hoãn tới 12-12.
 8. **Xung đột chữ** giữa skill, tài liệu và máy (13 chỗ, mục 1.3), cộng một xung đột mới sinh khi chạy song song (luật xoay vòng thumbnail, X10).
 
-**Luồng v4: 14 thay đổi, không đổi luật nào Sếp đã chốt** (mục 2)
+**Luồng v4: 16 thay đổi (V1-V15 và V5b), không đổi luật nào Sếp đã chốt** (mục 2)
 - **Token**: mỗi bước một phiên mới, có tờ bàn giao; chỉ đọc đúng mục luật cần; Sonnet 5.5 chạy vòng máy tầng C; Opus giữ 7 khâu cốt lõi và đọc phiếu chấm gốc khi sửa.
 - **Thời gian**: dùng đúng phiếu đề theo lô (nhịp lô hiện hành; tăng số đề mỗi lô là kiến nghị K4); thumbnail làm sớm, ngay sau bảng phủ ĐẠT, nên Sếp chọn trong lúc dựng; chấm chương song song (≤ 3); lượt chấm độc lập chạy song song; bảng phủ chấm lại có phạm vi; thumbnail kiểm theo checklist của Carbon trước khi tới Carbon; luật mới lên main theo đợt (2 lần/ngày) trừ luật Sếp chốt có hiệu lực ngay.
 - **Máy**: hàng đợi việc nặng chung (`heavy.py`); `doctor.py` khám máy, bảng làn, chữ luật cũ, vai Gemini; nén nguồn > 1,5 GB; xóa media đúng hạn.
@@ -37,10 +37,10 @@ Mục tiêu Sếp đặt (thứ tự khi đánh đổi: **chất lượng > th�
 | | Trước | v4 (ước, phải đo lại) |
 |---|---|---|
 | Làm thật mỗi tập | v3 ước 12,9-16,9 giờ (chưa tập v3 nào qua tầng C) | **9-12 giờ** |
-| Đồng hồ mở → kho | E002 9 giờ 44 (tập 17 phút) | ≤ 14 giờ khi không `can_sep` |
+| Đồng hồ mở → kho | E002 9 giờ 44 (tập 17 phút) | khoảng 14-24 giờ (một làn làm liền một tập là 9-14 giờ; khi 3 làn chia nhau nhiều tập, mỗi tập 20-30 giờ đồng hồ ở u 35-45%; sản lượng tính theo làn, mục 3.2) |
 | Token Claude đọc ngữ cảnh mỗi tập | E002 tới giao kho lần 1: 356 triệu (684 lượt) | **120-220 triệu** (800-1.100 lượt, ngữ cảnh trung bình 150-200 nghìn): **−40-65%** |
 | Lượt Neon High | E002: 47 | 30-40 |
-| Sản lượng, M2 16 GB dùng chung như hôm nay | ~1 tập/ngày | **~1,5 tập/ngày** |
+| Sản lượng, M2 16 GB dùng chung như hôm nay | ~1 tập/ngày | **~1 tập/ngày** (0,7-1,2: chỉ 1 làn chạy êm khi có render) |
 | Sản lượng, M2 16 GB dành riêng Raumfahrt | — | chạm **2 tập/ngày theo tính toán nhưng không dư** (RAM đỉnh ~15,9/16 GB) |
 | Sản lượng, máy 32-48 GB + SSD 2 TB, dành riêng | — | **2-2,5 tập/ngày**, có dư |
 
@@ -95,7 +95,7 @@ Mục tiêu Sếp đặt (thứ tự khi đánh đổi: **chất lượng > th�
 3. **Một phiên một bước**: ngữ cảnh mang qua bước bằng file (tờ bàn giao), không bằng lịch sử chat.
 4. **Máy nặng xếp hàng, agent chạy song song**: model trên mây chạy song song được, CPU/RAM máy thì không.
 
-### 2.2 Mười bốn thay đổi
+### 2.2 Mười sáu thay đổi
 | Mã | Thay đổi | Gỡ nút thắt | Tiết kiệm ước | Chất lượng |
 |---|---|---|---|---|
 | **V1** | **Sửa thiếu dấu phẩy** `gemini_run.py:53,58` (đã sửa trên nhánh rà soát, sổ lỗi 65) + `doctor.py` kiểm mọi file trong `ROLES` có thật | N2b, X12 | ít lượt chương trượt vì chấm lệch luật (chưa ước được, đo E003-E005) | **tăng**: người chấm chương/bản cuối nhận tờ luật + chính sách hình chung |
@@ -104,15 +104,17 @@ Mục tiêu Sếp đặt (thứ tự khi đánh đổi: **chất lượng > th�
 | **V4** | **Dùng đúng phiếu đề theo lô hiện hành** (Sếp duyệt v2: 2 lô/tuần, 5-6 đề, mỗi đề top 3 tiêu đề `dat-tieu-de`; Sếp duyệt đề + tiêu đề cùng lúc). Tập mở từ đề đã có tiêu đề duyệt thì không có bước chờ tiêu đề. **Làn nhanh** (sóng nóng) và lúc lô hết đề: giữ cách hiện hành, mở tập với `title_pending`, chỉ làm tư liệu + facts tới khi Sếp duyệt tiêu đề. Số đề mỗi lô để đủ 14 tập/tuần là **K4** | N4 | 40-45 phút chờ mỗi tập mở từ lô | không đổi; Sếp vẫn duyệt từng đề, từng tiêu đề |
 | **V5** | **Thumbnail sớm (gđ 1b)**: làm 2 phương án ngay khi cổng bảng phủ ĐẠT; ảnh nền từ mốc tư liệu đã gán trong `coverage.md`; có `goi-dang/metadata.md` nháp (Titel đã duyệt + câu đầu Beschreibung) trước khi gửi Carbon (Carbon đọc file này). Trình Sếp ngay, Sếp chọn trong lúc dựng. **Signoff chặn** (từ E006) khi nguồn ảnh nền của phương án đã trình không còn trong `edl.json`; chữ/số trên thumbnail Opus đối chiếu với bản cuối ở bước chốt mắt (Điều 9 dòng 7). Phải đổi thì làm lại phương án đó, qua lại đủ cổng và trình Sếp lại (ước < 1/5 tập; mỗi lần thêm một lượt chờ Sếp) | N5, X11 | bỏ 30-60 phút ở đuôi tập; thumbnail không còn chặn giao kho | không đổi: đủ cổng v5.0; lời hứa thumbnail được kiểm bằng máy + Điều 9 |
 | **V5b** | **Xoay vòng biến thể khi chạy song song, không đổi luật 3.4**: thứ tự "tập liền nhau" = thứ tự chốt tiêu đề (trong một lô: thứ tự trong phiếu lô). Khi tập trước chưa có lựa chọn của Sếp, **cả 2 phương án** của tập sau tránh **mọi** biến thể tập trước đã trình (tập trước trình 2 biến thể thì tập sau dùng biến thể còn lại, 2 phương án khác nhau ở chủ thể hoặc cảm xúc, đúng 3.5). Phiếu lô ghi biến thể dự kiến cho từng tập | X10 | bớt nháp bị chặn kiểu E004 | không đổi; đúng 3.4 với mọi lựa chọn của Sếp |
-| **V6** | **Thứ tự cổng thumbnail**: máy (`render_thumb` + `-check.jpg`; `check_title.py --thumb` bắt chữ lặp tiêu đề) → Opus tự kiểm **đúng checklist Carbon dùng** (`qc-checklist.md` mục Thumbnail: chủ thể 45-55%, số có trong 60 giây đầu, ảnh nền đúng thời điểm, chữ ≤ 4 từ không lặp tiêu đề) + đối chiếu nguyên tắc kênh → vidIQ ≥ 80 → GPT → **Carbon chỉ cho 2 phương án cuối** | N5 | Carbon 1-2 lượt thay vì 3-6 (chưa chắc: E005 qua vidIQ 81-89 mà Carbon vẫn trượt 3/3, nên lợi chính đến từ bước tự kiểm) | không đổi (cùng bộ cổng v5.0) |
+| **V6** | **Thứ tự cổng thumbnail**: máy (`render_thumb` + `-check.jpg`; `check_title.py --thumb` bắt chữ lặp tiêu đề) → Opus đối chiếu **bảng bước 5 của `tao-thumbnail`**, thêm 2 dòng Carbon hay chê ở E005 (dòng 13: số trên ảnh có trong 60 giây đầu; dòng 14: ảnh nền đúng thời điểm và sự vật) → vidIQ ≥ 80 → GPT → **Carbon chỉ cho 2 phương án cuối** | N5 | Carbon 1-2 lượt thay vì 3-6 (chưa chắc: E005 qua vidIQ 81-89 mà Carbon vẫn trượt 3/3, nên lợi chính đến từ bước tự kiểm) | không đổi (cùng bộ cổng v5.0) |
 | **V7** | **Chấm chương song song** (≤ 3 lượt Neon High cùng lúc); chương render xong là gửi chấm. Cần khóa ghi `status.yaml`/`gates.jsonl` (V12); tập trên `core_ver` cũ chấm tuần tự | N2 | vòng chương ~107 → ~45 phút đồng hồ (E002) | không đổi |
 | **V8** | **Lượt chấm độc lập chạy song song**: fact-check ∥ qc-promise; GPT hook/bảng phủ chạy nền khi Opus viết tiếp; qc-package ∥ qc-final ∥ vs-reference | — | 15-25 phút đồng hồ mỗi tập | không đổi |
 | **V9** | **Bảng phủ chấm lại có phạm vi**: lưu kết quả theo dòng (đoạn, mốc, loại, mã băm lời); lượt sau chỉ gửi GPT dòng mới hoặc đã đổi; dòng không đổi giữ kết luận cũ, **kể cả SAI** (không chấm lại cùng bản để chọn kết quả, sổ lỗi 28). `--full` soi lại cả bảng | N6 | ~50 → ~20 phút GPT mỗi tập | không đổi |
 | **V10** | **Lối thoát soạn sẵn cho bảng phủ** (`policy.yaml` mục `phu-khong-tu-lieu-hop-phap`, MrBeast duyệt): câu khẳng định cụ thể không có tư liệu hợp pháp thì đổi sang `minh họa` (4 cách) hoặc viết lại câu; không ghi ngoại lệ | N6 | bớt 1-2 ngoại lệ mỗi tập | **tăng**: đúng luật minh họa Sếp chốt |
 | **V11** | **Cổng kịch bản chấm thêm 6 tiêu chí kênh mẫu** (mục mới trong `review-brief.md` "Kịch bản", đã vào lời nhắc qc-script). Nguồn từng tiêu chí: (1) mở giữa cảnh, câu hỏi lớn ≤ 60 giây (`core/templates/briefs/vs-reference-prompt.md:4`); (2) thang câu hỏi, cú rẽ đều (`:5`); (3) giọng điều tra quanh nhân chứng, tiếng gốc/tài liệu gốc ở mỗi phần ba (`:6`; sổ lỗi 43); (4) một nhân vật làm sợi chỉ cảm xúc (E002 `vs-reference_v2.md` đoạn 2, mục "Điểm chạm cảm xúc con người"); (5) chạm DACH trong 3 phút đầu khi có chất liệu thật (cùng phiếu, mục 4); (6) không kể liệt kê biên niên ở giữa (cùng phiếu, đoạn 3 "liệt kê tuần tự 4 vụ thử"). Tiêu chí âm thanh (`:8`) không chấm được trên chữ → **SFX dưới 1 điểm/phút là lỗi** `plan_lint` từ E006 (sổ tay B.2: 1,5-3) | điểm so kênh mẫu thấp (E001 67,3; E002 73,3; các đoạn vs-reference v2: 77/68) | bắt lỗi trước khi tạo giọng | **tăng** (gần mẫu thắng) |
-| **V12** | **Hàng đợi máy nặng toàn máy** `core/scripts/heavy.py run -- <lệnh>`: khóa chung `~/.raumzeugen/heavy.lock` cho mọi worktree; trước khi chạy chờ RAM trống/swap/ổ đạt ngưỡng (`config v4.heavy`), chờ quá 60 phút thì chạy kèm cảnh báo. `render.py`, `voice.py` (Whisper), `contact_sheet.py` (chụp minh họa) tự lấy khóa từ bản `core/` mới. Remotion 3 luồng ban ngày, 6 ban đêm (không vào mã băm cảnh). Khóa ghi theo tập cho `rz.set_status`/`gate_log`; ghi `status.yaml` kiểu nguyên tử | N7 | hết swap do 2 việc nặng cùng lúc | không đổi |
-| **V13** | **`doctor.py`**: (a) máy: RAM, swap, ổ, số tiến trình claude/codex/agy, hàng đợi nặng; (b) **bảng làn**: mọi tập trên mọi worktree (bước, `can_sep`, `core_ver`, hạn xóa media); (c) **lint chữ luật cũ** (`config.yaml v4.retired`); (d) vai Gemini trỏ file có thật. Chạy đầu mỗi phiên điều phối và trong kiểm thử khô | X1-X9, N7 | phát hiện xung đột trước khi thành việc thừa | không đổi |
+| **V12** | **Hàng đợi máy nặng toàn máy** `core/scripts/heavy.py run -- <lệnh>`: khóa chung `~/.raumzeugen/heavy.lock` cho mọi worktree; trước khi chạy chờ RAM trống/swap/ổ đạt ngưỡng (`config v4.heavy`), chờ quá 60 phút thì chạy kèm cảnh báo. `render.py`, `voice.py` (Whisper), `contact_sheet.py` (chụp minh họa) tự lấy khóa từ bản `core/` mới. Remotion 3 luồng ban ngày, 4 ban đêm trên máy 16 GB (bằng mức RAM đã tính ở mục 3.2; không vào mã băm cảnh). Khóa ghi theo tập cho `rz.set_status`/`gate_log`; ghi `status.yaml` kiểu nguyên tử | N7 | hết swap do 2 việc nặng cùng lúc | không đổi |
+| **V13** | **`doctor.py`**: (a) máy: RAM, swap, ổ, số tiến trình claude/codex/agy, hàng đợi nặng; (b) **bảng làn**: mọi tập trên mọi worktree (bước suy từ sổ cổng vì ô `step` hay bị cũ, `can_sep`, `core_ver`, hạn xóa media); (c) **lint chữ luật cũ** (`config.yaml v4.retired`); (d) vai Gemini trỏ file có thật. Chạy đầu mỗi phiên điều phối và trong kiểm thử khô | X1-X9, N7 | phát hiện xung đột trước khi thành việc thừa | không đổi |
 | **V14** | **Phát hành luật theo đợt**: (a) **luật Sếp chốt trực tiếp: hiệu lực ngay** như hiện nay, MrBeast ghi ở `decisions.md` tập nào áp và cho `upgrade-core` tập chưa qua bước liên quan; (b) mọi thay đổi khác (luật MrBeast, skill, `core/`) gộp vào main 2 đợt/ngày (12:30 và 21:00); tập mở sau đợt lấy bản mới; tập đang chạy chỉ `upgrade-core` khi chưa vào 4b và MrBeast cho; lỗi máy chặn tập thì MrBeast cho đợt khẩn | N3 | bớt phần lớn `upgrade-core` không do Sếp | không đổi |
+
+| **V15** | **Worktree không cần tiền tố lệnh** (MrBeast giao thêm 2026-12-06): `rz.HUB` tự suy ra thư mục IDOHART UNIVERSE từ thư mục `.git` chung của repo chính; `RZ_HUB` chỉ còn để ghi đè. Lệnh `.venv/bin/python core/scripts/...` không còn tiền tố `RZ_HUB=...` nên khớp mẫu quyền. `doctor.py` báo worktree đang làm tập mà thiếu nối tắt `.venv`/`node_modules`. Quyền dùng chung cho mọi worktree: **K5** | quyền ở worktree con | bớt lần worker bị chặn quyền khi gỡ cờ MrBeast đã duyệt | không đổi |
 
 **Sửa chữ xung đột** X1-X8, X11, X12 làm cùng đợt áp (mục 5). X9 → K4, X10 → V5b (tạm) + K2, X13 → M1.
 
@@ -128,7 +130,7 @@ Mục tiêu Sếp đặt (thứ tự khi đánh đổi: **chất lượng > th�
 | P6 | prep_assets, ảnh ghép, GPT sheet → Pha 2 (Opus sửa gộp theo phiếu gốc) → trộn âm | máy, GPT; Opus | — | 40-60 phút |
 | P7 | Render chương qua hàng đợi nặng (nền) → chấm chương **song song ≤ 3** → `fixlist` → Opus sửa → chấm có phạm vi → xác nhận toàn chương | Sonnet chạy, Neon High chấm, Opus sửa | render chương sau | 1,5-2,2 giờ đồng hồ (render 85-95 phút chồng lên) |
 | P8 | metadata + meta_check → bản cuối (ghép từ cache) → qc-final ∥ qc-package ∥ vs-reference (khi bắt buộc) → chốt mắt (đối chiếu thumbnail), Điều 9, signoff (chặn nguồn thumbnail lạc) → `deliver.py` | Opus, Neon High, Neon Med; Sonnet giao kho | — | 50-70 phút |
-| **Cộng** | | | | **làm thật 9-12 giờ**; đồng hồ ≤ 14 giờ |
+| **Cộng** | | | | **làm thật 9-12 giờ** (cộng P1-P8: 8,5-12,3 giờ) |
 
 ### 2.4 Phân vai model v4
 | Vai | v3 | v4 | Lý do |
@@ -161,7 +163,7 @@ Không đổi người chấm sang Claude: luật "chấm sản phẩm Claude l�
 ### 3.2 Sản lượng mỗi ngày (phép tính)
 **Việc nặng của máy mỗi tập 22-26 phút**: render 85-95 phút; cắt clip, ảnh ghép, chụp minh họa ~20 phút; Whisper giọng ~5 phút; Whisper danh mục cảnh 10-20 phút; nén nguồn lớn 10-20 phút; ghép bản cuối + 480p 5-8 phút. Cộng **2,3-2,8 giờ CPU bão hòa**. 2 tập/ngày là 4,6-5,6 giờ (20-23% một ngày), 2,5 tập là 5,8-7 giờ. **CPU của M2 đủ** khi việc nặng xếp hàng (V12).
 
-**Số làn agent cần**: mỗi tập W = 9-12 giờ làm thật. Tỉ lệ làm thật/đồng hồ của một làn: E001 551/1.807 phút = 30%, E002 423/1.240 = 34% (luồng cũ, nhiều chờ người); v4 bớt chờ nên lấy u = 35-45%. Một làn cho 24 × u = 8,4-10,8 giờ làm mỗi ngày. Tập/ngày = L × 24 × u / W.
+**Số làn agent cần**: mỗi tập W = 9-12 giờ làm thật. Tỉ lệ làm thật/đồng hồ u đo trên **mọi sự kiện có giờ của tập** (sổ cổng + nhật ký, kể cả việc sau giao kho như dựng lại có logo), không phải khoảng mở tập → kho: E001 551/1.807 phút = 30%, E002 423/1.240 = 34% (luồng cũ, nhiều chờ người); v4 bớt chờ nên lấy u = 35-45%. Một làn cho 24 × u = 8,4-10,8 giờ làm mỗi ngày. Tập/ngày = L × 24 × u / W.
 | Làn L | Tập/ngày (u 35%, W 12 giờ) | Tập/ngày (u 45%, W 9 giờ) |
 |---|---|---|
 | 2 | 1,4 | 2,4 |
@@ -178,7 +180,7 @@ Không đổi người chấm sang Claude: luật "chấm sản phẩm Claude l�
 | 5 | 17,75 | không | không | dư (~14 GB) | dư, đủ 2 việc nặng song song |
 
 **Kết luận sản lượng**:
-- **M2 dùng chung như hôm nay**: chỉ 1-2 làn chạy êm khi có render → **~1,5 tập/ngày** (1,4-2,4 theo bảng, trừ thời gian render bị chậm vì swap).
+- **M2 dùng chung như hôm nay** (dự án khác ~3 GB): 2 làn + render cần 17,9 GB nên chỉ **1 làn** chạy êm khi có render → **khoảng 1 tập/ngày** (1 làn: 0,7-1,2 theo công thức). Chạy được 2 làn khi dừng dự án khác hoặc khi không render, tức là gần trường hợp "dành riêng" dưới đây.
 - **M2 dành riêng Raumfahrt, 3 làn, hàng đợi nặng, SSD**: 2,1-3,6 tập/ngày theo tính toán, nhưng RAM đỉnh 15,85/16 GB, **không dư**: một app mở thêm là swap. Có thể chạm 2 tập/ngày, không bảo đảm.
 - **Máy 32-48 GB dành riêng + SSD 2 TB**: 4-5 làn, render không phải chờ RAM → **2-2,5 tập/ngày có dư** (giới hạn khi đó là chờ người và hạn mức model).
 - **Hạn mức model** (chưa có số hạn mức gói trong repo): 2 tập/ngày ≈ Claude đọc ngữ cảnh 240-440 triệu token + 1,2-1,6 triệu đầu ra; Neon High 60-80 lượt (3-14 phút mỗi lượt); GPT 300-400 bản ghi; vidIQ 20-30 lượt chấm. Đo tuần đầu bằng `status.py metrics`; chạm hạn mức thì giảm làn và báo MrBeast (nằm trong K1).
@@ -206,7 +208,7 @@ Giá dưới đây là **giá niêm yết Apple Mỹ lúc ra mắt dòng M4 (202
 | **Bắt buộc, làm ngay** | **SSD NVMe 2 TB + vỏ USB4/Thunderbolt** (≥ 2.500 MB/s). Chuyển `episodes/*/media`, `build`, `render`, cache Hugging Face, thư viện nhạc sang SSD (biến `RZ_MEDIA` hoặc liên kết thư mục) | Ổ trong còn 27 GB; một tập 4-15 GB; 4-5 tập dở cần 20-75 GB. Render đọc clip ngẫu nhiên nên cần SSD, không dùng HDD | ~200-300 USD |
 | **Tối thiểu để chắc 2 tập/ngày** | **Mac mini M4 (10 nhân CPU), 32 GB, 512 GB**, dành riêng Raumfahrt (M2 giữ cho dự án khác) | 5 làn + render + đệm = 17,75 GB (bảng 3.2) | ~1.200 USD |
 | **Khuyên** | **Mac mini M4 Pro (12 nhân CPU), 48 GB, 1 TB**, dành riêng Raumfahrt | Đủ 5 làn + 2 việc nặng song song (render + Whisper/nén) khi lên 2,5 tập/ngày; CPU nhiều nhân render nhanh hơn M2 (chưa đo, đo bằng `render.py` trên tập giả trước khi kết luận) | ~2.000 USD |
-| Tối ưu trên máy hiện tại (không tốn tiền) | Chỉ 3 làn + MrBeast; đóng phiên agent rảnh và tiến trình codex dư; hàng đợi nặng (V12); `doctor.py` báo khi RAM trống < 2,5 GB hoặc ổ < 20 GB; Remotion 3 luồng ban ngày, 6 ban đêm; nén nguồn > 1,5 GB (H.264 CRF 18, giữ độ phân giải); dùng chung `.venv`/`node_modules` cho mọi worktree (leatherjacket đang có bản riêng 1,35 GB); xóa media đúng hạn (M1) | Đo hôm nay: swap 3,6 GB khi không render | 0 đồng; ~1,5 tập/ngày |
+| Tối ưu trên máy hiện tại (không tốn tiền) | Chỉ 3 làn + MrBeast (khi máy dành riêng; dùng chung thì 1-2 làn); đóng phiên agent rảnh và tiến trình codex dư; hàng đợi nặng (V12); `doctor.py` báo khi RAM trống < 2,5 GB hoặc ổ < 20 GB; Remotion 3 luồng ban ngày, 6 ban đêm; nén nguồn > 1,5 GB (H.264 CRF 18, giữ độ phân giải); dùng chung `.venv`/`node_modules` cho mọi worktree (leatherjacket đang có bản riêng 1,35 GB); xóa media đúng hạn (M1) | Đo hôm nay: swap 3,6 GB khi không render | 0 đồng; dùng chung ~1 tập/ngày; dành riêng (K1) chạm 2 tập/ngày, không dư |
 
 RAM của M2 hàn trên bo, không nâng được. Phương án "giữ M2 + máy dựng thứ hai" cần thêm việc máy (đồng bộ `build/` và chạy render từ xa) nên không khuyên.
 
@@ -215,13 +217,13 @@ RAM của M2 hàn trên bo, không nâng được. Phương án "giữ M2 + máy
 ## 5. Kế hoạch áp
 **Phạm vi**: đầy đủ từ **E006**. Tập đang làm (E002-E005) chỉ áp phần từ bước kịch bản tới dựng video, và chỉ cho bước chưa qua. Phần chạm `core/` của tập đang chạy cần `status.py upgrade-core` do **MrBeast quyết** (luật cứng 16). Khi áp, không đụng worker đang dựng: chỉ gửi MrBeast danh sách áp. Đổi phiên (V2) hoặc đổi người chạy (V3) ở tập đang chạy **chỉ ở ranh giới bước**, sau khi bước hiện tại xong và đã ghi bàn giao.
 
-| Tập | Đang ở đâu (đo 2026-12-06 ~12:00) | Áp gì (không cần `upgrade-core`) | Cần MrBeast quyết |
+| Tập | Đang ở đâu (đo lại lúc áp, 2026-12-06 ~12:25) | Áp gì (không cần `upgrade-core`) | Cần MrBeast quyết |
 |---|---|---|---|
 | E002 | đã giao kho; chờ Sếp chọn thumbnail | không áp | — |
-| E003 | qua cổng kịch bản, đang thử tên/giọng | V2, V3 từ bước tiếp theo (ranh giới bước); V13 (chỉ đọc) | **M3**: `upgrade-core` trước 4e để nhận V1 (và V7, V9, V10, khóa nặng tự động); **M6**: dùng `heavy.py` của main làm vỏ bọc lệnh nặng |
-| E004 | 2 phương án thumbnail đã trình; kịch bản chưa qua cổng | như E003; V11 **dưới dạng Opus tự kiểm 6 tiêu chí** trước qc-script (không đổi cổng của `core_ver` cũ) | như E003 |
-| E005 | kịch bản nháp, bảng phủ chưa chạy; thumbnail A/B | như E004 | như E003 |
-| E006+ | — | tất cả V1-V14 | — |
+| E003 | cổng kịch bản lượt 3 KHÔNG ĐẠT 86 (2 lỗi nặng), `can_sep: true` (quá trần kịch bản), chờ MrBeast; thử tên 5/5 trượt | V2, V3 từ bước tiếp theo (ranh giới bước); V13 (chỉ đọc) | **M3**: `upgrade-core` để nhận V1 (bản sửa một dòng đã lên main riêng), là ngoại lệ có lý do theo luật cứng 16, trước bước chấm chương; V7, V9, khóa nặng tự động MrBeast quyết riêng; **M6**: dùng `heavy.py` của main làm vỏ bọc lệnh nặng |
+| E004 | 2 phương án thumbnail đã trình; bảng phủ (máy 23 lượt, GPT 6/6 trượt), kịch bản chưa qua cổng | như E003; V11 **dưới dạng Opus tự kiểm 6 tiêu chí** trước qc-script (không đổi cổng của `core_ver` cũ); V5 **Opus kiểm tay** nguồn ảnh nền thumbnail với `edl.json` ở bước chốt mắt (skill `qc-tap` bước 5) | như E003 |
+| E005 | kịch bản nháp; thumbnail 2 phương án đã qua vidIQ; bảng phủ chưa chạy | như E004 | như E003 |
+| E006+ | — | tất cả V1-V15, V5b | — |
 
 **Đợt áp 4A** (một nhánh, đẩy lên main sau khi Fable DUYỆT):
 1. Tài liệu: `docs/pipeline.md` mục 11 "Luồng v4", sửa X1, X2, X6, X7, X8 trong mục 2, 3, 5, 6; `AGENTS.md` (mục tiêu sản lượng tối thiểu 2 tập/ngày **kèm điều kiện phần cứng K1**, trỏ mục 11, trạng thái); `docs/review-brief.md` mục "Kịch bản" thêm 6 tiêu chí kênh mẫu có nguồn; `docs/error-log.md` #65 (đã ghi cùng V1). `docs/decisions.md` chỉ ghi khi MrBeast duyệt v4.
@@ -249,10 +251,11 @@ RAM của M2 hàn trên bo, không nâng được. Phương án "giữ M2 + máy
 ## 7. Kiến nghị cần Sếp quyết (không áp)
 | # | Kiến nghị | Lý do, số liệu |
 |---|---|---|
-| **K1** | **Phần cứng và máy riêng**: (1) mua SSD NVMe rời 2 TB (bắt buộc, ~200-300 USD); (2) để chắc 2 tập/ngày: một máy **dành riêng Raumfahrt**, tối thiểu Mac mini M4 32 GB (~1.200 USD), khuyên M4 Pro 48 GB/1 TB (~2.000 USD); M2 giữ cho dự án khác. Nếu chưa mua: cho phép M2 chỉ chạy Raumfahrt (dừng dự án khác trên máy) thì chạm được ~2 tập/ngày nhưng không dư; nếu không thì ~1,5 tập/ngày. (3) Hạn mức gói model đủ cho 2 tập/ngày (mục 3.2) | Mục 3.2, 4: RAM 13,7/16 GB + swap 3,6 GB khi chưa render; 3 làn + render cần 15,85 GB; ổ 27 GB trống |
+| **K1** | **Phần cứng và máy riêng**: (1) mua SSD NVMe rời 2 TB (bắt buộc, ~200-300 USD); (2) để chắc 2 tập/ngày: một máy **dành riêng Raumfahrt**, tối thiểu Mac mini M4 32 GB (~1.200 USD), khuyên M4 Pro 48 GB/1 TB (~2.000 USD); M2 giữ cho dự án khác. Nếu chưa mua: cho phép M2 chỉ chạy Raumfahrt (dừng dự án khác trên máy) thì chạm được ~2 tập/ngày nhưng không dư; nếu vẫn dùng chung thì khoảng 1 tập/ngày. (3) Hạn mức gói model đủ cho 2 tập/ngày (mục 3.2) | Mục 3.2, 4: RAM 13,7/16 GB + swap 3,6 GB khi chưa render; 3 làn + render cần 15,85 GB; ổ 27 GB trống |
 | **K2** | **Luật xoay vòng biến thể thumbnail (3.4)**: đề xuất xét "2 tập liền nhau" **theo thứ tự đăng** (kiểm ở `dang-tai` khi Sếp chọn tập đăng tiếp); lúc làm chỉ cần 2 phương án khác hướng như 3.5 | Thứ tự làm ≠ thứ tự đăng (kho, Sếp chọn lịch) nên luật hiện hành không bảo đảm điều nó muốn; cách chạy tạm V5b đúng luật nhưng bó hẹp lựa chọn (tập trước trình 2 biến thể thì tập sau chỉ còn 1 biến thể) |
 | **K3** | **Thư viện nhạc**: cấp tài khoản Google có kênh YouTube để mở rộng lên 40-60 bài | Đang 9 bài; E002 dùng lại 7 bài của E001; 2 tập/ngày là 14 tập/tuần (`decisions.md` Đang chờ) |
 | **K4** | **Nhịp phiếu đề theo lô**: tăng lên ≥ 8 đề mỗi lô (≥ 16 đề/tuần cho 14 tập + dự phòng), 2 ngày cố định mỗi tuần | Nhịp lô hiện hành (Sếp duyệt v2: 5-6 đề, ≥ 7 đề/tuần) cấp 10-12 đề/tuần < 14; duyệt lẻ mỗi tập chờ ~43 phút (E003, E004) |
+| **K5** | **Quyền dùng chung cho mọi worktree** (MrBeast giao thêm): hiện `.claude/settings.local.json` (cho phép `status.py resume`, sửa `AGENTS.md`, `docs/`, skill) chỉ có ở thư mục repo chính và bị gitignore, nên worker ở worktree con (`orca/workspaces/8. niche Raumfahrt/*`) bị bộ lọc quyền chặn khi gỡ cờ dù MrBeast đã duyệt. Đề xuất: đưa các quyền này vào `.claude/settings.json` có commit (mọi worktree nhận khi gộp main). Bỏ hai dòng `Write(...)` vì không có tác dụng (Claude Code báo "Use Edit(...) instead"). Em không tự ghi file quyền. Lệnh cho Sếp chạy (một lần, ở máy):<br>`cd "/Users/admin/IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt"`<br>`git pull`<br>`printf '%s\n' '{' '  "permissions": {' '    "allow": [' '      "Bash(.venv/bin/python core/scripts/status.py resume:*)",' '      "Edit(/AGENTS.md)",' '      "Edit(/docs/**)",' '      "Edit(/.agents/skills/**)"' '    ]' '  }' '}' > .claude/settings.json`<br>`git add .claude/settings.json && git commit -m "Quyền dùng chung cho mọi worktree (K5 luồng v4)" && git push`<br>Sau đó mỗi worktree gộp main là có quyền; lệnh không cần tiền tố `RZ_HUB=...` nhờ V15 | Worker ở worktree con bị chặn khi `status.py resume` (MrBeast báo 2026-12-06); lệnh có tiền tố `RZ_HUB=...` không khớp mẫu `Bash(.venv/bin/python …:*)`; Claude Code cảnh báo hai luật `Write(...)` không khớp (thấy ở mọi lượt `claude -p` trong lần rà soát này) |
 
 **Thuộc quyền MrBeast (để MrBeast quyết khi duyệt v4)**: (M1) xóa ngay media E001 trên máy (14 GB, repo chính) thay cho hạn 2026-12-12; giữ E002 tới khi Sếp chọn thumbnail E002; (M2) phát hành luật 2 đợt/ngày cho thay đổi không do Sếp chốt (V14b); (M3) `upgrade-core` cho E003-E005 trước 4e để nhận V1 (và V7, V9, V10, khóa nặng); (M4) thêm mục `phu-khong-tu-lieu-hop-phap` vào `policy.yaml` (V10); (M5) `rclone` client_id riêng (đang chờ; giao kho 2 tập/ngày phụ thuộc vào nó); (M6) cho E003-E005 dùng `heavy.py` của main làm vỏ bọc lệnh nặng khi chưa `upgrade-core` (khóa chỉ có tác dụng khi mọi làn cùng dùng).
 
@@ -279,3 +282,25 @@ RAM của M2 hàn trên bo, không nâng được. Phương án "giữ M2 + máy
 | V4-14 | V11: dẫn nguồn từng tiêu chí (`vs-reference-prompt.md:4-6`, phiếu `vs-reference_v2` E002) |
 | V4-15 | N6 mới: bảng phủ 25/21 lượt máy, thử tên 5/5 trượt, plan-lint 82/36, ảnh ghép 22/20 |
 | V1 | Đã sửa dấu phẩy và ghi sổ lỗi 65 trên nhánh rà soát (commit 6853ca5); đẩy lên main cùng đợt áp |
+
+### Vòng 2 (Fable 5.2: 0 nặng, 2 vừa, 8 nhẹ; **82/100, DUYỆT** có điều kiện) — `research/pipeline-v4-qc-r2.md`
+| Mã | Đã sửa |
+|---|---|
+| V4-16 | Bản sửa V1 lên main riêng ngay sau vòng 2 (commit 09e35ac, gồm cả đề xuất và 2 phiếu QC; không kèm phần máy khác). M3 chỉ còn là `upgrade-core` để nhận V1 |
+| V4-17 | Mức M2 dùng chung sửa thành khoảng 1 tập/ngày (1 làn khi có render) ở tóm tắt, mục 3.2, mục 4, K1, `docs/pipeline.md` mục 11, `AGENTS.md` |
+| V4-18 | Ghi rõ u đo trên mọi sự kiện có giờ của tập; đồng hồ mỗi tập ghi 14-24 giờ khi chia làn; sản lượng tính theo làn |
+| V4-19 | V6 dẫn đúng bảng bước 5 của `tao-thumbnail`, thêm dòng 13 (số trong 60 giây đầu) và 14 (ảnh nền đúng thời điểm); `check_title.py --thumb` vào thứ tự cổng của skill |
+| V4-20 | Bỏ tên `title_pending`; skill tả đúng cách đang làm (mở khi mới duyệt chủ đề, chỉ tư liệu + facts tới khi duyệt tiêu đề) |
+| V4-21 | Một mốc: `upgrade-core` khi chưa vào 4b; nhận V1 trước chấm chương là ngoại lệ có lý do (luật cứng 16), ghi ở V14 và M3 |
+| V4-22 | Bảng áp: E004, E005 Opus kiểm tay nguồn ảnh nền với `edl.json` ở chốt mắt; skill `qc-tap` bước 5 có dòng này |
+| V4-23 | V5b: giữ chỗ biến thể trong `research/so-dong-goi.md` ngay khi bắt đầu phiên thumbnail; đổi thì ghi lại trước khi dựng |
+| V4-24 | Bảng áp đo lại lúc áp (E003 đang `can_sep` ở cổng kịch bản); `doctor.py` suy bước từ sổ cổng |
+| V4-25 | Đếm lại thay đổi (16 gồm V5b và V15); Remotion ban đêm 4 luồng trên máy 16 GB; `pipeline.md` dòng phân vai, 4d, 6d và bảng lệnh đổi sang Opus (Pha 2) và Sonnet (giao kho) |
+| V15, K5 | MrBeast giao thêm sau vòng 2 (quyền ở worktree con): V15 tự suy `HUB`, K5 kèm lệnh cho Sếp. **Chưa qua Fable** (Fable kết luận không cần vòng 3; phần này nhỏ, có kiểm thử) |
+
+### Kết quả kiểm thử khô (đợt 4A, 2026-12-06)
+- `core/tests/test_v4.py`: **16/16 ĐẠT** (tập giả E906-E908 trong thư mục tạm, không gọi model): vai Gemini đủ file (qc-chapter, qc-final có `review-brief.md` + `visual-policy.md`); 3 tiến trình ghi song song đủ 75 dòng sổ cổng, số lượt liền, `status.yaml` không mất khóa; hàng đợi nặng cho 2 việc chạy lần lượt và trả khóa; bảng phủ có phạm vi (lượt 1 gửi 3 dòng, lượt 2 không gửi dòng nào và SAI cũ vẫn SAI, đổi lời một đoạn chỉ gửi đoạn đó, `--full` gửi cả bảng); SFX là lỗi từ E006; cảnh báo/chặn nguồn thumbnail; `doctor.py --strict` mã thoát 0; số luồng Remotion không vào mã băm cảnh.
+- `core/tests/test_thumb_choice.py`: **19/19 ĐẠT** (không đổi so với trước).
+- `doctor.py --strict` trên repo: 0 chữ luật cũ, 0 vai Gemini trỏ file không có; bảng làn đọc đúng E001-E005 trên 13 worktree.
+- Biên dịch toàn bộ `core/scripts/*.py`; `status.py metrics` chạy trên bản chép E002 (thư mục tạm) và trên E003 (chỉ đọc) có thêm `token_claude` (E003: 226 lượt, 78 triệu token đọc ngữ cảnh tới lúc đo).
+- Không chạy: `test_chapter_carry.py` (chạy trên E002 thật ở worktree khác, có thể để lại file khóa trong thư mục tập; không đụng worktree đang làm theo ràng buộc), `test_v3_0a.py` (gọi GPT thật). Hai test này không chạm phần v4 đổi, trừ khóa ghi trong `rz.set_status`/`gate_log` đã có ca riêng ở `test_v4.py`.

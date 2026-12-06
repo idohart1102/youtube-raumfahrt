@@ -60,7 +60,8 @@ def illus_stills(ep, scenes, times_of):
     job = td / 'job.json'
     job.write_text(json.dumps({'comp': 'Episode', 'stills': stills, 'publicDir': str(ep / 'build' / 'public'),
                                'propsFile': str(ep / 'build' / 'episode.json'), 'opts': {'scale': 0.5}}), encoding='utf-8')
-    subprocess.run(['node', str(rz.CORE / 'remotion' / 'render_chunks.mjs'), str(job)], cwd=rz.CORE / 'remotion', check=False)
+    with rz.heavy_slot('chup-minh-hoa', rz.code_of(ep)):  # luồng v4 (V12)
+        subprocess.run(['node', str(rz.CORE / 'remotion' / 'render_chunks.mjs'), str(job)], cwd=rz.CORE / 'remotion', check=False)
     return out
 
 

@@ -583,7 +583,7 @@ Chạy script trên bản mô tả và danh sách tag, ghi kết quả vào nh�
 - 1.9 (2026-12-04): theo quyết định của Sếp sau rà soát tổng thể:
   - Nhãn "KI-Illustration" chỉ cho ảnh AI trông như thật (góc trên phải, độ mờ 70%).
   - Font IBM Plex + Barlow Condensed (OFL).
-  - Kho video, mã tập, gói đăng, sổ kho; mô tả trung lập về kênh (`[KANAL]`); sản lượng khoảng 1 tập/ngày.
+  - Kho video, mã tập, gói đăng, sổ kho; mô tả trung lập về kênh (`[KANAL]`); sản lượng mục tiêu tối thiểu 2 tập/ngày (Sếp đặt 2026-12-06, kèm điều kiện phần cứng, `docs/pipeline.md` mục 11).
   - Bỏ Impressum khỏi quy trình; cổng duyệt quy định sau.
   - Gom chuẩn mật độ tiếng gốc về một chỗ; ngân sách thẻ trỏ về `card-rules.md`.
 - 1.8 (2026-12-04): nâng cấp C, Gemini QC 8,5/10 rồi sửa (mẫu Apollo 13 bớt nói quá, câu hỏi nằm trong 150 ký tự đầu, Aufnahmeort, xác minh kênh để đăng video trên 15 phút, tiêu chí bật nhãn AI, vị trí đính chính):

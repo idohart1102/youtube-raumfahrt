@@ -41,6 +41,13 @@ Người chấm: Neon High. Máy đã kiểm khuôn câu cấm, xưng "Sie", đ�
 - Tôn trọng người chết. Đề dính Quốc xã thì có phê phán.
 - Có điều mới so với video tiếng Đức cùng đề.
 - Tiếng Đức tự nhiên: ngữ pháp, giống của danh từ, câu dài khó đọc thành tiếng, chữ viết tắt cần thêm vào từ điển phát âm.
+- **6 tiêu chí kênh mẫu** (luồng v4, từ E006; chấm trên chữ trước khi tạo giọng, nguồn: `core/templates/briefs/vs-reference-prompt.md` 1-3 và phiếu so kênh mẫu E002 `vs-reference_v2`). Tiêu chí nào dưới 6/10 là lỗi nhẹ, dưới 5/10 là lỗi nặng; ghi điểm từng tiêu chí:
+  1. Mở giữa cảnh, câu hỏi lớn rõ trong 60 giây đầu.
+  2. Thang câu hỏi và cú rẽ: đều tay, không quá 2-3 phút không có điều mới khiến muốn xem tiếp.
+  3. Giọng điều tra quanh nhân chứng: tiếng gốc hoặc tài liệu gốc có ở mỗi phần ba của tập (6 phút đầu đã có máy kiểm).
+  4. Một nhân vật (người hoặc máy) làm sợi chỉ cảm xúc, được dừng lại kể, không chỉ điểm tên lướt qua.
+  5. Chạm khán giả Đức/Áo/Thụy Sĩ trong 3 phút đầu khi đề có chất liệu thật (có nguồn); không có thì ghi "không áp dụng".
+  6. Không kể liệt kê biên niên ở giữa tập (chuỗi sự kiện phải có câu nối đẩy căng thẳng).
 
 ## Giọng
 Người chấm: Neon High. Nghe toàn bộ, soi kỹ danh sách nghi của máy ở `qa/voice_check.md`:

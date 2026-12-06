@@ -18,6 +18,7 @@
 import argparse
 import re
 import sys
+from pathlib import Path
 
 import rz
 import sigs
@@ -177,6 +178,24 @@ def cmd_dieu9(a):
     print(p)
 
 
+SRC_KEY = re.compile(r'\b([FI]\d{2,3})\b')
+
+
+def thumb_source_warn(ep, tc) -> list[str]:
+    """Luồng v4 (V5): mỗi phương án thumbnail đã trình ghi nguồn ảnh nền (ô nguon, vd "I21 NASA sl4-143-4706"); mã nguồn đó phải còn
+    trong edl.json (src, img, lớp minh họa). Trả danh sách cảnh báo; rỗng khi khớp hoặc không đọc được mã nguồn."""
+    edl = ep / 'edl.json'
+    if not edl.exists():
+        return []
+    used = set(re.findall(r'"([FI]\d{2,3})"', edl.read_text(encoding='utf-8')))
+    out = []
+    for k, o in sorted((tc or {}).get('offer', {}).items()):
+        m = SRC_KEY.search(str(o.get('nguon') or ''))
+        if m and m.group(1) not in used:
+            out.append(f'phương án {k} ({o.get("file")}): ảnh nền {m.group(1)} không còn trong edl.json')
+    return out
+
+
 def cmd_signoff(a):
     ep = rz.episode_dir(a.episode)
     st = rz.status(ep)
@@ -214,6 +233,12 @@ def cmd_signoff(a):
         if why:
             sys.exit(f'thumbnail (v5.0): {why}')
         sig['thumbs'] = {o['file']: o['sha'] for o in tc['offer'].values()}
+        tw = thumb_source_warn(ep, tc)  # luồng v4 (V5): thumbnail làm sớm, ảnh nền phải còn trong video
+        if tw:
+            if rz.v4(ep) and (rz.CFG.get('v4') or {}).get('thumb_source_block', True):
+                sys.exit('thumbnail (v4): ' + '; '.join(tw) + '. Làm lại phương án đó, qua đủ cổng, trình Sếp lại (thumb-offer)')
+            rz.log(ep, 'CẢNH BÁO thumbnail: ' + '; '.join(tw) + ' (Opus đối chiếu ở bước chốt mắt)')
+            print('CẢNH BÁO thumbnail: ' + '; '.join(tw))
         sig['thumb_choice'] = tc.get('pick')
         if not tc.get('pick'):
             rz.log(ep, 'chốt khi Sếp chưa chọn thumbnail: phần thumbnail chưa giao kho tới khi Sếp chọn (status.py thumb-choice)')
@@ -548,7 +573,44 @@ def metrics(ep):
     out['tien_usd'] = {k: (round(p * n, 2) if p is not None else None) for k, (p, n) in parts.items()}
     known = [v for v in out['tien_usd'].values() if v is not None]
     out['tien_usd']['tong_da_biet_gia'] = round(sum(known), 2) if known else None
+    if opened:
+        out['token_claude'] = claude_tokens(opened, done or (_ts(G[-1]['ts']) if G else opened))
     return out
+
+
+def claude_tokens(t0, t1) -> dict:
+    """Luồng v4: token Claude của worktree tập trong khoảng mở tập → giao kho, đọc nhật ký phiên ~/.claude/projects/<thư mục>/.
+    Giờ nhật ký là UTC; giờ tập là giờ máy. Chỉ đếm khi một worktree chạy một tập (luật cứng 16: một tập một nhánh)."""
+    import datetime as dt  # noqa: PLC0415
+    import json  # noqa: PLC0415
+    d = Path.home() / '.claude' / 'projects' / re.sub(r'[^A-Za-z0-9]', '-', str(rz.ROOT))
+    tot = {'luot': 0, 'doc_ngu_canh': 0, 'ghi_ngu_canh': 0, 'dau_ra': 0}
+    if not d.exists():
+        return tot
+    a, b = (t.astimezone(dt.timezone.utc) if t.tzinfo else t.astimezone().astimezone(dt.timezone.utc) for t in (t0, t1))
+    seen = set()
+    for f in list(d.glob('*.jsonl')) + list(d.glob('*/subagents/*.jsonl')):
+        for line in f.open(encoding='utf-8', errors='ignore'):
+            if '"usage"' not in line:
+                continue
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            m = r.get('message') or {}
+            u = m.get('usage') if isinstance(m, dict) else None
+            ts = r.get('timestamp')
+            if not u or not ts or m.get('id') in seen:
+                continue
+            t = dt.datetime.fromisoformat(ts.replace('Z', '+00:00'))
+            if not a <= t <= b:
+                continue
+            seen.add(m.get('id'))
+            tot['luot'] += 1
+            tot['doc_ngu_canh'] += u.get('cache_read_input_tokens') or 0
+            tot['ghi_ngu_canh'] += (u.get('cache_creation_input_tokens') or 0) + (u.get('input_tokens') or 0)
+            tot['dau_ra'] += u.get('output_tokens') or 0
+    return tot
 
 
 def cmd_metrics(a):
