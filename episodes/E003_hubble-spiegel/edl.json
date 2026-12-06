@@ -1311,9 +1311,18 @@
    "at": "ch03_2:Kreiselgeräte",
    "kind": "clip",
    "src": "F13",
-   "in": 1258.5,
+   "in": 1260.1,
    "year": 1993,
    "stand_in": "NASA-Animation 1993 zum Austausch der Kreiselgeräte"
+  },
+  {
+   "id": "p144",
+   "at": "ch03_2:Astronomen",
+   "kind": "clip",
+   "src": "F07",
+   "in": 142.7,
+   "year": 1993,
+   "stand_in": "Astronom am STScI, 1993"
   },
   {
    "id": "p063",

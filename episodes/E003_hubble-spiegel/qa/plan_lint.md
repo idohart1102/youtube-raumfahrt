@@ -1,11 +1,12 @@
 # Lớp chặn 1: kiểm kế hoạch cảnh
 
-Kết luận: **ĐẠT** (0 lỗi, 10 cảnh báo)
+Kết luận: **KHÔNG ĐẠT** (1 lỗi, 10 cảnh báo)
 
-- Nội dung 15.1 phút, 189 cảnh, video tư liệu 77.6%
+- Nội dung 15.1 phút, 188 cảnh, video tư liệu 77.6%
 - Thẻ 0/13; ảnh AI trông như thật 0 cảnh, minh họa 0 cảnh; sa bàn 0 khối
 
 ## Lỗi
+- p061: đoạn F13 1258.5+7.7 s nguồn không nằm trọn trong một cảnh danh mục đã mô tả (vắt qua điểm cắt của phim gốc, hoặc chưa mô tả)
 
 ## Cảnh báo
 - đoạn 0:00-6:00: video tư liệu 76%, sát ngưỡng 75%

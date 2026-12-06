@@ -352,3 +352,4 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T19:04:23 dọn media bị loại [clip-bo] build/public/clips/p134.mp4 (4.7 MB): cảnh p134 không còn trong kế hoạch
 - 2026-12-06T19:04:23 prune.py: đã dọn 8 file, giải phóng 0.02 GB
 - 2026-12-06 Pha 2 lượt 5 (Opus): ảnh ghép 9 cảnh ĐẠT; p046, p053, p075, p128 trượt lại → ngoại lệ Opus ở `qa/asset_override.md` (5 dòng, kèm p050 đã ĐẠT); p062 trượt 2 lượt → bỏ cảnh, kéo p061 (F13 hoạt hình NASA 1993, in 1258.5) phủ câu „Astronomen versuchen…“ theo luật MrBeast (cảnh vẫn trượt thì bỏ, kéo cảnh kề). Trước đó bỏ p067 (kéo minh họa ch04_1), p132-p134 (kéo minh họa ch08_2 qua câu NRO), p124 dời tới „COSTAR“, p130 tới „Astronomin“ để giữ sàn 12:00-15:07 ≥ 70%.
+- 2026-12-06T19:07:32 gỡ cờ dừng (thêm 1 lượt cho sheet): MrBeast quyết 2026-12-06: giữ ngoại lệ Opus asset_override.md cho p046 p053 p075 p128 (không có phim hợp pháp đúng sự việc, stand_in đã khai, lời không khẳng định)

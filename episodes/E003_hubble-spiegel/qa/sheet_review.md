@@ -1,15 +1,15 @@
-# Soi ảnh ghép (gpt-6.2-sol, 2026-12-06T19:05:28)
+# Soi ảnh ghép (gpt-6.2-sol, 2026-12-06T19:13:42)
 
-Trang: page_101.jpg, page_102.jpg, page_103.jpg
+Trang: page_104.jpg
 
 ## Cần sửa (5)
 | Trang | Cảnh | Lỗi | Cách sửa |
 |---|---|---|---|
-| page_101.jpg | p046 | [major] Cả ba khung chiếu kết cấu kính thiên văn đúng lúc lời kể thiết bị đo cho ra mẫu sạch. Cách ghép dễ khiến người xem tưởng đó là thiết bị đo dù đã khai hình đứng thay. | Thay bằng tư liệu đúng thiết bị đo hoặc sơ đồ minh họa kết quả phép đo. |
-| page_101.jpg | p053 | [major] Cả bốn khung chiếu cụm lắp ráp kính thiên văn khi lời kể kết luận cụ thể rằng thiết bị kiểm tra chưa từng được kiểm tra lại sau khi lắp. Hình đứng thay dễ khiến người xem nhận nhầm cụm lắp ráp là thiết bị đó. | Thay bằng sơ đồ đúng thiết bị kiểm tra hoặc đồ họa trích đoạn kết luận của ủy ban. |
-| page_101.jpg | p062 | [major] Cả ba khung dùng cảnh nhóm người xem màn hình từ đoạn Post-SM1 First Light dưới lời kể cụ thể về việc xử lý ảnh cho nét hơn. Cách ghép dễ khiến người xem tưởng đây là buổi xử lý ảnh. Hai mép khung còn dải đen dọc. | Thay bằng tư liệu đúng về quá trình xử lý ảnh hoặc đồ họa so sánh ảnh trước và sau xử lý. Nếu dùng tư liệu 4:3, cắt dải đen và giữ đúng tỷ lệ hình. |
-| page_102.jpg | p075 | [major] Cả ba khung dùng cảnh bệ phóng đêm 2/12 dưới câu kể lần hoãn phóng ngày 1/12. [Báo cáo STS-61 của NASA](https://ntrs.nasa.gov/api/citations/19950016770/downloads/19950016770.pdf#page=10) | Dùng tư liệu xác nhận quay lúc hoãn phóng ngày 1/12 hoặc dựng dòng thời gian. Dời cảnh bệ phóng sang câu kể lần phóng ngày 2/12. |
-| page_102.jpg | p128 | [major] Cả ba khung là cảnh Roman trong phòng sạch trước khi phóng. Lời đang kể sự kiện công bố ảnh khoa học đầu tiên ngày 7/12. [NASA SVS](https://svs.gsfc.nasa.gov/15123/) | Dùng ảnh khoa học chính thức của Roman sau khi NASA công bố, hoặc dựng mốc 7/12 bằng đồ họa. |
+| page_104.jpg | p046 | [major] Cả ba khung là kết cấu Hubble. Dưới câu về mẫu mà thiết bị đo cho ra, cụm kim loại dễ bị nhận là chính thiết bị đo. | Dùng sơ đồ đường quang của thiết bị đo và mẫu kiểm tra, hoặc chuyển cảnh kết cấu sang câu giới thiệu Hubble. |
+| page_104.jpg | p053 | [major] Cả bốn khung đặt cụm lắp ráp NASA ở giữa hình khi lời kể đích danh thiết bị kiểm tra mà ủy ban nói chưa từng được kiểm lại sau lắp ráp. | Thay bằng đoạn báo cáo của ủy ban có kết luận tương ứng hoặc sơ đồ đúng thiết bị kiểm tra. |
+| page_104.jpg | p061 | [major] Khung 3–4 chuyển sang màn đỏ trơn. Hai khung đầu là hoạt hình thay con quay, còn lời chuyển sang xử lý ảnh bằng máy tính. | Cắt trước khung đỏ. Giữ hoạt hình ở đoạn nói về con quay, rồi cắt sang cặp ảnh Hubble trước và sau xử lý khi lời nhắc đến máy tính. |
+| page_104.jpg | p075 | [major] Cả ba khung lấy từ đêm phóng 2/12, trong khi lời kể cụ thể lần thử phóng bị hoãn ngày 1/12 vì thời tiết. | Dời cảnh bệ phóng sang câu kể đêm 2/12. Dùng tư liệu ngày 1/12 hoặc thẻ dòng thời gian cho câu về lần hoãn. |
+| page_104.jpg | p128 | [major] Cả ba khung cho thấy Roman trong phòng sạch trước phóng, còn lời kể sự kiện NASA công bố loạt ảnh quan sát đầu tiên ngày 7/12/2026. [Lịch công bố của NASA](https://www.nasa.gov/romanfirstimages/) | Dời cảnh phòng sạch sang câu về giai đoạn chuẩn bị phóng. Tại câu công bố, cắt sang ảnh NASA phát hành hoặc dùng thẻ dòng thời gian ghi ngày công bố. |
 
-## Đạt (9)
-p036, p050, p058, p066, p123, p124, p129, p130, p131
+## Đạt (0)
+

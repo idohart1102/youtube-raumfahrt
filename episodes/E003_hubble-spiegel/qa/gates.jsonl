@@ -144,3 +144,5 @@
 {"ts": "2026-12-06T19:00:28", "gate": "plan-lint", "round": 55, "verdict": "KHÔNG ĐẠT", "score": null, "by": "plan_lint.py", "out": "qa/plan_lint.md", "out_sha": "ec9074aa4107", "in_sha": "1fcd1fbaed74", "note": "1 lỗi"}
 {"ts": "2026-12-06T19:03:35", "gate": "plan-lint", "round": 56, "verdict": "ĐẠT", "score": null, "by": "plan_lint.py", "out": "qa/plan_lint.md", "out_sha": "b35a40f67178", "in_sha": "9004452c4f7f", "note": "0 lỗi"}
 {"ts": "2026-12-06T19:05:28", "gate": "sheet-run", "round": 5, "verdict": "KHÔNG ĐẠT", "score": null, "by": "gpt-6.2-sol", "out": "qa/sheet_review.md", "out_sha": "680ec183e098", "in_sha": null, "note": "5 sửa, 0 bỏ sót, 0 trang lỗi"}
+{"ts": "2026-12-06T19:11:09", "gate": "plan-lint", "round": 57, "verdict": "KHÔNG ĐẠT", "score": null, "by": "plan_lint.py", "out": "qa/plan_lint.md", "out_sha": "e8301fb5a88a", "in_sha": "306a761c9682", "note": "1 lỗi"}
+{"ts": "2026-12-06T19:13:42", "gate": "sheet-run", "round": 6, "verdict": "KHÔNG ĐẠT", "score": null, "by": "gpt-6.2-sol", "out": "qa/sheet_review.md", "out_sha": "342314e97861", "in_sha": null, "note": "5 sửa, 0 bỏ sót, 0 trang lỗi"}
