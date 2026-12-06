@@ -1,0 +1,35 @@
+episode: E005
+slug: apollo11-landung
+topic: 'Apollo 11: 12 Minuten Landeanflug und die Alarme 1202/1201 (Steve Bales, Jack Garman)'
+angle: 'Echtzeit-Störfall: Programmalarme, GO-Entscheidung, Handsteuerung über Geröllfeld, knapper Treibstoff'
+skin: raumzeugen
+length_group: 22-26
+created: '2026-12-06'
+step: 2-tu-lieu
+can_sep: false
+can_sep_reason: ''
+duration_s: null
+video_ratio: null
+ai_images:
+  ki: 0
+  illustration: 0
+cards: null
+scenes: null
+first_pass_sheet_fail: null
+final_score: null
+full_rerender: 0
+time_min: {}
+tokens_claude: null
+cost:
+  tts_chars: 0
+  images: 0
+  vidiq_calls: 0
+  gpt_calls: 0
+  gemini_calls: 2
+drive_link: ''
+purge_at: ''
+channel: ''
+published: ''
+core_ver: 05c4aa6c9dab
+updated: '2026-12-06T10:37:39'
+est_minutes: 21.8

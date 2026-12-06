@@ -1,0 +1,3 @@
+{"ts": "2026-12-06T10:33:56", "gate": "script-machine", "round": 1, "verdict": "KHÔNG ĐẠT", "score": null, "by": "script_check.py", "out": "qa/script_check.md", "out_sha": "f5c261a169db", "in_sha": "6cbe82fe8688", "note": "10 lỗi"}
+{"ts": "2026-12-06T10:35:32", "gate": "script-machine", "round": 2, "verdict": "KHÔNG ĐẠT", "score": null, "by": "script_check.py", "out": "qa/script_check.md", "out_sha": "8b52abecf40a", "in_sha": "f1603a286ae5", "note": "10 lỗi"}
+{"ts": "2026-12-06T10:35:46", "gate": "script-machine", "round": 3, "verdict": "KHÔNG ĐẠT", "score": null, "by": "script_check.py", "out": "qa/script_check.md", "out_sha": "cf58cb5287fb", "in_sha": "1aba5f9077c5", "note": "9 lỗi"}

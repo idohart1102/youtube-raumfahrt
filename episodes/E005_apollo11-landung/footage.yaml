@@ -1,0 +1,30 @@
+F01:
+  file: media/raw/F01-Apollo-11-16mm-Onboard-Film.mp4
+  title: Apollo 11 16mm Onboard Film
+  archive: NASA JSC / archive.org
+  url: https://archive.org/download/Apollo1116mmOnboardFilm/apollo11_6_1.mp4
+  license: Public Domain (NASA, Werk der US-Regierung; archive.org/details/Apollo1116mmOnboardFilm)
+  credit: NASA
+  year: 1969
+  kind: video
+  death_audio: false
+F02:
+  file: media/raw/F02-Apollo-11-Mission-Control-Center-Film-Rolls.mp4
+  title: Apollo 11 Mission Control Center Film Rolls
+  archive: NASA KSC / images.nasa.gov
+  url: http://images-assets.nasa.gov/video/KSC-19690716-MH-NAS01-0001-Apollo_11_Mission_Control_Center_Film_Rolls1/KSC-19690716-MH-NAS01-0001-Apollo_11_Mission_Control_Center_Film_Rolls1~large.mp4
+  license: Public Domain (NASA; images.nasa.gov KSC-19690716 Apollo 11 MCC Film Rolls)
+  credit: NASA
+  year: 1969
+  kind: video
+  death_audio: false
+F03:
+  file: media/raw/F03-HQ-194-The-Eagle-Has-Landed.mp4
+  title: HQ-194 The Eagle Has Landed
+  archive: NASA / NARA 255-HQ-194
+  url: http://images-assets.nasa.gov/video/KSC-19690716-MH-NAS01-0001-The_Flight_of_Apollo_11_The_Eagle_Has_Landed_HS_from_Film_JSC-DVC_1928/KSC-19690716-MH-NAS01-0001-The_Flight_of_Apollo_11_The_Eagle_Has_Landed_HS_from_Film_JSC-DVC_1928~orig.mp4
+  license: Public Domain (NASA HQ-194; NARA 45017 / 255-HQ-194; images.nasa.gov)
+  credit: NASA
+  year: 1969
+  kind: video
+  death_audio: false

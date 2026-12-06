@@ -1,0 +1,11 @@
+# Brief E005: Apollo 11 – 12 phút hạ cánh, báo động 1202/1201
+- **Tiêu đề**: chờ Sếp chọn (promise.md mục 2; khuyên A „Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte“).
+- **Nhóm độ dài**: 22-26 phút. Kịch bản ~2.850 chữ + 9 đoạn tiếng gốc (~1 phút) → khoảng 23 phút. Sóng Apollo còn 2-4 tuần: làm gọn, không kéo dài.
+- **Kiểu cấu trúc (A.6)**: K2 Giải cứu (E003 K4). Mở giữa cảnh báo động đầu (102:38:26), lùi về Houston và buổi mô phỏng cuối, đi xuôi tới chạm đất, rồi điều tra nguyên nhân và gỡ huyền thoại, kết Nixon 13/08/1969.
+- **Thang câu hỏi**: báo động là gì, ai quyết → vì sao người 26 tuổi ngồi đó → họ từng sai ở đâu → 1202 là gì → khi nào Go thành Abort → máy tính đưa tàu tới đâu → đủ nhiên liệu không → nguyên nhân và vì sao không ai sửa.
+- **Điều mới so với video tiếng Đức** (vidIQ: video tiếng Đức đúng góc đều < 5k view): buổi mô phỏng cuối và lời Richard Koos „hai dấu hiệu“ (OH 2023); kênh thoại phòng sau và cuộn băng Dunseith; 800 Hz lệch pha biết từ LM-1 mà không sửa, 13%; nhiên liệu thật ~45 giây; Koos gỡ huyền thoại „mô phỏng cứu cuộc hạ cánh“; ống nhiên liệu đóng băng sau khi đáp; Nixon „Stop / Wait / Go“.
+- **Góc DACH**: giờ hạ cánh ở Tây Đức 21:17 tối Chủ nhật. (Không ép thêm.)
+- **Móc hiện tại**: Margaret Hamilton mất 30/09/2026 (MIT News) – một câu ở chương 1202.
+- **Tiếng gốc**: o01 „Program Alarm… It's a 1202“, o02 „Give us a reading on the 1202 Program Alarm“, o03 (Duke/Armstrong quanh 1202), o04 „We're Go on that alarm“, o05 „1201 … Same type. We're Go.“, o06 „60 seconds“, o07 „Contact light“, o08 „Tranquility Base here. The Eagle has landed.“, o09 „…about to turn blue…“. Nguồn: NASA Apollo 11 Mission Audio Day 5 (archive.org nasa_tv) và băng ALSJ; người nói kiểm bằng [ALSJ].
+- **Hình**: F01 phim 16 mm cửa sổ LM (xương sống chương 3-7), F02 phim MOCR 1969 (câm), F03 HQ-194, F04 B-roll Apollo 11, F05 B-roll MCC (chỉ phần 1969); ảnh NASA Bales, Garman, Kranz, DSKY, LRO West Crater. Minh họa: sa bàn quỹ đạo hạ cánh + vị trí West Crater trước 2:00 (a, Remotion); sơ đồ „bàn làm việc nhiều ngăn“ core set (a); chuỗi Garman → Bales → Kranz → Duke → Mặt Trăng (a); đồng hồ nhiên liệu/Bingo (a).
+- **Độ nhạy**: không có người chết. Không gán lỗi cho Armstrong (F25).
