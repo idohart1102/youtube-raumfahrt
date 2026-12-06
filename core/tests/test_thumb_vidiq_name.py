@@ -1,9 +1,9 @@
-"""Tên file thumbnail mang điểm vidIQ (Sếp chốt 2026-12-06): <tên gốc>-vidiq<điểm>.jpg ở máy, <mã>_thumb_<tên gốc>-vidiq<điểm>.jpg
-trên kho; thumbnail chưa có điểm vidIQ không vào kho. Chạy lại mỗi lần sửa sigs.py/status.py/deliver.py.
+"""Tên file thumbnail mang điểm vidIQ và nghĩa tiếng Việt (Sếp chốt 2026-12-06): <tên gốc>-vidiq<điểm>-vi-<nghĩa không dấu>.jpg ở
+máy, <mã>_thumb_<cùng tên> trên kho; thumbnail chưa có điểm vidIQ không vào kho. Chạy lại mỗi lần sửa sigs.py/status.py/deliver.py.
 
   .venv/bin/python core/tests/test_thumb_vidiq_name.py [<thư mục thử>]
 
-Ca 1: chấm điểm → đổi tên ở máy (giữ ĐẠT các cổng), trình Sếp, giao kho đúng tên E9xx_thumb_PA1-...-vidiq94.jpg.
+Ca 1: chấm điểm → đổi tên ở máy (giữ ĐẠT các cổng), trình Sếp (thêm -vi-<nghĩa>), giao kho đúng tên E9xx_thumb_PA1-...-vidiq94-vi-....jpg.
 Ca 2: cờ chưa chấm vidIQ → video vào kho, thumbnail bị giữ, deliver.py thumb chặn; chấm bù → đổi tên → giao đúng tên.
 Chạy trên tập giả trong thư mục thử: không đụng episodes/, docs/kho.md thật hay Drive (rclone ghi ra thư mục cục bộ).
 """
@@ -68,7 +68,8 @@ def mk(code):
 
 def offer(ep):
     status.cmd_thumb_offer(ns(episode=str(ep), p1='PA1-atombombe-400km.jpg', p2='PA2-atombombe-strahlung.jpg', why1='khuyên', why2='khác hướng',
-                              text1='ATOMBOMBE / 400 KM HOCH', text2='ATOMBOMBE / STRAHLUNG', nguon1='F02 USAF PD', nguon2='F11 NASA PD'))
+                              text1='ATOMBOMBE / 400 KM HOCH (bom nguyên tử / cao 400 km)',
+                              text2='ATOMBOMBE / STRAHLUNG UM DIE ERDE (bom nguyên tử / bức xạ quanh Trái Đất)', nguon1='F02 USAF PD', nguon2='F11 NASA PD'))
 
 
 def kho_thumbs(code):
@@ -81,7 +82,13 @@ assert sigs.thumb_vidiq_name('PA1-atombombe-400km-vidiq80.jpg', 93.6) == 'PA1-at
 assert sigs.thumb_vidiq_name('PA2-atombombe-strahlung.jpg', None) == 'PA2-atombombe-strahlung.jpg'           # chưa chấm: không chèn
 assert sigs.kho_thumb_name('E002', 'PA1-atombombe-400km.jpg', 94) == 'E002_thumb_PA1-atombombe-400km-vidiq94.jpg'
 assert sigs.thumb_base('PA1-x-vidiq94.jpg') == 'PA1-x.jpg' and sigs.thumb_tag_score('PA1-x-vidiq94.jpg') == 94
-ok('hàm đặt tên: chèn -vidiq<điểm> trước .jpg, làm tròn, thay điểm cũ, chưa chấm thì không chèn')
+assert sigs.kho_thumb_name('E002', 'PA1-atombombe-400km.jpg', 94, sigs.vi_of_text('ATOMBOMBE / 400 KM HOCH (bom nguyên tử / cao 400 km)')) \
+    == 'E002_thumb_PA1-atombombe-400km-vidiq94-vi-bom-nguyen-tu-cao-400-km.jpg'
+assert sigs.kho_thumb_name('E002', 'PA2-atombombe-strahlung-vidiq80.jpg', 81, 'bom nguyên tử / bức xạ quanh Trái Đất') \
+    == 'E002_thumb_PA2-atombombe-strahlung-vidiq81-vi-bom-nguyen-tu-buc-xa-quanh-trai-dat.jpg'
+assert sigs.thumb_base('PA2-atombombe-strahlung-vidiq81-vi-bom-nguyen-tu-buc-xa-quanh-trai-dat.jpg') == 'PA2-atombombe-strahlung.jpg'
+assert sigs.thumb_vidiq_name('PA1-x.jpg', None, 'bom nguyên tử') == 'PA1-x-vi-bom-nguyen-tu.jpg'   # chưa chấm: chỉ phần nghĩa
+ok('hàm đặt tên: -vidiq<điểm> (làm tròn, thay điểm cũ) rồi -vi-<nghĩa không dấu> trước .jpg; phần chưa có thì không chèn')
 
 # ---- Ca 1: có điểm → đổi tên ở máy, cổng giữ ĐẠT, giao kho đúng tên
 ep = mk('E911')
@@ -93,21 +100,25 @@ assert names == ['PA1-atombombe-400km-vidiq94-check.jpg', 'PA1-atombombe-400km-v
 assert sigs.thumbs_sig(ep) == sig0 and sigs.thumbs_done(ep)[0], sigs.thumbs_done(ep)
 assert 'PA1-atombombe-400km.jpg → PA1-atombombe-400km-vidiq94.jpg' in (ep / 'log.md').read_text()
 offer(ep)   # nhận tên gốc ở --p1/--p2
-assert [o['file'] for o in sigs.thumb_choice(ep)['offer'].values()] == ['PA1-atombombe-400km-vidiq94.jpg', 'PA2-atombombe-strahlung-vidiq81.jpg']
+assert [o['file'] for o in sigs.thumb_choice(ep)['offer'].values()] == ['PA1-atombombe-400km-vidiq94-vi-bom-nguyen-tu-cao-400-km.jpg', 'PA2-atombombe-strahlung-vidiq81-vi-bom-nguyen-tu-buc-xa-quanh-trai-dat.jpg']
+assert (ep / 'goi-dang/thumb/PA1-atombombe-400km-vidiq94-vi-bom-nguyen-tu-cao-400-km-check.jpg').exists() and sigs.thumbs_done(ep)[0]
 status.cmd_thumb_choice(ns(episode=str(ep), pick='both', note='Sếp chọn cả 2 trên item E911, 2026-12-06'))
 status.cmd_signoff(ns(episode=str(ep)))
 deliver.deliver(ns(episode=str(ep), dry_run=False))
 got = kho_thumbs('E911')
-assert got == ['E911_thumb_PA1-atombombe-400km-vidiq94.jpg', 'E911_thumb_PA2-atombombe-strahlung-vidiq81.jpg'], got
+assert got == ['E911_thumb_PA1-atombombe-400km-vidiq94-vi-bom-nguyen-tu-cao-400-km.jpg', 'E911_thumb_PA2-atombombe-strahlung-vidiq81-vi-bom-nguyen-tu-buc-xa-quanh-trai-dat.jpg'], got
 ok(f'có điểm: đổi tên ở máy, cổng giữ ĐẠT, trình Sếp và giao kho đúng tên {got}')
 
 # ---- Ca 2: chưa chấm (cờ thiếu credit) → thumbnail không vào kho; chấm bù → đổi tên → giao đúng tên
 ep = mk('E912')
 status.cmd_vidiq(ns(episode=str(ep), pending=True, reason='hết credit vidIQ, đã báo MrBeast', score=None, thumb=''))
 assert sorted(p.name for p in rz.thumbs(ep)) == ['PA1-atombombe-400km.jpg', 'PA2-atombombe-strahlung.jpg']   # chưa có điểm: không chèn
+expect_exit(lambda: status.cmd_thumb_offer(ns(episode=str(ep), p1='PA1-atombombe-400km.jpg', p2='PA2-atombombe-strahlung.jpg', why1='a',
+            why2='b', text1='ATOMBOMBE', text2='STRAHLUNG', nguon1='x', nguon2='y')), contains='thiếu nghĩa tiếng Việt')
 offer(ep)
+assert sorted(p.name for p in rz.thumbs(ep)) == ['PA1-atombombe-400km-vi-bom-nguyen-tu-cao-400-km.jpg', 'PA2-atombombe-strahlung-vi-bom-nguyen-tu-buc-xa-quanh-trai-dat.jpg']   # chưa điểm: chỉ nghĩa
 status.cmd_thumb_choice(ns(episode=str(ep), pick='1', note='Sếp chọn phương án 1 trên item E912, 2026-12-06'))
-(ep / 'goi-dang/thumb/PA2-atombombe-strahlung.jpg').unlink()
+(ep / 'goi-dang/thumb/PA2-atombombe-strahlung-vi-bom-nguyen-tu-buc-xa-quanh-trai-dat.jpg').unlink()
 status.cmd_signoff(ns(episode=str(ep)))
 deliver.deliver(ns(episode=str(ep), dry_run=False))
 assert kho_thumbs('E912') == [] and not rz.status(ep).get('thumb_delivered') and rz.status(ep).get('thumb_hold_vidiq')
@@ -115,9 +126,9 @@ assert 'THUMBNAIL CHƯA VÀO KHO: chưa có điểm vidIQ' in (root / 'docs/kho.
 expect_exit(deliver.deliver_thumb, ns(episode=str(ep), dry_run=False), contains='chưa có điểm vidIQ')
 expect_exit(deliver.published, ns(episode=str(ep), channel='Raumzeugen', date='2026-12-20', dry_run=True), contains='chưa giao kho')
 status.cmd_vidiq(ns(episode=str(ep), pending=False, reason='', score=86, thumb='PA1-atombombe-400km.jpg'))
-assert [p.name for p in rz.thumbs(ep)] == ['PA1-atombombe-400km-vidiq86.jpg']
-assert list(rz.load_json(ep / 'qa/signoff.json')['thumbs']) == ['PA1-atombombe-400km-vidiq86.jpg', 'PA2-atombombe-strahlung.jpg']
+assert [p.name for p in rz.thumbs(ep)] == ['PA1-atombombe-400km-vidiq86-vi-bom-nguyen-tu-cao-400-km.jpg']
+assert list(rz.load_json(ep / 'qa/signoff.json')['thumbs']) == ['PA1-atombombe-400km-vidiq86-vi-bom-nguyen-tu-cao-400-km.jpg', 'PA2-atombombe-strahlung-vi-bom-nguyen-tu-buc-xa-quanh-trai-dat.jpg']
 deliver.deliver_thumb(ns(episode=str(ep), dry_run=False))
-assert kho_thumbs('E912') == ['E912_thumb_PA1-atombombe-400km-vidiq86.jpg'], kho_thumbs('E912')
-ok('chưa chấm: video vào kho, thumbnail bị giữ và deliver.py thumb chặn; chấm bù → đổi tên → giao E912_thumb_PA1-...-vidiq86.jpg')
+assert kho_thumbs('E912') == ['E912_thumb_PA1-atombombe-400km-vidiq86-vi-bom-nguyen-tu-cao-400-km.jpg'], kho_thumbs('E912')
+ok('chưa chấm: video vào kho, thumbnail bị giữ và deliver.py thumb chặn; chấm bù → đổi tên → giao E912_thumb_PA1-...-vidiq86-vi-....jpg; trình Sếp thiếu nghĩa tiếng Việt bị chặn')
 print(f'\nTỔNG: {len(OK)} mục ĐẠT')

@@ -105,7 +105,7 @@ Sau bảng, rút ra hai danh sách:
 2. `vidiq_score_thumbnail`: `imageId`, `title` = **tiêu đề đã duyệt** (đúng chữ), `videoId` = một video mẫu cùng chủ đề trong danh sách (chỗ gắn ảnh; ghi lại id đã dùng để các lần chấm so được với nhau). Thumbnail cũ (khi đổi sau đăng) chấm luôn để so.
 3. Ngưỡng theo luật 3.1 điểm 6: **< 80 bắt buộc sửa** lỗi kỹ thuật vidIQ chỉ; **80-84** xem nhanh cảnh báo; **≥ 85 dừng**, không tối ưu thêm. Không làm tối/bão hòa/làm nét ảnh thật cho giống ảnh AI để lấy điểm.
 4. Ghi điểm **từng phương án trong 2 phương án** bằng `.venv/bin/python core/scripts/status.py vidiq <mã> --score <điểm> --thumb <file>` (sau khi chép vào `goi-dang/thumb/`).
-5. Điểm vidIQ chỉ đo kỹ thuật, không dự báo view (luật 3.1 điểm 6): **phương án 1 (khuyên) là bản cao nhất trong số phương án ĐẠT bước 5**; không bao giờ đem trình phương án trượt bước 5 vì điểm cao. Cả 2 phương án cần ≥ 80 (`status.py vidiq` chấm từng file trong `goi-dang/thumb/`). **Tên file mang điểm** (luật v5.3 mục 3.5 điểm 6, Sếp chốt 2026-12-06): đặt tên nháp `PA<n>-<mô tả ngắn>.jpg`; ghi điểm xong máy tự đổi thành `PA<n>-<mô tả ngắn>-vidiq<điểm>.jpg` (chấm lại thì thay số); trên kho là `<mã>_thumb_PA<n>-<mô tả ngắn>-vidiq<điểm>.jpg`. Không tự gõ đuôi `-vidiq…` bằng tay.
+5. Điểm vidIQ chỉ đo kỹ thuật, không dự báo view (luật 3.1 điểm 6): **phương án 1 (khuyên) là bản cao nhất trong số phương án ĐẠT bước 5**; không bao giờ đem trình phương án trượt bước 5 vì điểm cao. Cả 2 phương án cần ≥ 80 (`status.py vidiq` chấm từng file trong `goi-dang/thumb/`). **Tên file mang điểm và nghĩa tiếng Việt** (luật v5.3 mục 3.5 điểm 6, Sếp chốt 2026-12-06): đặt tên nháp `PA<n>-<mô tả ngắn>.jpg`; ghi điểm xong máy chèn `-vidiq<điểm>` (chấm lại thì thay số); `thumb-offer` chèn `-vi-<nghĩa không dấu>` từ phần ngoặc của `--text1/--text2` (hoặc `--vi1/--vi2`). Kết quả `PA1-atombombe-400km-vidiq94-vi-bom-nguyen-tu-cao-400-km.jpg`; trên kho thêm `<mã>_thumb_` phía trước. Không tự gõ các đuôi này bằng tay.
 
 ## 4B. Tự chấm nhánh B (Opus, chưa có điểm vidIQ)
 - Chấm từng phương án theo luật 3.1 (thông số, chữ, màu, chủ thể 45-55%, sáng, thử 168×94 trắng đen ở tờ `*-check.jpg`), 3.4 (xoay vòng), 2.3 (bổ sung tiêu đề), và mức gần nguyên lý thắng ở bước 2. Ghi đạt/không từng tiêu chí, xếp hạng.
@@ -146,7 +146,7 @@ Sau bước 5 mới chạy hai cổng soi hình: `gpt_review.py thumb <mã>` (đ
      --why1 "<vì sao khuyên>" --why2 "<khác hướng gì so với P1>" \
      --text1 "<chữ trên ảnh> (<nghĩa tiếng Việt>)" --text2 "<…> (<…>)" --nguon1 "<id ảnh nền + giấy phép>" --nguon2 "<…>"
    ```
-   `--p1/--p2` nhận tên gốc hay tên có điểm; máy đổi tên theo điểm vidIQ trước khi trình. Máy kiểm đủ điều kiện, ghi `qa/thumb_choice.json`, `goi-dang/thumb-chon.md` (nội dung câu hỏi) và `goi-dang/thumb-chon.jpg` (ảnh ghép 2 phương án), ghi `log.md`.
+   `--p1/--p2` nhận tên gốc hay tên có điểm; `--text1/--text2` bắt buộc có nghĩa tiếng Việt trong ngoặc (hoặc `--vi1/--vi2`), thiếu thì máy chặn; máy đổi tên theo điểm vidIQ và nghĩa trước khi trình. Máy kiểm đủ điều kiện, ghi `qa/thumb_choice.json`, `goi-dang/thumb-chon.md` (nội dung câu hỏi) và `goi-dang/thumb-chon.jpg` (ảnh ghép 2 phương án), ghi `log.md`.
 2. Báo MrBeast để đăng lên **item của tập**: trạng thái **Needs you**, câu hỏi **"Sếp chọn thumbnail nào?"**, 2 lựa chọn, **khuyên phương án 1**. Kèm:
    - cả 2 ảnh (`goi-dang/thumb/<P1>`, `<P2>`, hoặc ảnh ghép `thumb-chon.jpg`);
    - **tiêu đề đã duyệt** kèm bản dịch tiếng Việt;

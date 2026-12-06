@@ -8,32 +8,63 @@ from pathlib import Path
 import rz
 
 
-# Tên file thumbnail mang điểm vidIQ (Sếp chốt 2026-12-06): <tên gốc>-vidiq<điểm>.jpg ở máy, <mã>_thumb_<tên gốc>-vidiq<điểm>.jpg
-# trên kho. Mọi so khớp tên (mã băm cổng, cặp đã trình Sếp, chốt) dùng tên gốc, nên đổi tên sau khi chấm không làm mất ĐẠT.
-VIDIQ_TAG = re.compile(r'-vidiq(\d+)$')
+# Tên file thumbnail (Sếp chốt 2026-12-06): <tên gốc>-vidiq<điểm>-vi-<nghĩa tiếng Việt không dấu>.jpg ở máy,
+# <mã>_thumb_<cùng tên>.jpg trên kho (vd E002_thumb_PA1-atombombe-400km-vidiq94-vi-bom-nguyen-tu-cao-400-km.jpg). Mọi so khớp
+# tên (mã băm cổng, cặp đã trình Sếp, chốt) dùng tên gốc, nên đổi tên sau khi chấm hay trình không làm mất ĐẠT.
+THUMB_TAG = re.compile(r'(?:-vidiq(?P<score>\d+))?(?:-vi-(?P<vi>[a-z0-9]+(?:-[a-z0-9]+)*))?$')
 
 
 def thumb_base(name: str) -> str:
-    """Tên gốc của thumbnail, bỏ đuôi -vidiq<điểm> (PA1-x-vidiq94.jpg → PA1-x.jpg)."""
+    """Tên gốc của thumbnail, bỏ đuôi -vidiq<điểm> và -vi-<nghĩa> (PA1-x-vidiq94-vi-bom.jpg → PA1-x.jpg)."""
     p = Path(name)
-    return VIDIQ_TAG.sub('', p.stem) + p.suffix
+    return THUMB_TAG.sub('', p.stem, count=1) + p.suffix
 
 
 def thumb_tag_score(name: str):
     """Điểm vidIQ ghi trong tên file, None nếu tên chưa có."""
-    m = VIDIQ_TAG.search(Path(name).stem)
-    return int(m.group(1)) if m else None
+    m = THUMB_TAG.search(Path(name).stem)
+    return int(m.group('score')) if m and m.group('score') else None
 
 
-def thumb_vidiq_name(name: str, score) -> str:
-    """Tên có điểm vidIQ làm tròn số nguyên trước phần mở rộng; chưa chấm (None) thì để tên gốc."""
+def vi_slug(text) -> str:
+    """Nghĩa tiếng Việt không dấu, nối gạch ngang: "bom nguyên tử / cao 400 km" → "bom-nguyen-tu-cao-400-km"."""
+    import unicodedata  # noqa: PLC0415
+    t = unicodedata.normalize('NFD', str(text or '').replace('đ', 'd').replace('Đ', 'D'))
+    t = ''.join(c for c in t if unicodedata.category(c) != 'Mn').lower()
+    return re.sub(r'[^a-z0-9]+', '-', t).strip('-')
+
+
+def vi_of_text(chu_tren_anh) -> str:
+    """Nghĩa tiếng Việt từ ô chữ trên ảnh dạng "ATOMBOMBE / 400 KM HOCH (bom nguyên tử / cao 400 km)": phần ngoặc cuối."""
+    m = re.search(r'\(([^()]*)\)\s*$', str(chu_tren_anh or ''))
+    return vi_slug(m.group(1)) if m else ''
+
+
+def thumb_vidiq_name(name: str, score, vi: str = '') -> str:
+    """Tên có điểm vidIQ (làm tròn số nguyên) rồi nghĩa tiếng Việt, trước phần mở rộng; phần nào chưa có thì không chèn."""
     b = Path(thumb_base(name))
-    return b.name if score is None else f'{b.stem}-vidiq{int(round(float(score)))}{b.suffix}'
+    stem = b.stem + ('' if score is None else f'-vidiq{int(round(float(score)))}') + (f'-vi-{vi_slug(vi)}' if vi_slug(vi) else '')
+    return stem + b.suffix
 
 
-def kho_thumb_name(code: str, name: str, score) -> str:
-    """Tên thumbnail trên kho Drive: <mã>_thumb_<tên gốc>-vidiq<điểm>.jpg (vd E002_thumb_PA1-atombombe-400km-vidiq94.jpg)."""
-    return f'{code}_thumb_{thumb_vidiq_name(name, score)}'
+def kho_thumb_name(code: str, name: str, score, vi: str = '') -> str:
+    """Tên thumbnail trên kho Drive: <mã>_thumb_<tên gốc>-vidiq<điểm>-vi-<nghĩa>.jpg."""
+    return f'{code}_thumb_{thumb_vidiq_name(name, score, vi)}'
+
+
+def thumb_vi(ep) -> dict:
+    """Nghĩa tiếng Việt (không dấu) theo tên gốc: ô vi hoặc phần ngoặc của chu_tren_anh trong qa/thumb_choice.json; nếu chưa có
+    thì lấy phần -vi- đang có trong tên file."""
+    out = {}
+    for p in rz.thumbs(ep):
+        m = THUMB_TAG.search(p.stem)
+        if m and m.group('vi'):
+            out[thumb_base(p.name)] = m.group('vi')
+    for o in (thumb_choice(ep).get('offer') or {}).values():
+        v = vi_slug(o.get('vi')) or vi_of_text(o.get('chu_tren_anh'))
+        if v:
+            out[thumb_base(o['file'])] = v
+    return out
 
 
 def vidiq_scores(ep) -> dict:
@@ -50,13 +81,15 @@ def vidiq_scores(ep) -> dict:
     return out
 
 
-def tag_thumbs(ep) -> list:
-    """Đổi tên thumbnail ở goi-dang/thumb/ cho khớp điểm vidIQ mới nhất (kèm tờ kiểm -check), sửa tên trong qa/thumb_choice.json
-    và qa/signoff.json (nội dung, mã băm giữ nguyên). Trả [(tên cũ, tên mới)]."""
+def tag_thumbs(ep, vi: dict | None = None) -> list:
+    """Đổi tên thumbnail ở goi-dang/thumb/ cho khớp điểm vidIQ mới nhất và nghĩa tiếng Việt (vi: {tên gốc: nghĩa}, mặc định
+    thumb_vi), kèm tờ kiểm -check; sửa tên trong qa/thumb_choice.json và qa/signoff.json (nội dung, mã băm giữ nguyên).
+    Trả [(tên cũ, tên mới)]."""
     sc = vidiq_scores(ep)
+    vi = {**thumb_vi(ep), **{thumb_base(k): v for k, v in (vi or {}).items()}}
     moved = []
     for p in rz.thumbs(ep):
-        new = thumb_vidiq_name(p.name, sc[p.name])
+        new = thumb_vidiq_name(p.name, sc[p.name], vi.get(thumb_base(p.name), ''))
         if new == p.name:
             continue
         q = p.with_name(new)
@@ -85,7 +118,8 @@ def tag_thumbs(ep) -> list:
             if sig.get('thumb_choice'):
                 sig['thumb_choice'] = [fix(n) for n in sig['thumb_choice']]
             rz.save_json(so, sig)
-        rz.log(ep, 'thumbnail: đổi tên theo điểm vidIQ (Sếp chốt 2026-12-06): ' + '; '.join(f'{o} → {n}' for o, n in moved))
+        rz.log(ep, 'thumbnail: đổi tên theo điểm vidIQ và nghĩa tiếng Việt (Sếp chốt 2026-12-06): '
+               + '; '.join(f'{o} → {n}' for o, n in moved))
     return moved
 
 
@@ -382,7 +416,7 @@ def thumbs_missing(ep):
     if not th:
         return ['(chưa có thumbnail)']
     # dòng ghi trước hay sau khi đổi tên theo điểm vidIQ đều khớp (so tên gốc + mã băm)
-    return [p.name for p in th if not re.search(rf'\|\s*{re.escape(Path(thumb_base(p.name)).stem)}(?:-vidiq\d+)?\.png@{rz.file_sha(p, 10)}\s*\|\s*ĐẠT', done)]
+    return [p.name for p in th if not re.search(rf'\|\s*{re.escape(Path(thumb_base(p.name)).stem)}(?:-vidiq\d+)?(?:-vi-[a-z0-9-]+)?\.png@{rz.file_sha(p, 10)}\s*\|\s*ĐẠT', done)]
 
 
 def state(ep, gate):

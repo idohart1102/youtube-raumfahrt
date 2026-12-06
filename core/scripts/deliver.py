@@ -116,12 +116,13 @@ def check_signoff(ep):
 
 def thumb_plan(ep, thumbs):
     """[(file, tên trên kho)] cho thumbnail sẽ giao, và lý do giữ lại ('' nếu giao được). Sếp chốt 2026-12-06: tên trên kho mang
-    điểm vidIQ (<mã>_thumb_<tên gốc>-vidiq<điểm>.jpg); thumbnail chưa có điểm vidIQ không vào kho."""
-    code, sc = rz.code_of(ep), sigs.vidiq_scores(ep)
+    điểm vidIQ và nghĩa tiếng Việt của chữ trên ảnh (<mã>_thumb_<tên gốc>-vidiq<điểm>-vi-<nghĩa không dấu>.jpg; nghĩa lấy từ
+    qa/thumb_choice.json, thumb-offer bắt buộc có); thumbnail chưa có điểm vidIQ không vào kho."""
+    code, sc, vi = rz.code_of(ep), sigs.vidiq_scores(ep), sigs.thumb_vi(ep)
     miss = [p.name for p in thumbs if sc.get(p.name) is None]
     if miss:
         return [], f"thumbnail chưa có điểm vidIQ ({', '.join(miss)})"
-    return [(p, sigs.kho_thumb_name(code, p.name, sc[p.name])) for p in thumbs], ''
+    return [(p, sigs.kho_thumb_name(code, p.name, sc[p.name], vi.get(sigs.thumb_base(p.name), ''))) for p in thumbs], ''
 
 
 def chosen_thumbs(ep):

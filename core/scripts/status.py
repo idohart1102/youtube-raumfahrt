@@ -306,7 +306,13 @@ def cmd_thumb_offer(a):
     ep = rz.episode_dir(a.episode)
     if not sigs.thumb_choice_on(ep):
         sys.exit(f'{ep.name} trước mốc thumb_choice.from: thumbnail theo luật cũ')
-    sigs.tag_thumbs(ep)  # tên phương án mang điểm vidIQ (Sếp chốt 2026-12-06): PA1-x.jpg → PA1-x-vidiq94.jpg
+    # tên phương án mang điểm vidIQ và nghĩa tiếng Việt (Sếp chốt 2026-12-06): PA1-x.jpg → PA1-x-vidiq94-vi-bom-nguyen-tu.jpg
+    vi1 = sigs.vi_slug(getattr(a, 'vi1', '')) or sigs.vi_of_text(a.text1)
+    vi2 = sigs.vi_slug(getattr(a, 'vi2', '')) or sigs.vi_of_text(a.text2)
+    if not (vi1 and vi2):
+        sys.exit('thiếu nghĩa tiếng Việt của chữ trên ảnh: --text1/--text2 dạng "CHỮ (nghĩa tiếng Việt)" hoặc --vi1/--vi2 "nghĩa" '
+                 '(tên file phải có -vi-<nghĩa không dấu>, Sếp chốt 2026-12-06)')
+    sigs.tag_thumbs(ep, {a.p1: vi1, a.p2: vi2})
     th = {p.name: p for p in rz.thumbs(ep)}
     byb = {sigs.thumb_base(n): n for n in th}
     a.p1, a.p2 = byb.get(sigs.thumb_base(a.p1), a.p1), byb.get(sigs.thumb_base(a.p2), a.p2)
@@ -324,8 +330,9 @@ def cmd_thumb_offer(a):
                  'kèm một dòng log.md lý do')
     sc = vidiq_scores(ep)
     offer = {}
-    for k, f, why_, txt, src in (('1', a.p1, a.why1, a.text1, a.nguon1), ('2', a.p2, a.why2, a.text2, a.nguon2)):
-        offer[k] = {'file': f, 'sha': rz.file_sha(th[f], 16), 'vidiq': sc.get(f), 'ly_do': why_, 'chu_tren_anh': txt, 'nguon': src}
+    for k, f, why_, txt, src, v in (('1', a.p1, a.why1, a.text1, a.nguon1, vi1), ('2', a.p2, a.why2, a.text2, a.nguon2, vi2)):
+        offer[k] = {'file': f, 'sha': rz.file_sha(th[f], 16), 'vidiq': sc.get(f), 'ly_do': why_, 'chu_tren_anh': txt, 'nguon': src,
+                    'vi': v}
     tc = {'offer': offer, 'recommended': '1', 'offered_ts': rz.now(), 'pick': None}
     rz.save_json(ep / 'qa' / 'thumb_choice.json', tc)
     sheet = ep / 'goi-dang' / 'thumb-chon.jpg'
@@ -769,6 +776,8 @@ def main():
     p.add_argument('--why1', default='')
     p.add_argument('--why2', default='')
     p.add_argument('--text1', default='', help='chữ trên ảnh P1 kèm nghĩa tiếng Việt')
+    p.add_argument('--vi1', default='', help='nghĩa tiếng Việt chữ trên ảnh P1 cho tên file (mặc định lấy phần ngoặc của --text1)')
+    p.add_argument('--vi2', default='', help='như --vi1 cho P2')
     p.add_argument('--text2', default='', help='chữ trên ảnh P2 kèm nghĩa tiếng Việt')
     p.add_argument('--nguon1', default='', help='ảnh nền P1 (id footage/ảnh + giấy phép), để ghi log khi dọn')
     p.add_argument('--nguon2', default='')
