@@ -1,5 +1,5 @@
 # Nguyên tắc tiêu đề và thumbnail cho Raumzeugen
-Bản v4.7. Sếp duyệt ngày 2026-12-05 (v4.7, 2026-12-06: thumbnail không có logo kênh, logo R chỉ ở trong video góc phải trên theo hiến pháp 4.10, MrBeast duyệt thay Sếp; v4.6 bỏ nhãn "Symbolbild" ở góc thumbnail từ E002, MrBeast chốt thay Sếp; v4.3 thêm khuôn K10; v4.4 bỏ chữ "KI-Illustration" trên thumbnail và bỏ ảnh DLR khỏi danh sách nguồn vì DLR dùng CC BY-NC-ND; v4.5 đếm xoay vòng theo từng kênh, màu và font thumbnail theo bộ áo, hết credit vidIQ thì nhắn Sếp nâng gói).
+Bản v4.8. Sếp duyệt ngày 2026-12-05 (v4.8, 2026-12-06: mục 1 điểm 6 cho dùng lại cụm mở đầu phổ thông của tiếng Đức, phần ngoặt, con số, chi tiết phải là của mình, ví dụ E003, MrBeast duyệt; v4.7, 2026-12-06: thumbnail không có logo kênh, logo R chỉ ở trong video góc phải trên theo hiến pháp 4.10, MrBeast duyệt thay Sếp; v4.6 bỏ nhãn "Symbolbild" ở góc thumbnail từ E002, MrBeast chốt thay Sếp; v4.3 thêm khuôn K10; v4.4 bỏ chữ "KI-Illustration" trên thumbnail và bỏ ảnh DLR khỏi danh sách nguồn vì DLR dùng CC BY-NC-ND; v4.5 đếm xoay vòng theo từng kênh, màu và font thumbnail theo bộ áo, hết credit vidIQ thì nhắn Sếp nâng gói).
 
 **Đếm theo kênh** (v4.5, Sếp duyệt 2026-12-05): mọi luật xoay vòng ("2 tập trước", "tập ngay trước", "2 tập liền nhau", "mỗi 5 tập") và mọi mốc "10 tập đầu", "30 tập đầu" tính **riêng cho từng kênh (bộ áo, `docs/bo-ao.md`)**, theo **thứ tự chốt tiêu đề** (giai đoạn 1 của `dong-goi`; sổ `research/so-dong-goi.md` ghi ngay lúc đó). Riêng mốc "10 tập đầu" của việc sửa sau đăng (mục 2.3) tính theo **thứ tự đăng** của kênh đó. Đổi file này phải hỏi MrBeast (quyết thay Sếp từ 2026-12-05). **Tiêu đề từng video chờ Sếp duyệt qua MrBeast** trước khi chốt; thumbnail MrBeast quyết. Lịch sử QC ở `research/packaging-2026-12-04/qc-log.md`.
 
@@ -73,6 +73,11 @@ Nếu đề không đạt điều kiện nào thì đổi góc. Ví dụ kể Ne
      - **Mặt người dẫn + mũi tên** (Niklas, Lesch). Raumzeugen không có người dẫn nên loại nhóm này.
 6. **Chép công thức câu chữ của tiêu đề thắng ở kênh khác thì không thắng, ít nhất ở các kênh nhỏ trong mẫu** (đợt 2; có thể một phần do kênh còn yếu): "Die NASA schickte Bienen/Spinnen…" (NASA gửi ong/nhện…) của Mission Unendlichkeit được 672 và 1.027 view. "…2.000 Quallen…" (2.000 con sứa) của Kosmos Archiv được 632.
    - "Khuôn" ở đây nghĩa là công thức câu chữ. Cấu trúc chung (ví dụ "câu trích | tên") thì được dùng, nếu câu chữ là của mình.
+   - **Cụm mở đầu phổ thông** (v4.8, 2026-12-06, MrBeast duyệt): được dùng lại cụm mở đầu phổ thông của tiếng Đức, không đặc trưng riêng của một kênh nào, ví dụ "Das wichtigste Teleskop der Welt …" (kính thiên văn quan trọng nhất thế giới…), "Das mächtigste …" (… mạnh nhất). Điều kiện:
+     - Phần ngoặt, con số và chi tiết phải là của mình, lấy từ nghiên cứu của tập (`facts.md`).
+     - Không chép nguyên cả tiêu đề hay vế ngoặt của video mẫu.
+     - Khuôn câu đặc trưng của một kênh (ví dụ của Sternenakte, `docs/craft-playbook.md` A.1) và công thức đã cấm ở mục 2.1 vẫn không được dùng.
+     - Ví dụ hợp lệ (E003): mẫu „Das wichtigste Teleskop der Welt lief genau zwei Wochen“ (Mars Chroniken) → tiêu đề „Das wichtigste Teleskop der Welt war blind – wegen 2 Mikrometern“ (kính thiên văn quan trọng nhất thế giới bị mù, chỉ vì 2 micromet). Dùng lại cụm mở đầu; vế ngoặt "war blind – wegen 2 Mikrometern" và con số lỗi gương khoảng 2,2 µm là của tập; không lấy "lief genau zwei Wochen". Quy trình ở skill `dat-tieu-de`.
 7. **Lặp lại chính khuôn hoặc đề của mình thì view giảm dần**:
    - Apophis: 227k → 104k → 38k.
    - Pluto: 173k → 10k → 6k.

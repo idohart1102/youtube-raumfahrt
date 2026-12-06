@@ -6,7 +6,7 @@ description: Đặt và chọn tiêu đề video cho kênh Raumzeugen (và kênh
 # Đặt tiêu đề từ mẫu thắng thật (Sếp duyệt phương pháp 2026-12-06)
 Đây là **chỗ duy nhất** quy định cách đặt và chọn tiêu đề. `quet-song`, `dong-goi`, `san-xuat-tap`, `docs/pipeline.md` trỏ về đây. Cách cũ (tự nghĩ vài tiêu đề rồi chấm điểm) bỏ.
 
-Luật gốc vẫn là `docs/title-thumbnail-rules.md` (độ dài, từ cấm, khuôn K1-K10, xoay vòng, mục 1 điểm 6 về chép công thức). Skill mâu thuẫn với file luật thì **file luật thắng**; đổi file luật phải hỏi MrBeast.
+Luật gốc vẫn là `docs/title-thumbnail-rules.md` v4.8 (độ dài, từ cấm, khuôn K1-K10, xoay vòng, mục 1 điểm 6 về chép công thức và cụm mở đầu phổ thông). Skill mâu thuẫn với file luật thì **file luật thắng**; đổi file luật phải hỏi MrBeast.
 
 Vai: **Sonnet** chạy lệnh vidIQ (vidIQ chỉ nối vào Claude), **Opus** lọc mẫu, viết và chọn tiêu đề. Hết credit vidIQ ở bất kỳ bước nào: báo MrBeast nạp thêm, không tự bỏ qua.
 
@@ -41,7 +41,7 @@ Từ bảng mẫu, rút 3-5 **khung** (cấu trúc câu), không lấy nguyên c
 - Cú ngoặt sau gạch ngang: "[mệnh đề lớn] – [nguyên nhân nhỏ bất ngờ]".
 - Hé lộ nguyên nhân: "… verrät den wahren Grund", "Warum … wirklich …" (phải trả lời được bằng một câu trong `facts.md`).
 
-Ghi mỗi khung kèm video mẫu nó lấy từ đó. **Ranh giới chép** (file luật mục 1 điểm 6): dùng cấu trúc thì được, câu chữ phải là của mình; không trùng nguyên tiêu đề mẫu, không trùng phần lật/chi tiết của họ; không dùng khuôn câu đặc trưng của Sternenakte (`docs/craft-playbook.md` A.1 mục 7-8) hay các công thức file luật đã cấm.
+Ghi mỗi khung kèm video mẫu nó lấy từ đó. **Ranh giới chép** (file luật mục 1 điểm 6, v4.8 "Cụm mở đầu phổ thông"): được dùng lại cụm mở đầu phổ thông của tiếng Đức (vd "Das wichtigste Teleskop der Welt", "Das mächtigste …"); phần ngoặt, con số, chi tiết phải là của mình, lấy từ nghiên cứu của tập; không trùng nguyên tiêu đề mẫu, không trùng phần lật/chi tiết của họ; không dùng khuôn câu đặc trưng của Sternenakte (`docs/craft-playbook.md` A.1 mục 7-8) hay các công thức file luật đã cấm.
 
 ## 3. Viết 6-8 nháp (Opus)
 - Mỗi nháp gắn một khung ở bước 2 và một khuôn K của file luật (ghi "khuôn tiêu đề K…").
@@ -80,7 +80,7 @@ Sổ đóng gói `research/so-dong-goi.md` ghi như cũ (dòng "đang làm" khi 
 - Khung rút ra: so sánh nhất "Das wichtigste Teleskop der Welt" + chi tiết lật nhỏ, cụ thể.
 - Tiêu đề được duyệt: **„Das wichtigste Teleskop der Welt war blind – wegen 2 Mikrometern“** (Kính thiên văn quan trọng nhất thế giới bị mù, chỉ vì 2 micromet). vidIQ **88**, hơn tiêu đề cũ (**83**).
 - Độ chính xác: lỗi gương chính khoảng 2,2 µm (làm tròn "2 Mikrometer" đúng bậc); "blind" là cách nói cho ảnh mờ, kịch bản phải giải thích trong 60 giây đầu.
-- Phần lật ("war blind – wegen 2 Mikrometern") là của mình, không lấy chi tiết "zwei Wochen" của mẫu.
+- Phần lật ("war blind – wegen 2 Mikrometern") là của mình, không lấy chi tiết "zwei Wochen" của mẫu. Đây là ví dụ hợp lệ ghi trong file luật mục 1 điểm 6 (v4.8).
 - "Hubble" không có trong tiêu đề → đưa vào thumbnail, câu đầu mô tả, thẻ.
 
 ## Luật studio đi kèm

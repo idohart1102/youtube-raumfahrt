@@ -99,7 +99,7 @@
 ## Tài liệu
 - **Luật**:
   - `docs/channel-dna.md`: **hiến pháp kênh** (bản 5.1; 4.10 thêm logo R, 5.1 logo hiện liên tục). Căn cứ ở `research/niche-dna-2026-12-04/`.
-  - `docs/title-thumbnail-rules.md`: tiêu đề và thumbnail (v4.7, Sếp duyệt 2026-12-05; v4.6-v4.7 MrBeast chốt). Dữ liệu ở `research/packaging-2026-12-04/`.
+  - `docs/title-thumbnail-rules.md`: tiêu đề và thumbnail (v4.8, Sếp duyệt 2026-12-05; v4.6-v4.8 MrBeast chốt). Dữ liệu ở `research/packaging-2026-12-04/`.
   - `docs/card-rules.md`: thẻ trên hình.
 - **Tay nghề và hướng đề**:
   - `docs/craft-playbook.md`: sổ tay kịch bản, hình, âm thanh, đóng gói, vận hành, đo lường.

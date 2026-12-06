@@ -5,7 +5,7 @@ description: Đóng gói tập video Raumzeugen gồm góc kể, tiêu đề ti�
 
 # Đóng gói tập Raumzeugen
 
-Luật gốc nằm ở `docs/title-thumbnail-rules.md` (v4.7, Sếp duyệt 2026-12-05). Đọc file đó trước khi làm. Skill này chỉ là quy trình. Nếu skill mâu thuẫn với file luật thì **file luật thắng**. Đổi file luật phải hỏi MrBeast (người điều phối, quyết thay Sếp từ 2026-12-05).
+Luật gốc nằm ở `docs/title-thumbnail-rules.md` (v4.8, Sếp duyệt 2026-12-05). Đọc file đó trước khi làm. Skill này chỉ là quy trình. Nếu skill mâu thuẫn với file luật thì **file luật thắng**. Đổi file luật phải hỏi MrBeast (người điều phối, quyết thay Sếp từ 2026-12-05).
 
 Khuôn tiêu đề K1-K10 là khuôn trong file luật, khác với kiểu cấu trúc kịch bản K1-K4 ở `docs/craft-playbook.md` A.6. Khi ghi sổ, viết rõ "khuôn tiêu đề K…".
 
@@ -79,6 +79,6 @@ Công cụ:
 
 ## Không làm
 - Không chốt tiêu đề có con số chưa có trong `facts.md`.
-- Không chép công thức câu chữ của kênh khác, kể cả khi vidIQ cho thấy công thức đó đang thắng. Mượn **khung cấu trúc** của tiêu đề thắng thì được (file luật mục 1 điểm 6), câu chữ và chi tiết lật phải là của mình (`dat-tieu-de` mục 2).
+- Không chép công thức câu chữ của kênh khác, kể cả khi vidIQ cho thấy công thức đó đang thắng. Mượn **khung cấu trúc** hoặc cụm mở đầu phổ thông của tiêu đề thắng thì được (file luật mục 1 điểm 6, v4.8), câu chữ và chi tiết lật phải là của mình (`dat-tieu-de` mục 2).
 - Không dùng câu trích của biến cố có người chết làm móc.
 - Không đăng lại cùng một đề dưới tiêu đề gần giống.
