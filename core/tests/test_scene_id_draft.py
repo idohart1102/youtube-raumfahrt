@@ -88,6 +88,10 @@ def prep():
         shutil.copy(CLIP, ep / 'build' / 'public' / 'clips' / f"{c['id']}.mp4")
         rz.save_json(ep / 'build' / 'public' / 'clips' / f"{c['id']}.json",
                      {'hash': rz.sha(c['src'], c['in'], c['dur'], c.get('speed', 1.0))})
+    # như plan_lint.py + prep_assets.py ĐẠT đúng bản hiện tại (cổng ảnh ghép, sổ lỗi 79)
+    import sigs  # noqa: PLC0415
+    for g, by in (('plan-lint', 'plan_lint.py'), ('prep-assets', 'prep_assets.py')):
+        rz.gate_log(ep, g, 'ĐẠT', by, in_sha=sigs.current(ep, g))
 
 
 def h0s():

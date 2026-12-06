@@ -352,6 +352,9 @@ def current(ep: Path, gate: str):
         return _f(ep, 'promise.md')
     if gate == 'plan-lint':
         return _f(ep, 'build/episode.json', 'build/audio_plan.json', 'build/cuts.json', 'footage.yaml', 'images.yaml', 'oton.yaml')
+    if gate == 'prep-assets':  # sổ lỗi 79: chuẩn bị dựng ĐẠT cho đúng edl.json + build/ hiện tại
+        return _f(ep, 'build/episode.json', 'build/audio_plan.json', 'build/cuts.json', 'footage.yaml', 'images.yaml', 'oton.yaml',
+                  'edl.json', 'build/plan_src.json')
     if gate.startswith('chapter:'):
         ch = gate.split(':', 1)[1]
         if (rz.load_json(ep / CARRY_FILE, {}).get('carried') or {}).get(ch):  # sổ lỗi 63: chỉ khác mã bộ mẫu

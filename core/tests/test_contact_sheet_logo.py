@@ -16,6 +16,7 @@ os.environ['RZ_CORE_ANY'] = '1'
 import numpy as np  # noqa: E402
 from PIL import Image  # noqa: E402
 import rz, contact_sheet as cs  # noqa: E402,E401
+cs.preflight = lambda ep: []  # test logo: tập giả không chạy timeline/plan_lint/prep_assets (cổng ở test_sheet_preflight)
 
 OK, BAD = [], []
 
@@ -43,6 +44,7 @@ def mk(code, **st):
     Image.new('RGB', (1920, 1080), BG).save(pub / 'still.png')
     subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', f'color=c=0x1e3c5a:s=1920x1080:d=3:r=25',
                     '-pix_fmt', 'yuv420p', str(pub / 'clips' / 'c1.mp4')], check=True)
+    rz.save_json(pub / 'clips' / 'c1.json', {'hash': 'thu'})  # như prep_assets đã cắt (sổ lỗi 79: ảnh ghép đòi dấu cắt)
     scenes = [{'id': 's001', 'ch': 'c1', 'start': 0.0, 'end': 4.0, 'kind': 'still', 'src': 'still.png'},
               {'id': 's002', 'ch': 'c1', 'start': 4.0, 'end': 7.0, 'kind': 'clip', 'src': 'clips/c1.mp4'}]
     rz.save_json(ep / 'build' / 'episode.json', {'skin': 'raumzeugen', 'scenes': scenes, 'endscreen': {'start': 100.0}})

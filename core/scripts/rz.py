@@ -227,7 +227,7 @@ def allowed_by(gate: str):
     m = CFG['models']
     g = gate.split(':')[0]
     return {
-        'script-machine': ['script_check.py'], 'voice-machine': ['voice.py'], 'plan-lint': ['plan_lint.py'],
+        'script-machine': ['script_check.py'], 'voice-machine': ['voice.py'], 'plan-lint': ['plan_lint.py'], 'prep-assets': ['prep_assets.py'],
         'audio-master': ['mix_audio.py'], 'render-check': ['render.py'], 'meta': ['meta_check.py'],
         'script': [m['gemini_high']], 'voice': [m['gemini_high']], 'chapter': [m['gemini_high']], 'final': [m['gemini_high']],
         'facts': [m['gemini_med'], m['carbon']], 'promise': [m['gemini_med'], m['carbon']], 'package': [m['gemini_med'], m['carbon']],

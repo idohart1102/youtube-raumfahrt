@@ -10,6 +10,9 @@ Người phán là GPT 6.2 sol (gpt_review.py sheet). Duyệt ghi vào qa/sheet_
 cảnh đổi nội dung thì mất duyệt. Người dựng không tự ghi duyệt; ngoại lệ chỉ Opus ghi ở qa/asset_override.md.
 --stale chỉ lấy cảnh chưa duyệt ở bản hiện tại, trừ cảnh có ngoại lệ còn hiệu lực (h0 khớp). Id cảnh ổn định giữa các lần
 dựng lại kế hoạch (scene_ids.py, timeline.py): cảnh không đổi giữ id và h0, nên chỉ cảnh mới/đổi vào trang soi (sổ lỗi 74, 75).
+Sổ lỗi 79: từ chối (mã thoát khác 0) khi build/ không phải của edl.json hiện tại, plan_lint.py hoặc prep_assets.py chưa ĐẠT đúng
+bản hiện tại (so băm trong qa/gates.jsonl), cảnh thiếu media, hoặc có ô khung trống/lỗi; khi đó không ghi trang nào.
+Mỗi bước một lệnh: không nối contact_sheet/gpt_review sau prep_assets trong cùng lệnh.
 """
 import argparse
 import re
@@ -186,6 +189,105 @@ def grab(ep, s, n, illus=None, stamp=None):
     return out
 
 
+# ---------- chặn ảnh ghép thiếu khung (sổ lỗi 79, E005 2026-12-06) ----------
+# Lỗi: contact_sheet + gpt_review chạy nối trong cùng lệnh sau khi prep_assets từ chối → clip/ảnh chưa có, ô khung đỏ (khung lỗi)
+# hoặc trống, GPT chấm "cả ba khung nền đỏ, thiếu logo R" là SỬA và máy cộng lượt trượt cho cảnh (s014, s067, s177 lên trần).
+BLANK_RGB = (80, 0, 0)       # ô khung lỗi grab() vẽ khi không chụp được khung
+PAGE_BG = (18, 18, 22)       # nền trang: ô không có khung nào
+
+
+def build_src_problem(ep) -> str:
+    """'' nếu build/ dựng từ edl.json hiện tại (không phải nháp); ngược lại lý do (timeline.py ghi build/plan_src.json)."""
+    ps = rz.load_json(ep / 'build' / 'plan_src.json', None)
+    if not ps:
+        return ('build/ chưa ghi bản edl nguồn (build/plan_src.json, timeline.py bản cũ): chạy timeline.py <mã> trên edl chính, '
+                'rồi plan_lint.py, prep_assets.py')
+    if ps.get('draft'):
+        return (f"build/ đang là của edl NHÁP ({ps.get('plan')}): chạy timeline.py <mã> trên edl chính, rồi plan_lint.py, "
+                'prep_assets.py')
+    if ps.get('edl_sha') != rz.file_sha(ep / 'edl.json'):
+        return 'edl.json đã đổi sau lần timeline.py cuối: chạy timeline.py, plan_lint.py, prep_assets.py'
+    return ''
+
+
+def preflight(ep) -> list:
+    """Điều kiện chạy ảnh ghép và soi ảnh ghép: build/ là của edl.json hiện tại, plan_lint.py và prep_assets.py ĐẠT đúng bản
+    hiện tại (so băm trong qa/gates.jsonl). Trả danh sách lỗi (rỗng = được chạy)."""
+    import sigs  # noqa: PLC0415
+    errs = []
+    b = build_src_problem(ep)
+    if b:
+        errs.append(b)
+    for gate, tool in (('plan-lint', 'plan_lint.py'), ('prep-assets', 'prep_assets.py')):
+        ok, why = sigs.state(ep, gate)
+        if not ok:
+            errs.append(f'{tool} chưa ĐẠT ở bản edl hiện tại ({why}): chạy {tool} <mã> tới khi ĐẠT, mỗi bước một lệnh')
+    return errs
+
+
+def media_problems(ep, s) -> list:
+    """Media cảnh cần mà build/public chưa có (clip chưa cắt, ảnh chưa chép, lớp minh họa thiếu)."""
+    pub = ep / 'build' / 'public'
+    out = []
+    if s.get('kind') == 'clip':
+        if not (pub / str(s.get('src'))).exists():
+            out.append(f"thiếu clip {s.get('src')}")
+        elif not rz.load_json(pub / (str(s['src'])[:-4] + '.json'), {}).get('hash'):
+            out.append(f"clip {s.get('src')} chưa có dấu cắt (prep_assets.py chưa chạy xong)")
+    elif s.get('kind') in ('still', 'doc', 'ai'):
+        if not s.get('src') or not (pub / s['src']).exists():
+            out.append(f"thiếu ảnh {s.get('src')}")
+    elif s.get('kind') == 'sabaan':
+        items = (s.get('sabaan') or {}).get('items', [])
+        if not items:
+            out.append('sa bàn không có vật nào')
+        out += [f"thiếu ảnh sa bàn {i['src']}" for i in items if not (pub / i['src']).exists()]
+    il = s.get('illus') or {}
+    out += [f"thiếu lớp minh họa {ly['src']}" for ly in il.get('layers', []) + il.get('under', []) if not (pub / ly['src']).exists()]
+    return out
+
+
+def expected_frames(s) -> int:
+    """Số ô khung một hàng phải có (khớp grab())."""
+    k = s.get('kind')
+    if k == 'clip':
+        return 4 if s['end'] - s['start'] > 6 else 3
+    if k == 'sabaan':
+        return max(1, min(4, len((s.get('sabaan') or {}).get('items', []))))
+    if k == 'illus':
+        return 3
+    return 1
+
+
+def cell_blank(im, colors=(BLANK_RGB,), tol=12, frac=0.85) -> bool:
+    """Ô khung lỗi: ≥ frac điểm ảnh gần màu ô lỗi (logo R góc trên vẫn tính là trống). Ô thiếu hẳn (không dán) thì đếm theo số ô."""
+    im = im.convert('RGB')
+    if im.width > 96:
+        im = im.resize((96, max(1, round(96 * im.height / im.width))))
+    px = list(im.getdata())
+    for c in colors:
+        near = sum(1 for p in px if all(abs(p[j] - c[j]) <= tol for j in range(3)))
+        if near >= frac * len(px):
+            return True
+    return False
+
+
+def page_blanks(page_img, man: dict, ids) -> dict:
+    """Soi lại trang đã dựng: {id: [ô trống]} cho các cảnh có vị trí hàng trong manifest (contact_sheet bản sổ lỗi 79)."""
+    out = {}
+    for sid in ids:
+        v = man.get(sid) or {}
+        if 'row' not in v:
+            continue
+        y = 8 + v['row'] * (TH + 14)
+        bad = [k for k in range(int(v.get('n') or 1))
+               if cell_blank(page_img.crop((LEFT + k * (TW + 8), y, LEFT + k * (TW + 8) + TW, y + TH)), (BLANK_RGB, PAGE_BG), tol=4,
+                             frac=0.97)]
+        if bad:
+            out[sid] = bad
+    return out
+
+
 def tail_black(epi) -> set:
     """Cảnh màn đen chạm vùng màn hình nguồn/màn hình kết cuối tập (trống theo thiết kế, hiến pháp Điều 7a): không gửi soi,
     không tính lượt trượt (sổ lỗi 49). So theo điểm KẾT của cảnh: khi bỏ màn QUELLEN, màn đen bắt đầu sau lời cuối, có thể trước
@@ -202,6 +304,9 @@ def main():
     a = ap.parse_args()
     ep = rz.episode_dir(a.episode)
     rz.guard(ep)
+    pre = preflight(ep)  # sổ lỗi 79: không dựng ảnh ghép trên build chưa chuẩn bị xong
+    if pre:
+        raise SystemExit('KHÔNG dựng ảnh ghép:\n- ' + '\n- '.join(pre))
     epi = rz.load_json(ep / 'build' / 'episode.json')
     tl = rz.load_json(ep / 'build' / 'timeline.json')
     ctx = {c['id']: c for c in tl['scenes_ctx']}
@@ -220,18 +325,20 @@ def main():
     # màn đen cuối tập (vùng màn hình nguồn/kết theo thiết kế) không gửi soi (sổ lỗi 49)
     tb = tail_black(epi)
     scenes = [s for s in scenes if s['id'] not in tb]
+    miss = {s['id']: m for s in scenes for m in [media_problems(ep, s)] if m}
+    if miss:
+        raise SystemExit(f'KHÔNG dựng ảnh ghép: {len(miss)} cảnh thiếu media (chạy prep_assets.py tới khi ĐẠT):\n- '
+                         + '\n- '.join(f"{k}: {'; '.join(v)}" for k, v in list(miss.items())[:30]))
     ill = illus_stills(ep, [s for s in scenes if s['kind'] == 'illus'],
                        lambda s: [0.3, (s['end'] - s['start']) / 2, max(0.3, s['end'] - s['start'] - 0.3)])
     sd = ep / 'qa' / 'sheet'
     sd.mkdir(parents=True, exist_ok=True)
-    if not only:
-        for p in sd.glob('page_*.jpg'):
-            p.unlink()
     man = rz.load_json(sd / 'manifest.json', {}) if only else {}
     stamp = logo_stamp(ep, epi)
     f = ImageFont.truetype(str(FONT), 17)
     fb = ImageFont.truetype(str(FONTB), 19)
     start_page = max([v['page'] for v in man.values()], default=0) + 1
+    blanks, pages_out = {}, []
     for pi in range(0, len(scenes), ROWS):
         chunk = scenes[pi:pi + ROWS]
         page = Image.new('RGB', (LEFT + 4 * (TW + 8) + 8, ROWS * (TH + 14) + 10), (18, 18, 22))
@@ -257,11 +364,25 @@ def main():
             d.multiline_text((10, y + 26), '\n'.join(wrapped), font=f,
                              fill=(233, 238, 245), spacing=3)
             n = 4 if s['kind'] == 'clip' and s['end'] - s['start'] > 6 else 3
-            for k, im in enumerate(grab(ep, s, n, ill, stamp)[:4]):
+            ims = grab(ep, s, n, ill, stamp)[:4]
+            want = expected_frames(s)
+            bad = [k for k, im in enumerate(ims) if cell_blank(im)] + list(range(len(ims), want))
+            if bad:
+                blanks[s['id']] = bad
+            for k, im in enumerate(ims):
                 page.paste(im, (LEFT + k * (TW + 8), y))
-            man[s['id']] = {'page': pno, 'h0': scene_h0(ep, s, c)}
-        page.save(sd / f'page_{pno:02d}.jpg', quality=86)
+            man[s['id']] = {'page': pno, 'h0': scene_h0(ep, s, c), 'row': r, 'n': want}
+        pages_out.append((pno, page))
         new_pages.append(pno)
+    if blanks:  # không ghi trang nào: trang có khung trống không được gửi GPT (sổ lỗi 79)
+        raise SystemExit(f'KHÔNG ghi ảnh ghép: {len(blanks)} cảnh có khung trống/lỗi ('
+                         + ', '.join(f'{k} ô {v}' for k, v in list(blanks.items())[:30])
+                         + '). Kiểm media của cảnh (prep_assets.py, chụp minh họa render_chunks) rồi dựng lại.')
+    if not only:
+        for p in sd.glob('page_*.jpg'):
+            p.unlink()
+    for pno, page in pages_out:
+        page.save(sd / f'page_{pno:02d}.jpg', quality=86)
     keep = {s['id'] for s in epi['scenes']}
     man = {k: v for k, v in man.items() if k in keep}  # bỏ cảnh đã xóa khỏi kế hoạch (sổ lỗi 48)
     rz.save_json(sd / 'manifest.json', man)

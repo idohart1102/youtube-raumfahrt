@@ -476,6 +476,9 @@ def main():
     rz.save_json(b / 'episode.json', episode)
     rz.save_json(b / 'audio_plan.json', audio_plan)
     rz.save_json(b / 'cuts.json', cuts)
+    # build/ này dựng từ bản edl nào (sổ lỗi 79): contact_sheet/gpt_review sheet từ chối build nháp hoặc edl.json đã đổi sau đó
+    rz.save_json(b / 'plan_src.json', {'edl_sha': rz.file_sha(plan_path), 'draft': bool(a.draft),
+                                       'plan': plan_path.name, 'ts': rz.now()})
     (ep / 'goi-dang').mkdir(exist_ok=True)
     (ep / 'goi-dang' / 'de.srt').write_text(make_srt(tl), encoding='utf-8')
     chap_txt = '\n'.join(f"{mmss(0 if i == 0 else c['start'])} {c['title'] or 'Prolog'}" for i, c in enumerate(chs))
