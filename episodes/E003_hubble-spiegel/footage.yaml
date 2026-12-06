@@ -285,7 +285,7 @@ F29:
     of NASA"): tư liệu bên thứ ba, giấy phép không rõ dù đăng trên NASA SVS; thay bằng F06 (bệ phóng 1990) và F23/F24'
   deleted: '2026-12-06'
 F30:
-  file: media/raw/F30-Pillars-of-Creation-1995.jpg
+  file: media/raw/F30c-Pillars-of-Creation-1995-cropped.jpg
   title: Pillars of Creation 1995
   archive: NASA Image and Video Library
   url: http://images-assets.nasa.gov/image/9514774/9514774~orig.jpg
@@ -295,8 +295,10 @@ F30:
   year: 1995
   kind: image
   death_audio: false
+  file_orig: media/raw/F30-Pillars-of-Creation-1995.jpg
+  note: 'bearbeitet: Bildunterschrift und Credit-Zeile abgeschnitten (luật cứng 14)'
 F31:
-  file: media/raw/F31-Hubble-Deep-Field-1995.jpg
+  file: media/raw/F31c-Hubble-Deep-Field-1995-cropped.jpg
   title: Hubble Deep Field 1995
   archive: NASA Image and Video Library
   url: http://images-assets.nasa.gov/image/9601396/9601396~orig.jpg
@@ -306,6 +308,8 @@ F31:
   year: 1995
   kind: image
   death_audio: false
+  file_orig: media/raw/F31-Hubble-Deep-Field-1995.jpg
+  note: 'bearbeitet: Bildunterschrift und Credit-Zeile abgeschnitten (luật cứng 14)'
 F32:
   file: media/raw/F32-STS-125-Feustel-moves-COSTAR.jpg
   title: STS-125 Feustel moves COSTAR

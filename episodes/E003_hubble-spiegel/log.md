@@ -333,3 +333,5 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T18:08:52 dọn media bị loại [clip-bo] build/public/clips/s061.mp4 (2.3 MB): cảnh s061 không còn trong kế hoạch
 - 2026-12-06T18:08:52 prune.py: đã dọn 10 file, giải phóng 0.02 GB
 - 2026-12-06T19:40 Pha 2 lượt 3: thêm F40 (USIA 1983) và F41 (VOA Science World 1990, có cảnh gương chính trong phòng sạch), đoạn chế giễu ch03_1 thay 2 cảnh trượt 2 lượt bằng minh họa (thẻ trích 'Techno-Truthahn', khung Hubble/Titanic/Hindenburg) theo bảng soạn sẵn anh-ghep; các cảnh trượt lượt trước chỉ vì ảnh ghép thiếu logo được soi thêm 1 lượt (MrBeast duyệt, sổ lỗi 70). plan_lint ĐẠT: video 79,3% cả tập, 76% 0-6 phút, ≥70% các đoạn sau.
+- 2026-12-06T18:31:08 prep_assets --fix-edges: dời điểm vào 1 clip có khung hỏng ở hai đầu (p129 96.75→96.62)
+- 2026-12-06T18:41:42 gỡ cờ dừng (thêm 1 lượt cho sheet): MrBeast quyết 2026-12-06: sửa 21 cảnh còn lại ở lượt cuối; cảnh đã trượt 2 lượt được đổi sang tư liệu đúng chủ thể hơn có khai stand_in (giữ sàn 75%); lượt sau vẫn trượt thì bỏ cảnh, kéo cảnh kề
