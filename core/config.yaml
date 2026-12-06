@@ -32,6 +32,31 @@ v3:            # luồng v3 (docs/decisions.md 2026-12-06; research/pipeline-v3-
   # mẫu chữ credit cấm trên hình (luật cứng 14). Tên tổ chức đứng riêng chỉ lỗi khi cả dòng chỉ là tên tổ chức.
   credit_orgs: [NASA, NARA, ESA, JAXA, Roskosmos, Bundesarchiv, 'U.S. Air Force', USAF, 'U.S. Navy', 'National Archives', AEC, DOE, 'Wikimedia', 'Wikimedia Commons', 'archive.org', 'Getty', 'AP', 'Reuters', 'NASA SVS', 'JSC', 'KSC', 'MSFC']
 
+# luồng v4 (research/pipeline-v4-proposal.md, Fable 5.2 vòng 2 DUYỆT 82/100; docs/pipeline.md mục 11). Áp đầy đủ từ tập này;
+# E003-E005 chỉ nhận phần máy khi MrBeast cho status.py upgrade-core (luật cứng 16).
+v4:
+  from: 6
+  heavy:                      # hàng đợi việc nặng toàn máy (heavy.py, rz.heavy_slot): render, Whisper, nén nguồn, chụp minh họa
+    ram_free_min_gb: 2.5      # RAM trống (gồm bộ nhớ lấy lại được) tối thiểu trước khi bắt đầu
+    swap_max_gb: 4.0
+    disk_free_min_gb: 20
+    wait_max_min: 60          # chờ quá thì vẫn chạy, in cảnh báo (không treo tập)
+    poll_s: 15
+  render_concurrency:         # luồng Remotion; không vào mã băm cảnh. Máy 16 GB: 3 ban ngày; ban đêm 4 (RAM đã tính ở đề xuất mục 3.2)
+    day: 3
+    night: 4
+    night_hours: [0, 7]
+  thumb_source_block: true    # signoff chặn khi nguồn ảnh nền thumbnail đã trình không còn trong edl.json (V5)
+  retired:                    # chữ của luật đã thay, doctor.py báo nếu còn sót trong AGENTS.md, docs/, skill (dòng ghi rõ "thay"/"luật cũ" được bỏ qua)
+    - {pat: 'giây 3-5|giây 3–5|giây 3,0-5,0', note: 'nhịp mở cũ; nay lần chuyển cảnh đầu trong giây 5-8'}
+    - {pat: 'không cảnh dưới 3 (s|giây)|cảnh dưới 3 giây', note: 'luật cũ cấm cảnh dưới 3 s; nay cấm dưới 1 s'}
+    - {pat: 'khoảng 80% video|đủ khoảng 80%', note: 'sàn tư liệu cũ 80%; nay 75%'}
+    - {pat: 'vẫn đòi câu cũ', note: 'script_check từ E002 cấm câu báo AI, không đòi'}
+    - {pat: 'màn hình nguồn cuối video', note: 'không màn hình QUELLEN (luật cứng 14)'}
+    - {pat: 'Neon Med sửa gộp|Pha 2 \(Neon Med', note: 'Pha 2 do Opus (builder-p2 không dùng)'}
+    - {pat: 'cửa sổ sửa code', note: 'thay bằng core_ver theo tập (luật cứng 16)'}
+    - {pat: 'nhắm khoảng 1 tập/ngày|để đạt khoảng 1 tập/ngày|sản lượng khoảng 1 tập/ngày', note: 'mục tiêu Sếp đặt 2026-12-06: tối thiểu 2 tập/ngày (kèm điều kiện phần cứng)'}
+
 # nhịp cảnh (Sếp chốt 2026-12-06, thay min_scene 3 s và hook_cut 3-5 s của v3), áp từ E002 bản dựng lại. Kèm theo từ E002:
 # sa bàn/minh họa có chiều sâu trước 2:00 (v3.depth_*) và bỏ màn hình QUELLEN. E001 giữ luật cũ (cảnh dưới 1,5 s, short_ok).
 pace:

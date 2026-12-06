@@ -1,6 +1,6 @@
 ---
 name: giao-kho
-description: Bước 6d của Raumzeugen - đưa tập đã được Opus chốt lên kho Drive (Youtube/10 Raumfahrt (Raumzeugen)/Kho), đối chiếu dung lượng, ghi docs/kho.md và chỉ mục tư liệu đã dùng, hẹn xóa media trên máy sau 12 giờ. Dùng ngay sau status.py signoff; chạy bằng GPT 6.2 sol Low hoặc máy.
+description: Bước 6d của Raumzeugen - đưa tập đã được Opus chốt lên kho Drive (Youtube/10 Raumfahrt (Raumzeugen)/Kho), đối chiếu dung lượng, ghi docs/kho.md và chỉ mục tư liệu đã dùng, hẹn xóa media trên máy sau 12 giờ. Dùng ngay sau status.py signoff; luồng v4: Sonnet 5.5 chạy (hoặc máy).
 ---
 
 # Giao kho

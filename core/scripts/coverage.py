@@ -3,6 +3,7 @@
   .venv/bin/python core/scripts/coverage.py E003 --init      # tạo coverage.md từ kịch bản (mỗi đoạn lời một dòng) để Opus điền
   .venv/bin/python core/scripts/coverage.py E003             # máy kiểm bảng (cổng coverage-machine)
   .venv/bin/python core/scripts/coverage.py E003 --review    # GPT 6.2 sol soi khung hình của từng dòng (cổng coverage)
+  .venv/bin/python core/scripts/coverage.py E003 --review --full   # luồng v4: lượt sau mặc định chỉ soi dòng mới/đổi; --full soi lại cả bảng
 
 Bảng (coverage.md), mỗi đoạn lời (id như ch03_2) một dòng:
   | Đoạn | Lời (đầu đoạn) | Tư liệu | Loại | Ghi chú |
@@ -219,21 +220,31 @@ SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['rows'],
     'properties': {'img': {'type': 'integer'}, 'verdict': {'type': 'string', 'enum': ['ĐÚNG', 'ĐỨNG THAY', 'SAI']}, 'note': {'type': 'string'}}}}}}
 
 
-def review(ep, ss, rows):
+def review(ep, ss, rows, full=False):
+    """Luồng v4 (V9): chấm có phạm vi. Kết quả lưu theo dòng (đoạn, mốc, loại, mã băm lời) ở qa/coverage_cache.json; lượt sau chỉ
+    gửi GPT dòng mới hoặc đã đổi. Dòng không đổi giữ kết luận cũ, KỂ CẢ SAI: không chấm lại cùng bản để chọn kết quả (sổ lỗi 28).
+    full=True (--full) soi lại cả bảng."""
     import gpt_review  # noqa: PLC0415
     foot = rz.load_yaml(ep / 'footage.yaml')
     run = ep / 'qa' / 'runs' / f'coverage_{rz.now().replace(":", "")}'
     run.mkdir(parents=True, exist_ok=True)
-    items = []
+    cache_p = ep / 'qa' / 'coverage_cache.json'
+    cache = {} if full else rz.load_json(cache_p, {})
+    items, results = [], []
     for i, text in ss:
         r = rows.get(i)
         if not r or r['kind'] in ('thiếu', 'minh họa'):
             continue
         for k, ref in enumerate(x for x in refs_of(r['refs']) if x['key'] in foot):
+            key = f"{i}|{ref['raw']}|{r['kind']}|{rz.sha(text)}"
+            if key in cache:
+                c = cache[key]
+                results.append({'seg': i, 'ref': ref['raw'], 'decl': r['kind'], 'verdict': c['verdict'], 'note': '(giữ từ lượt trước) ' + c['note']})
+                continue
             p = run / f'{i}_{k}.jpg'
             if frames_strip(ep, foot, ref, p):
                 items.append((i, text, r, ref, p))
-    results = []
+    kept = len(results)
     ent = entities(ep) if rz.v3(ep) else {}
     PAGE = 8
     for n in range(0, len(items), PAGE):
@@ -259,17 +270,19 @@ def review(ep, ss, rows):
         for r in res:
             k = int(r.get('img', 0)) - 1
             if 0 <= k < len(page):
-                i, _, decl, ref, _ = page[k]
+                i, text, decl, ref, _ = page[k]
                 results.append({'seg': i, 'ref': ref['raw'], 'decl': decl['kind'], 'verdict': r['verdict'], 'note': r['note']})
+                cache[f"{i}|{ref['raw']}|{decl['kind']}|{rz.sha(text)}"] = {'verdict': r['verdict'], 'note': r['note']}
+    rz.save_json(cache_p, cache)
     bad = [r for r in results if r['verdict'] == 'SAI']
     out = ep / 'qa' / 'coverage_review.md'
-    miss = len(items) - len(results)
+    miss = len(items) - (len(results) - kept)
     out.write_text('# GPT 6.2 sol soi bảng phủ tư liệu\n\n| Đoạn | Mốc | Người lập khai | Kết luận | Ghi chú |\n|---|---|---|---|---|\n'
                    + ''.join(f"| {r['seg']} | {r['ref']} | {r['decl']} | {r['verdict']} | {r['note']} |\n" for r in results)
                    + (f'\n{miss} mốc không có kết quả (chấm lại sau khi sửa bảng).\n' if miss else ''), encoding='utf-8')
     ok = not bad and results and not miss
     rz.gate_log(ep, 'coverage', 'ĐẠT' if ok else 'KHÔNG ĐẠT', rz.CFG['models']['gpt_review'], out,
-                note=f'{len(results)} mốc, {len(bad)} SAI', in_sha=sigs.current(ep, 'coverage'))
+                note=f'{len(results)} mốc ({kept} giữ từ lượt trước), {len(bad)} SAI', in_sha=sigs.current(ep, 'coverage'))
     import shutil  # noqa: PLC0415  ảnh khung tạm gửi người chấm: xóa ngay sau lượt chấm (luật cứng 13), báo cáo đã lưu
     shutil.rmtree(run, ignore_errors=True)
     print(f'coverage: {"ĐẠT" if ok else "KHÔNG ĐẠT"} ({len(results)} mốc, {len(bad)} SAI) → {out}')
@@ -280,6 +293,7 @@ def main():
     ap.add_argument('episode')
     ap.add_argument('--init', action='store_true')
     ap.add_argument('--review', action='store_true')
+    ap.add_argument('--full', action='store_true', help='--review soi lại cả bảng, bỏ kết quả giữ từ lượt trước (luồng v4)')
     a = ap.parse_args()
     ep = rz.episode_dir(a.episode)
     rz.guard(ep)
@@ -298,7 +312,7 @@ def main():
     if E:
         raise SystemExit(1)
     if a.review:
-        review(ep, ss, rows)
+        review(ep, ss, rows, full=a.full)
 
 
 if __name__ == '__main__':

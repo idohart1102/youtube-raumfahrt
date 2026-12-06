@@ -61,6 +61,15 @@ muc:
     lam: ghi rule_change trong log.md; chấm lại cổng bị ảnh hưởng, cộng 1 lượt cho cổng đó, không tính vào trần
     them: 1
     toi_da: 2
+  phu-khong-tu-lieu-hop-phap:
+    cong: coverage
+    dieu_kien: cổng bảng phủ (GPT) còn dòng SAI vì câu khẳng định cụ thể (nơi/người/sự việc có tên riêng) không có tư liệu hợp pháp
+      (vd E003 ch03_1 phim/TV chế giễu Hubble 1990 có bản quyền)
+    lam: lối thoát cố định (luồng v4, V10; MrBeast duyệt 2026-12-06) — đổi dòng đó sang loại "minh họa" (4 cách, ghi illus_method,
+      illus_reason) hoặc viết lại câu cho khỏi khẳng định điều không có hình; chạy lại coverage.py --review (chỉ soi dòng đổi).
+      Ngoại lệ Opus (status.py override --gate coverage) chỉ khi cả hai cách không được, ghi rõ vì sao; không thêm lượt cho Neon High
+    them: 0
+    toi_da: 3
 hoi_mrbeast:
   - "quá trần gỡ cờ/ngoại lệ cả tập (core/config.yaml v3.unflag_max): tập có vấn đề, ghi sổ lỗi"
   - cùng một lỗi nặng còn nguyên sau 2 lượt đã sửa (người chấm và người dựng hiểu khác nhau)

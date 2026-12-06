@@ -1,5 +1,5 @@
 # Quy tắc thẻ trên hình
-Sếp duyệt ngày 2026-12-03. Sửa ngày 2026-12-04 (Sếp duyệt): ngân sách theo nhóm độ dài 15-30 phút, mật độ theo chương, nhãn ảnh AI theo hiến pháp 4.5, font nhãn IBM Plex. Sửa ngày 2026-12-05 (Sếp duyệt): mã màu theo bộ áo của kênh, nghĩa của màu giữ chung. Sửa ngày 2026-12-05 (Sếp chốt): từ E002 bỏ nhãn "KI-Illustration", không nhãn nào báo AI trên hình; bỏ cả nhãn "Symbolbild". Sửa ngày 2026-12-06 (MrBeast ghi theo quyết định Sếp, từ E003): chữ trong minh họa không tính ngân sách thẻ (tối đa 4 nhãn, 8 chữ mỗi khối); không chữ nguồn, credit, giấy phép trên hình; bỏ màn hình ghi nguồn.
+Sếp duyệt ngày 2026-12-03. Sửa ngày 2026-12-04 (Sếp duyệt): ngân sách theo nhóm độ dài 15-30 phút, mật độ theo chương, nhãn ảnh AI theo hiến pháp 4.5, font nhãn IBM Plex. Sửa ngày 2026-12-05 (Sếp duyệt): mã màu theo bộ áo của kênh, nghĩa của màu giữ chung. Sửa ngày 2026-12-05 (Sếp chốt): từ E002 bỏ nhãn "KI-Illustration", không nhãn nào báo AI trên hình; bỏ cả nhãn "Symbolbild". Sửa ngày 2026-12-06 (MrBeast ghi theo quyết định Sếp, từ E003): chữ trong minh họa không tính ngân sách thẻ (tối đa 4 nhãn, 8 chữ mỗi khối); không chữ nguồn, credit, giấy phép trên hình; bỏ màn hình ghi nguồn. Sửa ngày 2026-12-06 (Sếp chốt, hiệu lực ngay): tên chương trên hình chỉ ghi tên chương, không chữ "KAPITEL" và không số chương.
 
 Mặc định là **không đặt thẻ**. Một chi tiết phải tự giành được chỗ trên màn hình. Ghi nguồn không tính là thẻ (xem mục 5).
 
@@ -19,6 +19,7 @@ Mặc định là **không đặt thẻ**. Một chi tiết phải tự giành �
    - Video 15-20 phút: tối đa khoảng 13 thẻ.
    - Video trên 20 đến 30 phút: tối đa khoảng 18 thẻ.
    - Video ngắn hơn (bản thử, clip): tối đa khoảng 1 thẻ mỗi phút.
+   - **Tên chương trên hình** (Sếp chốt 2026-12-06, hiệu lực ngay): chỉ ghi tên chương (nội dung chương), kiểu phim tài liệu; không chữ "KAPITEL"/"Kapitel", không số chương ("1.", "Teil 2", "II."). Danh sách chương trong mô tả YouTube giữ nguyên. `plan_lint` bắt tên chương mở bằng Kapitel/số.
    - **Không tính vào ngân sách**: tên chương, nhãn "Symbolbild" và "KI-Illustration" (chỉ E001), nhãn thời điểm trên ảnh tư liệu, phụ đề tiếng gốc, chữ trong cảnh minh họa (từ E003; tối đa 4 nhãn và 8 chữ mỗi khối, vẫn không chép lời đọc), logo kênh.
 2. **Mật độ theo phần của câu chuyện.** Câu chuyện có 5 hồi: mở đầu, chuẩn bị, cao trào, cú lật, kết.
    - Video 15-30 phút: mỗi chương tối đa 2 thẻ.

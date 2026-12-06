@@ -126,6 +126,8 @@ def main():
             need_img.add(s['src'])
         for it in (s.get('sabaan') or {}).get('items', []):
             need_img.add(it['src'])
+        for ly in (s.get('illus') or {}).get('layers', []):  # lớp ảnh của cảnh minh họa (cách b/c), E002 dựng lại 2026-12-06
+            need_img.add(ly['src'])
     for rel in sorted(need_img):
         name = Path(rel).stem
         if name in imgs:

@@ -26,16 +26,17 @@ Bộ mẫu: `core/remotion/` (bộ áo theo kênh, `docs/bo-ao.md`). Hợp đồ
    - Máy soi 0,6 giây đầu và cuối mỗi clip (khung trắng, mối nối, khung đen, out nét): mục "Hai đầu clip" trong `qa/asset_flags.md`. `prep_assets.py <mã> --fix-edges` tự dời điểm vào trong `edl.json` (ghi log.md), rồi chạy lại `timeline.py`, `plan_lint.py`, `prep_assets.py`. Làm trước khi gửi ảnh ghép cho GPT.
 6. `contact_sheet.py <mã>`, rồi `gpt_review.py sheet <mã>` (**lớp chặn 2**, GPT 6.2 sol). Cảnh ĐẠT tự vào `qa/sheet_ok.json`.
 
-## Pha 2 (Neon Med, tối đa 2 vòng ảnh ghép)
-7. `gemini_run.py --role builder-p2 <mã>`: ra `qa/edl_p2.json`. Điều phối xem, chép đè `edl.json`, rồi chạy lại `timeline.py`, `plan_lint.py`, `prep_assets.py`.
+## Pha 2 (Opus, tối đa 2 vòng ảnh ghép)
+7. Opus đọc `qa/sheet_review.md` (phiếu gốc của GPT) và sửa gộp `edl.json` một lượt cho mọi cảnh trượt, rồi chạy lại `timeline.py`, `plan_lint.py`, `prep_assets.py`. (Vai `builder-p2` của Neon Med còn trong máy nhưng luồng v4 không dùng: E001-E002 có 0 lượt, thực tế Opus sửa.)
    - Dựng lại ảnh ghép cho mọi cảnh chưa duyệt ở bản hiện tại (gồm cả cảnh kề bị đổi độ dài): `contact_sheet.py <mã> --stale`, rồi `gpt_review.py sheet <mã>`. Script tự chấm đúng các trang mới; trang đã chấm đủ thì không chấm lại.
    - Trần tính theo từng cảnh: một cảnh trượt 2 lượt thì máy đặt `can_sep`.
-   - Sửa code chung hoặc thiết kế lại cảnh thì leo thang lên Opus.
    - Ảnh nghi bị chấm nhầm: Opus ghi `qa/asset_override.md` (cảnh, h0, lý do).
 
 ## Âm thanh và nháp theo chương
 8. `mix_audio.py <mã>`: trộn liền cả tập, master -14 LUFS. Nhạc lấy từ thư viện nhạc (`docs/music-library.md`) hoặc `media/music/`.
-9. `render.py <mã> --chapter chNN` (hoặc `--chapters`): render cảnh còn thiếu hoặc đã đổi, ra `qa/chapters/chNN.mp4`.
+9. `render.py <mã> --chapter chNN` (hoặc `--chapters`): render cảnh còn thiếu hoặc đã đổi, ra `qa/chapters/chNN.mp4`. Render tự xếp vào hàng đợi việc nặng toàn máy (luồng v4; tập trên `core_ver` cũ: chỉ khi MrBeast cho, bọc bằng `heavy.py run --what render --ep <mã> -- <lệnh>`).
+   - **Vòng chương do Sonnet 5.5 chạy** (luồng v4, phiên 7): render chương, gửi chấm, ghi `qa/fixlist_chNN.md` là **mục lục trỏ tới dòng của phiếu chấm gốc** (`qa/qc-chapter_chNN_vN.md`), không chép lại, không tóm tắt mức lỗi. Sonnet không sửa cảnh, không ghi ngoại lệ, không gỡ cờ. Opus sửa cảnh theo phiếu gốc.
+   - **Chấm song song**: chương nào render xong thì gửi chấm ngay, tối đa 3 lượt Neon High cùng lúc (mỗi lượt một tiến trình `gemini_run.py`). Chỉ tập có khóa ghi theo tập (`core_ver` từ luồng v4); tập cũ chấm tuần tự.
 10. **Lớp chặn 3**: `gemini_run.py --role qc-chapter <mã> --chapter chNN` (Neon High; lượt đầu ≥ 85 điểm, 0 lỗi nặng; tối đa 2 vòng sửa mỗi chương).
     - Sửa cảnh (cảnh thay mới qua lại ảnh ghép GPT trước khi render), render lại riêng chương đó, chấm lại.
     - **Chấm lại có phạm vi** (bộ máy bản 5, tự động khi chương đã có lượt KHÔNG ĐẠT): người chấm nhận báo cáo lượt trước, danh sách cảnh đã đổi theo mã băm và `qa/lexicon_ok.md`; báo lỗi cũ còn hay hết, lỗi ở cảnh đổi và mọi lỗi nặng mới; lỗi nhẹ mới ở cảnh không đổi ghi "nhẹ-hoãn". ĐẠT khi 0 lỗi nặng, điểm ≥ sàn 80 (máy siết về 85 khi tập luồng mới gần nhất có bản cuối lượt 1 dưới 85) và nhẹ-hoãn ≤ 3. `--full` để ép chấm toàn chương. Ghi lỗi nhẹ-hoãn vào `docs/error-log.md` nếu lặp lại.

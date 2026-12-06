@@ -90,10 +90,12 @@ Sau bảng, rút ra hai danh sách:
   - **Phương án 1** = bản MrBeast khuyên: tốt nhất theo điểm vidIQ và bước 5.
   - **Phương án 2** = bản thay thế **khác hướng rõ**: khác chủ thể (vật ↔ người ↔ dữ liệu), bố cục (biến thể A/B/C) hoặc cảm xúc (vd căng thẳng ↔ cô độc). Chỉ đổi màu, chữ, cỡ, vị trí chữ thì **không** tính; làm lại.
   - Cả 2 chọn trong biến thể A/B/C hợp đề và **khác biến thể tập ngay trước** cùng kênh (luật 3.4: Sếp chọn bản nào cũng phải đúng xoay vòng). Mỗi phương án ghi nguyên lý nào mượn từ mẫu nào.
+  - **Chạy song song (luồng v4, V5b, không đổi luật 3.4)**: "tập ngay trước" = tập chốt tiêu đề ngay trước (trong một lô: thứ tự phiếu lô). Tập trước chưa có lựa chọn của Sếp thì cả 2 phương án tránh **mọi** biến thể tập trước đã trình (tập trước trình 2 biến thể thì tập này dùng biến thể còn lại, 2 phương án khác nhau ở chủ thể hoặc cảm xúc). Ghi giữ chỗ biến thể vào `research/so-dong-goi.md` ngay khi bắt đầu; đổi biến thể thì ghi lại trước khi dựng.
 - **Ảnh**: ưu tiên đúng khung hình / ảnh tư liệu thật đã dùng trong video, có giấy phép trong bảng nguồn, theo thứ tự luật 3.2 (phạm vi công cộng NASA → CC0 → CC BY → CC BY-SA khi hết cách). Ảnh AI chỉ khi đã tìm mà không có ảnh thật (mục 5, điểm 4).
 - **Chữ**: ≤ 4 từ hoặc một cặp tương phản; không lặp chữ tiêu đề (`check_title.py "<tiêu đề>" --thumb "<chữ>"`); con số khớp `facts.md` và tiêu đề. Tên neo vắng khỏi tiêu đề thì chữ hoặc chủ thể thumbnail phải nhận ra được nó (`dat-tieu-de` mục 6). Mỗi chữ trên thumbnail luôn kèm **nghĩa tiếng Việt** trong phiếu.
 - **Dựng** bằng `python3`/`uv run --with pillow python .claude/skills/dong-goi/scripts/render_thumb.py <spec>.json` (bố cục A/B/C, font và màu theo bộ áo, nhãn thời điểm IBM Plex Mono). File nháp để ở **`episodes/<mã>/goi-dang/thumb-nhap/`**, không để ở `goi-dang/thumb/` (thư mục đó chỉ chứa bản chốt, `status.py vidiq`/`signoff` đọc nó).
 - Gđ 1 (trước khi viết kịch bản) chỉ cần **ý** phương án (bố cục, chữ, ảnh dự kiến kèm nguồn) ghi vào `promise.md` mục 3; dựng thật ở gđ 2.
+- **Luồng v4 (gđ 1b, từ E006; E004, E005 đã làm sớm)**: dựng thật 2 phương án **ngay khi cổng bảng phủ ĐẠT**, song song với bước giọng. Ảnh nền lấy từ mốc tư liệu đã gán trong `coverage.md` (tư liệu sẽ dùng trong video). Trước khi gửi Carbon, tạo `goi-dang/metadata.md` nháp (Titel đã duyệt + câu đầu Beschreibung; Carbon đọc file này). Ghi ô `nguon` của mỗi phương án bắt đầu bằng mã nguồn (vd `I21 NASA sl4-143-4706`): từ E006 `status.py signoff` chặn khi mã đó không còn trong `edl.json`; khi đó làm lại phương án, qua đủ cổng, `thumb-offer` lại.
 - `vidiq_refine_thumbnail` (22 credit; luật v4.9 mục 3.2): ảnh refine vẽ lại **tính là ảnh AI**, áp thứ tự nền (luật 3.1 điểm 2) và điều cấm mặt người thật (luật 3.3). **Không chạy refine trên ảnh có mặt người thật.** Cách dùng mặc định: lấy **gợi ý bố cục** của refine rồi tự dựng lại từ ảnh thật bằng `render_thumb.py`. Ảnh refine chỉ thành bản chốt khi nền đó vốn được phép là ảnh AI (bậc 3, mục 5 dòng 4) — gần như không bao giờ với ảnh tư liệu thật (luật 3.1 điểm 6).
 
 ## 4A. Chấm nhánh A (Sonnet)
@@ -125,10 +127,14 @@ Chạy cho **từng phương án**. **Trượt một dòng là loại**, dù đi
 | 10 | **Không chép kênh khác**: không màu nhận diện, font, bố cục đặc trưng, huy hiệu, chữ của họ; ý không trùng gần hết một thumbnail có sẵn (`vidiq_similar_thumbnails` khi nghi) | hiến pháp Điều 3 mục 8, AGENTS (kênh tham chiếu), sổ tay A.1 |
 | 11 | **Đề nhạy cảm**: đề có người chết dùng cảnh trước biến cố; không ký hiệu Quốc xã, không chân dung Hitler | luật 3.3, luật cứng 5, 6 |
 | 12 | **Kỹ thuật**: 1280×720, < 2 MB; góc dưới phải trống ~220×90; chữ ≥ 110 px (câu nói ≥ 90 px), ≤ 30% diện tích, lớp tối ≥ 60% sau chữ; chủ thể sáng, chiếm 45-55% khung; nhãn thời điểm ≤ 28 ký tự, giờ địa phương nơi điều khiển sứ mệnh, số có trong `facts.md`; qua thử 168×94 và trắng đen; khác biến thể tập trước cùng kênh | luật 3.1, 3.4, 5 điểm 4, 6 |
+| 13 | **Con số trên ảnh có trong 60 giây đầu** của kịch bản khi đó là con số móc (Carbon chê ở E005: `27 Sekunden`) | luật 2.1 điểm 3, 5 điểm 3 |
+| 14 | **Ảnh nền đúng thời điểm và sự vật** chữ trên ảnh nói tới (không ảnh ngày khác cho một khoảnh khắc cụ thể; E005: ảnh `I03`, `I13` bị Carbon chê) | luật cứng 3, luật 3.2 |
 
 **Mẫu ngoài mâu thuẫn với nguyên tắc kênh** (vd mẫu thắng dùng chữ cam, mặt người dẫn, ảnh AI dựng vật thể, huy hiệu "ECHTES FOTO"): **nguyên tắc kênh thắng**. Ghi vào phiếu mục "Mâu thuẫn mẫu ngoài ↔ nguyên tắc kênh": mẫu nào, yếu tố nào, luật nào chặn, mình thay bằng gì. MrBeast đọc mục này; muốn đổi luật thì MrBeast quyết (luật cứng 10), agent không tự đổi.
 
 Sau bước 5 mới chạy hai cổng soi hình: `gpt_review.py thumb <mã>` (đúng thời đại, đúng vật) và `gemini_run.py --role qc-thumbnail <mã>` (Carbon Med, tối đa 3 vòng).
+
+**Thứ tự cổng (luồng v4, V6)**: rẻ trước, đắt sau, nháp trượt bước trước không gửi bước sau: (1) máy: `render_thumb.py` + tờ `-check.jpg` + `check_title.py "<tiêu đề>" --thumb "<chữ>"`; (2) Opus đối chiếu bảng bước 5 (đủ 14 dòng); (3) vidIQ ≥ 80 (Sonnet, bước 4A); (4) GPT `gpt_review.py thumb`; (5) **Carbon chỉ chấm 2 phương án cuối**.
 
 ## 6. Trình Sếp chọn (qua MrBeast, trên item của tập; luật v5.0 mục 3.5)
 **Sếp chọn thumbnail**, MrBeast không tự chốt. Điều kiện trước khi trình: `goi-dang/thumb/` chứa **đúng 2 file** (P1, P2), cả 2 ĐẠT bước 5 và đủ cổng (Carbon, GPT, vidIQ ≥ 80 hoặc cờ "chưa chấm vidIQ").

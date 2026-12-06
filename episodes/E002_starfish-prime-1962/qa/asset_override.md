@@ -15,3 +15,4 @@
 | s165 | ab3759496e3d | Có caption "Andover, Juli 1962" hiện khi render; ảnh ghép không vẽ caption; Opus 2026-12-06 |
 | s104 | 9a7d1ce3f1de | Trả về đúng bản đã được GPT duyệt và đã ĐẠT chương lượt 4 (MrBeast quyết 2026-12-06); Opus |
 | s117 | b36c8e3e8948 | Trả về đúng bản đã được GPT duyệt và đã ĐẠT chương lượt 4 (MrBeast quyết 2026-12-06); Opus |
+| s247 | 51a540ff2c77 | MrBeast quyết 2026-12-06: màn đen vùng end screen theo hiến pháp Điều 7a, không phải lỗi hình; lặp lại ngoại lệ đã duyệt 2026-12-05 sau khi bỏ màn QUELLEN; Opus ghi theo lệnh MrBeast |

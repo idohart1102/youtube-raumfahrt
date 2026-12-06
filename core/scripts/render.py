@@ -86,9 +86,10 @@ def rel(x, f0):
     return x
 
 
-def plan_chunks(ep, epi, mode):
+def plan_chunks(ep, epi, mode, code=None):
+    """code: mã băm bộ mẫu (neutral) thay cho bản hiện tại; chỉ sigs.chapter_carry dùng để tính lại chữ ký chương với mã cũ."""
     pub = ep / 'build' / 'public'
-    code = code_sha(neutral=True)
+    code = code or code_sha(neutral=True)
     code_full = code_sha()
     lg = epi.get('logo')
     opts = rz.CFG['render']['draft' if mode == 'draft' else 'final']
@@ -132,8 +133,7 @@ def sheet_gate(ep, ids):
                 pages_ok.add(r.get('page_sha'))
     ov = (ep / 'qa' / 'asset_override.md').read_text(encoding='utf-8') if (ep / 'qa' / 'asset_override.md').exists() else ''
     miss = []
-    end0 = (epi.get('sources') or {}).get('start') or epi['endscreen']['start']
-    tail_black = {s['id'] for s in epi['scenes'] if s['kind'] == 'black' and s['start'] >= end0 - 0.5}  # sổ lỗi 49
+    tail_black = contact_sheet.tail_black(epi)  # sổ lỗi 49
     if rz.v3(ep):  # trần dòng ngoại lệ ảnh ghép mỗi tập (luồng v3, trần tạm; chốt sau nghiệm thu)
         n_ov = len(re.findall(r'^\|\s*s\w+\s*\|\s*[0-9a-f]{6,}\s*\|', ov, re.M))
         cap = rz.CFG['v3']['sheet_override_max']
@@ -154,8 +154,10 @@ def sheet_gate(ep, ids):
 def render_chunks(ep, todo, opts):
     if not todo:
         return
+    conc = rz.render_concurrency()  # luồng v4: số luồng Remotion theo giờ, chỉ vào job, không vào opts đã băm (plan_chunks)
     job = {'comp': 'Episode', 'chunks': [{'id': c['id'], 'from': c['from'], 'to': c['to'], 'out': c['out']} for c in todo],
-           'opts': opts, 'publicDir': str(ep / 'build' / 'public'), 'propsFile': str(ep / 'build' / 'episode.json')}
+           'opts': {**opts, 'concurrency': conc} if conc else opts, 'publicDir': str(ep / 'build' / 'public'),
+           'propsFile': str(ep / 'build' / 'episode.json')}
     (ep / 'build' / 'chunks').mkdir(parents=True, exist_ok=True)
     link_brand(ep)
     for attempt in range(3):
@@ -164,7 +166,8 @@ def render_chunks(ep, todo, opts):
             return
         with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as f:
             json.dump({**job, 'chunks': pending}, f)
-        r = subprocess.run(['node', 'render_chunks.mjs', f.name], cwd=REM)
+        with rz.heavy_slot('render', rz.code_of(ep)):  # luồng v4 (V12): hàng đợi việc nặng toàn máy
+            r = subprocess.run(['node', 'render_chunks.mjs', f.name], cwd=REM)
         if r.returncode == 0:
             return
         print(f'render_chunks lỗi lần {attempt + 1}, chạy lại phần còn thiếu')

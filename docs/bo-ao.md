@@ -8,6 +8,7 @@ Sếp chốt 2026-12-05: **mỗi kênh trong ngách một bộ áo riêng**, đ�
 
 ## Nhóm luật áp lên mọi bộ áo
 - Nhãn "Symbolbild" và "KI-Illustration" chỉ còn ở E001; từ E002 không có hai nhãn này. Nhãn thời điểm giữ đúng vị trí, cỡ chữ và độ mờ theo hiến pháp Điều 3 mục 3 và `card-rules.md`.
+- Tên chương trên hình chỉ ghi tên chương, không chữ "KAPITEL" và không số chương (Sếp chốt 2026-12-06, hiệu lực ngay); bộ áo không thêm dòng chữ nhỏ (kicker) trên tên chương.
 - Chữ trên thẻ từ 58 px, nhãn từ 24 px. Font phải có giấy phép OFL hoặc tương đương, đủ ä ö ü ß và ngoặc kép „…“.
 - Không dùng màu cam, vàng hổ phách hay khuôn đồ họa của Sternenakte và Tiefe & Ferne.
 

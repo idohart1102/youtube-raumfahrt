@@ -27,6 +27,8 @@ CREDIT_PREFIX = re.compile(r'^\s*(foto|bild|quelle|quellen|video|archiv|credit|c
                            r'simulation|rekonstruktion|grafik|animation)\s*:', re.I)
 CREDIT_ANY = re.compile(r'©|\(c\)|\bcc[ -]?by\b|\bcc0\b|public domain|gemeinfrei|\blizenz\b|wikimedia|archive\.org|9router|'
                         r'gpt-image|\bcourtesy\b|\bcredit\b', re.I)
+# Sếp chốt 2026-12-06: thẻ chương chỉ ghi tên chương (kiểu phim tài liệu), không "Kapitel" và không số chương.
+CH_NUM = re.compile(r'^\s*((kapitel|chapter)\b|(teil|akt)\s+(\d+|[ivx]{1,4})\b|\d{1,2}\s*[.:)\u2013\u2014-]\s|[ivx]{1,4}\s*[.:)]\s)', re.I)
 PHOTO_ID = re.compile(r'\b(AS\d\d-\d+-\d+|S\d\d-\d{4,}|KSC-\d|JSC\d|EC\d\d-\d+|GPN-\d|NARA \d)', re.I)
 
 
@@ -208,8 +210,8 @@ def v3_checks(ep, epi, tl, ctx, plan, content_end, E, W):
     # SFX: mật độ (sổ tay B.2: 1,5-3 điểm/phút)
     aud = rz.load_json(ep / 'build' / 'audio_plan.json', {})
     per_min = len(aud.get('sfx', [])) / max(1, content_end / 60)
-    if per_min < 1:
-        W.append(f'SFX {per_min:.1f} điểm/phút (sổ tay B.2: 1,5-3; E002 có 0, so kênh mẫu chê âm trường phẳng)')
+    if per_min < 1:  # luồng v4 (V11): lỗi từ v4.from; tập cũ vẫn là cảnh báo
+        (E if rz.v4(ep) else W).append(f'SFX {per_min:.1f} điểm/phút (sổ tay B.2: 1,5-3; E002 có 0, so kênh mẫu chê âm trường phẳng)')
 
 
 def main():
@@ -421,6 +423,8 @@ def main():
             E.append(f'lời trích "{q["text"][:30]}" lấn vùng cuối')
 
     for c in epi['chapters']:  # tên chương nằm trọn trong một cảnh (lỗi gặp ở bản thử E900: chữ đè qua điểm cắt)
+        if CH_NUM.match(c.get('title', '')):  # Sếp chốt 2026-12-06: thẻ chương chỉ ghi tên, không "Kapitel"/số chương
+            E.append(f"tên chương {c['id']} \"{c['title']}\" có chữ Kapitel/số chương: trên hình chỉ ghi tên chương (Sếp chốt 2026-12-06)")
         t0, t1 = c['start'], c['start'] + c.get('titleDur', 3.2)
         sc = [s for s in epi['scenes'] if s['start'] < t1 and s['end'] > t0]
         if len(sc) > 1:

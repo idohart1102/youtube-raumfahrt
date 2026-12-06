@@ -21,7 +21,6 @@ export const LOOK = {
   stillFilter: 'contrast(1.03)',
   titleWeight: 600,
   titleCase: 'none' as 'none' | 'uppercase',
-  titleKicker: 'KAPITEL', // chữ nhỏ trên tên chương
 };
 
 // Lề an toàn ở 1080p; mọi cỡ chữ tính theo khung 1920x1080 (renderer tự co theo opts.scale)

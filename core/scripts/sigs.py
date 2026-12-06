@@ -18,7 +18,7 @@ def voice_sig(ep):
     return rz.sha([(i, rz.file_sha(ep / 'voice' / f'{i}.mp3')) for i in ids])
 
 
-def chapter_sig(ep, ch):
+def chapter_sig(ep, ch, code=None):
     """Hình: băm các đoạn cảnh của chương (đã tính theo mốc tương đối), không tính lớp logo góc (render.code_sha neutral;
     lớp logo do GPT 6.2 sol soi ảnh ghép khung có logo, sổ lỗi 54). Tiếng: các mục của audio_plan chạm vào khoảng
     thời gian của chương, quy về mốc tương đối với đầu chương, cộng băm file nguồn và mã trộn âm. Không băm cả master.wav
@@ -26,7 +26,7 @@ def chapter_sig(ep, ch):
     import render  # noqa: PLC0415  (tránh vòng import)
     import mix_audio  # noqa: PLC0415
     epi = rz.load_json(ep / 'build' / 'episode.json')
-    chunks, _ = render.plan_chunks(ep, epi, 'final')
+    chunks, _ = render.plan_chunks(ep, epi, 'final', code=code)
     cs = [c for c in chunks if c['ch'] == ch]
     if not cs:
         return rz.sha('rỗng', ch)
@@ -52,6 +52,63 @@ def chapter_sig(ep, ch):
                     items.append((kind, fid, rel_))
     speech = [[fr(a), fr(b)] for a, b in plan.get('speech', []) if a < t1 and b > t0]
     return rz.sha([c['sig'] for c in cs], items, speech, rz.file_sha(Path(mix_audio.__file__)), rz.CFG['audio'])
+
+
+def code_sha_at(commit: str) -> str:
+    """Mã băm bộ mẫu (như render.code_sha neutral) ở một commit git: core/remotion/src, render_chunks.mjs, fonts."""
+    import subprocess  # noqa: PLC0415
+    import render  # noqa: PLC0415
+    root = rz.ROOT
+    rel = lambda p: str(Path(p).relative_to(root))  # noqa: E731
+    ls = subprocess.run(['git', '-C', str(root), 'ls-tree', '-r', '--name-only', commit, rel(render.REM / 'src')],
+                        capture_output=True, text=True)
+    if ls.returncode or not ls.stdout.strip():
+        raise ValueError(f'không đọc được core/remotion/src ở commit {commit}')
+    files = sorted(ls.stdout.split()) + [rel(render.REM / 'render_chunks.mjs')] + sorted(rel(f) for f in (render.REM / 'public' / 'fonts').glob('*'))
+    out = []
+    for f in files:
+        r = subprocess.run(['git', '-C', str(root), 'show', f'{commit}:{f}'], capture_output=True)
+        if r.returncode:
+            raise ValueError(f'thiếu {f} ở commit {commit}')
+        b = r.stdout
+        if f.endswith('LogoBug.tsx'):
+            continue
+        if f.endswith(('.ts', '.tsx')) and render.LOGO_TAG in b:
+            b = b''.join(l for l in b.splitlines(keepends=True) if render.LOGO_TAG not in l)
+        out.append(b)
+    return rz.sha(*out)
+
+
+CARRY_FILE = 'qa/chapter_carry.json'
+
+
+def chapter_carry_check(ep, ch, rec=None):
+    """Mang kết quả chấm chương sang bản chỉ khác mã bộ mẫu (sổ lỗi 63, MrBeast duyệt 2026-12-06). Trả (chữ ký đã chấm | None, lý do).
+    Hợp lệ khi đủ: dòng carried có người duyệt + lý do; qa/chapter_carry.json có số đo khung của chương; chữ ký hiện tại đúng
+    bằng to_sig lúc ghi; tính lại chữ ký hiện tại với mã bộ mẫu ở code_commit ra đúng from_sig (tức kế hoạch cảnh, clip, ảnh, thẻ,
+    tiếng, mã trộn âm trùng bản đã chấm, chỉ mã bộ mẫu khác); from_sig là bản đã ĐẠT cổng chapter. Chỉ cổng chapter:chNN."""
+    d = rz.load_json(ep / CARRY_FILE, {})
+    rec = rec if rec is not None else (d.get('carried') or {}).get(ch)
+    if not rec:
+        return None, 'không có dòng carried'
+    if not (str(rec.get('by') or '').strip() and str(rec.get('reason') or '').strip()):
+        return None, 'dòng carried thiếu người duyệt hoặc lý do'
+    if not (d.get('chapters') or {}).get(ch):
+        return None, f'chưa có số đo khung của {ch} trong {CARRY_FILE}'
+    cur = chapter_sig(ep, ch)
+    if rec.get('to_sig') and cur != rec['to_sig']:
+        return None, f'bản hiện tại {cur} đã đổi sau khi ghi carry ({rec["to_sig"]})'
+    try:
+        old = chapter_sig(ep, ch, code=code_sha_at(rec['code_commit']))
+    except Exception as e:  # noqa: BLE001
+        return None, f'không tính lại được với mã cũ: {e}'
+    if old != rec.get('from_sig'):
+        return None, (f'tính lại với mã bộ mẫu {rec.get("code_commit")} ra {old}, khác bản đã chấm {rec.get("from_sig")}: kế hoạch cảnh, '
+                      'clip, ảnh hoặc tiếng của chương đã đổi, phải chấm lại')
+    ok, why = rz.gate_state(ep, f'chapter:{ch}', rec['from_sig'])
+    if not ok:
+        return None, f'bản {rec["from_sig"]} chưa ĐẠT cổng chapter:{ch} ({why})'
+    return rec['from_sig'], f'carry từ {rec["from_sig"]} (mã bộ mẫu {rec["code_commit"]}), {rec["by"]}: {rec["reason"]}'
 
 
 def thumb_choice_on(ep) -> bool:
@@ -103,7 +160,12 @@ def current(ep: Path, gate: str):
     if gate == 'plan-lint':
         return _f(ep, 'build/episode.json', 'build/audio_plan.json', 'build/cuts.json', 'footage.yaml', 'images.yaml', 'oton.yaml')
     if gate.startswith('chapter:'):
-        return chapter_sig(ep, gate.split(':', 1)[1])
+        ch = gate.split(':', 1)[1]
+        if (rz.load_json(ep / CARRY_FILE, {}).get('carried') or {}).get(ch):  # sổ lỗi 63: chỉ khác mã bộ mẫu
+            got, _ = chapter_carry_check(ep, ch)
+            if got:
+                return got
+        return chapter_sig(ep, ch)
     if gate == 'audio-master':
         return _f(ep, 'build/audio/master.wav', 'build/audio_plan.json')
     if gate in ('final', 'vs-reference'):  # bản chỉ thêm lớp logo giữ kết quả chấm của bản cũ (logo.py carry, sổ lỗi 54)
