@@ -5,9 +5,9 @@ angle: 'Echtzeit-Störfall: Programmalarme, GO-Entscheidung, Handsteuerung über
 skin: raumzeugen
 length_group: 22-26
 created: '2026-12-06'
-step: 4b-ke-hoach
-can_sep: false
-can_sep_reason: ''
+step: 4c-anh-ghep
+can_sep: true
+can_sep_reason: 'ảnh ghép: cảnh s014, s023, s057, s067, s069, s072, s078, s150, s174, s177, s242, s248 trượt 3 lượt'
 duration_s: 1304.166667
 video_ratio: 0.614
 ai_images:
@@ -24,14 +24,14 @@ cost:
   tts_chars: 8666
   images: 0
   vidiq_calls: 8
-  gpt_calls: 10
+  gpt_calls: 12
   gemini_calls: 24
 drive_link: ''
 purge_at: ''
 channel: ''
 published: ''
 core_ver: 96cd789b10eb
-updated: '2026-12-06T23:09:53'
+updated: '2026-12-06T23:20:47'
 est_minutes: 22.3
 title_approved: 'Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte'
 title_approved_by: Sếp, 2026-12-06, qua MrBeast (msg_ed61e5a8e620), episodes/E005_apollo11-landung/promise.md

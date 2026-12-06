@@ -201,3 +201,6 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
   - (chi tiết) goi-dang/thumb-nhap/src-F05-26.png: nguon: "khung F05 0:26"
 - 2026-12-06T23:08:52 đặt sàn tư liệu thật riêng: cả tập 60%, 6 phút đầu 65%, mỗi đoạn 6 phút sau 50%; Sếp quyết 2026-12-06: E005 Apollo 11 phim thật 60% cả tập, 6 phút đầu 65%, mỗi đoạn ≥45% (thiếu phim hạ cánh và Houston đúng nghĩa; không dùng phim sai nghĩa); core chỉ nhận sàn đoạn từ 0,5 nên ghi 0,50 (chặt hơn mức Sếp duyệt)
 - 2026-12-06T23:09:52 sàn tư liệu thật riêng của tập (plan_lint.py): cả tập 60%, 6 phút đầu 65%, mỗi đoạn 6 phút sau 50% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-06: E005 Apollo 11 phim thật 60% cả tập, 6 phút đầu 65%, mỗi đoạn ≥45% (thiếu phim hạ cánh và Houston đúng nghĩa; không dùng phim sai nghĩa); core chỉ nhận sàn đoạn từ 0,5 nên ghi 0,50 (chặt hơn mức Sếp duyệt)
+- 2026-12-06T23:11:39 dọn media bị loại [clip-bo] build/public/clips/s235.json (0.0 MB): cảnh s235 không còn trong kế hoạch
+- 2026-12-06T23:11:39 dọn media bị loại [clip-bo] build/public/clips/s235.mp4 (7.1 MB): cảnh s235 không còn trong kế hoạch
+- 2026-12-06T23:11:39 prune.py: đã dọn 2 file, giải phóng 0.01 GB
