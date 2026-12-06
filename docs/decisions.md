@@ -252,6 +252,14 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   - Máy: `core/remotion` bỏ dòng kicker (`theme.ts`, `skins.ts` bỏ ô `titleKicker`; `ChapterTitle.tsx` chỉ còn vạch xanh băng và tên chương, neo đáy nên tên chương giữ chỗ cũ); font, màu bộ áo không đổi. `plan_lint.py` báo lỗi tên chương mở bằng "Kapitel"/"Teil n"/"1."/"II.".
   - Docs: `card-rules.md` mục 3.1, `craft-playbook.md` B.1, `bo-ao.md`, `review-brief.md` lỗi vặt 18, `qc-checklist.md`, `core/remotion/README.md`.
   - Áp cho tập nào: đổi `core/remotion/src` làm đổi mã băm mọi cảnh và chữ ký chương. E001, E002 (trong kho) không dựng lại. **E003, E004, E005** (chưa render chương) phải `status.py upgrade-core <mã> --reason "MrBeast quyết 2026-12-06: thẻ chương bỏ KAPITEL (Sếp chốt)"` trước bước render chương (4d-4e) để nhận; worker của từng tập tự chạy ở ranh giới bước, gộp chung với M3. Tập mở từ commit này nhận sẵn.
+- 2026-12-06 **Sếp chốt trực tiếp 4 mục chữ trên hình** (luật cứng 10 thỏa vì Sếp quyết; hiệu lực ngay; hiến pháp 5.3, card-rules mục 6), từ việc rà "chi tiết lộ khuôn mẫu / kênh AI":
+  1. Logo R đậm **0,80** (thay 0,85), vẫn góc phải trên, hiện liên tục. Máy: `skins.ts` ô `logo.opacity` (dòng `[logo]`: đổi mã băm cache cảnh, không đổi chữ ký cổng chương).
+  2. **Bỏ mọi nhãn giải thích loại hình** ("Fernsehbild", "Testbild", "Aufnahme", "Animation", "Visualisierung"…) và **mọi nhãn trên hình đứng thay** (tên sứ mệnh/vật/năm khác). Lời ở cảnh đứng thay không chỉ thẳng vào hình ("hier sehen wir", "dieses Foto").
+  3. Dấu **FALSCH / X đỏ** giữ nhưng tối đa **1 mỗi tập** (`config.yaml labels.stamp_max`).
+  4. Nhãn Mono người/nơi/thời điểm **chỉ ở lần đầu**, không lặp (thẻ `place` tính chung).
+  - Máy: `plan_lint.label_checks` (từ E002 bản dựng lại, `labels.from: 2`), thử `core/tests/test_labels.py`. Nhãn thật của E002 bản kho bị bắt 12 lỗi (Telstar-Testbild, 8 nhãn trên hình đứng thay, Kennedy/Telstar/Washington lặp); E001 bị bắt 18 nhãn loại hình, 71 nhãn lặp, 3 dấu X.
+  - Docs: `card-rules.md` mục 6, `channel-dna.md` 5.3, `craft-playbook.md` B.1/B.3 (1.20), `bo-ao.md`, `visual-policy.md`, `review-brief.md`, `qc-checklist.md`, `AGENTS.md`.
+  - Áp cho tập nào: **E002 bản dựng lại** sửa `caption` trong `edl.json` theo lỗi `plan_lint` rồi render lại. **E003, E004, E005** nhận qua `status.py upgrade-core <mã> --reason "Sếp chốt 2026-12-06: logo 0,80 + nhãn kiểu phim tài liệu"` ở ranh giới bước, trước render chương; worker của từng tập tự chạy. E001 không dựng lại.
 
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library. Phải xong trước tập thật đầu tiên.

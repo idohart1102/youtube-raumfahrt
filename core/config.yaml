@@ -66,6 +66,13 @@ pace:
   short_run_max: 3          # không quá 3 cảnh ngắn liền nhau, trừ đoạn dựng nhanh có chủ ý: mọi cảnh trong chuỗi ghi montage_ok: "<lý do>"
   hook_cut: [5.0, 8.0]      # lần chuyển cảnh đầu (cảnh mở kết thúc) nằm trong giây 5-8
 
+# nhãn trên hình kiểu phim tài liệu (Sếp chốt 2026-12-06, hiệu lực ngay; áp từ E002 bản dựng lại, cùng mốc với pace):
+# không nhãn giải thích loại hình, không nhãn trên hình đứng thay, lời ở cảnh đứng thay không chỉ vào hình,
+# dấu FALSCH / X đỏ tối đa stamp_max mỗi tập, nhãn Mono (người/nơi/thời điểm) chỉ ở lần đầu (plan_lint.label_checks).
+labels:
+  from: 2
+  stamp_max: 1
+
 # thumbnail Sếp chọn (luật tiêu đề/thumbnail v5.0, Sếp chốt 2026-12-06): đúng 2 phương án, trình Sếp, phần thumbnail chưa giao
 # kho tới khi Sếp chọn (status.py thumb-offer/thumb-choice, deliver.py thumb, prune.py mục 7). E001 đã đăng theo luật cũ.
 thumb_choice:
@@ -88,7 +95,7 @@ audio:
   target_lufs: -14
   true_peak: -1.5
 
-# logo góc phải trên (Sếp chốt 2026-12-06: mọi tập từ E002, R 3 màu, đậm 85%). Thông số ở bộ áo (skins.ts), lúc ẩn/hiện ở
+# logo góc phải trên (Sếp chốt 2026-12-06: mọi tập từ E002, R 3 màu, đậm 80%; Sếp đổi từ 85% cùng ngày). Thông số ở bộ áo (skins.ts), lúc ẩn/hiện ở
 # core/scripts/logo.py. false = tắt cả hệ; tắt một tập: status.yaml logo: false. E001 luôn tắt (logo.LOGO_FIRST).
 brand:
   logo: true

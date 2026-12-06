@@ -16,6 +16,7 @@ Người chấm là phiên mới, không làm ra nội dung đang chấm. Chỉ 
 2. **Sai vật** so với lời. Lời nói tàu A mà hình là tàu B, hoặc nói khoang chỉ huy mà hình là mô-đun Mặt Trăng.
    - Từ E002 không có nhãn "Symbolbild" trên hình. Hình đứng thay (đúng loại, khác vật hoặc năm) phải được khai `stand_in` (ảnh ghép ghi "hình đứng thay") và lời đoạn đó không khẳng định đó là chính sự kiện.
    - Hình sai vật hoặc sai năm mà không khai stand_in, hoặc lời khẳng định hình là chính sự kiện, là lỗi **nặng**. Thấy nhãn "Symbolbild" ở tập từ E002 cũng là lỗi.
+   - Hình đứng thay **không mang nhãn nào** (kể cả nhãn thời điểm/nơi, tên sứ mệnh khác); nhãn chỉ ghi người/nơi/thời điểm, chỉ lần đầu, không giải thích loại hình (Sếp chốt 2026-12-06; `card-rules.md` mục 6).
 3. **Ảnh AI**:
    - Từ E002 **không có nhãn báo AI** trên hình: thấy nhãn "KI-Illustration" hay chữ báo AI là lỗi (E001 giữ nhãn cũ). Ảnh khai "illustration" mà trông như ảnh chụp vẫn ghi lại để người đăng bật ô nhãn YouTube.
    - So với ảnh tham chiếu: sai hình dạng, sai số lượng, bịa chi tiết.
@@ -25,7 +26,7 @@ Người chấm là phiên mới, không làm ra nội dung đang chấm. Chỉ 
 4. **Rác trong tư liệu**:
    - Khung nhiễu băng VHS, bảng đo phim (test pattern, color bars), đếm ngược đầu phim.
    - Chữ hoặc logo của đài truyền hình, watermark, khung đen, đoạn đứng hình.
-   - **Logo R của chính kênh** ở góc phải trên (từ E002) là đúng luật, không phải lỗi. Logo phải có mặt ở MỌI khung từ giây đầu tới giây cuối, kể cả tên chương, lời trích, màn nguồn, end screen (Sếp sửa 2026-12-06; riêng E002 bản trong kho theo luật cũ). Lỗi khi thiếu logo, hoặc chữ đồ họa hay chữ tư liệu nằm dưới logo.
+   - **Logo R của chính kênh** ở góc phải trên (từ E002) là đúng luật, không phải lỗi. Logo (đậm 80%, Sếp đổi từ 85% ngày 2026-12-06) phải có mặt ở MỌI khung từ giây đầu tới giây cuối, kể cả tên chương, lời trích, màn nguồn, end screen (Sếp sửa 2026-12-06; riêng E002 bản trong kho theo luật cũ). Lỗi khi thiếu logo, hoặc chữ đồ họa hay chữ tư liệu nằm dưới logo.
    - Viền đen 4:3 chưa cắt, hình bị kéo méo.
 5. **Điểm cắt**: hai cảnh kề nhau gần như trùng hình; nhảy hình khó chịu; cùng một đoạn tư liệu dùng lại.
 6. **Cái chết**: không phô xác, không phô cận cảnh vụ nổ có người trong tàu. Thảm họa chỉ được kể bằng toàn cảnh xa, phòng điều khiển, người thân, tài liệu.
@@ -80,7 +81,7 @@ Cập nhật từ `docs/error-log.md` sau mỗi tập.
 10. Tên tiếng Anh bị Đức hóa ("Haise" thành "Heise"); tên đọc không nhất quán giữa hai lần.
 11. "21:07 Uhr", "321.000", "13. April" bị đọc kiểu Anh hoặc Whisper tách số.
 12. Hình tàu hoặc thiết bị đúng loại nhưng sai sứ mệnh hay sai năm mà chưa khai stand_in, hoặc lời khẳng định đó là chính sự kiện.
-13. Ảnh chụp sau sự kiện dùng cho lúc sự kiện mà không có nhãn thời điểm.
+13. Ảnh chụp sau sự kiện dùng cho lúc sự kiện mà không có nhãn thời điểm. Ngược lại (Sếp chốt 2026-12-06, hiệu lực ngay): nhãn lặp lại người/nơi đã có nhãn; nhãn giải thích loại hình ("Fernsehbild", "Aufnahme", "Animation"…); nhãn trên hình đứng thay; lời ở cảnh đứng thay chỉ thẳng vào hình ("hier sehen wir"); quá 1 dấu FALSCH / X đỏ trong tập.
 14. Ảnh AI phi hành gia mất mũ, sai bộ đồ, sai số người trong khoang.
 15. Từ E002: còn nhãn "KI-Illustration" hoặc câu, chữ báo AI trong video.
 16. Cùng một đoạn tư liệu dùng hai lần trong tập.

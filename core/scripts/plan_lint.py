@@ -9,6 +9,9 @@ Bộ máy bản 5 (máy bắt lỗi vặt trước người chấm, checks.py): 
 theo luật nhịp cảnh Sếp chốt 2026-12-06: cảnh dưới 1 s, chuỗi > 3 cảnh dưới 2 s trừ montage_ok, chuyển cảnh đầu giây 5-8), cảnh tư liệu dài trên
 12 giây và ảnh tĩnh trên 10 giây là cảnh báo, mặt người bị khung Ken Burns cắt (gợi ý anchor), hai cảnh từ hai bản sao của cùng
 một cuộn phim (dHash), thẻ đè tên chương. Ảnh và nguồn chưa có trên máy thì bỏ qua phần kiểm đó (ghi cảnh báo).
+Nhãn kiểu phim tài liệu (Sếp chốt 2026-12-06, hiệu lực ngay, từ E002 bản dựng lại; label_checks): không nhãn giải thích loại hình
+(Fernsehbild, Aufnahme, Animation…), không nhãn trên hình đứng thay, lời ở cảnh đứng thay không chỉ thẳng vào hình, dấu FALSCH / X đỏ
+tối đa labels.stamp_max mỗi tập, nhãn Mono người/nơi/thời điểm chỉ ở lần đầu (không lặp).
 """
 import argparse
 import csv
@@ -49,6 +52,96 @@ def credit_problem(text: str) -> str | None:
     if core in orgs or all(w in orgs for w in [x.strip() for x in re.split(r'[/,;|]', t.lower()) if x.strip()]):
         return 'dòng chỉ gồm tên tổ chức'
     return None
+
+
+# Sếp chốt 2026-12-06 (hiệu lực ngay, config labels): nhãn trên hình kiểu phim tài liệu.
+# (2) nhãn không giải thích loại hình: danh từ chỉ loại hình đứng cuối từ ghép (Fernsehbild, Testbild, Luftaufnahme, Satellitenfoto,
+# Trickkarte, NASA-Visualisierung…). "Ausbildung" không dính vì đuôi là "-bildung"; "Unterzeichnung" (lễ ký) được loại trừ.
+TYPE_WORD = re.compile(r'\w*(bild|bilder|aufnahmen?|fotos?|(?<!unter)zeichnung(en)?|animation(en)?|visualisierung(en)?|simulation(en)?|'
+                       r'rekonstruktion(en)?|grafik(en)?|illustration(en)?|trickkarten?|trickfilm|modell|nachbau|attrappe|'
+                       r'filmausschnitt|archivmaterial|szene)\b', re.I)
+# lời ở cảnh đứng thay chỉ thẳng vào hình ("hier sehen wir", "dieses Foto", "zu sehen ist") = khẳng định hình là chính sự kiện
+DEICTIC = re.compile(r'\b(hier|da|jetzt)\s+(sieht man|sehen (wir|sie)|ist zu sehen|sind zu sehen)\b|\bzu sehen (ist|sind)\b|'
+                     r'\b(dies(es|e|er|en)?|auf (diesem|dem|diesen))\s+(bild(ern)?|fotos?|aufnahmen?|videos?|film(en)?|filmaufnahmen?)\b|'
+                     r'\bwas (sie|wir) (hier |da )?sehen\b|\b(sehen|seht) sie (hier|da)\b', re.I)
+# (3) dấu đóng kiểu FALSCH / X đỏ
+STAMP = re.compile(r'^\W*(falsch|nein|gescheitert|abgesagt|gestrichen|ungültig|✗|✕|×|❌|x)\W*$', re.I)
+STAMP_IN = re.compile(r'\bFALSCH\b|[✗✕❌]')
+# (4) nhãn Mono: chủ thể (đoạn trước dấu phẩy đầu) đã có ở nhãn trước thì là lặp. Bỏ từ chung chung và chữ chỉ ngày tháng.
+LABEL_STOP = set('der die das den dem des und von vom aus an am im in bei auf über unter zu zur zum vor nach mit ohne für '
+                 'bord the of and start starts landung bergung training crew besatzung foto bild aufnahme'.split())
+MONTHS = set('januar februar märz april mai juni juli august september oktober november dezember jan feb mär apr jun jul aug sep '
+             'sept okt nov dez frühjahr sommer herbst winter anfang mitte ende'.split())
+
+
+def label_keys(text: str) -> set:
+    """Khóa chủ thể của một nhãn Mono: tên riêng/vật/nơi, gộp tên + số ("Apollo 8", "Transit 4B") để Apollo 7 khác Apollo 8."""
+    subj = (text or '').split(',')[0]
+    toks = re.findall(r'[A-Za-zÄÖÜäöüß]+|\d+[A-Za-z]?', subj.replace('-', ' '))
+    keys, i = set(), 0
+    while i < len(toks):
+        t = toks[i].lower()
+        if t.isalpha() and i + 1 < len(toks) and toks[i + 1][0].isdigit() and len(toks[i + 1]) <= 3:
+            keys.add(f'{t} {toks[i + 1].lower()}')
+            i += 2
+            continue
+        if t.isalpha() and len(t) >= 3 and t not in LABEL_STOP and t not in MONTHS:
+            keys.add(t)
+        i += 1
+    return keys
+
+
+def label_checks(epi, tl, ctx, plan, content_end, E, W):
+    """Nhãn trên hình kiểu phim tài liệu (Sếp chốt 2026-12-06, hiệu lực ngay, config labels; từ E002 bản dựng lại)."""
+    L = rz.CFG.get('labels', {})
+    scenes = [s for s in epi['scenes'] if s['start'] < content_end]
+    stand = lambda s: (ctx.get(s['id']) or {}).get('stand_in') or plan.get(s['id'], {}).get('stand_in')  # noqa: E731
+    mono = [(s['start'], s['id'], s['caption']) for s in scenes if s.get('caption')] + \
+        [(c['at'], 'thẻ nơi chốn', c['text']) for c in epi['cards'] if c.get('kind') == 'place']
+    # (2a) nhãn giải thích loại hình
+    for _, where, t in mono:
+        m = TYPE_WORD.search(t)
+        if m:
+            E.append(f'{where}: nhãn "{t}" có chữ giải thích loại hình ("{m.group(0)}"): chỉ ghi người/nơi/thời điểm, '
+                     'không ghi Fernsehbild, Aufnahme, Animation… (Sếp chốt 2026-12-06)')
+    # (2b) không nhãn trên hình đứng thay (nhãn gắn tên vật/sứ mệnh/năm khác lên hình là lộ hình thay, kiểu kênh khuôn mẫu)
+    for s in scenes:
+        if s.get('caption') and stand(s):
+            E.append(f"{s['id']}: hình đứng thay (stand_in) mang nhãn \"{s['caption']}\": bỏ nhãn; hình đứng thay không nhãn nào "
+                     "(Sếp chốt 2026-12-06)")
+    # (2c) lời ở cảnh đứng thay không chỉ thẳng vào hình
+    words = sorted((w for sg in tl.get('segs', {}).values() for w in sg.get('words', [])), key=lambda w: w['s'])
+    for s in scenes:
+        if not stand(s):
+            continue
+        said = ' '.join(w['w'] for w in words if s['start'] - 0.3 <= w['s'] < s['end'])
+        m = DEICTIC.search(said)
+        if m:
+            E.append(f"{s['id']}: hình đứng thay nhưng lời chỉ thẳng vào hình (\"{m.group(0)}\"): đổi hình đúng, hoặc lời không khẳng "
+                     "hình là chính sự kiện (luật cứng 3, Sếp chốt 2026-12-06)")
+    # (3) dấu FALSCH / X đỏ: dùng rất ít
+    stamps = [f"{s['id']} (X sa bàn)" for s in scenes for m in (s.get('sabaan') or {}).get('marks', []) if m.get('type') == 'cross']
+    stamps += [f"{s['id']} (\"{it.get('text')}\")" for s in scenes for it in (s.get('illus') or {}).get('items', [])
+               if it.get('tag') == 'text' and (STAMP.match(it.get('text') or '') or STAMP_IN.search(it.get('text') or ''))]
+    stamps += [f'thẻ "{c["text"]}"' for c in epi['cards'] if STAMP_IN.search(f"{c.get('text', '')} {c.get('sub', '')}")]
+    mx = int(L.get('stamp_max', 1))
+    if len(stamps) > mx:
+        E.append(f'{len(stamps)} dấu kiểu FALSCH / X đỏ ({", ".join(stamps[:6])}): tối đa {mx} mỗi tập, để cho cú lật lớn nhất '
+                 '(Sếp chốt 2026-12-06)')
+    # (4) nhãn Mono chỉ ở lần đầu người/nơi/vật xuất hiện, không lặp
+    seen_txt, seen_key = {}, {}
+    for _, where, t in sorted(mono, key=lambda x: x[0]):
+        norm = re.sub(r'\s+', ' ', t.strip().lower())
+        if norm in seen_txt:
+            E.append(f'{where}: nhãn "{t}" lặp lại (đã có ở {seen_txt[norm]}): nhãn người/nơi/thời điểm chỉ ở lần đầu (Sếp chốt 2026-12-06)')
+            continue
+        seen_txt[norm] = where
+        rep = sorted(k for k in label_keys(t) if k in seen_key)
+        if rep:
+            E.append(f'{where}: nhãn "{t}" nhắc lại "{rep[0]}" (đã gắn nhãn ở {seen_key[rep[0]]}): nhãn người/nơi chỉ ở lần đầu xuất '
+                     'hiện (Sếp chốt 2026-12-06)')
+        for k in label_keys(t):
+            seen_key.setdefault(k, where)
 
 
 def depth_check(ctx, scenes, E):
@@ -267,6 +360,8 @@ def main():
         depth_check(ctx, [s for s in epi['scenes'] if s['start'] < content_end], E)
         if epi.get('sources'):
             E.append('còn màn hình nguồn QUELLEN (từ E002 bản dựng lại bỏ; chạy lại timeline.py)')
+    if rz.ep_num(ep) >= int(rz.CFG.get('labels', {}).get('from', 2)):
+        label_checks(epi, tl, ctx, _plan, content_end, E, W)
     # 1c. mỗi ảnh tĩnh, tài liệu hay sa bàn chỉ dùng 1 lần cả tập (sổ lỗi 41: E001 lặp LM-3, Lovell 3 lần)
     seen = {}
     for s in epi['scenes']:

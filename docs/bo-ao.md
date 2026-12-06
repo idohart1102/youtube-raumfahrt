@@ -9,6 +9,7 @@ Sếp chốt 2026-12-05: **mỗi kênh trong ngách một bộ áo riêng**, đ�
 ## Nhóm luật áp lên mọi bộ áo
 - Nhãn "Symbolbild" và "KI-Illustration" chỉ còn ở E001; từ E002 không có hai nhãn này. Nhãn thời điểm giữ đúng vị trí, cỡ chữ và độ mờ theo hiến pháp Điều 3 mục 3 và `card-rules.md`.
 - Tên chương trên hình chỉ ghi tên chương, không chữ "KAPITEL" và không số chương (Sếp chốt 2026-12-06, hiệu lực ngay); bộ áo không thêm dòng chữ nhỏ (kicker) trên tên chương.
+- Nhãn trên hình kiểu phim tài liệu (Sếp chốt 2026-12-06, hiệu lực ngay; `card-rules.md` mục 6): nhãn Mono chỉ ghi người/nơi/thời điểm, chỉ ở lần đầu, không giải thích loại hình, không đặt trên hình đứng thay; dấu FALSCH / X đỏ tối đa 1 mỗi tập. Bộ áo chỉ đổi kiểu chữ, màu của nhãn, không đổi các luật này.
 - Chữ trên thẻ từ 58 px, nhãn từ 24 px. Font phải có giấy phép OFL hoặc tương đương, đủ ä ö ü ß và ngoặc kép „…“.
 - Không dùng màu cam, vàng hổ phách hay khuôn đồ họa của Sternenakte và Tiefe & Ferne.
 
@@ -20,7 +21,7 @@ Sếp chốt 2026-12-05: **mỗi kênh trong ngách một bộ áo riêng**, đ�
 ## Danh sách
 | Bộ áo | Kênh | Màu | Font | Trạng thái |
 |---|---|---|---|---|
-| `raumzeugen` | Raumzeugen | nền #05080f, xanh băng #8fd3ff, đỏ #ff5a4f; logo R 3 màu góc phải trên, 88 px, đậm 0,85 (từ E002) | Barlow Condensed, IBM Plex Sans/Mono/Serif | đang dùng |
+| `raumzeugen` | Raumzeugen | nền #05080f, xanh băng #8fd3ff, đỏ #ff5a4f; logo R 3 màu góc phải trên, 88 px, đậm 0,80 (từ E002; Sếp đổi từ 0,85 ngày 2026-12-06) | Barlow Condensed, IBM Plex Sans/Mono/Serif | đang dùng |
 | (kênh 2) | chưa đặt tên | | | chờ Sếp đặt tên kênh |
 | (kênh 3) | chưa đặt tên | | | chờ Sếp đặt tên kênh |
 

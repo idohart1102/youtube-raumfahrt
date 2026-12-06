@@ -3,7 +3,8 @@ Một trang, dùng chung cho mọi người soi hình: GPT 6.2 sol (ảnh ghép,
 
 ## Ba loại hình
 - **Đúng**: đúng vật, nơi, người và đúng thời điểm lời đang kể (hoặc có chú thích thời điểm). Phòng điều khiển, tổ bay, tàu của chính sứ mệnh đó trong cùng giai đoạn là đúng.
-- **Đứng thay** (đúng loại, khác vật hoặc khác ngày; nội bộ khai `stand_in`): chỉ được dưới câu **không** khẳng định nơi, người hay sự việc cụ thể. Không có nhãn "Symbolbild" hay nhãn minh họa nào trên hình; tính chất ảnh ghi ở mô tả video.
+- **Đứng thay** (đúng loại, khác vật hoặc khác ngày; nội bộ khai `stand_in`): chỉ được dưới câu **không** khẳng định nơi, người hay sự việc cụ thể. Không có nhãn "Symbolbild" hay nhãn minh họa nào trên hình; tính chất ảnh ghi ở mô tả video. Từ 2026-12-06 (Sếp chốt, hiệu lực ngay) hình đứng thay **không mang nhãn nào**, kể cả nhãn thời điểm/nơi chốn hay tên sứ mệnh khác; lời ở cảnh đó không chỉ thẳng vào hình ("hier sehen wir", "dieses Foto").
+- **Nhãn kiểu phim tài liệu** (Sếp chốt 2026-12-06): nhãn Mono chỉ ghi người/nơi/thời điểm, chỉ ở lần đầu người/nơi xuất hiện; không giải thích loại hình ("Fernsehbild", "Aufnahme", "Animation", "Visualisierung"); dấu FALSCH / X đỏ tối đa 1 mỗi tập. Thấy nhãn lặp, nhãn loại hình, nhãn trên hình đứng thay là lỗi nhẹ (lỗi nặng nếu nhãn làm hiểu sai hình là chính sự kiện).
 - **Sai**: khác loại; khác phe (thiết bị Mỹ minh họa vụ thử Liên Xô); vật hiện đại trong cảnh cũ; thẻ chữ của phim gốc không liên quan lọt vào; người dễ nhận nhầm; hình đứng thay dưới câu khẳng định cụ thể ("300 đèn đường ở Honolulu tắt" trên cảnh sân bay Johnston).
 
 ## Minh họa
@@ -14,7 +15,7 @@ Một trang, dùng chung cho mọi người soi hình: GPT 6.2 sol (ảnh ghép,
 ## Chữ và dấu trên hình
 - **Không có chữ nguồn, credit, giấy phép** ("Foto:", "Quelle:", "©", "CC BY", tên kho, mã ảnh lưu trữ, dòng chỉ gồm tên tổ chức). Không màn hình QUELLEN. Chú thích thời điểm/nơi chốn ("Kennedy, Pressekonferenz 23. Juli 1962") và tên người nói dưới tiếng gốc là hợp lệ.
 - **Không có câu hay nhãn nào báo AI.**
-- **Logo chữ R** của kênh ở góc phải trên, đậm 85%, là thành phần hợp lệ (không chấm là "logo, watermark"). Logo, watermark, chữ đài truyền hình **của bên khác** là lỗi.
+- **Logo chữ R** của kênh ở góc phải trên, đậm 80%, là thành phần hợp lệ (không chấm là "logo, watermark"). Logo, watermark, chữ đài truyền hình **của bên khác** là lỗi.
 
 ## Nhịp mở đầu
 - Cảnh mở là hình ấn tượng nhất, có tính hook nhất của tập; lần chuyển cảnh đầu nằm trong giây 5-8, sang cú máy khác (Sếp chốt 2026-12-06).
