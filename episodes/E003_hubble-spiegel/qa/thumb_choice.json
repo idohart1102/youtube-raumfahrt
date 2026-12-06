@@ -1,0 +1,23 @@
+{
+ "offer": {
+  "1": {
+   "file": "P1-hubble-13mm.jpg",
+   "sha": "fe2509aa6bfcad90",
+   "vidiq": 84,
+   "ly_do": "Phép thử 1 giây đạt rõ nhất: nhận ra Hubble ngay, chữ HUBBLE gánh từ khóa vắng trong tiêu đề, con số 1,3 mm nói nguyên nhân và khác con số 2 µm của tiêu đề; vidIQ 84",
+   "chu_tren_anh": "HUBBLE / 1,3 MM (Hubble / 1,3 milimet: thấu kính dụng cụ đo lệch 1,3 mm)",
+   "nguon": "F05 NASA SVS 13082 (phim 16 mm SM1, 1993), phạm vi công cộng"
+  },
+  "2": {
+   "file": "P2-nicollier.jpg",
+   "sha": "e3635fd06ead1313",
+   "vidiq": 81,
+   "ly_do": "Khác hướng: con người thay vật thể (Claude Nicollier, góc Thụy Sĩ), cảm xúc giải cứu thay bí ẩn kỹ thuật; vidIQ 81",
+   "chu_tren_anh": "HUBBLE-RETTUNG (cuộc giải cứu Hubble)",
+   "nguon": "F17 NASA sts061-07-003 (04/12/1993), phạm vi công cộng"
+  }
+ },
+ "recommended": "1",
+ "offered_ts": "2026-12-06T18:02:57",
+ "pick": null
+}

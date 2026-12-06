@@ -8,3 +8,12 @@ P2-rettung.jpg:
   rejected: người quá nhỏ, không ra biến thể B; không vào 2 phương án
 P2b-nicollier.jpg:
   nguon: F17 NASA sts061-07-003 cắt sát (phạm vi công cộng)
+P1v52-hubble-13mm.jpg:
+  nguon: F05 khung 170 s (NASA SVS 13082, phạm vi công cộng); bản v5.2 không nhãn thời điểm = goi-dang/thumb/P1
+P2v52-nicollier.jpg:
+  nguon: F17 NASA sts061-07-003 cắt sát; bản v5.2 = goi-dang/thumb/P2
+P1-hubble-13mm.jpg:
+  rejected: bản có nhãn thời điểm Mono, bỏ theo luật v5.2
+P2b-nicollier.jpg:
+  nguon: F17 NASA sts061-07-003 cắt sát
+  rejected: bản có nhãn thời điểm Mono, bỏ theo luật v5.2

@@ -2,11 +2,12 @@
 
 | Cảnh | Nguồn | Cờ |
 |---|---|---|
-| s004 | F09 840.1s | đứng hình từ 0.0 s; đứng hình từ 1.5 s |
-| s017 | F06 233.7s | đứng hình từ 3.6 s |
-| s101 | F09 908.7s | đứng hình từ 1.3 s; đứng hình từ 3.7 s |
-| s102 | F09 915.2s | đứng hình từ 1.2 s |
-| s142 | F09 1307.2s | đứng hình từ 0.0 s |
+| p011 | F09 840.1s | đứng hình từ 0.0 s; đứng hình từ 1.6 s; đứng hình từ 4.2 s |
+| p027 | F06 1859.6s | đứng hình từ 2.1 s |
+| p053 | F06 1537.4s | đứng hình từ 0.3 s; đứng hình từ 2.4 s |
+| p067 | F12 1419.4s | đứng hình từ 0.6 s; đứng hình từ 2.8 s |
+| p078 | F09 1001.0s | đứng hình từ 2.0 s |
+| p085 | F34 1063.5s | đứng hình từ 0.0 s; đứng hình từ 2.0 s |
 
 ## Hai đầu clip (bộ máy bản 5)
 | Cảnh | Đầu | Lỗi | Cách sửa |

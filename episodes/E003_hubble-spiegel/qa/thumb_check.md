@@ -1,0 +1,4 @@
+| Ảnh | Kết quả | Ghi chú |
+|---|---|---|
+| P1-hubble-13mm.png@fe2509aa6b | ĐẠT | Đúng dáng Hubble thời tàu con thoi. Chưa xác minh ngày chụp. Không thấy mặt người nhận diện được, chữ rác, watermark hay nhãn AI. Theo NASA, 1,3 mm là sai lệch trong thiết bị kiểm tra gương. Khi dựng lại, ghi rõ trong prompt dùng ảnh tư liệu Hubble có ngày chụp xác minh được và giữ nguyên chi tiết thiết bị. [NASA](https://science.nasa.gov/mission/hubble/observatory/design/optics/hubbles-mirror-flaw/) [gpt-6.2-sol] |
+| P2-nicollier.png@e3635fd06e | ĐẠT | Chân dung phù hợp chủ đề sửa Hubble. Khoang tàu và trang bị phù hợp thời tàu con thoi. Không thấy nhãn AI, chữ rác hay watermark. Cần xác minh ngày chụp của đúng khung này. Prompt nên ghi «Dùng ảnh tư liệu đã xác minh của Claude Nicollier trên Endeavour, STS-61, tháng 12/1993». [Hồ sơ ESA](https://www.esa.int/Newsroom/Press_Releases/Endeavour_returns_from_Hubble_servicing) [gpt-6.2-sol] |

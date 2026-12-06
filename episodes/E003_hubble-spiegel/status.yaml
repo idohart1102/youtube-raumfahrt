@@ -6,7 +6,7 @@ angle: Kính 1,5 tỷ USD bị cận do dụng cụ đo trên mặt đất; NASA
 skin: raumzeugen
 length_group: 15-20
 created: '2026-12-06'
-step: 4b-ke-hoach
+step: 4c-anh-ghep
 can_sep: false
 can_sep_reason: ''
 duration_s: 925.933333
@@ -24,9 +24,9 @@ tokens_claude: null
 cost:
   tts_chars: 22861
   images: 0
-  vidiq_calls: 2
-  gpt_calls: 2
-  gemini_calls: 22
+  vidiq_calls: 4
+  gpt_calls: 4
+  gemini_calls: 23
 drive_link: ''
 purge_at: ''
 channel: ''
@@ -34,9 +34,11 @@ published: ''
 core_ver: 56cf58985491
 title_approved: Das wichtigste Teleskop der Welt war blind – wegen 2 Mikrometern
 title_approved_by: Sếp, 2026-12-06, qua MrBeast (msg_d69f19e45e5e), vidIQ 88
-updated: '2026-12-06T17:44:20'
+updated: '2026-12-06T18:02:57'
 est_minutes: 15.4
 cap_bonus:
   script: 1
   voice: 2
+  sheet: 1
 voice_match: 0.9881
+thumb_choice: chờ Sếp chọn

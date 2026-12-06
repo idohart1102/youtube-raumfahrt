@@ -301,3 +301,21 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T17:34:47 dọn media bị loại [clip-bo] build/public/clips/s167.json (0.0 MB): cảnh s167 không còn trong kế hoạch
 - 2026-12-06T17:34:47 dọn media bị loại [clip-bo] build/public/clips/s167.mp4 (3.7 MB): cảnh s167 không còn trong kế hoạch
 - 2026-12-06T17:34:47 prune.py: đã dọn 196 file, giải phóng 0.43 GB
+- 2026-12-06T17:47:22 dọn media bị loại [clip-bo] build/public/clips/s005.json (0.0 MB): cảnh s005 không còn trong kế hoạch
+- 2026-12-06T17:47:22 dọn media bị loại [clip-bo] build/public/clips/s005.mp4 (9.7 MB): cảnh s005 không còn trong kế hoạch
+- 2026-12-06T17:47:22 dọn media bị loại [clip-bo] build/public/clips/s006.json (0.0 MB): cảnh s006 không còn trong kế hoạch
+- 2026-12-06T17:47:22 dọn media bị loại [clip-bo] build/public/clips/s006.mp4 (7.8 MB): cảnh s006 không còn trong kế hoạch
+- 2026-12-06T17:47:22 dọn media bị loại [clip-bo] build/public/clips/s007.json (0.0 MB): cảnh s007 không còn trong kế hoạch
+- 2026-12-06T17:47:22 dọn media bị loại [clip-bo] build/public/clips/s007.mp4 (2.2 MB): cảnh s007 không còn trong kế hoạch
+- 2026-12-06T17:47:22 dọn media bị loại [clip-bo] build/public/clips/s008.json (0.0 MB): cảnh s008 không còn trong kế hoạch
+- 2026-12-06T17:47:22 dọn media bị loại [clip-bo] build/public/clips/s008.mp4 (2.3 MB): cảnh s008 không còn trong kế hoạch
+- 2026-12-06T17:47:22 dọn media bị loại [clip-bo] build/public/clips/s009.json (0.0 MB): cảnh s009 không còn trong kế hoạch
+- 2026-12-06T17:47:22 dọn media bị loại [clip-bo] build/public/clips/s009.mp4 (2.0 MB): cảnh s009 không còn trong kế hoạch
+- 2026-12-06T17:47:22 dọn media bị loại [clip-bo] build/public/clips/s071.json (0.0 MB): cảnh s071 không còn trong kế hoạch
+- 2026-12-06T17:47:22 dọn media bị loại [clip-bo] build/public/clips/s071.mp4 (2.1 MB): cảnh s071 không còn trong kế hoạch
+- 2026-12-06T17:47:22 dọn media bị loại [clip-bo] build/public/clips/s072.json (0.0 MB): cảnh s072 không còn trong kế hoạch
+- 2026-12-06T17:47:22 dọn media bị loại [clip-bo] build/public/clips/s072.mp4 (5.7 MB): cảnh s072 không còn trong kế hoạch
+- 2026-12-06T17:47:22 prune.py: đã dọn 14 file, giải phóng 0.03 GB
+- 2026-12-06T17:54:38 gỡ cờ dừng: áp bảng mục anh-ghep cho sheet: 24 cảnh trượt 2 lượt ảnh ghép: bỏ cảnh/kéo cảnh kề hoặc thay minh họa theo B.4, không đổi sang hình đứng thay khác (core/policy.yaml, bộ máy bản 5)
+- 2026-12-06T18:30 MrBeast quyết (msg_3c0d3239aa39): sàn video 6 phút đầu dùng đúng luật 75% cho E003 (bỏ đệm 78%); không ngoại lệ cho cảnh Hubble 1990 làm nền chung; lỗi ảnh ghép thiếu logo (sổ lỗi 70) sửa core trên main, sau upgrade-core các cảnh chỉ trượt vì logo được thêm 1 lượt soi.
+- 2026-12-06T18:02:57 thumbnail: trình Sếp 2 phương án (P1 P1-hubble-13mm.jpg vidIQ 84, khuyên; P2 P2-nicollier.jpg vidIQ 81); chờ Sếp chọn, thumbnail chưa giao kho
