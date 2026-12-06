@@ -24,12 +24,13 @@ Cách đọc dưới đây ĐÃ được Neon High nghe duyệt. Người chấm
 | Capcom | đọc theo "Käpp-Komm" | sổ tên đã nghe (E005 thử tên lượt 1 (qc-lexicon)) |
 | Charlie Duke | đọc theo "Tschaarli Djuk" | sổ tên đã nghe (E005 thử tên lượt 1 (qc-lexicon)) |
 | Duke | đọc theo "Djuk" | sổ tên đã nghe (E005 thử tên lượt 1 (qc-lexicon)) |
-| Kennedy Space Center | đọc theo chữ gốc | sổ tên đã nghe (E005 thử tên lượt 1 (qc-lexicon)) |
+| Kennedy Space Center | đọc theo chữ gốc | sổ tên đã nghe (E003 thử tên lượt 1 (qc-lexicon); E005 thử tên lượt 1) |
 | Saturn fünf | đọc theo chữ gốc | sổ tên đã nghe (E005 thử tên lượt 1 (qc-lexicon)) |
 | Michael Collins | đọc theo "Maikel Kollins" | sổ tên đã nghe (E001 qc-voice ĐẠT) |
 | Collins | đọc theo "Kollins" | sổ tên đã nghe (E005 thử tên lượt 1 (qc-lexicon)) |
 | Columbia | đọc theo "Kolumbia" | sổ tên đã nghe (E005 thử tên lượt 1 (qc-lexicon)) |
 | Richard Koos | đọc theo "Ritschard Kuhs" | sổ tên đã nghe (E005 thử tên lượt 1 (qc-lexicon)) |
+| Richard | đọc theo "Ritscherd" | cổng giọng ĐẠT ở bản giọng hiện tại |
 | Koos | đọc theo "Kuhs" | sổ tên đã nghe (E005 thử tên lượt 1 (qc-lexicon)) |
 | MIT | đọc theo "Em-Ai-Ti" | sổ tên đã nghe (E001 qc-voice v9 ĐẠT sau qc-chapter ch08 v5) |
 | Margaret Hamilton | đọc theo "Margret Hämilton" | sổ tên đã nghe (E005 thử tên lượt 1 (qc-lexicon)) |
@@ -37,6 +38,7 @@ Cách đọc dưới đây ĐÃ được Neon High nghe duyệt. Người chấm
 | Zwölfhunderteins | đọc theo chữ gốc | sổ tên đã nghe (E005 thử tên lượt 1 (qc-lexicon)) |
 | Same type | đọc theo "Ssehm taip" | sổ tên đã nghe (E005 thử tên lượt 3 (qc-lexicon)) |
 | West Crater | đọc theo "West Krehter" | sổ tên đã nghe (E005 thử tên lượt 2 (qc-lexicon)) |
+| Armstrong hat einen Platz | đọc theo "Nun hat Armstrong einen Platz" | cổng giọng ĐẠT ở bản giọng hiện tại |
 | Armstrongs | đọc theo "Armstrongs" | sổ tên đã nghe (E005 thử tên lượt 1 (qc-lexicon)) |
 | Dukes | đọc theo "Djuks" | sổ tên đã nghe (E005 thử tên lượt 1 (qc-lexicon)) |
 | Lynn Dunseith | đọc theo "Linn Danssies" | sổ tên đã nghe (E005 thử tên lượt 2 (qc-lexicon)) |
