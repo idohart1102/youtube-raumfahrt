@@ -613,7 +613,8 @@
      }
     ]
    },
-   "illus_reason": "Strahlengang der sphärischen Aberration ist nicht filmbar; schematische Zeichnung (Spiegel, Strahlen aus Mitte und Rand, zwei Brennpunkte, Lichthof) nach facts F01, F13."
+   "illus_reason": "Strahlengang der sphärischen Aberration ist nicht filmbar; schematische Zeichnung (Spiegel, Strahlen aus Mitte und Rand, zwei Brennpunkte, Lichthof) nach facts F01, F13.",
+   "caption": "Randlicht trifft neben dem Brennpunkt"
   },
   {
    "id": "s040",
@@ -813,7 +814,8 @@
      }
     ]
    },
-   "illus_reason": "Vom Reflective Null Corrector und der abgeplatzten Farbe gibt es keine freie Aufnahme; Ablauf nach dem Allen-Bericht schematisch nachgezeichnet (facts F02, F03)."
+   "illus_reason": "Vom Reflective Null Corrector und der abgeplatzten Farbe gibt es keine freie Aufnahme; Ablauf nach dem Allen-Bericht schematisch nachgezeichnet (facts F02, F03).",
+   "caption": "Prüfgerät des Spiegels, Perkin-Elmer"
   },
   {
    "id": "s047",
@@ -1207,7 +1209,8 @@
    "kind": "clip",
    "src": "F13",
    "in": 761.9,
-   "year": 1993
+   "year": 1993,
+   "caption": "WFPC2 im Reinraum, 1993"
   },
   {
    "id": "s074",
@@ -1476,7 +1479,8 @@
    "kind": "clip",
    "src": "F13",
    "in": 2259.56,
-   "year": 1993
+   "year": 1993,
+   "caption": "COSTAR mit ausklappbaren Spiegelarmen"
   },
   {
    "id": "s080",
@@ -1958,7 +1962,8 @@
    "kind": "still",
    "src": "F20",
    "motion": "in",
-   "year": 1994
+   "year": 1994,
+   "caption": "M100 vor und nach der Reparatur"
   },
   {
    "id": "s140",

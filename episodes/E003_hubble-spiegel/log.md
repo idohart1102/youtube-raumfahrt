@@ -99,3 +99,4 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T15:55:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153520/ch07.mp3 (1.1 MB): bản sao gửi người chấm (qc-voice_20261206-153520); bản gốc còn
 - 2026-12-06T15:55:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261206-153520/ch08.mp3 (1.2 MB): bản sao gửi người chấm (qc-voice_20261206-153520); bản gốc còn
 - 2026-12-06T15:55:11 prune.py: đã dọn 9 file, giải phóng 0.01 GB
+- 2026-12-06T16:06:37 upgrade-core c4a6f879378d → b6c9ed2777fa: MrBeast quyết 2026-12-06: Sếp chốt chú thích người nói + hình khó hiểu (main 86eba1f)
