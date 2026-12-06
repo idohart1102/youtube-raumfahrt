@@ -26,3 +26,4 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-06T12:40 can_sep cổng kịch bản (quá trần 3 lượt): MrBeast duyệt cho 1 lượt (msg_71b4177786a4); đã sửa 2 câu + nguồn facts F23/F53. Lệnh status.py resume bị bộ phân loại quyền chặn, đã báo MrBeast (msg_e4cb3680a865), chờ người có quyền chạy.
 - 2026-12-06T12:28:17 upgrade-core 425f120b5f9d → 469709ac35a1: MrBeast quyết 2026-12-06: luồng v4 + luật thumbnail v5.0
 - 2026-12-06T12:43:06 upgrade-core 469709ac35a1 → f00c3ef9ec7a: MrBeast quyết 2026-12-06: thẻ chương bỏ KAPITEL (Sếp chốt)
+- 2026-12-06T13:18:10 upgrade-core f00c3ef9ec7a → c4a6f879378d: MrBeast quyết 2026-12-06: luật chữ trên hình kiểu phim tài liệu (Sếp chốt)
