@@ -1,0 +1,24 @@
+{
+ "p040": [
+  {
+   "end": "đầu",
+   "kind": "khung đen",
+   "t": 0.57,
+   "shift": 0.67
+  },
+  {
+   "end": "cuối",
+   "kind": "khung đen",
+   "t": 6.2,
+   "shift": -0.67
+  }
+ ],
+ "p077": [
+  {
+   "end": "cuối",
+   "kind": "mờ hẳn so với phần giữa clip (out nét)",
+   "t": 4.17,
+   "shift": -0.6
+  }
+ ]
+}

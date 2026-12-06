@@ -1,0 +1,31 @@
+# Tiếng gốc dùng trong tập (sổ tay A.8, B.2). Khai ở đây rồi đặt [O-TON o01] trong kịch bản.
+# src: id nguồn trong footage.yaml. in/dur: giây trong file nguồn. sub: phụ đề tiếng Đức (ngoặc „…“).
+# who: người nói · ngày (đã kiểm người nói bằng bản ghi lời gốc, không tin Whisper). mute_music: tắt nhạc khi phát (mặc định true).
+# o01:
+#   src: F05
+#   in: 743.8
+#   dur: 1.9
+#   sub: „Houston, wir hatten hier ein Problem.“
+#   who: Jack Swigert · 13. April 1970
+#   speaker_checked: AFJ transcript 55:55:20
+o03:
+  src: F08
+  in: 608.1
+  dur: 10.9
+  sub: '„Und ich freue mich, heute zu verkünden: Nach dem Start 1990 und den Enttäuschungen am Anfang – die Probleme mit Hubble sind vorbei.“'
+  who: Barbara Mikulski · 1994
+  speaker_checked: 'Bild zeigt Mikulski am Pult (Bauchbinde „Sen. Barbara Mikulski“ ab 9:20, sie hält ab 10:20 die M100-Tafel). Wortlaut abgehört (Whisper nur zur Ortung): "And I''m happy to announce today that after its launch now in 1990, some of its earlier disappointments, the trouble with Hubble is over."'
+o01:
+  src: F14
+  in: 121.0
+  dur: 9.0
+  sub: '„Wir sind zu dem Schluss gekommen, dass in der Optik des Teleskops offenbar eine erhebliche sphärische Aberration vorliegt.“'
+  who: Douglas Broome · 1990
+  speaker_checked: 'Moderator stellt die Runde vor und sagt „We will start with Mr. Broome“ (F14 0:14-0:17); Teilnehmerliste SVS 13083: Douglas Broome, HST Program Manager. Bild bei 2:04 zeigt den Sprecher am Pult. Wortlaut abgehört (Whisper nur zur Ortung): "The conclusion we have come to from that is that there is a significant spherical aberration appears to be present in the optics in the optical telescope system optics."'
+o02:
+  src: F15
+  in: 324.4
+  dur: 4.3
+  sub: '„Houston, Endeavour hat einen festen Händedruck mit Mister Hubbles Teleskop.“'
+  who: Richard Covey · 1993
+  speaker_checked: 'Funkspruch an Bord nach dem Einfangen (F15 5:24-5:28, Bild: Kontrollzentrum Houston). Zuschreibung an Kommandant Covey laut NASA-Missionschronik STS-61 / NASA SM1-Seite; Wortlaut abgehört (Whisper nur zur Ortung): "Houston, Endeavour has a firm handshake with Mr. Hubble''s telescope."'

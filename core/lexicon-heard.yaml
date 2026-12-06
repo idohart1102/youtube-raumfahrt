@@ -74,7 +74,6 @@ terms:
   Capcom: {say: Käpp-Komm, src: E005 thử tên lượt 1 (qc-lexicon)}
   Charlie Duke: {say: Tschaarli Djuk, src: E005 thử tên lượt 1 (qc-lexicon)}
   Duke: {say: Djuk, src: E005 thử tên lượt 1 (qc-lexicon)}
-  Kennedy Space Center: {say: null, src: E005 thử tên lượt 1 (qc-lexicon)}
   Saturn fünf: {say: null, src: E005 thử tên lượt 1 (qc-lexicon)}
   Collins: {say: Kollins, src: E005 thử tên lượt 1 (qc-lexicon)}
   Columbia: {say: Kolumbia, src: E005 thử tên lượt 1 (qc-lexicon)}
@@ -101,3 +100,49 @@ terms:
   Same type: {say: Ssehm taip, src: E005 thử tên lượt 3 (qc-lexicon)}
   Same Type: {say: Ssehm Taip, src: E005 thử tên lượt 3 (qc-lexicon)}
   Gene Kranz: {say: Djihn Kranz, src: E005 thử tên lượt 5 (qc-lexicon)}
+  Afrika: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Kennedy Space Center: {say: null, src: E003 thử tên lượt 1 (qc-lexicon); E005 thử tên lượt 1}
+  Discovery: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Loren Shriver: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Hubble: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Nancy Grace Roman: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Roman: {say: Rohmen, src: E003 thử tên lượt 1 (qc-lexicon)}
+  ESA: {say: E-S-A, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Douglas Broome: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Perkin-Elmer: {say: Pörkin-Elmer, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Danbury: {say: Dänberi, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Connecticut: {say: Konnettikatt, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Kodak: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  2½: {say: zweieinhalb, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Dornier: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Friedrichshafen: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  James Crocker: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  COSTAR: {say: Kostar, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Alabama: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Texas: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Challenger: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  STS-61: {say: Es-Te-Es einundsechzig, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Jeffrey Hoffman: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Kathryn Thornton: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Tom Akers: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Akers: {say: Ejkers, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Claude Nicollier: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Lausanne: {say: Losann, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Genf: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Südpazifik: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Somalia: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Baltimore: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  M100: {say: Em-Hundert, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Barbara Mikulski: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Hubble Deep Field: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Smithsonian: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  4-Meter-Spiegel: {say: null, src: E003 thử tên lượt 1 (qc-lexicon)}
+  NRO: {say: En-Er-O, src: E003 thử tên lượt 1 (qc-lexicon)}
+  Lew Allen: {say: null, src: E003 thử tên lượt 2 (qc-lexicon)}
+  Kenneth Bowersox: {say: null, src: E003 thử tên lượt 2 (qc-lexicon)}
+  Richard Covey: {say: null, src: E003 thử tên lượt 3 (qc-lexicon)}
+  Nicollier: {say: Nikoljeh, src: E003 thử tên lượt 6 (qc-lexicon)}
+  Covey: {say: Kawwi, src: E003 thử tên lượt 6 (qc-lexicon)}
+  WFPC2: {say: Weh-Ef-Pe-Ze zwei, src: E003 thử tên lượt 6 (qc-lexicon)}
+  Story Musgrave: {say: null, src: E003 thử tên lượt 7 (qc-lexicon)}
+  Musgrave: {say: null, src: E003 thử tên lượt 9 (qc-lexicon)}

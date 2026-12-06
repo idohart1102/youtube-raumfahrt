@@ -8,7 +8,8 @@ Video tổng hợp bằng ffmpeg trong thư mục thử (không đụng episodes
  (3) nền vũ trụ đen 16:9 có vật thể sáng chạy ngang (kiểu mô phỏng SVS) → KHÔNG cắt; vật thể đứng giữa nền đen → KHÔNG cắt;
  (4) 16:9 kín khung → không cắt; phim 4:3 thường (640x480) → hành vi cũ, không cắt nhầm;
  (5) crop tay / no_crop trong footage.yaml thắng dò máy (source_crop không gọi dò);
- (6) dò theo đoạn cảnh (span) cũng bắt pillarbox; (7) main(): cache crops.json cũ lưu "không cắt" cho nguồn rộng được dò lại.
+ (6) dò theo đoạn cảnh (span) cũng bắt pillarbox; (8) sổ lỗi 82: phim tối 4:3 trong 854x480 (F05 E004, thật + tổng hợp),
+ 640x480, 720x576, 1440x1080, dải xám đậm có nhiễu và logo, cảnh đêm không cắt; (7) main(): cache crops.json cũ lưu "không cắt" cho nguồn rộng được dò lại.
 """
 import os
 import shutil
@@ -75,6 +76,40 @@ check('4 16:9 kín khung → không cắt (hoặc khung đủ)', c == pa.FULL or
 c = pa.cropdetect(old43, 6.0)
 check('4b phim 4:3 thường 640x480 → không cắt nhầm', c == pa.FULL or near(c, 640, 480, 0, 0), c)
 
+# (8) sổ lỗi 82: mọi cỡ khung, phim tối, dải xám đậm có nhiễu + logo nhỏ; cảnh tối thật không bị cắt
+DARK = 'eq=brightness=-0.32:contrast=0.7'   # hình tối kiểu phim JSC (độ sáng giữa thấp, ngưỡng 60 cũ ăn vào hình)
+f05s = mk('f05syn', '-f', 'lavfi', '-i', 'testsrc2=s=640x480:d=12', '-vf', f'{DARK},pad=854:480:107:0:0x070707,setsar=1280/1281')
+s640 = mk('lb640', '-f', 'lavfi', '-i', 'testsrc2=s=640x360:d=12', '-vf', 'pad=640:480:0:60:black')
+s576 = mk('pb720', '-f', 'lavfi', '-i', 'testsrc2=s=540x576:d=12', '-vf', 'pad=720:576:90:0:black,setsar=16/11')
+s1440 = mk('pb1440', '-f', 'lavfi', '-i', 'testsrc2=s=1080x1080:d=12', '-vf', 'pad=1440:1080:180:0:black,setsar=4/3')
+gray = mk('gray', '-f', 'lavfi', '-i', 'testsrc2=s=1440x1080:d=12', '-vf',
+          'pad=1920:1080:240:0:0x303030,noise=alls=10:allf=t,drawbox=x=40:y=60:w=120:h=60:color=white:t=fill')
+night = mk('night', '-f', 'lavfi', '-i', 'color=c=0x050505:s=854x480:d=12', '-f', 'lavfi', '-i', 'testsrc2=s=200x480:d=12',
+           '-filter_complex', "[0][1]overlay=x='40+t*45':y=0,noise=alls=4:allf=t")
+c = pa.cropdetect(f05s, 6.0)
+check('8a phim tối 4:3 trong 854x480 (ca F05 tổng hợp) → 640:480:108:0 (±8)', near(c, 640, 480, 107, 0), c)
+c = pa.cropdetect(s640, 6.0)
+check('8b letterbox 16:9 trong 640x480 → 640:360:0:60', near(c, 640, 360, 0, 60), c)
+c = pa.cropdetect(s576, 6.0)
+check('8c pillarbox trong 720x576 (SAR 16:11) → 540:576:90:0', near(c, 540, 576, 90, 0), c)
+c = pa.cropdetect(s1440, 6.0)
+check('8d pillarbox trong 1440x1080 anamorphic → 1080:1080:180:0', near(c, 1080, 1080, 180, 0), c)
+c = pa.cropdetect(gray, 6.0)
+check('8e dải xám đậm 0x30 có nhiễu + logo nhỏ trong dải → 1440:1080:240:0', near(c, 1440, 1080, 240, 0), c)
+c = pa.cropdetect(night, 6.0)
+check('8f cảnh đêm 854x480, vật thể cao hết khung chạy ngang → không cắt', c == pa.FULL, c)
+c = pa.cropdetect(f05s, 4.0, span=(3.0, 5.0))
+check('8g dò theo đoạn cảnh ngắn (2 s) trên phim tối 854x480 → bắt pillarbox', near(c, 640, 480, 107, 0), c)
+F05 = Path(os.environ.get('RZ_F05') or (REPO.parent / 'tuna' / 'episodes' / 'E004_skylab4-weihnachten' / 'media' / 'raw'
+                                         / 'F05-B-Roll-Skylab-NASA-JSC.mp4'))
+if F05.exists():  # file thật của E004 (chỉ đọc); máy không có thì bỏ qua
+    c = pa.cropdetect(F05, rz.duration(F05) / 2)
+    m = [int(v) for v in c.split(':')] if c != pa.FULL else [854, 480, 0, 0]
+    check('8h F05 thật (E004, 854x480, hình x 104-750) → cắt 2 dải dọc, giữ đủ cao',
+          100 <= m[2] <= 110 and 744 <= m[2] + m[0] <= 756 and m[1] == 480, c)
+else:
+    print('BỎ QUA 8h: không có F05 thật (đặt RZ_F05=<đường dẫn>)')
+
 called = []
 orig = pa.cropdetect
 pa.cropdetect = lambda *a, **k: called.append(a) or '1:1:0:0'
@@ -106,7 +141,8 @@ rz.save_json(ep / 'build' / 'cuts.json', [{'id': 's001', 'src': 'F01', 'in': 3.0
 rz.save_json(ep / 'build' / 'episode.json', {'scenes': [{'id': 's001', 'kind': 'clip', 'src': 'clips/s001.mp4', 'start': 0, 'end': 3},
                                                         {'id': 's002', 'kind': 'clip', 'src': 'clips/s002.mp4', 'start': 3, 'end': 6}]})
 rz.save_json(ep / 'build' / 'crops.json', {'F01@None': 'iw:ih:0:0', 'F01@cut3.00': 'iw:ih:0:0',
-                                           'F02@None': 'iw:ih:0:0', 'F02@cut3.00': 'iw:ih:0:0'})
+                                           'F02@None': 'iw:ih:0:0', 'F02@cut3.00': 'iw:ih:0:0',
+                                           '_rechecked_v76': ['F01@None', 'F01@cut3.00']})
 import sigs  # noqa: E402
 sigs.state = lambda ep, gate: (True, '')  # lớp chặn 1 coi như ĐẠT (không phải đối tượng thử)
 argv = sys.argv

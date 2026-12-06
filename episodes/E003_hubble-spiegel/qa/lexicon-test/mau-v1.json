@@ -1,0 +1,425 @@
+[
+ {
+  "n": 1,
+  "term": "Afrika",
+  "sentence": "Unter ihr zieht Afrika vorbei.",
+  "sent_to_tts": "Unter ihr zieht Afrika vorbei.",
+  "lexicon": null,
+  "start": 0.0,
+  "end": 2.5
+ },
+ {
+  "n": 2,
+  "term": "Kennedy Space Center",
+  "sentence": "24. April 1990, Kennedy Space Center in Florida.",
+  "sent_to_tts": "24. April 1990, Kennedy Space Center in Florida.",
+  "lexicon": null,
+  "start": 3.7,
+  "end": 10.0
+ },
+ {
+  "n": 3,
+  "term": "Discovery",
+  "sentence": "Die Raumfähre Discovery hebt ab.",
+  "sent_to_tts": "Die Raumfähre Discovery hebt ab.",
+  "lexicon": null,
+  "start": 11.2,
+  "end": 13.8
+ },
+ {
+  "n": 4,
+  "term": "Loren Shriver",
+  "sentence": "An Bord sind fünf Astronauten unter Kommandant Loren Shriver.",
+  "sent_to_tts": "An Bord sind fünf Astronauten unter Kommandant Loren Schreiwer.",
+  "lexicon": null,
+  "start": 15.0,
+  "end": 19.6
+ },
+ {
+  "n": 5,
+  "term": "Hubble",
+  "sentence": "Gebaut wird Hubble von der NASA, gemeinsam mit der europäischen Raumfahrtagentur ESA.",
+  "sent_to_tts": "Gebaut wird Hubble von der NASA, gemeinsam mit der europäischen Raumfahrtagentur E-S-A.",
+  "lexicon": null,
+  "start": 20.8,
+  "end": 27.3
+ },
+ {
+  "n": 6,
+  "term": "Nancy Grace Roman",
+  "sentence": "Bei der NASA treibt in den Sechzigerjahren eine Astronomin den Plan voran: Nancy Grace Roman, die erste Chefin für Astronomie der Behörde.",
+  "sent_to_tts": "Bei der NASA treibt in den Sechzigerjahren eine Astronomin den Plan voran: Nancy Grace Rohmen, die erste Chefin für Astronomie der Behörde.",
+  "lexicon": null,
+  "start": 28.5,
+  "end": 38.4
+ },
+ {
+  "n": 7,
+  "term": "Roman",
+  "sentence": "Bei der NASA treibt in den Sechzigerjahren eine Astronomin den Plan voran: Nancy Grace Roman, die erste Chefin für Astronomie der Behörde.",
+  "sent_to_tts": "Bei der NASA treibt in den Sechzigerjahren eine Astronomin den Plan voran: Nancy Grace Rohmen, die erste Chefin für Astronomie der Behörde.",
+  "lexicon": "Rohmen",
+  "start": 39.6,
+  "end": 49.5
+ },
+ {
+  "n": 8,
+  "term": "ESA",
+  "sentence": "Gebaut wird Hubble von der NASA, gemeinsam mit der europäischen Raumfahrtagentur ESA.",
+  "sent_to_tts": "Gebaut wird Hubble von der NASA, gemeinsam mit der europäischen Raumfahrtagentur E-S-A.",
+  "lexicon": "E-S-A",
+  "start": 50.7,
+  "end": 57.2
+ },
+ {
+  "n": 9,
+  "term": "Douglas Broome",
+  "sentence": "Hubble-Programmleiter Douglas Broome erklärt, was sie gefunden haben.",
+  "sent_to_tts": "Hubble-Programmleiter Douglas Bruhm erklärt, was sie gefunden haben.",
+  "lexicon": null,
+  "start": 58.4,
+  "end": 63.3
+ },
+ {
+  "n": 10,
+  "term": "Perkin-Elmer",
+  "sentence": "Den Spiegel schleift die Firma Perkin-Elmer in Danbury, Connecticut.",
+  "sent_to_tts": "Den Spiegel schleift die Firma Pörkin-Elmer in Dänberi, Konnettikatt.",
+  "lexicon": "Pörkin-Elmer",
+  "start": 64.5,
+  "end": 69.8
+ },
+ {
+  "n": 11,
+  "term": "Danbury",
+  "sentence": "Den Spiegel schleift die Firma Perkin-Elmer in Danbury, Connecticut.",
+  "sent_to_tts": "Den Spiegel schleift die Firma Pörkin-Elmer in Dänberi, Konnettikatt.",
+  "lexicon": "Dänberi",
+  "start": 71.0,
+  "end": 76.3
+ },
+ {
+  "n": 12,
+  "term": "Connecticut",
+  "sentence": "Den Spiegel schleift die Firma Perkin-Elmer in Danbury, Connecticut.",
+  "sent_to_tts": "Den Spiegel schleift die Firma Pörkin-Elmer in Dänberi, Konnettikatt.",
+  "lexicon": "Konnettikatt",
+  "start": 77.5,
+  "end": 82.8
+ },
+ {
+  "n": 13,
+  "term": "Lew Allen",
+  "sentence": "Eine Untersuchungskommission unter Lew Allen findet den Fehler 1990 im Gerät selbst.",
+  "sent_to_tts": "Eine Untersuchungskommission unter Lew Allen findet den Fehler 1990 im Gerät selbst.",
+  "lexicon": null,
+  "start": 84.0,
+  "end": 90.8
+ },
+ {
+  "n": 14,
+  "term": "Kodak",
+  "sentence": "Ein zweiter Spiegel war bei Kodak geschliffen worden, als Reserve, mit einem anderen Verfahren.",
+  "sent_to_tts": "Ein zweiter Spiegel war bei Kodak geschliffen worden, als Reserve, mit einem anderen Verfahren.",
+  "lexicon": null,
+  "start": 92.0,
+  "end": 97.6
+ },
+ {
+  "n": 15,
+  "term": "2½",
+  "sentence": "Und im Kinofilm „Die nackte Kanone 2½“ hängt ein Bild von Hubble neben der Titanic und der Hindenburg.",
+  "sent_to_tts": "Und im Kinofilm „Die nackte Kanone zweieinhalb“ hängt ein Bild von Hubble neben der Titanic und der Hindenburg.",
+  "lexicon": "zweieinhalb",
+  "start": 98.8,
+  "end": 106.1
+ },
+ {
+  "n": 16,
+  "term": "WFPC2",
+  "sentence": "Eine neue Weitwinkelkamera ist ohnehin schon in Arbeit, die WFPC2.",
+  "sent_to_tts": "Eine neue Weitwinkelkamera ist ohnehin schon in Arbeit, die We-Ef-Pe-Ze zwei.",
+  "lexicon": "We-Ef-Pe-Ze zwei",
+  "start": 107.3,
+  "end": 113.0
+ },
+ {
+  "n": 17,
+  "term": "Dornier",
+  "sentence": "Darunter eine europäische Kamera für sehr lichtschwache Objekte, gebaut von Dornier in Friedrichshafen.",
+  "sent_to_tts": "Darunter eine europäische Kamera für sehr lichtschwache Objekte, gebaut von Dornier in Friedrichshafen.",
+  "lexicon": null,
+  "start": 114.2,
+  "end": 121.1
+ },
+ {
+  "n": 18,
+  "term": "Friedrichshafen",
+  "sentence": "Darunter eine europäische Kamera für sehr lichtschwache Objekte, gebaut von Dornier in Friedrichshafen.",
+  "sent_to_tts": "Darunter eine europäische Kamera für sehr lichtschwache Objekte, gebaut von Dornier in Friedrichshafen.",
+  "lexicon": null,
+  "start": 122.3,
+  "end": 129.3
+ },
+ {
+  "n": 19,
+  "term": "James Crocker",
+  "sentence": "Unter ihnen ist der US-Optikingenieur James Crocker.",
+  "sent_to_tts": "Unter ihnen ist der US-Optikingenieur James Crocker.",
+  "lexicon": null,
+  "start": 130.5,
+  "end": 134.7
+ },
+ {
+  "n": 20,
+  "term": "COSTAR",
+  "sentence": "Daraus wird COSTAR, ein Kasten etwa so groß wie eine Telefonzelle.",
+  "sent_to_tts": "Daraus wird Kostar, ein Kasten etwa so groß wie eine Telefonzelle.",
+  "lexicon": "Kostar",
+  "start": 135.9,
+  "end": 140.9
+ },
+ {
+  "n": 21,
+  "term": "Alabama",
+  "sentence": "In großen Wassertanks in Alabama und Texas, an Nachbauten des Teleskops.",
+  "sent_to_tts": "In großen Wassertanks in Alabama und Texas, an Nachbauten des Teleskops.",
+  "lexicon": null,
+  "start": 142.1,
+  "end": 147.5
+ },
+ {
+  "n": 22,
+  "term": "Texas",
+  "sentence": "In großen Wassertanks in Alabama und Texas, an Nachbauten des Teleskops.",
+  "sent_to_tts": "In großen Wassertanks in Alabama und Texas, an Nachbauten des Teleskops.",
+  "lexicon": null,
+  "start": 148.7,
+  "end": 154.1
+ },
+ {
+  "n": 23,
+  "term": "Challenger",
+  "sentence": "Nach dem Unglück der Challenger 1986 und nach dem Spiegel braucht die Behörde einen Erfolg.",
+  "sent_to_tts": "Nach dem Unglück der Challenger 1986 und nach dem Spiegel braucht die Behörde einen Erfolg.",
+  "lexicon": null,
+  "start": 155.3,
+  "end": 162.4
+ },
+ {
+  "n": 24,
+  "term": "Endeavour",
+  "sentence": "Die Raumfähre Endeavour startet in die Nacht.",
+  "sent_to_tts": "Die Raumfähre Endewwer startet in die Nacht.",
+  "lexicon": "Endewwer",
+  "start": 163.6,
+  "end": 167.1
+ },
+ {
+  "n": 25,
+  "term": "STS-61",
+  "sentence": "Mission STS-61.",
+  "sent_to_tts": "Mission Es-Te-Es einundsechzig.",
+  "lexicon": "Es-Te-Es einundsechzig",
+  "start": 168.3,
+  "end": 171.5
+ },
+ {
+  "n": 26,
+  "term": "Richard Covey",
+  "sentence": "An Bord ist Kommandant Richard Covey, dazu Kenneth Bowersox, Story Musgrave, Jeffrey Hoffman, Kathryn Thornton und Tom Akers.",
+  "sent_to_tts": "An Bord ist Kommandant Richard Kawwi, dazu Kenneth Bauersox, Story Massgrejw, Jeffrey Hoffman, Kathryn Thornton und Tom Ejkers.",
+  "lexicon": null,
+  "start": 172.7,
+  "end": 184.3
+ },
+ {
+  "n": 27,
+  "term": "Covey",
+  "sentence": "An Bord ist Kommandant Richard Covey, dazu Kenneth Bowersox, Story Musgrave, Jeffrey Hoffman, Kathryn Thornton und Tom Akers.",
+  "sent_to_tts": "An Bord ist Kommandant Richard Kawwi, dazu Kenneth Bauersox, Story Massgrejw, Jeffrey Hoffman, Kathryn Thornton und Tom Ejkers.",
+  "lexicon": "Kawwi",
+  "start": 185.5,
+  "end": 197.2
+ },
+ {
+  "n": 28,
+  "term": "Kenneth Bowersox",
+  "sentence": "An Bord ist Kommandant Richard Covey, dazu Kenneth Bowersox, Story Musgrave, Jeffrey Hoffman, Kathryn Thornton und Tom Akers.",
+  "sent_to_tts": "An Bord ist Kommandant Richard Kawwi, dazu Kenneth Bauersox, Story Massgrejw, Jeffrey Hoffman, Kathryn Thornton und Tom Ejkers.",
+  "lexicon": null,
+  "start": 198.4,
+  "end": 210.1
+ },
+ {
+  "n": 29,
+  "term": "Story Musgrave",
+  "sentence": "An Bord ist Kommandant Richard Covey, dazu Kenneth Bowersox, Story Musgrave, Jeffrey Hoffman, Kathryn Thornton und Tom Akers.",
+  "sent_to_tts": "An Bord ist Kommandant Richard Kawwi, dazu Kenneth Bauersox, Story Massgrejw, Jeffrey Hoffman, Kathryn Thornton und Tom Ejkers.",
+  "lexicon": null,
+  "start": 211.3,
+  "end": 223.0
+ },
+ {
+  "n": 30,
+  "term": "Musgrave",
+  "sentence": "An Bord ist Kommandant Richard Covey, dazu Kenneth Bowersox, Story Musgrave, Jeffrey Hoffman, Kathryn Thornton und Tom Akers.",
+  "sent_to_tts": "An Bord ist Kommandant Richard Kawwi, dazu Kenneth Bauersox, Story Massgrejw, Jeffrey Hoffman, Kathryn Thornton und Tom Ejkers.",
+  "lexicon": "Massgrejw",
+  "start": 224.2,
+  "end": 235.8
+ },
+ {
+  "n": 31,
+  "term": "Jeffrey Hoffman",
+  "sentence": "An Bord ist Kommandant Richard Covey, dazu Kenneth Bowersox, Story Musgrave, Jeffrey Hoffman, Kathryn Thornton und Tom Akers.",
+  "sent_to_tts": "An Bord ist Kommandant Richard Kawwi, dazu Kenneth Bauersox, Story Massgrejw, Jeffrey Hoffman, Kathryn Thornton und Tom Ejkers.",
+  "lexicon": null,
+  "start": 237.0,
+  "end": 248.7
+ },
+ {
+  "n": 32,
+  "term": "Kathryn Thornton",
+  "sentence": "An Bord ist Kommandant Richard Covey, dazu Kenneth Bowersox, Story Musgrave, Jeffrey Hoffman, Kathryn Thornton und Tom Akers.",
+  "sent_to_tts": "An Bord ist Kommandant Richard Kawwi, dazu Kenneth Bauersox, Story Massgrejw, Jeffrey Hoffman, Kathryn Thornton und Tom Ejkers.",
+  "lexicon": null,
+  "start": 249.9,
+  "end": 261.6
+ },
+ {
+  "n": 33,
+  "term": "Tom Akers",
+  "sentence": "An Bord ist Kommandant Richard Covey, dazu Kenneth Bowersox, Story Musgrave, Jeffrey Hoffman, Kathryn Thornton und Tom Akers.",
+  "sent_to_tts": "An Bord ist Kommandant Richard Kawwi, dazu Kenneth Bauersox, Story Massgrejw, Jeffrey Hoffman, Kathryn Thornton und Tom Ejkers.",
+  "lexicon": null,
+  "start": 262.8,
+  "end": 274.5
+ },
+ {
+  "n": 34,
+  "term": "Akers",
+  "sentence": "An Bord ist Kommandant Richard Covey, dazu Kenneth Bowersox, Story Musgrave, Jeffrey Hoffman, Kathryn Thornton und Tom Akers.",
+  "sent_to_tts": "An Bord ist Kommandant Richard Kawwi, dazu Kenneth Bauersox, Story Massgrejw, Jeffrey Hoffman, Kathryn Thornton und Tom Ejkers.",
+  "lexicon": "Ejkers",
+  "start": 275.7,
+  "end": 287.3
+ },
+ {
+  "n": 35,
+  "term": "Claude Nicollier",
+  "sentence": "Claude Nicollier, Jahrgang 1944, der erste Astronaut der Schweiz.",
+  "sent_to_tts": "Klohd Nikolljee, Jahrgang 1944, der erste Astronaut der Schweiz.",
+  "lexicon": null,
+  "start": 288.5,
+  "end": 295.1
+ },
+ {
+  "n": 36,
+  "term": "Nicollier",
+  "sentence": "Claude Nicollier, Jahrgang 1944, der erste Astronaut der Schweiz.",
+  "sent_to_tts": "Klohd Nikolljee, Jahrgang 1944, der erste Astronaut der Schweiz.",
+  "lexicon": "Nikolljee",
+  "start": 296.3,
+  "end": 302.9
+ },
+ {
+  "n": 37,
+  "term": "Lausanne",
+  "sentence": "Er hat in Lausanne Physik studiert und in Genf als Astronom gearbeitet.",
+  "sent_to_tts": "Er hat in Losann Physik studiert und in Genf als Astronom gearbeitet.",
+  "lexicon": "Losann",
+  "start": 304.1,
+  "end": 309.2
+ },
+ {
+  "n": 38,
+  "term": "Genf",
+  "sentence": "Er hat in Lausanne Physik studiert und in Genf als Astronom gearbeitet.",
+  "sent_to_tts": "Er hat in Losann Physik studiert und in Genf als Astronom gearbeitet.",
+  "lexicon": null,
+  "start": 310.4,
+  "end": 315.4
+ },
+ {
+  "n": 39,
+  "term": "Südpazifik",
+  "sentence": "Elf Tonnen Teleskop, gefangen über dem Südpazifik.",
+  "sent_to_tts": "Elf Tonnen Teleskop, gefangen über dem Südpazifik.",
+  "lexicon": null,
+  "start": 316.6,
+  "end": 320.6
+ },
+ {
+  "n": 40,
+  "term": "Somalia",
+  "sentence": "Über Somalia lässt sie los.",
+  "sent_to_tts": "Über Somalia lässt sie los.",
+  "lexicon": null,
+  "start": 321.8,
+  "end": 324.3
+ },
+ {
+  "n": 41,
+  "term": "Baltimore",
+  "sentence": "Mitte Dezember im Institut für Hubble in Baltimore.",
+  "sent_to_tts": "Mitte Dezember im Institut für Hubble in Baltimore.",
+  "lexicon": null,
+  "start": 325.5,
+  "end": 329.4
+ },
+ {
+  "n": 42,
+  "term": "M100",
+  "sentence": "Nebeneinander: das Zentrum der Galaxie M100, einmal vor, einmal nach der Reparatur.",
+  "sent_to_tts": "Nebeneinander: das Zentrum der Galaxie Em-Hundert, einmal vor, einmal nach der Reparatur.",
+  "lexicon": "Em-Hundert",
+  "start": 330.6,
+  "end": 337.2
+ },
+ {
+  "n": 43,
+  "term": "Barbara Mikulski",
+  "sentence": "Am Rednerpult steht Barbara Mikulski.",
+  "sent_to_tts": "Am Rednerpult steht Barbara Mikulski.",
+  "lexicon": null,
+  "start": 338.4,
+  "end": 341.2
+ },
+ {
+  "n": 44,
+  "term": "Hubble Deep Field",
+  "sentence": "Das Hubble Deep Field, Tausende Galaxien in einem winzigen Stück Himmel.",
+  "sent_to_tts": "Das Hubble Deep Field, Tausende Galaxien in einem winzigen Stück Himmel.",
+  "lexicon": null,
+  "start": 342.4,
+  "end": 347.8
+ },
+ {
+  "n": 45,
+  "term": "Smithsonian",
+  "sentence": "Heute gehört die Brille dem Smithsonian-Museum für Luft- und Raumfahrt.",
+  "sent_to_tts": "Heute gehört die Brille dem Smithsonian-Museum für Luft- und Raumfahrt.",
+  "lexicon": null,
+  "start": 349.0,
+  "end": 353.7
+ },
+ {
+  "n": 46,
+  "term": "4-Meter-Spiegel",
+  "sentence": "Am 30. August 2026 ist es gestartet, mit einem 2,4-Meter-Spiegel.",
+  "sent_to_tts": "Am 30. August 2026 ist es gestartet, mit einem 2,4-Meter-Spiegel.",
+  "lexicon": null,
+  "start": 354.9,
+  "end": 361.6
+ },
+ {
+  "n": 47,
+  "term": "NRO",
+  "sentence": "Er stammt aus Beständen des US-Aufklärungsamts NRO, das der NASA 2012 zwei fertige Teleskope überlassen hat.",
+  "sent_to_tts": "Er stammt aus Beständen des US-Aufklärungsamts En-Er-O, das der NASA 2012 zwei fertige Teleskope überlassen hat.",
+  "lexicon": "En-Er-O",
+  "start": 362.8,
+  "end": 371.6
+ }
+]

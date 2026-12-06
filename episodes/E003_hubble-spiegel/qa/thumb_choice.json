@@ -1,0 +1,35 @@
+{
+ "offer": {
+  "1": {
+   "file": "PA1-hubble-13mm-vidiq84-vi-hubble-1-3-milimet.jpg",
+   "sha": "fe2509aa6bfcad90",
+   "vidiq": 84,
+   "ly_do": "Phép thử 1 giây đạt rõ nhất: nhận ra Hubble ngay, chữ HUBBLE gánh từ khóa vắng trong tiêu đề, con số 1,3 mm nói nguyên nhân; vidIQ 84",
+   "chu_tren_anh": "HUBBLE / 1,3 MM (Hubble 1,3 milimet)",
+   "nguon": "F05 NASA SVS 13082 (phim 16 mm SM1, 1993), phạm vi công cộng",
+   "vi": "hubble-1-3-milimet"
+  },
+  "2": {
+   "file": "PA2-nicollier-vidiq81-vi-cuoc-giai-cuu-hubble.jpg",
+   "sha": "e3635fd06ead1313",
+   "vidiq": 81,
+   "ly_do": "Khác hướng: con người thay vật thể (Claude Nicollier, góc Thụy Sĩ), cảm xúc giải cứu thay bí ẩn kỹ thuật; vidIQ 81",
+   "chu_tren_anh": "HUBBLE-RETTUNG (cuộc giải cứu Hubble)",
+   "nguon": "F17 NASA sts061-07-003 (04/12/1993), phạm vi công cộng",
+   "vi": "cuoc-giai-cuu-hubble"
+  }
+ },
+ "recommended": "1",
+ "offered_ts": "2026-12-06T18:47:35",
+ "pick": [
+  "PA1-hubble-13mm-vidiq84-vi-hubble-1-3-milimet.jpg",
+  "PA2-nicollier-vidiq81-vi-cuoc-giai-cuu-hubble.jpg"
+ ],
+ "pick_keys": [
+  "1",
+  "2"
+ ],
+ "by": "sep",
+ "ts": "2026-12-06T23:05:24",
+ "note": "Sếp chốt 2026-12-06 (qua MrBeast, msg_c64c3014e25c): giao kho cả 2 phương án, Sếp chọn khi đăng"
+}

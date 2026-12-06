@@ -1,8 +1,8 @@
 """Bước 4c (máy, 0 token Claude): chuẩn bị thư mục public cho Remotion từ build/cuts.json và build/episode.json.
 
   .venv/bin/python core/scripts/prep_assets.py E001 [--jobs 4]
-- Cắt từng clip đúng độ dài cảnh: bỏ viền đen (dò một lần mỗi nguồn ở cảnh sáng `crop_at` và ở chính đoạn cảnh; cả phim 4:3
-  đóng trong khung 16:9, sổ lỗi 76; crop tay trong footage.yaml thắng dò máy), phóng kín 1920x1080,
+- Cắt từng clip đúng độ dài cảnh: bỏ viền đen/xám (dò một lần mỗi nguồn trên khung trải đều quanh `crop_at` và ở chính đoạn cảnh;
+  pillarbox/letterbox mọi cỡ khung, sổ lỗi 76, 82; crop tay trong footage.yaml thắng dò máy), phóng kín 1920x1080,
   30 fps, không tiếng, H.264 crf 16. Cache theo (nguồn, mốc vào, độ dài, crop, tốc độ): cảnh không đổi thì không cắt lại.
 - Chép ảnh tĩnh (footage.yaml) và ảnh AI (media/img/<id>.png) vào build/public/img/.
 - Luật sa bàn (Sếp chốt 2026-12-06): kiểm mép cắt mọi PNG lớp/vật sa bàn, minh họa (check_cutout.py → qa/cutout.json); chặn từ E005.
@@ -37,59 +37,116 @@ def _probe(src: Path):
         return 0, 0, 0.0
 
 
-def _detect(src: Path, at: float, dur: float = 3.0):
-    out = subprocess.run(['ffmpeg', '-nostdin', '-ss', f'{max(0.0, at):.2f}', '-t', f'{dur:.2f}', '-i', str(src), '-vf', 'cropdetect=60:2:0',
-                          '-f', 'null', '-'], capture_output=True, text=True).stderr
-    crops = [l.split('crop=')[-1].strip() for l in out.splitlines() if 'crop=' in l]
-    m = re.match(r'(\d+):(\d+):(\d+):(\d+)$', crops[-1]) if crops else None
-    return tuple(map(int, m.groups())) if m else None
-
-
 FULL = 'iw:ih:0:0'
-WIDE = 1.7     # khung từ 16:9: chỉ nhận viền dạng pillarbox/letterbox, đều hai bên, giống nhau ở mọi mẫu
-BAR_MAX = 0.30  # dải viền tối đa mỗi chiều (4:3 trong 16:9 là 25%)
+BAR_MAX = 0.30   # dải viền tối đa mỗi phía (4:3 trong 16:9 là 12,5%/phía; 4:3 trong 2,39 là 22%)
+BAR_LUMA = 90    # màu dải tối đa (luma 0-255): đen và xám đậm (phim JSC, viền mã hóa không đen tuyệt đối)
+BAR_TOL = 24     # một điểm ảnh "giống màu dải" khi lệch ≤ tol so với màu dải của chính khung đó; tol theo nhiễu của dải
+BAR_TOL_MIN = 4  # (3σ + 2, trong khoảng 4..24): dải sạch chặt, dải nhiễu nén / xám có hạt thì nới
+BAR_FILL = 0.90  # một cột/hàng là dải khi ≥ 90% điểm ảnh giống màu dải (logo nhỏ, chữ đài, nhiễu không làm hỏng)
+THIN = 0.03      # mép ≤ 3% mỗi phía: viền quét phim, được cắt cả khi một phía / cả hai chiều
+STABLE = 0.6     # mép ổn định: ≥ 60% khung có nội dung chạm đúng mép (± 1%) ở mọi khung mẫu
+EDGE_PAD = 2      # cắt thêm 2 px vào trong ở mép có dải
+N_SRC, N_SPAN = 12, 8  # số khung mẫu trải đều cả nguồn / trải đều đoạn cảnh
+
+
+def _frames(src: Path, times, w: int, h: int):
+    """Khung xám (luma) nguyên cỡ lưu trữ tại các mốc; khung lỗi thì bỏ."""
+    import numpy as np  # noqa: PLC0415
+    out = []
+    for t in times:
+        b = subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-ss', f'{max(0.0, t):.3f}', '-i', str(src), '-frames:v', '1',
+                            '-vf', 'format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
+        if len(b) >= w * h:
+            out.append(np.frombuffer(b[:w * h], np.uint8).reshape(h, w).astype(np.int16))
+    return out
+
+
+def _bar_width(lines, n_max: int) -> int:
+    """Số cột/hàng liên tiếp từ mép là dải trong một khung. `lines` [n, độ dài] tính từ mép vào. Màu dải = trung vị 2 hàng sát mép;
+    độ lệch cho phép theo nhiễu của chính dải (độ lệch chuẩn bền, MAD): dải sạch thì chặt (hình tối sát màu dải không lọt),
+    dải nhiễu nén thì nới, trong khoảng BAR_TOL_MIN..BAR_TOL."""
+    import numpy as np  # noqa: PLC0415
+    edge = lines[:2]
+    ref = int(np.median(edge))
+    if ref > BAR_LUMA:
+        return 0
+    sigma = 1.4826 * float(np.median(np.abs(edge - ref)))
+    tol = min(BAR_TOL, max(BAR_TOL_MIN, 3 * sigma + 2))
+    frac = (np.abs(lines[:n_max + 1] - ref) <= tol).mean(axis=1)
+    bad = np.nonzero(frac < BAR_FILL)[0]
+    return int(bad[0]) if len(bad) else n_max + 1
+
+
+def _side(frames, edge: str, n: int):
+    """Bề rộng dải ở một mép qua mọi khung mẫu: (bề rộng chắc chắn, ổn định?). Khung gần như cả khung là dải (khung đen, mờ dần)
+    không cho thông tin, bỏ. Bề rộng chắc chắn = nhỏ nhất qua các khung có thông tin (khung có nội dung chạm mép quyết định);
+    ổn định khi đa số khung có thông tin có nội dung chạm đúng mép đó: cảnh tối (vũ trụ đen, vật thể chạy) thì mép nhảy theo
+    vật thể, không ổn định."""
+    cap = int(n * 0.45)
+    ws = []
+    for g in frames:
+        L = {'l': g.T, 'r': g.T[::-1], 't': g, 'b': g[::-1]}[edge]
+        k = _bar_width(L, cap)
+        if k <= cap:
+            ws.append(k)
+    if len(ws) < 3:
+        return 0, False, len(ws)
+    m = min(ws)
+    tol = max(2, int(0.01 * n))
+    return m, sum(1 for k in ws if k <= m + tol) >= STABLE * len(ws), len(ws)
+
+
+def _bars(frames, w: int, h: int):
+    """Khung hình thật (x0, y0, x1, y1) theo dải đều hai phía; None khi không có dải chắc chắn."""
+    sides = {e: _side(frames, e, w if e in 'lr' else h) for e in 'lrtb'}
+    dim = {'l': w, 'r': w, 't': h, 'b': h}
+    # mép dưới 0,5% (tối thiểu 3 px) bỏ qua: cột tối lẻ của mã hóa, không phải viền
+    cut = {e: (k if stable and k >= max(3, 0.005 * dim[e]) else 0) for e, (k, stable, _) in sides.items()}
+    big = {e for e in cut if cut[e] > THIN * dim[e]}
+    if big & {'l', 'r'} and big & {'t', 'b'}:
+        return None  # dải lớn cả hai chiều: vật thể đứng giữa nền tối, không phải viền đóng khung
+    if any(cut[e] > BAR_MAX * dim[e] for e in cut):
+        return None  # dải quá rộng: cảnh tối, không phải viền
+    for a, b, n in (('l', 'r', w), ('t', 'b', h)):
+        if (a in big or b in big) and abs(cut[a] - cut[b]) > 0.02 * n + 4:
+            # dải lớn phải đều hai phía (pillarbox/letterbox); lệch thì chỉ giữ mép mỏng
+            for e in (a, b):
+                if e in big:
+                    cut[e] = 0
+    if not any(cut.values()):
+        return None
+    cut = {e: (k + EDGE_PAD if k else 0) for e, k in cut.items()}  # mép mềm của phim analog / mã hóa 4:2:0 không lọt vào hình
+    x0, x1 = cut['l'], w - cut['r']
+    y0, y1 = cut['t'], h - cut['b']
+    x0, y0 = x0 + (x0 % 2), y0 + (y0 % 2)       # chẵn, làm tròn vào trong
+    x1, y1 = x1 - ((x1 - x0) % 2), y1 - ((y1 - y0) % 2)
+    return x0, y0, x1, y1
 
 
 def cropdetect(src: Path, at: float, span=None) -> str:
-    """Dò viền đen/xám (sổ lỗi 33, 35, 76). Ngưỡng 60 để thấy viền xám của phim JSC. Crop tay trong footage.yaml (crop, no_crop)
+    """Dò viền đóng khung (pillarbox/letterbox) mọi cỡ khung (sổ lỗi 33, 35, 76, 82). Crop tay trong footage.yaml (crop, no_crop)
     luôn được ưu tiên ở main(), hàm này chỉ chạy khi không khai tay.
-    - Khung hẹp (< 1,7, vd phim 4:3): dò ở mốc at như cũ; cắt quá 25% chiều nào thì bỏ (dò sai ở cảnh tối).
-    - Khung rộng (≥ 1,7): trước đây không dò để khỏi cắt nhầm nền vũ trụ đen của mô phỏng SVS, nên phim 4:3 đóng sẵn trong khung
-      16:9 lọt 2 dải đen dọc vào video (E003 sổ lỗi 73). Nay luôn dò, ở 3 mẫu (at và 2 điểm trong span hoặc 20%/80% nguồn), lấy khung
-      rộng nhất, và chỉ nhận khi là viền thật: pillarbox (đủ cao, hụt ngang) hoặc letterbox (đủ ngang, hụt dọc), không cả hai,
-      dải hai bên đều nhau, mỗi dải ≤ 30%, các mẫu lệch nhau ≤ 3%. Nền vũ trụ đen có vật thể chuyển động không thỏa: không cắt."""
-    w, h, dar = _probe(src)
-    if dar < WIDE or not w:
-        c = _detect(src, at)
-        if not c:
-            return FULL
-        if w and h and (c[0] < 0.75 * w or c[1] < 0.75 * h):
-            return FULL
-        return '%d:%d:%d:%d' % c
+    Bản cũ dùng cropdetect của ffmpeg ngưỡng 60 ở 3 mẫu: phim tối (F05 của E004, hình 4:3 trong khung 854x480, độ sáng giữa ~20)
+    bị ngưỡng ăn vào nội dung nên khung dò hụt cả hai chiều, luật "không cả hai" trả FULL ở cả 24 đoạn, lọt 2 dải đen.
+    Nay đọc thẳng điểm ảnh: N khung trải đều (cả nguồn quanh `at`, hoặc trải đều đoạn cảnh `span`), mỗi mép đo số cột/hàng
+    liên tiếp ≥ 90% điểm ảnh giống màu dải của chính khung đó (± 12, màu dải ≤ 90 nên nhận cả dải xám đậm; logo/nhiễu nhỏ không
+    làm hỏng), lấy bề rộng nhỏ nhất qua các khung có nội dung và chỉ nhận khi mép ổn định (đa số khung có nội dung chạm đúng mép).
+    Dải lớn (> 3%) phải đều hai phía và chỉ một chiều; mép mỏng ≤ 3% (viền quét phim) được cắt riêng. Không giả định cỡ hay tỷ lệ
+    khung. Cảnh tối thật (vũ trụ đen có vật thể chạy, vật thể đứng giữa nền đen) không thỏa: không cắt."""
+    w, h, _ = _probe(src)
+    if not w or not h:
+        return FULL
     if span:
         a, b = float(span[0]), float(span[1])
-        pts = [at, a + (b - a) * 0.15, a + (b - a) * 0.7]
-        win = max(0.5, min(3.0, (b - a) / 3))
+        times = [a + (b - a) * (i + 0.5) / N_SPAN for i in range(N_SPAN)]
     else:
         d = rz.duration(src) or 0.0
-        pts = [at, d * 0.2, d * 0.8]
-        win = 3.0
-    got = [_detect(src, t, win) for t in pts]
-    got = [c for c in got if c]
-    if not got:
+        times = [float(at)] + [d * (0.04 + 0.92 * i / (N_SRC - 1)) for i in range(N_SRC)]
+    r = _bars(_frames(src, times, w, h), w, h)
+    if not r:
         return FULL
-    cw, ch, cx, cy = max(got, key=lambda c: c[0] * c[1])  # khung rộng nhất: mẫu nào có hình chạm mép thì không cắt mép đó
-    if any(abs(c[0] - cw) > 0.03 * w or abs(c[1] - ch) > 0.03 * h for c in got):
-        return FULL  # mẫu không giống nhau: hình tối thay đổi, không phải viền cố định
-    pillar = ch >= 0.98 * h and cw < 0.97 * w
-    letter = cw >= 0.98 * w and ch < 0.97 * h
-    if not (pillar or letter):
-        return FULL
-    if pillar and (cw < (1 - 2 * BAR_MAX) * w or abs(cx - (w - cw - cx)) > 0.02 * w + 4):
-        return FULL
-    if letter and (ch < (1 - 2 * BAR_MAX) * h or abs(cy - (h - ch - cy)) > 0.02 * h + 4):
-        return FULL
-    return (f'{cw}:{h}:{cx}:0' if pillar else f'{w}:{ch}:0:{cy}')
+    x0, y0, x1, y1 = r
+    return f'{x1 - x0}:{y1 - y0}:{x0}:{y0}'
 
 
 def source_crop(f: dict, src: Path, at: float) -> str:
@@ -167,8 +224,9 @@ def run(a, ep):
     cuts = rz.load_json(b / 'cuts.json', [])
     crops_p = b / 'crops.json'
     crops = rz.load_json(crops_p, {})
-    # sổ lỗi 76: kết quả "không cắt" lưu trước bản dò khung rộng (nguồn ≥ 1,7 không được dò) phải dò lại một lần
-    rechk = set(crops.get('_rechecked_v76') or [])
+    # sổ lỗi 76, 82: kết quả "không cắt" lưu bởi bộ dò cũ phải dò lại một lần bằng bộ dò hiện tại; kết quả có cắt giữ nguyên
+    # (băm render của cảnh đã dựng không đổi)
+    rechk = set(crops.get('_rechecked_v82') or [])
 
     def need(k, manual=False):
         if k not in crops:
@@ -197,7 +255,8 @@ def run(a, ep):
                 base = crops[key]
                 both = tighter(base, here) if 'iw' not in here else base
                 crops[ck] = inset(both) if 'iw' not in both else both
-    crops['_rechecked_v76'] = sorted(rechk)
+    crops['_rechecked_v82'] = sorted(rechk)
+    crops.pop('_rechecked_v76', None)
     rz.save_json(crops_p, crops)
 
     def cut(c):

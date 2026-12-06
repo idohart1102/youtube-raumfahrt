@@ -1,0 +1,20 @@
+[
+ {
+  "n": 1,
+  "term": "Musgrave",
+  "sentence": "An Bord ist Kommandant Richard Covey, dazu Kenneth Bowersox, Story Musgrave, Jeffrey Hoffman, Kathryn Thornton und Tom Akers.",
+  "sent_to_tts": "An Bord ist Kommandant Ritscherd Kawwi, dazu Kenneth Bauerssox, Story Massgrehw, Jeffrey Hoffman, Kathryn Thornton und Tom Ejkers.",
+  "lexicon": "Massgrehw",
+  "start": 0.0,
+  "end": 11.1
+ },
+ {
+  "n": 2,
+  "term": "Story Musgrave",
+  "sentence": "An Bord ist Kommandant Richard Covey, dazu Kenneth Bowersox, Story Musgrave, Jeffrey Hoffman, Kathryn Thornton und Tom Akers.",
+  "sent_to_tts": "An Bord ist Kommandant Ritscherd Kawwi, dazu Kenneth Bauerssox, Story Massgrehw, Jeffrey Hoffman, Kathryn Thornton und Tom Ejkers.",
+  "lexicon": null,
+  "start": 12.3,
+  "end": 23.5
+ }
+]

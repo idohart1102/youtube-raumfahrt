@@ -109,3 +109,26 @@ entries:
   Columbia: Kolumbia             # chưa thử
   Gene Kranz: Djihn Kranz        # E005 qc-voice v1 (Ge-ne), qc-lexicon v4 (Tschien): "Gene" bị đọc Ge-ne (2 âm tiết) ở 2 đoạn
   Armstrong hat einen Platz: Nun hat Armstrong einen Platz  # E005 qc-voice v1-v2: TTS bỏ chữ đầu "Armstrong" 2 lần ở ch07_4
+  # E003 Hubble (chưa thử)
+  COSTAR: Kostar                # chưa thử
+  WFPC2: Weh-Ef-Pe-Ze zwei      # sửa sau qc-voice E003 v1
+  NRO: En-Er-O                  # chưa thử
+  STS-61: Es-Te-Es einundsechzig  # chưa thử
+  M100: Em-Hundert              # chưa thử
+  Endeavour: Endèwwer           # sửa sau qc-lexicon E003 v5 (chưa đạt sau 5 vòng)
+  Nicollier: Nikoljeh           # sửa sau qc-voice E003 v1
+  Covey: Kawwi                  # sửa sau qc-voice E003 v1
+  Bowersox: Bauerssox           # sửa sau qc-lexicon E003 v1
+  # Musgrave: để chữ gốc (E003 qc-voice v3: mọi cách viết Đức hóa đều dao động)
+  Akers: Ejkers                 # chưa thử
+  Broome: Bruhm                 # chưa thử
+  Perkin-Elmer: Pörkin-Elmer    # chưa thử
+  Danbury: Dänberi              # chưa thử
+  Connecticut: Konnettikatt     # chưa thử
+  "2½": zweieinhalb             # chưa thử
+  Roman: Rohmen                 # chưa thử (E003: tên Nancy Grace Roman, không phải "Roman" = tiểu thuyết)
+  Claude: Klohd                 # chưa thử (Claude Nicollier)
+  Lausanne: Losann              # chưa thử
+  Shriver: Schreiwer            # chưa thử
+  Lew: Luh                      # E003 qc-lexicon v1 (Lew Allen)
+  Richard: Ritscherd            # E003 qc-lexicon v1 (Richard Covey)

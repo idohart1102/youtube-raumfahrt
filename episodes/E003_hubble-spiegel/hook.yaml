@@ -1,0 +1,15 @@
+# Ứng viên hình mở: cảnh mở là hình ấn tượng nhất, có tính hook nhất; chuyển cảnh đầu trong giây 5-8 (Sếp chốt 2026-12-06). Opus lập ở bước kịch bản (B3), 8-12 ứng viên:
+# cảnh danh mục có điểm "dep" cao, ảnh tĩnh, hoặc khung minh họa. GPT 6.2 sol xếp hạng: gpt_review.py hook <mã> → qa/hook_rank.json.
+# Tiêu chí: nét, bố cục mạnh, sức gợi đúng chuyện, không chữ phim gốc, không cảnh tử nạn (luật cứng 5).
+candidates:
+
+  - {id: h1, src: F05, in: 176.0, dur: 6, note: "Thornton giữ cánh pin mặt trời trên tay máy, nền Trái Đất trắng (EVA-2, 06/12/1993, 16mm)"}
+  - {id: h2, src: F05, in: 190.0, dur: 6, note: "Cánh pin trôi đi trên nền xanh (EVA-2)"}
+  - {id: h3, src: F05, in: 52.0, dur: 6, note: "Hubble trong khoang Endeavour, Trái Đất phía sau"}
+  - {id: h4, src: F05, in: 168.0, dur: 5, note: "Hubble cạnh tay máy, Trái Đất xanh"}
+  - {id: h5, src: F05, in: 28.0, dur: 5, note: "Phi hành gia trên tay máy cạnh thân Hubble"}
+  - {id: h6, src: F05, in: 220.0, dur: 5, note: "Tay máy và thân Hubble, cánh pin vàng"}
+  - {id: h7, src: F06, in: 610.0, dur: 5, note: "Discovery STS-31 cất cánh 24/04/1990"}
+  - {id: h8, src: F06, in: 2200.0, dur: 5, note: "Hubble treo trên tay máy trên nền Trái Đất, 1990"}
+  - {id: h9, src: F07, in: 62.0, dur: 5, note: "Ảnh M100 sắc nét sau sửa (13/01/1994)"}
+  - {id: h10, src: F05, in: 145.0, dur: 5, note: "Phi hành gia trong khoang thiết bị Hubble"}
