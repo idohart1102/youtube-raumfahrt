@@ -11,6 +11,8 @@
 - Bộ máy bản 5: soi 0,6 giây đầu và cuối mỗi clip (checks.edges): khung gần trắng, nhảy sáng (mối nối, cháy phim), khung đen,
   out nét so với giữa clip. Ghi qa/asset_edges.json và phần "Hai đầu clip" của qa/asset_flags.md kèm số giây nên dời điểm vào.
   --fix-edges: tự dời "in" của các cảnh đó trong edl.json (ghi log.md), rồi phải chạy lại timeline.py, plan_lint.py, prep_assets.py.
+- Ghi cổng prep-assets vào qa/gates.jsonl (ĐẠT/KHÔNG ĐẠT) theo băm edl.json + build/ (sigs.current): contact_sheet.py và
+  gpt_review.py sheet chỉ chạy khi plan-lint và prep-assets ĐẠT đúng bản hiện tại (sổ lỗi 79).
 """
 import argparse
 import json
@@ -135,6 +137,19 @@ def main():
     a = ap.parse_args()
     ep = rz.episode_dir(a.episode)
     rz.guard(ep)
+    import sigs  # noqa: PLC0415
+    # sổ lỗi 79: ghi cổng prep-assets theo đúng bản (edl.json + build/); contact_sheet và gpt_review sheet đòi cổng này ĐẠT
+    try:
+        run(a, ep)
+    except SystemExit as e:
+        if e.code not in (0, None):
+            rz.gate_log(ep, 'prep-assets', 'KHÔNG ĐẠT', 'prep_assets.py', note=str(e.code)[:300],
+                        in_sha=sigs.current(ep, 'prep-assets'))
+        raise
+    rz.gate_log(ep, 'prep-assets', 'ĐẠT', 'prep_assets.py', in_sha=sigs.current(ep, 'prep-assets'))
+
+
+def run(a, ep):
     import sigs  # noqa: PLC0415
     ok, why = sigs.state(ep, 'plan-lint')
     if not ok:

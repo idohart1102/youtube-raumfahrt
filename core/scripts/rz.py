@@ -68,6 +68,67 @@ def ai_label_legacy(ep: Path) -> bool:
     return bool(m) and int(m.group(1)) <= AI_LABEL_LAST_LEGACY
 
 
+# ---------- nguồn gốc từng mục images.yaml (sổ lỗi 80) ----------
+# Từ luật sa bàn (2026-12-06) images.yaml chứa cả ảnh thật cắt nền, mô hình 3D NASA lẫn ảnh 9router. Trường `origin` khai rõ:
+#   real_cutout = ảnh thật (PD/CC) cắt nền · nasa3d = mô hình 3D NASA chụp ra PNG · ai = ảnh 9router/AI (kèm `tool`).
+# Thiếu `origin` hoặc giá trị lạ: máy cảnh báo và coi như ảnh AI (an toàn, không lỡ giấu ảnh AI trong mô tả).
+# Khai real_cutout/nasa3d mà mục có dấu hiệu AI rõ (prompt, kind photoreal, chữ 9router) thì vẫn coi như AI.
+IMG_ORIGINS = ('real_cutout', 'nasa3d', 'ai')
+IMG_REAL = ('real_cutout', 'nasa3d')
+_ORIGIN_STRIP = re.compile(r',[ \t]*(?:origin|tool):[ \t]*(?:"[^"\n]*"|[^,}\n]+?)[ \t]*(?=[,}])'
+                           r'|^[ \t]+(?:origin|tool):[^\n]*\n', re.M)
+
+
+def image_origin(name: str, it: dict | None) -> tuple[str, list[str]]:
+    """(nguồn máy dùng: real_cutout | nasa3d | ai, [vấn đề]). Không chắc thì 'ai'."""
+    it = it if isinstance(it, dict) else {}
+    o = it.get('origin')
+    if o is None and it.get('source') in IMG_ORIGINS:  # chấp nhận `source: <loại>` làm tên khác của origin
+        o = it.get('source')
+    if o not in IMG_ORIGINS:
+        why = f'giá trị lạ "{o}"' if o else 'thiếu trường origin'
+        return 'ai', [f'{name}: {why} (real_cutout | nasa3d | ai), máy coi như ảnh AI; khai bằng images_origin.py']
+    blob = ' '.join(str(it.get(k) or '') for k in ('tool', 'model', 'method', 'note', 'source')).lower()
+    ai_sign = bool(it.get('prompt')) or it.get('kind') == 'photoreal' or '9router' in blob
+    if o == 'ai':
+        return 'ai', ([] if it.get('tool') else [f'{name}: origin ai thiếu `tool` (công cụ 9router, vd 9router/<model>)'])
+    if ai_sign:
+        return 'ai', [f'{name}: khai origin {o} nhưng có dấu hiệu AI (prompt/photoreal/9router), máy coi như ảnh AI']
+    P = []
+    if not it.get('license'):
+        P.append(f'{name}: origin {o} thiếu `license`')
+    if not any(it.get(k) for k in ('src', 'source', 'url')):
+        P.append(f'{name}: origin {o} thiếu nguồn (`src` mã footage, `source` hoặc `url`)')
+    return o, P
+
+
+def image_origins(ep: Path) -> tuple[dict, list[str]]:
+    """({tên: nguồn} của mọi mục images.yaml còn file (bỏ mục đã `deleted`), [vấn đề])."""
+    imgs = load_yaml(Path(ep) / 'images.yaml') or {}
+    out, P = {}, []
+    for k, v in imgs.items():
+        if isinstance(v, dict) and v.get('deleted'):
+            continue
+        o, p = image_origin(str(k), v)
+        out[k] = o
+        P += p
+    return out, P
+
+
+def ai_images(ep: Path) -> list[str]:
+    """Tên các mục images.yaml máy coi là ảnh AI (origin ai, thiếu origin, hoặc có dấu hiệu AI)."""
+    return [k for k, o in image_origins(ep)[0].items() if o == 'ai']
+
+
+def images_yaml_sha(p: Path, n: int = 12) -> str:
+    """Mã băm images.yaml bỏ qua trường `origin`/`tool` (thêm trường nguồn không làm hỏng cổng plan-lint, prep-assets đã ĐẠT).
+    File không có hai trường này cho đúng mã như file_sha."""
+    p = Path(p)
+    if not p.exists():
+        return 'missing'
+    return hashlib.sha256(_ORIGIN_STRIP.sub('', p.read_bytes().decode('utf-8')).encode('utf-8')).hexdigest()[:n]
+
+
 def symbolbild_legacy(ep: Path) -> bool:
     """True nếu tập còn nhãn \"Symbolbild\" trên hình (E001). Từ E002 không có nhãn ảnh minh họa nào trên hình (Sếp chốt 2026-12-05
     sau khi xem E001); tư liệu đứng thay khai nội bộ bằng trường stand_in trong edl.json, lời không được khẳng định hình là chính sự kiện."""
@@ -227,7 +288,7 @@ def allowed_by(gate: str):
     m = CFG['models']
     g = gate.split(':')[0]
     return {
-        'script-machine': ['script_check.py'], 'voice-machine': ['voice.py'], 'plan-lint': ['plan_lint.py'],
+        'script-machine': ['script_check.py'], 'voice-machine': ['voice.py'], 'plan-lint': ['plan_lint.py'], 'prep-assets': ['prep_assets.py'],
         'audio-master': ['mix_audio.py'], 'render-check': ['render.py'], 'meta': ['meta_check.py'],
         'script': [m['gemini_high']], 'voice': [m['gemini_high']], 'chapter': [m['gemini_high']], 'final': [m['gemini_high']],
         'facts': [m['gemini_med'], m['carbon']], 'promise': [m['gemini_med'], m['carbon']], 'package': [m['gemini_med'], m['carbon']],
@@ -571,6 +632,60 @@ def floors(ep: Path, who: str = '') -> dict:
         if line not in (logp.read_text(encoding='utf-8') if logp.exists() else ''):
             log(ep, line)
     return out
+
+
+# Sàn tư liệu thật tính cả ảnh/tài liệu gốc có chuyển động camera (Sếp chốt 2026-12-06, mọi tập đang làm và về sau).
+# Cảnh clip (video tư liệu) cộng như cũ. Cảnh still/doc chỉ cộng khi chắc là ảnh chụp / trang tài liệu gốc đúng vật, đúng năm
+# và máy có chuyển động trên đó; không chắc thì không cộng. Không bao giờ cộng: sa bàn (kể cả dựng từ ảnh thật cắt nền),
+# minh họa, đồ họa, ảnh 9router/AI (images.yaml), thẻ chữ, ảnh đứng yên (motion "none").
+ARCHIVE_STILL_KINDS = ('still', 'doc')
+ARCHIVE_FOOT_KINDS = ('image', 'doc')  # footage.yaml kind của ảnh chụp / trang tài liệu gốc
+ARCHIVE_FOOT_NOT = ('cutout', 'nasa3d', 'simulation', 'artwork', 'illustration', 'render', 'ai')  # cờ footage.yaml: không phải ảnh gốc
+
+
+def archive_still_problem(plan_scene: dict, foot: dict, imgs: dict | None = None) -> str:
+    """Lý do cảnh still/doc KHÔNG được cộng vào sàn tư liệu thật, hoặc '' nếu được cộng. Trường edl `archival`:
+    không khai = máy tự xét theo quy tắc dưới; `false` = không cộng (vd ảnh vẽ khái niệm của NASA, sơ đồ dựng sau);
+    `true` = người lập khẳng định là ảnh/tài liệu gốc, nhưng vẫn phải qua mọi điều kiện cứng (không đè được)."""
+    s = plan_scene or {}
+    if s.get('kind') not in ARCHIVE_STILL_KINDS:
+        return f'loại cảnh {s.get("kind")} không phải ảnh/tài liệu'
+    if s.get('archival') is False:
+        return 'edl khai archival: false'
+    ref = s.get('src') or s.get('img')
+    if ref in (imgs or {}) and ref not in (foot or {}):
+        return f'{ref} ở images.yaml (ảnh AI/9router/cắt nền), không phải tư liệu gốc'
+    f = (foot or {}).get(ref)
+    if not f:
+        return f'{ref} không có trong footage.yaml'
+    fk = f.get('kind')
+    if fk not in ARCHIVE_FOOT_KINDS:
+        return f'{ref} footage kind "{fk}" không phải image/doc'
+    bad = [k for k in ARCHIVE_FOOT_NOT if f.get(k)]
+    if bad or s.get('simulation'):
+        return f'{ref} khai {", ".join(bad) or "simulation"} (không phải ảnh gốc)'
+    if s.get('stand_in'):
+        return 'hình đứng thay (khác vật hoặc khác năm)'
+    if s.get('kind') == 'still' and (s.get('motion') or 'in') == 'none':
+        return 'ảnh tĩnh không chuyển động camera (motion "none")'
+    return ''  # doc luôn có máy đẩy chậm (Scenes.tsx Doc); still mặc định motion "in"
+
+
+def real_archive_seconds(scenes: list, plan: dict, foot: dict, imgs: dict | None, end: float,
+                         w0: float = 0.0, w1: float | None = None) -> tuple:
+    """(giây video tư liệu, giây ảnh/tài liệu gốc có chuyển động) trong [w0, min(w1, end)) của episode.json scenes.
+    plan: {id: cảnh edl.json}. Tổng hai số là phần tư liệu thật tính sàn (luật cứng 1)."""
+    hi = end if w1 is None else min(w1, end)
+    vid = arc = 0.0
+    for s in scenes:
+        d = max(0.0, min(s['end'], hi) - max(s['start'], w0))
+        if d <= 0:
+            continue
+        if s['kind'] == 'clip':
+            vid += d
+        elif s['kind'] in ARCHIVE_STILL_KINDS and not archive_still_problem({**(plan.get(s['id']) or {}), 'kind': s['kind']}, foot, imgs):
+            arc += d
+    return vid, arc
 
 
 SPEED_RANGE = (0.25, 4.0)  # tốc độ phát cảnh clip (edl.json scene.speed); vd phim 16 mm quét 2× phát 0,5× (E005 F01, F03)

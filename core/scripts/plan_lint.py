@@ -2,7 +2,7 @@
 
   .venv/bin/python core/scripts/plan_lint.py E001
 Ghi qa/plan_lint.md và dòng cổng 'plan-lint'. LỖI chặn đường ống máy (prep_assets, render).
-Kiểm: tỉ lệ video (luật 1), ngân sách và mật độ thẻ (card-rules), nhãn (hiến pháp Điều 3 mục 3, 9), đoạn tư liệu dùng
+Kiểm: tỉ lệ tư liệu thật = video + ảnh/tài liệu gốc có chuyển động (luật 1; video thuần in riêng), ngân sách và mật độ thẻ (card-rules), nhãn (hiến pháp Điều 3 mục 3, 9), đoạn tư liệu dùng
 hai lần (luật 1), trùng tư liệu tập khác trong kho (docs/footage-used.tsv), băng tử nạn (Điều 3 mục 5), giấy phép (luật 2),
 thẻ trùng lời đọc, thẻ đè phụ đề tiếng gốc, vùng màn hình kết trống, độ dài cảnh, khối sa bàn, có nhạc.
 Bộ máy bản 5 (máy bắt lỗi vặt trước người chấm, checks.py): cảnh dưới 1,5 giây là LỖI (trừ short_ok; từ E002 bản dựng lại
@@ -526,34 +526,46 @@ def main():
     content = content_end
     minutes = content / 60
 
-    # 1. tỉ lệ video (luồng v3 từ E003: tư liệu thật 75% cả tập và 6 phút đầu, 70% mỗi đoạn sau, trừ sàn riêng Sếp quyết
-    #    theo tập ở rz.floors; E001-E002: 78/80% luật cũ)
+    # 1. tỉ lệ tư liệu thật (luồng v3 từ E003: 75% cả tập và 6 phút đầu, 70% mỗi đoạn sau, trừ sàn riêng Sếp quyết theo tập ở
+    #    rz.floors; E001-E002: 78/80% luật cũ). Từ 2026-12-06 (Sếp chốt, mọi tập đang làm) tư liệu thật = video tư liệu + ảnh chụp /
+    #    trang tài liệu gốc đúng vật, đúng năm có chuyển động camera (rz.archive_still_problem); tỉ lệ video thuần in riêng để theo dõi.
     V3 = rz.v3(ep)
     F = rz.floors(ep, 'plan_lint.py') if V3 else {}  # sàn chung config v3, hoặc sàn riêng Sếp quyết (status.yaml floor_override)
     lo_total, lo_first, lo_win = ((F['video_min_total'], F['video_min_first6'], F['video_min_window']) if V3 else (0.78, 0.78, 0.78))
-    vid = sum(min(s['end'], content_end) - s['start'] for s in epi['scenes'] if s['kind'] == 'clip' and s['start'] < content_end)
-    ratio = vid / content
+    _plan = {x['id']: x for x in rz.load_json(ep / 'edl.json', {}).get('scenes', [])}
+    vid, arc = rz.real_archive_seconds(epi['scenes'], _plan, foot, imgs, content_end)
+    vratio, aratio = vid / content, arc / content
+    ratio = vratio + aratio
+    for s in epi['scenes']:
+        pl = _plan.get(s['id']) or {}
+        if s['kind'] in rz.ARCHIVE_STILL_KINDS and pl.get('archival') is True and s['start'] < content_end:
+            why = rz.archive_still_problem({**pl, 'kind': s['kind']}, foot, imgs)
+            if why:
+                W.append(f"{s['id']}: khai archival: true nhưng không cộng vào sàn tư liệu thật ({why})")
+    mix = f'video {vratio:.0%} + ảnh/tài liệu gốc {aratio:.0%}'
     if ratio < lo_total:
-        E.append(f'video tư liệu chỉ {ratio:.0%} thời lượng (luật 1: từ khoảng {lo_total + (0 if V3 else 0.02):.0%})')
+        E.append(f'tư liệu thật chỉ {ratio:.0%} thời lượng ({mix}; luật 1: từ khoảng {lo_total + (0 if V3 else 0.02):.0%})')
     elif ratio < lo_total + 0.02:
-        W.append(f'video tư liệu {ratio:.0%}, sát ngưỡng {lo_total:.0%}')
-    # 1b. tỉ lệ video theo từng đoạn 6 phút (sổ lỗi 41: E001 đạt 80% cả tập nhưng đoạn mở chỉ khoảng 65%)
+        W.append(f'tư liệu thật {ratio:.0%} ({mix}), sát ngưỡng {lo_total:.0%}')
+    # 1b. tỉ lệ theo từng đoạn 6 phút (sổ lỗi 41: E001 đạt 80% cả tập nhưng đoạn mở chỉ khoảng 65%)
     WIN = 360.0
     edges = [x * WIN for x in range(int(content_end // WIN) + 1)] + [content_end]
     if len(edges) >= 3 and edges[-1] - edges[-2] < 120:  # đoạn cuối quá ngắn: gộp vào đoạn trước
         edges.pop(-2)
+    win_rows = []
     for w0, w1 in zip(edges, edges[1:]):
         if w1 - w0 <= 0:
             continue
-        vw = sum(max(0.0, min(s['end'], w1, content_end) - max(s['start'], w0)) for s in epi['scenes'] if s['kind'] == 'clip')
-        rw = vw / (w1 - w0)
+        vw, aw = rz.real_archive_seconds(epi['scenes'], _plan, foot, imgs, content_end, w0, w1)
+        rw = (vw + aw) / (w1 - w0)
         tag = f'{int(w0 // 60)}:{int(w0 % 60):02d}-{int(w1 // 60)}:{int(w1 % 60):02d}'
+        win_rows.append(f'{tag} {rw:.0%} (video {vw / (w1 - w0):.0%})')
         lo = lo_first if w0 == 0 else lo_win
+        mixw = f'video {vw / (w1 - w0):.0%} + ảnh/tài liệu gốc {aw / (w1 - w0):.0%}'
         if rw < lo:
-            E.append(f'đoạn {tag}: video tư liệu chỉ {rw:.0%} (đoạn {"đầu" if w0 == 0 else "6 phút"} phải từ khoảng {lo:.0%}; sổ lỗi 41)')
+            E.append(f'đoạn {tag}: tư liệu thật chỉ {rw:.0%} ({mixw}; đoạn {"đầu" if w0 == 0 else "6 phút"} phải từ khoảng {lo:.0%}; sổ lỗi 41)')
         elif rw < lo + 0.02:
-            W.append(f'đoạn {tag}: video tư liệu {rw:.0%}, sát ngưỡng {lo:.0%}')
-    _plan = {x['id']: x for x in rz.load_json(ep / 'edl.json', {}).get('scenes', [])}
+            W.append(f'đoạn {tag}: tư liệu thật {rw:.0%} ({mixw}), sát ngưỡng {lo:.0%}')
     if V3:
         v3_checks(ep, epi, tl, ctx, _plan, content_end, E, W)
     if rz.pace(ep):
@@ -775,12 +787,14 @@ def main():
     out = ep / 'qa' / 'plan_lint.md'
     out.write_text('# Lớp chặn 1: kiểm kế hoạch cảnh\n\n'
                    f'Kết luận: **{"ĐẠT" if not E else "KHÔNG ĐẠT"}** ({len(E)} lỗi, {len(W)} cảnh báo)\n\n'
-                   f'- Nội dung {minutes:.1f} phút, {len(epi["scenes"])} cảnh, video tư liệu {ratio:.1%}\n'
+                   f'- Nội dung {minutes:.1f} phút, {len(epi["scenes"])} cảnh, tư liệu thật {ratio:.1%} (video thuần {vratio:.1%}, '
+                   f'ảnh/tài liệu gốc có chuyển động {aratio:.1%}; sàn {lo_total:.0%}/{lo_first:.0%}/{lo_win:.0%}{", sàn riêng" if F.get("by") else ""})\n'
+                   f'- Từng đoạn 6 phút: {"; ".join(win_rows)}\n'
                    f'- Thẻ {len(cards)}/{budget}; ảnh AI trông như thật {ki} cảnh, minh họa {ill} cảnh; sa bàn {len(sab)} khối\n\n'
                    '## Lỗi\n' + ''.join(f'- {x}\n' for x in E) + '\n## Cảnh báo\n' + ''.join(f'- {x}\n' for x in W), encoding='utf-8')
     rz.gate_log(ep, 'plan-lint', 'ĐẠT' if not E else 'KHÔNG ĐẠT', 'plan_lint.py', out, note=f'{len(E)} lỗi',
                 in_sha=sigs.current(ep, 'plan-lint'))
-    rz.set_status(ep, video_ratio=round(ratio, 3), cards=len(cards), ai_images={'ki': ki, 'illustration': ill}, step='4b-ke-hoach')
+    rz.set_status(ep, real_ratio=round(ratio, 3), video_ratio=round(vratio, 3), still_ratio=round(aratio, 3), cards=len(cards), ai_images={'ki': ki, 'illustration': ill}, step='4b-ke-hoach')
     print(out.read_text(encoding='utf-8'))
     raise SystemExit(0 if not E else 1)
 

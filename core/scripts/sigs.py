@@ -124,7 +124,8 @@ def tag_thumbs(ep, vi: dict | None = None) -> list:
 
 
 def _f(ep, *rel):
-    return rz.sha(*[rz.file_sha(ep / r) for r in rel])
+    # images.yaml: bỏ qua trường origin/tool (sổ lỗi 80), file chưa có hai trường này cho đúng mã cũ
+    return rz.sha(*[rz.images_yaml_sha(ep / r) if r == 'images.yaml' else rz.file_sha(ep / r) for r in rel])
 
 
 def voice_sig(ep):
@@ -304,8 +305,9 @@ def _carry_overlay(ep, ch, rec, d):
 
 
 def thumb_choice_on(ep) -> bool:
-    """Luật thumbnail v5.0 (Sếp chốt 2026-12-06): mỗi tập đúng 2 phương án, Sếp chọn; phần thumbnail chưa giao kho tới khi
-    Sếp chọn. Áp từ tập config thumb_choice.from (E001 đã đăng theo luật cũ)."""
+    """Luật thumbnail v5.0/v5.4 (Sếp chốt 2026-12-06): mỗi tập đúng 2 phương án (thumb-offer). Từ v5.4 không chờ Sếp chọn:
+    trình xong (đủ cổng, điểm vidIQ trong tên) là giao kho cả 2, Sếp tự chọn khi đăng; Sếp có ghi pick thì tôn trọng.
+    Áp từ tập config thumb_choice.from (E001 đã đăng theo luật cũ)."""
     return rz.ep_num(ep) >= int((rz.CFG.get('thumb_choice') or {}).get('from', 2))
 
 
@@ -351,6 +353,9 @@ def current(ep: Path, gate: str):
         return _f(ep, 'promise.md')
     if gate == 'plan-lint':
         return _f(ep, 'build/episode.json', 'build/audio_plan.json', 'build/cuts.json', 'footage.yaml', 'images.yaml', 'oton.yaml')
+    if gate == 'prep-assets':  # sổ lỗi 79: chuẩn bị dựng ĐẠT cho đúng edl.json + build/ hiện tại
+        return _f(ep, 'build/episode.json', 'build/audio_plan.json', 'build/cuts.json', 'footage.yaml', 'images.yaml', 'oton.yaml',
+                  'edl.json', 'build/plan_src.json')
     if gate.startswith('chapter:'):
         ch = gate.split(':', 1)[1]
         if (rz.load_json(ep / CARRY_FILE, {}).get('carried') or {}).get(ch):  # sổ lỗi 63: chỉ khác mã bộ mẫu
@@ -397,6 +402,28 @@ def vidiq_state(ep):
         if not failed:
             return True, f"chưa chấm vidIQ (cờ: {pend.get('reason')}); chấm bù trước khi đăng"
     return ok, why
+
+
+def thumb_offer_ready(ep):
+    """(ĐẠT?, lý do) cho luật v5.4: đã thumb-offer đúng 2 phương án, goi-dang/thumb/ khớp cặp đã trình (đúng mã băm; bản
+    không chọn đã dọn thì thôi), bộ hiện tại qua đủ cổng (Carbon, GPT) và mỗi file có điểm vidIQ thật, mang -vidiq<điểm> trong
+    tên. Đây là điều kiện đủ để giao kho cả 2 và dọn nháp thumbnail bị loại; không cần Sếp chọn."""
+    offer = thumb_choice(ep).get('offer') or {}
+    if len(offer) != 2:
+        return False, 'chưa trình đúng 2 phương án (status.py thumb-offer)'
+    cur = {thumb_base(p.name): (p.name, rz.file_sha(p, 16)) for p in rz.thumbs(ep)}
+    want = {thumb_base(o['file']): o['sha'] for o in offer.values()}
+    bad = [n for n, (_, h) in cur.items() if want.get(n) != h]
+    if bad:
+        return False, f"goi-dang/thumb/ khác cặp đã trình ({', '.join(bad)}): trình lại bằng thumb-offer"
+    done, why = thumbs_done(ep)
+    if not done:
+        return False, why
+    sc = vidiq_scores(ep)
+    miss = [f for f, _ in cur.values() if sc.get(f) is None or not re.search(r'-vidiq\d+', f)]
+    if miss:
+        return False, f"chưa có điểm vidIQ trong tên ({', '.join(miss)})"
+    return True, 'đã trình 2 phương án, đủ cổng, có điểm vidIQ'
 
 
 def thumbs_done(ep):

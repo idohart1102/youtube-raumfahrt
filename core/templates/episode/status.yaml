@@ -12,7 +12,9 @@ can_sep_reason: ''
 # floor_override: sàn tư liệu thật riêng (chỉ Sếp quyết): ghi bằng status.py floor <mã> ..., không sửa tay
 # đo tự động
 duration_s: null
-video_ratio: null         # tỉ lệ video tư liệu chuyển động (luật 1, từ khoảng 75%, từ E003)
+real_ratio: null          # tỉ lệ tư liệu thật tính sàn = video + ảnh/tài liệu gốc có chuyển động camera (luật 1, từ khoảng 75%; Sếp chốt 2026-12-06)
+video_ratio: null         # tỉ lệ video tư liệu thuần (theo dõi riêng)
+still_ratio: null         # tỉ lệ ảnh chụp / trang tài liệu gốc có chuyển động được cộng (rz.archive_still_problem)
 ai_images: {ki: 0, illustration: 0}
 cards: null
 scenes: null

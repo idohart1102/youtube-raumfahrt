@@ -7,6 +7,9 @@ Một trang, dùng chung cho mọi người soi hình: GPT 6.2 sol (ảnh ghép,
 - **Nhãn kiểu phim tài liệu** (Sếp chốt 2026-12-06): nhãn Mono chỉ ghi người/nơi/thời điểm, chỉ ở lần đầu người/nơi xuất hiện; không giải thích loại hình ("Fernsehbild", "Aufnahme", "Animation", "Visualisierung"); dấu FALSCH / X đỏ tối đa 1 mỗi tập. Thấy nhãn lặp, nhãn loại hình, nhãn trên hình đứng thay là lỗi nhẹ (lỗi nặng nếu nhãn làm hiểu sai hình là chính sự kiện).
 - **Sai**: khác loại; khác phe (thiết bị Mỹ minh họa vụ thử Liên Xô); vật hiện đại trong cảnh cũ; thẻ chữ của phim gốc không liên quan lọt vào; người dễ nhận nhầm; hình đứng thay dưới câu khẳng định cụ thể ("300 đèn đường ở Honolulu tắt" trên cảnh sân bay Johnston).
 
+## Sàn tư liệu thật (Sếp chốt 2026-12-06, mọi tập đang làm và về sau)
+- Tư liệu thật = video tư liệu **cộng** ảnh chụp thật và trang tài liệu thật đúng vật, đúng năm/đúng sự kiện (ảnh gốc, bản ghi, tài liệu gốc) **có chuyển động camera**; **không cộng**: sa bàn (kể cả dựng từ ảnh thật cắt nền), đồ họa, minh họa, ảnh 9router/AI, thẻ chữ, ảnh đứng yên (`motion: "none"`), ảnh/tài liệu đứng thay. Sàn 75% cả tập và 6 phút đầu, 70% mỗi đoạn 6 phút sau (hoặc sàn riêng Sếp quyết theo tập, `floor_override`) tính trên tổng này; tỉ lệ video thuần vẫn in riêng để theo dõi. Người chấm ước tỉ lệ theo cùng định nghĩa: ảnh gốc đúng sự kiện có máy đẩy/trượt là tư liệu thật, không phải minh họa.
+
 ## Minh họa
 - Lối thoát hợp lệ cho câu không có tư liệu đúng: bản đồ, sơ đồ, quỹ đạo, dòng thời gian, số liệu dựng bằng code; ảnh thật hợp pháp tách nền trên sa bàn; vật thể 9router kiểu mô hình; 3D.
 - Phải **rõ là minh họa**: nền đồ họa hoặc lưới, không hạt phim, không giả ảnh/phim thật. Trông như ảnh chụp người, nơi, sự kiện có thật là lỗi (người soi ghi `looks_photo`).

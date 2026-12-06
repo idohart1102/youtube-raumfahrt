@@ -126,7 +126,7 @@ def main():
     if rz.ai_label_legacy(ep):  # E001: luật cũ, phải nói rõ trong 90 giây đầu
         if not re.search(DISCLOSE_VOICE, head, re.I):
             errs.append('thiếu câu nói rõ giọng tổng hợp trong khoảng 90 giây đầu (hiến pháp Điều 3 mục 9, luật E001)')
-        if not re.search(DISCLOSE_AI, head, re.I) and rz.load_yaml(ep / 'images.yaml'):
+        if not re.search(DISCLOSE_AI, head, re.I) and rz.ai_images(ep):  # chỉ ảnh AI (origin, sổ lỗi 80)
             errs.append('tập có ảnh AI nhưng 90 giây đầu chưa nói rõ có dùng ảnh AI (luật E001)')
     else:  # từ E002: không câu nào báo AI trong lời đọc (hiến pháp 4.8 Điều 3 mục 9)
         for s in allsent:

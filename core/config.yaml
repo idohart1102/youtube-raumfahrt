@@ -122,8 +122,9 @@ sabaan_assets:
     blend: soft-light
     grain: 0.05             # hạt nhẹ đều để hòa asset khác nguồn (không viền phim, không rung, không xước)
 
-# thumbnail Sếp chọn (luật tiêu đề/thumbnail v5.0, Sếp chốt 2026-12-06): đúng 2 phương án, trình Sếp, phần thumbnail chưa giao
-# kho tới khi Sếp chọn (status.py thumb-offer/thumb-choice, deliver.py thumb, prune.py mục 7). E001 đã đăng theo luật cũ.
+# thumbnail 2 phương án (luật tiêu đề/thumbnail v5.0; v5.4 Sếp chốt 2026-12-06): thumb-offer đủ 2 phương án đạt cổng, có điểm
+# vidIQ trong tên là giao kho cả 2, Sếp chọn khi đăng; thumb-choice không bắt buộc (status.py, deliver.py, prune.py mục 7).
+# E001 đã đăng theo luật cũ.
 thumb_choice:
   from: 2
 

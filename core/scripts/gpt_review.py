@@ -11,6 +11,10 @@ sheet: mỗi trang qa/sheet/page_NN.jpg một lần gọi, kèm luật soi hình
 asset: mỗi ảnh AI một lần gọi, gửi kèm ảnh tham chiếu (refs) để so; ghi qa/asset_check.md.
 Mọi kết quả ghi qa/gpt_review.jsonl có sha của ảnh được chấm (render.py đối chiếu, chống tự ghi ĐẠT).
 Người dựng không tự chạy lại người chấm để chọn kết quả. Ảnh nghi bị chấm nhầm: Opus ghi qa/asset_override.md.
+void-round: huỷ đúng 1 lượt trượt tính oan cho từng cảnh (lượt chấm khung trống/thiếu media, sổ lỗi 79):
+  .venv/bin/python core/scripts/gpt_review.py void-round E005 s014 s067 --page page_46 --reason "..." [--dry-run]
+sheet từ chối chạy (mã thoát khác 0) khi build/ không phải của edl.json hiện tại, plan_lint/prep_assets chưa ĐẠT đúng bản,
+hoặc trang cần chấm có cảnh thiếu media/ô khung trống; cảnh thành ra trống lúc chấm thì không tính lượt (sổ lỗi 79).
 Lỗi Codex sau 2 lần thử: thoát mã 2. Đây là bước chấm: không dùng Claude dự phòng; báo điều phối (bộ máy bản 4, mục 6.4).
 """
 import argparse
@@ -91,9 +95,91 @@ def judged_pages(ep):
     return out
 
 
+def unusable(ep, man, by_id, pages) -> dict:
+    """{id: lý do} cho cảnh trên các trang này không chấm được: thiếu media trong build/public, trang dựng bằng contact_sheet
+    bản cũ (không có vị trí hàng để soi ô), hoặc ô khung trống/lỗi trên trang (sổ lỗi 79)."""
+    import contact_sheet  # noqa: PLC0415
+    from PIL import Image  # noqa: PLC0415
+    out = {}
+    for p in pages:
+        pno = int(re.findall(r'\d+', Path(p).stem)[0])
+        ids = [k for k, v in man.items() if v['page'] == pno]
+        for sid in ids:
+            s = by_id.get(sid)
+            m = contact_sheet.media_problems(ep, s) if s else ['cảnh không còn trong episode.json']
+            if m:
+                out[sid] = '; '.join(m)
+            elif 'row' not in man[sid]:
+                out[sid] = 'trang dựng bằng contact_sheet bản cũ (không kiểm được khung trống): contact_sheet.py <mã> --stale'
+        try:
+            with Image.open(p) as im:
+                for sid, cells in contact_sheet.page_blanks(im.convert('RGB'), man, ids).items():
+                    out.setdefault(sid, f'ô khung trống/lỗi {cells} trên {Path(p).name}')
+        except OSError as e:
+            for sid in ids:
+                out.setdefault(sid, f'không đọc được trang {Path(p).name}: {e}')
+    return out
+
+
+def void_rounds(ep, ids, reason, pages=(), dry=False):
+    """Huỷ ĐÚNG 1 lượt trượt đã bị tính oan cho từng cảnh (lượt soi chấm khung trống/thiếu media, sổ lỗi 79).
+    Điều kiện mỗi cảnh: lượt hiện tại ≥ 1; có bản ghi soi trong qa/gpt_review.jsonl chấm cảnh đó SỬA (nếu có --page: bản ghi
+    MỚI NHẤT của trang đó); số lần huỷ của cảnh chưa vượt số bản ghi SỬA. Ghi qa/sheet_rounds_void.jsonl và log.md.
+    Không đụng sheet_ok.json (duyệt đã ĐẠT giữ nguyên), không đổi trần, không tự gỡ can_sep. Trả {id: (trước, sau)}."""
+    if not reason or not reason.strip():
+        raise SystemExit('cần --reason (lý do lượt bị tính oan)')
+    jf = ep / 'qa' / 'gpt_review.jsonl'
+    recs = [json.loads(l) for l in jf.read_text(encoding='utf-8').splitlines() if l.strip()] if jf.exists() else []
+    recs = [r for r in recs if r.get('mode') == 'sheet']
+    vf = ep / 'qa' / 'sheet_rounds_void.jsonl'
+    done = [json.loads(l) for l in vf.read_text(encoding='utf-8').splitlines() if l.strip()] if vf.exists() else []
+    rounds = rz.load_json(ep / 'qa' / 'sheet_rounds.json', {}) or {}
+    pages = [x if x.endswith('.jpg') else f'{x}.jpg' for x in pages]
+    errs, out = [], {}
+    for sid in ids:
+        n = int(rounds.get(sid, 0) or 0)
+        fails = [r for r in recs if any(str(s.get('id')).strip() == sid and s.get('verdict') == 'SỬA' for s in r.get('scenes') or [])
+                 and not (r.get('voided') or {}).get(sid)]
+        if pages:
+            last = {}
+            for r in recs:
+                if r.get('page') in pages and any(str(s.get('id')).strip() == sid for s in r.get('scenes') or []):
+                    last[r['page']] = r
+            fails_p = [r for r in last.values() if r in fails]
+            if not fails_p:
+                errs.append(f'{sid}: lượt soi mới nhất của {", ".join(pages)} không chấm cảnh này SỬA')
+                continue
+        used = sum(1 for d in done if d.get('id') == sid)
+        if n < 1:
+            errs.append(f'{sid}: không có lượt trượt nào để huỷ')
+        elif used >= len(fails):
+            errs.append(f'{sid}: đã huỷ {used} lượt, chỉ có {len(fails)} lượt soi chấm SỬA')
+        else:
+            out[sid] = (n, n - 1)
+    if errs:
+        raise SystemExit('không huỷ lượt (không đổi gì):\n- ' + '\n- '.join(errs))
+    if dry:
+        return out
+    with rz.ep_lock(ep):
+        rounds = rz.load_json(ep / 'qa' / 'sheet_rounds.json', {}) or {}
+        for sid, (b, a) in out.items():
+            rounds[sid] = a
+        rz.save_json(ep / 'qa' / 'sheet_rounds.json', rounds)
+        with vf.open('a', encoding='utf-8') as f:
+            for sid, (b, a) in out.items():
+                f.write(json.dumps({'ts': rz.now(), 'id': sid, 'from': b, 'to': a, 'pages': pages, 'reason': reason},
+                                   ensure_ascii=False) + '\n')
+    rz.log(ep, 'gpt_review void-round (huỷ lượt trượt tính oan, sổ lỗi 79): '
+           + ', '.join(f'{k} {b}→{a}' for k, (b, a) in out.items()) + (f' [{", ".join(pages)}]' if pages else '') + f'. Lý do: {reason}')
+    return out
+
+
 def do_sheet(a, ep):
     """Mặc định chỉ chấm trang có cảnh chưa duyệt ở bản hiện tại và trang chưa từng được chấm đủ."""
     import contact_sheet  # noqa: PLC0415
+    pre = contact_sheet.preflight(ep)  # sổ lỗi 79: không soi ảnh ghép của build chưa chuẩn bị xong
+    if pre:
+        raise SystemExit('KHÔNG soi ảnh ghép:\n- ' + '\n- '.join(pre))
     sd = ep / 'qa' / 'sheet'
     man = rz.load_json(sd / 'manifest.json', {})
     epi = rz.load_json(ep / 'build' / 'episode.json')
@@ -115,6 +201,12 @@ def do_sheet(a, ep):
     if not pages:
         print('không có trang cần chấm (mọi cảnh đã duyệt, hoặc trang đã chấm đủ: sửa cảnh rồi dựng lại ảnh ghép)')
         return
+    by_id = {s['id']: s for s in epi['scenes']}
+    bad = unusable(ep, man, by_id, pages)
+    if bad:
+        raise SystemExit(f'KHÔNG soi ảnh ghép: {len(bad)} cảnh trên trang cần chấm có khung trống/thiếu media (không gửi GPT, '
+                         'không tính lượt):\n- ' + '\n- '.join(f'{k}: {v}' for k, v in list(bad.items())[:30])
+                         + '\nchạy prep_assets.py tới khi ĐẠT, rồi contact_sheet.py <mã> --stale')
     R = rules()
 
     def one(p):
@@ -136,9 +228,15 @@ def do_sheet(a, ep):
     with ThreadPoolExecutor(a.jobs) as ex:
         results = list(ex.map(one, pages))
     rounds = rz.load_json(ep / 'qa' / 'sheet_rounds.json', {})
+    # lượt theo dấu vân tay cảnh (sổ lỗi 78): cảnh cùng nội dung đổi id vẫn giữ số lượt, đổi id không lách được trần
+    import scene_ids  # noqa: PLC0415
+    sig_ids = scene_ids.reviewed(ep).get('sig_ids') or {}
+    desc = {o['id']: o for o in scene_ids.previous(ep)}
     rows, passed, missed, errs = [], [], [], []
     cap = rz.CFG['caps']['sheet'] + int((rz.status(ep).get('cap_bonus') or {}).get('sheet', 0))
     over = []
+    # cảnh có khung trống/thiếu media lúc chấm (media mất giữa chừng): không tính lượt trượt, không ghi duyệt (sổ lỗi 79)
+    voided = unusable(ep, man, by_id, [p for p, *_ in results])
     for p, ids, scenes, err in results:
         if err:
             errs.append(f'{p.name}: {err}')
@@ -146,6 +244,9 @@ def do_sheet(a, ep):
         got = {str(s['id']).strip(): s for s in scenes}
         for sid in ids:
             if sid in ovr:
+                continue
+            if sid in voided:
+                ok.pop(sid, None)
                 continue
             s = got.get(sid)
             if s is None:
@@ -156,26 +257,32 @@ def do_sheet(a, ep):
                 passed.append(sid)
             else:
                 ok.pop(sid, None)
-                rounds[sid] = rounds.get(sid, 0) + 1
+                rounds[sid] = scene_ids.carried_rounds(rounds, sig_ids, desc, sid) + 1
                 if rounds[sid] >= cap:
                     over.append(sid)
                 rows.append(f"| {p.name} | {sid} | [{s['severity']}] {s['issue']} | {s['fix']} |".replace('\n', ' '))
-        jlog(ep, {'mode': 'sheet', 'page': p.name, 'page_sha': rz.file_sha(p), 'complete': not any(i not in got for i in ids),
-                  'scenes': scenes})
+        jlog(ep, {'mode': 'sheet', 'page': p.name, 'page_sha': rz.file_sha(p),
+                  'complete': not any(i not in got for i in ids) and not any(i in voided for i in ids),
+                  'scenes': scenes, **({'voided': {i: voided[i] for i in ids if i in voided}} if any(i in voided for i in ids) else {})})
     rz.save_json(ep / 'qa' / 'sheet_ok.json', ok)
     rz.save_json(ep / 'qa' / 'sheet_rounds.json', rounds)
+    scene_ids.snapshot(ep)  # bản đã soi của edl chính: timeline.py ghép id theo bản này, không theo lần chạy nháp (sổ lỗi 78)
     out = ep / 'qa' / 'sheet_review.md'
     out.write_text(f'# Soi ảnh ghép ({MODEL}, {rz.now()})\n\nTrang: {", ".join(p.name for p, *_ in results)}\n\n'
                    f'## Cần sửa ({len(rows)})\n| Trang | Cảnh | Lỗi | Cách sửa |\n|---|---|---|---|\n' + '\n'.join(rows) +
                    f'\n\n## Đạt ({len(passed)})\n{", ".join(passed)}\n'
                    + (f'\n## Bị bỏ sót, chạy lại các trang này ({len(missed)})\n{", ".join(missed)}\n' if missed else '')
+                   + (f'\n## Không tính lượt: khung trống/thiếu media ({len(voided)})\nKết quả GPT của các cảnh này bị bỏ, không cộng lượt '
+                      'trượt, không ghi duyệt (sổ lỗi 79). Chạy prep_assets.py tới khi ĐẠT rồi contact_sheet.py --stale.\n'
+                      + ''.join(f'- {k}: {v}\n' for k, v in voided.items()) if voided else '')
                    + (f'\n## Trang lỗi khi gọi GPT\n' + '\n'.join(errs) + '\n' if errs else ''), encoding='utf-8')
     judged = len(passed) + len(rows)
     if rz.load_json(ep / 'qa' / 'sheet_rounds_first.json') is None and judged:
         rz.save_json(ep / 'qa' / 'sheet_rounds_first.json', {'fail_rate': round(len(rows) / judged, 3)})
         rz.set_status(ep, first_pass_sheet_fail=round(len(rows) / judged, 3))
-    rz.gate_log(ep, 'sheet-run', 'ĐẠT' if not rows and not missed and not errs else 'KHÔNG ĐẠT', MODEL, out,
-                note=f'{len(rows)} sửa, {len(missed)} bỏ sót, {len(errs)} trang lỗi')
+    rz.gate_log(ep, 'sheet-run', 'ĐẠT' if not rows and not missed and not errs and not voided else 'KHÔNG ĐẠT', MODEL, out,
+                note=f'{len(rows)} sửa, {len(missed)} bỏ sót, {len(errs)} trang lỗi'
+                + (f', {len(voided)} cảnh khung trống không tính lượt' if voided else ''))
     if over:
         rz.set_status(ep, can_sep=True, can_sep_reason=f'ảnh ghép: cảnh {", ".join(over)} trượt {cap} lượt')
         print(f'DỪNG: cảnh {", ".join(over)} trượt {cap} lượt → can_sep, báo Sếp')
@@ -364,14 +471,25 @@ def do_hook(a, ep):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('mode', choices=['sheet', 'asset', 'thumb', 'reuse', 'hook'])
+    ap.add_argument('mode', choices=['sheet', 'asset', 'thumb', 'reuse', 'hook', 'void-round'])
     ap.add_argument('episode')
+    ap.add_argument('ids', nargs='*', help='void-round: id cảnh bị tính oan')
+    ap.add_argument('--reason', default='', help='void-round: lý do (bắt buộc)')
+    ap.add_argument('--page', default='', help='void-round: trang của lượt soi oan (page_46,page_47), đối chiếu bản ghi mới nhất')
+    ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--pages', default='')
     ap.add_argument('--images', default='')
     ap.add_argument('--jobs', type=int, default=4)
     a = ap.parse_args()
     ep = rz.episode_dir(a.episode)
     rz.guard(ep)
+    if a.mode == 'void-round':
+        if not a.ids:
+            raise SystemExit('void-round cần id cảnh: gpt_review.py void-round <mã> <id> ... --reason "..."')
+        out = void_rounds(ep, a.ids, a.reason, [x.strip() for x in a.page.split(',') if x.strip()], dry=a.dry_run)
+        print(('thử: ' if a.dry_run else '') + 'huỷ lượt oan: ' + ', '.join(f'{k} {b}→{n}' for k, (b, n) in out.items())
+              + ('' if a.dry_run else '\ncan_sep (nếu đang bật) không tự gỡ: MrBeast quyết (status.py)'))
+        return
     with rz.review_lock(ep, f'gpt_review_{a.mode}'):  # sổ lỗi 77: bước dọn không đụng qa/runs khi đang có lượt chấm
         run_mode(a, ep)
 
