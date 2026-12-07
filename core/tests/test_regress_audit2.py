@@ -189,6 +189,30 @@ def run(scr):
         sp.run(['pkill', '-f', tag])
     case('E990 SIGTERM tiến trình Python nhập rz → tiến trình con bị kill theo (không mồ côi)', not left, left)
 
+    # chạy thử E990: giọng đọc đúng mà máy so giọng chặn (đoạn 10 từ: "Zwanzigster" ↔ "20.", "Eagle" ↔ "Igel" đã thử tên đạt)
+    import voice
+    nw = {w: voice.num_word(w) for w in ('zwanzigster', 'erste', 'dritten', 'einundzwanzig', 'zehnte', 'beste', 'gute', 'leiste')}
+    case('E990 so giọng: số thứ tự/số đếm viết bằng chữ chuẩn hóa thành số, từ thường không bị đổi',
+         nw == {'zwanzigster': '20', 'erste': '1', 'dritten': '3', 'einundzwanzig': '21', 'zehnte': '10',
+                'beste': None, 'gute': None, 'leiste': None}, str(nw))
+    W = [{'w': x, 's': i * 0.5, 'e': i * 0.5 + 0.4} for i, x in
+         enumerate('20. Juli 1969. Die Landefähre Igel sinkt dem Mond entgegen.'.split())]
+    orig = 'Zwanzigster Juli 1969. Die Landefähre Eagle sinkt dem Mond entgegen.'
+    real_ht = voice.heard_tokens
+    try:
+        voice.heard_tokens = lambda: set()
+        r0, s0 = voice.compare('', orig, W)
+        voice.heard_tokens = lambda: {'eagle'}
+        r1, s1 = voice.compare('', orig, W)
+    finally:
+        voice.heard_tokens = real_ht
+    case('E990 so giọng: tên chưa thử vẫn là "khác"; tên đã thử đạt mà Whisper chép khác thì tính khớp, vẫn vào danh sách nghi',
+         abs(r0 - 0.9) < 1e-9 and r1 == 1.0 and any('Whisper chép khác' in x['kind'] and not x['crit'] for x in s1), f'{r0} {r1} {s1}')
+    W2 = [dict(w) for w in W]
+    W2[0]['w'] = '21.'
+    r2, s2 = voice.compare('', orig, W2)
+    case('E990 so giọng: số đọc sai vẫn là nghi nặng', r2 < 1.0 and any(x['crit'] for x in s2), str(s2))
+
     # sổ lỗi 59: ngoại lệ do MrBeast quyết ghi đúng người quyết và chép nguyên kết luận cổng
     (ep / 'qa').mkdir(exist_ok=True)
     rz.save_yaml(ep / 'status.yaml', {'step': '4e'})

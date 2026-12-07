@@ -44,6 +44,59 @@ NUMW = {'null': '0', 'eins': '1', 'ein': '1', 'zwei': '2', 'drei': '3', 'vier': 
         'sieben': '7', 'acht': '8', 'neun': '9', 'zehn': '10', 'elf': '11', 'zwölf': '12'}
 
 
+_UNIT = {'ein': 1, 'eins': 1, 'zwei': 2, 'drei': 3, 'vier': 4, 'fünf': 5, 'sechs': 6, 'sieben': 7, 'acht': 8, 'neun': 9}
+_TEEN = {'zehn': 10, 'elf': 11, 'zwölf': 12, 'dreizehn': 13, 'vierzehn': 14, 'fünfzehn': 15, 'sechzehn': 16, 'siebzehn': 17,
+         'achtzehn': 18, 'neunzehn': 19}
+_TENS = {'zwanzig': 20, 'dreißig': 30, 'vierzig': 40, 'fünfzig': 50, 'sechzig': 60, 'siebzig': 70, 'achtzig': 80, 'neunzig': 90}
+_ORD_IRR = {'erst': 1, 'dritt': 3, 'siebt': 7, 'acht': 8}
+
+
+def _card(w: str):
+    if w in ('null',):
+        return 0
+    if w in _UNIT and w != 'ein':
+        return _UNIT[w]
+    if w in _TEEN:
+        return _TEEN[w]
+    if w in _TENS:
+        return _TENS[w]
+    m = re.fullmatch(r'(ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun)und(' + '|'.join(_TENS) + ')', w)
+    return _UNIT[m.group(1)] + _TENS[m.group(2)] if m else None
+
+
+def num_word(w: str):
+    """Số đếm/số thứ tự tiếng Đức viết bằng chữ (0-99) → chuỗi số. Chạy thử E990: kịch bản viết "Zwanzigster Juli",
+    Whisper chép "20." → đoạn 10 từ tụt dưới 85% và chặn cổng giọng dù máy đọc đúng."""
+    if w in NUMW:
+        return NUMW[w]
+    c = _card(w)
+    if c is not None:
+        return str(c)
+    for end in ('e', 'er', 'en', 'es', 'em'):  # số thứ tự: <gốc>t / <gốc>st + đuôi biến cách (hai bên cùng chuẩn hóa nên từ trùng âm vô hại)
+        if not w.endswith(end):
+            continue
+        b = w[:-len(end)]
+        if b in _ORD_IRR:
+            return str(_ORD_IRR[b])
+        c = _card(b[:-2]) if b.endswith('st') else None
+        if c is not None and c >= 20:
+            return str(c)
+        c = _card(b[:-1]) if b.endswith('t') else None
+        if c is not None and 2 <= c <= 19:
+            return str(c)
+    return None
+
+
+def heard_tokens() -> set:
+    """Từ (đã chuẩn hóa) của các tên đã qua thử tên (core/lexicon-heard.yaml, Neon High nghe đạt)."""
+    try:
+        import names  # noqa: PLC0415
+        H = names.heard() or {}
+    except Exception:  # noqa: BLE001
+        return set()
+    return {rz.norm_word(t) for k in H for t in str(k).split() if rz.norm_word(t)}
+
+
 def merge_nums(toks):
     """Gộp số bị Whisper tách ("321" ".000" -> "321000")."""
     out = []
@@ -60,7 +113,7 @@ def words_of(text):
     for w in text.split():
         n = rz.norm_word(w)
         if n:
-            out.append((NUMW.get(n, n), w, None))
+            out.append((num_word(n) or n, w, None))
     return merge_nums(out)
 
 
@@ -123,7 +176,8 @@ def compare(expected: str, original: str, words: list[dict]):
     của từ điển phát âm). Trả (tỉ lệ khớp, danh sách nghi). Tên nghe gần giống (vd Haise/Hayes) tính là khớp nhưng
     vẫn đưa vào danh sách nghi (không nặng) để Neon High nghe lại."""
     exp = words_of(original or expected)
-    hyp = merge_nums([(NUMW.get(rz.norm_word(w['w']), rz.norm_word(w['w'])), w['w'], w) for w in words if rz.norm_word(w['w'])])
+    hyp = merge_nums([(num_word(rz.norm_word(w['w'])) or rz.norm_word(w['w']), w['w'], w) for w in words if rz.norm_word(w['w'])])
+    HT = heard_tokens()
     sm = difflib.SequenceMatcher(a=[e[0] for e in exp], b=[h[0] for h in hyp], autojunk=False)
     matched = sum(b.size for b in sm.get_matching_blocks())
     sus = []
@@ -142,7 +196,16 @@ def compare(expected: str, original: str, words: list[dict]):
             matched += i2 - i1
             sus.append({'t': round(t0, 2), 'kind': 'nghe gần giống', 'crit': False, 'script': ' '.join(e), 'heard': ' '.join(h)})
             continue
-        crit = any(re.search(r'\d', x) or (x[:1].isupper() and k > 0) for k, x in enumerate(e))
+        # tên đã qua thử tên (Neon High nghe đạt) mà Whisper chép khác chính tả (Eagle → Igel): tính khớp, vẫn đưa vào danh
+        # sách nghi (không nặng) để Neon High nghe lại ở cổng giọng. Chạy thử E990.
+        if tag == 'replace' and abs((i2 - i1) - (j2 - j1)) <= 1 and all(x[0] in HT for x in exp[i1:i2]) \
+                and not any(x[0].isdigit() for x in hyp[j1:j2]):
+            matched += i2 - i1
+            sus.append({'t': round(t0, 2), 'kind': 'tên đã thử đạt, Whisper chép khác', 'crit': False,
+                        'script': ' '.join(e), 'heard': ' '.join(h)})
+            continue
+        crit = any(re.search(r'\d', x) or (x[:1].isupper() and k > 0) for k, x in enumerate(e)) \
+            or any(t[0].isdigit() for t in exp[i1:i2]) or any(t[0].isdigit() for t in hyp[j1:j2])  # số viết bằng chữ (E990)
         kind = 'thiếu' if tag == 'delete' else 'thừa' if tag == 'insert' else 'khác'
         if tag == 'delete' and len(e) >= 3:
             kind = 'mất câu/cụm'
