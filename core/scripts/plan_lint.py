@@ -686,6 +686,8 @@ def card_checks(epi, tl, minutes, E, W, strict=False):
                 E.append(f"thẻ \"{cd['text']}\" hiện lúc tên chương {c['id']} còn trên hình (cách tên chương ≥ 1,5 s; sổ lỗi 42)")
         if sc and sc[0]['kind'] == 'doc':
             W.append(f"tên chương {c['id']} đặt trên trang tài liệu sáng, khó đọc: mở chương bằng cảnh tư liệu")
+    return cards, budget
+
 
 def reuse_errors(cuts, plan):
     """Luật 1: mỗi đoạn nguồn chỉ dùng một lần. Khoảng nguồn của cảnh clip là in..in+dur×speed (rz.src_span, khớp prep_assets:
@@ -911,7 +913,7 @@ def main():
     oton_checks(ep, oton, foot, E, W)
 
     # 5. thẻ + tên chương (tách hàm để test hồi quy sổ lỗi 6, 42, 47)
-    card_checks(epi, tl, minutes, E, W, strict=rz.ep_num(ep) >= 6)
+    cards, budget = card_checks(epi, tl, minutes, E, W, strict=rz.ep_num(ep) >= 6)
     endscreen = epi['duration'] - epi['endscreen']['start']
     if endscreen < 15:
         E.append(f'vùng màn hình kết chỉ {endscreen:.0f} s (cần 15-20 s, sổ tay B.1); chỉ bản thử mới được rút')

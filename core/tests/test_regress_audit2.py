@@ -227,6 +227,17 @@ def run(scr):
          c0 == [] and c1 == [sid] and row['line'].startswith('Ein junger Ingenieur') and row['refs'] == 'I07'
          and row['kind'] == 'đúng' and row['note'] == 'n', f'{c0} {c1} {row}')
 
+    # chạy thử E990: plan_lint.main chết vì biến `cards` còn sót sau khi tách card_checks; máy bắt tên không định nghĩa
+    import undef_names
+    bad = ep / 'hong.py'
+    bad.write_text('def card_checks(x):\n    cards = sorted(x)\n    return cards\n\n\ndef main():\n    card_checks([])\n'
+                   '    print(len(cards))\n', encoding='utf-8')
+    hit = undef_names.check([bad])
+    clean = undef_names.check()
+    case('E990 undef_names: bắt biến sót sau khi tách hàm; core/scripts hiện không còn tên lạ; doctor gọi',
+         any('"cards"' in x for x in hit) and clean == []
+         and 'undef_names.check()' in (HERE.parent / 'scripts' / 'doctor.py').read_text(encoding='utf-8'), f'{hit} {clean}')
+
     # sổ lỗi 59: ngoại lệ do MrBeast quyết ghi đúng người quyết và chép nguyên kết luận cổng
     (ep / 'qa').mkdir(exist_ok=True)
     rz.save_yaml(ep / 'status.yaml', {'step': '4e'})

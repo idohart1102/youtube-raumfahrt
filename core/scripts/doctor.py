@@ -243,10 +243,15 @@ def main():
     print(f'\n== Sổ lỗi trùng số giữa main và nhánh tập: {len(ec)}')
     for num, ks in ec:
         print(f'  số {num}: ' + ' | '.join(f'"{k[:60]}" ở {", ".join(w)}' for k, w in ks.items()))
+    import undef_names  # noqa: PLC0415
+    un = undef_names.check() + undef_names.check(sorted((rz.CORE / 'tests').glob('*.py')))
+    print(f'\n== Tên dùng mà không định nghĩa trong core/scripts, core/tests: {len(un)}')
+    for m in un:
+        print('  ' + m)
     tl = tmp_leak()
     if tl:
         print(f'\nCẢNH BÁO thư mục thử sót: {tl}')
-    if a.strict and (hits or miss or rp or ec or sr):
+    if a.strict and (hits or miss or rp or ec or sr or un):
         sys.exit(1)
 
 
