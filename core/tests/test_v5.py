@@ -190,6 +190,8 @@ check('6a một lượt mỗi bản facts.md: bản đã kiểm thì không gọ
 facts_xcheck.merge(ep)
 nghi = (ep / 'qa' / 'facts_nghi.md').read_text()
 check('6b gộp danh sách nghi Neon + GPT theo mã dòng', '| F01 |' in nghi and 'giờ EST?' in nghi and '| F02 |' in nghi and 'NGHI' in nghi)
+check('6c bảng gộp không lệch cột (đầu dòng facts có cột nguồn; chạy thử E990)',
+      all(l.count('|') == 5 for l in nghi.splitlines() if l.startswith('| F')) and '[N]' not in nghi.split('## ')[0])
 
 # (7) coverage nguồn tập trung
 import coverage  # noqa: E402

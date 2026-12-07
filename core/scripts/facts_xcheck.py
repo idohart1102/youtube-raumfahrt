@@ -129,10 +129,13 @@ def merge(ep):
          f"Nguồn: Neon Medium {neon_file or '(chưa có phiếu fact-check)'}; GPT {'lượt trên bản này' if gpt else '(chưa kiểm bản này)'}. "
          'Opus xử lý từng dòng (sửa facts.md / kịch bản, hoặc ghi lý do giữ).', '',
          '| Mã | Dữ kiện (đầu dòng) | Neon Medium | GPT 6.2 sol |', '|---|---|---|---|']
+    def cell(t):  # chạy thử E990: đầu dòng facts chứa '|' của cột nguồn làm lệch cột bảng gộp
+        return ' '.join(str(t).replace('|', '/').split())
+
     for i in ids:
         n = neon.get(i)
-        L.append(f"| {i} | {known.get(i, '(không còn trong facts.md)')[:90].strip(' |')} | "
-                 f"{(n[0] + ': ' + n[1]) if n else ''} | {' / '.join(gp.get(i, []))} |")
+        L.append(f"| {i} | {cell(known.get(i, '(không còn trong facts.md)').split('|')[0][:90])} | "
+                 f"{cell((n[0] + ': ' + n[1]) if n else '')} | {cell(' / '.join(gp.get(i, [])))} |")
     one = single_source(ep)
     if one:
         L += ['', f'## Dữ kiện chỉ có một nguồn ({len(one)} dòng; sổ lỗi 88)',
