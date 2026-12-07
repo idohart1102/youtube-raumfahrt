@@ -383,10 +383,12 @@ def current(ep: Path, gate: str):
 
 
 def asset_missing(ep):
-    """Ảnh AI chưa có dòng ĐẠT đúng mã băm hiện tại trong qa/asset_check.md."""
+    """Ảnh AI (origin ai, thiếu origin, hoặc dấu hiệu AI: rz.ai_images) chưa có dòng ĐẠT đúng mã băm hiện tại trong
+    qa/asset_check.md. Ảnh thật cắt nền / 3D NASA không qua lượt soi kiểu ảnh AI (đi theo check_cutout); kết quả soi cũ của
+    chúng bị bỏ qua, không xóa."""
     done = (ep / 'qa' / 'asset_check.md').read_text(encoding='utf-8') if (ep / 'qa' / 'asset_check.md').exists() else ''
     miss = []
-    for k in rz.load_yaml(ep / 'images.yaml'):
+    for k in rz.ai_images(ep):
         p = ep / 'media' / 'img' / f'{k}.png'
         if not p.exists() or not re.search(rf'\|\s*{re.escape(k)}\.png@{rz.file_sha(p, 10)}\s*\|\s*ĐẠT', done):
             miss.append(k)

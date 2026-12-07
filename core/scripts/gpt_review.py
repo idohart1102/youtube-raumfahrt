@@ -317,7 +317,8 @@ def do_asset(a, ep, thumb=False):
     if thumb:
         items = {p.stem: {'kind': 'thumbnail', 'file': p} for p in rz.thumbs(ep)}
     else:
-        items = {k: {**v, 'file': ep / 'media' / 'img' / f'{k}.png'} for k, v in rz.load_yaml(ep / 'images.yaml').items()}
+        ai = set(rz.ai_images(ep))  # chỉ ảnh AI qua lượt soi này; ảnh thật cắt nền đi theo check_cutout
+        items = {k: {**v, 'file': ep / 'media' / 'img' / f'{k}.png'} for k, v in rz.load_yaml(ep / 'images.yaml').items() if k in ai}
     if a.images:
         items = {k: v for k, v in items.items() if k in a.images.split(',')}
     out = ep / 'qa' / ('thumb_check.md' if thumb else 'asset_check.md')

@@ -26,6 +26,8 @@ def applies(ep: Path | None) -> bool:
     """True nếu tập chạy theo phân vai v5. Việc không gắn tập (quét sóng, lọc đề) theo luồng hiện hành: v5."""
     if ep is None:
         return True
+    if (rz.status(ep) or {}).get('phan_vai') == 'v5':  # ngoại lệ theo tập: status.py phan-vai (MrBeast/Sếp quyết)
+        return True
     return rz.ep_num(ep) >= int(R.get('from', 6)) or rz.ep_num(ep) >= 900  # E9xx: tập giả để thử
 
 

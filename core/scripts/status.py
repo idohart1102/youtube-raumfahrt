@@ -472,6 +472,20 @@ def cmd_upgrade_core(a):
     print(f'core_ver {old} → {new}')
 
 
+def cmd_phan_vai(a):
+    """Ngoại lệ phân vai v5 theo tập (tập số nhỏ hơn roles_v5.from vẫn chạy v5 từ bước còn lại). Lý do phải ghi "Sếp quyết" hoặc
+    "MrBeast quyết"; ghi status.yaml phan_vai=v5 + log.md. Tập đã khai thì không đổi gì thêm."""
+    ep = rz.episode_dir(a.episode)
+    if 'Sếp quyết' not in a.reason and 'MrBeast quyết' not in a.reason:
+        sys.exit('phan-vai cần lý do ghi "Sếp quyết <ngày>: ..." hoặc "MrBeast quyết <ngày>: ..."')
+    if rz.status(ep).get('phan_vai') == 'v5':
+        print('tập đã khai phan_vai: v5')
+        return
+    rz.set_status(ep, phan_vai='v5')
+    rz.log(ep, f'phan-vai: bật phân vai v5 cho tập này (ngoại lệ theo tập): {a.reason}')
+    print('phan_vai: v5')
+
+
 def cmd_floor(a):
     """Sàn tư liệu thật riêng theo tập (luật cứng 1): ghi ô floor_override của status.yaml. Sàn là luật của Sếp: lý do phải ghi
     "Sếp quyết <ngày>: ...", không sàn nào dưới rz.FLOOR_MIN. coverage.py, plan_lint.py và người chấm Gemini đọc qua rz.floors().
@@ -762,6 +776,9 @@ def main():
     p.add_argument('--by', choices=['sep', 'mrbeast'], default='mrbeast')
     p.add_argument('--reason', required=True)
     p = sub.add_parser('upgrade-core')
+    p.add_argument('episode')
+    p.add_argument('--reason', required=True)
+    p = sub.add_parser('phan-vai', help='bật phân vai v5 cho một tập số nhỏ (Sếp/MrBeast quyết)')
     p.add_argument('episode')
     p.add_argument('--reason', required=True)
     p = sub.add_parser('floor', help='sàn tư liệu thật riêng của tập (chỉ Sếp quyết; luật cứng 1)')
