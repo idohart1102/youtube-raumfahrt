@@ -274,6 +274,18 @@ def run(scr):
     case('E990 plan_lint: lớp minh họa ghi pixel là lỗi, lớp ghi phân số khung thì qua',
          len(E9) == 1 and 'cut14' in E9[0] and 'phân số khung' in E9[0], str(E9))
 
+    # chạy thử E990: nhãn SVG đặt lên lớp chủ thể bị che (Illus vẽ SVG dưới chủ thể)
+    W9 = []
+    sub = {'s003': {'id': 's003', 'illus': {'layers': [{'img': 'zz', 'x': 0.5, 'y': 0.5, 'w': 0.45}],
+                                            'items': [{'tag': 'text', 'x': 1045, 'y': 546, 'text': '1202'},
+                                                      {'tag': 'text', 'x': 100, 'y': 100, 'text': 'ngoài'}]}}}
+    plan_lint.label_under_subject(ep, sub, W9)
+    sub['s003']['illus']['layers'][0]['role'] = 'bg'
+    W10 = []
+    plan_lint.label_under_subject(ep, sub, W10)
+    case('E990 plan_lint: nhãn nằm trên lớp chủ thể thì cảnh báo bị che; chủ thể khai role bg thì không',
+         len(W9) == 1 and '1202' in W9[0] and W10 == [], f'{W9} {W10}')
+
     # sổ lỗi 59: ngoại lệ do MrBeast quyết ghi đúng người quyết và chép nguyên kết luận cổng
     (ep / 'qa').mkdir(exist_ok=True)
     rz.save_yaml(ep / 'status.yaml', {'step': '4e'})

@@ -506,6 +506,36 @@ def layer_unit_checks(plan, E):
                          '(x, y = tâm lớp 0..1; w, h = bề rộng/cao 0..1), không phải pixel như illus.items')
 
 
+def label_under_subject(ep, plan, W):
+    """Chạy thử E990: Illus.tsx vẽ lớp nền (role bg) → phần tử SVG (nhãn, mũi tên) → lớp chủ thể (role subject, mặc định).
+    Nhãn đặt lên chủ thể thì bị chủ thể che, không ai thấy (ảnh ghép không có nhãn). Cảnh báo khi điểm neo của phần tử SVG nằm
+    trong khung lớp chủ thể; nhãn phải đè chủ thể thì khai chủ thể "role": "bg"."""
+    from PIL import Image  # noqa: PLC0415
+    for s in plan.values():
+        il = s.get('illus') or {}
+        boxes = []
+        for ly in il.get('layers', []):
+            if ly.get('role', 'subject') == 'bg' or not all(isinstance(ly.get(k), (int, float)) for k in ('x', 'y', 'w')):
+                continue
+            f = ep / 'build' / 'public' / 'img' / f"{ly.get('img')}.png"
+            try:
+                with Image.open(f) as im:
+                    asp = im.height / im.width
+            except OSError:
+                asp = 1.0
+            x0 = (ly['x'] - ly['w'] / 2) * 1920
+            y0 = (ly['y'] - ly.get('h', ly['w']) / 2) * 1080
+            boxes.append((ly.get('img'), x0, y0, x0 + ly['w'] * 1920, y0 + ly['w'] * 1920 * asp))
+        for it in il.get('items', []):
+            px, py = it.get('x', it.get('x1')), it.get('y', it.get('y1'))
+            if not isinstance(px, (int, float)) or not isinstance(py, (int, float)):
+                continue
+            hit = [b[0] for b in boxes if b[1] <= px <= b[3] and b[2] <= py <= b[4]]
+            if hit:
+                W.append(f"{s.get('id')}: phần tử {it.get('tag')} \"{it.get('text', '')}\" ({px}, {py}) nằm trong lớp chủ thể {hit[0]} "
+                         'nên bị che (Illus vẽ SVG dưới lớp chủ thể); nhãn phải đè chủ thể thì khai lớp đó "role": "bg"')
+
+
 def sabaan_asset_checks(ep, scenes, ctx, E, W):
     """LUẬT DỰNG SA BÀN (Sếp chốt 2026-12-06, sổ tay B.5, config sabaan_assets): sa bàn minh họa (cảnh illus có chiều sâu) dựng bằng
     asset PNG nền trong, Remotion chỉ lo chuyển động; không để Remotion tự vẽ khối/đường/mặt phẳng làm chủ thể. Cảnh illus có chiều
@@ -545,6 +575,7 @@ def v3_checks(ep, epi, tl, ctx, plan, content_end, E, W):
                          f"(tối đa {K['illus_labels_max']} nhãn, {K['illus_words_max']} chữ mỗi khối)")
     sabaan_asset_checks(ep, scenes, ctx, E, W)
     layer_unit_checks(plan, E)
+    label_under_subject(ep, plan, W)
     # hình đứng thay: trần theo thời lượng tư liệu
     clip_t = sum(min(s['end'], content_end) - s['start'] for s in scenes if s['kind'] == 'clip') or 1
     st_t = sum(min(s['end'], content_end) - s['start'] for s in scenes if s['kind'] == 'clip' and (ctx.get(s['id']) or {}).get('stand_in'))
