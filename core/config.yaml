@@ -40,8 +40,8 @@ v4:
   heavy:                      # hàng đợi việc nặng toàn máy (heavy.py, rz.heavy_slot): render, Whisper, nén nguồn, chụp minh họa
     ram_free_min_gb: 2.5      # RAM trống (gồm bộ nhớ lấy lại được) tối thiểu trước khi bắt đầu
     swap_max_gb: 4.0
-    disk_free_min_gb: 20
-    disk_low_gb: 30          # A9: dưới mức này doctor.py và hàng đợi nặng tự chạy deliver.py --purge-due (không chặn; chặn cứng chờ B7)
+    disk_free_min_gb: 20      # A9 sau B7: sau khi tự dọn vẫn dưới mức này thì hàng đợi nặng chặn cứng (không chạy cố)
+    disk_low_gb: 30          # A9: dưới mức này doctor.py và hàng đợi nặng tự chạy deliver.py --purge-due; B7 (Sếp duyệt 2026-12-08): được xóa sớm hơn 12 giờ khi video trên Drive đã đối chiếu md5
     wait_max_min: 60          # chờ quá thì vẫn chạy, in cảnh báo (không treo tập)
     poll_s: 15
   render_concurrency:         # luồng Remotion; không vào mã băm cảnh. Máy 16 GB: 3 ban ngày; ban đêm 4 (RAM đã tính ở đề xuất mục 3.2)
@@ -127,6 +127,7 @@ infocards:
   gap: 0.3                  # hai lớp chữ góc dưới trái không chồng nhau (cách nhau ít nhất thời gian hiện + 0,3 s)
   bar_chars_max: 24         # mỗi đầu thanh dòng thời gian chương
   bar_from_ch: 1            # chương 1 trở đi bắt buộc có thanh (chương 0 = mở đầu, tùy chọn)
+  hook_from: 5.0            # thẻ trong 8 s đầu chỉ từ giây 5 (sau lần chuyển cảnh đầu 5-8 s), cảnh mở sạch (Sếp chốt 2026-12-08)
 
 # Hướng Ken Burns ổn định theo nội dung cảnh (core/scripts/motion_auto.py, sổ lỗi 85). Tập cũ giữ hành vi cũ (off).
 # from: giải `motion: "auto"` khai ở cảnh (chọn bật, không đổi băm cảnh nào đã có). default_from: cảnh still/ai bỏ trống motion tự chọn.

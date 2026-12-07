@@ -99,6 +99,10 @@ def main():
     case('thẻ trên cảnh mở (hình ấn tượng nhất) bị bắt', has(E, 'cảnh mở'))
     E, _ = run([sc(1, 6.0, 6.0, infocard=card('time', '20. Juli 1969 · 20:05 UTC', 6.0))], chapters=[])
     case('thẻ lúc 6 s (sau lần chuyển cảnh đầu, trong 8 s đầu) cho qua', not E, '; '.join(E))
+    # điểm a Sếp chốt 2026-12-08: thẻ trong 8 s đầu chỉ từ giây 5-8, cảnh mở sạch (cảnh mở ngắn hơn 5 s vẫn không có thẻ trước giây 5)
+    E, _ = run([sc(0, 0, 4.0), sc(1, 4.0, 6.0, infocard=card('time', '20. Juli 1969 · 20:05 UTC', 4.2))], lead=False, chapters=[])
+    case('thẻ lúc 4,2 s ở cảnh thứ hai (trước giây 5) bị bắt; config hook_from = 5', has(E, 'chỉ từ giây 5') and K['hook_from'] == 5.0,
+         '; '.join(E))
 
     # chồng nhau, trần 4 lớp/phút (tính chung chú thích)
     E, _ = run([sc(1, 40, infocard=card('craft', 'Eagle · 15 Tonnen', 40.0)), sc(2, 48, caption='Kontrollraum Houston')], chapters=[])

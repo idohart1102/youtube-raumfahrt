@@ -158,8 +158,8 @@ def role_misses() -> list[str]:
 
 def auto_purge(ms: dict | None = None, dry: bool = False) -> list[str]:
     """A9 (tổng kết E001-E005): ổ trống dưới v4.heavy.disk_low_gb (30) thì tự chạy deliver.py --purge-due ở mọi worktree có tập
-    đến hạn xóa media (đã giao kho quá 12 giờ, Drive còn video). Chỉ dọn theo luật 12 giờ đã có, không xóa sớm hơn, không chặn
-    việc (chặn cứng dưới 20 GB chờ quyết định B7). Trả các dòng đã làm."""
+    đã giao kho chưa dọn. deliver.py xóa tập đến hạn 12 giờ, và (B7, Sếp duyệt 2026-12-08) tập chưa đến hạn khi video đã trên
+    Drive và đối chiếu md5 xong. Ổ dưới v4.heavy.disk_free_min_gb (20) sau khi dọn thì hàng đợi nặng chặn cứng. Trả các dòng đã làm."""
     k = (rz.CFG.get('v4') or {}).get('heavy') or {}
     ms = ms or rz.machine_state()
     low = k.get('disk_low_gb', 30)
@@ -167,7 +167,7 @@ def auto_purge(ms: dict | None = None, dry: bool = False) -> list[str]:
         return []
     today = dt.datetime.now().isoformat(timespec='minutes')
     done = []
-    for wt in {r['worktree']: r for r in board() if r['purge_at'] and str(r['purge_at']) <= today}:
+    for wt in {r['worktree']: r for r in board() if r['purge_at']}:  # B7: cả tập chưa đến hạn (deliver.py tự xét md5 + ổ)
         root = next((w for w in worktrees() if w.name == wt), None)
         py = root / '.venv' / 'bin' / 'python' if root else None
         if not py or not py.exists():

@@ -54,6 +54,35 @@ def lsjson(dest):
     return {x['Name']: x['Size'] for x in json.loads(r.stdout)}
 
 
+def drive_md5(dest) -> dict:
+    """{tên file: md5} trên Drive (rclone lsjson --hash). Rỗng khi lỗi hoặc remote không trả md5."""
+    r = subprocess.run(['rclone', 'lsjson', '--hash', '--hash-type', 'MD5', dest], capture_output=True, text=True)
+    try:
+        return {x['Name']: (x.get('Hashes') or {}).get('md5', '').lower() for x in json.loads(r.stdout)}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def local_md5(path: Path) -> str:
+    import hashlib  # noqa: PLC0415
+    h = hashlib.md5()
+    with open(path, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 22), b''):
+            h.update(b)
+    return h.hexdigest()
+
+
+def md5_verify(ep, dest, video) -> str:
+    """'' nếu video trên Drive khớp md5 bản ở máy; ngược lại lý do. B7 (Sếp duyệt 2026-12-08): điều kiện xóa media sớm hơn 12 giờ."""
+    src = ep / 'render' / 'final.mp4'
+    if not src.exists():
+        return 'không còn render/final.mp4 ở máy để đối chiếu md5'
+    remote = drive_md5(dest).get(video)
+    if not remote:
+        return f'Drive không trả md5 của {video}'
+    return '' if remote == local_md5(src) else f'md5 {video} trên Drive khác bản ở máy'
+
+
 def file_ids(dest):
     r = subprocess.run(['rclone', 'lsjson', dest], capture_output=True, text=True)
     try:
@@ -239,12 +268,16 @@ def deliver(a):
     bad = [t for s, t in plan if not sizes or sizes.get(t) != s.stat().st_size]
     if bad:
         sys.exit(f'dung lượng trên Drive không khớp: {bad}')
+    bad_md5 = md5_verify(ep, dest, video)
+    if bad_md5.startswith('md5'):
+        sys.exit(f'{bad_md5}: tải lên hỏng, giao lại')
     url = drive_url(dest)
     vids = file_ids(dest)
     video_url = f"https://drive.google.com/file/d/{vids[video]}/view" if vids.get(video) else ''
     record_music(ep)
     purge = (dt.datetime.now() + dt.timedelta(hours=D['purge_hours'])).isoformat(timespec='minutes')
     st = rz.set_status(ep, drive_link=dest, drive_url=url, drive_video=video, drive_video_url=video_url, purge_at=purge,
+                       drive_md5_ok='' if bad_md5 else rz.now(),
                        step='trong-kho', thumb_delivered=rz.now() if thumbs else '', thumb_hold_vidiq=hold)
     dur = st.get('duration_s') or 0
     kho_update(code, **{'Nhóm độ dài': st.get('length_group') or '', 'Thời lượng': f'{int(dur) // 60}:{int(dur) % 60:02d}',
@@ -320,13 +353,31 @@ def deliver_dich(a):
     rz.log(ep, f'giao bản dịch tiếng Việt → {dest}/{name}')
 
 
+def early_ok(ep, st, free_gb: float, low_gb: float) -> str:
+    """B7 (Sếp duyệt 2026-12-08): xóa media sớm hơn mốc 12 giờ khi video đã lên Drive, đối chiếu md5 xong và ổ trống dưới
+    low_gb (30). Trả lời ghi log nếu được, '' nếu không."""
+    if free_gb >= low_gb or not st.get('drive_link') or not st.get('drive_video'):
+        return ''
+    if not st.get('drive_md5_ok') and md5_verify(ep, st['drive_link'], st['drive_video']):
+        return ''
+    return f'xóa sớm hơn mốc 12 giờ (B7, Sếp duyệt 2026-12-08): ổ trống {free_gb} GB < {low_gb} GB, video trên Drive đã đối chiếu md5'
+
+
 def purge(a):
+    low = ((rz.CFG.get('v4') or {}).get('heavy') or {}).get('disk_low_gb', 30)
+    free = rz.machine_state()['disk_free_gb']
     for sp in sorted(rz.EPISODES.glob('E*/status.yaml')):
         ep = sp.parent
         st = rz.status(ep)
         due = st.get('purge_at')
-        if not due or st.get('purged') or dt.datetime.fromisoformat(due) > dt.datetime.now():
+        if not due or st.get('purged'):
             continue
+        early = ''
+        if dt.datetime.fromisoformat(due) > dt.datetime.now():
+            early = early_ok(ep, st, free, low)
+            if not early:
+                continue
+            print(f'{ep.name}: {early}')
         sizes = lsjson(st['drive_link'])
         vid = next((k for k in (sizes or {}) if k.endswith('.mp4')), None)
         if not vid:
@@ -350,7 +401,7 @@ def purge(a):
         for d in ('build', 'media'):
             shutil.rmtree(ep / d, ignore_errors=True)
         rz.set_status(ep, purged=rz.now())
-        rz.log(ep, f'xóa media trên máy ({mb:.0f} MiB), bản gốc ở Drive')
+        rz.log(ep, f'xóa media trên máy ({mb:.0f} MiB), bản gốc ở Drive' + (f'; {early}' if early else ''))
 
 
 def restore(a):

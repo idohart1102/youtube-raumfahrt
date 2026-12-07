@@ -24,6 +24,7 @@ read:                       # mọi bước
   - '{py}doctor.py'
   - '{py}roles.py'
   - '{py}errlog.py'                 # audit trước E006: lấy số sổ lỗi (đọc)
+  - '{py}phieu_de.py check'        # Sếp duyệt 2026-12-08: kiểm phiếu đề (ước < 75% phải có sàn đề nghị), chỉ đọc
 
 media:                      # ffmpeg, python đọc (bước có media)
   - ffmpeg

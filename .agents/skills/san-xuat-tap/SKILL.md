@@ -48,7 +48,7 @@ Luật: hiến pháp `docs/channel-dna.md` → luật chuyên đề → sổ tay
 - **Việc nặng xếp hàng**: render, Whisper, nén nguồn, chụp minh họa đi qua hàng đợi chung (`rz.heavy_slot` tự động trong `render.py`, `voice.py`, `contact_sheet.py`; lệnh khác: `heavy.py run --what <việc> --ep <mã> -- <lệnh>`). Không chạy hai việc nặng cùng lúc bằng cách khác.
 - **Làn**: 2 tập/ngày cần 3 làn tập + MrBeast. Trên Mac mini M2 16 GB: tối đa 3 làn, đóng phiên rảnh; `doctor.py` báo khi máy thiếu RAM/ổ.
 - **Đề**: mở tập từ phiếu đề theo lô (đã có tiêu đề Sếp duyệt). Làn nhanh: mở khi mới duyệt chủ đề, chỉ làm tư liệu + facts tới khi Sếp duyệt tiêu đề.
-- **Luật mới lên main**: luật Sếp chốt có hiệu lực ngay (MrBeast ghi tập nào áp); thay đổi khác theo 2 đợt/ngày (12:30, 21:00). Tập đang chạy không gộp main; cần thì MrBeast cho `status.py upgrade-core`.
+- **Luật mới lên main**: luật Sếp chốt lên main ngay nhưng **mặc định áp từ tập mở sau** (Sếp duyệt 2026-12-08, luật cứng 17); tập đang làm chỉ nhận khi Sếp ghi rõ tập đó (`upgrade-core --kind sep`, lý do chép lời Sếp); thay đổi khác theo 2 đợt/ngày (12:30, 21:00). Tập đang chạy không gộp main; cần thì MrBeast cho `status.py upgrade-core`.
 
 ## Trước mỗi phiên
 1. `doctor.py`: máy (RAM, swap, ổ, hàng đợi nặng), bảng làn mọi worktree, chữ luật cũ, vai Gemini. Rồi `status.py list`: xem các tập đang làm, cờ dừng `can_sep`, cổng còn thiếu. Tập có `can_sep: true`: chạy `status.py policy <mã>`; mục nào của bảng soạn sẵn (`core/policy.yaml`) áp được thì làm theo và `status.py resume <mã> --policy <mục> --reason …`; không áp được thì báo MrBeast, không tự chạy tiếp.
@@ -59,7 +59,7 @@ Luật: hiến pháp `docs/channel-dna.md` → luật chuyên đề → sổ tay
 | Bước | Việc | Skill | Model | Cổng (ghi ở qa/gates.jsonl) |
 |---|---|---|---|---|
 | 1 | Quét sóng, xếp hạng 3-5 đề → **Sếp duyệt chủ đề** (qua MrBeast), MrBeast chốt kênh đích | `quet-song` | Neon Med quét, Sonnet kéo vidIQ, Opus lọc | Sếp (qua MrBeast) |
-| 1→2 | Mở tập: `new_episode.py --slug … --topic … --length-group … --skin <bộ áo của kênh đích>` | | máy | |
+| 1→2 | Mở tập: `new_episode.py --slug … --topic … --length-group … --skin <bộ áo của kênh đích> --phieu <phiếu đề> --de <số đề>` (đề ước tư liệu thật < 75%: ghi sàn Sếp duyệt cùng đề, thiếu thì không mở) | | máy | |
 | 2a | Kiểm kê, tải tư liệu, giấy phép | `tu-lieu` | Neon Low, Codex/máy | Opus xem |
 | 2b | Phiếu lời hứa (góc, tiêu đề dự kiến, ý thumbnail); tiêu đề làm theo `dat-tieu-de`, **chờ Sếp duyệt qua MrBeast** trước khi chốt | `dong-goi` gđ 1 + `dat-tieu-de` + `tao-thumbnail` (ý) | Opus; Neon Med chấm | `promise` |
 | 3 | Số liệu thô, brief, `facts.md`, kịch bản Đức + bản lược Việt | `viet-kich-ban` | Carbon Med, Opus; Neon High chấm | `facts`, `script-machine`, `coverage-machine`, `coverage` (bảng phủ tư liệu, từ E003), `script` (≤ 3 lượt chấm) |

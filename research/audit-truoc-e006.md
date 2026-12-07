@@ -6,7 +6,7 @@ Trong lúc làm có thêm 3 việc giao giữa chừng:
 - 2 lỗi từ bản sửa E005 (sửa sau giao kho; sổ lỗi trùng số giữa nhánh).
 - Luật thẻ thông tin Sếp chốt 2026-12-07.
 
-**Chấm độc lập: không qua Fable theo quyết định của Sếp** (MrBeast báo 2026-12-08: bỏ bước Fable 5.2). Kết luận đợt audit không dựa vào điểm Fable. Ba vòng đã chạy trước quyết định (72, 87, 83) chỉ ghi ở mục 8 để tham khảo, cùng các điểm đã sửa và các điểm còn lại.
+**Sếp duyệt bản rà soát này ngày 2026-12-08 (mục 6). Chấm độc lập: không qua Fable theo quyết định của Sếp** (MrBeast báo 2026-12-08: bỏ bước Fable 5.2). Kết luận đợt audit không dựa vào điểm Fable. Ba vòng đã chạy trước quyết định (72, 87, 83) chỉ ghi ở mục 8 để tham khảo, cùng các điểm đã sửa và các điểm còn lại.
 
 Gốc so sánh: origin/main `d150fc4`. `research/retro-e001-e005.md` chỉ dùng để đối chiếu.
 
@@ -357,45 +357,43 @@ Cách làm, không tốn ổ thường trực:
 - **Test**: regress ERR1-6, test_retro_a A7.
 - **Hiện tại**: không trùng số trên 29 nơi; số trống tiếp theo là 116 (sau khi ghi 26 dòng của chạy thử E990).
 
-## 6. Cần Sếp quyết (MrBeast trình)
+## 6. Đã quyết (Sếp duyệt bản rà soát 2026-12-08, không qua Fable; MrBeast quyết phần thuộc quyền MrBeast)
 
-1. **"Mã kỹ thuật phải kèm chữ giải thích"**: việc giao nêu luật này nhưng em không tìm thấy trong luật đã chốt (AGENTS, hiến pháp, card-rules, title-thumbnail-rules, decisions).
-   - Nếu Sếp muốn có, cần nói rõ áp cho đâu: lời đọc ("Alarm 1202" phải kèm câu giải thích), chữ trên hình hay tiêu đề.
-   - Máy kiểm được dạng "mã số/chữ-số trong lời hoặc thẻ phải có câu giải thích trong khoảng N giây".
-2. **K5, quyền worker ở worktree** (sổ lỗi 67): còn chờ Sếp chạy lệnh đưa quyền dùng chung vào `.claude/settings.json`.
-3. **Luật thẻ thông tin, các chỗ máy đang hiểu một cách**. Cập nhật 2026-12-08: MrBeast chốt giữ b, c, d, e, f như máy đang làm. Riêng a đang chờ Sếp; trong lúc chờ, máy giữ cách hiện tại.
-   - a) "Thẻ trong hook không che hình ấn tượng nhất": máy cấm thẻ trên **cảnh mở** (hạng 1 `hook.yaml`). Thẻ trong 8 s đầu phải ở cảnh sau lần chuyển cảnh đầu (giây 5-8).
-   - b) "Mỗi chương có thanh dòng thời gian": máy bắt buộc từ **chương 1**. Chương 0 (mở đầu, hook) không có thanh; khai thanh cho chương 0 là lỗi để không bị bỏ im lặng.
-   - c) Trần 4 lớp chữ/phút tính chung thẻ + chú thích. Chú thích riêng vẫn giữ trần cũ 3/phút. Thẻ thông tin không tính vào ngân sách thẻ lớn (card-rules 2-4).
-   - d) Thẻ nhân vật thiếu tuổi lúc đó: máy chỉ **cảnh báo**, không chặn, vì có người không rõ tuổi.
-   - e) "Qua cổng kiểm sự thật": máy chặn khi số hay tên trên thẻ/thanh không có trong `facts.md`. Đúng nghĩa thì người chấm qc-chapter/qc-final soi. Cổng facts (Neon High) chạy trước kế hoạch cảnh nên không chấm thẻ trực tiếp.
-   - f) Một cảnh không mang cả chú thích và thẻ (cùng góc dưới trái).
-4. **Sửa thumbnail sau đăng ≥ 48 giờ, tối đa 2 vòng** (v5.5, MrBeast chốt): chưa có máy chặn vì việc đổi thumbnail làm trên YouTube Studio. Muốn máy chặn thì cần một lệnh ghi lần đổi (ví dụ `deliver.py thumb-swap`); MrBeast quyết có làm không.
-5. **Hai luật siết thêm từ E006, MrBeast xác nhận** (em làm trong quyền "không hạ ngưỡng", chỉ nâng cảnh báo thành lỗi):
-   - Thẻ lớn chép lại lời đang đọc. AGENTS luật cứng 4 đã cấm; trước đây máy chỉ cảnh báo.
-   - Tên chương vắt qua điểm cắt (sổ lỗi 12; trước là cảnh báo).
-   - E001-E005 giữ cảnh báo.
-6. **Thứ tự xoay vòng đóng gói**: máy xếp theo mã tập, còn luật ghi "thứ tự chốt tiêu đề".
-   - Khi gối đầu nhiều tập, hai thứ tự này có thể lệch.
-   - Muốn theo ngày chốt thì sổ đóng gói cần cột ngày chốt; MrBeast quyết.
+Chi tiết và chỗ máy kiểm ở `docs/decisions.md` (hai mục 2026-12-08).
 
-7. **Thumbnail: điểm vidIQ ≥ 80 cho cả 2 phương án và „phương án 2 khác hướng rõ“ khó thỏa cùng lúc** (chạy thử E990):
-   - vidIQ chấm cao bản có mặt người hoặc nhóm người (81-87), chấm thấp bản vật/dữ liệu từ tư liệu Apollo (DSKY, máy tính, màn hình quỹ đạo: 28-69).
-   - Người chấm thumbnail đòi phương án 2 khác hướng rõ với phương án 1; hai bản người ở Houston bị coi là cùng hướng.
-   - Kết quả: sau 7 bản nháp vẫn không có cặp qua cả hai luật; em ghi ngoại lệ Opus trên tập giả. Ở E006, bước này có thể đốt credit vidIQ và lượt chấm rồi dừng ở `can_sep`.
-   - Cần Sếp/MrBeast chọn: (a) giữ nguyên, chấp nhận dừng chờ quyết; (b) phương án 2 chỉ cần ≥ 70 vidIQ nếu khác hướng rõ; (c) „khác hướng“ được tính theo cảm xúc/bố cục dù cùng chủ thể người. Em không tự đổi luật (title-thumbnail-rules thuộc luật cứng 10).
+1. **Mã kỹ thuật kèm chữ giải thích**: luật có thật, Sếp chốt 2026-12-07. Phạm vi là tiêu đề và chữ thumbnail; lời đọc không thuộc luật này.
+   - Ghi `title-thumbnail-rules` v5.6.
+   - Máy `sigs.bare_codes` chặn từ E006 ở `meta_check`, `thumb-offer` và `check_title.py`.
+2. **K5, quyền worker ở worktree** (sổ lỗi 67): không thuộc đợt duyệt này, vẫn chờ Sếp chạy lệnh đưa quyền dùng chung vào `.claude/settings.json`.
+3. **Luật thẻ thông tin**: Sếp đồng ý toàn bộ cách hiểu a-f; `card-rules.md` mục 7 đã bỏ chữ "cách hiểu tạm".
+   - a) Cảnh mở sạch; thẻ trong 8 giây đầu chỉ từ giây 5-8. Máy chặn (`infocards.hook_from` = 5, `plan_lint.infocard_checks`).
+   - b) Thanh dòng thời gian bắt buộc từ chương 1; chương 0 không có thanh.
+   - c) Trần 4 lớp chữ mỗi phút tính chung thẻ + chú thích; chú thích riêng giữ trần 3 mỗi phút; thẻ thông tin không tính vào ngân sách thẻ lớn.
+   - d) Thẻ nhân vật thiếu tuổi: cảnh báo, không chặn.
+   - e) Số và tên trên thẻ/thanh phải có trong `facts.md` (máy chặn); người chấm chương và bản cuối soi đúng nghĩa.
+   - f) Một cảnh không mang cả chú thích và thẻ.
+4. **Sửa thumbnail sau đăng** (MrBeast quyết): chưa làm máy chặn; người sửa ghi tay vào `log.md` của tập (ngày đổi, vòng thứ mấy).
+5. **Hai luật siết từ E006** (MrBeast xác nhận): thẻ lớn chép lời đọc và tên chương vắt qua điểm cắt là lỗi chặn từ E006; E001-E005 giữ cảnh báo.
+6. **Xoay vòng đóng gói theo thứ tự chốt tiêu đề** (MrBeast quyết):
+   - Sổ đóng gói có thêm cột "Ngày chốt tiêu đề"; E001-E005 đã điền.
+   - `sigs.pack_order` xếp theo cột đó; thiếu ngày thì so theo mã tập và cảnh báo.
+7. **Thumbnail: vidIQ ≥ 80 cho cả 2 phương án và „phương án 2 khác hướng rõ“ khó thỏa cùng lúc**: một worker khác làm trong luật thumbnail ghép layer; đợt này không đổi gì.
+   - Chạy thử E990: bản có mặt người được 81-87, bản vật hoặc dữ liệu 28-69.
 
-### Kết quả (MrBeast quyết 2026-12-08, đã làm; ghi `docs/decisions.md`)
-- Mục 1: luật có thật (Sếp chốt 2026-12-07), áp cho tiêu đề và chữ thumbnail. Đã ghi `title-thumbnail-rules` v5.6 (2.1 điểm 6b, 3.1 điểm 3b). Máy `sigs.bare_codes` kiểm ở `meta_check`, `thumb-offer` và `check_title.py`, chặn từ E006.
-- Mục 4: không làm máy chặn sửa thumbnail sau đăng; người sửa ghi tay vào `log.md` (ngày đổi, vòng thứ mấy).
-- Mục 5: hai luật siết từ E006 được xác nhận; E001-E005 giữ cảnh báo.
-- Mục 6: sổ đóng gói có thêm cột "Ngày chốt tiêu đề", E001-E005 đã điền. `sigs.pack_order` xếp theo cột này; thiếu ngày thì so theo mã tập và cảnh báo.
-- Mục 3 (luật thẻ thông tin: đã chốt b-f, còn a) và mục 7 (thumbnail): MrBeast đang trình Sếp, chưa đổi gì.
-- Phần còn lại ở mục 8 đã làm:
-  - lối khai `num_ok` và chuẩn hóa dấu nghìn, mốc giờ cho số vẽ trên minh họa;
-  - `mix_audio` dọn ffmpeg con khi bị kill;
-  - ngưỡng `look_alike` đưa ra `config.yaml v3.same_shot_dhash`.
-  - Cảnh tối không băm được: để E006 đo.
+Sếp duyệt thêm ba quyết định trong cùng đợt (từ danh sách B của `research/retro-e001-e005.md`):
+- **B2, luật mới áp từ tập mở sau** (luật cứng 17): luật Sếp chốt mới mặc định áp từ tập mở sau; chỉ áp cho tập đang làm khi Sếp ghi rõ. `upgrade-core --kind sep` từ chối khi lý do không chép lời Sếp ghi rõ đúng mã tập.
+- **B4, đề ước tư liệu thật < 75%**: trình kèm mức sàn đề nghị trong phiếu đề, Sếp duyệt một lần cùng đề (tiền lệ E005 55%, mỗi đoạn ≥ 50%).
+  - `phieu_de.py check` chặn phiếu thiếu mức sàn.
+  - `new_episode.py --phieu --de` không mở tập khi thiếu; có thì ghi `floor_override`.
+- **B7, xóa media sớm hơn 12 giờ**: được khi video đã lên Drive, đối chiếu md5 xong và ổ trống dưới 30 GB.
+  - `deliver.py` đối chiếu md5 lúc giao; `--purge-due` xóa sớm; `doctor` tự dọn.
+  - A9 làm tiếp: sau khi dọn mà ổ vẫn dưới 20 GB thì hàng đợi nặng dừng.
+
+### Kết quả mục 8 (MrBeast quyết 2026-12-08, đã làm)
+- Lối khai `num_ok` cho số vẽ trên minh họa, cùng chuẩn hóa dấu nghìn và mốc giờ.
+- `mix_audio` dọn ffmpeg con khi bị kill.
+- Ngưỡng `look_alike` đưa ra `config.yaml v3.same_shot_dhash`.
+- Cảnh tối không băm được: để E006 đo.
 
 ## 7. Chỉ đo được ở E006
 

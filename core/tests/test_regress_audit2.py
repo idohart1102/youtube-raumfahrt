@@ -387,6 +387,83 @@ def run(scr):
     case('ngưỡng hai mảnh cùng cú máy ở config (v3.same_shot_dhash), plan_lint đọc config',
          rz.CFG['v3'].get('same_shot_dhash') == 32 and "rz.CFG['v3'].get('same_shot_dhash'" in _i2.getsource(PL.main), '')
 
+    # Sếp duyệt 2026-12-08 (B4): đề ước tư liệu thật < 75% phải kèm sàn đề nghị trong phiếu đề, Sếp duyệt cùng đề
+    import phieu_de as PD  # noqa: PLC0415
+    PH = ("""# Phiếu đề thử
+## Xếp hạng
+### #1 Apollo 11 – 7/10
+- **Độ phủ tư liệu thật (ước tính)**: **85-90%**, 6 phút đầu ~95%.
+### #2 Sojus 11 – 6/10
+- **Độ phủ tư liệu thật (ước tính)**: **55-60%**, 6 phút đầu ~65%.
+{san}
+### Dự phòng: Galileo – 5/10
+- **Độ phủ tư liệu thật**: 80-85%.
+## Đã loại lượt này
+- Mars 3 (Sternenakte đã làm): 30%
+""")
+    e0, _ = PD.check(PH.format(san=''))
+    e1, n1 = PD.check(PH.format(san='- **Sàn đề nghị**: cả tập 55%, 6 phút đầu 55%, mỗi đoạn 6 phút sau 50%'))
+    e2, _ = PD.check(PH.format(san='- **Sàn đề nghị**: cả tập 45%, 6 phút đầu 55%'))
+    e3, _ = PD.check('### #1 X\n- Góc kể: ...\n')
+    case('phiếu đề: đề ước < 75% thiếu sàn đề nghị bị chặn; có đủ 3 mức thì qua; mức < 50% hoặc thiếu mức bị chặn; thiếu dòng ước bị chặn',
+         bool(len(e0) == 1 and '#2' in e0[0] and not e1 and n1 and len(e2) == 2 and e3), f'{e0} | {e1} | {e2} | {e3}')
+    real = (Path(__file__).resolve().parents[2] / 'research' / 'phieu-de-2026-12-06.md').read_text(encoding='utf-8')
+    case('phiếu đề thật 2026-12-06 (E003-E005) qua máy kiểm', not PD.check(real)[0], str(PD.check(real)[0]))
+    php = scr / 'phieu.md'
+    php.write_text(PH.format(san='- **Sàn đề nghị**: cả tập 55%, 6 phút đầu 55%, mỗi đoạn 6 phút sau 50%'), encoding='utf-8')
+    ov = PD.floor_override(php, '2', 'Sếp, 2026-12-08, phieu.md')
+    case('mở tập từ đề #2: floor_override ghi đúng sàn Sếp duyệt cùng đề, hợp lệ với rz.floor_problem; đề #1 (≥ 75%) dùng sàn chung',
+         bool(ov) and ov['video_min_total'] == 0.55 and ov['video_min_window'] == 0.5 and not rz.floor_problem(ov)
+         and PD.floor_override(php, '1', 'x') is None, str(ov))
+    php.write_text(PH.format(san=''), encoding='utf-8')
+    try:
+        PD.floor_override(php, '2', 'Sếp, 2026-12-08')
+        blocked = False
+    except SystemExit:
+        blocked = True
+    case('mở tập từ đề ước < 75% mà phiếu thiếu sàn: new_episode không mở', blocked)
+
+    # Sếp duyệt 2026-12-08 (B2): luật Sếp mới mặc định áp từ tập mở sau; upgrade-core --kind sep chỉ khi Sếp ghi rõ tập đó
+    epu = scr / 'E996_up'
+    (epu / 'qa').mkdir(parents=True)
+    rz.save_yaml(epu / 'status.yaml', {'core_ver': 'old'})
+    res = {}
+    for tag, reason in (('chung', 'MrBeast quyết 2026-12-08: luật thẻ mới của Sếp'),
+                        ('ro', 'MrBeast quyết 2026-12-08: Sếp ghi rõ áp cho E996 luật thẻ mới')):
+        try:
+            status.cmd_upgrade_core(argparse.Namespace(episode=str(epu), kind='sep', reason=reason))
+            res[tag] = 'nâng'
+        except SystemExit as e:
+            res[tag] = 'chặn' if 'tập mở sau' in str(e) else str(e)
+    case('upgrade-core --kind sep: không ghi rõ tập thì chặn, Sếp ghi rõ áp cho tập đó thì nâng', res == {'chung': 'chặn', 'ro': 'nâng'}, str(res))
+
+    # Sếp duyệt 2026-12-08 (B7): xóa media sớm hơn 12 giờ khi video trên Drive, md5 khớp, ổ < 30 GB; A9 chặn cứng ổ < 20 GB
+    import deliver as DL  # noqa: PLC0415
+    epd = scr / 'E995_del'
+    (epd / 'render').mkdir(parents=True)
+    (epd / 'render' / 'final.mp4').write_bytes(b'video')
+    st0 = {'drive_link': 'kho:E995', 'drive_video': 'T.mp4'}
+    real_md5 = DL.drive_md5
+    try:
+        DL.drive_md5 = lambda d: {'T.mp4': DL.local_md5(epd / 'render' / 'final.mp4')}
+        ok_low = bool(DL.early_ok(epd, st0, 25.0, 30))
+        no_disk = not DL.early_ok(epd, st0, 45.0, 30)
+        DL.drive_md5 = lambda d: {'T.mp4': '0' * 32}
+        no_md5 = not DL.early_ok(epd, st0, 25.0, 30)
+        rec = bool(DL.early_ok(epd, dict(st0, drive_md5_ok='2026-12-08T10:00'), 25.0, 30))
+        no_drive = not DL.early_ok(epd, {}, 10.0, 30)
+    finally:
+        DL.drive_md5 = real_md5
+    case('xóa sớm: được khi ổ < 30 GB và md5 khớp (hoặc đã đối chiếu lúc giao); không khi ổ đủ, md5 lệch, chưa lên Drive',
+         ok_low and no_disk and no_md5 and rec and no_drive, f'{ok_low} {no_disk} {no_md5} {rec} {no_drive}')
+    try:
+        rz.disk_block(15.0, {'disk_free_min_gb': 20}, 'render')
+        hard = False
+    except SystemExit as e:
+        hard = '< 20 GB' in str(e)
+    rz.disk_block(25.0, {'disk_free_min_gb': 20}, 'render')
+    case('hàng đợi nặng chặn cứng khi ổ < 20 GB sau khi tự dọn (A9 sau B7), ổ 25 GB thì chạy', hard)
+
     # chạy thử E990: giọng đọc đúng mà máy so giọng chặn (đoạn 10 từ: "Zwanzigster" ↔ "20.", "Eagle" ↔ "Igel" đã thử tên đạt)
     import voice
     nw = {w: voice.num_word(w) for w in ('zwanzigster', 'erste', 'dritten', 'einundzwanzig', 'zehnte', 'beste', 'gute', 'leiste')}

@@ -59,7 +59,16 @@ def main():
     ap.add_argument('--skin', default='raumzeugen', help='bộ áo = kênh đích (docs/bo-ao.md); Sếp chỉ định khi chọn đề')
     ap.add_argument('--code', default='', help='mã tập MrBeast cấp (vd E006); bỏ trống thì máy lấy số lớn nhất đã dùng + 1')
     ap.add_argument('--allow-dirty-core', action='store_true', help='chỉ cho tập giả E9xx khi thử core/')
+    ap.add_argument('--phieu', default='', help='phiếu đề Sếp đã duyệt (research/phieu-de-<ngày>.md); kèm --de')
+    ap.add_argument('--de', default='', help='số đề trong phiếu (vd 3): ước tư liệu thật < 75%% thì ghi sàn đề nghị Sếp đã duyệt '
+                                         'vào status.yaml floor_override; phiếu thiếu sàn thì không mở tập (Sếp duyệt 2026-12-08)')
     a = ap.parse_args()
+    if bool(a.phieu) != bool(a.de):
+        sys.exit('--phieu và --de đi cùng nhau')
+    fov = None
+    if a.phieu:
+        import phieu_de  # noqa: PLC0415
+        fov = phieu_de.floor_override(Path(a.phieu), a.de, a.title_by or rz.now()[:10])
     if not re.fullmatch(r'[a-z0-9-]+', a.slug):
         sys.exit('slug chỉ gồm a-z, 0-9, gạch nối')
     import subprocess  # noqa: PLC0415  luồng v3 (luật cứng 16): không mở tập khi core/ có thay đổi chưa commit
@@ -86,6 +95,10 @@ def main():
             f.write_text(t, encoding='utf-8')
     rz.set_status(ep, angle=a.angle, skin=a.skin, length_group=a.length_group, step='2-tu-lieu', core_ver=rz.core_ver(),
                   **({'title_approved': a.title_approved, 'title_approved_by': a.title_by} if a.title_approved else {}))
+    if fov:
+        rz.set_status(ep, floor_override=dict(fov, set=rz.now()))
+        rz.log(ep, f"sàn tư liệu thật riêng từ phiếu đề: cả tập {fov.get('video_min_total'):.0%}, 6 phút đầu {fov.get('video_min_first6'):.0%}, "
+                   f"mỗi đoạn 6 phút sau {fov.get('video_min_window'):.0%}; {fov['by']}")
     kho_add(code, a.topic, a.angle, a.skin, a.length_group)
     rz.log(ep, f'mở tập {code} ({a.topic}); Sếp chọn đề')
     import roles  # noqa: PLC0415

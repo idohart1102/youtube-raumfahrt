@@ -510,6 +510,9 @@ def unflag_count(ep):
     return n
 
 
+SEP_EXPLICIT = re.compile(r'Sếp\s+(ghi rõ|chốt rõ|nói rõ|cho áp|yêu cầu áp)|áp (luôn |cả )?cho (tập )?E\d{3}', re.I)
+
+
 def cmd_upgrade_core(a):
     """Luật cứng 16: tập chạy trên bản core/ lúc mở. Đổi bản giữa tập chỉ khi MrBeast duyệt; ghi log, cổng bị ảnh hưởng tự mất ĐẠT
     theo mã băm (sigs)."""
@@ -518,6 +521,10 @@ def cmd_upgrade_core(a):
         sys.exit('upgrade-core cần lý do ghi "MrBeast quyết <ngày>: ..."')
     # A4 (tổng kết E001-E005): phân loại lần nâng; "cai-tien" (không phải luật Sếp, không phải lỗi chặn) chỉ trước bước 4b
     # (chưa có edl.json), vì sau đó mỗi lần nâng có thể kéo theo render lại và chấm lại chương (V14 mục 11)
+    # B2 (Sếp duyệt 2026-12-08): luật Sếp chốt mới mặc định áp từ tập mở sau; chỉ đưa vào tập đang làm khi Sếp ghi rõ tập đó
+    if a.kind == 'sep' and not ('Sếp' in a.reason and rz.code_of(ep) in a.reason and SEP_EXPLICIT.search(a.reason)):
+        sys.exit(f'upgrade-core --kind sep bị từ chối: luật Sếp chốt mới mặc định áp từ tập mở sau. Chỉ nâng {rz.code_of(ep)} khi Sếp '
+                 f'ghi rõ áp cho tập này; lý do phải chép lời đó, vd "MrBeast quyết 2026-12-08: Sếp ghi rõ áp cho {rz.code_of(ep)} ..."')
     if a.kind == 'cai-tien' and rz.past_4b(ep):
         sys.exit('upgrade-core --kind cai-tien bị từ chối: tập đã qua bước 4b (có edl.json). Cải tiến chờ tập sau; '
                  'luật Sếp chốt dùng --kind sep, lỗi máy chặn tập dùng --kind chan')

@@ -419,10 +419,12 @@ def infocard_checks(epi, content_end, facts, E, W):
         if t < s['start'] - 0.01 or t + d > s['end'] + 0.01:
             E.append(f'{tag} lúc {t:.1f}-{t + d:.1f} s tràn ngoài cảnh ({s["start"]:.1f}-{s["end"]:.1f} s): thẻ nằm gọn trong cảnh của chủ thể')
         if s.get('caption'):
-            E.append(f'{sid}: cảnh có cả chú thích và thẻ thông tin: cùng góc dưới trái, chỉ một lớp chữ mỗi cảnh (cách hiểu tạm, chờ Sếp xác nhận)')
+            E.append(f'{sid}: cảnh có cả chú thích và thẻ thông tin: cùng góc dưới trái, chỉ một lớp chữ mỗi cảnh (Sếp chốt 2026-12-08)')
         if sid == first:
-            E.append(f'{tag} trên cảnh mở: không che hình ấn tượng nhất; thẻ trong hook đặt ở cảnh sau lần chuyển cảnh đầu (giây 5-8) '
-                     '(cách hiểu tạm của máy, chờ Sếp xác nhận; card-rules 7.3)')
+            E.append(f'{tag} trên cảnh mở: cảnh mở sạch, không che hình ấn tượng nhất; thẻ trong hook đặt ở cảnh sau lần chuyển cảnh '
+                     'đầu (giây 5-8) (Sếp chốt 2026-12-08; card-rules 7.3)')
+        elif t < K.get('hook_from', 5.0) - 0.01:
+            E.append(f'{tag} bắt đầu lúc {t:.1f} s: thẻ trong 8 giây đầu chỉ từ giây {K.get("hook_from", 5.0):.0f} (Sếp chốt 2026-12-08; card-rules 7.3)')
         for c in epi['chapters']:
             if overlap(t, t + d, c['start'], c['start'] + float(c.get('titleDur', 3.2)) + 0.3):
                 E.append(f'{tag} chồng tên chương "{c["title"]}": dời thẻ ra sau tên chương')

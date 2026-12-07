@@ -667,6 +667,12 @@ def floor_problem(ov) -> str:
     return f'floor_override có ô lạ: {", ".join(sorted(bad))}' if bad else ''
 
 
+def floor_default() -> dict:
+    """Sàn tư liệu thật chung (config v3.video_min_*), dùng khi chưa có tập (vd phiếu đề, phieu_de.py)."""
+    K = CFG.get('v3', {})
+    return {k: float(K[k]) for k in FLOOR_KEYS}
+
+
 def floors(ep: Path, who: str = '') -> dict:
     """Sàn tư liệu thật hiệu lực của tập (luật cứng 1): config v3.video_min_*, đè bằng ô floor_override của status.yaml nếu có và
     hợp lệ (Sếp quyết riêng tập, vd E005 Apollo 11 >65%, Sếp quyết 2026-12-06). Trả {video_min_total, video_min_first6,
@@ -827,6 +833,15 @@ def heavy_ready(st: dict | None = None) -> str:
     return '; '.join(why)
 
 
+def disk_block(free_gb: float, k: dict, what: str) -> None:
+    """A9 sau B7 (Sếp duyệt 2026-12-08: được xóa media sớm hơn 12 giờ khi Drive đã đối chiếu md5 và ổ dưới 30 GB): đã có đường
+    dọn, nên sau khi tự dọn mà ổ vẫn dưới v4.heavy.disk_free_min_gb (20) thì chặn cứng việc nặng, không chờ rồi chạy cố."""
+    lim = k.get('disk_free_min_gb', 20)
+    if free_gb < lim:
+        raise SystemExit(f'hàng đợi nặng: ổ trống {free_gb} GB < {lim} GB sau khi tự dọn media, không chạy {what}. Dọn ổ '
+                         '(deliver.py --purge-due ở mọi worktree, prune.py) rồi chạy lại; vẫn đầy thì báo MrBeast')
+
+
 @contextlib.contextmanager
 def heavy_slot(what: str, ep_code: str = ''):
     """Giữ hàng đợi việc nặng toàn máy trong lúc chạy (V12). Lồng nhau (RZ_HEAVY_HELD) thì không lấy lại."""
@@ -856,6 +871,7 @@ def heavy_slot(what: str, ep_code: str = ''):
                     doctor.auto_purge()
                 except Exception as e:  # noqa: BLE001  dọn hỏng không chặn việc
                     print(f'tự dọn media lỗi: {e}', flush=True)
+            disk_block(machine_state()['disk_free_gb'], k, what)
             while (why := heavy_ready()) and time.time() - t0 < wait_max:
                 print(f'hàng đợi nặng: máy chưa đủ chỗ ({why}), chờ', flush=True)
                 time.sleep(k.get('poll_s', 15) * 2)
