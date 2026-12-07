@@ -10,6 +10,8 @@ Bảng (coverage.md), mỗi đoạn lời (id như ch03_2) một dòng:
   - Tư liệu: một hay nhiều mốc, cách nhau dấu ";", dạng `F05 7:15-7:45` (khóa footage.yaml, phút:giây), hoặc `I02` cho ảnh tĩnh.
   - Loại: `đúng` (đúng vật, đúng thời điểm), `đứng thay` (đúng loại, khác vật/ngày; lời không được gán ngày cho hình),
     `thiếu` (chưa có hình hợp lệ).
+Luồng v5 (E006+): cảnh báo nguồn tập trung (một nguồn > roles_v5.concentration_max = 40% thời lượng dự kiến của chương);
+  `coverage.py <mã> --concentration` chỉ in cảnh báo này (đọc, không ghi), dùng được cho tập cũ.
 Máy: LỖI khi thiếu dòng cho một đoạn, ô tư liệu trống, loại "thiếu" (rút hoặc viết lại đoạn lời trước cổng kịch bản), khóa nguồn
 không có trong footage.yaml; cảnh báo khi đoạn "đứng thay" có năm/ngày cụ thể trong lời.
 GPT 6.2 sol (--review): xem 3 khung của mỗi mốc kèm lời đoạn đó, phán ĐÚNG / ĐỨNG THAY / SAI. ĐẠT khi không dòng nào SAI và
@@ -127,6 +129,9 @@ def check(ep):
             W.append(f'{i}: đoạn đứng thay có năm/ngày trong lời ("{DATE.search(text).group(0)}"): lời không được gán ngày cho hình')
     if rz.v3(ep):
         v3_check(ep, ss, rows, E, W)
+    import roles  # noqa: PLC0415
+    if roles.applies(ep):  # luồng v5 (E006+): cảnh báo nguồn tập trung; tập cũ: xem bằng --concentration (không đổi kết quả cổng)
+        W += concentration_warnings(ep, ss, rows)
     return ss, rows, E, W
 
 
@@ -201,6 +206,38 @@ def v3_check(ep, ss, rows, E, W):
     if not deep_early:
         E.append(f'chưa gán sa bàn/minh họa có chiều sâu cho một đoạn trước {K["depth_before"] // 60}:{K["depth_before"] % 60:02d} '
                  '(loại "minh họa", ghi chú có "sa bàn" hoặc "chiều sâu")')
+
+
+def concentration(ep, ss, rows, limit=None):
+    """Luồng v5 (model-roles-v5 4.2 bước 3d): một nguồn chiếm quá roles_v5.concentration_max (40%) thời lượng dự kiến của một chương
+    thì cảnh báo (chỉ cảnh báo, không chặn): người chạy máy + Neon Low tìm thêm nguồn trước kế hoạch cảnh (4b).
+    Thời lượng mỗi đoạn lời ước theo số chữ; đoạn có nhiều mốc chia đều cho các mốc; đoạn minh họa/thiếu tính vào mẫu, không vào nguồn.
+    Trả [(chương, nguồn, tỉ lệ, giây nguồn, giây chương)]."""
+    limit = float(limit if limit is not None else (rz.CFG.get('roles_v5') or {}).get('concentration_max', 0.40))
+    wpm = rz.CFG['voice'].get('words_per_min', WPM)
+    per, tot = {}, {}
+    for i, text in ss:
+        ch = i.split('_')[0]
+        dur = max(1.0, len(text.split()) / wpm * 60)
+        tot[ch] = tot.get(ch, 0.0) + dur
+        r = rows.get(i) or {}
+        if r.get('kind') not in ('đúng', 'đứng thay'):
+            continue
+        keys = [x['key'] for x in refs_of(r.get('refs', '')) if x.get('key')]
+        for k in keys:
+            per.setdefault(ch, {})[k] = per.get(ch, {}).get(k, 0.0) + dur / len(keys)
+    out = []
+    for ch, d in per.items():
+        for k, s in d.items():
+            if tot[ch] and s / tot[ch] > limit:
+                out.append((ch, k, s / tot[ch], s, tot[ch]))
+    return sorted(out)
+
+
+def concentration_warnings(ep, ss, rows):
+    return [f'{ch}: nguồn {k} chiếm {r:.0%} thời lượng dự kiến của chương ({s:.0f}/{c:.0f} s, ngưỡng '
+            f"{float((rz.CFG.get('roles_v5') or {}).get('concentration_max', 0.40)):.0%}): người chạy máy + Neon Low tìm thêm nguồn "
+            'trước kế hoạch cảnh (luồng v5, chỉ cảnh báo)' for ch, k, r, s, c in concentration(ep, ss, rows)]
 
 
 def frames_strip(ep, foot, ref, out):
@@ -310,11 +347,16 @@ def main():
     ap.add_argument('--init', action='store_true')
     ap.add_argument('--review', action='store_true')
     ap.add_argument('--full', action='store_true', help='--review soi lại cả bảng, bỏ kết quả giữ từ lượt trước (luồng v4)')
+    ap.add_argument('--concentration', action='store_true', help='chỉ in cảnh báo nguồn tập trung (luồng v5), không ghi gì')
     a = ap.parse_args()
     ep = rz.episode_dir(a.episode)
     rz.guard(ep)
     if a.init:
         return cmd_init(ep)
+    if a.concentration:
+        W = concentration_warnings(ep, segs(ep), parse_table(ep))
+        print('\n'.join(W) or 'không có nguồn nào vượt ngưỡng')
+        return
     ss, rows, E, W = check(ep)
     out = ep / 'qa' / 'coverage_check.md'
     out.write_text('# Máy kiểm bảng phủ tư liệu (B4)\n\n'
