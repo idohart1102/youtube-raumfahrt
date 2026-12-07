@@ -7,7 +7,7 @@
   .venv/bin/python core/scripts/status.py dieu9 E001                 # tạo qa/dieu9.md (bảng kiểm hiến pháp Điều 9) để Opus điền
   .venv/bin/python core/scripts/status.py vidiq E001 --score 86 --thumb A.jpg            # ghi điểm vidiq_score_thumbnail (≥ 80); đổi tên A.jpg → A-vidiq86.jpg
   .venv/bin/python core/scripts/status.py vidiq E001 --pending --reason "hết credit vidIQ"  # cờ chưa chấm vidIQ (v4.9 mục 5.6)
-  .venv/bin/python core/scripts/status.py thumb-offer E006 --p1 P1.jpg --p2 P2.jpg --why1 "..." --why2 "..."  # trình 2 phương án (v5.4: giao kho cả 2, Sếp chọn khi đăng)
+  .venv/bin/python core/scripts/status.py thumb-offer E006 --p1 P1.jpg --p2 P2.jpg --bien1 C --bien2 B --why1 "..." --why2 "..."  # trình 2 phương án (v5.4: giao kho cả 2, Sếp chọn khi đăng)
   .venv/bin/python core/scripts/status.py thumb-choice E006 --pick 1 --note "Sếp chọn trên item E006, 2026-12-07"  # không bắt buộc: Sếp có chọn thì ghi lại
   .venv/bin/python core/scripts/status.py signoff E001               # chỉ Opus: kiểm đủ cổng + Điều 9, khóa sha bản cuối → bật cờ giao
   .venv/bin/python core/scripts/status.py resume E001 --reason "Sếp cho chạy tiếp"     # gỡ can_sep sau khi Sếp quyết
@@ -229,6 +229,9 @@ def cmd_signoff(a):
     miss = missing(ep)
     if miss:
         sys.exit('chưa đủ cổng: ' + ', '.join(miss))
+    rot = sigs.pack_rotation(ep)  # audit trước E006: xoay vòng khuôn tiêu đề / biến thể thumbnail (từ E006)
+    if rot:
+        sys.exit('luật xoay vòng đóng gói chưa đạt: ' + '; '.join(rot))
     d9 = ep / 'qa' / 'dieu9.md'
     if not d9.exists():
         sys.exit('chưa có qa/dieu9.md: chạy status.py dieu9 rồi điền')
@@ -321,6 +324,13 @@ def cmd_thumb_offer(a):
         sys.exit(f'chữ trên thumbnail quá {sigs.THUMB_WORDS_MAX} từ (luật v5.2 mục 3.1 điểm 3): ' + '; '.join(long_))
     if rz.ep_num(ep) >= 6 and not (a.text1.strip() and a.text2.strip()):
         sys.exit('thiếu --text1/--text2 (chữ trên ảnh kèm nghĩa tiếng Việt): máy cần chữ để kiểm ≤ 6 từ và ghi bản dịch kho (từ E006)')
+    if sigs.rotation_on(ep):  # mục 3.4: cả 2 phương án khác biến thể tập ngay trước cùng kênh (máy kiểm từ E006)
+        b = {str(getattr(a, 'bien1', '') or '').upper(), str(getattr(a, 'bien2', '') or '').upper()}
+        if not b <= {'A', 'B', 'C'} or '' in b:
+            sys.exit('cần --bien1/--bien2 (biến thể thumbnail A/B/C, title-thumbnail-rules mục 3.4) để máy kiểm xoay vòng')
+        rot = sigs.pack_rotation(ep, bocuc=b)
+        if rot:
+            sys.exit('luật xoay vòng đóng gói chưa đạt: ' + '; '.join(rot))
     sigs.tag_thumbs(ep, {a.p1: vi1, a.p2: vi2})
     th = {p.name: p for p in rz.thumbs(ep)}
     byb = {sigs.thumb_base(n): n for n in th}
@@ -864,6 +874,8 @@ def main():
     p.add_argument('--why1', default='')
     p.add_argument('--why2', default='')
     p.add_argument('--text1', default='', help='chữ trên ảnh P1 kèm nghĩa tiếng Việt')
+    p.add_argument('--bien1', default='', help='biến thể P1: A (vật thể) / B (con người) / C (dữ liệu), mục 3.4; bắt buộc từ E006')
+    p.add_argument('--bien2', default='', help='biến thể P2 (A/B/C)')
     p.add_argument('--vi1', default='', help='nghĩa tiếng Việt chữ trên ảnh P1 cho tên file (mặc định lấy phần ngoặc của --text1)')
     p.add_argument('--vi2', default='', help='như --vi1 cho P2')
     p.add_argument('--text2', default='', help='chữ trên ảnh P2 kèm nghĩa tiếng Việt')

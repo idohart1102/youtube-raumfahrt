@@ -50,6 +50,83 @@ def thumb_words(chu_tren_anh) -> int:
     return len([w for w in re.split(r'\s+', t.replace('/', ' ')) if re.search(r'[A-Za-zÄÖÜäöüß0-9]', w)])
 
 
+ROTATION_FROM = 6  # audit trước E006: E004 và E005 cùng khuôn K3 vì check_title.py --register --khuon là tùy chọn; từ E006 máy chặn
+
+
+def rotation_on(ep) -> bool:
+    """Máy kiểm xoay vòng đóng gói: tập thật từ E006, và tập chạy thử E9xx có probe: true (tập E9xx của test thì không)."""
+    n = rz.ep_num(ep)
+    return ROTATION_FROM <= n < 900 or rz.probe(ep)
+
+
+def _pack_rows(text: str) -> dict:
+    """{mã: {skin, khuon, bocuc(set A/B/C), dau(bool), posted(bool)}} từ bảng research/so-dong-goi.md."""
+    out = {}
+    for line in (text or '').splitlines():
+        c = [x.strip() for x in line.replace('\\|', '¦').strip().strip('|').split('|')]
+        if len(c) < 7 or not re.fullmatch(r'E\d{3}', c[0]):
+            continue
+        lay = c[3].split('(')[0]
+        out[c[0]] = {'skin': c[1], 'khuon': c[2].upper(), 'bocuc': set(re.findall(r'\b([ABC])\b', lay.upper())),
+                     'dau': c[4].lower().startswith('có'), 'posted': bool(c[6] and c[6] not in ('-',))}
+    return out
+
+
+def pack_rows(root=None) -> dict:
+    """Sổ đóng gói của worktree này gộp với bản trên origin/main (tập gối đầu ở nhánh khác ghi sổ lên main qua ledger_main)."""
+    root = Path(root or rz.ROOT)
+    rows = {}
+    try:
+        import subprocess  # noqa: PLC0415
+        r = subprocess.run(['git', '-C', str(root), 'show', 'origin/main:research/so-dong-goi.md'], capture_output=True, text=True, timeout=20)
+        if r.returncode == 0:
+            rows.update(_pack_rows(r.stdout))
+    except Exception:  # noqa: BLE001
+        pass
+    p = root / 'research' / 'so-dong-goi.md'
+    if p.exists():
+        rows.update(_pack_rows(p.read_text(encoding='utf-8')))
+    return rows
+
+
+def pack_rotation(ep, khuon: str | None = None, bocuc=None, rows: dict | None = None) -> list:
+    """Luật xoay vòng của title-thumbnail-rules (mục 2.2: khuôn chỉ dùng lại sau ít nhất 2 tập khác khuôn; mục 3.4: cả 2 phương án
+    thumbnail khác biến thể tập ngay trước; mục 2.1: không 2 tập liền dùng "|"), tính theo bộ áo, thứ tự mã tập (≈ thứ tự chốt tiêu đề).
+    Dòng của tập lấy ở sổ đóng gói; khuon/bocuc truyền vào thì kiểm giá trị đó thay dòng sổ. Trả danh sách lỗi; tập trước E006 → []."""
+    code = rz.code_of(ep)
+    if not rotation_on(ep):
+        return []
+    rows = pack_rows() if rows is None else rows
+    me = dict(rows.get(code) or {})
+    if not me and khuon is None:
+        return [f'{code} chưa có dòng trong research/so-dong-goi.md (ghi ngay khi chốt tiêu đề, skill dong-goi gđ 1)']
+    skin = me.get('skin') or rz.status(ep).get('skin') or 'raumzeugen'
+    if khuon:
+        me['khuon'] = khuon.upper()
+    if bocuc:
+        me['bocuc'] = set(bocuc)
+    prev = [rows[c] | {'code': c} for c in sorted(rows) if c < code and rows[c]['skin'] == skin and not 900 <= int(c[1:])]
+    errs = []
+    k = me.get('khuon', '')
+    if (k or '').startswith('NGOÀI BẢNG'):
+        pass  # tiêu đề ngoài 10 khuôn, Sếp duyệt riêng (E003): không tính xoay vòng khuôn
+    elif not re.fullmatch(r'K\d{1,2}', k or ''):
+        errs.append(f'{code}: sổ đóng gói chưa ghi mã khuôn tiêu đề (K1-K10, hoặc "ngoài bảng (Sếp duyệt)")')
+    else:
+        used = [(p['code'], p['khuon']) for p in prev[-2:]]
+        if k in [u[1] for u in used]:
+            errs.append(f'{code}: khuôn {k} đã dùng ở 2 tập gần nhất cùng bộ áo {skin} ({used}); mục 2.2: chỉ dùng lại sau ít nhất 2 tập khác khuôn')
+    if prev:
+        p = prev[-1]
+        same = (me.get('bocuc') or set()) & p['bocuc']
+        if same:
+            errs.append(f"{code}: biến thể thumbnail {sorted(same)} trùng tập ngay trước {p['code']} ({sorted(p['bocuc'])}); mục 3.4: "
+                        'cả 2 phương án giao kho phải khác biến thể tập trước')
+        if me.get('dau') and p['dau']:
+            errs.append(f"{code}: tiêu đề có dấu '|' như tập ngay trước {p['code']}")
+    return errs
+
+
 def thumb_vidiq_name(name: str, score, vi: str = '') -> str:
     """Tên có điểm vidIQ (làm tròn số nguyên) rồi nghĩa tiếng Việt, trước phần mở rộng; phần nào chưa có thì không chèn."""
     b = Path(thumb_base(name))

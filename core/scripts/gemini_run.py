@@ -328,6 +328,10 @@ def main():
         sys.exit('qc-chapter cần --chapter chNN')
     gname0 = (f'chapter:{a.chapter}' if gate == 'chapter' else gate)
     PRE = {'script': 'script-machine', 'voice': 'voice-machine', 'package': 'meta'}
+    if gate == 'promise':  # audit trước E006 (E004, E005 cùng K3): xoay vòng khuôn / biến thể là việc của máy, chặn trước người chấm
+        rot = sigs.pack_rotation(ep)
+        if rot:
+            sys.exit('luật xoay vòng đóng gói chưa đạt (máy kiểm trước người chấm): ' + '; '.join(rot))
     if gate in PRE:
         ok, why = sigs.state(ep, PRE[gate])
         if not ok:

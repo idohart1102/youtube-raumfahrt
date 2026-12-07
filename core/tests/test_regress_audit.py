@@ -295,6 +295,35 @@ check('L8/audit script_check.other_scripts đọc tập ở worktree khác (E004
 sim = script_check.similarity(mk('E975'), ['Der Alarm war kein Defekt und der Rechner hat alles richtig gemacht.'], others=o)
 check('L8/audit câu dài trùng nguyên văn tập ở worktree khác bị bắt', sim and sim[0][0] == 'E004' and sim[0][2], str(sim))
 
+# ---------- audit: xoay vòng khuôn tiêu đề / biến thể thumbnail (E004 + E005 cùng K3 lọt vì kiểm là tùy chọn) ----------
+REG = """| Mã tập | Bộ áo | Khuôn | Bố cục | Có dấu \\| | Tiêu đề | Ngày đăng |
+|---|---|---|---|---|---|---|
+| E003 | raumzeugen | ngoài bảng (Sếp duyệt) | A hoặc B (dự kiến) | không | x |  |
+| E004 | raumzeugen | K3 | C (C2c và P2c cùng giao kho) | không | x |  |
+| E005 | raumzeugen | K3 | A | không | x |  |
+| E006 | raumzeugen | K3 | B | không | x |  |
+| E007 | raumzeugen | K4 | A/C | không | x |  |
+| E008 | kanal2 | K4 | A | không | x |  |
+"""
+rows = sigs._pack_rows(REG)
+check('ROT0 sigs._pack_rows đọc khuôn, biến thể (bỏ phần ngoặc), bộ áo',
+      rows['E004']['bocuc'] == {'C'} and rows['E007']['bocuc'] == {'A', 'C'} and rows['E003']['khuon'].startswith('NGOÀI BẢNG'), str(rows))
+e6, e7, e8 = mk('E006'), mk('E007'), mk('E008', skin='kanal2')
+r6 = sigs.pack_rotation(e6, rows=rows)
+check('ROT1 E006 dùng K3 sau E004/E005 K3: LỖI khuôn', any('khuôn K3' in e for e in r6), str(r6))
+check('ROT2 E006 biến thể B sau E005 A: không lỗi biến thể', not any('biến thể' in e for e in r6), str(r6))
+r7 = sigs.pack_rotation(e7, rows=rows)
+check('ROT3 E007 K4 không lỗi khuôn; nhưng phương án biến thể A/C: không trùng B của E006', not r7, str(r7))
+r7b = sigs.pack_rotation(e7, bocuc={'B', 'C'}, rows=rows)
+check('ROT4 thumb-offer --bien B/C sau E006 B: LỖI biến thể', any('biến thể' in e for e in r7b), str(r7b))
+check('ROT5 bộ áo khác tính riêng (E008 kanal2 K4 không đụng E007 raumzeugen K4)', not sigs.pack_rotation(e8, rows=rows))
+r9 = sigs.pack_rotation(mk('E009'), rows=rows)
+check('ROT6 tập chưa ghi sổ đóng gói: LỖI (phải ghi trước qc-promise)', any('chưa có dòng' in e for e in r9), str(r9))
+check('ROT7 tập trước E006 không kiểm (E005 giữ nguyên)', sigs.pack_rotation(mk('E005'), rows=rows) == [])
+gr = src('gemini_run')
+check('ROT8 gemini_run qc-promise và status signoff/thumb-offer gọi pack_rotation',
+      "gate == 'promise'" in gr and 'pack_rotation(ep)' in gr and src('status').count('pack_rotation(') >= 2)
+
 # ---------- tập thử E9xx chỉ là tập thử ----------
 check('audit rz.probe: E990 có probe: true là tập thử; E005 ghi nhầm probe: true vẫn không',
       rz.probe(mk('E990', probe=True)) and not rz.probe(mk('E005', probe=True)) and not rz.probe(mk('E991')))
