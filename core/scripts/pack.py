@@ -190,14 +190,13 @@ def lint_lines(ep, chapter='') -> str:
 
 
 def sheet_rows(ep, chapter='') -> str:
-    t = (ep / 'qa' / 'sheet_review.md')
-    if not t.exists():
-        return ''
-    part = t.read_text(encoding='utf-8').split('## Đạt')[0]
+    import gpt_review  # noqa: PLC0415
     edl = rz.load_json(ep / 'edl.json', {})
     ids = {s['id'] for s in edl.get('scenes', []) if not chapter or str(s.get('at', '')).startswith(chapter)}
-    L = [l for l in part.splitlines() if l.startswith('|') and any(f'| {i} |' in l for i in ids)]
-    return '(dòng "Cần sửa" của qa/sheet_review.md)\n' + '\n'.join(L) if L else ''
+    rows = gpt_review.open_sheet_rows(ep, ids)  # mọi lượt soi (sheet_review.md chỉ giữ lượt cuối)
+    L = [f'| {sid} | {iss} | {fix} | {pg} |' for sid, lst in sorted(rows.items()) for iss, fix, pg in lst]
+    return ('(cảnh có lượt soi ảnh ghép mới nhất là SỬA, từ qa/gpt_review.jsonl)\n| Cảnh | Lỗi | Cách sửa | Trang |\n|---|---|---|---|\n'
+            + '\n'.join(L)) if L else ''
 
 
 def facts_for(ep, refs: str) -> str:
@@ -214,7 +213,8 @@ def illus_rows(ep, chapter) -> str:
 def cand_pages(ep, sub) -> list[tuple[Path, int]]:
     d = ep / 'qa' / 'candidates' / sub
     idx = rz.load_json(d / 'index.json', {})
-    return [(d / p['page'], int(p['tokens'])) for p in idx.get('pages', [])]
+    uniq = {p['page']: p for p in idx.get('pages', [])}  # nhiều mốc có thể dùng chung một trang (candidates.py gộp)
+    return [(d / p['page'], int(p['tokens'])) for p in uniq.values()]
 
 
 def images_of(paths, each=1700):

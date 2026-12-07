@@ -243,7 +243,7 @@ def stage_media(ep, kind, run, chapter):
 
 
 VI_HEAD = re.compile(r'^# (E\d{3}) [–-] Bản lược tiếng Việt\s*$', re.M)
-VI_TITLE = re.compile(r'^Tiêu đề: „[^“]+“ \([^)]+\)\. Khoảng \d+ phút\.\s*$', re.M)
+VI_TITLE = re.compile(r'^Tiêu đề: „.+“ \(.+\)\. Khoảng \d+ phút\.\s*$', re.M)  # tiêu đề có ngoặc lồng („Go“, E005; chạy khô A3)
 VI_PARA = re.compile(r'^\*\*(Mở đầu|Chương (\d+) [–-] [^*]+)\.\*\* \S', re.M)
 
 
@@ -296,6 +296,8 @@ def main():
     ap.add_argument('--note', default='')
     ap.add_argument('--timeout', type=int, default=1500)
     ap.add_argument('--full', action='store_true', help='qc-chapter: ép chấm toàn chương (không chấm có phạm vi)')
+    ap.add_argument('--measure', action='store_true',
+                    help='A14: chấm lại đúng bản đã chấm để ĐO độ dao động người chấm; không ghi sổ cổng, ghi qa/judge_variance.jsonl')
     ap.add_argument('--fallback', action='store_true', help='Neon Med lỗi 2 lần: dùng Gemini 4 Carbon cho vai Neon Med (không áp cho 4 cổng Neon High)')
     a = ap.parse_args()
     model, gate, specs, media = ROLES[a.role]
@@ -335,13 +337,24 @@ def main():
     in_sha = sigs.current(ep, gname0) if gate else None  # đúng bản sắp chấm
     if gate:  # chống chấm lại cùng một bản để chọn kết quả: bản đã KHÔNG ĐẠT thì phải sửa rồi mới chấm lại
         prev = [g for g in rz.gates(ep) if g['gate'] == gname0 and g['verdict'] == 'KHÔNG ĐẠT' and g.get('in_sha') == in_sha]
-        if prev:
+        if prev and not a.measure:
             sys.exit(f'{gname0}: bản hiện tại đã bị chấm KHÔNG ĐẠT ở lượt {prev[-1]["round"]}; sửa theo báo cáo rồi mới chấm lại')
+        # A0 (tổng kết E001-E005, Fable vòng 3): bản đã ĐẠT không chấm lại (chấm lại cùng bản lật được 85 → 79, G17). Chữ ký
+        # chương gồm cả tiếng, nên đổi giọng/âm là in_sha đổi. Ngoại lệ duy nhất: lượt xác nhận --full sau lượt ĐẠT có phạm vi.
+        ok_same = [g for g in rz.gates(ep) if g['gate'] == gname0 and g['verdict'] == 'ĐẠT' and g.get('in_sha') == in_sha]
+        if ok_same and not a.measure:
+            scoped_only = all('có phạm vi' in (g.get('note') or '') for g in ok_same)
+            if not (gate == 'chapter' and a.full and scoped_only):
+                sys.exit(f'{gname0}: bản hiện tại đã ĐẠT ở lượt {ok_same[-1]["round"]} (in_sha {in_sha}); không chấm lại bản đã ĐẠT'
+                         + ('' if gate != 'chapter' else ' (chỉ lượt xác nhận --full sau lượt có phạm vi)')
+                         + '. Đo dao động người chấm: --measure')
+    if a.measure and not gate:
+        sys.exit('--measure chỉ cho vai chấm có cổng')
     if ep and a.role in ('qc-voice', 'qc-chapter', 'qc-final'):
         import names  # noqa: PLC0415
         names.approved_md(ep)
     scope, n_changed = (None, 0)
-    if gate == 'chapter' and not a.full:
+    if gate == 'chapter' and not a.full and not a.measure:  # đo dao động luôn chấm toàn chương
         scope, n_changed = scope_block(ep, a.chapter)
     tpl = (rz.CORE / 'templates' / 'briefs' / f'{a.role}.md').read_text(encoding='utf-8')
     if scope:
@@ -355,6 +368,10 @@ def main():
                 'tư liệu thật theo sàn này, thay cho sàn chung 75% / 70% ở các luật trên. Mọi luật khác giữ nguyên.')
     base = ep / 'qa' / 'runs' if ep else rz.ROOT / 'research' / 'runs'
     run = base / f"{a.role}{'_' + a.chapter if a.chapter else ''}_{time.strftime('%Y%m%d-%H%M%S')}"
+    k = 2
+    while run.exists():  # hai lượt cùng giây (chấm song song, --measure ngay sau lượt cổng): không đụng thư mục của lượt kia
+        run = run.with_name(f'{run.name.split("~")[0]}~{k}')
+        k += 1
     # sổ lỗi 77: khóa "lượt chấm đang chạy" để bước dọn (prune.auto trong prep_assets, render, voice…) không xóa bản sao media
     # trong qa/runs khi người chấm còn đang xem/nghe; tiến trình chết thì khóa tự hết (flock)
     with rz.review_lock(ep, f"{a.role}{'_' + a.chapter if a.chapter else ''}", run):
@@ -417,6 +434,15 @@ def main():
         sys.exit(f'LỖI Gemini ({a.role}): xem {run}/attempt*.log')
     if a.role == 'script-vi' and ep:  # khung cố định đạt thì ghi script.vi.md (không chặn tiến độ; lệch khung thì giữ ở qa/)
         P = vi_frame_problems(ep, reports[0])
+        if P:  # chạy khô A3 (E005): bản lược 10.288 ký tự; cho viết lại MỘT lần, nêu rõ chỗ lệch khung
+            fix = (prompt + '\n\nBẢN TRƯỚC CỦA BẠN LỆCH KHUNG: ' + '; '.join(P) + '. Viết lại toàn bộ đúng khung, dưới 9.000 ký tự '
+                   '(rút câu mỗi chương, không bỏ chương).')
+            rc, out2, err, secs = run_agy(model, fix, run, a.timeout)
+            (run / 'attempt_vi_retry.log').write_text(f'rc={rc} {secs}s\n--- stderr\n{err[-4000:]}\n', encoding='utf-8')
+            if rc == 0 and out2.strip() and not vi_frame_problems(ep, out2):
+                reports[0] = out2
+                out.write_text(out2.strip() + '\n', encoding='utf-8')
+                P = []
         if P:
             print('CẢNH BÁO script-vi lệch khung, chưa ghi script.vi.md:\n  ' + '\n  '.join(P))
         else:
@@ -460,6 +486,21 @@ def main():
         verdict = 'ĐẠT' if not bad and n_ok else 'KHÔNG ĐẠT'
         note = f'đúng {n_ok}, sai {len(bad)}: {", ".join(bad)}' if bad else f'đúng {n_ok}'
     gname = f'chapter:{a.chapter}' if gate == 'chapter' else gate
+    if a.measure:  # A14: đo, không phải lượt cổng (không đổi trạng thái, không tính trần, không dùng để chọn kết quả)
+        prev = [g for g in rz.gates(ep) if g['gate'] == gname and g.get('in_sha') == in_sha and g['verdict'] in ('ĐẠT', 'KHÔNG ĐẠT')]
+        rec = {'ts': rz.now(), 'gate': gname, 'in_sha': in_sha, 'model': model, 'score': score, 'verdict': verdict, 'severe': severe,
+               'scoped': bool(scope), 'prev': [{'round': g.get('round'), 'score': g.get('score'), 'verdict': g['verdict']} for g in prev],
+               'out': ''}
+        mout = ep / 'qa' / 'measure' / out.name.replace('.md', f'_do-{time.strftime("%H%M%S")}.md')
+        rec['out'] = str(mout.relative_to(ep))
+        with (ep / 'qa' / 'judge_variance.jsonl').open('a', encoding='utf-8') as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + '\n')
+        mout.parent.mkdir(exist_ok=True)
+        out.rename(mout)
+        rz.log(ep, f'đo dao động người chấm (A14): {gname} in_sha {in_sha} → {score} {verdict}; lượt cổng cùng bản: '
+                   + (', '.join(f"{p['score']} {p['verdict']}" for p in rec['prev']) or 'chưa có') + f' ({mout.name})')
+        print(f'ĐO {gname}: {score} ({verdict}, {severe} lỗi nặng); cùng bản ở sổ cổng: {rec["prev"]} → {mout}')
+        return
     if gate == 'chapter':  # lưu mã băm cảnh của bản vừa chấm để lượt sau biết cảnh nào đã đổi
         rz.save_json(ep / 'qa' / 'chapter_scenes' / f'{a.chapter}_v{rnd}.json', chapter_scenes(ep, a.chapter))
     rz.gate_log(ep, gname, verdict, model, out, score=score, note=note, rnd=rnd, in_sha=in_sha)

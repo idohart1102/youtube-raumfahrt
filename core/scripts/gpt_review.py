@@ -85,6 +85,30 @@ def jlog(ep, rec):
         f.write(json.dumps({'ts': rz.now(), 'model': MODEL, **rec}, ensure_ascii=False) + '\n')
 
 
+def open_sheet_rows(ep, ids=None) -> dict:
+    """{id: [(issue, fix, page)]}: cảnh có lượt soi ảnh ghép MỚI NHẤT là SỬA, đọc qa/gpt_review.jsonl (không chỉ qa/sheet_review.md,
+    file đó chỉ giữ lượt soi cuối nên mất dòng lỗi của trang soi trước; chạy khô A3 2026-12-07 trên E005)."""
+    f = ep / 'qa' / 'gpt_review.jsonl'
+    last = {}
+    if f.exists():
+        for l in f.read_text(encoding='utf-8').splitlines():
+            try:
+                r = json.loads(l)
+            except ValueError:
+                continue
+            if r.get('mode') != 'sheet':
+                continue
+            for sc in r.get('scenes', []):
+                last[sc.get('id')] = (sc, r.get('page', ''))
+    ovp = ep / 'qa' / 'asset_override.md'  # cảnh Opus đã ghi ngoại lệ ảnh ghép thì không còn là việc sửa
+    ov = set(re.findall(r'^\|\s*(s\w+)\s*\|', ovp.read_text(encoding='utf-8'), re.M)) if ovp.exists() else set()
+    out = {}
+    for sid, (sc, page) in last.items():
+        if sc.get('verdict') == 'SỬA' and sid not in ov and (ids is None or sid in ids):
+            out[sid] = [(sc.get('issue', ''), sc.get('fix', ''), page)]
+    return out
+
+
 def judged_pages(ep):
     """page_sha đã được chấm đủ (không bỏ sót cảnh): không chấm lại để chọn kết quả."""
     out = set()

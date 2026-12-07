@@ -4,6 +4,7 @@
 Không đọc media, không ghi gì.
 """
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -74,12 +75,21 @@ def main():
     case('thẻ nơi chốn lặp nhãn cảnh bị bắt', any('lặp' in e or 'nhắc lại' in e for e in E))
     # nhãn thật: E002 bản trong kho phải bị bắt (Telstar-Testbild, Kennedy lặp, Washington lặp, nhãn trên hình đứng thay)
     root = HERE.parent.parent / 'episodes'
+    PINNED = {'E002': '1370b20~1:episodes/E002_starfish-prime-1962/edl.json'}
     for code, need in (('E002', ('loại hình', 'stand_in', 'lặp')), ('E001', ('loại hình', 'lặp'))):
-        f = next(root.glob(f'{code}_*/edl.json'), None)
-        if not f:
-            case(f'{code}: nhãn thật', None, 'không thấy edl.json')
+        # E002 đã dựng lại theo luật mới ở 1370b20 (bỏ chính các nhãn này): thử trên bản edl ngay trước đó, ghim theo commit (A3)
+        pin = PINNED.get(code)
+        txt = None
+        if pin:
+            r = subprocess.run(['git', '-C', str(HERE), 'show', pin], capture_output=True, text=True)
+            txt = r.stdout if r.returncode == 0 else None
+        if txt is None:
+            f = next(root.glob(f'{code}_*/edl.json'), None)
+            txt = f.read_text(encoding='utf-8') if f else None
+        if not txt:
+            print(f'[BỎ QUA] {code}: không thấy edl.json (cả bản ghim {pin})')
             continue
-        d = json.loads(f.read_text(encoding='utf-8'))
+        d = json.loads(txt)
         scenes = [dict(s, start=i * 5.0, end=i * 5.0 + 5) for i, s in enumerate(d['scenes'])]
         cards = [dict(c, at=60.0 * (k + 1)) for k, c in enumerate(d.get('cards', []))]
         E = run(scenes, cards=cards)

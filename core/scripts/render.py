@@ -134,6 +134,8 @@ def plan_chunks(ep, epi, mode, code=None):
     code = code or code_sha(neutral=True)
     code_full = code_sha()
     optin = optin_sha()
+    if not epi:  # build/episode.json thiếu (tập đã dọn media / chưa dựng): báo rõ thay vì AttributeError (A3, 2026-12-07)
+        raise FileNotFoundError(f'{ep}/build/episode.json chưa có hoặc rỗng: chạy build_episode.py trước')
     lg = epi.get('logo')
     opts = rz.CFG['render']['draft' if mode == 'draft' else 'final']
     out = []

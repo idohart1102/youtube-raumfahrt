@@ -40,6 +40,9 @@ def rec_for(ep, ch, **kw):
 
 def main():
     ep = Path(os.environ.get('RZ_E002') or rz.episode_dir('E002'))
+    if not (ep / 'build' / 'episode.json').exists():  # E002 đã giao kho, media + build đã dọn (12 giờ): không còn gì để thử
+        print(f'[BỎ QUA] {ep.name}: không còn build/episode.json (đã dọn sau giao kho); đặt RZ_E002=<bản E002 còn build> để chạy')
+        raise SystemExit(0)
     got, why = sigs.chapter_carry_check(ep, 'ch02', rec_for(ep, 'ch02'))
     case('ch02 chỉ khác lớp chữ phủ/thẻ chương/logo: carry overlay hợp lệ', got, why)
 

@@ -239,6 +239,13 @@ def placeholder(w, h, msg):
     return im
 
 
+def rng_txt(c, dur=False):
+    """Đoạn nguồn của ứng viên; ảnh (không có đoạn) ghi "ảnh" thay cho "0.0-0.0 s" (chạy khô A3, 2026-12-07)."""
+    if c.get('still') or c['end'] <= c['start']:
+        return 'ảnh'
+    return f"{c['start']:.1f}-{c['end']:.1f} s" + (f" ({c['end'] - c['start']:.1f} s)" if dur else '')
+
+
 def page(head: str, sub: str, cands: list, frames: dict, out: Path):
     W = NF * FW + (NF - 1) * GAP + 2 * GAP
     H = HEAD + len(cands) * (LAB + FH + GAP) + GAP
@@ -250,7 +257,7 @@ def page(head: str, sub: str, cands: list, frames: dict, out: Path):
     d.text((10, HEAD - 24), sub[:150], font=fs, fill=(200, 205, 215))
     y = HEAD
     for c in cands:
-        lab = f"{c['tag']} · {c['sid']} · {c['src']} {c['start']:.1f}-{c['end']:.1f} s ({c['end'] - c['start']:.1f} s) · {c.get('vat', '')}"
+        lab = f"{c['tag']} · {c['sid']} · {c['src']} {rng_txt(c, True)} · {c.get('vat', '')}"
         if c.get('chu'):
             lab += f" · chữ: {str(c['chu']).splitlines()[0][:40]}"
         d.text((10, y + 4), lab[:150], font=fl, fill=(233, 238, 245))
@@ -343,15 +350,31 @@ def cmd_chapter(ep, chapter, remote):
             items.append({'id': m[0], 'seg': seg, 'at': m[4], 't0': m[5], 'dur': m[6], 'text': m[3], 'kind': row.get('kind', ''),
                           'head': f'{m[0]} · mốc "{m[4]}" · lời {m[6]:.1f} s · {m[3]}',
                           'sub': f"bảng phủ ({row.get('kind', '?')}): {row.get('refs', '')} · {row.get('note', '')}", 'cands': cands})
-    pages, hows = build(ep, items, out_dir, remote)
+    # Mốc liền nhau trong cùng đoạn có đúng một bộ ứng viên (thường là một ảnh duy nhất cho 3-4 câu) dùng chung một trang:
+    # chạy khô A3 trên E005 ch01 thấy 4 trang liền chỉ một ảnh I07 (~1.100 token mỗi trang). Opus vẫn chọn theo từng mốc.
+    groups = []
+    for it in items:
+        key = (it['seg'], tuple(c['sid'] for c in it['cands']))
+        if groups and groups[-1][0] == key:
+            groups[-1][1].append(it)
+        else:
+            groups.append((key, [it]))
+    page_items = []
+    for _, g in groups:
+        head = g[0]['head'] if len(g) == 1 else (f"{g[0]['id']}…{g[-1]['id']} ({len(g)} mốc cùng ứng viên) · "
+                                                + ' | '.join(f'"{x["at"]}" {x["dur"]:.1f} s' for x in g))
+        page_items.append({**g[0], 'head': head})
+    upages, hows = build(ep, page_items, out_dir, remote)
+    pages = [p for (_, g), p in zip(groups, upages) for _ in g]
     write_index(ep, out_dir, chapter, items, pages, hows, illus, empty)
     return items, pages, hows, illus, empty
 
 
 def write_index(ep, out_dir, chapter, items, pages, hows, illus, empty):
-    tok = sum(p['tokens'] for p in pages)
+    uniq = {p['page']: p for p in pages}
+    tok = sum(p['tokens'] for p in uniq.values())
     L = [f'# Tờ ứng viên {rz.code_of(ep)} {chapter}', '',
-         f'{len(pages)} trang (1 mốc lời × ≤ {PER} ứng viên × {NF} khung, khung {FW} px), ước {tok:,} token ảnh. '
+         f'{len(uniq)} trang cho {len(items)} mốc (1 mốc lời × ≤ {PER} ứng viên × {NF} khung, khung {FW} px), ước {tok:,} token ảnh. '
          f'Khung: {", ".join(f"{k} {v}" for k, v in sorted(hows.items()))}.',
          'Chọn: ghi cho mỗi mốc mã cảnh (hoặc A/B/C), điểm vào/ra trong cảnh nếu cần, lý do một dòng. Cần thêm: '
          '`candidates.py <mã> --more <mốc>`; đọc chữ nhỏ: `--zoom <mốc>/<A|B|C>/<1-3>`.', '']
@@ -359,7 +382,7 @@ def write_index(ep, out_dir, chapter, items, pages, hows, illus, empty):
         L.append(f"## {p['page']} · {it['id']} · `{it['at']}` · lời {it['dur']:.1f} s ({it['kind']})")
         L.append(f"> {it['text']}")
         for c in it['cands']:
-            L.append(f"- {c['tag']} `{c['sid']}` {c['src']} {c['start']:.1f}-{c['end']:.1f} s · {c.get('vat', '')}"
+            L.append(f"- {c['tag']} `{c['sid']}` {c['src']} {rng_txt(c)} · {c.get('vat', '')}"
                      + (f" · nơi {c['noi']}" if c.get('noi') else '') + (f" · năm {c['nam']}" if c.get('nam') else '')
                      + (' · NGẮN' if c.get('short') else '') + (f" · hỏng: {c['hong']}" if c.get('hong') else '')
                      + (' · chưa có danh mục' if c.get('nocat') else ''))
@@ -374,7 +397,7 @@ def write_index(ep, out_dir, chapter, items, pages, hows, illus, empty):
     rz.save_json(out_dir / 'index.json', {'chapter': chapter, 'pages': [
         {**p, 'size': list(p['size']), 'moc': it['id'], 'at': it['at'], 'seg': it.get('seg'), 'text': it['text'],
          'cands': [{k: c.get(k) for k in ('tag', 'sid', 'src', 'start', 'end', 'still')} for c in it['cands']]}
-        for it, p in zip(items, pages)], 'tokens': sum(p['tokens'] for p in pages), 'frames': hows})
+        for it, p in zip(items, pages)], 'tokens': tok, 'frames': hows})
 
 
 def find_moc(ep, moc):
@@ -436,16 +459,19 @@ def cmd_zoom(ep, spec, remote):
 
 
 def review_rows(ep):
+    import gpt_review  # noqa: PLC0415
+    out = {sid: [f'{iss} → {fix}' for iss, fix, _ in lst] for sid, lst in gpt_review.open_sheet_rows(ep).items()}
     p = ep / 'qa' / 'sheet_review.md'
     if not p.exists():
-        return {}
+        return out
     t = p.read_text(encoding='utf-8')
     part = t.split('## Đạt')[0]
-    out = {}
     for l in part.splitlines():
         c = [x.strip() for x in l.strip().strip('|').split('|')]
         if len(c) >= 4 and re.fullmatch(r'[a-z]?\d{2,4}[a-z]?', c[1]):
-            out.setdefault(c[1], []).append(f'{c[2]} → {c[3]}')
+            t2 = f'{c[2]} → {c[3]}'
+            if t2 not in out.setdefault(c[1], []):
+                out[c[1]].append(t2)
     return out
 
 
@@ -508,7 +534,7 @@ def main():
     if a.more:
         return cmd_more(ep, a.more, a.src, a.range, a.remote)
     if a.replace or a.replace_review:
-        ids = [x.strip() for x in a.replace.split(',') if x.strip()] or list(review_rows(ep))
+        ids = [x.strip() for x in a.replace.split(',') if x.strip()] or [i for i in review_rows(ep) if i in {s['id'] for s in (rz.load_json(ep / 'edl.json', {}) or {}).get('scenes', [])}]
         items, pages, hows, miss = cmd_replace(ep, ids, a.remote)
         print(f"tờ thay thế: {len(pages)} trang, ~{sum(p['tokens'] for p in pages):,} token → {ep / 'qa' / 'candidates' / 'thay'}"
               + ''.join(f'\n  {m}' for m in miss))
@@ -516,7 +542,8 @@ def main():
     if not a.chapter:
         sys.exit('cần --chapter chNN (hoặc --more/--zoom/--replace)')
     items, pages, hows, illus, empty = cmd_chapter(ep, a.chapter, a.remote)
-    print(f"{a.chapter}: {len(pages)} trang, ~{sum(p['tokens'] for p in pages):,} token ảnh; khung {hows}; "
+    uniq = {p['page']: p for p in pages}
+    print(f"{a.chapter}: {len(uniq)} trang / {len(items)} mốc, ~{sum(p['tokens'] for p in uniq.values()):,} token ảnh; khung {hows}; "
           f"{len(illus)} đoạn minh họa, {len(empty)} mốc không có ứng viên → {ep / 'qa' / 'candidates' / a.chapter / 'index.md'}")
 
 
