@@ -6,15 +6,15 @@ skin: raumzeugen
 length_group: 22-26
 created: '2026-12-06'
 step: 4e-chuong
-can_sep: true
-can_sep_reason: chapter:ch05 quá trần 3 lượt chấm
+can_sep: false
+can_sep_reason: ''
 duration_s: 1303.166667
-video_ratio: 0.477
+video_ratio: 0.47
 ai_images:
   ki: 0
   illustration: 0
 cards: 0
-scenes: 214
+scenes: 221
 first_pass_sheet_fail: 0.87
 final_score: null
 full_rerender: 0
@@ -24,14 +24,14 @@ cost:
   tts_chars: 8666
   images: 0
   vidiq_calls: 10
-  gpt_calls: 34
+  gpt_calls: 40
   gemini_calls: 63
 drive_link: ''
 purge_at: ''
 channel: ''
 published: ''
 core_ver: 7d23eb19fba8
-updated: '2026-12-07T10:19:40'
+updated: '2026-12-07T11:24:50'
 est_minutes: 22.3
 title_approved: 'Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte'
 title_approved_by: Sếp, 2026-12-06, qua MrBeast (msg_ed61e5a8e620), episodes/E005_apollo11-landung/promise.md
@@ -42,6 +42,7 @@ cap_bonus:
   sheet: 4
   chapter:ch02: 1
   chapter:ch03: 1
+  chapter:ch05: 1
 floor_override:
   video_min_total: 0.55
   video_min_first6: 0.55
@@ -49,6 +50,6 @@ floor_override:
   by: 'Sếp quyết 2026-12-07 (duyệt phương án a): kho phim NASA đúng nghĩa đã hết, ưu tiên hình đúng nghĩa'
   set: '2026-12-07T06:38:38'
 voice_match: 0.9834
-real_ratio: 0.562
-still_ratio: 0.085
+real_ratio: 0.557
+still_ratio: 0.086
 thumb_choice: 2 phương án, Sếp chọn khi đăng

@@ -1,11 +1,11 @@
-# Soi ảnh ghép (gpt-6.2-sol, 2026-12-07T09:43:21)
+# Soi ảnh ghép (gpt-6.2-sol, 2026-12-07T11:18:03)
 
-Trang: page_83.jpg
+Trang: page_104.jpg
 
 ## Cần sửa (0)
 | Trang | Cảnh | Lỗi | Cách sửa |
 |---|---|---|---|
 
 
-## Đạt (3)
-s223, s308, s309
+## Đạt (1)
+s194

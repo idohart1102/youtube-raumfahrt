@@ -49,11 +49,11 @@
   "note": "Khung 2–3 nối cả bốn người bằng các đoạn thẳng, nên chưa rõ Bales đang hỏi ngược về phía Garman."
  },
  "s088": {
-  "h0": "550c59601932",
+  "h0": "35faa070f980",
   "by": "gpt-6.2-sol",
-  "page_sha": "319dd6550e44",
-  "ts": "2026-12-07T09:37:36",
-  "note": ""
+  "page_sha": "b930afb09180",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Tờ giấy phù hợp với lời kể về danh sách viết tay, nhưng nét chữ rất nhạt ở cả ba khung."
  },
  "s105": {
   "h0": "f66bdbcbaea9",
@@ -68,13 +68,6 @@
   "page_sha": "5d4239856632",
   "ts": "2026-12-06T23:20:47",
   "note": "Khung ảnh duy nhất còn hai dải đen dọc. Duke hiện rõ ở tiền cảnh, phù hợp với tiếng gốc. [Ảnh NASA S69-39601](https://www.nasa.gov/image-article/spacecraft-communicators-mission-control/)"
- },
- "s124": {
-  "h0": "b23cbe313277",
-  "by": "gpt-6.2-sol",
-  "page_sha": "9337f0718d13",
-  "ts": "2026-12-06T23:20:47",
-  "note": ""
  },
  "s179": {
   "h0": "28169c9da827",
@@ -420,11 +413,11 @@
   "note": ""
  },
  "s071": {
-  "h0": "b46c6c42c88c",
+  "h0": "fd3968b91294",
   "by": "gpt-6.2-sol",
-  "page_sha": "1742b12cc316",
-  "ts": "2026-12-07T09:41:23",
-  "note": "Ở cả ba khung, DSKY trắng sáng với mép chữ nhật cứng lệch rõ so với lớp phòng điều khiển tối."
+  "page_sha": "ee4fe634ebbb",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Cả ba khung phân biệt được mô phỏng LM và phòng điều khiển. Ảnh phòng điều khiển bên phải còn lệch màu, độ nét và độ hạt so với LM cắt nền bên trái."
  },
  "s074": {
   "h0": "4bc2966d9d96",
@@ -546,10 +539,10 @@
   "note": ""
  },
  "s112": {
-  "h0": "5cbc6517ab83",
+  "h0": "5b2f2538bb69",
   "by": "gpt-6.2-sol",
-  "page_sha": "db8703b9ec63",
-  "ts": "2026-12-06T23:20:47",
+  "page_sha": "f8cb7e32fd28",
+  "ts": "2026-12-07T10:40:54",
   "note": ""
  },
  "s113": {
@@ -560,11 +553,11 @@
   "note": "Khung đầu sáng và mềm hơn rõ rệt so với khung cuối s112, tạo bước nhảy hình ở điểm cắt."
  },
  "s114": {
-  "h0": "2d36064e5f90",
+  "h0": "eb136dfd6591",
   "by": "gpt-6.2-sol",
-  "page_sha": "1b5d579bf67c",
-  "ts": "2026-12-06T18:38:31",
-  "note": "Từ cuối s113 sang khung đầu s114, hình tối đột ngột và gờ địa hình xuất hiện lại."
+  "page_sha": "f8cb7e32fd28",
+  "ts": "2026-12-07T10:40:54",
+  "note": ""
  },
  "s115": {
   "h0": "bde7784d1ec3",
@@ -574,11 +567,11 @@
   "note": ""
  },
  "s116": {
-  "h0": "d0dc6ba5bbea",
+  "h0": "9c860f72a521",
   "by": "gpt-6.2-sol",
-  "page_sha": "1b5d579bf67c",
-  "ts": "2026-12-06T18:38:31",
-  "note": "Khung đầu sáng bật lên và mất chi tiết bề mặt so với cuối s115."
+  "page_sha": "f8cb7e32fd28",
+  "ts": "2026-12-07T10:40:54",
+  "note": ""
  },
  "s117": {
   "h0": "cb439f26c080",
@@ -588,10 +581,10 @@
   "note": ""
  },
  "s118": {
-  "h0": "92bacb3edaa0",
+  "h0": "820fa34e897b",
   "by": "gpt-6.2-sol",
-  "page_sha": "ccca2afcf67d",
-  "ts": "2026-12-06T18:38:31",
+  "page_sha": "caefa0ef160e",
+  "ts": "2026-12-07T10:40:54",
   "note": ""
  },
  "s119": {
@@ -602,10 +595,10 @@
   "note": "Cả ba khung đều hơi nhòe, khó đọc địa hình. Cảnh dài 3,7 giây, trong giới hạn 4 giây."
  },
  "s120": {
-  "h0": "37d52766bcb4",
+  "h0": "4b005465af9e",
   "by": "gpt-6.2-sol",
-  "page_sha": "9337f0718d13",
-  "ts": "2026-12-06T23:20:47",
+  "page_sha": "caefa0ef160e",
+  "ts": "2026-12-07T10:40:54",
   "note": ""
  },
  "s121": {
@@ -637,11 +630,11 @@
   "note": "Hai khung sau lặp lại địa hình có vệt tối kéo dài và đường mảnh đã thấy ở s121."
  },
  "s127": {
-  "h0": "2e49148d0e7e",
+  "h0": "186e4b05e9ef",
   "by": "gpt-6.2-sol",
-  "page_sha": "0742e8572203",
-  "ts": "2026-12-07T07:37:03",
-  "note": "Các khung lấy mẫu trong đoạn tiếng gốc 1201 đều nhìn qua cửa sổ LM. Bảng cảnh chưa ghi lý do vắng người nói."
+  "page_sha": "5b5218bb14d0",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Cả ba khung gần như lặp góc nhìn qua cửa sổ của s328. Khung đầu tiếng gốc không thấy người nói."
  },
  "s128": {
   "h0": "9f484c6e71f8",
@@ -651,10 +644,10 @@
   "note": "Khung đầu s128 lặp bố cục cửa sổ LM nhìn xuống bề mặt Mặt Trăng ở khung cuối s127, khiến điểm cắt hơi giật."
  },
  "s130": {
-  "h0": "53738c71d818",
+  "h0": "fd7be1c460aa",
   "by": "gpt-6.2-sol",
-  "page_sha": "889d43c32d7b",
-  "ts": "2026-12-06T23:20:47",
+  "page_sha": "5b5218bb14d0",
+  "ts": "2026-12-07T10:40:54",
   "note": ""
  },
  "s131": {
@@ -735,11 +728,11 @@
   "note": ""
  },
  "s142": {
-  "h0": "8a27ce21a993",
+  "h0": "cd3e2a2d15f4",
   "by": "gpt-6.2-sol",
-  "page_sha": "d3bdd558dcb4",
-  "ts": "2026-12-06T18:38:31",
-  "note": "Khung đầu gần như trùng bố cục với khung cuối s141."
+  "page_sha": "3ec037b9fe0e",
+  "ts": "2026-12-07T10:40:54",
+  "note": ""
  },
  "s143": {
   "h0": "d9073476c599",
@@ -756,18 +749,18 @@
   "note": ""
  },
  "s145": {
-  "h0": "2dc43a359db2",
+  "h0": "dd2579b64e4b",
   "by": "gpt-6.2-sol",
-  "page_sha": "d3bdd558dcb4",
-  "ts": "2026-12-06T18:38:31",
-  "note": "Khung đầu sáng bật lên so với khung cuối s144, trong khi góc qua cửa sổ vẫn tương tự."
+  "page_sha": "2133502d792b",
+  "ts": "2026-12-07T10:40:54",
+  "note": ""
  },
  "s146": {
-  "h0": "d726f022dba3",
+  "h0": "edefd08f9e3f",
   "by": "gpt-6.2-sol",
-  "page_sha": "d3bdd558dcb4",
-  "ts": "2026-12-06T18:38:31",
-  "note": "Khung đầu giữ gần nguyên bố cục cửa sổ của khung cuối s145."
+  "page_sha": "2133502d792b",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Khung đầu gần trùng bố cục với khung cuối s145, chỉ địa hình Mặt Trăng dịch rõ qua điểm cắt."
  },
  "s147": {
   "h0": "10101e1f3150",
@@ -882,11 +875,11 @@
   "note": ""
  },
  "s166": {
-  "h0": "f58d47bbe973",
+  "h0": "e8834c32a057",
   "by": "gpt-6.2-sol",
-  "page_sha": "2db8d516e480",
-  "ts": "2026-12-06T18:38:31",
-  "note": "Ba khung lấy mẫu gần như trùng nhau. Chưa đủ căn cứ xác nhận cảnh bị đứng hình."
+  "page_sha": "8244e4a55471",
+  "ts": "2026-12-07T10:40:54",
+  "note": ""
  },
  "s167": {
   "h0": "dc27696a8b2a",
@@ -1078,18 +1071,18 @@
   "note": "Cảnh bề mặt Mặt Trăng phù hợp với đoạn lời chuyển sang Armstrong. Điểm cắt sang s227 đổi góc nhìn rõ."
  },
  "s227": {
-  "h0": "0b83be924feb",
+  "h0": "a122f09257f4",
   "by": "gpt-6.2-sol",
-  "page_sha": "7d31a3934e25",
-  "ts": "2026-12-06T18:38:31",
-  "note": "Khung 3 thấy hai bóng tàu chồng lên nhau tại đoạn hòa hình."
+  "page_sha": "ba3ccb838a29",
+  "ts": "2026-12-07T10:40:54",
+  "note": ""
  },
  "s229": {
-  "h0": "b5eebc16dce5",
+  "h0": "8ac858e32e35",
   "by": "gpt-6.2-sol",
-  "page_sha": "7d31a3934e25",
-  "ts": "2026-12-06T18:38:31",
-  "note": "Tư liệu phòng máy thời Apollo đã khai đứng thay, phù hợp với câu kết về phối hợp giữa tổ bay và mặt đất. Không có nhãn trên hình."
+  "page_sha": "ba3ccb838a29",
+  "ts": "2026-12-07T10:40:54",
+  "note": ""
  },
  "s230": {
   "h0": "f085a308d22f",
@@ -1197,10 +1190,10 @@
   "note": "Cả ba khung đều bị mép cửa sổ chiếm nhiều diện tích, khiến bề mặt Mặt Trăng khó nhìn."
  },
  "s024": {
-  "h0": "32b0245781fe",
+  "h0": "098f587bc144",
   "by": "gpt-6.2-sol",
-  "page_sha": "aa44c5e5e417",
-  "ts": "2026-12-07T09:37:36",
+  "page_sha": "3c9ab3f3cfd5",
+  "ts": "2026-12-07T10:40:54",
   "note": ""
  },
  "s025": {
@@ -1211,11 +1204,11 @@
   "note": "Dòng thời gian trên nền lưới minh họa rõ phần tiểu sử. Các mốc Ottumwa 1942 và NASA 1964 khớp lời."
  },
  "s036": {
-  "h0": "aa02e5a079d7",
+  "h0": "f485dbd8c905",
   "by": "gpt-6.2-sol",
-  "page_sha": "d3d5e2f41e78",
-  "ts": "2026-12-07T09:37:36",
-  "note": "Ở cả ba khung, chân dung Bales tương phản gắt hơn nhóm và mép vai Duke còn hơi cụt."
+  "page_sha": "3c9ab3f3cfd5",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Khung cuối dừng sơ đồ ở Duke, còn lời dẫn kể tiếp chặng từ Duke đến Mặt Trăng."
  },
  "s038": {
   "h0": "c1a4aa1de7d1",
@@ -1239,10 +1232,10 @@
   "note": ""
  },
  "s075": {
-  "h0": "a62c3c8f7f07",
+  "h0": "11aed6c92b7e",
   "by": "gpt-6.2-sol",
-  "page_sha": "1503d9f8b540",
-  "ts": "2026-12-07T09:37:36",
+  "page_sha": "ee4fe634ebbb",
+  "ts": "2026-12-07T10:40:54",
   "note": ""
  },
  "s079": {
@@ -1253,11 +1246,11 @@
   "note": ""
  },
  "s085": {
-  "h0": "ed3669c38dc9",
+  "h0": "2b7468c1f54f",
   "by": "gpt-6.2-sol",
-  "page_sha": "319dd6550e44",
-  "ts": "2026-12-07T09:37:36",
-  "note": ""
+  "page_sha": "b930afb09180",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Khung đầu chỉ có nền lưới và logo R. Chữ ALARMCODES hơi nhỏ ở hai khung sau."
  },
  "s092": {
   "h0": "c0f28d6220d3",
@@ -1335,13 +1328,6 @@
   "page_sha": "8cfa2ca1fc53",
   "ts": "2026-12-06T23:20:47",
   "note": ""
- },
- "s194": {
-  "h0": "08aaf393b82a",
-  "by": "gpt-6.2-sol",
-  "page_sha": "8cfa2ca1fc53",
-  "ts": "2026-12-06T23:20:47",
-  "note": "Khung giữa và cuối chỉ hiện tên MIT Instrumentation Lab trên nền lưới, dễ bị đọc thành thẻ ghi nguồn dù lời đang giới thiệu nơi tìm ra lỗi."
  },
  "s255": {
   "h0": "a810ab845c59",
@@ -1442,11 +1428,11 @@
   "note": "Chữ «NACHBESPRECHUNG» xuất hiện khi lời vẫn đang nói về hai máy tính trên tàu."
  },
  "s261": {
-  "h0": "e9a603ea8680",
+  "h0": "300f3ee02417",
   "by": "gpt-6.2-sol",
-  "page_sha": "319dd6550e44",
-  "ts": "2026-12-07T09:37:36",
-  "note": ""
+  "page_sha": "b930afb09180",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Sơ đồ DSKY của mô-đun Mặt Trăng phù hợp với đoạn kể về việc rà từng mã báo động."
  },
  "s089": {
   "h0": "6405578f60fc",
@@ -1463,11 +1449,11 @@
   "note": ""
  },
  "s262": {
-  "h0": "cc8d9db5b94e",
+  "h0": "5d76cc9a1c7f",
   "by": "gpt-6.2-sol",
-  "page_sha": "c7e9dd4ba15e",
-  "ts": "2026-12-06T23:31:06",
-  "note": ""
+  "page_sha": "8244e4a55471",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Ở khung giữa và cuối, đường dẫn từ nhãn nhiên liệu đi qua chân đáp nên khó nhận ra vị trí ống dẫn."
  },
  "s069": {
   "h0": "8ba88dbc2593",
@@ -1482,13 +1468,6 @@
   "page_sha": "5ad009a83286",
   "ts": "2026-12-06T23:31:06",
   "note": "Cả ba khung đều là tư liệu phòng điều khiển thời Apollo, phù hợp với lời đọc."
- },
- "s242": {
-  "h0": "3601659f85fc",
-  "by": "gpt-6.2-sol",
-  "page_sha": "5ad009a83286",
-  "ts": "2026-12-06T23:31:06",
-  "note": "Hai khung cuối dùng chữ đánh máy trên nền giấy cũ trong khi lời kể về danh sách viết tay của Jack Garman."
  },
  "s263": {
   "h0": "d1de59c34c9b",
@@ -1512,11 +1491,11 @@
   "note": ""
  },
  "s067": {
-  "h0": "14fed7567dad",
+  "h0": "c4a0d9e573df",
   "by": "gpt-6.2-sol",
-  "page_sha": "74d4dcbca5bf",
-  "ts": "2026-12-07T00:46:49",
-  "note": "Khung đầu hiện tên chương trên nền lưới trống, chưa có chủ thể. Mốc mô phỏng chỉ xuất hiện ở khung giữa."
+  "page_sha": "3c9ab3f3cfd5",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Khung đầu hiện tên chương trên nền lưới trống. Mốc mô phỏng chỉ xuất hiện ở khung giữa. [Đối chiếu ngày mô phỏng](https://www.smithsonianmag.com/air-space-magazine/troubleshooting-101-1201-actually-and-1202-too-111339271/)"
  },
  "s265": {
   "h0": "0a572df1c26c",
@@ -1546,13 +1525,6 @@
   "ts": "2026-12-07T06:53:49",
   "note": "Charlie Duke nằm sát mép phải ở cả ba khung, đến khung cuối thì mặt bị cắt một phần."
  },
- "s236b": {
-  "h0": "4eed32ff39ed",
-  "by": "gpt-6.2-sol",
-  "page_sha": "a469a3ca9f91",
-  "ts": "2026-12-07T00:46:49",
-  "note": ""
- },
  "s236c": {
   "h0": "b18d5fb31f3c",
   "by": "gpt-6.2-sol",
@@ -1575,11 +1547,11 @@
   "note": "Cả ba khung cho thấy Trái Đất trên nền trời đen, khớp ý chính của lời bình. Lưới nền làm rõ đây là minh họa và logo R hiện đủ trong ba khung."
  },
  "s271": {
-  "h0": "c31463499c01",
+  "h0": "9fadc9679eba",
   "by": "gpt-6.2-sol",
-  "page_sha": "d3d5e2f41e78",
-  "ts": "2026-12-07T09:37:36",
-  "note": "Ở cả ba khung, mép tay áo Duke phía trái hình vẫn hơi cụt dù đã làm mờ."
+  "page_sha": "3c9ab3f3cfd5",
+  "ts": "2026-12-07T10:40:54",
+  "note": ""
  },
  "s272": {
   "h0": "f0efbec856fa",
@@ -1589,18 +1561,11 @@
   "note": ""
  },
  "s273": {
-  "h0": "f3f492145960",
+  "h0": "05eff56cb286",
   "by": "gpt-6.2-sol",
-  "page_sha": "ad18f5a1f14a",
-  "ts": "2026-12-07T06:45:56",
-  "note": "Khung đầu có dải đen hẹp ở mép trái. Nhãn 2009 phân biệt thời điểm chụp ảnh quỹ đạo với sự kiện năm 1969. [Ảnh đối chiếu NASA](https://science.nasa.gov/photojournal/high-noon-at-tranquility-base/)"
- },
- "s277": {
-  "h0": "78b2bc443c78",
-  "by": "gpt-6.2-sol",
-  "page_sha": "0d850accdf0f",
-  "ts": "2026-12-07T06:45:56",
-  "note": ""
+  "page_sha": "3ec037b9fe0e",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Khung đầu còn dải đen mỏng ở mép trái. Nhãn 2009 phân biệt rõ thời điểm của ảnh nền."
  },
  "s060": {
   "h0": "e904134d00da",
@@ -1631,17 +1596,17 @@
   "note": "Khung đầu gần trùng bố cục với khung cuối s155."
  },
  "s239b": {
-  "h0": "4543cce91c48",
+  "h0": "ee6c0ad27133",
   "by": "gpt-6.2-sol",
-  "page_sha": "15875ccf96a0",
-  "ts": "2026-12-07T09:37:36",
-  "note": "Cả ba khung đều thể hiện rõ bảng điều khiển Apollo dưới dạng minh họa trên nền lưới. Logo R hiện đủ ở góc trên phải."
+  "page_sha": "b3c755c507e4",
+  "ts": "2026-12-07T11:16:30",
+  "note": "Cả ba khung còn mảng nền trắng hình chữ nhật quanh DSKY. Tổ hợp 05/09 và mã 01202 khớp mô tả về lần báo lỗi. [NASA](https://www.nasa.gov/wp-content/uploads/2023/06/eppler-slides-apollo-lunar-landing-experience-report-20070-r4.pdf#page=79)"
  },
  "s279": {
-  "h0": "79097450886d",
+  "h0": "84942043b643",
   "by": "gpt-6.2-sol",
-  "page_sha": "59e34b17effe",
-  "ts": "2026-12-07T07:47:47",
+  "page_sha": "8244e4a55471",
+  "ts": "2026-12-07T10:40:54",
   "note": ""
  },
  "s274": {
@@ -1666,11 +1631,11 @@
   "note": "Cả ba khung đều có mép cắt gắt ở tay áo bên trái ảnh, còn thân người bị ép sát mép phải."
  },
  "s281": {
-  "h0": "66feabb4c1eb",
+  "h0": "319c389d00b0",
   "by": "gpt-6.2-sol",
-  "page_sha": "0742e8572203",
-  "ts": "2026-12-07T07:37:03",
-  "note": "Màn hình chính ở cả ba khung chỉ có nét viền, trong khi lời nhấn mạnh đội mặt đất theo dõi các con số."
+  "page_sha": "2133502d792b",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Cả ba khung trông như ảnh tư liệu phòng điều khiển (looks_photo). Mép lưới hẹp khiến cách trình bày minh họa khó nhận ra. Nguồn và ngày ảnh chưa rõ trên trang."
  },
  "s282": {
   "h0": "ae7ef55505ab",
@@ -1680,11 +1645,11 @@
   "note": "Cả ba khung đặt Charlie Duke sát mép phải. Khung cuối cắt mất một phần gương mặt."
  },
  "s283": {
-  "h0": "202998cd040f",
+  "h0": "4dabf5f7bed3",
   "by": "gpt-6.2-sol",
-  "page_sha": "a5cca624f5fc",
-  "ts": "2026-12-07T07:37:03",
-  "note": "Ngày mất 30/09/2026 ở khung cuối khớp lời và xác nhận của MIT. Cột năm sự kiện nội bộ vẫn ghi 1969. [MIT](https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007)"
+  "page_sha": "b3c755c507e4",
+  "ts": "2026-12-07T11:16:30",
+  "note": "Cả ba khung dùng chân dung ghi Jack Garman nhưng ô nguồn và năm ảnh bỏ trống. Mốc 1969 ở cột trái lệch với câu đang nói về tuổi ông khi qua đời năm 2016. [NASA](https://www.nasa.gov/image-article/apollo-era-hero-john-jack-garman-dies/)"
  },
  "s287": {
   "h0": "07999529d751",
@@ -1694,11 +1659,11 @@
   "note": "Cả ba khung dùng lại chân dung Steve Bales đã thấy ở s010."
  },
  "s288": {
-  "h0": "1ec14b0ae3c7",
+  "h0": "950190937c0e",
   "by": "gpt-6.2-sol",
-  "page_sha": "178a3dc9de5f",
-  "ts": "2026-12-07T07:43:33",
-  "note": ""
+  "page_sha": "ee9cec9bedb1",
+  "ts": "2026-12-07T11:16:30",
+  "note": "Cả ba khung hiển thị nhịp tim 150 lần/phút, khớp lời đọc."
  },
  "s289": {
   "h0": "8474cd5c29d5",
@@ -1785,11 +1750,11 @@
   "note": "Hai khung sau hiện đúng Verb 16 và Noun 68 trên minh họa DSKY của mô-đun Mặt Trăng. [Bản ghi NASA](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html)"
  },
  "s029": {
-  "h0": "199186a56f35",
+  "h0": "d35e3534da24",
   "by": "gpt-6.2-sol",
-  "page_sha": "1742b12cc316",
-  "ts": "2026-12-07T09:41:23",
-  "note": "Cả ba khung lấy nét viền bàn điều khiển làm chủ thể. Ở khung cuối, ba ô trống chưa làm rõ các đội hỗ trợ mà lời dẫn nhắc tới."
+  "page_sha": "3c9ab3f3cfd5",
+  "ts": "2026-12-07T10:40:54",
+  "note": ""
  },
  "s306": {
   "h0": "4e6533d9d42d",
@@ -1806,11 +1771,11 @@
   "note": "Khung cuối nối Garman với Bales, khớp lời dẫn về đường liên lạc với đội hỗ trợ."
  },
  "s072": {
-  "h0": "02fd7c17d337",
+  "h0": "69755021e903",
   "by": "gpt-6.2-sol",
-  "page_sha": "37b0c1fa1e95",
-  "ts": "2026-12-07T09:41:23",
-  "note": ""
+  "page_sha": "ee4fe634ebbb",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Khung duy nhất đúng cảnh Armstrong tập trong buồng mô phỏng LM tháng 6/1969. Hai bên ảnh dọc còn mảng tối rộng. [NASA](https://www.nasa.gov/history/50-years-ago-one-month-til-apollo-11-liftoff/)"
  },
  "s126": {
   "h0": "fc2ee7f4a729",
@@ -1834,11 +1799,11 @@
   "note": ""
  },
  "s239": {
-  "h0": "f4a2d0634b4d",
+  "h0": "c050e908b01b",
   "by": "gpt-6.2-sol",
-  "page_sha": "e983d0a6548c",
-  "ts": "2026-12-07T09:41:23",
-  "note": "Cả ba khung thể hiện rõ đây là minh họa và đều có logo R. Nhãn ở khung đầu khớp với tháng Steve Bales được vinh danh. [NASA](https://www.nasa.gov/history/50-years-ago-apollo-11-astronauts-leave-quarantine/)"
+  "page_sha": "889fc00deb7d",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Cả ba khung dùng lại chân dung Steve Bales từ s356. Nhãn tên ở khung đầu xuất hiện sau khi ông đã lên hình ở s356."
  },
  "s223": {
   "h0": "1341491e7ca2",
@@ -1860,5 +1825,299 @@
   "page_sha": "ea86ceaf9fd1",
   "ts": "2026-12-07T09:43:21",
   "note": "Cả ba khung khá tối, chỉ thấy rõ một phần thiết bị. Cảnh kéo dài 2,9 giây."
+ },
+ "s315": {
+  "h0": "9eb1f691763d",
+  "by": "gpt-6.2-sol",
+  "page_sha": "3c9ab3f3cfd5",
+  "ts": "2026-12-07T10:40:54",
+  "note": ""
+ },
+ "s312": {
+  "h0": "2407ca7716b5",
+  "by": "gpt-6.2-sol",
+  "page_sha": "ee4fe634ebbb",
+  "ts": "2026-12-07T10:40:54",
+  "note": ""
+ },
+ "s313": {
+  "h0": "a6212ec512ff",
+  "by": "gpt-6.2-sol",
+  "page_sha": "ee4fe634ebbb",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Hai khung sau hiện rõ «ABBRUCH» dưới dòng «ÜBUNG · 5.7.1969», đúng ngày mô phỏng và khớp lời. [Smithsonian](https://www.smithsonianmag.com/air-space-magazine/troubleshooting-101-1201-actually-and-1202-too-111339271/)"
+ },
+ "s314": {
+  "h0": "220c58cee0e3",
+  "by": "gpt-6.2-sol",
+  "page_sha": "ee4fe634ebbb",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Cả ba khung lặp chân dung và gần như cùng bố cục với s075. Đến câu về hai máy tính, hình vẫn chỉ có chân dung."
+ },
+ "s332": {
+  "h0": "873bf796c860",
+  "by": "gpt-6.2-sol",
+  "page_sha": "b930afb09180",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Ba khung tư liệu phòng điều khiển Apollo năm 1969 phù hợp với lời kể về chỉ thị được đưa ra."
+ },
+ "s333": {
+  "h0": "4c6fdf184caf",
+  "by": "gpt-6.2-sol",
+  "page_sha": "b930afb09180",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Ảnh tách nền trên lưới rõ là minh họa. Bố cục thay đổi rõ ở điểm cắt từ s332."
+ },
+ "s311": {
+  "h0": "418083bc1071",
+  "by": "gpt-6.2-sol",
+  "page_sha": "b930afb09180",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Chân dung tách nền trên lưới phù hợp với lời kể về nhóm rà từng báo động."
+ },
+ "s326": {
+  "h0": "973407b38b7e",
+  "by": "gpt-6.2-sol",
+  "page_sha": "f8cb7e32fd28",
+  "ts": "2026-12-07T10:40:54",
+  "note": ""
+ },
+ "s316": {
+  "h0": "5d918556404b",
+  "by": "gpt-6.2-sol",
+  "page_sha": "2fdde47ad800",
+  "ts": "2026-12-07T11:16:30",
+  "note": "Cả ba khung dùng dấu hỏi để minh họa câu hỏi về tần suất lặp của mã 1202."
+ },
+ "s329": {
+  "h0": "7c3f2de47e1a",
+  "by": "gpt-6.2-sol",
+  "page_sha": "2fdde47ad800",
+  "ts": "2026-12-07T11:16:30",
+  "note": "Khung cuối giãn khoảng cách vạch từ 1,0 s lên 1,5 s, khớp nhịp tính chậm hơn trong lời. [Hồi ức Garman, NASA](https://www.nasa.gov/wp-content/uploads/2025/07/garmanjr-3-27-01.pdf#page=25)"
+ },
+ "s330": {
+  "h0": "70680a1f0447",
+  "by": "gpt-6.2-sol",
+  "page_sha": "caefa0ef160e",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Cả ba khung có chân dung kiểu ảnh chụp (looks_photo). Ảnh ghép chưa cho biết nguồn để xác nhận đây là Charlie Duke."
+ },
+ "s319": {
+  "h0": "3def6990be15",
+  "by": "gpt-6.2-sol",
+  "page_sha": "2fdde47ad800",
+  "ts": "2026-12-07T11:16:30",
+  "note": "Khung cuối hiện 01201 trên bảng DSKY, khớp mã 1201 trong lời."
+ },
+ "s327": {
+  "h0": "ac0b29e35c00",
+  "by": "gpt-6.2-sol",
+  "page_sha": "caefa0ef160e",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Cả bốn khung lặp gần như nguyên bố cục của s118, với cùng đốm vàng và mép cửa sổ."
+ },
+ "s328": {
+  "h0": "8b31c12ea948",
+  "by": "gpt-6.2-sol",
+  "page_sha": "5b5218bb14d0",
+  "ts": "2026-12-07T10:40:54",
+  "note": ""
+ },
+ "s331": {
+  "h0": "535f1f5b449a",
+  "by": "gpt-6.2-sol",
+  "page_sha": "2fdde47ad800",
+  "ts": "2026-12-07T11:16:30",
+  "note": "Các khung lần lượt hiện tên và đường nối từ Garman đến Duke, khớp lời về chuỗi chuyển tiếp."
+ },
+ "s323": {
+  "h0": "a74da1efe5f3",
+  "by": "gpt-6.2-sol",
+  "page_sha": "5b5218bb14d0",
+  "ts": "2026-12-07T10:40:54",
+  "note": ""
+ },
+ "s324": {
+  "h0": "cbd5558f8507",
+  "by": "gpt-6.2-sol",
+  "page_sha": "2fdde47ad800",
+  "ts": "2026-12-07T11:16:30",
+  "note": "Cả ba khung cho thấy tín hiệu đi từ Trái Đất tới Eagle. Mô-đun ở mép phải tối, khó nhận ra trên nền lưới."
+ },
+ "s335": {
+  "h0": "921d09452668",
+  "by": "gpt-6.2-sol",
+  "page_sha": "ee9cec9bedb1",
+  "ts": "2026-12-07T11:16:30",
+  "note": "Khung 2–3 cho thấy đủ năm dấu báo động, khớp nhịp kể về năm lần khởi động lại."
+ },
+ "s341": {
+  "h0": "6719ab793bba",
+  "by": "gpt-6.2-sol",
+  "page_sha": "3ec037b9fe0e",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Đá dễ thấy ở khung 1 nhưng khó nhận ra hơn ở khung 2–4 do nhòe."
+ },
+ "s347": {
+  "h0": "7d909251eb2a",
+  "by": "gpt-6.2-sol",
+  "page_sha": "2133502d792b",
+  "ts": "2026-12-07T10:40:54",
+  "note": ""
+ },
+ "s348": {
+  "h0": "14ccf4674258",
+  "by": "gpt-6.2-sol",
+  "page_sha": "2133502d792b",
+  "ts": "2026-12-07T10:40:54",
+  "note": ""
+ },
+ "s349": {
+  "h0": "041f38ada7e4",
+  "by": "gpt-6.2-sol",
+  "page_sha": "8244e4a55471",
+  "ts": "2026-12-07T10:40:54",
+  "note": ""
+ },
+ "s350": {
+  "h0": "02c987e2a5ed",
+  "by": "gpt-6.2-sol",
+  "page_sha": "8244e4a55471",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Cả ba khung dùng chân dung Jack Garman tách nền từ ảnh trao thưởng, phù hợp với lời nhắc tới nhóm chuyên gia máy tính. [Chú thích ảnh NASA](https://www.nasa.gov/image-article/apollo-era-hero-john-jack-garman-dies/)"
+ },
+ "s343": {
+  "h0": "a244f7aac80b",
+  "by": "gpt-6.2-sol",
+  "page_sha": "8056ec495e38",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Sơ đồ LM 1967 đã khai đứng thay, phù hợp với đoạn giải thích chung về radar. Khung còn hai dải đen dọc mép."
+ },
+ "s351": {
+  "h0": "7f22ebca7f8d",
+  "by": "gpt-6.2-sol",
+  "page_sha": "ee9cec9bedb1",
+  "ts": "2026-12-07T11:16:30",
+  "note": "Khung 2–3 tô đỏ đúng phần 13% thời gian xử lý mà lời nhắc đến."
+ },
+ "s361": {
+  "h0": "28f9a9d6b458",
+  "by": "gpt-6.2-sol",
+  "page_sha": "8056ec495e38",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Góc nhìn qua cửa sổ trong phim 16 mm Apollo 11 phù hợp với đoạn kể về Eagle hạ cánh."
+ },
+ "s362": {
+  "h0": "10d5c151b9c2",
+  "by": "gpt-6.2-sol",
+  "page_sha": "ee9cec9bedb1",
+  "ts": "2026-12-07T11:16:30",
+  "note": "Khung cuối đặt BINGO và «≈ 45 SEKUNDEN ÜBRIG» tại cùng một mốc. Thanh xanh dài khoảng hai phần ba dễ bị đọc thành tỷ lệ nhiên liệu còn lại."
+ },
+ "s352": {
+  "h0": "c484b06a7f6e",
+  "by": "gpt-6.2-sol",
+  "page_sha": "8056ec495e38",
+  "ts": "2026-12-07T10:40:54",
+  "note": "Cả ba khung dùng chân dung trên nền lưới. Dòng nguồn trống nên chưa xác nhận được danh tính và xuất xứ ảnh."
+ },
+ "s353": {
+  "h0": "e3cbef0d9df3",
+  "by": "gpt-6.2-sol",
+  "page_sha": "ba3ccb838a29",
+  "ts": "2026-12-07T10:40:54",
+  "note": ""
+ },
+ "s363": {
+  "h0": "c3dd52d5a7da",
+  "by": "gpt-6.2-sol",
+  "page_sha": "ba3ccb838a29",
+  "ts": "2026-12-07T10:40:54",
+  "note": ""
+ },
+ "s355": {
+  "h0": "306c9893fa2d",
+  "by": "gpt-6.2-sol",
+  "page_sha": "889fc00deb7d",
+  "ts": "2026-12-07T10:40:54",
+  "note": ""
+ },
+ "s356": {
+  "h0": "f57c468e4d40",
+  "by": "gpt-6.2-sol",
+  "page_sha": "889fc00deb7d",
+  "ts": "2026-12-07T10:40:54",
+  "note": ""
+ },
+ "s344": {
+  "h0": "c3dfbe99e809",
+  "by": "gpt-6.2-sol",
+  "page_sha": "b3c755c507e4",
+  "ts": "2026-12-07T11:16:30",
+  "note": "Cả ba khung ghi đúng ngày mất 30.9.2026. Cột năm sự kiện vẫn ghi 1969. [MIT News](https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007)"
+ },
+ "s124": {
+  "h0": "c75a31cf6f70",
+  "by": "gpt-6.2-sol",
+  "page_sha": "2fdde47ad800",
+  "ts": "2026-12-07T11:16:30",
+  "note": "Cả ba khung ghi GO cho cả hai mã. Đứng riêng, bảng dễ khiến người xem hiểu là GO vô điều kiện. [Hồi ức Garman, NASA](https://www.nasa.gov/wp-content/uploads/2025/07/garmanjr-3-27-01.pdf#page=24)"
+ },
+ "s277": {
+  "h0": "0a210c3050cf",
+  "by": "gpt-6.2-sol",
+  "page_sha": "ee9cec9bedb1",
+  "ts": "2026-12-07T11:16:30",
+  "note": "Khung 2–3 đặt cuộn băng trong phòng bên cạnh, khớp lời kể."
+ },
+ "s364": {
+  "h0": "ac2cc975015a",
+  "by": "gpt-6.2-sol",
+  "page_sha": "ef804a31f8fd",
+  "ts": "2026-12-07T10:43:38",
+  "note": "Cả ba khung có bố cục gần như giữ nguyên. Mặt Trăng vẫn chuyển động nhẹ, nhưng khó nhận ra vùng đá lời đang nhắc."
+ },
+ "s365": {
+  "h0": "eb40c8842a72",
+  "by": "gpt-6.2-sol",
+  "page_sha": "ef804a31f8fd",
+  "ts": "2026-12-07T10:43:38",
+  "note": ""
+ },
+ "s366": {
+  "h0": "43e4d0619e1c",
+  "by": "gpt-6.2-sol",
+  "page_sha": "ef804a31f8fd",
+  "ts": "2026-12-07T10:43:38",
+  "note": "Cả ba khung còn mảng nền giấy trắng quanh bảng DSKY, tạo mép chữ nhật gắt trên nền lưới."
+ },
+ "s242": {
+  "h0": "4275e071d3d1",
+  "by": "gpt-6.2-sol",
+  "page_sha": "b3c755c507e4",
+  "ts": "2026-12-07T11:16:30",
+  "note": "Cả ba khung chỉ hiện bảng 1201/1202, nên đoạn kể về bản chép tay Garman còn giữ năm 2001 thiếu hình minh họa sát lời."
+ },
+ "s368": {
+  "h0": "3d96fce9b73b",
+  "by": "gpt-6.2-sol",
+  "page_sha": "b3c755c507e4",
+  "ts": "2026-12-07T11:16:30",
+  "note": ""
+ },
+ "s369": {
+  "h0": "17c43295a09d",
+  "by": "gpt-6.2-sol",
+  "page_sha": "b3c755c507e4",
+  "ts": "2026-12-07T11:16:30",
+  "note": "Khung đầu chỉ có nét viền bàn và tiêu đề, nên bối cảnh tiệc chưa rõ. Hai khung sau ghi đúng ngày và nơi. [Thư viện Nixon](https://www.nixonlibrary.gov/research/almanac/august-13-1969)"
+ },
+ "s194": {
+  "h0": "57c44298a71b",
+  "by": "gpt-6.2-sol",
+  "page_sha": "3d58f4d7e437",
+  "ts": "2026-12-07T11:18:03",
+  "note": ""
  }
 }

@@ -221,7 +221,7 @@
    "ch": "ch01",
    "kind": "illus",
    "start": 116.7,
-   "sig": "927a2d0f43f3",
+   "sig": "06e8485b4a74",
    "foot": null
   },
   {
@@ -241,7 +241,7 @@
    "ch": "ch01",
    "kind": "illus",
    "start": 138.833,
-   "sig": "839491001eef",
+   "sig": "2edcc9a87887",
    "foot": null
   },
   {
@@ -307,7 +307,7 @@
    "ch": "ch01",
    "kind": "illus",
    "start": 174.933,
-   "sig": "cd39079137f2",
+   "sig": "d55708e71e21",
    "foot": null
   },
   {
@@ -315,20 +315,8 @@
    "ch": "ch01",
    "kind": "illus",
    "start": 179.933,
-   "sig": "14f8f506868d",
+   "sig": "9c73ce188985",
    "foot": null
-  },
-  {
-   "id": "s037",
-   "ch": "ch01",
-   "kind": "clip",
-   "start": 184.933,
-   "sig": "1ada647d368c",
-   "foot": [
-    "clip",
-    "F05",
-    97.81
-   ]
   },
   {
    "id": "s038",
@@ -646,27 +634,38 @@
    "ch": "ch03",
    "kind": "illus",
    "start": 323.033,
-   "sig": "b32939e6049f",
+   "sig": "fd66b567f133",
    "foot": null
   },
   {
-   "id": "s068",
+   "id": "s315",
    "ch": "ch03",
    "kind": "clip",
-   "start": 333.033,
-   "sig": "3ee4c246613b",
+   "start": 328.667,
+   "sig": "d753013c0277",
    "foot": [
     "clip",
     "F07",
-    240.65
+    240.6
    ]
   },
   {
-   "id": "s258",
+   "id": "s072",
+   "ch": "ch03",
+   "kind": "still",
+   "start": 331.833,
+   "sig": "060df4013103",
+   "foot": [
+    "still",
+    "I22"
+   ]
+  },
+  {
+   "id": "s312",
    "ch": "ch03",
    "kind": "illus",
-   "start": 338.033,
-   "sig": "faa0bfcb784a",
+   "start": 341.967,
+   "sig": "e31ce6776c50",
    "foot": null
   },
   {
@@ -674,19 +673,8 @@
    "ch": "ch03",
    "kind": "illus",
    "start": 347.2,
-   "sig": "2a3b1eb1b93a",
+   "sig": "83b04dfda52c",
    "foot": null
-  },
-  {
-   "id": "s072",
-   "ch": "ch03",
-   "kind": "still",
-   "start": 357.2,
-   "sig": "a179f2dfc190",
-   "foot": [
-    "still",
-    "I22"
-   ]
   },
   {
    "id": "s265",
@@ -704,15 +692,23 @@
    "ch": "ch03",
    "kind": "illus",
    "start": 375.233,
-   "sig": "ba415b760b5d",
+   "sig": "496c93cd1b05",
    "foot": null
   },
   {
-   "id": "s308",
+   "id": "s313",
    "ch": "ch03",
    "kind": "illus",
-   "start": 387.6,
-   "sig": "71bd8eff94fe",
+   "start": 378.367,
+   "sig": "6abe509a9bca",
+   "foot": null
+  },
+  {
+   "id": "s314",
+   "ch": "ch03",
+   "kind": "illus",
+   "start": 383.133,
+   "sig": "8ff1cd623997",
    "foot": null
   },
   {
@@ -764,11 +760,23 @@
    ]
   },
   {
-   "id": "s267",
+   "id": "s332",
+   "ch": "ch03",
+   "kind": "clip",
+   "start": 416.533,
+   "sig": "0ab877388721",
+   "foot": [
+    "clip",
+    "F05",
+    42.3
+   ]
+  },
+  {
+   "id": "s333",
    "ch": "ch03",
    "kind": "illus",
-   "start": 416.533,
-   "sig": "9c394eb17ef2",
+   "start": 419.1,
+   "sig": "7375854ba06d",
    "foot": null
   },
   {
@@ -788,27 +796,47 @@
    "ch": "ch03",
    "kind": "illus",
    "start": 427.4,
-   "sig": "b45c0220bd42",
+   "sig": "bb26c4cee35e",
    "foot": null
   },
   {
    "id": "s261",
    "ch": "ch03",
    "kind": "still",
-   "start": 432.4,
-   "sig": "edf7036539cb",
+   "start": 429.767,
+   "sig": "541725ce3138",
    "foot": [
     "still",
     "I16"
    ]
   },
   {
+   "id": "s311",
+   "ch": "ch03",
+   "kind": "illus",
+   "start": 435.433,
+   "sig": "ad2333d5f5cc",
+   "foot": null
+  },
+  {
    "id": "s088",
    "ch": "ch03",
    "kind": "illus",
    "start": 442.9,
-   "sig": "1a0ed7fa201d",
+   "sig": "771f78ccad86",
    "foot": null
+  },
+  {
+   "id": "s326",
+   "ch": "ch03",
+   "kind": "clip",
+   "start": 448.967,
+   "sig": "c6dd94b1e830",
+   "foot": [
+    "clip",
+    "F04",
+    871.3
+   ]
   },
   {
    "id": "s089",
@@ -1027,7 +1055,7 @@
    "ch": "ch05",
    "kind": "clip",
    "start": 583.8,
-   "sig": "be45f8cb9b6c",
+   "sig": "2258d0cc2cb7",
    "foot": [
     "clip",
     "F01",
@@ -1035,47 +1063,39 @@
    ]
   },
   {
-   "id": "s113",
+   "id": "s316",
    "ch": "ch05",
-   "kind": "clip",
-   "start": 588.8,
-   "sig": "150719cfb35e",
-   "foot": [
-    "clip",
-    "F01",
-    1810.05
-   ]
+   "kind": "illus",
+   "start": 590.167,
+   "sig": "b9a94034c244",
+   "foot": null
   },
   {
    "id": "s114",
    "ch": "ch05",
    "kind": "clip",
    "start": 592.9,
-   "sig": "62e3515932b2",
+   "sig": "28cee6244fda",
    "foot": [
     "clip",
     "F01",
-    1905.92
+    1907.0
    ]
   },
   {
-   "id": "s115",
+   "id": "s329",
    "ch": "ch05",
-   "kind": "clip",
-   "start": 597.9,
-   "sig": "9b9a641ad12e",
-   "foot": [
-    "clip",
-    "F01",
-    1911.21
-   ]
+   "kind": "illus",
+   "start": 599.167,
+   "sig": "ee69d82d3395",
+   "foot": null
   },
   {
    "id": "s116",
    "ch": "ch05",
    "kind": "clip",
-   "start": 602.9,
-   "sig": "334c01f5b817",
+   "start": 605.4,
+   "sig": "585b30845ccf",
    "foot": [
     "clip",
     "F01",
@@ -1099,11 +1119,11 @@
    "ch": "ch05",
    "kind": "clip",
    "start": 612.233,
-   "sig": "925dbbcfb85d",
+   "sig": "e74cb44006cb",
    "foot": [
     "clip",
-    "F03",
-    673.44
+    "F01",
+    2023.3
    ]
   },
   {
@@ -1123,24 +1143,20 @@
    "ch": "ch05",
    "kind": "clip",
    "start": 620.9,
-   "sig": "a39028627948",
+   "sig": "9dc744fdc5a4",
    "foot": [
     "clip",
     "F01",
-    1913.91
+    1911.2
    ]
   },
   {
-   "id": "s121",
+   "id": "s330",
    "ch": "ch05",
-   "kind": "clip",
-   "start": 625.9,
-   "sig": "9b405adcd7e4",
-   "foot": [
-    "clip",
-    "F01",
-    1935.18
-   ]
+   "kind": "illus",
+   "start": 628.4,
+   "sig": "2e6cacf8e4cd",
+   "foot": null
   },
   {
    "id": "s122",
@@ -1155,43 +1171,51 @@
    ]
   },
   {
-   "id": "s123",
+   "id": "s319",
    "ch": "ch05",
-   "kind": "clip",
+   "kind": "illus",
    "start": 636.833,
-   "sig": "db610d1a8bd4",
-   "foot": [
-    "clip",
-    "F01",
-    1892.59
-   ]
+   "sig": "caf6b80ea2be",
+   "foot": null
   },
   {
    "id": "s124",
    "ch": "ch05",
    "kind": "illus",
    "start": 641.2,
-   "sig": "f9ea9f7aa59a",
+   "sig": "69d40e2a72a4",
    "foot": null
   },
   {
-   "id": "s125",
+   "id": "s327",
    "ch": "ch05",
    "kind": "clip",
-   "start": 651.2,
-   "sig": "846276aaa30e",
+   "start": 647.9,
+   "sig": "b44b8faddebd",
    "foot": [
     "clip",
     "F01",
-    1932.39
+    2015.3
    ]
   },
   {
-   "id": "s126",
+   "id": "s328",
+   "ch": "ch05",
+   "kind": "clip",
+   "start": 656.0,
+   "sig": "268c5e40dfb8",
+   "foot": [
+    "clip",
+    "F01",
+    2039.3
+   ]
+  },
+  {
+   "id": "s331",
    "ch": "ch05",
    "kind": "illus",
-   "start": 656.0,
-   "sig": "b33d046b2fca",
+   "start": 661.133,
+   "sig": "1221b9e480d7",
    "foot": null
   },
   {
@@ -1199,11 +1223,11 @@
    "ch": "ch05",
    "kind": "clip",
    "start": 665.733,
-   "sig": "41c1bc7258e8",
+   "sig": "89fc0a853485",
    "foot": [
     "clip",
-    "F03",
-    736.45
+    "F01",
+    2047.3
    ]
   },
   {
@@ -1219,11 +1243,23 @@
    ]
   },
   {
-   "id": "s129",
+   "id": "s323",
+   "ch": "ch05",
+   "kind": "clip",
+   "start": 673.7,
+   "sig": "43143259853e",
+   "foot": [
+    "clip",
+    "F04",
+    1068.4
+   ]
+  },
+  {
+   "id": "s324",
    "ch": "ch05",
    "kind": "illus",
-   "start": 673.7,
-   "sig": "f3c4c4a9396b",
+   "start": 679.233,
+   "sig": "993fef1d234d",
    "foot": null
   },
   {
@@ -1231,7 +1267,7 @@
    "ch": "ch05",
    "kind": "clip",
    "start": 684.633,
-   "sig": "ba0476e0b589",
+   "sig": "7886bc5778e2",
    "foot": [
     "clip",
     "F01",
@@ -1239,16 +1275,12 @@
    ]
   },
   {
-   "id": "s131",
+   "id": "s335",
    "ch": "ch05",
-   "kind": "clip",
-   "start": 689.633,
-   "sig": "c508cdabd697",
-   "foot": [
-    "clip",
-    "F01",
-    1948.37
-   ]
+   "kind": "illus",
+   "start": 689.5,
+   "sig": "2080ad54ce70",
+   "foot": null
   },
   {
    "id": "s132",
@@ -1291,8 +1323,20 @@
    "ch": "ch06",
    "kind": "illus",
    "start": 708.633,
-   "sig": "0080a25787c8",
+   "sig": "43cca36615dc",
    "foot": null
+  },
+  {
+   "id": "s341",
+   "ch": "ch06",
+   "kind": "clip",
+   "start": 717.5,
+   "sig": "98234a7b54f2",
+   "foot": [
+    "clip",
+    "F01",
+    2167.0
+   ]
   },
   {
    "id": "s139",
@@ -1319,7 +1363,7 @@
    ]
   },
   {
-   "id": "s141",
+   "id": "s364",
    "ch": "ch06",
    "kind": "clip",
    "start": 737.5,
@@ -1335,7 +1379,7 @@
    "ch": "ch06",
    "kind": "clip",
    "start": 742.5,
-   "sig": "6629f682c537",
+   "sig": "f8c28054e5b1",
    "foot": [
     "clip",
     "F01",
@@ -1343,19 +1387,7 @@
    ]
   },
   {
-   "id": "s143",
-   "ch": "ch06",
-   "kind": "clip",
-   "start": 747.5,
-   "sig": "cd0a536034c7",
-   "foot": [
-    "clip",
-    "F01",
-    1821.51
-   ]
-  },
-  {
-   "id": "s144",
+   "id": "s365",
    "ch": "ch06",
    "kind": "clip",
    "start": 750.0,
@@ -1371,11 +1403,11 @@
    "ch": "ch06",
    "kind": "clip",
    "start": 755.0,
-   "sig": "724ef0dfcc45",
+   "sig": "d249d68b37cf",
    "foot": [
     "clip",
     "F01",
-    2089.69
+    2122.0
    ]
   },
   {
@@ -1383,23 +1415,11 @@
    "ch": "ch06",
    "kind": "clip",
    "start": 760.0,
-   "sig": "87e5da41bb78",
+   "sig": "1f6e275106c4",
    "foot": [
     "clip",
     "F01",
     2098.95
-   ]
-  },
-  {
-   "id": "s147",
-   "ch": "ch06",
-   "kind": "clip",
-   "start": 765.0,
-   "sig": "a0f49a78c79b",
-   "foot": [
-    "clip",
-    "F01",
-    1901.08
    ]
   },
   {
@@ -1435,7 +1455,7 @@
    "foot": null
   },
   {
-   "id": "s280",
+   "id": "s366",
    "ch": "ch06",
    "kind": "illus",
    "start": 782.2,
@@ -1447,7 +1467,7 @@
    "ch": "ch06",
    "kind": "illus",
    "start": 799.6,
-   "sig": "71118ca7c51c",
+   "sig": "8f441e8b24d3",
    "foot": null
   },
   {
@@ -1535,16 +1555,12 @@
    ]
   },
   {
-   "id": "s163",
+   "id": "s348",
    "ch": "ch07",
-   "kind": "clip",
+   "kind": "illus",
    "start": 840.5,
-   "sig": "49c862875c5e",
-   "foot": [
-    "clip",
-    "F01",
-    1940.95
-   ]
+   "sig": "610288cc14fc",
+   "foot": null
   },
   {
    "id": "s164",
@@ -1575,11 +1591,11 @@
    "ch": "ch07",
    "kind": "clip",
    "start": 853.867,
-   "sig": "5effcad67380",
+   "sig": "47fc6786e447",
    "foot": [
     "clip",
-    "F01",
-    2004.5
+    "F03",
+    778.6
    ]
   },
   {
@@ -1689,7 +1705,7 @@
    "ch": "ch07",
    "kind": "illus",
    "start": 918.1,
-   "sig": "0247dbde666d",
+   "sig": "0ac56069adda",
    "foot": null
   },
   {
@@ -1697,7 +1713,7 @@
    "ch": "ch07",
    "kind": "illus",
    "start": 927.5,
-   "sig": "dc20093db7dc",
+   "sig": "32f873baafdd",
    "foot": null
   },
   {
@@ -1724,7 +1740,7 @@
    "ch": "ch07",
    "kind": "illus",
    "start": 947.1,
-   "sig": "0af92965c2ec",
+   "sig": "88ef438bac6f",
    "foot": null
   },
   {
@@ -1752,35 +1768,27 @@
    ]
   },
   {
-   "id": "s192",
+   "id": "s349",
    "ch": "ch08",
-   "kind": "clip",
+   "kind": "illus",
    "start": 974.4,
-   "sig": "84ff15164ed1",
-   "foot": [
-    "clip",
-    "F03",
-    778.53
-   ]
+   "sig": "ccdbc256dd16",
+   "foot": null
   },
   {
-   "id": "s193",
+   "id": "s350",
    "ch": "ch08",
-   "kind": "clip",
+   "kind": "illus",
    "start": 979.4,
-   "sig": "14aae9ab40e7",
-   "foot": [
-    "clip",
-    "F03",
-    812.3
-   ]
+   "sig": "dd83c0f22fcf",
+   "foot": null
   },
   {
    "id": "s194",
    "ch": "ch08",
    "kind": "illus",
    "start": 984.4,
-   "sig": "5e0b4fc5266a",
+   "sig": "556b5a9571ed",
    "foot": null
   },
   {
@@ -1838,11 +1846,22 @@
    ]
   },
   {
-   "id": "s204",
+   "id": "s343",
+   "ch": "ch08",
+   "kind": "still",
+   "start": 1030.7,
+   "sig": "f86679c00d25",
+   "foot": [
+    "still",
+    "I32"
+   ]
+  },
+  {
+   "id": "s351",
    "ch": "ch08",
    "kind": "illus",
-   "start": 1030.7,
-   "sig": "96a05460c5f8",
+   "start": 1037.2,
+   "sig": "d945d273bd60",
    "foot": null
   },
   {
@@ -1915,11 +1934,23 @@
    ]
   },
   {
-   "id": "s215",
+   "id": "s361",
+   "ch": "ch08",
+   "kind": "clip",
+   "start": 1079.8,
+   "sig": "667b639d3f6b",
+   "foot": [
+    "clip",
+    "F01",
+    1776.0
+   ]
+  },
+  {
+   "id": "s362",
    "ch": "ch08",
    "kind": "illus",
-   "start": 1079.8,
-   "sig": "a53bfec7b71a",
+   "start": 1086.367,
+   "sig": "a246a3460b9d",
    "foot": null
   },
   {
@@ -1935,16 +1966,12 @@
    ]
   },
   {
-   "id": "s217",
+   "id": "s352",
    "ch": "ch08",
-   "kind": "clip",
+   "kind": "illus",
    "start": 1094.8,
-   "sig": "174549d6681d",
-   "foot": [
-    "clip",
-    "F01",
-    2105.92
-   ]
+   "sig": "23c6d0f634d7",
+   "foot": null
   },
   {
    "id": "s218",
@@ -2015,16 +2042,12 @@
    "foot": null
   },
   {
-   "id": "s224",
+   "id": "s353",
    "ch": "ch09",
-   "kind": "clip",
+   "kind": "illus",
    "start": 1129.1,
-   "sig": "068ca2c135af",
-   "foot": [
-    "clip",
-    "F03",
-    1454.97
-   ]
+   "sig": "bc21dbd9be64",
+   "foot": null
   },
   {
    "id": "s225",
@@ -2051,7 +2074,7 @@
    "ch": "ch09",
    "kind": "clip",
    "start": 1144.0,
-   "sig": "5ab3398f1c4d",
+   "sig": "83c95bdefce8",
    "foot": [
     "clip",
     "F03",
@@ -2059,15 +2082,27 @@
    ]
   },
   {
-   "id": "s229",
+   "id": "s363",
    "ch": "ch09",
    "kind": "clip",
-   "start": 1154.0,
-   "sig": "69145d7b5f8c",
+   "start": 1150.133,
+   "sig": "6b12922b11f1",
    "foot": [
     "clip",
     "F07",
-    153.82
+    153.75
+   ]
+  },
+  {
+   "id": "s229",
+   "ch": "ch09",
+   "kind": "clip",
+   "start": 1153.933,
+   "sig": "f36e9172f499",
+   "foot": [
+    "clip",
+    "F07",
+    157.8
    ]
   },
   {
@@ -2111,7 +2146,7 @@
    "ch": "ch09",
    "kind": "illus",
    "start": 1172.4,
-   "sig": "aa9deb02bac3",
+   "sig": "c3a4f14c5e82",
    "foot": null
   },
   {
@@ -2139,39 +2174,31 @@
    ]
   },
   {
-   "id": "s236",
+   "id": "s369",
    "ch": "ch10",
    "kind": "illus",
    "start": 1191.3,
-   "sig": "d59cf3584fa7",
+   "sig": "887249c33bdb",
    "foot": null
   },
   {
-   "id": "s236b",
-   "ch": "ch10",
-   "kind": "still",
-   "start": 1196.067,
-   "sig": "f4c6d529baf0",
-   "foot": [
-    "still",
-    "I35"
-   ]
-  },
-  {
-   "id": "s236c",
+   "id": "s368",
    "ch": "ch10",
    "kind": "illus",
    "start": 1198.933,
-   "sig": "8b757a68d323",
+   "sig": "0293089e3df3",
    "foot": null
   },
   {
-   "id": "s263",
+   "id": "s356",
    "ch": "ch10",
-   "kind": "illus",
+   "kind": "still",
    "start": 1205.6,
-   "sig": "c4caa48d7d1e",
-   "foot": null
+   "sig": "3a26a24600e8",
+   "foot": [
+    "still",
+    "I07"
+   ]
   },
   {
    "id": "s263b",
@@ -2190,7 +2217,7 @@
    "ch": "ch10",
    "kind": "illus",
    "start": 1214.233,
-   "sig": "8ae39ff5d27e",
+   "sig": "f730411e32c5",
    "foot": null
   },
   {
@@ -2198,7 +2225,7 @@
    "ch": "ch10",
    "kind": "illus",
    "start": 1224.633,
-   "sig": "dc5897e4ba82",
+   "sig": "52f2620377ed",
    "foot": null
   },
   {
@@ -2217,7 +2244,7 @@
    "ch": "ch10",
    "kind": "illus",
    "start": 1240.6,
-   "sig": "f3b000dbb32d",
+   "sig": "877073b34fa2",
    "foot": null
   },
   {
@@ -2225,7 +2252,15 @@
    "ch": "ch10",
    "kind": "illus",
    "start": 1250.6,
-   "sig": "5b03c44a9203",
+   "sig": "cfe220487e6f",
+   "foot": null
+  },
+  {
+   "id": "s344",
+   "ch": "ch10",
+   "kind": "illus",
+   "start": 1253.933,
+   "sig": "e45cb8a9d0d0",
    "foot": null
   },
   {
@@ -2726,7 +2761,8 @@
    "s140"
   ],
   "724b7885fa19": [
-   "s141"
+   "s141",
+   "s364"
   ],
   "6629f682c537": [
    "s142"
@@ -2735,7 +2771,8 @@
    "s143"
   ],
   "0f20af569300": [
-   "s144"
+   "s144",
+   "s365"
   ],
   "724ef0dfcc45": [
    "s145"
@@ -3144,7 +3181,8 @@
    "s277"
   ],
   "8b757a68d323": [
-   "s236c"
+   "s236c",
+   "s368"
   ],
   "d9c782f6cf62": [
    "s239"
@@ -3420,7 +3458,8 @@
    "s129"
   ],
   "32d2d1bd1a1d": [
-   "s280"
+   "s280",
+   "s366"
   ],
   "f0f6966ab494": [
    "s223"
@@ -3436,7 +3475,304 @@
   ],
   "d111bcc25e5b": [
    "s223"
+  ],
+  "06e8485b4a74": [
+   "s024"
+  ],
+  "2edcc9a87887": [
+   "s029"
+  ],
+  "d55708e71e21": [
+   "s271"
+  ],
+  "9c73ce188985": [
+   "s036"
+  ],
+  "fd66b567f133": [
+   "s067"
+  ],
+  "d753013c0277": [
+   "s315"
+  ],
+  "060df4013103": [
+   "s072"
+  ],
+  "e31ce6776c50": [
+   "s312"
+  ],
+  "83b04dfda52c": [
+   "s071"
+  ],
+  "496c93cd1b05": [
+   "s075"
+  ],
+  "6abe509a9bca": [
+   "s313"
+  ],
+  "8ff1cd623997": [
+   "s314"
+  ],
+  "0ab877388721": [
+   "s332"
+  ],
+  "7375854ba06d": [
+   "s333"
+  ],
+  "bb26c4cee35e": [
+   "s085"
+  ],
+  "541725ce3138": [
+   "s261"
+  ],
+  "ad2333d5f5cc": [
+   "s311"
+  ],
+  "771f78ccad86": [
+   "s088"
+  ],
+  "c6dd94b1e830": [
+   "s326"
+  ],
+  "2258d0cc2cb7": [
+   "s112"
+  ],
+  "dc2d28ab05c0": [
+   "s316"
+  ],
+  "28cee6244fda": [
+   "s114"
+  ],
+  "d64e5f6a9f6a": [
+   "s329"
+  ],
+  "585b30845ccf": [
+   "s116"
+  ],
+  "e74cb44006cb": [
+   "s118"
+  ],
+  "9dc744fdc5a4": [
+   "s120"
+  ],
+  "2e6cacf8e4cd": [
+   "s330"
+  ],
+  "c820c15b416a": [
+   "s319"
+  ],
+  "9f0719db0eb6": [
+   "s124"
+  ],
+  "b44b8faddebd": [
+   "s327"
+  ],
+  "268c5e40dfb8": [
+   "s328"
+  ],
+  "047a1936436c": [
+   "s331"
+  ],
+  "89fc0a853485": [
+   "s127"
+  ],
+  "43143259853e": [
+   "s323"
+  ],
+  "1b670b147d74": [
+   "s324"
+  ],
+  "7886bc5778e2": [
+   "s130"
+  ],
+  "8fb46b593bbf": [
+   "s335"
+  ],
+  "43cca36615dc": [
+   "s273"
+  ],
+  "98234a7b54f2": [
+   "s341"
+  ],
+  "119ae63fa849": [
+   "s345"
+  ],
+  "f8c28054e5b1": [
+   "s142"
+  ],
+  "824da38aadfa": [
+   "s346"
+  ],
+  "d249d68b37cf": [
+   "s145"
+  ],
+  "1f6e275106c4": [
+   "s146"
+  ],
+  "aa927c8ea575": [
+   "s342"
+  ],
+  "70474b82a919": [
+   "s347"
+  ],
+  "8f441e8b24d3": [
+   "s281"
+  ],
+  "610288cc14fc": [
+   "s348"
+  ],
+  "47fc6786e447": [
+   "s166"
+  ],
+  "cd3ed796c868": [
+   "s288"
+  ],
+  "32f873baafdd": [
+   "s279"
+  ],
+  "88ef438bac6f": [
+   "s262"
+  ],
+  "ccdbc256dd16": [
+   "s349"
+  ],
+  "dd83c0f22fcf": [
+   "s350"
+  ],
+  "78c04e45b94b": [
+   "s194"
+  ],
+  "f86679c00d25": [
+   "s343"
+  ],
+  "b0f9eac3c379": [
+   "s351"
+  ],
+  "667b639d3f6b": [
+   "s361"
+  ],
+  "7b2af091ea22": [
+   "s362"
+  ],
+  "23c6d0f634d7": [
+   "s352"
+  ],
+  "bc21dbd9be64": [
+   "s353"
+  ],
+  "83c95bdefce8": [
+   "s227"
+  ],
+  "6b12922b11f1": [
+   "s363"
+  ],
+  "f36e9172f499": [
+   "s229"
+  ],
+  "48787bb3667f": [
+   "s277"
+  ],
+  "47914921f7fb": [
+   "s354"
+  ],
+  "6dfff1c164c6": [
+   "s236b"
+  ],
+  "002b3540ee2a": [
+   "s355"
+  ],
+  "3a26a24600e8": [
+   "s356"
+  ],
+  "f730411e32c5": [
+   "s239"
+  ],
+  "dc7477dd507b": [
+   "s239b"
+  ],
+  "eab29dda9d24": [
+   "s242"
+  ],
+  "d5eb6b3f60a3": [
+   "s283"
+  ],
+  "e214cdbbbc65": [
+   "s344"
+  ],
+  "8c534f3068c4": [
+   "s124"
+  ],
+  "626b90628db7": [
+   "s277"
+  ],
+  "8c444db3972d": [
+   "s367"
+  ],
+  "5c662e57a134": [
+   "s242"
+  ],
+  "d7bfba630763": [
+   "s236b"
+  ],
+  "88d75c58b40b": [
+   "s369"
+  ],
+  "b9a94034c244": [
+   "s316"
+  ],
+  "ee69d82d3395": [
+   "s329"
+  ],
+  "caf6b80ea2be": [
+   "s319"
+  ],
+  "69d40e2a72a4": [
+   "s124"
+  ],
+  "1221b9e480d7": [
+   "s331"
+  ],
+  "993fef1d234d": [
+   "s324"
+  ],
+  "2080ad54ce70": [
+   "s335"
+  ],
+  "0ac56069adda": [
+   "s288"
+  ],
+  "7c54cff85f67": [
+   "s194"
+  ],
+  "d945d273bd60": [
+   "s351"
+  ],
+  "a246a3460b9d": [
+   "s362"
+  ],
+  "c3a4f14c5e82": [
+   "s277"
+  ],
+  "887249c33bdb": [
+   "s369"
+  ],
+  "0293089e3df3": [
+   "s368"
+  ],
+  "52f2620377ed": [
+   "s239b"
+  ],
+  "877073b34fa2": [
+   "s242"
+  ],
+  "cfe220487e6f": [
+   "s283"
+  ],
+  "e45cb8a9d0d0": [
+   "s344"
+  ],
+  "556b5a9571ed": [
+   "s194"
   ]
  },
- "ts": "2026-12-07T09:43:21"
+ "ts": "2026-12-07T11:18:03"
 }

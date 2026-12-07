@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-07T09:42:30",
+ "ts": "2026-12-07T11:17:27",
  "rows": [
   {
    "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/cut-bales.png",
@@ -21,6 +21,23 @@
    "name": "cut-bales"
   },
   {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/cut-bales-b.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.3486,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.01,
+    "ring": 0
+   },
+   "name": "cut-bales-b"
+  },
+  {
    "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/cut-duke.png",
    "verdict": "ĐẠT",
    "errors": [],
@@ -36,6 +53,23 @@
     "ring": 0
    },
    "name": "cut-duke"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/cut-duke-b.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.4706,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 0
+   },
+   "name": "cut-duke-b"
   },
   {
    "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/cut-garman.png",
@@ -57,6 +91,23 @@
    "name": "cut-garman"
   },
   {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/cut-garman-b.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.401,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.006,
+    "ring": 0
+   },
+   "name": "cut-garman-b"
+  },
+  {
    "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/cut-kranz.png",
    "verdict": "ĐẠT",
    "errors": [],
@@ -72,6 +123,23 @@
     "ring": 0
    },
    "name": "cut-kranz"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/cut-kranz-b.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.3894,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.015,
+    "ring": 0
+   },
+   "name": "cut-kranz-b"
   },
   {
    "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/sab-eagle.png",
@@ -173,31 +241,14 @@
    "name": "sab-lmdsky"
   },
   {
-   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/sab-mocr-stil.png",
-   "verdict": "ĐẠT",
-   "errors": [],
-   "warnings": [],
-   "metrics": {
-    "alpha": true,
-    "coverage": 0.0411,
-    "halo_light": 0.0,
-    "halo_dark": 0.0,
-    "halo": 0.0,
-    "soft": 1.0,
-    "touch": 0.01,
-    "ring": 0
-   },
-   "name": "sab-mocr-stil"
-  },
-  {
-   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/sab-papier.png",
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/sab-mocr.png",
    "verdict": "NỀN ĐẶC",
    "errors": [],
    "warnings": [],
    "metrics": {
     "alpha": false
    },
-   "name": "sab-papier"
+   "name": "sab-mocr"
   },
   {
    "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/sab-papier-notiz-weich.png",
@@ -208,6 +259,16 @@
     "alpha": false
    },
    "name": "sab-papier-notiz-weich"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/sab-papier-notiz-weich2.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "sab-papier-notiz-weich2"
   },
   {
    "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/sab-terrain-anflug.png",
