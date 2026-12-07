@@ -259,6 +259,9 @@ def stage_media(ep, kind, run, chapter):
             sys.exit('chưa có câu thử: chạy voice.py --audition')
         shutil.copy2(src, run / 'thu.mp3')
         names.append(f"thu.mp3 ({len(mau['items'])} câu thử, mỗi câu cách 1,2 giây; mốc từng câu ở mau.json)")
+    elif kind == 'thumb':  # chạy thử E990: vòng chép ảnh nằm nhầm trong nhánh lexicon, người chấm thumbnail không nhận ảnh
+        if not rz.thumbs(ep):
+            sys.exit('goi-dang/thumb/ chưa có thumbnail để chấm')
         for p in rz.thumbs(ep):
             shutil.copy2(p, run / p.name)
             names.append(p.name)

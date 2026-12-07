@@ -52,6 +52,25 @@ def main():
 
 
 def run(scr):
+    # chạy thử E990: gemini_run.stage_media không chép thumbnail cho vai qc-thumbnail (vòng chép nằm nhầm trong nhánh lexicon)
+    import gemini_run as GR  # noqa: PLC0415
+    ept = scr / 'thumb-ep'
+    (ept / 'goi-dang' / 'thumb').mkdir(parents=True)
+    for n in ('PA1-a-vidiq87.jpg', 'PA2-b-vidiq85.jpg', 'PA2-b-vidiq85-check.jpg'):
+        (ept / 'goi-dang' / 'thumb' / n).write_bytes(b'x')
+    runt = scr / 'thumb-run'
+    runt.mkdir()
+    kind = GR.ROLES['qc-thumbnail'][3]
+    names = GR.stage_media(ept, kind, runt, None)
+    got = sorted(x.name for x in runt.iterdir())
+    case('qc-thumbnail: người chấm nhận đủ 2 phương án (không kèm tờ kiểm)',
+         got == ['PA1-a-vidiq87.jpg', 'PA2-b-vidiq85.jpg'] and len(names) == 2, f'{kind} {got}')
+    import inspect  # noqa: PLC0415
+    import re as _re  # noqa: PLC0415
+    branch = set(_re.findall(r"kind == '(\w+)'", inspect.getsource(GR.stage_media)))
+    need = {v[3] for v in GR.ROLES.values() if len(v) > 3 and v[3]}
+    case('mọi loại media của vai chấm có nhánh chép riêng trong stage_media', need <= branch, f'thiếu {need - branch}')
+
     # chạy thử E990: mốc từ làm tròn ms (31.833) < mốc cảnh 31.833333 → chữ đầu cảnh sau lọt vào lời cảnh trước trên ảnh ghép
     import timeline as TLM  # noqa: PLC0415
     tl = {'segs': {'a': {'words': [{'w': 'geben.', 's': 29.72}]}, 'b': {'words': [{'w': 'Steve', 's': 31.833}, {'w': 'Bales', 's': 32.373}]}}}
