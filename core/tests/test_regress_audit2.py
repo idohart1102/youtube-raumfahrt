@@ -238,6 +238,21 @@ def run(scr):
          any('"cards"' in x for x in hit) and clean == []
          and 'undef_names.check()' in (HERE.parent / 'scripts' / 'doctor.py').read_text(encoding='utf-8'), f'{hit} {clean}')
 
+    # chạy thử E990: mảnh chia đều của cảnh gốc dài (split) không phải điểm cắt; điểm cắt thật vẫn chặn
+    import shots
+    db = {'F03@0.0': {'src': 'F03', 'start': 0.0, 'end': 7.9, 'split': True, 'vat': 'a'},
+          'F03@7.9': {'src': 'F03', 'start': 7.9, 'end': 15.8, 'split': True, 'vat': 'b'},
+          'F05@0.0': {'src': 'F05', 'start': 0.0, 'end': 5.2, 'split': False, 'vat': 'c'},
+          'F05@5.2': {'src': 'F05', 'start': 5.2, 'end': 10.8, 'split': False, 'vat': 'd'},
+          'F06@0.0': {'src': 'F06', 'start': 0.0, 'end': 6.0, 'split': True, 'group': 'F06@0.0', 'vat': 'e'},
+          'F06@6.0': {'src': 'F06', 'start': 6.0, 'end': 12.0, 'split': True, 'group': 'F06@6.0', 'vat': 'f'},
+          'F07@0.0': {'src': 'F07', 'start': 0.0, 'end': 7.9, 'split': True, 'vat': 'g'},
+          'F07@7.9': {'src': 'F07', 'start': 7.9, 'end': 15.8, 'split': True}}
+    r = [shots.within(db, 'F03', 5.0, 11.0), shots.within(db, 'F05', 3.0, 8.0), shots.within(db, 'F06', 4.0, 8.0),
+         shots.within(db, 'F07', 5.0, 9.0), shots.within(db, 'F05', 0.5, 5.0)]
+    case('E990 danh mục cảnh: vắt mảnh chia đều của cùng cảnh gốc thì được; điểm cắt thật, khác nhóm, mảnh chưa mô tả thì không',
+         r == ['F03@0.0', None, None, None, 'F05@0.0'], str(r))
+
     # sổ lỗi 59: ngoại lệ do MrBeast quyết ghi đúng người quyết và chép nguyên kết luận cổng
     (ep / 'qa').mkdir(exist_ok=True)
     rz.save_yaml(ep / 'status.yaml', {'step': '4e'})

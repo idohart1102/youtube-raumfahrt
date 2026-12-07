@@ -54,7 +54,8 @@ def cmd_detect(ep, a):
                 ss, ee = round(s + k * step, 2), round(s + (k + 1) * step, 2)
                 sid = f'{a.src}@{ss:.1f}'
                 if sid not in db:
-                    db[sid] = {'src': a.src, 'start': ss, 'end': ee, 'split': parts > 1, 'short': ee - ss < rz.CFG['pace']['short_lt']}
+                    db[sid] = {'src': a.src, 'start': ss, 'end': ee, 'split': parts > 1, 'short': ee - ss < rz.CFG['pace']['short_lt'],
+                               **({'group': f'{a.src}@{s:.1f}'} if parts > 1 else {})}
                     n += 1
         print(f'{a.src} {rg}: {n} cảnh mới')
     rz.save_json(ep / 'qa' / 'shots.json', db)
@@ -117,10 +118,37 @@ def cmd_report(ep, a):
     print(ep / 'qa' / 'shots.md')
 
 
+def _same_shot(a, b) -> bool:
+    """Hai mảnh liền nhau của CÙNG một cảnh gốc dài bị chia đều theo MAXLEN (không phải điểm cắt thật). Bản ghi mới có 'group';
+    danh mục cũ thì suy: cả hai split, liền mốc, cùng độ dài mảnh (chia đều)."""
+    if not (a.get('split') and b.get('split')) or abs(a['end'] - b['start']) > 0.02:
+        return False
+    if a.get('group') or b.get('group'):
+        return a.get('group') == b.get('group')
+    return abs((a['end'] - a['start']) - (b['end'] - b['start'])) <= 0.03
+
+
 def within(db, src, t0, t1, tol=0.25):
-    """Mã cảnh danh mục chứa trọn đoạn [t0, t1] của nguồn src (đã mô tả), hoặc None."""
+    """Mã cảnh danh mục chứa trọn đoạn [t0, t1] của nguồn src (đã mô tả), hoặc None.
+    Chạy thử E990 (audit trước E006): cảnh gốc dài bị chia mảnh ~8 s chỉ để mô tả; mép mảnh không phải điểm cắt của phim, nên đoạn
+    vắt qua các mảnh liền nhau của cùng cảnh gốc (mảnh nào cũng đã mô tả) vẫn tính là nằm trọn một cảnh (trả mã mảnh đầu)."""
     for k, v in db.items():
         if v['src'] == src and 'vat' in v and v['start'] - tol <= t0 and t1 <= v['end'] + tol:
+            return k
+    seq = sorted((v['start'], k) for k, v in db.items() if v['src'] == src)
+    for i, (st, k) in enumerate(seq):
+        v = db[k]
+        if not (v['start'] - tol <= t0 < v['end']) or 'vat' not in v:
+            continue
+        cur = v
+        for _, k2 in seq[i + 1:]:
+            if t1 <= cur['end'] + tol:
+                return k
+            nxt = db[k2]
+            if 'vat' not in nxt or not _same_shot(cur, nxt):
+                break
+            cur = nxt
+        if t1 <= cur['end'] + tol:
             return k
     return None
 
