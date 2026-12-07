@@ -1,0 +1,136 @@
+steps:
+  kich-ban:
+    tu: '15:18'
+    den: '23:34'
+    phut: 496
+    luot: 32
+    truot: 8
+  thu-ten-giong:
+    tu: '19:40'
+    den: '23:38'
+    phut: 238
+    luot: 12
+    truot: 1
+  ke-hoach-canh-anh-ghep:
+    tu: '20:10'
+    den: '13:43'
+    phut: 1054
+    luot: 111
+    truot: 59
+  thumbnail-metadata:
+    tu: '18:11'
+    den: '19:09'
+    phut: 1498
+    luot: 40
+    truot: 8
+  cham-chuong:
+    tu: '21:38'
+    den: '10:30'
+    phut: 772
+    luot: 32
+    truot: 22
+  ban-cuoi-chot:
+    tu: '18:13'
+    den: '19:10'
+    phut: 1497
+    luot: 20
+    truot: 5
+gates:
+  promise:
+    luot: 3
+    truot: 0
+  script-machine:
+    luot: 18
+    truot: 5
+  facts:
+    luot: 5
+    truot: 2
+  script:
+    luot: 6
+    truot: 1
+  meta:
+    luot: 13
+    truot: 2
+  thumbnail-gpt:
+    luot: 8
+    truot: 1
+  package:
+    luot: 7
+    truot: 1
+  thumbnail:
+    luot: 9
+    truot: 1
+  thumbnail-vidiq:
+    luot: 10
+    truot: 4
+  voice-machine:
+    luot: 7
+    truot: 0
+  voice:
+    luot: 4
+    truot: 1
+  plan-lint:
+    luot: 86
+    truot: 37
+  sheet-run:
+    luot: 24
+    truot: 22
+  lexicon:
+    luot: 1
+    truot: 0
+  audio-master:
+    luot: 3
+    truot: 0
+  chapter:
+    luot: 32
+    truot: 22
+  render-check:
+    luot: 5
+    truot: 3
+  final:
+    luot: 3
+    truot: 1
+  vs-reference:
+    luot: 2
+    truot: 0
+  asset:
+    luot: 1
+    truot: 0
+chuong:
+  so_chuong: 8
+  luot: 32
+  truot_luot_dau: 8
+  nhieu_nhat: ch03
+tong_phut: 584
+da_giao_kho: true
+dung:
+  go_co: 18
+  ap_bang: 3
+  cho_nguoi: 5
+  phut_cho: 40
+  ngoai_le_sep: 3
+lam_that_phut: 534
+cho_phut: 1621
+dung_luong:
+  tts_ky_tu: 3577
+  tts_ky_tu_kich_ban: 13478
+  tts_gap: 0.27
+  gemini_luot: 74
+  gemini_phut: 279
+  neon_high_luot: 48
+  gpt_ban_ghi: 177
+  vidiq_luot: 10
+  anh_ai: 0
+tien_usd:
+  tts: 0.36
+  gemini: 22.2
+  gpt: 8.85
+  anh_ai: 0.0
+  vidiq: 1.0
+  tong_da_biet_gia: 32.41
+token_claude:
+  luot: 702
+  doc_ngu_canh: 357171328
+  ghi_ngu_canh: 2187016
+  dau_ra: 627970
+

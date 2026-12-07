@@ -1,0 +1,128 @@
+steps:
+  kich-ban:
+    tu: 02:09
+    den: '18:08'
+    phut: 959
+    luot: 26
+    truot: 5
+  thu-ten-giong:
+    tu: 03:37
+    den: '18:03'
+    phut: 867
+    luot: 31
+    truot: 6
+  ke-hoach-canh-anh-ghep:
+    tu: 03:30
+    den: '17:47'
+    phut: 857
+    luot: 73
+    truot: 27
+  thumbnail-metadata:
+    tu: 08:27
+    den: '18:12'
+    phut: 584
+    luot: 17
+    truot: 5
+  cham-chuong:
+    tu: 09:13
+    den: '17:54'
+    phut: 522
+    luot: 46
+    truot: 37
+  ban-cuoi-chot:
+    tu: 08:27
+    den: '18:57'
+    phut: 630
+    luot: 12
+    truot: 3
+gates:
+  promise:
+    luot: 2
+    truot: 0
+  script-machine:
+    luot: 10
+    truot: 2
+  facts:
+    luot: 6
+    truot: 0
+  script:
+    luot: 8
+    truot: 3
+  asset:
+    luot: 6
+    truot: 4
+  voice-machine:
+    luot: 20
+    truot: 0
+  voice:
+    luot: 11
+    truot: 6
+  plan-lint:
+    luot: 43
+    truot: 11
+  audio-master:
+    luot: 7
+    truot: 0
+  meta:
+    luot: 8
+    truot: 2
+  sheet-run:
+    luot: 24
+    truot: 12
+  thumbnail-gpt:
+    luot: 3
+    truot: 0
+  thumbnail:
+    luot: 3
+    truot: 1
+  thumbnail-vidiq:
+    luot: 3
+    truot: 2
+  chapter:
+    luot: 46
+    truot: 37
+  package:
+    luot: 2
+    truot: 1
+  render-check:
+    luot: 1
+    truot: 0
+  final:
+    luot: 1
+    truot: 1
+  vs-reference:
+    luot: 1
+    truot: 1
+chuong:
+  so_chuong: 10
+  luot: 46
+  truot_luot_dau: 10
+  nhieu_nhat: ch08
+tong_phut: 1045
+da_giao_kho: true
+dung:
+  go_co: 28
+  ap_bang: 0
+  cho_nguoi: 5
+  phut_cho: 342
+  ngoai_le_sep: 2
+lam_that_phut: 551
+cho_phut: 1256
+dung_luong:
+  tts_ky_tu: 33772
+  tts_ky_tu_kich_ban: 13674
+  tts_gap: 2.47
+  gemini_luot: 82
+  gemini_phut: 306
+  neon_high_luot: 67
+  gpt_ban_ghi: 122
+  vidiq_luot: 3
+  anh_ai: 4
+tien_usd:
+  tts: 3.38
+  gemini: 24.6
+  gpt: 6.1
+  anh_ai: 0.4
+  vidiq: 0.3
+  tong_da_biet_gia: 34.78
+
