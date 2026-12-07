@@ -45,12 +45,14 @@ Bild- und Tonmaterial
 - NASA: Film HQ-194 „The Eagle Has Landed: The Flight of Apollo 11“ (U.S. National Archives, gemeinfrei)
 - NASA: Apollo 11 Historical Footage B-Roll (1994), Apollo Mission Control B-Roll (JSC 2019, nur Aufnahmen von 1969) und „Apollo Digest Series: Mission Control“ (gemeinfrei)
 - NASA: Apollo 11 Mission Audio, Tag 5 (Funkverkehr der Landung, Internet Archive, gemeinfrei)
-- NASA-Fotos aus Houston und von der Mission Apollo 11, darunter S69-39593, S69-39815, S69-39817, S69-39601, S69-31739, AS11-37-5437, AS11-37-5458, AS11-37-5528, AS11-36-5337, AS11-44-6581, AS11-44-6634 (gemeinfrei, teils freigestellt und bearbeitet)
-- NASA: Simulator-Fotos der Apollo-11-Besatzung (Juni 1969), DSKY-Fotos, LM-1 am Startplatz (1967), Konfigurationszeichnung der Mondfähre (MSFC) (gemeinfrei, teils bearbeitet)
+- NASA-Fotos aus Houston und von der Mission Apollo 11, darunter S69-39593, S69-39815, S69-39817, S69-39601, AS11-37-5437, AS11-37-5458, AS11-37-5528, AS11-36-5337, AS11-44-6581, AS11-44-6634 (gemeinfrei, teils freigestellt und bearbeitet)
+- NASA: Simulator-Fotos der Apollo-11-Besatzung (Juni 1969), DSKY-Fotos, LM-1 im Manned Spacecraft Operations Building des Kennedy Space Center (S67-50927, November 1967), Konfigurationszeichnung der Mondfähre (MSFC) (gemeinfrei, teils bearbeitet)
 - NASA/GSFC/Arizona State University: LRO-Aufnahme der Landestelle und des West Crater (2009, gemeinfrei, bearbeitet: Beschriftungen entfernt)
 - Foto Steve Bales, August 1969 (NASA, über Wikimedia Commons, CC0); Foto Jack Garman (NASA, über Wikimedia Commons, gemeinfrei); Foto Gene Kranz (NASA, 1965, gemeinfrei)
 - Speichermodul des Apollo-Bordcomputers (Wikimedia Commons, gemeinfrei, bearbeitet)
 - Leere Papierseite: Internet Archive Book Images über Flickr Commons (keine bekannten Urheberrechtsbeschränkungen, bearbeitet)
+- Foto Margaret Hamilton mit den Programmlisten der Apollo-Software (Draper Laboratory/MIT, 1969, über Wikimedia Commons, gemeinfrei)
+- Illustrationen eines Tonbandgeräts, eines Simulatorraums, eines Schreibtischs und einer Herzschlagkurve: mit KI erstellt (stilisiert, keine historischen Aufnahmen)
 - Grafiken (Zeitleisten, Speicherfächer, 800-Hertz-Takt, Treibstoffanzeige): eigene Darstellung
 - Musik: YouTube Audio Library
 
@@ -60,7 +62,7 @@ Zitate
 - „Stop, wait, go.“ – sinngemäß nach Richard Nixon, 13. August 1969
 
 Transparenz
-Die Erzählstimme in diesem Video ist synthetisch erzeugt.
+Die Erzählstimme in diesem Video ist synthetisch erzeugt. Einige Illustrationen (Tonbandgerät, Simulatorraum, Schreibtisch, Herzschlagkurve) wurden mit KI erstellt und sind keine historischen Aufnahmen. Archivaufnahmen und Tondokumente stammen aus den oben genannten Originalquellen.
 
 [KANAL]
 
@@ -79,3 +81,6 @@ Từ khóa chính theo luật mô tả 2026-12-06. Nguồn: vidIQ keyword_resear
 ```
 Apollo 11, Mondlandung, NASA, Mondlandung 1969, 1202 Alarm, Steve Bales, Jack Garman, Neil Armstrong, Buzz Aldrin, Mission Control, Houston, Eagle, Gene Kranz, Charlie Duke, Programmalarm, Apollo Guidance Computer, Raumfahrtgeschichte, Raumfahrt Doku
 ```
+
+## Ghi chú khi đăng
+- Ô nhãn nội dung AI của YouTube ("Veränderte oder synthetische Inhalte"): tập có 4 minh họa KI cách điệu (máy băng, phòng mô phỏng, bàn làm việc, đường nhịp tim; không người thật, không giả sự kiện thật) và giọng kể tổng hợp không mạo danh người thật. Mặc định đề xuất: tick, nhất quán với dòng Transparenz.

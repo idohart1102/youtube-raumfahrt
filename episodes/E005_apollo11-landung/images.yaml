@@ -1,80 +1,288 @@
-# Ảnh AI của tập (chỉ khi không có tư liệu thật; nằm trong phần tối đa khoảng 25% không phải tư liệu thật; ưu tiên minh họa 4 cách trước ảnh AI trông như thật).
-# kind: photoreal (trông như ảnh thật; từ E002 không nhãn trên hình, ghi ở mô tả và bật ô nhãn YouTube) | illustration (minh họa) | sabaan (vật thể đất sét, nền trong suốt)
-# refs: ảnh thật hoặc tài liệu để bám (bắt buộc với photoreal, Sếp chốt 2026-12-04); facts: dòng trong facts.md làm căn cứ.
-# year: năm của cảnh. Không dựng gương mặt nhận diện được của người thật; không dùng cho khoảnh khắc có người chết.
-# ai01:
-#   kind: photoreal
-#   prompt: "..."
-#   refs: [media/ref/as13-62-8929.jpg]
-#   facts: [F12]
-#   year: 1970
-#   size: 1536x1024
-# Lớp ảnh thật tách khung (minh họa cách b, sơ đồ chuỗi quyết định). Không vẽ lại bằng AI; chỉ cắt khung, chuyển xám, viền mờ.
-cut-garman: {file: media/img/cut-garman.png, kind: illustration, method: b, src: I08, license: "Public Domain (NASA)", note: "tách chủ thể (Apple Vision) từ ảnh Garman nhận giải, xám, hạt chung", edit: "2026-12-07 QC vòng 3: mép mờ dần ở đáy/cạnh cụt, làm mềm mép alpha; Bales nén vùng cháy sáng (bearbeitet)", origin: real_cutout}
-cut-bales: {file: media/img/cut-bales.png, kind: illustration, method: b, src: I07, license: "CC0", note: "tách chủ thể (Apple Vision) từ ảnh Bales 08/1969, xám, hạt chung", edit: "2026-12-07 QC vòng 3: mép mờ dần ở đáy/cạnh cụt, làm mềm mép alpha; Bales nén vùng cháy sáng (bearbeitet)", origin: real_cutout}
-cut-kranz: {file: media/img/cut-kranz.png, kind: illustration, method: b, src: I12, license: "Public Domain (NASA)", note: "tách chủ thể (Apple Vision), Kranz tại bàn 1965, xám, hạt chung", edit: "2026-12-07 QC vòng 3: mép mờ dần ở đáy/cạnh cụt, làm mềm mép alpha; Bales nén vùng cháy sáng (bearbeitet)", origin: real_cutout}
-cut-duke: {file: media/img/cut-duke.png, kind: illustration, method: b, src: I17, license: "Public Domain (NASA S69-39601)", note: "tách chủ thể (Apple Vision), Duke tại bàn CAPCOM 20/07/1969, xám, hạt chung", edit: "2026-12-07 QC vòng 3: mép mờ dần ở đáy/cạnh cụt, làm mềm mép alpha; Bales nén vùng cháy sáng (bearbeitet)", origin: real_cutout}
-# Asset sa bàn theo luật Sếp chốt 2026-12-06: ảnh thật tách chủ thể, PNG nền trong suốt; một lớp màu và hạt chung (sắc lạnh 0.92/0.97/1.04, hạt sigma 6, seed 1969).
-sab-eagle: {file: media/img/sab-eagle.png, kind: sabaan, method: b, src: I15, license: "Public Domain (NASA AS11-44-6581)", year: 1969, note: "Eagle trong cấu hình hạ cánh 20/07/1969, tách chủ thể (Apple Vision), bearbeitet", origin: real_cutout}
-sab-terrain-anflug: {file: media/img/sab-terrain-anflug.png, kind: sabaan, method: b, src: I05, license: "Public Domain (NASA AS11-37-5437)", year: 1969, note: "địa hình tiếp cận bãi đáp 2, cắt bỏ khung cửa sổ LM, xám, hạt chung, bearbeitet", origin: real_cutout}
-sab-terrain-lro: {file: media/img/sab-terrain-lro.png, kind: sabaan, method: b, src: I10, license: "Public Domain (NASA/GSFC/Arizona State University, LRO)", year: 2009, note: "bãi đáp Apollo 11 và West Crater nhìn từ LRO 2009; xóa chữ in sẵn bằng inpaint, xám, hạt chung, bearbeitet", origin: real_cutout}
-sab-dsky: {file: media/img/sab-dsky.png, kind: sabaan, method: b, src: I13, license: "Public Domain (NASA DVIDS 683588)", year: 1972, note: "DSKY Block II (máy bay thử F-8), cùng loại với bộ trên Eagle; tách chủ thể, bearbeitet; đèn PROG do Remotion", origin: real_cutout}
-sab-kernspeicher: {file: media/img/sab-kernspeicher.png, kind: sabaan, method: b, src: I31, license: "Public Domain (Commons File:Agc_rope.jpg)", year: 1966, note: "mô-đun bộ nhớ lõi từ của AGC; tách chủ thể, bearbeitet", origin: real_cutout}
-sab-lm-zeichnung: {file: media/img/sab-lm-zeichnung.png, kind: sabaan, method: b, src: I32, license: "Public Domain (NASA MSFC 0101207)", year: 1967, note: "hình LM trong sơ đồ cấu hình NASA MSFC; cắt, tách chủ thể, xám, bearbeitet", origin: real_cutout}
-sab-papier: {file: media/img/sab-papier.png, kind: sabaan, method: b, src: I34, license: "No known copyright restrictions (Flickr Commons)", year: 1900, note: "trang giấy trơn làm nền thẻ minh họa; không phải tài liệu của Garman", origin: real_cutout}
-sab-mocr: {file: media/img/sab-mocr.png, kind: sabaan, method: b, src: I30, license: "Public Domain (NASA S69-39815)", year: 1969, note: "MOCR 20/07/1969, cắt phần dưới (dãy bàn, bỏ màn chiếu), nền cho nhãn FLIGHT · GUIDO · CAPCOM", origin: real_cutout}
-sab-erde: {file: media/img/sab-erde.png, kind: sabaan, method: b, src: I36, license: "Public Domain (NASA AS11-36-5337)", year: 1969, note: "Trái Đất do tổ bay Apollo 11 chụp 16/07/1969, tách nền (Apple Vision), bearbeitet", origin: real_cutout}
-sab-papier-notiz: {file: media/img/sab-papier-notiz.png, kind: sabaan, method: b, src: I34, license: "No known copyright restrictions (Flickr Commons)", year: 1900, note: "trang giấy trơn thêm nét bút mờ không đọc được (vẽ máy, không có chữ), minh họa tờ viết tay; không phải tài liệu của Garman (MrBeast chọn 2026-12-06)", origin: real_cutout}
-sab-papier-notiz-weich: {file: media/img/sab-papier-notiz-weich.png, kind: sabaan, method: b, src: I34, license: "No known copyright restrictions (Flickr Commons)", year: 1900, note: "bản làm mềm (mờ nhẹ) của sab-papier-notiz, để nét bút mờ không lộ nét vẽ máy (QC ch00 vòng 3, 2026-12-07); không có chữ, không phải tài liệu của Garman; bearbeitet", origin: real_cutout}
-sab-terrain-stil: {file: media/img/sab-terrain-stil.png, kind: sabaan, method: b, src: I05, license: "Public Domain (NASA AS11-37-5437)", year: 1969, note: "nét viền (Canny) của địa hình I05, cách điệu rõ là minh họa, bearbeitet", origin: real_cutout}
-sab-erde-stil: {file: media/img/sab-erde-stil.png, kind: sabaan, method: b, src: I36, license: "Public Domain (NASA AS11-36-5337)", year: 1969, note: "Trái Đất tách nền, posterize 4 mức, cách điệu, bearbeitet", origin: real_cutout}
-sab-mocr-stil: {file: media/img/sab-mocr-stil.png, kind: sabaan, method: b, src: I30, license: "Public Domain (NASA S69-39815)", year: 1969, origin: real_cutout, note: "nét viền (Canny) của MOCR I30, cách điệu rõ là minh họa, bearbeitet"}
-sab-lmdsky: {file: media/img/sab-lmdsky.png, kind: sabaan, method: b, src: I16, license: "Public Domain (NASA; Commons File:LM_guidance_computer_control_panel.jpg)", year: 1969, edit: "2026-12-07 QC vòng 3: xóa hết mũi tên/khung chú thích ngoài, tô kín ô số in sẵn (bearbeitet)", origin: real_cutout, note: "sơ đồ DSKY phiên bản LM của NASA (bảng đèn có ALT/VEL), cắt bỏ mũi tên chú thích; đèn PROG và nhãn do Remotion"}
-cut-bales-b: {file: media/img/cut-bales-b.png, kind: illustration, method: b, src: I07, license: "CC0", note: "bán thân từ cut-bales (Apple Vision), mép oval mềm, không còn tay/ghế cụt; QC vòng 4 (2026-12-07); bearbeitet", origin: real_cutout}
-cut-kranz-b: {file: media/img/cut-kranz-b.png, kind: illustration, method: b, src: I12, license: "Public Domain (NASA)", note: "bán thân từ cut-kranz (Apple Vision), mép oval mềm, không còn tay/ghế cụt; QC vòng 4 (2026-12-07); bearbeitet", origin: real_cutout}
-cut-duke-b: {file: media/img/cut-duke-b.png, kind: illustration, method: b, src: I17, license: "Public Domain (NASA S69-39601)", note: "bán thân từ cut-duke (Apple Vision), mép oval mềm, không còn tay/ghế cụt; QC vòng 4 (2026-12-07); bearbeitet", origin: real_cutout}
-cut-garman-b: {file: media/img/cut-garman-b.png, kind: illustration, method: b, src: I08, license: "Public Domain (NASA)", note: "bán thân từ cut-garman (Apple Vision), mép oval mềm, không còn tay/ghế cụt; QC vòng 4 (2026-12-07); bearbeitet", origin: real_cutout}
-sab-papier-notiz-weich2: {file: media/img/sab-papier-notiz-weich2.png, kind: sabaan, method: b, src: I34, license: "No known copyright restrictions (Flickr Commons)", year: 1900, note: "bản mềm hơn của sab-papier-notiz (mờ 4,5 px) cho cảnh kết ch03, nét bút không đọc được, không lộ nét máy (QC vòng 4, 2026-12-07); bearbeitet", origin: real_cutout}
-# --- 9router (Sếp chốt 2026-12-07, MrBeast quyết áp E005 cho cảnh chưa đạt): nền/vật chung chung, không vật có tên, không người nhận diện được
+cut-garman:
+  file: media/img/cut-garman.png
+  kind: illustration
+  method: b
+  src: I08
+  license: Public Domain (NASA)
+  note: tách chủ thể (Apple Vision) từ ảnh Garman nhận giải, xám, hạt chung
+  edit: '2026-12-07 QC vòng 3: mép mờ dần ở đáy/cạnh cụt, làm mềm mép alpha; Bales nén vùng cháy sáng (bearbeitet)'
+  origin: real_cutout
+cut-bales:
+  file: media/img/cut-bales.png
+  kind: illustration
+  method: b
+  src: I07
+  license: CC0
+  note: tách chủ thể (Apple Vision) từ ảnh Bales 08/1969, xám, hạt chung
+  edit: '2026-12-07 QC vòng 3: mép mờ dần ở đáy/cạnh cụt, làm mềm mép alpha; Bales nén vùng cháy sáng (bearbeitet)'
+  origin: real_cutout
+cut-kranz:
+  file: media/img/cut-kranz.png
+  kind: illustration
+  method: b
+  src: I12
+  license: Public Domain (NASA)
+  note: tách chủ thể (Apple Vision), Kranz tại bàn 1965, xám, hạt chung
+  edit: '2026-12-07 QC vòng 3: mép mờ dần ở đáy/cạnh cụt, làm mềm mép alpha; Bales nén vùng cháy sáng (bearbeitet)'
+  origin: real_cutout
+cut-duke:
+  file: media/img/cut-duke.png
+  kind: illustration
+  method: b
+  src: I17
+  license: Public Domain (NASA S69-39601)
+  note: tách chủ thể (Apple Vision), Duke tại bàn CAPCOM 20/07/1969, xám, hạt chung
+  edit: '2026-12-07 QC vòng 3: mép mờ dần ở đáy/cạnh cụt, làm mềm mép alpha; Bales nén vùng cháy sáng (bearbeitet)'
+  origin: real_cutout
+sab-eagle:
+  file: media/img/sab-eagle.png
+  kind: sabaan
+  method: b
+  src: I15
+  license: Public Domain (NASA AS11-44-6581)
+  year: 1969
+  note: Eagle trong cấu hình hạ cánh 20/07/1969, tách chủ thể (Apple Vision), bearbeitet
+  origin: real_cutout
+sab-terrain-anflug:
+  file: media/img/sab-terrain-anflug.png
+  kind: sabaan
+  method: b
+  src: I05
+  license: Public Domain (NASA AS11-37-5437)
+  year: 1969
+  note: địa hình tiếp cận bãi đáp 2, cắt bỏ khung cửa sổ LM, xám, hạt chung, bearbeitet
+  origin: real_cutout
+sab-terrain-lro:
+  file: media/img/sab-terrain-lro.png
+  kind: sabaan
+  method: b
+  src: I10
+  license: Public Domain (NASA/GSFC/Arizona State University, LRO)
+  year: 2009
+  note: bãi đáp Apollo 11 và West Crater nhìn từ LRO 2009; xóa chữ in sẵn bằng inpaint, xám, hạt chung, bearbeitet
+  origin: real_cutout
+sab-dsky:
+  file: media/img/sab-dsky.png
+  kind: sabaan
+  method: b
+  src: I13
+  license: Public Domain (NASA DVIDS 683588)
+  year: 1972
+  note: DSKY Block II (máy bay thử F-8), cùng loại với bộ trên Eagle; tách chủ thể, bearbeitet; đèn PROG do Remotion
+  origin: real_cutout
+sab-kernspeicher:
+  file: media/img/sab-kernspeicher.png
+  kind: sabaan
+  method: b
+  src: I31
+  license: Public Domain (Commons File:Agc_rope.jpg)
+  year: 1966
+  note: mô-đun bộ nhớ lõi từ của AGC; tách chủ thể, bearbeitet
+  origin: real_cutout
+sab-lm-zeichnung:
+  file: media/img/sab-lm-zeichnung.png
+  kind: sabaan
+  method: b
+  src: I32
+  license: Public Domain (NASA MSFC 0101207)
+  year: 1967
+  note: hình LM trong sơ đồ cấu hình NASA MSFC; cắt, tách chủ thể, xám, bearbeitet
+  origin: real_cutout
+sab-papier:
+  file: media/img/sab-papier.png
+  kind: sabaan
+  method: b
+  src: I34
+  license: No known copyright restrictions (Flickr Commons)
+  year: 1900
+  note: trang giấy trơn làm nền thẻ minh họa; không phải tài liệu của Garman
+  origin: real_cutout
+sab-mocr:
+  file: media/img/sab-mocr.png
+  kind: sabaan
+  method: b
+  src: I30
+  license: Public Domain (NASA S69-39815)
+  year: 1969
+  note: MOCR 20/07/1969, cắt phần dưới (dãy bàn, bỏ màn chiếu), nền cho nhãn FLIGHT · GUIDO · CAPCOM
+  origin: real_cutout
+sab-erde:
+  file: media/img/sab-erde.png
+  kind: sabaan
+  method: b
+  src: I36
+  license: Public Domain (NASA AS11-36-5337)
+  year: 1969
+  note: Trái Đất do tổ bay Apollo 11 chụp 16/07/1969, tách nền (Apple Vision), bearbeitet
+  origin: real_cutout
+sab-papier-notiz:
+  file: media/img/sab-papier-notiz.png
+  kind: sabaan
+  method: b
+  src: I34
+  license: No known copyright restrictions (Flickr Commons)
+  year: 1900
+  note: trang giấy trơn thêm nét bút mờ không đọc được (vẽ máy, không có chữ), minh họa tờ viết tay; không phải tài liệu của
+    Garman (MrBeast chọn 2026-12-06)
+  origin: real_cutout
+sab-papier-notiz-weich:
+  file: media/img/sab-papier-notiz-weich.png
+  kind: sabaan
+  method: b
+  src: I34
+  license: No known copyright restrictions (Flickr Commons)
+  year: 1900
+  note: bản làm mềm (mờ nhẹ) của sab-papier-notiz, để nét bút mờ không lộ nét vẽ máy (QC ch00 vòng 3, 2026-12-07); không có
+    chữ, không phải tài liệu của Garman; bearbeitet
+  origin: real_cutout
+sab-terrain-stil:
+  file: media/img/sab-terrain-stil.png
+  kind: sabaan
+  method: b
+  src: I05
+  license: Public Domain (NASA AS11-37-5437)
+  year: 1969
+  note: nét viền (Canny) của địa hình I05, cách điệu rõ là minh họa, bearbeitet
+  origin: real_cutout
+sab-erde-stil:
+  file: media/img/sab-erde-stil.png
+  kind: sabaan
+  method: b
+  src: I36
+  license: Public Domain (NASA AS11-36-5337)
+  year: 1969
+  note: Trái Đất tách nền, posterize 4 mức, cách điệu, bearbeitet
+  origin: real_cutout
+sab-mocr-stil:
+  file: media/img/sab-mocr-stil.png
+  kind: sabaan
+  method: b
+  src: I30
+  license: Public Domain (NASA S69-39815)
+  year: 1969
+  origin: real_cutout
+  note: nét viền (Canny) của MOCR I30, cách điệu rõ là minh họa, bearbeitet
+sab-lmdsky:
+  file: media/img/sab-lmdsky.png
+  kind: sabaan
+  method: b
+  src: I16
+  license: Public Domain (NASA; Commons File:LM_guidance_computer_control_panel.jpg)
+  year: 1969
+  edit: '2026-12-07 QC vòng 3: xóa hết mũi tên/khung chú thích ngoài, tô kín ô số in sẵn (bearbeitet)'
+  origin: real_cutout
+  note: sơ đồ DSKY phiên bản LM của NASA (bảng đèn có ALT/VEL), cắt bỏ mũi tên chú thích; đèn PROG và nhãn do Remotion
+cut-bales-b:
+  file: media/img/cut-bales-b.png
+  kind: illustration
+  method: b
+  src: I07
+  license: CC0
+  note: bán thân từ cut-bales (Apple Vision), mép oval mềm, không còn tay/ghế cụt; QC vòng 4 (2026-12-07); bearbeitet
+  origin: real_cutout
+cut-kranz-b:
+  file: media/img/cut-kranz-b.png
+  kind: illustration
+  method: b
+  src: I12
+  license: Public Domain (NASA)
+  note: bán thân từ cut-kranz (Apple Vision), mép oval mềm, không còn tay/ghế cụt; QC vòng 4 (2026-12-07); bearbeitet
+  origin: real_cutout
+cut-duke-b:
+  file: media/img/cut-duke-b.png
+  kind: illustration
+  method: b
+  src: I17
+  license: Public Domain (NASA S69-39601)
+  note: bán thân từ cut-duke (Apple Vision), mép oval mềm, không còn tay/ghế cụt; QC vòng 4 (2026-12-07); bearbeitet
+  origin: real_cutout
+cut-garman-b:
+  file: media/img/cut-garman-b.png
+  kind: illustration
+  method: b
+  src: I08
+  license: Public Domain (NASA)
+  note: bán thân từ cut-garman (Apple Vision), mép oval mềm, không còn tay/ghế cụt; QC vòng 4 (2026-12-07); bearbeitet
+  origin: real_cutout
+sab-papier-notiz-weich2:
+  file: media/img/sab-papier-notiz-weich2.png
+  kind: sabaan
+  method: b
+  src: I34
+  license: No known copyright restrictions (Flickr Commons)
+  year: 1900
+  note: bản mềm hơn của sab-papier-notiz (mờ 4,5 px) cho cảnh kết ch03, nét bút không đọc được, không lộ nét máy (QC vòng
+    4, 2026-12-07); bearbeitet
+  origin: real_cutout
 ai-bankett:
   kind: illustration
-  prompt: "Wide interior view of an elegant late-1960s hotel ballroom prepared for a formal state dinner: long banquet tables with white tablecloths, place settings, small candles, flower arrangements, crystal chandeliers, warm low light. No people at all. Calm, documentary mood."
+  prompt: 'Wide interior view of an elegant late-1960s hotel ballroom prepared for a formal state dinner: long banquet tables
+    with white tablecloths, place settings, small candles, flower arrangements, crystal chandeliers, warm low light. No people
+    at all. Calm, documentary mood.'
   year: 1969
   size: 1536x1024
+  origin: ai
+  model: 9router cx/gpt-image-2.6-sunburst
 ai-tonband:
   kind: sabaan
-  prompt: "A late-1960s professional reel-to-reel tape recorder with two large tape reels on top, a few knobs and VU meters on the front panel, seen in three-quarter view."
+  prompt: A late-1960s professional reel-to-reel tape recorder with two large tape reels on top, a few knobs and VU meters
+    on the front panel, seen in three-quarter view.
   year: 1969
+  origin: ai
+  model: 9router cx/gpt-image-2.6-sunburst
 ai-simraum:
   kind: illustration
-  prompt: "Interior of a 1960s spaceflight simulation control room: rows of grey consoles with small round CRT screens, push buttons and headsets lying on the desks, a large glass window to a dark training hall. Empty, nobody in the room, dim cool light."
+  prompt: 'Interior of a 1960s spaceflight simulation control room: rows of grey consoles with small round CRT screens, push
+    buttons and headsets lying on the desks, a large glass window to a dark training hall. Empty, nobody in the room, dim
+    cool light.'
   year: 1969
   size: 1536x1024
+  origin: ai
+  model: 9router cx/gpt-image-2.6-sunburst
 ai-schreibtisch:
   kind: illustration
-  prompt: "Top-down view of a 1960s engineering office desk at night: stacks of continuous computer printout paper, ring binders, pencils, an ashtray and a metal desk lamp casting a pool of light. No people, no readable text."
+  prompt: 'Top-down view of a 1960s engineering office desk at night: stacks of continuous computer printout paper, ring binders,
+    pencils, an ashtray and a metal desk lamp casting a pool of light. No people, no readable text.'
   year: 1969
   size: 1536x1024
+  origin: ai
+  model: 9router cx/gpt-image-2.6-sunburst
 ai-ekg:
   kind: illustration
-  prompt: "Close view of a 1960s green phosphor oscilloscope screen in a console panel showing a fast regular heartbeat trace, with a few unlabeled knobs around the screen. No readable text or numbers."
+  prompt: Close view of a 1960s green phosphor oscilloscope screen in a console panel showing a fast regular heartbeat trace,
+    with a few unlabeled knobs around the screen. No readable text or numbers.
   year: 1969
   size: 1536x1024
+  origin: ai
+  model: 9router cx/gpt-image-2.6-sunburst
 ai-bankett-stil:
   kind: illustration
-  prompt: "Graphic duotone illustration (dark navy and ice blue, posterized with drawn outlines) of an empty late-1960s hotel ballroom set for a formal state dinner: long banquet tables, place settings, candles, chandeliers. No people, no text."
+  prompt: 'Graphic duotone illustration (dark navy and ice blue, posterized with drawn outlines) of an empty late-1960s hotel
+    ballroom set for a formal state dinner: long banquet tables, place settings, candles, chandeliers. No people, no text.'
   year: 1969
   size: 1536x1024
-  note: "bản cách điệu của ai-bankett (9router): giảm mảng màu + hai tông xanh của kênh + nét viền (bản hổ phách bị chê trông như ảnh), để rõ là minh họa (sheet 2026-12-07 chê trông như ảnh chụp); bearbeitet"
+  note: 'bản cách điệu của ai-bankett (9router): giảm mảng màu + hai tông xanh của kênh + nét viền (bản hổ phách bị chê trông
+    như ảnh), để rõ là minh họa (sheet 2026-12-07 chê trông như ảnh chụp); bearbeitet'
+  origin: ai
+  model: 9router cx/gpt-image-2.6-sunburst
 ai-simraum-stil:
   kind: illustration
-  prompt: "Interior of a 1960s spaceflight simulation control room: rows of grey consoles with small round CRT screens, push buttons and headsets lying on the desks, a large glass window to a dark training hall. Empty, nobody in the room, dim cool light."
+  prompt: 'Interior of a 1960s spaceflight simulation control room: rows of grey consoles with small round CRT screens, push
+    buttons and headsets lying on the desks, a large glass window to a dark training hall. Empty, nobody in the room, dim
+    cool light.'
   year: 1969
   size: 1536x1024
-  note: "bản cách điệu của ai-simraum (9router): giảm mảng màu + hai tông xanh của kênh + nét viền, để rõ là minh họa (sheet 2026-12-07 chê trông như ảnh chụp); bearbeitet"
+  note: 'bản cách điệu của ai-simraum (9router): giảm mảng màu + hai tông xanh của kênh + nét viền, để rõ là minh họa (sheet
+    2026-12-07 chê trông như ảnh chụp); bearbeitet'
+  origin: ai
+  model: 9router cx/gpt-image-2.6-sunburst
 ai-schreibtisch-stil:
   kind: illustration
-  prompt: "Top-down view of a 1960s engineering office desk at night: stacks of continuous computer printout paper, ring binders, pencils, an ashtray and a metal desk lamp casting a pool of light. No people, no readable text."
+  prompt: 'Top-down view of a 1960s engineering office desk at night: stacks of continuous computer printout paper, ring binders,
+    pencils, an ashtray and a metal desk lamp casting a pool of light. No people, no readable text.'
   year: 1969
   size: 1536x1024
-  note: "bản cách điệu của ai-schreibtisch (9router): giảm mảng màu + hai tông xanh của kênh + nét viền, để rõ là minh họa (sheet 2026-12-07 chê trông như ảnh chụp); bearbeitet"
+  note: 'bản cách điệu của ai-schreibtisch (9router): giảm mảng màu + hai tông xanh của kênh + nét viền, để rõ là minh họa
+    (sheet 2026-12-07 chê trông như ảnh chụp); bearbeitet'
+  origin: ai
+  model: 9router cx/gpt-image-2.6-sunburst

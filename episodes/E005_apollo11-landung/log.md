@@ -589,3 +589,15 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-07T14:01:22 dọn media bị loại [clip-bo] build/public/clips/s374.json (0.0 MB): cảnh s374 không còn trong kế hoạch
 - 2026-12-07T14:01:22 dọn media bị loại [clip-bo] build/public/clips/s374.mp4 (4.1 MB): cảnh s374 không còn trong kế hoạch
 - 2026-12-07T14:01:22 prune.py: đã dọn 5 file, giải phóng 0.01 GB
+- 2026-12-07T14:29:23 metadata: dòng Transparenz thêm 4 minh họa KI (9router: ai-tonband, ai-simraum-stil, ai-schreibtisch-stil, ai-ekg); nguồn ảnh thêm LM-1 S67-50927, Margaret Hamilton (Draper/MIT 1969), bỏ S69-31739 (không còn dùng); images.yaml ghi origin: ai cho mục 9router
+- 2026-12-07T14:36:42 sàn tư liệu thật riêng của tập (gemini_run.py qc-final): cả tập 55%, 6 phút đầu 55%, mỗi đoạn 6 phút sau 50% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-07 (duyệt phương án a): kho phim NASA đúng nghĩa đã hết, ưu tiên hình đúng nghĩa
+- 2026-12-07T18:11:10 gỡ cờ dừng (thêm 1 lượt cho không cổng nào): Sếp quyết 2026-12-07 (MrBeast quyết theo Sếp): gỡ lần 13 để thay 1 cảnh s167 ở ch07 theo lỗi nặng qc-final v1
+- 2026-12-07T18:13:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261207-141649/audio.mp3 (2.3 MB): bản sao gửi người chấm (qc-chapter_ch08_20261207-141649); bản gốc còn
+- 2026-12-07T18:13:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261207-141649/video.mp4 (14.8 MB): bản sao gửi người chấm (qc-chapter_ch08_20261207-141649); bản gốc còn
+- 2026-12-07T18:13:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch09_20261207-142111/audio.mp3 (1.3 MB): bản sao gửi người chấm (qc-chapter_ch09_20261207-142111); bản gốc còn
+- 2026-12-07T18:13:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch09_20261207-142111/video.mp4 (10.4 MB): bản sao gửi người chấm (qc-chapter_ch09_20261207-142111); bản gốc còn
+- 2026-12-07T18:13:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch10_20261207-142406/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch10_20261207-142406); bản gốc còn
+- 2026-12-07T18:13:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch10_20261207-142406/video.mp4 (13.7 MB): bản sao gửi người chấm (qc-chapter_ch10_20261207-142406); bản gốc còn
+- 2026-12-07T18:13:19 prune.py: đã dọn 6 file, giải phóng 0.04 GB
+
+- 2026-12-07: xoá render/final.mp4 (1,2 GB, bản ghép cũ trước khi đổi s167, sẽ ghép lại). MrBeast quyết (msg_672f66076098) vì ổ trống 18,5 GB < 20 chặn render ch07.
