@@ -606,7 +606,7 @@ Chạy script trên bản mô tả và danh sách tag, ghi kết quả vào nh�
 | 2026-12-04 | Test Apollo 13 (58 giây, 3 bản) | Sa bàn, tiếng gốc, nhạc tự hạ và tắt đúng lúc, SFX gắn cảnh | Dễ hiểu và giữ chân hơn bản chỉ có tư liệu và nhạc | Gemini so cạnh nhau: B 8,5 / A 7,0 / C 5,5; chấm riêng gần như ngang nhau | Sếp duyệt B làm mặc định (B.1-B.3) |
 
 ## H. Sổ tay đạo diễn (phụ lục, luồng v5 từ E006)
-Tầng sổ tay: không thêm luật, không nới hay siết luật nào. Mỗi dòng trỏ tới luật/mục đã có; gặp chỗ lệch thì luật thắng. Opus 5.5 (High) viết 2026-12-07 từ phiếu chấm chương lượt 1 của E002-E005; Neon Medium đối chiếu luật kênh; MrBeast duyệt. Cập nhật mỗi 5 tập. `pack.py` đưa mục này vào phiên viết kịch bản và kế hoạch cảnh (`research/model-roles-v5.md` 4.3).
+Tầng sổ tay: không thêm luật, không nới hay siết luật nào. Mỗi dòng trỏ tới luật/mục đã có; gặp chỗ lệch thì luật thắng. Opus 5.5 (High) viết 2026-12-07 từ phiếu chấm chương lượt 1 của E002-E005; Neon Medium đối chiếu luật kênh (ĐẠT 95); MrBeast duyệt 2026-12-07. Cập nhật mỗi 5 tập. `pack.py` đưa mục này vào phiên viết kịch bản và kế hoạch cảnh (`research/model-roles-v5.md` 4.3).
 
 ### H.1 Đọc gì trước khi chọn
 - Một phiên một chương: kịch bản chương kèm mốc giọng, ý đồ hình của chương (`y_do.md`), tờ ứng viên (`qa/candidates/<chương>/`), dòng lint mang nghĩa. Không mở `edl.json` cả tập, `gates.jsonl`, `log.md`, phiếu nguyên file (`research/model-roles-v5.md` 4.3, 4.5).
@@ -646,7 +646,7 @@ Tầng sổ tay: không thêm luật, không nới hay siết luật nào. Mỗi
 - Đoạn có tiếng gốc: kiểm ở `oton.yaml` rằng câu trích nghe được rõ; mốc vào/ra lệch là việc máy (`research/model-roles-v5.md` 4.4), câu trích không nghe được là việc nội dung (E005 ch07 `o05`, `o07`).
 
 ## Lịch sử sổ tay
-- 1.26 (2026-12-07): luồng v5 (Sếp chốt phân vai 2026-12-07, từ E006): thêm phụ lục H "Sổ tay đạo diễn" ở tầng sổ tay (không thêm luật): cách đọc tờ ứng viên, câu hỏi trước mỗi cảnh trỏ luật, 13 cặp đúng/sai từ phiếu chương E002-E005. Opus viết, Neon Medium đối chiếu luật, chờ MrBeast duyệt.
+- 1.26 (2026-12-07): luồng v5 (Sếp chốt phân vai 2026-12-07, từ E006): thêm phụ lục H "Sổ tay đạo diễn" ở tầng sổ tay (không thêm luật): cách đọc tờ ứng viên, câu hỏi trước mỗi cảnh trỏ luật, 13 cặp đúng/sai từ phiếu chương E002-E005. Opus viết, Neon Medium đối chiếu luật (ĐẠT 95), MrBeast duyệt 2026-12-07.
 - 1.25 (2026-12-06): Sếp chốt, mọi tập đang làm và về sau (B.1, B.5 mục 8): sàn tư liệu thật cộng cả ảnh chụp / trang tài liệu gốc đúng sự kiện có chuyển động camera; sa bàn, minh họa, ảnh 9router, thẻ chữ, ảnh đứng yên, ảnh đứng thay không cộng; video thuần in riêng.
 - 1.24 (2026-12-06): Sếp chốt, hiệu lực ngay (E003 cảnh sửa mới, E004 cảnh còn soi/sửa, E005 trở đi từ đầu; E001-E002 giữ nguyên): thêm B.5 luật dựng sa bàn / minh họa (asset PNG + Remotion lo chuyển động, thứ tự asset, 9router chỉ cho vật chung chung, kiểm mép cắt `check_cutout.py`, lớp phủ đồng bộ, thứ tự lớp nền dưới SVG, kho asset chung, "bearbeitet", sàn giữ định nghĩa core, dọn đồ bị loại).
 - 1.23 (2026-12-06): Sếp chốt, hiệu lực ngay, mọi tập từ E002 (C.1 mục 11-12, C.3): mô tả không có link nào (nguồn ghi bằng chữ: cơ quan/kho + mã hồ sơ + giấy phép); ít nhất 3 từ khóa chính (vidIQ keyword_research nếu có credit), mỗi từ khóa từ 3 lần, từ khóa chính nhất trong 150 ký tự đầu; khai ở `## Keywords` của `metadata.md`; `meta_check.py` bắt.
