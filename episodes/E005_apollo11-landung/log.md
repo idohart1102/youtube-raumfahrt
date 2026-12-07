@@ -368,3 +368,5 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-07T06:52:54 dọn media bị loại [clip-bo] build/public/clips/s178.json (0.0 MB): cảnh s178 không còn trong kế hoạch
 - 2026-12-07T06:52:54 dọn media bị loại [clip-bo] build/public/clips/s178.mp4 (5.0 MB): cảnh s178 không còn trong kế hoạch
 - 2026-12-07T06:52:54 prune.py: đã dọn 3 file, giải phóng 0.01 GB
+- 2026-12-07T07:15:16 sàn tư liệu thật riêng của tập (gemini_run.py qc-chapter): cả tập 55%, 6 phút đầu 55%, mỗi đoạn 6 phút sau 50% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-07 (duyệt phương án a): kho phim NASA đúng nghĩa đã hết, ưu tiên hình đúng nghĩa
+- 2026-12-07T07:15:16 sàn tư liệu thật riêng của tập (gemini_run.py qc-chapter): cả tập 55%, 6 phút đầu 55%, mỗi đoạn 6 phút sau 50% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-07 (duyệt phương án a): kho phim NASA đúng nghĩa đã hết, ưu tiên hình đúng nghĩa
