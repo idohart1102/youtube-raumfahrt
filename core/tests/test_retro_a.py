@@ -97,7 +97,7 @@ check('A7 bảng: chèn dòng mới sau dòng tập cuối', out == '| Mã | x |
 out = ledger_main.merge_table('| E002 | B2 |\n', main_md, 'E002')
 check('A7 bảng: thay dòng cũ đúng chỗ', '| E002 | B2 |' in out and '| E002 | b |' not in out)
 out, clash = ledger_main.merge_errlog('| 86 | x |\n| 87 | y |\n| 85 | khác |\n', '| # |\n| 85 | z |\n| 86 | x |\n')
-check('A7 sổ lỗi: thêm dòng mới, báo trùng số khác nội dung', '| 87 | y |' in out and len(clash) == 1 and '| 85 | z |' in out, (out, clash))
+check('A7 sổ lỗi: thêm dòng mới; trùng số khác nội dung thì đánh số lại (audit trước E006), giữ dòng của main', '| 87 | y |' in out and len(clash) == 1 and '| 85 | z |' in out and '| 88 | khác |' in out and out.count('| 87 |') == 1, (out, clash))
 
 print(f'\n{len(OK)} ĐẠT, {len(BAD)} TRƯỢT')
 sys.exit(1 if BAD else 0)

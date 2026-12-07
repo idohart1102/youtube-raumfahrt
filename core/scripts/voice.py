@@ -5,6 +5,14 @@
   .venv/bin/python core/scripts/voice.py E001 --check-only   # chỉ căn chữ và so, không gọi TTS
   .venv/bin/python core/scripts/voice.py E003 --audition     # THỬ TÊN trước khi tạo giọng cả tập (bộ máy bản 5, bước B6)
   .venv/bin/python core/scripts/voice.py E003 --audition --terms "Kwajalein,Kauai"   # chỉ thử các tên này
+  .venv/bin/python core/scripts/voice.py E005 --redo-sentence ch08_7   # SỬA MỘT CÂU (kể cả sau giao kho): sửa câu trong script.de.md,
+                                                                      # máy TTS riêng câu đó và ghép vào đúng chỗ, giữ nguyên độ dài đoạn
+
+Sửa một câu (audit trước E006, sửa E005 sau giao kho): đoạn trong script.de.md chỉ được khác bản đã đọc đúng một câu. Máy tìm mốc câu
+cũ bằng mốc Whisper, TTS riêng câu mới (cùng giọng, cùng thông số), cắt lặng hai đầu, đặt vào khoảng giữa từ cuối câu trước và từ đầu
+câu sau, giữ nguyên độ dài đoạn (nên timeline, cảnh và các chương khác không đổi); câu mới dài hơn chỗ trống thì cho nhanh tối đa
+6 %, quá nữa thì dừng (rút câu, hoặc --redo cả đoạn và dựng lại từ đoạn đó). Sao lưu đoạn cũ trước (sổ lỗi 40), căn Whisper lại,
+rồi chạy voice.py --check-only và qc-voice như thường.
 
 Thử tên (từ E003, config voice.audition_from): Opus ghi tên lạ (người, nơi, tàu, từ tiếng Anh) vào qa/lexicon-test/terms.txt,
 mỗi dòng một tên (file rỗng nếu không có; máy gợi ý ở qa/lexicon-test/goi-y.md). Máy lấy thêm khóa từ điển, viết tắt, chữ trộn số.
@@ -246,10 +254,103 @@ def backup_before_redo(ep, vdir: Path, ids) -> Path | None:
     return d
 
 
+SENT = re.compile(r'(?<=[.!?…])\s+')
+PAD_MIN, TEMPO_MAX = 0.12, 1.06
+
+
+def sentences(text: str) -> list:
+    return [x for x in SENT.split((text or '').strip()) if x]
+
+
+def sentence_plan(old_text: str, new_text: str, words: list, dur: float) -> dict:
+    """Câu khác nhau duy nhất giữa chữ đã đọc và chữ mới, và khoảng [a, b] trong đoạn cũ để thay (giây). Lỗi thì SystemExit."""
+    import timeline  # noqa: PLC0415
+    so, sn = sentences(old_text), sentences(new_text)
+    if len(so) != len(sn):
+        sys.exit(f'đoạn đổi số câu ({len(so)} → {len(sn)}): --redo-sentence chỉ thay đúng một câu; dùng --redo <đoạn>')
+    diff = [k for k in range(len(so)) if so[k] != sn[k]]
+    if len(diff) != 1:
+        sys.exit(f'đoạn khác {len(diff)} câu (cần đúng 1): ' + ('chữ không đổi' if not diff else 'dùng --redo <đoạn>'))
+    k = diff[0]
+    al = timeline.align_script(' '.join(so), words)
+    i0 = sum(len(x.split()) for x in so[:k])
+    i1 = i0 + len(so[k].split())
+    s_k, e_k = al[i0]['s'], al[i1 - 1]['e']
+    a = al[i0 - 1]['e'] if i0 > 0 else 0.0
+    b = al[i1]['s'] if i1 < len(al) else dur
+    return {'k': k, 'old': so[k], 'new': sn[k], 'a': round(a, 3), 'b': round(b, 3), 'pre': max(0.0, s_k - a), 'post': max(0.0, b - e_k)}
+
+
+def fit_sentence(room: float, L: float, pre: float, post: float) -> tuple[float, float]:
+    """(tempo, lặng trước) để câu dài L vừa khoảng room, giữ tỉ lệ lặng trước/sau của câu cũ, mỗi bên ít nhất PAD_MIN."""
+    tempo = 1.0
+    if L + 2 * PAD_MIN > room:
+        tempo = L / max(room - 2 * PAD_MIN, 0.01)
+        if tempo > TEMPO_MAX:
+            sys.exit(f'câu mới dài {L:.2f} s, chỗ trống {room:.2f} s: cần nhanh {tempo:.2f}× (tối đa {TEMPO_MAX}×). Rút câu, hoặc '
+                     '--redo cả đoạn (độ dài đoạn đổi: dựng lại từ đoạn đó)')
+        L = L / tempo
+    extra = room - L
+    share = pre / (pre + post) if pre + post > 0 else 0.5
+    p0 = min(max(extra * share, PAD_MIN), extra - PAD_MIN) if extra >= 2 * PAD_MIN else extra / 2
+    return tempo, p0
+
+
+def redo_sentence(ep, seg_id: str) -> None:
+    sc = rz.parse_script((ep / 'script.de.md').read_text(encoding='utf-8'))
+    seg = next((it for ch in sc['chapters'] for it in ch['items'] if it['type'] == 'seg' and it['id'] == seg_id), None)
+    if not seg:
+        sys.exit(f'không có đoạn {seg_id} trong script.de.md')
+    v, lex, vdir = rz.CFG['voice'], rz.load_lexicon(), ep / 'voice'
+    orig = rz.seg_text(seg)
+    text = rz.tts_text(orig, lex)
+    h = rz.sha(text, {k: v.get(k) for k in ('voice_id', 'model', 'stability', 'similarity', 'style', 'speed')})
+    mp3, meta_p = vdir / f'{seg_id}.mp3', vdir / f'{seg_id}.json'
+    meta, wj = rz.load_json(meta_p, {}), rz.load_json(vdir / f'{seg_id}.words.json', {})
+    if not (mp3.exists() and meta.get('text') and wj.get('words')):
+        sys.exit(f'thiếu voice/{seg_id}.mp3/.json/.words.json (máy đã dọn: deliver.py restore <mã> trước)')
+    if meta.get('hash') == h:
+        sys.exit(f'{seg_id}: chữ không đổi so với bản đã đọc')
+    dur = rz.duration(mp3)
+    pl = sentence_plan(meta['text'], text, wj['words'], dur)
+    backup_before_redo(ep, vdir, {seg_id})
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        raw, cut = td / 'cau.mp3', td / 'cau.wav'
+        tts(pl['new'], raw, v)
+        trim = 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse'
+        rz.ff('-i', raw, '-af', trim + ',aformat=sample_rates=44100:channel_layouts=stereo', cut)
+        room = pl['b'] - pl['a']
+        tempo, pre = fit_sentence(room, rz.duration(cut), pl['pre'], pl['post'])
+        fx = (f'[1:a]{"atempo=%.4f," % tempo if tempo > 1 else ""}adelay={int(pre * 1000)}:all=1,apad=whole_dur={room:.3f},'
+              f'atrim=0:{room:.3f},asetpts=PTS-STARTPTS[n];'
+              f'[0:a]atrim=0:{pl["a"]:.3f},asetpts=PTS-STARTPTS,aformat=sample_rates=44100:channel_layouts=stereo,afade=t=out:st={max(pl["a"] - 0.01, 0):.3f}:d=0.01[x];'
+              f'[0:a]atrim=start={pl["b"]:.3f},asetpts=PTS-STARTPTS,aformat=sample_rates=44100:channel_layouts=stereo,afade=t=in:d=0.01[y];'
+              '[x][n][y]concat=n=3:v=0:a=1[o]')
+        out = td / 'doan.mp3'
+        rz.ff('-i', mp3, '-i', cut, '-filter_complex', fx, '-map', '[o]', '-c:a', 'libmp3lame', '-b:a', '128k', '-ar', 44100, out)
+        d2 = rz.duration(out)
+        if abs(d2 - dur) > 0.06:
+            sys.exit(f'ghép lệch độ dài ({dur:.3f} → {d2:.3f} s): không thay, đoạn cũ giữ nguyên')
+        import shutil  # noqa: PLC0415
+        shutil.copy2(out, mp3)
+    rz.save_json(meta_p, {'hash': h, 'text': text, 'original': orig, 'created': rz.now(),
+                          'sentence_redo': {**{k: pl[k] for k in ('k', 'old', 'new', 'a', 'b')}, 'tempo': round(tempo, 4), 'ts': rz.now()}})
+    (vdir / f'{seg_id}.words.json').unlink(missing_ok=True)
+    align([mp3], vdir)
+    with (ep / 'qa' / 'tts_ledger.jsonl').open('a', encoding='utf-8') as f:
+        f.write(json.dumps({'ts': rz.now(), 'segs': [seg_id], 'chars': len(pl['new']), 'sentence': True}, ensure_ascii=False) + '\n')
+    rz.log(ep, f'giọng: thay câu {pl["k"] + 1} của {seg_id} ({pl["a"]:.2f}-{pl["b"]:.2f} s, nhanh {tempo:.3f}×, độ dài đoạn giữ '
+               f'{dur:.2f} s): „{pl["old"][:80]}“ → „{pl["new"][:80]}“')
+    print(f'{seg_id}: đã thay câu {pl["k"] + 1} ({pl["a"]:.2f}-{pl["b"]:.2f} s, nhanh {tempo:.3f}×); tiếp: voice.py {rz.code_of(ep)} '
+          '--check-only → gemini_run.py --role qc-voice → timeline/mix_audio → render chương có đoạn này')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('episode')
     ap.add_argument('--redo', default='', help='id đoạn, cách nhau dấu phẩy: tạo lại dù cache còn')
+    ap.add_argument('--redo-sentence', default='', help='id đoạn: chỉ tạo lại đúng câu đã sửa trong script.de.md, giữ độ dài đoạn')
     ap.add_argument('--check-only', action='store_true')
     ap.add_argument('--audition', action='store_true', help='thử tên lạ trước khi tạo giọng cả tập (Neon High nghe mù)')
     ap.add_argument('--terms', default='', help='với --audition: chỉ thử các tên này (cách nhau dấu phẩy)')
@@ -263,6 +364,8 @@ def main():
             sys.exit(f'cổng kịch bản (Neon High) chưa ĐẠT ở bản hiện tại ({why}): chưa được tạo giọng (tốn credit)')
     if a.audition:
         return audition(ep, a.terms)
+    if a.redo_sentence:
+        return redo_sentence(ep, a.redo_sentence)
     if not a.check_only and not a.redo and audition_required(ep):
         import names  # noqa: PLC0415
         if not (ep / 'qa' / 'lexicon-test' / 'terms.txt').exists() and not a.skip_audition:
@@ -366,7 +469,9 @@ def main():
     st = rz.status(ep)
     cost = st.get('cost') or {}
     cost['tts_chars'] = int(cost.get('tts_chars') or 0) + chars
-    rz.set_status(ep, cost=cost, step='4a-giong', voice_match=round(total, 4))
+    # sổ lỗi E005 (sửa sau giao kho): --check-only không kéo step lùi về 4a khi tập đã đi xa hơn (vd trong-kho)
+    keep_step = a.check_only and str(st.get('step') or '') not in ('', '4a-giong') and not str(st.get('step')).startswith(('2', '3'))
+    rz.set_status(ep, cost=cost, voice_match=round(total, 4), **({} if keep_step else {'step': '4a-giong'}))
     if chars:  # sổ ký tự TTS đã gửi (status.py metrics cộng từ đây; sổ lỗi 60: bộ đếm cũ hụt khi giọng tạo ở phiên khác)
         with (ep / 'qa' / 'tts_ledger.jsonl').open('a', encoding='utf-8') as f:
             f.write(__import__('json').dumps({'ts': rz.now(), 'segs': made, 'chars': chars}, ensure_ascii=False) + '\n')

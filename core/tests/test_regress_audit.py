@@ -324,9 +324,131 @@ gr = src('gemini_run')
 check('ROT8 gemini_run qc-promise và status signoff/thumb-offer gọi pack_rotation',
       "gate == 'promise'" in gr and 'pack_rotation(ep)' in gr and src('status').count('pack_rotation(') >= 2)
 
+# ---------- POST: sửa sau giao kho (E005 LM-3) — tách bản cuối lại thành cache cảnh ----------
+import subprocess  # noqa: E402
+import render  # noqa: E402
+epP = mk('E976')
+FPSr = render.FPS
+specs = [('s001', 1.0), ('s002', 0.7), ('s003', 1.3)]
+chunks, f = [], 0
+for sid, d in specs:
+    n = round(d * FPSr)
+    out = epP / 'build' / 'chunks' / f'{sid}__final_h{sid}.mp4'
+    out.parent.mkdir(parents=True, exist_ok=True)
+    rz.ff('-f', 'lavfi', '-i', f'testsrc2=size=320x180:rate={FPSr}', '-frames:v', n, '-c:v', 'libx264', '-g', 15, '-bf', 2,
+          '-pix_fmt', 'yuv420p', '-video_track_timescale', 15360, out)
+    chunks.append({'id': sid, 'ch': 'ch01' if sid != 's003' else 'ch02', 'from': f, 'to': f + n - 1, 'out': str(out)})
+    f += n
+wav = epP / 'build' / 'master.wav'
+rz.ff('-f', 'lavfi', '-i', 'sine=frequency=440:sample_rate=48000', '-t', f / FPSr + 0.05, wav)
+final = epP / 'render' / 'final.mp4'
+render.concat(chunks, wav, final, 0, f / FPSr)
+rz.save_json(final.with_name('final_chunks.json'), {'fps': FPSr, 'final_sha': rz.file_sha(final, 16),
+             'chunks': [{k: c[k] for k in ('id', 'ch', 'from', 'to')} | {'name': Path(c['out']).name} for c in chunks]})
+
+
+def phash(p):  # md5 từng khung đã giải mã (gói đầu của bản ghép có thêm tham số luồng, nên so hình chứ không so byte gói)
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(p), '-map', '0:v', '-f', 'framemd5', '-'], capture_output=True, text=True)
+    return [l.rsplit(',', 1)[-1].strip() for l in r.stdout.splitlines() if l and not l.startswith('#')]
+
+
+orig = {c['id']: phash(c['out']) for c in chunks}
+for c in chunks:
+    Path(c['out']).unlink()
+chunks[2] = dict(chunks[2], out=str(Path(chunks[2]['out']).with_name('s003__final_hNEW.mp4')))  # cảnh s003 đã đổi băm (chương sửa)
+done, skip = render.restore_chunks(epP, chunks)
+check('POST1 render.restore_chunks: cảnh còn đúng băm được tách lại từ final.mp4, cảnh đổi băm để render',
+      done == ['s001', 's002'] and skip == ['s003'], f'{done} {skip}')
+check('POST2 đoạn tách lại cho đúng từng khung hình như đoạn cảnh gốc (tách -c copy, không mã hóa lại; bản cuối lệch đầu hình 0,067 s)',
+      all(phash(chunks[i]['out']) == orig[sid] for i, sid in ((0, 's001'), (1, 's002'))))
+check('POST3 render.py --final ghi render/final_chunks.json (để sửa sau giao kho)', "final_chunks.json" in src('render')
+      and "'name': Path(c['out']).name" in src('render'))
+epQ = mk('E977')
+(epQ / 'render').mkdir()
+shutil.copy2(final, epQ / 'render' / 'final.mp4')
+try:
+    render.restore_chunks(epQ, chunks)
+    msg = ''
+except SystemExit as e:
+    msg = str(e)
+check('POST4 tập giao trước audit (không có final_chunks.json): đòi --assume-unchanged, không tự đoán', 'assume-unchanged' in msg, msg)
+
+# ---------- POST: sửa đúng một câu giọng, giữ độ dài đoạn ----------
+epV = mk('E978')
+(epV / 'script.de.md').write_text('---\n[KAPITEL: Eins]\nDer Alarm kam sofort. Dann sprach Houston lange. Alles war gut.\n', encoding='utf-8')
+vd = epV / 'voice'
+rz.ff('-f', 'lavfi', '-i', 'sine=frequency=300:sample_rate=44100', '-ac', 2, '-t', 6.0, '-c:a', 'libmp3lame', '-b:a', '128k', vd / 'ch01_1.mp3')
+old_txt = rz.tts_text('Der Alarm kam sofort. Dann sprach Houston lange. Alles war gut.', rz.load_lexicon())
+W = [('Der', .1, .4), ('Alarm', .4, .9), ('kam', .9, 1.2), ('sofort.', 1.2, 1.8), ('Dann', 2.3, 2.6), ('sprach', 2.6, 3.0),
+     ('Houston', 3.0, 3.5), ('lange.', 3.5, 4.0), ('Alles', 4.6, 4.9), ('war', 4.9, 5.1), ('gut.', 5.1, 5.6)]
+rz.save_json(vd / 'ch01_1.json', {'hash': 'cu', 'text': old_txt, 'original': old_txt})
+rz.save_json(vd / 'ch01_1.words.json', {'text': old_txt, 'words': [{'w': w, 's': a, 'e': b} for w, a, b in W]})
+pl = voice.sentence_plan(old_txt, old_txt.replace('lange.', 'kurz.'), rz.load_json(vd / 'ch01_1.words.json')['words'], 6.0)
+check('POST5 voice.sentence_plan: đúng câu 2, khoảng thay từ cuối "sofort." tới đầu "Alles"',
+      pl['k'] == 1 and pl['a'] == 1.8 and pl['b'] == 4.6, str(pl))
+t, p0 = voice.fit_sentence(3.0, 2.9, 0.5, 0.6)
+check('POST6 voice.fit_sentence: câu dài hơn chỗ trống ≤ 6 % thì nói nhanh vừa đủ, giữ lặng mỗi bên ≥ 0,12 s',
+      1.0 < t <= voice.TEMPO_MAX and abs(p0 - voice.PAD_MIN) < 1e-6, f'{t} {p0}')
+try:
+    voice.fit_sentence(2.0, 3.0, 0.3, 0.3)
+    msg = ''
+except SystemExit as e:
+    msg = str(e)
+check('POST7 câu mới quá dài (cần nhanh > 6 %): dừng, không ghép', 'tối đa' in msg, msg)
+try:
+    voice.sentence_plan(old_txt, old_txt.replace('kam sofort', 'kam spät').replace('war gut', 'war schlecht'), W and
+                        rz.load_json(vd / 'ch01_1.words.json')['words'], 6.0)
+    msg = ''
+except SystemExit as e:
+    msg = str(e)
+check('POST8 đổi 2 câu trong đoạn: dừng, chỉ cho --redo cả đoạn', 'cần đúng 1' in msg, msg)
+(epV / 'script.de.md').write_text('---\n[KAPITEL: Eins]\nDer Alarm kam sofort. Dann sprach Houston kurz. Alles war gut.\n', encoding='utf-8')
+calls = []
+
+
+def fake_tts(text, out, v):  # không gọi TTS thật (không tốn credit)
+    calls.append(text)
+    rz.ff('-f', 'lavfi', '-i', 'sine=frequency=500:sample_rate=44100', '-af', 'adelay=300,apad=pad_dur=0.3', '-t', 2.0,
+          '-c:a', 'libmp3lame', out)  # câu 1,4 s kèm 0,3 s lặng hai đầu (máy phải cắt lặng)
+
+
+def fake_align(files, vdir):
+    for fp in files:
+        rz.save_json(fp.with_name(fp.stem + '.words.json'), {'text': '', 'words': [{'w': 'x', 's': 0, 'e': 1}]})
+
+
+voice.tts, voice.align = fake_tts, fake_align
+voice.redo_sentence(epV, 'ch01_1')
+meta = rz.load_json(vd / 'ch01_1.json')
+check('POST9 voice --redo-sentence: TTS đúng một câu mới, độ dài đoạn giữ nguyên (±0,06 s), ghi sentence_redo, sao lưu bản cũ, căn lại',
+      calls == [rz.tts_text('Dann sprach Houston kurz.', rz.load_lexicon())] and abs(rz.duration(vd / 'ch01_1.mp3') - 6.0) < 0.06 and meta.get('sentence_redo', {}).get('k') == 1
+      and 'kurz' in meta['text'] and list((epV / 'build' / 'voice_before_redo').glob('*/ch01_1.mp3'))
+      and (vd / 'ch01_1.words.json').exists() and 'thay câu 2' in (epV / 'log.md').read_text(), f'{calls} {meta}')
+check('POST10 voice --check-only không kéo step lùi về 4a khi tập đã đi xa hơn (trong kho)', 'keep_step' in src('voice'))
+
+# ---------- ERR: sổ lỗi trùng số giữa nhánh (E005 dòng 88) ----------
+import errlog  # noqa: E402
+import ledger_main  # noqa: E402
+H = '| # | Ngày | Gặp ở | Lỗi | Chốt chặn | Trạng thái |\n|---|---|---|---|---|---|\n'
+MAIN = H + '| 87 | d | E005 prune | x | y | mở |\n| 88 | d | E005 facts F22 (bản nguồn) | x | y | mở |\n'
+EPB = H + '| 87 | d | E005 prune | x | y | đóng |\n| 88 | d | E005 sửa sau giao kho (cache) | x | y | mở |\n'
+cl = errlog.clashes({'origin/main': MAIN, 'ep/E005-x': EPB})
+check('ERR1 errlog.clashes bắt số 88 dùng cho 2 lỗi ở main và nhánh tập (dòng 87 đổi trạng thái không tính là trùng)',
+      [c[0] for c in cl] == ['88'], str(cl))
+out, ren = ledger_main.merge_errlog(EPB, MAIN, 'E005', taken={88})
+check('ERR2 ledger_main.merge_errlog đánh số lại dòng của tập sang số trống (89), giữ dòng 88 của main',
+      '| 89 | d | E005 sửa sau giao kho (cache)' in out and '| 88 | d | E005 facts F22' in out and ren and ren[0].startswith('88 → 89'), out)
+out2, ren2 = ledger_main.merge_errlog(EPB, out, 'E005', taken={88, 89})
+check('ERR3 chạy lại ledger_main không thêm trùng (lỗi đã có trên main ở số 89)', out2 == out and not ren2)
+check('ERR4 sau khi main có 89, errlog.clashes coi số 88 của nhánh là đã giải', not errlog.clashes({'origin/main': out, 'ep/E005-x': EPB}))
+check('ERR5 errlog.next_num tính cả số các nhánh đang giữ', errlog.next_num({'origin/main': MAIN, 'ep/E006': H + '| 95 | d | E006 a | x | y | mở |\n'}) == 96)
+check('ERR6 doctor.py --strict chặn khi sổ lỗi trùng số', 'errlog.clashes' in src('doctor') and 'or ec' in src('doctor'))
+
 # ---------- tập thử E9xx chỉ là tập thử ----------
 check('audit rz.probe: E990 có probe: true là tập thử; E005 ghi nhầm probe: true vẫn không',
       rz.probe(mk('E990', probe=True)) and not rz.probe(mk('E005', probe=True)) and not rz.probe(mk('E991')))
 
 print(f'\n{len(OK)}/{len(OK) + len(BAD)} ĐẠT')
+if not BAD and len(sys.argv) < 2:  # thư mục thử tự tạo: ĐẠT thì dọn (audit trước E006: test để lại ~4 GB thư mục tạm)
+    shutil.rmtree(SCR, ignore_errors=True)
 sys.exit(1 if BAD else 0)

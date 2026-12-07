@@ -164,6 +164,18 @@ def auto_purge(ms: dict | None = None, dry: bool = False) -> list[str]:
     return done
 
 
+def tmp_leak(limit_gb: float = 1.0) -> str:
+    """Thư mục rz-* do test/script để lại trong thư mục tạm (audit trước E006: ~4 GB sót, ổ còn 16 GB). Chỉ báo, không xóa."""
+    import tempfile  # noqa: PLC0415
+    tot, n = 0, 0
+    for d in Path(tempfile.gettempdir()).glob('rz-*'):
+        if d.is_dir():
+            n += 1
+            tot += sum(f.stat().st_size for f in d.rglob('*') if f.is_file() and not f.is_symlink())
+    gb = tot / 2 ** 30
+    return f'{n} thư mục rz-* trong {tempfile.gettempdir()} chiếm {gb:.1f} GB (> {limit_gb} GB): xem rồi xóa tay' if gb > limit_gb else ''
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--strict', action='store_true')
@@ -203,7 +215,15 @@ def main():
     print(f'\n== Phân vai v5 (roles_v5, runner_perms): {len(rp)} vấn đề')
     for m in rp:
         print('  ' + m)
-    if a.strict and (hits or miss or rp):
+    import errlog  # noqa: PLC0415
+    ec = errlog.clashes(errlog.sources())
+    print(f'\n== Sổ lỗi trùng số giữa main và nhánh tập: {len(ec)}')
+    for num, ks in ec:
+        print(f'  số {num}: ' + ' | '.join(f'"{k[:60]}" ở {", ".join(w)}' for k, w in ks.items()))
+    tl = tmp_leak()
+    if tl:
+        print(f'\nCẢNH BÁO thư mục thử sót: {tl}')
+    if a.strict and (hits or miss or rp or ec):
         sys.exit(1)
 
 

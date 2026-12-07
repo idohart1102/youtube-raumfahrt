@@ -6,6 +6,13 @@
                                                                   # cắt 3 đoạn 480p cho Neon High (qa/review/part_N.mp4 + .mp3)
   .venv/bin/python core/scripts/render.py E001 --draft --chapter ch01   # nháp nửa độ phân giải, bỏ cổng ảnh ghép (chỉ để xem thử)
   thêm --force s012,s013 để render lại cảnh dù băm không đổi
+  .venv/bin/python core/scripts/render.py E005 --restore-chunks   # SỬA SAU GIAO KHO: lấy lại cache cảnh từ render/final.mp4 (tải từ
+                                                                  # Drive nếu máy đã dọn) cho mọi cảnh còn đúng băm, rồi chỉ render chương sửa
+
+Sửa sau giao kho (sổ lỗi E005 "LM-3", audit trước E006): deliver.py xóa build/chunks lúc giao, nhưng bản cuối là các đoạn cảnh ghép
+bằng -c copy (đầu mỗi cảnh là khung khóa), nên tách lại theo mốc khung là được đúng từng đoạn, không mã hóa lại, không tốn thêm ổ khi
+chưa sửa. render --final ghi render/final_chunks.json (id, khung, tên băm); --restore-chunks chỉ khôi phục cảnh có tên băm hiện tại
+trùng tên lúc ghép bản cuối, kiểm số khung từng đoạn; cảnh đã đổi thì để render như thường.
 
 - Mỗi cảnh = một đoạn mp4 không tiếng ở build/chunks/<id>__<mode>_<băm>.mp4. Băm gồm: dữ liệu cảnh, lớp phủ chồng lên
   cảnh (tên chương, thẻ, phụ đề tiếng gốc, lời trích, màn nguồn), băm file clip/ảnh, code core/remotion/src, bộ áo, thông số.
@@ -225,7 +232,10 @@ def render_chunks(ep, todo, opts):
 def concat(chunks, audio, out, t0, t1, scale=None, crf=None):
     with tempfile.TemporaryDirectory() as td:
         lst = Path(td) / 'l.txt'
-        lst.write_text(''.join(f"file '{c['out']}'\n" for c in chunks))
+        # thời lượng từng đoạn theo số khung (không theo siêu dữ liệu file): đoạn tách lại từ bản cuối (--restore-chunks) có đoạn đầu
+        # mang lệch 0,067 s và đuôi dài hơn 0,02 s; không ghi duration thì concat dịch mọi đoạn sau và -shortest cắt mất khung cuối
+        lst.write_text(''.join(f"file '{c['out']}'\n" + (f"duration {(c['to'] - c['from'] + 1) / FPS:.6f}\n" if 'to' in c else '')
+                               for c in chunks))
         vid = Path(td) / 'v.mp4'
         rz.ff('-f', 'concat', '-safe', 0, '-i', lst, '-c', 'copy', vid)
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -325,9 +335,91 @@ def render_check(p, dur):
     return bad, got
 
 
+def frames_of(p: Path) -> int:
+    r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-count_packets', '-show_entries', 'stream=nb_read_packets',
+                        '-of', 'csv=p=0', str(p)], capture_output=True, text=True)
+    return int((r.stdout.strip().strip(',') or '0'))
+
+
+def packets(p: Path) -> list:
+    """[(pts giây, khung khóa?)] của luồng hình theo thứ tự giải mã. Bản cuối ghép -c copy nên cảnh thứ k chiếm đúng các gói
+    [from, to] (mỗi đoạn cảnh có đúng to-from+1 gói); pts thì trôi dần vì làm tròn thời lượng từng đoạn khi ghép, nên tách theo
+    số thứ tự gói, không theo mốc giây."""
+    r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'packet=pts_time,flags', '-of', 'csv=p=0',
+                        str(p)], capture_output=True, text=True)
+    out = []
+    for line in r.stdout.splitlines():
+        t, _, fl = line.partition(',')
+        out.append((float(t) if t not in ('', 'N/A') else None, 'K' in fl))
+    return out
+
+
+def restore_chunks(ep, chunks, assume: set | None = None) -> tuple[list, list]:
+    """Tách render/final.mp4 lại thành build/chunks cho các cảnh còn đúng băm (so render/final_chunks.json), một lượt bằng segment
+    muxer của ffmpeg (-c copy, cắt ở đầu cảnh là khung khóa). assume: chương Opus xác nhận không đổi khi tập chưa có
+    final_chunks.json (giao kho trước audit E006), dùng tên băm hiện tại. Trả (đã khôi phục, cần render)."""
+    import shutil  # noqa: PLC0415
+    final = ep / 'render' / 'final.mp4'
+    st = rz.status(ep)
+    if not final.exists() and st.get('drive_link') and st.get('drive_video'):
+        final.parent.mkdir(parents=True, exist_ok=True)
+        print(f"tải bản cuối từ kho: {st['drive_link']}/{st['drive_video']}")
+        subprocess.run(['rclone', 'copyto', f"{st['drive_link']}/{st['drive_video']}", str(final)], check=True)
+    if not final.exists():
+        sys.exit('không có render/final.mp4 (và không tải được từ kho): không khôi phục được cache cảnh')
+    man = rz.load_json(final.with_name('final_chunks.json'), {})
+    if man and man.get('final_sha') and man['final_sha'] != rz.file_sha(final, 16):
+        sys.exit('render/final.mp4 không phải bản đã ghi trong final_chunks.json: không tách (mốc khung có thể lệch)')
+    if not man and not assume:
+        sys.exit('tập chưa có render/final_chunks.json (giao kho trước audit E006): khai --assume-unchanged ch01,ch02,… cho các chương '
+                 'chắc chắn không đổi kể từ bản cuối (Opus xác nhận, ghi log.md)')
+    old = {c['id']: c for c in man.get('chunks') or []}
+
+    def same(c):
+        if not man:
+            return c['ch'] in assume
+        o = old.get(c['id'])
+        return bool(o and o['name'] == Path(c['out']).name and o['from'] == c['from'] and o['to'] == c['to'])
+
+    want = [c for c in chunks if same(c) and not Path(c['out']).exists()]
+    skip = [c['id'] for c in chunks if not same(c) and not Path(c['out']).exists()]
+    if not want:
+        return [], skip
+    free = shutil.disk_usage(ep).free
+    if free < final.stat().st_size + 2 * 2 ** 30:
+        sys.exit(f'ổ trống {free / 2 ** 30:.1f} GB, cần ≥ kích thước bản cuối + 2 GB để tách: dọn media đến hạn trước')
+    tmpd = ep / 'build' / 'chunks' / '.restore'
+    shutil.rmtree(tmpd, ignore_errors=True)
+    tmpd.mkdir(parents=True)
+    order = sorted(chunks, key=lambda c: c['from'])
+    rz.ff('-i', final, '-map', '0:v:0', '-c:v', 'copy', '-an', '-f', 'segment',
+          '-segment_frames', ','.join(str(c['from']) for c in order[1:]), '-reset_timestamps', 1,
+          '-segment_format', 'mp4', '-segment_format_options', 'video_track_timescale=15360', tmpd / 'p%05d.mp4')
+    parts = sorted(tmpd.glob('p*.mp4'))
+    wid = {c['id'] for c in want}
+    done, pos = [], 0
+    for k, c in enumerate(order):
+        n = c['to'] - c['from'] + 1
+        got = frames_of(parts[k]) if k < len(parts) else -1
+        ok = got == n and pos == c['from']  # mọi đoạn trước đã đúng số khung thì đoạn này bắt đầu đúng khung
+        pos += max(got, 0)
+        if c['id'] in wid:
+            if ok:
+                parts[k].replace(c['out'])
+                done.append(c['id'])
+            else:
+                skip.append(c['id'])
+    shutil.rmtree(tmpd, ignore_errors=True)
+    rz.log(ep, f'render --restore-chunks: khôi phục {len(done)} cảnh từ final.mp4 (-c copy, không mã hóa lại); cần render {len(skip)}: '
+               + ', '.join(skip[:30]))
+    return done, skip
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('episode')
+    ap.add_argument('--restore-chunks', action='store_true', help='sửa sau giao kho: tách final.mp4 lại thành cache cảnh')
+    ap.add_argument('--assume-unchanged', default='', help='với --restore-chunks khi chưa có final_chunks.json: chương không đổi')
     ap.add_argument('--chapter', default='')
     ap.add_argument('--chapters', action='store_true')
     ap.add_argument('--final', action='store_true')
@@ -349,6 +441,12 @@ def main():
     mode = 'draft' if a.draft else 'final'
     chunks, opts = plan_chunks(ep, epi, mode)
     force = set(filter(None, a.force.split(',')))
+    if a.restore_chunks:
+        done, skip = restore_chunks(ep, chunks, set(filter(None, a.assume_unchanged.split(','))))
+        chs = sorted({c['ch'] for c in chunks if c['id'] in skip})
+        print(f"khôi phục {len(done)} cảnh; còn {len(skip)} cảnh phải render ({', '.join(chs) or 'không chương nào'}): "
+              'render.py --chapter <chương> → frame_check → qc-chapter → render.py --final')
+        return
     if a.final:
         sel = chunks
     elif a.chapters:
@@ -387,6 +485,9 @@ def main():
                 sys.exit(f"chương {chid} chưa ĐẠT lớp chặn 3 ở bản hiện tại ({why}): gemini_run.py --role qc-chapter")
         out = ep / 'render' / 'final.mp4'
         concat(chunks, audio, out, 0, epi['duration'])
+        rz.save_json(out.with_name('final_chunks.json'), {'fps': FPS, 'final_sha': rz.file_sha(out, 16), 'ts': rz.now(),
+                                                         'chunks': [{k: c[k] for k in ('id', 'ch', 'from', 'to')} | {'name': Path(c['out']).name}
+                                                                    for c in chunks]})
         bad, got = render_check(out, epi['duration'])
         rz.gate_log(ep, 'render-check', 'ĐẠT' if not bad else 'KHÔNG ĐẠT', 'render.py', note='; '.join(bad) or f'{got:.1f} s',
                     in_sha=sigs.current(ep, 'render-check'))

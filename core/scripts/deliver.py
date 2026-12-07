@@ -350,7 +350,8 @@ def purge(a):
 
 def restore(a):
     """Lấy lại nguyên liệu của tập từ Drive (giọng, ảnh AI, ảnh tham chiếu) để sửa sau khi máy đã dọn; tư liệu thì
-    footage.py refetch. Sau đó: timeline → plan_lint → mix_audio → prep_assets → render các chương cần sửa."""
+    footage.py refetch. Sau đó: timeline → plan_lint → mix_audio → prep_assets → render.py --restore-chunks (cache cảnh không đổi
+    tách lại từ bản cuối) → render các chương cần sửa (skill dang-tai, "Sửa sau giao kho")."""
     ep = rz.episode_dir(a.episode)
     dest = rz.status(ep).get('drive_link')
     if not dest:

@@ -21,7 +21,13 @@ Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` m�
    - **Content ID**:
      - Claim nhầm với tư liệu phạm vi công cộng: phản đối, kèm link nguồn trong `footage.yaml` (gửi trong form phản đối, không đặt vào mô tả).
      - Claim đúng (nhạc hoặc tư liệu của người khác): dùng trình chỉnh sửa của YouTube Studio để cắt, tắt tiếng hoặc thay nhạc ở đoạn đó.
-     - Phải dựng lại: `deliver.py restore <mã>` (lấy lại giọng, ảnh AI, ảnh tham chiếu từ Drive và tải lại tư liệu theo `footage.yaml`), sửa cảnh, chạy lại timeline, mix_audio, prep_assets, render các chương bị ảnh hưởng, chấm lại chương và bản cuối, rồi Sếp tải bản mới.
+     - Phải dựng lại: theo mục **Sửa sau giao kho** dưới đây.
+   - **Sửa sau giao kho** (sửa câu sai, đổi cảnh; audit trước E006, sổ lỗi 89): không bao giờ dựng lại cả tập.
+     1. Máy đã dọn (`purged`): `deliver.py restore <mã>` (giọng, ảnh AI, ảnh tham chiếu từ Drive; tư liệu tải lại theo `footage.yaml`). Chưa dọn (trong 12 giờ) thì bỏ bước này.
+     2. Sửa một câu lời đọc: sửa câu trong `script.de.md` (dữ kiện có nguồn trong `facts.md`), `voice.py <mã> --redo-sentence <đoạn>` (TTS riêng đúng câu đó, ghép vào chỗ cũ, giữ độ dài đoạn; đổi nhiều câu hoặc câu dài hơn chỗ trống quá 6 % thì `--redo <đoạn>`), rồi `voice.py <mã> --check-only` → `gemini_run.py --role qc-voice`.
+     3. Sửa cảnh: sửa `edl.json`, rồi timeline → plan_lint → mix_audio → prep_assets → ảnh ghép + GPT như thường.
+     4. `render.py <mã> --restore-chunks`: tách `render/final.mp4` (tải lại từ kho nếu máy đã dọn) thành cache cảnh cho mọi cảnh không đổi, không mã hóa lại, không tốn thêm ổ ngoài lúc tách (cần ≥ kích thước bản cuối + 2 GB trống). Tập giao trước audit (chưa có `render/final_chunks.json`): thêm `--assume-unchanged ch01,…` liệt kê đúng các chương không đổi, ghi `log.md`.
+     5. `render.py <mã> --chapter <chương sửa>` → `frame_check.py` → `qc-chapter` → `render.py <mã> --final` → `qc-final` → bản dịch, metadata, srt nếu lời đổi → `signoff` → `deliver.py <mã>` (ghi đè cùng tên trong kho), báo MrBeast để Sếp tải bản mới.
      - Ghi vào `docs/error-log.md`.
 4. **Ngày 7 và 28**:
    - Sếp đưa số Analytics (CTR, thời lượng xem trung bình, giữ chân 30 giây và 50%, nguồn lượt xem). Sonnet kéo thêm số vidIQ khi còn credit; hết thì báo MrBeast.
