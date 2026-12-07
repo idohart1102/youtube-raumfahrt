@@ -1,7 +1,7 @@
 # Tổng kết 5 tập đầu (E001-E005) và kiểm luồng mới (v4 + phân vai v5)
 Người viết: Opus 5.5 (worker phân tích, effort High), 2026-12-07. Việc chỉ đọc: không sửa `core/`, docs, skill; không dựng; không xóa gì.
 Ưu tiên khi đánh đổi (Sếp đặt): **chất lượng > thời gian > token**. Mục tiêu sản lượng: tối thiểu 2 tập/ngày.
-Trạng thái: **bản 3** (vòng sửa thứ 2, vòng cuối), sửa theo phiếu Fable 5.2 vòng 1 (71/100) và vòng 2 (77/100). Bảng sửa và điểm ở mục 7.
+Trạng thái: **bản 3** (vòng sửa thứ 2, vòng cuối), sửa theo phiếu Fable 5.2 vòng 1 (71/100) và vòng 2 (77/100); **Fable vòng 3: 84/100 ĐẠT**, lưu ý còn mở ở mục 7. Bảng sửa và điểm ở mục 7.
 
 **Nguồn dữ liệu** (đọc tại nhánh/worktree của từng tập, vì main chỉ có E001-E003):
 - Sổ cổng `qa/gates.jsonl`, lượt Gemini `qa/gemini_runs.jsonl`, `status.yaml`, `log.md` của E001 (worktree leatherjacket), E002 (pollock, nhánh `ep/E002-starfish-prime-1962`), E003 (wahoo, `ep/E003-hubble-spiegel`), E004 (tuna, `idohart1102/ep-e004-san-xuat`), E005 (leatherjacket, `ep/E005-apollo11-landung`).
@@ -265,7 +265,14 @@ Thời gian nằm ở render, Neon High, GPT soi và chờ người; v5 giảm m
 |---|---|---|---|
 | 1 | commit efc92eb (bản 1) | **71/100**, chưa đạt (6 nặng, 6 vừa, 4 nhẹ) | `research/retro-e001-e005-fable-v1.md` |
 | 2 | commit 900a656 (bản 2) | **77/100**, chưa đạt (2 nặng, 6 vừa, 3 nhẹ) | `research/retro-e001-e005-fable-v2.md` |
-| 3 | bản 3 (file này, chấm sau vòng sửa cuối) | xem `research/retro-e001-e005-fable-v3.md` | |
+| 3 | commit bc43125 (bản 3, sau vòng sửa cuối) | **84/100, ĐẠT** (0 nặng, 4 vừa, 6 nhẹ) | `research/retro-e001-e005-fable-v3.md` |
+
+**Lưu ý còn mở theo vòng 3** (không sửa thêm vì đã hết 2 vòng sửa; MrBeast đọc trước khi làm A0, A4 và trình B2):
+- G17: chỉ 2 cặp cùng bản (E004 ch00 85 → 79, E003 ch04); E003 bản cuối và kịch bản E005 là khác bản; "±6 điểm" chưa có cơ sở, chờ A14 đo.
+- A0: chữ ký chương đã gồm tiếng (`sigs.py` 137-170); 4 lượt E004 cùng `in_sha` là chấm lại đúng bản không đổi (một lượt lật 85 → 79). Nên thêm: `gemini_run.py` từ chối chấm lại toàn chương bản đã ĐẠT, trừ lượt xác nhận `--full` sau lượt có phạm vi.
+- Kết luận 3, G3, B2, A4: đang đếm số lần nâng core, chưa tách trước/sau lần render đầu (nhiều lần nâng khi chưa có cache, V14(b) cho phép); các số giờ của G3/B2/A4 chưa có cơ sở; A4 không có lần nào thuộc loại "cải tiến" trong dữ liệu.
+- Thiếu 2 nhóm: người chấm thiếu luật / brief mơ hồ (sổ lỗi 15, 44, 65, 69, 70, 84) và lặp hình (41, 45, 55, 64); nên đưa "brief người chấm" vào A2.
+- Nhẹ: G8 nên là "Chặn một phần" (sao lưu trước `--redo` còn tay); thêm vào A5: hiến pháp "5.4" ở AGENTS so `channel-dna.md` "5.5", `dong-goi/SKILL.md:14` ghi luật v5.0, `quet-song/SKILL.md:15` "ít nhất 7 đề mỗi tuần (1 tập/ngày)"; "luật 2 vòng" thumbnail gđ 3 chưa thấy trong file luật nào (chỉ log E002 tự ghi); bộ đếm trần G5 gồm cả ngoại lệ; `vs-reference` E002 73,3/72,7, E003 73,7/75,3, E004-E005 không chạy (chỉ bắt buộc 3 tập đầu); "8-10 giờ làm thật mỗi làn/ngày" là ước (E003: ~45% đồng hồ là làm thật).
 
 Sửa theo vòng 1: thêm G15, G16; A2 bỏ tự chấm; G10 theo `config v4.heavy`; nguồn sổ lỗi 86/87; ước tính một phép tính; đường cơ sở chỉ E003; số nâng core E003, số lần hạ sàn; G5 vượt trần ở 3 tập; xếp lại A8/B5/A11/A4/B3; ghi giả thuyết; sổ lỗi 40, 29 file test, 57% của 447, mọi lượt bản cuối, M7-M12.
 
