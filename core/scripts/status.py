@@ -513,7 +513,7 @@ def cmd_upgrade_core(a):
         sys.exit('upgrade-core cần lý do ghi "MrBeast quyết <ngày>: ..."')
     # A4 (tổng kết E001-E005): phân loại lần nâng; "cai-tien" (không phải luật Sếp, không phải lỗi chặn) chỉ trước bước 4b
     # (chưa có edl.json), vì sau đó mỗi lần nâng có thể kéo theo render lại và chấm lại chương (V14 mục 11)
-    if a.kind == 'cai-tien' and (ep / 'edl.json').exists():
+    if a.kind == 'cai-tien' and rz.past_4b(ep):
         sys.exit('upgrade-core --kind cai-tien bị từ chối: tập đã qua bước 4b (có edl.json). Cải tiến chờ tập sau; '
                  'luật Sếp chốt dùng --kind sep, lỗi máy chặn tập dùng --kind chan')
     old, new = rz.status(ep).get('core_ver'), rz.core_ver()

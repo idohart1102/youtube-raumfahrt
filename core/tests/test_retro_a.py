@@ -3,7 +3,7 @@ nhân khi chạm trần gỡ cờ. Chạy trên thư mục tạm, không đụng
 
   .venv/bin/python core/tests/test_retro_a.py
 """
-import os, sys, tempfile, types
+import json, os, sys, tempfile, types
 from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / 'core' / 'scripts'))
@@ -62,11 +62,14 @@ check('A0 carry qua chapter_carry_check', sigs.chapter_carry_check(ep, 'ch01')[0
 sigs.chapter_sig, sigs.code_sha_at, sigs._remotion_commits, sigs._frame_diff, rz.gates, rz.gate_state = real
 
 # ---------- A4 ----------
-(ep / 'edl.json').write_text('{}', encoding='utf-8')
 rz_core_ver = rz.core_ver
 rz.core_ver = lambda: 'v2'
 sigs_scan = sigs.auto_carry_scan
 sigs.auto_carry_scan = lambda e, r: {'ready': {}, 'recheck': []}
+# chạy thử E990: khung tập mới có sẵn edl.json rỗng → chưa qua 4b, cải tiến còn được nâng
+(ep / 'edl.json').write_text(json.dumps({'scenes': []}), encoding='utf-8')
+check('A4 edl.json rỗng của khung tập mới chưa tính là qua 4b', not rz.past_4b(ep))
+(ep / 'edl.json').write_text(json.dumps({'scenes': [{'id': 'ch01_s01'}]}), encoding='utf-8')
 try:
     status.cmd_upgrade_core(types.SimpleNamespace(episode=str(ep), kind='cai-tien', reason='MrBeast quyết 2026-12-07: thử'))
     check('A4 cai-tien sau 4b bị từ chối', False)

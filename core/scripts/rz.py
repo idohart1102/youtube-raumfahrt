@@ -283,6 +283,13 @@ def _term_to_exit():
         pass
 
 
+def past_4b(ep: Path) -> bool:
+    """Tập đã có kế hoạch cảnh thật (bước 4b). Chạy thử E990: khung tập mới đã chép sẵn edl.json rỗng (scenes: []),
+    nên "có file edl.json" không có nghĩa là đã qua 4b."""
+    e = load_json(ep / 'edl.json', {}) or {}
+    return bool(e.get('scenes'))
+
+
 def vi_stale(ep: Path) -> str | None:
     """Bản lược script.vi.md tóm bản script.de.md khác bản hiện tại (chạy thử E990, audit trước E006): Sếp đọc bản lược cũ.
     Không chặn (luật: bản lược không chặn tiến độ); signoff và deliver in CẢNH BÁO, điều phối chạy lại gemini_run.py --role script-vi."""
