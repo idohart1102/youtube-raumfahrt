@@ -553,3 +553,4 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-07T10:42:33 prune.py: đã dọn 2 file, giải phóng 0.01 GB
 - 2026-12-07T10:48:31 dọn media bị loại [chunk-cu] build/chunks/s236b__final_45e6f9e93ac7.mp4 (2.8 MB): cảnh s236b không còn trong kế hoạch
 - 2026-12-07T10:48:31 prune.py: đã dọn 1 file, giải phóng 0.00 GB
+- 2026-12-07T11:29:53 upgrade-core 7d23eb19fba8 → dc7993168fe3: MrBeast quyết 2026-12-07: Sếp chốt E005 chuyển luồng v5 + 9router cho cảnh chưa đạt

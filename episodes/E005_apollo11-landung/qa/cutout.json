@@ -1,6 +1,53 @@
 {
- "ts": "2026-12-07T11:17:27",
+ "ts": "2026-12-07T11:43:35",
  "rows": [
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/ai-ekg.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "ai-ekg"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/ai-schreibtisch-stil.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "ai-schreibtisch-stil"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/ai-simraum-stil.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "ai-simraum-stil"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/ai-tonband.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.6923,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 0.996,
+    "touch": 0.0,
+    "ring": 3681
+   },
+   "name": "ai-tonband"
+  },
   {
    "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/cut-bales.png",
    "verdict": "ĐẠT",

@@ -1862,8 +1862,20 @@
    "year": 1969,
    "kind": "illus",
    "illus": {
-    "method": "a",
+    "method": "c",
     "items": [
+     {
+      "tag": "rect",
+      "x": 0,
+      "y": 330,
+      "w": 1920,
+      "h": 380,
+      "at": "ch03_3:Und",
+      "dur": 0.25,
+      "color": "#05080f",
+      "fill": "rgba(5,8,15,0.7)",
+      "width": 0
+     },
      {
       "tag": "text",
       "x": 960,
@@ -1894,10 +1906,21 @@
      "to": {
       "s": 1.06
      }
-    }
+    },
+    "layers": [
+     {
+      "img": "ai-simraum-stil",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.06,
+      "h": 1.0606,
+      "depth": 0,
+      "role": "bg"
+     }
+    ]
    },
-   "illus_method": "a",
-   "illus_reason": "Lệnh hủy trong buổi tập 05/07/1969 (F29); không có hình buổi tập"
+   "illus_method": "c",
+   "illus_reason": "Buổi tập 05/07/1969: nền phòng mô phỏng 9router (ai-simraum, minh họa, không người) + mốc và lệnh hủy (F29)"
   },
   {
    "id": "s314",
@@ -2019,8 +2042,20 @@
    "year": 1969,
    "kind": "illus",
    "illus": {
-    "method": "a",
+    "method": "c",
     "items": [
+     {
+      "tag": "rect",
+      "x": 560,
+      "y": 290,
+      "w": 800,
+      "h": 300,
+      "at": "ch03_9",
+      "dur": 0.25,
+      "color": "#05080f",
+      "fill": "rgba(5,8,15,0.72)",
+      "width": 0
+     },
      {
       "tag": "text",
       "x": 960,
@@ -2051,10 +2086,21 @@
      "to": {
       "s": 1.06
      }
-    }
+    },
+    "layers": [
+     {
+      "img": "ai-schreibtisch-stil",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.06,
+      "h": 1.2563,
+      "depth": 0,
+      "role": "bg"
+     }
+    ]
    },
-   "illus_method": "a",
-   "illus_reason": "Đội rà từng mã báo động (F30, F31); không có hình"
+   "illus_method": "c",
+   "illus_reason": "Đội rà từng mã báo động (F30, F31): nền bàn làm việc kỹ sư 9router (ai-schreibtisch, minh họa, không chữ đọc được)"
   },
   {
    "id": "s261",
@@ -4757,18 +4803,30 @@
    "at": "ch07_11",
    "year": 1969,
    "kind": "illus",
-   "illus_method": "a",
-   "illus_reason": "Nhịp tim Armstrong 150/phút lúc hạ cánh (F46); không có hình",
+   "illus_method": "c",
+   "illus_reason": "Nhịp tim Armstrong 150/phút (F): nền màn hình dao động ký 9router (ai-ekg, minh họa, không số)",
    "illus": {
-    "method": "a",
+    "method": "c",
     "items": [
+     {
+      "tag": "rect",
+      "x": 560,
+      "y": 800,
+      "w": 800,
+      "h": 100,
+      "at": "ch07_11",
+      "dur": 0.25,
+      "color": "#05080f",
+      "fill": "rgba(5,8,15,0.75)",
+      "width": 0
+     },
      {
       "tag": "text",
       "x": 960,
-      "y": 540,
+      "y": 870,
       "text": "PULS · 150 / MIN",
       "at": "ch07_11",
-      "size": 72,
+      "size": 44,
       "font": "mono",
       "color": "red",
       "anchor": "middle",
@@ -4782,7 +4840,18 @@
      "to": {
       "s": 1.06
      }
-    }
+    },
+    "layers": [
+     {
+      "img": "ai-ekg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.06,
+      "h": 1.2563,
+      "depth": 0,
+      "role": "bg"
+     }
+    ]
    }
   },
   {
@@ -5646,10 +5715,10 @@
    "at": "ch09_4+15.00",
    "year": 1969,
    "kind": "illus",
-   "illus_method": "a",
-   "illus_reason": "Sơ đồ phòng điều khiển và phòng phụ, băng ghi âm ở phòng phụ (F); không có hình",
+   "illus_method": "c",
+   "illus_reason": "Sơ đồ phòng điều khiển và phòng phụ; máy ghi âm băng cuộn 9router (ai-tonband, vật chung chung, đất sét trắng) ở phòng phụ (F); không có hình",
    "illus": {
-    "method": "a",
+    "method": "c",
     "camera": {
      "from": {
       "s": 1.0
@@ -5718,35 +5787,25 @@
       "dur": 0.25
      },
      {
-      "tag": "circle",
-      "x": 1300,
-      "y": 520,
-      "r": 60,
-      "at": "ch09_5:Tonband",
-      "color": "red",
-      "width": 5,
-      "grow": true
-     },
-     {
-      "tag": "circle",
-      "x": 1460,
-      "y": 520,
-      "r": 60,
-      "at": "ch09_5:Tonband",
-      "color": "red",
-      "width": 5,
-      "grow": true
-     },
-     {
       "tag": "text",
       "x": 1380,
-      "y": 660,
+      "y": 690,
       "text": "TONBAND",
       "at": "ch09_5:Tonband",
       "size": 30,
       "font": "mono",
       "color": "red",
       "anchor": "middle"
+     }
+    ],
+    "layers": [
+     {
+      "img": "ai-tonband",
+      "x": 0.715,
+      "y": 0.47,
+      "w": 0.17,
+      "h": 0.2015,
+      "depth": 0
      }
     ]
    }

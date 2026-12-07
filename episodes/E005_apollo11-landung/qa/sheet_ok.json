@@ -1245,13 +1245,6 @@
   "ts": "2026-12-06T23:20:47",
   "note": ""
  },
- "s085": {
-  "h0": "2b7468c1f54f",
-  "by": "gpt-6.2-sol",
-  "page_sha": "b930afb09180",
-  "ts": "2026-12-07T10:40:54",
-  "note": "Khung đầu chỉ có nền lưới và logo R. Chữ ALARMCODES hơi nhỏ ở hai khung sau."
- },
  "s092": {
   "h0": "c0f28d6220d3",
   "by": "gpt-6.2-sol",
@@ -1659,11 +1652,11 @@
   "note": "Cả ba khung dùng lại chân dung Steve Bales đã thấy ở s010."
  },
  "s288": {
-  "h0": "950190937c0e",
+  "h0": "a7e4a0aaddca",
   "by": "gpt-6.2-sol",
-  "page_sha": "ee9cec9bedb1",
-  "ts": "2026-12-07T11:16:30",
-  "note": "Cả ba khung hiển thị nhịp tim 150 lần/phút, khớp lời đọc."
+  "page_sha": "d68c1982ff99",
+  "ts": "2026-12-07T11:37:39",
+  "note": ""
  },
  "s289": {
   "h0": "8474cd5c29d5",
@@ -1839,13 +1832,6 @@
   "page_sha": "ee4fe634ebbb",
   "ts": "2026-12-07T10:40:54",
   "note": ""
- },
- "s313": {
-  "h0": "a6212ec512ff",
-  "by": "gpt-6.2-sol",
-  "page_sha": "ee4fe634ebbb",
-  "ts": "2026-12-07T10:40:54",
-  "note": "Hai khung sau hiện rõ «ABBRUCH» dưới dòng «ÜBUNG · 5.7.1969», đúng ngày mô phỏng và khớp lời. [Smithsonian](https://www.smithsonianmag.com/air-space-magazine/troubleshooting-101-1201-actually-and-1202-too-111339271/)"
  },
  "s314": {
   "h0": "220c58cee0e3",
@@ -2065,11 +2051,11 @@
   "note": "Cả ba khung ghi GO cho cả hai mã. Đứng riêng, bảng dễ khiến người xem hiểu là GO vô điều kiện. [Hồi ức Garman, NASA](https://www.nasa.gov/wp-content/uploads/2025/07/garmanjr-3-27-01.pdf#page=24)"
  },
  "s277": {
-  "h0": "0a210c3050cf",
+  "h0": "05c43083c339",
   "by": "gpt-6.2-sol",
-  "page_sha": "ee9cec9bedb1",
-  "ts": "2026-12-07T11:16:30",
-  "note": "Khung 2–3 đặt cuộn băng trong phòng bên cạnh, khớp lời kể."
+  "page_sha": "d68c1982ff99",
+  "ts": "2026-12-07T11:37:39",
+  "note": ""
  },
  "s364": {
   "h0": "ac2cc975015a",
@@ -2106,18 +2092,32 @@
   "ts": "2026-12-07T11:16:30",
   "note": ""
  },
- "s369": {
-  "h0": "17c43295a09d",
-  "by": "gpt-6.2-sol",
-  "page_sha": "b3c755c507e4",
-  "ts": "2026-12-07T11:16:30",
-  "note": "Khung đầu chỉ có nét viền bàn và tiêu đề, nên bối cảnh tiệc chưa rõ. Hai khung sau ghi đúng ngày và nơi. [Thư viện Nixon](https://www.nixonlibrary.gov/research/almanac/august-13-1969)"
- },
  "s194": {
   "h0": "57c44298a71b",
   "by": "gpt-6.2-sol",
   "page_sha": "3d58f4d7e437",
   "ts": "2026-12-07T11:18:03",
   "note": ""
+ },
+ "s085": {
+  "h0": "618791af81fc",
+  "by": "gpt-6.2-sol",
+  "page_sha": "6b7f4791d6c1",
+  "ts": "2026-12-07T11:40:43",
+  "note": ""
+ },
+ "s313": {
+  "h0": "f28360ea7b10",
+  "by": "gpt-6.2-sol",
+  "page_sha": "6b7f4791d6c1",
+  "ts": "2026-12-07T11:40:43",
+  "note": "Cả ba khung ghi «ÜBUNG · 5.7.1969», đúng ngày diễn tập. [Smithsonian](https://www.smithsonianmag.com/air-space-magazine/troubleshooting-101-1201-actually-and-1202-too-111339271/)"
+ },
+ "s369": {
+  "h0": "17c43295a09d",
+  "by": "gpt-6.2-sol",
+  "page_sha": "a390f957c990",
+  "ts": "2026-12-07T11:44:24",
+  "note": "Khung đầu còn dòng tiếng Anh “Stop, Wait, Go” ở góc dưới trái, lạc nội dung cảnh tiệc Apollo 11."
  }
 }
