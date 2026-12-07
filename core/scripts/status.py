@@ -20,6 +20,7 @@ import re
 import sys
 from pathlib import Path
 
+import frame_check
 import rz
 import sigs
 
@@ -53,7 +54,8 @@ def first_three(ep):
 
 
 def needed(ep):
-    need = REQUIRED + chapter_gates(ep) + (['vs-reference'] if first_three(ep) else [])
+    need = REQUIRED + chapter_gates(ep) + ([f'frame-check:{c[8:]}' for c in chapter_gates(ep)] if frame_check.applies(ep) else []) \
+        + (['vs-reference'] if first_three(ep) else [])
     if rz.load_yaml(ep / 'images.yaml'):
         need.append('asset')
     return need

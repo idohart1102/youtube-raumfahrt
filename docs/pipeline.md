@@ -101,8 +101,11 @@ Mục tiêu: lỗi bị bắt càng sớm càng rẻ, **không bao giờ render 
 |---|---|---|---|
 | 1. Kiểm kế hoạch cảnh | Trước khi có hình | Tỉ lệ tư liệu thật (video + ảnh/tài liệu gốc đúng sự kiện có chuyển động camera, Sếp chốt 2026-12-06) từ khoảng 75% (cả tập, 6 phút đầu), 70% mỗi đoạn 6 phút sau, sa bàn trước 2:00, không chữ nguồn trên hình (từ E003), ngân sách thẻ, nhãn, đoạn tư liệu dùng hai lần, cảnh trùng tập khác trong kho, băng tử nạn, thẻ hiện lệch so với từ được nhắc | Máy |
 | 2. Ảnh ghép từng cảnh | Sau khi cắt clip, trước khi render | Sai thời đại, nhãn, ảnh AI lỗi, bảng đo phim, chữ đài TV, watermark, logo của bên khác, chữ nguồn/credit, khung đen; minh họa đúng vật, địa lý, số liệu, không giống ảnh thật | Máy lọc, **GPT 6.2 sol** phán |
+| 3a. Soi khung render (từ E004, sổ lỗi 83) | Sau `render.py --chapter`, **trước** chấm chương | Khung đầu/giữa/cuối ĐÃ RENDER của mọi cảnh có chuyển động (sa bàn, minh họa, doc focus, ảnh motion, push, unify): vùng đen/trống sau chuyển động đẩy trang, chủ thể (hộp alpha PNG) bị cắt mép/lệch tâm/trôi, chữ tràn khung. Ảnh ghép chỉ thấy asset tĩnh nên không bắt được | Máy (`frame_check.py`) |
 | 3. Nháp theo chương | Mỗi chương xong thì kiểm ngay | Chuyển động, điểm cắt, khớp hình với lời, nhạc lấn giọng, tiếng gốc, SFX | **Neon High**, mỗi lần một chương khoảng 2-3 phút |
 | 4. Bản cuối | Sau khi mọi chương ĐẠT | Ghép từ cache, không render lại; máy kiểm âm lượng và chuẩn file; Neon High duyệt lần cuối theo `AGENTS.md` | Máy, **Neon High** |
+
+**Cổng frame-check** (sổ lỗi 83; áp từ `frame_check.from` = E004): `.venv/bin/python core/scripts/frame_check.py <mã> --chapter chNN` (hoặc `--chapters`; `--force` kiểm lại cả cảnh cũ). Đọc file cảnh đã render (`build/chunks/*__final_*.mp4`, không đổi băm render), ghi `qa/frame_check/chNN.jpg` (ảnh ghép khung render, lỗi tô đỏ), `qa/frame_check/chNN.md`, `qa/frame_check.json` (kết quả theo vân tay cảnh: cảnh không đổi giữ kết quả) và cổng `frame-check:chNN` (người ghi `frame_check.py`). Lỗi thì KHÔNG ĐẠT, chỉ ra cảnh, mã thoát 1, và `gemini_run.py --role qc-chapter` từ chối chấm tới khi cổng ĐẠT ở bản hiện tại; `status.py signoff` đòi đủ cổng. Ngưỡng ở `config.yaml frame_check`. Ngoại lệ chỉ Opus (`status.py override --gate frame-check:chNN --reason`). Worker vẫn nên tự mở ảnh ghép xem khung giữa/cuối trước khi gửi chấm.
 
 **Kỹ thuật bắt buộc**: hình render theo cảnh, **âm thanh trộn thành một bản liền cho cả tập** rồi ghép vào. Render rời từng cảnh cả hình lẫn tiếng sẽ làm nhạc và tiếng nền bị giật ở mối nối. Sửa một cảnh chỉ render lại hình của cảnh đó.
 
@@ -167,7 +170,7 @@ Mọi lệnh chạy từ gốc repo: `.venv/bin/python core/scripts/<script>.py`
 | 4b | `timeline.py`, `plan_lint.py` | Dòng thời gian, phụ đề `.srt`, mốc chương; **lớp chặn 1** | Opus viết `edl.json`; máy |
 | 4c | `gen_images.py`, `prep_assets.py`, `contact_sheet.py`, `gpt_review.py asset/sheet` | Ảnh AI, cắt clip, ảnh ghép; **lớp chặn 2** | máy, GPT 6.2 sol |
 | 4d | Opus sửa `edl.json` theo `qa/sheet_review.md` (vai `builder-p2` còn trong máy, luồng v4 không dùng) | Sửa gộp Pha 2 | Opus |
-| 4e | `mix_audio.py`, `render.py --chapter`, `gemini_run.py --role qc-chapter` | Trộn âm liền, render theo cảnh có cache, nháp chương; **lớp chặn 3** | máy, Neon High |
+| 4e | `mix_audio.py`, `render.py --chapter`, **`frame_check.py --chapter chNN` (cổng `frame-check:chNN`, từ E004)**, `gemini_run.py --role qc-chapter` | Trộn âm liền, render theo cảnh có cache, nháp chương; **lớp chặn 3** | máy, Neon High |
 | 5 | skill `dong-goi` + `tao-thumbnail`, `gpt_review.py thumb`, `gemini_run.py --role qc-thumbnail / qc-package`, `meta_check.py`, `status.py thumb-offer / thumb-choice` | Thumbnail (2 phương án, giao kho cả 2, Sếp chọn khi đăng), metadata | Opus, GPT 6.2 sol, Carbon Med, Neon Med, Sếp |
 | 6a-6b | `render.py --final`, `gemini_run.py --role qc-final / vs-reference` | Ghép từ cache, 3 đoạn 480p; **lớp chặn 4** | máy, Neon High |
 | 6c | `preview.py`, `status.py dieu9 / signoff` | Chốt mắt, bảng kiểm Điều 9, khóa mã băm | Opus |
