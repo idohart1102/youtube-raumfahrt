@@ -6,7 +6,9 @@ spec.json:
 {
   "out": "episodes/apollo-12/thumb-A.jpg",
   "layout": "A" | "B" | "C",            # A vật thể bên phải, B chân dung bên phải, C ảnh tràn khung + số liệu
-  "image": "đường dẫn ảnh tư liệu (đã có giấy phép, ghi trong bảng nguồn)",
+  "image": "đường dẫn ảnh tư liệu (đã có giấy phép, ghi trong bảng nguồn); hoặc file video + "t": giây lấy khung",
+  "trim_bars": false,                   # true: bỏ dải đen quanh khung (phim 4:3 trong 16:9)
+  "crop": [0.1, 0.0, 0.9, 0.7],         # tùy chọn: cắt sát chủ thể (phân số 0-1), không tạo file trung gian
   "focus": [0.5, 0.6],                  # điểm giữ khi cắt ảnh (0-1)
   "lines": [ {"text": "BLITZ IN", "size": 200, "color": "white"},
              {"text": "DIE RAKETE", "size": 160, "color": "ice"} ],   # tối đa 6 từ, có từ khóa chủ đề (v5.2)
@@ -111,10 +113,34 @@ def tag(d, text, pos, anchor_right=False):
     d.text((x, y), text, font=f, fill=COLORS["white"])
 
 
+def load_source(s):
+    """Ảnh nguồn: file ảnh, hoặc khung của video ("image": *.mp4/*.mov + "t": giây). Rồi "trim_bars": true bỏ dải đen hai bên/trên
+    dưới (phim 4:3 trong khung 16:9), "crop": [x0, y0, x1, y1] (phân số 0-1) cắt sát chủ thể. Chạy thử E990: thiếu các tham số này
+    nên phải tạo file cắt trung gian ngoài nhap.yaml, prune không biết mà dọn."""
+    import subprocess, tempfile  # noqa: E401
+    path = Path(s["image"])
+    if path.suffix.lower() in (".mp4", ".mov", ".mkv", ".webm", ".m4v"):
+        with tempfile.TemporaryDirectory() as td:
+            f = Path(td) / "frame.png"
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(s.get("t", 0)), "-i", str(path), "-frames:v", "1", str(f)], check=True)
+            im = Image.open(f).convert("RGB")
+            im.load()
+    else:
+        im = Image.open(path).convert("RGB")
+    if s.get("trim_bars"):
+        box = im.convert("L").point(lambda v: 255 if v > 12 else 0).getbbox()
+        if box:
+            im = im.crop(box)
+    if s.get("crop"):
+        x0, y0, x1, y1 = s["crop"]
+        im = im.crop((int(im.width * x0), int(im.height * y0), int(im.width * x1), int(im.height * y1)))
+    return im
+
+
 def main(spec_path):
     s = json.loads(Path(spec_path).read_text())
     out = Path(s["out"]); out.parent.mkdir(parents=True, exist_ok=True)
-    src = Image.open(s["image"]).convert("RGB")
+    src = load_source(s)
     lay = s.get("layout", "A")
     if lay == "A":
         canvas = side_panel(grade(cover(src, (700, H), s.get("focus", [0.5, 0.5])), s), 700, 220)

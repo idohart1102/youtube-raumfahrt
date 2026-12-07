@@ -52,6 +52,18 @@ def main():
 
 
 def run(scr):
+    # chạy thử E990: render_thumb không cắt/zoom, không lấy khung video → file cắt trung gian ngoài nhap.yaml
+    sys.path.insert(0, str(HERE.parents[1] / '.agents' / 'skills' / 'dong-goi' / 'scripts'))
+    import render_thumb as RT  # noqa: PLC0415
+    from PIL import Image  # noqa: PLC0415
+    im = Image.new('RGB', (400, 200), (0, 0, 0))
+    im.paste(Image.new('RGB', (300, 200), (200, 120, 60)), (50, 0))
+    im.save(scr / 'bars.png')
+    a = RT.load_source({'image': str(scr / 'bars.png'), 'trim_bars': True})
+    b = RT.load_source({'image': str(scr / 'bars.png'), 'trim_bars': True, 'crop': [0.5, 0.0, 1.0, 0.5]})
+    case('render_thumb: trim_bars bỏ dải đen, crop cắt theo phân số (không cần file trung gian)',
+         a.size == (300, 200) and b.size == (150, 100), f'{a.size} {b.size}')
+
     # chạy thử E990: --restore-chunks rồi --final ghép lại ra file khác vài byte, cổng final mất ĐẠT oan dù không đổi hình nào
     import render as RD  # noqa: PLC0415
     epf = scr / 'E990_final'
