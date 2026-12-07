@@ -4,6 +4,11 @@ description: Làm và chọn thumbnail cho kênh Raumzeugen (và kênh/ngôn ng�
 ---
 
 # Làm thumbnail từ mẫu thắng thật, dưới nguyên tắc kênh, Sếp chọn khi đăng (2026-12-06; luật v5.0, v5.4: giao kho cả 2 không chờ, v5.2: phép thử 1 giây, ≤ 6 từ, từ khóa chủ đề được trùng tiêu đề, không ô nhãn thời điểm)
+
+## Phân vai v5 (từ E006; E004, E005 giữ cách cũ bên dưới)
+Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` mục 12; máy: `roles.py`, `runner.py`, `core/runner_perms.yaml`. Người chạy máy chỉ làm việc cơ học (danh sách 4.4), lệnh lấy từ `runner.py cmd <bước> --ep <mã>`; hỏng 2 lần cùng việc thì `--skip 1` (người kế), ghi `log.md`. Mọi việc đổi chữ kịch bản, nguồn, nghĩa cảnh, ngoại lệ về Opus. Phiên Opus nhận đúng một gói `pack.py <mã> --session <phiên>` (≤ 60k token), không tự mở `edl.json` cả tập, `gates.jsonl`, `log.md`, phiếu nguyên file.
+- Opus Medium (phiên `pack.py <mã> --session thumbnail`): 2 hướng cụ thể (khung nguồn, cắt, chữ ≤ 6 từ, bố cục), đối chiếu nguyên tắc kênh, duyệt 2 phương án. Người chạy máy Neon Low → Sonnet 5.5 Medium (`runner.py cmd thumbnail`): dựng `render_thumb.py`, tờ kiểm, `thumb-offer`. Chấm: Carbon Medium `qc-thumbnail`, GPT `gpt_review.py thumb`, vidIQ (Sonnet, `status.py vidiq`). Neon Medium không làm bước này (chấm gói).
+
 Đây là **chỗ duy nhất** quy định cách làm và chọn thumbnail. `dong-goi` (gđ 1, 2, 3), `qc-tap` bước 1, `san-xuat-tap`, `docs/pipeline.md` trỏ về đây. Phương pháp giống skill `dat-tieu-de` (commit 2bc87fa): kiểm credit → nhánh A vidIQ / nhánh B miễn phí → mẫu ≥ 100.000 view → tổng hợp → đúng 2 phương án → chấm → đối chiếu nguyên tắc kênh → **thumb-offer, giao kho cả 2** (Sếp chọn khi đăng, luật v5.4).
 
 **Thứ bậc (Sếp đặt, bắt buộc)**: nguyên tắc chung của kênh **đứng trên** mẫu bên ngoài.

@@ -4,6 +4,14 @@ description: Bước 4b-4e của Raumzeugen - kế hoạch cảnh (edl.json), đ
 ---
 
 # Dựng tập
+
+## Phân vai v5 (từ E006; E004, E005 giữ cách cũ bên dưới)
+Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` mục 12; máy: `roles.py`, `runner.py`, `core/runner_perms.yaml`. Người chạy máy chỉ làm việc cơ học (danh sách 4.4), lệnh lấy từ `runner.py cmd <bước> --ep <mã>`; hỏng 2 lần cùng việc thì `--skip 1` (người kế), ghi `log.md`. Mọi việc đổi chữ kịch bản, nguồn, nghĩa cảnh, ngoại lệ về Opus. Phiên Opus nhận đúng một gói `pack.py <mã> --session <phiên>` (≤ 60k token), không tự mở `edl.json` cả tập, `gates.jsonl`, `log.md`, phiếu nguyên file.
+- 4b kế hoạch cảnh, **một phiên Opus High mỗi chương**: người chạy máy (Neon Medium → Sonnet 5.5 Medium; không Codex vì GPT soi) chạy `candidates.py <mã> --chapter chNN` (tờ ứng viên: 1 mốc lời × ≤ 3 ứng viên × 3 khung) rồi `pack.py <mã> --session ke-hoach-chuong --chapter chNN`. Opus xem từng trang, xin thêm (`--more <mốc>`, `--src/--range`) hoặc phóng khung (`--zoom <mốc>/<A>/<n>`), chọn và viết phần `edl` của chương **một lần**; người chạy máy ghép `edl.json`, chạy `timeline.py`, `plan_lint.py`. Phiên giữ mở qua lượt GPT soi ảnh ghép đầu (≤ 50 phút).
+- 4b+ minh họa/ảnh AI: Opus High (gói `--session minh-hoa --chapter chNN`) viết code minh họa, ý đồ + prompt ảnh; người chạy máy `tao_anh` gọi `gen_images.py <mã> --runner <model>` (9router `cx/gpt-image-2.6-sunburst`; máy chặn Codex), cắt nền, `check_cutout.py`; GPT soi `gpt_review.py asset`.
+- 4c-4d: máy cắt clip, ảnh ghép, GPT soi. Lỗi cơ học (danh sách 4.4) người chạy máy sửa; lỗi nội dung: `candidates.py <mã> --replace-review` (tờ thay thế) → Opus phiên `--session sua-noi-dung --chapter chNN`, chọn theo lô.
+- 4e: người chạy máy render, `frame_check.py`, gửi `qc-chapter` song song; lỗi nội dung trong phiếu chương về Opus vòng đầu (một phiên/chương). Chương < 80 hoặc cảnh trượt 2 lượt → Opus.
+
 Bộ mẫu: `core/remotion/` (bộ áo theo kênh, `docs/bo-ao.md`). Hợp đồng dữ liệu: `core/remotion/src/types.ts`. Cú pháp mốc thời gian: đầu file `core/scripts/timeline.py`.
 
 ## Pha 1 (Opus, rồi đóng phiên)

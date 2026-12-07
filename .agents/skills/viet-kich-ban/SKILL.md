@@ -4,6 +4,15 @@ description: Bước 3 của Raumzeugen - số liệu thô, brief, facts.md, k�
 ---
 
 # Viết kịch bản
+
+## Phân vai v5 (từ E006; E004, E005 giữ cách cũ bên dưới)
+Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` mục 12; máy: `roles.py`, `runner.py`, `core/runner_perms.yaml`. Người chạy máy chỉ làm việc cơ học (danh sách 4.4), lệnh lấy từ `runner.py cmd <bước> --ep <mã>`; hỏng 2 lần cùng việc thì `--skip 1` (người kế), ghi `log.md`. Mọi việc đổi chữ kịch bản, nguồn, nghĩa cảnh, ngoại lệ về Opus. Phiên Opus nhận đúng một gói `pack.py <mã> --session <phiên>` (≤ 60k token), không tự mở `edl.json` cả tập, `gates.jsonl`, `log.md`, phiếu nguyên file.
+- 3a số liệu thô: Carbon Medium (`gemini_run.py --role research`).
+- 3b brief + facts: Opus High (gói `pack.py <mã> --session brief`: raw tóm tắt, `qa/facts_nghi.md`). Kiểm: Neon Medium `fact-check` **và** GPT `facts_xcheck.py <mã>` (một lượt mỗi bản `facts.md`; tự gộp thành `qa/facts_nghi.md`). Người chạy máy bước này là Sonnet (Neon Medium và GPT đều chấm).
+- 3c kịch bản: **Opus High viết toàn bộ** (gói `--session viet-kich-ban`: lời hứa, brief, facts, sổ tay đạo diễn H, sổ tay A, tư liệu tóm tắt). Sửa theo `--session sua-kich-ban` (dòng lỗi Neon High + A.9), ≤ 2 vòng. Chấm: máy A.9, Neon High `qc-script`.
+- 3c+ `script.vi.md`: Neon Medium `gemini_run.py --role script-vi <mã>` tóm theo khung cố định (máy kiểm khung rồi mới ghi; lệch khung thì giữ ở `qa/`), không chặn. Opus không viết bản lược nữa.
+- 3d bảng phủ + hình mở + ý đồ hình: Opus High (gói `--session bang-phu`); ghi ý đồ 10-15 dòng mỗi chương ở `y_do.md` (mục `## chNN`), phiên kế hoạch cảnh đọc mục này. `coverage.py` báo nguồn tập trung.
+
 Luật: hiến pháp; sổ tay A (A.1-A.11); `promise.md`; `docs/review-brief.md` mục "Kịch bản".
 
 1. **Số liệu thô (Carbon Med)**: `gemini_run.py --role research <mã>`, rồi chép phần trả lời vào `raw.md`.
