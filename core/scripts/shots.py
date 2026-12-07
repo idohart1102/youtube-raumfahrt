@@ -128,6 +128,18 @@ def _same_shot(a, b) -> bool:
     return abs((a['end'] - a['start']) - (b['end'] - b['start'])) <= 0.03
 
 
+def shot_root(db, k):
+    """Mã mảnh đầu của cảnh gốc chứa mảnh k (lần ngược các mảnh liền nhau của cùng cảnh gốc dài bị chia theo MAXLEN), hoặc k.
+    Chạy thử E990: s018 (F05@89.7) và s011 (F05@83.2) là hai mảnh của một cú máy, kiểm lặp góc máy so mã mảnh nên bỏ lọt."""
+    if not k or k not in db:
+        return k
+    seq = sorted((v['start'], x) for x, v in db.items() if v['src'] == db[k]['src'])
+    i = [x for _, x in seq].index(k)
+    while i > 0 and _same_shot(db[seq[i - 1][1]], db[seq[i][1]]):
+        i -= 1
+    return seq[i][1]
+
+
 def within(db, src, t0, t1, tol=0.25):
     """Mã cảnh danh mục chứa trọn đoạn [t0, t1] của nguồn src (đã mô tả), hoặc None.
     Chạy thử E990 (audit trước E006): cảnh gốc dài bị chia mảnh ~8 s chỉ để mô tả; mép mảnh không phải điểm cắt của phim, nên đoạn

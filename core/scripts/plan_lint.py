@@ -326,6 +326,19 @@ def _in_facts(tok: str, facts: str) -> bool:
 IC_KEYS = {'type', 'text', 'at', 'dur'}
 
 
+def drawn_text_facts(epi, facts, E, W, strict):
+    """Số trên chữ vẽ trong minh họa / sa bàn (illus.items, sabaan.items tag text/label) phải có trong facts.md, như thẻ thông tin
+    (chạy thử E990: tờ giấy mã báo động vẽ "1201" mà facts.md không có, chỉ Neon High bắt ở vòng chương). strict: E006 trở đi chặn."""
+    for sc in epi['scenes']:
+        for key in ('illus', 'sabaan'):
+            for it in ((sc.get(key) or {}).get('items') or []):
+                txt = str(it.get('text') or it.get('label') or '') if isinstance(it, dict) else ''
+                miss = [x for x in dict.fromkeys(NUMS.findall(txt)) if not _in_facts(x, facts)]
+                if miss:
+                    (E if strict else W).append(f'{sc["id"]}: chữ "{txt[:40]}" trên hình có {", ".join(miss)} không có trong facts.md: '
+                                                'mọi con số trên hình phải qua cổng kiểm sự thật (thêm dòng facts có nguồn, hoặc bỏ số)')
+
+
 def infocard_decl_checks(plan, epi, on, E):
     """Thẻ / thanh khai trong edl.json mà bộ dựng không vẽ (Fable 5.2 vòng 1): khai ở tập trước E006, infocard không phải dict hay
     có khóa lạ, chapter_bars cho chương không có (kể cả chương 0 mở đầu, không có thanh) thì báo lỗi thay vì bỏ im lặng."""
@@ -827,6 +840,7 @@ def main():
     if L3:
         caption_checks(epi, ctx, _plan, foot, content_end, E, W)
     infocard_decl_checks(rz.load_json(ep / 'edl.json', {}), epi, rz.cards6(ep), E)
+    drawn_text_facts(epi, (ep / 'facts.md').read_text(encoding='utf-8') if (ep / 'facts.md').exists() else '', E, W, rz.ep_num(ep) >= 6)
     if rz.cards6(ep):  # thẻ thông tin + thanh dòng thời gian chương (Sếp chốt 2026-12-07, từ E006)
         _facts = (ep / 'facts.md').read_text(encoding='utf-8') if (ep / 'facts.md').exists() else ''
         infocard_checks(epi, content_end, _facts, E, W)
@@ -944,7 +958,9 @@ def main():
     if True:
         _sdb = rz.load_json(ep / 'qa' / 'shots.json', {})
         _pos = {s['id']: (k, s['start']) for k, s in enumerate(epi['scenes'])}
-        _rows = sorted((_pos[c['id']][1], _pos[c['id']][0], c['id'], _shots.within(_sdb, c['src'], *rz.src_span(c)))
+        # so theo cảnh gốc (shot_root): hai mảnh ~8 s của cùng một cú máy dài là cùng cảnh (chạy thử E990: s018/s011 lọt)
+        _rows = sorted((_pos[c['id']][1], _pos[c['id']][0], c['id'],
+                        _shots.shot_root(_sdb, _shots.within(_sdb, c['src'], *rz.src_span(c))))
                        for c in cuts if c['id'] in _pos)
         for i, (t, k, a, sh) in enumerate(_rows):
             for t2, k2, b2, sh2 in _rows[i + 1:]:

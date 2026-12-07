@@ -52,6 +52,28 @@ def main():
 
 
 def run(scr):
+    # chạy thử E990: số vẽ trên minh họa ("1201") không có trong facts.md mà không máy nào bắt
+    epx = {'scenes': [{'id': 's019', 'illus': {'items': [{'tag': 'text', 'text': '1201'}, {'tag': 'text', 'text': '1202'},
+                                                          {'tag': 'text', 'text': 'GO'}]}},
+                      {'id': 's020', 'sabaan': {'items': [{'tag': 'label', 'label': '15 km'}]}}]}
+    E, W = [], []
+    PL.drawn_text_facts(epx, '| F03 | Mã 1202 | x |\n| F04 | 15 km | y |', E, W, True)
+    case('số trên chữ minh họa không có trong facts.md bị chặn (từ E006), số có trong facts thì qua',
+         len(E) == 1 and '1201' in E[0] and not W, '; '.join(E + W))
+    E, W = [], []
+    PL.drawn_text_facts(epx, '', E, W, False)
+    case('tập trước E006: chỉ cảnh báo', not E and len(W) == 3, '; '.join(W))
+    # chạy thử E990: hai mảnh ~8 s của cùng một cú máy (danh mục cũ không có group) được coi là cùng cảnh gốc
+    import shots as SH  # noqa: PLC0415
+    db = {'F05@75.0': {'src': 'F05', 'start': 75.0, 'end': 83.2, 'split': False},
+          'F05@83.2': {'src': 'F05', 'start': 83.2, 'end': 89.66, 'split': True},
+          'F05@89.7': {'src': 'F05', 'start': 89.66, 'end': 96.12, 'split': True},
+          'F05@96.1': {'src': 'F05', 'start': 96.12, 'end': 99.0, 'split': False}}
+    case('shot_root: mảnh sau của cùng cú máy về mảnh đầu; cảnh thật khác giữ mã riêng',
+         SH.shot_root(db, 'F05@89.7') == 'F05@83.2' and SH.shot_root(db, 'F05@83.2') == 'F05@83.2'
+         and SH.shot_root(db, 'F05@96.1') == 'F05@96.1' and SH.shot_root(db, 'F05@75.0') == 'F05@75.0',
+         str([SH.shot_root(db, k) for k in db]))
+
     # chạy thử E990: gen_images tạo ảnh 9router xong không khai origin/tool, meta_check cảnh báo "thiếu trường origin"
     import gen_images as GI  # noqa: PLC0415
     epi = scr / 'img-ep'
