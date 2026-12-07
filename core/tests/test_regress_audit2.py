@@ -52,6 +52,19 @@ def main():
 
 
 def run(scr):
+    # chạy thử E990: gen_images tạo ảnh 9router xong không khai origin/tool, meta_check cảnh báo "thiếu trường origin"
+    import gen_images as GI  # noqa: PLC0415
+    epi = scr / 'img-ep'
+    epi.mkdir()
+    (epi / 'images.yaml').write_text("ai01:\n  kind: illustration\n  prompt: 'x'\nai02: {kind: illustration, prompt: y}\n"
+                                     "cut1: {kind: illustration, origin: real_cutout}\n", encoding='utf-8')
+    sha0 = rz.images_yaml_sha(epi / 'images.yaml')
+    got = GI.mark_origin(epi, ['ai01', 'ai02', 'cut1'])
+    y = rz.load_yaml(epi / 'images.yaml')
+    case('gen_images tự khai origin ai + tool cho ảnh vừa tạo, không đụng mục đã khai, mã băm cổng giữ',
+         got == ['ai01', 'ai02'] and y['ai01'].get('origin') == 'ai' and str(y['ai02'].get('tool', '')).startswith('9router/')
+         and y['cut1']['origin'] == 'real_cutout' and rz.images_yaml_sha(epi / 'images.yaml') == sha0, f'{got} {y}')
+
     # chạy thử E990: gemini_run.stage_media không chép thumbnail cho vai qc-thumbnail (vòng chép nằm nhầm trong nhánh lexicon)
     import gemini_run as GR  # noqa: PLC0415
     ept = scr / 'thumb-ep'

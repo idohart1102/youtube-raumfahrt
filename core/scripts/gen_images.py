@@ -113,6 +113,30 @@ def gen(ep, iid, job, k, runner=''):
     return {k2: v for k2, v in rec.items() if k2 != 'prompt'}
 
 
+def mark_origin(ep, ids):
+    """Mục vừa tạo thành công mà chưa khai `origin` thì khai `origin: ai`, `tool: 9router/<model>` (chạy thử E990: thiếu là
+    meta_check/status cảnh báo, người chạy phải nhớ gọi images_origin.py). Chèn chữ như images_origin.py, mã băm cổng giữ nguyên."""
+    import images_origin  # noqa: PLC0415
+    p = ep / 'images.yaml'
+    imgs = rz.load_yaml(p) or {}
+    todo = [i for i in ids if isinstance(imgs.get(i), dict) and not imgs[i].get('origin')]
+    if not todo:
+        return []
+    text, sha0 = p.read_text(encoding='utf-8'), rz.images_yaml_sha(p)
+    for i in todo:
+        text = images_origin.insert(text, i, [('origin', 'ai'), ('tool', f'9router/{MODEL}')])
+    tmp = p.with_name(f'.{p.name}.origin.tmp')
+    tmp.write_text(text, encoding='utf-8')
+    got = rz.load_yaml(tmp) or {}
+    if any((got.get(i) or {}).get('origin') != 'ai' for i in todo) or rz.images_yaml_sha(tmp) != sha0:
+        tmp.unlink()
+        print('CẢNH BÁO: không tự khai được origin, chạy images_origin.py --apply')
+        return []
+    tmp.replace(p)
+    rz.log(ep, 'gen_images.py: khai origin ai ' + ', '.join(todo) + f' (9router/{MODEL})')
+    return todo
+
+
 def runner_problem(runner: str) -> str:
     """'' nếu người gọi hợp lệ cho bước tao_anh (thuộc chuỗi, khác người soi); ngược lại lý do."""
     ok = roles.chain('tao_anh')
@@ -155,6 +179,7 @@ def main():
     with ThreadPoolExecutor(a.parallel) as ex:
         res = list(ex.map(lambda i: gen(ep, i, jobs[i], k, a.runner), todo))
     ok = [r for r in res if r.get('outcome') == 'success']
+    mark_origin(ep, [r['id'] for r in ok])
     st = rz.status(ep)
     cost = st.get('cost') or {}
     cost['images'] = int(cost.get('images') or 0) + len(ok)
