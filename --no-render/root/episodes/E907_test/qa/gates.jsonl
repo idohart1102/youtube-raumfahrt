@@ -1,4 +1,0 @@
-{"ts": "2026-12-07T08:00:00", "gate": "coverage", "round": 1, "verdict": "KHÔNG ĐẠT", "score": null, "by": "gpt-6.2-sol", "out": "qa/coverage_review.md", "out_sha": "4459458e3b74", "in_sha": "x", "note": "3 mốc (0 giữ từ lượt trước), 1 SAI"}
-{"ts": "2026-12-07T08:00:00", "gate": "coverage", "round": 2, "verdict": "KHÔNG ĐẠT", "score": null, "by": "gpt-6.2-sol", "out": "qa/coverage_review.md", "out_sha": "5b123719b447", "in_sha": "x", "note": "3 mốc (3 giữ từ lượt trước), 1 SAI"}
-{"ts": "2026-12-07T08:00:00", "gate": "coverage", "round": 3, "verdict": "KHÔNG ĐẠT", "score": null, "by": "gpt-6.2-sol", "out": "qa/coverage_review.md", "out_sha": "99a65dc09dbb", "in_sha": "x", "note": "3 mốc (2 giữ từ lượt trước), 1 SAI"}
-{"ts": "2026-12-07T08:00:00", "gate": "coverage", "round": 4, "verdict": "KHÔNG ĐẠT", "score": null, "by": "gpt-6.2-sol", "out": "qa/coverage_review.md", "out_sha": "4459458e3b74", "in_sha": "x", "note": "3 mốc (0 giữ từ lượt trước), 1 SAI"}
