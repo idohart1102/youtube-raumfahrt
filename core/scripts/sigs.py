@@ -363,6 +363,11 @@ def current(ep: Path, gate: str):
             if got:
                 return got
         return chapter_sig(ep, ch)
+    if gate.startswith('frame-check:'):  # sổ lỗi 83: vân tay các cảnh của chương (khớp frame_check.chapter_sig), không đổi băm render
+        import frame_check  # noqa: PLC0415
+        import render  # noqa: PLC0415
+        ch = gate.split(':', 1)[1]
+        return frame_check.chapter_sig([c for c in render.plan_chunks(ep, rz.load_json(ep / 'build' / 'episode.json'), 'final')[0] if c['ch'] == ch])
     if gate == 'audio-master':
         return _f(ep, 'build/audio/master.wav', 'build/audio_plan.json')
     if gate in ('final', 'vs-reference'):  # bản chỉ thêm lớp logo giữ kết quả chấm của bản cũ (logo.py carry, sổ lỗi 54)

@@ -176,6 +176,18 @@ caps:          # trần vòng (bộ máy bản 4, mục 6)
   final: 3              # = 2 vòng sửa
   thumbnail: 3
 
+frame_check:     # cổng soi khung render cảnh có chuyển động (sổ lỗi 83), trước chấm chương
+  from: 4          # áp từ E004
+  empty_luma: 14   # ô lưới 16x9 có độ sáng trung bình dưới mức này là ô trống/đen
+  empty_jump: 0.25 # khung giữa/cuối trống hơn khung đầu quá mức này (và trống > empty_min) là lỗi
+  empty_min: 0.5
+  empty_all: 0.92  # sa bàn/minh họa/ảnh: trống quá mức này là gần như đen cả khung
+  cut_max: 0.10    # chủ thể bị cắt mép khung quá phần diện tích này (so với khung đầu)
+  safe_x: [0.10, 0.90]
+  safe_y: [0.08, 0.92]
+  drift_max: 0.25  # tâm chủ thể trôi quá mức này (theo bề khung) giữa khung đầu và cuối
+  text_margin: 0.01
+
 script:
   v5_from: 3       # từ E003: thiếu tiếng gốc trong 6 phút đầu và kịch bản giống tập khác là LỖI (trước đó chỉ cảnh báo)
 

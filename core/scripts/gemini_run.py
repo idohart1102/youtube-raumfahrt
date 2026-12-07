@@ -281,6 +281,13 @@ def main():
         ok, why = sigs.state(ep, 'coverage')  # bộ máy bản 5 (B4): bảng phủ tư liệu do GPT soi phải ĐẠT trước cổng kịch bản
         if not ok:
             sys.exit(f'bảng phủ tư liệu chưa ĐẠT ở bản hiện tại ({why}): coverage.py {rz.code_of(ep)} --review trước cổng kịch bản')
+    if gate == 'chapter':  # sổ lỗi 83: khung render của cảnh có chuyển động phải qua frame_check.py trước người chấm
+        import frame_check  # noqa: PLC0415
+        if frame_check.applies(ep):
+            ok, why = sigs.state(ep, f'frame-check:{a.chapter}')
+            if not ok:
+                sys.exit(f'frame-check:{a.chapter} chưa ĐẠT ở bản hiện tại ({why}): chạy frame_check.py {rz.code_of(ep)} --chapter {a.chapter} '
+                         '(xem qa/frame_check/), sửa cảnh nếu lỗi, trước khi chấm chương')
     if gate == 'final':
         ok, why = sigs.state(ep, 'render-check')
         if not ok:
