@@ -95,16 +95,24 @@ def gpt_pass(ep):
 
 
 def neon_rows(ep):
-    """Dòng NGHI/SAI của phiếu fact-check Neon Medium mới nhất: {mã: (kết quả, ghi chú)}."""
-    fs = sorted((ep / 'qa').glob('fact-check_v*.md'), key=lambda p: int(re.search(r'_v(\d+)', p.name).group(1)))
-    if not fs:
-        return {}, None
+    """Dòng NGHI/SAI của phiếu fact-check Neon Medium CHẤM ĐÚNG BẢN facts hiện tại: {mã: (kết quả, ghi chú)}, tên phiếu.
+    Chạy thử E990 (audit trước E006): Neon và GPT chạy song song, GPT xong trước thì bảng gộp lấy nhầm phiếu Neon của bản facts cũ.
+    Phiếu mới nhất không khớp bản hiện tại thì không gộp (ghi rõ); gemini_run.py --role fact-check gộp lại khi Neon xong."""
+    import sigs  # noqa: PLC0415
+    cur = sigs.current(ep, 'facts')
+    recs = [g for g in rz.gates(ep) if g.get('gate') == 'facts' and g.get('out') and g.get('in_sha') == cur and g.get('verdict') != 'LỖI']
+    if not recs:
+        fs = sorted((ep / 'qa').glob('fact-check_v*.md'))
+        return {}, (f'(chưa chấm bản facts này; phiếu cũ {fs[-1].name} không gộp)' if fs else None)
+    f = ep / recs[-1]['out']
+    if not f.exists():
+        return {}, f'(phiếu {f.name} không còn trên máy)'
     out = {}
-    for l in fs[-1].read_text(encoding='utf-8').splitlines():
+    for l in f.read_text(encoding='utf-8').splitlines():
         c = [x.strip() for x in l.strip().strip('|').split('|')]
         if len(c) >= 4 and re.fullmatch(r'F\d+[a-z]?', c[0]) and re.search(r'NGHI|SAI', c[1]):
             out[c[0]] = (re.sub(r'\*', '', c[1]), c[3] if len(c) > 3 else '')
-    return out, fs[-1].name
+    return out, f.name
 
 
 def merge(ep):

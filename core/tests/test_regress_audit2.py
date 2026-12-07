@@ -137,6 +137,19 @@ def run(scr):
                         capture_output=True, text=True).stdout
     case('L27 render.concat: đủ 60 khung, có tiếng, dài 2 s', nf == 60 and '"audio"' in el and abs(rz.duration(out) - 2.0) < 0.1, f'{nf} {rz.duration(out)}')
 
+    # chạy thử E990: bảng gộp facts không lấy phiếu Neon của bản facts cũ (Neon và GPT chạy song song)
+    import facts_xcheck  # noqa: PLC0415
+    (ep / 'facts.md').write_text('| Mã | Dữ kiện | Nguồn |\n|---|---|---|\n| F01 | 20. Juli 1969 | [A]; [B] |\n', encoding='utf-8')
+    (ep / 'qa').mkdir(exist_ok=True)
+    (ep / 'qa' / 'fact-check_v1.md').write_text('| F01 | NGHI | x | ngày cũ sai |\n', encoding='utf-8')
+    med = rz.CFG['models']['gemini_med']
+    rz.gate_log(ep, 'facts', 'KHÔNG ĐẠT', med, ep / 'qa' / 'fact-check_v1.md', score=60, in_sha='bancu', rnd=1)
+    n0, f0 = facts_xcheck.neon_rows(ep)
+    rz.gate_log(ep, 'facts', 'ĐẠT', med, ep / 'qa' / 'fact-check_v1.md', score=90, in_sha=sigs.current(ep, 'facts'), rnd=2)
+    n1, f1 = facts_xcheck.neon_rows(ep)
+    case('E990 facts_xcheck: phiếu Neon của bản facts cũ không vào bảng gộp; phiếu đúng bản thì vào',
+         n0 == {} and 'chưa chấm bản facts này' in (f0 or '') and 'F01' in n1, f'{n0} {f0} {n1} {f1}')
+
     # sổ lỗi 59: ngoại lệ do MrBeast quyết ghi đúng người quyết và chép nguyên kết luận cổng
     (ep / 'qa').mkdir(exist_ok=True)
     rz.save_yaml(ep / 'status.yaml', {'step': '4e'})

@@ -550,6 +550,9 @@ def main():
     if gate == 'final':
         rz.set_status(ep, final_score=score)
     print(f'{gname} vòng {rnd}: {verdict} ({score} điểm, {severe} lỗi nặng) → {out}')
+    if gate == 'facts' and (ep / 'facts.md').exists():  # chạy song song với facts_xcheck (luồng v4): ai xong sau thì gộp lại (E990)
+        import facts_xcheck  # noqa: PLC0415
+        facts_xcheck.merge(ep)
 
 
 if __name__ == '__main__':
