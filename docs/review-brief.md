@@ -44,6 +44,8 @@ Người chấm là phiên mới, không làm ra nội dung đang chấm. Chỉ 
    - Khung chỉ có nền (lưới tối + logo, không hình không chữ): lỗi (máy `frame_check` cũng bắt từ E006 khi quá 2 giây).
    - Hình đứng thay hợp lệ (khai `stand_in`, đúng loại) không phạm mục này khi lời không khẳng định đó là chính người/vật/lúc đó.
 
+14. **Thẻ thông tin và thanh dòng thời gian chương** (từ E006, Sếp chốt 2026-12-07; `card-rules.md` mục 7; chạy thử E990: GPT tưởng thanh chương là nhãn sót của cảnh trước). Thanh mảnh sát mép dưới, hai mốc chữ nhỏ hai đầu (vd „20. Juli 1969 ——— Meer der Ruhe“) chạy suốt chương từ sau tên chương: **đúng luật, không phải nhãn sót**, không bắt cắt theo cảnh. Thẻ một dòng góc dưới trái (nhân vật / mốc / tàu-thiết bị) hiện 3-4 s: soi (1) thẻ nhân vật nằm trên đúng người đó, thẻ tàu trên đúng vật; (2) thẻ hay thanh che chủ thể hoặc chữ trong hình; (3) thẻ chồng phụ đề tiếng gốc hoặc logo R. Sai người/vật dưới thẻ là **nặng**; che chủ thể là nhẹ.
+
 ## Kịch bản
 Người chấm: Neon High. Máy đã kiểm khuôn câu cấm, xưng "Sie", đơn vị ở `qa/script_check.md`. Từ E002 lời đọc **không** được có câu nào báo AI (giọng tổng hợp, ảnh AI; Sếp chốt 2026-12-05); thấy câu đó thì ghi lỗi. Người chấm soi phần máy không thẩm được:
 - Dữ kiện khớp `facts.md`.
