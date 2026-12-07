@@ -199,5 +199,28 @@ rows2['ch00_2'] = {**rows['ch00_2'], 'refs': 'F02 0:20-0:30'}
 w2 = coverage.concentration(ep, ss, rows2, limit=0.9)
 check('7b dưới ngưỡng thì không cảnh báo', not [x for x in w2 if x[0] == 'ch00'], str(w2))
 
+# (8) quyền người chạy máy, cấp mã tập
+import runner  # noqa: E402
+check('8a runner_perms: mọi script có thật, không lệnh cấm, đủ bước roles_v5', not runner.check(), '; '.join(runner.check()))
+al = runner.agy_settings('tu_lieu')['permissions']['allow']
+check('8b agy tu_lieu: có footage.py, không git commit/override/resume', any('footage.py' in x for x in al)
+      and not any(k in x for x in al for k in ('git commit', 'override', 'resume', 'signoff')))
+ca = runner.codex_args('tu_lieu')
+check('8c Codex lui: workspace-write, mạng, thêm thư mục .git', 'workspace-write' in ca and 'sandbox_workspace_write.network_access=true' in ca
+      and '--add-dir' in ca)
+c = runner.cmd('dung', 0, 'x')
+check('8d người chạy máy bước dựng = agy Neon Medium; lui 1 = Sonnet (không Codex)', c[0] == 'agy' and M['gemini_med'] in c
+      and runner.cmd('dung', 1, 'x')[0] == 'claude')
+import new_episode  # noqa: E402
+rz_root0 = rz.ROOT
+rz.ROOT = root
+(root / 'docs').mkdir(exist_ok=True)
+(root / 'docs' / 'kho.md').write_text('| Mã |\n|---|\n| E005 | x |\n', encoding='utf-8')
+(rz.EPISODES / 'E004_x').mkdir(exist_ok=True)
+(rz.EPISODES / 'E950_gia').mkdir(exist_ok=True)
+code = new_episode.next_code()
+rz.ROOT = rz_root0
+check('8e cấp mã tập: nhìn episodes + kho, bỏ tập giả E9xx', code == 'E006', code)
+
 print(f'\n{len(OK)}/{len(OK) + len(BAD)} ĐẠT')
 sys.exit(1 if BAD else 0)

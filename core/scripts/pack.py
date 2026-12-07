@@ -90,6 +90,13 @@ def status_summary(ep) -> str:
     return buf.getvalue().strip()
 
 
+def ep_head(ep) -> str:
+    """Đề, góc, nhóm độ dài, tiêu đề Sếp đã duyệt (status.yaml), không đưa cả status."""
+    st = rz.status(ep)
+    keys = ('topic', 'angle', 'length_group', 'skin', 'title_approved', 'title_approved_by', 'phan_vai', 'dieu_phoi')
+    return '\n'.join(f'- {k}: {st.get(k)}' for k in keys if st.get(k))
+
+
 def footage_summary(ep) -> str:
     foot = rz.load_yaml(ep / 'footage.yaml') or {}
     rows = [f"| {k} | {str(v.get('title', ''))[:60]} | {v.get('year', '')} | {v.get('kind', 'video')} | "
@@ -223,20 +230,21 @@ def S(ep, a):
     return {
         'loc-de': adds + [('Đã làm (docs/kho.md)', lambda: read(ep, 'docs/kho.md', cap=8000), 3),
                           ('La bàn đề tài (mục xếp hạng)', lambda: read(ep, 'docs/topic-compass.md', cap=12000), 4)],
-        'dong-goi': adds + [('Trạng thái', lambda: status_summary(ep), 3), ('Brief', lambda: read(ep, '@brief.md'), 1),
+        'dong-goi': adds + [('Đề đã duyệt', lambda: ep_head(ep), 1), ('Trạng thái', lambda: status_summary(ep), 3),
+                            ('Brief', lambda: read(ep, '@brief.md'), 1),
                             ('Tư liệu (footage.yaml tóm tắt)', lambda: footage_summary(ep), 2),
                             ('Luật tiêu đề/thumbnail', lambda: read(ep, 'docs/title-thumbnail-rules.md', cap=14000), 3)],
-        'brief': adds + [('raw.md tóm tắt', lambda: raw_summary(ep), 1),
+        'brief': adds + [('Đề đã duyệt', lambda: ep_head(ep), 1), ('raw.md tóm tắt', lambda: raw_summary(ep), 1),
                          ('Danh sách nghi gộp (Neon + GPT)', lambda: read(ep, '@qa/facts_nghi.md'), 1),
                          ('brief.md hiện tại', lambda: read(ep, '@brief.md'), 2), ('facts.md hiện tại', lambda: read(ep, '@facts.md'), 2)],
-        'viet-kich-ban': adds + [('Lời hứa', lambda: read(ep, '@promise.md'), 1), ('Brief', lambda: read(ep, '@brief.md'), 1),
+        'viet-kich-ban': adds + [('Đề đã duyệt', lambda: ep_head(ep), 1), ('Lời hứa', lambda: read(ep, '@promise.md'), 1), ('Brief', lambda: read(ep, '@brief.md'), 1),
                                  ('facts.md', lambda: read(ep, '@facts.md'), 1), playbook,
                                  ('Sổ tay A (kịch bản)', lambda: read(ep, 'docs/craft-playbook.md', 'A. Kịch bản', cap=60000), 2),
                                  ('Tư liệu tóm tắt', lambda: footage_summary(ep), 2), ('Tiếng gốc', lambda: read(ep, '@oton.yaml'), 2)],
         'sua-kich-ban': adds + [('Máy A.9', lambda: read(ep, '@qa/script_check.md', cap=8000), 1),
                                 ('Phiếu Neon High (dòng lỗi)', lambda: error_lines(last(ep, 'qa/qc-script_v*.md')), 1),
                                 ('Kịch bản', lambda: read(ep, '@script.de.md'), 1), ('facts.md', lambda: read(ep, '@facts.md'), 2)],
-        'bang-phu': adds + [('Kịch bản', lambda: read(ep, '@script.de.md'), 1),
+        'bang-phu': adds + [('Đề đã duyệt', lambda: ep_head(ep), 1), ('Kịch bản', lambda: read(ep, '@script.de.md'), 1),
                             ('Danh mục cảnh tóm tắt theo nguồn', lambda: shots_summary(ep), 1),
                             ('Tư liệu tóm tắt', lambda: footage_summary(ep), 2), ('Ứng viên hình mở', lambda: read(ep, '@hook.yaml'), 2),
                             ('Bảng phủ hiện tại', lambda: read(ep, '@coverage.md'), 2),
@@ -256,11 +264,11 @@ def S(ep, a):
                                 ('Tờ thay thế (chỉ mục)', lambda: read(ep, '@qa/candidates/thay/index.md'), 1),
                                 (f'Cảnh {ch} (edl theo chương)', lambda: edl_chapter(ep, ch), 2),
                                 ('Trang tờ thay thế', lambda: ('img', cand_pages(ep, 'thay')), 1)],
-        'thumbnail': adds + [('Tờ mẫu tao-thumbnail', lambda: read(ep, '@goi-dang/thumb-phieu.md', cap=12000), 1),
+        'thumbnail': adds + [('Đề đã duyệt', lambda: ep_head(ep), 1), ('Tờ mẫu tao-thumbnail', lambda: read(ep, '@goi-dang/thumb-phieu.md', cap=12000), 1),
                              ('Máy kiểm metadata', lambda: read(ep, '@qa/meta_check.md', cap=6000), 1), ('Lời hứa', lambda: read(ep, '@promise.md'), 1),
                              ('metadata.md hiện tại', lambda: read(ep, '@goi-dang/metadata.md', cap=12000), 2),
                              ('Khung nguồn ứng viên', lambda: ('img', images_of(sorted((ep / 'goi-dang' / 'thumb-nhap').glob('*.jpg'))[:6])), 2)],
-        'chot': adds + [('Trạng thái cổng', lambda: status_summary(ep), 1),
+        'chot': adds + [('Đề đã duyệt', lambda: ep_head(ep), 1), ('Trạng thái cổng', lambda: status_summary(ep), 1),
                         ('Bản cuối Neon High (dòng lỗi)', lambda: error_lines(last(ep, 'qa/qc-final_v*.md')), 1),
                         ('So kênh mẫu (dòng lỗi)', lambda: error_lines(last(ep, 'qa/vs-reference_v*.md')), 2),
                         ('Điều 9 (phần máy điền)', lambda: read(ep, '@qa/dieu9.md'), 1),
