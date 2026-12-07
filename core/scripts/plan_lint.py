@@ -323,6 +323,29 @@ def _in_facts(tok: str, facts: str) -> bool:
     return bool(re.search(r'(?<![\w.,:])' + re.escape(tok) + r'(?![\w]|[.,:]\d)', facts))
 
 
+IC_KEYS = {'type', 'text', 'at', 'dur'}
+
+
+def infocard_decl_checks(plan, epi, on, E):
+    """Thẻ / thanh khai trong edl.json mà bộ dựng không vẽ (Fable 5.2 vòng 1): khai ở tập trước E006, infocard không phải dict hay
+    có khóa lạ, chapter_bars cho chương không có (kể cả chương 0 mở đầu, không có thanh) thì báo lỗi thay vì bỏ im lặng."""
+    ics = [(s.get('id'), s['infocard']) for s in plan.get('scenes', []) if 'infocard' in s]
+    bars = plan.get('chapter_bars') or {}
+    if not on:
+        if ics or bars:
+            E.append('edl.json khai infocard / chapter_bars nhưng tập này trước E006: bộ dựng không vẽ (card-rules mục 7 áp từ E006)')
+        return
+    for sid, ic in ics:
+        if not isinstance(ic, dict):
+            E.append(f'{sid}: infocard phải là {{"type", "text", "at"?, "dur"?}}, không phải {type(ic).__name__}')
+        elif set(ic) - IC_KEYS:
+            E.append(f'{sid}: infocard có khóa lạ {sorted(set(ic) - IC_KEYS)} (chỉ type, text, at, dur): bộ dựng bỏ qua')
+    drawn = {c['id'] for c in epi.get('chapters', [])}
+    for k in bars:
+        if k not in drawn:
+            E.append(f'edl.json chapter_bars.{k}: không có chương {k} được vẽ (chương 0 mở đầu không có thanh): bỏ hoặc sửa mã chương')
+
+
 def infocard_checks(epi, content_end, facts, E, W):
     """Thẻ thông tin và thanh dòng thời gian chương (Sếp chốt 2026-12-07, phương án A+B, áp từ E006; config infocards; card-rules mục 7).
     Kiểm: loại thẻ và dạng chữ, ≤ 10 chữ, chữ loại hình/AI/credit, hiện 3-4 s gọn trong cảnh, không chồng chú thích/tên chương/thẻ khác,
@@ -352,7 +375,7 @@ def infocard_checks(epi, content_end, facts, E, W):
         if SLIDE.search(re.sub(r'^\s*\d{1,2}\.\s+(?=(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b)', '', txt)):  # „20. Juli 1969 …“ là ngày, không phải gạch số
             E.append(f'{tag} kiểu slide (xuống dòng, gạch đầu dòng, dấu hai chấm, "|"): một dòng ngăn bằng " · " (Sếp chốt 2026-12-07)')
         if '·' not in txt:
-            E.append(f'{tag}: {IC_TYPES.get(typ, "thẻ")} ghi các phần ngăn bằng " · " (VD „Steve Bales · Flugdirektor-Assistent, 26“)')
+            E.append(f'{tag}: {IC_TYPES.get(typ, "thẻ")} ghi các phần ngăn bằng " · " theo mẫu Sếp (VD „Steve Bales · Flugdirektor-Assistent, 26“)')
         elif typ == 'person' and not re.search(r'\b\d{1,3}\s*$', txt):
             W.append(f'{tag}: thẻ nhân vật nên kết bằng tuổi lúc đó („…, 26“); không rõ tuổi thì ghi lý do trong log.md')
         if typ in ('time', 'craft') and not re.search(r'\d', txt):
@@ -367,9 +390,10 @@ def infocard_checks(epi, content_end, facts, E, W):
         if t < s['start'] - 0.01 or t + d > s['end'] + 0.01:
             E.append(f'{tag} lúc {t:.1f}-{t + d:.1f} s tràn ngoài cảnh ({s["start"]:.1f}-{s["end"]:.1f} s): thẻ nằm gọn trong cảnh của chủ thể')
         if s.get('caption'):
-            E.append(f'{sid}: cảnh có cả chú thích và thẻ thông tin: cùng góc dưới trái, chỉ một lớp chữ mỗi cảnh')
+            E.append(f'{sid}: cảnh có cả chú thích và thẻ thông tin: cùng góc dưới trái, chỉ một lớp chữ mỗi cảnh (cách hiểu tạm, chờ Sếp xác nhận)')
         if sid == first:
-            E.append(f'{tag} trên cảnh mở: không che hình ấn tượng nhất; thẻ trong hook đặt ở cảnh sau lần chuyển cảnh đầu (giây 5-8)')
+            E.append(f'{tag} trên cảnh mở: không che hình ấn tượng nhất; thẻ trong hook đặt ở cảnh sau lần chuyển cảnh đầu (giây 5-8) '
+                     '(cách hiểu tạm của máy, chờ Sếp xác nhận; card-rules 7.3)')
         for c in epi['chapters']:
             if overlap(t, t + d, c['start'], c['start'] + float(c.get('titleDur', 3.2)) + 0.3):
                 E.append(f'{tag} chồng tên chương "{c["title"]}": dời thẻ ra sau tên chương')
@@ -600,9 +624,22 @@ def v3_checks(ep, epi, tl, ctx, plan, content_end, E, W):
 
 
 
-def card_checks(epi, tl, minutes, E, W):
+def oton_checks(ep, oton, foot, E, W):
+    """Tiếng gốc: băng ghi lúc tổ bay tử nạn cấm phát (Điều 3 mục 5); luôn có phụ đề tiếng Đức; đã kiểm người nói (sổ lỗi 1, lỗi từ E006)."""
+    for k, o in oton.items():
+        f = foot.get(o.get('src'), {})
+        if f.get('death_audio') or o.get('death_audio'):
+            E.append(f'{k}: tiếng gốc từ băng ghi lúc tổ bay tử nạn, cấm phát (Điều 3 mục 5)')
+        if not str(o.get('sub') or '').strip():  # audit trước E006: tiếng gốc luôn có phụ đề tiếng Đức (luật phụ đề O-Ton)
+            E.append(f'{k}: tiếng gốc thiếu phụ đề tiếng Đức (ô sub trong oton.yaml)')
+        if not o.get('speaker_checked'):  # sổ lỗi 1; audit trước E006: từ E006 là lỗi (cảnh báo bị bỏ qua thì gán nhầm người nói lọt)
+            (E if rz.ep_num(ep) >= 6 else W).append(f'{k}: chưa ghi đã kiểm người nói (speaker_checked), Whisper từng gán nhầm người nói')
+
+
+def card_checks(epi, tl, minutes, E, W, strict=False):
     """Thẻ lớn (card-rules 3-4: ngân sách, ≤ 2 mỗi chương, khoảng cách, ≥ 2,5 s, không đè phụ đề tiếng gốc, không chép lời, không lấn
-    vùng cuối; sổ lỗi 6) và tên chương (không Kapitel/số; nằm trọn một cảnh; thẻ không hiện lúc tên chương còn trên hình, sổ lỗi 42, 47)."""
+    vùng cuối; sổ lỗi 6) và tên chương (không Kapitel/số; nằm trọn một cảnh; thẻ không hiện lúc tên chương còn trên hình, sổ lỗi 42, 47).
+    strict (từ E006, audit trước E006 vòng Fable 1): thẻ chép lời (luật cứng 4) và tên chương vắt qua điểm cắt (sổ lỗi 12) là lỗi chặn."""
     cards = sorted(epi['cards'], key=lambda c: c['at'])
     budget = 13 if minutes <= 20 else 18
     if minutes < 15:
@@ -625,7 +662,7 @@ def card_checks(epi, tl, minutes, E, W):
         nw = {rz.norm_word(x) for x in near.split()}
         cw = [rz.norm_word(x) for x in (c['text']).split() if rz.norm_word(x)]
         if cw and all(x in nw for x in cw) and len(cw) >= 3:
-            W.append(f'thẻ "{c["text"]}" có vẻ chép lại lời đang đọc (card-rules 4)')
+            (E if strict else W).append(f'thẻ "{c["text"]}" có vẻ chép lại lời đang đọc (card-rules 4)')
     for ch, lst in per_ch.items():
         if len(lst) > 2:
             E.append(f'{ch}: {len(lst)} thẻ, tối đa 2 mỗi chương (card-rules 3.2)')
@@ -643,7 +680,7 @@ def card_checks(epi, tl, minutes, E, W):
         t0, t1 = c['start'], c['start'] + c.get('titleDur', 3.2)
         sc = [s for s in epi['scenes'] if s['start'] < t1 and s['end'] > t0]
         if len(sc) > 1:
-            W.append(f"tên chương {c['id']} ({t0:.1f}-{t1:.1f} s) vắt qua điểm cắt {sc[0]['id']}→{sc[1]['id']}: kéo dài cảnh đầu chương")
+            (E if strict else W).append(f"tên chương {c['id']} ({t0:.1f}-{t1:.1f} s) vắt qua điểm cắt {sc[0]['id']}→{sc[1]['id']}: kéo dài cảnh đầu chương")
         for cd in epi['cards']:
             if overlap(cd['at'], cd['at'] + cd['dur'], t0, t1 + 1.5):
                 E.append(f"thẻ \"{cd['text']}\" hiện lúc tên chương {c['id']} còn trên hình (cách tên chương ≥ 1,5 s; sổ lỗi 42)")
@@ -741,6 +778,7 @@ def main():
         doc_look_checks(epi, ctx, _plan, oton, content_end, E, W, roles=L3)
     if L3:
         caption_checks(epi, ctx, _plan, foot, content_end, E, W)
+    infocard_decl_checks(rz.load_json(ep / 'edl.json', {}), epi, rz.cards6(ep), E)
     if rz.cards6(ep):  # thẻ thông tin + thanh dòng thời gian chương (Sếp chốt 2026-12-07, từ E006)
         _facts = (ep / 'facts.md').read_text(encoding='utf-8') if (ep / 'facts.md').exists() else ''
         infocard_checks(epi, content_end, _facts, E, W)
@@ -869,18 +907,11 @@ def main():
                     (E if rz.ep_num(ep) >= 6 else W).append(
                         f'{a} và {b2}: cắt cùng cảnh danh mục {sh} hai lần cách {t2 - t:.0f} s, xen cảnh khác (người chấm thấy lặp góc máy / '
                         'cắt A-B-A): gộp thành một cảnh liền, đổi một cảnh, hoặc ghi reuse_ok/montage_ok kèm lý do')
-    # 4. băng tử nạn
-    for k, o in oton.items():
-        f = foot.get(o.get('src'), {})
-        if f.get('death_audio') or o.get('death_audio'):
-            E.append(f'{k}: tiếng gốc từ băng ghi lúc tổ bay tử nạn, cấm phát (Điều 3 mục 5)')
-        if not str(o.get('sub') or '').strip():  # audit trước E006: tiếng gốc luôn có phụ đề tiếng Đức (luật phụ đề O-Ton)
-            E.append(f'{k}: tiếng gốc thiếu phụ đề tiếng Đức (ô sub trong oton.yaml)')
-        if not o.get('speaker_checked'):  # sổ lỗi 1; audit trước E006: từ E006 là lỗi (cảnh báo bị bỏ qua thì gán nhầm người nói lọt)
-            (E if rz.ep_num(ep) >= 6 else W).append(f'{k}: chưa ghi đã kiểm người nói (speaker_checked), Whisper từng gán nhầm người nói')
+    # 4. tiếng gốc: băng tử nạn, phụ đề, đã kiểm người nói (tách hàm để test hồi quy sổ lỗi 1, luật phụ đề O-Ton)
+    oton_checks(ep, oton, foot, E, W)
 
     # 5. thẻ + tên chương (tách hàm để test hồi quy sổ lỗi 6, 42, 47)
-    card_checks(epi, tl, minutes, E, W)
+    card_checks(epi, tl, minutes, E, W, strict=rz.ep_num(ep) >= 6)
     endscreen = epi['duration'] - epi['endscreen']['start']
     if endscreen < 15:
         E.append(f'vùng màn hình kết chỉ {endscreen:.0f} s (cần 15-20 s, sổ tay B.1); chỉ bản thử mới được rút')

@@ -11,7 +11,7 @@
 
 Sửa sau giao kho (sổ lỗi E005 "LM-3", audit trước E006): deliver.py xóa build/chunks lúc giao, nhưng bản cuối là các đoạn cảnh ghép
 bằng -c copy (đầu mỗi cảnh là khung khóa), nên tách lại theo mốc khung là được đúng từng đoạn, không mã hóa lại, không tốn thêm ổ khi
-chưa sửa. render --final ghi render/final_chunks.json (id, khung, tên băm); --restore-chunks chỉ khôi phục cảnh có tên băm hiện tại
+chưa sửa. render --final ghi qa/final_chunks.json (id, khung, tên băm); --restore-chunks chỉ khôi phục cảnh có tên băm hiện tại
 trùng tên lúc ghép bản cuối, kiểm số khung từng đoạn; cảnh đã đổi thì để render như thường.
 
 - Mỗi cảnh = một đoạn mp4 không tiếng ở build/chunks/<id>__<mode>_<băm>.mp4. Băm gồm: dữ liệu cảnh, lớp phủ chồng lên
@@ -370,12 +370,20 @@ def restore_chunks(ep, chunks, assume: set | None = None) -> tuple[list, list]:
         subprocess.run(['rclone', 'copyto', f"{st['drive_link']}/{st['drive_video']}", str(final)], check=True)
     if not final.exists():
         sys.exit('không có render/final.mp4 (và không tải được từ kho): không khôi phục được cache cảnh')
-    man = rz.load_json(final.with_name('final_chunks.json'), {})
+    # bản kê nằm ở qa/ (git giữ cùng nhánh tập, Fable 5.2 vòng 1: render/ bị gitignore, mất khi sửa ở worktree khác); render/ là bản cũ
+    man = rz.load_json(ep / 'qa' / 'final_chunks.json', {}) or rz.load_json(final.with_name('final_chunks.json'), {})
     if man and man.get('final_sha') and man['final_sha'] != rz.file_sha(final, 16):
         sys.exit('render/final.mp4 không phải bản đã ghi trong final_chunks.json: không tách (mốc khung có thể lệch)')
     if not man and not assume:
         sys.exit('tập chưa có render/final_chunks.json (giao kho trước audit E006): khai --assume-unchanged ch01,ch02,… cho các chương '
                  'chắc chắn không đổi kể từ bản cuối (Opus xác nhận, ghi log.md)')
+    if not man:  # tin lời khai chỉ khi bộ mẫu không đổi kể từ bản cuối đã ĐẠT (đổi core thì băm hiện tại không còn là hình cũ)
+        fin = [g['ts'] for g in rz.gates(ep) if g['gate'] in ('final', 'override:final') and g['verdict'] == 'ĐẠT']
+        logt = (ep / 'log.md').read_text(encoding='utf-8') if (ep / 'log.md').exists() else ''
+        ups = [l for l in logt.splitlines() if 'upgrade-core' in l and fin and l[2:21] > fin[-1][:19]]
+        if ups:
+            sys.exit('đã upgrade-core sau bản cuối ĐẠT: không dùng --assume-unchanged (cảnh cũ mang hình bộ mẫu cũ dưới băm mới); '
+                     'render lại các chương cần dùng')
     old = {c['id']: c for c in man.get('chunks') or []}
 
     def same(c):
@@ -488,9 +496,10 @@ def main():
                 sys.exit(f"chương {chid} chưa ĐẠT lớp chặn 3 ở bản hiện tại ({why}): gemini_run.py --role qc-chapter")
         out = ep / 'render' / 'final.mp4'
         concat(chunks, audio, out, 0, epi['duration'])
-        rz.save_json(out.with_name('final_chunks.json'), {'fps': FPS, 'final_sha': rz.file_sha(out, 16), 'ts': rz.now(),
-                                                         'chunks': [{k: c[k] for k in ('id', 'ch', 'from', 'to')} | {'name': Path(c['out']).name}
-                                                                    for c in chunks]})
+        rz.save_json(ep / 'qa' / 'final_chunks.json', {'fps': FPS, 'final_sha': rz.file_sha(out, 16), 'ts': rz.now(),
+                                                       'core_ver': rz.status(ep).get('core_ver'),
+                                                       'chunks': [{k: c[k] for k in ('id', 'ch', 'from', 'to')} | {'name': Path(c['out']).name}
+                                                                  for c in chunks]})
         bad, got = render_check(out, epi['duration'])
         rz.gate_log(ep, 'render-check', 'ĐẠT' if not bad else 'KHÔNG ĐẠT', 'render.py', note='; '.join(bad) or f'{got:.1f} s',
                     in_sha=sigs.current(ep, 'render-check'))

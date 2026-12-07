@@ -343,7 +343,7 @@ wav = epP / 'build' / 'master.wav'
 rz.ff('-f', 'lavfi', '-i', 'sine=frequency=440:sample_rate=48000', '-t', f / FPSr + 0.05, wav)
 final = epP / 'render' / 'final.mp4'
 render.concat(chunks, wav, final, 0, f / FPSr)
-rz.save_json(final.with_name('final_chunks.json'), {'fps': FPSr, 'final_sha': rz.file_sha(final, 16),
+rz.save_json(epP / 'qa' / 'final_chunks.json', {'fps': FPSr, 'final_sha': rz.file_sha(final, 16),
              'chunks': [{k: c[k] for k in ('id', 'ch', 'from', 'to')} | {'name': Path(c['out']).name} for c in chunks]})
 
 
@@ -361,7 +361,7 @@ check('POST1 render.restore_chunks: cảnh còn đúng băm được tách lại
       done == ['s001', 's002'] and skip == ['s003'], f'{done} {skip}')
 check('POST2 đoạn tách lại cho đúng từng khung hình như đoạn cảnh gốc (tách -c copy, không mã hóa lại; bản cuối lệch đầu hình 0,067 s)',
       all(phash(chunks[i]['out']) == orig[sid] for i, sid in ((0, 's001'), (1, 's002'))))
-check('POST3 render.py --final ghi render/final_chunks.json (để sửa sau giao kho)', "final_chunks.json" in src('render')
+check('POST3 render.py --final ghi qa/final_chunks.json (git giữ cùng nhánh tập, để sửa sau giao kho)', "ep / 'qa' / 'final_chunks.json'" in src('render')
       and "'name': Path(c['out']).name" in src('render'))
 epQ = mk('E977')
 (epQ / 'render').mkdir()
@@ -372,6 +372,17 @@ try:
 except SystemExit as e:
     msg = str(e)
 check('POST4 tập giao trước audit (không có final_chunks.json): đòi --assume-unchanged, không tự đoán', 'assume-unchanged' in msg, msg)
+# --assume-unchanged bị từ chối khi đã upgrade-core sau bản cuối ĐẠT (Fable 5.2 vòng 1)
+import json  # noqa: E402
+with open(epQ / 'qa' / 'gates.jsonl', 'w', encoding='utf-8') as fh:
+    fh.write(json.dumps({'ts': '2026-12-07T10:00:00', 'gate': 'final', 'round': 1, 'verdict': 'ĐẠT', 'by': 'gemini-4-neon-high', 'in_sha': 'x'}) + '\n')
+(epQ / 'log.md').write_text('- 2026-12-07T11:00:00 upgrade-core [chan] a → b: MrBeast quyết\n', encoding='utf-8')
+try:
+    render.restore_chunks(epQ, chunks, assume={'ch01'})
+    msg = ''
+except SystemExit as e:
+    msg = str(e)
+check('POST4b --assume-unchanged bị từ chối khi đã upgrade-core sau bản cuối ĐẠT', 'upgrade-core' in msg, msg)
 
 # ---------- POST: sửa đúng một câu giọng, giữ độ dài đoạn ----------
 epV = mk('E978')
@@ -425,6 +436,23 @@ check('POST9 voice --redo-sentence: TTS đúng một câu mới, độ dài đo�
       and 'kurz' in meta['text'] and list((epV / 'build' / 'voice_before_redo').glob('*/ch01_1.mp3'))
       and (vd / 'ch01_1.words.json').exists() and 'thay câu 2' in (epV / 'log.md').read_text(), f'{calls} {meta}')
 check('POST10 voice --check-only không kéo step lùi về 4a khi tập đã đi xa hơn (trong kho)', 'keep_step' in src('voice'))
+check('POST11 voice.sentences không cắt sau ngày/viết tắt, vẫn cắt sau năm cuối câu (Fable 5.2 vòng 1)',
+      voice.sentences('Am 20. Juli 1969 landet Eagle. Das ist z. B. ca. 7 Minuten. Zwanzigster Juli 1969. Die Fähre sinkt.')
+      == ['Am 20. Juli 1969 landet Eagle.', 'Das ist z. B. ca. 7 Minuten.', 'Zwanzigster Juli 1969.', 'Die Fähre sinkt.'])
+# câu đầu đoạn (a = 0): khe thay bắt đầu ở 0 s
+rz.ff('-f', 'lavfi', '-i', 'sine=frequency=300:sample_rate=44100', '-ac', 2, '-t', 6.0, '-c:a', 'libmp3lame', '-b:a', '128k', vd / 'ch01_1.mp3')
+rz.save_json(vd / 'ch01_1.json', {'hash': 'cu', 'text': old_txt, 'original': old_txt})
+rz.save_json(vd / 'ch01_1.words.json', {'text': old_txt, 'words': [{'w': w, 's': a, 'e': b} for w, a, b in W]})
+(epV / 'script.de.md').write_text('---\n[KAPITEL: Eins]\nDer Alarm kam spät. Dann sprach Houston lange. Alles war gut.\n', encoding='utf-8')
+calls.clear()
+try:
+    voice.redo_sentence(epV, 'ch01_1')
+    msg = ''
+except SystemExit as e:
+    msg = str(e)
+meta = rz.load_json(vd / 'ch01_1.json')
+check('POST12 --redo-sentence câu đầu đoạn: ghép được, độ dài giữ nguyên (±0,06 s)',
+      not msg and len(calls) == 1 and abs(rz.duration(vd / 'ch01_1.mp3') - 6.0) < 0.06 and (meta.get('sentence_redo') or {}).get('k') == 0, f'{msg} {calls} {meta}')
 
 # ---------- ERR: sổ lỗi trùng số giữa nhánh (E005 dòng 88) ----------
 import errlog  # noqa: E402
@@ -443,6 +471,16 @@ check('ERR3 chạy lại ledger_main không thêm trùng (lỗi đã có trên m
 check('ERR4 sau khi main có 89, errlog.clashes coi số 88 của nhánh là đã giải', not errlog.clashes({'origin/main': out, 'ep/E005-x': EPB}))
 check('ERR5 errlog.next_num tính cả số các nhánh đang giữ', errlog.next_num({'origin/main': MAIN, 'ep/E006': H + '| 95 | d | E006 a | x | y | mở |\n'}) == 96)
 check('ERR6 doctor.py --strict chặn khi sổ lỗi trùng số', 'errlog.clashes' in src('doctor') and 'or ec' in src('doctor'))
+# Fable 5.2 vòng 1: khóa = cột 3 + cột 4 (nhiều lỗi cùng "Gặp ở")
+M7 = H + '| 89 | d | E005 sửa | cache | y | đóng |\n| 90 | d | E006 dựng | lỗi A | y | mở |\n'
+E7 = H + '| 90 | d | E007 dựng | lỗi B | y | mở |\n| 91 | d | E007 dựng | lỗi C | y | mở |\n'
+check('ERR7 nhánh có 90, 91 cùng "Gặp ở" khác lỗi: số 90 trùng với main vẫn bị bắt', [c[0] for c in errlog.clashes({'origin/main': M7, 'ep/E007': E7})] == ['90'])
+W1, W2 = H + '| 90 | d | E008 dựng | lỗi X | y | mở |\n', H + '| 90 | d | E008 dựng | lỗi Y | y | mở |\n'
+check('ERR8 hai worktree cùng số 90, cùng "Gặp ở", khác lỗi: bị bắt', [c[0] for c in errlog.clashes({'worktree a': W1, 'worktree b': W2})] == ['90'])
+EP6 = H + '| 90 | d | E006 dựng ch02 | lỗi P | y | mở |\n| 91 | d | E006 dựng ch02 | lỗi Q | y | mở |\n| 92 | d | E005 sửa | khác | y | mở |\n'
+out9, _ = ledger_main.merge_errlog(EP6, H + '| 89 | d | E005 sửa | cache | y | đóng |\n', 'E006', taken={90, 91, 92})
+check('ERR9 ledger_main: hai lỗi cùng "Gặp ở" và lỗi cùng "Gặp ở" với dòng main đều lên main (không mất dòng)',
+      all(x in out9 for x in ('| 90 | d | E006 dựng ch02 | lỗi P', '| 91 | d | E006 dựng ch02 | lỗi Q', '| 92 | d | E005 sửa | khác')), out9)
 
 # ---------- thêm: dòng sổ lỗi máy chặn nhưng chưa có test (audit trước E006) ----------
 import gemini_run  # noqa: E402
@@ -458,8 +496,15 @@ except SystemExit as e:
     msg = str(e)
 check('L26 qc-final từ chối 3 đoạn 480p cắt từ bản cuối cũ (parts.json lệch final.mp4)', 'không khớp' in msg, msg)
 pl_src = src('plan_lint')
-check('L1 plan_lint: tiếng gốc chưa speaker_checked là LỖI từ E006 (trước là cảnh báo)',
-      "(E if rz.ep_num(ep) >= 6 else W).append(f'{k}: chưa ghi đã kiểm người nói" in pl_src)
+import plan_lint as _PL  # noqa: E402
+def _ot(code, o, foot=None):
+    E_, W_ = [], []
+    _PL.oton_checks(Path(f'{code}_x'), {'o1': o}, foot or {}, E_, W_)
+    return E_, W_
+_e6, _ = _ot('E006', {'src': 'F1', 'sub': 'Go.'})
+_e5, _w5 = _ot('E005', {'src': 'F1', 'sub': 'Go.'})
+check('L1 plan_lint.oton_checks: tiếng gốc chưa speaker_checked là LỖI từ E006, cảnh báo ở E005',
+      any('speaker_checked' in e for e in _e6) and not _e5 and any('speaker_checked' in w for w in _w5), f'{_e6} {_e5} {_w5}')
 vsrc = src('voice').split('def main')[1]
 check('L21 voice.py không tạo giọng khi cổng kịch bản chưa ĐẠT ở bản hiện tại; render.py đòi plan-lint ĐẠT',
       "sigs.state(ep, 'script')" in vsrc and 'chưa được tạo giọng' in vsrc and "sigs.state(ep, 'plan-lint')" in src('render'))
@@ -488,19 +533,42 @@ check('L2 prep_assets lọc khung đen + đứng hình (blackdetect, freezedetec
       'blackdetect=' in pa and 'freezedetect=' in pa and 'asset_flags.md' in pa)
 check('L3/L4 mix_audio: nhạc dưới giọng theo music_under_voice_db, không quá -12 dB; nhạc chỉ nâng khi giọng nghỉ',
       float(rz.CFG['audio']['music_under_voice_db']) <= -12 and 'speaking' in mxs and "music_gap_boost_db" in mxs)
-check('L12 plan_lint: tên chương không vắt qua điểm cắt (titleDur)', "c.get('titleDur', 3.2)" in pl_src)
+_sc = [{'id': 's1', 'start': 0.0, 'end': 11.0, 'kind': 'clip'}, {'id': 's2', 'start': 11.0, 'end': 30.0, 'kind': 'clip'}]
+_epi = {'scenes': _sc, 'cards': [], 'otons': [], 'quotes': [], 'chapters': [{'id': 'ch01', 'title': 'Abstieg', 'start': 9.5, 'titleDur': 3.2}],
+        'duration': 40.0, 'endscreen': {'start': 30.0}}
+_E12, _W12, _E12b, _W12b = [], [], [], []
+_PL.card_checks(_epi, {'sources_start': 30.0, 'segs': {}}, 10.0, _E12, _W12, strict=True)
+_PL.card_checks(_epi, {'sources_start': 30.0, 'segs': {}}, 10.0, _E12b, _W12b, strict=False)
+check('L12 plan_lint.card_checks: tên chương vắt qua điểm cắt là LỖI từ E006 (strict), cảnh báo ở tập cũ',
+      any('vắt qua điểm cắt' in e for e in _E12) and any('vắt qua điểm cắt' in w for w in _W12b) and not any('vắt qua' in e for e in _E12b))
 check('L20 render.py từ chối clip trên đĩa cũ hơn kế hoạch cắt (cuts.json spec)', 'clip trên đĩa cũ hơn kế hoạch' in src('render'))
 check('L23 render.py: cổng ảnh ghép theo từng cảnh (sheet_gate), không trượt cả lượt', 'def sheet_gate(ep, ids)' in src('render'))
 check('L24/L28 chunk băm theo mốc tương đối của cảnh (rel(s, f0)), sửa một từ không render lại phía sau',
       'rz.sha(rel(s, f0), rel(over, f0)' in src('render'))
 check('L54 logo chỉ vào băm tên file cache, không vào chữ ký cổng chương (sig)',
       "h = rz.sha(sig, code_full, logo_local(lg, a, b, f0)) if lg else sig" in src('render'))
-check('L56 contact_sheet vẽ chú thích (caption) lên khung như bản render', 'burn_caption(im, s.get' in cs)
+# L56 (hành vi, Fable 5.2 vòng 1): ảnh ghép vẽ chú thích / thẻ thông tin / thanh chương như bản render
+epC = mk('E979')
+rz.save_json(epC / 'build' / 'episode.json', {'chapters': [{'id': 'ch01', 'num': 1, 'title': 'X', 'start': 0.0, 'bar': {'left': '20:05 UTC', 'right': '20:17 UTC'}, 'end': 30.0}]})
+def _ink(im, box):
+    return sum(1 for x in range(box[0], box[2]) for y in range(box[1], box[3]) if sum(im.getpixel((x, y))) > 200)
+TW_, TH_ = contact_sheet.TW, contact_sheet.TH
+plain = contact_sheet.grab(epC, {'id': 's1', 'kind': 'black', 'start': 40.0, 'end': 44.0}, 3)[0]
+capd = contact_sheet.grab(epC, {'id': 's1', 'kind': 'black', 'start': 40.0, 'end': 44.0, 'caption': 'Kontrollraum Houston'}, 3)[0]
+icd = contact_sheet.grab(epC, {'id': 's1', 'kind': 'black', 'start': 40.0, 'end': 44.0, 'infocard': {'type': 'craft', 'text': 'Eagle · 15 Tonnen', 'start': 40.0, 'dur': 3.5}}, 3)[0]
+bard = contact_sheet.grab(epC, {'id': 's1', 'ch': 'ch01', 'kind': 'black', 'start': 5.0, 'end': 9.0}, 3)[0]
+low = (0, TH_ - 26, TW_ // 2, TH_ - 8)
+check('L56 ảnh ghép vẽ chú thích và thẻ thông tin góc dưới trái, thanh chương mép dưới (như bản render)',
+      _ink(plain, low) == 0 and _ink(capd, low) > 20 and _ink(icd, low) > 20 and _ink(bard, (0, TH_ - 6, TW_, TH_)) > 20,
+      f'{_ink(plain, low)} {_ink(capd, low)} {_ink(icd, low)} {_ink(bard, (0, TH_ - 6, TW_, TH_))}')
 
 check('R-AI nhãn trên hình: "Symbolbild", "KI-Illustration", "NASA-Visualisierung" bị bắt (nhãn giải thích loại hình); "Houston, 1969" thì không',
       all(plan_lint.TYPE_WORD.search(t) for t in ('Symbolbild', 'KI-Illustration', 'NASA-Visualisierung'))
       and not plan_lint.TYPE_WORD.search('Mission Control, Houston · 1969'))
-check('R-OTON plan_lint: tiếng gốc thiếu phụ đề tiếng Đức (sub rỗng) là LỖI', "tiếng gốc thiếu phụ đề tiếng Đức" in src('plan_lint'))
+_eo, _ = _ot('E006', {'src': 'F1', 'sub': ' ', 'speaker_checked': True})
+_ed, _ = _ot('E006', {'src': 'F1', 'sub': 'x', 'speaker_checked': True}, {'F1': {'death_audio': True}})
+check('R-OTON plan_lint.oton_checks: tiếng gốc thiếu phụ đề tiếng Đức là LỖI; băng tử nạn là LỖI',
+      any('thiếu phụ đề' in e for e in _eo) and any('tử nạn' in e for e in _ed), f'{_eo} {_ed}')
 check('R-AI2 script_check bắt câu báo giọng/ảnh AI trong lời đọc (DISCLOSE_VOICE, DISCLOSE_AI)', 'DISCLOSE_AI' in src('script_check')
       and re.search(script_check.DISCLOSE_AI, 'Dieses Bild ist eine KI-Illustration'))
 

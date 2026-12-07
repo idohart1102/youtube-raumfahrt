@@ -239,7 +239,7 @@ def main():
     for m in rp:
         print('  ' + m)
     import errlog  # noqa: PLC0415
-    ec = errlog.clashes(errlog.sources())
+    ec = errlog.clashes(errlog.sources(), home_from=('origin/main', f'worktree {rz.ROOT.name}', 'worktree'))
     print(f'\n== Sổ lỗi trùng số giữa main và nhánh tập: {len(ec)}')
     for num, ks in ec:
         print(f'  số {num}: ' + ' | '.join(f'"{k[:60]}" ở {", ".join(w)}' for k, w in ks.items()))

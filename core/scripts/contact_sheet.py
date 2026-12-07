@@ -102,6 +102,29 @@ def burn_caption(im, text):
     return im
 
 
+def burn_bar(im, bar):
+    """Thanh dòng thời gian chương (từ E006) như bản render: đường mảnh sát mép dưới, hai mốc nhỏ hai đầu (Fable 5.2 vòng 1: ảnh ghép
+    phải có mọi lớp chữ của bản render để GPT thấy thẻ/thanh che chủ thể, cùng lớp lỗi sổ lỗi 56)."""
+    if not bar:
+        return im
+    d = ImageDraw.Draw(im)
+    f = ImageFont.truetype(str(FONTB), 8)
+    l, r = str(bar.get('left') or ''), str(bar.get('right') or '')
+    y = TH - 5
+    x0 = 6 + d.textlength(l, font=f) + 4
+    x1 = TW - 6 - d.textlength(r, font=f) - 4
+    d.text((6, y - 5), l, font=f, fill=(233, 238, 245))
+    d.text((x1 + 4, y - 5), r, font=f, fill=(233, 238, 245))
+    d.line((x0, y, x1, y), fill=(200, 205, 215), width=1)
+    return im
+
+
+def scene_bar(ep, s):
+    """Thanh dòng thời gian của chương chứa cảnh (build/episode.json, chỉ có từ E006 khi edl khai chapter_bars)."""
+    epi = rz.load_json(ep / 'build' / 'episode.json', {}) or {}
+    return next((c['bar'] for c in epi.get('chapters', []) if c.get('bar') and c['start'] <= s['start'] < c.get('end', c['start'])), None)
+
+
 RENDER_W = 1920  # khung gốc của bản render; ô ảnh ghép thu nhỏ theo tỉ lệ TW / RENDER_W
 LOGO_DEFAULT = {'src': 'brand/raumzeugen-r-bug-color-256.png', 'size': 88, 'right': 52, 'top': 44, 'opacity': 0.8}
 
@@ -191,7 +214,9 @@ def grab(ep, s, n, illus=None, stamp=None):
     else:
         out = [Image.new('RGB', (TW, TH), (5, 8, 15))]
     if s['kind'] != 'illus':  # cảnh minh họa đã render đủ lớp chữ
-        out = [burn_logo(burn_caption(im, s.get('caption')), stamp) for im in out]  # cảnh minh họa: bộ dựng đã vẽ logo
+        text = s.get('caption') or (s.get('infocard') or {}).get('text')  # thẻ thông tin (từ E006) cùng góc, cùng kiểu chữ chú thích
+        bar = scene_bar(ep, s)
+        out = [burn_logo(burn_bar(burn_caption(im, text), bar), stamp) for im in out]  # cảnh minh họa: bộ dựng đã vẽ logo
     return out
 
 

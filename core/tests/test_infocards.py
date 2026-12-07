@@ -147,6 +147,17 @@ def main():
     E, _ = run([], chapters=[{**BAR, 'bar': {'left': '20:05 UTC', 'right': ''}}])
     case('thanh thiếu một đầu bị bắt', has(E, 'rỗng'))
 
+    # khai mà bộ dựng không vẽ: báo lỗi, không bỏ im lặng (Fable 5.2 vòng 1)
+    epi_d = {'chapters': [{'id': 'ch01'}, {'id': 'ch02'}]}
+    E = []
+    PL.infocard_decl_checks({'scenes': [{'id': 's1', 'infocard': {'type': 'craft', 'text': 'Eagle · 15 Tonnen'}}]}, epi_d, False, E)
+    case('khai infocard ở tập trước E006 bị bắt', has(E, 'trước E006'))
+    E = []
+    PL.infocard_decl_checks({'scenes': [{'id': 's1', 'infocard': 'Eagle · 15 Tonnen'}, {'id': 's2', 'infocard': {'type': 'craft', 'txt': 'x'}}],
+                             'chapter_bars': {'ch00': {'left': 'a', 'right': 'b'}, 'ch01': {'left': 'a', 'right': 'b'}}}, epi_d, True, E)
+    case('infocard không phải dict, khóa lạ, thanh cho ch00 bị bắt; ch01 thì không',
+         has(E, 's1: infocard phải là') and has(E, 'khóa lạ') and has(E, 'chapter_bars.ch00') and not has(E, 'chapter_bars.ch01'), '; '.join(E))
+
     # timeline.chapter_bar: chỉ thêm khóa khi edl.json khai
     chs = [{'id': 'ch00', 'start': 0.0}, {'id': 'ch01', 'start': 30.0}, {'id': 'ch02', 'start': 300.0}]
     b1 = TL.chapter_bar(chs[1], chs, {'ch01': {'left': '20:05 UTC', 'right': '20:17 UTC'}}, 900.0)

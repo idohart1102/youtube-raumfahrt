@@ -106,6 +106,37 @@ def run(scr):
     b1, b2 = sigs.chapter_sig(ep, 'ch01'), sigs.chapter_sig(ep, 'ch02')
     case('L22 đổi giọng ch02: chữ ký ch01 giữ nguyên, ch02 đổi', a1 == b1 and a2 != b2, f'{a1} {b1} {a2} {b2}')
 
+    # sổ lỗi 24/28: dời cả cảnh theo thời gian (sửa giọng ở đầu tập) không đổi chữ ký / băm cảnh
+    import render  # noqa: PLC0415
+    c1, _ = render.plan_chunks(ep, epi, 'final')
+    sh = {**epi, 'scenes': [{**x, 'start': x['start'] + 2.0, 'end': x['end'] + 2.0} for x in scenes], 'duration': 22.0, 'endscreen': {'start': 22.0}}
+    c2, _ = render.plan_chunks(ep, sh, 'final')
+    case('L24 cảnh dời 2 s: chữ ký và băm cảnh giữ nguyên (mốc tương đối)', [c['sig'] for c in c1] == [c['sig'] for c in c2]
+         and [c['hash'] for c in c1] == [c['hash'] for c in c2])
+    # sổ lỗi 54: lớp logo vào băm tên file cache, không vào chữ ký cổng chương
+    lg = {**epi, 'logo': {'start': 0.0, 'end': 20.0, 'hide': []}}
+    c3, _ = render.plan_chunks(ep, lg, 'final')
+    case('L54 bật logo: chữ ký (sig) giữ nguyên, băm file cache (hash) đổi', [c['sig'] for c in c1] == [c['sig'] for c in c3]
+         and all(a['hash'] != b['hash'] for a, b in zip(c1, c3)))
+    # sổ lỗi 27: ghép bản cuối từ cache không lệch tiếng/hình (không edit list, khung đủ)
+    ch = ep / 'build' / 'chunks'
+    ch.mkdir(parents=True, exist_ok=True)
+    parts = []
+    for i in range(2):
+        f = ch / f'c{i}.mp4'
+        rz.ff('-f', 'lavfi', '-i', f'testsrc2=size=320x180:rate={render.FPS}', '-frames:v', 30, '-c:v', 'libx264', '-bf', 2, '-g', 30,
+              '-pix_fmt', 'yuv420p', f)
+        parts.append({'out': str(f), 'from': i * 30, 'to': i * 30 + 29})
+    wav = ep / 'build' / 'a.wav'
+    rz.ff('-f', 'lavfi', '-i', 'sine=frequency=440:sample_rate=48000', '-t', 2.0, '-ac', 2, wav)
+    out = ep / 'render' / 'f.mp4'
+    render.concat(parts, wav, out, 0.0, 2.0)
+    nf = render.frames_of(out)
+    import subprocess  # noqa: PLC0415
+    el = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format_tags', '-show_entries', 'stream=start_time,codec_type', '-of', 'json', str(out)],
+                        capture_output=True, text=True).stdout
+    case('L27 render.concat: đủ 60 khung, có tiếng, dài 2 s', nf == 60 and '"audio"' in el and abs(rz.duration(out) - 2.0) < 0.1, f'{nf} {rz.duration(out)}')
+
     # sổ lỗi 59: ngoại lệ do MrBeast quyết ghi đúng người quyết và chép nguyên kết luận cổng
     (ep / 'qa').mkdir(exist_ok=True)
     rz.save_yaml(ep / 'status.yaml', {'step': '4e'})
