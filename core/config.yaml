@@ -55,6 +55,9 @@ v4:
     - {pat: 'màn hình nguồn cuối video', note: 'không màn hình QUELLEN (luật cứng 14)'}
     - {pat: 'Neon Med sửa gộp|Pha 2 \(Neon Med', note: 'Pha 2 do Opus (builder-p2 không dùng)'}
     - {pat: 'cửa sổ sửa code', note: 'thay bằng core_ver theo tập (luật cứng 16)'}
+    - {pat: '(caption|[Cc]hú thích)[^|]{0,60}≤ 6 chữ', note: 'chú thích hình ≤ 10 chữ, ≤ 70 ký tự (card-rules 6.7, captions.words_max); M1 tổng kết E001-E005'}
+    - {pat: '^(?!.*E00[45]).*Sonnet (5\.5 )?chạy vòng (máy|chương)', note: 'từ E006 người chạy máy theo roles.py (pipeline.md 12); ghi rõ E004-E005 nếu nhắc luồng v4 (M2, M3, M7)'}
+    - {pat: 'ít nhất 7 đề mỗi tuần \(đủ 1 tập', note: 'mục tiêu tối thiểu 2 tập/ngày (Fable vòng 3, quet-song:15)'}
     - {pat: 'nhắm khoảng 1 tập/ngày|để đạt khoảng 1 tập/ngày|sản lượng khoảng 1 tập/ngày', note: 'mục tiêu Sếp đặt 2026-12-06: tối thiểu 2 tập/ngày (kèm điều kiện phần cứng)'}
 
 # nhịp cảnh (Sếp chốt 2026-12-06, thay min_scene 3 s và hook_cut 3-5 s của v3), áp từ E002 bản dựng lại. Kèm theo từ E002:

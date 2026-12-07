@@ -40,6 +40,8 @@ Sếp duyệt bản 4 ngày 2026-12-04. Tầng thực thi (script, bộ mẫu d�
 **Không học**, vì khác bản chất niche: ba làn ngôn ngữ, kiểm độc lập ảnh giữa làn, nhân vật sprite, phong cách hoạt hình.
 
 ## 2. Phân vai model
+> Bảng dưới là phân vai E001-E005. **Từ E006 theo mục 12** (phân vai v5): Opus **High** ở brief, kịch bản, kế hoạch cảnh/chọn hình, minh họa, chốt; **Medium** ở lọc đề, đóng gói, thumbnail + metadata; người chạy máy theo `roles.py runner <bước>`. Chỗ lệch thì mục 12 thắng.
+
 | Việc | Model | Lý do |
 |---|---|---|
 | Kéo số vidIQ (bước 1, số liệu sau đăng) | **Sonnet 5.5** | vidIQ chỉ nối vào Claude, Gemini qua `agy` không gọi được; việc máy móc, không cần Opus |
@@ -259,7 +261,7 @@ Căn cứ: `research/pipeline-v4-proposal.md` (rà soát E001-E005; mục tiêu 
 |---|---|---|
 | V1 | Neon High chương và bản cuối nhận `review-brief.md` + `visual-policy.md` (sửa thiếu dấu phẩy, sổ lỗi 65; lên main 2026-12-06) | `gemini_run.py`; `doctor.py` kiểm mọi file trong `ROLES` |
 | V2 | **Một phiên một bước**: 8 phiên (tư liệu; kịch bản; thumbnail sớm; giọng; Pha 1 + minh họa; máy + ảnh ghép + Pha 2; vòng chương; bản cuối + chốt + kho). Phiên đọc `AGENTS.md`, skill của bước, `HANDOFF.md` + `log.md` của tập và đúng mục luật skill trỏ tới; cuối phiên ghi `HANDOFF.md` (xong gì, file nào, việc dở, quyết định). Chỉ chuyển phiên khi bước xong | skill `san-xuat-tap` |
-| V3 | **Sonnet 5.5 chạy vòng máy** tầng C (render, gửi chấm chương, `qa/fixlist_chNN.md` là mục lục trỏ dòng của phiếu chấm gốc, giao kho). Không sửa cảnh, không ghi ngoại lệ, không chốt. Pha 2 do Opus, đọc phiếu gốc | skill `dung-tap`, `giao-kho` |
+| V3 | **Sonnet 5.5 chạy vòng máy** (E004-E005; từ E006 thay bằng người chạy máy ở mục 12) tầng C (render, gửi chấm chương, `qa/fixlist_chNN.md` là mục lục trỏ dòng của phiếu chấm gốc, giao kho). Không sửa cảnh, không ghi ngoại lệ, không chốt. Pha 2 do Opus, đọc phiếu gốc | skill `dung-tap`, `giao-kho` |
 | V4 | **Dùng đúng phiếu đề theo lô hiện hành** (2 lô/tuần, 5-6 đề, mỗi đề top 3 tiêu đề; Sếp duyệt đề + tiêu đề cùng lúc). Làn nhanh và lúc lô hết đề: mở tập khi mới duyệt chủ đề (`status.yaml` chưa có `title_approved`), chỉ làm tư liệu + facts tới khi Sếp duyệt tiêu đề. Tăng số đề mỗi lô là kiến nghị K4 | skill `quet-song`; `new_episode.py --title-approved` |
 | V5 | **Thumbnail sớm (gđ 1b)**: ngay khi cổng bảng phủ ĐẠT; ảnh nền từ mốc tư liệu đã gán trong `coverage.md`; `goi-dang/metadata.md` nháp (Titel + câu đầu Beschreibung) trước khi gửi Carbon; `thumb-offer` sớm trong lúc dựng (luật v5.4: không chờ Sếp chọn). Từ E006 **signoff chặn** khi nguồn ảnh nền của phương án đã trình không còn trong `edl.json`; chữ/số trên thumbnail Opus đối chiếu với bản cuối ở bước chốt mắt (Điều 9 dòng 7) | skill `dong-goi`, `tao-thumbnail`; `status.py signoff` |
 | V5b | **Xoay vòng khi chạy song song (đúng luật 3.4, không đổi luật)**: "tập liền nhau" theo thứ tự chốt tiêu đề (trong lô: thứ tự phiếu lô). Tập trước chưa có lựa chọn của Sếp thì cả 2 phương án của tập sau tránh mọi biến thể tập trước đã trình. Giữ chỗ biến thể trong `research/so-dong-goi.md` ngay khi bắt đầu phiên thumbnail; đổi biến thể thì ghi lại trước khi dựng | skill `tao-thumbnail`, `dong-goi` |
@@ -275,7 +277,7 @@ Căn cứ: `research/pipeline-v4-proposal.md` (rà soát E001-E005; mục tiêu 
 | V15 | **Worktree không cần tiền tố lệnh**: `rz.HUB` tự suy ra thư mục IDOHART UNIVERSE từ thư mục `.git` chung của repo chính (biến `RZ_HUB` chỉ còn để ghi đè), nên lệnh `.venv/bin/python core/scripts/...` khớp mẫu quyền. Quyền dùng chung cho mọi worktree là kiến nghị K5 | `rz.py`, `doctor.py` |
 
 **Lịch máy**: 2 tập/ngày cần 3 làn tập + MrBeast (`research/pipeline-v4-proposal.md` mục 3.2). Trên Mac mini M2 16 GB dùng chung với dự án khác: khoảng 1 tập/ngày; M2 dành riêng Raumfahrt, 3 làn: chạm 2 tập/ngày theo tính toán nhưng không dư RAM; máy 32-48 GB dành riêng + SSD 2 TB: 2-2,5 tập/ngày (kiến nghị K1).
-**Đo**: `status.py metrics <mã>` có thêm `token_claude` (lượt, đọc/ghi ngữ cảnh, đầu ra; từ nhật ký phiên Claude của worktree tập, khoảng mở tập → giao kho). Ước v4 (chờ đo E006-E008): làm thật 9-12 giờ, token đọc ngữ cảnh 120-220 triệu mỗi tập.
+**Đo**: `status.py metrics <mã>` có thêm `token_claude` (lượt, đọc/ghi ngữ cảnh, đầu ra; từ nhật ký phiên Claude của worktree tập, khoảng mở tập → giao kho). Ước v4 (đã thay bằng ước v5 ở mục 12 và `research/model-roles-v5.md`: 27-65 triệu token đọc ngữ cảnh mỗi tập; chờ đo E006-E008): làm thật 9-12 giờ.
 
 ## 12. Phân vai model v5 (Sếp chốt 2026-12-07; áp từ E006)
 Căn cứ: `research/model-roles-v5.md` (Fable 5.2 vòng 3 ĐẠT 84/100; mục 11 là phần Sếp chốt, thắng chỗ lệch). Máy/dữ liệu: `core/config.yaml roles_v5`. **E004, E005 giữ cách cũ tới khi xong**; E006 trở đi theo mục này. Không đổi luật nội dung nào đã chốt: sàn tư liệu thật 75%, luật sa bàn/9router, người làm không tự chấm, Neon High chỉ chấm, Opus viết toàn bộ kịch bản. Mục 2 (bảng phân vai bản 4) và v4 V3 (Sonnet chạy vòng máy tầng C) được thay như dưới đây từ E006.

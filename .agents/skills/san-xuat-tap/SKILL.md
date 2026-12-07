@@ -1,6 +1,6 @@
 ---
 name: san-xuat-tap
-description: Điều phối sản xuất một tập Raumzeugen từ khi Sếp duyệt đề (qua MrBeast) tới khi vào kho trên Drive, theo bộ máy bản 4 (docs/pipeline.md). Dùng khi bắt đầu tập mới, khi hỏi "tập E00x đang ở đâu", khi chạy tiếp một tập, hoặc khi gối đầu nhiều tập để đạt mục tiêu tối thiểu 2 tập/ngày (luồng v4). Gọi các skill con theo bước.
+description: Điều phối sản xuất một tập Raumzeugen từ khi Sếp duyệt đề (qua MrBeast) tới khi vào kho trên Drive, theo bộ máy bản 4 (docs/pipeline.md). Dùng khi bắt đầu tập mới, khi hỏi "tập E00x đang ở đâu", khi chạy tiếp một tập, hoặc khi gối đầu nhiều tập để đạt mục tiêu tối thiểu 2 tập/ngày (luồng v4; từ E006 phân vai v5, pipeline.md 12). Gọi các skill con theo bước.
 ---
 
 # Điều phối một tập (từ E006: Gemini 4 Neon Medium hoặc Sonnet 5.5 Medium điều phối, không quyết nội dung; E004-E005: cách cũ)
@@ -64,10 +64,10 @@ Luật: hiến pháp `docs/channel-dna.md` → luật chuyên đề → sổ tay
 | 2b | Phiếu lời hứa (góc, tiêu đề dự kiến, ý thumbnail); tiêu đề làm theo `dat-tieu-de`, **chờ Sếp duyệt qua MrBeast** trước khi chốt | `dong-goi` gđ 1 + `dat-tieu-de` + `tao-thumbnail` (ý) | Opus; Neon Med chấm | `promise` |
 | 3 | Số liệu thô, brief, `facts.md`, kịch bản Đức + bản lược Việt | `viet-kich-ban` | Carbon Med, Opus; Neon High chấm | `facts`, `script-machine`, `coverage-machine`, `coverage` (bảng phủ tư liệu, từ E003), `script` (≤ 3 lượt chấm) |
 | 4a | Giọng Konrad, máy so Whisper, Neon High nghe | `giong` | máy, Neon High | `lexicon` (thử tên, từ E003), `voice-machine`, `voice` (≤ 2 lượt chấm) |
-| 4b-4e | Kế hoạch cảnh, ảnh AI, ảnh ghép, sửa Pha 2, trộn âm, nháp theo chương | `dung-tap` | Opus Pha 1 và Pha 2; GPT 6.2 sol soi; Sonnet chạy vòng chương (v4); Neon High chương | `plan-lint`, `asset`, `sheet` (mỗi cảnh ≤ 2 lượt trượt), `audio-master`, `chapter:chNN` (≤ 3 lượt mỗi chương) |
+| 4b-4e | Kế hoạch cảnh, ảnh AI, ảnh ghép, sửa Pha 2, trộn âm, nháp theo chương | `dung-tap` | Opus Pha 1 và Pha 2; GPT 6.2 sol soi; người chạy máy chạy vòng chương (E004-E005 Sonnet 5.5; từ E006 `roles.py runner dung`); Neon High chương | `plan-lint`, `asset`, `sheet` (mỗi cảnh ≤ 2 lượt trượt), `audio-master`, `chapter:chNN` (≤ 3 lượt mỗi chương) |
 | 5 | Thumbnail thật (đúng 2 phương án; **từ v4 làm sớm ở gđ 1b, ngay khi cổng bảng phủ ĐẠT, song song với giọng**), metadata; tiêu đề cuối phải là tiêu đề Sếp đã duyệt (đổi thì gửi duyệt lại); `status.py thumb-offer` → MrBeast báo 2 phương án (không hỏi, không chờ); `status.py thumb-choice` chỉ khi Sếp có chọn | `dong-goi` gđ 2 + `tao-thumbnail` | Opus; GPT 6.2 sol soi; Carbon chấm; vidIQ chấm bắt buộc (Sonnet); Sếp chọn khi đăng | `thumbnail-gpt`, `thumbnail` (≤ 3), `thumbnail-vidiq` (≥ 80), `meta`; `thumb-offer` đủ 2 phương án + điểm vidIQ trong tên là đủ để giao kho cả 2 |
 | 6a-6c | Ghép bản cuối, Neon High duyệt, so kênh mẫu, Opus chốt | `qc-tap` | máy, Neon High, Opus | `render-check`, `final` (≤ 3 lượt), `package`, `vs-reference` (3 tập đầu của kênh) |
-| 6d | Bản dịch tiếng Việt (`ban_dich.py`, Opus điền; thiếu là chưa đủ kho); giao kho Drive, ghi sổ, hẹn dọn máy; thumbnail giao cả 2 phương án (`deliver.py thumb` nếu còn treo vì thiếu điểm vidIQ) | `giao-kho` | Sonnet 5.5 (v4) | signoff Opus; `thumb-offer` + điểm vidIQ cho phần thumbnail |
+| 6d | Bản dịch tiếng Việt (`ban_dich.py`, Opus điền; thiếu là chưa đủ kho); giao kho Drive, ghi sổ, hẹn dọn máy; thumbnail giao cả 2 phương án (`deliver.py thumb` nếu còn treo vì thiếu điểm vidIQ) | `giao-kho` | E004-E005 Sonnet 5.5; từ E006 `roles.py runner giao_kho` | signoff Opus; `thumb-offer` + điểm vidIQ cho phần thumbnail |
 | 7 | Sếp đăng; số liệu ngày 7, 28; bài học | `dang-tai` | Sếp, Sonnet (vidIQ), Neon Med | |
 
 ## Luật điều phối

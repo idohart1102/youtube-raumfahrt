@@ -23,7 +23,7 @@
 - Nội dung video (kịch bản, tiêu đề, mô tả, thẻ trên hình): tiếng Đức tự nhiên. Mỗi kịch bản có bản lược tiếng Việt (`script.vi.md`) cho Sếp đọc, không chặn tiến độ.
 
 ## Bộ máy sản xuất
-- **Luồng, phân vai model, cổng, lệnh chạy**: `docs/pipeline.md` (bộ máy bản 4 cộng tầng thực thi; đợt 1 bản 5 ở mục 9; **luồng v3 ở mục 10**, áp từ E003; **luồng v4 ở mục 11**, áp đầy đủ từ E006: một phiên một bước, Sonnet chạy vòng máy, thumbnail sớm, chấm chương song song, hàng đợi việc nặng `heavy.py`, khám máy `doctor.py`). **Skill điều phối: `san-xuat-tap`**. Skill từng bước:
+- **Luồng, phân vai model, cổng, lệnh chạy**: `docs/pipeline.md` (bộ máy bản 4 cộng tầng thực thi; đợt 1 bản 5 ở mục 9; **luồng v3 ở mục 10**, áp từ E003; **luồng v4 ở mục 11** (E004-E005: một phiên một bước, Sonnet chạy vòng máy, thumbnail sớm, chấm chương song song, hàng đợi việc nặng `heavy.py`, khám máy `doctor.py`; từ E006 phần người chạy máy được thay bằng phân vai v5 ở mục 12, phần còn lại giữ). **Skill điều phối: `san-xuat-tap`**. Skill từng bước:
   - `quet-song` → `tu-lieu` → `dong-goi` (giai đoạn 1) → `viet-kich-ban` → `giong` → `dung-tap` → `dong-goi` (giai đoạn 2) → `qc-tap` → `giao-kho` → `dang-tai`.
   - **Tiêu đề**: skill `dat-tieu-de` là chỗ duy nhất quy định cách đặt và chọn (Sếp duyệt 2026-12-06): kiểm credit vidIQ → nhánh A (vidIQ, video dài cùng ngách, tiếng Đức, ≥ 100.000 view, chấm `vidiq_score_title`, top 3 ≥ 85) hoặc nhánh B khi thiếu credit (yt-dlp + thư viện mẫu `research/thu-vien-mau-tieu-de.md`, tự chấm theo luật, chấm bù vidIQ trước khi chốt) → trình top 3. `quet-song` và `dong-goi` gọi nó.
   - **Thumbnail**: skill `tao-thumbnail` là chỗ duy nhất quy định cách làm và chọn (2026-12-06), cùng phương pháp `dat-tieu-de`: kiểm credit → nhánh A (thumbnail mẫu ≥ 100.000 view, dùng chung danh sách video của `dat-tieu-de`, chấm `vidiq_score_thumbnail` kèm tiêu đề đã duyệt) hoặc nhánh B (yt-dlp + `research/thu-vien-mau-thumbnail.md`, chấm bù trước khi chốt) → **đúng 2 phương án** (1 = bản MrBeast khuyên, 2 = khác hướng rõ về chủ thể, bố cục hoặc cảm xúc) → **đối chiếu nguyên tắc kênh** cho cả 2 (nguyên tắc kênh đứng trên mẫu ngoài; trượt là loại dù điểm cao) → `thumb-offer`, **giao kho cả 2**, Sếp chọn khi đăng (luật v5.4 mục 3.5, Sếp chốt 2026-12-06). `dong-goi` và `qc-tap` gọi nó.
@@ -35,7 +35,7 @@
 - **Phân vai model v5** (Sếp chốt 2026-12-07, **áp từ E006**; E004, E005 giữ cách cũ tới khi xong; `docs/pipeline.md` mục 12, `research/model-roles-v5.md` mục 11, `core/config.yaml roles_v5`): Opus quyết nội dung và hình (High ở chọn hình/viết/chốt, Medium ở lọc đề, đóng gói, thumbnail + metadata); **điều phối tập = Gemini 4 Neon Medium (mặc định) hoặc Sonnet 5.5 Medium** (Gemini hết hạn mức/hỏng 2 lần/bước cần vidIQ), không quyết nội dung; người chạy máy Neon Medium → Codex `gpt-6.2-sol` Medium → Sonnet 5.5 Medium, luôn khác model với người chấm của bước; Neon High chỉ chấm; GPT 6.2 sol soi hình ở Medium; **tạo ảnh AI = 9router `cx/gpt-image-2.6-sunburst`** (Opus viết ý đồ/prompt, người chạy máy gọi, GPT soi), chỉ ở chỗ luật đã cho ảnh 9router, không tính vào sàn 75%.
 - **Ai điều phối, Sếp ở đâu** (`docs/pipeline.md` mục 0; Sếp giao 2026-12-05):
   - **MrBeast** (bot quản lý studio trong Orca) điều phối Raumfahrt thay Sếp. Mọi việc đi qua MrBeast; Sếp không mở phiên trực tiếp.
-  - Sếp chỉ duyệt **chủ đề** và **tiêu đề** từng video, và **chọn thumbnail** (1 trong 2 phương án, Sếp chốt 2026-12-06). Agent gửi phương án cho MrBeast, MrBeast trình Sếp. Không chốt chủ đề hay tiêu đề khi chưa có duyệt.
+  - Sếp chỉ duyệt **chủ đề** và **tiêu đề** từng video; **thumbnail** Sếp chọn 1 trong 2 phương án **khi đăng** (luật v5.4 dòng dưới, máy không chờ). Agent gửi phương án đề/tiêu đề cho MrBeast, MrBeast trình Sếp. Không chốt chủ đề hay tiêu đề khi chưa có duyệt.
   - **Thumbnail** (luật v5.4, Sếp chốt 2026-12-06): vẫn đúng 2 phương án (1 = khuyên, 2 = khác hướng), nhưng **không chờ Sếp chọn**: `status.py thumb-offer` đủ 2 phương án đạt cổng, có điểm vidIQ trong tên là `deliver.py` giao kho cả 2 (`<mã>_thumb_PA<n>-<mô tả>-vidiq<điểm>-vi-<nghĩa không dấu>.jpg`); MrBeast báo 2 phương án trong báo cáo tập; **Sếp tự chọn khi đăng**. Sếp có chọn thì ghi `status.py thumb-choice` (không bắt buộc, máy tôn trọng).
   - MrBeast quyết thay Sếp mọi việc khác: kênh đích, cờ dừng `can_sep`, sửa luật, hiến pháp, `docs/decisions.md`, commit, push.
   - Agent dừng ở cổng nào (cờ `can_sep`, cổng Neon High lỗi, thiếu thứ chỉ Sếp làm được) thì báo MrBeast.
@@ -104,7 +104,7 @@
 
 ## Tài liệu
 - **Luật**:
-  - `docs/channel-dna.md`: **hiến pháp kênh** (bản 5.4; 4.10 thêm logo R, 5.1 logo hiện liên tục, 5.3 logo 80% và nhãn kiểu phim tài liệu, 5.4 chú thích hình khó hiểu và vai trò người nói vô danh từ E003). Căn cứ ở `research/niche-dna-2026-12-04/`.
+  - `docs/channel-dna.md`: **hiến pháp kênh** (bản 5.5; 4.10 thêm logo R, 5.1 logo hiện liên tục, 5.3 logo 80% và nhãn kiểu phim tài liệu, 5.4 chú thích hình khó hiểu và vai trò người nói vô danh từ E003, 5.5 tư liệu thật tính cả ảnh chụp / trang tài liệu gốc có chuyển động camera). Căn cứ ở `research/niche-dna-2026-12-04/`.
   - `docs/title-thumbnail-rules.md`: tiêu đề và thumbnail (v5.4, Sếp duyệt 2026-12-05; v4.6-v4.9 MrBeast chốt; v5.0 Sếp chốt 2026-12-06: 2 phương án thumbnail; v5.4 Sếp chốt 2026-12-06: giao kho cả 2, Sếp chọn khi đăng; v5.2 Sếp chốt 2026-12-06: phép thử 1 giây, chữ ≤ 6 từ, từ khóa chủ đề được trùng tiêu đề, bỏ ô ngày giờ Mono). Nghiên cứu: `research/thumbnail-ctr-proposal.md`. Dữ liệu ở `research/packaging-2026-12-04/`.
   - `docs/card-rules.md`: thẻ trên hình.
 - **Tay nghề và hướng đề**:
@@ -153,5 +153,5 @@
 - 2026-12-07: Sếp chốt: output mỗi tập có bản dịch tiếng Việt `.md` trong thư mục tập ở kho Drive (`ban_dich.py`, `deliver.py` chặn khi thiếu); E001-E004 đã bổ sung.
 - Đang chờ (chi tiết ở `docs/decisions.md`):
   - Thư viện nhạc (Chrome cần một tài khoản có kênh YouTube, kênh nào cũng được).
-  - Banner; tên và bộ áo của kênh 2-3. Thư viện nhạc mở rộng (đang 9 bài). (Logo R chốt 2026-12-06, đã gắn vào video từ E002.)
+  - Banner; tên và bộ áo của kênh 2-3. Thư viện nhạc mở rộng (18 bài trong thư viện, đếm 2026-12-07; mục tiêu 40-60). (Logo R chốt 2026-12-06, đã gắn vào video từ E002.)
   - Shorts: chưa làm.

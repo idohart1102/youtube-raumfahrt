@@ -148,6 +148,19 @@ def audition_required(ep) -> bool:
     return bool(m) and int(m.group(1)) >= int(rz.CFG['voice'].get('audition_from', 3))
 
 
+def audition_work(terms, lex, say_of):
+    """[(nhãn, tên, từ điển dùng khi TTS)]. A10 (sổ lỗi 71, tổng kết E001-E005): tên Anh/Mỹ đã Đức hóa trong từ điển thì thử thêm
+    CHỮ GỐC (Musgrave đọc ổn, Massgreyv lúc đúng lúc sai). Nhãn "<tên> (chữ gốc)": Neon High nghe mù cả hai; chữ gốc ĐÚNG thì
+    máy gợi ý bỏ mục Đức hóa."""
+    work = []
+    for term in terms:
+        work.append((term, term, lex))
+        if say_of(term) and re.fullmatch(r"[A-Za-z][A-Za-z .'-]+", term):
+            pat = r'(?<![\w-])' + re.escape(term) + r'(?![\w-])'  # đúng mẫu rz.load_lexicon dựng cho mục của tên này
+            work.append((f'{term} (chữ gốc)', term, [x for x in lex if x[0].pattern != pat]))
+    return work
+
+
 def audition(ep, terms_arg: str) -> None:
     """Bước thử tên: TTS mỗi tên một câu, nối thành một file, Neon High nghe mù (vai qc-lexicon)."""
     import names  # noqa: PLC0415
@@ -170,14 +183,16 @@ def audition(ep, terms_arg: str) -> None:
     items, chars, t = [], 0, 0.0
     GAP = 1.2
     parts = []
-    for k, term in enumerate(terms, 1):
+    work = audition_work(terms, lex, names.say_of)
+    for k, (label, term, lx) in enumerate(work, 1):
         sent = cand.get(term) or next((l for l in names.spoken_lines(ep) if term in l), term)
-        say = rz.tts_text(sent, lex)
+        say = rz.tts_text(sent, lx)
         out = vd / f'{k:02d}.mp3'
         tts(say, out, v)
         chars += len(say)
         dur = rz.duration(out)
-        items.append({'n': k, 'term': term, 'sentence': sent, 'sent_to_tts': say, 'lexicon': names.say_of(term),
+        items.append({'n': k, 'term': label, 'sentence': sent, 'sent_to_tts': say,
+                      'lexicon': None if label != term else names.say_of(term),
                       'start': round(t, 1), 'end': round(t + dur, 1)})
         parts.append(out)
         t += dur + GAP
@@ -196,16 +211,39 @@ def audition(ep, terms_arg: str) -> None:
     cost = st.get('cost') or {}
     cost['tts_chars'] = int(cost.get('tts_chars') or 0) + chars
     rz.set_status(ep, cost=cost)
-    rz.log(ep, f'thử tên lượt {n}: {len(items)} tên ({", ".join(terms)}), {chars} ký tự TTS')
+    rz.log(ep, f'thử tên lượt {n}: {len(items)} mẫu ({", ".join(x[0] for x in work)}), {chars} ký tự TTS')
     print(f'thử tên lượt {n}: {len(items)} tên, {chars} ký tự → {vd / "thu.mp3"}; gọi Neon High nghe (qc-lexicon)')
     r = subprocess.run([sys.executable, str(rz.CORE / 'scripts' / 'gemini_run.py'), '--role', 'qc-lexicon', str(ep)])
     if r.returncode:
         sys.exit('qc-lexicon lỗi: xem qa/runs/qc-lexicon_*')
+    for it in items:  # A10: chữ gốc nghe ĐÚNG (sổ đã nghe ghi say rỗng) → gợi ý bỏ mục Đức hóa của tên đó
+        if it['term'].endswith(' (chữ gốc)'):
+            base = it['term'][:-len(' (chữ gốc)')]
+            e = (names.heard() or {}).get(base) or {}
+            if e and not e.get('say') and names.say_of(base):
+                print(f'{base}: chữ gốc nghe ĐÚNG → bỏ mục "{base}" khỏi core/lexicon.yaml (chỉ Đức hóa khi chữ gốc sai; A10)')
     left = names.pending(ep) if not terms_arg else [x for x in terms if not names.is_heard(x)]
     if left:
         print(f'còn {len(left)} tên chưa đạt: {", ".join(left)} → sửa core/lexicon.yaml theo qa/qc-lexicon_v*.md rồi chạy lại --audition')
     else:
         print('mọi tên đã nghe đạt: chạy voice.py để tạo giọng cả tập')
+
+
+def backup_before_redo(ep, vdir: Path, ids) -> Path | None:
+    """G8 / sổ lỗi 40: chép voice/<đoạn>.mp3/.json/.words.json sang build/voice_before_redo/<giờ>/ TRƯỚC khi --redo ghi đè (bản đã
+    chấm có thể còn cần khi một quyết định còn treo). build/ ngoài Git, bị dọn cùng media sau giao kho (deliver.py --purge-due)."""
+    import shutil  # noqa: PLC0415
+    import time  # noqa: PLC0415
+    files = [f for i in sorted(ids) for f in (vdir / f'{i}.mp3', vdir / f'{i}.json', vdir / f'{i}.words.json') if f.exists()]
+    if not files:
+        return None
+    d = ep / 'build' / 'voice_before_redo' / time.strftime('%Y%m%d-%H%M%S')
+    d.mkdir(parents=True, exist_ok=True)
+    for f in files:
+        shutil.copy2(f, d / f.name)
+    rz.log(ep, f'voice --redo {",".join(sorted(ids))}: sao lưu {len(files)} file giọng cũ → {d.relative_to(ep)} (sổ lỗi 40)')
+    print(f'sao lưu giọng cũ trước --redo: {d}')
+    return d
 
 
 def main():
@@ -241,6 +279,8 @@ def main():
     vdir = ep / 'voice'
     vdir.mkdir(exist_ok=True)
     redo = set(filter(None, a.redo.split(',')))
+    if redo and not a.check_only:
+        backup_before_redo(ep, vdir, redo)
     segs = [it for ch in sc['chapters'] for it in ch['items'] if it['type'] == 'seg']
     made, chars = [], 0
     for s in segs:

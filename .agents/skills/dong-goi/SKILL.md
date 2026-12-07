@@ -11,7 +11,7 @@ Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` m�
 - Gđ2 (thumbnail + metadata): Opus Medium (gói `--session thumbnail`) ra 2 hướng cụ thể và viết metadata; người chạy máy thumbnail Neon Low → Sonnet (`runner.py cmd thumbnail`) dựng `render_thumb.py`, tờ kiểm, vòng máy; chấm Carbon Medium, GPT, vidIQ (Sonnet). Metadata: `meta_check.py`, chấm Neon Medium `qc-package`.
 
 
-Luật gốc nằm ở `docs/title-thumbnail-rules.md` (v5.0, Sếp duyệt 2026-12-05; v5.0 Sếp chốt 2026-12-06: 2 phương án thumbnail; v5.4 Sếp chốt 2026-12-06: không chờ Sếp chọn, giao kho cả 2, Sếp chọn khi đăng). Đọc file đó trước khi làm. Skill này chỉ là quy trình. Nếu skill mâu thuẫn với file luật thì **file luật thắng**. Đổi file luật phải hỏi MrBeast (người điều phối, quyết thay Sếp từ 2026-12-05).
+Luật gốc nằm ở `docs/title-thumbnail-rules.md` (bản v5.4; Sếp duyệt 2026-12-05; v5.0 Sếp chốt 2026-12-06: 2 phương án thumbnail; v5.4 Sếp chốt 2026-12-06: không chờ Sếp chọn, giao kho cả 2, Sếp chọn khi đăng). Đọc file đó trước khi làm. Skill này chỉ là quy trình. Nếu skill mâu thuẫn với file luật thì **file luật thắng**. Đổi file luật phải hỏi MrBeast (người điều phối, quyết thay Sếp từ 2026-12-05).
 
 Khuôn tiêu đề K1-K10 là khuôn trong file luật, khác với kiểu cấu trúc kịch bản K1-K4 ở `docs/craft-playbook.md` A.6. Khi ghi sổ, viết rõ "khuôn tiêu đề K…".
 

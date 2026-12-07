@@ -324,13 +324,13 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   2. **Thêm vai TẠO ẢNH AI**: 9router `cx/gpt-image-2.6-sunburst`, đúng chỗ luật đã cho ảnh 9router (minh họa/sa bàn; ảnh thật cắt nền → 3D NASA → 9router; tàu/thiết bị có tên theo luật 2026-12-07; không tính vào sàn 75%). Opus viết ý đồ/prompt, người chạy máy gọi 9router, GPT soi.
   3. **Mức**: Sonnet 5.5 Medium (vidIQ, dự phòng người chạy máy); Codex `gpt-6.2-sol` Medium khi làm người chạy máy dự phòng; GPT 6.2 sol soi hình giữ Medium; Opus High ở chọn hình/viết/chốt, Medium ở lọc đề, đóng gói, thumbnail + metadata; Gemini theo tên model (Neon High chỉ chấm; Neon Medium chạy máy + chấm dữ kiện/lời hứa/gói + tóm `script.vi.md` + quét sóng + sau đăng; Neon Low tìm tư liệu + chạy máy thumbnail; Carbon Medium nghiên cứu + chấm thumbnail).
   - Làm rõ "Opus giữ 7 khâu cốt lõi" (quyết 2026-12-04): Opus quyết và viết phần sáng tạo của 7 khâu; việc máy trong các khâu do người chạy máy. Thay v4 V3 (Sonnet chạy vòng máy) bằng chuỗi người chạy máy Neon Medium → Codex → Sonnet (người chạy máy khác model với người chấm của bước). Hiến pháp Điều 8 không đổi chữ (Neon High vẫn là người duyệt độc lập; Neon Medium chỉ chạy máy, không duyệt).
-  - Ghi: `docs/pipeline.md` mục 12, `core/config.yaml roles_v5` + `models`, `AGENTS.md`, skill `san-xuat-tap`, `dung-tap`. **Chưa làm** (lượt sau): sổ tay đạo diễn, `candidates.py`, `pack.py`, cảnh báo nguồn tập trung, vai `script-vi`/`facts-xcheck`, mở E006.
-
-## Đang chờ
-- **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library. Phải xong trước tập thật đầu tiên.
-- Banner làm lại (logo đã chốt 2026-12-06, avatar mới chờ Sếp thay trên YouTube Studio); tên các kênh 2-3 và bộ áo của chúng.
-- Thư viện nhạc mở rộng lên 40-60 bài (đang 9 bài, E002 dùng lại 7 bài của E001): cần tài khoản Google có kênh YouTube; chặn nhịp 1 tập/ngày từ khoảng E004.
-- rclone đang dùng client_id chung của rclone, sẽ ngừng chạy trong năm 2026. Cần tạo client_id riêng cho remote `youtube-drive`.
+  - Ghi: `docs/pipeline.md` mục 12, `core/config.yaml roles_v5` + `models`, `AGENTS.md`, skill `san-xuat-tap`, `dung-tap`. Lượt sau (đã làm 2026-12-07, `pipeline.md` 12.7): sổ tay đạo diễn (`craft-playbook.md` H), `candidates.py`, `pack.py`, cảnh báo nguồn tập trung, vai `script-vi`/`facts-xcheck`; chạy khô trên bản sao E003/E005 (A3 tổng kết E001-E005). Còn: mở E006.
 
 ### 2026-12-07: luật sa bàn / minh họa, nới 9router (Sếp chốt)
 - Thay giới hạn 9router của 2026-12-06. Nền/background luôn 9router; chủ thể: ảnh thật cắt nền → 3D NASA → 9router, kể cả tàu/thiết bị thật có tên khi không có ảnh thật/3D dùng được, bắt buộc ref ảnh/bản vẽ trong prompt + soi "đúng chi tiết" ĐẠT (sai thì làm lại). Giữ nguyên các luật khác (không giả ảnh thật, không nhãn, không tính sàn 75%, không lặp cảnh, không AI giả người thật có tên). Ghi prompt, ref, kết quả soi trong hồ sơ tập. Hiệu lực: E006 từ đầu; E005 chỉ cảnh còn đang làm/sửa.
+
+## Đang chờ
+- **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library (bộ đầu đã tải bằng tài khoản Sếp 2026-12-05; mở rộng vẫn cần tài khoản này).
+- Banner làm lại (logo đã chốt 2026-12-06, avatar mới chờ Sếp thay trên YouTube Studio); tên các kênh 2-3 và bộ áo của chúng.
+- Thư viện nhạc mở rộng lên 40-60 bài (18 bài trong thư viện, đếm 2026-12-07; E001-E005 dùng 17 bài khác nhau): cần tài khoản Google có kênh YouTube; chặn nhịp 1 tập/ngày từ khoảng E004.
+- rclone đang dùng client_id chung của rclone, sẽ ngừng chạy trong năm 2026. Cần tạo client_id riêng cho remote `youtube-drive`.

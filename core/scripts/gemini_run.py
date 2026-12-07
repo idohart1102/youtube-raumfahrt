@@ -159,13 +159,20 @@ def lexicon_results(ep, report):
     mau = rz.load_json(ep / 'qa' / 'lexicon-test' / 'mau.json', {})
     by = {it['term']: it for it in mau.get('items', [])}
     ok, bad = 0, []
-    for term, v in LEXI_ROW.findall(report):
-        term = term.strip('`* ')
+    rows = [(t.strip('`* '), v) for t, v in LEXI_ROW.findall(report)]
+    good = {t for t, v in rows if v.upper() == 'ĐÚNG'}
+    rows.sort(key=lambda r: r[0].endswith(' (chữ gốc)'))  # tên gốc trước, mẫu chữ gốc sau
+    for term, v in rows:
         it = by.get(term)
         if not it:
             continue
+        if v.upper() == 'ĐÚNG' and term.endswith(' (chữ gốc)') and term[:-len(' (chữ gốc)')] in good:
+            ok += 1  # cả bản Đức hóa lẫn chữ gốc đều ĐÚNG: giữ bản đang dùng, không ghi đè sổ (A10)
+            continue
         if v.upper() == 'ĐÚNG':
-            names.record(term, it.get('lexicon'), f'{rz.code_of(ep)} thử tên lượt {mau.get("round")} (qc-lexicon)')
+            base = term[:-len(' (chữ gốc)')] if term.endswith(' (chữ gốc)') else term  # A10: chữ gốc ĐÚNG → ghi tên gốc, say rỗng
+            names.record(base, it.get('lexicon'), f'{rz.code_of(ep)} thử tên lượt {mau.get("round")} (qc-lexicon)'
+                         + (' chữ gốc' if base != term else ''))
             ok += 1
         else:
             bad.append(term)
