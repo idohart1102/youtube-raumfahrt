@@ -1680,10 +1680,10 @@
   "note": "Cả ba khung lặp lại bố cục DSKY đã dùng, trong khi lời nói về khả năng yêu cầu dừng hoặc chờ."
  },
  "s279": {
-  "h0": "834d78aeb941",
+  "h0": "79097450886d",
   "by": "gpt-6.2-sol",
-  "page_sha": "178a3dc9de5f",
-  "ts": "2026-12-07T07:43:33",
+  "page_sha": "59e34b17effe",
+  "ts": "2026-12-07T07:47:47",
   "note": ""
  },
  "s274": {
@@ -1736,11 +1736,11 @@
   "note": "Ngày mất 30/09/2026 ở khung cuối khớp lời và xác nhận của MIT. Cột năm sự kiện nội bộ vẫn ghi 1969. [MIT](https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007)"
  },
  "s287": {
-  "h0": "761567d9cef4",
+  "h0": "5b8736bc5956",
   "by": "gpt-6.2-sol",
-  "page_sha": "178a3dc9de5f",
-  "ts": "2026-12-07T07:43:33",
-  "note": "Khung đầu trong 60 giây mở màn có dòng ngày diễn tập gần như chìm vào nền."
+  "page_sha": "59e34b17effe",
+  "ts": "2026-12-07T07:47:47",
+  "note": "Khung đầu ở 56,7 giây gần như chỉ có nền lưới. Hai khung sau chỉ hiện dòng ngày nhỏ, thiếu chủ thể trực quan ở cuối đoạn mở."
  },
  "s288": {
   "h0": "1ec14b0ae3c7",
@@ -1748,5 +1748,26 @@
   "page_sha": "178a3dc9de5f",
   "ts": "2026-12-07T07:43:33",
   "note": ""
+ },
+ "s289": {
+  "h0": "8474cd5c29d5",
+  "by": "gpt-6.2-sol",
+  "page_sha": "59e34b17effe",
+  "ts": "2026-12-07T07:47:47",
+  "note": "Khung ảnh có dải đen dọc hai bên."
+ },
+ "s290": {
+  "h0": "b3d324185ba3",
+  "by": "gpt-6.2-sol",
+  "page_sha": "59e34b17effe",
+  "ts": "2026-12-07T07:47:47",
+  "note": "Khung lặp ảnh s289 và còn dải đen hai bên. Duke hiện rõ trong ảnh đúng giai đoạn hạ cánh. [NASA](https://nasa.gov/wp-content/uploads/static/history/alsj/a11/images11.html)."
+ },
+ "s291": {
+  "h0": "7c3d1fa2b9b3",
+  "by": "gpt-6.2-sol",
+  "page_sha": "e44f7d70fe2c",
+  "ts": "2026-12-07T07:50:01",
+  "note": "Khung duy nhất còn hai dải đen dọc. Ảnh Duke tại phòng điều khiển đúng giai đoạn Eagle hạ cánh ngày 20/7/1969. [NASA](https://www.nasa.gov/image-article/spacecraft-communicators-mission-control/)"
  }
 }

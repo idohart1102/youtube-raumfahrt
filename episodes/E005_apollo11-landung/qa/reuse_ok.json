@@ -6,5 +6,29 @@
   "h": "94dfe85e46ec",
   "ts": "2026-12-06T18:21:23",
   "by": "gpt-6.2-sol"
+ },
+ "s289": {
+  "verdict": "KHÁC CẢNH",
+  "partner": null,
+  "note": "máy không thấy cảnh trùng nào",
+  "h": null,
+  "ts": "2026-12-07T07:49:17",
+  "by": "máy"
+ },
+ "s290": {
+  "verdict": "KHÁC CẢNH",
+  "partner": null,
+  "note": "máy không thấy cảnh trùng nào",
+  "h": null,
+  "ts": "2026-12-07T07:49:17",
+  "by": "máy"
+ },
+ "s291": {
+  "verdict": "KHÁC CẢNH",
+  "partner": null,
+  "note": "máy không thấy cảnh trùng nào",
+  "h": null,
+  "ts": "2026-12-07T07:49:17",
+  "by": "máy"
  }
 }

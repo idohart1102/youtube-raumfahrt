@@ -460,34 +460,17 @@
    "id": "s015"
   },
   {
-   "id": "s285",
+   "id": "s289",
    "at": "ch00_5+10.00",
    "year": 1969,
-   "kind": "illus",
-   "illus_method": "b",
-   "illus_reason": "Charlie Duke (ảnh thật I17) tách nền: người ở mặt đất nói Go với Eagle",
-   "illus": {
-    "method": "b",
-    "items": [],
-    "layers": [
-     {
-      "img": "cut-duke",
-      "x": 0.8,
-      "y": 0.5,
-      "w": 0.3,
-      "h": 0.6838,
-      "depth": 0
-     }
-    ],
-    "camera": {
-     "from": {
-      "s": 1.0
-     },
-     "to": {
-      "s": 1.08
-     }
-    }
-   }
+   "kind": "still",
+   "img": "I17",
+   "motion": "in",
+   "anchor": {
+    "x": 0.3,
+    "y": 0.25
+   },
+   "reuse_ok": "Duke an der CAPCOM-Konsole am 20.07.1969: dieselbe Aufnahme wie bei o02, hier für die Menschen am Boden, die Go sagen mussten (MrBeast 2026-12-07)"
   },
   {
    "id": "s018",
@@ -3738,33 +3721,17 @@
    "in": 1216.8
   },
   {
-   "id": "s282",
+   "id": "s290",
    "at": "ch07_10",
    "year": 1969,
-   "kind": "illus",
-   "illus": {
-    "method": "b",
-    "items": [],
-    "camera": {
-     "from": {
-      "s": 1.0
-     },
-     "to": {
-      "s": 1.1
-     }
-    },
-    "layers": [
-     {
-      "x": 0.85,
-      "y": 0.5,
-      "w": 0.3,
-      "depth": 0,
-      "img": "cut-duke"
-     }
-    ]
+   "kind": "still",
+   "img": "I17",
+   "motion": "left",
+   "anchor": {
+    "x": 0.45,
+    "y": 0.35
    },
-   "illus_method": "b",
-   "illus_reason": "Charlie Duke (ảnh thật I17) tách lớp; không có phim Duke lúc nói vấp"
+   "reuse_ok": "Duke an der CAPCOM-Konsole am 20.07.1969 unter seinem eigenen Funkspruch o09 (MrBeast 2026-12-07)"
   },
   {
    "id": "s288",
@@ -3842,13 +3809,17 @@
    }
   },
   {
-   "id": "s184",
+   "id": "s291",
    "at": "ch07_12+10.00",
    "year": 1969,
-   "kind": "clip",
-   "src": "F07",
-   "in": 130.8,
-   "stand_in": "Kontrollzentrum der Apollo-Ära (NASA-Film), nicht der genannte Moment selbst"
+   "kind": "still",
+   "img": "I17",
+   "motion": "right",
+   "anchor": {
+    "x": 0.82,
+    "y": 0.3
+   },
+   "reuse_ok": "CAPCOM-Konsole am 20.07.1969, Ausschnitt rechts (Lovell, Haise) für „Houston prüft die Daten“ (MrBeast 2026-12-07)"
   },
   {
    "id": "s185",

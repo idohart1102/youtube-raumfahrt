@@ -414,3 +414,10 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-07T07:32:39 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch10_20261207-072223/video.mp4 (12.5 MB): bản sao gửi người chấm (qc-chapter_ch10_20261207-072223); bản gốc còn
 - 2026-12-07T07:32:39 prune.py: đã dọn 40 file, giải phóng 0.22 GB
 - 2026-12-07T07:36:18 upgrade-core d1a50033fe9a → 7d23eb19fba8: MrBeast quyết 2026-12-07: frame-check sửa báo sai (sổ lỗi 84)
+- 2026-12-07T07:47:07 dọn media bị loại [clip-bo] build/public/clips/s284b.json (0.0 MB): cảnh s284b không còn trong kế hoạch
+- 2026-12-07T07:47:07 dọn media bị loại [clip-bo] build/public/clips/s284b.mp4 (1.0 MB): cảnh s284b không còn trong kế hoạch
+- 2026-12-07T07:47:07 prune.py: đã dọn 2 file, giải phóng 0.00 GB
+- 2026-12-07T07:49:42 dọn media bị loại [chunk-cu] build/chunks/s184__final_d6afe9d0a9a6.mp4 (5.1 MB): cảnh s184 không còn trong kế hoạch
+- 2026-12-07T07:49:42 dọn media bị loại [clip-bo] build/public/clips/s184.json (0.0 MB): cảnh s184 không còn trong kế hoạch
+- 2026-12-07T07:49:42 dọn media bị loại [clip-bo] build/public/clips/s184.mp4 (7.9 MB): cảnh s184 không còn trong kế hoạch
+- 2026-12-07T07:49:42 prune.py: đã dọn 3 file, giải phóng 0.01 GB
