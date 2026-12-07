@@ -6,8 +6,8 @@ skin: raumzeugen
 length_group: 22-26
 created: '2026-12-06'
 step: 4e-chuong
-can_sep: false
-can_sep_reason: ''
+can_sep: true
+can_sep_reason: chapter:ch08 quá trần 3 lượt chấm
 duration_s: 1303.166667
 video_ratio: 0.47
 ai_images:
@@ -25,13 +25,13 @@ cost:
   images: 5
   vidiq_calls: 10
   gpt_calls: 48
-  gemini_calls: 63
+  gemini_calls: 69
 drive_link: ''
 purge_at: ''
 channel: ''
 published: ''
 core_ver: dc7993168fe3
-updated: '2026-12-07T11:47:33'
+updated: '2026-12-07T12:09:29'
 est_minutes: 22.3
 title_approved: 'Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte'
 title_approved_by: Sếp, 2026-12-06, qua MrBeast (msg_ed61e5a8e620), episodes/E005_apollo11-landung/promise.md
