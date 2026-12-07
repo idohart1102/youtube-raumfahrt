@@ -1,0 +1,33 @@
+{
+ "scenes": [
+  {
+   "id": "s1",
+   "kind": "sabaan",
+   "sabaan": {
+    "items": [
+     {
+      "img": "ai01",
+      "at": "ch01_1:x"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "kind": "illus",
+   "illus": {
+    "method": "b",
+    "layers": [
+     {
+      "img": "bg01",
+      "depth": 0
+     },
+     {
+      "img": "cut01",
+      "depth": 1
+     }
+    ]
+   }
+  }
+ ]
+}

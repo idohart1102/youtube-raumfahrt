@@ -1,0 +1,1 @@
+- 2026-12-07T07:59:27 check_cutout --soften: media/img/ai01.png halo 97%→0%, mép mềm 85%→100% (ĐẠT)

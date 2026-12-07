@@ -105,6 +105,12 @@ captions:
   hook_free: 8.0            # không chú thích trong 8 s đầu (hook, lần chuyển cảnh đầu giây 5-8)
   role_who_max: 44          # "Sprecher, US-Militärfilm · 1962": vai trò + nguồn + năm
 
+# Hướng Ken Burns ổn định theo nội dung cảnh (core/scripts/motion_auto.py, sổ lỗi 85). Tập cũ giữ hành vi cũ (off).
+# from: giải `motion: "auto"` khai ở cảnh (chọn bật, không đổi băm cảnh nào đã có). default_from: cảnh still/ai bỏ trống motion tự chọn.
+motion_auto:
+  from: 5
+  default_from: 6
+
 # LUẬT DỰNG SA BÀN / MINH HỌA (Sếp chốt 2026-12-06; craft-playbook.md B.5): asset PNG nền trong + Remotion lo chuyển động.
 # Máy (check_cutout.py; prep_assets.py gọi, plan_lint.py sabaan_asset_checks) CHẶN từ tập 'from'; E003 (cảnh sửa mới), E004 (cảnh
 # còn soi/sửa) chỉ cảnh báo và Opus chạy check_cutout.py tay; E001-E002 giữ nguyên.

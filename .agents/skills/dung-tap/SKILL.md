@@ -7,7 +7,7 @@ description: Bước 4b-4e của Raumzeugen - kế hoạch cảnh (edl.json), đ
 Bộ mẫu: `core/remotion/` (bộ áo theo kênh, `docs/bo-ao.md`). Hợp đồng dữ liệu: `core/remotion/src/types.ts`. Cú pháp mốc thời gian: đầu file `core/scripts/timeline.py`.
 
 ## Pha 1 (Opus, rồi đóng phiên)
-1. Viết `edl.json`: mỗi cảnh `{id, at, kind, src|img, in, year, caption?, motion?, anchor?, focus?, sabaan?, stand_in?, montage_ok?, reuse_ok?}`.
+1. Viết `edl.json`: mỗi cảnh `{id, at, kind, src|img, in, year, caption?, motion? (ảnh tĩnh: "in|out|left|right|none", hoặc "auto" từ E005: hướng chọn theo nội dung cảnh, `core/scripts/motion_auto.py`; KHÔNG gán hướng theo số thứ tự cảnh trong script tập, sổ lỗi 85), anchor?, focus?, sabaan?, stand_in?, montage_ok?, reuse_ok?}`.
    - `at` neo vào từ trong lời, ví dụ `"ch03_2:Knall"`. Neo vào đầu tiếng gốc thì dùng `"o02"`.
    - `year` là năm của sự kiện lời đang kể. Máy so với năm của tư liệu để đòi nhãn.
    - Thẻ theo `card-rules.md`: mặc định không có thẻ; có thẻ thì mỗi chương tối đa 2, cách nhau ít nhất 30 giây.

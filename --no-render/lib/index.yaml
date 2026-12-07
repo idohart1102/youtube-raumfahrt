@@ -1,0 +1,30 @@
+mond-seitlich:
+  file: mond-seitlich.png
+  subject: Mond, seitlich
+  method: ảnh thật cắt nền
+  origin: real_cutout
+  source: NASA AS08-14-2383
+  license: PD (NASA)
+  edit: 'bearbeitet: freigestellt'
+  real_footage: true
+  from_episode: E905
+  added: '2026-12-07'
+  cutout:
+    halo: 0.0
+    soft: 0.87
+wolken-c:
+  file: wolken-c.png
+  subject: Wolken
+  method: 9router
+  origin: ai
+  tool: 9router/m1
+  source: 9router
+  license: eigene
+  prompt: p
+  model: m1
+  real_footage: false
+  from_episode: E905
+  added: '2026-12-07'
+  cutout:
+    halo: 0.0
+    soft: 0.87

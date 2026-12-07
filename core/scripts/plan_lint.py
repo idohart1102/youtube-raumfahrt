@@ -671,7 +671,7 @@ def main():
     for s, f in stills:
         rec = fr.get(str(f))
         pl = _plan.get(s['id'], {})
-        hard, soft, sug = checks.cut_faces(rec, pl.get('motion') or s.get('motion') or 'in', pl.get('anchor'))
+        hard, soft, sug = checks.cut_faces(rec, (pl.get('motion') if pl.get('motion') not in (None, 'auto') else s.get('motion')) or 'in', pl.get('anchor'))
         cur = pl.get('anchor') or {'x': 0.5, 'y': 0.5}
         hint = (f'ghi "anchor": {{"x": {sug["x"]}, "y": {sug["y"]}}}' if sug and sug != cur
                 else 'dùng ảnh cắt rộng hơn hoặc motion "none" (anchor không cứu được)')
