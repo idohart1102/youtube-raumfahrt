@@ -11,6 +11,7 @@ LỖI khi trùng nguyên câu dài (≥ 8 chữ) từ 3 câu trở lên hoặc c
 """
 import argparse
 import re
+from pathlib import Path
 
 import rz
 import sigs
@@ -49,16 +50,57 @@ def grams(sents, n=5):
     return {tuple(toks[i:i + n]) for i in range(len(toks) - n + 1)}
 
 
-def similarity(ep, allsent):
+def other_scripts(ep, roots=None, refs=True) -> dict:
+    """{mã: chữ script.de.md} của MỌI tập khác (luật cứng 8): episodes/ của repo này, của mọi worktree, và của nhánh tập
+    (ep/E###-…, */ep-e###-…) qua `git show`. Audit trước E006 (chạy thử E990): trước đây chỉ đọc episodes/ của nhánh đang
+    chạy, nên tập mới mở từ main không so được với E004/E005 còn nằm trên nhánh tập. Bỏ tập thử E9xx và chính tập này."""
+    import subprocess  # noqa: PLC0415
+    mine = rz.code_of(ep)
+    out = {}
+
+    def keep(code, txt):
+        if code != mine and code not in out and not code.startswith('E9') and txt:
+            out[code] = txt
+    if roots is None:
+        roots = [rz.ROOT]
+        try:
+            wt = subprocess.run(['git', '-C', str(rz.ROOT), 'worktree', 'list', '--porcelain'], capture_output=True, text=True, timeout=10).stdout
+            roots += [Path(l[9:]) for l in wt.splitlines() if l.startswith('worktree ')]
+        except (OSError, subprocess.SubprocessError):
+            pass
+    for r in roots:
+        for p in sorted((Path(r) / 'episodes').glob('E[0-9][0-9][0-9]_*/script.de.md')):
+            try:
+                keep(p.parent.name[:4], p.read_text(encoding='utf-8'))
+            except OSError:
+                continue
+    if refs:
+        try:
+            br = subprocess.run(['git', '-C', str(rz.ROOT), 'for-each-ref', '--format=%(refname)', 'refs/heads', 'refs/remotes'],
+                                capture_output=True, text=True, timeout=10).stdout.split()
+        except (OSError, subprocess.SubprocessError):
+            br = []
+        for ref in br:
+            if not re.search(r'(^|/)ep[/-][Ee]\d{3}', ref):
+                continue
+            ls = subprocess.run(['git', '-C', str(rz.ROOT), 'ls-tree', '-r', '--name-only', ref, 'episodes/'],
+                                capture_output=True, text=True, timeout=10).stdout.split('\n')
+            for f in ls:
+                m = re.fullmatch(r'episodes/(E\d{3})_[^/]+/script\.de\.md', f)
+                if m and m.group(1) not in out:
+                    txt = subprocess.run(['git', '-C', str(rz.ROOT), 'show', f'{ref}:{f}'], capture_output=True, text=True, timeout=10).stdout
+                    keep(m.group(1), txt)
+    return out
+
+
+def similarity(ep, allsent, others=None):
     """[(mã tập, tỉ lệ chuỗi 5 chữ của tập này có ở tập kia, các câu dài trùng nguyên văn)], giảm dần."""
     mine = grams(allsent)
     long_ = {rz.norm_word(s) and ' '.join(rz.norm_word(w) for w in s.split()) for s in allsent if len(s.split()) >= 8}
     out = []
-    for other in sorted(rz.EPISODES.glob('E*')):
-        if other.resolve() == ep.resolve() or not (other / 'script.de.md').exists():
-            continue
+    for code, txt in sorted((other_scripts(ep) if others is None else others).items()):
         try:
-            osc = rz.parse_script((other / 'script.de.md').read_text(encoding='utf-8'))
+            osc = rz.parse_script(txt)
         except Exception:  # noqa: BLE001
             continue
         osent = [x for ch in osc['chapters'] for it in ch['items'] if it['type'] == 'seg' for l in it['lines'] for x in sentences(rz.spoken(l))]
@@ -66,7 +108,7 @@ def similarity(ep, allsent):
         olong = {' '.join(rz.norm_word(w) for w in s.split()) for s in osent if len(s.split()) >= 8}
         share = len(mine & og) / max(len(mine), 1)
         same = sorted(long_ & olong)
-        out.append((rz.code_of(other), share, same))
+        out.append((code, share, same))
     return sorted(out, key=lambda x: -x[1])
 
 

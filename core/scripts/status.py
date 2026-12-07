@@ -316,6 +316,11 @@ def cmd_thumb_offer(a):
     if not (vi1 and vi2):
         sys.exit('thiếu nghĩa tiếng Việt của chữ trên ảnh: --text1/--text2 dạng "CHỮ (nghĩa tiếng Việt)" hoặc --vi1/--vi2 "nghĩa" '
                  '(tên file phải có -vi-<nghĩa không dấu>, Sếp chốt 2026-12-06)')
+    long_ = [f'P{k} "{t}" {sigs.thumb_words(t)} từ' for k, t in (('1', a.text1), ('2', a.text2)) if sigs.thumb_words(t) > sigs.THUMB_WORDS_MAX]
+    if long_:  # audit trước E006: luật v5.2 (≤ 6 từ) trước chỉ kiểm bằng check_title.py tay trong skill
+        sys.exit(f'chữ trên thumbnail quá {sigs.THUMB_WORDS_MAX} từ (luật v5.2 mục 3.1 điểm 3): ' + '; '.join(long_))
+    if rz.ep_num(ep) >= 6 and not (a.text1.strip() and a.text2.strip()):
+        sys.exit('thiếu --text1/--text2 (chữ trên ảnh kèm nghĩa tiếng Việt): máy cần chữ để kiểm ≤ 6 từ và ghi bản dịch kho (từ E006)')
     sigs.tag_thumbs(ep, {a.p1: vi1, a.p2: vi2})
     th = {p.name: p for p in rz.thumbs(ep)}
     byb = {sigs.thumb_base(n): n for n in th}

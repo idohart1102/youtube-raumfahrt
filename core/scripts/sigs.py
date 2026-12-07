@@ -40,6 +40,16 @@ def vi_of_text(chu_tren_anh) -> str:
     return vi_slug(m.group(1)) if m else ''
 
 
+THUMB_WORDS_MAX = 6  # luật tiêu đề/thumbnail v5.2 mục 3.1 điểm 3 (Sếp chốt 2026-12-06, mọi tập): chữ trên thumbnail tối đa 6 từ
+
+
+def thumb_words(chu_tren_anh) -> int:
+    """Số từ tiếng Đức của chữ trên ảnh, bỏ phần nghĩa tiếng Việt trong ngoặc cuối và dấu ngăn dòng "/" (như check_title.py: tách
+    theo khoảng trắng, số và chữ viết tắt đều là một từ)."""
+    t = re.sub(r'\([^()]*\)\s*$', '', str(chu_tren_anh or ''))
+    return len([w for w in re.split(r'\s+', t.replace('/', ' ')) if re.search(r'[A-Za-zÄÖÜäöüß0-9]', w)])
+
+
 def thumb_vidiq_name(name: str, score, vi: str = '') -> str:
     """Tên có điểm vidIQ (làm tròn số nguyên) rồi nghĩa tiếng Việt, trước phần mở rộng; phần nào chưa có thì không chèn."""
     b = Path(thumb_base(name))
