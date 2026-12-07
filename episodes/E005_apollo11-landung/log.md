@@ -370,3 +370,4 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-07T06:52:54 prune.py: đã dọn 3 file, giải phóng 0.01 GB
 - 2026-12-07T07:15:16 sàn tư liệu thật riêng của tập (gemini_run.py qc-chapter): cả tập 55%, 6 phút đầu 55%, mỗi đoạn 6 phút sau 50% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-07 (duyệt phương án a): kho phim NASA đúng nghĩa đã hết, ưu tiên hình đúng nghĩa
 - 2026-12-07T07:15:16 sàn tư liệu thật riêng của tập (gemini_run.py qc-chapter): cả tập 55%, 6 phút đầu 55%, mỗi đoạn 6 phút sau 50% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-07 (duyệt phương án a): kho phim NASA đúng nghĩa đã hết, ưu tiên hình đúng nghĩa
+- 2026-12-07 07:27 vòng sửa chương 2: o04 vào 745,6→747,2 (dur 9,2→7,6, cùng điểm kết) để vào thẳng „1201“; bỏ ngoặc kép giữa phụ đề o04. Phát hiện F03 2036-2790 s là phòng phóng KSC (không phải Houston): bỏ s179 dưới o09, sửa nhãn đứng thay s263b thành KSC.

@@ -464,9 +464,12 @@
    "at": "ch00_5+10.00",
    "year": 1969,
    "kind": "still",
-   "img": "I04",
+   "img": "I17",
    "motion": "in",
-   "stand_in": "Kontrollzentrum Houston bei Apollo 11 (Feier am 24.07.1969), steht allgemein für die Menschen am Boden"
+   "anchor": {
+    "x": 0.35,
+    "y": 0.3
+   }
   },
   {
    "id": "s018",
@@ -3361,7 +3364,7 @@
    "illus_reason": "Bãi đáp trên ảnh LRO 2009 (I10): Eagle và hố nhỏ Little West Crater khoảng 60 m về phía đông (F71); vị trí hố nhỏ ước theo thước ảnh"
   },
   {
-   "id": "s274",
+   "id": "s280",
    "at": "ch06_7",
    "year": 1969,
    "kind": "illus",
@@ -3372,14 +3375,102 @@
     "items": [
      {
       "tag": "rect",
-      "x": 997,
-      "y": 224,
-      "w": 202,
-      "h": 386,
+      "x": 1133,
+      "y": 234,
+      "w": 66,
+      "h": 52,
       "at": "ch06_7+0.00",
       "color": "#2a2d33",
       "fill": "#2a2d33",
       "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 1003,
+      "y": 314,
+      "w": 92,
+      "h": 42,
+      "at": "ch06_7+0.00",
+      "color": "#2a2d33",
+      "fill": "#2a2d33",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 1133,
+      "y": 314,
+      "w": 66,
+      "h": 42,
+      "at": "ch06_7+0.00",
+      "color": "#2a2d33",
+      "fill": "#2a2d33",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 1003,
+      "y": 384,
+      "w": 196,
+      "h": 49,
+      "at": "ch06_7+0.00",
+      "color": "#2a2d33",
+      "fill": "#2a2d33",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 1003,
+      "y": 467,
+      "w": 196,
+      "h": 49,
+      "at": "ch06_7+0.00",
+      "color": "#2a2d33",
+      "fill": "#2a2d33",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 1003,
+      "y": 550,
+      "w": 196,
+      "h": 49,
+      "at": "ch06_7+0.00",
+      "color": "#2a2d33",
+      "fill": "#2a2d33",
+      "width": 0
+     },
+     {
+      "tag": "text",
+      "x": 1190,
+      "y": 424,
+      "text": "HÖHE",
+      "at": "ch06_7:Höhe",
+      "size": 34,
+      "font": "mono",
+      "color": "#f2b233",
+      "anchor": "end"
+     },
+     {
+      "tag": "text",
+      "x": 1190,
+      "y": 507,
+      "text": "SINKRATE",
+      "at": "ch06_7:Sinkrate",
+      "size": 34,
+      "font": "mono",
+      "color": "#f2b233",
+      "anchor": "end"
+     },
+     {
+      "tag": "text",
+      "x": 1190,
+      "y": 591,
+      "text": "VORWÄRTS",
+      "at": "ch06_7:Vorwärtsgeschwindigkeit",
+      "size": 34,
+      "font": "mono",
+      "color": "#f2b233",
+      "anchor": "end"
      }
     ],
     "layers": [
@@ -3398,19 +3489,43 @@
       "s": 1.0
      },
      "to": {
-      "s": 1.08
+      "s": 1.15,
+      "x": 60,
+      "y": -30
      }
     }
    }
   },
   {
-   "id": "s155",
+   "id": "s281",
    "at": "ch06_8",
    "year": 1969,
-   "kind": "clip",
-   "src": "F01",
-   "speed": 0.5,
-   "in": 2129.63
+   "kind": "illus",
+   "illus_method": "b",
+   "illus_reason": "Màn hình số liệu ở Houston: minh họa cách điệu nét vẽ từ ảnh MOCR thật I30; không có phim Houston đúng lúc",
+   "illus": {
+    "method": "b",
+    "items": [],
+    "layers": [
+     {
+      "img": "sab-mocr-stil",
+      "x": 0.5,
+      "y": 0.55,
+      "w": 1.0,
+      "h": 1.618,
+      "depth": 0,
+      "role": "bg"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.12
+     }
+    }
+   }
   },
   {
    "id": "s156",
@@ -3605,7 +3720,7 @@
    "in": 1216.8
   },
   {
-   "id": "s177",
+   "id": "s282",
    "at": "ch07_10",
    "year": 1969,
    "kind": "illus",
@@ -3632,15 +3747,6 @@
    },
    "illus_method": "b",
    "illus_reason": "Charlie Duke (ảnh thật I17) tách lớp; không có phim Duke lúc nói vấp"
-  },
-  {
-   "id": "s179",
-   "at": "o09+3.88",
-   "year": 1969,
-   "kind": "clip",
-   "src": "F03",
-   "stand_in": "Kontrollzentrum Houston während Apollo 11 (NASA-Film), nicht genau dieser Moment",
-   "in": 2251.55
   },
   {
    "id": "s180",
@@ -4571,7 +4677,7 @@
    "kind": "clip",
    "src": "F03",
    "in": 2238.95,
-   "stand_in": "Kontrollzentrum Houston während Apollo 11 (NASA-Film), steht für das Team, nicht die Ehrung in Los Angeles"
+   "stand_in": "Startkontrolle Kennedy Space Center beim Start von Apollo 11 (16.07.1969), steht für das ganze Team, nicht die Ehrung"
   },
   {
    "id": "s239",
@@ -4733,13 +4839,24 @@
    "illus_reason": "Thẻ minh họa trên ảnh thật trang giấy trơn (I34); chữ đánh máy theo facts (F31), không phải tài liệu gốc của Garman"
   },
   {
-   "id": "s244",
+   "id": "s283",
    "at": "ch10_4+20.00",
    "year": 1969,
    "kind": "illus",
    "illus": {
     "method": "a",
     "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 300,
+      "text": "JACK GARMAN · 1944–2016",
+      "at": "ch10_4+20.00",
+      "size": 40,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     },
      {
       "tag": "text",
       "x": 960,
