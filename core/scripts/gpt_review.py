@@ -200,6 +200,47 @@ def void_rounds(ep, ids, reason, pages=(), dry=False):
     return out
 
 
+def people_board(ep) -> Path | None:
+    """Bảng nhận diện người cho người soi ảnh ghép (A2, 2026-12-07): mục có `person: <Tên>` trong footage.yaml / images.yaml (ảnh
+    chân dung thật đã kiểm người), tối đa 12 ô, tên dưới mỗi ô. Không có mục nào thì None (không đính kèm). Lý do: lượt đầu E005
+    ch01, E004 ch04 người soi không nhận ra người (GUIDO vs Kranz; Truly ảnh 1981) nên ảnh ghép ĐẠT, chương trượt."""
+    from PIL import Image, ImageDraw, ImageFont  # noqa: PLC0415
+    items = []
+    for y in ('footage.yaml', 'images.yaml'):
+        for k, v in (rz.load_yaml(ep / y) or {}).items():
+            if isinstance(v, dict) and v.get('person') and v.get('file') and (ep / v['file']).is_file() \
+                    and str(v['file']).lower().endswith(('.jpg', '.jpeg', '.png', '.webp', '.tif', '.tiff')):
+                items.append((str(v['person']), ep / v['file'], k))
+    seen, uniq = set(), []
+    for n, f, k in items:
+        if n not in seen:
+            seen.add(n)
+            uniq.append((n, f, k))
+    if not uniq:
+        return None
+    uniq = uniq[:12]
+    W, H, cols = 300, 340, 4
+    rows = (len(uniq) + cols - 1) // cols
+    im = Image.new('RGB', (W * cols, H * rows), (20, 22, 28))
+    d = ImageDraw.Draw(im)
+    try:
+        fnt = ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial.ttf', 20)
+    except OSError:
+        fnt = ImageFont.load_default()
+    for i, (n, f, k) in enumerate(uniq):
+        x, y = (i % cols) * W, (i // cols) * H
+        try:
+            t = Image.open(f).convert('RGB')
+            t.thumbnail((W - 10, H - 50))
+            im.paste(t, (x + (W - t.width) // 2, y + 5))
+        except OSError:
+            continue
+        d.text((x + 8, y + H - 40), f'{n} ({k})'[:30], font=fnt, fill=(255, 230, 120))
+    out = ep / 'qa' / 'people_refs.jpg'
+    im.save(out, quality=85)
+    return out
+
+
 def do_sheet(a, ep):
     """Mặc định chỉ chấm trang có cảnh chưa duyệt ở bản hiện tại và trang chưa từng được chấm đủ."""
     import contact_sheet  # noqa: PLC0415
@@ -234,6 +275,9 @@ def do_sheet(a, ep):
                          'không tính lượt):\n- ' + '\n- '.join(f'{k}: {v}' for k, v in list(bad.items())[:30])
                          + '\nchạy prep_assets.py tới khi ĐẠT, rồi contact_sheet.py <mã> --stale')
     R = rules()
+    board = people_board(ep)
+    who = ('\n\nẢNH THỨ HAI là bảng nhận diện người (ảnh thật đã kiểm, tên dưới mỗi ô): dùng để kiểm mục 13 "Khớp lời" (câu gọi tên '
+           'người nào thì khung có đúng người đó không). Người không có trong bảng thì chỉ chấm khi chắc chắn.') if board else ''
 
     def one(p):
         pno = int(re.findall(r'\d+', p.stem)[0])
@@ -247,7 +291,7 @@ def do_sheet(a, ep):
                   'chú ở issue. issue/fix viết tiếng Việt, ngắn, nêu khung nào và cách sửa cụ thể (đổi đoạn tư liệu, dời mốc vào, '
                   'đổi sang hình đúng thời đại hoặc khai stand_in nếu chỉ là hình đứng thay và lời không khẳng định đó là chính sự kiện; tạo lại ảnh AI...). Từ E002 không có nhãn Symbolbild trên hình.')
         try:
-            return p, ids, codex(prompt, [p], SCHEMA_SHEET).get('scenes', []), None
+            return p, ids, codex(prompt + who, [p] + ([board] if board else []), SCHEMA_SHEET).get('scenes', []), None
         except Exception as e:  # noqa: BLE001  (một trang lỗi không làm mất các trang khác)
             return p, ids, [], str(e)[:200]
 

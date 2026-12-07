@@ -269,6 +269,8 @@ frame_check:     # cổng soi khung render cảnh có chuyển động (sổ l�
   safe_y: [0.08, 0.92]
   drift_max: 0.25  # tâm chủ thể trôi quá mức này (theo bề khung) giữa khung đầu và cuối
   text_margin: 0.01
+  blank_max_s: 2.0  # A2 (2026-12-07): sa bàn/minh họa chỉ còn nền liền quá mức này là lỗi (E005 ch03/ch10 trống 4-5 s); lấy mẫu 0,5 s
+  blank_from: 6     # áp từ E006 (luật cứng 16)
 
 script:
   v5_from: 3       # từ E003: thiếu tiếng gốc trong 6 phút đầu và kịch bản giống tập khác là LỖI (trước đó chỉ cảnh báo)

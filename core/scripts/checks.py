@@ -12,6 +12,7 @@ một cuộn phim, khung cháy/mờ/đen ở hai đầu clip. Không gọi trự
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -370,4 +371,54 @@ def edges(clip: Path, edge: float = 0.6) -> list[dict]:
         if bad_t is not None:
             shift = round(bad_t + 0.1, 2) if end == 'đầu' else -round(dur - bad_t + 0.1, 2)
             out.append({'end': end, 'kind': kind, 't': round(bad_t, 2), 'shift': shift})
+    return out
+
+
+# ---------- tiếng gốc có thật sự nghe thấy lời không (A2, 2026-12-07) ----------
+def _words(t: str) -> list[str]:
+    return [w for w in re.findall(r"[a-zäöüß0-9']+", t.lower().replace('’', "'")) if len(w) > 1 or w.isdigit()]
+
+
+def oton_heard(ep: Path, oton: dict, foot: dict, min_share: float = 0.4) -> list[str]:
+    """Lỗi cho tiếng gốc mà Whisper (tại máy) không nghe ra lời gốc đã kiểm. Câu gốc lấy trong ngoặc „…“ của `speaker_checked`
+    (bản ghi ALSJ/NASA); tiếng nguồn theo `lang` của footage.yaml (mặc định en). Phiếu chương lượt đầu E005 ch07: o05 „Sixty
+    seconds“ và o07 „Contact light“ chỉ còn tiếng rè + bíp Quindar vì mốc in lệch, ảnh ghép và máy cũ không bắt được (chỉ Neon
+    High nghe ra). Kết quả giữ theo (file, in, dur, câu) ở media/.oton_heard.json; không có Whisper/file thì bỏ qua, không chặn."""
+    import tempfile  # noqa: PLC0415
+    cache_p = ep / 'media' / '.oton_heard.json'
+    cache = rz.load_json(cache_p, {}) if cache_p.parent.exists() else {}
+    py = rz.HUB / rz.CFG['paths']['whisper_python']
+    out, dirty = [], False
+    for k, o in (oton or {}).items():
+        q = re.findall(r'„([^“]+)“', str(o.get('speaker_checked') or ''))
+        f = foot.get(o.get('src')) or {}
+        src = ep / f.get('file', '_')
+        if not q or not src.is_file() or o.get('in') is None or not o.get('dur'):
+            continue
+        want = _words(' '.join(q))
+        if len(want) < 2:
+            continue
+        key = rz.sha(src.stat().st_size, round(float(o['in']), 2), round(float(o['dur']), 2), want, n=16)
+        heard = cache.get(key)
+        if heard is None:
+            if not py.exists():
+                return out
+            with tempfile.TemporaryDirectory() as td:
+                wav = Path(td) / f'{k}.wav'
+                subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', f"{float(o['in']):.3f}", '-t',
+                                f"{float(o['dur']):.3f}", '-i', str(src), '-vn', '-ac', '1', '-ar', '16000', str(wav)])
+                env = {**os.environ, 'RZ_WHISPER_LANG': str(f.get('lang') or 'en'), 'HF_HUB_OFFLINE': '1'}
+                subprocess.run([str(py), '-I', str(rz.CORE / 'scripts' / 'whisper_words.py'), rz.CFG['paths']['whisper_model'], td,
+                                str(wav)], capture_output=True, text=True, env=env, timeout=300)
+                wj = Path(td) / f'{k}.words.json'
+                heard = json.loads(wj.read_text(encoding='utf-8')).get('text', '') if wj.exists() else ''
+            cache[key] = heard
+            dirty = True
+        got = set(_words(heard))
+        share = sum(1 for w in want if w in got) / len(want)
+        if share < min_share:
+            out.append(f'{k}: tiếng gốc ở {o["src"]} {float(o["in"]):.1f}+{float(o["dur"]):.1f} s không nghe ra lời đã kiểm '
+                       f'(„{" ".join(q)[:60]}“; Whisper nghe: „{heard[:60]}“, khớp {share:.0%}): dời mốc in/dur theo bản ghi')
+    if dirty and cache_p.parent.exists():
+        rz.save_json(cache_p, cache)
     return out

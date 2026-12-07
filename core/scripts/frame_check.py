@@ -294,6 +294,29 @@ def grab_frames(chunk: Path, nf: int) -> list[np.ndarray]:
     return got
 
 
+def blank_runs(chunk: Path, fps: float, step: float = 0.5) -> list[float]:
+    """Tỉ lệ trống (empty_ratio) của khung lấy mỗi `step` giây trong file cảnh đã render (A2, 2026-12-07)."""
+    every = max(1, round(fps * step))
+    r = subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-i', str(chunk), '-vf',
+                        f"select=not(mod(n\\,{every})),scale={SW}:{SH}", '-fps_mode', 'passthrough', '-f', 'rawvideo',
+                        '-pix_fmt', 'rgb24', '-'], capture_output=True)
+    n = SW * SH * 3
+    return [empty_ratio(np.frombuffer(r.stdout[i * n:(i + 1) * n], dtype=np.uint8).reshape(SH, SW, 3))
+            for i in range(len(r.stdout) // n)]
+
+
+def blank_issue(er: list[float], step: float = 0.5) -> str | None:
+    """Sa bàn/minh họa để khung chỉ còn nền (lưới tối + logo) liền quá blank_max_s giây (cả ở đầu cảnh: phần tử hiện muộn).
+    Phiếu chương lượt đầu E005 ch03, ch10: 4-5 giây khung trống đúng câu then chốt, ảnh ghép không thấy (khung lấy sau khi đã hiện)."""
+    lim = float(K.get('blank_max_s', 2.0))
+    run = best = 0
+    for e in er:
+        run = run + 1 if e >= BG_PURE else 0
+        best = max(best, run)
+    return (f'khung chỉ còn nền (lưới/logo, không hình không chữ) liền {best * step:.1f} s (tối đa {lim:.1f} s): cho phần tử hiện sớm '
+            'hoặc rút cảnh') if best * step > lim else None
+
+
 def analyze_scene(s: dict, frames: list[np.ndarray], pub: Path) -> dict:
     issues, met = pixel_issues(frames, s.get('kind', ''), s)
     gi, gm = geom_issues(s, pub)
@@ -371,6 +394,10 @@ def check_chapter(ep, ch, force=False, chunks=None, epi=None, log=True) -> dict:
             cached = True
         else:
             res = analyze_scene(s, frames, pub)
+            if s.get('kind') in ('sabaan', 'illus') and rz.ep_num(ep) >= int(K.get('blank_from', 6)):
+                bi = blank_issue(blank_runs(chunk, render.FPS))
+                if bi:
+                    res['issues'].append(bi)
             store[c['id']] = {'key': key, 'issues': res['issues'], 'metrics': res['metrics'], 'ts': rz.now()}
             cached = False
         rows.append({'id': c['id'], 'kind': s['kind'], 'reason': reason, 'issues': res['issues'], 'frames': frames, 'cached': cached})

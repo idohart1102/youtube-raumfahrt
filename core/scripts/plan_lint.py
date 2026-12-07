@@ -687,6 +687,26 @@ def main():
             E.append(f"{x} và {y}: hình gần như trùng ({r:.0%} khung): hai bản sao của cùng cuộn phim, hoặc phim gốc tự lặp cú máy ở "
                      'mốc khác (luật 1; E001 Mặt Trăng F01/F02, E002 vòng khói F01 3 lần); đổi một cảnh hoặc ghi reuse_ok (có GPT xác nhận)')
 
+    # 3b. tiếng gốc phải nghe ra lời đã kiểm (A2 2026-12-07, E005 ch07 lượt đầu: o05/o07 chỉ còn tiếng rè + bíp); E006 trở đi chặn
+    for e in checks.oton_heard(ep, oton, foot):
+        (E if rz.ep_num(ep) >= 6 else W).append(e)
+    # 3c. cùng một cảnh danh mục cắt ra hai lần cách nhau ≤ 120 s mà không liền nhau (A-B-A, "lặp góc máy"; sổ lỗi 41, 45, 55, 64:
+    #     dhash không bắt vì khác giây nguồn); E006 trở đi chặn, cần reuse_ok/montage_ok có lý do
+    import shots as _shots  # noqa: PLC0415
+    if True:
+        _sdb = rz.load_json(ep / 'qa' / 'shots.json', {})
+        _pos = {s['id']: (k, s['start']) for k, s in enumerate(epi['scenes'])}
+        _rows = sorted((_pos[c['id']][1], _pos[c['id']][0], c['id'], _shots.within(_sdb, c['src'], *rz.src_span(c)))
+                       for c in cuts if c['id'] in _pos)
+        for i, (t, k, a, sh) in enumerate(_rows):
+            for t2, k2, b2, sh2 in _rows[i + 1:]:
+                if t2 - t > 120:
+                    break
+                if sh and sh == sh2 and abs(k2 - k) > 1 and not any((plan.get(z) or {}).get(f) for z in (a, b2)
+                                                                    for f in ('reuse_ok', 'montage_ok', 'hook_reuse')):
+                    (E if rz.ep_num(ep) >= 6 else W).append(
+                        f'{a} và {b2}: cắt cùng cảnh danh mục {sh} hai lần cách {t2 - t:.0f} s, xen cảnh khác (người chấm thấy lặp góc máy / '
+                        'cắt A-B-A): gộp thành một cảnh liền, đổi một cảnh, hoặc ghi reuse_ok/montage_ok kèm lý do')
     # 4. băng tử nạn
     for k, o in oton.items():
         f = foot.get(o.get('src'), {})

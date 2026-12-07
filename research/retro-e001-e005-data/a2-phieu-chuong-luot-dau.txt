@@ -1,0 +1,62 @@
+# A2: lỗi ở phiếu chấm chương lượt đầu (v1) E003-E005, phân nhóm bằng từ khóa (một lỗi có thể thuộc nhiều nhóm)
+chương: 28; trượt lượt đầu: 18; dòng lỗi: 201 (nặng 29)
+  E003: 9 chương, trượt 5, điểm 79 79 87 88 69 83 81 92 90
+  E004: 8 chương, trượt 2, điểm 85 92 86 90 82 89 90 74
+  E005: 11 chương, trượt 11, điểm 72 68 78 65 77 73 66 69 77 78 68
+
+## nhóm (nặng, 29 dòng)  | ảnh ghép có thấy được không
+  khop_loi_thoi_diem      13  (45%)  | không (ảnh ghép có lời cả cảnh, không thấy điểm cắt so với từ)
+  phu_de_nhan_the         11  (38%)  | một phần (thấy chữ, không thấy mốc hiện)
+  khop_noi_dung            8  (28%)  | có (khung + lời)
+  sai_thoi_dai_vat         6  (21%)  | có
+  ky_thuat_hinh            6  (21%)  | có
+  do_hoa_minh_hoa          5  (17%)  | một phần (thấy khung, không thấy diễn biến)
+  nhip_dung_hinh           5  (17%)  | không (cần thời lượng)
+  am_thanh                 4  (14%)  | không (ảnh ghép không có tiếng)
+  lap_hinh                 2  (7%)  | không (ảnh ghép soi từng cảnh riêng)
+  sac_thai                 1  (3%)  | có (khung + lời)
+  khac                     1  (3%)  | ?
+
+## nhóm (tất cả, 201 dòng)  | ảnh ghép có thấy được không
+  khop_loi_thoi_diem      57  (28%)  | không (ảnh ghép có lời cả cảnh, không thấy điểm cắt so với từ)
+  phu_de_nhan_the         54  (27%)  | một phần (thấy chữ, không thấy mốc hiện)
+  nhip_dung_hinh          53  (26%)  | không (cần thời lượng)
+  ky_thuat_hinh           47  (23%)  | có
+  lap_hinh                32  (16%)  | không (ảnh ghép soi từng cảnh riêng)
+  do_hoa_minh_hoa         32  (16%)  | một phần (thấy khung, không thấy diễn biến)
+  am_thanh                28  (14%)  | không (ảnh ghép không có tiếng)
+  khop_noi_dung           20  (10%)  | có (khung + lời)
+  khac                    15  (7%)  | ?
+  sac_thai                10  (5%)  | có (khung + lời)
+  sai_thoi_dai_vat         9  (4%)  | có
+
+## dòng lỗi NẶNG
+- E003 ch01 [do_hoa_minh_hoa] Sơ đồ quang học (`p036`) sai sự thật vật lý quang học của tập: tập E003 kể rìa gương Hubble bị mài **quá phẳng** (*„zu flach geschliffen“*), nên về quang học tia từ rìa (màu đỏ) phải bị bẻ ít hơn và hội tụ **xa gương hơn** (bên trái tiêu điểm tâm màu xanh). Tr
+- E003 ch04 [sai_thoi_dai_vat, phu_de_nhan_the, do_hoa_minh_hoa, khop_loi_thoi_diem] **Chú thích sai vật trên hình + lệch pha hình-lời:** Chú thích `Spiegelarme von COSTAR` (s079, hiện 01:18.2–01:21) nằm trên cảnh 3D toàn cảnh kính Hubble và thao tác rút/lắp hộp thiết bị — **không hề có cánh tay gương** nào trong khung hình; các cánh tay gương
+- E003 ch04 [khop_loi_thoi_diem, sac_thai, khop_noi_dung] **Hình không khớp lời ở điểm then chốt kết chương (18 giây):** Lời kể sức ép sống còn của NASA sau thảm họa Challenger 1986, bê bối gương lỗi và nỗi lo *"thất bại nữa trước ống kính máy quay"*, nhưng hình lại chiếu 3 cảnh một người mặc áo polo vàng đeo găng ta
+- E003 ch05 [khop_loi_thoi_diem, khop_noi_dung] Hình không khớp lời ở chỗ then chốt: suốt 27 giây giới thiệu nhân vật trọng tâm của chương là Claude Nicollier (người Thụy Sĩ đầu tiên, học ở Lausanne/Genf, phi công, bay cho ESA) và dẫn vào nhiệm vụ cốt lõi của chương (*„Er hat eine der heikelsten Aufgaben de
+- E003 ch06 [sai_thoi_dai_vat, phu_de_nhan_the] **Sai vật so với lời khẳng định cụ thể**: Lời kể ngày 4 lắp **COSTAR** („die Brille“, „träge wie ein Kühlschrank“) và rút thiết bị đo sáng cũ (**HSP** – hộp chữ nhật trục dọc), nhưng cả 3 ảnh (01:27–01:28, 01:33–01:35, 01:36–01:44) đều chụp **WFPC2** (camera x
+- E004 ch04 [sai_thoi_dai_vat, phu_de_nhan_the, do_hoa_minh_hoa] **Sai thời đại**: Dùng ảnh chân dung Richard Truly chụp năm 1981 (chương trình Space Shuttle STS-2) mặc bộ đồ bay thoát hiểm màu vàng đất (*Shuttle Ejection Escape Suit*, 1981–1982) và mang logo NASA dạng chữ „Worm“ (chỉ ra đời từ năm 1975) để minh họa lời kể 
+- E004 ch07 [phu_de_nhan_the, khop_loi_thoi_diem, khop_noi_dung] **Hình không khớp lời ở chỗ then chốt & khó hiểu**: Trong lúc lời kể trích dẫn suy ngẫm đắt giá của Gerald Carr (*„sie hätten viele Probleme viele Tage lang geschluckt. Lächerlich, meinte er. Aber menschlich.“*), hình cắt sang ~6 giây ảnh khoa học giả màu (tím
+- E004 ch07 [sai_thoi_dai_vat, khop_loi_thoi_diem] **Sai thời đại (lệch mốc hiện tại và 1973)**: Ngay sau ảnh ISS hiện đại (00:37–00:42), lời vẫn đang ở thì hiện tại nói về NASA ngày nay (*„Und die NASA testet Programme, mit denen Astronauten ihren Tagesplan selbst umstellen können.“*), nhưng hình đã nhảy ngượ
+- E005 ch00 [khop_loi_thoi_diem, ky_thuat_hinh, khop_noi_dung] **Hình không khớp lời ở chỗ then chốt + cảnh nhòe quá 12 giây trong 60 giây đầu:** Lời kể cao trào đèn cảnh báo sáng trong buồng lái, màn hình máy tính hiện con số `1202`, báo động chương trình, nhưng trên hình suốt **15 giây** chỉ giữ một đoạn cửa sổ Eagle bị
+- E005 ch00 [sai_thoi_dai_vat] **Hình mâu thuẫn trực tiếp với lời ở chỗ then chốt:** Lời kể về sự kiện 11 ngày trước khi phóng — buổi diễn tập mà Bales **quyết định sai** (*„In einer Übung. Damals hat er falsch entschieden“*) và đồng nghiệp phòng bên — nhưng hình lại chiếu tĩnh tờ giấy ghi 
+- E005 ch00 [lap_hinh, ky_thuat_hinh] **Hình nói một đằng, lời một nẻo ngay câu chốt chương + lặp đoạn tư liệu lần thứ 3:** Lời kết chương nhấn vào *„Und von den Menschen am Boden, die in diesen Minuten ‚Go‘ sagen mussten“* (những con người ở mặt đất phải nói „Go“), nhưng trên hình lại cắt sang đú
+- E005 ch01 [khop_loi_thoi_diem, khop_noi_dung] **Sai người / hình không khớp lời ở chỗ then chốt**: lời đang mô tả vai trò Guidance Officer (GUIDO) (*„Er überwacht die Navigation des Raumschiffs. Und den Bordcomputer.“*), nhưng hình lại là cận cảnh **Gene Kranz** (Giám đốc chuyến bay — nhân vật được giới t
+- E005 ch01 [khop_loi_thoi_diem, ky_thuat_hinh, khop_noi_dung] **Hình không khớp lời, gây hiểu nhầm nghiêm trọng**: ngay lúc lời giới thiệu Capcom ngồi tại Houston (*„an diesem Tag der Astronaut Charlie Duke“*), hình lại cắt sang cảnh quay mờ/chói qua cửa sổ tàu vũ trụ nhìn xuống bề mặt Mặt Trăng. Vì lời gọi Duke là *„der
+- E005 ch02 [khop_loi_thoi_diem, nhip_dung_hinh, khop_noi_dung] **Mâu thuẫn trực tiếp với lời vừa kể và không khớp lời ở hai đoạn then chốt**: Ngay ở `01:20–01:29`, lời khẳng định Armstrong đã xoay tàu lật ngửa để cửa sổ hướng lên khoảng không đen kịt; nhưng sang `01:30–01:44` (kể radar đáy tàu bắt mặt đất, lệch gần 900 m 
+- E005 ch03 [phu_de_nhan_the, do_hoa_minh_hoa] **Thủng sàn tư liệu thật của tập E005**: tư liệu thật chỉ đạt ~50 s / 132 s (**~38%**, kể cả ảnh CM sai tàu và cảnh tối khó hiểu; nếu trừ ra chỉ còn ~30%), thấp xa sàn đoạn **≥ 50%** (và sàn cả tập 60%). Ngược lại, nền lưới tối + thẻ chữ + cắt nền chiếm tới ~8
+- E005 ch03 [ky_thuat_hinh] **Khung nền lưới tối trống hoàn toàn 5 giây liên tiếp** (chỉ có lưới mờ và logo R, không hình không chữ) ngay ở nút thắt chính của chương (*„Die Landung wird abgebrochen. Dabei wäre das gar nicht nötig gewesen.“*).
+- E005 ch03 [sai_thoi_dai_vat] **Sai vật (khoang chỉ huy CM thay vì mô-đun Mặt Trăng LM)**: ảnh chụp bảng điều khiển có DSKY lộ rõ chữ **`CM RCS`**, **`UP TLM — CM`** và **`SM RCS`** ở nửa phải khung hình (khoang chỉ huy *Columbia*, không phải mô-đun Mặt Trăng *Eagle* đang được kể trong buổ
+- E005 ch06 [am_thanh, phu_de_nhan_the] Dùng ảnh chụp vệ tinh LRO hiện đại (chụp sau sự kiện nhiều thập kỷ, lộ sẵn chấm trắng trạm đổ bộ đã đáp và vệt dấu chân cùng chữ tiếng Anh gốc `Apollo 11 Site`, `West Crater`) cho khoảnh khắc trước khi hạ cánh mà không có nhãn thời điểm; khi máy zoom ở 00:11–0
+- E005 ch06 [khop_loi_thoi_diem, nhip_dung_hinh] Cảnh dài 15 giây (vượt ngưỡng 12 giây gây chùng) nhưng ~85% khung hình chỉ là khoảng tối đen (nhìn ra không gian tối qua góc cửa sổ, chỉ có mẩu nhỏ khung/động cơ đẩy ở góc dưới trái), hoàn toàn không thấy miệng hố hay tảng đá nào đúng lúc lời đang tả trọng tâm
+- E005 ch06 [khac] Hình ngược với lời kể: lời nói rõ *„Aldrin schaut kaum nach draußen. Er hat die Augen auf den Instrumenten. Er liest Armstrong die Zahlen vor. Höhe. Sinkrate. Vorwärtsgeschwindigkeit.“* nhưng suốt 18 giây (4 cú cắt liên tiếp) màn hình chỉ chiếu cảnh nhìn ra ng
+- E005 ch06 [khop_loi_thoi_diem, khop_noi_dung] Hình không khớp lời ở đoạn chuyển về Trái Đất và kết chương: lời kể *„Auf den Bildschirmen am Boden sieht man nur Zahlen. Und die Zahlen zeigen: Eagle sinkt kaum noch… verbrennt sie Treibstoff…“* nhưng cả 3 cú cắt vẫn giữ nguyên góc cửa sổ Mặt Trăng (khiến ~10
+- E005 ch07 [am_thanh, phu_de_nhan_the] Tiếng gốc `o05` (`Sechzig Sekunden.`) hỏng/cắt lệch mốc: chỉ nghe tiếng rè radio và bíp Quindar, **không nghe thấy** Charlie Duke nói „Sixty seconds“ dù phụ đề hiển thị câu này.
+- E005 ch07 [am_thanh] Tiếng gốc `o07` (`Kontaktlicht.`) hỏng/cắt lệch mốc ở khoảnh khắc chạm đất then chốt: chỉ nghe một tiếng bíp Quindar lớn kèm vài âm vụn nghẹt, **không nghe rõ** Buzz Aldrin nói „Contact light“.
+- E005 ch07 [am_thanh] Hình sai trạng thái sự kiện ở khoảnh khắc then chốt: tàu Eagle đã hạ cánh (01:06–01:10) và tiếng gốc `o09` của Charlie Duke nói rõ „wir haben euch am Boden“ („đã ở trên mặt đất“), nhưng hình lại chiếu phim 16 mm tàu đang bay cao lướt nhanh qua các miệng hố Mặt
+- E005 ch07 [nhip_dung_hinh] Tiếp tục dùng phim 16 mm tàu đang bay/nghiêng trên cao qua các miệng hố Mặt Trăng cho đoạn sau hạ cánh („Doch ausruhen können sie sich nicht. Die beiden bereiten sofort einen Notstart vor… müssen sie innerhalb von Minuten wieder hoch“), trái với thực tế tàu đa
+- E005 ch08 [phu_de_nhan_the, do_hoa_minh_hoa] Đồ họa gỡ huyền thoại nhiên liệu bị lỗi/chưa hoàn thiện ở điểm then chốt: 8 giây đầu (`01:53–02:00`) chỉ là một khung chữ nhật rỗng viền trắng trên nền lưới tối không chuyển động; sang `02:01–02:02` vệt xanh lam hiện ra lấp ~65% thanh nhưng **không có bất kỳ n
+- E005 ch10 [phu_de_nhan_the, khop_loi_thoi_diem, nhip_dung_hinh, ky_thuat_hinh] Màn hình trống trơn suốt 5 giây liền (chỉ có nền lưới đen và logo R, không có hình hay chữ) đúng lúc lời kể sự kiện lịch sử cụ thể: Tổng thống Nixon trao Huân chương Tự do cho Armstrong, Aldrin và Collins; đến 00:13 mới nháy chữ `FREIHEITSMEDAILLE` rồi 00:14 l
+- E005 ch10 [lap_hinh, phu_de_nhan_the, khop_loi_thoi_diem, nhip_dung_hinh] Đoạn then chốt (câu nói của Nixon giải thích tên chương và chủ đề tập) bị để **16 giây liên tục** một thẻ chữ tĩnh `„STOPP“ · „WARTE“ · „GO“` trên nền lưới đen: (1) quá dài gây chùng nhịp (>12 s tĩnh), (2) hiện sớm ~8 giây trước khi lời đọc tới từ khóa (từ khó
+- E005 ch10 [phu_de_nhan_the, ky_thuat_hinh] Màn hình trống trơn 4 giây liền (chỉ có nền lưới đen và logo R) khi lời kể *"Er stirbt 2016, mit 72 Jahren."* về Jack Garman (thiếu hẳn hình ảnh/thông tin trong khi Margaret Hamilton ngay sau đó có thẻ riêng).
