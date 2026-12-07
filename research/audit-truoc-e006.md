@@ -363,7 +363,7 @@ Cách làm, không tốn ổ thường trực:
    - Nếu Sếp muốn có, cần nói rõ áp cho đâu: lời đọc ("Alarm 1202" phải kèm câu giải thích), chữ trên hình hay tiêu đề.
    - Máy kiểm được dạng "mã số/chữ-số trong lời hoặc thẻ phải có câu giải thích trong khoảng N giây".
 2. **K5, quyền worker ở worktree** (sổ lỗi 67): còn chờ Sếp chạy lệnh đưa quyền dùng chung vào `.claude/settings.json`.
-3. **Luật thẻ thông tin, các chỗ máy đang hiểu một cách**, Sếp xác nhận hoặc sửa:
+3. **Luật thẻ thông tin, các chỗ máy đang hiểu một cách**. Cập nhật 2026-12-08: MrBeast chốt giữ b, c, d, e, f như máy đang làm. Riêng a đang chờ Sếp; trong lúc chờ, máy giữ cách hiện tại.
    - a) "Thẻ trong hook không che hình ấn tượng nhất": máy cấm thẻ trên **cảnh mở** (hạng 1 `hook.yaml`). Thẻ trong 8 s đầu phải ở cảnh sau lần chuyển cảnh đầu (giây 5-8).
    - b) "Mỗi chương có thanh dòng thời gian": máy bắt buộc từ **chương 1**. Chương 0 (mở đầu, hook) không có thanh; khai thanh cho chương 0 là lỗi để không bị bỏ im lặng.
    - c) Trần 4 lớp chữ/phút tính chung thẻ + chú thích. Chú thích riêng vẫn giữ trần cũ 3/phút. Thẻ thông tin không tính vào ngân sách thẻ lớn (card-rules 2-4).
