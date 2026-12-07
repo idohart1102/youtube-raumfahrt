@@ -132,6 +132,8 @@ def role_misses() -> list[str]:
                 continue
             if not (rz.ROOT / path).exists():
                 miss.append(f'{role}: {path}')
+            elif '#' in sp and '## ' + sp.partition('#')[2] not in (rz.ROOT / path).read_text(encoding='utf-8'):
+                miss.append(f'{role}: {path} không có mục "## {sp.partition("#")[2]}" (người chấm nhận cả file, sổ lỗi 65)')
     return miss
 
 

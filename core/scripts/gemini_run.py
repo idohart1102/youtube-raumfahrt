@@ -188,11 +188,17 @@ def inline(ep, specs):
             continue
         p = (ep / path[1:]) if path.startswith('@') else (rz.ROOT / path)
         if not p.exists():
+            if not path.startswith('@'):  # tờ luật của repo thiếu = người chấm chấm không có luật (sổ lỗi 65): dừng, không chạy
+                raise SystemExit(f'tờ luật {path} không có: người chấm sẽ không nhận luật (sổ lỗi 65); sửa ROLES trong gemini_run.py')
             parts.append(f'=== {path} (CHƯA CÓ) ===')
             continue
         t = p.read_text(encoding='utf-8')
         if head:
+            if '## ' + head not in t and not path.startswith('@'):
+                raise SystemExit(f'không thấy mục "## {head}" trong {path}: người chấm sẽ nhận cả file thay vì đúng mục (sổ lỗi 65)')
             t = section(t, '## ' + head)
+            if not t.strip() and not path.startswith('@'):
+                raise SystemExit(f'mục "## {head}" trong {path} rỗng hoặc đã đổi tên: người chấm sẽ không nhận luật (sổ lỗi 65)')
         parts.append(f'=== FILE {path.lstrip("@")} ===\n{t.strip()}\n=== HẾT {path.lstrip("@")} ===')
     return '\n\n'.join(parts)
 
