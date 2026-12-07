@@ -27,7 +27,7 @@ Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` m�
 | 5 thumbnail + metadata | người chạy máy `thumbnail`: Neon Low → Sonnet; metadata: Codex → Sonnet | vidIQ (Sonnet), GPT, Carbon; Neon Medium `qc-package` | `thumbnail` (Medium): 2 hướng, metadata | `pack.py --session thumbnail` |
 | 6a-b bản cuối | người chạy máy `ban_cuoi`: Neon Medium → Codex → Sonnet | Neon High `qc-final`, `vs-reference` | — | `render.py --final` |
 | 6c chốt | — | — | `chot` (High): Điều 9, signoff | `pack.py --session chot` |
-| 6d giao kho | người chạy máy `giao_kho`: Neon Medium → Codex → Sonnet | — | — | `deliver.py` |
+| 6d giao kho | người chạy máy `giao_kho`: Neon Medium → Codex → Sonnet | — | Opus Medium: bản dịch tiếng Việt | `ban_dich.py` (+ `--check`), `deliver.py` |
 | 7 sau đăng | Neon Medium phân tích; Sonnet vidIQ | Sếp | — | `gemini_run.py --role analyst` |
 Mỗi phiên Opus ghi `log.md` một dòng (phiên, lượt); `pack.py` tự ghi ước token gói. Đo theo bước (`status.py metrics`, `model-roles-v5.md` mục 7).
 
@@ -67,7 +67,7 @@ Luật: hiến pháp `docs/channel-dna.md` → luật chuyên đề → sổ tay
 | 4b-4e | Kế hoạch cảnh, ảnh AI, ảnh ghép, sửa Pha 2, trộn âm, nháp theo chương | `dung-tap` | Opus Pha 1 và Pha 2; GPT 6.2 sol soi; Sonnet chạy vòng chương (v4); Neon High chương | `plan-lint`, `asset`, `sheet` (mỗi cảnh ≤ 2 lượt trượt), `audio-master`, `chapter:chNN` (≤ 3 lượt mỗi chương) |
 | 5 | Thumbnail thật (đúng 2 phương án; **từ v4 làm sớm ở gđ 1b, ngay khi cổng bảng phủ ĐẠT, song song với giọng**), metadata; tiêu đề cuối phải là tiêu đề Sếp đã duyệt (đổi thì gửi duyệt lại); `status.py thumb-offer` → MrBeast báo 2 phương án (không hỏi, không chờ); `status.py thumb-choice` chỉ khi Sếp có chọn | `dong-goi` gđ 2 + `tao-thumbnail` | Opus; GPT 6.2 sol soi; Carbon chấm; vidIQ chấm bắt buộc (Sonnet); Sếp chọn khi đăng | `thumbnail-gpt`, `thumbnail` (≤ 3), `thumbnail-vidiq` (≥ 80), `meta`; `thumb-offer` đủ 2 phương án + điểm vidIQ trong tên là đủ để giao kho cả 2 |
 | 6a-6c | Ghép bản cuối, Neon High duyệt, so kênh mẫu, Opus chốt | `qc-tap` | máy, Neon High, Opus | `render-check`, `final` (≤ 3 lượt), `package`, `vs-reference` (3 tập đầu của kênh) |
-| 6d | Giao kho Drive, ghi sổ, hẹn dọn máy; thumbnail giao cả 2 phương án (`deliver.py thumb` nếu còn treo vì thiếu điểm vidIQ) | `giao-kho` | Sonnet 5.5 (v4) | signoff Opus; `thumb-offer` + điểm vidIQ cho phần thumbnail |
+| 6d | Bản dịch tiếng Việt (`ban_dich.py`, Opus điền; thiếu là chưa đủ kho); giao kho Drive, ghi sổ, hẹn dọn máy; thumbnail giao cả 2 phương án (`deliver.py thumb` nếu còn treo vì thiếu điểm vidIQ) | `giao-kho` | Sonnet 5.5 (v4) | signoff Opus; `thumb-offer` + điểm vidIQ cho phần thumbnail |
 | 7 | Sếp đăng; số liệu ngày 7, 28; bài học | `dang-tai` | Sếp, Sonnet (vidIQ), Neon Med | |
 
 ## Luật điều phối
