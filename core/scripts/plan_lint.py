@@ -712,8 +712,8 @@ def main():
         f = foot.get(o.get('src'), {})
         if f.get('death_audio') or o.get('death_audio'):
             E.append(f'{k}: tiếng gốc từ băng ghi lúc tổ bay tử nạn, cấm phát (Điều 3 mục 5)')
-        if not o.get('speaker_checked'):
-            W.append(f'{k}: chưa ghi đã kiểm người nói (speaker_checked), Whisper từng gán nhầm người nói')
+        if not o.get('speaker_checked'):  # sổ lỗi 1; audit trước E006: từ E006 là lỗi (cảnh báo bị bỏ qua thì gán nhầm người nói lọt)
+            (E if rz.ep_num(ep) >= 6 else W).append(f'{k}: chưa ghi đã kiểm người nói (speaker_checked), Whisper từng gán nhầm người nói')
 
     # 5. thẻ
     cards = sorted(epi['cards'], key=lambda c: c['at'])

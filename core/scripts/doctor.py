@@ -122,6 +122,25 @@ def retired_hits() -> list[str]:
     return hits
 
 
+def script_refs() -> list[str]:
+    """Tên script .py được nhắc trong luật, skill, brief, cấu hình và code mà không có file (audit trước E006: render.py nhắc
+    script dựng tập không tồn tại). Sổ lịch sử (decisions, error-log) được nhắc tên cũ."""
+    have = {p.name for d in ('core/scripts', 'core/tests') for p in (rz.ROOT / d).glob('*.py')} | \
+        {p.name for p in (rz.ROOT / '.agents' / 'skills').rglob('*.py')}
+    files = [rz.ROOT / 'AGENTS.md', rz.CORE / 'config.yaml', rz.CORE / 'runner_perms.yaml'] + sorted((rz.ROOT / 'docs').glob('*.md')) + \
+        sorted((rz.ROOT / '.agents' / 'skills').glob('*/SKILL.md')) + sorted((rz.CORE / 'templates' / 'briefs').glob('*.md')) + \
+        sorted((rz.CORE / 'scripts').glob('*.py'))
+    out = []
+    for f in files:
+        if f.name in ('decisions.md', 'error-log.md') or not f.exists():
+            continue
+        for n, line in enumerate(f.read_text(encoding='utf-8').splitlines(), 1):
+            for m in re.finditer(r'\b([a-z][a-z0-9_]+\.py)\b', line):
+                if m.group(1) not in have:
+                    out.append(f'{f.relative_to(rz.ROOT)}:{n}: nhắc {m.group(1)} (không có file)')
+    return out
+
+
 def role_misses() -> list[str]:
     import gemini_run  # noqa: PLC0415
     miss = []
@@ -205,6 +224,10 @@ def main():
     print(f'\n== Worktree thiếu nối tắt: {len(sm)}')
     for m in sm:
         print('  ' + m)
+    sr = script_refs()
+    print(f'\n== Nhắc script không có file: {len(sr)}')
+    for m in sr:
+        print('  ' + m)
     miss = role_misses()
     print(f'\n== Vai Gemini trỏ file không có: {len(miss)}')
     for m in miss:
@@ -223,7 +246,7 @@ def main():
     tl = tmp_leak()
     if tl:
         print(f'\nCẢNH BÁO thư mục thử sót: {tl}')
-    if a.strict and (hits or miss or rp or ec):
+    if a.strict and (hits or miss or rp or ec or sr):
         sys.exit(1)
 
 

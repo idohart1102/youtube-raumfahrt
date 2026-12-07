@@ -504,8 +504,9 @@ def do_hook(a, ep):
     from PIL import Image, ImageDraw  # noqa: PLC0415
     hk = rz.load_yaml(ep / 'hook.yaml') or {}
     cand = [c for c in (hk.get('candidates') or []) if c and c.get('id') and c.get('src')]
-    if not 3 <= len(cand) <= 14:
-        raise SystemExit(f'hook.yaml cần 8-12 ứng viên (đang {len(cand)})')
+    lo, hi = (8, 12) if 6 <= rz.ep_num(ep) < 900 else (3, 14)  # mục 2.9: 8-12 ứng viên; audit trước E006: máy cho 3-14, nay đúng luật từ E006
+    if not lo <= len(cand) <= hi:
+        raise SystemExit(f'hook.yaml cần {lo}-{hi} ứng viên (đang {len(cand)}; luật mục 2.9: 8-12)')
     foot = rz.load_yaml(ep / 'footage.yaml')
     imgs = rz.load_yaml(ep / 'images.yaml') or {}
     W, H = 400, 224

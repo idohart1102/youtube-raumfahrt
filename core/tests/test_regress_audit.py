@@ -444,6 +444,44 @@ check('ERR4 sau khi main có 89, errlog.clashes coi số 88 của nhánh là đ�
 check('ERR5 errlog.next_num tính cả số các nhánh đang giữ', errlog.next_num({'origin/main': MAIN, 'ep/E006': H + '| 95 | d | E006 a | x | y | mở |\n'}) == 96)
 check('ERR6 doctor.py --strict chặn khi sổ lỗi trùng số', 'errlog.clashes' in src('doctor') and 'or ec' in src('doctor'))
 
+# ---------- thêm: dòng sổ lỗi máy chặn nhưng chưa có test (audit trước E006) ----------
+import gemini_run  # noqa: E402
+epF = mk('E979')
+(epF / 'render').mkdir()
+(epF / 'render' / 'final.mp4').write_bytes(b'ban-moi')
+(epF / 'qa' / 'review').mkdir(parents=True)
+rz.save_json(epF / 'qa' / 'review' / 'parts.json', {'final_sha': 'ban-cu'})
+try:
+    gemini_run.stage_media(epF, 'final', SCR / 'run', None)
+    msg = ''
+except SystemExit as e:
+    msg = str(e)
+check('L26 qc-final từ chối 3 đoạn 480p cắt từ bản cuối cũ (parts.json lệch final.mp4)', 'không khớp' in msg, msg)
+pl_src = src('plan_lint')
+check('L1 plan_lint: tiếng gốc chưa speaker_checked là LỖI từ E006 (trước là cảnh báo)',
+      "(E if rz.ep_num(ep) >= 6 else W).append(f'{k}: chưa ghi đã kiểm người nói" in pl_src)
+vsrc = src('voice').split('def main')[1]
+check('L21 voice.py không tạo giọng khi cổng kịch bản chưa ĐẠT ở bản hiện tại; render.py đòi plan-lint ĐẠT',
+      "sigs.state(ep, 'script')" in vsrc and 'chưa được tạo giọng' in vsrc and "sigs.state(ep, 'plan-lint')" in src('render'))
+check('L27 render.concat: không edit list (khuyến nghị YouTube) và bù khung đầu bằng adelay cho tiếng',
+      "'-use_editlist', 0" in src('render') and 'adelay=' in src('render'))
+check('L46 voice.py chặn tạo giọng cả tập khi còn tên lạ chưa nghe đạt (từ audition_from)',
+      'names.pending(ep)' in vsrc and 'còn {len(left)} tên chưa nghe đạt' in vsrc and voice.audition_required(mk('E006')))
+
+# ---------- doctor: nhắc script không có file; thư mục thử sót; hook 8-12 ứng viên ----------
+import doctor  # noqa: E402
+(root / 'core' / 'scripts').mkdir(parents=True, exist_ok=True)
+(root / 'core' / 'scripts' / 'timeline.py').write_text('# x\n')
+(root / 'AGENTS.md').write_text('chạy timeline.py rồi build_episode.py\n')
+_core = rz.CORE
+rz.CORE = root / 'core'
+sr = doctor.script_refs()
+rz.CORE = _core
+check('DOC1 doctor.script_refs bắt tên script không có file (render.py từng nhắc build_episode.py), không bắt script có thật',
+      len(sr) == 1 and 'build_episode.py' in sr[0], str(sr))
+check('DOC2 doctor --strict chặn cả nhắc script không có file', 'or sr)' in src('doctor'))
+check('HOOK gpt_review hook: từ E006 đúng 8-12 ứng viên (luật mục 2.9; trước máy cho 3-14)', '(8, 12) if 6 <= rz.ep_num(ep) < 900' in src('gpt_review'))
+
 # ---------- tập thử E9xx chỉ là tập thử ----------
 check('audit rz.probe: E990 có probe: true là tập thử; E005 ghi nhầm probe: true vẫn không',
       rz.probe(mk('E990', probe=True)) and not rz.probe(mk('E005', probe=True)) and not rz.probe(mk('E991')))

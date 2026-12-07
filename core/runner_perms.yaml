@@ -23,6 +23,7 @@ read:                       # mọi bước
   - '{py}status.py metrics'
   - '{py}doctor.py'
   - '{py}roles.py'
+  - '{py}errlog.py'                 # audit trước E006: lấy số sổ lỗi (đọc)
 
 media:                      # ffmpeg, python đọc (bước có media)
   - ffmpeg
