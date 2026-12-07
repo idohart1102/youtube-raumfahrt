@@ -172,7 +172,27 @@ models:
   carbon: gemini-4-carbon-medium
   gpt_review: gpt-6.2-sol
   gpt_low: gpt-6.2-sol           # chạy với model_reasoning_effort=low khi giao kho
-  image: cx/gpt-image-2.6-sunburst
+  image: cx/gpt-image-2.6-sunburst   # vai TẠO ẢNH AI (Sếp chốt 2026-12-07): 9router, gpt-image-2.6 sunburst; chỉ ở chỗ luật cho ảnh 9router (docs/pipeline.md mục 12)
+  claude_opus: claude-opus-5-5
+  claude_sonnet: claude-sonnet-5-5
+
+roles_v5:        # phân vai model v5 (Sếp chốt 2026-12-07; research/model-roles-v5.md mục 11; docs/pipeline.md mục 12). Dữ liệu tham chiếu, script hiện chưa đọc.
+  from: 6        # áp từ E006; E004, E005 giữ cách cũ tới khi xong
+  orchestrator:  # điều phối tập: không quyết nội dung, không tự chấm
+    default: {model: gemini-4-neon-medium, effort: medium}
+    fallback: {model: claude-sonnet-5-5, effort: medium}   # khi Gemini hết hạn mức / hỏng 2 lần cùng việc / bước cần vidIQ
+  machine_runner:        # người chạy máy; luôn khác model với người chấm của bước
+    chain: [gemini-4-neon-medium, gpt-6.2-sol, claude-sonnet-5-5]
+    codex: {model: gpt-6.2-sol, effort: medium}
+    thumbnail_chain: [gemini-4-neon-low, claude-sonnet-5-5]
+  efforts:
+    opus: {high: [chon_hinh, viet_kich_ban, ke_hoach_canh, chot], medium: [loc_de, dong_goi_gd1, thumbnail_metadata]}
+    sonnet: medium
+    gpt_review: medium                 # như gpt_review.py (model_reasoning_effort=medium)
+    gemini: theo tên model             # Neon High chỉ chấm; Neon Medium chạy máy + chấm dữ kiện/lời hứa/gói + tóm script.vi.md + quét sóng + sau đăng; Neon Low tìm tư liệu + chạy máy thumbnail; Carbon Medium nghiên cứu + chấm thumbnail
+  image_gen:             # vai tạo ảnh AI: Opus viết ý đồ/prompt → người chạy máy gọi 9router (gen_images.py) → GPT soi
+    model: cx/gpt-image-2.6-sunburst
+    scope: [minh_hoa, sa_ban]          # thứ tự asset: ảnh thật cắt nền → mô hình 3D NASA → 9router; không cho tàu/thiết bị thật có tên; không tính vào sàn tư liệu thật
 
 caps:          # trần vòng (bộ máy bản 4, mục 6)
   script: 3

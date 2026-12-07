@@ -1,5 +1,5 @@
 # Phân vai model luồng v5 cho Raumzeugen (audit phương án nháp của MrBeast + phương án sửa)
-Người viết: Opus 5.5 (worker audit, effort High), 2026-12-07. Trạng thái: **Fable 5.2 vòng 3 ĐẠT 84/100** (đã sửa theo 4 lỗi vừa, 5 lỗi nhẹ của phiếu vòng 3, không chấm lại); **đề xuất chờ Sếp chốt**, chưa áp. Không sửa code, luồng, tập nào.
+Người viết: Opus 5.5 (worker audit, effort High), 2026-12-07. Trạng thái: **Fable 5.2 vòng 3 ĐẠT 84/100** (đã sửa theo 4 lỗi vừa, 5 lỗi nhẹ của phiếu vòng 3, không chấm lại); **Sếp CHỐT 2026-12-07** (8 điểm mục 10 + 3 điều chỉnh ở mục 11; mục 11 thắng chỗ nào lệch các mục trên). Áp thành luật: `docs/pipeline.md` mục 12, `docs/decisions.md` 2026-12-07, `core/config.yaml roles_v5`. **Áp từ E006**; E004, E005 giữ cách cũ tới khi xong.
 Bản 3 (sửa theo phiếu Fable 5.2 vòng 2, 78/100, `research/model-roles-v5-fable-v2.md`: đếm lại lỗi E005 theo loại, giá có bản chép và thời hạn bộ nhớ đệm đo thật, một phiên mỗi chương, người chạy máy khác người chấm, chốt chặn Sonnet điều phối). Bản 2 (sửa theo phiếu vòng 1, 67/100, `research/model-roles-v5-fable-v1.md`): bỏ mọi bước thử; vai mới chỉ giao cho model đã làm đúng loại việc đó ở E001-E005, chỗ nào không có kinh nghiệm thì ghi rõ và có đường lui; tính lại tiền có nguồn giá; thêm giờ đồng hồ, RAM, hạn mức; sửa số.
 
 Căn cứ chỉ đọc: `AGENTS.md`, `docs/channel-dna.md` 5.5, `docs/decisions.md`, `docs/pipeline.md` (mục 0-11, gồm cổng frame-check sổ lỗi 83), `docs/error-log.md` (1-83), `core/config.yaml`, skill `.agents/skills/*`, `research/pipeline-v4-proposal.md`. **Số liệu thật** của 5 tập (chụp 2026-12-07 khoảng 07:30; E004, E005 đang dở nên số còn trôi): `status.py metrics` (E001 repo chính, E002 pollock, E003 wahoo, E004 tuna, E005 leatherjacket), `status.yaml`, `qa/gates.jsonl`, `qa/gemini_runs.jsonl`, `qa/gpt_review.jsonl`, `qa/qc-chapter_*.md`, `log.md`. Bản chép số đo: `research/model-roles-v5-data/`.
@@ -172,7 +172,7 @@ Phân loại do em đọc từng dòng; ranh giới "chọn sai" và "nguồn ng
 | 6c | Chốt | — | — | Chốt mắt, Điều 9, signoff | — | Có |
 | 6d | Giao kho | Người chạy máy `deliver.py` | — | — | — | Mới (v4 giao Sonnet, chưa chạy) |
 | 7 | Số liệu sau đăng | Neon Medium phân tích | Sếp | — | vidIQ | Có |
-| — | Điều phối tập | — | — | — | **Sonnet 5.5**, phiên theo bước | Mới (v4 V2 chưa chạy) |
+| — | Điều phối tập | — | — | — | **Neon Medium hoặc Sonnet 5.5 Medium** (đã sửa 2026-12-07, mục 11.1), phiên theo bước | Mới (v4 V2 chưa chạy) |
 
 Model id (trùng `core/config.yaml models`): `gemini-4-neon-high`, `gemini-4-neon-medium`, `gemini-4-neon-low`, `gemini-4-carbon-medium`, `gpt-6.2-sol`. Không đổi model nào trong các vai chấm.
 
@@ -371,3 +371,56 @@ Chỉ để tham khảo; không vai nào trong phương án dựa vào đây.
 | `agy` Neon High đọc `AGENTS.md` + `card-rules.md` + `craft-playbook.md` (127 KB), trả 6 câu hỏi luật | 6/6 đúng, có trích dòng; 50 giây |
 | `codex exec -s workspace-write` chạy script + `git commit` | Script chạy; git bị sandbox chặn ghi `.git`; chế độ này mặc định không có mạng |
 Thêm: `orca agent installed` có `codex`, `antigravity`; `agy models` có đủ model id trong `config.yaml`; `~/.codex/config.toml` mặc định `gpt-6.1-sol`, nên lệnh Codex phải ghi rõ `-m gpt-6.2-sol` như `gpt_review.py`.
+
+---
+
+## 11. Sếp chốt 2026-12-07 (thắng mọi chỗ lệch ở mục 1-10)
+Sếp chốt phân vai v5 cùng 8 điểm mục 10, kèm 3 điều chỉnh. Áp từ **E006**; E004, E005 giữ cách cũ tới khi giao kho (luật cứng 16).
+
+### 11.1 Điều phối tập: Neon Medium **hoặc** Sonnet 5.5 Medium
+Bỏ ràng buộc cũ "không dùng Gemini cho điều phối". Chọn theo bảng:
+| Dùng | Khi |
+|---|---|
+| **Gemini 4 Neon Medium** (`gemini-4-neon-medium`), mặc định | Mọi bước còn lại |
+| **Sonnet 5.5 Medium** (`claude-sonnet-5-5`) | Gemini hết hạn mức hoặc hỏng 2 lần cùng một việc; bước cần vidIQ (vidIQ chỉ nối vào Claude); lúc phải dùng việc của Claude (đọc nhật ký phiên Claude) |
+Nguyên tắc giữ nguyên: người điều phối **không quyết nội dung** (không chọn đề/tiêu đề/cảnh, không ghi ngoại lệ, không chốt), chỉ mở phiên đúng bước, chuyển gói, chạy lệnh, báo MrBeast. Người điều phối là người chạy máy của bước thì vẫn **khác model với người chấm của bước đó** (Neon Medium điều phối thì không chấm gói của bước mà chính nó chạy máy; bước đó đổi sang Sonnet điều phối).
+
+### 11.2 Vai TẠO ẢNH AI (thêm)
+- Model: 9router `cx/gpt-image-2.6-sunburst` (tên gọi "gpt-image-2.6 sunburst"; `core/config.yaml models.image`).
+- Chỗ dùng = chỗ luật hiện hành đã cho phép ảnh 9router, không mở rộng: minh họa / sa bàn, theo thứ tự asset ảnh thật cắt nền → mô hình 3D NASA → 9router; 9router **không** cho tàu/thiết bị thật có tên; ảnh 9router **không tính** vào sàn tư liệu thật 75%.
+- Chuỗi: **Opus** viết ý đồ + prompt (bám ảnh tham chiếu thật và `facts.md`) → **người chạy máy** gọi 9router (`gen_images.py`) → **GPT 6.2 sol** soi (`gpt_review.py asset`). Người chạy máy ở bước này không là Codex (GPT soi).
+
+### 11.3 Bảng cuối: hạng mục → model → mức
+| Hạng mục | Model | Mức |
+|---|---|---|
+| Lọc đề, xếp hạng | Opus 5.5 | Medium |
+| Đóng gói gđ1 (góc, tiêu đề trình) | Opus 5.5 | Medium |
+| Brief + `facts.md` | Opus 5.5 | High |
+| **Kịch bản tiếng Đức (toàn bộ)** | Opus 5.5 | High |
+| Bảng phủ, hình mở, ý đồ hình | Opus 5.5 | High |
+| **Chọn hình / kế hoạch cảnh**, code minh họa | Opus 5.5 | High |
+| Sửa nội dung theo phiếu | Opus 5.5 | High |
+| Thumbnail (2 hướng) + metadata | Opus 5.5 | Medium |
+| Chốt cuối, Điều 9, signoff, ngoại lệ | Opus 5.5 | High |
+| Ý đồ + prompt ảnh AI | Opus 5.5 | High (trong phiên kế hoạch cảnh/minh họa) |
+| Điều phối tập (mặc định) | Gemini 4 Neon Medium | theo tên model |
+| Điều phối tập (dự phòng; bước cần vidIQ) | Sonnet 5.5 | Medium |
+| Kéo số vidIQ | Sonnet 5.5 | Medium |
+| Người chạy máy (chuỗi chung) | Neon Medium → Codex `gpt-6.2-sol` → Sonnet 5.5 | Medium (Codex Medium) |
+| Người chạy máy thumbnail | Neon Low → Sonnet 5.5 | Low / Medium |
+| Gọi 9router tạo ảnh (người chạy máy) | theo chuỗi bước | — |
+| Quét sóng đề | Gemini 4 Neon Medium | theo tên model |
+| Tìm tư liệu | Gemini 4 Neon Low | theo tên model |
+| Nghiên cứu số liệu thô | Gemini 4 Carbon Medium | theo tên model |
+| Fact-check, chấm lời hứa, chấm gói đăng | Gemini 4 Neon Medium (GPT kiểm chéo số/ngày/trích) | theo tên model |
+| Tóm `script.vi.md` | Gemini 4 Neon Medium | theo tên model |
+| **Chấm** kịch bản, giọng, chương, bản cuối, so kênh mẫu | **Gemini 4 Neon High** (chỉ chấm, không làm việc nào khác) | theo tên model |
+| Chấm thumbnail | Gemini 4 Carbon Medium (+ vidIQ, GPT) | theo tên model |
+| Soi toàn bộ hình, mô tả danh mục cảnh, soi bảng phủ, soi ảnh AI | GPT 6.2 sol (`gpt-6.2-sol`) | Medium (như `gpt_review.py`) |
+| Phân tích số liệu sau đăng | Gemini 4 Neon Medium | theo tên model |
+| Tạo ảnh AI | 9router `cx/gpt-image-2.6-sunburst` | — |
+
+Giữ nguyên: **người làm không tự chấm**; Neon High chỉ chấm; Opus viết toàn bộ kịch bản; sàn tư liệu thật 75%; luật sa bàn/9router.
+
+### 11.4 Việc chưa làm trong lượt áp luật này
+Sổ tay đạo diễn, `candidates.py`, `pack.py`, cảnh báo nguồn tập trung, vai `script-vi`/`facts-xcheck`, mở E006: để lượt sau (MrBeast giao).

@@ -1,4 +1,4 @@
-# Bộ máy sản xuất Raumzeugen (bộ máy bản 4 + tầng thực thi; đợt 1 của bản 5 ở mục 9; luồng v3 mục 10; luồng v4 mục 11)
+# Bộ máy sản xuất Raumzeugen (bộ máy bản 4 + tầng thực thi; đợt 1 của bản 5 ở mục 9; luồng v3 mục 10; luồng v4 mục 11; phân vai model v5 mục 12)
 Sếp duyệt bản 4 ngày 2026-12-04. Tầng thực thi (script, bộ mẫu dựng, skill) dựng ngày 2026-12-05 theo Sếp giao ("bộ thực thi cần đầy đủ để vận hành theo mục tiêu"), đã chạy thử trọn đường ống trên một tập giả.
 - **Luật nội dung** theo `AGENTS.md`, hiến pháp, luật chuyên đề, sổ tay. File này chỉ quy định vận hành; nếu lệch nhau thì luật nội dung thắng.
 - Học **cách phối hợp** từ niche AI Story (chỉ đọc, không sửa repo đó).
@@ -276,3 +276,13 @@ Căn cứ: `research/pipeline-v4-proposal.md` (rà soát E001-E005; mục tiêu 
 
 **Lịch máy**: 2 tập/ngày cần 3 làn tập + MrBeast (`research/pipeline-v4-proposal.md` mục 3.2). Trên Mac mini M2 16 GB dùng chung với dự án khác: khoảng 1 tập/ngày; M2 dành riêng Raumfahrt, 3 làn: chạm 2 tập/ngày theo tính toán nhưng không dư RAM; máy 32-48 GB dành riêng + SSD 2 TB: 2-2,5 tập/ngày (kiến nghị K1).
 **Đo**: `status.py metrics <mã>` có thêm `token_claude` (lượt, đọc/ghi ngữ cảnh, đầu ra; từ nhật ký phiên Claude của worktree tập, khoảng mở tập → giao kho). Ước v4 (chờ đo E006-E008): làm thật 9-12 giờ, token đọc ngữ cảnh 120-220 triệu mỗi tập.
+
+## 12. Phân vai model v5 (Sếp chốt 2026-12-07; áp từ E006)
+Căn cứ: `research/model-roles-v5.md` (Fable 5.2 vòng 3 ĐẠT 84/100; mục 11 là phần Sếp chốt, thắng chỗ lệch). Máy/dữ liệu: `core/config.yaml roles_v5`. **E004, E005 giữ cách cũ tới khi xong**; E006 trở đi theo mục này. Không đổi luật nội dung nào đã chốt: sàn tư liệu thật 75%, luật sa bàn/9router, người làm không tự chấm, Neon High chỉ chấm, Opus viết toàn bộ kịch bản. Mục 2 (bảng phân vai bản 4) và v4 V3 (Sonnet chạy vòng máy tầng C) được thay như dưới đây từ E006.
+1. **Opus 5.5 quyết nội dung và hình**: lọc đề, đóng gói gđ1, brief, **kịch bản toàn bộ**, bảng phủ + ý đồ hình, **chọn hình từng cảnh bằng khung thật**, code minh họa, thumbnail + metadata, chốt cuối, ngoại lệ. Effort: **High** ở chọn hình, viết, chốt; **Medium** ở lọc đề, đóng gói, thumbnail + metadata. Một phiên một việc, gói đầu vào gọn.
+2. **Điều phối tập**: **Gemini 4 Neon Medium** (mặc định) **hoặc Sonnet 5.5 Medium**. Sonnet khi Gemini hết hạn mức hoặc hỏng 2 lần cùng một việc, hoặc bước cần vidIQ. Điều phối không quyết nội dung, không ghi ngoại lệ, không chốt; khác model với người chấm của bước nó chạy máy.
+3. **Người chạy máy** (việc cơ học, danh sách đóng ở `research/model-roles-v5.md` 4.4): Neon Medium → Codex `gpt-6.2-sol` (Medium) → Sonnet 5.5 Medium; bước GPT soi bỏ Codex; thumbnail: Neon Low → Sonnet. Luôn khác model với người chấm của bước; hỏng 2 lần cùng việc thì lui người kế (ghi `log.md`). Mọi việc đổi chữ kịch bản, nguồn, nghĩa cảnh về Opus.
+4. **Chấm** (không đổi): Neon High chỉ chấm 4 cổng tiếng Đức + so kênh mẫu; Neon Medium chấm dữ kiện/lời hứa/gói; Carbon Medium chấm thumbnail; GPT 6.2 sol soi mọi hình (Medium, như `gpt_review.py`); vidIQ do Sonnet 5.5 Medium kéo.
+5. **Gemini theo tên model**: Neon High chỉ chấm; Neon Medium chạy máy, chấm dữ kiện/lời hứa/gói, tóm `script.vi.md`, quét sóng, số liệu sau đăng, điều phối; Neon Low tìm tư liệu + chạy máy thumbnail; Carbon Medium nghiên cứu + chấm thumbnail.
+6. **Vai tạo ảnh AI**: 9router `cx/gpt-image-2.6-sunburst`. Chỉ ở chỗ luật đã cho ảnh 9router (minh họa/sa bàn; thứ tự ảnh thật cắt nền → 3D NASA → 9router; **không** cho tàu/thiết bị thật có tên; **không tính** vào sàn tư liệu thật 75%). Chuỗi: Opus viết ý đồ + prompt → người chạy máy gọi `gen_images.py` → GPT soi `gpt_review.py asset`.
+Bảng đầy đủ hạng mục → model → mức: `research/model-roles-v5.md` mục 11.3.

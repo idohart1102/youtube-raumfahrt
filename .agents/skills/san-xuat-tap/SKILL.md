@@ -44,6 +44,7 @@ Luật: hiến pháp `docs/channel-dna.md` → luật chuyên đề → sổ tay
 | 7 | Sếp đăng; số liệu ngày 7, 28; bài học | `dang-tai` | Sếp, Sonnet (vidIQ), Neon Med | |
 
 ## Luật điều phối
+- **Phân vai v5 (Sếp chốt 2026-12-07, từ E006; E004, E005 theo cách cũ)**: điều phối tập là **Gemini 4 Neon Medium** (mặc định) **hoặc Sonnet 5.5 Medium** (Gemini hết hạn mức hoặc hỏng 2 lần cùng một việc, hoặc bước cần vidIQ). Không quyết nội dung, không ghi ngoại lệ, không chốt; khác model với người chấm của bước mình chạy máy. Người chạy máy: Neon Medium → Codex `gpt-6.2-sol` Medium → Sonnet 5.5 Medium (thumbnail: Neon Low → Sonnet). Bảng đầy đủ: `docs/pipeline.md` mục 12, `core/config.yaml roles_v5`.
 - **Người làm không tự chấm.** Mọi lượt chấm là phiên mới qua `gemini_run.py` hoặc `gpt_review.py`, ghi kết quả có mã băm vào `qa/gates.jsonl`. Không sửa tay sổ cổng.
 - **Ngoại lệ chỉ Opus ghi**, kèm lý do cụ thể: `status.py override <mã> --gate … --reason …`. Ảnh nghi bị chấm nhầm thì ghi vào `qa/asset_override.md`, có h0 của cảnh.
 - **Trần vòng** (config.yaml `caps`, đếm theo lượt chấm; ảnh ghép đếm theo từng cảnh): quá trần thì máy tự đặt `can_sep: true` và mọi script dừng.
