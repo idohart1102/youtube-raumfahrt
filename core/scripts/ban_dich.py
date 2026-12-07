@@ -1,0 +1,145 @@
+"""Bản dịch tiếng Việt của tập, đi cùng gói đăng trong kho (Sếp chốt 2026-12-07, mọi tập).
+
+  .venv/bin/python core/scripts/ban_dich.py E006            # máy lập goi-dang/ban-dich-vi.md: đủ chữ tiếng Đức, dòng VI để trống
+  .venv/bin/python core/scripts/ban_dich.py E006 --check    # đủ dòng VI và tiếng Đức đúng bản hiện tại (deliver.py kiểm y vậy)
+
+Opus điền các dòng "VI:". Lập lại sau khi file gốc đổi thì giữ bản dịch của những câu không đổi. Không sửa file gốc tiếng Đức.
+Trên kho: `<Tiêu đề chính> - ban dich tieng Viet.md` (deliver.py <mã>; tập đã vào kho: deliver.py dich <mã>).
+"""
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+import rz
+
+REL = Path('goi-dang') / 'ban-dich-vi.md'
+SUFFIX = ' - ban dich tieng Viet.md'
+PAIR = re.compile(r'^- DE: (.*)\n  - VI:[ \t]*(.*)$', re.M)
+
+
+def _block(md, head):
+    m = re.search(rf'^## {head}[^\n]*\n+```[^\n]*\n(.*?)^```', md, re.M | re.S)
+    return [l.strip() for l in m.group(1).splitlines() if l.strip()] if m else []
+
+
+def _thumbs(ep):
+    """[(nhãn, chữ trên ảnh)]: phương án đã trình (qa/thumb_choice.json), tập cũ lấy từ goi-dang/thumb/spec-*.json."""
+    offer = rz.load_json(ep / 'qa' / 'thumb_choice.json', {}).get('offer') or {}
+    out = [(f'PA{k}', re.sub(r'[„“]', '', re.sub(r'\s*\([^()]*\)\s*$', '', offer[k].get('chu_tren_anh', '')))) for k in sorted(offer)]
+    if out:
+        return out
+    for i, p in enumerate(sorted((ep / 'goi-dang' / 'thumb').glob('spec-*.json')), 1):
+        spec = rz.load_json(p, {})
+        words = []
+
+        def walk(x, key=''):
+            if isinstance(x, dict):
+                for k, v in x.items():
+                    walk(v, k)
+            elif isinstance(x, list):
+                for v in x:
+                    walk(v, key)
+            elif isinstance(x, str) and key in ('text', 'lines', 'words', 'sub', 'title', 'kicker', 'label'):
+                words.append(x)
+
+        walk(spec)
+        out.append((f'PA{i}', ' / '.join(words)))
+    return out
+
+
+def _screen_texts(plan):
+    """Chữ hiện trên hình khai trong edl.json: thẻ, chú thích hình, chữ trên sa bàn/minh họa, nhãn cũ (E001)."""
+    cards = [' · '.join(str(c[k]) for k in ('text', 'sub') if c.get(k)) for c in plan.get('cards', [])]
+    caps, graph, labels = [], [], []
+    for s in plan.get('scenes', []):
+        caps.append(s.get('caption'))
+        graph += [i.get('text') for i in (s.get('illus') or {}).get('items', [])]
+        graph += [i.get('label') for i in (s.get('sabaan') or {}).get('items', [])]
+        labels.append({'ki': 'KI-Illustration', 'symbolbild': 'Symbolbild'}.get(s.get('label'), s.get('label')))
+    uniq = lambda xs: list(dict.fromkeys(str(x).strip() for x in xs if x and str(x).strip()))
+    return [('Thẻ trên hình', uniq(cards)), ('Chú thích hình', uniq(caps)), ('Chữ trên sa bàn / đồ họa', uniq(graph)),
+            ('Nhãn trên hình', uniq(labels))]
+
+
+def sections(ep):
+    """[(tiêu đề mục, [câu tiếng Đức])] lấy từ hồ sơ tập."""
+    md = (ep / 'goi-dang' / 'metadata.md').read_text(encoding='utf-8')
+    m = re.search(r'^\|\s*1\s*\|\s*([^|]+?)\s*\|', md, re.M)
+    if not m:
+        sys.exit('metadata.md thiếu tiêu đề số 1')
+    out = [('## 1. Tiêu đề video', [m.group(1)]), ('## 2. Chữ trên thumbnail', [])]
+    out += [(f'### {k}', [t]) for k, t in _thumbs(ep)]
+    out += [('## 3. Mô tả video và tag', []), ('### Mô tả (cả danh sách chương)', _block(md, 'Beschreibung')),
+            ('### Tag', _block(md, 'Tags')), ('### Từ khóa chính', [' · '.join(_block(md, 'Keywords'))])]
+    sc = rz.parse_script((ep / 'script.de.md').read_text(encoding='utf-8'))
+    oton = rz.load_yaml(ep / 'oton.yaml')
+    times = [l.split(' ', 1) for l in (ep / 'goi-dang' / 'chapters.txt').read_text(encoding='utf-8').splitlines() if l.strip()]
+    stamp = {t.strip(): s for s, t in times}
+    out.append(('## 4. Lời đọc theo chương (kèm tiếng gốc trong video)', []))
+    for ch in sc['chapters']:
+        title = ch['title'] or (times[0][1] if times else 'Prolog')
+        at = stamp.get(title.strip(), '0:00' if ch['num'] == 0 else '')
+        if not at:
+            sys.exit(f'chapters.txt không có mốc cho chương "{title}"')
+        items = [f'[Tên chương] {title}'] if ch['title'] else []
+        for it in ch['items']:
+            if it['type'] == 'seg':
+                items.append(rz.seg_text(it))
+            elif it['type'] == 'oton':
+                o = oton[it['id']]
+                items.append(f"[Tiếng gốc, phụ đề] {o['sub']} ({o.get('who', '')})")
+        out.append((f'### {at} · {title}', items))
+    out.append(('## 5. Chữ trên hình', []))
+    out += [(f'### {h}', xs) for h, xs in _screen_texts(rz.load_json(ep / 'edl.json', {})) if xs]
+    return [(h, [' '.join(str(x).split()) for x in xs if str(x).strip()]) for h, xs in out]
+
+
+def render(ep, old=''):
+    done = {de: vi for de, vi in PAIR.findall(old) if vi.strip()}
+    secs = sections(ep)
+    out = [f'# {rz.code_of(ep)} · Bản dịch tiếng Việt', '', 'Mỗi mục: câu tiếng Đức gốc (DE), ngay dưới là bản dịch (VI).']
+    for head, items in secs:
+        if head == '### Từ khóa chính' and not items:  # tập cũ chưa có mục Keywords
+            continue
+        out += ['', head] + ([''] if items else [])
+        out += [f'- DE: {de}\n  - VI: {done.get(de, "")}'.rstrip() for de in items]
+    return '\n'.join(out) + '\n'
+
+
+def problems(ep, path=None):
+    """[] khi file dịch đủ và khớp tiếng Đức hiện tại."""
+    p = Path(path or Path(ep) / REL)
+    if not p.exists():
+        return [f'thiếu {REL}: ban_dich.py {rz.code_of(Path(ep))} rồi Opus điền dòng VI']
+    got = PAIR.findall(p.read_text(encoding='utf-8'))
+    want = [de for _, items in sections(Path(ep)) for de in items]
+    out = []
+    if [de for de, _ in got] != want:
+        out.append('tiếng Đức trong file dịch khác bản hiện tại của tập: chạy lại ban_dich.py (giữ câu không đổi), dịch phần mới')
+    empty = sum(1 for _, vi in got if not vi.strip())
+    if empty:
+        out.append(f'còn {empty} dòng VI trống')
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('episode', help='mã tập hoặc đường dẫn thư mục tập')
+    ap.add_argument('--check', action='store_true')
+    ap.add_argument('--out', help='ghi/kiểm ở đường dẫn khác (hồ sơ tập nằm ở nhánh khác)')
+    a = ap.parse_args()
+    ep = rz.episode_dir(a.episode)
+    p = Path(a.out) if a.out else ep / REL
+    if a.check:
+        bad = problems(ep, p)
+        sys.exit('\n'.join(bad)) if bad else print('bản dịch tiếng Việt: ĐẠT')
+        return
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(render(ep, p.read_text(encoding='utf-8') if p.exists() else ''), encoding='utf-8')
+    print(f'{p}: {sum(len(i) for _, i in sections(ep))} câu; Opus điền dòng VI rồi --check')
+
+
+if __name__ == '__main__':
+    main()

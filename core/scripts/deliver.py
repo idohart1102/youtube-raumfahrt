@@ -5,11 +5,14 @@
   .venv/bin/python core/scripts/deliver.py published E001 --channel Raumzeugen --date 2026-12-20   # Sếp đăng xong: chuyển thư mục, ghi sổ
   .venv/bin/python core/scripts/deliver.py restore E001        # lấy lại nguyên liệu từ Drive + tải lại tư liệu (sửa sau khi đã dọn máy)
   .venv/bin/python core/scripts/deliver.py thumb E006 [--dry-run]   # giao thumbnail còn treo (vào kho khi chưa có điểm vidIQ)
+  .venv/bin/python core/scripts/deliver.py dich E006 [--dry-run]    # đưa/cập nhật riêng bản dịch tiếng Việt cho tập đã vào kho
 
 - Chỉ chạy khi qa/signoff.json có và sha khớp bản cuối, metadata, phụ đề, thumbnail hiện tại (chống giao bản chưa chốt).
 - Đích: rclone `<drive.remote>:<drive.kho>/<Mã> - <Tiêu đề chính>/` (config.yaml). Không tạo link công khai.
 - Tên video: `<Tiêu đề chính>.mp4`, giống tiêu đề (Sếp yêu cầu 2026-12-05): dấu ":" đổi thành " –", bỏ ký tự cấm \\ / * ? " < > |.
   Tên thật ghi vào cột Ghi chú của docs/kho.md.
+- Bản dịch tiếng Việt (Sếp chốt 2026-12-07, mọi tập): thiếu goi-dang/ban-dich-vi.md hoặc dịch chưa đủ/lệch bản gốc
+  (ban_dich.py --check) là chưa đủ kho, không giao. Tên trên kho: `<Tiêu đề chính> - ban dich tieng Viet.md`.
 - Sau khi giao: ghi đoạn tư liệu đã dùng vào docs/footage-used.tsv (máy lọc trùng cho tập sau), purge_at = giờ giao + 12 giờ.
 - Xóa media: mọi file mp4/mov/mp3/wav/png/jpg/webp + build/ + media/ của tập; giữ file chữ (md, yaml, json, srt) để còn sổ sách.
 - Thumbnail (luật tiêu đề/thumbnail v5.4, Sếp chốt 2026-12-06, thay v5.0): KHÔNG chờ Sếp chọn. Đã thumb-offer đúng 2 phương án
@@ -27,6 +30,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import ban_dich
 import rz
 import sigs
 
@@ -187,12 +191,16 @@ def deliver(a):
     ep = rz.episode_dir(a.episode)
     rz.guard(ep)
     check_signoff(ep)
+    bad_vi = ban_dich.problems(ep)
+    if bad_vi:
+        sys.exit('chưa đủ kho, bản dịch tiếng Việt: ' + '; '.join(bad_vi))
     sig_pending = (rz.load_json(ep / 'qa' / 'signoff.json') or {}).get('vidiq_pending')
     code, title = rz.code_of(ep), title_of(ep)
     dest = f"{D['remote']}:{D['kho']}/{code} - {title}"
     video = f'{title}.mp4'
     plan = [(ep / 'render' / 'final.mp4', video), (ep / 'goi-dang' / 'metadata.md', f'{code}_metadata.md'),
-            (ep / 'goi-dang' / 'de.srt', f'{code}_de.srt'), (ep / 'goi-dang' / 'chapters.txt', f'{code}_kapitel.txt')]
+            (ep / 'goi-dang' / 'de.srt', f'{code}_de.srt'), (ep / 'goi-dang' / 'chapters.txt', f'{code}_kapitel.txt'),
+            (ep / ban_dich.REL, title + ban_dich.SUFFIX)]
     thumbs = chosen_thumbs(ep)
     if thumbs is None:
         print('chưa trình đúng 2 phương án thumbnail (status.py thumb-offer): giao video và gói chữ, CHƯA giao thumbnail')
@@ -284,6 +292,27 @@ def deliver_thumb(a):
     print(f'đã giao thumbnail: {", ".join(t for _, t in plan)}')
 
 
+def deliver_dich(a):
+    """Đưa riêng bản dịch tiếng Việt vào thư mục của tập đã vào kho; không động file khác."""
+    ep = rz.episode_dir(a.episode)
+    dest = rz.status(ep).get('drive_link')
+    if not dest:
+        sys.exit('tập chưa giao kho: bản dịch đi cùng deliver.py <mã>')
+    bad_vi = ban_dich.problems(ep)
+    if bad_vi:
+        sys.exit('bản dịch tiếng Việt: ' + '; '.join(bad_vi))
+    src, name = ep / ban_dich.REL, title_of(ep) + ban_dich.SUFFIX
+    print(f'{"(thử) " if a.dry_run else ""}{ban_dich.REL} → {dest}/{name}')
+    if a.dry_run:
+        return
+    r = subprocess.run(['rclone', 'copyto', str(src), f'{dest}/{name}'], capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.exit(f'rclone lỗi: {r.stderr[-300:]}')
+    if (lsjson(dest) or {}).get(name) != src.stat().st_size:
+        sys.exit(f'dung lượng trên Drive không khớp: {name}')
+    rz.log(ep, f'giao bản dịch tiếng Việt → {dest}/{name}')
+
+
 def purge(a):
     for sp in sorted(rz.EPISODES.glob('E*/status.yaml')):
         ep = sp.parent
@@ -371,13 +400,16 @@ def main():
     if a.args[:1] == ['thumb'] and len(a.args) == 2:
         a.episode = a.args[1]
         return deliver_thumb(a)
+    if a.args[:1] == ['dich'] and len(a.args) == 2:
+        a.episode = a.args[1]
+        return deliver_dich(a)
     if a.args[:1] == ['published']:
         if not (len(a.args) == 2 and a.channel and a.date):
             sys.exit('published <mã> --channel <kênh> --date <YYYY-MM-DD>')
         a.episode = a.args[1]
         return published(a)
     if len(a.args) != 1:
-        sys.exit('deliver.py <mã> | thumb <mã> | --purge-due | published <mã> --channel ... --date ...')
+        sys.exit('deliver.py <mã> | thumb <mã> | dich <mã> | --purge-due | published <mã> --channel ... --date ...')
     a.episode = a.args[0]
     deliver(a)
 

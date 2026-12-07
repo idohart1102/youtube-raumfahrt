@@ -106,6 +106,7 @@ steps:
     - '{py}heavy.py'
   giao_kho:                 # 6d
     - '{py}deliver.py'
+    - '{py}ban_dich.py'
     - '{py}prune.py'
     - rclone lsf
     - rclone size

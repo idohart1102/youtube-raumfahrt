@@ -63,6 +63,7 @@
   - **Logo R 3 màu góc phải trên, đậm 80%** (Sếp đổi từ 85% ngày 2026-12-06), mọi tập từ E002 (Sếp chốt 2026-12-06): bật mặc định (`core/scripts/logo.py`, bộ áo `skins.ts` ô `logo`), tắt bằng `status.yaml logo: false`; hiện liên tục từ giây đầu tới giây cuối, không ẩn ở đâu (Sếp sửa 2026-12-06); E001 không logo, E002 bản kho theo luật cũ. Thumbnail không logo.
 - **Duyệt bản cuối**: Gemini 4 Neon High xem và nghe bản 480p cắt 3 đoạn, mỗi đoạn kèm toàn bộ kịch bản (`gemini_run.py --role qc-final`). Đây là người duyệt tiếng Đức duy nhất (không có người bản ngữ).
 - **Kho**:
+  - **Bản dịch tiếng Việt** (Sếp chốt 2026-12-07, mọi tập): mỗi thư mục tập trên kho có `<Tiêu đề chính> - ban dich tieng Viet.md` (tiêu đề, chữ 2 thumbnail, mô tả + chương + tag, lời đọc theo chương kèm mốc, tiếng gốc, chú thích và chữ trên hình; Đức trước, Việt ngay dưới). Opus dịch (`ban_dich.py`); thiếu file là chưa đủ kho, `deliver.py` không giao.
   - `deliver.py` đưa gói đăng lên Drive `Youtube/10 Raumfahrt (Raumzeugen)/Kho`, ghi `docs/kho.md`.
   - Media trên máy xóa sau 12 giờ (`deliver.py --purge-due`).
 - **Khi đăng** (người đăng làm, lúc lấy từ kho; skill `dang-tai`):
@@ -149,6 +150,7 @@
 - 2026-12-06: Sếp chốt (mọi tập đang làm và về sau): sàn tư liệu thật tính cả ảnh chụp / trang tài liệu gốc đúng sự kiện có chuyển động camera (`plan_lint`, `coverage`, `status.yaml real_ratio`; trường `edl.json archival`; sổ tay B.1, B.5 mục 8).
 - 2026-12-07: Sếp chốt phân vai model v5 (điều phối Neon Medium hoặc Sonnet 5.5 Medium; vai tạo ảnh AI 9router `gpt-image-2.6 sunburst`; mức effort theo hạng mục), áp từ E006 (`docs/pipeline.md` mục 12, `docs/decisions.md`).
 - 2026-12-07: Sếp chốt luật sa bàn / minh họa mới (thay giới hạn 9router 2026-12-06; từ E006 từ đầu, E005 chỉ cảnh còn đang làm/sửa): nền luôn 9router; chủ thể ảnh thật cắt nền → 3D NASA → 9router, kể cả vật có tên nếu có ảnh/bản vẽ ref trong prompt + soi "đúng chi tiết" ĐẠT (`craft-playbook.md` B.5 mục 3; `check_cutout.py lib-add --named --refs --review-ok`).
+- 2026-12-07: Sếp chốt: output mỗi tập có bản dịch tiếng Việt `.md` trong thư mục tập ở kho Drive (`ban_dich.py`, `deliver.py` chặn khi thiếu); E001-E004 đã bổ sung.
 - Đang chờ (chi tiết ở `docs/decisions.md`):
   - Thư viện nhạc (Chrome cần một tài khoản có kênh YouTube, kênh nào cũng được).
   - Banner; tên và bộ áo của kênh 2-3. Thư viện nhạc mở rộng (đang 9 bài). (Logo R chốt 2026-12-06, đã gắn vào video từ E002.)

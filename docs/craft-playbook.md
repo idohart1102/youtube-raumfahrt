@@ -568,6 +568,7 @@ Chạy script trên bản mô tả và danh sách tag, ghi kết quả vào nh�
     - Thumbnail (các phương án).
     - `metadata.md`: tiêu đề (2-3 phương án), mô tả có chỗ `[KANAL]`, hashtag, tag, chương.
     - Phụ đề `.srt` tiếng Đức.
+    - **Bản dịch tiếng Việt** `<Tiêu đề chính> - ban dich tieng Viet.md` (Sếp chốt 2026-12-07, mọi tập; skill `giao-kho` bước 0). Thiếu là chưa đủ kho.
     - Bảng nguồn và bằng chứng giấy phép.
     - Nhật ký tập, có bảng kiểm Điều 9 đã điền.
   - **Sổ kho** `docs/kho.md` (đưa lên GitHub): mỗi tập một dòng gồm mã, đề, nhóm độ dài, ngày xong, trạng thái (đang làm / trong kho / đã đăng: kênh, ngày / rút), bộ áo, link Drive. Mỗi video chỉ đăng trên một kênh, đúng bộ áo.
