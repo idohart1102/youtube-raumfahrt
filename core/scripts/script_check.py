@@ -162,9 +162,11 @@ def main():
     if grp in GROUPS:
         lo, hi = GROUPS[grp]
         if not (lo - 0.5 <= minutes <= hi + 0.5):
-            errs.append(f'độ dài ước {minutes:.1f} phút lệch nhóm {grp} (đo theo {wpm} chữ/phút)')
+            (warns if rz.probe(ep) else errs).append(f'độ dài ước {minutes:.1f} phút lệch nhóm {grp} (đo theo {wpm} chữ/phút)'
+                                                     + (' [tập thử E9xx: chỉ cảnh báo]' if rz.probe(ep) else ''))
     elif minutes < 15 or minutes > 30:
-        errs.append(f'độ dài ước {minutes:.1f} phút ngoài khung 15-30 phút (hiến pháp Điều 7)')
+        (warns if rz.probe(ep) else errs).append(f'độ dài ước {minutes:.1f} phút ngoài khung 15-30 phút (hiến pháp Điều 7)'
+                                                 + (' [tập thử E9xx: chỉ cảnh báo]' if rz.probe(ep) else ''))
     if len([c for c in sc['chapters'] if c['num'] > 0]) < 3:
         errs.append('ít hơn 3 chương [KAPITEL: …] (YouTube cần từ 3 chương)')
 

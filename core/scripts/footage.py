@@ -87,15 +87,38 @@ def cmd_probe(a):
     prune.auto(ep, 'tu-lieu')
 
 
-def fetch(url, out):
-    """Tải có User-Agent (sổ lỗi 32: Wikimedia Commons trả 403 với urllib mặc định)."""
-    req = urllib.request.Request(url, headers={'User-Agent': 'Raumzeugen-archive-fetch/1.0 (documentary research; python-urllib)'})
-    with urllib.request.urlopen(req, timeout=600) as r, open(out, 'wb') as f:
-        while True:
-            b = r.read(1 << 20)
-            if not b:
-                break
-            f.write(b)
+def fetch(url, out, tries=4, wait=20):
+    """Tải có User-Agent (sổ lỗi 32: Wikimedia Commons trả 403 với urllib mặc định). Audit trước E006 (chạy thử E990):
+    Commons trả 429 (quá nhiều yêu cầu) làm lệnh chết bằng traceback; tải dở thì file cụt nằm lại và lần sau bị coi là "đã có".
+    Nay: ghi vào <file>.part rồi mới đổi tên; 429/5xx thử lại tối đa `tries` lần, chờ theo Retry-After (hoặc 20, 40, 80 s);
+    hết lượt thì thoát với lỗi rõ."""
+    import time  # noqa: PLC0415
+    import urllib.error  # noqa: PLC0415
+    part = out.with_name(out.name + '.part')
+    for i in range(tries):
+        req = urllib.request.Request(url, headers={'User-Agent': 'Raumzeugen-archive-fetch/1.0 (documentary research; python-urllib)'})
+        try:
+            with urllib.request.urlopen(req, timeout=600) as r, open(part, 'wb') as f:
+                while True:
+                    b = r.read(1 << 20)
+                    if not b:
+                        break
+                    f.write(b)
+            part.replace(out)
+            return
+        except urllib.error.HTTPError as e:
+            part.unlink(missing_ok=True)
+            if e.code not in (429, 500, 502, 503, 504) or i == tries - 1:
+                sys.exit(f'tải lỗi HTTP {e.code} ({url}): {str(e.reason)[:160]}' + (' — máy chủ giới hạn tốc độ, thử lại sau' if e.code == 429 else ''))
+            ra = e.headers.get('Retry-After') if e.headers else None
+            sl = int(ra) if ra and ra.isdigit() else wait * 2 ** i
+            print(f'HTTP {e.code}, chờ {sl} s rồi thử lại ({i + 2}/{tries})', flush=True)
+            time.sleep(min(sl, 300))
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            part.unlink(missing_ok=True)
+            if i == tries - 1:
+                sys.exit(f'tải lỗi ({url}): {e}')
+            time.sleep(wait * 2 ** i)
 
 
 def cmd_preview(a):
@@ -131,7 +154,7 @@ def main():
     p.add_argument('--id', required=True)
     p.add_argument('--url', required=True)
     p.add_argument('--license', required=True)
-    p.add_argument('--credit', required=True, help='ghi công trên màn hình nguồn, vd NASA')
+    p.add_argument('--credit', required=True, help='ghi công (mô tả video, hồ sơ nội bộ; không in trên hình, luật cứng 14), vd NASA')
     p.add_argument('--archive', required=True, help='kho lưu trữ, vd NASA JSC / archive.org')
     p.add_argument('--year', type=int, required=True)
     p.add_argument('--title', required=True)

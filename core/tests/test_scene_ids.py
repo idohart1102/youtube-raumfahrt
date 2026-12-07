@@ -1,4 +1,4 @@
-"""Id cảnh ổn định và ngoại lệ ảnh ghép không bị chấm lại (sổ lỗi 74, 75).
+"""Id cảnh ổn định và ngoại lệ ảnh ghép không bị chấm lại (sổ lỗi 74, 75); cảnh đã bỏ khỏi edl không làm trang "cũ" (sổ lỗi 48).
 
   .venv/bin/python core/tests/test_scene_ids.py [<thư mục thử>]
 
@@ -216,6 +216,27 @@ run(cs, 'E908', '--stale')
 man = rz.load_json(ep / 'qa' / 'sheet' / 'manifest.json')
 newp = max(v['page'] for v in man.values())
 check('3e s004 đổi nội dung thì vào lại --stale (một mình)', sorted(k for k, v in man.items() if v['page'] == newp) == ['s004'])
+
+# (4) sổ lỗi 48 (E002): cảnh đã xóa khỏi edl.json vẫn nằm trong qa/sheet/manifest.json → gpt_review sheet báo "trang vẽ nội dung
+# cũ" dù vừa chạy --stale (cur.get(id) là None khác h0). Nay cảnh không còn trong kế hoạch bị bỏ khỏi stale/want.
+H4 = h0s()
+rz.save_json(ep / 'qa' / 'sheet_ok.json', {i: {'h0': h, 'by': 'x', 'page_sha': 'p'} for i, h in H4.items()})
+(ep / 'qa' / 'asset_override.md').unlink()
+write_edl(A_IDS[:5], change=('s004', 50.0))  # bỏ s006 (cảnh cuối), các cảnh khác giữ nguyên
+run(timeline, 'E908')
+prep()
+check('4 bỏ s006 khỏi edl: manifest ảnh ghép vẫn còn s006', 's006' in rz.load_json(ep / 'qa' / 'sheet' / 'manifest.json'))
+H5 = h0s()
+check('4a bỏ cảnh cuối: chỉ cảnh liền trước (s005, kéo dài tới cuối) đổi h0', sorted(i for i in H5 if H5[i] != H4.get(i)) == ['s005'])
+run(cs, 'E908', '--stale')  # như sổ lỗi 48: đã chạy --stale mà gpt_review vẫn báo trang cũ
+calls.clear()
+try:
+    gr.do_sheet(A, ep)
+    err48 = ''
+except SystemExit as e:
+    err48 = str(e)
+check('4b sau --stale, gpt_review sheet không báo "vẽ nội dung cũ" vì cảnh đã bỏ (s006), chỉ gửi s005 (sổ lỗi 48)',
+      'nội dung cũ' not in err48 and calls == [['s005']], err48 + str(calls))
 
 print(f'\n{len(OK)}/{len(OK) + len(BAD)} ĐẠT')
 sys.exit(1 if BAD else 0)

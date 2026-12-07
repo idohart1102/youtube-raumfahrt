@@ -160,6 +160,13 @@ def ep_num(ep: Path) -> int:
     return int(m.group(1)) if m else 0
 
 
+def probe(ep: Path) -> bool:
+    """Tập chạy thử bộ máy (audit trước E006): mã E9xx VÀ status.yaml `probe: true`. Chỉ nới các luật đo theo độ dài tập thật
+    (độ dài ước theo nhóm, độ dài video) thành cảnh báo, để chạy trọn luồng trên tập 1-3 phút; không nới luật nội dung, sàn, cổng.
+    Tập thật (E001-E899) không bao giờ là tập thử, kể cả khi ghi nhầm ô probe."""
+    return ep_num(ep) >= 900 and status(ep).get('probe') is True
+
+
 def v3(ep: Path) -> bool:
     """True nếu tập theo luồng v3 (research/pipeline-v3-proposal.md, docs/decisions.md 2026-12-06): tư liệu thật 75% cả tập và
     6 phút đầu, minh họa, sa bàn trước 2:00, không chữ nguồn trên hình, không màn hình QUELLEN. Tập E9xx (tập giả để thử) cũng theo v3."""
