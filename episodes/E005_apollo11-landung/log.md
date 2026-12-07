@@ -413,3 +413,4 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-07T07:32:39 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch10_20261207-072223/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch10_20261207-072223); bản gốc còn
 - 2026-12-07T07:32:39 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch10_20261207-072223/video.mp4 (12.5 MB): bản sao gửi người chấm (qc-chapter_ch10_20261207-072223); bản gốc còn
 - 2026-12-07T07:32:39 prune.py: đã dọn 40 file, giải phóng 0.22 GB
+- 2026-12-07T07:36:18 upgrade-core d1a50033fe9a → 7d23eb19fba8: MrBeast quyết 2026-12-07: frame-check sửa báo sai (sổ lỗi 84)

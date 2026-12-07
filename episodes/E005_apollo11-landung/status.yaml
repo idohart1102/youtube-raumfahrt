@@ -24,14 +24,14 @@ cost:
   tts_chars: 8666
   images: 0
   vidiq_calls: 10
-  gpt_calls: 21
+  gpt_calls: 24
   gemini_calls: 54
 drive_link: ''
 purge_at: ''
 channel: ''
 published: ''
-core_ver: d1a50033fe9a
-updated: '2026-12-07T07:36:09'
+core_ver: 7d23eb19fba8
+updated: '2026-12-07T07:44:37'
 est_minutes: 22.3
 title_approved: 'Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte'
 title_approved_by: Sếp, 2026-12-06, qua MrBeast (msg_ed61e5a8e620), episodes/E005_apollo11-landung/promise.md

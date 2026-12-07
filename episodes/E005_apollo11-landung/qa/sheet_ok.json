@@ -658,18 +658,18 @@
   "note": "Hai khung sau lặp lại địa hình có vệt tối kéo dài và đường mảnh đã thấy ở s121."
  },
  "s127": {
-  "h0": "1f9bf42c5343",
+  "h0": "2e49148d0e7e",
   "by": "gpt-6.2-sol",
-  "page_sha": "889d43c32d7b",
-  "ts": "2026-12-06T23:20:47",
-  "note": "Khung đầu khối tiếng gốc chỉ thấy góc nhìn qua cửa sổ mô-đun, thiếu hình người đang nói."
+  "page_sha": "0742e8572203",
+  "ts": "2026-12-07T07:37:03",
+  "note": "Các khung lấy mẫu trong đoạn tiếng gốc 1201 đều nhìn qua cửa sổ LM. Bảng cảnh chưa ghi lý do vắng người nói."
  },
  "s128": {
-  "h0": "0e293a627be2",
+  "h0": "9f484c6e71f8",
   "by": "gpt-6.2-sol",
-  "page_sha": "889d43c32d7b",
-  "ts": "2026-12-06T23:20:47",
-  "note": ""
+  "page_sha": "0742e8572203",
+  "ts": "2026-12-07T07:37:03",
+  "note": "Khung đầu s128 lặp bố cục cửa sổ LM nhìn xuống bề mặt Mặt Trăng ở khung cuối s127, khiến điểm cắt hơi giật."
  },
  "s130": {
   "h0": "53738c71d818",
@@ -1357,13 +1357,6 @@
   "ts": "2026-12-06T23:31:06",
   "note": ""
  },
- "s184": {
-  "h0": "ed7081001897",
-  "by": "gpt-6.2-sol",
-  "page_sha": "ecc1453194d5",
-  "ts": "2026-12-06T23:20:47",
-  "note": ""
- },
  "s185": {
   "h0": "5fe832a4d00c",
   "by": "gpt-6.2-sol",
@@ -1687,10 +1680,10 @@
   "note": "Cả ba khung lặp lại bố cục DSKY đã dùng, trong khi lời nói về khả năng yêu cầu dừng hoặc chờ."
  },
  "s279": {
-  "h0": "79097450886d",
+  "h0": "834d78aeb941",
   "by": "gpt-6.2-sol",
-  "page_sha": "3c39bf2455bf",
-  "ts": "2026-12-07T06:53:49",
+  "page_sha": "178a3dc9de5f",
+  "ts": "2026-12-07T07:43:33",
   "note": ""
  },
  "s274": {
@@ -1706,5 +1699,54 @@
   "page_sha": "76e2c3f6cfd0",
   "ts": "2026-12-07T06:59:16",
   "note": "Khung cuối hiện đúng mã 01202, nhưng mã hơi nhỏ so với toàn khung."
+ },
+ "s285": {
+  "h0": "0d572a607206",
+  "by": "gpt-6.2-sol",
+  "page_sha": "0742e8572203",
+  "ts": "2026-12-07T07:37:03",
+  "note": "Cả ba khung đều có mép cắt gắt ở tay áo bên trái ảnh, còn thân người bị ép sát mép phải."
+ },
+ "s280": {
+  "h0": "7d5c101cca81",
+  "by": "gpt-6.2-sol",
+  "page_sha": "0742e8572203",
+  "ts": "2026-12-07T07:37:03",
+  "note": "Ở hai khung sau, nhãn vàng nhỏ đè lên các hàng số, khó đọc khi lời lần lượt nêu độ cao, tốc độ hạ và tốc độ tiến."
+ },
+ "s281": {
+  "h0": "66feabb4c1eb",
+  "by": "gpt-6.2-sol",
+  "page_sha": "0742e8572203",
+  "ts": "2026-12-07T07:37:03",
+  "note": "Màn hình chính ở cả ba khung chỉ có nét viền, trong khi lời nhấn mạnh đội mặt đất theo dõi các con số."
+ },
+ "s282": {
+  "h0": "ae7ef55505ab",
+  "by": "gpt-6.2-sol",
+  "page_sha": "a5cca624f5fc",
+  "ts": "2026-12-07T07:37:03",
+  "note": "Cả ba khung đặt Charlie Duke sát mép phải. Khung cuối cắt mất một phần gương mặt."
+ },
+ "s283": {
+  "h0": "202998cd040f",
+  "by": "gpt-6.2-sol",
+  "page_sha": "a5cca624f5fc",
+  "ts": "2026-12-07T07:37:03",
+  "note": "Ngày mất 30/09/2026 ở khung cuối khớp lời và xác nhận của MIT. Cột năm sự kiện nội bộ vẫn ghi 1969. [MIT](https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007)"
+ },
+ "s287": {
+  "h0": "761567d9cef4",
+  "by": "gpt-6.2-sol",
+  "page_sha": "178a3dc9de5f",
+  "ts": "2026-12-07T07:43:33",
+  "note": "Khung đầu trong 60 giây mở màn có dòng ngày diễn tập gần như chìm vào nền."
+ },
+ "s288": {
+  "h0": "1ec14b0ae3c7",
+  "by": "gpt-6.2-sol",
+  "page_sha": "178a3dc9de5f",
+  "ts": "2026-12-07T07:43:33",
+  "note": ""
  }
 }

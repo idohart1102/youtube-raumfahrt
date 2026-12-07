@@ -219,17 +219,36 @@
    "speed": 0.5
   },
   {
-   "id": "s284",
+   "id": "s287",
    "at": "ch00_4",
    "year": 1969,
-   "kind": "still",
-   "img": "I12",
-   "motion": "in",
-   "anchor": {
-    "x": 0.5,
-    "y": 0.3
-   },
-   "stand_in": "Kontrollraum bei einer Simulation (Gene Kranz, 1965), nicht die Übung vom 5. Juli 1969"
+   "kind": "illus",
+   "illus_method": "a",
+   "illus_reason": "Buổi tập 05/07/1969 (F29); không có hình buổi tập",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "ÜBUNG · 5. JULI 1969",
+      "at": "ch00_4+0.20",
+      "size": 48,
+      "font": "sans",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   }
   },
   {
    "id": "s014",
@@ -3748,13 +3767,36 @@
    "illus_reason": "Charlie Duke (ảnh thật I17) tách lớp; không có phim Duke lúc nói vấp"
   },
   {
-   "id": "s286",
+   "id": "s288",
    "at": "ch07_11",
    "year": 1969,
-   "kind": "still",
-   "img": "I28",
-   "motion": "in",
-   "stand_in": "Armstrong in Eagle (Foto vom 21.07.1969), nicht im Moment der Landung"
+   "kind": "illus",
+   "illus_method": "a",
+   "illus_reason": "Nhịp tim Armstrong 150/phút lúc hạ cánh (F46); không có hình",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "PULS · 150 / MIN",
+      "at": "ch07_11+0.30",
+      "size": 72,
+      "font": "mono",
+      "color": "red",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    }
+   }
   },
   {
    "id": "s279",
