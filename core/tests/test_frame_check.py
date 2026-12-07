@@ -59,11 +59,61 @@ iss, _ = fc.pixel_issues([bright(), bright(), quarter()], 'doc')
 check('1 khung 3/4 đen sau chuyển động bị bắt', any('trống/đen' in x for x in iss), iss)
 iss, _ = fc.pixel_issues([bright(), bright(), bright()], 'doc')
 check('1b khung sáng đạt', not iss, iss)
-# (2) tối chủ đích từ đầu
-iss, _ = fc.pixel_issues([quarter(), quarter(), quarter()], 'sabaan')
-check('2 sa bàn thưa từ đầu không đen thêm: đạt', not iss, iss)
-iss, _ = fc.pixel_issues([np.zeros((fc.SH, fc.SW, 3), np.uint8)] * 3, 'illus')
-check('2b đen cả khung ở minh họa bị bắt', bool(iss))
+# (2) tối chủ đích; ca báo sai thật của E004 (sổ lỗi 84)
+def bg(): return np.full((fc.SH, fc.SW, 3), 6, np.uint8)
+def text_card(n):
+    """Thẻ chữ trên nền lưới tối: n ô lưới 16x9 có chữ sáng, còn lại là nền."""
+    f = bg()
+    for k in range(n):
+        r, c = divmod(k, 16)
+        f[r * 30 + 5:r * 30 + 25, c * 30 + 3:c * 30 + 27] = 200
+    return f
+card = {'kind': 'illus', 'illus': {'method': 'a', 'items': [{'tag': 'text', 'x': 100, 'y': 100, 'text': 'x'}]}}
+iss, _ = fc.pixel_issues([bg(), text_card(12), text_card(13)], 'illus', card)
+check('2 thẻ chữ/sơ đồ nền tối (khung đầu trống 100%, chữ vài % khung): đạt', not iss, iss)
+iss, _ = fc.pixel_issues([bg(), text_card(4), text_card(4)], 'illus', card)
+check('2a thẻ chữ rất thưa (97% trống) cả cảnh: đạt', not iss, iss)
+iss, _ = fc.pixel_issues([bg(), text_card(12), bg()], 'illus', card)
+check('2b nội dung bị đẩy ra, cuối chỉ còn nền, cảnh khai có phần tử: bị bắt', bool(iss))
+iss, _ = fc.pixel_issues([bg()] * 3, 'illus', card)
+check('2c minh họa chỉ nền cả cảnh dù khai phần tử: bị bắt', bool(iss))
+space = np.zeros((fc.SH, fc.SW, 3), np.uint8)
+space[100:150, 150:300] = 180  # ảnh thật Earthrise: phần lớn không gian đen
+iss, _ = fc.pixel_issues([space, space, space], 'still', {'kind': 'still'})
+check('2d ảnh thật vốn tối (Earthrise, ~93% đen): đạt', not iss, iss)
+dark_push = [space, space, np.zeros_like(space)]
+iss, _ = fc.pixel_issues(dark_push, 'still', {'kind': 'still'})
+check('2e ảnh thật vốn tối nhưng chuyển động đẩy hẳn ra ngoài (cuối đen): bị bắt', bool(iss))
+doc0 = bright()
+doc0[:, :fc.SW * 3 // 8] = 0
+doc0[:, fc.SW * 5 // 8:] = 0
+iss, _ = fc.pixel_issues([doc0, bright(), bright()], 'doc', {'kind': 'doc'})
+check('2f doc mở bằng cả trang (hai dải đen) rồi đẩy vào: đạt', not iss, iss)
+iss, _ = fc.pixel_issues([bright(), bright(), quarter()], 'illus', card)
+check('2g ca 3/4 đen vẫn bị bắt ở minh họa', bool(iss))
+
+# (2h) file render thật của E004 (chỉ đọc; bỏ qua nếu máy không có)
+E4 = Path(os.environ.get('RZ_E004', '/Users/admin/orca/workspaces/8. niche Raumfahrt/tuna/episodes/E004_skylab4-weihnachten'))
+ch = E4 / 'build' / 'chunks'
+if (E4 / 'build' / 'episode.json').exists() and ch.exists():
+    epi4 = rz.load_json(E4 / 'build' / 'episode.json')
+    sc4 = {s['id']: s for s in epi4['scenes']}
+    bad, n = [], 0
+    for sid in ('s043', 's334', 's056', 's094', 's102', 's070', 's248', 's084', 's129', 's254', 's149', 's154', 's179', 's193', 's197',
+                's200', 's259', 's208', 's277', 's101', 's015', 's289', 's295', 's296', 's209'):
+        fs = sorted(ch.glob(f'{sid}__final_*.mp4'))
+        if not fs or sid not in sc4:
+            continue
+        s = sc4[sid]
+        nf = round((s['end'] - s['start']) * 30)
+        fr = fc.grab_frames(fs[-1], nf)
+        n += 1
+        iss, _ = fc.pixel_issues(fr, s['kind'], s)
+        if iss:
+            bad.append((sid, iss))
+    check(f'2h {n} cảnh E004 từng bị báo sai (thẻ chữ illus, Earthrise s101, doc mở cả trang): đều đạt', not bad, bad)
+else:
+    print('BỎ QUA 2h (không có file render E004)')
 
 # (3) minh họa: Trái Đất
 def illus(cam, x=0.5, y=0.5, w=0.5):

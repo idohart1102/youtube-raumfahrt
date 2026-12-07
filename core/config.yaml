@@ -181,7 +181,7 @@ frame_check:     # cổng soi khung render cảnh có chuyển động (sổ l�
   empty_luma: 14   # ô lưới 16x9 có độ sáng trung bình dưới mức này là ô trống/đen
   empty_jump: 0.25 # khung giữa/cuối trống hơn khung đầu quá mức này (và trống > empty_min) là lỗi
   empty_min: 0.5
-  empty_all: 0.92  # sa bàn/minh họa/ảnh: trống quá mức này là gần như đen cả khung
+  bg_pure: 0.985   # sa bàn/minh họa: khung giữa/cuối trống từ mức này (chỉ còn nền) dù cảnh khai có phần tử là lỗi
   cut_max: 0.10    # chủ thể bị cắt mép khung quá phần diện tích này (so với khung đầu)
   safe_x: [0.10, 0.90]
   safe_y: [0.08, 0.92]

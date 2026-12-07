@@ -11,9 +11,10 @@ cảnh đã render (build/chunks/<id>__final_<băm>.mp4, không đổi băm rend
 Cảnh được kiểm (`needs_check`): sa bàn, minh họa, doc có focus, ảnh tĩnh có motion (mặc định in), clip có push, cảnh có unify.
 Clip đứng yên, ảnh motion none, màn đen: bỏ qua (đạt, không tốn kiểm).
 Kiểm tự động (ngưỡng ở core/config.yaml khối frame_check):
- 1. Vùng đen/trống: lưới 16x9, ô có độ sáng trung bình < empty_luma là ô trống. Khung giữa/cuối trống hơn khung đầu quá empty_jump
-    và trống > empty_min (đẩy trang lệch làm trống khung), hoặc cảnh tổng hợp/ảnh tĩnh trống > empty_all (gần như đen cả khung).
-    Khung đầu đã thưa từ đầu (sa bàn nền tối chủ đích) thì không trượt nếu không đen thêm.
+ 1. Vùng đen/trống: lưới 16x9, ô có độ sáng trung bình < empty_luma là ô trống. Đo theo THAY ĐỔI so với chính cảnh (khung ít trống
+    nhất TRƯỚC khung đang xét là tham chiếu; khung đầu không bị báo vì doc mở bằng cả trang rồi đẩy vào): khung trống hơn tham chiếu quá empty_jump và > empty_min là lỗi (đẩy trang lệch làm trống khung).
+    Không đo theo tỷ lệ tối tuyệt đối: thẻ chữ/sơ đồ nền lưới tối và ảnh thật vốn tối (không gian) không bị báo. Sa bàn/minh họa
+    khung đầu trống do phần tử hiện dần không bị báo; chỉ còn đúng nền (>= bg_pure) ở khung giữa/cuối dù cảnh khai có phần tử là lỗi.
  2. Chủ thể (lớp PNG `layers` lớn nhất của minh họa; vật lớn nhất của sa bàn): tính hộp alpha thật của PNG, chiếu qua camera
     (Illus: translate + scale quanh 50% 60%; parallax lớp) tại khung đầu/giữa/cuối. Trượt khi hộp alpha bị cắt mép khung quá
     cut_max diện tích (mà khung đầu không bị cắt sẵn: chủ ý cắt thì cho qua), hoặc tâm chủ thể ra ngoài vùng an toàn, hoặc tâm trôi
@@ -40,7 +41,7 @@ K = rz.CFG.get('frame_check') or {}
 EMPTY_LUMA = float(K.get('empty_luma', 14))
 EMPTY_JUMP = float(K.get('empty_jump', 0.25))
 EMPTY_MIN = float(K.get('empty_min', 0.5))
-EMPTY_ALL = float(K.get('empty_all', 0.92))
+BG_PURE = float(K.get('bg_pure', 0.985))
 CUT_MAX = float(K.get('cut_max', 0.10))
 SAFE_X = tuple(K.get('safe_x', (0.10, 0.90)))
 SAFE_Y = tuple(K.get('safe_y', (0.08, 0.92)))
@@ -94,17 +95,39 @@ def empty_ratio(img: np.ndarray) -> float:
     return float((cells < EMPTY_LUMA).mean())
 
 
-def pixel_issues(frames: list[np.ndarray], kind: str) -> tuple[list[str], dict]:
+def has_content(s: dict) -> bool:
+    """Cảnh tổng hợp khai báo phần tử/lớp/vật hiện ra (nên khung cuối không thể chỉ còn nền)."""
+    if s.get('kind') == 'illus':
+        il = s.get('illus') or {}
+        return bool(il.get('items') or il.get('layers') or il.get('under'))
+    if s.get('kind') == 'sabaan':
+        return bool((s.get('sabaan') or {}).get('items'))
+    return False
+
+
+def pixel_issues(frames: list[np.ndarray], kind: str, scene: dict | None = None) -> tuple[list[str], dict]:
+    """Đen/trống tính theo THAY ĐỔI so với chính cảnh: khung tham chiếu = khung ít trống nhất TRƯỚC khung đang xét (khung đầu không bị báo: doc mở bằng cả trang rồi đẩy vào). Khung giữa/cuối
+    trống hơn tham chiếu quá empty_jump (và > empty_min) là chuyển động đẩy nội dung ra ngoài. Không đo theo tỷ lệ tối tuyệt đối:
+    thẻ chữ/sơ đồ nền lưới tối (chữ chiếm vài % khung) và ảnh thật vốn tối (không gian) không bị báo. Khung đầu của sa bàn/minh họa
+    (phần tử hiện từ 0,2-1,2 s) làm tham chiếu thì chỉ thấp hơn nền; khung giữa/cuối của sa bàn/minh họa chỉ còn đúng nền bộ áo
+    (trống >= bg_pure) trong khi cảnh khai có phần tử là lỗi (nội dung bị đẩy hẳn ra ngoài khung)."""
     er = [empty_ratio(f) for f in frames]
-    names = ['đầu', 'giữa', 'cuối'][:len(frames)] if len(frames) <= 3 else [str(i) for i in range(len(frames))]
+    names = ['đầu', 'giữa', 'cuối'] if len(frames) == 3 else [str(i) for i in range(len(frames))]
+    scene = scene or {}
+    synthetic = kind in ('sabaan', 'illus')
     issues = []
-    for i in range(1, len(er)):
-        if er[i] > EMPTY_MIN and er[i] - er[0] > EMPTY_JUMP:
-            issues.append(f'khung {names[i]} trống/đen {er[i]:.0%} (khung đầu {er[0]:.0%}): chuyển động đẩy nội dung ra ngoài khung')
-    if kind in ('sabaan', 'illus', 'doc', 'still', 'ai'):
-        for i, e in enumerate(er):
-            if e > EMPTY_ALL and not any('trống/đen' in x for x in issues):
-                issues.append(f'khung {names[i]} gần như đen cả khung ({e:.0%})')
+    for i in range(1, len(er)):  # khung đầu không bao giờ bị báo: không có gì trước nó để so (doc bắt đầu từ cả trang rồi mới đẩy vào)
+        ref = min(er[:i])
+        if er[i] > EMPTY_MIN and er[i] - ref > EMPTY_JUMP:
+            issues.append(f'khung {names[i]} trống/đen {er[i]:.0%} (khung tốt hơn trước đó của cảnh {ref:.0%}): chuyển động đẩy nội dung ra ngoài khung')
+    if not synthetic and not any('trống/đen' in x for x in issues):  # tư liệu thật: ảnh vốn tối thì được, nhưng khung ĐEN HẲN sau khung có hình là đẩy ra ngoài ảnh
+        blk = [i for i in range(1, len(er)) if er[i] >= 0.999 and min(er[:i]) < 0.99]
+        if blk:
+            issues.append(f'khung {names[blk[0]]} đen hẳn sau khung có hình ở đầu cảnh: chuyển động đẩy ra ngoài ảnh')
+    if synthetic and has_content(scene) and len(er) > 1:
+        pure = [i for i in range(1, len(er)) if er[i] >= BG_PURE]
+        if pure and not any('trống/đen' in x for x in issues):
+            issues.append(f'khung {names[pure[0]]} chỉ còn nền ({er[pure[0]]:.0%}) dù cảnh khai có phần tử: nội dung bị đẩy ra ngoài khung')
     return issues, {'empty': [round(e, 3) for e in er]}
 
 
@@ -272,7 +295,7 @@ def grab_frames(chunk: Path, nf: int) -> list[np.ndarray]:
 
 
 def analyze_scene(s: dict, frames: list[np.ndarray], pub: Path) -> dict:
-    issues, met = pixel_issues(frames, s.get('kind', ''))
+    issues, met = pixel_issues(frames, s.get('kind', ''), s)
     gi, gm = geom_issues(s, pub)
     return {'issues': issues + gi, 'metrics': {**met, **gm}}
 
