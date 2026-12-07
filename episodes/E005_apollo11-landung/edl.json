@@ -368,8 +368,8 @@
      },
      {
       "tag": "text",
-      "x": 140,
-      "y": 120,
+      "x": 320,
+      "y": 200,
       "text": "PDI",
       "at": "ch00_5:zwölf",
       "size": 26,
@@ -401,7 +401,7 @@
      },
      {
       "tag": "text",
-      "x": 120,
+      "x": 260,
       "y": 910,
       "text": "TREIBSTOFF",
       "at": "ch00_5:Tankanzeige",
@@ -412,7 +412,7 @@
      },
      {
       "tag": "rect",
-      "x": 120,
+      "x": 260,
       "y": 930,
       "w": 360,
       "h": 26,
@@ -422,7 +422,7 @@
      },
      {
       "tag": "rect",
-      "x": 122,
+      "x": 262,
       "y": 932,
       "w": 28,
       "h": 22,
@@ -1450,23 +1450,23 @@
    "stand_in": "Mission Control der Apollo-Ära (NASA-Film), nicht der Moment selbst"
   },
   {
-   "id": "s258",
+   "id": "s292",
    "at": "ch03_1+15.00",
    "year": 1969,
    "kind": "illus",
+   "illus_method": "b",
+   "illus_reason": "Garman (ảnh thật I08, tách nền) được nhắc tên: giúp đội huấn luyện nghĩ ra lỗi máy tính; thay thẻ chữ trùng lời (QC ch03 lượt 2)",
    "illus": {
-    "method": "a",
-    "items": [
+    "method": "b",
+    "items": [],
+    "layers": [
      {
-      "tag": "text",
-      "x": 960,
-      "y": 540,
-      "text": "EINGEBAUTE FEHLER",
-      "at": "ch03_1:Fehler",
-      "size": 56,
-      "font": "sans",
-      "color": "white",
-      "anchor": "middle"
+      "img": "cut-garman",
+      "x": 0.5,
+      "y": 0.55,
+      "w": 0.34,
+      "depth": 0,
+      "h": 1.0206
      }
     ],
     "camera": {
@@ -1474,12 +1474,11 @@
       "s": 1.0
      },
      "to": {
-      "s": 1.06
+      "s": 1.07,
+      "x": -30
      }
     }
-   },
-   "illus_method": "a",
-   "illus_reason": "Nhóm huấn luyện cài lỗi vào buổi tập (F29); không có hình"
+   }
   },
   {
    "at": "ch03_2",
@@ -1511,11 +1510,11 @@
    "illus_method": "a",
    "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): sơ đồ buổi mô phỏng: bàn SimSup (Koos) cài lỗi máy tính vào buồng mô phỏng LM",
    "year": 1969,
-   "id": "s071"
+   "id": "s293"
   },
   {
    "id": "s072",
-   "at": "ch03_2+10.00",
+   "at": "ch03_2+4.00",
    "year": 1969,
    "kind": "still",
    "img": "I22",
@@ -1560,6 +1559,17 @@
       "font": "sans",
       "color": "red",
       "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 700,
+      "text": "ALARM HARMLOS",
+      "at": "ch03_4:harmlos",
+      "size": 40,
+      "font": "mono",
+      "color": "ice",
+      "anchor": "middle"
      }
     ],
     "camera": {
@@ -1575,68 +1585,12 @@
    "illus_reason": "Lệnh hủy trong buổi tập 05/07/1969 (F29); không có hình buổi tập"
   },
   {
-   "id": "s259",
-   "at": "ch03_4",
-   "year": 1969,
-   "kind": "illus",
-   "illus": {
-    "method": "a",
-    "items": [
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 540,
-      "text": "ALARM: HARMLOS",
-      "at": "ch03_4+0.30",
-      "size": 64,
-      "font": "sans",
-      "color": "ice",
-      "anchor": "middle"
-     }
-    ],
-    "camera": {
-     "from": {
-      "s": 1.0
-     },
-     "to": {
-      "s": 1.06
-     }
-    }
-   },
-   "illus_method": "a",
-   "illus_reason": "Lệnh hủy trong buổi tập là không cần thiết (F29); không có hình"
-  },
-  {
-   "id": "s266",
+   "id": "s295",
    "at": "ch03_5",
    "year": 1969,
-   "kind": "illus",
-   "illus_method": "a",
-   "illus_reason": "Buổi rút kinh nghiệm sau buổi tập (F29); không có hình",
-   "illus": {
-    "method": "a",
-    "items": [
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 540,
-      "text": "NACHBESPRECHUNG",
-      "at": "ch03_5+0.30",
-      "size": 56,
-      "font": "sans",
-      "color": "white",
-      "anchor": "middle"
-     }
-    ],
-    "camera": {
-     "from": {
-      "s": 1.0
-     },
-     "to": {
-      "s": 1.06
-     }
-    }
-   }
+   "kind": "still",
+   "img": "I14",
+   "motion": "in"
   },
   {
    "id": "s078",
@@ -1674,33 +1628,17 @@
    "in": 37.15
   },
   {
-   "id": "s267",
+   "id": "s296",
    "at": "ch03_7+5.00",
-   "year": 1969,
-   "kind": "illus",
-   "illus_method": "b",
-   "illus_reason": "Gene Kranz (ảnh thật I12 1965) tách nền, không gán ảnh cho khoảnh khắc 1969",
-   "illus": {
-    "method": "b",
-    "items": [],
-    "layers": [
-     {
-      "img": "cut-kranz",
-      "x": 0.6,
-      "y": 0.5,
-      "w": 0.28,
-      "depth": 0
-     }
-    ],
-    "camera": {
-     "from": {
-      "s": 1.0
-     },
-     "to": {
-      "s": 1.08
-     }
-    }
-   }
+   "year": 1965,
+   "kind": "still",
+   "img": "I12",
+   "motion": "in",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.4
+   },
+   "stand_in": "Gene Kranz an Konsole 1965 (I12): đúng người, khác năm; lời không nói đây là lúc 1969"
   },
   {
    "id": "s084",
