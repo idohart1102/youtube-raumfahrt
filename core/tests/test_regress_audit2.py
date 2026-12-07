@@ -323,6 +323,70 @@ def run(scr):
         sp.run(['pkill', '-f', tag])
     case('E990 SIGTERM tiến trình Python nhập rz → tiến trình con bị kill theo (không mồ côi)', not left, left)
 
+    # MrBeast quyết 2026-12-08 (audit mục 6.1, Sếp chốt 2026-12-07): mã kỹ thuật trong tiêu đề / chữ thumbnail kèm chữ giải thích
+    bc = {t: sigs.bare_codes(t) for t in ('1202', '1202?', 'DER 1202', 'MONDLANDUNG: ALARM 1202', 'ALARM 1202 (báo động 1202)', 'AS-506?',
+                                          'Challenger STS-51-L', '1.450 KM ZU SEHEN', '400 km', '1969',
+                                          'Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte', 'CO2 IM TANK',
+                                          'Das wichtigste Teleskop der Welt war blind – wegen 2 Mikrometern')}
+    want = {'1202': ['1202'], '1202?': ['1202'], 'DER 1202': ['1202'], 'AS-506?': ['AS-506']}
+    case('tiêu đề/chữ thumbnail: mã/số kỹ thuật đứng một mình bị bắt; có từ giải thích, đơn vị, năm, tiêu đề E001-E005 thì qua',
+         all(bc[t] == want.get(t, []) for t in bc), str(bc))
+    import meta_check as MC  # noqa: PLC0415
+    import inspect as _i2  # noqa: PLC0415
+    case('meta_check và status.thumb-offer gọi bare_codes, chặn từ CODE_TEXT_FROM (E006)',
+         'sigs.bare_codes(title)' in _i2.getsource(MC.main) and 'sigs.bare_codes(t)' in _i2.getsource(status.cmd_thumb_offer)
+         and sigs.CODE_TEXT_FROM == 6, '')
+    ct = sp.run([sys.executable, str(Path(__file__).resolve().parents[2] / '.agents/skills/dong-goi/scripts/check_title.py'),
+                 'Apollo 11: Warum der Alarm 1202 fast alles beendet hätte', '--anchor', 'Apollo 11', '--thumb', '1202?', '--topic', '1202'],
+                capture_output=True, text=True)
+    case('check_title.py: chữ thumbnail "1202?" bị LỖI, tiêu đề có „Alarm 1202“ thì không', ct.returncode == 1
+         and "'1202' đứng một mình trên thumbnail" in ct.stdout and 'trong tiêu đề' not in ct.stdout, ct.stdout)
+
+    # mục 8: số vẽ trên minh họa: lối khai num_ok, dấu nghìn, mốc giờ cắt ngắn
+    facts = '| F01 | 20:17:40 UTC, 20. Juli 1969 | x |\n| F02 | Abstand 400 000 km | y |'
+    epn = {'scenes': [{'id': 's001', 'illus': {'items': [{'tag': 'text', 'text': '400.000 km'}, {'tag': 'text', 'text': '20:17'},
+                                                         {'tag': 'text', 'text': 'Maßstab 1:1', 'num_ok': 'tỉ lệ bản vẽ, không phải dữ kiện'},
+                                                         {'tag': 'text', 'text': 'T-10', 'num_ok': 'ngắn'}]}}]}
+    E2, W2 = [], []
+    PL.drawn_text_facts(epn, facts, E2, W2, True)
+    case('minh họa: 400.000 = 400 000, 20:17 khớp 20:17:40, num_ok có lý do thì chỉ cảnh báo; num_ok quá ngắn vẫn chặn',
+         len(E2) == 1 and 'T-10' in E2[0] and len(W2) == 1 and '1:1' in W2[0], f'{E2} {W2}')
+
+    # mục 8: mix_audio bị kill thì dừng ffmpeg con và xóa file dở
+    import mix_audio as MX  # noqa: PLC0415
+    killed = []
+
+    class FakeP:
+        def __init__(self, cmd):
+            Path(cmd[-1]).write_bytes(b'x')
+            self.n = 0
+
+        def poll(self):
+            return None
+
+        def wait(self):
+            self.n += 1
+            if self.n == 1:
+                raise SystemExit(143)
+            return -9
+
+        def kill(self):
+            killed.append(1)
+    real_popen = MX.subprocess.Popen
+    MX.subprocess.Popen = FakeP
+    wav = scr / 'mx_out.wav'
+    try:
+        MX.ff_guarded(['-f', 'lavfi', '-i', 'anullsrc'], wav, 5)
+        got = 'không thoát'
+    except SystemExit:
+        got = 'thoát'
+    finally:
+        MX.subprocess.Popen = real_popen
+    case('mix_audio: SIGTERM lúc chờ ffmpeg → kill ffmpeg con, xóa file dở, rồi thoát', got == 'thoát' and killed and not wav.exists(),
+         f'{got} {killed} {wav.exists()}')
+    case('ngưỡng hai mảnh cùng cú máy ở config (v3.same_shot_dhash), plan_lint đọc config',
+         rz.CFG['v3'].get('same_shot_dhash') == 32 and "rz.CFG['v3'].get('same_shot_dhash'" in _i2.getsource(PL.main), '')
+
     # chạy thử E990: giọng đọc đúng mà máy so giọng chặn (đoạn 10 từ: "Zwanzigster" ↔ "20.", "Eagle" ↔ "Igel" đã thử tên đạt)
     import voice
     nw = {w: voice.num_word(w) for w in ('zwanzigster', 'erste', 'dritten', 'einundzwanzig', 'zehnte', 'beste', 'gute', 'leiste')}

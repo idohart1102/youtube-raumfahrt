@@ -333,6 +333,15 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
 - Phương án A+B, trần 4 lớp chữ mỗi phút (thẻ thông tin + chú thích hình khó hiểu; thanh dòng thời gian chương không tính), CÓ thẻ trong 8 giây đầu. Ba loại thẻ: nhân vật (tên · vai trò, tuổi lúc đó), mốc (ngày · giờ · nơi, mỗi mốc then chốt 1 lần, thay luật "nhãn thời gian/địa điểm chỉ lần đầu"), tàu/thiết bị (tên · 1 con số). Cảnh quan trọng được có thẻ khi mang thông tin mới; mỗi chương có thanh dòng thời gian chạy. Thẻ ≤ 10 chữ, góc dưới trái, 3-4 s, cùng kiểu chữ chú thích; không nguồn/loại hình/AI; không đè phụ đề tiếng gốc, không thẻ nhân vật khi phụ đề hiện tên người nói; tên/ngày/số qua cổng kiểm sự thật; bản dịch tiếng Việt có phần thẻ; logo R không đổi.
 - Ghi: `docs/card-rules.md` mục 7 (6.4, 6.7 thêm chú thích chuyển tiếp), `AGENTS.md` luật cứng 4, `core/config.yaml infocards`, `plan_lint.infocard_checks`, `timeline.py` (`infocard`, `chapter_bars`), bộ dựng `cards6` (`DocCaption`, `ChapterBar`), `gemini_run.infocard_block`, `ban_dich.py`, test `core/tests/test_infocards.py`. Cách hiểu máy đang dùng ở các chỗ luật chưa nói rõ: ghi trong `research/audit-truoc-e006.md` (danh sách chờ Sếp xác nhận).
 
+### 2026-12-08: các mục của audit trước E006 (MrBeast quyết, `research/audit-truoc-e006.md` mục 6 và 8)
+- **Mã kỹ thuật kèm chữ giải thích** (Sếp chốt 2026-12-07): mã/thuật ngữ kỹ thuật khó hiểu trong **tiêu đề và chữ thumbnail** phải kèm chữ giải thích („Alarm 1202“, không để „1202“ trơ một mình); lời đọc không thuộc luật này. Ghi `title-thumbnail-rules.md` v5.6 mục 2.1 điểm 6b, 3.1 điểm 3b; máy `sigs.bare_codes` (`meta_check.py`, `status.py thumb-offer`, `check_title.py`), chặn từ E006.
+- **Sửa thumbnail sau đăng** (v5.5): chưa làm máy chặn; người sửa ghi tay vào `log.md` của tập ngày đổi và vòng thứ mấy.
+- **Hai luật siết từ E006** được xác nhận: thẻ lớn chép lại lời đọc và tên chương vắt qua điểm cắt là lỗi chặn từ E006; E001-E005 giữ cảnh báo.
+- **Xoay vòng đóng gói theo thứ tự chốt tiêu đề** như luật: sổ đóng gói có cột "Ngày chốt tiêu đề" (E001-E005 điền lại từ `status.yaml`/ngày ghi sổ); `sigs.pack_order` xếp theo cột đó, cùng ngày theo mã tập; thiếu ngày thì so theo mã tập và cảnh báo.
+- **Số vẽ trên minh họa**: thêm lối khai `num_ok: "<lý do>"` trên phần tử minh họa/sa bàn cho tỉ lệ, đếm ngược, vạch thang đo; máy chuẩn hóa dấu nghìn và mốc giờ cắt ngắn trước khi so `facts.md`.
+- `mix_audio` dọn tiến trình con khi bị kill. Ngưỡng bắt hai mảnh cùng cú máy (`look_alike`) đưa ra `config.yaml`; cảnh tối (không băm được) để E006 đo.
+- Luật thẻ thông tin (mục 6.3) và xung đột vidIQ / „khác hướng“ của thumbnail (mục 6.7) đang trình Sếp; chưa đổi gì.
+
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library (bộ đầu đã tải bằng tài khoản Sếp 2026-12-05; mở rộng vẫn cần tài khoản này).
 - Banner làm lại (logo đã chốt 2026-12-06, avatar mới chờ Sếp thay trên YouTube Studio); tên các kênh 2-3 và bộ áo của chúng.

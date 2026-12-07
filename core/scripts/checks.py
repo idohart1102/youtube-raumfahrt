@@ -285,7 +285,7 @@ def _dist(x: int, y: int, bits: int | None) -> float:
 
 
 def look_alike(ha, hb, thr: int = 32) -> bool:
-    """Hai cảnh trông giống nhau: trung vị khoảng cách dHash từ mỗi khung của a tới khung gần nhất của b ≤ thr (không cần cùng độ
+    """Hai cảnh trông giống nhau: trung vị khoảng cách dHash từ mỗi khung của a tới khung gần nhất của b ≤ thr (config v3.same_shot_dhash; không cần cùng độ
     lệch thời gian như copies). Chạy thử E990: hai mảnh cùng cú máy đứng yên 20; các mảnh phim hạ cánh qua cửa sổ ≥ 53."""
     xa = [x for x in (ha or []) if x is not None]
     xb = [x for x in (hb or []) if x is not None]

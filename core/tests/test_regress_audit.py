@@ -320,6 +320,29 @@ check('ROT5 bộ áo khác tính riêng (E008 kanal2 K4 không đụng E007 raum
 r9 = sigs.pack_rotation(mk('E009'), rows=rows)
 check('ROT6 tập chưa ghi sổ đóng gói: LỖI (phải ghi trước qc-promise)', any('chưa có dòng' in e for e in r9), str(r9))
 check('ROT7 tập trước E006 không kiểm (E005 giữ nguyên)', sigs.pack_rotation(mk('E005'), rows=rows) == [])
+# MrBeast quyết 2026-12-08 (audit mục 6.6): xoay vòng theo thứ tự chốt tiêu đề (cột ngày chốt), thiếu ngày thì theo mã tập + cảnh báo
+REG2 = """| Mã tập | Bộ áo | Khuôn | Bố cục | Có dấu \\| | Tiêu đề | Ngày chốt tiêu đề | Ngày đăng | CTR 48 giờ |
+|---|---|---|---|---|---|---|---|---|
+| E004 | raumzeugen | K1 | C | không | x | 2026-12-06 |  |  |
+| E005 | raumzeugen | K2 | A | không | x | 2026-12-06 |  |  |
+| E006 | raumzeugen | K5 | B | không | x | 2026-12-10 |  |  |
+| E007 | raumzeugen | K6 | A | không | x | 2026-12-09 |  |  |
+| E008 | raumzeugen | K7 | C | không | x | 2026-12-11 | 2026-12-20 |  |
+| E009 | raumzeugen | K8 | B | không | x |  |  |  |
+"""
+rows2 = sigs._pack_rows(REG2)
+check('ROT9 sổ đọc theo tên cột: ngày chốt, ngày đăng không lẫn cột',
+      rows2['E006']['chot'] == '2026-12-10' and rows2['E009']['chot'] == '' and rows2['E008']['posted'] and not rows2['E007']['posted'], str(rows2))
+o6 = [r['code'] for r in sigs.pack_order(rows2, 'E006', 'raumzeugen', [])]
+o7 = [r['code'] for r in sigs.pack_order(rows2, 'E007', 'raumzeugen', [])]
+check('ROT10 E007 chốt tiêu đề trước E006 → E006 so với E007 (tập ngay trước), E007 không so với E006',
+      o6 == ['E004', 'E005', 'E007'] and o7 == ['E004', 'E005'], f'{o6} {o7}')
+w = []
+r6b = sigs.pack_rotation(mk('E006'), bocuc={'A'}, rows=rows2, warns=w)
+check('ROT11 biến thể A của E006 trùng E007 (chốt trước) bị chặn; đủ ngày thì không cảnh báo', any('E007' in e for e in r6b) and not w, f'{r6b} {w}')
+w9 = []
+sigs.pack_rotation(mk('E009'), rows=rows2, warns=w9)
+check('ROT12 thiếu ngày chốt: so theo mã tập + cảnh báo', w9 and 'E009' in w9[0], str(w9))
 gr = src('gemini_run')
 check('ROT8 gemini_run qc-promise và status signoff/thumb-offer gọi pack_rotation',
       "gate == 'promise'" in gr and 'pack_rotation(ep)' in gr and src('status').count('pack_rotation(') >= 2)

@@ -327,6 +327,10 @@ def cmd_thumb_offer(a):
     long_ = [f'P{k} "{t}" {sigs.thumb_words(t)} từ' for k, t in (('1', a.text1), ('2', a.text2)) if sigs.thumb_words(t) > sigs.THUMB_WORDS_MAX]
     if long_:  # audit trước E006: luật v5.2 (≤ 6 từ) trước chỉ kiểm bằng check_title.py tay trong skill
         sys.exit(f'chữ trên thumbnail quá {sigs.THUMB_WORDS_MAX} từ (luật v5.2 mục 3.1 điểm 3): ' + '; '.join(long_))
+    bare = [f'P{k} "{c}"' for k, t in (('1', a.text1), ('2', a.text2)) for c in sigs.bare_codes(t)]
+    if bare and rz.ep_num(ep) >= sigs.CODE_TEXT_FROM:
+        sys.exit('chữ thumbnail có mã/số kỹ thuật đứng một mình, phải kèm chữ giải thích (vd "ALARM 1202", không để "1202"; '
+                 'Sếp chốt 2026-12-07, title-thumbnail-rules mục 3.1 điểm 3b): ' + '; '.join(bare))
     if rz.ep_num(ep) >= 6 and not (a.text1.strip() and a.text2.strip()):
         sys.exit('thiếu --text1/--text2 (chữ trên ảnh kèm nghĩa tiếng Việt): máy cần chữ để kiểm ≤ 6 từ và ghi bản dịch kho (từ E006)')
     if sigs.rotation_on(ep):  # mục 3.4: cả 2 phương án khác biến thể tập ngay trước cùng kênh (máy kiểm từ E006)

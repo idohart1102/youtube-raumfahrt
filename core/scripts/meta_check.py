@@ -175,6 +175,10 @@ def main():
             E.append(f'tiêu đề có từ cấm "{pat}" (2.1 mục 4)')
     if '"' in title:
         W.append('tiêu đề dùng ngoặc kép "…", luật dùng „…“')
+    bare = sigs.bare_codes(title)
+    if bare:  # Sếp chốt 2026-12-07: mã kỹ thuật trong tiêu đề phải kèm chữ giải thích ("Alarm 1202"); máy chặn từ E006
+        (E if rz.ep_num(ep) >= sigs.CODE_TEXT_FROM else W).append(
+            f'tiêu đề có mã/số kỹ thuật đứng một mình {bare}: kèm chữ giải thích (vd „Alarm 1202“; 2.1 mục 6b)')
 
     # mô tả
     head150 = desc[:150]

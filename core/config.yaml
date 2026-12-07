@@ -25,6 +25,7 @@ v3:            # luồng v3 (docs/decisions.md 2026-12-06; research/pipeline-v3-
   hook_top: 1               # cảnh mở (cảnh 1) là hạng 1 của qa/hook_rank.json: hình ấn tượng nhất, có tính hook nhất (Sếp chốt 2026-12-06)
   hook_reuse_max: 1         # hình mở dùng lại ở cao trào, ngoài trần reuse_ok (MrBeast chọn 2026-12-06)
   reuse_ok_max: 3           # trần tạm, chốt sau nghiệm thu trên nguồn E002
+  same_shot_dhash: 32       # 2 mảnh cùng cú máy = trung vị khoảng cách dHash khung gần nhất <= ngưỡng (plan_lint 3c, checks.look_alike; chạy thử E990: cùng cú máy 20, phim hạ cánh >= 53; cảnh tối không băm được: E006 đo)
   sheet_override_max: 5     # dòng ngoại lệ ảnh ghép mỗi tập (trần tạm)
   unflag_max: 6             # lần gỡ cờ dừng cả tập; quá thì 'tập có vấn đề', hỏi MrBeast
   illus_labels_max: 4       # nhãn chữ mỗi khối minh họa

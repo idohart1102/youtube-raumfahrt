@@ -83,6 +83,15 @@ def main():
         for w in re.findall(rf"\b\w*{ae}\w*\b", low):
             if w not in {"neue", "neuen", "treue", "ruecken"} and len(w) > 3:
                 warns.append(f"Kiểm umlaut: '{w}' có thể phải viết ä/ö/ü.")
+    try:  # luật "mã kỹ thuật kèm chữ giải thích" (Sếp chốt 2026-12-07): dùng chung hàm của core (meta_check, thumb-offer)
+        sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "core" / "scripts"))
+        import sigs  # noqa: PLC0415
+        for c in sigs.bare_codes(t):
+            errs.append(f"Mã/số kỹ thuật '{c}' đứng một mình trong tiêu đề: kèm chữ giải thích (vd „Alarm 1202“; mục 2.1 điểm 6b).")
+        for c in sigs.bare_codes(a.thumb):
+            errs.append(f"Mã/số kỹ thuật '{c}' đứng một mình trên thumbnail: kèm chữ giải thích (vd „ALARM 1202“; mục 3.1 điểm 3b).")
+    except ImportError as e:
+        warns.append(f"Không nạp được core/scripts/sigs.py ({e}): chưa kiểm mã kỹ thuật đứng một mình.")
     if a.thumb:
         n_thumb = len(a.thumb.split())
         if n_thumb > 6:

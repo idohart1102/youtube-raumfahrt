@@ -138,7 +138,13 @@ def ff_guarded(args, out, max_s):
             time.sleep(0.5)
 
     threading.Thread(target=watch, daemon=True).start()
-    rc = p.wait()
+    try:
+        rc = p.wait()
+    except BaseException:  # bị kill (SIGTERM → SystemExit qua rz) hay Ctrl-C: dừng ffmpeg con, xóa file dở (MrBeast quyết 2026-12-08)
+        p.kill()
+        p.wait()
+        out.unlink(missing_ok=True)
+        raise
     size = out.stat().st_size if out.exists() else 0
     if over.is_set() or size > cap:
         out.unlink(missing_ok=True)

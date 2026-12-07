@@ -319,8 +319,20 @@ NUMS = re.compile(r'\d+(?:[.,:]\d+)*')
 IC_TYPES = {'person': 'thẻ nhân vật', 'time': 'thẻ mốc thời gian/địa điểm', 'craft': 'thẻ tàu/thiết bị'}
 
 
+_THOUS = re.compile(r'\d{1,3}(?:[.,\u00a0\u202f ]\d{3})+(?!\d)')
+
+
 def _in_facts(tok: str, facts: str) -> bool:
-    return bool(re.search(r'(?<![\w.,:])' + re.escape(tok) + r'(?![\w]|[.,:]\d)', facts))
+    """tok có trong facts.md. Chuẩn hóa (MrBeast quyết 2026-12-08, audit mục 8): dấu nghìn ("400.000" = "400 000" = "400,000")
+    và mốc giờ cắt ngắn ("20:17" khớp "20:17:40")."""
+    if re.search(r'(?<![\w.,:])' + re.escape(tok) + r'(?![\w]|[.,:]\d)', facts):
+        return True
+    if ':' in tok and re.search(r'(?<![\w.,:])' + re.escape(tok) + r':\d{2}(?!\d)', facts):
+        return True
+    if _THOUS.fullmatch(tok):
+        d = re.sub(r'\D', '', tok)
+        return any(re.sub(r'\D', '', m) == d for m in _THOUS.findall(facts))
+    return False
 
 
 IC_KEYS = {'type', 'text', 'at', 'dur'}
@@ -334,9 +346,13 @@ def drawn_text_facts(epi, facts, E, W, strict):
             for it in ((sc.get(key) or {}).get('items') or []):
                 txt = str(it.get('text') or it.get('label') or '') if isinstance(it, dict) else ''
                 miss = [x for x in dict.fromkeys(NUMS.findall(txt)) if not _in_facts(x, facts)]
-                if miss:
+                ok = str(it.get('num_ok') or '').strip() if isinstance(it, dict) else ''
+                if miss and len(ok) >= 8:  # lối khai có lý do: tỉ lệ, đếm ngược, vạch thang đo (MrBeast quyết 2026-12-08)
+                    W.append(f'{sc["id"]}: chữ "{txt[:40]}" có {", ".join(miss)} ngoài facts.md, khai num_ok: {ok}')
+                elif miss:
                     (E if strict else W).append(f'{sc["id"]}: chữ "{txt[:40]}" trên hình có {", ".join(miss)} không có trong facts.md: '
-                                                'mọi con số trên hình phải qua cổng kiểm sự thật (thêm dòng facts có nguồn, hoặc bỏ số)')
+                                                'mọi con số trên hình phải qua cổng kiểm sự thật (thêm dòng facts có nguồn, bỏ số, hoặc số không phải '
+                                                'dữ kiện như tỉ lệ 1:1, đếm ngược T-10, vạch thang đo thì khai "num_ok": "<lý do>" trên phần tử)')
 
 
 def infocard_decl_checks(plan, epi, on, E):
@@ -968,7 +984,7 @@ def main():
                 # hai mảnh ~8 s khác nhau của cùng một cú máy dài (shot_root) chỉ tính là lặp khi hình trông giống nhau: camera
                 # đứng yên thì lặp (chạy thử E990: s018/s011 lọt, trung vị dHash 20), phim hạ cánh qua cửa sổ đổi cảnh liên tục thì không (≥ 53)
                 same = sh and (sh == sh2 or (_shots.shot_root(_sdb, sh) == _shots.shot_root(_sdb, sh2)
-                                             and checks.look_alike(_hashes.get(a), _hashes.get(b2))))
+                                             and checks.look_alike(_hashes.get(a), _hashes.get(b2), rz.CFG['v3'].get('same_shot_dhash', 32))))
                 if same and abs(k2 - k) > 1 and not any((plan.get(z) or {}).get(f) for z in (a, b2)
                                                                     for f in ('reuse_ok', 'montage_ok', 'hook_reuse')):
                     (E if rz.ep_num(ep) >= 6 else W).append(

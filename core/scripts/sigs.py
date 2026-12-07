@@ -50,6 +50,46 @@ def thumb_words(chu_tren_anh) -> int:
     return len([w for w in re.split(r'\s+', t.replace('/', ' ')) if re.search(r'[A-Za-zÄÖÜäöüß0-9]', w)])
 
 
+CODE_TEXT_FROM = 6  # luật "mã kỹ thuật kèm chữ giải thích" ở tiêu đề + chữ thumbnail (Sếp chốt 2026-12-07; máy kiểm từ E006)
+_CODE_STOP = {'der', 'die', 'das', 'den', 'dem', 'des', 'ein', 'eine', 'einen', 'und', 'oder', 'im', 'in', 'am', 'an', 'auf', 'aus',
+              'bei', 'mit', 'von', 'vom', 'zu', 'zum', 'zur', 'für', 'nach', 'vor', 'über', 'unter', 'ist', 'war', 'wie', 'was', 'nur',
+              'noch', 'schon', 'nie', 'kein', 'keine', 'nicht', 'the', 'and', 'of'}
+_UNITS = {'km', 'm', 'cm', 'mm', 'kg', 't', 's', 'h', 'min', 'g', 'mph', '%', '°c', 'k', 'mio', 'mrd', 'kmh', 'km/h'}
+_CODE_OK = {'CO2'}
+
+
+def _is_code(w: str) -> bool:
+    """Số >= 3 chữ số (không tính dấu nghìn; năm 1900-2099 không tính) hoặc mã chữ + số (LM-3, AS-506, STS-51-L, S69)."""
+    if not w or w.upper() in _CODE_OK:
+        return False
+    d = re.sub(r'(?<=\d)[.,](?=\d)', '', w)
+    if d.isdigit():
+        return len(d) >= 3 and not (len(d) == 4 and 1900 <= int(d) <= 2099)
+    if re.fullmatch(r'[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*', w) and re.search(r'\d', w) and re.search(r'[A-Za-z]', w):
+        return not any(re.fullmatch(r'[A-Za-zÄÖÜäöüß]{4,}', x) for x in w.split('-'))  # "Apollo-11", "26-Jährige" là chữ
+    return False
+
+
+def _explains(w: str) -> bool:
+    lw = w.lower()
+    return lw in _UNITS or (bool(re.fullmatch(r'[A-Za-zÄÖÜäöüß]{3,}(?:-[A-Za-zÄÖÜäöüß]+)*', w)) and lw not in _CODE_STOP)
+
+
+def bare_codes(text) -> list:
+    """Mã hoặc số kỹ thuật đứng trơ một mình trong tiêu đề / chữ thumbnail (Sếp chốt 2026-12-07: "1202" phải thành "Alarm 1202").
+    "Đứng một mình" = trong cùng vế (tách bởi : ; | ? ! / – —, dấu chấm/phẩy cuối câu) không có từ đứng sát trước hoặc sau là chữ
+    thật (>= 3 chữ cái, không phải mạo từ/giới từ) hay đơn vị đo. Bỏ phần nghĩa tiếng Việt trong ngoặc cuối. Chỉ tiêu đề và chữ
+    thumbnail; lời đọc không thuộc luật này."""
+    t = re.sub(r'\([^()]*\)\s*$', '', str(text or ''))
+    out = []
+    for seg in re.split(r'\s*(?:[:;|?!/…]|–|—|\s-\s|[.,](?=\s|$))\s*', t):
+        toks = [x.strip('„“"\'»«()[]') for x in seg.split()]
+        for i, w in enumerate(toks):
+            if _is_code(w) and not any(_explains(toks[j]) for j in (i - 1, i + 1) if 0 <= j < len(toks)):
+                out.append(w)
+    return out
+
+
 ROTATION_FROM = 6  # audit trước E006: E004 và E005 cùng khuôn K3 vì check_title.py --register --khuon là tùy chọn; từ E006 máy chặn
 
 
@@ -60,15 +100,26 @@ def rotation_on(ep) -> bool:
 
 
 def _pack_rows(text: str) -> dict:
-    """{mã: {skin, khuon, bocuc(set A/B/C), dau(bool), posted(bool)}} từ bảng research/so-dong-goi.md."""
-    out = {}
+    """{mã: {skin, khuon, bocuc(set A/B/C), dau(bool), posted(bool), chot(ngày chốt tiêu đề 'YYYY-MM-DD' hoặc '')}} từ bảng
+    research/so-dong-goi.md. Đọc theo tên cột ở dòng đầu bảng; dòng có số ô khác dòng đầu (dòng cũ gộp từ nhánh tập qua
+    ledger_main) đọc theo vị trí cũ (không có cột ngày chốt)."""
+    out, head = {}, None
     for line in (text or '').splitlines():
         c = [x.strip() for x in line.replace('\\|', '¦').strip().strip('|').split('|')]
+        if c and c[0] == 'Mã tập':
+            head = {h.lower(): i for i, h in enumerate(c)}
+            n_head = len(c)
+            continue
         if len(c) < 7 or not re.fullmatch(r'E\d{3}', c[0]):
             continue
-        lay = c[3].split('(')[0]
-        out[c[0]] = {'skin': c[1], 'khuon': c[2].upper(), 'bocuc': set(re.findall(r'\b([ABC])\b', lay.upper())),
-                     'dau': c[4].lower().startswith('có'), 'posted': bool(c[6] and c[6] not in ('-',))}
+        H = head if head and len(c) == n_head else None
+        col = lambda name, pos: c[H[name]] if H and name in H else (c[pos] if not H and pos is not None and pos < len(c) else '')  # noqa: E731
+        lay = col('bố cục', 3).split('(')[0]
+        posted = col('ngày đăng', 6)
+        m = re.search(r'\d{4}-\d{2}-\d{2}', col('ngày chốt tiêu đề', None))
+        out[c[0]] = {'skin': col('bộ áo', 1), 'khuon': col('khuôn', 2).upper(), 'bocuc': set(re.findall(r'\b([ABC])\b', lay.upper())),
+                     'dau': col('có dấu ¦', 4).lower().startswith('có'), 'posted': bool(posted and posted not in ('-',)),
+                     'chot': m.group(0) if m else ''}
     return out
 
 
@@ -89,10 +140,28 @@ def pack_rows(root=None) -> dict:
     return rows
 
 
-def pack_rotation(ep, khuon: str | None = None, bocuc=None, rows: dict | None = None) -> list:
+def pack_order(rows: dict, code: str, skin: str, warns: list | None = None) -> list:
+    """Các tập cùng bộ áo chốt tiêu đề TRƯỚC tập code, xếp theo thứ tự chốt tiêu đề (cột "Ngày chốt tiêu đề" của sổ đóng gói;
+    cùng ngày thì theo mã tập). Thiếu ngày (tập này hoặc tập đem so) thì so theo mã tập và ghi cảnh báo vào warns
+    (MrBeast quyết 2026-12-08, audit trước E006 mục 6.6). Bỏ tập thử E9xx."""
+    me = rows.get(code) or {}
+    same = [(c, r) for c, r in rows.items() if c != code and r['skin'] == skin and not 900 <= int(c[1:])]
+    def before(c, r):
+        if me.get('chot') and r.get('chot'):
+            return (r['chot'], c) < (me['chot'], code)
+        return c < code
+    prev = sorted(((c, r) for c, r in same if before(c, r)), key=lambda x: (x[1].get('chot') or '', x[0]))
+    miss = ([code] if not me.get('chot') else []) + [c for c, r in prev[-2:] if not r.get('chot')]
+    if miss and warns is not None:
+        warns.append(f"sổ đóng gói thiếu ngày chốt tiêu đề ở {', '.join(miss)}: xoay vòng so theo mã tập")
+    return [r | {'code': c} for c, r in prev]
+
+
+def pack_rotation(ep, khuon: str | None = None, bocuc=None, rows: dict | None = None, warns: list | None = None) -> list:
     """Luật xoay vòng của title-thumbnail-rules (mục 2.2: khuôn chỉ dùng lại sau ít nhất 2 tập khác khuôn; mục 3.4: cả 2 phương án
-    thumbnail khác biến thể tập ngay trước; mục 2.1: không 2 tập liền dùng "|"), tính theo bộ áo, thứ tự mã tập (≈ thứ tự chốt tiêu đề).
-    Dòng của tập lấy ở sổ đóng gói; khuon/bocuc truyền vào thì kiểm giá trị đó thay dòng sổ. Trả danh sách lỗi; tập trước E006 → []."""
+    thumbnail khác biến thể tập ngay trước; mục 2.1: không 2 tập liền dùng "|"), tính theo bộ áo, theo thứ tự chốt tiêu đề
+    (pack_order). Dòng của tập lấy ở sổ đóng gói; khuon/bocuc truyền vào thì kiểm giá trị đó thay dòng sổ. Trả danh sách lỗi;
+    tập trước E006 → []. warns None thì cảnh báo in ra màn hình."""
     code = rz.code_of(ep)
     if not rotation_on(ep):
         return []
@@ -105,7 +174,11 @@ def pack_rotation(ep, khuon: str | None = None, bocuc=None, rows: dict | None = 
         me['khuon'] = khuon.upper()
     if bocuc:
         me['bocuc'] = set(bocuc)
-    prev = [rows[c] | {'code': c} for c in sorted(rows) if c < code and rows[c]['skin'] == skin and not 900 <= int(c[1:])]
+    w = [] if warns is None else warns
+    prev = pack_order(rows, code, skin, w)
+    if warns is None:
+        for x in w:
+            print('CẢNH BÁO:', x)
     errs = []
     k = me.get('khuon', '')
     if (k or '').startswith('NGOÀI BẢNG'):

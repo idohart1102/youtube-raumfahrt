@@ -385,6 +385,18 @@ Cách làm, không tốn ổ thường trực:
    - Kết quả: sau 7 bản nháp vẫn không có cặp qua cả hai luật; em ghi ngoại lệ Opus trên tập giả. Ở E006, bước này có thể đốt credit vidIQ và lượt chấm rồi dừng ở `can_sep`.
    - Cần Sếp/MrBeast chọn: (a) giữ nguyên, chấp nhận dừng chờ quyết; (b) phương án 2 chỉ cần ≥ 70 vidIQ nếu khác hướng rõ; (c) „khác hướng“ được tính theo cảm xúc/bố cục dù cùng chủ thể người. Em không tự đổi luật (title-thumbnail-rules thuộc luật cứng 10).
 
+### Kết quả (MrBeast quyết 2026-12-08, đã làm; ghi `docs/decisions.md`)
+- Mục 1: luật có thật (Sếp chốt 2026-12-07), áp cho tiêu đề và chữ thumbnail. Đã ghi `title-thumbnail-rules` v5.6 (2.1 điểm 6b, 3.1 điểm 3b). Máy `sigs.bare_codes` kiểm ở `meta_check`, `thumb-offer` và `check_title.py`, chặn từ E006.
+- Mục 4: không làm máy chặn sửa thumbnail sau đăng; người sửa ghi tay vào `log.md` (ngày đổi, vòng thứ mấy).
+- Mục 5: hai luật siết từ E006 được xác nhận; E001-E005 giữ cảnh báo.
+- Mục 6: sổ đóng gói có thêm cột "Ngày chốt tiêu đề", E001-E005 đã điền. `sigs.pack_order` xếp theo cột này; thiếu ngày thì so theo mã tập và cảnh báo.
+- Mục 3 (luật thẻ thông tin: đã chốt b-f, còn a) và mục 7 (thumbnail): MrBeast đang trình Sếp, chưa đổi gì.
+- Phần còn lại ở mục 8 đã làm:
+  - lối khai `num_ok` và chuẩn hóa dấu nghìn, mốc giờ cho số vẽ trên minh họa;
+  - `mix_audio` dọn ffmpeg con khi bị kill;
+  - ngưỡng `look_alike` đưa ra `config.yaml v3.same_shot_dhash`.
+  - Cảnh tối không băm được: để E006 đo.
+
 ## 7. Chỉ đo được ở E006
 
 - **Tỉ lệ cảnh trượt lượt soi đầu và chương trượt lượt đầu (G1)**. Trước: 26-87% cảnh, 36/46 chương.

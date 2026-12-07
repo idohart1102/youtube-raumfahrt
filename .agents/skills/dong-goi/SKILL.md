@@ -42,7 +42,7 @@ Công cụ:
    - Tìm chi tiết họ bỏ sót.
 3. **Tiêu đề: làm theo skill `dat-tieu-de`** (kiểm credit → nhánh A vidIQ hoặc nhánh B miễn phí; mẫu ≥ 100.000 view → khung thắng → 6-8 nháp đúng sự thật → chấm → top 3, mục tiêu vidIQ ≥ 85). Nếu tiêu đề đã được Sếp duyệt ở phiếu đề theo lô thì chép sang mục 2 của phiếu (bảng mẫu, điểm, tiêu đề duyệt), không làm lại.
    - Đọc sổ để loại khuôn đã dùng ở 2 tập gần nhất; `check_title.py` chạy trong `dat-tieu-de` bước 3.
-   - **Từ E006 máy chặn** (audit trước E006: E004 và E005 cùng K3 lọt vì bước kiểm là tùy chọn): ghi dòng tập vào `research/so-dong-goi.md` (mã khuôn K1-K10 hoặc "ngoài bảng (Sếp duyệt)", biến thể dự kiến) **trước** `gemini_run.py --role qc-promise`; `sigs.pack_rotation` chặn cổng phiếu lời hứa, `thumb-offer` (`--bien1/--bien2`) và `signoff` khi thiếu dòng, trùng khuôn 2 tập gần nhất hoặc trùng biến thể tập ngay trước.
+   - **Từ E006 máy chặn** (audit trước E006: E004 và E005 cùng K3 lọt vì bước kiểm là tùy chọn): ghi dòng tập vào `research/so-dong-goi.md` (mã khuôn K1-K10 hoặc "ngoài bảng (Sếp duyệt)", biến thể dự kiến, ngày chốt tiêu đề) **trước** `gemini_run.py --role qc-promise`; `sigs.pack_rotation` chặn cổng phiếu lời hứa, `thumb-offer` (`--bien1/--bien2`) và `signoff` khi thiếu dòng, trùng khuôn 2 tập gần nhất hoặc trùng biến thể tập ngay trước.
 4. **Phác ý thumbnail** cho đúng 2 phương án theo skill `tao-thumbnail` (phương án 2 khác hướng rõ: chủ thể, bố cục hoặc cảm xúc) (gđ 1 chỉ cần ý: mục 0-3 và mục 5 của skill đó, dùng chung danh sách video mẫu với bước 3):
    - Khác bố cục (A vật thể, B chân dung, C dữ liệu) và khác bố cục tập trước cùng kênh; chữ tối đa 6 từ, có từ khóa chủ đề và đạt phép thử 1 giây (luật v5.2 mục 3.1 điểm 0), kèm nghĩa tiếng Việt, không ô nhãn thời điểm; kiểm bằng `check_title.py … --thumb "<chữ thumbnail>" --topic "<từ khóa,…>"`.
    - Ghi ảnh tư liệu dự kiến kèm nguồn và giấy phép (thứ tự mục 3.2 của file luật), nguyên lý mượn từ mẫu, mâu thuẫn mẫu ngoài ↔ nguyên tắc kênh (nếu có).
@@ -66,7 +66,7 @@ Từ E006 (E004, E005 đã làm sớm): dựng thật 2 phương án theo skill 
    - Viết phần ghi công ảnh CC cho mô tả video: tác giả, nguồn, tên đầy đủ giấy phép kèm phiên bản, ghi "bearbeitet"; **không link** (sổ tay C.1 mục 11). Ảnh thật cắt nền trong `images.yaml` (`origin: real_cutout`/`nasa3d`) ghi công như tư liệu, **không** ghi là ảnh KI; câu ảnh KI ở Transparenz chỉ khi có mục `origin: ai` (sổ lỗi 80).
    - Mô tả theo sổ tay C.1 (Sếp chốt 2026-12-06, mọi tập từ E002): **không link nào** (nguồn bằng chữ: cơ quan/kho + mã hồ sơ + giấy phép); chọn **≥ 3 từ khóa chính** (`vidiq_keyword_research`, country DE, nếu có credit; không thì từ phiếu đề/tiêu đề), khai ở khối `## Keywords (keywords_main)` của `metadata.md` (dòng đầu là từ khóa chính nhất); mỗi từ khóa **≥ 3 lần**, tự nhiên; từ khóa chính nhất trong 150 ký tự đầu. `meta_check.py` bắt.
    - Câu trích ghi nguyên văn và người nói (§63 UrhG).
-4. **Ghi sổ** `research/so-dong-goi.md`: mã tập, bộ áo (kênh), khuôn tiêu đề, bố cục, có dấu "|" hay không, tiêu đề, ngày đăng (ghi lúc đăng).
+4. **Ghi sổ** `research/so-dong-goi.md`: mã tập, bộ áo (kênh), khuôn tiêu đề, bố cục, có dấu "|" hay không, tiêu đề, **ngày chốt tiêu đề** (YYYY-MM-DD, ngày Sếp duyệt; máy xếp xoay vòng theo cột này, thiếu thì so theo mã tập và cảnh báo; MrBeast quyết 2026-12-08), ngày đăng (ghi lúc đăng).
 
 ## Giai đoạn 3: sau khi đăng (sửa)
 1. Sau ít nhất 48 giờ đăng, đọc CTR (tỉ lệ bấm) và số lượt hiển thị. Ngưỡng đổi ở mục 2.3 của file luật:
