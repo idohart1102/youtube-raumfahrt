@@ -177,6 +177,17 @@ def frame_times(d, n):
     return [0.2, d / 2, max(0.2, d - 0.25)] if n == 3 else [0.2 + (d - 0.45) * k / (n - 1) for k in range(n)]
 
 
+def cover(im, anchor=None):
+    """Ảnh tĩnh như bản render (Scenes.tsx Still: objectFit cover, objectPosition = anchor). Chạy thử E990: ảnh ghép dán ảnh kiểu
+    contain có dải đen hai bên, GPT báo "hai mép ảnh còn dải đen" (không có trong bản render) và không thấy mặt người bị cắt."""
+    ax, ay = ((anchor or {}).get('x', 0.5), (anchor or {}).get('y', 0.5))
+    k = max(TW / im.width, TH / im.height)
+    im = im.resize((max(TW, round(im.width * k)), max(TH, round(im.height * k))))
+    x0 = round((im.width - TW) * ax)
+    y0 = round((im.height - TH) * ay)
+    return im.crop((x0, y0, x0 + TW, y0 + TH))
+
+
 def grab(ep, s, n, illus=None, stamp=None):
     pub = ep / 'build' / 'public'
     d = s['end'] - s['start']
@@ -191,7 +202,9 @@ def grab(ep, s, n, illus=None, stamp=None):
                     out.append(Image.open(f.name).convert('RGB'))
                 except Exception:  # noqa: BLE001
                     out.append(Image.new('RGB', (TW, TH), (80, 0, 0)))
-    elif s['kind'] in ('still', 'doc', 'ai'):
+    elif s['kind'] in ('still', 'ai'):
+        out = [cover(Image.open(pub / s['src']).convert('RGB'), s.get('anchor'))]
+    elif s['kind'] == 'doc':
         im = Image.open(pub / s['src']).convert('RGB')
         im.thumbnail((TW, TH))
         canvas = Image.new('RGB', (TW, TH), (5, 8, 15))

@@ -286,6 +286,19 @@ def run(scr):
     case('E990 plan_lint: nhãn nằm trên lớp chủ thể thì cảnh báo bị che; chủ thể khai role bg thì không',
          len(W9) == 1 and '1202' in W9[0] and W10 == [], f'{W9} {W10}')
 
+    # chạy thử E990: ảnh tĩnh trong ảnh ghép phải phủ kín khung như bản render (cover + anchor), không dải đen
+    import contact_sheet as _cs
+    from PIL import Image as _Im
+    tall = _Im.new('RGB', (400, 1200), (200, 200, 200))
+    for yy in range(0, 120):
+        for xx in range(400):
+            tall.putpixel((xx, yy), (255, 0, 0))
+    a0 = _cs.cover(tall, {'x': 0.5, 'y': 0.0})
+    a1 = _cs.cover(tall, None)
+    case('E990 ảnh ghép: ảnh tĩnh phủ kín khung (không dải đen), anchor y=0 giữ phần trên',
+         a0.size == (_cs.TW, _cs.TH) and a0.getpixel((2, 2)) == (255, 0, 0) and a1.getpixel((2, 2)) != (255, 0, 0)
+         and min(a1.getpixel((1, _cs.TH // 2))) > 100, f'{a0.getpixel((2, 2))} {a1.getpixel((2, 2))}')
+
     # sổ lỗi 59: ngoại lệ do MrBeast quyết ghi đúng người quyết và chép nguyên kết luận cổng
     (ep / 'qa').mkdir(exist_ok=True)
     rz.save_yaml(ep / 'status.yaml', {'step': '4e'})
