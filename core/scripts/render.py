@@ -357,6 +357,20 @@ def packets(p: Path) -> list:
     return out
 
 
+def final_unchanged(ep, chunks, audio, out) -> str:
+    """'' nếu phải ghép lại bản cuối; ngược lại lời báo giữ nguyên. Giữ render/final.mp4 khi nó đúng là bản đã kê trong
+    qa/final_chunks.json và danh sách đoạn cảnh (tên băm, khung), âm thanh, core_ver đều như lúc kê. Chạy thử E990: khôi phục
+    cache (--restore-chunks, -c copy) rồi ghép lại ra file khác vài byte dù không đổi hình nào, cổng final mất ĐẠT oan."""
+    man = rz.load_json(ep / 'qa' / 'final_chunks.json', {})
+    if not (man and out.exists() and man.get('audio_sha') and man.get('final_sha') == rz.file_sha(out, 16)):
+        return ''
+    now = [{k: c[k] for k in ('id', 'ch', 'from', 'to')} | {'name': Path(c['out']).name} for c in chunks]
+    if (man.get('chunks') != now or man.get('core_ver') != rz.status(ep).get('core_ver')
+            or man['audio_sha'] != rz.file_sha(Path(audio), 16)):
+        return ''
+    return f'bản cuối không đổi so với qa/final_chunks.json ({man.get("ts")}): giữ {out.name}, không ghép lại (kết quả chấm còn hiệu lực)'
+
+
 def restore_chunks(ep, chunks, assume: set | None = None) -> tuple[list, list]:
     """Tách render/final.mp4 lại thành build/chunks cho các cảnh còn đúng băm (so qa/final_chunks.json), một lượt bằng segment
     muxer của ffmpeg (-c copy, cắt ở đầu cảnh là khung khóa). assume: chương Opus xác nhận không đổi khi tập chưa có
@@ -496,9 +510,14 @@ def main():
             if not ok:
                 sys.exit(f"chương {chid} chưa ĐẠT lớp chặn 3 ở bản hiện tại ({why}): gemini_run.py --role qc-chapter")
         out = ep / 'render' / 'final.mp4'
+        kept = final_unchanged(ep, chunks, audio, out)
+        if kept:
+            print(kept)
+            return
         concat(chunks, audio, out, 0, epi['duration'])
         rz.save_json(ep / 'qa' / 'final_chunks.json', {'fps': FPS, 'final_sha': rz.file_sha(out, 16), 'ts': rz.now(),
                                                        'core_ver': rz.status(ep).get('core_ver'),
+                                                       'audio_sha': rz.file_sha(Path(audio), 16),
                                                        'chunks': [{k: c[k] for k in ('id', 'ch', 'from', 'to')} | {'name': Path(c['out']).name}
                                                                   for c in chunks]})
         bad, got = render_check(out, epi['duration'])

@@ -52,6 +52,27 @@ def main():
 
 
 def run(scr):
+    # chạy thử E990: --restore-chunks rồi --final ghép lại ra file khác vài byte, cổng final mất ĐẠT oan dù không đổi hình nào
+    import render as RD  # noqa: PLC0415
+    epf = scr / 'E990_final'
+    for d in ('qa', 'render', 'build/audio', 'build/chunks'):
+        (epf / d).mkdir(parents=True)
+    rz.save_yaml(epf / 'status.yaml', {'core_ver': 'v1'})
+    (epf / 'render' / 'final.mp4').write_bytes(b'final-1')
+    (epf / 'build' / 'audio' / 'master.wav').write_bytes(b'audio-1')
+    ch = [{'id': 's001', 'ch': 'ch01', 'from': 0, 'to': 99, 'out': str(epf / 'build/chunks/s001__final_aa.mp4')}]
+    man = {'final_sha': rz.file_sha(epf / 'render' / 'final.mp4', 16), 'core_ver': 'v1', 'audio_sha': rz.file_sha(epf / 'build/audio/master.wav', 16),
+           'chunks': [{'id': 's001', 'ch': 'ch01', 'from': 0, 'to': 99, 'name': 's001__final_aa.mp4'}]}
+    rz.save_json(epf / 'qa' / 'final_chunks.json', man)
+    A, F = epf / 'build/audio/master.wav', epf / 'render/final.mp4'
+    same = bool(RD.final_unchanged(epf, ch, A, F))
+    ch2 = [dict(ch[0], out=str(epf / 'build/chunks/s001__final_bb.mp4'))]
+    diff_scene = not RD.final_unchanged(epf, ch2, A, F)
+    A.write_bytes(b'audio-2')
+    diff_audio = not RD.final_unchanged(epf, ch, A, F)
+    case('render --final giữ bản cuối khi cảnh, âm thanh, core như bản đã kê; đổi cảnh hay âm thanh thì ghép lại',
+         same and diff_scene and diff_audio, f'{same} {diff_scene} {diff_audio}')
+
     # chạy thử E990: số vẽ trên minh họa ("1201") không có trong facts.md mà không máy nào bắt
     epx = {'scenes': [{'id': 's019', 'illus': {'items': [{'tag': 'text', 'text': '1201'}, {'tag': 'text', 'text': '1202'},
                                                           {'tag': 'text', 'text': 'GO'}]}},
