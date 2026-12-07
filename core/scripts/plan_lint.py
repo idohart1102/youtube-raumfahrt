@@ -369,7 +369,7 @@ def sabaan_asset_checks(ep, scenes, ctx, E, W):
     for s in scenes:
         if s['kind'] == 'illus' and (ctx.get(s['id']) or {}).get('depth') and not ((s.get('illus') or {}).get('layers') or (s.get('illus') or {}).get('under')):
             out.append(f"{s['id']}: sa bàn minh họa không có lớp PNG nào (Remotion tự vẽ chủ thể): dựng bằng asset PNG nền trong "
-                       '(ảnh thật cắt nền > mô hình 3D NASA > 9router cho vật chung chung), Remotion chỉ lo camera, mũi tên, quỹ đạo, '
+                       '(ảnh thật cắt nền > mô hình 3D NASA > 9router: nền, và chủ thể không có ảnh thật/3D NASA, vật có tên kèm ref + soi đúng chi tiết), Remotion chỉ lo camera, mũi tên, quỹ đạo, '
                        'nhãn (luật sa bàn, sổ tay B.5)')
 
 

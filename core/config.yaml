@@ -193,7 +193,7 @@ roles_v5:        # phân vai model v5 (Sếp chốt 2026-12-07; research/model-r
     gemini: theo tên model             # Neon High chỉ chấm; Neon Medium chạy máy + chấm dữ kiện/lời hứa/gói + tóm script.vi.md + quét sóng + sau đăng; Neon Low tìm tư liệu + chạy máy thumbnail; Carbon Medium nghiên cứu + chấm thumbnail
   image_gen:             # vai tạo ảnh AI: Opus viết ý đồ/prompt → người chạy máy gọi 9router (gen_images.py) → GPT soi
     model: cx/gpt-image-2.6-sunburst
-    scope: [minh_hoa, sa_ban]          # thứ tự asset: ảnh thật cắt nền → mô hình 3D NASA → 9router; không cho tàu/thiết bị thật có tên; không tính vào sàn tư liệu thật
+    scope: [minh_hoa, sa_ban]          # thứ tự asset: ảnh thật cắt nền → mô hình 3D NASA → 9router (nền luôn 9router; chủ thể kể cả vật có tên nếu không có ảnh thật/3D NASA, kèm ref + soi "đúng chi tiết" ĐẠT; 2026-12-07); không tính vào sàn tư liệu thật
   # người chấm của từng bước (model id). Người chạy máy/điều phối của bước = chuỗi trừ mọi người chấm của bước ("người làm không
   # tự chấm", model-roles-v5 mục 4.2, 11.1). roles.py runner/orchestrator đọc bảng này; doctor.py báo bước nào không còn ai chạy máy.
   steps:
