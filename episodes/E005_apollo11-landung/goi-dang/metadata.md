@@ -46,7 +46,7 @@ Bild- und Tonmaterial
 - NASA: Apollo 11 Historical Footage B-Roll (1994), Apollo Mission Control B-Roll (JSC 2019, nur Aufnahmen von 1969) und „Apollo Digest Series: Mission Control“ (gemeinfrei)
 - NASA: Apollo 11 Mission Audio, Tag 5 (Funkverkehr der Landung, Internet Archive, gemeinfrei)
 - NASA-Fotos aus Houston und von der Mission Apollo 11, darunter S69-39593, S69-39815, S69-39817, S69-39601, AS11-37-5437, AS11-37-5458, AS11-37-5528, AS11-36-5337, AS11-44-6581, AS11-44-6634 (gemeinfrei, teils freigestellt und bearbeitet)
-- NASA: Simulator-Fotos der Apollo-11-Besatzung (Juni 1969), DSKY-Fotos, LM-1 im Manned Spacecraft Operations Building des Kennedy Space Center (S67-50927, November 1967), Konfigurationszeichnung der Mondfähre (MSFC) (gemeinfrei, teils bearbeitet)
+- NASA: Simulator-Fotos der Apollo-11-Besatzung (Juni 1969), DSKY-Fotos, die Mondfähre „Spider“ von Apollo 9 im Erdorbit (AS09-21-3199, März 1969), die erste Nachbesprechung der Apollo-11-Crew (S69-40209, 27. Juli 1969), Konfigurationszeichnung der Mondfähre (MSFC) (gemeinfrei, teils bearbeitet)
 - NASA/GSFC/Arizona State University: LRO-Aufnahme der Landestelle und des West Crater (2009, gemeinfrei, bearbeitet: Beschriftungen entfernt)
 - Foto Steve Bales, August 1969 (NASA, über Wikimedia Commons, CC0); Foto Jack Garman (NASA, über Wikimedia Commons, gemeinfrei); Foto Gene Kranz (NASA, 1965, gemeinfrei)
 - Speichermodul des Apollo-Bordcomputers (Wikimedia Commons, gemeinfrei, bearbeitet)

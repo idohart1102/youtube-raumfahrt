@@ -10,7 +10,7 @@ Kết luận: **ĐẠT** (0 lỗi chặn, 1 cảnh báo)
 ## Số đo (để soát)
 | Mục | Giá trị |
 |---|---|
-| Giống tập khác (5 chữ) | E001 0.0%, E002 0.0% |
+| Giống tập khác (5 chữ) | E003 0.0%, E001 0.0%, E002 0.0% |
 | Tiếng gốc trong 6 phút đầu | 2 (mốc ước: 0.6, 4.2, 9.7, 9.9 phút) |
 | Độ dài ước | 22.3 phút (2782 chữ, 130 chữ/phút) |
 | Số câu | 359; trung bình 7.7 chữ; ≤5 chữ 34%; ≥20 chữ 4 |

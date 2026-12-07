@@ -1891,23 +1891,23 @@ im Landeanflug alle Rechnungen gleichzeitig
 laufen.
 
 474
-00:17:29,633 --> 00:17:31,053
+00:17:29,633 --> 00:17:31,033
 Das Bitterste daran:
 
 475
-00:17:31,353 --> 00:17:32,933
+00:17:31,333 --> 00:17:32,933
 Das Problem war bekannt.
 
 476
-00:17:33,233 --> 00:17:35,973
-Bei Tests der allerersten Mondfähre ist
+00:17:33,213 --> 00:17:35,613
+Bei Tests einer früheren Mondfähre ist
 
 477
-00:17:35,973 --> 00:17:36,953
+00:17:35,613 --> 00:17:36,653
 es schon aufgefallen.
 
 478
-00:17:37,113 --> 00:17:38,713
+00:17:37,073 --> 00:17:38,733
 Man hat es dokumentiert.
 
 479

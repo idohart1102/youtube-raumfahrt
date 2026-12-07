@@ -2,8 +2,8 @@
 
 Kết luận: **ĐẠT** (0 lỗi, 4 cảnh báo)
 
-- Nội dung 21.4 phút, 221 cảnh, tư liệu thật 57.9% (video thuần 47.8%, ảnh/tài liệu gốc có chuyển động 10.1%; sàn 55%/55%/50%, sàn riêng)
-- Từng đoạn 6 phút: 0:00-6:00 59% (video 47%); 6:00-12:00 51% (video 47%); 12:00-18:00 63% (video 47%); 18:00-21:25 59% (video 52%)
+- Nội dung 21.4 phút, 221 cảnh, tư liệu thật 57.1% (video thuần 47.8%, ảnh/tài liệu gốc có chuyển động 9.4%; sàn 55%/55%/50%, sàn riêng)
+- Từng đoạn 6 phút: 0:00-6:00 59% (video 47%); 6:00-12:00 51% (video 47%); 12:00-18:00 60% (video 47%); 18:00-21:25 59% (video 52%)
 - Thẻ 0/18; ảnh AI trông như thật 0 cảnh, minh họa 0 cảnh; sa bàn 0 khối
 
 ## Lỗi

@@ -86,8 +86,8 @@ Tư liệu: `F05 7:15-7:45; F01 1:02-1:10` hoặc `I02`. Loại: đúng / đứn
 | ch08_4 | Und da liegt ein Fehler, der längst bekannt war. Radar und Computer we… | I06 | đứng thay | tầng cất cánh Eagle có ăng-ten radar (ảnh 21/07/1969); lời không gán ngày |
 | ch08_5 | Bei Apollo 11 laufen sie gegeneinander. Für den Computer sieht es so a… | I15 | đúng | Eagle 20/07/1969, cận ăng-ten radar hẹn gặp |
 | ch08_6 | Das frisst etwa 13 Prozent seiner Rechenzeit. Für Arbeit, die keiner … | F01 34:38-34:46 | đúng | hạ cánh |
-| ch08_7 | Das Bitterste daran: Das Problem war bekannt. Bei Tests der allererste… | I25 | đúng | LM-1 chuẩn bị ở bãi phóng KSC 1967 (nơi lỗi được phát hiện, F22) |
-| ch08_8 | Wer war schuld? Nach dem Flug gab es Streit darüber, ob die Crew den S… | I24; I22 | đúng | tổ bay Apollo 11 tập trong buồng mô phỏng LM 1969 (đúng ý huấn luyện; câu không nêu tên người) |
+| ch08_7 | Das Bitterste daran: Das Problem war bekannt. Bei Tests einer frühere… | I41 | đứng thay | LM-3 „Spider“ (Apollo 9, 03/1969), chính tàu có lỗi được phát hiện khi thử ở bãi phóng (F22); ảnh chụp trên quỹ đạo, không phải lúc thử; lời không gán ngày |
+| ch08_8 | Wer war schuld? Nach dem Flug gab es Streit darüber, ob die Crew den S… | I43; I39 | đúng | tổ bay Apollo 11 ở buổi tổng kết đầu tiên sau chuyến bay 27/07/1969 (I43, nơi bàn lại việc đặt công tắc) rồi buổi tập trong buồng mô phỏng 06/1969 (I39, câu „Die Crew wurde genau so ausgebildet“) |
 | ch08_9 | Und noch eine Geschichte hält sich bis heute. Eagle sei mit nur noch w… | a: đồng hồ nhiên liệu: 30 s tới Bingo so với còn khoảng 45 s | minh họa | F43, F45 |
 | ch09_1 | Bleibt die Frage nach dem Go. Hat Steve Bales die erste Mondlandung im… | I07 | đúng | Steve Bales 1969 |
 | ch09_2 | Er selbst hat das nie so erzählt. Später sagt er über Garman: „Ehrlich… | I08 | đúng | chân dung Garman |

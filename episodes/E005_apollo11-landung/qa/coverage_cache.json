@@ -702,5 +702,21 @@
  "ch07_13|I19|đúng|96d3ff0bd6dd": {
   "verdict": "ĐÚNG",
   "note": "David Scott ngồi tại bàn điều khiển trong ngày Apollo 11 hạ cánh, phù hợp làm hình nền cho phần kể về nhóm theo dõi dưới mặt đất. [Ảnh NASA S69-39590](https://commons.wikimedia.org/wiki/File:Apollo_11_David_Scott_in_Mission_Control.jpg)"
+ },
+ "ch08_7|I41|đứng thay|d217cb0871e6": {
+  "verdict": "ĐỨNG THAY",
+  "note": "Có thể dùng cảnh mô-đun Mặt Trăng trên quỹ đạo Trái Đất để minh họa, miễn là lời không gán cảnh này cho chính lần thử phát hiện lỗi."
+ },
+ "ch08_8|I42|đúng|cf9e9138eb54": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh tổ bay Apollo 11 họp sau chuyến bay sau vách kính phù hợp với phần lời kể về tranh cãi sau khi họ trở về. [NASA](https://www.nasa.gov/history/building-on-a-mission-the-lunar-receiving-laboratory/)"
+ },
+ "ch08_8|I39|đúng|cf9e9138eb54": {
+  "verdict": "ĐÚNG",
+  "note": "Ảnh chụp đúng tổ bay Apollo 11 dừng trước mô hình mô-đun Mặt Trăng trong đợt tập hạ cánh, phù hợp với phần lời kể về quá trình huấn luyện. [NASA](https://www.nasa.gov/image-article/apollo-11-crew-rehearses-lunar-landing/)"
+ },
+ "ch08_8|I43|đúng|cf9e9138eb54": {
+  "verdict": "ĐÚNG",
+  "note": "Cảnh tổ bay Apollo 11 họp tổng kết sau chuyến bay phù hợp với lời kể về tranh cãi quanh thao tác công tắc."
  }
 }

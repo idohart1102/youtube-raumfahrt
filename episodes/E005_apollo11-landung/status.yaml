@@ -16,7 +16,7 @@ ai_images:
 cards: 0
 scenes: 221
 first_pass_sheet_fail: 0.87
-final_score: 91.0
+final_score: 87.3
 full_rerender: 0
 time_min: {}
 tokens_claude: null
@@ -24,14 +24,14 @@ cost:
   tts_chars: 8666
   images: 5
   vidiq_calls: 10
-  gpt_calls: 52
-  gemini_calls: 80
+  gpt_calls: 56
+  gemini_calls: 88
 drive_link: youtube-drive:10 Raumfahrt (Raumzeugen)/Kho/E005 - Apollo 11 – Der 26-Jährige, der trotz Alarm „Go“ sagte
-purge_at: 2026-12-08T07:35
+purge_at: 2026-12-08T10:16
 channel: ''
 published: ''
 core_ver: 9a3fae8bb35e
-updated: '2026-12-07T19:35:56'
+updated: '2026-12-07T22:16:47'
 est_minutes: 22.3
 title_approved: 'Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte'
 title_approved_by: Sếp, 2026-12-06, qua MrBeast (msg_ed61e5a8e620), episodes/E005_apollo11-landung/promise.md
@@ -51,12 +51,12 @@ floor_override:
   by: 'Sếp quyết 2026-12-07 (duyệt phương án a): kho phim NASA đúng nghĩa đã hết, ưu tiên hình đúng nghĩa'
   set: '2026-12-07T06:38:38'
 voice_match: 0.9834
-real_ratio: 0.579
-still_ratio: 0.101
+real_ratio: 0.571
+still_ratio: 0.094
 thumb_choice: 2 phương án, Sếp chọn khi đăng
 phan_vai: v5
 drive_url: https://drive.google.com/drive/folders/1kbrFiH9GTR9a2j_yuXdiJekcsMqv4rxB
 drive_video: Apollo 11 – Der 26-Jährige, der trotz Alarm „Go“ sagte.mp4
 drive_video_url: https://drive.google.com/file/d/1IizGmt0zmFQtYb2m_qj9XRtsxgNhc9w4/view
-thumb_delivered: '2026-12-07T19:35:56'
+thumb_delivered: '2026-12-07T22:16:47'
 thumb_hold_vidiq: false

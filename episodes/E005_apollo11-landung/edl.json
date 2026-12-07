@@ -5359,10 +5359,11 @@
   {
    "at": "ch08_7",
    "kind": "still",
-   "img": "I38",
+   "img": "I41",
    "motion": "in",
-   "year": 1967,
-   "id": "s208"
+   "year": 1969,
+   "id": "s208",
+   "stand_in": "LM-3 Spider (Apollo 9) im Erdorbit März 1969: đúng tàu có lỗi 800 Hz (F22), khác thời điểm (không phải lúc thử ở bãi phóng); lời không gán ngày"
   },
   {
    "at": "ch08_7+9.50",
@@ -5375,7 +5376,7 @@
   {
    "at": "ch08_8",
    "kind": "still",
-   "img": "I24",
+   "img": "I43",
    "motion": "in",
    "year": 1969,
    "id": "s211"

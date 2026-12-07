@@ -450,7 +450,7 @@ Für Arbeit, die keiner braucht.
 Und genau diese 13 Prozent fehlen, als im Landeanflug alle Rechnungen gleichzeitig laufen.
 
 Das Bitterste daran: Das Problem war bekannt.
-Bei Tests der allerersten Mondfähre ist es schon aufgefallen.
+Bei Tests einer früheren Mondfähre ist es schon aufgefallen.
 Man hat es dokumentiert.
 Behoben hat es niemand.
 

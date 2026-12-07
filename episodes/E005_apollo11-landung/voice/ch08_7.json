@@ -1,6 +1,7 @@
 {
- "hash": "1f59e591f69c",
- "text": "Das Bitterste daran: Das Problem war bekannt. Bei Tests der allerersten Mondfähre ist es schon aufgefallen. Man hat es dokumentiert. Behoben hat es niemand.",
- "original": "Das Bitterste daran: Das Problem war bekannt. Bei Tests der allerersten Mondfähre ist es schon aufgefallen. Man hat es dokumentiert. Behoben hat es niemand.",
- "created": "2026-12-06T15:19:32"
+ "hash": "e827bfc8bc20",
+ "text": "Das Bitterste daran: Das Problem war bekannt. Bei Tests einer früheren Mondfähre ist es schon aufgefallen. Man hat es dokumentiert. Behoben hat es niemand.",
+ "original": "Das Bitterste daran: Das Problem war bekannt. Bei Tests einer früheren Mondfähre ist es schon aufgefallen. Man hat es dokumentiert. Behoben hat es niemand.",
+ "created": "2026-12-07T21:00:01",
+ "spliced": "2026-12-07: chỉ tạo lại câu 2 (Bei Tests einer früheren Mondfähre…, cùng giọng/cài đặt) và ghép vào 3,60-7,55 s của bản cũ, giữ nguyên độ dài đoạn (F22 sửa LM-1 → LM-3)"
 }

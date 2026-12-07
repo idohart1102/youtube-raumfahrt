@@ -318,6 +318,9 @@ I24:
   year: 1969
   kind: image
   death_audio: false
+  rejected: 's211 thay bằng I43 (buổi tổng kết sau chuyến bay 27/07/1969): GPT soi sheet lỗi nặng ảnh tập mô phỏng dưới câu
+    tranh cãi sau chuyến bay (2026-12-07)'
+  deleted: '2026-12-07'
 I25:
   file: media/raw/I25-204LM-1-Vorbereitung-am-Startplatz-KSC-1967.jpg
   title: 204LM-1 Vorbereitung am Startplatz KSC 1967
@@ -459,6 +462,8 @@ I38:
   death_audio: false
   note: Ausschnitt 16:9 (x 80-1680, y 650-1550 của bản 2400x3000) quanh LM-1, thấy rõ tàu và ăng-ten radar; 2026-12-07 QC
     ch08 lượt 3 (thay I25); bearbeitet
+  rejected: 's208 thay bằng I41 (LM-3 Spider, AS09-21-3199): F22 sửa, lỗi 800 Hz phát hiện khi thử LM-3, không phải LM-1 (2026-12-07)'
+  deleted: '2026-12-07'
 I39:
   file: media/raw/I39-Apollo-11-Crew-Training-Juni-1969-bearbeitet.jpg
   title: Apollo-11-Crew probt Landung im Simulator (bearbeitet)
@@ -482,3 +487,42 @@ I40:
   year: 1969
   kind: image
   death_audio: false
+I41:
+  file: media/raw/I41-LM-3-Spider-Apollo-9-im-Erdorbit-07-03-1969.jpg
+  title: LM-3 Spider Apollo 9 im Erdorbit 07-03-1969
+  archive: NASA / images.nasa.gov
+  url: https://images-assets.nasa.gov/image/as9-21-3199/as9-21-3199~orig.jpg
+  license: Public Domain (NASA AS09-21-3199; images.nasa.gov)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+  note: Ausschnitt 16:9 (x 150-3850, y 1650-3731 của bản 4075x4095) quanh LM-3 Spider; 2026-12-07 thay I38 (LM-1) ở s208 theo
+    F22 sửa (lỗi 800 Hz phát hiện khi thử LM-3); bearbeitet
+I42:
+  file: media/raw/I42-Apollo-11-Crew-bei-der-ersten-Nachbesprechung-27-07-1969.jpg
+  title: Apollo-11-Crew bei der ersten Nachbesprechung 27-07-1969
+  archive: NASA / images.nasa.gov
+  url: https://images-assets.nasa.gov/image/S69-40205/S69-40205~orig.jpg
+  license: Public Domain (NASA S69-40205; images.nasa.gov)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+  note: 'Ausschnitt 16:9 (y 150-2259 của bản 3750x2448); 2026-12-07 thay I24 ở s211 (GPT soi sheet: ảnh tập mô phỏng dưới
+    câu tranh cãi sau chuyến bay); bearbeitet'
+  rejected: 'GPT soi sheet 2026-12-07: dấu NASA trên tường sát logo R góc phải trên; thay bằng I43 (S69-40209, cùng buổi tổng
+    kết)'
+  deleted: '2026-12-07'
+I43:
+  file: media/raw/I43-Apollo-11-Crew-bei-der-ersten-Nachbesprechung-MSC-27-07-1969.jpg
+  title: Apollo-11-Crew bei der ersten Nachbesprechung MSC 27-07-1969
+  archive: NASA / images.nasa.gov
+  url: https://images-assets.nasa.gov/image/S69-40209/S69-40209~orig.jpg
+  license: Public Domain (NASA S69-40209; images.nasa.gov)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+  note: 'Ausschnitt 16:9 (y 178-2412 của bản 3972x2591); 2026-12-07 thay I24 ở s211 (GPT soi sheet: ảnh tập mô phỏng dưới
+    câu tranh cãi sau chuyến bay); bearbeitet'
