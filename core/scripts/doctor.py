@@ -164,8 +164,9 @@ def main():
     for m in miss:
         print('  ' + m)
     import roles  # noqa: PLC0415
-    rp = roles.check()
-    print(f'\n== Phân vai v5 (roles_v5): {len(rp)} vấn đề')
+    import runner  # noqa: PLC0415
+    rp = roles.check() + runner.check()
+    print(f'\n== Phân vai v5 (roles_v5, runner_perms): {len(rp)} vấn đề')
     for m in rp:
         print('  ' + m)
     if a.strict and (hits or miss or rp):

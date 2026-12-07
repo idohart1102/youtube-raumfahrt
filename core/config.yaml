@@ -201,6 +201,7 @@ roles_v5:        # phân vai model v5 (Sếp chốt 2026-12-07; research/model-r
     brief: {graders: [gemini-4-neon-medium, gpt-6.2-sol]}        # 3b fact-check Neon Medium + GPT kiểm chéo
     dong_goi: {graders: [gemini-4-neon-medium]}                  # 2b qc-promise
     script_vi: {graders: []}                                     # 3c+ tài liệu cho Sếp, không chấm
+    kich_ban: {graders: [gemini-4-neon-high, gpt-6.2-sol]}       # 3c-3d máy quanh kịch bản (lint, bảng phủ, gửi chấm); Opus viết
     giong: {graders: [gemini-4-neon-high]}                       # 4a
     dung: {graders: [gpt-6.2-sol, gemini-4-neon-high]}           # 4b-4e: bỏ Codex vì GPT soi
     tao_anh: {graders: [gpt-6.2-sol]}                            # 9router: người gọi không là Codex
