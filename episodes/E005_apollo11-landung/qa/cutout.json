@@ -1,21 +1,21 @@
 {
- "ts": "2026-12-07T09:06:50",
+ "ts": "2026-12-07T09:42:30",
  "rows": [
   {
    "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/cut-bales.png",
    "verdict": "ĐẠT",
    "errors": [],
    "warnings": [
-    "chủ thể chạm biên ảnh 33% chu vi (có thể bị cắt cụt)"
+    "chủ thể chạm biên ảnh 12% chu vi (có thể bị cắt cụt)"
    ],
    "metrics": {
     "alpha": true,
-    "coverage": 0.6303,
+    "coverage": 0.5251,
     "halo_light": 0.0,
     "halo_dark": 0.0,
     "halo": 0.0,
     "soft": 1.0,
-    "touch": 0.33,
+    "touch": 0.125,
     "ring": 0
    },
    "name": "cut-bales"
@@ -24,17 +24,15 @@
    "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/cut-duke.png",
    "verdict": "ĐẠT",
    "errors": [],
-   "warnings": [
-    "chủ thể chạm biên ảnh 24% chu vi (có thể bị cắt cụt)"
-   ],
+   "warnings": [],
    "metrics": {
     "alpha": true,
-    "coverage": 0.7017,
+    "coverage": 0.5265,
     "halo_light": 0.0,
     "halo_dark": 0.0,
     "halo": 0.0,
     "soft": 1.0,
-    "touch": 0.235,
+    "touch": 0.004,
     "ring": 0
    },
    "name": "cut-duke"
@@ -44,16 +42,16 @@
    "verdict": "ĐẠT",
    "errors": [],
    "warnings": [
-    "chủ thể chạm biên ảnh 40% chu vi (có thể bị cắt cụt)"
+    "chủ thể chạm biên ảnh 18% chu vi (có thể bị cắt cụt)"
    ],
    "metrics": {
     "alpha": true,
-    "coverage": 0.6603,
+    "coverage": 0.5546,
     "halo_light": 0.0,
     "halo_dark": 0.0,
     "halo": 0.0,
     "soft": 1.0,
-    "touch": 0.4,
+    "touch": 0.177,
     "ring": 0
    },
    "name": "cut-garman"
@@ -62,17 +60,15 @@
    "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/cut-kranz.png",
    "verdict": "ĐẠT",
    "errors": [],
-   "warnings": [
-    "chủ thể chạm biên ảnh 8% chu vi (có thể bị cắt cụt)"
-   ],
+   "warnings": [],
    "metrics": {
     "alpha": true,
-    "coverage": 0.5221,
+    "coverage": 0.4808,
     "halo_light": 0.0,
     "halo_dark": 0.0,
     "halo": 0.0,
     "soft": 1.0,
-    "touch": 0.085,
+    "touch": 0.031,
     "ring": 0
    },
    "name": "cut-kranz"
@@ -93,6 +89,25 @@
     "ring": 0
    },
    "name": "sab-eagle"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/sab-erde.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [
+    "chủ thể chạm biên ảnh 6% chu vi (có thể bị cắt cụt)"
+   ],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.7861,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.062,
+    "ring": 0
+   },
+   "name": "sab-erde"
   },
   {
    "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/sab-erde-stil.png",
@@ -185,14 +200,14 @@
    "name": "sab-papier"
   },
   {
-   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/sab-papier-notiz.png",
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/sab-papier-notiz-weich.png",
    "verdict": "NỀN ĐẶC",
    "errors": [],
    "warnings": [],
    "metrics": {
     "alpha": false
    },
-   "name": "sab-papier-notiz"
+   "name": "sab-papier-notiz-weich"
   },
   {
    "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/leatherjacket/episodes/E005_apollo11-landung/media/img/sab-terrain-anflug.png",
@@ -234,10 +249,9 @@
  ],
  "errors": [],
  "warnings": [
-  "cut-bales: chủ thể chạm biên ảnh 33% chu vi (có thể bị cắt cụt)",
-  "cut-duke: chủ thể chạm biên ảnh 24% chu vi (có thể bị cắt cụt)",
-  "cut-garman: chủ thể chạm biên ảnh 40% chu vi (có thể bị cắt cụt)",
-  "cut-kranz: chủ thể chạm biên ảnh 8% chu vi (có thể bị cắt cụt)",
+  "cut-bales: chủ thể chạm biên ảnh 12% chu vi (có thể bị cắt cụt)",
+  "cut-garman: chủ thể chạm biên ảnh 18% chu vi (có thể bị cắt cụt)",
+  "sab-erde: chủ thể chạm biên ảnh 6% chu vi (có thể bị cắt cụt)",
   "sab-erde-stil: chủ thể chạm biên ảnh 6% chu vi (có thể bị cắt cụt)"
  ]
 }

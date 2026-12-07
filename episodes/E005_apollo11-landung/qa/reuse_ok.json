@@ -20,7 +20,7 @@
   "partner": null,
   "note": "máy không thấy cảnh trùng nào",
   "h": null,
-  "ts": "2026-12-07T07:49:17",
+  "ts": "2026-12-07T09:31:22",
   "by": "máy"
  },
  "s291": {
@@ -28,7 +28,15 @@
   "partner": null,
   "note": "máy không thấy cảnh trùng nào",
   "h": null,
-  "ts": "2026-12-07T07:49:17",
+  "ts": "2026-12-07T09:31:22",
+  "by": "máy"
+ },
+ "s301": {
+  "verdict": "KHÁC CẢNH",
+  "partner": null,
+  "note": "máy không thấy cảnh trùng nào",
+  "h": null,
+  "ts": "2026-12-07T09:31:22",
   "by": "máy"
  }
 }

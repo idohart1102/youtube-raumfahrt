@@ -12,7 +12,15 @@
    "speed": 0.5
   },
   {
+   "id": "s300",
    "at": "ch00_1+6.20",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F04",
+   "in": 1140.2
+  },
+  {
+   "at": "ch00_1+11.00",
    "kind": "clip",
    "year": 1969,
    "id": "s002",
@@ -191,12 +199,12 @@
   {
    "at": "ch00_3",
    "kind": "still",
-   "img": "I07",
+   "img": "I37",
    "motion": "in",
    "year": 1969,
    "anchor": {
     "x": 0.5,
-    "y": 0.1
+    "y": 0.3
    },
    "id": "s010"
   },
@@ -223,21 +231,31 @@
    "at": "ch00_4",
    "year": 1969,
    "kind": "illus",
-   "illus_method": "a",
-   "illus_reason": "Buổi tập 05/07/1969 (F29); không có hình buổi tập",
+   "illus_method": "b",
+   "illus_reason": "Buổi tập 05/07/1969 (F29): Bales (ảnh thật I07, tách nền) + mốc thời gian; không có hình buổi tập; thẻ dừng trước câu „Heute…“ (QC ch00 vòng 3)",
    "illus": {
-    "method": "a",
+    "method": "b",
     "items": [
      {
       "tag": "text",
-      "x": 960,
+      "x": 1180,
       "y": 540,
       "text": "ÜBUNG · 5. JULI 1969",
-      "at": "ch00_4+0.20",
-      "size": 48,
-      "font": "sans",
+      "at": "ch00_4:Übung",
+      "size": 44,
+      "font": "mono",
       "color": "white",
-      "anchor": "middle"
+      "anchor": "start"
+     }
+    ],
+    "layers": [
+     {
+      "img": "cut-bales",
+      "x": 0.33,
+      "y": 0.56,
+      "w": 0.3,
+      "h": 0.8169,
+      "depth": 0
      }
     ],
     "camera": {
@@ -245,29 +263,62 @@
       "s": 1.0
      },
      "to": {
-      "s": 1.06
+      "s": 1.06,
+      "x": -20
+     }
+    }
+   }
+  },
+  {
+   "id": "s297",
+   "at": "ch00_4:Heute",
+   "year": 1969,
+   "kind": "illus",
+   "illus_method": "b",
+   "illus_reason": "Câu „Heute hilft ihm ein Kollege aus einem Nebenraum“ = Garman (ảnh thật I08, tách nền); không có hình Garman lúc 20/07",
+   "illus": {
+    "method": "b",
+    "items": [],
+    "layers": [
+     {
+      "img": "cut-garman",
+      "x": 0.5,
+      "y": 0.56,
+      "w": 0.3,
+      "h": 0.9006,
+      "depth": 0
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.04
+     },
+     "to": {
+      "s": 1.0
      }
     }
    }
   },
   {
    "id": "s014",
-   "at": "ch00_4+10.00",
+   "at": "ch00_4:Und",
    "year": 1969,
    "kind": "illus",
    "illus": {
     "method": "b",
     "camera": {
      "from": {
-      "s": 1.0
+      "s": 1.0,
+      "tilt": 10
      },
      "to": {
-      "s": 1.05
+      "s": 1.08,
+      "tilt": 4
      }
     },
     "layers": [
      {
-      "img": "sab-papier-notiz",
+      "img": "sab-papier-notiz-weich",
       "x": 0.5,
       "y": 0.5,
       "w": 0.3,
@@ -390,24 +441,35 @@
      },
      {
       "tag": "text",
-      "x": 1560,
-      "y": 770,
+      "x": 1490,
+      "y": 925,
       "text": "WEST CRATER",
       "at": "ch00_5:Felsbrocken",
       "size": 24,
       "font": "mono",
       "color": "white",
-      "anchor": "middle"
+      "anchor": "end"
+     },
+     {
+      "tag": "rect",
+      "x": 240,
+      "y": 868,
+      "w": 400,
+      "h": 100,
+      "at": "ch00_5:einer",
+      "color": "#0b0f14",
+      "fill": "#0b0f14",
+      "width": 0
      },
      {
       "tag": "text",
       "x": 260,
-      "y": 910,
+      "y": 905,
       "text": "TREIBSTOFF",
-      "at": "ch00_5:Tankanzeige",
-      "size": 22,
+      "at": "ch00_5:einer",
+      "size": 28,
       "font": "mono",
-      "color": "ice",
+      "color": "white",
       "anchor": "start"
      },
      {
@@ -416,7 +478,7 @@
       "y": 930,
       "w": 360,
       "h": 26,
-      "at": "ch00_5:Tankanzeige",
+      "at": "ch00_5:einer",
       "color": "ice",
       "width": 2
      },
@@ -460,8 +522,8 @@
    "id": "s015"
   },
   {
-   "id": "s289",
-   "at": "ch00_5+10.00",
+   "id": "s301",
+   "at": "ch00_5:Menschen",
    "year": 1969,
    "kind": "still",
    "img": "I17",
@@ -523,91 +585,119 @@
    "kind": "illus",
    "illus": {
     "method": "b",
-    "items": [],
     "camera": {
      "from": {
-      "s": 1.0
+      "s": 1.0,
+      "x": 20
      },
      "to": {
-      "s": 1.1
+      "s": 1.06,
+      "x": -20
      }
     },
     "layers": [
      {
-      "x": 0.62,
-      "y": 0.5,
-      "w": 0.3,
-      "depth": 1,
-      "img": "cut-bales"
+      "img": "cut-bales",
+      "x": 0.25,
+      "y": 0.57,
+      "w": 0.28,
+      "h": 0.7624,
+      "depth": 0
      }
-    ]
-   },
-   "illus_method": "b",
-   "illus_reason": "Steve Bales (ảnh thật I07, 08/1969) tách lớp đúng lúc đọc tên"
-  },
-  {
-   "id": "s025",
-   "at": "ch01_3+5.00",
-   "year": 1969,
-   "kind": "illus",
-   "illus": {
-    "method": "a",
+    ],
     "items": [
      {
-      "tag": "text",
+      "tag": "line",
+      "x1": 900,
+      "y1": 600,
+      "x2": 1800,
+      "y2": 600,
+      "at": "ch01_3:Geboren",
+      "dur": 2.0,
+      "color": "ice",
+      "width": 3
+     },
+     {
+      "tag": "circle",
       "x": 960,
-      "y": 440,
-      "text": "OTTUMWA 1942",
-      "at": "ch01_3:Ottumwa",
-      "size": 44,
-      "font": "sans",
-      "color": "white",
-      "anchor": "middle"
+      "y": 600,
+      "r": 12,
+      "at": "ch01_3:Oktober",
+      "color": "ice",
+      "fill": "ice",
+      "grow": true,
+      "width": 0
      },
      {
       "tag": "text",
       "x": 960,
       "y": 560,
-      "text": "NASA 1964",
+      "text": "1942",
+      "at": "ch01_3:Oktober",
+      "size": 34,
+      "font": "mono",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "circle",
+      "x": 1450,
+      "y": 600,
+      "r": 12,
       "at": "ch01_3:Ende",
-      "size": 44,
-      "font": "sans",
       "color": "ice",
+      "fill": "ice",
+      "grow": true,
+      "width": 0
+     },
+     {
+      "tag": "text",
+      "x": 1450,
+      "y": 560,
+      "text": "1964",
+      "at": "ch01_3:Ende",
+      "size": 34,
+      "font": "mono",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "circle",
+      "x": 1700,
+      "y": 600,
+      "r": 12,
+      "at": "ch01_3:Mit",
+      "color": "red",
+      "fill": "red",
+      "grow": true,
+      "width": 0
+     },
+     {
+      "tag": "text",
+      "x": 1700,
+      "y": 560,
+      "text": "1966",
+      "at": "ch01_3:Mit",
+      "size": 34,
+      "font": "mono",
+      "color": "white",
       "anchor": "middle"
      },
      {
       "tag": "text",
-      "x": 960,
-      "y": 680,
+      "x": 1700,
+      "y": 650,
       "text": "GEMINI 10",
-      "at": "ch01_3:23",
-      "size": 44,
-      "font": "sans",
+      "at": "ch01_3:Mission",
+      "size": 28,
+      "font": "mono",
       "color": "ice",
       "anchor": "middle"
-     },
-     {
-      "tag": "line",
-      "x1": 660,
-      "y1": 500,
-      "x2": 1260,
-      "y2": 500,
-      "at": "ch01_3:Ottumwa",
-      "color": "dim",
-      "width": 2
      }
-    ],
-    "camera": {
-     "from": {
-      "s": 1.0
-     },
-     "to": {
-      "s": 1.06
-     }
-    }
+    ]
    },
-   "illus_method": "a",
-   "illus_reason": "Tiểu sử Bales (F26): sinh 1942 Ottumwa, vào NASA 1964, trực lần đầu Gemini 10 năm 23 tuổi; không có ảnh đúng"
+   "illus_method": "b",
+   "illus_reason": "Tiểu sử Bales (F26): ảnh thật I07 tách nền + dòng thời gian có chuyển động; không có ảnh đúng nơi/năm (QC ch01 vòng 3)"
   },
   {
    "at": "ch01_3+20.00",
@@ -621,31 +711,95 @@
    "at": "ch01_4",
    "kind": "illus",
    "illus": {
-    "method": "a",
-    "items": [
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 540,
-      "text": "KONTROLLRAUM · NEBENRÄUME",
-      "at": "ch01_4+0.30",
-      "size": 44,
-      "font": "sans",
-      "color": "white",
-      "anchor": "middle"
-     }
-    ],
+    "method": "b",
     "camera": {
      "from": {
       "s": 1.0
      },
      "to": {
-      "s": 1.06
+      "s": 1.07,
+      "y": -15
      }
-    }
+    },
+    "layers": [
+     {
+      "img": "sab-mocr-stil",
+      "x": 0.5,
+      "y": 0.64,
+      "w": 1.0,
+      "h": 1.618,
+      "depth": 0,
+      "role": "bg"
+     }
+    ],
+    "items": [
+     {
+      "tag": "rect",
+      "x": 190,
+      "y": 70,
+      "w": 300,
+      "h": 120,
+      "at": "ch01_4:Nebenräumen+0.0",
+      "color": "ice",
+      "dashed": true,
+      "width": 3
+     },
+     {
+      "tag": "rect",
+      "x": 810,
+      "y": 70,
+      "w": 300,
+      "h": 120,
+      "at": "ch01_4:Nebenräumen+0.3",
+      "color": "ice",
+      "dashed": true,
+      "width": 3
+     },
+     {
+      "tag": "rect",
+      "x": 1430,
+      "y": 70,
+      "w": 300,
+      "h": 120,
+      "at": "ch01_4:Nebenräumen+0.6",
+      "color": "ice",
+      "dashed": true,
+      "width": 3
+     },
+     {
+      "tag": "line",
+      "x1": 340,
+      "y1": 190,
+      "x2": 520,
+      "y2": 560,
+      "at": "ch01_4:Leitung+0.00",
+      "color": "ice",
+      "width": 3
+     },
+     {
+      "tag": "line",
+      "x1": 960,
+      "y1": 190,
+      "x2": 960,
+      "y2": 560,
+      "at": "ch01_4:Leitung+0.25",
+      "color": "ice",
+      "width": 3
+     },
+     {
+      "tag": "line",
+      "x1": 1580,
+      "y1": 190,
+      "x2": 1400,
+      "y2": 560,
+      "at": "ch01_4:Leitung+0.50",
+      "color": "ice",
+      "width": 3
+     }
+    ]
    },
-   "illus_method": "a",
-   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): sơ đồ phòng điều khiển và các phòng hỗ trợ phía sau, đường thoại riêng",
+   "illus_method": "b",
+   "illus_reason": "Sơ đồ: phòng điều khiển thật (ảnh I30 MOCR 20/07/1969) + các phòng hỗ trợ phía sau và đường thoại riêng (vẽ); không có hình phòng phụ (QC ch01 vòng 3)",
    "year": 1969,
    "id": "s029"
   },
@@ -680,12 +834,17 @@
    "stand_in": "Mission Control der Apollo-Ära (NASA-Film), nicht der Moment selbst"
   },
   {
+   "id": "s296",
    "at": "ch01_6",
+   "year": 1965,
    "kind": "still",
-   "img": "I11",
+   "img": "I12",
    "motion": "in",
-   "year": 1969,
-   "id": "s033"
+   "anchor": {
+    "x": 0.5,
+    "y": 0.4
+   },
+   "stand_in": "Gene Kranz an Konsole 1965 (I12): đúng người, khác năm; câu chung về vai trò Flugdirektor"
   },
   {
    "at": "ch01_6+4.50",
@@ -715,8 +874,8 @@
     "layers": [
      {
       "img": "cut-duke",
-      "x": 0.8,
-      "y": 0.5,
+      "x": 0.5,
+      "y": 0.56,
       "w": 0.3,
       "h": 0.6838,
       "depth": 0,
@@ -740,7 +899,7 @@
       "x": 260,
       "y": 690,
       "text": "GARMAN",
-      "at": "ch01_6+14.50",
+      "at": "ch01_6+15.00",
       "size": 34,
       "font": "sans",
       "color": "white",
@@ -751,7 +910,7 @@
       "x": 660,
       "y": 690,
       "text": "BALES",
-      "at": "ch01_6+14.90",
+      "at": "ch01_6+15.70",
       "size": 34,
       "font": "sans",
       "color": "white",
@@ -762,7 +921,7 @@
       "x": 1060,
       "y": 690,
       "text": "KRANZ",
-      "at": "ch01_6+15.30",
+      "at": "ch01_6+17.20",
       "size": 34,
       "font": "sans",
       "color": "white",
@@ -773,7 +932,7 @@
       "x": 1460,
       "y": 690,
       "text": "DUKE",
-      "at": "ch01_6+15.70",
+      "at": "ch01_6+18.50",
       "size": 34,
       "font": "sans",
       "color": "white",
@@ -785,7 +944,7 @@
       "y1": 640,
       "x2": 540,
       "y2": 640,
-      "at": "ch01_6+14.50",
+      "at": "ch01_6+15.50",
       "color": "ice",
       "width": 4
      },
@@ -795,7 +954,7 @@
       "y1": 640,
       "x2": 940,
       "y2": 640,
-      "at": "ch01_6+14.90",
+      "at": "ch01_6+17.00",
       "color": "ice",
       "width": 4
      },
@@ -805,7 +964,7 @@
       "y1": 640,
       "x2": 1340,
       "y2": 640,
-      "at": "ch01_6+15.30",
+      "at": "ch01_6+18.30",
       "color": "ice",
       "width": 4
      }
@@ -857,14 +1016,6 @@
    "illus_reason": "Chuỗi truyền quyết định Garman → Bales → Kranz → Duke (F33, F54); ảnh thật tách lớp"
   },
   {
-   "at": "ch01_6+19.50",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s037",
-   "src": "F05",
-   "in": 97.81
-  },
-  {
    "id": "s038",
    "at": "ch01_7",
    "year": 1969,
@@ -876,17 +1027,17 @@
    "at": "ch02_1",
    "kind": "clip",
    "year": 1969,
-   "id": "s039",
-   "src": "F04",
-   "in": 863.58
+   "id": "s040",
+   "src": "F05",
+   "in": 147.83
   },
   {
    "at": "ch02_1+5.00",
    "kind": "clip",
    "year": 1969,
-   "id": "s040",
-   "src": "F05",
-   "in": 147.83
+   "id": "s039",
+   "src": "F04",
+   "in": 863.58
   },
   {
    "id": "s041",
@@ -905,12 +1056,12 @@
    "in": 550.3
   },
   {
-   "at": "ch02_2+5.00",
+   "at": "ch02_2+2.20",
    "kind": "clip",
    "year": 1969,
    "id": "s043",
    "src": "F01",
-   "in": 1807.35,
+   "in": 1800.0,
    "speed": 0.5
   },
   {
@@ -940,13 +1091,12 @@
    "speed": 0.5
   },
   {
-   "at": "ch02_3+5.00",
-   "kind": "clip",
-   "year": 1969,
    "id": "s047",
-   "src": "F01",
-   "in": 1786.08,
-   "speed": 0.5
+   "at": "ch02_3+5.00",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F04",
+   "in": 1199.0
   },
   {
    "at": "ch02_3+10.00",
@@ -975,13 +1125,12 @@
    "speed": 0.5
   },
   {
+   "id": "s302",
    "at": "ch02_5",
-   "kind": "clip",
    "year": 1969,
-   "id": "s051",
-   "src": "F01",
-   "in": 1793.2,
-   "speed": 0.5
+   "kind": "still",
+   "img": "I05",
+   "motion": "in"
   },
   {
    "at": "ch02_6",
@@ -1002,13 +1151,13 @@
    "speed": 0.5
   },
   {
-   "at": "ch02_6+10.00",
-   "kind": "clip",
-   "year": 1969,
    "id": "s054",
+   "at": "ch02_6+10.00",
+   "year": 1969,
+   "kind": "clip",
    "src": "F01",
-   "in": 1795.7,
-   "speed": 0.5
+   "speed": 0.5,
+   "in": 1795.7
   },
   {
    "at": "ch02_6+15.00",
@@ -1143,12 +1292,20 @@
    "in": 1983.1
   },
   {
+   "id": "s298",
+   "at": "ch02_8:will",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F04",
+   "in": 1192.8
+  },
+  {
    "id": "s062",
    "at": "ch02_9",
    "year": 1969,
    "kind": "illus",
    "illus_method": "b",
-   "illus_reason": "Đèn PROG trên sơ đồ DSKY phiên bản LM của NASA (I16)",
+   "illus_reason": "Sơ đồ DSKY phiên bản LM (I16): đèn PROG sáng, mã 01202 hiện đúng câu „Zwölfhundertzwei“ (QC ch02 vòng 3)",
    "illus": {
     "method": "b",
     "items": [
@@ -1173,6 +1330,28 @@
       "color": "#f2b233",
       "fill": "rgba(242,178,51,0.55)",
       "width": 4
+     },
+     {
+      "tag": "text",
+      "x": 1092,
+      "y": 351,
+      "text": "05",
+      "at": "ch02_10:Programmalarm",
+      "size": 46,
+      "font": "mono",
+      "color": "#f2b233",
+      "anchor": "end"
+     },
+     {
+      "tag": "text",
+      "x": 1196,
+      "y": 351,
+      "text": "09",
+      "at": "ch02_10:Programmalarm",
+      "size": 46,
+      "font": "mono",
+      "color": "#f2b233",
+      "anchor": "end"
      }
     ],
     "layers": [
@@ -1191,28 +1370,106 @@
       "s": 1.0
      },
      "to": {
-      "s": 1.08
+      "s": 1.12
      }
     }
    }
   },
   {
-   "id": "s063",
-   "at": "ch02_10",
+   "id": "s309",
+   "at": "ch02_10:Er",
    "year": 1969,
    "kind": "clip",
    "src": "F01",
-   "in": 1967.2,
-   "speed": 0.5
+   "speed": 0.5,
+   "in": 1967.2
   },
   {
-   "id": "s064",
-   "at": "ch02_10+5.00",
+   "id": "s306",
+   "at": "ch02_10:Es",
    "year": 1969,
-   "kind": "clip",
-   "src": "F01",
-   "in": 1975.2,
-   "speed": 0.5
+   "kind": "illus",
+   "illus_method": "b",
+   "illus_reason": "Sơ đồ DSKY phiên bản LM (I16): đèn PROG sáng, mã 01202 hiện đúng câu „Zwölfhundertzwei“ (QC ch02 vòng 3)",
+   "illus": {
+    "method": "b",
+    "items": [
+     {
+      "tag": "rect",
+      "x": 997,
+      "y": 224,
+      "w": 202,
+      "h": 386,
+      "at": "ch02_10:Es",
+      "color": "#2a2d33",
+      "fill": "#2a2d33",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 828,
+      "y": 320,
+      "w": 92,
+      "h": 31,
+      "at": "ch02_10:Es",
+      "color": "#f2b233",
+      "fill": "rgba(242,178,51,0.55)",
+      "width": 4
+     },
+     {
+      "tag": "text",
+      "x": 1092,
+      "y": 351,
+      "text": "05",
+      "at": "ch02_10:Es",
+      "size": 46,
+      "font": "mono",
+      "color": "#f2b233",
+      "anchor": "end"
+     },
+     {
+      "tag": "text",
+      "x": 1196,
+      "y": 351,
+      "text": "09",
+      "at": "ch02_10:Es",
+      "size": 46,
+      "font": "mono",
+      "color": "#f2b233",
+      "anchor": "end"
+     },
+     {
+      "tag": "text",
+      "x": 1196,
+      "y": 427,
+      "text": "01202",
+      "at": "ch02_10:Zwölfhundertzwei",
+      "size": 52,
+      "font": "mono",
+      "color": "#f2b233",
+      "anchor": "end"
+     }
+    ],
+    "layers": [
+     {
+      "img": "sab-lmdsky",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.3,
+      "h": 0.6433,
+      "depth": 0,
+      "role": "bg"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.1
+     },
+     "to": {
+      "s": 1.16
+     }
+    }
+   }
   },
   {
    "at": "ch02_11",
@@ -1259,10 +1516,10 @@
       "x": 260,
       "y": 690,
       "text": "GARMAN",
-      "at": "ch02_11+0.00",
+      "at": "ch02_11:hinten",
       "size": 34,
       "font": "sans",
-      "color": "white",
+      "color": "ice",
       "anchor": "middle"
      },
      {
@@ -1270,7 +1527,7 @@
       "x": 660,
       "y": 690,
       "text": "BALES",
-      "at": "ch02_11+0.40",
+      "at": "ch02_11:Was",
       "size": 34,
       "font": "sans",
       "color": "white",
@@ -1281,10 +1538,10 @@
       "x": 1060,
       "y": 690,
       "text": "KRANZ",
-      "at": "ch02_11+0.80",
+      "at": "ch02_11:Was",
       "size": 34,
       "font": "sans",
-      "color": "white",
+      "color": "dim",
       "anchor": "middle"
      },
      {
@@ -1292,48 +1549,39 @@
       "x": 1460,
       "y": 690,
       "text": "DUKE",
-      "at": "ch02_11+1.20",
+      "at": "ch02_11:Was",
       "size": 34,
       "font": "sans",
-      "color": "white",
+      "color": "dim",
       "anchor": "middle"
      },
      {
       "tag": "line",
-      "x1": 380,
+      "x1": 560,
       "y1": 640,
-      "x2": 540,
+      "x2": 370,
       "y2": 640,
-      "at": "ch02_11+0.50",
+      "at": "ch02_11:hinten",
+      "dur": 1.0,
       "color": "ice",
-      "width": 4
-     },
-     {
-      "tag": "line",
-      "x1": 780,
-      "y1": 640,
-      "x2": 940,
-      "y2": 640,
-      "at": "ch02_11+0.90",
-      "color": "ice",
-      "width": 4
-     },
-     {
-      "tag": "line",
-      "x1": 1180,
-      "y1": 640,
-      "x2": 1340,
-      "y2": 640,
-      "at": "ch02_11+1.30",
-      "color": "ice",
-      "width": 4
+      "width": 5
      }
-    ]
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0,
+      "x": 40
+     },
+     "to": {
+      "s": 1.08,
+      "x": 120
+     }
+    }
    },
    "illus_method": "b",
    "illus_reason": "Không có hình kênh thoại phòng sau; sơ đồ dùng ảnh thật tách lớp (I08, I07, I11, I17) cho chuỗi người truyền quyết định",
    "year": 1969,
-   "id": "s065"
+   "id": "s307"
   },
   {
    "at": "ch02_12",
@@ -1450,7 +1698,7 @@
    "stand_in": "Mission Control der Apollo-Ära (NASA-Film), nicht der Moment selbst"
   },
   {
-   "id": "s292",
+   "id": "s258",
    "at": "ch03_1+15.00",
    "year": 1969,
    "kind": "illus",
@@ -1481,23 +1729,14 @@
    }
   },
   {
+   "id": "s071",
    "at": "ch03_2",
+   "year": 1969,
    "kind": "illus",
+   "illus_method": "b",
+   "illus_reason": "Sơ đồ buổi mô phỏng: đội huấn luyện (Koos) đưa lỗi máy tính vào buồng mô phỏng LM, phòng điều khiển theo dõi; sơ đồ DSKY NASA (I16) + nét MOCR (I30); không có hình buổi tập 05/07",
    "illus": {
-    "method": "a",
-    "items": [
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 540,
-      "text": "ÜBUNG MIT EINGEBAUTEM FEHLER",
-      "at": "ch03_2+0.30",
-      "size": 44,
-      "font": "sans",
-      "color": "white",
-      "anchor": "middle"
-     }
-    ],
+    "method": "b",
     "camera": {
      "from": {
       "s": 1.0
@@ -1505,16 +1744,86 @@
      "to": {
       "s": 1.06
      }
-    }
-   },
-   "illus_method": "a",
-   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): sơ đồ buổi mô phỏng: bàn SimSup (Koos) cài lỗi máy tính vào buồng mô phỏng LM",
-   "year": 1969,
-   "id": "s293"
+    },
+    "layers": [
+     {
+      "img": "sab-mocr-stil",
+      "x": 0.68,
+      "y": 0.6,
+      "w": 0.62,
+      "h": 1.0032,
+      "depth": 0,
+      "role": "bg"
+     },
+     {
+      "img": "sab-lmdsky",
+      "x": 0.2,
+      "y": 0.55,
+      "w": 0.18,
+      "h": 0.386,
+      "depth": 0
+     }
+    ],
+    "items": [
+     {
+      "tag": "text",
+      "x": 384,
+      "y": 170,
+      "text": "SIMULATOR",
+      "at": "ch03_2:Simulation",
+      "size": 30,
+      "font": "mono",
+      "color": "ice",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 1306,
+      "y": 230,
+      "text": "KONTROLLRAUM",
+      "at": "ch03_2:Simulation",
+      "size": 30,
+      "font": "mono",
+      "color": "ice",
+      "anchor": "middle"
+     },
+     {
+      "tag": "path",
+      "d": "M384,40 L384,250",
+      "at": "ch03_2:Computerfehler",
+      "dur": 0.8,
+      "color": "red",
+      "width": 6
+     },
+     {
+      "tag": "text",
+      "x": 410,
+      "y": 80,
+      "text": "FEHLER",
+      "at": "ch03_2:Computerfehler",
+      "size": 30,
+      "font": "mono",
+      "color": "red",
+      "anchor": "start"
+     },
+     {
+      "tag": "line",
+      "x1": 560,
+      "y1": 560,
+      "x2": 900,
+      "y2": 560,
+      "at": "ch03_2:Koos",
+      "dur": 0.8,
+      "color": "ice",
+      "width": 3,
+      "dashed": true
+     }
+    ]
+   }
   },
   {
    "id": "s072",
-   "at": "ch03_2+4.00",
+   "at": "ch03_2+10.00",
    "year": 1969,
    "kind": "still",
    "img": "I22",
@@ -1585,12 +1894,45 @@
    "illus_reason": "Lệnh hủy trong buổi tập 05/07/1969 (F29); không có hình buổi tập"
   },
   {
-   "id": "s295",
+   "id": "s308",
    "at": "ch03_5",
    "year": 1969,
-   "kind": "still",
-   "img": "I14",
-   "motion": "in"
+   "kind": "illus",
+   "illus_method": "b",
+   "illus_reason": "Sơ đồ DSKY phiên bản LM (NASA I16): máy tính trên khoang báo bình thường khi lời nói „normale Werte“ (F29)",
+   "illus": {
+    "method": "b",
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    },
+    "layers": [
+     {
+      "img": "sab-lmdsky",
+      "x": 0.5,
+      "y": 0.52,
+      "w": 0.26,
+      "h": 0.5575,
+      "depth": 0
+     }
+    ],
+    "items": [
+     {
+      "tag": "circle",
+      "x": 960,
+      "y": 560,
+      "r": 330,
+      "at": "ch03_5:normale",
+      "color": "ice",
+      "grow": true,
+      "width": 4
+     }
+    ]
+   }
   },
   {
    "id": "s078",
@@ -1628,17 +1970,34 @@
    "in": 37.15
   },
   {
-   "id": "s296",
+   "id": "s267",
    "at": "ch03_7+5.00",
-   "year": 1965,
-   "kind": "still",
-   "img": "I12",
-   "motion": "in",
-   "anchor": {
-    "x": 0.5,
-    "y": 0.4
-   },
-   "stand_in": "Gene Kranz an Konsole 1965 (I12): đúng người, khác năm; lời không nói đây là lúc 1969"
+   "year": 1969,
+   "kind": "illus",
+   "illus_method": "b",
+   "illus_reason": "Gene Kranz (ảnh thật I12 1965) tách nền, đặt giữa khung; không gán ảnh cho khoảnh khắc 1969",
+   "illus": {
+    "method": "b",
+    "items": [],
+    "layers": [
+     {
+      "img": "cut-kranz",
+      "x": 0.5,
+      "y": 0.57,
+      "w": 0.3,
+      "h": 0.9959,
+      "depth": 0
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.07
+     }
+    }
+   }
   },
   {
    "id": "s084",
@@ -1694,7 +2053,7 @@
   },
   {
    "id": "s261",
-   "at": "ch03_9+10.00",
+   "at": "ch03_9+5.00",
    "year": 1969,
    "kind": "still",
    "img": "I16",
@@ -1707,15 +2066,17 @@
     "method": "b",
     "camera": {
      "from": {
-      "s": 1.0
+      "s": 1.0,
+      "tilt": 8
      },
      "to": {
-      "s": 1.05
+      "s": 1.08,
+      "tilt": 3
      }
     },
     "layers": [
      {
-      "img": "sab-papier",
+      "img": "sab-papier-notiz-weich",
       "x": 0.5,
       "y": 0.5,
       "w": 0.3,
@@ -1724,33 +2085,10 @@
       "role": "bg"
      }
     ],
-    "items": [
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 430,
-      "text": "1201  GO",
-      "at": "ch03_10+0.30",
-      "size": 44,
-      "font": "mono",
-      "color": "#1d1a16",
-      "anchor": "middle"
-     },
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 540,
-      "text": "1202  GO",
-      "at": "ch03_10+0.80",
-      "size": 44,
-      "font": "mono",
-      "color": "#1d1a16",
-      "anchor": "middle"
-     }
-    ]
+    "items": []
    },
    "illus_method": "b",
-   "illus_reason": "Thẻ minh họa trên ảnh thật trang giấy trơn (I34); chữ đánh máy theo facts (F31), không phải tài liệu gốc của Garman",
+   "illus_reason": "Ảnh thật trang giấy trơn (I34) với nét bút mềm không đọc được: minh họa danh sách viết tay của Garman, không giả chữ viết tay, không giả tài liệu gốc (MrBeast 2026-12-06/07)",
    "year": 1969,
    "id": "s088"
   },
@@ -1761,15 +2099,17 @@
     "method": "b",
     "camera": {
      "from": {
-      "s": 1.0
+      "s": 1.0,
+      "tilt": 8
      },
      "to": {
-      "s": 1.05
+      "s": 1.08,
+      "tilt": 3
      }
     },
     "layers": [
      {
-      "img": "sab-papier",
+      "img": "sab-papier-notiz-weich",
       "x": 0.5,
       "y": 0.5,
       "w": 0.3,
@@ -1780,31 +2120,19 @@
     ],
     "items": [
      {
-      "tag": "text",
+      "tag": "circle",
       "x": 960,
-      "y": 430,
-      "text": "1201  GO",
-      "at": "ch04_1+0.30",
-      "size": 44,
-      "font": "mono",
-      "color": "#1d1a16",
-      "anchor": "middle"
-     },
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 540,
-      "text": "1202  GO",
-      "at": "ch04_1+0.80",
-      "size": 44,
-      "font": "mono",
-      "color": "#1d1a16",
-      "anchor": "middle"
+      "y": 520,
+      "r": 70,
+      "at": "ch04_1:Code",
+      "color": "ice",
+      "grow": true,
+      "width": 4
      }
     ]
    },
    "illus_method": "b",
-   "illus_reason": "Thẻ minh họa trên ảnh thật trang giấy trơn (I34); chữ đánh máy theo facts (F31), không phải tài liệu gốc của Garman",
+   "illus_reason": "Ảnh thật trang giấy trơn (I34) với nét bút mềm không đọc được: minh họa danh sách viết tay của Garman, không giả chữ viết tay, không giả tài liệu gốc (MrBeast 2026-12-06/07)",
    "year": 1969,
    "id": "s089"
   },
@@ -1816,15 +2144,6 @@
    "year": 1969,
    "stand_in": "DSKY Apollo (I13 chụp 1972, lời không gán ngày)",
    "id": "s090"
-  },
-  {
-   "at": "ch04_2+4.50",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s091",
-   "src": "F03",
-   "in": 649.81,
-   "speed": 0.5
   },
   {
    "at": "ch04_2+9.50",
@@ -1895,7 +2214,8 @@
       "h": 460,
       "at": "ch04_4:Für",
       "color": "ice",
-      "width": 3
+      "width": 6,
+      "fill": "rgba(8,12,18,0.55)"
      },
      {
       "tag": "rect",
@@ -1905,7 +2225,8 @@
       "h": 460,
       "at": "ch04_4:Für",
       "color": "ice",
-      "width": 3
+      "width": 6,
+      "fill": "rgba(8,12,18,0.55)"
      },
      {
       "tag": "rect",
@@ -1915,7 +2236,8 @@
       "h": 460,
       "at": "ch04_4:Für",
       "color": "ice",
-      "width": 3
+      "width": 6,
+      "fill": "rgba(8,12,18,0.55)"
      },
      {
       "tag": "rect",
@@ -1925,7 +2247,8 @@
       "h": 460,
       "at": "ch04_4:Für",
       "color": "ice",
-      "width": 3
+      "width": 6,
+      "fill": "rgba(8,12,18,0.55)"
      },
      {
       "tag": "rect",
@@ -1935,7 +2258,8 @@
       "h": 460,
       "at": "ch04_4:Für",
       "color": "ice",
-      "width": 3
+      "width": 6,
+      "fill": "rgba(8,12,18,0.55)"
      },
      {
       "tag": "rect",
@@ -1945,7 +2269,8 @@
       "h": 460,
       "at": "ch04_4:Für",
       "color": "ice",
-      "width": 3
+      "width": 6,
+      "fill": "rgba(8,12,18,0.55)"
      },
      {
       "tag": "rect",
@@ -1955,7 +2280,8 @@
       "h": 460,
       "at": "ch04_4:Für",
       "color": "ice",
-      "width": 3
+      "width": 6,
+      "fill": "rgba(8,12,18,0.55)"
      },
      {
       "tag": "rect",
@@ -1965,7 +2291,7 @@
       "h": 460,
       "at": "ch04_4:Aufträge+0.0",
       "color": "white",
-      "fill": "rgba(233,238,245,0.35)",
+      "fill": "rgba(233,238,245,0.55)",
       "width": 8
      },
      {
@@ -1976,7 +2302,7 @@
       "h": 460,
       "at": "ch04_4:Aufträge+0.3",
       "color": "white",
-      "fill": "rgba(233,238,245,0.35)",
+      "fill": "rgba(233,238,245,0.55)",
       "width": 8
      },
      {
@@ -1987,7 +2313,7 @@
       "h": 460,
       "at": "ch04_4:Aufträge+0.6",
       "color": "white",
-      "fill": "rgba(233,238,245,0.35)",
+      "fill": "rgba(233,238,245,0.55)",
       "width": 8
      },
      {
@@ -1998,7 +2324,7 @@
       "h": 460,
       "at": "ch04_4:Aufträge+0.9",
       "color": "white",
-      "fill": "rgba(233,238,245,0.35)",
+      "fill": "rgba(233,238,245,0.55)",
       "width": 8
      },
      {
@@ -2009,7 +2335,7 @@
       "h": 460,
       "at": "ch04_4:Aufträge+1.2",
       "color": "white",
-      "fill": "rgba(233,238,245,0.35)",
+      "fill": "rgba(233,238,245,0.55)",
       "width": 8
      },
      {
@@ -2020,7 +2346,7 @@
       "h": 460,
       "at": "ch04_4:Aufträge+1.5",
       "color": "white",
-      "fill": "rgba(233,238,245,0.35)",
+      "fill": "rgba(233,238,245,0.55)",
       "width": 8
      },
      {
@@ -2031,7 +2357,7 @@
       "h": 460,
       "at": "ch04_4:Aufträge+1.8",
       "color": "white",
-      "fill": "rgba(233,238,245,0.35)",
+      "fill": "rgba(233,238,245,0.55)",
       "width": 8
      },
      {
@@ -2051,24 +2377,6 @@
    "illus_reason": "So sánh ngăn bàn trên ảnh thật mô-đun bộ nhớ lõi từ AGC (I31, PD); ô sáng do Remotion (F19)",
    "year": 1969,
    "id": "s096"
-  },
-  {
-   "at": "ch04_4+10.00",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s097",
-   "src": "F01",
-   "in": 1882.42,
-   "speed": 0.5
-  },
-  {
-   "at": "ch04_4+15.00",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s098",
-   "src": "F01",
-   "in": 1813.8,
-   "speed": 0.5
   },
   {
    "at": "ch04_5",
@@ -2103,7 +2411,8 @@
       "h": 460,
       "at": "ch04_5+0.50",
       "color": "ice",
-      "width": 3
+      "width": 6,
+      "fill": "rgba(8,12,18,0.55)"
      },
      {
       "tag": "rect",
@@ -2113,7 +2422,8 @@
       "h": 460,
       "at": "ch04_5+1.20",
       "color": "ice",
-      "width": 3
+      "width": 6,
+      "fill": "rgba(8,12,18,0.55)"
      },
      {
       "tag": "rect",
@@ -2123,7 +2433,8 @@
       "h": 460,
       "at": "ch04_5+1.90",
       "color": "ice",
-      "width": 3
+      "width": 6,
+      "fill": "rgba(8,12,18,0.55)"
      },
      {
       "tag": "rect",
@@ -2133,7 +2444,8 @@
       "h": 460,
       "at": "ch04_5+2.60",
       "color": "ice",
-      "width": 3
+      "width": 6,
+      "fill": "rgba(8,12,18,0.55)"
      },
      {
       "tag": "rect",
@@ -2143,7 +2455,8 @@
       "h": 460,
       "at": "ch04_5+3.30",
       "color": "ice",
-      "width": 3
+      "width": 6,
+      "fill": "rgba(8,12,18,0.55)"
      },
      {
       "tag": "rect",
@@ -2153,7 +2466,8 @@
       "h": 460,
       "at": "ch04_5+4.00",
       "color": "ice",
-      "width": 3
+      "width": 6,
+      "fill": "rgba(8,12,18,0.55)"
      },
      {
       "tag": "rect",
@@ -2163,7 +2477,8 @@
       "h": 460,
       "at": "ch04_5+4.70",
       "color": "ice",
-      "width": 3
+      "width": 6,
+      "fill": "rgba(8,12,18,0.55)"
      },
      {
       "tag": "rect",
@@ -2173,7 +2488,7 @@
       "h": 460,
       "at": "ch04_5:wichtigen+0.0",
       "color": "white",
-      "fill": "rgba(233,238,245,0.35)",
+      "fill": "rgba(233,238,245,0.55)",
       "width": 8
      },
      {
@@ -2184,7 +2499,7 @@
       "h": 460,
       "at": "ch04_5:wichtigen+0.3",
       "color": "white",
-      "fill": "rgba(233,238,245,0.35)",
+      "fill": "rgba(233,238,245,0.55)",
       "width": 8
      },
      {
@@ -2195,7 +2510,7 @@
       "h": 460,
       "at": "ch04_5:wichtigen+0.6",
       "color": "white",
-      "fill": "rgba(233,238,245,0.35)",
+      "fill": "rgba(233,238,245,0.55)",
       "width": 8
      },
      {
@@ -2226,36 +2541,13 @@
    "speed": 0.5
   },
   {
+   "id": "s304",
    "at": "ch04_6",
-   "kind": "illus",
-   "illus": {
-    "method": "a",
-    "items": [
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 540,
-      "text": "WICHTIGES ZUERST",
-      "at": "ch04_6+0.30",
-      "size": 44,
-      "font": "sans",
-      "color": "white",
-      "anchor": "middle"
-     }
-    ],
-    "camera": {
-     "from": {
-      "s": 1.0
-     },
-     "to": {
-      "s": 1.06
-     }
-    }
-   },
-   "illus_method": "a",
-   "illus_reason": "Minh họa (không có tư liệu hợp pháp đúng lúc): sơ đồ ưu tiên tác vụ (không ảnh người), dòng chữ tên nhóm phần mềm",
-   "year": 1969,
-   "id": "s101"
+   "year": 1966,
+   "kind": "still",
+   "img": "I31",
+   "motion": "in",
+   "stand_in": "Speichermodul des Apollo-Bordcomputers (Foto, 1966): đúng loại vật, khác năm; lời chỉ nói nhóm MIT xây phần mềm, không nói đây là máy của Apollo 11"
   },
   {
    "at": "ch04_7",
@@ -2302,7 +2594,7 @@
       "x": 260,
       "y": 690,
       "text": "GARMAN",
-      "at": "ch04_7+0.00",
+      "at": "ch04_7",
       "size": 34,
       "font": "sans",
       "color": "white",
@@ -2313,7 +2605,7 @@
       "x": 660,
       "y": 690,
       "text": "BALES",
-      "at": "ch04_7+0.40",
+      "at": "ch04_7+0.3",
       "size": 34,
       "font": "sans",
       "color": "white",
@@ -2324,10 +2616,10 @@
       "x": 1060,
       "y": 690,
       "text": "KRANZ",
-      "at": "ch04_7+0.80",
+      "at": "ch04_7+0.3",
       "size": 34,
       "font": "sans",
-      "color": "white",
+      "color": "dim",
       "anchor": "middle"
      },
      {
@@ -2335,10 +2627,10 @@
       "x": 1460,
       "y": 690,
       "text": "DUKE",
-      "at": "ch04_7+1.20",
+      "at": "ch04_7+0.3",
       "size": 34,
       "font": "sans",
-      "color": "white",
+      "color": "dim",
       "anchor": "middle"
      },
      {
@@ -2347,31 +2639,20 @@
       "y1": 640,
       "x2": 540,
       "y2": 640,
-      "at": "ch04_7+0.50",
+      "at": "ch04_7:sagt",
+      "dur": 0.8,
       "color": "ice",
-      "width": 4
-     },
-     {
-      "tag": "line",
-      "x1": 780,
-      "y1": 640,
-      "x2": 940,
-      "y2": 640,
-      "at": "ch04_7+0.90",
-      "color": "ice",
-      "width": 4
-     },
-     {
-      "tag": "line",
-      "x1": 1180,
-      "y1": 640,
-      "x2": 1340,
-      "y2": 640,
-      "at": "ch04_7+1.30",
-      "color": "ice",
-      "width": 4
+      "width": 5
      }
-    ]
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.07
+     }
+    }
    },
    "illus_method": "b",
    "illus_reason": "Không có hình kênh thoại phòng sau; sơ đồ dùng ảnh thật tách lớp (I08, I07, I11, I17) cho chuỗi người truyền quyết định",
@@ -2379,13 +2660,12 @@
    "id": "s102"
   },
   {
+   "id": "s033",
    "at": "ch04_8",
-   "kind": "clip",
    "year": 1969,
-   "id": "s103",
-   "src": "F01",
-   "in": 1889.89,
-   "speed": 0.5
+   "kind": "still",
+   "img": "I11",
+   "motion": "right"
   },
   {
    "at": "ch04_8+5.00",
@@ -2441,10 +2721,10 @@
       "x": 260,
       "y": 690,
       "text": "GARMAN",
-      "at": "ch04_9+0.00",
+      "at": "ch04_9",
       "size": 34,
       "font": "sans",
-      "color": "white",
+      "color": "dim",
       "anchor": "middle"
      },
      {
@@ -2452,7 +2732,7 @@
       "x": 660,
       "y": 690,
       "text": "BALES",
-      "at": "ch04_9+0.40",
+      "at": "ch04_9",
       "size": 34,
       "font": "sans",
       "color": "white",
@@ -2463,7 +2743,7 @@
       "x": 1060,
       "y": 690,
       "text": "KRANZ",
-      "at": "ch04_9+0.80",
+      "at": "ch04_9:Kranz",
       "size": 34,
       "font": "sans",
       "color": "white",
@@ -2474,7 +2754,7 @@
       "x": 1460,
       "y": 690,
       "text": "DUKE",
-      "at": "ch04_9+1.20",
+      "at": "ch04_9:Duke",
       "size": 34,
       "font": "sans",
       "color": "white",
@@ -2486,9 +2766,10 @@
       "y1": 640,
       "x2": 540,
       "y2": 640,
-      "at": "ch04_9+0.50",
-      "color": "ice",
-      "width": 4
+      "at": "ch04_9",
+      "dur": 0.8,
+      "color": "dim",
+      "width": 5
      },
      {
       "tag": "line",
@@ -2496,9 +2777,10 @@
       "y1": 640,
       "x2": 940,
       "y2": 640,
-      "at": "ch04_9+0.90",
+      "at": "ch04_9:Kranz",
+      "dur": 0.8,
       "color": "ice",
-      "width": 4
+      "width": 5
      },
      {
       "tag": "line",
@@ -2506,11 +2788,20 @@
       "y1": 640,
       "x2": 1340,
       "y2": 640,
-      "at": "ch04_9+1.30",
+      "at": "ch04_9:Duke",
+      "dur": 0.8,
       "color": "ice",
-      "width": 4
+      "width": 5
      }
-    ]
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.07
+     }
+    }
    },
    "illus_method": "b",
    "illus_reason": "Không có hình kênh thoại phòng sau; sơ đồ dùng ảnh thật tách lớp (I08, I07, I11, I17) cho chuỗi người truyền quyết định",
@@ -2567,13 +2858,124 @@
    "speed": 0.5
   },
   {
+   "id": "s305",
    "at": "ch04_12+5.00",
-   "kind": "clip",
    "year": 1969,
-   "id": "s111",
-   "src": "F01",
-   "in": 1898.31,
-   "speed": 0.5
+   "kind": "illus",
+   "illus_method": "b",
+   "illus_reason": "Sơ đồ DSKY phiên bản LM (I16): Aldrin gọi hiển thị Verb 16 / Noun 68 thì báo động lại hiện (F15)",
+   "illus": {
+    "method": "b",
+    "items": [
+     {
+      "tag": "rect",
+      "x": 1133,
+      "y": 234,
+      "w": 66,
+      "h": 52,
+      "at": "ch00_1+16.20",
+      "color": "#2a2d33",
+      "fill": "#2a2d33",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 1003,
+      "y": 314,
+      "w": 92,
+      "h": 42,
+      "at": "ch00_1+16.20",
+      "color": "#2a2d33",
+      "fill": "#2a2d33",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 1133,
+      "y": 314,
+      "w": 66,
+      "h": 42,
+      "at": "ch00_1+16.20",
+      "color": "#2a2d33",
+      "fill": "#2a2d33",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 1003,
+      "y": 384,
+      "w": 196,
+      "h": 49,
+      "at": "ch00_1+16.20",
+      "color": "#2a2d33",
+      "fill": "#2a2d33",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 1003,
+      "y": 467,
+      "w": 196,
+      "h": 49,
+      "at": "ch00_1+16.20",
+      "color": "#2a2d33",
+      "fill": "#2a2d33",
+      "width": 0
+     },
+     {
+      "tag": "rect",
+      "x": 1003,
+      "y": 550,
+      "w": 196,
+      "h": 49,
+      "at": "ch00_1+16.20",
+      "color": "#2a2d33",
+      "fill": "#2a2d33",
+      "width": 0
+     },
+     {
+      "tag": "text",
+      "x": 1092,
+      "y": 351,
+      "text": "16",
+      "at": "ch04_12+5.00",
+      "size": 46,
+      "font": "mono",
+      "color": "#f2b233",
+      "anchor": "end"
+     },
+     {
+      "tag": "text",
+      "x": 1196,
+      "y": 351,
+      "text": "68",
+      "at": "ch04_12+5.00",
+      "size": 46,
+      "font": "mono",
+      "color": "#f2b233",
+      "anchor": "end"
+     }
+    ],
+    "layers": [
+     {
+      "img": "sab-lmdsky",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.3,
+      "h": 0.6433,
+      "depth": 0,
+      "role": "bg"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.04
+     },
+     "to": {
+      "s": 1.12
+     }
+    }
+   }
   },
   {
    "at": "ch05_1",
@@ -2751,119 +3153,107 @@
    "kind": "illus",
    "illus": {
     "method": "b",
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    },
     "layers": [
      {
-      "img": "cut-garman",
-      "x": 0.135,
-      "y": 0.3962,
-      "w": 0.1,
-      "h": 0.3002,
-      "depth": 0
-     },
-     {
-      "img": "cut-bales",
-      "x": 0.345,
-      "y": 0.4102,
-      "w": 0.1,
-      "h": 0.2723,
-      "depth": 0
-     },
-     {
-      "img": "cut-kranz",
-      "x": 0.55,
-      "y": 0.3803,
-      "w": 0.1,
-      "h": 0.332,
-      "depth": 0
-     },
-     {
-      "img": "cut-duke",
-      "x": 0.76,
-      "y": 0.4323,
-      "w": 0.1,
-      "h": 0.2279,
-      "depth": 0
+      "img": "sab-mocr-stil",
+      "x": 0.5,
+      "y": 0.62,
+      "w": 1.0,
+      "h": 1.618,
+      "depth": 0,
+      "role": "bg"
      }
     ],
     "items": [
      {
       "tag": "text",
       "x": 260,
-      "y": 690,
+      "y": 300,
       "text": "GARMAN",
-      "at": "ch05_7+0.00",
-      "size": 34,
-      "font": "sans",
+      "at": "ch05_7",
+      "size": 38,
+      "font": "mono",
       "color": "white",
       "anchor": "middle"
      },
      {
       "tag": "text",
-      "x": 660,
-      "y": 690,
+      "x": 700,
+      "y": 300,
       "text": "BALES",
-      "at": "ch05_7+0.40",
-      "size": 34,
-      "font": "sans",
+      "at": "ch05_7:Bales",
+      "size": 38,
+      "font": "mono",
       "color": "white",
       "anchor": "middle"
      },
      {
       "tag": "text",
-      "x": 1060,
-      "y": 690,
+      "x": 1180,
+      "y": 300,
       "text": "KRANZ",
-      "at": "ch05_7+0.80",
-      "size": 34,
-      "font": "sans",
+      "at": "ch05_7:Kette",
+      "size": 38,
+      "font": "mono",
       "color": "white",
       "anchor": "middle"
      },
      {
       "tag": "text",
-      "x": 1460,
-      "y": 690,
+      "x": 1640,
+      "y": 300,
       "text": "DUKE",
-      "at": "ch05_7+1.20",
-      "size": 34,
-      "font": "sans",
+      "at": "ch05_7:Kette+0.3",
+      "size": 38,
+      "font": "mono",
       "color": "white",
       "anchor": "middle"
      },
      {
       "tag": "line",
       "x1": 380,
-      "y1": 640,
-      "x2": 540,
-      "y2": 640,
-      "at": "ch05_7+0.50",
+      "y1": 320,
+      "x2": 580,
+      "y2": 320,
+      "at": "ch05_7:type",
+      "dur": 0.6,
       "color": "ice",
-      "width": 4
+      "width": 6
      },
      {
       "tag": "line",
-      "x1": 780,
-      "y1": 640,
-      "x2": 940,
-      "y2": 640,
-      "at": "ch05_7+0.90",
+      "x1": 820,
+      "y1": 320,
+      "x2": 1060,
+      "y2": 320,
+      "at": "ch05_7:Kette",
+      "dur": 0.6,
       "color": "ice",
-      "width": 4
+      "width": 6
      },
      {
       "tag": "line",
-      "x1": 1180,
-      "y1": 640,
-      "x2": 1340,
-      "y2": 640,
-      "at": "ch05_7+1.30",
+      "x1": 1300,
+      "y1": 320,
+      "x2": 1540,
+      "y2": 320,
+      "at": "ch05_7:Kette+0.3",
+      "dur": 0.6,
       "color": "ice",
-      "width": 4
+      "width": 6
      }
     ]
    },
    "illus_method": "b",
-   "illus_reason": "Không có hình kênh thoại phòng sau; sơ đồ dùng ảnh thật tách lớp (I08, I07, I11, I17) cho chuỗi người truyền quyết định",
+   "illus_reason": "Chuỗi truyền lời „Same type“ trên sơ đồ nét phòng điều khiển (I30), không ảnh người khác ngày (sheet 2026-12-07)",
    "year": 1969,
    "id": "s126"
   },
@@ -2890,119 +3280,104 @@
    "kind": "illus",
    "illus": {
     "method": "b",
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.06
+     }
+    },
     "layers": [
      {
-      "img": "cut-garman",
-      "x": 0.135,
-      "y": 0.3962,
-      "w": 0.1,
-      "h": 0.3002,
+      "img": "sab-erde",
+      "x": 0.14,
+      "y": 0.5,
+      "w": 0.2,
+      "h": 0.401,
       "depth": 0
      },
      {
-      "img": "cut-bales",
-      "x": 0.345,
-      "y": 0.4102,
-      "w": 0.1,
-      "h": 0.2723,
-      "depth": 0
-     },
-     {
-      "img": "cut-kranz",
-      "x": 0.55,
-      "y": 0.3803,
-      "w": 0.1,
-      "h": 0.332,
-      "depth": 0
-     },
-     {
-      "img": "cut-duke",
-      "x": 0.76,
-      "y": 0.4323,
-      "w": 0.1,
-      "h": 0.2279,
+      "img": "sab-eagle",
+      "x": 0.86,
+      "y": 0.5,
+      "w": 0.14,
+      "h": 0.2035,
       "depth": 0
      }
     ],
     "items": [
      {
-      "tag": "text",
-      "x": 260,
-      "y": 690,
-      "text": "GARMAN",
-      "at": "ch05_8+0.00",
-      "size": 34,
-      "font": "sans",
-      "color": "white",
-      "anchor": "middle"
-     },
-     {
-      "tag": "text",
-      "x": 660,
-      "y": 690,
-      "text": "BALES",
-      "at": "ch05_8+0.40",
-      "size": 34,
-      "font": "sans",
-      "color": "white",
-      "anchor": "middle"
-     },
-     {
-      "tag": "text",
-      "x": 1060,
-      "y": 690,
-      "text": "KRANZ",
-      "at": "ch05_8+0.80",
-      "size": 34,
-      "font": "sans",
-      "color": "white",
-      "anchor": "middle"
-     },
-     {
-      "tag": "text",
-      "x": 1460,
-      "y": 690,
-      "text": "DUKE",
-      "at": "ch05_8+1.20",
-      "size": 34,
-      "font": "sans",
-      "color": "white",
-      "anchor": "middle"
-     },
-     {
       "tag": "line",
-      "x1": 380,
-      "y1": 640,
-      "x2": 540,
-      "y2": 640,
-      "at": "ch05_8+0.50",
-      "color": "ice",
-      "width": 4
+      "x1": 330,
+      "y1": 540,
+      "x2": 1560,
+      "y2": 540,
+      "at": "ch05_8:Leitungen",
+      "dur": 1.0,
+      "color": "dim",
+      "width": 3,
+      "dashed": true
      },
      {
-      "tag": "line",
-      "x1": 780,
-      "y1": 640,
-      "x2": 940,
-      "y2": 640,
-      "at": "ch05_8+0.90",
+      "tag": "circle",
+      "x": 560,
+      "y": 540,
+      "r": 26,
+      "at": "ch05_8:Bumm",
       "color": "ice",
-      "width": 4
+      "fill": "ice",
+      "grow": true,
+      "width": 0
      },
      {
-      "tag": "line",
-      "x1": 1180,
-      "y1": 640,
-      "x2": 1340,
-      "y2": 640,
-      "at": "ch05_8+1.30",
+      "tag": "circle",
+      "x": 940,
+      "y": 540,
+      "r": 26,
+      "at": "ch05_8:bumm",
       "color": "ice",
-      "width": 4
+      "fill": "ice",
+      "grow": true,
+      "width": 0
+     },
+     {
+      "tag": "circle",
+      "x": 1320,
+      "y": 540,
+      "r": 26,
+      "at": "ch05_8:bumm+0.3",
+      "color": "ice",
+      "fill": "ice",
+      "grow": true,
+      "width": 0
+     },
+     {
+      "tag": "text",
+      "x": 330,
+      "y": 760,
+      "text": "HOUSTON",
+      "at": "ch05_8:Houston",
+      "size": 30,
+      "font": "mono",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "text",
+      "x": 1650,
+      "y": 760,
+      "text": "EAGLE",
+      "at": "ch05_8:Mond",
+      "size": 30,
+      "font": "mono",
+      "color": "white",
+      "anchor": "middle"
      }
     ]
    },
    "illus_method": "b",
-   "illus_reason": "Không có hình kênh thoại phòng sau; sơ đồ dùng ảnh thật tách lớp (I08, I07, I11, I17) cho chuỗi người truyền quyết định",
+   "illus_reason": "Đường thoại Houston → Eagle (ảnh thật Trái Đất I36 và Eagle I15 tách nền), ba nhịp „Bumm“ chạy theo lời Garman (F); sheet 2026-12-07",
    "year": 1969,
    "id": "s129"
   },
@@ -3380,36 +3755,36 @@
      },
      {
       "tag": "text",
-      "x": 1190,
+      "x": 1290,
       "y": 424,
       "text": "HÖHE",
       "at": "ch06_7:Höhe",
-      "size": 34,
+      "size": 32,
       "font": "mono",
-      "color": "#f2b233",
-      "anchor": "end"
+      "color": "white",
+      "anchor": "start"
      },
      {
       "tag": "text",
-      "x": 1190,
+      "x": 1290,
       "y": 507,
       "text": "SINKRATE",
       "at": "ch06_7:Sinkrate",
-      "size": 34,
+      "size": 32,
       "font": "mono",
-      "color": "#f2b233",
-      "anchor": "end"
+      "color": "white",
+      "anchor": "start"
      },
      {
       "tag": "text",
-      "x": 1190,
+      "x": 1290,
       "y": 591,
       "text": "VORWÄRTS",
       "at": "ch06_7:Vorwärtsgeschwindigkeit",
-      "size": 34,
+      "size": 32,
       "font": "mono",
-      "color": "#f2b233",
-      "anchor": "end"
+      "color": "white",
+      "anchor": "start"
      }
     ],
     "layers": [
@@ -4289,28 +4664,31 @@
    "at": "ch09_2+5.00",
    "kind": "illus",
    "illus": {
-    "method": "b",
-    "layers": [
-     {
-      "x": 0.62,
-      "y": 0.5,
-      "w": 0.3,
-      "depth": 1,
-      "img": "cut-garman"
-     }
-    ],
-    "items": [],
+    "method": "a",
     "camera": {
      "from": {
       "s": 1.0
      },
      "to": {
-      "s": 1.1
+      "s": 1.05
      }
-    }
+    },
+    "items": [
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 540,
+      "text": "„DAS IST OKAY“",
+      "at": "ch09_2+5.30",
+      "size": 64,
+      "font": "mono",
+      "color": "white",
+      "anchor": "middle"
+     }
+    ]
    },
-   "illus_method": "b",
-   "illus_reason": "Lời Bales nói về Garman; ảnh thật Garman (I08) tách lớp, không có phim",
+   "illus_method": "a",
+   "illus_reason": "Lời Bales thuật Garman nói „Das ist okay“ (F); không có hình Garman lúc đó (sheet 2026-12-07)",
    "year": 1969
   },
   {
@@ -4635,7 +5013,8 @@
     ]
    },
    "illus_method": "b",
-   "illus_reason": "Steve Bales (ảnh thật I07) tách nền dưới lời Nixon về chàng trai 26 tuổi"
+   "illus_reason": "Steve Bales (ảnh thật I07) tách nền dưới lời Nixon về chàng trai 26 tuổi",
+   "caption": "Steve Bales · August 1969"
   },
   {
    "id": "s239b",

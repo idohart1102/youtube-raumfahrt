@@ -125,6 +125,17 @@ I07:
   year: 1969
   kind: image
   death_audio: false
+I37:
+  file: media/raw/I37-Steve-Bales-August-1969-bearbeitet.jpg
+  title: Steve Bales August 1969 (bearbeitet)
+  archive: Wikimedia Commons
+  url: https://upload.wikimedia.org/wikipedia/commons/e/e2/Steve_bales.jpg
+  license: CC0 (Commons File:Steve_bales.jpg, NASA Aug 1969)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+  note: "bản sửa từ I07 (2026-12-07, QC ch00 vòng 3): ảnh nguyên khung giữa khung 16:9, hai bên nền mờ tối từ chính ảnh, nén vùng cháy sáng, làm mềm hạt in báo; bearbeitet"
 I08:
   file: media/raw/I08-Jack-Garman-Auszeichnung.jpg
   title: Jack Garman Auszeichnung
