@@ -424,3 +424,4 @@ Giữ nguyên: **người làm không tự chấm**; Neon High chỉ chấm; Opu
 
 ### 11.4 Việc chưa làm trong lượt áp luật này
 Sổ tay đạo diễn, `candidates.py`, `pack.py`, cảnh báo nguồn tập trung, vai `script-vi`/`facts-xcheck`, mở E006: để lượt sau (MrBeast giao).
+Cập nhật 2026-12-07 (lượt máy, MrBeast giao): đã làm `roles.py` (script đọc `roles_v5`), `candidates.py`, `pack.py`, `facts_xcheck.py`, vai `script-vi`, cảnh báo nguồn tập trung, sổ tay đạo diễn (`craft-playbook.md` H, chờ MrBeast duyệt); chạy khô trên bản sao E003. Còn: sửa các skill theo bảng 4.2, danh sách quyền người chạy máy, mở E006.

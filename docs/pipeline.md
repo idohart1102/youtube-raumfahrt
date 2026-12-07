@@ -286,3 +286,13 @@ Căn cứ: `research/model-roles-v5.md` (Fable 5.2 vòng 3 ĐẠT 84/100; mục 
 5. **Gemini theo tên model**: Neon High chỉ chấm; Neon Medium chạy máy, chấm dữ kiện/lời hứa/gói, tóm `script.vi.md`, quét sóng, số liệu sau đăng, điều phối; Neon Low tìm tư liệu + chạy máy thumbnail; Carbon Medium nghiên cứu + chấm thumbnail.
 6. **Vai tạo ảnh AI**: 9router `cx/gpt-image-2.6-sunburst`. Chỉ ở chỗ luật đã cho ảnh 9router (minh họa/sa bàn; thứ tự ảnh thật cắt nền → 3D NASA → 9router; **không** cho tàu/thiết bị thật có tên; **không tính** vào sàn tư liệu thật 75%). Chuỗi: Opus viết ý đồ + prompt → người chạy máy gọi `gen_images.py` → GPT soi `gpt_review.py asset`.
 Bảng đầy đủ hạng mục → model → mức: `research/model-roles-v5.md` mục 11.3.
+
+7. **Máy của v5** (2026-12-07, lên main trước khi mở E006; E004, E005 không nhận):
+   - `core/scripts/roles.py`: đọc `roles_v5` (điều phối, chuỗi người chạy máy theo bước trừ người chấm của bước, mức Opus theo phiên). `roles.py show|runner <bước> [--skip n]|orchestrator <bước> [--vidiq]|check`. `gemini_run.py`, `gpt_review.py`, `gen_images.py` lấy model/mức từ đây (tập cũ giữ bảng cũ, cùng model). `doctor.py` báo cấu hình vai sai.
+   - `gen_images.py --runner <model>`: từ E006 bắt buộc, chặn người gọi là người soi (Codex) hoặc ngoài chuỗi bước `tao_anh`.
+   - `candidates.py <mã> --chapter chNN`: tờ ứng viên (1 mốc lời × ≤ 3 ứng viên × 3 khung ~470 px; câu ngắn gộp tới ≥ 4 s); `--more <mốc> [--src --range]`, `--zoom <mốc>/<A>/<n>`, `--replace <id,…>|--replace-review` (tờ thay thế sau ảnh ghép), `--remote` (đọc khung từ url khi máy không còn file nguồn).
+   - `pack.py <mã> --session <phiên> [--chapter chNN]`: gói đầu vào ≤ 60 nghìn token mỗi phiên Opus theo bảng 4.3 (`--list` xem phiên); không đưa nguyên `edl.json`, `gates.jsonl`, `log.md`, phiếu chấm.
+   - `facts_xcheck.py <mã>`: GPT 6.2 sol kiểm chéo số/ngày/trích một lượt mỗi bản `facts.md`, gộp với phiếu Neon Medium thành `qa/facts_nghi.md` (đầu vào phiên brief).
+   - `gemini_run.py --role script-vi <mã>`: Neon Medium tóm `script.vi.md` theo khung cố định (máy kiểm khung rồi mới ghi). `--role playbook-check`: đối chiếu sổ tay đạo diễn với luật.
+   - `coverage.py`: từ E006 cảnh báo nguồn tập trung (một nguồn > 40% thời lượng dự kiến của chương); `--concentration` chỉ in.
+   - Sổ tay đạo diễn: `docs/craft-playbook.md` phụ lục H (tầng sổ tay, không thêm luật).
