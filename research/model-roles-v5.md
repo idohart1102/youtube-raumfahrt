@@ -1,5 +1,5 @@
 # Phân vai model luồng v5 cho Raumzeugen (audit phương án nháp của MrBeast + phương án sửa)
-Người viết: Opus 5.5 (worker audit, effort High), 2026-12-07. Trạng thái: **đề xuất chờ Sếp chốt**, chưa áp. Không sửa code, luồng, tập nào.
+Người viết: Opus 5.5 (worker audit, effort High), 2026-12-07. Trạng thái: **Fable 5.2 vòng 3 ĐẠT 84/100** (đã sửa theo 4 lỗi vừa, 5 lỗi nhẹ của phiếu vòng 3, không chấm lại); **đề xuất chờ Sếp chốt**, chưa áp. Không sửa code, luồng, tập nào.
 Bản 3 (sửa theo phiếu Fable 5.2 vòng 2, 78/100, `research/model-roles-v5-fable-v2.md`: đếm lại lỗi E005 theo loại, giá có bản chép và thời hạn bộ nhớ đệm đo thật, một phiên mỗi chương, người chạy máy khác người chấm, chốt chặn Sonnet điều phối). Bản 2 (sửa theo phiếu vòng 1, 67/100, `research/model-roles-v5-fable-v1.md`): bỏ mọi bước thử; vai mới chỉ giao cho model đã làm đúng loại việc đó ở E001-E005, chỗ nào không có kinh nghiệm thì ghi rõ và có đường lui; tính lại tiền có nguồn giá; thêm giờ đồng hồ, RAM, hạn mức; sửa số.
 
 Căn cứ chỉ đọc: `AGENTS.md`, `docs/channel-dna.md` 5.5, `docs/decisions.md`, `docs/pipeline.md` (mục 0-11, gồm cổng frame-check sổ lỗi 83), `docs/error-log.md` (1-83), `core/config.yaml`, skill `.agents/skills/*`, `research/pipeline-v4-proposal.md`. **Số liệu thật** của 5 tập (chụp 2026-12-07 khoảng 07:30; E004, E005 đang dở nên số còn trôi): `status.py metrics` (E001 repo chính, E002 pollock, E003 wahoo, E004 tuna, E005 leatherjacket), `status.yaml`, `qa/gates.jsonl`, `qa/gemini_runs.jsonl`, `qa/gpt_review.jsonl`, `qa/qc-chapter_*.md`, `log.md`. Bản chép số đo: `research/model-roles-v5-data/`.
@@ -21,7 +21,7 @@ Căn cứ chỉ đọc: `AGENTS.md`, `docs/channel-dna.md` 5.5, `docs/decisions.
 3. **Việc máy chuyển khỏi Opus** sang người chạy theo thứ tự Sếp đặt: **Gemini** (`agy`, Neon Medium; Neon Low ở bước thumbnail) → **Codex** → **Sonnet** (đường lui `pipeline.md` 6.4); người chạy máy luôn khác model với người chấm của bước nên Codex bị bỏ ở các bước GPT soi. Phần này **chưa có kinh nghiệm** ở dự án (mọi lượt Gemini/GPT trước nay là một lời nhắc, không phải worker nhiều bước): chạy thẳng trên E006, hỏng 2 lần một việc thì lui ngay.
 4. **Phiên Opus ngắn theo việc, gói đầu vào gọn** (≤ 60 nghìn token kể cả ảnh), không đọc file lớn trọn vẹn.
 
-**Ước tính Claude mỗi tập** (mục 5, bốn mức): Opus đọc ngữ cảnh **25 / 41,5 / 61 triệu** (thấp / giữa / cao) so 431 triệu: **−86 đến −94%**. Tiền Claude **$34-54 / $51-72 / $76-105** so $119,5: **mức giữa −40 đến −57%** (cả dải −12 đến −71%), vì phần ghi bộ nhớ đệm chiếm phần lớn tiền khi phiên ngắn. Nếu chưa cắt được ngữ cảnh mở phiên thì tiền chỉ giảm 25-46%. Khoảng 4/5 mức giảm token đến từ phiên gọn, 1/5 từ chuyển việc máy khỏi Opus. Nháp MrBeast ghi 75-85%: đúng nếu đo bằng token, quá lạc quan nếu đo bằng tiền. **Kỳ vọng chất lượng thận trọng**: sổ lỗi 81 (xem khung trước khi chọn) đã chốt 2026-12-06 nhưng E005 lập kế hoạch cảnh cùng ngày vẫn trượt 87% cảnh ở lượt soi đầu (`log.md` không ghi có xem khung hay không); v5 buộc xem khung bằng cách tờ ứng viên là đầu vào duy nhất của phiên chương, nhưng chưa tập nào chạy cách này.
+**Ước tính Claude mỗi tập** (mục 5, bốn mức): Opus đọc ngữ cảnh **27,5 / 44,7 / 65 triệu** (thấp / giữa / cao) so 431 triệu: **−85 đến −94%**. Tiền Claude **$46-59 / $62-77 / $91-112** so $119,5: **mức giữa −36 đến −48%** (cả dải −6 đến −61%), vì phần ghi bộ nhớ đệm chiếm phần lớn tiền khi phiên ngắn. Nếu chưa cắt được ngữ cảnh mở phiên thì tiền giảm 25-46%. Khoảng 4/5 mức giảm token đến từ phiên gọn, 1/5 từ chuyển việc máy khỏi Opus. Nháp MrBeast ghi 75-85%: đúng nếu đo bằng token, quá lạc quan nếu đo bằng tiền. **Kỳ vọng chất lượng thận trọng**: sổ lỗi 81 (xem khung trước khi chọn) đã chốt 2026-12-06 nhưng E005 lập kế hoạch cảnh cùng ngày vẫn trượt 87% cảnh ở lượt soi đầu (`log.md` không ghi có xem khung hay không); v5 buộc xem khung bằng cách tờ ứng viên là đầu vào duy nhất của phiên chương, nhưng chưa tập nào chạy cách này.
 
 **2 tập/ngày** (mục 6): v5 không đổi kết luận phần cứng của v4 (máy 16 GB dùng chung ≈ 1 tập/ngày; 2 tập/ngày cần kiến nghị K1). v5 gỡ một nút khác: hạn mức Claude khi 3 làn chạy song song (token đọc mỗi tập giảm ~90%).
 
@@ -89,7 +89,7 @@ Kết luận cho phân vai:
 | E004 | 2/8 (ch04, 07) | 3 | 0 | 0 | 3 | 0,38 |
 | E005 | 8/11 (ch00, 01, 02, 03, 06, 07, 08, 10) | 13 (ch00 3, ch01 2, ch02 1, ch03 1, ch06 4, ch07 2) | 6 (ch03 1, ch07 2 tiếng gốc, ch08 1, ch10 2) | 2 (ch03 sàn ~38%, ch10 thẻ chữ 16 s) | 21 | 1,18 |
 
-Phân loại do em đọc từng dòng; ranh giới "chọn sai" và "nguồn nghèo" có chỗ chồng (E005 ch00, ch02, ch06 vừa chọn sai vừa thiếu góc máy khác). Lỗi dựng/kỹ thuật thuộc việc máy (khung trống nay có frame-check, sổ lỗi 83; tiếng gốc cắt lệch thêm vào danh sách sửa cơ học 4.4).
+Phân loại do em đọc từng dòng; ranh giới "chọn sai" và "nguồn nghèo" có chỗ chồng (E005 ch00, ch02, ch06 vừa chọn sai vừa thiếu góc máy khác). Tiếng gốc cắt lệch là việc máy (thêm vào danh sách sửa cơ học 4.4). Khung/màn hình trống (E005 ch03, ch10) phiếu đề sửa bằng chèn tư liệu thật, tức là kế hoạch cảnh để trống hình: thuộc Opus (hoặc thiếu nguồn), không giao người chạy máy.
 
 ---
 
@@ -125,7 +125,7 @@ Phân loại do em đọc từng dòng; ranh giới "chọn sai" và "nguồn ng
 | A14 | Điều phối mỗi tập: Sonnet 5.5 | Hợp lý về giá; phiên điều phối cũng phình nếu chạy cả tập | Chi phí | Phiên theo bước, đọc `HANDOFF.md` + `status.py show`, không đọc phiếu chấm |
 | A15 | Token giảm 75-85% | Đúng nếu đo bằng token; đo bằng tiền thì khoảng −50% ở mức giữa (mục 5) | Ước tính | Ba mức, cả token và tiền |
 | A16 | Chốt chặn E006 | Tốt; thiếu chốt theo bước, sàn kịch bản; một tập không đủ phân biệt (tỉ lệ chương đạt lượt đầu dao động 0-75% dưới cùng phân vai) | Đo lường | Bảng mục 7, đánh giá trên 2 tập |
-| A17 | Thiếu: thiếu nguồn khác chọn sai | Một nửa lỗi nặng E005 do nguồn nghèo, không do chọn | Chất lượng | Bù nguồn ở bước 2a theo bảng phủ (4.2 bước 3d) |
+| A17 | Thiếu: thiếu nguồn khác chọn sai | 2/21 lỗi nặng E005 là thiếu nguồn (bảng 1.4); nguồn nghèo còn làm chọn sai dễ hơn ở ch00, ch02, ch06 | Chất lượng | Bù nguồn ở bước 2a theo bảng phủ (4.2 bước 3d) |
 | A18 | Thiếu: hạn mức, RAM, giờ đồng hồ | v5 dời việc sang Gemini/Codex | Vận hành | Mục 6 |
 
 ---
@@ -162,7 +162,7 @@ Phân loại do em đọc từng dòng; ranh giới "chọn sai" và "nguồn ng
 | 3c+ | `script.vi.md` | Neon Medium tóm theo khung cố định | không chặn | — | — | Mới, rủi ro thấp (tài liệu cho Sếp đọc, không vào video) |
 | 3d | Hình mở + **bảng phủ** + ý đồ hình cả tập | Opus điền; máy `coverage.py`; **máy báo nguồn tập trung** (một nguồn > 40% thời lượng dự kiến của chương) → người chạy máy + Neon Low tìm thêm nguồn trước 4b | GPT (`hook`, `coverage --review`) | Bảng phủ, ý đồ hình 10-15 dòng/chương, ngoại lệ | — | Có (trừ cảnh báo nguồn tập trung: mới, chỉ là cảnh báo) |
 | 4a | Giọng | Người chạy máy: `voice.py --audition`, TTS, Whisper, sửa `lexicon.yaml` (chỉ cách viết) | **Neon High** | Chỉ khi phải đổi chữ kịch bản | — | Neon High: có; người chạy máy: mới |
-| 4b | **Kế hoạch cảnh theo chương** | Máy dựng **tờ ứng viên**: với mỗi mốc lời, các cảnh danh mục nằm trong đoạn nguồn bảng phủ đã gán (mỗi trang 2 mốc lời × tối đa 3 ứng viên × 3 khung, khung ≥ 460 px ngang; Opus xin phóng một khung khi cần đọc chữ); người chạy máy ghép `edl.json`, chạy `timeline.py`, `plan_lint.py` | Máy (lớp chặn 1) | **Một phiên mỗi chương**: xem khung, chọn, viết phần `edl` của chương một lần | — | **Cách làm mới, chưa tập nào chạy**: tờ ứng viên là script mới; luật xem khung trước khi chọn (sổ lỗi 81) có từ 2026-12-06 nhưng không có bằng chứng E004, E005 đã làm theo |
+| 4b | **Kế hoạch cảnh theo chương** | Máy dựng **tờ ứng viên**: với mỗi mốc lời, các cảnh danh mục nằm trong đoạn nguồn bảng phủ đã gán (mỗi trang 1 mốc lời × tối đa 3 ứng viên × 3 khung, khung ~470 px ngang; Opus xin phóng một khung khi cần đọc chữ); người chạy máy ghép `edl.json`, chạy `timeline.py`, `plan_lint.py` | Máy (lớp chặn 1) | **Một phiên mỗi chương**: xem khung, chọn, viết phần `edl` của chương một lần | — | **Cách làm mới, chưa tập nào chạy**: tờ ứng viên là script mới; luật xem khung trước khi chọn (sổ lỗi 81) có từ 2026-12-06 nhưng không có bằng chứng E004, E005 đã làm theo |
 | 4b+ | Minh họa / sa bàn | **Opus viết code** (luật); người chạy máy cắt nền, `check_cutout.py`, chụp khung | GPT | Code + duyệt khung | — | Có |
 | 4c | Cắt clip, ảnh ghép | Máy | **GPT** (lớp chặn 2) | — | — | Có |
 | 4d | Sửa sau ảnh ghép | Người chạy máy sửa cơ học; lỗi nội dung: máy dựng tờ thay thế | GPT soi lại | **Duyệt ảnh ghép mỗi chương 1 lần**; chọn thay thế theo lô; ngoại lệ (chỉ Opus) | — | Có |
@@ -187,7 +187,7 @@ Model id (trùng `core/config.yaml models`): `gemini-4-neon-high`, `gemini-4-neo
 | Viết kịch bản | High | brief, facts, sổ tay đạo diễn, đúng mục A sổ tay, danh mục tư liệu tóm tắt | `script.de.md` | 25 |
 | Sửa kịch bản (≤ 2 vòng) | High | danh sách gộp Neon High + máy A.9 | bản sửa | 2 × 10 |
 | Bảng phủ + hình mở + ý đồ hình | High | kịch bản, danh mục tóm tắt theo nguồn, ứng viên hình mở | `coverage.md`, `hook.yaml`, ý đồ 10 chương | 15 |
-| Kế hoạch cảnh chương N (×10) | High | đoạn kịch bản + mốc giọng, ý đồ chương, sổ tay đạo diễn, tờ ứng viên (21-25 mốc mỗi chương → 11-13 trang ≈ 19-23 nghìn token ảnh), lỗi lint mang nghĩa; phiên **giữ mở** qua lượt GPT soi ảnh ghép (bộ nhớ đệm 1 giờ) | phần `edl` chương (viết một lần); duyệt ảnh ghép sau lượt GPT đầu | 16 |
+| Kế hoạch cảnh chương N (×10) | High | đoạn kịch bản + mốc giọng, ý đồ chương, sổ tay đạo diễn, tờ ứng viên (21-25 mốc mỗi chương → 21-25 trang ≈ 34-40 nghìn token ảnh), lỗi lint mang nghĩa; phiên **giữ mở** qua lượt GPT soi ảnh ghép (bộ nhớ đệm 1 giờ) | phần `edl` chương (viết một lần); duyệt ảnh ghép sau lượt GPT đầu | 16 |
 | Minh họa (×3) | High | ý đồ, asset đã cắt, khung chụp | code minh họa | 10 |
 | Sửa nội dung theo lô (×~6) | High | dòng lỗi nội dung trích nguyên văn, tờ thay thế | cảnh thay | 6 |
 | Thumbnail + metadata | Medium | tờ mẫu `tao-thumbnail`, khung nguồn ứng viên, kết quả `meta_check` | 2 hướng, duyệt 2 phương án, metadata | 12 |
@@ -199,12 +199,12 @@ Gói soạn bằng lệnh có sẵn (`status.py show`, đầu ra `plan_lint.py`,
 Về Opus (theo lô, phiên ngắn) khi:
 1. Đổi **bất kỳ chữ nào** trong `script.de.md`. Người chạy máy chỉ sửa cách viết trong `lexicon.yaml`.
 2. Đổi nguồn hoặc đoạn tư liệu của cảnh, đổi nghĩa cảnh, thêm/bớt/đổi minh họa, sa bàn, chú thích, nhãn người nói.
-3. Phiếu GPT hoặc Neon High có lỗi: hình không khớp lời, sai người/vật/nơi, sai thời đại, đứng thay dưới câu khẳng định cụ thể, nhịp cảm xúc, lặp hình, tôn trọng người chết, Quốc xã → Opus **vòng đầu**.
+3. Phiếu GPT hoặc Neon High có lỗi: hình không khớp lời, sai người/vật/nơi, sai thời đại, màn hình/đồ họa trống, đứng thay dưới câu khẳng định cụ thể, nhịp cảm xúc, lặp hình, tôn trọng người chết, Quốc xã → Opus **vòng đầu**.
 4. `plan_lint` lỗi mang nghĩa: sàn tư liệu (cả tập, 6 phút đầu, đoạn 6 phút), sa bàn trước 2:00, khối minh họa > 30 s, đứng thay, hình mở, dùng lại hình.
 5. Chương < 80 điểm, hoặc một cảnh trượt 2 lượt vì bất kỳ lý do gì.
 6. Mọi ngoại lệ (`asset_override.md`, `status.py override`), mọi đề nghị `status.py resume` lên MrBeast.
 
-Người chạy máy tự sửa, chỉ khi không đổi nguồn và nghĩa cảnh: cảnh < 1 s, chuỗi cảnh < 2 s, chuyển cảnh đầu giây 5-8 bằng dời mốc ≤ 1 s, khoảng cách/số chú thích, độ dài chữ, vị trí nhãn, `crop`, dời điểm vào ≤ 1 s (`--fix-edges`), âm lượng, khung trống frame-check do mốc chuyển động, **mốc vào/ra tiếng gốc ≤ 1 s giữ nguyên câu trích** (E005 ch07: tiếng gốc cắt lệch mốc). Mỗi lần sửa ghi `log.md` một dòng kèm loại lỗi (để đếm cơ học/mang nghĩa, hiện chưa có số đếm).
+Người chạy máy tự sửa, chỉ khi không đổi nguồn và nghĩa cảnh: cảnh < 1 s, chuỗi cảnh < 2 s, chuyển cảnh đầu giây 5-8 bằng dời mốc ≤ 1 s, khoảng cách/số chú thích, độ dài chữ, vị trí nhãn, `crop`, dời điểm vào ≤ 1 s (`--fix-edges`), âm lượng, vùng đen frame-check do mốc chuyển động camera (màn hình trống vì kế hoạch để trống hình là lỗi nội dung, về Opus), **mốc vào/ra tiếng gốc ≤ 1 s giữ nguyên câu trích** (E005 ch07: tiếng gốc cắt lệch mốc). Mỗi lần sửa ghi `log.md` một dòng kèm loại lỗi (để đếm cơ học/mang nghĩa, hiện chưa có số đếm).
 
 Đường lui người chạy máy: hỏng 2 lần cùng **việc** (một việc = một lệnh hoặc một lỗi cần sửa trong danh sách trên; hỏng = lệnh không chạy, quyền bị chặn, hoặc sửa làm lint/cổng trượt thêm) → người kế tiếp trong chuỗi của bước (bảng ở 4.2); ghi lý do `log.md` (`pipeline.md` 6.4). Leo thang về MrBeast như hiện hành.
 
@@ -213,7 +213,7 @@ Người chạy máy tự sửa, chỉ khi không đổi nguồn và nghĩa cả
 2. Ngữ cảnh mở phiên (81-87 nghìn ở v4): MrBeast cấu hình worker tập chỉ nạp skill và máy chủ MCP cần (vidIQ chỉ cho Sonnet). Đo bằng nhật ký phiên E006 (đo, không phải thử).
 3. Không đọc file lớn trọn vẹn: `edl.json` theo chương, phiếu chấm chỉ dòng lỗi, `gates.jsonl` qua `status.py`.
 4. Gộp lệnh song song; ghi file trọn thay vì nhiều lần sửa vặt.
-5. Ảnh: Claude thu ảnh về ~1,15 megapixel nên mỗi trang ~1.600-1.800 token bất kể lưới; mỗi trang 2 mốc × ≤ 3 ứng viên × 3 khung (khung ≥ 460 px) để còn đọc được chữ trên khung (lỗi kiểu `CM RCS`, E005 ch03); cần chữ nhỏ hơn thì xin một khung phóng.
+5. Ảnh: Claude thu ảnh về ~1,15 megapixel nên mỗi trang ~1.600-1.800 token bất kể lưới; mỗi trang 1 mốc × ≤ 3 ứng viên × 3 khung (khung ~470 px) để còn đọc được chữ trên khung (lỗi kiểu `CM RCS`, E005 ch03); cần chữ nhỏ hơn thì xin một khung phóng.
 
 ---
 
@@ -225,7 +225,9 @@ E003 quy đổi: đọc 431 triệu × $0,20 = $86,2; ghi 2,6 triệu × $8 = $2
 
 **Cách tính**
 - Đọc = Σ lượt × ngữ cảnh trung bình phiên.
-- Ghi = số phiên × phần ngữ cảnh mới của phiên × 1,3 (ghi lại khi đổi effort, lệnh lớn). "Phần mới" là ngữ cảnh cuối phiên nếu phần mở phiên không dùng lại được bộ nhớ đệm của phiên trước; là ngữ cảnh cuối trừ phần mở phiên (70-85 nghìn) nếu phần mở giống hệt giữa các phiên và cách nhau dưới 1 giờ. Chưa đo được phần mở có dùng lại hay không, nên đưa cả hai.
+- Ghi = số phiên × phần ngữ cảnh mới của phiên × 1,3 (ghi lại khi đổi effort, lệnh lớn). "Phần mới" là ngữ cảnh cuối phiên nếu phần mở phiên không dùng lại được bộ nhớ đệm của phiên trước; là ngữ cảnh cuối trừ phần mở phiên nếu phần mở giống hệt giữa các phiên và cách nhau dưới 1 giờ. Chưa đo được phần mở có dùng lại hay không, nên đưa cả hai.
+- **Phần mở phiên giả định**: thấp 45 nghìn, giữa và cao 50 nghìn (sau khi cắt skill, MCP không dùng, 4.5 mục 2), "chưa cắt" 85 nghìn (mức đo ở v4).
+- **Token ảnh tờ ứng viên**: mỗi trang 1 mốc lời × ≤ 3 ứng viên × 3 khung (9 khung, khung ~470 px khi ảnh bị thu về ~1,15 megapixel) ≈ 1.600 token; 21-25 mốc mỗi chương → 34-40 nghìn token ảnh. Nếu Opus 5.5 nhận ảnh độ phân giải cao hơn (tài liệu `claude-api` ghi tới 4.784 token mỗi ảnh từ Opus 4.7) thì token ảnh tăng; đo thật ở phiên chương đầu E006.
 - **Một phiên mỗi chương, giữ mở qua lượt GPT**: bộ nhớ đệm 1 giờ nên phiên chương chờ GPT soi ảnh ghép (10-30 phút) không mất bộ nhớ đệm; Opus duyệt ảnh ghép trong cùng phiên. Mức giữa: 28 phiên/tập (bảng 4.3). Lượt chờ quá 50 phút thì đóng phiên, vòng sau tính là phiên mới (mức cao).
 - Ra = kịch bản, `edl`, code minh họa, metadata, suy nghĩ; E003 673 token/lượt.
 
@@ -236,32 +238,34 @@ E003 quy đổi: đọc 431 triệu × $0,20 = $86,2; ghi 2,6 triệu × $8 = $2
 | Brief + dòng nghi | 1 | 12 | 100 nghìn | 1,2 triệu |
 | Kịch bản viết + 2 vòng sửa | 3 | 45 | 130 nghìn | 5,9 triệu |
 | Bảng phủ + hình mở + ý đồ | 1 | 15 | 120 nghìn | 1,8 triệu |
-| Kế hoạch cảnh 10 chương (gồm duyệt ảnh ghép) | 10 | 160 | 140 nghìn | 22,4 triệu |
+| Kế hoạch cảnh 10 chương (gồm duyệt ảnh ghép) | 10 | 160 | 155 nghìn | 24,8 triệu |
 | Minh họa 3 khối | 3 | 30 | 110 nghìn | 3,3 triệu |
 | Sửa nội dung theo lô | 6 | 36 | 100 nghìn | 3,6 triệu |
 | Thumbnail + metadata | 1 | 12 | 100 nghìn | 1,2 triệu |
 | Chốt | 1 | 12 | 110 nghìn | 1,3 triệu |
-| **Tổng** | **28** | **340** | **~122 nghìn** | **~41,5 triệu** |
+| **Tổng** | **28** | **340** | **~131 nghìn** | **~44,7 triệu** |
 
 **Bốn mức** (Sonnet điều phối + vidIQ: ~120 lượt × 60 nghìn đọc, ~15 phiên × 80 nghìn × 1,3 ghi, 0,15 triệu ra ≈ $8,5; mức cao $11)
 | | Thấp | Giữa | Cao | Chưa cắt được mở phiên | E003 thật |
 |---|---|---|---|---|---|
+| Phần mở phiên / ngữ cảnh cuối phiên | 45 / 135 nghìn | 50 / 175 nghìn | 50 / 185 nghìn | 85 / 210 nghìn | — |
 | Lượt Opus / số phiên | 250 / 28 | 340 / 28 | 450 / 40 | 340 / 28 | 917 / ~1 |
-| Ngữ cảnh TB | 100 nghìn | 122 nghìn | 135 nghìn | 170 nghìn | 470 nghìn |
-| Đọc Opus | 25 triệu | 41,5 triệu | 61 triệu | 58 triệu | 431 triệu |
-| Ghi Opus (mở phiên dùng lại – không) | 1,8-4,4 triệu | 3,3-5,8 triệu | 5,2-8,8 triệu | 4,5-7,6 triệu | 2,6 triệu |
+| Ngữ cảnh TB | 110 nghìn | 131 nghìn | 145 nghìn | 166 nghìn | 470 nghìn |
+| Đọc Opus | 27,5 triệu | 44,7 triệu | 65 triệu | 56 triệu | 431 triệu |
+| Ghi Opus (mở phiên dùng lại – không) | 3,3-4,9 triệu | 4,5-6,4 triệu | 7,0-9,6 triệu | 4,5-7,6 triệu | 2,6 triệu |
 | Ra Opus | 0,30 triệu | 0,42 triệu | 0,55 triệu | 0,42 triệu | 0,62 triệu |
-| **Tiền Claude** (Opus + Sonnet) | **$34-54** | **$51-72** | **$76-105** | **$65-90** | **$119,5** |
-| So E003, tiền | −54 đến −71% | **−40 đến −57%** | −12 đến −37% | −25 đến −46% | |
-| So E003, token đọc Opus | −94% | **−90%** | −86% | −87% | |
+| **Tiền Claude** (Opus + Sonnet) | **$46-59** | **$62-77** | **$91-112** | **$65-89** | **$119,5** |
+| So E003, tiền | −50 đến −61% | **−36 đến −48%** | −6 đến −24% | −25 đến −46% | |
+| So E003, token đọc Opus | −94% | **−90%** | −85% | −87% | |
 
 Đọc bảng:
-- **Token đọc giảm 86-94%; tiền giảm 12-71%, mức giữa 40-57%.** Ghi bộ nhớ đệm chiếm 57-76% tiền Opus v5, nên hai đòn bẩy tiền là: giữ phần mở phiên giống hệt giữa các phiên (dùng lại bộ nhớ đệm) và không chia phiên vụn hơn bảng 4.3.
+- **Token đọc giảm 85-94%; tiền giảm 6-61%, mức giữa 36-48%.** Ghi bộ nhớ đệm chiếm 65-77% tiền Opus v5, nên hai đòn bẩy tiền là: giữ phần mở phiên giống hệt giữa các phiên (dùng lại bộ nhớ đệm) và không chia phiên vụn hơn bảng 4.3.
 - **Mức "chưa cắt được mở phiên"**: nếu MrBeast chưa giảm được ngữ cảnh mở phiên 81-87 nghìn (4.5 mục 2) thì tiền chỉ giảm 25-46%.
-- **Tách nguồn giảm token**: giữ 917 lượt nhưng ngữ cảnh 130 nghìn thì đọc 119 triệu (−72%); bớt ~580 lượt máy còn 41,5 triệu. Phiên gọn đóng ~4/5 mức giảm token, chuyển việc máy ~1/5.
-- **Độ nhạy giá đọc**: nếu giá đọc Opus thật là $0,40 (0,1 lần) thì E003 ≈ $206 và mức giữa giảm 61-71%. Hướng kết luận không đổi.
+- **Tách nguồn giảm token**: giữ 917 lượt nhưng ngữ cảnh 130 nghìn thì đọc 119 triệu (−72%); bớt ~580 lượt máy còn 44,7 triệu. Phiên gọn đóng ~4/5 mức giảm token, chuyển việc máy ~1/5.
+- **Độ nhạy giá đọc**: nếu giá đọc Opus thật là $0,40 (0,1 lần) thì E003 ≈ $206 và mức giữa giảm 58-65%. Hướng kết luận không đổi.
 - **Tiền dời sang model khác** (quy đổi `config.yaml cost_unit`): Gemini thêm khoảng 30-50 lượt mỗi tập ≈ $9-15 ($0,30/lượt, thuê bao biên gần 0); GPT kiểm chéo facts thêm 1-3 bản ghi. Người chạy máy Gemini/Codex chưa có đơn giá (chưa từng dùng); E006 ghi phút chạy.
-- **Mục tiêu đo E006-E007**: Opus ≤ 80 triệu đọc, ≤ 450 lượt, ghi ≤ 9 triệu.
+- **Mục tiêu đo E006-E007** (theo mức cao): Opus ≤ 65 triệu đọc, ≤ 450 lượt, ghi ≤ 9,6 triệu, tiền Claude quy đổi ≤ $105 (−12%). Điều kiện lui ở mục 7.
+- **Hai số ghi của E003**: `metrics_E003.yaml` 2,6 triệu là khoảng mở tập → giao kho (`status.py` lọc theo thời gian); nhật ký phiên 4,4 triệu là cả phiên, gồm phần sau giao kho. Ước tính dùng 2,6 triệu.
 ---
 
 ## 6. Khả thi 2 tập/ngày
@@ -287,8 +291,8 @@ v5 **không rút ngắn đáng kể** giờ mỗi tập so v4. 2 tập/ngày v�
 ### 6.3 Hạn mức
 - Gemini: đọc `agy usage` 2026-12-07 07:2x: còn 91% hạn mức tuần (đặt lại 12-12), 95% hạn mức 5 giờ. Chưa biết mỗi tập tốn bao nhiêu %. 2 tập/ngày × 7 = 14 tập/tuần nên mỗi tập phải ≤ ~7% hạn mức tuần.
 - Codex/GPT: chỉ đọc là 122-449 bản ghi mỗi tập như nay; phần worker là mới.
-- Claude: mức giữa ~37 triệu đọc Opus mỗi tập, 14 tập/tuần ≈ 0,5 tỉ/tuần (v3 thực tế ~6 tỉ/tuần nếu 14 tập).
-- Việc: điều phối ghi `agy usage` và hạn mức Codex đầu và cuối mỗi tập vào `status.yaml`; một loại còn < 20% thì báo MrBeast; Gemini hết thì người chạy máy lui Codex (vai chấm Neon High không lui, theo luật).
+- Claude: mức giữa ~44,7 triệu đọc Opus mỗi tập, 14 tập/tuần ≈ 0,63 tỉ/tuần (v3 thực tế ~6 tỉ/tuần nếu 14 tập).
+- Việc: điều phối ghi `agy usage` và hạn mức Codex đầu và cuối mỗi tập vào `status.yaml`; một loại còn < 20% thì báo MrBeast; Gemini hết thì người chạy máy lui theo chuỗi của bước (4.2) (vai chấm Neon High không lui, theo luật).
 
 ### 6.4 Quyền
 - Gemini worker: danh sách lệnh cho phép (`--settings permissions.allow`, cơ chế `gemini_run.py` đang dùng): `.venv/bin/python core/scripts/*`, `git add/commit` trong worktree tập, `ffmpeg/ffprobe`, `rclone` (giao kho), lệnh `tts` của `platform/tts`. Không cho xoá ngoài `prune.py`.
@@ -312,7 +316,7 @@ Mốc so: E002 (bản cuối 89), E003 (89,7; vs-reference 75,3; chương đạt
 | Bản cuối | Neon High; lỗi nặng; vs-reference | ≥ 89; 0; ≥ 75 | Không giao kho tới khi đạt |
 | Người chạy máy | Tỉ lệ việc phải lui (việc định nghĩa ở 4.4); lỗi do người chạy máy gây ra lọt tới chấm chương | ≤ 20%; 0 | Lui hẳn bước đó về Sonnet (v4) |
 | Sonnet điều phối (vai mới) | Lần MrBeast phải gỡ rối vì điều phối sai bước, mở sai phiên, gửi sai gói; phút chờ giữa hai bước | ≤ 2 mỗi tập; ≤ E003 (`status.py metrics` `cho_phut` 252) | Điều phối về Opus như v4 (phiên theo bước) |
-| Claude | Opus đọc / lượt / ghi | ≤ 80 triệu / ≤ 450 / ≤ 9 triệu | Xem phiên nào phình, sửa gói |
+| Claude | Opus đọc / lượt / ghi / tiền quy đổi | ≤ 65 triệu / ≤ 450 / ≤ 9,6 triệu / ≤ $105 | Một tập vượt: xem phiên nào phình, sửa gói. Hai tập liền vượt: gộp phiên (ít phiên hơn bảng 4.3) hoặc lui cách chia phiên của bước phình |
 
 **Đánh giá trên 2 tập (E006, E007)**: tỉ lệ chương đạt lượt đầu dao động 0-75% dưới cùng phân vai nên một tập không đủ. Một bước **lui về v4** khi cả hai tập dưới sàn, hoặc một tập dưới sàn và tụt rõ (bản cuối < 85, có lỗi nặng lọt tới bản cuối, plan-lint > 100 lượt). Bước khác giữ v5. Ghi `status.yaml v5_metrics` theo bước.
 
