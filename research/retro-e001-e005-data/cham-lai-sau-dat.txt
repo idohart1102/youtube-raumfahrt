@@ -1,0 +1,7 @@
+# Lượt chấm chương (gates.jsonl, gate chapter:*) chia theo trước/sau lần ĐẠT đầu của chính chương; "cùng bản" = in_sha trùng bản đã ĐẠT trước đó
+E001 toi_DAT_dau 46 sau_DAT 0 cung_sha_da_DAT 0
+E002 toi_DAT_dau 25 sau_DAT 7 cung_sha_da_DAT 0
+E003 toi_DAT_dau 16 sau_DAT 16 cung_sha_da_DAT 8
+E004 toi_DAT_dau 10 sau_DAT 19 cung_sha_da_DAT 7
+E005 toi_DAT_dau 31 sau_DAT 10 cung_sha_da_DAT 2
+# upgrade-core (dòng sự kiện log.md): E003 11 (8 nhắc "Sếp"), E004 18 (8), E005 23 (7)
