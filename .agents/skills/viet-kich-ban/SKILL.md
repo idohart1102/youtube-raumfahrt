@@ -19,7 +19,7 @@ Luật: hiến pháp; sổ tay A (A.1-A.11); `promise.md`; `docs/review-brief.md
 2. **Brief (Opus)** `brief.md`:
    - Thang câu hỏi, kiểu cấu trúc (A.6), nhóm độ dài (ghi vào `status.yaml` ô `length_group`).
    - Điều mới so với video tiếng Đức cùng đề, góc DACH.
-3. **Dữ kiện (Opus)** `facts.md`: mỗi dòng có mã (F01 …), dữ kiện, nguồn kèm link. Mọi con số, ngày, lời trích trong kịch bản phải có dòng ở đây.
+3. **Dữ kiện (Opus)** `facts.md`: mỗi dòng có mã (F01 …), dữ kiện, nguồn kèm link. Mọi con số, ngày, lời trích trong kịch bản phải có dòng ở đây. **Bản nguồn** (sổ lỗi 88): bài viết/hồi ký/bài hội thảo/sách có nhiều bản thì dùng bản mới nhất của chính tác giả hoặc bản chính thức, ghi rõ bản (link + năm); hai bản lệch nhau thì ghi cả hai trong dòng facts và theo bản mới nhất. Dòng chỉ một nguồn được máy liệt kê ở `qa/facts_nghi.md` và đưa vào brief người chấm kịch bản; tìm nguồn thứ hai khi được, và không viết câu mạnh hơn nguồn (E005: „allerersten Mondfähre“ suy từ „LM-1“).
    - Kiểm: `gemini_run.py --role fact-check <mã>` (Neon Med). Opus xử lý mọi dòng NGHI và SAI. Luồng v4: chạy song song với `qc-promise` (hai lượt không phụ thuộc nhau).
 4. **Kịch bản (Opus)** `script.de.md`, theo khung A.11:
    - Phần ghi chú trên dòng `---`.

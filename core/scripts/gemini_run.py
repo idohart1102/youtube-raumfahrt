@@ -372,6 +372,12 @@ def main():
     tpl = (rz.CORE / 'templates' / 'briefs' / f'{a.role}.md').read_text(encoding='utf-8')
     if scope:
         tpl += '\n\n' + (rz.CORE / 'templates' / 'briefs' / 'qc-chapter-scope.md').read_text(encoding='utf-8') + '\n\n' + scope
+    if ep and a.role == 'qc-script' and (ep / 'facts.md').exists():  # sổ lỗi 88: dòng facts một nguồn, người chấm soi kỹ
+        import facts_xcheck  # noqa: PLC0415
+        one = facts_xcheck.single_source(ep)
+        if one:
+            tpl += ('\n\nDòng facts chỉ có một nguồn (soi kỹ câu dựa trên các dòng này): '
+                    + '; '.join(f'{k}: {v[:70]}' for k, v in one.items()))
     if ep and a.role in ('qc-chapter', 'qc-final') and rz.labels3(ep):  # chú thích hình khó hiểu (Sếp chốt 2026-12-06, từ E003)
         tpl += '\n' + caption_block(ep, a.chapter if a.role == 'qc-chapter' else None)
     F = rz.floors(ep, 'gemini_run.py ' + a.role) if ep and rz.v3(ep) else {}
