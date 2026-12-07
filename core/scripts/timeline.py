@@ -40,9 +40,11 @@ FPS = rz.CFG['render']['fps']
 
 
 
-def words_in(tl, st, en, eps=0.01):
-    """Lời đọc rơi vào [st, en). Mốc từ làm tròn tới ms còn mốc cảnh thì không (31.833 < 31.833333): so có dung sai,
-    kẻo chữ đầu của cảnh sau lọt vào lời cảnh trước trên ảnh ghép (chạy thử E990, audit trước E006)."""
+def words_in(tl, st, en, eps=None):
+    """Lời đọc rơi vào [st, en). Mốc từ làm tròn tới ms còn mốc cảnh làm tròn về khung gần nhất (grid, lệch tới nửa khung):
+    so có dung sai nửa khung, kẻo chữ đầu của cảnh sau lọt vào lời cảnh trước trên ảnh ghép (chạy thử E990; Fable vòng 3:
+    dung sai 10 ms cũ không đủ khi lưới làm tròn lên 13 ms)."""
+    eps = 0.5 / FPS + 0.001 if eps is None else eps
     return ' '.join(w['w'] for sg in tl['segs'].values() for w in sg['words'] if st - eps <= w['s'] < en - eps)
 
 

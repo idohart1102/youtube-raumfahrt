@@ -84,6 +84,35 @@ def run(scr):
     diff_audio = not RD.final_unchanged(epf, ch, A, F)
     case('render --final giữ bản cuối khi cảnh, âm thanh, core như bản đã kê; đổi cảnh hay âm thanh thì ghép lại',
          same and diff_scene and diff_audio, f'{same} {diff_scene} {diff_audio}')
+    A.write_bytes(b'audio-1')
+    rz.save_yaml(epf / 'status.yaml', {'core_ver': 'v2'})
+    diff_core = not RD.final_unchanged(epf, ch, A, F)
+    rz.save_yaml(epf / 'status.yaml', {'core_ver': 'v1'})
+    rz.save_json(epf / 'qa' / 'final_chunks.json', {k: v for k, v in man.items() if k != 'audio_sha'})
+    old_man = not RD.final_unchanged(epf, ch, A, F)
+    rz.save_json(epf / 'qa' / 'final_chunks.json', man)
+    back = bool(RD.final_unchanged(epf, ch, A, F))
+    RD.mark_final_stale(epf, ['s009__final_zz.mp4'])
+    other = bool(RD.final_unchanged(epf, ch, A, F))
+    RD.mark_final_stale(epf, ['s001__final_aa.mp4'])  # đoạn cùng băm render lại (xóa file hỏng rồi --chapter)
+    stale = not RD.final_unchanged(epf, ch, A, F)
+    case('render --final: đổi core_ver, manifest cũ thiếu audio_sha, hay đoạn cảnh của bản cuối bị render lại → ghép lại',
+         diff_core and old_man and back and other and stale, f'{diff_core} {old_man} {back} {other} {stale}')
+    rd = epf / 'qa' / 'review'
+    rd.mkdir(parents=True)
+    no_parts = not RD.parts_ok(epf, F)
+    for k in (1, 2, 3):
+        for x in ('mp4', 'mp3'):
+            (rd / f'part_{k}.{x}').write_bytes(b'p')
+    rz.save_json(rd / 'parts.json', {'final_sha': rz.file_sha(F, 16)})
+    ok_parts = RD.parts_ok(epf, F)
+    (rd / 'part_2.mp4').unlink()
+    case('render --final giữ bản cuối vẫn tạo lại 3 đoạn 480p khi qa/review bị dọn (qc-final chấm lại không vòng cụt)',
+         no_parts and ok_parts and not RD.parts_ok(epf, F), f'{no_parts} {ok_parts}')
+    import inspect as _insp  # noqa: PLC0415
+    src = _insp.getsource(RD.main)
+    case('render.main: nhánh giữ bản cuối gọi parts_ok/make_parts trước khi thoát',
+         src.index('parts_ok(ep, out)') < src.index('concat(chunks, audio, out, 0'), '')
 
     # chạy thử E990: số vẽ trên minh họa ("1201") không có trong facts.md mà không máy nào bắt
     epx = {'scenes': [{'id': 's019', 'illus': {'items': [{'tag': 'text', 'text': '1201'}, {'tag': 'text', 'text': '1202'},
@@ -149,6 +178,10 @@ def run(scr):
     # chạy thử E990: mốc từ làm tròn ms (31.833) < mốc cảnh 31.833333 → chữ đầu cảnh sau lọt vào lời cảnh trước trên ảnh ghép
     import timeline as TLM  # noqa: PLC0415
     tl = {'segs': {'a': {'words': [{'w': 'geben.', 's': 29.72}]}, 'b': {'words': [{'w': 'Steve', 's': 31.833}, {'w': 'Bales', 's': 32.373}]}}}
+    tl2 = {'segs': {'a': {'words': [{'w': 'vor', 's': 9.5}, {'w': 'Bales', 's': 10.020}]}}}
+    g = TLM.grid(10.020)
+    case('ảnh ghép: mốc cảnh làm tròn lên khung (10,020 → 10,0333) vẫn không kéo chữ neo về cảnh trước (Fable vòng 3)',
+         TLM.words_in(tl2, 0, g) == 'vor' and TLM.words_in(tl2, g, 20) == 'Bales', f'{g} {TLM.words_in(tl2, 0, g)!r}')
     case('ảnh ghép: lời cảnh trước không lấn chữ đầu của cảnh sau (mốc làm tròn ms)',
          TLM.words_in(tl, 26.333, 31.833333) == 'geben.' and TLM.words_in(tl, 31.833333, 40.0) == 'Steve Bales',
          TLM.words_in(tl, 26.333, 31.833333) + ' | ' + TLM.words_in(tl, 31.833333, 40.0))
@@ -299,14 +332,27 @@ def run(scr):
     W = [{'w': x, 's': i * 0.5, 'e': i * 0.5 + 0.4} for i, x in
          enumerate('20. Juli 1969. Die Landefähre Igel sinkt dem Mond entgegen.'.split())]
     orig = 'Zwanzigster Juli 1969. Die Landefähre Eagle sinkt dem Mond entgegen.'
-    real_ht = voice.heard_tokens
+    real_ht = voice.heard_phrases
     try:
-        voice.heard_tokens = lambda: set()
+        voice.heard_phrases = lambda: set()
         r0, s0 = voice.compare('', orig, W)
-        voice.heard_tokens = lambda: {'eagle'}
+        voice.heard_phrases = lambda: {('eagle',)}
         r1, s1 = voice.compare('', orig, W)
+        # Fable vòng 3: sổ thật có "Samuel und Ruth Neff", "Ariel 1", "Houstoner Zeit", "live" → từ thường không được nới
+        HP = real_ht({'Samuel und Ruth Neff': {'say': None}, 'Ariel 1': {'say': None}, 'Houstoner Zeit': {'say': None},
+                                  'live': {'say': None}, 'Eagle': {'say': 'Iegel'}}, {})
+        voice.heard_phrases = lambda: HP
+        W3 = [{'w': x, 's': i * 0.5, 'e': i * 0.5 + 0.4} for i, x in enumerate('Das war kein Fehler und Ariel 1 flog.'.split())]
+        r3, s3 = voice.compare('', 'Das war ein Fehler und Ariel 1 flog.', W3)
     finally:
-        voice.heard_tokens = real_ht
+        voice.heard_phrases = real_ht
+    case('so giọng: tên đã thử khớp NGUYÊN CỤM, bỏ mục chữ thường và mục hết hiệu lực (say đổi); "ein → kein" không được nới',
+         ('eagle',) not in HP and ('live',) not in HP and ('ariel', '1') in HP and r3 < 1.0
+         and any(x['script'] == 'ein' for x in s3), f'{HP} {r3} {s3}')
+    W4 = [{'w': x, 's': i * 0.5, 'e': i * 0.5 + 0.4} for i, x in enumerate('Die drei Stufe zündet.'.split())]
+    r4, s4 = voice.compare('', 'Die dritte Stufe zündet.', W4)
+    case('so giọng: số thứ tự đọc thành số đếm ("dritte" ↔ "drei") vẫn khớp nhưng vào danh sách nghi nhẹ',
+         r4 == 1.0 and any(x['kind'] == 'số viết bằng chữ khác dạng' and not x['crit'] for x in s4), f'{r4} {s4}')
     case('E990 so giọng: tên chưa thử vẫn là "khác"; tên đã thử đạt mà Whisper chép khác thì tính khớp, vẫn vào danh sách nghi',
          abs(r0 - 0.9) < 1e-9 and r1 == 1.0 and any('Whisper chép khác' in x['kind'] and not x['crit'] for x in s1), f'{r0} {r1} {s1}')
     W2 = [dict(w) for w in W]

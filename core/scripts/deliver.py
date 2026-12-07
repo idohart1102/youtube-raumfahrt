@@ -166,7 +166,9 @@ def kho_note(ep, video, video_url, sig_pending):
             if not st.get('thumb_hold_vidiq'):
                 note += '; THUMBNAIL CHƯA GIAO: chưa trình đủ 2 phương án (status.py thumb-offer, rồi deliver.py thumb)'
         elif tc.get('pick'):
-            note += f"; Thumbnail: Sếp chọn {'+'.join(tc.get('pick_keys') or [])} ({', '.join(tc['pick'])})"
+            num = {sigs.thumb_base(o.get('file', '')): k for k, o in (tc.get('offer') or {}).items()}
+            shown = [sigs.pa_name(n, num[sigs.thumb_base(n)]) if sigs.thumb_base(n) in num else n for n in tc['pick']]
+            note += f"; Thumbnail: Sếp chọn {'+'.join(tc.get('pick_keys') or [])} ({', '.join(shown)})"  # tên PA theo kho (Fable vòng 3)
         else:
             note += '; Thumbnail: 2 phương án (PA1 khuyên), Sếp chọn khi đăng'
     if st.get('thumb_hold_vidiq') and not st.get('thumb_delivered'):

@@ -96,6 +96,9 @@ ok('hàm đặt tên: -vidiq<điểm> (làm tròn, thay điểm cũ) rồi -vi-<
 assert sigs.pa_name('PA2c-houston-go-vidiq85-vi-x.jpg', 1) == 'PA1-houston-go-vidiq85-vi-x.jpg'
 assert sigs.pa_name('PA1d-houston-alarm.jpg', '2') == 'PA2-houston-alarm.jpg' and sigs.pa_name('B.jpg', 2) == 'PA2-B.jpg'
 assert sigs.pa_name('PA1-atombombe-400km.jpg', 1) == 'PA1-atombombe-400km.jpg'
+for _n, _w in (('panorama-erde.jpg', 'PA1-panorama-erde.jpg'), ('papier-1202.jpg', 'PA1-papier-1202.jpg'), ('pad39-start.jpg', 'PA1-pad39-start.jpg'),
+               ('PAL-kamera.jpg', 'PA1-PAL-kamera.jpg'), ('P2-b.jpg', 'PA1-b.jpg')):  # Fable vòng 3: không nuốt từ đầu bắt đầu bằng pa/p<số>
+    assert sigs.pa_name(_n, 1) == _w, (_n, sigs.pa_name(_n, 1))
 ok('tên trên kho đánh số PA theo thứ tự đã trình (PA2c trình làm phương án 1 → PA1)')
 
 # ---- Ca 1: có điểm → đổi tên ở máy, cổng giữ ĐẠT, giao kho đúng tên

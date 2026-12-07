@@ -133,6 +133,9 @@ status.cmd_thumb_choice(ns(episode=str(ep), pick='2', note='Sếp chọn khi đ�
 assert rz.load_json(ep / 'qa/signoff.json')['thumb_choice'] == ['P2-vidiq82-vi-mot-minh.png']
 assert 'Sếp chọn' in (ep / 'goi-dang/thumb-phieu.md').read_text() and 'Sếp chọn phương án 2' in (ep / 'log.md').read_text()
 assert not [i for i in prune.candidates(ep)[0] if i[0].startswith('thumb')]
+_kn = deliver.kho_note(ep, 'E901.mp4', '', None)
+assert '(PA2-vidiq82-vi-mot-minh.png)' in _kn, _kn  # Fable vòng 3: sổ kho in tên PA như trên kho, không in tên nháp ở máy
+ok('sổ kho ghi bản Sếp chọn theo tên PA trên kho')
 ok('thumb-choice sau khi giao + purge (không bắt buộc): vẫn ghi được, prune không còn gì để xóa')
 
 # ---- B: tập E902, Sếp chọn TRƯỚC khi chốt, prune trước khi chốt

@@ -292,7 +292,7 @@ def past_4b(ep: Path) -> bool:
 
 def vi_stale(ep: Path) -> str | None:
     """Bản lược script.vi.md tóm bản script.de.md khác bản hiện tại (chạy thử E990, audit trước E006): Sếp đọc bản lược cũ.
-    Không chặn (luật: bản lược không chặn tiến độ); signoff và deliver in CẢNH BÁO, điều phối chạy lại gemini_run.py --role script-vi."""
+    Không chặn (luật: bản lược không chặn tiến độ); signoff (status.py) in CẢNH BÁO, điều phối chạy lại gemini_run.py --role script-vi."""
     if not (ep / 'script.vi.md').exists():
         return 'chưa có script.vi.md'
     m = load_json(ep / 'qa' / 'script_vi.json', {}) or {}

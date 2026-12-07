@@ -87,14 +87,50 @@ def num_word(w: str):
     return None
 
 
-def heard_tokens() -> set:
-    """Từ (đã chuẩn hóa) của các tên đã qua thử tên (core/lexicon-heard.yaml, Neon High nghe đạt)."""
+def heard_phrases(H: dict | None = None, lex: dict | None = None) -> set:
+    """Tên đã qua thử tên (core/lexicon-heard.yaml, Neon High nghe đạt), mỗi tên là một bộ từ đã chuẩn hóa, khớp NGUYÊN CỤM.
+    Chỉ tên riêng (viết hoa đầu), còn hiệu lực (names.is_heard: "say" trùng từ điển hiện tại), có ít nhất một từ chữ >= 3 ký tự.
+    Fable vòng 3 (audit trước E006): tách tên thành từng từ thì "und", "1", "zeit" thành từ đã thử đạt, "ein → kein" tính khớp."""
     try:
         import names  # noqa: PLC0415
-        H = names.heard() or {}
+        H = (names.heard() if H is None else H) or {}
+        lex = names.lex_map() if lex is None else lex
     except Exception:  # noqa: BLE001
         return set()
-    return {rz.norm_word(t) for k in H for t in str(k).split() if rz.norm_word(t)}
+    out = set()
+    for k in H:
+        k = str(k)
+        if not k[:1].isupper():
+            continue
+        try:
+            if not names.is_heard(k, H, lex):
+                continue
+        except Exception:  # noqa: BLE001
+            continue
+        toks = tuple(num_word(n) or n for n in (rz.norm_word(t) for t in k.split()) if n)
+        if toks and any(t.isalpha() and len(t) >= 3 for t in toks):
+            out.add(toks)
+    return out
+
+
+def name_mask(toks: list, phrases: set) -> list:
+    """Vị trí nào của toks nằm trong một lần xuất hiện nguyên cụm của tên đã thử đạt."""
+    m = [False] * len(toks)
+    for P in phrases:
+        L = len(P)
+        for i in range(len(toks) - L + 1):
+            if tuple(toks[i:i + L]) == P:
+                m[i:i + L] = [True] * L
+    return m
+
+
+def num_form(n: str):
+    """Dạng chữ của số viết bằng chữ: 'card' (số đếm), 'ord' (số thứ tự), None (không phải số viết bằng chữ, hoặc là chữ số)."""
+    if not n or n[:1].isdigit():
+        return None
+    if n in NUMW or _card(n) is not None:
+        return 'card'
+    return 'ord' if num_word(n) else None
 
 
 def merge_nums(toks):
@@ -177,12 +213,19 @@ def compare(expected: str, original: str, words: list[dict]):
     vẫn đưa vào danh sách nghi (không nặng) để Neon High nghe lại."""
     exp = words_of(original or expected)
     hyp = merge_nums([(num_word(rz.norm_word(w['w'])) or rz.norm_word(w['w']), w['w'], w) for w in words if rz.norm_word(w['w'])])
-    HT = heard_tokens()
+    NM = name_mask([e[0] for e in exp], heard_phrases())
     sm = difflib.SequenceMatcher(a=[e[0] for e in exp], b=[h[0] for h in hyp], autojunk=False)
     matched = sum(b.size for b in sm.get_matching_blocks())
     sus = []
     for tag, i1, i2, j1, j2 in sm.get_opcodes():
         if tag == 'equal':
+            # số viết bằng chữ khớp số nhưng khác dạng ("dritte" ↔ "drei", "ersten" ↔ "erster"): tính khớp, đưa vào danh sách
+            # nghi nhẹ để Neon High nghe lại (Fable vòng 3, audit trước E006)
+            for a, b in zip(exp[i1:i2], hyp[j1:j2]):
+                na, nb = rz.norm_word(a[1]), rz.norm_word(b[1])
+                if num_form(na) and num_form(nb) and na != nb:
+                    sus.append({'t': round(b[2]['s'], 2) if b[2] else 0, 'kind': 'số viết bằng chữ khác dạng', 'crit': False,
+                                'script': a[1], 'heard': b[1]})
             continue
         e = [x[1] for x in exp[i1:i2]]
         h = [x[1] for x in hyp[j1:j2]]
@@ -198,7 +241,7 @@ def compare(expected: str, original: str, words: list[dict]):
             continue
         # tên đã qua thử tên (Neon High nghe đạt) mà Whisper chép khác chính tả (Eagle → Igel): tính khớp, vẫn đưa vào danh
         # sách nghi (không nặng) để Neon High nghe lại ở cổng giọng. Chạy thử E990.
-        if tag == 'replace' and abs((i2 - i1) - (j2 - j1)) <= 1 and all(x[0] in HT for x in exp[i1:i2]) \
+        if tag == 'replace' and abs((i2 - i1) - (j2 - j1)) <= 1 and all(NM[i1:i2]) and not any(x[0][:1].isdigit() for x in exp[i1:i2]) \
                 and not any(x[0].isdigit() for x in hyp[j1:j2]):
             matched += i2 - i1
             sus.append({'t': round(t0, 2), 'kind': 'tên đã thử đạt, Whisper chép khác', 'crit': False,

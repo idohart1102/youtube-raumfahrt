@@ -367,7 +367,8 @@ def cmd_thumb_offer(a):
         d = ImageDraw.Draw(out)
         for i, im in enumerate(ims):
             out.paste(im, (10 + i * 650, 30))
-            d.text((14 + i * 650, 8), f"Phuong an {i + 1}{' (khuyen)' if i == 0 else ''}: {offer[str(i + 1)]['file']}", fill='#e9eef5')
+            d.text((14 + i * 650, 8), f"Phuong an {i + 1}{' (khuyen)' if i == 0 else ''}: {sigs.pa_name(offer[str(i + 1)]['file'], i + 1)}",
+                   fill='#e9eef5')  # tên theo kho (Fable vòng 3)
         out.save(sheet, quality=88)
     except Exception as e:  # noqa: BLE001
         sheet = None
@@ -378,8 +379,8 @@ def cmd_thumb_offer(a):
           '(tên mang điểm vidIQ và nghĩa tiếng Việt), Sếp chọn khi đăng.', '']
     for k in ('1', '2'):
         o = offer[k]
-        md += [f"## Phương án {k}{' (khuyên)' if k == '1' else ''}: `{o['file']}`",
-               f"- Ảnh: `goi-dang/thumb/{o['file']}`",
+        md += [f"## Phương án {k}{' (khuyên)' if k == '1' else ''}: `{sigs.pa_name(o['file'], k)}` (trên kho, có mã tập và điểm vidIQ)",
+               f"- Ảnh ở máy: `goi-dang/thumb/{o['file']}`",
                f"- Chữ trên ảnh (nghĩa tiếng Việt): {o['chu_tren_anh'] or '(xem phiếu thumb-phieu.md)'}",
                f"- Điểm vidIQ: {vi(o)}", f"- Lý do: {o['ly_do']}", '']
     if sheet:

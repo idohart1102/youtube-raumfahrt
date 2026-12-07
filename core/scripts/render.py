@@ -222,6 +222,8 @@ def render_chunks(ep, todo, opts):
         pending = [c for c in job['chunks'] if not Path(c['out']).exists()]
         if not pending:
             return
+        if attempt == 0:
+            mark_final_stale(ep, [Path(c['out']).name for c in pending])
         with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as f:
             json.dump({**job, 'chunks': pending}, f)
         with rz.heavy_slot('render', rz.code_of(ep)):  # luồng v4 (V12): hàng đợi việc nặng toàn máy
@@ -362,13 +364,44 @@ def final_unchanged(ep, chunks, audio, out) -> str:
     qa/final_chunks.json và danh sách đoạn cảnh (tên băm, khung), âm thanh, core_ver đều như lúc kê. Chạy thử E990: khôi phục
     cache (--restore-chunks, -c copy) rồi ghép lại ra file khác vài byte dù không đổi hình nào, cổng final mất ĐẠT oan."""
     man = rz.load_json(ep / 'qa' / 'final_chunks.json', {})
-    if not (man and out.exists() and man.get('audio_sha') and man.get('final_sha') == rz.file_sha(out, 16)):
+    if not (man and out.exists() and man.get('audio_sha') and not man.get('stale') and man.get('final_sha') == rz.file_sha(out, 16)):
         return ''
     now = [{k: c[k] for k in ('id', 'ch', 'from', 'to')} | {'name': Path(c['out']).name} for c in chunks]
     if (man.get('chunks') != now or man.get('core_ver') != rz.status(ep).get('core_ver')
             or man['audio_sha'] != rz.file_sha(Path(audio), 16)):
         return ''
     return f'bản cuối không đổi so với qa/final_chunks.json ({man.get("ts")}): giữ {out.name}, không ghép lại (kết quả chấm còn hiệu lực)'
+
+
+def parts_ok(ep, out) -> bool:
+    """3 đoạn 480p cho qc-final còn đủ và đúng bản cuối hiện tại."""
+    rd = ep / 'qa' / 'review'
+    pj = rz.load_json(rd / 'parts.json', {})
+    return bool(pj) and pj.get('final_sha') == rz.file_sha(out, 16) and all(
+        (rd / f'part_{k}.{x}').exists() for k in (1, 2, 3) for x in ('mp4', 'mp3'))
+
+
+def make_parts(ep, chunks, audio, out, duration, n=3):
+    rd = ep / 'qa' / 'review'
+    rd.mkdir(parents=True, exist_ok=True)
+    (rd / 'parts.json').unlink(missing_ok=True)
+    cuts = [round(duration * k / n, 2) for k in range(n + 1)]
+    for k in range(n):
+        concat(chunks, audio, rd / f'part_{k + 1}.mp4', cuts[k], cuts[k + 1], scale=480, crf=28)
+        rz.ff('-ss', cuts[k], '-to', cuts[k + 1], '-i', audio, '-c:a', 'libmp3lame', '-b:a', '128k', rd / f'part_{k + 1}.mp3')
+    rz.save_json(rd / 'parts.json', {'final_sha': rz.file_sha(out, 16), 'cuts': cuts, 'ts': rz.now()})
+
+
+def mark_final_stale(ep, names) -> bool:
+    """Đoạn cảnh có trong bản cuối đã kê bị render lại (cùng tên băm, vd xóa file hỏng rồi --chapter): bản cuối không còn chắc
+    khớp các đoạn trên máy, --final phải ghép lại (Fable vòng 3, audit trước E006)."""
+    p = ep / 'qa' / 'final_chunks.json'
+    man = rz.load_json(p, {})
+    hit = sorted({c['name'] for c in man.get('chunks') or []} & set(names))
+    if man and hit and not man.get('stale'):
+        man['stale'] = {'ts': rz.now(), 'chunks': hit}
+        rz.save_json(p, man)
+    return bool(hit)
 
 
 def restore_chunks(ep, chunks, assume: set | None = None) -> tuple[list, list]:
@@ -513,6 +546,10 @@ def main():
         kept = final_unchanged(ep, chunks, audio, out)
         if kept:
             print(kept)
+            rd = ep / 'qa' / 'review'
+            if not parts_ok(ep, out):  # Fable vòng 3: qa/review bị deliver.py dọn → qc-final chấm lại cần 3 đoạn 480p
+                make_parts(ep, chunks, audio, out, epi['duration'])
+                print(f'tạo lại 3 đoạn 480p ở {rd}')
             return
         concat(chunks, audio, out, 0, epi['duration'])
         rz.save_json(ep / 'qa' / 'final_chunks.json', {'fps': FPS, 'final_sha': rz.file_sha(out, 16), 'ts': rz.now(),
@@ -526,14 +563,7 @@ def main():
         if bad:
             sys.exit('render_check: ' + '; '.join(bad))
         rd = ep / 'qa' / 'review'
-        rd.mkdir(parents=True, exist_ok=True)
-        (rd / 'parts.json').unlink(missing_ok=True)
-        n = 3
-        cuts = [round(epi['duration'] * k / n, 2) for k in range(n + 1)]
-        for k in range(n):
-            concat(chunks, audio, rd / f'part_{k + 1}.mp4', cuts[k], cuts[k + 1], scale=480, crf=28)
-            rz.ff('-ss', cuts[k], '-to', cuts[k + 1], '-i', audio, '-c:a', 'libmp3lame', '-b:a', '128k', rd / f'part_{k + 1}.mp3')
-        rz.save_json(rd / 'parts.json', {'final_sha': rz.file_sha(out, 16), 'cuts': cuts, 'ts': rz.now()})
+        make_parts(ep, chunks, audio, out, epi['duration'])
         rz.set_status(ep, step='6-ban-cuoi')
         print(f'{out} ({got:.1f} s) + 3 đoạn 480p ở {rd}')
         return
