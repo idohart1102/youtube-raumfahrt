@@ -115,7 +115,8 @@ so = rz.load_json(ep / 'qa/signoff.json'); assert so['thumb_choice'] is None and
 ok('signoff khi chưa chọn: thumb_choice = null, khóa cả cặp')
 deliver.deliver(ns(episode=str(ep), dry_run=False))
 up = sorted(p.name for p in (SCR / 'drive/kho').rglob('*thumb*') if p.is_file())
-assert up == ['E901_thumb_P1-vidiq87-vi-1-450-km.png', 'E901_thumb_P2-vidiq82-vi-mot-minh.png'], up
+# tên trên kho đánh số PA theo thứ tự đã trình (chạy thử E990, sigs.pa_name): P1 → PA1, P2 → PA2
+assert up == ['E901_thumb_PA1-vidiq87-vi-1-450-km.png', 'E901_thumb_PA2-vidiq82-vi-mot-minh.png'], up
 st = rz.status(ep); assert st.get('thumb_delivered') and not st.get('thumb_hold_vidiq')
 kn = (root / 'docs/kho.md').read_text()
 assert 'Sếp chọn khi đăng' in kn and 'CHỜ SẾP CHỌN' not in kn, kn
@@ -146,7 +147,7 @@ status.cmd_signoff(ns(episode=str(ep)))
 assert rz.load_json(ep / 'qa/signoff.json')['thumb_choice'] == ['P1-vidiq87-vi-1-450-km.png']
 deliver.deliver(ns(episode=str(ep), dry_run=False))
 up = sorted(p.name for p in (SCR / 'drive/kho').rglob('E902_thumb*'))
-assert up == ['E902_thumb_P1-vidiq87-vi-1-450-km.png'] and rz.status(ep).get('thumb_delivered'), up
+assert up == ['E902_thumb_PA1-vidiq87-vi-1-450-km.png'] and rz.status(ep).get('thumb_delivered'), up
 ok('Sếp chọn trước khi chốt: prune xóa P2 + tờ kiểm, signoff vẫn đủ cổng, deliver giao đúng P1')
 
 # ---- C: sửa ảnh sau khi trình Sếp
@@ -185,7 +186,7 @@ items = prune.candidates(ep)[0]
 assert sorted((k, p.name) for k, p, _ in items) == [('thumb-nhap', 'D1.png'), ('thumb-nhap', 'abcDEF12345.jpg')], items
 deliver.deliver_thumb(ns(episode=str(ep), dry_run=False))
 up = sorted(p.name for p in (SCR / 'drive/kho').rglob('E906_thumb*'))
-assert up == ['E906_thumb_P1-vidiq90-vi-1-450-km.png', 'E906_thumb_P2-vidiq84-vi-mot-minh.png'], up
+assert up == ['E906_thumb_PA1-vidiq90-vi-1-450-km.png', 'E906_thumb_PA2-vidiq84-vi-mot-minh.png'], up
 deliver.published(ns(episode=str(ep), channel='Raumzeugen', date='2026-12-20', video_id='abcdefghijk', dry_run=True))
 ok('chấm vidIQ xong: điểm vào tên, prune dọn nháp, deliver.py thumb giao cả 2, published được')
 print(f'\nTỔNG: {len(OK)} mục ĐẠT')
