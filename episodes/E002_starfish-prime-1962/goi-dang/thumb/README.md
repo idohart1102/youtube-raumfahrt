@@ -23,3 +23,10 @@ Trình Sếp 2026-12-06 qua MrBeast (`status.py thumb-offer`, `goi-dang/thumb-ch
 ## Sếp chọn (2026-12-06)
 - Thumbnail chính: PA1 `PA1-atombombe-400km-vidiq94-vi-bom-nguyen-tu-cao-400-km.jpg` („ATOMBOMBE / 400 KM HOCH“, vidIQ 94), đã giao kho (`deliver.py thumb`), Drive ID 1E3k-b4_VaASNBnmLdZujUegC-vdwfkIZ.
 - PA2 đã xoá ở máy (prune, log.md), **giữ trên Drive** `E002_thumb_PA2-…-vidiq81-….jpg` (ID 1i8_6T_Mu0lPVwweDJoSkSleFQ8xdYkMu) làm phương án Test & Compare.
+
+## Gđ 3 (2026-12-07): bộ hiện hành, thay bộ trên vì CTR thấp
+| PA | File | Chữ (nghĩa) | vidIQ |
+|---|---|---|---|
+| **1 (khuyên)** | `E002_thumb_PA1-hawaiis-himmel-glueht-vidiq84-vi-bom-nguyen-tu-trong-vu-tru-bau-troi-hawaii-ruc-sang.jpg` | „ATOMBOMBE IM ALL / HAWAIIS HIMMEL GLÜHT“ (bom nguyên tử trong vũ trụ / bầu trời Hawaii rực sáng) | 84 |
+| 2 | `E002_thumb_PA2-satelliten-sterben-vidiq81-vi-bom-nguyen-tu-trong-vu-tru-ve-tinh-chet-dan.jpg` | „ATOMBOMBE IM ALL / SATELLITEN STERBEN“ (bom nguyên tử trong vũ trụ / vệ tinh chết dần) | 81 |
+Chi tiết: `goi-dang/thumb-phieu.md` mục 9.

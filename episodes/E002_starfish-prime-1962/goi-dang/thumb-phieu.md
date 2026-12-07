@@ -76,3 +76,40 @@ Chấm vidIQ: `videoId` gắn ảnh `fQi31mhnGpg` cho mọi phương án. Dữ k
 - Chọn: phương án 1: PA1-atombombe-400km-vidiq94-vi-bom-nguyen-tu-cao-400-km.jpg
 - Người quyết: Sếp. Căn cứ: Sếp chọn PA1 (ATOMBOMBE / 400 KM HOCH, vidIQ 94) làm thumbnail chính, báo qua MrBeast 2026-12-06; PA2 giữ trên Drive kho làm phương án Test & Compare
 - Không chọn: PA2-atombombe-strahlung-vidiq81-vi-bom-nguyen-tu-buc-xa-quanh-trai-dat.jpg: dọn theo luật cứng 13 (prune.py)
+
+## 9. Gđ 3: làm lại sau đăng vì CTR thấp (2026-12-07, MrBeast giao)
+Tiêu đề giữ nguyên: „Atomwaffe im All: Was uns Starfish Prime schon 1962 gezeigt hat“ (vidIQ 88).
+- **Chẩn đoán (MrBeast)**: PA1 cũ (Thor trên bệ phóng ban đêm, tông nâu) ở cỡ nhỏ chỉ là vệt sáng mờ, người xem đọc thành "phóng tên lửa"; vidIQ 94 nhưng CTR thật thấp → không dùng điểm vidIQ làm tiêu chí duy nhất. PA2 cũ (đồ họa vành đai) quá trừu tượng.
+- **Mẫu thắng (vidIQ, MrBeast gửi)**: eDe96Pumj3w (134K, trời đỏ + quả cầu sáng "mặt trời thứ hai"), FCZEONTcloQ (238K, cầu lửa trên Trái Đất), Jec6ZKuYgxU (2,8M, bom sáng trên nền Trái Đất từ quỹ đạo), GR4nb8xpONE (119K), fQi31mhnGpg (tagesschau 533K). Nguyên lý mượn: một hình sự kiện cực sáng, tương phản đỏ/cam trên đen, đọc được ở 168×94, chữ ngắn khớp từ khóa tiêu đề. Không mượn: mũi tên vàng, chữ vàng/cam (luật 3.1 điểm 4).
+- Nhánh A. Credit vidIQ lúc kiểm 239, dùng 35 (7 lần chấm), còn 204. Chấm với videoId gắn ảnh `fQi31mhnGpg` như các lần trước.
+
+| PA | File (goi-dang/thumb/) | Chữ (nghĩa tiếng Việt) | Nền (giấy phép) | vidIQ từng vòng |
+|---|---|---|---|---|
+| **1 (khuyên)** | `E002_thumb_PA1-hawaiis-himmel-glueht-vidiq84-vi-bom-nguyen-tu-trong-vu-tru-bau-troi-hawaii-ruc-sang.jpg` | „ATOMBOMBE IM ALL“ (bom nguyên tử trong vũ trụ) / „HAWAIIS HIMMEL GLÜHT“ (bầu trời Hawaii rực sáng) | T01 ảnh Starfish Prime trên Honolulu 1962, US-Regierung, PD (Commons Starfish5.JPG) | v1: 82 (Q1c, chữ „ZWEITE SONNE ÜBER HAWAII“, 7 chữ) → v2: **84** (Q1d, chữ hiện tại) |
+| 2 | `E002_thumb_PA2-satelliten-sterben-vidiq81-vi-bom-nguyen-tu-trong-vu-tru-ve-tinh-chet-dan.jpg` | „ATOMBOMBE IM ALL“ (bom nguyên tử trong vũ trụ) / „SATELLITEN STERBEN“ (vệ tinh chết dần) | F01 giây 481 (AEC 1962, PD, quả cầu lửa thử độ cao Fishbowl) + T02 Telstar NASA (PD) tách nền | v1: 46 (nền 9router quỹ đạo) → v2: 24 / 54 / 47 (3 bản 9router) → v3: **81** (ghép ảnh thật; vòng 3 vượt luật 2 vòng, quản lý duyệt) |
+
+- Khác hướng: PA1 nhìn từ mặt đất Hawaii (bầu trời đêm rực cam, cảm xúc kinh ngạc, khoảnh khắc nổ); PA2 trong vũ trụ (quả cầu lửa trên nền trời đêm + vệ tinh, hệ quả: vệ tinh hỏng, cảm xúc nguy hiểm, chữ đỏ).
+- Dữ kiện: Hawaii thấy vụ nổ, trời rực sáng rồi đỏ (facts F15, F16, F19; lời ch03 „Dann beginnt der Himmel zu leuchten… dunkelrot“); vệ tinh hỏng (F23, lời ch05 „mindestens sechs Satelliten fallen aus“). Không con số trên ảnh nên không vướng dòng 13 (số móc trong 60 giây đầu).
+- Ghi chú trung thực: PA2 là ảnh ghép minh họa (Telstar phóng ngày 10/07/1962, sau vụ nổ; hỏng vì bức xạ vài tháng sau, F25, F29-F30), chữ chỉ nói „vệ tinh chết dần“, không khẳng định Telstar ở cạnh quả cầu lửa. Quả cầu lửa F01 giây 481 là cảnh thử độ cao Fishbowl 1962 trong phim AEC (cùng đoạn s100-s101 của video), không khẳng định chính là Starfish.
+- Không ảnh AI trong 2 bản chốt (4 nền 9router thử cho PA2 đã loại, ghi `log.md`, `nhap.yaml`).
+
+| # | Kiểm (14 dòng) | PA1 | PA2 |
+|---|---|---|---|
+| 1 | Bộ áo: Barlow Condensed ExtraBold, trắng + xanh băng; đỏ chỉ cho nguy hiểm; chữ không cam/vàng (cam là màu ảnh thật, không phải chữ) | ĐẠT | ĐẠT (đỏ = nguy hiểm) |
+| 2 | Không logo | ĐẠT | ĐẠT |
+| 3 | Thứ tự nền: ảnh thật có giấy phép | ĐẠT (ảnh thật 1962) | ĐẠT (phim thật + ảnh thật tách nền, cách b) |
+| 4 | Ảnh AI / 9router / refine | không | không |
+| 5 | Không nhãn AI / Symbolbild | ĐẠT | ĐẠT |
+| 6 | Không chữ nguồn | ĐẠT | ĐẠT |
+| 7 | Không người thật | ĐẠT | ĐẠT |
+| 8 | Giấy phép có dòng footage.yaml (T01; F01, T02) | ĐẠT | ĐẠT |
+| 9 | Không hứa điều video không có | ĐẠT | ĐẠT |
+| 10 | Không chép kênh khác (không mũi tên vàng, không khung của mẫu) | ĐẠT | ĐẠT |
+| 11 | Đề nhạy cảm | không áp | không áp |
+| 12 | 1280×720, < 2 MB (103 KB / 88 KB), chữ ≥ 104 px, thử 168×94 và trắng đen đạt; 6 chữ (phép thử 1 giây); góc dưới phải không chữ | ĐẠT | ĐẠT |
+| 13 | Số móc trong 60 giây đầu | không có số | không có số |
+| 14 | Ảnh nền đúng sự vật chữ nói | ĐẠT (Starfish trên Honolulu) | ĐẠT (cầu lửa thử độ cao 1962 + vệ tinh thời đó; chữ nói hệ quả chung) |
+
+- Ảnh ghép so cạnh: `goi-dang/thumb/E002_thumb_so-sanh-PA1-PA2.jpg` (cỡ thật + 168×94 + 360×202).
+- Giao kho Drive không chờ Sếp chọn (lệnh MrBeast 2026-12-07); 2 file cũ PA1-atombombe-400km, PA2-atombombe-strahlung gỡ khỏi kho.
+- Chưa chạy GPT 6.2 sol / Carbon cho bộ gđ 3 (lệnh lần này chỉ yêu cầu QC vidIQ).

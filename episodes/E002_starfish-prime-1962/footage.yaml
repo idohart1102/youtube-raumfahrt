@@ -394,3 +394,25 @@ m_karaganda:
   year: 2026
   kind: image
   death_audio: false
+T01:
+  file: goi-dang/thumb-nhap/src_starfish5_honolulu.jpg
+  title: 'Starfish Prime über Honolulu, 9. Juli 1962 (Starfish5.JPG)'
+  archive: Wikimedia Commons (aus EMP-Commission-Bericht an den US-Kongress, Vol. 1, 2004)
+  url: https://commons.wikimedia.org/wiki/File:Starfish5.JPG
+  license: 'Public Domain (US-Regierungswerk; Commons: Public domain)'
+  credit: US-Regierung
+  year: 1962
+  kind: image
+  death_audio: false
+  note: 'Nur Thumbnail (gđ 3, 2026-12-07), nicht im Video. Hintergrund PA1.'
+T02:
+  file: goi-dang/thumb-nhap/ref_telstar_nasa.jpg
+  title: 'Telstar 1 (NASA-Foto)'
+  archive: Wikimedia Commons
+  url: https://commons.wikimedia.org/wiki/File:Telstar.jpg
+  license: 'Public Domain (NASA; Commons: Public domain)'
+  credit: NASA
+  year: 1962
+  kind: image
+  death_audio: false
+  note: 'Nur Thumbnail (gđ 3, 2026-12-07), freigestellt, kleines Element in PA2 neben F01 giây 481.'

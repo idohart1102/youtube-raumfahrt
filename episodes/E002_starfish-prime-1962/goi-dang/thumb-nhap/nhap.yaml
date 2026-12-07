@@ -177,3 +177,62 @@ P1c-1450km-check.jpg:
   nguon: tờ kiểm P1c
   rejected: theo P1c
   deleted: '2026-12-06'
+# --- gđ 3, 2026-12-07 (CTR thấp sau đăng; MrBeast giao) ---
+src_starfish5_honolulu.jpg:
+  nguon: T01 Commons File:Starfish5.JPG (US-Regierung, EMP-Commission-Bericht 2004, PD), Starfish Prime über Honolulu 1962; nền PA1 (đang dùng)
+base_Q1.png:
+  nguon: src_starfish5_honolulu.jpg phóng 2,4x lanczos + unsharp nhẹ, đặt quả cầu ở x 880; viền trái mờ dưới lớp tối; nền PA1 (đang dùng)
+f01_481.png:
+  nguon: F01 giây 481 (AEC „High Altitude Weapons Effects“ 1962, PD), quả cầu lửa thử độ cao Fishbowl; nền PA2 (đang dùng)
+ref_telstar_nasa.jpg:
+  nguon: T02 Commons File:Telstar.jpg (NASA, PD); tách nền elip, làm tối 0,8, rộng 130 px trong PA2 (đang dùng)
+base_Q2f.png:
+  nguon: ghép f01_481.png (phóng 1,25x) + ref_telstar_nasa.jpg tách nền; nền PA2 (đang dùng)
+Q1a.jpg:
+  nguon: layout A trên src_starfish5 (ảnh nhỏ bên phải)
+  rejected: quá nhiều khoảng tối, quả cầu nhỏ; không chấm
+  deleted: '2026-12-07'
+Q1b.jpg:
+  nguon: như Q1a, chữ HAWAIIS HIMMEL GLÜHT
+  rejected: như Q1a
+  deleted: '2026-12-07'
+Q1c.jpg:
+  nguon: base_Q1.png, chữ ATOMBOMBE IM ALL / ZWEITE SONNE ÜBER HAWAII
+  rejected: vidIQ 82 (vòng 1), thua Q1d 84; 7 chữ, vượt giới hạn 6
+  deleted: '2026-12-07'
+Q2a.jpg:
+  nguon: ai_P2b.png (9router cx/gpt-image-2.6-sunburst)
+  rejected: vidIQ 46 (vòng 1), nhiều tâm điểm, màu gắt
+  deleted: '2026-12-07'
+Q2b.jpg:
+  nguon: ai_P2c.png (9router)
+  rejected: vidIQ 24 (vòng 2)
+  deleted: '2026-12-07'
+Q2c.jpg:
+  nguon: ai_P2a.png đệm trái (9router)
+  rejected: vidIQ 54 (vòng 2)
+  deleted: '2026-12-07'
+Q2d.jpg:
+  nguon: ai_P2b.png giảm bão hòa (9router)
+  rejected: vidIQ 47 (vòng 2)
+  deleted: '2026-12-07'
+Q2e.jpg:
+  nguon: Commons File:Operation_Dominic_Starfish-Prime_nuclear_test_from_plane.jpg (USAF, PD)
+  rejected: không khớp chữ SATELLITEN, chữ đỏ trên nền đỏ; không chấm
+  deleted: '2026-12-07'
+ai_P2a.png:
+  nguon: 9router cx/gpt-image-2.6-sunburst, prompt quỹ đạo + Telstar (log.md 2026-12-07)
+  rejected: nền AI hướng quỹ đạo trượt vidIQ, thay bằng ghép ảnh thật
+  deleted: '2026-12-07'
+ai_P2b.png:
+  nguon: như ai_P2a, Telstar lớn góc phải
+  rejected: như ai_P2a
+  deleted: '2026-12-07'
+ai_P2c.png:
+  nguon: như ai_P2a, Telstar nhỏ trước chớp sáng
+  rejected: như ai_P2a
+  deleted: '2026-12-07'
+ai_P2d.png:
+  nguon: như ai_P2a, không vệ tinh
+  rejected: như ai_P2a
+  deleted: '2026-12-07'
