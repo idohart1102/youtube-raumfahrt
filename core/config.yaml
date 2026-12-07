@@ -247,6 +247,7 @@ roles_v5:        # phân vai model v5 (Sếp chốt 2026-12-07; research/model-r
     frames: 3                     # 3 khung mỗi ứng viên
     frame_w: 470                  # px ngang mỗi khung (đọc được chữ trên khung sau khi Claude thu ảnh về ~1,15 MP)
     page_tokens: 1700             # ước token mỗi trang ảnh (Claude ~1.600-1.800 bất kể lưới)
+    min_moc_s: 4.0                # mốc lời = câu; câu liền nhau gộp tới khi mốc dài >= 4 s (E003 ~4,8 s mỗi cảnh) để số mốc ≈ số cảnh
 
 caps:          # trần vòng (bộ máy bản 4, mục 6)
   script: 3
