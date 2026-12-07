@@ -266,6 +266,14 @@ def run(scr):
             bad_t.append(nm)
     case('E990 khung tập: thêm mục vào cuối footage/images/oton.yaml vẫn là YAML hợp lệ', not bad_t, str(bad_t))
 
+    # chạy thử E990: lớp PNG minh họa ghi pixel (560, 800) thay vì phân số khung → lớp ra ngoài khung, ảnh ghép chỉ còn nền xám
+    import plan_lint
+    E9 = []
+    plan_lint.layer_unit_checks({'s003': {'id': 's003', 'illus': {'layers': [{'img': 'cut14', 'x': 560, 'y': 180, 'w': 800},
+                                                                            {'img': 'ai01', 'x': 0.5, 'y': 0.5, 'w': 1.1}]}}}, E9)
+    case('E990 plan_lint: lớp minh họa ghi pixel là lỗi, lớp ghi phân số khung thì qua',
+         len(E9) == 1 and 'cut14' in E9[0] and 'phân số khung' in E9[0], str(E9))
+
     # sổ lỗi 59: ngoại lệ do MrBeast quyết ghi đúng người quyết và chép nguyên kết luận cổng
     (ep / 'qa').mkdir(exist_ok=True)
     rz.save_yaml(ep / 'status.yaml', {'step': '4e'})
