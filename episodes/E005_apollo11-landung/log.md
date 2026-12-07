@@ -613,3 +613,4 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-07T19:36:42 dọn media bị loại [anh-ai-loai] media/img/ai-bankett.png (3.0 MB): ai-bankett: thay bằng minh họa nét bàn tiệc (s369) ở ch10, ĐẠT (2026-12-07)
 - 2026-12-07T19:36:42 dọn media bị loại [anh-ai-loai] media/img/ai-bankett-stil.png (0.0 MB): ai-bankett-stil: thay bằng minh họa nét bàn tiệc (s369) ở ch10, ĐẠT (2026-12-07)
 - 2026-12-07T19:36:42 prune.py: đã dọn 7 file, giải phóng 0.01 GB
+- 2026-12-07T20:56:16 facts F22 sửa LM-1 → LM-3 theo bản Eyles tự sửa (doneyles.com/LM/Tales.html; bản klabs 2004 ghi LM-1). Sai đã lọt vào video: lời đọc 17:33,2-17:36,0 „Bei Tests der allerersten Mondfähre ist es schon aufgefallen.“ (phụ đề de.srt mục 476, bản dịch tiếng Việt dòng 363 dịch đúng lời đọc) và ảnh I38 LM-1 (cảnh s208, 17:29,6-17:39,1). Không dựng lại; báo MrBeast. Mô tả/metadata chỉ ghi nguồn ảnh „LM-1 … S67-50927“ (đúng với ảnh), không sửa kho Drive
