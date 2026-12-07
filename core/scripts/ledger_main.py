@@ -63,7 +63,8 @@ def merge_table(src: str, dst: str, code: str) -> str:
     return '\n'.join(d) + '\n'
 
 
-def merge_errlog(src: str, dst: str) -> tuple[str, list[str]]:
+def merge_errlog(src: str, dst: str, code: str = '') -> tuple[str, list[str]]:
+    """Thêm dòng sổ lỗi số mới. Trùng số khác nội dung chỉ báo khi dòng nhắc tập này (dòng của tập khác: main là bản mới hơn)."""
     num = re.compile(r'^\|\s*(\d+[a-z]?)\s*\|')
     have = {m.group(1): l for l in dst.splitlines() if (m := num.match(l))}
     new, clash = [], []
@@ -73,7 +74,7 @@ def merge_errlog(src: str, dst: str) -> tuple[str, list[str]]:
             continue
         if m.group(1) not in have:
             new.append(l)
-        elif have[m.group(1)] != l and m.group(1) not in {x.split('|')[1].strip() for x in clash}:
+        elif have[m.group(1)] != l and (not code or code in l) and m.group(1) not in {x.split('|')[1].strip() for x in clash}:
             clash.append(l)
     if not new:
         return dst, clash
@@ -106,7 +107,7 @@ def main():
             elif rel in TABLE:
                 out = merge_table(s, d, code)
             else:
-                out, c = merge_errlog(s, d)
+                out, c = merge_errlog(s, d, code)
                 clashes += c
             if out != d:
                 dp.write_bytes(out.encode('utf-8'))
@@ -129,8 +130,8 @@ def main():
         for _ in range(3):
             if git('push', 'origin', 'HEAD:main', cwd=wt, check=False).returncode == 0:
                 print(f'đã push main: {", ".join(changed)}')
-                if (rz.EPISODES / '_').parent.exists():
-                    for ep in rz.EPISODES.glob(f'{code}_*'):
+                for ep in (src_root / 'episodes').glob(f'{code}_*'):  # ghi nhật ký tập ở worktree nguồn, chỉ khi tập có log.md
+                    if (ep / 'log.md').exists():
                         rz.log(ep, f'ledger_main: sổ chung lên main ({", ".join(changed)})')
                 return
             git('pull', '--rebase', 'origin', 'main', cwd=wt)
