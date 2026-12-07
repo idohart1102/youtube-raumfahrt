@@ -240,7 +240,7 @@ def S(ep, a):
                             ('Danh mục cảnh tóm tắt theo nguồn', lambda: shots_summary(ep), 1),
                             ('Tư liệu tóm tắt', lambda: footage_summary(ep), 2), ('Ứng viên hình mở', lambda: read(ep, '@hook.yaml'), 2),
                             ('Bảng phủ hiện tại', lambda: read(ep, '@coverage.md'), 2),
-                            ('Thực thể (facts.md)', lambda: read(ep, '@facts.md', 'Thực thể'), 2), playbook],
+                            ('Thực thể (facts.md)', lambda: read(ep, '@facts.md', 'Thực thể'), 2)],
         'ke-hoach-chuong': adds + [(f'Kịch bản {ch} + mốc giọng', lambda: script_chapter(ep, ch), 1),
                                    (f'Ý đồ hình {ch}', lambda: chapter_intent(ep, ch), 1), playbook,
                                    (f'Tờ ứng viên {ch} (chỉ mục)', lambda: read(ep, f'@qa/candidates/{ch}/index.md'), 1),
