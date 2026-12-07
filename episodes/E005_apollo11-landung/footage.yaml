@@ -328,6 +328,8 @@ I25:
   year: 1967
   kind: image
   death_audio: false
+  rejected: thay bằng I38 (LM-1 S67-50927, đúng vật) ở ch08, sheet + chấm ch08 ĐẠT (2026-12-07)
+  deleted: '2026-12-07'
 I26:
   file: media/raw/I26-Blick-aus-Eagle-nach-der-Landung-20-07-1969.jpg
   title: Blick aus Eagle nach der Landung 20.07.1969
@@ -432,6 +434,9 @@ I35:
   year: 1969
   kind: image
   death_audio: false
+  rejected: GPT soi sheet lỗi nặng (chân dung tổ bay không khớp lễ trao huân chương); thay bằng mở rộng minh họa bàn tiệc
+    s369, chấm ch10 ĐẠT (2026-12-07)
+  deleted: '2026-12-07'
 I36:
   file: media/raw/I36-Erde-von-Apollo-11-aus-16-07-1969.jpg
   title: Erde von Apollo 11 aus 16.07.1969

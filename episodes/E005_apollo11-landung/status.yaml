@@ -5,7 +5,7 @@ angle: 'Echtzeit-Störfall: Programmalarme, GO-Entscheidung, Handsteuerung über
 skin: raumzeugen
 length_group: 22-26
 created: '2026-12-06'
-step: 6c-chot
+step: trong-kho
 can_sep: false
 can_sep_reason: ''
 duration_s: 1303.166667
@@ -26,12 +26,12 @@ cost:
   vidiq_calls: 10
   gpt_calls: 52
   gemini_calls: 80
-drive_link: ''
-purge_at: ''
+drive_link: youtube-drive:10 Raumfahrt (Raumzeugen)/Kho/E005 - Apollo 11 – Der 26-Jährige, der trotz Alarm „Go“ sagte
+purge_at: 2026-12-08T07:35
 channel: ''
 published: ''
 core_ver: 9a3fae8bb35e
-updated: '2026-12-07T18:58:56'
+updated: '2026-12-07T19:35:56'
 est_minutes: 22.3
 title_approved: 'Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte'
 title_approved_by: Sếp, 2026-12-06, qua MrBeast (msg_ed61e5a8e620), episodes/E005_apollo11-landung/promise.md
@@ -55,3 +55,8 @@ real_ratio: 0.579
 still_ratio: 0.101
 thumb_choice: 2 phương án, Sếp chọn khi đăng
 phan_vai: v5
+drive_url: https://drive.google.com/drive/folders/1kbrFiH9GTR9a2j_yuXdiJekcsMqv4rxB
+drive_video: Apollo 11 – Der 26-Jährige, der trotz Alarm „Go“ sagte.mp4
+drive_video_url: https://drive.google.com/file/d/1IizGmt0zmFQtYb2m_qj9XRtsxgNhc9w4/view
+thumb_delivered: '2026-12-07T19:35:56'
+thumb_hold_vidiq: false

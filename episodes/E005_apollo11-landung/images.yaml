@@ -70,6 +70,8 @@ sab-dsky:
   year: 1972
   note: DSKY Block II (máy bay thử F-8), cùng loại với bộ trên Eagle; tách chủ thể, bearbeitet; đèn PROG do Remotion
   origin: real_cutout
+  rejected: không còn cảnh nào dùng; cảnh DSKY dùng sab-lmdsky ĐẠT (2026-12-07)
+  deleted: '2026-12-07'
 sab-kernspeicher:
   file: media/img/sab-kernspeicher.png
   kind: sabaan
@@ -162,6 +164,8 @@ sab-mocr-stil:
   year: 1969
   origin: real_cutout
   note: nét viền (Canny) của MOCR I30, cách điệu rõ là minh họa, bearbeitet
+  rejected: không còn cảnh nào dùng; dùng sab-mocr ĐẠT (2026-12-07)
+  deleted: '2026-12-07'
 sab-lmdsky:
   file: media/img/sab-lmdsky.png
   kind: sabaan
@@ -223,6 +227,8 @@ ai-bankett:
   size: 1536x1024
   origin: ai
   model: 9router cx/gpt-image-2.6-sunburst
+  rejected: thay bằng minh họa nét bàn tiệc (s369) ở ch10, ĐẠT (2026-12-07)
+  deleted: '2026-12-07'
 ai-tonband:
   kind: sabaan
   prompt: A late-1960s professional reel-to-reel tape recorder with two large tape reels on top, a few knobs and VU meters
@@ -265,6 +271,8 @@ ai-bankett-stil:
     như ảnh), để rõ là minh họa (sheet 2026-12-07 chê trông như ảnh chụp); bearbeitet'
   origin: ai
   model: 9router cx/gpt-image-2.6-sunburst
+  rejected: thay bằng minh họa nét bàn tiệc (s369) ở ch10, ĐẠT (2026-12-07)
+  deleted: '2026-12-07'
 ai-simraum-stil:
   kind: illustration
   prompt: 'Interior of a 1960s spaceflight simulation control room: rows of grey consoles with small round CRT screens, push

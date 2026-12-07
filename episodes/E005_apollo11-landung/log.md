@@ -604,3 +604,12 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-07T18:58:07 upgrade-core a5d38cb18889 → 9a3fae8bb35e: MrBeast quyết 2026-12-07: core 94b6257 bản dịch tiếng Việt khi giao kho
 - 2026-12-07T18:58:56 chốt với 2 phương án thumbnail (luật v5.4): giao kho cả 2, Sếp chọn khi đăng
 - 2026-12-07T18:58:56 Opus chốt: đủ cổng, Điều 9 đạt, khóa bản cuối a989332b6b5a443a
+- 2026-12-07T19:35:57 giao kho youtube-drive:10 Raumfahrt (Raumzeugen)/Kho/E005 - Apollo 11 – Der 26-Jährige, der trotz Alarm „Go“ sagte; xóa media trên máy sau 2026-12-08T07:35
+- 2026-12-07T19:36:42 dọn media bị loại [tu-lieu-loai] media/raw/I25-204LM-1-Vorbereitung-am-Startplatz-KSC-1967.jpg (7.7 MB): I25: thay bằng I38 (LM-1 S67-50927, đúng vật) ở ch08, sheet + chấm ch08 ĐẠT (2026-12-07) | nguồn http://images-assets.nasa.gov/image/6762209/6762209~orig.jpg
+- 2026-12-07T19:36:42 dọn media bị loại [tu-lieu-loai] media/raw/I35-Besatzung-Apollo-11-Armstrong-Collins-Aldrin-1969.jpg (0.3 MB): I35: GPT soi sheet lỗi nặng (chân dung tổ bay không khớp lễ trao huân chương); thay bằng mở rộng minh họa bàn tiệc s369, chấm ch10 ĐẠT (2026-12-07) | nguồn https://images-assets.nasa.gov/image/S69-31739/S69-31739~large.jpg
+- 2026-12-07T19:36:42 dọn media bị loại [anh-ai-loai] media/img/sab-dsky.png (1.8 MB): sab-dsky: không còn cảnh nào dùng; cảnh DSKY dùng sab-lmdsky ĐẠT (2026-12-07)
+- 2026-12-07T19:36:42 dọn media bị loại [anh-ai-loai] media/img/sab-mocr-stil.png (0.1 MB): sab-mocr-stil: không còn cảnh nào dùng; dùng sab-mocr ĐẠT (2026-12-07)
+- 2026-12-07T19:36:42 dọn media bị loại [anh-ai-loai] media/img/ai-bankett-stil.png (0.5 MB): ai-bankett: thay bằng minh họa nét bàn tiệc (s369) ở ch10, ĐẠT (2026-12-07)
+- 2026-12-07T19:36:42 dọn media bị loại [anh-ai-loai] media/img/ai-bankett.png (3.0 MB): ai-bankett: thay bằng minh họa nét bàn tiệc (s369) ở ch10, ĐẠT (2026-12-07)
+- 2026-12-07T19:36:42 dọn media bị loại [anh-ai-loai] media/img/ai-bankett-stil.png (0.0 MB): ai-bankett-stil: thay bằng minh họa nét bàn tiệc (s369) ở ch10, ĐẠT (2026-12-07)
+- 2026-12-07T19:36:42 prune.py: đã dọn 7 file, giải phóng 0.01 GB
