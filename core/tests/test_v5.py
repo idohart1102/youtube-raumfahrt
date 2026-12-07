@@ -222,5 +222,27 @@ code = new_episode.next_code()
 rz.ROOT = rz_root0
 check('8e cấp mã tập: nhìn episodes + kho, bỏ tập giả E9xx', code == 'E006', code)
 
+# 9. ngoại lệ phan_vai theo tập
+import roles  # noqa: E402
+import status as status_cli  # noqa: E402
+import argparse  # noqa: E402
+rz_root9 = rz.ROOT
+rz.ROOT = SCR / 'root9'
+e5 = rz.ROOT / 'episodes' / 'E005_thu'
+e5.mkdir(parents=True)
+rz.save_yaml(e5 / 'status.yaml', {'step': 'x'})
+e7 = rz.ROOT / 'episodes' / 'E007_thu'
+e7.mkdir(parents=True)
+check('9a E005 không khai → không v5', roles.applies(e5) is False)
+check('9b E007 không khai → v5 như cũ', roles.applies(e7) is True)
+check('9c thiếu "Sếp quyết"/"MrBeast quyết" → chặn', bool(raises(lambda: status_cli.cmd_phan_vai(argparse.Namespace(episode=str(e5), reason='cho chạy')))))
+check('9d chặn rồi vẫn không v5, chưa ghi', roles.applies(e5) is False and not rz.status(e5).get('phan_vai'))
+status_cli.cmd_phan_vai(argparse.Namespace(episode=str(e5), reason='Sếp quyết 2026-12-07: E005 chạy v5 các bước còn lại'))
+check('9e có lý do → E005 v5, status.yaml phan_vai, log', roles.applies(e5) is True and rz.status(e5).get('phan_vai') == 'v5'
+      and 'phan-vai' in (e5 / 'log.md').read_text(encoding='utf-8'))
+rz.save_yaml(e7 / 'status.yaml', {'phan_vai': 'v4'})
+check('9f giá trị khác v5 không bật cho tập số nhỏ, tập khác E005 không đổi', roles.applies(rz.ROOT / 'episodes' / 'E005_thu') and roles.applies(e7))
+rz.ROOT = rz_root9
+
 print(f'\n{len(OK)}/{len(OK) + len(BAD)} ĐẠT')
 sys.exit(1 if BAD else 0)
