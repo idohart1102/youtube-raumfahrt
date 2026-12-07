@@ -10,6 +10,8 @@ Chỉ xóa thứ đã bị loại VÀ đã có bản thay, không còn được 
 3. `tu-lieu-loai`: tư liệu trong footage.yaml có ô `rejected:` (lý do loại) và không còn ai dùng
    (edl.json, oton.yaml, images.yaml refs). Dòng trong footage.yaml GIỮ NGUYÊN, máy ghi thêm `deleted:` để không tải lại.
 4. `anh-ai-loai`: ảnh AI trong images.yaml có ô `rejected:` và không còn trong edl.json. Dòng giữ, ghi `deleted:`.
+   Sổ lỗi 87: file khớp ĐÚNG tên (ô `file` hoặc media/img/<mã>.<đuôi>), không theo tiền tố; trước khi xóa kiểm
+   file không còn được edl.json hay mục chưa loại trong images.yaml tham chiếu.
 5. `giong-thua`: voice/<đoạn>.mp3 của đoạn không còn trong script.de.md. Chỉ khi cổng giọng ĐẠT ở bản hiện tại.
 7. `thumb-nhap` (MrBeast chốt 2026-12-06, title-thumbnail-rules v4.9): ảnh nháp thumbnail trong goi-dang/thumb-nhap/ có ô
    `rejected:` trong goi-dang/thumb-nhap/nhap.yaml (khóa = tên file; ô `nguon:` = ảnh nền/id footage/link mẫu/prompt+model),
@@ -50,10 +52,46 @@ def size(p: Path) -> int:
 def used_ids(ep: Path) -> set:
     """Mọi mã nguồn (F01, I03, A02, ai01...) còn được edl.json, oton.yaml, images.yaml (refs) dùng."""
     txt = (ep / 'edl.json').read_text(encoding='utf-8') if (ep / 'edl.json').exists() else ''
-    ids = set(re.findall(r'"(?:src|img)"\s*:\s*"([A-Za-z]+\d+)"', txt))
+    # sổ lỗi 87: mã asset có gạch nối (ai-bankett-stil, sab-papier-notiz-weich) cũng là mã nguồn, không chỉ F01/I03
+    ids = set(re.findall(r'"(?:src|img)"\s*:\s*"([^"]+)"', txt))
     o = rz.load_yaml(ep / 'oton.yaml')
     ids |= set(re.findall(r'\b([AF]\d{2})\b', json.dumps(o, ensure_ascii=False)))
     return ids
+
+
+def _strings(o):
+    if isinstance(o, dict):
+        for v in o.values():
+            yield from _strings(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _strings(v)
+    elif isinstance(o, str):
+        yield o
+
+
+def img_refs(ep: Path, imgs: dict) -> set:
+    """Sổ lỗi 87: mọi tên còn tham chiếu tới ảnh trong edl.json (mọi chuỗi) và images.yaml (file, refs của mục
+    chưa loại). Trả về tập gồm chuỗi gốc, tên file và stem, để so ĐÚNG tên đầy đủ (không so tiền tố)."""
+    raw = list(_strings(rz.load_json(ep / 'edl.json') or {}))
+    for v in imgs.values():
+        if isinstance(v, dict) and not v.get('rejected'):
+            raw += [v.get('file') or ''] + list(v.get('refs') or [])
+    out = set()
+    for s in raw:
+        if s:
+            out |= {s, Path(s).name, Path(s).stem}
+    return out
+
+
+def ai_files(ep: Path, k: str, v: dict) -> list:
+    """File của một mục images.yaml: ô `file` (nếu có) và media/img/<k>.<đuôi> khớp ĐÚNG stem (sổ lỗi 87:
+    glob '<k>*' cũ bắt nhầm ai-bankett-stil khi dọn ai-bankett)."""
+    fs = {ep / v['file']} if v.get('file') else set()
+    d = ep / 'media' / 'img'
+    if d.exists():
+        fs |= {p for p in d.iterdir() if p.is_file() and p.stem == k and p.suffix.lower() in MEDIA}
+    return sorted(p for p in fs if p.is_file())
 
 
 def candidates(ep: Path):
@@ -103,13 +141,17 @@ def candidates(ep: Path):
         if p.is_file() and p.name not in declared:
             notes.append(f'chưa khai trong footage.yaml, không xóa: {p.name} ({size(p) / 1e9:.2f} GB)')
     # 4. ảnh AI bị loại
+    live_refs = img_refs(ep, imgs)
     for k, v in imgs.items():
         if not isinstance(v, dict) or not v.get('rejected') or v.get('deleted'):
             continue
         if k in used:
             notes.append(f'{k} có ô rejected nhưng vẫn trong edl: KHÔNG xóa')
             continue
-        for p in sorted((ep / 'media' / 'img').glob(f'{k}*')):
+        for p in ai_files(ep, k, v):
+            if {p.name, p.stem, str(p.relative_to(ep))} & live_refs:
+                notes.append(f'{k}: {p.name} vẫn được edl.json/images.yaml tham chiếu: KHÔNG xóa, kiểm lại')
+                continue
             out.append(('anh-ai-loai', p, f"{k}: {v['rejected']}"))
     # 5. giọng thừa
     sc = rz.parse_script((ep / 'script.de.md').read_text(encoding='utf-8')) if (ep / 'script.de.md').exists() else None
@@ -205,6 +247,12 @@ def apply(ep: Path, items) -> tuple[int, int]:
     if any(runs in p.resolve().parents for _, p, _ in items) and rz.active_reviews(ep):  # lượt chấm bắt đầu sau lúc lập danh sách
         print('prune: CẢNH BÁO có lượt chấm đang chạy: bỏ qua các file trong qa/runs')
         items = [x for x in items if runs not in x[1].resolve().parents]
+    # sổ lỗi 87: kiểm lại tham chiếu ngay trước khi xóa (edl.json/images.yaml có thể đổi sau lúc lập danh sách)
+    live_refs = img_refs(ep, rz.load_yaml(ep / 'images.yaml'))
+    hit = [x for x in items if x[0] == 'anh-ai-loai' and {x[1].name, x[1].stem, str(x[1].relative_to(ep))} & live_refs]
+    for _, p, _ in hit:
+        print(f'prune: CẢNH BÁO {p.name} vẫn được edl.json/images.yaml tham chiếu: KHÔNG xóa')
+    items = [x for x in items if x not in hit]
     tot = sum(size(p) for _, p, _ in items)
     if not items:
         return 0, 0
