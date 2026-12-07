@@ -1,6 +1,7 @@
 tap | gio_dong_ho(dau->cuoi so cong) | luot_chuong | chuong_truot_luot_dau/so_chuong | plan_lint luot/truot | sheet luot/truot | neon_high_luot | gemini_phut | override | upgrade-core | go_co
 E001 | 16.8 | 46 | 10/10 | 43/11 | 24/12 | 67 | 306 | 3 | 0 | 28
 E002 | 27.9 | 32 | 8/8 | 86/37 | 24/22 | 48 | 279 | 10 | 3 | 18
-E003 | 14.8 | 32 | 5/9 | 104/54 | 32/18 | 53 | 217 | 4 | 14 | 11
+E003 | 14.8 | 32 | 5/9 | 104/54 | 32/18 | 53 | 217 | 4 | 11 (đếm lại: 14 là đếm cả dòng nhắc, sự kiện thật 11) | 11
 E004 | 23.7 | 29 | 2/8 | 75/32 | 19/14 | 42 | 185 | 6 | 18 | 9
 E005 | 32.4 | 41 | 11/11 | 153/100 | 36/24 | 57 | 271 | 1 | 23 | 13
+# E005: 23 dòng, 22 lần đổi core thật (dòng 256 ghi lại cùng core)

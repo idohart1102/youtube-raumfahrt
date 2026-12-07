@@ -1,0 +1,5 @@
+# Phân loại tay các dòng upgrade-core trong log.md (số dòng log của từng tập). S = luật Sếp chốt, T = sửa lỗi công cụ, K = khác
+E003 (11): S 15,28,29,102,103,106,338,401 | T 322 (ảnh ghép logo), 429 (khoá chấm) | K 27 (luồng v4 + thumbnail v5.0 gộp)
+E004 (18): S 16,20,43,63,64,65,125,178,229 | T 68,98,150,237,288,322,333 | K 5 (gộp main trước đóng gói), 19 (luồng v4)
+E005 (22 đổi thật; 256 ghi lại): S 6,40,41,43,118,119,177,207,556,604 | T 120,122,125,143,179,244,251,255,374,416,557 | K 5
+Tổng: S 27, T 20, K 4
