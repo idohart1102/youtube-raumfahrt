@@ -92,6 +92,12 @@ assert sigs.thumb_base('PA2-atombombe-strahlung-vidiq81-vi-bom-nguyen-tu-buc-xa-
 assert sigs.thumb_vidiq_name('PA1-x.jpg', None, 'bom nguyên tử') == 'PA1-x-vi-bom-nguyen-tu.jpg'   # chưa chấm: chỉ phần nghĩa
 ok('hàm đặt tên: -vidiq<điểm> (làm tròn, thay điểm cũ) rồi -vi-<nghĩa không dấu> trước .jpg; phần chưa có thì không chèn')
 
+# chạy thử E990: nháp PA2c trình làm phương án 1 → trên kho phải là PA1 (số theo thứ tự đã trình, không theo tên nháp)
+assert sigs.pa_name('PA2c-houston-go-vidiq85-vi-x.jpg', 1) == 'PA1-houston-go-vidiq85-vi-x.jpg'
+assert sigs.pa_name('PA1d-houston-alarm.jpg', '2') == 'PA2-houston-alarm.jpg' and sigs.pa_name('B.jpg', 2) == 'PA2-B.jpg'
+assert sigs.pa_name('PA1-atombombe-400km.jpg', 1) == 'PA1-atombombe-400km.jpg'
+ok('tên trên kho đánh số PA theo thứ tự đã trình (PA2c trình làm phương án 1 → PA1)')
+
 # ---- Ca 1: có điểm → đổi tên ở máy, cổng giữ ĐẠT, giao kho đúng tên
 ep = mk('E911')
 sig0 = sigs.thumbs_sig(ep)

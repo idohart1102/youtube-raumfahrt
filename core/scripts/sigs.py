@@ -134,6 +134,12 @@ def thumb_vidiq_name(name: str, score, vi: str = '') -> str:
     return stem + b.suffix
 
 
+def pa_name(name: str, n) -> str:
+    """Đặt số phương án theo thứ tự đã trình: PA2c-x.jpg với n=1 → PA1-x.jpg; tên không có tiền tố PA thì thêm. Chạy thử E990:
+    nháp tên PA2c được trình làm phương án 1, lên kho thành E990_thumb_PA2c-… trong khi phương án 2 là PA1d-…, Sếp dễ chọn nhầm."""
+    return f'PA{n}-' + re.sub(r'^PA\w*?-', '', name, flags=re.I)
+
+
 def kho_thumb_name(code: str, name: str, score, vi: str = '') -> str:
     """Tên thumbnail trên kho Drive: <mã>_thumb_<tên gốc>-vidiq<điểm>-vi-<nghĩa>.jpg."""
     return f'{code}_thumb_{thumb_vidiq_name(name, score, vi)}'

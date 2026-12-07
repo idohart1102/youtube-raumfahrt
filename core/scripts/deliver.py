@@ -127,7 +127,10 @@ def thumb_plan(ep, thumbs):
     miss = [p.name for p in thumbs if sc.get(p.name) is None]
     if miss:
         return [], f"thumbnail chưa có điểm vidIQ ({', '.join(miss)})"
-    return [(p, sigs.kho_thumb_name(code, p.name, sc[p.name], vi.get(sigs.thumb_base(p.name), ''))) for p in thumbs], ''
+    offer = (sigs.thumb_choice(ep).get('offer') or {}) if sigs.thumb_choice_active(ep) else {}
+    num = {sigs.thumb_base(o.get('file', '')): k for k, o in offer.items()}  # số phương án theo thứ tự đã trình (1 = bản khuyên)
+    return [(p, sigs.kho_thumb_name(code, sigs.pa_name(p.name, num[sigs.thumb_base(p.name)]) if sigs.thumb_base(p.name) in num else p.name,
+                                    sc[p.name], vi.get(sigs.thumb_base(p.name), ''))) for p in thumbs], ''
 
 
 def chosen_thumbs(ep):
