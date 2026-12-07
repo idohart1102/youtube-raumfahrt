@@ -284,6 +284,17 @@ def _dist(x: int, y: int, bits: int | None) -> float:
     return bin((x ^ y) & bits).count('1') * 256 / bin(bits).count('1')
 
 
+def look_alike(ha, hb, thr: int = 32) -> bool:
+    """Hai cảnh trông giống nhau: trung vị khoảng cách dHash từ mỗi khung của a tới khung gần nhất của b ≤ thr (không cần cùng độ
+    lệch thời gian như copies). Chạy thử E990: hai mảnh cùng cú máy đứng yên 20; các mảnh phim hạ cánh qua cửa sổ ≥ 53."""
+    xa = [x for x in (ha or []) if x is not None]
+    xb = [x for x in (hb or []) if x is not None]
+    if len(xa) < 2 or not xb:
+        return False
+    ds = sorted(min(_dist(x, y, None) for y in xb) for x in xa)
+    return ds[len(ds) // 2] <= thr
+
+
 def copies(cuts: list[dict], hashes: dict[str, list], thr: int = 28, share: float = 0.6, same_src: bool = False) -> list[tuple[str, str, float]]:
     """(cảnh a, cảnh b, tỉ lệ khung trùng) cho cặp cảnh từ hai nguồn khác nhau mà một chuỗi khung liền nhau khớp nhau với
     CÙNG một độ lệch thời gian (bản sao thật của cùng cuộn phim), không chỉ vài khung giống nhau rời rạc. Hai cảnh cùng nguồn đều

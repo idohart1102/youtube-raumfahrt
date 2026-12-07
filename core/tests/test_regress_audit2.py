@@ -69,6 +69,13 @@ def run(scr):
           'F05@83.2': {'src': 'F05', 'start': 83.2, 'end': 89.66, 'split': True},
           'F05@89.7': {'src': 'F05', 'start': 89.66, 'end': 96.12, 'split': True},
           'F05@96.1': {'src': 'F05', 'start': 96.12, 'end': 99.0, 'split': False}}
+    import checks as CK  # noqa: PLC0415
+    base = (1 << 200) - 12345
+    cam = [base ^ (1 << i) for i in range(6)]  # camera đứng yên: khung lệch vài bit
+    pan = [base ^ ((1 << 80) - 1) << (i * 20) for i in range(6)]  # cảnh đổi liên tục: lệch hàng chục bit
+    case('look_alike: hai mảnh cú máy đứng yên giống nhau; mảnh phim đổi cảnh không giống',
+         CK.look_alike(cam[:3], cam[3:]) and not CK.look_alike(pan[:3], pan[3:]) and not CK.look_alike(None, cam),
+         f'{[CK._dist(a, b, None) for a, b in zip(pan[:3], pan[3:])]}')
     case('shot_root: mảnh sau của cùng cú máy về mảnh đầu; cảnh thật khác giữ mã riêng',
          SH.shot_root(db, 'F05@89.7') == 'F05@83.2' and SH.shot_root(db, 'F05@83.2') == 'F05@83.2'
          and SH.shot_root(db, 'F05@96.1') == 'F05@96.1' and SH.shot_root(db, 'F05@75.0') == 'F05@75.0',

@@ -944,7 +944,8 @@ def main():
     miss = [c['id'] for c in cuts if not (ep / foot.get(c['src'], {}).get('file', '_')).is_file()]
     if miss:
         W.append(f'{len(miss)} clip chưa có nguồn trên máy: chưa kiểm trùng giữa các bản sao phim')
-    for x, y, r in checks.copies(cuts, checks.dhashes(ep, cuts, foot), same_src=V3):
+    _hashes = checks.dhashes(ep, cuts, foot)
+    for x, y, r in checks.copies(cuts, _hashes, same_src=V3):
         if not any(plan.get(z, {}).get(k) for z in (x, y) for k in ('reuse_ok', 'hook_reuse')):
             E.append(f"{x} và {y}: hình gần như trùng ({r:.0%} khung): hai bản sao của cùng cuộn phim, hoặc phim gốc tự lặp cú máy ở "
                      'mốc khác (luật 1; E001 Mặt Trăng F01/F02, E002 vòng khói F01 3 lần); đổi một cảnh hoặc ghi reuse_ok (có GPT xác nhận)')
@@ -958,15 +959,17 @@ def main():
     if True:
         _sdb = rz.load_json(ep / 'qa' / 'shots.json', {})
         _pos = {s['id']: (k, s['start']) for k, s in enumerate(epi['scenes'])}
-        # so theo cảnh gốc (shot_root): hai mảnh ~8 s của cùng một cú máy dài là cùng cảnh (chạy thử E990: s018/s011 lọt)
-        _rows = sorted((_pos[c['id']][1], _pos[c['id']][0], c['id'],
-                        _shots.shot_root(_sdb, _shots.within(_sdb, c['src'], *rz.src_span(c))))
+        _rows = sorted((_pos[c['id']][1], _pos[c['id']][0], c['id'], _shots.within(_sdb, c['src'], *rz.src_span(c)))
                        for c in cuts if c['id'] in _pos)
         for i, (t, k, a, sh) in enumerate(_rows):
             for t2, k2, b2, sh2 in _rows[i + 1:]:
                 if t2 - t > 120:
                     break
-                if sh and sh == sh2 and abs(k2 - k) > 1 and not any((plan.get(z) or {}).get(f) for z in (a, b2)
+                # hai mảnh ~8 s khác nhau của cùng một cú máy dài (shot_root) chỉ tính là lặp khi hình trông giống nhau: camera
+                # đứng yên thì lặp (chạy thử E990: s018/s011 lọt, trung vị dHash 20), phim hạ cánh qua cửa sổ đổi cảnh liên tục thì không (≥ 53)
+                same = sh and (sh == sh2 or (_shots.shot_root(_sdb, sh) == _shots.shot_root(_sdb, sh2)
+                                             and checks.look_alike(_hashes.get(a), _hashes.get(b2))))
+                if same and abs(k2 - k) > 1 and not any((plan.get(z) or {}).get(f) for z in (a, b2)
                                                                     for f in ('reuse_ok', 'montage_ok', 'hook_reuse')):
                     (E if rz.ep_num(ep) >= 6 else W).append(
                         f'{a} và {b2}: cắt cùng cảnh danh mục {sh} hai lần cách {t2 - t:.0f} s, xen cảnh khác (người chấm thấy lặp góc máy / '
