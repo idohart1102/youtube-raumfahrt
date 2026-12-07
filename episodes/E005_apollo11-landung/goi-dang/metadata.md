@@ -23,11 +23,11 @@ Kapitel
 5:23 Die falsche Entscheidung
 7:35 Zwölfhundertzwei
 9:43 Same Type
-11:41 Das Geröllfeld
-13:36 Sechzig Sekunden
-16:08 Der Schalter
-18:34 Der Nebenraum
-19:52 Stop, Wait, Go
+11:39 Das Geröllfeld
+13:34 Sechzig Sekunden
+16:07 Der Schalter
+18:32 Der Nebenraum
+19:51 Stop, Wait, Go
 
 Quellen
 - NASA: Apollo Lunar Surface Journal, „The First Lunar Landing“ (Transkript und Kommentar von Eric M. Jones und Paul Fjeld)

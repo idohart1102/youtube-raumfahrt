@@ -219,36 +219,17 @@
    "speed": 0.5
   },
   {
-   "id": "s013",
+   "id": "s284",
    "at": "ch00_4",
    "year": 1969,
-   "kind": "illus",
-   "illus": {
-    "method": "a",
-    "items": [
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 540,
-      "text": "ÜBUNG · 5. JULI 1969",
-      "at": "ch00_4+0.20",
-      "size": 48,
-      "font": "sans",
-      "color": "white",
-      "anchor": "middle"
-     }
-    ],
-    "camera": {
-     "from": {
-      "s": 1.0
-     },
-     "to": {
-      "s": 1.06
-     }
-    }
+   "kind": "still",
+   "img": "I12",
+   "motion": "in",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.3
    },
-   "illus_method": "a",
-   "illus_reason": "Buổi tập 05/07/1969 (F29); không có hình buổi tập"
+   "stand_in": "Kontrollraum bei einer Simulation (Gene Kranz, 1965), nicht die Übung vom 5. Juli 1969"
   },
   {
    "id": "s014",
@@ -460,15 +441,33 @@
    "id": "s015"
   },
   {
-   "id": "s269",
+   "id": "s285",
    "at": "ch00_5+10.00",
    "year": 1969,
-   "kind": "still",
-   "img": "I17",
-   "motion": "in",
-   "anchor": {
-    "x": 0.35,
-    "y": 0.3
+   "kind": "illus",
+   "illus_method": "b",
+   "illus_reason": "Charlie Duke (ảnh thật I17) tách nền: người ở mặt đất nói Go với Eagle",
+   "illus": {
+    "method": "b",
+    "items": [],
+    "layers": [
+     {
+      "img": "cut-duke",
+      "x": 0.8,
+      "y": 0.5,
+      "w": 0.3,
+      "h": 0.6838,
+      "depth": 0
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.08
+     }
+    }
    }
   },
   {
@@ -3749,36 +3748,13 @@
    "illus_reason": "Charlie Duke (ảnh thật I17) tách lớp; không có phim Duke lúc nói vấp"
   },
   {
-   "id": "s180",
+   "id": "s286",
    "at": "ch07_11",
    "year": 1969,
-   "kind": "illus",
-   "illus": {
-    "method": "a",
-    "items": [
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 540,
-      "text": "PULS · 150 / MIN",
-      "at": "ch07_11:150",
-      "size": 72,
-      "font": "mono",
-      "color": "red",
-      "anchor": "middle"
-     }
-    ],
-    "camera": {
-     "from": {
-      "s": 1.0
-     },
-     "to": {
-      "s": 1.06
-     }
-    }
-   },
-   "illus_method": "a",
-   "illus_reason": "Nhịp tim Armstrong 150/phút lúc hạ cánh (F46); không có hình"
+   "kind": "still",
+   "img": "I28",
+   "motion": "in",
+   "stand_in": "Armstrong in Eagle (Foto vom 21.07.1969), nicht im Moment der Landung"
   },
   {
    "id": "s279",
@@ -4872,7 +4848,7 @@
       "tag": "text",
       "x": 960,
       "y": 600,
-      "text": "† 30.9.2026 · 90 JAHRE",
+      "text": "† 30.9.2026",
       "at": "ch10_4:gestorben",
       "size": 40,
       "font": "mono",
