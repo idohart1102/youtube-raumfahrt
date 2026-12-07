@@ -13,6 +13,9 @@ Luật (hiến pháp Điều 3 mục 3, sổ tay B.1; Sếp chốt 2026-12-04):
 - Không ghi đè ảnh đã có (trừ --redo). Ghi media/img/<id>.png và media/img/manifest.jsonl. Không in key.
 Lỗi 9router: giữ lỗi upstream, dừng; không tự chuyển sang tuyến khác (runbook 9router-images).
 Sau đó: gpt_review.py asset E001 (GPT 6.2 sol so ảnh với refs và năm).
+Luồng v5 (roles_v5, từ E006; model-roles-v5 mục 11.2): model đọc từ roles_v5.image_gen.model; Opus viết ý đồ + prompt trong
+images.yaml, NGƯỜI CHẠY MÁY gọi lệnh này với --runner <model id> (ghi vào manifest). Người gọi phải thuộc chuỗi chạy máy của bước
+tao_anh và khác người soi (GPT 6.2 sol, nên không là Codex); máy chặn người gọi sai.
 """
 import argparse
 import base64
@@ -26,10 +29,11 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import roles
 import rz
 
 BASE = os.environ.get('NINEROUTER_BASE_URL', 'http://localhost:20128/v1')
-MODEL = rz.CFG['models']['image']
+MODEL = rz.CFG['models']['image']  # tập v5 đọc roles.image_model(ep) trong main()
 
 STYLE = {
     'photoreal': ('Photorealistic archival-style photograph, historically accurate for the year {year}: equipment, materials, '
@@ -69,7 +73,7 @@ def facts_lines(ep, ids):
     return '\n'.join(out)
 
 
-def gen(ep, iid, job, k):
+def gen(ep, iid, job, k, runner=''):
     out_dir = ep / 'media' / 'img'
     target = out_dir / f'{iid}.png'
     kind = job.get('kind', 'photoreal')
@@ -93,7 +97,7 @@ def gen(ep, iid, job, k):
     req = urllib.request.Request(BASE + '/images/generations', data=json.dumps(body).encode(),
                                  headers={'content-type': 'application/json', 'authorization': 'Bearer ' + k}, method='POST')
     t0 = time.monotonic()
-    rec = {'id': iid, 'kind': kind, 'model': MODEL, 'prompt': prompt, 'refs': job.get('refs', []), 'year': year, 'ts': rz.now()}
+    rec = {'id': iid, 'kind': kind, 'model': MODEL, 'runner': runner or None, 'prompt': prompt, 'refs': job.get('refs', []), 'year': year, 'ts': rz.now()}
     try:
         with urllib.request.urlopen(req, timeout=600) as r:
             payload = json.loads(r.read())
@@ -109,15 +113,34 @@ def gen(ep, iid, job, k):
     return {k2: v for k2, v in rec.items() if k2 != 'prompt'}
 
 
+def runner_problem(runner: str) -> str:
+    """'' nếu người gọi hợp lệ cho bước tao_anh (thuộc chuỗi, khác người soi); ngược lại lý do."""
+    ok = roles.chain('tao_anh')
+    if not runner:
+        return f'luồng v5: thiếu --runner (người chạy máy gọi 9router; chuỗi bước tao_anh: {" → ".join(ok)})'
+    if runner in roles.graders('tao_anh'):
+        return f'{runner} là người soi ảnh AI (gpt_review.py asset): không được tự gọi tạo ảnh (người làm không tự chấm)'
+    if runner not in ok:
+        return f'{runner} không thuộc chuỗi người chạy máy của bước tao_anh ({" → ".join(ok)})'
+    return ''
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('episode')
     ap.add_argument('--only', default='')
     ap.add_argument('--redo', default='')
     ap.add_argument('--parallel', type=int, default=3)
+    ap.add_argument('--runner', default=os.environ.get('RZ_RUNNER', ''), help='luồng v5: model id người chạy máy gọi lệnh (bắt buộc từ E006)')
     a = ap.parse_args()
     ep = rz.episode_dir(a.episode)
     rz.guard(ep)
+    global MODEL  # noqa: PLW0603
+    MODEL = roles.image_model(ep)
+    if roles.applies(ep):
+        why = runner_problem(a.runner)
+        if why:
+            raise SystemExit(why)
     jobs = rz.load_yaml(ep / 'images.yaml')
     (ep / 'media' / 'img').mkdir(parents=True, exist_ok=True)
     only = set(filter(None, a.only.split(',')))
@@ -130,7 +153,7 @@ def main():
         return
     k = key()
     with ThreadPoolExecutor(a.parallel) as ex:
-        res = list(ex.map(lambda i: gen(ep, i, jobs[i], k), todo))
+        res = list(ex.map(lambda i: gen(ep, i, jobs[i], k, a.runner), todo))
     ok = [r for r in res if r.get('outcome') == 'success']
     st = rz.status(ep)
     cost = st.get('cost') or {}

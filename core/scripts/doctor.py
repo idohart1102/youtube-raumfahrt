@@ -163,7 +163,12 @@ def main():
     print(f'\n== Vai Gemini trỏ file không có: {len(miss)}')
     for m in miss:
         print('  ' + m)
-    if a.strict and (hits or miss):
+    import roles  # noqa: PLC0415
+    rp = roles.check()
+    print(f'\n== Phân vai v5 (roles_v5): {len(rp)} vấn đề')
+    for m in rp:
+        print('  ' + m)
+    if a.strict and (hits or miss or rp):
         sys.exit(1)
 
 

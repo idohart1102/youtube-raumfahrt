@@ -26,10 +26,11 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import roles
 import rz
 import sigs
 
-MODEL = rz.CFG['models']['gpt_review']
+MODEL, EFFORT = roles.gpt()  # core/config.yaml roles_v5 (model gpt_review, efforts.gpt_review); tập cũ: cùng model, medium
 SCHEMA_SHEET = {
     'type': 'object', 'additionalProperties': False, 'required': ['scenes'],
     'properties': {'scenes': {'type': 'array', 'items': {
@@ -52,7 +53,8 @@ def rules():
     return out + ('\n\n' + vp.read_text(encoding='utf-8') if vp.exists() else '')
 
 
-def codex(prompt, images, schema, effort='medium', tries=2):
+def codex(prompt, images, schema, effort=None, tries=2):
+    effort = effort or EFFORT
     last = None
     for _ in range(tries):
         with tempfile.TemporaryDirectory() as td:
