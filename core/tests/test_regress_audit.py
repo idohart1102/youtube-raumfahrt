@@ -482,6 +482,28 @@ check('DOC1 doctor.script_refs bắt tên script không có file (render.py từ
 check('DOC2 doctor --strict chặn cả nhắc script không có file', 'or sr)' in src('doctor'))
 check('HOOK gpt_review hook: từ E006 đúng 8-12 ứng viên (luật mục 2.9; trước máy cho 3-14)', '(8, 12) if 6 <= rz.ep_num(ep) < 900' in src('gpt_review'))
 
+# ---------- canh giữ mã chặn (dòng sổ lỗi cơ học trước chưa có test; kiểm mã chặn còn nằm đúng chỗ) ----------
+pa, mxs, cs = src('prep_assets'), src('mix_audio'), src('contact_sheet')
+check('L2 prep_assets lọc khung đen + đứng hình (blackdetect, freezedetect) vào qa/asset_flags.md',
+      'blackdetect=' in pa and 'freezedetect=' in pa and 'asset_flags.md' in pa)
+check('L3/L4 mix_audio: nhạc dưới giọng theo music_under_voice_db, không quá -12 dB; nhạc chỉ nâng khi giọng nghỉ',
+      float(rz.CFG['audio']['music_under_voice_db']) <= -12 and 'speaking' in mxs and "music_gap_boost_db" in mxs)
+check('L12 plan_lint: tên chương không vắt qua điểm cắt (titleDur)', "c.get('titleDur', 3.2)" in pl_src)
+check('L20 render.py từ chối clip trên đĩa cũ hơn kế hoạch cắt (cuts.json spec)', 'clip trên đĩa cũ hơn kế hoạch' in src('render'))
+check('L23 render.py: cổng ảnh ghép theo từng cảnh (sheet_gate), không trượt cả lượt', 'def sheet_gate(ep, ids)' in src('render'))
+check('L24/L28 chunk băm theo mốc tương đối của cảnh (rel(s, f0)), sửa một từ không render lại phía sau',
+      'rz.sha(rel(s, f0), rel(over, f0)' in src('render'))
+check('L54 logo chỉ vào băm tên file cache, không vào chữ ký cổng chương (sig)',
+      "h = rz.sha(sig, code_full, logo_local(lg, a, b, f0)) if lg else sig" in src('render'))
+check('L56 contact_sheet vẽ chú thích (caption) lên khung như bản render', 'burn_caption(im, s.get' in cs)
+
+check('R-AI nhãn trên hình: "Symbolbild", "KI-Illustration", "NASA-Visualisierung" bị bắt (nhãn giải thích loại hình); "Houston, 1969" thì không',
+      all(plan_lint.TYPE_WORD.search(t) for t in ('Symbolbild', 'KI-Illustration', 'NASA-Visualisierung'))
+      and not plan_lint.TYPE_WORD.search('Mission Control, Houston · 1969'))
+check('R-OTON plan_lint: tiếng gốc thiếu phụ đề tiếng Đức (sub rỗng) là LỖI', "tiếng gốc thiếu phụ đề tiếng Đức" in src('plan_lint'))
+check('R-AI2 script_check bắt câu báo giọng/ảnh AI trong lời đọc (DISCLOSE_VOICE, DISCLOSE_AI)', 'DISCLOSE_AI' in src('script_check')
+      and re.search(script_check.DISCLOSE_AI, 'Dieses Bild ist eine KI-Illustration'))
+
 # ---------- tập thử E9xx chỉ là tập thử ----------
 check('audit rz.probe: E990 có probe: true là tập thử; E005 ghi nhầm probe: true vẫn không',
       rz.probe(mk('E990', probe=True)) and not rz.probe(mk('E005', probe=True)) and not rz.probe(mk('E991')))

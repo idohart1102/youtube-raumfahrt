@@ -712,6 +712,8 @@ def main():
         f = foot.get(o.get('src'), {})
         if f.get('death_audio') or o.get('death_audio'):
             E.append(f'{k}: tiếng gốc từ băng ghi lúc tổ bay tử nạn, cấm phát (Điều 3 mục 5)')
+        if not str(o.get('sub') or '').strip():  # audit trước E006: tiếng gốc luôn có phụ đề tiếng Đức (luật phụ đề O-Ton)
+            E.append(f'{k}: tiếng gốc thiếu phụ đề tiếng Đức (ô sub trong oton.yaml)')
         if not o.get('speaker_checked'):  # sổ lỗi 1; audit trước E006: từ E006 là lỗi (cảnh báo bị bỏ qua thì gán nhầm người nói lọt)
             (E if rz.ep_num(ep) >= 6 else W).append(f'{k}: chưa ghi đã kiểm người nói (speaker_checked), Whisper từng gán nhầm người nói')
 
