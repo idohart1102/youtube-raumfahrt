@@ -99,6 +99,28 @@ def cmd_init(ep):
     print(p)
 
 
+def refresh_lines(ep) -> list[str]:
+    """Chạy thử E990 (audit trước E006): cột "Lời (đầu đoạn)" chỉ ghi lúc --init, kịch bản sửa sau đó thì cột vẫn chữ cũ và
+    GPT soi theo chữ cũ ("ein einzelner Mann … sechsundz…" sau khi câu đã bỏ). Máy ghi lại cột này theo kịch bản hiện tại
+    mỗi lần kiểm; trả danh sách đoạn đã đổi chữ (đoạn đổi chữ thì phải soi lại tư liệu của đoạn đó)."""
+    p = ep / 'coverage.md'
+    if not p.exists():
+        return []
+    cur = {i: f'{t[:70]}…' for i, t in segs(ep)}
+    changed, out = [], []
+    for l in p.read_text(encoding='utf-8').splitlines():
+        c = l.strip().strip('|').split('|')
+        k = c[0].strip() if c else ''
+        if len(c) >= 4 and re.fullmatch(r'ch\d\d_\d+', k) and k in cur and c[1].strip() != cur[k].replace('|', '/'):
+            c[1] = ' ' + cur[k].replace('|', '/') + ' '
+            changed.append(k)
+            l = '|' + '|'.join(c) + '|'
+        out.append(l)
+    if changed:
+        p.write_text('\n'.join(out) + '\n', encoding='utf-8')
+    return changed
+
+
 def check(ep):
     foot = rz.load_yaml(ep / 'footage.yaml')
     rows = parse_table(ep)
@@ -370,6 +392,9 @@ def main():
         W = concentration_warnings(ep, segs(ep), parse_table(ep))
         print('\n'.join(W) or 'không có nguồn nào vượt ngưỡng')
         return
+    moved = refresh_lines(ep)
+    if moved:
+        print(f'cột lời ghi lại theo kịch bản hiện tại: {", ".join(moved)} (đoạn đổi chữ: rà lại tư liệu của đoạn)')
     ss, rows, E, W = check(ep)
     out = ep / 'qa' / 'coverage_check.md'
     out.write_text('# Máy kiểm bảng phủ tư liệu (B4)\n\n'

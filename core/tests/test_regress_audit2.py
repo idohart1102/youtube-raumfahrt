@@ -213,6 +213,20 @@ def run(scr):
     r2, s2 = voice.compare('', orig, W2)
     case('E990 so giọng: số đọc sai vẫn là nghi nặng', r2 < 1.0 and any(x['crit'] for x in s2), str(s2))
 
+    # chạy thử E990: cột lời của coverage.md cũ sau khi sửa kịch bản → GPT soi theo chữ cũ
+    import coverage
+    (ep / 'script.de.md').write_text('[KAPITEL: A]\nEin einzelner Mann muss entscheiden.\n', encoding='utf-8')
+    sid = coverage.segs(ep)[0][0]
+    (ep / 'coverage.md').write_text('# x\n\n| Đoạn | Lời (đầu đoạn) | Tư liệu | Loại | Ghi chú |\n|---|---|---|---|---|\n'
+                                   f'| {sid} | Ein einzelner Mann muss entscheiden.… | I07 | đúng | n |\n', encoding='utf-8')
+    c0 = coverage.refresh_lines(ep)
+    (ep / 'script.de.md').write_text('[KAPITEL: A]\nEin junger Ingenieur muss antworten.\n', encoding='utf-8')
+    c1 = coverage.refresh_lines(ep)
+    row = coverage.parse_table(ep)[sid]
+    case('E990 coverage: cột lời ghi lại theo kịch bản hiện tại, giữ tư liệu/loại/ghi chú; không đổi thì không ghi',
+         c0 == [] and c1 == [sid] and row['line'].startswith('Ein junger Ingenieur') and row['refs'] == 'I07'
+         and row['kind'] == 'đúng' and row['note'] == 'n', f'{c0} {c1} {row}')
+
     # sổ lỗi 59: ngoại lệ do MrBeast quyết ghi đúng người quyết và chép nguyên kết luận cổng
     (ep / 'qa').mkdir(exist_ok=True)
     rz.save_yaml(ep / 'status.yaml', {'step': '4e'})
