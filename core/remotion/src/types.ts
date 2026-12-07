@@ -70,6 +70,7 @@ export type Scene = {
   label?: LabelKind; // 'symbolbild' = "Symbolbild" góc dưới trái, CHỈ vẽ khi Episode.legacySymbolbild (E001); 'ki' = "KI-Illustration" góc trên phải, CHỈ vẽ khi Episode.legacyAiLabel (E001)
   caption?: string; // nhãn người/nơi/thời điểm nhỏ góc dưới trái. Từ E003 (Episode.labels3): chú thích hình khó hiểu một dòng, ví dụ "Radarstation Andover, Maine", hiện captionShow giây đầu cảnh
   sabaan?: {items: SabaanItem[]; marks?: SabaanMark[]};
+  infocard?: InfoCard; // từ E006 (Episode.cards6; Sếp chốt 2026-12-07, card-rules mục 7): thẻ thông tin một dòng góc dưới trái
   illus?: Illus; // kind 'illus' (components/Illus.tsx)
   fadeIn?: number; // giây, mặc định 0 (cắt thẳng)
   push?: boolean; // clip: máy đẩy chậm 1,03 → 1,06 (mặc định đứng yên 1,03; chỉ cảnh ≥ 6 s, rà "khuôn mẫu" 2026-12-06 M4)
@@ -77,7 +78,10 @@ export type Scene = {
   modern?: boolean; // nguồn từ năm doc_look.modern_from (1990) hoặc mô phỏng: không lọc màu, không viền tối, không hạt phim (M5)
 };
 
-export type Chapter = {id: string; num: number; title: string; start: number; titleDur?: number};
+export type InfoCard = {type: 'person' | 'time' | 'craft'; text: string; start: number; dur: number}; // nhân vật / mốc / tàu-thiết bị
+
+// bar: thanh dòng thời gian chạy của chương (từ E006), từ sau tên chương tới end (đầu chương sau hoặc hết lời)
+export type Chapter = {id: string; num: number; title: string; start: number; titleDur?: number; bar?: {left: string; right: string}; end?: number};
 
 export type OTon = {start: number; dur: number; sub: string; who?: string; showWho?: boolean}; // phụ đề tiếng gốc; showWho: timeline.who_plan (Sếp chốt 2026-12-06)
 
@@ -93,6 +97,8 @@ export type Episode = {
   labels3?: boolean; // từ E003 (Sếp chốt 2026-12-06): chú thích một dòng không hộp, mờ vào/ra ở đầu cảnh; dòng tên người nói to, tương phản rõ
   captionShow?: number; // giây chú thích hiện ở đầu cảnh (config captions.show, 3,5)
   captionFade?: number; // giây mờ vào/ra (config captions.fade, 0,5)
+  cards6?: boolean; // từ E006: vẽ thẻ thông tin (Scene.infocard) và thanh dòng thời gian chương (Chapter.bar)
+  cardFade?: number; // giây mờ vào/ra của thẻ thông tin (config infocards.fade)
   scenes: Scene[];
   chapters: Chapter[];
   otons: OTon[];

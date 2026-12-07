@@ -35,7 +35,7 @@ Chấm theo từng cảnh, ĐẠT hoặc SỬA; không chấm điểm. Chỉ ti�
 |---|---|
 | Hình khớp lời, đúng lúc | 25 |
 | Âm thanh: nhạc dưới giọng, tắt đúng chỗ, SFX tiết chế, tiếng gốc rõ | 20 |
-| Chữ trên hình: tên chương (chỉ tên, không "KAPITEL"/số chương), thẻ, nhãn đúng luật (chỉ người/nơi/thời điểm, chỉ lần đầu, không nhãn loại hình, hình đứng thay không nhãn, tối đa 1 dấu FALSCH / X đỏ), đọc được; từ E003: chú thích hình khó hiểu đúng sự thật, cần thiết, không kiểu slide, hình đứng thay chỉ mô tả đúng cái trong hình; người nói không rõ tên có vai trò + nguồn + năm, dòng tên đọc được trên điện thoại | 15 |
+| Chữ trên hình: tên chương (chỉ tên, không "KAPITEL"/số chương), thẻ, nhãn đúng luật (chỉ người/nơi/thời điểm, chỉ lần đầu, không nhãn loại hình, hình đứng thay không nhãn, tối đa 1 dấu FALSCH / X đỏ), đọc được; từ E003: chú thích hình khó hiểu đúng sự thật, cần thiết, không kiểu slide, hình đứng thay chỉ mô tả đúng cái trong hình; người nói không rõ tên có vai trò + nguồn + năm, dòng tên đọc được trên điện thoại; từ E006: thẻ thông tin (nhân vật / mốc / tàu-thiết bị) đúng `facts.md`, mang thông tin mới, không che hình mở, không đè phụ đề, thanh dòng thời gian chương gọn (card-rules mục 7) | 15 |
 | Chuyển động, điểm cắt, không rác tư liệu | 15 |
 | Đúng thời đại, đúng vật | 15 |
 | Giọng đọc đúng | 10 |

@@ -141,6 +141,12 @@ def labels3(ep: Path) -> bool:
     return ep_num(ep) >= int((CFG.get('captions') or {}).get('from', 10 ** 6))
 
 
+def cards6(ep: Path) -> bool:
+    """True từ E006 (config infocards.from; Sếp chốt 2026-12-07): thẻ thông tin nhân vật / mốc / tàu-thiết bị và thanh dòng thời gian
+    chương (card-rules mục 7). Tập thử E9xx cũng áp. E001-E005 không dựng lại."""
+    return ep_num(ep) >= int((CFG.get('infocards') or {}).get('from', 10 ** 6))
+
+
 def motion_auto_mode(ep: Path) -> str:
     """Hướng Ken Burns ổn định theo nội dung (motion_auto.py, sổ lỗi 85). 'off': không giải "auto" (tập khóa core cũ); 'optin': giải
     `motion: "auto"` khai ở cảnh (không đổi băm cảnh nào đã có); 'default': cảnh still/ai bỏ trống `motion` cũng tự chọn.

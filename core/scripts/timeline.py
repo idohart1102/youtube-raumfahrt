@@ -260,6 +260,17 @@ def unify_cfg(ep, plan: dict):
     return None
 
 
+def chapter_bar(c, chs, bars, content_end):
+    """Thanh dòng thời gian chạy của chương (Sếp chốt 2026-12-07, từ E006): {'bar': {left, right}, 'end'} khi edl.json chapter_bars có
+    chương này; không có thì {} (episode.json của tập cũ giữ nguyên, băm cảnh không đổi). Thanh chạy từ sau tên chương tới hết chương."""
+    b = bars.get(c['id'])
+    if not isinstance(b, dict):
+        return {}
+    nxt = [x['start'] for x in chs if x['start'] > c['start'] + 0.01]
+    return {'bar': {'left': str(b.get('left') or '').strip(), 'right': str(b.get('right') or '').strip()},
+            'end': min(nxt) if nxt else content_end}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('episode')
@@ -308,6 +319,7 @@ def main():
     if mmode == 'off' and any(s.get('motion') == 'auto' for s in raw):
         sys.exit('LỖI kế hoạch cảnh: motion "auto" chỉ dùng từ tập có config motion_auto.from (E005 trở đi) hoặc status.yaml motion_auto: optin')
     auto_motion = motion_auto.resolve(raw, auto_default=mmode == 'default') if mmode != 'off' else {}
+    C6, IC = rz.cards6(ep), rz.CFG.get('infocards') or {}
     for i, (s, st) in enumerate(zip(raw, starts)):
         en = starts[i + 1] if i + 1 < len(raw) else duration
         if en - st < 0.5:
@@ -321,6 +333,10 @@ def main():
                 out[k] = s[k]
         if s['id'] in auto_motion:
             out['motion'] = auto_motion[s['id']]
+        if C6 and isinstance(s.get('infocard'), dict):  # thẻ thông tin (Sếp chốt 2026-12-07, từ E006; card-rules mục 7)
+            ic = s['infocard']
+            out['infocard'] = {'type': ic.get('type'), 'text': str(ic.get('text') or '').strip(),
+                               'start': grid(st + float(ic.get('at', 0.0))), 'dur': float(ic.get('dur', IC.get('dur', 3.5)))}
         if kind == 'clip' and s.get('push'):  # máy đẩy chậm trên clip (mặc định đứng yên; rà "khuôn mẫu" 2026-12-06 M4)
             out['push'] = True
         # hình hiện đại hoặc mô phỏng: không lọc màu, viền tối, hạt phim (M5). Năm từ footage/images, cờ simulation khai tay.
@@ -425,6 +441,7 @@ def main():
     cards = [{**{k: v for k, v in c.items() if k != 'at'}, 'at': A(c['at'], 'card')} for c in plan.get('cards', [])]
     quotes = [{**{k: v for k, v in q.items() if k != 'at'}, 'start': A(q['at'], 'quote')} for q in plan.get('quotes', [])]
     key_ids = {k for k, v in (plan.get('otons') or {}).items() if (v or {}).get('speaker')}
+    bars = (plan.get('chapter_bars') or {}) if C6 else {}
     L3 = rz.labels3(ep)  # từ E003: chú thích hình khó hiểu, vai trò người nói vô danh, dòng tên to rõ (Sếp chốt 2026-12-06)
     shown = who_plan(tl['otons'], key_ids, float((rz.CFG.get('doc_look') or {}).get('who_return_gap', 60)), roles=L3)
     ep_otons = [{'start': o['start'], 'dur': o['dur'], 'sub': o['sub'], 'who': o.get('who', ''), 'showWho': k in shown}
@@ -440,8 +457,10 @@ def main():
         'legacySymbolbild': rz.symbolbild_legacy(ep),
         **({'labels3': True, 'captionShow': float(rz.CFG['captions'].get('show', 3.5)),
             'captionFade': float(rz.CFG['captions'].get('fade', 0.5))} if L3 else {}),
+        **({'cards6': True, 'cardFade': float(IC.get('fade', 0.4))} if C6 else {}),
         'scenes': [{k: v for k, v in s.items() if not k.startswith('_')} for s in scenes],
-        'chapters': [{'id': c['id'], 'num': c['num'], 'title': c['title'], 'start': c['start'], 'titleDur': T['chapter_title_dur']}
+        'chapters': [{'id': c['id'], 'num': c['num'], 'title': c['title'], 'start': c['start'], 'titleDur': T['chapter_title_dur'],
+                      **chapter_bar(c, chs, bars, sources_start)}
                      for c in chs if c['num'] > 0],
         'otons': ep_otons, 'cards': cards, 'quotes': quotes,
         'sources': None if rz.pace(ep) else {'start': sources_start, 'dur': T['sources_dur'], 'lines': src_lines},
@@ -476,6 +495,7 @@ def main():
     rz.save_json(b / 'timeline.json', {**tl, 'sources_start': sources_start, 'endscreen_start': end_start, 'duration': duration,
                                        'scenes_ctx': [{'id': s['id'], 'ch': s['ch'], 'start': s['start'], 'end': s['end'], 'kind': s['kind'],
                                                        'label': s.get('label'), 'caption': s.get('caption'), 'line': s['_line'],
+                                                       **({'infocard': s['infocard']} if s.get('infocard') else {}),
                                                        'stand_in': s.get('_stand_in'), 'illus_method': (s.get('illus') or {}).get('method'),
                                                        'depth': s.get('depth') or bool(s.get('illus') and _depth(s['illus'])),
                                                        'year': s['_year'], 'src': s['_src']} for s in scenes]})

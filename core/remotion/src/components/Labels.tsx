@@ -42,6 +42,7 @@ export const CornerLabels: React.FC<{lines: string[]; top: boolean}> = ({lines, 
 // Chú thích hình khó hiểu kiểu phim tài liệu (Sếp chốt 2026-12-06, từ E003; card-rules mục 6.7): một dòng IBM Plex Mono góc dưới trái
 // (cùng kiểu chữ nhãn thời điểm/nơi chốn), không hộp, không gạch đầu dòng, không icon; chỉ một dải tối mờ dần sang phải và bóng chữ để
 // đọc được trên hình sáng và ở khung điện thoại (480p). Episode tính độ mờ (mờ vào/ra captionFade, hiện captionShow giây đầu cảnh).
+// Thẻ thông tin từ E006 (Sếp chốt 2026-12-07, card-rules mục 7) dùng đúng component này: cùng kiểu chữ, cùng góc dưới trái.
 export const DocCaption: React.FC<{text: string; opacity: number; top: boolean}> = ({text, opacity, top}) => {
   if (!text || opacity <= 0) return null;
   const pos: React.CSSProperties = top ? {left: SAFE.x - 18, top: SAFE.y} : {left: SAFE.x - 18, bottom: SAFE.y + 6};
@@ -72,6 +73,36 @@ export const DocCaption: React.FC<{text: string; opacity: number; top: boolean}>
         }}
       >
         {text}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// Thanh dòng thời gian chạy của chương (Sếp chốt 2026-12-07, từ E006): kiểu phim tài liệu, gọn, không kiểu slide. Một đường mảnh sát mép
+// dưới, hai mốc Mono nhỏ ở hai đầu, chấm sáng chạy theo tiến độ chương. Nằm dưới chú thích/thẻ góc dưới trái (đáy thẻ SAFE.y + 6 = 58 px,
+// đỉnh thanh ~40 px) và dưới phụ đề tiếng gốc (OTON_BOTTOM 96 px); không lên nửa phải trên (logo R). Không tính vào trần lớp chữ.
+export const ChapterBar: React.FC<{left: string; right: string; progress: number; opacity: number}> = ({left, right, progress, opacity}) => {
+  if (opacity <= 0) return null;
+  const p = Math.max(0, Math.min(1, progress));
+  const txt: React.CSSProperties = {
+    fontFamily: FONT.mono,
+    fontSize: 18,
+    lineHeight: 1,
+    letterSpacing: 0.5,
+    color: C.white,
+    opacity: 0.85,
+    whiteSpace: 'nowrap',
+    textShadow: '0 1px 2px rgba(0,0,0,0.95)',
+  };
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <div style={{position: 'absolute', left: SAFE.x, right: SAFE.x, bottom: 18, height: 22, display: 'flex', alignItems: 'center', gap: 14, opacity}}>
+        <div style={txt}>{left}</div>
+        <div style={{position: 'relative', flex: 1, height: 2, background: 'rgba(255,255,255,0.28)'}}>
+          <div style={{position: 'absolute', left: 0, top: 0, height: 2, width: `${p * 100}%`, background: 'rgba(255,255,255,0.75)'}} />
+          <div style={{position: 'absolute', left: `calc(${p * 100}% - 4px)`, top: -3, width: 8, height: 8, borderRadius: 4, background: C.white, boxShadow: '0 0 6px rgba(0,0,0,0.8)'}} />
+        </div>
+        <div style={txt}>{right}</div>
       </div>
     </AbsoluteFill>
   );

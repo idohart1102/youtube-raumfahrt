@@ -157,6 +157,9 @@ def plan_chunks(ep, epi, mode, code=None):
             'src': epi['sources'] if epi.get('sources') and overlaps(epi['sources']['start'], epi['sources']['start'] + epi['sources']['dur'], a, b) else None,
             'end': epi['endscreen']['start'] if b > epi['endscreen']['start'] else None,
         }
+        bars = [c for c in epi['chapters'] if c.get('bar') and overlaps(c['start'], c.get('end', c['start']), a, b)]
+        if bars:  # thanh dòng thời gian chương (từ E006): chỉ thêm khóa khi có, băm cảnh tập cũ không đổi
+            over['bar'] = bars
         assets = [s.get('src')] + [i['src'] for i in (s.get('sabaan') or {}).get('items', [])] + [l['src'] for l in (s.get('illus') or {}).get('layers', [])] \
             + [l['src'] for l in (s.get('illus') or {}).get('under', [])]
         ash = [rz.load_json(pub / (x[:-4] + '.json'), {}).get('hash') if x.startswith('clips/') else rz.file_sha(pub / x)

@@ -59,7 +59,11 @@ def _screen_texts(plan):
         graph += [i.get('label') for i in (s.get('sabaan') or {}).get('items', [])]
         labels.append({'ki': 'KI-Illustration', 'symbolbild': 'Symbolbild'}.get(s.get('label'), s.get('label')))
     uniq = lambda xs: list(dict.fromkeys(str(x).strip() for x in xs if x and str(x).strip()))
-    return [('Thẻ trên hình', uniq(cards)), ('Chú thích hình', uniq(caps)), ('Chữ trên sa bàn / đồ họa', uniq(graph)),
+    # thẻ thông tin + thanh dòng thời gian chương (Sếp chốt 2026-12-07, từ E006): bản dịch có thêm phần dịch các thẻ
+    info = [(s.get('infocard') or {}).get('text') for s in plan.get('scenes', []) if isinstance(s.get('infocard'), dict)]
+    bars = [' → '.join(str(b.get(k) or '') for k in ('left', 'right')) for b in (plan.get('chapter_bars') or {}).values() if isinstance(b, dict)]
+    return [('Thẻ trên hình', uniq(cards)), ('Thẻ thông tin (nhân vật / mốc / tàu-thiết bị)', uniq(info)),
+            ('Thanh dòng thời gian chương', uniq(bars)), ('Chú thích hình', uniq(caps)), ('Chữ trên sa bàn / đồ họa', uniq(graph)),
             ('Nhãn trên hình', uniq(labels))]
 
 

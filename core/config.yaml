@@ -109,6 +109,24 @@ captions:
   hook_free: 8.0            # không chú thích trong 8 s đầu (hook, lần chuyển cảnh đầu giây 5-8)
   role_who_max: 44          # "Sprecher, US-Militärfilm · 1962": vai trò + nguồn + năm
 
+# thẻ thông tin trên hình (Sếp chốt 2026-12-07, phương án A+B, áp từ E006; E001-E005 không dựng lại; card-rules mục 7).
+# edl.json cảnh: "infocard": {"type": "person|time|craft", "text": "...", "at": <giây trong cảnh, mặc định 0>, "dur": 3.5}
+# edl.json "chapter_bars": {"ch01": {"left": "20:05 UTC", "right": "20:17 UTC"}}: thanh dòng thời gian chạy của chương
+infocards:
+  from: 6
+  types: [person, time, craft]   # nhân vật (tên · vai trò, tuổi lúc đó) · mốc (ngày · giờ · nơi) · tàu/thiết bị (tên · con số)
+  words_max: 10             # tối đa 10 chữ (cách đếm như chú thích: không tính năm/số/giờ)
+  chars_max: 70             # cùng khung một dòng với chú thích (Mono 32 px)
+  dur_min: 3.0              # hiện 3-4 s
+  dur_max: 4.0
+  dur: 3.5
+  fade: 0.4
+  layers_per_min: 4         # trần 4 lớp chữ trong mọi khung 60 s, tính chung thẻ thông tin + chú thích hình khó hiểu; thanh chương không tính
+  window: 60
+  gap: 0.3                  # hai lớp chữ góc dưới trái không chồng nhau (cách nhau ít nhất thời gian hiện + 0,3 s)
+  bar_chars_max: 24         # mỗi đầu thanh dòng thời gian chương
+  bar_from_ch: 1            # chương 1 trở đi bắt buộc có thanh (chương 0 = mở đầu, tùy chọn)
+
 # Hướng Ken Burns ổn định theo nội dung cảnh (core/scripts/motion_auto.py, sổ lỗi 85). Tập cũ giữ hành vi cũ (off).
 # from: giải `motion: "auto"` khai ở cảnh (chọn bật, không đổi băm cảnh nào đã có). default_from: cảnh still/ai bỏ trống motion tự chọn.
 motion_auto:

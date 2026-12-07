@@ -1,0 +1,137 @@
+"""Test hồi quy bổ sung của audit trước E006 (2026-12-07): sổ lỗi 5, 6, 22, 42/47, 59 lên mức "máy chặn + có test".
+
+  .venv/bin/python core/tests/test_regress_audit2.py
+Dựng tập giả trong thư mục tạm (rz.ROOT đổi sang đó), không đọc media thật, không gọi model, tự xóa thư mục tạm khi xong.
+"""
+import argparse
+import json
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / 'scripts'))
+import contact_sheet as CS  # noqa: E402
+import plan_lint as PL  # noqa: E402
+import rz  # noqa: E402
+import sigs  # noqa: E402
+import status  # noqa: E402
+
+R = []
+
+
+def case(name, ok, detail=''):
+    R.append(ok)
+    print(f"[{'ĐẠT' if ok else 'KHÔNG ĐẠT'}] {name}{': ' + detail if detail else ''}")
+
+
+def has(E, s):
+    return any(s in e for e in E)
+
+
+def epi_of(cards=(), otons=(), chapters=()):
+    scenes = [{'id': f's{i:03d}', 'ch': 'ch01', 'start': i * 10.0, 'end': i * 10.0 + 10.0, 'kind': 'clip'} for i in range(60)]
+    return {'scenes': scenes, 'cards': list(cards), 'otons': list(otons), 'chapters': list(chapters), 'quotes': [],
+            'duration': 620.0, 'endscreen': {'start': 600.0}}
+
+
+TL = {'sources_start': 600.0, 'segs': {'v1': {'words': [{'w': w, 's': 100.0 + k * 0.3} for k, w in
+                                                         enumerate('die Mondfähre wiegt fünfzehn Tonnen beim Abstieg'.split())]}}}
+
+
+def main():
+    scr = Path(tempfile.mkdtemp(prefix='rz-regress2-'))
+    try:
+        run(scr)
+    finally:
+        shutil.rmtree(scr, ignore_errors=True)
+    print(f'\n{sum(R)} ĐẠT, {len(R) - sum(R)} KHÔNG ĐẠT')
+    return 0 if all(R) else 1
+
+
+def run(scr):
+    # sổ lỗi 5: ảnh ghép lấy khung hai phía mỗi điểm cắt (khung sát đầu và sát cuối mỗi cảnh)
+    for d, n in ((4.0, 3), (12.0, 4), (1.2, 3)):
+        t = CS.frame_times(d, n)
+        case(f'L5 cảnh {d} s, {n} khung: có khung sát đầu và sát cuối cảnh', t[0] <= 0.25 and t[-1] >= d - 0.5 and all(0 <= x < d for x in t), str(t))
+
+    # sổ lỗi 6: thẻ chép lời, đè tiếng gốc, ngân sách, khoảng cách
+    E, W = [], []
+    PL.card_checks(epi_of(cards=[{'at': 100.0, 'dur': 4.0, 'text': 'Mondfähre fünfzehn Tonnen'}]), TL, 10.0, E, W)
+    case('L6 thẻ chép lại lời đang đọc bị bắt', has(W, 'chép lại lời'), '; '.join(E + W))
+    E, W = [], []
+    PL.card_checks(epi_of(cards=[{'at': 200.0, 'dur': 4.0, 'text': '15 Tonnen'}], otons=[{'start': 201.0, 'dur': 5.0}]), TL, 10.0, E, W)
+    case('L6 thẻ đè phụ đề tiếng gốc bị bắt', has(E, 'đè phụ đề tiếng gốc'))
+    E, W = [], []
+    PL.card_checks(epi_of(cards=[{'at': 200.0, 'dur': 4.0, 'text': 'A'}, {'at': 210.0, 'dur': 4.0, 'text': 'B'}]), TL, 16.0, E, W)
+    case('L6 hai thẻ cách 10 s bị bắt (card-rules 3.5)', has(E, 'cách 10 s'))
+    E, W = [], []
+    PL.card_checks(epi_of(cards=[{'at': 40.0 * k + 20, 'dur': 3.0, 'text': f'T{k}'} for k in range(14)]), TL, 10.0, E, W)
+    case('L6 vượt ngân sách thẻ bị bắt', has(E, 'vượt ngân sách'))
+    E, W = [], []
+    PL.card_checks(epi_of(cards=[{'at': 200.0, 'dur': 2.0, 'text': 'A'}]), TL, 16.0, E, W)
+    case('L6 thẻ ở lại 2 s bị bắt (≥ 2,5 s)', has(E, 'tối thiểu 2,5 s'))
+
+    # sổ lỗi 42/47: thẻ đè tên chương; tên chương có Kapitel
+    ch = {'id': 'ch01', 'num': 1, 'title': 'Der Abstieg', 'start': 100.0, 'titleDur': 3.2}
+    E, W = [], []
+    PL.card_checks(epi_of(cards=[{'at': 102.0, 'dur': 4.0, 'text': '15 Tonnen'}], chapters=[ch]), TL, 16.0, E, W)
+    case('L47 thẻ hiện lúc tên chương còn trên hình bị bắt', has(E, 'tên chương ch01 còn trên hình'))
+    E, W = [], []
+    PL.card_checks(epi_of(cards=[{'at': 106.0, 'dur': 4.0, 'text': '15 Tonnen'}], chapters=[ch]), TL, 16.0, E, W)
+    case('L47 thẻ cách tên chương ≥ 1,5 s cho qua', not has(E, 'tên chương'), '; '.join(E))
+    E, W = [], []
+    PL.card_checks(epi_of(chapters=[{**ch, 'title': 'Kapitel 1: Der Abstieg'}]), TL, 16.0, E, W)
+    case('L47 tên chương có "Kapitel" bị bắt', has(E, 'Kapitel'))
+
+    # sổ lỗi 22: sửa âm thanh ở một chương không làm chương khác mất ĐẠT (chữ ký chương theo mục âm thanh trong chương)
+    rz.ROOT = scr
+    rz.EPISODES = scr / 'episodes'
+    ep = rz.EPISODES / 'E991_thu'
+    (ep / 'build').mkdir(parents=True)
+    scenes = [{'id': 's001', 'ch': 'ch01', 'start': 0.0, 'end': 10.0, 'kind': 'black'},
+              {'id': 's002', 'ch': 'ch02', 'start': 10.0, 'end': 20.0, 'kind': 'black'}]
+    epi = {'scenes': scenes, 'chapters': [], 'cards': [], 'otons': [], 'quotes': [], 'sources': None,
+           'endscreen': {'start': 20.0}, 'duration': 20.0, 'skin': 'raumzeugen', 'grain': 0.06}
+    rz.save_json(ep / 'build' / 'episode.json', epi)
+
+    def plan(v2_text):
+        rz.save_json(ep / 'build' / 'audio_plan.json', {'duration': 20.0, 'music': [], 'sfx': [], 'bed': [], 'oton': [],
+                                                        'voice': [{'file': 'voice/v1.mp3', 'start': 1.0, 'dur': 5.0},
+                                                                  {'file': f'voice/{v2_text}.mp3', 'start': 12.0, 'dur': 5.0}]})
+    plan('v2')
+    a1, a2 = sigs.chapter_sig(ep, 'ch01'), sigs.chapter_sig(ep, 'ch02')
+    plan('v2b')  # đổi đoạn giọng của ch02
+    b1, b2 = sigs.chapter_sig(ep, 'ch01'), sigs.chapter_sig(ep, 'ch02')
+    case('L22 đổi giọng ch02: chữ ký ch01 giữ nguyên, ch02 đổi', a1 == b1 and a2 != b2, f'{a1} {b1} {a2} {b2}')
+
+    # sổ lỗi 59: ngoại lệ do MrBeast quyết ghi đúng người quyết và chép nguyên kết luận cổng
+    (ep / 'qa').mkdir(exist_ok=True)
+    rz.save_yaml(ep / 'status.yaml', {'step': '4e'})
+    old_current = sigs.current
+    sigs.current = lambda e, g: 'abc123'
+    old_valid = rz._record_valid
+    rz._record_valid = lambda e, g: False
+    try:
+        with open(ep / 'qa' / 'gates.jsonl', 'w', encoding='utf-8') as f:
+            f.write(json.dumps({'gate': 'final', 'verdict': 'KHÔNG ĐẠT', 'score': 78, 'round': 3, 'note': 'ch04 nhịp chậm',
+                                'in_sha': 'abc123', 'by': 'gemini', 'ts': rz.now()}) + '\n')
+        ns = argparse.Namespace(by='mrbeast', gate='final', reason='Sếp quyết 2026-12-07: cho qua')
+        try:
+            status.override_sep(ns, ep, True)
+            case('L59 --by mrbeast mà lý do ghi "Sếp quyết" bị từ chối', False)
+        except SystemExit as e:
+            case('L59 --by mrbeast mà lý do ghi "Sếp quyết" bị từ chối', 'MrBeast quyết' in str(e), str(e))
+        ns.reason = 'MrBeast quyết 2026-12-07: cho qua bản cuối'
+        status.override_sep(ns, ep, True)
+        g = [json.loads(x) for x in (ep / 'qa' / 'gates.jsonl').read_text(encoding='utf-8').splitlines() if x.strip()][-1]
+        case('L59 sổ ghi đúng người quyết (MrBeast) và chép nguyên "KHÔNG ĐẠT" của cổng',
+             g['gate'] == 'override:final' and g.get('by') == rz.BY_MRBEAST and 'KHÔNG ĐẠT, 78 điểm' in (g.get('note') or ''), str(g))
+    finally:
+        sigs.current = old_current
+        rz._record_valid = old_valid
+
+
+if __name__ == '__main__':
+    sys.exit(main())

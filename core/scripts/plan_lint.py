@@ -314,6 +314,114 @@ def caption_checks(epi, ctx, plan, foot, content_end, E, W):
             break
 
 
+AI_WORD = re.compile(r'\b(KI|AI|künstlich\w*|generiert\w*|synthetisch\w*)\b')
+NUMS = re.compile(r'\d+(?:[.,:]\d+)*')
+IC_TYPES = {'person': 'thẻ nhân vật', 'time': 'thẻ mốc thời gian/địa điểm', 'craft': 'thẻ tàu/thiết bị'}
+
+
+def _in_facts(tok: str, facts: str) -> bool:
+    return bool(re.search(r'(?<![\w.,:])' + re.escape(tok) + r'(?![\w]|[.,:]\d)', facts))
+
+
+def infocard_checks(epi, content_end, facts, E, W):
+    """Thẻ thông tin và thanh dòng thời gian chương (Sếp chốt 2026-12-07, phương án A+B, áp từ E006; config infocards; card-rules mục 7).
+    Kiểm: loại thẻ và dạng chữ, ≤ 10 chữ, chữ loại hình/AI/credit, hiện 3-4 s gọn trong cảnh, không chồng chú thích/tên chương/thẻ khác,
+    trần 4 lớp chữ mỗi 60 s (thẻ + chú thích), thẻ trong 8 s đầu không đè hình mở, thẻ nhân vật không cùng lúc tên người nói dưới phụ
+    đề tiếng gốc, thẻ trùng chữ, số/tên trên thẻ và thanh có trong facts.md; mỗi chương từ chương 1 có thanh dòng thời gian.
+    Đúng sự thật theo bản nguồn mới nhất và có cần không: người chấm (qc-chapter, qc-final) soi."""
+    K, KC = rz.CFG['infocards'], rz.CFG['captions']
+    scenes = [s for s in epi['scenes'] if s['start'] < content_end]
+    first = scenes[0]['id'] if scenes else None
+    layers, seen = [], {}
+    for s in scenes:
+        if s.get('caption'):
+            layers.append((s['start'], s['start'] + float(KC.get('show', 3.5)), s['id'], 'chú thích'))
+        ic = s.get('infocard')
+        if not ic:
+            continue
+        sid, t, d, typ, txt = s['id'], float(ic['start']), float(ic['dur']), ic.get('type'), (ic.get('text') or '').strip()
+        tag = f'{sid}: thẻ "{txt}"'
+        if typ not in K['types']:
+            E.append(f'{sid}: thẻ thông tin loại "{typ}" không hợp lệ (person, time, craft; card-rules mục 7)')
+        if not txt:
+            E.append(f'{sid}: thẻ thông tin rỗng')
+            continue
+        words = [w for w in re.findall(r"[^\s,·/]+", txt) if not re.fullmatch(r'[\d.:–-]+', w)]
+        if len(words) > K['words_max'] or len(txt) > K['chars_max']:
+            E.append(f'{tag} dài ({len(words)} chữ, {len(txt)} ký tự): tối đa {K["words_max"]} chữ, {K["chars_max"]} ký tự (Sếp chốt 2026-12-07)')
+        if SLIDE.search(re.sub(r'^\s*\d{1,2}\.\s+(?=(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b)', '', txt)):  # „20. Juli 1969 …“ là ngày, không phải gạch số
+            E.append(f'{tag} kiểu slide (xuống dòng, gạch đầu dòng, dấu hai chấm, "|"): một dòng ngăn bằng " · " (Sếp chốt 2026-12-07)')
+        if '·' not in txt:
+            E.append(f'{tag}: {IC_TYPES.get(typ, "thẻ")} ghi các phần ngăn bằng " · " (VD „Steve Bales · Flugdirektor-Assistent, 26“)')
+        elif typ == 'person' and not re.search(r'\b\d{1,3}\s*$', txt):
+            W.append(f'{tag}: thẻ nhân vật nên kết bằng tuổi lúc đó („…, 26“); không rõ tuổi thì ghi lý do trong log.md')
+        if typ in ('time', 'craft') and not re.search(r'\d', txt):
+            E.append(f'{tag}: {IC_TYPES[typ]} phải có ' + ('ngày/giờ' if typ == 'time' else '1 con số đáng nhớ') + ' (Sếp chốt 2026-12-07)')
+        if TYPE_WORD.search(txt) or AI_WORD.search(txt):
+            E.append(f'{tag} có chữ loại hình hoặc AI (Symbolbild, Fernsehbild, KI…): thẻ chỉ ghi người, mốc, vật (Sếp chốt 2026-12-07)')
+        why = credit_problem(txt)
+        if why:
+            E.append(f'{tag} là {why}: không nguồn/credit trên hình (luật cứng 14)')
+        if not K['dur_min'] - 0.01 <= d <= K['dur_max'] + 0.01:
+            E.append(f'{tag} hiện {d:.1f} s: thẻ hiện {K["dur_min"]:.0f}-{K["dur_max"]:.0f} s (Sếp chốt 2026-12-07)')
+        if t < s['start'] - 0.01 or t + d > s['end'] + 0.01:
+            E.append(f'{tag} lúc {t:.1f}-{t + d:.1f} s tràn ngoài cảnh ({s["start"]:.1f}-{s["end"]:.1f} s): thẻ nằm gọn trong cảnh của chủ thể')
+        if s.get('caption'):
+            E.append(f'{sid}: cảnh có cả chú thích và thẻ thông tin: cùng góc dưới trái, chỉ một lớp chữ mỗi cảnh')
+        if sid == first:
+            E.append(f'{tag} trên cảnh mở: không che hình ấn tượng nhất; thẻ trong hook đặt ở cảnh sau lần chuyển cảnh đầu (giây 5-8)')
+        for c in epi['chapters']:
+            if overlap(t, t + d, c['start'], c['start'] + float(c.get('titleDur', 3.2)) + 0.3):
+                E.append(f'{tag} chồng tên chương "{c["title"]}": dời thẻ ra sau tên chương')
+        if typ == 'person':
+            for o in epi['otons']:
+                if overlap(t, t + d, o['start'], o['start'] + o['dur']) and o.get('showWho') and (o.get('who') or '').strip():
+                    E.append(f'{tag} cùng lúc tên người nói dưới phụ đề tiếng gốc ("{o["who"]}"): không thêm thẻ nhân vật lúc đó (Sếp chốt 2026-12-07)')
+                    break
+        if any(overlap(t, t + d, o['start'], o['start'] + o['dur']) for o in epi['otons']):
+            W.append(f'{tag} hiện cùng phụ đề tiếng gốc: bộ dựng đưa thẻ lên góc trên trái, không đè phụ đề; xem ảnh 480p')
+        k = re.sub(r'\s+', ' ', txt.lower())
+        if k in seen:
+            E.append(f'{tag} lặp đúng thẻ ở {seen[k]}: thẻ chỉ khi mang thông tin mới; mốc then chốt chỉ 1 lần (Sếp chốt 2026-12-07)')
+        seen.setdefault(k, sid)
+        miss = [x for x in dict.fromkeys(NUMS.findall(txt)) if not _in_facts(x, facts)]
+        if typ in ('person', 'craft'):
+            name = txt.split('·')[0].strip()
+            if name and name.lower() not in facts.lower():
+                miss.insert(0, name)
+        if miss:
+            E.append(f'{tag}: {", ".join(miss)} không có trong facts.md: mọi tên, ngày, con số trên thẻ phải qua cổng kiểm sự thật (Sếp chốt 2026-12-07)')
+        layers.append((t, t + d, sid, 'thẻ'))
+    layers.sort()
+    for (a0, a1, ia, ka), (b0, b1, ib, kb) in zip(layers, layers[1:]):
+        if b0 < a1 + float(K['gap']) - 0.01:
+            E.append(f'{ib}: {kb} lúc {b0:.1f} s chồng {ka} của {ia} (hiện tới {a1:.1f} s): hai lớp chữ góc dưới trái cách nhau từ {K["gap"]} s')
+    win, mx = float(K['window']), int(K['layers_per_min'])
+    for i, (t0, *_r) in enumerate(layers):
+        inwin = [x for x in layers[i:] if x[0] - t0 < win - 0.01]
+        if len(inwin) > mx:
+            E.append(f'{len(inwin)} lớp chữ (thẻ thông tin + chú thích) trong {win:.0f} s từ {t0:.0f} s ({", ".join(x[2] for x in inwin)}): '
+                     f'tối đa {mx} mỗi phút; thanh dòng thời gian chương không tính (Sếp chốt 2026-12-07)')
+            break
+    for c in epi['chapters']:
+        if c['start'] >= content_end - 0.01 or c.get('num', 0) < int(K.get('bar_from_ch', 1)):
+            continue
+        b = c.get('bar')
+        if not b:
+            E.append(f'chương "{c["title"]}" ({c["id"]}) chưa có thanh dòng thời gian (edl.json chapter_bars.{c["id"]}: left, right; Sếp chốt 2026-12-07)')
+            continue
+        for side in ('left', 'right'):
+            v = (b.get(side) or '').strip()
+            if not v or len(v) > int(K['bar_chars_max']):
+                E.append(f'{c["id"]}: thanh dòng thời gian "{side}" = "{v}" rỗng hoặc quá {K["bar_chars_max"]} ký tự (mốc gọn: "20:05 UTC", "1962")')
+                continue
+            if TYPE_WORD.search(v) or AI_WORD.search(v) or credit_problem(v):
+                E.append(f'{c["id"]}: thanh dòng thời gian "{v}" có chữ loại hình/AI/credit')
+            miss = [x for x in dict.fromkeys(NUMS.findall(v)) if not _in_facts(x, facts)]
+            if miss:
+                E.append(f'{c["id"]}: thanh dòng thời gian "{v}": {", ".join(miss)} không có trong facts.md (cổng kiểm sự thật)')
+
+
 def depth_check(ctx, scenes, E):
     """Sa bàn hoặc minh họa có chiều sâu 6-15 s bắt đầu trước 2:00 (luật cứng 1; v3 từ E003, E002 bản dựng lại 2026-12-06)."""
     K = rz.CFG['v3']
@@ -491,6 +599,57 @@ def v3_checks(ep, epi, tl, ctx, plan, content_end, E, W):
         (E if rz.v4(ep) else W).append(f'SFX {per_min:.1f} điểm/phút (sổ tay B.2: 1,5-3; E002 có 0, so kênh mẫu chê âm trường phẳng)')
 
 
+
+def card_checks(epi, tl, minutes, E, W):
+    """Thẻ lớn (card-rules 3-4: ngân sách, ≤ 2 mỗi chương, khoảng cách, ≥ 2,5 s, không đè phụ đề tiếng gốc, không chép lời, không lấn
+    vùng cuối; sổ lỗi 6) và tên chương (không Kapitel/số; nằm trọn một cảnh; thẻ không hiện lúc tên chương còn trên hình, sổ lỗi 42, 47)."""
+    cards = sorted(epi['cards'], key=lambda c: c['at'])
+    budget = 13 if minutes <= 20 else 18
+    if minutes < 15:
+        budget = max(1, int(minutes))
+    if len(cards) > budget:
+        E.append(f'{len(cards)} thẻ, vượt ngân sách {budget} cho video {minutes:.1f} phút (card-rules 3.1)')
+    per_ch = {}
+    chs = epi['chapters']
+    for c in cards:
+        ch = [x['id'] for x in chs if x['start'] <= c['at']]
+        per_ch.setdefault(ch[-1] if ch else 'ch00', []).append(c)
+        if c['dur'] < 2.5:
+            E.append(f'thẻ "{c["text"]}" ở lại {c["dur"]} s, tối thiểu 2,5 s (card-rules 4)')
+        for o in epi['otons']:
+            if overlap(c['at'], c['at'] + c['dur'], o['start'], o['start'] + o['dur']):
+                E.append(f'thẻ "{c["text"]}" đè phụ đề tiếng gốc (card-rules 3.5)')
+        if c['at'] + c['dur'] > tl['sources_start']:
+            E.append(f'thẻ "{c["text"]}" nằm trong màn hình nguồn hoặc vùng màn hình kết')
+        near = ' '.join(w['w'] for sg in tl['segs'].values() for w in sg['words'] if abs(w['s'] - c['at']) < 6)
+        nw = {rz.norm_word(x) for x in near.split()}
+        cw = [rz.norm_word(x) for x in (c['text']).split() if rz.norm_word(x)]
+        if cw and all(x in nw for x in cw) and len(cw) >= 3:
+            W.append(f'thẻ "{c["text"]}" có vẻ chép lại lời đang đọc (card-rules 4)')
+    for ch, lst in per_ch.items():
+        if len(lst) > 2:
+            E.append(f'{ch}: {len(lst)} thẻ, tối đa 2 mỗi chương (card-rules 3.2)')
+    gap = 30 if minutes >= 15 else 20
+    for x, y in zip(cards, cards[1:]):
+        if y['at'] - x['at'] < gap:
+            E.append(f'thẻ "{x["text"]}" và "{y["text"]}" cách {y["at"] - x["at"]:.0f} s (< {gap} s, card-rules 3.5)')
+    for q in epi.get('quotes', []):
+        if q['start'] + q['dur'] > tl['sources_start']:
+            E.append(f'lời trích "{q["text"][:30]}" lấn vùng cuối')
+
+    for c in epi['chapters']:  # tên chương nằm trọn trong một cảnh (lỗi gặp ở bản thử E900: chữ đè qua điểm cắt)
+        if CH_NUM.match(c.get('title', '')):  # Sếp chốt 2026-12-06: thẻ chương chỉ ghi tên, không "Kapitel"/số chương
+            E.append(f"tên chương {c['id']} \"{c['title']}\" có chữ Kapitel/số chương: trên hình chỉ ghi tên chương (Sếp chốt 2026-12-06)")
+        t0, t1 = c['start'], c['start'] + c.get('titleDur', 3.2)
+        sc = [s for s in epi['scenes'] if s['start'] < t1 and s['end'] > t0]
+        if len(sc) > 1:
+            W.append(f"tên chương {c['id']} ({t0:.1f}-{t1:.1f} s) vắt qua điểm cắt {sc[0]['id']}→{sc[1]['id']}: kéo dài cảnh đầu chương")
+        for cd in epi['cards']:
+            if overlap(cd['at'], cd['at'] + cd['dur'], t0, t1 + 1.5):
+                E.append(f"thẻ \"{cd['text']}\" hiện lúc tên chương {c['id']} còn trên hình (cách tên chương ≥ 1,5 s; sổ lỗi 42)")
+        if sc and sc[0]['kind'] == 'doc':
+            W.append(f"tên chương {c['id']} đặt trên trang tài liệu sáng, khó đọc: mở chương bằng cảnh tư liệu")
+
 def reuse_errors(cuts, plan):
     """Luật 1: mỗi đoạn nguồn chỉ dùng một lần. Khoảng nguồn của cảnh clip là in..in+dur×speed (rz.src_span, khớp prep_assets:
     cảnh 4 s phát 0,5× chỉ lấy 2 s nguồn). Kèm kiểm speed hợp lệ (rz.SPEED_RANGE)."""
@@ -582,6 +741,9 @@ def main():
         doc_look_checks(epi, ctx, _plan, oton, content_end, E, W, roles=L3)
     if L3:
         caption_checks(epi, ctx, _plan, foot, content_end, E, W)
+    if rz.cards6(ep):  # thẻ thông tin + thanh dòng thời gian chương (Sếp chốt 2026-12-07, từ E006)
+        _facts = (ep / 'facts.md').read_text(encoding='utf-8') if (ep / 'facts.md').exists() else ''
+        infocard_checks(epi, content_end, _facts, E, W)
     # 1c. mỗi ảnh tĩnh, tài liệu hay sa bàn chỉ dùng 1 lần cả tập (sổ lỗi 41: E001 lặp LM-3, Lovell 3 lần)
     seen = {}
     for s in epi['scenes']:
@@ -717,53 +879,8 @@ def main():
         if not o.get('speaker_checked'):  # sổ lỗi 1; audit trước E006: từ E006 là lỗi (cảnh báo bị bỏ qua thì gán nhầm người nói lọt)
             (E if rz.ep_num(ep) >= 6 else W).append(f'{k}: chưa ghi đã kiểm người nói (speaker_checked), Whisper từng gán nhầm người nói')
 
-    # 5. thẻ
-    cards = sorted(epi['cards'], key=lambda c: c['at'])
-    budget = 13 if minutes <= 20 else 18
-    if minutes < 15:
-        budget = max(1, int(minutes))
-    if len(cards) > budget:
-        E.append(f'{len(cards)} thẻ, vượt ngân sách {budget} cho video {minutes:.1f} phút (card-rules 3.1)')
-    per_ch = {}
-    chs = epi['chapters']
-    for c in cards:
-        ch = [x['id'] for x in chs if x['start'] <= c['at']]
-        per_ch.setdefault(ch[-1] if ch else 'ch00', []).append(c)
-        if c['dur'] < 2.5:
-            E.append(f'thẻ "{c["text"]}" ở lại {c["dur"]} s, tối thiểu 2,5 s (card-rules 4)')
-        for o in epi['otons']:
-            if overlap(c['at'], c['at'] + c['dur'], o['start'], o['start'] + o['dur']):
-                E.append(f'thẻ "{c["text"]}" đè phụ đề tiếng gốc (card-rules 3.5)')
-        if c['at'] + c['dur'] > tl['sources_start']:
-            E.append(f'thẻ "{c["text"]}" nằm trong màn hình nguồn hoặc vùng màn hình kết')
-        near = ' '.join(w['w'] for sg in tl['segs'].values() for w in sg['words'] if abs(w['s'] - c['at']) < 6)
-        nw = {rz.norm_word(x) for x in near.split()}
-        cw = [rz.norm_word(x) for x in (c['text']).split() if rz.norm_word(x)]
-        if cw and all(x in nw for x in cw) and len(cw) >= 3:
-            W.append(f'thẻ "{c["text"]}" có vẻ chép lại lời đang đọc (card-rules 4)')
-    for ch, lst in per_ch.items():
-        if len(lst) > 2:
-            E.append(f'{ch}: {len(lst)} thẻ, tối đa 2 mỗi chương (card-rules 3.2)')
-    gap = 30 if minutes >= 15 else 20
-    for x, y in zip(cards, cards[1:]):
-        if y['at'] - x['at'] < gap:
-            E.append(f'thẻ "{x["text"]}" và "{y["text"]}" cách {y["at"] - x["at"]:.0f} s (< {gap} s, card-rules 3.5)')
-    for q in epi.get('quotes', []):
-        if q['start'] + q['dur'] > tl['sources_start']:
-            E.append(f'lời trích "{q["text"][:30]}" lấn vùng cuối')
-
-    for c in epi['chapters']:  # tên chương nằm trọn trong một cảnh (lỗi gặp ở bản thử E900: chữ đè qua điểm cắt)
-        if CH_NUM.match(c.get('title', '')):  # Sếp chốt 2026-12-06: thẻ chương chỉ ghi tên, không "Kapitel"/số chương
-            E.append(f"tên chương {c['id']} \"{c['title']}\" có chữ Kapitel/số chương: trên hình chỉ ghi tên chương (Sếp chốt 2026-12-06)")
-        t0, t1 = c['start'], c['start'] + c.get('titleDur', 3.2)
-        sc = [s for s in epi['scenes'] if s['start'] < t1 and s['end'] > t0]
-        if len(sc) > 1:
-            W.append(f"tên chương {c['id']} ({t0:.1f}-{t1:.1f} s) vắt qua điểm cắt {sc[0]['id']}→{sc[1]['id']}: kéo dài cảnh đầu chương")
-        for cd in epi['cards']:
-            if overlap(cd['at'], cd['at'] + cd['dur'], t0, t1 + 1.5):
-                E.append(f"thẻ \"{cd['text']}\" hiện lúc tên chương {c['id']} còn trên hình (cách tên chương ≥ 1,5 s; sổ lỗi 42)")
-        if sc and sc[0]['kind'] == 'doc':
-            W.append(f"tên chương {c['id']} đặt trên trang tài liệu sáng, khó đọc: mở chương bằng cảnh tư liệu")
+    # 5. thẻ + tên chương (tách hàm để test hồi quy sổ lỗi 6, 42, 47)
+    card_checks(epi, tl, minutes, E, W)
     endscreen = epi['duration'] - epi['endscreen']['start']
     if endscreen < 15:
         E.append(f'vùng màn hình kết chỉ {endscreen:.0f} s (cần 15-20 s, sổ tay B.1); chỉ bản thử mới được rút')

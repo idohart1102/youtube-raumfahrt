@@ -139,9 +139,29 @@ def caption_block(ep, ch=None):
         t = s['start'] - t0
         st = f"; HÌNH ĐỨNG THAY, hình thật là: {s['stand_in']}" if s.get('stand_in') else ''
         rows.append(f"- {int(t // 60):02d}:{t % 60:04.1f} {s['id']}: \"{s['caption']}\" (năm sự kiện lời đang kể: {s.get('year')}{st})")
-    if not rows:
-        return '\nCHÚ THÍCH TRÊN HÌNH: không có (hình tự rõ thì đúng là không cần).'
-    return ('\nCHÚ THÍCH TRÊN HÌNH theo kế hoạch cảnh (mốc ' + ('trong chương' if ch else 'trong cả tập') + '):\n' + '\n'.join(rows))
+    out = ('\nCHÚ THÍCH TRÊN HÌNH theo kế hoạch cảnh (mốc ' + ('trong chương' if ch else 'trong cả tập') + '):\n' + '\n'.join(rows)) \
+        if rows else '\nCHÚ THÍCH TRÊN HÌNH: không có (hình tự rõ thì đúng là không cần).'
+    if rz.cards6(ep):
+        out += infocard_block(ep, tl, ch, t0)
+    return out
+
+
+def infocard_block(ep, tl, ch, t0):
+    """Từ E006 (Sếp chốt 2026-12-07, card-rules mục 7): thẻ thông tin + thanh dòng thời gian chương cho người chấm soi đúng sự thật theo
+    facts.md (bản nguồn mới nhất), có mang thông tin mới không, có che hình mở/phụ đề không, có giống slide không."""
+    epi = rz.load_json(ep / 'build' / 'episode.json', {}) or {}
+    rows = []
+    for s in sorted(epi.get('scenes', []), key=lambda x: x['start']):
+        ic = s.get('infocard')
+        if not ic or (ch and s.get('ch') != ch):
+            continue
+        t = ic['start'] - t0
+        rows.append(f"- {int(t // 60):02d}:{t % 60:04.1f} {s['id']} [{ic.get('type')}] \"{ic.get('text')}\" ({ic.get('dur')} s)")
+    bars = [f"- {c['id']} \"{c['title']}\": {c['bar']['left']} → {c['bar']['right']}" for c in epi.get('chapters', [])
+            if c.get('bar') and (not ch or c['id'] == ch)]
+    return ('\nTHẺ THÔNG TIN TRÊN HÌNH (nhân vật / mốc / tàu-thiết bị; mọi tên, ngày, con số phải khớp facts.md, bản nguồn mới nhất):\n'
+            + ('\n'.join(rows) or '- không có')
+            + '\nTHANH DÒNG THỜI GIAN CHƯƠNG (mốc hai đầu):\n' + ('\n'.join(bars) or '- không có (từ chương 1 phải có)'))
 
 
 def scoped_verdict(ep, report, score, severe, n_changed):

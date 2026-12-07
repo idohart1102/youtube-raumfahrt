@@ -10,7 +10,7 @@ import {useFonts} from './fonts';
 import {applySkin} from './skins';
 import {Grain, Vignette} from './components/Fx';
 import {SceneView} from './components/Scenes';
-import {CornerLabels, DocCaption, KiLabel} from './components/Labels';
+import {ChapterBar, CornerLabels, DocCaption, KiLabel} from './components/Labels';
 import {ChapterTitle} from './components/ChapterTitle';
 import {CardView} from './components/CardView';
 import {OTonSub} from './components/OTonSub';
@@ -59,6 +59,29 @@ export const Episode: React.FC<EpisodeProps> = (ep) => {
     const fd = Math.max(1, Math.min(F(ep.captionFade ?? 0.5), Math.floor((b - a) / 2)));
     if (b - a > 2 && frame >= a && frame < b) capOpacity = interpolate(frame, [a, a + fd, b - fd, b], [0, 1, 1, 0], clamp);
   }
+  // thẻ thông tin (từ E006, Sếp chốt 2026-12-07): hiện đúng [start, start + dur) do timeline tính, mờ vào/ra cardFade; nằm gọn trong cảnh
+  // (plan_lint chặn thẻ tràn cảnh, chồng chú thích, chồng tên chương). Có phụ đề tiếng gốc thì lên góc trên trái như chú thích.
+  let ic = scene?.infocard && ep.cards6 ? scene.infocard : undefined;
+  let icOpacity = 0;
+  if (ic) {
+    const a = F(ic.start);
+    const b = Math.min(F(ic.start + ic.dur), F(scene!.end), endF);
+    const fd = Math.max(1, Math.min(F(ep.cardFade ?? 0.4), Math.floor((b - a) / 2)));
+    if (b - a > 2 && frame >= a && frame < b) icOpacity = interpolate(frame, [a, a + fd, b - fd, b], [0, 1, 1, 0], clamp);
+    else ic = undefined;
+  }
+  // thanh dòng thời gian chương: từ sau tên chương (+0,3 s) tới hết chương, mờ vào/ra 0,5 s, tắt ở vùng màn hình kết
+  const barCh = ep.cards6 && frame < endF ? ep.chapters.find((c) => c.bar && frame >= F(c.start) && frame < F(c.end ?? c.start)) : undefined;
+  let barOpacity = 0;
+  let barProgress = 0;
+  if (barCh?.bar) {
+    const a = F(barCh.start + (barCh.titleDur ?? CHAPTER_TITLE_DUR) + 0.3);
+    const b = Math.min(F(barCh.end ?? barCh.start), endF);
+    if (b - a > 30 && frame >= a) {
+      barOpacity = interpolate(frame, [a, a + 15, b - 15, b], [0, 1, 1, 0], clamp);
+      barProgress = (frame - F(barCh.start)) / Math.max(1, F(barCh.end ?? barCh.start) - F(barCh.start));
+    }
+  }
   // tên người nói + ngày dưới khối phụ đề đầu tiên của lời trích: timeline.who_plan quyết (o.showWho; Sếp chốt 2026-12-06: lần đầu,
   // lời trích then chốt, người nói quay lại). Dữ liệu cũ thiếu showWho: lần đầu mỗi người có tên; người đọc vô danh không hiện (M1)
   const whoFirst = new Set<number>();
@@ -98,6 +121,8 @@ export const Episode: React.FC<EpisodeProps> = (ep) => {
       {ep.legacyAiLabel && scene?.label === 'ki' ? <KiLabel /> : null}
       <CornerLabels lines={corner} top={inOTon} />
       {ep.labels3 && scene?.caption ? <DocCaption text={scene.caption} opacity={capOpacity} top={inOTon} /> : null}
+      {ic ? <DocCaption text={ic.text} opacity={icOpacity} top={inOTon} /> : null}
+      {barCh?.bar && barOpacity > 0 ? <ChapterBar left={barCh.bar.left} right={barCh.bar.right} progress={barProgress} opacity={barOpacity} /> : null}
 
       {ep.chapters.map((c) => {
         const sp = span(c.start, c.titleDur ?? CHAPTER_TITLE_DUR);

@@ -147,10 +147,16 @@ def burn_logo(im, stamp):
     return Image.alpha_composite(im.convert('RGBA'), stamp).convert('RGB')
 
 
+def frame_times(d, n):
+    """Mốc lấy khung trong cảnh dài d giây: luôn có khung sát đầu (0,2 s) và sát cuối (d - 0,25 s), tức hai phía mỗi điểm cắt
+    (sổ lỗi 5: ảnh ghép mỗi 40 giây không bắt lỗi ở điểm cắt), cộng khung giữa."""
+    return [0.2, d / 2, max(0.2, d - 0.25)] if n == 3 else [0.2 + (d - 0.45) * k / (n - 1) for k in range(n)]
+
+
 def grab(ep, s, n, illus=None, stamp=None):
     pub = ep / 'build' / 'public'
     d = s['end'] - s['start']
-    times = [0.2, d / 2, max(0.2, d - 0.25)] if n == 3 else [0.2 + (d - 0.45) * k / (n - 1) for k in range(n)]
+    times = frame_times(d, n)
     out = []
     if s['kind'] == 'clip':
         for t in times:
