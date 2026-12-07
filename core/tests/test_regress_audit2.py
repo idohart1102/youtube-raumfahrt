@@ -158,6 +158,20 @@ def run(scr):
     case('E990 facts_xcheck: phiếu Neon của bản facts cũ không vào bảng gộp; phiếu đúng bản thì vào',
          n0 == {} and 'chưa chấm bản facts này' in (f0 or '') and 'F01' in n1, f'{n0} {f0} {n1} {f1}')
 
+    # chạy thử E990: bản lược script.vi.md tóm bản kịch bản cũ thì signoff cảnh báo (không chặn)
+    (ep / 'script.de.md').write_text('[KAPITEL: A]\nSatz eins.\n', encoding='utf-8')
+    (ep / 'script.vi.md').write_text('E990\n', encoding='utf-8')
+    w0 = rz.vi_stale(ep)
+    rz.save_json(ep / 'qa' / 'script_vi.json', {'de_sha': rz.file_sha(ep / 'script.de.md')})
+    w1 = rz.vi_stale(ep)
+    (ep / 'script.de.md').write_text('[KAPITEL: A]\nSatz eins, neu.\n', encoding='utf-8')
+    w2 = rz.vi_stale(ep)
+    case('E990 bản lược: không ghi bản đã tóm → cảnh báo; khớp → im; sửa kịch bản sau đó → cảnh báo bản cũ',
+         bool(w0) and w1 is None and 'bản kịch bản cũ' in (w2 or ''), f'{w0} | {w1} | {w2}')
+    case('E990 bản lược: signoff gọi vi_stale, gemini_run ghi de_sha',
+         'rz.vi_stale(ep)' in (HERE.parent / 'scripts' / 'status.py').read_text(encoding='utf-8')
+         and "'de_sha'" in (HERE.parent / 'scripts' / 'gemini_run.py').read_text(encoding='utf-8'))
+
     # sổ lỗi 59: ngoại lệ do MrBeast quyết ghi đúng người quyết và chép nguyên kết luận cổng
     (ep / 'qa').mkdir(exist_ok=True)
     rz.save_yaml(ep / 'status.yaml', {'step': '4e'})

@@ -490,6 +490,7 @@ def main():
             print('CẢNH BÁO script-vi lệch khung, chưa ghi script.vi.md:\n  ' + '\n  '.join(P))
         else:
             (ep / 'script.vi.md').write_text(vi_clean(reports[0]), encoding='utf-8')
+            rz.save_json(ep / 'qa' / 'script_vi.json', {'ts': rz.now(), 'de_sha': rz.file_sha(ep / 'script.de.md'), 'out': out.name})
             rz.log(ep, f'script-vi: {model} tóm script.vi.md theo khung cố định ({out.name})')
             print(f'script.vi.md ← {out.name}')
     if a.role == 'builder-p2':  # bản edl.json mới để điều phối kiểm lint rồi mới thay (không tự ghi đè)

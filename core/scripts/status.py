@@ -274,6 +274,11 @@ def cmd_signoff(a):
     if not vok:  # vào kho bằng cờ "chưa chấm vidIQ" (v4.9 mục 5.6): ghi vào chốt, sổ kho và nhật ký
         sig['vidiq_pending'] = (rz.status(ep).get('vidiq_pending') or {}).get('reason', 'chưa chấm vidIQ')
         rz.log(ep, f"chốt với cờ chưa chấm vidIQ ({sig['vidiq_pending']}): bắt buộc chấm bù trước khi đăng, dưới 80 thì làm lại thumbnail")
+    vw = rz.vi_stale(ep)  # bản lược tiếng Việt không chặn, nhưng không được lặng lẽ cũ (chạy thử E990)
+    if vw:
+        sig['vi_stale'] = vw
+        rz.log(ep, f'CẢNH BÁO bản lược: {vw}')
+        print(f'CẢNH BÁO bản lược: {vw}')
     rz.save_json(ep / 'qa' / 'signoff.json', sig)
     rz.set_status(ep, step='6c-chot')
     rz.log(ep, f"Opus chốt: đủ cổng, Điều 9 đạt, khóa bản cuối {sig['final_sha']}")

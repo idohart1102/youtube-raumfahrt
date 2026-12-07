@@ -269,6 +269,19 @@ BY_SEP = 'sep (chủ kênh)'  # ngoại lệ cổng Neon High chỉ bằng quy�
 BY_MRBEAST = 'mrbeast (thay Sếp)'  # MrBeast quyết thay Sếp (quyền giao 2026-12-05); sổ ghi đúng người quyết (sổ lỗi 59)
 
 
+def vi_stale(ep: Path) -> str | None:
+    """Bản lược script.vi.md tóm bản script.de.md khác bản hiện tại (chạy thử E990, audit trước E006): Sếp đọc bản lược cũ.
+    Không chặn (luật: bản lược không chặn tiến độ); signoff và deliver in CẢNH BÁO, điều phối chạy lại gemini_run.py --role script-vi."""
+    if not (ep / 'script.vi.md').exists():
+        return 'chưa có script.vi.md'
+    m = load_json(ep / 'qa' / 'script_vi.json', {}) or {}
+    if not m.get('de_sha'):
+        return 'script.vi.md không ghi bản kịch bản đã tóm (qa/script_vi.json): chạy lại gemini_run.py --role script-vi'
+    if m['de_sha'] != file_sha(ep / 'script.de.md'):
+        return 'script.vi.md tóm bản kịch bản cũ (script.de.md đã sửa sau đó): chạy lại gemini_run.py --role script-vi'
+    return None
+
+
 def gate_log(ep: Path, gate: str, verdict: str, by: str, out: Path | None = None, score=None, note: str = '', rnd=None,
              in_sha: str | None = None):
     """Ghi một lượt chấm. in_sha = mã băm của ĐÚNG bản được chấm (sigs.py); đổi bản sau đó thì ĐẠT mất hiệu lực."""
