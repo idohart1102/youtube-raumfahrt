@@ -601,3 +601,6 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-07T18:13:19 prune.py: đã dọn 6 file, giải phóng 0.04 GB
 
 - 2026-12-07: xoá render/final.mp4 (1,2 GB, bản ghép cũ trước khi đổi s167, sẽ ghép lại). MrBeast quyết (msg_672f66076098) vì ổ trống 18,5 GB < 20 chặn render ch07.
+- 2026-12-07T18:58:07 upgrade-core a5d38cb18889 → 9a3fae8bb35e: MrBeast quyết 2026-12-07: core 94b6257 bản dịch tiếng Việt khi giao kho
+- 2026-12-07T18:58:56 chốt với 2 phương án thumbnail (luật v5.4): giao kho cả 2, Sếp chọn khi đăng
+- 2026-12-07T18:58:56 Opus chốt: đủ cổng, Điều 9 đạt, khóa bản cuối a989332b6b5a443a
