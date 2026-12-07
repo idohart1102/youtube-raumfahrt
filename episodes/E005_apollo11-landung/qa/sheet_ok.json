@@ -98,17 +98,17 @@
   "note": ""
  },
  "s208": {
-  "h0": "d2e0c5cbb7d9",
+  "h0": "69b4e3383c4c",
   "by": "gpt-6.2-sol",
-  "page_sha": "9f06a2d9306a",
-  "ts": "2026-12-06T23:20:47",
-  "note": "Khung ảnh LM-1 còn dải đen hai bên. Ảnh chuẩn bị ở bệ phóng đã được khai đứng thay cho đoạn kể về thử nghiệm."
+  "page_sha": "d48416190046",
+  "ts": "2026-12-07T13:57:52",
+  "note": ""
  },
  "s210": {
-  "h0": "9bdb84959490",
+  "h0": "9617397744a4",
   "by": "gpt-6.2-sol",
-  "page_sha": "9f06a2d9306a",
-  "ts": "2026-12-06T23:20:47",
+  "page_sha": "d48416190046",
+  "ts": "2026-12-07T13:57:52",
   "note": ""
  },
  "s215": {
@@ -994,17 +994,17 @@
   "note": "Ảnh dọc Armstrong trong buồng mô phỏng còn dải đen hai bên."
  },
  "s214": {
-  "h0": "d11db58af028",
+  "h0": "f11a452d0b74",
   "by": "gpt-6.2-sol",
-  "page_sha": "57fc35808678",
-  "ts": "2026-12-06T18:38:31",
+  "page_sha": "d48416190046",
+  "ts": "2026-12-07T13:57:52",
   "note": ""
  },
  "s216": {
-  "h0": "9b80996bb914",
+  "h0": "fdf5c846891c",
   "by": "gpt-6.2-sol",
-  "page_sha": "57fc35808678",
-  "ts": "2026-12-06T18:38:31",
+  "page_sha": "53624f0c8b28",
+  "ts": "2026-12-07T13:57:52",
   "note": ""
  },
  "s217": {
@@ -1029,18 +1029,11 @@
   "note": "Từ khung cuối s218 sang khung đầu s219, góc nhìn gần như giữ nguyên nhưng địa hình và độ tương phản đổi đột ngột."
  },
  "s220": {
-  "h0": "8f845d8d5145",
+  "h0": "ce56fa4d13ba",
   "by": "gpt-6.2-sol",
-  "page_sha": "64f6bebe0f41",
-  "ts": "2026-12-06T23:20:47",
+  "page_sha": "53624f0c8b28",
+  "ts": "2026-12-07T13:57:52",
   "note": ""
- },
- "s221": {
-  "h0": "8b67c4a7953e",
-  "by": "gpt-6.2-sol",
-  "page_sha": "64f6bebe0f41",
-  "ts": "2026-12-06T23:20:47",
-  "note": "Các khung dùng tầng cất cánh Eagle ngày 21.7 làm hình đứng thay đã khai. Lời đặt câu hỏi về vai trò của Bales. [Niên biểu NASA](https://www.nasa.gov/wp-content/uploads/static/history/ap11ann/FirstLunarLanding/ch-1.html)"
  },
  "s222": {
   "h0": "391ae665d8d4",
@@ -1064,11 +1057,11 @@
   "note": "Khung cuối ghi đúng hai mốc, diễn tập 5.7 và hạ cánh 20.7.1969. [Diễn tập](https://www.monash.edu/science/news-events/news/2019/koos-control-the-man-who-made-the-apollo-11-moon-landing-possible), [hạ cánh](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11ov.html)"
  },
  "s226": {
-  "h0": "29ad7f2b4c41",
+  "h0": "d48a3c5f534e",
   "by": "gpt-6.2-sol",
-  "page_sha": "7d31a3934e25",
-  "ts": "2026-12-06T18:38:31",
-  "note": "Cảnh bề mặt Mặt Trăng phù hợp với đoạn lời chuyển sang Armstrong. Điểm cắt sang s227 đổi góc nhìn rõ."
+  "page_sha": "05f1801c9c2a",
+  "ts": "2026-12-07T13:57:52",
+  "note": "Ba khung phù hợp với bối cảnh phòng điều khiển năm 1969. Ảnh ghép chưa xác nhận ai là trưởng nhóm mô phỏng."
  },
  "s227": {
   "h0": "a122f09257f4",
@@ -1085,18 +1078,18 @@
   "note": ""
  },
  "s230": {
-  "h0": "f085a308d22f",
+  "h0": "f085b5edcbe0",
   "by": "gpt-6.2-sol",
-  "page_sha": "779e71a60a53",
-  "ts": "2026-12-06T18:38:31",
-  "note": ""
+  "page_sha": "05f1801c9c2a",
+  "ts": "2026-12-07T13:57:52",
+  "note": "Toàn cảnh phòng điều khiển phù hợp với lời kể về quyết định Go. Góc rộng không chỉ đích danh ai là Bales."
  },
  "s231": {
-  "h0": "79c56a344b00",
+  "h0": "0f9b84a2ce56",
   "by": "gpt-6.2-sol",
-  "page_sha": "779e71a60a53",
-  "ts": "2026-12-06T18:38:31",
-  "note": "Ở khung cuối, thân tàu bị cắt ở mép dưới và mảng tối bên trái lấn sâu vào hình."
+  "page_sha": "05f1801c9c2a",
+  "ts": "2026-12-07T13:57:52",
+  "note": "Góc quay dãy bàn điều khiển khác rõ với toàn cảnh ở hàng trên và phù hợp với lời kể về việc chuyển tiếp lệnh."
  },
  "s232": {
   "h0": "ad8509d14c70",
@@ -1449,11 +1442,11 @@
   "note": "Ở khung giữa và cuối, đường dẫn từ nhãn nhiên liệu đi qua chân đáp nên khó nhận ra vị trí ống dẫn."
  },
  "s069": {
-  "h0": "8ba88dbc2593",
+  "h0": "2e8ec29bb6d0",
   "by": "gpt-6.2-sol",
-  "page_sha": "5ad009a83286",
-  "ts": "2026-12-06T23:31:06",
-  "note": "Khung ảnh cho thấy tổ bay Apollo 11 bên thiết bị mô phỏng. Nhãn tháng 6/1969 đặt cảnh vào thời điểm huấn luyện."
+  "page_sha": "d48416190046",
+  "ts": "2026-12-07T13:57:52",
+  "note": ""
  },
  "s190": {
   "h0": "998722f6f042",
@@ -1638,11 +1631,11 @@
   "note": "Cả ba khung đặt Charlie Duke sát mép phải. Khung cuối cắt mất một phần gương mặt."
  },
  "s283": {
-  "h0": "4dabf5f7bed3",
+  "h0": "18e892f6d7b6",
   "by": "gpt-6.2-sol",
-  "page_sha": "b3c755c507e4",
-  "ts": "2026-12-07T11:16:30",
-  "note": "Cả ba khung dùng chân dung ghi Jack Garman nhưng ô nguồn và năm ảnh bỏ trống. Mốc 1969 ở cột trái lệch với câu đang nói về tuổi ông khi qua đời năm 2016. [NASA](https://www.nasa.gov/image-article/apollo-era-hero-john-jack-garman-dies/)"
+  "page_sha": "b5fbd7198fbf",
+  "ts": "2026-12-07T13:57:52",
+  "note": "Cả ba khung dùng chân dung Jack Garman trên nền lưới. Bảng QA thiếu nguồn và năm ảnh, đồng thời ghi năm sự kiện 1969 trong khi lời đang nói ông mất năm 2016. [NASA](https://www.nasa.gov/image-article/apollo-era-hero-john-jack-garman-dies/)"
  },
  "s287": {
   "h0": "07999529d751",
@@ -1792,18 +1785,18 @@
   "note": ""
  },
  "s239": {
-  "h0": "c050e908b01b",
+  "h0": "90789b0449e7",
   "by": "gpt-6.2-sol",
-  "page_sha": "889fc00deb7d",
-  "ts": "2026-12-07T10:40:54",
-  "note": "Cả ba khung dùng lại chân dung Steve Bales từ s356. Nhãn tên ở khung đầu xuất hiện sau khi ông đã lên hình ở s356."
+  "page_sha": "752f8aadc5c3",
+  "ts": "2026-12-07T13:57:52",
+  "note": "Chân dung cách điệu trên nền lưới, nhãn chỉ ghi tên và thời điểm."
  },
  "s223": {
-  "h0": "1341491e7ca2",
+  "h0": "1d0ad6985986",
   "by": "gpt-6.2-sol",
-  "page_sha": "ea86ceaf9fd1",
-  "ts": "2026-12-07T09:43:21",
-  "note": "Hai khung sau hiện đúng câu trích „DAS IST OKAY“. Logo R có ở cả ba khung mẫu."
+  "page_sha": "05f1801c9c2a",
+  "ts": "2026-12-07T13:57:52",
+  "note": "Cả ba khung trình bày chân dung tách nền trên lưới đồ họa. Ảnh ghép chưa ghi nguồn để xác nhận danh tính người trong ảnh."
  },
  "s308": {
   "h0": "4aa13c3bc546",
@@ -1959,13 +1952,6 @@
   "ts": "2026-12-07T10:40:54",
   "note": ""
  },
- "s349": {
-  "h0": "041f38ada7e4",
-  "by": "gpt-6.2-sol",
-  "page_sha": "8244e4a55471",
-  "ts": "2026-12-07T10:40:54",
-  "note": ""
- },
  "s350": {
   "h0": "02c987e2a5ed",
   "by": "gpt-6.2-sol",
@@ -1993,13 +1979,6 @@
   "page_sha": "8056ec495e38",
   "ts": "2026-12-07T10:40:54",
   "note": "Góc nhìn qua cửa sổ trong phim 16 mm Apollo 11 phù hợp với đoạn kể về Eagle hạ cánh."
- },
- "s362": {
-  "h0": "10d5c151b9c2",
-  "by": "gpt-6.2-sol",
-  "page_sha": "ee9cec9bedb1",
-  "ts": "2026-12-07T11:16:30",
-  "note": "Khung cuối đặt BINGO và «≈ 45 SEKUNDEN ÜBRIG» tại cùng một mốc. Thanh xanh dài khoảng hai phần ba dễ bị đọc thành tỷ lệ nhiên liệu còn lại."
  },
  "s352": {
   "h0": "c484b06a7f6e",
@@ -2079,11 +2058,11 @@
   "note": "Cả ba khung còn mảng nền giấy trắng quanh bảng DSKY, tạo mép chữ nhật gắt trên nền lưới."
  },
  "s242": {
-  "h0": "4275e071d3d1",
+  "h0": "d04e478e35a4",
   "by": "gpt-6.2-sol",
-  "page_sha": "b3c755c507e4",
-  "ts": "2026-12-07T11:16:30",
-  "note": "Cả ba khung chỉ hiện bảng 1201/1202, nên đoạn kể về bản chép tay Garman còn giữ năm 2001 thiếu hình minh họa sát lời."
+  "page_sha": "329f4f55b7cf",
+  "ts": "2026-12-07T14:03:26",
+  "note": "Cả ba khung chỉ hiện bảng mã 1201/1202, còn lời kể nhấn vào danh sách viết tay và bản sao dưới màng nhựa."
  },
  "s368": {
   "h0": "3d96fce9b73b",
@@ -2114,10 +2093,80 @@
   "note": "Cả ba khung ghi «ÜBUNG · 5.7.1969», đúng ngày diễn tập. [Smithsonian](https://www.smithsonianmag.com/air-space-magazine/troubleshooting-101-1201-actually-and-1202-too-111339271/)"
  },
  "s369": {
-  "h0": "17c43295a09d",
+  "h0": "510774c65fad",
   "by": "gpt-6.2-sol",
-  "page_sha": "a390f957c990",
-  "ts": "2026-12-07T11:44:24",
-  "note": "Khung đầu còn dòng tiếng Anh “Stop, Wait, Go” ở góc dưới trái, lạc nội dung cảnh tiệc Apollo 11."
+  "page_sha": "534f99857214",
+  "ts": "2026-12-07T14:06:18",
+  "note": "Khung đầu còn sót dòng tiếng Anh “Stop, Wait, Go”, không liên quan đến lời kể về tiệc vinh danh Apollo 11."
+ },
+ "s375": {
+  "h0": "afdac7dc7183",
+  "by": "gpt-6.2-sol",
+  "page_sha": "d48416190046",
+  "ts": "2026-12-07T13:57:52",
+  "note": "Ở khung 2–3, mũi tên cong quanh đĩa gợi ăng-ten đang quay trong khi lời nói ăng-ten đứng yên."
+ },
+ "s370": {
+  "h0": "822f140393c5",
+  "by": "gpt-6.2-sol",
+  "page_sha": "53624f0c8b28",
+  "ts": "2026-12-07T13:57:52",
+  "note": ""
+ },
+ "s376": {
+  "h0": "0a3f79e24979",
+  "by": "gpt-6.2-sol",
+  "page_sha": "53624f0c8b28",
+  "ts": "2026-12-07T13:57:52",
+  "note": ""
+ },
+ "s371": {
+  "h0": "3a7bed642fbf",
+  "by": "gpt-6.2-sol",
+  "page_sha": "05f1801c9c2a",
+  "ts": "2026-12-07T13:57:52",
+  "note": "Cận cảnh nhân viên đeo tai nghe phù hợp với câu «Niemand weiß es»."
+ },
+ "s377": {
+  "h0": "dacaf3f480b0",
+  "by": "gpt-6.2-sol",
+  "page_sha": "05f1801c9c2a",
+  "ts": "2026-12-07T13:57:52",
+  "note": "Sơ đồ đặt máy ghi băng trong phòng bên đúng với lời kể. Chữ «TONBAND» hiện rõ ở khung giữa và khung cuối."
+ },
+ "s372": {
+  "h0": "59fedd70d5fb",
+  "by": "gpt-6.2-sol",
+  "page_sha": "752f8aadc5c3",
+  "ts": "2026-12-07T13:57:52",
+  "note": "Toàn cảnh phòng điều khiển Apollo phù hợp với đoạn kể về quyết định «Go»."
+ },
+ "s379": {
+  "h0": "eda0e9043faf",
+  "by": "gpt-6.2-sol",
+  "page_sha": "b5fbd7198fbf",
+  "ts": "2026-12-07T13:57:52",
+  "note": "Khung duy nhất cho thấy đúng Margaret Hamilton bên chồng bản in mã Apollo. Nhãn MIT, 1969 ghi rõ thời điểm chụp. MIT xác nhận bà mất ngày 30/09/2026, thọ 90 tuổi. [MIT News](https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007)"
+ },
+ "s221": {
+  "h0": "a30da6772379",
+  "by": "gpt-6.2-sol",
+  "page_sha": "329f4f55b7cf",
+  "ts": "2026-12-07T14:03:26",
+  "note": "Khung đầu tối hơn hẳn ba khung sau, khó nhận ra phòng điều khiển lúc vào cảnh."
+ },
+ "s362": {
+  "h0": "69f0b391f927",
+  "by": "gpt-6.2-sol",
+  "page_sha": "329f4f55b7cf",
+  "ts": "2026-12-07T14:03:26",
+  "note": "looks_photo ở cả ba khung. Chân dung trông như ảnh chụp trên nền lưới, trang ghép chưa ghi nguồn để xác minh."
+ },
+ "s380": {
+  "h0": "af64db194367",
+  "by": "gpt-6.2-sol",
+  "page_sha": "329f4f55b7cf",
+  "ts": "2026-12-07T14:03:26",
+  "note": ""
  }
 }

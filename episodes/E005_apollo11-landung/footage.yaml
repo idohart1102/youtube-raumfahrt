@@ -135,7 +135,8 @@ I37:
   year: 1969
   kind: image
   death_audio: false
-  note: "bản sửa từ I07 (2026-12-07, QC ch00 vòng 3): ảnh nguyên khung giữa khung 16:9, hai bên nền mờ tối từ chính ảnh, nén vùng cháy sáng, làm mềm hạt in báo; bearbeitet"
+  note: 'bản sửa từ I07 (2026-12-07, QC ch00 vòng 3): ảnh nguyên khung giữa khung 16:9, hai bên nền mờ tối từ chính ảnh, nén
+    vùng cháy sáng, làm mềm hạt in báo; bearbeitet'
 I08:
   file: media/raw/I08-Jack-Garman-Auszeichnung.jpg
   title: Jack Garman Auszeichnung
@@ -438,6 +439,41 @@ I36:
   url: https://images-assets.nasa.gov/image/as11-36-5337/as11-36-5337~large.jpg
   license: Public Domain (NASA as11-36-5337; images.nasa.gov)
   credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+I38:
+  file: media/raw/I38-LM-1-vor-Kopplung-an-SLA-7-KSC-Nov-1967.jpg
+  title: LM-1 vor Kopplung an SLA-7 KSC Nov 1967
+  archive: NASA / Wikimedia Commons
+  url: https://upload.wikimedia.org/wikipedia/commons/d/d2/Lunar_Module-1_and_Spacecraft_Lunar_Module_Adapter_%28SLA%29-7_in_the_Kennedy_Space_Center%27s_Manned_Spacecraft_Operations_Building.jpg
+  license: Public Domain (NASA S67-50927; Commons)
+  credit: NASA
+  year: 1967
+  kind: image
+  death_audio: false
+  note: Ausschnitt 16:9 (x 80-1680, y 650-1550 của bản 2400x3000) quanh LM-1, thấy rõ tàu và ăng-ten radar; 2026-12-07 QC
+    ch08 lượt 3 (thay I25); bearbeitet
+I39:
+  file: media/raw/I39-Apollo-11-Crew-Training-Juni-1969-bearbeitet.jpg
+  title: Apollo-11-Crew probt Landung im Simulator (bearbeitet)
+  archive: NASA / images.nasa.gov
+  url: http://images-assets.nasa.gov/image/69pc-296/69pc-296~orig.jpg
+  license: Public Domain (NASA 69pc-296; images.nasa.gov)
+  credit: NASA
+  year: 1969
+  kind: image
+  death_audio: false
+  note: 'bản sửa từ I23 (2026-12-07, QC ch08 lượt 3): tối dần góc dưới trái để chú thích chữ trắng đọc rõ trên áo trắng; không
+    đổi nội dung; bearbeitet'
+I40:
+  file: media/raw/I40-Margaret-Hamilton-neben-Apollo-Software-Listings-1969.jpg
+  title: Margaret Hamilton neben Apollo-Software-Listings 1969
+  archive: Wikimedia Commons
+  url: https://upload.wikimedia.org/wikipedia/commons/d/db/Margaret_Hamilton_-_restoration.jpg
+  license: Public domain (PD-US-no-notice; Commons File:Margaret Hamilton - restoration.jpg; Draper Laboratory/MIT 1969, restauriert
+    von Adam Cuerden)
+  credit: Draper Laboratory / MIT
   year: 1969
   kind: image
   death_audio: false

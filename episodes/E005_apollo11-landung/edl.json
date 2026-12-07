@@ -5032,35 +5032,12 @@
    "speed": 0.5
   },
   {
-   "id": "s349",
+   "id": "s380",
    "at": "ch08_2",
    "year": 1969,
-   "kind": "illus",
-   "illus_method": "b",
-   "illus_reason": "Phòng điều khiển thật 20/07/1969 (ảnh I30): „Am Boden weiß es zunächst niemand“",
-   "illus": {
-    "method": "b",
-    "items": [],
-    "layers": [
-     {
-      "img": "sab-mocr",
-      "x": 0.5,
-      "y": 0.55,
-      "w": 0.72,
-      "h": 1.165,
-      "depth": 0,
-      "role": "bg"
-     }
-    ],
-    "camera": {
-     "from": {
-      "s": 1.0
-     },
-     "to": {
-      "s": 1.07
-     }
-    }
-   }
+   "kind": "clip",
+   "src": "F07",
+   "in": 203.05
   },
   {
    "id": "s350",
@@ -5223,13 +5200,86 @@
    "in": 1353.92
   },
   {
-   "id": "s343",
+   "id": "s375",
    "at": "ch08_5+10.00",
-   "year": 1967,
-   "kind": "still",
-   "img": "I32",
-   "motion": "right",
-   "stand_in": "Konfigurationszeichnung der Mondfähre (NASA/MSFC, 1967): sơ đồ đúng loại tàu, khác năm; lời chỉ giải thích radar"
+   "year": 1969,
+   "kind": "illus",
+   "illus_method": "b",
+   "illus_reason": "Ăng-ten radar hẹn gặp trên nóc tầng cất cánh LM (bản vẽ NASA MSFC, I32 cắt nền); vòng nét đứt minh họa xung đếm giả như ăng-ten đang quay dù đứng yên (F-radar)",
+   "illus": {
+    "method": "b",
+    "layers": [
+     {
+      "img": "sab-lm-zeichnung",
+      "x": 0.573,
+      "y": 0.519,
+      "w": 0.38,
+      "h": 0.8169,
+      "depth": 0,
+      "role": "bg"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.08
+     }
+    },
+    "items": [
+     {
+      "tag": "circle",
+      "x": 887,
+      "y": 176,
+      "r": 62,
+      "at": "ch08_5+10.00",
+      "color": "ice",
+      "width": 4,
+      "grow": true
+     },
+     {
+      "tag": "line",
+      "x1": 560,
+      "y1": 176,
+      "x2": 822,
+      "y2": 176,
+      "at": "ch08_5+10.00",
+      "color": "ice",
+      "width": 3,
+      "dur": 0.6
+     },
+     {
+      "tag": "text",
+      "x": 545,
+      "y": 188,
+      "text": "RENDEZVOUS-RADAR",
+      "at": "ch08_5+10.00",
+      "size": 34,
+      "font": "mono",
+      "color": "ice",
+      "anchor": "end"
+     },
+     {
+      "tag": "path",
+      "d": "M792,176 A95,95 0 0,1 982,176 M962,150 L982,176 L1004,152",
+      "at": "ch08_5:Zählimpulse",
+      "dur": 0.7,
+      "color": "red",
+      "width": 5,
+      "dashed": true
+     },
+     {
+      "tag": "path",
+      "d": "M982,196 A95,95 0 0,1 792,196 M812,222 L792,196 L770,220",
+      "at": "ch08_5:Achse",
+      "dur": 0.7,
+      "color": "red",
+      "width": 5,
+      "dashed": true
+     }
+    ]
+   }
   },
   {
    "id": "s351",
@@ -5309,10 +5359,9 @@
   {
    "at": "ch08_7",
    "kind": "still",
-   "img": "I25",
+   "img": "I38",
    "motion": "in",
-   "year": 1969,
-   "stand_in": "LM-1 am Startplatz 1967 (frühere Mondfähre)",
+   "year": 1967,
    "id": "s208"
   },
   {
@@ -5320,9 +5369,8 @@
    "kind": "clip",
    "year": 1969,
    "id": "s210",
-   "src": "F03",
-   "in": 733.97,
-   "speed": 0.5
+   "src": "F05",
+   "in": 105.4
   },
   {
    "at": "ch08_8",
@@ -5337,7 +5385,7 @@
    "at": "ch08_8+4.50",
    "year": 1969,
    "kind": "still",
-   "img": "I23",
+   "img": "I39",
    "motion": "in",
    "caption": "Training der Apollo-11-Crew · Juni 1969"
   },
@@ -5346,9 +5394,8 @@
    "kind": "clip",
    "year": 1969,
    "id": "s214",
-   "src": "F03",
-   "in": 749.52,
-   "speed": 0.5
+   "src": "F05",
+   "in": 96.9
   },
   {
    "id": "s361",
@@ -5360,106 +5407,8 @@
    "in": 1776.0
   },
   {
+   "id": "s362",
    "at": "ch08_9:Das",
-   "kind": "illus",
-   "illus": {
-    "method": "a",
-    "items": [
-     {
-      "tag": "rect",
-      "x": 260,
-      "y": 480,
-      "w": 1400,
-      "h": 60,
-      "at": "ch08_9:Das",
-      "color": "ice",
-      "width": 3,
-      "dur": 0.25
-     },
-     {
-      "tag": "rect",
-      "x": 262,
-      "y": 482,
-      "w": 930,
-      "h": 56,
-      "at": "ch08_9:dreißig",
-      "color": "ice",
-      "fill": "ice",
-      "width": 0
-     },
-     {
-      "tag": "line",
-      "x1": 1195,
-      "y1": 470,
-      "x2": 1195,
-      "y2": 560,
-      "at": "ch08_9:Das",
-      "color": "red",
-      "width": 4,
-      "dur": 0.25
-     },
-     {
-      "tag": "text",
-      "x": 1195,
-      "y": 460,
-      "text": "BINGO",
-      "at": "ch08_9:Das",
-      "size": 30,
-      "font": "mono",
-      "color": "red",
-      "anchor": "middle",
-      "dur": 0.25
-     },
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 660,
-      "text": "≈ 45 SEKUNDEN ÜBRIG",
-      "at": "ch08_9:dreißig+0.6",
-      "size": 34,
-      "font": "mono",
-      "color": "white",
-      "anchor": "middle"
-     },
-     {
-      "tag": "text",
-      "x": 420,
-      "y": 450,
-      "text": "TREIBSTOFF",
-      "at": "ch08_9:Das",
-      "size": 34,
-      "font": "mono",
-      "color": "ice",
-      "anchor": "middle",
-      "dur": 0.25
-     }
-    ],
-    "camera": {
-     "from": {
-      "s": 1.0
-     },
-     "to": {
-      "s": 1.08
-     }
-    }
-   },
-   "illus_method": "a",
-   "illus_reason": "Giải thích mốc Bingo và 45 giây còn lại (F42, F43, F45)",
-   "year": 1969,
-   "id": "s362"
-  },
-  {
-   "at": "ch08_9+10.00",
-   "kind": "clip",
-   "year": 1969,
-   "id": "s216",
-   "src": "F01",
-   "in": 1818.52,
-   "speed": 0.5
-  },
-  {
-   "id": "s352",
-   "at": "ch08_9+15.00",
    "year": 1969,
    "kind": "illus",
    "illus_method": "b",
@@ -5488,30 +5437,118 @@
    }
   },
   {
-   "at": "ch08_9+20.00",
+   "at": "ch08_9:zählen",
    "kind": "clip",
    "year": 1969,
-   "id": "s218",
+   "id": "s216",
    "src": "F01",
-   "in": 2161.79,
+   "in": 1818.52,
    "speed": 0.5
   },
   {
-   "at": "ch08_9+25.00",
-   "kind": "clip",
+   "id": "s370",
+   "at": "ch08_9:Auswertung",
    "year": 1969,
-   "id": "s219",
-   "src": "F03",
-   "in": 757.6,
-   "speed": 0.5
+   "kind": "clip",
+   "src": "F05",
+   "in": 31.3
   },
   {
-   "at": "ch08_9+28.80",
+   "at": "ch08_9:Genug",
+   "kind": "illus",
+   "illus": {
+    "method": "a",
+    "items": [
+     {
+      "tag": "text",
+      "x": 260,
+      "y": 450,
+      "text": "TREIBSTOFF",
+      "at": "ch08_9:Genug",
+      "size": 34,
+      "font": "mono",
+      "color": "ice",
+      "anchor": "start",
+      "dur": 0.25
+     },
+     {
+      "tag": "rect",
+      "x": 260,
+      "y": 480,
+      "w": 1400,
+      "h": 60,
+      "at": "ch08_9:Genug",
+      "color": "ice",
+      "width": 3,
+      "dur": 0.25
+     },
+     {
+      "tag": "rect",
+      "x": 262,
+      "y": 482,
+      "w": 1396,
+      "h": 56,
+      "at": "ch08_9:Genug+0.3",
+      "color": "ice",
+      "fill": "ice",
+      "width": 0,
+      "grow": true
+     },
+     {
+      "tag": "text",
+      "x": 960,
+      "y": 650,
+      "text": "≈ 45 SEKUNDEN ÜBRIG",
+      "at": "ch08_9:Genug+0.8",
+      "size": 48,
+      "font": "mono",
+      "color": "white",
+      "anchor": "middle"
+     },
+     {
+      "tag": "rect",
+      "x": 1150,
+      "y": 482,
+      "w": 508,
+      "h": 56,
+      "at": "ch08_9:Reserve",
+      "color": "red",
+      "fill": "red",
+      "width": 0
+     },
+     {
+      "tag": "text",
+      "x": 1404,
+      "y": 450,
+      "text": "RESERVE ABBRUCH",
+      "at": "ch08_9:Reserve",
+      "size": 30,
+      "font": "mono",
+      "color": "red",
+      "anchor": "middle"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0
+     },
+     "to": {
+      "s": 1.08
+     }
+    }
+   },
+   "illus_method": "a",
+   "illus_reason": "Lượng nhiên liệu còn khi chạm đất ≈ 45 giây, đã gồm dự trữ cho hủy hạ cánh (F43, F45); hiện đúng câu „Genug für etwa 45 Sekunden“",
+   "year": 1969,
+   "id": "s376"
+  },
+  {
+   "at": "ch08_9:Knapp",
    "kind": "clip",
    "year": 1969,
    "id": "s220",
    "src": "F03",
-   "in": 773.15,
+   "in": 783.7,
    "speed": 0.5
   },
   {
@@ -5519,9 +5556,8 @@
    "kind": "clip",
    "year": 1969,
    "id": "s221",
-   "stand_in": "Mondfähre Eagle im Mondorbit (Aufstiegsstufe, 21.07.1969), nicht der Landeanflug",
-   "src": "F03",
-   "in": 1431.65
+   "src": "F07",
+   "in": 37.6
   },
   {
    "at": "ch09_2",
@@ -5537,31 +5573,29 @@
    "at": "ch09_2+5.00",
    "kind": "illus",
    "illus": {
-    "method": "a",
+    "method": "b",
+    "items": [],
+    "layers": [
+     {
+      "img": "cut-garman-b",
+      "x": 0.5,
+      "y": 0.46,
+      "w": 0.36,
+      "h": 0.6916,
+      "depth": 0
+     }
+    ],
     "camera": {
      "from": {
       "s": 1.0
      },
      "to": {
-      "s": 1.05
+      "s": 1.07
      }
-    },
-    "items": [
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 540,
-      "text": "„DAS IST OKAY“",
-      "at": "ch09_2+5.30",
-      "size": 64,
-      "font": "mono",
-      "color": "white",
-      "anchor": "middle"
-     }
-    ]
+    }
    },
-   "illus_method": "a",
-   "illus_reason": "Lời Bales thuật Garman nói „Das ist okay“ (F); không có hình Garman lúc đó (sheet 2026-12-07)",
+   "illus_method": "b",
+   "illus_reason": "Garman (ảnh thật I08, bán thân) đúng câu Bales nói về „Jack“",
    "year": 1969
   },
   {
@@ -5652,9 +5686,8 @@
    "kind": "clip",
    "year": 1969,
    "id": "s226",
-   "src": "F03",
-   "in": 818.01,
-   "speed": 0.5
+   "src": "F07",
+   "in": 208.07
   },
   {
    "at": "ch09_3+10.00",
@@ -5688,18 +5721,16 @@
    "kind": "clip",
    "year": 1969,
    "id": "s230",
-   "stand_in": "Mondfähre Eagle im Mondorbit (Aufstiegsstufe, 21.07.1969), nicht der Landeanflug",
-   "src": "F04",
-   "in": 1150.17
+   "src": "F05",
+   "in": 132.4
   },
   {
    "at": "ch09_4+5.00",
    "kind": "clip",
    "year": 1969,
    "id": "s231",
-   "stand_in": "Mondfähre Eagle im Mondorbit (Aufstiegsstufe, 21.07.1969), nicht der Landeanflug",
-   "src": "F04",
-   "in": 1162.98
+   "src": "F07",
+   "in": 265.5
   },
   {
    "at": "ch09_4+10.00",
@@ -5711,8 +5742,16 @@
    "in": 1174.12
   },
   {
-   "id": "s277",
+   "id": "s371",
    "at": "ch09_4+15.00",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F07",
+   "in": 213.2
+  },
+  {
+   "id": "s377",
+   "at": "ch09_5",
    "year": 1969,
    "kind": "illus",
    "illus_method": "c",
@@ -5832,7 +5871,7 @@
    "year": 1969,
    "kind": "illus",
    "illus_method": "a",
-   "illus_reason": "Minh họa nét bàn tiệc + ngày, nơi bữa tiệc 13/08/1969 (F); không có ảnh hợp pháp của buổi tiệc",
+   "illus_reason": "Minh họa nét bàn tiệc + ngày, nơi bữa tiệc 13/08/1969; ba vòng đỏ đánh dấu ba phi hành gia được trao huân chương; không có ảnh/phim hợp pháp của buổi tiệc",
    "illus": {
     "method": "a",
     "camera": {
@@ -5840,7 +5879,7 @@
       "s": 1.0
      },
      "to": {
-      "s": 1.06
+      "s": 1.1
      }
     },
     "items": [
@@ -6007,41 +6046,38 @@
       "font": "mono",
       "color": "white",
       "anchor": "middle"
+     },
+     {
+      "tag": "circle",
+      "x": 820,
+      "y": 448,
+      "r": 16,
+      "at": "ch10_1:Armstrong",
+      "color": "red",
+      "width": 5,
+      "grow": true
+     },
+     {
+      "tag": "circle",
+      "x": 990,
+      "y": 448,
+      "r": 16,
+      "at": "ch10_1:Aldrin",
+      "color": "red",
+      "width": 5,
+      "grow": true
+     },
+     {
+      "tag": "circle",
+      "x": 1160,
+      "y": 448,
+      "r": 16,
+      "at": "ch10_1:Collins",
+      "color": "red",
+      "width": 5,
+      "grow": true
      }
     ]
-   }
-  },
-  {
-   "id": "s368",
-   "at": "ch10_1:Präsident",
-   "year": 1969,
-   "kind": "illus",
-   "illus_method": "a",
-   "illus_reason": "Nixon trao Huân chương Tự do cho tổ bay (F48); không có ảnh buổi lễ",
-   "illus": {
-    "method": "a",
-    "items": [
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 540,
-      "text": "FREIHEITSMEDAILLE",
-      "at": "ch10_1:Präsident",
-      "size": 56,
-      "font": "sans",
-      "color": "white",
-      "anchor": "middle",
-      "dur": 0.25
-     }
-    ],
-    "camera": {
-     "from": {
-      "s": 1.0
-     },
-     "to": {
-      "s": 1.06
-     }
-    }
    }
   },
   {
@@ -6097,6 +6133,14 @@
    "illus_method": "b",
    "illus_reason": "Steve Bales (ảnh thật I07) tách nền dưới lời Nixon về chàng trai 26 tuổi",
    "caption": "Steve Bales · August 1969"
+  },
+  {
+   "id": "s372",
+   "at": "ch10_3:Das",
+   "year": 1969,
+   "kind": "clip",
+   "src": "F05",
+   "in": 126.4
   },
   {
    "id": "s239b",
@@ -6265,7 +6309,7 @@
    "year": 1969,
    "kind": "illus",
    "illus_method": "a",
-   "illus_reason": "Sơ đồ bảng mã trong danh sách của Garman (F30, F31); dạng đồ họa, không giả tài liệu gốc (sheet 2026-12-07)",
+   "illus_reason": "Sơ đồ bảng mã trong danh sách của Garman (F30, F31); dạng đồ họa, không giả tài liệu gốc; khung nét đứt minh họa màng nhựa khi lời nhắc „Plastikfolie“",
    "illus": {
     "method": "a",
     "camera": {
@@ -6273,7 +6317,7 @@
       "s": 1.0
      },
      "to": {
-      "s": 1.06
+      "s": 1.12
      }
     },
     "items": [
@@ -6346,13 +6390,25 @@
       "color": "ice",
       "anchor": "end",
       "dur": 0.25
+     },
+     {
+      "tag": "rect",
+      "x": 630,
+      "y": 300,
+      "w": 660,
+      "h": 360,
+      "at": "ch10_4:Plastikfolie",
+      "color": "ice",
+      "width": 2,
+      "dashed": true,
+      "dur": 0.6
      }
     ]
    }
   },
   {
    "id": "s283",
-   "at": "ch10_4+20.00",
+   "at": "ch10_4+19.00",
    "year": 1969,
    "kind": "illus",
    "illus_method": "b",
@@ -6394,49 +6450,17 @@
    }
   },
   {
-   "id": "s344",
+   "id": "s379",
    "at": "ch10_4:Margaret",
    "year": 1969,
-   "kind": "illus",
-   "illus_method": "a",
-   "illus_reason": "Margaret Hamilton mất 2026 (F); không có ảnh hợp pháp",
-   "illus": {
-    "method": "a",
-    "camera": {
-     "from": {
-      "s": 1.0
-     },
-     "to": {
-      "s": 1.05
-     }
-    },
-    "items": [
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 520,
-      "text": "MARGARET HAMILTON",
-      "at": "ch10_4:Margaret",
-      "size": 44,
-      "font": "mono",
-      "color": "white",
-      "anchor": "middle",
-      "dur": 0.25
-     },
-     {
-      "tag": "text",
-      "x": 960,
-      "y": 600,
-      "text": "† 30.9.2026",
-      "at": "ch10_4:Margaret",
-      "size": 34,
-      "font": "mono",
-      "color": "ice",
-      "anchor": "middle",
-      "dur": 0.25
-     }
-    ]
-   }
+   "kind": "still",
+   "img": "I40",
+   "motion": "in",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.12
+   },
+   "caption": "Margaret Hamilton · MIT, 1969"
   },
   {
    "id": "s247",

@@ -554,3 +554,38 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-07T10:48:31 dọn media bị loại [chunk-cu] build/chunks/s236b__final_45e6f9e93ac7.mp4 (2.8 MB): cảnh s236b không còn trong kế hoạch
 - 2026-12-07T10:48:31 prune.py: đã dọn 1 file, giải phóng 0.00 GB
 - 2026-12-07T11:29:53 upgrade-core 7d23eb19fba8 → dc7993168fe3: MrBeast quyết 2026-12-07: Sếp chốt E005 chuyển luồng v5 + 9router cho cảnh chưa đạt
+- 2026-12-07T13:41:02 upgrade-core dc7993168fe3 → a5d38cb18889: MrBeast quyết 2026-12-07: core 23fd20c cổng asset theo origin + lệnh phan-vai
+- 2026-12-07T13:41:16 phan-vai: bật phân vai v5 cho tập này (ngoại lệ theo tập): Sếp quyết 2026-12-07: E005 chạy phân vai v5 cho các bước còn lại
+- 2026-12-07T13:41:44 gỡ cờ dừng (thêm 1 lượt cho chapter:ch08): MrBeast quyết 2026-12-07: Sếp duyệt gỡ thêm 1 lần (lần 12, vượt trần 6) để sửa ch08 và chấm ch08, ch09, ch10; sổ lỗi 86
+- 2026-12-07T13:46:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261207-114819/audio.mp3 (1.6 MB): bản sao gửi người chấm (qc-chapter_ch01_20261207-114819); bản gốc còn
+- 2026-12-07T13:46:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261207-114819/video.mp4 (11.2 MB): bản sao gửi người chấm (qc-chapter_ch01_20261207-114819); bản gốc còn
+- 2026-12-07T13:46:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261207-115122/audio.mp3 (2.1 MB): bản sao gửi người chấm (qc-chapter_ch03_20261207-115122); bản gốc còn
+- 2026-12-07T13:46:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261207-115122/video.mp4 (13.5 MB): bản sao gửi người chấm (qc-chapter_ch03_20261207-115122); bản gốc còn
+- 2026-12-07T13:46:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261207-115447/audio.mp3 (1.9 MB): bản sao gửi người chấm (qc-chapter_ch05_20261207-115447); bản gốc còn
+- 2026-12-07T13:46:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261207-115447/video.mp4 (8.2 MB): bản sao gửi người chấm (qc-chapter_ch05_20261207-115447); bản gốc còn
+- 2026-12-07T13:46:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261207-115815/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch06_20261207-115815); bản gốc còn
+- 2026-12-07T13:46:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261207-115815/video.mp4 (10.9 MB): bản sao gửi người chấm (qc-chapter_ch06_20261207-115815); bản gốc còn
+- 2026-12-07T13:46:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261207-120117/audio.mp3 (2.4 MB): bản sao gửi người chấm (qc-chapter_ch07_20261207-120117); bản gốc còn
+- 2026-12-07T13:46:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261207-120117/video.mp4 (11.5 MB): bản sao gửi người chấm (qc-chapter_ch07_20261207-120117); bản gốc còn
+- 2026-12-07T13:46:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261207-120550/audio.mp3 (2.3 MB): bản sao gửi người chấm (qc-chapter_ch08_20261207-120550); bản gốc còn
+- 2026-12-07T13:46:19 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261207-120550/video.mp4 (13.6 MB): bản sao gửi người chấm (qc-chapter_ch08_20261207-120550); bản gốc còn
+- 2026-12-07T13:46:19 prune.py: đã dọn 12 file, giải phóng 0.08 GB
+- 2026-12-07T13:46:51 thêm I38 (NASA S67-50927, LM-1 tại KSC 11/1967, Public Domain; cắt khung 16:9, bearbeitet) thay I25 cho câu „Tests der allerersten Mondfähre“; thêm I39 (bản sửa I23, tối góc dưới trái cho chú thích s069, bearbeitet); QC ch08 lượt 3
+- 2026-12-07T13:56:10 dọn media bị loại [chunk-cu] build/chunks/s218__final_b040899e8185.mp4 (5.1 MB): cảnh s218 không còn trong kế hoạch
+- 2026-12-07T13:56:10 dọn media bị loại [chunk-cu] build/chunks/s219__final_e1f81dcd8dcd.mp4 (3.8 MB): cảnh s219 không còn trong kế hoạch
+- 2026-12-07T13:56:10 dọn media bị loại [chunk-cu] build/chunks/s277__final_39864ff250f8.mp4 (11.8 MB): cảnh s277 không còn trong kế hoạch
+- 2026-12-07T13:56:10 dọn media bị loại [chunk-cu] build/chunks/s343__final_73613d0096d7.mp4 (6.7 MB): cảnh s343 không còn trong kế hoạch
+- 2026-12-07T13:56:10 dọn media bị loại [chunk-cu] build/chunks/s344__final_49c2376daa8c.mp4 (6.2 MB): cảnh s344 không còn trong kế hoạch
+- 2026-12-07T13:56:10 dọn media bị loại [chunk-cu] build/chunks/s352__final_d4307c528296.mp4 (4.8 MB): cảnh s352 không còn trong kế hoạch
+- 2026-12-07T13:56:10 dọn media bị loại [chunk-cu] build/chunks/s368__final_f07a73129297.mp4 (4.3 MB): cảnh s368 không còn trong kế hoạch
+- 2026-12-07T13:56:10 dọn media bị loại [clip-bo] build/public/clips/s218.json (0.0 MB): cảnh s218 không còn trong kế hoạch
+- 2026-12-07T13:56:10 dọn media bị loại [clip-bo] build/public/clips/s218.mp4 (2.1 MB): cảnh s218 không còn trong kế hoạch
+- 2026-12-07T13:56:10 dọn media bị loại [clip-bo] build/public/clips/s219.json (0.0 MB): cảnh s219 không còn trong kế hoạch
+- 2026-12-07T13:56:10 dọn media bị loại [clip-bo] build/public/clips/s219.mp4 (2.2 MB): cảnh s219 không còn trong kế hoạch
+- 2026-12-07T13:56:10 prune.py: đã dọn 11 file, giải phóng 0.05 GB
+- 2026-12-07T14:01:22 dọn media bị loại [chunk-cu] build/chunks/s349__final_58465aba5fb9.mp4 (5.0 MB): cảnh s349 không còn trong kế hoạch
+- 2026-12-07T14:01:22 dọn media bị loại [clip-bo] build/public/clips/s373.json (0.0 MB): cảnh s373 không còn trong kế hoạch
+- 2026-12-07T14:01:22 dọn media bị loại [clip-bo] build/public/clips/s373.mp4 (3.9 MB): cảnh s373 không còn trong kế hoạch
+- 2026-12-07T14:01:22 dọn media bị loại [clip-bo] build/public/clips/s374.json (0.0 MB): cảnh s374 không còn trong kế hoạch
+- 2026-12-07T14:01:22 dọn media bị loại [clip-bo] build/public/clips/s374.mp4 (4.1 MB): cảnh s374 không còn trong kế hoạch
+- 2026-12-07T14:01:22 prune.py: đã dọn 5 file, giải phóng 0.01 GB

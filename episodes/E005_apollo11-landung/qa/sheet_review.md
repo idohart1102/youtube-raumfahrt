@@ -1,6 +1,6 @@
-# Soi ảnh ghép (gpt-6.2-sol, 2026-12-07T11:44:24)
+# Soi ảnh ghép (gpt-6.2-sol, 2026-12-07T14:06:18)
 
-Trang: page_108.jpg
+Trang: page_115.jpg
 
 ## Cần sửa (0)
 | Trang | Cảnh | Lỗi | Cách sửa |
