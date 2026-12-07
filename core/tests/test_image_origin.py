@@ -134,5 +134,25 @@ try:
 except SystemExit:
     check('4f mục không có → dừng', True)
 
+# 5. sigs.asset_missing chỉ áp cho ảnh AI
+import hashlib  # noqa: E402
+with tempfile.TemporaryDirectory() as d5:
+    e5 = Path(d5)
+    (e5 / 'media' / 'img').mkdir(parents=True)
+    (e5 / 'qa').mkdir()
+    for n in ('cut-a', 'ai-b'):
+        (e5 / 'media' / 'img' / f'{n}.png').write_bytes(n.encode())
+    (e5 / 'images.yaml').write_text(
+        "cut-a: {file: media/img/cut-a.png, src: I08, license: Public Domain (NASA), origin: real_cutout}\n"
+        "ai-b: {file: media/img/ai-b.png, prompt: x, origin: ai, tool: 9router/m}\n", encoding='utf-8')
+    check('5a chưa soi: chỉ ảnh AI thiếu, ảnh thật cắt nền không', sigs.asset_missing(e5) == ['ai-b'], sigs.asset_missing(e5))
+    hb = rz.file_sha(e5 / 'media' / 'img' / 'ai-b.png', 10)
+    ha = rz.file_sha(e5 / 'media' / 'img' / 'cut-a.png', 10)
+    (e5 / 'qa' / 'asset_check.md').write_text(
+        f'| cut-a.png@{ha} | LOẠI | dễ nhầm ảnh tư liệu |\n| ai-b.png@{hb} | ĐẠT | ok |\n', encoding='utf-8')
+    check('5b ảnh AI ĐẠT, kết quả LOẠI cũ của ảnh thật bị bỏ qua → hết thiếu', sigs.asset_missing(e5) == [], sigs.asset_missing(e5))
+    (e5 / 'qa' / 'asset_check.md').write_text(f'| cut-a.png@{ha} | LOẠI | x |\n| ai-b.png@{hb} | LOẠI | x |\n', encoding='utf-8')
+    check('5c ảnh AI bị LOẠI vẫn chặn', sigs.asset_missing(e5) == ['ai-b'], sigs.asset_missing(e5))
+
 print(f'\n{"TRƯỢT " + str(len(BAD)) if BAD else "ĐẠT hết"}')
 sys.exit(1 if BAD else 0)
