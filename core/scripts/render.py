@@ -358,7 +358,7 @@ def packets(p: Path) -> list:
 
 
 def restore_chunks(ep, chunks, assume: set | None = None) -> tuple[list, list]:
-    """Tách render/final.mp4 lại thành build/chunks cho các cảnh còn đúng băm (so render/final_chunks.json), một lượt bằng segment
+    """Tách render/final.mp4 lại thành build/chunks cho các cảnh còn đúng băm (so qa/final_chunks.json), một lượt bằng segment
     muxer của ffmpeg (-c copy, cắt ở đầu cảnh là khung khóa). assume: chương Opus xác nhận không đổi khi tập chưa có
     final_chunks.json (giao kho trước audit E006), dùng tên băm hiện tại. Trả (đã khôi phục, cần render)."""
     import shutil  # noqa: PLC0415
@@ -375,12 +375,13 @@ def restore_chunks(ep, chunks, assume: set | None = None) -> tuple[list, list]:
     if man and man.get('final_sha') and man['final_sha'] != rz.file_sha(final, 16):
         sys.exit('render/final.mp4 không phải bản đã ghi trong final_chunks.json: không tách (mốc khung có thể lệch)')
     if not man and not assume:
-        sys.exit('tập chưa có render/final_chunks.json (giao kho trước audit E006): khai --assume-unchanged ch01,ch02,… cho các chương '
+        sys.exit('tập chưa có qa/final_chunks.json (giao kho trước audit E006): khai --assume-unchanged ch01,ch02,… cho các chương '
                  'chắc chắn không đổi kể từ bản cuối (Opus xác nhận, ghi log.md)')
     if not man:  # tin lời khai chỉ khi bộ mẫu không đổi kể từ bản cuối đã ĐẠT (đổi core thì băm hiện tại không còn là hình cũ)
         fin = [g['ts'] for g in rz.gates(ep) if g['gate'] in ('final', 'override:final') and g['verdict'] == 'ĐẠT']
-        logt = (ep / 'log.md').read_text(encoding='utf-8') if (ep / 'log.md').exists() else ''
-        ups = [l for l in logt.splitlines() if 'upgrade-core' in l and fin and l[2:21] > fin[-1][:19]]
+        f_ = ep / 'qa' / 'upgrade_core.jsonl'  # status.py upgrade-core ghi mỗi lần nâng core (ts, from, to)
+        ups = [u for u in (json.loads(x) for x in (f_.read_text(encoding='utf-8').splitlines() if f_.exists() else []) if x.strip())
+               if fin and str(u.get('ts', ''))[:19] > fin[-1][:19]]
         if ups:
             sys.exit('đã upgrade-core sau bản cuối ĐẠT: không dùng --assume-unchanged (cảnh cũ mang hình bộ mẫu cũ dưới băm mới); '
                      'render lại các chương cần dùng')

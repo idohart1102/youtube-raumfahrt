@@ -180,6 +180,10 @@ import facts_xcheck  # noqa: E402
 (ep / 'qa' / 'fact-check_v1.md').write_text('| Mã dòng | Kết quả | Bằng chứng | Ghi chú |\n|---|---|---|---|\n| F01 | ĐÚNG | x | ok |\n'
                                             '| F02 | **NGHI** | x | nguồn ghi 290 kg |\n', encoding='utf-8')
 sha = rz.file_sha(ep / 'facts.md')
+# phiếu Neon chỉ được gộp khi cổng facts đã chấm đúng bản facts.md hiện tại (audit trước E006, chạy thử E990)
+import sigs  # noqa: E402
+rz.gate_log(ep, 'facts', 'ĐẠT', rz.CFG['models']['gemini_med'], ep / 'qa' / 'fact-check_v1.md', score=90.0,
+            in_sha=sigs.current(ep, 'facts'))
 with (ep / 'qa' / 'facts_xcheck.jsonl').open('w') as f:
     f.write(json.dumps({'facts_sha': sha, 'rows': [{'id': 'F01', 'kind': 'ngày', 'issue': 'giờ EST?', 'fix': 'đối chiếu'}]}) + '\n')
 check('6a một lượt mỗi bản facts.md: bản đã kiểm thì không gọi GPT lại', bool(raises(lambda: facts_xcheck.gpt_pass(ep))))

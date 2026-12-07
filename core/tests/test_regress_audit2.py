@@ -133,9 +133,17 @@ def run(scr):
     render.concat(parts, wav, out, 0.0, 2.0)
     nf = render.frames_of(out)
     import subprocess  # noqa: PLC0415
-    el = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format_tags', '-show_entries', 'stream=start_time,codec_type', '-of', 'json', str(out)],
-                        capture_output=True, text=True).stdout
-    case('L27 render.concat: đủ 60 khung, có tiếng, dài 2 s', nf == 60 and '"audio"' in el and abs(rz.duration(out) - 2.0) < 0.1, f'{nf} {rz.duration(out)}')
+    v0 = float(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=start_time', '-of', 'csv=p=0',
+                               str(out)], capture_output=True, text=True).stdout.strip().strip(',') or 0)
+    sd = subprocess.run(['ffmpeg', '-v', 'info', '-i', str(out), '-map', '0:a', '-af', 'silencedetect=noise=-50dB:d=0.01', '-f', 'null', '-'],
+                        capture_output=True, text=True).stderr
+    import re as _re  # noqa: PLC0415
+    se = [float(x) for x in _re.findall(r'silence_end: ([0-9.]+)', sd)]
+    lead = se[0] if se and _re.search(r'silence_start: 0(\.0+)?\b', sd) else 0.0
+    # khoảng lặng đo được = bù adelay + mồi bộ mã AAC 1024 mẫu (21,3 ms ở 48 kHz, không có edit list nên không bị cắt): lệch còn lại
+    # 0-25 ms, dưới ngưỡng nhận ra lệch tiếng-hình; bỏ adelay thì lead ≈ 0,021 < v0 và ca này trượt (sổ lỗi 27: lệch 67 ms)
+    case('L27 render.concat: hình bắt đầu trễ (B-frame) thì tiếng có khoảng lặng bù tương ứng ở đầu (lệch 0-25 ms), đủ 60 khung, dài 2 s',
+         nf == 60 and v0 > 0.01 and 0 <= lead - v0 <= 0.025 and abs(rz.duration(out) - 2.0) < 0.1, f'nf={nf} v0={v0} lead={lead}')
 
     # chạy thử E990: bảng gộp facts không lấy phiếu Neon của bản facts cũ (Neon và GPT chạy song song)
     import facts_xcheck  # noqa: PLC0415

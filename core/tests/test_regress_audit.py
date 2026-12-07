@@ -376,7 +376,7 @@ check('POST4 tập giao trước audit (không có final_chunks.json): đòi --a
 import json  # noqa: E402
 with open(epQ / 'qa' / 'gates.jsonl', 'w', encoding='utf-8') as fh:
     fh.write(json.dumps({'ts': '2026-12-07T10:00:00', 'gate': 'final', 'round': 1, 'verdict': 'ĐẠT', 'by': 'gemini-4-neon-high', 'in_sha': 'x'}) + '\n')
-(epQ / 'log.md').write_text('- 2026-12-07T11:00:00 upgrade-core [chan] a → b: MrBeast quyết\n', encoding='utf-8')
+(epQ / 'qa' / 'upgrade_core.jsonl').write_text(json.dumps({'ts': '2026-12-07T11:00:00', 'kind': 'chan', 'from': 'a', 'to': 'b'}) + '\n', encoding='utf-8')
 try:
     render.restore_chunks(epQ, chunks, assume={'ch01'})
     msg = ''
@@ -438,7 +438,8 @@ check('POST9 voice --redo-sentence: TTS đúng một câu mới, độ dài đo�
 check('POST10 voice --check-only không kéo step lùi về 4a khi tập đã đi xa hơn (trong kho)', 'keep_step' in src('voice'))
 check('POST11 voice.sentences không cắt sau ngày/viết tắt, vẫn cắt sau năm cuối câu (Fable 5.2 vòng 1)',
       voice.sentences('Am 20. Juli 1969 landet Eagle. Das ist z. B. ca. 7 Minuten. Zwanzigster Juli 1969. Die Fähre sinkt.')
-      == ['Am 20. Juli 1969 landet Eagle.', 'Das ist z. B. ca. 7 Minuten.', 'Zwanzigster Juli 1969.', 'Die Fähre sinkt.'])
+      == ['Am 20. Juli 1969 landet Eagle.', 'Das ist z. B. ca. 7 Minuten.', 'Zwanzigster Juli 1969.', 'Die Fähre sinkt.']
+      and voice.sentences('Die 3. Stufe zündete. Ca. 15 Tonnen. Ende 1969. Neu.') == ['Die 3. Stufe zündete.', 'Ca. 15 Tonnen.', 'Ende 1969.', 'Neu.'])
 # câu đầu đoạn (a = 0): khe thay bắt đầu ở 0 s
 rz.ff('-f', 'lavfi', '-i', 'sine=frequency=300:sample_rate=44100', '-ac', 2, '-t', 6.0, '-c:a', 'libmp3lame', '-b:a', '128k', vd / 'ch01_1.mp3')
 rz.save_json(vd / 'ch01_1.json', {'hash': 'cu', 'text': old_txt, 'original': old_txt})

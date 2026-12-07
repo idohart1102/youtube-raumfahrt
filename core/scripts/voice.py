@@ -260,7 +260,8 @@ PAD_MIN, TEMPO_MAX = 0.12, 1.06
 
 # dấu chấm không kết câu: viết tắt thường gặp ("ca.", "z. B.", "Dr."), và số thứ tự 1-2 chữ số khi chữ sau là tháng hoặc chữ thường
 # ("20. Juli 1969", "3. stufe"); năm cuối câu ("… Juli 1969. Die …") vẫn là hết câu.
-ABBR = re.compile(r'(\b(ca|bzw|usw|vgl|Nr|Dr|Prof|St|Jh|Mio|Mrd|ggf|evtl|inkl)\.|\b[A-Za-zÄÖÜäöü]\.)$')
+ABBR = re.compile(r'(\b(ca|bzw|usw|vgl|Nr|Dr|Prof|St|Jh|Mio|Mrd|ggf|evtl|inkl)\.|\b[A-Za-zÄÖÜäöü]\.)$', re.I)
+ART_ORD = re.compile(r'\b(der|die|das|den|dem|des|am|im|zum|zur|vom|beim|ab|bis|seit)\s+\d{1,2}\.$', re.I)
 ORD = re.compile(r'\b\d{1,2}\.$')
 MONTH_OR_LOWER = re.compile(r'^(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b|^[a-zäöüß]')
 
@@ -272,7 +273,7 @@ def sentences(text: str) -> list:
     for x in SENT.split((text or '').strip()):
         if not x:
             continue
-        if out and (ABBR.search(out[-1]) or (ORD.search(out[-1]) and MONTH_OR_LOWER.match(x))):
+        if out and (ABBR.search(out[-1]) or ART_ORD.search(out[-1]) or (ORD.search(out[-1]) and MONTH_OR_LOWER.match(x))):
             out[-1] = f'{out[-1]} {x}'
         else:
             out.append(x)

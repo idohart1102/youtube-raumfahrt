@@ -47,8 +47,9 @@ def scene_h0(ep, s, ctx):
     nf = round(s['end'] * render.FPS) - f0
     if cut:
         cut = {**cut, 'dur': round(cut['dur'] * render.FPS)}  # độ dài theo số khung, không theo giây làm tròn
+    bar = scene_bar(ep, s)  # thanh dòng thời gian chương (từ E006) vẽ trên ảnh ghép: đổi mốc thanh thì ảnh ghép cũ (Fable 5.2 vòng 2)
     return rz.sha(render.rel({k: v for k, v in s.items() if k not in ('start', 'end')}, f0), nf, shas,
-                  ctx.get('year'), ctx.get('line'), cut)
+                  ctx.get('year'), ctx.get('line'), cut, *([bar] if bar else []))
 
 
 def overrides(ep) -> dict:
