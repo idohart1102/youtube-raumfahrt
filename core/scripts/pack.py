@@ -1,0 +1,401 @@
+"""Gói đầu vào cho từng phiên Opus (luồng v5, research/model-roles-v5.md 4.3, 4.5; áp từ E006). Người điều phối/người chạy máy
+chạy lệnh này, đưa Opus đúng một file gói (qa/packs/<phiên>[_chNN].md) thay vì để Opus tự mở file lớn.
+
+  .venv/bin/python core/scripts/pack.py E006 --session viet-kich-ban
+  .venv/bin/python core/scripts/pack.py E006 --session ke-hoach-chuong --chapter ch03     # cần candidates.py --chapter ch03 trước
+  .venv/bin/python core/scripts/pack.py E006 --session sua-noi-dung --chapter ch03        # dòng lỗi + tờ thay thế (candidates.py --replace)
+  .venv/bin/python core/scripts/pack.py E006 --session chot
+  .venv/bin/python core/scripts/pack.py --session loc-de --add research/runs/topic-scout_v1.md --add <bảng vidIQ>
+  .venv/bin/python core/scripts/pack.py E006 --list                                         # các phiên và đầu vào
+
+Mỗi gói ≤ roles_v5.pack_max_tokens (60 nghìn) kể cả ảnh; quá thì bỏ phần ưu tiên thấp, rồi cắt ngắn, rồi (riêng phiên chương) chia
+trang ảnh thành phần 1/2 nạp lần lượt trong cùng phiên. Không bao giờ đưa nguyên file: edl.json cả tập, qa/gates.jsonl, log.md, phiếu
+chấm (qc-*, vs-reference, sheet_review): chỉ trích (edl theo chương, dòng lỗi phiếu, trạng thái cổng qua status.py).
+Đầu gói ghi model + mức (roles_v5.opus_sessions), ước token từng phần. Ghi một dòng log.md (phiên, ước token) để đo theo bước.
+Ước token: chữ ~2,8 ký tự/token (tiếng Đức/Việt có dấu, ước dè dặt); ảnh theo candidates.tokens_of (~1.700 mỗi trang).
+"""
+from __future__ import annotations
+
+import argparse
+import io
+import json
+import re
+import sys
+from contextlib import redirect_stdout
+from pathlib import Path
+
+import rz
+
+R = rz.CFG.get('roles_v5') or {}
+MAX = int(R.get('pack_max_tokens', 60000))
+CPT = 2.8
+FORBID = [re.compile(p) for p in (r'(^|/)edl\.json$', r'(^|/)qa/gates\.jsonl$', r'(^|/)log\.md$', r'(^|/)qa/qc-[^/]+\.md$',
+                                  r'(^|/)qa/vs-reference[^/]*\.md$', r'(^|/)qa/sheet_review\.md$', r'(^|/)qa/gemini_runs\.jsonl$',
+                                  r'(^|/)qa/gpt_review\.jsonl$')]
+
+
+def tok(text: str) -> int:
+    return round(len(text) / CPT)
+
+
+def forbidden(path: str) -> bool:
+    return any(p.search(path) for p in FORBID)
+
+
+# ---------- trích ----------
+def read(ep, path, head='', cap=0):
+    """File chữ (tương đối tập nếu bắt đầu '@', ngược lại tương đối repo), tùy chọn chỉ một mục '## head'; cap ký tự."""
+    if forbidden(path.lstrip('@')):
+        raise SystemExit(f'pack: không đưa nguyên file {path} vào gói (4.3); dùng phần trích')
+    p = (ep / path[1:]) if path.startswith('@') else (rz.ROOT / path)
+    if not p.exists():
+        return ''
+    t = p.read_text(encoding='utf-8')
+    if head:
+        i = t.find('\n## ' + head) if not t.startswith('## ' + head) else 0
+        if i < 0:
+            return ''
+        j = t.find('\n## ', i + 4)
+        t = t[i:j if j > 0 else None].strip()
+    if cap and len(t) > cap:
+        t = t[:cap] + f'\n… (cắt, còn {len(t) - cap} ký tự)'
+    return t
+
+
+def last(ep, pattern):
+    fs = sorted(ep.glob(pattern), key=lambda p: int((re.search(r'_v(\d+)\.md$', p.name) or [0, 0])[1]))
+    return fs[-1] if fs else None
+
+
+def error_lines(p: Path | None, chapter='', cap=80) -> str:
+    """Dòng lỗi của một phiếu chấm (không đưa nguyên phiếu): dòng bảng/gạch đầu dòng có mức nặng/vừa/lỗi/SAI/SỬA, kèm dòng KẾT LUẬN."""
+    if not p or not p.exists():
+        return ''
+    keep = []
+    for l in p.read_text(encoding='utf-8').splitlines():
+        s = l.strip()
+        if re.search(r'KẾT LUẬN', s) or (re.match(r'^(\||[-*]|\d+\.)', s) and re.search(r'\b(nặng|vừa|nhẹ|lỗi|SAI|SỬA|NGHI)\b', s, re.I)
+                                           and not re.match(r'^\|\s*-+', s)):
+            if chapter and re.search(r'\bch\d\d\b', s) and chapter not in s:
+                continue
+            keep.append(s[:600])
+    return f'(trích {len(keep[:cap])} dòng từ {p.name})\n' + '\n'.join(keep[:cap]) if keep else ''
+
+
+def status_summary(ep) -> str:
+    import status  # noqa: PLC0415
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        status.cmd_show(argparse.Namespace(episode=str(ep)))
+    return buf.getvalue().strip()
+
+
+def footage_summary(ep) -> str:
+    foot = rz.load_yaml(ep / 'footage.yaml') or {}
+    rows = [f"| {k} | {str(v.get('title', ''))[:60]} | {v.get('year', '')} | {v.get('kind', 'video')} | "
+            f"{str(v.get('license', ''))[:40]} |" for k, v in foot.items() if isinstance(v, dict) and not v.get('deleted')]
+    return '| Mã | Tên | Năm | Loại | Giấy phép |\n|---|---|---|---|---|\n' + '\n'.join(rows) if rows else ''
+
+
+def shots_summary(ep, win=60.0, per=3) -> str:
+    """Danh mục cảnh tóm tắt theo nguồn: mỗi khung 60 s nguồn một dòng, tối đa 3 vật khác nhau (không đưa shots.json)."""
+    db = rz.load_json(ep / 'qa' / 'shots.json', {})
+    by = {}
+    for v in db.values():
+        if 'vat' in v:
+            by.setdefault(v['src'], []).append(v)
+    L = []
+    for src in sorted(by, key=lambda s: (re.sub(r'\d', '', s), int((re.search(r'\d+', s) or [0])[0]))):
+        vs = sorted(by[src], key=lambda v: v['start'])
+        cur, seen = None, []
+        for v in vs:
+            w = int(v['start'] // win)
+            if w != cur:
+                if seen:
+                    L.append(f"{src} {int(cur * win) // 60}:{int(cur * win) % 60:02d}: " + '; '.join(seen))
+                cur, seen = w, []
+            d = str(v.get('vat', ''))[:45] + (f" ({v['nam']})" if v.get('nam') else '')
+            if len(seen) < per and d not in seen and not v.get('hong'):
+                seen.append(d)
+        if seen:
+            L.append(f"{src} {int(cur * win) // 60}:{int(cur * win) % 60:02d}: " + '; '.join(seen))
+    return '\n'.join(L)
+
+
+def raw_summary(ep, cap=24000) -> str:
+    """raw.md tóm tắt: tiêu đề mục + câu đầu mỗi đoạn (số liệu thô đầy đủ ở raw.md, Opus mở đúng mục khi cần)."""
+    p = ep / 'raw.md'
+    if not p.exists():
+        return ''
+    out = []
+    for para in re.split(r'\n\s*\n', p.read_text(encoding='utf-8')):
+        s = para.strip()
+        if not s:
+            continue
+        first = s.splitlines()[0]
+        out.append(first if first.startswith('#') else first[:240])
+    t = '\n'.join(out)
+    return t[:cap] + ('\n… (cắt)' if len(t) > cap else '')
+
+
+def script_chapter(ep, chapter) -> str:
+    """Đoạn kịch bản của chương kèm mốc giọng: giây đầu mỗi đoạn lời, mốc từng câu (theo candidates.mocs)."""
+    import candidates  # noqa: PLC0415
+    sc = rz.parse_script((ep / 'script.de.md').read_text(encoding='utf-8'))
+    ch = next((c for c in sc['chapters'] if c['id'] == chapter), None)
+    if not ch:
+        return ''
+    L = [f"### {chapter} {ch.get('title', '')}"]
+    mm = {}
+    for m in candidates.mocs(ep, chapter):
+        mm.setdefault(m[1], []).append(m)
+    for it in ch['items']:
+        if it['type'] == 'seg':
+            L.append(f"[{it['id']}] " + ' '.join(f"{{{m[0]} @{m[5]:.1f}s ~{m[6]:.1f}s `{m[4]}`}} {m[3]}" for m in mm.get(it['id'], [])))
+        elif it['type'] == 'oton':
+            L.append(f"[O-TON {it['id']}]")
+        else:
+            L.append(f"[PAUSE {it['sec']}s]")
+    return '\n'.join(L)
+
+
+def edl_chapter(ep, chapter) -> str:
+    """Cảnh của một chương trong edl.json (không đưa cả tập)."""
+    edl = rz.load_json(ep / 'edl.json', {})
+    sc = [s for s in edl.get('scenes', []) if str(s.get('at', '')).startswith(chapter)]
+    return '\n'.join(json.dumps({k: v for k, v in s.items() if k != 'illus'} | ({'illus': '(code minh họa, xem edl)'} if 'illus' in s else {}),
+                                ensure_ascii=False) for s in sc)
+
+
+def chapter_intent(ep, chapter) -> str:
+    """Ý đồ hình của chương: mục '## chNN' trong y_do.md (Opus viết ở phiên bảng phủ); chưa có thì dòng bảng phủ của chương."""
+    t = read(ep, '@y_do.md', chapter)
+    if t:
+        return t
+    rows = [l for l in read(ep, '@coverage.md').splitlines() if l.startswith(f'| {chapter}_')]
+    return ('(chưa có y_do.md; dòng bảng phủ của chương)\n' + '\n'.join(rows)) if rows else ''
+
+
+def lint_lines(ep, chapter='') -> str:
+    t = read(ep, '@qa/plan_lint.md')
+    L = [l for l in t.splitlines() if re.search(r'LỖI|lỗi|Kết luận|KẾT LUẬN', l) and (not chapter or chapter in l or 'Kết luận' in l)]
+    return '\n'.join(L[:60])
+
+
+def sheet_rows(ep, chapter='') -> str:
+    t = (ep / 'qa' / 'sheet_review.md')
+    if not t.exists():
+        return ''
+    part = t.read_text(encoding='utf-8').split('## Đạt')[0]
+    edl = rz.load_json(ep / 'edl.json', {})
+    ids = {s['id'] for s in edl.get('scenes', []) if not chapter or str(s.get('at', '')).startswith(chapter)}
+    L = [l for l in part.splitlines() if l.startswith('|') and any(f'| {i} |' in l for i in ids)]
+    return '(dòng "Cần sửa" của qa/sheet_review.md)\n' + '\n'.join(L) if L else ''
+
+
+def facts_for(ep, refs: str) -> str:
+    ids = set(re.findall(r'\bF\d+[a-z]?\b', refs))
+    t = read(ep, '@facts.md')
+    return '\n'.join(l for l in t.splitlines() if any(re.match(rf'^\|\s*{re.escape(i)}\s*\|', l) for i in ids))
+
+
+def illus_rows(ep, chapter) -> str:
+    rows = [l for l in read(ep, '@coverage.md').splitlines() if l.startswith(f'| {chapter}_') and 'minh họa' in l]
+    return '\n'.join(rows) + ('\n\nDữ kiện dẫn:\n' + facts_for(ep, '\n'.join(rows)) if rows else '')
+
+
+def cand_pages(ep, sub) -> list[tuple[Path, int]]:
+    d = ep / 'qa' / 'candidates' / sub
+    idx = rz.load_json(d / 'index.json', {})
+    return [(d / p['page'], int(p['tokens'])) for p in idx.get('pages', [])]
+
+
+def images_of(paths, each=1700):
+    return [(p, each) for p in paths if p.exists()]
+
+
+# ---------- phiên (bảng 4.3) ----------
+# (nhãn, hàm → chữ | ('img', [(đường dẫn, token)]), ưu tiên 1 = giữ nhất)
+def S(ep, a):
+    ch = a.chapter
+    playbook = ('Sổ tay đạo diễn (craft-playbook H)', lambda: read(ep, 'docs/craft-playbook.md', 'H. Sổ tay đạo diễn'), 1)
+    adds = [(f'Thêm: {x}', (lambda x=x: read(ep, x, cap=40000)), 2) for x in a.add]
+    return {
+        'loc-de': adds + [('Đã làm (docs/kho.md)', lambda: read(ep, 'docs/kho.md', cap=8000), 3),
+                          ('La bàn đề tài (mục xếp hạng)', lambda: read(ep, 'docs/topic-compass.md', cap=12000), 4)],
+        'dong-goi': adds + [('Trạng thái', lambda: status_summary(ep), 3), ('Brief', lambda: read(ep, '@brief.md'), 1),
+                            ('Tư liệu (footage.yaml tóm tắt)', lambda: footage_summary(ep), 2),
+                            ('Luật tiêu đề/thumbnail', lambda: read(ep, 'docs/title-thumbnail-rules.md', cap=14000), 3)],
+        'brief': adds + [('raw.md tóm tắt', lambda: raw_summary(ep), 1),
+                         ('Danh sách nghi gộp (Neon + GPT)', lambda: read(ep, '@qa/facts_nghi.md'), 1),
+                         ('brief.md hiện tại', lambda: read(ep, '@brief.md'), 2), ('facts.md hiện tại', lambda: read(ep, '@facts.md'), 2)],
+        'viet-kich-ban': adds + [('Lời hứa', lambda: read(ep, '@promise.md'), 1), ('Brief', lambda: read(ep, '@brief.md'), 1),
+                                 ('facts.md', lambda: read(ep, '@facts.md'), 1), playbook,
+                                 ('Sổ tay A (kịch bản)', lambda: read(ep, 'docs/craft-playbook.md', 'A. Kịch bản', cap=60000), 2),
+                                 ('Tư liệu tóm tắt', lambda: footage_summary(ep), 2), ('Tiếng gốc', lambda: read(ep, '@oton.yaml'), 2)],
+        'sua-kich-ban': adds + [('Máy A.9', lambda: read(ep, '@qa/script_check.md', cap=8000), 1),
+                                ('Phiếu Neon High (dòng lỗi)', lambda: error_lines(last(ep, 'qa/qc-script_v*.md')), 1),
+                                ('Kịch bản', lambda: read(ep, '@script.de.md'), 1), ('facts.md', lambda: read(ep, '@facts.md'), 2)],
+        'bang-phu': adds + [('Kịch bản', lambda: read(ep, '@script.de.md'), 1),
+                            ('Danh mục cảnh tóm tắt theo nguồn', lambda: shots_summary(ep), 1),
+                            ('Tư liệu tóm tắt', lambda: footage_summary(ep), 2), ('Ứng viên hình mở', lambda: read(ep, '@hook.yaml'), 2),
+                            ('Bảng phủ hiện tại', lambda: read(ep, '@coverage.md'), 2),
+                            ('Thực thể (facts.md)', lambda: read(ep, '@facts.md', 'Thực thể'), 2), playbook],
+        'ke-hoach-chuong': adds + [(f'Kịch bản {ch} + mốc giọng', lambda: script_chapter(ep, ch), 1),
+                                   (f'Ý đồ hình {ch}', lambda: chapter_intent(ep, ch), 1), playbook,
+                                   (f'Tờ ứng viên {ch} (chỉ mục)', lambda: read(ep, f'@qa/candidates/{ch}/index.md'), 1),
+                                   (f'Lỗi lint mang nghĩa {ch}', lambda: lint_lines(ep, ch), 2),
+                                   (f'Cảnh hiện có {ch} (edl theo chương)', lambda: edl_chapter(ep, ch), 3),
+                                   (f'Trang tờ ứng viên {ch}', lambda: ('img', cand_pages(ep, ch)), 1)],
+        'minh-hoa': adds + [(f'Đoạn minh họa {ch} + dữ kiện', lambda: illus_rows(ep, ch), 1),
+                            ('Ảnh/asset đã khai (images.yaml)', lambda: read(ep, '@images.yaml'), 2),
+                            ('Luật sa bàn (sổ tay B.5)', lambda: read(ep, 'docs/craft-playbook.md', 'B. Hình và âm thanh', cap=30000), 2),
+                            (f'Kịch bản {ch} + mốc giọng', lambda: script_chapter(ep, ch), 2)],
+        'sua-noi-dung': adds + [(f'GPT soi ảnh ghép {ch} (dòng cần sửa)', lambda: sheet_rows(ep, ch), 1),
+                                (f'Phiếu chương {ch} (dòng lỗi)', lambda: error_lines(last(ep, f'qa/qc-chapter_{ch}_v*.md'), ch), 1),
+                                ('Tờ thay thế (chỉ mục)', lambda: read(ep, '@qa/candidates/thay/index.md'), 1),
+                                (f'Cảnh {ch} (edl theo chương)', lambda: edl_chapter(ep, ch), 2),
+                                ('Trang tờ thay thế', lambda: ('img', cand_pages(ep, 'thay')), 1)],
+        'thumbnail': adds + [('Tờ mẫu tao-thumbnail', lambda: read(ep, '@goi-dang/thumb-phieu.md', cap=12000), 1),
+                             ('Máy kiểm metadata', lambda: read(ep, '@qa/meta_check.md', cap=6000), 1), ('Lời hứa', lambda: read(ep, '@promise.md'), 1),
+                             ('metadata.md hiện tại', lambda: read(ep, '@goi-dang/metadata.md', cap=12000), 2),
+                             ('Khung nguồn ứng viên', lambda: ('img', images_of(sorted((ep / 'goi-dang' / 'thumb-nhap').glob('*.jpg'))[:6])), 2)],
+        'chot': adds + [('Trạng thái cổng', lambda: status_summary(ep), 1),
+                        ('Bản cuối Neon High (dòng lỗi)', lambda: error_lines(last(ep, 'qa/qc-final_v*.md')), 1),
+                        ('So kênh mẫu (dòng lỗi)', lambda: error_lines(last(ep, 'qa/vs-reference_v*.md')), 2),
+                        ('Điều 9 (phần máy điền)', lambda: read(ep, '@qa/dieu9.md'), 1),
+                        ('Ảnh xem trước + khung', lambda: ('img', images_of([ep / 'goi-dang' / 'preview.png']
+                                                                           + sorted((ep / 'qa' / 'preview').glob('*.jpg'))[:8])), 1)],
+    }
+
+
+NEED_CH = {'ke-hoach-chuong', 'minh-hoa', 'sua-noi-dung'}
+
+
+def build(ep, a):
+    sess = S(ep, a)
+    if a.session not in sess:
+        sys.exit(f'phiên "{a.session}" không có ({", ".join(sess)})')
+    if a.session in NEED_CH and not a.chapter:
+        sys.exit(f'phiên {a.session} cần --chapter chNN')
+    parts = []
+    for label, fn, pri in sess[a.session]:
+        v = fn()
+        if isinstance(v, tuple) and v and v[0] == 'img':
+            parts.append({'label': label, 'pri': pri, 'imgs': v[1], 'text': '', 'tokens': sum(t for _, t in v[1])})
+        elif v:
+            parts.append({'label': label, 'pri': pri, 'text': v, 'imgs': [], 'tokens': tok(v)})
+        else:
+            parts.append({'label': label, 'pri': pri, 'text': '', 'imgs': [], 'tokens': 0, 'missing': True})
+    return parts
+
+
+def fit(parts, budget):
+    """Bỏ phần ưu tiên thấp (3 → 2), rồi cắt chữ phần lớn nhất; ảnh không cắt (chia phần ở split_images)."""
+    dropped = []
+    total = lambda: sum(p['tokens'] for p in parts)  # noqa: E731
+    for pri in (4, 3, 2):
+        for p in sorted([p for p in parts if p['pri'] == pri and p['text']], key=lambda p: -p['tokens']):
+            if total() <= budget:
+                break
+            dropped.append(f"{p['label']} (~{p['tokens']:,})")
+            p.update(text='', tokens=0, dropped=True)
+    while total() > budget:
+        big = max((p for p in parts if p['text']), key=lambda p: p['tokens'], default=None)
+        img = sum(p['tokens'] for p in parts if p['imgs'])
+        if not big or big['tokens'] < 2000 or img > budget:
+            break
+        keep = max(1000, int((big['tokens'] - (total() - budget)) * CPT))
+        big['text'] = big['text'][:keep] + '\n… (cắt cho vừa gói)'
+        big['tokens'] = tok(big['text'])
+        dropped.append(f"cắt {big['label']}")
+    return dropped
+
+
+def write(ep, a, parts, dropped, part_no=0, n_parts=1):
+    name = a.session + (f'_{a.chapter}' if a.chapter else '') + (f'_p{part_no}' if n_parts > 1 else '')
+    out_dir = (ep / 'qa' / 'packs') if ep else (rz.ROOT / 'research' / 'runs' / 'packs')
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = out_dir / f'{name}.md'
+    total = sum(p['tokens'] for p in parts)
+    effort = R.get('opus_sessions', {}).get(a.session, 'high')
+    L = [f"# Gói phiên Opus: {a.session}{' ' + a.chapter if a.chapter else ''}{f' (phần {part_no}/{n_parts})' if n_parts > 1 else ''}"
+         f"{' · ' + rz.code_of(ep) if ep else ''}",
+         f"Model {rz.CFG['models']['claude_opus']}, mức **{effort}** (roles_v5.opus_sessions). Ước **{total:,} token** / trần {MAX:,}.",
+         'Không mở edl.json cả tập, qa/gates.jsonl, log.md, phiếu chấm nguyên file (4.3, 4.5); cần thêm thì xin người chạy máy trích.', '',
+         '| Phần | Ước token | Ghi chú |', '|---|---|---|']
+    L += [f"| {p['label']} | {p['tokens']:,} | {'bỏ (ưu tiên thấp)' if p.get('dropped') else 'chưa có' if p.get('missing') else ''} |"
+          for p in parts]
+    if dropped:
+        L.append(f"\nĐã bỏ/cắt để vừa trần: {'; '.join(dropped)}")
+    for p in parts:
+        if p['text']:
+            L += ['', f"## {p['label']}", p['text']]
+        if p['imgs']:
+            L += ['', f"## {p['label']} (đọc từng ảnh bằng công cụ đọc ảnh)"] + [f'- `{x}` (~{t:,} token)' for x, t in p['imgs']]
+    out.write_text('\n'.join(L) + '\n', encoding='utf-8')
+    return out, total
+
+
+def split_images(parts, budget):
+    """Phiên chương có ảnh quá trần: chia trang ảnh thành nhiều phần, mỗi phần giữ toàn bộ chữ (phiên giữ mở, nạp lần lượt)."""
+    text = sum(p['tokens'] for p in parts if not p['imgs'])
+    imgs = [x for p in parts if p['imgs'] for x in p['imgs']]
+    room = budget - text
+    if room <= 0 or not imgs:
+        return [parts]
+    chunks, cur, s = [], [], 0
+    for x in imgs:
+        if cur and s + x[1] > room:
+            chunks.append(cur)
+            cur, s = [], 0
+        cur.append(x)
+        s += x[1]
+    chunks.append(cur)
+    out = []
+    for k, ch in enumerate(chunks):
+        ps = []
+        for p in parts:
+            if p['imgs']:
+                ps.append({**p, 'imgs': ch, 'tokens': sum(t for _, t in ch)})
+            else:
+                ps.append(p if k == 0 else {**p, 'text': '(như phần 1)' if p['text'] else '', 'tokens': 4 if p['text'] else 0})
+        out.append(ps)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('episode', nargs='?')
+    ap.add_argument('--session', default='')
+    ap.add_argument('--chapter', default='')
+    ap.add_argument('--add', action='append', default=[], help='file chữ thêm vào gói (đường dẫn repo, hoặc @đường dẫn trong tập)')
+    ap.add_argument('--list', action='store_true')
+    ap.add_argument('--no-log', action='store_true', help='không ghi dòng log.md (chạy khô)')
+    a = ap.parse_args()
+    ep = rz.episode_dir(a.episode) if a.episode else None
+    if ep:
+        rz.guard(ep)
+    if a.list:
+        for k, v in S(ep or rz.ROOT, a).items():
+            print(f"{k:<16} {R.get('opus_sessions', {}).get(k, '?'):<7} " + '; '.join(x[0] for x in v))
+        return
+    if not a.session:
+        sys.exit('cần --session (xem --list)')
+    if a.session != 'loc-de' and not ep:
+        sys.exit(f'phiên {a.session} cần mã tập')
+    parts = build(ep or rz.ROOT, a)
+    dropped = fit(parts, MAX)
+    groups = split_images(parts, MAX) if sum(p['tokens'] for p in parts) > MAX else [parts]
+    res = [write(ep, a, g, dropped, k + 1, len(groups)) for k, g in enumerate(groups)]
+    over = [str(o) for o, t in res if t > MAX]
+    for o, t in res:
+        print(f'{o} (~{t:,} token)')
+    if ep and not a.no_log:
+        rz.log(ep, f"pack {a.session}{' ' + a.chapter if a.chapter else ''}: {len(res)} gói, ~{sum(t for _, t in res):,} token")
+    if over:
+        sys.exit(f'quá trần {MAX:,} token sau khi bỏ/cắt: {", ".join(over)}')
+
+
+if __name__ == '__main__':
+    main()
