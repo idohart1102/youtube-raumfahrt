@@ -39,6 +39,13 @@ T = rz.CFG['timeline']
 FPS = rz.CFG['render']['fps']
 
 
+
+def words_in(tl, st, en, eps=0.01):
+    """Lời đọc rơi vào [st, en). Mốc từ làm tròn tới ms còn mốc cảnh thì không (31.833 < 31.833333): so có dung sai,
+    kẻo chữ đầu của cảnh sau lọt vào lời cảnh trước trên ảnh ghép (chạy thử E990, audit trước E006)."""
+    return ' '.join(w['w'] for sg in tl['segs'].values() for w in sg['words'] if st - eps <= w['s'] < en - eps)
+
+
 def grid(x, up=False):
     """Đưa mốc giây về lưới khung hình. Mọi đoạn giọng bắt đầu ở khung nguyên và mọi mốc neo cũng làm tròn theo khung,
     nên khi phía trước dời thời gian thì mọi khoảng cách phía sau giữ nguyên tính theo khung: cache cảnh, duyệt ảnh ghép
@@ -409,7 +416,7 @@ def main():
         if label:
             out['label'] = label
         # ngữ cảnh cho người soi hình: lời đang đọc và năm của sự kiện
-        line = ' '.join(w['w'] for sg in tl['segs'].values() for w in sg['words'] if st <= w['s'] < en)
+        line = words_in(tl, st, en)
         ot = [f"[TIẾNG GỐC {k}: {o['sub']} ({o.get('who', '')})]" for k, o in tl['otons'].items() if st - 0.5 <= o['start'] < en]
         out['_line'] = (' '.join(ot) + ' ' + line).strip()[:400]
         out['_year'] = s.get('year', plan.get('year'))

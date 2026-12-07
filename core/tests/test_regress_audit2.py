@@ -52,6 +52,13 @@ def main():
 
 
 def run(scr):
+    # chạy thử E990: mốc từ làm tròn ms (31.833) < mốc cảnh 31.833333 → chữ đầu cảnh sau lọt vào lời cảnh trước trên ảnh ghép
+    import timeline as TLM  # noqa: PLC0415
+    tl = {'segs': {'a': {'words': [{'w': 'geben.', 's': 29.72}]}, 'b': {'words': [{'w': 'Steve', 's': 31.833}, {'w': 'Bales', 's': 32.373}]}}}
+    case('ảnh ghép: lời cảnh trước không lấn chữ đầu của cảnh sau (mốc làm tròn ms)',
+         TLM.words_in(tl, 26.333, 31.833333) == 'geben.' and TLM.words_in(tl, 31.833333, 40.0) == 'Steve Bales',
+         TLM.words_in(tl, 26.333, 31.833333) + ' | ' + TLM.words_in(tl, 31.833333, 40.0))
+
     # sổ lỗi 5: ảnh ghép lấy khung hai phía mỗi điểm cắt (khung sát đầu và sát cuối mỗi cảnh)
     for d, n in ((4.0, 3), (12.0, 4), (1.2, 3)):
         t = CS.frame_times(d, n)
