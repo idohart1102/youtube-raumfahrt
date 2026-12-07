@@ -6,6 +6,7 @@ Dựng tập giả trong thư mục tạm (rz.ROOT đổi sang đó), không đ�
 import argparse
 import json
 import shutil
+import os
 import sys
 import tempfile
 from pathlib import Path
@@ -171,6 +172,22 @@ def run(scr):
     case('E990 bản lược: signoff gọi vi_stale, gemini_run ghi de_sha',
          'rz.vi_stale(ep)' in (HERE.parent / 'scripts' / 'status.py').read_text(encoding='utf-8')
          and "'de_sha'" in (HERE.parent / 'scripts' / 'gemini_run.py').read_text(encoding='utf-8'))
+
+    # chạy thử E990: kill gemini_run/facts_xcheck thì agy/codex con không được mồ côi (đốt hạn mức, ghi phiếu bản cũ)
+    import subprocess as sp
+    import time as _t
+    tag = f'rz-orphan-{os.getpid()}'
+    kid = ('import sys, subprocess; sys.path.insert(0, sys.argv[1]); import rz; '
+           'subprocess.run([sys.executable, "-c", "import time; time.sleep(37)", sys.argv[2]])')
+    pr = sp.Popen([sys.executable, '-c', kid, str(HERE.parent / 'scripts'), tag])
+    _t.sleep(1.5)
+    pr.terminate()
+    pr.wait(timeout=10)
+    _t.sleep(0.3)
+    left = sp.run(['pgrep', '-f', tag], capture_output=True, text=True).stdout.strip()
+    if left:
+        sp.run(['pkill', '-f', tag])
+    case('E990 SIGTERM tiến trình Python nhập rz → tiến trình con bị kill theo (không mồ côi)', not left, left)
 
     # sổ lỗi 59: ngoại lệ do MrBeast quyết ghi đúng người quyết và chép nguyên kết luận cổng
     (ep / 'qa').mkdir(exist_ok=True)

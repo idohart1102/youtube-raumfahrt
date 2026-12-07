@@ -269,6 +269,20 @@ BY_SEP = 'sep (chủ kênh)'  # ngoại lệ cổng Neon High chỉ bằng quy�
 BY_MRBEAST = 'mrbeast (thay Sếp)'  # MrBeast quyết thay Sếp (quyền giao 2026-12-05); sổ ghi đúng người quyết (sổ lỗi 59)
 
 
+def _term_to_exit():
+    """Chạy thử E990 (audit trước E006): kill tiến trình Python đang chờ agy/codex thì tiến trình con mồ côi vẫn chạy, đốt hạn mức
+    và có thể ghi phiếu của bản cũ. Đổi SIGTERM thành SystemExit: subprocess.run bắt ngoại lệ, kill tiến trình con rồi mới thoát."""
+    import signal  # noqa: PLC0415
+    import threading  # noqa: PLC0415
+    if threading.current_thread() is not threading.main_thread():
+        return
+    try:
+        if signal.getsignal(signal.SIGTERM) in (signal.SIG_DFL, None):
+            signal.signal(signal.SIGTERM, lambda n, f: sys.exit(128 + n))
+    except (ValueError, OSError):
+        pass
+
+
 def vi_stale(ep: Path) -> str | None:
     """Bản lược script.vi.md tóm bản script.de.md khác bản hiện tại (chạy thử E990, audit trước E006): Sếp đọc bản lược cũ.
     Không chặn (luật: bản lược không chặn tiến độ); signoff và deliver in CẢNH BÁO, điều phối chạy lại gemini_run.py --role script-vi."""
@@ -861,3 +875,6 @@ def render_concurrency() -> int | None:
     h = dt.datetime.now().hour
     a, b = k.get('night_hours', [0, 7])
     return k.get('night') if a <= h < b else k.get('day')
+
+
+_term_to_exit()  # mọi script nhập rz: kill (SIGTERM) thì dọn tiến trình con agy/codex/ffmpeg trước khi thoát
