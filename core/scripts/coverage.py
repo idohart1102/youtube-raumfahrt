@@ -268,9 +268,13 @@ def frames_strip(ep, foot, ref, out):
     return True
 
 
+# A11 (tổng kết E001-E005): loại lỗi từng dòng, để đếm lỗi bảng phủ theo nhóm qua các tập (sai người, sai thời đại...)
+ERROR_TYPES = ['-', 'sai người', 'sai sứ mệnh/vật', 'sai thời đại/vật hiện đại', 'đứng thay bị gán ngày/nơi', 'thiếu chính nơi/người có tên',
+               'khác cảnh lời kể', 'khác']
 SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['rows'], 'properties': {'rows': {'type': 'array', 'items': {
-    'type': 'object', 'additionalProperties': False, 'required': ['img', 'verdict', 'note'],
-    'properties': {'img': {'type': 'integer'}, 'verdict': {'type': 'string', 'enum': ['ĐÚNG', 'ĐỨNG THAY', 'SAI']}, 'note': {'type': 'string'}}}}}}
+    'type': 'object', 'additionalProperties': False, 'required': ['img', 'verdict', 'error_type', 'note'],
+    'properties': {'img': {'type': 'integer'}, 'verdict': {'type': 'string', 'enum': ['ĐÚNG', 'ĐỨNG THAY', 'SAI']},
+                   'error_type': {'type': 'string', 'enum': ERROR_TYPES}, 'note': {'type': 'string'}}}}}}
 
 
 def review(ep, ss, rows, full=False):
@@ -292,7 +296,8 @@ def review(ep, ss, rows, full=False):
             key = f"{i}|{ref['raw']}|{r['kind']}|{rz.sha(text)}"
             if key in cache:
                 c = cache[key]
-                results.append({'seg': i, 'ref': ref['raw'], 'decl': r['kind'], 'verdict': c['verdict'], 'note': '(giữ từ lượt trước) ' + c['note']})
+                results.append({'seg': i, 'ref': ref['raw'], 'decl': r['kind'], 'verdict': c['verdict'], 'etype': c.get('etype', '-'),
+                                'note': '(giữ từ lượt trước) ' + c['note']})
                 continue
             p = run / f'{i}_{k}.jpg'
             if frames_strip(ep, foot, ref, p):
@@ -317,6 +322,9 @@ def review(ep, ss, rows, full=False):
                   'dễ nhận ra, sai thời đại, có vật hiện đại, hoặc hình đứng thay mà lời gán ngày/giờ cụ thể cho chính hình đó.\n'
                   '- Luồng v3: nếu lời có câu KHẲNG ĐỊNH một sự việc cụ thể xảy ra ở nơi/người có TÊN RIÊNG (vd "300 đèn đường ở Honolulu '
                   'tắt", "Liên Xô thử trên Kazakhstan") mà hình chỉ là đứng thay (không phải chính nơi/người đó) thì phán SAI.\n'
+                  'error_type: ĐÚNG ghi "-"; ĐỨNG THAY/SAI chọn đúng một loại: sai người (người trong hình không phải người lời nhắc), '
+                  'sai sứ mệnh/vật, sai thời đại/vật hiện đại, đứng thay bị gán ngày/nơi, thiếu chính nơi/người có tên, '
+                  'khác cảnh lời kể (đúng sứ mệnh nhưng khác việc đang kể), khác.\n'
                   'Ghi chú một câu tiếng Việt. Không đoán điều không thấy.\n\n' + desc)
         res = gpt_review.codex(prompt, [x[4] for x in page], SCHEMA).get('rows', [])
         gpt_review.jlog(ep, {'mode': 'coverage', 'n': len(page)})
@@ -324,14 +332,19 @@ def review(ep, ss, rows, full=False):
             k = int(r.get('img', 0)) - 1
             if 0 <= k < len(page):
                 i, text, decl, ref, _ = page[k]
-                results.append({'seg': i, 'ref': ref['raw'], 'decl': decl['kind'], 'verdict': r['verdict'], 'note': r['note']})
-                cache[f"{i}|{ref['raw']}|{decl['kind']}|{rz.sha(text)}"] = {'verdict': r['verdict'], 'note': r['note']}
+                et = r.get('error_type', '-') if r['verdict'] != 'ĐÚNG' else '-'
+                results.append({'seg': i, 'ref': ref['raw'], 'decl': decl['kind'], 'verdict': r['verdict'], 'etype': et, 'note': r['note']})
+                cache[f"{i}|{ref['raw']}|{decl['kind']}|{rz.sha(text)}"] = {'verdict': r['verdict'], 'etype': et, 'note': r['note']}
     rz.save_json(cache_p, cache)
     bad = [r for r in results if r['verdict'] == 'SAI']
     out = ep / 'qa' / 'coverage_review.md'
     miss = len(items) - (len(results) - kept)
-    out.write_text('# GPT 6.2 sol soi bảng phủ tư liệu\n\n| Đoạn | Mốc | Người lập khai | Kết luận | Ghi chú |\n|---|---|---|---|---|\n'
-                   + ''.join(f"| {r['seg']} | {r['ref']} | {r['decl']} | {r['verdict']} | {r['note']} |\n" for r in results)
+    from collections import Counter  # noqa: PLC0415
+    by = Counter(r.get('etype', '-') for r in results if r['verdict'] != 'ĐÚNG')
+    out.write_text('# GPT 6.2 sol soi bảng phủ tư liệu\n\n'
+                   + (('Loại lỗi (ĐỨNG THAY + SAI): ' + ', '.join(f'{k} {n}' for k, n in by.most_common()) + '\n\n') if by else '')
+                   + '| Đoạn | Mốc | Người lập khai | Kết luận | Loại lỗi | Ghi chú |\n|---|---|---|---|---|---|\n'
+                   + ''.join(f"| {r['seg']} | {r['ref']} | {r['decl']} | {r['verdict']} | {r.get('etype', '-')} | {r['note']} |\n" for r in results)
                    + (f'\n{miss} mốc không có kết quả (chấm lại sau khi sửa bảng).\n' if miss else ''), encoding='utf-8')
     ok = not bad and results and not miss
     rz.gate_log(ep, 'coverage', 'ĐẠT' if ok else 'KHÔNG ĐẠT', rz.CFG['models']['gpt_review'], out,

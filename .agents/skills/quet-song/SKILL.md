@@ -23,9 +23,10 @@ Luật: `docs/topic-compass.md` (đọc trước, toàn bộ). Mỗi lượt ghi
    - **Hết credit**: báo MrBeast nạp thêm (2026-12-05). Không tự bỏ qua, không thay bằng nguồn khác khi MrBeast chưa trả lời.
 3. **Lọc và xếp hạng (Opus)**:
    - Lọc theo la bàn Bước 3-4: lời hứa của kênh, kho tư liệu đủ khoảng 75% tư liệu thật, 5-8 cảnh then chốt có nguồn hình, trùng kho, đề Sternenakte đã làm, góc mới.
+   - **Bảng cảnh then chốt đo bằng khung (bắt buộc mọi đề trong lô; A1 tổng kết E001-E005, la bàn Bước 3 điểm 2)**: với mỗi đề, người chạy máy tìm nguồn và trích khung thật (`ffmpeg` 3 khung/mốc, hoặc ảnh gốc), lập bảng 5-8 câu then chốt của chuyện × hình đúng nghĩa: câu, nguồn (khóa/URL), giấy phép, đoạn giây dùng được, khung đã xem (đúng người/vật/năm?), và dòng **"sàn ước (thô)"** = phần câu then chốt có hình thật đúng nghĩa. Ghi vào `research/song/<ngày>-bang-canh-<slug>.md`. **Đề không có bảng không vào phiếu trình**; đề có hơn 2 câu then chốt không có hình ghi cách kể bằng minh họa; sàn ước thô dưới 75% thì ghi rõ trong rủi ro (quyết định cho đề loại này là việc B, chờ Sếp). Đây là ước thô, không thay bảng phủ theo câu ở bước kịch bản.
    - Viết 3-5 đề theo mẫu ở la bàn Bước 5. Mỗi đề gồm:
      - Điểm, sóng đang bám và tuổi sóng, số vidIQ.
-     - Góc kể, nhóm độ dài, kho tư liệu dự kiến, rủi ro.
+     - Góc kể, nhóm độ dài, kho tư liệu dự kiến (link bảng cảnh then chốt, sàn ước thô), rủi ro.
      - **Kênh đích đề xuất** (bộ áo, `docs/bo-ao.md`).
    - Ghi nghĩa tiếng Việt cho mọi chữ tiếng Đức.
    - **Biến thể thumbnail dự kiến** (luồng v4, V5b): theo thứ tự đề trong phiếu (là thứ tự chốt tiêu đề), ghi biến thể A/B/C dự kiến cho từng đề, đề sau khác mọi biến thể đề trước sẽ trình (luật 3.4). Giữ nhịp lô hiện hành (2 lô/tuần, 5-6 đề); số đề mỗi lô để đủ 2 tập/ngày chờ Sếp quyết (kiến nghị K4 của `research/pipeline-v4-proposal.md`).

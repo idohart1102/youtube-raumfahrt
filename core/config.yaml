@@ -40,6 +40,7 @@ v4:
     ram_free_min_gb: 2.5      # RAM trống (gồm bộ nhớ lấy lại được) tối thiểu trước khi bắt đầu
     swap_max_gb: 4.0
     disk_free_min_gb: 20
+    disk_low_gb: 30          # A9: dưới mức này doctor.py và hàng đợi nặng tự chạy deliver.py --purge-due (không chặn; chặn cứng chờ B7)
     wait_max_min: 60          # chờ quá thì vẫn chạy, in cảnh báo (không treo tập)
     poll_s: 15
   render_concurrency:         # luồng Remotion; không vào mã băm cảnh. Máy 16 GB: 3 ban ngày; ban đêm 4 (RAM đã tính ở đề xuất mục 3.2)
@@ -307,3 +308,6 @@ cost_unit:   # giá đơn vị để status.py metrics quy ra tiền (USD). MrBe
   gpt_usd_per_record: 0.05      # ước tính: codex chạy theo gói thuê bao; quy đổi theo giá API tương đương cho một trang ảnh ghép
   image_usd: 0.10               # ước tính: 9router, model ảnh gpt-image; giá API công khai khoảng $0.04-0.17/ảnh tùy cỡ và chất lượng
   vidiq_usd_per_call: 0.10      # ước tính: vidIQ Max $49/tháng (vidiq.com/pricing); hạn mức credit mỗi gói không công bố rõ, chia theo số lượt chấm dự kiến
+
+carry:
+  auto_max_diff: 3.0   # A0 (tổng kết E001-E005): carry tự động sau upgrade-core khi khung khác bản đã chấm ≤ mức này (RGB trung bình ngoài ô logo; E002 đo tay ≤ 2,1)

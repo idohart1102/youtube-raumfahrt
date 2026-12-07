@@ -33,6 +33,7 @@ Tham số giống bảng `dat-tieu-de` mục 0 (`LANG`, `REGION`, `MIN_VIEWS`, `
 
 **Kiểm credit, chọn nhánh** (bước đầu của mọi lượt):
 1. `vidiq_balance`: đọc số credit còn.
+   **Cảnh báo sớm (A13, tổng kết E001-E005):** số dư **dưới 150 credit** thì báo MrBeast nạp thêm ngay trong báo cáo lượt này (một lượt tiêu đề + thumbnail của một tập tốn khoảng 60-100 credit), dù lượt này vẫn đủ để đi nhánh A.
 2. Ước credit (giá theo mô tả công cụ ngày 2026-12-06; kiểm lại nếu vidIQ đổi giá):
 
    | Lệnh | Credit/lệnh | Số lệnh một lượt |

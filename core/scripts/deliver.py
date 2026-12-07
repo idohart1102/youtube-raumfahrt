@@ -2,7 +2,7 @@
 
   .venv/bin/python core/scripts/deliver.py E001 [--dry-run]       # lên Drive, đối chiếu dung lượng, ghi docs/kho.md, hẹn xóa sau 12 giờ
   .venv/bin/python core/scripts/deliver.py --purge-due [--dry-run] # xóa media trên máy của các tập đã quá hạn giữ (Drive còn khớp)
-  .venv/bin/python core/scripts/deliver.py published E001 --channel Raumzeugen --date 2026-12-20   # Sếp đăng xong: chuyển thư mục, ghi sổ
+  .venv/bin/python core/scripts/deliver.py published E001 --channel Raumzeugen --date 2026-12-20 --video-id <11 ký tự>   # Sếp đăng xong: chuyển thư mục, ghi sổ
   .venv/bin/python core/scripts/deliver.py restore E001        # lấy lại nguyên liệu từ Drive + tải lại tư liệu (sửa sau khi đã dọn máy)
   .venv/bin/python core/scripts/deliver.py thumb E006 [--dry-run]   # giao thumbnail còn treo (vào kho khi chưa có điểm vidIQ)
   .venv/bin/python core/scripts/deliver.py dich E006 [--dry-run]    # đưa/cập nhật riêng bản dịch tiếng Việt cho tập đã vào kho
@@ -194,6 +194,8 @@ def deliver(a):
     bad_vi = ban_dich.problems(ep)
     if bad_vi:
         sys.exit('chưa đủ kho, bản dịch tiếng Việt: ' + '; '.join(bad_vi))
+    if rz.ep_num(ep) >= 6 and not (rz.status(ep).get('metrics') or {}).get('steps'):  # A6 tổng kết E001-E005: số đo tập là đầu vào tổng kết
+        sys.exit('chưa đủ kho: thiếu số đo tập (status.yaml metrics). Chạy status.py metrics <mã> --save rồi giao lại')
     sig_pending = (rz.load_json(ep / 'qa' / 'signoff.json') or {}).get('vidiq_pending')
     code, title = rz.code_of(ep), title_of(ep)
     dest = f"{D['remote']}:{D['kho']}/{code} - {title}"
@@ -378,9 +380,9 @@ def published(a):
         r = subprocess.run(['rclone', 'moveto', src, dest], capture_output=True, text=True)
         if r.returncode != 0:
             sys.exit(f'rclone lỗi: {r.stderr[-300:]}')
-    rz.set_status(ep, channel=a.channel, published=a.date, drive_link=dest, step='da-dang')
-    kho_update(rz.code_of(ep), **{'Trạng thái': f'đã đăng: {a.channel}, {a.date}', 'Link Drive': dest})
-    rz.log(ep, f'Sếp đăng trên {a.channel} ngày {a.date}; Drive chuyển sang {dest}')
+    rz.set_status(ep, channel=a.channel, published=a.date, video_id=a.video_id, drive_link=dest, step='da-dang')
+    kho_update(rz.code_of(ep), **{'Trạng thái': f'đã đăng: {a.channel}, {a.date}, videoId {a.video_id}', 'Link Drive': dest})
+    rz.log(ep, f'Sếp đăng trên {a.channel} ngày {a.date} (videoId {a.video_id}); Drive chuyển sang {dest}')
     print('đã ghi đăng:', dest)
 
 
@@ -391,6 +393,7 @@ def main():
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--channel', default='')
     ap.add_argument('--date', default='')
+    ap.add_argument('--video-id', default='', help='published: mã video YouTube 11 ký tự (dang-tai đọc số liệu ngày 7/28 theo mã này)')
     a = ap.parse_args()
     if a.purge_due:
         return purge(a)
@@ -404,8 +407,8 @@ def main():
         a.episode = a.args[1]
         return deliver_dich(a)
     if a.args[:1] == ['published']:
-        if not (len(a.args) == 2 and a.channel and a.date):
-            sys.exit('published <mã> --channel <kênh> --date <YYYY-MM-DD>')
+        if not (len(a.args) == 2 and a.channel and a.date and re.fullmatch(r'[A-Za-z0-9_-]{11}', a.video_id)):
+            sys.exit('published <mã> --channel <kênh> --date <YYYY-MM-DD> --video-id <mã YouTube 11 ký tự>')
         a.episode = a.args[1]
         return published(a)
     if len(a.args) != 1:

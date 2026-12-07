@@ -100,7 +100,7 @@ def board() -> list[dict]:
                 continue
             code = st_p.parent.name[:4]
             row = {'ma': code, 'buoc': step_of(st_p.parent, st), 'can_sep': bool(st.get('can_sep')), 'core_ver': st.get('core_ver', ''),
-                   'purge_at': st.get('purge_at', ''), 'updated': str(st.get('updated', '')), 'worktree': wt.name}
+                   'purge_at': '' if st.get('purged') else st.get('purge_at', ''), 'updated': str(st.get('updated', '')), 'worktree': wt.name}
             if code not in best or row['updated'] > best[code]['updated']:
                 best[code] = row
     return [best[k] for k in sorted(best)]
@@ -137,15 +137,47 @@ def role_misses() -> list[str]:
     return miss
 
 
+def auto_purge(ms: dict | None = None, dry: bool = False) -> list[str]:
+    """A9 (tổng kết E001-E005): ổ trống dưới v4.heavy.disk_low_gb (30) thì tự chạy deliver.py --purge-due ở mọi worktree có tập
+    đến hạn xóa media (đã giao kho quá 12 giờ, Drive còn video). Chỉ dọn theo luật 12 giờ đã có, không xóa sớm hơn, không chặn
+    việc (chặn cứng dưới 20 GB chờ quyết định B7). Trả các dòng đã làm."""
+    k = (rz.CFG.get('v4') or {}).get('heavy') or {}
+    ms = ms or rz.machine_state()
+    low = k.get('disk_low_gb', 30)
+    if ms['disk_free_gb'] >= low:
+        return []
+    today = dt.datetime.now().isoformat(timespec='minutes')
+    done = []
+    for wt in {r['worktree']: r for r in board() if r['purge_at'] and str(r['purge_at']) <= today}:
+        root = next((w for w in worktrees() if w.name == wt), None)
+        py = root / '.venv' / 'bin' / 'python' if root else None
+        if not py or not py.exists():
+            done.append(f'{wt}: bỏ qua, thiếu .venv')
+            continue
+        cmd = [str(py), str(root / 'core' / 'scripts' / 'deliver.py'), '--purge-due'] + (['--dry-run'] if dry else [])
+        r = subprocess.run(cmd, cwd=root, capture_output=True, text=True, timeout=1800)
+        done.append(f'{wt}: deliver.py --purge-due{" --dry-run" if dry else ""} → ' + (r.stdout.strip().replace(chr(10), '; ') or r.stderr[-200:]))
+    if done:
+        print(f'ổ trống {ms["disk_free_gb"]} GB < {low} GB: tự dọn media đến hạn')
+        for d in done:
+            print('  ' + d)
+    return done
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--strict', action='store_true')
     ap.add_argument('--no-board', action='store_true')
+    ap.add_argument('--no-purge', action='store_true', help='ổ thấp: chỉ chạy thử --purge-due, không xóa')
     a = ap.parse_args()
     ms = rz.machine_state()
     why = rz.heavy_ready(ms)
     print('== Máy')
     print(f"RAM trống {ms['ram_free_gb']} GB, swap {ms['swap_used_gb']} GB, ổ trống {ms['disk_free_gb']} GB; tiến trình {procs()}")
+    low = ((rz.CFG.get('v4') or {}).get('heavy') or {}).get('disk_low_gb', 30)
+    if ms['disk_free_gb'] < low:
+        print(f'CẢNH BÁO ổ trống {ms["disk_free_gb"]} GB < {low} GB (A9): dọn media đến hạn' + (' (chạy thử)' if a.no_purge else ''))
+        auto_purge(ms, dry=a.no_purge)
     print(f"hàng đợi nặng: {rz.heavy_holder() or 'trống'}; việc nặng mới: {'CHỜ (' + why + ')' if why else 'chạy được'}")
     if not a.no_board:
         print('\n== Bảng làn tập (mọi worktree)')

@@ -11,7 +11,7 @@ Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` m�
 - Gđ2 (thumbnail + metadata): Opus Medium (gói `--session thumbnail`) ra 2 hướng cụ thể và viết metadata; người chạy máy thumbnail Neon Low → Sonnet (`runner.py cmd thumbnail`) dựng `render_thumb.py`, tờ kiểm, vòng máy; chấm Carbon Medium, GPT, vidIQ (Sonnet). Metadata: `meta_check.py`, chấm Neon Medium `qc-package`.
 
 
-Luật gốc nằm ở `docs/title-thumbnail-rules.md` (bản v5.4; Sếp duyệt 2026-12-05; v5.0 Sếp chốt 2026-12-06: 2 phương án thumbnail; v5.4 Sếp chốt 2026-12-06: không chờ Sếp chọn, giao kho cả 2, Sếp chọn khi đăng). Đọc file đó trước khi làm. Skill này chỉ là quy trình. Nếu skill mâu thuẫn với file luật thì **file luật thắng**. Đổi file luật phải hỏi MrBeast (người điều phối, quyết thay Sếp từ 2026-12-05).
+Luật gốc nằm ở `docs/title-thumbnail-rules.md` (bản v5.5; Sếp duyệt 2026-12-05; v5.5 MrBeast chốt 2026-12-07: nhịp sửa thumbnail sau đăng ≥ 48 giờ, tối đa 2 vòng; v5.0 Sếp chốt 2026-12-06: 2 phương án thumbnail; v5.4 Sếp chốt 2026-12-06: không chờ Sếp chọn, giao kho cả 2, Sếp chọn khi đăng). Đọc file đó trước khi làm. Skill này chỉ là quy trình. Nếu skill mâu thuẫn với file luật thì **file luật thắng**. Đổi file luật phải hỏi MrBeast (người điều phối, quyết thay Sếp từ 2026-12-05).
 
 Khuôn tiêu đề K1-K10 là khuôn trong file luật, khác với kiểu cấu trúc kịch bản K1-K4 ở `docs/craft-playbook.md` A.6. Khi ghi sổ, viết rõ "khuôn tiêu đề K…".
 
@@ -68,12 +68,13 @@ Từ E006 (E004, E005 đã làm sớm): dựng thật 2 phương án theo skill 
 4. **Ghi sổ** `research/so-dong-goi.md`: mã tập, bộ áo (kênh), khuôn tiêu đề, bố cục, có dấu "|" hay không, tiêu đề, ngày đăng (ghi lúc đăng).
 
 ## Giai đoạn 3: sau khi đăng (sửa)
-1. Sau 48 giờ, đọc CTR (tỉ lệ bấm) và số lượt hiển thị. Ngưỡng đổi ở mục 2.3 của file luật:
+1. Sau ít nhất 48 giờ đăng, đọc CTR (tỉ lệ bấm) và số lượt hiển thị. Ngưỡng đổi ở mục 2.3 của file luật:
    - 10 tập đầu: dưới 4% và đã có trên 1.000 lượt hiển thị.
    - Từ tập 11: thấp hơn trung vị CTR của 10 tập gần nhất từ 30% trở lên.
 2. Nếu chạm ngưỡng thì sửa theo mục 2.4:
    - Nếu Test & Compare đang chạy thì dừng thử trước.
    - Mỗi lần chỉ đổi một thứ, ưu tiên tiêu đề dự phòng trong phiếu (top 3 của `dat-tieu-de`) hoặc thumbnail dự phòng (dựng lại phương án 2 theo ý ghi trong phiếu `thumb-phieu.md`, vì file đã bị dọn); cần mới thì chạy lại skill tương ứng (thumbnail mới vẫn qua bước đối chiếu nguyên tắc kênh). **Thumbnail thay sau đăng cũng do Sếp chọn**: đưa 2 phương án như `tao-thumbnail` mục 6, Sếp chọn trước khi đổi trên YouTube.
+   - **Thumbnail: tối đa 2 vòng làm lại mỗi lần sửa** (file luật mục 2.4 điểm 7, v5.5 MrBeast chốt 2026-12-07): hết 2 vòng chưa có phương án ≥ 80 thì dừng, báo MrBeast; vòng 3 chỉ khi MrBeast duyệt, ghi `log.md`.
 3. Chờ 72 giờ, so view mỗi giờ trước và sau khi đổi. Ghi kết quả vào sổ (cột "Sửa sau đăng").
 4. Sau 10 tập, tổng hợp sổ thành báo cáo ngắn: các luật v4.5 đứng vững hay cần sửa. Luật nào cần sửa thì đề xuất MrBeast.
 

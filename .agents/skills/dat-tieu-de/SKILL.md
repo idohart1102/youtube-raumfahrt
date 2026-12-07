@@ -29,6 +29,7 @@ Vai: **Sonnet** chạy lệnh vidIQ (vidIQ chỉ nối vào Claude), **Opus** l�
 
 **Kiểm credit, chọn nhánh** (bước đầu tiên của mọi lượt):
 1. `vidiq_balance`: đọc số credit còn.
+   **Cảnh báo sớm (A13, tổng kết E001-E005):** số dư **dưới 150 credit** thì báo MrBeast nạp thêm ngay trong báo cáo lượt này (một lượt tiêu đề + thumbnail của một tập tốn khoảng 60-100 credit), dù lượt này vẫn đủ để đi nhánh A.
 2. Ước credit cần: mỗi lệnh `vidiq_outliers` / `vidiq_youtube_search` / `vidiq_score_title` khoảng **5 credit**; một lượt đầy đủ khoảng **12 lệnh ≈ 60 credit** (4 outliers + 1-2 search + 6-8 score_title; thêm vòng chấm lại thì cộng). Phiếu đề theo lô nhiều đề thì nhân theo số đề.
 3. Đủ credit → **nhánh A**. Thiếu → **nhánh B**, và báo MrBeast nạp thêm.
 4. Ghi vào phiếu đề: số credit lúc kiểm, số ước, **nhánh đã đi** (A/B).

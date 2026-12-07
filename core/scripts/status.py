@@ -452,6 +452,31 @@ def cmd_vidiq(a):
         print(f'đổi tên: {o} → {n}')
 
 
+def unflag_events(ep) -> list[str]:
+    """Giờ các lần gỡ cờ dừng (log.md) và ngoại lệ Sếp/MrBeast (sổ cổng), theo thời gian."""
+    logt = (ep / 'log.md').read_text(encoding='utf-8') if (ep / 'log.md').exists() else ''
+    ts = re.findall(r'^- ([\dT:-]+) gỡ cờ dừng', logt, re.M)
+    ts += [g['ts'] for g in rz.gates(ep) if g['gate'].startswith('override:') and g.get('by') in (rz.BY_SEP, rz.BY_MRBEAST)]
+    return sorted(ts)
+
+
+def cause_review_after_cap(ep, cap) -> bool:
+    """A15: có dòng 'rà nguyên nhân cả tập' ghi sau lần gỡ cờ/ngoại lệ thứ <cap> (lúc tập chạm trần)."""
+    ev = unflag_events(ep)
+    if len(ev) < cap:
+        return True
+    logt = (ep / 'log.md').read_text(encoding='utf-8') if (ep / 'log.md').exists() else ''
+    return any(t >= ev[cap - 1][:19] for t in re.findall(r'^- ([\dT:-]+) rà nguyên nhân cả tập:', logt, re.M))
+
+
+def cmd_ra_nguyen_nhan(a):
+    ep = rz.episode_dir(a.episode)
+    if len(a.text) < 80:
+        sys.exit('--text quá ngắn: ghi nhóm lỗi lặp lại, nguyên nhân gốc và cách chặn cho phần còn lại của tập (≥ 80 ký tự)')
+    rz.log(ep, f'rà nguyên nhân cả tập: {a.text}')
+    print('đã ghi log.md; gỡ cờ tiếp bằng status.py resume (lý do "MrBeast quyết ...")')
+
+
 def unflag_count(ep):
     """Số lần gỡ cờ dừng và ngoại lệ cổng Neon cả tập (luồng v3: trần cứng cả tập, MrBeast chốt 2026-12-06)."""
     logt = (ep / 'log.md').read_text(encoding='utf-8') if (ep / 'log.md').exists() else ''
@@ -466,10 +491,28 @@ def cmd_upgrade_core(a):
     ep = rz.episode_dir(a.episode)
     if 'MrBeast quyết' not in a.reason:
         sys.exit('upgrade-core cần lý do ghi "MrBeast quyết <ngày>: ..."')
+    # A4 (tổng kết E001-E005): phân loại lần nâng; "cai-tien" (không phải luật Sếp, không phải lỗi chặn) chỉ trước bước 4b
+    # (chưa có edl.json), vì sau đó mỗi lần nâng có thể kéo theo render lại và chấm lại chương (V14 mục 11)
+    if a.kind == 'cai-tien' and (ep / 'edl.json').exists():
+        sys.exit('upgrade-core --kind cai-tien bị từ chối: tập đã qua bước 4b (có edl.json). Cải tiến chờ tập sau; '
+                 'luật Sếp chốt dùng --kind sep, lỗi máy chặn tập dùng --kind chan')
     old, new = rz.status(ep).get('core_ver'), rz.core_ver()
+    after_render = (ep / 'build' / 'episode.json').exists()
     rz.set_status(ep, core_ver=new)
-    rz.log(ep, f'upgrade-core {old} → {new}: {a.reason}')
+    rz.log(ep, f'upgrade-core [{a.kind}{", sau render" if after_render else ""}] {old} → {new}: {a.reason}')
+    import json  # noqa: PLC0415
+    (ep / 'qa').mkdir(exist_ok=True)
+    with (ep / 'qa' / 'upgrade_core.jsonl').open('a', encoding='utf-8') as f:
+        f.write(json.dumps({'ts': rz.now(), 'kind': a.kind, 'from': old, 'to': new, 'after_render': after_render,
+                            'reason': a.reason}, ensure_ascii=False) + '\n')
     print(f'core_ver {old} → {new}')
+    r = sigs.auto_carry_scan(ep, a.reason)  # A0: chương chỉ đổi mã bộ mẫu thì chờ carry tự động sau render, khỏi chấm lại
+    if r['ready']:
+        print('chương chỉ đổi mã bộ mẫu (render lại là máy tự đo khung và carry): ' + ', '.join(f'{c} ({k})' for c, k in r['ready'].items()))
+    if r['recheck']:
+        print('chương đổi nội dung, phải chấm lại: ' + ', '.join(r['recheck']))
+    if r['ready'] or r['recheck']:
+        rz.log(ep, f'upgrade-core: chờ carry tự động {", ".join(r["ready"]) or "-"}; chấm lại {", ".join(r["recheck"]) or "-"}')
 
 
 def cmd_phan_vai(a):
@@ -648,6 +691,12 @@ def metrics(ep):
     out['tien_usd'] = {k: (round(p * n, 2) if p is not None else None) for k, (p, n) in parts.items()}
     known = [v for v in out['tien_usd'].values() if v is not None]
     out['tien_usd']['tong_da_biet_gia'] = round(sum(known), 2) if known else None
+    up = ep / 'qa' / 'upgrade_core.jsonl'  # A4: số lần nâng core theo loại, tách trước/sau lần render đầu
+    if up.exists():
+        U = [json.loads(l) for l in up.read_text(encoding='utf-8').splitlines() if l.strip()]
+        out['nang_core'] = {k: {'truoc_render': sum(1 for u in U if u['kind'] == k and not u.get('after_render')),
+                                'sau_render': sum(1 for u in U if u['kind'] == k and u.get('after_render'))}
+                            for k in ('sep', 'chan', 'cai-tien') if any(u['kind'] == k for u in U)}
     if opened:
         out['token_claude'] = claude_tokens(opened, done or (_ts(G[-1]['ts']) if G else opened))
     return out
@@ -735,6 +784,10 @@ def cmd_resume(a):
         if n >= cap and 'MrBeast quyết' not in a.reason:
             sys.exit(f'tập đã gỡ cờ/ngoại lệ {n} lần, trần cả tập {cap} ("tập có vấn đề"): chỉ MrBeast gỡ tiếp, lý do ghi '
                      '"MrBeast quyết <ngày>: ...", và ghi một dòng sổ lỗi cho nguyên nhân')
+        if n >= cap and rz.ep_num(ep) >= 6 and not cause_review_after_cap(ep, cap):
+            sys.exit(f'tập đã gỡ cờ/ngoại lệ {n} lần (trần {cap}): từ lần thứ {cap + 1} phải rà nguyên nhân CẢ TẬP trước '
+                     '(A15 tổng kết E001-E005): status.py ra-nguyen-nhan <mã> --text "<nhóm lỗi lặp lại, nguyên nhân gốc, cách chặn '
+                     'cho phần còn lại của tập>"')
     if g:
         bonus[g] = int(bonus.get(g, 0)) + 1  # cho chạy tiếp: thêm 1 lượt chấm cho cổng đó
     rz.set_status(ep, can_sep=False, can_sep_reason='', cap_bonus=bonus)
@@ -775,8 +828,13 @@ def main():
     p.add_argument('--from-sig', default='', help='chữ ký đã chấm ĐẠT (mặc định: bản ĐẠT gần nhất)')
     p.add_argument('--by', choices=['sep', 'mrbeast'], default='mrbeast')
     p.add_argument('--reason', required=True)
+    p = sub.add_parser('ra-nguyen-nhan', help='A15: rà nguyên nhân cả tập khi đã chạm trần gỡ cờ (bắt buộc từ lần gỡ thứ 7, E006+)')
+    p.add_argument('episode')
+    p.add_argument('--text', required=True)
     p = sub.add_parser('upgrade-core')
     p.add_argument('episode')
+    p.add_argument('--kind', required=True, choices=['sep', 'chan', 'cai-tien'],
+                   help='sep = luật Sếp chốt; chan = lỗi máy chặn tập; cai-tien = cải tiến khác (bị từ chối khi tập đã qua 4b)')
     p.add_argument('--reason', required=True)
     p = sub.add_parser('phan-vai', help='bật phân vai v5 cho một tập số nhỏ (Sếp/MrBeast quyết)')
     p.add_argument('episode')

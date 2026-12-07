@@ -105,7 +105,7 @@
 ## Tài liệu
 - **Luật**:
   - `docs/channel-dna.md`: **hiến pháp kênh** (bản 5.5; 4.10 thêm logo R, 5.1 logo hiện liên tục, 5.3 logo 80% và nhãn kiểu phim tài liệu, 5.4 chú thích hình khó hiểu và vai trò người nói vô danh từ E003, 5.5 tư liệu thật tính cả ảnh chụp / trang tài liệu gốc có chuyển động camera). Căn cứ ở `research/niche-dna-2026-12-04/`.
-  - `docs/title-thumbnail-rules.md`: tiêu đề và thumbnail (v5.4, Sếp duyệt 2026-12-05; v4.6-v4.9 MrBeast chốt; v5.0 Sếp chốt 2026-12-06: 2 phương án thumbnail; v5.4 Sếp chốt 2026-12-06: giao kho cả 2, Sếp chọn khi đăng; v5.2 Sếp chốt 2026-12-06: phép thử 1 giây, chữ ≤ 6 từ, từ khóa chủ đề được trùng tiêu đề, bỏ ô ngày giờ Mono). Nghiên cứu: `research/thumbnail-ctr-proposal.md`. Dữ liệu ở `research/packaging-2026-12-04/`.
+  - `docs/title-thumbnail-rules.md`: tiêu đề và thumbnail (v5.5: sửa thumbnail sau đăng ≥ 48 giờ, tối đa 2 vòng, MrBeast chốt 2026-12-07; v5.4, Sếp duyệt 2026-12-05; v4.6-v4.9 MrBeast chốt; v5.0 Sếp chốt 2026-12-06: 2 phương án thumbnail; v5.4 Sếp chốt 2026-12-06: giao kho cả 2, Sếp chọn khi đăng; v5.2 Sếp chốt 2026-12-06: phép thử 1 giây, chữ ≤ 6 từ, từ khóa chủ đề được trùng tiêu đề, bỏ ô ngày giờ Mono). Nghiên cứu: `research/thumbnail-ctr-proposal.md`. Dữ liệu ở `research/packaging-2026-12-04/`.
   - `docs/card-rules.md`: thẻ trên hình.
 - **Tay nghề và hướng đề**:
   - `docs/craft-playbook.md`: sổ tay kịch bản, hình, âm thanh, đóng gói, vận hành, đo lường.

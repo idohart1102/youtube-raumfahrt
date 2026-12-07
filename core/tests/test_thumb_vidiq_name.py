@@ -48,7 +48,7 @@ def mk(code):
     ep = rz.EPISODES / f'{code}_test'
     for d in ('goi-dang/thumb', 'render', 'qa'):
         (ep / d).mkdir(parents=True, exist_ok=True)
-    rz.save_yaml(ep / 'status.yaml', {'step': '5', 'skin': 'raumzeugen', 'duration_s': 1400})
+    rz.save_yaml(ep / 'status.yaml', {'step': '5', 'skin': 'raumzeugen', 'duration_s': 1400, 'metrics': {'steps': {'thu': {'phut': 1}}}})
     for n, c in (('PA1-atombombe-400km.jpg', '#203040'), ('PA2-atombombe-strahlung.jpg', '#402030'), ('PA1-atombombe-400km-check.jpg', '#999999')):
         Image.new('RGB', (1280, 720), c).save(ep / 'goi-dang/thumb' / n)
     (ep / 'render/final.mp4').write_bytes(b'video')

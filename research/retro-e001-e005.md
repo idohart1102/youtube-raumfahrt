@@ -157,7 +157,7 @@ Trạng thái: **bản 3** (vòng sửa thứ 2, vòng cuối), sửa theo phi�
 | G17 | — | Chưa đo dao động người chấm | Còn hở |
 | G6 | `voice.py --audition`, cổng `lexicon`, `core/lexicon-heard.yaml` | Thử chữ gốc trước chưa thành máy | Chặn một phần |
 | G7 | `tao-thumbnail` (V6), V5, V5b; `dang-tai` (CTR ngày 7/28, 48 giờ) | Luật sau đăng có nhưng E002 không theo; chưa có bảng CTR so điểm | Còn hở |
-| G8 | `rz.review_lock` + `test_review_lock.py` (77); `prune.py` khớp đúng tên + `test_prune_exact.py` (87, main 4d5e22f); chạy thử trước `--apply` | Sao lưu giọng trước `--redo` (40) vẫn tay | Đã chặn |
+| G8 | `rz.review_lock` + `test_review_lock.py` (77); `prune.py` khớp đúng tên + `test_prune_exact.py` (87, main 4d5e22f); chạy thử trước `--apply` | Sao lưu giọng trước `--redo` (40) vẫn tay | Chặn một phần (Fable vòng 3) |
 | G9 | V15 `rz.HUB`; v5 `core/runner_perms.yaml`, `runner.py` | K5 chưa quyết; `doctor` báo "thiếu nối tắt: 0" trong khi worktree darter không có `.venv` | Chặn một phần |
 | G10 | `config v4.heavy.disk_free_min_gb: 20` (`rz.py` 778, đã chặn thật); `heavy.py`; `doctor.py`; `mix_audio.py` cắt theo mẫu; `deliver.py --purge-due` | Chờ 60 phút rồi vẫn chạy dưới ngưỡng; `--purge-due` chỉ xóa thứ đã tới hạn nên không cứu được lúc ổ đầy (E003 phải rút hạn tay) | Chặn một phần |
 | G11 | `status.py metrics` (có `token_claude`); `deliver.py published`; v5 mục 8 chỉ tiêu | Không bước nào buộc ghi; không đo người điều phối/người chạy máy Gemini, Codex | Chặn một phần |
@@ -187,6 +187,30 @@ Trạng thái: **bản 3** (vòng sửa thứ 2, vòng cuối), sửa theo phi�
 Luật nội dung lớn (sàn 75/75/70, logo 0,80, không nhãn AI, thumbnail v5.4) không lệch giữa AGENTS, hiến pháp, card-rules, title-thumbnail-rules và skill.
 
 ---
+
+### 3.3 Mức chặn sau khi áp nhóm A (2026-12-07, MrBeast duyệt; nhánh `idohart1102/raumfahrt-tong-ket-5`)
+Mức mới chỉ là mức của chốt chặn máy/luật; số đo thật đến từ E006 (cột cuối).
+
+| # | Đã áp (commit) | Mức sau áp | E006 đo gì |
+|---|---|---|---|
+| G1 | A2: luật soi hình mục 13 "Khớp lời" (sai người, trạng thái ngược, hình chung cho câu then chốt); bảng nhận diện người `qa/people_refs.jpg` từ ô `person:`; `frame_check` bắt khung chỉ còn nền > 2 s; `plan_lint` kiểm tiếng gốc bằng Whisper và cắt A-B-A cùng cảnh danh mục trong 120 s (lỗi từ E006) (4ef23cd) | Chặn một phần (nhóm sai thời đại/sai người cần nhận diện, cắt lệch nhịp vẫn chỉ người chấm chương thấy) | Tỉ lệ chương trượt lượt đầu (E005 11/11) và số dòng "hình không khớp lời" mỗi chương |
+| G2 | A1: bảng cảnh then chốt đo bằng khung thật, bắt buộc mọi đề trong lô, đề thiếu bảng không vào phiếu (`quet-song` bước 3, `topic-compass.md` Bước 3) | Chặn một phần (máy chưa kiểm phiếu; `floor_override` vẫn mở, việc B) | Sàn ước thô ở phiếu so sàn thật sau dựng |
+| G3/G15 | A0: `upgrade-core` dò chương chỉ đổi mã bộ mẫu, render lại là máy đo khung (ngưỡng 3,0) và carry; `gemini_run` từ chối chấm lại toàn chương bản đã ĐẠT; A4: `--kind sep\|chan\|cai-tien`, `cai-tien` bị từ chối sau 4b, metrics đếm theo loại trước/sau lần render đầu (bedbf64 + commit nhóm A) | Chặn một phần → gần đủ (luật Sếp đi ngoài nhịp là việc B2) | Số lần nâng sau render đầu theo loại; số chương carry tự động thay vì chấm lại |
+| G4 | A3: chạy khô v5 trên bản sao E003/E005, sửa 6 lỗi; test carry bỏ qua khi thiếu build; `render.plan_chunks` báo rõ khi thiếu `episode.json` (bedbf64) | Đã chặn (với dữ liệu cũ; script v5 vẫn chưa chạy trọn một tập thật) | Lỗi công cụ v5 lộ ra ở E006 |
+| G5 | A15: từ lần gỡ cờ thứ 7 phải `status.py ra-nguyen-nhan` (rà nguyên nhân cả tập) ghi sau lúc chạm trần, `resume` mới nhận (E006+) | Đã chặn | Số lần gỡ cờ cả tập |
+| G6 | A10: thử giọng tên Anh-Mỹ có bản Đức hóa kèm mẫu "chữ gốc" (e9031ed) | Chặn một phần (người nghe vẫn là Neon High) | Số lượt `voice --redo` vì phát âm tên |
+| G7 | A8: luật v5.5 mục 2.4 điểm 7 (sửa thumbnail sau đăng ≥ 48 giờ, tối đa 2 vòng, vòng 3 MrBeast duyệt), CTR ngày 7/28 cả 2 phương án (`dong-goi` gđ 3, `dang-tai`); A13 cảnh báo vidIQ < 150 | Chặn một phần (vẫn là luật cho người, máy không đếm vòng) | Bảng CTR so điểm vidIQ sau 5 tập |
+| G8 | Sao lưu giọng tự động trước `voice.py --redo` vào `build/voice_before_redo/<giờ>/` (e9031ed) | Đã chặn | — |
+| G10 | A9: ổ < 30 GB thì `doctor.py` và hàng đợi nặng tự chạy `deliver.py --purge-due` ở mọi worktree có tập đến hạn | Chặn một phần (chặn cứng < 20 GB và xóa sớm hơn 12 giờ chờ B7) | Số lần ổ dưới 30/20 GB |
+| G11 | A6: `deliver.py` chặn khi thiếu `status.yaml metrics` (E006+); `deliver.py published --video-id` bắt buộc | Chặn một phần (chưa đo người điều phối/người chạy máy theo model) | Đủ số đo mọi tập |
+| G12 | A5: sửa M1-M15 + 4 chỗ lệch Fable vòng 3; thêm mẫu luật cũ cho `doctor` (e9031ed) | Chặn một phần (mẫu chỉ bắt chỗ đã biết) | — |
+| G13 | A7: `ledger_main.py <mã> --push` đưa dòng sổ chung của tập lên main sau giao kho (`giao-kho` bước 6) | Đã chặn (khi bước 6 được chạy) | Sổ chung trên main đủ dòng E006 |
+| G16 | A11: `coverage.py --review` ghi cột "Loại lỗi" + dòng đếm theo loại | Chặn một phần | Phân bố loại lỗi bảng phủ |
+| G17 | A14: `gemini_run.py --measure` (chấm đủ bản, không ghi cổng, ghi `qa/judge_variance.jsonl`); kế hoạch đo ở `docs/pipeline.md` mục 12 điểm 10 | Còn hở (chưa có số) | Chênh điểm và lỗi nặng trùng/khác của 3-4 chương + 1 kịch bản chấm 2 lần cùng bản |
+| Nhóm "người chấm thiếu luật" (sổ lỗi 15, 44, 65, 69, 70, 84) | `gemini_run` dừng khi tờ luật hoặc mục `## …` của vai không có; `doctor` kiểm mục của mọi vai (115d3a6) | Đã chặn (thiếu file/mục); brief mơ hồ vẫn chỉ sửa theo từng ca | — |
+| Nhóm "lặp hình" (sổ lỗi 41, 45, 55, 64) | `plan_lint` 3c: cùng cảnh danh mục cắt 2 lần trong 120 s có cảnh khác xen giữa là lỗi từ E006 (E005 bắt 5 cặp dạng cảnh báo) (4ef23cd) | Chặn một phần (lặp khác nguồn cùng nội dung vẫn dựa vào người soi) | Số dòng "lặp hình" ở phiếu chương |
+
+Không áp (nhóm B, chờ Sếp): phần cứng, luật mới áp từ tập sau, đề có sàn ước < 75%, xóa media sớm hơn 12 giờ, lô đề, nhạc, quyền dùng chung; A9 chặn cứng dưới 20 GB chờ B7.
 
 ## 4. Đề xuất tối ưu
 Không hạ chất lượng; bỏ vòng sửa trước, token sau. Lợi ích ước cho tập chuẩn so với cách chạy E003-E005, ±30%; mọi số ghi "ước" phải đo lại ở E006-E008 (A6).

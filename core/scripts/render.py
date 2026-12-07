@@ -414,6 +414,9 @@ def main():
         if not a.draft:
             rz.save_json(out.with_suffix('.json'), {'sig': sigs.chapter_sig(ep, chid), 'ts': rz.now()})
         print(f'{out} ({t1 - t0:.1f} s, {len(cs)} cảnh)')
+        if not a.draft and chid in (rz.load_json(ep / sigs.CARRY_FILE, {}).get('auto_pending') or {}):  # A0: carry tự động sau nâng core
+            ok, why = sigs.auto_carry_finish(ep, chid)
+            print(f'  carry tự động {chid}: {"ĐẠT, không cần chấm lại" if ok else "không áp, chấm lại"} ({why})')
     rz.set_status(ep, step='4e-chuong')
     import prune  # noqa: PLC0415  luật cứng 13: dọn chunk cũ, clip bỏ, bản sao chấm cuối bước dựng
     prune.auto(ep, 'dung-tap')

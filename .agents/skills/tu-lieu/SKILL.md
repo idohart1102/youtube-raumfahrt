@@ -22,6 +22,7 @@ Luật: hiến pháp Điều 3 mục 2, 3, 5; `docs/footage-sources.md`; sổ ta
    - Ghi `crop_at` (giây có cảnh sáng) cho phim 4:3 vào `footage.yaml`.
    - **Nguồn lớn hơn 1,5 GB** (luồng v4): nén lại cùng độ phân giải, H.264 CRF 18, qua hàng đợi việc nặng: `heavy.py run --what nen-nguon --ep <mã> -- ffmpeg -i <gốc> -c:v libx264 -crf 18 -preset slow -c:a copy <mới>`; ghi `log.md` (link gốc vẫn ở `footage.yaml`), rồi xóa file gốc theo luật cứng 13.
 3. **Xem nhanh**: `footage.py preview <mã> F01` ra ảnh ghép mỗi 20 giây để chọn đoạn dùng được. `footage.py probe <mã>` cho tổng số phút video thô.
+3b. **Chân dung nhận diện người** (A2 tổng kết E001-E005, áp từ E006): mỗi người có tên được nhắc trong lời và có mặt trong tư liệu (tổ bay, người điều khiển bay, kỹ sư chính) cần một ảnh chân dung thật đã kiểm đúng người, khai trong `images.yaml` (hoặc `footage.yaml`) với ô `person: <Họ tên>` (kèm `file`, `src`, `license` như mọi ảnh). `gpt_review.py` ghép các ô này thành `qa/people_refs.jpg` (tối đa 12 người) gửi kèm ảnh ghép để người soi so mặt; thiếu chân dung là người soi không nhận ra sai người (E005 ch01 GUIDO/Kranz, E004 ch04 Truly 1981). Ảnh chân dung không bắt buộc dùng trong video.
 4. **Tiếng gốc**: khai từng đoạn trong `oton.yaml` (src, in, dur, phụ đề tiếng Đức „…“, who).
    - **Kiểm người nói** bằng bản ghi lời gốc (Apollo Flight Journal…), ghi vào `speaker_checked`. Không tin Whisper.
    - Băng ghi lúc tổ bay tử nạn: đánh dấu `death_audio`, không bao giờ phát.

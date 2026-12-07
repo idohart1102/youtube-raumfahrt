@@ -36,7 +36,7 @@ def mk(code):
     ep = rz.EPISODES / f'{code}_test'
     for d in ('goi-dang/thumb', 'goi-dang/thumb-nhap', 'research/thumb-mau', 'render', 'qa'):
         (ep / d).mkdir(parents=True, exist_ok=True)
-    rz.save_yaml(ep / 'status.yaml', {'step': '5', 'skin': 'raumzeugen', 'duration_s': 1400})
+    rz.save_yaml(ep / 'status.yaml', {'step': '5', 'skin': 'raumzeugen', 'duration_s': 1400, 'metrics': {'steps': {'thu': {'phut': 1}}}})
     img(ep / 'goi-dang/thumb/P1.png', '#203040'); img(ep / 'goi-dang/thumb/P2.png', '#402030')
     img(ep / 'goi-dang/thumb/P2-check.png', '#999999')
     img(ep / 'goi-dang/thumb-nhap/D1.png', '#111111'); img(ep / 'goi-dang/thumb-nhap/D2.png', '#222222')
@@ -125,7 +125,7 @@ rz.set_status(ep, purge_at=(dt.datetime.now() - dt.timedelta(hours=1)).isoformat
 deliver.purge(ns(dry_run=False))
 assert not (ep / 'goi-dang/thumb/P1-vidiq87-vi-1-450-km.png').exists() and not (ep / 'render/final.mp4').exists()
 ok('purge 12 giờ: thumbnail đã giao nên xóa cả goi-dang/thumb/')
-deliver.published(ns(episode=str(ep), channel='Raumzeugen', date='2026-12-20', dry_run=True))
+deliver.published(ns(episode=str(ep), channel='Raumzeugen', date='2026-12-20', video_id='abcdefghijk', dry_run=True))
 ok('published được ngay, không cần Sếp chọn')
 expect_exit(status.cmd_thumb_choice, ns(episode=str(ep), pick='2', note='ngắn'), contains='--note'); ok('thumb-choice cần --note')
 status.cmd_thumb_choice(ns(episode=str(ep), pick='2', note='Sếp chọn khi đăng E901, 2026-12-20 09:00'))
@@ -164,7 +164,7 @@ ep = mk('E905'); gates_pass(ep)
 rz.save_json(ep / 'qa/signoff.json', {'thumbs': {p.name: rz.file_sha(p, 16) for p in rz.thumbs(ep)}})
 rz.set_status(ep, drive_link=':local:' + str(SCR / 'drive/kho/E905'), step='trong-kho')
 assert not sigs.thumb_choice_active(ep)
-deliver.published(ns(episode=str(ep), channel='Raumzeugen', date='2026-12-20', dry_run=True))
+deliver.published(ns(episode=str(ep), channel='Raumzeugen', date='2026-12-20', video_id='abcdefghijk', dry_run=True))
 kinds = sorted((k, p.name) for k, p, _ in prune.candidates(ep)[0])
 assert ('thumb-nhap', 'D1.png') in kinds and not any(k == 'thumb-khong-chon' for k, _ in kinds), kinds
 ok('tập đã chốt theo luật cũ: published không bị chặn, prune nháp như cũ')
@@ -176,7 +176,7 @@ assert not [i for i in items if i[0].startswith('thumb')] and any('vidIQ' in n f
 status.cmd_signoff(ns(episode=str(ep)))
 deliver.deliver(ns(episode=str(ep), dry_run=False))
 assert not list((SCR / 'drive/kho').rglob('E906_thumb*')) and rz.status(ep).get('thumb_hold_vidiq')
-expect_exit(deliver.published, ns(episode=str(ep), channel='Raumzeugen', date='2026-12-20', dry_run=True), contains='vidIQ')
+expect_exit(deliver.published, ns(episode=str(ep), channel='Raumzeugen', date='2026-12-20', video_id='abcdefghijk', dry_run=True), contains='vidIQ')
 ok('chưa có điểm vidIQ: không dọn nháp, không giao thumbnail, published chặn')
 for n, sc in (('P1.png', 90), ('P2.png', 84)):
     status.cmd_vidiq(argparse.Namespace(episode=str(ep), pending=False, reason='', score=sc, thumb=n))
@@ -186,6 +186,6 @@ assert sorted((k, p.name) for k, p, _ in items) == [('thumb-nhap', 'D1.png'), ('
 deliver.deliver_thumb(ns(episode=str(ep), dry_run=False))
 up = sorted(p.name for p in (SCR / 'drive/kho').rglob('E906_thumb*'))
 assert up == ['E906_thumb_P1-vidiq90-vi-1-450-km.png', 'E906_thumb_P2-vidiq84-vi-mot-minh.png'], up
-deliver.published(ns(episode=str(ep), channel='Raumzeugen', date='2026-12-20', dry_run=True))
+deliver.published(ns(episode=str(ep), channel='Raumzeugen', date='2026-12-20', video_id='abcdefghijk', dry_run=True))
 ok('chấm vidIQ xong: điểm vào tên, prune dọn nháp, deliver.py thumb giao cả 2, published được')
 print(f'\nTỔNG: {len(OK)} mục ĐẠT')

@@ -472,3 +472,122 @@ def state(ep, gate):
     except Exception:  # noqa: BLE001  (thiếu file đầu vào)
         cur = 'missing'
     return rz.gate_state(ep, gate, cur)
+
+
+# ---------- A0 (tổng kết E001-E005, 2026-12-07): carry tự động sau nâng core ----------
+AUTO_MAX_DIFF = float((rz.CFG.get('carry') or {}).get('auto_max_diff', 3.0))  # sai khác trung bình RGB ngoài ô logo (E002 đo tay: ≤ 2,1)
+
+
+def _remotion_commits(n: int = 40) -> list[str]:
+    import subprocess  # noqa: PLC0415
+    r = subprocess.run(['git', '-C', str(rz.ROOT), 'log', '--format=%h', f'-n{n}', '--', 'core/remotion'], capture_output=True, text=True)
+    return r.stdout.split()
+
+
+def auto_carry_scan(ep, reason: str, commits: list[str] | None = None) -> dict:
+    """Sau upgrade-core: mỗi chương đã ĐẠT mà chữ ký đổi. Tính lại chữ ký với mã bộ mẫu ở các commit core/remotion gần đây; ra
+    đúng bản đã ĐẠT là chỉ mã bộ mẫu đổi (kế hoạch cảnh, clip, ảnh, thẻ, tiếng, mã trộn âm giữ nguyên) → giữ bản render cũ
+    (qa/chapters/chNN.truoc-nang-core.mp4) và ghi chờ carry; không ra là nội dung đổi → phải chấm lại. Trả {'ready', 'recheck'}."""
+    out = {'ready': {}, 'recheck': []}
+    if not (ep / 'build' / 'episode.json').exists():
+        return out
+    epi = rz.load_json(ep / 'build' / 'episode.json')
+    chs = sorted({s['ch'] for s in epi['scenes']})
+    commits = commits if commits is not None else _remotion_commits()
+    codes = {}
+    d = rz.load_json(ep / CARRY_FILE, {})
+    for ch in chs:
+        G = [g for g in rz.gates(ep) if g['gate'] in (f'chapter:{ch}', f'override:chapter:{ch}') and g['verdict'] == 'ĐẠT']
+        if not G:
+            continue
+        frm, cur = G[-1]['in_sha'], chapter_sig(ep, ch)
+        if cur == frm:
+            continue
+        hit = None
+        for c in commits:
+            if c not in codes:
+                try:
+                    codes[c] = code_sha_at(c)
+                except Exception:  # noqa: BLE001
+                    codes[c] = None
+            if codes[c] and chapter_sig(ep, ch, code=codes[c]) == frm:
+                hit = c
+                break
+        if not hit:
+            out['recheck'].append(ch)
+            continue
+        old = ep / 'qa' / 'chapters' / f'{ch}.mp4'
+        keep = old.with_name(f'{ch}.truoc-nang-core.mp4')
+        if old.exists() and (rz.load_json(old.with_suffix('.json'), {}) or {}).get('sig') == frm:
+            import shutil  # noqa: PLC0415
+            shutil.copy2(old, keep)
+        d.setdefault('auto_pending', {})[ch] = {'from_sig': frm, 'code_commit': hit, 'reason': reason, 'ts': rz.now(),
+                                               'old': keep.name if keep.exists() else ''}
+        out['ready'][ch] = hit
+    rz.save_json(ep / CARRY_FILE, d)
+    return out
+
+
+def _frame_diff(a, b, step: float = 1.0) -> float:
+    """Sai khác trung bình RGB lớn nhất giữa hai bản render cùng chương (1 khung/giây, 480 px, bỏ ô logo góc phải trên)."""
+    import subprocess  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415
+    W, H = 480, 270
+
+    def frames(p):
+        r = subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-i', str(p), '-vf', f'fps=1/{step},scale={W}:{H}', '-f', 'rawvideo',
+                            '-pix_fmt', 'rgb24', '-'], capture_output=True)
+        n = W * H * 3
+        return [np.frombuffer(r.stdout[i * n:(i + 1) * n], dtype=np.uint8).reshape(H, W, 3).astype(np.int16)
+                for i in range(len(r.stdout) // n)]
+    fa, fb = frames(a), frames(b)
+    if not fa or abs(len(fa) - len(fb)) > 1:
+        return 999.0
+    worst = 0.0
+    for x, y in zip(fa, fb):
+        m = np.ones((H, W), bool)
+        m[: int(H * 0.2), int(W * 0.85):] = False  # ô logo (LogoBug không vào băm bộ mẫu)
+        worst = max(worst, float(np.abs(x - y)[m].mean()))
+    return round(worst, 3)
+
+
+def auto_carry_finish(ep, ch) -> tuple[bool, str]:
+    """Sau khi render lại chương (render.py --chapter): đo khung bản mới so bản đã chấm giữ lại lúc nâng core; ≤ carry.auto_max_diff
+    thì ghi số đo + dòng carried (người duyệt = người quyết upgrade-core) và kiểm bằng chapter_carry_check. Quá ngưỡng hoặc
+    thiếu bản cũ: bỏ chờ, phải chấm lại."""
+    d = rz.load_json(ep / CARRY_FILE, {})
+    p = (d.get('auto_pending') or {}).get(ch)
+    if not p:
+        return False, 'không có chương chờ carry tự động'
+    new = ep / 'qa' / 'chapters' / f'{ch}.mp4'
+    old = ep / 'qa' / 'chapters' / (p.get('old') or '_')
+    cur = chapter_sig(ep, ch)
+    if not new.exists() or (rz.load_json(new.with_suffix('.json'), {}) or {}).get('sig') != cur:
+        return False, 'chưa render lại chương ở bản hiện tại'
+    why = None
+    if not old.exists():
+        why = 'không còn bản render đã chấm để đo'
+    else:
+        diff = _frame_diff(old, new)
+        if diff > AUTO_MAX_DIFF:
+            why = f'khung khác bản đã chấm {diff} > {AUTO_MAX_DIFF}'
+    d.setdefault('auto_pending', {}).pop(ch, None)
+    if why:
+        rz.save_json(ep / CARRY_FILE, d)
+        rz.log(ep, f'carry tự động chapter:{ch} không áp ({why}): chấm lại chương')
+        return False, why
+    d.setdefault('chapters', {})[ch] = {'auto': True, 'max_mean_diff_outside_logo': diff, 'old': old.name, 'ts': rz.now(),
+                                        'method': '1 khung/giây 480 px, sai khác trung bình RGB ngoài ô logo (sigs._frame_diff)'}
+    who = 'Sếp quyết' if 'Sếp quyết' in p['reason'] else 'MrBeast quyết'
+    rec = {'from_sig': p['from_sig'], 'to_sig': cur, 'code_commit': p['code_commit'], 'by': who,
+           'reason': f'tự động sau upgrade-core ({p["reason"]})', 'ts': rz.now(), 'auto': True}
+    rz.save_json(ep / CARRY_FILE, d)
+    got, why = chapter_carry_check(ep, ch, rec)
+    if not got:
+        return False, why
+    d = rz.load_json(ep / CARRY_FILE, {})
+    d.setdefault('carried', {})[ch] = rec
+    rz.save_json(ep / CARRY_FILE, d)
+    old.unlink(missing_ok=True)
+    rz.log(ep, f'carry tự động chapter:{ch}: khung khác {diff} ≤ {AUTO_MAX_DIFF}; {why}')
+    return True, why

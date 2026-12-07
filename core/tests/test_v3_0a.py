@@ -170,12 +170,19 @@ def t_status(tmp: Path):
     except SystemExit as e:
         blocked = 'trần cả tập' in str(e)
     A.reason = 'MrBeast quyết 2026-12-06: cho chạy tiếp, ghi sổ lỗi'
+    try:  # A15 (tổng kết E001-E005, tập số ≥ 6): chưa rà nguyên nhân cả tập thì MrBeast cũng chưa gỡ được
+        status.cmd_resume(A)
+        need_review = False
+    except SystemExit as e:
+        need_review = 'rà nguyên nhân' in str(e) or 'ra-nguyen-nhan' in str(e)
+    status.cmd_ra_nguyen_nhan(argparse.Namespace(episode=str(ep), text='thử: lỗi lặp lại ở sheet, nguyên nhân gốc là brief thiếu luật, '
+                                                                     'chặn bằng luật soi hình mục 13 cho phần còn lại của tập'))
     try:
         status.cmd_resume(A)
         passed = True
     except SystemExit:
         passed = False
-    case('trần gỡ cờ cả tập: lần thứ 7 bị chặn, chỉ MrBeast gỡ', blocked and passed)
+    case('trần gỡ cờ cả tập: lần thứ 7 bị chặn, chỉ MrBeast gỡ, sau khi rà nguyên nhân cả tập (A15)', blocked and need_review and passed)
 
 
 def t_core_ver(tmp: Path):

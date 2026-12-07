@@ -16,8 +16,8 @@ Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` m�
    - Thay `[KANAL]` bằng câu mời đăng ký của kênh (`docs/channel-page.md`). Thêm tag tên kênh; gắn màn hình kết và thẻ. **Không thêm link nào vào mô tả** (kể cả link kênh, danh sách phát; Sếp chốt 2026-12-06, sổ tay C.1 mục 11).
    - Cài đặt theo sổ tay C.2. Đăng **riêng tư** chờ kiểm Content ID xong mới công khai.
    - Bật nhãn "Veränderte oder synthetische Inhalte" nếu chính sách yêu cầu.
-2. **Sau khi đăng**: `deliver.py published <mã> --channel <kênh> --date <YYYY-MM-DD>`. Script chuyển thư mục Drive sang "Đã đăng/<kênh>" và ghi `docs/kho.md`, `status.yaml`.
-3. **Sau 48 giờ**: Sếp đưa CTR và số lượt hiển thị (Analytics). Chạm ngưỡng thì làm `dong-goi` giai đoạn 3 (sửa tiêu đề hoặc thumbnail).
+2. **Sau khi đăng**: `deliver.py published <mã> --channel <kênh> --date <YYYY-MM-DD> --video-id <mã YouTube 11 ký tự>` (bắt buộc có videoId của chính video vừa đăng, không dùng videoId của video khác dùng để chấm vidIQ). Script chuyển thư mục Drive sang "Đã đăng/<kênh>" và ghi `docs/kho.md`, `status.yaml` (`published`, `video_id`).
+3. **Sau 48 giờ**: Sếp đưa CTR và số lượt hiển thị (Analytics). Chạm ngưỡng thì làm `dong-goi` giai đoạn 3 (sửa tiêu đề hoặc thumbnail). Thumbnail giai đoạn 3 chỉ làm **sau ít nhất 48 giờ đăng** và **tối đa 2 vòng làm lại mỗi lần** (luật tiêu đề/thumbnail mục 6.5); vòng thứ 3 phải có MrBeast duyệt ghi `log.md`.
    - **Content ID**:
      - Claim nhầm với tư liệu phạm vi công cộng: phản đối, kèm link nguồn trong `footage.yaml` (gửi trong form phản đối, không đặt vào mô tả).
      - Claim đúng (nhạc hoặc tư liệu của người khác): dùng trình chỉnh sửa của YouTube Studio để cắt, tắt tiếng hoặc thay nhạc ở đoạn đó.
@@ -25,6 +25,7 @@ Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` m�
      - Ghi vào `docs/error-log.md`.
 4. **Ngày 7 và 28**:
    - Sếp đưa số Analytics (CTR, thời lượng xem trung bình, giữ chân 30 giây và 50%, nguồn lượt xem). Sonnet kéo thêm số vidIQ khi còn credit; hết thì báo MrBeast.
+   - **CTR cả 2 phương án thumbnail**: ghi CTR ngày 7 và ngày 28 của từng phương án đã chạy (Test & Compare, hoặc từng khoảng thời gian mỗi bản được gắn) vào `research/so-dong-goi.md` dòng của tập, kèm tên file `PA1-…`/`PA2-…` và điểm vidIQ, để đối chiếu điểm vidIQ với CTR thật (tổng kết E001-E005, A8).
    - Phân tích: `gemini_run.py --role analyst <mã> --note "<số liệu>"`.
    - Ghi số vào `log.md`, bài học vào sổ tay mục G (hiến pháp Điều 6).
 5. **Bản nâng cấp bộ máy** sau tập 1, 3, rồi mỗi 5 tập: dựa trên `status.yaml`, `docs/error-log.md` và số liệu (`docs/pipeline.md` mục 8).

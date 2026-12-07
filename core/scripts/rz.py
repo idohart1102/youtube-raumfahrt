@@ -803,6 +803,12 @@ def heavy_slot(what: str, ep_code: str = ''):
                 time.sleep(k.get('poll_s', 15))
         try:
             wait_max = k.get('wait_max_min', 60) * 60
+            if machine_state()['disk_free_gb'] < k.get('disk_low_gb', 30):  # A9: ổ thấp thì dọn media đến hạn trước khi chạy việc nặng
+                try:
+                    import doctor  # noqa: PLC0415
+                    doctor.auto_purge()
+                except Exception as e:  # noqa: BLE001  dọn hỏng không chặn việc
+                    print(f'tự dọn media lỗi: {e}', flush=True)
             while (why := heavy_ready()) and time.time() - t0 < wait_max:
                 print(f'hàng đợi nặng: máy chưa đủ chỗ ({why}), chờ', flush=True)
                 time.sleep(k.get('poll_s', 15) * 2)
