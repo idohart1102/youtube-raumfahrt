@@ -7,14 +7,34 @@ import argparse
 import re
 import shutil
 import sys
+from pathlib import Path
 
 import rz
 
 
-def next_code() -> str:
-    nums = [int(m.group(1)) for p in rz.EPISODES.glob('E*') if (m := re.match(r'E(\d{3})', p.name))]
+def used_codes() -> set[int]:
+    """Mã đã dùng ở mọi nơi: episodes/ của repo này và của MỌI worktree (tập đang làm nằm ở nhánh tập, chưa lên main), sổ kho, và tên
+    nhánh ep/E###-… (cục bộ + origin). Thiếu nguồn nào cũng không sao: lấy hợp các nguồn còn lại (2026-12-07: trên main chỉ thấy
+    E001-E003, mở tập mới bị cấp E004 trùng tập đang làm)."""
+    import subprocess  # noqa: PLC0415
+    roots = [rz.ROOT]
+    try:
+        wt = subprocess.run(['git', '-C', str(rz.ROOT), 'worktree', 'list', '--porcelain'], capture_output=True, text=True, timeout=10).stdout
+        roots += [Path(l[9:]) for l in wt.splitlines() if l.startswith('worktree ')]
+        br = subprocess.run(['git', '-C', str(rz.ROOT), 'branch', '-a', '--format=%(refname:short)'], capture_output=True, text=True, timeout=10).stdout
+    except (OSError, subprocess.SubprocessError):
+        br = ''
+    nums = set()
+    for r in roots:
+        nums |= {int(m.group(1)) for p in (r / 'episodes').glob('E*') if (m := re.match(r'E(\d{3})_', p.name)) and int(m.group(1)) < 900}
     kho = (rz.ROOT / 'docs' / 'kho.md').read_text(encoding='utf-8')
-    nums += [int(n) for n in re.findall(r'^\|\s*E(\d{3})\s*\|', kho, re.M)]
+    nums |= {int(n) for n in re.findall(r'^\|\s*E(\d{3})\s*\|', kho, re.M)}
+    nums |= {int(n) for n in re.findall(r'(?:^|/)ep[/-][Ee](\d{3})\b', br, re.M)}
+    return nums
+
+
+def next_code() -> str:
+    nums = used_codes()
     return f'E{(max(nums) if nums else 0) + 1:03d}'
 
 
@@ -37,6 +57,7 @@ def main():
     ap.add_argument('--title-approved', default='', help='tiêu đề tiếng Đức Sếp đã duyệt cùng đề ở phiếu lô (bộ máy bản 5)')
     ap.add_argument('--title-by', default='', help='ai duyệt, ngày, nguồn phiếu (vd "Sếp, 2026-12-08, research/phieu-de-2026-12-08.md")')
     ap.add_argument('--skin', default='raumzeugen', help='bộ áo = kênh đích (docs/bo-ao.md); Sếp chỉ định khi chọn đề')
+    ap.add_argument('--code', default='', help='mã tập MrBeast cấp (vd E006); bỏ trống thì máy lấy số lớn nhất đã dùng + 1')
     ap.add_argument('--allow-dirty-core', action='store_true', help='chỉ cho tập giả E9xx khi thử core/')
     a = ap.parse_args()
     if not re.fullmatch(r'[a-z0-9-]+', a.slug):
@@ -46,7 +67,14 @@ def main():
     dirty = [l for l in dirty.splitlines() if not any(x in l for x in rz.DATA_SHARED)]
     if dirty and not a.allow_dirty_core:
         sys.exit('core/ có thay đổi chưa commit (luật cứng 16: một tập chạy trên một bản core/ đã commit):\n' + '\n'.join(dirty[:10]))
-    code = next_code()
+    code = a.code.upper() if a.code else next_code()
+    if a.code:
+        if not re.fullmatch(r'E\d{3}', code):
+            sys.exit('--code dạng E006')
+        if int(code[1:]) in used_codes():
+            sys.exit(f'{code} đã dùng (worktree, nhánh ep/ hoặc docs/kho.md)')
+    if list(rz.EPISODES.glob(f'{code}_*')):
+        sys.exit(f'{code} đã có trong episodes/')
     ep = rz.EPISODES / f'{code}_{a.slug}'
     shutil.copytree(rz.CORE / 'templates' / 'episode', ep)
     for d in ('voice', 'media/raw', 'media/img', 'media/ref', 'media/oton', 'qa', 'render', 'goi-dang/thumb'):
@@ -60,6 +88,12 @@ def main():
                   **({'title_approved': a.title_approved, 'title_approved_by': a.title_by} if a.title_approved else {}))
     kho_add(code, a.topic, a.angle, a.skin, a.length_group)
     rz.log(ep, f'mở tập {code} ({a.topic}); Sếp chọn đề')
+    import roles  # noqa: PLC0415
+    if roles.applies(ep):  # luồng v5 (Sếp chốt 2026-12-07): ghi phân vai vào tập để điều phối/đo theo bước
+        o = roles.orchestrator()
+        rz.set_status(ep, phan_vai='v5', dieu_phoi=o['model'])
+        rz.log(ep, f"phân vai v5: điều phối {o['model']} ({o['effort']}), dự phòng {roles.orchestrator(vidiq=True)['model']}; "
+                   'gói phiên Opus bằng pack.py, người chạy máy theo runner.py (core/runner_perms.yaml)')
     print(ep)
 
 

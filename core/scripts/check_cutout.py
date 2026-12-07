@@ -222,7 +222,7 @@ def lib_dir() -> Path:
 
 
 def lib_add(src: Path, aid: str, subject: str, method: str, source: str, license_: str, url: str = '', edit: str = '',
-            prompt: str = '', model: str = '', named: bool = False, episode: str = '') -> Path:
+            prompt: str = '', model: str = '', named: bool = False, episode: str = '', refs: str = '', review_ok: bool = False) -> Path:
     """Chép asset ĐẠT vào kho chung + ghi index.yaml (nguồn, giấy phép từng file). Không ghi đè id đã có."""
     if method not in ('a', 'b', 'c'):
         raise SystemExit('--method: a = ảnh thật cắt nền, b = mô hình 3D NASA chụp ra PNG, c = 9router')
@@ -230,8 +230,9 @@ def lib_add(src: Path, aid: str, subject: str, method: str, source: str, license
         raise SystemExit('cần --source và --license (luật sa bàn mục 6)')
     if method == 'c' and not (prompt and model):
         raise SystemExit('asset 9router cần --prompt và --model')
-    if method == 'c' and named:
-        raise SystemExit('tàu/thiết bị thật có tên không vào kho dưới dạng asset 9router (luật sa bàn mục 3)')
+    if method == 'c' and named and not (refs and review_ok):
+        raise SystemExit('asset 9router của tàu/thiết bị thật có tên cần --refs (ảnh/bản vẽ gốc) và --review-ok (soi "đúng chi tiết" ĐẠT) '
+                         '(luật sa bàn mục 3, Sếp chốt 2026-12-07)')
     r = check_file(src)
     if r['verdict'] != 'ĐẠT':
         raise SystemExit(f"{src.name} chưa ĐẠT kiểm mép: {'; '.join(r['errors'])}")
@@ -247,7 +248,7 @@ def lib_add(src: Path, aid: str, subject: str, method: str, source: str, license
         'file': dst.name, 'subject': subject, 'method': {'a': 'ảnh thật cắt nền', 'b': 'mô hình 3D NASA', 'c': '9router'}[method],
         'origin': {'a': 'real_cutout', 'b': 'nasa3d', 'c': 'ai'}[method],  # cùng trường images.yaml (sổ lỗi 80)
         'tool': f'9router/{model}' if method == 'c' else '',
-        'source': source, 'url': url, 'license': license_, 'edit': edit, 'prompt': prompt, 'model': model,
+        'source': source, 'url': url, 'license': license_, 'edit': edit, 'prompt': prompt, 'model': model, 'refs': refs, 'named': named,
         'real_footage': method in ('a', 'b'), 'from_episode': episode, 'added': date.today().isoformat(),
         'cutout': {k2: r['metrics'][k2] for k2 in ('halo', 'soft')}}.items() if v not in ('', None)}
     rz.save_yaml(idx_p, idx)
@@ -278,6 +279,8 @@ def main():
     p.add_argument('--prompt', default='')
     p.add_argument('--model', default='')
     p.add_argument('--named', action='store_true', help='chủ thể là tàu/thiết bị thật có tên')
+    p.add_argument('--refs', default='', help='ảnh/bản vẽ tham chiếu (vật có tên)')
+    p.add_argument('--review-ok', action='store_true', help='soi "đúng chi tiết" đã ĐẠT')
     p.add_argument('--episode', default='')
     a = ap.parse_args()
     if a.cmd == 'file':
@@ -303,7 +306,7 @@ def main():
         sys.exit(0 if after['verdict'] == 'ĐẠT' else 1)
     if a.cmd == 'lib-add':
         dst = lib_add(Path(a.file), a.id, a.subject, a.method, a.source, a.license, a.url, a.edit, a.prompt, a.model, a.named,
-                      a.episode)
+                      a.episode, a.refs, a.review_ok)
         print(f'đã vào kho asset: {dst}')
 
 

@@ -1,0 +1,124 @@
+steps:
+  kich-ban:
+    tu: '10:35'
+    den: 02:57
+    phut: 982
+    luot: 13
+    truot: 3
+  thu-ten-giong:
+    tu: '13:02'
+    den: 03:10
+    phut: 848
+    luot: 11
+    truot: 5
+  ke-hoach-canh-anh-ghep:
+    tu: '13:31'
+    den: 07:17
+    phut: 1066
+    luot: 83
+    truot: 42
+  thumbnail-metadata:
+    tu: '11:31'
+    den: '23:15'
+    phut: 704
+    luot: 13
+    truot: 5
+  cham-chuong:
+    tu: 00:59
+    den: 07:20
+    phut: 382
+    luot: 17
+    truot: 4
+  ban-cuoi-chot:
+    tu: '15:04'
+    den: 03:15
+    phut: 731
+    luot: 2
+    truot: 0
+gates:
+  script-machine:
+    luot: 8
+    truot: 1
+  coverage-machine:
+    luot: 34
+    truot: 6
+  coverage:
+    luot: 14
+    truot: 9
+  facts:
+    luot: 1
+    truot: 0
+  thumbnail-vidiq:
+    luot: 7
+    truot: 3
+  thumbnail-gpt:
+    luot: 3
+    truot: 1
+  thumbnail:
+    luot: 3
+    truot: 1
+  script:
+    luot: 4
+    truot: 2
+  lexicon:
+    luot: 5
+    truot: 4
+  voice-machine:
+    luot: 3
+    truot: 0
+  voice:
+    luot: 3
+    truot: 1
+  plan-lint:
+    luot: 68
+    truot: 31
+  sheet-run:
+    luot: 15
+    truot: 11
+  audio-master:
+    luot: 2
+    truot: 0
+  prep-assets:
+    luot: 7
+    truot: 0
+  chapter:
+    luot: 17
+    truot: 4
+chuong:
+  so_chuong: 8
+  luot: 17
+  truot_luot_dau: 2
+  nhieu_nhat: ch00
+tong_phut: 1258
+da_giao_kho: false
+dung:
+  go_co: 6
+  ap_bang: 0
+  cho_nguoi: 4
+  phut_cho: 47
+  ngoai_le_sep: 0
+lam_that_phut: 532
+cho_phut: 727
+dung_luong:
+  tts_ky_tu: 17543
+  tts_ky_tu_kich_ban: 13525
+  tts_gap: 1.3
+  gemini_luot: 35
+  gemini_phut: 120
+  neon_high_luot: 29
+  gpt_ban_ghi: 449
+  vidiq_luot: 7
+  anh_ai: 0
+tien_usd:
+  tts: 1.75
+  gemini: 10.5
+  gpt: 22.45
+  anh_ai: 0.0
+  vidiq: 0.7
+  tong_da_biet_gia: 35.4
+token_claude:
+  luot: 866
+  doc_ngu_canh: 433348624
+  ghi_ngu_canh: 4726159
+  dau_ra: 602844
+

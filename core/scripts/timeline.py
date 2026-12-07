@@ -32,6 +32,7 @@ import sys
 
 import logo
 import rz
+import motion_auto
 import scene_ids
 
 T = rz.CFG['timeline']
@@ -303,6 +304,10 @@ def main():
     scenes, cuts, errors = [], [], []
     raw = plan['scenes']
     starts = [0.0 if i == 0 else A(s['at'], s['id']) for i, s in enumerate(raw)]
+    mmode = rz.motion_auto_mode(ep)  # hướng Ken Burns theo nội dung cảnh, không theo thứ tự (sổ lỗi 85)
+    if mmode == 'off' and any(s.get('motion') == 'auto' for s in raw):
+        sys.exit('LỖI kế hoạch cảnh: motion "auto" chỉ dùng từ tập có config motion_auto.from (E005 trở đi) hoặc status.yaml motion_auto: optin')
+    auto_motion = motion_auto.resolve(raw, auto_default=mmode == 'default') if mmode != 'off' else {}
     for i, (s, st) in enumerate(zip(raw, starts)):
         en = starts[i + 1] if i + 1 < len(raw) else duration
         if en - st < 0.5:
@@ -314,6 +319,8 @@ def main():
         for k in ('motion', 'caption', 'fadeIn', 'anchor'):  # anchor {x,y} 0..1: vị trí khung ảnh tĩnh (giữ mặt người, plan_lint)
             if k in s:
                 out[k] = s[k]
+        if s['id'] in auto_motion:
+            out['motion'] = auto_motion[s['id']]
         if kind == 'clip' and s.get('push'):  # máy đẩy chậm trên clip (mặc định đứng yên; rà "khuôn mẫu" 2026-12-06 M4)
             out['push'] = True
         # hình hiện đại hoặc mô phỏng: không lọc màu, viền tối, hạt phim (M5). Năm từ footage/images, cờ simulation khai tay.

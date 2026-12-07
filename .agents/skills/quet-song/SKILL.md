@@ -4,6 +4,12 @@ description: Bước 1 của Raumzeugen - quét sóng đề tài, kéo số vidI
 ---
 
 # Quét sóng và xếp hạng đề
+
+## Phân vai v5 (từ E006; E004, E005 giữ cách cũ bên dưới)
+Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` mục 12; máy: `roles.py`, `runner.py`, `core/runner_perms.yaml`. Người chạy máy chỉ làm việc cơ học (danh sách 4.4), lệnh lấy từ `runner.py cmd <bước> --ep <mã>`; hỏng 2 lần cùng việc thì `--skip 1` (người kế), ghi `log.md`. Mọi việc đổi chữ kịch bản, nguồn, nghĩa cảnh, ngoại lệ về Opus. Phiên Opus nhận đúng một gói `pack.py <mã> --session <phiên>` (≤ 60k token), không tự mở `edl.json` cả tập, `gates.jsonl`, `log.md`, phiếu nguyên file.
+- Quét: Neon Medium (`gemini_run.py --role topic-scout`). vidIQ: Sonnet 5.5 Medium kéo số (vidIQ chỉ nối vào Claude); điều phối bước này là Sonnet.
+- Lọc, xếp hạng: phiên Opus Medium, gói `pack.py --session loc-de --add <phiếu sóng Neon> --add <bảng vidIQ>` (kèm dòng đã làm trong `docs/kho.md`). Sếp duyệt qua MrBeast.
+
 Luật: `docs/topic-compass.md` (đọc trước, toàn bộ). Mỗi lượt ghi vào `research/sóng-<YYYY-MM-DD>.md`.
 
 **Nhịp theo lô (bộ máy bản 5, Sếp duyệt 2026-12-05)**: chạy **2 lần mỗi tuần**, mỗi lần một **phiếu 5-6 đề** (`research/phieu-de-<YYYY-MM-DD>.md`); cần Sếp duyệt **ít nhất 7 đề mỗi tuần** (đủ 1 tập/ngày, cộng 2 dự phòng). Mỗi đề trong phiếu kèm **3 tiêu đề tiếng Đức làm theo skill `dat-tieu-de`** (bảng video mẫu vidIQ ≥ 100.000 view, top 3 trong 6-8 nháp đã chấm `vidiq_score_title`, nghĩa tiếng Việt, lý do, ghi chú độ chính xác, phương án khuyên) để Sếp duyệt **đề và tiêu đề cùng lúc**. Có **làn nhanh** cho sóng tin tức nóng: 1 đề, gửi ngay, Sếp duyệt trong ngày. Đề bị bác giữ trong danh sách chờ tối đa 2 tuần. Trước khi trình, kiểm nhanh có video thật hợp lệ của nhân vật/sự kiện chính (không trình đề thiếu hình chính, sổ lỗi 39).

@@ -115,8 +115,11 @@ def must_fail(fn):
 
 
 check('9a thiếu nguồn/giấy phép bị chặn', must_fail(lambda: cc.lib_add(clean, 'x1', 'Erde', 'a', '', '')))
-check('9b 9router cho tàu có tên bị chặn',
+check('9b 9router cho tàu có tên thiếu ref/soi bị chặn',
       must_fail(lambda: cc.lib_add(clean, 'x2', 'Saturn V', 'c', '9router', 'eigene KI-Grafik', prompt='p', model='m', named=True)))
+check('9b2 9router vật có tên có ref + soi ĐẠT thì qua',
+      not must_fail(lambda: cc.lib_add(clean, 'x2b', 'Saturn V', 'c', '9router', 'eigene KI-Grafik', prompt='p', model='m', named=True,
+                                       refs='NASA S-IC Zeichnung', review_ok=True)))
 check('9c 9router thiếu prompt/model bị chặn', must_fail(lambda: cc.lib_add(clean, 'x3', 'Wolken', 'c', '9router', 'eigene')))
 check('9d asset chưa ĐẠT bị chặn', must_fail(lambda: cc.lib_add(white, 'x4', 'Erde', 'a', 'NASA AS17-148-22727', 'PD (NASA)')))
 dst = cc.lib_add(clean, 'mond-seitlich', 'Mond, seitlich', 'a', 'NASA AS08-14-2383', 'PD (NASA)', edit='bearbeitet: freigestellt',

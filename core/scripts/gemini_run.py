@@ -33,6 +33,7 @@ import sys
 import time
 from pathlib import Path
 
+import roles
 import rz
 import sigs
 
@@ -59,7 +60,13 @@ ROLES = {
                                              '@goi-dang/metadata.md'], 'final'),
     'vs-reference': (M['gemini_high'], 'vs-reference', ['docs/reference-dna.md', 'core/templates/briefs/vs-reference-prompt.md'], 'final'),
     'analyst': (M['gemini_med'], None, ['@log.md', '@status.yaml', '@goi-dang/metadata.md'], None),
+    # luồng v5 (roles_v5.gemini_roles): tóm script.vi.md theo khung cố định, không chặn; đối chiếu sổ tay đạo diễn với luật kênh
+    'script-vi': (M['gemini_med'], None, ['@promise.md', '@script.de.md'], None),
+    'playbook-check': (M['gemini_med'], None, ['AGENTS.md#Luật cứng', 'docs/channel-dna.md', 'docs/card-rules.md', 'docs/visual-policy.md',
+                                               'docs/craft-playbook.md#H. Sổ tay đạo diễn'], None),
 }
+# Model đọc từ core/config.yaml roles_v5.gemini_roles cho tập từ roles_v5.from (roles.gemini_model); bảng trên là bản cũ (cùng model)
+# cho E004, E005 (luật cứng 16). Thêm vai mới thì thêm cả hai chỗ.
 CAP_GATE = {'script': 'script', 'voice': 'voice', 'chapter': 'chapter', 'final': 'final', 'thumbnail': 'thumbnail'}
 HIGH_GATES = {'script', 'voice', 'chapter', 'final'}
 LEXI_ROW = re.compile(r'^\|\s*\d+\s*\|\s*([^|]+?)\s*\|\s*\**\s*(ĐÚNG|SAI)\b', re.M)
@@ -235,6 +242,38 @@ def stage_media(ep, kind, run, chapter):
     return names
 
 
+VI_HEAD = re.compile(r'^# (E\d{3}) [–-] Bản lược tiếng Việt\s*$', re.M)
+VI_TITLE = re.compile(r'^Tiêu đề: „[^“]+“ \([^)]+\)\. Khoảng \d+ phút\.\s*$', re.M)
+VI_PARA = re.compile(r'^\*\*(Mở đầu|Chương (\d+) [–-] [^*]+)\.\*\* \S', re.M)
+
+
+def vi_clean(text):
+    """Bỏ lời dẫn trước dòng tiêu đề '# E0xx – Bản lược tiếng Việt' (người chạy có thể nói thêm trước khung)."""
+    m = VI_HEAD.search(text)
+    return (text[m.start():] if m else text).strip() + '\n'
+
+
+def vi_frame_problems(ep, text):
+    """Khung cố định của script.vi.md (core/templates/briefs/script-vi.md): dòng đầu mã tập, dòng tiêu đề kèm nghĩa và số phút,
+    một đoạn **Mở đầu.** cho chương 0 và một đoạn **Chương N – <tên>.** cho mỗi chương sau, đúng thứ tự, không thiếu không thừa."""
+    t = vi_clean(text)
+    P = []
+    m = VI_HEAD.search(t)
+    if not m or m.group(1) != rz.code_of(ep):
+        P.append(f'thiếu dòng đầu "# {rz.code_of(ep)} – Bản lược tiếng Việt"')
+    if not VI_TITLE.search(t):
+        P.append('thiếu dòng "Tiêu đề: „<tiếng Đức>“ (<nghĩa Việt>). Khoảng <n> phút."')
+    n_ch = len(rz.parse_script((ep / 'script.de.md').read_text(encoding='utf-8'))['chapters'])
+    paras = VI_PARA.findall(t)
+    want = ['Mở đầu'] + [str(k) for k in range(1, n_ch)]
+    got = ['Mở đầu' if p[0] == 'Mở đầu' else p[1] for p in paras]
+    if got != want:
+        P.append(f'đoạn chương {got} khác khung {want} (một đoạn mỗi chương, đúng thứ tự)')
+    if len(t) > 9000:
+        P.append(f'dài {len(t)} ký tự (> 9000, quá một trang đọc)')
+    return P
+
+
 def run_agy(model, prompt, cwd, timeout):
     st = json.dumps({'permissions': {'allow': ['command(ffprobe *)']}})
     cmd = ['agy', '--model', model, '--settings', st, '--print-timeout', f'{timeout}s', '-p', prompt]
@@ -260,11 +299,12 @@ def main():
     ap.add_argument('--fallback', action='store_true', help='Neon Med lỗi 2 lần: dùng Gemini 4 Carbon cho vai Neon Med (không áp cho 4 cổng Neon High)')
     a = ap.parse_args()
     model, gate, specs, media = ROLES[a.role]
+    ep = rz.episode_dir(a.episode) if a.episode else None
+    model = roles.gemini_model(a.role, ep, model)
     if a.fallback:
         if model != M['gemini_med']:
             sys.exit('--fallback chỉ cho vai Neon Med; 4 cổng Neon High lỗi thì can_sep, báo Sếp')
         model = M['carbon']
-    ep = rz.episode_dir(a.episode) if a.episode else None
     if ep:
         rz.guard(ep)
     if gate and not ep:
@@ -375,6 +415,14 @@ def main():
             if gate in HIGH_GATES:
                 rz.set_status(ep, can_sep=True, can_sep_reason=f'cổng Neon High {gname} lỗi 2 lần (không đổi model, mục 6.4)')
         sys.exit(f'LỖI Gemini ({a.role}): xem {run}/attempt*.log')
+    if a.role == 'script-vi' and ep:  # khung cố định đạt thì ghi script.vi.md (không chặn tiến độ; lệch khung thì giữ ở qa/)
+        P = vi_frame_problems(ep, reports[0])
+        if P:
+            print('CẢNH BÁO script-vi lệch khung, chưa ghi script.vi.md:\n  ' + '\n  '.join(P))
+        else:
+            (ep / 'script.vi.md').write_text(vi_clean(reports[0]), encoding='utf-8')
+            rz.log(ep, f'script-vi: {model} tóm script.vi.md theo khung cố định ({out.name})')
+            print(f'script.vi.md ← {out.name}')
     if a.role == 'builder-p2':  # bản edl.json mới để điều phối kiểm lint rồi mới thay (không tự ghi đè)
         m = re.findall(r'```json\s*(\{.*?\})\s*```', reports[0], re.S)
         if m:

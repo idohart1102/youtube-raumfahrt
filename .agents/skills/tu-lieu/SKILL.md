@@ -4,6 +4,13 @@ description: Bước 2a của Raumzeugen - kiểm kê, tải và khai giấy ph�
 ---
 
 # Tư liệu của tập
+
+## Phân vai v5 (từ E006; E004, E005 giữ cách cũ bên dưới)
+Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` mục 12; máy: `roles.py`, `runner.py`, `core/runner_perms.yaml`. Người chạy máy chỉ làm việc cơ học (danh sách 4.4), lệnh lấy từ `runner.py cmd <bước> --ep <mã>`; hỏng 2 lần cùng việc thì `--skip 1` (người kế), ghi `log.md`. Mọi việc đổi chữ kịch bản, nguồn, nghĩa cảnh, ngoại lệ về Opus. Phiên Opus nhận đúng một gói `pack.py <mã> --session <phiên>` (≤ 60k token), không tự mở `edl.json` cả tập, `gates.jsonl`, `log.md`, phiếu nguyên file.
+- Tìm: Neon Low (`footage-scout`). Tải, khai `footage.py`, dò cảnh `shots.py`, nén nguồn: người chạy máy bước `tu_lieu` (Neon Medium → Codex `gpt-6.2-sol` Medium → Sonnet 5.5 Medium; `runner.py cmd tu_lieu --ep <mã>`). Codex khi lui có mạng và được ghi `.git` (`runner.py codex tu_lieu`).
+- Chấm: Opus xem bảng tổng cùng phiên đóng gói gđ1 (gói `dong-goi` có `footage.yaml` tóm tắt). Người chạy máy không quyết nguồn nào dùng.
+- Sau bảng phủ (3d): `coverage.py` báo nguồn tập trung (một nguồn > 40% thời lượng dự kiến của chương) thì người chạy máy + Neon Low tìm thêm nguồn trước kế hoạch cảnh.
+
 Luật: hiến pháp Điều 3 mục 2, 3, 5; `docs/footage-sources.md`; sổ tay B.1.
 
 1. **Tìm (Gemini 4 Neon Low)**: `gemini_run.py --role footage-scout <mã>`.

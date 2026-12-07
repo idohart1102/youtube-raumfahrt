@@ -369,7 +369,7 @@ def sabaan_asset_checks(ep, scenes, ctx, E, W):
     for s in scenes:
         if s['kind'] == 'illus' and (ctx.get(s['id']) or {}).get('depth') and not ((s.get('illus') or {}).get('layers') or (s.get('illus') or {}).get('under')):
             out.append(f"{s['id']}: sa bàn minh họa không có lớp PNG nào (Remotion tự vẽ chủ thể): dựng bằng asset PNG nền trong "
-                       '(ảnh thật cắt nền > mô hình 3D NASA > 9router cho vật chung chung), Remotion chỉ lo camera, mũi tên, quỹ đạo, '
+                       '(ảnh thật cắt nền > mô hình 3D NASA > 9router: nền, và chủ thể không có ảnh thật/3D NASA, vật có tên kèm ref + soi đúng chi tiết), Remotion chỉ lo camera, mũi tên, quỹ đạo, '
                        'nhãn (luật sa bàn, sổ tay B.5)')
 
 
@@ -671,7 +671,7 @@ def main():
     for s, f in stills:
         rec = fr.get(str(f))
         pl = _plan.get(s['id'], {})
-        hard, soft, sug = checks.cut_faces(rec, pl.get('motion') or s.get('motion') or 'in', pl.get('anchor'))
+        hard, soft, sug = checks.cut_faces(rec, (pl.get('motion') if pl.get('motion') not in (None, 'auto') else s.get('motion')) or 'in', pl.get('anchor'))
         cur = pl.get('anchor') or {'x': 0.5, 'y': 0.5}
         hint = (f'ghi "anchor": {{"x": {sug["x"]}, "y": {sug["y"]}}}' if sug and sug != cur
                 else 'dùng ảnh cắt rộng hơn hoặc motion "none" (anchor không cứu được)')

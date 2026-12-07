@@ -4,6 +4,12 @@ description: Bước 4a của Raumzeugen - tạo giọng Konrad theo đoạn, m�
 ---
 
 # Giọng Konrad
+
+## Phân vai v5 (từ E006; E004, E005 giữ cách cũ bên dưới)
+Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` mục 12; máy: `roles.py`, `runner.py`, `core/runner_perms.yaml`. Người chạy máy chỉ làm việc cơ học (danh sách 4.4), lệnh lấy từ `runner.py cmd <bước> --ep <mã>`; hỏng 2 lần cùng việc thì `--skip 1` (người kế), ghi `log.md`. Mọi việc đổi chữ kịch bản, nguồn, nghĩa cảnh, ngoại lệ về Opus. Phiên Opus nhận đúng một gói `pack.py <mã> --session <phiên>` (≤ 60k token), không tự mở `edl.json` cả tập, `gates.jsonl`, `log.md`, phiếu nguyên file.
+- Người chạy máy bước `giong`: Neon Medium → Codex `gpt-6.2-sol` Medium → Sonnet 5.5 Medium (`runner.py cmd giong --ep <mã>`): `voice.py --audition`, TTS, Whisper, sửa `lexicon.yaml` **chỉ cách viết**. Chấm: Neon High (`qc-lexicon`, `qc-voice`).
+- Opus chỉ vào khi phải đổi chữ trong `script.de.md` (4.4 mục 1). Số lượt giọng > 4 thì thử tên về Opus (mục 7).
+
 Thông số: `core/config.yaml` mục voice, căn cứ ở `docs/voice-konrad.md`. Gọi qua `platform/tts`, không có API key trong dự án. Mỗi lần tạo tốn credit.
 
 0. **Thử tên trước** (bộ máy bản 5, bắt buộc từ E003; E002 dùng được nếu còn tạo giọng mới):

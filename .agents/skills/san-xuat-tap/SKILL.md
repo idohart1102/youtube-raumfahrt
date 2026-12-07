@@ -3,7 +3,34 @@ name: san-xuat-tap
 description: Điều phối sản xuất một tập Raumzeugen từ khi Sếp duyệt đề (qua MrBeast) tới khi vào kho trên Drive, theo bộ máy bản 4 (docs/pipeline.md). Dùng khi bắt đầu tập mới, khi hỏi "tập E00x đang ở đâu", khi chạy tiếp một tập, hoặc khi gối đầu nhiều tập để đạt mục tiêu tối thiểu 2 tập/ngày (luồng v4). Gọi các skill con theo bước.
 ---
 
-# Điều phối một tập (Opus 5.5 giữ vai điều phối)
+# Điều phối một tập (từ E006: Gemini 4 Neon Medium hoặc Sonnet 5.5 Medium điều phối, không quyết nội dung; E004-E005: cách cũ)
+
+## Phân vai v5 (từ E006; E004, E005 giữ cách cũ bên dưới)
+Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` mục 12; máy: `roles.py`, `runner.py`, `core/runner_perms.yaml`. Người chạy máy chỉ làm việc cơ học (danh sách 4.4), lệnh lấy từ `runner.py cmd <bước> --ep <mã>`; hỏng 2 lần cùng việc thì `--skip 1` (người kế), ghi `log.md`. Mọi việc đổi chữ kịch bản, nguồn, nghĩa cảnh, ngoại lệ về Opus. Phiên Opus nhận đúng một gói `pack.py <mã> --session <phiên>` (≤ 60k token), không tự mở `edl.json` cả tập, `gates.jsonl`, `log.md`, phiếu nguyên file.
+| Bước | Làm (model, mức) | Chấm | Opus (phiên `pack.py`, mức) | Lệnh máy |
+|---|---|---|---|---|
+| Điều phối | **Neon Medium** mặc định; **Sonnet 5.5 Medium** khi Gemini hết hạn mức/hỏng 2 lần cùng việc, bước cần vidIQ, hoặc Neon Medium là người chấm của bước (2b, 3b, metadata) | — | — | `roles.py orchestrator <bước> [--vidiq]` |
+| 1 quét sóng | Neon Medium quét; Sonnet Medium kéo vidIQ | Sếp qua MrBeast | `loc-de` (Medium): lọc, xếp hạng | `gemini_run.py --role topic-scout`; `pack.py --session loc-de --add <phiếu sóng> --add <bảng vidIQ>` |
+| 1→2 mở tập | MrBeast/Codex tạo nhánh `ep/E00x-slug` từ origin/main (ghi .git) | — | — | `new_episode.py --code E00x --slug … --topic … --length-group … --title-approved "…" --title-by "…" --skin …` (ghi `phan_vai: v5`) |
+| 2a tư liệu | Neon Low tìm; người chạy máy `tu_lieu`: Neon Medium → Codex → Sonnet | Opus xem kèm 2b | — | `runner.py cmd tu_lieu`; `footage.py`, `shots.py` |
+| 2b đóng gói gđ1 | người chạy máy `dong_goi`: Codex → Sonnet (Neon Medium chấm) | Neon Medium `qc-promise` | `dong-goi` (Medium): góc, tiêu đề trình (`dat-tieu-de`) | `pack.py --session dong-goi` |
+| 3a số liệu thô | Carbon Medium | — | — | `gemini_run.py --role research` |
+| 3b brief + facts | người chạy máy `brief`: Sonnet | Neon Medium `fact-check` + GPT `facts_xcheck.py` (một lượt) | `brief` (High): xử lý `qa/facts_nghi.md` | `facts_xcheck.py`; `pack.py --session brief` |
+| 3c kịch bản | **Opus High toàn bộ** | máy A.9; Neon High `qc-script` (≤ 3 vòng) | `viet-kich-ban`, `sua-kich-ban` (High) | `script_check.py`; `pack.py --session viet-kich-ban` |
+| 3c+ script.vi | Neon Medium `script-vi` (không chặn) | — | — | `gemini_run.py --role script-vi` |
+| 3d bảng phủ, hình mở, ý đồ | máy + cảnh báo nguồn tập trung → người chạy máy + Neon Low tìm thêm | GPT `coverage --review`, `hook` | `bang-phu` (High): `coverage.md`, `hook.yaml`, `y_do.md` (mục `## chNN`) | `coverage.py`; `pack.py --session bang-phu` |
+| 4a giọng | người chạy máy `giong`: Neon Medium → Codex → Sonnet | Neon High | chỉ khi phải đổi chữ kịch bản | `runner.py cmd giong` |
+| 4b kế hoạch cảnh | người chạy máy `dung`: Neon Medium → Sonnet; dựng tờ ứng viên, ghép `edl.json`, lint | máy (lớp chặn 1) | `ke-hoach-chuong` (High), **một phiên mỗi chương** | `candidates.py --chapter chNN`; `pack.py --session ke-hoach-chuong --chapter chNN` |
+| 4b+ minh họa, ảnh AI | Opus code + prompt; người chạy máy `tao_anh` gọi 9router `gpt-image-2.6 sunburst` | GPT | `minh-hoa` (High) | `gen_images.py --runner <model>`; `gpt_review.py asset` |
+| 4c-4d ảnh ghép, sửa | máy; người chạy máy sửa cơ học; lỗi nội dung → tờ thay thế | GPT (lớp chặn 2) | `sua-noi-dung` (High), theo lô | `candidates.py --replace-review`; `pack.py --session sua-noi-dung --chapter chNN` |
+| 4e render, chương | người chạy máy `dung` | Neon High (lớp chặn 3) | lỗi nội dung theo lô, một phiên/chương | `render.py`, `frame_check.py`, `gemini_run.py --role qc-chapter` |
+| 5 thumbnail + metadata | người chạy máy `thumbnail`: Neon Low → Sonnet; metadata: Codex → Sonnet | vidIQ (Sonnet), GPT, Carbon; Neon Medium `qc-package` | `thumbnail` (Medium): 2 hướng, metadata | `pack.py --session thumbnail` |
+| 6a-b bản cuối | người chạy máy `ban_cuoi`: Neon Medium → Codex → Sonnet | Neon High `qc-final`, `vs-reference` | — | `render.py --final` |
+| 6c chốt | — | — | `chot` (High): Điều 9, signoff | `pack.py --session chot` |
+| 6d giao kho | người chạy máy `giao_kho`: Neon Medium → Codex → Sonnet | — | — | `deliver.py` |
+| 7 sau đăng | Neon Medium phân tích; Sonnet vidIQ | Sếp | — | `gemini_run.py --role analyst` |
+Mỗi phiên Opus ghi `log.md` một dòng (phiên, lượt); `pack.py` tự ghi ước token gói. Đo theo bước (`status.py metrics`, `model-roles-v5.md` mục 7).
+
 **Người điều phối là MrBeast** (bot quản lý studio trong Orca, Sếp giao 2026-12-05). Agent dừng ở cổng nào thì báo MrBeast. Chỉ **chủ đề** và **tiêu đề** chờ Sếp duyệt, qua MrBeast; **thumbnail**: đúng 2 phương án, giao kho cả 2, **Sếp chọn khi đăng** (luật v5.4 mục 3.5, Sếp chốt 2026-12-06; không chờ, không chặn gì). Mọi việc khác (kênh đích, `can_sep`, sửa luật, commit, push) MrBeast quyết. Chi tiêu không giới hạn. Đăng vẫn do Sếp.
 Luật: hiến pháp `docs/channel-dna.md` → luật chuyên đề → sổ tay `docs/craft-playbook.md` → `docs/pipeline.md`. Lệnh chạy bằng `.venv/bin/python core/scripts/<script>.py`.
 
@@ -16,7 +43,7 @@ Luật: hiến pháp `docs/channel-dna.md` → luật chuyên đề → sổ tay
 
 ## Luồng v4 (đầy đủ từ E006; `docs/pipeline.md` mục 11, `research/pipeline-v4-proposal.md`)
 - **Một phiên một bước** (8 phiên): (1) tư liệu; (2) đóng gói gđ 1 + kịch bản + bảng phủ; (3) thumbnail sớm; (4) giọng; (5) Pha 1 + minh họa; (6) máy + ảnh ghép + Pha 2; (7) vòng chương; (8) bản cuối + chốt + kho. Mỗi phiên đọc skill của bước, `HANDOFF.md` và `log.md` của tập, và đúng mục luật skill trỏ tới (không đọc cả file luật dài nếu skill chỉ trỏ một mục). Cuối phiên ghi `HANDOFF.md`: xong gì, file nào, việc dở, quyết định, bước kế. Chỉ chuyển phiên khi bước đã xong. Tập đang chạy (E003-E005) chỉ đổi ở ranh giới bước.
-- **Người chạy**: Opus giữ 7 khâu cốt lõi và Pha 2 (sửa theo phiếu chấm gốc); **Sonnet 5.5** chạy vòng máy tầng C (render, gửi chấm, `qa/fixlist_chNN.md` trỏ dòng phiếu gốc) và giao kho; Sonnet không sửa cảnh, không ghi ngoại lệ, không chốt.
+- **Người chạy** (E004-E005; từ E006 thay bằng bảng phân vai v5 ở đầu skill): Opus giữ 7 khâu cốt lõi và Pha 2 (sửa theo phiếu chấm gốc); **Sonnet 5.5** chạy vòng máy tầng C (render, gửi chấm, `qa/fixlist_chNN.md` trỏ dòng phiếu gốc) và giao kho; Sonnet không sửa cảnh, không ghi ngoại lệ, không chốt.
 - **Song song**: fact-check ∥ qc-promise; GPT hook/bảng phủ chạy nền; thumbnail (phiên 3) ∥ giọng (phiên 4); chấm chương ≤ 3 lượt cùng lúc (chỉ tập có khóa ghi, tức `core_ver` v4); qc-package ∥ qc-final ∥ vs-reference.
 - **Việc nặng xếp hàng**: render, Whisper, nén nguồn, chụp minh họa đi qua hàng đợi chung (`rz.heavy_slot` tự động trong `render.py`, `voice.py`, `contact_sheet.py`; lệnh khác: `heavy.py run --what <việc> --ep <mã> -- <lệnh>`). Không chạy hai việc nặng cùng lúc bằng cách khác.
 - **Làn**: 2 tập/ngày cần 3 làn tập + MrBeast. Trên Mac mini M2 16 GB: tối đa 3 làn, đóng phiên rảnh; `doctor.py` báo khi máy thiếu RAM/ổ.
@@ -44,6 +71,7 @@ Luật: hiến pháp `docs/channel-dna.md` → luật chuyên đề → sổ tay
 | 7 | Sếp đăng; số liệu ngày 7, 28; bài học | `dang-tai` | Sếp, Sonnet (vidIQ), Neon Med | |
 
 ## Luật điều phối
+- **Phân vai v5 (Sếp chốt 2026-12-07, từ E006; E004, E005 theo cách cũ)**: điều phối tập là **Gemini 4 Neon Medium** (mặc định) **hoặc Sonnet 5.5 Medium** (Gemini hết hạn mức hoặc hỏng 2 lần cùng một việc, hoặc bước cần vidIQ). Không quyết nội dung, không ghi ngoại lệ, không chốt; khác model với người chấm của bước mình chạy máy. Người chạy máy: Neon Medium → Codex `gpt-6.2-sol` Medium → Sonnet 5.5 Medium (thumbnail: Neon Low → Sonnet). Bảng đầy đủ: `docs/pipeline.md` mục 12, `core/config.yaml roles_v5`.
 - **Người làm không tự chấm.** Mọi lượt chấm là phiên mới qua `gemini_run.py` hoặc `gpt_review.py`, ghi kết quả có mã băm vào `qa/gates.jsonl`. Không sửa tay sổ cổng.
 - **Ngoại lệ chỉ Opus ghi**, kèm lý do cụ thể: `status.py override <mã> --gate … --reason …`. Ảnh nghi bị chấm nhầm thì ghi vào `qa/asset_override.md`, có h0 của cảnh.
 - **Trần vòng** (config.yaml `caps`, đếm theo lượt chấm; ảnh ghép đếm theo từng cảnh): quá trần thì máy tự đặt `can_sep: true` và mọi script dừng.

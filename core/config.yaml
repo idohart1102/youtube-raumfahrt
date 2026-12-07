@@ -105,6 +105,12 @@ captions:
   hook_free: 8.0            # không chú thích trong 8 s đầu (hook, lần chuyển cảnh đầu giây 5-8)
   role_who_max: 44          # "Sprecher, US-Militärfilm · 1962": vai trò + nguồn + năm
 
+# Hướng Ken Burns ổn định theo nội dung cảnh (core/scripts/motion_auto.py, sổ lỗi 85). Tập cũ giữ hành vi cũ (off).
+# from: giải `motion: "auto"` khai ở cảnh (chọn bật, không đổi băm cảnh nào đã có). default_from: cảnh still/ai bỏ trống motion tự chọn.
+motion_auto:
+  from: 5
+  default_from: 6
+
 # LUẬT DỰNG SA BÀN / MINH HỌA (Sếp chốt 2026-12-06; craft-playbook.md B.5): asset PNG nền trong + Remotion lo chuyển động.
 # Máy (check_cutout.py; prep_assets.py gọi, plan_lint.py sabaan_asset_checks) CHẶN từ tập 'from'; E003 (cảnh sửa mới), E004 (cảnh
 # còn soi/sửa) chỉ cảnh báo và Opus chạy check_cutout.py tay; E001-E002 giữ nguyên.
@@ -166,7 +172,83 @@ models:
   carbon: gemini-4-carbon-medium
   gpt_review: gpt-6.2-sol
   gpt_low: gpt-6.2-sol           # chạy với model_reasoning_effort=low khi giao kho
-  image: cx/gpt-image-2.6-sunburst
+  image: cx/gpt-image-2.6-sunburst   # vai TẠO ẢNH AI (Sếp chốt 2026-12-07): 9router, gpt-image-2.6 sunburst; chỉ ở chỗ luật cho ảnh 9router (docs/pipeline.md mục 12)
+  claude_opus: claude-opus-5-5
+  claude_sonnet: claude-sonnet-5-5
+
+roles_v5:        # phân vai model v5 (Sếp chốt 2026-12-07; research/model-roles-v5.md mục 11; docs/pipeline.md mục 12). Máy đọc qua core/scripts/roles.py
+                 # (gemini_run.py, gpt_review.py, gen_images.py, pack.py, facts_xcheck.py); tập trước 'from' giữ bảng cũ (cùng model id).
+  from: 6        # áp từ E006; E004, E005 giữ cách cũ tới khi xong
+  orchestrator:  # điều phối tập: không quyết nội dung, không tự chấm
+    default: {model: gemini-4-neon-medium, effort: medium}
+    fallback: {model: claude-sonnet-5-5, effort: medium}   # khi Gemini hết hạn mức / hỏng 2 lần cùng việc / bước cần vidIQ
+  machine_runner:        # người chạy máy; luôn khác model với người chấm của bước
+    chain: [gemini-4-neon-medium, gpt-6.2-sol, claude-sonnet-5-5]
+    codex: {model: gpt-6.2-sol, effort: medium}
+    thumbnail_chain: [gemini-4-neon-low, claude-sonnet-5-5]
+  efforts:
+    opus: {high: [chon_hinh, viet_kich_ban, ke_hoach_canh, chot], medium: [loc_de, dong_goi_gd1, thumbnail_metadata]}
+    sonnet: medium
+    gpt_review: medium                 # như gpt_review.py (model_reasoning_effort=medium)
+    gemini: theo tên model             # Neon High chỉ chấm; Neon Medium chạy máy + chấm dữ kiện/lời hứa/gói + tóm script.vi.md + quét sóng + sau đăng; Neon Low tìm tư liệu + chạy máy thumbnail; Carbon Medium nghiên cứu + chấm thumbnail
+  image_gen:             # vai tạo ảnh AI: Opus viết ý đồ/prompt → người chạy máy gọi 9router (gen_images.py) → GPT soi
+    model: cx/gpt-image-2.6-sunburst
+    scope: [minh_hoa, sa_ban]          # thứ tự asset: ảnh thật cắt nền → mô hình 3D NASA → 9router (nền luôn 9router; chủ thể kể cả vật có tên nếu không có ảnh thật/3D NASA, kèm ref + soi "đúng chi tiết" ĐẠT; 2026-12-07); không tính vào sàn tư liệu thật
+  # người chấm của từng bước (model id). Người chạy máy/điều phối của bước = chuỗi trừ mọi người chấm của bước ("người làm không
+  # tự chấm", model-roles-v5 mục 4.2, 11.1). roles.py runner/orchestrator đọc bảng này; doctor.py báo bước nào không còn ai chạy máy.
+  steps:
+    tu_lieu: {graders: [claude-opus-5-5]}                       # 2a
+    brief: {graders: [gemini-4-neon-medium, gpt-6.2-sol]}        # 3b fact-check Neon Medium + GPT kiểm chéo
+    dong_goi: {graders: [gemini-4-neon-medium]}                  # 2b qc-promise
+    script_vi: {graders: []}                                     # 3c+ tài liệu cho Sếp, không chấm
+    kich_ban: {graders: [gemini-4-neon-high, gpt-6.2-sol]}       # 3c-3d máy quanh kịch bản (lint, bảng phủ, gửi chấm); Opus viết
+    giong: {graders: [gemini-4-neon-high]}                       # 4a
+    dung: {graders: [gpt-6.2-sol, gemini-4-neon-high]}           # 4b-4e: bỏ Codex vì GPT soi
+    tao_anh: {graders: [gpt-6.2-sol]}                            # 9router: người gọi không là Codex
+    thumbnail: {graders: [gemini-4-carbon-medium, gpt-6.2-sol, gemini-4-neon-medium], chain: thumbnail_chain}
+    metadata: {graders: [gemini-4-neon-medium]}                  # qc-package
+    ban_cuoi: {graders: [gemini-4-neon-high]}                    # 6a-b
+    giao_kho: {graders: []}                                      # 6d
+  # vai gemini_run.py → khóa models (tập từ 'from'; tập cũ dùng bảng ROLES trong gemini_run.py, cùng model)
+  gemini_roles:
+    topic-scout: gemini_med
+    research: carbon
+    footage-scout: gemini_low
+    fact-check: gemini_med
+    qc-promise: gemini_med
+    qc-script: gemini_high
+    qc-voice: gemini_high
+    qc-lexicon: gemini_high
+    builder-p2: gemini_med
+    qc-chapter: gemini_high
+    qc-thumbnail: carbon
+    qc-package: gemini_med
+    qc-final: gemini_high
+    vs-reference: gemini_high
+    analyst: gemini_med
+    script-vi: gemini_med              # tóm script.vi.md theo khung cố định (core/templates/briefs/script-vi.md), không chặn
+    playbook-check: gemini_med         # đối chiếu sổ tay đạo diễn với luật kênh (một lần, cập nhật mỗi 5 tập)
+  # phiên Opus (bảng 4.3) → mức; pack.py ghi vào đầu gói. High ở chọn hình, viết, chốt; Medium ở lọc đề, đóng gói, thumbnail
+  opus_sessions:
+    loc-de: medium
+    dong-goi: medium
+    brief: high
+    viet-kich-ban: high
+    sua-kich-ban: high
+    bang-phu: high
+    ke-hoach-chuong: high
+    minh-hoa: high
+    sua-noi-dung: high
+    thumbnail: medium
+    chot: high
+  pack_max_tokens: 60000          # gói đầu vào mỗi phiên Opus, kể cả ảnh (model-roles-v5 4.3)
+  concentration_max: 0.40         # coverage.py: một nguồn quá phần này của thời lượng dự kiến một chương thì cảnh báo (4.2, bước 3d)
+  candidates:                     # tờ ứng viên (candidates.py; 4.2 bước 4b, 4.5 mục 5)
+    per_page: 3                   # tối đa 3 ứng viên mỗi mốc lời, mỗi trang 1 mốc
+    frames: 3                     # 3 khung mỗi ứng viên
+    frame_w: 470                  # px ngang mỗi khung (đọc được chữ trên khung sau khi Claude thu ảnh về ~1,15 MP)
+    page_tokens: 1700             # ước token mỗi trang ảnh (Claude ~1.600-1.800 bất kể lưới)
+    min_moc_s: 4.0                # mốc lời = câu; câu liền nhau gộp tới khi mốc dài >= 4 s (E003 ~4,8 s mỗi cảnh) để số mốc ≈ số cảnh
 
 caps:          # trần vòng (bộ máy bản 4, mục 6)
   script: 3

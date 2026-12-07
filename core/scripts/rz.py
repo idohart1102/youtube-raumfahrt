@@ -141,6 +141,20 @@ def labels3(ep: Path) -> bool:
     return ep_num(ep) >= int((CFG.get('captions') or {}).get('from', 10 ** 6))
 
 
+def motion_auto_mode(ep: Path) -> str:
+    """Hướng Ken Burns ổn định theo nội dung (motion_auto.py, sổ lỗi 85). 'off': không giải "auto" (tập khóa core cũ); 'optin': giải
+    `motion: "auto"` khai ở cảnh (không đổi băm cảnh nào đã có); 'default': cảnh still/ai bỏ trống `motion` cũng tự chọn.
+    Config `motion_auto.from` / `default_from`; status.yaml `motion_auto: off|optin|default` ghi đè. Không bao giờ tự bật cho tập cũ."""
+    v = status(ep).get('motion_auto')
+    if v in ('off', 'optin', 'default'):
+        return v
+    K = CFG.get('motion_auto') or {}
+    n = ep_num(ep)
+    if n >= int(K.get('default_from', 10 ** 6)):
+        return 'default'
+    return 'optin' if n >= int(K.get('from', 10 ** 6)) else 'off'
+
+
 def ep_num(ep: Path) -> int:
     m = re.match(r'E(\d{3})', Path(ep).name)
     return int(m.group(1)) if m else 0

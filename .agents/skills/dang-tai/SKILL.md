@@ -4,6 +4,11 @@ description: Bước 7 của Raumzeugen - khi Sếp lấy video từ kho để �
 ---
 
 # Đăng và đo
+
+## Phân vai v5 (từ E006; E004, E005 giữ cách cũ bên dưới)
+Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` mục 12; máy: `roles.py`, `runner.py`, `core/runner_perms.yaml`. Người chạy máy chỉ làm việc cơ học (danh sách 4.4), lệnh lấy từ `runner.py cmd <bước> --ep <mã>`; hỏng 2 lần cùng việc thì `--skip 1` (người kế), ghi `log.md`. Mọi việc đổi chữ kịch bản, nguồn, nghĩa cảnh, ngoại lệ về Opus. Phiên Opus nhận đúng một gói `pack.py <mã> --session <phiên>` (≤ 60k token), không tự mở `edl.json` cả tập, `gates.jsonl`, `log.md`, phiếu nguyên file.
+- Phân tích số liệu sau đăng: Neon Medium (`gemini_run.py --role analyst`); vidIQ: Sonnet 5.5 Medium. Sếp đăng.
+
 1. **Trước khi đăng** (người đăng làm, Claude soạn sẵn nếu Sếp cần):
    - Kênh phải khớp bộ áo của video (`docs/bo-ao.md`).
    - **Sếp chọn thumbnail lúc đăng** (luật v5.4 mục 3.5, Sếp chốt 2026-12-06): kho có cả 2 phương án `<mã>_thumb_PA1-…` (bản khuyên) và `PA2-…`, tên mang điểm vidIQ và nghĩa tiếng Việt; Sếp chọn 1 bản để tải lên, không ai chờ trước đó. Sếp chọn "cả 2" thì bật Test & Compare với 2 ảnh đó. Muốn lưu lựa chọn (không bắt buộc): `status.py thumb-choice <mã> --pick 1|2|both --note "Sếp chọn khi đăng, <ngày>"`; ghi biến thể bản đã đăng vào `research/so-dong-goi.md`. Sổ kho ghi "THUMBNAIL CHƯA GIAO" thì chưa đăng: `thumb-offer` rồi `deliver.py thumb <mã>` (`deliver.py published` chặn khi thumbnail chưa giao).

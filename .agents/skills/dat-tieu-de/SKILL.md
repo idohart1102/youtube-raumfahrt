@@ -4,6 +4,11 @@ description: Đặt và chọn tiêu đề video cho kênh Raumzeugen (và kênh
 ---
 
 # Đặt tiêu đề từ mẫu thắng thật (Sếp duyệt phương pháp 2026-12-06)
+
+## Phân vai v5 (từ E006; E004, E005 giữ cách cũ bên dưới)
+Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` mục 12; máy: `roles.py`, `runner.py`, `core/runner_perms.yaml`. Người chạy máy chỉ làm việc cơ học (danh sách 4.4), lệnh lấy từ `runner.py cmd <bước> --ep <mã>`; hỏng 2 lần cùng việc thì `--skip 1` (người kế), ghi `log.md`. Mọi việc đổi chữ kịch bản, nguồn, nghĩa cảnh, ngoại lệ về Opus. Phiên Opus nhận đúng một gói `pack.py <mã> --session <phiên>` (≤ 60k token), không tự mở `edl.json` cả tập, `gates.jsonl`, `log.md`, phiếu nguyên file.
+- vidIQ (nhánh A, chấm `vidiq_score_title`): Sonnet 5.5 Medium (điều phối bước này là Sonnet). Rút khung, viết nháp, chọn top 3: Opus Medium trong phiên `loc-de` (phiếu đề) hoặc `dong-goi` (gđ1). Sếp duyệt qua MrBeast.
+
 Đây là **chỗ duy nhất** quy định cách đặt và chọn tiêu đề. `quet-song`, `dong-goi`, `san-xuat-tap`, `docs/pipeline.md` trỏ về đây. Cách cũ (tự nghĩ vài tiêu đề rồi chấm điểm) bỏ.
 
 Luật gốc vẫn là `docs/title-thumbnail-rules.md` v4.9 (độ dài, từ cấm, khuôn K1-K10, xoay vòng, mục 1 điểm 6 về chép công thức và cụm mở đầu phổ thông). Skill mâu thuẫn với file luật thì **file luật thắng**; đổi file luật phải hỏi MrBeast.

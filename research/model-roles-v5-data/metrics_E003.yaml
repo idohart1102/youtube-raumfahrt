@@ -1,0 +1,142 @@
+steps:
+  kich-ban:
+    tu: '10:16'
+    den: '23:32'
+    phut: 796
+    luot: 15
+    truot: 4
+  thu-ten-giong:
+    tu: '11:55'
+    den: '15:37'
+    phut: 222
+    luot: 17
+    truot: 9
+  ke-hoach-canh-anh-ghep:
+    tu: '15:48'
+    den: '23:34'
+    phut: 466
+    luot: 141
+    truot: 76
+  thumbnail-metadata:
+    tu: '12:05'
+    den: '23:27'
+    phut: 681
+    luot: 14
+    truot: 3
+  cham-chuong:
+    tu: '19:24'
+    den: '23:42'
+    phut: 258
+    luot: 32
+    truot: 11
+  ban-cuoi-chot:
+    tu: '19:18'
+    den: 01:06
+    phut: 348
+    luot: 11
+    truot: 0
+gates:
+  promise:
+    luot: 2
+    truot: 1
+  script-machine:
+    luot: 7
+    truot: 1
+  facts:
+    luot: 2
+    truot: 0
+  coverage-machine:
+    luot: 30
+    truot: 8
+  coverage:
+    luot: 10
+    truot: 10
+  script:
+    luot: 4
+    truot: 2
+  lexicon:
+    luot: 9
+    truot: 6
+  thumbnail-vidiq:
+    luot: 6
+    truot: 3
+  voice-machine:
+    luot: 4
+    truot: 0
+  voice:
+    luot: 4
+    truot: 3
+  plan-lint:
+    luot: 104
+    truot: 54
+  sheet-run:
+    luot: 32
+    truot: 18
+  thumbnail-gpt:
+    luot: 2
+    truot: 0
+  thumbnail:
+    luot: 2
+    truot: 0
+  audio-master:
+    luot: 3
+    truot: 0
+  meta:
+    luot: 4
+    truot: 0
+  chapter:
+    luot: 32
+    truot: 11
+  package:
+    luot: 2
+    truot: 0
+  render-check:
+    luot: 2
+    truot: 0
+  vs-reference:
+    luot: 2
+    truot: 0
+  final:
+    luot: 2
+    truot: 0
+  asset:
+    luot: 5
+    truot: 4
+chuong:
+  so_chuong: 9
+  luot: 32
+  truot_luot_dau: 5
+  nhieu_nhat: ch04
+tong_phut: 920
+da_giao_kho: true
+dung:
+  go_co: 11
+  ap_bang: 3
+  cho_nguoi: 2
+  phut_cho: 169
+  ngoai_le_sep: 0
+lam_that_phut: 668
+cho_phut: 252
+dung_luong:
+  tts_ky_tu: 22861
+  tts_ky_tu_kich_ban: 12602
+  tts_gap: 1.81
+  gemini_luot: 63
+  gemini_phut: 217
+  neon_high_luot: 53
+  gpt_ban_ghi: 334
+  vidiq_luot: 6
+  anh_ai: 1
+tien_usd:
+  tts: 2.29
+  gemini: 18.9
+  gpt: 16.7
+  anh_ai: 0.1
+  vidiq: 0.6
+  tong_da_biet_gia: 38.59
+token_claude:
+  luot: 917
+  doc_ngu_canh: 430853226
+  ghi_ngu_canh: 2618985
+  dau_ra: 617021
+
