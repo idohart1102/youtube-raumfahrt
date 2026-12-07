@@ -1,0 +1,196 @@
+
+##### E001 gates=208 2026-12-05T02:09:23 -> 2026-12-05T18:58:01
+  promise                      n=  2 fail=  0 scores=[94.0, 88.0]..[94.0, 88.0] by=['gemini-4-neon-medium'] 12-05T02:09->12-05T08:07
+  script-machine               n= 10 fail=  2 scores=[]..[] by=['script_check.py'] 12-05T02:40->12-05T18:04
+  facts                        n=  6 fail=  0 scores=[95.0, 90.0, 96.0]..[96.0, 95.0] by=['gemini-4-neon-medium'] 12-05T02:41->12-05T17:12
+  script                       n=  8 fail=  3 scores=[82.0, 87.0, 92.0]..[89.0, 90.0] by=['gemini-4-neon-high'] 12-05T03:17->12-05T18:08
+  asset                        n=  6 fail=  4 scores=[]..[] by=['gpt-6.2-sol'] 12-05T03:30->12-05T16:15
+  voice-machine                n= 20 fail=  0 scores=[99.2, 99.1, 99.1]..[99.0, 99.0] by=['voice.py'] 12-05T03:37->12-05T18:03
+  voice                        n= 11 fail=  6 scores=[61.0, 84.0, 88.0]..[97.0, 96.0] by=['gemini-4-neon-high'] 12-05T03:41->12-05T17:41
+  plan-lint                    n= 43 fail= 11 scores=[]..[] by=['plan_lint.py'] 12-05T08:07->12-05T17:43
+  audio-master                 n=  7 fail=  0 scores=[]..[] by=['mix_audio.py'] 12-05T08:27->12-05T17:44
+  meta                         n=  8 fail=  2 scores=[]..[] by=['meta_check.py'] 12-05T08:27->12-05T18:12
+  sheet-run                    n= 24 fail= 12 scores=[]..[] by=['gpt-6.2-sol'] 12-05T08:28->12-05T17:47
+  thumbnail-gpt                n=  3 fail=  0 scores=[]..[] by=['gpt-6.2-sol'] 12-05T08:28->12-05T09:08
+  thumbnail                    n=  3 fail=  1 scores=[74.0, 91.0, 90.0]..[91.0, 90.0] by=['gemini-4-carbon-medium'] 12-05T08:34->12-05T09:13
+  thumbnail-vidiq              n=  3 fail=  2 scores=[81, 81, 81]..[81, 81] by=['vidIQ (Sonnet)'] 12-05T09:07->12-05T09:08
+  chapter:ch00                 n=  3 fail=  2 scores=[71.0, 70.0, 88.0]..[70.0, 88.0] by=['gemini-4-neon-high'] 12-05T09:13->12-05T14:19
+  chapter:ch01                 n=  5 fail=  4 scores=[57.0, 71.0, 81.0]..[77.0, 89.0] by=['gemini-4-neon-high'] 12-05T09:24->12-05T14:38
+  chapter:ch02                 n=  3 fail=  2 scores=[70.0, 77.0, 86.0]..[77.0, 86.0] by=['gemini-4-neon-high'] 12-05T09:31->12-05T14:43
+  chapter:ch03                 n=  6 fail=  5 scores=[66.0, 76.0, 74.0]..[74.0, 88.0] by=['gemini-4-neon-high'] 12-05T09:41->12-05T16:12
+  chapter:ch04                 n=  3 fail=  2 scores=[75.0, 75.0, 91.0]..[75.0, 91.0] by=['gemini-4-neon-high'] 12-05T09:46->12-05T14:50
+  chapter:ch05                 n=  3 fail=  2 scores=[78.0, 85.0, 87.0]..[85.0, 87.0] by=['gemini-4-neon-high'] 12-05T09:53->12-05T14:53
+  chapter:ch06                 n=  4 fail=  3 scores=[78.0, 81.0, 80.0]..[80.0, 89.0] by=['gemini-4-neon-high'] 12-05T10:03->12-05T15:30
+  chapter:ch07                 n=  4 fail=  3 scores=[74.0, 75.0, 80.0]..[80.0, 90.0] by=['gemini-4-neon-high'] 12-05T13:40->12-05T16:01
+  chapter:ch08                 n= 13 fail= 13 scores=[71.0, 73.0, 68.0]..[79.0, 80.0] by=['gemini-4-neon-high'] 12-05T13:50->12-05T17:54
+  chapter:ch09                 n=  2 fail=  1 scores=[71.0, 86.0]..[71.0, 86.0] by=['gemini-4-neon-high'] 12-05T13:58->12-05T15:12
+  package                      n=  2 fail=  1 scores=[81.0, 97.0]..[81.0, 97.0] by=['gemini-4-neon-medium'] 12-05T18:11->12-05T18:14
+  override:chapter:ch08        n=  1 fail=  0 scores=[]..[] by=['sep (chủ kênh)'] 12-05T18:33->12-05T18:33
+  render-check                 n=  1 fail=  0 scores=[]..[] by=['render.py'] 12-05T18:35->12-05T18:35
+  final                        n=  1 fail=  1 scores=[84.3]..[84.3] by=['gemini-4-neon-high'] 12-05T18:51->12-05T18:51
+  vs-reference                 n=  1 fail=  1 scores=[67.3]..[67.3] by=['gemini-4-neon-high'] 12-05T18:57->12-05T18:57
+  override:final               n=  1 fail=  0 scores=[]..[] by=['sep (chủ kênh)'] 12-05T18:57->12-05T18:57
+  override:vs-reference        n=  1 fail=  0 scores=[]..[] by=['opus (ngoại lệ)'] 12-05T18:58->12-05T18:58
+  gemini: {'qc-promise': 2, 'footage-scout': 1, 'research': 1, 'fact-check': 6, 'qc-script': 8, 'qc-voice': 11, 'qc-thumbnail': 3, 'qc-chapter': 46, 'qc-package': 2, 'qc-final': 1, 'vs-reference': 1}  secs total=18347 fails=0
+
+##### E002 gates=257 2026-12-05T15:18:25 -> 2026-12-06T19:10:28
+  promise                      n=  3 fail=  0 scores=[86.0, 91.0, 91.0]..[91.0, 91.0] by=['gemini-4-neon-medium'] 12-05T15:18->12-05T18:21
+  script-machine               n= 18 fail=  5 scores=[]..[] by=['script_check.py'] 12-05T15:22->12-05T23:30
+  facts                        n=  5 fail=  2 scores=[85.0, 88.0, 94.0]..[92.0, 95.0] by=['gemini-4-neon-medium'] 12-05T15:27->12-05T19:08
+  script                       n=  6 fail=  1 scores=[87.0, 94.0, 93.0]..[93.0, 93.0] by=['gemini-4-neon-high'] 12-05T15:40->12-05T23:34
+  override:script-machine      n=  3 fail=  0 scores=[]..[] by=['opus (ngoại lệ)'] 12-05T16:28->12-05T19:04
+  meta                         n= 13 fail=  2 scores=[]..[] by=['meta_check.py'] 12-05T18:11->12-06T19:09
+  thumbnail-gpt                n=  8 fail=  1 scores=[]..[] by=['gpt-6.2-sol'] 12-05T18:12->12-06T17:42
+  package                      n=  7 fail=  1 scores=[83.0, 97.0, 97.0]..[94.0, 93.0] by=['gemini-4-neon-medium'] 12-05T18:13->12-06T19:10
+  thumbnail                    n=  9 fail=  1 scores=[88.0, 91.0, 86.0]..[88.0, 88.0] by=['gemini-4-carbon-medium'] 12-05T18:19->12-06T17:39
+  thumbnail-vidiq              n= 10 fail=  4 scores=[80, 50, 80]..[94, 81] by=['vidIQ (Sonnet)'] 12-05T18:31->12-06T17:39
+  voice-machine                n=  7 fail=  0 scores=[98.8, 98.9, 98.9]..[98.9, 98.9] by=['voice.py'] 12-05T19:40->12-05T23:36
+  voice                        n=  4 fail=  1 scores=[91.0, 98.0, 97.0]..[97.0, 98.0] by=['gemini-4-neon-high'] 12-05T19:42->12-05T23:38
+  plan-lint                    n= 86 fail= 37 scores=[]..[] by=['plan_lint.py'] 12-05T20:10->12-06T13:37
+  sheet-run                    n= 24 fail= 22 scores=[]..[] by=['gpt-6.2-sol'] 12-05T20:28->12-06T13:43
+  lexicon                      n=  1 fail=  0 scores=[100.0]..[100.0] by=['gemini-4-neon-high'] 12-05T20:51->12-05T20:51
+  audio-master                 n=  3 fail=  0 scores=[]..[] by=['mix_audio.py'] 12-05T21:24->12-06T09:11
+  chapter:ch00                 n=  3 fail=  1 scores=[69.0, 88.0, 92.0]..[88.0, 92.0] by=['gemini-4-neon-high'] 12-05T21:38->12-06T10:02
+  chapter:ch01                 n=  3 fail=  2 scores=[80.0, 93.0, 89.0]..[93.0, 89.0] by=['gemini-4-neon-high'] 12-05T21:45->12-06T10:22
+  chapter:ch02                 n=  3 fail=  2 scores=[77.0, 85.0, 89.0]..[85.0, 89.0] by=['gemini-4-neon-high'] 12-05T21:52->12-05T23:28
+  chapter:ch03                 n=  5 fail=  4 scores=[70.0, 68.0, 77.0]..[84.0, 81.0] by=['gemini-4-neon-high'] 12-05T22:00->12-06T00:38
+  chapter:ch04                 n=  5 fail=  4 scores=[70.0, 70.0, 78.0]..[84.0, 75.0] by=['gemini-4-neon-high'] 12-05T22:09->12-06T00:39
+  chapter:ch05                 n=  4 fail=  3 scores=[66.0, 83.0, 81.0]..[81.0, 88.0] by=['gemini-4-neon-high'] 12-05T22:16->12-05T23:50
+  chapter:ch06                 n=  4 fail=  3 scores=[60.0, 60.0, 70.0]..[70.0, 80.0] by=['gemini-4-neon-high'] 12-05T22:24->12-05T23:52
+  chapter:ch07                 n=  5 fail=  3 scores=[64.0, 85.0, 76.0]..[86.0, 79.0] by=['gemini-4-neon-high'] 12-05T23:02->12-06T10:30
+  render-check                 n=  5 fail=  3 scores=[]..[] by=['render.py'] 12-06T00:05->12-06T14:45
+  override:render-check        n=  3 fail=  0 scores=[]..[] by=['opus (ngoại lệ)'] 12-06T00:05->12-06T03:43
+  final                        n=  3 fail=  1 scores=[86.0, 89.7, 89.0]..[89.7, 89.0] by=['gemini-4-neon-high'] 12-06T00:22->12-06T15:01
+  vs-reference                 n=  2 fail=  0 scores=[73.3, 72.7]..[73.3, 72.7] by=['gemini-4-neon-high'] 12-06T00:32->12-06T10:58
+  override:final               n=  1 fail=  0 scores=[]..[] by=['sep (chủ kênh)'] 12-06T00:41->12-06T00:41
+  override:chapter:ch01        n=  1 fail=  0 scores=[]..[] by=['mrbeast (thay Sếp)'] 12-06T10:23->12-06T10:23
+  override:chapter:ch07        n=  1 fail=  0 scores=[]..[] by=['mrbeast (thay Sếp)'] 12-06T10:30->12-06T10:30
+  asset                        n=  1 fail=  0 scores=[]..[] by=['gpt-6.2-sol'] 12-06T10:31->12-06T10:31
+  override:vs-reference        n=  1 fail=  0 scores=[]..[] by=['opus (ngoại lệ)'] 12-06T14:48->12-06T14:48
+  gemini: {'footage-scout': 1, 'qc-promise': 3, 'research': 1, 'fact-check': 5, 'qc-script': 6, 'qc-package': 7, 'qc-thumbnail': 9, 'qc-voice': 4, 'qc-lexicon': 1, 'qc-chapter': 32, 'qc-final': 3, 'vs-reference': 2}  secs total=16756 fails=0
+
+##### E003 gates=274 2026-12-06T10:16:17 -> 2026-12-07T01:06:15
+  promise                      n=  2 fail=  1 scores=[76.0, 88.0]..[76.0, 88.0] by=['gemini-4-neon-medium'] 12-06T10:16->12-06T10:21
+  script-machine               n=  7 fail=  1 scores=[]..[] by=['script_check.py'] 12-06T10:21->12-06T15:03
+  facts                        n=  2 fail=  0 scores=[91.0, 88.0]..[91.0, 88.0] by=['gemini-4-neon-medium'] 12-06T10:25->12-06T23:32
+  coverage-machine             n= 30 fail=  8 scores=[]..[] by=['coverage.py'] 12-06T10:38->12-06T15:03
+  coverage                     n= 10 fail= 10 scores=[]..[] by=['gpt-6.2-sol'] 12-06T10:55->12-06T15:03
+  override:coverage            n=  4 fail=  0 scores=[]..[] by=['opus (ngoại lệ)'] 12-06T11:34->12-06T15:03
+  script                       n=  4 fail=  2 scores=[81.0, 88.0, 86.0]..[86.0, 89.0] by=['gemini-4-neon-high'] 12-06T11:38->12-06T15:07
+  lexicon                      n=  9 fail=  6 scores=[78.0, 45.0, 40.0]..[45.0, 100.0] by=['gemini-4-neon-high'] 12-06T11:55->12-06T15:33
+  thumbnail-vidiq              n=  6 fail=  3 scores=[81, 81, 84]..[84, 81] by=['vidIQ (Sonnet)'] 12-06T12:05->12-06T18:42
+  voice-machine                n=  4 fail=  0 scores=[98.5, 98.8, 98.6]..[98.6, 98.8] by=['voice.py'] 12-06T15:15->12-06T15:35
+  voice                        n=  4 fail=  3 scores=[71.0, 86.0, 81.0]..[81.0, 97.0] by=['gemini-4-neon-high'] 12-06T15:19->12-06T15:37
+  plan-lint                    n=104 fail= 54 scores=[]..[] by=['plan_lint.py'] 12-06T15:48->12-06T23:33
+  sheet-run                    n= 32 fail= 18 scores=[]..[] by=['gpt-6.2-sol'] 12-06T16:36->12-06T23:34
+  thumbnail-gpt                n=  2 fail=  0 scores=[]..[] by=['gpt-6.2-sol'] 12-06T17:56->12-06T18:43
+  thumbnail                    n=  2 fail=  0 scores=[90.0, 92.0]..[90.0, 92.0] by=['gemini-4-carbon-medium'] 12-06T18:02->12-06T18:47
+  audio-master                 n=  3 fail=  0 scores=[]..[] by=['mix_audio.py'] 12-06T19:18->12-06T22:06
+  meta                         n=  4 fail=  0 scores=[]..[] by=['meta_check.py'] 12-06T19:19->12-06T23:27
+  chapter:ch00                 n=  3 fail=  1 scores=[79.0, 91.0, 92.0]..[91.0, 92.0] by=['gemini-4-neon-high'] 12-06T19:24->12-06T22:26
+  chapter:ch01                 n=  4 fail=  2 scores=[79.0, 81.0, 87.0]..[87.0, 87.0] by=['gemini-4-neon-high'] 12-06T20:00->12-06T22:28
+  chapter:ch02                 n=  6 fail=  3 scores=[87.0, 79.0, 79.0]..[88.0, 92.0] by=['gemini-4-neon-high'] 12-06T20:03->12-06T22:31
+  chapter:ch03                 n=  2 fail=  0 scores=[88.0, 89.0]..[88.0, 89.0] by=['gemini-4-neon-high'] 12-06T20:07->12-06T21:08
+  chapter:ch04                 n=  7 fail=  2 scores=[69.0, 90.0, 82.0]..[92.0, 93.0] by=['gemini-4-neon-high'] 12-06T20:12->12-06T23:42
+  chapter:ch05                 n=  4 fail=  2 scores=[83.0, 0.0, 96.0]..[96.0, 94.0] by=['gemini-4-neon-high'] 12-06T20:15->12-06T22:34
+  chapter:ch06                 n=  3 fail=  1 scores=[81.0, 86.0, 93.0]..[86.0, 93.0] by=['gemini-4-neon-high'] 12-06T20:21->12-06T22:36
+  chapter:ch07                 n=  1 fail=  0 scores=[92.0]..[92.0] by=['gemini-4-neon-high'] 12-06T20:24->12-06T20:24
+  chapter:ch08                 n=  2 fail=  0 scores=[90.0, 92.0]..[90.0, 92.0] by=['gemini-4-neon-high'] 12-06T20:28->12-06T21:12
+  package                      n=  2 fail=  0 scores=[95.0, 93.0]..[95.0, 93.0] by=['gemini-4-neon-medium'] 12-06T22:25->12-06T23:28
+  render-check                 n=  2 fail=  0 scores=[]..[] by=['render.py'] 12-06T23:13->12-07T00:44
+  vs-reference                 n=  2 fail=  0 scores=[73.7, 75.3]..[73.7, 75.3] by=['gemini-4-neon-high'] 12-06T23:24->12-07T01:06
+  final                        n=  2 fail=  0 scores=[91.0, 89.7]..[91.0, 89.7] by=['gemini-4-neon-high'] 12-06T23:26->12-07T00:57
+  asset                        n=  5 fail=  4 scores=[]..[] by=['gpt-6.2-sol'] 12-06T23:29->12-06T23:32
+  gemini: {'footage-scout': 1, 'research': 1, 'qc-promise': 2, 'fact-check': 2, 'qc-script': 4, 'qc-lexicon': 9, 'qc-voice': 4, 'qc-thumbnail': 2, 'qc-chapter': 32, 'qc-package': 2, 'vs-reference': 2, 'qc-final': 2}  secs total=13033 fails=0
+
+##### E004 gates=251 2026-12-06T10:35:53 -> 2026-12-07T10:16:42
+  script-machine               n=  8 fail=  1 scores=[]..[] by=['script_check.py'] 12-06T10:35->12-07T02:53
+  coverage-machine             n= 34 fail=  6 scores=[]..[] by=['coverage.py'] 12-06T10:55->12-07T02:54
+  coverage                     n= 14 fail=  9 scores=[]..[] by=['gpt-6.2-sol'] 12-06T11:10->12-07T02:54
+  facts                        n=  2 fail=  0 scores=[92.0, 92.0]..[92.0, 92.0] by=['gemini-4-neon-medium'] 12-06T11:15->12-07T10:15
+  thumbnail-vidiq              n=  7 fail=  3 scores=[97, 82, 93]..[86, 86] by=['vidIQ (Sonnet)'] 12-06T11:31->12-06T23:15
+  thumbnail-gpt                n=  3 fail=  1 scores=[]..[] by=['gpt-6.2-sol'] 12-06T11:32->12-06T17:43
+  thumbnail                    n=  3 fail=  1 scores=[92.0, 72.0, 91.0]..[72.0, 91.0] by=['gemini-4-carbon-medium'] 12-06T11:38->12-06T17:47
+  script                       n=  4 fail=  2 scores=[84.0, 90.0, 92.0]..[92.0, 94.0] by=['gemini-4-neon-high'] 12-06T12:47->12-07T02:57
+  lexicon                      n=  5 fail=  4 scores=[95.0, 60.0, 50.0]..[40.0, 95.0] by=['gemini-4-neon-high'] 12-06T13:02->12-06T13:08
+  voice-machine                n=  3 fail=  0 scores=[98.6, 98.6, 98.6]..[98.6, 98.6] by=['voice.py'] 12-06T13:17->12-07T03:08
+  voice                        n=  3 fail=  1 scores=[78.0, 95.0, 98.0]..[95.0, 98.0] by=['gemini-4-neon-high'] 12-06T13:25->12-07T03:10
+  plan-lint                    n= 75 fail= 32 scores=[]..[] by=['plan_lint.py'] 12-06T13:31->12-07T09:22
+  sheet-run                    n= 19 fail= 14 scores=[]..[] by=['gpt-6.2-sol'] 12-06T14:42->12-07T09:24
+  audio-master                 n=  2 fail=  0 scores=[]..[] by=['mix_audio.py'] 12-06T15:04->12-07T03:15
+  prep-assets                  n= 11 fail=  0 scores=[]..[] by=['prep_assets.py'] 12-07T00:46->12-07T09:23
+  chapter:ch00                 n=  5 fail=  2 scores=[85.0, 79.0, 82.0]..[92.0, 93.0] by=['gemini-4-neon-high'] 12-07T00:59->12-07T09:44
+  chapter:ch01                 n=  3 fail=  0 scores=[92.0, 92.0, 89.0]..[92.0, 89.0] by=['gemini-4-neon-high'] 12-07T01:04->12-07T06:54
+  chapter:ch02                 n=  5 fail=  1 scores=[86.0, 87.0, 79.0]..[90.0, 91.0] by=['gemini-4-neon-high'] 12-07T01:08->12-07T09:48
+  chapter:ch03                 n=  3 fail=  0 scores=[90.0, 89.0, 89.0]..[89.0, 89.0] by=['gemini-4-neon-high'] 12-07T01:31->12-07T07:35
+  chapter:ch04                 n=  4 fail=  1 scores=[82.0, 90.0, 91.0]..[91.0, 92.0] by=['gemini-4-neon-high'] 12-07T01:40->12-07T09:09
+  chapter:ch05                 n=  3 fail=  0 scores=[89.0, 90.0, 87.0]..[90.0, 87.0] by=['gemini-4-neon-high'] 12-07T02:50->12-07T09:10
+  chapter:ch06                 n=  3 fail=  0 scores=[90.0, 86.0, 87.0]..[86.0, 87.0] by=['gemini-4-neon-high'] 12-07T03:35->12-07T09:30
+  chapter:ch07                 n=  3 fail=  1 scores=[74.0, 87.0, 91.0]..[87.0, 91.0] by=['gemini-4-neon-high'] 12-07T03:38->12-07T09:40
+  frame-check:ch02             n=  2 fail=  1 scores=[]..[] by=['frame_check.py'] 12-07T07:30->12-07T07:51
+  frame-check:ch03             n=  2 fail=  1 scores=[]..[] by=['frame_check.py'] 12-07T07:30->12-07T09:40
+  frame-check:ch04             n=  2 fail=  1 scores=[]..[] by=['frame_check.py'] 12-07T07:30->12-07T08:57
+  frame-check:ch05             n=  2 fail=  1 scores=[]..[] by=['frame_check.py'] 12-07T07:30->12-07T09:04
+  frame-check:ch06             n=  3 fail=  1 scores=[]..[] by=['frame_check.py'] 12-07T07:30->12-07T09:26
+  frame-check:ch07             n=  2 fail=  1 scores=[]..[] by=['frame_check.py'] 12-07T07:30->12-07T09:05
+  override:frame-check:ch02    n=  1 fail=  0 scores=[]..[] by=['opus (ngoại lệ)'] 12-07T07:31->12-07T07:31
+  override:frame-check:ch03    n=  1 fail=  0 scores=[]..[] by=['opus (ngoại lệ)'] 12-07T07:31->12-07T07:31
+  override:frame-check:ch04    n=  1 fail=  0 scores=[]..[] by=['opus (ngoại lệ)'] 12-07T07:31->12-07T07:31
+  override:frame-check:ch05    n=  1 fail=  0 scores=[]..[] by=['opus (ngoại lệ)'] 12-07T07:31->12-07T07:31
+  override:frame-check:ch06    n=  1 fail=  0 scores=[]..[] by=['opus (ngoại lệ)'] 12-07T07:31->12-07T07:31
+  override:frame-check:ch07    n=  1 fail=  0 scores=[]..[] by=['opus (ngoại lệ)'] 12-07T07:31->12-07T07:31
+  meta                         n=  3 fail=  2 scores=[]..[] by=['meta_check.py'] 12-07T09:17->12-07T09:17
+  package                      n=  1 fail=  0 scores=[96.0]..[96.0] by=['gemini-4-neon-medium'] 12-07T09:31->12-07T09:31
+  frame-check:ch00             n=  1 fail=  0 scores=[]..[] by=['frame_check.py'] 12-07T09:40->12-07T09:40
+  frame-check:ch01             n=  1 fail=  0 scores=[]..[] by=['frame_check.py'] 12-07T09:40->12-07T09:40
+  render-check                 n=  1 fail=  0 scores=[]..[] by=['render.py'] 12-07T09:54->12-07T09:54
+  final                        n=  1 fail=  0 scores=[88.3]..[88.3] by=['gemini-4-neon-high'] 12-07T10:10->12-07T10:10
+  promise                      n=  2 fail=  1 scores=[62.0, 88.0]..[62.0, 88.0] by=['gemini-4-neon-medium'] 12-07T10:12->12-07T10:16
+  gemini: {'footage-scout': 1, 'research': 1, 'fact-check': 2, 'qc-thumbnail': 3, 'qc-script': 4, 'qc-lexicon': 5, 'qc-voice': 3, 'qc-chapter': 29, 'qc-package': 1, 'qc-final': 1, 'qc-promise': 2}  secs total=11116 fails=0
+
+##### E005 gates=477 2026-12-06T10:33:56 -> 2026-12-07T18:56:30
+  script-machine               n= 14 fail=  3 scores=[]..[] by=['script_check.py'] 12-06T10:33->12-06T15:27
+  facts                        n=  3 fail=  1 scores=[88.0, 95.0, 94.0]..[95.0, 94.0] by=['gemini-4-neon-medium'] 12-06T10:56->12-06T15:13
+  thumbnail-vidiq              n= 10 fail=  6 scores=[94, 81, 93]..[83, 83] by=['vidIQ (Sonnet)'] 12-06T11:08->12-06T23:29
+  thumbnail-gpt                n=  5 fail=  4 scores=[]..[] by=['gpt-6.2-sol'] 12-06T11:08->12-06T17:52
+  thumbnail                    n=  5 fail=  4 scores=[72.0, 74.0, 70.0]..[76.0, 89.0] by=['gemini-4-carbon-medium'] 12-06T11:15->12-06T17:59
+  coverage-machine             n= 32 fail= 14 scores=[]..[] by=['coverage.py'] 12-06T12:25->12-06T15:27
+  coverage                     n= 12 fail=  6 scores=[]..[] by=['gpt-6.2-sol'] 12-06T12:46->12-06T15:28
+  override:coverage-machine    n=  1 fail=  0 scores=[]..[] by=['opus (ngoại lệ)'] 12-06T14:03->12-06T14:03
+  script                       n=  6 fail=  3 scores=[81.0, 91.0, 87.0]..[93.0, 93.0] by=['gemini-4-neon-high'] 12-06T14:18->12-06T15:32
+  lexicon                      n=  5 fail=  3 scores=[68.0, 82.0, 95.0]..[50.0, 100.0] by=['gemini-4-neon-high'] 12-06T14:45->12-06T15:37
+  voice-machine                n=  6 fail=  1 scores=[98.3, 98.3, 98.3]..[98.3, 98.3] by=['voice.py'] 12-06T15:26->12-06T15:41
+  voice                        n=  3 fail=  2 scores=[79.0, 85.0, 98.0]..[85.0, 98.0] by=['gemini-4-neon-high'] 12-06T15:35->12-06T15:44
+  plan-lint                    n=153 fail=100 scores=[]..[] by=['plan_lint.py'] 12-06T15:46->12-07T18:12
+  sheet-run                    n= 36 fail= 24 scores=[]..[] by=['gpt-6.2-sol'] 12-06T16:37->12-07T18:14
+  prep-assets                  n= 36 fail=  2 scores=[]..[] by=['prep_assets.py'] 12-07T00:00->12-07T18:13
+  audio-master                 n=  4 fail=  0 scores=[]..[] by=['mix_audio.py'] 12-07T00:59->12-07T10:37
+  meta                         n=  9 fail=  2 scores=[]..[] by=['meta_check.py'] 12-07T01:04->12-07T14:30
+  package                      n=  7 fail=  0 scores=[96.0, 94.0, 96.0]..[97.0, 97.0] by=['gemini-4-neon-medium'] 12-07T01:05->12-07T14:31
+  promise                      n=  2 fail=  1 scores=[72.0, 92.0]..[72.0, 92.0] by=['gemini-4-neon-medium'] 12-07T01:08->12-07T01:09
+  chapter:ch06                 n=  3 fail=  2 scores=[66.0, 71.0, 89.0]..[71.0, 89.0] by=['gemini-4-neon-high'] 12-07T05:05->12-07T12:01
+  chapter:ch02                 n=  4 fail=  2 scores=[78.0, 86.0, 82.0]..[82.0, 90.0] by=['gemini-4-neon-high'] 12-07T05:05->12-07T10:09
+  chapter:ch10                 n=  3 fail=  2 scores=[68.0, 74.0, 91.0]..[74.0, 91.0] by=['gemini-4-neon-high'] 12-07T05:05->12-07T14:27
+  chapter:ch01                 n=  5 fail=  3 scores=[68.0, 85.0, 83.0]..[87.0, 94.0] by=['gemini-4-neon-high'] 12-07T05:05->12-07T11:51
+  chapter:ch07                 n=  4 fail=  1 scores=[69.0, 87.0, 88.0]..[88.0, 93.0] by=['gemini-4-neon-high'] 12-07T05:05->12-07T18:38
+  chapter:ch00                 n=  4 fail=  3 scores=[72.0, 77.0, 78.0]..[78.0, 92.0] by=['gemini-4-neon-high'] 12-07T05:05->12-07T10:08
+  chapter:ch04                 n=  3 fail=  2 scores=[77.0, 79.0, 87.0]..[79.0, 87.0] by=['gemini-4-neon-high'] 12-07T05:05->12-07T10:15
+  chapter:ch05                 n=  4 fail=  3 scores=[73.0, 79.0, 75.0]..[75.0, 91.0] by=['gemini-4-neon-high'] 12-07T05:05->12-07T11:58
+  chapter:ch09                 n=  3 fail=  1 scores=[78.0, 80.0, 93.0]..[80.0, 93.0] by=['gemini-4-neon-high'] 12-07T05:05->12-07T14:23
+  chapter:ch08                 n=  4 fail=  2 scores=[77.0, 83.0, 73.0]..[73.0, 93.0] by=['gemini-4-neon-high'] 12-07T05:06->12-07T14:21
+  chapter:ch03                 n=  4 fail=  3 scores=[65.0, 77.0, 84.0]..[84.0, 87.0] by=['gemini-4-neon-high'] 12-07T05:06->12-07T11:54
+  frame-check:ch00             n=  9 fail=  2 scores=[]..[] by=['frame_check.py'] 12-07T07:59->12-07T18:34
+  frame-check:ch01             n=  7 fail=  0 scores=[]..[] by=['frame_check.py'] 12-07T07:59->12-07T18:34
+  frame-check:ch02             n=  7 fail=  0 scores=[]..[] by=['frame_check.py'] 12-07T07:59->12-07T18:34
+  frame-check:ch03             n=  7 fail=  0 scores=[]..[] by=['frame_check.py'] 12-07T07:59->12-07T18:34
+  frame-check:ch04             n=  7 fail=  0 scores=[]..[] by=['frame_check.py'] 12-07T07:59->12-07T18:34
+  frame-check:ch05             n=  7 fail=  1 scores=[]..[] by=['frame_check.py'] 12-07T07:59->12-07T18:34
+  frame-check:ch06             n=  7 fail=  0 scores=[]..[] by=['frame_check.py'] 12-07T07:59->12-07T18:34
+  frame-check:ch07             n=  7 fail=  0 scores=[]..[] by=['frame_check.py'] 12-07T07:59->12-07T18:34
+  frame-check:ch08             n=  7 fail=  0 scores=[]..[] by=['frame_check.py'] 12-07T07:59->12-07T18:34
+  frame-check:ch09             n=  7 fail=  0 scores=[]..[] by=['frame_check.py'] 12-07T07:59->12-07T18:34
+  frame-check:ch10             n=  7 fail=  0 scores=[]..[] by=['frame_check.py'] 12-07T07:59->12-07T18:34
+  asset                        n=  4 fail=  4 scores=[]..[] by=['gpt-6.2-sol'] 12-07T11:35->12-07T11:41
+  render-check                 n=  2 fail=  0 scores=[]..[] by=['render.py'] 12-07T14:34->12-07T18:42
+  final                        n=  2 fail=  1 scores=[89.0, 91.0]..[89.0, 91.0] by=['gemini-4-neon-high'] 12-07T14:50->12-07T18:56
+  gemini: {'footage-scout': 1, 'research': 1, 'fact-check': 3, 'qc-thumbnail': 5, 'qc-script': 6, 'qc-lexicon': 5, 'qc-voice': 3, 'qc-package': 7, 'qc-promise': 2, 'qc-chapter': 41, 'qc-final': 2}  secs total=16246 fails=0
