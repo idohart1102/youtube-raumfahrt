@@ -1,0 +1,671 @@
+"""Thumbnail ghép layer AI (Sếp duyệt 2026-12-08; docs/title-thumbnail-rules.md v5.7 mục 3.6; skill tao-thumbnail mục 3A).
+Áp từ E006 (core/config.yaml thumb_layers.from); E001-E005 giữ nguyên, trừ tập CTR thấp làm lại thumbnail (lệnh optin).
+
+  .venv/bin/python core/scripts/thumb_layers.py plan E006                         # kiểm phiếu plan từ video viral (goi-dang/thumb-plan.yaml)
+  .venv/bin/python core/scripts/thumb_layers.py gen <spec.json> --layer bg --runner <model id> [--no-log]
+                                                                                 # tạo layer AI qua 9router, khai origin/model/prompt vào spec
+  .venv/bin/python core/scripts/thumb_layers.py cutout <ảnh> --out <a.png> --mode dark-bg|luma|ellipse [--lo 40 --hi 90]
+                                                  [--box x0,y0,x1,y1]             # tách nền ảnh thật (chủ thể PNG nền trong) + kiểm mép
+  .venv/bin/python core/scripts/thumb_layers.py render <spec.json> [--lint-only]   # ghép + kiểm; ghi <out>-layers.json và tờ <out>-check.jpg
+  .venv/bin/python core/scripts/thumb_layers.py optin E002 --reason "CTR thấp ..."  # E001-E005: tập CTR thấp làm lại theo luật mới
+
+Spec (đường dẫn file tính từ thư mục chứa spec; mỗi layer một dòng nguồn gốc):
+{
+  "episode": "E006", "out": "PA1-x.jpg",
+  "scene_note": "vì sao cảnh ghép KHÔNG vẽ điều chưa từng xảy ra (điều kiện 3)",
+  "layers": [
+    {"id": "bg", "role": "bg", "file": "bg.png", "origin": "ai", "model": "cx/gpt-image-2.6-sunburst", "prompt": "...",
+     "refs": ["ref.jpg"], "depicts": "generic" | "event", "facts": ["F16"], "people": "none", "focus": [0.5, 0.5],
+     "grade": {"brightness": 1.0, "contrast": 1.0, "saturation": 1.0}},
+    {"id": "ghost", "role": "ghost", "file": "x.jpg", "origin": "real", "source": "T01 Commons Starfish5.JPG", "license": "PD",
+     "blur": 20, "opacity": 0.18, "box": [0.0, 0.0, 0.55, 1.0], "gray": true},
+    {"id": "subj", "role": "subject", "file": "telstar.png", "origin": "real_cutout", "source": "T02 NASA", "license": "PD",
+     "center": [0.74, 0.5], "height": 0.82, "people": "none"},
+    {"id": "glow", "role": "atmo", "origin": "code", "glow": {"center": [0.7, 0.3], "radius": 0.45, "color": "#ff6a3d", "opacity": 0.5}},
+    {"id": "grain", "role": "atmo", "origin": "code", "grain": 0.03}
+  ],
+  "scrim": {"solid": 0.30, "fade": 0.32, "alpha": 235},
+  "lines": [{"text": "ATOMBOMBE", "size": 150, "color": "white"}], "text_x": 56, "text_y": 120
+}
+Thứ tự lớp cố định: nền → không khí "under" → gradient tối trái → hình mờ → chủ thể → không khí → chữ.
+Kiểm (lỗi là chặn): đủ vai (1 nền, ≥ 1 chủ thể, 1 hình mờ); origin hợp lệ; layer AI có prompt + model, depicts (event thì có
+facts); chủ thể AI có refs + review_ok (GPT soi đúng chi tiết) + real_search (vì sao không có ảnh thật đủ tốt); layer AI không
+có mặt người (people face chỉ ảnh thật); chủ thể là PNG nền trong, mép qua check_cutout; hình mờ nhoè ≥ ghost_blur_min, độ đậm
+trong ghost_opacity; gradient chuyển ≥ fade_min; tương phản chữ ≥ contrast_min, nền dưới chữ đủ êm (text_bg_std_max) và tối
+(left_luma_max); không bước nhảy độ sáng cột (seam_max); góc dưới phải trống; ≤ 6 từ, không nhãn, file < 2 MB.
+Phiếu plan (goi-dang/thumb-plan.yaml): nguon vidiq, ≥ plan_min_samples mẫu cùng ngách, tiếng Đức, video dài, ≥ 100.000 view,
+mỗi mẫu có bo_cuc + mau_sac; nguyen_ly; tu_mau (phương án mượn gì từ mẫu nào).
+"""
+import argparse
+import base64
+import json
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
+
+import rz
+
+K = rz.CFG.get('thumb_layers') or {}
+W, H = 1280, 720
+BG = (5, 8, 15)
+COLORS = {'white': (233, 238, 245), 'ice': (143, 211, 255), 'red': (255, 90, 79)}
+FONTS = {'eb': 'BarlowCondensed-ExtraBold.ttf', 'ebi': 'BarlowCondensed-ExtraBoldItalic.ttf'}
+ROLES = ('bg', 'ghost', 'subject', 'atmo')
+
+
+# ---------- tiện ích ----------
+def smooth(t):
+    t = np.clip(t, 0.0, 1.0)
+    return t * t * (3 - 2 * t)
+
+
+def font(key, size):
+    d = rz.ROOT / 'cache' / 'fonts'
+    p = d / FONTS[key]
+    if not p.exists():
+        d.mkdir(parents=True, exist_ok=True)
+        urllib.request.urlretrieve(f'https://github.com/google/fonts/raw/main/ofl/barlowcondensed/{FONTS[key]}', p)  # OFL
+    return ImageFont.truetype(str(p), size)
+
+
+def hexrgb(c):
+    if isinstance(c, (list, tuple)):
+        return tuple(int(v) for v in c[:3])
+    if c in COLORS:
+        return COLORS[c]
+    c = c.lstrip('#')
+    return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def lin(v):
+    """sRGB 0-1 → tuyến tính (WCAG)."""
+    return np.where(v <= 0.03928, v / 12.92, ((v + 0.055) / 1.055) ** 2.4)
+
+
+def rel_lum(rgb):
+    a = np.asarray(rgb, dtype=np.float64) / 255.0
+    li = lin(a)
+    return 0.2126 * li[..., 0] + 0.7152 * li[..., 1] + 0.0722 * li[..., 2]
+
+
+def luma(arr):
+    """Độ sáng cảm nhận 0-1 (Y' Rec.601) của mảng RGB uint8."""
+    a = arr.astype(np.float64) / 255.0
+    return a[..., 0] * 0.299 + a[..., 1] * 0.587 + a[..., 2] * 0.114
+
+
+def cover(im, box, focus=(0.5, 0.5)):
+    bw, bh = box
+    r = max(bw / im.width, bh / im.height)
+    im = im.resize((int(im.width * r) + 1, int(im.height * r) + 1), Image.LANCZOS)
+    x = int((im.width - bw) * focus[0])
+    y = int((im.height - bh) * focus[1])
+    return im.crop((x, y, x + bw, y + bh))
+
+
+def grade(im, g):
+    from PIL import ImageEnhance  # noqa: PLC0415
+    if not g:
+        return im
+    rgb = im.convert('RGB')
+    rgb = ImageEnhance.Color(rgb).enhance(g.get('saturation', 1.0))
+    rgb = ImageEnhance.Contrast(rgb).enhance(g.get('contrast', 1.0))
+    rgb = ImageEnhance.Brightness(rgb).enhance(g.get('brightness', 1.0))
+    if im.mode == 'RGBA':
+        rgb.putalpha(im.getchannel('A'))
+    return rgb
+
+
+def sha(p: Path, n=16) -> str:
+    return rz.file_sha(p, n)
+
+
+def spec_path(base: Path, f: str) -> Path:
+    p = Path(f)
+    return p if p.is_absolute() else (base / p)
+
+
+def ep_of(spec: dict):
+    code = spec.get('episode')
+    if not code:
+        return None
+    try:
+        return rz.episode_dir(code)
+    except SystemExit:
+        return None
+
+
+# ---------- phiếu plan từ video viral ----------
+def plan_problems(ep: Path, path: Path | None = None) -> list[str]:
+    p = path or ep / 'goi-dang' / 'thumb-plan.yaml'
+    if not p.exists():
+        views = f'{int(K.get("plan_min_views", 100000)):,}'.replace(',', '.')
+        return [f'thiếu {p.name} (plan từ video viral vidIQ: ≥ {K.get("plan_min_samples", 3)} mẫu cùng ngách, tiếng Đức, '
+                f'video dài, ≥ {views} view; phân tích bố cục/màu trước khi tạo layer)']
+    try:
+        d = rz.load_yaml(p) or {}
+    except Exception as e:  # noqa: BLE001
+        return [f'{p.name} không đọc được: {str(e).splitlines()[0]}']
+    out, notes = [], []
+    if str(d.get('nguon', '')).lower() not in ('vidiq', 'yt-dlp'):
+        out.append('thumb-plan.yaml: nguon phải là vidiq (nhánh B ghi yt-dlp, chấm bù vidIQ trước khi chốt)')
+    good = []
+    for i, m in enumerate(d.get('mau') or [], 1):
+        why = []
+        try:
+            views = int(str(m.get('views') or 0).replace('.', '').replace(',', ''))
+        except ValueError:
+            views = 0
+        if views < int(K.get('plan_min_views', 100000)):
+            why.append(f"{m.get('views')} view")
+        if str(m.get('lang', '')).lower() != K.get('plan_lang', 'de'):
+            why.append(f"tiếng {m.get('lang') or '?'}")
+        if m.get('short') or (m.get('duration_s') is not None and float(m['duration_s']) < 180):
+            why.append('không phải video dài')
+        if not (str(m.get('bo_cuc', '')).strip() and str(m.get('mau_sac', '')).strip()):
+            why.append('thiếu bo_cuc/mau_sac')
+        if not str(m.get('id', '')).strip():
+            why.append('thiếu id')
+        if why:
+            notes.append(f"mẫu {i} ({m.get('id', '?')}) không tính: {', '.join(why)}")
+        else:
+            good.append(m)
+    need = int(K.get('plan_min_samples', 3))
+    if len(good) < need:
+        out.append(f'thumb-plan.yaml: {len(good)} mẫu hợp lệ, cần ≥ {need}' + (f" ({'; '.join(notes)})" if notes else ''))
+    if not d.get('nguyen_ly'):
+        out.append('thumb-plan.yaml: thiếu nguyen_ly (nguyên lý bố cục/màu rút từ mẫu)')
+    if not d.get('tu_mau'):
+        out.append('thumb-plan.yaml: thiếu tu_mau (mỗi phương án mượn gì từ mẫu nào)')
+    return out
+
+
+# ---------- kiểm spec ----------
+def lint(spec: dict, base: Path, ep: Path | None) -> tuple[list, list]:
+    E, Wn = [], []
+    layers = spec.get('layers') or []
+    roles = [l.get('role') for l in layers]
+    for r in roles:
+        if r not in ROLES:
+            E.append(f'vai lạ "{r}" (chỉ {", ".join(ROLES)})')
+    if roles.count('bg') != 1:
+        E.append(f'cần đúng 1 layer nền (bg), có {roles.count("bg")}')
+    if not roles.count('subject'):
+        E.append('cần ít nhất 1 layer chủ thể (subject)')
+    if roles.count('ghost') != 1:
+        E.append('cần đúng 1 hình mờ (ghost) phía sau khối chữ bên trái (luật v5.7 mục 3.6 điểm 2)')
+    if not str(spec.get('scene_note', '')).strip():
+        E.append('thiếu scene_note: ghi vì sao cảnh ghép không vẽ điều chưa từng xảy ra (điều kiện 3)')
+    facts = (ep / 'facts.md').read_text(encoding='utf-8') if ep and (ep / 'facts.md').exists() else ''
+    origins = set(K.get('origins') or ['real', 'real_cutout', 'nasa3d', 'ai', 'code'])
+    people_all = set(K.get('people') or [])
+    people_ai = set(K.get('people_ai_ok') or ['none', 'silhouette', 'back', 'visor', 'crowd_far'])
+    for l in layers:
+        lid, role, org = l.get('id', '?'), l.get('role'), l.get('origin')
+        if org not in origins:
+            E.append(f'{lid}: origin "{org}" không hợp lệ ({", ".join(sorted(origins))})')
+            continue
+        if org != 'code' and not l.get('file'):
+            E.append(f'{lid}: thiếu file')
+        elif l.get('file') and not spec_path(base, l['file']).exists():
+            E.append(f'{lid}: không có file {l["file"]}')
+        ppl = l.get('people', 'none')
+        if people_all and ppl not in people_all:
+            E.append(f'{lid}: people "{ppl}" không hợp lệ ({", ".join(sorted(people_all))})')
+        if org in ('real', 'real_cutout', 'nasa3d'):
+            if not (str(l.get('source', '')).strip() and str(l.get('license', '')).strip()):
+                E.append(f'{lid}: ảnh thật thiếu source/license (luật cứng 2)')
+        if org == 'ai':
+            if not (str(l.get('prompt', '')).strip() and str(l.get('model', '')).strip()):
+                E.append(f'{lid}: layer AI thiếu prompt/model (gen ghi tự động; khai origin cho layer AI)')
+            if ppl not in people_ai:
+                E.append(f'{lid}: layer AI có người dạng "{ppl}": cấm mặt người thật do AI vẽ (điều kiện 2); chỉ dáng người, bóng '
+                         'lưng, kính mũ phản chiếu; mặt người lấy ảnh thật')
+            dep = l.get('depicts')
+            if dep not in ('generic', 'event'):
+                E.append(f'{lid}: layer AI cần depicts generic (nền chung: trời sao, biển, Trái Đất) hoặc event (kèm facts)')
+            if dep == 'event':
+                ids = l.get('facts') or []
+                if not ids:
+                    E.append(f'{lid}: depicts event cần facts (điều kiện 3: không vẽ cảnh chưa từng xảy ra)')
+                elif facts:
+                    miss = [i for i in ids if not re.search(rf'\b{re.escape(i)}\b', facts)]
+                    if miss:
+                        E.append(f'{lid}: facts không có trong facts.md: {", ".join(miss)}')
+            for r in l.get('refs') or []:
+                if not spec_path(base, r).exists():
+                    E.append(f'{lid}: thiếu ảnh tham chiếu {r}')
+            if role == 'subject':
+                if not l.get('refs'):
+                    E.append(f'{lid}: chủ thể AI phải có ảnh/bản vẽ tham chiếu (điều kiện 1)')
+                if not str(l.get('review_ok', '')).strip():
+                    E.append(f'{lid}: chủ thể AI chưa có GPT soi "đúng chi tiết" ĐẠT (đúng tàu, đúng phiên bản): review_ok')
+                if not str(l.get('real_search', '')).strip():
+                    E.append(f'{lid}: chủ thể AI cần real_search (đã tìm ảnh thật NASA ở đâu, vì sao không đủ tốt; điều kiện 1)')
+        if role == 'subject' and l.get('file') and spec_path(base, l['file']).exists():
+            import check_cutout  # noqa: PLC0415
+            r = check_cutout.check_file(spec_path(base, l['file']))
+            if r['verdict'] != 'ĐẠT':
+                E.append(f'{lid}: chủ thể phải là PNG nền trong, mép sạch: {"; ".join(r["errors"]) or r["verdict"]}')
+            Wn += [f'{lid}: {w}' for w in r['warnings']]
+        if role == 'ghost':
+            lo, hi = (K.get('ghost_opacity') or [0.06, 0.30])
+            if float(l.get('blur', 0)) < float(K.get('ghost_blur_min', 14)):
+                E.append(f'{lid}: hình mờ nhoè {l.get("blur", 0)} px < {K.get("ghost_blur_min", 14)} (nhoè mạnh, không tranh với chữ)')
+            if not lo <= float(l.get('opacity', 0)) <= hi:
+                E.append(f'{lid}: độ đậm hình mờ {l.get("opacity")} ngoài [{lo}, {hi}]')
+        if org == 'code' and not any(k in l for k in ('glow', 'grain', 'tint')):
+            E.append(f'{lid}: layer code cần glow, grain hoặc tint')
+    sc = spec.get('scrim') or {}
+    if float(sc.get('fade', 0.30)) < float(K.get('fade_min', 0.25)):
+        E.append(f'gradient tối trái chuyển {sc.get("fade")} < {K.get("fade_min", 0.25)} chiều ngang (chuyển mượt, không chia cứng 2 nửa)')
+    lines = spec.get('lines') or []
+    if not lines:
+        E.append('thiếu chữ (lines)')
+    nw = sum(len(str(l.get('text', '')).split()) for l in lines)
+    if nw > 6:
+        E.append(f'chữ {nw} từ, tối đa 6 (luật v5.2 mục 3.1 điểm 3)')
+    if spec.get('label') or spec.get('corner'):
+        E.append('không ô nhãn / chữ góc trên thumbnail (luật v5.2 mục 3.1 điểm 5; v4.4, v4.6)')
+    if ep is not None and rz.ep_num(ep) >= int(K.get('from', 6)):
+        E += [f'plan: {x}' for x in plan_problems(ep)]
+    return E, Wn
+
+
+# ---------- ghép ----------
+def scrim_mask(sc: dict) -> Image.Image:
+    solid, fade, alpha = float(sc.get('solid', 0.30)), float(sc.get('fade', 0.32)), int(sc.get('alpha', 235))
+    x = np.arange(W, dtype=np.float64)
+    col = alpha * (1 - smooth((x - W * solid) / max(1.0, W * fade)))
+    return Image.fromarray(np.tile(col.astype(np.uint8), (H, 1)), 'L')
+
+
+def glow_layer(g: dict) -> tuple[Image.Image, Image.Image]:
+    cx, cy = g.get('center', [0.5, 0.5])
+    r = float(g.get('radius', 0.4)) * W
+    yy, xx = np.mgrid[0:H, 0:W]
+    d = np.sqrt((xx - cx * W) ** 2 + (yy - cy * H) ** 2) / max(1.0, r)
+    a = (1 - smooth(d)) * float(g.get('opacity', 0.5))
+    col = Image.new('RGB', (W, H), hexrgb(g.get('color', '#ff6a3d')))
+    return col, Image.fromarray((a * 255).astype(np.uint8), 'L')
+
+
+def screen(base: Image.Image, top: Image.Image, mask: Image.Image) -> Image.Image:
+    b = np.asarray(base, dtype=np.float64) / 255
+    t = np.asarray(top, dtype=np.float64) / 255
+    m = np.asarray(mask, dtype=np.float64)[..., None] / 255
+    out = 1 - (1 - b) * (1 - t * m)
+    return Image.fromarray((out * 255).clip(0, 255).astype(np.uint8), 'RGB')
+
+
+def apply_atmo(canvas: Image.Image, l: dict, base: Path, seed=7) -> Image.Image:
+    if 'glow' in l:
+        col, m = glow_layer(l['glow'])
+        canvas = screen(canvas, col, m) if l.get('blend', 'screen') == 'screen' else Image.composite(col, canvas, m)
+    if 'tint' in l:
+        t = l['tint']
+        canvas = Image.blend(canvas, Image.new('RGB', (W, H), hexrgb(t.get('color', '#05080f'))), float(t.get('opacity', 0.1)))
+    if l.get('grain'):
+        rng = np.random.default_rng(seed)
+        n = rng.normal(0, float(l['grain']) * 255, (H, W, 1))
+        canvas = Image.fromarray((np.asarray(canvas, dtype=np.float64) + n).clip(0, 255).astype(np.uint8), 'RGB')
+    if l.get('file'):
+        im = cover(Image.open(spec_path(base, l['file'])).convert('RGB'), (W, H), l.get('focus', [0.5, 0.5]))
+        m = Image.new('L', (W, H), int(255 * float(l.get('opacity', 0.5))))
+        canvas = screen(canvas, im, m) if l.get('blend', 'screen') == 'screen' else Image.composite(im, canvas, m)
+    return canvas
+
+
+def place_subject(canvas: Image.Image, l: dict, base: Path) -> Image.Image:
+    im = grade(Image.open(spec_path(base, l['file'])).convert('RGBA'), l.get('grade'))
+    if 'height' in l:
+        h = int(H * float(l['height']))
+        w = int(im.width * h / im.height)
+    else:
+        w = int(W * float(l.get('width', 0.45)))
+        h = int(im.height * w / im.width)
+    im = im.resize((max(1, w), max(1, h)), Image.LANCZOS)
+    cx, cy = l.get('center', [0.72, 0.5])
+    x, y = int(cx * W - w / 2), int(cy * H - h / 2)
+    out = canvas.convert('RGBA')
+    if l.get('shadow'):  # bóng mềm để chủ thể tách khỏi nền
+        sh = Image.new('RGBA', im.size, (0, 0, 0, 0))
+        sh.putalpha(im.getchannel('A').point(lambda v: int(v * float(l['shadow']))))
+        sl = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        sl.paste(sh, (x + 10, y + 14), sh)
+        out.alpha_composite(sl.filter(ImageFilter.GaussianBlur(18)))
+    layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    layer.paste(im, (x, y), im)
+    out.alpha_composite(layer)
+    return out.convert('RGB')
+
+
+def place_ghost(canvas: Image.Image, l: dict, base: Path) -> Image.Image:
+    x0, y0, x1, y1 = l.get('box', [0.0, 0.0, 0.55, 1.0])
+    bw, bh = int((x1 - x0) * W), int((y1 - y0) * H)
+    im = cover(Image.open(spec_path(base, l['file'])).convert('RGB'), (bw, bh), l.get('focus', [0.5, 0.5]))
+    if l.get('mirror'):
+        im = ImageOps.mirror(im)
+    if l.get('gray'):
+        im = ImageOps.grayscale(im).convert('RGB')
+    im = grade(im, l.get('grade'))
+    im = im.filter(ImageFilter.GaussianBlur(float(l.get('blur', 20))))
+    # mặt nạ mềm 4 phía: hình mờ không có khung (không mép cứng)
+    xs = np.linspace(0, 1, bw)
+    ys = np.linspace(0, 1, bh)
+    fx = smooth(np.minimum(xs, 1 - xs) / 0.25)
+    fy = smooth(np.minimum(ys, 1 - ys) / 0.20)
+    m = (np.outer(fy, fx) * float(l.get('opacity', 0.18)) * 255).astype(np.uint8)
+    out = canvas.copy()
+    out.paste(im, (int(x0 * W), int(y0 * H)), Image.fromarray(m, 'L'))
+    return out
+
+
+def draw_text(img: Image.Image, spec: dict) -> tuple[Image.Image, list]:
+    o = img.convert('RGBA')
+    d = ImageDraw.Draw(o, 'RGBA')
+    fkey = 'ebi' if spec.get('quote') else 'eb'
+    lines = spec['lines']
+    total = sum(int(l['size']) for l in lines)
+    y = int(spec.get('text_y', max(90, (H - total) // 2 - 20)))
+    boxes = []
+    for l in lines:
+        f = font(fkey, int(l['size']))
+        x = int(spec.get('text_x', 56))
+        bb = d.textbbox((x, y), l['text'], font=f)
+        d.text((x, y), l['text'], font=f, fill=hexrgb(l.get('color', 'white')))
+        boxes.append({'text': l['text'], 'color': l.get('color', 'white'), 'box': [int(v) for v in bb]})
+        y += d.textbbox((0, 0), l['text'], font=f)[3] + int(spec.get('line_gap', 0))
+    return o.convert('RGB'), boxes
+
+
+def checks(pre: Image.Image, stage: Image.Image, boxes: list, spec: dict) -> tuple[dict, list]:
+    """Kiểm tương phản vùng chữ, độ êm/tối nền dưới chữ, bước nhảy gradient, góc dưới phải."""
+    arr = np.asarray(pre)
+    Y = luma(arr)
+    E, rows = [], []
+    for b in boxes:
+        x0, y0, x1, y1 = b['box']
+        x0, y0, x1, y1 = max(0, x0 - 6), max(0, y0 - 6), min(W, x1 + 6), min(H, y1 + 6)
+        reg = arr[y0:y1, x0:x1].reshape(-1, 3)
+        Lb = rel_lum(reg)
+        lt = float(rel_lum(np.array(hexrgb(b['color']))))
+        lb95 = float(np.percentile(Lb, 95))
+        cr = (max(lt, lb95) + 0.05) / (min(lt, lb95) + 0.05)
+        yreg = Y[y0:y1, x0:x1]
+        row = {'text': b['text'], 'contrast_p95': round(cr, 2), 'bg_std': round(float(yreg.std()), 3), 'bg_mean': round(float(yreg.mean()), 3)}
+        rows.append(row)
+        if cr < float(K.get('contrast_min', 4.5)):
+            E.append(f'"{b["text"]}": tương phản {cr:.2f} < {K.get("contrast_min", 4.5)} (nền dưới chữ quá sáng)')
+        if row['bg_std'] > float(K.get('text_bg_std_max', 0.10)):
+            E.append(f'"{b["text"]}": nền dưới chữ rối (độ lệch sáng {row["bg_std"]} > {K.get("text_bg_std_max", 0.10)}): hình mờ/chủ thể tranh với chữ')
+        if row['bg_mean'] > float(K.get('left_luma_max', 0.22)):
+            E.append(f'"{b["text"]}": nền dưới chữ chưa đủ tối ({row["bg_mean"]} > {K.get("left_luma_max", 0.22)})')
+    col = luma(np.asarray(stage)).mean(axis=0)
+    jump = float(np.abs(col[8:] - col[:-8]).max())
+    if jump > float(K.get('seam_max', 0.05)):
+        E.append(f'gradient có bước nhảy độ sáng {jump:.3f} > {K.get("seam_max", 0.05)} (thấy ranh, chia 2 nửa)')
+    cw, ch = K.get('corner') or [220, 90]
+    hit = [b['text'] for b in boxes if b['box'][2] > W - cw and b['box'][3] > H - ch]
+    if hit:
+        E.append(f'chữ lấn góc dưới phải {cw}×{ch} (nhãn thời lượng): {", ".join(hit)}')
+    return {'text': rows, 'seam_jump': round(jump, 3)}, E
+
+
+def render(spec_file: Path, lint_only=False) -> dict:
+    spec = json.loads(spec_file.read_text(encoding='utf-8'))
+    base = spec_file.parent
+    ep = ep_of(spec)
+    E, Wn = lint(spec, base, ep)
+    rep = {'spec': spec_file.name, 'episode': spec.get('episode'), 'ts': rz.now(), 'errors': E, 'warnings': Wn}
+    if lint_only or any(e.startswith(('cần đúng 1 layer nền', 'cần ít nhất 1 layer chủ thể')) or 'không có file' in e for e in E):
+        rep['ok'] = False if E else None
+        return rep
+    L = {r: [l for l in spec['layers'] if l.get('role') == r] for r in ROLES}
+    bgl = L['bg'][0]
+    canvas = grade(cover(Image.open(spec_path(base, bgl['file'])).convert('RGB'), (W, H), bgl.get('focus', [0.5, 0.5])), bgl.get('grade'))
+    for l in L['atmo']:
+        if l.get('under'):
+            canvas = apply_atmo(canvas, l, base)
+    canvas = Image.composite(Image.new('RGB', (W, H), BG), canvas, scrim_mask(spec.get('scrim') or {}))
+    for l in L['ghost']:
+        canvas = place_ghost(canvas, l, base)
+    stage = canvas.copy()  # nền + gradient + hình mờ: đo bước nhảy (chia 2 nửa)
+    for l in L['subject']:
+        canvas = place_subject(canvas, l, base)
+    for l in L['atmo']:
+        if not l.get('under'):
+            canvas = apply_atmo(canvas, l, base)
+    pre = canvas
+    img, boxes = draw_text(pre, spec)
+    m, E2 = checks(pre, stage, boxes, spec)
+    out = spec_path(base, spec['out'])
+    out.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out, quality=int(spec.get('quality', 92)))
+    if out.stat().st_size >= 2 * 1024 * 1024:
+        E2.append(f'file {out.stat().st_size // 1024} KB ≥ 2 MB')
+    sheet = Image.new('RGB', (640 + 2 * 168 + 60, 380), (30, 30, 30))
+    sheet.paste(img.resize((640, 360)), (10, 10))
+    small = img.resize((168, 94), Image.LANCZOS)
+    sheet.paste(small, (670, 10))
+    sheet.paste(ImageOps.grayscale(small).convert('RGB'), (670 + 188, 10))
+    sheet.save(out.with_name(out.stem + '-check.jpg'), quality=90)
+    rep['errors'] = E + E2
+    rep.update(out=out.name, sha=sha(out), metrics=m, ok=not (E + E2),
+               layers=[{k: v for k, v in l.items() if k in ('id', 'role', 'origin', 'file', 'source', 'license', 'model', 'tool', 'prompt',
+                                                             'refs', 'depicts', 'facts', 'people', 'review_ok', 'real_search', 'runner')}
+                       | ({'sha': sha(spec_path(base, l['file']))} if l.get('file') else {}) for l in spec['layers']],
+               scene_note=spec.get('scene_note'), lines=[l['text'] for l in spec['lines']])
+    out.with_name(out.stem + '-layers.json').write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding='utf-8')
+    return rep
+
+
+def report_for(ep: Path, img: Path) -> dict | None:
+    """Báo cáo -layers.json khớp mã băm ảnh (ảnh chép sang goi-dang/thumb/ và đổi tên vẫn khớp)."""
+    h = sha(img)
+    for p in sorted((ep / 'goi-dang').rglob('*-layers.json')):
+        try:
+            r = json.loads(p.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            continue
+        if r.get('sha') == h:
+            return r
+    return None
+
+
+def offer_problems(ep: Path, imgs: list) -> list[str]:
+    """Điều kiện thumb-offer của luật ghép layer (v5.7 mục 3.6): phiếu plan đạt; mỗi phương án có báo cáo ghép layer ĐẠT đúng bản."""
+    out = [f'plan: {x}' for x in plan_problems(ep)]
+    for i, p in enumerate(imgs, 1):
+        r = report_for(ep, p)
+        if not r:
+            out.append(f'P{i} {p.name}: không có báo cáo ghép layer khớp mã băm (dựng bằng thumb_layers.py render)')
+        elif not r.get('ok'):
+            out.append(f'P{i} {p.name}: báo cáo ghép layer còn lỗi: ' + '; '.join(r.get('errors') or []))
+    return out
+
+
+# ---------- tạo layer AI qua 9router ----------
+STYLE = {
+    'bg': ('Background plate for a documentary YouTube thumbnail, 16:9 composition, photographic but calm, rich deep shadows, '
+           'no text, no letters, no logos, no watermark, no borders. Keep the left 40% of the frame dark and simple (text goes there). '
+           'Never show a recognizable human face.'),
+    'atmo': ('Atmospheric light layer for compositing: light, glow, haze or aurora only on a pure black background, no objects, '
+             'no text, no logos, no faces.'),
+    'subject': ('A single isolated subject on a fully transparent background, exactly matching the attached reference images in '
+                'shape, proportions, markings and version; invent nothing. No text, no logos except those visible in the references, '
+                'no recognizable human face.'),
+    'ghost': ('Soft, simple, low-detail image for a heavily blurred backdrop, no text, no logos, no recognizable human face.'),
+}
+
+
+def gen(spec_file: Path, lid: str, runner: str, no_log=False) -> dict:
+    import gen_images  # noqa: PLC0415  khóa 9router, địa chỉ, kiểm người gọi dùng chung
+    import roles  # noqa: PLC0415
+    spec = json.loads(spec_file.read_text(encoding='utf-8'))
+    base = spec_file.parent
+    ep = ep_of(spec)
+    l = next((x for x in spec['layers'] if x.get('id') == lid), None)
+    if not l:
+        raise SystemExit(f'không có layer {lid}')
+    if l.get('origin') != 'ai' or not l.get('prompt'):
+        raise SystemExit(f'{lid}: chỉ tạo layer origin ai có prompt (ảnh thật cắt nền dùng lệnh cutout)')
+    if l.get('people', 'none') not in set(K.get('people_ai_ok') or []):
+        raise SystemExit(f'{lid}: layer AI không được có mặt người (điều kiện 2)')
+    if l.get('role') == 'subject' and not l.get('refs'):
+        raise SystemExit(f'{lid}: chủ thể AI phải có ảnh/bản vẽ tham chiếu (điều kiện 1)')
+    model = roles.image_model(ep) if ep else rz.CFG['models']['image']
+    if ep is None or roles.applies(ep):
+        why = gen_images.runner_problem(runner)
+        if why:
+            raise SystemExit(why)
+    refs = [spec_path(base, r) for r in l.get('refs') or []]
+    miss = [str(r) for r in refs if not r.exists()]
+    if miss:
+        raise SystemExit(f'thiếu ảnh tham chiếu {miss}')
+    prompt = STYLE.get(l['role'], '') + '\n\nScene: ' + l['prompt'].strip()
+    if ep and l.get('facts'):
+        fl = gen_images.facts_lines(ep, l['facts'])
+        if fl:
+            prompt += '\n\nVerified facts to respect:\n' + fl
+    if refs:
+        prompt += f'\n\nUse the {len(refs)} attached reference image(s) as ground truth.'
+    transparent = l['role'] == 'subject'
+    body = {'model': model, 'prompt': prompt, 'size': l.get('size', '1536x1024'),
+            **({'background': 'transparent', 'output_format': 'png'} if transparent else {'background': 'opaque'})}
+    if refs:
+        body['images'] = [base64.b64encode(p.read_bytes()).decode() for p in refs]
+    req = urllib.request.Request(gen_images.BASE + '/images/generations', data=json.dumps(body).encode(),
+                                 headers={'content-type': 'application/json', 'authorization': 'Bearer ' + gen_images.key()}, method='POST')
+    t0 = time.monotonic()
+    target = spec_path(base, l['file'])
+    target.parent.mkdir(parents=True, exist_ok=True)
+    rec = {'id': lid, 'spec': spec_file.name, 'model': model, 'runner': runner or None, 'prompt': prompt, 'refs': l.get('refs', []), 'ts': rz.now()}
+    try:
+        with urllib.request.urlopen(req, timeout=600) as r:
+            payload = json.loads(r.read())
+        target.write_bytes(base64.b64decode(payload['data'][0]['b64_json']))
+        rec.update(outcome='success', sha=sha(target))
+    except urllib.error.HTTPError as e:
+        rec.update(outcome='error', http=e.code, error=e.read()[:400].decode('utf-8', 'replace'))
+    except Exception as e:  # noqa: BLE001
+        rec.update(outcome='error', error=str(e)[:400])
+    rec['seconds'] = round(time.monotonic() - t0, 1)
+    with (base / 'layers-manifest.jsonl').open('a', encoding='utf-8') as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + '\n')
+    if rec['outcome'] != 'success':
+        raise SystemExit(f'9router lỗi (giữ lỗi upstream, không tự đổi tuyến): {rec.get("http", "")} {rec.get("error", "")}')
+    l.update(model=model, tool=f'9router/{model}', runner=runner or None, gen_ts=rec['ts'])  # khai origin cho layer AI
+    spec_file.write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding='utf-8')
+    if ep and not no_log:
+        rz.log(ep, f'thumb_layers.py gen: {spec_file.name}/{lid} → {target.name} (9router/{model}, người gọi {runner or "-"}); prompt trong '
+                   f'{base.name}/layers-manifest.jsonl')
+    return {k: v for k, v in rec.items() if k != 'prompt'}
+
+
+# ---------- tách nền ảnh thật ----------
+def cutout(src: Path, out: Path, mode: str, lo: float, hi: float, box=None, feather=1.2, ellipse=None) -> dict:
+    im = Image.open(src).convert('RGB')
+    if box:
+        x0, y0, x1, y1 = box
+        im = im.crop((int(im.width * x0), int(im.height * y0), int(im.width * x1), int(im.height * y1)))
+    Y = luma(np.asarray(im)) * 255
+    if mode == 'luma':  # vật tự phát sáng (quả cầu lửa, quầng sáng): alpha mềm theo độ sáng
+        a = smooth((Y - lo) / max(1.0, hi - lo))
+        m = Image.fromarray((a * 255).astype(np.uint8), 'L').filter(ImageFilter.GaussianBlur(feather * 2))
+    elif mode == 'ellipse':
+        m = Image.new('L', im.size, 0)
+        ImageDraw.Draw(m).ellipse([2, 2, im.width - 3, im.height - 3], fill=255)
+        m = m.filter(ImageFilter.GaussianBlur(feather * 3))
+    else:  # dark-bg: vật sáng trên nền tối đều (ảnh NASA chụp studio): ngưỡng → lấp lỗ (tô từ biên) → mềm mép
+        b = Image.fromarray(((Y > (lo + hi) / 2) * 255).astype(np.uint8), 'L')
+        b = b.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5))  # đóng khe nhỏ giữa các ô pin
+        pad = ImageOps.expand(b, 1, 0)
+        ImageDraw.floodfill(pad, (0, 0), 128)
+        arr = np.asarray(pad)[1:-1, 1:-1]
+        keep = arr != 128
+        if ellipse:  # vật tròn có nửa khuất tối (vệ tinh hình cầu): hợp với elip x0,y0,x1,y1 (phân số) để giữ phần tối trong thân
+            e = Image.new('L', im.size, 0)
+            ImageDraw.Draw(e).ellipse([ellipse[0] * im.width, ellipse[1] * im.height, ellipse[2] * im.width, ellipse[3] * im.height], fill=255)
+            keep = keep | (np.asarray(e) > 0)
+        solid = Image.fromarray((keep * 255).astype(np.uint8), 'L').filter(ImageFilter.MinFilter(3))
+        m = solid.filter(ImageFilter.GaussianBlur(feather))
+    rgba = im.copy()
+    rgba.putalpha(m)
+    bb = m.point(lambda v: 255 if v > 8 else 0).getbbox()
+    if bb:
+        pad = 6
+        bb = (max(0, bb[0] - pad), max(0, bb[1] - pad), min(im.width, bb[2] + pad), min(im.height, bb[3] + pad))
+        rgba = rgba.crop(bb)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    rgba.save(out)
+    import check_cutout  # noqa: PLC0415
+    return check_cutout.check_file(out)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    sub = ap.add_subparsers(dest='cmd', required=True)
+    p = sub.add_parser('plan')
+    p.add_argument('episode')
+    p.add_argument('--file', default='', help='phiếu plan khác goi-dang/thumb-plan.yaml (làm thử)')
+    p = sub.add_parser('gen')
+    p.add_argument('spec')
+    p.add_argument('--layer', required=True)
+    p.add_argument('--runner', default='')
+    p.add_argument('--no-log', action='store_true', help='không ghi log.md của tập (làm thử ngoài nhánh tập)')
+    p = sub.add_parser('cutout')
+    p.add_argument('src')
+    p.add_argument('--out', required=True)
+    p.add_argument('--mode', choices=['dark-bg', 'luma', 'ellipse'], default='dark-bg')
+    p.add_argument('--lo', type=float, default=40)
+    p.add_argument('--hi', type=float, default=90)
+    p.add_argument('--box', default='')
+    p.add_argument('--feather', type=float, default=1.2)
+    p.add_argument('--ellipse', default='', help='dark-bg: hợp thêm elip x0,y0,x1,y1 (phân số) cho vật tròn có phần thân tối')
+    p = sub.add_parser('render')
+    p.add_argument('spec')
+    p.add_argument('--lint-only', action='store_true')
+    p = sub.add_parser('optin')
+    p.add_argument('episode')
+    p.add_argument('--reason', required=True, help='"CTR thấp ... (MrBeast duyệt <ngày>)"')
+    a = ap.parse_args()
+    if a.cmd == 'plan':
+        pr = plan_problems(rz.episode_dir(a.episode), Path(a.file) if a.file else None)
+        print('\n'.join(pr) or 'thumb-plan.yaml ĐẠT')
+        sys.exit(1 if pr else 0)
+    if a.cmd == 'gen':
+        print(json.dumps(gen(Path(a.spec), a.layer, a.runner, a.no_log), ensure_ascii=False))
+    elif a.cmd == 'cutout':
+        box = [float(v) for v in a.box.split(',')] if a.box else None
+        ell = [float(v) for v in a.ellipse.split(',')] if a.ellipse else None
+        r = cutout(Path(a.src), Path(a.out), a.mode, a.lo, a.hi, box, a.feather, ell)
+        print(json.dumps(r, ensure_ascii=False))
+        sys.exit(0 if r['verdict'] == 'ĐẠT' else 1)
+    elif a.cmd == 'render':
+        r = render(Path(a.spec), a.lint_only)
+        for w in r.get('warnings') or []:
+            print('cảnh báo:', w)
+        for e in r.get('errors') or []:
+            print('LỖI:', e)
+        if r.get('metrics'):
+            print(json.dumps(r['metrics'], ensure_ascii=False))
+        print(('ĐẠT ' if r.get('ok') else 'CHƯA ĐẠT ') + (r.get('out') or a.spec))
+        sys.exit(0 if r.get('ok') or (a.lint_only and not r.get('errors')) else 1)
+    elif a.cmd == 'optin':
+        ep = rz.episode_dir(a.episode)
+        if rz.ep_num(ep) >= int(K.get('from', 6)):
+            raise SystemExit(f'{ep.name} đã thuộc luật ghép layer (từ E{int(K.get("from", 6)):03d}), không cần optin')
+        rz.set_status(ep, thumb_layers_optin={'reason': a.reason, 'ts': rz.now()})
+        rz.log(ep, f'thumbnail: áp luật ghép layer AI (v5.7 mục 3.6) cho tập CTR thấp làm lại: {a.reason}')
+        print(f'{ep.name}: bật luật ghép layer (PA1 ≥ 80, PA2 ≥ 70 khi khác hướng rõ, tối đa 2 lượt QC, thumb-offer cần plan + báo cáo layer)')
+
+
+if __name__ == '__main__':
+    main()

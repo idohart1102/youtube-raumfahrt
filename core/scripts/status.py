@@ -5,7 +5,7 @@
   .venv/bin/python core/scripts/status.py override E001 --gate sheet --reason "..."   # chỉ Opus: ngoại lệ có lý do
   .venv/bin/python core/scripts/status.py override E001 --gate chapter:ch08 --by sep --reason "Sếp quyết ..."  # cổng Neon: chỉ khi Sếp quyết
   .venv/bin/python core/scripts/status.py dieu9 E001                 # tạo qa/dieu9.md (bảng kiểm hiến pháp Điều 9) để Opus điền
-  .venv/bin/python core/scripts/status.py vidiq E001 --score 86 --thumb A.jpg            # ghi điểm vidiq_score_thumbnail (≥ 80); đổi tên A.jpg → A-vidiq86.jpg
+  .venv/bin/python core/scripts/status.py vidiq E001 --score 86 --thumb A.jpg            # ghi điểm vidiq_score_thumbnail (từ E006: PA1 ≥ 80, PA2 ≥ 70; E001-E005 ≥ 80); đổi tên A.jpg → A-vidiq86.jpg
   .venv/bin/python core/scripts/status.py vidiq E001 --pending --reason "hết credit vidIQ"  # cờ chưa chấm vidIQ (v4.9 mục 5.6)
   .venv/bin/python core/scripts/status.py thumb-offer E006 --p1 P1.jpg --p2 P2.jpg --bien1 C --bien2 B --why1 "..." --why2 "..."  # trình 2 phương án (v5.4: giao kho cả 2, Sếp chọn khi đăng)
   .venv/bin/python core/scripts/status.py thumb-choice E006 --pick 1 --note "Sếp chọn trên item E006, 2026-12-07"  # không bắt buộc: Sếp có chọn thì ghi lại
@@ -313,7 +313,7 @@ def vidiq_scores(ep):
 
 def cmd_thumb_offer(a):
     """Trình Sếp đúng 2 phương án thumbnail (luật v5.0 mục 3.5, Sếp chốt 2026-12-06). Cả 2 đã qua bước đối chiếu nguyên tắc
-    kênh và đủ cổng (Carbon, GPT, vidIQ ≥ 80 hoặc cờ chưa chấm vidIQ). Ghi qa/thumb_choice.json, goi-dang/thumb-chon.md
+    kênh và đủ cổng (Carbon, GPT, vidIQ theo sigs.vidiq_min hoặc cờ chưa chấm vidIQ). Ghi qa/thumb_choice.json, goi-dang/thumb-chon.md
     (nội dung ask "Sếp chọn thumbnail nào?") và ảnh ghép goi-dang/thumb-chon.jpg để MrBeast trình trên item của tập."""
     ep = rz.episode_dir(a.episode)
     if not sigs.thumb_choice_on(ep):
@@ -352,6 +352,17 @@ def cmd_thumb_offer(a):
         sys.exit(f'cả 2 phương án phải qua đủ cổng trước khi trình Sếp: {why}')
     if not (a.why1 and a.why2):
         sys.exit('cần --why1 và --why2 (lý do; phương án 2 khác hướng gì so với phương án 1)')
+    khac2 = str(getattr(a, 'khac2', '') or '').strip()
+    if sigs.thumb_layers_on(ep):  # luật ghép layer AI (title-thumbnail-rules v5.7 mục 3.6, Sếp duyệt 2026-12-08)
+        import thumb_layers  # noqa: PLC0415
+        lp = thumb_layers.offer_problems(ep, [th[a.p1], th[a.p2]])
+        if lp:
+            sys.exit('thumbnail ghép layer (luật v5.7 mục 3.6) chưa đạt: ' + '; '.join(lp))
+        s2 = vidiq_scores(ep).get(a.p2)
+        hi = int((rz.CFG.get('thumb_layers') or {}).get('vidiq_min_pa1', 80))
+        if s2 is not None and s2 < hi and not re.match(r'(chủ thể|bố cục|cảm xúc|chu-the|bo-cuc|cam-xuc)\s*:\s*\S', khac2, re.I):
+            sys.exit(f'PA2 vidIQ {s2} < {hi}: chỉ được ≥ 70 khi khác hướng rõ (luật v5.7 mục 3.6); khai --khac2 '
+                     '"<chủ thể|bố cục|cảm xúc>: <khác gì so với PA1>" (chỉ đổi màu, chữ, cỡ, vị trí chữ không tính)')
     tc0 = sigs.thumb_choice(ep)
     if tc0.get('pick'):
         sys.exit(f"Sếp đã chọn {tc0['pick']} ({tc0.get('ts')}); trình lại chỉ khi Sếp yêu cầu làm lại: xóa qa/thumb_choice.json "
@@ -361,6 +372,8 @@ def cmd_thumb_offer(a):
     for k, f, why_, txt, src, v in (('1', a.p1, a.why1, a.text1, a.nguon1, vi1), ('2', a.p2, a.why2, a.text2, a.nguon2, vi2)):
         offer[k] = {'file': f, 'sha': rz.file_sha(th[f], 16), 'vidiq': sc.get(f), 'ly_do': why_, 'chu_tren_anh': txt, 'nguon': src,
                     'vi': v}
+    if khac2:
+        offer['2']['khac_huong'] = khac2
     tc = {'offer': offer, 'recommended': '1', 'offered_ts': rz.now(), 'pick': None}
     rz.save_json(ep / 'qa' / 'thumb_choice.json', tc)
     sheet = ep / 'goi-dang' / 'thumb-chon.jpg'
@@ -386,7 +399,8 @@ def cmd_thumb_offer(a):
         md += [f"## Phương án {k}{' (khuyên)' if k == '1' else ''}: `{sigs.pa_name(o['file'], k)}` (trên kho, có mã tập và điểm vidIQ)",
                f"- Ảnh ở máy: `goi-dang/thumb/{o['file']}`",
                f"- Chữ trên ảnh (nghĩa tiếng Việt): {o['chu_tren_anh'] or '(xem phiếu thumb-phieu.md)'}",
-               f"- Điểm vidIQ: {vi(o)}", f"- Lý do: {o['ly_do']}", '']
+               f"- Điểm vidIQ: {vi(o)}", f"- Lý do: {o['ly_do']}"] + ([f"- Khác hướng (PA2 ≥ 70, luật v5.7 mục 3.6): {o['khac_huong']}"]
+                                                                      if o.get('khac_huong') else []) + ['']
     if sheet:
         md += [f'Ảnh ghép 2 phương án: `goi-dang/{sheet.name}`', '']
     (ep / 'goi-dang' / 'thumb-chon.md').write_text('\n'.join(md), encoding='utf-8')
@@ -437,7 +451,8 @@ def cmd_thumb_choice(a):
 
 
 def cmd_vidiq(a):
-    """Ghi điểm vidiq_score_thumbnail (Sonnet chạy lệnh vidIQ). Luật: ≥ 80 (title-thumbnail-rules), mỗi thumbnail một dòng."""
+    """Ghi điểm vidiq_score_thumbnail (Sonnet chạy lệnh vidIQ), mỗi thumbnail một dòng. Ngưỡng sigs.vidiq_min: từ E006 (luật v5.7
+    mục 3.6, Sếp duyệt 2026-12-08) PA1 ≥ 80, PA2 ≥ 70 khi khác hướng rõ, tối đa 2 lượt QC mỗi phương án; E001-E005 mọi bản ≥ 80."""
     ep = rz.episode_dir(a.episode)
     if a.pending:
         if not a.reason:
@@ -458,10 +473,20 @@ def cmd_vidiq(a):
     if not th:
         sys.exit(f"không có goi-dang/thumb/{a.thumb}")
     rec = ep / 'qa' / 'vidiq_thumb.md'
+    pa = sigs.thumb_pa(th.name)
+    if sigs.thumb_layers_on(ep) and pa:  # luật v5.7 mục 3.6: QC tối đa 2 lượt mỗi phương án (Sếp duyệt 2026-12-08)
+        mx = int((rz.CFG.get('thumb_layers') or {}).get('qc_rounds_max', 2))
+        txt = rec.read_text(encoding='utf-8') if rec.exists() else ''
+        n = sum(1 for m in re.finditer(r'^\| (.+?)@[0-9a-f]+ \| \d', txt, re.M) if sigs.thumb_pa(m.group(1)) == pa)
+        if n >= mx and not getattr(a, 'vong3', ''):
+            sys.exit(f'PA{pa} đã chấm vidIQ {n} lượt (tối đa {mx}, title-thumbnail-rules v5.7 mục 3.6): đổi hướng phương án hoặc '
+                     'báo MrBeast; MrBeast duyệt lượt thêm thì --vong3 "<MrBeast duyệt ..., lý do>"')
+        if n >= mx:
+            rz.log(ep, f'thumbnail: PA{pa} chấm vidIQ lượt {n + 1} vượt trần {mx}: {a.vong3}')
     with rec.open('a', encoding='utf-8') as f:
         f.write(f'| {th.name}@{rz.file_sha(th, 10)} | {a.score:g} | {rz.now()} |\n')
     scores = sigs.vidiq_scores(ep)
-    ok = all(v is not None and v >= 80 for v in scores.values()) and bool(scores)
+    ok = all(v is not None and v >= sigs.vidiq_min(ep, n_) for n_, v in scores.items()) and bool(scores)
     st0 = rz.status(ep)  # sửa bộ đếm vidIQ (E001 ghi 0 dù chấm 3 lượt)
     c0 = st0.get('cost') or {}
     c0['vidiq_calls'] = int(c0.get('vidiq_calls') or 0) + 1
@@ -472,7 +497,7 @@ def cmd_vidiq(a):
         rz.set_status(ep, vidiq_pending=None)
         rz.log(ep, f'thumbnail: đã chấm bù vidIQ {scores}, gỡ cờ chưa chấm vidIQ')
     moved = sigs.tag_thumbs(ep)  # tên file mang điểm vidIQ (Sếp chốt 2026-12-06)
-    print(scores, 'ĐẠT' if ok else 'chưa đạt (mọi thumbnail cần ≥ 80)')
+    print(scores, 'ĐẠT' if ok else 'chưa đạt (ngưỡng: ' + ', '.join(f'{n_} ≥ {sigs.vidiq_min(ep, n_)}' for n_ in scores) + ')')
     for o, n in moved:
         print(f'đổi tên: {o} → {n}')
 
@@ -884,6 +909,7 @@ def main():
     p.add_argument('--thumb', help='tên file trong goi-dang/thumb/')
     p.add_argument('--pending', action='store_true', help='thiếu credit: cờ "chưa chấm vidIQ" (v4.9 mục 5.6), chấm bù trước khi đăng')
     p.add_argument('--reason', default='')
+    p.add_argument('--vong3', default='', help='lượt chấm thứ 3 trở đi của một phương án (luật v5.7 mục 3.6): "<MrBeast duyệt ..., lý do>"')
     p = sub.add_parser('thumb-offer', help='trình đúng 2 phương án thumbnail (luật v5.4: giao kho cả 2, Sếp chọn khi đăng)')
     p.add_argument('episode')
     p.add_argument('--p1', required=True, help='phương án 1 (bản MrBeast khuyên), tên file trong goi-dang/thumb/')
@@ -898,6 +924,7 @@ def main():
     p.add_argument('--text2', default='', help='chữ trên ảnh P2 kèm nghĩa tiếng Việt')
     p.add_argument('--nguon1', default='', help='ảnh nền P1 (id footage/ảnh + giấy phép), để ghi log khi dọn')
     p.add_argument('--nguon2', default='')
+    p.add_argument('--khac2', default='', help='luật v5.7 mục 3.6: PA2 dưới 80 (≥ 70) phải khác hướng rõ: "<chủ thể|bố cục|cảm xúc>: <khác gì PA1>"')
     p = sub.add_parser('thumb-choice', help='ghi lựa chọn thumbnail nếu Sếp có chọn (không bắt buộc, luật v5.4)')
     p.add_argument('episode')
     p.add_argument('--pick', required=True, choices=['1', '2', 'both'], help='both: Sếp chọn chạy Test & Compare cả 2')

@@ -13,6 +13,8 @@ SCR = (Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.mkdtemp(prefix=
 sys.path.insert(0, str(REPO / 'core' / 'scripts'))
 os.environ['RZ_CORE_ANY'] = '1'
 import rz, sigs, status, deliver, prune
+import thumb_layers  # noqa: E402
+thumb_layers.offer_problems = lambda ep, imgs: []  # luật ghép layer v5.7 (plan + báo cáo -layers.json) thử riêng ở test_thumb_layers.py
 from PIL import Image
 
 shutil.rmtree(SCR / 'root', ignore_errors=True)

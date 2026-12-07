@@ -50,6 +50,33 @@ def thumb_words(chu_tren_anh) -> int:
     return len([w for w in re.split(r'\s+', t.replace('/', ' ')) if re.search(r'[A-Za-zÄÖÜäöüß0-9]', w)])
 
 
+def thumb_layers_on(ep) -> bool:
+    """Luật thumbnail ghép layer AI (Sếp duyệt 2026-12-08; title-thumbnail-rules v5.7 mục 3.6): áp từ thumb_layers.from (E006);
+    E001-E005 chỉ khi tập CTR thấp làm lại thumbnail và đã bật (thumb_layers.py optin, ô thumb_layers_optin của status.yaml)."""
+    k = rz.CFG.get('thumb_layers') or {}
+    if rz.ep_num(ep) >= int(k.get('from', 6)):
+        return True
+    try:
+        return bool((rz.status(Path(ep)) or {}).get('thumb_layers_optin'))
+    except Exception:  # noqa: BLE001  status.yaml hỏng: theo luật cũ
+        return False
+
+
+def thumb_pa(name: str) -> int:
+    """Số phương án trong tên thumbnail (PA2-x-vidiq71.jpg → 2), 0 nếu tên không bắt đầu bằng PA<n>."""
+    m = re.match(r'PA(\d)\b|PA(\d)-', thumb_base(name))
+    return int(m.group(1) or m.group(2)) if m else 0
+
+
+def vidiq_min(ep, name: str) -> int:
+    """Ngưỡng vidIQ của một thumbnail. Luật ghép layer (v5.7 mục 3.6, Sếp duyệt 2026-12-08): PA1 ≥ 80, PA2 ≥ 70 (khác hướng rõ,
+    thumb-offer --khac2 kiểm); tên không có PA<n> tính như PA1. Tập chưa áp luật: mọi phương án ≥ 80 (v4.9)."""
+    k = rz.CFG.get('thumb_layers') or {}
+    if not thumb_layers_on(ep):
+        return int(k.get('vidiq_min_legacy', 80))
+    return int(k.get('vidiq_min_pa2', 70)) if thumb_pa(name) == 2 else int(k.get('vidiq_min_pa1', 80))
+
+
 CODE_TEXT_FROM = 6  # luật "mã kỹ thuật kèm chữ giải thích" ở tiêu đề + chữ thumbnail (Sếp chốt 2026-12-07; máy kiểm từ E006)
 _CODE_STOP = {'der', 'die', 'das', 'den', 'dem', 'des', 'ein', 'eine', 'einen', 'und', 'oder', 'im', 'in', 'am', 'an', 'auf', 'aus',
               'bei', 'mit', 'von', 'vom', 'zu', 'zum', 'zur', 'für', 'nach', 'vor', 'über', 'unter', 'ist', 'war', 'wie', 'was', 'nur',

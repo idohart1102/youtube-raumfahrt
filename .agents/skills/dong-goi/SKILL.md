@@ -75,7 +75,7 @@ Từ E006 (E004, E005 đã làm sớm): dựng thật 2 phương án theo skill 
 2. Nếu chạm ngưỡng thì sửa theo mục 2.4:
    - Nếu Test & Compare đang chạy thì dừng thử trước.
    - Mỗi lần chỉ đổi một thứ, ưu tiên tiêu đề dự phòng trong phiếu (top 3 của `dat-tieu-de`) hoặc thumbnail dự phòng (dựng lại phương án 2 theo ý ghi trong phiếu `thumb-phieu.md`, vì file đã bị dọn); cần mới thì chạy lại skill tương ứng (thumbnail mới vẫn qua bước đối chiếu nguyên tắc kênh). **Thumbnail thay sau đăng cũng do Sếp chọn**: đưa 2 phương án như `tao-thumbnail` mục 6, Sếp chọn trước khi đổi trên YouTube.
-   - **Thumbnail: tối đa 2 vòng làm lại mỗi lần sửa** (file luật mục 2.4 điểm 7, v5.5 MrBeast chốt 2026-12-07): hết 2 vòng chưa có phương án ≥ 80 thì dừng, báo MrBeast; vòng 3 chỉ khi MrBeast duyệt, ghi `log.md`.
+   - **Thumbnail: tối đa 2 vòng làm lại mỗi lần sửa** (file luật mục 2.4 điểm 7, v5.5 MrBeast chốt 2026-12-07): hết 2 vòng chưa có cặp đạt ngưỡng vidIQ (luật 3.6 điểm 8: PA1 ≥ 80, PA2 ≥ 70 khi khác hướng rõ; E001-E005 chưa optin mỗi bản ≥ 80) thì dừng, báo MrBeast; vòng 3 chỉ khi MrBeast duyệt, ghi `log.md`.
 3. Chờ 72 giờ, so view mỗi giờ trước và sau khi đổi. Ghi kết quả vào sổ (cột "Sửa sau đăng").
 4. Sau 10 tập, tổng hợp sổ thành báo cáo ngắn: các luật v4.5 đứng vững hay cần sửa. Luật nào cần sửa thì đề xuất MrBeast.
 
