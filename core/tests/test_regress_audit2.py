@@ -253,6 +253,19 @@ def run(scr):
     case('E990 danh mục cảnh: vắt mảnh chia đều của cùng cảnh gốc thì được; điểm cắt thật, khác nhóm, mảnh chưa mô tả thì không',
          r == ['F03@0.0', None, None, None, 'F05@0.0'], str(r))
 
+    # chạy thử E990: khung images.yaml/oton.yaml kết bằng "{}" nên Opus thêm mục theo hướng dẫn là YAML hỏng
+    import yaml
+    bad_t = []
+    for nm in ('footage.yaml', 'images.yaml', 'oton.yaml'):
+        t = (HERE.parent / 'templates' / 'episode' / nm).read_text(encoding='utf-8')
+        try:
+            d = yaml.safe_load(t + '\nx01:\n  kind: illustration\n')
+            if not (isinstance(d, dict) and 'x01' in d):
+                bad_t.append(nm)
+        except yaml.YAMLError:
+            bad_t.append(nm)
+    case('E990 khung tập: thêm mục vào cuối footage/images/oton.yaml vẫn là YAML hợp lệ', not bad_t, str(bad_t))
+
     # sổ lỗi 59: ngoại lệ do MrBeast quyết ghi đúng người quyết và chép nguyên kết luận cổng
     (ep / 'qa').mkdir(exist_ok=True)
     rz.save_yaml(ep / 'status.yaml', {'step': '4e'})
