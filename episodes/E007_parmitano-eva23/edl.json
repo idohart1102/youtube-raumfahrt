@@ -1,0 +1,6362 @@
+{
+  "_doc": "E007 Luca Parmitano EVA-23 (16.07.2013) - Kế hoạch cảnh Pha 1 ghép từ 11 phiên Opus 5.5 High",
+  "year": 2013,
+  "chapter_bars": {
+    "ch01": {
+      "left": "16. Juli 2013",
+      "right": "Schwerelosigkeit"
+    },
+    "ch02": {
+      "left": "Mai 2009",
+      "right": "9. Juli 2013"
+    },
+    "ch03": {
+      "left": "11:57 UTC",
+      "right": "13:05 UTC"
+    },
+    "ch04": {
+      "left": "13:05 UTC",
+      "right": "13:09 UTC"
+    },
+    "ch05": {
+      "left": "13:09 UTC · Dunkelheit",
+      "right": "Quest-Schleuse"
+    },
+    "ch06": {
+      "left": "13:26 UTC · Luftschleuse",
+      "right": "13:38 UTC · Rettung"
+    },
+    "ch07": {
+      "left": "9. Juli 2013 · EVA-22",
+      "right": "16. Juli 2013 · EVA-23"
+    },
+    "ch08": {
+      "left": "EMU 3011 · Labor",
+      "right": "Ursache gefunden"
+    },
+    "ch09": {
+      "left": "Februar 2014 · Bericht",
+      "right": "Oktober 2014 · Gerst"
+    },
+    "ch10": {
+      "left": "2016 – 2022",
+      "right": "Bis heute"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s073",
+      "at": "ch00_1",
+      "kind": "clip",
+      "src": "F01",
+      "year": 2013,
+      "why": "I01 EVA-23 Spacewalk July 16 2013 (ISS036-E-020862, NASA PD); Parmitano identifiable in EVA suit—dramatic hook shot from the incident day.",
+      "in": 263.8
+    },
+    {
+      "id": "s00_02",
+      "at": "ch00_1:Raumstation",
+      "kind": "clip",
+      "src": "F01",
+      "in": 27.9,
+      "year": 2013,
+      "infocard": {
+        "type": "time",
+        "text": "16. Juli 2013 · ISS",
+        "at": 0,
+        "dur": 3.5
+      },
+      "why": "Lần cắt đầu ~6.5 s. Khác cú máy: toàn thân phi hành gia treo dọc thân trạm, đúng 'hängt außen an der ... Raumstation'. Nguồn 27.9-32.1 (cảnh 27.7-33.2, né nhiễu 33.2). Thẻ mốc duy nhất của ch00, trong giây 6.5-10."
+    },
+    {
+      "id": "ch03_s11",
+      "at": "ch00_1:Es",
+      "kind": "clip",
+      "src": "F01",
+      "in": 80.2,
+      "year": 2013,
+      "why": "'Es ist der 16. Juli 2013. Das Wasser läuft nicht ab': h04 (hạng 2) áp sát vỏ mô-đun, cảm giác treo ngoài trạm. Nguồn 277.9-282.6 (cảnh 277.7-284.6, né khung cuối nhiễu)."
+    },
+    {
+      "id": "s00_04",
+      "at": "ch00_1:Es#2",
+      "kind": "still",
+      "src": "I03",
+      "motion": "auto",
+      "year": 2013,
+      "why": "'Es klebt an seiner Haut ... Ohren ... Augen': I03 ảnh EVA-23 16.07.2013, thấy mặt sau kính mũ, cờ Ý trên tay áo = Parmitano; máy đẩy chậm vào kính (y_do)."
+    },
+    {
+      "id": "s00_05",
+      "at": "ch00_2",
+      "kind": "clip",
+      "src": "F01",
+      "in": 128.55,
+      "year": 2013,
+      "why": "'Rund anderthalb Liter dringen ... in seinen Anzug': camera mũ đồng đội, cận bộ đồ có cờ Ý (Parmitano), khung chật ngột ngạt. Nguồn 132.9-136.6 (cảnh 132.7-139.9)."
+    },
+    {
+      "id": "s00_06",
+      "at": "ch00_2:So",
+      "kind": "still",
+      "src": "I04",
+      "motion": "auto",
+      "year": 2013,
+      "why": "'So viel, wie in eine große Wasserflasche passt': I04 ảnh EVA-23 16.07.2013, Parmitano cận mũ tại thân trạm; ảnh thật đúng ngày, không khẳng định gì thêm."
+    },
+    {
+      "id": "s489",
+      "at": "ch00_2:Dann",
+      "kind": "still",
+      "src": "I199",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I199: Erde bei Nacht im Erdschatten aus der ISS Expedition 36 (2013 NASA PD)"
+    },
+    {
+      "id": "s517",
+      "at": "ch00_2:Das",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Schnittbild zeigt Wasser über Nase im dunklen Helm.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub02",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.68,
+            "h": 0.68,
+            "depth": 1.1,
+            "pan": 26
+          }
+        ],
+        "items": [
+          {
+            "tag": "path",
+            "d": "M800,510 C890,480 980,470 1050,470",
+            "at": "ch00_2:Das+0.3",
+            "dur": 1.0,
+            "color": "ice",
+            "width": 5,
+            "dashed": true,
+            "grow": true
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -20,
+            "y": 0,
+            "s": 1.06,
+            "tilt": 1
+          }
+        }
+      },
+      "reason": "Schnittbild zeigt Wasser über Nase im dunklen Helm."
+    },
+    {
+      "id": "s00_09",
+      "at": "ch00_2:knappe",
+      "kind": "clip",
+      "src": "F01",
+      "in": 103.8,
+      "year": 2013,
+      "why": "F01@103.8: ISS module hull with cables and equipment, different angle from s00_10; avoids jump cut at scene boundary."
+    },
+    {
+      "id": "s00_10",
+      "at": "o01",
+      "kind": "clip",
+      "src": "F01",
+      "in": 253.77,
+      "year": 2013,
+      "speaker_shot": true,
+      "why": "O-Ton o01 Parmitano. Hình tại mốc âm gốc 192.5-200.3 hỏng (nhiễu, đứng hình xanh), nên lấy cảnh sạch liền trước cùng băng: camera mũ đồng đội, khung đầu thấy cờ Ý trên bộ đồ Parmitano (speaker_shot). Nguồn 182.8-187.4 (cảnh 182.7-189.8). Không thẻ/chú thích đè phụ đề."
+    },
+    {
+      "id": "s00_11",
+      "at": "o01+4.6",
+      "kind": "clip",
+      "src": "F01",
+      "in": 295.45,
+      "year": 2013,
+      "why": "Nửa sau o01: vỏ trạm, ống dẫn, dây cáp ngay sau đoạn hỏng (cùng thời điểm câu nói). Nguồn 201.0-204.5 (cảnh 200.3-208.0, né sọc khung đầu). Không thẻ/chú thích."
+    },
+    {
+      "id": "s00_12",
+      "at": "o01$",
+      "kind": "clip",
+      "src": "F01",
+      "in": 317.67,
+      "year": 2013,
+      "why": "'Ein Astronaut, beinahe ertrunken, an der ISS': toàn thân phi hành gia bên thân trạm. Nguồn 64.4-68.9 (cảnh 64.2-72.1, dừng trước ám xanh khung cuối)."
+    },
+    {
+      "id": "s00_13",
+      "at": "ch00_3:Und",
+      "kind": "still",
+      "src": "I14",
+      "motion": "auto",
+      "year": 2013,
+      "why": "'Und Parmitano hat recht': chân dung chính thức Parmitano trong EMU (2013), người được nói tới; ~2.0 s, lời không khẳng định đây là lúc EVA.",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.2
+      }
+    },
+    {
+      "id": "s515",
+      "at": "ch00_3:Das",
+      "kind": "still",
+      "src": "D21",
+      "year": 2014,
+      "motion": "auto",
+      "why": "D21: NASA MIB 2014 Executive Summary zum Wasser im Helm (NASA PD)"
+    },
+    {
+      "id": "ch01_s01",
+      "ch": "ch01",
+      "at": "ch01_1",
+      "kind": "clip",
+      "src": "F01",
+      "in": 374.96,
+      "year": 2013,
+      "reason": "Mở chương dưới thẻ tên: bộ đồ EMU trong khoang trạm, nhịp chậm cho lời giả định 'Auf der Erde'; sạch chữ, bỏ đoạn 21.0-21.4 bị ám tím/nhiễu."
+    },
+    {
+      "id": "ch01_s02",
+      "ch": "ch01",
+      "at": "ch01_1:laufen",
+      "kind": "doc",
+      "src": "D02",
+      "focus": {
+        "at": "ch01_1:laufen",
+        "x": 0.52,
+        "y": 0.6,
+        "scale": 2.6
+      },
+      "year": 2014,
+      "reason": "D02 Figure 1-1 mũ EMU có nước (sau EVA-23): máy đẩy vào ảnh mũ ngay sau 'laufen', giữ trên khối nước lơ lửng qua 'In der Schwerelosigkeit gibt es dieses Unten nicht'; scale 2.6 để chữ trang báo cáo ra khỏi khung."
+    },
+    {
+      "id": "ch01_s03",
+      "ch": "ch01",
+      "at": "ch01_2",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Sức căng bề mặt và phép so sánh giọt mưa trên kính không có tư liệu thật của sự kiện; theo y_do không dùng stock. Asset 9router giọt nước bám tấm kính (vật chung chung) trên nền tối 9router, Remotion lo camera, vòng chỉ, nhãn. Dữ kiện F27.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 30
+          },
+          {
+            "img": "sub03",
+            "role": "bg",
+            "x": 0.51,
+            "y": 0.5,
+            "w": 0.56,
+            "h": 0.664,
+            "depth": 1.2,
+            "pan": 40
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "x": 1010,
+            "y": 540,
+            "r": 175,
+            "at": "ch01_2:Kraft",
+            "dur": 1.0,
+            "color": "ice",
+            "width": 3,
+            "dashed": true,
+            "grow": true
+          },
+          {
+            "tag": "path",
+            "d": "M1010,330 L1010,372 M992,354 L1010,372 L1028,354",
+            "at": "ch01_2:Kraft+0.3",
+            "dur": 0.6,
+            "color": "ice",
+            "width": 3
+          },
+          {
+            "tag": "path",
+            "d": "M1010,750 L1010,708 M992,726 L1010,708 L1028,726",
+            "at": "ch01_2:Kraft+0.4",
+            "dur": 0.6,
+            "color": "ice",
+            "width": 3
+          },
+          {
+            "tag": "path",
+            "d": "M1220,540 L1178,540 M1196,522 L1178,540 L1196,558",
+            "at": "ch01_2:Kraft+0.5",
+            "dur": 0.6,
+            "color": "ice",
+            "width": 3
+          },
+          {
+            "tag": "text",
+            "x": 1010,
+            "y": 850,
+            "text": "Oberflächenspannung",
+            "size": 46,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch01_2:Oberflächenspannung",
+            "dur": 0.8,
+            "color": "white"
+          },
+          {
+            "tag": "path",
+            "d": "M760,420 C800,470 815,520 830,540",
+            "at": "ch01_2:Fensterscheibe",
+            "dur": 0.9,
+            "color": "ice",
+            "width": 3
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -20,
+            "y": 0,
+            "s": 1.1,
+            "tilt": 8
+          }
+        }
+      },
+      "reason": "Sa bàn chiều sâu bắt buộc trước 2:00 (ước ~1:07, ~10,9 s, ch01_2.s1-s2): giọt nước bám tấm kính, vòng nét đứt + 3 mũi tên hướng vào tâm khi nói 'Kraft', nhãn ở đúng từ 'Oberflächenspannung', vạch chỉ chỗ bám kính khi nói 'Fensterscheibe'."
+    },
+    {
+      "id": "ch01_s04",
+      "ch": "ch01",
+      "at": "ch01_2:Im",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Mặt cắt mũ EMU: lộ trình nước từ gáy → tai → mắt → mũi → miệng. Đường nước dày (width 8→11, glow), vòng tròn đánh dấu rõ tại mắt, mũi, miệng; miệng ở y 690 rõ dưới mũi; camera zoom nhẹ 1.15× giữ toàn bộ vùng mặt trong khung cuối.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 30
+          },
+          {
+            "img": "sub01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.62,
+            "h": 0.735,
+            "depth": 1.2,
+            "pan": 40
+          }
+        ],
+        "items": [
+          {
+            "tag": "path",
+            "d": "M770,650 C790,590 840,540 900,525",
+            "at": "ch01_2:Nacken",
+            "dur": 1.0,
+            "color": "ice",
+            "width": 8,
+            "glow": true
+          },
+          {
+            "tag": "circle",
+            "x": 905,
+            "y": 522,
+            "r": 44,
+            "at": "ch01_2:Ohren",
+            "dur": 0.5,
+            "color": "ice",
+            "width": 6,
+            "grow": true,
+            "glow": true
+          },
+          {
+            "tag": "path",
+            "d": "M905,522 C960,480 1020,462 1080,468",
+            "at": "ch01_2:Augen",
+            "dur": 0.8,
+            "color": "ice",
+            "width": 9,
+            "glow": true
+          },
+          {
+            "tag": "circle",
+            "x": 1082,
+            "y": 466,
+            "r": 52,
+            "at": "ch01_2:Augen",
+            "dur": 0.6,
+            "color": "ice",
+            "width": 6,
+            "grow": true,
+            "glow": true
+          },
+          {
+            "tag": "path",
+            "d": "M1082,466 C1130,480 1158,520 1155,572",
+            "at": "ch01_2:Nase",
+            "dur": 0.8,
+            "color": "ice",
+            "width": 10,
+            "glow": true
+          },
+          {
+            "tag": "circle",
+            "x": 1155,
+            "y": 572,
+            "r": 40,
+            "at": "ch01_2:Nase",
+            "dur": 0.5,
+            "color": "ice",
+            "width": 6,
+            "grow": true,
+            "glow": true
+          },
+          {
+            "tag": "path",
+            "d": "M1155,572 C1148,618 1120,656 1090,688",
+            "at": "ch01_2:Mund",
+            "dur": 0.8,
+            "color": "ice",
+            "width": 11,
+            "glow": true
+          },
+          {
+            "tag": "circle",
+            "x": 1088,
+            "y": 690,
+            "r": 72,
+            "at": "ch01_2:Mund",
+            "dur": 1.0,
+            "color": "ice",
+            "width": 7,
+            "grow": true,
+            "glow": true
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -30,
+            "y": 30,
+            "s": 1.15,
+            "tilt": 5
+          }
+        }
+      },
+      "reason": "Sa bàn chiều sâu (~9 s): đường nước dày (width 8→11, glow), vòng tròn rõ tại mắt (1082,466), mũi (1155,572), miệng (1088,690); miệng ở y 690 cách mũi y 572 rõ ràng; camera zoom 1.15× giữ toàn bộ mặt trong khung cuối."
+    },
+    {
+      "id": "ch01_s05",
+      "ch": "ch01",
+      "at": "ch01_2:Die#7",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Tiếp mặt cắt mũ ở trạng thái sau: nước phủ trước mặt, mũ vải liên lạc (CCA, 'Snoopy cap') thấm đẫm, không còn hút được (F27, F08). Không có ảnh thật bên trong mũ lúc đó. Asset 9router lấy sub01 làm ref để giữ đồng bộ, khác trạng thái nước.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 30
+          },
+          {
+            "img": "sub02",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.62,
+            "h": 0.735,
+            "depth": 1.2,
+            "pan": 40
+          }
+        ],
+        "items": [
+          {
+            "tag": "path",
+            "d": "M1180,250 C1100,270 1030,310 990,360",
+            "at": "ch01_2:Stoffhaube",
+            "dur": 0.8,
+            "color": "ice",
+            "width": 3
+          },
+          {
+            "tag": "text",
+            "x": 1200,
+            "y": 240,
+            "text": "Stoffhaube",
+            "size": 46,
+            "font": "sans",
+            "anchor": "start",
+            "at": "ch01_2:Stoffhaube",
+            "dur": 0.8,
+            "color": "white"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": -40,
+            "y": 10,
+            "s": 1.12,
+            "tilt": 6
+          },
+          "to": {
+            "x": -70,
+            "y": 30,
+            "s": 1.2,
+            "tilt": 10
+          }
+        }
+      },
+      "reason": "Kết khối sa bàn (~4,8 s, ch01_2.s4): nhãn „Stoffhaube“ đúng từ, chỉ vào mũ vải thấm đẫm; nước đã phủ mắt, mũi."
+    },
+    {
+      "id": "ch01_s06",
+      "ch": "ch01",
+      "at": "ch01_3",
+      "kind": "clip",
+      "src": "F03",
+      "in": 50.53,
+      "year": 2013,
+      "reason": "Cắt gắt từ sa bàn sang băng mũ thật EVA-23: găng tay trước camera mũ, góc nhìn từ sau kính, đúng 'Zwischen Gesicht und Hand liegt ein Visier'. Sạch chữ; đoạn 271.9-277.0 không trùng cảnh mở ch00."
+    },
+    {
+      "id": "ch01_s07",
+      "ch": "ch01",
+      "at": "ch01_4",
+      "kind": "clip",
+      "src": "F02",
+      "in": 20.1,
+      "year": 2013,
+      "reason": "Họp báo NASA chính ngày 16.07.2013 cho 'Dieser Tag stellt also zwei Fragen': toàn cảnh 4 người, không thẻ tên trong khung (cận Kenneth Todd có thẻ tên ở ~38-39 s, không dùng)."
+    },
+    {
+      "id": "ch01_s08",
+      "ch": "ch01",
+      "at": "ch01_4:Und",
+      "kind": "still",
+      "src": "I05",
+      "year": 2013,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "infocard": {
+        "type": "time",
+        "text": "9. Juli 2013 · EVA-22",
+        "at": 0.3,
+        "dur": 3.5
+      },
+      "why": "I05 Parmitano EVA-22 09.07.2013; thêm thẻ ngày ảnh theo yêu cầu.",
+      "motion": "auto"
+    },
+    {
+      "id": "ch01_s09",
+      "ch": "ch01",
+      "at": "ch01_4:Die#3",
+      "kind": "doc",
+      "src": "D01",
+      "focus": {
+        "at": "ch01_4:Die#3",
+        "x": 0.5,
+        "y": 0.2,
+        "scale": 2.5
+      },
+      "year": 2014,
+      "reason": "Bìa báo cáo MIB đúng câu 'Untersuchungsbericht der NASA, 222 Seiten' (F42); máy trượt từ ảnh mũ lên tiêu đề báo cáo khi nói 'Untersuchungsbericht'."
+    },
+    {
+      "id": "ch01_s10",
+      "ch": "ch01",
+      "at": "ch01_4:Sie",
+      "kind": "still",
+      "src": "I13",
+      "motion": "auto",
+      "year": 2013,
+      "reason": "Kết chương ở 'fliegen': Parmitano trong Cupola (ISS036, 2013), mở sang ch02 về con người.",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.22
+      }
+    },
+    {
+      "id": "s04_12",
+      "ch": "ch02",
+      "at": "ch02_1",
+      "kind": "still",
+      "src": "I37",
+      "year": 2013,
+      "motion": "auto",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.2
+      },
+      "why": "I37 Parmitano in Node 3 (ISS036E036830, NASA PD 2013); đúng Luca khi lời giới thiệu."
+    },
+    {
+      "id": "c02_02",
+      "ch": "ch02",
+      "at": "ch02_1:Er",
+      "kind": "clip",
+      "src": "F05",
+      "in": 151.2,
+      "year": 2013,
+      "why": "F05@151.2: childhood photos (boy in swimming float, outdoors, mountains) from biographical documentary; matches 'Er stammt aus Paternò'."
+    },
+    {
+      "id": "ch03_s04",
+      "ch": "ch02",
+      "at": "ch02_1:Testpilot",
+      "kind": "clip",
+      "src": "F05",
+      "in": 207.0,
+      "year": 2013,
+      "why": "F05@207.0: archival photo of man in protective gear transitioning to military uniform; matches 'Testpilot' (pilot career before ESA)."
+    },
+    {
+      "id": "c02_04",
+      "ch": "ch02",
+      "at": "ch02_1:Im",
+      "kind": "clip",
+      "src": "F05",
+      "in": 230.9,
+      "year": 2013,
+      "why": "F05@230.9: portrait to astronaut suit before Italian flag; matches 'Im Mai 2009 wählt ihn die ESA'."
+    },
+    {
+      "id": "s536",
+      "at": "ch02_1:ESA",
+      "kind": "still",
+      "src": "I205",
+      "year": 2009,
+      "motion": "auto",
+      "why": "I205: Europäisches Astronautenzentrum EAC Köln-Porz (ESA CC BY-SA 3.0 IGO)"
+    },
+    {
+      "id": "s537",
+      "at": "ch02_2",
+      "kind": "still",
+      "src": "I207",
+      "year": 2010,
+      "motion": "none",
+      "why": "I207: Die sechs neuen ESA-Astronauten der Auswahlklasse 2009 (The Shenanigans) im EAC Köln-Porz (2010, ESA)"
+    },
+    {
+      "id": "s402_b",
+      "at": "ch02_2:Alexander-1.5",
+      "kind": "still",
+      "src": "I193",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I193: Offizielles Porträt Alexander Gerst im EMU-Anzug (2013 NASA PD)",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.05
+      },
+      "caption": "Alexander Gerst · 2013"
+    },
+    {
+      "id": "s549",
+      "at": "ch02_3",
+      "kind": "illus",
+      "depth": true,
+      "year": 2009,
+      "illus_method": "c",
+      "illus_reason": "Sa bàn ESA-Trainingsbecken NBF Köln ohne US-Flagge.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "e007_ch02_nbl_bg",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "e007_ch02_nbl_iss_mockup",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.55,
+            "w": 0.72,
+            "h": 0.56,
+            "depth": 1.1,
+            "pan": 24
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 860,
+            "text": "ESA-Trainingsbecken · Köln",
+            "size": 48,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch02_3+0.4",
+            "dur": 0.8,
+            "color": "white"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -22,
+            "y": 0,
+            "s": 1.07,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "Sa bàn ESA-Trainingsbecken NBF Köln ohne US-Flagge."
+    },
+    {
+      "id": "c02_08",
+      "ch": "ch02",
+      "at": "ch02_3:Später",
+      "kind": "clip",
+      "src": "F09",
+      "in": 105.4,
+      "year": 2013,
+      "why": "F09@105.4: Parmitano interview (CL=5); matches 'Später trainiert Parmitano' as biographical interview clip."
+    },
+    {
+      "id": "s538",
+      "at": "ch02_3:Tauchbecken",
+      "kind": "still",
+      "src": "I203",
+      "year": 2012,
+      "motion": "auto",
+      "why": "I203: Luca Parmitano beim Unterwasser-Training im NASA NBL Houston (NASA PD)",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.15
+      }
+    },
+    {
+      "id": "c02_10",
+      "ch": "ch02",
+      "at": "ch02_3:Jeder",
+      "kind": "illus",
+      "illus_method": "c",
+      "illus_reason": "Tay vịn và đường về chốt gió (cài thị giác cho ch05: cùng màu #F5C04A, cùng nét đứt, cùng vòng tròn tay vịn) và câu 'in den Händen'; ý niệm huấn luyện, không có tư liệu thật tương ứng. Cách c: vỏ mô-đun dưới nước + găng EMU 9router (kèm ref), Remotion vẽ đường đi; không người, không mặt.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "e007_ch02_nbl_hull_bg",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0
+          },
+          {
+            "img": "e007_ch02_emu_glove",
+            "role": "bg",
+            "x": 0.8,
+            "y": 0.78,
+            "w": 0.32
+          }
+        ],
+        "camera": {
+          "from": {
+            "s": 1.0
+          },
+          "to": {
+            "s": 1.16
+          }
+        },
+        "items": [
+          {
+            "tag": "circle",
+            "at": "ch02_3:Jeder",
+            "x": 1050,
+            "y": 560,
+            "r": 16,
+            "width": 3,
+            "color": "#F5C04A"
+          },
+          {
+            "tag": "circle",
+            "at": "ch02_3:Jeder+0.4",
+            "x": 820,
+            "y": 470,
+            "r": 16,
+            "width": 3,
+            "color": "#F5C04A"
+          },
+          {
+            "tag": "circle",
+            "at": "ch02_3:Jeder+0.8",
+            "x": 600,
+            "y": 400,
+            "r": 16,
+            "width": 3,
+            "color": "#F5C04A"
+          },
+          {
+            "tag": "path",
+            "at": "ch02_3:Route",
+            "dur": 2.4,
+            "d": "M1050,560 L820,470 L600,400 L400,340",
+            "width": 4,
+            "dashed": true,
+            "grow": true,
+            "color": "#F5C04A"
+          },
+          {
+            "tag": "text",
+            "text": "Schleuse",
+            "at": "ch02_3:Schleuse",
+            "x": 400,
+            "y": 270,
+            "size": 44,
+            "anchor": "middle",
+            "font": "sans"
+          }
+        ]
+      },
+      "note": "1 nhãn / 1 chữ. Máy đẩy về găng ở cuối ('in den Händen')."
+    },
+    {
+      "id": "s409",
+      "at": "ch02_4",
+      "kind": "clip",
+      "src": "F11",
+      "in": 238.2,
+      "year": 2013,
+      "why": "F11@238.2: Sojus TMA-09M Rollout Baikonur 26.05.2013 (NASA PD)",
+      "caption": "Rollout · 26. Mai 2013",
+      "ch": "ch02"
+    },
+    {
+      "id": "s290",
+      "ch": "ch02",
+      "at": "ch02_4:von",
+      "kind": "still",
+      "src": "I112",
+      "year": 2013,
+      "why": "I112 Expedition 36 Soyuz TMA-09M Rollout (NASA PD); matches 'von Baikonur zur ISS'.",
+      "motion": "auto"
+    },
+    {
+      "id": "c02_13",
+      "ch": "ch02",
+      "at": "ch02_4:Seine",
+      "kind": "clip",
+      "src": "F11",
+      "in": 14.8,
+      "year": 2013,
+      "note": "'Seine Mission heißt Volare': phần đầu tên lửa hạ xuống giá xanh, ~4.3 s, trong cảnh 124.5-131.4."
+    },
+    {
+      "id": "s078",
+      "at": "ch02_4:Ein",
+      "kind": "still",
+      "src": "I192",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I192: Parmitano im Columbus-Modul bei Sauerstoffmessung (2013 NASA PD)",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.2
+      }
+    },
+    {
+      "id": "c02_15",
+      "ch": "ch02",
+      "at": "ch02_4:Gesteuert",
+      "kind": "illus",
+      "illus_method": "c",
+      "illus_reason": "Câu khẳng định nơi cụ thể: Col-CC của DLR ở Oberpfaffenhofen gần München điều khiển Columbus (F52); trong tư liệu chương không có hình Col-CC hợp pháp, hình xưởng Baikonur hay Cupola sẽ sai nơi (luật cứng 1, H.4 mục 8). Cách c: bản đồ nổi Bayern 9router, Remotion cắm điểm và vẽ đường lên ISS. Khối 7.7 s.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "e007_ch02_bayern_bg",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.06
+          }
+        ],
+        "camera": {
+          "from": {
+            "s": 1.0
+          },
+          "to": {
+            "s": 1.12
+          }
+        },
+        "items": [
+          {
+            "tag": "circle",
+            "at": "ch02_4:Modul",
+            "x": 1460,
+            "y": 260,
+            "r": 14,
+            "fill": "#FFFFFF"
+          },
+          {
+            "tag": "text",
+            "text": "Columbus",
+            "at": "ch02_4:Modul",
+            "x": 1460,
+            "y": 260,
+            "size": 44,
+            "anchor": "end",
+            "font": "sans"
+          },
+          {
+            "tag": "path",
+            "at": "ch02_4:Bayern",
+            "dur": 1.6,
+            "d": "M840,675 Q1160,310 1460,260",
+            "width": 3,
+            "dashed": true,
+            "grow": true,
+            "color": "#F5C04A"
+          },
+          {
+            "tag": "circle",
+            "at": "ch02_4:Oberpfaffenhofen",
+            "x": 840,
+            "y": 675,
+            "r": 12,
+            "fill": "#F5C04A"
+          },
+          {
+            "tag": "text",
+            "text": "Oberpfaffenhofen",
+            "at": "ch02_4:Oberpfaffenhofen",
+            "x": 815,
+            "y": 725,
+            "size": 44,
+            "anchor": "end",
+            "font": "sans"
+          },
+          {
+            "tag": "circle",
+            "at": "ch02_4:München",
+            "x": 955,
+            "y": 615,
+            "r": 8,
+            "fill": "#FFFFFF"
+          },
+          {
+            "tag": "text",
+            "text": "München",
+            "at": "ch02_4:München",
+            "x": 980,
+            "y": 610,
+            "size": 40,
+            "anchor": "start",
+            "font": "sans",
+            "color": "#FFFFFF"
+          }
+        ]
+      },
+      "note": "3 nhãn / 3 chữ."
+    },
+    {
+      "id": "c02_16",
+      "ch": "ch02",
+      "at": "ch02_5",
+      "kind": "still",
+      "src": "I15",
+      "motion": "auto",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.15
+      },
+      "year": 2013,
+      "infocard": {
+        "type": "person",
+        "text": "Chris Cassidy · NASA-Astronaut, 43",
+        "at": 0.5,
+        "dur": 3.5
+      },
+      "note": "Chân dung chính thức Cassidy 2013, thẻ nhân vật (F05: 43 tuổi), cách thẻ Parmitano ~79 s; ~5.6 s."
+    },
+    {
+      "id": "c02_17",
+      "ch": "ch02",
+      "at": "ch02_5:Ein",
+      "kind": "still",
+      "src": "I06",
+      "motion": "auto",
+      "anchor": {
+        "x": 0.4,
+        "y": 0.35
+      },
+      "year": 2013,
+      "note": "Cassidy EVA-22 (09.07.2013), bộ đồ sọc đỏ thấy rõ ở chân: phủ 'früherer Navy SEAL ... Außeneinsätze' và 'Anzug mit den roten Streifen' (F04), ~7.3 s."
+    },
+    {
+      "id": "s372",
+      "at": "ch02_5:Parmitano",
+      "kind": "still",
+      "src": "I157",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I157 EVA 22 (eva23_2013 batch, NASA PD 2013); first EVA with Cassidy on 9 July 2013."
+    },
+    {
+      "id": "s075",
+      "at": "ch02_6",
+      "kind": "still",
+      "src": "I185",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I185: EVA-22 am 09.07.2013 außen an der ISS (NASA PD)",
+      "ch": "ch02",
+      "infocard": {
+        "type": "time",
+        "text": "9. Juli 2013 · 12:02 UTC · EVA-22",
+        "at": 1.0,
+        "dur": 3.5
+      }
+    },
+    {
+      "id": "c02_20",
+      "ch": "ch02",
+      "at": "ch02_6:Luca",
+      "kind": "clip",
+      "src": "F03",
+      "in": 25.5,
+      "year": 2013,
+      "why": "F03@25.5: robotic arm outside ISS (EVA-22 footage); matches 'erste Italiener... Es läuft gut'."
+    },
+    {
+      "id": "s531",
+      "at": "ch02_6:Nur",
+      "kind": "still",
+      "src": "D27",
+      "year": 2014,
+      "motion": "zoom_in",
+      "why": "D27: NASA MIB 2014 p.33 Bericht über den Wasserfund nach EVA-22 in der Luftschleuse (NASA PD)",
+      "ch": "ch02"
+    },
+    {
+      "id": "s291",
+      "ch": "ch02",
+      "at": "ch02_7",
+      "kind": "still",
+      "src": "I66",
+      "year": 2013,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "why": "I66 EVA-23 prep in Quest airlock (ISS036E019886, NASA PD); matches 'Sieben Tage später... denselben Anzug'.",
+      "motion": "auto"
+    },
+    {
+      "id": "c02_23",
+      "ch": "ch02",
+      "at": "ch02_7:Anzug$",
+      "kind": "still",
+      "src": "I01",
+      "motion": "auto",
+      "anchor": {
+        "x": 0.58,
+        "y": 0.48
+      },
+      "year": 2013,
+      "note": "'Seriennummer 3011': Parmitano trong EMU 3011 ở EVA-23 (16.07.2013), đẩy chậm vào bộ đồ, kết chương ~2.7 s; không thẻ tàu (sát tên chương ch03)."
+    },
+    {
+      "id": "s373",
+      "at": "ch03_1",
+      "kind": "still",
+      "src": "I158",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I158 EVA 23 imagery (eva23_2013, NASA PD 2013); chapter opening EVA-23 on 16 July 2013."
+    },
+    {
+      "id": "ch06_s18",
+      "at": "ch03_1:Weltzeit",
+      "kind": "still",
+      "src": "I159",
+      "year": 2013,
+      "motion": "auto",
+      "infocard": {
+        "type": "time",
+        "text": "11:57 UTC · EVA-23",
+        "at": 0.3,
+        "dur": 3.5
+      },
+      "why": "I159 EVA 23 (eva23_2013, NASA PD 2013); infocard marks 11:57 UTC switch to suit battery."
+    },
+    {
+      "id": "s374",
+      "at": "ch03_1:Der",
+      "kind": "still",
+      "src": "I160",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I160 EVA 23 imagery (eva23_2013, NASA PD 2013); EVA-23 beginning 16 July 2013."
+    },
+    {
+      "id": "s539",
+      "at": "ch03_1:Die#3",
+      "kind": "still",
+      "src": "I174",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I174: Original-EVA-23 Kamera 2 am 16.07.2013 außen an der ISS (NASA PD)"
+    },
+    {
+      "id": "s375",
+      "at": "ch03_1:Parmitano#2",
+      "kind": "still",
+      "src": "I208",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I208: Luca Parmitano während EVA-23 am 16.07.2013 draußen an der ISS (NASA PD)"
+    },
+    {
+      "id": "s289",
+      "at": "ch03_1:Modul",
+      "kind": "still",
+      "src": "I213",
+      "year": 2021,
+      "motion": "auto",
+      "why": "I213 (ISS065-E-431289): Russisches Forschungsmodul Nauka (MLM) an der ISS im Jahr 2021 (NASA PD)",
+      "caption": "Modul Nauka · ISS, 2021"
+    },
+    {
+      "id": "s376",
+      "at": "ch03_2",
+      "kind": "still",
+      "src": "I02",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I02: ISS036-E-019558 EVA-23 Kamera 1 Luca Parmitano 16.07.2013 (NASA PD)",
+      "infocard": {
+        "type": "time",
+        "text": "12:41 UTC · Wasser im Helm",
+        "at": 0.3,
+        "dur": 3.5
+      }
+    },
+    {
+      "id": "s377",
+      "at": "ch03_2:Nicht",
+      "kind": "still",
+      "src": "I175",
+      "year": 2013,
+      "motion": "auto",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.2
+      },
+      "why": "I175 jsc2013e066447 (eva23_more, NASA PD 2013); Parmitano context when discussing drink bag."
+    },
+    {
+      "id": "s410",
+      "at": "ch03_2:Und",
+      "kind": "clip",
+      "src": "F01",
+      "in": 110.0,
+      "year": 2013,
+      "why": "F01@110.0: Original-EVA-23-Video am 16.07.2013 außen an der ISS (NASA TV)"
+    },
+    {
+      "id": "ch03_s10",
+      "at": "o03",
+      "kind": "clip",
+      "src": "F01",
+      "in": 56.3,
+      "year": 2013,
+      "why": "F01@56.3: astronaut near airlock door during EVA-23; Parmitano visible during oton water report."
+    },
+    {
+      "id": "s069",
+      "at": "o03+4.4",
+      "kind": "clip",
+      "src": "F01",
+      "in": 227.1,
+      "year": 2013,
+      "why": "F01@227.1: Original-EVA-23-Video außen an der ISS während O-Ton o03 (NASA TV)"
+    },
+    {
+      "id": "s378",
+      "at": "ch03_3",
+      "kind": "still",
+      "src": "I183",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I183 EVA 22 camera 2 (eva22_more, NASA PD 2013); flashback to first EVA on 9 July 2013."
+    },
+    {
+      "id": "s379",
+      "at": "ch03_3:den",
+      "kind": "still",
+      "src": "I184",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I184 EVA 22 (eva22_more, NASA PD 2013); continues EVA-22 flashback, Luca finding wet hair after removing helmet."
+    },
+    {
+      "id": "s380",
+      "at": "ch03_3:Diesmal",
+      "kind": "still",
+      "src": "I212",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I212 (iss036e019660): Luca Parmitano während EVA-23 draußen an der ISS (16.07.2013, NASA PD)"
+    },
+    {
+      "id": "s468",
+      "at": "ch03_4",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Schnittbild zeigt Cassidy bei der Visier-Prüfung.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub02",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.68,
+            "h": 0.68,
+            "depth": 1.1,
+            "pan": 28
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "x": 1020,
+            "y": 470,
+            "r": 95,
+            "at": "ch03_4+0.50",
+            "dur": 0.9,
+            "color": "ice",
+            "width": 3,
+            "dashed": true,
+            "grow": true
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 170,
+            "text": "Cassidy prüft das Visier",
+            "size": 46,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch03_4+0.60",
+            "dur": 0.8,
+            "color": "white"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -24,
+            "y": 0,
+            "s": 1.08,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "Schnittbild zeigt Cassidy bei der Visier-Prüfung."
+    },
+    {
+      "id": "s309",
+      "at": "ch03_4:Woher",
+      "kind": "still",
+      "src": "I117",
+      "year": 2013,
+      "motion": "auto",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.2
+      },
+      "why": "I117 Cassidy in Airlock (EVA 22, NASA PD 2013); stand-in for EMU drink bag and tube system explanation."
+    },
+    {
+      "id": "s412",
+      "at": "ch03_4:Parmitano",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Schema zeigt Trinkbeutel-Hypothese im Helm.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg03",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.68,
+            "h": 0.68,
+            "depth": 1.1,
+            "pan": 28
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 170,
+            "text": "Verdacht: Trinkbeutel",
+            "size": 44,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch03_4:Parmitano+0.40",
+            "dur": 0.7,
+            "color": "white"
+          },
+          {
+            "tag": "path",
+            "d": "M1080,740 L1080,620",
+            "at": "ch03_4:Parmitano+0.90",
+            "dur": 0.8,
+            "color": "ice",
+            "width": 4,
+            "grow": true
+          },
+          {
+            "tag": "text",
+            "x": 1140,
+            "y": 680,
+            "text": "Beutel geleert",
+            "size": 36,
+            "font": "sans",
+            "anchor": "start",
+            "at": "ch03_4:Parmitano+1.30",
+            "dur": 0.7,
+            "color": "ice"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -24,
+            "y": 0,
+            "s": 1.08,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "Schema zeigt Trinkbeutel-Hypothese im Helm."
+    },
+    {
+      "id": "s304",
+      "at": "ch03_4:Der",
+      "kind": "still",
+      "src": "I29",
+      "year": 2013,
+      "why": "Thao tác sửa EMU trong khoang khóa khí (ISS036-E-038678), bối cảnh hệ nước bộ đồ khi lời nêu dung tích",
+      "motion": "auto",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.25
+      }
+    },
+    {
+      "id": "s383",
+      "at": "ch03_4:Jetzt",
+      "kind": "still",
+      "src": "I178",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I178 jsc2013e066479 (eva23_more, NASA PD 2013); stand-in for critical moment when bag is empty but water keeps coming."
+    },
+    {
+      "id": "ch03_s20",
+      "at": "o02",
+      "kind": "clip",
+      "src": "F01",
+      "in": 72.1,
+      "year": 2013,
+      "why": "F01@72.1: astronaut climbing ISS hull during EVA-23; oton opening shot."
+    },
+    {
+      "id": "s121",
+      "at": "o02+3.1",
+      "kind": "still",
+      "src": "I82",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "ch03_s22",
+      "at": "ch03_5",
+      "kind": "still",
+      "src": "I30",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "ch06_s14",
+      "at": "ch03_5:Um",
+      "kind": "clip",
+      "src": "F01",
+      "in": 216.2,
+      "year": 2013,
+      "why": "F01@48.4: Original-EVA-23-Video außen an der ISS (16.07.2013 NASA TV)"
+    },
+    {
+      "id": "s122",
+      "at": "ch03_6",
+      "kind": "still",
+      "src": "I133",
+      "year": 2013,
+      "motion": "zoom_in",
+      "stand_in": "NASA-Originalfoto des baugleichen LCVG-Kühlunteranzugs (2000, NASA PD) zur Veranschaulichung der dünnen Kühlschläuche",
+      "why": "I133: NASA-Originalfoto des LCVG-Kühlunteranzugs mit dünnen Kühlschläuchen (NASA PD)"
+    },
+    {
+      "id": "s001",
+      "at": "ch03_6:Man",
+      "kind": "still",
+      "src": "I32",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "s522",
+      "at": "ch03_6:Durch",
+      "kind": "still",
+      "src": "D34",
+      "year": 2014,
+      "motion": "zoom_in",
+      "why": "D34: NASA MIB 2014 Fig. 3-17 LCVG Schläuche und Anschluss (NASA PD)"
+    },
+    {
+      "id": "s523",
+      "at": "ch03_6:Kalt#2",
+      "kind": "clip",
+      "src": "F01",
+      "in": 521.8,
+      "year": 2013,
+      "why": "F01@521.8: Original-EVA-23-Video außen an der ISS (16.07.2013 NASA TV)"
+    },
+    {
+      "id": "s415",
+      "at": "ch03_6:Houston-2.5",
+      "kind": "clip",
+      "src": "F01",
+      "in": 360.5,
+      "year": 2013,
+      "why": "F01@360.5: Original-EVA-23-Video Kontrollzentrum Houston 16.07.2013 (NASA TV)"
+    },
+    {
+      "id": "ch03_s29",
+      "at": "o04",
+      "kind": "clip",
+      "src": "F01",
+      "in": 207.9,
+      "year": 2013,
+      "why": "F01@207.9: tubes, cables and astronaut sleeve outside ISS (EVA-23); fixed year from 2014 to 2013."
+    },
+    {
+      "id": "ch03_s30",
+      "at": "o04+5.0",
+      "kind": "clip",
+      "src": "F01",
+      "in": 279.0,
+      "year": 2013,
+      "why": "F01@277.7: astronaut and module in space (EVA-23); fixed year from 2014 to 2013."
+    },
+    {
+      "id": "ch03_s31",
+      "at": "ch03_7",
+      "kind": "clip",
+      "src": "F01",
+      "in": 182.89,
+      "year": 2013,
+      "why": "13:02 nước vẫn dâng: phi hành gia với cụm cáp (F01@182.7), 4,4 s"
+    },
+    {
+      "id": "s416",
+      "at": "ch03_7:Und",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Schnittbild zeigt Wanderung des Wassers nach vorn im Helm.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub02",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.68,
+            "h": 0.68,
+            "depth": 1.1,
+            "pan": 28
+          }
+        ],
+        "items": [
+          {
+            "tag": "path",
+            "d": "M760,520 C840,490 920,470 1020,460",
+            "at": "ch03_7:Und+0.40",
+            "dur": 1.2,
+            "color": "ice",
+            "width": 5,
+            "dashed": true,
+            "grow": true
+          },
+          {
+            "tag": "path",
+            "d": "M820,560 Q980,480 1130,520",
+            "at": "ch03_7:Und+0.3",
+            "dur": 1.2,
+            "color": "ice",
+            "width": 5,
+            "dashed": true,
+            "grow": true
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -24,
+            "y": 0,
+            "s": 1.08,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "Schnittbild zeigt Wanderung des Wassers nach vorn im Helm."
+    },
+    {
+      "id": "s086",
+      "at": "o05",
+      "kind": "still",
+      "src": "I47",
+      "year": 2013,
+      "why": "I02 EVA-23 Camera 1 July 16 2013 (ISS036-E-019558, NASA PD); matches oton 'in meinen Augen' with actual EVA-23 imagery.",
+      "motion": "auto"
+    },
+    {
+      "id": "s123",
+      "at": "ch03_8",
+      "kind": "still",
+      "src": "I84",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "ch03_s35",
+      "at": "ch03_8:Um",
+      "kind": "clip",
+      "src": "F01",
+      "in": 339.1,
+      "year": 2013,
+      "infocard": {
+        "type": "time",
+        "text": "13:05 UTC · Entscheidung in Houston",
+        "at": 0.2,
+        "dur": 3.4
+      },
+      "why": "13:05 UTC (F23) đúng lúc \"fällt in Houston eine Entscheidung\" (ý đồ); cách hết o05 hơn 3 s"
+    },
+    {
+      "id": "s387",
+      "at": "ch03_8:Aber",
+      "kind": "clip",
+      "src": "F01",
+      "in": 514.1,
+      "year": 2013,
+      "why": "F01@514.1: astronaut floating in station; stand-in for Houston deciding to call off EVA."
+    },
+    {
+      "id": "s417",
+      "at": "ch04_1",
+      "kind": "clip",
+      "src": "F02",
+      "in": 161.6,
+      "year": 2013,
+      "why": "F02@161.6: Flugdirektor David Korth beim NASA-Briefing am 16.07.2013 (NASA TV)"
+    },
+    {
+      "id": "s524",
+      "at": "ch04_1:Am+0.3",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Funk-Grafik für Capcom Shane Kimbrough in Houston.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 360,
+            "text": "Houston · Capcom",
+            "size": 40,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch04_1:Am+0.6",
+            "dur": 0.7,
+            "color": "ice"
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 450,
+            "text": "Shane Kimbrough",
+            "size": 56,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch04_1:Am+1.0",
+            "dur": 0.8,
+            "color": "white"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -20,
+            "y": 0,
+            "s": 1.06,
+            "tilt": 1
+          }
+        }
+      },
+      "reason": "Funk-Grafik für Capcom Shane Kimbrough in Houston."
+    },
+    {
+      "id": "s04_03",
+      "at": "o06",
+      "kind": "clip",
+      "src": "F01",
+      "in": 258.87,
+      "year": 2013,
+      "why": "O-Ton o06 CAPCOM Kimbrough lệnh Terminate: hình đúng mốc âm gốc F01 6:03 trong phòng điều khiển thật, đồng bộ với tiếng. Không thẻ/chú thích đè phụ đề. Nguồn 363.6-367.5 (cảnh 360.5-367.6)."
+    },
+    {
+      "id": "s04_04",
+      "at": "o06+3.9",
+      "kind": "clip",
+      "src": "F01",
+      "in": 380.6,
+      "year": 2013,
+      "why": "Nửa sau o06, cảnh kế tiếp cùng phòng điều khiển (nhân viên trao đổi tại bàn), vẫn đồng bộ âm gốc. Không thẻ/chú thích. Nguồn 367.7-~374.3 (cảnh 367.6-374.8)."
+    },
+    {
+      "id": "s04_05",
+      "at": "o06$",
+      "kind": "clip",
+      "src": "F01",
+      "in": 168.4,
+      "year": 2013,
+      "why": "F01@168.4: glove covering camera lens (EVA-23); matches abort call tension. Fixed year from 2014 to 2013."
+    },
+    {
+      "id": "s04_06",
+      "at": "ch04_2:Im#2",
+      "kind": "still",
+      "src": "I33",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "s125",
+      "at": "ch04_2:Abort#2",
+      "kind": "still",
+      "src": "I95",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "s04_08",
+      "at": "ch04_2:Terminate#2",
+      "kind": "still",
+      "src": "I34",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "s003",
+      "at": "ch04_2:Beim",
+      "kind": "still",
+      "src": "I36",
+      "year": 2013,
+      "motion": "auto",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    {
+      "id": "s308",
+      "at": "ch04_3",
+      "kind": "clip",
+      "src": "F01",
+      "in": 475.4,
+      "year": 2013,
+      "why": "Phi hành gia đỡ bộ phận bộ đồ EVA (F01@475.4), ngữ cảnh Parmitano phải quay về khoang khóa khí"
+    },
+    {
+      "id": "s04_11",
+      "at": "ch04_3:Er",
+      "kind": "clip",
+      "src": "F03",
+      "in": 97.71,
+      "year": 2013,
+      "why": "'Er soll vorausgehen, auf direktem Weg zur Schleuse': cùng góc tiếp nối, phi hành gia thao tác dọc thân mô-đun, dây cáp. Nguồn 110.2-~113.6 (cảnh 110.0-116.1, dừng xa cảnh nhiễu 116.1)."
+    },
+    {
+      "id": "s494",
+      "at": "ch04_3:Cassidy",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Schema zeigt Z1-Gitterbox direkt über dem Knotenmodul Unity.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg02",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          }
+        ],
+        "items": [
+          {
+            "tag": "path",
+            "d": "M860,560 L1060,560 L1060,680 L860,680 Z",
+            "at": "ch04_3:Cassidy+0.3",
+            "dur": 0.6,
+            "color": "white",
+            "width": 4
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 740,
+            "text": "Unity",
+            "size": 38,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch04_3:Cassidy+0.5",
+            "dur": 0.6,
+            "color": "white"
+          },
+          {
+            "tag": "path",
+            "d": "M890,410 L1030,410 L1030,560 L890,560 Z",
+            "at": "ch04_3:Cassidy+0.8",
+            "dur": 0.7,
+            "color": "ice",
+            "width": 4,
+            "dashed": true,
+            "grow": true
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 350,
+            "text": "Z1-Segment · Cassidy",
+            "size": 44,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch04_3:Cassidy+1.1",
+            "dur": 0.8,
+            "color": "ice"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -20,
+            "y": 0,
+            "s": 1.06,
+            "tilt": 1
+          }
+        }
+      },
+      "reason": "Schema zeigt Z1-Gitterbox direkt über dem Knotenmodul Unity."
+    },
+    {
+      "id": "s420",
+      "at": "ch04_4",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "ISS-Schema zeigt Parmitanos Rückweg ab 13:06 UTC.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg02",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub05",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.52,
+            "w": 0.82,
+            "h": 0.5,
+            "depth": 1.0,
+            "pan": 22
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 180,
+            "text": "13:06 UTC · Rückweg",
+            "size": 44,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch04_4+0.30",
+            "dur": 0.7,
+            "color": "white"
+          },
+          {
+            "tag": "path",
+            "d": "M1320,480 L560,510",
+            "at": "ch04_4+0.80",
+            "dur": 1.4,
+            "color": "ice",
+            "width": 5,
+            "dashed": true,
+            "grow": true
+          },
+          {
+            "tag": "text",
+            "x": 520,
+            "y": 580,
+            "text": "Quest-Schleuse",
+            "size": 36,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch04_4+1.40",
+            "dur": 0.7,
+            "color": "ice"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -24,
+            "y": 0,
+            "s": 1.08,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "ISS-Schema zeigt Parmitanos Rückweg ab 13:06 UTC."
+    },
+    {
+      "id": "s421",
+      "at": "ch04_4:Er",
+      "kind": "clip",
+      "src": "F01",
+      "in": 301.7,
+      "year": 2013,
+      "why": "F01@301.7: Original-EVA-23-Video Astronauten-Handschuh außen an der ISS (16.07.2013 NASA TV)"
+    },
+    {
+      "id": "s535",
+      "at": "ch04_4:Eine",
+      "kind": "clip",
+      "src": "F01",
+      "in": 45.0,
+      "year": 2013,
+      "why": "F01@45.0: Original-EVA-23-Video (16.07.2013) Astronaut außen an der ISS während Funkstörung 13:08 UTC (NASA TV)"
+    },
+    {
+      "id": "s495",
+      "at": "ch04_4:Das",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Schnittbild zeigt Wasser am Mikrofon bei 13:08 UTC außen an der ISS.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.68,
+            "h": 0.68,
+            "depth": 1.1,
+            "pan": 26
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "x": 880,
+            "y": 520,
+            "r": 75,
+            "at": "ch04_4:Das+0.4",
+            "dur": 0.8,
+            "color": "ice",
+            "width": 4,
+            "dashed": true,
+            "grow": true
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 170,
+            "text": "13:08 UTC · Wasser am Mikrofon",
+            "size": 44,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch04_4:Das+0.6",
+            "dur": 0.8,
+            "color": "white"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -22,
+            "y": 0,
+            "s": 1.07,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "Schnittbild zeigt Wasser am Mikrofon bei 13:08 UTC außen an der ISS."
+    },
+    {
+      "id": "s127",
+      "at": "ch04_4:Die#2",
+      "kind": "still",
+      "src": "I97",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "s074",
+      "at": "ch04_5",
+      "kind": "still",
+      "src": "I11",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "s496",
+      "at": "ch04_5:Die",
+      "kind": "still",
+      "src": "I93",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I93: Erde aus dem ISS-Orbit Expedition 36 (2013 NASA PD)"
+    },
+    {
+      "id": "s04_19",
+      "at": "ch04_5:Eine",
+      "kind": "still",
+      "src": "I96",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I96: Erdschatten / Horizont aus dem ISS-Orbit Expedition 36 (2013 NASA PD)"
+    },
+    {
+      "id": "s423",
+      "at": "ch04_5:Um#2",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Schema zeigt Eintritt der ISS in den Erdschatten um 13:09 UTC.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg02",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub05",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.54,
+            "w": 0.78,
+            "h": 0.48,
+            "depth": 1.0,
+            "pan": 22
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 180,
+            "text": "13:09 UTC · Erdschatten",
+            "size": 46,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch04_5:Um#2+0.40",
+            "dur": 0.8,
+            "color": "white"
+          },
+          {
+            "tag": "path",
+            "d": "M960,260 L960,860",
+            "at": "ch04_5:Um#2+0.90",
+            "dur": 1.0,
+            "color": "ice",
+            "width": 3,
+            "dashed": true,
+            "grow": true
+          },
+          {
+            "tag": "text",
+            "x": 1260,
+            "y": 800,
+            "text": "Dunkelheit",
+            "size": 36,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch04_5:Um#2+1.40",
+            "dur": 0.8,
+            "color": "ice"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -24,
+            "y": 0,
+            "s": 1.08,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "Schema zeigt Eintritt der ISS in den Erdschatten um 13:09 UTC."
+    },
+    {
+      "id": "s424",
+      "at": "ch05_1",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Kapitelöffnung ch05: ISS im Erdschatten.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg02",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub05",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.8,
+            "h": 0.5,
+            "depth": 1.0,
+            "pan": 20
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 840,
+            "text": "ISS im Erdschatten · 2013",
+            "size": 38,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch05_1+0.80",
+            "dur": 0.8,
+            "color": "ice"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -24,
+            "y": 0,
+            "s": 1.08,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "Kapitelöffnung ch05: ISS im Erdschatten.",
+      "ch": "ch05"
+    },
+    {
+      "id": "s497",
+      "at": "ch05_1:dreht",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Sa bàn zeigt Parmitanos Ausrichtung vorher vs. kopfüber an der ISS.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg02",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub05",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.62,
+            "w": 0.82,
+            "h": 0.45,
+            "depth": 1.0,
+            "pan": 20
+          }
+        ],
+        "items": [
+          {
+            "tag": "path",
+            "d": "M620,380 L620,270 M595,300 L620,270 L645,300",
+            "at": "ch05_1:dreht+0.3",
+            "dur": 0.7,
+            "color": "white",
+            "width": 5
+          },
+          {
+            "tag": "text",
+            "x": 620,
+            "y": 230,
+            "text": "Aufrecht",
+            "size": 36,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch05_1:dreht+0.4",
+            "dur": 0.6,
+            "color": "white"
+          },
+          {
+            "tag": "path",
+            "d": "M720,310 C860,220 1060,220 1200,310",
+            "at": "ch05_1:dreht+0.9",
+            "dur": 0.9,
+            "color": "ice",
+            "width": 4,
+            "dashed": true,
+            "grow": true
+          },
+          {
+            "tag": "path",
+            "d": "M1300,270 L1300,380 M1275,350 L1300,380 L1325,350",
+            "at": "ch05_1:dreht+1.4",
+            "dur": 0.7,
+            "color": "ice",
+            "width": 5
+          },
+          {
+            "tag": "text",
+            "x": 1300,
+            "y": 230,
+            "text": "Kopfüber",
+            "size": 36,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch05_1:dreht+1.5",
+            "dur": 0.6,
+            "color": "ice"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -20,
+            "y": 0,
+            "s": 1.06,
+            "tilt": 1
+          }
+        }
+      },
+      "reason": "Sa bàn zeigt Parmitanos Ausrichtung vorher vs. kopfüber an der ISS.",
+      "ch": "ch05"
+    },
+    {
+      "id": "ch05_s03",
+      "ch": "ch05",
+      "at": "ch05_1:Wenige",
+      "kind": "still",
+      "src": "D26",
+      "year": 2013,
+      "motion": "auto",
+      "why": "D26: Original ESA-Blogbeitrag von Luca Parmitano vom 20. August 2013 (CC BY-SA 3.0 IGO)"
+    },
+    {
+      "id": "ch05_s04",
+      "ch": "ch05",
+      "at": "ch05_2",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Không có hình thật lúc ISS vào bóng Trái Đất cùng vị trí Parmitano lộn ngược (camera mũ chỉ ghi ánh đỏ tối, không cho thấy toàn cảnh). Sa bàn: nền đêm Trái Đất 9router + mô hình đoạn Mỹ của ISS (Destiny, Unity, Quest) 9router có ảnh tham chiếu thật I01; Remotion lo đường ranh bóng tối, chấm sáng vị trí, mũi tên xoay lộn ngược, camera. Không vẽ người. Dữ kiện F26, F30.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg02",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 30
+          },
+          {
+            "img": "sub05",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.46,
+            "w": 0.82,
+            "h": 0.55,
+            "depth": 1.2,
+            "pan": 40
+          }
+        ],
+        "items": [
+          {
+            "tag": "path",
+            "d": "M1620,90 C1560,330 1540,620 1600,1000",
+            "at": "ch05_2:Sonne",
+            "dur": 1.6,
+            "color": "ice",
+            "width": 2,
+            "dashed": true,
+            "grow": true
+          },
+          {
+            "tag": "text",
+            "x": 670,
+            "y": 270,
+            "text": "Erdschatten",
+            "size": 44,
+            "font": "sans",
+            "anchor": "start",
+            "at": "ch05_2:Sonne",
+            "dur": 0.8,
+            "color": "white"
+          },
+          {
+            "tag": "circle",
+            "x": 1380,
+            "y": 430,
+            "r": 9,
+            "at": "ch05_2+0.6",
+            "dur": 0.6,
+            "color": "ice",
+            "fill": "ice"
+          },
+          {
+            "tag": "circle",
+            "x": 1380,
+            "y": 430,
+            "r": 34,
+            "at": "ch05_2+0.8",
+            "dur": 0.8,
+            "color": "ice",
+            "width": 2,
+            "dashed": true,
+            "grow": true
+          },
+          {
+            "tag": "path",
+            "d": "M1336,392 A58,58 0 1,1 1424,392 M1410,374 L1424,392 L1442,380",
+            "at": "ch05_2:kopfüber",
+            "dur": 1.0,
+            "color": "ice",
+            "width": 3
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -60,
+            "y": 10,
+            "s": 1.14,
+            "tilt": 6
+          }
+        }
+      },
+      "reason": "ch05_2.s1 (~9,3 s): đường ranh bóng tối vẽ dần đúng từ 'Sonne geht unter', chấm sáng vị trí Parmitano, mũi tên xoay ở 'kopfüber'; camera đẩy về chấm sáng khi 'Sicht … verschwindet'. Chữ Erdschatten dời sang trái (670, 270) tránh logo R góc phải trên."
+    },
+    {
+      "id": "s498",
+      "at": "ch05_2:Schlimmer",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Schnittbild zeigt Wasser über Nase und Augen im dunklen Helm (ohne vorzeitige Sicherungsleine).",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub02",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.68,
+            "h": 0.68,
+            "depth": 1.1,
+            "pan": 26
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "x": 1135,
+            "y": 575,
+            "r": 105,
+            "at": "ch05_2:Schlimmer+0.6",
+            "dur": 0.9,
+            "color": "ice",
+            "width": 4,
+            "dashed": true,
+            "grow": true
+          },
+          {
+            "tag": "circle",
+            "x": 1110,
+            "y": 615,
+            "r": 125,
+            "at": "ch05_2:Schlimmer+1.8",
+            "dur": 1.0,
+            "color": "ice",
+            "width": 3,
+            "dashed": true,
+            "grow": true
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 170,
+            "text": "Wasser über Nase und Augen",
+            "size": 46,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch05_2:Schlimmer+0.8",
+            "dur": 0.8,
+            "color": "white"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -22,
+            "y": 0,
+            "s": 1.07,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "Schnittbild zeigt Wasser über Nase und Augen im dunklen Helm (ohne vorzeitige Sicherungsleine).",
+      "ch": "ch05"
+    },
+    {
+      "id": "s542",
+      "at": "ch05_3",
+      "kind": "still",
+      "src": "D31",
+      "year": 2014,
+      "motion": "zoom_in",
+      "why": "NASA MIB 2014 Executive Summary & Fig. 1-1: Sicht, Atmung und Gehör durch Wasser im Helm blockiert (NASA PD)"
+    },
+    {
+      "id": "s543",
+      "at": "ch05_3:Dann",
+      "kind": "still",
+      "src": "I210",
+      "year": 2013,
+      "motion": "zoom_in",
+      "why": "I210: Echte Wassertropfen im oberen Bereich des EMU-3011-Helms nach EVA-23 (NASA PD)"
+    },
+    {
+      "id": "s552",
+      "at": "ch05_3:Ich",
+      "kind": "still",
+      "src": "I161",
+      "year": 2013,
+      "motion": "zoom_in",
+      "why": "I161 (ISS036-E-019704): Original EVA-23 Außenaufnahme am 16.07.2013 statt ATV-4-Kontrollraum (NASA PD)"
+    },
+    {
+      "id": "s499",
+      "at": "ch05_4",
+      "kind": "still",
+      "src": "I94",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I94: Dunkle ISS-Nachtansicht aus dem Orbit (Expedition 36, 2013, NASA PD)"
+    },
+    {
+      "id": "s550",
+      "at": "ch05_4:Parmitano",
+      "kind": "still",
+      "src": "I162",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I162 (ISS036-E-019675): Original EVA-23 Kamera 2 am 16.07.2013 an der ISS (NASA PD)"
+    },
+    {
+      "id": "s313",
+      "at": "ch05_4:Neben",
+      "kind": "still",
+      "src": "I206",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I206: EMU 3011 Helm- und Oberkörper-Einheit in der Quest-Schleuse (2013, NASA PD)"
+    },
+    {
+      "id": "s544",
+      "at": "ch05_4:Würde",
+      "kind": "still",
+      "src": "D32",
+      "year": 2014,
+      "motion": "zoom_in",
+      "why": "D32: NASA MIB 2014 p.25 Empfehlung zum Helmet Purge Valve (Sicherheitsventil-Option, NASA PD)"
+    },
+    {
+      "id": "s008",
+      "ch": "ch05",
+      "at": "ch05_4:Er#3",
+      "kind": "clip",
+      "src": "F03",
+      "in": 62.16,
+      "year": 2013,
+      "reason": "'hebt sich diese Idee … auf': Parmitano tiếp tục bên dây cáp, thiết bị (F01@175.6), ~3,6 s, nằm trong cảnh 175.6-182.7."
+    },
+    {
+      "id": "s500",
+      "at": "ch05_5",
+      "kind": "still",
+      "src": "I211",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I211: EMU-3011 Helm-Belüftung nach EVA-23 (16.07.2013, NASA PD)"
+    },
+    {
+      "id": "s427",
+      "at": "ch05_5:Seine",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Schema zeigt selbstaufrollende Sicherungsleine.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg02",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub05",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.52,
+            "w": 0.82,
+            "h": 0.5,
+            "depth": 1.0,
+            "pan": 20
+          }
+        ],
+        "items": [
+          {
+            "tag": "path",
+            "d": "M1350,480 L480,520",
+            "at": "ch05_5:Seine+0.50",
+            "dur": 1.4,
+            "color": "ice",
+            "width": 4,
+            "grow": true
+          },
+          {
+            "tag": "circle",
+            "x": 480,
+            "y": 520,
+            "r": 24,
+            "at": "ch05_5:Seine+1.50",
+            "dur": 0.6,
+            "color": "ice",
+            "width": 4
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 200,
+            "text": "Sicherungsleine",
+            "size": 46,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch05_5:Seine+0.80",
+            "dur": 0.8,
+            "color": "white"
+          },
+          {
+            "tag": "text",
+            "x": 480,
+            "y": 600,
+            "text": "Ankerpunkt Quest",
+            "size": 36,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch05_5:Seine+1.80",
+            "dur": 0.8,
+            "color": "ice"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -24,
+            "y": 0,
+            "s": 1.08,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "Schema zeigt selbstaufrollende Sicherungsleine."
+    },
+    {
+      "id": "s428",
+      "at": "ch05_5:Der#2",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Schema zeigt Zugrichtung der Sicherungsleine.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg02",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub05",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.52,
+            "w": 0.82,
+            "h": 0.5,
+            "depth": 1.0,
+            "pan": 20
+          }
+        ],
+        "items": [
+          {
+            "tag": "path",
+            "d": "M1280,500 L520,520 M560,495 L520,520 L560,545",
+            "at": "ch05_5:Der#2+0.40",
+            "dur": 1.2,
+            "color": "ice",
+            "width": 5,
+            "grow": true
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 220,
+            "text": "Zugkraft zu Quest",
+            "size": 44,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch05_5:Der#2+0.80",
+            "dur": 0.8,
+            "color": "white"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -24,
+            "y": 0,
+            "s": 1.08,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "Schema zeigt Zugrichtung der Sicherungsleine."
+    },
+    {
+      "id": "s429",
+      "at": "ch05_5:Faden",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Sa bàn zeigt EMU-Handschuh am Handlauf im Dunkeln.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg02",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "e007_ch02_emu_glove",
+            "role": "bg",
+            "x": 0.52,
+            "y": 0.52,
+            "w": 0.62,
+            "h": 0.62,
+            "depth": 1.2,
+            "pan": 28
+          }
+        ],
+        "items": [
+          {
+            "tag": "path",
+            "d": "M1350,620 L560,620 M610,595 L560,620 L610,645",
+            "at": "ch05_5:Faden+0.50",
+            "dur": 1.2,
+            "color": "ice",
+            "width": 4,
+            "grow": true
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 200,
+            "text": "Handlauf im Erdschatten",
+            "size": 44,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch05_5:Faden+0.90",
+            "dur": 0.8,
+            "color": "white"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -24,
+            "y": 0,
+            "s": 1.08,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "Sa bàn zeigt EMU-Handschuh am Handlauf im Dunkeln."
+    },
+    {
+      "id": "s088",
+      "at": "ch05_5:Sie",
+      "kind": "still",
+      "src": "I49",
+      "year": 2013,
+      "motion": "auto",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.3
+      },
+      "why": "JSC2013E002336 (NASA PD); JSC-Vorbereitung passend zum Trainingskontext, nicht die genannte Übung in Köln"
+    },
+    {
+      "id": "s430",
+      "at": "ch05_6",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "ISS-Schema zeigt Ankunft an der Quest-Luke.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg02",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub05",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.52,
+            "w": 0.82,
+            "h": 0.5,
+            "depth": 1.0,
+            "pan": 20
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "x": 480,
+            "y": 520,
+            "r": 60,
+            "at": "ch05_6+0.40",
+            "dur": 0.9,
+            "color": "ice",
+            "width": 4,
+            "dashed": true,
+            "grow": true
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 200,
+            "text": "Ankunft an Quest-Schleuse",
+            "size": 44,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch05_6+0.80",
+            "dur": 0.8,
+            "color": "white"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -24,
+            "y": 0,
+            "s": 1.08,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "ISS-Schema zeigt Ankunft an der Quest-Luke.",
+      "ch": "ch05"
+    },
+    {
+      "id": "s130",
+      "at": "ch05_6:Er#4",
+      "kind": "still",
+      "src": "I120",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I120: Quest-Luftschleuse während EVA-23 am 16.07.2013 (NASA PD)"
+    },
+    {
+      "id": "s553",
+      "at": "ch05_6:Doch",
+      "kind": "still",
+      "src": "I121",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I121 (ISS036-E-019885): EMU-Helm und Quest-Luftschleuse während EVA-23 (16.07.2013, NASA PD)"
+    },
+    {
+      "id": "s554",
+      "at": "ch05_6:Warum",
+      "kind": "still",
+      "src": "I118",
+      "year": 2013,
+      "motion": "zoom_in",
+      "why": "I118 (ISS036-E-013051): Quest-Luftschleuse der Expedition 36 statt leerem Text-Slide (2013, NASA PD)"
+    },
+    {
+      "id": "s432",
+      "at": "ch06_1",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Schema zeigt Quest-Außenluke und Verriegelung um 13:26 UTC.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg03",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub05",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.54,
+            "w": 0.8,
+            "h": 0.48,
+            "depth": 1.0,
+            "pan": 18
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "x": 480,
+            "y": 520,
+            "r": 72,
+            "at": "ch06_1",
+            "dur": 0.6,
+            "color": "ice",
+            "width": 4,
+            "grow": true
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 220,
+            "text": "13:26 UTC · Außenluke verriegelt",
+            "size": 46,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch06_1+0.50",
+            "dur": 0.8,
+            "color": "white"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -24,
+            "y": 0,
+            "s": 1.08,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "Schema zeigt Quest-Außenluke und Verriegelung um 13:26 UTC."
+    },
+    {
+      "id": "s433",
+      "at": "ch06_1:In",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Schema zeigt Druckausgleich in Quest.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg03",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 260,
+            "text": "Druckausgleich",
+            "size": 48,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch06_1:In+0.40",
+            "dur": 0.8,
+            "color": "white"
+          },
+          {
+            "tag": "path",
+            "d": "M460,520 L1460,520",
+            "at": "ch06_1:In+1.00",
+            "dur": 1.8,
+            "color": "ice",
+            "width": 8,
+            "grow": true
+          },
+          {
+            "tag": "text",
+            "x": 460,
+            "y": 600,
+            "text": "Vakuum",
+            "size": 34,
+            "font": "sans",
+            "anchor": "start",
+            "at": "ch06_1:In+1.00",
+            "dur": 0.7,
+            "color": "ice"
+          },
+          {
+            "tag": "text",
+            "x": 1460,
+            "y": 600,
+            "text": "Kabinendruck",
+            "size": 34,
+            "font": "sans",
+            "anchor": "end",
+            "at": "ch06_1:In+2.20",
+            "dur": 0.7,
+            "color": "white"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -24,
+            "y": 0,
+            "s": 1.08,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "Schema zeigt Druckausgleich in Quest."
+    },
+    {
+      "id": "s129",
+      "at": "ch06_1:Vorher",
+      "kind": "still",
+      "src": "I87",
+      "year": 2013,
+      "why": "'kein Rettungsmanöver, sondern das Ende': găng tay đưa sát ống kính, khung chặt (F01@161.3), ~4,2 s, dư tới 168,5",
+      "motion": "auto"
+    },
+    {
+      "id": "s081",
+      "at": "ch06_2",
+      "kind": "still",
+      "src": "I42",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "s082",
+      "at": "ch06_2:Mit",
+      "kind": "still",
+      "src": "I43",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "s501",
+      "at": "ch06_2:Es",
+      "kind": "still",
+      "src": "I176",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I176: Kontrollzentrum Houston während Druckausgleich 13:29 UTC (16.07.2013 NASA PD)"
+    },
+    {
+      "id": "ch06_s07",
+      "at": "ch06_2:Am",
+      "kind": "clip",
+      "src": "F02",
+      "in": 304.4,
+      "year": 2013
+    },
+    {
+      "id": "s083",
+      "at": "ch06_2:Der#3",
+      "kind": "still",
+      "src": "I44",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "s526",
+      "at": "ch06_3",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Schema der isolierten Quest-Luftschleuse ohne Funk.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg03",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 420,
+            "text": "Quest-Schleuse · Funkstille",
+            "size": 48,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch06_3+0.4",
+            "dur": 0.8,
+            "color": "white"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -20,
+            "y": 0,
+            "s": 1.06,
+            "tilt": 1
+          }
+        }
+      },
+      "reason": "Schema der isolierten Quest-Luftschleuse ohne Funk."
+    },
+    {
+      "id": "s085",
+      "at": "ch06_3:Er",
+      "kind": "still",
+      "src": "I46",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "s435",
+      "at": "ch06_3:Dann",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Schema zeigt Handschuhdruck zwischen Parmitano und Cassidy.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "x": 760,
+            "y": 520,
+            "r": 85,
+            "at": "ch06_3:Dann+0.30",
+            "dur": 0.8,
+            "color": "ice",
+            "width": 4,
+            "grow": true
+          },
+          {
+            "tag": "circle",
+            "x": 1160,
+            "y": 520,
+            "r": 85,
+            "at": "ch06_3:Dann+0.50",
+            "dur": 0.8,
+            "color": "white",
+            "width": 4,
+            "grow": true
+          },
+          {
+            "tag": "path",
+            "d": "M860,520 L1060,520",
+            "at": "ch06_3:Dann+0.90",
+            "dur": 0.7,
+            "color": "ice",
+            "width": 5,
+            "grow": true
+          },
+          {
+            "tag": "text",
+            "x": 760,
+            "y": 660,
+            "text": "Parmitano",
+            "size": 38,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch06_3:Dann+0.60",
+            "dur": 0.7,
+            "color": "ice"
+          },
+          {
+            "tag": "text",
+            "x": 1160,
+            "y": 660,
+            "text": "Cassidy",
+            "size": 38,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch06_3:Dann+0.80",
+            "dur": 0.7,
+            "color": "white"
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 240,
+            "text": "Handschuhdruck als Signal",
+            "size": 46,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch06_3:Dann+1.10",
+            "dur": 0.8,
+            "color": "white"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -24,
+            "y": 0,
+            "s": 1.08,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "Schema zeigt Handschuhdruck zwischen Parmitano und Cassidy."
+    },
+    {
+      "id": "s350",
+      "at": "ch06_3:Es",
+      "kind": "clip",
+      "src": "F03",
+      "year": 2013,
+      "in": 9.8
+    },
+    {
+      "id": "s545",
+      "at": "ch06_3:Wenn",
+      "kind": "still",
+      "src": "D28",
+      "year": 2014,
+      "motion": "auto",
+      "why": "D28: NASA MIB 2014 Protokoll 13:30:00 GMT EV2 bestätigt OK per Handzeichen an EV1 (NASA PD)"
+    },
+    {
+      "id": "s528",
+      "at": "ch06_4",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Funk-Zitat von Chris Cassidy nach Visier-Blick.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 380,
+            "text": "Chris Cassidy · Funk",
+            "size": 40,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch06_4+0.4",
+            "dur": 0.7,
+            "color": "ice"
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 480,
+            "text": "„Es geht ihm gut.“",
+            "size": 52,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch06_4+1.0",
+            "dur": 0.9,
+            "color": "white"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -20,
+            "y": 0,
+            "s": 1.06,
+            "tilt": 1
+          }
+        }
+      },
+      "reason": "Funk-Zitat von Chris Cassidy nach Visier-Blick."
+    },
+    {
+      "id": "ch06_s06",
+      "at": "ch06_4:Um",
+      "kind": "clip",
+      "src": "F01",
+      "in": 467.6,
+      "year": 2013,
+      "why": "F01@467.6: Innere Luke öffnet sich, Crew hilft Parmitano aus dem Anzug (16.07.2013 NASA TV)"
+    },
+    {
+      "id": "ch06_s17",
+      "at": "ch06_4:Pawel",
+      "kind": "still",
+      "src": "I17",
+      "motion": "in",
+      "year": 2013,
+      "infocard": {
+        "type": "person",
+        "text": "Pawel Winogradow · Kommandant, 59",
+        "at": 0.05,
+        "dur": 3.5
+      },
+      "why": "Lần đầu lên hình Winogradow đúng chữ tên: chân dung chính thức (I17, JSC2013-E-013363), 3,6 s tới 'ziehen'; thẻ nhân vật F03 chỉ huy Expedition 36, F05 tuổi 59, hết 12,81 trước cắt 12,9",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.15
+      }
+    },
+    {
+      "id": "s319",
+      "at": "ch06_4:ziehen",
+      "kind": "clip",
+      "src": "F01",
+      "in": 421.2,
+      "year": 2013
+    },
+    {
+      "id": "ch06_s15",
+      "at": "ch06_4:Helm#2",
+      "kind": "clip",
+      "src": "F01",
+      "in": 444.4,
+      "year": 2013
+    },
+    {
+      "id": "s229",
+      "at": "ch06_4:Seit",
+      "kind": "doc",
+      "src": "D12",
+      "year": 2014,
+      "focus": {
+        "x": 0.5,
+        "y": 0.45,
+        "at": "ch06_4:Seit",
+        "scale": 2.5
+      }
+    },
+    {
+      "id": "ch06_s21",
+      "at": "ch06_5",
+      "kind": "clip",
+      "src": "F01",
+      "in": 393.73,
+      "year": 2013,
+      "why": "'Ein Astronaut, gerettet. Ein Anzug mit einem seltsamen Defekt.': tổ nâng và chỉnh bộ đồ EMU số 3 (F01@452.2), 4,7 s"
+    },
+    {
+      "id": "ch06_s22",
+      "at": "ch06_5:Es",
+      "kind": "still",
+      "src": "I09",
+      "motion": "in",
+      "year": 2013,
+      "why": "Kết chương: zoom chậm I09 (ISS036-E-038556, kiểm tra EMU 3011 trong chốt gió Quest) qua 'blättern die Ermittler eine Woche zurück' (ý đồ)",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.4
+      }
+    },
+    {
+      "id": "s07_01",
+      "at": "ch07_1",
+      "kind": "clip",
+      "src": "F03",
+      "in": 66.99,
+      "year": 2013,
+      "why": "Mở chương trên video thật EVA-22 ngày 9.7.2013 (F03, F10): găng tay thao tác thiết bị ngoài trạm, ánh sáng ban ngày đúng màu y_do; đúng 'Die Antwort liegt sieben Tage zurück, beim 9. Juli'. Cảnh sạch ≈ 6.2 s cho tên chương, không thẻ (mốc „9. Juli 2013 · EVA-22“ đã có ở ch02 và nằm trên thanh chương, không lặp). Nguồn 67.2-~73.4 (cảnh 67.0-74.0)."
+    },
+    {
+      "id": "s482",
+      "at": "ch07_1:Nach",
+      "kind": "still",
+      "src": "D18",
+      "year": 2014,
+      "motion": "auto",
+      "why": "D18: NASA MIB 2014 p.87 Wasserfund im Helm nach EVA-22 (NASA PD)"
+    },
+    {
+      "id": "s090",
+      "at": "ch07_1:Einen",
+      "kind": "still",
+      "src": "D22",
+      "year": 2014,
+      "motion": "auto",
+      "why": "D22: NASA MIB 2014 p.107 EVA-22 helmet water volume (0.5-1.0 liter) finding (NASA PD)",
+      "infocard": {
+        "type": "craft",
+        "text": "EMU 3011 · 0,5 bis 1 Liter",
+        "at": 0.5,
+        "dur": 3.5
+      }
+    },
+    {
+      "id": "s555",
+      "at": "ch07_1:Damals",
+      "kind": "still",
+      "src": "D35",
+      "year": 2014,
+      "motion": "zoom_in",
+      "why": "D35: NASA MIB 2014 Fig. 3-16 Trinkbeutel (DIDB) – damalige Erklärung nach EVA-22 (NASA PD)"
+    },
+    {
+      "id": "s232",
+      "at": "ch07_1:Kinn",
+      "kind": "doc",
+      "src": "D09",
+      "year": 2014,
+      "focus": {
+        "x": 0.5,
+        "y": 0.45,
+        "at": "ch07_1:Kinn",
+        "scale": 2.5
+      }
+    },
+    {
+      "id": "s092",
+      "at": "ch07_2",
+      "kind": "still",
+      "src": "I53",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "s438",
+      "at": "ch07_2:Juli",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Schema zeigt leeren Trinkbeutel bei EVA-23.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg03",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.68,
+            "h": 0.68,
+            "depth": 1.1,
+            "pan": 28
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 170,
+            "text": "Trinkbeutel geleert",
+            "size": 44,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch07_2:Juli+0.40",
+            "dur": 0.8,
+            "color": "white"
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 850,
+            "text": "Wasser strömt weiter",
+            "size": 38,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch07_2:Juli+1.50",
+            "dur": 0.8,
+            "color": "ice"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -24,
+            "y": 0,
+            "s": 1.08,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "Schema zeigt leeren Trinkbeutel bei EVA-23."
+    },
+    {
+      "id": "s133",
+      "at": "ch07_2:Und",
+      "kind": "still",
+      "src": "I186",
+      "year": 2013,
+      "motion": "auto",
+      "why": "Material Science Laboratory auf ISS (ISS036-E-034881 NASA PD); Laborkontext, kein Bild der Beuteluntersuchung",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.25
+      }
+    },
+    {
+      "id": "s118",
+      "at": "ch07_3",
+      "kind": "still",
+      "src": "D08",
+      "year": 2014,
+      "motion": "auto",
+      "why": "D08: NASA MIB 2014 Bericht zu Maßnahmen und Empfehlungen (NASA PD)"
+    },
+    {
+      "id": "s07_10",
+      "at": "ch07_3:Und",
+      "kind": "doc",
+      "src": "D04",
+      "year": 2014,
+      "focus": {
+        "at": "ch07_3:Und",
+        "x": 0.45,
+        "y": 0.52,
+        "scale": 2.6
+      },
+      "why": "'Und derselbe Anzug, Nummer 3011, geht sieben Tage später wieder nach draußen': trang gốc MIB 2014 tr. 62, máy đẩy vào đề mục '3.5.4 Specific Testing of the EMU 3011 Water Separator', số 3011 in trên trang đúng lời (F07, F15). Không thẻ „7 Tage“ để giữ 1 thẻ/chương, con số đã ở lời. ≈ 4.8 s."
+    },
+    {
+      "id": "s119",
+      "at": "ch07_3$",
+      "kind": "still",
+      "src": "D15",
+      "year": 2014,
+      "motion": "auto",
+      "why": "D15: NASA MIB 2014 p.22 Root Causes - Vorfall hätte verhindert werden können (NASA PD)"
+    },
+    {
+      "id": "s322",
+      "at": "ch07_4:Wasser",
+      "kind": "still",
+      "src": "I10",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "s093",
+      "at": "ch07_4:Sie",
+      "kind": "still",
+      "src": "I54",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "s483",
+      "at": "ch08_1",
+      "kind": "still",
+      "src": "D30",
+      "year": 2014,
+      "motion": "zoom_in",
+      "why": "D30: NASA MIB 2014 Fig. 3-3 Annotated EMU Schematic (PLSS & Fan-Pump-Separator, NASA PD)"
+    },
+    {
+      "id": "s442",
+      "at": "ch08_1:Eine+0.6",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Schnittbild markiert Antriebswelle mit 19.000 U/min.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg_ch08",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub_ch08a",
+            "role": "bg",
+            "x": 0.45,
+            "y": 0.54,
+            "w": 0.46,
+            "h": 0.72,
+            "depth": 1.1,
+            "pan": 20
+          }
+        ],
+        "items": [
+          {
+            "tag": "path",
+            "d": "M864,260 L864,840",
+            "at": "ch08_1:Eine+1.00",
+            "dur": 1.0,
+            "color": "ice",
+            "width": 6,
+            "grow": true
+          },
+          {
+            "tag": "text",
+            "x": 1240,
+            "y": 460,
+            "text": "1 Welle",
+            "size": 44,
+            "font": "sans",
+            "anchor": "start",
+            "at": "ch08_1:Eine+1.50",
+            "dur": 0.7,
+            "color": "white"
+          },
+          {
+            "tag": "text",
+            "x": 1240,
+            "y": 540,
+            "text": "19.000 U/min",
+            "size": 46,
+            "font": "sans",
+            "anchor": "start",
+            "at": "ch08_1:Eine+2.10",
+            "dur": 0.8,
+            "color": "ice"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -24,
+            "y": 0,
+            "s": 1.08,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "Schnittbild markiert Antriebswelle mit 19.000 U/min.",
+      "ch": "ch08"
+    },
+    {
+      "id": "ch08_s03",
+      "ch": "ch08",
+      "at": "ch08_2",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Không có ảnh/phim thật bên trong cụm Fan-Pump-Separator; MIB 2014 chỉ có nhãn vị trí trên sơ đồ D03. Sa bàn mặt cắt giản lược đúng F38: một trục chung quay quạt khí, bơm nước làm mát và trống tách nước. Nền 9router + chủ thể 9router có ảnh tham chiếu D03; Remotion lo mũi tên dòng khí/nước, đường dẫn nhãn và camera. Không vẽ người.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg_ch08",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 20
+          },
+          {
+            "img": "sub_ch08a",
+            "role": "bg",
+            "x": 0.4,
+            "y": 0.5,
+            "w": 0.4,
+            "h": 0.711,
+            "depth": 1.1,
+            "pan": 30
+          }
+        ],
+        "items": [
+          {
+            "tag": "path",
+            "d": "M110,325 L360,325 M330,305 L360,325 L330,345",
+            "at": "ch08_2:bläst",
+            "dur": 1.0,
+            "color": "ice",
+            "width": 3,
+            "grow": true
+          },
+          {
+            "tag": "line",
+            "x1": 1235,
+            "y1": 325,
+            "x2": 1165,
+            "y2": 325,
+            "at": "ch08_2:bläst",
+            "dur": 0.6,
+            "color": "ice",
+            "width": 2
+          },
+          {
+            "tag": "text",
+            "x": 1250,
+            "y": 340,
+            "text": "Lüfter",
+            "size": 44,
+            "font": "sans",
+            "anchor": "start",
+            "at": "ch08_2:bläst",
+            "dur": 0.8,
+            "color": "white"
+          },
+          {
+            "tag": "path",
+            "d": "M360,560 L110,560 M140,540 L110,560 L140,580",
+            "at": "ch08_2:pumpt",
+            "dur": 1.0,
+            "color": "ice",
+            "width": 3,
+            "dashed": true,
+            "grow": true
+          },
+          {
+            "tag": "line",
+            "x1": 1235,
+            "y1": 540,
+            "x2": 1165,
+            "y2": 540,
+            "at": "ch08_2:pumpt",
+            "dur": 0.6,
+            "color": "ice",
+            "width": 2
+          },
+          {
+            "tag": "text",
+            "x": 1250,
+            "y": 555,
+            "text": "Wasserpumpe",
+            "size": 44,
+            "font": "sans",
+            "anchor": "start",
+            "at": "ch08_2:pumpt",
+            "dur": 0.8,
+            "color": "white"
+          },
+          {
+            "tag": "line",
+            "x1": 1235,
+            "y1": 755,
+            "x2": 1165,
+            "y2": 755,
+            "at": "ch08_2:Trommel",
+            "dur": 0.6,
+            "color": "ice",
+            "width": 2
+          },
+          {
+            "tag": "text",
+            "x": 1250,
+            "y": 770,
+            "text": "Abscheidertrommel",
+            "size": 44,
+            "font": "sans",
+            "anchor": "start",
+            "at": "ch08_2:Trommel",
+            "dur": 0.8,
+            "color": "white"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": 20,
+            "y": -30,
+            "s": 1.08,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "ch08_2.s1 (~8,1 s): mặt cắt FPS dựng đứng, mũi tên khí vào quạt đúng 'bläst', mũi tên nước đứt đúng 'pumpt', nhãn trống tách đúng 'Trommel'; camera đẩy nhẹ xuống phía trống để nối cảnh sau."
+    },
+    {
+      "id": "ch08_s04",
+      "ch": "ch08",
+      "at": "ch08_2:Man",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Tiếp sa bàn S3, phóng vào trống tách nước nhìn chính diện: nước bị ép ra vành, chảy qua 8 lỗ 0,7 mm về mạch nước (F38, F39). Không có hình thật bên trong trống; ảnh trống nền trong 9router có ảnh tham chiếu D03, khai role 'bg' để vòng đánh dấu lỗ và mũi tên nước vẽ trên trống. Trạng thái bình thường, chưa bít (cú bít ở lời ch08_3 trên tài liệu thật). Khối minh họa liền ~16,5 s.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg_ch08",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 20
+          },
+          {
+            "img": "sub_ch08b",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.72,
+            "h": 0.731,
+            "depth": 1.0,
+            "pan": 30
+          }
+        ],
+        "items": [
+          {
+            "tag": "path",
+            "d": "M960,250 A290,290 0 0,1 1250,540 M1226,514 L1250,540 L1272,512",
+            "at": "ch08_2:Salatschleuder",
+            "dur": 1.2,
+            "color": "ice",
+            "width": 3,
+            "grow": true
+          },
+          {
+            "tag": "path",
+            "d": "M960,470 L960,330 M1030,540 L1170,540 M960,610 L960,750 M890,540 L750,540",
+            "at": "ch08_2:außen",
+            "dur": 0.8,
+            "color": "ice",
+            "width": 3,
+            "grow": true
+          },
+          {
+            "tag": "circle",
+            "x": 960,
+            "y": 303,
+            "r": 14,
+            "at": "ch08_2:Löcher",
+            "dur": 0.4,
+            "color": "ice",
+            "width": 2
+          },
+          {
+            "tag": "circle",
+            "x": 1128,
+            "y": 372,
+            "r": 14,
+            "at": "ch08_2:Löcher+0.1",
+            "dur": 0.4,
+            "color": "ice",
+            "width": 2
+          },
+          {
+            "tag": "circle",
+            "x": 1197,
+            "y": 540,
+            "r": 14,
+            "at": "ch08_2:Löcher+0.2",
+            "dur": 0.4,
+            "color": "ice",
+            "width": 2
+          },
+          {
+            "tag": "circle",
+            "x": 1128,
+            "y": 708,
+            "r": 14,
+            "at": "ch08_2:Löcher+0.3",
+            "dur": 0.4,
+            "color": "ice",
+            "width": 2
+          },
+          {
+            "tag": "circle",
+            "x": 960,
+            "y": 777,
+            "r": 14,
+            "at": "ch08_2:Löcher+0.4",
+            "dur": 0.4,
+            "color": "ice",
+            "width": 2
+          },
+          {
+            "tag": "circle",
+            "x": 792,
+            "y": 708,
+            "r": 14,
+            "at": "ch08_2:Löcher+0.5",
+            "dur": 0.4,
+            "color": "ice",
+            "width": 2
+          },
+          {
+            "tag": "circle",
+            "x": 723,
+            "y": 540,
+            "r": 14,
+            "at": "ch08_2:Löcher+0.6",
+            "dur": 0.4,
+            "color": "ice",
+            "width": 2
+          },
+          {
+            "tag": "circle",
+            "x": 792,
+            "y": 372,
+            "r": 14,
+            "at": "ch08_2:Löcher+0.7",
+            "dur": 0.4,
+            "color": "ice",
+            "width": 2
+          },
+          {
+            "tag": "text",
+            "x": 1300,
+            "y": 265,
+            "text": "8 Löcher · 0,7 mm",
+            "size": 46,
+            "font": "sans",
+            "anchor": "start",
+            "at": "ch08_2:Löcher",
+            "dur": 0.8,
+            "color": "white"
+          },
+          {
+            "tag": "path",
+            "d": "M1211,540 L1430,540 M709,540 L490,540 M960,289 L960,180 M960,791 L960,900",
+            "at": "ch08_2:Löcher+0.5",
+            "dur": 1.0,
+            "color": "ice",
+            "width": 2,
+            "dashed": true,
+            "grow": true
+          },
+          {
+            "tag": "path",
+            "d": "M1430,540 C1530,540 1570,650 1570,800",
+            "at": "ch08_2:Wasserkreislauf",
+            "dur": 1.0,
+            "color": "ice",
+            "width": 2,
+            "dashed": true,
+            "grow": true
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -40,
+            "y": 20,
+            "s": 1.12,
+            "tilt": 3
+          }
+        }
+      },
+      "reason": "ch08_2.s2 (~8,4 s): vòng quay hiện đúng 'Salatschleuder', mũi tên ép nước ra vành đúng 'außen', 8 lỗ sáng lần lượt + nhãn '8 Löcher · 0,7 mm' đúng 'Löcher', nước chảy về mạch đúng 'Wasserkreislauf'."
+    },
+    {
+      "id": "s529",
+      "at": "ch08_3",
+      "kind": "illus",
+      "depth": true,
+      "year": 2014,
+      "illus_method": "c",
+      "illus_reason": "Schnittbild sub_ch08b zeigt 8 Bohrungen mit 0,7 mm Durchmesser.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg_ch08",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub_ch08b",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.54,
+            "w": 0.56,
+            "h": 0.6,
+            "depth": 1.1,
+            "pan": 20
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 150,
+            "text": "8 Bohrungen · Ø 0,7 mm",
+            "size": 48,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch08_3+0.5",
+            "dur": 0.8,
+            "color": "white"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -20,
+            "y": 0,
+            "s": 1.06,
+            "tilt": 1
+          }
+        }
+      },
+      "reason": "Schnittbild sub_ch08b zeigt 8 Bohrungen mit 0,7 mm Durchmesser."
+    },
+    {
+      "id": "s534",
+      "at": "ch08_3:Im",
+      "kind": "still",
+      "src": "D29",
+      "year": 2014,
+      "motion": "zoom_in",
+      "why": "D29: NASA MIB 2014 p.20 ungeschwärzter Bericht über blockierte Löcher der Wasserabscheider-Trommel (NASA PD)"
+    },
+    {
+      "id": "s023",
+      "at": "ch08_3:Das",
+      "kind": "clip",
+      "src": "F01",
+      "in": 398.93,
+      "year": 2013
+    },
+    {
+      "id": "s443",
+      "at": "ch08_3:Und#2",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Schnittbild zeigt Luftstrom vom Nacken in den Helm.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg_ch08",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.68,
+            "h": 0.68,
+            "depth": 1.1,
+            "pan": 28
+          }
+        ],
+        "items": [
+          {
+            "tag": "path",
+            "d": "M700,760 C720,660 760,590 830,540",
+            "at": "ch08_3:Und#2+0.40",
+            "dur": 1.2,
+            "color": "ice",
+            "width": 5,
+            "dashed": true,
+            "grow": true
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 170,
+            "text": "Luftstrom drückt Wasser hinein",
+            "size": 44,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch08_3:Und#2+0.80",
+            "dur": 0.8,
+            "color": "white"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -24,
+            "y": 0,
+            "s": 1.08,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "Schnittbild zeigt Luftstrom vom Nacken in den Helm."
+    },
+    {
+      "id": "s519",
+      "at": "ch08_3:Genau",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Schnittbild sub01 markiert Wassereintritt am Hinterkopf.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg_ch08",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.68,
+            "h": 0.68,
+            "depth": 1.1,
+            "pan": 26
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "x": 750,
+            "y": 560,
+            "r": 65,
+            "at": "ch08_3:Genau+0.4",
+            "dur": 0.8,
+            "color": "ice",
+            "width": 4,
+            "dashed": true,
+            "grow": true
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 160,
+            "text": "Wassereintritt am Hinterkopf",
+            "size": 46,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch08_3:Genau+0.7",
+            "dur": 0.8,
+            "color": "white"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -20,
+            "y": 0,
+            "s": 1.06,
+            "tilt": 1
+          }
+        }
+      },
+      "reason": "Schnittbild sub01 markiert Wassereintritt am Hinterkopf."
+    },
+    {
+      "id": "s132",
+      "at": "ch08_4",
+      "kind": "still",
+      "src": "I90",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "s242",
+      "at": "ch08_4:Spur",
+      "kind": "doc",
+      "src": "D10",
+      "year": 2014,
+      "focus": {
+        "x": 0.5,
+        "y": 0.45,
+        "at": "ch08_4:Spur",
+        "scale": 2.5
+      }
+    },
+    {
+      "id": "s444",
+      "at": "ch08_4:Er",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Schema zeigt ALCLR-Filter und Wasserzufuhr zu EMU 3011.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg_ch08",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 520,
+            "y": 470,
+            "text": "ALCLR-Filter",
+            "size": 44,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch08_4:Er+0.40",
+            "dur": 0.7,
+            "color": "white"
+          },
+          {
+            "tag": "path",
+            "d": "M740,460 L1180,460 M1140,435 L1180,460 L1140,485",
+            "at": "ch08_4:Er+0.90",
+            "dur": 1.0,
+            "color": "ice",
+            "width": 5,
+            "grow": true
+          },
+          {
+            "tag": "text",
+            "x": 1400,
+            "y": 470,
+            "text": "EMU 3011",
+            "size": 44,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch08_4:Er+1.50",
+            "dur": 0.7,
+            "color": "ice"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -24,
+            "y": 0,
+            "s": 1.08,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "Schema zeigt ALCLR-Filter und Wasserzufuhr zu EMU 3011."
+    },
+    {
+      "id": "s445",
+      "at": "ch08_4:Bei",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Schema zeigt Boden-Vorbereitung der Filter-Einheit.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg_ch08",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 340,
+            "text": "Filter-Vorbereitung am Boden",
+            "size": 46,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch08_4:Bei+0.40",
+            "dur": 0.7,
+            "color": "white"
+          },
+          {
+            "tag": "path",
+            "d": "M600,440 L1320,440",
+            "at": "ch08_4:Bei+0.90",
+            "dur": 0.8,
+            "color": "ice",
+            "width": 3,
+            "grow": true
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 530,
+            "text": "Kontamination im Kreislauf",
+            "size": 38,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch08_4:Bei+1.40",
+            "dur": 0.8,
+            "color": "ice"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -24,
+            "y": 0,
+            "s": 1.08,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "Schema zeigt Boden-Vorbereitung der Filter-Einheit."
+    },
+    {
+      "id": "s100",
+      "at": "ch08_4:Silizium",
+      "kind": "still",
+      "src": "I31",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "ch03_s32",
+      "ch": "ch08",
+      "at": "ch08_5",
+      "kind": "clip",
+      "src": "F01",
+      "in": 190.04,
+      "year": 2013,
+      "reason": "Câu lật 'Der Fehler kam nicht aus dem All': băng EVA-23 thật, Parmitano trên thân trạm ngoài không gian (F01 5:10), đoạn sạch 310.4-~312.8, hết trước khung nhiễu 313.3. ~2,4 s."
+    },
+    {
+      "id": "s246",
+      "at": "ch08_5:Er",
+      "kind": "doc",
+      "src": "D06",
+      "year": 2014,
+      "focus": {
+        "at": "ch08_5:Er",
+        "x": 0.5,
+        "y": 0.45,
+        "scale": 2.5
+      }
+    },
+    {
+      "id": "s484",
+      "at": "ch08_5:Und",
+      "kind": "still",
+      "src": "D17",
+      "year": 2014,
+      "motion": "auto",
+      "why": "D17: NASA MIB 2014 p.38 EVA-22 Wasser-Warnzeichen eine Woche zuvor (NASA PD)"
+    },
+    {
+      "id": "s248",
+      "at": "ch09_1",
+      "kind": "doc",
+      "src": "D05",
+      "year": 2014,
+      "focus": {
+        "x": 0.5,
+        "y": 0.45,
+        "at": "ch09_1",
+        "scale": 2.5
+      }
+    },
+    {
+      "id": "s134",
+      "at": "ch09_1:Routinemäßige",
+      "kind": "still",
+      "src": "I91",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "s485",
+      "at": "ch09_1:Die#2",
+      "kind": "still",
+      "src": "D24",
+      "year": 2014,
+      "motion": "auto",
+      "why": "D24: NASA MIB 2014 p.10 Unterschrift Vorsitzender Chris Hansen (NASA PD)"
+    },
+    {
+      "id": "s488",
+      "at": "ch09_1:Dezember",
+      "kind": "still",
+      "src": "D25",
+      "year": 2013,
+      "motion": "auto",
+      "why": "D25: NASA MIB 2014 p.11 Unterschriftenseite des Ausschusses (20.12.2013 NASA PD)"
+    },
+    {
+      "id": "s128",
+      "at": "ch09_1:Er#3",
+      "kind": "still",
+      "src": "I86",
+      "year": 2013,
+      "motion": "auto",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.25
+      }
+    },
+    {
+      "id": "s252",
+      "at": "ch09_2",
+      "kind": "doc",
+      "src": "D07",
+      "year": 2014,
+      "focus": {
+        "at": "ch09_2",
+        "x": 0.5,
+        "y": 0.45,
+        "scale": 2.5
+      }
+    },
+    {
+      "id": "s105",
+      "at": "ch09_2:Gemeint",
+      "kind": "still",
+      "src": "I106",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "s106",
+      "at": "ch09_2:Etwas",
+      "kind": "still",
+      "src": "I108",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "s486",
+      "at": "ch09_2:Beim",
+      "kind": "still",
+      "src": "D19",
+      "year": 2014,
+      "motion": "auto",
+      "why": "D19: NASA MIB 2014 p.23 Normalisierung von Wasser im Helm (NASA PD)"
+    },
+    {
+      "id": "s108",
+      "at": "ch09_3",
+      "kind": "still",
+      "src": "I68",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "s109",
+      "at": "ch09_3:Dabei",
+      "kind": "still",
+      "src": "I69",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "s450",
+      "at": "ch09_3:Und",
+      "kind": "clip",
+      "src": "F01",
+      "in": 147.0,
+      "year": 2013,
+      "why": "F01@147.0: Original-EVA-23-Video vom 16.07.2013 (NASA TV)"
+    },
+    {
+      "id": "ch09_s12",
+      "at": "ch09_3:Nach#2",
+      "kind": "clip",
+      "src": "F01",
+      "in": 351.6,
+      "year": 2013,
+      "infocard": {
+        "type": "time",
+        "text": "12:35 UTC · ISS",
+        "at": 0.3,
+        "dur": 3.4
+      }
+    },
+    {
+      "id": "ch09_s14",
+      "ch": "ch09",
+      "at": "ch09_3:Der#2",
+      "kind": "clip",
+      "src": "F01",
+      "in": 153.98,
+      "year": 2013,
+      "reason": "'galt als empfindlich gegen Feuchtigkeit, also ging es weiter': quản lý NASA giải thích quyết định ngày 16.07.2013 (F02@110.8), ~5,7 s, hết trước 118.6."
+    },
+    {
+      "id": "s111",
+      "at": "ch09_3:Im",
+      "kind": "still",
+      "src": "I71",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "ch09_s16",
+      "ch": "ch09",
+      "at": "ch09_4",
+      "kind": "clip",
+      "src": "F01",
+      "in": 404.03,
+      "year": 2013,
+      "reason": "'Der Begriff der Normalisierung war bei der NASA schon … bekannt': quản lý NASA ở họp báo (F02@118.6), ~5,3 s, hết trước 126.3; không hình Challenger/Columbia."
+    },
+    {
+      "id": "s112",
+      "at": "ch09_4:Diesmal",
+      "kind": "still",
+      "src": "I72",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "s113",
+      "at": "ch09_5",
+      "kind": "still",
+      "src": "I73",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "ch09_s19",
+      "ch": "ch09",
+      "at": "ch09_5:Ein",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Keine legale Aufnahme des HAP-Polsters im EMU-Helm. Schnittbild nach 2013: 9router-Hintergrund + EMU-Helm mit HAP & Schnorchel; Remotion markiert Polster und Wasserweg. Daten aus F45.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg03",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 20
+          },
+          {
+            "img": "sub06",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.7,
+            "h": 0.71,
+            "depth": 1.2,
+            "pan": 30
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "x": 740,
+            "y": 650,
+            "r": 52,
+            "at": "ch09_5:Polster",
+            "dur": 0.8,
+            "color": "ice",
+            "width": 3,
+            "dashed": true,
+            "grow": true
+          },
+          {
+            "tag": "text",
+            "x": 400,
+            "y": 650,
+            "text": "Saugpolster",
+            "size": 44,
+            "font": "sans",
+            "anchor": "end",
+            "at": "ch09_5:HAP",
+            "dur": 0.8,
+            "color": "white"
+          },
+          {
+            "tag": "path",
+            "d": "M762,712 C755,695 748,675 742,655",
+            "at": "ch09_5:Wasser",
+            "dur": 1.4,
+            "color": "ice",
+            "width": 3,
+            "dashed": true,
+            "grow": true
+          },
+          {
+            "tag": "circle",
+            "x": 762,
+            "y": 712,
+            "r": 7,
+            "at": "ch09_5:Wasser",
+            "dur": 0.4,
+            "color": "ice",
+            "fill": "ice"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": 80,
+            "y": 0,
+            "s": 1.12,
+            "tilt": 3
+          }
+        }
+      },
+      "reason": "ch09_5.s2: Saugpolster auf HAP-Polster am Hinterkopf (740,650,r52), Label (400,650), Wassertropfen fließt zum Polster"
+    },
+    {
+      "id": "s507",
+      "at": "ch09_5:Dazu",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Schnittbild sub06: Schnorchel exakt von (1210,1000) bis Mund (1215,785).",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg03",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub06",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.48,
+            "w": 0.66,
+            "h": 0.68,
+            "depth": 1.1,
+            "pan": 15
+          }
+        ],
+        "items": [
+          {
+            "tag": "path",
+            "d": "M1210,1000 C1270,940 1270,840 1215,785",
+            "at": "ch09_5:Schlauch",
+            "dur": 1.4,
+            "color": "ice",
+            "width": 8,
+            "grow": true
+          },
+          {
+            "tag": "circle",
+            "x": 1215,
+            "y": 785,
+            "r": 12,
+            "at": "ch09_5:Schnorchel",
+            "dur": 0.5,
+            "color": "white",
+            "fill": "ice"
+          },
+          {
+            "tag": "path",
+            "d": "M1228,785 L1390,785",
+            "at": "ch09_5:Schnorchel",
+            "dur": 0.5,
+            "color": "white",
+            "width": 3
+          },
+          {
+            "tag": "text",
+            "x": 1405,
+            "y": 798,
+            "text": "Schnorchel",
+            "size": 46,
+            "font": "sans",
+            "anchor": "start",
+            "at": "ch09_5:Schnorchel",
+            "dur": 0.8,
+            "color": "white"
+          },
+          {
+            "tag": "text",
+            "x": 1405,
+            "y": 920,
+            "text": "Luftzufuhr aus Rumpf",
+            "size": 34,
+            "font": "sans",
+            "anchor": "start",
+            "at": "ch09_5:Luft",
+            "dur": 0.8,
+            "color": "ice"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -20,
+            "y": 0,
+            "s": 1.04,
+            "tilt": 0
+          }
+        }
+      },
+      "reason": "Schnittbild sub06: Schnorchel exakt von (1210,1000) bis Mund (1215,785).",
+      "ch": "ch09"
+    },
+    {
+      "id": "s508",
+      "at": "ch09_5:Wie#2",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Schnittbild sub06: Atemluft steigt aus dem Rumpf durch den Schnorchel.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg03",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub06",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.48,
+            "w": 0.66,
+            "h": 0.68,
+            "depth": 1.1,
+            "pan": 15
+          }
+        ],
+        "items": [
+          {
+            "tag": "path",
+            "d": "M1210,1000 C1270,940 1270,840 1215,785",
+            "at": "ch09_5:Wie#2+0.3",
+            "dur": 1.2,
+            "color": "ice",
+            "width": 8,
+            "grow": true
+          },
+          {
+            "tag": "path",
+            "d": "M1228,785 L1390,785",
+            "at": "ch09_5:Wie#2+0.7",
+            "dur": 0.5,
+            "color": "white",
+            "width": 3
+          },
+          {
+            "tag": "text",
+            "x": 1405,
+            "y": 798,
+            "text": "Notatemluft",
+            "size": 44,
+            "font": "sans",
+            "anchor": "start",
+            "at": "ch09_5:Wie#2+0.8",
+            "dur": 0.8,
+            "color": "white"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": -20,
+            "y": 0,
+            "s": 1.04,
+            "tilt": 0
+          },
+          "to": {
+            "x": -30,
+            "y": 0,
+            "s": 1.07,
+            "tilt": 0
+          }
+        }
+      },
+      "reason": "Schnittbild sub06: Atemluft steigt aus dem Rumpf durch den Schnorchel.",
+      "ch": "ch09"
+    },
+    {
+      "id": "s369",
+      "at": "ch09_5:Zur",
+      "kind": "still",
+      "src": "I163",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I163: Michael Hopkins überprüft EMU-Raumanzug im Dezember 2013 (Expedition 38, NASA PD)"
+    },
+    {
+      "id": "s142",
+      "at": "ch09_6",
+      "kind": "still",
+      "src": "I149",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I149: EVA-25 im Dezember 2013 (NASA PD)",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.3
+      },
+      "ch": "ch09"
+    },
+    {
+      "id": "s392",
+      "ch": "ch09",
+      "at": "ch09_6:Rick",
+      "kind": "still",
+      "src": "I164",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "s393",
+      "ch": "ch09",
+      "at": "ch09_7",
+      "kind": "still",
+      "src": "I166",
+      "year": 2014,
+      "motion": "auto",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.2
+      }
+    },
+    {
+      "id": "s394",
+      "at": "ch09_7:steigt",
+      "kind": "still",
+      "src": "I188",
+      "year": 2014,
+      "motion": "auto",
+      "why": "I188: Alexander Gerst bei EVA-27 am 07.10.2014 (NASA PD)",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.2
+      },
+      "ch": "ch09"
+    },
+    {
+      "id": "s135",
+      "at": "ch09_7:Alexander",
+      "kind": "still",
+      "src": "I125",
+      "year": 2014,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.15
+      },
+      "infocard": {
+        "type": "person",
+        "text": "Alexander Gerst · ESA-Astronaut, 38",
+        "at": 0.2,
+        "dur": 3.5
+      },
+      "motion": "auto"
+    },
+    {
+      "id": "s509",
+      "at": "ch09_7:Fünf",
+      "kind": "still",
+      "src": "I190",
+      "year": 2014,
+      "motion": "auto",
+      "why": "I190: Reid Wiseman bei EVA-27 Oktober 2014 ohne Bildstörung (NASA PD)",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.2
+      },
+      "ch": "ch09"
+    },
+    {
+      "id": "s395",
+      "at": "ch09_7:bleibt",
+      "kind": "still",
+      "src": "I169",
+      "year": 2014,
+      "motion": "auto"
+    },
+    {
+      "id": "s396",
+      "at": "ch09_7:Er#2",
+      "kind": "still",
+      "src": "I187",
+      "year": 2014,
+      "motion": "auto",
+      "why": "I187: Alexander Gerst ohne rote Streifen bei EVA-27 am 07.10.2014 (NASA PD)",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.2
+      }
+    },
+    {
+      "id": "s510",
+      "at": "ch09_7:Sein",
+      "kind": "illus",
+      "depth": true,
+      "year": 2014,
+      "illus_method": "c",
+      "illus_reason": "Schnittbild sub06: HAP-Check exakt am Nackenpolster (740,790) + Schnorchel.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg03",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub06",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.48,
+            "w": 0.66,
+            "h": 0.68,
+            "depth": 1.1,
+            "pan": 15
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "x": 740,
+            "y": 790,
+            "r": 68,
+            "at": "ch09_7:Sein+0.6",
+            "dur": 0.8,
+            "color": "ice",
+            "width": 4,
+            "dashed": true,
+            "grow": true
+          },
+          {
+            "tag": "path",
+            "d": "M670,790 L520,790",
+            "at": "ch09_7:Sein+1.0",
+            "dur": 0.5,
+            "color": "white",
+            "width": 3
+          },
+          {
+            "tag": "text",
+            "x": 505,
+            "y": 802,
+            "text": "HAP-Check",
+            "size": 44,
+            "font": "sans",
+            "anchor": "end",
+            "at": "ch09_7:Sein+1.2",
+            "dur": 0.8,
+            "color": "white"
+          },
+          {
+            "tag": "path",
+            "d": "M1210,1000 C1270,940 1270,840 1215,785",
+            "at": "ch09_7:Sein+2.0",
+            "dur": 1.0,
+            "color": "ice",
+            "width": 7,
+            "grow": true
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -20,
+            "y": 0,
+            "s": 1.06,
+            "tilt": 1
+          }
+        }
+      },
+      "reason": "Schnittbild sub06: HAP-Check exakt am Nackenpolster (740,790) + Schnorchel.",
+      "ch": "ch09"
+    },
+    {
+      "id": "s511",
+      "at": "ch09_7:All",
+      "kind": "still",
+      "src": "I191",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I191: Luca Parmitano im Columbus-Modul Expedition 36 (2013 NASA PD)",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.1
+      }
+    },
+    {
+      "id": "s512",
+      "at": "ch10_1",
+      "kind": "still",
+      "src": "I202",
+      "year": 2016,
+      "motion": "auto",
+      "why": "I202: ISS-Expedition 46 EVA-1 am 15.01.2016 (Tim Kopra & Tim Peake, NASA PD)"
+    },
+    {
+      "id": "s476",
+      "at": "ch10_1:In",
+      "kind": "illus",
+      "depth": true,
+      "year": 2016,
+      "illus_method": "c",
+      "illus_reason": "Schnittbild zeigt Wasserblase in Tim Kopras Helm am 15.01.2016.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg03",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.68,
+            "h": 0.68,
+            "depth": 1.1,
+            "pan": 28
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "x": 820,
+            "y": 500,
+            "r": 48,
+            "at": "ch10_1:In+0.50",
+            "dur": 0.8,
+            "color": "ice",
+            "width": 4,
+            "dashed": true,
+            "grow": true
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 160,
+            "text": "15. Januar 2016 · Wasserblase",
+            "size": 46,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch10_1:In+0.60",
+            "dur": 0.8,
+            "color": "white"
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 860,
+            "text": "Tim Kopra",
+            "size": 38,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch10_1:In+1.50",
+            "dur": 0.8,
+            "color": "ice"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -24,
+            "y": 0,
+            "s": 1.08,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "Schnittbild zeigt Wasserblase in Tim Kopras Helm am 15.01.2016."
+    },
+    {
+      "id": "s454",
+      "at": "ch10_1:Houston",
+      "kind": "illus",
+      "depth": true,
+      "year": 2016,
+      "illus_method": "c",
+      "illus_reason": "Schnittbild zeigt Wasserblase und Abbruch nach 4 h 43 min.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg03",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.68,
+            "h": 0.68,
+            "depth": 1.1,
+            "pan": 28
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "x": 750,
+            "y": 550,
+            "r": 45,
+            "at": "ch10_1:Houston+0.50",
+            "dur": 0.8,
+            "color": "ice",
+            "width": 3,
+            "dashed": true,
+            "grow": true
+          },
+          {
+            "tag": "text",
+            "x": 500,
+            "y": 550,
+            "text": "Wasserblase",
+            "size": 42,
+            "font": "sans",
+            "anchor": "end",
+            "at": "ch10_1:Houston+0.80",
+            "dur": 0.8,
+            "color": "white"
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 820,
+            "text": "4 h 43 min · Abbruch",
+            "size": 40,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch10_1:Houston+2.00",
+            "dur": 1.0,
+            "color": "ice"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -24,
+            "y": 0,
+            "s": 1.08,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "Schnittbild zeigt Wasserblase und Abbruch nach 4 h 43 min."
+    },
+    {
+      "id": "s049",
+      "at": "ch10_1:Es#2",
+      "kind": "clip",
+      "src": "F01",
+      "in": 159.78,
+      "year": 2013
+    },
+    {
+      "id": "s10_05",
+      "at": "ch10_2",
+      "kind": "still",
+      "src": "I20",
+      "motion": "auto",
+      "year": 2022,
+      "infocard": {
+        "type": "time",
+        "text": "23. März 2022 · EVA-80",
+        "at": 0.4,
+        "dur": 3.5
+      },
+      "why": "'Am 23. März 2022 trifft es einen Deutschen': I20 ảnh thật ISS066-E-173933, Matthias Maurer ngoài ISS đúng ngày EVA-80, cờ Đức trên vai; thẻ mốc „23. März 2022 · EVA-80“ (F54) đúng lúc đọc ngày. ≈ 4.6 s."
+    },
+    {
+      "id": "s10_06",
+      "at": "ch10_2:Matthias",
+      "kind": "still",
+      "src": "I19",
+      "motion": "auto",
+      "year": 2022,
+      "infocard": {
+        "type": "person",
+        "text": "Matthias Maurer · ESA-Astronaut, 52",
+        "at": 0.3,
+        "dur": 3.5
+      },
+      "why": "'Matthias Maurer, 52 Jahre alt, ESA-Mission Cosmic Kiss, steigt mit Raja Chari aus': I19 ảnh thật ISS066-E-174224, Maurer trong EVA-80, thấy mặt qua kính mũ; thẻ nhân vật lần đầu (F54: ESA, 52 tuổi). Thẻ cách thẻ mốc s10_05 ≈ 1 s. ≈ 6.2 s."
+    },
+    {
+      "id": "s365",
+      "at": "ch10_2:Nach",
+      "kind": "still",
+      "src": "I126",
+      "year": 2022,
+      "motion": "auto",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.2
+      }
+    },
+    {
+      "id": "s366",
+      "at": "ch10_2:Am#2",
+      "kind": "still",
+      "src": "I127",
+      "year": 2022,
+      "motion": "auto",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.2
+      }
+    },
+    {
+      "id": "s120",
+      "at": "ch10_2:Doch",
+      "kind": "still",
+      "src": "I145",
+      "year": 2022,
+      "motion": "auto",
+      "why": "I145: Matthias Maurer ISS-Expedition 66, 2022 (NASA PD)",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.25
+      }
+    },
+    {
+      "id": "s136",
+      "at": "ch10_2:Erst",
+      "kind": "still",
+      "src": "I132",
+      "year": 2022,
+      "motion": "auto"
+    },
+    {
+      "id": "s331",
+      "at": "ch10_3",
+      "kind": "still",
+      "src": "I189",
+      "year": 2014,
+      "motion": "auto",
+      "why": "I189: EMU-Raumanzug im Außeneinsatz (NASA PD)",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.25
+      }
+    },
+    {
+      "id": "s332",
+      "at": "ch10_3:Reicht",
+      "kind": "still",
+      "src": "I144",
+      "year": 2022,
+      "motion": "auto",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.2
+      }
+    },
+    {
+      "id": "s513",
+      "at": "ch10_3:Der#2",
+      "kind": "illus",
+      "depth": true,
+      "year": 2014,
+      "illus_method": "c",
+      "illus_reason": "Schnittbild sub06: Schnorchel exakt von (1210,1000) bis Mund (1215,785).",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg03",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          },
+          {
+            "img": "sub06",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.48,
+            "w": 0.66,
+            "h": 0.68,
+            "depth": 1.1,
+            "pan": 15
+          }
+        ],
+        "items": [
+          {
+            "tag": "path",
+            "d": "M1210,1000 C1270,940 1270,840 1215,785",
+            "at": "ch10_3:Der#2+0.4",
+            "dur": 1.1,
+            "color": "ice",
+            "width": 8,
+            "grow": true
+          },
+          {
+            "tag": "circle",
+            "x": 1215,
+            "y": 785,
+            "r": 12,
+            "at": "ch10_3:Der#2+0.8",
+            "dur": 0.4,
+            "color": "white",
+            "fill": "ice"
+          },
+          {
+            "tag": "path",
+            "d": "M1228,785 L1390,785",
+            "at": "ch10_3:Der#2+0.8",
+            "dur": 0.4,
+            "color": "white",
+            "width": 3
+          },
+          {
+            "tag": "text",
+            "x": 1405,
+            "y": 798,
+            "text": "Schnorchel",
+            "size": 46,
+            "font": "sans",
+            "anchor": "start",
+            "at": "ch10_3:Der#2+0.9",
+            "dur": 0.8,
+            "color": "white"
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 140,
+            "text": "Notatemluft bei Wassereinbruch",
+            "size": 40,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch10_3:Der#2+1.8",
+            "dur": 0.9,
+            "color": "white"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -20,
+            "y": 0,
+            "s": 1.04,
+            "tilt": 0
+          }
+        }
+      },
+      "reason": "Schnittbild sub06: Schnorchel exakt von (1210,1000) bis Mund (1215,785)."
+    },
+    {
+      "id": "s147",
+      "at": "ch10_3:Zeit#2",
+      "kind": "still",
+      "src": "I173",
+      "year": 2022,
+      "motion": "auto",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.2
+      }
+    },
+    {
+      "id": "s399",
+      "at": "ch10_4",
+      "kind": "still",
+      "src": "I165",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "s296",
+      "at": "ch10_4:Auch",
+      "kind": "still",
+      "src": "I131",
+      "year": 2023,
+      "motion": "auto",
+      "why": "I131: Nauka-Modul an der ISS (NASA PD)"
+    },
+    {
+      "id": "s457",
+      "at": "ch10_4:Nauka-0.3",
+      "kind": "illus",
+      "depth": true,
+      "year": 2021,
+      "illus_method": "c",
+      "illus_reason": "Saubere Zeitstrahl-Grafik zum Nauka-Start im Juli 2021 ohne falsches US-Modul.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 18
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 330,
+            "text": "Juli 2021",
+            "size": 56,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch10_4:Nauka+0.10",
+            "dur": 0.8,
+            "color": "ice"
+          },
+          {
+            "tag": "path",
+            "d": "M580,420 L1340,420",
+            "at": "ch10_4:Nauka+0.60",
+            "dur": 0.8,
+            "color": "ice",
+            "width": 3,
+            "grow": true
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 520,
+            "text": "Start des Moduls Nauka",
+            "size": 48,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch10_4:Nauka+1.00",
+            "dur": 0.8,
+            "color": "white"
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 600,
+            "text": "Russisches ISS-Forschungsmodul",
+            "size": 36,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch10_4:Nauka+1.70",
+            "dur": 0.8,
+            "color": "ice"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -24,
+            "y": 0,
+            "s": 1.08,
+            "tilt": 2
+          }
+        }
+      },
+      "reason": "Saubere Zeitstrahl-Grafik zum Nauka-Start im Juli 2021 ohne falsches US-Modul."
+    },
+    {
+      "id": "s10_18",
+      "at": "ch10_4:Acht",
+      "kind": "clip",
+      "src": "F04",
+      "in": 202.38,
+      "year": 2013,
+      "why": "'Acht Jahre nach dem Einsatz': video thật EVA-23, phi hành gia bên thân trạm cạnh chốt gió, đúng 'dem Einsatz'. Nguồn 21.2-~24.2 (cảnh 21.2-25.0), trước khung ám tím cuối cảnh. ≈ 3 s."
+    },
+    {
+      "id": "s139",
+      "at": "ch10_5",
+      "kind": "still",
+      "src": "I115",
+      "year": 2013,
+      "motion": "auto",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.1
+      }
+    },
+    {
+      "id": "s10_20",
+      "at": "ch10_5:2019",
+      "kind": "still",
+      "src": "I22",
+      "motion": "auto",
+      "year": 2019,
+      "why": "'2019 fliegt er ein zweites Mal, Mission Beyond': I22 ảnh thật ISS061-E-064794, Parmitano (cờ Ý) ngoài ISS năm 2019. ≈ 5.2 s."
+    },
+    {
+      "id": "s140",
+      "at": "ch10_5:2019+5.2",
+      "kind": "still",
+      "src": "I128",
+      "year": 2019,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "motion": "auto"
+    },
+    {
+      "id": "s400",
+      "at": "ch10_5:Sechs",
+      "kind": "still",
+      "src": "I194",
+      "year": 2019,
+      "motion": "auto",
+      "why": "I194: Luca Parmitano beim AMS-02-Außeneinsatz am 02.12.2019 (NASA PD)",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.25
+      }
+    },
+    {
+      "id": "s367",
+      "at": "ch10_5:An",
+      "kind": "still",
+      "src": "I130",
+      "year": 2011,
+      "motion": "auto"
+    },
+    {
+      "id": "s469",
+      "at": "ch10_6",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Kein verifiziertes EVA-23-Foto des Rückwegs; ISS-Diagramm zeigt Parmitanos Handlauf-Route zur Quest-Schleuse",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg02",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 20
+          },
+          {
+            "img": "sub05",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.45,
+            "w": 0.85,
+            "h": 0.5,
+            "depth": 1.0,
+            "pan": 30
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 150,
+            "text": "Rückweg zur Schleuse",
+            "size": 44,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch10_6+0.5",
+            "dur": 0.8,
+            "color": "white"
+          },
+          {
+            "tag": "path",
+            "d": "M1400,450 C1200,430 1000,440 800,460 C650,475 500,490 400,500",
+            "at": "ch10_6+1.5",
+            "dur": 2.0,
+            "color": "ice",
+            "width": 4,
+            "dashed": true,
+            "grow": true
+          },
+          {
+            "tag": "circle",
+            "x": 400,
+            "y": 500,
+            "r": 30,
+            "at": "ch10_6+3.5",
+            "dur": 0.6,
+            "color": "ice",
+            "width": 3
+          },
+          {
+            "tag": "text",
+            "x": 400,
+            "y": 560,
+            "text": "Quest",
+            "size": 36,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch10_6+3.5",
+            "dur": 0.7,
+            "color": "white"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -60,
+            "y": 10,
+            "s": 1.08,
+            "tilt": 3
+          }
+        }
+      },
+      "reason": "ch10_6: Parmitanos Rückweg über Handläufe zur Quest-Schleuse am 16.07.2013"
+    },
+    {
+      "id": "s460",
+      "at": "ch10_6:Griff",
+      "kind": "illus",
+      "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Kein EVA-23-Foto des Handlauf-Griffs; ISS-Diagramm zeigt Griff-um-Griff-Fortschritt zur Schleuse",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "bg02",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.3,
+            "pan": 15
+          },
+          {
+            "img": "sub05",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.45,
+            "w": 0.85,
+            "h": 0.5,
+            "depth": 1.0,
+            "pan": 25
+          }
+        ],
+        "items": [
+          {
+            "tag": "path",
+            "d": "M800,460 C650,475 500,490 400,500",
+            "at": "ch10_6:Griff+0.5",
+            "dur": 1.5,
+            "color": "ice",
+            "width": 5,
+            "grow": true
+          },
+          {
+            "tag": "circle",
+            "x": 650,
+            "y": 475,
+            "r": 15,
+            "at": "ch10_6:Griff+1.0",
+            "dur": 0.4,
+            "color": "ice",
+            "fill": "ice"
+          },
+          {
+            "tag": "circle",
+            "x": 530,
+            "y": 485,
+            "r": 15,
+            "at": "ch10_6:Griff+1.5",
+            "dur": 0.4,
+            "color": "ice",
+            "fill": "ice"
+          },
+          {
+            "tag": "circle",
+            "x": 400,
+            "y": 500,
+            "r": 15,
+            "at": "ch10_6:Griff+2.0",
+            "dur": 0.4,
+            "color": "ice",
+            "fill": "ice"
+          },
+          {
+            "tag": "text",
+            "x": 400,
+            "y": 560,
+            "text": "Quest-Schleuse",
+            "size": 36,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch10_6:Griff+2.5",
+            "dur": 0.8,
+            "color": "white"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": -60,
+            "y": 10,
+            "s": 1.08,
+            "tilt": 3
+          },
+          "to": {
+            "x": -100,
+            "y": 15,
+            "s": 1.15,
+            "tilt": 5
+          }
+        }
+      },
+      "reason": "ch10_6: Parmitano tastet sich Griff um Griff zur Quest-Schleuse; Handlauf-Stationen markiert"
+    },
+    {
+      "id": "s144",
+      "at": "ch10_6:Wenige",
+      "kind": "still",
+      "src": "I107",
+      "year": 2013,
+      "motion": "auto"
+    },
+    {
+      "id": "s477",
+      "at": "ch10_6:Sein",
+      "kind": "still",
+      "src": "I195",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I195: Luca Parmitano bei EVA-23 am 16.07.2013 (NASA PD)",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.25
+      }
+    },
+    {
+      "id": "s514",
+      "at": "ch10_6:vergessen",
+      "kind": "still",
+      "src": "I116",
+      "year": 2013,
+      "motion": "auto",
+      "why": "I116: Luca Parmitano in der ISS-Schleuse Expedition 36 (2013 NASA PD)",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.2
+      }
+    },
+    {
+      "id": "s_endscreen",
+      "at": "ch10_6$+1.5",
+      "kind": "illus",
+      "depth": false,
+      "year": 2013,
+      "illus_method": "a",
+      "illus_reason": "Dunkler leerer Endscreen (nur Logo R) nach Ende der Erzählung (Verfassung Art. 7a).",
+      "illus": {
+        "method": "a",
+        "layers": [
+          {
+            "img": "bg01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.1,
+            "pan": 0
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 540,
+            "text": "Raumzeugen",
+            "size": 44,
+            "font": "sans",
+            "anchor": "middle",
+            "at": "ch10_6$+1.5",
+            "dur": 0.5,
+            "color": "ice"
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          }
+        }
+      }
+    }
+  ],
+  "cards": [],
+  "quotes": [],
+  "music": [
+    {
+      "from": "ch00_1",
+      "to": "ch02_1",
+      "file": "tension/slow-pulse-rapid-unscheduled-disassembly.mp3",
+      "db": -21
+    },
+    {
+      "from": "ch02_1",
+      "to": "ch03_1",
+      "file": "neutral/bed-icelandic-arpeggios.mp3",
+      "db": -22
+    },
+    {
+      "from": "ch03_1",
+      "to": "ch04_1",
+      "file": "tension/ambient-obon-fog.mp3",
+      "db": -21
+    },
+    {
+      "from": "ch04_1",
+      "to": "ch05_1",
+      "file": "tension/cinematic-risen.mp3",
+      "db": -20
+    },
+    {
+      "from": "ch05_1",
+      "to": "ch06_4",
+      "file": "tension/cinematic-standoff.mp3",
+      "db": -20
+    },
+    {
+      "from": "ch06_4",
+      "to": "ch07_1",
+      "file": "calm/reflective-red-shift.mp3",
+      "db": -22
+    },
+    {
+      "from": "ch07_1",
+      "to": "ch08_1",
+      "file": "mystery/space-ambient-singularity.mp3",
+      "db": -21
+    },
+    {
+      "from": "ch08_1",
+      "to": "ch09_5",
+      "file": "tension/ambient-drifting-memories.mp3",
+      "db": -21
+    },
+    {
+      "from": "ch09_5",
+      "to": "ch10_6$",
+      "file": "hopeful/ambient-spaghettification.mp3",
+      "db": -22
+    }
+  ],
+  "sfx": [
+    {
+      "at": "o01",
+      "name": "quindar_in",
+      "vol": 0.35
+    },
+    {
+      "at": "o01$",
+      "name": "quindar_out",
+      "vol": 0.3
+    },
+    {
+      "at": "ch01_1",
+      "name": "subhit",
+      "vol": 0.35
+    },
+    {
+      "at": "ch01_2",
+      "name": "whoosh",
+      "vol": 0.28
+    },
+    {
+      "at": "ch02_1",
+      "name": "whoosh",
+      "vol": 0.25
+    },
+    {
+      "at": "ch02_6",
+      "name": "subhit",
+      "vol": 0.3
+    },
+    {
+      "at": "ch03_1",
+      "name": "subhit",
+      "vol": 0.35
+    },
+    {
+      "at": "o03",
+      "name": "quindar_in",
+      "vol": 0.35
+    },
+    {
+      "at": "o03$",
+      "name": "quindar_out",
+      "vol": 0.3
+    },
+    {
+      "at": "o02",
+      "name": "quindar_in",
+      "vol": 0.35
+    },
+    {
+      "at": "o02$",
+      "name": "quindar_out",
+      "vol": 0.3
+    },
+    {
+      "at": "o04",
+      "name": "quindar_in",
+      "vol": 0.35
+    },
+    {
+      "at": "o04$",
+      "name": "quindar_out",
+      "vol": 0.3
+    },
+    {
+      "at": "o05",
+      "name": "quindar_in",
+      "vol": 0.35
+    },
+    {
+      "at": "o05$",
+      "name": "quindar_out",
+      "vol": 0.3
+    },
+    {
+      "at": "ch04_1",
+      "name": "subhit",
+      "vol": 0.4
+    },
+    {
+      "at": "o06",
+      "name": "quindar_in",
+      "vol": 0.35
+    },
+    {
+      "at": "o06$",
+      "name": "quindar_out",
+      "vol": 0.3
+    },
+    {
+      "at": "ch05_1",
+      "name": "subhit",
+      "vol": 0.4
+    },
+    {
+      "at": "ch05_2",
+      "name": "whoosh",
+      "vol": 0.3
+    },
+    {
+      "at": "ch06_1",
+      "name": "clunk",
+      "vol": 0.35
+    },
+    {
+      "at": "ch06_4",
+      "name": "clunk",
+      "vol": 0.35
+    },
+    {
+      "at": "ch07_1",
+      "name": "subhit",
+      "vol": 0.35
+    },
+    {
+      "at": "ch07_4",
+      "name": "whoosh",
+      "vol": 0.28
+    },
+    {
+      "at": "ch08_1",
+      "name": "subhit",
+      "vol": 0.35
+    },
+    {
+      "at": "ch08_2",
+      "name": "whoosh",
+      "vol": 0.28
+    },
+    {
+      "at": "ch09_1",
+      "name": "subhit",
+      "vol": 0.32
+    },
+    {
+      "at": "ch09_5",
+      "name": "whoosh",
+      "vol": 0.28
+    },
+    {
+      "at": "ch10_1",
+      "name": "subhit",
+      "vol": 0.32
+    },
+    {
+      "at": "ch10_6",
+      "name": "whoosh",
+      "vol": 0.25
+    }
+  ],
+  "bed": []
+}

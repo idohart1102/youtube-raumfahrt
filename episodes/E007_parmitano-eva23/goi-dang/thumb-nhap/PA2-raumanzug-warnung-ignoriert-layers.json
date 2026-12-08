@@ -1,0 +1,98 @@
+{
+ "spec": "PA2-raumanzug-warnung-ignoriert.json",
+ "episode": "E007",
+ "ts": "2026-12-09T00:05:06",
+ "errors": [],
+ "warnings": [],
+ "devices": "PA2-raumanzug-warnung-ignoriert-devices.jpg",
+ "out": "PA2-raumanzug-warnung-ignoriert.jpg",
+ "sha": "04dcd60bc70dbaad",
+ "metrics": {
+  "text": [
+   {
+    "text": "RAUMANZUG:",
+    "contrast_p95": 10.92,
+    "bg_std": 0.027,
+    "bg_mean": 0.048
+   },
+   {
+    "text": "WARNUNG",
+    "contrast_p95": 14.1,
+    "bg_std": 0.034,
+    "bg_mean": 0.062
+   },
+   {
+    "text": "IGNORIERT",
+    "contrast_p95": 14.04,
+    "bg_std": 0.032,
+    "bg_mean": 0.067
+   }
+  ],
+  "seam_jump": 0.018
+ },
+ "ok": true,
+ "layers": [
+  {
+   "id": "bg",
+   "role": "bg",
+   "file": "bg_pa2.png",
+   "origin": "ai",
+   "model": "cx/gpt-image-2.6-sunburst",
+   "prompt": "Dark technical aerospace engineering blueprint background, deep slate navy (#05080f to #0d1d30) with very faint subtle technical grid lines and soft cool ice-blue radial ambient light on the right side, dark clean minimal left side for bold text, documentary forensic tone, no people, no text, no numbers, no orange or yellow colors, 16:9 widescreen",
+   "depicts": "generic",
+   "people": "none",
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "runner": "gemini-4-neon-medium",
+   "sha": "ab4099cf03641e34"
+  },
+  {
+   "id": "ghost",
+   "role": "ghost",
+   "file": "../../media/raw/I08-ISS036-E-038552-Quest-Airlock-with-Malfunctioning-EMU-3011.jpg",
+   "origin": "real",
+   "source": "I08 NASA ISS036-E-038552 (Quest Airlock EMU 3011 Inspection, 2013)",
+   "license": "Public Domain (NASA)",
+   "sha": "d8f9d9f170729ab1"
+  },
+  {
+   "id": "subj",
+   "role": "subject",
+   "file": "subj_pa2_cutaway.png",
+   "origin": "ai",
+   "model": "cx/gpt-image-2.6-sunburst",
+   "prompt": "High-detail forensic technical aerospace cutaway illustration of an EMPTY NASA EMU 3011 spacesuit helmet (strictly NO human head, NO mannequin, NO face inside, completely empty interior) with transparent background, showing the full white helmet shell, aluminum neck disconnect ring, upper visor lights, and crystal-clear glass dome with realistic ice-blue water droplets and water entering the rear ventilation duct, subtle glowing cyan technical schematic measurement arcs around the helmet, dramatic cold rim lighting (#8fd3ff), photorealistic documentary engineering style, no text, no numbers, no orange or yellow, centered with generous margin",
+   "refs": [
+    "../../media/raw/D02-NASA-MIB-2014-Fig1-1-Water-In-Helmet.png",
+    "../../media/raw/D03-NASA-MIB-2014-Fig3-1-EMU-Components.png"
+   ],
+   "real_search": "Không có ảnh chụp thật tách nền sơ đồ mặt cắt kỹ thuật mũ EMU 3011 rỗng kèm đường dẫn nước sau gáy trong kho NASA PD; tạo bằng 9router cx/gpt-image-2.6-sunburst bám tham chiếu D02 và D03.",
+   "depicts": "event",
+   "facts": [
+    "F11",
+    "F15",
+    "F36"
+   ],
+   "people": "none",
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "runner": "gemini-4-neon-medium",
+   "review_ok": true,
+   "sha": "e4cb2a945512f399"
+  },
+  {
+   "id": "glow",
+   "role": "atmo",
+   "origin": "code"
+  },
+  {
+   "id": "grain",
+   "role": "atmo",
+   "origin": "code"
+  }
+ ],
+ "scene_note": "Biến thể C (Dữ liệu kỹ thuật): sơ đồ cắt lớp kỹ thuật mũ bộ đồ vũ trụ EMU 3011 RỖNG (tuyệt đối không mặt người/ma-nơ-canh) minh họa nước đọng từ ống thông gió sau gáy kèm vòng đo kỹ thuật xanh băng, tham chiếu NASA MIB 2014 Fig. 1-1 (D02) và Fig. 3-1 (D03), chiếm ~48% khung bên phải trên nền bg_pa2.png.",
+ "lines": [
+  "RAUMANZUG:",
+  "WARNUNG",
+  "IGNORIERT"
+ ]
+}

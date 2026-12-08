@@ -1,0 +1,119 @@
+{
+  "episode": "E007",
+  "out": "PA2-raumanzug-warnung-ignoriert.jpg",
+  "scene_note": "Biến thể C (Dữ liệu kỹ thuật): sơ đồ cắt lớp kỹ thuật mũ bộ đồ vũ trụ EMU 3011 RỖNG (tuyệt đối không mặt người/ma-nơ-canh) minh họa nước đọng từ ống thông gió sau gáy kèm vòng đo kỹ thuật xanh băng, tham chiếu NASA MIB 2014 Fig. 1-1 (D02) và Fig. 3-1 (D03), chiếm ~48% khung bên phải trên nền bg_pa2.png.",
+  "layers": [
+    {
+      "id": "bg",
+      "role": "bg",
+      "file": "bg_pa2.png",
+      "origin": "ai",
+      "model": "cx/gpt-image-2.6-sunburst",
+      "prompt": "Dark technical aerospace engineering blueprint background, deep slate navy (#05080f to #0d1d30) with very faint subtle technical grid lines and soft cool ice-blue radial ambient light on the right side, dark clean minimal left side for bold text, documentary forensic tone, no people, no text, no numbers, no orange or yellow colors, 16:9 widescreen",
+      "depicts": "generic",
+      "people": "none",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "grade": {
+        "brightness": 0.92,
+        "contrast": 1.05,
+        "saturation": 0.95
+      },
+      "tool": "9router/cx/gpt-image-2.6-sunburst",
+      "runner": "gemini-4-neon-medium",
+      "gen_ts": "2026-12-08T23:01:11"
+    },
+    {
+      "id": "ghost",
+      "role": "ghost",
+      "file": "../../media/raw/I08-ISS036-E-038552-Quest-Airlock-with-Malfunctioning-EMU-3011.jpg",
+      "origin": "real",
+      "source": "I08 NASA ISS036-E-038552 (Quest Airlock EMU 3011 Inspection, 2013)",
+      "license": "Public Domain (NASA)",
+      "blur": 24,
+      "opacity": 0.09,
+      "box": [
+        0.0,
+        0.0,
+        0.6,
+        1.0
+      ],
+      "gray": true
+    },
+    {
+      "id": "subj",
+      "role": "subject",
+      "file": "subj_pa2_cutaway.png",
+      "origin": "ai",
+      "model": "cx/gpt-image-2.6-sunburst",
+      "prompt": "High-detail forensic technical aerospace cutaway illustration of an EMPTY NASA EMU 3011 spacesuit helmet (strictly NO human head, NO mannequin, NO face inside, completely empty interior) with transparent background, showing the full white helmet shell, aluminum neck disconnect ring, upper visor lights, and crystal-clear glass dome with realistic ice-blue water droplets and water entering the rear ventilation duct, subtle glowing cyan technical schematic measurement arcs around the helmet, dramatic cold rim lighting (#8fd3ff), photorealistic documentary engineering style, no text, no numbers, no orange or yellow, centered with generous margin",
+      "refs": [
+        "../../media/raw/D02-NASA-MIB-2014-Fig1-1-Water-In-Helmet.png",
+        "../../media/raw/D03-NASA-MIB-2014-Fig3-1-EMU-Components.png"
+      ],
+      "real_search": "Không có ảnh chụp thật tách nền sơ đồ mặt cắt kỹ thuật mũ EMU 3011 rỗng kèm đường dẫn nước sau gáy trong kho NASA PD; tạo bằng 9router cx/gpt-image-2.6-sunburst bám tham chiếu D02 và D03.",
+      "depicts": "event",
+      "facts": [
+        "F11",
+        "F15",
+        "F36"
+      ],
+      "center": [
+        0.76,
+        0.5
+      ],
+      "height": 0.9,
+      "people": "none",
+      "tool": "9router/cx/gpt-image-2.6-sunburst",
+      "runner": "gemini-4-neon-medium",
+      "gen_ts": "2026-12-09T00:03:44",
+      "review_ok": true
+    },
+    {
+      "id": "glow",
+      "role": "atmo",
+      "origin": "code",
+      "glow": {
+        "center": [
+          0.74,
+          0.5
+        ],
+        "radius": 0.44,
+        "color": "#8fd3ff",
+        "opacity": 0.28
+      }
+    },
+    {
+      "id": "grain",
+      "role": "atmo",
+      "origin": "code",
+      "grain": 0.025
+    }
+  ],
+  "scrim": {
+    "solid": 0.32,
+    "fade": 0.48,
+    "alpha": 235
+  },
+  "lines": [
+    {
+      "text": "RAUMANZUG:",
+      "size": 112,
+      "color": "ice"
+    },
+    {
+      "text": "WARNUNG",
+      "size": 152,
+      "color": "white"
+    },
+    {
+      "text": "IGNORIERT",
+      "size": 142,
+      "color": "white"
+    }
+  ],
+  "text_x": 56,
+  "text_y": 110
+}

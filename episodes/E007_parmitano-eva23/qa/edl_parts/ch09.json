@@ -1,0 +1,345 @@
+{
+  "chapter": "ch09",
+  "chapter_bar": {"left": "Februar 2014 · Bericht", "right": "Oktober 2014 · Gerst"},
+  "notes": [
+    "Opus 5.5 High, phiên ke-hoach-chuong ch09, 2026-12-08. Đọc gói ke-hoach-chuong_ch09.md, 10 trang tờ ứng viên, danh mục cảnh F13/F02/F06/F01 trong media/shots; không mở edl.json cả tập, gates, log.",
+    "Thẻ thông tin ch09 (3, cách nhau xa): „26. Februar 2014“ (F42) ở ch09_s04; „12:35 UTC“ (F18) ở ch09_s13; thẻ nhân vật „Alexander Gerst · ESA-Astronaut, 38“ (F51, F53) ở ch09_s27. Bỏ thẻ „Chris Hansen · Leiter der Untersuchung“ của y_do: không có hình Hansen hợp lệ (I09 cấm ở đoạn này, F02 là quản lý NASA khác, ngày 16.07.2013), thẻ nhân vật không đặt lên hình không có người đó (H.4 mục 1). Bỏ thẻ „49 Empfehlungen“ (lời đã đọc số, thẻ không chép lời). Bỏ thẻ mốc „7. Oktober 2014 · EVA-27“ để thẻ nhân vật Gerst không đứng sát sau thẻ mốc; ngày đã có ở lời và thanh chương.",
+    "Không dùng I09 ở đoạn nhắc Chris Hansen (ch09_1); I09 chỉ dùng ở ch09_5.s6 (kiểm tra bộ đồ, đứng thay). Không dùng I13 và không hình Parmitano nào trong ch09_7 (đoạn Gerst). Không hình Challenger / Columbia ở ch09_4 (y_do, luật cứng 5).",
+    "F01 phòng điều khiển 324.7-331 đã dùng ở chương trước (in 324.9) nên không lặp; thẻ 12:35 UTC đặt trên D03 vùng ba lô PLSS (nơi cảm biến CO2). F01 116.1-122.5 (Parmitano ở cửa Quest 16.07.2013) chưa chương nào dùng.",
+    "Khối minh họa: ch09_s19-s21 liền 26,7 s (ch09_5.s2-s5), trước là D02 thật, sau là I09 thật; ch09_s23-s24 liền ~14,6 s (ch09_6), trước I09, sau F13. ch09_s31 (7,8 s) gọi lại sa bàn mũ ở ch09_7.s5 vì băng F13 thật chỉ có ~19,5 s cảnh EVA (15.9-36.1; từ 36.3 là bản tin khác: sao chổi, phòng sạch) và đã dùng hết không lặp cho ch09_7.s1-s3; câu 'Sein Helm hat Polster und Schnorchel' không có hình thật nào đúng. Ước phần không phải tư liệu thật của ch09 ≈ 49 s / 184 s (~27 %); người chạy máy kiểm cửa sổ 6 phút bằng plan_lint.",
+    "F13 dùng 5 đoạn không chồng: 33.6-36.1, 25.6-28.8, 29.0-33.5, 15.9-21.3, 22.0-25.4. Đoạn 15.9 nằm trong cảnh danh mục F13@14.5 (ngoài tờ ứng viên): khung đầu cảnh có hiệu ứng chuyển cảnh chéo quanh 14.5-15.5; người chạy máy xem khung 15.9 (`candidates.py --zoom`) và đẩy in tới 16.3 nếu còn vệt chuyển cảnh. Đề nghị tu-lieu: băng NASA EVA-27 dài (NASA TV, PD) để thay ch09_s31 bằng hình thật nếu có cận mũ.",
+    "Tọa độ focus tài liệu ước từ khung 470 px; người chạy máy phóng khung chỉnh x/y, scale giữ ≥ 2.2. D01 (bìa): s01 khối tiêu đề, s04 nửa dưới gồm ảnh mũ + dòng ngày báo cáo, s30 cận dòng 'Date of Mishap: July 16, 2013'.",
+    "Tọa độ SVG sa bàn tính theo bố cục ghi trong prompt (sub06: lớp đặt x .5 y .5 w .70 h .71 → khung ảnh 1344×767 từ (288,157); sub07: w .90 h .914 → 1728×987 từ (96,47)); sau khi tạo asset người chạy máy chỉnh tọa độ khớp ảnh rồi gửi GPT soi 'đúng chi tiết' + 'đồng bộ'.",
+    "Chữ trên sa bàn: ch09_5 hai nhãn („HAP · Saugpolster“, „Schnorchel“); ch09_6 ba nhãn („Dezember 2013“, „EVA-24 · EVA-25“, „Ammoniak-Pumpe“); ch09_7 một nhãn („HAP-Check“). Tất cả có ở F45; không con số nào ngoài 2013, 24, 25 (F45). Không vẽ người, không mặt người AI; hai phi hành gia ở ch09_6 chỉ là chấm sáng."
+  ],
+  "scenes": [
+    {
+      "id": "ch09_s01", "ch": "ch09", "at": "ch09_1", "kind": "doc", "src": "D01",
+      "focus": {"at": "ch09_1:High", "x": 0.5, "y": 0.22, "scale": 2.4},
+      "year": 2014,
+      "reason": "Mở chương dưới tên chương (~6,6 s ≥ 3,5 s): bìa báo cáo MIB, máy đẩy vào khối tiêu đề có dòng 'High Visibility Close Call' đúng câu NASA xếp loại sự cố (F37)."
+    },
+    {
+      "id": "ch09_s02", "ch": "ch09", "at": "ch09_1:Routinemäßige", "kind": "clip", "src": "F02", "in": 89.0,
+      "year": 2013,
+      "reason": "'Routinemäßige Außeneinsätze … gestoppt': quản lý NASA họp báo ngày 16.07.2013 về sự cố (F02@87.5), ~4,4 s, hết trước 95.3; không thẻ tên (không phải Hansen)."
+    },
+    {
+      "id": "ch09_s03", "ch": "ch09", "at": "ch09_1:Die#2", "kind": "doc", "src": "D04",
+      "focus": {"at": "ch09_1:Untersuchung", "x": 0.5, "y": 0.28, "scale": 2.4},
+      "year": 2014,
+      "reason": "'Die Untersuchung leitet Chris Hansen': trang 62 của chính báo cáo điều tra (kiểm tra FPS bộ đồ 3011), không có người trong hình nên không gán Hansen cho ai; không dùng I09 (lệnh phiên)."
+    },
+    {
+      "id": "ch09_s04", "ch": "ch09", "at": "ch09_1:Dezember", "kind": "doc", "src": "D01",
+      "focus": {"at": "ch09_1:unterschreibt", "x": 0.5, "y": 0.74, "scale": 2.2},
+      "year": 2014,
+      "infocard": {"type": "time", "text": "26. Februar 2014", "at": 3.9, "dur": 3.3},
+      "reason": "'20. Dezember 2013 unterschreibt … veröffentlicht am 26. Februar 2014': nửa dưới bìa, ảnh mũ và dòng 'Date of Report: December 20th, 2013' (F42); thẻ mốc ngày công bố vào đúng chữ 'Veröffentlicht'."
+    },
+    {
+      "id": "ch09_s05", "ch": "ch09", "at": "ch09_1:Er#3", "kind": "doc", "src": "D03",
+      "focus": {"at": "ch09_1:Technik", "x": 0.5, "y": 0.62, "scale": 2.2},
+      "year": 2014,
+      "reason": "'49 Empfehlungen, zur Technik …': sơ đồ bộ đồ EMU trong báo cáo (Fig 3-1), đẩy chậm vào cả hai hình bộ đồ; không thẻ số (lời đã đọc)."
+    },
+    {
+      "id": "ch09_s06", "ch": "ch09", "at": "ch09_2", "kind": "clip", "src": "F02", "in": 95.4,
+      "year": 2013,
+      "reason": "'Einer der Befunde … Normalisierung von Abweichungen': quản lý NASA trả lời báo chí 16.07.2013 (F02@95.3), ~5,5 s, hết trước 103.1; lời không gán tên."
+    },
+    {
+      "id": "ch09_s07", "ch": "ch09", "at": "ch09_2:Gemeint", "kind": "doc", "src": "D04",
+      "focus": {"at": "ch09_2:Muster", "x": 0.48, "y": 0.45, "scale": 2.4},
+      "year": 2014,
+      "reason": "'Gemeint ist ein Muster, das sich leise einschleicht': thân văn bản báo cáo MIB (vùng giữa trang 62, khác vùng ch09_s03), nhịp lặng cho câu định nghĩa (F43)."
+    },
+    {
+      "id": "ch09_s08", "ch": "ch09", "at": "ch09_2:Etwas", "kind": "clip", "src": "F06", "in": 184.0,
+      "year": 2013,
+      "reason": "'Etwas weicht vom Normalen ab, und nichts Schlimmes passiert': Parmitano thoải mái kể lại EVA-22 ngày 12.07.2013, sau lần nước rò đầu tiên (F06@184.0), ~4,3 s, hết trước 192.0."
+    },
+    {
+      "id": "ch09_s09", "ch": "ch09", "at": "ch09_2:Beim", "kind": "still", "src": "I08", "motion": "in",
+      "year": 2013,
+      "reason": "'Beim nächsten Mal gilt die Abweichung schon als normal … Warnleuchte': bộ đồ EMU 3011 trong chốt gió Quest (I08), đẩy chậm; so sánh đèn ô tô chỉ ở lời (y_do). Người trong ảnh không được nêu tên."
+    },
+    {
+      "id": "ch09_s10", "ch": "ch09", "at": "ch09_3", "kind": "clip", "src": "F06", "in": 200.3,
+      "year": 2013,
+      "reason": "'Nach dem 9. Juli nahm das Team die einfachste Erklärung': Parmitano ngày 12.07.2013 kể về EVA-22 (F06@200.0, khung khác ch09_s08), ~5,7 s, hết trước 208.0."
+    },
+    {
+      "id": "ch09_s11", "ch": "ch09", "at": "ch09_3:Dabei", "kind": "still", "src": "I05", "motion": "in",
+      "year": 2013,
+      "reason": "'noch nie ein Trinkbeutel am Ende eines Einsatzes fast einen Liter verloren': ảnh EVA-22 ngày 9.7.2013 (I05), chính lượt ra ngoài bị giải thích bằng túi nước (F43); ~7,3 s, đẩy chậm."
+    },
+    {
+      "id": "ch09_s12", "ch": "ch09", "at": "ch09_3:Und", "kind": "clip", "src": "F01", "in": 116.4,
+      "year": 2013,
+      "reason": "'Und auch am 16. Juli gab es ein frühes Zeichen': Parmitano ở cửa chốt gió đầu EVA-23 ngày 16.07.2013 (F01@116.1, vùng chưa chương nào dùng), ~3,4 s, hết trước 122.5."
+    },
+    {
+      "id": "ch09_s13", "ch": "ch09", "at": "ch09_3:Nach#2", "kind": "doc", "src": "D03",
+      "focus": {"at": "ch09_3:Telemetrie", "x": 0.72, "y": 0.5, "scale": 2.4},
+      "year": 2014,
+      "infocard": {"type": "time", "text": "12:35 UTC", "at": 0.3, "dur": 3.4},
+      "reason": "'Nach 38 Minuten meldete die Telemetrie: Kohlendioxid-Sensor defekt': sơ đồ EMU (Fig 3-1) đẩy vào ba lô PLSS bên phải, nơi đặt cảm biến CO2; thẻ mốc 12:35 UTC (F18). Không lặp F01 324.9 (đã dùng)."
+    },
+    {
+      "id": "ch09_s14", "ch": "ch09", "at": "ch09_3:Der#2", "kind": "clip", "src": "F02", "in": 111.0,
+      "year": 2013,
+      "reason": "'galt als empfindlich gegen Feuchtigkeit, also ging es weiter': quản lý NASA giải thích quyết định ngày 16.07.2013 (F02@110.8), ~5,7 s, hết trước 118.6."
+    },
+    {
+      "id": "ch09_s15", "ch": "ch09", "at": "ch09_3:Im", "kind": "doc", "src": "D04",
+      "focus": {"at": "ch09_3:Wasser", "x": 0.5, "y": 0.62, "scale": 2.4},
+      "year": 2014,
+      "reason": "'flüssiges Wasser durch die Belüftung des Anzugs wanderte': mục 3.5.4 'Specific Testing of the EMU 3011 Water Separator' trang 62, máy đẩy vào tiêu đề mục đúng chữ 'Wasser'."
+    },
+    {
+      "id": "ch09_s16", "ch": "ch09", "at": "ch09_4", "kind": "clip", "src": "F02", "in": 119.0,
+      "year": 2013,
+      "reason": "'Der Begriff der Normalisierung war bei der NASA schon … bekannt': quản lý NASA ở họp báo (F02@118.6), ~5,3 s, hết trước 126.3; không hình Challenger/Columbia."
+    },
+    {
+      "id": "ch09_s17", "ch": "ch09", "at": "ch09_4:Diesmal", "kind": "still", "src": "I14", "motion": "auto",
+      "year": 2013,
+      "reason": "'ein Bericht über einen Mann, der überlebt hat': chân dung Parmitano trong EMU (JSC 2013), người được nói tới; không thẻ (đã có thẻ ở ch02)."
+    },
+    {
+      "id": "ch09_s18", "ch": "ch09", "at": "ch09_5", "kind": "doc", "src": "D02",
+      "focus": {"at": "ch09_5:Helm", "x": 0.5, "y": 0.45, "scale": 2.4},
+      "year": 2014,
+      "reason": "'Die sichtbarste Folge passt in jeden Helm': ảnh mũ EMU có nước sau EVA-23 (MIB Fig 1-1), tư liệu thật ngăn hai khối minh họa; đẩy vào mũ, chữ trang ra khỏi khung."
+    },
+    {
+      "id": "ch09_s19", "ch": "ch09", "at": "ch09_5:Ein", "kind": "illus", "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Không có ảnh thật hợp pháp của đệm HAP bên trong mũ EMU trong footage.yaml (đề nghị tu-lieu tìm ảnh ISS038 làm ref). Sa bàn mặt cắt mũ sau 2013: nền 9router + mũ EMU cắt dọc 9router bám D03/D02/I14; Remotion lo vòng đánh dấu, đường nước, nhãn. Đầu ma-nơ-canh xám không mặt. Dữ kiện F45.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {"img": "bg03", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.0, "h": 1.0, "depth": 0.3, "pan": 20},
+          {"img": "sub06", "role": "subject", "x": 0.5, "y": 0.5, "w": 0.70, "h": 0.71, "depth": 1.2, "pan": 30}
+        ],
+        "items": [
+          {"tag": "circle", "x": 799, "y": 540, "r": 72, "at": "ch09_5:Polster", "dur": 0.8, "color": "ice", "width": 3, "dashed": true, "grow": true},
+          {"tag": "text", "x": 690, "y": 430, "text": "HAP · Saugpolster", "size": 44, "font": "sans", "anchor": "end", "at": "ch09_5:HAP", "dur": 0.8, "color": "white"},
+          {"tag": "path", "d": "M960,640 C900,650 850,620 815,590", "at": "ch09_5:Wasser", "dur": 1.4, "color": "ice", "width": 3, "dashed": true, "grow": true},
+          {"tag": "circle", "x": 960, "y": 640, "r": 7, "at": "ch09_5:Wasser", "dur": 0.4, "color": "ice", "fill": "ice"}
+        ],
+        "camera": {"from": {"x": 0, "y": 0, "s": 1.0, "tilt": 0}, "to": {"x": 80, "y": 0, "s": 1.12, "tilt": 3}}
+      },
+      "reason": "ch09_5.s2 (~8,5 s): đệm sau gáy sáng lên đúng chữ 'Polster', nhãn ở 'HAP', đường nước bò về đệm ở 'Wasser'; camera dịch về gáy."
+    },
+    {
+      "id": "ch09_s20", "ch": "ch09", "at": "ch09_5:Dazu", "kind": "illus", "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Tiếp sa bàn mũ (cùng asset sub06): ống thở khẩn từ thân áo lên trước miệng và luồng khí khi mũ ngập; không có ảnh thật ống thở trong tư liệu đã khai. Dữ kiện F45.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {"img": "bg03", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.0, "h": 1.0, "depth": 0.3, "pan": 20},
+          {"img": "sub06", "role": "subject", "x": 0.5, "y": 0.5, "w": 0.70, "h": 0.71, "depth": 1.2, "pan": 30}
+        ],
+        "items": [
+          {"tag": "path", "d": "M1041,771 C1060,700 1090,640 1135,590", "at": "ch09_5:Schlauch", "dur": 1.4, "color": "ice", "width": 6, "grow": true},
+          {"tag": "text", "x": 1190, "y": 720, "text": "Schnorchel", "size": 44, "font": "sans", "anchor": "start", "at": "ch09_5:Schnorchel", "dur": 0.8, "color": "white"},
+          {"tag": "path", "d": "M820,430 C890,405 960,450 1030,420 S1150,400 1190,430", "at": "ch09_5:Läuft", "dur": 1.2, "color": "ice", "width": 2, "dashed": true, "grow": true},
+          {"tag": "path", "d": "M1027,886 L1041,771 M1120,606 L1135,590 L1152,608", "at": "ch09_5:Luft", "dur": 1.0, "color": "white", "width": 3}
+        ],
+        "camera": {"from": {"x": 80, "y": 0, "s": 1.12, "tilt": 3}, "to": {"x": -90, "y": -20, "s": 1.18, "tilt": -2}}
+      },
+      "reason": "ch09_5.s3-s4 (~11,7 s): ống thở vẽ dần ở 'Schlauch', nhãn ở 'Schnorchel', mực nước trong mũ ở 'Läuft der Helm voll', mũi tên khí từ thân áo lên miệng ở 'Luft'; camera chuyển từ gáy sang trước miệng."
+    },
+    {
+      "id": "ch09_s21", "ch": "ch09", "at": "ch09_5:Wie#2", "kind": "illus", "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Kết sa bàn mũ: so sánh ống thở lặn, khí không từ trên xuống mà từ thân áo (chỉ bằng mũi tên, không dấu X). Cùng asset sub06, góc camera rộng hơn. Dữ kiện F45.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {"img": "bg03", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.0, "h": 1.0, "depth": 0.3, "pan": 20},
+          {"img": "sub06", "role": "subject", "x": 0.5, "y": 0.5, "w": 0.70, "h": 0.71, "depth": 1.2, "pan": 30}
+        ],
+        "items": [
+          {"tag": "path", "d": "M1135,110 L1135,300 M1118,282 L1135,300 L1152,282", "at": "ch09_5:oben", "dur": 0.8, "color": "white", "width": 2, "dashed": true},
+          {"tag": "path", "d": "M1027,1000 C1035,880 1060,700 1135,590", "at": "ch09_5:Anzug", "dur": 1.4, "color": "ice", "width": 5, "grow": true},
+          {"tag": "path", "d": "M1118,610 L1135,590 L1154,606", "at": "ch09_5:Anzug+1.2", "dur": 0.4, "color": "ice", "width": 5}
+        ],
+        "camera": {"from": {"x": -90, "y": -20, "s": 1.18, "tilt": -2}, "to": {"x": 0, "y": 0, "s": 1.02, "tilt": 0}}
+      },
+      "reason": "ch09_5.s5 (~6,5 s): mũi tên nét đứt từ trên xuống ở 'oben' (đường khí không có), rồi đường khí liền từ thân áo lên miệng ở 'Anzug'; camera lùi ra toàn mũ. Khối minh họa liền s19-s21 ≈ 26,7 s."
+    },
+    {
+      "id": "ch09_s22", "ch": "ch09", "at": "ch09_5:Zur", "kind": "still", "src": "I09", "motion": "in",
+      "year": 2013,
+      "stand_in": "Ảnh kiểm tra bộ đồ EMU 3011 trong chốt gió Quest năm 2013, không phải phép kiểm đệm HAP; lời không chỉ vào hình như chính phép kiểm.",
+      "reason": "'Zur Routine gehört seitdem eine Kontrolle des Polsters' (~3,5 s): tư liệu thật cắt khối minh họa trước ch09_6; đứng thay đúng loại (kiểm tra bộ đồ trên ISS), không nhãn. Không phải đoạn nhắc Hansen."
+    },
+    {
+      "id": "ch09_s23", "ch": "ch09", "at": "ch09_6", "kind": "illus", "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Không có tư liệu EVA tháng 12/2013 trong footage.yaml (đề nghị tu-lieu: phim NASA EVA-24/25, PD). Sa bàn ISS năm 2013: nền quỹ đạo ngày 9router + mô hình ISS 9router bám ảnh thật I01; Remotion lo nhãn mốc, đánh dấu bơm, chấm sáng hai phi hành gia. Dữ kiện F45.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {"img": "bg04", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.0, "h": 1.0, "depth": 0.3, "pan": 25},
+          {"img": "sub07", "role": "subject", "x": 0.5, "y": 0.5, "w": 0.90, "h": 0.914, "depth": 1.1, "pan": 35}
+        ],
+        "items": [
+          {"tag": "text", "x": 160, "y": 160, "text": "Dezember 2013", "size": 56, "font": "sans", "anchor": "start", "at": "ch09_6:Dezember", "dur": 0.8, "color": "white"},
+          {"tag": "text", "x": 160, "y": 222, "text": "EVA-24 · EVA-25", "size": 40, "font": "sans", "anchor": "start", "at": "ch09_6:Dezember+0.6", "dur": 0.8, "color": "ice"}
+        ],
+        "camera": {"from": {"x": 0, "y": 0, "s": 1.0, "tilt": 0}, "to": {"x": -40, "y": 10, "s": 1.06, "tilt": 2}}
+      },
+      "reason": "ch09_6.s1 (~4,7 s): toàn cảnh trạm, nhãn mốc 'Dezember 2013' đúng chữ trong lời, dòng phụ EVA-24 · EVA-25 (F45); nhịp nhanh hơn ch09_5 (y_do)."
+    },
+    {
+      "id": "ch09_s24", "ch": "ch09", "at": "ch09_6:Rick", "kind": "illus", "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Tiếp sa bàn ISS (sub07): đánh dấu bơm của hệ làm mát amoniac ngoài trạm và hai chấm sáng phi hành gia ra sửa; không vẽ người. Dữ kiện F45.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {"img": "bg04", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.0, "h": 1.0, "depth": 0.3, "pan": 25},
+          {"img": "sub07", "role": "subject", "x": 0.5, "y": 0.5, "w": 0.90, "h": 0.914, "depth": 1.1, "pan": 35}
+        ],
+        "items": [
+          {"tag": "circle", "x": 1098, "y": 481, "r": 10, "at": "ch09_6:Pumpe", "dur": 0.4, "color": "ice", "fill": "ice"},
+          {"tag": "circle", "x": 1098, "y": 481, "r": 46, "at": "ch09_6:Pumpe+0.2", "dur": 0.8, "color": "ice", "width": 2, "dashed": true, "grow": true},
+          {"tag": "text", "x": 1098, "y": 405, "text": "Ammoniak-Pumpe", "size": 44, "font": "sans", "anchor": "middle", "at": "ch09_6:Pumpe+0.5", "dur": 0.8, "color": "white"},
+          {"tag": "circle", "x": 1052, "y": 528, "r": 7, "at": "ch09_6:Polster", "dur": 0.5, "color": "white", "fill": "white"},
+          {"tag": "circle", "x": 1146, "y": 532, "r": 7, "at": "ch09_6:Polster+0.3", "dur": 0.5, "color": "white", "fill": "white"}
+        ],
+        "camera": {"from": {"x": -40, "y": 10, "s": 1.06, "tilt": 2}, "to": {"x": -150, "y": 40, "s": 1.45, "tilt": 4}}
+      },
+      "reason": "ch09_6.s2-s3 (~9,9 s): camera đẩy vào vị trí bơm ở 'Pumpe', nhãn „Ammoniak-Pumpe“; hai chấm sáng (Mastracchio, Hopkins, không nhãn tên) hiện ở 'Polster und Schnorchel'. Khối minh họa ch09_6 ≈ 14,6 s."
+    },
+    {
+      "id": "ch09_s25", "ch": "ch09", "at": "ch09_7", "kind": "clip", "src": "F13", "in": 33.6,
+      "year": 2014,
+      "reason": "'Am 7. Oktober 2014': băng NASA EVA-27 thật (F13@29.0, đoạn cuối: mô-đun trạm, Trái Đất phía sau), ~2,3 s tới 'steigt', hết trước 36.1."
+    },
+    {
+      "id": "ch09_s26", "ch": "ch09", "at": "ch09_7:steigt", "kind": "clip", "src": "F13", "in": 25.6,
+      "year": 2014,
+      "reason": "'steigt … aus': cận cửa chốt gió và găng tay, rồi phi hành gia bên thân trạm (F13@21.8, khung 25-28), ~3,2 s, hết trước 29.0."
+    },
+    {
+      "id": "ch09_s27", "ch": "ch09", "at": "ch09_7:Alexander", "kind": "clip", "src": "F13", "in": 29.0,
+      "year": 2014,
+      "infocard": {"type": "person", "text": "Alexander Gerst · ESA-Astronaut, 38", "at": 0.2, "dur": 3.5},
+      "reason": "'Alexander Gerst, 38 Jahre alt, Mission Blue Dot': phi hành gia EVA-27 mặc đồ bên giàn trạm (F13@29.0), ~4,5 s, hết 33.5; thẻ nhân vật theo F51, F53 (sinh 03.05.1976 → 38 tuổi ngày 07.10.2014). Không I13."
+    },
+    {
+      "id": "ch09_s28", "ch": "ch09", "at": "ch09_7:Fünf", "kind": "clip", "src": "F13", "in": 15.9,
+      "year": 2014,
+      "reason": "'Fünf Jahre zuvor … in Köln … Zusammen mit Reid Wiseman': cận phi hành gia EVA-27 trên thân trạm (F13@14.5, sau vệt chuyển cảnh), ~5,4 s tới 'bleibt', hết trước 21.8; lời Köln chỉ ở tiếng đọc, không hình Parmitano."
+    },
+    {
+      "id": "ch09_s29", "ch": "ch09", "at": "ch09_7:bleibt", "kind": "clip", "src": "F13", "in": 22.0,
+      "year": 2014,
+      "reason": "'bleibt er sechs Stunden und 13 Minuten draußen': thân trạm trên nền chân trời Trái Đất, phi hành gia bên giàn (F13@21.8 đầu cảnh), ~3,4 s, hết trước 25.6 (không chồng ch09_s26)."
+    },
+    {
+      "id": "ch09_s30", "ch": "ch09", "at": "ch09_7:Er#2", "kind": "doc", "src": "D01",
+      "focus": {"at": "ch09_7:Juli", "x": 0.5, "y": 0.84, "scale": 3.0},
+      "year": 2014,
+      "reason": "'der erste ESA-Astronaut außen an der Station seit dem 16. Juli 2013': cận dòng 'Date of Mishap: July 16, 2013' trên bìa báo cáo, khác vùng ch09_s01/s04; không hình Parmitano trong đoạn Gerst."
+    },
+    {
+      "id": "ch09_s31", "ch": "ch09", "at": "ch09_7:Sein", "kind": "illus", "depth": true,
+      "year": 2014,
+      "illus_method": "c",
+      "illus_reason": "Gọi lại sa bàn mũ ch09_5 (sub06, góc camera khác) cho câu 'Sein Helm hat Polster und Schnorchel … Feuchtigkeit am Nacken geprüft': băng F13 thật đã dùng hết không lặp, không có cận mũ Gerst. Dữ kiện F45, F53.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {"img": "bg03", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.0, "h": 1.0, "depth": 0.3, "pan": 20},
+          {"img": "sub06", "role": "subject", "x": 0.5, "y": 0.5, "w": 0.70, "h": 0.71, "depth": 1.2, "pan": 30}
+        ],
+        "items": [
+          {"tag": "circle", "x": 799, "y": 540, "r": 64, "at": "ch09_7:Polster", "dur": 0.7, "color": "ice", "width": 3, "grow": true},
+          {"tag": "path", "d": "M1041,771 C1060,700 1090,640 1135,590", "at": "ch09_7:Schnorchel", "dur": 1.0, "color": "ice", "width": 5, "grow": true},
+          {"tag": "circle", "x": 790, "y": 610, "r": 30, "at": "ch09_7:Feuchtigkeit", "dur": 0.6, "color": "white", "width": 2, "dashed": true, "grow": true},
+          {"tag": "text", "x": 690, "y": 700, "text": "HAP-Check", "size": 44, "font": "sans", "anchor": "end", "at": "ch09_7:Nacken", "dur": 0.8, "color": "white"}
+        ],
+        "camera": {"from": {"x": 60, "y": 20, "s": 1.25, "tilt": -4}, "to": {"x": 110, "y": 30, "s": 1.35, "tilt": -2}}
+      },
+      "reason": "ch09_7.s5 (~7,8 s): đệm và ống thở sáng lên đúng chữ, vòng kiểm ẩm ở gáy đúng 'Feuchtigkeit … Nacken', nhãn „HAP-Check“ (F45); camera cận gáy, góc khác ch09_5. Khối minh họa đơn 7,8 s, trước D01, sau D02."
+    },
+    {
+      "id": "ch09_s32", "ch": "ch09", "at": "ch09_7:All", "kind": "doc", "src": "D02",
+      "focus": {"at": "ch09_7:Jahrgangskollegen", "x": 0.5, "y": 0.5, "scale": 2.2},
+      "year": 2014,
+      "reason": "'die Antwort auf das, was seinem Jahrgangskollegen passiert ist': ảnh mũ EMU đầy nước sau EVA-23 (MIB Fig 1-1), toàn hình rộng hơn ch09_s18; vật chứng, không mặt người, kết chương."
+    }
+  ],
+  "ai_assets": [
+    {
+      "id": "bg03",
+      "file": "media/img/bg03.png",
+      "kind": "illustration",
+      "role": "bg",
+      "size": "1920x1080",
+      "prompt": "Neutral background plate for a documentary technical cutaway illustration, 16:9. Deep slate-charcoal studio backdrop with a very soft radial falloff toward the centre (slightly lighter mid-grey behind the centre), faint fine engineering grid lines at very low opacity, subtle cold ice-blue (#9fc3d9 range) rim glow from the upper right. No objects, no helmet, no spacecraft, no text, no labels, no logos, no people. Matte documentary infographic look, fine film grain, low contrast so a cutaway model placed in the centre reads clearly.",
+      "refs": [],
+      "facts": "F45",
+      "year": 2013,
+      "origin": "ai",
+      "check": "nền chung chung, không vật thể; khác nền bg01/bg02 của tập (không trời sao, không Trái Đất)"
+    },
+    {
+      "id": "sub06",
+      "file": "media/img/sub06.png",
+      "kind": "illustration",
+      "role": "subject",
+      "size": "1792x1024, transparent background",
+      "prompt": "Documentary scale-model (sa-ban) cutaway illustration of the NASA EMU spacesuit helmet as configured after 2013, side view, facing RIGHT. Match the reference figures for the helmet and suit hardware: clear polycarbonate bubble helmet seated on the metal neck ring of the white hard upper torso; cut away along the centre line so the inside is visible. Inside: a featureless smooth grey mannequin head (NO face, no eyes, no mouth detail, no skin) wearing a brown-and-white communications cap. Two added parts, rendered clearly: (1) the Helmet Absorption Pad: a flat, quilted, off-white absorbent pad wrapping the lower back of the head and the nape, inside the bubble at about 38% from the left edge and 50% from the top; (2) the helmet breathing snorkel: a short flexible light-grey corrugated tube rising from the neck-ring area at the front-bottom (about 56% from left, 80% from top) up inside the bubble to just in front of where the mouth would be (about 63% from left, 56% from top). Lower part of the hard upper torso visible at the bottom, cropped. Composition: helmet centred, top of bubble at about 10% from the top. Lighting: soft studio light, cold ice-blue rim from the upper right. Style: clean semi-realistic 3D cutaway render, matte, muted palette (white, light grey, slate, ice-blue). Transparent background (PNG alpha), no text, no labels, no arrows, no logos, no water drawn.",
+      "refs": [
+        "media/raw/D03-NASA-MIB-2014-Fig3-1-EMU-Components.png",
+        "media/raw/D02-NASA-MIB-2014-Fig1-1-Water-In-Helmet.png",
+        "media/raw/I14-JSC2013-E-007948-Luca-Parmitano-Official-Portrait-in-EMU.jpg"
+      ],
+      "facts": "F45",
+      "year": 2013,
+      "origin": "ai",
+      "check": "vật có tên (mũ EMU + HAP + ống thở): soi 'đúng chi tiết' với D03 (hình dạng mũ, vòng cổ, thân áo cứng) và D02 (bọt mũ thật); HAP ở sau gáy, ống thở từ thân áo lên trước miệng đúng F45; đầu ma-nơ-canh không mặt; không nước; kiểm mép cắt check_cutout.py; khác mô hình mũ đã dùng ở chương trước (góc, ánh sáng, thêm 2 bộ phận)"
+    },
+    {
+      "id": "bg04",
+      "file": "media/img/bg04.png",
+      "kind": "illustration",
+      "role": "bg",
+      "size": "1920x1080",
+      "prompt": "Background plate for a documentary scale-model illustration, 16:9. View from low Earth orbit in daylight: the lower 45% of the frame is the curved day side of Earth, blue ocean with soft white cloud bands, muted and slightly desaturated; a thin bright blue atmosphere line along the limb; the upper part is near-black space without visible stars. No spacecraft, no station, no satellites, no text, no logos, no people. Muted palette (slate, desaturated blue, white, ice-blue), matte documentary infographic look, fine film grain, low contrast so a station model placed in the centre reads clearly.",
+      "refs": [],
+      "facts": "F45",
+      "year": 2013,
+      "origin": "ai",
+      "check": "nền chung chung (quỹ đạo ngày), không vật thể nhân tạo; khác bg02 (đêm)"
+    },
+    {
+      "id": "sub07",
+      "file": "media/img/sub07.png",
+      "kind": "illustration",
+      "role": "subject",
+      "size": "1792x1024, transparent background",
+      "prompt": "Documentary scale-model (sa-ban) illustration of the whole International Space Station as it looked in 2013, seen from slightly above and in front, wide. Match the reference photo for hull and truss details: a long grey lattice integrated truss running horizontally across the frame at about 44% from the top, with the large gold-brown solar array wings at both ends (partly cropped at the left and right edges) and white radiator panels; the cluster of white cylindrical pressurized modules below the centre of the truss. On the truss slightly right of the centre (about 58% from the left, 44% from the top) a compact boxy grey equipment module of the external cooling system, rendered with clear edges but no highlight. No astronauts, no people, no spacesuits, no visiting vehicles newer than 2013 (no Dragon 2, no Starliner, no Nauka), no text, no labels, no arrows, no logos. Lighting: bright orbital daylight from the upper left, soft shadows. Style: clean semi-realistic 3D model render, matte, muted palette (white, light grey, slate, gold-brown arrays). Transparent background (PNG alpha).",
+      "refs": [
+        "media/raw/I01-ISS036-E-020862-EVA-23-Spacewalk-July-16-2013.jpg"
+      ],
+      "facts": "F45",
+      "year": 2013,
+      "origin": "ai",
+      "check": "vật có tên (ISS 2013): soi 'đúng chi tiết' với I01 (vỏ, giàn, tấm tản nhiệt) và cấu hình trạm năm 2013 (không Nauka, không tàu sau 2013); không người; kiểm mép cắt; không đánh dấu S1 hay tên giàn trên hình (không có trong facts). D03 không dùng làm ref cho sub07 vì là sơ đồ bộ đồ, không phải trạm."
+    }
+  ]
+}

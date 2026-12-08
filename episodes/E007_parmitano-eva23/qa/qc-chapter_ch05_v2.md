@@ -1,0 +1,33 @@
+### Báo cáo kiểm nháp chương `ch05` ("Blindflug") — Tập E007
+- Đã xem toàn bộ `video.mp4` (720p, 1:52,7) và nghe toàn bộ `audio.mp3` (1:52,7). Không có tiếng gốc (`O-TON`), chú thích hay thẻ thông tin trong chương này.
+- Logo `R` góc phải trên có mặt liên tục suốt chương; tên chương `Blindflug` và thanh dòng thời gian `13:09 UTC · Dunkelheit → Quest-Schleuse` đúng quy chuẩn; giọng đọc Konrad tự nhiên, đúng tên và số theo `qa/lexicon_ok.md`.
+
+### Bảng lỗi chi tiết
+
+| Mốc | Mức (nặng/nhẹ) | Lỗi | Cách sửa |
+|---|---|---|---|
+| 00:01–00:02 | nhẹ | Chữ sa bàn `ISS im Erdschatten · 2013` hiện lên ở giữa dưới trong khi tên chương `Blindflug` vẫn còn trên màn hình, hơi rối bố cục đầu chương. | Lùi mốc hiện `ISS im Erdschatten · 2013` sau khi tên chương tắt hẳn (từ 00:03), hoặc bỏ vì thanh dòng thời gian đã ghi `13:09 UTC · Dunkelheit`. |
+| 00:09–00:13 | nhẹ | Thẻ trích blog ESA dùng khối chữ tiếng Anh lớn chiếm >75% khung hình kéo dài 5 giây (vượt giới hạn 15% / 2 giây với chữ tiếng nước ngoài), câu cuối còn bị cắt lửng giữa chừng (`At that moment, as I turn`). | Thu gọn trích đoạn (chỉ phóng 1–2 dòng ngắn khớp lời, cắt trọn câu hoặc có `…`), rút ngắn thời lượng hiển thị hoặc chuyển sang trích ngắn tiếng Đức/tư liệu phù hợp hơn. |
+| 00:23–00:31 | **nặng** | Sa bàn mũ phi hành gia sai vị trí so với chính chữ và lời: tiêu đề ghi `Wasser über Nase und Augen`, lời đọc „Das Wasser bedeckt meine Nase“, nhưng vòng tròn nét đứt xanh đánh dấu nước lại nằm trên **đỉnh đầu** (trên mũ vải đen), không ở mũi/mắt; hình cũng đứng tĩnh suốt 7 giây (00:25–00:31). | Chỉnh lại sa bàn: đặt vùng/hiệu ứng nước phủ trực tiếp lên mắt và mũi của mô hình đầu, thêm chuyển động lan nhẹ của nước theo lời kể. |
+| 00:32–00:41 | **nặng** | Hai clip tư liệu EVA liên tiếp (00:32–00:36 và 00:37–00:41) quay cảnh làm việc ngoài trời **nắng gắt ban ngày** (tay cắm cáp cạnh `OD3/C1-01`), trái ngược trực tiếp với bối cảnh trời tối đen sau khi Mặt Trời lặn (`13:09 UTC · Dunkelheit`) và lời đang tả mắt vô dụng, mũ đầy nước. | Đổi sang tư liệu EVA quay trong pha tối (night pass, ánh đèn mũ) hoặc sa bàn/góc nhìn tối phù hợp bối cảnh bóng tối Trái Đất. |
+| 00:42–00:48 | nhẹ | Sắc thái hình ngược với lời ở câu trích căng thẳng nhất chương („Luft in meine Lunge ziehe und nicht Flüssigkeit“): toàn cảnh phòng điều khiển (có logo `atv4`/`esa`) cho thấy nhân viên đi lại thư thái, đứng chống nạnh, vuốt tóc. | Đổi sang góc cận phòng điều khiển tập trung/nghiêm trọng hơn hoặc hình tối ngoài ISS/mũ ngập nước giữ mạch căng thẳng. |
+| 00:49–00:53 | **nặng** | Hình phản lại hoàn toàn lời ở câu hỏi trung tâm chương: lời đọc „Wie findet ein Mann zurück, der nichts sieht und kaum noch etwas hört?“, nhưng hình lại là ảnh Parmitano **cầm máy ảnh Nikon (`AF NIKKOR`) giơ trước kính mũ chụp selfie giữa trời nắng**. | Loại bỏ ảnh selfie; thay bằng tư liệu EVA trong bóng tối hoặc cảnh thân trạm ISS tối đen ăn khớp câu hỏi „không nhìn thấy gì“. |
+| 00:54–00:56 | nhẹ | Clip EVA ngoài trạm vẫn ở điều kiện ban ngày sáng rõ trong khi mạch chuyện đang trong bóng tối Trái Đất. | Thay bằng clip EVA pha tối (night pass) hoặc hạ sáng/chọn đoạn tối hơn để thống nhất ánh sáng chương. |
+| 00:57–00:59 | **nặng** | Hình sai vật so với lời: lời đọc „Neben seinem linken Ohr sitzt ein Sicherheitsventil“, nhưng hình là ảnh chụp **phần thân dưới và chân của 2 bộ đồ EVA rỗng** trong chốt gió (phần mũ bị cắt khỏi khung, chỉ thấy ống quần sọc đỏ, ủng và túi vải xanh). | Đổi sang ảnh cận mũ/bộ đồ EMU nhìn rõ vùng cổ–mũ–tai trái, hoặc dựng sa bàn chỉ rõ vị trí van an toàn cạnh tai trái. |
+| 01:00–01:04 | **nặng** | Hình sai hoàn cảnh và vật: lời đang tả phương án mở van xả áp bộ đồ ngoài chân không để thoát nước („kontrollierten Druckverlust Wasser aus dem Anzug lassen“), nhưng hình lại là video **bên trong khoang ISS sáng đèn** với phi hành gia mặc áo phông thường phục cạnh ống thông gió đỏ. | Đổi sang sa bàn minh họa nguyên lý xả van giảm áp trên bộ đồ hoặc tư liệu EVA ngoài trạm phù hợp ngữ cảnh. |
+| 01:05–01:09 | nhẹ | Clip EVA ngoài trạm vẫn quay giữa ban ngày và bị ám màu tím/hồng nặng do lóa sáng. | Đổi sang đoạn tư liệu EVA tối hơn, màu tự nhiên, không bị ám tím. |
+| 01:10–01:12 | nhẹ | Dùng ảnh Parmitano mặc bộ đồ đứng trong chốt gió Quest sáng đèn khi lời vẫn đang ở ngoài trạm trong bóng tối („Stattdessen hält er sich an das, was er fühlen kann“); đồng thời **chính bức ảnh này bị dùng lặp lại y nguyên ở 01:39–01:44** (chỉ cách 27 giây). | Thay cảnh 01:10–01:12 bằng cảnh cận găng tay/tay nắm ngoài trạm (hoặc dẫn thẳng vào sa bàn dây an toàn); chỉ giữ ảnh chốt gió ở 01:39–01:44. |
+| 01:45–01:46 | nhẹ | Nhạc nền không ngắt/hạ rõ trước cú rẽ `[RẼ]` („Doch der Helm muss noch eine ganze Weile auf seinem Kopf bleiben“), vẫn đánh đều qua điểm chuyển mạch. | Ngắt hoặc hạ mạnh nhạc nền ~1 giây ngay trước câu „Doch der Helm…“ để nhấn điểm rẽ cuối chương. |
+| 01:45–01:48 | nhẹ | Liên kết hình–lời yếu: lời nhấn mạnh „Doch der Helm muss noch eine ganze Weile auf seinem Kopf bleiben“ nhưng hình chỉ là cảnh quay cận bó dây/ống kim loại lộn xộn, không thấy mũ hay phi hành gia. | Đổi sang cảnh cận mũ đóng kín hoặc cửa chốt gió Quest đã đóng/vẫn ở trạng thái chân không. |
+
+*(Lưu ý phụ: đoạn 00:00–00:31 có ~31,5 giây liên tục là đồ họa/sa bàn nếu tính cả thẻ blog dựng lại ở 00:09–00:13, hơi sát ngưỡng 30 giây tối đa cho khối minh họa liền — nên cân nhắc chèn tư liệu thật pha tối hợp ngữ cảnh sớm hơn sau khi sửa các cảnh trên.)*
+
+### Chấm điểm (Thang 100 điểm — `docs/qc-checklist.md`, mục Chương)
+- **Hình khớp lời, đúng lúc:** 10/25 (nhiều cảnh then chốt trái ngược bối cảnh bóng tối hoặc sai hẳn hành động/vật được kể: sa bàn đỉnh đầu, EVA nắng gắt, selfie Nikon, chân bộ đồ, khoang áo phông).
+- **Âm thanh:** 18/20 (nhạc dưới giọng tốt, SFX tiết chế, nhịp nghỉ 00:48 ổn; chỉ thiếu điểm ngắt/hạ nhạc trước `[RẼ]` lúc 01:45).
+- **Chữ trên hình:** 11/15 (tên chương, thanh dòng thời gian đúng luật, sạch nhãn cấm; trừ điểm khối chữ tiếng Anh lớn bị cắt lửng ở 00:09–00:13, dòng `ISS im Erdschatten · 2013` hiện chồng lúc tên chương ở 00:01–00:02 và tiêu đề sa bàn mâu thuẫn vị trí hình ở 00:24–00:31).
+- **Chuyển động, điểm cắt, không rác tư liệu:** 10/15 (không cảnh <1 s, không khung đen, đủ logo R; trừ điểm lặp ảnh tĩnh ở 01:10 và 01:39, sa bàn mũ đứng yên 7 s, clip ám tím 01:05–01:09).
+- **Đúng thời đại, đúng vật:** 9/15 (đúng thời đại 2013/Expedition 36, nhưng chọn sai vật thể/tình huống nhiều lần: máy ảnh selfie, thân dưới bộ đồ, phi hành gia mặc áo phông trong khoang).
+- **Giọng đọc đúng:** 10/10 (phát âm tự nhiên, đúng tên riêng/số liệu theo `qa/lexicon_ok.md`, không vấp/nuốt chữ).
+
+KẾT LUẬN: KHÔNG ĐẠT; ĐIỂM: 68; LỖI NẶNG: 5

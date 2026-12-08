@@ -1,0 +1,19 @@
+# Ứng viên hình mở: cảnh mở là hình ấn tượng nhất, có tính hook nhất; chuyển cảnh đầu trong giây 5-8 (Sếp chốt 2026-12-06). Opus lập ở bước kịch bản (B3), 8-12 ứng viên:
+# cảnh danh mục có điểm "dep" cao, ảnh tĩnh, hoặc khung minh họa. GPT 6.2 sol xếp hạng: gpt_review.py hook <mã> → qa/hook_rank.json.
+# Tiêu chí: nét, bố cục mạnh, sức gợi đúng chuyện, không chữ phim gốc, không cảnh tử nạn (luật cứng 5).
+# E007 (Opus, phiên bang-phu 2026-12-08): cả 10 ứng viên là băng thật EVA-23 ngày 16.07.2013 (F01, NASA TV, Public Domain), không chữ đài,
+# không khung nhiễu (mốc chọn né các đoạn "nhiễu/xé hình" trong qa/shots.md). Chỉ lấy F01 vì lời đoạn mở (ch00_1) ghi "16. Juli 2013":
+# F03 là EVA-22 (09.07.), F04 dính thẻ chữ chương trình, F05 là phim hồ sơ tổ bay (cảnh ngoài trạm ở đó là người khác) → không đưa vào hook.
+# Ảnh I01-I04, D02 chưa đưa vì footage.yaml ghi đường dẫn ảnh thiếu "media/raw/" (do_hook sẽ không chụp được khung); sửa đường dẫn rồi mới thêm.
+# Ô ch00_1 của coverage.md đã ghi F01 nên hạng 1 nào cũng khớp kiểm máy (v3.hook_top = 1).
+candidates:
+  - {id: h01, src: F01, in: 263.8, dur: 6.5, note: "Cận găng tay Parmitano lướt trên vỏ trắng của trạm ngoài không gian, nét, tối giản, không chữ (đẹp 8)"}
+  - {id: h02, src: F01, in: 27.7, dur: 5.5, note: "Phi hành gia bộ đồ trắng trườn dọc thân trạm, thấy rõ dáng người giữa khoảng không (đẹp 8)"}
+  - {id: h03, src: F01, in: 301.7, dur: 6.2, note: "Găng tay và cánh tay bộ đồ trắng bám thân trạm, chuyển động rõ (đẹp 8)"}
+  - {id: h04, src: F01, in: 277.7, dur: 6.8, note: "Phi hành gia áp sát vỏ mô-đun, khung rộng hơn, cảm giác treo ngoài trạm (đẹp 7)"}
+  - {id: h05, src: F01, in: 295.4, dur: 6.2, note: "Thân trạm, cánh tay bộ đồ trắng đi vào khung từ góc dưới phải (đẹp 7)"}
+  - {id: h06, src: F01, in: 270.8, dur: 6.5, note: "Bàn tay găng thao tác dọc bề mặt thân trạm (đẹp 7; có sọc nhẹ giữa cảnh, chọn nửa đầu)"}
+  - {id: h07, src: F01, in: 56.3, dur: 7.5, note: "Phi hành gia làm việc sát cửa khoang, gợi lối về chốt gió (đẹp 6)"}
+  - {id: h08, src: F01, in: 48.4, dur: 7.5, note: "Phi hành gia bộ đồ trắng cạnh vách kim loại, máy chuyển động (đẹp 6)"}
+  - {id: h09, src: F01, in: 132.7, dur: 7.0, note: "Camera mũ cận mũ, bộ đồ và dây cáp, khung chật, gợi cảm giác ngột ngạt trong mũ (đẹp 5)"}
+  - {id: h10, src: F01, in: 0.5, dur: 6.5, note: "Trạm trong ánh đỏ hồng tối của đêm quỹ đạo, gợi bóng Trái Đất sắp tới (đẹp 3, tối, khung gần đứng)"}

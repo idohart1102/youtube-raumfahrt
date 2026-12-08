@@ -1,0 +1,90 @@
+{
+ "rank": [
+  "h01",
+  "h04",
+  "h02",
+  "h03",
+  "h06",
+  "h05",
+  "h07",
+  "h08",
+  "h09",
+  "h10"
+ ],
+ "note": "h01 đứng hạng 1 nhờ hình ảnh sắc nét, sạch chữ và lỗi khung, cùng bố cục đường chéo tối giản tương phản mạnh giữa bàn tay găng, vỏ trạm trắng, cánh pin mặt trời và khoảng không đen thẳm, lập tức kéo người xem vào chuyến đi bộ ngoài không gian.",
+ "candidates": [
+  {
+   "id": "h01",
+   "src": "F01",
+   "in": 263.8,
+   "dur": 6.5,
+   "note": "Cận găng tay Parmitano lướt trên vỏ trắng của trạm ngoài không gian, nét, tối giản, không chữ (đẹp 8)"
+  },
+  {
+   "id": "h02",
+   "src": "F01",
+   "in": 27.7,
+   "dur": 5.5,
+   "note": "Phi hành gia bộ đồ trắng trườn dọc thân trạm, thấy rõ dáng người giữa khoảng không (đẹp 8)"
+  },
+  {
+   "id": "h03",
+   "src": "F01",
+   "in": 301.7,
+   "dur": 6.2,
+   "note": "Găng tay và cánh tay bộ đồ trắng bám thân trạm, chuyển động rõ (đẹp 8)"
+  },
+  {
+   "id": "h04",
+   "src": "F01",
+   "in": 277.7,
+   "dur": 6.8,
+   "note": "Phi hành gia áp sát vỏ mô-đun, khung rộng hơn, cảm giác treo ngoài trạm (đẹp 7)"
+  },
+  {
+   "id": "h05",
+   "src": "F01",
+   "in": 295.4,
+   "dur": 6.2,
+   "note": "Thân trạm, cánh tay bộ đồ trắng đi vào khung từ góc dưới phải (đẹp 7)"
+  },
+  {
+   "id": "h06",
+   "src": "F01",
+   "in": 270.8,
+   "dur": 6.5,
+   "note": "Bàn tay găng thao tác dọc bề mặt thân trạm (đẹp 7; có sọc nhẹ giữa cảnh, chọn nửa đầu)"
+  },
+  {
+   "id": "h07",
+   "src": "F01",
+   "in": 56.3,
+   "dur": 7.5,
+   "note": "Phi hành gia làm việc sát cửa khoang, gợi lối về chốt gió (đẹp 6)"
+  },
+  {
+   "id": "h08",
+   "src": "F01",
+   "in": 48.4,
+   "dur": 7.5,
+   "note": "Phi hành gia bộ đồ trắng cạnh vách kim loại, máy chuyển động (đẹp 6)"
+  },
+  {
+   "id": "h09",
+   "src": "F01",
+   "in": 132.7,
+   "dur": 7.0,
+   "note": "Camera mũ cận mũ, bộ đồ và dây cáp, khung chật, gợi cảm giác ngột ngạt trong mũ (đẹp 5)"
+  },
+  {
+   "id": "h10",
+   "src": "F01",
+   "in": 0.5,
+   "dur": 6.5,
+   "note": "Trạm trong ánh đỏ hồng tối của đêm quỹ đạo, gợi bóng Trái Đất sắp tới (đẹp 3, tối, khung gần đứng)"
+  }
+ ],
+ "by": "gemini-4-neon-high (ngoại lệ Sếp duyệt E007)",
+ "ts": "2026-12-08T12:12:20",
+ "sheet_sha": "ed09ff1f80b4"
+}

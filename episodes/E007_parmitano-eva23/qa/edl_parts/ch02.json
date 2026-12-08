@@ -1,0 +1,262 @@
+{
+  "chapter": "ch02",
+  "chapter_bar": {"left": "Mai 2013", "right": "9. Juli 2013"},
+  "scenes": [
+    {
+      "id": "c02_01", "ch": "ch02", "at": "ch02_1", "kind": "clip", "src": "F09", "in": 24.0, "year": 2013,
+      "note": "Mở chương: phỏng vấn Parmitano 2013 (áo ESA), cảnh 23.8-31.7 sạch, ~4.6 s dưới tên chương; không thẻ (tên chương 3.2 s)."
+    },
+    {
+      "id": "c02_02", "ch": "ch02", "at": "ch02_1:Er", "kind": "clip", "src": "F05", "in": 151.5,
+      "note": "\"Er stammt aus Paternò\": ảnh tuổi nhỏ trong phim hồ sơ (bé trong phao bơi), ~3.4 s, trong cảnh 151.2-159.0; ảnh viền đen là khuôn ảnh gốc của phim."
+    },
+    {
+      "id": "c02_03", "ch": "ch02", "at": "ch02_1:Testpilot", "kind": "clip", "src": "F05", "in": 212.5,
+      "note": "Cắt đúng từ \"Testpilot\": ảnh Parmitano quân phục Không quân Ý (khung B3), vào sau đoạn chồng hình 210-212, ~2 s, hết trước 215.0."
+    },
+    {
+      "id": "c02_04", "ch": "ch02", "at": "ch02_1:Im", "kind": "clip", "src": "F09", "in": 20.15, "year": 2013,
+      "note": "\"Im Mai 2009 wählt ihn die ESA\": phỏng vấn, cảnh 20.0-23.8 vào sau mối nối, ~3.1 s (tới 'ESA')."
+    },
+    {
+      "id": "c02_05", "ch": "ch02", "at": "ch02_1:ESA", "kind": "still", "src": "I14", "motion": "auto", "anchor": {"x": 0.49, "y": 0.2}, "year": 2013,
+      "infocard": {"type": "person", "text": "Luca Parmitano · ESA-Astronaut, 36", "at": 0.4, "dur": 3.5},
+      "note": "Chân dung chính thức trong EMU, cờ ESA + cờ Ý; thẻ nhân vật lúc lời nói 'ESA ... Astronauten' (F01), cách tên chương >10 s; giữ mặt ở khung trên."
+    },
+    {
+      "id": "c02_06", "ch": "ch02", "at": "ch02_2", "kind": "illus", "depth": true,
+      "illus_method": "c",
+      "illus_reason": "Câu kể nơi cụ thể (EAC Köln-Porz trên khu DLR) và lớp ESA 2009 (F50, F51); không có video/ảnh thật hợp pháp của EAC hay lớp 2009 trong tư liệu tập. Cách c: nền bản đồ 9router + khối nhà EAC (ưu tiên ảnh thật ESA cắt nền, không có thì 9router kèm ref), Remotion lo camera, ô lớp và nhãn; không ảnh mặt người.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {"img": "e007_ch02_koeln_bg", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.08},
+          {"img": "e007_ch02_eac_bau", "role": "subject", "x": 0.62, "y": 0.52, "w": 0.3}
+        ],
+        "camera": {"from": {"s": 1.0}, "to": {"s": 1.14}},
+        "items": [
+          {"tag": "text", "text": "Köln-Porz", "at": "ch02_2+0.5", "x": 120, "y": 150, "size": 56, "anchor": "start", "font": "sans"},
+          {"tag": "text", "text": "EAC", "at": "ch02_2:Astronautenzentrum", "x": 1190, "y": 320, "size": 48, "anchor": "middle", "font": "mono"},
+          {"tag": "text", "text": "Jahrgang 2009", "at": "ch02_2:Sechs", "x": 120, "y": 700, "size": 40, "anchor": "start", "font": "mono"},
+          {"tag": "rect", "at": "ch02_2:Sechs", "x": 120, "y": 730, "w": 105, "h": 140, "width": 2, "fill": "rgba(255,255,255,0.10)"},
+          {"tag": "rect", "at": "ch02_2:Sechs+0.15", "x": 245, "y": 730, "w": 105, "h": 140, "width": 2, "fill": "rgba(255,255,255,0.10)"},
+          {"tag": "rect", "at": "ch02_2:Sechs+0.3", "x": 370, "y": 730, "w": 105, "h": 140, "width": 2, "fill": "rgba(255,255,255,0.10)"},
+          {"tag": "rect", "at": "ch02_2:Sechs+0.45", "x": 495, "y": 730, "w": 105, "h": 140, "width": 2, "fill": "rgba(255,255,255,0.10)"},
+          {"tag": "rect", "at": "ch02_2:Sechs+0.6", "x": 620, "y": 730, "w": 105, "h": 140, "width": 2, "fill": "rgba(255,255,255,0.10)"},
+          {"tag": "rect", "at": "ch02_2:Sechs+0.75", "x": 745, "y": 730, "w": 105, "h": 140, "width": 2, "fill": "rgba(255,255,255,0.10)"},
+          {"tag": "rect", "at": "ch02_2:Einer", "x": 495, "y": 730, "w": 105, "h": 140, "width": 5, "color": "#F5C04A"},
+          {"tag": "text", "text": "Alexander Gerst", "at": "ch02_2:Einer+0.4", "x": 547, "y": 920, "size": 40, "anchor": "middle", "font": "sans"}
+        ]
+      },
+      "note": "4 nhãn / 6 chữ. 6 ô trống = 6 người lớp 2009, ô thứ 4 sáng lên ở 'Einer von ihnen ist Alexander Gerst'. Khối minh họa 1 = c02_06 + c02_07 ≈ 27.2 s (≤ 30)."
+    },
+    {
+      "id": "c02_07", "ch": "ch02", "at": "ch02_3", "kind": "illus", "depth": true,
+      "illus_method": "c",
+      "illus_reason": "Bể NBF ở EAC Köln (F50: sâu 10 m, 3,7 triệu lít; Hervé Stevenin trưởng huấn luyện EVA ESA): không có tư liệu thật hợp pháp của bể NBF trong tập. Cách c: mặt cắt bể 9router + mô hình mô-đun chìm, Remotion vẽ thước sâu, nhãn; không vẽ người.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {"img": "e007_ch02_nbf_bg", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.0},
+          {"img": "e007_ch02_nbf_mockup", "role": "subject", "x": 0.58, "y": 0.62, "w": 0.45}
+        ],
+        "camera": {"from": {"s": 1.06}, "to": {"s": 1.0}},
+        "items": [
+          {"tag": "line", "at": "ch02_3:Becken", "x1": 260, "y1": 250, "x2": 260, "y2": 930, "width": 3, "grow": true},
+          {"tag": "text", "text": "10 m", "at": "ch02_3:Becken+0.6", "x": 290, "y": 600, "size": 52, "anchor": "start", "font": "mono"},
+          {"tag": "text", "text": "3,7 Mio. Liter", "at": "ch02_3:Wasser", "x": 1760, "y": 160, "size": 44, "anchor": "end", "font": "mono"},
+          {"tag": "text", "text": "Hervé Stevenin", "at": "ch02_3:Hervé", "x": 1760, "y": 980, "size": 42, "anchor": "end", "font": "sans"}
+        ]
+      },
+      "note": "3 nhãn / 7 chữ, số từ F50. Kéo máy lùi nhẹ để lộ cả mặt cắt bể."
+    },
+    {
+      "id": "c02_08", "ch": "ch02", "at": "ch02_3:Später", "kind": "clip", "src": "F09", "in": 31.75, "year": 2013,
+      "note": "Ngắt khối minh họa bằng tư liệu thật (Parmitano, phỏng vấn 2013) ở 'Später trainiert Parmitano', ~2.3 s tới 'Tauchbecken', trong cảnh 31.7-35.0."
+    },
+    {
+      "id": "c02_09", "ch": "ch02", "at": "ch02_3:Tauchbecken", "kind": "illus", "depth": true,
+      "illus_method": "c",
+      "illus_reason": "Bể NBL Houston (F50) và việc học 'Abschnitt für Abschnitt' lớp vỏ trạm: không có video NBL hợp pháp trong danh sách tư liệu chương này. Cách c: nền bể lớn 9router + mô hình trạm chìm (cả hai lớp role bg để khung đoạn vẽ đè lên), Remotion đánh dấu từng đoạn.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {"img": "e007_ch02_nbl_bg", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.0},
+          {"img": "e007_ch02_nbl_iss_mockup", "role": "bg", "x": 0.55, "y": 0.58, "w": 0.8}
+        ],
+        "camera": {"from": {"s": 1.0}, "to": {"s": 1.1}},
+        "items": [
+          {"tag": "text", "text": "NBL Houston", "at": "ch02_3:Houston", "x": 140, "y": 140, "size": 52, "anchor": "start", "font": "sans"},
+          {"tag": "rect", "at": "ch02_3:Abschnitt", "x": 560, "y": 470, "w": 300, "h": 180, "width": 3, "dashed": true, "color": "#F5C04A"},
+          {"tag": "rect", "at": "ch02_3:Abschnitt#2", "x": 900, "y": 470, "w": 300, "h": 180, "width": 3, "dashed": true, "color": "#F5C04A"},
+          {"tag": "rect", "at": "ch02_3:kennen", "x": 1240, "y": 470, "w": 300, "h": 180, "width": 3, "dashed": true, "color": "#F5C04A"}
+        ]
+      },
+      "note": "1 nhãn / 2 chữ. Khối minh họa 2 = c02_09 + c02_10 ≈ 18.3 s (≤ 30)."
+    },
+    {
+      "id": "c02_10", "ch": "ch02", "at": "ch02_3:Jeder", "kind": "illus",
+      "illus_method": "c",
+      "illus_reason": "Tay vịn và đường về chốt gió (cài thị giác cho ch05: cùng màu #F5C04A, cùng nét đứt, cùng vòng tròn tay vịn) và câu 'in den Händen'; ý niệm huấn luyện, không có tư liệu thật tương ứng. Cách c: vỏ mô-đun dưới nước + găng EMU 9router (kèm ref), Remotion vẽ đường đi; không người, không mặt.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {"img": "e007_ch02_nbl_hull_bg", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.0},
+          {"img": "e007_ch02_emu_glove", "role": "subject", "x": 0.8, "y": 0.78, "w": 0.32}
+        ],
+        "camera": {"from": {"s": 1.0}, "to": {"s": 1.16}},
+        "items": [
+          {"tag": "circle", "at": "ch02_3:Jeder", "x": 1050, "y": 560, "r": 16, "width": 3, "color": "#F5C04A"},
+          {"tag": "circle", "at": "ch02_3:Jeder+0.4", "x": 820, "y": 470, "r": 16, "width": 3, "color": "#F5C04A"},
+          {"tag": "circle", "at": "ch02_3:Jeder+0.8", "x": 600, "y": 400, "r": 16, "width": 3, "color": "#F5C04A"},
+          {"tag": "path", "at": "ch02_3:Route", "dur": 2.4, "d": "M1050,560 L820,470 L600,400 L400,340", "width": 4, "dashed": true, "grow": true, "color": "#F5C04A"},
+          {"tag": "text", "text": "Schleuse", "at": "ch02_3:Schleuse", "x": 400, "y": 270, "size": 44, "anchor": "middle", "font": "sans"}
+        ]
+      },
+      "note": "1 nhãn / 1 chữ. Máy đẩy về găng ở cuối ('in den Händen')."
+    },
+    {
+      "id": "c02_11", "ch": "ch02", "at": "ch02_4", "kind": "clip", "src": "F11", "in": 47.0, "year": 2013,
+      "note": "Sojus TMA-09M trong xưởng lắp ráp Baikonur (05/2013, F02): cẩu treo trên thân tên lửa, ~5.2 s tới 'von', trong cảnh 46.8-54.0."
+    },
+    {
+      "id": "c02_12", "ch": "ch02", "at": "ch02_4:von", "kind": "clip", "src": "F11", "in": 40.3, "year": 2013,
+      "note": "'von Baikonur zur ISS': cận cảnh kỹ sư siết bu-lông khớp nối, ~2.3 s, trong cảnh 40.0-46.8 (chữ trên áo là logo đồng phục, không phải chữ đài)."
+    },
+    {
+      "id": "c02_13", "ch": "ch02", "at": "ch02_4:Seine", "kind": "clip", "src": "F11", "in": 124.8, "year": 2013,
+      "note": "'Seine Mission heißt Volare': phần đầu tên lửa hạ xuống giá xanh, ~4.3 s, trong cảnh 124.5-131.4."
+    },
+    {
+      "id": "c02_14", "ch": "ch02", "at": "ch02_4:Ein", "kind": "still", "src": "I13", "motion": "auto", "anchor": {"x": 0.22, "y": 0.3}, "year": 2013,
+      "stand_in": "Ảnh Parmitano trong Cupola ISS 2013, không phải phòng thí nghiệm Columbus; lời nói thí nghiệm của anh chạy ở Columbus, không chỉ vào hình là Columbus. Không nhãn.",
+      "note": "~4.8 s tới 'Gesteuert'; giữ đầu người ở mép trái trên."
+    },
+    {
+      "id": "c02_15", "ch": "ch02", "at": "ch02_4:Gesteuert", "kind": "illus",
+      "illus_method": "c",
+      "illus_reason": "Câu khẳng định nơi cụ thể: Col-CC của DLR ở Oberpfaffenhofen gần München điều khiển Columbus (F52); trong tư liệu chương không có hình Col-CC hợp pháp, hình xưởng Baikonur hay Cupola sẽ sai nơi (luật cứng 1, H.4 mục 8). Cách c: bản đồ nổi Bayern 9router, Remotion cắm điểm và vẽ đường lên ISS. Khối 7.7 s.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {"img": "e007_ch02_bayern_bg", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.06}
+        ],
+        "camera": {"from": {"s": 1.0}, "to": {"s": 1.12}},
+        "items": [
+          {"tag": "circle", "at": "ch02_4:Modul", "x": 1720, "y": 150, "r": 14, "fill": "#FFFFFF"},
+          {"tag": "text", "text": "Columbus", "at": "ch02_4:Modul", "x": 1690, "y": 160, "size": 44, "anchor": "end", "font": "sans"},
+          {"tag": "path", "at": "ch02_4:Bayern", "dur": 1.6, "d": "M960,640 Q1300,180 1720,150", "width": 3, "dashed": true, "grow": true, "color": "#F5C04A"},
+          {"tag": "circle", "at": "ch02_4:Oberpfaffenhofen", "x": 960, "y": 640, "r": 12, "fill": "#F5C04A"},
+          {"tag": "text", "text": "Oberpfaffenhofen", "at": "ch02_4:Oberpfaffenhofen", "x": 930, "y": 700, "size": 44, "anchor": "end", "font": "sans"},
+          {"tag": "circle", "at": "ch02_4:München", "x": 1030, "y": 605, "r": 8, "fill": "#FFFFFF"},
+          {"tag": "text", "text": "München", "at": "ch02_4:München", "x": 1055, "y": 600, "size": 40, "anchor": "start", "font": "sans"}
+        ]
+      },
+      "note": "3 nhãn / 3 chữ."
+    },
+    {
+      "id": "c02_16", "ch": "ch02", "at": "ch02_5", "kind": "still", "src": "I15", "motion": "auto", "anchor": {"x": 0.42, "y": 0.28}, "year": 2013,
+      "infocard": {"type": "person", "text": "Chris Cassidy · NASA-Astronaut, 43", "at": 0.5, "dur": 3.5},
+      "note": "Chân dung chính thức Cassidy 2013, thẻ nhân vật (F05: 43 tuổi), cách thẻ Parmitano ~79 s; ~5.6 s."
+    },
+    {
+      "id": "c02_17", "ch": "ch02", "at": "ch02_5:Ein", "kind": "still", "src": "I06", "motion": "auto", "anchor": {"x": 0.4, "y": 0.35}, "year": 2013,
+      "note": "Cassidy EVA-22 (09.07.2013), bộ đồ sọc đỏ thấy rõ ở chân: phủ 'früherer Navy SEAL ... Außeneinsätze' và 'Anzug mit den roten Streifen' (F04), ~7.3 s."
+    },
+    {
+      "id": "c02_18", "ch": "ch02", "at": "ch02_5:Parmitano", "kind": "still", "src": "I05", "motion": "auto", "anchor": {"x": 0.55, "y": 0.35}, "year": 2013,
+      "note": "Cắt đúng 'Parmitano den weißen ohne Streifen': Parmitano EVA-22 bộ trắng, giữ tới hết 'ersten Schritt ins Freie' (~7 s)."
+    },
+    {
+      "id": "c02_19", "ch": "ch02", "at": "ch02_6", "kind": "clip", "src": "F03", "in": 50.5, "year": 2013,
+      "infocard": {"type": "time", "text": "9. Juli 2013 · 12:02 UTC · EVA-22", "at": 1.0, "dur": 3.5},
+      "note": "Băng NASA EVA-22: phi hành gia trên tay robot ngoài trạm, ~7 s trong cảnh 50.4-58.0 (bỏ cảnh 50.0-50.4 ám tím). Thẻ mốc thêm giờ + tên EVA (F10), cách thẻ Cassidy ~20 s."
+    },
+    {
+      "id": "c02_20", "ch": "ch02", "at": "ch02_6:Luca", "kind": "clip", "src": "F03", "in": 58.6, "year": 2013,
+      "note": "'erste Italiener ... Es läuft gut': đôi găng làm việc với thiết bị ngoài trạm (EVA-22), ~6.3 s tới 64.9, trước khung cháy hồng 65+."
+    },
+    {
+      "id": "c02_21", "ch": "ch02", "at": "ch02_6:Nur", "kind": "still", "src": "I07", "motion": "auto", "anchor": {"x": 0.5, "y": 0.35}, "year": 2013,
+      "stand_in": "Ảnh tự chụp EVA-22 ngoài trạm (09.07.2013), không phải trong chốt gió; cùng mũ, cùng ngày. Lời không chỉ vào hình là cảnh trong chốt gió. Không nhãn.",
+      "note": "Đẩy chậm vào kính mũ khi lời nói 'Helm ... Kopf nass', ~7.2 s."
+    },
+    {
+      "id": "c02_22", "ch": "ch02", "at": "ch02_7", "kind": "clip", "src": "F01", "in": 56.35, "year": 2013,
+      "note": "Băng EVA-23 (16.07.2013): Parmitano (cờ Ý trên tay áo) ra cửa chốt gió; từ 'Sieben Tage später ... denselben Anzug' rơi giữa cảnh, ~7.3 s tới 63.65, trong cảnh 56.3-64.0 (bỏ 56.0-56.3)."
+    },
+    {
+      "id": "c02_23", "ch": "ch02", "at": "ch02_7:Anzug$", "kind": "still", "src": "I01", "motion": "auto", "anchor": {"x": 0.58, "y": 0.48}, "year": 2013,
+      "note": "'Seriennummer 3011': Parmitano trong EMU 3011 ở EVA-23 (16.07.2013), đẩy chậm vào bộ đồ, kết chương ~2.7 s; không thẻ tàu (sát tên chương ch03)."
+    }
+  ],
+  "ai_assets": [
+    {
+      "id": "e007_ch02_koeln_bg", "scene": "c02_06", "role": "bg", "transparent": false, "named": false,
+      "model": "cx/gpt-image-2.6-sunburst",
+      "prompt": "Stylized top-down relief map of Cologne, Germany at dusk as a matte tabletop diorama: the Rhine bend through the city, the south-eastern district Porz with a large flat research campus next to Cologne/Bonn airport, fields and forest to the east. Muted warm tones, soft raking light, subtle depth. No text, no labels, no logos, no people. 16:9, 3840x2160.",
+      "refs": ["OpenStreetMap Köln-Porz / DLR-Gelände Linder Höhe (chỉ bố cục sông, sân bay, khu campus)"],
+      "facts": ["F50"]
+    },
+    {
+      "id": "e007_ch02_eac_bau", "scene": "c02_06", "role": "subject", "transparent": true, "named": true,
+      "model": "cx/gpt-image-2.6-sunburst",
+      "prompt": "Isometric diorama model of the European Astronaut Centre (EAC) building in Cologne: low modern research hall with the training-hall volume, matching the reference photo's roof line, façade and colours. White architectural-model look, soft shadows, transparent background, no text, no people.",
+      "refs": ["Ảnh thật tòa nhà EAC Köln (ESA, CC BY-SA 3.0 IGO) — người chạy máy tìm; ưu tiên cắt nền ảnh thật (cách b, ghi 'bearbeitet') thay vì tạo 9router"],
+      "review": "soi 'đúng chi tiết' với ảnh ref trước khi dùng (check_cutout.py lib-add --named --refs --review-ok)",
+      "facts": ["F50", "F51"]
+    },
+    {
+      "id": "e007_ch02_nbf_bg", "scene": "c02_07", "role": "bg", "transparent": false, "named": false,
+      "model": "cx/gpt-image-2.6-sunburst",
+      "prompt": "Cutaway cross-section of a deep indoor astronaut training pool about 10 metres deep: the near wall cut away to show the full water column, blue water with light rays from the surface, pool hall roof and walkway above the waterline, tiled pool floor. Clean technical-illustration realism, no people, no text, no logos. 16:9, 3840x2160.",
+      "refs": ["Ảnh ESA bể NBF ở EAC Köln (chỉ tham chiếu hình dạng bể)"],
+      "facts": ["F50"]
+    },
+    {
+      "id": "e007_ch02_nbf_mockup", "scene": "c02_07", "role": "subject", "transparent": true, "named": false,
+      "model": "cx/gpt-image-2.6-sunburst",
+      "prompt": "Side view of a generic white space-station module training mock-up submerged under water, cylindrical with yellow handrails along the hull and a round hatch at one end, slight underwater blue tint, transparent background, no people, no text.",
+      "refs": ["Ảnh mô hình mô-đun trong bể NBF (ESA) hoặc mô-đun ISS NASA (tham chiếu tay vịn vàng, cửa tròn)"],
+      "facts": ["F50"]
+    },
+    {
+      "id": "e007_ch02_nbl_bg", "scene": "c02_09", "role": "bg", "transparent": false, "named": true,
+      "model": "cx/gpt-image-2.6-sunburst",
+      "prompt": "Very large indoor neutral-buoyancy pool seen underwater, wide angle: deep blue water, long rows of ceiling lights reflected on the surface, distant pool walls fading in haze, empty space in the centre for a mock-up. No people, no divers, no text. 16:9, 3840x2160.",
+      "refs": ["Ảnh NASA Neutral Buoyancy Laboratory, JSC Houston (phạm vi công cộng NASA)"],
+      "review": "soi 'đúng chi tiết' (hình dạng bể lớn, ánh đèn) với ảnh ref",
+      "facts": ["F50"]
+    },
+    {
+      "id": "e007_ch02_nbl_iss_mockup", "scene": "c02_09", "role": "bg", "transparent": true, "named": true,
+      "model": "cx/gpt-image-2.6-sunburst",
+      "prompt": "Full-scale space-station training mock-ups resting underwater: three connected white cylindrical modules in a row with a short truss segment, yellow handrails along the hulls, seen from a slightly elevated side angle, soft blue underwater light, transparent background, no people, no divers, no text.",
+      "refs": ["Ảnh NASA mô hình ISS trong NBL (phạm vi công cộng NASA)"],
+      "review": "soi 'đúng chi tiết' với ảnh ref",
+      "facts": ["F50"]
+    },
+    {
+      "id": "e007_ch02_nbl_hull_bg", "scene": "c02_10", "role": "bg", "transparent": false, "named": false,
+      "model": "cx/gpt-image-2.6-sunburst",
+      "prompt": "Close-up underwater view along the white hull of a space-station module mock-up: a row of yellow handrails running diagonally from lower right to upper left, ending at a round outward-opening airlock hatch in the upper left, soft blue underwater light and particles, shallow depth. Lower-right area kept clear for an overlaid glove. No people, no text. 16:9, 3840x2160.",
+      "refs": ["Ảnh NASA cửa ngoài chốt gió Quest / mô hình Quest trong NBL (tham chiếu cửa tròn, tay vịn)"],
+      "facts": ["F50"]
+    },
+    {
+      "id": "e007_ch02_emu_glove", "scene": "c02_10", "role": "subject", "transparent": true, "named": true,
+      "model": "cx/gpt-image-2.6-sunburst",
+      "prompt": "A white NASA EMU spacesuit glove (Phase VI style, white gauntlet, grey palm and fingertips, wrist disconnect ring) gripping a yellow handrail, seen from the side, matching the reference photo details, underwater blue tint, transparent background, no visible person, no text, no flags.",
+      "refs": ["Ảnh NASA găng EMU Phase VI (phạm vi công cộng NASA)", "F03 khung 59.3 s (găng EVA-22) làm ref chi tiết"],
+      "review": "soi 'đúng chi tiết' với ảnh ref (găng, vòng cổ tay)",
+      "facts": ["F07"]
+    },
+    {
+      "id": "e007_ch02_bayern_bg", "scene": "c02_15", "role": "bg", "transparent": false, "named": false,
+      "model": "cx/gpt-image-2.6-sunburst",
+      "prompt": "Stylized relief map of southern Germany (Bavaria) at night as a matte tabletop diorama: the Alps along the bottom edge, lakes Ammersee and Starnberger See south-west of Munich, soft city glow of Munich near the centre, dark sky gradient in the upper right. No text, no labels, no borders drawn, no logos. 16:9, 3840x2160.",
+      "refs": ["OpenStreetMap Oberbayern: München, Oberpfaffenhofen, Ammersee, Starnberger See (chỉ bố cục)"],
+      "facts": ["F52"]
+    }
+  ]
+}

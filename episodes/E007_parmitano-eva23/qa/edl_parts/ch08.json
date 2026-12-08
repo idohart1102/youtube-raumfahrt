@@ -1,0 +1,196 @@
+{
+  "chapter": "ch08",
+  "chapter_bar": {"left": "EMU 3011 · Labor", "right": "Ursache gefunden"},
+  "notes": [
+    "Opus 5.5 High, phiên ke-hoach-chuong ch08, 2026-12-08. Theo lệnh phiên: chỉ ch08_2 là sa bàn S3 (2 cảnh illus liền ~16,5 s, cách c); ch08_1, ch08_3, ch08_4, ch08_5 tư liệu thật (D01-D04, I08-I10, F01 5:09-5:17). Phần S3 đoạn 2 trong y_do (ch08_3 đầu) và minh họa ALCLR ở ch08_4 bỏ theo lệnh phiên.",
+    "Tọa độ focus tài liệu tính theo khung 1920x1080 (Scenes.tsx Doc: tờ cao 860 px, rộng ~666 px, đặt giữa khung): X = (627 + u·666)/1920, Y = (110 + v·860)/1080 với u, v đo trên tờ gốc. Người chạy máy kiểm nhanh bằng --zoom và chỉnh x/y nếu lệch, scale giữ ≥ 2.2.",
+    "D04 (MIB 2014 tr. 55): KHÔNG phóng vào dòng 'around 19,300 rpm during EVA' (v ~0.27) vì lệch số với lời/thẻ '19.000 U/min' (F38); hai vùng dùng: tiêu đề 3.5.4 'Specific Testing of the EMU 3011 Water Separator Circuit' (v ~0.51) và câu 'flood the water separator drum and enter the ventilation loop at the fan inlet' (v ~0.63). Không phóng vào đoạn 'filter just upstream of the Item 134 check valve' (lọc khác, không phải ALCLR).",
+    "Dùng lại có chủ ý vì ch08 chỉ có 3 ảnh thật + 4 trang tài liệu đúng sự kiện: D03 bốn vùng khác nhau (ba lô PLSS, mũ/gáy hình bên phải, dây cấp nước-làm mát 'Connection for service and cooling umbilical', nhãn 'Fan/separator/pump/motor assy.'), D04 hai vùng, I08/I09/I10 mỗi ảnh hai lần cách nhau ≥ 15 s. Cảnh báo nguồn tập trung (coverage.py) nếu có là đã biết.",
+    "F01: chỉ đoạn sạch 310.4-~312.8 (khung 309.5 và 313.3-315 có nhiễu tín hiệu, sọc ngang). Cảnh F01 phải hết trước 313.0; nếu mốc 'ch08_5:Er' rơi sau 312.9 thì đổi in = 310.2.",
+    "Thẻ thông tin: chỉ 1 thẻ thiết bị 'FPS · 19.000 U/min · 1 Welle' (F38) ở ch08_1:Eine. Không đặt thẻ '8 Löcher · 0,7 mm' ở ch08_3 vì cùng chữ đã là nhãn sa bàn ở ch08_2:Löcher (~3 s trước) và lời ch08_3.s1 đọc lại nguyên văn.",
+    "Sa bàn S3: SVG vẽ DƯỚI lớp role 'subject' (plan_lint.label_under_subject). Cảnh A: chủ thể sub_ch08a (role subject) nằm khung X 384-1152, Y 156-924; mọi nhãn/mũi tên đặt ngoài khung đó. Cảnh B: trống tách sub_ch08b khai role 'bg' có chủ ý để vòng đánh dấu 8 lỗ, mũi tên văng nước nằm TRÊN trống. Sau khi tạo asset, người chạy máy chỉnh tọa độ items khớp ảnh thật (tâm trống ~(960,540), bán kính vành ~237 px, 8 lỗ cách 45° bắt đầu từ đỉnh) rồi gửi GPT soi 'đúng chi tiết' + 'đồng bộ', kiểm mép cắt check_cutout.py.",
+    "Chữ trên sa bàn: 4 nhãn ('Lüfter', 'Wasserpumpe', 'Abscheidertrommel', '8 Löcher · 0,7 mm'); số: 8 và 0,7 mm (F39). Không số 19.000 trên sa bàn (đã ở thẻ ch08_1)."
+  ],
+  "scenes": [
+    {
+      "id": "ch08_s01", "ch": "ch08", "at": "ch08_1", "kind": "doc", "src": "D03",
+      "focus": {"at": "ch08_1:Rucksack", "x": 0.465, "y": 0.524, "scale": 2.4},
+      "year": 2013,
+      "reason": "Mở chương dưới tên chương (≥ 3,5 s, cả cảnh ~8,4 s + lead-in): sơ đồ EMU gốc MIB 2014 Fig. 3-1 nguyên tờ, đúng từ 'Rucksack' máy đẩy vào ba lô PLSS hình bên trái, thấy cả nhãn gốc 'Fan/separator/pump/motor assy.' khi lời đọc 'Fan-Pump-Separator, kurz FPS' (F38). Cảnh mở sạch, không thẻ."
+    },
+    {
+      "id": "ch08_s02", "ch": "ch08", "at": "ch08_1:Eine", "kind": "still", "src": "I08", "motion": "auto",
+      "year": 2013,
+      "infocard": {"type": "craft", "text": "FPS · 19.000 U/min · 1 Welle", "at": 0.3, "dur": 3.6},
+      "reason": "'Eine einzige Welle dreht sich darin rund 19.000 Mal pro Minute': ảnh thật bộ đồ EMU 3011 hỏng trong chốt gió Quest (ISS036-E-038552), chính bộ đồ chứa cụm FPS. Thẻ thiết bị FPS (F38), ~4,9 s."
+    },
+    {
+      "id": "ch08_s03", "ch": "ch08", "at": "ch08_2", "kind": "illus", "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Không có ảnh/phim thật bên trong cụm Fan-Pump-Separator; MIB 2014 chỉ có nhãn vị trí trên sơ đồ D03. Sa bàn mặt cắt giản lược đúng F38: một trục chung quay quạt khí, bơm nước làm mát và trống tách nước. Nền 9router + chủ thể 9router có ảnh tham chiếu D03; Remotion lo mũi tên dòng khí/nước, đường dẫn nhãn và camera. Không vẽ người.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {"img": "bg_ch08", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.0, "h": 1.0, "depth": 0.3, "pan": 20},
+          {"img": "sub_ch08a", "role": "subject", "x": 0.40, "y": 0.50, "w": 0.40, "h": 0.711, "depth": 1.1, "pan": 30}
+        ],
+        "items": [
+          {"tag": "path", "d": "M110,325 L360,325 M330,305 L360,325 L330,345", "at": "ch08_2:bläst", "dur": 1.0, "color": "ice", "width": 3, "grow": true},
+          {"tag": "line", "x1": 1235, "y1": 325, "x2": 1165, "y2": 325, "at": "ch08_2:bläst", "dur": 0.6, "color": "ice", "width": 2},
+          {"tag": "text", "x": 1250, "y": 340, "text": "Lüfter", "size": 44, "font": "sans", "anchor": "start", "at": "ch08_2:bläst", "dur": 0.8, "color": "white"},
+          {"tag": "path", "d": "M360,560 L110,560 M140,540 L110,560 L140,580", "at": "ch08_2:pumpt", "dur": 1.0, "color": "ice", "width": 3, "dashed": true, "grow": true},
+          {"tag": "line", "x1": 1235, "y1": 540, "x2": 1165, "y2": 540, "at": "ch08_2:pumpt", "dur": 0.6, "color": "ice", "width": 2},
+          {"tag": "text", "x": 1250, "y": 555, "text": "Wasserpumpe", "size": 44, "font": "sans", "anchor": "start", "at": "ch08_2:pumpt", "dur": 0.8, "color": "white"},
+          {"tag": "line", "x1": 1235, "y1": 755, "x2": 1165, "y2": 755, "at": "ch08_2:Trommel", "dur": 0.6, "color": "ice", "width": 2},
+          {"tag": "text", "x": 1250, "y": 770, "text": "Abscheidertrommel", "size": 44, "font": "sans", "anchor": "start", "at": "ch08_2:Trommel", "dur": 0.8, "color": "white"}
+        ],
+        "camera": {"from": {"x": 0, "y": 0, "s": 1.0, "tilt": 0}, "to": {"x": 20, "y": -30, "s": 1.08, "tilt": 2}}
+      },
+      "reason": "ch08_2.s1 (~8,1 s): mặt cắt FPS dựng đứng, mũi tên khí vào quạt đúng 'bläst', mũi tên nước đứt đúng 'pumpt', nhãn trống tách đúng 'Trommel'; camera đẩy nhẹ xuống phía trống để nối cảnh sau."
+    },
+    {
+      "id": "ch08_s04", "ch": "ch08", "at": "ch08_2:Man", "kind": "illus", "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Tiếp sa bàn S3, phóng vào trống tách nước nhìn chính diện: nước bị ép ra vành, chảy qua 8 lỗ 0,7 mm về mạch nước (F38, F39). Không có hình thật bên trong trống; ảnh trống nền trong 9router có ảnh tham chiếu D03, khai role 'bg' để vòng đánh dấu lỗ và mũi tên nước vẽ trên trống. Trạng thái bình thường, chưa bít (cú bít ở lời ch08_3 trên tài liệu thật). Khối minh họa liền ~16,5 s.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {"img": "bg_ch08", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.0, "h": 1.0, "depth": 0.3, "pan": 20},
+          {"img": "sub_ch08b", "role": "bg", "x": 0.5, "y": 0.5, "w": 0.72, "h": 0.731, "depth": 1.0, "pan": 30}
+        ],
+        "items": [
+          {"tag": "path", "d": "M960,250 A290,290 0 0,1 1250,540 M1226,514 L1250,540 L1272,512", "at": "ch08_2:Salatschleuder", "dur": 1.2, "color": "ice", "width": 3, "grow": true},
+          {"tag": "path", "d": "M960,470 L960,330 M1030,540 L1170,540 M960,610 L960,750 M890,540 L750,540", "at": "ch08_2:außen", "dur": 0.8, "color": "ice", "width": 3, "grow": true},
+          {"tag": "circle", "x": 960, "y": 303, "r": 14, "at": "ch08_2:Löcher", "dur": 0.4, "color": "ice", "width": 2},
+          {"tag": "circle", "x": 1128, "y": 372, "r": 14, "at": "ch08_2:Löcher+0.1", "dur": 0.4, "color": "ice", "width": 2},
+          {"tag": "circle", "x": 1197, "y": 540, "r": 14, "at": "ch08_2:Löcher+0.2", "dur": 0.4, "color": "ice", "width": 2},
+          {"tag": "circle", "x": 1128, "y": 708, "r": 14, "at": "ch08_2:Löcher+0.3", "dur": 0.4, "color": "ice", "width": 2},
+          {"tag": "circle", "x": 960, "y": 777, "r": 14, "at": "ch08_2:Löcher+0.4", "dur": 0.4, "color": "ice", "width": 2},
+          {"tag": "circle", "x": 792, "y": 708, "r": 14, "at": "ch08_2:Löcher+0.5", "dur": 0.4, "color": "ice", "width": 2},
+          {"tag": "circle", "x": 723, "y": 540, "r": 14, "at": "ch08_2:Löcher+0.6", "dur": 0.4, "color": "ice", "width": 2},
+          {"tag": "circle", "x": 792, "y": 372, "r": 14, "at": "ch08_2:Löcher+0.7", "dur": 0.4, "color": "ice", "width": 2},
+          {"tag": "text", "x": 1300, "y": 265, "text": "8 Löcher · 0,7 mm", "size": 46, "font": "sans", "anchor": "start", "at": "ch08_2:Löcher", "dur": 0.8, "color": "white"},
+          {"tag": "path", "d": "M1211,540 L1430,540 M709,540 L490,540 M960,289 L960,180 M960,791 L960,900", "at": "ch08_2:Löcher+0.5", "dur": 1.0, "color": "ice", "width": 2, "dashed": true, "grow": true},
+          {"tag": "path", "d": "M1430,540 C1530,540 1570,650 1570,800", "at": "ch08_2:Wasserkreislauf", "dur": 1.0, "color": "ice", "width": 2, "dashed": true, "grow": true}
+        ],
+        "camera": {"from": {"x": 0, "y": 0, "s": 1.0, "tilt": 0}, "to": {"x": -40, "y": 20, "s": 1.12, "tilt": 3}}
+      },
+      "reason": "ch08_2.s2 (~8,4 s): vòng quay hiện đúng 'Salatschleuder', mũi tên ép nước ra vành đúng 'außen', 8 lỗ sáng lần lượt + nhãn '8 Löcher · 0,7 mm' đúng 'Löcher', nước chảy về mạch đúng 'Wasserkreislauf'."
+    },
+    {
+      "id": "ch08_s05", "ch": "ch08", "at": "ch08_3", "kind": "still", "src": "I09", "motion": "auto",
+      "year": 2013,
+      "reason": "'Acht solcher Löcher hat die Trommel … Druckbleistift': ảnh thật kiểm tra bộ đồ EMU 3011 trong Quest (ISS036-E-038556), bộ đồ chứa trống đó; lời không chỉ vào lỗ trong hình. ~6,6 s."
+    },
+    {
+      "id": "ch08_s06", "ch": "ch08", "at": "ch08_3:Im", "kind": "doc", "src": "D04",
+      "focus": {"at": "ch08_3:Ingenieure", "x": 0.458, "y": 0.506, "scale": 2.4},
+      "year": 2013,
+      "reason": "'Im Labor finden die Ingenieure alle acht vollständig verstopft': trang MIB 2014 tr. 55, máy đẩy vào tiêu đề '3.5.4 Specific Testing of the EMU 3011 Water Separator Circuit' (hồ sơ kiểm nghiệm thật của chính mạch tách nước). Né dòng 19,300 rpm. ~7,6 s."
+    },
+    {
+      "id": "ch08_s07", "ch": "ch08", "at": "ch08_3:Das", "kind": "doc", "src": "D04",
+      "focus": {"at": 0, "x": 0.483, "y": 0.601, "scale": 3.0},
+      "year": 2013,
+      "reason": "'Das Wasser findet keinen Weg mehr zurück. Es läuft über, in den Luftstrom': cắt vào cận dòng gốc 'flood the water separator drum and enter the ventilation loop at the fan inlet' (F40). ~4,8 s."
+    },
+    {
+      "id": "ch08_s08", "ch": "ch08", "at": "ch08_3:Und#2", "kind": "doc", "src": "D03",
+      "focus": {"at": 0, "x": 0.556, "y": 0.476, "scale": 2.8},
+      "year": 2013,
+      "reason": "'durch einen Kanal hinter dem Nacken direkt in den Helm': sơ đồ D03 hình bên phải, vùng mũ và sau gáy (F40); vùng khác cảnh mở. ~5,0 s."
+    },
+    {
+      "id": "ch08_s09", "ch": "ch08", "at": "ch08_3:Genau", "kind": "doc", "src": "D02",
+      "focus": {"at": "ch08_3:Hinterkopf", "x": 0.51, "y": 0.58, "scale": 2.8},
+      "year": 2013,
+      "reason": "Theo y_do: 'Genau dort … am Hinterkopf': ảnh gốc mũ EMU có nước sau EVA-23 (MIB 2014 Fig. 1-1), nối lại cảnh mở tập; đẩy vào ảnh mũ đúng 'Hinterkopf', chữ trang ra khỏi khung. ~4,1 s."
+    },
+    {
+      "id": "ch08_s10", "ch": "ch08", "at": "ch08_4", "kind": "still", "src": "I08", "motion": "auto",
+      "year": 2013,
+      "reason": "'Bleibt die Frage, woher das Silikat kommt': trở lại bộ đồ EMU 3011 hỏng trong Quest (I08, lần 2, cách lần đầu ~45 s), câu hỏi nguồn gốc. ~3,3 s."
+    },
+    {
+      "id": "ch08_s11", "ch": "ch08", "at": "ch08_4:Spur", "kind": "still", "src": "I10", "motion": "auto",
+      "year": 2013,
+      "reason": "'Die Spur führt zu einem Ionentauscher-Filter … ALCLR': ảnh thật Chris Cassidy làm 'EMU loop scrub' (lọc mạch nước bộ đồ trong chốt gió, ISS036-E-027931), đúng loại việc dùng bộ lọc ALCLR (F41); lời không gọi tên vật trong khung. ~5,2 s."
+    },
+    {
+      "id": "ch08_s12", "ch": "ch08", "at": "ch08_4:Er", "kind": "doc", "src": "D03",
+      "focus": {"at": 0, "x": 0.597, "y": 0.536, "scale": 2.6},
+      "year": 2013,
+      "reason": "'Er reinigt das Wasser, mit dem die Anzüge in der Schleuse versorgt werden': D03 nhãn gốc 'Connection for service and cooling umbilical' (dây cấp nước-làm mát nối bộ đồ trong chốt gió). ~4,4 s."
+    },
+    {
+      "id": "ch08_s13", "ch": "ch08", "at": "ch08_4:Bei", "kind": "still", "src": "I09", "motion": "auto",
+      "year": 2013,
+      "reason": "'Bei seiner Vorbereitung am Boden war etwas schiefgelaufen': ảnh kiểm tra EMU 3011 trong Quest (I09, lần 2, cách ~30 s); lời nói về mặt đất, hình là bộ đồ bị ảnh hưởng, không khẳng định hình là dưới mặt đất. ~4,3 s."
+    },
+    {
+      "id": "ch08_s14", "ch": "ch08", "at": "ch08_4:Silizium", "kind": "doc", "src": "D03",
+      "focus": {"at": "ch08_4:Trommel", "x": 0.479, "y": 0.48, "scale": 3.0},
+      "year": 2013,
+      "reason": "'Silizium … wanderte in den Anzug und setzte sich in der Trommel ab': D03 cận nhãn gốc 'Fan/separator/pump/motor assy.' trên ba lô, đẩy vào đúng từ 'Trommel'; giữ khung qua [PAUSE 1.2s] (không cắt trong khoảng lặng). ~6,7 s."
+    },
+    {
+      "id": "ch08_s15", "ch": "ch08", "at": "ch08_5", "kind": "clip", "src": "F01", "in": 310.4,
+      "year": 2013,
+      "reason": "Câu lật 'Der Fehler kam nicht aus dem All': băng EVA-23 thật, Parmitano trên thân trạm ngoài không gian (F01 5:10), đoạn sạch 310.4-~312.8, hết trước khung nhiễu 313.3. ~2,4 s."
+    },
+    {
+      "id": "ch08_s16", "ch": "ch08", "at": "ch08_5:Er", "kind": "still", "src": "I10", "motion": "auto",
+      "year": 2013,
+      "reason": "'Er kam aus einem Filter, vorbereitet auf der Erde': ảnh lọc mạch nước bộ đồ (I10, lần 2, cách ~15 s; ảnh thật duy nhất gắn với bộ lọc), nhịp chậm. ~2,5 s."
+    },
+    {
+      "id": "ch08_s17", "ch": "ch08", "at": "ch08_5:Und", "kind": "doc", "src": "D01",
+      "focus": {"at": "ch08_5:Was", "x": 0.5, "y": 0.25, "scale": 2.4},
+      "year": 2013,
+      "reason": "'… eine Woche vorher schon gemeldet. Was hat die NASA daraus gemacht? Und reicht das?': bìa báo cáo MIB 'ISS EVA Suit Water Intrusion – High Visibility Close Call' (F37), máy đẩy chậm vào tên báo cáo đúng 'Was hat die NASA', giữ khung tới hết chương. ~5,9 s."
+    }
+  ],
+  "ai_assets": [
+    {
+      "id": "bg_ch08",
+      "file": "media/img/bg_ch08.png",
+      "kind": "illustration",
+      "role": "bg",
+      "size": "1920x1080",
+      "prompt": "Background plate for a documentary technical scale-model illustration, 16:9. A calm, out-of-focus engineering laboratory in cold light: a clean workbench surface in the lower fifth, soft blurred lab wall and cabinets behind, cold white highlights fading into a dark slate-blue vignette toward all edges, so the centre-left and the right third stay mid-dark and even (white labels must stay readable on the right third). The reference image is only a hint for the 2013 NASA engineering-document context; do NOT draw any spacesuit, person, diagram, text or object from it. No equipment in focus, no people, no text, no logos, no screens with writing. Muted desaturated palette: charcoal, slate, cold ice-blue (#9fc3d9 range), cool white. Matte, low contrast, fine film grain.",
+      "refs": ["media/raw/D03-NASA-MIB-2014-Fig3-1-EMU-Components.png"],
+      "facts": "F38, F39, F40",
+      "year": 2013,
+      "origin": "ai",
+      "check": "nền chung chung (phòng thí nghiệm mờ); soi: không có bộ đồ/người/chữ lọt từ ảnh ref; vùng phải đủ tối cho nhãn trắng"
+    },
+    {
+      "id": "sub_ch08a",
+      "file": "media/img/sub_ch08a.png",
+      "kind": "illustration",
+      "role": "subject",
+      "size": "1024x1024, transparent background",
+      "prompt": "Documentary scale-model (sa-ban) cutaway illustration of the fan / pump / water-separator assembly from the backpack (PLSS) of the NASA EMU spacesuit, as labelled 'Fan/separator/pump/motor assy.' in the reference diagram. Simplified, clearly explanatory cross-section, not a photo. Composition (important): ONE single vertical motor shaft runs through the centre of the image from top to bottom (at 50% from the left); on that same shaft, top to bottom: a small air fan impeller in a round housing centred at about 22% from the top; the compact electric motor and a small water pump impeller centred at about 50% from the top; a cylindrical centrifugal water-separator drum centred at about 78% from the top, its outer wall showing a few tiny holes and a thin film of water pressed against the inside of the wall. Housings cut open in a clean quarter-section so the shaft and the three parts are visible. Style: clean semi-realistic 3D technical model render, matte metal and grey anodised aluminium, a little cold ice-blue for the water, soft studio light from the upper left, muted palette (light grey, slate, steel, ice-blue). Transparent background (PNG alpha). No text, no labels, no arrows, no numbers, no logos, no people, no spacesuit.",
+      "refs": ["media/raw/D03-NASA-MIB-2014-Fig3-1-EMU-Components.png"],
+      "facts": "F38, F39, F40",
+      "year": 2013,
+      "origin": "ai",
+      "check": "vật có tên (FPS của EMU): soi 'đúng chi tiết' theo F38: đúng MỘT trục chung, đủ 3 phần quạt khí / bơm nước / trống tách, thứ tự khớp tọa độ nhãn (quạt ~22 %, bơm ~50 %, trống ~78 % từ trên); giản lược rõ là sa bàn, không giả ảnh chụp; không chữ; kiểm mép cắt check_cutout.py"
+    },
+    {
+      "id": "sub_ch08b",
+      "file": "media/img/sub_ch08b.png",
+      "kind": "illustration",
+      "role": "bg",
+      "size": "1792x1024, transparent background",
+      "prompt": "Same visual style, materials and lighting as the first reference image (sub_ch08a), close-up of its water-separator drum only, seen face-on along the shaft axis. Composition (important): a circular rotating drum centred exactly in the image, its outer diameter about 60% of the image height; exactly EIGHT small round holes in the outer rim, evenly spaced every 45 degrees, the first hole at the very top (12 o'clock); a thin ring of ice-blue water pressed against the inside of the rim by the spin, with tiny droplets just leaving the eight holes outward; the shaft hub visible in the centre. Holes clean and open (not blocked). Style: clean semi-realistic 3D technical model render, matte metal, muted palette (light grey, slate, steel, cold ice-blue water), soft light from the upper left. Transparent background (PNG alpha). No text, no labels, no arrows, no numbers, no logos, no people.",
+      "refs": ["media/img/sub_ch08a.png", "media/raw/D03-NASA-MIB-2014-Fig3-1-EMU-Components.png"],
+      "facts": "F38, F39, F40",
+      "year": 2013,
+      "origin": "ai",
+      "check": "đồng bộ chất liệu/ánh sáng với sub_ch08a; soi 'đúng chi tiết' theo F39: ĐÚNG 8 lỗ cách đều, lỗ đầu ở đỉnh, lỗ thông (chưa bít), trống tròn ở giữa khung; không chữ; kiểm mép cắt; sau khi tạo chỉnh tọa độ 8 vòng đánh dấu cho trúng lỗ"
+    }
+  ]
+}

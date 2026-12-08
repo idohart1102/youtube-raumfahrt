@@ -1,0 +1,167 @@
+{
+  "chapter": "ch01",
+  "chapter_bar": {"left": "16. Juli 2013", "right": "Schwerelosigkeit"},
+  "notes": [
+    "Opus 5.5 High, phiên ke-hoach-chuong ch01, 2026-12-08. Không thẻ thông tin ở ch01 (y_do: đã có sa bàn + 2 nhãn chữ); thanh dòng thời gian chạy từ chương này.",
+    "ch01_1 cảnh mở F04 ≥ 3,5 s dưới thẻ tên chương (lời 'Auf der Erde … laufen' ước 5,5 s, nằm gọn trong đoạn F04 21.4-28.0).",
+    "F01 ở ch01_3: điểm vào 271.9 để tránh cảnh mở ch00 (hook hạng 1 F01 in 263.8, giữ tối đa 8 s → 271.8). Nếu ch00 thực tế dùng F01 quá 271.9 thì báo Opus, không tự lùi quá 277.0 (hết cảnh).",
+    "Ba cảnh sa bàn ch01_2 liền nhau khoảng 25 s (≤ 30 s). Tọa độ SVG tính theo bố cục đã ghi trong prompt; sau khi tạo asset, người chạy máy chỉnh tọa độ khớp ảnh thật rồi gửi GPT soi 'đúng chi tiết' + 'đồng bộ'.",
+    "Tổng chữ trên sa bàn: 2 nhãn („Oberflächenspannung“, „Stoffhaube“), không số."
+  ],
+  "scenes": [
+    {
+      "id": "ch01_s01", "ch": "ch01", "at": "ch01_1", "kind": "clip", "src": "F04", "in": 21.4,
+      "year": 2013,
+      "reason": "Mở chương dưới thẻ tên: bộ đồ EMU trong khoang trạm, nhịp chậm cho lời giả định 'Auf der Erde'; sạch chữ, bỏ đoạn 21.0-21.4 bị ám tím/nhiễu."
+    },
+    {
+      "id": "ch01_s02", "ch": "ch01", "at": "ch01_1:laufen", "kind": "doc", "src": "D02",
+      "focus": {"at": "ch01_1:laufen+0.6", "x": 0.52, "y": 0.6, "scale": 2.6},
+      "year": 2013,
+      "reason": "D02 Figure 1-1 mũ EMU có nước (sau EVA-23): máy đẩy vào ảnh mũ ngay sau 'laufen', giữ trên khối nước lơ lửng qua 'In der Schwerelosigkeit gibt es dieses Unten nicht'; scale 2.6 để chữ trang báo cáo ra khỏi khung."
+    },
+    {
+      "id": "ch01_s03", "ch": "ch01", "at": "ch01_2", "kind": "illus", "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Sức căng bề mặt và phép so sánh giọt mưa trên kính không có tư liệu thật của sự kiện; theo y_do không dùng stock. Asset 9router giọt nước bám tấm kính (vật chung chung) trên nền tối 9router, Remotion lo camera, vòng chỉ, nhãn. Dữ kiện F27.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {"img": "bg01", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.0, "h": 1.0, "depth": 0.3, "pan": 30},
+          {"img": "sub03", "role": "bg", "x": 0.51, "y": 0.5, "w": 0.56, "h": 0.664, "depth": 1.2, "pan": 40}
+        ],
+        "items": [
+          {"tag": "circle", "x": 1010, "y": 540, "r": 175, "at": "ch01_2:Kraft", "dur": 1.0, "color": "ice", "width": 3, "dashed": true, "grow": true},
+          {"tag": "path", "d": "M1010,330 L1010,372 M992,354 L1010,372 L1028,354", "at": "ch01_2:Kraft+0.3", "dur": 0.6, "color": "ice", "width": 3},
+          {"tag": "path", "d": "M1010,750 L1010,708 M992,726 L1010,708 L1028,726", "at": "ch01_2:Kraft+0.4", "dur": 0.6, "color": "ice", "width": 3},
+          {"tag": "path", "d": "M1220,540 L1178,540 M1196,522 L1178,540 L1196,558", "at": "ch01_2:Kraft+0.5", "dur": 0.6, "color": "ice", "width": 3},
+          {"tag": "text", "x": 1010, "y": 850, "text": "Oberflächenspannung", "size": 46, "font": "sans", "anchor": "middle", "at": "ch01_2:Oberflächenspannung", "dur": 0.8, "color": "white"},
+          {"tag": "path", "d": "M760,420 C800,470 815,520 830,540", "at": "ch01_2:Fensterscheibe", "dur": 0.9, "color": "ice", "width": 3}
+        ],
+        "camera": {"from": {"x": 0, "y": 0, "s": 1.0, "tilt": 0}, "to": {"x": -20, "y": 0, "s": 1.1, "tilt": 8}}
+      },
+      "reason": "Sa bàn chiều sâu bắt buộc trước 2:00 (ước ~1:07, ~10,9 s, ch01_2.s1-s2): giọt nước bám tấm kính, vòng nét đứt + 3 mũi tên hướng vào tâm khi nói 'Kraft', nhãn ở đúng từ 'Oberflächenspannung', vạch chỉ chỗ bám kính khi nói 'Fensterscheibe'."
+    },
+    {
+      "id": "ch01_s04", "ch": "ch01", "at": "ch01_2:Im", "kind": "illus", "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Không có hình thật bên trong mũ lúc nước bò quanh đầu (camera mũ quay ra ngoài, D02 chỉ là ảnh sau EVA). Mặt cắt mũ EMU (9router, ref bản vẽ D03) với đầu mô hình không mặt người; mũi tên lộ trình gáy → tai → mắt → mũi/miệng theo F27. Nền 9router.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {"img": "bg01", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.0, "h": 1.0, "depth": 0.3, "pan": 30},
+          {"img": "sub01", "role": "bg", "x": 0.5, "y": 0.5, "w": 0.62, "h": 0.735, "depth": 1.2, "pan": 40}
+        ],
+        "items": [
+          {"tag": "path", "d": "M770,650 C790,590 840,540 900,525", "at": "ch01_2:Nacken", "dur": 1.2, "color": "ice", "width": 4},
+          {"tag": "circle", "x": 905, "y": 522, "r": 34, "at": "ch01_2:Ohren", "dur": 0.7, "color": "ice", "width": 3, "grow": true},
+          {"tag": "path", "d": "M905,522 C960,480 1020,462 1078,470", "at": "ch01_2:Augen", "dur": 1.0, "color": "ice", "width": 4},
+          {"tag": "path", "d": "M1078,470 C1130,490 1150,530 1140,575 M1122,560 L1140,575 L1155,555", "at": "ch01_2:Nase", "dur": 1.0, "color": "ice", "width": 4},
+          {"tag": "circle", "x": 1135, "y": 565, "r": 58, "at": "ch01_2:Mund", "dur": 0.8, "color": "ice", "width": 3, "dashed": true, "grow": true}
+        ],
+        "camera": {"from": {"x": 0, "y": 0, "s": 1.0, "tilt": 0}, "to": {"x": -40, "y": 10, "s": 1.12, "tilt": 8}}
+      },
+      "reason": "Sa bàn chiều sâu (~9,3 s, ch01_2.s3): màng nước bò theo đúng thứ tự lời, mỗi đoạn mũi tên neo vào từ Nacken/Ohren/Augen/Nase/Mund; camera đẩy dần về phía mặt."
+    },
+    {
+      "id": "ch01_s05", "ch": "ch01", "at": "ch01_2:Die#7", "kind": "illus", "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Tiếp mặt cắt mũ ở trạng thái sau: nước phủ trước mặt, mũ vải liên lạc (CCA, 'Snoopy cap') thấm đẫm, không còn hút được (F27, F08). Không có ảnh thật bên trong mũ lúc đó. Asset 9router lấy sub01 làm ref để giữ đồng bộ, khác trạng thái nước.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {"img": "bg01", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.0, "h": 1.0, "depth": 0.3, "pan": 30},
+          {"img": "sub02", "role": "bg", "x": 0.5, "y": 0.5, "w": 0.62, "h": 0.735, "depth": 1.2, "pan": 40}
+        ],
+        "items": [
+          {"tag": "path", "d": "M1180,250 C1100,270 1030,310 990,360", "at": "ch01_2:Stoffhaube", "dur": 0.8, "color": "ice", "width": 3},
+          {"tag": "text", "x": 1200, "y": 240, "text": "Stoffhaube", "size": 46, "font": "sans", "anchor": "start", "at": "ch01_2:Stoffhaube", "dur": 0.8, "color": "white"}
+        ],
+        "camera": {"from": {"x": -40, "y": 10, "s": 1.12, "tilt": 6}, "to": {"x": -70, "y": 30, "s": 1.2, "tilt": 10}}
+      },
+      "reason": "Kết khối sa bàn (~4,8 s, ch01_2.s4): nhãn „Stoffhaube“ đúng từ, chỉ vào mũ vải thấm đẫm; nước đã phủ mắt, mũi."
+    },
+    {
+      "id": "ch01_s06", "ch": "ch01", "at": "ch01_3", "kind": "clip", "src": "F01", "in": 271.9,
+      "year": 2013,
+      "reason": "Cắt gắt từ sa bàn sang băng mũ thật EVA-23: găng tay trước camera mũ, góc nhìn từ sau kính, đúng 'Zwischen Gesicht und Hand liegt ein Visier'. Sạch chữ; đoạn 271.9-277.0 không trùng cảnh mở ch00."
+    },
+    {
+      "id": "ch01_s07", "ch": "ch01", "at": "ch01_4", "kind": "clip", "src": "F02", "in": 20.1,
+      "year": 2013,
+      "reason": "Họp báo NASA chính ngày 16.07.2013 cho 'Dieser Tag stellt also zwei Fragen': toàn cảnh 4 người, không thẻ tên trong khung (cận Kenneth Todd có thẻ tên ở ~38-39 s, không dùng)."
+    },
+    {
+      "id": "ch01_s08", "ch": "ch01", "at": "ch01_4:Und", "kind": "still", "src": "I05", "motion": "auto",
+      "year": 2013,
+      "reason": "I05 Parmitano EVA-22 ngày 09.07.2013, cùng bộ đồ EMU 3011, đúng 'sein Anzug … eine Woche vorher'."
+    },
+    {
+      "id": "ch01_s09", "ch": "ch01", "at": "ch01_4:Die#3", "kind": "doc", "src": "D01",
+      "focus": {"at": "ch01_4:Untersuchungsbericht", "x": 0.5, "y": 0.2, "scale": 2.2},
+      "year": 2013,
+      "reason": "Bìa báo cáo MIB đúng câu 'Untersuchungsbericht der NASA, 222 Seiten' (F42); máy trượt từ ảnh mũ lên tiêu đề báo cáo khi nói 'Untersuchungsbericht'."
+    },
+    {
+      "id": "ch01_s10", "ch": "ch01", "at": "ch01_4:Sie", "kind": "still", "src": "I13", "motion": "auto",
+      "year": 2013,
+      "reason": "Kết chương ở 'fliegen': Parmitano trong Cupola (ISS036, 2013), mở sang ch02 về con người."
+    }
+  ],
+  "ai_assets": [
+    {
+      "id": "bg01",
+      "file": "media/img/bg01.png",
+      "kind": "illustration",
+      "role": "bg",
+      "size": "1920x1080",
+      "prompt": "Dark cinematic background plate for a technical cutaway illustration, 16:9. Deep near-black space with a very soft cool steel-blue haze in the center, faint out-of-focus specks like dust in zero gravity, subtle vignette, no stars pattern that reads as a real sky photo, no objects, no text, no logos, no people. Muted desaturated palette: charcoal, slate, cold ice-blue (#9fc3d9 range) highlights only. Gentle soft light falloff so a centered subject reads clearly on top. Clean, matte, documentary infographic look, fine film grain.",
+      "refs": [],
+      "facts": "F27",
+      "year": 2013,
+      "origin": "ai"
+    },
+    {
+      "id": "sub01",
+      "file": "media/img/sub01.png",
+      "kind": "illustration",
+      "role": "subject",
+      "size": "1536x1024, transparent background",
+      "prompt": "Technical cutaway illustration, side view (profile facing RIGHT), of a NASA EMU spacesuit helmet cut in half along its vertical centre plane, matching the reference diagram: clear polycarbonate pressure bubble with neck ring at the bottom, the helmet's ventilation path entering at the back of the head. Inside sits a smooth matte light-grey sculpted mannequin head (clearly a model, NOT a real human: no eyes, no skin texture, no hair, only soft brow, nose and lips contours) wearing a fabric communications cap (Snoopy cap) with earcups and a thin boom microphone. A thin translucent cold-blue water film clings to the skin: it starts at the nape of the neck, wraps over the ear, and ends just above the ear toward the temple; the front of the face is still dry. Water is a smooth clinging film with a few blobs, not dripping downward (microgravity, surface tension). Composition: head centred, ear exactly at image centre, face toward the right edge, nape on the left, helmet fully inside frame with margin. Style: clean semi-realistic 3D render, documentary sa-ban model, muted palette (white, light grey, slate, ice-blue water), soft rim light from upper left. Transparent background (PNG alpha), no text, no labels, no arrows, no logos.",
+      "refs": ["media/raw/D03-NASA-MIB-2014-Fig3-1-EMU-Components.png"],
+      "facts": "F27, F36, F08",
+      "year": 2013,
+      "origin": "ai",
+      "check": "soi 'đúng chi tiết' với D03 (bong bóng mũ, vòng cổ, mũ vải có tai nghe + micro); không mặt người thật; nước không chảy xuống dưới"
+    },
+    {
+      "id": "sub02",
+      "file": "media/img/sub02.png",
+      "kind": "illustration",
+      "role": "subject",
+      "size": "1536x1024, transparent background",
+      "prompt": "Same cutaway as the first reference image (sub01): identical camera angle, framing, helmet, mannequin head and fabric communications cap, so the two images can be cross-cut. Only the water state changes: the cold-blue translucent water film now covers the whole head as a clinging layer, over the ears, across the eyes and in front of the nose and mouth, held to the face by surface tension (not dripping, no puddle at the bottom). The fabric communications cap (Snoopy cap) is visibly soaked, darker and saturated, with small beads of water sitting on its surface because it cannot absorb any more. The mannequin head stays a smooth grey model with no real human features. Muted palette (white, light grey, slate, ice-blue water), soft rim light from upper left. Transparent background (PNG alpha), no text, no labels, no arrows, no logos.",
+      "refs": ["media/img/sub01.png", "media/raw/D03-NASA-MIB-2014-Fig3-1-EMU-Components.png"],
+      "facts": "F27, F36, F08",
+      "year": 2013,
+      "origin": "ai",
+      "check": "đồng bộ khung với sub01 (cùng góc, cùng vị trí tai/mặt); soi 'đúng chi tiết' với D03"
+    },
+    {
+      "id": "sub03",
+      "file": "media/img/sub03.png",
+      "kind": "illustration",
+      "role": "subject",
+      "size": "1536x1024, transparent background",
+      "prompt": "Macro side-view illustration of a single large clear water droplet clinging to the right-hand face of a thin vertical pane of glass. The glass pane is a narrow translucent vertical slab in the left third of the image (around 25-30% from the left edge), top to bottom. The droplet is a rounded, slightly flattened bead attached to the glass along a short contact line, its centre slightly right of image centre; its surface shows a crisp meniscus and a soft cold-blue internal refraction and highlight. Clean scientific-illustration look, semi-realistic render, muted palette (glass pale grey-blue, water ice-blue, white highlights), soft light from upper left. Transparent background (PNG alpha) around pane and droplet, no rain scene, no window frame, no city, no text, no labels, no arrows, no logos.",
+      "refs": [],
+      "facts": "F27",
+      "year": 2013,
+      "origin": "ai",
+      "check": "vật chung chung (giọt nước trên kính), không cần ref; kiểm mép cắt check_cutout.py"
+    }
+  ]
+}

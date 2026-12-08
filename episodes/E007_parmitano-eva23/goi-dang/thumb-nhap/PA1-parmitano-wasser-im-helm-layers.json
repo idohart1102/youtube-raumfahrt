@@ -1,0 +1,88 @@
+{
+ "spec": "PA1-parmitano-wasser-im-helm.json",
+ "episode": "E007",
+ "ts": "2026-12-09T00:00:46",
+ "errors": [],
+ "warnings": [],
+ "devices": "PA1-parmitano-wasser-im-helm-devices.jpg",
+ "out": "PA1-parmitano-wasser-im-helm.jpg",
+ "sha": "e6c3596b8fdbfe65",
+ "metrics": {
+  "text": [
+   {
+    "text": "PARMITANO:",
+    "contrast_p95": 9.72,
+    "bg_std": 0.035,
+    "bg_mean": 0.076
+   },
+   {
+    "text": "WASSER",
+    "contrast_p95": 13.37,
+    "bg_std": 0.033,
+    "bg_mean": 0.085
+   },
+   {
+    "text": "IM HELM",
+    "contrast_p95": 14.32,
+    "bg_std": 0.03,
+    "bg_mean": 0.065
+   }
+  ],
+  "seam_jump": 0.006
+ },
+ "ok": true,
+ "layers": [
+  {
+   "id": "bg",
+   "role": "bg",
+   "file": "bg_pa1.png",
+   "origin": "ai",
+   "model": "cx/gpt-image-2.6-sunburst",
+   "prompt": "Minimalist cinematic deep space background seen from low Earth orbit at orbital sunset entering Earth shadow, dark navy black cosmos (#05080f) with a subtle curved dark blue Earth limb and faint cold ice-blue atmospheric rim (#8fd3ff) on the right side, very dark clean empty space on the left half for typography, photorealistic documentary tone, no people, no astronauts, no spacecraft, no text, no orange or yellow colors, 16:9 widescreen",
+   "depicts": "event",
+   "facts": [
+    "F25",
+    "F26"
+   ],
+   "people": "none",
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "runner": "gemini-4-neon-medium",
+   "sha": "4009849ba22dd1a5"
+  },
+  {
+   "id": "ghost",
+   "role": "ghost",
+   "file": "../../media/raw/I04-ISS036-E-019660-EVA-23-Camera-2-July-16-2013.jpg",
+   "origin": "real",
+   "source": "I04 NASA ISS036-E-019660 (EVA-23, 16.07.2013)",
+   "license": "Public Domain (NASA)",
+   "sha": "2625695f5b3809fb"
+  },
+  {
+   "id": "subj",
+   "role": "subject",
+   "file": "subj_pa1_i198.png",
+   "origin": "real_cutout",
+   "source": "I198 NASA ISS036-E-019886 (Luca Parmitano trong mũ EMU 3011, EVA-23 16.07.2013)",
+   "license": "Public Domain (NASA)",
+   "people": "face",
+   "sha": "0366f19de79ef80c"
+  },
+  {
+   "id": "glow",
+   "role": "atmo",
+   "origin": "code"
+  },
+  {
+   "id": "grain",
+   "role": "atmo",
+   "origin": "code"
+  }
+ ],
+ "scene_note": "Cảnh có thật đúng ngày EVA-23 (16.07.2013): Luca Parmitano trong mũ bộ đồ EMU 3011 (ảnh thật NASA ISS036-E-019886, mặt nghiêm túc tập trung khớp lời hứa căng thẳng, F25-F26); không vẽ mặt AI hay giọt nước AI.",
+ "lines": [
+  "PARMITANO:",
+  "WASSER",
+  "IM HELM"
+ ]
+}

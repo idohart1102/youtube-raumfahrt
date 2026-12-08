@@ -1,0 +1,68 @@
+o01:
+  src: F01
+  in: 193.05
+  dur: 7.55
+  sub: 'Chris und Shane, zur Info: Ich spüre viel Wasser am Hinterkopf,
+
+    aber ich glaube nicht, dass es aus dem Trinkbeutel kommt.'
+  who: Luca Parmitano · 16. Juli 2013
+  speaker_checked: NASA MIB Report 2014 Timeline 12:41 UTC & NASA TV EVA-23 (F01 3:12-3:20)
+  mute_music: true
+  speaker_absent: Helmkamera zeigt Hand an Kabeln ohne Gesicht des Sprechers
+o02:
+  src: F01
+  in: 271.6
+  dur: 6.2
+  sub: Es gibt keinen anderen Ort, woher es kommen könnte – außer Schweiß oder Urin.
+  who: Chris Cassidy · 16. Juli 2013
+  speaker_checked: NASA TV EVA-23 audio (F01 4:31-4:41), EV2 Luca Parmitano
+  mute_music: true
+  speaker_absent: Kamera zeigt Helmperspektive außen an der ISS bzw. Kontrollraum-Totale
+    ohne Nahaufnahme des Sprechers
+o03:
+  src: F01
+  in: 135.6
+  dur: 10.9
+  sub: 'Es ist ungefähr so viel Wasser wie beim letzten Mal,
+
+    als ich den Helm abgenommen habe, Chris. Ich spüre es am Hinterkopf.'
+  who: Luca Parmitano · 16. Juli 2013
+  speaker_checked: NASA TV EVA-23 audio (F01 2:15-2:26), EV2 Luca Parmitano & EV1
+    Chris Cassidy
+  mute_music: true
+  speaker_absent: Kamera zeigt Helmperspektive außen an der ISS bzw. Kontrollraum-Totale
+    ohne Nahaufnahme des Sprechers
+o04:
+  src: F01
+  in: 293.3
+  dur: 10.2
+  sub: 'Nein, ich kann perfekt hören. Aber mein Kopf ist richtig nass,
+
+    und ich habe das Gefühl, dass es immer mehr wird.'
+  who: Luca Parmitano · 16. Juli 2013
+  speaker_checked: NASA TV EVA-23 audio (F01 4:53-5:03), EV2 Luca Parmitano
+  mute_music: true
+  speaker_absent: Kamera zeigt Helmperspektive außen an der ISS bzw. Kontrollraum-Totale
+    ohne Nahaufnahme des Sprechers
+o05:
+  src: F01
+  in: 324.4
+  dur: 3.1
+  sub: Aber woher kommt es dann? Es ist zu viel.
+  who: Luca Parmitano · 16. Juli 2013
+  speaker_checked: NASA TV EVA-23 audio (F01 5:24-5:30), EV2 Luca Parmitano
+  mute_music: true
+  speaker_absent: Kamera zeigt Helmperspektive außen an der ISS bzw. Kontrollraum-Totale
+    ohne Nahaufnahme des Sprechers
+o06:
+  src: F01
+  in: 362.9
+  dur: 10.5
+  sub: 'Wir brechen die EVA für EV2 ab. Luca, geh zurück zur Luftschleuse.
+
+    Chris, wir geben dir gleich einen Plan zum Aufräumen.'
+  who: Shane Kimbrough · 16. Juli 2013
+  speaker_checked: NASA MIB Report 2014 Timeline 13:05 UTC & NASA TV EVA-23 (F01 6:03-6:14)
+  mute_music: true
+  speaker_absent: Kamera zeigt Helmperspektive außen an der ISS bzw. Kontrollraum-Totale
+    ohne Nahaufnahme des Sprechers

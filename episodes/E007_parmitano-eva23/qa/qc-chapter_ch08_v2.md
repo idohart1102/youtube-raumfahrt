@@ -1,0 +1,29 @@
+Đã xem toàn bộ hình trong [video.mp4](file:///Users/admin/orca/workspaces/8.%20niche%20Raumfahrt/e007-raumzeugen/episodes/E007_parmitano-eva23/qa/runs/qc-chapter_ch08_20261209-003621/video.mp4) (720p, 99,1 s) và nghe toàn bộ âm thanh trong [audio.mp3](file:///Users/admin/orca/workspaces/8.%20niche%20Raumfahrt/e007-raumzeugen/episodes/E007_parmitano-eva23/qa/runs/qc-chapter_ch08_20261209-003621/audio.mp3) (99,1 s) của chương **ch08 ("Acht verstopfte Löcher")**, tập E007.
+
+### Bảng ghi nhận lỗi theo mốc giây
+
+| Mốc | Mức (nặng/nhẹ) | Lỗi | Cách sửa |
+|---|---|---|---|
+| 00:03–00:10, 00:40–00:47, 01:07–01:10 | nhẹ | Thanh dòng thời gian chương (`EMU 3011 · Labor` — `Ursache gefunden`) dùng chữ sáng mảnh trên nền trang tài liệu NASA màu trắng, không có dải tối lót dưới nên gần như chìm hẳn và đè trực tiếp lên dòng chữ tiếng Anh cuối trang tài liệu (khó đọc trên điện thoại). | Thêm dải chuyển sắc tối nhẹ (bottom gradient scrim) ở mép dưới khi nền sáng để thanh dòng thời gian luôn tách khỏi chữ tài liệu và dễ đọc. |
+| 00:30–00:39 | nhẹ | Nhãn `8 Löcher · 0,7 mm` hiện sớm ở 00:30–00:32 (trước khi lời nhắc tới con số 8 và 0,7 mm ở 00:33), ngay sau đó tại 00:33 cắt giật (jump cut) sang đúng cùng hình trống tách nước và lặp lại nhãn `8 Bohrungen · Ø 0,7 mm` tới 00:39 (hai cảnh kề trùng hình; đoạn 00:37–00:39 so với ngòi bút chì kim hơi tĩnh). | Gộp hai cảnh trống tách nước thành một cảnh liền mượt (bỏ cú cắt reset tỉ lệ ở 00:33), chỉ hiện một nhãn `8 Löcher · Ø 0,7 mm` đúng lúc lời đọc ở 00:33; hoặc thay cảnh 00:33–00:39 bằng cận cảnh lỗ tắc / so sánh kích thước với ngòi bút chì 0,7 mm. |
+| 00:56–00:57 | nhẹ | Jump cut nhẹ trên cùng hình mặt cắt mũ phi hành gia khi chuyển từ nhãn `Luftstrom drückt Wasser hinein` sang `Wassereintritt am Hinterkopf` (hình bị thu lùi tỉ lệ ở 00:57 rồi zoom lại). | Giữ chuyển động camera liên tục qua 00:57 (gộp làm một cảnh liền), chỉ đổi chữ và hiện vòng tròn đánh dấu vùng sau gáy. |
+| 01:03–01:05 | nhẹ | Ảnh chụp Trái Đất có khói cháy rừng từ ISS khi lời hỏi *"Bleibt die Frage, woher das Silikat kommt"* không ăn khớp trực tiếp với mạch điều tra nguồn silicat. | Đổi sang tư liệu phòng thí nghiệm / kiểm tra phần cứng EMU hoặc chi tiết bộ lọc/chốt gió để giữ mạch điều tra kỹ thuật. |
+| 01:06–01:10 | nhẹ | Khung 01:06 hiện toàn trang `Table of Contents` thu nhỏ với hai dải đen dọc lớn hai bên rồi nhảy zoom đột ngột đầy khung ở 01:07; nội dung trang mục lục hiện lên (`1.0 CHARTER AND RESPONSE`, `1.1 Signature Pages`…) không liên quan bộ lọc ALCLR như lời đang kể. | Bắt đầu ngay ở mức phóng cắt sạch dải đen hai bên và đổi sang đúng đoạn tài liệu MIB/ICES nói về bộ lọc ALCLR hoặc sơ đồ cấp nước trong chốt gió. |
+| 01:11–01:18 | nhẹ | Hai cảnh liền (8 giây) chỉ dùng chữ và đường/mũi tên vẽ máy trên nền lưới xanh trống kiểu slide (`ALCLR-Filter ───▶ EMU 3011` và `Filter-Vorbereitung am Boden / Kontamination im Kreislauf`), thiếu asset PNG chủ thể (vi phạm luật sa bàn B.5), đồng thời dòng `Filter-Vorbereitung am Boden` chép lại gần nguyên cụm lời đang đọc. | Bổ sung asset PNG chủ thể (bộ lọc ALCLR / đường nước vào EMU 3011) cho 01:11–01:14; thay cảnh 01:15–01:18 bằng tư liệu chuẩn bị thiết bị mặt đất của NASA hoặc minh họa có asset rõ, bỏ dòng chữ lặp lời đọc. |
+| 01:25–01:27 | nhẹ | Trong khoảng nghỉ `[PAUSE 1.2s]` trước câu lật *"Der Fehler kam nicht aus dem All"*, nhạc nền vẫn chạy đều xuyên qua khoảng lặng thay vì tắt/rút trống để tạo điểm rơi. (Nhạc không lấn giọng). | Fade-out/cắt nhạc nền ở 01:25 sau *"Trommel ab."* qua hết khoảng nghỉ và câu *"Der Fehler kam nicht aus dem All."*, rồi mới vào lại nhẹ phía sau. |
+| 01:29–01:38 | nhẹ | Hai trang tài liệu khổ dọc (thư trình ký báo cáo MIB ngày 20/12/2013 ở 01:29–01:31 và bảng `3.3 Timeline` ở 01:32–01:38) để sót hai dải đen dọc rộng hai bên khung 16:9 suốt 10 giây; riêng 01:29–01:31 thư trình ký chưa sát ý *"bộ lọc chuẩn bị trên mặt đất"*. | Phóng cắt đầy khung 16:9 kết hợp trượt dọc chậm (như đã làm ở 00:40–00:47) để xóa dải đen hai bên; cân nhắc đổi 01:29–01:31 sang hình phòng thí nghiệm/phần cứng mặt đất. |
+
+### Kiểm tra các mục không có lỗi
+- **Chữ bắt buộc & cấm**: Tên chương `Acht verstopfte Löcher` (00:00–00:02) đúng luật (không `KAPITEL`, không số chương). Không có nhãn `Symbolbild`, `KI-Illustration`, credit hay dòng nguồn. Logo chữ R hiện liên tục ở góc phải trên mọi khung hình. Nội dung mốc thanh dòng thời gian chương khớp danh sách (`EMU 3011 · Labor → Ursache gefunden`). Chú thích hình khó hiểu và thẻ thông tin: không có (khớp danh sách).
+- **Đúng thời đại, đúng vật**: Tư liệu sổ tay EMU, báo cáo NASA MIB 2014, ảnh/video Expedition 36 (2013) trong chốt gió Quest và sơ đồ mặt cắt FPS (1 trục, 19.000 U/min), trống 8 lỗ (0,7 mm), kênh gió sau gáy mũ đều đúng vật, đúng thời đại, khớp `script.de.md`.
+- **Giọng đọc**: Giọng Konrad rõ, tự nhiên, không nuốt chữ, không lặp chữ, không vỡ tiếng. Mọi tên, số (`19.000`, `0,7 Millimeter`), thuật ngữ (`Siliziumdioxid`, `Silikaten`) và mục đã duyệt trong `qa/lexicon_ok.md` (`Fan-Pump-Separator`, `FPS`, `ALCLR`) đọc chuẩn xác và nhất quán; ngữ điệu hai câu hỏi kết chương tốt. Chương không có tiếng gốc (đúng kịch bản).
+
+### Chấm điểm (Thang 100 — mục "Chương", `docs/qc-checklist.md`)
+- **Hình khớp lời, đúng lúc**: 21 / 25 *(trừ nhãn `8 Löcher` hiện sớm 3 s; cảnh 01:03–01:05, 01:06–01:10 và 01:29–01:31 gắn ý còn lỏng)*
+- **Âm thanh**: 18 / 20 *(giọng rõ, SFX tiết chế; trừ nhạc không tắt trước câu lật ở 01:25–01:27)*
+- **Chữ trên hình**: 10 / 15 *(trừ thanh dòng thời gian chìm/đè chữ trên trang trắng; 8 s cảnh thuần chữ kiểu slide 01:11–01:18 có ý chép lời; lặp nhãn 00:30/00:33)*
+- **Chuyển động, điểm cắt, không rác tư liệu**: 11 / 15 *(trừ jump cut trùng hình ở 00:33 và 00:57; dải đen dọc hai bên ở 01:06 và 01:29–01:38)*
+- **Đúng thời đại, đúng vật**: 15 / 15
+- **Giọng đọc đúng**: 10 / 10
+
+KẾT LUẬN: ĐẠT; ĐIỂM: 85; LỖI NẶNG: 0

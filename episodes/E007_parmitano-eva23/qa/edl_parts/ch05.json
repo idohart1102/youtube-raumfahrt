@@ -1,0 +1,203 @@
+{
+  "chapter": "ch05",
+  "chapter_bar": {"left": "13:09 UTC · Dunkelheit", "right": "Quest-Schleuse"},
+  "notes": [
+    "Opus 5.5 High, phiên ke-hoach-chuong ch05, 2026-12-08. Không thẻ thông tin trong ch05 (y_do: giữ cảm giác mù), chỉ thanh dòng thời gian.",
+    "Sa bàn S2 dời về ch05_2 theo lệnh phiên (y_do cũ để ở ch05_5): 2 cảnh illus liền ~17 s (≤ 30 s), cách c, asset 9router bg02/sub04/sub05; không vẽ người, Parmitano chỉ là chấm sáng.",
+    "Không dùng F10, F12, I08, I09, I11 (lệnh phiên). Băng EVA-23 (F01) là băng thật duy nhất của lượt ra ngoài: một số đoạn dùng lại vùng ch03 với điểm vào khác (128.5, 154.4, 161.4, 168.5, 176.0, 258.5, 264.0), có chủ ý vì không còn tư liệu đúng sự kiện khác.",
+    "Tọa độ focus D03 (đầu hình bộ đồ bên trái, vùng tai trái) ước từ khung 470 px; người chạy máy phóng (--zoom ch05_4/A/1) và chỉnh x/y cho trúng vùng mũ, scale giữ ≥ 2.2.",
+    "Tọa độ SVG sa bàn tính theo bố cục ghi trong prompt (Quest bên trái ~x 520, chấm Parmitano bên phải ~x 1380); sau khi tạo asset, người chạy máy chỉnh tọa độ khớp ảnh thật rồi gửi GPT soi 'đúng chi tiết' + 'đồng bộ'.",
+    "Chữ trên sa bàn: 3 nhãn („Erdschatten“, „Quest“, „Sicherungsleine · 26 m“); số duy nhất 26 m có ở facts F30."
+  ],
+  "scenes": [
+    {
+      "id": "ch05_s01", "ch": "ch05", "at": "ch05_1", "kind": "clip", "src": "F01", "in": 14.3,
+      "year": 2013,
+      "reason": "Mở chương dưới tên chương (~4,8 s, ≥ 3,5 s): cụm khoang trạm tối, ám đỏ trên băng EVA-23 thật đúng 'Im Erdschatten … schlagartig dunkel' (F26); nằm trọn cảnh 14.2-21.0."
+    },
+    {
+      "id": "ch05_s02", "ch": "ch05", "at": "ch05_1:dreht", "kind": "clip", "src": "F01", "in": 80.5,
+      "year": 2013,
+      "reason": "'dreht sich … kopfüber an der Station hängt': phi hành gia bám kết cấu thân trạm (F01@80.0), ~4,2 s, hết trước 85.0; điểm vào khác ch03."
+    },
+    {
+      "id": "ch05_s03", "ch": "ch05", "at": "ch05_1:Wenige", "kind": "still", "src": "I14", "motion": "auto",
+      "year": 2013,
+      "reason": "'beschreibt er diesen Moment in seinem Blog': chân dung Parmitano trong EMU (JSC 2013), giới thiệu người viết trước lời trích; không thẻ."
+    },
+    {
+      "id": "ch05_s04", "ch": "ch05", "at": "ch05_2", "kind": "illus", "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Không có hình thật lúc ISS vào bóng Trái Đất cùng vị trí Parmitano lộn ngược (camera mũ chỉ ghi ánh đỏ tối, không cho thấy toàn cảnh). Sa bàn: nền đêm Trái Đất 9router + mô hình đoạn Mỹ của ISS (Destiny, Unity, Quest) 9router có ảnh tham chiếu thật I01; Remotion lo đường ranh bóng tối, chấm sáng vị trí, mũi tên xoay lộn ngược, camera. Không vẽ người. Dữ kiện F26, F30.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {"img": "bg02", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.0, "h": 1.0, "depth": 0.3, "pan": 30},
+          {"img": "sub04", "role": "subject", "x": 0.5, "y": 0.46, "w": 0.82, "h": 0.55, "depth": 1.2, "pan": 40}
+        ],
+        "items": [
+          {"tag": "path", "d": "M1620,90 C1560,330 1540,620 1600,1000", "at": "ch05_2:Sonne", "dur": 1.6, "color": "ice", "width": 2, "dashed": true, "grow": true},
+          {"tag": "text", "x": 1660, "y": 150, "text": "Erdschatten", "size": 44, "font": "sans", "anchor": "start", "at": "ch05_2:Sonne", "dur": 0.8, "color": "white"},
+          {"tag": "circle", "x": 1380, "y": 430, "r": 9, "at": "ch05_2+0.6", "dur": 0.6, "color": "ice", "fill": "ice"},
+          {"tag": "circle", "x": 1380, "y": 430, "r": 34, "at": "ch05_2+0.8", "dur": 0.8, "color": "ice", "width": 2, "dashed": true, "grow": true},
+          {"tag": "path", "d": "M1336,392 A58,58 0 1,1 1424,392 M1410,374 L1424,392 L1442,380", "at": "ch05_2:kopfüber", "dur": 1.0, "color": "ice", "width": 3}
+        ],
+        "camera": {"from": {"x": 0, "y": 0, "s": 1.0, "tilt": 0}, "to": {"x": -60, "y": 10, "s": 1.14, "tilt": 6}}
+      },
+      "reason": "ch05_2.s1 (~9,3 s): đường ranh bóng tối vẽ dần đúng từ 'Sonne geht unter', chấm sáng vị trí Parmitano, mũi tên xoay ở 'kopfüber'; camera đẩy về chấm sáng khi 'Sicht … verschwindet'."
+    },
+    {
+      "id": "ch05_s05", "ch": "ch05", "at": "ch05_2:Schlimmer", "kind": "illus", "depth": true,
+      "year": 2013,
+      "illus_method": "c",
+      "illus_reason": "Tiếp sa bàn S2 ở trạng thái đêm hẳn (sub05: cùng mô hình, chỉ còn viền sáng): mọi thứ tắt, chỉ còn sợi dây an toàn tự cuộn neo ở Quest thành đường sáng mảnh (lời trích nước che mũi, không có hình thật). Lộ trình dây và tay vịn dựng bằng Remotion; chiều dài 26 m theo F30. Không vẽ người.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {"img": "bg02", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.0, "h": 1.0, "depth": 0.3, "pan": 30},
+          {"img": "sub05", "role": "subject", "x": 0.5, "y": 0.46, "w": 0.82, "h": 0.55, "depth": 1.2, "pan": 40}
+        ],
+        "items": [
+          {"tag": "circle", "x": 1380, "y": 430, "r": 9, "dur": 0.3, "color": "ice", "fill": "ice"},
+          {"tag": "path", "d": "M1380,430 C1220,455 1060,505 900,548 S640,600 520,592", "at": "ch05_2:Schlimmer+0.4", "dur": 2.6, "color": "ice", "width": 2, "grow": true},
+          {"tag": "circle", "x": 1150, "y": 476, "r": 6, "at": "ch05_2:schüttelt", "dur": 0.4, "color": "ice", "width": 2},
+          {"tag": "circle", "x": 900, "y": 548, "r": 6, "at": "ch05_2:schüttelt+0.3", "dur": 0.4, "color": "ice", "width": 2},
+          {"tag": "circle", "x": 690, "y": 590, "r": 6, "at": "ch05_2:schüttelt+0.6", "dur": 0.4, "color": "ice", "width": 2},
+          {"tag": "text", "x": 960, "y": 470, "text": "Sicherungsleine · 26 m", "size": 40, "font": "sans", "anchor": "middle", "at": "ch05_2:Schlimmer+1.6", "dur": 0.8, "color": "white"},
+          {"tag": "text", "x": 520, "y": 680, "text": "Quest", "size": 46, "font": "sans", "anchor": "middle", "at": "ch05_2:Es#2", "dur": 0.8, "color": "white"}
+        ],
+        "camera": {"from": {"x": -60, "y": 10, "s": 1.14, "tilt": 6}, "to": {"x": 40, "y": 0, "s": 1.04, "tilt": 2}}
+      },
+      "reason": "ch05_2.s2-s3 (~7,7 s): trạm tắt hẳn, chỉ dây sáng chạy từ chấm Parmitano về Quest, 3 tay vịn hiện dần; nhãn „Quest“ ở 'Es wird nur schlimmer' báo trước lối thoát của ch05_5. Khối sa bàn liền ~17 s."
+    },
+    {
+      "id": "ch05_s06", "ch": "ch05", "at": "ch05_3", "kind": "clip", "src": "F01", "in": 302.0,
+      "year": 2013,
+      "reason": "'Augen nutzlos, Ohren taub, Funk kaum': găng tay che gần ống kính, tầm nhìn bị chắn (F01@301.7), ~5,5 s, hết trước 308.0."
+    },
+    {
+      "id": "ch05_s07", "ch": "ch05", "at": "ch05_3:Dann", "kind": "doc", "src": "D02",
+      "focus": {"at": "ch05_3:Helms", "x": 0.52, "y": 0.6, "scale": 2.6},
+      "year": 2013,
+      "reason": "Theo y_do: D02 (MIB 2014 Fig 1-1, mũ EMU có nước sau EVA-23) đúng câu 'oberer Teil des Helms voller Wasser', máy đẩy rất chậm vào ảnh mũ, scale 2.6 để chữ trang ra khỏi khung."
+    },
+    {
+      "id": "ch05_s08", "ch": "ch05", "at": "ch05_3:Ich", "kind": "still", "src": "I03", "motion": "in",
+      "year": 2013,
+      "reason": "'beim nächsten Atemzug Luft … nicht Flüssigkeit': cận mũ Parmitano EVA-23 16/7 (I03), đẩy chậm, giữ nguyên khung qua [PAUSE 1.2s] (y_do: không cắt trong khoảng lặng)."
+    },
+    {
+      "id": "ch05_s09", "ch": "ch05", "at": "ch05_4", "kind": "clip", "src": "F01", "in": 161.4,
+      "year": 2013,
+      "reason": "'Wie findet ein Mann zurück, der nichts sieht': găng tay đưa sát ống kính, khung bị che (F01@161.3), ~3,8 s, điểm vào khác ch03."
+    },
+    {
+      "id": "ch05_s10", "ch": "ch05", "at": "ch05_4:Parmitano", "kind": "still", "src": "I04", "motion": "in",
+      "year": 2013,
+      "reason": "'Parmitano geht seine Möglichkeiten durch': ảnh camera mũ EVA-23 16/7 (I04), nhịp lặng trước chi tiết van."
+    },
+    {
+      "id": "ch05_s11", "ch": "ch05", "at": "ch05_4:Neben", "kind": "doc", "src": "D03",
+      "focus": {"at": "ch05_4:Ohr", "x": 0.33, "y": 0.39, "scale": 2.6},
+      "year": 2013,
+      "reason": "Theo y_do: sơ đồ bộ đồ EMU (MIB 2014 Fig 3-1), máy đẩy vào vùng mũ cạnh tai trái đúng từ 'Ohr' (F29); chỉ phần đầu, không gắn nhãn tên van."
+    },
+    {
+      "id": "ch05_s12", "ch": "ch05", "at": "ch05_4:Würde", "kind": "still", "src": "I02", "motion": "in",
+      "year": 2013,
+      "reason": "'kontrollierter Druckverlust, Wasser aus dem Anzug': cận kính mũ EVA-23 (I02), đẩy chậm; lời là giả định, hình không khẳng định van đã mở."
+    },
+    {
+      "id": "ch05_s13", "ch": "ch05", "at": "ch05_4:Er#3", "kind": "clip", "src": "F01", "in": 176.0,
+      "year": 2013,
+      "reason": "'hebt sich diese Idee … auf': Parmitano tiếp tục bên dây cáp, thiết bị (F01@175.6), ~3,6 s, nằm trong cảnh 175.6-182.7."
+    },
+    {
+      "id": "ch05_s14", "ch": "ch05", "at": "ch05_5", "kind": "clip", "src": "F01", "in": 254.2,
+      "year": 2013,
+      "reason": "'hält sich an das, was er fühlen kann': cận bàn tay găng lần trên vỏ kim loại (F01@253.6), ~3,5 s, hết trước 258.4."
+    },
+    {
+      "id": "ch05_s15", "ch": "ch05", "at": "ch05_5:Seine", "kind": "still", "src": "I01", "motion": "auto",
+      "year": 2013,
+      "reason": "'Sicherungsleine … an der Schleuse Quest verankert, 26 Meter': toàn cảnh EVA-23 16/7/2013 (I01), phi hành gia trên thân trạm; lời không chỉ vào sợi dây trong hình."
+    },
+    {
+      "id": "ch05_s16", "ch": "ch05", "at": "ch05_5:Der#2", "kind": "clip", "src": "F01", "in": 258.5,
+      "year": 2013,
+      "reason": "'Der leichte Zug der Leine zeigt ihm die Richtung': găng tay lần theo dây cáp trên vỏ (F01@258.4), ~3,3 s, hết trước 262.0."
+    },
+    {
+      "id": "ch05_s17", "ch": "ch05", "at": "ch05_5:Faden", "kind": "clip", "src": "F01", "in": 168.5,
+      "year": 2013,
+      "reason": "'Ein Faden durch die Dunkelheit … Den Rest erledigen seine Hände': găng tay che ống kính rồi thao tác (F01@168.4), ~4,4 s, hết trước 175.6."
+    },
+    {
+      "id": "ch05_s18", "ch": "ch05", "at": "ch05_5:Sie", "kind": "clip", "src": "F01", "in": 264.0,
+      "year": 2013,
+      "reason": "'Sie kennen die Haltegriffe': bàn tay Parmitano trên thân trạm, tay vịn (F01@263.8), ~5 s; không dùng F10 (lệnh phiên), lời Köln/Houston chỉ ở tiếng đọc."
+    },
+    {
+      "id": "ch05_s19", "ch": "ch05", "at": "ch05_6", "kind": "clip", "src": "F01", "in": 140.0,
+      "year": 2013,
+      "reason": "'Stück für Stück … erreicht die Luftschleuse Quest': găng tay lần tới, camera trong vùng chốt gió (F01@139.8), ~4,8 s, hết trước 146.0."
+    },
+    {
+      "id": "ch05_s20", "ch": "ch05", "at": "ch05_6:Er#4", "kind": "clip", "src": "F01", "in": 154.4,
+      "year": 2013,
+      "reason": "'zieht sich hinein … wartet auf Chris Cassidy … in Sicherheit, so scheint es': Parmitano trong vùng chốt gió (F01@154.2), ~6,3 s, hết trước 161.0; không thẻ tên Cassidy (không có trong khung)."
+    },
+    {
+      "id": "ch05_s21", "ch": "ch05", "at": "ch05_6:Doch", "kind": "clip", "src": "F01", "in": 128.5,
+      "year": 2013,
+      "reason": "'der Helm muss noch eine ganze Weile auf seinem Kopf bleiben': cận mũ và bộ đồ Parmitano (F01@128.4), ~3,3 s, hết trước 132.7."
+    },
+    {
+      "id": "ch05_s22", "ch": "ch05", "at": "ch05_6:Warum", "kind": "clip", "src": "F01", "in": 150.0,
+      "year": 2013,
+      "reason": "Câu treo 'Warum ist es in der Schleuse nicht vorbei?': camera trong chốt gió (F01@147.0), ~2,5 s tới hết chương, hết trước 153.0."
+    }
+  ],
+  "ai_assets": [
+    {
+      "id": "bg02",
+      "file": "media/img/bg02.png",
+      "kind": "illustration",
+      "role": "bg",
+      "size": "1920x1080",
+      "prompt": "Dark background plate for a documentary scale-model illustration, 16:9. View from low Earth orbit at orbital night: the lower 40% of the frame is the night side of Earth, almost black, with very faint scattered warm city-light specks and a soft dark-blue curve of the limb; a thin, dim cold-blue airglow line along the horizon; the upper 60% is deep near-black space with only a few very faint stars. On the far right edge a barely visible fading remnant of daylight on the horizon, as if the sun has just set. No spacecraft, no station, no objects, no text, no logos, no people. Muted desaturated palette: charcoal, slate, cold ice-blue (#9fc3d9 range) only. Matte documentary infographic look, fine film grain, low contrast so a model placed in the centre reads clearly.",
+      "refs": [],
+      "facts": "F26",
+      "year": 2013,
+      "origin": "ai",
+      "check": "nền chung chung (đêm quỹ đạo), không cần ref vật có tên; không lộ trạm hay vật thể hiện đại"
+    },
+    {
+      "id": "sub04",
+      "file": "media/img/sub04.png",
+      "kind": "illustration",
+      "role": "subject",
+      "size": "1792x1024, transparent background",
+      "prompt": "Documentary scale-model (sa-ban) illustration of the US segment of the International Space Station as it looked in 2013, seen from the side, slightly from below, at orbital dusk. Match the reference photo for hull details: white cylindrical modules with grey micrometeoroid panels, silver foil insulation, handrails along the hull. Composition (important): the Quest joint airlock (short cylinder with a larger equipment lock and a smaller crew lock with a round hatch at its outer end) sits on the LEFT, its outer crew-lock hatch at about 27% from the left edge and 55% from the top; attached to its right is the Unity node, then the long Destiny laboratory module stretching toward the RIGHT edge (to about 85% from the left); part of the truss structure above, cropped. Lighting: last cold rim light from the right side only, most surfaces already falling into deep shadow, low contrast. No astronauts, no people, no suits, no Soyuz, no Dragon or modern vehicles, no solar arrays in the foreground. Style: clean semi-realistic 3D model render, matte, muted palette (white, light grey, slate, cold ice-blue rim). Transparent background (PNG alpha), no text, no labels, no arrows, no logos.",
+      "refs": ["media/raw/I01-ISS036-E-020862-EVA-23-Spacewalk-July-16-2013.jpg"],
+      "facts": "F26, F30",
+      "year": 2013,
+      "origin": "ai",
+      "check": "vật có tên (ISS/Quest): soi 'đúng chi tiết' với I01 (vỏ, lớp bạc, tay vịn) và hình dạng Quest (2 khoang, cửa tròn ngoài cùng); không vật thể sau 2013; không người; kiểm mép cắt check_cutout.py"
+    },
+    {
+      "id": "sub05",
+      "file": "media/img/sub05.png",
+      "kind": "illustration",
+      "role": "subject",
+      "size": "1792x1024, transparent background",
+      "prompt": "Same model as the first reference image (sub04): identical camera angle, framing, module positions and scale, so the two images can be cross-cut. Only the lighting changes: full orbital night. The station is almost completely dark, only a very faint cold-blue rim outlining the module edges and the round outer hatch of the Quest airlock on the left; no sunlight anywhere. No astronauts, no people, no lights or lamps added. Muted palette (near-black, slate, faint ice-blue rim). Transparent background (PNG alpha), no text, no labels, no arrows, no logos.",
+      "refs": ["media/img/sub04.png", "media/raw/I01-ISS036-E-020862-EVA-23-Spacewalk-July-16-2013.jpg"],
+      "facts": "F26, F30",
+      "year": 2013,
+      "origin": "ai",
+      "check": "đồng bộ khung với sub04 (cùng góc, cùng vị trí Quest x≈0,27); soi 'đúng chi tiết' với I01; kiểm mép cắt"
+    }
+  ]
+}

@@ -1,0 +1,2039 @@
+{
+ "s00_02": {
+  "h0": "92bb473c7eb8",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "34ecb1f15063",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Hình cho thấy phi hành gia đang làm việc bên ngoài ISS; thẻ ngày và địa điểm khớp lời."
+ },
+ "ch03_s11": {
+  "h0": "073593996207",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "34ecb1f15063",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Khung đầu sau điểm cắt 10,7 giây vẫn cho thấy cụm ba lô trắng số 3 như khung cuối cảnh trước, nên hai cú máy hơi trùng hình."
+ },
+ "s00_04": {
+  "h0": "7ba42e15de00",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "34ecb1f15063",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ảnh cận mũ và cờ Ý từ đúng buổi EVA-23 phù hợp với lời tả nước lan tới tai và mắt."
+ },
+ "s00_05": {
+  "h0": "abfa96461164",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "34ecb1f15063",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Khung đầu ở 20,7 giây bị một vật sát ống kính che phần lớn; các khung sau thấy rõ bộ đồ."
+ },
+ "s00_06": {
+  "h0": "ca27794ff312",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "34ecb1f15063",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ảnh đúng buổi EVA nhưng không giúp người xem hình dung phép so sánh với một chai nước lớn."
+ },
+ "s00_07": {
+  "h0": "9713cce751c8",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "23e43b27c981",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Cả ba khung đều là cận cảnh găng tay và thành ISS còn sáng; không thấy sự chuyển sang vùng tối mà lời kể nhấn mạnh."
+ },
+ "s00_10": {
+  "h0": "1524df7d2d0b",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "23e43b27c981",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ba giây đầu lời gốc của Luca Parmitano chỉ thấy găng tay và thành ISS, không thấy người nói."
+ },
+ "s00_11": {
+  "h0": "ecdcaa99956e",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "faa2a5683f1f",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Ba khung cho thấy hoạt động bên ngoài ISS, phù hợp với tư liệu EVA năm 2013; đoạn này không có lời đối chiếu."
+ },
+ "s00_12": {
+  "h0": "94608a389e89",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "23e43b27c981",
+  "ts": "2026-12-08T16:37:25",
+  "note": ""
+ },
+ "s00_13": {
+  "h0": "7c9a77869a58",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "bf166ca9a3da",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Chân dung đúng Luca Parmitano, khớp ảnh tham chiếu I14 và lời gọi tên."
+ },
+ "s00_14": {
+  "h0": "38a39d63d19b",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "bf166ca9a3da",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Trang báo cáo NASA đúng chủ đề, nhưng sơ đồ EMU toàn trang quá nhỏ và không cho thấy kết luận rằng nước không đến từ túi uống."
+ },
+ "ch01_s01": {
+  "h0": "a7da31bb1d61",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "15e3b8b294a6",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Cả ba khung đều ở ISS, nên chưa minh họa được vế giả định nước chảy xuống trên Trái Đất."
+ },
+ "ch01_s02": {
+  "h0": "075df22647be",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "15e3b8b294a6",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ảnh nước trong mũ đúng sự cố nhưng quá nhỏ trong khung toàn trang; hình cũng xuất hiện khi lời vẫn đang kể giả định trên Trái Đất."
+ },
+ "ch01_s03": {
+  "h0": "0e2774d49b5a",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "15e3b8b294a6",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ở các khung sau, đáy giọt bị cắt và chữ «Oberflächenspannung» đè lên giọt. Hình cũng chưa phân biệt sức căng bề mặt với sự bám ướt trên kính."
+ },
+ "ch01_s05": {
+  "h0": "c4a1d5e0bc73",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "64352581cafb",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ở khung 2–3, đường dẫn «Stoffhaube» dừng sát vỏ mũ trong suốt, chưa chỉ rõ lớp mũ vải màu tối bên trong."
+ },
+ "ch01_s06": {
+  "h0": "b98a7bde427b",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "64352581cafb",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Cả ba khung chủ yếu cho thấy lưng và tay phi hành gia; khó thấy kính chắn ngăn tay chạm mặt như lời kể."
+ },
+ "ch01_s07": {
+  "h0": "351154a7e966",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "64352581cafb",
+  "ts": "2026-12-08T16:37:25",
+  "note": ""
+ },
+ "ch01_s09": {
+  "h0": "0f8070a297e1",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "6fadce32b846",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Bìa đúng báo cáo điều tra của NASA về sự cố nước lọt vào bộ đồ EVA trên ISS."
+ },
+ "ch01_s10": {
+  "h0": "85df1f66b0b4",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "64352581cafb",
+  "ts": "2026-12-08T16:37:25",
+  "note": ""
+ },
+ "c02_09": {
+  "h0": "d903960e66be",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "ddda7466cb3b",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Các khung rõ là minh họa mô hình dưới nước; phần tô sáng từng đoạn khớp với lời. Chữ «NBL Houston» chỉ địa điểm."
+ },
+ "c02_10": {
+  "h0": "e923a9f3ef90",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "ddda7466cb3b",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Tay vịn, đường chỉ dẫn và cửa khóa khí minh họa đúng nội dung lời kể."
+ },
+ "c02_13": {
+  "h0": "09fdef05db4d",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "ddda7466cb3b",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Cảnh chuẩn bị của Soyuz TMA-09M phù hợp với câu giới thiệu tên sứ mệnh Volare; góc máy khác cảnh vận chuyển trước đó."
+ },
+ "c02_15": {
+  "h0": "86e7ea6281a1",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "bba9e250d701",
+  "ts": "2026-12-09T01:27:56",
+  "note": "Khung cuối nối Columbus với Oberpfaffenhofen và đánh dấu München riêng, đúng lời."
+ },
+ "c02_16": {
+  "h0": "9d3f76d59b85",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "000b31ff51c6",
+  "ts": "2026-12-08T22:40:38",
+  "note": ""
+ },
+ "c02_17": {
+  "h0": "87d6e859d433",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "000b31ff51c6",
+  "ts": "2026-12-08T22:40:38",
+  "note": ""
+ },
+ "c02_23": {
+  "h0": "823f2e1386f1",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "22ba94edf35d",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Ảnh EVA-23 không cho thấy số sê-ri 3011 mà lời nhấn mạnh."
+ },
+ "s069": {
+  "h0": "54ce18148f6c",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "22ba94edf35d",
+  "ts": "2026-12-08T22:40:38",
+  "note": ""
+ },
+ "s121": {
+  "h0": "f36be507ec28",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "a4de3afd34dc",
+  "ts": "2026-12-08T22:40:38",
+  "note": ""
+ },
+ "ch03_s22": {
+  "h0": "657efb7413d0",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "6256b697a251",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ảnh Cassidy thao tác với bộ đồ EMU có liên quan đến sự cố, nhưng không trực tiếp minh họa lời tả nước lạnh và có vị lạ."
+ },
+ "s001": {
+  "h0": "5dc130e2c698",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "6256b697a251",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ảnh Parmitano trong khoang Quest đúng bối cảnh, nhưng các ống thấy trong ảnh không minh họa rõ mạng ống sát da."
+ },
+ "ch03_s27": {
+  "h0": "52f1f0ff26f7",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "57834634a0b5",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Hình họp báo NASA về sự cố phù hợp với đoạn chuyển từ nghi vấn túi nước uống sang vòng làm mát."
+ },
+ "ch03_s31": {
+  "h0": "b0b1e566c3f4",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "57834634a0b5",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Các khung EVA từ tư liệu về chính chuyến đi bộ bị kết thúc sớm phù hợp với báo cáo nước tiếp tục dâng."
+ },
+ "s123": {
+  "h0": "a33bb3475c0d",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "cf930b3887e0",
+  "ts": "2026-12-08T17:16:16",
+  "note": ""
+ },
+ "ch03_s35": {
+  "h0": "4fea352b8fcf",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "85a0644f0d27",
+  "ts": "2026-12-09T00:51:29",
+  "note": ""
+ },
+ "s04_03": {
+  "h0": "03c86230e468",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "26ed0629a061",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ba giây đầu tiếng gốc của Shane Kimbrough không thấy người nói; hình EVA đúng bối cảnh cuộc gọi."
+ },
+ "s04_04": {
+  "h0": "ab4c129c3a81",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "a4de3afd34dc",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Người áo xanh ở tiền cảnh che phần lớn thao tác trong khoang ở cả bốn khung."
+ },
+ "s04_06": {
+  "h0": "5c6e1d717d1d",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "26ed0629a061",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ảnh Cassidy trong khoang khóa khí đúng bối cảnh EVA, nhưng không làm rõ khác biệt giữa hai lệnh Terminate và Abort."
+ },
+ "s125": {
+  "h0": "91bafed55a8b",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "26ed0629a061",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ảnh Trái Đất nhìn từ quỹ đạo không minh họa thao tác bỏ dở công việc và quay ngay vào khoang khóa khí."
+ },
+ "s04_08": {
+  "h0": "c42091cd300f",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "3ccf4dd96dc6",
+  "ts": "2026-12-08T16:37:25",
+  "note": ""
+ },
+ "s003": {
+  "h0": "44245b8c3005",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "3ccf4dd96dc6",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ảnh Parmitano đeo tai nghe không làm rõ sự khác nhau giữa rời đi ngay và cất dụng cụ trước khi rời đi."
+ },
+ "s04_11": {
+  "h0": "0177f48c7974",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "3ccf4dd96dc6",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ba khung EVA gần như giống nhau; không nhận rõ phi hành gia hay hướng về khoang khóa khí."
+ },
+ "s127": {
+  "h0": "e46f90bc91c7",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "07ecf66ccc84",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ảnh Trái Đất nhìn từ ISS giữ được bối cảnh quỹ đạo nhưng không giúp người xem hiểu liên lạc với Houston đang đứt quãng."
+ },
+ "s074": {
+  "h0": "e9a2dadef99b",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "07ecf66ccc84",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ảnh Parmitano làm việc trong ISS phù hợp với câu chuyển; lời không nói ảnh ghi lại khoảnh khắc sự cố."
+ },
+ "s04_19": {
+  "h0": "a4dd861a4c72",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "b012f5a285fe",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Ảnh ban ngày minh họa góc nhìn từ quỹ đạo, nhưng chưa làm rõ đoạn ISS đi qua bóng Trái Đất."
+ },
+ "s04_20": {
+  "h0": "5145338ba24a",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "6c22d4509caa",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Cả ba khung là họp báo NASA năm 2013; lời nêu chu kỳ quỹ đạo, không khẳng định đây là hình ISS đi vào bóng tối."
+ },
+ "ch05_s05": {
+  "h0": "92953a1c635c",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "893f0e599694",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Cả ba khung minh họa đường về Quest, chưa diễn tả việc nước che mũi và càng tệ hơn khi Parmitano lắc đầu."
+ },
+ "ch05_s06": {
+  "h0": "d2bc3bc13732",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "893f0e599694",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Tư liệu EVA năm 2013 đúng bối cảnh; góc quay ngoài mũ không mâu thuẫn với lời kể về thị giác, thính giác và liên lạc."
+ },
+ "s004": {
+  "h0": "62679ac16f44",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "893f0e599694",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Cận cảnh thao tác trong EVA năm 2013 giữ đúng bối cảnh; đây không phải hình bên trong mũ."
+ },
+ "s005": {
+  "h0": "0fd9a968313b",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "893f0e599694",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Phòng điều khiển của chính sự kiện là góc nhìn phù hợp khi đọc lời Parmitano về nguy cơ hít phải nước."
+ },
+ "ch06_s16": {
+  "h0": "a1bd568c0a99",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "3d23b6ab9094",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Cả ba khung chỉ cho thấy tổ bay trong ISS, chưa giúp người xem hình dung phương án xả nước khỏi bộ đồ."
+ },
+ "s008": {
+  "h0": "7b0c3898a85d",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "8697a7e1a77c",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ba khung EVA phù hợp với câu kể Parmitano để dành phương án đó đến phút chót; hình không cho thấy van đã được mở."
+ },
+ "ch05_s17": {
+  "h0": "c1005ea583c3",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "1fba2e6c7013",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Thiết bị lấn khung, khó nhìn rõ chiếc mũ mà lời đang nhấn mạnh."
+ },
+ "ch06_s03": {
+  "h0": "d7c56e5e3fe8",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "741b21c91ae6",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Cảnh họp báo NASA năm 2013, có tên Kenneth Todd, phù hợp làm tư liệu bối cảnh cho lời giải thích về rủi ro."
+ },
+ "s081": {
+  "h0": "06db09e1d428",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "741b21c91ae6",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ảnh phòng điều khiển phù hợp bối cảnh nhưng không thể hiện trực tiếp lúc bắt đầu tái tăng áp."
+ },
+ "s082": {
+  "h0": "ae025273ba0a",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "741b21c91ae6",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ảnh phòng điều khiển phù hợp bối cảnh nhưng không thể hiện mốc kết thúc EVA hay thời lượng 1 giờ 32 phút."
+ },
+ "s083": {
+  "h0": "bec5eeae48b4",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "459b8a74105a",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Khung phòng điều khiển phù hợp với lời kể về liên lạc vô tuyến với Parmitano gần như bị cắt đứt."
+ },
+ "s085": {
+  "h0": "4c2787041553",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "459b8a74105a",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Toàn cảnh phòng điều khiển không mâu thuẫn với lời, nhưng không minh họa trực tiếp việc Parmitano giữ bình tĩnh và thở nông bằng miệng."
+ },
+ "s00_01": {
+  "h0": "22c18ec5c97f",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "c080aa71b837",
+  "ts": "2026-12-08T23:48:50",
+  "note": "Tư liệu đúng sự kiện năm 2013; khung 2–3 cho thấy động tác giơ ngón cái, khớp lời kể."
+ },
+ "ch06_s13": {
+  "h0": "3308ab08d4b7",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "5244b0e6b834",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Các khung cho thấy tay thao tác cạnh cửa, nhưng chưa thấy rõ cửa trong mở như lời kể."
+ },
+ "ch06_s17": {
+  "h0": "2ba7f61ac911",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e4f452f967f8",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Ảnh và thẻ ghi đúng Pavel Vinogradov, nhưng hàng này chỉ có chân dung ông trong khi lời còn gọi tên Fjodor Jurtschichin và Karen Nyberg."
+ },
+ "ch06_s21": {
+  "h0": "42817bc01a20",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "a1aea54c43bb",
+  "ts": "2026-12-08T16:37:25",
+  "note": ""
+ },
+ "ch06_s22": {
+  "h0": "282c7cb5d349",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "111ce922f282",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Ảnh khoang Quest hợp với phần hậu sự cố, nhưng không cho thấy nhóm điều tra xem lại sự kiện một tuần trước."
+ },
+ "s07_01": {
+  "h0": "d90ef99539d0",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "a1aea54c43bb",
+  "ts": "2026-12-08T16:37:25",
+  "note": ""
+ },
+ "s092": {
+  "h0": "080715239543",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "a36a420ea23e",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Phòng điều khiển phù hợp với lời nhắc về liên lạc vô tuyến, nhưng nét cười trong ảnh hơi lệch với câu báo có nước trong mũ."
+ },
+ "s016": {
+  "h0": "f039cf66758c",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e14f4ab40bf0",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Khung họp báo NASA không cho biết ngày quay; thanh EVA-22–EVA-23 chỉ là dòng thời gian chương."
+ },
+ "s07_10": {
+  "h0": "31e7aabfbd94",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e14f4ab40bf0",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Trang báo cáo quá nhỏ để đọc và che một phần thanh thời gian. Năm 2014 là năm báo cáo, không phải năm EMU 3011 ra ngoài lần nữa."
+ },
+ "s093": {
+  "h0": "92cf2527680c",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e14f4ab40bf0",
+  "ts": "2026-12-08T16:37:25",
+  "note": ""
+ },
+ "ch08_s03": {
+  "h0": "04c97c5b01f6",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "590930c867ef",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Minh họa phân biệt được quạt, bơm nước và trống tách ẩm, đúng ba chức năng trong lời."
+ },
+ "ch08_s04": {
+  "h0": "f49ebafacd93",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "590930c867ef",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Mép dưới cắt mất một phần vành trống ở cả ba khung, nên không thấy trọn vòng lỗ."
+ },
+ "s021": {
+  "h0": "6012587f087f",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "590930c867ef",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Cảnh phòng điều khiển đúng bối cảnh nhưng không giúp người xem thấy tám lỗ hay hình dung kích thước 0,7 mm."
+ },
+ "s023": {
+  "h0": "fe5007fb2306",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "590930c867ef",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Các khung trong khoang khí khóa cho thấy phi hành đoàn xử lý bộ đồ, nhưng không làm rõ nước tràn vào luồng khí theo đường nào."
+ },
+ "s132": {
+  "h0": "96b61a8ec073",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e4f452f967f8",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Ảnh Trái Đất từ ISS dùng được để chuyển đoạn, nhưng không giúp người xem theo câu hỏi silicat đến từ đâu."
+ },
+ "ch03_s32": {
+  "h0": "6bc5b1a8a7dd",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "ce56b00b014f",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ba khung từ tư liệu về cuộc EVA bị kết thúc sớm phù hợp với câu chuyển, không bị dùng để chỉ đích danh bộ lọc."
+ },
+ "s134": {
+  "h0": "0ebb59ea3cc0",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "ce56b00b014f",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ảnh Trái Đất không gây nhầm về sự kiện nhưng không làm rõ việc phía Mỹ dừng các EVA thường lệ."
+ },
+ "s108": {
+  "h0": "677452c27ed4",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "9f93b4750027",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ảnh chuẩn bị EVA 23 trong khoang Quest đúng bối cảnh, nhưng không cho thấy nhóm đã chấp nhận giả thuyết mà không kiểm chứng."
+ },
+ "s109": {
+  "h0": "ec0715f6c1f1",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "9f93b4750027",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ảnh xử lý sự cố video trong khoang khí chỉ cho thấy bối cảnh bộ đồ EMU, không cho thấy túi nước hay lượng nước được nhắc đến."
+ },
+ "ch09_s12": {
+  "h0": "7c095701d368",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "9f93b4750027",
+  "ts": "2026-12-08T16:37:25",
+  "note": ""
+ },
+ "ch09_s14": {
+  "h0": "8c1daed2c5bd",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "9f93b4750027",
+  "ts": "2026-12-08T16:37:25",
+  "note": ""
+ },
+ "s111": {
+  "h0": "a86eefb0096b",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "46ce11e2c69e",
+  "ts": "2026-12-08T16:37:25",
+  "note": ""
+ },
+ "ch09_s16": {
+  "h0": "57309865fb63",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "46ce11e2c69e",
+  "ts": "2026-12-08T16:37:25",
+  "note": ""
+ },
+ "s112": {
+  "h0": "a6362d409aea",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "46ce11e2c69e",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ảnh Parmitano thao tác trên ISS đúng nhân vật, nhưng không cho thấy báo cáo mà lời đang nhắc."
+ },
+ "s113": {
+  "h0": "f6d156dc59b6",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "46ce11e2c69e",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Khung Cassidy trong khoang khí chỉ dẫn vào chủ đề bộ đồ; chưa thấy hai bộ phận mới mà lời giới thiệu."
+ },
+ "ch09_s21": {
+  "h0": "27131a41d248",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "31ba4d297252",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Cả ba khung là sơ đồ cắt lớp mũ, minh họa ống thở lấy khí từ trong bộ đồ."
+ },
+ "ch09_s31": {
+  "h0": "6471b6c6c1ac",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "0e156990c001",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Minh họa mũ và ống thở khớp lời, nhưng vòng chỉ ở hai khung cuối nằm cao phía sau tai, chưa chỉ rõ vị trí kiểm tra ẩm ở gáy. Chữ “HAP Check” còn bằng tiếng Anh."
+ },
+ "s049": {
+  "h0": "d05d66b5b6df",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "4926726e47bd",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Lời có nhắc lại năm 2013 nên dùng tư liệu năm đó để hồi chiếu là phù hợp, nhưng ba khung không cho thấy số 3011 hay FPS đã thay."
+ },
+ "s10_05": {
+  "h0": "d69d481eede8",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "4926726e47bd",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ảnh Maurer trong EVA-80 khớp sự kiện và thẻ ngày 23.3.2022."
+ },
+ "s10_06": {
+  "h0": "eb7003d30366",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "4926726e47bd",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Ảnh EVA-80 và thẻ giới thiệu đúng Maurer; góc chụp khác rõ cảnh liền trước."
+ },
+ "s10_18": {
+  "h0": "5d9897b15357",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "9c6fdae70aff",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Cận cảnh thiết bị khó nhận ra, nên câu kết về khoảng cách tám năm chưa gợi lại rõ chuyến EVA năm 2013."
+ },
+ "s10_20": {
+  "h0": "e6facd29f6df",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "0aca95b999cd",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Ảnh Parmitano ngoài ISS năm 2019 phù hợp với lời giới thiệu chuyến bay Beyond."
+ },
+ "s144": {
+  "h0": "dfe1efd08d1e",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "b748c7a42461",
+  "ts": "2026-12-08T17:40:57",
+  "note": "Khung nhìn qua Cupola đúng bối cảnh ISS năm 2013, nhưng chỉ minh họa nơi chốn, chưa làm rõ việc Parmitano viết lại sự cố."
+ },
+ "s146": {
+  "h0": "fbae5ca3335d",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "4fd9421d93c9",
+  "ts": "2026-12-08T16:37:25",
+  "note": "Khung phi hành gia bên bàn điều khiển hợp với ý về công nghệ trên ISS, nhưng không nhận ra chắc chắn người trong khung; cận mặt dễ gây nhầm tác giả khi đoạn trích vẫn tiếp tục."
+ },
+ "s073": {
+  "h0": "80f3d7c85564",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "bf166ca9a3da",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Các khung cho thấy góc nhìn EVA bên ngoài ISS, nhưng không nhận ra Luca Parmitano ở lần đầu lời gọi tên anh."
+ },
+ "s00_09": {
+  "h0": "7dd78a547ebc",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "bf166ca9a3da",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Cảnh EVA năm 2013 phù hợp với lời dẫn về cuộc gọi vô tuyến; không thấy chi tiết hình ảnh mâu thuẫn."
+ },
+ "ch01_s08": {
+  "h0": "624ef1d5ad59",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "bf166ca9a3da",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Ảnh đúng EVA-22 của Parmitano; thẻ 9. Juli 2013 phân biệt rõ lần EVA trước với mốc 16. Juli 2013 trên thanh chương."
+ },
+ "c02_02": {
+  "h0": "99c6b5bdff09",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "faa2a5683f1f",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Ảnh thời thơ ấu trong hồ sơ tổ bay hợp với lời kể về xuất thân; dải đen hai bên khá rộng nhưng không che ảnh."
+ },
+ "ch03_s04": {
+  "h0": "9fcc0a5f8a90",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "c69391033ff1",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Cả ba khung có dải đen rộng hai bên; người đứng ngoài đồng quá nhỏ nên không nhận ra người và hình chưa làm rõ vai trò phi công thử nghiệm."
+ },
+ "c02_04": {
+  "h0": "676ba88fca5c",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "c69391033ff1",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Khung đầu chồng hai ảnh; hai khung sau đúng Luca Parmitano nhưng còn dải đen hai bên. Lời nói tháng 5/2009; năm phát hành F05 không xác định năm chụp ảnh."
+ },
+ "c02_20": {
+  "h0": "fae104dd8363",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "22ba94edf35d",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Cả bốn khung đều là toàn cảnh ISS; không nhận ra Luca Parmitano khi lời gọi tên anh."
+ },
+ "s291": {
+  "h0": "14f14f22dc37",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "42a8f204acca",
+  "ts": "2026-12-08T22:49:05",
+  "note": ""
+ },
+ "s068": {
+  "h0": "329fc0130886",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "be03e13b80cc",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Cả ba khung là phỏng vấn Parmitano, không cho thấy hai phi hành gia tách ra làm việc theo hai hướng."
+ },
+ "ch03_s10": {
+  "h0": "c32387fbdd0c",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "7416e4bec0c8",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Cả ba khung EVA hợp bối cảnh, nhưng trong 3 giây đầu không nhận ra Luca Parmitano, người đang nói qua liên lạc vô tuyến."
+ },
+ "ch03_s20": {
+  "h0": "4c3c22fb12d7",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "a4de3afd34dc",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Cả ba khung đều không cho thấy rõ người đang nói là Chris Cassidy."
+ },
+ "s304": {
+  "h0": "363aee5a0595",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "63b2f3bdddd6",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Ảnh trong khoang khí cho thấy thao tác với bộ đồ, nhưng không chỉ rõ túi uống mà lời đang nói có dung tích gần một lít."
+ },
+ "ch03_s29": {
+  "h0": "f7c392fbf983",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "704e5f31726d",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Các khung EVA khớp bối cảnh, nhưng 3 giây đầu tiếng gốc không thấy Luca Parmitano."
+ },
+ "s04_05": {
+  "h0": "c074d035ae4b",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "cf930b3887e0",
+  "ts": "2026-12-08T17:16:16",
+  "note": ""
+ },
+ "s086": {
+  "h0": "cd3406355da3",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "a4de3afd34dc",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Khung tĩnh cho thấy hai người dưới mặt đất, không thấy Luca Parmitano khi nghe tiếng gốc của anh."
+ },
+ "s04_16": {
+  "h0": "23582056f50f",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "0e74d0e023fb",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Cảnh hỗ trợ ở cửa khoang cho thấy phần xử lý sau đó, không cho thấy nước đã tới tai nghe và micrô trong mũ vải."
+ },
+ "s308": {
+  "h0": "cfbfc41c6aa8",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "0e74d0e023fb",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Cả ba khung dùng cảnh tổ bay trong khoang làm bối cảnh cho câu hỏi; không nhận ra Parmitano và không thấy anh quay về một mình."
+ },
+ "ch05_s04": {
+  "h0": "58250b877fae",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "f577fd5960ef",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Sa bàn thể hiện bóng Trái Đất, nhưng ở hai khung cuối, ký hiệu phi hành gia quá nhỏ để thấy rõ cú xoay đầu xuống."
+ },
+ "s115": {
+  "h0": "5e5078ef8907",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "f577fd5960ef",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Ảnh đúng tổ bay Expedition 36, nhưng cảnh cả nhóm cười tạo sắc thái lệch với câu hỏi căng thẳng về việc quay về khi không thấy và gần như không nghe được."
+ },
+ "s116": {
+  "h0": "d9285295061a",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "9080d1c72f56",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Ảnh tổ bay có tay nắm thanh vịn, nhưng cả nhóm cười và tạo dáng, lệch sắc thái với lời kể về lúc Parmitano phải dò đường bằng tay."
+ },
+ "s313": {
+  "h0": "343126c92a4b",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e75cd4ea6231",
+  "ts": "2026-12-09T01:35:42",
+  "note": "Khung cận mũ phù hợp với lời, nhưng chưa thấy rõ van an toàn cạnh tai trái."
+ },
+ "s129": {
+  "h0": "ceb56ad150f6",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "1e3ad825a00d",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Khung Trái Đất giữ được nhịp cho câu giả định, nhưng không nối rõ với nguy cơ tháo mũ quá sớm."
+ },
+ "ch06_s06": {
+  "h0": "93bec663d3e2",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e4f452f967f8",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Đúng cảnh cứu hộ năm 2013, nhưng người ở tiền cảnh che cửa khoang; các khung mẫu không cho thấy rõ lúc cửa trong mở."
+ },
+ "ch06_s07": {
+  "h0": "d1bf631a92d0",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "97877899d4ab",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Cả ba khung là họp báo NASA, không cho thấy phòng điều khiển lúc mặt đất chưa biết lượng nước trong mũ."
+ },
+ "s350": {
+  "h0": "8b5535ef3524",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "97877899d4ab",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Toàn cảnh ngoài ISS hợp với đoạn hồi tưởng về chuyến đi bộ, nhưng không nhận ra Cassidy trong các khung."
+ },
+ "ch06_s15": {
+  "h0": "6865986daf9a",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "2f888a581028",
+  "ts": "2026-12-09T00:51:29",
+  "note": "Ba khung khớp cảnh tổ bay hỗ trợ tháo mũ, nhưng người đứng trước che khuất thao tác; không thấy rõ khối nước hay khăn."
+ },
+ "s319": {
+  "h0": "63c2d0284c23",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "111ce922f282",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Tư liệu khoang khí cho thấy tổ bay hỗ trợ tháo đồ và nối tiếp tự nhiên sang cảnh tháo mũ."
+ },
+ "s229": {
+  "h0": "c417c7235cca",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "111ce922f282",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Trang báo cáo đúng loại tư liệu nhưng bảng quá nhỏ, mép trang che giữa thanh thời gian. Năm 2014 là năm báo cáo; khoảng 57 phút thuộc sự cố năm 2013."
+ },
+ "s232": {
+  "h0": "025078fd1f15",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "db8b48eb57ed",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Trang tài liệu thu nhỏ nên khó thấy đoạn về van cắn; nền giấy trắng cũng làm chìm một phần chữ trên thanh thời gian."
+ },
+ "s322": {
+  "h0": "3926153aa9df",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "2e9dd632f5f0",
+  "ts": "2026-12-08T21:11:49",
+  "note": "Ảnh Cassidy trên ISS đúng bối cảnh sứ mệnh, nhưng không cho thấy dấu hiệu nước trong mũ sau EVA-22 mà lời đang nhấn mạnh."
+ },
+ "s100": {
+  "h0": "c08aeffd14b2",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "85c3304a6923",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Ảnh Cassidy thao tác với mạch EMU đúng bối cảnh, nhưng không cho thấy cặn trong tang trống."
+ },
+ "s242": {
+  "h0": "cdc115c6731a",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "85c3304a6923",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Khung mục lục báo cáo 2014 đúng bối cảnh điều tra, nhưng không đọc được mục nào xác nhận bộ lọc ALCLR."
+ },
+ "s105": {
+  "h0": "ba6dd0b30f90",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e4defa1fc697",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Khung Cupola đúng bối cảnh ISS; lời dẫn không kể một hành động hay sự kiện cụ thể."
+ },
+ "s248": {
+  "h0": "1bcafce6d904",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e4defa1fc697",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Khung dùng đúng báo cáo NASA, nhưng trang thu nhỏ khiến cụm phân loại khó đọc và làm chìm một phần thanh thời gian."
+ },
+ "s106": {
+  "h0": "908a17e1348f",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "472025d5fb98",
+  "ts": "2026-12-08T17:16:16",
+  "note": ""
+ },
+ "s369": {
+  "h0": "8e735814da07",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "2f888a581028",
+  "ts": "2026-12-09T00:51:29",
+  "note": "Ảnh cho thấy thao tác ở cổ mũ, nhưng không thấy rõ miếng đệm hay việc kiểm tra nó."
+ },
+ "s135": {
+  "h0": "543becbe001f",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "bcffc31cb45a",
+  "ts": "2026-12-08T20:58:56",
+  "note": ""
+ },
+ "s364": {
+  "h0": "a1e2cebab12d",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "9f19474b8e92",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Ảnh phi hành gia mặc bộ đồ EVA năm 2013 phù hợp với câu hồi chiếu về sự cố của đồng khóa Gerst."
+ },
+ "s136": {
+  "h0": "1e96d298bf70",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "d4580d7f2331",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Toàn cảnh ISS năm 2022 phù hợp với lời về việc NASA cho phép nối lại các chuyến đi bộ ngoài không gian; khung không bị giới thiệu là ảnh của chuyến đi đầu tiên sau đó."
+ },
+ "s139": {
+  "h0": "6660d63d3873",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "edb3f2f1c683",
+  "ts": "2026-12-08T17:16:16",
+  "note": ""
+ },
+ "s140": {
+  "h0": "4484e885cf31",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "0aca95b999cd",
+  "ts": "2026-12-08T17:16:16",
+  "note": "Ảnh Parmitano trên ISS năm 2019 khớp lời; logo R không thấy rõ ở góc trên phải."
+ },
+ "ch01_s04": {
+  "h0": "2314749f34b4",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "16b9ed85f846",
+  "ts": "2026-12-08T17:40:57",
+  "note": "Minh họa cắt lớp mũ rõ; ở khung cuối mẫu, vệt nước chưa cho thấy rõ đoạn từ mắt xuống trước mũi và miệng."
+ },
+ "s04_12": {
+  "h0": "4bf097976533",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "faa2a5683f1f",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Khung trong Node 3 đúng là Luca Parmitano, phù hợp với câu giới thiệu tuổi của ông."
+ },
+ "ch06_s18": {
+  "h0": "ffa696d321b4",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "6007e6859ab6",
+  "ts": "2026-12-08T17:40:57",
+  "note": ""
+ },
+ "s372": {
+  "h0": "80bee79c3b97",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "000b31ff51c6",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Thấy bộ đồ không sọc ở phía sau, nhưng sọc đỏ của Cassidy ở tiền cảnh nổi hơn ngay khi lời chuyển sang Parmitano."
+ },
+ "s373": {
+  "h0": "63782c3bc0d7",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "6007e6859ab6",
+  "ts": "2026-12-08T17:40:57",
+  "note": ""
+ },
+ "s374": {
+  "h0": "550029c2b80b",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "6007e6859ab6",
+  "ts": "2026-12-08T17:40:57",
+  "note": "Khung lặp góc nhìn và bố cục của s373 chỉ sau một cảnh xen."
+ },
+ "s377": {
+  "h0": "1a1e51c8e533",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "53568358a316",
+  "ts": "2026-12-08T17:40:57",
+  "note": "Khung phòng điều khiển hợp bối cảnh liên lạc, nhưng không minh họa trực tiếp nhận định của Parmitano về túi nước."
+ },
+ "s378": {
+  "h0": "fed91fcd46a7",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "53568358a316",
+  "ts": "2026-12-08T17:40:57",
+  "note": "Toàn cảnh bên ngoài ISS không cho người xem biết «lần trước» là buổi EVA nào."
+ },
+ "s309": {
+  "h0": "3c2922b0b44d",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "63b2f3bdddd6",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Ảnh trong khoang ISS không cho thấy rõ túi uống hay nước trong mũ, nên minh họa còn yếu cho câu hỏi về nguồn nước."
+ },
+ "s379": {
+  "h0": "58face48daab",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e3c2aa42f8ad",
+  "ts": "2026-12-08T17:40:57",
+  "note": ""
+ },
+ "s383": {
+  "h0": "8c78f4d77e81",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "271229e9b466",
+  "ts": "2026-12-08T17:40:57",
+  "note": "Khung phòng điều khiển phù hợp bối cảnh, nhưng không làm rõ chi tiết túi uống đã cạn mà nước sau đầu vẫn tăng."
+ },
+ "s387": {
+  "h0": "c004bafe5625",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "46bbdacc6340",
+  "ts": "2026-12-08T17:40:57",
+  "note": "Clip tư liệu năm 2013 phù hợp với bối cảnh EVA kết thúc sớm; lời không gán hành động cụ thể cho các khung."
+ },
+ "s088": {
+  "h0": "996e2870f62d",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "7807ef610346",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Ảnh bên bể huấn luyện khớp với lời nhắc về thời gian tập dưới nước."
+ },
+ "s388": {
+  "h0": "b999bea8271d",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "d9610d495474",
+  "ts": "2026-12-08T17:40:57",
+  "note": "Đúng tư liệu cứu hộ năm 2013, nhưng người áo xanh che phần lớn khung; các khung mẫu không cho thấy rõ ngón cái của Parmitano."
+ },
+ "s04_15": {
+  "h0": "c876d3f2def8",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "3d16977a1ba5",
+  "ts": "2026-12-08T17:40:57",
+  "note": "Ba khung đúng bối cảnh cứu hộ trong khoang khí, nhưng không nhận ra Cassidy đang nhìn qua kính mũ và báo về Houston."
+ },
+ "s133": {
+  "h0": "f9834b41d0bd",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "6fdc5c3e7763",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Ảnh phi hành gia ở cửa khoang không cho thấy túi đã cạn hay kết luận chẩn đoán sai."
+ },
+ "s325": {
+  "h0": "4dd008202e6e",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "f9903efebd6d",
+  "ts": "2026-12-08T17:40:57",
+  "note": "Khung có Parmitano trong bối cảnh đúng sứ mệnh; không giả làm khoảnh khắc anh cảm thấy nước ở sau gáy."
+ },
+ "s246": {
+  "h0": "99b9f2a79e3f",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "f9903efebd6d",
+  "ts": "2026-12-08T17:40:57",
+  "note": "Khung tài liệu NASA hiện trang thư chuyển báo cáo, chưa cho thấy kết luận về nguồn silicat."
+ },
+ "s128": {
+  "h0": "3bf316e88b66",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "6fce05de221f",
+  "ts": "2026-12-08T17:40:57",
+  "note": "Khung Trái Đất chụp từ ISS đúng bối cảnh, nhưng không giúp người xem thấy 49 khuyến nghị hay nội dung về văn hóa an toàn."
+ },
+ "s252": {
+  "h0": "5e36879e4948",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "6fce05de221f",
+  "ts": "2026-12-08T17:40:57",
+  "note": "Trang báo cáo năm 2014 khớp lời, nhưng chữ quá nhỏ và mép dưới trang che một phần thanh thời gian."
+ },
+ "s392": {
+  "h0": "2aae8436d4f5",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e95325b6b746",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Ảnh EVA năm 2013 cho thấy phi hành gia thao tác với thiết bị bên ngoài ISS, phù hợp với lời kể về công việc trên hệ thống làm mát."
+ },
+ "s393": {
+  "h0": "70c7a8a5bd94",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "acd057f582e1",
+  "ts": "2026-12-08T17:40:57",
+  "note": "Ảnh EVA của Alexander Gerst phù hợp với mốc 7/10/2014; thanh mốc dưới là thanh chương."
+ },
+ "s395": {
+  "h0": "340c8eb07d55",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "b8ba502406ba",
+  "ts": "2026-12-08T17:40:57",
+  "note": ""
+ },
+ "s365": {
+  "h0": "580b975b75f6",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "086d03df5d95",
+  "ts": "2026-12-08T17:40:57",
+  "note": ""
+ },
+ "s366": {
+  "h0": "c2128635f6da",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "086d03df5d95",
+  "ts": "2026-12-08T17:40:57",
+  "note": "Khung EVA năm 2022 phù hợp bối cảnh, nhưng góc nhìn ngoài mũ không cho thấy màng nước bên trong kính hay miếng đệm ướt."
+ },
+ "s332": {
+  "h0": "1eb4f73645aa",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "5918cb5c3f39",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Ảnh Maurer trong bộ EMU đúng người và đúng năm 2022; khung không giả làm hình ghi lại lớp nước trên kính."
+ },
+ "s147": {
+  "h0": "8f7bf3764781",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "a63c48287f53",
+  "ts": "2026-12-08T17:40:57",
+  "note": "Khung EVA cạnh cửa khoang phù hợp với ý có thêm thời gian để quay về khoang khí; lời không nêu một chuyến EVA cụ thể."
+ },
+ "s399": {
+  "h0": "5bf169a8c67f",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "a63c48287f53",
+  "ts": "2026-12-08T17:40:57",
+  "note": "Khung EVA năm 2013 phù hợp với câu nhắc lại công việc bỏ dở ngày 16/7; không thấy chi tiết mâu thuẫn."
+ },
+ "s367": {
+  "h0": "08243fd22406",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "2f42de2b7412",
+  "ts": "2026-12-08T20:58:56",
+  "note": ""
+ },
+ "s078": {
+  "h0": "3fc326b99488",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "000b31ff51c6",
+  "ts": "2026-12-08T22:40:38",
+  "note": ""
+ },
+ "s467": {
+  "h0": "1a1613545818",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "c69391033ff1",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Khung đầu chỉ có nền; hai khung sau mới hiện Köln-Porz và mốc 2009, khớp đoạn nói về nơi đào tạo."
+ },
+ "s410": {
+  "h0": "605d40e9c8fe",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "63b2f3bdddd6",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Tư liệu EVA phù hợp bối cảnh, nhưng logo R khó phân biệt trên vùng trắng sáng ở góc phải trên."
+ },
+ "s468": {
+  "h0": "50028001a195",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "63b2f3bdddd6",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Ở khung hai và ba, nét đứt đánh dấu vùng nước trong mũ hơi chìm, khó thấy ngay chi tiết Cassidy phát hiện."
+ },
+ "s412": {
+  "h0": "535359df489f",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "63b2f3bdddd6",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Sơ đồ đúng chủ đề túi uống, nhưng chữ xanh ở khung hai và ba chìm trên nền mũ sáng, khó đọc."
+ },
+ "s413": {
+  "h0": "9549a6b6a794",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "91855dda53aa",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Khung đầu chỉ có nền và logo; hai khung sau có sơ đồ ống nước làm mát, đúng lời."
+ },
+ "s414": {
+  "h0": "d49b2f4cf608",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "4cb423e62f88",
+  "ts": "2026-12-08T21:11:49",
+  "note": "Khung đầu chỉ có nền; chữ «ausgeschlossen» ở các khung sau dứt khoát hơn lời kể rằng nghi vấn đang rời khỏi túi nước."
+ },
+ "s415": {
+  "h0": "d224c87fddd1",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "4cb423e62f88",
+  "ts": "2026-12-08T21:11:49",
+  "note": "Tư liệu phòng điều khiển của đúng sự kiện năm 2013 khớp với lời kể Houston hỏi về liên lạc vô tuyến."
+ },
+ "s416": {
+  "h0": "8fb812c10ea8",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "588bd59cbec1",
+  "ts": "2026-12-09T01:54:57",
+  "note": "Minh họa mặt cắt mũ cho thấy vệt nước tiến về phía trước, khớp lời."
+ },
+ "s418": {
+  "h0": "7b2e6845c702",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "91855dda53aa",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Khung đầu chỉ có nền và logo; thẻ ở hai khung sau ghi đúng Shane Kimbrough và vai trò Capcom."
+ },
+ "s420": {
+  "h0": "effe87b9a3ab",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "8b4afe6ace01",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Khung 2–3 có đúng mốc 13:06 UTC, nhưng đường hồi về không có đầu mũi tên rõ và nhãn Quest khó đọc."
+ },
+ "s421": {
+  "h0": "ed3378f219fe",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "8b4afe6ace01",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Cảnh EVA năm 2013 cho thấy găng tay và tay vịn, phù hợp với lời kể. Không nhận ra người từ các khung cận."
+ },
+ "s422": {
+  "h0": "cca7ac15bdf8",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "8b4afe6ace01",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Khung 1 chỉ có nền và logo; khung 2–3 minh họa đúng liên lạc chập chờn lúc 13:08 UTC nhưng không thể hiện dây an toàn ở vế đầu."
+ },
+ "s423": {
+  "h0": "0bdb1be38b27",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "8b4afe6ace01",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Khung 2–3 ghi đúng mốc 13:09 UTC, nhưng vạch bóng Trái Đất chưa đi kèm thay đổi ánh sáng rõ trên trạm."
+ },
+ "s424": {
+  "h0": "7b9ceb7bbcf0",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "8b4afe6ace01",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Khung mở tên chương gần như lặp góc nhìn cuối s423, nên cú cắt chưa làm nổi bật việc trạm đột ngột chìm vào bóng tối."
+ },
+ "s426": {
+  "h0": "d61d288d7983",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "7807ef610346",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Không nhận ra người trong bộ đồ qua góc quay, nhưng tư liệu EVA năm 2013 phù hợp với câu kể tiếp diễn và không có dấu hiệu cho thấy dùng nhầm người."
+ },
+ "s427": {
+  "h0": "1496b1344786",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "7807ef610346",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Hai khung sau chỉ rõ dây an toàn và điểm neo Quest, khớp với lời."
+ },
+ "s428": {
+  "h0": "feb16b5d78a7",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "7807ef610346",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Mũi tên chỉ đúng hướng về Quest, nhưng ở điểm cắt, dây và điểm neo biến mất rồi mũi tên mới hiện trên cùng góc nhìn."
+ },
+ "s429": {
+  "h0": "1471ff7cd287",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "7807ef610346",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Cả ba khung cho thấy tay nắm thanh vàng đúng ý lời, nhưng thanh không thấy gắn vào đâu nên trông như đang lơ lửng."
+ },
+ "s430": {
+  "h0": "06097d84cf29",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "f11087967611",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Ở khung giữa và cuối, mô hình Quest khá tối và vòng chấm không chỉ rõ cửa Parmitano tiếp cận."
+ },
+ "s431": {
+  "h0": "8dbe41c381a6",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "1b1f105c6cab",
+  "ts": "2026-12-09T01:27:56",
+  "note": "Khung đầu chỉ có nền tối và logo R; thẻ Quest và mốc 13:26 UTC xuất hiện ở hai khung sau."
+ },
+ "s433": {
+  "h0": "b95a55c0d731",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "f11087967611",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Khung đầu chỉ có nền và thanh thời gian; sơ đồ ở hai khung sau minh họa đúng quá trình từ chân không đến áp suất cabin."
+ },
+ "s118": {
+  "h0": "29903c71f3c1",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "6fdc5c3e7763",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Trang tóm tắt năm 2014 đúng hồ sơ, nhưng phần đang hiện không cho thấy cách xử lý sau EVA-22 ngày 9/7/2013."
+ },
+ "s437": {
+  "h0": "fa1bca8c2825",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "6fdc5c3e7763",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Cả bốn khung đúng Luca Parmitano trong clip nói về chuyến EVA đầu tiên; không phải hình tái hiện động tác cúi người."
+ },
+ "s438": {
+  "h0": "b1900b5c0e6e",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "6fdc5c3e7763",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Minh họa rõ là đồ họa, nhưng chữ xanh ở hai khung sau chìm trên mũ sáng và túi uống khó nhận ra."
+ },
+ "s303_b": {
+  "h0": "fe5deccb710b",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "cf1c8bd9796d",
+  "ts": "2026-12-08T20:58:56",
+  "note": ""
+ },
+ "s442": {
+  "h0": "8fb677a4c425",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "82ba99fa3f93",
+  "ts": "2026-12-08T23:15:02",
+  "note": "Trục và số 19.000 U/min khớp lời; chân cụm FPS bị cắt ở mép dưới."
+ },
+ "s443": {
+  "h0": "47d8795c53ab",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "cf1c8bd9796d",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Hình cắt lớp mũ khớp lời, nhưng đường nước từ sau gáy vào mũ khó thấy ở hai khung cuối."
+ },
+ "s444": {
+  "h0": "748036878ebc",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "40f0b62a2033",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Khung đầu chỉ có nền và logo; các khung sau có sơ đồ ALCLR–EMU 3011 khớp lời."
+ },
+ "s445": {
+  "h0": "a73ef8506bcf",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "40f0b62a2033",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Khung đầu chỉ có nền và logo; thẻ sau đó minh họa đúng sự cố khi chuẩn bị bộ lọc dưới mặt đất."
+ },
+ "s447": {
+  "h0": "9df24a5384ba",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "40f0b62a2033",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Khung đầu chỉ có nền và logo; thẻ sau đó ghi đúng tên Chris Hansen và vai trò chủ trì điều tra."
+ },
+ "s448": {
+  "h0": "bcc32b7d4889",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "40f0b62a2033",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Khung đầu chỉ có nền và logo; dòng thời gian sau đó ghi đúng ngày ký 20.12.2013 và ngày công bố 26.02.2014."
+ },
+ "s449": {
+  "h0": "8ce772ab025d",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "40f0b62a2033",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Khung đầu chỉ có nền và logo; sơ đồ sau đó diễn đạt đúng quá trình từ dấu hiệu cảnh báo đến việc coi sai lệch là bình thường."
+ },
+ "ch09_s19": {
+  "h0": "ead23111993d",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e95325b6b746",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Ở khung giữa và cuối, vòng chỉ dẫn «Saugpolster» nằm sát bên tai, chưa chỉ rõ miếng thấm ở sau đầu."
+ },
+ "s142": {
+  "h0": "3a4c6a800979",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e95325b6b746",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Ảnh EVA năm 2013 phù hợp với lời kể; góc chụp không cho thấy rõ hai thiết bị bên trong mũ."
+ },
+ "s394": {
+  "h0": "99c5ee154d4c",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e95325b6b746",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Ảnh EVA năm 2014 với cờ Đức trên tay áo phù hợp với đoạn chuyển sang Alexander Gerst."
+ },
+ "s450": {
+  "h0": "812b1808f794",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e95325b6b746",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Các khung tư liệu EVA năm 2013 có cờ Ý trên bộ đồ, phù hợp với đoạn kể về Parmitano ngày 16 tháng 7."
+ },
+ "s396": {
+  "h0": "a3bd1d8c7635",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "bcffc31cb45a",
+  "ts": "2026-12-08T20:58:56",
+  "note": ""
+ },
+ "s451": {
+  "h0": "fe837d513024",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "bcffc31cb45a",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Khung mở đã là cảnh EVA năm 2014 trong khi câu đầu còn nhắc hai người bắt đầu cùng nhau ở Köln năm năm trước. Đoạn EVA hợp với vế nhắc Reid Wiseman."
+ },
+ "s452": {
+  "h0": "31fe30df3fdb",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "bcffc31cb45a",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Khung mở chương «Wieder Wasser» chỉ có chữ trên nền tối, chưa thấy chủ thể; các khung sau ghi đúng ngày và tên hai phi hành gia."
+ },
+ "s454": {
+  "h0": "ad0eae78531e",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "bcffc31cb45a",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Cả ba khung đều cắt phần dưới mũ sát mép hình; ở hai khung cuối, chú thích xanh nhạt khó đọc trên mô hình."
+ },
+ "s120": {
+  "h0": "cf5ecd63f0af",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "5918cb5c3f39",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Khung trong ISS đúng giai đoạn, nhưng người giữa các túi đồ không giúp minh họa việc NASA tạm dừng hoạt động ngoài trạm."
+ },
+ "s296": {
+  "h0": "10cf1d7d006d",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "5918cb5c3f39",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Ảnh ISS năm 2023 cho thấy cụm mô-đun bên ngoài trạm; lời nhắc lại việc Parmitano được giao đi dây, không nói ảnh ghi lại lần đi dây đó."
+ },
+ "s331": {
+  "h0": "673648221908",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "5918cb5c3f39",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Cận cảnh bộ EMU năm 2014 phù hợp với câu nói về thiết kế có từ thời Space Shuttle; lời không nói ảnh được chụp vào thời Shuttle."
+ },
+ "s455": {
+  "h0": "387e00e58a31",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "5918cb5c3f39",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Ở hai khung cuối, chữ “Schnorchel” trỏ vào nét xanh trước mặt, trong khi ống gân cạnh miệng nổi bật hơn, nên khó biết bộ phận nào đang được giải thích."
+ },
+ "s469": {
+  "h0": "f516d81bcc27",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "2f42de2b7412",
+  "ts": "2026-12-08T20:58:56",
+  "note": ""
+ },
+ "s460": {
+  "h0": "b97f6c5b91a6",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "2f42de2b7412",
+  "ts": "2026-12-08T20:58:56",
+  "note": "Ngay sau điểm cắt từ s469, góc nhìn gần như giữ nguyên nhưng đường về Quest biến mất rồi mới hiện lại từng phần."
+ },
+ "s478": {
+  "h0": "755f62098996",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "7da3a54108c9",
+  "ts": "2026-12-08T21:06:11",
+  "note": "Minh họa khớp tên FPS, nhưng phần chân mô hình bị cắt sát mép dưới trong cả ba khung."
+ },
+ "s475": {
+  "h0": "f413bab6cb87",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "7da3a54108c9",
+  "ts": "2026-12-08T21:06:11",
+  "note": "Sơ đồ có đủ tám lỗ và tiêu đề nêu đúng tình trạng tắc; ở khung 2–3, chữ xanh về cặn khó đọc vì đè lên phần sáng của đĩa."
+ },
+ "ch09_s20": {
+  "h0": "ff1cc123efeb",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "d52f94df32d3",
+  "ts": "2026-12-08T21:06:11",
+  "note": "Ở khung 2–3, đường dẫn của nhãn «Schnorchel» chấm gần trán thay vì chỉ vào ống cong trước miệng."
+ },
+ "s400": {
+  "h0": "f8b312112854",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "d52f94df32d3",
+  "ts": "2026-12-08T21:06:11",
+  "note": "Ảnh tư liệu năm 2019 về chuyến EVA của Luca Parmitano khớp đoạn kể việc sửa AMS-02."
+ },
+ "s476": {
+  "h0": "93602e7f3d60",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "d52f94df32d3",
+  "ts": "2026-12-08T21:06:11",
+  "note": "Ở khung 2–3, vùng xanh và chú thích quá nhạt, khó phân biệt túi nước với lớp đệm ướt."
+ },
+ "s477": {
+  "h0": "be1054246ce4",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "d52f94df32d3",
+  "ts": "2026-12-08T21:06:11",
+  "note": "Ảnh EVA-23 năm 2013 khớp đoạn trích hồi tưởng của Parmitano; thanh dưới là dòng thời gian chung của chương."
+ },
+ "ch06_s14": {
+  "h0": "eb8a392aa642",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "2ebc0c243aee",
+  "ts": "2026-12-08T21:06:11",
+  "note": "Cả bốn khung đều là góc cận khó đọc; thấy bộ đồ EVA và dây nhưng không thấy lớp áo làm mát mà lời đang nhắc tới."
+ },
+ "s408": {
+  "h0": "61279841ddb9",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "2ebc0c243aee",
+  "ts": "2026-12-08T21:06:11",
+  "note": "Cả bốn khung khớp với phần tập EVA dưới nước, nhưng thẻ «Neutral Buoyancy Lab» không xác định đó là bể ở Köln."
+ },
+ "s409": {
+  "h0": "cf84fbcf2a6c",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "ddda7466cb3b",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Cả ba khung cho thấy đúng Soyuz TMA-09M; nhãn «Rollout · 26. Mai 2013» phân biệt rõ cảnh đưa tên lửa ra bệ với ngày phóng 28 tháng 5 trong lời."
+ },
+ "s417": {
+  "h0": "3d1638b4f210",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "2ebc0c243aee",
+  "ts": "2026-12-08T21:06:11",
+  "note": "Ba khung là cảnh họp báo NASA; không có căn cứ từ trang này để kết luận người trong hình không phải David Korth."
+ },
+ "s432": {
+  "h0": "a649543f97fa",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "09422d1d9249",
+  "ts": "2026-12-08T21:06:11",
+  "note": ""
+ },
+ "s435": {
+  "h0": "49437b2cd797",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "09422d1d9249",
+  "ts": "2026-12-08T21:06:11",
+  "note": ""
+ },
+ "s471": {
+  "h0": "c33c39f85830",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "09422d1d9249",
+  "ts": "2026-12-08T21:06:11",
+  "note": ""
+ },
+ "s479": {
+  "h0": "f5555deffe3a",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "c69391033ff1",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Điểm cắt từ s467 trở về cùng nền trống rồi mới hiện thẻ mới. Thẻ đúng mốc và số người nhưng không cho thấy nhóm sáu tân binh."
+ },
+ "s480": {
+  "h0": "ddada9a099af",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "4cb423e62f88",
+  "ts": "2026-12-08T21:11:49",
+  "note": "Khung đầu chỉ có nền Trái Đất; hai khung sau xác định vị trí Cassidy ở Z1 nhưng chưa cho thấy anh rời đó để theo sau."
+ },
+ "s481": {
+  "h0": "c127ea98aa4a",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "4cb423e62f88",
+  "ts": "2026-12-08T21:11:49",
+  "note": "Khung đầu chỉ có nền Trái Đất; hai khung sau minh họa đúng tư thế quay đầu về phía thân ISS."
+ },
+ "s119": {
+  "h0": "30ee7944d95b",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "2e9dd632f5f0",
+  "ts": "2026-12-08T21:11:49",
+  "note": "Trang «Root Causes» đúng với lời dẫn báo cáo, nhưng đoạn kết luận cần đọc còn quá nhỏ trong khung."
+ },
+ "s482": {
+  "h0": "07d57060a844",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "2e9dd632f5f0",
+  "ts": "2026-12-08T21:11:49",
+  "note": "Khung dùng đúng báo cáo hồi cứu, nhưng cột năm sự kiện ghi 2014 trong khi việc phát hiện nước sau EVA-22 diễn ra ngày 9.7.2013."
+ },
+ "s484": {
+  "h0": "e10893880ae6",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "2e9dd632f5f0",
+  "ts": "2026-12-08T21:11:49",
+  "note": "Bảng thời gian đúng chủ đề nhưng dòng ghi nhận nước sau EVA-22 khó đọc; cột năm sự kiện cũng ghi nhầm năm báo cáo 2014."
+ },
+ "s457": {
+  "h0": "f82f3d46fdd8",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "4508394d7520",
+  "ts": "2026-12-08T21:11:49",
+  "note": "Khung đầu chỉ có nền và logo R; ảnh ghép không cho biết đoạn trống kéo dài bao lâu. Thẻ sau đó đúng sự kiện phóng Nauka nhưng chỉ ghi tháng."
+ },
+ "s486": {
+  "h0": "88603c8322ac",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "4508394d7520",
+  "ts": "2026-12-08T21:11:49",
+  "note": "Trang báo cáo NASA đúng nội dung lời kể, nhưng đoạn nói về việc coi nước trong mũ là bình thường nằm sát đầu trang và khó đọc."
+ },
+ "s485": {
+  "h0": "d30da3608be7",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "66142822eba4",
+  "ts": "2026-12-08T21:14:07",
+  "note": "Trang chữ ký ghi đúng Christopher J. Hansen và chức vụ, khớp lời giới thiệu người đứng đầu cuộc điều tra."
+ },
+ "ch05_s03": {
+  "h0": "4db4e7bc4009",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "10a3862f1408",
+  "ts": "2026-12-08T21:22:23",
+  "note": "Khung hiện đúng bài blog ESA ngày 20.08.2013 của Luca Parmitano, với đoạn trích kể lúc anh quay về khoang khóa khí."
+ },
+ "s488": {
+  "h0": "4cdd04426fcc",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "10a3862f1408",
+  "ts": "2026-12-08T21:22:23",
+  "note": "Khung thư chuyển giao có chữ ký khớp với lời về tháng 12.2013, nhưng ngày ký khó đọc và thư không thể hiện ngày công bố 26.02.2014."
+ },
+ "s516": {
+  "h0": "ce8c6cc5e3cb",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "57377c95300f",
+  "ts": "2026-12-08T22:49:05",
+  "note": "Cả ba khung minh họa được bể tập, nhưng hình không chuyển khi lời chuyển sang việc Hervé Stevenin trực tiếp hướng dẫn."
+ },
+ "s495": {
+  "h0": "337c4a67bef7",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "b012f5a285fe",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Hình cắt lớp cho thấy tai nghe và micrô trong mũ vải, đúng với lời kể."
+ },
+ "s496": {
+  "h0": "3d56cae0b70f",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "b012f5a285fe",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Ảnh Trái Đất nhìn từ ISS phù hợp với câu nói chung về tốc độ quỹ đạo."
+ },
+ "s498": {
+  "h0": "fb1be9f2d172",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "bba9e250d701",
+  "ts": "2026-12-09T01:27:56",
+  "note": "Khung giữa và cuối cho thấy nước trong mũ, nhưng chưa làm rõ động tác lắc đầu rồi nước lan thêm như lời kể."
+ },
+ "s499": {
+  "h0": "dbc5be062385",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "85a0644f0d27",
+  "ts": "2026-12-09T00:51:29",
+  "note": "Ảnh Trái Đất ban đêm gợi được bóng tối nhưng chỉ làm nền cho câu hỏi về đường quay lại."
+ },
+ "s501": {
+  "h0": "1dd1ec1a175c",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "3d23b6ab9094",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Ảnh phòng điều khiển phù hợp làm bối cảnh cho câu phân biệt quy trình chuẩn với phương án khẩn cấp."
+ },
+ "s505": {
+  "h0": "b56c4279dbb9",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e4f452f967f8",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Minh họa có đủ tám vị trí lỗ và tiêu đề nói rõ chúng bị tắc. Ở hai khung cuối, dòng chữ trắng phía dưới đè lên phần sáng của mô hình nên khó đọc."
+ },
+ "s509": {
+  "h0": "d02007a16bbd",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "714ad5e17fca",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Ảnh EVA năm 2014 hợp với đoạn chuyển sang Reid Wiseman, nhưng không minh họa vế đầu nhắc hai người bắt đầu ở Köln."
+ },
+ "s511": {
+  "h0": "bad27455edb0",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "714ad5e17fca",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Ảnh năm 2013 cho thấy Luca Parmitano, đúng người mà lời đang nhắc lại."
+ },
+ "s514": {
+  "h0": "c5dbc621edd3",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "fbb1907a2a2c",
+  "ts": "2026-12-08T22:40:38",
+  "note": "Ảnh tư liệu năm 2013 phù hợp với câu kết; lời không gọi tên người hay khẳng định một hành động cụ thể."
+ },
+ "s290": {
+  "h0": "392f91df2278",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "57377c95300f",
+  "ts": "2026-12-08T22:49:05",
+  "note": ""
+ },
+ "s402_b": {
+  "h0": "78fa5bc3685a",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "bba9e250d701",
+  "ts": "2026-12-09T01:27:56",
+  "note": "Chân dung và thẻ đều đúng Alexander Gerst; năm 2013 được ghi rõ."
+ },
+ "s489": {
+  "h0": "51d1f48e88bc",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "57377c95300f",
+  "ts": "2026-12-08T22:49:05",
+  "note": ""
+ },
+ "s515": {
+  "h0": "f62b5ca9c7ce",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "57377c95300f",
+  "ts": "2026-12-08T22:49:05",
+  "note": "Trang báo cáo NASA đúng ngữ cảnh, nhưng chữ quá nhỏ để người xem thấy căn cứ cho câu về túi nước uống."
+ },
+ "s517": {
+  "h0": "8c40c626df7b",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "57377c95300f",
+  "ts": "2026-12-08T22:49:05",
+  "note": "Trong cả ba khung, lớp nước ở vùng mũi khó phân biệt với phản sáng trên kính mũ."
+ },
+ "s075": {
+  "h0": "e6cae500155c",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "42a8f204acca",
+  "ts": "2026-12-08T22:49:05",
+  "note": ""
+ },
+ "s494": {
+  "h0": "3dc731df83d7",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e7f04947290b",
+  "ts": "2026-12-08T22:49:05",
+  "note": "Khung đầu chỉ có nền Trái Đất; hai khung sau xác định được vị trí Cassidy ở Z1 nhưng chưa thể hiện việc anh đi theo sau."
+ },
+ "s507": {
+  "h0": "c9578c8a81e8",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "1d90e32a84f2",
+  "ts": "2026-12-08T22:49:05",
+  "note": "Hai khung cuối cho thấy ống tới trước miệng và luồng khí từ thân bộ đồ, đúng lời."
+ },
+ "s508": {
+  "h0": "b3b956e389a1",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "1d90e32a84f2",
+  "ts": "2026-12-08T22:49:05",
+  "note": "Điểm cắt từ s507 lặp gần nguyên góc mũ; luồng khí xanh biến mất ở khung đầu rồi hiện lại."
+ },
+ "s510": {
+  "h0": "e5d92a1126de",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "1d90e32a84f2",
+  "ts": "2026-12-08T22:49:05",
+  "note": "Hai khung cuối chỉ vùng đệm sau gáy cần kiểm tra độ ẩm, đồng thời vẫn thấy ống thở."
+ },
+ "s513": {
+  "h0": "62d9ba08f3ea",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "1d90e32a84f2",
+  "ts": "2026-12-08T22:49:05",
+  "note": "Hai khung cuối minh họa ống cấp khí khẩn cấp khi nước vào mũ, không thể hiện ống như một bộ phận chặn nước."
+ },
+ "s519": {
+  "h0": "9d9f104862dd",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "1d90e32a84f2",
+  "ts": "2026-12-08T22:49:05",
+  "note": "Tiêu đề ở hai khung cuối nói về chỗ nước đi vào, trong khi lời chỉ nói Parmitano cảm thấy nước đầu tiên ở sau đầu."
+ },
+ "s376": {
+  "h0": "5b3b5a3a9d43",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "b4ed5f177182",
+  "ts": "2026-12-08T23:15:02",
+  "note": "Ảnh đúng EVA-23 ngày 16/7/2013; mốc 12:41 UTC khớp phút 44 tính từ 11:57 UTC."
+ },
+ "s522": {
+  "h0": "abb323655fb4",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "588bd59cbec1",
+  "ts": "2026-12-09T01:54:57",
+  "note": "Sơ đồ đúng chủ đề, nhưng các chi tiết về ống làm mát khá nhỏ trong khung trang tài liệu."
+ },
+ "s523": {
+  "h0": "2ccedc550009",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "b4ed5f177182",
+  "ts": "2026-12-08T23:15:02",
+  "note": "Các khung trong khoang của cùng sự kiện dùng được làm bối cảnh; hình không khẳng định đã xác định được nguồn nước."
+ },
+ "s524": {
+  "h0": "1f9cf9ba0f41",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "b4ed5f177182",
+  "ts": "2026-12-08T23:15:02",
+  "note": "Khung đầu chỉ có nền và logo R; hai khung sau hiện đúng tên và vai trò của Shane Kimbrough."
+ },
+ "s497": {
+  "h0": "f42c79979ef6",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "82ba99fa3f93",
+  "ts": "2026-12-08T23:15:02",
+  "note": "Hai khung sau có mũi tên chỉ tư thế, nhưng không thấy Parmitano nên chưa rõ ông xoay và treo đầu xuống ở đâu trên trạm."
+ },
+ "s526": {
+  "h0": "f41e004ae734",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "82ba99fa3f93",
+  "ts": "2026-12-08T23:15:02",
+  "note": "Thẻ «Quest-Schleuse · Funkstille» xác định đúng khoang và truyền đạt việc mất liên lạc."
+ },
+ "s528": {
+  "h0": "568a6dc90270",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "82ba99fa3f93",
+  "ts": "2026-12-08T23:15:02",
+  "note": "Thẻ ghi đúng tên Cassidy, nhưng chỉ hiện vế trấn an mà không đánh dấu đã lược vế đầu của lời trích."
+ },
+ "s529": {
+  "h0": "86473b217dbf",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "083ad7e3dd2c",
+  "ts": "2026-12-08T23:15:02",
+  "note": "Sơ đồ thể hiện đúng tám lỗ; chú thích Ø 0,7 mm khớp lời. Có logo R."
+ },
+ "s512": {
+  "h0": "09b651a39b8d",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "67ccddd43399",
+  "ts": "2026-12-08T23:24:20",
+  "note": "Khung EVA năm 2016 phù hợp với lời kể. Không đủ chi tiết để nhận ra từng người, nhưng không thấy dấu hiệu sai chuyến EVA."
+ },
+ "s483": {
+  "h0": "104c6d69f893",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "d540bfeff2cc",
+  "ts": "2026-12-08T23:35:52",
+  "note": "Khung tài liệu đúng hệ hỗ trợ sự sống của bộ đồ và có nhắc đến FPS, nhưng sơ đồ tổng quan chưa chỉ rõ cụm này nằm ở đâu trong ba lô."
+ },
+ "s534": {
+  "h0": "af30758945eb",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "d540bfeff2cc",
+  "ts": "2026-12-08T23:35:52",
+  "note": "Trang báo cáo xác nhận các lỗ thoát bị tắc do vật liệu vô cơ, nhưng phần hiện trong khung không cho thấy cả tám lỗ đều tắc kín hay nêu thành phần cặn cụ thể."
+ },
+ "s535": {
+  "h0": "4b1cc050738f",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "d540bfeff2cc",
+  "ts": "2026-12-08T23:35:52",
+  "note": "Các khung EVA năm 2013 phù hợp với bối cảnh bên ngoài ISS. Thanh mốc dưới khung không phải nhãn sót; chất lượng liên lạc không thể kiểm qua ảnh tĩnh."
+ },
+ "s531": {
+  "h0": "6c434f3e1ac7",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "4b45950bfc2e",
+  "ts": "2026-12-08T23:44:33",
+  "note": "Trang báo cáo đúng sự kiện, nhưng chữ nhỏ và mục năm đang kể ghi 2014. EVA 22 diễn ra ngày 9/7/2013; 2014 là năm báo cáo."
+ },
+ "s536": {
+  "h0": "3f903f103fa8",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "ef6c680ed67b",
+  "ts": "2026-12-09T00:51:29",
+  "note": "Toàn cảnh trung tâm phù hợp với lời kể về nơi bắt đầu huấn luyện ở Köln."
+ },
+ "s538": {
+  "h0": "963e538f0e54",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "ef6c680ed67b",
+  "ts": "2026-12-09T00:51:29",
+  "note": "Khung khớp bối cảnh tập ở bể NASA, nhưng chỉ cho thấy khâu chuẩn bị, chưa thấy thao tác dưới nước."
+ },
+ "s539": {
+  "h0": "01f2c842d987",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "ef6c680ed67b",
+  "ts": "2026-12-09T00:51:29",
+  "note": "Cận cảnh chỉ cho thấy một phi hành gia ngoài ISS, nên chưa thể hiện rõ hai người tách ra làm việc theo hai hướng."
+ },
+ "s375": {
+  "h0": "20a70e34ac4b",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "452c104a49fe",
+  "ts": "2026-12-09T00:58:21",
+  "note": ""
+ },
+ "s542": {
+  "h0": "cca4dfe5c7a6",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "452c104a49fe",
+  "ts": "2026-12-09T00:58:21",
+  "note": "Đoạn báo cáo phù hợp với lời, nhưng chữ nhỏ và thanh thời gian gần như chìm vào nền trắng."
+ },
+ "s543": {
+  "h0": "721b61c80621",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "452c104a49fe",
+  "ts": "2026-12-09T00:58:21",
+  "note": "Cận cảnh vệt nước khớp lời; đầu phải của thanh thời gian khó đọc trên vùng trắng."
+ },
+ "s500": {
+  "h0": "a0862e611d6f",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "8648ac6fc7e7",
+  "ts": "2026-12-09T00:58:21",
+  "note": "Khung cận đỏ–đen khá nhòe, khó nhận ra chi tiết liên quan đến việc Parmitano dò bằng xúc giác. Cảnh chỉ dài 3 giây, trong giới hạn 4 giây."
+ },
+ "s545": {
+  "h0": "b57dfeae71a5",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "8648ac6fc7e7",
+  "ts": "2026-12-09T00:58:21",
+  "note": "Bảng báo cáo có dòng ghi việc xác nhận bằng tín hiệu tay, nhưng chữ quá nhỏ để đọc. Năm 2014 là năm tài liệu, không phải năm xảy ra sự cố."
+ },
+ "s380": {
+  "h0": "9f4b209042e6",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "8ad03036e07f",
+  "ts": "2026-12-09T01:02:07",
+  "note": "Khung EVA năm 2013 khớp với lời kể rằng phi hành gia vẫn ở ngoài trạm. Thanh giờ UTC sát mép dưới là thanh chương hợp lệ."
+ },
+ "s544": {
+  "h0": "8b8ec6ac3399",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "1b1f105c6cab",
+  "ts": "2026-12-09T01:27:56",
+  "note": "Bảng tài liệu quá nhỏ để đọc ở cỡ khung này; thanh thời gian cũng khó thấy trên nền trắng."
+ },
+ "s537": {
+  "h0": "252cf54a0911",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "bba9e250d701",
+  "ts": "2026-12-09T01:27:56",
+  "note": "Ảnh nhóm năm 2010 cho thấy đủ sáu học viên mặc đồng phục xanh, khớp đoạn giới thiệu khóa."
+ },
+ "s130": {
+  "h0": "7a27e5aa4a23",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e67ddb3bd9cf",
+  "ts": "2026-12-09T01:33:06",
+  "note": "Khung nhìn qua cửa sổ khoang khí kín phù hợp với lời kể. Không nhận ra người sau cửa sổ; lời chỉ nhắc Cassidy là người Parmitano đang đợi."
+ },
+ "s289": {
+  "h0": "69560e2e0033",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e67ddb3bd9cf",
+  "ts": "2026-12-09T01:33:06",
+  "note": "Hình và thẻ đều chỉ mô-đun Nauka; mốc 2021 phân biệt ảnh với thời điểm câu chuyện đang kể."
+ },
+ "s549": {
+  "h0": "2a37fd14be0c",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "996502050681",
+  "ts": "2026-12-09T01:38:22",
+  "note": "Cả ba khung minh họa đúng ý tập dưới nước ở Köln, nhưng vẫn chỉ thấy mô hình khi lời giới thiệu Hervé Stevenin và việc ông hướng dẫn Parmitano."
+ },
+ "s550": {
+  "h0": "31788bc00b19",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e75cd4ea6231",
+  "ts": "2026-12-09T01:35:42",
+  "note": "Không nhận ra người sau kính mũ. Cờ Mỹ trên vai là dấu hiệu cần kiểm tra, nhưng riêng chi tiết này chưa đủ để kết luận người trong ảnh không phải Parmitano."
+ },
+ "c02_08": {
+  "h0": "ffe47926c553",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "996502050681",
+  "ts": "2026-12-09T01:38:22",
+  "note": "Cả ba khung cho thấy đúng Luca Parmitano trong tư liệu năm 2013, nhưng là cảnh phỏng vấn, không trực tiếp cho thấy buổi tập mà lời chuyển sang kể."
+ },
+ "s552": {
+  "h0": "94311d4e68c7",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "588bd59cbec1",
+  "ts": "2026-12-09T01:54:57",
+  "note": "Khung cắt mất phần trên gương mặt, nên không nhận ra người trong ảnh từ khung này; chưa có căn cứ kết luận sai người."
+ },
+ "s553": {
+  "h0": "ccb2f2f46989",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "588bd59cbec1",
+  "ts": "2026-12-09T01:54:57",
+  "note": "Khung cho thấy phi hành gia vẫn đội mũ bên trong khoang, khớp trạng thái lời kể."
+ },
+ "s554": {
+  "h0": "65531649e3c8",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "103dd84a344c",
+  "ts": "2026-12-09T01:54:57",
+  "note": "Ảnh tư liệu năm 2013 cho thấy khoang khóa khí Quest, khớp với câu hỏi về khoang khóa khí."
+ },
+ "s122": {
+  "h0": "d2eb86fe9146",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "819f11e7b0f5",
+  "ts": "2026-12-09T01:57:34",
+  "note": "Ảnh NASA năm 2000 đã khai đứng thay, cho thấy đúng loại áo lót làm mát. Lời chỉ mô tả cấu tạo chung, không khẳng định đây là ảnh sự kiện năm 2013."
+ },
+ "ch03_s30": {
+  "h0": "9097fed10ed9",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "819f11e7b0f5",
+  "ts": "2026-12-09T01:57:34",
+  "note": "Ba khung cho thấy hoạt động ngoài ISS trong tư liệu năm 2013. Hàng không có lời hay thẻ nhận diện mâu thuẫn với hình."
+ },
+ "s090": {
+  "h0": "b447f31cb727",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "aa3f0a959264",
+  "ts": "2026-12-09T02:31:18",
+  "note": "Trang báo cáo đúng sự kiện EVA-22, nhưng thẻ dung tích đè lên mép dưới trang. Mục năm sự kiện ghi 2014, là năm báo cáo, không phải năm xảy ra sự cố."
+ },
+ "s555": {
+  "h0": "c0ecac59c6bc",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "aa3f0a959264",
+  "ts": "2026-12-09T02:31:18",
+  "note": "Hình túi nước khớp với giả thuyết ban đầu trong lời kể. Thanh thời gian sát mép dưới gần như chìm trên nền trắng; mục năm sự kiện cũng ghi nhầm 2014."
+ },
+ "s_endscreen": {
+  "h0": "220be0d4bd03",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "5ca937d20d53",
+  "ts": "2026-12-09T02:34:17",
+  "note": "Cả ba khung là màn kết có chữ «Raumzeugen» và logo R đúng vị trí; không có lời đọc cần đối chiếu với mốc 2013."
+ }
+}

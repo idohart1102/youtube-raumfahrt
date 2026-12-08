@@ -1,0 +1,70 @@
+nguon: vidiq
+ngay: '2026-12-08'
+tap: E007
+mau:
+  - id: X6kweklFQ6A
+    title: Das wichtigste Teleskop der Welt lief genau zwei Wochen
+    channel: Mars Chroniken
+    lang: de
+    views: 150000
+    duration_s: 1200
+    bo_cuc: Một chủ thể kỹ thuật lớn chiếm nửa khung phải, chữ ngắn 2-3 từ cỡ lớn trên nền tối
+    mau_sac: nền xanh lạnh tối, chữ trắng tương phản cao (không mượn màu cam)
+  - id: ajLPm75-zB4
+    title: Mission Lucy und das Geheimnis der Jupiter-Trojaner
+    channel: ARTEde
+    lang: de
+    views: 442000
+    duration_s: 3120
+    bo_cuc: Chủ thể vũ trụ sáng nổi trên nền đen vũ trụ, chữ trắng đậm gọn
+    mau_sac: nền đen vũ trụ, chữ trắng tinh
+  - id: luXAxVrI7NA
+    title: 'Starship: Warum die NASA ihre Astronauten nicht damit starten lässt'
+    channel: SENKRECHTSTARTER
+    lang: de
+    views: 155000
+    duration_s: 1080
+    bo_cuc: Một chủ thể nhận ra ngay trong 1 giây, chữ bổ sung ý mà tiêu đề không nói
+    mau_sac: nền tối, chữ sáng tương phản cao (không mượn màu vàng và biển cấm đỏ)
+  - id: 0bS5qPH-96s
+    title: In 3,5 Tagen zum Mars - mit einem Antrieb, den es nicht geben dürfte
+    channel: Mars Chroniken
+    lang: de
+    views: 339000
+    duration_s: 1380
+    bo_cuc: Chữ cực ngắn 2-4 từ nói thẳng điều lạ có thật, 1 chủ thể rõ ở nửa khung còn lại
+    mau_sac: nền tối sâu, chữ trắng (không mượn cam)
+  - id: HEWZg0GC7yM
+    title: 'Die letzten Fotos vom Boden der Venus: Mit Venera 13 durch die Säurewolken'
+    channel: Tiefe & Ferne
+    lang: de
+    views: 154000
+    duration_s: 1320
+    bo_cuc: Ảnh lưu trữ thật + con số cụ thể gợi tò mò kỹ thuật
+    mau_sac: nền tối, chữ trắng nổi (không mượn huy hiệu ECHTES FOTO và màu vàng)
+nguyen_ly:
+  - Một chủ thể nhận ra ngay trong 1 giây chiếm 45-55% khung bên phải (X6kweklFQ6A, luXAxVrI7NA)
+  - Chữ cực ngắn 2-4 từ (R1), tối đa 1 con số (R5), bổ sung tên riêng/chi tiết cho tiêu đề (0bS5qPH-96s, X6kweklFQ6A)
+  - Khối trái tối mượt (gradient >= 25%) + hình mờ nhoè phía sau chữ, tương phản chữ >= 4,5 (ajLPm75-zB4, luật 3.6)
+  - Cảm xúc căng thẳng thực tế hoặc điều lạ kỹ thuật, không tông sốc/chết chóc (R2a-R2b)
+khong_muon:
+  - Màu cam/vàng nhận diện kênh khác (Mars Chroniken, SENKRECHTSTARTER, Tiefe & Ferne; luật 3.1)
+  - Mặt người dẫn, logo đài/kênh, huy hiệu ECHTES FOTO (luật 3.3, 3.1)
+  - Mặt người thật vẽ/sửa bằng AI, giọt nước AI trên mặt người (luật 3.3, 3.6)
+tu_mau:
+  PA1: Mượn nguyên lý 1 chủ thể phi hành gia thật nổi sáng trên nền vũ trụ tối (ảnh thật EVA-23 16.07.2013 I198 tách nền theo đường bao, mặt nghiêm túc) và chữ 4 từ bù tên Parmitano cho tiêu đề (ajLPm75-zB4, 0bS5qPH-96s)
+  PA2: Mượn nguyên lý 1 chủ thể kỹ thuật cắt lớp rõ nét (cụm Fan-Pump-Separator sub_ch08a trên nền kỹ thuật bg_pa2, biến thể C) + chữ 3 từ gợi tò mò nguyên nhân không lặp tiêu đề (X6kweklFQ6A, HEWZg0GC7yM)
+cam_xuc:
+  PA1: cang_thang
+  PA2: ky_thu
+doi_thu:
+  - id: X6kweklFQ6A
+    file: episodes/E007_parmitano-eva23/research/thumb-mau/X6kweklFQ6A.jpg
+  - id: ajLPm75-zB4
+    file: episodes/E007_parmitano-eva23/research/thumb-mau/ajLPm75-zB4.jpg
+  - id: luXAxVrI7NA
+    file: episodes/E007_parmitano-eva23/research/thumb-mau/luXAxVrI7NA.jpg
+  - id: 0bS5qPH-96s
+    file: episodes/E007_parmitano-eva23/research/thumb-mau/0bS5qPH-96s.jpg
+  - id: HEWZg0GC7yM
+    file: episodes/E007_parmitano-eva23/research/thumb-mau/HEWZg0GC7yM.jpg

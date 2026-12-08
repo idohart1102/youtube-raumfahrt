@@ -1,0 +1,110 @@
+{
+  "episode": "E007",
+  "out": "PA2-parmitano-wasser-im-helm.jpg",
+  "scene_note": "Cảnh có thật đúng ngày EVA-23 (16.07.2013): Luca Parmitano trong mũ bộ đồ EMU 3011 (ảnh thật NASA ISS036-E-019886, mặt nghiêm túc tập trung khớp lời hứa căng thẳng, F25-F26); không vẽ mặt AI hay giọt nước AI.",
+  "layers": [
+    {
+      "id": "bg",
+      "role": "bg",
+      "file": "bg_pa1.png",
+      "origin": "ai",
+      "model": "cx/gpt-image-2.6-sunburst",
+      "prompt": "Minimalist cinematic deep space background seen from low Earth orbit at orbital sunset entering Earth shadow, dark navy black cosmos (#05080f) with a subtle curved dark blue Earth limb and faint cold ice-blue atmospheric rim (#8fd3ff) on the right side, very dark clean empty space on the left half for typography, photorealistic documentary tone, no people, no astronauts, no spacecraft, no text, no orange or yellow colors, 16:9 widescreen",
+      "depicts": "event",
+      "facts": [
+        "F25",
+        "F26"
+      ],
+      "people": "none",
+      "focus": [
+        0.55,
+        0.5
+      ],
+      "grade": {
+        "brightness": 0.95,
+        "contrast": 1.05,
+        "saturation": 0.95
+      },
+      "tool": "9router/cx/gpt-image-2.6-sunburst",
+      "runner": "gemini-4-neon-medium",
+      "gen_ts": "2026-12-08T23:00:46"
+    },
+    {
+      "id": "ghost",
+      "role": "ghost",
+      "file": "../../media/raw/I04-ISS036-E-019660-EVA-23-Camera-2-July-16-2013.jpg",
+      "origin": "real",
+      "source": "I04 NASA ISS036-E-019660 (EVA-23, 16.07.2013)",
+      "license": "Public Domain (NASA)",
+      "blur": 22,
+      "opacity": 0.11,
+      "box": [
+        0.0,
+        0.0,
+        0.52,
+        1.0
+      ],
+      "gray": true
+    },
+    {
+      "id": "subj",
+      "role": "subject",
+      "file": "subj_pa2_i198.png",
+      "origin": "real_cutout",
+      "source": "I198 NASA ISS036-E-019886 (Luca Parmitano trong mũ EMU 3011, EVA-23 16.07.2013)",
+      "license": "Public Domain (NASA)",
+      "center": [
+        0.74,
+        0.55
+      ],
+      "height": 1.02,
+      "people": "face",
+      "face_note": "Chuyện về chính Luca Parmitano; ảnh thật NASA ISS036-E-019886 chụp đúng ngày EVA-23 (16.07.2013), nét mặt nghiêm túc tập trung trong mũ khớp hoàn toàn lời hứa căng thẳng."
+    },
+    {
+      "id": "glow",
+      "role": "atmo",
+      "origin": "code",
+      "glow": {
+        "center": [
+          0.72,
+          0.45
+        ],
+        "radius": 0.44,
+        "color": "#8fd3ff",
+        "opacity": 0.28
+      }
+    },
+    {
+      "id": "grain",
+      "role": "atmo",
+      "origin": "code",
+      "grain": 0.025
+    }
+  ],
+  "scrim": {
+    "solid": 0.44,
+    "fade": 0.3,
+    "alpha": 248
+  },
+  "lines": [
+    {
+      "text": "PARMITANO:",
+      "size": 112,
+      "color": "ice"
+    },
+    {
+      "text": "WASSER",
+      "size": 152,
+      "color": "white"
+    },
+    {
+      "text": "IM HELM",
+      "size": 146,
+      "color": "white"
+    }
+  ],
+  "text_x": 56,
+  "text_y": 110,
+  "face_note": "Chuyện về chính Luca Parmitano; ảnh thật NASA ISS036-E-019886 chụp đúng ngày EVA-23 (16.07.2013), nét mặt nghiêm túc tập trung trong mũ khớp hoàn toàn lời hứa căng thẳng."
+}

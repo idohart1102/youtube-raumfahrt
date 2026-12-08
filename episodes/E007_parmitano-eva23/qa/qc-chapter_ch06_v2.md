@@ -1,0 +1,38 @@
+### Báo cáo chấm chương `ch06` ("Sechs Minuten") — Tập E007
+
+Đã xem toàn bộ hình (`video.mp4`, 1280×720, 30 fps, 01:40.37) và nghe toàn bộ tiếng (`audio.mp3`, đã trộn). Chương không có tiếng gốc (O-Ton) và không có chú thích hình khó hiểu (`caption`).
+
+#### 1. Bảng lỗi theo mốc giây
+
+| Mốc | Mức (nặng/nhẹ) | Lỗi | Cách sửa |
+|---|---|---|---|
+| 00:57–01:01 | **nặng** | **Hình trái ngược trạng thái cụ thể của lời (sai bối cảnh và hành động):** Lời đang kể khoảnh khắc trong chốt gió Quest chật hẹp (đã đóng cửa ngoài sau lúc mặt trời lặn): *"Wenn Cassidy sich per Handzeichen vergewissert, hebt Parmitano den Daumen"* (Khi Cassidy kiểm tra bằng cử chỉ tay, Parmitano giơ ngón cái), nhưng hình lại là cảnh EVA **ngoài trời nắng gắt bên ngoài trạm ISS**, hai phi hành gia đang thao tác dây/thiết bị trên thân trạm và không có động tác giơ ngón cái. | Thay bằng cảnh phù hợp bối cảnh trong chốt gió (ví dụ tư liệu nội thất chốt gió Quest / cảnh quay bên trong khoang khi chuẩn bị EVA của Expedition 36 hoặc minh họa/sa bàn khoang chốt gió có hình bóng/asset hai phi hành gia làm cử chỉ tay, tránh cắt trở lại cảnh làm việc ngoài nắng). |
+| 00:31–00:33 | nhẹ | **Cảnh họp báo sau sự kiện xen giữa diễn biến thực (nói câm, lệch bối cảnh):** Giữa hai ảnh phòng điều khiển Houston (00:27–00:30 và 00:34–00:38), video cắt sang cảnh giám đốc bay mặc vest ngồi phát biểu không tiếng tại bàn họp báo (nền *"Johnson Space Center"*, có chai nước) trong khi lời đang kể trực tiếp lúc tăng áp (*"Am Boden weiß niemand genau, wie hoch das Wasser steht"*). Không có nhãn thời điểm và gây đứt mạch căng thẳng. | Đổi sang ảnh/clip thực tế trong phòng điều khiển Houston (MCC-H) trong lúc theo dõi EVA-23 (hoặc kéo dài/thêm góc chụp màn hình telemetry/nhân sự trực ca). |
+| 00:39–00:41 | nhẹ | **Thẻ chữ đơn điệu, lặp ý lời đọc:** Màn hình chỉ có nền lưới tối và dòng *"Quest-Schleuse · Funkstille"*, lặp lại ngay câu trước (*"Der Sprechfunk zu Parmitano ist praktisch tot"*) và câu đang đọc (*"In der engen Kammer kann Parmitano weder sprechen noch hören"*). | Thay bằng ảnh nội thất khoang chốt gió Quest (đứng thay hợp lệ hoặc ảnh gốc khoang Quest của ISS) thay cho thẻ chữ thuần, hoặc ghép trực tiếp vào một cảnh minh họa có chiều sâu. |
+| 00:46–00:50 | nhẹ | **Đồ họa máy quá sơ sài và lặp lời:** Cảnh *"Handschuhdruck als Signal"* chỉ dùng hai vòng tròn rỗng vẽ bằng nét mảnh nối nhau bằng một đoạn thẳng (*Parmitano — Cassidy*), lộ rõ đồ họa máy sơ sài (vi phạm `review-brief.md` mục 7 về sa bàn/minh họa) và lặp lại câu *"Er drückt den Handschuh von Chris Cassidy"*. | Nâng cấp bằng asset PNG cắt nền (ví dụ găng tay EVA hoặc mô hình khoang chốt gió Quest có hai phi hành gia) hoặc thay bằng ảnh tư liệu cận cảnh găng tay EMU / nội thất chốt gió. |
+| 00:51–00:56 | nhẹ | **Hình khớp lời yếu:** Lời nhắc lại mối liên kết giữa Cassidy và Parmitano ở lần đi bộ ngoài trạm đầu tiên một tuần trước (*"Es ist derselbe Mann, an dessen Seite er eine Woche zuvor zum ersten Mal ausgestiegen ist"*), nhưng hình chỉ là góc xa tối mờ của cánh tay robot Canadarm2, không nhận ra phi hành gia hay sự kiện EVA-22. | Đổi sang ảnh thật của Cassidy và Parmitano trong EVA-22 (ngày 09.07.2013, ví dụ ảnh kính mũ `ISS036-E-016552` theo `facts.md` F56 hoặc ảnh hai người chuẩn bị/đi bộ ở EVA-22). |
+| 01:19.6–01:23.1 | nhẹ | **Thẻ thông tin lặp lời và trùng thanh dòng thời gian:** Thẻ `13:38 UTC · Helm ab` đúng dữ kiện (`facts.md` F34) nhưng lặp gần nguyên văn câu đang đọc ở 01:18–01:20 (*"Um 13:38 Uhr ist der Helm ab"*) và trùng mốc `13:38 UTC` đang hiện ngay phía dưới trên thanh dòng thời gian chương (`13:38 UTC · Rettung`), không mang thông tin mới. | Gỡ thẻ này hoặc đổi nội dung sang thông tin mới khớp `facts.md` (ví dụ `57 Minuten · seit erster Meldung` đặt sang 01:24–01:27, hoặc bổ sung chi tiết mới như `Quest · Innere Luke` tại 01:08). |
+| 01:24–01:25 | nhẹ | **Nhảy hình (jump cut) và còn dải đen lớn hai bên mép:** Tại 01:24, trang báo cáo NASA MIB nguyên khổ dựng dọc trên nền đen (hai dải đen rất rộng hai bên, chữ quá nhỏ không đọc được) xuất hiện khoảng 1 giây rồi cắt nhảy đột ngột sang bản phóng to của chính bảng đó (`Table 3-1`) ở 01:25–01:28. Ngoài ra, khung phóng to ở 01:25–01:28 bị cắt cụt ở dòng `13:29:00 GMT` (không thấy mốc `13:38` dù lời đang tính khoảng cách 57 phút tới lúc tháo mũ). | Bỏ hẳn 1 giây toàn trang có viền đen ở 01:24; vào thẳng cảnh phóng to `Table 3-1` phủ đầy khung (hoặc trượt máy từ dòng `12:41:00 GMT` xuống hết dòng `13:38:00 GMT` để khớp câu *"57 Minuten"*). |
+| 00:27–00:38, 01:11–01:23, 01:33–01:39 | nhẹ | **Độ tương phản chữ ở hai đầu thanh dòng thời gian thấp trên nền sáng:** Ở các cảnh có áo sơ mi trắng, nền xám sáng hoặc vách kim loại sáng trong ISS, chữ trắng mảnh của thanh dòng thời gian (`13:26 UTC · Luftschleuse` và `13:38 UTC · Rettung`) bị chìm, khó đọc ở cỡ điện thoại. | Thêm dải bóng mờ đen rất nhẹ (gradient vignette mỏng sát mép dưới) dưới thanh dòng thời gian chương để chữ luôn dễ đọc trên mọi nền sáng. |
+
+#### 2. Kiểm tra riêng các hạng mục bắt buộc
+- **Thẻ thông tin trên hình**:
+  - `01:11.1 ch06_s17 [person]` `"Pawel Winogradow · Kommandant, 59"` (3,5 s): **ĐẠT** — khớp `facts.md` (F03 chỉ huy Expedition 36; F05 sinh 31.08.1953 → 59 tuổi ngày 16.07.2013), mang thông tin mới so với lời đọc, đúng chân dung nhân vật, gọn góc dưới trái, không đè thanh dòng thời gian hay logo R.
+  - `01:19.6 ch06_s15 [time]` `"13:38 UTC · Helm ab"` (3,5 s): đúng `facts.md` (F34), gọn và không đè, nhưng **lỗi nhẹ** do lặp lời đọc và trùng mốc thanh dòng thời gian (đã ghi bảng trên).
+- **Thanh dòng thời gian chương**: `13:26 UTC · Luftschleuse → 13:38 UTC · Rettung` — đúng `facts.md` (F31, F34), thiết kế mảnh gọn, xuất hiện đúng sau tên chương (00:04), chạy đều tới cuối chương; chỉ cần cải thiện độ tương phản trên nền sáng.
+- **Tên chương, nhãn cấm, logo R**: Tên chương `"Sechs Minuten"` (00:00–00:03) sạch, không `"KAPITEL"` hay số chương; không có nhãn `Symbolbild`, nhãn AI hay chữ nguồn/credit; **Logo R** hiện liên tục ở góc phải trên trên toàn bộ chương, không bị chữ đè.
+- **Âm thanh & giọng đọc**: Nhạc nền dưới giọng, ngắt nhịp hợp lý trước câu trích của Cassidy (01:02), SFX tiết chế. Giọng Konrad tròn chữ, tự nhiên; các tên riêng (`Cassidy`, `Parmitano`, `Houston`, `Pawel Winogradow`, `Fjodor Jurtschichin`, `Karen Nyberg`) và giờ/con số (`13:26`, `13:29`, `13:35`, `13:38`, `32`, `57`) đọc đúng và khớp `qa/lexicon_ok.md`.
+
+#### 3. Bảng điểm (`docs/qc-checklist.md` — mục Chương)
+
+| Mục | Điểm tối đa | Điểm đạt | Ghi chú |
+|---|---:|---:|---|
+| Hình khớp lời, đúng lúc | 25 | 17 | 1 lỗi nặng (00:57–01:01 ngoài trời nắng trái bối cảnh chốt gió), 2 lỗi nhẹ (00:31–00:33, 00:51–00:56); đoạn mở cửa trong trạm 01:08–01:23 và 01:29–01:39 rất tốt. |
+| Âm thanh: nhạc dưới giọng, tắt đúng chỗ, SFX tiết chế, tiếng gốc rõ | 20 | 20 | Trộn âm sạch, nhạc cân bằng tốt, ngắt đẹp ở 01:02. |
+| Chữ trên hình: tên chương, thẻ, nhãn, thẻ thông tin, thanh dòng thời gian | 15 | 12 | Đúng `facts.md`, sạch nhãn cấm; trừ lỗi nhẹ thẻ `13:38 UTC · Helm ab` lặp lời, thẻ chữ 00:39–00:41 và tương phản thanh dòng thời gian trên nền sáng. |
+| Chuyển động, điểm cắt, không rác tư liệu | 15 | 12 | Logo R đủ, không khung đen/rác đài; trừ lỗi nhẹ jump cut + viền đen hai bên ở 01:24–01:25 và đồ họa hai vòng tròn sơ sài ở 00:46–00:50. |
+| Đúng thời đại, đúng vật | 15 | 13 | Tư liệu đều đúng năm 2013 / Expedition 36; trừ do đặt sai bối cảnh không gian/thời điểm trong câu chuyện ở 00:57–01:01 và 00:31–00:33. |
+| Giọng đọc đúng | 10 | 10 | Đọc chuẩn, khớp toàn bộ `qa/lexicon_ok.md`, không nuốt hay lặp chữ. |
+| **Tổng** | **100** | **84** | |
+
+KẾT LUẬN: KHÔNG ĐẠT; ĐIỂM: 84; LỖI NẶNG: 1

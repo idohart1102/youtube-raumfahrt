@@ -1,0 +1,296 @@
+bg01:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Dark cinematic background plate for a technical cutaway illustration, 16:9.
+    Deep near-black space with a very soft cool steel-blue haze in the center, faint
+    out-of-focus specks like dust in zero gravity, subtle vignette, no stars pattern
+    that reads as a real sky photo, no objects, no text, no logos, no people. Muted
+    desaturated palette: charcoal, slate, cold ice-blue (#9fc3d9 range) highlights
+    only. Gentle soft light falloff so a centered subject reads clearly on top. Clean,
+    matte, documentary infographic look, fine film grain.'
+  refs: []
+  facts:
+  - F27
+  year: 2013
+  size: 1536x1024
+sub01:
+  kind: sabaan
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Technical cutaway 3D diorama model, side profile facing RIGHT, of a NASA
+    EMU spacesuit helmet sliced cleanly in half along its vertical centre plane. Clearly
+    show the thick sliced cross-section wall of the clear polycarbonate dome and the
+    sliced metal neck ring at the bottom, plus the ventilation duct entering at the
+    back of the head near the nape. Generous empty transparent margin (at least 15%)
+    on all four sides so the helmet sits comfortably inside the frame. Inside: smooth
+    matte light-grey sculpted mannequin head (NOT a real human: no eyes, no skin,
+    no hair) wearing a fabric Snoopy communications cap with earcups and thin boom
+    mic. A thin translucent ice-blue water film clings to the nape and wraps over
+    the ear; the front of the face is completely dry. Crisp anti-aliased cutout edges,
+    zero white halo or color spots. Pure transparent background (PNG alpha), no text,
+    no labels, no arrows, no logos.'
+  refs:
+  - media/raw/I14-JSC2013-E-007948-Luca-Parmitano-Official-Portrait-in-EMU.jpg
+  - media/raw/D03-NASA-MIB-2014-Fig3-1-EMU-Components.png
+  facts:
+  - F27
+  - F36
+  - F08
+  year: 2013
+  size: 1024x1024
+sub02:
+  kind: sabaan
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: Technical cutaway 3D diorama model, side profile facing RIGHT, of a bare
+    NASA EMU spacesuit pressure bubble helmet (smooth clear polycarbonate dome with
+    NO box, NO visor shell, and NO camera mounted on top, seated on the metal neck
+    ring at the bottom), centred with generous 18% transparent margin on all four
+    sides. Inside sits a completely smooth, blank, featureless matte light-grey mannequin
+    head (smooth blank face contour only, no eyelids, no facial features, no hair)
+    wearing a dark wet fabric Snoopy communications cap with earcups and thin boom
+    mic. A distinct translucent ice-blue microgravity water layer clings over the
+    front of the face and ears (no dripping down the neck, no puddle at bottom). Pure
+    100% transparent background (PNG alpha), crisp anti-aliased edges, no text, no
+    labels, no logos.
+  refs:
+  - media/raw/D03-NASA-MIB-2014-Fig3-1-EMU-Components.png
+  facts:
+  - F27
+  - F36
+  - F08
+  year: 2013
+  size: 1024x1024
+sub03:
+  kind: sabaan
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: Isolated macro side-view scientific illustration of ONLY a narrow vertical
+    translucent glass slab (in the left third, top to bottom) and a single large clear
+    water droplet clinging to its right face. Crisp meniscus and cold-blue internal
+    refraction strictly inside the glass and droplet ONLY. Absolutely NO dark background,
+    NO glow, NO haze, NO shadow or light halo outside the edges of the glass and droplet.
+    Pure 100% transparent background (PNG alpha) everywhere outside the glass slab
+    and droplet, crisp clean alpha edges. Muted scientific-illustration palette (pale
+    grey-blue glass, ice-blue water, white highlight). No window frame, no rain, no
+    text, no labels, no arrows, no logos.
+  refs:
+  - media/raw/D03-NASA-MIB-2014-Fig3-1-EMU-Components.png
+  facts:
+  - F27
+  year: 2013
+  size: 1024x1024
+e007_ch02_nbl_bg:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Very large indoor neutral-buoyancy pool seen underwater, wide angle: deep
+    blue water, long rows of ceiling lights reflected on the surface, distant pool
+    walls fading in haze, empty space in the centre for a mock-up. No people, no divers,
+    no text. 16:9, 3840x2160.'
+  refs: []
+  facts:
+  - F50
+  year: 2013
+  size: 1536x1024
+e007_ch02_nbl_iss_mockup:
+  kind: sabaan
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: Sharp isolated 3D CAD scale-model of three connected white-painted cylindrical
+    space-station training mock-up modules in a row with a short grey truss segment
+    and solid, continuous, clearly visible yellow handrails attached flush along the
+    white hulls (not broken or dotted), seen from a slightly elevated side angle.
+    Solid opaque white painted hulls with subtle cool blue shading, ZERO fog, ZERO
+    mist, ZERO water haze, ZERO grey background. PNG RGBA with alpha=0 strictly outside
+    the crisp silhouette. No people, no divers, no text, no logos.
+  refs: []
+  facts:
+  - F50
+  year: 2013
+  size: 1024x1024
+e007_ch02_nbl_hull_bg:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Close-up underwater view along the white hull of a space-station module
+    mock-up: a row of yellow handrails running diagonally from lower right to upper
+    left, ending at a round outward-opening airlock hatch in the upper left, soft
+    blue underwater light and particles, shallow depth. Lower-right area kept clear
+    for an overlaid glove. No people, no text. 16:9, 3840x2160.'
+  refs: []
+  facts:
+  - F50
+  year: 2013
+  size: 1536x1024
+e007_ch02_emu_glove:
+  kind: sabaan
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Isolated 3D technical diorama model of a white NASA EMU Phase VI spacesuit
+    glove (matching the reference photo: white ribbed gauntlet, grey textured palm
+    and fingertips, metallic wrist disconnect ring) gripping a short segment of yellow
+    EVA handrail, seen from the side. Apply a subtle cool underwater blue-cyan tint
+    across the white glove so it blends into an underwater pool scene. Crisp anti-aliased
+    edges, zero white or colored halo fringe. Pure transparent background (PNG alpha),
+    no visible person, no text, no flags, no logos.'
+  refs:
+  - media/ref/ref_emu_glove.jpg
+  - media/raw/D03-NASA-MIB-2014-Fig3-1-EMU-Components.png
+  facts:
+  - F07
+  year: 2013
+  size: 1024x1024
+e007_ch02_bayern_bg:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Stylized relief map of southern Germany (Bavaria) at night as a matte tabletop
+    diorama: the Alps along the bottom edge, lakes Ammersee and Starnberger See south-west
+    of Munich, soft city glow of Munich near the centre, dark sky gradient in the
+    upper right. No text, no labels, no borders drawn, no logos. 16:9, 3840x2160.'
+  refs: []
+  facts:
+  - F52
+  year: 2013
+  size: 1536x1024
+bg02:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Flat matte vector-style documentary infographic background plate, 16:9,
+    clearly stylized illustration (NOT a photograph, no film grain, no photorealistic
+    textures). Simplified dark-slate curve of Earth at night across the lower 40%
+    with minimal stylized geometric pale-gold dots and a soft matte slate-blue horizon
+    band; upper 60% is a smooth flat near-black gradient with a faint cool-blue tint
+    on the far right edge. No spacecraft, no station, no objects, no text, no logos,
+    no people. Muted desaturated graphic-design palette: charcoal, slate, soft ice-blue
+    (#9fc3d9 range). Low contrast, clean matte editorial diagram backdrop.'
+  refs: []
+  facts:
+  - F26
+  year: 2013
+  size: 1536x1024
+sub05:
+  kind: sabaan
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Same 3D technical scale-model as the first reference image (sub04): lock
+    the EXACT camera angle, framing, crop, module geometry and scale of sub04 so the
+    two images cross-cut cleanly without shifting. Only the lighting changes to full
+    orbital night: the hull surfaces are very dark charcoal-slate with ONLY a very
+    faint cold ice-blue rim light tracing the module edges and the round outer Quest
+    hatch on the left; no bright highlights, no sunlight, no astronauts, no lamps.
+    Absolutely NO dark background or blue glow halo outside the silhouette. Pure 100%
+    transparent background (PNG alpha), crisp edges, no text, no labels, no logos.'
+  refs:
+  - media/img/sub04.png
+  - media/ref/ref_iss_full.jpg
+  facts:
+  - F26
+  - F30
+  year: 2013
+  size: 1024x1024
+bg_ch08:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Flat matte graphic-design background plate for a technical engineering
+    diagram, 16:9, clearly stylized illustration (NOT a photograph, no camera bokeh,
+    no lens blur, no film grain). Clean dark slate-blue studio gradient with a subtle
+    flat geometric blueprint grid at very low opacity and a minimal matte horizon
+    band at the bottom fifth; right third stays uniformly mid-dark so white infographic
+    labels read clearly. No equipment, no spacesuit, no people, no text, no logos.
+    Muted desaturated palette: charcoal, slate, faint ice-blue (#9fc3d9 range).'
+  refs: []
+  facts:
+  - F38
+  - F39
+  - F40
+  year: 2013
+  size: 1536x1024
+sub_ch08a:
+  kind: sabaan
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Simple clean 3D technical cutaway diorama of a tall narrow vertical coaxial
+    assembly stacked on ONE SINGLE VERTICAL CENTRAL STEEL SHAFT from top to bottom
+    (nothing else on the sides, no extra cages, no heat sinks, no side motors). Exactly
+    three compact tiers along the central vertical shaft: (1) TOP tier: a multi-blade
+    circular air FAN IMPELLER inside a cutaway round duct; (2) MIDDLE tier: a smooth
+    compact cylindrical electric MOTOR and small centrifugal WATER PUMP impeller;
+    (3) BOTTOM tier: a single open-cutaway cylindrical WATER-SEPARATOR DRUM with a
+    thin ice-blue water film lining strictly its INNER wall. Matte machined aluminum
+    and steel, soft studio light from upper left. Pure 100% transparent background
+    (PNG alpha), crisp edges, zero white halo, no text, no labels, no arrows, no numbers,
+    no logos.'
+  refs:
+  - media/raw/D03-NASA-MIB-2014-Fig3-1-EMU-Components.png
+  facts:
+  - F38
+  - F39
+  - F40
+  year: 2013
+  size: 1024x1024
+sub_ch08b:
+  kind: sabaan
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: Isolated 3D technical diorama close-up of the circular centrifugal water-separator
+    drum seen face-on along the shaft axis. Circular metallic drum centred in frame
+    with outer diameter 56% of image height (wide transparent margin all around).
+    Exactly EIGHT clean open round holes evenly spaced every 45 degrees around the
+    rim starting at 12 o'clock (12, 1:30, 3, 4:30, 6, 7:30, 9, 10:30); thin ice-blue
+    water ring inside the rim; and EXACTLY EIGHT distinct medium-sized ice-blue teardrop
+    water droplets — one droplet directly outside EACH of the 8 holes, aligned strictly
+    along the radial line from the drum centre outward through that hole, with a clear
+    transparent gap between the hole rim and the droplet. Central shaft hub visible.
+    Pure 100% transparent background (PNG alpha), crisp edges, no text, no labels,
+    no logos.
+  refs:
+  - media/raw/D03-NASA-MIB-2014-Fig3-1-EMU-Components.png
+  facts:
+  - F38
+  - F39
+  - F40
+  year: 2013
+  size: 1024x1024
+bg03:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: Neutral background plate for a documentary technical cutaway illustration,
+    16:9. Deep slate-charcoal studio backdrop with a very soft radial falloff toward
+    the centre (slightly lighter mid-grey behind the centre), faint fine engineering
+    grid lines at very low opacity, subtle cold ice-blue (#9fc3d9 range) rim glow
+    from the upper right. No objects, no helmet, no spacecraft, no text, no labels,
+    no logos, no people. Matte documentary infographic look, fine film grain, low
+    contrast so a cutaway model placed in the centre reads clearly.
+  refs: []
+  facts:
+  - F45
+  year: 2013
+  size: 1536x1024
+sub06:
+  kind: sabaan
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Isolated 3D technical cutaway diorama model of the post-2013 NASA EMU spacesuit
+    helmet, side view facing RIGHT. Clear pale translucent polycarbonate dome sliced
+    cleanly along the vertical centre plane, seated on the metal neck ring and cropped
+    white hard upper torso. Inside: smooth featureless matte grey mannequin head wearing
+    a dark-brown communications cap. Two post-2013 safety additions clearly visible:
+    (1) an off-white quilted Helmet Absorption Pad fitted neatly against the lower
+    back of the head/nape; (2) a short flexible light-grey corrugated breathing snorkel
+    tube rising from the front neck-ring up to mouth level with a clear open air gap
+    in front of the mouth. Pure 100% transparent background (PNG alpha), crisp edges,
+    no text, no labels, no logos, no water.'
+  refs:
+  - media/raw/D03-NASA-MIB-2014-Fig3-1-EMU-Components.png
+  - media/raw/D02-NASA-MIB-2014-Fig1-1-Water-In-Helmet.png
+  - media/raw/I14-JSC2013-E-007948-Luca-Parmitano-Official-Portrait-in-EMU.jpg
+  facts:
+  - F45
+  year: 2013
+  size: 1024x1024

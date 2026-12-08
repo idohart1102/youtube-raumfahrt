@@ -1,0 +1,277 @@
+# Verified Clean Replacement Catalog for E007
+
+STRICT RULES:
+
+- NEVER use F11 (Soyuz rollout), F13 > 45s (astronomy graphics), F04 > 50s (NASA_Technology/wildlife), Russian EVA I23-I28/I55-I65, or random Earth/cracker I82-I108.
+
+- Each photo/doc ID may ONLY be used ONCE in the entire episode (check used=False).
+
+- Each video Fxx@in may NOT overlap another scene within 8s.
+
+- For kind=doc, ALWAYS include focus: {x: 0.5, y: 0.45, z: 1.5, at: <same as scene at>} or kb.
+
+- For kind=photo, ALWAYS include kb (e.g. zoom_in, zoom_out, pan_left, pan_right) and year matching the event/photo.
+
+- Keep real footage ratio >= 75% (prefer video/photo/doc; only use illus if no real visual fits).
+
+## 1. Official NASA MIB 2014 Documents (kind: doc, year: 2014)
+- `D01` (used=True): media/raw/D01-NASA-MIB-2014-Cover.png
+- `D02` (used=True): media/raw/D02-NASA-MIB-2014-Fig1-1-Water-In-Helmet.png
+- `D03` (used=True): media/raw/D03-NASA-MIB-2014-Fig3-1-EMU-Components.png
+- `D04` (used=True): media/raw/D04-NASA-MIB-2014-FPS-Separator-Blocked.png
+- `D05` (used=False): NASA MIB 2014 Report p.19: High Visibility Close Call & Executive Summary
+- `D06` (used=False): NASA MIB 2014 Report p.2: Board Signature / Chris Hansen Chair, Feb 2014
+- `D07` (used=False): NASA MIB 2014 Report p.8: Normalization of Deviance finding
+- `D08` (used=False): NASA MIB 2014 Report p.21: 49 Recommendations summary
+- `D09` (used=False): NASA MIB 2014 Report p.20: EVA-22 post-EVA water misdiagnosis
+- `D10` (used=False): NASA MIB 2014 Report p.3: ALCLR silicate contamination root cause
+- `D11` (used=False): NASA MIB 2014 Report p.196: Helmet Absorption Pad & Snorkel mitigation
+- `D12` (used=False): NASA MIB 2014 Report p.38: EVA-23 Timeline 12:41-13:38 UTC
+
+## 2. Verified NASA PD Photos (kind: photo)
+- `I01` (yr=2013, used=False): media/raw/I01-ISS036-E-020862-EVA-23-Spacewalk-July-16-2013.jpg
+- `I02` (yr=2013, used=False): media/raw/I02-ISS036-E-019558-EVA-23-Camera-1-July-16-2013.jpg
+- `I03` (yr=2013, used=False): media/raw/I03-ISS036-E-019555-EVA-23-Camera-1-July-16-2013.jpg
+- `I04` (yr=2013, used=False): media/raw/I04-ISS036-E-019660-EVA-23-Camera-2-July-16-2013.jpg
+- `I05` (yr=2013, used=False): media/raw/I05-ISS036-E-016625-EVA-22-Parmitano-July-9-2013.jpg
+- `I06` (yr=2013, used=False): media/raw/I06-ISS036-E-016781-EVA-22-Cassidy-July-9-2013.jpg
+- `I07` (yr=2013, used=False): media/raw/I07-ISS036-E-016704-Luca-Parmitano-EVA-22-Spacewalk-Selfie-July-.jpg
+- `I08` (yr=2013, used=False): media/raw/I08-ISS036-E-038552-Quest-Airlock-with-Malfunctioning-EMU-3011.jpg
+- `I09` (yr=2013, used=False): media/raw/I09-ISS036-E-038556-Quest-Airlock-EMU-3011-Inspection.jpg
+- `I10` (yr=2013, used=False): media/raw/I10-ISS036-E-027931-Chris-Cassidy-Working-EMU-Loop-Scrub.jpg
+- `I11` (yr=2013, used=False): media/raw/I11-ISS036-E-014852-Luca-Parmitano-at-Work-in-Quest-Airlock.jpg
+- `I12` (yr=2013, used=False): media/raw/I12-ISS036-E-017843-Karen-Nyberg-in-Quest-Airlock.jpg
+- `I13` (yr=2013, used=False): media/raw/I13-ISS036-E-005771-Luca-Parmitano-in-ISS-Cupola.jpg
+- `I14` (yr=2013, used=False): media/raw/I14-JSC2013-E-007948-Luca-Parmitano-Official-Portrait-in-EMU.jpg
+- `I15` (yr=2013, used=False): media/raw/I15-JSC2013-E-013362-Chris-Cassidy-Official-Portrait.jpg
+- `I16` (yr=2012, used=False): media/raw/I16-JSC2012-E-238484-Karen-Nyberg-Official-Portrait.jpg
+- `I17` (yr=2013, used=False): media/raw/I17-JSC2013-E-013363-Pavel-Vinogradov-Official-Portrait.jpg
+- `I18` (yr=2016, used=False): media/raw/I18-ISS047-E-048133-Tim-Kopra-EMU-Cooling-Loop-Maintenance-2016.jpg
+- `I19` (yr=2022, used=False): media/raw/I19-ISS066-E-174224-Matthias-Maurer-EVA-80-Spacewalk-March-23-20.jpg
+- `I20` (yr=2022, used=False): media/raw/I20-ISS066-E-173933-Matthias-Maurer-EVA-80-Outside-ISS-March-23-.jpg
+- `I21` (yr=2019, used=False): media/raw/I21-ISS061-E-045472-Luca-Parmitano-AMS-02-Spacewalk-November-201.jpg
+- `I22` (yr=2019, used=False): media/raw/I22-ISS061-E-064794-Luca-Parmitano-Expedition-61-AMS-02-EVA-2019.jpg
+- `I29` (yr=2013, used=False): media/raw/I29-ISS036E038678-working-in-airlock-on-EMU-repairs.jpg
+- `I30` (yr=2013, used=False): media/raw/I30-ISS036E027932-Cassidy-working-EMU-loop-scrub.jpg
+- `I31` (yr=2013, used=False): media/raw/I31-ISS036E027923-Cassidy-working-EMU-loop-scrub.jpg
+- `I32` (yr=2013, used=False): media/raw/I32-ISS036E022368-Parmitano-in-Quest-airlock.jpg
+- `I33` (yr=2013, used=False): media/raw/I33-ISS036E014640-Cassidy-in-in-Airlock-preparing-for-EVA.jpg
+- `I34` (yr=2013, used=False): media/raw/I34-ISS036E017393-USOS-Extravehicular-Activity-EVA-22-Preparatio.jpg
+- `I35` (yr=2013, used=False): media/raw/I35-ISS036E019775-Parmitano-with-food-packets-in-Node-1.jpg
+- `I36` (yr=2013, used=False): media/raw/I36-ISS036E022498-Parmitano-in-Columbus-module.jpg
+- `I37` (yr=2013, used=False): media/raw/I37-ISS036E036830-Parmitano-in-Node-3.jpg
+- `I38` (yr=2013, used=False): media/raw/I38-ISS036E005522-Parmitano-in-the-Node-1-module.jpg
+- `I39` (yr=2013, used=False): media/raw/I39-ISS036E034881-Material-Science-Laboratory-MSL-Solidification.jpg
+- `I40` (yr=2013, used=False): media/raw/I40-JSC2013E007742-jsc2013e007742.jpg
+- `I41` (yr=2013, used=False): media/raw/I41-JSC2013E007740-jsc2013e007740.jpg
+- `I42` (yr=2013, used=False): media/raw/I42-JSC2013E066477-jsc2013e066477.jpg
+- `I43` (yr=2013, used=False): media/raw/I43-JSC2013E066462-jsc2013e066462.jpg
+- `I44` (yr=2013, used=False): media/raw/I44-JSC2013E066472-jsc2013e066472.jpg
+- `I45` (yr=2013, used=False): media/raw/I45-JSC2013E002334-jsc2013e002334.jpg
+- `I46` (yr=2013, used=False): media/raw/I46-JSC2013E066482-jsc2013e066482.jpg
+- `I47` (yr=2013, used=False): media/raw/I47-JSC2013E066458-jsc2013e066458.jpg
+- `I48` (yr=2013, used=False): media/raw/I48-JSC2013E002347-jsc2013e002347.jpg
+- `I49` (yr=2013, used=False): media/raw/I49-JSC2013E002336-jsc2013e002336.jpg
+- `I50` (yr=2013, used=False): media/raw/I50-JSC2013E066435-jsc2013e066435.jpg
+- `I51` (yr=2013, used=False): media/raw/I51-JSC2013E002345-jsc2013e002345.jpg
+- `I52` (yr=2013, used=False): media/raw/I52-JSC2013E002343-jsc2013e002343.jpg
+- `I53` (yr=2013, used=False): media/raw/I53-JSC2013E066455-jsc2013e066455.jpg
+- `I54` (yr=2013, used=False): media/raw/I54-JSC2013E007728-jsc2013e007728.jpg
+- `I66` (yr=2013, used=False): media/raw/I66-ISS036E019886-EVA-23-prep-in-the-Quest-airlock.jpg
+- `I67` (yr=2013, used=False): media/raw/I67-ISS036E008124-EMUs-in-Airlock.jpg
+- `I68` (yr=2013, used=False): media/raw/I68-ISS036E020248-EVA-23-prep-in-the-Quest-airlock.jpg
+- `I69` (yr=2013, used=False): media/raw/I69-ISS036E028137-AL-video-troubleshoot.jpg
+- `I70` (yr=2013, used=False): media/raw/I70-ISS036E007508-Parmitano-and-Cassidy-in-the-Airlock.jpg
+- `I71` (yr=2013, used=False): media/raw/I71-ISS036E028167-AL-video-troubleshoot.jpg
+- `I72` (yr=2013, used=False): media/raw/I72-ISS036E028183-AL-video-troubleshoot.jpg
+- `I73` (yr=2013, used=False): media/raw/I73-ISS036E013069-Cassidy-in-Airlock.jpg
+- `I74` (yr=2013, used=False): media/raw/I74-ISS036E013240-ISS036-flight-engineers.jpg
+- `I75` (yr=2013, used=False): media/raw/I75-ISS036E013216-ISS036-flight-engineers.jpg
+- `I76` (yr=2013, used=False): media/raw/I76-ISS036E017492-EVA-22-preparations.jpg
+- `I77` (yr=2013, used=False): media/raw/I77-1400032-1400032.jpg
+- `I78` (yr=2013, used=False): media/raw/I78-1400019-1400019.jpg
+- `I80` (yr=2013, used=False): media/raw/I80-201309110037HQ-Expedition-36-Soyuz-TMA-08M-Landing.jpg
+- `I109` (yr=2013, used=False): media/raw/I109-ISS036E026298-Crew-participates-in-onboard-training-activity.jpg
+- `I79` (yr=2013, used=False): media/raw/I79-ISS039E005387-ISS-Cupola-Earth.jpg
+- `I81` (yr=2013, used=False): media/raw/I81-ISS042E099123-ISS-Cupola-Earth.jpg
+- `I110` (yr=2011, used=True): Overall view of International Space Station exterior truss and cooling modules (NASA PD)
+- `I111` (yr=2011, used=True): Overall view of International Space Station solar arrays and truss (NASA PD)
+- `I112` (yr=2013, used=False): Expedition 36 Soyuz TMA-09M Rollout (soyuz_launch, NASA PD)
+- `I113` (yr=2013, used=False): Expedition 36 Soyuz (soyuz_launch, NASA PD)
+- `I114` (yr=2013, used=False): Expedition 37 Soyuz Landing Preparation (soyuz_landing, NASA PD)
+- `I115` (yr=2013, used=False): Expedition 37 Landing (soyuz_landing, NASA PD)
+- `I116` (yr=2013, used=False): Parmitano at work in airlock (eva22, NASA PD)
+- `I117` (yr=2013, used=False): Cassidy in Airlock (eva22, NASA PD)
+- `I118` (yr=2013, used=False): Cassidy in Airlock (eva22, NASA PD)
+- `I119` (yr=2013, used=False): EVA 23 prep in the Quest airlock (eva23, NASA PD)
+- `I120` (yr=2013, used=False): EVA 23 prep in the Quest airlock (eva23, NASA PD)
+- `I121` (yr=2013, used=False): EVA 23 prep in the Quest airlock (eva23, NASA PD)
+- `I122` (yr=2008, used=False): Kimbrough and Boe on aft FD (kimbrough, NASA PD)
+- `I123` (yr=2009, used=False): ISS ULF2 Flight Control Team in FCR-1 - Orbit 3 - Flight Director David Korth (korth, NASA PD)
+- `I124` (yr=2014, used=False): Wiseman and Gerst in the A/L (gerst_eva27, NASA PD)
+- `I125` (yr=2014, used=False): Expedition 40 Press Conference (gerst_portrait, NASA PD)
+- `I126` (yr=2022, used=False): iss066e174224 (maurer_eva80, NASA PD)
+- `I127` (yr=2022, used=False): iss066e173933 (maurer_eva80, NASA PD)
+- `I128` (yr=2019, used=False): iss061e093907 (parmitano_cmd, NASA PD)
+- `I129` (yr=2011, used=False): Exterior view of ISS taken with a Fisheye Camera during EVA (ams02, NASA PD)
+- `I130` (yr=2011, used=False): View of ISS taken during STS-134 Flyaround (ams02, NASA PD)
+- `I131` (yr=2023, used=False): iss069e030000 (nauka, NASA PD)
+- `I132` (yr=2022, used=False): iss068e024067 (nauka, NASA PD)
+- `I133` (yr=2000, used=False): MS Grunsfeld prepares for EVA (lcvg, NASA PD)
+- `I134` (yr=2013, used=False): KSC-2013-2931 (shuttle_emu, NASA PD)
+- `I135` (yr=2001, used=False): MS Gernhardt  in Quest airlock (quest_airlock, NASA PD)
+- `I136` (yr=2001, used=False): MS Reilly in airlock at the end of the third EVA (quest_airlock, NASA PD)
+
+## 3. Unused Clean NASA Video Shots (F01 EVA-23, F02 Briefing, F03 EVA-22, F05 Crew, F06/F09 Parmitano, F12 EVA-23 Media)
+### F01 (26 clean unused shots)
+- `F01` in=48.4 (dur=7.9s, CL=4): phi hành gia mặc đồ bảo hộ trắng làm việc cạnh vách kim loại tàu vũ trụ | ngoài trạm vũ trụ | không rõ
+- `F01` in=56.3 (dur=7.9s, CL=4): phi hành gia mặc đồ bảo hộ trắng thao tác gần cửa khoang tàu vũ trụ | ngoài trạm vũ trụ | không rõ
+- `F01` in=64.2 (dur=7.9s, CL=4): phi hành gia mặc đồ bảo hộ trắng di chuyển dọc thân kim loại tàu vũ trụ | ngoài trạm vũ trụ | không rõ
+- `F01` in=72.1 (dur=7.9s, CL=3): phi hành gia mặc đồ bảo hộ trắng leo dọc thân tàu vũ trụ | ngoài trạm vũ trụ | không rõ
+- `F01` in=103.8 (dur=6.1s, CL=4): thân mô-đun tàu vũ trụ với dây cáp, thiết bị cơ khí và đồ bảo hộ phi hành gia | ngoài trạm vũ trụ | không rõ
+- `F01` in=110.0 (dur=6.1s, CL=4): thân mô-đun tàu vũ trụ, hệ thống dây cáp và phi hành gia đang thao tác | ngoài trạm vũ trụ | không rõ
+- `F01` in=168.4 (dur=7.2s, CL=4): găng tay phi hành gia che ống kính rồi thao tác với thiết bị | trong khoang tàu vũ trụ | không rõ
+- `F01` in=207.9 (dur=7.6s, CL=4): ống dẫn màu trắng, dây cáp và tay áo phi hành gia gần vỏ kim loại | bên ngoài tàu vũ trụ | không rõ
+- `F01` in=215.6 (dur=7.7s, CL=4): ống dẫn màu trắng, dây cáp và tay áo phi hành gia | bên ngoài tàu vũ trụ | không rõ
+- `F01` in=277.7 (dur=6.9s, CL=4): phi hành gia mặc đồ bảo hộ và vỏ mô-đun vũ trụ | ngoài không gian | không rõ
+- `F01` in=421.2 (dur=7.7s, CL=4): phi hành gia áo xanh che tiền cảnh, phía sau đồng đội chỉnh bộ đồ vũ trụ trắng | khoang trạm vũ trụ | không rõ
+- `F01` in=429.0 (dur=7.7s, CL=4): nhóm phi hành gia lơ lửng thao tác với bộ đồ vũ trụ trắng | khoang trạm vũ trụ | không rõ
+- `F01` in=436.7 (dur=7.7s, CL=4): nữ phi hành gia tóc bay và đồng đội kiểm tra bộ đồ vũ trụ trắng | khoang trạm vũ trụ | không rõ
+- `F01` in=444.4 (dur=7.7s, CL=4): hai phi hành gia lơ lửng thao tác với bộ đồ vũ trụ trắng | khoang trạm vũ trụ | không rõ
+- `F01` in=452.2 (dur=7.7s, CL=4): nhóm phi hành gia nâng và chỉnh bộ đồ vũ trụ trắng | khoang trạm vũ trụ | không rõ
+- `F01` in=459.9 (dur=7.7s, CL=4): phi hành gia áo xanh di chuyển qua tiền cảnh trước nhóm đang làm việc | khoang trạm vũ trụ | không rõ
+- `F01` in=467.6 (dur=7.7s, CL=4): phi hành gia áo xanh quay lưng ở tiền cảnh, phía sau chuyển chi tiết đồ vũ trụ | khoang trạm vũ trụ | không rõ
+- `F01` in=475.4 (dur=7.7s, CL=4): phi hành gia áo xanh đỡ và chuyển bộ phận bộ đồ vũ trụ màu trắng | khoang trạm vũ trụ | không rõ
+- `F01` in=483.1 (dur=7.7s, CL=4): phi hành gia áo xanh kéo gần bộ phận bộ đồ vũ trụ trắng có vòng nối | khoang trạm vũ trụ | không rõ
+- `F01` in=490.9 (dur=7.7s, CL=4): cận tay phi hành gia cầm bộ phận đồ vũ trụ trắng viền đỏ ở tiền cảnh | khoang trạm vũ trụ | không rõ
+- `F01` in=498.6 (dur=7.7s, CL=3): nhóm phi hành gia thao tác với bộ đồ vũ trụ trắng, người áo xanh di chuyển bên trái | khoang trạm vũ trụ | không rõ
+- `F01` in=506.3 (dur=7.7s, CL=4): nữ phi hành gia tóc bay và đồng đội áo sọc chỉnh bộ đồ vũ trụ trắng | khoang trạm vũ trụ | không rõ
+- `F01` in=514.1 (dur=7.7s, CL=4): phi hành gia lơ lửng trong khoang | khoang trạm vũ trụ | không rõ
+- `F01` in=521.8 (dur=7.7s, CL=4): phi hành gia thao tác thiết bị | khoang trạm vũ trụ | không rõ
+- `F01` in=529.5 (dur=7.7s, CL=4): phi hành gia lắp thiết bị | khoang trạm vũ trụ | không rõ
+- `F01` in=537.3 (dur=7.7s, CL=4): phi hành gia trao đổi, lắp thiết bị | khoang trạm vũ trụ | không rõ
+### F03 (4 clean unused shots)
+- `F03` in=9.6 (dur=7.9s, CL=3): cánh tay robot ngoài không gian | bên ngoài trạm vũ trụ | không rõ
+- `F03` in=25.5 (dur=6.8s, CL=3): cánh tay robot trạm vũ trụ | bên ngoài trạm vũ trụ | không rõ
+- `F03` in=32.3 (dur=6.8s, CL=3): cánh tay robot trạm vũ trụ | bên ngoài trạm vũ trụ | không rõ
+- `F03` in=39.1 (dur=5.5s, CL=4): hai cánh tay robot thao tác thiết bị | bên ngoài trạm vũ trụ | không rõ
+### F02 (39 clean unused shots)
+- `F02` in=0.0 (dur=6.7s, CL=4): toàn cảnh 4 người ngồi sau bàn họp báo, phía dưới có màn hình nhỏ | phòng họp báo | không rõ
+- `F02` in=6.7 (dur=6.6s, CL=4): toàn cảnh 4 người ngồi sau bàn họp báo, người nam thứ hai từ trái sang đang phát biểu | phòng họp báo | không rõ
+- `F02` in=64.3 (dur=7.8s, CL=4): cận cảnh người đàn ông mặc vest cà vạt sọc tiếp tục phát biểu tại bàn họp báo, cuối cảnh cúi nhìn xuống | phòng họp báo | Kenneth Todd
+- `F02` in=72.0 (dur=7.8s, CL=4): người đàn ông mặc vest sẫm, đeo cà vạt sọc đang ngồi phát biểu | phòng họp báo | không rõ
+- `F02` in=79.8 (dur=7.8s, CL=4): người đàn ông mặc vest sẫm, đeo cà vạt sọc đang ngồi phát biểu | phòng họp báo | không rõ
+- `F02` in=87.5 (dur=7.8s, CL=4): người đàn ông mặc vest sẫm, đeo cà vạt sọc đang ngồi phát biểu | phòng họp báo | không rõ
+- `F02` in=95.3 (dur=7.8s, CL=4): người đàn ông mặc vest sẫm, đeo cà vạt sọc đang ngồi phát biểu | phòng họp báo | không rõ
+- `F02` in=103.1 (dur=7.8s, CL=4): người đàn ông mặc vest sẫm, đeo cà vạt sọc đang ngồi phát biểu | phòng họp báo | không rõ
+- `F02` in=110.8 (dur=7.8s, CL=4): người đàn ông mặc vest sẫm, đeo cà vạt sọc đang ngồi phát biểu | phòng họp báo | không rõ
+- `F02` in=118.6 (dur=7.8s, CL=4): người đàn ông mặc vest sẫm, đeo cà vạt sọc đang ngồi phát biểu | phòng họp báo | không rõ
+- `F02` in=126.3 (dur=7.8s, CL=4): người đàn ông mặc vest sẫm, đeo cà vạt sọc đang ngồi phát biểu | phòng họp báo | không rõ
+- `F02` in=134.1 (dur=7.8s, CL=4): người đàn ông mặc vest sẫm, đeo cà vạt sọc đang ngồi phát biểu | phòng họp báo | không rõ
+- `F02` in=141.9 (dur=7.8s, CL=4): người đàn ông mặc vest sẫm, đeo cà vạt sọc đang ngồi phát biểu | phòng họp báo | không rõ
+- `F02` in=149.6 (dur=7.8s, CL=4): người đàn ông mặc vest sẫm, đeo cà vạt sọc đang ngồi phát biểu | phòng họp báo | không rõ
+- `F02` in=157.4 (dur=4.2s, CL=4): toàn cảnh bốn người ngồi sau bàn họp báo, phía trước có màn hình hiển thị biểu trưng | phòng họp báo | không rõ
+- `F02` in=161.6 (dur=7.9s, CL=4): Người đàn ông mặc vest xám, cà vạt hoa văn ngồi nói trước phông xanh, có thẻ tên hiện ở phần giữa và cuối cảnh | phòng họp báo | David Korth
+- `F02` in=169.5 (dur=7.9s, CL=4): Người đàn ông mặc vest xám ngồi nói, nhìn xuống rồi ngẩng lên trước phông xanh, có thẻ tên ở đầu cảnh | phòng họp báo | David Korth
+- `F02` in=177.5 (dur=7.9s, CL=4): Người đàn ông mặc vest xám ngồi phát biểu trước phông xanh | phòng họp báo | không rõ
+- `F02` in=185.4 (dur=7.9s, CL=4): Người đàn ông mặc vest xám ngồi nói, cúi nhìn xuống rồi nhìn thẳng trước phông xanh | phòng họp báo | không rõ
+- `F02` in=193.3 (dur=7.9s, CL=4): Người đàn ông mặc vest xám ngồi phát biểu, lúc cúi nhìn xuống bàn trước phông xanh | phòng họp báo | không rõ
+- `F02` in=201.3 (dur=7.9s, CL=4): Người đàn ông mặc vest xám ngồi nói, cuối cảnh đưa tay phải diễn đạt trước phông xanh | phòng họp báo | không rõ
+- `F02` in=209.2 (dur=7.9s, CL=4): Người đàn ông mặc vest xám ngồi phát biểu trước phông xanh | phòng họp báo | không rõ
+- `F02` in=217.1 (dur=7.9s, CL=4): Người đàn ông mặc vest xám ngồi nói, quay đầu nhìn sang bên rồi cúi xuống trước phông xanh | phòng họp báo | không rõ
+- `F02` in=225.1 (dur=7.9s, CL=4): Người đàn ông mặc vest xám ngồi phát biểu trước phông xanh | phòng họp báo | không rõ
+- `F02` in=233.0 (dur=7.9s, CL=4): Người đàn ông mặc vest xám ngồi phát biểu trước phông xanh | phòng họp báo | không rõ
+- `F02` in=240.9 (dur=7.9s, CL=4): Người đàn ông mặc vest xám ngồi nói, cúi nhìn xuống bàn rồi ngẩng lên trước phông xanh | phòng họp báo | không rõ
+- `F02` in=248.9 (dur=7.9s, CL=4): Người đàn ông mặc vest xám ngồi phát biểu trước phông xanh | phòng họp báo | không rõ
+- `F02` in=256.8 (dur=7.9s, CL=4): Người đàn ông mặc vest nói chuyện tại bàn họp báo, đưa tay lên đầu | phòng họp báo | không rõ
+- `F02` in=264.8 (dur=7.9s, CL=4): Người đàn ông mặc vest nói chuyện tại bàn họp báo, giơ tay diễn đạt | phòng họp báo | không rõ
+- `F02` in=272.7 (dur=7.9s, CL=4): Người đàn ông mặc vest phát biểu tại bàn họp báo, ra hiệu bằng tay | phòng họp báo | không rõ
+- `F02` in=280.6 (dur=7.9s, CL=4): Người đàn ông mặc vest phát biểu tại bàn họp báo, hơi cúi người về trước | phòng họp báo | không rõ
+- `F02` in=288.6 (dur=7.9s, CL=4): Người đàn ông mặc vest ngồi nói chuyện tại bàn họp báo, hai tay đặt trên bàn | phòng họp báo | không rõ
+- `F02` in=296.5 (dur=7.9s, CL=4): Người đàn ông mặc vest phát biểu tại bàn họp báo, nhìn xuống rồi nhìn thẳng | phòng họp báo | không rõ
+- `F02` in=304.4 (dur=7.9s, CL=4): Người đàn ông mặc vest phát biểu tại bàn họp báo, có bóng vai người bên trái khung hình | phòng họp báo | không rõ
+- `F02` in=312.4 (dur=7.9s, CL=4): Người đàn ông mặc vest phát biểu tại bàn họp báo, cúi nhìn rồi ngẩng lên nói | phòng họp báo | không rõ
+- `F02` in=320.3 (dur=7.9s, CL=4): Người đàn ông mặc vest phát biểu tại bàn họp báo, ra hiệu tay và quay đầu | phòng họp báo | không rõ
+- `F02` in=328.2 (dur=7.9s, CL=4): Người đàn ông mặc vest phát biểu tại bàn họp báo, quay đầu sang bên rồi nhìn xuống | phòng họp báo | không rõ
+- `F02` in=336.2 (dur=7.9s, CL=4): Người đàn ông mặc vest phát biểu tại bàn họp báo, nhìn xuống rồi ngẩng đầu nói | phòng họp báo | không rõ
+- `F02` in=344.1 (dur=7.9s, CL=4): Người đàn ông mặc vest phát biểu tại bàn họp báo, ngẩng đầu nói và ra hiệu tay | phòng họp báo | không rõ
+### F05 (35 clean unused shots)
+- `F05` in=0.0 (dur=8.0s, CL=4): Phòng huấn luyện rộng có mô hình tàu vũ trụ và nhóm người quanh bàn dài | trong phòng huấn luyện | không rõ
+- `F05` in=8.0 (dur=8.0s, CL=4): Nhóm người họp quanh bàn và ba phi hành gia mặc đồ bay xanh | trong phòng họp | không rõ
+- `F05` in=15.9 (dur=8.0s, CL=3): Ảnh chân dung cũ của thanh niên tóc xoăn trên nền đen |  | không rõ
+- `F05` in=23.9 (dur=8.0s, CL=3): Ảnh đen trắng thanh niên ngồi trên thân cây đổ trong rừng và ảnh chân dung | trong rừng | không rõ
+- `F05` in=31.8 (dur=8.0s, CL=3): Ảnh chân dung đen trắng và ảnh nhóm ba thanh niên |  | không rõ
+- `F05` in=39.8 (dur=8.0s, CL=4): Ảnh nhóm đen trắng chuyển sang cảnh phỏng vấn phi hành gia mặc áo polo đen | trong phòng phỏng vấn | Fyodor Yurchikhin
+- `F05` in=47.8 (dur=8.0s, CL=5): Người đàn ông mặc áo polo đen đang trả lời phỏng vấn và cử chỉ tay | trong phòng phỏng vấn | không rõ
+- `F05` in=63.7 (dur=8.0s, CL=3): Ảnh tư liệu các kỹ sư đeo tai nghe, nghe điện thoại và ngồi trong phòng điều khiển | phòng điều khiển | không rõ
+- `F05` in=71.6 (dur=8.0s, CL=3): Ảnh tư liệu người đàn ông có ria mép ngồi trong phòng máy tính, ảnh chân dung cận mặt rồi chuyển mờ sang ảnh nhóm nam giới | phòng điều khiển, trong nhà | không rõ
+- `F05` in=87.6 (dur=8.0s, CL=4): Ảnh nhóm nam giới, chuyển sang ảnh tập thể phi hành đoàn trong trạm vũ trụ và ảnh phi hành gia mặc áo xanh nhìn qua cửa sập tròn | trong nhà, trong trạm vũ trụ | không rõ
+- `F05` in=119.4 (dur=8.0s, CL=4): Phi hành gia mặc áo xanh cười chui qua cửa sập tròn, chuyển mờ sang ảnh dọc phi hành gia cầm máy ảnh ống kính lớn | trong trạm vũ trụ | không rõ
+- `F05` in=135.3 (dur=8.0s, CL=5): Chuyển mờ từ ảnh phi hành gia cầm máy ảnh sang cảnh phỏng vấn người đàn ông mặc áo đen đang nói và cử động tay trước nền xanh | trong trạm vũ trụ, phòng phỏng vấn | không rõ
+- `F05` in=143.3 (dur=8.0s, CL=4): Người đàn ông áo đen phỏng vấn mỉm cười, chuyển sang người đàn ông đầu trọc mặc áo xanh, rồi sang ảnh dọc em bé mặc đồ trắng | phòng phỏng vấn | không rõ
+- `F05` in=151.2 (dur=8.0s, CL=4): Chuỗi ảnh thời thơ ấu: bé trai trong phao bơi, bé trai đứng ngoài trời ôm chó và cậu bé áo xanh ngồi trước dãy núi cao | ngoài trời, vùng núi | không rõ
+- `F05` in=159.2 (dur=8.0s, CL=5): Ảnh cậu bé ngồi trước dãy núi, chuyển sang cảnh phỏng vấn người đàn ông đầu trọc mặc áo đen có thẻ tên trước nền xanh | vùng núi, phòng phỏng vấn | Luca Parmitano
+- `F05` in=167.2 (dur=8.0s, CL=4): Người đàn ông mặc áo polo đen trả lời phỏng vấn | Phòng phỏng vấn nền xanh dương | không rõ
+- `F05` in=175.1 (dur=8.0s, CL=4): Người đàn ông mặc áo polo đen trả lời phỏng vấn | Phòng phỏng vấn nền xanh dương | không rõ
+- `F05` in=183.1 (dur=8.0s, CL=3): Ảnh tư liệu thanh niên mặc áo khoác xanh đứng ở quảng trường, chuyển sang ảnh chơi đàn guitar điện | Quảng trường có chim bồ câu; phòng trong nhà | không rõ
+- `F05` in=191.1 (dur=8.0s, CL=3): Loạt ảnh tư liệu: thanh niên chơi đàn guitar, thổi nến bánh sinh nhật và đôi nam nữ mặc lễ phục | Trong nhà | không rõ
+- `F05` in=199.0 (dur=8.0s, CL=3): Ảnh tư liệu chàng trai mặc lễ phục tuxedo đứng ngoài trời, chồng hình chuyển sang ảnh đứng giữa đồng cỏ | Ngoài trời có cây xanh | không rõ
+- `F05` in=207.0 (dur=8.0s, CL=3): Ảnh tư liệu người mặc đồ bảo hộ đứng giữa cánh đồng vùng núi, chồng hình chuyển sang ảnh người đàn ông mặc quân phục xanh đậm | Cánh đồng vùng núi; phòng trưng bày trong nhà | không rõ
+- `F05` in=215.0 (dur=8.0s, CL=4): Ảnh người đàn ông mặc quân phục chuyển sang ảnh cận cảnh mặc áo khoác xanh đậm có logo ESA | Trong nhà | không rõ
+- `F05` in=230.9 (dur=8.0s, CL=4): Ảnh chân dung người đàn ông mặc áo polo đen chuyển sang ảnh mặc đồ phi hành gia trước lá cờ ba màu xanh trắng đỏ | Phông nền chụp ảnh studio | không rõ
+- `F05` in=238.9 (dur=8.0s, CL=4): Ảnh chân dung người đàn ông mặc đồ phi hành gia mờ dần chuyển sang cảnh phỏng vấn mặc áo polo đen | Phòng chụp ảnh studio; phòng phỏng vấn nền xanh dương | không rõ
+- `F05` in=246.9 (dur=8.0s, CL=4): Người đàn ông mặc áo polo đen trả lời phỏng vấn | Phòng phỏng vấn nền xanh dương | không rõ
+- `F05` in=254.8 (dur=8.0s, CL=4): Người đàn ông mặc áo polo đen trả lời phỏng vấn | Phòng phỏng vấn nền xanh dương | không rõ
+- `F05` in=262.8 (dur=8.0s, CL=3): Nữ phi hành gia mặc đồ xanh mỉm cười, chuyển sang ảnh gia đình và ảnh hai trẻ em trên đường đất | Trong nhà và cánh đồng ngoài trời | không rõ
+- `F05` in=294.7 (dur=8.0s, CL=3): Ảnh chân dung bé gái áo hồng, chuyển sang ảnh cô gái ngồi chơi đàn piano | Trong nhà | không rõ
+- `F05` in=310.7 (dur=8.0s, CL=4): Phụ nữ tóc vàng mặc áo polo đen đang trả lời phỏng vấn | Phòng phỏng vấn phông xanh | không rõ
+- `F05` in=349.2 (dur=7.6s, CL=4): Ảnh chân dung nữ phi hành gia áo xanh bên cờ Mỹ, chuyển chồng hình sang ảnh tập thể phi hành gia làm mờ xung quanh | Studio | không rõ
+- `F05` in=356.8 (dur=7.6s, CL=4): Nhóm phi hành gia trong trạm vũ trụ và tàu vũ trụ gắn cánh tay robot ngoài không gian | Trong trạm vũ trụ và ngoài không gian | không rõ
+- `F05` in=364.5 (dur=7.6s, CL=4): Nữ phi hành gia bay lơ lửng và hai phi hành gia làm việc trong khoang quan sát | Trong trạm vũ trụ | không rõ
+- `F05` in=372.1 (dur=7.6s, CL=4): Hai phi hành gia bên máy tính và nữ phi hành gia cười bên cửa sổ tròn | Trong trạm vũ trụ | không rõ
+- `F05` in=379.7 (dur=7.6s, CL=4): Nữ nhân vật mặc áo đen trả lời phỏng vấn | Trường quay | không rõ
+- `F05` in=387.4 (dur=7.6s, CL=4): Nữ nhân vật phỏng vấn chuyển sang cảnh Trái Đất nhìn từ quỹ đạo | Trường quay và ngoài không gian | không rõ
+### F06 (30 clean unused shots)
+- `F06` in=0.0 (dur=8.0s, CL=4): dãy bàn máy tính có nhân viên ngồi làm việc, sau đó chuyển sang phi hành gia cầm micro | phòng điều khiển và bên trong khoang trạm vũ trụ | không rõ
+- `F06` in=8.0 (dur=8.0s, CL=4): phi hành gia mặc áo tối màu cầm micro nói chuyện trước cờ Ý và biểu ngữ ESA | bên trong khoang trạm vũ trụ | không rõ
+- `F06` in=16.0 (dur=8.0s, CL=4): phi hành gia cầm micro ở tầm ngực nói chuyện trước cờ Ý và biểu ngữ ESA | bên trong khoang trạm vũ trụ | không rõ
+- `F06` in=24.0 (dur=8.0s, CL=4): phi hành gia cầm micro rồi đưa lên miệng nói trước cờ Ý và biểu ngữ ESA | bên trong khoang trạm vũ trụ | không rõ
+- `F06` in=32.0 (dur=8.0s, CL=4): phi hành gia đưa micro gần miệng nói rồi hạ xuống trước cờ Ý và biểu ngữ ESA | bên trong khoang trạm vũ trụ | không rõ
+- `F06` in=40.0 (dur=8.0s, CL=4): phi hành gia cầm micro đứng lơ lửng lắng nghe trước cờ Ý và biểu ngữ ESA | bên trong khoang trạm vũ trụ | không rõ
+- `F06` in=48.0 (dur=8.0s, CL=4): phi hành gia cầm micro nhìn thẳng máy quay trước cờ Ý và biểu ngữ ESA | bên trong khoang trạm vũ trụ | không rõ
+- `F06` in=56.0 (dur=8.0s, CL=4): phi hành gia cầm micro mỉm cười lắng nghe trước cờ Ý và biểu ngữ ESA | bên trong khoang trạm vũ trụ | không rõ
+- `F06` in=64.0 (dur=8.0s, CL=4): phi hành gia cầm micro khẽ cử động hai tay trước cờ Ý và biểu ngữ ESA | bên trong khoang trạm vũ trụ | không rõ
+- `F06` in=72.0 (dur=8.0s, CL=4): phi hành gia cầm micro chắp tay phía trước và mỉm cười trước cờ Ý và biểu ngữ ESA | bên trong khoang trạm vũ trụ | không rõ
+- `F06` in=80.0 (dur=8.0s, CL=4): phi hành gia mỉm cười, thả lỏng tay rồi cầm micro đưa lên trước cờ Ý và biểu ngữ ESA | bên trong khoang trạm vũ trụ | không rõ
+- `F06` in=88.0 (dur=8.0s, CL=4): Phi hành gia mặc áo polo đen cầm micro mỉm cười nói chuyện trước cờ ESA và cờ Ý | Trong khoang trạm vũ trụ nhiều thiết bị | không rõ
+- `F06` in=96.0 (dur=8.0s, CL=4): Phi hành gia mặc áo polo đen cầm micro nói chuyện trước cờ ESA và cờ Ý | Trong khoang trạm vũ trụ nhiều thiết bị | không rõ
+- `F06` in=104.0 (dur=8.0s, CL=4): Phi hành gia mặc áo polo đen hạ micro xuống ngang bụng khi nói chuyện trước cờ ESA và cờ Ý | Trong khoang trạm vũ trụ nhiều thiết bị | không rõ
+- `F06` in=112.0 (dur=8.0s, CL=4): Phi hành gia mặc áo polo đen đặt hai tay trước bụng rồi cầm micro nói chuyện trước cờ ESA và cờ Ý | Trong khoang trạm vũ trụ nhiều thiết bị | không rõ
+- `F06` in=120.0 (dur=8.0s, CL=4): Phi hành gia mặc áo polo đen cầm micro rồi hạ tay trước bụng khi nói chuyện trước cờ ESA và cờ Ý | Trong khoang trạm vũ trụ nhiều thiết bị | không rõ
+- `F06` in=128.0 (dur=8.0s, CL=4): Phi hành gia mặc áo polo đen nói chuyện, đưa tay cầm micro trước cờ ESA và cờ Ý | Trong khoang trạm vũ trụ nhiều thiết bị | không rõ
+- `F06` in=136.0 (dur=8.0s, CL=4): Phi hành gia mặc áo polo đen cầm micro nói chuyện trước cờ ESA và cờ Ý | Trong khoang trạm vũ trụ nhiều thiết bị | không rõ
+- `F06` in=144.0 (dur=8.0s, CL=4): Phi hành gia mặc áo polo đen cầm micro đưa lên trước ngực nói chuyện trước cờ ESA và cờ Ý | Trong khoang trạm vũ trụ nhiều thiết bị | không rõ
+- `F06` in=152.0 (dur=8.0s, CL=4): Phi hành gia mặc áo polo đen cầm micro và ra hiệu bằng tay khi nói chuyện trước cờ ESA và cờ Ý | Trong khoang trạm vũ trụ nhiều thiết bị | không rõ
+- `F06` in=160.0 (dur=8.0s, CL=4): Phi hành gia mặc áo polo đen cầm micro, tay trái cử chỉ khi nói chuyện trước cờ ESA và cờ Ý | Trong khoang trạm vũ trụ nhiều thiết bị | không rõ
+- `F06` in=168.0 (dur=8.0s, CL=4): Phi hành gia mặc áo polo đen cầm micro nói chuyện và cử chỉ tay trước cờ ESA và cờ Ý | Trong khoang trạm vũ trụ nhiều thiết bị | không rõ
+- `F06` in=176.0 (dur=8.0s, CL=4): Phi hành gia mặc áo polo đen cầm micro nói chuyện trước cờ ESA và cờ Ý | Trong khoang trạm vũ trụ nhiều thiết bị | không rõ
+- `F06` in=184.0 (dur=8.0s, CL=4): phi hành gia cầm micro nói chuyện trước cờ ESA và cờ Ý | khoang trạm vũ trụ | không rõ
+- `F06` in=192.0 (dur=8.0s, CL=4): phi hành gia cầm micro nói chuyện, cử chỉ tay | khoang trạm vũ trụ | không rõ
+- `F06` in=200.0 (dur=8.0s, CL=4): phi hành gia cầm micro nói chuyện, giơ tay phải | khoang trạm vũ trụ | không rõ
+- `F06` in=208.0 (dur=8.0s, CL=4): phi hành gia cầm micro nói chuyện, mở hai tay | khoang trạm vũ trụ | không rõ
+- `F06` in=216.0 (dur=8.0s, CL=4): phi hành gia cầm micro nói chuyện, giơ hai tay | khoang trạm vũ trụ | không rõ
+- `F06` in=224.0 (dur=8.0s, CL=4): phi hành gia cầm micro nói chuyện, cử chỉ tay | khoang trạm vũ trụ | không rõ
+- `F06` in=232.0 (dur=8.0s, CL=4): phi hành gia cầm micro, vươn tay lấy và cầm tờ giấy | khoang trạm vũ trụ | không rõ
+### F09 (10 clean unused shots)
+- `F09` in=0.0 (dur=7.9s, CL=3): Người đàn ông trọc đầu mặc áo xanh và ảnh cũ em bé mặc đồ trắng | Trong nhà | không rõ
+- `F09` in=7.9 (dur=7.9s, CL=3): Ảnh tư liệu cậu bé ở hồ bơi, đứng bên chó và ngồi trên sườn núi | Ngoài trời và vùng núi | không rõ
+- `F09` in=15.8 (dur=7.9s, CL=4): Ảnh cậu bé trên núi chuyển sang người đàn ông mặc áo đen trả lời phỏng vấn | Vùng núi và trường quay | không rõ
+- `F09` in=23.8 (dur=7.9s, CL=4): Người đàn ông trọc đầu mặc áo đen trả lời phỏng vấn | Trường quay | không rõ
+- `F09` in=31.7 (dur=7.9s, CL=4): Người đàn ông trọc đầu mặc áo đen trả lời phỏng vấn | Trường quay | không rõ
+- `F09` in=39.6 (dur=7.3s, CL=3): Ảnh thanh niên mặc áo khoác xanh ở quảng trường và ảnh chơi đàn guitar điện | Quảng trường và trong phòng | không rõ
+- `F09` in=46.9 (dur=7.3s, CL=3): Ảnh thanh niên chơi đàn guitar điện, cắt bánh sinh nhật và cặp đôi mặc lễ phục | Trong nhà | không rõ
+- `F09` in=98.1 (dur=7.3s, CL=4): ảnh phi hành gia mặc đồ vũ trụ chuyển sang cảnh phỏng vấn người đàn ông trọc đầu mặc áo polo đen | trường quay nền xanh đậm | không rõ
+- `F09` in=105.4 (dur=7.3s, CL=5): người đàn ông trọc đầu mặc áo polo đen đang trả lời phỏng vấn | trường quay nền xanh đậm | không rõ
+- `F09` in=112.7 (dur=7.3s, CL=4): Người đàn ông mặc áo thun đen có logo ESA đang nói chuyện phỏng vấn | Phòng ghi hình phông xanh | không rõ
+### F12 (1 clean unused shots)
+- `F12` in=0.0 (dur=7.9s, CL=3): nhân viên ngồi tại bàn điều khiển có logo Mission Operations | phòng điều khiển | không rõ

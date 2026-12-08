@@ -1,0 +1,84 @@
+{
+ "spec": "PA2-raumanzug-8-loecher.json",
+ "episode": "E007",
+ "ts": "2026-12-08T23:14:40",
+ "errors": [],
+ "warnings": [],
+ "devices": "PA2-raumanzug-8-loecher-devices.jpg",
+ "out": "PA2-raumanzug-8-loecher.jpg",
+ "sha": "aa52fbdeb38f85f9",
+ "metrics": {
+  "text": [
+   {
+    "text": "RAUMANZUG:",
+    "contrast_p95": 9.61,
+    "bg_std": 0.037,
+    "bg_mean": 0.076
+   },
+   {
+    "text": "8 LÖCHER",
+    "contrast_p95": 13.22,
+    "bg_std": 0.033,
+    "bg_mean": 0.088
+   },
+   {
+    "text": "VERSTOPFT",
+    "contrast_p95": 12.66,
+    "bg_std": 0.045,
+    "bg_mean": 0.084
+   }
+  ],
+  "seam_jump": 0.005
+ },
+ "ok": true,
+ "layers": [
+  {
+   "id": "bg",
+   "role": "bg",
+   "file": "bg_pa1.png",
+   "origin": "ai",
+   "model": "cx/gpt-image-2.6-sunburst",
+   "prompt": "Dark technical aerospace engineering blueprint background, deep slate navy (#05080f to #0d1d30) with very faint subtle technical grid lines and soft cool ice-blue radial ambient light on the right side, dark clean minimal left side for bold text, documentary forensic tone, no people, no text, no numbers, no orange or yellow colors, 16:9 widescreen",
+   "depicts": "generic",
+   "people": "none",
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "runner": "gemini-4-neon-medium",
+   "sha": "4009849ba22dd1a5"
+  },
+  {
+   "id": "ghost",
+   "role": "ghost",
+   "file": "../../media/raw/I04-ISS036-E-019660-EVA-23-Camera-2-July-16-2013.jpg",
+   "origin": "real",
+   "source": "I04 NASA ISS036-E-019660 (EVA-23, 16.07.2013)",
+   "license": "Public Domain (NASA)",
+   "sha": "2625695f5b3809fb"
+  },
+  {
+   "id": "subj",
+   "role": "subject",
+   "file": "subj_pa2.png",
+   "origin": "real_cutout",
+   "source": "I05 NASA ISS036-E-016625 (Luca Parmitano EMU 3011, Expedition 36, 09.07.2013)",
+   "license": "Public Domain (NASA)",
+   "people": "visor",
+   "sha": "c3665bebbc6e3b32"
+  },
+  {
+   "id": "glow",
+   "role": "atmo",
+   "origin": "code"
+  },
+  {
+   "id": "grain",
+   "role": "atmo",
+   "origin": "code"
+  }
+ ],
+ "scene_note": "Toàn thân bộ đồ vũ trụ EMU 3011 của Luca Parmitano lơ lửng ngoài khoảng không (ảnh thật NASA ISS036-E-016625, kính vàng hạ, không lộ mặt) kèm móc kỹ thuật 8 lỗ tách nước bị bít (NASA MIB 2014 F39); khác hướng rõ với PA1 (toàn thân lơ lửng kính vàng + cảm xúc kỳ thú kỹ thuật vs cận cảnh mũ nhìn rõ mắt + căng thẳng).",
+ "lines": [
+  "RAUMANZUG:",
+  "8 LÖCHER",
+  "VERSTOPFT"
+ ]
+}

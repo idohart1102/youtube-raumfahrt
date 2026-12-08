@@ -1,0 +1,255 @@
+episode: E007
+slug: parmitano-eva23
+topic: 'Luca Parmitano – EVA-23 am 16. Juli 2013: Wasser im Raumanzug an der ISS'
+angle: 'Echtzeit-Notfall im Weltall: 1,5 Liter Kühlwasser im Helm bei Schwerelosigkeit, Blindflug im Schatten der Erde und
+  die übersehene Warnung von EVA-22 (NASA MIB 2014)'
+skin: raumzeugen
+length_group: 22-26
+created: '2026-12-08'
+step: trong-kho
+can_sep: false
+can_sep_reason: ''
+duration_s: 1325.566667
+real_ratio: 0.761
+video_ratio: 0.19
+still_ratio: 0.571
+ai_images:
+  ki: 0
+  illustration: 0
+cards: 0
+scenes: 239
+first_pass_sheet_fail: 0.597
+final_score: 87.0
+full_rerender: 0
+time_min: &id001
+  kich-ban: 158
+  thu-ten-giong: 55
+  ke-hoach-canh-anh-ghep: 660
+  thumbnail-metadata: 76
+  cham-chuong: 315
+  ban-cuoi-chot: 336
+tokens_claude: null
+cost:
+  tts_chars: 36029
+  images: 73
+  vidiq_calls: 7
+  gpt_calls: 55
+  gemini_calls: 65
+drive_link: youtube-drive:10 Raumfahrt (Raumzeugen)/Kho/E007 - An der ISS ertrank ein Astronaut beinahe – in 1,5 Litern Wasser
+purge_at: 2026-12-09T15:44
+channel: ''
+published: ''
+core_ver: b4cc37d727cd
+title_approved: An der ISS ertrank ein Astronaut beinahe – in 1,5 Litern Wasser
+title_approved_by: Sếp, 2026-12-08, qua MrBeast (ngoại lệ ngoài bảng K1-K10, tiền lệ E003/E006)
+updated: '2026-12-09T03:44:56'
+phan_vai: v5
+dieu_phoi: gemini-4-neon-medium
+est_minutes: 23.1
+voice_match: 0.9948
+cap_bonus:
+  voice: 3
+  sheet: 4
+  thumbnail: 1
+  chapter:ch02: 1
+  chapter:ch03: 1
+thumb_choice: 2 phương án, Sếp chọn khi đăng
+metrics:
+  step: 6c-chot
+  steps:
+    kich-ban:
+      tu: '11:18'
+      den: '13:56'
+      phut: 158
+      luot: 23
+      truot: 6
+    thu-ten-giong:
+      tu: '14:13'
+      den: '15:08'
+      phut: 55
+      luot: 15
+      truot: 8
+    ke-hoach-canh-anh-ghep:
+      tu: '15:34'
+      den: 02:34
+      phut: 660
+      luot: 164
+      truot: 87
+    thumbnail-metadata:
+      tu: '22:57'
+      den: 00:14
+      phut: 76
+      luot: 24
+      truot: 8
+    cham-chuong:
+      tu: '21:27'
+      den: 02:41
+      phut: 315
+      luot: 66
+      truot: 19
+    ban-cuoi-chot:
+      tu: '21:24'
+      den: 03:01
+      phut: 336
+      luot: 9
+      truot: 1
+  time_min: *id001
+  gates:
+    promise:
+      luot: 1
+      truot: 0
+    facts:
+      luot: 2
+      truot: 1
+    script-machine:
+      luot: 2
+      truot: 0
+    coverage-machine:
+      luot: 11
+      truot: 1
+    coverage:
+      luot: 5
+      truot: 3
+    script:
+      luot: 2
+      truot: 1
+    lexicon:
+      luot: 4
+      truot: 4
+    voice-machine:
+      luot: 6
+      truot: 0
+    voice:
+      luot: 5
+      truot: 4
+    plan-lint:
+      luot: 83
+      truot: 47
+    asset:
+      luot: 13
+      truot: 12
+    prep-assets:
+      luot: 38
+      truot: 4
+    sheet-run:
+      luot: 30
+      truot: 24
+    audio-master:
+      luot: 2
+      truot: 0
+    frame-check:ch00:
+      luot: 2
+      truot: 0
+    frame-check:ch01:
+      luot: 2
+      truot: 0
+    frame-check:ch02:
+      luot: 4
+      truot: 0
+    chapter:
+      luot: 33
+      truot: 19
+    frame-check:ch03:
+      luot: 5
+      truot: 0
+    frame-check:ch04:
+      luot: 2
+      truot: 0
+    frame-check:ch05:
+      luot: 5
+      truot: 0
+    frame-check:ch06:
+      luot: 3
+      truot: 0
+    frame-check:ch07:
+      luot: 2
+      truot: 0
+    frame-check:ch08:
+      luot: 2
+      truot: 0
+    frame-check:ch09:
+      luot: 3
+      truot: 0
+    frame-check:ch10:
+      luot: 3
+      truot: 0
+    meta:
+      luot: 3
+      truot: 1
+    thumbnail-gpt:
+      luot: 10
+      truot: 1
+    package:
+      luot: 2
+      truot: 0
+    thumbnail-vidiq:
+      luot: 7
+      truot: 3
+    thumbnail:
+      luot: 4
+      truot: 3
+    render-check:
+      luot: 2
+      truot: 0
+    vs-reference:
+      luot: 1
+      truot: 0
+    final:
+      luot: 2
+      truot: 1
+  chuong:
+    so_chuong: 11
+    luot: 33
+    truot_luot_dau: 9
+    nhieu_nhat: ch03
+  tong_phut: 966
+  da_giao_kho: false
+  dung:
+    go_co: 10
+    ap_bang: 3
+    cho_nguoi: 0
+    phut_cho: 0
+    ngoai_le_sep: 0
+  lam_that_phut: 634
+  cho_phut: 345
+  chet_phut:
+    cho_luat: 179
+    cho_nguoi: 0
+    cho_hang_doi_nang: 0
+    khac: 166
+    tong: 345
+  dung_luong:
+    tts_ky_tu: 36029
+    tts_ky_tu_kich_ban: 17993
+    tts_gap: 2.0
+    gemini_luot: 59
+    gemini_phut: 242
+    neon_high_luot: 47
+    gpt_ban_ghi: 328
+    vidiq_luot: 7
+    anh_ai: 16
+  tien_usd:
+    tts: 3.6
+    gemini: 17.7
+    gpt: 16.4
+    anh_ai: 1.6
+    vidiq: 0.7
+    tong_da_biet_gia: 40.0
+  nang_core:
+    sep:
+      truoc_render: 1
+      sau_render: 4
+    chan:
+      truoc_render: 0
+      sau_render: 1
+  token_claude:
+    luot: 495
+    doc_ngu_canh: 54817878
+    ghi_ngu_canh: 4180384
+    dau_ra: 1440530
+drive_url: https://drive.google.com/drive/folders/1PuFc3WTZyRpDVXQERI31GCdD5JtEIAil
+drive_video: An der ISS ertrank ein Astronaut beinahe – in 1,5 Litern Wasser.mp4
+drive_video_url: https://drive.google.com/file/d/10Cax3SHku6kQ7sjB5yAb8YvdrHRf5DY2/view
+drive_md5_ok: '2026-12-09T03:44:56'
+thumb_delivered: '2026-12-09T03:44:56'
+thumb_hold_vidiq: false

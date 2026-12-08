@@ -9,7 +9,17 @@ entries:
   Swigert: Swaigert
   # viết tắt đọc từng chữ (sổ tay A.11)
   ESA: E-S-A
-  ISS: I-S-S
+  Raumstation ISS: "Raumstation, Ih-Es-Es"  # E007 qc-voice v4: tách âm nối -n, tránh "ein SS" ở ch00_1
+  ISS: Ih-Äss-Äss               # E007 qc-voice v1: 5 đoạn kia đọc chuẩn
+  ISS-Programms: Ih-Äss-Äss-Programms  # E007 qc-lexicon v3: tránh "Ai-Es-Es" và "I-Ace-Ace"
+  ESA-Ausbildung: E-S-A-Ausbildung   # E007 qc-voice v2: khớp ESA: E-S-A (tránh "ISA")
+  ESA-Astronaut: E-S-A-Astronaut     # E007 qc-voice v2: khớp ESA: E-S-A (tránh "ISA")
+  ESA-Mission: E-S-A-Mission         # E007 qc-voice v2: khớp ESA: E-S-A (tránh "ISA")
+  in Houston: in Hjuuston            # E007 qc-voice v2: tránh nuốt H ở ch02_1
+  Houston fragt: Hjuuston fragt      # E007 qc-voice v2: tránh nuốt H ở ch03_6
+  innere Luke: innere Luhke          # E007 qc-voice v1: tránh đọc thành tên Anh "Luk"
+  "3011": dreißig elf                # E007 qc-voice v1: tránh đọc sai thành 3010
+  "Rettungsmanöver, sondern das Ende": "Rettungsmanöver sondern das Ende"  # E007 qc-voice v2: tránh nghỉ dài sau phẩy gây cắt đuôi ở ch06_1
   NSDAP: N-S-D-A-P
   SS: S-S                       # chưa thử
   UdSSR: U-d-S-S-R
@@ -95,3 +105,31 @@ entries:
   Shriver: Schreiwer            # chưa thử
   Lew: Luh                      # E003 qc-lexicon v1 (Lew Allen)
   Richard: Ritscherd            # E003 qc-lexicon v1 (Richard Covey)
+  # E007 Luca Parmitano EVA-23 (đã qua qc-lexicon v1, v2 thử lại 5 mục chỉnh)
+  DLR: De-El-Er                 # v1 ĐÚNG
+  EVA-22: E-Vau-A zweiundzwanzig  # v1 ĐÚNG
+  TMA-09M: Te-Em-A Null-Neun-Em  # v1 ĐÚNG
+  Z1: Zett-Eins                 # v1 ĐÚNG
+  # FPS: bỏ mục lexicon, dùng chữ gốc (v1 chữ gốc ĐÚNG; "Ef-Pe-Es" bị đọc 5 chữ E-F-P-E-S ở ch08_1/ch10_1)
+  ALCLR: A-El-Ze-El-Er          # v1 ĐÚNG
+  HAP: Ha-A-Pe                  # v1 ĐÚNG
+  AMS-02: A-Em-Es Null-Zwei     # v1 ĐÚNG
+  RWTH: Er-We-Te-Ha             # v1 ĐÚNG
+  KIT: Ka-I-Te                  # v1 ĐÚNG
+  Capcom: Käpkom                # v1 ĐÚNG
+  Quest: Kwest                  # v1 ĐÚNG
+  Fan-Pump-Separator: Fan Pump Separator  # v2 thử lại
+  Blue Dot: Bluh Dott           # v1 ĐÚNG
+  Cosmic Kiss: Kosmik Kiss      # v1 ĐÚNG
+  Mission Beyond: Mission, Beyond  # v2 thử lại (tách ngữ cảnh tránh "Mischen Beyond")
+  Paternò: Paternó              # v1 ĐÚNG
+  Volare: Wolahre               # v1 ĐÚNG
+  Hervé Stevenin: Erweh Stewenäng  # v1 ĐÚNG
+  Shane Kimbrough: Schejn Kimbroh  # v1 ĐÚNG
+  Karen Nyberg: Kären Naiberg   # v1 ĐÚNG
+  Rick Mastracchio: Rik Mastrahkio  # v1 ĐÚNG
+  Reid Wiseman: Ried Waismän    # v1 ĐÚNG
+  Tim Peake: Tim Piek           # v1 ĐÚNG
+  Raja Chari: Radscha Tschari   # v1 ĐÚNG
+  David Korth: Dehwid Kort      # v3 thử lại (tránh "Deschwid" ở v2)
+  Pawel Winogradow: Pawel Winogradoff  # v2 thử lại

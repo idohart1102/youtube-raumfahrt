@@ -1,0 +1,933 @@
+# Nhật ký tập E007: Luca Parmitano – EVA-23 am 16. Juli 2013: Wasser im Raumanzug an der ISS
+Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngoại lệ Opus cho, lý do dùng model dự phòng.
+
+- 2026-12-08T10:55:18 mở tập E007 (Luca Parmitano – EVA-23 am 16. Juli 2013: Wasser im Raumanzug an der ISS); Sếp chọn đề
+- 2026-12-08T10:55:18 phân vai v5: điều phối gemini-4-neon-medium (medium), dự phòng claude-sonnet-5-5; gói phiên Opus bằng pack.py, người chạy máy theo runner.py (core/runner_perms.yaml)
+- 2026-12-08T11:05:13 pack brief: 1 gói, ~1,992 token
+- 2026-12-08T11:14:11 dọn media bị loại [tu-lieu-loai] media/raw/F07-Expedition-36-Crew-News-Conference-Two-Days-After-EVA-23-Jul.mp4 (0.2 MB): F07: Tải từ archive.org bị ngắt kết nối (0 s, 192 KB) | nguồn https://archive.org/download/nasa_tv-Space_Station_Crew_Discusses_Life_in_Space_with_News_Media_Representatives/Space_Station_Crew_Discusses_Life_in_Space_with_News_Media_Representatives.mp4
+- 2026-12-08T11:14:11 prune.py: đã dọn 1 file, giải phóng 0.00 GB
+- 2026-12-08 11:14 | Opus 5.5 High | phiên brief (lượt 1): viết brief.md (9 chương, ~2.850 từ) và facts.md (57 dữ kiện)
+- 2026-12-08T11:14:48 pack dong-goi: 1 gói, ~12,600 token
+- 2026-12-08 11:17 | Opus 5.5 Medium | phiên dong-goi (lượt 1): viết promise.md (PA1 bố cục B, PA2 bố cục C)
+- 2026-12-08T11:19:36 pack brief: 1 gói, ~19,089 token
+- 2026-12-08 11:22 | Opus 5.5 High | phiên brief (lượt 2): sửa F17 và đồng bộ F23/F32/F35/F37/F57 theo fact-check v1 & oton.yaml
+- 2026-12-08T11:22:03 pack viet-kich-ban: 1 gói, ~33,153 token
+- 2026-12-08 11:35 | NGOẠI LỆ SẾP DUYỆT (2026-12-08, qua MrBeast msg_bf84be06f17f) | Riêng tập E007: thay các bước vốn dùng Codex/GPT 6.2 sol (facts_xcheck, shots --describe, gpt_review hook/sheet/asset/thumb/reuse, coverage --review) bằng Gemini 4 Neon qua agy (ưu tiên Neon High cho soi/kiểm chéo, Neon Medium cho shots --describe); giữ nguyên Opus 5.5 và Neon High 4 cổng Đức; không đổi luật chung trên main.
+- 2026-12-08 11:36 | Opus 5.5 High | phiên viet-kich-ban (lượt 1): viết script.de.md (~2.760 từ, 10 chương + phần mở, 6 O-Ton)
+- 2026-12-08T11:57:02 pack bang-phu: 1 gói, ~13,149 token
+- 2026-12-08 12:10 | Opus 5.5 High | phiên bang-phu (lượt 1): viết hook.yaml (10 ứng viên), coverage.md (60 đoạn), y_do.md (ch00-ch10)
+- 2026-12-08 13:20 | Opus 5.5 High | phiên bang-phu (lượt 2): sửa 27 mốc SAI trong coverage.md, bổ sung F13 và I18-I22 cho ch09-ch10
+- 2026-12-08T13:38:51 pack sua-kich-ban: 1 gói, ~21,666 token
+- 2026-12-08 13:40 | Opus 5.5 High | phiên sua-kich-ban (lượt 1): sửa 1 lỗi nặng Ch09 + 7 lỗi nhẹ theo qc-script v1, lập terms.txt (37 mục)
+- 2026-12-08T14:10:35 thử tên lượt 1: 81 mẫu (Luca Parmitano, ISS, ISS (chữ gốc), Trinkbeutel, Paternò, Sizilien, Köln, Köln-Porz, DLR, DLR (chữ gốc), The Shenanigans, The Shenanigans (chữ gốc), Alexander Gerst, Hervé Stevenin, Sojus TMA-09M, Baikonur, Volare, Volare (chữ gốc), Columbus, Oberpfaffenhofen, München, Chris Cassidy, Navy SEAL, Navy SEAL (chữ gốc), 3011, Nauka, Nauka (chữ gốc), David Korth, Shane Kimbrough, Shane Kimbrough (chữ gốc), Capcom, Capcom (chữ gốc), Terminate, Terminate (chữ gốc), Abort, Abort (chữ gốc), Z1, Quest, Quest (chữ gốc), Pawel Winogradow, Fjodor Jurtschichin, Karen Nyberg, Karen Nyberg (chữ gốc), EVA-22, Fan-Pump-Separator, Fan-Pump-Separator (chữ gốc), FPS, FPS (chữ gốc), ALCLR, ALCLR (chữ gốc), High Visibility Close Call, High Visibility Close Call (chữ gốc), Chris Hansen, HAP, HAP (chữ gốc), Schnorchel, Rick Mastracchio, Rick Mastracchio (chữ gốc), Michael Hopkins, Michael Hopkins (chữ gốc), Blue Dot, Blue Dot (chữ gốc), Reid Wiseman, Reid Wiseman (chữ gốc), Tim Kopra, Tim Peake, Tim Peake (chữ gốc), Matthias Maurer, Cosmic Kiss, Cosmic Kiss (chữ gốc), Raja Chari, Raja Chari (chữ gốc), Space Shuttle, Space Shuttle (chữ gốc), Beyond, Beyond (chữ gốc), Frank De Winne, AMS-02, RWTH Aachen, KIT, KIT (chữ gốc)), 6568 ký tự TTS
+- 2026-12-08T14:14:57 thử tên lượt 2: 12 mẫu (ISS, ISS (chữ gốc), David Korth, David Korth (chữ gốc), Pawel Winogradow, Pawel Winogradow (chữ gốc), Fan-Pump-Separator, Fan-Pump-Separator (chữ gốc), ISS-Programms, ISS-Programms (chữ gốc), Mission Beyond, Mission Beyond (chữ gốc)), 890 ký tự TTS
+- 2026-12-08T14:17:59 thử tên lượt 3: 4 mẫu (David Korth, David Korth (chữ gốc), ISS-Programms, ISS-Programms (chữ gốc)), 253 ký tự TTS
+- 2026-12-08 14:32 | CHỈ THỊ SẾP (2026-12-08, qua MrBeast msg_f0698769b4fb) | Từ các bước soi hình tiếp theo (asset/sheet/thumb), bỏ wrapper tạm Gemini 4 Neon và bỏ Codex CLI; chờ upgrade-core từ main để chạy chuẩn cx/gpt-6.2-sol qua 9router. Giữ nguyên kết quả facts_xcheck/shots/hook/coverage đã đạt.
+- 2026-12-08T14:35:56 giọng: khớp 99.4%, 5 nghi nặng, tạo 60 đoạn (17937 ký tự)
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch00_1_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch00_1_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch00_1_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch00_1_3.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch00_2_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch00_2_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch00_2_2.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch00_3_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch00_3_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch01_1_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch01_1_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch01_3_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch01_3_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch01_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch01_4_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch01_4_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch02_1_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch02_1_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch02_1_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch02_1_3.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch02_4_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch02_4_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch02_4_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch02_5_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch02_5_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch02_5_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch02_6_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch02_6_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch02_6_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch02_6_3.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch02_7_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch02_7_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch03_1_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch03_1_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch03_1_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch03_1_3.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch03_2_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch03_2_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch03_3_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch03_3_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch03_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch03_4_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch03_4_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch03_5_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch03_5_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch03_6_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch03_6_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch03_6_2.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch03_7_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch03_7_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch03_8_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch03_8_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch04_1_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch04_1_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch04_2_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch04_2_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch04_2_2.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch04_3_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch04_3_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch04_3_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch04_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch04_4_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch04_4_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch04_5_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch04_5_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch04_5_2.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch05_1_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch05_2_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch05_2_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch05_2_2.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch05_3_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch05_3_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch05_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch05_4_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch05_4_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch05_5_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch05_5_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch05_5_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch05_5_3.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch05_6_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch05_6_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch05_6_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch06_1_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch06_1_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch06_1_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch06_2_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch06_2_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch06_2_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch06_3_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch06_3_2.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch06_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch06_4_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch06_4_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch06_4_3.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch06_4_4.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch06_5_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch06_5_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch07_1_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch07_1_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch07_1_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch07_1_3.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch07_2_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch07_2_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch07_2_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch07_3_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch07_3_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch07_3_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch07_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch07_4_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch07_4_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch08_1_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch08_1_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch08_1_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch08_3_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch08_3_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch08_3_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch08_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch08_4_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch08_4_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch08_5_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch08_5_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch08_5_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch09_1_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch09_1_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch09_1_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch09_2_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch09_2_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch09_2_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch09_3_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch09_3_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch09_3_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch09_3_3.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch09_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch09_4_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch10_3_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch10_3_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch10_3_2.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch10_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch10_4_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch10_6_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch10_6_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch10_6_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T122842/ch10_6_3.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T122842); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch00_1_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch00_1_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch00_1_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch00_1_3.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch00_2_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch00_2_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch00_2_2.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch00_3_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch00_3_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch01_1_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch01_1_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch01_3_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch01_3_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch01_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch01_4_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch01_4_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch02_1_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch02_1_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch02_1_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch02_1_3.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch02_4_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch02_4_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch02_4_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch02_5_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch02_5_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch02_5_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch02_6_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch02_6_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch02_6_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch02_6_3.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch02_7_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch02_7_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch03_1_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch03_1_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch03_1_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch03_1_3.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch03_2_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch03_2_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch03_3_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch03_3_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch03_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch03_4_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch03_4_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch03_5_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch03_5_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch03_6_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch03_6_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch03_6_2.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch03_7_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch03_7_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch03_8_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch03_8_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch04_1_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch04_1_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch04_2_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch04_2_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch04_2_2.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch04_3_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch04_3_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch04_3_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch04_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch04_4_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch04_4_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch04_5_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch04_5_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch04_5_2.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch05_1_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch05_2_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch05_2_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch05_2_2.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch05_3_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch05_3_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch05_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch05_4_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch05_4_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch05_5_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch05_5_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch05_5_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch05_5_3.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch05_6_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch05_6_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch05_6_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch06_1_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch06_1_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch06_1_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch06_2_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch06_2_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch06_2_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch06_3_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch06_3_2.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch06_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch06_4_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch06_4_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch06_4_3.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch06_4_4.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch06_5_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch06_5_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch07_1_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch07_1_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch07_1_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch07_1_3.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch07_2_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch07_2_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch07_2_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch07_3_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch07_3_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch07_3_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch07_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch07_4_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch07_4_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch08_1_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch08_1_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch08_1_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch08_3_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch08_3_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch08_3_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch08_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch08_4_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch08_4_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch08_5_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch08_5_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch08_5_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch09_1_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch09_1_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch09_1_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch09_2_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch09_2_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch09_2_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch09_3_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch09_3_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch09_3_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch09_3_3.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch09_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch09_4_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch10_3_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch10_3_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch10_3_2.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch10_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch10_4_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch10_6_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch10_6_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch10_6_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T123415/ch10_6_3.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T123415); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch00_1_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch00_1_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch00_1_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch00_1_3.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch00_2_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch00_2_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch00_2_2.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch00_3_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch00_3_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch01_1_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch01_1_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch01_3_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch01_3_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch01_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch01_4_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch01_4_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch02_1_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch02_1_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch02_1_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch02_1_3.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch02_4_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch02_4_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch02_4_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch02_5_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch02_5_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch02_5_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch02_6_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch02_6_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch02_6_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch02_6_3.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch02_7_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch02_7_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch03_1_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch03_1_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch03_1_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch03_1_3.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch03_2_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch03_2_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch03_3_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch03_3_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch03_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch03_4_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch03_4_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch03_5_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch03_5_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch03_6_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch03_6_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch03_6_2.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch03_7_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch03_7_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch03_8_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch03_8_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch04_1_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch04_1_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch04_2_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch04_2_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch04_2_2.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch04_3_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch04_3_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch04_3_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch04_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch04_4_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch04_4_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch04_5_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch04_5_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch04_5_2.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch05_1_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch05_2_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch05_2_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch05_2_2.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch05_3_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch05_3_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch05_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch05_4_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch05_4_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch05_5_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch05_5_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch05_5_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch05_5_3.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch05_6_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch05_6_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch05_6_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch06_1_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch06_1_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch06_1_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch06_2_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch06_2_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch06_2_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch06_3_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch06_3_2.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch06_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch06_4_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch06_4_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch06_4_3.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch06_4_4.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch06_5_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch06_5_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch07_1_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch07_1_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch07_1_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch07_1_3.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch07_2_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch07_2_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch07_2_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch07_3_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch07_3_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch07_3_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch07_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch07_4_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch07_4_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch08_1_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch08_1_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch08_1_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch08_3_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch08_3_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch08_3_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch08_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch08_4_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch08_4_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch08_5_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch08_5_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch08_5_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch09_1_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch09_1_1.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch09_1_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch09_2_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch09_2_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch09_2_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch09_3_0.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch09_3_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch09_3_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch09_3_3.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch09_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch09_4_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch10_3_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch10_3_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch10_3_2.jpg (0.1 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch10_4_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch10_4_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch10_6_0.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch10_6_1.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch10_6_2.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/coverage_2026-12-08T124020/ch10_6_3.jpg (0.0 MB): bản sao gửi người chấm (coverage_2026-12-08T124020); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261208-141035/thu.mp3 (9.6 MB): bản sao gửi người chấm (qc-lexicon_20261208-141035); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261208-141330/thu.mp3 (9.6 MB): bản sao gửi người chấm (qc-lexicon_20261208-141330); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261208-141457/thu.mp3 (1.4 MB): bản sao gửi người chấm (qc-lexicon_20261208-141457); bản gốc còn
+- 2026-12-08T14:35:57 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261208-141759/thu.mp3 (0.4 MB): bản sao gửi người chấm (qc-lexicon_20261208-141759); bản gốc còn
+- 2026-12-08T14:35:57 prune.py: đã dọn 433 file, giải phóng 0.04 GB
+- 2026-12-08T14:41:43 thử tên lượt 4: 11 mẫu (ISS, ISS (chữ gốc), ESA-Ausbildung, ESA-Ausbildung (chữ gốc), 3011, innere Luke, innere Luke (chữ gốc), ESA-Astronaut, ESA-Astronaut (chữ gốc), ESA-Mission, ESA-Mission (chữ gốc)), 830 ký tự TTS
+- 2026-12-08T14:42:53 voice --redo ch00_1,ch00_3,ch02_1,ch02_3,ch02_4,ch03_6,ch06_1,ch06_4,ch09_7,ch10_1,ch10_2,ch10_5: sao lưu 36 file giọng cũ → build/voice_before_redo/20261208-144253 (sổ lỗi 40)
+- 2026-12-08T14:48:10 giọng: khớp 99.5%, 4 nghi nặng, tạo 15 đoạn (4970 ký tự)
+- 2026-12-08T14:48:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261208-144143/thu.mp3 (1.3 MB): bản sao gửi người chấm (qc-lexicon_20261208-144143); bản gốc còn
+- 2026-12-08T14:48:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-143606/ch00.mp3 (0.8 MB): bản sao gửi người chấm (qc-voice_20261208-143606); bản gốc còn
+- 2026-12-08T14:48:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-143606/ch01.mp3 (1.1 MB): bản sao gửi người chấm (qc-voice_20261208-143606); bản gốc còn
+- 2026-12-08T14:48:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-143606/ch02.mp3 (2.3 MB): bản sao gửi người chấm (qc-voice_20261208-143606); bản gốc còn
+- 2026-12-08T14:48:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-143606/ch03.mp3 (2.0 MB): bản sao gửi người chấm (qc-voice_20261208-143606); bản gốc còn
+- 2026-12-08T14:48:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-143606/ch04.mp3 (1.4 MB): bản sao gửi người chấm (qc-voice_20261208-143606); bản gốc còn
+- 2026-12-08T14:48:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-143606/ch05.mp3 (1.7 MB): bản sao gửi người chấm (qc-voice_20261208-143606); bản gốc còn
+- 2026-12-08T14:48:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-143606/ch06.mp3 (1.6 MB): bản sao gửi người chấm (qc-voice_20261208-143606); bản gốc còn
+- 2026-12-08T14:48:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-143606/ch07.mp3 (1.3 MB): bản sao gửi người chấm (qc-voice_20261208-143606); bản gốc còn
+- 2026-12-08T14:48:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-143606/ch08.mp3 (1.5 MB): bản sao gửi người chấm (qc-voice_20261208-143606); bản gốc còn
+- 2026-12-08T14:48:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-143606/ch09.mp3 (3.1 MB): bản sao gửi người chấm (qc-voice_20261208-143606); bản gốc còn
+- 2026-12-08T14:48:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-143606/ch10.mp3 (2.8 MB): bản sao gửi người chấm (qc-voice_20261208-143606); bản gốc còn
+- 2026-12-08T14:48:11 prune.py: đã dọn 12 file, giải phóng 0.02 GB
+- 2026-12-08T14:52:15 upgrade-core [sep] ac5ecd3f69c8 → cc3ccafa1f25: MrBeast quyết 2026-12-08: Sếp ghi rõ áp cho E007 — chuyển toàn bộ gpt-6.2-sol sang 9router cx/gpt-6.2-sol (0f2462e, msg_6b414a9220da)
+- 2026-12-08 14:52 | UPGRADE-CORE E007 → 0f2462e (9router cx/gpt-6.2-sol); đã xóa wrapper tạm run_neon_as_gpt.py
+- 2026-12-08T14:52:15 gỡ cờ dừng: áp bảng mục giong-ten cho voice: Sửa 3 mục ESA-* sang E-S-A-*, cụm in Houston / Houston fragt, tạo lại 7 đoạn (kèm ch00_1 và ch06_1) theo qc-voice v2 (core/policy.yaml, bộ máy bản 5)
+- 2026-12-08T14:52:23 voice --redo ch00_1,ch02_1,ch02_3,ch03_6,ch06_1,ch09_7,ch10_2: sao lưu 21 file giọng cũ → build/voice_before_redo/20261208-145223 (sổ lỗi 40)
+- 2026-12-08T14:54:50 giọng: khớp 99.4%, 5 nghi nặng, tạo 9 đoạn (3172 ký tự)
+- 2026-12-08T14:54:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-144811/ch00.mp3 (0.8 MB): bản sao gửi người chấm (qc-voice_20261208-144811); bản gốc còn
+- 2026-12-08T14:54:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-144811/ch01.mp3 (1.1 MB): bản sao gửi người chấm (qc-voice_20261208-144811); bản gốc còn
+- 2026-12-08T14:54:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-144811/ch02.mp3 (2.3 MB): bản sao gửi người chấm (qc-voice_20261208-144811); bản gốc còn
+- 2026-12-08T14:54:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-144811/ch03.mp3 (2.0 MB): bản sao gửi người chấm (qc-voice_20261208-144811); bản gốc còn
+- 2026-12-08T14:54:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-144811/ch04.mp3 (1.4 MB): bản sao gửi người chấm (qc-voice_20261208-144811); bản gốc còn
+- 2026-12-08T14:54:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-144811/ch05.mp3 (1.7 MB): bản sao gửi người chấm (qc-voice_20261208-144811); bản gốc còn
+- 2026-12-08T14:54:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-144811/ch06.mp3 (1.5 MB): bản sao gửi người chấm (qc-voice_20261208-144811); bản gốc còn
+- 2026-12-08T14:54:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-144811/ch07.mp3 (1.3 MB): bản sao gửi người chấm (qc-voice_20261208-144811); bản gốc còn
+- 2026-12-08T14:54:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-144811/ch08.mp3 (1.5 MB): bản sao gửi người chấm (qc-voice_20261208-144811); bản gốc còn
+- 2026-12-08T14:54:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-144811/ch09.mp3 (3.1 MB): bản sao gửi người chấm (qc-voice_20261208-144811); bản gốc còn
+- 2026-12-08T14:54:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-144811/ch10.mp3 (2.9 MB): bản sao gửi người chấm (qc-voice_20261208-144811); bản gốc còn
+- 2026-12-08T14:54:50 prune.py: đã dọn 11 file, giải phóng 0.02 GB
+- 2026-12-08T14:55:22 voice --redo ch06_1: sao lưu 3 file giọng cũ → build/voice_before_redo/20261208-145522 (sổ lỗi 40)
+- 2026-12-08T14:55:58 giọng: khớp 99.5%, 4 nghi nặng, tạo 1 đoạn (239 ký tự)
+- 2026-12-08T15:00:33 gỡ cờ dừng: áp bảng mục giong-ten cho voice: Bỏ mục FPS (dùng chữ gốc tránh đọc 5 chữ E-F-P-E-S ở ch08_1, ch10_1), thêm cụm Raumstation ISS → Raumstation I-Ess-Ess cho ch00_1, tạo lại 3 đoạn theo qc-voice v3 (core/policy.yaml, bộ máy bản 5)
+- 2026-12-08T15:00:33 voice --redo ch00_1,ch08_1,ch10_1: sao lưu 9 file giọng cũ → build/voice_before_redo/20261208-150033 (sổ lỗi 40)
+- 2026-12-08T15:01:44 giọng: khớp 99.5%, 4 nghi nặng, tạo 3 đoạn (884 ký tự)
+- 2026-12-08T15:01:44 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-145609/ch00.mp3 (0.8 MB): bản sao gửi người chấm (qc-voice_20261208-145609); bản gốc còn
+- 2026-12-08T15:01:44 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-145609/ch01.mp3 (1.1 MB): bản sao gửi người chấm (qc-voice_20261208-145609); bản gốc còn
+- 2026-12-08T15:01:44 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-145609/ch02.mp3 (2.3 MB): bản sao gửi người chấm (qc-voice_20261208-145609); bản gốc còn
+- 2026-12-08T15:01:44 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-145609/ch03.mp3 (2.0 MB): bản sao gửi người chấm (qc-voice_20261208-145609); bản gốc còn
+- 2026-12-08T15:01:44 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-145609/ch04.mp3 (1.4 MB): bản sao gửi người chấm (qc-voice_20261208-145609); bản gốc còn
+- 2026-12-08T15:01:44 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-145609/ch05.mp3 (1.7 MB): bản sao gửi người chấm (qc-voice_20261208-145609); bản gốc còn
+- 2026-12-08T15:01:44 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-145609/ch06.mp3 (1.6 MB): bản sao gửi người chấm (qc-voice_20261208-145609); bản gốc còn
+- 2026-12-08T15:01:44 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-145609/ch07.mp3 (1.3 MB): bản sao gửi người chấm (qc-voice_20261208-145609); bản gốc còn
+- 2026-12-08T15:01:44 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-145609/ch08.mp3 (1.5 MB): bản sao gửi người chấm (qc-voice_20261208-145609); bản gốc còn
+- 2026-12-08T15:01:44 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-145609/ch09.mp3 (3.0 MB): bản sao gửi người chấm (qc-voice_20261208-145609); bản gốc còn
+- 2026-12-08T15:01:44 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-145609/ch10.mp3 (2.8 MB): bản sao gửi người chấm (qc-voice_20261208-145609); bản gốc còn
+- 2026-12-08T15:01:44 prune.py: đã dọn 11 file, giải phóng 0.02 GB
+- 2026-12-08T15:04:45 gỡ cờ dừng (thêm 1 lượt cho voice): MrBeast quyết 2026-12-08 (msg_5bd8873217b5): thêm 1 lượt voice để sửa nốt 1 lỗi nặng ch00_1 (Raumstation, Ih-Es-Es)
+- 2026-12-08T15:04:46 voice --redo ch00_1: sao lưu 3 file giọng cũ → build/voice_before_redo/20261208-150446 (sổ lỗi 40)
+- 2026-12-08T15:05:21 giọng: khớp 99.5%, 4 nghi nặng, tạo 1 đoạn (286 ký tự)
+- 2026-12-08T15:05:21 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-150144/ch00.mp3 (0.8 MB): bản sao gửi người chấm (qc-voice_20261208-150144); bản gốc còn
+- 2026-12-08T15:05:21 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-150144/ch01.mp3 (1.1 MB): bản sao gửi người chấm (qc-voice_20261208-150144); bản gốc còn
+- 2026-12-08T15:05:21 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-150144/ch02.mp3 (2.3 MB): bản sao gửi người chấm (qc-voice_20261208-150144); bản gốc còn
+- 2026-12-08T15:05:21 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-150144/ch03.mp3 (2.0 MB): bản sao gửi người chấm (qc-voice_20261208-150144); bản gốc còn
+- 2026-12-08T15:05:21 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-150144/ch04.mp3 (1.4 MB): bản sao gửi người chấm (qc-voice_20261208-150144); bản gốc còn
+- 2026-12-08T15:05:21 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-150144/ch05.mp3 (1.7 MB): bản sao gửi người chấm (qc-voice_20261208-150144); bản gốc còn
+- 2026-12-08T15:05:21 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-150144/ch06.mp3 (1.6 MB): bản sao gửi người chấm (qc-voice_20261208-150144); bản gốc còn
+- 2026-12-08T15:05:21 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-150144/ch07.mp3 (1.3 MB): bản sao gửi người chấm (qc-voice_20261208-150144); bản gốc còn
+- 2026-12-08T15:05:21 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-150144/ch08.mp3 (1.5 MB): bản sao gửi người chấm (qc-voice_20261208-150144); bản gốc còn
+- 2026-12-08T15:05:21 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-150144/ch09.mp3 (3.0 MB): bản sao gửi người chấm (qc-voice_20261208-150144); bản gốc còn
+- 2026-12-08T15:05:21 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-150144/ch10.mp3 (2.8 MB): bản sao gửi người chấm (qc-voice_20261208-150144); bản gốc còn
+- 2026-12-08T15:05:21 prune.py: đã dọn 11 file, giải phóng 0.02 GB
+- 2026-12-08T15:08:39 pack ke-hoach-chuong ch00: 1 gói, ~10,581 token
+- 2026-12-08T15:08:39 pack ke-hoach-chuong ch01: 1 gói, ~12,822 token
+- 2026-12-08T15:08:40 pack ke-hoach-chuong ch02: 1 gói, ~24,844 token
+- 2026-12-08T15:08:40 pack ke-hoach-chuong ch03: 1 gói, ~26,258 token
+- 2026-12-08T15:08:40 pack ke-hoach-chuong ch04: 1 gói, ~17,206 token
+- 2026-12-08T15:08:41 pack ke-hoach-chuong ch05: 1 gói, ~19,397 token
+- 2026-12-08T15:08:41 pack ke-hoach-chuong ch06: 1 gói, ~17,097 token
+- 2026-12-08T15:08:41 pack ke-hoach-chuong ch07: 1 gói, ~16,507 token
+- 2026-12-08T15:08:42 pack ke-hoach-chuong ch08: 1 gói, ~12,981 token
+- 2026-12-08T15:08:42 pack ke-hoach-chuong ch09: 1 gói, ~23,289 token
+- 2026-12-08T15:08:42 pack ke-hoach-chuong ch10: 1 gói, ~20,085 token
+- 2026-12-08 15:33 | Opus 5.5 High | 11 phiên ke-hoach-chuong (ch00-ch10): ghép edl.json (238 cảnh, 23 asset AI, 9 bài nhạc, 30 SFX)
+- 2026-12-08T15:35:35 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-150521/ch00.mp3 (0.8 MB): bản sao gửi người chấm (qc-voice_20261208-150521); bản gốc còn
+- 2026-12-08T15:35:35 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-150521/ch01.mp3 (1.1 MB): bản sao gửi người chấm (qc-voice_20261208-150521); bản gốc còn
+- 2026-12-08T15:35:35 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-150521/ch02.mp3 (2.3 MB): bản sao gửi người chấm (qc-voice_20261208-150521); bản gốc còn
+- 2026-12-08T15:35:35 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-150521/ch03.mp3 (2.0 MB): bản sao gửi người chấm (qc-voice_20261208-150521); bản gốc còn
+- 2026-12-08T15:35:35 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-150521/ch04.mp3 (1.4 MB): bản sao gửi người chấm (qc-voice_20261208-150521); bản gốc còn
+- 2026-12-08T15:35:35 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-150521/ch05.mp3 (1.7 MB): bản sao gửi người chấm (qc-voice_20261208-150521); bản gốc còn
+- 2026-12-08T15:35:35 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-150521/ch06.mp3 (1.6 MB): bản sao gửi người chấm (qc-voice_20261208-150521); bản gốc còn
+- 2026-12-08T15:35:35 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-150521/ch07.mp3 (1.3 MB): bản sao gửi người chấm (qc-voice_20261208-150521); bản gốc còn
+- 2026-12-08T15:35:35 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-150521/ch08.mp3 (1.5 MB): bản sao gửi người chấm (qc-voice_20261208-150521); bản gốc còn
+- 2026-12-08T15:35:35 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-150521/ch09.mp3 (3.0 MB): bản sao gửi người chấm (qc-voice_20261208-150521); bản gốc còn
+- 2026-12-08T15:35:35 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261208-150521/ch10.mp3 (2.8 MB): bản sao gửi người chấm (qc-voice_20261208-150521); bản gốc còn
+- 2026-12-08T15:35:35 prune.py: đã dọn 11 file, giải phóng 0.02 GB
+- 2026-12-08T16:30:00 prep_assets --fix-edges: dời điểm vào 1 clip có khung hỏng ở hai đầu (s017 65.5→64.8)
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/c02_11.json (0.0 MB): cảnh c02_11 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/c02_11.mp4 (3.7 MB): cảnh c02_11 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/c02_12.json (0.0 MB): cảnh c02_12 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/c02_12.mp4 (1.7 MB): cảnh c02_12 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/c02_19.json (0.0 MB): cảnh c02_19 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/c02_19.mp4 (3.5 MB): cảnh c02_19 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/c02_22.json (0.0 MB): cảnh c02_22 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/c02_22.mp4 (6.6 MB): cảnh c02_22 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch03_s06.json (0.0 MB): cảnh ch03_s06 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch03_s06.mp4 (3.0 MB): cảnh ch03_s06 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch03_s08.json (0.0 MB): cảnh ch03_s08 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch03_s08.mp4 (1.1 MB): cảnh ch03_s08 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch03_s09.json (0.0 MB): cảnh ch03_s09 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch03_s09.mp4 (2.6 MB): cảnh ch03_s09 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch03_s16.json (0.0 MB): cảnh ch03_s16 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch03_s16.mp4 (4.1 MB): cảnh ch03_s16 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch03_s17.json (0.0 MB): cảnh ch03_s17 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch03_s17.mp4 (2.3 MB): cảnh ch03_s17 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch03_s18.json (0.0 MB): cảnh ch03_s18 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch03_s18.mp4 (1.3 MB): cảnh ch03_s18 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch03_s27.json (0.0 MB): cảnh ch03_s27 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch03_s27.mp4 (2.5 MB): cảnh ch03_s27 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch03_s28.json (0.0 MB): cảnh ch03_s28 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch03_s28.mp4 (3.0 MB): cảnh ch03_s28 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch03_s33.json (0.0 MB): cảnh ch03_s33 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch03_s33.mp4 (6.0 MB): cảnh ch03_s33 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch05_s01.json (0.0 MB): cảnh ch05_s01 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch05_s01.mp4 (2.4 MB): cảnh ch05_s01 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch05_s13.json (0.0 MB): cảnh ch05_s13 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch05_s13.mp4 (2.7 MB): cảnh ch05_s13 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch05_s19.json (0.0 MB): cảnh ch05_s19 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch05_s19.mp4 (3.7 MB): cảnh ch05_s19 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch05_s21.json (0.0 MB): cảnh ch05_s21 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch05_s21.mp4 (4.1 MB): cảnh ch05_s21 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch06_s03.json (0.0 MB): cảnh ch06_s03 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch06_s03.mp4 (2.1 MB): cảnh ch06_s03 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch06_s20.json (0.0 MB): cảnh ch06_s20 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch06_s20.mp4 (5.0 MB): cảnh ch06_s20 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch09_s25.json (0.0 MB): cảnh ch09_s25 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch09_s25.mp4 (1.2 MB): cảnh ch09_s25 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch09_s26.json (0.0 MB): cảnh ch09_s26 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch09_s26.mp4 (3.9 MB): cảnh ch09_s26 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch09_s28.json (0.0 MB): cảnh ch09_s28 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/ch09_s28.mp4 (2.0 MB): cảnh ch09_s28 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s002.json (0.0 MB): cảnh s002 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s002.mp4 (5.8 MB): cảnh s002 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s006.json (0.0 MB): cảnh s006 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s006.mp4 (3.9 MB): cảnh s006 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s007.json (0.0 MB): cảnh s007 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s007.mp4 (5.0 MB): cảnh s007 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s012.json (0.0 MB): cảnh s012 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s012.mp4 (5.2 MB): cảnh s012 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s016.json (0.0 MB): cảnh s016 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s016.mp4 (3.2 MB): cảnh s016 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s017.json (0.0 MB): cảnh s017 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s017.mp4 (3.5 MB): cảnh s017 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s018.json (0.0 MB): cảnh s018 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s018.mp4 (5.8 MB): cảnh s018 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s031.json (0.0 MB): cảnh s031 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s031.mp4 (3.0 MB): cảnh s031 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s048.json (0.0 MB): cảnh s048 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s048.mp4 (2.8 MB): cảnh s048 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s04_13.json (0.0 MB): cảnh s04_13 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s04_13.mp4 (3.4 MB): cảnh s04_13 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s04_21.json (0.0 MB): cảnh s04_21 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s04_21.mp4 (3.8 MB): cảnh s04_21 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s050.json (0.0 MB): cảnh s050 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s050.mp4 (3.4 MB): cảnh s050 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s056.json (0.0 MB): cảnh s056 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s056.mp4 (3.2 MB): cảnh s056 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s057.json (0.0 MB): cảnh s057 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s057.mp4 (4.4 MB): cảnh s057 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s070.json (0.0 MB): cảnh s070 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s070.mp4 (1.7 MB): cảnh s070 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s071.json (0.0 MB): cảnh s071 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s071.mp4 (0.9 MB): cảnh s071 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s072.json (0.0 MB): cảnh s072 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s072.mp4 (4.7 MB): cảnh s072 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s099.json (0.0 MB): cảnh s099 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s099.mp4 (4.4 MB): cảnh s099 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s10_16.json (0.0 MB): cảnh s10_16 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s10_16.mp4 (2.0 MB): cảnh s10_16 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s10_17.json (0.0 MB): cảnh s10_17 không còn trong kế hoạch
+- 2026-12-08T17:08:37 dọn media bị loại [clip-bo] build/public/clips/s10_17.mp4 (8.3 MB): cảnh s10_17 không còn trong kế hoạch
+- 2026-12-08T17:08:37 prune.py: đã dọn 84 file, giải phóng 0.15 GB
+- 2026-12-08T17:13:30 dọn media bị loại [clip-bo] build/public/clips/s035.json (0.0 MB): cảnh s035 không còn trong kế hoạch
+- 2026-12-08T17:13:30 dọn media bị loại [clip-bo] build/public/clips/s035.mp4 (0.0 MB): cảnh s035 không còn trong kế hoạch
+- 2026-12-08T17:13:30 dọn media bị loại [clip-bo] build/public/clips/s114.json (0.0 MB): cảnh s114 không còn trong kế hoạch
+- 2026-12-08T17:13:30 dọn media bị loại [clip-bo] build/public/clips/s114.mp4 (0.0 MB): cảnh s114 không còn trong kế hoạch
+- 2026-12-08T17:13:30 prune.py: đã dọn 4 file, giải phóng 0.00 GB
+- 2026-12-08T17:17:35 gỡ cờ dừng (thêm 1 lượt cho sheet): MrBeast duyệt gỡ can_sep thêm 1 lượt soi ảnh ghép vòng 3 (msg_a9dcc92b5fbc)
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/c02_01.json (0.0 MB): cảnh c02_01 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/c02_01.mp4 (1.8 MB): cảnh c02_01 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/ch03_s01.json (0.0 MB): cảnh ch03_s01 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/ch03_s01.mp4 (3.1 MB): cảnh ch03_s01 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/ch03_s05.json (0.0 MB): cảnh ch03_s05 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/ch03_s05.mp4 (1.6 MB): cảnh ch03_s05 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/ch03_s07.json (0.0 MB): cảnh ch03_s07 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/ch03_s07.mp4 (2.9 MB): cảnh ch03_s07 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/ch03_s12.json (0.0 MB): cảnh ch03_s12 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/ch03_s12.mp4 (2.6 MB): cảnh ch03_s12 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/ch03_s14.json (0.0 MB): cảnh ch03_s14 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/ch03_s14.mp4 (1.7 MB): cảnh ch03_s14 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/ch03_s15.json (0.0 MB): cảnh ch03_s15 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/ch03_s15.mp4 (3.3 MB): cảnh ch03_s15 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s010.json (0.0 MB): cảnh s010 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s010.mp4 (4.3 MB): cảnh s010 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s014.json (0.0 MB): cảnh s014 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s014.mp4 (3.0 MB): cảnh s014 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s04_14.json (0.0 MB): cảnh s04_14 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s04_14.mp4 (3.0 MB): cảnh s04_14 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s066.json (0.0 MB): cảnh s066 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s066.mp4 (10.9 MB): cảnh s066 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s067.json (0.0 MB): cảnh s067 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s067.mp4 (7.5 MB): cảnh s067 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s10_25.json (0.0 MB): cảnh s10_25 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s10_25.mp4 (5.5 MB): cảnh s10_25 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s287.json (0.0 MB): cảnh s287 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s287.mp4 (7.0 MB): cảnh s287 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s315.json (0.0 MB): cảnh s315 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s315.mp4 (2.7 MB): cảnh s315 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s337.json (0.0 MB): cảnh s337 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s337.mp4 (1.9 MB): cảnh s337 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s338.json (0.0 MB): cảnh s338 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s338.mp4 (6.0 MB): cảnh s338 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s339.json (0.0 MB): cảnh s339 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s339.mp4 (4.0 MB): cảnh s339 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s340.json (0.0 MB): cảnh s340 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s340.mp4 (1.1 MB): cảnh s340 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s351.json (0.0 MB): cảnh s351 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s351.mp4 (2.4 MB): cảnh s351 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s352.json (0.0 MB): cảnh s352 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s352.mp4 (4.8 MB): cảnh s352 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s353.json (0.0 MB): cảnh s353 không còn trong kế hoạch
+- 2026-12-08T17:38:59 dọn media bị loại [clip-bo] build/public/clips/s353.mp4 (3.0 MB): cảnh s353 không còn trong kế hoạch
+- 2026-12-08T17:38:59 prune.py: đã dọn 44 file, giải phóng 0.08 GB
+- 2026-12-08T17:42:03 gỡ cờ dừng (thêm 1 lượt cho sheet): MrBeast duyệt gỡ can_sep vòng 4 cuối (msg_74efbb295b11)
+- 2026-12-08T20:41:00 upgrade-core [sep, sau render] cc3ccafa1f25 → d18579ab3e8f: MrBeast quyết 2026-12-08: Sếp ghi rõ áp cho E007 phân vai model v5.1 Cách A (a30682c)
+- 2026-12-08T20:55:11 prep_assets --fix-edges: dời điểm vào 1 clip có khung hỏng ở hai đầu (s451 21.8→22.3)
+- 2026-12-08T20:59:37 gỡ cờ dừng: áp bảng mục anh-ghep cho sheet: Áp bảng policy anh-ghep: sửa 20 cảnh còn lại (tải thêm ảnh NASA PD đúng sự kiện + sơ đồ chuẩn xác theo phiếu GPT vòng 4) (core/policy.yaml, bộ máy bản 5)
+- 2026-12-08T21:05:13 dọn media bị loại [clip-bo] build/public/clips/s461.json (0.0 MB): cảnh s461 không còn trong kế hoạch
+- 2026-12-08T21:05:13 dọn media bị loại [clip-bo] build/public/clips/s461.mp4 (5.3 MB): cảnh s461 không còn trong kế hoạch
+- 2026-12-08T21:05:13 dọn media bị loại [clip-bo] build/public/clips/s463.json (0.0 MB): cảnh s463 không còn trong kế hoạch
+- 2026-12-08T21:05:13 dọn media bị loại [clip-bo] build/public/clips/s463.mp4 (3.3 MB): cảnh s463 không còn trong kế hoạch
+- 2026-12-08T21:05:13 dọn media bị loại [clip-bo] build/public/clips/s465.json (0.0 MB): cảnh s465 không còn trong kế hoạch
+- 2026-12-08T21:05:13 dọn media bị loại [clip-bo] build/public/clips/s465.mp4 (7.8 MB): cảnh s465 không còn trong kế hoạch
+- 2026-12-08T21:05:13 prune.py: đã dọn 6 file, giải phóng 0.02 GB
+- 2026-12-08T21:07:39 rà nguyên nhân cả tập: Nhóm lỗi lặp lại: các cảnh đầu của E007 dùng nhiều ảnh đứng thay khác sự kiện/khác năm (2000-2022) dẫn tới 66 cảnh trượt sheet ở vòng 3. Nguyên nhân gốc: kế hoạch cảnh ban đầu ưu tiên ghép ảnh sẵn thay vì tải ảnh NASA PD đúng sự kiện và trang báo cáo NASA MIB 2014 gốc. Cách chặn cho phần còn lại: đã giảm từ 66 xuống còn 8/240 cảnh (96,7% ĐẠT), 8 cảnh cuối dùng đúng trang báo cáo NASA MIB 2014 đọc rõ và ảnh/sơ đồ chuẩn xác, giữ sàn tư liệu thật >= 75,1%, kiểm plan_lint 0 lỗi trước khi soi lại và chạy thẳng sang dựng 11 chương.
+- 2026-12-08T21:07:39 gỡ cờ dừng (thêm 1 lượt cho sheet): MrBeast quyết 2026-12-08 (msg_318013211e64): duyệt gỡ can_sep thêm 1 lượt sheet cuối cho 8 cảnh còn lại, giữ sàn tư liệu thật >= 75%
+- 2026-12-08T21:10:58 dọn media bị loại [clip-bo] build/public/clips/s436.json (0.0 MB): cảnh s436 không còn trong kế hoạch
+- 2026-12-08T21:10:58 dọn media bị loại [clip-bo] build/public/clips/s436.mp4 (5.7 MB): cảnh s436 không còn trong kế hoạch
+- 2026-12-08T21:10:58 dọn media bị loại [clip-bo] build/public/clips/s446.json (0.0 MB): cảnh s446 không còn trong kế hoạch
+- 2026-12-08T21:10:58 dọn media bị loại [clip-bo] build/public/clips/s446.mp4 (4.9 MB): cảnh s446 không còn trong kế hoạch
+- 2026-12-08T21:10:58 dọn media bị loại [clip-bo] build/public/clips/s474.json (0.0 MB): cảnh s474 không còn trong kế hoạch
+- 2026-12-08T21:10:58 dọn media bị loại [clip-bo] build/public/clips/s474.mp4 (6.5 MB): cảnh s474 không còn trong kế hoạch
+- 2026-12-08T21:10:58 prune.py: đã dọn 6 file, giải phóng 0.02 GB
+- 2026-12-08T21:41:01 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261208-213500/audio.mp3 (1.0 MB): bản sao gửi người chấm (qc-chapter_ch00_20261208-213500); bản gốc còn
+- 2026-12-08T21:41:01 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261208-213500/video.mp4 (8.5 MB): bản sao gửi người chấm (qc-chapter_ch00_20261208-213500); bản gốc còn
+- 2026-12-08T21:41:01 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261208-213505/audio.mp3 (1.1 MB): bản sao gửi người chấm (qc-chapter_ch01_20261208-213505); bản gốc còn
+- 2026-12-08T21:41:01 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261208-213505/video.mp4 (6.9 MB): bản sao gửi người chấm (qc-chapter_ch01_20261208-213505); bản gốc còn
+- 2026-12-08T21:41:01 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261208-213510/audio.mp3 (2.3 MB): bản sao gửi người chấm (qc-chapter_ch02_20261208-213510); bản gốc còn
+- 2026-12-08T21:41:01 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261208-213510/video.mp4 (14.2 MB): bản sao gửi người chấm (qc-chapter_ch02_20261208-213510); bản gốc còn
+- 2026-12-08T21:41:01 prune.py: đã dọn 6 file, giải phóng 0.03 GB
+- 2026-12-08T21:56:07 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261208-215048/audio.mp3 (2.7 MB): bản sao gửi người chấm (qc-chapter_ch03_20261208-215048); bản gốc còn
+- 2026-12-08T21:56:07 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261208-215048/video.mp4 (18.4 MB): bản sao gửi người chấm (qc-chapter_ch03_20261208-215048); bản gốc còn
+- 2026-12-08T21:56:07 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261208-215052/audio.mp3 (1.6 MB): bản sao gửi người chấm (qc-chapter_ch04_20261208-215052); bản gốc còn
+- 2026-12-08T21:56:07 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261208-215052/video.mp4 (10.0 MB): bản sao gửi người chấm (qc-chapter_ch04_20261208-215052); bản gốc còn
+- 2026-12-08T21:56:07 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261208-215218/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch05_20261208-215218); bản gốc còn
+- 2026-12-08T21:56:07 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261208-215218/video.mp4 (10.5 MB): bản sao gửi người chấm (qc-chapter_ch05_20261208-215218); bản gốc còn
+- 2026-12-08T21:56:07 prune.py: đã dọn 6 file, giải phóng 0.05 GB
+- 2026-12-08T22:09:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261208-220339/audio.mp3 (1.6 MB): bản sao gửi người chấm (qc-chapter_ch06_20261208-220339); bản gốc còn
+- 2026-12-08T22:09:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261208-220339/video.mp4 (11.8 MB): bản sao gửi người chấm (qc-chapter_ch06_20261208-220339); bản gốc còn
+- 2026-12-08T22:09:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261208-220344/audio.mp3 (1.4 MB): bản sao gửi người chấm (qc-chapter_ch07_20261208-220344); bản gốc còn
+- 2026-12-08T22:09:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261208-220344/video.mp4 (13.0 MB): bản sao gửi người chấm (qc-chapter_ch07_20261208-220344); bản gốc còn
+- 2026-12-08T22:09:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261208-220349/audio.mp3 (1.6 MB): bản sao gửi người chấm (qc-chapter_ch08_20261208-220349); bản gốc còn
+- 2026-12-08T22:09:37 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261208-220349/video.mp4 (9.1 MB): bản sao gửi người chấm (qc-chapter_ch08_20261208-220349); bản gốc còn
+- 2026-12-08T22:09:37 prune.py: đã dọn 6 file, giải phóng 0.04 GB
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/ch05_s05__final_398cf15595c8.mp4 (8.7 MB): cảnh ch05_s05 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/ch06_s13__final_22835f6e5d03.mp4 (3.3 MB): cảnh ch06_s13 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/ch09_s20__final_6f6d372cec23.mp4 (12.4 MB): cảnh ch09_s20 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/ch09_s21__final_fa4ef728392f.mp4 (6.7 MB): cảnh ch09_s21 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/ch09_s31__final_758420e56936.mp4 (8.2 MB): cảnh ch09_s31 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/s00_07__final_506d0893b7b4.mp4 (5.1 MB): cảnh s00_07 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/s00_14__final_a9e9e8b307b1.mp4 (3.6 MB): cảnh s00_14 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/s021__final_c1d79f5750f2.mp4 (8.5 MB): cảnh s021 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/s04_15__final_742ccf9adc7e.mp4 (6.1 MB): cảnh s04_15 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/s04_16__final_89c8812ce377.mp4 (4.7 MB): cảnh s04_16 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/s04_20__final_d5d9ee144789.mp4 (5.7 MB): cảnh s04_20 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/s115__final_59d6751cbf2c.mp4 (4.4 MB): cảnh s115 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/s116__final_b28967584487.mp4 (3.1 MB): cảnh s116 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/s146__final_80e82ea6e782.mp4 (24.0 MB): cảnh s146 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/s325__final_b49d948a473f.mp4 (5.1 MB): cảnh s325 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/s364__final_48d86eb2cde8.mp4 (6.4 MB): cảnh s364 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/s388__final_4dd0add5f105.mp4 (2.4 MB): cảnh s388 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/s408__final_6298e103198a.mp4 (13.3 MB): cảnh s408 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/s451__final_df97c7d0cffc.mp4 (5.8 MB): cảnh s451 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/s452__final_923030d1d9a1.mp4 (10.3 MB): cảnh s452 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/s455__final_ada5af90da00.mp4 (5.1 MB): cảnh s455 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/s471__final_d53ef26c0041.mp4 (7.0 MB): cảnh s471 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/s475__final_00bb83db819a.mp4 (7.9 MB): cảnh s475 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/s480__final_587c5d4cd372.mp4 (5.4 MB): cảnh s480 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [chunk-cu] build/chunks/s481__final_2f25c7a8f790.mp4 (5.3 MB): cảnh s481 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [clip-bo] build/public/clips/ch06_s13.json (0.0 MB): cảnh ch06_s13 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [clip-bo] build/public/clips/ch06_s13.mp4 (2.8 MB): cảnh ch06_s13 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [clip-bo] build/public/clips/s00_07.json (0.0 MB): cảnh s00_07 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [clip-bo] build/public/clips/s00_07.mp4 (3.0 MB): cảnh s00_07 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [clip-bo] build/public/clips/s021.json (0.0 MB): cảnh s021 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [clip-bo] build/public/clips/s021.mp4 (4.6 MB): cảnh s021 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [clip-bo] build/public/clips/s04_15.json (0.0 MB): cảnh s04_15 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [clip-bo] build/public/clips/s04_15.mp4 (6.4 MB): cảnh s04_15 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [clip-bo] build/public/clips/s04_16.json (0.0 MB): cảnh s04_16 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [clip-bo] build/public/clips/s04_16.mp4 (3.9 MB): cảnh s04_16 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [clip-bo] build/public/clips/s04_20.json (0.0 MB): cảnh s04_20 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [clip-bo] build/public/clips/s04_20.mp4 (1.9 MB): cảnh s04_20 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [clip-bo] build/public/clips/s388.json (0.0 MB): cảnh s388 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [clip-bo] build/public/clips/s388.mp4 (2.1 MB): cảnh s388 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [clip-bo] build/public/clips/s408.json (0.0 MB): cảnh s408 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [clip-bo] build/public/clips/s408.mp4 (18.5 MB): cảnh s408 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [clip-bo] build/public/clips/s451.json (0.0 MB): cảnh s451 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [clip-bo] build/public/clips/s451.mp4 (8.7 MB): cảnh s451 không còn trong kế hoạch
+- 2026-12-08T22:29:05 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch09_20261208-221627/audio.mp3 (3.1 MB): bản sao gửi người chấm (qc-chapter_ch09_20261208-221627); bản gốc còn
+- 2026-12-08T22:29:05 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch09_20261208-221627/video.mp4 (21.0 MB): bản sao gửi người chấm (qc-chapter_ch09_20261208-221627); bản gốc còn
+- 2026-12-08T22:29:05 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch10_20261208-221632/audio.mp3 (3.2 MB): bản sao gửi người chấm (qc-chapter_ch10_20261208-221632); bản gốc còn
+- 2026-12-08T22:29:05 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch10_20261208-221632/video.mp4 (13.8 MB): bản sao gửi người chấm (qc-chapter_ch10_20261208-221632); bản gốc còn
+- 2026-12-08T22:29:05 prune.py: đã dọn 47 file, giải phóng 0.27 GB
+
+- 2026-12-08T22:38:13 dọn media bị loại [F10] media/raw/F10-Spacewalk-and-Suit-Testing-in-the-Neutral-Buoyancy-Lab.mp4 (105.8 MB) | nguồn: https://www.youtube.com/watch?v=1OwmZYrTsGY | lý do: không còn trong edl.json sau sửa chương vòng 1 (bị cổng loại/thay bằng bản đạt)
+- 2026-12-08T22:38:13 dọn media bị loại [F12] media/raw/F12-ISS-Astronauts-Discuss-EVA-23-with-Media-July-25-2013.mp4 (1.9 MB) | nguồn: https://archive.org/download/nasa_tv-ISS_Astronauts_Discuss_Mission_with_the_Media/ISS_Astronauts_Discuss_Mission_with_the_Media.mp4 | lý do: không còn trong edl.json sau sửa chương vòng 1 (bị cổng loại/thay bằng bản đạt)
+- 2026-12-08T22:38:13 dọn media bị loại [F13] media/raw/F13-U-S-Spacewalk-on-ISS-Alexander-Gerst-EVA-27-Oct-2014.mp4 (49.5 MB) | nguồn: https://www.youtube.com/watch?v=DcouM-KGoR4 | lý do: không còn trong edl.json sau sửa chương vòng 1 (bị cổng loại/thay bằng bản đạt)
+- 2026-12-08T22:38:13 dọn tạm E007 build/audio/mix.wav (381.8 MB) | lý do: file trung gian trước master.wav, không dùng cho render
+- 2026-12-08T22:38:13 dọn tạm E007 build/voice_before_redo (9.8 MB) | lý do: bản sao giọng cũ trước khi đạt cổng voice
+- 2026-12-08T22:38:13 dọn tạm E007 qa/candidates (67.3 MB) | lý do: tờ ứng viên bước 4b đã qua
+- 2026-12-08T22:38:13 dọn tạm E007 qa/lexicon-test (12.7 MB) | lý do: tệp thử từ điển bước 4a đã đạt cổng voice
+- 2026-12-08T22:47:18 dọn media bị loại [chunk-cu] build/chunks/s00_08__final_96099cbf23d9.mp4 (3.1 MB): cảnh s00_08 không còn trong kế hoạch
+- 2026-12-08T22:47:18 dọn media bị loại [chunk-cu] build/chunks/s434__final_0ef38c40b282.mp4 (3.9 MB): cảnh s434 không còn trong kế hoạch
+- 2026-12-08T22:47:18 dọn media bị loại [clip-bo] build/public/clips/s434.json (0.0 MB): cảnh s434 không còn trong kế hoạch
+- 2026-12-08T22:47:18 dọn media bị loại [clip-bo] build/public/clips/s434.mp4 (7.3 MB): cảnh s434 không còn trong kế hoạch
+- 2026-12-08T22:47:18 prune.py: đã dọn 4 file, giải phóng 0.01 GB
+- 2026-12-08T22:54:30 dọn media bị loại [chunk-cu] build/chunks/c02_21__final_ef0e3c69a966.mp4 (8.0 MB): cảnh c02_21 không còn trong kế hoạch
+- 2026-12-08T22:54:30 dọn media bị loại [chunk-cu] build/chunks/s413__final_4d69956f8569.mp4 (5.0 MB): cảnh s413 không còn trong kế hoạch
+- 2026-12-08T22:54:30 dọn media bị loại [chunk-cu] build/chunks/s414__final_49c51d637b82.mp4 (3.9 MB): cảnh s414 không còn trong kế hoạch
+- 2026-12-08T22:54:30 dọn media bị loại [chunk-cu] build/chunks/s422__final_b59b7da16e37.mp4 (6.5 MB): cảnh s422 không còn trong kế hoạch
+- 2026-12-08T22:54:30 dọn media bị loại [chunk-cu] build/chunks/s478__final_62410f1d1e9c.mp4 (3.0 MB): cảnh s478 không còn trong kế hoạch
+- 2026-12-08T22:54:30 prune.py: đã dọn 5 file, giải phóng 0.03 GB
+- 2026-12-08T22:58:48 upgrade-core [sep, sau render] d18579ab3e8f → 2be98a37479b: MrBeast quyết 2026-12-08 (msg_252a9b00de38): Sếp ghi rõ áp cho E007 luật thumbnail v5.8 (9194eb4, pack_v58 thumb)
+- 2026-12-08T22:59:16 upgrade-core: chờ carry tự động -; chấm lại ch01
+- 2026-12-08T23:01:11 thumb_layers.py gen: PA1-parmitano-wasser-im-helm.json/bg → bg_pa1.png (9router/cx/gpt-image-2.6-sunburst, người gọi gemini-4-neon-medium); prompt trong thumb-nhap/layers-manifest.jsonl
+- 2026-12-08T23:01:34 thumb_layers.py gen: PA2-raumanzug-8-loecher.json/bg → bg_pa2.png (9router/cx/gpt-image-2.6-sunburst, người gọi gemini-4-neon-medium); prompt trong thumb-nhap/layers-manifest.jsonl
+- 2026-12-08T23:13:10 thumbnail: đổi tên theo điểm vidIQ và nghĩa tiếng Việt (Sếp chốt 2026-12-06): PA1-parmitano-wasser-im-helm.jpg → PA1-parmitano-wasser-im-helm-vidiq97.jpg
+- 2026-12-08T23:16:05 thumbnail: đổi tên theo điểm vidIQ và nghĩa tiếng Việt (Sếp chốt 2026-12-06): PA2-raumanzug-8-loecher.jpg → PA2-raumanzug-8-loecher-vidiq99.jpg
+- 2026-12-08T23:23:14 dọn media bị loại [clip-bo] build/public/clips/s521.json (0.0 MB): cảnh s521 không còn trong kế hoạch
+- 2026-12-08T23:23:14 dọn media bị loại [clip-bo] build/public/clips/s521.mp4 (2.6 MB): cảnh s521 không còn trong kế hoạch
+- 2026-12-08T23:23:14 dọn media bị loại [clip-bo] build/public/clips/s525.json (0.0 MB): cảnh s525 không còn trong kế hoạch
+- 2026-12-08T23:23:14 dọn media bị loại [clip-bo] build/public/clips/s525.mp4 (4.9 MB): cảnh s525 không còn trong kế hoạch
+- 2026-12-08T23:23:14 dọn media bị loại [clip-bo] build/public/clips/s530.json (0.0 MB): cảnh s530 không còn trong kế hoạch
+- 2026-12-08T23:23:14 dọn media bị loại [clip-bo] build/public/clips/s530.mp4 (6.1 MB): cảnh s530 không còn trong kế hoạch
+- 2026-12-08T23:23:14 prune.py: đã dọn 6 file, giải phóng 0.01 GB
+- 2026-12-08T23:30:42 thumbnail: đổi tên theo điểm vidIQ và nghĩa tiếng Việt (Sếp chốt 2026-12-06): PA1-raumanzug-warnung-ignoriert.jpg → PA1-raumanzug-warnung-ignoriert-vidiq93.jpg
+- 2026-12-08T23:30:43 thumbnail: đổi tên theo điểm vidIQ và nghĩa tiếng Việt (Sếp chốt 2026-12-06): PA2-parmitano-wasser-im-helm.jpg → PA2-parmitano-wasser-im-helm-vidiq72.jpg
+- 2026-12-08T23:34:56 upgrade-core [sep, sau render] 2be98a37479b → 2cb0978ec2af: MrBeast quyết 2026-12-08: Sếp ghi rõ áp cho E007 hạ ngưỡng A9 xuống 10 GB (ea3306c)
+- 2026-12-08T23:35:21 upgrade-core: chờ carry tự động -; chấm lại ch01
+- 2026-12-08T23:43:32 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261208-230715/PA1-parmitano-wasser-im-helm.jpg (0.3 MB): bản sao gửi người chấm (qc-thumbnail_20261208-230715); bản gốc còn
+- 2026-12-08T23:43:32 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261208-230715/PA2-raumanzug-8-loecher.jpg (0.3 MB): bản sao gửi người chấm (qc-thumbnail_20261208-230715); bản gốc còn
+- 2026-12-08T23:43:32 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261208-231059/PA1-parmitano-wasser-im-helm.jpg (0.3 MB): bản sao gửi người chấm (qc-thumbnail_20261208-231059); bản gốc còn
+- 2026-12-08T23:43:32 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261208-231059/PA2-raumanzug-8-loecher.jpg (0.3 MB): bản sao gửi người chấm (qc-thumbnail_20261208-231059); bản gốc còn
+- 2026-12-08T23:43:32 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261208-231624/PA1-parmitano-wasser-im-helm-vidiq97.jpg (0.3 MB): bản sao gửi người chấm (qc-thumbnail_20261208-231624); bản gốc còn
+- 2026-12-08T23:43:32 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261208-231624/PA2-raumanzug-8-loecher-vidiq99.jpg (0.3 MB): bản sao gửi người chấm (qc-thumbnail_20261208-231624); bản gốc còn
+- 2026-12-08T23:43:32 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261208-233114/PA1-raumanzug-warnung-ignoriert-vidiq93.jpg (0.3 MB): bản sao gửi người chấm (qc-thumbnail_20261208-233114); bản gốc còn
+- 2026-12-08T23:43:32 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261208-233114/PA2-parmitano-wasser-im-helm-vidiq72.jpg (0.3 MB): bản sao gửi người chấm (qc-thumbnail_20261208-233114); bản gốc còn
+- 2026-12-08T23:43:32 prune.py: đã dọn 8 file, giải phóng 0.00 GB
+- 2026-12-08T23:50:12 thumbnail: PA2 chấm vidIQ lượt 3 vượt trần 2: MrBeast duyệt 2026-12-08 (msg_ea750784cc0e): tách nền silhouette thật ảnh I198 EVA-23 theo góp ý qc-thumbnail v2, đạt 93/100 và ĐẠT gpt_review.py thumb
+- 2026-12-08T23:50:12 thumbnail: đổi tên theo điểm vidIQ và nghĩa tiếng Việt (Sếp chốt 2026-12-06): PA2-parmitano-wasser-im-helm.jpg → PA2-parmitano-wasser-im-helm-vidiq93.jpg
+- 2026-12-09T00:01:32 gỡ cờ dừng (thêm 1 lượt cho thumbnail): MrBeast quyết 2026-12-09 (msg_f9dc4f16975d): gỡ can_sep cho qc-thumbnail vòng 4 (PA1 I198 gọt hộp xanh/mép dọc, PA2 biến thể C sub_ch08a)
+- 2026-12-09T00:01:41 upgrade-core [sep, sau render] 2cb0978ec2af → 579403433063: MrBeast quyết 2026-12-09: Sếp ghi rõ áp cho E007 nâng v4.heavy.swap_max_gb=8.0 (a6a34c9, msg_fff409c4a959)
+- 2026-12-09T00:01:50 upgrade-core: chờ carry tự động -; chấm lại ch01
+- 2026-12-09T00:04:46 thumb_layers.py gen: PA2-raumanzug-warnung-ignoriert.json/subj → subj_pa2_cutaway.png (9router/cx/gpt-image-2.6-sunburst, người gọi gemini-4-neon-medium); prompt trong thumb-nhap/layers-manifest.jsonl
+- 2026-12-09T00:06:40 thumbnail: PA1 chấm vidIQ lượt 3 vượt trần 2: MrBeast duyệt 2026-12-09 (msg_f9dc4f16975d): PA1 I198 EVA-23 gọt sạch hộp xanh và mép dọc, đạt 91/100
+- 2026-12-09T00:06:40 thumbnail: đổi tên theo điểm vidIQ và nghĩa tiếng Việt (Sếp chốt 2026-12-06): PA1-parmitano-wasser-im-helm.jpg → PA1-parmitano-wasser-im-helm-vidiq91.jpg
+- 2026-12-09T00:06:40 thumbnail: PA2 chấm vidIQ lượt 4 vượt trần 2: MrBeast duyệt 2026-12-09 (msg_f9dc4f16975d): PA2 biến thể C mặt cắt mũ EMU 3011 rỗng đọng nước, đạt 84/100
+- 2026-12-09T00:06:40 thumbnail: đổi tên theo điểm vidIQ và nghĩa tiếng Việt (Sếp chốt 2026-12-06): PA2-raumanzug-warnung-ignoriert.jpg → PA2-raumanzug-warnung-ignoriert-vidiq84.jpg
+- 2026-12-09T00:14:46 thumbnail: đổi tên theo điểm vidIQ và nghĩa tiếng Việt (Sếp chốt 2026-12-06): PA1-parmitano-wasser-im-helm-vidiq91.jpg → PA1-parmitano-wasser-im-helm-vidiq91-vi-parmitano-nuoc-trong-mu.jpg; PA2-raumanzug-warnung-ignoriert-vidiq84.jpg → PA2-raumanzug-warnung-ignoriert-vidiq84-vi-bo-do-vu-tru-canh-bao-bi-phot-lo.jpg
+- 2026-12-09T00:14:46 thumbnail: trình 2 phương án (P1 PA1-parmitano-wasser-im-helm-vidiq91-vi-parmitano-nuoc-trong-mu.jpg vidIQ 91, khuyên; P2 PA2-raumanzug-warnung-ignoriert-vidiq84-vi-bo-do-vu-tru-canh-bao-bi-phot-lo.jpg vidIQ 84); luật v5.4: giao kho cả 2, Sếp chọn khi đăng
+- 2026-12-09T00:26:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261208-235040/PA1-raumanzug-warnung-ignoriert-vidiq93.jpg (0.3 MB): bản sao gửi người chấm (qc-thumbnail_20261208-235040); bản gốc còn
+- 2026-12-09T00:26:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261208-235040/PA2-parmitano-wasser-im-helm-vidiq93.jpg (0.3 MB): bản sao gửi người chấm (qc-thumbnail_20261208-235040); bản gốc còn
+- 2026-12-09T00:26:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261209-000704/PA1-parmitano-wasser-im-helm-vidiq91.jpg (0.3 MB): bản sao gửi người chấm (qc-thumbnail_20261209-000704); bản gốc còn
+- 2026-12-09T00:26:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261209-000704/PA2-raumanzug-warnung-ignoriert-vidiq84.jpg (0.3 MB): bản sao gửi người chấm (qc-thumbnail_20261209-000704); bản gốc còn
+- 2026-12-09T00:26:11 dọn media bị loại [thumb-nhap] research/thumb-mau/0bS5qPH-96s.jpg (0.0 MB): 0bS5qPH-96s.jpg: ảnh thumbnail mẫu của kênh khác, đã ghi thư viện mẫu | nguồn https://www.youtube.com/watch?v=0bS5qPH-96s
+- 2026-12-09T00:26:11 dọn media bị loại [thumb-nhap] research/thumb-mau/HEWZg0GC7yM.jpg (0.0 MB): HEWZg0GC7yM.jpg: ảnh thumbnail mẫu của kênh khác, đã ghi thư viện mẫu | nguồn https://www.youtube.com/watch?v=HEWZg0GC7yM
+- 2026-12-09T00:26:11 dọn media bị loại [thumb-nhap] research/thumb-mau/X6kweklFQ6A.jpg (0.0 MB): X6kweklFQ6A.jpg: ảnh thumbnail mẫu của kênh khác, đã ghi thư viện mẫu | nguồn https://www.youtube.com/watch?v=X6kweklFQ6A
+- 2026-12-09T00:26:11 dọn media bị loại [thumb-nhap] research/thumb-mau/ajLPm75-zB4.jpg (0.0 MB): ajLPm75-zB4.jpg: ảnh thumbnail mẫu của kênh khác, đã ghi thư viện mẫu | nguồn https://www.youtube.com/watch?v=ajLPm75-zB4
+- 2026-12-09T00:26:11 dọn media bị loại [thumb-nhap] research/thumb-mau/luXAxVrI7NA.jpg (0.0 MB): luXAxVrI7NA.jpg: ảnh thumbnail mẫu của kênh khác, đã ghi thư viện mẫu | nguồn https://www.youtube.com/watch?v=luXAxVrI7NA
+- 2026-12-09T00:26:11 prune.py: đã dọn 9 file, giải phóng 0.00 GB
+- 2026-12-09T00:50:13 dọn media bị loại [chunk-cu] build/chunks/c02_09__final_5ab794ea9967.mp4 (7.7 MB): cảnh c02_09 không còn trong kế hoạch
+- 2026-12-09T00:50:13 dọn media bị loại [chunk-cu] build/chunks/ch05_s06__final_f168f04bb241.mp4 (5.3 MB): cảnh ch05_s06 không còn trong kế hoạch
+- 2026-12-09T00:50:13 dọn media bị loại [chunk-cu] build/chunks/ch06_s16__final_09f8d7c1aee2.mp4 (5.4 MB): cảnh ch06_s16 không còn trong kế hoạch
+- 2026-12-09T00:50:13 dọn media bị loại [chunk-cu] build/chunks/s004__final_5b9e28b66723.mp4 (4.3 MB): cảnh s004 không còn trong kế hoạch
+- 2026-12-09T00:50:13 dọn media bị loại [chunk-cu] build/chunks/s00_01__final_685c1863fc50.mp4 (5.0 MB): cảnh s00_01 không còn trong kế hoạch
+- 2026-12-09T00:50:13 dọn media bị loại [chunk-cu] build/chunks/s068__final_33d22081b673.mp4 (3.8 MB): cảnh s068 không còn trong kế hoạch
+- 2026-12-09T00:50:13 dọn media bị loại [chunk-cu] build/chunks/s467__final_ad9c1590498c.mp4 (7.5 MB): cảnh s467 không còn trong kế hoạch
+- 2026-12-09T00:50:13 dọn media bị loại [chunk-cu] build/chunks/s479__final_3280d5a8ed74.mp4 (8.2 MB): cảnh s479 không còn trong kế hoạch
+- 2026-12-09T00:50:13 dọn media bị loại [clip-bo] build/public/clips/ch05_s06.json (0.0 MB): cảnh ch05_s06 không còn trong kế hoạch
+- 2026-12-09T00:50:13 dọn media bị loại [clip-bo] build/public/clips/ch05_s06.mp4 (3.8 MB): cảnh ch05_s06 không còn trong kế hoạch
+- 2026-12-09T00:50:13 dọn media bị loại [clip-bo] build/public/clips/ch06_s16.json (0.0 MB): cảnh ch06_s16 không còn trong kế hoạch
+- 2026-12-09T00:50:13 dọn media bị loại [clip-bo] build/public/clips/ch06_s16.mp4 (4.6 MB): cảnh ch06_s16 không còn trong kế hoạch
+- 2026-12-09T00:50:13 dọn media bị loại [clip-bo] build/public/clips/s004.json (0.0 MB): cảnh s004 không còn trong kế hoạch
+- 2026-12-09T00:50:13 dọn media bị loại [clip-bo] build/public/clips/s004.mp4 (3.1 MB): cảnh s004 không còn trong kế hoạch
+- 2026-12-09T00:50:13 dọn media bị loại [clip-bo] build/public/clips/s00_01.json (0.0 MB): cảnh s00_01 không còn trong kế hoạch
+- 2026-12-09T00:50:13 dọn media bị loại [clip-bo] build/public/clips/s00_01.mp4 (5.4 MB): cảnh s00_01 không còn trong kế hoạch
+- 2026-12-09T00:50:13 dọn media bị loại [clip-bo] build/public/clips/s068.json (0.0 MB): cảnh s068 không còn trong kế hoạch
+- 2026-12-09T00:50:13 dọn media bị loại [clip-bo] build/public/clips/s068.mp4 (1.3 MB): cảnh s068 không còn trong kế hoạch
+- 2026-12-09T00:50:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261209-002845/audio.mp3 (1.0 MB): bản sao gửi người chấm (qc-chapter_ch00_20261209-002845); bản gốc còn
+- 2026-12-09T00:50:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261209-002845/video.mp4 (8.0 MB): bản sao gửi người chấm (qc-chapter_ch00_20261209-002845); bản gốc còn
+- 2026-12-09T00:50:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261209-002850/audio.mp3 (1.1 MB): bản sao gửi người chấm (qc-chapter_ch01_20261209-002850); bản gốc còn
+- 2026-12-09T00:50:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261209-002850/video.mp4 (6.9 MB): bản sao gửi người chấm (qc-chapter_ch01_20261209-002850); bản gốc còn
+- 2026-12-09T00:50:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261209-002855/audio.mp3 (2.3 MB): bản sao gửi người chấm (qc-chapter_ch02_20261209-002855); bản gốc còn
+- 2026-12-09T00:50:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261209-002855/video.mp4 (11.4 MB): bản sao gửi người chấm (qc-chapter_ch02_20261209-002855); bản gốc còn
+- 2026-12-09T00:50:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261209-003209/audio.mp3 (2.6 MB): bản sao gửi người chấm (qc-chapter_ch03_20261209-003209); bản gốc còn
+- 2026-12-09T00:50:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261209-003209/video.mp4 (18.7 MB): bản sao gửi người chấm (qc-chapter_ch03_20261209-003209); bản gốc còn
+- 2026-12-09T00:50:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261209-003236/audio.mp3 (1.6 MB): bản sao gửi người chấm (qc-chapter_ch04_20261209-003236); bản gốc còn
+- 2026-12-09T00:50:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261209-003236/video.mp4 (9.2 MB): bản sao gửi người chấm (qc-chapter_ch04_20261209-003236); bản gốc còn
+- 2026-12-09T00:50:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261209-003241/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch05_20261209-003241); bản gốc còn
+- 2026-12-09T00:50:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261209-003241/video.mp4 (10.4 MB): bản sao gửi người chấm (qc-chapter_ch05_20261209-003241); bản gốc còn
+- 2026-12-09T00:50:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261209-003559/audio.mp3 (1.6 MB): bản sao gửi người chấm (qc-chapter_ch06_20261209-003559); bản gốc còn
+- 2026-12-09T00:50:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261209-003559/video.mp4 (9.7 MB): bản sao gửi người chấm (qc-chapter_ch06_20261209-003559); bản gốc còn
+- 2026-12-09T00:50:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261209-003621/audio.mp3 (1.6 MB): bản sao gửi người chấm (qc-chapter_ch08_20261209-003621); bản gốc còn
+- 2026-12-09T00:50:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261209-003621/video.mp4 (10.6 MB): bản sao gửi người chấm (qc-chapter_ch08_20261209-003621); bản gốc còn
+- 2026-12-09T00:50:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch09_20261209-003707/audio.mp3 (3.1 MB): bản sao gửi người chấm (qc-chapter_ch09_20261209-003707); bản gốc còn
+- 2026-12-09T00:50:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch09_20261209-003707/video.mp4 (19.7 MB): bản sao gửi người chấm (qc-chapter_ch09_20261209-003707); bản gốc còn
+- 2026-12-09T00:50:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch10_20261209-003937/audio.mp3 (3.2 MB): bản sao gửi người chấm (qc-chapter_ch10_20261209-003937); bản gốc còn
+- 2026-12-09T00:50:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch10_20261209-003937/video.mp4 (13.3 MB): bản sao gửi người chấm (qc-chapter_ch10_20261209-003937); bản gốc còn
+- 2026-12-09T00:50:13 prune.py: đã dọn 38 file, giải phóng 0.20 GB
+- 2026-12-09T01:19:11 gỡ cờ dừng (thêm 1 lượt cho chapter:ch02): MrBeast quyết 2026-12-09 (msg_517144e8caaf): gỡ can_sep cho chấm v3 ch06/ch09 và sửa chấm v4 ch02/ch03/ch05 đạt chuẩn 11/11 >= 85 và 0 lỗi nặng
+- 2026-12-09T01:26:34 dọn media bị loại [chunk-cu] build/chunks/s426__final_62eec179ef04.mp4 (2.6 MB): cảnh s426 không còn trong kế hoạch
+- 2026-12-09T01:26:34 dọn media bị loại [chunk-cu] build/chunks/s516__final_d9593fc06909.mp4 (10.7 MB): cảnh s516 không còn trong kế hoạch
+- 2026-12-09T01:26:34 dọn media bị loại [clip-bo] build/public/clips/s426.json (0.0 MB): cảnh s426 không còn trong kế hoạch
+- 2026-12-09T01:26:34 dọn media bị loại [clip-bo] build/public/clips/s426.mp4 (2.9 MB): cảnh s426 không còn trong kế hoạch
+- 2026-12-09T01:26:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261209-011318/audio.mp3 (2.3 MB): bản sao gửi người chấm (qc-chapter_ch02_20261209-011318); bản gốc còn
+- 2026-12-09T01:26:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261209-011318/video.mp4 (12.6 MB): bản sao gửi người chấm (qc-chapter_ch02_20261209-011318); bản gốc còn
+- 2026-12-09T01:26:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261209-011323/audio.mp3 (2.6 MB): bản sao gửi người chấm (qc-chapter_ch03_20261209-011323); bản gốc còn
+- 2026-12-09T01:26:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261209-011323/video.mp4 (18.7 MB): bản sao gửi người chấm (qc-chapter_ch03_20261209-011323); bản gốc còn
+- 2026-12-09T01:26:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261209-011328/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch05_20261209-011328); bản gốc còn
+- 2026-12-09T01:26:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261209-011328/video.mp4 (9.9 MB): bản sao gửi người chấm (qc-chapter_ch05_20261209-011328); bản gốc còn
+- 2026-12-09T01:26:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261209-011936/audio.mp3 (1.6 MB): bản sao gửi người chấm (qc-chapter_ch06_20261209-011936); bản gốc còn
+- 2026-12-09T01:26:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261209-011936/video.mp4 (9.0 MB): bản sao gửi người chấm (qc-chapter_ch06_20261209-011936); bản gốc còn
+- 2026-12-09T01:26:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch09_20261209-011941/audio.mp3 (3.1 MB): bản sao gửi người chấm (qc-chapter_ch09_20261209-011941); bản gốc còn
+- 2026-12-09T01:26:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch09_20261209-011941/video.mp4 (19.8 MB): bản sao gửi người chấm (qc-chapter_ch09_20261209-011941); bản gốc còn
+- 2026-12-09T01:26:34 prune.py: đã dọn 14 file, giải phóng 0.10 GB
+- 2026-12-09T01:51:09 gỡ cờ dừng (thêm 1 lượt cho chapter:ch03): MrBeast quyết 2026-12-09 (msg_25616d428e1e): gỡ can_sep cho vòng 5 chốt dứt điểm 2 chương cuối ch03 và ch05
+- 2026-12-09T01:53:47 dọn media bị loại [chunk-cu] build/chunks/ch05_s17__final_9a64e3e1155e.mp4 (3.4 MB): cảnh ch05_s17 không còn trong kế hoạch
+- 2026-12-09T01:53:47 dọn media bị loại [chunk-cu] build/chunks/s005__final_28cd9899822b.mp4 (8.0 MB): cảnh s005 không còn trong kế hoạch
+- 2026-12-09T01:53:47 dọn media bị loại [chunk-cu] build/chunks/s431__final_95081bf80a9d.mp4 (4.0 MB): cảnh s431 không còn trong kế hoạch
+- 2026-12-09T01:53:47 dọn media bị loại [clip-bo] build/public/clips/ch05_s17.json (0.0 MB): cảnh ch05_s17 không còn trong kế hoạch
+- 2026-12-09T01:53:47 dọn media bị loại [clip-bo] build/public/clips/ch05_s17.mp4 (4.7 MB): cảnh ch05_s17 không còn trong kế hoạch
+- 2026-12-09T01:53:47 dọn media bị loại [clip-bo] build/public/clips/s005.json (0.0 MB): cảnh s005 không còn trong kế hoạch
+- 2026-12-09T01:53:47 dọn media bị loại [clip-bo] build/public/clips/s005.mp4 (3.4 MB): cảnh s005 không còn trong kế hoạch
+- 2026-12-09T01:53:47 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261209-014445/audio.mp3 (2.3 MB): bản sao gửi người chấm (qc-chapter_ch02_20261209-014445); bản gốc còn
+- 2026-12-09T01:53:47 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261209-014445/video.mp4 (12.8 MB): bản sao gửi người chấm (qc-chapter_ch02_20261209-014445); bản gốc còn
+- 2026-12-09T01:53:47 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261209-014450/audio.mp3 (2.6 MB): bản sao gửi người chấm (qc-chapter_ch03_20261209-014450); bản gốc còn
+- 2026-12-09T01:53:47 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261209-014450/video.mp4 (18.8 MB): bản sao gửi người chấm (qc-chapter_ch03_20261209-014450); bản gốc còn
+- 2026-12-09T01:53:47 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261209-014455/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch05_20261209-014455); bản gốc còn
+- 2026-12-09T01:53:47 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261209-014455/video.mp4 (9.4 MB): bản sao gửi người chấm (qc-chapter_ch05_20261209-014455); bản gốc còn
+- 2026-12-09T01:53:47 prune.py: đã dọn 13 file, giải phóng 0.07 GB
+- 2026-12-09T02:26:40 dọn media bị loại [chunk-cu] build/chunks/s437__final_b0cd20108706.mp4 (6.3 MB): cảnh s437 không còn trong kế hoạch
+- 2026-12-09T02:26:40 dọn media bị loại [clip-bo] build/public/clips/s437.json (0.0 MB): cảnh s437 không còn trong kế hoạch
+- 2026-12-09T02:26:40 dọn media bị loại [clip-bo] build/public/clips/s437.mp4 (2.1 MB): cảnh s437 không còn trong kế hoạch
+- 2026-12-09T02:26:40 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261209-020219/audio.mp3 (2.6 MB): bản sao gửi người chấm (qc-chapter_ch03_20261209-020219); bản gốc còn
+- 2026-12-09T02:26:40 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261209-020219/video.mp4 (18.7 MB): bản sao gửi người chấm (qc-chapter_ch03_20261209-020219); bản gốc còn
+- 2026-12-09T02:26:40 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261209-020224/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch05_20261209-020224); bản gốc còn
+- 2026-12-09T02:26:40 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261209-020224/video.mp4 (8.8 MB): bản sao gửi người chấm (qc-chapter_ch05_20261209-020224); bản gốc còn
+- 2026-12-09T02:26:40 prune.py: đã dọn 7 file, giải phóng 0.04 GB
+- 2026-12-09T03:01:43 pack chot: 1 gói, ~16,666 token
+- 2026-12-09T03:11:20 upgrade-core [chan, sau render] 579403433063 → b4cc37d727cd: MrBeast quyết 2026-12-09: lỗi chặn xoay vòng khi E007 & E006 sản xuất song song, hỗ trợ ngoại lệ bố cục thumbnail trong sổ đóng gói (4ec7b7e)
+- 2026-12-09T03:14:12 thumbnail: trình 2 phương án (P1 PA1-parmitano-wasser-im-helm-vidiq91-vi-parmitano-nuoc-trong-mu.jpg vidIQ 91, khuyên; P2 PA2-raumanzug-warnung-ignoriert-vidiq84-vi-bo-do-vu-tru-canh-bao-bi-phot-lo.jpg vidIQ 84); luật v5.4: giao kho cả 2, Sếp chọn khi đăng
+- 2026-12-09T03:14:17 chốt với 2 phương án thumbnail (luật v5.4): giao kho cả 2, Sếp chọn khi đăng
+- 2026-12-09T03:14:17 CẢNH BÁO bản lược: chưa có script.vi.md
+- 2026-12-09T03:14:17 Opus chốt: đủ cổng, Điều 9 đạt, khóa bản cuối f4b9efd6b9cc7d40
+- 2026-12-09T03:44:57 giao kho youtube-drive:10 Raumfahrt (Raumzeugen)/Kho/E007 - An der ISS ertrank ein Astronaut beinahe – in 1,5 Litern Wasser; xóa media trên máy sau 2026-12-09T15:44
+- 2026-12-09T03:45:25 dọn media bị loại [thumb-nhap] research/thumb-mau/0bS5qPH-96s.jpg (0.0 MB): 0bS5qPH-96s.jpg: ảnh thumbnail mẫu của kênh khác, đã ghi thư viện mẫu | nguồn https://www.youtube.com/watch?v=0bS5qPH-96s
+- 2026-12-09T03:45:25 dọn media bị loại [thumb-nhap] research/thumb-mau/HEWZg0GC7yM.jpg (0.0 MB): HEWZg0GC7yM.jpg: ảnh thumbnail mẫu của kênh khác, đã ghi thư viện mẫu | nguồn https://www.youtube.com/watch?v=HEWZg0GC7yM
+- 2026-12-09T03:45:25 dọn media bị loại [thumb-nhap] research/thumb-mau/X6kweklFQ6A.jpg (0.0 MB): X6kweklFQ6A.jpg: ảnh thumbnail mẫu của kênh khác, đã ghi thư viện mẫu | nguồn https://www.youtube.com/watch?v=X6kweklFQ6A
+- 2026-12-09T03:45:25 dọn media bị loại [thumb-nhap] research/thumb-mau/ajLPm75-zB4.jpg (0.0 MB): ajLPm75-zB4.jpg: ảnh thumbnail mẫu của kênh khác, đã ghi thư viện mẫu | nguồn https://www.youtube.com/watch?v=ajLPm75-zB4
+- 2026-12-09T03:45:25 dọn media bị loại [thumb-nhap] research/thumb-mau/luXAxVrI7NA.jpg (0.0 MB): luXAxVrI7NA.jpg: ảnh thumbnail mẫu của kênh khác, đã ghi thư viện mẫu | nguồn https://www.youtube.com/watch?v=luXAxVrI7NA
+- 2026-12-09T03:45:25 prune.py: đã dọn 5 file, giải phóng 0.00 GB

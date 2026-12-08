@@ -14,3 +14,4 @@ Ghi ngay khi chốt tiêu đề ở giai đoạn 1 (để tập gối đầu sau
 | E004 | raumzeugen | K3 | C (C2c và P2c cùng giao kho, Sếp chọn khi đăng; luật 2026-12-06) | không | Skylab 4: Der Streik im All, den es so nie gegeben hat | 2026-12-06 |  |  |  |  |
 | E005 | raumzeugen | K3 | A | không | Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte | 2026-12-06 |  |  |  |  |
 | E006 | raumzeugen | ngoài bảng (Sếp duyệt) | B hoặc C (dự kiến) | không | Ein Zug am Griff hätte die NASA das erste Treffen im All gekostet | 2026-12-08 |  |  |  |  |
+| E007 | raumzeugen | ngoài bảng (Sếp duyệt) | B (PA1) / C (PA2) (ngoại lệ MrBeast 2026-12-09: sản xuất song song E006 cùng ngày 2026-12-08, Sếp chọn PA/thứ tự đăng tránh trùng) | không | An der ISS ertrank ein Astronaut beinahe – in 1,5 Litern Wasser | 2026-12-08 |  |  |  |  |

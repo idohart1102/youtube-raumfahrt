@@ -1,0 +1,230 @@
+{
+ "ts": "2026-12-09T02:33:04",
+ "rows": [
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/e007-raumzeugen/episodes/E007_parmitano-eva23/media/img/bg01.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "bg01"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/e007-raumzeugen/episodes/E007_parmitano-eva23/media/img/bg02.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "bg02"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/e007-raumzeugen/episodes/E007_parmitano-eva23/media/img/bg03.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "bg03"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/e007-raumzeugen/episodes/E007_parmitano-eva23/media/img/bg_ch08.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "bg_ch08"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/e007-raumzeugen/episodes/E007_parmitano-eva23/media/img/e007_ch02_bayern_bg.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "e007_ch02_bayern_bg"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/e007-raumzeugen/episodes/E007_parmitano-eva23/media/img/e007_ch02_emu_glove.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.5618,
+    "halo_light": 0.003,
+    "halo_dark": 0.0,
+    "halo": 0.003,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 5053
+   },
+   "name": "e007_ch02_emu_glove"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/e007-raumzeugen/episodes/E007_parmitano-eva23/media/img/e007_ch02_nbl_bg.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "e007_ch02_nbl_bg"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/e007-raumzeugen/episodes/E007_parmitano-eva23/media/img/e007_ch02_nbl_hull_bg.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "e007_ch02_nbl_hull_bg"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/e007-raumzeugen/episodes/E007_parmitano-eva23/media/img/e007_ch02_nbl_iss_mockup.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.491,
+    "halo_light": 0.0,
+    "halo_dark": 0.024,
+    "halo": 0.024,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 5186
+   },
+   "name": "e007_ch02_nbl_iss_mockup"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/e007-raumzeugen/episodes/E007_parmitano-eva23/media/img/sub01.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.325,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 161
+   },
+   "name": "sub01"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/e007-raumzeugen/episodes/E007_parmitano-eva23/media/img/sub02.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.3261,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 29
+   },
+   "name": "sub02"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/e007-raumzeugen/episodes/E007_parmitano-eva23/media/img/sub03.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.0761,
+    "halo_light": 0.037,
+    "halo_dark": 0.03,
+    "halo": 0.067,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 2165
+   },
+   "name": "sub03"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/e007-raumzeugen/episodes/E007_parmitano-eva23/media/img/sub05.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.5676,
+    "halo_light": 0.0,
+    "halo_dark": 0.001,
+    "halo": 0.001,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 1442
+   },
+   "name": "sub05"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/e007-raumzeugen/episodes/E007_parmitano-eva23/media/img/sub06.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.5338,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 102
+   },
+   "name": "sub06"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/e007-raumzeugen/episodes/E007_parmitano-eva23/media/img/sub_ch08a.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.3775,
+    "halo_light": 0.002,
+    "halo_dark": 0.0,
+    "halo": 0.002,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 5372
+   },
+   "name": "sub_ch08a"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/e007-raumzeugen/episodes/E007_parmitano-eva23/media/img/sub_ch08b.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.2227,
+    "halo_light": 0.036,
+    "halo_dark": 0.0,
+    "halo": 0.036,
+    "soft": 0.994,
+    "touch": 0.0,
+    "ring": 363
+   },
+   "name": "sub_ch08b"
+  }
+ ],
+ "errors": [],
+ "warnings": []
+}

@@ -1,0 +1,4820 @@
+{
+ "scenes": [
+  {
+   "id": "s073",
+   "ch": "ch00",
+   "kind": "clip",
+   "start": 0.0,
+   "sig": "e225a53bb522",
+   "foot": [
+    "clip",
+    "F01",
+    263.8
+   ]
+  },
+  {
+   "id": "s00_02",
+   "ch": "ch00",
+   "kind": "clip",
+   "start": 6.533,
+   "sig": "f839f0e0fa1d",
+   "foot": [
+    "clip",
+    "F01",
+    27.9
+   ]
+  },
+  {
+   "id": "ch03_s11",
+   "ch": "ch00",
+   "kind": "clip",
+   "start": 10.7,
+   "sig": "621fb17e681d",
+   "foot": [
+    "clip",
+    "F01",
+    80.2
+   ]
+  },
+  {
+   "id": "s00_04",
+   "ch": "ch00",
+   "kind": "still",
+   "start": 15.433,
+   "sig": "88c0a843e23b",
+   "foot": [
+    "still",
+    "I03"
+   ]
+  },
+  {
+   "id": "s00_05",
+   "ch": "ch00",
+   "kind": "clip",
+   "start": 20.7,
+   "sig": "378c1a13f988",
+   "foot": [
+    "clip",
+    "F01",
+    128.55
+   ]
+  },
+  {
+   "id": "s00_06",
+   "ch": "ch00",
+   "kind": "still",
+   "start": 24.367,
+   "sig": "2a5bfbec20a1",
+   "foot": [
+    "still",
+    "I04"
+   ]
+  },
+  {
+   "id": "s489",
+   "ch": "ch00",
+   "kind": "still",
+   "start": 28.033,
+   "sig": "fbc44741bef2",
+   "foot": [
+    "still",
+    "I199"
+   ]
+  },
+  {
+   "id": "s517",
+   "ch": "ch00",
+   "kind": "illus",
+   "start": 33.333,
+   "sig": "a855087b138d",
+   "foot": null
+  },
+  {
+   "id": "s00_09",
+   "ch": "ch00",
+   "kind": "clip",
+   "start": 36.567,
+   "sig": "132f6fa5bac0",
+   "foot": [
+    "clip",
+    "F01",
+    103.8
+   ]
+  },
+  {
+   "id": "s00_10",
+   "ch": "ch00",
+   "kind": "clip",
+   "start": 41.467,
+   "sig": "60b8a841ef5d",
+   "foot": [
+    "clip",
+    "F01",
+    253.77
+   ]
+  },
+  {
+   "id": "s00_11",
+   "ch": "ch00",
+   "kind": "clip",
+   "start": 46.067,
+   "sig": "f235c2fa305b",
+   "foot": [
+    "clip",
+    "F01",
+    295.45
+   ]
+  },
+  {
+   "id": "s00_12",
+   "ch": "ch00",
+   "kind": "clip",
+   "start": 49.033,
+   "sig": "04d166dd0844",
+   "foot": [
+    "clip",
+    "F01",
+    317.67
+   ]
+  },
+  {
+   "id": "s00_13",
+   "ch": "ch00",
+   "kind": "still",
+   "start": 53.533,
+   "sig": "2528684d2ffd",
+   "foot": [
+    "still",
+    "I14"
+   ]
+  },
+  {
+   "id": "s515",
+   "ch": "ch00",
+   "kind": "still",
+   "start": 55.467,
+   "sig": "297d5a11aa98",
+   "foot": [
+    "still",
+    "D21"
+   ]
+  },
+  {
+   "id": "ch01_s01",
+   "ch": "ch01",
+   "kind": "clip",
+   "start": 59.8,
+   "sig": "b525abc994f0",
+   "foot": [
+    "clip",
+    "F01",
+    374.96
+   ]
+  },
+  {
+   "id": "ch01_s02",
+   "ch": "ch01",
+   "kind": "doc",
+   "start": 64.9,
+   "sig": "56547b9d5716",
+   "foot": [
+    "doc",
+    "D02"
+   ]
+  },
+  {
+   "id": "ch01_s03",
+   "ch": "ch01",
+   "kind": "illus",
+   "start": 74.133,
+   "sig": "e0b181789b6f",
+   "foot": null
+  },
+  {
+   "id": "ch01_s04",
+   "ch": "ch01",
+   "kind": "illus",
+   "start": 85.033,
+   "sig": "75d1a636bab7",
+   "foot": null
+  },
+  {
+   "id": "ch01_s05",
+   "ch": "ch01",
+   "kind": "illus",
+   "start": 94.367,
+   "sig": "7f5e8b2d228e",
+   "foot": null
+  },
+  {
+   "id": "ch01_s06",
+   "ch": "ch01",
+   "kind": "clip",
+   "start": 99.6,
+   "sig": "3840b82069bb",
+   "foot": [
+    "clip",
+    "F03",
+    50.53
+   ]
+  },
+  {
+   "id": "ch01_s07",
+   "ch": "ch01",
+   "kind": "clip",
+   "start": 105.3,
+   "sig": "2180500e28d7",
+   "foot": [
+    "clip",
+    "F02",
+    20.1
+   ]
+  },
+  {
+   "id": "ch01_s08",
+   "ch": "ch01",
+   "kind": "still",
+   "start": 112.933,
+   "sig": "01cf02fb155d",
+   "foot": [
+    "still",
+    "I05"
+   ]
+  },
+  {
+   "id": "ch01_s09",
+   "ch": "ch01",
+   "kind": "doc",
+   "start": 118.133,
+   "sig": "5b3271044c1a",
+   "foot": [
+    "doc",
+    "D01"
+   ]
+  },
+  {
+   "id": "ch01_s10",
+   "ch": "ch01",
+   "kind": "still",
+   "start": 123.867,
+   "sig": "8af3d5ec898b",
+   "foot": [
+    "still",
+    "I13"
+   ]
+  },
+  {
+   "id": "s04_12",
+   "ch": "ch02",
+   "kind": "still",
+   "start": 129.5,
+   "sig": "b5b8b5ba21cf",
+   "foot": [
+    "still",
+    "I37"
+   ]
+  },
+  {
+   "id": "c02_02",
+   "ch": "ch02",
+   "kind": "clip",
+   "start": 134.067,
+   "sig": "c0225fab2f3e",
+   "foot": [
+    "clip",
+    "F05",
+    151.2
+   ]
+  },
+  {
+   "id": "ch03_s04",
+   "ch": "ch02",
+   "kind": "clip",
+   "start": 137.2,
+   "sig": "879c027969d0",
+   "foot": [
+    "clip",
+    "F05",
+    207.0
+   ]
+  },
+  {
+   "id": "c02_04",
+   "ch": "ch02",
+   "kind": "clip",
+   "start": 139.467,
+   "sig": "b15b1a9ffd43",
+   "foot": [
+    "clip",
+    "F05",
+    230.9
+   ]
+  },
+  {
+   "id": "s536",
+   "ch": "ch02",
+   "kind": "still",
+   "start": 142.133,
+   "sig": "c41bc951c1d6",
+   "foot": [
+    "still",
+    "I205"
+   ]
+  },
+  {
+   "id": "s537",
+   "ch": "ch02",
+   "kind": "still",
+   "start": 149.233,
+   "sig": "c7d5054ee280",
+   "foot": [
+    "still",
+    "I207"
+   ]
+  },
+  {
+   "id": "s402_b",
+   "ch": "ch02",
+   "kind": "still",
+   "start": 162.367,
+   "sig": "ad1390a94b42",
+   "foot": [
+    "still",
+    "I193"
+   ]
+  },
+  {
+   "id": "s549",
+   "ch": "ch02",
+   "kind": "illus",
+   "start": 165.7,
+   "sig": "421e95c981b5",
+   "foot": null
+  },
+  {
+   "id": "c02_08",
+   "ch": "ch02",
+   "kind": "clip",
+   "start": 178.667,
+   "sig": "44c7ef79f407",
+   "foot": [
+    "clip",
+    "F09",
+    105.4
+   ]
+  },
+  {
+   "id": "s538",
+   "ch": "ch02",
+   "kind": "still",
+   "start": 180.967,
+   "sig": "bbbb6e9f8245",
+   "foot": [
+    "still",
+    "I203"
+   ]
+  },
+  {
+   "id": "c02_10",
+   "ch": "ch02",
+   "kind": "illus",
+   "start": 188.467,
+   "sig": "c1d5f9fa733c",
+   "foot": null
+  },
+  {
+   "id": "s409",
+   "ch": "ch02",
+   "kind": "clip",
+   "start": 198.9,
+   "sig": "f6110873c7c8",
+   "foot": [
+    "clip",
+    "F11",
+    238.2
+   ]
+  },
+  {
+   "id": "s290",
+   "ch": "ch02",
+   "kind": "still",
+   "start": 204.733,
+   "sig": "28f750397fbb",
+   "foot": [
+    "still",
+    "I112"
+   ]
+  },
+  {
+   "id": "c02_13",
+   "ch": "ch02",
+   "kind": "clip",
+   "start": 207.633,
+   "sig": "417efdaf9cd5",
+   "foot": [
+    "clip",
+    "F11",
+    14.8
+   ]
+  },
+  {
+   "id": "s078",
+   "ch": "ch02",
+   "kind": "still",
+   "start": 211.433,
+   "sig": "8f488f976876",
+   "foot": [
+    "still",
+    "I192"
+   ]
+  },
+  {
+   "id": "c02_15",
+   "ch": "ch02",
+   "kind": "illus",
+   "start": 215.9,
+   "sig": "be5e5a5fa5ce",
+   "foot": null
+  },
+  {
+   "id": "c02_16",
+   "ch": "ch02",
+   "kind": "still",
+   "start": 223.833,
+   "sig": "b8e2dc332f87",
+   "foot": [
+    "still",
+    "I15"
+   ]
+  },
+  {
+   "id": "c02_17",
+   "ch": "ch02",
+   "kind": "still",
+   "start": 229.467,
+   "sig": "c919a51bfdec",
+   "foot": [
+    "still",
+    "I06"
+   ]
+  },
+  {
+   "id": "s372",
+   "ch": "ch02",
+   "kind": "still",
+   "start": 236.7,
+   "sig": "31696a060622",
+   "foot": [
+    "still",
+    "I157"
+   ]
+  },
+  {
+   "id": "s075",
+   "ch": "ch02",
+   "kind": "still",
+   "start": 244.2,
+   "sig": "1fee51b18dff",
+   "foot": [
+    "still",
+    "I185"
+   ]
+  },
+  {
+   "id": "c02_20",
+   "ch": "ch02",
+   "kind": "clip",
+   "start": 251.233,
+   "sig": "6b582b44ce97",
+   "foot": [
+    "clip",
+    "F03",
+    25.5
+   ]
+  },
+  {
+   "id": "s531",
+   "ch": "ch02",
+   "kind": "still",
+   "start": 257.467,
+   "sig": "eca8a1bd9ff4",
+   "foot": [
+    "still",
+    "D27"
+   ]
+  },
+  {
+   "id": "s291",
+   "ch": "ch02",
+   "kind": "still",
+   "start": 265.133,
+   "sig": "b0e386481875",
+   "foot": [
+    "still",
+    "I66"
+   ]
+  },
+  {
+   "id": "c02_23",
+   "ch": "ch02",
+   "kind": "still",
+   "start": 271.467,
+   "sig": "e7bb54d29b7d",
+   "foot": [
+    "still",
+    "I01"
+   ]
+  },
+  {
+   "id": "s373",
+   "ch": "ch03",
+   "kind": "still",
+   "start": 275.633,
+   "sig": "de9dd67aa558",
+   "foot": [
+    "still",
+    "I158"
+   ]
+  },
+  {
+   "id": "ch06_s18",
+   "ch": "ch03",
+   "kind": "still",
+   "start": 280.733,
+   "sig": "b80b83191496",
+   "foot": [
+    "still",
+    "I159"
+   ]
+  },
+  {
+   "id": "s374",
+   "ch": "ch03",
+   "kind": "still",
+   "start": 285.467,
+   "sig": "beb820887092",
+   "foot": [
+    "still",
+    "I160"
+   ]
+  },
+  {
+   "id": "s539",
+   "ch": "ch03",
+   "kind": "still",
+   "start": 292.1,
+   "sig": "f2ee73095928",
+   "foot": [
+    "still",
+    "I174"
+   ]
+  },
+  {
+   "id": "s375",
+   "ch": "ch03",
+   "kind": "still",
+   "start": 295.767,
+   "sig": "eca0839b8aa9",
+   "foot": [
+    "still",
+    "I208"
+   ]
+  },
+  {
+   "id": "s289",
+   "ch": "ch03",
+   "kind": "still",
+   "start": 299.0,
+   "sig": "eda20e8b7808",
+   "foot": [
+    "still",
+    "I213"
+   ]
+  },
+  {
+   "id": "s376",
+   "ch": "ch03",
+   "kind": "still",
+   "start": 302.7,
+   "sig": "e36b6b9ea372",
+   "foot": [
+    "still",
+    "I02"
+   ]
+  },
+  {
+   "id": "s377",
+   "ch": "ch03",
+   "kind": "still",
+   "start": 308.333,
+   "sig": "2585cdb4880d",
+   "foot": [
+    "still",
+    "I175"
+   ]
+  },
+  {
+   "id": "s410",
+   "ch": "ch03",
+   "kind": "clip",
+   "start": 311.133,
+   "sig": "872a92cc4783",
+   "foot": [
+    "clip",
+    "F01",
+    110.0
+   ]
+  },
+  {
+   "id": "ch03_s10",
+   "ch": "ch03",
+   "kind": "clip",
+   "start": 316.6,
+   "sig": "0cfb5b8a0554",
+   "foot": [
+    "clip",
+    "F01",
+    56.3
+   ]
+  },
+  {
+   "id": "s069",
+   "ch": "ch03",
+   "kind": "clip",
+   "start": 321.0,
+   "sig": "f82829244bd8",
+   "foot": [
+    "clip",
+    "F01",
+    227.1
+   ]
+  },
+  {
+   "id": "s378",
+   "ch": "ch03",
+   "kind": "still",
+   "start": 327.867,
+   "sig": "271bc79c4f5a",
+   "foot": [
+    "still",
+    "I183"
+   ]
+  },
+  {
+   "id": "s379",
+   "ch": "ch03",
+   "kind": "still",
+   "start": 330.333,
+   "sig": "2ef01919ff5b",
+   "foot": [
+    "still",
+    "I184"
+   ]
+  },
+  {
+   "id": "s380",
+   "ch": "ch03",
+   "kind": "still",
+   "start": 334.233,
+   "sig": "e6bfe25871d0",
+   "foot": [
+    "still",
+    "I212"
+   ]
+  },
+  {
+   "id": "s468",
+   "ch": "ch03",
+   "kind": "illus",
+   "start": 338.2,
+   "sig": "79dd5051585b",
+   "foot": null
+  },
+  {
+   "id": "s309",
+   "ch": "ch03",
+   "kind": "still",
+   "start": 344.167,
+   "sig": "2a41c3ec81b1",
+   "foot": [
+    "still",
+    "I117"
+   ]
+  },
+  {
+   "id": "s412",
+   "ch": "ch03",
+   "kind": "illus",
+   "start": 347.3,
+   "sig": "c2bf8da77ab0",
+   "foot": null
+  },
+  {
+   "id": "s304",
+   "ch": "ch03",
+   "kind": "still",
+   "start": 351.433,
+   "sig": "cb1be99c1e49",
+   "foot": [
+    "still",
+    "I29"
+   ]
+  },
+  {
+   "id": "s383",
+   "ch": "ch03",
+   "kind": "still",
+   "start": 353.733,
+   "sig": "45eff016928c",
+   "foot": [
+    "still",
+    "I178"
+   ]
+  },
+  {
+   "id": "ch03_s20",
+   "ch": "ch03",
+   "kind": "clip",
+   "start": 358.1,
+   "sig": "02a4bc6157af",
+   "foot": [
+    "clip",
+    "F01",
+    72.1
+   ]
+  },
+  {
+   "id": "s121",
+   "ch": "ch03",
+   "kind": "still",
+   "start": 361.2,
+   "sig": "e1adf6fc92b9",
+   "foot": [
+    "still",
+    "I82"
+   ]
+  },
+  {
+   "id": "ch03_s22",
+   "ch": "ch03",
+   "kind": "still",
+   "start": 364.667,
+   "sig": "34691f619b0f",
+   "foot": [
+    "still",
+    "I30"
+   ]
+  },
+  {
+   "id": "ch06_s14",
+   "ch": "ch03",
+   "kind": "clip",
+   "start": 371.333,
+   "sig": "b24406ca249a",
+   "foot": [
+    "clip",
+    "F01",
+    216.2
+   ]
+  },
+  {
+   "id": "s122",
+   "ch": "ch03",
+   "kind": "still",
+   "start": 378.2,
+   "sig": "5bdd654817d4",
+   "foot": [
+    "still",
+    "I133"
+   ]
+  },
+  {
+   "id": "s001",
+   "ch": "ch03",
+   "kind": "still",
+   "start": 382.767,
+   "sig": "f6e78832004c",
+   "foot": [
+    "still",
+    "I32"
+   ]
+  },
+  {
+   "id": "s522",
+   "ch": "ch03",
+   "kind": "still",
+   "start": 387.167,
+   "sig": "923e91eab996",
+   "foot": [
+    "still",
+    "D34"
+   ]
+  },
+  {
+   "id": "s523",
+   "ch": "ch03",
+   "kind": "clip",
+   "start": 392.1,
+   "sig": "765b45fbd119",
+   "foot": [
+    "clip",
+    "F01",
+    521.8
+   ]
+  },
+  {
+   "id": "s415",
+   "ch": "ch03",
+   "kind": "clip",
+   "start": 395.9,
+   "sig": "6302844f5a6f",
+   "foot": [
+    "clip",
+    "F01",
+    360.5
+   ]
+  },
+  {
+   "id": "ch03_s29",
+   "ch": "ch03",
+   "kind": "clip",
+   "start": 402.133,
+   "sig": "ce67ddf7a0ce",
+   "foot": [
+    "clip",
+    "F01",
+    207.9
+   ]
+  },
+  {
+   "id": "ch03_s30",
+   "ch": "ch03",
+   "kind": "clip",
+   "start": 407.133,
+   "sig": "708a9a6c9a76",
+   "foot": [
+    "clip",
+    "F01",
+    279.0
+   ]
+  },
+  {
+   "id": "ch03_s31",
+   "ch": "ch03",
+   "kind": "clip",
+   "start": 412.7,
+   "sig": "9d858b19d954",
+   "foot": [
+    "clip",
+    "F01",
+    182.89
+   ]
+  },
+  {
+   "id": "s416",
+   "ch": "ch03",
+   "kind": "illus",
+   "start": 417.367,
+   "sig": "ecbe0ffd6920",
+   "foot": null
+  },
+  {
+   "id": "s086",
+   "ch": "ch03",
+   "kind": "still",
+   "start": 420.567,
+   "sig": "fb482da387df",
+   "foot": [
+    "still",
+    "I47"
+   ]
+  },
+  {
+   "id": "s123",
+   "ch": "ch03",
+   "kind": "still",
+   "start": 424.033,
+   "sig": "a11427be8e19",
+   "foot": [
+    "still",
+    "I84"
+   ]
+  },
+  {
+   "id": "ch03_s35",
+   "ch": "ch03",
+   "kind": "clip",
+   "start": 427.5,
+   "sig": "958e40754f46",
+   "foot": [
+    "clip",
+    "F01",
+    339.1
+   ]
+  },
+  {
+   "id": "s387",
+   "ch": "ch03",
+   "kind": "clip",
+   "start": 431.3,
+   "sig": "2898fbc18956",
+   "foot": [
+    "clip",
+    "F01",
+    514.1
+   ]
+  },
+  {
+   "id": "s417",
+   "ch": "ch04",
+   "kind": "clip",
+   "start": 436.1,
+   "sig": "bb85f386b6d5",
+   "foot": [
+    "clip",
+    "F02",
+    161.6
+   ]
+  },
+  {
+   "id": "s524",
+   "ch": "ch04",
+   "kind": "illus",
+   "start": 439.533,
+   "sig": "bcd172324b7e",
+   "foot": null
+  },
+  {
+   "id": "s04_03",
+   "ch": "ch04",
+   "kind": "clip",
+   "start": 446.167,
+   "sig": "e9b8a0f25e8f",
+   "foot": [
+    "clip",
+    "F01",
+    258.87
+   ]
+  },
+  {
+   "id": "s04_04",
+   "ch": "ch04",
+   "kind": "clip",
+   "start": 450.067,
+   "sig": "579e0bf543e8",
+   "foot": [
+    "clip",
+    "F01",
+    380.6
+   ]
+  },
+  {
+   "id": "s04_05",
+   "ch": "ch04",
+   "kind": "clip",
+   "start": 456.667,
+   "sig": "cf66f2d108a4",
+   "foot": [
+    "clip",
+    "F01",
+    168.4
+   ]
+  },
+  {
+   "id": "s04_06",
+   "ch": "ch04",
+   "kind": "still",
+   "start": 459.2,
+   "sig": "c71679fb0fd3",
+   "foot": [
+    "still",
+    "I33"
+   ]
+  },
+  {
+   "id": "s125",
+   "ch": "ch04",
+   "kind": "still",
+   "start": 464.533,
+   "sig": "7a8baa08188c",
+   "foot": [
+    "still",
+    "I95"
+   ]
+  },
+  {
+   "id": "s04_08",
+   "ch": "ch04",
+   "kind": "still",
+   "start": 469.467,
+   "sig": "90a6c7735006",
+   "foot": [
+    "still",
+    "I34"
+   ]
+  },
+  {
+   "id": "s003",
+   "ch": "ch04",
+   "kind": "still",
+   "start": 474.867,
+   "sig": "dd9c2bf026e9",
+   "foot": [
+    "still",
+    "I36"
+   ]
+  },
+  {
+   "id": "s308",
+   "ch": "ch04",
+   "kind": "clip",
+   "start": 480.7,
+   "sig": "823caa4c2713",
+   "foot": [
+    "clip",
+    "F01",
+    475.4
+   ]
+  },
+  {
+   "id": "s04_11",
+   "ch": "ch04",
+   "kind": "clip",
+   "start": 485.367,
+   "sig": "6d3a3c198cd5",
+   "foot": [
+    "clip",
+    "F03",
+    97.71
+   ]
+  },
+  {
+   "id": "s494",
+   "ch": "ch04",
+   "kind": "illus",
+   "start": 488.667,
+   "sig": "abf9e2a6e02f",
+   "foot": null
+  },
+  {
+   "id": "s420",
+   "ch": "ch04",
+   "kind": "illus",
+   "start": 493.9,
+   "sig": "e5a4ecc0d755",
+   "foot": null
+  },
+  {
+   "id": "s421",
+   "ch": "ch04",
+   "kind": "clip",
+   "start": 497.533,
+   "sig": "6a29dbbee78f",
+   "foot": [
+    "clip",
+    "F01",
+    301.7
+   ]
+  },
+  {
+   "id": "s535",
+   "ch": "ch04",
+   "kind": "clip",
+   "start": 501.067,
+   "sig": "e7d297af7c55",
+   "foot": [
+    "clip",
+    "F01",
+    45.0
+   ]
+  },
+  {
+   "id": "s495",
+   "ch": "ch04",
+   "kind": "illus",
+   "start": 507.233,
+   "sig": "c5f721093527",
+   "foot": null
+  },
+  {
+   "id": "s127",
+   "ch": "ch04",
+   "kind": "still",
+   "start": 511.967,
+   "sig": "9186df5be71b",
+   "foot": [
+    "still",
+    "I97"
+   ]
+  },
+  {
+   "id": "s074",
+   "ch": "ch04",
+   "kind": "still",
+   "start": 516.1,
+   "sig": "7f821b255c88",
+   "foot": [
+    "still",
+    "I11"
+   ]
+  },
+  {
+   "id": "s496",
+   "ch": "ch04",
+   "kind": "still",
+   "start": 519.033,
+   "sig": "a58bef2b92d4",
+   "foot": [
+    "still",
+    "I93"
+   ]
+  },
+  {
+   "id": "s04_19",
+   "ch": "ch04",
+   "kind": "still",
+   "start": 525.433,
+   "sig": "5308c0224763",
+   "foot": [
+    "still",
+    "I96"
+   ]
+  },
+  {
+   "id": "s423",
+   "ch": "ch04",
+   "kind": "illus",
+   "start": 531.033,
+   "sig": "183c1ed5bc6a",
+   "foot": null
+  },
+  {
+   "id": "s424",
+   "ch": "ch05",
+   "kind": "illus",
+   "start": 535.3,
+   "sig": "ec364f6c80ad",
+   "foot": null
+  },
+  {
+   "id": "s497",
+   "ch": "ch05",
+   "kind": "illus",
+   "start": 539.233,
+   "sig": "2afc143c08cc",
+   "foot": null
+  },
+  {
+   "id": "ch05_s03",
+   "ch": "ch05",
+   "kind": "still",
+   "start": 544.3,
+   "sig": "c8f4d700bb81",
+   "foot": [
+    "still",
+    "D26"
+   ]
+  },
+  {
+   "id": "ch05_s04",
+   "ch": "ch05",
+   "kind": "illus",
+   "start": 549.4,
+   "sig": "34ed4ecd4073",
+   "foot": null
+  },
+  {
+   "id": "s498",
+   "ch": "ch05",
+   "kind": "illus",
+   "start": 558.667,
+   "sig": "856afaea09ec",
+   "foot": null
+  },
+  {
+   "id": "s542",
+   "ch": "ch05",
+   "kind": "still",
+   "start": 567.133,
+   "sig": "9a6acd761e80",
+   "foot": [
+    "still",
+    "D31"
+   ]
+  },
+  {
+   "id": "s543",
+   "ch": "ch05",
+   "kind": "still",
+   "start": 572.6,
+   "sig": "76a117d2d9a9",
+   "foot": [
+    "still",
+    "I210"
+   ]
+  },
+  {
+   "id": "s552",
+   "ch": "ch05",
+   "kind": "still",
+   "start": 577.0,
+   "sig": "012358d2e1fb",
+   "foot": [
+    "still",
+    "I161"
+   ]
+  },
+  {
+   "id": "s499",
+   "ch": "ch05",
+   "kind": "still",
+   "start": 584.733,
+   "sig": "126aae5d56b7",
+   "foot": [
+    "still",
+    "I94"
+   ]
+  },
+  {
+   "id": "s550",
+   "ch": "ch05",
+   "kind": "still",
+   "start": 589.2,
+   "sig": "0c7041ad9acf",
+   "foot": [
+    "still",
+    "I162"
+   ]
+  },
+  {
+   "id": "s313",
+   "ch": "ch05",
+   "kind": "still",
+   "start": 591.867,
+   "sig": "a23d4c63437c",
+   "foot": [
+    "still",
+    "I206"
+   ]
+  },
+  {
+   "id": "s544",
+   "ch": "ch05",
+   "kind": "still",
+   "start": 595.2,
+   "sig": "4f45c2277b56",
+   "foot": [
+    "still",
+    "D32"
+   ]
+  },
+  {
+   "id": "s008",
+   "ch": "ch05",
+   "kind": "clip",
+   "start": 600.767,
+   "sig": "3babea4a6031",
+   "foot": [
+    "clip",
+    "F03",
+    62.16
+   ]
+  },
+  {
+   "id": "s500",
+   "ch": "ch05",
+   "kind": "still",
+   "start": 605.1,
+   "sig": "f73cf5e75f8f",
+   "foot": [
+    "still",
+    "I211"
+   ]
+  },
+  {
+   "id": "s427",
+   "ch": "ch05",
+   "kind": "illus",
+   "start": 608.133,
+   "sig": "7bf192747147",
+   "foot": null
+  },
+  {
+   "id": "s428",
+   "ch": "ch05",
+   "kind": "illus",
+   "start": 615.233,
+   "sig": "f1b98f3985eb",
+   "foot": null
+  },
+  {
+   "id": "s429",
+   "ch": "ch05",
+   "kind": "illus",
+   "start": 618.467,
+   "sig": "53e59136a21c",
+   "foot": null
+  },
+  {
+   "id": "s088",
+   "ch": "ch05",
+   "kind": "still",
+   "start": 623.267,
+   "sig": "909c34904d39",
+   "foot": [
+    "still",
+    "I49"
+   ]
+  },
+  {
+   "id": "s430",
+   "ch": "ch05",
+   "kind": "illus",
+   "start": 629.4,
+   "sig": "981426c1d76a",
+   "foot": null
+  },
+  {
+   "id": "s130",
+   "ch": "ch05",
+   "kind": "still",
+   "start": 634.233,
+   "sig": "e9dbf549bd43",
+   "foot": [
+    "still",
+    "I120"
+   ]
+  },
+  {
+   "id": "s553",
+   "ch": "ch05",
+   "kind": "still",
+   "start": 640.533,
+   "sig": "b01fb1344877",
+   "foot": [
+    "still",
+    "I121"
+   ]
+  },
+  {
+   "id": "s554",
+   "ch": "ch05",
+   "kind": "still",
+   "start": 644.033,
+   "sig": "012c0a9caa1a",
+   "foot": [
+    "still",
+    "I118"
+   ]
+  },
+  {
+   "id": "s432",
+   "ch": "ch06",
+   "kind": "illus",
+   "start": 648.033,
+   "sig": "cc6e5399dfed",
+   "foot": null
+  },
+  {
+   "id": "s433",
+   "ch": "ch06",
+   "kind": "illus",
+   "start": 653.667,
+   "sig": "9ae8c536e2cc",
+   "foot": null
+  },
+  {
+   "id": "s129",
+   "ch": "ch06",
+   "kind": "still",
+   "start": 660.467,
+   "sig": "9963e3960da8",
+   "foot": [
+    "still",
+    "I87"
+   ]
+  },
+  {
+   "id": "s081",
+   "ch": "ch06",
+   "kind": "still",
+   "start": 665.0,
+   "sig": "326b4debfefd",
+   "foot": [
+    "still",
+    "I42"
+   ]
+  },
+  {
+   "id": "s082",
+   "ch": "ch06",
+   "kind": "still",
+   "start": 668.8,
+   "sig": "a0188c5dc575",
+   "foot": [
+    "still",
+    "I43"
+   ]
+  },
+  {
+   "id": "s501",
+   "ch": "ch06",
+   "kind": "still",
+   "start": 674.967,
+   "sig": "c64d79701456",
+   "foot": [
+    "still",
+    "I176"
+   ]
+  },
+  {
+   "id": "ch06_s07",
+   "ch": "ch06",
+   "kind": "clip",
+   "start": 679.033,
+   "sig": "98a6b7771c28",
+   "foot": [
+    "clip",
+    "F02",
+    304.4
+   ]
+  },
+  {
+   "id": "s083",
+   "ch": "ch06",
+   "kind": "still",
+   "start": 682.5,
+   "sig": "6c2aa7485fe0",
+   "foot": [
+    "still",
+    "I44"
+   ]
+  },
+  {
+   "id": "s526",
+   "ch": "ch06",
+   "kind": "illus",
+   "start": 686.7,
+   "sig": "7d48d583d287",
+   "foot": null
+  },
+  {
+   "id": "s085",
+   "ch": "ch06",
+   "kind": "still",
+   "start": 690.433,
+   "sig": "f02a5a17f009",
+   "foot": [
+    "still",
+    "I46"
+   ]
+  },
+  {
+   "id": "s435",
+   "ch": "ch06",
+   "kind": "illus",
+   "start": 693.833,
+   "sig": "ffd86b66d043",
+   "foot": null
+  },
+  {
+   "id": "s350",
+   "ch": "ch06",
+   "kind": "clip",
+   "start": 698.767,
+   "sig": "09c6a27aac22",
+   "foot": [
+    "clip",
+    "F03",
+    9.8
+   ]
+  },
+  {
+   "id": "s545",
+   "ch": "ch06",
+   "kind": "still",
+   "start": 704.533,
+   "sig": "5fac52172f1d",
+   "foot": [
+    "still",
+    "D28"
+   ]
+  },
+  {
+   "id": "s528",
+   "ch": "ch06",
+   "kind": "illus",
+   "start": 709.833,
+   "sig": "3d25804fb521",
+   "foot": null
+  },
+  {
+   "id": "ch06_s06",
+   "ch": "ch06",
+   "kind": "clip",
+   "start": 715.7,
+   "sig": "91e75c51bb88",
+   "foot": [
+    "clip",
+    "F01",
+    467.6
+   ]
+  },
+  {
+   "id": "ch06_s17",
+   "ch": "ch06",
+   "kind": "still",
+   "start": 719.1,
+   "sig": "bbc4cd0d3b73",
+   "foot": [
+    "still",
+    "I17"
+   ]
+  },
+  {
+   "id": "s319",
+   "ch": "ch06",
+   "kind": "clip",
+   "start": 722.733,
+   "sig": "156f61c3494e",
+   "foot": [
+    "clip",
+    "F01",
+    421.2
+   ]
+  },
+  {
+   "id": "ch06_s15",
+   "ch": "ch06",
+   "kind": "clip",
+   "start": 727.5,
+   "sig": "1e492cf3e39f",
+   "foot": [
+    "clip",
+    "F01",
+    444.4
+   ]
+  },
+  {
+   "id": "s229",
+   "ch": "ch06",
+   "kind": "doc",
+   "start": 732.467,
+   "sig": "3bbf5244e2c8",
+   "foot": [
+    "doc",
+    "D12"
+   ]
+  },
+  {
+   "id": "ch06_s21",
+   "ch": "ch06",
+   "kind": "clip",
+   "start": 736.8,
+   "sig": "2f562f133338",
+   "foot": [
+    "clip",
+    "F01",
+    393.73
+   ]
+  },
+  {
+   "id": "ch06_s22",
+   "ch": "ch06",
+   "kind": "still",
+   "start": 741.5,
+   "sig": "3b0b14b86753",
+   "foot": [
+    "still",
+    "I09"
+   ]
+  },
+  {
+   "id": "s07_01",
+   "ch": "ch07",
+   "kind": "clip",
+   "start": 748.4,
+   "sig": "9d9e8e53d36c",
+   "foot": [
+    "clip",
+    "F03",
+    66.99
+   ]
+  },
+  {
+   "id": "s482",
+   "ch": "ch07",
+   "kind": "still",
+   "start": 754.6,
+   "sig": "346af42ad7e3",
+   "foot": [
+    "still",
+    "D18"
+   ]
+  },
+  {
+   "id": "s090",
+   "ch": "ch07",
+   "kind": "still",
+   "start": 761.367,
+   "sig": "7d5054670af2",
+   "foot": [
+    "still",
+    "D22"
+   ]
+  },
+  {
+   "id": "s555",
+   "ch": "ch07",
+   "kind": "still",
+   "start": 766.3,
+   "sig": "ceeb1ed9fe38",
+   "foot": [
+    "still",
+    "D35"
+   ]
+  },
+  {
+   "id": "s232",
+   "ch": "ch07",
+   "kind": "doc",
+   "start": 772.367,
+   "sig": "3a65a5d789e5",
+   "foot": [
+    "doc",
+    "D09"
+   ]
+  },
+  {
+   "id": "s092",
+   "ch": "ch07",
+   "kind": "still",
+   "start": 777.7,
+   "sig": "30164c502790",
+   "foot": [
+    "still",
+    "I53"
+   ]
+  },
+  {
+   "id": "s438",
+   "ch": "ch07",
+   "kind": "illus",
+   "start": 784.067,
+   "sig": "f8dbb1a18199",
+   "foot": null
+  },
+  {
+   "id": "s133",
+   "ch": "ch07",
+   "kind": "still",
+   "start": 788.767,
+   "sig": "e093e31ced3e",
+   "foot": [
+    "still",
+    "I186"
+   ]
+  },
+  {
+   "id": "s118",
+   "ch": "ch07",
+   "kind": "still",
+   "start": 796.6,
+   "sig": "26502919ddf3",
+   "foot": [
+    "still",
+    "D08"
+   ]
+  },
+  {
+   "id": "s07_10",
+   "ch": "ch07",
+   "kind": "doc",
+   "start": 804.967,
+   "sig": "5499ed4ca15a",
+   "foot": [
+    "doc",
+    "D04"
+   ]
+  },
+  {
+   "id": "s119",
+   "ch": "ch07",
+   "kind": "still",
+   "start": 810.433,
+   "sig": "aa495dcf99cd",
+   "foot": [
+    "still",
+    "D15"
+   ]
+  },
+  {
+   "id": "s322",
+   "ch": "ch07",
+   "kind": "still",
+   "start": 818.467,
+   "sig": "d1c2c444f6c5",
+   "foot": [
+    "still",
+    "I10"
+   ]
+  },
+  {
+   "id": "s093",
+   "ch": "ch07",
+   "kind": "still",
+   "start": 826.867,
+   "sig": "efbc3550e51c",
+   "foot": [
+    "still",
+    "I54"
+   ]
+  },
+  {
+   "id": "s483",
+   "ch": "ch08",
+   "kind": "still",
+   "start": 834.933,
+   "sig": "1ebfe28273da",
+   "foot": [
+    "still",
+    "D30"
+   ]
+  },
+  {
+   "id": "s442",
+   "ch": "ch08",
+   "kind": "illus",
+   "start": 845.7,
+   "sig": "e478dad3172a",
+   "foot": null
+  },
+  {
+   "id": "ch08_s03",
+   "ch": "ch08",
+   "kind": "illus",
+   "start": 850.1,
+   "sig": "4e38e6618e55",
+   "foot": null
+  },
+  {
+   "id": "ch08_s04",
+   "ch": "ch08",
+   "kind": "illus",
+   "start": 858.233,
+   "sig": "096b40d15619",
+   "foot": null
+  },
+  {
+   "id": "s529",
+   "ch": "ch08",
+   "kind": "illus",
+   "start": 867.7,
+   "sig": "6bd2ae6e65d8",
+   "foot": null
+  },
+  {
+   "id": "s534",
+   "ch": "ch08",
+   "kind": "still",
+   "start": 875.4,
+   "sig": "776db5378508",
+   "foot": [
+    "still",
+    "D29"
+   ]
+  },
+  {
+   "id": "s023",
+   "ch": "ch08",
+   "kind": "clip",
+   "start": 883.033,
+   "sig": "01f1cfe03f11",
+   "foot": [
+    "clip",
+    "F01",
+    398.93
+   ]
+  },
+  {
+   "id": "s443",
+   "ch": "ch08",
+   "kind": "illus",
+   "start": 887.633,
+   "sig": "61b48f097399",
+   "foot": null
+  },
+  {
+   "id": "s519",
+   "ch": "ch08",
+   "kind": "illus",
+   "start": 892.367,
+   "sig": "e0b72b7a4d70",
+   "foot": null
+  },
+  {
+   "id": "s132",
+   "ch": "ch08",
+   "kind": "still",
+   "start": 897.433,
+   "sig": "0d82fdccd754",
+   "foot": [
+    "still",
+    "I90"
+   ]
+  },
+  {
+   "id": "s242",
+   "ch": "ch08",
+   "kind": "doc",
+   "start": 901.267,
+   "sig": "1e933d4cae89",
+   "foot": [
+    "doc",
+    "D10"
+   ]
+  },
+  {
+   "id": "s444",
+   "ch": "ch08",
+   "kind": "illus",
+   "start": 905.9,
+   "sig": "b46d2ec41386",
+   "foot": null
+  },
+  {
+   "id": "s445",
+   "ch": "ch08",
+   "kind": "illus",
+   "start": 910.3,
+   "sig": "52540c102a0b",
+   "foot": null
+  },
+  {
+   "id": "s100",
+   "ch": "ch08",
+   "kind": "still",
+   "start": 914.333,
+   "sig": "a8c876581764",
+   "foot": [
+    "still",
+    "I31"
+   ]
+  },
+  {
+   "id": "ch03_s32",
+   "ch": "ch08",
+   "kind": "clip",
+   "start": 921.5,
+   "sig": "85a3dc8f93e5",
+   "foot": [
+    "clip",
+    "F01",
+    190.04
+   ]
+  },
+  {
+   "id": "s246",
+   "ch": "ch08",
+   "kind": "doc",
+   "start": 923.433,
+   "sig": "943d18914ad0",
+   "foot": [
+    "doc",
+    "D06"
+   ]
+  },
+  {
+   "id": "s484",
+   "ch": "ch08",
+   "kind": "still",
+   "start": 926.433,
+   "sig": "4153e9867c5f",
+   "foot": [
+    "still",
+    "D17"
+   ]
+  },
+  {
+   "id": "s248",
+   "ch": "ch09",
+   "kind": "doc",
+   "start": 934.033,
+   "sig": "608724d39e3f",
+   "foot": [
+    "doc",
+    "D05"
+   ]
+  },
+  {
+   "id": "s134",
+   "ch": "ch09",
+   "kind": "still",
+   "start": 941.7,
+   "sig": "ed6ba1b9e98e",
+   "foot": [
+    "still",
+    "I91"
+   ]
+  },
+  {
+   "id": "s485",
+   "ch": "ch09",
+   "kind": "still",
+   "start": 945.767,
+   "sig": "809c82d58499",
+   "foot": [
+    "still",
+    "D24"
+   ]
+  },
+  {
+   "id": "s488",
+   "ch": "ch09",
+   "kind": "still",
+   "start": 952.2,
+   "sig": "e101e0ca45ac",
+   "foot": [
+    "still",
+    "D25"
+   ]
+  },
+  {
+   "id": "s128",
+   "ch": "ch09",
+   "kind": "still",
+   "start": 960.6,
+   "sig": "9034aba93332",
+   "foot": [
+    "still",
+    "I86"
+   ]
+  },
+  {
+   "id": "s252",
+   "ch": "ch09",
+   "kind": "doc",
+   "start": 967.0,
+   "sig": "779073d9fdd6",
+   "foot": [
+    "doc",
+    "D07"
+   ]
+  },
+  {
+   "id": "s105",
+   "ch": "ch09",
+   "kind": "still",
+   "start": 972.5,
+   "sig": "2374b60de41e",
+   "foot": [
+    "still",
+    "I106"
+   ]
+  },
+  {
+   "id": "s106",
+   "ch": "ch09",
+   "kind": "still",
+   "start": 976.233,
+   "sig": "e0b55b704b12",
+   "foot": [
+    "still",
+    "I108"
+   ]
+  },
+  {
+   "id": "s486",
+   "ch": "ch09",
+   "kind": "still",
+   "start": 979.967,
+   "sig": "ddf5b139496f",
+   "foot": [
+    "still",
+    "D19"
+   ]
+  },
+  {
+   "id": "s108",
+   "ch": "ch09",
+   "kind": "still",
+   "start": 989.533,
+   "sig": "268fbe35bdbd",
+   "foot": [
+    "still",
+    "I68"
+   ]
+  },
+  {
+   "id": "s109",
+   "ch": "ch09",
+   "kind": "still",
+   "start": 995.2,
+   "sig": "f63693bec1f1",
+   "foot": [
+    "still",
+    "I69"
+   ]
+  },
+  {
+   "id": "s450",
+   "ch": "ch09",
+   "kind": "clip",
+   "start": 1002.2,
+   "sig": "0157daed65ae",
+   "foot": [
+    "clip",
+    "F01",
+    147.0
+   ]
+  },
+  {
+   "id": "ch09_s12",
+   "ch": "ch09",
+   "kind": "clip",
+   "start": 1005.933,
+   "sig": "0cd1b084fe80",
+   "foot": [
+    "clip",
+    "F01",
+    351.6
+   ]
+  },
+  {
+   "id": "ch09_s14",
+   "ch": "ch09",
+   "kind": "clip",
+   "start": 1011.9,
+   "sig": "e7f0151c7a54",
+   "foot": [
+    "clip",
+    "F01",
+    153.98
+   ]
+  },
+  {
+   "id": "s111",
+   "ch": "ch09",
+   "kind": "still",
+   "start": 1017.2,
+   "sig": "d86b986095e7",
+   "foot": [
+    "still",
+    "I71"
+   ]
+  },
+  {
+   "id": "ch09_s16",
+   "ch": "ch09",
+   "kind": "clip",
+   "start": 1024.8,
+   "sig": "5b95005723f3",
+   "foot": [
+    "clip",
+    "F01",
+    404.03
+   ]
+  },
+  {
+   "id": "s112",
+   "ch": "ch09",
+   "kind": "still",
+   "start": 1030.133,
+   "sig": "33344522705b",
+   "foot": [
+    "still",
+    "I72"
+   ]
+  },
+  {
+   "id": "s113",
+   "ch": "ch09",
+   "kind": "still",
+   "start": 1037.033,
+   "sig": "0c4e562418b5",
+   "foot": [
+    "still",
+    "I73"
+   ]
+  },
+  {
+   "id": "ch09_s19",
+   "ch": "ch09",
+   "kind": "illus",
+   "start": 1041.4,
+   "sig": "3350e969a0cb",
+   "foot": null
+  },
+  {
+   "id": "s507",
+   "ch": "ch09",
+   "kind": "illus",
+   "start": 1049.967,
+   "sig": "7fa0daa9572f",
+   "foot": null
+  },
+  {
+   "id": "s508",
+   "ch": "ch09",
+   "kind": "illus",
+   "start": 1061.633,
+   "sig": "3cf766257e02",
+   "foot": null
+  },
+  {
+   "id": "s369",
+   "ch": "ch09",
+   "kind": "still",
+   "start": 1068.1,
+   "sig": "a560a3ca2047",
+   "foot": [
+    "still",
+    "I163"
+   ]
+  },
+  {
+   "id": "s142",
+   "ch": "ch09",
+   "kind": "still",
+   "start": 1072.5,
+   "sig": "0ce49c67dbe6",
+   "foot": [
+    "still",
+    "I149"
+   ]
+  },
+  {
+   "id": "s392",
+   "ch": "ch09",
+   "kind": "still",
+   "start": 1077.167,
+   "sig": "3a0f7192f983",
+   "foot": [
+    "still",
+    "I164"
+   ]
+  },
+  {
+   "id": "s393",
+   "ch": "ch09",
+   "kind": "still",
+   "start": 1088.3,
+   "sig": "a7e36f99e4c2",
+   "foot": [
+    "still",
+    "I166"
+   ]
+  },
+  {
+   "id": "s394",
+   "ch": "ch09",
+   "kind": "still",
+   "start": 1090.3,
+   "sig": "7ba1d3144ef3",
+   "foot": [
+    "still",
+    "I188"
+   ]
+  },
+  {
+   "id": "s135",
+   "ch": "ch09",
+   "kind": "still",
+   "start": 1093.767,
+   "sig": "b444bd9ea086",
+   "foot": [
+    "still",
+    "I125"
+   ]
+  },
+  {
+   "id": "s509",
+   "ch": "ch09",
+   "kind": "still",
+   "start": 1098.333,
+   "sig": "df07ed37846f",
+   "foot": [
+    "still",
+    "I190"
+   ]
+  },
+  {
+   "id": "s395",
+   "ch": "ch09",
+   "kind": "still",
+   "start": 1103.767,
+   "sig": "15b5b590e10c",
+   "foot": [
+    "still",
+    "I169"
+   ]
+  },
+  {
+   "id": "s396",
+   "ch": "ch09",
+   "kind": "still",
+   "start": 1107.133,
+   "sig": "5941b4b85831",
+   "foot": [
+    "still",
+    "I187"
+   ]
+  },
+  {
+   "id": "s510",
+   "ch": "ch09",
+   "kind": "illus",
+   "start": 1113.833,
+   "sig": "e64001259137",
+   "foot": null
+  },
+  {
+   "id": "s511",
+   "ch": "ch09",
+   "kind": "still",
+   "start": 1121.633,
+   "sig": "4c317e739218",
+   "foot": [
+    "still",
+    "I191"
+   ]
+  },
+  {
+   "id": "s512",
+   "ch": "ch10",
+   "kind": "still",
+   "start": 1127.8,
+   "sig": "d75115ce2a83",
+   "foot": [
+    "still",
+    "I202"
+   ]
+  },
+  {
+   "id": "s476",
+   "ch": "ch10",
+   "kind": "illus",
+   "start": 1137.667,
+   "sig": "b774b14a38d9",
+   "foot": null
+  },
+  {
+   "id": "s454",
+   "ch": "ch10",
+   "kind": "illus",
+   "start": 1144.633,
+   "sig": "e0603ff35867",
+   "foot": null
+  },
+  {
+   "id": "s049",
+   "ch": "ch10",
+   "kind": "clip",
+   "start": 1151.9,
+   "sig": "f4713400ff6d",
+   "foot": [
+    "clip",
+    "F01",
+    159.78
+   ]
+  },
+  {
+   "id": "s10_05",
+   "ch": "ch10",
+   "kind": "still",
+   "start": 1157.633,
+   "sig": "73b18bb09f83",
+   "foot": [
+    "still",
+    "I20"
+   ]
+  },
+  {
+   "id": "s10_06",
+   "ch": "ch10",
+   "kind": "still",
+   "start": 1162.267,
+   "sig": "a5727374e757",
+   "foot": [
+    "still",
+    "I19"
+   ]
+  },
+  {
+   "id": "s365",
+   "ch": "ch10",
+   "kind": "still",
+   "start": 1169.267,
+   "sig": "ad9b827f035c",
+   "foot": [
+    "still",
+    "I126"
+   ]
+  },
+  {
+   "id": "s366",
+   "ch": "ch10",
+   "kind": "still",
+   "start": 1173.367,
+   "sig": "4790081165a7",
+   "foot": [
+    "still",
+    "I127"
+   ]
+  },
+  {
+   "id": "s120",
+   "ch": "ch10",
+   "kind": "still",
+   "start": 1181.767,
+   "sig": "1013e376e823",
+   "foot": [
+    "still",
+    "I145"
+   ]
+  },
+  {
+   "id": "s136",
+   "ch": "ch10",
+   "kind": "still",
+   "start": 1186.667,
+   "sig": "206a7acbe013",
+   "foot": [
+    "still",
+    "I132"
+   ]
+  },
+  {
+   "id": "s331",
+   "ch": "ch10",
+   "kind": "still",
+   "start": 1192.733,
+   "sig": "6a1ec6c43fd9",
+   "foot": [
+    "still",
+    "I189"
+   ]
+  },
+  {
+   "id": "s332",
+   "ch": "ch10",
+   "kind": "still",
+   "start": 1200.233,
+   "sig": "d9686f1545c3",
+   "foot": [
+    "still",
+    "I144"
+   ]
+  },
+  {
+   "id": "s513",
+   "ch": "ch10",
+   "kind": "illus",
+   "start": 1208.767,
+   "sig": "e56c37b37bf1",
+   "foot": null
+  },
+  {
+   "id": "s147",
+   "ch": "ch10",
+   "kind": "still",
+   "start": 1213.767,
+   "sig": "c76b89f7cc03",
+   "foot": [
+    "still",
+    "I173"
+   ]
+  },
+  {
+   "id": "s399",
+   "ch": "ch10",
+   "kind": "still",
+   "start": 1217.0,
+   "sig": "14ac11cbd69e",
+   "foot": [
+    "still",
+    "I165"
+   ]
+  },
+  {
+   "id": "s296",
+   "ch": "ch10",
+   "kind": "still",
+   "start": 1221.067,
+   "sig": "2d0567500aad",
+   "foot": [
+    "still",
+    "I131"
+   ]
+  },
+  {
+   "id": "s457",
+   "ch": "ch10",
+   "kind": "illus",
+   "start": 1227.467,
+   "sig": "86525b0d728d",
+   "foot": null
+  },
+  {
+   "id": "s10_18",
+   "ch": "ch10",
+   "kind": "clip",
+   "start": 1234.267,
+   "sig": "d3abc5fd669e",
+   "foot": [
+    "clip",
+    "F04",
+    202.38
+   ]
+  },
+  {
+   "id": "s139",
+   "ch": "ch10",
+   "kind": "still",
+   "start": 1236.6,
+   "sig": "56ae8d230bcf",
+   "foot": [
+    "still",
+    "I115"
+   ]
+  },
+  {
+   "id": "s10_20",
+   "ch": "ch10",
+   "kind": "still",
+   "start": 1243.667,
+   "sig": "01d187380f02",
+   "foot": [
+    "still",
+    "I22"
+   ]
+  },
+  {
+   "id": "s140",
+   "ch": "ch10",
+   "kind": "still",
+   "start": 1248.867,
+   "sig": "22ad5587a109",
+   "foot": [
+    "still",
+    "I128"
+   ]
+  },
+  {
+   "id": "s400",
+   "ch": "ch10",
+   "kind": "still",
+   "start": 1256.1,
+   "sig": "82daec642666",
+   "foot": [
+    "still",
+    "I194"
+   ]
+  },
+  {
+   "id": "s367",
+   "ch": "ch10",
+   "kind": "still",
+   "start": 1263.533,
+   "sig": "15e9f25ebae7",
+   "foot": [
+    "still",
+    "I130"
+   ]
+  },
+  {
+   "id": "s469",
+   "ch": "ch10",
+   "kind": "illus",
+   "start": 1271.4,
+   "sig": "512d6fc4425b",
+   "foot": null
+  },
+  {
+   "id": "s460",
+   "ch": "ch10",
+   "kind": "illus",
+   "start": 1279.667,
+   "sig": "29534ab315b8",
+   "foot": null
+  },
+  {
+   "id": "s144",
+   "ch": "ch10",
+   "kind": "still",
+   "start": 1281.667,
+   "sig": "78634f3db583",
+   "foot": [
+    "still",
+    "I107"
+   ]
+  },
+  {
+   "id": "s477",
+   "ch": "ch10",
+   "kind": "still",
+   "start": 1286.8,
+   "sig": "28eff2d5b516",
+   "foot": [
+    "still",
+    "I195"
+   ]
+  },
+  {
+   "id": "s514",
+   "ch": "ch10",
+   "kind": "still",
+   "start": 1302.733,
+   "sig": "68433cdbfd28",
+   "foot": [
+    "still",
+    "I116"
+   ]
+  },
+  {
+   "id": "s_endscreen",
+   "ch": "ch10",
+   "kind": "illus",
+   "start": 1308.067,
+   "sig": "6f7762defae9",
+   "foot": null
+  }
+ ],
+ "sig_ids": {
+  "e225a53bb522": [
+   "s073"
+  ],
+  "f839f0e0fa1d": [
+   "s00_02"
+  ],
+  "621fb17e681d": [
+   "ch03_s11"
+  ],
+  "88c0a843e23b": [
+   "s00_04"
+  ],
+  "378c1a13f988": [
+   "s00_05"
+  ],
+  "2a5bfbec20a1": [
+   "s00_06"
+  ],
+  "9e5efc5e9b61": [
+   "s00_07"
+  ],
+  "a451765f2f72": [
+   "s00_08"
+  ],
+  "fa7cf7a56009": [
+   "s00_09"
+  ],
+  "60b8a841ef5d": [
+   "s00_10"
+  ],
+  "92543e6c35ac": [
+   "s00_11"
+  ],
+  "04d166dd0844": [
+   "s00_12"
+  ],
+  "95b8e00ab6b7": [
+   "s00_13"
+  ],
+  "0b768120431f": [
+   "s00_14"
+  ],
+  "b525abc994f0": [
+   "ch01_s01"
+  ],
+  "56547b9d5716": [
+   "ch01_s02"
+  ],
+  "e0b181789b6f": [
+   "ch01_s03"
+  ],
+  "17450f6fa224": [
+   "ch01_s04"
+  ],
+  "7f5e8b2d228e": [
+   "ch01_s05"
+  ],
+  "3840b82069bb": [
+   "ch01_s06"
+  ],
+  "2180500e28d7": [
+   "ch01_s07"
+  ],
+  "c7c3366eff19": [
+   "ch01_s08"
+  ],
+  "747a789e4673": [
+   "ch01_s09"
+  ],
+  "8af3d5ec898b": [
+   "ch01_s10"
+  ],
+  "7e356d5b7d1a": [
+   "c02_01"
+  ],
+  "125d472c5ad5": [
+   "c02_02"
+  ],
+  "0ebc52b56223": [
+   "ch03_s04"
+  ],
+  "49b6cfdf8449": [
+   "c02_04"
+  ],
+  "62155c298540": [
+   "c02_05"
+  ],
+  "1cf51efe0111": [
+   "s066"
+  ],
+  "80bf6221c822": [
+   "s067"
+  ],
+  "f68d51b884c2": [
+   "c02_08"
+  ],
+  "72ea267eb7c5": [
+   "c02_09"
+  ],
+  "c1d5f9fa733c": [
+   "c02_10"
+  ],
+  "5cb48ad18ea7": [
+   "c02_11"
+  ],
+  "99125f7c7efa": [
+   "c02_12"
+  ],
+  "417efdaf9cd5": [
+   "c02_13"
+  ],
+  "f53adde20ed3": [
+   "c02_14"
+  ],
+  "a1681be7049f": [
+   "c02_15"
+  ],
+  "b8e2dc332f87": [
+   "c02_16"
+  ],
+  "c919a51bfdec": [
+   "c02_17"
+  ],
+  "6431a5cb3a78": [
+   "c02_18"
+  ],
+  "854e14ae64ff": [
+   "c02_19"
+  ],
+  "ffb0b3ef8bf8": [
+   "c02_20"
+  ],
+  "a3bf6bb36545": [
+   "c02_21"
+  ],
+  "ae9a1833c357": [
+   "c02_22"
+  ],
+  "e7bb54d29b7d": [
+   "c02_23"
+  ],
+  "c3388722fdcb": [
+   "ch03_s01"
+  ],
+  "5a8079bdb5f7": [
+   "ch03_s02"
+  ],
+  "5903746dc68c": [
+   "ch03_s03"
+  ],
+  "d6740db6b43f": [
+   "s068"
+  ],
+  "9384cb3aeba6": [
+   "ch03_s05"
+  ],
+  "3777fb676950": [
+   "ch03_s06"
+  ],
+  "da7c7adb0336": [
+   "ch03_s07"
+  ],
+  "0867f44be4d0": [
+   "ch03_s08"
+  ],
+  "ac7825db2ac3": [
+   "ch03_s09"
+  ],
+  "329640109380": [
+   "ch03_s10"
+  ],
+  "75df484882e7": [
+   "s069"
+  ],
+  "64de556f3a58": [
+   "ch03_s12"
+  ],
+  "732419eb8735": [
+   "ch03_s13"
+  ],
+  "d1561c720a9f": [
+   "ch03_s14"
+  ],
+  "aa0b56fc1d1d": [
+   "ch03_s15"
+  ],
+  "2c7edab3f4e0": [
+   "ch03_s16"
+  ],
+  "33b01b84e826": [
+   "ch03_s17"
+  ],
+  "94f05048a420": [
+   "ch03_s18"
+  ],
+  "a2045afaf854": [
+   "ch03_s19"
+  ],
+  "ece31c08b982": [
+   "ch03_s20"
+  ],
+  "6b45cd4a856f": [
+   "s121"
+  ],
+  "34691f619b0f": [
+   "ch03_s22"
+  ],
+  "57176f1bb241": [
+   "s10_25"
+  ],
+  "c7478dc1ac02": [
+   "s122"
+  ],
+  "f6e78832004c": [
+   "s001"
+  ],
+  "309a72380dda": [
+   "ch03_s26"
+  ],
+  "57d68e70d6eb": [
+   "ch03_s27"
+  ],
+  "a8a02eb527c1": [
+   "ch03_s28"
+  ],
+  "0d13b70a0141": [
+   "ch03_s29"
+  ],
+  "7052deafaf54": [
+   "ch03_s30"
+  ],
+  "9d858b19d954": [
+   "ch03_s31"
+  ],
+  "1829afd7bdbb": [
+   "s070"
+  ],
+  "646715cb38c9": [
+   "ch03_s33"
+  ],
+  "d358132a93ec": [
+   "s123"
+  ],
+  "0ffb3cb16c2d": [
+   "ch03_s35"
+  ],
+  "09ab54bd42bb": [
+   "s048"
+  ],
+  "73788889995a": [
+   "s124"
+  ],
+  "db94a47b7f44": [
+   "s002"
+  ],
+  "e9b8a0f25e8f": [
+   "s04_03"
+  ],
+  "a421f3f8584b": [
+   "s04_04"
+  ],
+  "db4fbb342335": [
+   "s04_05"
+  ],
+  "c71679fb0fd3": [
+   "s04_06"
+  ],
+  "7a8baa08188c": [
+   "s125"
+  ],
+  "90a6c7735006": [
+   "s04_08"
+  ],
+  "dd9c2bf026e9": [
+   "s003"
+  ],
+  "79db9f4bda91": [
+   "s126"
+  ],
+  "6d3a3c198cd5": [
+   "s04_11"
+  ],
+  "f8ce1f9a25de": [
+   "s04_12"
+  ],
+  "b7b237e807d4": [
+   "s04_13"
+  ],
+  "f82c2885aa40": [
+   "s04_14"
+  ],
+  "0229e29167eb": [
+   "s04_15"
+  ],
+  "9699c8910735": [
+   "s04_16"
+  ],
+  "9186df5be71b": [
+   "s127"
+  ],
+  "7f821b255c88": [
+   "s074"
+  ],
+  "83c58fbb3533": [
+   "s04_19"
+  ],
+  "464366f35f9e": [
+   "s04_20"
+  ],
+  "35b431bdade7": [
+   "s075"
+  ],
+  "f7f547e16ba9": [
+   "s04_21"
+  ],
+  "291067eb2eb7": [
+   "ch05_s01"
+  ],
+  "62bfbdfef454": [
+   "ch05_s03"
+  ],
+  "c294b546afc7": [
+   "ch05_s04"
+  ],
+  "c018de4542c9": [
+   "ch05_s05"
+  ],
+  "a10dc4549ce9": [
+   "ch05_s06"
+  ],
+  "d7cffb61d1ef": [
+   "s004"
+  ],
+  "c18cad131b78": [
+   "s005"
+  ],
+  "8527ca89abe4": [
+   "s007"
+  ],
+  "881e1151aeea": [
+   "s006"
+  ],
+  "8ce0ec49e0a0": [
+   "ch05_s13"
+  ],
+  "0ade1fab1338": [
+   "ch06_s16"
+  ],
+  "3babea4a6031": [
+   "s008"
+  ],
+  "17834ef61d36": [
+   "s076"
+  ],
+  "d2427e8ef2ba": [
+   "s077"
+  ],
+  "26c8873df5cb": [
+   "s078"
+  ],
+  "abe0a7c9847f": [
+   "s128"
+  ],
+  "a364f10d5c8e": [
+   "s079"
+  ],
+  "14edf262dc9f": [
+   "ch05_s19"
+  ],
+  "5ff59eefa197": [
+   "s129"
+  ],
+  "a5341d528300": [
+   "ch05_s17"
+  ],
+  "c6a88a01ab74": [
+   "ch05_s21"
+  ],
+  "3b19c71f4fea": [
+   "s130"
+  ],
+  "8db3bde4ab18": [
+   "s080"
+  ],
+  "ca52220a9d51": [
+   "ch06_s03"
+  ],
+  "326b4debfefd": [
+   "s081"
+  ],
+  "a0188c5dc575": [
+   "s082"
+  ],
+  "f2dfb077d2fc": [
+   "ch06_s06"
+  ],
+  "266727974ed9": [
+   "ch06_s07"
+  ],
+  "6c2aa7485fe0": [
+   "s083"
+  ],
+  "9a8301744dd6": [
+   "s084"
+  ],
+  "f02a5a17f009": [
+   "s085"
+  ],
+  "f02cadcfb95c": [
+   "s086"
+  ],
+  "dab80e16f516": [
+   "s087"
+  ],
+  "c4878151909f": [
+   "s00_01"
+  ],
+  "e565c470a49b": [
+   "ch06_s14"
+  ],
+  "8de8461fa019": [
+   "s088"
+  ],
+  "dcd8092ad18e": [
+   "ch06_s13"
+  ],
+  "3f3686d35314": [
+   "ch06_s17"
+  ],
+  "ff05a18b0944": [
+   "ch06_s18"
+  ],
+  "62520493003a": [
+   "ch06_s15"
+  ],
+  "a487ebc4b378": [
+   "ch06_s20"
+  ],
+  "2f562f133338": [
+   "ch06_s21"
+  ],
+  "857fadb93681": [
+   "ch06_s22"
+  ],
+  "9d9e8e53d36c": [
+   "s07_01"
+  ],
+  "51549bbb8cd6": [
+   "s089"
+  ],
+  "5935f3e48164": [
+   "s090"
+  ],
+  "4b2834934ba7": [
+   "s091"
+  ],
+  "6615830f4a7d": [
+   "s012"
+  ],
+  "30164c502790": [
+   "s092"
+  ],
+  "0e1d4cb5a4b3": [
+   "s014"
+  ],
+  "4678f0752951": [
+   "s131"
+  ],
+  "9dae250f330d": [
+   "s016"
+  ],
+  "5499ed4ca15a": [
+   "s07_10"
+  ],
+  "d0988d8f254e": [
+   "s017"
+  ],
+  "5be7f0818830": [
+   "s018"
+  ],
+  "efbc3550e51c": [
+   "s093"
+  ],
+  "e564ed82144e": [
+   "s094"
+  ],
+  "61972b6a3700": [
+   "ch08_s02"
+  ],
+  "4e38e6618e55": [
+   "ch08_s03"
+  ],
+  "096b40d15619": [
+   "ch08_s04"
+  ],
+  "01bbbe78565c": [
+   "s021"
+  ],
+  "44ad45f3a9bc": [
+   "s010"
+  ],
+  "01f1cfe03f11": [
+   "s023"
+  ],
+  "96ada4e0c969": [
+   "s095"
+  ],
+  "20ca7a1e2f6f": [
+   "s096"
+  ],
+  "0d82fdccd754": [
+   "s132"
+  ],
+  "2b33ed1a1033": [
+   "s097"
+  ],
+  "74de7a93d35d": [
+   "s098"
+  ],
+  "7bdd896c91f0": [
+   "s099"
+  ],
+  "fff56f7854cb": [
+   "s100"
+  ],
+  "85a3dc8f93e5": [
+   "ch03_s32"
+  ],
+  "fe21bc80864e": [
+   "s031"
+  ],
+  "bbf8bf0a4b2c": [
+   "s101"
+  ],
+  "1faef0839eff": [
+   "s133"
+  ],
+  "ed6ba1b9e98e": [
+   "s134"
+  ],
+  "32292139912f": [
+   "s102"
+  ],
+  "732d91a5c373": [
+   "s103"
+  ],
+  "2c7d7cca0284": [
+   "s035"
+  ],
+  "7de6358e76aa": [
+   "s104"
+  ],
+  "e928c0f5add2": [
+   "s105"
+  ],
+  "4a3837196ef7": [
+   "s106"
+  ],
+  "6ad28ba5858c": [
+   "s107"
+  ],
+  "268fbe35bdbd": [
+   "s108"
+  ],
+  "f63693bec1f1": [
+   "s109"
+  ],
+  "a784ddb44b29": [
+   "s110"
+  ],
+  "0cd1b084fe80": [
+   "ch09_s12"
+  ],
+  "e7f0151c7a54": [
+   "ch09_s14"
+  ],
+  "d86b986095e7": [
+   "s111"
+  ],
+  "5b95005723f3": [
+   "ch09_s16"
+  ],
+  "33344522705b": [
+   "s112"
+  ],
+  "0c4e562418b5": [
+   "s113"
+  ],
+  "5f28376a1b4b": [
+   "ch09_s19"
+  ],
+  "908925f43c89": [
+   "ch09_s20"
+  ],
+  "74ccef0169a2": [
+   "ch09_s21"
+  ],
+  "3e4c83e295d8": [
+   "s114"
+  ],
+  "f397cb94943a": [
+   "s148"
+  ],
+  "31aa2c4c5cdc": [
+   "s149"
+  ],
+  "eb89ba7bde4c": [
+   "ch09_s25"
+  ],
+  "5c15f2513a81": [
+   "ch09_s26"
+  ],
+  "5bd8753e5b3c": [
+   "s135"
+  ],
+  "84e43275d7ec": [
+   "ch09_s28"
+  ],
+  "855cb8994d9a": [
+   "s115"
+  ],
+  "161546373fc0": [
+   "s116"
+  ],
+  "adb6cb176bb8": [
+   "ch09_s31"
+  ],
+  "3f154e9e4763": [
+   "s117"
+  ],
+  "a32909d6220f": [
+   "s10_01"
+  ],
+  "50f3cca00367": [
+   "s118"
+  ],
+  "fb00fa76003e": [
+   "s072"
+  ],
+  "f4713400ff6d": [
+   "s049"
+  ],
+  "73b18bb09f83": [
+   "s10_05"
+  ],
+  "a5727374e757": [
+   "s10_06"
+  ],
+  "54036031a129": [
+   "s050"
+  ],
+  "2ba9335b4e7c": [
+   "s119"
+  ],
+  "dca1670701ea": [
+   "s120"
+  ],
+  "65aadbe0f62a": [
+   "s136"
+  ],
+  "0371579e8b08": [
+   "s137"
+  ],
+  "b46e40e1cc2f": [
+   "s138"
+  ],
+  "cbc4131fb3ff": [
+   "s056"
+  ],
+  "2d177dea2ea5": [
+   "s147"
+  ],
+  "223bedb33e0c": [
+   "s057"
+  ],
+  "bc442e9951af": [
+   "s10_16"
+  ],
+  "640a81e998ad": [
+   "s10_17"
+  ],
+  "d3abc5fd669e": [
+   "s10_18"
+  ],
+  "f1f45eb049e6": [
+   "s139"
+  ],
+  "ccb212d0b32f": [
+   "s10_20"
+  ],
+  "9bb6ffea77ae": [
+   "s140"
+  ],
+  "64974854dbe3": [
+   "s141"
+  ],
+  "4307819b968d": [
+   "s142"
+  ],
+  "d3ca82094dd3": [
+   "s143"
+  ],
+  "381b722cbeb4": [
+   "s071"
+  ],
+  "78634f3db583": [
+   "s144"
+  ],
+  "69d0fc85875c": [
+   "s145"
+  ],
+  "3bb0de21f9fe": [
+   "s146"
+  ],
+  "132f6fa5bac0": [
+   "s00_09"
+  ],
+  "2528684d2ffd": [
+   "s00_13"
+  ],
+  "a1b51922afbc": [
+   "s00_14"
+  ],
+  "dad0179fa8da": [
+   "ch01_s04"
+  ],
+  "01cf02fb155d": [
+   "ch01_s08"
+  ],
+  "5b3271044c1a": [
+   "ch01_s09"
+  ],
+  "1c17fb79ea7a": [
+   "c02_01"
+  ],
+  "c0225fab2f3e": [
+   "c02_02"
+  ],
+  "879c027969d0": [
+   "ch03_s04"
+  ],
+  "b15b1a9ffd43": [
+   "c02_04"
+  ],
+  "ec29eaf20faa": [
+   "s287"
+  ],
+  "682460ff2736": [
+   "s066"
+  ],
+  "cdce4700bd95": [
+   "s067"
+  ],
+  "44c7ef79f407": [
+   "c02_08"
+  ],
+  "dfb1958d733f": [
+   "s289"
+  ],
+  "28f750397fbb": [
+   "s290"
+  ],
+  "0f510b32b1e9": [
+   "s337"
+  ],
+  "7e50f6552b1e": [
+   "s338"
+  ],
+  "526ae2c7afac": [
+   "s075"
+  ],
+  "6b582b44ce97": [
+   "c02_20"
+  ],
+  "258c27452e3b": [
+   "s291"
+  ],
+  "4593feb4681d": [
+   "ch03_s01"
+  ],
+  "7ee7a2bd5a7c": [
+   "ch06_s18"
+  ],
+  "c86ebab544e4": [
+   "s339"
+  ],
+  "8a3bc79588c1": [
+   "s068"
+  ],
+  "e622c010413f": [
+   "ch03_s05"
+  ],
+  "23067354c969": [
+   "s296"
+  ],
+  "8655aa821c61": [
+   "ch03_s07"
+  ],
+  "4675a6e04846": [
+   "s368"
+  ],
+  "3f42fbe11880": [
+   "s298"
+  ],
+  "0cfb5b8a0554": [
+   "ch03_s10"
+  ],
+  "1754fd8151ba": [
+   "ch03_s12"
+  ],
+  "535e51e41838": [
+   "s340"
+  ],
+  "09d10dffd2da": [
+   "ch03_s14"
+  ],
+  "ee1b83120ef1": [
+   "ch03_s15"
+  ],
+  "e9f202774921": [
+   "s302"
+  ],
+  "ae0b473a0cd3": [
+   "s303"
+  ],
+  "ed4911f0a20b": [
+   "s304"
+  ],
+  "ce5bbe688b6d": [
+   "ch03_s19"
+  ],
+  "67d14cb5842a": [
+   "ch03_s20"
+  ],
+  "ec30a50d44cc": [
+   "s10_25"
+  ],
+  "2a66588f6590": [
+   "s078"
+  ],
+  "4aa34d238e52": [
+   "s356"
+  ],
+  "3a690122e9de": [
+   "s080"
+  ],
+  "ce67ddf7a0ce": [
+   "ch03_s29"
+  ],
+  "93c7cedadc22": [
+   "ch03_s30"
+  ],
+  "80744e452cb3": [
+   "s084"
+  ],
+  "1716068d7b11": [
+   "s086"
+  ],
+  "a11427be8e19": [
+   "s123"
+  ],
+  "db28369e08a4": [
+   "s087"
+  ],
+  "5ceec3bdae23": [
+   "s124"
+  ],
+  "aaabd892027b": [
+   "s307"
+  ],
+  "cf66f2d108a4": [
+   "s04_05"
+  ],
+  "823caa4c2713": [
+   "s308"
+  ],
+  "181fffcd1f31": [
+   "s309"
+  ],
+  "d48362d2f55f": [
+   "s088"
+  ],
+  "ebd4af0678c8": [
+   "s04_14"
+  ],
+  "9890c4838758": [
+   "s04_15"
+  ],
+  "e20789a90ec2": [
+   "s04_16"
+  ],
+  "9c611387f869": [
+   "s096"
+  ],
+  "eab5a10185af": [
+   "s089"
+  ],
+  "44d80af1391c": [
+   "s091"
+  ],
+  "34ed4ecd4073": [
+   "ch05_s04"
+  ],
+  "69b9d7b6bbf5": [
+   "s115"
+  ],
+  "bba4a93e2671": [
+   "s04_12"
+  ],
+  "6ef1298c1a45": [
+   "s313"
+  ],
+  "a144b61107ea": [
+   "s116"
+  ],
+  "704bef025ba8": [
+   "s117"
+  ],
+  "0d81b0735644": [
+   "s315"
+  ],
+  "e0a7c46310ee": [
+   "s118"
+  ],
+  "c3d07e0e2338": [
+   "s119"
+  ],
+  "d83a31fee59a": [
+   "s317"
+  ],
+  "63a9db5026d4": [
+   "s357"
+  ],
+  "752ea944bf4f": [
+   "s318"
+  ],
+  "51cc1d230731": [
+   "s130"
+  ],
+  "52c352c4b529": [
+   "s128"
+  ],
+  "9963e3960da8": [
+   "s129"
+  ],
+  "962e6d8c49cf": [
+   "ch06_s06"
+  ],
+  "98a6b7771c28": [
+   "ch06_s07"
+  ],
+  "e350b67ef46c": [
+   "s358"
+  ],
+  "71b50420978a": [
+   "s131"
+  ],
+  "09c6a27aac22": [
+   "s350"
+  ],
+  "a8828ed3b0d4": [
+   "ch06_s14"
+  ],
+  "caa0dba9a8b3": [
+   "s351"
+  ],
+  "156f61c3494e": [
+   "s319"
+  ],
+  "369f96604112": [
+   "ch06_s15"
+  ],
+  "3bbf5244e2c8": [
+   "s229"
+  ],
+  "3b0b14b86753": [
+   "ch06_s22"
+  ],
+  "20171cee04c5": [
+   "s352"
+  ],
+  "006b37aa0a60": [
+   "s353"
+  ],
+  "3a65a5d789e5": [
+   "s232"
+  ],
+  "68fe456f505b": [
+   "s014"
+  ],
+  "fde233e38e5f": [
+   "s133"
+  ],
+  "48df84054d85": [
+   "s359"
+  ],
+  "5fbc3f4eb618": [
+   "s360"
+  ],
+  "834a54d0017e": [
+   "s322"
+  ],
+  "ca507bd280db": [
+   "s094"
+  ],
+  "bfc3642ac63d": [
+   "ch08_s02"
+  ],
+  "83812b73d6ff": [
+   "s010"
+  ],
+  "3a3285a5fcc9": [
+   "s126"
+  ],
+  "be8973ed6421": [
+   "s325"
+  ],
+  "1e933d4cae89": [
+   "s242"
+  ],
+  "cd16df48be51": [
+   "s098"
+  ],
+  "657f3b17adad": [
+   "s361"
+  ],
+  "a8c876581764": [
+   "s100"
+  ],
+  "943d18914ad0": [
+   "s246"
+  ],
+  "73de1ad297ff": [
+   "s101"
+  ],
+  "608724d39e3f": [
+   "s248"
+  ],
+  "44c5bb56871d": [
+   "s141"
+  ],
+  "968bea6e5450": [
+   "s103"
+  ],
+  "7693e5376456": [
+   "s370"
+  ],
+  "779073d9fdd6": [
+   "s252"
+  ],
+  "2374b60de41e": [
+   "s105"
+  ],
+  "e0b55b704b12": [
+   "s106"
+  ],
+  "2417a6d3431d": [
+   "s107"
+  ],
+  "e159b20c1591": [
+   "s110"
+  ],
+  "0c99489159a8": [
+   "ch09_s19"
+  ],
+  "9aa9b7108fe9": [
+   "ch09_s20"
+  ],
+  "dce3b7b87ccf": [
+   "s369"
+  ],
+  "8b2703341ad9": [
+   "s327"
+  ],
+  "8d1ee3d6ee24": [
+   "s328"
+  ],
+  "d10f777273ac": [
+   "s329"
+  ],
+  "03d5d92005ec": [
+   "s330"
+  ],
+  "b444bd9ea086": [
+   "s135"
+  ],
+  "36959555fcbb": [
+   "s079"
+  ],
+  "92c9c51fbafe": [
+   "s362"
+  ],
+  "4ab0a76a062c": [
+   "s363"
+  ],
+  "85773c7fbc3b": [
+   "s364"
+  ],
+  "21c332b4e728": [
+   "s365"
+  ],
+  "186634b04aff": [
+   "s366"
+  ],
+  "c959d2370dec": [
+   "s331"
+  ],
+  "d725aa1f5622": [
+   "s367"
+  ],
+  "9ea1be9dcaa0": [
+   "s120"
+  ],
+  "206a7acbe013": [
+   "s136"
+  ],
+  "8a55b7dc4dca": [
+   "s137"
+  ],
+  "7499162b60ce": [
+   "s138"
+  ],
+  "9e0ba6212ca1": [
+   "s332"
+  ],
+  "25548d1ca0f1": [
+   "s147"
+  ],
+  "5c791b0538ac": [
+   "s333"
+  ],
+  "1be014d1f26c": [
+   "s334"
+  ],
+  "ca2acad2adef": [
+   "s335"
+  ],
+  "56ae8d230bcf": [
+   "s139"
+  ],
+  "01d187380f02": [
+   "s10_20"
+  ],
+  "22ad5587a109": [
+   "s140"
+  ],
+  "45811475d487": [
+   "s076"
+  ],
+  "6f05fa493ce3": [
+   "s142"
+  ],
+  "979ba716fd32": [
+   "s143"
+  ],
+  "95a67d07f8be": [
+   "s336"
+  ],
+  "2045e41c5ca6": [
+   "s144"
+  ],
+  "2994fdf2e4cd": [
+   "s145"
+  ],
+  "75d1a636bab7": [
+   "ch01_s04"
+  ],
+  "b5b8b5ba21cf": [
+   "s04_12"
+  ],
+  "5b5b34a89809": [
+   "s117"
+  ],
+  "f8c04f6c44f8": [
+   "s402"
+  ],
+  "1742c4a7a30c": [
+   "s329"
+  ],
+  "4b6d089f26e3": [
+   "s371"
+  ],
+  "08b24c62db55": [
+   "s078"
+  ],
+  "31696a060622": [
+   "s372"
+  ],
+  "b9d1d212af1c": [
+   "s075"
+  ],
+  "de9dd67aa558": [
+   "s373"
+  ],
+  "b80b83191496": [
+   "ch06_s18"
+  ],
+  "beb820887092": [
+   "s374"
+  ],
+  "7f26854ec5e1": [
+   "s375"
+  ],
+  "13e5ed1312b5": [
+   "s289"
+  ],
+  "966ae9cf0bec": [
+   "s376"
+  ],
+  "2585cdb4880d": [
+   "s377"
+  ],
+  "2db3e96a1e87": [
+   "s298"
+  ],
+  "271bc79c4f5a": [
+   "s378"
+  ],
+  "2ef01919ff5b": [
+   "s379"
+  ],
+  "4bce01a2c256": [
+   "s380"
+  ],
+  "3737bd383f42": [
+   "s381"
+  ],
+  "bc8b8a1c8b19": [
+   "s309"
+  ],
+  "882bfe0c7d87": [
+   "s382"
+  ],
+  "7d5582f9934b": [
+   "s304"
+  ],
+  "45eff016928c": [
+   "s383"
+  ],
+  "a8a274366a14": [
+   "ch06_s14"
+  ],
+  "f1fce29641af": [
+   "s384"
+  ],
+  "db6158b01c44": [
+   "s362"
+  ],
+  "53b89f53d0f0": [
+   "s403"
+  ],
+  "5d17cd55c3cd": [
+   "s386"
+  ],
+  "2898fbc18956": [
+   "s387"
+  ],
+  "537a5a20fd2d": [
+   "s110"
+  ],
+  "f6ca45d5ffd0": [
+   "s327"
+  ],
+  "213e9233ca7a": [
+   "s336"
+  ],
+  "f987b71cbe59": [
+   "s145"
+  ],
+  "060dce3f9f94": [
+   "s107"
+  ],
+  "1e6446b1d248": [
+   "s096"
+  ],
+  "c5238ad69a57": [
+   "s084"
+  ],
+  "3f132d2a1078": [
+   "s313"
+  ],
+  "148398446915": [
+   "s143"
+  ],
+  "57e35fde6213": [
+   "s302"
+  ],
+  "8114e9fded4c": [
+   "s080"
+  ],
+  "e1bc22cc2356": [
+   "s088"
+  ],
+  "af5bbf1e67a8": [
+   "ch03_s19"
+  ],
+  "af3f4475d843": [
+   "s130"
+  ],
+  "02ec3c6ad9d6": [
+   "s079"
+  ],
+  "471500f257ae": [
+   "s363"
+  ],
+  "4c015887c55e": [
+   "s334"
+  ],
+  "ff62d907999a": [
+   "s317"
+  ],
+  "223813122080": [
+   "s318"
+  ],
+  "eae01236fa3d": [
+   "s388"
+  ],
+  "766f98fac039": [
+   "s04_15"
+  ],
+  "7fcc2c9ee3b6": [
+   "s087"
+  ],
+  "5a78f7cc8b1b": [
+   "s404"
+  ],
+  "e9087690c3c9": [
+   "s133"
+  ],
+  "3ad0f629b2b7": [
+   "s118"
+  ],
+  "44bfa3a27602": [
+   "s119"
+  ],
+  "d1c2c444f6c5": [
+   "s322"
+  ],
+  "35d1c77b576f": [
+   "s303"
+  ],
+  "e0f168ebd38b": [
+   "s335"
+  ],
+  "43e4a2a80b38": [
+   "s405"
+  ],
+  "328b1a0af516": [
+   "s126"
+  ],
+  "812a8d1e479b": [
+   "s325"
+  ],
+  "0341d1c6dbb8": [
+   "s132"
+  ],
+  "0d8e5ace427d": [
+   "s142"
+  ],
+  "78e7930b1bbe": [
+   "s138"
+  ],
+  "42a785427d27": [
+   "s357"
+  ],
+  "487db12b77e1": [
+   "ch08_s02"
+  ],
+  "74e46c741af8": [
+   "s094"
+  ],
+  "9034aba93332": [
+   "s128"
+  ],
+  "3c2e4870cc0c": [
+   "s368"
+  ],
+  "ccbb1070cc16": [
+   "s356"
+  ],
+  "d25bdedff805": [
+   "ch09_s19"
+  ],
+  "0b7c0fbe68eb": [
+   "ch09_s20"
+  ],
+  "9fb22bc21a37": [
+   "s391"
+  ],
+  "1b32633fd8f6": [
+   "s392"
+  ],
+  "a7e36f99e4c2": [
+   "s393"
+  ],
+  "bbdf8fb1ce09": [
+   "s394"
+  ],
+  "b9958d5cbc6e": [
+   "s135"
+  ],
+  "b4a822410c50": [
+   "s328"
+  ],
+  "15b5b590e10c": [
+   "s395"
+  ],
+  "ea61d166591c": [
+   "s396"
+  ],
+  "f14fd1de7904": [
+   "s10_01"
+  ],
+  "db8ca1f1f417": [
+   "s358"
+  ],
+  "0d4304ae68f8": [
+   "s137"
+  ],
+  "ad9b827f035c": [
+   "s365"
+  ],
+  "4790081165a7": [
+   "s366"
+  ],
+  "533ca79de3f8": [
+   "s120"
+  ],
+  "5bcbcdf9b9dc": [
+   "s331"
+  ],
+  "6cf5bab330d7": [
+   "s332"
+  ],
+  "709d7fdee4db": [
+   "s398"
+  ],
+  "c76b89f7cc03": [
+   "s147"
+  ],
+  "14ac11cbd69e": [
+   "s399"
+  ],
+  "4d77cce92297": [
+   "s400"
+  ],
+  "f7dcefd7f172": [
+   "s296"
+  ],
+  "4ac9934e53e1": [
+   "s076"
+  ],
+  "df6ed535a33b": [
+   "s367"
+  ],
+  "7426a56d08af": [
+   "s131"
+  ],
+  "0f8f569ed739": [
+   "s330"
+  ],
+  "db0ca877d859": [
+   "s333"
+  ],
+  "403e88f16baf": [
+   "s467"
+  ],
+  "3fb89ea43069": [
+   "s463"
+  ],
+  "c50c23a1838f": [
+   "s402_b"
+  ],
+  "402535aa98d0": [
+   "s408"
+  ],
+  "908a07e002f0": [
+   "s409"
+  ],
+  "8f488f976876": [
+   "s078"
+  ],
+  "872a92cc4783": [
+   "s410"
+  ],
+  "79dd5051585b": [
+   "s468"
+  ],
+  "2a41c3ec81b1": [
+   "s309"
+  ],
+  "c2bf8da77ab0": [
+   "s412"
+  ],
+  "cb1be99c1e49": [
+   "s304"
+  ],
+  "bcc3378f2df5": [
+   "ch06_s14"
+  ],
+  "40585ec2be07": [
+   "s413"
+  ],
+  "f7cad75c02ae": [
+   "s414"
+  ],
+  "59b9c74159c4": [
+   "s415"
+  ],
+  "d2f57beee4b8": [
+   "s416"
+  ],
+  "497b3c5b74c5": [
+   "s417"
+  ],
+  "11844cf60c9e": [
+   "s418"
+  ],
+  "e3c6af1ab594": [
+   "s419"
+  ],
+  "e5a4ecc0d755": [
+   "s420"
+  ],
+  "6a29dbbee78f": [
+   "s421"
+  ],
+  "3fe9a11f2185": [
+   "s422"
+  ],
+  "183c1ed5bc6a": [
+   "s423"
+  ],
+  "ec364f6c80ad": [
+   "s424"
+  ],
+  "dc4ebe958ec5": [
+   "s425"
+  ],
+  "5d5eebb1d9da": [
+   "s426"
+  ],
+  "7bf192747147": [
+   "s427"
+  ],
+  "f1b98f3985eb": [
+   "s428"
+  ],
+  "53e59136a21c": [
+   "s429"
+  ],
+  "909c34904d39": [
+   "s088"
+  ],
+  "981426c1d76a": [
+   "s430"
+  ],
+  "48d4548be689": [
+   "s431"
+  ],
+  "05ce8b2cb866": [
+   "s432"
+  ],
+  "9ae8c536e2cc": [
+   "s433"
+  ],
+  "8ef1a2e6b10d": [
+   "s434"
+  ],
+  "915833ddfbfd": [
+   "s435"
+  ],
+  "3754883015c2": [
+   "s436"
+  ],
+  "730411f8de5f": [
+   "s437"
+  ],
+  "f8dbb1a18199": [
+   "s438"
+  ],
+  "e093e31ced3e": [
+   "s133"
+  ],
+  "26502919ddf3": [
+   "s118"
+  ],
+  "d1455485903e": [
+   "s119"
+  ],
+  "86b6414b121a": [
+   "s465"
+  ],
+  "f2f7647c9c54": [
+   "s303_b"
+  ],
+  "598be6eaea60": [
+   "s442"
+  ],
+  "dd74d5a95e3b": [
+   "s405"
+  ],
+  "61b48f097399": [
+   "s443"
+  ],
+  "b46d2ec41386": [
+   "s444"
+  ],
+  "52540c102a0b": [
+   "s445"
+  ],
+  "a98a30306e16": [
+   "s446"
+  ],
+  "e9e02430077b": [
+   "s447"
+  ],
+  "c9e284056f92": [
+   "s448"
+  ],
+  "26529bfd1344": [
+   "s449"
+  ],
+  "0157daed65ae": [
+   "s450"
+  ],
+  "3350e969a0cb": [
+   "ch09_s19"
+  ],
+  "fa6472b8e9b7": [
+   "ch09_s20"
+  ],
+  "0ce49c67dbe6": [
+   "s142"
+  ],
+  "3a0f7192f983": [
+   "s392"
+  ],
+  "7ba1d3144ef3": [
+   "s394"
+  ],
+  "e674d6d5b8fa": [
+   "s451"
+  ],
+  "5941b4b85831": [
+   "s396"
+  ],
+  "1d66ea4c75a6": [
+   "s452"
+  ],
+  "a50be170b7b2": [
+   "s10_01"
+  ],
+  "e0603ff35867": [
+   "s454"
+  ],
+  "1013e376e823": [
+   "s120"
+  ],
+  "6a1ec6c43fd9": [
+   "s331"
+  ],
+  "d9686f1545c3": [
+   "s332"
+  ],
+  "1ed2ebedddc5": [
+   "s455"
+  ],
+  "2d0567500aad": [
+   "s296"
+  ],
+  "3dd70a7adc6a": [
+   "s457"
+  ],
+  "3883da23e849": [
+   "s400"
+  ],
+  "15e9f25ebae7": [
+   "s367"
+  ],
+  "512d6fc4425b": [
+   "s469"
+  ],
+  "29534ab315b8": [
+   "s460"
+  ],
+  "c6aec923f599": [
+   "s461"
+  ],
+  "634783d1bad0": [
+   "s470"
+  ],
+  "9e36cbca34f6": [
+   "s402_b"
+  ],
+  "9b8568cf1af7": [
+   "s408"
+  ],
+  "f6110873c7c8": [
+   "s409"
+  ],
+  "b24406ca249a": [
+   "ch06_s14"
+  ],
+  "bb85f386b6d5": [
+   "s417"
+  ],
+  "bd00c6c5e051": [
+   "s471"
+  ],
+  "e6d2ddcf39dc": [
+   "s472"
+  ],
+  "a0bdf50dda61": [
+   "s473"
+  ],
+  "987dff2d2e3d": [
+   "ch05_s03"
+  ],
+  "cc6e5399dfed": [
+   "s432"
+  ],
+  "ffd86b66d043": [
+   "s435"
+  ],
+  "505c727eb479": [
+   "s474"
+  ],
+  "68ca7b1b77bb": [
+   "s119"
+  ],
+  "31240029849a": [
+   "s436"
+  ],
+  "ffbd1c02c3a7": [
+   "s478"
+  ],
+  "a0ddead8f884": [
+   "s475"
+  ],
+  "c31a76c77f7c": [
+   "ch09_s20"
+  ],
+  "b774b14a38d9": [
+   "s476"
+  ],
+  "1655d5e7ac64": [
+   "s457"
+  ],
+  "82daec642666": [
+   "s400"
+  ],
+  "28eff2d5b516": [
+   "s477"
+  ],
+  "106497c868e9": [
+   "s479"
+  ],
+  "5e9b7172797f": [
+   "s414"
+  ],
+  "6302844f5a6f": [
+   "s415"
+  ],
+  "25bbb3e7eefd": [
+   "s480"
+  ],
+  "473f3786cc25": [
+   "s481"
+  ],
+  "346af42ad7e3": [
+   "s482"
+  ],
+  "8c18b9367259": [
+   "s090"
+  ],
+  "aa495dcf99cd": [
+   "s119"
+  ],
+  "5afa8f01b672": [
+   "s483"
+  ],
+  "4153e9867c5f": [
+   "s484"
+  ],
+  "4304e3dd8944": [
+   "s485"
+  ],
+  "ddf5b139496f": [
+   "s486"
+  ],
+  "86525b0d728d": [
+   "s457"
+  ],
+  "9c9b43b8735a": [
+   "ch05_s03"
+  ],
+  "7d5054670af2": [
+   "s090"
+  ],
+  "8a40801a70e2": [
+   "s483"
+  ],
+  "809c82d58499": [
+   "s485"
+  ],
+  "c8f4d700bb81": [
+   "ch05_s03"
+  ],
+  "e101e0ca45ac": [
+   "s488"
+  ],
+  "d437366a6567": [
+   "s489"
+  ],
+  "d33ec7a02b95": [
+   "s00_08"
+  ],
+  "f235c2fa305b": [
+   "s00_11"
+  ],
+  "8493e33ed8eb": [
+   "s515"
+  ],
+  "a399a1ef0b6e": [
+   "s467"
+  ],
+  "e86ee5ae7be8": [
+   "s479"
+  ],
+  "27c9b1ec64f6": [
+   "s402_b"
+  ],
+  "40a188a15f5f": [
+   "s516"
+  ],
+  "c9b485dd2f7a": [
+   "c02_15"
+  ],
+  "3eee3f26e904": [
+   "s289"
+  ],
+  "f82829244bd8": [
+   "s069"
+  ],
+  "02a4bc6157af": [
+   "ch03_s20"
+  ],
+  "e1adf6fc92b9": [
+   "s121"
+  ],
+  "fb482da387df": [
+   "s086"
+  ],
+  "3d930e5c275d": [
+   "s493"
+  ],
+  "579e0bf543e8": [
+   "s04_04"
+  ],
+  "0750b24b52bf": [
+   "s494"
+  ],
+  "c5f721093527": [
+   "s495"
+  ],
+  "a58bef2b92d4": [
+   "s496"
+  ],
+  "5308c0224763": [
+   "s04_19"
+  ],
+  "693aa1cdc22b": [
+   "s497"
+  ],
+  "f1eafcdf4921": [
+   "s498"
+  ],
+  "6355408ba2e6": [
+   "s499"
+  ],
+  "18d790142cf6": [
+   "ch06_s16"
+  ],
+  "6fd4f885cf5b": [
+   "s500"
+  ],
+  "c64d79701456": [
+   "s501"
+  ],
+  "8227f21136b9": [
+   "s502"
+  ],
+  "64813c330649": [
+   "s503"
+  ],
+  "ccdd68239319": [
+   "s504"
+  ],
+  "91e75c51bb88": [
+   "ch06_s06"
+  ],
+  "bbc4cd0d3b73": [
+   "ch06_s17"
+  ],
+  "bd1e8995b8cf": [
+   "s434"
+  ],
+  "bf6d6b7ae98d": [
+   "s505"
+  ],
+  "3dabb3af41b2": [
+   "s506"
+  ],
+  "0badb297bfd7": [
+   "s507"
+  ],
+  "967fe36ff861": [
+   "s508"
+  ],
+  "df07ed37846f": [
+   "s509"
+  ],
+  "e2116cd37327": [
+   "s510"
+  ],
+  "4c317e739218": [
+   "s511"
+  ],
+  "ca4714f2f4cf": [
+   "s512"
+  ],
+  "4e852ef8f737": [
+   "s513"
+  ],
+  "68433cdbfd28": [
+   "s514"
+  ],
+  "97ce3aa036c5": [
+   "s_endscreen"
+  ],
+  "fbc44741bef2": [
+   "s489"
+  ],
+  "a855087b138d": [
+   "s517"
+  ],
+  "297d5a11aa98": [
+   "s515"
+  ],
+  "0bfd6111c2f9": [
+   "s402_b"
+  ],
+  "09efa0ed5c4d": [
+   "s516"
+  ],
+  "1fee51b18dff": [
+   "s075"
+  ],
+  "5b86b5cdaa9a": [
+   "c02_21"
+  ],
+  "b0e386481875": [
+   "s291"
+  ],
+  "4c4ded8bfd2e": [
+   "s289"
+  ],
+  "db74822cac80": [
+   "s376"
+  ],
+  "ef6f254c550b": [
+   "s493"
+  ],
+  "abf9e2a6e02f": [
+   "s494"
+  ],
+  "9d6e44bae89c": [
+   "s497"
+  ],
+  "583426e3fc8f": [
+   "s502"
+  ],
+  "465f010917d3": [
+   "s503"
+  ],
+  "723e3342836a": [
+   "s504"
+  ],
+  "4d724cecdd94": [
+   "s520"
+  ],
+  "e0b72b7a4d70": [
+   "s519"
+  ],
+  "7fa0daa9572f": [
+   "s507"
+  ],
+  "3cf766257e02": [
+   "s508"
+  ],
+  "e64001259137": [
+   "s510"
+  ],
+  "688ba5ae1847": [
+   "s512"
+  ],
+  "e56c37b37bf1": [
+   "s513"
+  ],
+  "0e7c3ed0ffa0": [
+   "s_endscreen"
+  ],
+  "fb293f17dfa1": [
+   "s521"
+  ],
+  "e36b6b9ea372": [
+   "s376"
+  ],
+  "480d59082344": [
+   "s522"
+  ],
+  "765b45fbd119": [
+   "s523"
+  ],
+  "bcd172324b7e": [
+   "s524"
+  ],
+  "3a05f30389ec": [
+   "s525"
+  ],
+  "2afc143c08cc": [
+   "s497"
+  ],
+  "7d48d583d287": [
+   "s526"
+  ],
+  "4c41508fa13a": [
+   "s527"
+  ],
+  "3d25804fb521": [
+   "s528"
+  ],
+  "e0e6618c0e19": [
+   "s483"
+  ],
+  "e478dad3172a": [
+   "s442"
+  ],
+  "6bd2ae6e65d8": [
+   "s529"
+  ],
+  "703579a455bf": [
+   "s530"
+  ],
+  "d6f8d2200002": [
+   "s512"
+  ],
+  "027bda55ed4d": [
+   "s531"
+  ],
+  "18087efd3c18": [
+   "s532"
+  ],
+  "622ffef1de34": [
+   "s533"
+  ],
+  "7f8de50bd9c6": [
+   "s483"
+  ],
+  "8866c72ea494": [
+   "s534"
+  ],
+  "d75115ce2a83": [
+   "s512"
+  ],
+  "eca8a1bd9ff4": [
+   "s531"
+  ],
+  "e7d297af7c55": [
+   "s535"
+  ],
+  "5c4df523993b": [
+   "s533"
+  ],
+  "1ebfe28273da": [
+   "s483"
+  ],
+  "776db5378508": [
+   "s534"
+  ],
+  "a05506cbf37c": [
+   "s00_01"
+  ],
+  "c41bc951c1d6": [
+   "s536"
+  ],
+  "b6b5695f6f32": [
+   "s537"
+  ],
+  "d21352a5340d": [
+   "s402_b"
+  ],
+  "bbbb6e9f8245": [
+   "s538"
+  ],
+  "f2ee73095928": [
+   "s539"
+  ],
+  "6bfeb722d8e2": [
+   "s375"
+  ],
+  "1f7455d73b96": [
+   "s380"
+  ],
+  "958e40754f46": [
+   "ch03_s35"
+  ],
+  "7fef6fca221c": [
+   "s498"
+  ],
+  "fabd3ccdf4c9": [
+   "s542"
+  ],
+  "70ba532f71cc": [
+   "s543"
+  ],
+  "126aae5d56b7": [
+   "s499"
+  ],
+  "a23d4c63437c": [
+   "s313"
+  ],
+  "ae6148bc670e": [
+   "s544"
+  ],
+  "fb7607bed8e2": [
+   "s500"
+  ],
+  "9e0977224f96": [
+   "s545"
+  ],
+  "1e492cf3e39f": [
+   "ch06_s15"
+  ],
+  "a560a3ca2047": [
+   "s369"
+  ],
+  "9b5e65f19645": [
+   "s537"
+  ],
+  "eca0839b8aa9": [
+   "s375"
+  ],
+  "8c2643288f4d": [
+   "s380"
+  ],
+  "9a6acd761e80": [
+   "s542"
+  ],
+  "76a117d2d9a9": [
+   "s543"
+  ],
+  "18b042749075": [
+   "s544"
+  ],
+  "f73cf5e75f8f": [
+   "s500"
+  ],
+  "5fac52172f1d": [
+   "s545"
+  ],
+  "9a1c3c78b6c2": [
+   "s537"
+  ],
+  "e6bfe25871d0": [
+   "s380"
+  ],
+  "4f45c2277b56": [
+   "s544"
+  ],
+  "efe34034064e": [
+   "s537"
+  ],
+  "c7d5054ee280": [
+   "s537"
+  ],
+  "ad1390a94b42": [
+   "s402_b"
+  ],
+  "421e95c981b5": [
+   "s549"
+  ],
+  "be5e5a5fa5ce": [
+   "c02_15"
+  ],
+  "eda20e8b7808": [
+   "s289"
+  ],
+  "856afaea09ec": [
+   "s498"
+  ],
+  "c0ff667d4c46": [
+   "s550"
+  ],
+  "c72ec5b30ff1": [
+   "s130"
+  ],
+  "99b856ac2b8c": [
+   "s431"
+  ],
+  "d4bb277aee36": [
+   "s549"
+  ],
+  "dba0c1370323": [
+   "s549_b"
+  ],
+  "aafbc79d1211": [
+   "s550"
+  ],
+  "8eea67194c97": [
+   "s313"
+  ],
+  "e9dbf549bd43": [
+   "s130"
+  ],
+  "b64b21ee7c14": [
+   "c02_08"
+  ],
+  "0c7041ad9acf": [
+   "s550"
+  ],
+  "1ee9889dcd98": [
+   "s122"
+  ],
+  "923e91eab996": [
+   "s522"
+  ],
+  "4233e5c6d15c": [
+   "ch03_s30"
+  ],
+  "ecbe0ffd6920": [
+   "s416"
+  ],
+  "012358d2e1fb": [
+   "s552"
+  ],
+  "b01fb1344877": [
+   "s553"
+  ],
+  "012c0a9caa1a": [
+   "s554"
+  ],
+  "5bdd654817d4": [
+   "s122"
+  ],
+  "708a9a6c9a76": [
+   "ch03_s30"
+  ],
+  "75b764905d59": [
+   "s090"
+  ],
+  "e6889e921419": [
+   "s555"
+  ],
+  "ceeb1ed9fe38": [
+   "s555"
+  ],
+  "32a1d52d6c32": [
+   "s_endscreen"
+  ],
+  "6f7762defae9": [
+   "s_endscreen"
+  ]
+ },
+ "ts": "2026-12-09T02:34:17"
+}
