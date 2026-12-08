@@ -43,7 +43,7 @@ core_ver: '579403433063'
 title_approved: Ein Zug am Griff hätte die NASA das erste Treffen im All gekostet
 title_approved_by: Sếp, 2026-12-08, duyệt trực tiếp PA3 (vidIQ 81, ngoại lệ ngoài bảng K & không tên sứ mệnh; đưa Gemini 6
   vào thumbnail/mô tả/thẻ)
-updated: '2026-12-09T01:52:54'
+updated: '2026-12-09T01:53:35'
 phan_vai: v5
 dieu_phoi: gemini-4-neon-medium
 est_minutes: 18.8
@@ -236,3 +236,4 @@ drive_video_url: https://drive.google.com/file/d/1L56QXOlyzYFGV56jd4s1ganDqRMYFp
 drive_md5_ok: '2026-12-09T01:52:54'
 thumb_delivered: '2026-12-09T01:52:54'
 thumb_hold_vidiq: false
+purged: '2026-12-09T01:53:35'

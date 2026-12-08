@@ -320,3 +320,4 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-09T01:29:09 chốt với 2 phương án thumbnail (luật v5.4): giao kho cả 2, Sếp chọn khi đăng
 - 2026-12-09T01:29:09 Opus chốt: đủ cổng, Điều 9 đạt, khóa bản cuối 1836246b8e468c95
 - 2026-12-09T01:52:55 giao kho youtube-drive:10 Raumfahrt (Raumzeugen)/Kho/E006 - Ein Zug am Griff hätte die NASA das erste Treffen im All gekostet; xóa media trên máy sau 2026-12-09T13:52
+- 2026-12-09T01:53:35 xóa media trên máy (3256 MiB), bản gốc ở Drive; xóa sớm hơn mốc 12 giờ (B7, Sếp duyệt 2026-12-08): ổ trống 21.0 GB < 30 GB, video trên Drive đã đối chiếu md5
