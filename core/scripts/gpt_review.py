@@ -1,4 +1,4 @@
-"""GPT 6.2 sol soi hình (lớp chặn 2), gọi qua Codex CLI. Không tốn hạn mức Claude.
+"""GPT 6.2 sol soi hình (lớp chặn 2), gọi qua 9router (/v1/chat/completions). Không tốn hạn mức Claude.
 
   .venv/bin/python core/scripts/gpt_review.py sheet E001 [--pages 1,2] [--jobs 4]
   .venv/bin/python core/scripts/gpt_review.py asset E001 [--images ai01,ai02]
@@ -15,14 +15,20 @@ void-round: huỷ đúng 1 lượt trượt tính oan cho từng cảnh (lượt
   .venv/bin/python core/scripts/gpt_review.py void-round E005 s014 s067 --page page_46 --reason "..." [--dry-run]
 sheet từ chối chạy (mã thoát khác 0) khi build/ không phải của edl.json hiện tại, plan_lint/prep_assets chưa ĐẠT đúng bản,
 hoặc trang cần chấm có cảnh thiếu media/ô khung trống; cảnh thành ra trống lúc chấm thì không tính lượt (sổ lỗi 79).
-Lỗi Codex sau 2 lần thử: thoát mã 2. Đây là bước chấm: không dùng Claude dự phòng; báo điều phối (bộ máy bản 4, mục 6.4).
+Lỗi 9router sau 2 lần thử: thoát mã 2. Đây là bước chấm: không dùng Claude dự phòng; báo điều phối (bộ máy bản 4, mục 6.4).
 """
 import argparse
+import base64
 import json
+import mimetypes
+import os
 import re
+import sqlite3
 import subprocess
 import tempfile
 import time
+import urllib.error
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -30,6 +36,7 @@ import roles
 import rz
 import sigs
 
+BASE = os.environ.get('NINEROUTER_BASE_URL', 'http://localhost:20128/v1').rstrip('/')
 MODEL, EFFORT = roles.gpt()  # core/config.yaml roles_v5 (model gpt_review, efforts.gpt_review); tập cũ: cùng model, medium
 SCHEMA_SHEET = {
     'type': 'object', 'additionalProperties': False, 'required': ['scenes'],
@@ -53,31 +60,88 @@ def rules():
     return out + ('\n\n' + vp.read_text(encoding='utf-8') if vp.exists() else '')
 
 
-def codex(prompt, images, schema, effort=None, tries=2):
+def ninerouter_key():
+    k = os.environ.get('NINEROUTER_API_KEY', '').strip()
+    if k:
+        return k
+    db = Path.home() / '.9router/db/data.sqlite'
+    if not db.exists():
+        return ''
+    con = sqlite3.connect(f'file:{db}?mode=ro', uri=True)
+    row = con.execute('select key from apiKeys where isActive=1 order by createdAt limit 1').fetchone()
+    con.close()
+    return row[0] if row else ''
+
+
+def _img_part(path):
+    p = Path(path)
+    mime = mimetypes.guess_type(str(p))[0] or 'image/jpeg'
+    b64 = base64.b64encode(p.read_bytes()).decode('ascii')
+    return {'type': 'image_url', 'image_url': {'url': f'data:{mime};base64,{b64}'}}
+
+
+def call_9router(prompt, images=(), schema=None, effort=None, tries=2, model=None):
+    """Gọi GPT qua 9router (/v1/chat/completions), hỗ trợ text, vision (base64 image_url) và JSON schema."""
     effort = effort or EFFORT
+    k = ninerouter_key()
+    if not k:
+        raise RuntimeError('thiếu NINEROUTER_API_KEY và không đọc được key từ ~/.9router/db/data.sqlite')
+    content = [*(_img_part(im) for im in images), {'type': 'text', 'text': prompt}] if images else prompt
+    messages = []
+    if schema is not None:
+        messages.append({
+            'role': 'system',
+            'content': ('Return ONLY a single valid JSON object matching this exact JSON Schema '
+                        '(no markdown fences, no commentary, no extra keys):\n' + json.dumps(schema, ensure_ascii=False)),
+        })
+    messages.append({'role': 'user', 'content': content})
+    body = {
+        'model': model or MODEL,
+        'messages': messages,
+    }
+    if effort:
+        body['reasoning_effort'] = effort
+    if schema is not None:
+        body['response_format'] = {
+            'type': 'json_schema',
+            'json_schema': {'name': 'response', 'strict': True, 'schema': schema},
+        }
+    payload = json.dumps(body).encode('utf-8')
+    headers = {'content-type': 'application/json', 'authorization': 'Bearer ' + k}
     last = None
     for _ in range(tries):
-        with tempfile.TemporaryDirectory() as td:
-            sp, op = Path(td) / 'schema.json', Path(td) / 'out.json'
-            sp.write_text(json.dumps(schema), encoding='utf-8')
-            # -i nhận nhiều file liền nhau: đặt ảnh trước, rồi cờ khác, lời nhắc cuối cùng (để không bị nuốt làm ảnh)
-            cmd = ['codex', 'exec', '-m', MODEL, '-c', f'model_reasoning_effort={effort}', '-s', 'read-only',
-                   '--skip-git-repo-check']
-            for im in images:
-                cmd += ['-i', str(im)]
-            cmd += ['--output-schema', str(sp), '-o', str(op), prompt]
+        req = urllib.request.Request(BASE + '/chat/completions', data=payload, headers=headers, method='POST')
+        try:
+            with urllib.request.urlopen(req, timeout=900) as r:
+                resp = json.loads(r.read())
+            choice = (resp.get('choices') or [{}])[0]
+            txt = (choice.get('message') or {}).get('content') or ''
+            if isinstance(txt, list):
+                txt = ''.join(p.get('text', '') for p in txt if isinstance(p, dict))
+            if not txt.strip():
+                raise ValueError(f'phản hồi rỗng (finish_reason={choice.get("finish_reason")})')
+            if schema is None:
+                return txt
             try:
-                r = subprocess.run(cmd, cwd=td, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=900)
-            except subprocess.TimeoutExpired:
-                last = 'quá 900 giây'
-                continue
-            try:
-                txt = op.read_text(encoding='utf-8')
-                return json.loads(re.search(r'\{.*\}', txt, re.S).group(0))
-            except Exception as e:  # noqa: BLE001
-                last = f'{e}; rc={r.returncode}; {r.stderr[-300:]}'
-                time.sleep(3)
+                return json.loads(txt)
+            except json.JSONDecodeError:
+                m = re.search(r'\{.*\}', txt, re.S)
+                if not m:
+                    raise ValueError(f'không tìm thấy JSON trong phản hồi: {txt[:200]}') from None
+                return json.loads(m.group(0))
+        except urllib.error.HTTPError as e:
+            err_body = e.read()[:400].decode('utf-8', 'replace')
+            last = f'HTTP {e.code}: {err_body}'
+            time.sleep(3)
+        except Exception as e:  # noqa: BLE001
+            last = str(e)[:400]
+            time.sleep(3)
     raise RuntimeError(last)
+
+
+def codex(prompt, images, schema, effort=None, tries=2):
+    """Giữ tên hàm cũ cho caller và test monkeypatch; thực thi qua 9router (call_9router)."""
+    return call_9router(prompt, images, schema, effort=effort, tries=tries)
 
 
 def jlog(ep, rec):

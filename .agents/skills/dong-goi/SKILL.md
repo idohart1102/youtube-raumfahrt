@@ -7,7 +7,7 @@ description: Đóng gói tập video Raumzeugen gồm góc kể, tiêu đề ti�
 
 ## Phân vai v5 (từ E006; E004, E005 giữ cách cũ bên dưới)
 Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` mục 12; máy: `roles.py`, `runner.py`, `core/runner_perms.yaml`. Người chạy máy chỉ làm việc cơ học (danh sách 4.4), lệnh lấy từ `runner.py cmd <bước> --ep <mã>`; hỏng 2 lần cùng việc thì `--skip 1` (người kế), ghi `log.md`. Mọi việc đổi chữ kịch bản, nguồn, nghĩa cảnh, ngoại lệ về Opus. Phiên Opus nhận đúng một gói `pack.py <mã> --session <phiên>` (≤ 60k token), không tự mở `edl.json` cả tập, `gates.jsonl`, `log.md`, phiếu nguyên file.
-- Gđ1: Opus Medium (gói `pack.py <mã> --session dong-goi`: đề + tiêu đề đã duyệt, brief, `footage.yaml` tóm tắt, luật tiêu đề) viết góc, phiếu lời hứa, tiêu đề trình (`dat-tieu-de`). Chấm: Neon Medium `qc-promise`; vì Neon Medium chấm nên điều phối/người chạy máy bước này là Sonnet 5.5 Medium hoặc Codex (`roles.py orchestrator dong_goi`).
+- Gđ1: Opus Medium (gói `pack.py <mã> --session dong-goi`: đề + tiêu đề đã duyệt, brief, `footage.yaml` tóm tắt, luật tiêu đề) viết góc, phiếu lời hứa, tiêu đề trình (`dat-tieu-de`). Chấm: Neon Medium `qc-promise`; vì Neon Medium chấm nên điều phối/người chạy máy bước này là Sonnet 5.5 Medium hoặc 9router `cx/gpt-6.2-sol` (`roles.py orchestrator dong_goi`).
 - Gđ2 (thumbnail + metadata): Opus Medium (gói `--session thumbnail`) ra 2 hướng cụ thể và viết metadata; người chạy máy thumbnail Neon Low → Sonnet (`runner.py cmd thumbnail`) dựng `render_thumb.py`, tờ kiểm, vòng máy; chấm Carbon Medium, GPT, vidIQ (Sonnet). Metadata: `meta_check.py`, chấm Neon Medium `qc-package`.
 
 

@@ -47,7 +47,7 @@ Sếp duyệt bản 4 ngày 2026-12-04. Tầng thực thi (script, bộ mẫu d�
 | Kéo số vidIQ (bước 1, số liệu sau đăng) | **Sonnet 5.5** | vidIQ chỉ nối vào Claude, Gemini qua `agy` không gọi được; việc máy móc, không cần Opus |
 | Quét sóng, viết phiếu đề xuất | Gemini 4 Neon Med | Tra web nhanh, rẻ |
 | **Lọc và xếp hạng đề** | **Opus 5.5 Med** | Quyết định chiến lược |
-| Kiểm kê tư liệu và giấy phép | Gemini 4 Neon Low; Codex tải, cắt | Tìm kiếm lặp lại, khối lượng lớn |
+| Kiểm kê tư liệu và giấy phép | Gemini 4 Neon Low; máy / 9router (`cx/gpt-6.2-sol`) tải, cắt | Tìm kiếm lặp lại, khối lượng lớn |
 | Nghiên cứu số liệu thô | Gemini 4 Carbon Med | Vai AI Story đã kiểm chứng |
 | Kiểm chứng `facts.md` | Gemini 4 Neon Med; **Opus xử lý mọi dòng nghi** | Hai lớp kiểm cho dữ kiện |
 | **Đóng gói giai đoạn 1, brief, kịch bản tiếng Đức** | **Opus 5.5 Med** | Cốt lõi chất lượng |
@@ -55,7 +55,7 @@ Sếp duyệt bản 4 ngày 2026-12-04. Tầng thực thi (script, bộ mẫu d�
 | Nghe giọng (kèm danh sách nghi của máy) | **Gemini 4 Neon High** | Người duyệt tiếng Đức duy nhất; sửa giọng trước khi dựng là rẻ nhất |
 | **Kế hoạch cảnh (Pha 1)** | **Opus 5.5 Med** | Quyết định hình nào đi với câu nào |
 | Sửa gộp sau bảng ảnh (Pha 2) | **Opus 5.5**, đọc phiếu chấm gốc (luồng v4; vai `builder-p2` của Neon Med 0 lượt ở E001-E002, không dùng) | Sửa cảnh cần phán đoán |
-| **Soi toàn bộ hình** (sai thời đại so với câu lời, nhãn, ảnh AI có trông như thật không, bảng đo phim, chữ đài TV, watermark, logo của bên khác, chữ nguồn/credit, minh họa) | **GPT 6.2 sol** | Sếp chốt |
+| **Soi toàn bộ hình** (sai thời đại so với câu lời, nhãn, ảnh AI có trông như thật không, bảng đo phim, chữ đài TV, watermark, logo của bên khác, chữ nguồn/credit, minh họa) | **GPT 6.2 sol (9router `cx/gpt-6.2-sol`)** | Sếp chốt; gọi qua 9router (`core/scripts/gpt_review.py`) |
 | Kiểm từng chương bản nháp | **Gemini 4 Neon High** | Bắt lỗi chuyển động, khớp lời, âm thanh trước bản cuối |
 | **Thumbnail, metadata** | **Opus 5.5 Med** | Đóng gói quyết định lượt bấm |
 | Chấm thumbnail | Gemini 4 Carbon Med (tối đa 3 vòng) | Vai AI Story đã kiểm chứng |
@@ -75,7 +75,7 @@ Thứ tự theo lịch sản xuất ở sổ tay D. Mọi người chấm là ph
 | # | Bước | Ai làm | Ai chấm | Đầu ra | Máy kiểm trước |
 |---|---|---|---|---|---|
 | 1 | Quét sóng (1 ngày → 3 ngày → 1 tuần → 2 tuần → 1 tháng), **mỗi đề có số vidIQ**: video vượt trội cùng đề (tiếng Đức), lượng tìm từ khóa, độ bão hòa góc kể. Opus lọc và xếp hạng 3-5 đề → MrBeast trình, **Sếp duyệt chủ đề**; MrBeast chốt kênh đích | Neon Med quét; Sonnet kéo vidIQ; Opus lọc | Sếp (qua MrBeast) | `research/sóng-<ngày>.md`, phiếu đề xuất | Lọc trùng đề và góc kể với `docs/kho.md`. **Hết credit vidIQ thì báo MrBeast** (2026-12-05) |
-| 2a | Kiểm kê tư liệu: video NASA/NARA/archive.org, băng tiếng gốc, giấy phép từng file, số phút dùng được; tải sẵn bản xem nhanh; đánh dấu băng ghi âm lúc tổ bay tử nạn | Neon Low, Codex | Opus xem cùng bước 2b | `footage.yaml`, `oton.yaml`, bằng chứng giấy phép | Đủ khoảng 75% tư liệu thật cho nhóm độ dài; không nguồn chưa rõ bản quyền |
+| 2a | Kiểm kê tư liệu: video NASA/NARA/archive.org, băng tiếng gốc, giấy phép từng file, số phút dùng được; tải sẵn bản xem nhanh; đánh dấu băng ghi âm lúc tổ bay tử nạn | Neon Low, máy / 9router (`cx/gpt-6.2-sol`) | Opus xem cùng bước 2b | `footage.yaml`, `oton.yaml`, bằng chứng giấy phép | Đủ khoảng 75% tư liệu thật cho nhóm độ dài; không nguồn chưa rõ bản quyền |
 | 2b | Đóng gói giai đoạn 1 (`dong-goi`): góc, tiêu đề (`dat-tieu-de`), ý thumbnail (`tao-thumbnail`), phiếu lời hứa | Opus; Sonnet chạy vidIQ | Neon Med | phiếu lời hứa | `check_title.py`, `vidiq_score_title` |
 | 3a | Nghiên cứu số liệu thô, nguồn chính thức | Carbon Med | — | `raw.md` | — |
 | 3b | Brief (thang câu hỏi, kiểu cấu trúc, nhóm độ dài, điều mới, góc DACH) và `facts.md` | Opus | Neon Med chấm cả hai; Opus xử lý dòng nghi | `brief.md`, `facts.md` | Mọi dòng có mã nguồn |
@@ -186,7 +186,7 @@ Mọi lệnh chạy từ gốc repo: `.venv/bin/python core/scripts/<script>.py`
 
 **Cách gọi model đã kiểm** (2026-12-04/05):
 - **Gemini**: `agy --model <model> --settings '{"permissions":{"allow":["command(ffprobe *)"]}}' -p "<lời nhắc>"`, chạy trong thư mục cách ly có sẵn file media. File chữ đưa thẳng vào lời nhắc. Cờ bỏ qua quyền bị chặn, không dùng.
-- **GPT 6.2 sol**: `codex exec -m gpt-6.2-sol -s read-only -i <ảnh>… --output-schema … -o … "<lời nhắc>"`. Đặt ảnh trước, lời nhắc cuối cùng.
+- **GPT 6.2 sol (soi hình, bảng phủ, danh mục cảnh, logo, hình mở, kiểm chéo facts)**: gọi qua **9router** (`/v1/chat/completions`, `core/scripts/gpt_review.py`), model ID đọc từ `core/config.yaml` (`models.gpt_review`: `cx/gpt-6.2-sol`), đọc key từ `NINEROUTER_API_KEY` hoặc `~/.9router/db/data.sqlite`, gửi ảnh base64 (`image_url`) trước lời nhắc, kèm `reasoning_effort`, system prompt JSON schema và `response_format` (`json_schema` strict). Không gọi Codex CLI trực tiếp.
 - **Ảnh AI**: 9router `cx/gpt-image-2.6-sunburst`, ảnh tham chiếu gửi trong trường `images`.
 - **Giọng**: lệnh `tts` của `platform/tts`. Whisper: venv căn chữ của `platform/tts`.
 
@@ -284,8 +284,8 @@ Căn cứ: `research/pipeline-v4-proposal.md` (rà soát E001-E005; mục tiêu 
 Căn cứ: `research/model-roles-v5.md` (Fable 5.2 vòng 3 ĐẠT 84/100; mục 11 là phần Sếp chốt, thắng chỗ lệch). Máy/dữ liệu: `core/config.yaml roles_v5`. **E004, E005 giữ cách cũ tới khi xong**; E006 trở đi theo mục này. Không đổi luật nội dung nào đã chốt: sàn tư liệu thật 75%, luật sa bàn/9router, người làm không tự chấm, Neon High chỉ chấm, Opus viết toàn bộ kịch bản. Mục 2 (bảng phân vai bản 4) và v4 V3 (Sonnet chạy vòng máy tầng C) được thay như dưới đây từ E006.
 1. **Opus 5.5 quyết nội dung và hình**: lọc đề, đóng gói gđ1, brief, **kịch bản toàn bộ**, bảng phủ + ý đồ hình, **chọn hình từng cảnh bằng khung thật**, code minh họa, thumbnail + metadata, chốt cuối, ngoại lệ. Effort: **High** ở chọn hình, viết, chốt; **Medium** ở lọc đề, đóng gói, thumbnail + metadata. Một phiên một việc, gói đầu vào gọn.
 2. **Điều phối tập**: **Gemini 4 Neon Medium** (mặc định) **hoặc Sonnet 5.5 Medium**. Sonnet khi Gemini hết hạn mức hoặc hỏng 2 lần cùng một việc, hoặc bước cần vidIQ. Điều phối không quyết nội dung, không ghi ngoại lệ, không chốt; khác model với người chấm của bước nó chạy máy.
-3. **Người chạy máy** (việc cơ học, danh sách đóng ở `research/model-roles-v5.md` 4.4): Neon Medium → Codex `gpt-6.2-sol` (Medium) → Sonnet 5.5 Medium; bước GPT soi bỏ Codex; thumbnail: Neon Low → Sonnet. Luôn khác model với người chấm của bước; hỏng 2 lần cùng việc thì lui người kế (ghi `log.md`). Mọi việc đổi chữ kịch bản, nguồn, nghĩa cảnh về Opus.
-4. **Chấm** (không đổi): Neon High chỉ chấm 4 cổng tiếng Đức + so kênh mẫu; Neon Medium chấm dữ kiện/lời hứa/gói; Carbon Medium chấm thumbnail; GPT 6.2 sol soi mọi hình (Medium, như `gpt_review.py`); vidIQ do Sonnet 5.5 Medium kéo.
+3. **Người chạy máy** (việc cơ học, danh sách đóng ở `research/model-roles-v5.md` 4.4): Neon Medium → 9router `cx/gpt-6.2-sol` (Medium) → Sonnet 5.5 Medium; bước GPT soi bỏ `cx/gpt-6.2-sol`; thumbnail: Neon Low → Sonnet. Luôn khác model với người chấm của bước; hỏng 2 lần cùng việc thì lui người kế (ghi `log.md`). Mọi việc đổi chữ kịch bản, nguồn, nghĩa cảnh về Opus.
+4. **Chấm** (không đổi): Neon High chỉ chấm 4 cổng tiếng Đức + so kênh mẫu; Neon Medium chấm dữ kiện/lời hứa/gói; Carbon Medium chấm thumbnail; GPT 6.2 sol (qua 9router `cx/gpt-6.2-sol`) soi mọi hình (Medium, như `gpt_review.py`); vidIQ do Sonnet 5.5 Medium kéo.
 5. **Gemini theo tên model**: Neon High chỉ chấm; Neon Medium chạy máy, chấm dữ kiện/lời hứa/gói, tóm `script.vi.md`, quét sóng, số liệu sau đăng, điều phối; Neon Low tìm tư liệu + chạy máy thumbnail; Carbon Medium nghiên cứu + chấm thumbnail.
 6. **Vai tạo ảnh AI**: 9router `cx/gpt-image-2.6-sunburst`. Chỉ ở chỗ luật đã cho ảnh 9router (minh họa/sa bàn; thứ tự ảnh thật cắt nền → 3D NASA → 9router; nền luôn 9router; chủ thể là tàu/thiết bị thật có tên chỉ khi không có ảnh thật/3D NASA, kèm ảnh/bản vẽ ref trong prompt + soi "đúng chi tiết" ĐẠT (2026-12-07); **không tính** vào sàn tư liệu thật 75%). Chuỗi: Opus viết ý đồ + prompt → người chạy máy gọi `gen_images.py` → GPT soi `gpt_review.py asset`.
 Bảng đầy đủ hạng mục → model → mức: `research/model-roles-v5.md` mục 11.3.
@@ -301,7 +301,7 @@ Bảng đầy đủ hạng mục → model → mức: `research/model-roles-v5.m
    - Sổ tay đạo diễn: `docs/craft-playbook.md` phụ lục H (tầng sổ tay, không thêm luật).
 8. **Quyền người chạy máy** (mục 10 điểm 5 của `research/model-roles-v5.md`; 2026-12-07): `core/runner_perms.yaml` liệt kê theo bước các lệnh `core/scripts` cần, cộng đọc chung (git status/diff/log/show, ls, cat, grep, ffprobe; ffmpeg và `python -c` ở bước có media). Không có lệnh ghi ngoại lệ, gỡ cờ, chốt (`status.py override/resume/signoff/upgrade-core`), không `git commit/push`. `runner.py`:
    - `runner.py settings <bước> --for agy|claude`: JSON cho `agy --settings` (Gemini worker; chạy thử 2026-12-07: lệnh trong danh sách chạy, `git commit` bị chặn) hoặc `permissions` cho Sonnet.
-   - `runner.py codex <bước>`: cờ `codex exec` khi phải lui: `-s workspace-write`, mạng bật (`sandbox_workspace_write.network_access=true`), `--add-dir <thư mục .git chung>` để commit trên nhánh tập (chạy thử: commit + tải mạng được).
+   - `runner.py codex <bước>`: cờ `codex exec` khi phải lui (trỏ provider sang 9router `cx/gpt-6.2-sol`): `-s workspace-write`, mạng bật (`sandbox_workspace_write.network_access=true`), `--add-dir <thư mục .git chung>` để commit trên nhánh tập (chạy thử: commit + tải mạng được).
    - `runner.py cmd <bước> --ep <mã> [--skip n] -- "<việc>"`: lệnh đầy đủ cho người chạy máy thứ n của bước (`roles.runner`).
    - Lệnh bị chặn làm agy dừng không ra kết quả: tính là một lần hỏng (4.4), không thử vòng; hỏng 2 lần cùng việc thì `--skip 1`. `doctor.py` kiểm danh sách (`runner.check`).
 9. **Mở E006 khi Sếp duyệt đề và tiêu đề** (MrBeast/Codex, vì cần ghi .git): `git fetch origin && git worktree add -b ep/E006-<slug> <thư mục làn> origin/main`; trong làn đó: `.venv/bin/python core/scripts/new_episode.py --code E006 --slug <slug> --topic "<đề>" --length-group <15-20|22-26|27-30> --skin <bộ áo kênh đích> --title-approved "<tiêu đề Đức đã duyệt>" --title-by "Sếp, <ngày>, <phiếu>"`. Máy ghi `phan_vai: v5`, `dieu_phoi`, `core_ver`; cấp mã nhìn cả worktree và nhánh `ep/` (trước 2026-12-07 chỉ nhìn main + kho, cấp trùng E004). Rồi skill `san-xuat-tap` bảng v5 từ bước 2a.

@@ -7,7 +7,7 @@ description: Bước 6d của Raumzeugen - đưa tập đã được Opus chốt
 
 ## Phân vai v5 (từ E006; E004, E005 giữ cách cũ bên dưới)
 Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` mục 12; máy: `roles.py`, `runner.py`, `core/runner_perms.yaml`. Người chạy máy chỉ làm việc cơ học (danh sách 4.4), lệnh lấy từ `runner.py cmd <bước> --ep <mã>`; hỏng 2 lần cùng việc thì `--skip 1` (người kế), ghi `log.md`. Mọi việc đổi chữ kịch bản, nguồn, nghĩa cảnh, ngoại lệ về Opus. Phiên Opus nhận đúng một gói `pack.py <mã> --session <phiên>` (≤ 60k token), không tự mở `edl.json` cả tập, `gates.jsonl`, `log.md`, phiếu nguyên file.
-- Người chạy máy `giao_kho`: Neon Medium → Codex `gpt-6.2-sol` Medium → Sonnet 5.5 Medium (`runner.py cmd giao_kho --ep <mã>`). Commit/push sổ kho: người có quyền ghi `.git` (Codex khi lui, hoặc MrBeast).
+- Người chạy máy `giao_kho`: Neon Medium → 9router `cx/gpt-6.2-sol` Medium → Sonnet 5.5 Medium (`runner.py cmd giao_kho --ep <mã>`). Commit/push sổ kho: người có quyền ghi `.git` (9router `cx/gpt-6.2-sol` khi lui, hoặc MrBeast).
 
 0. **Bản dịch tiếng Việt** (Sếp chốt 2026-12-07, mọi tập), làm sau `signoff`:
    - `ban_dich.py <mã>`: máy lập `goi-dang/ban-dich-vi.md` đủ chữ tiếng Đức của tập, dòng `VI:` để trống.

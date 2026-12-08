@@ -219,8 +219,8 @@ models:
   gemini_med: gemini-4-neon-medium
   gemini_low: gemini-4-neon-low
   carbon: gemini-4-carbon-medium
-  gpt_review: gpt-6.2-sol
-  gpt_low: gpt-6.2-sol           # chạy với model_reasoning_effort=low khi giao kho
+  gpt_review: cx/gpt-6.2-sol     # gọi qua 9router (/v1/chat/completions)
+  gpt_low: cx/gpt-6.2-sol        # 9router, chạy với reasoning_effort=low khi giao kho
   image: cx/gpt-image-2.6-sunburst   # vai TẠO ẢNH AI (Sếp chốt 2026-12-07): 9router, gpt-image-2.6 sunburst; chỉ ở chỗ luật cho ảnh 9router (docs/pipeline.md mục 12)
   claude_opus: claude-opus-5-5
   claude_sonnet: claude-sonnet-5-5
@@ -232,8 +232,8 @@ roles_v5:        # phân vai model v5 (Sếp chốt 2026-12-07; research/model-r
     default: {model: gemini-4-neon-medium, effort: medium}
     fallback: {model: claude-sonnet-5-5, effort: medium}   # khi Gemini hết hạn mức / hỏng 2 lần cùng việc / bước cần vidIQ
   machine_runner:        # người chạy máy; luôn khác model với người chấm của bước
-    chain: [gemini-4-neon-medium, gpt-6.2-sol, claude-sonnet-5-5]
-    codex: {model: gpt-6.2-sol, effort: medium}
+    chain: [gemini-4-neon-medium, cx/gpt-6.2-sol, claude-sonnet-5-5]
+    codex: {model: cx/gpt-6.2-sol, effort: medium}
     thumbnail_chain: [gemini-4-neon-low, claude-sonnet-5-5]
   efforts:
     opus: {high: [chon_hinh, viet_kich_ban, ke_hoach_canh, chot], medium: [loc_de, dong_goi_gd1, thumbnail_metadata]}
@@ -247,14 +247,14 @@ roles_v5:        # phân vai model v5 (Sếp chốt 2026-12-07; research/model-r
   # tự chấm", model-roles-v5 mục 4.2, 11.1). roles.py runner/orchestrator đọc bảng này; doctor.py báo bước nào không còn ai chạy máy.
   steps:
     tu_lieu: {graders: [claude-opus-5-5]}                       # 2a
-    brief: {graders: [gemini-4-neon-medium, gpt-6.2-sol]}        # 3b fact-check Neon Medium + GPT kiểm chéo
+    brief: {graders: [gemini-4-neon-medium, cx/gpt-6.2-sol]}     # 3b fact-check Neon Medium + GPT kiểm chéo
     dong_goi: {graders: [gemini-4-neon-medium]}                  # 2b qc-promise
     script_vi: {graders: []}                                     # 3c+ tài liệu cho Sếp, không chấm
-    kich_ban: {graders: [gemini-4-neon-high, gpt-6.2-sol]}       # 3c-3d máy quanh kịch bản (lint, bảng phủ, gửi chấm); Opus viết
+    kich_ban: {graders: [gemini-4-neon-high, cx/gpt-6.2-sol]}    # 3c-3d máy quanh kịch bản (lint, bảng phủ, gửi chấm); Opus viết
     giong: {graders: [gemini-4-neon-high]}                       # 4a
-    dung: {graders: [gpt-6.2-sol, gemini-4-neon-high]}           # 4b-4e: bỏ Codex vì GPT soi
-    tao_anh: {graders: [gpt-6.2-sol]}                            # 9router: người gọi không là Codex
-    thumbnail: {graders: [gemini-4-carbon-medium, gpt-6.2-sol, gemini-4-neon-medium], chain: thumbnail_chain}
+    dung: {graders: [cx/gpt-6.2-sol, gemini-4-neon-high]}        # 4b-4e: bỏ GPT (9router) vì GPT soi
+    tao_anh: {graders: [cx/gpt-6.2-sol]}                         # 9router: người gọi không là GPT soi
+    thumbnail: {graders: [gemini-4-carbon-medium, cx/gpt-6.2-sol, gemini-4-neon-medium], chain: thumbnail_chain}
     metadata: {graders: [gemini-4-neon-medium]}                  # qc-package
     ban_cuoi: {graders: [gemini-4-neon-high]}                    # 6a-b
     giao_kho: {graders: []}                                      # 6d
@@ -350,7 +350,7 @@ cost_unit:   # giá đơn vị để status.py metrics quy ra tiền (USD). MrBe
   # Tra ngày 2026-12-06. "ước tính" = không có giá chính xác cho cách kênh gọi dịch vụ (qua gói thuê bao hoặc trạm trung gian).
   tts_usd_per_1k_chars: 0.10    # ước tính: ElevenLabs API, eleven_multilingual_v2, $0.08-0.10/1k ký tự (elevenlabs.io/pricing/api; các bản tổng hợp tháng 9-11/2026 lệch nhau); kênh gọi qua platform/tts nên giá thật có thể khác
   gemini_usd_per_call: 0.30     # ước tính: agy chạy theo gói thuê bao (giá biên gần 0); quy đổi theo giá API tương đương cho một lượt xem/nghe 5-6 phút video
-  gpt_usd_per_record: 0.05      # ước tính: codex chạy theo gói thuê bao; quy đổi theo giá API tương đương cho một trang ảnh ghép
+  gpt_usd_per_record: 0.05      # ước tính: gọi qua 9router; quy đổi theo giá API tương đương cho một trang ảnh ghép
   image_usd: 0.10               # ước tính: 9router, model ảnh gpt-image; giá API công khai khoảng $0.04-0.17/ảnh tùy cỡ và chất lượng
   vidiq_usd_per_call: 0.10      # ước tính: vidIQ Max $49/tháng (vidiq.com/pricing); hạn mức credit mỗi gói không công bố rõ, chia theo số lượt chấm dự kiến
 

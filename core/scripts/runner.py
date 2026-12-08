@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shlex
 import subprocess
 import sys
@@ -54,7 +55,11 @@ def git_common() -> str:
 def codex_args(step: str) -> list[str]:
     mr = (rz.CFG.get('roles_v5') or {}).get('machine_runner') or {}
     cx = mr.get('codex') or {}
-    return ['codex', 'exec', '-m', cx.get('model', rz.CFG['models']['gpt_review']), '-c', f"model_reasoning_effort={cx.get('effort', 'medium')}",
+    base = os.environ.get('NINEROUTER_BASE_URL', 'http://localhost:20128/v1').rstrip('/')
+    return ['codex', 'exec', '-m', cx.get('model', rz.CFG['models']['gpt_review']),
+            '-c', 'model_provider=ninerouter', '-c', 'model_providers.ninerouter.name=9router',
+            '-c', f'model_providers.ninerouter.base_url={base}', '-c', 'model_providers.ninerouter.env_key=NINEROUTER_API_KEY',
+            '-c', f"model_reasoning_effort={cx.get('effort', 'medium')}",
             '-s', 'workspace-write', '-c', 'sandbox_workspace_write.network_access=true', '--add-dir', git_common(),
             '--skip-git-repo-check', '-C', str(rz.ROOT)]
 

@@ -11,23 +11,23 @@ Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` m�
 |---|---|---|---|---|
 | Điều phối | **Neon Medium** mặc định; **Sonnet 5.5 Medium** khi Gemini hết hạn mức/hỏng 2 lần cùng việc, bước cần vidIQ, hoặc Neon Medium là người chấm của bước (2b, 3b, metadata) | — | — | `roles.py orchestrator <bước> [--vidiq]` |
 | 1 quét sóng | Neon Medium quét; Sonnet Medium kéo vidIQ | Sếp qua MrBeast | `loc-de` (Medium): lọc, xếp hạng | `gemini_run.py --role topic-scout`; `pack.py --session loc-de --add <phiếu sóng> --add <bảng vidIQ>` |
-| 1→2 mở tập | MrBeast/Codex tạo nhánh `ep/E00x-slug` từ origin/main (ghi .git) | — | — | `new_episode.py --code E00x --slug … --topic … --length-group … --title-approved "…" --title-by "…" --skin …` (ghi `phan_vai: v5`) |
-| 2a tư liệu | Neon Low tìm; người chạy máy `tu_lieu`: Neon Medium → Codex → Sonnet | Opus xem kèm 2b | — | `runner.py cmd tu_lieu`; `footage.py`, `shots.py` |
-| 2b đóng gói gđ1 | người chạy máy `dong_goi`: Codex → Sonnet (Neon Medium chấm) | Neon Medium `qc-promise` | `dong-goi` (Medium): góc, tiêu đề trình (`dat-tieu-de`) | `pack.py --session dong-goi` |
+| 1→2 mở tập | MrBeast / 9router `cx/gpt-6.2-sol` tạo nhánh `ep/E00x-slug` từ origin/main (ghi .git) | — | — | `new_episode.py --code E00x --slug … --topic … --length-group … --title-approved "…" --title-by "…" --skin …` (ghi `phan_vai: v5`) |
+| 2a tư liệu | Neon Low tìm; người chạy máy `tu_lieu`: Neon Medium → 9router `cx/gpt-6.2-sol` → Sonnet | Opus xem kèm 2b | — | `runner.py cmd tu_lieu`; `footage.py`, `shots.py` |
+| 2b đóng gói gđ1 | người chạy máy `dong_goi`: 9router `cx/gpt-6.2-sol` → Sonnet (Neon Medium chấm) | Neon Medium `qc-promise` | `dong-goi` (Medium): góc, tiêu đề trình (`dat-tieu-de`) | `pack.py --session dong-goi` |
 | 3a số liệu thô | Carbon Medium | — | — | `gemini_run.py --role research` |
 | 3b brief + facts | người chạy máy `brief`: Sonnet | Neon Medium `fact-check` + GPT `facts_xcheck.py` (một lượt) | `brief` (High): xử lý `qa/facts_nghi.md` | `facts_xcheck.py`; `pack.py --session brief` |
 | 3c kịch bản | **Opus High toàn bộ** | máy A.9; Neon High `qc-script` (≤ 3 vòng) | `viet-kich-ban`, `sua-kich-ban` (High) | `script_check.py`; `pack.py --session viet-kich-ban` |
 | 3c+ script.vi | Neon Medium `script-vi` (không chặn) | — | — | `gemini_run.py --role script-vi` |
 | 3d bảng phủ, hình mở, ý đồ | máy + cảnh báo nguồn tập trung → người chạy máy + Neon Low tìm thêm | GPT `coverage --review`, `hook` | `bang-phu` (High): `coverage.md`, `hook.yaml`, `y_do.md` (mục `## chNN`) | `coverage.py`; `pack.py --session bang-phu` |
-| 4a giọng | người chạy máy `giong`: Neon Medium → Codex → Sonnet | Neon High | chỉ khi phải đổi chữ kịch bản | `runner.py cmd giong` |
+| 4a giọng | người chạy máy `giong`: Neon Medium → 9router `cx/gpt-6.2-sol` → Sonnet | Neon High | chỉ khi phải đổi chữ kịch bản | `runner.py cmd giong` |
 | 4b kế hoạch cảnh | người chạy máy `dung`: Neon Medium → Sonnet; dựng tờ ứng viên, ghép `edl.json`, lint | máy (lớp chặn 1) | `ke-hoach-chuong` (High), **một phiên mỗi chương** | `candidates.py --chapter chNN`; `pack.py --session ke-hoach-chuong --chapter chNN` |
 | 4b+ minh họa, ảnh AI | Opus code + prompt; người chạy máy `tao_anh` gọi 9router `gpt-image-2.6 sunburst` | GPT | `minh-hoa` (High) | `gen_images.py --runner <model>`; `gpt_review.py asset` |
 | 4c-4d ảnh ghép, sửa | máy; người chạy máy sửa cơ học; lỗi nội dung → tờ thay thế | GPT (lớp chặn 2) | `sua-noi-dung` (High), theo lô | `candidates.py --replace-review`; `pack.py --session sua-noi-dung --chapter chNN` |
 | 4e render, chương | người chạy máy `dung` | Neon High (lớp chặn 3) | lỗi nội dung theo lô, một phiên/chương | `render.py`, `frame_check.py`, `gemini_run.py --role qc-chapter` |
-| 5 thumbnail + metadata | người chạy máy `thumbnail`: Neon Low → Sonnet; metadata: Codex → Sonnet | vidIQ (Sonnet), GPT, Carbon; Neon Medium `qc-package` | `thumbnail` (Medium): 2 hướng, metadata | `pack.py --session thumbnail` |
-| 6a-b bản cuối | người chạy máy `ban_cuoi`: Neon Medium → Codex → Sonnet | Neon High `qc-final`, `vs-reference` | — | `render.py --final` |
+| 5 thumbnail + metadata | người chạy máy `thumbnail`: Neon Low → Sonnet; metadata: 9router `cx/gpt-6.2-sol` → Sonnet | vidIQ (Sonnet), GPT, Carbon; Neon Medium `qc-package` | `thumbnail` (Medium): 2 hướng, metadata | `pack.py --session thumbnail` |
+| 6a-b bản cuối | người chạy máy `ban_cuoi`: Neon Medium → 9router `cx/gpt-6.2-sol` → Sonnet | Neon High `qc-final`, `vs-reference` | — | `render.py --final` |
 | 6c chốt | — | — | `chot` (High): Điều 9, signoff | `pack.py --session chot` |
-| 6d giao kho | người chạy máy `giao_kho`: Neon Medium → Codex → Sonnet | — | Opus Medium: bản dịch tiếng Việt | `ban_dich.py` (+ `--check`), `deliver.py` |
+| 6d giao kho | người chạy máy `giao_kho`: Neon Medium → 9router `cx/gpt-6.2-sol` → Sonnet | — | Opus Medium: bản dịch tiếng Việt | `ban_dich.py` (+ `--check`), `deliver.py` |
 | 7 sau đăng | Neon Medium phân tích; Sonnet vidIQ | Sếp | — | `gemini_run.py --role analyst` |
 Mỗi phiên Opus ghi `log.md` một dòng (phiên, lượt); `pack.py` tự ghi ước token gói. Đo theo bước (`status.py metrics`, `model-roles-v5.md` mục 7).
 
@@ -60,7 +60,7 @@ Luật: hiến pháp `docs/channel-dna.md` → luật chuyên đề → sổ tay
 |---|---|---|---|---|
 | 1 | Quét sóng, xếp hạng 3-5 đề → **Sếp duyệt chủ đề** (qua MrBeast), MrBeast chốt kênh đích | `quet-song` | Neon Med quét, Sonnet kéo vidIQ, Opus lọc | Sếp (qua MrBeast) |
 | 1→2 | Mở tập: `new_episode.py --slug … --topic … --length-group … --skin <bộ áo của kênh đích> --phieu <phiếu đề> --de <số đề>` (đề ước tư liệu thật < 75%: ghi sàn Sếp duyệt cùng đề, thiếu thì không mở) | | máy | |
-| 2a | Kiểm kê, tải tư liệu, giấy phép | `tu-lieu` | Neon Low, Codex/máy | Opus xem |
+| 2a | Kiểm kê, tải tư liệu, giấy phép | `tu-lieu` | Neon Low, máy / 9router (`cx/gpt-6.2-sol`) | Opus xem |
 | 2b | Phiếu lời hứa (góc, tiêu đề dự kiến, ý thumbnail); tiêu đề làm theo `dat-tieu-de`, **chờ Sếp duyệt qua MrBeast** trước khi chốt | `dong-goi` gđ 1 + `dat-tieu-de` + `tao-thumbnail` (ý) | Opus; Neon Med chấm | `promise` |
 | 3 | Số liệu thô, brief, `facts.md`, kịch bản Đức + bản lược Việt | `viet-kich-ban` | Carbon Med, Opus; Neon High chấm | `facts`, `script-machine`, `coverage-machine`, `coverage` (bảng phủ tư liệu, từ E003), `script` (≤ 3 lượt chấm) |
 | 4a | Giọng Konrad, máy so Whisper, Neon High nghe | `giong` | máy, Neon High | `lexicon` (thử tên, từ E003), `voice-machine`, `voice` (≤ 2 lượt chấm) |
@@ -71,7 +71,7 @@ Luật: hiến pháp `docs/channel-dna.md` → luật chuyên đề → sổ tay
 | 7 | Sếp đăng; số liệu ngày 7, 28; bài học | `dang-tai` | Sếp, Sonnet (vidIQ), Neon Med | |
 
 ## Luật điều phối
-- **Phân vai v5 (Sếp chốt 2026-12-07, từ E006; E004, E005 theo cách cũ)**: điều phối tập là **Gemini 4 Neon Medium** (mặc định) **hoặc Sonnet 5.5 Medium** (Gemini hết hạn mức hoặc hỏng 2 lần cùng một việc, hoặc bước cần vidIQ). Không quyết nội dung, không ghi ngoại lệ, không chốt; khác model với người chấm của bước mình chạy máy. Người chạy máy: Neon Medium → Codex `gpt-6.2-sol` Medium → Sonnet 5.5 Medium (thumbnail: Neon Low → Sonnet). Bảng đầy đủ: `docs/pipeline.md` mục 12, `core/config.yaml roles_v5`.
+- **Phân vai v5 (Sếp chốt 2026-12-07, từ E006; E004, E005 theo cách cũ)**: điều phối tập là **Gemini 4 Neon Medium** (mặc định) **hoặc Sonnet 5.5 Medium** (Gemini hết hạn mức hoặc hỏng 2 lần cùng một việc, hoặc bước cần vidIQ). Không quyết nội dung, không ghi ngoại lệ, không chốt; khác model với người chấm của bước mình chạy máy. Người chạy máy: Neon Medium → 9router `cx/gpt-6.2-sol` Medium → Sonnet 5.5 Medium (thumbnail: Neon Low → Sonnet). Bảng đầy đủ: `docs/pipeline.md` mục 12, `core/config.yaml roles_v5`.
 - **Người làm không tự chấm.** Mọi lượt chấm là phiên mới qua `gemini_run.py` hoặc `gpt_review.py`, ghi kết quả có mã băm vào `qa/gates.jsonl`. Không sửa tay sổ cổng.
 - **Ngoại lệ chỉ Opus ghi**, kèm lý do cụ thể: `status.py override <mã> --gate … --reason …`. Ảnh nghi bị chấm nhầm thì ghi vào `qa/asset_override.md`, có h0 của cảnh.
 - **Trần vòng** (config.yaml `caps`, đếm theo lượt chấm; ảnh ghép đếm theo từng cảnh): quá trần thì máy tự đặt `can_sep: true` và mọi script dừng.

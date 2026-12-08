@@ -1,4 +1,4 @@
-"""Tải tư liệu và khai vào footage.yaml (bước 2a; Neon Low tìm nguồn, Codex/máy tải).
+"""Tải tư liệu và khai vào footage.yaml (bước 2a; Neon Low tìm nguồn, máy / 9router GPT tải).
 
   .venv/bin/python core/scripts/footage.py add E001 --id F03 --url <link> --license "Public Domain (NASA)" \
       --credit NASA --archive "NASA JSC / archive.org" --year 1970 --title "Apollo 13 Splashdown" [--kind video|image|doc|audio]

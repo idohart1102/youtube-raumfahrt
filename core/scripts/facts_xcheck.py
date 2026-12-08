@@ -9,7 +9,7 @@ con số, đơn vị, ngày giờ (múi giờ), tên, lời trích có khớp nh
 đơn vị sai, làm tròn sai, ngày lệch múi giờ, lời trích bị dịch/rút mà để trong ngoặc kép như nguyên văn.
 Ghi qa/facts_xcheck.md (kết quả GPT) và qa/facts_nghi.md (danh sách nghi GỘP: dòng NGHI/SAI của phiếu fact-check Neon Medium mới
 nhất + dòng NGHI của GPT, theo mã dòng facts). Opus đọc facts_nghi.md trong phiên brief (pack.py --session brief) và xử lý từng dòng.
-Lỗi Codex sau 2 lần: thoát mã 2, báo điều phối (không dùng Claude thay).
+Lỗi 9router sau 2 lần: thoát mã 2, báo điều phối (không dùng Claude thay).
 """
 from __future__ import annotations
 
@@ -77,7 +77,7 @@ def gpt_pass(ep):
     try:
         r = gpt_review.codex(prompt, [], SCHEMA)
     except RuntimeError as e:
-        raise SystemExit(f'LỖI GPT 6.2 sol: {e}. Thử lại sau; không dùng Claude thay; báo điều phối.') from None
+        raise SystemExit(f'LỖI GPT 6.2 sol (9router): {e}. Thử lại sau; không dùng Claude thay; báo điều phối.') from None
     gpt_review.jlog(ep, {'mode': 'facts-xcheck', 'n': len(r.get('rows', []))})
     known = facts_rows(ep)
     rows = [x for x in r.get('rows', []) if x.get('id') in known]

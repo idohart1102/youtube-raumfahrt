@@ -7,7 +7,7 @@ description: Bước 2a của Raumzeugen - kiểm kê, tải và khai giấy ph�
 
 ## Phân vai v5 (từ E006; E004, E005 giữ cách cũ bên dưới)
 Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` mục 12; máy: `roles.py`, `runner.py`, `core/runner_perms.yaml`. Người chạy máy chỉ làm việc cơ học (danh sách 4.4), lệnh lấy từ `runner.py cmd <bước> --ep <mã>`; hỏng 2 lần cùng việc thì `--skip 1` (người kế), ghi `log.md`. Mọi việc đổi chữ kịch bản, nguồn, nghĩa cảnh, ngoại lệ về Opus. Phiên Opus nhận đúng một gói `pack.py <mã> --session <phiên>` (≤ 60k token), không tự mở `edl.json` cả tập, `gates.jsonl`, `log.md`, phiếu nguyên file.
-- Tìm: Neon Low (`footage-scout`). Tải, khai `footage.py`, dò cảnh `shots.py`, nén nguồn: người chạy máy bước `tu_lieu` (Neon Medium → Codex `gpt-6.2-sol` Medium → Sonnet 5.5 Medium; `runner.py cmd tu_lieu --ep <mã>`). Codex khi lui có mạng và được ghi `.git` (`runner.py codex tu_lieu`).
+- Tìm: Neon Low (`footage-scout`). Tải, khai `footage.py`, dò cảnh `shots.py`, nén nguồn: người chạy máy bước `tu_lieu` (Neon Medium → 9router `cx/gpt-6.2-sol` Medium → Sonnet 5.5 Medium; `runner.py cmd tu_lieu --ep <mã>`). `runner.py codex tu_lieu` khi lui trỏ provider sang 9router, có mạng và được ghi `.git`.
 - Chấm: Opus xem bảng tổng cùng phiên đóng gói gđ1 (gói `dong-goi` có `footage.yaml` tóm tắt). Người chạy máy không quyết nguồn nào dùng.
 - Sau bảng phủ (3d): `coverage.py` báo nguồn tập trung (một nguồn > 40% thời lượng dự kiến của chương) thì người chạy máy + Neon Low tìm thêm nguồn trước kế hoạch cảnh.
 
@@ -16,7 +16,7 @@ Luật: hiến pháp Điều 3 mục 2, 3, 5; `docs/footage-sources.md`; sổ ta
 1. **Tìm (Gemini 4 Neon Low)**: `gemini_run.py --role footage-scout <mã>`.
    - Ra bảng nguồn: link tải, giấy phép kèm bằng chứng, năm quay, số phút dùng được, cờ băng tử nạn.
 0. Nhóm độ dài lấy từ phiếu đề xuất, ghi lúc mở tập (`new_episode.py --length-group 22-26`); dùng để xét đủ khoảng 75% tư liệu thật.
-2. **Tải (máy hoặc Codex)**: mỗi nguồn một lệnh `footage.py add <mã> --id F01 --url … --license … --credit … --archive … --year … --title … [--kind] [--death-audio]` (`--credit`, `--archive` bắt buộc: dùng cho dòng nguồn trong mô tả video và hồ sơ nội bộ; không có màn hình nguồn hay chữ credit trên hình, luật cứng 14).
+2. **Tải (máy hoặc 9router `cx/gpt-6.2-sol`)**: mỗi nguồn một lệnh `footage.py add <mã> --id F01 --url … --license … --credit … --archive … --year … --title … [--kind] [--death-audio]` (`--credit`, `--archive` bắt buộc: dùng cho dòng nguồn trong mô tả video và hồ sơ nội bộ; không có màn hình nguồn hay chữ credit trên hình, luật cứng 14).
    - Không có giấy phép rõ thì script từ chối.
    - NARA thì đọc ô "Use Restriction" của từng hồ sơ.
    - Ghi `crop_at` (giây có cảnh sáng) cho phim 4:3 vào `footage.yaml`.
