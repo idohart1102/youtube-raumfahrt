@@ -1,0 +1,102 @@
+### 1. ĐIỂM: 8,0/10
+
+Bản sửa 2 có bước nhảy chất lượng rõ so với vòng 2 (7,0/10) và **đã đạt ngưỡng dùng được làm tài liệu tham khảo ra quyết định** sau một lượt dọn lỗi kỹ thuật ngắn.
+
+- **Đánh giá việc sửa vòng 1 & vòng 2**: Hầu hết lỗi trọng yếu ở cả hai vòng đã được xử lý thực chất — đã tính lại tỷ lệ điều kiện trên đúng mẫu số ảnh có chữ và rút phán quyết "bác chữ nói cái giá"; đã báo cáo đầy đủ Bảng B, C, F và hạ độ tin R5/R8/R9 về Thấp; đã chạy mã hóa mù (trong ràng buộc một người làm), tách R2 thành R2a/R2b và hạ về Thấp-trung bình; đã sửa lỗi thuật toán `ten_rieng_trong_40` trên E003/Gerst/Mondlandung và tách riêng `nhan_tham_hoa`; đã phân tích `breakout`, `view_moi_thang` và sự khác biệt khung chọn mẫu; đã sửa ví dụ E003 (PA A đạt vidIQ 85 + R7 + R2, PA B dùng ảnh toàn thân Hubble) và hoàn thiện logic R13; tuân thủ chặt nguyên tắc không tự đề xuất đổi luật Sếp chốt.
+- **Đánh giá các mục "Không theo" (Mục 9)**: **Cả hai lý do đều hợp lệ.** Ràng buộc không dùng thêm agent/người mã hóa thứ hai là bất khả kháng, tác giả đã xử lý tối đa bằng mã hóa mù một phần kèm ghi rõ giới hạn; việc giữ nguyên nhãn `shock` dòng 10 (thuộc W cũ, ngoài W3) không ảnh hưởng phân tích chính.
+- **Lý do chưa đạt ≥ 8,5/10**: Phát sinh một **lỗi tính BH-FDR làm giảm một nửa `q` của R2a**, một lỗi **lệch số liệu chưa đồng bộ giữa Bảng 2.2 với `thong-ke.md`**, và một lỗi **định nghĩa mâu thuẫn giữa `TD nhãn thảm họa` với `TD từ xung đột`**.
+
+---
+
+### 2. LỖI CÒN LẠI / LỖI MỚI
+
+1. **Lỗi mới (nặng về thống kê): Giữ 5 dòng cảm xúc lần 1 (thiên lệch, không mù) ngay trong bảng tính BH-FDR, làm giảm giả tạo `q` của R2a còn một nửa:**
+   - Vòng 2 đã yêu cầu bỏ các biến lồng/dư thừa khi chạy BH-FDR. Bản mới thêm 2 dòng mã mù (`MU: kỳ thú`, `MU: sốc/nguy hiểm`) nhưng **vẫn giữ nguyên cả 5 dòng cảm xúc không mù cũ** (`tò mò`, `tò mò+bí ẩn`, `tò mò+bí ẩn+kỳ thú`, `sốc`, `sốc+nguy hiểm`) trong cùng lượt hiệu chỉnh BH ở các Bảng A, B, C của `thong-ke.md`.
+   - Do 3 dòng thiên lệch cũ (`p = 0,000; 0,003; 0,009`) chiếm sẵn hạng 1–3, `MU: sốc/nguy hiểm` bị đẩy xuống hạng `j = 4` (Bảng A) và `j = 2` (Bảng C), làm công thức `(m/j)·p` giảm giả tạo `q`:
+     - **Bảng A** (nếu bỏ 5 dòng cũ, còn `m = 24` phép so): `MU: sốc/nguy hiểm` (`p = 0,011`, hạng 1) có **`q = 0,16`**, **không phải `0,08`** như báo cáo ghi; `MU: kỳ thú` (`p = 0,028`) có **`q = 0,16`**, không phải `0,12`.
+     - **Bảng C** (`m = 24`): `MU: sốc/nguy hiểm` (`p = 0,003`, hạng 1) có **`q = 0,07`**, **không phải `0,04`**.
+   - Ngoài ra, `thong-ke.md` vẫn dùng mẫu số tổng (chưa thay bằng mẫu số ảnh có chữ) cho `chu stakes`, `chu lap tieu de`, `số trên thumb` trong bảng tính BH.
+
+2. **Lỗi mới: Số liệu Bảng 2.2 và văn bản chưa đồng bộ với `thong-ke.md`:**
+   - **Bảng 2.2** ghi `Có từ xung đột chung`: **`24% | 52% | p 0,08`** và dòng dưới viết *"vì W3 chỉ có **4** tiêu đề chứa từ xung đột"*. Trong khi **`thong-ke.md` Bảng A** sau khi bỏ `"geheim"` ghi **`2/17 (12%) | 18/42 (43%) | p = 0,033`** (chỉ còn 2 tiêu đề, không phải 4).
+   - Nhiều giá trị `q` trong **Bảng 2.1 và 2.2** cũng còn số cũ chưa khớp `thong-ke.md` Bảng A: `Mặt người` (`0,37` vs `0,35`), `Màu chủ đạo vàng` (`0,13` vs `0,12`), `Một từ IN HOA` (`0,11` vs `0,10`).
+   - **Mục 1.3** ghi *"q chỉ hiệu chỉnh trong từng bảng (**26 phép so**)"*, trong khi Bảng A, B, C của `thong-ke.md` thực tế có **29 dòng** (Bảng D có 27 dòng).
+
+3. **Lỗi mới về định nghĩa biến trong `thong-ke.md`: `TD nhãn thảm họa` nhiều hơn `TD từ xung đột`:**
+   - Trong `thong-ke.md`, `TD nhãn thảm họa` đạt **3/17** (Bảng A), **3/11** (Bảng B) và **1/9** (Bảng C), trong khi `TD từ xung đột` (vốn được gọi là *"từ xung đột chung"* ở Bảng 2.2) chỉ đạt **2/17**, **2/11** và **0/9**.
+   - Nếu "từ xung đột chung" là tập cha của "nhãn thảm họa", số lượng không thể nhỏ hơn tập con. Điều này cho thấy danh sách từ khóa của `vi_tri_xung_dot` đang sót ít nhất một từ nằm trong `nhan_tham_hoa_tieu_de`.
+
+4. **Lỗi nhỏ còn lại trong thuật toán mã hóa (`data.csv`):**
+   - Cột `ten_rieng_trong_40` vẫn bỏ sót `"ISS"` (tên riêng trạm vũ trụ cụ thể, nằm trong 40 ký tự đầu) ở **dòng 1** (`Das unglaubliche Design der ISS`) và **dòng 15** (`ISS - Leben auf der Weltraumstation...`), đều bị ghi `N`.
+   - **Dòng 108 (E001)** vẫn còn lệch nhẹ: `thumb_so_tu = 3` (không tính nhãn nhỏ `"1968 · MONDORBIT"` theo quy ước Mục 1.2) nhưng `co_so = Y` lại tính số `1968` từ chính nhãn nhỏ đó.
+   - Trong `thong-ke.md`, 4 dòng kiểm định tầng đề theo mã mù (`1/5 vs 5/19`, `8/12 vs 4/23` — vốn là cấp video của Bảng E) bị in nhầm dưới tiêu đề `## F. Cấp kênh`.
+
+---
+
+### 3. THIẾU SÓT
+
+1. **Chưa báo cáo độ khớp (kappa) cho nhãn `sốc/nguy hiểm` (R2a):**
+   - Mục 1.2 chỉ báo cáo `kappa = 0,62` cho nhãn `"kỳ thú"` (R2b), nhưng không báo cáo kappa hay tỷ lệ khớp cho nhãn `"sốc/nguy hiểm"` — dù đây mới là tín hiệu được báo cáo đánh giá bền nhất (R2a), và là nhãn tăng độ mạnh sau mã mù (`24% vs 48%` thành `18% vs 55%`).
+
+2. **Tầng `đề không chết chóc` ở Bảng E (n = 12) vẫn chứa toàn bộ 6 video ngoài thể loại của W3:**
+   - So Bảng A (`đề chết chóc` 5/17) với Bảng B (`bỏ ngoài thể loại`, `đề chết chóc` 5/11) suy ra **cả 6 video ngoài thể loại của W3 đều rơi vào tầng `đề không chết chóc` (6/12 = 50%)**.
+   - Nếu trừ tiếp 6 video ngoài thể loại này để xét đúng `đề không chết chóc + đúng thể loại`, mẫu W3 chỉ còn **`n = 6` vs L `23`**: hướng kết quả vẫn giữ tốt (`MU: kỳ thú` **5/6 = 83%** vs `4/23 = 17%`, `p ≈ 0,005`; `MU: sốc/nguy hiểm` **0/6 = 0%** vs `10/23 = 43%`, `p ≈ 0,068`), nhưng cần nêu rõ cỡ mẫu sạch thực tế chỉ là 6 video.
+
+3. **Kiểm tra nhanh sự chênh lệch số kênh ở Bảng F (`14 kênh` vs 13 mức `subs`):**
+   - Danh sách `W3 subs` ở cuối `thong-ke.md` có 4 cặp trùng nhau (`1520`, `15300`, `59400`, `267000`), tức chỉ 13 mức người đăng ký khác nhau trên 17 video, trong khi Bảng F ghi `W3 14 kênh`. Cần kiểm tra xem có đúng 2 kênh khác nhau tình cờ trùng số sub hay do tên kênh bị ghi lệch. Ngoài ra, ở Bảng C (`W3 kênh <100K`, n = 9), chỉ có tối đa 6 kênh độc lập nên kết quả `0/9` của R2a thực chất tương đương `0/6` kênh.
+
+---
+
+### 4. KẾT LUẬN CÓ ĐỨNG KHÔNG
+
+**Tổng thể: ĐỨNG ở mức "khung thực hành có căn cứ và giả thuyết ưu tiên để kiểm chứng thực tế", không bị nói quá bằng chứng.**
+
+- **Cỡ mẫu & cụm kênh**: Đã được nhìn nhận trung thực (W3 n = 17, bỏ ngoài thể loại n = 11, kênh nhỏ n = 9, cấp kênh 14 vs 37). Khi kiểm cấp kênh (Bảng F) và lọc đúng thể loại (Bảng B), không biến mã mù nào đạt `p < 0,05` (`p = 0,056–0,18`).
+- **Thiên lệch kẻ sống sót & gây nhiễu**: Đã được chỉ mặt rõ ràng (tuổi 579 vs 90 ngày, `breakout` 3,4 vs 3,2, khung chọn mẫu W3 lẫn 35% ngoài thể loại còn L 0%). Báo cáo không còn rút kết luận nhân quả từ `Wn` hay W cũ.
+- **Đa kiểm định**: Sau khi sửa lỗi BH-FDR ở Mục 2 điểm 1, **không có biến mã mù nào đạt `q < 0,10` ở Bảng A** (`q = 0,16` cho cả R2a và R2b; chỉ R2a ở Bảng C đạt `q = 0,07` nhưng với 6 kênh độc lập). Tuy vậy, vì báo cáo đã chủ động đặt độ tin tối đa là **Thấp-trung bình** cho R2a/R2b và nhấn mạnh đây chỉ là tương quan, kết luận tổng thể vẫn đứng vững về mặt định hướng — chỉ cần sửa số `q` cho trung thực.
+- **Mã hóa không mù**: Lần mã mù một phần đã phơi bày đúng mức độ phóng đại của lần 1 (`65% vs 10%` hạ về `53% vs 21%`) và giữ được sự nhất quán hướng ở R2a/R2b. Tuy vẫn có rủi ro nhớ ảnh từ lần 1 (đã nêu rõ ở Mục 1.2 và Mục 7), đây là mức tốt nhất có thể trong ràng buộc 1 người mã hóa.
+
+**Đánh giá độ tin từng luật R1–R14:**
+
+| Luật | Báo cáo gán | Đánh giá hợp lý | Ghi chú ngắn |
+|---|---|---|---|
+| **R1** | Thấp (thắng/thua) | **Hợp lý** | Bám mặt bằng, không hạ trần 6 của Sếp. |
+| **R2a** | Thấp-trung bình | **Hợp lý** (ở mức trần) | Hướng ổn định nhất và phù hợp hiến pháp Điều 3 mục 5; nhưng cần sửa `q` Bảng A từ `0,08` thành `0,16` (Bảng C từ `0,04` thành `0,07`) và ghi rõ Bảng B/F chưa đạt `p < 0,05`. |
+| **R2b** | Thấp-trung bình | **Hơi nhỉnh nhưng chấp nhận được** (giữa Thấp và Thấp-trung bình) | Tốt ở tầng đề không chết chóc sạch (`5/6 vs 4/23`), nhưng Bảng A sau sửa BH có `q = 0,16` và Bảng F `p = 0,083`; ghi rõ là giả thuyết ưu tiên kiểm chứng bằng số kênh mình. |
+| **R3** | Thấp | **Hợp lý** | Xác định đúng là quy ước thiết kế. |
+| **R4** | Thấp | **Hợp lý** | Kết hợp dữ liệu yếu + lỗi biên tập E003 + luật cấm mặt AI. |
+| **R5** | Thấp | **Hợp lý** | Đã bỏ lập luận sai từ `Wn`. |
+| **R6** | Thấp | **Hợp lý** | Đã đo đúng 45–70 ký tự. |
+| **R7** | Thấp (về CTR) | **Hợp lý** | Giữ vì tìm kiếm; kiểm tra thêm 2 dòng `"ISS"` sẽ không đổi kết luận. |
+| **R8** | Thấp | **Hợp lý** | Đã tách riêng nhãn thảm họa, không phóng đại ý nghĩa thống kê. |
+| **R9** | Thấp | **Hợp lý** | Đã ghi rõ Bảng B `45% vs 45%` và thiên lệch truy vấn. |
+| **R10** | Thấp | **Hợp lý** | Cân bằng, không đề xuất đổi ngưỡng Sếp chốt. |
+| **R11** | Thấp (lập luận) | **Hợp lý** | Chi phí thấp, nêu đủ yếu tố gây nhiễu của kênh mới. |
+| **R12** | Nguyên tắc TB; con số Thấp | **Hợp lý** | Tách bạch tốt, có mốc hiệu chỉnh sau 10 tập. |
+| **R13** | Nguyên tắc TB; con số Thấp-TB | **Hợp lý** | Công thức lực kiểm định đúng bậc độ lớn, đã bổ sung Watch Time Share. |
+| **R14** | Thấp | **Hợp lý** | Nhất quán với R12, không dùng CTR tổng để phán xét E002. |
+
+---
+
+### 5. SỬA CỤ THỂ (xếp theo ưu tiên, tối đa 8 việc)
+
+1. **Chạy lại BH-FDR sạch cho Bảng A, B, C trong `thong-ke.md` (bỏ 5 dòng cảm xúc lần 1 khỏi phép tính `q`):**
+   - Tách riêng 5 dòng cảm xúc lần 1 (không mù) ra ngoài bảng tính BH-FDR (hoặc để ở phần ghi chú đối chiếu thiên lệch), đồng thời dùng đúng mẫu số ảnh có chữ cho 3 biến điều kiện theo chữ khi tính `q`.
+   - Cập nhật lại `q` của R2a và R2b trong Bảng tóm tắt và Bảng 2.1 (`q = 0,16` ở Bảng A, `q = 0,07` ở Bảng C cho R2a; ghi rõ số phép so thực tế là `24` thay vì `26` ở Mục 1.3).
+
+2. **Đồng bộ Bảng 2.2, Bảng 2.1 và văn bản với `thong-ke.md`:**
+   - Cập nhật dòng `Có từ xung đột chung` ở Bảng 2.2 cho khớp `thong-ke.md` (sau khi sửa lỗi điểm 3 bên dưới), sửa lại số tiêu đề W3 chứa từ xung đột (không để số cũ `4`) và đồng bộ toàn bộ `q` của `Mặt người`, `Màu vàng`, `IN HOA`.
+
+3. **Sửa lỗi tập con–tập cha giữa `TD nhãn thảm họa` và `TD từ xung đột`:**
+   - Đảm bảo mọi từ khóa trong `nhan_tham_hoa_tieu_de` đều được tính vào `TD từ xung đột` (tức `TD từ xung đột ≥ TD nhãn thảm họa` ở mọi bảng), hoặc định nghĩa tường minh hai biến loại trừ nhau rồi cập nhật `thong-ke.md` và Bảng 2.2.
+
+4. **Bổ sung kappa cho nhãn `sốc/nguy hiểm` (R2a) ở Mục 1.2:**
+   - Tính và ghi rõ tỷ lệ khớp + Cohen's kappa giữa lần 1 (`sốc + nguy hiểm`) và lần 2 mã mù (`MU: sốc/nguy hiểm`) trên 59 ảnh W3+L, tương tự cách đã làm cho nhãn `"kỳ thú"`.
+
+5. **Ghi thêm ghi chú 1 dòng về cỡ mẫu sạch (`n = 6`) ở tầng `đề không chết chóc` và kiểm tra số kênh Bảng F:**
+   - Ở Mục 2.1, ghi rõ 6/12 video W3 ở tầng `đề không chết chóc` là video ngoài thể loại; khi bỏ đi còn `n = 6` (`0/6` sốc/nguy hiểm và `5/6` kỳ thú so với `10/23` và `4/23` ở L).
+   - Kiểm tra lại vì sao Bảng F có `14 kênh` trong khi `W3 subs` có 13 mức sub khác nhau, và chuyển 4 dòng Bảng E mã mù về đúng dưới tiêu đề `## E.` trong `thong-ke.md`.
+
+6. **Vá nốt 2 lỗi mã hóa nhỏ trong `data.csv`:**
+   - Thêm `"ISS"` vào danh sách tên riêng cho `ten_rieng_trong_40` (sửa dòng 1, 15 và chạy lại tỷ lệ R7).
+   - Thống nhất quy tắc cho dòng 108 (E001): nếu không tính nhãn nhỏ `"1968 · MONDORBIT"` vào chữ chính (`thumb_so_tu = 3`) thì sửa `co_so = N` (hoặc ghi chú rõ `co_so` đếm cả số trên nhãn nhỏ).

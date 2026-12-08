@@ -1,0 +1,148 @@
+### 1. ĐIỂM: 5,5/10
+
+Báo cáo có tư duy phản biện tốt hơn mặt bằng chung (biết đặt mục 1.3 cảnh báo thiên lệch kẻ sống sót và yếu tố gây nhiễu, biết tạo nhóm đối chứng và so cặp trong cùng kênh, phát hiện đúng vấn đề CTR tổng vs. CTR theo nguồn và lỗi lệch lời hứa của E003). Tuy nhiên, bản hiện tại **chưa đủ chặt để làm căn cứ ra quyết định**: mắc nhiều lỗi chọn lọc số liệu, sai lệch giữa bảng máy với văn bản, mâu thuẫn nội bộ trực tiếp giữa các luật tự đề xuất, và bỏ trống kiểm định thống kê lẫn kiểm soát yếu tố gây nhiễu.
+
+---
+
+### 2. LỖI (sai số liệu, tính sai, suy luận sai, mâu thuẫn nội bộ)
+
+1. **Chọn lọc số liệu (cherry-picking) và suy luận ngược dữ liệu về màu cam (Mục 2.1, Mục 3):**
+   - Mục 2.1 chỉ dẫn màu chủ đạo của toàn nhóm W (62) và kết luận ủng hộ luật §3.1 điểm 4 *"không cam/vàng"*.
+   - Thực tế, trong bảng thống kê máy của chính nhóm so sánh chính **W3 (`Wmoi<=3nam`)**, **màu cam (`orange`) là màu chủ đạo số 1: 6/17 = 35%**, cao gần gấp đôi nhóm L (8/42 = 19%) và gấp ba nhóm L ≥ 1K sub (2/19 = 11%). Ngay cả ở nhóm W nhỏ, cam cũng đứng số 1 (8/30 = 27%). Dữ liệu chỉ có tín hiệu chống màu **vàng** (`gelb`: W3 0/17, W 3/62 vs. L 11/42), còn với màu **cam** là ngược chiều hoàn toàn.
+
+2. **Báo cáo sai trung vị số từ trên thumbnail (Bảng tóm tắt R1, Mục 5 R1):**
+   - Báo cáo khẳng định *"Trung vị 3 từ ở cả hai nhóm"* (Mục 5 viết *"trung vị 3 từ ở mọi nhóm"*).
+   - Bảng thống kê máy ghi rõ (tính riêng nhóm có chữ): W3 = **3,0**, L = **3,5**, L ≥ 1K sub = **4,0**, O = **4,5**. Báo cáo cũng không nêu rõ trung vị này đã loại các thumbnail 0 chữ, trong khi các dòng % ở Bảng 2.1 lại chia trên tổng mẫu (gồm cả 0 chữ — làm lệch mạnh so sánh W vì 40% W và 57% W nhỏ không có chữ).
+
+3. **Tính sai phép trừ và bỏ sót biến khi áp chính ngưỡng tự đặt (Mục 1.3):**
+   - Mục 1.3 đặt ngưỡng chênh lệch ≥ 25 điểm % giữa W3 và L và viết: *"Chỉ R2 (tò mò 41% so với 10%) và R4 (mặt người 18% so với 40%) vượt mức này"*.
+   - **Sai 2 chỗ**: `40% - 18% = 22 điểm %` (**không** vượt 25 điểm %); ngược lại, `TD có từ xung đột` ở R8 chênh **28 điểm %** (W3 24% vs. L 52%) thì bị bỏ sót.
+
+4. **Mâu thuẫn trực tiếp giữa Ví dụ khuyên A (Mục 5.1) với Luật R7:**
+   - R7 quy định: *"Tên riêng (sứ mệnh, tàu, người) nằm trong 40 ký tự đầu"*.
+   - Nhưng ở Mục 5.1, phương án A (**khuyên dùng**, *"giữ tiêu đề đang đăng"* cho E003) là `"Das wichtigste Teleskop der Welt war blind – wegen 2 Mikrometern"` — **hoàn toàn không có chữ "Hubble" hay bất kỳ tên riêng nào** (chính `data.csv` đã mã hóa O có tên riêng 3/4 = 75%).
+
+5. **Mâu thuẫn trực tiếp giữa Mục 2.4 và R2 (Mục 5) về từ `"GRUSELIG"`:**
+   - Mục 2.4 lấy video Pluto 173K của *Mission Unendlichkeit* làm ví dụ đóng gói thắng sạch nhất, với chữ thumbnail `"DAS IST GRUSELIG"`.
+   - Sang Mục 5 (R2), báo cáo lại đưa đúng từ **`GRUSELIG`** vào danh sách từ cấm tự động trên `check_title.py` (dù văn xuôi có thòng câu *"khi chỉ để dọa"*, bộ lọc danh sách từ cấm sẽ chặn luôn mẫu thắng đẹp nhất của chính báo cáo).
+
+6. **Mâu thuẫn nội bộ về cảm xúc 4 tập của kênh (Mục 2.5 vs. Bảng 2.1 & `data.csv`):**
+   - Bảng 2.5 ghi E003 có cảm xúc **`vui`** (`joy` ở dòng 106 `data.csv`), Bảng 2.1 ghi O có 75% (3/4) trung tính. Nhưng ngay dòng đầu dưới Bảng 2.5 lại khẳng định: *"cả 4 bố cục lệch một bên, **cảm xúc trung tính**"*.
+
+7. **Mã hóa không nhất quán ngay trên 4 video của chính mình (`data.csv` dòng 105–108 vs. Mục 2.5):**
+   - Dòng 108 (E001) mã hóa `thumb_so_tu = 3`, `thumb_chu = "HINTER DEM MOND"`, nhưng **`co_so = Y`** vì trên ảnh còn nhãn `"1968 · MONDORBIT"` (Mục 2.5). Trong khi đó E004 (dòng 105) có `"SKYLAB 4 90 MIN. OHNE FUNK"` thì đếm đủ cả 6 cụm vào `thumb_so_tu`. Nếu áp cùng chuẩn, E001 là 5 từ, không phải 3.
+
+8. **Đánh tráo khái niệm & biến đo không khớp với luật phát biểu (R3, R6, R7, R8, R10):**
+   - **R7**: Máy chỉ đo *có tên riêng hay không* (`TD co ten rieng/tau`), **không hề đo** tên riêng có nằm trong **40 ký tự đầu** hay không (ví dụ dòng 24 `data.csv`, tên *Wladimir Komarow* nằm ở cuối câu, ký tự 84).
+   - **R6**: Luật là `45-70 ký tự`, nhưng máy chỉ thống kê `40-65 ký tự` (W3 chỉ đạt 41%). Ngoài ra, dùng W3 (41% ≤ 55) vs. L (52% ≤ 55, chênh 11 điểm %, p ≈ 0,57) để tuyên bố *"Bác đề xuất ≤ 55 ký tự"* là quá đà — đúng hơn chỉ là *"chưa có bằng chứng ủng hộ ≤ 55"*.
+   - **R8**: Biến máy là `TD co tu xung dot` (gồm cả *Streik, blind, Atomwaffe, Rettungsboot* — nên 4/4 tiêu đề kênh O dính), nhưng Mục 2.2 gọi thành *"có từ chết chóc"* (4 tập của mình không tập nào có từ chết chóc!), rồi R8 đặt luật *"tối đa 1 từ chết chóc"* dù dữ liệu chỉ đo có/không (≥1 vs. 0), không đo 1 vs. ≥2. Vị trí trung vị `0,34` ở W3 chỉ tính trên **n = 4 video** (trong khi tỷ lệ xung đột nửa đầu tính trên toàn nhóm thì W3 = 12% lại **thấp hơn** L = 21%).
+   - **R3**: Mốc *"chiếm 35-60% khung hình"* hoàn toàn không có phép đo nào trong dữ liệu.
+   - **R10**: Suy rộng kết luận cho cả **điểm thumbnail vidIQ** khi nghiên cứu **chưa chấm 1 thumbnail nào (n = 0)**; và ở Mục 2.3 so trực tiếp điểm 88 của E003 (chấm **có gắn `video_id`** ở Mục 5.1, mới đăng **1 ngày**, chưa đủ 48 giờ) với 10 tiêu đề W/L (chấm **không gắn `video_id`**).
+
+9. **Mâu thuẫn nội bộ ở R13 và R14:**
+   - **R13**: Phép tính ở Mục 4 điểm 5 tính đúng (`p = 2,4%`, `n = 1.500/bản` → SE = 0,56 điểm %, KTC 95% = ±1,1 điểm %), và tự kết luận tại 3.000 lượt hiển thị *"không thấy được khác biệt thật"*. Nhưng ngay sau đó R13 lại lấy **chính mốc ≥ 3.000 lượt hiển thị** làm điều kiện chạy Test & Compare!
+   - **R14 vs. R12**: R12 khẳng định không được dùng CTR tổng để phán xét mà phải đọc theo nguồn. Nhưng R14 lại xếp xét E002 trước E003 dựa trên **CTR tổng 1,28%** của E002 dù thừa nhận chưa có số lượt hiển thị theo nguồn của từng tập (nếu E002 chủ yếu là Gợi ý thì 1,28% thậm chí cao hơn ngưỡng 1% của R12).
+
+10. **Lỗi biên tập & giải trình số liệu rải rác:**
+    - Mục 4 đánh số nhảy từ `5.` thẳng lên **`13.`**.
+    - Bảng 2.1 và bảng máy bỏ sót **29% cảm xúc của W3 (5/17 video)** và **36% của W** (các nhãn `awe`, `mystery`, `joy` xuất hiện trong `data.csv` biến mất khỏi thống kê; riêng `mystery` rất sát `curious`).
+    - Mục 1.1 viết *"bắt đầu 314... Sau khi chấm thêm 17 tiêu đề còn 149"* (mất 165 credit) mà không tách phần credit dùng cho tìm/kéo dữ liệu trước đó, gây mâu thuẫn trực quan với ước tính ở Mục 7 (~100 credit cho 20 cặp = 40 tiêu đề).
+    - Nhiều dòng trong `data.csv` mã hóa lỗi/khó hiểu: dòng 24 (`STÜRZTE AUS DEM WELTRAUM`) và dòng 29 (`Schicksal... Columbia`) để trống `vi_tri_xung_dot`; dòng 14 gắn `vi_tri_xung_dot = 0,2` cho từ `"geheime"`; dòng 17 (`GANZE FOLGE`) để `thumb_vs_tieu_de = -`; dòng 10 ảnh lưu trữ nhiều người lại gán `cam_xuc = shock`.
+
+---
+
+### 3. THIẾU SÓT (phân tích cần thêm, rủi ro chưa nêu)
+
+1. **Không phân rã W3 theo quy mô kênh (subs) và không dùng chỉ số `breakout` / `view_moi_thang`:**
+   - Bảng máy cho thấy trung vị `breakout` của **W3 là 3,44 — gần ngang L (3,21) và thấp hơn L ≥ 1K sub (6,62)**, trong khi logo/tên kênh trong W3 lên tới 41%. Ngay trong 30 dòng đầu `data.csv`, W3 chứa hàng loạt kênh khổng lồ (*Simplicissimus* 2,62M, *tagesschau* 2,29M, *Niklas Kolorz* 756K, *vince* 332K, *NatGeo DE* 267K). Không tách riêng `W3 kênh nhỏ/faceless` nghĩa là đang lấy thói quen đóng gói của đài truyền hình và mega-creator áp cho kênh faceless 0 sub.
+   - `data.csv` có sẵn cột `view_moi_thang` và `thoi_luong_s` nhưng báo cáo bỏ qua hoàn toàn.
+
+2. **Chưa kiểm soát yếu tố gây nhiễu bằng bảng chéo (stratification):**
+   - Mục 1.3 tự cảnh báo 45% nhóm L là đề chết chóc có thể làm nhiễu R2 và R4, nhưng lại không chạy một bảng chéo tách 2 tầng (*đề chết chóc* vs. *đề không chết chóc*) để kiểm tra xem tín hiệu `tò mò` (R2) và `mặt người` (R4) còn sống sót không.
+
+3. **Không có kiểm định thống kê (p-value) và bỏ qua hiệu ứng đa kiểm định (multiple testing):**
+   - So sánh >30 đặc điểm giữa W3 (n=17) và L (n=42) mà không chạy Fisher's exact / Mann-Whitney U và không hiệu chỉnh đa kiểm định (FDR/Bonferroni). Khi kiểm ~35 biến, xác suất xuất hiện 1–2 khác biệt "nhìn có vẻ đẹp" hoàn toàn do ngẫu nhiên rất cao.
+
+4. **Mẫu `data.csv` bị nhiễm tạp mạnh (ngoài thể loại & ngoài định dạng):**
+   - Dù Mục 1.1 ghi lọc *"chủ đề lịch sử hoặc biến cố vũ trụ"*, 30 dòng đầu đã lộ rõ nhiều video thuyết âm mưu/UFO (*Ufos, Aliens, Mondlandung*, *Apollo 18*, *Mondlandung ein Fake?*), tin thời sự 8 phút (*tagesschau* 500s, *Harald Lesch* 504s–519s), và giải thích khoa học/đời sống thường thức (*Design der ISS*, *Ein Tag im Leben eines Astronauten*). Các video 8 phút của đài tin tức có hành vi CTR rất khác phim tài liệu lịch sử 22–26 phút.
+   - Không liệt kê 18 truy vấn `yt-dlp` và nguồn gốc từng nhóm nên không đánh giá được thiên lệch chọn mẫu (có thể chính bộ truy vấn đã kéo quá nhiều video thảm họa mới vào nhóm L).
+
+5. **Rủi ro kỹ thuật đo ảnh bằng `hqdefault` (chưa cắt viền đen letterbox):**
+   - Mục 1.2 lấy ảnh `hqdefault` (tỷ lệ 4:3, 480×360) — trên YouTube, định dạng này luôn có **2 dải đen 45 px ở trên và dưới** (chiếm 25% diện tích ảnh). Báo cáo không hề ghi có cắt viền 16:9 trước khi chạy máy đo hay không. Nếu chưa cắt, toàn bộ chỉ số `do_sang`, `tuong_phan`, `do_ruc`, `ty_le_bao_hoa` và tỷ lệ `mau_chu_dao = neutral` đều bị méo hệ thống.
+
+6. **Thiếu phép thử công bằng cho vidIQ (cả tiêu đề lẫn thumbnail):**
+   - Chưa chấm `vidiq_score_thumbnail` (n = 0).
+   - Phép thử `vidiq_score_title` (n = 5 vs. 5) dùng video 5–70 view của kênh mới/chết làm nhóm L: những video này thất bại do phân phối, đề tài hoặc kênh không có lượt hiển thị, chứ chưa chắc do tiêu đề kém. Cần so **cặp thắng–thua trong cùng kênh** mới tách được tác dụng của điểm vidIQ.
+
+7. **Rủi ro từ dữ liệu quá non của kênh (375 view, 0 sub, 3 ngày):**
+   - Ngưỡng R12 (Trang chủ < 4%, Gợi ý < 1%) được neo vào đúng 3 ngày đầu khi thuật toán YouTube còn đang dò tệp khán giả. Ngoài ra, R11 gán CTR Gợi ý thấp (1,19%) chủ yếu cho kích thước ô 168 px mà bỏ qua nguyên nhân lớn hơn ở kênh mới: YouTube ghép sai tệp gợi ý và kênh chưa có độ nhận diện.
+
+---
+
+### 4. KẾT LUẬN CÓ ĐỨNG KHÔNG
+
+**Tổng thể: Phần lớn kết luận chỉ đứng ở mức "giả thuyết thực hành tốt" hoặc "bác bỏ những quy tắc cũ thiếu căn cứ", KHÔNG đứng vững như bằng chứng định lượng phân biệt thắng–thua.**
+
+- **Cỡ mẫu**: W3 chỉ có **n = 17**. Ngay cả ở mức chưa chỉnh đa kiểm định, hầu hết các chênh lệch giữa W3 và L đều không có ý nghĩa thống kê (R1 p ≈ 0,99; R3 p ≈ 0,31; R4 p ≈ 0,13; R5 p ≈ 0,39; R6 p ≈ 0,57; R7 p ≈ 0,73; R9 W3 vs. L p ≈ 0,38). Duy nhất R2 (`tò mò`: 41% vs. 10%, Fisher p ≈ 0,009) và R8 (`có từ xung đột`: 24% vs. 52%, p ≈ 0,048) đạt p < 0,05 trước chỉnh — và **cả hai đều mất ý nghĩa sau khi chỉnh đa kiểm định** cho ~35 biến.
+- **Thiên lệch kẻ sống sót & yếu tố gây nhiễu**: Báo cáo nhận diện đúng 3 yếu tố (tuổi video, thương hiệu, đề tài) nhưng chỉ giảm được một phần yếu tố tuổi (W3 vẫn già gấp 6,4 lần L: 579 ngày vs. 90 ngày), **chưa khống chế được thương hiệu trong W3** (logo 41%, nhiều kênh >250K–2,6M sub, breakout thấp hơn L≥1K) và **chưa khống chế được đề tài** (chưa phân tầng đề chết chóc).
+
+**Đánh giá độ tin gán cho từng luật R1–R14:**
+
+| Luật | Báo cáo gán | Đánh giá độ tin hợp lý | Lý do chính |
+|---|---|---|---|
+| **R1** | Trung bình | **Thấp** (về thắng/thua) / Trung bình (mặt bằng) | Không phân biệt W3 vs. L (76% vs. 71%); sai trung vị L (3,5 chứ không phải 3). |
+| **R2** | Trung bình-thấp | **Thấp** (hoặc Trung bình-thấp riêng vế "tò mò") | Tín hiệu mạnh nhất bảng, nhưng chủ quan 1 người mã hóa, mất 29% nhãn cảm xúc (`mystery`/`awe`), bị nhiễu đề tài và tự mâu thuẫn ở từ `GRUSELIG`. |
+| **R3** | Trung bình-thấp | **Thấp** (báo cáo gán quá cao) | W3 12% vs. L 26% (p ≈ 0,31), dưới ngưỡng tự đặt; mốc "35–60% khung hình" không có dữ liệu. |
+| **R4** | Thấp | **Hợp lý (Thấp)** | Không đạt ý nghĩa thống kê (p ≈ 0,13), nhiễu đề tài; phần "khớp lời hứa" là lập luận biên tập hợp lý. |
+| **R5** | Thấp | **Hợp lý (Thấp)** | Không có ý nghĩa thống kê (p ≈ 0,39); chưa kiểm 1 số vs. ≥2 số. |
+| **R6** | Trung bình | **Thấp / Trung bình-thấp** (quá cao) | Chỉ đủ nói "không có bằng chứng để ép ≤ 55", chưa chứng minh 45–70 tối ưu (thậm chí máy chỉ đo 40–65). |
+| **R7** | Trung bình | **Thấp** cho mốc "40 ký tự đầu" (quá cao) | Không hề đo vị trí 40 ký tự; chênh lệch có tên riêng chỉ 8 điểm % (p ≈ 0,73). |
+| **R8** | Thấp | **Hợp lý (Thấp)** — nhưng cần viết lại luật | Trộn "xung đột" với "chết chóc", không đo 1 vs. ≥2 từ, trung vị vị trí chỉ dựa trên n = 4. |
+| **R9** | Trung bình | **Trung bình-thấp** (hơi cao) | W3 (29%) vs. L (45%) chênh 16 điểm % (p ≈ 0,38); có nguy cơ thiên lệch từ bộ truy vấn `yt-dlp`. |
+| **R10** | Trung bình | **Thấp** (quá cao) | Tiêu đề mới n = 5 vs. 5 (lẫn lỗi kênh 5–70 view, E003 chưa đủ 48h và chấm lệch tham số); **thumbnail n = 0**. Chưa đủ lực để trình đổi ngưỡng Sếp chốt. |
+| **R11** | Thấp | **Hợp lý (Thấp)** | Tự nhận là lập luận, chi phí thực hiện thấp, nên làm như bước vệ sinh hình ảnh. |
+| **R12** | Trung bình | **Tách đôi**: nguyên tắc **Cao**, con số ngưỡng **Thấp** | Đọc CTR theo nguồn là đúng, nhưng mốc 1.000/4% và 3.000/1% suy từ 375 view / 3 ngày của kênh 0 sub thì quá mong manh. |
+| **R13** | Trung bình | **Nguyên tắc đúng, con số sai hướng** | Chính phép tính chứng minh tại 3.000 lượt vẫn nhiễu ±1,1 điểm %; ngưỡng thực tế để có lực kiểm định phải lớn hơn nhiều lần (≥15.000–30.000). |
+| **R14** | Thấp | **Hợp lý (Thấp)** — nhưng sửa logic | Đang dùng CTR tổng của E002 (trái chính R12); chưa đủ dữ liệu từng tập theo nguồn. |
+
+---
+
+### 5. SỬA CỤ THỂ (xếp theo ưu tiên, tối đa 10 việc)
+
+1. **Sửa ngay toàn bộ lỗi mâu thuẫn nội bộ và số liệu sai hiển nhiên:**
+   - Đổi Ví dụ A của E003 (Mục 5.1) nếu muốn giữ làm mẫu đạt chuẩn R7 (hoặc giải trình rõ ngoại lệ vì tiêu đề đang đăng thiếu tên riêng "Hubble").
+   - Bỏ `GRUSELIG` khỏi danh sách cấm cứng máy lọc ở R2 (hoặc phân rõ ngoại lệ không mâu thuẫn Mục 2.4).
+   - Sửa câu *"cả 4... cảm xúc trung tính"* (Mục 2.5), sửa trung vị số từ R1 (L = 3,5; L≥1K = 4,0), sửa phép trừ 22% vs. 25% (Mục 1.3), sửa số thứ tự `13.` thành `6.` (Mục 4), và thống nhất cách đếm chữ + số của E001 (`1968 · MONDORBIT`) trong `data.csv`.
+
+2. **Bổ sung bảng màu chủ đạo đầy đủ cho W3 và sửa kết luận màu cam (Mục 2.1 & 3):**
+   - Trình bày thẳng `orange` là màu số 1 của W3 (6/17 = 35%). Tách rõ kết luận: dữ liệu chỉ gợi ý tránh **vàng** (chữ kiểu faceless giá rẻ), **không** ủng hộ cấm cam — nếu giữ luật màu hiện tại thì ghi rõ là giữ theo nhận diện/bộ áo kênh, không phải do dữ liệu W3 chứng minh.
+
+3. **Làm sạch mẫu `data.csv` và tách nhóm W3 theo quy mô kênh / định dạng:**
+   - Loại bỏ video ngoài thể loại/định dạng (tin 8 phút của *tagesschau/Lesch*, thuyết âm mưu UFO/Apollo 18).
+   - Báo cáo tách **W3 kênh lớn (TV/creator ≥100K sub)** vs. **W3 kênh nhỏ/faceless (<100K sub)** và đối chiếu thêm cột `breakout` và `view_moi_thang` để biết quy luật nào thực sự thuộc về kênh faceless.
+
+4. **Chạy lại thống kê có kiểm định + phân tầng đề tài + đủ các biến bị thiếu:**
+   - Tính p-value (Fisher's exact / Mann-Whitney U) và hiệu chỉnh đa kiểm định (BH-FDR) cho tất cả so sánh W3 vs. L.
+   - Chạy bảng chéo tách *đề chết chóc* vs. *đề không chết chóc* để kiểm tra R2 và R4 có còn đứng không.
+   - Đưa đủ các nhãn bị ẩn (`awe`, `mystery`, `joy`, `mix`), đo đúng khoảng `45-70 ký tự` (R6) và đo vị trí tên riêng `≤ 40 ký tự` (R7), đồng thời tách mẫu có chữ khi tính tỷ lệ loại chữ/lặp tiêu đề.
+
+5. **Kiểm tra và xử lý viền đen `hqdefault` trước khi đo máy:**
+   - Xác minh ảnh `hqdefault` đã được cắt bỏ dải đen 4:3 về đúng 16:9 (hoặc tải `mqdefault`/`maxresdefault`) chưa; nếu chưa thì tính lại toàn bộ `do_sang`, `tuong_phan`, `do_ruc`, `ty_le_bao_hoa`, `mau_chu_dao`.
+
+6. **Thiết kế lại bài kiểm tra vidIQ trước khi trình Sếp về R10 (không đề xuất đổi trực tiếp luật Sếp):**
+   - Chấm **cùng một chế độ tham số** (không lẫn có/không `video_id`), lấy tối thiểu 15–20 cặp **thắng–thua trong cùng một kênh** (tránh video 5–70 view), và **chấm thêm `vidiq_score_thumbnail`** cho các cặp đó (cùng tiêu đề thật). Chỉ khi có bằng chứng đủ mạnh trên cả tiêu đề lẫn thumbnail mới lập tờ trình để Sếp xem xét lại vai trò ngưỡng vidIQ.
+
+7. **Hạ độ tin và viết lại cho khớp dữ liệu ở R3, R6, R7, R8:**
+   - Bỏ con số chưa đo *"35–60% khung hình"* ở R3 (hoặc ghi rõ là quy ước thiết kế, không phải phát hiện dữ liệu); hạ độ tin R3, R6, R7 (vế 40 ký tự) xuống đúng thực chất.
+   - Tách rõ khái niệm "từ xung đột" vs. "từ chết chóc" trong R8, bỏ lập luận dựa trên `n = 4` cho vị trí xung đột, và soát lại quy tắc regex bắt từ xung đột trong `data.csv` (sót *STÜRZTE*, *Schicksal* nhưng bắt *geheime*).
+
+8. **Chỉnh ngưỡng R13 và tách rõ phần "nguyên tắc" vs. "ngưỡng tạm" ở R12:**
+   - Với R13: nâng ngưỡng chạy Test & Compare lên mức đủ lực thống kê (hoặc ghi rõ dưới ~15.000–20.000 lượt hiển thị/48h không chạy, và nhắc thêm YouTube chấm theo Watch Time Share).
+   - Với R12: đánh dấu các mốc `1.000/4%` và `3.000/1%` là **ngưỡng tạm thời cần hiệu chỉnh lại sau 10–15 tập** (không khóa cứng từ dữ liệu 375 view).
+
+9. **Sửa R14 cho nhất quán với R12:**
+   - Lấy số lượt hiển thị và CTR **tách theo từng nguồn** cho từng video E001–E004 từ YouTube Studio sau khi mỗi tập đủ ≥ 48 giờ rồi mới xếp thứ tự sửa; không dùng CTR tổng 1,28% của E002 để kết luận trước khi có số theo nguồn.
+
+10. **Ghi phụ lục truy vấn & kiểm tra độ đồng thuận mã hóa (inter-rater check):**
+    - Đính kèm danh sách 18 truy vấn `yt-dlp` để minh bạch nguồn lấy mẫu nhóm L.
+    - Nhờ người/model thứ hai mã hóa độc lập ngẫu nhiên 20–25 thumbnail (đặc biệt các cột chủ quan `cam_xuc`, `thumb_loai_chu`, `tuong_phan_mat`) và báo cáo tỷ lệ đồng thuận trước khi chốt bản báo cáo cuối.

@@ -1,0 +1,120 @@
+### 1. ĐIỂM: 7,0/10
+
+Bản sửa tiến bộ rõ so với vòng 1 (5,5/10): đã vá hầu hết lỗi số học/biên tập hiển nhiên, sửa kết luận màu cam, bổ sung kiểm định Fisher + BH-FDR, thêm bảng nhạy cảm/phân tầng (B, C, D, E), bổ sung bài thử vidIQ theo cặp cùng kênh cho cả tiêu đề lẫn thumbnail, hạ độ tin hợp lý cho R3/R6/R7/R10 và tuân thủ nguyên tắc không tự đề xuất đổi luật Sếp chốt.
+
+Tuy nhiên, báo cáo **vẫn chưa đủ chặt để khóa kết luận** vì phát sinh các lỗi phương pháp và dữ liệu mới khá nặng: **đọc chọn lọc giữa các bảng (nhảy sang `Wn` 57% ảnh 0 chữ và lờ đi Bảng B)**, **gộp nhãn hậu kiểm + dấu hiệu thiên lệch mã hóa không mù rất mạnh ở R2**, và **cột mới `ten_rieng_trong_40` bị lỗi thuật toán ngay trên E003 và mẫu W**.
+
+---
+
+### 2. LỖI CÒN LẠI / LỖI MỚI
+
+1. **Lỗi còn lại (nặng hơn ở vòng 2): Mẫu số lẫn 57% ảnh 0 chữ ở `Wn` và đọc chọn lọc bảng (goalpost-shifting) cho `chu stakes`, R5, R8, R9:**
+   - Chính Mục 1.3 thừa nhận nhóm W cũ bị thiên lệch tuổi video nặng nên lấy **W3** làm so sánh chính; ngoài ra trong **Bảng D (`Wn`, n = 30)** có tới **57% (17/30) ảnh không có chữ** (`thumb co chu = 43%` so với L `90%`, q = 0,00).
+   - Dù vậy, báo cáo vẫn lấy tỷ lệ chia trên **tổng n = 30** của `Wn` để kết luận, đồng thời **lờ đi Bảng B (W3 đúng thể loại, n = 11)** và **Bảng C (W3 kênh nhỏ, n = 9)** khi chúng đi ngược kết luận:
+     - **Mục 4 Điểm 1 (bác *"chữ nói cái giá"*):** dẫn `Wn 20% vs L 57% (q = 0,01)` và `W3 41% vs L 57%`, nhưng giấu việc trên **Bảng B (`chu stakes` = 7/11 = 64%)** và **Bảng C (6/9 = 67%)**, nhóm thắng **CAO HƠN L (57%)**. Nếu chia đúng mẫu số **ảnh có chữ**, tỷ lệ ở Wn là 6/13 (46%) vs L 24/38 (63%, p ≈ 0,34), còn ở W3 đúng thể loại là 7/10 (70%) và W3 kênh nhỏ là 6/8 (75%). Không có căn cứ dữ liệu để "bác" `chu stakes`.
+     - **R5 (số trên thumbnail):** dẫn `Wn 13% vs L 50% (q = 0,01)` để nâng độ tin lên *Thấp-trung bình*, dù trên ảnh có chữ của Wn chỉ là 4/13 (31%, không có ý nghĩa), còn ở **Bảng B (45% vs 50%, p = 1,00)** và **Bảng C (44% vs 50%, p = 1,00)** gần như bằng nhau.
+     - **R9 (đề chết chóc bão hòa):** dẫn `Wn 20% vs L 45%` và `W3 29% vs L 45%`, nhưng hoàn toàn không nhắc **Bảng B**: khi bỏ 6 video ngoài thể loại khỏi W3, tỷ lệ đề chết chóc ở W3 là **5/11 = 45% — bằng chính xác L (19/42 = 45%, p = 1,00)**.
+     - **Màu cam (Mục 2.1):** mới nêu 35% ở Bảng A, bỏ qua việc ở **Bảng B** toàn bộ 6 video cam đều đúng thể loại, đẩy tỷ lệ lên **6/11 = 55% vs L 19% (p = 0,049)**.
+
+2. **Lỗi mới (nghiêm trọng): Gộp 3 nhãn cảm xúc hậu kiểm + dấu hiệu thiên lệch mã hóa không mù cực mạnh ở R2:**
+   - Ở **Bảng B (W3 đúng thể loại)**, biến gốc của vòng 1 là `tò mò (curious)` sụp xuống **2/11 (18%) vs L 4/42 (10%) (p = 0,592, q = 1,00)**; gộp `tò mò+bí ẩn` vẫn không có ý nghĩa (**3/11 = 27% vs 10%, p = 0,147, q = 0,55**). Ở **Bảng D (Wn)** cũng tương tự (`tò mò` p = 0,711; `tò mò+bí ẩn` p = 0,182). Tín hiệu R2 chỉ sống sót khi **gộp thêm nhãn `kỳ thú (awe)`**.
+   - Đáng báo động: từ `thong-ke.md` suy ra trong nhóm L (42 video) có **0/42 `bí ẩn` và 0/42 `kỳ thú`**, trong nhóm O (4 video) cũng **0/4** (kể cả ảnh Earthrise của E001 bị gán `neutral` dù Mục 2.5 nhận xét "gần nhóm kỳ thú nhất"). Tức **100% nhãn `bí ẩn` (5/5) và 100% nhãn `kỳ thú` (13/13) của cả 108 video rơi trọn vào nhóm W** — trong đó có các ảnh tàu/Trái Đất/phi hành gia rất bình thường (dòng 6, 15, 23 `data.csv`). Đây là dấu hiệu điển hình của **thiên lệch xác nhận khi mã hóa không mù** kết hợp **gộp biến hậu kiểm**. Đẩy R2 lên độ tin **"Trung bình"** là quá lạc quan.
+
+3. **Lỗi mới: Cột mới `ten_rieng_trong_40` (căn cứ của R7 và Bảng 2.2) mã hóa sai hàng loạt:**
+   - Ngay trong 29 dòng `data.csv` đính kèm:
+     - **Dòng 106 (E003)**: `"Das wichtigste Teleskop der Welt war blind – wegen 2 Mikrometern"` — chính Mục 2.2 và 5.1 nhấn mạnh không có tên riêng, nhưng cột `ten_rieng_trong_40` lại ghi **`Y`**!
+     - **Dòng 19**: `"COMMANDER ALEXANDER GERST - Mission Impossible im Weltall"` — có tên phi hành gia **Alexander Gerst** ngay ký tự thứ 11, nhưng cột này lại ghi **`N`**!
+     - **Dòng 3, 4, 13**: chỉ có danh từ chung `"Mondlandung"` (cuộc đổ bộ Mặt Trăng) vẫn bị gắn **`Y`**.
+   - Kết quả `82% vs 83%` ở Bảng 2.2 và R7 bị méo do lỗi thuật toán trích tên riêng.
+
+4. **Lỗi còn lại ở R8 và `data.csv` chưa đồng bộ với văn bản:**
+   - **Đo lệch biến ở R8:** Luật R8 phát biểu *"nói xung đột bằng chi tiết cụ thể, không dùng nhãn thảm họa"*, nhưng biến máy `TD từ xung đột` vẫn gom chung cả từ chi tiết (`blind`, `Streik`, `Atomwaffe` — chính Mục 2.2 ghi 4/4 tiêu đề kênh O dính biến này dù 0/4 dùng nhãn thảm họa). Nghĩa là báo cáo **chưa hề đo riêng tỷ lệ "nhãn thảm họa"** ở W3 vs L; hơn nữa ở Bảng B, biến gộp này cũng không có ý nghĩa (36% vs 52%, p = 0,501).
+   - **File `data.csv` chưa sửa lỗi vòng 1** dù Mục 1.2 nói đã bổ sung từ khóa vòng 2: dòng 24 (`STÜRZTE`) vẫn trống `vi_tri_xung_dot`; dòng 14 (`geheime`) vẫn giữ `0.2`; dòng 17 vẫn lấy `vi_tri_xung_dot = 0.89` từ hậu tố `"| Sekunden vor dem Unglück"` đã cắt bỏ và để `thumb_vs_tieu_de = -` dù chữ là `GANZE FOLGE`; dòng 10 vẫn gán `cam_xuc = shock`.
+
+5. **Lỗi mới ở Mục 5.1 (Ví dụ E003) và lỗi biên tập nhỏ:**
+   - **Ví dụ A (khuyên dùng cho E003)** có điểm `vidiq_score_title = 83` — **dưới ngưỡng ≥ 85** của skill `dat-tieu-de` (đang được giữ nguyên theo Mục 3 và Mục 6), nhưng báo cáo không ghi chú ngoại lệ hay lưu ý điểm này.
+   - **Ví dụ B** nói tiêu đề thiếu "Hubble" nên *"thumbnail phải gánh chữ 'Hubble' bằng hình"*, nhưng ảnh chọn là gương cắt sát trong xưởng mài và chữ là `"FALSCH GESCHLIFFEN"` — ở kích thước 168 px, người xem không thể nhận ra đó là kính Hubble.
+   - **Mục 1.2 đếm sai số nhãn cảm xúc:** viết *"Cảm xúc có **9 nhãn**"* nhưng chỉ liệt kê **8 nhãn** (`16 + 5 + 13 + 19 + 9 + 3 + 9 + 34 = 108`).
+   - **R13** đặt hai mốc *"không chạy dưới 3.000 lượt trong 48 giờ"* và *"cần ~3.700 lượt mỗi bản (~7.500 tổng)"* cạnh nhau nhưng không giải thích mối liên hệ (3.000 trong 48h để dự phóng đủ ≥ 7.500 trong cả chu kỳ 7–14 ngày thử), và bỏ quên lưu ý **Watch Time Share** (tỷ lệ thời gian xem — có phương sai lớn hơn CTR) khỏi phát biểu R13 ở bảng tóm tắt và Mục 5.
+
+---
+
+### 3. THIẾU SÓT
+
+1. **Chưa xử lý hiện tượng cụm kênh (channel clustering) — vi phạm giả định độc lập của Fisher's exact:**
+   - Danh sách `W3 subs` ở cuối `thong-ke.md` lộ rõ nhiều video trùng kênh: trong **W3 kênh nhỏ (n = 9)** có tới 3 cặp trùng kênh (`1520`, `15300`, `59400` → thực chất chỉ **6 kênh độc lập**); trong **W3 (n = 17)** thêm cặp `267000` (tối đa **13 kênh độc lập**). Nhóm L cũng lấy nhiều video từ cùng một kênh.
+   - Các video cùng kênh chia sẻ chung mẫu đóng gói (cảm xúc, IN HOA, màu sắc), nên chạy Fisher's exact như các quan sát độc lập làm **p-value bị thổi phồng lạc quan**.
+
+2. **Đa kiểm định xuyên bảng (cross-table multiplicity):**
+   - BH-FDR chỉ hiệu chỉnh cho 26 phép so trong **nội bộ từng bảng**, trong khi báo cáo khảo sát 4 bảng (A, B, C, D) cộng 14 phép phân tầng (Bảng E) = **118 phép kiểm định**, rồi chọn điểm `q` đẹp từ bảng thuận lợi nhất (ví dụ lấy Bảng D cho R5/R8/R9, lấy Bảng A/B/C cho R2). Khi kiểm nhiều bảng cắt và nhiều biến lồng nhau (`tò mò`, `tò mò+bí ẩn`, `tò mò+bí ẩn+kỳ thú`), tỷ lệ dương tính giả thực tế cao hơn `q` đã ghi.
+
+3. **Bỏ quên phân tích `breakout` và `view_moi_thang`, và chưa giải trình sự chênh lệch khung chọn mẫu (`L off = []`):**
+   - Cuối `thong-ke.md` ghi `breakout` trung vị của **W3 = 3,44** gần ngang **L = 3,21** — đây là tín hiệu trực tiếp cho thấy W3 thắng chủ yếu nhờ quy mô kênh sẵn có hoặc độ tuổi (579 ngày vs 90 ngày), nhưng báo cáo không phân tích cột `breakout` lẫn `view_moi_thang`.
+   - W3 có tới **6/17 (35%)** video ngoài thể loại còn L có **0/42 (0%)** (`L off: []`), cho thấy W3 và L đến từ hai khung chọn mẫu khác nhau (L chủ yếu từ 18 truy vấn `Doku` lịch sử/thảm họa, W3 lẫn nhiều video từ `outliers`/kênh tổng hợp). Điều này cần được nêu rõ như một nguồn gây nhiễu cấu trúc.
+
+4. **Phép thử vidIQ cùng kênh còn quá nhỏ (2 kênh, 5 video):**
+   - Báo cáo đã chấm thêm cặp cùng kênh (đúng hướng), nhưng 2 kênh / 5 video (trong đó *Killroy* có tuổi video rất khác nhau: Armstrong 2017 vs Hubble mới hơn) mới chỉ là thử nghiệm thăm dò — đúng là chỉ đủ nói "chưa có bằng chứng", chưa đủ để trình đổi luật Sếp (báo cáo xử lý khá đúng ở Mục 6, nhưng cần ghi rõ hạn chế lệch tuổi trong cặp *Killroy*).
+
+---
+
+### 4. KẾT LUẬN CÓ ĐỨNG KHÔNG
+
+**Tổng thể: Các kết luận mang tính "bác bỏ/dè dặt" (R1, R3, R4, R6, R7, R10, R11, R12, R14) đứng ở mức hợp lý như quy ước thực hành và khung theo dõi; nhưng các kết luận mang tính "tín hiệu phân biệt thắng–thua từ dữ liệu" (R2, R5, R8, R9, và bác `chu stakes`) CHƯA ĐỨNG VỮNG.**
+
+- **Cỡ mẫu & cụm kênh:** W3 chỉ có n = 17 (≤ 13 kênh độc lập); lọc đúng thể loại còn **n = 11**; lọc kênh nhỏ còn **n = 9** (6 kênh độc lập). Lực thống kê quá nhỏ để phát hiện hiệu ứng vừa và nhỏ.
+- **Thiên lệch kẻ sống sót & gây nhiễu:** W3 vẫn già gấp 6,4 lần L, `breakout` ngang L, khung chọn mẫu khác L (`35%` vs `0%` ngoài thể loại). Việc dùng `Wn` (mọi tuổi, 57% ảnh 0 chữ) ở R5, R8, R9 và `chu stakes` đưa thiên lệch kẻ sống sót và lỗi mẫu số quay trở lại kết luận.
+- **Đa kiểm định & mã hóa không mù:** R2 là tín hiệu duy nhất đạt `q < 0,10` ở nhiều bảng, nhưng chỉ đạt sau khi gộp hậu kiểm thêm `awe` với phân bố cực đoan (100% `awe` và `mystery` nằm ở W, 0% ở L) do một người mã hóa không mù. Chưa thể xem đây là bằng chứng định lượng mức "Trung bình".
+
+**Đánh giá độ tin từng luật R1–R14:**
+
+| Luật | Báo cáo gán | Đánh giá hợp lý | Lý do chính |
+|---|---|---|---|
+| **R1** | Thấp (thắng/thua), TB (mặt bằng) | **Hợp lý** | Đã sửa trung vị và làm rõ không phân biệt thắng–thua. |
+| **R2** | **Trung bình** | **Quá cao → hạ về Thấp-trung bình** (tối đa) | Gộp biến hậu kiểm (`awe`), 100% `awe`/`mystery` rơi vào W (0% ở L) do mã hóa không mù; cụm kênh làm p lạc quan; riêng `tò mò` sụp ở Bảng B (p = 0,59). Chỉ nên xem là giả thuyết ưu tiên số 1 để thử nghiệm thực tế. |
+| **R3** | Thấp | **Hợp lý** | Đã bỏ con số chưa đo và ghi rõ là quy ước thiết kế. |
+| **R4** | Thấp | **Hợp lý** | Đã kiểm phân tầng (p = 0,14), kết hợp lập luận khớp lời hứa. |
+| **R5** | **Thấp-trung bình** | **Hơi cao → hạ về Thấp** | Dựa vào `Wn` bị lỗi mẫu số 57% ảnh 0 chữ; Bảng B (45% vs 50%) và C (44% vs 50%) đều p = 1,00. |
+| **R6** | Thấp | **Hợp lý** | Đã đo đúng 45–70 ký tự và diễn đạt chặt hơn. |
+| **R7** | Thấp (về CTR) | **Hợp lý về mức, nhưng số liệu 82% vs 83% đang lỗi** | Cột `ten_rieng_trong_40` mã hóa sai ngay trên E003 và dòng 19; cần chạy lại để xác nhận số liệu. |
+| **R8** | **Thấp-trung bình** | **Hơi cao → hạ về Thấp** | Máy chưa tách riêng "nhãn thảm họa" khỏi từ xung đột thường; Bảng B không có ý nghĩa (p = 0,50); đang dựa vào `Wn`. |
+| **R9** | **Thấp-trung bình** | **Hơi cao → hạ về Thấp** | Ở Bảng B (đúng thể loại), W3 và L bằng nhau tuyệt đối (45% vs 45%, p = 1,00); truy vấn lệch về thảm họa. |
+| **R10** | Thấp | **Hợp lý** | Phù hợp với n nhỏ và kết quả lẫn lộn; đã rút đề nghị đổi ngưỡng Sếp chốt. |
+| **R11** | Thấp (lập luận) | **Hợp lý** | Ghi nhận đủ yếu tố gây nhiễu của kênh mới. |
+| **R12** | Nguyên tắc TB; con số Thấp | **Hợp lý** | Tách bạch tốt, đã gắn mốc hiệu chỉnh sau 10 tập. |
+| **R13** | **Trung bình** | **Hơi cao → Nguyên tắc TB; mốc 3.000/48h & 3.700/bản là Thấp-trung bình** | Công thức CTR hợp lý về bậc độ lớn, nhưng YouTube chấm bằng Watch Time Share (phương sai lớn hơn CTR) và hai mốc 3.000/48h vs 7.500 tổng chưa nối logic. |
+| **R14** | Thấp | **Hợp lý** | Đã bỏ việc dùng CTR tổng 1,28% để xếp thứ tự sửa. |
+
+---
+
+### 5. SỬA CỤ THỂ (tối đa 8 việc, xếp theo ưu tiên)
+
+1. **Tính lại toàn bộ tỷ lệ điều kiện theo chữ trên đúng mẫu số "ảnh có chữ" và sửa các kết luận đang dựa sai vào `Wn` / bỏ qua Bảng B:**
+   - Trong `stats3.py` và `thong-ke.md`, các biến `chu stakes`, `chu lap tieu de`, `số trên thumb` (nếu là số trong chữ) phải báo thêm dòng **chia trên số ảnh có chữ** (loại ảnh 0 chữ ở Wn).
+   - Báo cáo trung thực **Bảng B** và **Bảng C**: rút phán quyết *"bác chữ nói cái giá"* ở Mục 4 Điểm 1 (sửa thành *"không phân biệt thắng–thua, thậm chí cao hơn ở W3 đúng thể loại và kênh nhỏ"*); bổ sung kết quả Bảng B cho R9 (`45% vs 45%`, p = 1,00) và màu cam (`55% vs 19%`, p = 0,049).
+   - Hạ độ tin **R5, R8, R9** về **Thấp**.
+
+2. **Tự mã hóa lại theo chế độ mù (blinded re-coding) bởi chính người làm cho cột `cam_xuc` (không cần thêm agent/người thứ hai) và hạ độ tin R2:**
+   - Viết script cắt/trộn ngẫu nhiên 108 ảnh (hoặc ít nhất toàn bộ W3 + L = 59 ảnh) thành bộ ảnh ẩn tên kênh, ẩn view, ẩn nhóm; lập bộ tiêu chí phân biệt cứng giữa `awe` / `mystery` / `curious` / `neutral` (ví dụ: có vật/cảnh nghịch lý rõ hay chỉ là ảnh vũ trụ đẹp thông thường) rồi tự gán lại nhãn `cam_xuc` một lượt mù và so với lần mã hóa trước.
+   - Dù kết quả giữ được hướng, hạ độ tin **R2** từ *Trung bình* xuống **Thấp-trung bình** (ghi rõ rủi ro 1 người mã hóa và gộp nhãn hậu kiểm); bỏ biến lồng dư thừa khi chạy BH-FDR.
+
+3. **Sửa lỗi thuật toán cột `ten_rieng_trong_40` và tách riêng biến "nhãn thảm họa" trong `data.csv` + `thong-ke.md`:**
+   - Sửa quy tắc nhận diện tên riêng để loại danh từ chung (`Teleskop`, `Mondlandung`) và bắt đúng tên người/tàu/sứ mệnh (`Alexander Gerst` ở dòng 19, `Hubble` ở E003 phải là `N`), chạy lại thống kê R7.
+   - Tách cột riêng `nhan_tham_hoa` (`Katastrophe`, `Tragödie`, `Desaster`, `Unglück`, `tödlich`, `verbrannt`...) khỏi từ xung đột chi tiết (`blind`, `Streik`, `Atomwaffe`) để đo khớp đúng luật R8; đồng thời dọn nốt các lỗi cũ ngay trong `data.csv` (dòng 10, 14, 17, 24).
+
+4. **Kiểm tra độ bền theo cấp kênh (cluster-level check) cho W3 và giải trình `breakout` / khung chọn mẫu:**
+   - Chạy thêm một kiểm tra phụ **mỗi kênh chỉ lấy 1 video đại diện** (hoặc trung bình theo kênh) ở W3 và L để xác nhận R2 không bị chi phối bởi vài kênh trùng lặp (`1520`, `15300`, `59400`, `267000`).
+   - Bổ sung 1 đoạn ngắn ở Mục 1.3 hoặc 2.1 diễn giải `breakout` (W3 3,44 ≈ L 3,21), `view_moi_thang`, và việc `W3` có 35% ngoài thể loại trong khi `L` có 0% (khác khung lấy mẫu).
+
+5. **Sửa 2 điểm ở Mục 5.1 (Ví dụ E003) để không tự trái luật hiện hành:**
+   - Với **Ví dụ A (vidIQ = 83)**: ghi rõ đây là ví dụ minh họa cấu trúc R2+R7, còn nếu đổi tiêu đề thật thì vẫn phải đạt ngưỡng `≥ 85` của `dat-tieu-de` (hoặc viết lại phương án A đạt ≥ 85, vì ngưỡng này là luật Sếp chốt, không tự vượt).
+   - Với **Ví dụ B**: nếu dùng để "gánh Hubble bằng hình" khi tiêu đề thiếu tên riêng, đổi ảnh từ mặt gương cắt sát sang ảnh toàn thân kính Hubble dễ nhận ra ở 168 px.
+
+6. **Hoàn thiện phát biểu R13 (nối mốc 3.000/48h với 7.500 tổng và thêm Watch Time Share):**
+   - Viết rõ lý do chọn mốc 3.000 lượt/48h (để trong cả đợt thử 7–14 ngày có thể chạm ≥ 7.500–9.000 lượt), nêu rõ đây là ước lượng theo CTR còn YouTube chấm theo Watch Time Share nên thực tế có thể cần nhiều lượt hơn; chỉnh độ tin R13 về *Nguyên tắc trung bình, ngưỡng số thấp-trung bình*.
+
+7. **Sửa lỗi đếm và làm sạch trình bày đa kiểm định:**
+   - Sửa *"Cảm xúc có 9 nhãn"* thành **8 nhãn** ở Mục 1.2.
+   - Ghi rõ ở Mục 1.3 rằng `q (BH)` chỉ hiệu chỉnh trong nội bộ 26 phép so của từng bảng (chưa hiệu chỉnh xuyên 5 bảng), nên chỉ xem các kết quả đạt `q < 0,10` ở đúng **1 bảng** (nhất là Bảng D `Wn`) là gợi ý thăm dò, không dùng làm bằng chứng khẳng định.
+
+8. **Chỉnh lại danh sách câu hỏi trình Sếp/MrBeast ở Mục 6 cho sát kết quả đã làm sạch:**
+   - Không đề nghị đổi trực tiếp bất kỳ luật nào Sếp đã chốt; giữ câu hỏi trình Sếp về việc chọn PA1 theo R2 khi 2 bản cách nhau < 5 điểm vidIQ, nhưng ghi thêm rõ: *câu hỏi này mới ở mức giả thuyết từ dữ liệu thăm dò, chỉ nên thử nghiệm có kiểm soát (hoặc đợi chấm đủ ~20 cặp cùng kênh cùng độ tuổi)* chứ chưa đủ lực để khẳng định điểm vidIQ vô tác dụng.
