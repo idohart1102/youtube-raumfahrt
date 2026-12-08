@@ -407,6 +407,11 @@ def main():
                     + '; '.join(f'{k}: {v[:70]}' for k, v in one.items()))
     if ep and a.role in ('qc-chapter', 'qc-final') and rz.labels3(ep):  # chú thích hình khó hiểu (Sếp chốt 2026-12-06, từ E003)
         tpl += '\n' + caption_block(ep, a.chapter if a.role == 'qc-chapter' else None)
+    if ep and a.role == 'qc-final':
+        fb_gates = [g['gate'] for g in rz.gates(ep) if g.get('fallback')]
+        if fb_gates:
+            tpl += (f'\n\nLƯU Ý DỰ PHÒNG F2: tập này có cổng soi hình chạy bằng người chấm dự phòng ({", ".join(dict.fromkeys(fb_gates))}). '
+                    'Ở bản cuối, soi kỹ lại độ khớp hình–lời của các cảnh đã duyệt bằng dự phòng.')
     F = rz.floors(ep, 'gemini_run.py ' + a.role) if ep and rz.v3(ep) else {}
     if F.get('by'):  # sàn riêng Sếp quyết cho tập: người chấm dùng sàn này thay cho 75% / 70% trong luật chung
         tpl += (f"\n\nSÀN TƯ LIỆU THẬT RIÊNG CỦA TẬP NÀY ({F['by']}): cả tập từ khoảng {F['video_min_total']:.0%}, 6 phút đầu "

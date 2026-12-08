@@ -52,10 +52,22 @@ def worktrees() -> list[Path]:
 STAGES = [  # (tiền tố cổng, bước) theo thứ tự luồng; bước của tập = bước xa nhất đã có lượt chấm (ô step trong status.yaml hay bị cũ)
     (('promise', 'facts', 'script', 'coverage', 'hook'), '3-kich-ban'),
     (('lexicon', 'voice'), '4a-giong'),
-    (('plan-lint', 'reuse', 'asset', 'sheet'), '4b-4d-dung'),
-    (('audio-master', 'chapter:'), '4e-chuong'),
+    (('plan-lint', 'reuse'), '4b-ke-hoach'),
+    (('prep-assets', 'asset', 'sheet'), '4c-4d-dung'),
+    (('audio-master', 'frame-check:', 'chapter:'), '4e-chuong'),
     (('render-check', 'final', 'vs-reference', 'package', 'meta'), '6-ban-cuoi'),
 ]
+
+
+def heavy_phase_warning(rows: list[dict] | None = None) -> str:
+    """F5 v5.2: cảnh báo khi phát hiện ≥ 2 tập đang cùng ở bước nặng 4c–4e (nhắc chạy lệch pha 5–6 giờ)."""
+    rows = board() if rows is None else rows
+    heavy = [r for r in rows if not r.get('can_sep') and re.match(r'^4[cde](?:\b|-)', str(r.get('buoc') or ''))]
+    if len(heavy) >= 2:
+        who = ', '.join(f"{r['ma']} ({r['buoc']})" for r in heavy)
+        return (f'CẢNH BÁO lệch pha (F5 v5.2): {len(heavy)} tập đang cùng ở bước nặng 4c–4e ({who}) — '
+                'chạy lệch pha 5–6 giờ (tập B chỉ vào render khi tập A đã qua chấm chương; xem heavy.py status)')
+    return ''
 
 
 def step_of(ep: Path, st: dict) -> str:
@@ -213,9 +225,13 @@ def main():
     if not a.no_board:
         print('\n== Bảng làn tập (mọi worktree)')
         today = dt.datetime.now().isoformat(timespec='minutes')
-        for r in board():
+        rows = board()
+        for r in rows:
             due = ' XÓA MEDIA ĐẾN HẠN' if r['purge_at'] and str(r['purge_at']) <= today else ''
             print(f"{r['ma']}  {r['buoc'] or '-':<14} {'DỪNG ' if r['can_sep'] else ''}core {r['core_ver'] or '-'}  [{r['worktree']}]{due}")
+        hpw = heavy_phase_warning(rows)
+        if hpw:
+            print(hpw)
     hits = retired_hits()
     print(f'\n== Chữ luật cũ còn sót: {len(hits)}')
     for h in hits:

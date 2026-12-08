@@ -538,6 +538,17 @@ def unflag_count(ep):
 SEP_EXPLICIT = re.compile(r'Sếp\s+(ghi rõ|chốt rõ|nói rõ|cho áp|yêu cầu áp)|áp (luôn |cả )?cho (tập )?E\d{3}', re.I)
 
 
+def _at_or_past_4b(ep) -> bool:
+    """True nếu tập đã vào hoặc qua bước 4b (có edl.json với scenes, step từ 4b trở đi, hoặc đã có cổng từ plan-lint trở đi)."""
+    if rz.past_4b(ep):
+        return True
+    st = str((rz.status(ep) or {}).get('step') or '')
+    if re.match(r'^(4[b-e]|5|6|trong-kho)', st):
+        return True
+    return any(g['gate'].startswith(('plan-lint', 'prep-assets', 'sheet', 'audio-master', 'chapter:', 'render-check', 'final'))
+               for g in rz.gates(ep))
+
+
 def cmd_upgrade_core(a):
     """Luật cứng 16: tập chạy trên bản core/ lúc mở. Đổi bản giữa tập chỉ khi MrBeast duyệt; ghi log, cổng bị ảnh hưởng tự mất ĐẠT
     theo mã băm (sigs)."""
@@ -547,9 +558,13 @@ def cmd_upgrade_core(a):
     # A4 (tổng kết E001-E005): phân loại lần nâng; "cai-tien" (không phải luật Sếp, không phải lỗi chặn) chỉ trước bước 4b
     # (chưa có edl.json), vì sau đó mỗi lần nâng có thể kéo theo render lại và chấm lại chương (V14 mục 11)
     # B2 (Sếp duyệt 2026-12-08): luật Sếp chốt mới mặc định áp từ tập mở sau; chỉ đưa vào tập đang làm khi Sếp ghi rõ tập đó
+    # F1 v5.2 (Sếp duyệt 2026-12-09, từ E008): tập đã vào/qua bước 4b bị chặn --kind sep trừ khi lý do có cụm "chấp nhận dừng tập"
     if a.kind == 'sep' and not ('Sếp' in a.reason and rz.code_of(ep) in a.reason and SEP_EXPLICIT.search(a.reason)):
         sys.exit(f'upgrade-core --kind sep bị từ chối: luật Sếp chốt mới mặc định áp từ tập mở sau. Chỉ nâng {rz.code_of(ep)} khi Sếp '
                  f'ghi rõ áp cho tập này; lý do phải chép lời đó, vd "MrBeast quyết 2026-12-08: Sếp ghi rõ áp cho {rz.code_of(ep)} ..."')
+    if a.kind == 'sep' and rz.v52(ep) and _at_or_past_4b(ep) and 'chấp nhận dừng tập' not in a.reason.lower():
+        sys.exit(f'upgrade-core --kind sep bị từ chối (F1 v5.2): {rz.code_of(ep)} đã vào/qua bước 4b. Tập đang chạy không chờ luật mới '
+                 '(chỉ --kind chan cho lỗi chặn). Muốn áp luật Sếp sau 4b, lý do phải có cụm "chấp nhận dừng tập" (Sếp duyệt 2026-12-09)')
     if a.kind == 'cai-tien' and rz.past_4b(ep):
         sys.exit('upgrade-core --kind cai-tien bị từ chối: tập đã qua bước 4b (có edl.json). Cải tiến chờ tập sau; '
                  'luật Sếp chốt dùng --kind sep, lỗi máy chặn tập dùng --kind chan')
@@ -653,13 +668,79 @@ def policy_check(ep, key, gate):
 
 
 STEPS = [  # (bước, tiền tố cổng)
-    ('kich-ban', ('promise', 'facts', 'script-machine', 'script')),
+    ('kich-ban', ('promise', 'facts', 'script-machine', 'script', 'coverage-machine', 'coverage')),
     ('thu-ten-giong', ('lexicon', 'voice-machine', 'voice')),
-    ('ke-hoach-canh-anh-ghep', ('plan-lint', 'sheet-run', 'asset')),
+    ('ke-hoach-canh-anh-ghep', ('plan-lint', 'prep-assets', 'sheet-run', 'asset')),
     ('thumbnail-metadata', ('thumbnail', 'thumbnail-gpt', 'thumbnail-vidiq', 'meta')),
-    ('cham-chuong', ('chapter:',)),
+    ('cham-chuong', ('frame-check:', 'chapter:')),
     ('ban-cuoi-chot', ('audio-master', 'render-check', 'final', 'vs-reference', 'package')),
 ]
+
+
+def _step_from_gates(ep, G: list[dict], st: dict) -> str:
+    """F9 v5.2: suy ra bước thực tế của tập từ cổng thật (tránh ô step trong status.yaml bị kẹt ở 4b-ke-hoach)."""
+    if str(st.get('step', '')).startswith('trong-kho') or st.get('published'):
+        return str(st.get('step') or 'trong-kho')
+    if (ep / 'qa' / 'signoff.json').exists():
+        return '6c-chot'
+    stages = [
+        (('promise', 'facts', 'script', 'coverage', 'hook'), '3-kich-ban'),
+        (('lexicon', 'voice'), '4a-giong'),
+        (('plan-lint', 'reuse'), '4b-ke-hoach'),
+        (('prep-assets', 'asset', 'sheet'), '4c-4d-dung'),
+        (('audio-master', 'frame-check:', 'chapter:'), '4e-chuong'),
+        (('render-check', 'final', 'vs-reference', 'package', 'meta'), '6-ban-cuoi'),
+    ]
+    best = -1
+    for g in G:
+        for i, (pre, _) in enumerate(stages):
+            if any(g['gate'].startswith(x) for x in pre):
+                best = max(best, i)
+    return stages[best][1] if best >= 0 else str(st.get('step') or '2-tu-lieu')
+
+
+def _dead_time(ep, G_all: list[dict], lt: list) -> dict:
+    """F9 v5.2: tách thời gian chết (chet_phut) theo 3 lý do: cho_luat, cho_nguoi, cho_hang_doi_nang (+ khac, tong).
+    - cho_hang_doi_nang: tổng phút ghi bởi rz.heavy_slot trong log.md + các khoảng lặng >= 15p trước dòng heavy_slot.
+    - cho_luat: các khoảng lặng >= 15p kết thúc tại upgrade-core / chờ luật.
+    - cho_nguoi: các khoảng lặng >= 15p kết thúc tại gỡ cờ dừng / ngoại lệ / duyệt.
+    - khac: khoảng lặng >= 15p không rõ nhóm trên."""
+    logged_heavy = 0.0
+    for _, x in lt:
+        m = re.search(r'chờ hàng đợi nặng\s+([\d.]+)\s*phút', x)
+        if m:
+            logged_heavy += float(m.group(1))
+    # gom nhãn sự kiện theo timestamp
+    by_ts: dict = {}
+    for g in G_all:
+        t = _ts(g['ts'])
+        lbl = f"override:{g['gate']}" if g['gate'].startswith('override:') else g['gate']
+        by_ts.setdefault(t, []).append(lbl)
+    for t, x in lt:
+        by_ts.setdefault(t, []).append(x)
+    ev = sorted(by_ts.items())
+    cho_luat = cho_nguoi = gap_heavy = khac = 0.0
+    for (ta, _), (tb, labels_b) in zip(ev, ev[1:]):
+        dt_min = (tb - ta).total_seconds() / 60
+        if dt_min < 15:
+            continue
+        blob = ' | '.join(labels_b).lower()
+        if 'upgrade-core' in blob or 'chờ luật' in blob or 'luật mới' in blob:
+            cho_luat += dt_min
+        elif 'heavy_slot' in blob or 'hàng đợi nặng' in blob:
+            gap_heavy += dt_min
+        elif 'gỡ cờ dừng' in blob or 'ngoại lệ' in blob or 'override:' in blob or 'duyệt' in blob:
+            cho_nguoi += dt_min
+        else:
+            khac += dt_min
+    cho_hang_doi = max(logged_heavy, gap_heavy)
+    return {
+        'cho_luat': round(cho_luat),
+        'cho_nguoi': round(cho_nguoi),
+        'cho_hang_doi_nang': round(cho_hang_doi),
+        'khac': round(khac),
+        'tong': round(cho_luat + cho_nguoi + cho_hang_doi + khac),
+    }
 
 
 def _ts(x):
@@ -668,18 +749,21 @@ def _ts(x):
 
 
 def metrics(ep):
-    """Số đo một tập từ sổ cổng, nhật ký và lượt chạy model (bộ máy bản 5, đợt 1 phần 3). Không cần ghi tay."""
+    """Số đo một tập từ sổ cổng, nhật ký và lượt chạy model (bộ máy bản 5, đợt 1 phần 3; F9 v5.2). Không cần ghi tay."""
     import json  # noqa: PLC0415
-    G = [g for g in rz.gates(ep) if not g['gate'].startswith('override:')]
+    G_all = rz.gates(ep)
+    G = [g for g in G_all if not g['gate'].startswith('override:')]
     logl = (ep / 'log.md').read_text(encoding='utf-8').splitlines() if (ep / 'log.md').exists() else []
     lt = [(_ts(m.group(1)), m.group(2)) for l in logl if (m := re.match(r'^- (\d{4}-\d\d-\d\dT[\d:]+) (.*)', l))]
-    out = {'steps': {}, 'gates': {}}
+    out = {'step': _step_from_gates(ep, G_all, rz.status(ep)), 'steps': {}, 'time_min': {}, 'gates': {}}
     for name, pre in STEPS:
         gs = [g for g in G if any(g['gate'] == p or (p.endswith(':') and g['gate'].startswith(p)) for p in pre)]
         if gs:
             t0, t1 = _ts(gs[0]['ts']), _ts(gs[-1]['ts'])
-            out['steps'][name] = {'tu': gs[0]['ts'][11:16], 'den': gs[-1]['ts'][11:16], 'phut': round((t1 - t0).total_seconds() / 60),
+            phut = round((t1 - t0).total_seconds() / 60)
+            out['steps'][name] = {'tu': gs[0]['ts'][11:16], 'den': gs[-1]['ts'][11:16], 'phut': phut,
                                   'luot': len(gs), 'truot': sum(g['verdict'] == 'KHÔNG ĐẠT' for g in gs)}
+            out['time_min'][name] = phut
     for g in G:
         k = 'chapter' if g['gate'].startswith('chapter:') else g['gate']
         d = out['gates'].setdefault(k, {'luot': 0, 'truot': 0})
@@ -718,6 +802,7 @@ def metrics(ep):
     gaps = [(b - a).total_seconds() / 60 for a, b in zip(ev, ev[1:])]
     out['lam_that_phut'] = round(sum(g for g in gaps if g < 15))
     out['cho_phut'] = round(sum(g for g in gaps if g >= 15))
+    out['chet_phut'] = _dead_time(ep, G_all, lt)
     tts = sum(int(m.group(1)) for _, x in lt for m in [re.search(r'\((\d+) ký tự(?: TTS)?\)|(\d+) ký tự TTS', x)] if m and m.group(1))
     tts += sum(int(m.group(1)) for _, x in lt for m in [re.search(r', (\d+) ký tự TTS', x)] if m)
     led = ep / 'qa' / 'tts_ledger.jsonl'
@@ -798,7 +883,7 @@ def cmd_metrics(a):
     ep = rz.episode_dir(a.episode)
     m = metrics(ep)
     if a.save:
-        rz.set_status(ep, metrics=m, time_min={k: v['phut'] for k, v in m['steps'].items()})
+        rz.set_status(ep, metrics=m, time_min=m['time_min'], step=m['step'])
     import yaml  # noqa: PLC0415
     print(yaml.safe_dump(m, allow_unicode=True, sort_keys=False, width=140))
     miss = [k for k, v in m.get('tien_usd', {}).items() if v is None and k != 'tong_da_biet_gia']

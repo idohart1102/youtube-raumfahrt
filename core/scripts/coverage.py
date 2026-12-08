@@ -154,6 +154,8 @@ def check(ep):
     import roles  # noqa: PLC0415
     if roles.applies(ep):  # luồng v5 (E006+): cảnh báo nguồn tập trung; tập cũ: xem bằng --concentration (không đổi kết quả cổng)
         W += concentration_warnings(ep, ss, rows)
+    if rz.v52(ep):  # F3 v5.2 (E008+): cảnh báo khi stand_in > 15% thời lượng một chương
+        W += stand_in_chapter_warnings(ep, ss, rows)
     return ss, rows, E, W
 
 
@@ -262,6 +264,28 @@ def concentration_warnings(ep, ss, rows):
             'trước kế hoạch cảnh (luồng v5, chỉ cảnh báo)' for ch, k, r, s, c in concentration(ep, ss, rows)]
 
 
+def stand_in_chapter(ep, ss, rows, limit=None):
+    """F3 v5.2 (E008+): cảnh báo khi đoạn đứng thay (stand_in) chiếm > v52.stand_in_max_ratio_ch (15%) thời lượng dự kiến của
+    một chương. Trả [(chương, tỉ lệ, giây đứng thay, giây chương)]."""
+    limit = float(limit if limit is not None else (rz.CFG.get('v52') or {}).get('stand_in_max_ratio_ch', 0.15))
+    wpm = rz.CFG['voice'].get('words_per_min', WPM)
+    st, tot = {}, {}
+    for i, text in ss:
+        ch = i.split('_')[0]
+        dur = max(1.0, len(text.split()) / wpm * 60)
+        tot[ch] = tot.get(ch, 0.0) + dur
+        if (rows.get(i) or {}).get('kind') == 'đứng thay':
+            st[ch] = st.get(ch, 0.0) + dur
+    return [(ch, st[ch] / tot[ch], st[ch], tot[ch]) for ch in sorted(st) if tot.get(ch) and st[ch] / tot[ch] > limit]
+
+
+def stand_in_chapter_warnings(ep, ss, rows, limit=None):
+    lim = float(limit if limit is not None else (rz.CFG.get('v52') or {}).get('stand_in_max_ratio_ch', 0.15))
+    return [f'{ch}: đứng thay (stand_in) dự kiến {r:.0%} thời lượng chương ({s:.0f}/{c:.0f} s, ngưỡng {lim:.0%}, F3 v5.2): '
+            'săn thêm ảnh NASA PD đúng sự kiện / trang báo cáo gốc trước khi lập kế hoạch'
+            for ch, r, s, c in stand_in_chapter(ep, ss, rows, limit=lim)]
+
+
 def frames_strip(ep, foot, ref, out):
     """3 khung đều nhau trong mốc (hoặc ảnh tĩnh thu nhỏ) ghép ngang thành một ảnh."""
     f = foot[ref['key']]
@@ -327,6 +351,7 @@ def review(ep, ss, rows, full=False):
     kept = len(results)
     ent = entities(ep) if rz.v3(ep) else {}
     PAGE = 8
+    any_fb, gate_model = False, rz.CFG['models']['gpt_review']
     for n in range(0, len(items), PAGE):
         page = items[n:n + PAGE]
         desc = '\n'.join(f'Ảnh {k + 1} = đoạn {i}, mốc {ref["raw"]} ({foot[ref["key"]].get("title", "")}, năm tư liệu '
@@ -348,8 +373,14 @@ def review(ep, ss, rows, full=False):
                   'sai sứ mệnh/vật, sai thời đại/vật hiện đại, đứng thay bị gán ngày/nơi, thiếu chính nơi/người có tên, '
                   'khác cảnh lời kể (đúng sứ mệnh nhưng khác việc đang kể), khác.\n'
                   'Ghi chú một câu tiếng Việt. Không đoán điều không thấy.\n\n' + desc)
-        res = gpt_review.codex(prompt, [x[4] for x in page], SCHEMA).get('rows', [])
-        gpt_review.jlog(ep, {'mode': 'coverage', 'n': len(page)})
+        if hasattr(gpt_review, 'call_with_fallback'):
+            res_obj, used_m, used_fb = gpt_review.call_with_fallback(prompt, [x[4] for x in page], SCHEMA, ep=ep, mode='coverage')
+        else:
+            res_obj, used_m, used_fb = gpt_review.codex(prompt, [x[4] for x in page], SCHEMA), rz.CFG['models']['gpt_review'], False
+        if used_fb:
+            any_fb, gate_model = True, used_m
+        res = res_obj.get('rows', [])
+        gpt_review.jlog(ep, {'mode': 'coverage', 'n': len(page), 'model': used_m, **({'fallback': True} if used_fb else {})})
         for r in res:
             k = int(r.get('img', 0)) - 1
             if 0 <= k < len(page):
@@ -363,14 +394,14 @@ def review(ep, ss, rows, full=False):
     miss = len(items) - (len(results) - kept)
     from collections import Counter  # noqa: PLC0415
     by = Counter(r.get('etype', '-') for r in results if r['verdict'] != 'ĐÚNG')
-    out.write_text('# GPT 6.2 sol soi bảng phủ tư liệu\n\n'
+    out.write_text(f'# {gate_model}{" [dự phòng F2]" if any_fb else ""} soi bảng phủ tư liệu\n\n'
                    + (('Loại lỗi (ĐỨNG THAY + SAI): ' + ', '.join(f'{k} {n}' for k, n in by.most_common()) + '\n\n') if by else '')
                    + '| Đoạn | Mốc | Người lập khai | Kết luận | Loại lỗi | Ghi chú |\n|---|---|---|---|---|---|\n'
                    + ''.join(f"| {r['seg']} | {r['ref']} | {r['decl']} | {r['verdict']} | {r.get('etype', '-')} | {r['note']} |\n" for r in results)
                    + (f'\n{miss} mốc không có kết quả (chấm lại sau khi sửa bảng).\n' if miss else ''), encoding='utf-8')
     ok = not bad and results and not miss
-    rz.gate_log(ep, 'coverage', 'ĐẠT' if ok else 'KHÔNG ĐẠT', rz.CFG['models']['gpt_review'], out,
-                note=f'{len(results)} mốc ({kept} giữ từ lượt trước), {len(bad)} SAI', in_sha=sigs.current(ep, 'coverage'))
+    rz.gate_log(ep, 'coverage', 'ĐẠT' if ok else 'KHÔNG ĐẠT', gate_model, out,
+                note=f'{len(results)} mốc ({kept} giữ từ lượt trước), {len(bad)} SAI', in_sha=sigs.current(ep, 'coverage'), fallback=any_fb)
     import shutil  # noqa: PLC0415  ảnh khung tạm gửi người chấm: xóa ngay sau lượt chấm (luật cứng 13), báo cáo đã lưu
     shutil.rmtree(run, ignore_errors=True)
     print(f'coverage: {"ĐẠT" if ok else "KHÔNG ĐẠT"} ({len(results)} mốc, {len(bad)} SAI) → {out}')

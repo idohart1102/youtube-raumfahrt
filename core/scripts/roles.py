@@ -106,6 +106,22 @@ def gpt(ep: Path | None = None) -> tuple[str, str]:
     return M['gpt_review'], str((R.get('efforts') or {}).get('gpt_review', 'medium'))
 
 
+def fallback_review_chain(ep: Path | None = None) -> list[str]:
+    """F2 v5.2 (Sếp duyệt 2026-12-09): chuỗi dự phòng cho vai soi hình/kiểm chéo (cx/gpt-6.2-sol → gemini-4-neon-high).
+    Áp từ v52.from (E008); tập trước E008 giữ nguyên 1 model chính (không tự chuyển)."""
+    primary = gpt(ep)[0]
+    if ep is not None and not rz.v52(ep):
+        return [primary]
+    raw = list((rz.CFG.get('v52') or {}).get('fallback_review') or [primary, M['gemini_high']])
+    return raw if raw else [primary]
+
+
+def fallback_review_model(ep: Path | None = None) -> str | None:
+    """Model dự phòng khi model soi hình chính (cx/gpt-6.2-sol) lỗi 2 lần liên tiếp, hoặc None nếu không có."""
+    c = fallback_review_chain(ep)
+    return c[1] if len(c) > 1 else None
+
+
 def image_model(ep: Path | None = None) -> str:
     if ep is not None and not applies(ep):
         return M['image']

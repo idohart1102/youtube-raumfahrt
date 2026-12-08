@@ -433,3 +433,71 @@ def oton_heard(ep: Path, oton: dict, foot: dict, min_share: float = 0.4) -> list
     if dirty and cache_p.parent.exists():
         rz.save_json(cache_p, cache)
     return out
+
+
+def _midword_hits(words: list[dict], cut_in: float, cut_out: float, p0: float, margin: float = 0.05) -> list[tuple[str, str, float, float]]:
+    """Tìm từ bị cắt giữa tại mốc đầu (cut_in) hoặc mốc cuối (cut_out). Trả [(đầu|cuối, từ, w_start_abs, w_end_abs)]."""
+    rel_in, rel_out = cut_in - p0, cut_out - p0
+    hits = []
+    for w in words or []:
+        ws, we = float(w.get('s', 0)), float(w.get('e', 0))
+        if we - ws <= 2 * margin:
+            continue
+        if ws + margin < rel_in < we - margin:
+            hits.append(('đầu', str(w.get('w') or '').strip(), p0 + ws, p0 + we))
+        if ws + margin < rel_out < we - margin:
+            hits.append(('cuối', str(w.get('w') or '').strip(), p0 + ws, p0 + we))
+    return hits
+
+
+def oton_cut_midword(ep: Path, oton: dict, foot: dict, margin: float = 0.05) -> list[str]:
+    """F4 v5.2 (E008+): kiểm điểm cắt tiếng gốc không cắt giữa từ bằng mốc từng từ của Whisper (lỗi E007 cắt cụt 'Terminate').
+    Chạy Whisper trên cửa sổ nới ±0,5 s quanh [in, in+dur], cache ở media/.oton_cut.json (hoặc dùng `words` đã gắn sẵn nếu có).
+    Không có Whisper hoặc file nguồn thì bỏ qua, không chặn."""
+    import tempfile  # noqa: PLC0415
+    cache_p = ep / 'media' / '.oton_cut.json'
+    cache = rz.load_json(cache_p, {}) if cache_p.parent.exists() else {}
+    py = rz.HUB / rz.CFG['paths']['whisper_python']
+    out, dirty = [], False
+    pad = 0.5
+    for k, o in (oton or {}).items():
+        if o.get('in') is None or not o.get('dur'):
+            continue
+        cut_in, dur = float(o['in']), float(o['dur'])
+        cut_out = cut_in + dur
+        p0 = max(0.0, cut_in - pad)
+        if isinstance(o.get('words'), list):
+            words = o['words']
+            w_p0 = float(o.get('words_offset', p0))
+        else:
+            f = foot.get(o.get('src')) or {}
+            src = ep / f.get('file', '_')
+            if not src.is_file():
+                continue
+            key = rz.sha(src.stat().st_size, round(cut_in, 2), round(dur, 2), 'cut', n=16)
+            rec = cache.get(key)
+            if rec is None:
+                if not py.exists():
+                    continue
+                span = (cut_out + pad) - p0
+                with tempfile.TemporaryDirectory() as td:
+                    wav = Path(td) / f'{k}.wav'
+                    subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', f'{p0:.3f}', '-t',
+                                    f'{span:.3f}', '-i', str(src), '-vn', '-ac', '1', '-ar', '16000', str(wav)])
+                    env = {**os.environ, 'RZ_WHISPER_LANG': str(f.get('lang') or 'en'), 'HF_HUB_OFFLINE': '1'}
+                    subprocess.run([str(py), '-I', str(rz.CORE / 'scripts' / 'whisper_words.py'), rz.CFG['paths']['whisper_model'], td,
+                                    str(wav)], capture_output=True, text=True, env=env, timeout=300)
+                    wj = Path(td) / f'{k}.words.json'
+                    words = json.loads(wj.read_text(encoding='utf-8')).get('words', []) if wj.exists() else []
+                rec = {'p0': p0, 'words': words}
+                cache[key] = rec
+                dirty = True
+            words = rec.get('words') or []
+            w_p0 = float(rec.get('p0', p0))
+        for side, word, ws, we in _midword_hits(words, cut_in, cut_out, w_p0, margin=margin):
+            at = cut_in if side == 'đầu' else cut_out
+            out.append(f'{k}: điểm cắt {side} ({at:.2f} s) cắt giữa từ "{word}" (Whisper {ws:.2f}–{we:.2f} s, F4 v5.2): '
+                       f'dời mốc {"in" if side == "đầu" else "dur"} ra ngoài từ')
+    if dirty and cache_p.parent.exists():
+        rz.save_json(cache_p, cache)
+    return out

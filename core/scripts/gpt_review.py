@@ -144,9 +144,62 @@ def codex(prompt, images, schema, effort=None, tries=2):
     return call_9router(prompt, images, schema, effort=effort, tries=tries)
 
 
+def call_neon_fallback(prompt, images=(), schema=None, model=None):
+    """F2 v5.2 (Sếp duyệt 2026-12-09): gọi Gemini 4 Neon High (qua agy) làm dự phòng khi cx/gpt-6.2-sol lỗi 2 lần liên tiếp."""
+    import shutil  # noqa: PLC0415
+    import gemini_run  # noqa: PLC0415
+    fb_model = model or rz.CFG['models']['gemini_high']
+    with tempfile.TemporaryDirectory(prefix='rz-fb-') as td:
+        tdp = Path(td)
+        img_names = []
+        for idx, im in enumerate(images or ()):
+            p = Path(im)
+            if p.exists():
+                dst = tdp / f'img_{idx + 1}{p.suffix or ".jpg"}'
+                shutil.copy2(p, dst)
+                img_names.append(dst.name)
+        full = prompt
+        if img_names:
+            full = f'File ảnh trong thư mục làm việc (mở và xem trực tiếp): {", ".join(img_names)}\n\n' + full
+        if schema is not None:
+            full += ('\n\nCHỈ trả về MỘT đối tượng JSON hợp lệ khớp đúng JSON Schema sau '
+                     '(không markdown fence, không giải thích thêm):\n' + json.dumps(schema, ensure_ascii=False))
+        rc, out, err, _ = gemini_run.run_agy(fb_model, full, tdp, 600)
+        if rc != 0 or not out.strip():
+            raise RuntimeError(f'dự phòng {fb_model} lỗi (rc={rc}): {(err or out)[:300]}')
+        if schema is None:
+            return out
+        try:
+            return json.loads(out)
+        except json.JSONDecodeError:
+            m = re.search(r'\{.*\}', out, re.S)
+            if not m:
+                raise RuntimeError(f'dự phòng {fb_model} không trả JSON hợp lệ: {out[:200]}') from None
+            return json.loads(m.group(0))
+
+
+def call_with_fallback(prompt, images=(), schema=None, effort=None, tries=2, ep=None, mode=''):
+    """F2 v5.2: thử cx/gpt-6.2-sol (2 lần qua codex); nếu lỗi 2 lần liên tiếp và tập áp v5.2 (E008+) thì tự chuyển sang
+    gemini-4-neon-high (ngoại lệ đứng sẵn Điều 8), ghi log.md. Trả (kết quả, model_dùng, fallback_bool)."""
+    try:
+        if effort is None and tries == 2:
+            res = codex(prompt, images, schema)
+        else:
+            res = codex(prompt, images, schema, effort=effort, tries=tries)
+        return res, MODEL, False
+    except RuntimeError as e:
+        fb = roles.fallback_review_model(ep)
+        if not fb:
+            raise
+        if ep is not None:
+            rz.log(ep, f'F2 dự phòng soi hình ({mode or "review"}): {MODEL} lỗi 2 lần → tự chuyển sang {fb} ({str(e)[:120]})')
+        print(f'F2 dự phòng ({mode or "review"}): {MODEL} lỗi 2 lần → chuyển sang {fb}', flush=True)
+        return call_neon_fallback(prompt, images=images, schema=schema, model=fb), fb, True
+
+
 def jlog(ep, rec):
     with (ep / 'qa' / 'gpt_review.jsonl').open('a', encoding='utf-8') as f:
-        f.write(json.dumps({'ts': rz.now(), 'model': MODEL, **rec}, ensure_ascii=False) + '\n')
+        f.write(json.dumps({'ts': rz.now(), 'model': rec.get('model') or MODEL, **rec}, ensure_ascii=False) + '\n')
 
 
 def open_sheet_rows(ep, ids=None) -> dict:
@@ -355,9 +408,10 @@ def do_sheet(a, ep):
                   'chú ở issue. issue/fix viết tiếng Việt, ngắn, nêu khung nào và cách sửa cụ thể (đổi đoạn tư liệu, dời mốc vào, '
                   'đổi sang hình đúng thời đại hoặc khai stand_in nếu chỉ là hình đứng thay và lời không khẳng định đó là chính sự kiện; tạo lại ảnh AI...). Từ E002 không có nhãn Symbolbild trên hình.')
         try:
-            return p, ids, codex(prompt + who, [p] + ([board] if board else []), SCHEMA_SHEET).get('scenes', []), None
+            res_obj, used_m, used_fb = call_with_fallback(prompt + who, [p] + ([board] if board else []), SCHEMA_SHEET, ep=ep, mode='sheet')
+            return p, ids, res_obj.get('scenes', []), None, used_m, used_fb
         except Exception as e:  # noqa: BLE001  (một trang lỗi không làm mất các trang khác)
-            return p, ids, [], str(e)[:200]
+            return p, ids, [], str(e)[:200], MODEL, False
 
     with ThreadPoolExecutor(a.jobs) as ex:
         results = list(ex.map(one, pages))
@@ -369,9 +423,12 @@ def do_sheet(a, ep):
     rows, passed, missed, errs = [], [], [], []
     cap = rz.CFG['caps']['sheet'] + int((rz.status(ep).get('cap_bonus') or {}).get('sheet', 0))
     over = []
+    any_fb, gate_model = False, MODEL
     # cảnh có khung trống/thiếu media lúc chấm (media mất giữa chừng): không tính lượt trượt, không ghi duyệt (sổ lỗi 79)
     voided = unusable(ep, man, by_id, [p for p, *_ in results])
-    for p, ids, scenes, err in results:
+    for p, ids, scenes, err, used_m, used_fb in results:
+        if used_fb:
+            any_fb, gate_model = True, used_m
         if err:
             errs.append(f'{p.name}: {err}')
             continue
@@ -387,7 +444,8 @@ def do_sheet(a, ep):
                 missed.append(sid)
                 continue
             if s['verdict'] == 'ĐẠT':
-                ok[sid] = {'h0': man[sid]['h0'], 'by': MODEL, 'page_sha': rz.file_sha(p), 'ts': rz.now(), 'note': s['issue']}
+                ok[sid] = {'h0': man[sid]['h0'], 'by': used_m, 'page_sha': rz.file_sha(p), 'ts': rz.now(), 'note': s['issue'],
+                           **({'fallback': True} if used_fb else {})}
                 passed.append(sid)
             else:
                 ok.pop(sid, None)
@@ -395,14 +453,15 @@ def do_sheet(a, ep):
                 if rounds[sid] >= cap:
                     over.append(sid)
                 rows.append(f"| {p.name} | {sid} | [{s['severity']}] {s['issue']} | {s['fix']} |".replace('\n', ' '))
-        jlog(ep, {'mode': 'sheet', 'page': p.name, 'page_sha': rz.file_sha(p),
+        jlog(ep, {'mode': 'sheet', 'page': p.name, 'page_sha': rz.file_sha(p), 'model': used_m,
+                  **({'fallback': True} if used_fb else {}),
                   'complete': not any(i not in got for i in ids) and not any(i in voided for i in ids),
                   'scenes': scenes, **({'voided': {i: voided[i] for i in ids if i in voided}} if any(i in voided for i in ids) else {})})
     rz.save_json(ep / 'qa' / 'sheet_ok.json', ok)
     rz.save_json(ep / 'qa' / 'sheet_rounds.json', rounds)
     scene_ids.snapshot(ep)  # bản đã soi của edl chính: timeline.py ghép id theo bản này, không theo lần chạy nháp (sổ lỗi 78)
     out = ep / 'qa' / 'sheet_review.md'
-    out.write_text(f'# Soi ảnh ghép ({MODEL}, {rz.now()})\n\nTrang: {", ".join(p.name for p, *_ in results)}\n\n'
+    out.write_text(f'# Soi ảnh ghép ({gate_model}{" [dự phòng F2]" if any_fb else ""}, {rz.now()})\n\nTrang: {", ".join(p.name for p, *_ in results)}\n\n'
                    f'## Cần sửa ({len(rows)})\n| Trang | Cảnh | Lỗi | Cách sửa |\n|---|---|---|---|\n' + '\n'.join(rows) +
                    f'\n\n## Đạt ({len(passed)})\n{", ".join(passed)}\n'
                    + (f'\n## Bị bỏ sót, chạy lại các trang này ({len(missed)})\n{", ".join(missed)}\n' if missed else '')
@@ -414,9 +473,9 @@ def do_sheet(a, ep):
     if rz.load_json(ep / 'qa' / 'sheet_rounds_first.json') is None and judged:
         rz.save_json(ep / 'qa' / 'sheet_rounds_first.json', {'fail_rate': round(len(rows) / judged, 3)})
         rz.set_status(ep, first_pass_sheet_fail=round(len(rows) / judged, 3))
-    rz.gate_log(ep, 'sheet-run', 'ĐẠT' if not rows and not missed and not errs and not voided else 'KHÔNG ĐẠT', MODEL, out,
+    rz.gate_log(ep, 'sheet-run', 'ĐẠT' if not rows and not missed and not errs and not voided else 'KHÔNG ĐẠT', gate_model, out,
                 note=f'{len(rows)} sửa, {len(missed)} bỏ sót, {len(errs)} trang lỗi'
-                + (f', {len(voided)} cảnh khung trống không tính lượt' if voided else ''))
+                + (f', {len(voided)} cảnh khung trống không tính lượt' if voided else ''), fallback=any_fb)
     if over:
         rz.set_status(ep, can_sep=True, can_sep_reason=f'ảnh ghép: cảnh {", ".join(over)} trượt {cap} lượt')
         print(f'DỪNG: cảnh {", ".join(over)} trượt {cap} lượt → can_sep, báo Sếp')
@@ -476,14 +535,18 @@ def do_asset(a, ep, thumb=False):
         refs = [ep / r for r in v.get('refs', []) if (ep / r).exists()][:4]
         prompt = asset_prompt(ep, v, thumb, R)
         try:
-            return k, v, codex(prompt, [v['file'], *refs], SCHEMA_ASSET)
+            r, used_m, used_fb = call_with_fallback(prompt, [v['file'], *refs], SCHEMA_ASSET, ep=ep, mode='thumb' if thumb else 'asset')
+            return k, v, r, used_m, used_fb
         except Exception as e:  # noqa: BLE001
-            return k, v, {'error': str(e)[:200]}
+            return k, v, {'error': str(e)[:200]}, MODEL, False
 
     with ThreadPoolExecutor(a.jobs) as ex:
         res = list(ex.map(one, todo.items()))
     rows, bad = [], []
-    for k, v, r in res:
+    any_fb, gate_model = False, MODEL
+    for k, v, r, used_m, used_fb in res:
+        if used_fb:
+            any_fb, gate_model = True, used_m
         h = rz.file_sha(v['file'], 10)
         if 'error' in r:
             print(f'{k}: lỗi gọi GPT ({r["error"]}), chạy lại sau')
@@ -492,17 +555,18 @@ def do_asset(a, ep, thumb=False):
         note = r['note'].replace('|', '/').replace('\n', ' ')
         if not thumb and v.get('kind') == 'illustration' and r['looks_photo']:
             r['verdict'], note = 'LOẠI', note + ' | ảnh khai "illustration" nhưng trông như ảnh thật: đổi sang photoreal (để người đăng bật ô nhãn YouTube; E001 còn nhãn trên hình) hoặc làm lại kiểu minh họa'
-        rows.append(f"| {k}.png@{h} | {r['verdict']} | {note} [{MODEL}] |")
+        rows.append(f"| {k}.png@{h} | {r['verdict']} | {note} [{used_m}] |")
         if r['verdict'] != 'ĐẠT':
             bad.append(k)
-        jlog(ep, {'mode': 'thumb' if thumb else 'asset', 'file': f'{k}.png', 'sha': h, **r})
+        jlog(ep, {'mode': 'thumb' if thumb else 'asset', 'file': f'{k}.png', 'sha': h, 'model': used_m,
+                  **({'fallback': True} if used_fb else {}), **r})
     out.write_text(done.rstrip('\n') + '\n' + '\n'.join(rows) + '\n', encoding='utf-8')
     gate = 'thumbnail-gpt' if thumb else 'asset'
     # cổng tính trên MỌI ảnh hiện có (ảnh LOẠI không được chấm lại nên lượt chạy sau không được làm cổng thành ĐẠT)
     miss = sigs.asset_missing(ep) if not thumb else sigs.thumbs_missing(ep)
     bad = bad or miss
-    rz.gate_log(ep, gate, 'ĐẠT' if not bad else 'KHÔNG ĐẠT', MODEL, out, note=f'chưa ĐẠT: {", ".join(bad) or "không"}',
-                in_sha=sigs.current(ep, gate))
+    rz.gate_log(ep, gate, 'ĐẠT' if not bad else 'KHÔNG ĐẠT', gate_model, out, note=f'chưa ĐẠT: {", ".join(bad) or "không"}',
+                in_sha=sigs.current(ep, gate), fallback=any_fb)
     print('\n'.join(rows) or 'không có ảnh cần duyệt')
 
 
@@ -560,9 +624,11 @@ def do_reuse(a, ep):
                 q = (f'Ba ảnh đầu là cảnh {i}, ba ảnh sau là cảnh {j} trong cùng một phim tài liệu. Người xem có thấy đây là CÙNG MỘT '
                      'đoạn phim bị dùng lại không? TRÙNG nếu cùng cú máy, cùng người/vật, cùng góc; KHÁC CẢNH nếu chỉ giống màu, '
                      'giống nền trời đêm hay cùng loại cảnh. Ghi chú một câu tiếng Việt.')
-            r = codex(q, ims, SCHEMA_REUSE)
-        res[i] = {'verdict': r['verdict'], 'partner': j, 'note': r['note'], 'h': h, 'ts': rz.now(), 'by': MODEL}
-        jlog(ep, {'mode': 'reuse', 'scene': i, 'partner': j, 'verdict': r['verdict']})
+            r, used_m, used_fb = call_with_fallback(q, ims, SCHEMA_REUSE, ep=ep, mode='reuse')
+        res[i] = {'verdict': r['verdict'], 'partner': j, 'note': r['note'], 'h': h, 'ts': rz.now(), 'by': used_m,
+                  **({'fallback': True} if used_fb else {})}
+        jlog(ep, {'mode': 'reuse', 'scene': i, 'partner': j, 'verdict': r['verdict'], 'model': used_m,
+                  **({'fallback': True} if used_fb else {})})
         print(f"{i} ~ {j}: {r['verdict']} ({r['note']})")
     for i in plan:
         if plan[i].get('reuse_ok') and i not in pairs:
@@ -604,16 +670,17 @@ def do_hook(a, ep):
             d.text((x + 6, y + 4), f"{c['id']}  {c['src']} {c.get('in', '')}", fill=(143, 211, 255))
         sheet = ep / 'qa' / 'hook_sheet.jpg'
         page.save(sheet, quality=88)
-    r = codex('Đây là các ứng viên cho 5 giây ĐẦU TIÊN của một phim tài liệu lịch sử vũ trụ trên YouTube (khán giả Đức). Xếp hạng TẤT CẢ '
-              'ứng viên từ mạnh nhất tới yếu nhất (trường rank = danh sách id). Tiêu chí: hình nét, bố cục mạnh, gợi đúng câu chuyện, '
-              'người xem muốn xem tiếp; trừ điểm nếu có chữ của phim gốc, logo, khung hỏng; loại khỏi 3 hạng đầu nếu là cảnh tử nạn '
-              'hay thi thể. Ghi chú một câu tiếng Việt vì sao hạng 1. Mô tả ứng viên: '
-              + '; '.join(f"{c['id']}: {c.get('note', '')}" for c in cand), [sheet], SCHEMA_HOOK)
+    r, used_m, used_fb = call_with_fallback(
+        'Đây là các ứng viên cho 5 giây ĐẦU TIÊN của một phim tài liệu lịch sử vũ trụ trên YouTube (khán giả Đức). Xếp hạng TẤT CẢ '
+        'ứng viên từ mạnh nhất tới yếu nhất (trường rank = danh sách id). Tiêu chí: hình nét, bố cục mạnh, gợi đúng câu chuyện, '
+        'người xem muốn xem tiếp; trừ điểm nếu có chữ của phim gốc, logo, khung hỏng; loại khỏi 3 hạng đầu nếu là cảnh tử nạn '
+        'hay thi thể. Ghi chú một câu tiếng Việt vì sao hạng 1. Mô tả ứng viên: '
+        + '; '.join(f"{c['id']}: {c.get('note', '')}" for c in cand), [sheet], SCHEMA_HOOK, ep=ep, mode='hook')
     ids = {c['id'] for c in cand}
     rank = [x for x in r['rank'] if x in ids]
-    rz.save_json(ep / 'qa' / 'hook_rank.json', {'rank': rank, 'note': r['note'], 'candidates': cand, 'by': MODEL, 'ts': rz.now(),
-                                                 'sheet_sha': rz.file_sha(sheet)})
-    jlog(ep, {'mode': 'hook', 'rank': rank})
+    rz.save_json(ep / 'qa' / 'hook_rank.json', {'rank': rank, 'note': r['note'], 'candidates': cand, 'by': used_m, 'ts': rz.now(),
+                                                 'sheet_sha': rz.file_sha(sheet), **({'fallback': True} if used_fb else {})})
+    jlog(ep, {'mode': 'hook', 'rank': rank, 'model': used_m, **({'fallback': True} if used_fb else {})})
     print('hạng:', ', '.join(rank), '|', r['note'])
 
 

@@ -75,17 +75,22 @@ def gpt_pass(ep):
               'tiếng Việt, ngắn. Dòng ổn thì không trả. Không đoán; không có căn cứ trong tài liệu thì ghi rõ "cần tra nguồn".\n\n'
               f'=== facts.md ===\n{facts}\n\n=== brief.md ===\n{brief[:8000]}\n\n=== raw.md ===\n{raw[:60000]}')
     try:
-        r = gpt_review.codex(prompt, [], SCHEMA)
+        if hasattr(gpt_review, 'call_with_fallback'):
+            r, used_m, used_fb = gpt_review.call_with_fallback(prompt, [], SCHEMA, ep=ep, mode='facts-xcheck')
+        else:
+            r, used_m, used_fb = gpt_review.codex(prompt, [], SCHEMA), roles.gpt(ep)[0], False
     except RuntimeError as e:
         raise SystemExit(f'LỖI GPT 6.2 sol (9router): {e}. Thử lại sau; không dùng Claude thay; báo điều phối.') from None
-    gpt_review.jlog(ep, {'mode': 'facts-xcheck', 'n': len(r.get('rows', []))})
+    gpt_review.jlog(ep, {'mode': 'facts-xcheck', 'n': len(r.get('rows', [])), 'model': used_m,
+                         **({'fallback': True} if used_fb else {})})
     known = facts_rows(ep)
     rows = [x for x in r.get('rows', []) if x.get('id') in known]
-    model, effort = roles.gpt(ep)
+    _, effort = roles.gpt(ep)
     with (ep / 'qa' / 'facts_xcheck.jsonl').open('a', encoding='utf-8') as f:
-        f.write(json.dumps({'ts': rz.now(), 'by': model, 'effort': effort, 'facts_sha': sha, 'rows': rows}, ensure_ascii=False) + '\n')
+        f.write(json.dumps({'ts': rz.now(), 'by': used_m, 'effort': effort, 'facts_sha': sha, 'rows': rows,
+                            **({'fallback': True} if used_fb else {})}, ensure_ascii=False) + '\n')
     (ep / 'qa' / 'facts_xcheck.md').write_text(
-        f'# GPT kiểm chéo số/ngày/trích ({model}, {rz.now()}, facts.md {sha})\n\n| Mã | Loại | Nghi | Cần kiểm / sửa |\n|---|---|---|---|\n'
+        f'# GPT kiểm chéo số/ngày/trích ({used_m}{" [dự phòng F2]" if used_fb else ""}, {rz.now()}, facts.md {sha})\n\n| Mã | Loại | Nghi | Cần kiểm / sửa |\n|---|---|---|---|\n'
         + ''.join(f"| {x['id']} | {x['kind']} | {x['issue']} | {x['fix']} |\n" for x in rows), encoding='utf-8')
     st = rz.status(ep)
     cost = st.get('cost') or {}

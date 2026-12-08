@@ -27,6 +27,7 @@ import rz
 TSV = ['docs/footage-used.tsv', 'docs/music-used.tsv']
 TABLE = ['docs/kho.md', 'research/so-dong-goi.md']
 ERRLOG = 'docs/error-log.md'
+LEXICON = [('core/lexicon.yaml', 'entries'), ('core/lexicon-heard.yaml', 'terms')]  # F7 v5.2: gộp từ điển phát âm về main sau mỗi tập
 
 
 def git(*args, cwd=None, check=True):
@@ -98,6 +99,52 @@ def merge_errlog(src: str, dst: str, code: str = '', taken: set | None = None) -
     return '\n'.join(d[:last + 1] + new + d[last + 1:]) + '\n', renum
 
 
+def merge_lexicon(src: str, dst: str, section: str) -> tuple[str, list[str]]:
+    """F7 v5.2: gộp core/lexicon.yaml (entries) và core/lexicon-heard.yaml (terms) theo khóa vào main.
+    - Khóa mới ở nhánh tập: thêm vào cuối file main (giữ nguyên chú thích và định dạng cũ của main).
+    - Khóa đã có ở main với cùng giá trị (entries: giá trị; terms: ô say): bỏ qua.
+    - Khóa trùng nhưng KHÁC giá trị: KHÔNG ghi đè main, trả danh sách cảnh báo xung đột để báo MrBeast."""
+    import yaml  # noqa: PLC0415
+    s_map = (yaml.safe_load(src) or {}).get(section) or {}
+    d_map = (yaml.safe_load(dst) or {}).get(section) or {}
+    if not isinstance(s_map, dict):
+        return dst, []
+    if not isinstance(d_map, dict):
+        d_map = {}
+    # tìm dòng gốc cho từng khóa trong src để giữ chú thích nếu là một dòng
+    src_lines = {}
+    for l in src.splitlines():
+        m = re.match(r'^  ([^#\s][^:]*?):\s+(.*)$', l)
+        if m:
+            k_raw = m.group(1).strip().strip("'\"")
+            src_lines[k_raw] = l
+    add_lines, conflicts = [], []
+    for k, v in s_map.items():
+        ks = str(k)
+        if ks in d_map:
+            dv = d_map[ks]
+            if section == 'terms':
+                sv_say = (v or {}).get('say') if isinstance(v, dict) else v
+                dv_say = (dv or {}).get('say') if isinstance(dv, dict) else dv
+                if sv_say != dv_say:
+                    conflicts.append(f'{section}.{ks}: main say={dv_say!r} ≠ nhánh say={sv_say!r} (giữ main, báo MrBeast)')
+            else:
+                if str(dv) != str(v):
+                    conflicts.append(f'{section}.{ks}: main={dv!r} ≠ nhánh={v!r} (giữ main, báo MrBeast)')
+            continue
+        if ks in src_lines:
+            add_lines.append(src_lines[ks])
+        else:
+            dumped = yaml.safe_dump({ks: v}, allow_unicode=True, sort_keys=False, default_flow_style=(section == 'terms')).strip()
+            add_lines.extend('  ' + ln for ln in dumped.splitlines())
+    if not add_lines:
+        return dst, conflicts
+    base = dst.rstrip('\n')
+    if not base:
+        base = f'{section}:'
+    return base + '\n' + '\n'.join(add_lines) + '\n', conflicts
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('episode')
@@ -111,7 +158,7 @@ def main():
     wt = tmp / 'main'
     git('worktree', 'add', '--detach', str(wt), 'origin/main')
     try:
-        changed, clashes = [], []
+        changed, clashes, lex_conflicts = [], [], []
         for rel in TSV + TABLE + [ERRLOG]:
             sp, dp = src_root / rel, wt / rel
             if not sp.exists():
@@ -129,9 +176,23 @@ def main():
             if out != d:
                 dp.write_bytes(out.encode('utf-8'))
                 changed.append(rel)
+        for rel, sec in LEXICON:
+            sp, dp = src_root / rel, wt / rel
+            if not sp.exists():
+                continue
+            s, d = sp.read_bytes().decode('utf-8'), dp.read_bytes().decode('utf-8') if dp.exists() else ''
+            out, lc = merge_lexicon(s, d, sec)
+            lex_conflicts += lc
+            if out != d:
+                dp.write_bytes(out.encode('utf-8'))
+                changed.append(rel)
         if clashes:
             print('sổ lỗi: đánh số lại dòng trùng số với main (nhánh tập giữ số cũ):')
             for l in clashes:
+                print('  ' + l[:160])
+        if lex_conflicts:
+            print('CẢNH BÁO F7 từ điển phát âm xung đột khóa (không ghi đè main, báo MrBeast):')
+            for l in lex_conflicts:
                 print('  ' + l[:160])
         if not changed:
             print(f'{code}: sổ chung trên main đã đủ, không có gì đổi')

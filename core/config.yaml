@@ -324,11 +324,19 @@ roles_v5:        # phân vai model v5 (Sếp chốt 2026-12-07; research/model-r
 
 caps:          # trần vòng (bộ máy bản 4, mục 6)
   script: 3
-  voice: 2
+  voice: 3              # F7 v5.2 (2026-12-09): lượt 3 chỉ tự chạy khi số lỗi nặng giảm so với lượt trước (áp từ E008)
   sheet: 2
   chapter: 3            # = 2 vòng sửa sau lượt chấm đầu
   final: 3              # = 2 vòng sửa
   thumbnail: 3
+
+v52:           # tối ưu tốc độ + QC v5.2 Final (Sếp duyệt F1-F10, 2026-12-09; research/pipeline-v52-speed-qc.md). Áp từ E008, không đụng E006/E007.
+  from: 8
+  stand_in_max_ratio_ch: 0.15   # F3: cảnh báo khi stand_in > 15% thời lượng một chương
+  asset_retry_max: 2            # F6: trần lượt tạo/sửa cho mỗi asset AI; vượt trần đổi phương án theo B.5
+  fallback_review:              # F2: chuỗi dự phòng cho soi hình/kiểm chéo khi cx/gpt-6.2-sol (9router) lỗi 2 lần liên tiếp (ngoại lệ đứng sẵn Điều 8)
+    - cx/gpt-6.2-sol
+    - gemini-4-neon-high
 
 frame_check:     # cổng soi khung render cảnh có chuyển động (sổ lỗi 83), trước chấm chương
   from: 4          # áp từ E004

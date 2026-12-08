@@ -388,6 +388,23 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
 - Lý do: trên macOS Apple Silicon 16 GB, hệ điều hành thường giữ 5–6 GB trang nền trong swap ngay cả khi RAM trống + lấy lại được còn 7–8 GB, khiến mỗi lệnh trong `heavy_slot` (`contact_sheet`, `render`) phải treo 60 phút chờ vô ích. Khóa đơn `heavy.lock` và ngưỡng `ram_free_min_gb: 2.5` đã chống OOM; nâng `v4.heavy.swap_max_gb` từ `4.0` lên `8.0` vẫn chặn swap bão hòa trong khi gỡ treo cho E006 và E007.
 - Ghi: `core/config.yaml`, `core/scripts/rz.py`, `core/tests/test_regress_audit2.py`.
 
+### 2026-12-09: tối ưu tốc độ + QC v5.2 Final — F1–F10 (Sếp duyệt toàn bộ, áp từ E008+, không đụng E006/E007)
+- Căn cứ: `research/pipeline-v52-speed-qc.md` (đo thời gian thật trên E006 18,3 giờ và E007 ≥ 14,7 giờ; 2 vòng QC Opus 5.5).
+- **Quyết định cấp Sếp (xung đột luật)**:
+  1. **F1 — Thu hẹp luật cứng 17 ("Tập đang chạy không chờ luật")**: từ lúc mở tập tới giao kho, luật/core mới chỉ áp tập mở sau; ngoại lệ duy nhất là lỗi chặn (`--kind chan`). Sếp cam kết không áp luật mới vào tập đã vào/qua bước `4b`, trừ khi chấp nhận dừng tập. Máy (`status.py upgrade-core --kind sep`) chặn sau `4b` nếu lý do không có cụm `"chấp nhận dừng tập"`.
+  2. **F2 — Ngoại lệ đứng sẵn cho Điều 8 / phân vai v5.1**: duyệt sẵn chuỗi dự phòng soi hình / kiểm chéo `cx/gpt-6.2-sol` → `gemini-4-neon-high` (`config.yaml v52.fallback_review`). Khi 9router lỗi 2 lần liên tiếp, `gpt_review.py`, `facts_xcheck.py`, `coverage.py --review` tự chuyển sang `gemini-4-neon-high`, ghi `fallback: true` vào `qa/gates.jsonl` và ghi `log.md`; không dừng chờ ngoại lệ từng lần. Ở `qc-final`, Neon High xem lại các cảnh đã duyệt bằng dự phòng.
+- **Hạng mục vận hành F3–F10** (cùng đợt duyệt, áp từ E008):
+  - **F3**: săn ảnh NASA PD đúng sự kiện + trang báo cáo gốc ở `tu-lieu` (đánh dấu `time_of_day`/`event_date`, trần 45 phút); `coverage.py` và `plan_lint.py` cảnh báo khi `stand_in` > 15% thời lượng một chương.
+  - **F4**: `docs/review-brief.md` mục 13 bổ sung 3 câu hỏi bắt buộc cho ảnh tĩnh/`stand_in` (đúng vật, đúng thời điểm, đúng sắc thái); `plan_lint.py` chặn `stand_in` ở câu có tên riêng/mốc giờ, kiểm phụ đề tiếng gốc khớp `speakers`/`who` và kiểm không cắt giữa từ bằng Whisper (`checks.oton_cut_midword`).
+  - **F5**: chạy 2 tập lệch pha 5–6 giờ; `doctor.py` cảnh báo khi ≥ 2 tập cùng ở bước nặng `4c–4e`.
+  - **F6**: trần 2 lượt mỗi asset AI (`v52.asset_retry_max: 2`, không trần tổng số asset), vượt trần đổi cách theo B.5; tự chạy `check_cutout --soften` ngay sau `gen_images` (và trong `prep_assets`).
+  - **F7**: `ledger_main.py --push` gộp theo khóa (không ghi đè khóa xung đột, báo cảnh báo) và đẩy thêm `core/lexicon.yaml` + `core/lexicon-heard.yaml` về `main`; nâng `caps.voice` 2 → 3 với điều kiện lượt 3 chỉ tự chạy khi số lỗi nặng giảm so với lượt 2.
+  - **F8**: thumbnail + nháp metadata chạy song song ngay sau cổng giọng; bản dịch VI và metadata chốt chạy sau khi mọi chương ĐẠT, `meta_check` chạy lại sau `render-check`.
+  - **F9**: sửa `status.py metrics` lấy `step` & `time_min` từ cổng thật, thêm `chet_phut` tách theo lý do (`cho_luat`, `cho_nguoi`, `cho_hang_doi_nang`); `rz.heavy_slot` ghi phút chờ vào `log.md`.
+  - **F10**: lưới an toàn E008 cho `ke-hoach-chuong` bằng Neon Medium (báo MrBeast nếu `first_pass_sheet_fail` > 35% hoặc > 50% chương trượt lượt đầu).
+- **Các mục nháp đã bỏ**: không gộp `ke-hoach-chuong` thành 3 phiên, không đặt trần 8–10 asset/tập, không tắt A14, không bỏ điều kiện ổ < 30 GB của B7.
+- Ghi: `core/config.yaml`, `core/scripts/{rz,roles,status,gpt_review,facts_xcheck,coverage,checks,plan_lint,gen_images,prep_assets,ledger_main,doctor,gemini_run}.py`, `core/tests/test_v52.py`, `docs/{review-brief,craft-playbook,pipeline,decisions}.md`, `AGENTS.md`, skill `{san-xuat-tap,tu-lieu,dung-tap,giong,qc-tap,giao-kho}`. Không đụng `channel-dna.md`, `card-rules.md`, `title-thumbnail-rules.md`.
+
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library (bộ đầu đã tải bằng tài khoản Sếp 2026-12-05; mở rộng vẫn cần tài khoản này).
 - Banner làm lại (logo đã chốt 2026-12-06, avatar mới chờ Sếp thay trên YouTube Studio); tên các kênh 2-3 và bộ áo của chúng.

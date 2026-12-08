@@ -10,7 +10,7 @@ Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` m�
 - 6a-b: người chạy máy `ban_cuoi` (Neon Medium → 9router `cx/gpt-6.2-sol` → Sonnet) ghép bản cuối từ cache, gửi `qc-final`, `vs-reference` (Neon High chấm). Metadata: Opus Medium (phiên `thumbnail`), chấm Neon Medium `qc-package` (người chạy máy metadata: 9router `cx/gpt-6.2-sol` → Sonnet).
 - 6c chốt: Opus Medium, gói `pack.py <mã> --session chot` (trạng thái cổng, dòng lỗi qc-final/vs-reference, Điều 9 phần máy, ảnh xem trước); Điều 9, signoff, ngoại lệ chỉ Opus.
 
-1. **Thumbnail và metadata (Opus)**: luồng v4 làm thumbnail sớm ở gđ 1b (skill `tao-thumbnail`, ngay khi cổng bảng phủ ĐẠT); tới đây chỉ kiểm lại nguồn ảnh nền còn trong `edl.json` và làm metadata. Tập chưa làm sớm thì làm như cũ: skill `dong-goi` giai đoạn 2; thumbnail làm theo skill `tao-thumbnail` (mẫu thắng, đúng 2 phương án, chấm vidIQ, **đối chiếu nguyên tắc kênh**, giao kho cả 2, Sếp chọn khi đăng; luật v5.4 mục 3.5).
+1. **Thumbnail và metadata (Opus)**: **F8 v5.2 (từ E008)**: chạy song song **thumbnail + nháp metadata** ngay sau khi cổng giọng ĐẠT (luồng v4 làm thumbnail sớm từ sau bảng phủ); **bản dịch tiếng Việt (`ban_dich.py`) và metadata chốt** (đối chiếu mốc chương + thời lượng thật) chạy sau khi mọi chương ĐẠT, song song với ghép bản cuối; `meta_check.py` chạy lại sau `render-check`. Kiểm lại nguồn ảnh nền thumbnail còn trong `edl.json`. Tập chưa làm sớm thì làm như cũ: skill `dong-goi` giai đoạn 2; thumbnail làm theo skill `tao-thumbnail` (mẫu thắng, đúng 2 phương án, chấm vidIQ, **đối chiếu nguyên tắc kênh**, giao kho cả 2, Sếp chọn khi đăng; luật v5.4 mục 3.5).
    - 2 phương án ở `goi-dang/thumb/` (đúng 2 file). Metadata ở `goi-dang/metadata.md` (bảng Titel, khối Beschreibung có `[KANAL]`, khối Tags).
    - Titel phải là tiêu đề Sếp đã duyệt (`promise.md` mục 2, skill `dat-tieu-de`). Từ khóa chính không có trong tiêu đề thì phải có trên thumbnail, ở câu đầu Beschreibung và trong Tags (`dat-tieu-de` mục 6).
    - **Chép mốc chương từ `goi-dang/chapters.txt`**, không tự gõ.
@@ -21,7 +21,7 @@ Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` m�
 2. **Bản cuối**: `render.py <mã> --final`. (Từ E004 mọi chương đã qua cổng `frame-check:chNN` của `frame_check.py` trước khi chấm chương; `status.py signoff` đòi đủ cổng. Chương sửa sau đó phải chạy lại `frame_check.py` ở chương đó.)
    - Ghép từ cache, không render lại; máy kiểm chuẩn file.
    - Cắt 3 đoạn 480p vào `qa/review/`.
-3. **Lớp chặn 4 (Neon High)**: `gemini_run.py --role qc-final <mã>`. Luồng v4: chạy song song với `qc-package` và `vs-reference` (khi bắt buộc), mỗi lượt một tiến trình.
+3. **Lớp chặn 4 (Neon High)**: `gemini_run.py --role qc-final <mã>`. Luồng v4: chạy song song với `qc-package` và `vs-reference` (khi bắt buộc), mỗi lượt một tiến trình. Nếu tập có cổng soi hình chạy bằng dự phòng F2 (`fallback: true` trong `gates.jsonl`), `gemini_run.py` tự nhắc Neon High soi kỹ lại độ khớp hình–lời ở các cảnh đó.
    - 3 lượt, mỗi lượt kèm toàn bộ kịch bản, phiếu lời hứa, metadata.
    - Đạt khi ≥ 85 điểm và 0 lỗi nặng; mục tiêu ≥ 90. Tối đa 2 vòng sửa; mỗi lần sửa là sửa cảnh, render chương, rồi ghép lại.
 4. **So kênh mẫu**: `gemini_run.py --role vs-reference <mã>`. Bắt buộc ở 3 tập đầu của mỗi kênh (máy chặn chốt). Sau đó tự giác làm mỗi 5 tập (máy không chặn).

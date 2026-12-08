@@ -149,6 +149,73 @@ def runner_problem(runner: str) -> str:
     return ''
 
 
+def asset_retry_limit() -> int:
+    return int((rz.CFG.get('v52') or {}).get('asset_retry_max', 2))
+
+
+def asset_attempts(ep) -> dict[str, int]:
+    """F6 v5.2: đếm số lượt tạo thành công của từng asset AI từ media/img/manifest.jsonl."""
+    mf = ep / 'media' / 'img' / 'manifest.jsonl'
+    counts: dict[str, int] = {}
+    if not mf.exists():
+        return counts
+    for line in mf.read_text(encoding='utf-8').splitlines():
+        if not line.strip():
+            continue
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if r.get('id') and r.get('outcome') == 'success':
+            counts[r['id']] = counts.get(r['id'], 0) + 1
+    return counts
+
+
+def check_retry_cap(ep, todo: list[str], force: str = '') -> tuple[list[str], list[str]]:
+    """F6 v5.2 (áp từ v52.from = 8): kiểm trần lượt mỗi asset AI (asset_retry_max = 2). Trả (lỗi_chặn, cảnh_báo)."""
+    if not rz.v52(ep):
+        return [], []
+    lim = asset_retry_limit()
+    att = asset_attempts(ep)
+    errs, warns = [], []
+    for iid in todo:
+        n = att.get(iid, 0)
+        if n >= lim:
+            if force:
+                warns.append(f'{iid}: đã tạo {n}/{lim} lượt, chạy thêm bằng --force ({force})')
+            else:
+                errs.append(f'{iid}: đã tạo {n}/{lim} lượt (trần {lim} lượt/asset, F6 v5.2): đổi phương án theo sổ tay B.5 '
+                            '(vẽ code/Remotion, ảnh thật cắt nền, hoặc bỏ cảnh minh họa dùng tư liệu); thật sự cần tạo thêm thì --force "<lý do>"')
+        elif n == lim - 1:
+            warns.append(f'{iid}: lượt tạo thứ {n + 1}/{lim} (lượt cuối trước khi đổi phương án theo B.5)')
+    return errs, warns
+
+
+def auto_soften(ep, ok_items: list[dict], jobs: dict) -> list[str]:
+    """F6 v5.2: tự động chạy check_cutout --soften ngay sau gen_images cho asset nền trong / sa bàn."""
+    import check_cutout  # noqa: PLC0415
+    done = []
+    for r in ok_items:
+        iid = r['id']
+        job = jobs.get(iid) or {}
+        target = ep / 'media' / 'img' / f'{iid}.png'
+        if not target.exists():
+            continue
+        want_alpha = job.get('kind') == 'sabaan' or bool(job.get('transparent')) or job.get('background') == 'transparent'
+        chk = check_cutout.check_file(target, need_alpha=False)
+        if not (want_alpha or chk['metrics'].get('alpha')):
+            continue
+        if chk['verdict'] == 'TRƯỢT' and chk['metrics'].get('alpha') and 'halo' in chk['metrics']:
+            before, after = check_cutout.soften_file(target, target)
+            msg = (f'gen_images auto-soften (F6): media/img/{iid}.png halo '
+                   f"{before['metrics']['halo']:.0%}→{after['metrics']['halo']:.0%}, "
+                   f"mép mềm {before['metrics']['soft']:.0%}→{after['metrics']['soft']:.0%} ({after['verdict']})")
+            rz.log(ep, msg)
+            print(msg)
+            done.append(iid)
+    return done
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('episode')
@@ -156,6 +223,7 @@ def main():
     ap.add_argument('--redo', default='')
     ap.add_argument('--parallel', type=int, default=3)
     ap.add_argument('--runner', default=os.environ.get('RZ_RUNNER', ''), help='luồng v5: model id người chạy máy gọi lệnh (bắt buộc từ E006)')
+    ap.add_argument('--force', default='', help='F6 v5.2: lý do vượt trần asset_retry_max khi thật sự cần tạo thêm')
     a = ap.parse_args()
     ep = rz.episode_dir(a.episode)
     rz.guard(ep)
@@ -175,11 +243,17 @@ def main():
     if not todo:
         print('không có ảnh cần tạo')
         return
+    cap_errs, cap_warns = check_retry_cap(ep, todo, force=a.force)
+    for w in cap_warns:
+        print(f'CẢNH BÁO F6: {w}')
+    if cap_errs:
+        raise SystemExit('CHẶN F6 (trần lượt asset AI):\n- ' + '\n- '.join(cap_errs))
     k = key()
     with ThreadPoolExecutor(a.parallel) as ex:
         res = list(ex.map(lambda i: gen(ep, i, jobs[i], k, a.runner), todo))
     ok = [r for r in res if r.get('outcome') == 'success']
     mark_origin(ep, [r['id'] for r in ok])
+    auto_soften(ep, ok, jobs)
     st = rz.status(ep)
     cost = st.get('cost') or {}
     cost['images'] = int(cost.get('images') or 0) + len(ok)

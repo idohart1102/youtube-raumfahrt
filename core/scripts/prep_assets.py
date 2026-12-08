@@ -313,9 +313,15 @@ def run(a, ep):
             shutil.copy2(src, dst)
 
     # LUẬT DỰNG SA BÀN (Sếp chốt 2026-12-06): kiểm mép cắt mọi PNG lớp/vật sa bàn, minh họa (check_cutout.py, qa/cutout.json).
-    # Chặn từ sabaan_assets.from (E005); tập trước chỉ cảnh báo. Sửa: check_cutout.py ep <mã> --soften, hoặc đổi ảnh.
+    # Chặn từ sabaan_assets.from (E005); tập trước chỉ cảnh báo. F6 v5.2 (E008+): tự --soften nếu còn viền/răng cưa.
     import check_cutout  # noqa: PLC0415
-    cut = check_cutout.check_episode(ep)
+    cut = check_cutout.check_episode(ep, soften=rz.v52(ep))
+    if rz.v52(ep):  # F6 v5.2: cảnh báo nếu asset AI đã vượt trần lượt
+        import gen_images  # noqa: PLC0415
+        lim = gen_images.asset_retry_limit()
+        for aid, n in gen_images.asset_attempts(ep).items():
+            if n > lim:
+                print(f'CẢNH BÁO F6: asset AI {aid} đã tạo {n}/{lim} lượt (vượt trần; đổi phương án theo B.5)')
     if cut['errors']:
         if check_cutout.blocking(ep):
             errs += [f'mép cắt PNG: {e}' for e in cut['errors']]

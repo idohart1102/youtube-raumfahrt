@@ -713,6 +713,84 @@ def oton_checks(ep, oton, foot, E, W):
             (E if rz.ep_num(ep) >= 6 else W).append(f'{k}: chưa ghi đã kiểm người nói (speaker_checked), Whisper từng gán nhầm người nói')
 
 
+TIME_PAT = re.compile(r'\b(\d{1,2}:\d{2}(?::\d{2})?(?:\s*(?:UTC|GMT|MEZ|MESZ|Uhr))?|\d{1,2}\s+Uhr(?:\s+\d{1,2})?)\b', re.I)
+SUB_SPEAKER = re.compile(r'(?:^|\n|/\s*|—\s*)([A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-]{1,25})\s*:')
+
+
+def v52_stand_in_checks(ep, epi, tl, ctx, plan, content_end, E, W):
+    """F3 & F4 v5.2 (áp từ v52.from = 8):
+    - F3: cảnh báo khi stand_in > v52.stand_in_max_ratio_ch (15%) thời lượng một chương.
+    - F4: lỗi khi cảnh stand_in nằm ở câu có tên riêng (thực thể trong facts.md) hoặc mốc giờ."""
+    import coverage  # noqa: PLC0415
+    scenes = [s for s in epi['scenes'] if s['start'] < content_end]
+    limit = float((rz.CFG.get('v52') or {}).get('stand_in_max_ratio_ch', 0.15))
+    stand = lambda s: (ctx.get(s['id']) or {}).get('stand_in') or plan.get(s['id'], {}).get('stand_in')  # noqa: E731
+    # F3: tỉ lệ stand_in theo từng chương
+    ch_tot, ch_st = {}, {}
+    for s in scenes:
+        ch = s.get('ch') or 'ch00'
+        d = max(0.0, min(s['end'], content_end) - s['start'])
+        ch_tot[ch] = ch_tot.get(ch, 0.0) + d
+        if stand(s):
+            ch_st[ch] = ch_st.get(ch, 0.0) + d
+    for ch in sorted(ch_st):
+        if ch_tot.get(ch) and ch_st[ch] / ch_tot[ch] > limit:
+            W.append(f'{ch}: hình đứng thay (stand_in) chiếm {ch_st[ch] / ch_tot[ch]:.0%} thời lượng chương '
+                     f'({ch_st[ch]:.0f}/{ch_tot[ch]:.0f} s, ngưỡng {limit:.0%}, F3 v5.2): săn thêm tư liệu đúng sự kiện')
+    # F4: stand_in không nằm ở câu có tên riêng hoặc mốc giờ
+    ent = coverage.entities(ep)
+    words = sorted((w for sg in (tl or {}).get('segs', {}).values() for w in sg.get('words', [])), key=lambda w: w['s'])
+    for s in scenes:
+        if not stand(s):
+            continue
+        said = ' '.join(w['w'] for w in words if s['start'] - 0.2 <= w['s'] < s['end'])
+        if not said:
+            said = str((ctx.get(s['id']) or {}).get('text') or '')
+        hit_ent = [n for n in ent if re.search(rf'\b{re.escape(n)}\b', said)]
+        if hit_ent:
+            E.append(f"{s['id']}: cảnh stand_in nằm ở câu có tên riêng \"{hit_ent[0]}\" (F4 v5.2): đổi sang tư liệu đúng sự kiện hoặc minh họa")
+        hit_time = TIME_PAT.search(said)
+        if hit_time:
+            E.append(f"{s['id']}: cảnh stand_in nằm ở câu có mốc giờ \"{hit_time.group(0)}\" (F4 v5.2): đổi sang tư liệu đúng sự kiện hoặc minh họa")
+
+
+def oton_v52_checks(ep, oton, foot, E, W):
+    """F4 v5.2 (áp từ v52.from = 8):
+    - Phụ đề tiếng gốc (sub) gắn người nói phải khớp speakers (hoặc who) trong oton.yaml.
+    - Điểm cắt không cắt giữa từ theo mốc từng từ Whisper (checks.oton_cut_midword)."""
+    import checks  # noqa: PLC0415
+    for k, o in (oton or {}).items():
+        sub = str(o.get('sub') or '')
+        labels = SUB_SPEAKER.findall(sub)
+        sp_raw = o.get('speakers')
+        allowed = []
+        if isinstance(sp_raw, list):
+            allowed = [str(x).strip() for x in sp_raw if str(x).strip()]
+        elif isinstance(sp_raw, str) and sp_raw.strip():
+            allowed = [x.strip() for x in re.split(r'[,;/]', sp_raw) if x.strip()]
+        if allowed:
+            # chấp nhận khớp nguyên tên hoặc họ (từ cuối) không phân biệt hoa thường
+            norm_ok = set()
+            for a in allowed:
+                norm_ok.add(a.lower())
+                parts = a.split()
+                if parts:
+                    norm_ok.add(parts[-1].lower())
+            for lbl in labels:
+                if lbl.lower() not in norm_ok:
+                    E.append(f'{k}: phụ đề tiếng gốc ghi người nói "{lbl}" không khớp speakers {allowed} trong oton.yaml (F4 v5.2)')
+            if len(allowed) >= 2 and not labels:
+                W.append(f'{k}: oton.yaml khai nhiều người nói {allowed} nhưng phụ đề sub chưa gắn tên người nói (F4 v5.2)')
+        elif labels and o.get('who'):
+            who = str(o.get('who')).split('·')[0].strip()
+            if who and not ANON_WHO.search(who):
+                who_toks = {t.lower() for t in re.findall(r'[A-Za-zÄÖÜäöüß\-]+', who)}
+                for lbl in labels:
+                    if lbl.lower() not in who_toks:
+                        E.append(f'{k}: phụ đề tiếng gốc ghi người nói "{lbl}" lệch với who "{who}" trong oton.yaml (F4 v5.2)')
+    E += checks.oton_cut_midword(ep, oton, foot)
+
+
 def card_checks(epi, tl, minutes, E, W, strict=False):
     """Thẻ lớn (card-rules 3-4: ngân sách, ≤ 2 mỗi chương, khoảng cách, ≥ 2,5 s, không đè phụ đề tiếng gốc, không chép lời, không lấn
     vùng cuối; sổ lỗi 6) và tên chương (không Kapitel/số; nằm trọn một cảnh; thẻ không hiện lúc tên chương còn trên hình, sổ lỗi 42, 47).
@@ -994,6 +1072,9 @@ def main():
                         'cắt A-B-A): gộp thành một cảnh liền, đổi một cảnh, hoặc ghi reuse_ok/montage_ok kèm lý do')
     # 4. tiếng gốc: băng tử nạn, phụ đề, đã kiểm người nói (tách hàm để test hồi quy sổ lỗi 1, luật phụ đề O-Ton)
     oton_checks(ep, oton, foot, E, W)
+    if rz.v52(ep):  # F3 + F4 v5.2 (áp từ E008)
+        v52_stand_in_checks(ep, epi, tl, ctx, _plan, content_end, E, W)
+        oton_v52_checks(ep, oton, foot, E, W)
 
     # 5. thẻ + tên chương (tách hàm để test hồi quy sổ lỗi 6, 42, 47)
     cards, budget = card_checks(epi, tl, minutes, E, W, strict=rz.ep_num(ep) >= 6)

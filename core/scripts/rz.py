@@ -304,7 +304,7 @@ def vi_stale(ep: Path) -> str | None:
 
 
 def gate_log(ep: Path, gate: str, verdict: str, by: str, out: Path | None = None, score=None, note: str = '', rnd=None,
-             in_sha: str | None = None):
+             in_sha: str | None = None, fallback: bool = False):
     """Ghi một lượt chấm. in_sha = mã băm của ĐÚNG bản được chấm (sigs.py); đổi bản sau đó thì ĐẠT mất hiệu lực."""
     q = ep / 'qa'
     q.mkdir(parents=True, exist_ok=True)
@@ -314,9 +314,14 @@ def gate_log(ep: Path, gate: str, verdict: str, by: str, out: Path | None = None
         rec = {'ts': now(), 'gate': gate, 'round': rnd, 'verdict': verdict, 'score': score, 'by': by,
                'out': str(out.relative_to(ep)) if out else None, 'out_sha': file_sha(out) if out else None,
                'in_sha': in_sha, 'note': note}
+        if fallback:
+            rec['fallback'] = True
         with (q / 'gates.jsonl').open('a', encoding='utf-8') as f:
             f.write(json.dumps(rec, ensure_ascii=False) + '\n')
-    cap = CFG['caps'].get(gate.split(':')[0])
+    gkey = gate.split(':')[0]
+    cap = CFG['caps'].get(gkey)
+    if gkey == 'voice' and not v52(ep) and cap and cap > 2:
+        cap = 2  # E006/E007 giữ trần cũ 2 lượt (F7 áp từ E008)
     if cap:
         cap += int((status(ep).get('cap_bonus') or {}).get(gate, 0))  # Sếp gỡ can_sep: thêm 1 lượt cho cổng đó
     if verdict == 'KHÔNG ĐẠT' and 'xác nhận toàn chương' in (note or ''):
@@ -324,11 +329,33 @@ def gate_log(ep: Path, gate: str, verdict: str, by: str, out: Path | None = None
         set_status(ep, can_sep=True, can_sep_reason=f'{gate} quá trần (lượt xác nhận toàn chương trượt)')
         print(f'DỪNG: {gate} lượt xác nhận toàn chương trượt → can_sep. status.py policy {code_of(ep)}')
         return rec
+    if verdict == 'KHÔNG ĐẠT' and gkey == 'voice' and v52(ep) and rnd == 2 and cap and cap >= 3:
+        ok3, why3 = voice_round3_ok(ep)
+        if not ok3:
+            set_status(ep, can_sep=True, can_sep_reason=f'voice lượt 2 không tự chạy lượt 3 ({why3}, F7 v5.2)')
+            print(f'DỪNG: voice lượt 2 không giảm lỗi nặng ({why3}) → can_sep: true (F7 v5.2).')
+            return rec
     if verdict == 'KHÔNG ĐẠT' and cap and rnd >= cap:
         set_status(ep, can_sep=True, can_sep_reason=f'{gate} quá trần {cap} lượt chấm')
         print(f'DỪNG: {gate} đã {rnd}/{cap} lượt không đạt → can_sep: true. Xem bảng soạn sẵn: status.py policy {code_of(ep)}; '
               'ngoài bảng thì báo MrBeast.')
     return rec
+
+
+def voice_round3_ok(ep: Path) -> tuple[bool, str]:
+    """F7 v5.2: caps.voice = 3 chỉ tự chạy lượt 3 khi số lỗi nặng lượt 2 giảm rõ rệt (< lượt 1)."""
+    G = [g for g in gates(ep) if g['gate'] == 'voice' and g['verdict'] in ('ĐẠT', 'KHÔNG ĐẠT')]
+    if len(G) < 2:
+        return True, 'chưa đủ 2 lượt'
+    def _sev(g):
+        m = re.search(r'lỗi nặng\s+(\d+)', str(g.get('note') or ''))
+        return int(m.group(1)) if m else None
+    s1, s2 = _sev(G[-2]), _sev(G[-1])
+    if s1 is None or s2 is None:
+        return False, f'không đọc được số lỗi nặng ({s1} → {s2})'
+    if s2 < s1:
+        return True, f'lỗi nặng giảm {s1} → {s2}'
+    return False, f'lỗi nặng không giảm ({s1} → {s2})'
 
 
 def thumbs(ep: Path) -> list[Path]:
@@ -361,14 +388,16 @@ def allowed_by(gate: str):
 
 def _record_valid(ep: Path, g: dict) -> str:
     """'' nếu bản ghi hợp lệ; ngược lại lý do."""
-    ok_by = allowed_by(g['gate'])
+    ok_by = list(allowed_by(g['gate']))
+    if g.get('fallback') and g.get('by') in ((CFG.get('v52') or {}).get('fallback_review') or []):
+        ok_by.append(g['by'])
     if ok_by and g['by'] not in ok_by:
         return f"người ghi '{g['by']}' không phải người chấm của cổng"
     if g.get('out'):
         f = ep / g['out']
         if not f.exists() or file_sha(f) != g.get('out_sha'):
             return 'báo cáo chấm đã bị sửa hoặc mất'
-    if g['by'] in (CFG['models']['gemini_high'], CFG['models']['gemini_med'], CFG['models']['carbon']):
+    if g['by'] in (CFG['models']['gemini_high'], CFG['models']['gemini_med'], CFG['models']['carbon']) and not g.get('fallback'):
         log = ep / 'qa' / 'gemini_runs.jsonl'
         outs = {json.loads(l).get('out') for l in log.read_text(encoding='utf-8').splitlines()} if log.exists() else set()
         if not any(str(o).endswith('/' + g['out']) for o in outs if o):  # so theo đường dẫn tương đối trong tập
@@ -788,6 +817,11 @@ def v4(ep: Path) -> bool:
     return ep_num(ep) >= int((CFG.get('v4') or {}).get('from', 10 ** 6))
 
 
+def v52(ep: Path) -> bool:
+    """Tối ưu tốc độ + QC v5.2 Final (Sếp duyệt F1-F10, 2026-12-09): áp từ v52.from (E008); không đụng E006/E007."""
+    return ep_num(ep) >= int((CFG.get('v52') or {}).get('from', 8))
+
+
 def machine_state() -> dict:
     """RAM trống (gồm bộ nhớ có thể lấy lại), swap đã dùng, ổ trống của thư mục tập. Chỉ macOS; máy khác trả None."""
     out = {'ram_free_gb': None, 'swap_used_gb': None, 'disk_free_gb': round(shutil.disk_usage(EPISODES if EPISODES.exists() else ROOT).free / 2 ** 30, 1)}
@@ -879,6 +913,14 @@ def heavy_slot(what: str, ep_code: str = ''):
                 time.sleep(k.get('poll_s', 15) * 2)
             if why:
                 print(f'CẢNH BÁO hàng đợi nặng: chờ quá {wait_max // 60} phút, vẫn chạy {what} ({why})', flush=True)
+            waited_s = time.time() - t0
+            if waited_s >= 30:  # F9 v5.2: ghi phút chờ hàng đợi nặng vào log.md của tập
+                wmin = round(waited_s / 60, 1)
+                print(f'hàng đợi nặng: đã chờ {wmin} phút trước khi chạy {what}', flush=True)
+                if ep_code:
+                    hits = sorted(EPISODES.glob(f'{str(ep_code).split("_")[0].upper()}_*')) + sorted(EPISODES.glob(str(ep_code).split('_')[0].upper()))
+                    if hits and hits[0].is_dir():
+                        log(hits[0], f'heavy_slot ({what}): chờ hàng đợi nặng {wmin} phút')
             hp = lp.with_suffix('.holder.json')
             hp.write_text(json.dumps({'pid': os.getpid(), 'what': what, 'ep': ep_code, 'ts': now(), 'root': str(ROOT)},
                                      ensure_ascii=False), encoding='utf-8')
