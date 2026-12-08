@@ -827,8 +827,8 @@ def heavy_ready(st: dict | None = None) -> str:
     why = []
     if st['ram_free_gb'] is not None and st['ram_free_gb'] < k.get('ram_free_min_gb', 2.5):
         why.append(f"RAM trống {st['ram_free_gb']} GB < {k.get('ram_free_min_gb', 2.5)}")
-    if st['swap_used_gb'] is not None and st['swap_used_gb'] > k.get('swap_max_gb', 4.0):
-        why.append(f"swap {st['swap_used_gb']} GB > {k.get('swap_max_gb', 4.0)}")
+    if st['swap_used_gb'] is not None and st['swap_used_gb'] > k.get('swap_max_gb', 8.0):
+        why.append(f"swap {st['swap_used_gb']} GB > {k.get('swap_max_gb', 8.0)}")
     if st['disk_free_gb'] < k.get('disk_free_min_gb', 10):
         why.append(f"ổ trống {st['disk_free_gb']} GB < {k.get('disk_free_min_gb', 10)}")
     return '; '.join(why)

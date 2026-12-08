@@ -39,7 +39,7 @@ v4:
   from: 6
   heavy:                      # hàng đợi việc nặng toàn máy (heavy.py, rz.heavy_slot): render, Whisper, nén nguồn, chụp minh họa
     ram_free_min_gb: 2.5      # RAM trống (gồm bộ nhớ lấy lại được) tối thiểu trước khi bắt đầu
-    swap_max_gb: 4.0
+    swap_max_gb: 8.0          # nâng từ 4.0 -> 8.0 (2026-12-08): macOS Apple Silicon 16 GB thường giữ 5-6 GB swap nền dù còn 7-8 GB RAM trống; ram_free_min_gb + heavy.lock đã chống OOM, mức 8.0 vẫn chặn swap bão hòa
     disk_free_min_gb: 10      # A9 sau B7 (Sếp chốt 2026-12-08 hạ từ 20 GB xuống 10 GB, áp ngay cả E006 & E007): sau khi tự dọn vẫn dưới mức này thì hàng đợi nặng chặn cứng (không chạy cố)
     disk_low_gb: 30          # A9: dưới mức này doctor.py và hàng đợi nặng tự chạy deliver.py --purge-due; B7 (Sếp duyệt 2026-12-08): được xóa sớm hơn 12 giờ khi video trên Drive đã đối chiếu md5
     wait_max_min: 60          # chờ quá thì vẫn chạy, in cảnh báo (không treo tập)

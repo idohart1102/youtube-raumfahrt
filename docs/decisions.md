@@ -384,6 +384,10 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
 - Áp ngay cho cả **E006** và **E007** (Sếp ghi rõ, hợp lệ luật cứng 17).
 - Ghi: `core/config.yaml`, `core/scripts/rz.py`, `core/scripts/doctor.py`, `core/tests/test_regress_audit2.py`, `docs/pipeline.md`, `AGENTS.md`, skill `giao-kho`.
 
+### 2026-12-08: nâng ngưỡng swap hàng đợi việc nặng từ 4,0 GB lên 8,0 GB (MrBeast tự quyết, áp ngay E006 & E007)
+- Lý do: trên macOS Apple Silicon 16 GB, hệ điều hành thường giữ 5–6 GB trang nền trong swap ngay cả khi RAM trống + lấy lại được còn 7–8 GB, khiến mỗi lệnh trong `heavy_slot` (`contact_sheet`, `render`) phải treo 60 phút chờ vô ích. Khóa đơn `heavy.lock` và ngưỡng `ram_free_min_gb: 2.5` đã chống OOM; nâng `v4.heavy.swap_max_gb` từ `4.0` lên `8.0` vẫn chặn swap bão hòa trong khi gỡ treo cho E006 và E007.
+- Ghi: `core/config.yaml`, `core/scripts/rz.py`, `core/tests/test_regress_audit2.py`.
+
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library (bộ đầu đã tải bằng tài khoản Sếp 2026-12-05; mở rộng vẫn cần tài khoản này).
 - Banner làm lại (logo đã chốt 2026-12-06, avatar mới chờ Sếp thay trên YouTube Studio); tên các kênh 2-3 và bộ áo của chúng.
