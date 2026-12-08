@@ -54,6 +54,8 @@ def main():
     p_asset = gpt_review.asset_prompt(rz.episode_dir('E002') if (rz.EPISODES / 'E002_starfish-prime-1962').exists() else Path('E002_x'),
                                       {'kind': 'illustration'}, False, 'LUẬT THỬ')
     case('lời nhắc thumbnail chứa câu dặn mới', gpt_review.THUMB_RULE in p_thumb)
+    case('lời nhắc thumbnail có câu hỏi v5.8 (tông, một chủ thể, mặt người)', gpt_review.THUMB_V58 in p_thumb and 'R2a' in p_thumb)
+    case('tập trước E007 không thêm câu hỏi v5.8', not gpt_review.thumb_v58(Path('E006_x')) and gpt_review.thumb_v58(Path('E007_x')))
     case('lời nhắc ảnh AI (asset) không đổi: không chứa câu dặn thumbnail', gpt_review.THUMB_RULE not in p_asset and 'ảnh AI cần duyệt' in p_asset)
     if os.environ.get('RZ_GPT') == '1':
         with tempfile.TemporaryDirectory() as td:

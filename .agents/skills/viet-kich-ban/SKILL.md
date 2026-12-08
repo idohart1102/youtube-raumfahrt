@@ -13,7 +13,7 @@ Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` m�
 - 3c+ `script.vi.md`: Neon Medium `gemini_run.py --role script-vi <mã>` tóm theo khung cố định (máy kiểm khung rồi mới ghi; lệch khung thì giữ ở `qa/`), không chặn. Opus không viết bản lược nữa.
 - 3d bảng phủ + hình mở + ý đồ hình: Opus Medium (gói `--session bang-phu`); ghi ý đồ 10-15 dòng mỗi chương ở `y_do.md` (mục `## chNN`), phiên kế hoạch cảnh (`gemini-4-neon-medium`) đọc mục này. `coverage.py` báo nguồn tập trung.
 
-Luật: hiến pháp; sổ tay A (A.1-A.11); `promise.md`; `docs/review-brief.md` mục "Kịch bản".
+Luật: hiến pháp; sổ tay A (A.1-A.12); `promise.md`; `docs/review-brief.md` mục "Kịch bản".
 
 1. **Số liệu thô (Carbon Med)**: `gemini_run.py --role research <mã>`, rồi chép phần trả lời vào `raw.md`.
 2. **Brief (Opus)** `brief.md`:
@@ -29,6 +29,13 @@ Luật: hiến pháp; sổ tay A (A.1-A.11); `promise.md`; `docs/review-brief.md
    - `script_check.py` từ E002 **cấm** mọi câu báo AI trong lời đọc (không cần ngoại lệ).
    - Độ dài: khoảng 130 chữ/phút (`docs/voice-konrad.md`). Số chữ theo bảng sổ tay A.4: tập 22-26 phút cần khoảng 2.550-3.100 chữ.
    - Kèm `script.vi.md`: bản lược tiếng Việt cho Sếp và MrBeast đọc, không chặn tiến độ.
+4b. **Luật v5.8 kịch bản** (sổ tay A.12, Sếp duyệt 2026-12-08, áp từ E008; E006, E007 kịch bản đã ĐẠT giữ nguyên):
+   - **30 giây đầu**: so với E001 làm chuẩn khi đã có số giữ chân (Analytics) của E001; ghi so sánh vào `brief.md`.
+   - **Đúng 1 câu mời đăng ký 3-5 s**, đặt ngay **sau một điểm giải tỏa** (một nút thắt vừa gỡ), không giữa cao trào, không trong 60 s đầu.
+   - **Câu hỏi gợi tranh luận gần cuối** (chương cuối), chép vào bình luận ghim (`goi-dang/sau-dang.md`, skill `qc-tap`).
+   - **8-10 s cuối là cầu nối** sang video kế tiếp (end screen hiện lúc này), **không lời chào** (tschüss, bis zum nächsten Mal, danke fürs Zuschauen…).
+   - `script_check.py` từ E008: LỖI khi hơn 1 câu mời đăng ký hoặc 10 s cuối có lời chào; cảnh báo khi thiếu câu mời, câu mời dài, chương cuối không có câu hỏi.
+   - Lượt nghe mù "độ thật" giọng AI ở skill `giong` (sổ tay A.12 mục 2).
 5. **Máy kiểm**: `script_check.py <mã>` phải ĐẠT trước khi gửi người chấm. Từ E003 máy còn chặn: 6 phút đầu không có `[O-TON]` (sổ lỗi 43), kịch bản giống tập khác trong kho (chuỗi 5 chữ trùng trên 6% hoặc từ 3 câu dài trùng nguyên văn; luật 8).
 5b. **Bảng phủ tư liệu theo câu** (bước B4, bắt buộc từ E003 trước cổng kịch bản; luồng v3, `coverage.py`):
    - Trước đó: `facts.md` có khối `## Thực thể` (tên như trong kịch bản Đức | loại); `hook.yaml` 8-12 ứng viên hình mở → `gpt_review.py hook <mã>` (chạy nền khi viết tiếp).

@@ -62,12 +62,14 @@ Người chấm: Neon High. Máy đã kiểm khuôn câu cấm, xưng "Sie", đ�
   4. Một nhân vật (người hoặc máy) làm sợi chỉ cảm xúc, được dừng lại kể, không chỉ điểm tên lướt qua.
   5. Chạm khán giả Đức/Áo/Thụy Sĩ trong 3 phút đầu khi đề có chất liệu thật (có nguồn); không có thì ghi "không áp dụng".
   6. Không kể liệt kê biên niên ở giữa tập (chuỗi sự kiện phải có câu nối đẩy căng thẳng).
+- **Luật v5.8 từ E008** (sổ tay A.12, Sếp duyệt 2026-12-08): đúng 1 câu mời đăng ký 3-5 s, đặt sau một điểm giải tỏa (không giữa cao trào, không trong 60 s đầu); có câu hỏi gợi tranh luận gần cuối; 8-10 s cuối là cầu nối sang video kế tiếp, không lời chào. Thiếu là lỗi nhẹ; lời chào cuối hoặc câu mời giữa cao trào là lỗi nặng.
 
 ## Giọng
 Người chấm: Neon High. Nghe toàn bộ, soi kỹ danh sách nghi của máy ở `qa/voice_check.md`:
 - Tên riêng, số, năm, ngày kiểu Đức đọc đúng và nhất quán.
 - Không nuốt chữ, không lặp chữ, không lạc giọng hay đổi âm sắc giữa đoạn.
 - Không có tiếng thở gắt. Ngữ điệu câu hỏi đúng.
+- **Độ thật** (luật v5.8, sổ tay A.12 mục 2; nghe như một người Đức không biết đây là giọng tổng hợp): từ ghép dài và thuật ngữ (Mondlandefähre, Kommandokapsel, Bahnkorrektur) nhấn đúng âm tiết; không câu sáo kiểu dịch máy ("Es ist wichtig zu beachten, dass…"); chỗ nào nghe "máy" thì ghi đoạn + giây + cách sửa (lexicon, viết lại câu, hay thay bằng băng radio gốc có phụ đề).
 - Kết quả theo từng đoạn: `ch03_2: đọc "Haise" thành "Heise" ở 4,5 s → thêm vào lexicon`.
 
 ## Chương và bản cuối

@@ -69,9 +69,10 @@ Từ E006 (E004, E005 đã làm sớm): dựng thật 2 phương án theo skill 
 4. **Ghi sổ** `research/so-dong-goi.md`: mã tập, bộ áo (kênh), khuôn tiêu đề, bố cục, có dấu "|" hay không, tiêu đề, **ngày chốt tiêu đề** (YYYY-MM-DD, ngày Sếp duyệt; máy xếp xoay vòng theo cột này, thiếu thì so theo mã tập và cảnh báo; MrBeast quyết 2026-12-08), ngày đăng (ghi lúc đăng).
 
 ## Giai đoạn 3: sau khi đăng (sửa)
-1. Sau ít nhất 48 giờ đăng, đọc CTR (tỉ lệ bấm) và số lượt hiển thị. Ngưỡng đổi ở mục 2.3 của file luật:
-   - 10 tập đầu: dưới 4% và đã có trên 1.000 lượt hiển thị.
-   - Từ tập 11: thấp hơn trung vị CTR của 10 tập gần nhất từ 30% trở lên.
+1. Sau ít nhất 48 giờ đăng, đọc CTR (tỉ lệ bấm) và số lượt hiển thị **theo từng nguồn lưu lượng** (luật v5.8 mục 2.3, R12, Sếp duyệt 2026-12-08; thay ngưỡng CTR tổng):
+   - Đổi khi **Trang chủ ≥ 1.000 lượt hiển thị và CTR < 4%**, hoặc **Gợi ý ≥ 3.000 lượt hiển thị và CTR < 1%** (ngưỡng tạm, `core/config.yaml pack_v58.ctr_switch`, hiệu chỉnh sau 10 tập).
+   - Từ tập 11 (tiêu đề): thấp hơn trung vị CTR của 10 tập gần nhất từ 30% trở lên.
+   - Tập cũ theo mục 2.4 điểm 8 (R14): E001 không đụng; **E003 không làm lại thumbnail tới khi số CTR theo nguồn chạm ngưỡng** (Sếp chốt 2026-12-08); E002 chỉ xét khi có số theo nguồn; E004 chờ 48 giờ.
 2. Nếu chạm ngưỡng thì sửa theo mục 2.4:
    - Nếu Test & Compare đang chạy thì dừng thử trước.
    - Mỗi lần chỉ đổi một thứ, ưu tiên tiêu đề dự phòng trong phiếu (top 3 của `dat-tieu-de`) hoặc thumbnail dự phòng (dựng lại phương án 2 theo ý ghi trong phiếu `thumb-phieu.md`, vì file đã bị dọn); cần mới thì chạy lại skill tương ứng (thumbnail mới vẫn qua bước đối chiếu nguyên tắc kênh). **Thumbnail thay sau đăng cũng do Sếp chọn**: đưa 2 phương án như `tao-thumbnail` mục 6, Sếp chọn trước khi đổi trên YouTube.

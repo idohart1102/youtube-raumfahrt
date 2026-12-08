@@ -368,6 +368,16 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
 - **Luật cứng mới**: **Cấm gọi Opus sửa lỗi cơ học `plan_lint`** — 100% lỗi `plan_lint` do người chạy máy (`gemini-4-neon-medium`) xử lý.
 - Ghi: `core/config.yaml` (`roles_v5.efforts`, `roles_v5.opus_sessions`, `roles_v5.neon_sessions`, `v4.retired`), `core/scripts/roles.py` (`session_spec`, `check` kiểm sạch Điều 8 + không còn Opus high), `core/scripts/pack.py` (ghi đúng model + mức vào đầu gói), `core/tests/test_v5.py`, `docs/pipeline.md` mục 12, `AGENTS.md` (phân vai v5.1 + luật cứng 18), skill `san-xuat-tap`, `dung-tap`, `viet-kich-ban`, `qc-tap`.
 
+### 2026-12-08: luật dữ liệu tiêu đề / thumbnail / kịch bản / kho v5.8 (Sếp duyệt hết R1-R14, qua MrBeast)
+- Căn cứ: `research/thumb-title-rules-2026-12-08/report.md` (108 video: 62 thắng ≥ 100.000 view, 42 đối chứng < 10.000; Fisher + BH, mã mù; QC Neon High 8,0).
+- Thumbnail (từ E007): R1 khuyên 2-4 từ, trần 6 giữ; R2a không tông sốc/chết chóc; R2b ưu tiên điều lạ có thật (`cam_xuc` trong plan); R3 một chủ thể; R4 mặt người chỉ khi là chuyện, ảnh thật, nét mặt khớp lời hứa; R5 ≤ 1 con số; R11 kiểm đa thiết bị. Đúng 2 phương án, PA1 vidIQ ≥ 80, PA2 ≥ 70 khi khác hướng rõ giữ nguyên.
+- Tiêu đề (từ E008): R6 45-70 ký tự giữ, R7 tên trong 40 ký tự đầu giữ, R8 xung đột bằng chi tiết (cảnh báo nhãn thảm họa), R9 đề chết chóc bão hòa cần góc mới (cột `quet-song`). Ngưỡng vidIQ tiêu đề ≥ 85 giữ.
+- Sau đăng (áp ngay): R12 đổi thumbnail theo CTR từng nguồn (Trang chủ ≥ 1.000 & < 4%, Gợi ý ≥ 3.000 & < 1%; tạm, hiệu chỉnh sau 10 tập), thay vế CTR tổng ở §2.3; R13 Test & Compare chỉ khi 48 giờ đầu ≥ 3.000 lượt; R14 tập cũ theo số từng nguồn. **E003 Hubble không làm lại thumbnail, chờ số CTR theo nguồn** (Sếp chốt).
+- Kịch bản (từ E008): 30 giây đầu so E001 khi có số; nghe mù "độ thật" giọng AI, ưu tiên băng radio gốc có phụ đề; 1 câu mời đăng ký 3-5 s sau điểm giải tỏa; câu hỏi gợi tranh luận gần cuối → bình luận ghim; 8-10 s cuối là cầu nối, không lời chào.
+- Kho (từ E008): `goi-dang/sau-dang.md` (bình luận ghim Đức + Việt, end screen cùng mạch, danh sách phát Mondmissionen / Beinahe-Katastrophen im All / Kalter Krieg im All).
+- Ghi: hiến pháp 5.6 (Điều 3 mục 5, 7; Điều 7a; Điều 9 dòng 5, 11), `title-thumbnail-rules.md` v5.8 (2.1 điểm 14-15, 2.3, 2.4 điểm 8, 3.7, 5), sổ tay 1.27 (A.12, C.4, C.5), `pipeline.md` mục 14, `review-brief.md`, skill `tao-thumbnail`, `dat-tieu-de`, `viet-kich-ban`, `giong`, `dang-tai`, `dong-goi`, `quet-song`, `qc-tap`, `giao-kho`. Máy: `core/config.yaml pack_v58`, `check_title.py`, `thumb_layers.py`, `gpt_review.py`, `script_check.py`, `deliver.py`; test `test_pack_v58.py`, `test_sau_dang.py`, `test_thumb_layers.py`, `test_gpt_thumb_rule.py`.
+- Tập đang dựng không sửa (luật cứng 16, 17): E006 giữ nguyên (thumbnail + kịch bản đã ĐẠT); E007 phần thumbnail nhận qua `status.py upgrade-core` khi MrBeast cho.
+
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library (bộ đầu đã tải bằng tài khoản Sếp 2026-12-05; mở rộng vẫn cần tài khoản này).
 - Banner làm lại (logo đã chốt 2026-12-06, avatar mới chờ Sếp thay trên YouTube Studio); tên các kênh 2-3 và bộ áo của chúng.

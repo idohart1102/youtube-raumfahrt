@@ -1,5 +1,5 @@
 # Sổ tay tay nghề Raumzeugen
-Bản 1.25, 2026-12-06. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
+Bản 1.27, 2026-12-08. Đây là **tầng 2** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
 
 Cách dùng:
 - Mọi điều ở đây là **mặc định**. Làm khác thì theo **Điều 6 của hiến pháp**: có bằng chứng, hoặc khai báo thí nghiệm.
@@ -210,6 +210,14 @@ Phần chi tiết của hiến pháp Điều 3 mục 5 và 6:
 - File kịch bản chia theo chương, mỗi câu một dòng, đoạn văn cách nhau một dòng trống (mỗi đoạn là một lượt TTS). Có các dòng `[O-TON …]`, `[PAUSE 1.5s]`, `[KAPITEL: Tên]`, `[RẼ]`.
 - Từ điển phát âm cho viết tắt: ESA đọc "E-S-A", NSDAP đọc từng chữ. Cắt lượt TTS theo đoạn văn (dòng trống).
 
+### A.12 Mở, giọng thật, mời đăng ký, kết nối (luật v5.8, Sếp duyệt 2026-12-08; áp từ E008)
+Căn cứ: `research/thumb-title-rules-2026-12-08/report.md` và số giữ chân của kênh. E006, E007 kịch bản đã ĐẠT giữ nguyên (luật cứng 17). Máy: `script_check.py` (mốc `core/config.yaml pack_v58.script_from`).
+1. **30 giây đầu**: khi đã có số giữ chân 30 giây của E001 (Analytics), lấy E001 làm chuẩn: brief ghi 30 giây đầu tập mới so với E001 ở điểm nào (hình mở, câu hỏi lớn, nhịp cắt), và vì sao giữ chân sẽ không kém. Chưa có số thì ghi "chưa có số E001".
+2. **Lượt nghe mù "độ thật" giọng AI** (cổng giọng, skill `giong`; tờ luật `review-brief.md` mục Giọng): nghe như người Đức không biết đây là giọng tổng hợp; soi phát âm từ ghép và thuật ngữ (nhấn đúng âm tiết), câu sáo kiểu dịch máy. Đoạn nghe "máy" mà có băng radio gốc thì **ưu tiên băng radio gốc có phụ đề** (`[O-TON]`) thay vì đọc lại.
+3. **Đúng 1 câu mời đăng ký, 3-5 giây**, đặt ngay **sau một điểm giải tỏa** (một nút thắt vừa gỡ, người xem đang thở ra); không giữa cao trào, không trong 60 giây đầu (A.1 mục 1 vẫn cấm trong 2 phút đầu). Máy: hơn 1 câu là LỖI, thiếu hoặc dài là cảnh báo.
+4. **Câu hỏi gợi tranh luận gần cuối** (chương cuối): một câu hỏi thật mà người xem có thể trả lời bằng ý kiến ("Hättet ihr den Funk abgeschaltet?" – các bạn có tắt radio không?). Cùng câu đó (hoặc bản gọn) vào **bình luận ghim** trong gói sau đăng (C.5).
+5. **8-10 giây cuối là cầu nối** sang video kế tiếp (end screen hiện lúc này): một câu nối mạch sang video gợi ý ở C.5, **không lời chào** (tschüss, bis zum nächsten Mal, danke fürs Zuschauen…). Máy: lời chào trong khoảng 10 giây cuối là LỖI.
+
 ---
 
 ## B. Hình và âm thanh
@@ -375,7 +383,7 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
   - **Giai đoạn 3, sau khi đăng**: sửa theo mục 2.4 của file luật.
 - **Mô tả, hashtag, tag**: theo C.1 bên dưới.
 - **Phụ đề CC**: file `.srt` tiếng Đức xuất từ mốc thời gian từng từ.
-- **Danh sách phát** theo vùng đề trong la bàn.
+- **Danh sách phát** theo vùng đề trong la bàn; từ E008 chọn 1 trong 3 danh sách ở C.5.
 - **Bình luận ghim**: nguồn chính (ghi bằng chữ như trong mô tả; mô tả không có link, luật C.1 mục 11). Nếu đề liên quan đổ bộ Mặt Trăng, thêm bằng chứng đổ bộ là thật (ảnh LRO). Khi đề gắn với ký ức tập thể (1969, 1986) thì thêm một câu hỏi mời bình luận.
 - **Quảng cáo giữa video**: đặt ở điểm ngắt chương, không cắt ngang cao trào.
 - **Quản lý bình luận**:
@@ -547,6 +555,17 @@ Chạy script trên bản mô tả và danh sách tag, ghi kết quả vào nh�
   - Sửa `facts.md`.
   - Lỗi nặng (sai người, sai số người chết) thì báo Sếp để quyết định có sửa hay gỡ video.
 - Sửa tiêu đề và thumbnail theo CTR thì làm theo `dong-goi` giai đoạn 3. Mô tả không cần đổi theo, trừ khi lời hứa của tiêu đề đổi.
+- **Đổi thumbnail theo CTR từng nguồn** (R12, luật tiêu đề/thumbnail v5.8 mục 2.3, Sếp duyệt 2026-12-08; thay ngưỡng CTR tổng): sau ≥ 48 giờ, đổi khi Trang chủ ≥ 1.000 lượt hiển thị và CTR < 4%, hoặc Gợi ý ≥ 3.000 và CTR < 1%; ngưỡng tạm, hiệu chỉnh sau 10 tập (`core/config.yaml pack_v58.ctr_switch`). Ghi CTR theo nguồn vào `research/so-dong-goi.md`.
+- **Test & Compare** (R13): chỉ bật khi lượt hiển thị 48 giờ đầu ≥ khoảng 3.000.
+- **Tập cũ** (R14): lấy CTR theo nguồn từng tập rồi áp R12. E001 không đụng; E003 không làm lại thumbnail tới khi có số CTR theo nguồn (Sếp chốt 2026-12-08); E002 chỉ xét khi có số theo nguồn; E004 chờ 48 giờ.
+
+### C.5 Gói sau đăng trong kho (luật v5.8, Sếp duyệt 2026-12-08; áp từ E008)
+Mỗi tập có `goi-dang/sau-dang.md` (trên kho `<mã>_sau-dang.md`), Opus viết ở `qc-tap` bước 1, `deliver.py` chặn khi thiếu (`pack_v58.kho_from`). Bốn mục:
+1. `## Angepinnter Kommentar`: bình luận ghim tiếng Đức, lấy câu hỏi gợi tranh luận ở A.12 mục 4 (kèm nguồn chính bằng chữ như mục bình luận ghim ở trên khi cần).
+2. `## Bình luận ghim (dịch Việt)`: bản dịch tiếng Việt cho Sếp.
+3. `## End screen`: 1-2 video gợi ý **cùng mạch chủ đề** (đã đăng hoặc đang trong kho), lý do một dòng; khớp câu cầu nối 8-10 giây cuối (A.12 mục 5).
+4. `## Playlist`: một trong 3 danh sách phát: **Mondmissionen** (các sứ mệnh Mặt Trăng), **Beinahe-Katastrophen im All** (suýt thảm họa trong vũ trụ), **Kalter Krieg im All** (Chiến tranh Lạnh trong vũ trụ) (`pack_v58.playlists`; thêm danh sách mới thì MrBeast quyết).
+Người đăng gắn cả 3 lúc đăng (skill `dang-tai`).
 
 ---
 
@@ -652,6 +671,7 @@ Tầng sổ tay: không thêm luật, không nới hay siết luật nào. Mỗi
 - Đoạn có tiếng gốc: kiểm ở `oton.yaml` rằng câu trích nghe được rõ; mốc vào/ra lệch là việc máy (`research/model-roles-v5.md` 4.4), câu trích không nghe được là việc nội dung (E005 ch07 `o05`, `o07`).
 
 ## Lịch sử sổ tay
+- 1.27 (2026-12-08): Sếp duyệt hết bộ luật dữ liệu R1-R14 (`research/thumb-title-rules-2026-12-08/report.md`): thêm A.12 (30 giây đầu so E001, nghe mù "độ thật" giọng AI, 1 câu mời đăng ký sau điểm giải tỏa, câu hỏi gợi tranh luận gần cuối, 8-10 giây cuối là cầu nối không lời chào; từ E008), C.4 đổi thumbnail theo CTR từng nguồn + Test & Compare khi ≥ 3.000 lượt 48 giờ + tập cũ (mọi tập đã đăng), C.5 gói sau đăng (bình luận ghim, end screen, danh sách phát; từ E008). Máy: `script_check.py`, `deliver.py`.
 - 1.26 (2026-12-07): luồng v5 (Sếp chốt phân vai 2026-12-07, từ E006): thêm phụ lục H "Sổ tay đạo diễn" ở tầng sổ tay (không thêm luật): cách đọc tờ ứng viên, câu hỏi trước mỗi cảnh trỏ luật, 13 cặp đúng/sai từ phiếu chương E002-E005. Opus viết, Neon Medium đối chiếu luật (ĐẠT 95), MrBeast duyệt 2026-12-07.
 - 1.25 (2026-12-06): Sếp chốt, mọi tập đang làm và về sau (B.1, B.5 mục 8): sàn tư liệu thật cộng cả ảnh chụp / trang tài liệu gốc đúng sự kiện có chuyển động camera; sa bàn, minh họa, ảnh 9router, thẻ chữ, ảnh đứng yên, ảnh đứng thay không cộng; video thuần in riêng.
 - 1.24 (2026-12-06): Sếp chốt, hiệu lực ngay (E003 cảnh sửa mới, E004 cảnh còn soi/sửa, E005 trở đi từ đầu; E001-E002 giữ nguyên): thêm B.5 luật dựng sa bàn / minh họa (asset PNG + Remotion lo chuyển động, thứ tự asset, 9router chỉ cho vật chung chung, kiểm mép cắt `check_cutout.py`, lớp phủ đồng bộ, thứ tự lớp nền dưới SVG, kho asset chung, "bearbeitet", sàn giữ định nghĩa core, dọn đồ bị loại).

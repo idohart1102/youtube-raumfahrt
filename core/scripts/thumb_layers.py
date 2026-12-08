@@ -35,6 +35,10 @@ trong ghost_opacity; gradient chuyển ≥ fade_min; tương phản chữ ≥ co
 (left_luma_max); không bước nhảy độ sáng cột (seam_max); góc dưới phải trống; ≤ 6 từ, không nhãn, file < 2 MB.
 Phiếu plan (goi-dang/thumb-plan.yaml): nguon vidiq, ≥ plan_min_samples mẫu cùng ngách, tiếng Đức, video dài, ≥ 100.000 view,
 mỗi mẫu có bo_cuc + mau_sac; nguyen_ly; tu_mau (phương án mượn gì từ mẫu nào).
+Luật v5.8 (title-thumbnail-rules mục 3.7, từ config pack_v58.thumb_from = E007): plan thêm cam_xuc {PA1, PA2} (ky_thu | to_mo |
+cang_thang; cấm soc/chet_choc, R2a-R2b) và doi_thu (≥ 5 file thumbnail đối thủ Đức, R11); spec: một chủ thể (R3, nhiều layer thì
+subject_group), mặt người cần face_note (R4), ≤ 1 con số (R5), cảnh báo > 4 từ (R1) và chữ tông chết chóc (R2a); render ghi thêm
+<out>-devices.jpg (168 px giữa 5 đối thủ, 360 px nền tối/sáng, 1280 px).
 """
 import argparse
 import base64
@@ -52,6 +56,32 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 import rz
 
 K = rz.CFG.get('thumb_layers') or {}
+P58 = rz.CFG.get('pack_v58') or {}
+CAM_XUC = {'ky_thu': 'điều lạ có thật (R2b, ưu tiên)', 'to_mo': 'tò mò', 'cang_thang': 'căng thẳng không phô chết chóc'}
+CAM_XUC_BAN = {'soc', 'chet_choc', 'kinh_di', 'bi_thuong'}   # R2a: không tông sốc/chết chóc
+
+
+def v58_on(ep) -> bool:
+    """Luật thumbnail v5.8 (R1-R5, R11; title-thumbnail-rules mục 3.7): từ pack_v58.thumb_from (E007)."""
+    return ep is not None and rz.ep_num(ep) >= int(P58.get('thumb_from', 7))
+
+
+def rival_files(ep, d: dict | None = None) -> list[Path]:
+    """Thumbnail đối thủ Đức (R11) khai ở thumb-plan.yaml doi_thu: [{id, file}], file tính từ goi-dang/ hoặc gốc repo."""
+    if d is None:
+        p = ep / 'goi-dang' / 'thumb-plan.yaml'
+        try:
+            d = (rz.load_yaml(p) or {}) if p.exists() else {}
+        except Exception:  # noqa: BLE001
+            d = {}
+    out = []
+    for r in d.get('doi_thu') or []:
+        f = str((r or {}).get('file', '') if isinstance(r, dict) else r)
+        for c in (ep / 'goi-dang' / f, rz.ROOT / f):
+            if f and c.is_file():
+                out.append(c)
+                break
+    return out
 W, H = 1280, 720
 BG = (5, 8, 15)
 COLORS = {'white': (233, 238, 245), 'ice': (143, 211, 255), 'red': (255, 90, 79)}
@@ -183,6 +213,21 @@ def plan_problems(ep: Path, path: Path | None = None) -> list[str]:
         out.append('thumb-plan.yaml: thiếu nguyen_ly (nguyên lý bố cục/màu rút từ mẫu)')
     if not d.get('tu_mau'):
         out.append('thumb-plan.yaml: thiếu tu_mau (mỗi phương án mượn gì từ mẫu nào)')
+    if v58_on(ep):  # luật v5.8 mục 3.7 (R2a, R2b, R11)
+        cx = d.get('cam_xuc') or {}
+        if not isinstance(cx, dict) or not all(cx.get(k) for k in ('PA1', 'PA2')):
+            out.append('thumb-plan.yaml: thiếu cam_xuc {PA1, PA2} (ky_thu = điều lạ có thật, ưu tiên; to_mo; cang_thang) (R2b)')
+        else:
+            for k, v in cx.items():
+                v = str(v).strip().lower()
+                if v in CAM_XUC_BAN:
+                    out.append(f'thumb-plan.yaml: cam_xuc {k} = {v}: không tông sốc/chết chóc (R2a)')
+                elif v not in CAM_XUC:
+                    out.append(f'thumb-plan.yaml: cam_xuc {k} = {v} lạ (chỉ {", ".join(CAM_XUC)})')
+        need_r = int(P58.get('devices_rivals', 5))
+        got = len(rival_files(ep, d))
+        if got < need_r:
+            out.append(f'thumb-plan.yaml: doi_thu có {got} file thumbnail đối thủ Đức, cần {need_r} (R11: tờ kiểm 168 px đặt cạnh đối thủ)')
     return out
 
 
@@ -273,9 +318,47 @@ def lint(spec: dict, base: Path, ep: Path | None) -> tuple[list, list]:
         E.append(f'chữ {nw} từ, tối đa 6 (luật v5.2 mục 3.1 điểm 3)')
     if spec.get('label') or spec.get('corner'):
         E.append('không ô nhãn / chữ góc trên thumbnail (luật v5.2 mục 3.1 điểm 5; v4.4, v4.6)')
+    if v58_on(ep):  # luật v5.8 mục 3.7: R1 2-4 từ, R3 một chủ thể, R4 mặt người, R5 một con số
+        if nw > int(P58.get('thumb_words_soft', 4)):
+            Wn.append(f'R1: chữ {nw} từ; khuyên 2-4 từ (trần 6 giữ)')
+        subs = [l for l in layers if l.get('role') == 'subject']
+        if len(subs) > 1 and not str(spec.get('subject_group', '')).strip():
+            E.append(f'R3: {len(subs)} layer chủ thể; thumbnail một chủ thể (nhiều layer là một cụm thì khai subject_group "<lý do>")')
+        for l in layers:
+            if l.get('people') == 'face' and not str(l.get('face_note', '')).strip():
+                E.append(f'{l.get("id")}: R4 mặt người cần face_note (mặt người là chính câu chuyện, ảnh thật, nét mặt khớp lời hứa)')
+        txt = ' '.join(str(l.get('text', '')) for l in lines)
+        nums = re.findall(r'\d+(?:[.,]\d+)?', txt)
+        if len(nums) > int(P58.get('thumb_numbers_max', 1)):
+            E.append(f'R5: {len(nums)} con số trên thumbnail {nums}; tối đa 1')
+        elif nums and not str(spec.get('number_note', '')).strip():
+            Wn.append('R5: có con số trên thumbnail: khai number_note vì sao con số là điều lạ')
+        tone = [w for w in re.findall(r'[a-zäöüß]+', txt.lower()) if w in P58.get('thumb_tone_warn', []) or w.startswith(('tödlich', 'schock'))]
+        if tone:
+            Wn.append(f'R2a: tông sốc/chết chóc {sorted(set(tone))}: ưu tiên điều lạ có thật; GPT soi tông')
     if ep is not None and rz.ep_num(ep) >= int(K.get('from', 6)):
         E += [f'plan: {x}' for x in plan_problems(ep)]
     return E, Wn
+
+
+def devices_sheet(img: Image.Image, rivals: list[Path], out: Path) -> Path:
+    """R11: tờ kiểm đa thiết bị: hàng 1 ảnh 168 px giữa thumbnail đối thủ Đức (nền tối YouTube), hàng 2 bản 360 px trên nền
+    tối và nền sáng, hàng 3 bản 1280 px. Người làm và GPT xem tờ này trước khi chấm vidIQ."""
+    sw, sh, mw, mh = 168, 94, 360, 203
+    sheet = Image.new('RGB', (1300, 20 + (sh + 20) + (mh + 40) + H + 20), (15, 15, 15))
+    row = [Image.open(p).convert('RGB') for p in rivals[:5]]
+    row.insert(min(2, len(row)), img)
+    for i, t in enumerate(row):
+        sheet.paste(ImageOps.fit(t, (sw, sh), Image.LANCZOS), (10 + i * (sw + 12), 20))
+    y = 20 + sh + 20
+    sheet.paste(Image.new('RGB', (mw + 40, mh + 40), (15, 15, 15)), (10, y))
+    sheet.paste(img.resize((mw, mh), Image.LANCZOS), (30, y + 20))
+    sheet.paste(Image.new('RGB', (mw + 40, mh + 40), (255, 255, 255)), (30 + mw + 40, y))
+    sheet.paste(img.resize((mw, mh), Image.LANCZOS), (50 + mw + 40, y + 20))
+    sheet.paste(img, (10, y + mh + 40))
+    p = out.with_name(out.stem + '-devices.jpg')
+    sheet.save(p, quality=88)
+    return p
 
 
 # ---------- ghép ----------
@@ -456,6 +539,11 @@ def render(spec_file: Path, lint_only=False) -> dict:
     sheet.paste(small, (670, 10))
     sheet.paste(ImageOps.grayscale(small).convert('RGB'), (670 + 188, 10))
     sheet.save(out.with_name(out.stem + '-check.jpg'), quality=90)
+    if v58_on(ep):  # R11: kiểm đa thiết bị
+        rv = rival_files(ep)
+        rep['devices'] = devices_sheet(img, rv, out).name
+        if len(rv) < int(P58.get('devices_rivals', 5)):
+            E2.append(f'R11: tờ đa thiết bị chỉ có {len(rv)} thumbnail đối thủ Đức, cần {P58.get("devices_rivals", 5)} (thumb-plan.yaml doi_thu)')
     rep['errors'] = E + E2
     rep.update(out=out.name, sha=sha(out), metrics=m, ok=not (E + E2),
                layers=[{k: v for k, v in l.items() if k in ('id', 'role', 'origin', 'file', 'source', 'license', 'model', 'tool', 'prompt',

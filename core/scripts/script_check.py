@@ -5,6 +5,8 @@ Ghi qa/script_check.md và một dòng cổng 'script-machine' vào qa/gates.jso
 LỖI chặn (phải sửa trước khi gửi Neon High): khuôn câu đối thủ, câu sáo cấm, xưng "Sie", đơn vị Mỹ, thiếu câu nói rõ
 câu báo AI (E001: thiếu câu nói rõ giọng tổng hợp/ảnh AI trong 90 giây đầu; từ E002: CÓ câu báo AI trong lời), xin đăng ký trong 2 phút đầu, mở bằng lời chào, [O-TON] chưa khai, độ dài lệch nhóm.
 Số đo (độ dài câu, câu hỏi, từ rẽ) chỉ để soát, không chấm điểm.
+Luật v5.8 (sổ tay A.12, từ config pack_v58.script_from = E008): LỖI khi hơn 1 câu mời đăng ký hoặc 8-10 s cuối có lời chào;
+cảnh báo khi chưa có câu mời đăng ký, câu mời dài hơn 3-5 s, chương cuối chưa có câu hỏi gợi tranh luận.
 Bộ máy bản 5 (từ E003, config script.v5_from): LỖI khi 6 phút đầu không có [O-TON] nào (sổ lỗi 43, cần 1-2 tiếng gốc
 hoặc lời nhân chứng sớm); so độ giống với kịch bản các tập khác trong episodes/ (luật 8, chống "nội dung hàng loạt"):
 LỖI khi trùng nguyên câu dài (≥ 8 chữ) từ 3 câu trở lên hoặc chuỗi 5 chữ trùng trên 6%; cảnh báo từ 3%.
@@ -36,6 +38,14 @@ SUBSCRIBE = r'\b(abonnier|Abo\b|Glocke|liked?\b|Daumen hoch|Kanal abonnieren)'
 GREETING = r'^(hallo|willkommen|herzlich willkommen|hi\b|servus|grüß)'
 DISCLOSE_VOICE = r'(synthetisch|künstlich erzeugt|KI-Stimme|computergeneriert|von einer KI gesprochen)'
 DISCLOSE_AI = r'(KI-Bild|KI-Illustration|mit KI erzeugt|KI-generiert|künstliche Intelligenz|KI erstellt)'
+FAREWELL = r"(tschüss|tschau|bis zum nächsten mal|bis bald|danke fürs (zu)?schauen|danke für(s| das) zuhören|macht'?s gut|wir sehen uns)"
+
+
+def v58(ep) -> bool:
+    m = re.match(r'E(\d{3})', ep.name)
+    return bool(m) and int(m.group(1)) >= int((rz.CFG.get('pack_v58') or {}).get('script_from', 8))
+
+
 TURN = r'\b(doch|aber|allerdings|jedoch|sondern)\b'
 GROUPS = {'15-20': (15, 20), '22-26': (22, 26), '27-30': (27, 30)}  # hiến pháp Điều 7
 
@@ -178,6 +188,22 @@ def main():
         errs.append('xin đăng ký/like trong 2 phút đầu (A.1 mục 1)')
     if allsent and re.search(GREETING, allsent[0], re.I):
         errs.append(f'câu đầu là lời chào (A.1 mục 6): "{allsent[0][:60]}"')
+    if v58(ep):  # sổ tay A.12 (luật v5.8, từ config pack_v58.script_from = E008)
+        subs = [x for x in allsent if re.search(SUBSCRIBE, x, re.I)]
+        if len(subs) > 1:
+            errs.append(f'{len(subs)} câu mời đăng ký; đúng 1 câu 3-5 s sau một điểm giải tỏa (A.12 mục 3): "{subs[1][:70]}"')
+        elif not subs:
+            warns.append('chưa có câu mời đăng ký (A.12 mục 3: 1 câu 3-5 s, sau một điểm giải tỏa, không giữa cao trào, không trong 60 s đầu)')
+        elif len(subs[0].split()) > 16:
+            warns.append(f'câu mời đăng ký {len(subs[0].split())} chữ, dài hơn 3-5 s (A.12 mục 3)')
+        tail_n = int(wpm / 6)  # khoảng 10 giây cuối
+        tail = ' '.join(' '.join(allsent).split()[-tail_n:])
+        if re.search(FAREWELL, tail, re.I):
+            errs.append(f'8-10 s cuối có lời chào (A.12 mục 5: là cầu nối sang video kế tiếp, không chào): "{tail[-90:]}"')
+        last = [c for c in sc['chapters'] if c['num'] > 0][-1:] or sc['chapters'][-1:]
+        last_txt = ' '.join(rz.spoken(line) for c in last for it in c['items'] if it['type'] == 'seg' for line in it['lines'])
+        if '?' not in last_txt:
+            warns.append('chương cuối chưa có câu hỏi gợi tranh luận (A.12 mục 4; đưa vào bình luận ghim goi-dang/sau-dang.md)')
     ihr = len(re.findall(r'\b(ihr|euch|euer|eure[mnrs]?)\b', low))
     if ihr > 6:
         warns.append(f'gọi "ihr/euch" {ihr} lần; sổ tay khuyên 1-3 lần mỗi tập ')

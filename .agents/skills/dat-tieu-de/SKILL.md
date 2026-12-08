@@ -80,6 +80,7 @@ Ghi mỗi khung kèm video mẫu nó lấy từ đó. **Ranh giới chép** (fil
 - Mỗi nháp gắn một khung ở bước 2 và một khuôn K của file luật (ghi "khuôn tiêu đề K…").
 - **Đúng sự thật** với kịch bản/nghiên cứu: không câu view sai sự thật (luật cứng 7). Con số phải kiểm được và có (hoặc sẽ có) trong `facts.md` (vd lỗi gương Hubble khoảng 2,2 µm); mốc thời gian phải đúng. Số chưa kiểm thì đánh dấu "chưa kiểm" và không được chọn.
 - Chạy máy kiểm cho từng nháp: `python3 .claude/skills/dong-goi/scripts/check_title.py "<tiêu đề>" --anchor "<tên neo>" --khuon K<n> --register research/so-dong-goi.md --skin <bộ áo>`. Trượt máy kiểm thì sửa hoặc bỏ.
+- **Luật v5.8** (Sếp duyệt 2026-12-08, áp từ E008; file luật mục 2.1 điểm 14-15): giữ 45-70 ký tự (R6, không ép ≤ 55) và tên riêng trong 40 ký tự đầu (R7); nói xung đột bằng **chi tiết cụ thể** („in 1,5 Litern Wasser“), không dựa nhãn thảm họa Katastrophe/Desaster/Tragödie/Unglück/tödlich (R8, `check_title.py` cảnh báo); đề chết chóc đã bão hòa (cột R9 của `quet-song`) thì tiêu đề đi góc mới (nhân chứng, chi tiết lạ), không kể lại theo góc quen.
 - Mỗi nháp luôn kèm **bản dịch tiếng Việt**.
 
 ## 4A. Chấm điểm nhánh A (Sonnet)

@@ -14,6 +14,7 @@ Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` m�
    - **Opus** (Medium) điền mọi dòng `VI:`, dịch tự nhiên, đúng thuật ngữ vũ trụ; không sửa dòng `DE:` hay file gốc. Đây là việc nội dung, người chạy máy không dịch.
    - `ban_dich.py <mã> --check` phải ĐẠT. Thiếu file là **chưa đủ kho**: `deliver.py` từ chối giao.
    - Trên kho: `<Tiêu đề chính> - ban dich tieng Viet.md`, cùng thư mục tập. Sửa tiêu đề/mô tả/lời sau khi đã giao: chạy lại `ban_dich.py` (giữ câu không đổi), dịch phần mới, `deliver.py dich <mã>`.
+0b. **Gói sau đăng** (luật v5.8, từ E008; sổ tay C.5): `goi-dang/sau-dang.md` (bình luận ghim Đức + Việt, gợi ý end screen, danh sách phát) do Opus viết ở `qc-tap` bước 1; thiếu hoặc trống mục là **chưa đủ kho**, `deliver.py` từ chối. Trên kho: `<mã>_sau-dang.md`.
 1. `deliver.py <mã> --dry-run`: xem danh sách file và đích trên Drive.
 2. `deliver.py <mã>`. Script tự làm các việc sau:
    - Từ chối nếu file đã đổi sau khi Opus chốt (so mã băm).

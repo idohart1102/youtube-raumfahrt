@@ -55,6 +55,7 @@ v4:
     - {pat: 'khoảng 80% video|đủ khoảng 80%', note: 'sàn tư liệu cũ 80%; nay 75%'}
     - {pat: 'vẫn đòi câu cũ', note: 'script_check từ E002 cấm câu báo AI, không đòi'}
     - {pat: 'màn hình nguồn cuối video', note: 'không màn hình QUELLEN (luật cứng 14)'}
+    - {pat: 'CTR sau 48 giờ dưới 4%', note: 'đổi thumbnail theo CTR tổng cũ; nay theo CTR từng nguồn (R12, title-thumbnail-rules v5.8 mục 2.3)'}
     - {pat: 'Neon Med sửa gộp|Pha 2 \(Neon Med', note: 'Pha 2 do Opus (builder-p2 không dùng)'}
     - {pat: 'cửa sổ sửa code', note: 'thay bằng core_ver theo tập (luật cứng 16)'}
     - {pat: '(caption|[Cc]hú thích)[^|]{0,60}≤ 6 chữ', note: 'chú thích hình ≤ 10 chữ, ≤ 70 ký tự (card-rules 6.7, captions.words_max); M1 tổng kết E001-E005'}
@@ -183,6 +184,22 @@ thumb_layers:
   origins: [real, real_cutout, nasa3d, ai, code]
   people: [none, real_photo, silhouette, back, visor, crowd_far, face]
   people_ai_ok: [none, silhouette, back, visor, crowd_far]   # layer AI không được có mặt người (face); mặt người chỉ ảnh thật
+
+pack_v58:                      # luật tiêu đề/thumbnail/kịch bản/kho từ nghiên cứu dữ liệu 2026-12-08 (Sếp duyệt hết R1-R14; title-thumbnail-rules v5.8)
+  thumb_from: 7                # R1-R5, R11: tập chưa làm thumbnail (E007 nhận qua status.py upgrade-core; E006 đã ĐẠT thumbnail)
+  title_from: 8                # R6-R9: E006, E007 tiêu đề đã duyệt
+  script_from: 8               # sổ tay A.12: E006, E007 kịch bản đã ĐẠT
+  kho_from: 8                  # kho thêm bình luận ghim + gợi ý end screen + danh sách phát (goi-dang/sau-dang.md)
+  thumb_words_soft: 4          # R1: khuyên 2-4 từ; 5-6 từ cảnh báo; trần 6 giữ (lỗi)
+  thumb_tone_warn: ['tot', 'tote', 'toten', 'tod', 'todes', 'tödlich', 'tödliche', 'tödlichen', 'leiche', 'leichen', 'verbrannt', 'horror', 'schock']
+  thumb_numbers_max: 1         # R5
+  title_label_warn: ['katastrophe', 'desaster', 'tragödie', 'unglück', 'tödlich', 'tödliche', 'tödlichen', 'drama']  # R8
+  devices_rivals: 5            # R11: thumbnail 168 px đặt cạnh 5 thumbnail đối thủ Đức
+  playlists: ['Mondmissionen', 'Beinahe-Katastrophen im All', 'Kalter Krieg im All']
+  ctr_switch:                  # R12: đổi thumbnail theo CTR từng nguồn (ngưỡng tạm, hiệu chỉnh sau 10 tập)
+    home: {impressions_min: 1000, ctr_below: 4.0}
+    suggested: {impressions_min: 3000, ctr_below: 1.0}
+  test_compare_min_impr_48h: 3000   # R13
 
 timeline:
   lead_in: 0.8           # giây trước câu đầu

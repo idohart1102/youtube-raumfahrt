@@ -13,6 +13,8 @@
   Tên thật ghi vào cột Ghi chú của docs/kho.md.
 - Bản dịch tiếng Việt (Sếp chốt 2026-12-07, mọi tập): thiếu goi-dang/ban-dich-vi.md hoặc dịch chưa đủ/lệch bản gốc
   (ban_dich.py --check) là chưa đủ kho, không giao. Tên trên kho: `<Tiêu đề chính> - ban dich tieng Viet.md`.
+- Gói sau đăng (luật v5.8, từ E008, config pack_v58.kho_from): goi-dang/sau-dang.md có 4 mục `## Angepinnter Kommentar`,
+  `## Bình luận ghim (dịch Việt)`, `## End screen`, `## Playlist` (một trong pack_v58.playlists); thiếu là chưa đủ kho.
 - Sau khi giao: ghi đoạn tư liệu đã dùng vào docs/footage-used.tsv (máy lọc trùng cho tập sau), purge_at = giờ giao + 12 giờ.
 - Xóa media: mọi file mp4/mov/mp3/wav/png/jpg/webp + build/ + media/ của tập; giữ file chữ (md, yaml, json, srt) để còn sổ sách.
 - Thumbnail (luật tiêu đề/thumbnail v5.4, Sếp chốt 2026-12-06, thay v5.0): KHÔNG chờ Sếp chọn. Đã thumb-offer đúng 2 phương án
@@ -35,6 +37,33 @@ import rz
 import sigs
 
 D = rz.CFG['drive']
+P58 = rz.CFG.get('pack_v58') or {}
+SAU_DANG = 'goi-dang/sau-dang.md'
+SAU_DANG_PARTS = {  # tiêu đề mục bắt buộc trong goi-dang/sau-dang.md (sổ tay C.5, luật v5.8)
+    '## Angepinnter Kommentar': 'bình luận ghim tiếng Đức (câu hỏi gợi tranh luận gần cuối video)',
+    '## Bình luận ghim (dịch Việt)': 'bản dịch tiếng Việt của bình luận ghim',
+    '## End screen': 'gợi ý video end screen cùng mạch chủ đề',
+    '## Playlist': 'danh sách phát',
+}
+
+
+def sau_dang_problems(ep) -> list[str]:
+    """Gói sau đăng (từ pack_v58.kho_from = E008): bình luận ghim Đức + Việt, gợi ý end screen, danh sách phát hợp lệ."""
+    if rz.ep_num(ep) < int(P58.get('kho_from', 8)):
+        return []
+    p = ep / SAU_DANG
+    if not p.exists():
+        return [f'thiếu {SAU_DANG} (bình luận ghim Đức + Việt, gợi ý end screen, danh sách phát; sổ tay C.5)']
+    txt = p.read_text(encoding='utf-8')
+    out = []
+    for h, why in SAU_DANG_PARTS.items():
+        i = txt.find(h)
+        body = txt[i + len(h):].split('\n## ')[0].strip() if i >= 0 else ''
+        if not body:
+            out.append(f'{SAU_DANG}: thiếu hoặc trống mục "{h}" ({why})')
+        elif h == '## Playlist' and not any(pl in body for pl in P58.get('playlists', [])):
+            out.append(f'{SAU_DANG}: danh sách phát phải là một trong {P58.get("playlists")}')
+    return out
 MEDIA = {'.mp4', '.mov', '.mp3', '.wav', '.png', '.jpg', '.jpeg', '.webp', '.m4a', '.f32'}
 
 
@@ -228,6 +257,9 @@ def deliver(a):
     bad_vi = ban_dich.problems(ep)
     if bad_vi:
         sys.exit('chưa đủ kho, bản dịch tiếng Việt: ' + '; '.join(bad_vi))
+    bad_sd = sau_dang_problems(ep)
+    if bad_sd:
+        sys.exit('chưa đủ kho, gói sau đăng: ' + '; '.join(bad_sd))
     if rz.ep_num(ep) >= 6 and not (rz.status(ep).get('metrics') or {}).get('steps'):  # A6 tổng kết E001-E005: số đo tập là đầu vào tổng kết
         sys.exit('chưa đủ kho: thiếu số đo tập (status.yaml metrics). Chạy status.py metrics <mã> --save rồi giao lại')
     sig_pending = (rz.load_json(ep / 'qa' / 'signoff.json') or {}).get('vidiq_pending')
@@ -237,6 +269,8 @@ def deliver(a):
     plan = [(ep / 'render' / 'final.mp4', video), (ep / 'goi-dang' / 'metadata.md', f'{code}_metadata.md'),
             (ep / 'goi-dang' / 'de.srt', f'{code}_de.srt'), (ep / 'goi-dang' / 'chapters.txt', f'{code}_kapitel.txt'),
             (ep / ban_dich.REL, title + ban_dich.SUFFIX)]
+    if rz.ep_num(ep) >= int(P58.get('kho_from', 8)):
+        plan.append((ep / SAU_DANG, f'{code}_sau-dang.md'))
     thumbs = chosen_thumbs(ep)
     if thumbs is None:
         print('chưa trình đúng 2 phương án thumbnail (status.py thumb-offer): giao video và gói chữ, CHƯA giao thumbnail')

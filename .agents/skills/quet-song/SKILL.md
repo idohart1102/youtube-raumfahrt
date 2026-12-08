@@ -20,12 +20,14 @@ Luật: `docs/topic-compass.md` (đọc trước, toàn bộ). Mỗi lượt ghi
 2. **Kéo số vidIQ (Sonnet)**: giao một agent Sonnet chạy các lệnh ở la bàn Bước 1 cho từng đề thô:
    - `vidiq_outliers` (de, theo khung thời gian), `vidiq_keyword_research`, `vidiq_youtube_search` vùng DE.
    - Ghi số vào file sóng. Khoảng 3-4 lệnh mỗi đề.
+   - **Cột độ bão hòa** (R9, luật tiêu đề/thumbnail v5.8 mục 2.1 điểm 15, Sếp duyệt 2026-12-08): mỗi đề ghi **"số video < 10.000 view cùng đề trong 6 tháng"** (tiếng Đức, video dài; `vidiq_youtube_search` vùng DE hoặc `yt-dlp "ytsearch60:<đề>"` lọc ngày đăng và view). Đề chết chóc/thảm họa có nhiều video thua cùng đề thì phiếu phải nêu **góc mới hẳn** (nhân chứng, chi tiết kỹ thuật lạ, điều lạ có thật), không thì hạ hạng.
    - **Hết credit**: báo MrBeast nạp thêm (2026-12-05). Không tự bỏ qua, không thay bằng nguồn khác khi MrBeast chưa trả lời.
 3. **Lọc và xếp hạng (Opus)**:
    - Lọc theo la bàn Bước 3-4: lời hứa của kênh, kho tư liệu đủ khoảng 75% tư liệu thật, 5-8 cảnh then chốt có nguồn hình, trùng kho, đề Sternenakte đã làm, góc mới.
    - **Bảng cảnh then chốt đo bằng khung (bắt buộc mọi đề trong lô; A1 tổng kết E001-E005, la bàn Bước 3 điểm 2)**: với mỗi đề, người chạy máy tìm nguồn và trích khung thật (`ffmpeg` 3 khung/mốc, hoặc ảnh gốc), lập bảng 5-8 câu then chốt của chuyện × hình đúng nghĩa: câu, nguồn (khóa/URL), giấy phép, đoạn giây dùng được, khung đã xem (đúng người/vật/năm?), và dòng **"sàn ước (thô)"** = phần câu then chốt có hình thật đúng nghĩa. Ghi vào `research/song/<ngày>-bang-canh-<slug>.md`. **Đề không có bảng không vào phiếu trình**; đề có hơn 2 câu then chốt không có hình ghi cách kể bằng minh họa; sàn ước thô dưới 75% thì ghi rõ trong rủi ro **và ghi dòng `- **Sàn đề nghị**: cả tập …%, 6 phút đầu …%, mỗi đoạn 6 phút sau …%`** để Sếp duyệt một lần cùng đề (Sếp duyệt 2026-12-08; tiền lệ E005 55%, mỗi đoạn ≥ 50%, không mức nào dưới 50%). Đây là ước thô, không thay bảng phủ theo câu ở bước kịch bản.
    - Viết 3-5 đề theo mẫu ở la bàn Bước 5. Mỗi đề gồm:
      - Điểm, sóng đang bám và tuổi sóng, số vidIQ.
+     - Số video < 10.000 view cùng đề trong 6 tháng (R9) và góc mới nếu đề bão hòa.
      - Góc kể, nhóm độ dài, kho tư liệu dự kiến (link bảng cảnh then chốt, sàn ước thô), rủi ro.
      - **Kênh đích đề xuất** (bộ áo, `docs/bo-ao.md`).
    - Ghi nghĩa tiếng Việt cho mọi chữ tiếng Đức.

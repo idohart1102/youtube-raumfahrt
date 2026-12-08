@@ -22,7 +22,7 @@ Thông số: `core/config.yaml` mục voice, căn cứ ở `docs/voice-konrad.md
    - Kết quả ở `qa/voice_check.md`, có danh sách nghi.
    - Đoạn khớp dưới 85% thì máy tự tạo lại 1 lần.
    - Trạng thái "uncertain" của TTS: báo MrBeast, không tự gửi lại.
-2. **Cổng giọng (Neon High, tối đa 2 vòng)**: `gemini_run.py --role qc-voice <mã>`. Nghe toàn bộ, soi danh sách nghi, ghi lỗi theo đoạn. Máy tự lập `qa/lexicon_ok.md` (tên đã duyệt cách đọc) cho người chấm giọng, chương, bản cuối: không chê lại cách đọc đã duyệt.
+2. **Cổng giọng (Neon High, tối đa 2 vòng)**: `gemini_run.py --role qc-voice <mã>`. Nghe toàn bộ, soi danh sách nghi, ghi lỗi theo đoạn. **Lượt nghe mù "độ thật"** (luật v5.8, sổ tay A.12 mục 2; tờ luật `docs/review-brief.md` mục Giọng): từ ghép/thuật ngữ nhấn đúng, không câu sáo dịch máy; đoạn nào nghe "máy" mà có băng radio gốc thì ưu tiên chèn băng gốc có phụ đề (`[O-TON]`, qua Opus sửa kịch bản) thay vì đọc lại. Máy tự lập `qa/lexicon_ok.md` (tên đã duyệt cách đọc) cho người chấm giọng, chương, bản cuối: không chê lại cách đọc đã duyệt.
    - Quá trần: `status.py policy <mã>` xem bảng soạn sẵn (`core/policy.yaml`: `giong-ten`, `giong-ngau-nhien`); áp bằng `status.py resume <mã> --policy <mục> --reason "..."`. Ngoài bảng thì báo MrBeast.
 3. **Sửa**:
    - Lỗi đọc tên hoặc viết tắt: sửa mục chung trong `core/lexicon.yaml`, thử lại bằng `voice.py <mã> --audition --terms "<tên>"`, rồi `voice.py <mã> --redo <mọi đoạn có tên đó>` một lượt (sổ lỗi 34).

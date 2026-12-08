@@ -3,7 +3,7 @@ name: tao-thumbnail
 description: Làm và chọn thumbnail cho kênh Raumzeugen (và kênh/ngôn ngữ khác theo tham số thị trường) bằng mẫu thắng thật, cùng phương pháp với dat-tieu-de - kiểm credit vidIQ rồi đi nhánh A (thumbnail video dài cùng ngách từ 100.000 view qua vidIQ, chấm vidiq_score_thumbnail kèm tiêu đề đã duyệt) hoặc nhánh B (yt-dlp + thư viện mẫu, tự chấm theo luật, chấm bù vidIQ trước khi chốt), rút nguyên lý (không chép phong cách kênh khác), làm ĐÚNG 2 phương án (1 = bản MrBeast khuyên, 2 = khác hướng rõ), BẮT BUỘC qua bước đối chiếu nguyên tắc kênh (trượt là loại dù điểm cao), thumb-offer rồi giao kho cả 2 (không chờ Sếp chọn, Sếp chọn khi đăng, luật v5.4); từ E006 ảnh ghép layer AI (nền / chủ thể / không khí / hình mờ qua thumb_layers.py, luật v5.7 mục 3.6), phương án 1 vidIQ ≥ 80, phương án 2 ≥ 70 khi khác hướng rõ. Dùng khi phác ý thumbnail (dong-goi gđ 1), dựng thumbnail thật (dong-goi gđ 2 / qc-tap bước 1), hoặc đổi thumbnail sau đăng (dong-goi gđ 3). Không dùng cho tiêu đề.
 ---
 
-# Làm thumbnail từ mẫu thắng thật, dưới nguyên tắc kênh, Sếp chọn khi đăng (2026-12-06; luật v5.0, v5.4: giao kho cả 2 không chờ, v5.2: phép thử 1 giây, ≤ 6 từ, từ khóa chủ đề được trùng tiêu đề, không ô nhãn thời điểm; v5.7, Sếp duyệt 2026-12-08: ghép layer AI từ E006, mục 3A)
+# Làm thumbnail từ mẫu thắng thật, dưới nguyên tắc kênh, Sếp chọn khi đăng (2026-12-06; luật v5.0, v5.4: giao kho cả 2 không chờ, v5.2: phép thử 1 giây, ≤ 6 từ, từ khóa chủ đề được trùng tiêu đề, không ô nhãn thời điểm; v5.7, Sếp duyệt 2026-12-08: ghép layer AI từ E006, mục 3A; v5.8, Sếp duyệt 2026-12-08: luật dữ liệu thắng/thua R1-R5, R11 từ E007, mục 3B)
 
 ## Phân vai v5 (từ E006; E004, E005 giữ cách cũ bên dưới)
 Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` mục 12; máy: `roles.py`, `runner.py`, `core/runner_perms.yaml`. Người chạy máy chỉ làm việc cơ học (danh sách 4.4), lệnh lấy từ `runner.py cmd <bước> --ep <mã>`; hỏng 2 lần cùng việc thì `--skip 1` (người kế), ghi `log.md`. Mọi việc đổi chữ kịch bản, nguồn, nghĩa cảnh, ngoại lệ về Opus. Phiên Opus nhận đúng một gói `pack.py <mã> --session <phiên>` (≤ 60k token), không tự mở `edl.json` cả tập, `gates.jsonl`, `log.md`, phiếu nguyên file.
@@ -117,6 +117,17 @@ Máy: `core/scripts/thumb_layers.py` (docstring có mẫu spec). Ví dụ đủ 
 6. **QC tối đa 2 lượt mỗi phương án** (sửa + chấm vidIQ). Hết 2 lượt chưa đạt ngưỡng: đổi hướng phương án (phương án mới tính lại từ lượt 1) hoặc báo MrBeast; `status.py vidiq` chặn lượt 3 cùng PA<n> trừ khi `--vong3 "<MrBeast duyệt …>"`.
 7. Chép bản ĐẠT vào `goi-dang/thumb/` như cũ (tên `PA<n>-…`): `thumb-offer` tìm báo cáo `-layers.json` theo mã băm ảnh, chặn khi thiếu hoặc còn lỗi, chặn khi thiếu plan.
 
+## 3B. Luật dữ liệu thắng/thua (luật v5.8 mục 3.7, Sếp duyệt 2026-12-08; từ E007, `core/config.yaml pack_v58.thumb_from`)
+Căn cứ `research/thumb-title-rules-2026-12-08/report.md`. Giữ mọi luật trên (đúng 2 phương án, PA1 vidIQ ≥ 80, PA2 ≥ 70 khi khác hướng rõ, ghép layer, không logo).
+1. **Chữ 2-4 từ** (R1; trần 6 giữ). 5-6 từ chỉ khi phần thêm là bằng chứng hoặc chữ giải thích bắt buộc (3b); máy cảnh báo.
+2. **Không tông sốc/chết chóc** (R2a): không xác, lửa thiêu, đầu lâu, nổ cận cảnh, mặt hoảng sợ, chữ TOT (chết) / TOD (cái chết) / TÖDLICH (chết người) / LEICHEN (thi thể) / VERBRANNT (cháy rụi). "GRUSELIG" (rùng rợn) không cấm. Máy cảnh báo chữ; GPT LOẠI ảnh phô chết chóc.
+3. **Ưu tiên điều lạ có thật** (R2b): `thumb-plan.yaml` thêm `cam_xuc: {PA1: ky_thu|to_mo|cang_thang, PA2: …}` (ky_thu = kỳ thú, điều lạ có thật, ưu tiên; to_mo = tò mò; cang_thang = căng thẳng không phô chết chóc). `soc`, `chet_choc` bị chặn. PA2 khác cảm xúc với PA1 được tính là "khác hướng rõ" (`--khac2 "cảm xúc: …"`).
+4. **Một chủ thể** (R3): spec có hơn 1 layer `subject` thì máy chặn, trừ khi khai `subject_group: "<vì sao các layer là một cụm>"`. So trước/sau thì dùng ô nhỏ trong ảnh.
+5. **Mặt người** (R4): chỉ khi người đó là chính câu chuyện, ảnh thật, nét mặt khớp lời hứa tiêu đề (lỗi E003). Layer `people: face` phải có `face_note`; GPT soi.
+6. **Tối đa 1 con số** (R5), chỉ khi con số là điều lạ; khai `number_note` trong spec. > 1 số thì máy chặn.
+7. **Kiểm đa thiết bị** (R11): `thumb-plan.yaml` thêm `doi_thu: [{id, file}]` = **5 thumbnail đối thủ tiếng Đức** cùng đề (tải bằng `vidiq_get_images` hoặc yt-dlp về `research/thumb-mau/`; đường dẫn tính từ `goi-dang/` hoặc gốc repo). `render` ghi thêm `<ảnh>-devices.jpg` (168×94 giữa 5 đối thủ trên nền tối YouTube, 360 px nền tối và nền sáng, 1280 px TV); thiếu 5 đối thủ thì chặn. Opus trả lời 2 câu trong phiếu: nhận ra chủ thể không, đọc được chữ không (ở cả 3 cỡ).
+8. **vidIQ** (R10) giữ làm sàn kỹ thuật như cũ.
+
 ## 4A. Chấm nhánh A (Sonnet)
 1. `vidiq_upload_image` từng phương án (0 credit) → `imageId`. File cục bộ thì làm theo hướng dẫn của công cụ (gọi không `image` lấy `uploadUrl`, `curl -X PUT --data-binary @file`, gọi lại với `transferId`).
 2. `vidiq_score_thumbnail`: `imageId`, `title` = **tiêu đề đã duyệt** (đúng chữ), `videoId` = một video mẫu cùng chủ đề trong danh sách (chỗ gắn ảnh; ghi lại id đã dùng để các lần chấm so được với nhau). Thumbnail cũ (khi đổi sau đăng) chấm luôn để so.
@@ -148,12 +159,13 @@ Chạy cho **từng phương án**. **Trượt một dòng là loại**, dù đi
 | 12 | **Kỹ thuật**: 1280×720, < 2 MB; góc dưới phải trống ~220×90; chữ ≥ 110 px (câu nói ≥ 90 px), ≤ 30% diện tích, lớp tối ≥ 60% sau chữ; chủ thể sáng, chiếm 45-55% khung; **không ô nhãn thời điểm**, chữ ≤ 6 từ (v5.2); **đạt phép thử 1 giây** (luật 3.1 điểm 0) và qua thử 168×94, trắng đen; khác biến thể tập trước cùng kênh | luật 3.1, 3.4, 5 điểm 4, 6 |
 | 13 | **Con số trên ảnh có trong 60 giây đầu** của kịch bản khi đó là con số móc (Carbon chê ở E005: `27 Sekunden`) | luật 2.1 điểm 3, 5 điểm 3 |
 | 14 | **Ảnh nền đúng thời điểm và sự vật** chữ trên ảnh nói tới (không ảnh ngày khác cho một khoảnh khắc cụ thể; E005: ảnh `I03`, `I13` bị Carbon chê) | luật cứng 3, luật 3.2 |
+| 15 | **Luật v5.8** (từ E007, mục 3B): chữ 2-4 từ (≤ 6); không tông sốc/chết chóc; `cam_xuc` ky_thu/to_mo/cang_thang; một chủ thể; mặt người chỉ khi là chuyện, ảnh thật, nét mặt khớp lời hứa; ≤ 1 con số; đã xem `-devices.jpg` (168 px giữa 5 đối thủ, 360 px tối/sáng, 1280 px) | luật 3.7 |
 
 **Mẫu ngoài mâu thuẫn với nguyên tắc kênh** (vd mẫu thắng dùng chữ cam, mặt người dẫn, ảnh AI dựng vật thể, huy hiệu "ECHTES FOTO"): **nguyên tắc kênh thắng**. Ghi vào phiếu mục "Mâu thuẫn mẫu ngoài ↔ nguyên tắc kênh": mẫu nào, yếu tố nào, luật nào chặn, mình thay bằng gì. MrBeast đọc mục này; muốn đổi luật thì MrBeast quyết (luật cứng 10), agent không tự đổi.
 
 Sau bước 5 mới chạy hai cổng soi hình: `gpt_review.py thumb <mã>` (đúng thời đại, đúng vật) và `gemini_run.py --role qc-thumbnail <mã>` (Carbon Med, tối đa 3 vòng).
 
-**Thứ tự cổng (luồng v4, V6)**: rẻ trước, đắt sau, nháp trượt bước trước không gửi bước sau: (1) máy: `render_thumb.py` + tờ `-check.jpg` + `.venv/bin/python .agents/skills/dong-goi/scripts/check_title.py "<tiêu đề>" --anchor "<tên neo>" --thumb "<chữ>" --topic "<từ khóa,…>"` (`--anchor` bắt buộc; chạy thử E990: lệnh không đường dẫn không chạy được từ gốc dự án); (2) Opus đối chiếu bảng bước 5 (đủ 14 dòng); (3) vidIQ theo ngưỡng luật 3.6 điểm 8 (Sonnet, bước 4A; từ E006 sau `thumb_layers.py render` ĐẠT); (4) GPT `gpt_review.py thumb`; (5) **Carbon chỉ chấm 2 phương án cuối**.
+**Thứ tự cổng (luồng v4, V6)**: rẻ trước, đắt sau, nháp trượt bước trước không gửi bước sau: (1) máy: `render_thumb.py` + tờ `-check.jpg` + `.venv/bin/python .agents/skills/dong-goi/scripts/check_title.py "<tiêu đề>" --anchor "<tên neo>" --thumb "<chữ>" --topic "<từ khóa,…>"` (`--anchor` bắt buộc; chạy thử E990: lệnh không đường dẫn không chạy được từ gốc dự án); (2) Opus đối chiếu bảng bước 5 (đủ 14 dòng; từ E007 đủ 15 dòng); (3) vidIQ theo ngưỡng luật 3.6 điểm 8 (Sonnet, bước 4A; từ E006 sau `thumb_layers.py render` ĐẠT); (4) GPT `gpt_review.py thumb`; (5) **Carbon chỉ chấm 2 phương án cuối**.
 
 ## 6. Trình 2 phương án, giao kho cả 2 (luật v5.4 mục 3.5, Sếp chốt 2026-12-06)
 **Không chờ Sếp chọn.** MrBeast không tự chốt; Sếp tự chọn 1 trong 2 lúc đăng. Điều kiện trước khi trình: `goi-dang/thumb/` chứa **đúng 2 file** (P1, P2), cả 2 ĐẠT bước 5 và đủ cổng (Carbon, GPT, vidIQ theo ngưỡng luật 3.6 điểm 8 hoặc cờ "chưa chấm vidIQ"; từ E006 thêm plan + báo cáo ghép layer ĐẠT).

@@ -28,6 +28,7 @@ shutil.copy(REPO / 'docs/bo-ao.md', root / 'docs/bo-ao.md')
 rz.ROOT = root; rz.EPISODES = root / 'episodes'
 deliver.D = dict(deliver.D, remote=':local', kho=str(SCR / 'drive' / 'kho'))
 deliver.ban_dich.problems = lambda ep, path=None: []  # cổng bản dịch thử riêng ở test_ban_dich.py
+deliver.sau_dang_problems = lambda ep: []  # gói sau đăng (luật v5.8) thử riêng ở test_sau_dang.py
 shutil.rmtree(SCR / 'drive', ignore_errors=True)
 status.missing = lambda ep: []
 ns = argparse.Namespace
@@ -56,6 +57,7 @@ def mk(code):
     (ep / 'render/final.mp4').write_bytes(b'video')
     (ep / 'goi-dang/metadata.md').write_text('| # | Titel |\n|---|---|\n| 1 | Testtitel: Ein Versuch |\n', encoding='utf-8')
     (ep / 'goi-dang/ban-dich-vi.md').write_text('- DE: x\n  - VI: y\n', encoding='utf-8')
+    (ep / 'goi-dang/sau-dang.md').write_text('## Angepinnter Kommentar\nx\n', encoding='utf-8')
     for f in ('de.srt', 'chapters.txt'):
         (ep / 'goi-dang' / f).write_text('x\n', encoding='utf-8')
     Image.new('RGB', (64, 64)).save(ep / 'goi-dang/preview.png')

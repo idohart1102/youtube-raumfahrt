@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kiểm máy một tiêu đề Raumzeugen theo docs/title-thumbnail-rules.md (v4.3).
+"""Kiểm máy một tiêu đề Raumzeugen theo docs/title-thumbnail-rules.md (v4.3; v5.8 thêm cảnh báo R1, R2a, R5, R8).
 
 Chỉ kiểm phần đo được. Phần cần đầu óc (đúng dữ kiện, giọng tự nhiên,
 lời hứa trả được) vẫn do người viết và QC kiểm.
@@ -23,6 +23,20 @@ NEWS_WORDS = ["jetzt", "neu"]
 ALLOWED_CAPS = {"NASA", "ISS", "ESA", "DLR", "DDR", "N1", "UdSSR", "USA", "KGB", "CO2", "STS", "SCE", "AUX", "MIR", "JPL", "LRO", "MMX"}
 EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿]")
 STOP = {"der", "die", "das", "und", "ein", "eine", "im", "in", "am", "an", "von", "vom", "zu", "zum", "mit", "auf", "aus", "den", "dem", "des", "es", "ist", "war", "wie", "was", "warum", "für"}
+
+
+def pack_cfg():
+    """Khối pack_v58 của core/config.yaml (luật v5.8); thiếu file/yaml thì dùng mặc định trong mã."""
+    d = {"thumb_words_soft": 4, "thumb_numbers_max": 1,
+         "thumb_tone_warn": ["tot", "tote", "toten", "tod", "todes", "tödlich", "leiche", "leichen", "verbrannt", "horror", "schock"],
+         "title_label_warn": ["katastrophe", "desaster", "tragödie", "unglück", "tödlich", "tödliche", "tödlichen", "drama"]}
+    try:
+        import yaml  # noqa: PLC0415
+        cfg = yaml.safe_load((Path(__file__).resolve().parents[4] / "core" / "config.yaml").read_text(encoding="utf-8"))
+        d.update(cfg.get("pack_v58") or {})
+    except Exception:  # noqa: BLE001
+        pass
+    return d
 
 
 def words(t):
@@ -92,10 +106,24 @@ def main():
             errs.append(f"Mã/số kỹ thuật '{c}' đứng một mình trên thumbnail: kèm chữ giải thích (vd „ALARM 1202“; mục 3.1 điểm 3b).")
     except ImportError as e:
         warns.append(f"Không nạp được core/scripts/sigs.py ({e}): chưa kiểm mã kỹ thuật đứng một mình.")
+    P = pack_cfg()
+    low_words = re.findall(r"[a-zäöüß]+", low)
+    for lab in P.get("title_label_warn", []):
+        if lab in low_words:
+            warns.append(f"R8: nhãn thảm họa '{lab}' trong tiêu đề: thay bằng chi tiết xung đột cụ thể (vd „in 1,5 Litern Wasser“), luật v5.8 mục 2.1 điểm 14.")
     if a.thumb:
         n_thumb = len(a.thumb.split())
         if n_thumb > 6:
             errs.append(f"Chữ thumbnail có {n_thumb} từ, tối đa 6 (luật v5.2 mục 3.1 điểm 3).")
+        elif n_thumb > int(P.get("thumb_words_soft", 4)):
+            warns.append(f"R1: chữ thumbnail có {n_thumb} từ; khuyên 2-4 từ (trần 6 giữ), luật v5.8 mục 3.7.")
+        tw = re.findall(r"[a-zäöüß]+", a.thumb.lower())
+        tone = sorted({w for w in tw if w in P.get("thumb_tone_warn", []) or w.startswith(("tödlich", "schock"))})
+        if tone:
+            warns.append(f"R2a: tông sốc/chết chóc trên thumbnail {tone}: ưu tiên điều lạ có thật (R2b), GPT soi tông, luật v5.8 mục 3.7.")
+        nums = re.findall(r"\d+(?:[.,]\d+)?", a.thumb)
+        if len(nums) > int(P.get("thumb_numbers_max", 1)):
+            warns.append(f"R5: thumbnail có {len(nums)} con số {nums}; tối đa 1, và chỉ khi con số là điều lạ (luật v5.8 mục 3.7).")
         topic = {w for k in a.topic.split(",") for w in words(k)}
         if not topic:
             warns.append("Chưa khai --topic: phép thử 1 giây cần chữ thumbnail có từ khóa chủ đề (luật v5.2 mục 3.1 điểm 0).")

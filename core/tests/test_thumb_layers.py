@@ -250,7 +250,15 @@ assets(sd)
 for n in ('PA1-hawaii', 'PA2-orbit'):
     r = TL.render(spec(sd, n, episode='E907'))
     assert not r['ok'] and any('plan' in e for e in r['errors'])   # từ E006 render đòi plan
-rz.save_yaml(e7 / 'goi-dang' / 'thumb-plan.yaml', good_plan)
+plan7 = copy.deepcopy(good_plan)   # E907 ≥ pack_v58.thumb_from: plan cần cam_xuc + 5 thumbnail đối thủ (R2b, R11)
+rz.save_yaml(e7 / 'goi-dang' / 'thumb-plan.yaml', plan7)
+r = TL.render(spec(sd, 'PA1-hawaii', episode='E907'))
+assert not r['ok'] and any('cam_xuc' in e for e in r['errors']) and any('R11' in e for e in r['errors']), r['errors']
+(e7 / 'goi-dang' / 'doi-thu').mkdir()
+for i in range(5):
+    Image.new('RGB', (1280, 720), (40 * i, 60, 120)).save(e7 / 'goi-dang' / 'doi-thu' / f'r{i}.jpg')
+plan7.update(cam_xuc={'PA1': 'ky_thu', 'PA2': 'to_mo'}, doi_thu=[{'id': f'r{i}', 'file': f'doi-thu/r{i}.jpg'} for i in range(5)])
+rz.save_yaml(e7 / 'goi-dang' / 'thumb-plan.yaml', plan7)
 for n, mut in (('PA1-hawaii', None), ('PA2-orbit', lambda s: layer(s, 'subj').update(center=[0.7, 0.45], height=0.6))):
     r = TL.render(spec(sd, n, mut, episode='E907'))
     assert r['ok'], r['errors']
@@ -284,6 +292,27 @@ assert tc['offer']['2']['khac_huong'].startswith('chủ thể:') and tc['offer']
 (e7 / 'goi-dang' / 'thumb-plan.yaml').unlink()
 (e7 / 'qa' / 'thumb_choice.json').unlink()
 expect_exit(status.cmd_thumb_offer, ns(**kw, khac2='chủ thể: x'), contains='thiếu thumb-plan.yaml')
+rz.save_yaml(e7 / 'goi-dang' / 'thumb-plan.yaml', plan7)
+assert (sd / 'PA1-hawaii-devices.jpg').exists() and Image.open(sd / 'PA1-hawaii-devices.jpg').size[0] == 1300
+assert TL.plan_problems(e5) and not any('cam_xuc' in x for x in TL.plan_problems(e6, pp))   # E006 không áp v5.8
+p7 = copy.deepcopy(plan7)
+p7['cam_xuc']['PA1'] = 'chet_choc'
+rz.save_yaml(SCR / 'p7.yaml', p7)
+assert any('R2a' in x for x in TL.plan_problems(e7, SCR / 'p7.yaml'))
+def two_subj(s):
+    s['layers'].append(dict(layer(s, 'subj'), id='subj2', center=[0.6, 0.5]))
+for mut, want in ((two_subj, 'R3'),
+                  (lambda s: layer(s, 'subj').update(people='face', origin='real_cutout'), 'R4'),
+                  (lambda s: s.update(lines=[{'text': '3 TAGE', 'size': 140}, {'text': '400 KM', 'size': 120}]), 'R5')):
+    E, _ = TL.lint(json.loads(spec(sd, 'v58', mut, episode='E907').read_text()), sd, e7)
+    assert any(want in e for e in E), (want, E)
+E, Wn = TL.lint(json.loads(spec(sd, 'v58', lambda s: s.update(lines=[{'text': 'TÖDLICHE FALLE IM ALL', 'size': 120},
+                                                                       {'text': 'OHNE LUFT', 'size': 120}]), episode='E907').read_text()), sd, e7)
+assert any('R1' in w for w in Wn) and any('R2a' in w for w in Wn), Wn
+E, _ = TL.lint(json.loads(spec(sd, 'v58', two_subj, episode='E006').read_text()), sd, e6)
+assert not any(e.startswith('R3') for e in E)
+ok('luật v5.8 từ E007: plan cam_xuc (cấm sốc/chết chóc) + 5 thumbnail đối thủ, tờ devices 168/360/1280 px; một chủ thể (R3), '
+   'mặt người cần face_note (R4), ≤ 1 con số (R5), cảnh báo > 4 từ (R1) và chữ chết chóc (R2a); E006 không áp')
 ok('thumb-offer từ E006: chặn khi thiếu plan hoặc báo cáo layer không khớp ảnh; PA2 74 cần --khac2 "<chủ thể|bố cục|cảm xúc>: …", ghi vào phiếu')
 
 print(f'\nTỔNG: {len(OK)} mục ĐẠT')

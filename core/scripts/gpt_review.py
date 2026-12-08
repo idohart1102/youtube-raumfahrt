@@ -430,10 +430,22 @@ THUMB_RULE = ('(luật kênh: KHÔNG được có chữ hay nhãn báo đây là
               'hay LOẠI vì có chữ).')
 
 
+THUMB_V58 = ('Thêm 3 câu hỏi thumbnail (luật v5.8 mục 3.7): (a) TÔNG: thumbnail có phô chết chóc, xác người, thương tích, chữ sốc '
+             '(TOT, TOD, TÖDLICH, LEICHEN…) không? Có thì LOẠI, ghi "đổi sang điều lạ có thật" (R2a); '
+             '(b) MỘT CHỦ THỂ: mắt dừng ở đúng một chủ thể chính trong 1 giây không, hay có 2 vật tranh nhau? Tranh nhau thì LOẠI (R3); '
+             '(c) MẶT NGƯỜI: nếu có mặt người, đó là ảnh thật, người là chính câu chuyện và nét mặt khớp lời hứa tiêu đề không? '
+             'Mặt người minh họa chung chung hoặc nét mặt lệch lời hứa thì LOẠI (R4). ')
+
+
+def thumb_v58(ep) -> bool:
+    """Câu hỏi v5.8 cho thumbnail: từ pack_v58.thumb_from (E007); ep None (thử) cũng hỏi."""
+    return ep is None or rz.ep_num(ep) >= int((rz.CFG.get('pack_v58') or {}).get('thumb_from', 7))
+
+
 def asset_prompt(ep, v: dict, thumb: bool, R: str) -> str:
     """Câu dặn GPT 6.2 sol cho một ảnh AI (asset) hoặc thumbnail (thumb)."""
     return ('Bạn là người duyệt ảnh độc lập (GPT 6.2 sol) cho phim tài liệu lịch sử vũ trụ dựng từ tư liệu thật. '
-                  + (f'Ảnh đầu là THUMBNAIL của video {THUMB_RULE} ' if thumb else
+                  + (f'Ảnh đầu là THUMBNAIL của video {THUMB_RULE} ' + (THUMB_V58 if thumb_v58(ep) else '') if thumb else
                      'Ảnh ĐẦU TIÊN là ảnh AI cần duyệt; các ảnh sau là ảnh tham chiếu thật (ground truth). ')
                   + f"Loại: {v.get('kind')}; năm của cảnh: {v.get('year', '?')}; mô tả: {str(v.get('prompt', ''))[:1200]}\n\n"
                   f'LUẬT:\n{R}\n\nCÁCH LÀM: (1) liệt kê mọi vật nhìn thấy; (2) với từng vật hỏi: có đúng thời đại và đúng tham chiếu '
