@@ -5,28 +5,28 @@ description: Điều phối sản xuất một tập Raumzeugen từ khi Sếp d
 
 # Điều phối một tập (từ E006: Gemini 4 Neon Medium hoặc Sonnet 5.5 Medium điều phối, không quyết nội dung; E004-E005: cách cũ)
 
-## Phân vai v5 (từ E006; E004, E005 giữ cách cũ bên dưới)
-Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` mục 12; máy: `roles.py`, `runner.py`, `core/runner_perms.yaml`. Người chạy máy chỉ làm việc cơ học (danh sách 4.4), lệnh lấy từ `runner.py cmd <bước> --ep <mã>`; hỏng 2 lần cùng việc thì `--skip 1` (người kế), ghi `log.md`. Mọi việc đổi chữ kịch bản, nguồn, nghĩa cảnh, ngoại lệ về Opus. Phiên Opus nhận đúng một gói `pack.py <mã> --session <phiên>` (≤ 60k token), không tự mở `edl.json` cả tập, `gates.jsonl`, `log.md`, phiếu nguyên file.
-| Bước | Làm (model, mức) | Chấm | Opus (phiên `pack.py`, mức) | Lệnh máy |
+## Phân vai v5.1 (từ E006; Sếp chốt 2026-12-08; E004, E005 giữ cách cũ bên dưới)
+Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` mục 12; máy: `roles.py`, `runner.py`, `core/runner_perms.yaml`. Toàn bộ 9 phiên Opus 5.5 ở mức **`medium`** (không còn Opus `high`); `ke-hoach-chuong` và `sua-noi-dung` chạy bằng **`gemini-4-neon-medium`** (sạch Điều 8: Neon Medium làm ≠ `cx/gpt-6.2-sol` soi ≠ Neon High chấm). **Luật cứng: cấm gọi Opus sửa lỗi cơ học `plan_lint`** — 100% lỗi `plan_lint` do người chạy máy (`gemini-4-neon-medium`) xử lý. Người chạy máy chỉ làm việc cơ học (danh sách 4.4 + 100% `plan_lint`), lệnh lấy từ `runner.py cmd <bước> --ep <mã>`; hỏng 2 lần cùng việc thì `--skip 1` (người kế), ghi `log.md`. Mọi việc đổi chữ kịch bản, ngoại lệ, chốt về Opus. Phiên làm việc nhận đúng một gói `pack.py <mã> --session <phiên>` (≤ 60k token), không tự mở `edl.json` cả tập, `gates.jsonl`, `log.md`, phiếu nguyên file.
+| Bước | Làm (model, mức) | Chấm | Phiên `pack.py` (model, mức) | Lệnh máy |
 |---|---|---|---|---|
 | Điều phối | **Neon Medium** mặc định; **Sonnet 5.5 Medium** khi Gemini hết hạn mức/hỏng 2 lần cùng việc, bước cần vidIQ, hoặc Neon Medium là người chấm của bước (2b, 3b, metadata) | — | — | `roles.py orchestrator <bước> [--vidiq]` |
-| 1 quét sóng | Neon Medium quét; Sonnet Medium kéo vidIQ | Sếp qua MrBeast | `loc-de` (Medium): lọc, xếp hạng | `gemini_run.py --role topic-scout`; `pack.py --session loc-de --add <phiếu sóng> --add <bảng vidIQ>` |
+| 1 quét sóng | Neon Medium quét; Sonnet Medium kéo vidIQ | Sếp qua MrBeast | `loc-de` (Opus Medium): lọc, xếp hạng | `gemini_run.py --role topic-scout`; `pack.py --session loc-de --add <phiếu sóng> --add <bảng vidIQ>` |
 | 1→2 mở tập | MrBeast / 9router `cx/gpt-6.2-sol` tạo nhánh `ep/E00x-slug` từ origin/main (ghi .git) | — | — | `new_episode.py --code E00x --slug … --topic … --length-group … --title-approved "…" --title-by "…" --skin …` (ghi `phan_vai: v5`) |
 | 2a tư liệu | Neon Low tìm; người chạy máy `tu_lieu`: Neon Medium → 9router `cx/gpt-6.2-sol` → Sonnet | Opus xem kèm 2b | — | `runner.py cmd tu_lieu`; `footage.py`, `shots.py` |
-| 2b đóng gói gđ1 | người chạy máy `dong_goi`: 9router `cx/gpt-6.2-sol` → Sonnet (Neon Medium chấm) | Neon Medium `qc-promise` | `dong-goi` (Medium): góc, tiêu đề trình (`dat-tieu-de`) | `pack.py --session dong-goi` |
+| 2b đóng gói gđ1 | người chạy máy `dong_goi`: 9router `cx/gpt-6.2-sol` → Sonnet (Neon Medium chấm) | Neon Medium `qc-promise` | `dong-goi` (Opus Medium): góc, tiêu đề trình (`dat-tieu-de`) | `pack.py --session dong-goi` |
 | 3a số liệu thô | Carbon Medium | — | — | `gemini_run.py --role research` |
-| 3b brief + facts | người chạy máy `brief`: Sonnet | Neon Medium `fact-check` + GPT `facts_xcheck.py` (một lượt) | `brief` (High): xử lý `qa/facts_nghi.md` | `facts_xcheck.py`; `pack.py --session brief` |
-| 3c kịch bản | **Opus High toàn bộ** | máy A.9; Neon High `qc-script` (≤ 3 vòng) | `viet-kich-ban`, `sua-kich-ban` (High) | `script_check.py`; `pack.py --session viet-kich-ban` |
+| 3b brief + facts | người chạy máy `brief`: Sonnet | Neon Medium `fact-check` + GPT `facts_xcheck.py` (một lượt) | `brief` (Opus Medium): xử lý `qa/facts_nghi.md` | `facts_xcheck.py`; `pack.py --session brief` |
+| 3c kịch bản | **Opus Medium toàn bộ** | máy A.9; Neon High `qc-script` (≤ 3 vòng) | `viet-kich-ban`, `sua-kich-ban` (Opus Medium) | `script_check.py`; `pack.py --session viet-kich-ban` |
 | 3c+ script.vi | Neon Medium `script-vi` (không chặn) | — | — | `gemini_run.py --role script-vi` |
-| 3d bảng phủ, hình mở, ý đồ | máy + cảnh báo nguồn tập trung → người chạy máy + Neon Low tìm thêm | GPT `coverage --review`, `hook` | `bang-phu` (High): `coverage.md`, `hook.yaml`, `y_do.md` (mục `## chNN`) | `coverage.py`; `pack.py --session bang-phu` |
+| 3d bảng phủ, hình mở, ý đồ | máy + cảnh báo nguồn tập trung → người chạy máy + Neon Low tìm thêm | GPT `coverage --review`, `hook` | `bang-phu` (Opus Medium): `coverage.md`, `hook.yaml`, `y_do.md` (mục `## chNN`) | `coverage.py`; `pack.py --session bang-phu` |
 | 4a giọng | người chạy máy `giong`: Neon Medium → 9router `cx/gpt-6.2-sol` → Sonnet | Neon High | chỉ khi phải đổi chữ kịch bản | `runner.py cmd giong` |
-| 4b kế hoạch cảnh | người chạy máy `dung`: Neon Medium → Sonnet; dựng tờ ứng viên, ghép `edl.json`, lint | máy (lớp chặn 1) | `ke-hoach-chuong` (High), **một phiên mỗi chương** | `candidates.py --chapter chNN`; `pack.py --session ke-hoach-chuong --chapter chNN` |
-| 4b+ minh họa, ảnh AI | Opus code + prompt; người chạy máy `tao_anh` gọi 9router `gpt-image-2.6 sunburst` | GPT | `minh-hoa` (High) | `gen_images.py --runner <model>`; `gpt_review.py asset` |
-| 4c-4d ảnh ghép, sửa | máy; người chạy máy sửa cơ học; lỗi nội dung → tờ thay thế | GPT (lớp chặn 2) | `sua-noi-dung` (High), theo lô | `candidates.py --replace-review`; `pack.py --session sua-noi-dung --chapter chNN` |
-| 4e render, chương | người chạy máy `dung` | Neon High (lớp chặn 3) | lỗi nội dung theo lô, một phiên/chương | `render.py`, `frame_check.py`, `gemini_run.py --role qc-chapter` |
-| 5 thumbnail + metadata | người chạy máy `thumbnail`: Neon Low → Sonnet; metadata: 9router `cx/gpt-6.2-sol` → Sonnet | vidIQ (Sonnet), GPT, Carbon; Neon Medium `qc-package` | `thumbnail` (Medium): 2 hướng, metadata | `pack.py --session thumbnail` |
+| 4b kế hoạch cảnh | người chạy máy `dung`: Neon Medium → Sonnet; dựng tờ ứng viên, ghép `edl.json`, 100% lỗi `plan_lint` (cấm gọi Opus) | máy (lớp chặn 1) | `ke-hoach-chuong` (**Neon Medium**), **một phiên mỗi chương** | `candidates.py --chapter chNN`; `pack.py --session ke-hoach-chuong --chapter chNN` |
+| 4b+ minh họa, ảnh AI | Opus Medium code + prompt; người chạy máy `tao_anh` gọi 9router `gpt-image-2.6 sunburst` | GPT | `minh-hoa` (Opus Medium) | `gen_images.py --runner <model>`; `gpt_review.py asset` |
+| 4c-4d ảnh ghép, sửa | máy; người chạy máy sửa cơ học + 100% `plan_lint`; lỗi nội dung → tờ thay thế | GPT (lớp chặn 2) | `sua-noi-dung` (**Neon Medium**), theo lô | `candidates.py --replace-review`; `pack.py --session sua-noi-dung --chapter chNN` |
+| 4e render, chương | người chạy máy `dung` | Neon High (lớp chặn 3) | `sua-noi-dung` (**Neon Medium**), theo lô, một phiên/chương | `render.py`, `frame_check.py`, `gemini_run.py --role qc-chapter` |
+| 5 thumbnail + metadata | người chạy máy `thumbnail`: Neon Low → Sonnet; metadata: 9router `cx/gpt-6.2-sol` → Sonnet | vidIQ (Sonnet), GPT, Carbon; Neon Medium `qc-package` | `thumbnail` (Opus Medium): 2 hướng, metadata | `pack.py --session thumbnail` |
 | 6a-b bản cuối | người chạy máy `ban_cuoi`: Neon Medium → 9router `cx/gpt-6.2-sol` → Sonnet | Neon High `qc-final`, `vs-reference` | — | `render.py --final` |
-| 6c chốt | — | — | `chot` (High): Điều 9, signoff | `pack.py --session chot` |
+| 6c chốt | — | — | `chot` (Opus Medium): Điều 9, signoff | `pack.py --session chot` |
 | 6d giao kho | người chạy máy `giao_kho`: Neon Medium → 9router `cx/gpt-6.2-sol` → Sonnet | — | Opus Medium: bản dịch tiếng Việt | `ban_dich.py` (+ `--check`), `deliver.py` |
 | 7 sau đăng | Neon Medium phân tích; Sonnet vidIQ | Sếp | — | `gemini_run.py --role analyst` |
 Mỗi phiên Opus ghi `log.md` một dòng (phiên, lượt); `pack.py` tự ghi ước token gói. Đo theo bước (`status.py metrics`, `model-roles-v5.md` mục 7).

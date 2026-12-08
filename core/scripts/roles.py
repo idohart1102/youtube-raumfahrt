@@ -119,10 +119,26 @@ def opus_effort(session: str) -> str:
     return str(s[session])
 
 
+def session_spec(session: str) -> dict:
+    """Thông tin model + effort của một phiên gói pack.py (v5.1: 9 phiên Opus medium + 2 phiên Neon Medium)."""
+    os_ = R.get('opus_sessions') or {}
+    if session in os_:
+        return {'session': session, 'model': M['claude_opus'], 'effort': str(os_[session]), 'source': 'roles_v5.opus_sessions', 'step': ''}
+    ns = R.get('neon_sessions') or {}
+    if session in ns:
+        c = ns[session] or {}
+        return {'session': session, 'model': str(c.get('model', M['gemini_med'])), 'effort': str(c.get('effort', 'medium')),
+                'source': 'roles_v5.neon_sessions', 'step': str(c.get('step', ''))}
+    all_k = list(os_) + list(ns)
+    sys.exit(f'phiên "{session}" không có trong roles_v5.opus_sessions / neon_sessions ({", ".join(all_k)})')
+
+
 def check() -> list[str]:
-    """Vấn đề cấu hình: bước không còn người chạy máy, người chạy máy trùng người chấm, Neon High/Opus trong chuỗi."""
+    """Vấn đề cấu hình: bước không còn người chạy máy, người chạy máy trùng người chấm, Neon High/Opus trong chuỗi,
+    phiên pack.py (opus_sessions / neon_sessions) trùng khóa hoặc vi phạm Điều 8."""
     P = []
-    for st in (R.get('steps') or {}):
+    steps = R.get('steps') or {}
+    for st in steps:
         c = chain(st)
         if not c:
             P.append(f'bước {st}: không còn người chạy máy khác người chấm')
@@ -135,6 +151,27 @@ def check() -> list[str]:
     for role, key in (R.get('gemini_roles') or {}).items():
         if key not in M:
             P.append(f'gemini_roles.{role}: khóa models "{key}" không có')
+    os_ = R.get('opus_sessions') or {}
+    ns = R.get('neon_sessions') or {}
+    dup = set(os_) & set(ns)
+    if dup:
+        P.append(f'opus_sessions và neon_sessions trùng phiên: {sorted(dup)}')
+    for k, v in os_.items():
+        if str(v) == 'high':
+            P.append(f'opus_sessions.{k}: mức high (v5.1 hạ toàn bộ Opus về medium)')
+    if (R.get('efforts') or {}).get('opus', {}).get('high'):
+        P.append('efforts.opus.high còn phần tử (v5.1 hạ toàn bộ Opus về medium)')
+    for k, cfg in ns.items():
+        m = (cfg or {}).get('model', '')
+        st = (cfg or {}).get('step', '')
+        if not m:
+            P.append(f'neon_sessions.{k}: thiếu model')
+        elif m == M['gemini_high']:
+            P.append(f'neon_sessions.{k}: {m} chỉ chấm, không làm phiên (Điều 8)')
+        if not st or st not in steps:
+            P.append(f'neon_sessions.{k}: step "{st}" không có trong roles_v5.steps')
+        elif m in graders(st):
+            P.append(f'neon_sessions.{k}: model {m} trùng người chấm bước {st} (vi phạm Điều 8)')
     return P
 
 
@@ -166,6 +203,8 @@ def main():
             print(f"  {st:<10} chạy máy {' → '.join(chain(st)) or '-':<60} chấm {', '.join(graders(st)) or '-'}")
         print(f"GPT soi: {' / '.join(gpt(ep))}; ảnh AI: {image_model(ep)}")
         print('Opus: ' + ', '.join(f'{k} {v}' for k, v in (R.get('opus_sessions') or {}).items()))
+        if R.get('neon_sessions'):
+            print('Neon (pack): ' + ', '.join(f"{k} {v.get('model')}/{v.get('effort', 'medium')}" for k, v in (R.get('neon_sessions') or {}).items()))
 
 
 if __name__ == '__main__':

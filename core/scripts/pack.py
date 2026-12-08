@@ -1,5 +1,6 @@
-"""Gói đầu vào cho từng phiên Opus (luồng v5, research/model-roles-v5.md 4.3, 4.5; áp từ E006). Người điều phối/người chạy máy
-chạy lệnh này, đưa Opus đúng một file gói (qa/packs/<phiên>[_chNN].md) thay vì để Opus tự mở file lớn.
+"""Gói đầu vào cho từng phiên làm việc (luồng v5 / v5.1, research/model-roles-v5.md 4.3, 4.5; áp từ E006). Người điều phối/người chạy máy
+chạy lệnh này, đưa model làm việc (Opus 5.5 Medium hoặc Neon Medium ở ke-hoach-chuong / sua-noi-dung) đúng một file gói
+(qa/packs/<phiên>[_chNN].md) thay vì để tự mở file lớn.
 
   .venv/bin/python core/scripts/pack.py E006 --session viet-kich-ban
   .venv/bin/python core/scripts/pack.py E006 --session ke-hoach-chuong --chapter ch03     # cần candidates.py --chapter ch03 trước
@@ -11,7 +12,7 @@ chạy lệnh này, đưa Opus đúng một file gói (qa/packs/<phiên>[_chNN].
 Mỗi gói ≤ roles_v5.pack_max_tokens (60 nghìn) kể cả ảnh; quá thì bỏ phần ưu tiên thấp, rồi cắt ngắn, rồi (riêng phiên chương) chia
 trang ảnh thành phần 1/2 nạp lần lượt trong cùng phiên. Không bao giờ đưa nguyên file: edl.json cả tập, qa/gates.jsonl, log.md, phiếu
 chấm (qc-*, vs-reference, sheet_review): chỉ trích (edl theo chương, dòng lỗi phiếu, trạng thái cổng qua status.py).
-Đầu gói ghi model + mức (roles_v5.opus_sessions), ước token từng phần. Ghi một dòng log.md (phiên, ước token) để đo theo bước.
+Đầu gói ghi model + mức (roles_v5.opus_sessions / neon_sessions), ước token từng phần. Ghi một dòng log.md (phiên, ước token) để đo theo bước.
 Ước token: chữ ~2,8 ký tự/token (tiếng Đức/Việt có dấu, ước dè dặt); ảnh theo candidates.tokens_of (~1.700 mỗi trang).
 """
 from __future__ import annotations
@@ -24,6 +25,7 @@ import sys
 from contextlib import redirect_stdout
 from pathlib import Path
 
+import roles
 import rz
 
 R = rz.CFG.get('roles_v5') or {}
@@ -326,10 +328,11 @@ def write(ep, a, parts, dropped, part_no=0, n_parts=1):
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / f'{name}.md'
     total = sum(p['tokens'] for p in parts)
-    effort = R.get('opus_sessions', {}).get(a.session, 'high')
-    L = [f"# Gói phiên Opus: {a.session}{' ' + a.chapter if a.chapter else ''}{f' (phần {part_no}/{n_parts})' if n_parts > 1 else ''}"
+    spec = roles.session_spec(a.session)
+    who = 'Opus' if spec['model'] == rz.CFG['models']['claude_opus'] else spec['model']
+    L = [f"# Gói phiên {who}: {a.session}{' ' + a.chapter if a.chapter else ''}{f' (phần {part_no}/{n_parts})' if n_parts > 1 else ''}"
          f"{' · ' + rz.code_of(ep) if ep else ''}",
-         f"Model {rz.CFG['models']['claude_opus']}, mức **{effort}** (roles_v5.opus_sessions). Ước **{total:,} token** / trần {MAX:,}.",
+         f"Model {spec['model']}, mức **{spec['effort']}** ({spec['source']}). Ước **{total:,} token** / trần {MAX:,}.",
          'Không mở edl.json cả tập, qa/gates.jsonl, log.md, phiếu chấm nguyên file (4.3, 4.5); cần thêm thì xin người chạy máy trích.', '',
          '| Phần | Ước token | Ghi chú |', '|---|---|---|']
     L += [f"| {p['label']} | {p['tokens']:,} | {'bỏ (ưu tiên thấp)' if p.get('dropped') else 'chưa có' if p.get('missing') else ''} |"
@@ -386,7 +389,8 @@ def main():
         rz.guard(ep)
     if a.list:
         for k, v in S(ep or rz.ROOT, a).items():
-            print(f"{k:<16} {R.get('opus_sessions', {}).get(k, '?'):<7} " + '; '.join(x[0] for x in v))
+            sp = roles.session_spec(k)
+            print(f"{k:<16} {sp['model']:<22} {sp['effort']:<7} " + '; '.join(x[0] for x in v))
         return
     if not a.session:
         sys.exit('cần --session (xem --list)')

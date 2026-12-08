@@ -62,6 +62,7 @@ v4:
     - {pat: 'ít nhất 7 đề mỗi tuần \(đủ 1 tập', note: 'mục tiêu tối thiểu 2 tập/ngày (Fable vòng 3, quet-song:15)'}
     - {pat: '[Cc]ả 2 phương án (đều )?(cần|phải) ?≥ ?80|[Mm]ọi (thumbnail|phương án) cần ≥ ?80|[Cc]ả (2|hai)[^.|]{0,160}vidIQ ≥ ?80|[Cc]ả (2|hai) (bản|phương án) [^.|]{0,40}≥ ?80', note: 'luật cũ cả 2 phương án vidIQ ≥ 80; từ E006 PA1 ≥ 80, PA2 ≥ 70 khi khác hướng rõ (title-thumbnail-rules v5.7 mục 3.6, Sếp duyệt 2026-12-08); ghi rõ E001-E005 nếu nhắc ngưỡng cũ'}
     - {pat: 'nhắm khoảng 1 tập/ngày|để đạt khoảng 1 tập/ngày|sản lượng khoảng 1 tập/ngày', note: 'mục tiêu Sếp đặt 2026-12-06: tối thiểu 2 tập/ngày (kèm điều kiện phần cứng)'}
+    - {pat: 'Opus (5\.5 )?High|ke-hoach-chuong\s*\(High\)|sua-noi-dung\s*\(High\)', note: 'luật phân vai v5.1 (Sếp chốt 2026-12-08): toàn bộ phiên Opus 5.5 hạ về medium (không còn Opus High); ke-hoach-chuong và sua-noi-dung chuyển sang gemini-4-neon-medium'}
 
 # nhịp cảnh (Sếp chốt 2026-12-06, thay min_scene 3 s và hook_cut 3-5 s của v3), áp từ E002 bản dựng lại. Kèm theo từ E002:
 # sa bàn/minh họa có chiều sâu trước 2:00 (v3.depth_*) và bỏ màn hình QUELLEN. E001 giữ luật cũ (cảnh dưới 1,5 s, short_ok).
@@ -236,10 +237,10 @@ roles_v5:        # phân vai model v5 (Sếp chốt 2026-12-07; research/model-r
     codex: {model: cx/gpt-6.2-sol, effort: medium}
     thumbnail_chain: [gemini-4-neon-low, claude-sonnet-5-5]
   efforts:
-    opus: {high: [chon_hinh, viet_kich_ban, ke_hoach_canh, chot], medium: [loc_de, dong_goi_gd1, thumbnail_metadata]}
+    opus: {high: [], medium: [loc_de, dong_goi_gd1, brief, viet_kich_ban, sua_kich_ban, bang_phu, minh_hoa, thumbnail_metadata, chot]}
     sonnet: medium
     gpt_review: medium                 # như gpt_review.py (model_reasoning_effort=medium)
-    gemini: theo tên model             # Neon High chỉ chấm; Neon Medium chạy máy + chấm dữ kiện/lời hứa/gói + tóm script.vi.md + quét sóng + sau đăng; Neon Low tìm tư liệu + chạy máy thumbnail; Carbon Medium nghiên cứu + chấm thumbnail
+    gemini: theo tên model             # Neon High chỉ chấm; Neon Medium chạy máy + kế hoạch cảnh (ke-hoach-chuong) + sửa nội dung (sua-noi-dung) + 100% lỗi plan_lint + chấm dữ kiện/lời hứa/gói + tóm script.vi.md + quét sóng + sau đăng; Neon Low tìm tư liệu + chạy máy thumbnail; Carbon Medium nghiên cứu + chấm thumbnail
   image_gen:             # vai tạo ảnh AI: Opus viết ý đồ/prompt → người chạy máy gọi 9router (gen_images.py) → GPT soi
     model: cx/gpt-image-2.6-sunburst
     scope: [minh_hoa, sa_ban, thumbnail] # thumbnail: layer nền / không khí / chủ thể khi không có ảnh thật (title-thumbnail-rules v5.7 mục 3.6, Sếp duyệt 2026-12-08); thứ tự asset: ảnh thật cắt nền → mô hình 3D NASA → 9router (nền luôn 9router; chủ thể kể cả vật có tên nếu không có ảnh thật/3D NASA, kèm ref + soi "đúng chi tiết" ĐẠT; 2026-12-07); không tính vào sàn tư liệu thật
@@ -277,19 +278,24 @@ roles_v5:        # phân vai model v5 (Sếp chốt 2026-12-07; research/model-r
     analyst: gemini_med
     script-vi: gemini_med              # tóm script.vi.md theo khung cố định (core/templates/briefs/script-vi.md), không chặn
     playbook-check: gemini_med         # đối chiếu sổ tay đạo diễn với luật kênh (một lần, cập nhật mỗi 5 tập)
-  # phiên Opus (bảng 4.3) → mức; pack.py ghi vào đầu gói. High ở chọn hình, viết, chốt; Medium ở lọc đề, đóng gói, thumbnail
+  # phiên gói pack.py (bảng 4.3; phân vai v5.1 Cách A, Sếp chốt 2026-12-08):
+  # - Toàn bộ 9 phiên Opus 5.5 còn lại hạ về mức medium (không còn vai Opus high).
+  # - ke-hoach-chuong (#7) và sua-noi-dung (#9) chuyển sang gemini-4-neon-medium (sạch Điều 8:
+  #   Neon Medium làm ≠ cx/gpt-6.2-sol soi ảnh ghép ≠ Neon High chấm chương/bản cuối).
+  # - Luật cứng: cấm gọi Opus sửa lỗi cơ học plan_lint — 100% lỗi plan_lint do người chạy máy (gemini-4-neon-medium) xử lý.
   opus_sessions:
     loc-de: medium
     dong-goi: medium
-    brief: high
-    viet-kich-ban: high
-    sua-kich-ban: high
-    bang-phu: high
-    ke-hoach-chuong: high
-    minh-hoa: high
-    sua-noi-dung: high
+    brief: medium
+    viet-kich-ban: medium
+    sua-kich-ban: medium
+    bang-phu: medium
+    minh-hoa: medium
     thumbnail: medium
-    chot: high
+    chot: medium
+  neon_sessions:
+    ke-hoach-chuong: {model: gemini-4-neon-medium, effort: medium, step: dung}
+    sua-noi-dung: {model: gemini-4-neon-medium, effort: medium, step: dung}
   pack_max_tokens: 60000          # gói đầu vào mỗi phiên Opus, kể cả ảnh (model-roles-v5 4.3)
   concentration_max: 0.40         # coverage.py: một nguồn quá phần này của thời lượng dự kiến một chương thì cảnh báo (4.2, bước 3d)
   candidates:                     # tờ ứng viên (candidates.py; 4.2 bước 4b, 4.5 mục 5)

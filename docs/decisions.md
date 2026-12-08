@@ -358,6 +358,16 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
 - **Luật thẻ thông tin**: Sếp đồng ý toàn bộ cách hiểu a-f (`card-rules.md` mục 7 bỏ chữ "cách hiểu tạm"). Điểm a chốt: thẻ trong 8 giây đầu chỉ từ giây 5-8, cảnh mở sạch (`config.yaml infocards.hook_from`, `plan_lint.infocard_checks`).
 - Quyết định MrBeast ở mục 4-6 của bản rà soát (2026-12-08, mục trên) giữ nguyên. Mục 7 (thumbnail vidIQ / khác hướng) làm riêng ở luật thumbnail ghép layer.
 
+### 2026-12-08: phân vai model v5.1 — Cách A (Sếp chốt, áp từ E006)
+- Mục tiêu: giảm ~65-70% chi phí token Opus 5.5 mà vẫn sạch Điều 8 ("người làm không tự chấm").
+- **Hạ toàn bộ 9 phiên Opus 5.5 còn lại về mức `medium`** (không còn vai nào dùng Opus `high`): `loc-de`, `dong-goi`, `brief`, `viet-kich-ban`, `sua-kich-ban`, `bang-phu`, `minh-hoa`, `thumbnail`, `chot`.
+- **Chuyển 2 vai tốn token nhất sang `gemini-4-neon-medium` (effort `medium`)**:
+  - `ke-hoach-chuong` (#7: chọn từng cảnh trên tờ ứng viên + viết `edl.json` từng chương).
+  - `sua-noi-dung` (#9: sửa cảnh lỗi nội dung theo phiếu `sheet_review` / `qc-chapter`).
+  - Sạch Điều 8: `gemini-4-neon-medium` làm ≠ `cx/gpt-6.2-sol` soi ảnh ghép ≠ `gemini-4-neon-high` chấm chương và bản cuối.
+- **Luật cứng mới**: **Cấm gọi Opus sửa lỗi cơ học `plan_lint`** — 100% lỗi `plan_lint` do người chạy máy (`gemini-4-neon-medium`) xử lý.
+- Ghi: `core/config.yaml` (`roles_v5.efforts`, `roles_v5.opus_sessions`, `roles_v5.neon_sessions`, `v4.retired`), `core/scripts/roles.py` (`session_spec`, `check` kiểm sạch Điều 8 + không còn Opus high), `core/scripts/pack.py` (ghi đúng model + mức vào đầu gói), `core/tests/test_v5.py`, `docs/pipeline.md` mục 12, `AGENTS.md` (phân vai v5.1 + luật cứng 18), skill `san-xuat-tap`, `dung-tap`, `viet-kich-ban`, `qc-tap`.
+
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library (bộ đầu đã tải bằng tài khoản Sếp 2026-12-05; mở rộng vẫn cần tài khoản này).
 - Banner làm lại (logo đã chốt 2026-12-06, avatar mới chờ Sếp thay trên YouTube Studio); tên các kênh 2-3 và bộ áo của chúng.

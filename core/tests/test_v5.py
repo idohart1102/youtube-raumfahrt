@@ -61,7 +61,14 @@ check('1j tập cũ giữ model bảng cũ, tập v5 đọc config', roles.gemin
       and roles.gemini_model('qc-chapter', e6, 'cu') == M['gemini_high'])
 check('1k ảnh AI v5 = 9router gpt-image-2.6 sunburst; GPT soi Medium', roles.image_model(e6) == 'cx/gpt-image-2.6-sunburst'
       and roles.gpt(e6) == (M['gpt_review'], 'medium'))
-check('1l mức Opus: kế hoạch cảnh High, thumbnail Medium', roles.opus_effort('ke-hoach-chuong') == 'high' and roles.opus_effort('thumbnail') == 'medium')
+check('1l v5.1: toàn bộ 9 phiên Opus mức medium, không còn Opus high',
+      all(roles.opus_effort(s) == 'medium' for s in rz.CFG['roles_v5']['opus_sessions'])
+      and len(rz.CFG['roles_v5']['opus_sessions']) == 9
+      and not rz.CFG['roles_v5']['efforts']['opus']['high'])
+check('1m v5.1: ke-hoach-chuong và sua-noi-dung chạy gemini-4-neon-medium (sạch Điều 8)',
+      all(roles.session_spec(s)['model'] == M['gemini_med'] and roles.session_spec(s)['effort'] == 'medium'
+          and M['gemini_med'] not in roles.graders('dung')
+          for s in ('ke-hoach-chuong', 'sua-noi-dung')))
 
 # (2) gen_images
 import gen_images  # noqa: E402
@@ -161,8 +168,14 @@ parts = pack.build(ep, a)
 dropped = pack.fit(parts, pack.MAX)
 out, total = pack.write(ep, a, parts, dropped)
 txt = out.read_text()
-check('5a gói kế hoạch cảnh ≤ 60k, có mức High, có trang ảnh và mốc giọng', total <= pack.MAX and 'mức **high**' in txt
+check('5a gói kế hoạch cảnh ≤ 60k, ghi đúng gemini-4-neon-medium mức medium, có trang ảnh và mốc giọng',
+      total <= pack.MAX and f"Model {M['gemini_med']}, mức **medium**" in txt
       and 'page_01.jpg' in txt and '{ch00_1.s1 @' in txt, f'{total}')
+a_vb = type('A', (), {'session': 'viet-kich-ban', 'chapter': '', 'add': []})()
+p_vb = pack.build(ep, a_vb)
+o_vb, _ = pack.write(ep, a_vb, p_vb, pack.fit(p_vb, pack.MAX))
+check('5a2 gói phiên Opus (viet-kich-ban) ghi đúng claude-opus-5-5 mức medium',
+      f"Model {M['claude_opus']}, mức **medium**" in o_vb.read_text())
 check('5b không đưa nguyên edl.json / gates / log / phiếu chấm', all(raises(lambda p=p: pack.read(ep, p)) for p in
       ('@edl.json', '@qa/gates.jsonl', '@log.md', '@qa/qc-chapter_ch00_v1.md', '@qa/sheet_review.md')))
 parts = [{'label': 'a', 'pri': 1, 'text': 'x' * 2800, 'imgs': [], 'tokens': 1000}, {'label': 'b', 'pri': 3, 'text': 'y' * 28000, 'imgs': [], 'tokens': 10000}]
