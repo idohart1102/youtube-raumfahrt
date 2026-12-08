@@ -1,0 +1,1763 @@
+{
+ "chapter": "ch04",
+ "_note": "Opus 5.5 High, ke-hoach-chuong + minh-hoa ch04, 2026-12-08. Ước ~164 s nội dung (khe giữa đoạn ~0,5 s + PAUSE 1,0 s). Mốc 'at' theo cú pháp timeline.py; tọa độ lớp/phần tử là bản đầu, người chạy máy chỉnh theo PNG thật trước khi GPT soi. PHƯƠNG ÁN DỰ PHÒNG nếu không lấy được D01/D02 (trang NASA thật): bỏ s_ch04_16 và s_ch04_18, cho s_ch04_17 bắt đầu ở 'ch04_9' (dòng thời gian chạy suốt ch04_9, khối minh họa 102,3-127,1 ≈ 24,8 s ≤ 30 s), giữ nguyên các 'at' của items. Không dùng lại I01/I07/I15/I22/I05/I04 (đã dùng ở ch00); I06, I25, I26, I28, I31 có thể trùng ch01-ch03 (phiên này không thấy edl các chương đó): người chạy máy đối chiếu khi ghép, trùng thì báo Opus đổi.",
+ "chapter_bar": {
+  "left": "12. Dezember 1965",
+  "right": "13. Dezember 1965"
+ },
+ "scenes": [
+  {
+   "id": "s_ch04_01",
+   "at": "ch04_1",
+   "kind": "clip",
+   "src": "F02",
+   "in": 2012.25,
+   "speed": 0.98,
+   "year": 1965,
+   "stand_in": "Titan II GLV trong giàn đỏ ban đêm, không rõ lần phóng nào; lời nói về đồ thị lực đẩy, không gán ngày/vật cho hình",
+   "_why": "Mở chương bằng tư liệu thật đẹp nhất của cụm (F02@2012.2, đẹp 9): thân tên lửa dựng đứng giữa khung đỏ, đèn tròn. Dài ~6,9 s (0 → 'Und'), đủ cho tên chương (≥ 3,5 s). Nguồn 2012,25-2018,9, speed 0,98. Không chữ."
+  },
+  {
+   "id": "s_ch04_02",
+   "at": "ch04_1:Und",
+   "kind": "clip",
+   "src": "F02",
+   "in": 2006.5,
+   "speed": 0.86,
+   "year": 1965,
+   "stand_in": "Cụm hai động cơ tầng 1 Titan II nhìn từ dưới, ban đêm; không rõ tên lửa nào",
+   "_why": "'Und zwar bevor das System den Befehl zum Abschalten gibt. Irgendetwas stimmt mit Triebwerk Nummer zwei nicht.': hai loa phụt nhìn từ dưới, máy lia lên thân → câu 'Triebwerk Nummer zwei' rơi đúng trên hai động cơ. Nguồn 2006,5-2012,15 (5,65 s) cho ~6,6 s → speed 0,86."
+  },
+  {
+   "id": "s_ch04_03",
+   "at": "ch04_2",
+   "kind": "illus",
+   "depth": true,
+   "year": 1965,
+   "illus_method": "c",
+   "illus_reason": "Không có ảnh/phim kỹ sư Aerojet tháo động cơ đêm 12/12 (F35). Sa bàn đất sét: một cụm động cơ tầng 1 Titan II tách từng món trên sàn xưởng đêm, đèn trần.",
+   "illus": {
+    "method": "c",
+    "camera": {
+     "from": {
+      "s": 1.08,
+      "y": 40,
+      "tilt": 9
+     },
+     "to": {
+      "s": 1.2,
+      "x": -30,
+      "y": -20,
+      "tilt": 5
+     }
+    },
+    "layers": [
+     {
+      "img": "M41",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.1,
+      "h": 1.304,
+      "depth": 0
+     },
+     {
+      "img": "M42",
+      "role": "subject",
+      "x": 0.56,
+      "y": 0.6,
+      "w": 0.66,
+      "h": 0.782,
+      "depth": 0.8,
+      "pan": 30
+     }
+    ],
+    "items": [
+     {
+      "tag": "text",
+      "x": 1240,
+      "y": 250,
+      "text": "TRIEBWERK 2",
+      "color": "ice",
+      "size": 36,
+      "font": "mono",
+      "anchor": "middle",
+      "at": "ch04_2:Aerojet+0.2",
+      "dur": 0.6
+     },
+     {
+      "tag": "path",
+      "d": "M760,560 L960,590",
+      "color": "dim",
+      "width": 3,
+      "dashed": true,
+      "at": "ch04_2:auseinander",
+      "dur": 0.6
+     },
+     {
+      "tag": "path",
+      "d": "M1180,600 L1380,560",
+      "color": "dim",
+      "width": 3,
+      "dashed": true,
+      "at": "ch04_2:auseinander+0.3",
+      "dur": 0.6
+     },
+     {
+      "tag": "circle",
+      "x": 860,
+      "y": 560,
+      "r": 62,
+      "color": "ice",
+      "width": 3,
+      "dashed": true,
+      "at": "ch04_2:Nacht",
+      "dur": 0.5
+     },
+     {
+      "tag": "circle",
+      "x": 1140,
+      "y": 620,
+      "r": 58,
+      "color": "ice",
+      "width": 3,
+      "dashed": true,
+      "at": "ch04_2:Nacht+0.7",
+      "dur": 0.5
+     },
+     {
+      "tag": "circle",
+      "x": 1420,
+      "y": 540,
+      "r": 62,
+      "color": "ice",
+      "width": 3,
+      "dashed": true,
+      "at": "ch04_2:nichts-0.5",
+      "dur": 0.5
+     }
+    ]
+   },
+   "infocard": {
+    "type": "time",
+    "text": "12. Dezember 1965 · Cape Kennedy",
+    "at": 0.4,
+    "dur": 3.5
+   },
+   "_why": "'Ab sieben Uhr abends ... auseinander. Die ganze Nacht. Sie finden nichts.': đường gióng nét đứt ở 'auseinander' (các món tách ra), ba vòng kiểm lần lượt theo 'Nacht' → 'nichts', toàn màu xanh băng (không thấy lỗi). Nhãn 'TRIEBWERK 2' (F38) góc trên, tránh logo (x<1650). Thẻ mốc F18/F35 + Cape (F11), góc dưới trái để trống. Tọa độ phần tử theo bố cục prompt M42 (ba món chính ngang giữa khung); người chạy máy chỉnh theo PNG thật. ~8,4 s."
+  },
+  {
+   "id": "s_ch04_04",
+   "at": "ch04_3",
+   "kind": "illus",
+   "year": 1965,
+   "illus_method": "c",
+   "illus_reason": "Không có ảnh chiếc nắp chắn bụi và kỹ sư Aerojet sáng 13/12 (F36; F01 8:18-8:22 lượt 1 SAI). Nắp nhựa đất sét chung chung trên bàn thợ dưới đèn bàn, máy đẩy chậm; không người, không tay.",
+   "illus": {
+    "method": "c",
+    "camera": {
+     "from": {
+      "s": 1.0,
+      "tilt": 6
+     },
+     "to": {
+      "s": 1.45,
+      "x": -90,
+      "y": -40,
+      "tilt": 2
+     }
+    },
+    "layers": [
+     {
+      "img": "M43",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.1,
+      "h": 1.304,
+      "depth": 0
+     },
+     {
+      "img": "M44",
+      "role": "subject",
+      "x": 0.58,
+      "y": 0.62,
+      "w": 0.14,
+      "h": 0.249,
+      "depth": 1,
+      "pan": 20
+     }
+    ],
+    "items": [
+     {
+      "tag": "circle",
+      "x": 1114,
+      "y": 670,
+      "r": 150,
+      "color": "ice",
+      "width": 4,
+      "dashed": true,
+      "at": "ch04_3:Eine",
+      "dur": 0.6
+     },
+     {
+      "tag": "text",
+      "x": 1114,
+      "y": 880,
+      "text": "STAUBSCHUTZKAPPE",
+      "color": "ice",
+      "size": 38,
+      "font": "mono",
+      "anchor": "middle",
+      "at": "ch04_3:Kunststoff-0.3",
+      "dur": 0.6
+     }
+    ]
+   },
+   "_why": "'Am nächsten Morgen, gegen neun Uhr ... Er hat es gefunden. Eine Staubschutzkappe aus Kunststoff.': máy đẩy chậm từ bàn thợ vào nắp; vòng nét đứt đúng 'Eine', nhãn đúng 'Kunststoff'. Nền M43 sáng sớm (khác M41 đêm) cho mốc 'nächsten Morgen'. Khối minh họa ch04_2 + ch04_3 ≈ 17,4 s (13,5-30,9 s). ~9 s."
+  },
+  {
+   "id": "s_ch04_05",
+   "at": "ch04_4",
+   "kind": "clip",
+   "src": "F02",
+   "in": 2019.05,
+   "year": 1965,
+   "stand_in": "Cận cụm động cơ Titan II ban đêm, không rõ tên lửa nào",
+   "_why": "Cắt khối minh họa bằng tư liệu thật: 'Sie steckt im Gasgenerator des Triebwerks.' trên cận hai động cơ thật (F02@2019.0 khúc đầu 2019,05-2021,6, trước khi máy lia lên). ~2,5 s tới 'Dieses'."
+  },
+  {
+   "id": "s_ch04_06",
+   "at": "ch04_4:Dieses",
+   "kind": "illus",
+   "depth": true,
+   "year": 1965,
+   "illus_method": "c",
+   "illus_reason": "Cơ chế máy sinh khí → tua-bin → bơm → buồng đốt không có tư liệu hình (F36). Sa bàn chiều sâu: mô hình cắt đất sét giản lược, dòng chảy do Remotion vẽ.",
+   "illus": {
+    "method": "c",
+    "camera": {
+     "from": {
+      "s": 1.05,
+      "tilt": 8
+     },
+     "to": {
+      "s": 1.12,
+      "y": -10,
+      "tilt": 4
+     }
+    },
+    "layers": [
+     {
+      "img": "M45",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.1,
+      "h": 1.304,
+      "depth": 0
+     },
+     {
+      "img": "M46",
+      "role": "subject",
+      "x": 0.5,
+      "y": 0.54,
+      "w": 0.8,
+      "h": 0.948,
+      "depth": 0.9,
+      "pan": 25
+     }
+    ],
+    "items": [
+     {
+      "tag": "circle",
+      "x": 622,
+      "y": 378,
+      "r": 100,
+      "color": "ice",
+      "width": 4,
+      "dashed": true,
+      "at": "ch04_4:Dieses",
+      "dur": 0.6
+     },
+     {
+      "tag": "text",
+      "x": 622,
+      "y": 240,
+      "text": "GASGENERATOR",
+      "color": "ice",
+      "size": 36,
+      "font": "mono",
+      "anchor": "middle",
+      "at": "ch04_4:Dieses+0.3",
+      "dur": 0.6
+     },
+     {
+      "tag": "path",
+      "d": "M700,390 C780,400 860,440 905,480",
+      "color": "ice",
+      "width": 5,
+      "grow": true,
+      "at": "ch04_4:Pumpen",
+      "dur": 0.8
+     },
+     {
+      "tag": "path",
+      "d": "M1010,520 C1150,540 1250,600 1300,650",
+      "color": "ice",
+      "width": 5,
+      "grow": true,
+      "at": "ch04_4:Treibstoff",
+      "dur": 0.9
+     },
+     {
+      "tag": "text",
+      "x": 1344,
+      "y": 960,
+      "text": "BRENNKAMMER",
+      "color": "ice",
+      "size": 34,
+      "font": "mono",
+      "anchor": "middle",
+      "at": "ch04_4:Brennkammer",
+      "dur": 0.6
+     }
+    ]
+   },
+   "_why": "Câu chức năng: khoanh + nhãn máy sinh khí ở 'Dieses', mũi tên khí nóng tới tua-bin/bơm ở 'Pumpen', dòng nhiên liệu vào buồng đốt ở 'Treibstoff', nhãn 'BRENNKAMMER'. Chưa có nắp ở cảnh này (nắp vào ở cảnh sau đúng 'Die Kappe'). Bố cục M46: máy sinh khí trên trái (~28%, 30% ảnh), tua-bin + 2 bơm giữa (~50%, 42%), buồng đốt + loa phụt phải dưới (~75%, 60%). ~5,2 s."
+  },
+  {
+   "id": "s_ch04_07",
+   "at": "ch04_4:Die#5",
+   "kind": "illus",
+   "depth": true,
+   "year": 1965,
+   "illus_method": "c",
+   "illus_reason": "Tiếp sa bàn s_ch04_06: nắp nhựa nằm ở cổng chất oxy hóa của máy sinh khí (F36, vị trí theo SP-4002/SP-4203), dòng oxy hóa bị chặn, lực đẩy không đủ (F38, không số phần trăm). Ví 'ngón tay trên vòi nước' bằng mũi tên, không vẽ tay.",
+   "illus": {
+    "method": "c",
+    "camera": {
+     "from": {
+      "s": 1.7,
+      "x": 330,
+      "y": 300,
+      "tilt": 2
+     },
+     "to": {
+      "s": 1.15,
+      "x": 120,
+      "y": 80,
+      "tilt": 3
+     }
+    },
+    "layers": [
+     {
+      "img": "M45",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.1,
+      "h": 1.304,
+      "depth": 0
+     },
+     {
+      "img": "M46",
+      "role": "subject",
+      "x": 0.5,
+      "y": 0.54,
+      "w": 0.8,
+      "h": 0.948,
+      "depth": 0.9,
+      "pan": 25
+     },
+     {
+      "img": "M44",
+      "role": "subject",
+      "x": 0.3,
+      "y": 0.256,
+      "w": 0.045,
+      "h": 0.08,
+      "depth": 0.9,
+      "pan": 25
+     }
+    ],
+    "items": [
+     {
+      "tag": "circle",
+      "x": 576,
+      "y": 276,
+      "r": 40,
+      "color": "red",
+      "width": 4,
+      "dashed": true,
+      "at": "ch04_4:Die#5+0.3",
+      "dur": 0.5
+     },
+     {
+      "tag": "text",
+      "x": 576,
+      "y": 100,
+      "text": "OXIDATOR",
+      "color": "ice",
+      "size": 30,
+      "font": "mono",
+      "anchor": "middle",
+      "at": "ch04_4:Oxidator",
+      "dur": 0.5
+     },
+     {
+      "tag": "path",
+      "d": "M576,120 L576,240",
+      "color": "ice",
+      "width": 6,
+      "grow": true,
+      "at": "ch04_4:Oxidator",
+      "dur": 0.7
+     },
+     {
+      "tag": "line",
+      "x1": 550,
+      "y1": 250,
+      "x2": 602,
+      "y2": 250,
+      "color": "red",
+      "width": 6,
+      "at": "ch04_4:Oxidator+0.6",
+      "dur": 0.3
+     },
+     {
+      "tag": "path",
+      "d": "M590,262 C600,300 610,330 622,350",
+      "color": "dim",
+      "width": 2,
+      "grow": true,
+      "at": "ch04_4:wenig",
+      "dur": 0.8
+     },
+     {
+      "tag": "rect",
+      "x": 1480,
+      "y": 380,
+      "w": 44,
+      "h": 300,
+      "color": "dim",
+      "width": 3,
+      "at": "ch04_4:Wie",
+      "dur": 0.6
+     },
+     {
+      "tag": "text",
+      "x": 1502,
+      "y": 730,
+      "text": "SCHUB",
+      "color": "ice",
+      "size": 30,
+      "font": "mono",
+      "anchor": "middle",
+      "at": "ch04_4:Wie+0.3",
+      "dur": 0.5
+     },
+     {
+      "tag": "rect",
+      "x": 1480,
+      "y": 560,
+      "w": 44,
+      "h": 120,
+      "color": "red",
+      "fill": "red",
+      "width": 2,
+      "at": "ch04_4:Schub-0.4",
+      "dur": 0.8
+     },
+     {
+      "tag": "path",
+      "d": "M1462,380 L1542,380",
+      "color": "ice",
+      "width": 3,
+      "dashed": true,
+      "at": "ch04_4:vollen",
+      "dur": 0.4
+     }
+    ]
+   },
+   "_why": "Mở cận cổng oxy hóa (camera zoom 1,7 vào máy sinh khí) → vòng đỏ quanh nắp ở 'Die Kappe'; mũi tên oxy hóa xanh dừng ở nắp, vạch đỏ chặn ('Oxidator'); dòng mảnh mờ lọt qua ở 'wenig'; camera lùi dần lộ cột lực đẩy: khung mờ ở 'Wie', vạch 'đầy' nét đứt ở 'vollen', cột đỏ chỉ lên một phần ở 'Schub' (không số). Không dấu X/FALSCH. Khối minh họa ch04_4: 'Dieses' → hết đoạn ≈ 17,4 s (33,4-50,8 s). ~12,2 s."
+  },
+  {
+   "id": "s_ch04_08",
+   "at": "ch04_5",
+   "kind": "clip",
+   "src": "F02",
+   "in": 2025.0,
+   "year": 1965,
+   "stand_in": "Tên lửa và giàn đỏ ban đêm nhìn qua mặt nước, không rõ lần phóng nào",
+   "_why": "Cắt khối bằng tư liệu thật ở câu hỏi 'Wie kommt eine Plastikkappe in eine Rakete?': toàn cảnh tên lửa trong giàn sáng đèn ban đêm (F02@2024.9, khác hẳn các cú cận ở ch04_1/ch04_4). ~2,5 s tới 'Die Spur'. Thay chỗ xen F02 33:26-33:32 của ý đồ (đoạn đó đã dùng ở s_ch04_02)."
+  },
+  {
+   "id": "s_ch04_09",
+   "at": "ch04_5:Die",
+   "kind": "illus",
+   "depth": true,
+   "year": 1965,
+   "illus_method": "a",
+   "illus_reason": "Không có ảnh nhà máy Martin ở Baltimore hợp pháp trong kho. Bản đồ động (cách a) trên nền bản đồ nổi đất sét 9router có bản đồ tham chiếu: dấu vết từ Cape Kennedy (nơi tìm thấy nắp) ngược về Baltimore (F37, F11).",
+   "illus": {
+    "method": "a",
+    "camera": {
+     "from": {
+      "s": 1.0,
+      "y": 30,
+      "tilt": 14
+     },
+     "to": {
+      "s": 1.12,
+      "y": 60,
+      "tilt": 10
+     }
+    },
+    "layers": [
+     {
+      "img": "M47",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "h": 1.185,
+      "depth": 0
+     },
+     {
+      "img": "M44",
+      "role": "subject",
+      "x": 0.456,
+      "y": 0.775,
+      "w": 0.04,
+      "h": 0.071,
+      "depth": 0.5,
+      "pan": 15
+     }
+    ],
+    "items": [
+     {
+      "tag": "circle",
+      "x": 876,
+      "y": 860,
+      "r": 10,
+      "color": "ice",
+      "fill": "ice",
+      "width": 2,
+      "at": "ch04_5:Die",
+      "dur": 0.4
+     },
+     {
+      "tag": "text",
+      "x": 916,
+      "y": 905,
+      "text": "CAPE KENNEDY",
+      "color": "ice",
+      "size": 32,
+      "font": "mono",
+      "anchor": "start",
+      "at": "ch04_5:Die+0.2",
+      "dur": 0.5
+     },
+     {
+      "tag": "path",
+      "d": "M876,860 C900,640 1000,380 1081,156",
+      "color": "ice",
+      "width": 4,
+      "dashed": true,
+      "grow": true,
+      "at": "ch04_5:Spur",
+      "dur": 1.2
+     },
+     {
+      "tag": "circle",
+      "x": 1081,
+      "y": 156,
+      "r": 12,
+      "color": "ice",
+      "fill": "ice",
+      "width": 2,
+      "at": "ch04_5:Baltimore",
+      "dur": 0.4
+     },
+     {
+      "tag": "circle",
+      "x": 1081,
+      "y": 156,
+      "r": 44,
+      "color": "ice",
+      "width": 3,
+      "dashed": true,
+      "grow": true,
+      "at": "ch04_5:Baltimore+0.1",
+      "dur": 0.6
+     },
+     {
+      "tag": "text",
+      "x": 1140,
+      "y": 150,
+      "text": "BALTIMORE",
+      "color": "ice",
+      "size": 34,
+      "font": "mono",
+      "anchor": "start",
+      "at": "ch04_5:Baltimore+0.2",
+      "dur": 0.5
+     },
+     {
+      "tag": "text",
+      "x": 1140,
+      "y": 192,
+      "text": "MARTIN",
+      "color": "dim",
+      "size": 28,
+      "font": "mono",
+      "anchor": "start",
+      "at": "ch04_5:Martin",
+      "dur": 0.5
+     }
+    ]
+   },
+   "_why": "'Die Spur führt nach Baltimore, ins Werk der Firma Martin.': chấm Cape + nhãn ở 'Die', đường dấu vết nét đứt chạy NGƯỢC lên Baltimore ở 'Spur', chấm/vòng/nhãn Baltimore, chữ 'MARTIN' mờ ở 'Martin'. Tọa độ Baltimore (1081,156) và Cape (876,860) tính từ khung bản đồ trong prompt M47 (97,5°W-60,5°W, 23,5°N-43,3°N, phủ kín 1920×1280, lệch trên 100 px); người chạy máy đo lại trên PNG thật. Nhãn Baltimore ở y 150 nhưng x < 1500, không đụng logo. ~4,2 s."
+  },
+  {
+   "id": "s_ch04_10",
+   "at": "ch04_5:Monate",
+   "kind": "illus",
+   "year": 1965,
+   "illus_method": "c",
+   "illus_reason": "Không có ảnh xưởng Martin tháo máy sinh khí (F37). Sa bàn: máy sinh khí đất sét trên bàn thợ trong xưởng chung chung, van một chiều đã tháo nằm cạnh, nắp nhựa trên cổng; không người, không tay.",
+   "illus": {
+    "method": "c",
+    "camera": {
+     "from": {
+      "s": 1.0,
+      "tilt": 6
+     },
+     "to": {
+      "s": 1.25,
+      "y": 40,
+      "tilt": 3
+     }
+    },
+    "layers": [
+     {
+      "img": "M48",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.1,
+      "h": 1.304,
+      "depth": 0
+     },
+     {
+      "img": "M53",
+      "role": "subject",
+      "x": 0.5,
+      "y": 0.6,
+      "w": 0.3,
+      "h": 0.533,
+      "depth": 0.8,
+      "pan": 25
+     },
+     {
+      "img": "M44",
+      "role": "subject",
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.04,
+      "h": 0.071,
+      "depth": 0.8,
+      "pan": 25
+     },
+     {
+      "img": "M50",
+      "role": "subject",
+      "x": 0.74,
+      "y": 0.72,
+      "w": 0.12,
+      "h": 0.213,
+      "depth": 1,
+      "pan": 30
+     }
+    ],
+    "items": [
+     {
+      "tag": "circle",
+      "x": 1421,
+      "y": 778,
+      "r": 80,
+      "color": "ice",
+      "width": 3,
+      "dashed": true,
+      "at": "ch04_5:Rückschlagventil",
+      "dur": 0.5
+     },
+     {
+      "tag": "text",
+      "x": 1421,
+      "y": 900,
+      "text": "RÜCKSCHLAGVENTIL",
+      "color": "ice",
+      "size": 32,
+      "font": "mono",
+      "anchor": "middle",
+      "at": "ch04_5:Rückschlagventil+0.2",
+      "dur": 0.5
+     },
+     {
+      "tag": "path",
+      "d": "M1380,740 C1250,560 1080,450 995,432",
+      "color": "dim",
+      "width": 3,
+      "dashed": true,
+      "at": "ch04_5:Rückschlagventil+0.5",
+      "dur": 0.6
+     },
+     {
+      "tag": "circle",
+      "x": 960,
+      "y": 429,
+      "r": 36,
+      "color": "ice",
+      "width": 3,
+      "dashed": true,
+      "at": "ch04_5:Kappe",
+      "dur": 0.4
+     },
+     {
+      "tag": "path",
+      "d": "M1380,740 C1250,560 1080,450 995,432",
+      "color": "ice",
+      "width": 4,
+      "grow": true,
+      "at": "ch04_5:Zusammenbau",
+      "dur": 0.9
+     },
+     {
+      "tag": "circle",
+      "x": 960,
+      "y": 429,
+      "r": 48,
+      "color": "red",
+      "width": 4,
+      "dashed": true,
+      "at": "ch04_5:vergisst",
+      "dur": 0.5
+     }
+    ]
+   },
+   "_why": "'Monate zuvor ... ausgebaut. Ein Arbeiter entfernt ein Rückschlagventil und setzt ... eine Kappe auf die Öffnung. Beim Zusammenbau vergisst er sie.': khoanh van đã tháo + nhãn + đường nét đứt mờ về cổng (nơi van từng gắn); khoanh nắp ở 'Kappe'; mũi tên van quay về cổng (lắp lại) ở 'Zusammenbau'; vòng đỏ quanh nắp còn đó ở 'vergisst'. Lớp PNG tĩnh nên trình tự kể bằng mũi tên/vòng. Cổng của M53 phải ở giữa mép trên (~50%, 12% ảnh) để nắp M44 ngồi đúng chỗ. Khối minh họa ch04_5: 'Die' → hết đoạn ≈ 16,7 s (53,3-70,0 s). ~12,5 s."
+  },
+  {
+   "id": "s_ch04_11",
+   "at": "ch04_6",
+   "kind": "clip",
+   "src": "F02",
+   "in": 2003.0,
+   "speed": 0.8,
+   "year": 1965,
+   "stand_in": "Cụm động cơ tầng 1 Titan II nhìn từ dưới, ban đêm, không rõ tên lửa nào",
+   "_why": "Cắt khối bằng tư liệu thật ở 'Das Ventil sitzt oben auf dem Triebwerk, direkt unter dem Treibstofftank.': hình thật cho thấy đỉnh cụm động cơ và đáy thùng phía trên. Phần cuối của cảnh danh mục F02@2000.7 (2003,0-2006,3; phần đầu 2000,7-2002,5 là giàn tối, bỏ), speed 0,8 cho ~4,9 s. Khung gần giống đầu s_ch04_02 (cùng một cú quay liền, khác mã cảnh danh mục): cách nhau ~64 s, chấp nhận; GPT soi thấy lặp thì đổi 'in' sang 2004,5."
+  },
+  {
+   "id": "s_ch04_12",
+   "at": "ch04_6:Gearbeitet",
+   "kind": "illus",
+   "year": 1965,
+   "illus_method": "c",
+   "illus_reason": "Chi tiết gương soi chỉ có ở SP-4203 (F37), không có hình. Sa bàn đất sét: khe chật giữa đỉnh động cơ và đáy thùng, gương soi cán dài + đèn pin; không người, không tay.",
+   "illus": {
+    "method": "c",
+    "camera": {
+     "from": {
+      "s": 1.0,
+      "tilt": 4
+     },
+     "to": {
+      "s": 1.3,
+      "x": -60,
+      "y": -20,
+      "tilt": 1
+     }
+    },
+    "layers": [
+     {
+      "img": "M51",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.1,
+      "h": 1.304,
+      "depth": 0
+     },
+     {
+      "img": "M52",
+      "role": "subject",
+      "x": 0.62,
+      "y": 0.62,
+      "w": 0.26,
+      "h": 0.462,
+      "depth": 1,
+      "pan": 30
+     }
+    ],
+    "items": [
+     {
+      "tag": "circle",
+      "x": 1091,
+      "y": 570,
+      "r": 70,
+      "color": "ice",
+      "width": 3,
+      "dashed": true,
+      "at": "ch04_6:Spiegel",
+      "dur": 0.5
+     },
+     {
+      "tag": "path",
+      "d": "M1091,570 L760,300",
+      "color": "ice",
+      "width": 3,
+      "dashed": true,
+      "at": "ch04_6:Spiegel+0.4",
+      "dur": 0.7
+     },
+     {
+      "tag": "circle",
+      "x": 749,
+      "y": 287,
+      "r": 50,
+      "color": "ice",
+      "width": 3,
+      "dashed": true,
+      "at": "ch04_6:Händen",
+      "dur": 0.5
+     }
+    ]
+   },
+   "_why": "'Gearbeitet wird dort mit einem Spiegel. Und mit den Händen, nach Gefühl.' rồi lặng 1 s: khoanh gương ở 'Spiegel', đường nhìn nét đứt từ gương tới chỗ van (M51 đặt khớp van ở ~40%, 32% ảnh), khoanh chỗ van ở 'Händen'. Không nhãn (khối này dành nhãn cho ch04_7). Cảnh kéo qua khoảng lặng PAUSE 1,0 s. ~5,9 s."
+  },
+  {
+   "id": "s_ch04_13",
+   "at": "ch04_7",
+   "kind": "illus",
+   "year": 1965,
+   "illus_method": "c",
+   "illus_reason": "Không có ảnh chính chiếc nắp hay phích cắm (I01, F02 33:39-33:44 lượt 1 SAI). Ghép đôi hai asset đã dựng của tập (phích cắm M03 từ ch00, nắp M44), không asset mới; F37, F38, F19.",
+   "illus": {
+    "method": "c",
+    "camera": {
+     "from": {
+      "s": 1.15,
+      "tilt": 4
+     },
+     "to": {
+      "s": 1.0,
+      "tilt": 6
+     }
+    },
+    "layers": [
+     {
+      "img": "M45",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.1,
+      "h": 1.304,
+      "depth": 0
+     },
+     {
+      "img": "M03",
+      "role": "subject",
+      "x": 0.3,
+      "y": 0.55,
+      "w": 0.2,
+      "h": 0.356,
+      "depth": 0.8,
+      "pan": 25
+     },
+     {
+      "img": "M44",
+      "role": "subject",
+      "x": 0.7,
+      "y": 0.55,
+      "w": 0.14,
+      "h": 0.249,
+      "depth": 0.8,
+      "pan": 25
+     }
+    ],
+    "items": [
+     {
+      "tag": "line",
+      "x1": 960,
+      "y1": 260,
+      "x2": 960,
+      "y2": 860,
+      "color": "dim",
+      "width": 2,
+      "dashed": true,
+      "at": "ch04_7",
+      "dur": 0.6
+     },
+     {
+      "tag": "circle",
+      "x": 576,
+      "y": 594,
+      "r": 150,
+      "color": "ice",
+      "width": 3,
+      "dashed": true,
+      "at": "ch04_7:Stecker",
+      "dur": 0.5
+     },
+     {
+      "tag": "text",
+      "x": 576,
+      "y": 820,
+      "text": "RAMPE 19",
+      "color": "ice",
+      "size": 36,
+      "font": "mono",
+      "anchor": "middle",
+      "at": "ch04_7:Heck",
+      "dur": 0.5
+     },
+     {
+      "tag": "circle",
+      "x": 1344,
+      "y": 594,
+      "r": 130,
+      "color": "ice",
+      "width": 3,
+      "dashed": true,
+      "at": "ch04_7:Kappe",
+      "dur": 0.5
+     },
+     {
+      "tag": "text",
+      "x": 1344,
+      "y": 820,
+      "text": "BALTIMORE",
+      "color": "ice",
+      "size": 36,
+      "font": "mono",
+      "anchor": "middle",
+      "at": "ch04_7:Baltimore",
+      "dur": 0.5
+     }
+    ]
+   },
+   "_why": "'Zwei Fehler also, die nichts miteinander zu tun haben.': vạch chia nét đứt giữa hai vật (hai lỗi tách rời); khoanh phích + 'RAMPE 19' (F15) ở 'Stecker/Heck'; khoanh nắp + 'BALTIMORE' (F37) ở 'Kappe/Baltimore'. Máy lùi nhẹ. Khối minh họa ch04_6.s2 + PAUSE + ch04_7 ≈ 13,9 s (74,9-88,8 s). ~8 s."
+  },
+  {
+   "id": "s_ch04_14",
+   "at": "ch04_8",
+   "kind": "still",
+   "src": "I18",
+   "year": 1966,
+   "motion": "in",
+   "anchor": {
+    "x": 0.42,
+    "y": 0.3
+   },
+   "_why": "'Stafford ist sich später sicher ... sagt er 1997.': chân dung Stafford (đúng người; ảnh 1966, lời không gán năm cho ảnh). Đẩy chậm về mặt. ~8,3 s (≤ 10 s). Không thẻ nhân vật (đã giới thiệu ở chương tổ bay)."
+  },
+  {
+   "id": "s_ch04_15",
+   "at": "ch04_8:Der",
+   "kind": "still",
+   "src": "I26",
+   "year": 1965,
+   "motion": "right",
+   "anchor": {
+    "x": 0.33,
+    "y": 0.32
+   },
+   "_why": "'Der Stecker sei einfach herausgefallen. „Und das hat uns wirklich das Leben gerettet.“': Schirra và Stafford họp báo 1965 (đúng hai người 'uns'), giữ Stafford (trái). Lời không gán ngày. Thay I07 của bảng phủ vì I07 đã dùng ở s_ch00_03. ~5,2 s."
+  },
+  {
+   "id": "s_ch04_16",
+   "at": "ch04_9",
+   "kind": "doc",
+   "src": "D01",
+   "year": 1969,
+   "focus": {
+    "at": "ch04_9+0.8",
+    "x": 0.5,
+    "y": 0.45,
+    "scale": 2.4
+   },
+   "_why": "'... Ganz so einfach ist es nicht. Die NASA-Unterlagen lesen sich nüchterner.': trang thật SP-4002 (niên biểu NASA, mục 12/12/1965), đẩy vào dòng 'protective dust cap ... would have caused shutdown about 1 second later' (F36, F39) trong 1,5 s đầu. Tọa độ focus (x,y) người chạy máy đặt theo dòng đó trên trang đã render. CHƯA có trong footage.yaml: xem footage_needed D01. Không có D01 thì dùng phương án dự phòng ở _note. ~7,6 s."
+  },
+  {
+   "id": "s_ch04_17",
+   "at": "ch04_9:Auch",
+   "kind": "illus",
+   "year": 1965,
+   "illus_method": "a",
+   "illus_reason": "Gỡ huyền thoại bằng dòng thời gian so sánh (cách a, F39, F20): tắt máy thật (phích cắm) vs tắt máy giả định do nắp (~1 s sau) vs mốc nhả bệ (không ghi số, 3,2 s chỉ có ở Wikipedia). Nền giấy đồ thị đất sét 9router, hai vật đã dựng làm đầu hàng.",
+   "illus": {
+    "method": "a",
+    "camera": {
+     "from": {
+      "s": 1.0,
+      "tilt": 10
+     },
+     "to": {
+      "s": 1.06,
+      "tilt": 6
+     }
+    },
+    "layers": [
+     {
+      "img": "M49",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.1,
+      "h": 1.304,
+      "depth": 0
+     },
+     {
+      "img": "M03",
+      "role": "subject",
+      "x": 0.12,
+      "y": 0.4,
+      "w": 0.08,
+      "h": 0.142,
+      "depth": 0.6,
+      "pan": 15
+     },
+     {
+      "img": "M44",
+      "role": "subject",
+      "x": 0.12,
+      "y": 0.62,
+      "w": 0.06,
+      "h": 0.107,
+      "depth": 0.6,
+      "pan": 15
+     }
+    ],
+    "items": [
+     {
+      "tag": "line",
+      "x1": 330,
+      "y1": 860,
+      "x2": 1600,
+      "y2": 860,
+      "color": "dim",
+      "width": 3,
+      "at": "ch04_9:Auch",
+      "dur": 0.6
+     },
+     {
+      "tag": "circle",
+      "x": 330,
+      "y": 860,
+      "r": 9,
+      "color": "ice",
+      "fill": "ice",
+      "width": 2,
+      "at": "ch04_9:Auch",
+      "dur": 0.4
+     },
+     {
+      "tag": "text",
+      "x": 330,
+      "y": 920,
+      "text": "ZÜNDUNG",
+      "color": "ice",
+      "size": 30,
+      "font": "mono",
+      "anchor": "middle",
+      "at": "ch04_9:Auch+0.1",
+      "dur": 0.5
+     },
+     {
+      "tag": "text",
+      "x": 330,
+      "y": 385,
+      "text": "STECKER",
+      "color": "ice",
+      "size": 32,
+      "font": "mono",
+      "anchor": "start",
+      "at": "ch04_9:Auch+0.2",
+      "dur": 0.5
+     },
+     {
+      "tag": "line",
+      "x1": 330,
+      "y1": 430,
+      "x2": 590,
+      "y2": 430,
+      "color": "ice",
+      "width": 5,
+      "grow": true,
+      "at": "ch04_9:Auch+0.4",
+      "dur": 0.8
+     },
+     {
+      "tag": "circle",
+      "x": 590,
+      "y": 430,
+      "r": 12,
+      "color": "red",
+      "fill": "red",
+      "width": 2,
+      "at": "ch04_9:Auch+1.2",
+      "dur": 0.3
+     },
+     {
+      "tag": "text",
+      "x": 330,
+      "y": 625,
+      "text": "KAPPE",
+      "color": "white",
+      "size": 32,
+      "font": "mono",
+      "anchor": "start",
+      "at": "ch04_9:Kappe",
+      "dur": 0.5
+     },
+     {
+      "tag": "line",
+      "x1": 330,
+      "y1": 670,
+      "x2": 850,
+      "y2": 670,
+      "color": "white",
+      "width": 5,
+      "grow": true,
+      "at": "ch04_9:Kappe+0.2",
+      "dur": 1.4
+     },
+     {
+      "tag": "line",
+      "x1": 590,
+      "y1": 430,
+      "x2": 590,
+      "y2": 700,
+      "color": "dim",
+      "width": 2,
+      "dashed": true,
+      "at": "ch04_9:Sekunde-0.3",
+      "dur": 0.4
+     },
+     {
+      "tag": "circle",
+      "x": 850,
+      "y": 670,
+      "r": 12,
+      "color": "red",
+      "fill": "red",
+      "width": 2,
+      "at": "ch04_9:Sekunde",
+      "dur": 0.3
+     },
+     {
+      "tag": "path",
+      "d": "M590,710 L850,710",
+      "color": "ice",
+      "width": 3,
+      "grow": true,
+      "at": "ch04_9:später",
+      "dur": 0.5
+     },
+     {
+      "tag": "line",
+      "x1": 1160,
+      "y1": 360,
+      "x2": 1160,
+      "y2": 880,
+      "color": "ice",
+      "width": 3,
+      "dashed": true,
+      "at": "ch04_9:Rampe",
+      "dur": 0.6
+     },
+     {
+      "tag": "text",
+      "x": 1160,
+      "y": 330,
+      "text": "FREIGABE",
+      "color": "ice",
+      "size": 32,
+      "font": "mono",
+      "anchor": "middle",
+      "at": "ch04_9:Rampe+0.2",
+      "dur": 0.5
+     }
+    ]
+   },
+   "_why": "Hàng 'STECKER' (xanh) chạy từ đánh lửa tới chấm đỏ tắt máy (~1 s, F20, không ghi số); hàng 'KAPPE' (trắng) chạy xa hơn, chấm đỏ đúng 'Sekunde', gạch đo khoảng cách ~1 s ở 'später' (F39); vạch nét đứt 'FREIGABE' ở 'Rampe' nằm sau cả hai (tỉ lệ 1 s = 260 px, không ghi 3,2). Không X/FALSCH. 4 nhãn, 4 chữ. ~10,6 s."
+  },
+  {
+   "id": "s_ch04_18",
+   "at": "ch04_9:Auf",
+   "kind": "doc",
+   "src": "D02",
+   "year": 1966,
+   "focus": {
+    "at": "ch04_9:Auf+0.6",
+    "x": 0.5,
+    "y": 0.5,
+    "scale": 2.4
+   },
+   "_why": "'Auf einer Konferenz 1966 heißt es: Die automatische Abschaltung hat den Start verhindert.': trang thật hội nghị NASA SP-121 (02/1966), đẩy vào câu 'the automatic-shutdown capability was used successfully to prevent lift-off' (F39). Đúng tài liệu được trích. CHƯA có trong footage.yaml: xem footage_needed D02. ~6,6 s."
+  },
+  {
+   "id": "s_ch04_19",
+   "at": "ch04_10",
+   "kind": "still",
+   "src": "I28",
+   "year": 1965,
+   "motion": "in",
+   "anchor": {
+    "x": 0.3,
+    "y": 0.32
+   },
+   "_why": "'Der Stecker hat die beiden also nicht allein vor einem Fehlstart bewahrt.': Schirra và Stafford vào khoang trên bệ 19 (ảnh 25/10/1965; lời không gán ngày, 'die beiden' đúng người). Thay I01 (đã dùng 2 lần ở ch00). ~4,2 s."
+  },
+  {
+   "id": "s_ch04_20",
+   "at": "ch04_10:Vor#2",
+   "kind": "still",
+   "src": "I31",
+   "year": 1965,
+   "motion": "in",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.45
+   },
+   "stand_in": "Buồng lái mô phỏng Gemini (simulator), không phải khoang Gemini 6A ngày 12/12",
+   "_why": "'Vor allem hat er die Uhr im Cockpit anlaufen lassen. Für diese Uhr hat er aus einer stehenden Rakete eine fliegende gemacht.': buồng lái Gemini (mô phỏng), Schirra ngồi trước bảng; lời nói về 'die Uhr im Cockpit' chung, không khẳng định hình là khoang ngày 12/12. Thay I05/I15/I22 đã dùng ở ch00. ~6,8 s."
+  },
+  {
+   "id": "s_ch04_21",
+   "at": "ch04_10:Und",
+   "kind": "still",
+   "src": "I25",
+   "year": 1965,
+   "motion": "left",
+   "anchor": {
+    "x": 0.72,
+    "y": 0.3
+   },
+   "_why": "'Und damit genau die Lage geschaffen, in der Schirra hätte ziehen müssen.': Schirra trong bộ đồ bay (giữ người bên phải của I25, ảnh 22/10/1965, lời không gán ngày). Thay I22 (đã dùng ở s_ch00_10). ~4,7 s."
+  },
+  {
+   "id": "s_ch04_22",
+   "at": "ch04_11",
+   "kind": "clip",
+   "src": "F02",
+   "in": 2127.8,
+   "year": 1965,
+   "infocard": {
+    "type": "craft",
+    "text": "GLV-6 · Startrampe 19",
+    "at": 0.3,
+    "dur": 3.5
+   },
+   "_why": "'Ab jetzt bekommen die Gemini-Raketen einen festeren Stecker, gesichert mit einem Draht.' (F41): GLV-6 lại trên bệ 19 ban ngày, một người đi qua bãi cỏ (bảng phủ 'đúng', F41/F42). Chỉ dùng 35:27,8-35:32 (F02@2127.7), KHÔNG trùng ch02_5 (35:20-35:27). Thẻ tàu GLV-6 · bệ 19 (F15). ~4,2-4,7 s."
+  },
+  {
+   "id": "s_ch04_23",
+   "at": "ch04_11:Der",
+   "kind": "illus",
+   "year": 1965,
+   "illus_method": "c",
+   "illus_reason": "Câu khẳng định cụ thể (máy sinh khí làm sạch và lắp lại ngày 13/12, không hư hại, F42), không có tư liệu đúng; F02 35:20-35:27 đã dùng ở ch02_5. Dùng lại asset đã dựng: máy sinh khí M53 trên bàn thợ M43, van M50 đã về chỗ, không nắp.",
+   "illus": {
+    "method": "c",
+    "camera": {
+     "from": {
+      "s": 1.2,
+      "y": -30,
+      "tilt": 3
+     },
+     "to": {
+      "s": 1.05,
+      "tilt": 5
+     }
+    },
+    "layers": [
+     {
+      "img": "M43",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.1,
+      "h": 1.304,
+      "depth": 0
+     },
+     {
+      "img": "M53",
+      "role": "subject",
+      "x": 0.5,
+      "y": 0.6,
+      "w": 0.3,
+      "h": 0.533,
+      "depth": 0.8,
+      "pan": 20
+     },
+     {
+      "img": "M50",
+      "role": "subject",
+      "x": 0.5,
+      "y": 0.37,
+      "w": 0.08,
+      "h": 0.142,
+      "depth": 0.8,
+      "pan": 20
+     }
+    ],
+    "items": [
+     {
+      "tag": "circle",
+      "x": 960,
+      "y": 420,
+      "r": 60,
+      "color": "ice",
+      "width": 3,
+      "dashed": true,
+      "at": "ch04_11:gereinigt",
+      "dur": 0.5
+     },
+     {
+      "tag": "rect",
+      "x": 690,
+      "y": 300,
+      "w": 540,
+      "h": 620,
+      "color": "ice",
+      "width": 2,
+      "dashed": true,
+      "at": "ch04_11:unbeschädigt",
+      "dur": 0.6
+     }
+    ]
+   },
+   "_why": "Khoanh chỗ cổng sạch (không còn nắp) ở 'gereinigt', khung nét đứt xanh quanh cả máy ở 'unbeschädigt'. Màu xanh = bình thường. Không nhãn, không số. Khối minh họa riêng ~5,4 s."
+  },
+  {
+   "id": "s_ch04_24",
+   "at": "ch04_11:Statt",
+   "kind": "still",
+   "src": "I06",
+   "year": 1965,
+   "motion": "in",
+   "anchor": {
+    "x": 0.55,
+    "y": 0.45
+   },
+   "_why": "'Statt 96 Stunden plant das Team bis zum nächsten Start nur noch 72.' (F42): đội phóng trong boong-ke Gemini 6 (áo MARTIN, MCDONNELL thấy rõ) = 'das Team'. Không thẻ (96/72 là lời, không chép). Nếu I06 đã dùng ở ch01-ch03: thay bằng clip F01 in 502.6 speed 0,62 (F01@502.5, phòng điều khiển có áo MARTIN, đứng thay, lời không gán ngày). ~6,1 s."
+  },
+  {
+   "id": "s_ch04_25",
+   "at": "ch04_12",
+   "kind": "clip",
+   "src": "F02",
+   "in": 2223.7,
+   "year": 1965,
+   "infocard": {
+    "type": "craft",
+    "text": "Gemini 7 · seit 4. Dezember 1965 im Orbit",
+    "at": 0.5,
+    "dur": 3.5
+   },
+   "_why": "'Gemini 7 kreist noch. Der nächste Versuch: in knapp drei Tagen.': Gemini 7 trên quỹ đạo (F02 36:56-37:10 theo bảng phủ; dùng F02@2223.6, thân tàu có gân, ô bầu dục, rõ nhất). Thẻ tàu: phóng 4/12/1965 (F11), thông tin mới. Kết chương ngắt nhẹ. ~5,5 s (nguồn còn tới 2230,0)."
+  }
+ ],
+ "music": [
+  {
+   "at": "ch04_1",
+   "from": "ch04_1-0.5",
+   "to": "ch04_6:Gefühl+0.3",
+   "file": "mystery/space-ambient-event-horizon.mp3",
+   "gain_db": -18,
+   "_why": "Màu điều tra kỹ thuật, đều, không trống: từ dữ liệu lực đẩy qua đêm tháo máy, chiếc nắp, Baltimore, gương soi. Tắt ở cuối 'nach Gefühl' để khoảng PAUSE 1 s là lặng thật trước 'Zwei Fehler also'."
+  },
+  {
+   "at": "ch04_7",
+   "from": "ch04_7",
+   "to": "ch05_1",
+   "file": "mystery/space-ambient-aether.mp3",
+   "gain_db": -20,
+   "mute": [
+    [
+     "ch04_9:Ganz-1.0",
+     "ch04_9:Die"
+    ]
+   ],
+   "_why": "Bài mới sau khoảng lặng (cú rẽ: hai lỗi, Stafford, gỡ huyền thoại, sửa chữa). Câm từ ~1 s trước 'Ganz so einfach ist es nicht' tới hết câu (B.2: tắt nhạc trước câu lật). Kéo sang ch05; phiên ch05 đổi/cắt."
+  }
+ ],
+ "sfx": [
+  {
+   "at": "ch04_1:Doch",
+   "name": "subhit",
+   "gain_db": -12,
+   "vol": 0.35,
+   "_why": "Lực đẩy một động cơ tụt, trầm nhỏ."
+  },
+  {
+   "at": "ch04_2",
+   "name": "whoosh",
+   "gain_db": -14,
+   "vol": 0.25,
+   "_why": "Vào sa bàn xưởng đêm, nhỏ."
+  },
+  {
+   "at": "ch04_3:gefunden",
+   "name": "subhit",
+   "gain_db": -12,
+   "vol": 0.35,
+   "_why": "'Er hat es gefunden': điểm nhấn phát hiện."
+  },
+  {
+   "at": "ch04_4:Die#5+0.3",
+   "name": "clunk",
+   "gain_db": -12,
+   "vol": 0.3,
+   "_why": "Nắp nhựa hiện ở cổng oxy hóa, khớp vòng đỏ."
+  },
+  {
+   "at": "ch04_5:Spur",
+   "name": "whoosh",
+   "gain_db": -14,
+   "vol": 0.25,
+   "_why": "Đường dấu vết chạy về Baltimore."
+  },
+  {
+   "at": "ch04_7:Stecker",
+   "name": "clunk",
+   "gain_db": -13,
+   "vol": 0.28,
+   "_why": "Lỗi 1: phích cắm."
+  },
+  {
+   "at": "ch04_7:Kappe",
+   "name": "clunk",
+   "gain_db": -13,
+   "vol": 0.28,
+   "_why": "Lỗi 2: nắp, cặp với tiếng trên."
+  },
+  {
+   "at": "ch04_9:Sekunde",
+   "name": "subhit",
+   "gain_db": -13,
+   "vol": 0.3,
+   "_why": "Chấm đỏ tắt máy giả định do nắp."
+  }
+ ],
+ "images_needed": [
+  {
+   "id": "M41",
+   "origin": "ai",
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "kind": "sabaan",
+   "file": "media/images/M41_engine-shop-night-bg.png",
+   "role": "bg",
+   "size": "1536x1024",
+   "year": 1965,
+   "prompt": "Background plate for a handmade miniature diorama, landscape 3:2: the inside of a 1960s rocket-engine workshop hangar at night, seen from a low three-quarter angle. Bare concrete floor with faint painted floor lines, a few simple steel work stands and tool carts along the far walls, high dark ceiling with two hanging industrial lamps casting soft cones of cool light onto the floor. Leave the CENTER of the floor EMPTY and evenly lit (engine parts will be composited there later). Night: windows dark navy. Matte white clay / plaster miniature look, soft diffuse studio light from the upper left, gentle shallow depth of field. Muted palette: deep navy (#05080f), pale low-saturation ice blue (#8fd3ff), greys and white clay; no orange, no yellow. No text, no lettering, no numbers, no signs, no logos, no flags, no people, no hands. Clearly a handmade scale model, not a photograph.",
+   "refs": [],
+   "facts": [
+    "F35"
+   ],
+   "cutout_cmd": null,
+   "review": "Nền chung chung (không vật có tên). Soi: không người, không chữ, đúng thời đại (không màn hình hiện đại).",
+   "scene_id": "s_ch04_03"
+  },
+  {
+   "id": "M42",
+   "origin": "ai",
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "kind": "sabaan",
+   "named": true,
+   "file": "media/images/M42_titan2-engine-exploded-clay.png",
+   "role": "subject",
+   "size": "1536x1024",
+   "year": 1965,
+   "prompt": "Matte white clay scale model of ONE Titan II first-stage liquid rocket engine (Aerojet, 1960s) shown partly DISASSEMBLED on the floor as an exploded view, laid out left to right: (left) the thrust chamber with its bell nozzle lying on its side, (center) the turbopump assembly with its turbine housing and two pump volutes, (right) the small cylindrical gas generator with short ducts. Parts are separated by small even gaps on a common floor line, slightly overlapping in depth, as if mechanics took them apart. Follow the reference frames for shape and proportions of the thrust chamber, nozzle and tubing (render the yellow nozzle covers seen in the reference as plain white clay, no covers). Isolated object on a fully TRANSPARENT background (PNG alpha), entire object inside the frame with a clear margin, soft contact shadow only. Matte white clay / plaster miniature look, soft diffuse studio light from the upper left, gentle shallow depth of field. Muted palette: deep navy (#05080f), pale low-saturation ice blue (#8fd3ff), greys and white clay; no orange, no yellow. No text, no lettering, no numbers, no signs, no logos, no flags, no people, no hands. Clearly a handmade scale model, not a photograph.",
+   "refs": [
+    "media/ref/F02_2020.0_titan2-engines-close.jpg (người chạy máy trích: ffmpeg -ss 2020.0 -i media/raw/F02-HD-049-Mercury-Gemini-Apollo-Resource-Reel-1-Silent.mp4 -frames:v 1 media/ref/F02_2020.0_titan2-engines-close.jpg)",
+    "media/ref/F02_2004.0_titan2-engines-below.jpg (người chạy máy trích: ffmpeg -ss 2004.0 -i media/raw/F02-HD-049-Mercury-Gemini-Apollo-Resource-Reel-1-Silent.mp4 -frames:v 1 media/ref/F02_2004.0_titan2-engines-below.jpg)"
+   ],
+   "facts": [
+    "F35",
+    "F38"
+   ],
+   "cutout_cmd": ".venv/bin/python core/scripts/check_cutout.py ep E006 (prep_assets tự chạy; mép xấu: --soften, vẫn trượt thì tạo lại)",
+   "review": "Vật có tên (B.5 mục 3): soi 'đúng chi tiết' so ref (buồng đốt + loa phụt dạng chuông, cụm bơm-tua-bin, máy sinh khí nhỏ, ống nối; không thêm cánh/vật lạ; không màu vàng/cam). Sai thì làm lại. Chủ thể ảnh thật đã xét: khung F02 chỉ thấy động cơ lắp sẵn từ dưới, không cắt được thành dạng tháo rời; chưa thấy mô hình 3D NASA LR87 trong footage.yaml (người chạy máy kiểm nasa3d trước khi gen).",
+   "scene_id": "s_ch04_03"
+  },
+  {
+   "id": "M43",
+   "origin": "ai",
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "kind": "sabaan",
+   "file": "media/images/M43_workbench-morning-bg.png",
+   "role": "bg",
+   "size": "1536x1024",
+   "year": 1965,
+   "prompt": "Background plate for a handmade miniature diorama, landscape 3:2: close view of a 1960s steel workbench top in an engine workshop in early morning. A simple articulated desk lamp at the upper left casts a soft pool of light on the bench; pale cool morning light from a window in the far background. A few generic clay tools lie near the edges (a wrench, a small parts tray). Leave the CENTER and the lower-middle of the bench top EMPTY (objects will be composited there later). Matte white clay / plaster miniature look, soft diffuse studio light from the upper left, gentle shallow depth of field. Muted palette: deep navy (#05080f), pale low-saturation ice blue (#8fd3ff), greys and white clay; no orange, no yellow. No text, no lettering, no numbers, no signs, no logos, no flags, no people, no hands. Clearly a handmade scale model, not a photograph.",
+   "refs": [],
+   "facts": [
+    "F36",
+    "F42"
+   ],
+   "cutout_cmd": null,
+   "review": "Nền chung chung. Dùng 2 cảnh (s_ch04_04 sáng 13/12, s_ch04_23 lắp lại 13/12) với khung máy khác nhau.",
+   "scene_id": "s_ch04_04, s_ch04_23"
+  },
+  {
+   "id": "M44",
+   "origin": "ai",
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "kind": "sabaan",
+   "file": "media/images/M44_plastic-dust-cap-clay.png",
+   "role": "subject",
+   "size": "1024x1024",
+   "year": 1965,
+   "prompt": "A single small generic 1960s push-on protective plastic DUST CAP for a tube or valve port: a short round cup shape with a flat top, a slightly flared rim and a small pull tab on one side, about the size of a thumb. Rendered as a clay miniature with a slightly glossy surface to suggest plastic, off-white. Three-quarter view from slightly above. Isolated object on a fully TRANSPARENT background (PNG alpha), entire object inside the frame with a clear margin, soft contact shadow only. Matte white clay / plaster miniature look, soft diffuse studio light from the upper left, gentle shallow depth of field. Muted palette: deep navy (#05080f), pale low-saturation ice blue (#8fd3ff), greys and white clay; no orange, no yellow. No text, no lettering, no numbers, no signs, no logos, no flags, no people, no hands. Clearly a handmade scale model, not a photograph.",
+   "refs": [],
+   "facts": [
+    "F36",
+    "F37"
+   ],
+   "cutout_cmd": ".venv/bin/python core/scripts/check_cutout.py ep E006 (prep_assets tự chạy; mép xấu: --soften, vẫn trượt thì tạo lại)",
+   "review": "Vật CHUNG CHUNG (không có ảnh/bản vẽ chiếc nắp thật; lời chỉ nói 'eine Staubschutzkappe aus Kunststoff'): không chi tiết riêng, không màu gợi ý sự thật. GPT soi: không giả ảnh thật, đồng bộ ánh sáng với M43/M46/M03. Dùng ở 6 cảnh với cỡ/khung khác nhau (một vật xuyên suốt chương).",
+   "scene_id": "s_ch04_04, s_ch04_07, s_ch04_09, s_ch04_10, s_ch04_13, s_ch04_17"
+  },
+  {
+   "id": "M45",
+   "origin": "ai",
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "kind": "sabaan",
+   "file": "media/images/M45_studio-backdrop-bg.png",
+   "role": "bg",
+   "size": "1536x1024",
+   "year": 1965,
+   "prompt": "Background plate for a handmade miniature diorama, landscape 3:2: an empty dark studio tabletop seen from a low angle. A seamless backdrop curving from deep navy (#05080f) at the top to a slightly lighter navy-grey near the table, a matte pale clay tabletop across the lower third with a soft spotlight pool in the center. Completely empty: nothing on the table. Matte white clay / plaster miniature look, soft diffuse studio light from the upper left, gentle shallow depth of field. Muted palette: deep navy (#05080f), pale low-saturation ice blue (#8fd3ff), greys and white clay; no orange, no yellow. No text, no lettering, no numbers, no signs, no logos, no flags, no people, no hands. Clearly a handmade scale model, not a photograph.",
+   "refs": [],
+   "facts": [
+    "F36"
+   ],
+   "cutout_cmd": null,
+   "review": "Nền trung tính; dùng cho sơ đồ cắt (s_ch04_06/07) và cảnh ghép đôi hai lỗi (s_ch04_13) với khung khác nhau.",
+   "scene_id": "s_ch04_06, s_ch04_07, s_ch04_13"
+  },
+  {
+   "id": "M46",
+   "origin": "ai",
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "kind": "sabaan",
+   "file": "media/images/M46_gas-generator-cutaway-clay.png",
+   "role": "subject",
+   "size": "1536x1024",
+   "year": 1965,
+   "prompt": "Simplified CUTAWAY clay model explaining how a 1960s liquid rocket engine turbopump is driven, standing on a small clay base. Fixed layout: UPPER LEFT (about 28% from the left, 30% from the top): a small cylindrical gas generator cut open lengthwise, with TWO small inlet ports on its top (the left one at about 25% from the left, 20% from the top is the oxidizer inlet port, shown as an open round opening); a short duct leads right into the CENTER (about 50%, 42%): a turbine wheel housing cut open, on one shaft with two pump housings; from the pumps two pipes lead to the RIGHT (about 75%, 60%): a larger main combustion chamber cut open with a bell nozzle pointing down. Clean diagrammatic shapes, no tiny details, no labels. Isolated object on a fully TRANSPARENT background (PNG alpha), entire object inside the frame with a clear margin, soft contact shadow only. Matte white clay / plaster miniature look, soft diffuse studio light from the upper left, gentle shallow depth of field. Muted palette: deep navy (#05080f), pale low-saturation ice blue (#8fd3ff), greys and white clay; no orange, no yellow. No text, no lettering, no numbers, no signs, no logos, no flags, no people, no hands. Clearly a handmade scale model, not a photograph.",
+   "refs": [],
+   "facts": [
+    "F36",
+    "F38"
+   ],
+   "cutout_cmd": ".venv/bin/python core/scripts/check_cutout.py ep E006 (prep_assets tự chạy; mép xấu: --soften, vẫn trượt thì tạo lại)",
+   "review": "Sơ đồ cắt GIẢN LƯỢC, không vẽ lại chi tiết riêng của động cơ Titan II (lời chỉ nói chức năng: máy sinh khí chạy bơm đẩy nhiên liệu vào buồng đốt). Người chạy máy đo vị trí cổng oxy hóa, máy sinh khí, bơm, buồng đốt trên PNG thật rồi chỉnh tọa độ items của s_ch04_06/07 và lớp M44. GPT soi: hướng dòng chảy đúng (máy sinh khí → tua-bin → bơm → buồng đốt), không giả ảnh thật.",
+   "scene_id": "s_ch04_06, s_ch04_07"
+  },
+  {
+   "id": "M47",
+   "origin": "ai",
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "kind": "sabaan",
+   "file": "media/images/M47_us-east-coast-relief-map-bg.png",
+   "role": "bg",
+   "size": "1536x1024",
+   "year": 1965,
+   "prompt": "Handmade clay relief map, landscape 3:2, of the eastern United States, geographically ACCURATE coastline following the reference map: map extent approximately 97.5°W to 60.5°W and 23.5°N to 43.3°N (equirectangular). Must show clearly the Chesapeake Bay, the Atlantic coast and the whole Florida peninsula with Cape Canaveral's cape; land as matte pale grey-white clay with subtle low relief, ocean as smooth deep navy (#05080f) clay with a faint ice-blue (#8fd3ff) shoreline glow. No borders, no cities, no roads, no markers, no grid. Soft light from the upper left. No text, no lettering, no numbers, no labels, no logos. Clearly a handmade model.",
+   "refs": [
+    "media/ref/us-east-coast-pd-map.png (người chạy máy tải bản đồ phạm vi công cộng, ví dụ USGS National Map / National Atlas 'United States' khung 97,5°W-60,5°W, 23,5°N-43,3°N, khai footage.yaml)"
+   ],
+   "facts": [
+    "F37",
+    "F11"
+   ],
+   "cutout_cmd": null,
+   "review": "Soi 'đúng địa lý': đường bờ Chesapeake, Florida, mũi Canaveral. Baltimore 39,29°N 76,61°W; Cape Kennedy 28,4°N 80,6°W. Theo khung prompt: Baltimore ở ~(56,3%, 20,0%) ảnh, Cape ở ~(45,6%, 75,0%); lớp đặt w 1,0 → (1081,156) và (876,860) px. Lệch thì sửa items s_ch04_09, không bóp méo bản đồ.",
+   "scene_id": "s_ch04_09"
+  },
+  {
+   "id": "M48",
+   "origin": "ai",
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "kind": "sabaan",
+   "file": "media/images/M48_factory-floor-1960s-bg.png",
+   "role": "bg",
+   "size": "1536x1024",
+   "year": 1965,
+   "prompt": "Background plate for a handmade miniature diorama, landscape 3:2: a generic 1960s aerospace factory floor in daytime, long hall with tall windows on one side, overhead fluorescent light bars, a long steel workbench running across the lower middle of the frame. Distant clay shapes of large cylindrical rocket-stage sections on cradles, very simplified and out of focus. Leave the CENTER of the workbench EMPTY. No company names, no logos, no flags. Matte white clay / plaster miniature look, soft diffuse studio light from the upper left, gentle shallow depth of field. Muted palette: deep navy (#05080f), pale low-saturation ice blue (#8fd3ff), greys and white clay; no orange, no yellow. No text, no lettering, no numbers, no signs, no logos, no flags, no people, no hands. Clearly a handmade scale model, not a photograph.",
+   "refs": [],
+   "facts": [
+    "F37"
+   ],
+   "cutout_cmd": null,
+   "review": "Xưởng CHUNG CHUNG (không giả nhà máy Martin cụ thể, không chữ Martin). Lời 'dort' trỏ về Baltimore đã nêu trên bản đồ.",
+   "scene_id": "s_ch04_10"
+  },
+  {
+   "id": "M49",
+   "origin": "ai",
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "kind": "sabaan",
+   "file": "media/images/M49_chart-paper-desk-bg.png",
+   "role": "bg",
+   "size": "1536x1024",
+   "year": 1966,
+   "prompt": "Background plate for a handmade miniature diorama, landscape 3:2, seen from above at a slight angle: a large blank sheet of pale clay 'graph paper' with a very faint ice-blue grid lying on a dark navy desk; a few blank paper sheets and a closed binder at the far edges. The central area of the sheet is EMPTY and evenly lit (a timeline will be drawn on it). Matte white clay / plaster miniature look, soft diffuse studio light from the upper left, gentle shallow depth of field. Muted palette: deep navy (#05080f), pale low-saturation ice blue (#8fd3ff), greys and white clay; no orange, no yellow. No text, no lettering, no numbers, no signs, no logos, no flags, no people, no hands. Clearly a handmade scale model, not a photograph.",
+   "refs": [],
+   "facts": [
+    "F39"
+   ],
+   "cutout_cmd": null,
+   "review": "Nền trung tính, giấy trắng không chữ để dòng thời gian Remotion đọc rõ (chữ xanh băng/trắng trên giấy sáng: người chạy máy kiểm tương phản; thiếu thì giảm sáng nền bằng unify).",
+   "scene_id": "s_ch04_17"
+  },
+  {
+   "id": "M50",
+   "origin": "ai",
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "kind": "sabaan",
+   "file": "media/images/M50_check-valve-clay.png",
+   "role": "subject",
+   "size": "1024x1024",
+   "year": 1965,
+   "prompt": "A single small generic 1960s in-line CHECK VALVE fitting: a short metal cylinder with hexagonal nut sections at both ends and a flow arrow embossed as a raised shape (no text), lying on its side. Matte white clay miniature. Three-quarter view from slightly above. Isolated object on a fully TRANSPARENT background (PNG alpha), entire object inside the frame with a clear margin, soft contact shadow only. Matte white clay / plaster miniature look, soft diffuse studio light from the upper left, gentle shallow depth of field. Muted palette: deep navy (#05080f), pale low-saturation ice blue (#8fd3ff), greys and white clay; no orange, no yellow. No text, no lettering, no numbers, no signs, no logos, no flags, no people, no hands. Clearly a handmade scale model, not a photograph.",
+   "refs": [],
+   "facts": [
+    "F37",
+    "F42"
+   ],
+   "cutout_cmd": ".venv/bin/python core/scripts/check_cutout.py ep E006 (prep_assets tự chạy; mép xấu: --soften, vẫn trượt thì tạo lại)",
+   "review": "Van một chiều CHUNG CHUNG (không có bản vẽ van thật của máy sinh khí); không chữ, không số. Đồng bộ ánh sáng với M53.",
+   "scene_id": "s_ch04_10, s_ch04_23"
+  },
+  {
+   "id": "M51",
+   "origin": "ai",
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "kind": "sabaan",
+   "named": true,
+   "file": "media/images/M51_engine-top-under-tank-bg.png",
+   "role": "bg",
+   "size": "1536x1024",
+   "year": 1965,
+   "prompt": "Background plate for a handmade miniature diorama, landscape 3:2: a cramped, dim view INTO the narrow gap between the TOP of a Titan II first-stage engine (pipes, turbopump, struts of the thrust frame) and the rounded BOTTOM DOME of the propellant tank directly above it. Follow the reference frames for the general arrangement of the thrust frame struts, engine tops and tank bottom. Slightly left of center near the top (about 40% from the left, 32% from the top) a small round valve fitting is just visible deep in the gap. Low, cramped, partly in shadow; a cool narrow light enters from the lower right. Leave the lower right quarter fairly open (a tool will be composited there). Matte white clay / plaster miniature look, soft diffuse studio light from the upper left, gentle shallow depth of field. Muted palette: deep navy (#05080f), pale low-saturation ice blue (#8fd3ff), greys and white clay; no orange, no yellow. No text, no lettering, no numbers, no signs, no logos, no flags, no people, no hands. Clearly a handmade scale model, not a photograph.",
+   "refs": [
+    "media/ref/F02_2022.5_titan2-engine-top-tank.jpg (người chạy máy trích: ffmpeg -ss 2022.5 -i media/raw/F02-HD-049-Mercury-Gemini-Apollo-Resource-Reel-1-Silent.mp4 -frames:v 1 media/ref/F02_2022.5_titan2-engine-top-tank.jpg)",
+    "media/ref/F02_2004.0_titan2-engines-below.jpg (người chạy máy trích: ffmpeg -ss 2004.0 -i media/raw/F02-HD-049-Mercury-Gemini-Apollo-Resource-Reel-1-Silent.mp4 -frames:v 1 media/ref/F02_2004.0_titan2-engines-below.jpg)"
+   ],
+   "facts": [
+    "F37"
+   ],
+   "cutout_cmd": null,
+   "review": "Có tên (đỉnh động cơ Titan II dưới thùng): soi 'đúng chi tiết' so ref (khung giàn lực, đỉnh động cơ, đáy thùng cong); không người, không tay. Sai thì làm lại.",
+   "scene_id": "s_ch04_12"
+  },
+  {
+   "id": "M52",
+   "origin": "ai",
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "kind": "sabaan",
+   "file": "media/images/M52_inspection-mirror-flashlight-clay.png",
+   "role": "subject",
+   "size": "1024x1024",
+   "year": 1965,
+   "prompt": "A small round mechanic's INSPECTION MIRROR on a long thin telescopic handle, angled upward to the upper left, and next to it a simple 1960s metal flashlight lying diagonally, its beam not drawn. Mirror head at about 30% from the left and 30% from the top of the image. Matte white clay miniature, the mirror face a slightly glossy pale ice-blue disc. No hands, no people. Isolated object on a fully TRANSPARENT background (PNG alpha), entire object inside the frame with a clear margin, soft contact shadow only. Matte white clay / plaster miniature look, soft diffuse studio light from the upper left, gentle shallow depth of field. Muted palette: deep navy (#05080f), pale low-saturation ice blue (#8fd3ff), greys and white clay; no orange, no yellow. No text, no lettering, no numbers, no signs, no logos, no flags, no people, no hands. Clearly a handmade scale model, not a photograph.",
+   "refs": [],
+   "facts": [
+    "F37"
+   ],
+   "cutout_cmd": ".venv/bin/python core/scripts/check_cutout.py ep E006 (prep_assets tự chạy; mép xấu: --soften, vẫn trượt thì tạo lại)",
+   "review": "Dụng cụ CHUNG CHUNG theo F37 (gương soi, làm bằng tay); không tay người. Vị trí mặt gương ~(30%, 30%) ảnh để khớp vòng nét đứt s_ch04_12.",
+   "scene_id": "s_ch04_12"
+  },
+  {
+   "id": "M53",
+   "origin": "ai",
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "kind": "sabaan",
+   "file": "media/images/M53_gas-generator-exterior-clay.png",
+   "role": "subject",
+   "size": "1024x1024",
+   "year": 1965,
+   "prompt": "A generic 1960s rocket-engine GAS GENERATOR unit standing upright on a bench: a compact cylindrical combustion body with a domed injector head on top, short flanged pipes and a single open round INLET PORT on the very top center of the head (at about 50% from the left, 12% from the top of the image), one side port where a valve would attach, and an exhaust duct at the bottom. Matte white clay miniature, three-quarter view. Isolated object on a fully TRANSPARENT background (PNG alpha), entire object inside the frame with a clear margin, soft contact shadow only. Matte white clay / plaster miniature look, soft diffuse studio light from the upper left, gentle shallow depth of field. Muted palette: deep navy (#05080f), pale low-saturation ice blue (#8fd3ff), greys and white clay; no orange, no yellow. No text, no lettering, no numbers, no signs, no logos, no flags, no people, no hands. Clearly a handmade scale model, not a photograph.",
+   "refs": [],
+   "facts": [
+    "F37",
+    "F42"
+   ],
+   "cutout_cmd": ".venv/bin/python core/scripts/check_cutout.py ep E006 (prep_assets tự chạy; mép xấu: --soften, vẫn trượt thì tạo lại)",
+   "review": "Máy sinh khí CHUNG CHUNG (không bản vẽ thật); cổng nạp trên đỉnh ở ~(50%, 12%) để nắp M44 / van M50 đặt khớp. Không chữ.",
+   "scene_id": "s_ch04_10, s_ch04_23"
+  },
+  {
+   "id": "M03",
+   "origin": "ai",
+   "reuse": true,
+   "file": "media/images/M03_tail-plug-clay.png",
+   "role": "subject",
+   "facts": [
+    "F19"
+   ],
+   "note": "Dùng lại asset của ch00 (phích cắm đuôi), không tạo mới.",
+   "scene_id": "s_ch04_13, s_ch04_17"
+  }
+ ],
+ "footage_needed": [
+  {
+   "id": "D01",
+   "kind": "doc",
+   "year": 1969,
+   "license": "Public Domain (NASA, US Government work)",
+   "src": "NASA SP-4002 'Project Gemini Technology and Operations: A Chronology', Part III(A), mục 12/12/1965 (https://www.nasa.gov/wp-content/uploads/2024/09/sp-4002.pdf; bản HTML https://www.nasa.gov/history/SP-4002/p3a.htm)",
+   "what": "Render trang PDF có đoạn 'protective dust cap ... gas generator oxidizer injector inlet port' và 'would have caused shutdown about 1 second later' ra PNG ≥ 2400 px, khai footage.yaml (doc: true, archival: true). Không có PDF quét thì KHÔNG dựng trang giả từ HTML: dùng phương án dự phòng.",
+   "facts": [
+    "F36",
+    "F39"
+   ],
+   "scene_id": "s_ch04_16"
+  },
+  {
+   "id": "D02",
+   "kind": "doc",
+   "year": 1966,
+   "license": "Public Domain (NASA, US Government work)",
+   "src": "NASA SP-121 'Gemini Midprogram Conference', 23-25/02/1966 (https://ntrs.nasa.gov/citations/19660020336)",
+   "what": "Render trang có câu 'the automatic-shutdown capability was used successfully to prevent lift-off' ra PNG ≥ 2400 px, khai footage.yaml.",
+   "facts": [
+    "F39"
+   ],
+   "scene_id": "s_ch04_18"
+  }
+ ],
+ "_checks": {
+  "open": "s_ch04_01 clip thật F02@2012.2 ~6,9 s (≥ 3,5 s cho tên chương), không chữ trên cảnh mở chương.",
+  "illus_blocks": "4 khối + 1 khối lẻ, mỗi khối ≤ 30 s: (1) ch04_2-ch04_3 13,5-30,9 ≈ 17,4 s; (2) ch04_4 'Dieses' → hết ch04_4 33,4-50,8 ≈ 17,4 s; (3) ch04_5 'Die' → hết ch04_5 53,3-70,0 ≈ 16,7 s; (4) ch04_6 'Gearbeitet' + PAUSE + ch04_7 74,9-88,8 ≈ 13,9 s; (5) ch04_9 dòng thời gian 109,9-120,5 ≈ 10,6 s (dự phòng không có D01/D02: 24,8 s); (6) ch04_11 'Der' ≈ 5,4 s. Xen bằng tư liệu thật: s_ch04_05 (F02@2019.0), s_ch04_08 (F02@2024.9), s_ch04_11 (F02@2000.7), ảnh I18/I26, trang D01/D02.",
+  "real_ratio_est": "Minh họa ≈ 81 s / ~164 s ≈ 50%; tư liệu thật (clip + ảnh/trang có chuyển động) ≈ 50% (≈ 45% nếu dự phòng không có D01/D02). Chương minh họa nặng nhất theo y_do; đoạn 6 phút 6:00-12:00 (ch04 chiếm ~2:51) có nguy cơ dưới sàn 70% nếu ch02-ch03 không bù: người chạy máy chạy plan_lint sau khi ghép đủ chương và báo MrBeast nếu cần floor_override.",
+  "catalog_no_aba": "F02 dùng 7 cảnh danh mục khác nhau, mỗi cảnh 1 lần: @2012.2, @2006.4 (ch04_1), @2019.0 (ch04_4), @2024.9 (ch04_5), @2000.7 (ch04_6), @2127.7 (ch04_11, 35:27,8-35:32, không trùng ch02_5 35:20-35:27), @2223.6 (ch04_12). Không A-B-A.",
+  "pace": "Không cảnh < 2 s (ngắn nhất ~2,5 s: s_ch04_05, s_ch04_08). Clip ≤ 12 s, ảnh tĩnh ≤ 10 s (dài nhất I18 ~8,3 s).",
+  "text_layers": "3 thẻ thông tin (time ~13,9 s ở s_ch04_03; craft ~143,1 s 'GLV-6 · Startrampe 19'; craft ~159,0 s 'Gemini 7 · seit 4. Dezember 1965 im Orbit'), 0 chú thích → ≤ 2 trong mọi khung 60 s. Không thẻ ở 0-3,5 s đầu chương. Mọi tên/số trên thẻ có trong facts (F11, F15, F18, F35). Cảnh có thẻ không có caption.",
+  "illus_labels": "Khối 1: TRIEBWERK 2, STAUBSCHUTZKAPPE; khối 2: GASGENERATOR, BRENNKAMMER, OXIDATOR, SCHUB; khối 3: CAPE KENNEDY, BALTIMORE, MARTIN, RÜCKSCHLAGVENTIL; khối 4: RAMPE 19, BALTIMORE; khối 5: STECKER, KAPPE, ZÜNDUNG, FREIGABE → mỗi khối ≤ 4 nhãn, ≤ 8 chữ. Số trên hình: 2 (F38), 19 (F15); không số giây (1,2 / 3,2 không ghi).",
+  "x_falsch": "Không dùng X/FALSCH ở ch04 (để dành cú lật khác).",
+  "sfx_density": "8 SFX / ~2:44 ≈ 2,9/phút (trong 1,5-3).",
+  "music": "2 bài: event-horizon (0 → hết ch04_6, lặng ở PAUSE), aether (ch04_7 → ch05, câm quanh 'Ganz so einfach ist es nicht').",
+  "assets": "13 asset 9router mới (M41-M53), 2 vật có tên (M42 động cơ, M51 đỉnh động cơ dưới thùng) có ref khung F02 + soi đúng chi tiết; M03 dùng lại từ ch00; không mặt người, không tay.",
+  "stills_reuse": "Ảnh ch04: I18, I26, I28, I31, I25, I06 (mỗi ảnh 1 lần trong chương). Không dùng lại ảnh của ch00."
+ }
+}

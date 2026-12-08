@@ -1,0 +1,462 @@
+{
+ "chapter": "ch04",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch04_1.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch04_1.s1",
+   "at": "ch04_1",
+   "seg": "ch04_1",
+   "text": "Auf dem Papier sieht man, wie beide Triebwerke nach der Zündung Druck aufbauen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F02@2000.7",
+     "src": "F02",
+     "start": 2006.0,
+     "end": 2006.44,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F02@2006.4",
+     "src": "F02",
+     "start": 2006.44,
+     "end": 2012.2,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F02@2012.2",
+     "src": "F02",
+     "start": 2012.2,
+     "end": 2019.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_01.jpg",
+   "id": "ch04_1.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch04_1.s2",
+   "at": "ch04_1:Doch",
+   "seg": "ch04_1",
+   "text": "Doch bei einem fällt der Schub wieder ab. Und zwar bevor das System den Befehl zum Abschalten gibt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F02@2000.7",
+     "src": "F02",
+     "start": 2006.0,
+     "end": 2006.44,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F02@2006.4",
+     "src": "F02",
+     "start": 2006.44,
+     "end": 2012.2,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F02@2012.2",
+     "src": "F02",
+     "start": 2012.2,
+     "end": 2019.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch04_1.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch04_1.s3",
+   "at": "ch04_1:Irgendetwas",
+   "seg": "ch04_1",
+   "text": "Irgendetwas stimmt mit Triebwerk Nummer zwei nicht.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F02@2006.4",
+     "src": "F02",
+     "start": 2006.44,
+     "end": 2012.2,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F02@2012.2",
+     "src": "F02",
+     "start": 2012.2,
+     "end": 2019.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F02@2019.0",
+     "src": "F02",
+     "start": 2019.0,
+     "end": 2024.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch04_8.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch04_8.s1",
+   "at": "ch04_8",
+   "seg": "ch04_8",
+   "text": "Stafford ist sich später sicher, was das bedeutet. „Wir hatten an diesem Morgen einen doppelten Fehler“, sagt er 1997.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I07",
+     "src": "I07",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I18",
+     "src": "I18",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch04_8.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch04_8.s2",
+   "at": "ch04_8:Der",
+   "seg": "ch04_8",
+   "text": "Der Stecker sei einfach herausgefallen. „Und das hat uns wirklich das Leben gerettet.“",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I07",
+     "src": "I07",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I18",
+     "src": "I18",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch04_10.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch04_10.s1",
+   "at": "ch04_10",
+   "seg": "ch04_10",
+   "text": "Der Stecker hat die beiden also nicht allein vor einem Fehlstart bewahrt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I01",
+     "src": "I01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I15",
+     "src": "I15",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "C",
+     "sid": "I22",
+     "src": "I22",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch04_10.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch04_10.s2",
+   "at": "ch04_10:Vor#2",
+   "seg": "ch04_10",
+   "text": "Vor allem hat er die Uhr im Cockpit anlaufen lassen. Für diese Uhr hat er aus einer stehenden Rakete eine fliegende gemacht.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I01",
+     "src": "I01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I15",
+     "src": "I15",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "C",
+     "sid": "I22",
+     "src": "I22",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch04_10.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch04_10.s3",
+   "at": "ch04_10:Und",
+   "seg": "ch04_10",
+   "text": "Und damit genau die Lage geschaffen, in der Schirra hätte ziehen müssen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I01",
+     "src": "I01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I15",
+     "src": "I15",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "C",
+     "sid": "I22",
+     "src": "I22",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch04_11.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch04_11.s1",
+   "at": "ch04_11",
+   "seg": "ch04_11",
+   "text": "Ab jetzt bekommen die Gemini-Raketen einen festeren Stecker, gesichert mit einem Draht.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@694.0",
+     "src": "F01",
+     "start": 694.0,
+     "end": 699.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F02@2112.9",
+     "src": "F02",
+     "start": 2120.0,
+     "end": 2120.37,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F02@2120.4",
+     "src": "F02",
+     "start": 2120.37,
+     "end": 2122.9,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch04_11.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch04_11.s2",
+   "at": "ch04_11:Der",
+   "seg": "ch04_11",
+   "text": "Der Gasgenerator wird noch am 13. Dezember gereinigt und wieder eingebaut, unbeschädigt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F02@2112.9",
+     "src": "F02",
+     "start": 2120.0,
+     "end": 2120.37,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F02@2120.4",
+     "src": "F02",
+     "start": 2120.37,
+     "end": 2122.9,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F02@2122.9",
+     "src": "F02",
+     "start": 2122.9,
+     "end": 2127.74,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch04_11.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch04_11.s3",
+   "at": "ch04_11:Statt",
+   "seg": "ch04_11",
+   "text": "Statt 96 Stunden plant das Team bis zum nächsten Start nur noch 72.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F02@2120.4",
+     "src": "F02",
+     "start": 2120.37,
+     "end": 2122.9,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F02@2122.9",
+     "src": "F02",
+     "start": 2122.9,
+     "end": 2127.74,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F02@2127.7",
+     "src": "F02",
+     "start": 2127.74,
+     "end": 2132.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch04_12.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch04_12.s1",
+   "at": "ch04_12",
+   "seg": "ch04_12",
+   "text": "Gemini 7 kreist noch. Der nächste Versuch: in knapp drei Tagen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F02@2209.8",
+     "src": "F02",
+     "start": 2216.0,
+     "end": 2216.69,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F02@2216.7",
+     "src": "F02",
+     "start": 2216.69,
+     "end": 2223.55,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F02@2223.6",
+     "src": "F02",
+     "start": 2223.55,
+     "end": 2230.0,
+     "still": null
+    }
+   ]
+  }
+ ],
+ "tokens": 13200,
+ "frames": {
+  "file": 47,
+  "cache": 12
+ }
+}

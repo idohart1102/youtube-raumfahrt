@@ -1,0 +1,56 @@
+PA1-schirra-titan.jpg:
+  nguon: 'thumb_layers.py render PA1-schirra-titan.json (lượt 3): nền AI 9router cx/gpt-image-2.6-sunburst (ref I01, làm mờ
+    11 px) + Schirra I07 NASA S65-61916 tách nền Vision, cắt bán thân, nâng sáng mặt, mép trái mờ dần + hình mờ I15 NASA (PD);
+    chữ GEMINI 6 / ZIEHT / ER? 162 px'
+  trinh: PA1 (biến thể B), chép sang goi-dang/thumb/
+PA1-schirra-titan-vidiq100.jpg:
+  nguon: bản lượt 2 của PA1-schirra-titan.json (Schirra I07 nguyên người, chữ GEMINI 6 / ZIEHEN / ODER NICHT?), vidIQ 100
+  rejected: 'Carbon qc-thumbnail_v1 lỗi nặng #1: Schirra lơ lửng, trông cụt chân, chủ thể chỉ ~15-20% khung, mặt tối; dòng
+    ODER NICHT? cao thực ~95 px < 110; thay bằng bản lượt 3 (bán thân chạm đáy)'
+PA2-titan-12sek.jpg:
+  nguon: 'thumb_layers.py render PA2-titan-12sek.json: nền AI 9router cx/gpt-image-2.6-sunburst (ref I01) + Titan II/tháp
+    I01 NASA S65-59967 tách nền Vision + hình mờ I01 (PD); bản trình cũ PA2-titan-12sek-vidiq97.jpg'
+  rejected: 'Carbon qc-thumbnail_v1 lỗi nặng #2-#4: bệ phóng lơ lửng giữa khói; thực chất bố cục A (trùng E005) đội lốt C;
+    chữ ''1,2 SEKUNDEN STARTABBRUCH'' gán 1,2 s với tắt máy, trái facts.md F19-F20; 3/4 dòng cao thực < 110 px. Thay bằng
+    PA2-orbit-jagt.jpg'
+  deleted: '2026-12-08'
+PA2-orbit-jagt.jpg:
+  nguon: 'thumb_layers.py render PA2-orbit-jagt.json: nền AI 9router cx/gpt-image-2.6-sunburst (PA2-bg-earth-limb.png tái
+    dùng, ref I02, I04, I30) + sơ đồ quỹ đạo dựng bằng code (layers/PA2-orbit-diagram.png) + Gemini 7 I03 NASA tách nền Vision
+    (PA2-gemini7-I03-v2.png) + hình mờ I27 NASA (PD); chữ GEMINI 6 / JAGT / GEMINI 7 162 px'
+  trinh: PA2 (biến thể C), chép sang goi-dang/thumb/
+PA2-gemini7-30cm.jpg:
+  nguon: 'thumb_layers.py render PA2-gemini7-30cm.json: nền AI 9router cx/gpt-image-2.6-sunburst (ref I02, I04, I30) + Gemini
+    7 I03 NASA tách nền + hình mờ I27 NASA (PD)'
+  rejected: 'trượt bước 5 dòng 13: ''30 CM'' là con số móc nhưng không có trong 60 giây đầu kịch bản (điều phối chốt giữ kịch
+    bản 2026-12-08); thay bằng PA2-titan-12sek'
+  deleted: '2026-12-08'
+layers/PA1-schirra-I22.png:
+  nguon: I22 NASA S65-61912 cắt elip (thumb_layers.py cutout --mode ellipse)
+  rejected: lộ viền bầu dục trắng đen, tay người khác bị cụt; thay bằng PA1-schirra-I07.png
+layers/PA1-bg-titan-lc19.png:
+  nguon: 9router cx/gpt-image-2.6-sunburst, prompt trong PA1-schirra-titan.json (ref I01)
+  ghi_chu: bản gốc của PA1-bg-titan-lc19-dof.png (đang dùng), giữ làm nguồn
+layers/PA2-gemini7-I03.png:
+  nguon: I03 NASA cắt dark-bg + elip
+  rejected: vòng đen mảnh mép dưới tàu; thay bằng PA2-gemini7-I03-v2.png (sau đó cả PA2 Gemini 7 bị loại)
+layers/PA2-gemini7-I03-v2.png:
+  nguon: I03 NASA tách nền Vision
+  ghi_chu: dùng lại cho PA2-orbit-jagt (lượt 3)
+layers/PA2-bg-earth-limb.png:
+  nguon: 9router cx/gpt-image-2.6-sunburst, prompt trong PA2-gemini7-30cm.json (ref I02, I04, I30)
+  ghi_chu: dùng lại cho PA2-orbit-jagt (lượt 3)
+layers/PA2-titan-I01.png:
+  nguon: I01 NASA S65-59967 tách nền Vision (tên lửa + tháp)
+  rejected: PA2-titan-12sek bị loại (Carbon qc-thumbnail_v1)
+layers/PA2-bg-lc19-sky-smoke.png:
+  nguon: 9router cx/gpt-image-2.6-sunburst, prompt trong PA2-titan-12sek.json (ref I01), sha 7c87023d6204c301
+  rejected: PA2-titan-12sek bị loại (Carbon qc-thumbnail_v1)
+layers/PA1-schirra-I07.png:
+  nguon: I07 NASA S65-61916 tách nền Vision (nguyên người)
+  ghi_chu: nguồn của PA1-schirra-I07-halb.png / -halb-fade.png (đang dùng)
+layers/PA1-schirra-I07-halb.png:
+  nguon: 50% trên của PA1-schirra-I07.png + nâng sáng mặt
+  ghi_chu: nguồn của PA1-schirra-I07-halb-fade.png (đang dùng)
+layers/PA2-orbit-diagram.png:
+  nguon: dựng bằng code PIL (vòng quỹ đạo 6A/7 + đường đuổi), đồng tâm chân trời nền PA2-bg-earth-limb

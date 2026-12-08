@@ -1,0 +1,697 @@
+{
+ "chapter": "ch03",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch03_1.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch03_1.s1",
+   "at": "ch03_1",
+   "seg": "ch03_1",
+   "text": "Neun Uhr vierundfünfzig. Die beiden Triebwerke der ersten Stufe zünden.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I01",
+     "src": "I01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_01.jpg",
+   "id": "ch03_1.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch03_1.s2",
+   "at": "ch03_1:In",
+   "seg": "ch03_1",
+   "text": "In den Brennkammern baut sich Druck auf. Eins Komma zwei Sekunden später fällt der Stecker am Heck heraus.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I01",
+     "src": "I01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_01.jpg",
+   "id": "ch03_1.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch03_1.s3",
+   "at": "ch03_1:Für",
+   "seg": "ch03_1",
+   "text": "Für die Elektronik an Bord heißt das: Wir sind in der Luft. Die Uhr im Cockpit springt an.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I01",
+     "src": "I01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch03_2.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch03_2.s1",
+   "at": "ch03_2",
+   "seg": "ch03_2",
+   "text": "Doch die Rakete steht. Ein Überwachungssystem bemerkt, dass etwas nicht stimmt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I01",
+     "src": "I01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch03_2.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch03_2.s2",
+   "at": "ch03_2:Sekundenbruchteile",
+   "seg": "ch03_2",
+   "text": "Sekundenbruchteile später schaltet es die Triebwerke ab. Es wird still auf Rampe 19.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I01",
+     "src": "I01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch03_3.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch03_3.s1",
+   "at": "ch03_3",
+   "seg": "ch03_3",
+   "text": "Im Funk ist Schirras Stimme zu hören, ohne jede Aufregung. „Der Treibstoffdruck sinkt.“",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I31",
+     "src": "I31",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch03_5.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch03_5.s1",
+   "at": "ch03_5",
+   "seg": "ch03_5",
+   "text": "Oben in der Kapsel haben Schirra und Stafford auch keine gespürt. Stafford sagt später, sie hätten es im Hosenboden gemerkt: Wir sind nicht abgehoben. Nur, die Uhr läuft.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I15",
+     "src": "I15",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I18",
+     "src": "I18",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch03_5.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch03_5.s2",
+   "at": "ch03_5:Und#2",
+   "seg": "ch03_5",
+   "text": "Und nach den Regeln muss Schirra dann ziehen. Denn eine Rakete, die auch nur ein paar Zentimeter hoch ist und dann ihre Triebwerke verliert, fällt zurück auf die Rampe.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I15",
+     "src": "I15",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I18",
+     "src": "I18",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch03_5.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch03_5.s3",
+   "at": "ch03_5:Mit",
+   "seg": "ch03_5",
+   "text": "Mit hundertsechsunddreißig Tonnen Treibstoff.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I15",
+     "src": "I15",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I18",
+     "src": "I18",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch03_6.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch03_6.s1",
+   "at": "ch03_6",
+   "seg": "ch03_6",
+   "text": "„Wenn wir wirklich abgehoben hätten und zurück auf die Rampe gesackt wären, dann hätte es keine Wahl gegeben“, sagt Schirra später.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I14",
+     "src": "I14",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I22",
+     "src": "I22",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch03_6.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch03_6.s2",
+   "at": "ch03_6:Dann#2",
+   "seg": "ch03_6",
+   "text": "„Dann heißt es: Tod oder Schleudersitz.“",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I14",
+     "src": "I14",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I22",
+     "src": "I22",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch03_7.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch03_7.s1",
+   "at": "ch03_7",
+   "seg": "ch03_7",
+   "text": "Was also hätte ein Zug am Ring bedeutet?",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I14",
+     "src": "I14",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch03_8.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch03_8.s1",
+   "at": "ch03_8",
+   "seg": "ch03_8",
+   "text": "Erstens für die beiden Männer. Um weit genug von der Rakete wegzukommen, braucht ein Schleudersitz mehr als das Zwanzigfache der Erdbeschleunigung.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I15",
+     "src": "I15",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I18",
+     "src": "I18",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch03_8.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch03_8.s2",
+   "at": "ch03_8:Selbst",
+   "seg": "ch03_8",
+   "text": "Selbst ein gut vorbereiteter Astronaut kann sich dabei schwer verletzen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I15",
+     "src": "I15",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I18",
+     "src": "I18",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch03_8.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch03_8.s3",
+   "at": "ch03_8:Stafford",
+   "seg": "ch03_8",
+   "text": "Stafford rechnet für sich bestenfalls mit Rückenschmerzen über Monate.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I15",
+     "src": "I15",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I18",
+     "src": "I18",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch03_10.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_10.s1",
+   "at": "ch03_10",
+   "seg": "ch03_10",
+   "text": "Drittens die Mission. Nach dem Ausstieg per Schleudersitz wäre die Kapsel unbrauchbar gewesen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@803.5",
+     "src": "F01",
+     "start": 810.0,
+     "end": 810.76,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@810.8",
+     "src": "F01",
+     "start": 810.76,
+     "end": 818.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F01@818.0",
+     "src": "F01",
+     "start": 818.0,
+     "end": 820.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_09.jpg",
+   "id": "ch03_10.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_10.s2",
+   "at": "ch03_10:Gemini",
+   "seg": "ch03_10",
+   "text": "Gemini 7 aber hat an diesem Sonntag nur noch sechs Tage im Orbit. Mit einer unbrauchbaren Kapsel wäre in dieser Zeit wohl kein Start mehr möglich gewesen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@803.5",
+     "src": "F01",
+     "start": 810.0,
+     "end": 810.76,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@810.8",
+     "src": "F01",
+     "start": 810.76,
+     "end": 818.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I04",
+     "src": "I04",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_10.jpg",
+   "id": "ch03_10.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_10.s3",
+   "at": "ch03_10:Ein#2",
+   "seg": "ch03_10",
+   "text": "Ein Zug am Ring, und das erste Treffen im All hätte wohl nicht stattgefunden.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@818.0",
+     "src": "F01",
+     "start": 818.0,
+     "end": 820.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "I01",
+     "src": "I01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "C",
+     "sid": "I04",
+     "src": "I04",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_11.jpg",
+   "id": "ch03_11.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch03_11.s1",
+   "at": "ch03_11",
+   "seg": "ch03_11",
+   "text": "Schirra zieht nicht. Anfang 1966 wird eine NASA-Konferenz festhalten: Die Crew hat richtig erkannt, dass ein Notausstieg nicht nötig war.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I01",
+     "src": "I01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_12.jpg",
+   "id": "ch03_12.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch03_12.s1",
+   "at": "ch03_12",
+   "seg": "ch03_12",
+   "text": "Als sich der Rauch verzogen hat, kehren Guenter Wendt und sein Team zur Kapsel zurück.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I16",
+     "src": "I16",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_12.jpg",
+   "id": "ch03_12.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch03_12.s2",
+   "at": "ch03_12:Sie",
+   "seg": "ch03_12",
+   "text": "Sie warten, bis die Crew die Zündladungen der Sitze gesichert hat. Dann öffnet Wendt die Luken, die er am Morgen geschlossen hat, und hilft den beiden heraus.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I16",
+     "src": "I16",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_12.jpg",
+   "id": "ch03_12.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch03_12.s3",
+   "at": "ch03_12:Um",
+   "seg": "ch03_12",
+   "text": "Um elf Uhr dreiunddreißig, gut anderthalb Stunden nach dem Abschalten, steigen Schirra und Stafford aus.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I16",
+     "src": "I16",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_13.jpg",
+   "id": "ch03_13.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch03_13.s1",
+   "at": "ch03_13",
+   "seg": "ch03_13",
+   "text": "Vor der Presse heißt es: Ein Stecker hat sich zu früh gelöst.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I01",
+     "src": "I01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_13.jpg",
+   "id": "ch03_13.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch03_13.s2",
+   "at": "ch03_13:In",
+   "seg": "ch03_13",
+   "text": "In vier Tagen soll der nächste Versuch kommen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I01",
+     "src": "I01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_14.jpg",
+   "id": "ch03_14.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch03_14.s1",
+   "at": "ch03_14",
+   "seg": "ch03_14",
+   "text": "Nur ein Stecker. Das glauben zunächst alle. Bis jemand die Kurven der Schubmessung genauer ansieht.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I01",
+     "src": "I01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  }
+ ],
+ "tokens": 14840,
+ "frames": {
+  "file": 21,
+  "cache": 14
+ }
+}

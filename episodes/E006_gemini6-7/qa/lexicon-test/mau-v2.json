@@ -1,0 +1,101 @@
+[
+ {
+  "n": 1,
+  "term": "Gemini 6",
+  "sentence": "Ganz oben, in Gemini 6: Wally Schirra und Tom Stafford.",
+  "sent_to_tts": "Ganz oben, in Dschemini 6: Wally Schirra und Tom Stafford.",
+  "lexicon": null,
+  "start": 0.0,
+  "end": 4.7
+ },
+ {
+  "n": 2,
+  "term": "Gemini",
+  "sentence": "Ganz oben, in Gemini 6: Wally Schirra und Tom Stafford.",
+  "sent_to_tts": "Ganz oben, in Dschemini 6: Wally Schirra und Tom Stafford.",
+  "lexicon": "Dschemini",
+  "start": 5.9,
+  "end": 10.6
+ },
+ {
+  "n": 3,
+  "term": "Gemini (chữ gốc)",
+  "sentence": "Ganz oben, in Gemini 6: Wally Schirra und Tom Stafford.",
+  "sent_to_tts": "Ganz oben, in Gemini 6: Wally Schirra und Tom Stafford.",
+  "lexicon": null,
+  "start": 11.8,
+  "end": 16.7
+ },
+ {
+  "n": 4,
+  "term": "Guenter Wendt",
+  "sentence": "Guenter Wendt, 42 Jahre alt, seit 1949 in den USA.",
+  "sent_to_tts": "Günter Wendt, 42 Jahre alt, seit 1949 in den U-S-A.",
+  "lexicon": null,
+  "start": 17.9,
+  "end": 24.2
+ },
+ {
+  "n": 5,
+  "term": "Gemini 6A",
+  "sentence": "Aus Gemini 6 wird Gemini 6A.",
+  "sent_to_tts": "Aus Dschemini 6 wird Dschemini 6A.",
+  "lexicon": null,
+  "start": 25.4,
+  "end": 28.5
+ },
+ {
+  "n": 6,
+  "term": "Frank Borman",
+  "sentence": "Frank Borman, 37, Kommandant.",
+  "sent_to_tts": "Frank Bormen, 37, Kommandant.",
+  "lexicon": "Fränk Bormen",
+  "start": 29.7,
+  "end": 33.6
+ },
+ {
+  "n": 7,
+  "term": "Frank Borman (chữ gốc)",
+  "sentence": "Frank Borman, 37, Kommandant.",
+  "sent_to_tts": "Frank Bormen, 37, Kommandant.",
+  "lexicon": null,
+  "start": 34.8,
+  "end": 38.7
+ },
+ {
+  "n": 8,
+  "term": "Al Bean",
+  "sentence": "Im Kontrollraum am Cape sitzt Al Bean, selbst Astronaut, vor einem Bildschirm.",
+  "sent_to_tts": "Im Kontrollraum am Cape sitzt Äl Bien, selbst Astronaut, vor einem Bildschirm.",
+  "lexicon": "Äl Bien",
+  "start": 39.9,
+  "end": 45.6
+ },
+ {
+  "n": 9,
+  "term": "Al Bean (chữ gốc)",
+  "sentence": "Im Kontrollraum am Cape sitzt Al Bean, selbst Astronaut, vor einem Bildschirm.",
+  "sent_to_tts": "Im Kontrollraum am Cape sitzt Al Bean, selbst Astronaut, vor einem Bildschirm.",
+  "lexicon": null,
+  "start": 46.8,
+  "end": 52.4
+ },
+ {
+  "n": 10,
+  "term": "China Lake",
+  "sentence": "Es gab Versuche in China Lake.",
+  "sent_to_tts": "Es gab Versuche in Tschaina Lake.",
+  "lexicon": "Tschaina Lake",
+  "start": 53.6,
+  "end": 56.2
+ },
+ {
+  "n": 11,
+  "term": "China Lake (chữ gốc)",
+  "sentence": "Es gab Versuche in China Lake.",
+  "sent_to_tts": "Es gab Versuche in China Lake.",
+  "lexicon": null,
+  "start": 57.4,
+  "end": 59.7
+ }
+]

@@ -1,0 +1,100 @@
+{
+ "spec": "PA2-titan-12sek.json",
+ "episode": "E006",
+ "ts": "2026-12-08T16:37:59",
+ "errors": [],
+ "warnings": [],
+ "out": "PA2-titan-12sek.jpg",
+ "sha": "aec48f5cff8780c4",
+ "metrics": {
+  "text": [
+   {
+    "text": "GEMINI 6",
+    "contrast_p95": 13.98,
+    "bg_std": 0.032,
+    "bg_mean": 0.069
+   },
+   {
+    "text": "1,2",
+    "contrast_p95": 9.74,
+    "bg_std": 0.033,
+    "bg_mean": 0.08
+   },
+   {
+    "text": "SEKUNDEN",
+    "contrast_p95": 12.78,
+    "bg_std": 0.036,
+    "bg_mean": 0.097
+   },
+   {
+    "text": "STARTABBRUCH",
+    "contrast_p95": 4.75,
+    "bg_std": 0.042,
+    "bg_mean": 0.088
+   }
+  ],
+  "seam_jump": 0.026
+ },
+ "ok": true,
+ "layers": [
+  {
+   "id": "bg",
+   "role": "bg",
+   "file": "layers/PA2-bg-lc19-sky-smoke.png",
+   "origin": "ai",
+   "model": "cx/gpt-image-2.6-sunburst",
+   "prompt": "Photorealistic 1965 color film photograph look, wide 16:9 landscape, Cape Kennedy, Florida, clear December morning around 10 a.m. Deep blue sky darkening strongly toward the left edge. A large billowing reddish-brown / orange-brown nitrogen tetroxide cloud rises from ground level on the right half of the frame (centered about 70% from the left), drifting sideways along the flat sandy scrub terrain, exactly like the smoke cloud in the attached NASA photo S65-59967, but WITHOUT the rocket and WITHOUT any launch tower in this image: the right-center area just behind where a rocket would stand is filled with the brown smoke cloud; low horizon with a thin strip of distant low 1960s pad buildings far away. No flames, no fire, no explosion. Left 40% of the frame: dark, smooth blue-black sky with no detail (space for text). Moody low-key grade. No rocket, no tower, no people, no text, no logos, no letters, no modern structures.",
+   "refs": [
+    "../../media/raw/I01-Gemini-6-Titan-II-shutdown-on-LC-19-12-Dec-1965.jpg"
+   ],
+   "depicts": "event",
+   "facts": [
+    "F18",
+    "F19",
+    "F20",
+    "F31"
+   ],
+   "people": "none",
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "runner": "gemini-4-neon-medium",
+   "sha": "7c87023d6204c301"
+  },
+  {
+   "id": "ghost",
+   "role": "ghost",
+   "file": "../../media/raw/I01-Gemini-6-Titan-II-shutdown-on-LC-19-12-Dec-1965.jpg",
+   "origin": "real",
+   "source": "I01 NASA S65-59967: Gemini 6 Titan II shutdown on LC-19, 12 Dec 1965",
+   "license": "Public Domain (NASA, US Government work)",
+   "people": "none",
+   "sha": "449d80c10b2dbadf"
+  },
+  {
+   "id": "glow",
+   "role": "atmo",
+   "origin": "code"
+  },
+  {
+   "id": "subj",
+   "role": "subject",
+   "file": "layers/PA2-titan-I01.png",
+   "origin": "real_cutout",
+   "source": "I01 NASA S65-59967: Gemini 6 Titan II shutdown on LC-19, 12 Dec 1965 (Rakete + Nabelschnurturm freigestellt, bearbeitet)",
+   "license": "Public Domain (NASA, US Government work)",
+   "people": "none",
+   "sha": "6e7010dbe6d89a70"
+  },
+  {
+   "id": "grain",
+   "role": "atmo",
+   "origin": "code"
+  }
+ ],
+ "scene_note": "Cảnh có thật 12/12/1965, 9:54 EST, bệ 19 Cape Kennedy: Titan II của Gemini 6 đánh lửa rồi tắt trên bệ (F18-F20), mây khói nâu cam bốc quanh bệ (F31). Chủ thể là chính tên lửa + tháp trên bệ cắt từ ảnh NASA S65-59967 chụp khoảnh khắc đó (I01); nền AI chỉ dựng lại bầu trời buổi sáng và mây khói của cùng ảnh đó (không tên lửa, không tháp thứ hai); hình mờ là chính ảnh I01. Không lửa, không nổ, không cất cánh. Số 1,2 giây có trong hook (F19).",
+ "lines": [
+  "GEMINI 6",
+  "1,2",
+  "SEKUNDEN",
+  "STARTABBRUCH"
+ ]
+}

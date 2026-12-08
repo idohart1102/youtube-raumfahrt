@@ -1,0 +1,500 @@
+{
+ "chapter": "ch06",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch06_1.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch06_1.s1",
+   "at": "ch06_1",
+   "seg": "ch06_1",
+   "text": "Donnerstag, 16. Dezember. Kurz vor Weihnachten. Aus Gemini 6 kommt eine seltsame Meldung.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I30",
+     "src": "I30",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_01.jpg",
+   "id": "ch06_1.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch06_1.s2",
+   "at": "ch06_1:Wir",
+   "seg": "ch06_1",
+   "text": "„Wir haben ein Objekt, sieht aus wie ein Satellit, von Nord nach Süd, wahrscheinlich auf einer polaren Bahn.“ „Sieht aus, als würde er bald wieder eintreten.“ „Lasst mich mal versuchen, das Ding einzufangen.“",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I30",
+     "src": "I30",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch06_4.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch06_4.s1",
+   "at": "ch06_4",
+   "seg": "ch06_4",
+   "text": "„Wally hatte die Idee“, erzählt Stafford Jahrzehnte später. „Wir haben zwei-, dreimal geübt, aber den Leuten am Boden haben wir natürlich nichts gesagt.“ Das Smithsonian-Museum zählt Mundharmonika und Glöckchen zu den ersten Musikinstrumenten, die im All gespielt wurden.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I05",
+     "src": "I05",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I18",
+     "src": "I18",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch06_5.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_5.s1",
+   "at": "ch06_5",
+   "seg": "ch06_5",
+   "text": "Noch am selben Vormittag ist Gemini 6A zurück. Um zehn Uhr achtundzwanzig landet die Kapsel im westlichen Atlantik.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@854.2",
+     "src": "F01",
+     "start": 854.21,
+     "end": 861.46,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@861.5",
+     "src": "F01",
+     "start": 861.46,
+     "end": 868.7,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F01@868.7",
+     "src": "F01",
+     "start": 868.7,
+     "end": 871.07,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch06_5.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_5.s2",
+   "at": "ch06_5:Nach",
+   "seg": "ch06_5",
+   "text": "Nach gut 25 Stunden und 16 Erdumrundungen. Die Crew bleibt in der Kapsel, als ein Kran sie an Bord des Flugzeugträgers USS Wasp hebt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@871.1",
+     "src": "F01",
+     "start": 871.07,
+     "end": 873.1,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@873.1",
+     "src": "F01",
+     "start": 873.1,
+     "end": 878.67,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F01@878.7",
+     "src": "F01",
+     "start": 878.67,
+     "end": 883.67,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch06_5.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_5.s3",
+   "at": "ch06_5:Zum",
+   "seg": "ch06_5",
+   "text": "Zum ersten Mal wird die Bergung eines bemannten Raumschiffs live per Satellit übertragen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@883.7",
+     "src": "F01",
+     "start": 883.67,
+     "end": 891.3,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@891.3",
+     "src": "F01",
+     "start": 891.3,
+     "end": 898.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I11",
+     "src": "I11",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch06_6.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_6.s1",
+   "at": "ch06_6",
+   "seg": "ch06_6",
+   "text": "Für Gemini 7 bleiben noch knapp zwei Tage. Zwei Steuerdüsen spucken nur noch unverbrannten Treibstoff.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F02@2223.6",
+     "src": "F02",
+     "start": 2230.0,
+     "end": 2230.41,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F02@2230.4",
+     "src": "F02",
+     "start": 2230.41,
+     "end": 2237.27,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F02@2237.3",
+     "src": "F02",
+     "start": 2237.27,
+     "end": 2244.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch06_6.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_6.s2",
+   "at": "ch06_6:Die",
+   "seg": "ch06_6",
+   "text": "Die Brennstoffzellen schwächeln, zwei Abschnitte werden abgeschaltet. Die übrigen vier reichen bis zur Landung.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F02@2230.4",
+     "src": "F02",
+     "start": 2230.41,
+     "end": 2237.27,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F02@2237.3",
+     "src": "F02",
+     "start": 2237.27,
+     "end": 2244.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I04",
+     "src": "I04",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch06_7.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch06_7.s1",
+   "at": "ch06_7",
+   "seg": "ch06_7",
+   "text": "Borman liest Mark Twain, „Roughing It“. Lovell liest „Drums along the Mohawk“.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I08",
+     "src": "I08",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I20",
+     "src": "I20",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch06_7.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch06_7.s2",
+   "at": "ch06_7:Unterwegs",
+   "seg": "ch06_7",
+   "text": "Unterwegs haben die beiden aus Houston eine Durchsage gehört, auf die sie stolz sein können.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I08",
+     "src": "I08",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I20",
+     "src": "I20",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_09.jpg",
+   "id": "ch06_8.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_8.s1",
+   "at": "ch06_8",
+   "seg": "ch06_8",
+   "text": "Am 18. Dezember um neun Uhr fünf landet auch Gemini 7 im Atlantik.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@908.6",
+     "src": "F01",
+     "start": 912.0,
+     "end": 912.63,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@912.6",
+     "src": "F01",
+     "start": 912.63,
+     "end": 916.67,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F01@916.7",
+     "src": "F01",
+     "start": 916.67,
+     "end": 923.8,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_10.jpg",
+   "id": "ch06_8.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_8.s2",
+   "at": "ch06_8:Nach",
+   "seg": "ch06_8",
+   "text": "Nach 206 Erdumrundungen. Nach 330 Stunden und 35 Minuten in dieser engen Kapsel.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@923.8",
+     "src": "F01",
+     "start": 923.8,
+     "end": 930.93,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@930.9",
+     "src": "F01",
+     "start": 930.93,
+     "end": 935.2,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F01@936.7",
+     "src": "F01",
+     "start": 936.67,
+     "end": 940.1,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_11.jpg",
+   "id": "ch06_8.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_8.s3",
+   "at": "ch06_8:Kein",
+   "seg": "ch06_8",
+   "text": "Kein Mensch bleibt länger im All, bis 1970 die sowjetische Sojus 9 fliegt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@940.1",
+     "src": "F01",
+     "start": 940.1,
+     "end": 940.6,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@940.6",
+     "src": "F01",
+     "start": 940.6,
+     "end": 940.67,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F01@940.7",
+     "src": "F01",
+     "start": 940.67,
+     "end": 943.93,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_12.jpg",
+   "id": "ch06_8.s4",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_8.s4",
+   "at": "ch06_8:In#2",
+   "seg": "ch06_8",
+   "text": "In den USA hält der Rekord bis zu den Skylab-Flügen 1973.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F02@2278.1",
+     "src": "F02",
+     "start": 2278.13,
+     "end": 2282.38,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F02@2286.6",
+     "src": "F02",
+     "start": 2286.63,
+     "end": 2293.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F02@2293.0",
+     "src": "F02",
+     "start": 2293.0,
+     "end": 2299.0,
+     "still": null
+    }
+   ]
+  }
+ ],
+ "tokens": 18630,
+ "frames": {
+  "file": 78,
+  "cache": 4
+ }
+}

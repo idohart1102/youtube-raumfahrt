@@ -1,0 +1,81 @@
+{
+  "chapter": "ch07",
+  "author": "Opus 5.5 High, phiên ke-hoach-chuong ch07, 2026-12-08",
+  "_note": "Ước theo voice/ch07_*.words.json + khe đoạn ~0,45 s: ch07_1 0-10.9, ch07_2 ~11.35-30.6, ch07_3 ~31.0-37.3, ch07_4 ~37.75-53.4, PAUSE 1.2, ch07_5 ~55.5-67.0 (chương ≈ 67 s). 11 cảnh, không minh họa, toàn ảnh/phim NASA đúng người. Ảnh tĩnh nào cũng ≤ 10 s; không cảnh < 2 s; không A-B-A (I20 và I01 mỗi ảnh tách 2 cảnh liền nhau, đổi khung). Mốc tên Wendt dùng 'Wendt-0.8' thay 'Guenter' vì whisper ghi 'Günter'.",
+  "chapter_bar": {"left": "1968 · Apollo 7 & 8", "right": "1969 · Apollo 10"},
+  "scenes": [
+    {
+      "id": "c07_01", "ch": "ch07", "at": "ch07_1", "kind": "still", "src": "I20", "year": 1964,
+      "motion": "in", "anchor": {"x": 0.46, "y": 0.3},
+      "_why": "Mở chương ~7,7 s (≥ 3,5 s cho tên chương): chân dung NASA của Borman, đẩy chậm về mặt (ý đồ hình, F62). Không thẻ nhân vật (đã có ở ch02). Lời không gán mô hình tên lửa trong ảnh cho Apollo 8."
+    },
+    {
+      "id": "c07_02", "ch": "ch07", "at": "ch07_1:Diesmal-0.2", "kind": "still", "src": "I20", "year": 1964,
+      "motion": "auto", "anchor": {"x": 0.46, "y": 0.2},
+      "_why": "Cắt vào cận mặt Borman ở 'Diesmal fliegen sie um den Mond. Apollo 8.' (~3,6 s) để ảnh tĩnh không quá 10 s; không dùng hình Apollo 8 giả, không I09/I21, không ảnh E001 (ý đồ hình)."
+    },
+    {
+      "id": "c07_03", "ch": "ch07", "at": "ch07_2", "kind": "still", "src": "I32", "year": 1968,
+      "motion": "auto", "anchor": {"x": 0.5, "y": 0.3},
+      "_why": "'Wally Schirra führt im Oktober 1968 Apollo 7 … Er bleibt der einzige Astronaut, der mit' (~9,4 s): tổ bay chính Apollo 7 năm 1968, Schirra giữa khung, đúng người đúng năm (F63). Anchor giữ mặt Schirra."
+    },
+    {
+      "id": "c07_04", "ch": "ch07", "at": "ch07_2:Mercury-0.2", "kind": "still", "src": "I22", "year": 1965,
+      "motion": "auto", "anchor": {"x": 0.48, "y": 0.25},
+      "_why": "'Mercury, Gemini und Apollo … Und er setzt durch, dass auf der Rampe wieder ein bestimmter Mann die Luke schließt' (~7,9 s): hồi tưởng Wendt bắt tay Schirra trong bộ đồ Gemini (S65-61912, 12/12/1965). Lời không gán ảnh cho Apollo 7 (ý đồ hình). Anchor giữ cả hai mặt và bàn tay bắt."
+    },
+    {
+      "id": "c07_05", "ch": "ch07", "at": "ch07_2:Wendt-0.8", "kind": "still", "src": "I16", "year": 1965,
+      "motion": "auto", "anchor": {"x": 0.5, "y": 0.22},
+      "_why": "Tên 'Guenter Wendt aus Berlin' rơi vào chân dung Wendt (~2,4 s, F63, F65). Không thẻ nhân vật lặp (đã đặt ở ch01)."
+    },
+    {
+      "id": "c07_06", "ch": "ch07", "at": "ch07_3", "kind": "still", "src": "I18", "year": 1966,
+      "motion": "auto", "anchor": {"x": 0.47, "y": 0.26},
+      "infocard": {"type": "craft", "text": "Apollo 10 · zweiter bemannter Flug zum Mond", "at": 1.0, "dur": 3.5},
+      "_why": "'Tom Stafford führt 1969 Apollo 10' (~6,8 s): chân dung Stafford (F64); lời không khẳng định năm của ảnh. Thẻ tàu mang tin mới không có trong lời (F64: chuyến có người lái thứ hai bay quanh Mặt Trăng), 7 chữ, ở giây ~32 của chương (> 3,2 s), gọn trong cảnh; cảnh không có caption. Người chạy máy: ý đồ hình ghi 'không thẻ ngoài thanh thời gian'; thẻ này theo brief điều phối, bỏ được mà không ảnh hưởng cảnh."
+    },
+    {
+      "id": "c07_07", "ch": "ch07", "at": "ch07_4", "kind": "still", "src": "I01", "year": 1965,
+      "motion": "in", "anchor": {"x": 0.5, "y": 0.55},
+      "_why": "Hồi về bệ 19 sáng 12/12 (ý đồ hình): 'Am Anfang des ersten Treffens im All steht also ein Moment, in dem nichts passiert. Ein Sonntagmorgen auf Rampe 19.' (~7,8 s), toàn cảnh tháp + khói sau tắt máy, đẩy chậm, không chữ."
+    },
+    {
+      "id": "c07_08", "ch": "ch07", "at": "ch07_4:Eine-0.2", "kind": "still", "src": "I01", "year": 1965,
+      "motion": "in", "anchor": {"x": 0.27, "y": 0.5},
+      "_why": "'Eine Uhr, die läuft. Eine Rakete, die steht.' (~3,7 s): cắt vào chính tên lửa Titan II đứng trong khói (cùng ảnh, khung chặt) để I01 không quá 10 s liền một cảnh và 'Rakete, die steht' nằm trên tên lửa."
+    },
+    {
+      "id": "c07_09", "ch": "ch07", "at": "ch07_4:Und-0.2", "kind": "still", "src": "I07", "year": 1965,
+      "motion": "auto", "anchor": {"x": 0.45, "y": 0.27},
+      "_why": "'Und ein Kommandant, der seinem Gefühl mehr traut als der Uhr.' trên Schirra ra bệ sáng 12/12 (I07, đi trước). Giữ qua [PAUSE 1.2s] không nhạc (~6,2 s tổng), không chữ."
+    },
+    {
+      "id": "c07_10", "ch": "ch07", "at": "ch07_5", "kind": "clip", "src": "F02", "in": 2237.3, "year": 1965,
+      "_why": "'Drei Tage später schweben zwei Raumschiffe dreißig Zentimeter voneinander entfernt.' (~4,8 s, nguồn 2237.3-2242.1 trong 2237.3-2244.0): phim thật Gemini sát cận trong quỹ đạo (F02 37:17), thân tàu chữ UNITED STATES trôi chậm."
+    },
+    {
+      "id": "c07_11", "ch": "ch07", "at": "ch07_5:Jedes-0.2", "kind": "still", "src": "I03", "year": 1965,
+      "motion": "in", "anchor": {"x": 0.48, "y": 0.48},
+      "_why": "Cảnh cuối: Gemini 7 nhìn từ mũi Gemini 6A trên nền Trái Đất, đẩy rất chậm và giữ tới hết 'Und stehen still.' (bảng phủ); ~6,7 s tới hết lời, phần đuôi để người chạy máy nối màn kết (tổng ảnh ≤ 10 s)."
+    }
+  ],
+  "music": [
+    {
+      "file": "hopeful/restrained-beyond.mp3", "from": "ch07_1-1.0", "to": "ch07_4$",
+      "gain_db": -21, "fade_in": 1.5, "fade_out": 1.2,
+      "_why": "Đoạn kết: di sản Apollo 7/8/10, ấm và hùng tráng nhẹ, hạ dần qua câu 'Kommandant'; hết ở cuối ch07_4 để [PAUSE 1.2s] lặng hẳn (ý đồ hình)."
+    },
+    {
+      "file": "calm/reflective-pulsar.mp3", "from": "ch07_5", "to": "ch07_5:still$+2.0",
+      "gain_db": -22, "fade_in": 1.0, "fade_out": 2.0,
+      "_why": "Sau màn lặng: nền lắng cho hai tàu trôi cạnh nhau, tắt dần sau 'Und stehen still', không âm sắc mạnh ở cuối."
+    }
+  ],
+  "sfx": [
+    {"name": "whoosh", "at": "ch07_1-0.3", "vol": 0.25, "_why": "Vào chương kết, nhảy thời gian 1968."},
+    {"name": "subhit", "at": "ch07_1:Apollo", "vol": 0.35, "_why": "'Apollo 8.' chốt câu nối Gemini 7 → Mặt Trăng."},
+    {"name": "whoosh", "at": "ch07_5-0.2", "vol": 0.2, "_why": "Sau màn lặng, vào quỹ đạo; nhỏ, không màu trailer."}
+  ],
+  "images_needed": []
+}

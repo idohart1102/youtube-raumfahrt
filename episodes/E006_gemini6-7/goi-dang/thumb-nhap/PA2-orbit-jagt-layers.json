@@ -1,0 +1,91 @@
+{
+ "spec": "PA2-orbit-jagt.json",
+ "episode": "E006",
+ "ts": "2026-12-08T16:46:51",
+ "errors": [],
+ "warnings": [],
+ "out": "PA2-orbit-jagt.jpg",
+ "sha": "bf9ff408750259ca",
+ "metrics": {
+  "text": [
+   {
+    "text": "GEMINI 6",
+    "contrast_p95": 14.77,
+    "bg_std": 0.033,
+    "bg_mean": 0.046
+   },
+   {
+    "text": "JAGT",
+    "contrast_p95": 11.06,
+    "bg_std": 0.027,
+    "bg_mean": 0.04
+   },
+   {
+    "text": "GEMINI 7",
+    "contrast_p95": 11.92,
+    "bg_std": 0.051,
+    "bg_mean": 0.061
+   }
+  ],
+  "seam_jump": 0.019
+ },
+ "ok": true,
+ "layers": [
+  {
+   "id": "bg",
+   "role": "bg",
+   "file": "layers/PA2-bg-earth-limb.png",
+   "origin": "ai",
+   "model": "cx/gpt-image-2.6-sunburst",
+   "prompt": "Photorealistic view from low Earth orbit (about 300 km altitude), 1965 Gemini-era 70 mm Hasselblad color film look, wide 16:9 landscape. Pure black space fills the upper and left part of the frame. The curved Earth limb runs diagonally across the lower right: thin bright blue atmosphere line, white cloud bands over deep blue ocean, gentle curvature. The left 45% of the frame stays almost black with only a faint dark blue haze (space for text). No stars visible (daylight exposure). Match colors, grain and Earth appearance of the attached NASA photos taken from Gemini 6A and Gemini 7 in December 1965. Empty scene: no spacecraft, no satellites, no space station, no debris, no people, no text, no logos.",
+   "refs": [
+    "../../media/raw/I02-Gemini-7-seen-from-Gemini-6A-during-rendezvous.jpg",
+    "../../media/raw/I04-Gemini-7-in-orbit-photographed-from-Gemini-6A.jpg",
+    "../../media/raw/I30-Earth-and-sky-seen-from-Gemini-6A-on-16-Dec-1965.jpg"
+   ],
+   "depicts": "generic",
+   "people": "none",
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "runner": "gemini-4-neon-medium",
+   "sha": "ff3f089f209781fb"
+  },
+  {
+   "id": "orbits",
+   "role": "atmo",
+   "origin": "code",
+   "file": "layers/PA2-orbit-diagram.png",
+   "sha": "47186a67115e66ea"
+  },
+  {
+   "id": "ghost",
+   "role": "ghost",
+   "file": "../../media/raw/I27-Gemini-6A-seen-from-Gemini-7-in-orbit-15-Dec-1965.jpg",
+   "origin": "real",
+   "source": "I27 NASA: Gemini 6A seen from Gemini 7 in orbit, 15 Dec 1965",
+   "license": "Public Domain (NASA, US Government work)",
+   "people": "none",
+   "sha": "52cf172bfa3850d4"
+  },
+  {
+   "id": "subj",
+   "role": "subject",
+   "file": "layers/PA2-gemini7-I03-v2.png",
+   "origin": "real_cutout",
+   "source": "I03 NASA: Gemini 7 close-up from Gemini 6A over Earth, 15 Dec 1965 (freigestellt, bearbeitet)",
+   "license": "Public Domain (NASA, US Government work)",
+   "people": "none",
+   "sha": "3f9440a71295f93f"
+  },
+  {
+   "id": "grain",
+   "role": "atmo",
+   "origin": "code"
+  }
+ ],
+ "scene_note": "Cảnh có thật 15/12/1965: Gemini 6A vào quỹ đạo thấp hơn (161 × 259 km), chậm sau Gemini 7 khoảng 1.900-2.000 km, bay nhanh hơn rồi đuổi kịp và áp sát (F43-F47). Chủ thể là ảnh thật Gemini 7 chụp từ Gemini 6A trong lúc hội ngộ (I03), hình mờ là ảnh thật Gemini 6A chụp từ Gemini 7 (I27). Nền AI chỉ là chân trời Trái Đất chung (generic). Sơ đồ dựng bằng code là đồ họa minh họa rõ ràng (vòng quỹ đạo, đường đuổi nét đứt, chấm 6A), không giả ảnh chụp, không tỉ lệ thật; không thêm vật nào chưa có.",
+ "lines": [
+  "GEMINI 6",
+  "JAGT",
+  "GEMINI 7"
+ ]
+}

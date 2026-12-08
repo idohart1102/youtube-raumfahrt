@@ -1,0 +1,722 @@
+{
+ "chapter": "ch02",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch02_1.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_1.s1",
+   "at": "ch02_1",
+   "seg": "ch02_1",
+   "text": "Samstag, 4. Dezember 1965, am Nachmittag. Rampe 19.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@528.3",
+     "src": "F01",
+     "start": 532.0,
+     "end": 532.5,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@532.5",
+     "src": "F01",
+     "start": 532.5,
+     "end": 536.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F01@542.2",
+     "src": "F01",
+     "start": 547.0,
+     "end": 547.6,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch02_1.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_1.s2",
+   "at": "ch02_1:Frank",
+   "seg": "ch02_1",
+   "text": "Frank Borman, 37, Kommandant. Jim Lovell, 37, Pilot.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@532.5",
+     "src": "F01",
+     "start": 532.5,
+     "end": 536.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@547.6",
+     "src": "F01",
+     "start": 547.6,
+     "end": 552.97,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F01@553.0",
+     "src": "F01",
+     "start": 552.97,
+     "end": 560.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch02_1.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_1.s3",
+   "at": "ch02_1:Vor",
+   "seg": "ch02_1",
+   "text": "Vor ihnen liegen fast vierzehn Tage in einer Kapsel. So klingt der Start in der Startkontrolle.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@547.6",
+     "src": "F01",
+     "start": 547.6,
+     "end": 552.97,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@553.0",
+     "src": "F01",
+     "start": 552.97,
+     "end": 560.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I09",
+     "src": "I09",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch02_2.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_2.s1",
+   "at": "ch02_2",
+   "seg": "ch02_2",
+   "text": "Liftoff. Diesmal stimmt das Wort. Acht Tage später wird es am Cape niemand aussprechen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@567.7",
+     "src": "F01",
+     "start": 571.0,
+     "end": 571.33,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@571.3",
+     "src": "F01",
+     "start": 571.33,
+     "end": 576.28,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F01@576.3",
+     "src": "F01",
+     "start": 576.28,
+     "end": 581.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch02_3.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch02_3.s1",
+   "at": "ch02_3",
+   "seg": "ch02_3",
+   "text": "Wie eng es in Gemini 7 ist, beschreibt Borman später mit einem sehr deutschen Vergleich.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I12",
+     "src": "I12",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I19",
+     "src": "I19",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch02_3.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch02_3.s2",
+   "at": "ch02_3:Die",
+   "seg": "ch02_3",
+   "text": "Die Kapsel sei kleiner gewesen als die Vordersitze eines VW Käfers. Zwei erwachsene Männer. Zwei Wochen. Auf so engem Raum.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I12",
+     "src": "I12",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I19",
+     "src": "I19",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch02_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_4.s1",
+   "at": "ch02_4",
+   "seg": "ch02_4",
+   "text": "Sie tragen neue, leichte Druckanzüge mit einer Haube statt eines Helms.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@528.3",
+     "src": "F01",
+     "start": 532.0,
+     "end": 532.5,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@532.5",
+     "src": "F01",
+     "start": 532.5,
+     "end": 536.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I09",
+     "src": "I09",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch02_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_4.s2",
+   "at": "ch02_4:Nach",
+   "seg": "ch02_4",
+   "text": "Nach rund 45 Stunden darf Lovell seinen als Erster ausziehen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@528.3",
+     "src": "F01",
+     "start": 532.0,
+     "end": 532.5,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@532.5",
+     "src": "F01",
+     "start": 532.5,
+     "end": 536.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I09",
+     "src": "I09",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch02_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_4.s3",
+   "at": "ch02_4:Nach#2",
+   "seg": "ch02_4",
+   "text": "Nach langem Streit am Boden später auch Borman.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@528.3",
+     "src": "F01",
+     "start": 532.0,
+     "end": 532.5,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@532.5",
+     "src": "F01",
+     "start": 532.5,
+     "end": 536.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I09",
+     "src": "I09",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch02_5.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_5.s1",
+   "at": "ch02_5",
+   "seg": "ch02_5",
+   "text": "Unten beginnt derweil das zweite Rennen. Schon am 5. Dezember steht auf Rampe 19 die nächste Titan II.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F02@2112.9",
+     "src": "F02",
+     "start": 2120.0,
+     "end": 2120.37,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F02@2120.4",
+     "src": "F02",
+     "start": 2120.37,
+     "end": 2122.9,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F02@2122.9",
+     "src": "F02",
+     "start": 2122.9,
+     "end": 2127.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch02_5.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_5.s2",
+   "at": "ch02_5:Darauf",
+   "seg": "ch02_5",
+   "text": "Darauf kommt die Kapsel von Gemini 6A.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F02@2112.9",
+     "src": "F02",
+     "start": 2120.0,
+     "end": 2120.37,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F02@2120.4",
+     "src": "F02",
+     "start": 2120.37,
+     "end": 2122.9,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F02@2122.9",
+     "src": "F02",
+     "start": 2122.9,
+     "end": 2127.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch02_6.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch02_6.s1",
+   "at": "ch02_6",
+   "seg": "ch02_6",
+   "text": "Den Zeitplan für die Rampe hat Guenter Wendt schon vorher bekommen. Neun Tage, eng getaktet, vom Start der einen Kapsel bis zum Start der anderen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I16",
+     "src": "I16",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch02_6.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch02_6.s2",
+   "at": "ch02_6:Seine",
+   "seg": "ch02_6",
+   "text": "Seine erste Reaktion, so überliefert es die offizielle NASA-Geschichte des Gemini-Programms: „Oh Mann, ihr seid verrückt!“",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I16",
+     "src": "I16",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_09.jpg",
+   "id": "ch02_7.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch02_7.s1",
+   "at": "ch02_7",
+   "seg": "ch02_7",
+   "text": "Doch die Teams sind schneller als geplant. Am 9. Dezember wird der Start um einen Tag vorgezogen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I07",
+     "src": "I07",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I22",
+     "src": "I22",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_09.jpg",
+   "id": "ch02_7.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch02_7.s2",
+   "at": "ch02_7:Neuer",
+   "seg": "ch02_7",
+   "text": "Neuer Termin: Sonntag, der 12. Dezember. Am Morgen dieses Sonntags schließt Wendt die Luken über Schirra und Stafford.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I07",
+     "src": "I07",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I22",
+     "src": "I22",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_09.jpg",
+   "id": "ch02_7.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch02_7.s3",
+   "at": "ch02_7:Noch",
+   "seg": "ch02_7",
+   "text": "Noch am selben Vormittag wird er sie wieder öffnen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I07",
+     "src": "I07",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I22",
+     "src": "I22",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  }
+ ],
+ "tokens": 13530,
+ "frames": {
+  "file": 42,
+  "cache": 13
+ },
+ "more": [
+  {
+   "page": "more_ch02_2.s1_1_01.jpg",
+   "id": "ch02_2.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_2.s1",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F01@560.1",
+     "src": "F01",
+     "start": 560.07,
+     "end": 567.73
+    },
+    {
+     "tag": "E",
+     "sid": "F01@581.2",
+     "src": "F01",
+     "start": 581.23,
+     "end": 583.47
+    },
+    {
+     "tag": "F",
+     "sid": "F01@583.5",
+     "src": "F01",
+     "start": 583.47,
+     "end": 585.43
+    }
+   ]
+  },
+  {
+   "page": "more_ch02_5.s1_1_01.jpg",
+   "id": "ch02_5.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_5.s1",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F01@662.3",
+     "src": "F01",
+     "start": 662.3,
+     "end": 669.79
+    },
+    {
+     "tag": "E",
+     "sid": "F01@677.3",
+     "src": "F01",
+     "start": 677.27,
+     "end": 680.0
+    },
+    {
+     "tag": "F",
+     "sid": "F01@669.8",
+     "src": "F01",
+     "start": 669.79,
+     "end": 677.27
+    }
+   ]
+  },
+  {
+   "page": "more_ch02_2.s1_2_01.jpg",
+   "id": "ch02_2.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_2.s1",
+   "cands": [
+    {
+     "tag": "G",
+     "sid": "F02@2244.1",
+     "src": "F02",
+     "start": 2244.13,
+     "end": 2248.82
+    },
+    {
+     "tag": "H",
+     "sid": "F02@2230.4",
+     "src": "F02",
+     "start": 2235.0,
+     "end": 2237.27
+    },
+    {
+     "tag": "I",
+     "sid": "F02@2237.3",
+     "src": "F02",
+     "start": 2237.27,
+     "end": 2244.13
+    }
+   ]
+  },
+  {
+   "page": "more_ch02_4.s2_1_01.jpg",
+   "id": "ch02_4.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_4.s2",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F01@601.1",
+     "src": "F01",
+     "start": 601.08,
+     "end": 608.9
+    },
+    {
+     "tag": "E",
+     "sid": "F01@583.5",
+     "src": "F01",
+     "start": 585.0,
+     "end": 585.43
+    },
+    {
+     "tag": "F",
+     "sid": "F01@593.2",
+     "src": "F01",
+     "start": 593.25,
+     "end": 601.08
+    }
+   ]
+  },
+  {
+   "page": "more_ch02_6.s1_1_01.jpg",
+   "id": "ch02_6.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch02_6.s1",
+   "cands": [
+    {
+     "tag": "B",
+     "sid": "F02@2105.4",
+     "src": "F02",
+     "start": 2105.39,
+     "end": 2112.88
+    },
+    {
+     "tag": "C",
+     "sid": "F02@2097.9",
+     "src": "F02",
+     "start": 2105.0,
+     "end": 2105.39
+    }
+   ]
+  }
+ ]
+}

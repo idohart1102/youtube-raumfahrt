@@ -1,0 +1,902 @@
+{
+ "chapter": "ch05",
+ "chapter_bar": {
+  "left": "15. Dez. 1965 · 8:37 Uhr",
+  "right": "14:33 Uhr · Rendezvous"
+ },
+ "scenes": [
+  {
+   "id": "s_ch05_01",
+   "at": "ch05_1",
+   "kind": "clip",
+   "src": "F02",
+   "in": 2140.7,
+   "speed": 0.7,
+   "infocard": {
+    "type": "time",
+    "text": "15. Dezember 1965 · 8:37 Uhr · Rampe 19",
+    "at": 3.3,
+    "dur": 3.5
+   },
+   "_why": "Mở chương 7,4 s (≥3,5; tên chương 0-3,2 s): toàn cảnh xa Rampe 19 qua hàng rào, khói đánh lửa bốc lên ở chân trời (F02 35:40, lần phóng Gemini 6A 15/12, bảng phủ đúng). 0,7× → nguồn 2140,7-2145,9: DỪNG trước lúc tên lửa rời bệ (~2146,5) để 'hebt ab' rơi đúng cảnh s03. Thẻ mốc 3,3-6,8 s (sau tên chương, trong cảnh), F43 + F15 (bệ 19).",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_02",
+   "at": "ch05_1:Zum",
+   "kind": "clip",
+   "src": "F01",
+   "in": 697.4,
+   "_why": "'Zum dritten Mal: Go.' (1,8 s): Titan II cạnh tháp, khói đánh lửa vừa cuộn (F01 697,4-699,2). ch00 đã dùng F01 694,0-696,5 (trước khói) → đoạn này mới. Cảnh <2 s duy nhất ở đây.",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_03",
+   "at": "ch05_1:Diesmal",
+   "kind": "clip",
+   "src": "F01",
+   "in": 699.6,
+   "_why": "'Diesmal hebt die Titan II ab': tên lửa rời bệ, khói trắng cuộn bên tháp (F01 699,6-702,5, ứng viên B, đốm đen nhỏ ở ~704,5 nằm ngoài đoạn dùng). ~2,9 s tới minh họa.",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_04",
+   "at": "ch05_2",
+   "kind": "illus",
+   "depth": true,
+   "illus": {
+    "method": "a",
+    "camera": {
+     "from": {
+      "s": 1.0,
+      "tilt": 9,
+      "x": 0,
+      "y": 0
+     },
+     "to": {
+      "s": 1.06,
+      "tilt": 5,
+      "x": 40,
+      "y": -10
+     }
+    },
+    "layers": [
+     {
+      "img": "M51",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "h": 1.0,
+      "depth": 0
+     },
+     {
+      "img": "M52",
+      "role": "subject",
+      "x": 0.656,
+      "y": 0.324,
+      "w": 0.075,
+      "h": 0.13,
+      "depth": 1,
+      "pan": 15
+     },
+     {
+      "img": "M53",
+      "role": "subject",
+      "x": 0.1875,
+      "y": 0.467,
+      "w": 0.09,
+      "h": 0.107,
+      "depth": 2,
+      "pan": 60
+     }
+    ],
+    "items": [
+     {
+      "tag": "path",
+      "d": "M160,476 A2270,2270 0 0 1 1760,476",
+      "color": "dim",
+      "width": 3,
+      "grow": true,
+      "at": "ch05_2",
+      "dur": 1.0
+     },
+     {
+      "tag": "path",
+      "d": "M160,572 A2180,2180 0 0 1 1760,572",
+      "color": "dim",
+      "width": 3,
+      "grow": true,
+      "at": "ch05_2+0.4",
+      "dur": 1.0
+     },
+     {
+      "tag": "text",
+      "x": 360,
+      "y": 600,
+      "text": "Gemini 6A",
+      "font": "mono",
+      "size": 34,
+      "color": "ice",
+      "anchor": "middle",
+      "at": "ch05_2:Gemini",
+      "dur": 0.6
+     },
+     {
+      "tag": "path",
+      "d": "M360,411 A2270,2270 0 0 1 1260,350",
+      "color": "white",
+      "width": 3,
+      "dashed": true,
+      "at": "ch05_2:rund",
+      "dur": 1.0
+     },
+     {
+      "tag": "text",
+      "x": 810,
+      "y": 300,
+      "text": "~2.000 km",
+      "font": "mono",
+      "size": 40,
+      "color": "white",
+      "anchor": "middle",
+      "at": "ch05_2:Kilometer",
+      "dur": 0.5,
+      "num_ok": "F44: 1.992 km (SP-4203) / ~1.900 km (NASA), lời đọc 'rund 2.000 Kilometer'"
+     },
+     {
+      "tag": "text",
+      "x": 1260,
+      "y": 280,
+      "text": "Gemini 7",
+      "font": "mono",
+      "size": 34,
+      "color": "white",
+      "anchor": "middle",
+      "at": "ch05_2:Gemini#2",
+      "dur": 0.6
+     },
+     {
+      "tag": "path",
+      "d": "M360,504 A2180,2180 0 0 1 1380,461",
+      "color": "ice",
+      "width": 6,
+      "grow": true,
+      "at": "ch05_2:niedrigere",
+      "dur": 3.0
+     },
+     {
+      "tag": "path",
+      "d": "M1260,350 A2270,2270 0 0 1 1480,390",
+      "color": "white",
+      "width": 6,
+      "grow": true,
+      "at": "ch05_2:niedrigere",
+      "dur": 3.0
+     },
+     {
+      "tag": "text",
+      "x": 870,
+      "y": 540,
+      "text": "Innenbahn",
+      "font": "mono",
+      "size": 32,
+      "color": "ice",
+      "anchor": "middle",
+      "at": "ch05_2:Innenbahn",
+      "dur": 0.6
+     },
+     {
+      "tag": "circle",
+      "x": 1380,
+      "y": 461,
+      "r": 10,
+      "color": "ice",
+      "fill": "ice",
+      "grow": true,
+      "at": "ch05_2:kürzer",
+      "dur": 0.4
+     },
+     {
+      "tag": "circle",
+      "x": 1480,
+      "y": 390,
+      "r": 10,
+      "color": "white",
+      "fill": "white",
+      "grow": true,
+      "at": "ch05_2:kürzer",
+      "dur": 0.4
+     }
+    ]
+   },
+   "illus_method": "a",
+   "illus_reason": "F44: không có hình quay được cuộc rượt trên quỹ đạo. Cách a: nền 9router Trái Đất nhìn từ quỹ đạo (M51, lớp bg), hai cung quỹ đạo đồng tâm (ngoài = Gemini 7, trong/thấp = Gemini 6A, độ cao phóng đại có chủ ý), Gemini 7 và Gemini 6A là ảnh thật NASA cắt nền (M52 từ I02, M53 từ I13); ở 'niedrigere Bahn' cung trong vẽ dài gấp ~4 lần cung ngoài trong cùng 3 s (nhanh hơn, đuổi kịp), hai chấm cuối gần nhau ở 'kürzer… rückt auf'. Nhãn 4, 7 chữ.",
+   "_why": "Khối minh họa 17,9 s (≤30). Sơ đồ, không giả ảnh thật; chữ tiếng Đức ngắn.",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_05",
+   "at": "ch05_3",
+   "kind": "clip",
+   "src": "F01",
+   "in": 781.2,
+   "_why": "'erfasst das Radar … das Ziel. Aus rund 400 Kilometern.' (7,1 s): nhìn qua cửa sổ Gemini 6A có vạch chữ thập ngắm, tàu đích nhỏ trên nền Trái Đất (F01 781,2-788,3; cắt trước mối nối ~789,3). Lời không khẳng định khung là lúc 400 km. Thanh khoảng cách nhỏ 400 → 100 km trong ý đồ bỏ (không có trường dựng; số đã có trong lời).",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_06",
+   "at": "ch05_3:Nach#2",
+   "kind": "clip",
+   "src": "F01",
+   "in": 791.0,
+   "_why": "'Nach gut fünf Stunden … einen hellen Punkt.' (3,9 s): trời đen lác đác điểm sáng, không biết điểm nào là sao (F01 791,0-794,9, đã soi từng khung: 793-794 tối hơn, không chữ). Hợp câu hỏi 'Stern oder Gemini 7?' kế tiếp.",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_07",
+   "at": "ch05_3:Ein#2",
+   "kind": "clip",
+   "src": "F01",
+   "in": 722.0,
+   "_why": "'Ein Stern oder Gemini 7? … Es ist Gemini 7, die Kapsel spiegelt die Sonne' (10,4 s ≤12): vật tròn sáng lớn dần rồi lóa vì phản nắng (F01 722,0-732,4; vào sau mối hòa hình phòng điều khiển ~720-721,8). 'spiegelt die Sonne' (~17,6 s) rơi vào đoạn lóa 726-729.",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_08",
+   "at": "ch05_4",
+   "kind": "clip",
+   "src": "F01",
+   "in": 796.4,
+   "speed": 0.88,
+   "_why": "'Gegen halb drei … ist es geschafft.': cận mũi Gemini 7 (chữ UNITED STATES là chữ thật trên vỏ tàu) trên nền Trái Đất, F01 796,4-799,6 phát 0,88×; RA TRƯỚC khung chồng hình 799,9. ch00 đã dùng 802,6-806,6.",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_09",
+   "at": "ch05_4:Die",
+   "kind": "still",
+   "src": "I02",
+   "motion": "in",
+   "anchor": {
+    "x": 0.72,
+    "y": 0.5
+   },
+   "infocard": {
+    "type": "time",
+    "text": "14:33 Uhr · erstes bemanntes Rendezvous",
+    "at": 0.3,
+    "dur": 3.5
+   },
+   "_why": "'Die beiden Kapseln stehen knapp 40 Meter voneinander entfernt. Still. Keine Bewegung mehr…' (7,4 s): ảnh NASA S65-63188 Gemini 7 chụp từ Gemini 6A trên vành Trái Đất, đẩy rất chậm vào tàu. Một khung yên cho 'Still.' (thẻ tắt ở ~3,8 s, trước chữ 'Still.' ~7,7 s → khoảnh khắc 'Still.' không chữ). Thẻ mốc F47 (2:33 chiều EST, hội ngộ có người lái đầu tiên) — thông tin mới, không chép lời.",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_10",
+   "at": "ch05_5",
+   "kind": "clip",
+   "src": "F01",
+   "in": 715.3,
+   "speed": 0.47,
+   "push": true,
+   "_why": "'Im Kontrollzentrum in Houston … Chris Kraft, zünden sich Zigarren an.' (9,6 s): phòng điều khiển Houston có bản đồ theo dõi trên tường, trong phim tổng kết Gemini 6A (F01 715,3-719,8; mối hòa hình sang vật sáng ~720). Phát 0,47× + push (cảnh ≥6 s) cho đủ 9,6 s. Không dùng I08 (đã dùng ở ch02 c02_15) và I33 (ch01). Không thẻ nhân vật Kraft: không xác định được Kraft trong khung, facts.md chưa có vai trò/tuổi của ông. Lời không khẳng định cờ/xì gà nằm trong khung.",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_11",
+   "at": "ch05_5:Ein",
+   "kind": "clip",
+   "src": "F01",
+   "in": 768.5,
+   "_why": "Lời trích Schirra F48 'Ein Rendezvous … ist erst vorbei, wenn beide stillstehen' (5,3 s): đáy lá đồng của Gemini 7 sát trước Gemini 6A, gần như đứng yên (F01 768,5-773,8, đúng ý đồ 12:46-12:54).",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_12",
+   "at": "ch05_5:Ganz",
+   "kind": "clip",
+   "src": "F01",
+   "in": 809.4,
+   "_why": "'Ganz still, ohne jede Bewegung zueinander. Das ist Rendezvous!' (5,9 s): toàn cảnh Gemini 7 nhỏ, đứng yên trên nền mây và biển (F01 809,4-815,3, sau mối hòa hình ~808). Khung rộng, tĩnh = đỉnh cảm xúc.",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_13",
+   "at": "ch05_6",
+   "kind": "illus",
+   "depth": true,
+   "year": 1962,
+   "illus": {
+    "method": "a",
+    "camera": {
+     "from": {
+      "s": 1.08,
+      "tilt": 4,
+      "x": -30,
+      "y": 0
+     },
+     "to": {
+      "s": 1.0,
+      "tilt": 10,
+      "x": 0,
+      "y": 10
+     }
+    },
+    "layers": [
+     {
+      "img": "M54",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "h": 1.0,
+      "depth": 0
+     },
+     {
+      "img": "M55",
+      "role": "bg",
+      "x": 0.396,
+      "y": 0.519,
+      "w": 0.27,
+      "h": 0.48,
+      "depth": 1,
+      "pan": 20
+     }
+    ],
+    "items": [
+     {
+      "tag": "path",
+      "d": "M327,484 A440,150 10 1 1 1193,636 A440,150 10 1 1 327,484",
+      "color": "white",
+      "width": 3,
+      "grow": true,
+      "at": "ch05_6:Wostok",
+      "dur": 1.2
+     },
+     {
+      "tag": "text",
+      "x": 1250,
+      "y": 668,
+      "text": "Wostok 3",
+      "font": "mono",
+      "size": 34,
+      "color": "white",
+      "at": "ch05_6:Wostok",
+      "dur": 0.6
+     },
+     {
+      "tag": "path",
+      "d": "M327,636 A440,150 -10 1 1 1193,484 A440,150 -10 1 1 327,636",
+      "color": "white",
+      "width": 3,
+      "grow": true,
+      "at": "ch05_6:Wostok#2",
+      "dur": 1.2
+     },
+     {
+      "tag": "text",
+      "x": 1250,
+      "y": 470,
+      "text": "Wostok 4",
+      "font": "mono",
+      "size": 34,
+      "color": "white",
+      "at": "ch05_6:Wostok#2",
+      "dur": 0.6
+     },
+     {
+      "tag": "circle",
+      "x": 1157,
+      "y": 548,
+      "r": 9,
+      "color": "white",
+      "fill": "white",
+      "grow": true,
+      "at": "ch05_6:fünf",
+      "dur": 0.4
+     },
+     {
+      "tag": "circle",
+      "x": 1157,
+      "y": 572,
+      "r": 9,
+      "color": "white",
+      "fill": "white",
+      "grow": true,
+      "at": "ch05_6:fünf",
+      "dur": 0.4
+     },
+     {
+      "tag": "text",
+      "x": 1060,
+      "y": 568,
+      "text": "~5 km",
+      "font": "mono",
+      "size": 34,
+      "color": "white",
+      "anchor": "end",
+      "at": "ch05_6:Kilometern",
+      "dur": 0.5
+     },
+     {
+      "tag": "path",
+      "d": "M1157,572 L1191,610",
+      "color": "white",
+      "width": 6,
+      "grow": true,
+      "at": "ch05_6:vorbei",
+      "dur": 0.8
+     },
+     {
+      "tag": "path",
+      "d": "M1157,548 L1191,510",
+      "color": "white",
+      "width": 6,
+      "grow": true,
+      "at": "ch05_6:vorbei",
+      "dur": 0.8
+     },
+     {
+      "tag": "path",
+      "d": "M290,560 A470,175 0 1 1 1230,560 A470,175 0 1 1 290,560",
+      "color": "ice",
+      "width": 4,
+      "grow": true,
+      "at": "ch05_6:Gemini",
+      "dur": 1.4
+     },
+     {
+      "tag": "text",
+      "x": 703,
+      "y": 800,
+      "text": "Gemini",
+      "font": "mono",
+      "size": 36,
+      "color": "ice",
+      "anchor": "middle",
+      "at": "ch05_6:Gemini",
+      "dur": 0.6
+     },
+     {
+      "tag": "circle",
+      "x": 719,
+      "y": 734,
+      "r": 10,
+      "color": "white",
+      "fill": "white",
+      "grow": true,
+      "at": "ch05_6:dagegen",
+      "dur": 0.4
+     },
+     {
+      "tag": "circle",
+      "x": 490,
+      "y": 703,
+      "r": 10,
+      "color": "ice",
+      "fill": "ice",
+      "grow": true,
+      "at": "ch05_6:dagegen",
+      "dur": 0.4
+     },
+     {
+      "tag": "path",
+      "d": "M490,703 A470,175 0 0 0 687,733",
+      "color": "ice",
+      "width": 6,
+      "grow": true,
+      "at": "ch05_6:einholen",
+      "dur": 1.2
+     },
+     {
+      "tag": "circle",
+      "x": 687,
+      "y": 733,
+      "r": 10,
+      "color": "ice",
+      "fill": "ice",
+      "grow": true,
+      "at": "ch05_6:bleiben",
+      "dur": 0.4
+     }
+    ]
+   },
+   "illus_method": "a",
+   "illus_reason": "F49: không có tư liệu Wostok 3/4 hợp pháp trong kho; không vẽ tàu Vostok. Cách a: nền 9router trời sao (M54) + quả cầu Trái Đất 9router bám ảnh NASA (M55, lớp bg để quỹ đạo nổi trên), hai elip quỹ đạo nghiêng ±10° cắt nhau, hai chấm lướt qua nhau cách '~5 km' rồi tách theo hai mặt phẳng ('vorbei'); sau đó quỹ đạo Gemini (xanh băng) – chấm 6A đuổi tới, dừng sát chấm 7 ('einholen, abbremsen und bleiben'). Nhãn 4, 7 chữ.",
+   "_why": "Khối minh họa 21,5 s (≤30), góc máy/bố cục khác minh họa 1 (nhìn từ cao, quả cầu, kéo lùi). year 1962 cho phần Wostok (lời kể 1962), không ảnh hiện đại.",
+   "ch": "ch05"
+  },
+  {
+   "id": "s_ch05_14",
+   "at": "ch05_7",
+   "kind": "clip",
+   "src": "F02",
+   "in": 2193.6,
+   "_why": "'Mehr als drei Erdumrundungen … Gut fünf Stunden.' (5,3 s): Gemini nhìn thẳng mũi, đứng yên trên nền đen, khung kết cấu tàu bên kia ở góc phải trên (F02 2193,6-2198,9; không chữ).",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_15",
+   "at": "ch05_7:Mal",
+   "kind": "clip",
+   "src": "F02",
+   "in": 2210.0,
+   "_why": "'Mal 90 Meter auseinander, mal Nase an Nase.' (3,7 s): cận thân Gemini 7 sát ống kính, chữ UNITED STATES thật trên vỏ (F02 2210,0-2213,7).",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_16",
+   "at": "ch05_7:Manchmal",
+   "kind": "clip",
+   "src": "F01",
+   "in": 820.3,
+   "_why": "'Manchmal fasst zwanzig Minuten lang niemand die Steuerung an. Jim Lovell in Gemini 7 beschreibt …' (9,0 s ≤12): cận mũi Gemini 7 có cờ Mỹ và cửa sổ khoang lái (chỗ Lovell ngồi), trôi rất chậm (F01 820,3-829,3).",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_17",
+   "at": "o02",
+   "kind": "clip",
+   "src": "F02",
+   "in": 2204.5,
+   "_why": "O-TON o02 Lovell 'Nase an Nase, etwa viereinhalb Meter' (4,85 s gồm đệm): Gemini nhìn thẳng mũi, đúng điều ông tả (F02 2204,5-2209,35, cảnh danh mục F02@2204.4 khác s14 F02@2193.5). Không thẻ (phụ đề tiếng gốc đang hiện tên người nói). Không có hình Lovell năm 1965 chưa dùng → cần speaker_absent trong oton.yaml (xem notes).",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_18",
+   "at": "ch05_8",
+   "kind": "clip",
+   "src": "F01",
+   "in": 733.0,
+   "_why": "'Und es geht noch enger.' (2,6 s): vật sáng lóa chiếm gần kín khung (F01 733,0-735,6, đoạn sau s07 722,0-732,4, không chồng).",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_19",
+   "at": "ch05_9",
+   "kind": "clip",
+   "src": "F02",
+   "in": 2216.5,
+   "_why": "'Schirra fliegt Kreise um Gemini 7. Er kommt bis auf wenige Zentimeter heran …' (8,9 s): cận sườn Gemini 7 trượt dần qua khung (máy quay vòng quanh), F02 2216,5-2225,4. F68 hồi tưởng 1998, lời gắn 'erinnert er sich'.",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_20",
+   "at": "ch05_9:Zeitweise",
+   "kind": "still",
+   "src": "I03",
+   "motion": "in",
+   "anchor": {
+    "x": 0.46,
+    "y": 0.54
+   },
+   "infocard": {
+    "type": "craft",
+    "text": "Gemini 6A · Gemini 7 · Abstand bis 0,3 m",
+    "at": 1.0,
+    "dur": 3.5
+   },
+   "_why": "'Zeitweise sind es nur rund 30 Zentimeter zwischen zwei Raumschiffen.' (4,6 s): ảnh NASA S65-63189 Gemini 7 sát mũi chụp từ Gemini 6A, đẩy vào. Nhạc tắt từ 1 s trước 'Zeitweise'. Thẻ tàu F50 (1 ft = 0,30 m) 1,0-4,5 s trong cảnh.",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_21",
+   "at": "ch05_10",
+   "kind": "still",
+   "src": "I27",
+   "motion": "in",
+   "anchor": {
+    "x": 0.72,
+    "y": 0.42
+   },
+   "_why": "'Borman funkt hinüber: „Bei euch hängt jede Menge Zeug rund ums Heck.“' (5,2 s): Gemini 6A chụp từ Gemini 7 ngày 15/12 (NASA S65-64040, góc nhìn của Borman), đẩy vào phần adapter phía đuôi. Lưu ý: I27 đã làm asset cắt nền M15 trong minh họa ch01, ở đây là ảnh nguyên khung lần đầu.",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_22",
+   "at": "ch05_10:Minuten",
+   "kind": "clip",
+   "src": "F01",
+   "in": 746.0,
+   "_why": "'Zwei Minuten später entdeckt Schirra auch an Gemini 7 einen Draht … Hinter beiden Kapseln flattern meterlange Drähte.' (11,6 s ≤12, một cú máy liền): đáy Gemini 7 với nhiều dây trắng lủng lẳng trên nền biển mây (F01 746,0-757,6, đúng ý đồ 12:25-12:46; F51).",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_23",
+   "at": "ch05_11",
+   "kind": "still",
+   "src": "I13",
+   "motion": "in",
+   "anchor": {
+    "x": 0.7,
+    "y": 0.62
+   },
+   "_why": "'Dann taucht im Fenster von Gemini 6A ein Schild auf. Darauf steht: BEAT ARMY.' (7,3 s): ảnh NASA tấm BEAT ARMY trong cửa sổ Gemini 6A, đẩy vào ô cửa sáng. Chữ thật trong ảnh, không lặp bằng thẻ.",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_24",
+   "at": "ch05_11:Gemeint",
+   "kind": "still",
+   "src": "I20",
+   "year": 1964,
+   "motion": "out",
+   "anchor": {
+    "x": 0.52,
+    "y": 0.3
+   },
+   "_why": "'Gemeint ist Borman …' (5,3 s): chân dung NASA của Borman (người được gọi tên). Dùng lại I20 (ch02 c02_02 có thẻ nhân vật) vì mọi ảnh Borman hợp lệ năm 1964-65 (I09, I10, I19, I20) đã dùng ở ch02; khung khác: kéo lùi từ mặt ra toàn thân, không thẻ lần hai. Nếu lint chặn ảnh dùng lại thì thay bằng giữ I13 (tách 2 cảnh không hợp lệ) hoặc xin --more.",
+   "ch": "ch05"
+  },
+  {
+   "id": "s_ch05_25",
+   "at": "ch05_11:Die#2",
+   "kind": "still",
+   "src": "I26",
+   "motion": "in",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "_why": "'Die anderen drei kommen von der Marineakademie.' + 1 s lặng (4,0 s): Stafford (trái) và Schirra (phải), tổ Gemini 6, 1965 — hai trong ba người cựu Hải quân; anchor y 0,3 giữ trọn hai mặt.",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_26",
+   "at": "ch05_12",
+   "kind": "clip",
+   "src": "F02",
+   "in": 2272.3,
+   "_why": "'Dreißig Zentimeter zwischen zwei Raumschiffen.' (2,9 s): khoang Gemini vành sáng rất gần trên nền tối (F02 37:52, bảng phủ đúng 37:45-37:58).",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_27",
+   "at": "ch05_12:Drei#2",
+   "kind": "still",
+   "src": "I31",
+   "motion": "in",
+   "anchor": {
+    "x": 0.4,
+    "y": 0.72
+   },
+   "stand_in": "Schirra im Gemini-Simulator 1965, nicht im Flug-Cockpit am 12. Dezember",
+   "caption": "Schirra im Gemini-Simulator, 1965",
+   "_why": "'Drei Tage vorher hing dieses Treffen an einem Ring im Cockpit.' (4,2 s): Schirra trong buồng lái mô phỏng Gemini 1965 (I31, chưa dùng). Đứng thay có khai; lời không khẳng định hình là ngày 12/12. Chú thích chỉ mô tả đúng cái trong hình.",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_28",
+   "at": "ch05_12:Und",
+   "kind": "still",
+   "src": "I01",
+   "motion": "out",
+   "anchor": {
+    "x": 0.3,
+    "y": 0.5
+   },
+   "_why": "Trả lại cài đặt (ý đồ 'I03 rồi hồi I01'): 'Und an der Entscheidung eines Mannes, nicht daran zu ziehen.' (4,7 s) trên ảnh mở tập — Titan II vẫn đứng trong khói sau tắt máy 12/12. Khung khác ch00/ch01: bắt đầu sát khoang trên đỉnh tên lửa rồi kéo lùi ra toàn bệ. Lần dùng thứ 4 của I01: cố ý (callback), không khai hook_reuse vì ch00 đã dùng lượt đó; MrBeast/lint quyết nếu vượt trần.",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_29",
+   "at": "ch05_13",
+   "kind": "clip",
+   "src": "F01",
+   "in": 848.6,
+   "_why": "'Am Abend trennen sich die beiden Kapseln für die Nacht.' (3,1 s): Gemini sáng nhỏ dần, lùi vào nền tối (F01 848,6-851,7).",
+   "ch": "ch05",
+   "year": 1965
+  },
+  {
+   "id": "s_ch05_30",
+   "at": "ch05_13:Und",
+   "kind": "still",
+   "src": "I30",
+   "motion": "auto",
+   "_why": "'Und am nächsten Morgen meldet Gemini 6 ein unbekanntes Flugobjekt.' (~7,4 s gồm khoảng chuyển chương ≤10): ảnh NASA S65-63162 Trái Đất và bầu trời chụp từ Gemini 6A ngày 16/12/1965 — đúng sáng hôm sau, mở móc cho ch06.",
+   "ch": "ch05",
+   "year": 1965
+  }
+ ],
+ "music": [
+  {
+   "file": "tension/cinematic-risen.mp3",
+   "at": "ch05_1",
+   "from": "ch05_1-0.5",
+   "to": "ch05_4",
+   "gain_db": -20,
+   "_why": "Phóng thành công → rượt đuổi → tiếp cận: nhịp đi lên."
+  },
+  {
+   "file": "hopeful/restrained-beyond.mp3",
+   "at": "ch05_4",
+   "from": "ch05_4",
+   "to": "ch05_13",
+   "gain_db": -21,
+   "mute": [
+    [
+     "ch05_9:Zeitweise-1.0",
+     "ch05_10"
+    ]
+   ],
+   "_why": "Hội ngộ, hùng tráng nhưng tiết chế; tắt 1 s trước khoảnh khắc 30 cm và giữ lặng hết ch05_9 (B.2). o02 có mute_music: true trong oton.yaml."
+  },
+  {
+   "file": "mystery/space-ambient-event-horizon.mp3",
+   "at": "ch05_13",
+   "from": "ch05_13",
+   "to": "ch06",
+   "gain_db": -21,
+   "_why": "Móc 'unbekanntes Flugobjekt' sang ch06; khác bài bí ẩn đã dùng ở ch00 (aether)."
+  }
+ ],
+ "sfx": [
+  {
+   "name": "subhit",
+   "at": "ch05_1:hebt",
+   "vol": 0.4,
+   "_why": "Titan II rời bệ."
+  },
+  {
+   "name": "whoosh",
+   "at": "ch05_2",
+   "vol": 0.25,
+   "_why": "Vào minh họa quỹ đạo 1, nhỏ."
+  },
+  {
+   "name": "whoosh",
+   "at": "ch05_6",
+   "vol": 0.25,
+   "_why": "Vào minh họa 2."
+  },
+  {
+   "name": "quindar_in",
+   "at": "o02-0.3",
+   "vol": 0.4,
+   "_why": "Mở kênh trước lời Lovell."
+  },
+  {
+   "name": "quindar_out",
+   "at": "o02$+0.05",
+   "vol": 0.4,
+   "_why": "Đóng kênh sau lời Lovell."
+  },
+  {
+   "name": "subhit",
+   "at": "ch05_9:Zeitweise",
+   "vol": 0.3,
+   "_why": "Khoảnh khắc 30 cm, nhạc đang tắt; trầm nhẹ."
+  }
+ ],
+ "images_needed": [
+  {
+   "id": "M51",
+   "origin": "ai",
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "kind": "illustration",
+   "file": "media/images/M51_erdrand_orbit_bg.png",
+   "role": "bg",
+   "size": "1920x1080",
+   "prompt": "Empty background plate, 16:9: Earth seen from low orbit at dusk, a broad curved horizon (limb) across the lower third of the frame — the top of the curve at about 62% of the frame height in the center, falling to about 80% at the left and right edges — dark night-side ocean and faint cloud texture below the limb, a thin ice-blue (#8fd3ff) atmospheric glow along the horizon, deep navy-black space (#05080f) above with very sparse faint stars. Calm, desaturated, slightly stylized like a 1960s NASA briefing illustration, subtle even grain. Completely empty: no spacecraft, no satellites, no orbit lines, no text, no numbers, no logos, no city lights, no sun disc, no modern elements.",
+   "refs": [
+    "media/raw/I02-Gemini-7-seen-from-Gemini-6A-during-rendezvous.jpg"
+   ],
+   "facts": [
+    "F44"
+   ],
+   "year": 1965,
+   "scene_id": "s_ch05_04",
+   "note": "Hai cung quỹ đạo vẽ bằng SVG tâm (960,2600), bán kính 2270/2180 px: GPT soi kiểm cung không cắt vào vành Trái Đất của nền; lệch thì tạo lại với vành thấp hơn."
+  },
+  {
+   "id": "M52",
+   "origin": "real_cutout",
+   "file": "media/images/M52_gemini7_aus_I02.png",
+   "role": "subject",
+   "src_footage": "I02",
+   "source": "NASA Image and Video Library S65-63188, Gemini 7 seen from Gemini 6A during rendezvous (I02)",
+   "license": "Public Domain (NASA, US Government work)",
+   "cutout_cmd": "Tách nền con tàu Gemini 7 (khoang đen + adapter trắng, bỏ Trái Đất và nền đen) từ media/raw/I02-Gemini-7-seen-from-Gemini-6A-during-rendezvous.jpg → media/images/M52_gemini7_aus_I02.png bằng công cụ tách nền của máy (rembg/birefnet), cắt sát chủ thể, rồi .venv/bin/python core/scripts/check_cutout.py file media/images/M52_gemini7_aus_I02.png (trượt: check_cutout.py ep E006 --soften). Khai footage.yaml M52 cutout: true, url, license.",
+   "refs": [
+    "media/raw/I02-Gemini-7-seen-from-Gemini-6A-during-rendezvous.jpg"
+   ],
+   "facts": [
+    "F44"
+   ],
+   "scene_id": "s_ch05_04"
+  },
+  {
+   "id": "M53",
+   "origin": "real_cutout",
+   "file": "media/images/M53_gemini6a_aus_I13.png",
+   "role": "subject",
+   "src_footage": "I13",
+   "source": "NASA (Wikimedia Commons), Gemini 6 Beat Army sign held in window during rendezvous (I13)",
+   "license": "Public Domain (NASA, US Government work)",
+   "cutout_cmd": "Tách nền con tàu Gemini 6A (khoang + adapter, giữ quầng phản nắng ở mép nhưng bỏ nền đen) từ media/raw/I13-Gemini-6-Beat-Army-sign-held-in-window-during-rendezvous.jpg → media/images/M53_gemini6a_aus_I13.png, cắt sát chủ thể, rồi .venv/bin/python core/scripts/check_cutout.py file media/images/M53_gemini6a_aus_I13.png (trượt: --soften). Không dùng lại M15 (từ I27, ch01) để hai minh họa khác nhau. Khai footage.yaml M53 cutout: true, url, license.",
+   "refs": [
+    "media/raw/I13-Gemini-6-Beat-Army-sign-held-in-window-during-rendezvous.jpg"
+   ],
+   "facts": [
+    "F44",
+    "F52"
+   ],
+   "scene_id": "s_ch05_04"
+  },
+  {
+   "id": "M54",
+   "origin": "ai",
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "kind": "illustration",
+   "file": "media/images/M54_sternenfeld_bg.png",
+   "role": "bg",
+   "size": "1920x1080",
+   "prompt": "Empty background plate, 16:9: deep space seen from high above Earth's orbit, deep navy-black (#05080f to #0a1220) with a sparse, even field of small faint stars and a very soft cool vignette, the subdued look of a 1960s planning-board illustration, subtle even grain. Completely empty: no Earth, no Moon, no sun, no spacecraft, no lines, no text, no numbers, no logos, no nebula colors.",
+   "refs": [],
+   "facts": [
+    "F49"
+   ],
+   "year": 1962,
+   "scene_id": "s_ch05_13"
+  },
+  {
+   "id": "M55",
+   "origin": "ai",
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "kind": "sabaan",
+   "file": "media/images/M55_erdkugel.png",
+   "role": "bg",
+   "size": "1024x1024",
+   "prompt": "Single isolated object on a fully transparent background: the full Earth globe seen from far away, perfectly round, centered with small margin, showing the Atlantic Ocean, Africa and Europe exactly as in the reference image (same continent shapes and positions; do not move, mirror or invent geography), soft day side on the left fading into a dark night side on the right, thin ice-blue atmospheric rim. Muted, slightly desaturated clay-diorama look matching a dark navy background, subtle even grain. No city lights, no satellites, no orbit lines, no text, no labels, no logos, no Moon, no stars on the object.",
+   "refs": [
+    "media/ref/M55_ref_bluemarble.jpg"
+   ],
+   "ref_prep": "Dùng ảnh NASA Visible Earth Blue Marble (phạm vi công cộng; đã tải cho M11 ở media/ref/world.topo.bathy.200412.3x5400x2700.jpg) hoặc ảnh toàn cầu NASA 'Blue Marble' AS17-148-22727 làm ref → media/ref/M55_ref_bluemarble.jpg.",
+   "review": "Soi đúng chi tiết: hình dạng lục địa không bịa; kiểm mép tròn check_cutout.py; lib-add khi ĐẠT.",
+   "facts": [
+    "F49"
+   ],
+   "year": 1962,
+   "scene_id": "s_ch05_13"
+  }
+ ],
+ "notes": {
+  "_timing": "Mốc từ voice/ch05_*.words.json (17:14) + độ dài mp3, seg_gap 0,45, oton_pad 0,35, PAUSE 1,0: ch05_1 0,0 · ch05_2 12,10 · ch05_3 30,03 · ch05_4 51,53 · ch05_5 62,59 · ch05_6 83,31 · ch05_7 104,81 · o02 122,84-127,34 · ch05_8 127,69 · ch05_9 130,26 · ch05_10 143,77 · ch05_11 160,57 · PAUSE · ch05_12 177,11 · ch05_13 188,90 · hết lời 196,82 (chương ≈3:18). Gói ke-hoach có mốc đúng; gói minh-hoa còn mốc cũ (16:54) — đã theo bản mới.",
+  "durations": "s01 7,4 | s02 1,8 | s03 2,9 | s04 minh họa 17,9 | s05 7,1 | s06 3,9 | s07 10,4 | s08 3,7 | s09 7,4 | s10 9,6 | s11 5,3 | s12 5,9 | s13 minh họa 21,5 | s14 5,3 | s15 3,7 | s16 9,0 | s17 4,85 | s18 2,6 | s19 8,9 | s20 4,6 | s21 5,2 | s22 11,6 | s23 7,3 | s24 5,3 | s25 4,0 | s26 2,9 | s27 4,2 | s28 4,7 | s29 3,1 | s30 ~7,4. Không cảnh <1 s; chỉ 1 cảnh <2 s (s02); clip ≤12 s; ảnh ≤10 s; hai khối minh họa 17,9 và 21,5 s tách nhau 53 s tư liệu.",
+  "text_layers": "Thẻ: mốc phóng 3,3-6,8 s; mốc hội ngộ 55,5-59,0 s; tàu 30 cm 140,1-143,6 s; chú thích I31 ~180 s. Mọi khung 60 s ≤2 lớp (trần 4). Không thẻ trên 0-3,2 s đầu chương, không thẻ trong o02, cảnh có infocard không có caption.",
+  "real_ratio": "Minh họa 39,4 s / ~198 s ≈ 20%; ảnh đứng yên không có (mọi ảnh có motion); đứng thay: s27 (I31).",
+  "reuse": "Ảnh dùng lại: I20 (s24, ch02 đã dùng), I01 (s28, callback lần 4), I27 (s21, ch01 chỉ dùng bản cắt nền M15), I13 làm cả cảnh s23 và asset M53. Đoạn F01/F02 không trùng ch00-ch02 (đã đối chiếu: ch00 F01 686,6-688,7, 694,0-696,5, 802,6-806,6; F02 2182,2-2191,3; ch02 F02 2244,1-2248,7). Chưa xem được ch03/ch04 (chưa có edl_ch03/04): người chạy máy kiểm trùng I02, I03, I13, I26, I30, I31 và các đoạn F01 715-858, F02 2140-2278 khi ghép.",
+  "oton_o02": "CẦN người chạy máy thêm vào oton.yaml o02: speaker_absent: \"Kein unbenutztes Bild von Lovell aus 1965 (I09/I19 in ch02 verwendet, I21 ist von 1970); Bild zeigt, was er beschreibt: Gemini Nase an Nase\". Không thì plan_lint M3 báo lỗi.",
+  "kraft": "Không thẻ nhân vật Chris Kraft: không có ảnh/phim xác định đúng ông chưa dùng, facts.md chỉ có tên (F47), không vai trò/tuổi.",
+  "frame_check": "Điểm vào/ra đã soi bằng khung trích trực tiếp (ffmpeg -ss trước -i như prep_assets): F01 715,3/717,5 phòng Houston, 720,3 mối hòa hình; 781-789 cửa sổ có chữ thập; 789,4-796 điểm sáng; 809-815 toàn cảnh; 820-847 cận mũi có cờ; 848,6-853 tàu lùi xa; F02 2216-2237 sườn UNITED STATES. Lưu ý: khung cache của tờ ứng viên trang 12 (B1 739,1) lệch so với khung trích lại — không dùng đoạn 738-745.",
+  "illus_numbers": "Số trên minh họa: 6A, 7 (tên tàu), ~2.000 km (num_ok, F44), Wostok 3/4 và ~5 km (F49). Thẻ: 15. Dezember 1965, 8:37, Rampe 19 (F43, F15); 14:33 (F47); 0,3 m (F50).",
+  "images": "Tạo bằng 9router: M51 (nền vành Trái Đất), M54 (nền trời sao), M55 (quả cầu Trái Đất, ref Blue Marble, soi đúng chi tiết). Ảnh thật cắt nền: M52 (Gemini 7 từ I02), M53 (Gemini 6A từ I13). Đường dẫn 'media/images/' theo mẫu nhiệm vụ; người chạy máy đặt đúng chỗ bộ dựng đọc."
+ }
+}

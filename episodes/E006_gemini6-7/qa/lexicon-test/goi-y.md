@@ -1,0 +1,21 @@
+# Gợi ý tên lạ (máy, names.py) — Opus chép tên thật vào terms.txt
+
+- Cockpit: Löst er sich beim Abheben, läuft im Cockpit eine Uhr an.
+- Team: Hineingeholfen hat ihnen ein Team, das jede Mercury- und jede Gemini-Kapsel auf der Rampe verschließt.
+- Leader: Er ist der Pad Leader.
+- Countdown: Der Countdown für Gemini 6 wird abgebrochen.
+- Idee: Noch am selben Tag haben zwei Manager des Kapselherstellers McDonnell eine Idee.
+- Lovell: Jim Lovell, 37, Pilot.
+- Cape: Acht Tage später wird es am Cape niemand aussprechen.
+- Reaktion: Seine erste Reaktion, so überliefert es die offizielle NASA-Geschichte des Gemini-Programms: „Oh Mann, ihr seid verrückt!“
+- Teams: Doch die Teams sind schneller als geplant.
+- Überwachungssystem: Ein Überwachungssystem bemerkt, dass etwas nicht stimmt.
+- Bean: Im Kontrollraum am Cape sitzt Al Bean, selbst Astronaut, vor einem Bildschirm.
+- Ernstfall: Was die Bodenmannschaft im Ernstfall gesehen hätte, beschreibt Stafford 1997 so: „zwei Römische Lichter“.
+- Rendezvous: Ein Rendezvous, sagt Schirra, ist erst vorbei, wenn beide stillstehen, ganz still, ohne jede Bewegung zueinander.
+- Heeresakademie: Gemeint ist Borman, als Einziger der vier ein Absolvent der Heeresakademie West Point.
+- Marineakademie: Die anderen drei kommen von der Marineakademie.
+- Modell: Ein Modell namens „Little Lady“.
+- Roughing: Borman liest Mark Twain, „Roughing It“.
+- Mohawk: Lovell liest „Drums along the Mohawk“.
+- Skylab-Flügen: In den USA hält der Rekord bis zu den Skylab-Flügen 1973.

@@ -1,0 +1,460 @@
+{
+ "chapter": "ch01",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch01_1.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch01_1.s1",
+   "at": "ch01_1",
+   "seg": "ch01_1",
+   "text": "Montag, 25. Oktober 1965. Auch damals sitzen Schirra und Stafford auf Rampe 19 in ihrer Kapsel.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I16",
+     "src": "I16",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I28",
+     "src": "I28",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_01.jpg",
+   "id": "ch01_1.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch01_1.s2",
+   "at": "ch01_1:Hineingeholfen",
+   "seg": "ch01_1",
+   "text": "Hineingeholfen hat ihnen ein Team, das jede Mercury- und jede Gemini-Kapsel auf der Rampe verschließt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I16",
+     "src": "I16",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I28",
+     "src": "I28",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_01.jpg",
+   "id": "ch01_1.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch01_1.s3",
+   "at": "ch01_1:Sein",
+   "seg": "ch01_1",
+   "text": "Sein Chef kommt aus Berlin. Guenter Wendt, 42 Jahre alt, seit 1949 in den USA. Er ist der Pad Leader.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I16",
+     "src": "I16",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I28",
+     "src": "I28",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch01_2.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch01_2.s1",
+   "at": "ch01_2",
+   "seg": "ch01_2",
+   "text": "Gemini 6 soll im Orbit an ein unbemanntes Ziel heranfliegen und andocken: die Agena.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I23",
+     "src": "I23",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I24",
+     "src": "I24",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch01_2.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch01_2.s2",
+   "at": "ch01_2:Sie",
+   "seg": "ch01_2",
+   "text": "Sie startet zuerst, um zehn Uhr, von einer anderen Rampe, auf einer Atlas-Rakete.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I23",
+     "src": "I23",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I24",
+     "src": "I24",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch01_2.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch01_2.s3",
+   "at": "ch01_2:Die#2",
+   "seg": "ch01_2",
+   "text": "Die Agena trennt sich sauber. Dann, gut sechs Minuten nach dem Start, bricht jeder Kontakt ab.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I23",
+     "src": "I23",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I24",
+     "src": "I24",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch01_2.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch01_2.s4",
+   "at": "ch01_2:Ein#4",
+   "seg": "ch01_2",
+   "text": "Ein Radar der Air Force verfolgt danach etwas, das wie rund fünf Teile aussieht. Die Agena ist zerbrochen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I23",
+     "src": "I23",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I24",
+     "src": "I24",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch01_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_4.s1",
+   "at": "ch01_4",
+   "seg": "ch01_4",
+   "text": "Noch am selben Tag haben zwei Manager des Kapselherstellers McDonnell eine Idee.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I09",
+     "src": "I09",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I12",
+     "src": "I12",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "C",
+     "sid": "I19",
+     "src": "I19",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch01_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_4.s2",
+   "at": "ch01_4:Wenn",
+   "seg": "ch01_4",
+   "text": "Wenn das Ziel fehlt, nehmt doch ein anderes. Gemini 7 soll ohnehin bald starten, für einen Rekordflug von fast zwei Wochen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I09",
+     "src": "I09",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I12",
+     "src": "I12",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "C",
+     "sid": "I19",
+     "src": "I19",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch01_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_4.s3",
+   "at": "ch01_4:Warum",
+   "seg": "ch01_4",
+   "text": "Warum nicht Gemini 6 hinterherschicken, während Gemini 7 oben kreist?",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I09",
+     "src": "I09",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I12",
+     "src": "I12",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "C",
+     "sid": "I19",
+     "src": "I19",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch01_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_4.s4",
+   "at": "ch01_4:Ein#4",
+   "seg": "ch01_4",
+   "text": "Ein bemanntes Raumschiff als Ziel für ein zweites.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I09",
+     "src": "I09",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I12",
+     "src": "I12",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "C",
+     "sid": "I19",
+     "src": "I19",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch01_6.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_6.s1",
+   "at": "ch01_6",
+   "seg": "ch01_6",
+   "text": "Der Haken: Beide Kapseln müssen von derselben Rampe starten. Erst Gemini 7.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@553.0",
+     "src": "F01",
+     "start": 556.0,
+     "end": 560.07,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@560.1",
+     "src": "F01",
+     "start": 560.07,
+     "end": 567.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I01",
+     "src": "I01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch01_6.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_6.s2",
+   "at": "ch01_6:Dann",
+   "seg": "ch01_6",
+   "text": "Dann, nur Tage später, Gemini 6A.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@553.0",
+     "src": "F01",
+     "start": 556.0,
+     "end": 560.07,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@560.1",
+     "src": "F01",
+     "start": 560.07,
+     "end": 567.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I01",
+     "src": "I01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  }
+ ],
+ "tokens": 6000,
+ "frames": {
+  "file": 14
+ }
+}

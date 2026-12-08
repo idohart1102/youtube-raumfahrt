@@ -1,0 +1,902 @@
+{
+ "ch00_1|I01|đúng|07816f798bd8": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh ghi đúng lần khai hỏa rồi tắt máy của Titan II mang Gemini 6 tại bệ 19 sáng 12/12/1965. [NASA](https://www.nasa.gov/gallery/gemini-vi/)"
+ },
+ "ch00_1|I17|đúng|07816f798bd8": {
+  "verdict": "SAI",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Đây là ảnh tập thể Mercury Seven có Wally Schirra, dễ bị hiểu nhầm là ảnh tổ bay Gemini 6 gồm Schirra và Stafford. [NASA](https://www.nasa.gov/project-mercury/)"
+ },
+ "ch00_1|I05|đúng|07816f798bd8": {
+  "verdict": "SAI",
+  "etype": "đứng thay bị gán ngày/nơi",
+  "note": "Ảnh chụp đúng Stafford và Schirra trong khoang Gemini 6 ở bệ 19, nhưng thuộc đợt đếm ngược ngày 15/12, trong khi lời đặt cảnh này vào sáng 12/12. [Hồ sơ ảnh S65-59961](https://dc.swosu.edu/staf_nasa/41/)"
+ },
+ "ch00_1|F01 11:17-11:28|đúng|07816f798bd8": {
+  "verdict": "SAI",
+  "etype": "đứng thay bị gán ngày/nơi",
+  "note": "Các khung chuẩn bị khoang nằm trong chuỗi phim dẫn tới lần Gemini 6 rời bệ ngày 15/12, nên ghép với lời hiện tại dễ khiến người xem tưởng đây là cảnh trong lần thử ngày 12/12. [Phim NASA](https://commons.wikimedia.org/wiki/File:Project_Gemini_Mission_Review_NASA_1965.webm)"
+ },
+ "ch00_1|I07|đúng|07816f798bd8": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh ghi đúng Schirra đi trước và Stafford theo sau khi tổ bay Gemini 6 đến bệ 19 trong đợt đếm ngược ngày 12/12/1965. [Hồ sơ ảnh S65-61916](https://dc.swosu.edu/staf_nasa/35/)"
+ },
+ "ch00_3|I01|đúng|44c0032f972d": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh ghi đúng sự cố tắt máy ngày 12/12 và cho thấy Titan II vẫn đứng trên bệ giữa khói. [NASA](https://www.nasa.gov/gallery/gemini-vi/)"
+ },
+ "ch00_3|I06|đúng|44c0032f972d": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Có thể dùng ảnh phòng điều khiển bệ 19 của Gemini 6 làm cảnh nền, nhưng tránh gán ảnh đếm ngược ngày 15/12 cho khoảnh khắc tuột phích hoặc tắt máy sáng 12/12. [Hồ sơ ảnh S65-61804](https://boudewijnhuijgens.getarchive.net/amp/media/gemini-titan-gt-6-blockhouse-activity-cape-c9d933)"
+ },
+ "ch00_4|I15|đúng|fa25dd3d06ca": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Sơ đồ minh họa trình tự thoát hiểm bằng ghế phóng Gemini, nên giữ lời ở dạng giả định để người xem khỏi hiểu rằng Schirra đã kéo vòng. [Sơ đồ NASA S64-02586](https://commons.wikimedia.org/wiki/File:Gemini_ejection_-_sequence_of_events.jpg)"
+ },
+ "ch00_4|I14|đúng|fa25dd3d06ca": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Bản vẽ minh họa ghế phóng Gemini, nên dùng ở câu giải thích cơ chế và tránh để người xem hiểu rằng Schirra đã kéo vòng. [Sơ đồ kỹ thuật](https://commons.wikimedia.org/wiki/File:Use_of_Gemini_ejection_seats.jpg)"
+ },
+ "ch00_4|I17|đúng|fa25dd3d06ca": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Schirra có mặt trong ảnh tập thể Mercury Seven, nên chỉ dùng để nhận diện ông và tránh gắn ảnh với cảnh đếm ngược của Gemini 6A. [NASA](https://www.nasa.gov/project-mercury/)"
+ },
+ "ch00_5|F01 13:16-13:30|đúng|cf4748f142dd": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Phim NASA cho thấy Gemini 7 trong cuộc gặp trên quỹ đạo với Gemini 6A, phù hợp với phần lời giới thiệu cuộc hẹn. [Phim NASA](https://commons.wikimedia.org/wiki/File:Project_Gemini_Mission_Review_NASA_1965.webm)"
+ },
+ "ch00_5|I09|đúng|cf4748f142dd": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Chân dung tổ bay Gemini 7 cho thấy đúng Jim Lovell bên trái và Frank Borman bên phải. [Ảnh tổ bay](https://www.dvidshub.net/image/730405/portrait-gemini-7-prime-crew-borman-and-lovell)"
+ },
+ "ch00_5|F02 36:16-36:33|đúng|cf4748f142dd": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh khoang tàu trong vùng tối và mây Trái Đất thuộc chuỗi phim về cuộc gặp Gemini 6A–Gemini 7 trên quỹ đạo. [Phim NASA](https://images.nasa.gov/details/HD%20049%20Mercury_Gemini_Apollo_Resource%20Reel%201)"
+ },
+ "ch00_5|I04|đúng|cf4748f142dd": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh cho thấy Gemini 7 qua cửa sổ Gemini 6A trong cuộc gặp trên quỹ đạo ngày 15/12/1965. [NASA](https://www.nasa.gov/gallery/gemini-vii/)"
+ },
+ "ch01_1|I05|đúng|cc9870bba1fb": {
+  "verdict": "SAI",
+  "etype": "đứng thay bị gán ngày/nơi",
+  "note": "Ảnh chụp Stafford và Schirra trong khoang tại bệ 19 ngày 15/12/1965, còn lời đang gắn cảnh hai người ngồi trong khoang với ngày 25/10/1965. [Hồ sơ ảnh S65-59961](https://dc.swosu.edu/staf_nasa/41/)"
+ },
+ "ch01_1|F02 34:42-35:12|đúng|cc9870bba1fb": {
+  "verdict": "SAI",
+  "etype": "đứng thay bị gán ngày/nơi",
+  "note": "Cảnh kỹ thuật viên McDonnell đóng cửa khoang nằm trong chuỗi chuẩn bị phóng Gemini 6A tháng 12, nên dễ bị hiểu là cảnh ngày 25/10 khi đặt dưới lời này. [Phim NASA](https://images.nasa.gov/details/HD%20049%20Mercury_Gemini_Apollo_Resource%20Reel%201)"
+ },
+ "ch01_1|I16|đúng|cc9870bba1fb": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Dùng ảnh Guenter Wendt thời Friendship 7 ở câu giới thiệu Pad Leader và tránh gắn khung này với bệ 19 ngày 25/10/1965. [Chú thích ảnh](https://www.justapedia.org/G%C3%BCnter_Wendt)"
+ },
+ "ch01_3|I06|đúng|089536a8c901": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Đây là phòng điều khiển phóng tại bệ 19 ngày 15/12, nên tránh đặt ảnh ở câu báo «No joy» từ Úc hoặc gán nó cho lần hủy đếm ngược tháng 10. [Ảnh NASA S65-61804](https://boudewijnhuijgens.getarchive.net/media/gemini-titan-gt-6-blockhouse-activity-cape-c9d933)"
+ },
+ "ch01_3|I05|đúng|089536a8c901": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Ảnh cho thấy Stafford trong khoang trước giờ phóng ngày 15/12, nên tránh dùng ở câu kể Schirra và Stafford rời khoang sau khi hủy phóng. [Ảnh NASA S65-59961](https://dc.swosu.edu/staf_nasa/41/)"
+ },
+ "ch01_3|F01 9:50-10:05|đúng|089536a8c901": {
+  "verdict": "SAI",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Đây là cảnh quỹ đạo trong phần Gemini 7 của phim NASA, dễ khiến các vật sáng bị hiểu là mục tiêu Agena vừa mất liên lạc trong lần phóng Gemini 6 tháng 10. [Phim NASA](https://commons.wikimedia.org/wiki/File:Project_Gemini_Mission_Review_NASA_1965.webm)"
+ },
+ "ch01_4|I12|đúng|e75d205b375c": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh kiểm tra hệ thống trong khoang Gemini 7 tại bệ 19 khớp với câu nói tàu đang chuẩn bị cho chuyến bay dài ngày. [Ảnh NASA S65-61835](https://itoldya420.getarchive.net/media/technicians-assist-gemini-7-prime-crew-in-systems-checks-e5bd4d)"
+ },
+ "ch01_4|I19|đúng|e75d205b375c": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Chân dung tổ chính và tổ dự bị bên mô hình Gemini 7 phù hợp với câu giới thiệu sứ mệnh sắp phóng. [Bộ ảnh NASA Gemini VII](https://www.nasa.gov/gallery/gemini-vii/)"
+ },
+ "ch01_4|I09|đúng|e75d205b375c": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Chân dung Jim Lovell và Frank Borman phù hợp với câu giới thiệu Gemini 7 là tàu có người lái được đề xuất làm mục tiêu gặp nhau trên quỹ đạo. [Bộ ảnh NASA Gemini VII](https://www.nasa.gov/gallery/gemini-vii/)"
+ },
+ "ch01_6|F01 9:16-9:27|đúng|e85cc222fcf0": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh bệ 19 ngay trước lần phóng Gemini 7 khớp với lời kể Gemini 7 dùng bệ này trước Gemini 6A. [Phim NASA](https://commons.wikimedia.org/wiki/File:Project_Gemini_Mission_Review_NASA_1965.webm)"
+ },
+ "ch01_6|I01|đúng|e85cc222fcf0": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Dùng ảnh lần Gemini 6A tắt động cơ ngày 12/12 để minh họa bệ phóng chung LC‑19, tránh đồng bộ với câu khiến người xem tưởng đây là lần cất cánh thành công. [NASA](https://www.nasa.gov/missions/gemini/55-years-ago-the-spirit-of-76-the-first-rendezvous-in-space/)"
+ },
+ "ch02_1|F01 8:52-8:56|đúng|bdfae22358ad": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh Borman và Lovell mặc bộ đồ áp suất trước khi phóng khớp phần giới thiệu tổ bay Gemini 7. [NASA](https://www.nasa.gov/missions/gemini/55-years-ago-the-spirit-of-76-the-first-rendezvous-in-space/)"
+ },
+ "ch02_1|F01 9:07-9:20|đúng|bdfae22358ad": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh tổ bay Gemini 7 đi về phía thang máy ở bệ 19 khớp giai đoạn chuẩn bị phóng ngày 4/12. [NASA](https://www.nasa.gov/image-article/gemini-vii-crew-walks-elevator-pad-19/)"
+ },
+ "ch02_1|I09|đúng|bdfae22358ad": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Chân dung chính thức của Borman và Lovell dùng đúng ở câu giới thiệu hai thành viên tổ bay Gemini 7. [Ảnh lưu trữ NASA](https://commons.wikimedia.org/wiki/File:Portrait_of_Gemini_7_Prime_Crew_Borman_and_Lovell_DVIDS730405.jpg)"
+ },
+ "ch02_2|F01 9:31-9:41|đúng|17796c45360a": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Tên lửa Gemini 7 rời bệ, khớp tiếng gọi «Liftoff». [Phim NASA](https://commons.wikimedia.org/wiki/File:Project_Gemini_Mission_Review_NASA_1965.webm#t=9:31)"
+ },
+ "ch02_3|I12|đúng|01a36fe35895": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh kiểm tra hệ thống cho thấy hai người ngồi trong chính khoang Gemini 7, phù hợp với lời mô tả độ chật. [Ảnh lưu trữ NASA](https://itoldya420.getarchive.net/media/technicians-assist-gemini-7-prime-crew-in-systems-checks-e5bd4d)"
+ },
+ "ch02_3|I19|đúng|01a36fe35895": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Ảnh tổ chính và tổ dự bị bên mô hình Gemini 7 có thể minh họa bố trí hai ghế, miễn lời dẫn tránh gọi mô hình là khoang họ đã sống trong gần hai tuần. [Ảnh lưu trữ NASA](https://nara.getarchive.net/amp/media/gemini-titan-gt-vii-prime-and-backup-crew-program-62a132)"
+ },
+ "ch02_4|F01 8:52-8:56|đúng|c2fc0d0b3ae6": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh trước phóng cho thấy Borman và Lovell mặc đúng bộ đồ G5C nhẹ, nên đặt ở câu giới thiệu bộ đồ rồi chuyển cảnh khi lời sang mốc Lovell cởi đồ trên quỹ đạo. [NASA](https://www.nasa.gov/missions/gemini/55-years-ago-the-spirit-of-76-the-first-rendezvous-in-space/)"
+ },
+ "ch02_4|F02 38:46-38:56|đúng|c2fc0d0b3ae6": {
+  "verdict": "SAI",
+  "etype": "sai người",
+  "note": "Hai người trước chảo radar là Neil Armstrong và David Scott của Gemini VIII, còn lời kể nói về Lovell và Borman. [NASA](https://www.nasa.gov/missions/gemini/geminis-first-docking-turns-to-wild-ride-in-orbit/)"
+ },
+ "ch02_4|I09|đúng|c2fc0d0b3ae6": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Dùng làm chân dung tổ bay Gemini 7 và tránh để lời giới thiệu quần áo bay xanh cùng mũ phi công trong ảnh như bộ đồ áp suất G5C có mũ trùm. [Ảnh NASA S65-41825](https://commons.wikimedia.org/wiki/File:Portrait_of_Gemini_7_Prime_Crew_Borman_and_Lovell_DVIDS730405.jpg)"
+ },
+ "ch02_5|F01 11:02-11:17|đúng|1b28ccb7f9d8": {
+  "verdict": "SAI",
+  "etype": "đứng thay bị gán ngày/nơi",
+  "note": "Cảnh xe chở tầng Titan II phù hợp với lời kể, nhưng cần cắt trước khung đề ngày 15/12 vì lời đang nói về việc dựng tên lửa ngày 5/12. [Phim NASA](https://commons.wikimedia.org/wiki/File:Project_Gemini_Mission_Review_NASA_1965.webm)"
+ },
+ "ch02_5|F01 11:34-11:39|đúng|1b28ccb7f9d8": {
+  "verdict": "SAI",
+  "etype": "đứng thay bị gán ngày/nơi",
+  "note": "Đúng Titan II của Gemini 6A, nhưng khói ở khung cuối thuộc lần phóng ngày 15/12, trong khi lời đang kể việc dựng tên lửa và lắp khoang ngày 5/12. [Phim NASA](https://commons.wikimedia.org/wiki/File:Project_Gemini_Mission_Review_NASA_1965.webm)"
+ },
+ "ch02_6|I16|đúng|e1f72e0b0499": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Đây là Guenter Wendt thời Friendship 7, nên dùng làm chân dung và tránh để lời gán ảnh cho lúc ông nhận lịch Gemini 6A hoặc thốt lên câu được trích. [Chú thích ảnh](https://www.justapedia.org/G%C3%BCnter_Wendt)"
+ },
+ "ch02_6|F02 34:33-34:42|đúng|e1f72e0b0499": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Cảnh cho thấy kỹ thuật viên hỗ trợ tổ bay Gemini 6A vào khoang ngày 15/12, còn lời kể việc đích thân Wendt nhận lịch và các khung này chưa cho phép nhận diện ông. [Phim NASA](https://commons.wikimedia.org/wiki/File:Project_Gemini_Mission_Review_NASA_1965.webm)"
+ },
+ "ch02_6|F02 35:12-35:20|đúng|e1f72e0b0499": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Các khung cho thấy đội kỹ thuật thao tác ở cửa khoang và chưa đủ để nhận diện Wendt trong đoạn lời kể phản ứng của chính ông khi xem lịch."
+ },
+ "ch02_7|I07|đúng|c7bd8a1756c6": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Schirra và Stafford đang đến bệ 19 ở Cape Kennedy trong buổi chuẩn bị phóng Gemini 6A sáng 12/12/1965, đúng tổ bay và đúng buổi lời đang kể. [Ảnh NASA S65-61916](https://dc.swosu.edu/staf_nasa/35/)"
+ },
+ "ch02_7|F01 11:17-11:24|đúng|c7bd8a1756c6": {
+  "verdict": "SAI",
+  "etype": "đứng thay bị gán ngày/nơi",
+  "note": "Cảnh thao tác bên cửa khoang nằm ngay sau bảng đề ngày 15/12/1965, trong khi lời kể việc Wendt đóng rồi mở cửa khoang ngày 12/12. [Phim NASA](https://commons.wikimedia.org/wiki/File:Project_Gemini_Mission_Review_NASA_1965.webm)"
+ },
+ "ch02_7|F02 34:18-34:26|đúng|c7bd8a1756c6": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Khung hình cho thấy các phi hành gia bước xuống cầu thang của nhà thay đồ, còn lời đang kể thao tác đóng và mở cửa khoang của Wendt."
+ },
+ "ch03_1|I01|đúng|3adf42e31663": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh ghi đúng lần Titan II của Gemini VI-A khai hỏa tại bệ 19 lúc 9 giờ 54 ngày 12/12/1965. [Hồ sơ NASA](https://www.nasa.gov/gallery/gemini-vi/)"
+ },
+ "ch03_1|I06|đúng|3adf42e31663": {
+  "verdict": "SAI",
+  "etype": "đứng thay bị gán ngày/nơi",
+  "note": "Ảnh chụp đúng phòng điều khiển ở bệ 19 nhưng thuộc lần đếm ngược ngày 15/12, nên đặt dưới lời dẫn 9 giờ 54 dễ khiến người xem hiểu đó là lần phóng hụt ngày 12/12. [Ảnh NASA S65-61804](https://boudewijnhuijgens.getarchive.net/media/gemini-titan-gt-6-blockhouse-activity-cape-c9d933)"
+ },
+ "ch03_1|F01 11:24-11:28|đúng|3adf42e31663": {
+  "verdict": "SAI",
+  "etype": "đứng thay bị gán ngày/nơi",
+  "note": "Cận cảnh tổ bay thuộc chuỗi chuẩn bị phóng ngày 15/12, còn mốc 9 giờ 54 và đồng hồ buồng lái trong lời thuộc lần phóng hụt ngày 12/12. [Phim NASA](https://commons.wikimedia.org/wiki/File:Project_Gemini_Mission_Review_NASA_1965.webm)"
+ },
+ "ch03_2|I01|đúng|4584c0fe8ffa": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh ghi đúng vụ tắt động cơ ngày 12/12/1965, với Titan II vẫn đứng trên bệ 19 giữa khói xả. [Hồ sơ NASA](https://www.nasa.gov/gallery/gemini-vi/)"
+ },
+ "ch03_2|F01 11:34-11:39|đúng|4584c0fe8ffa": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh khói ở bệ 19 dẫn ngay sang cú cất cánh thành công ngày 15/12, trong khi lời kể động cơ tắt và tên lửa vẫn đứng tại bệ. [Phim NASA](https://commons.wikimedia.org/wiki/File:Project_Gemini_Mission_Review_NASA_1965.webm)"
+ },
+ "ch03_3|I17|đúng|6f982508fa36": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Ảnh tập thể Mercury Seven có Schirra ở ngoài cùng bên trái hàng trước, nên tránh lời dẫn khiến người xem tưởng ảnh chụp ông lúc phát câu báo áp suất qua vô tuyến trên Gemini VI-A. [Chú thích ảnh của NASA](https://www.nasa.gov/wp-content/uploads/2023/03/dressing-for-altitude-ebook-tagged.pdf#page=239)"
+ },
+ "ch03_3|F01 11:24-11:28|đúng|6f982508fa36": {
+  "verdict": "SAI",
+  "etype": "sai người",
+  "note": "Cận cảnh nằm trong đoạn chuẩn bị phóng Gemini VII và dễ khiến người xem tưởng phi hành gia trong hình là Schirra đang báo qua vô tuyến. [Phim NASA](https://commons.wikimedia.org/wiki/File:Project_Gemini_Mission_Review_NASA_1965.webm)"
+ },
+ "ch03_4|I06|đúng|741cc4a8adcd": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Ảnh toàn cảnh đúng phòng điều khiển ở Cape nhưng chụp ngày 15/12 và không xác định được Al Bean tại màn hình trong buổi hủy phóng. [Ảnh lưu trữ NASA](https://commons.wikimedia.org/wiki/File:GEMINI-TITAN_(GT)-6_-_BLOCKHOUSE_ACTIVITY_-_CAPE_(s65-61804).jpg)"
+ },
+ "ch03_4|F01 11:50-12:02|đúng|741cc4a8adcd": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Các cảnh phòng điều khiển nằm trong đoạn phóng Gemini VII và không xác nhận được Al Bean đang theo dõi lần phóng hụt của Gemini VI-A. [Phim NASA](https://commons.wikimedia.org/wiki/File:Project_Gemini_Mission_Review_NASA_1965.webm)"
+ },
+ "ch03_5|I05|đúng|c224e95bbca1": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "NASA xác nhận Stafford ở tiền cảnh và Schirra khuất một phần phía sau trong khoang Gemini VI-A lúc đếm ngược trước phóng. [Chú thích ảnh NASA](https://www.nasa.gov/image-article/inside-gemini-vi-spacecraft-december-1965/)"
+ },
+ "ch03_5|F01 11:19-11:28|đúng|c224e95bbca1": {
+  "verdict": "SAI",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Cảnh đưa tổ bay vào khoang thuộc đoạn chuẩn bị phóng Gemini VII nên sẽ gán nhầm hình cho Schirra và Stafford trên Gemini VI-A. [Phim NASA](https://commons.wikimedia.org/wiki/File:Project_Gemini_Mission_Review_NASA_1965.webm)"
+ },
+ "ch03_5|I15|đúng|c224e95bbca1": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Sơ đồ NASA minh họa trình tự thoát hiểm tại bệ phóng, nên giữ lời ở dạng giả định để người xem khỏi hiểu rằng tổ bay đã kích hoạt ghế phóng. [Sơ đồ NASA](https://commons.wikimedia.org/wiki/File:Gemini_ejection_-_sequence_of_events.jpg)"
+ },
+ "ch03_6|I17|đúng|6f6ab8d45ed1": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Đây là ảnh nhóm Mercury Seven với Schirra ngoài cùng bên trái hàng trước, dùng được khi lời giữ rõ đây là hồi tưởng về Gemini VI-A. [Chú thích ảnh NASA](https://www.nasa.gov/wp-content/uploads/2023/03/dressing-for-altitude-ebook-tagged.pdf#page=239)"
+ },
+ "ch03_6|I14|đúng|6f6ab8d45ed1": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Hình cắt bổ của NASA minh họa phương án dùng ghế phóng Gemini, nên giữ nguyên câu điều kiện của Schirra để tránh gợi rằng ông đã phóng ghế. [Minh họa NASA](https://www.nasa.gov/wp-content/uploads/2024/09/sp-4002.pdf#page=48)"
+ },
+ "ch03_7|I14|đúng|f9dd6ca298e0": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Dùng sơ đồ ghế phóng Gemini để minh họa giả định kéo vòng, giữ lời ở thể giả định để người xem hiểu ghế chưa được kích hoạt."
+ },
+ "ch03_8|I15|đúng|e38098fe5a70": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Sơ đồ minh họa trình tự phóng ghế khỏi bệ, nên tránh giới thiệu nó như bản ghi một lần phóng ghế của Stafford và Schirra."
+ },
+ "ch03_8|I18|đúng|e38098fe5a70": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Chân dung năm 1966 dùng được ở câu nói về dự tính đau lưng của Stafford, miễn là lời không gán ảnh cho ngày hủy phóng."
+ },
+ "ch03_9|I05|đúng|3214699f0d9c": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Ảnh Stafford và Schirra trong khoang Gemini 6A trước khi đóng cửa ngày 15/12 chỉ hợp làm cảnh minh họa phần đầu và cần cắt trước câu khẳng định có thử nghiệm tại China Lake. [Hồ sơ ảnh S65-59961](https://dc.swosu.edu/staf_nasa/41/)"
+ },
+ "ch03_9|I14|đúng|3214699f0d9c": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Sơ đồ chỉ cho thấy cơ chế ghế phóng Gemini, nên đặt dưới câu khẳng định có thử nghiệm tại China Lake sẽ khiến người xem dễ hiểu đó là sơ đồ của chính thử nghiệm ấy."
+ },
+ "ch03_9|I18|đúng|3214699f0d9c": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Chân dung đúng Stafford và dùng được ở câu dẫn lời ông, nhưng cần cắt ở câu khẳng định có thử nghiệm tại China Lake."
+ },
+ "ch03_10|F01 13:30-13:40|đúng|c2f9dd4f0d3f": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Các khung cho thấy cảnh hai tàu gặp nhau trên quỹ đạo, nên đặt ở câu cuối về cuộc gặp suýt bị lỡ và tránh gán cảnh này cho Chủ nhật 12/12. [Phim NASA](https://commons.wikimedia.org/wiki/File:Project_Gemini_Mission_Review_NASA_1965.webm)"
+ },
+ "ch03_10|I04|đúng|c2f9dd4f0d3f": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Gemini 7 được chụp từ Gemini 6A lúc hai tàu gặp nhau ngày 15/12, nên dùng ở câu cuối về cuộc gặp suýt bị lỡ và tránh gán ảnh cho Chủ nhật 12/12. [Hồ sơ ảnh NASA](https://images.nasa.gov/details/S65-63220)"
+ },
+ "ch03_10|I01|đúng|c2f9dd4f0d3f": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh ghi đúng vụ tắt động cơ Gemini 6A ngày 12/12, bối cảnh của quyết định dùng ghế phóng, còn mốc sáu ngày trên quỹ đạo thuộc về Gemini 7. [NASA](https://www.nasa.gov/missions/gemini/55-years-ago-the-spirit-of-76-the-first-rendezvous-in-space/)"
+ },
+ "ch03_11|I17|đúng|cd38a0345160": {
+  "verdict": "SAI",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Schirra có mặt trong ảnh tập thể Mercury Seven, dễ bị nhầm thành tổ bay Gemini 6A khi ghép với lời về quyết định của ông. [NASA](https://www.nasa.gov/wp-content/uploads/2023/03/dressing-for-altitude-ebook-tagged.pdf#page=239)"
+ },
+ "ch03_11|I01|đúng|cd38a0345160": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh ghi đúng sự cố trên bệ phóng khi Schirra quyết định ở lại khoang, sự việc được hội nghị NASA nhắc lại sau đó. [NASA](https://www.nasa.gov/missions/gemini/55-years-ago-the-spirit-of-76-the-first-rendezvous-in-space/)"
+ },
+ "ch03_12|I16|đúng|b695ee945fe9": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cận cảnh đúng Guenter Wendt, dùng được ở câu giới thiệu ông và đội kỹ thuật khi họ trở lại khoang."
+ },
+ "ch03_12|F01 11:17-11:24|đúng|b695ee945fe9": {
+  "verdict": "SAI",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Ba khung thuộc cảnh chuẩn bị phóng Gemini 7, trong khi lời kể Schirra và Stafford rời khoang Gemini 6A lúc 11:33. [Phim tư liệu NASA](https://commons.wikimedia.org/wiki/File:Project_Gemini_Mission_Review_NASA_1965.webm)"
+ },
+ "ch03_12|I07|đúng|b695ee945fe9": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Ảnh cho thấy Schirra và Stafford đi lên dốc tới bệ 19 trước giờ phóng, ngược với diễn biến rời khoang lúc 11:33 sau sự cố. [NASA](https://www.nasa.gov/gallery/gemini-vi/)"
+ },
+ "ch03_13|I01|đúng|bd47fe561958": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh Gemini 6A tắt động cơ trên bệ cho thấy đúng sự cố mà lời dẫn đang thuật lại qua thông báo với báo chí. [NASA](https://www.nasa.gov/history/SP-4002/p3a.htm)"
+ },
+ "ch03_13|I06|đúng|bd47fe561958": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Ảnh chụp phòng điều khiển trong những phút cuối đếm ngược ngày 15/12, còn lời đang kể thông báo với báo chí sau lần hủy phóng. [Chú thích ảnh NASA S65-61804](https://boudewijnhuijgens.getarchive.net/media/gemini-titan-gt-6-blockhouse-activity-cape-c9d933)"
+ },
+ "ch03_14|I01|đúng|6c2b2f3ad14d": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh Titan II còn trên bệ LC-19 cho thấy chính lần khởi động bất thành mà các đường cong lực đẩy được dùng để phân tích. [NASA](https://www.nasa.gov/mission/gemini-vi/)"
+ },
+ "ch04_1|F02 33:26-33:44|đứng thay|5368a90fe4ff": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh cận hai vòi phun dùng được để minh họa cụm động cơ, nhưng tránh giới thiệu đây là bản ghi lực đẩy hoặc chỉ một vòi phun là động cơ số hai."
+ },
+ "ch04_3|F01 8:18-8:22|đứng thay|4cd1f558a6e3": {
+  "verdict": "SAI",
+  "etype": "đứng thay bị gán ngày/nơi",
+  "note": "Cảnh thao tác tại bàn điều khiển dễ bị hiểu là hình ghi lại lúc kỹ sư chạy vào báo đã tìm thấy nắp nhựa vào khoảng chín giờ sáng hôm sau."
+ },
+ "ch04_7|I01|đúng|a48d2ae1859d": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Ảnh ghi vụ dừng động cơ tại LC-19 ở Cape Canaveral, còn chi tiết về chiếc nắp bị bỏ quên có xuất xứ từ Baltimore thiếu hình tương ứng. [NASA](https://www.nasa.gov/mission/gemini-vi/)"
+ },
+ "ch04_7|F02 33:39-33:44|đúng|a48d2ae1859d": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Cảnh cận đuôi tên lửa chỉ cho thấy cụm động cơ, thiếu hình của chính chiếc nắp bị bỏ quên mà lời dẫn gắn với Baltimore."
+ },
+ "ch04_8|I18|đúng|c499a11e35d5": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Chân dung Thomas Stafford năm 1966 nhận diện đúng người đang được trích lời hồi tưởng năm 1997. [NASA](https://www.nasa.gov/news-release/nasa-administrator-pays-tribute-to-space-pioneer-thomas-stafford/)"
+ },
+ "ch04_8|I05|đúng|c499a11e35d5": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh cho thấy chính Stafford trong khoang Gemini VI-A tại bệ 19 trước lần khởi động mà ông kể lại. [NASA](https://www.nasa.gov/image-article/inside-gemini-vi-spacecraft-december-1965/)"
+ },
+ "ch04_10|I01|đúng|ab814fb3620b": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh cho thấy chính tên lửa của Schirra vẫn đứng trên bệ trong sự cố khiến đồng hồ trong khoang bắt đầu chạy. [NASA](https://www.nasa.gov/wp-content/uploads/static/history/monograph41.pdf#page=20)"
+ },
+ "ch04_10|F01 11:24-11:28|đúng|ab814fb3620b": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh tổ bay trong khoang Gemini 6A phù hợp với lời kể về tình huống Schirra phải cân nhắc dùng ghế phóng. [Phim NASA](https://commons.wikimedia.org/wiki/File:Project_Gemini_Mission_Review_NASA_1965.webm)"
+ },
+ "ch04_10|I15|đúng|ab814fb3620b": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Sơ đồ NASA minh họa quy trình thoát hiểm bằng ghế phóng, nên giữ cách kể giả định để tránh khiến người xem tưởng Schirra đã kéo tay giật."
+ },
+ "ch04_11|F01 11:34-11:39|đúng|cf56651f6635": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Titan II của Gemini 6A còn đứng trên bệ ngay trước lần phóng lại, phù hợp làm hình nền cho đoạn kể về công tác chuẩn bị. [Phim NASA](https://commons.wikimedia.org/wiki/File:Project_Gemini_Mission_Review_NASA_1965.webm)"
+ },
+ "ch04_11|F02 35:20-35:32|đúng|cf56651f6635": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh Titan II của Gemini 6A cạnh giàn phục vụ thuộc chuỗi tư liệu chuẩn bị cho lần phóng lại và cho thấy bối cảnh trên bệ. [Cuộn phim NASA](https://images.nasa.gov/details/HD%20049%20Mercury_Gemini_Apollo_Resource%20Reel%201)"
+ },
+ "ch04_12|F02 36:56-37:10|đúng|7f31470abbd5": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là Gemini 7 trên quỹ đạo, được quay từ Gemini 6A khi hai tàu đã gặp nhau. [Ảnh đối chiếu của NASA](https://www.nasa.gov/mission/gemini-vi/)"
+ },
+ "ch05_1|F01 11:39-11:50|đúng|48d17de4f98b": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Titan II mang Gemini 6A rời bệ trong lần phóng thành công ngày 15 tháng 12 năm 1965. [NASA](https://www.nasa.gov/mission/gemini-vi/)"
+ },
+ "ch05_1|F02 35:40-35:55|đúng|48d17de4f98b": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Góc máy từ xa ghi lại lần phóng thành công của Gemini 6A, từ lúc tên lửa còn ở bệ đến khi bay lên. [Cuộn phim NASA](https://images.nasa.gov/details/HD%20049%20Mercury_Gemini_Apollo_Resource%20Reel%201)"
+ },
+ "ch05_3|F01 12:02-12:18|đúng|e45e9c4ef892": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Chuỗi phim cho thấy Gemini 7 sáng lên trong cảnh tiếp cận, với thân khoang hiện rõ ở các khung tiếp theo. [Phim NASA](https://commons.wikimedia.org/wiki/File:Project_Gemini_Mission_Review_NASA_1965.webm)"
+ },
+ "ch05_3|F02 36:16-36:27|đúng|e45e9c4ef892": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Dùng cảnh cận tàu Gemini để minh họa cuộc tiếp cận và tránh gán các khung này cho lúc radar bắt mục tiêu ở 400 km hoặc lúc Schirra thấy chấm sáng ở 100 km."
+ },
+ "ch05_3|I02|đúng|e45e9c4ef892": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Ảnh cho thấy Gemini 7 đã ở gần Gemini 6A, nên tránh giới thiệu đây là góc nhìn của Schirra lúc ông mới thấy một chấm sáng ở khoảng 100 km. [NASA](https://www.nasa.gov/gallery/gemini-vii/)"
+ },
+ "ch05_4|I02|đúng|0f0b6575f4e2": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh Gemini 7 chụp từ Gemini 6A phù hợp với giai đoạn hai tàu đã gặp nhau trên quỹ đạo. [NASA](https://www.nasa.gov/gallery/gemini-vii/)"
+ },
+ "ch05_4|F01 13:16-13:30|đúng|0f0b6575f4e2": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Các góc cận cảnh tàu Gemini trong cuộc gặp phù hợp với đoạn kể hai tàu đã áp sát. [Phim tư liệu NASA](https://archivewatch.org/item/68344-nasa-project-gemini-mission-review-1965-vwr/)"
+ },
+ "ch05_5|I08|đúng|6592622c26cb": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Ảnh chụp Chris Kraft trực tại trung tâm điều khiển Houston ngày 7 tháng 12, nên tránh giới thiệu ảnh là cảnh vẫy cờ và châm xì gà sau cuộc gặp ngày 15 tháng 12. [Ảnh NASA](https://commons.wikimedia.org/wiki/File:Chris_Kraft_in_Mission_Control_Center_during_Gemini_7_spaceflight.jpg) · [Mốc cuộc gặp](https://www.nasa.gov/mission/gemini-vii/)"
+ },
+ "ch05_5|I17|đúng|6592622c26cb": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Đây là ảnh chân dung tập thể Mercury Seven có Schirra, lệch bối cảnh khi lời đang kể cảnh ăn mừng tại trung tâm điều khiển Houston. [Lưu trữ Quốc gia Hoa Kỳ](https://www.archives.gov/files/publications/ebooks/pubs/making-their-mark.pdf#page=70)"
+ },
+ "ch05_7|F02 36:33-36:56|đúng|c017e33ae650": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Các khung cho thấy tàu Gemini từ xa đến cận cảnh trong cuộc gặp, phù hợp với phần lời kể hai tàu bay gần nhau ở những khoảng cách khác nhau."
+ },
+ "ch05_7|F01 13:40-13:55|đúng|c017e33ae650": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Góc cận thân và cửa sổ tàu Gemini phù hợp với phần lời kể hai tàu bay sát nhau. [Phim tư liệu NASA](https://archivewatch.org/item/68344-nasa-project-gemini-mission-review-1965-vwr/)"
+ },
+ "ch05_7|I04|đúng|c017e33ae650": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh chụp Gemini 7 từ Gemini 6A trong chính giai đoạn hai tàu bay cùng nhau trên quỹ đạo. [NASA](https://images.nasa.gov/details/S65-63220)"
+ },
+ "ch05_8|F01 12:18-12:25|đúng|d77f72ef64ca": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Các khung cho thấy Gemini 7 ở cự ly gần trong cuộc gặp trên quỹ đạo với Gemini 6A, phù hợp với câu chuyển sang đoạn hai tàu áp sát. [Phim NASA](https://commons.wikimedia.org/wiki/File:Project_Gemini_Mission_Review_NASA_1965.webm)"
+ },
+ "ch05_9|I03|đúng|6e4f2fc122b9": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh chụp đúng Gemini 7 trong lúc hai tàu bay gần nhau, với cự ly khoảng 2,7 m theo chú thích của NASA. [NASA](https://www.flickr.com/photos/nasacommons/9457840545/)"
+ },
+ "ch05_9|F01 12:25-12:38|đúng|6e4f2fc122b9": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là cảnh Gemini 7 ở gần Gemini 6A trong cuộc gặp trên quỹ đạo, còn cự ly 30 cm không thể xác nhận từ ba khung này. [Phim NASA](https://commons.wikimedia.org/wiki/File:Project_Gemini_Mission_Review_NASA_1965.webm)"
+ },
+ "ch05_10|F01 12:38-12:46|đúng|08e910dbaa4f": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Các khung thấy rõ dây lủng lẳng sau đuôi Gemini 7, khớp với chi tiết Schirra phát hiện dây trên tàu này. [Phim NASA](https://commons.wikimedia.org/wiki/File:Project_Gemini_Mission_Review_NASA_1965.webm)"
+ },
+ "ch05_10|I04|đúng|08e910dbaa4f": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh chụp từ Gemini 6A cho thấy các sợi dây ở đuôi Gemini 7 trong chính cuộc gặp trên quỹ đạo. [NASA](https://images.nasa.gov/details/S65-63220)"
+ },
+ "ch05_11|I13|đúng|ce65dcfc7ac8": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là ảnh chụp từ Gemini 7 trong cuộc gặp, có tấm biển BEAT ARMY ngay cửa sổ Gemini 6A. [Ảnh NASA S65-64040](https://commons.wikimedia.org/wiki/File:Gemini_6_Beat_Army_sign.jpg)"
+ },
+ "ch05_11|I20|đúng|ce65dcfc7ac8": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Chân dung năm 1964 đúng là Frank Borman và phù hợp khi lời chuyển sang giới thiệu ông là người tốt nghiệp West Point. [Ảnh NASA 9600918](https://commons.wikimedia.org/wiki/File:Saturn_Apollo_Program_(9600918).jpg)"
+ },
+ "ch05_12|I03|đúng|f8806ef88378": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đúng cảnh Gemini 6A gặp Gemini 7 trên quỹ đạo, nhưng NASA ghi khoảng cách lúc chụp ảnh này là khoảng 2,7 m, nên tránh dựng như thể khung hình ghi đúng cự ly 30 cm. [Ảnh NASA S65-63189](https://www.flickr.com/photos/nasacommons/9457840545/)"
+ },
+ "ch05_12|I01|đúng|f8806ef88378": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đúng cảnh Titan II của Gemini 6A tắt máy trên bệ LC-19 ngày 12/12, khớp với đoạn hồi tưởng về quyết định không kéo vòng thoát hiểm. [NASA](https://www.nasa.gov/history/55-years-ago-the-spirit-of-76-the-first-rendezvous-in-space/)"
+ },
+ "ch05_13|F02 37:45-37:58|đúng|0ca71dfc3577": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh hai tàu ở gần nhau trên quỹ đạo hợp với phần kể về cuối cuộc gặp, nên chuyển hình khi lời sang bản báo cáo sáng hôm sau. [Smithsonian](https://airandspace.si.edu/stories/editorial/worlds-first-space-rendezvous)"
+ },
+ "ch06_1|F02 37:33-37:45|đúng|005292d1395c": {
+  "verdict": "SAI",
+  "etype": "đứng thay bị gán ngày/nơi",
+  "note": "Đặt chấm sáng cạnh đường chân trời ngay dưới lời báo ngày 16/12 dễ khiến người xem tưởng Gemini 6A đã quay được vật thể mà tổ bay chỉ nhắc đến trong trò đùa Giáng sinh. [Smithsonian](https://music.si.edu/story/tom-stafford%E2%80%99s-jingle-bells-and-wally-schirra%E2%80%99s-harmonica)"
+ },
+ "ch06_1|F01 9:50-10:05|đúng|005292d1395c": {
+  "verdict": "SAI",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Đây là cảnh Gemini 7 theo dõi vụ phóng tên lửa Polaris, nên ghép với lời báo ngày 16/12 sẽ biến Polaris thành vật thể trong trò đùa của Gemini 6A. [Phim NASA](https://archive.org/details/68344-nasa-project-gemini-mission-review-1965-vwr)"
+ },
+ "ch06_4|I18|đúng|4326164a1e6f": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Chân dung năm 1966 giới thiệu đúng Stafford, nhưng tránh giới thiệu ảnh như tư liệu của cuộc phỏng vấn năm 2005. [Smithsonian](https://music.si.edu/story/tom-stafford%E2%80%99s-jingle-bells-and-wally-schirra%E2%80%99s-harmonica)"
+ },
+ "ch06_4|I05|đúng|4326164a1e6f": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh cho thấy Stafford trong khoang Gemini 6A trước giờ phóng, đúng người và đúng giai đoạn chuẩn bị mà ông hồi tưởng. [Ảnh NASA S65-59961](https://commons.wikimedia.org/wiki/File:Gemini_VI_Stafford_capsule.jpg)"
+ },
+ "ch06_5|F01 14:14-14:58|đúng|64f0763b469c": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh phi hành gia rời khoang trên boong USS Wasp thuộc đúng đợt thu hồi Gemini 6A sau khi đáp xuống Tây Đại Tây Dương. [NASA](https://www.nasa.gov/image-article/schirra-stafford-gemini-deck/)"
+ },
+ "ch06_5|F02 38:19-38:31|đúng|64f0763b469c": {
+  "verdict": "SAI",
+  "etype": "đứng thay bị gán ngày/nơi",
+  "note": "Cảnh có bờ cảng và dấu GT7/6 dễ bị hiểu là cảnh thu hồi Gemini 6A ngoài khơi Tây Đại Tây Dương khi lời vừa nêu giờ đáp nước. [Hồ sơ NASA](https://www.nasa.gov/mission/gemini-vi/)"
+ },
+ "ch06_5|I11|đúng|64f0763b469c": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Thủy thủ USS Wasp đứng xem cuộc thu hồi Gemini 6A, với tên Schirra và Stafford hiện rõ trên băng rôn. [Chú thích ảnh NASA](https://nasa.getarchive.net/media/gemini-titan-gt-6-recovery-spirit-of-76-sign-atlantic-530b1f)"
+ },
+ "ch06_6|F02 37:10-37:24|đúng|dca0b2754936": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Góc cận thân tàu khớp với ảnh đối chiếu Gemini 7 trong lần gặp Gemini 6A trên quỹ đạo, vào giai đoạn cuối chuyến bay. [Ảnh đối chiếu](https://www.nga.gov/artworks/218457-title-caption-object-gemini-vivii-rendezvous-photography)"
+ },
+ "ch06_6|I04|đúng|dca0b2754936": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh chụp từ Gemini 6A cho thấy chính Gemini 7 còn trên quỹ đạo vào những ngày cuối chuyến bay. [Ảnh NASA](https://www.nasa.gov/image-article/gemini-vii-gemini-vi-meet-last/)"
+ },
+ "ch06_7|I20|đúng|97d8e721604c": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Chân dung Frank Borman năm 1964 dùng được để nhận diện ông, miễn lời dựng tránh giới thiệu đây là cảnh ông đọc sách hay nghe thông báo trên tàu. [Chân dung NASA](https://science.nasa.gov/image-detail/amf-s64-31455/)"
+ },
+ "ch06_7|I21|đúng|97d8e721604c": {
+  "verdict": "SAI",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Ảnh đúng là Jim Lovell, nhưng bộ đồ và bối cảnh thuộc đợt tập Apollo 13 năm 1970, dễ khiến người xem nhầm với trang bị Gemini 7. [Chú thích ảnh NASA](https://science.nasa.gov/resource/portrait-astronaut-james-a-lovell-jr/?category=images)"
+ },
+ "ch06_8|F01 15:12-15:44|đúng|572be7c3386a": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh Borman và Lovell rời trực thăng trên USS Wasp thuộc chính cuộc thu hồi Gemini 7 sau khi đáp xuống Đại Tây Dương ngày 18 tháng 12. [Hồ sơ NASA](https://www.nasa.gov/missions/gemini/dual-gemini-flights-achieved-crucial-spaceflight-milestones/)"
+ },
+ "ch06_8|F02 37:58-38:19|đúng|572be7c3386a": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh khoang tàu cạnh bè cứu hộ rồi Borman và Lovell xuống trực thăng khớp với cuộc thu hồi Gemini 7 ngày 18 tháng 12. [Hồ sơ NASA](https://www.nasa.gov/history/55-years-ago-the-spirit-of-76-the-first-rendezvous-in-space/)"
+ },
+ "ch07_1|I09|đúng|9528624875e0": {
+  "verdict": "SAI",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Ảnh có đúng Borman và Lovell nhưng mô hình khoang tàu trong chân dung tổ bay Gemini 7 dễ bị hiểu là tàu Apollo 8 khi lời dẫn chuyển sang tháng 12 năm 1968. [NASA](https://www.nasa.gov/gemini/)"
+ },
+ "ch07_1|I20|đúng|9528624875e0": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Dùng chân dung Borman năm 1964 để giới thiệu ông và tránh để lời dẫn gợi rằng mô hình tên lửa cạnh ông thuộc Apollo 8. [NASA](https://science.nasa.gov/image-detail/amf-s64-31455/)"
+ },
+ "ch07_1|I21|đúng|9528624875e0": {
+  "verdict": "SAI",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Lovell mặc bộ đồ bay trước giàn phóng trong tư liệu chuẩn bị Apollo 13 năm 1970, dễ khiến người xem hiểu nhầm đó là cảnh chuẩn bị Apollo 8. [NASA](https://www.nasa.gov/gallery/apollo-13/)"
+ },
+ "ch07_2|I17|đúng|7a94e82d368a": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Ảnh nhóm Mercury Seven có Schirra, hợp với phần nhắc đến Mercury và cần tránh để lời dẫn khiến người xem tưởng đây là tổ bay Apollo 7. [NASA](https://www.nasa.gov/project-mercury/)"
+ },
+ "ch07_2|I16|đúng|7a94e82d368a": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Dùng ảnh Wendt thời Gemini để giới thiệu ông và tránh gán khung hình cho lúc ông đóng cửa khoang Apollo 7. [Ảnh lưu trữ NASA](https://commons.wikimedia.org/wiki/File:Guenter_Wendt_McDonnell_Aircraft_Corporation_pad_leader.jpg)"
+ },
+ "ch07_3|I18|đúng|3f01223d27c9": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Dùng chân dung Stafford thời Gemini để giới thiệu ông và tránh để lời dẫn gắn bộ đồ bay trong ảnh với Apollo 10 năm 1969. [Ảnh lưu trữ NASA](https://commons.wikimedia.org/wiki/File:Thomas_P._Stafford_(1966).jpg)"
+ },
+ "ch07_4|I01|đúng|aba90d212dee": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh ghi đúng lần phóng Gemini 6A bị hủy sáng 12 tháng 12 năm 1965, với Titan II vẫn đứng trên bệ 19. [NASA](https://www.nasa.gov/mission/gemini-vi/)"
+ },
+ "ch07_4|I07|đúng|aba90d212dee": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh ghi cảnh chỉ huy Wally Schirra đến bệ 19 trong lúc đếm ngược cho chính lần phóng Gemini 6A bị hủy sáng hôm đó. [NASA](https://www.nasa.gov/mission/gemini-vi/)"
+ },
+ "ch07_5|I03|đúng|21f7e4091ce7": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh chụp Gemini 7 từ Gemini 6A trong chính cuộc hội ngộ trên quỹ đạo, ở giai đoạn hai tàu giữ vị trí tương đối. [Ảnh NASA](https://www.nasa.gov/image-article/gemini-rendezvous/)"
+ },
+ "ch07_5|F02 37:17-37:24|đúng|21f7e4091ce7": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Các khung liền trước trong cuộn phim cho thấy đây là cảnh quay cận thân tàu trong chính cuộc hội ngộ Gemini 6A–7. [Cuộn phim NASA](https://images.nasa.gov/details/HD%2520049%2520Mercury_Gemini_Apollo_Resource%2520Reel%25201)"
+ },
+ "ch00_1|I22|đúng|07816f798bd8": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh ghi lại cảnh Schirra đến phòng trắng trên bệ 19 trong đợt đếm ngược của Gemini 6 ngày 12/12/1965. [Ảnh NASA S65-61912](https://commons.wikimedia.org/wiki/File:Guenter_Wendt_McDonnell_Aircraft_Corporation_pad_leader.jpg)"
+ },
+ "ch00_4|I22|đúng|fa25dd3d06ca": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Ảnh chụp Schirra bắt tay trong phòng trắng trước khi vào khoang, còn lời kể tập trung vào tay kéo hình chữ D và quyết định có kích hoạt ghế phóng trong buồng lái hay không. [Ảnh NASA S65-61912](https://commons.wikimedia.org/wiki/File:Guenter_Wendt_McDonnell_Aircraft_Corporation_pad_leader.jpg)"
+ },
+ "ch01_1|I25|đúng|cc9870bba1fb": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Ảnh chỉ có Stafford và Schirra tạo dáng trong buổi tập mặc đồ bay ngày 22/10, trong khi lời kể giới thiệu Guenter Wendt và việc đưa tổ bay vào khoang trên bệ 19 ngày 25/10. [Chú thích ảnh NASA](https://www.nasa.gov/image-article/gemini-vi-astronauts-thomas-p-stafford-and-walter-m-schirra-jr/)"
+ },
+ "ch01_2|I24|đúng|c9b57d731593": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh cho thấy đúng tổ hợp Atlas–Agena mang mục tiêu ghép nối của Gemini 6 trên bệ 14 trong đợt chuẩn bị phóng ngày 25/10/1965. [Ảnh NASA S65-57967](https://www.dvidshub.net/image/744281/atlas-agena-pad-14-during-pre-launch-operations)"
+ },
+ "ch01_2|I23|đúng|c9b57d731593": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh ghi đúng cảnh Atlas–Agena mang mục tiêu ghép nối của Gemini 6 rời bệ 14 ngày 25/10/1965. [Ảnh NASA S65-56161](https://www.dvidshub.net/image/737117/launching-atlas-agena-pad-14)"
+ },
+ "ch02_5|F01 11:02-11:12|đúng|1b28ccb7f9d8": {
+  "verdict": "SAI",
+  "etype": "đứng thay bị gán ngày/nơi",
+  "note": "Các khung chỉ cho thấy một tầng tên lửa được chở ngang, chưa đủ để xác nhận đó là Titan II của Gemini 6A và dễ bị hiểu là cảnh tên lửa đã được dựng trên bệ ngày 5/12. [Niên biểu NASA](https://www.nasa.gov/history/SP-4002/p3a.htm)"
+ },
+ "ch02_7|I22|đúng|c7bd8a1756c6": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh ghi lại đúng Wendt và Schirra trong phòng trắng trên bệ 19 sáng 12/12, ở khâu chuẩn bị đưa tổ bay vào khoang. [Ảnh NASA S65-61912](https://commons.wikimedia.org/wiki/File:Guenter_Wendt_McDonnell_Aircraft_Corporation_pad_leader.jpg)"
+ },
+ "ch03_3|I22|đúng|6f982508fa36": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Ảnh ghi cảnh Schirra bắt tay khi đến phòng trắng, còn lời kể dẫn câu báo qua vô tuyến trong sự cố khởi động. [Ảnh NASA S65-61912](https://commons.wikimedia.org/wiki/File:Guenter_Wendt_McDonnell_Aircraft_Corporation_pad_leader.jpg)"
+ },
+ "ch03_5|I18|đúng|c224e95bbca1": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Chân dung năm 1966 giới thiệu đúng Thomas Stafford khi lời dẫn lại hồi ức của ông về lần hủy phóng Gemini 6. [NASA](https://www.nasa.gov/gallery/thomas-stafford/)"
+ },
+ "ch03_6|I22|đúng|6f6ab8d45ed1": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh cho thấy đúng Wally Schirra khi chuẩn bị lên Gemini 6 ngày 12/12/1965, phù hợp với lời hồi tưởng về tình huống ông có thể phải dùng ghế phóng. [Ảnh tư liệu NASA](https://commons.wikimedia.org/wiki/File:Guenter_Wendt_McDonnell_Aircraft_Corporation_pad_leader.jpg)"
+ },
+ "ch03_11|I22|đúng|cd38a0345160": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh Schirra chuẩn bị lên tàu dùng được cho câu mở đầu, còn câu sau đã chuyển sang hội nghị NASA đầu năm 1966. [Hồ sơ hội nghị NASA](https://ntrs.nasa.gov/citations/19660020336)"
+ },
+ "ch03_12|I01|đúng|b695ee945fe9": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Khung hình cho thấy Titan II còn giữa khói ở bệ 19, trong khi lời kể đích danh Guenter Wendt trở lại mở cửa khoang và giúp tổ bay ra ngoài lúc 11 giờ 33. [Lịch sử Gemini của NASA](https://www.nasa.gov/wp-content/uploads/2023/03/sp-4203.pdf#page=304)"
+ },
+ "ch04_8|I07|đúng|c499a11e35d5": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Schirra đi trước và Stafford theo sau khi tổ bay Gemini 6 tới bệ 19 đúng buổi sáng mà Stafford đang hồi tưởng. [Ảnh tư liệu S65-61916](https://stg-www.imago-images.de/de/st/0164398838)"
+ },
+ "ch04_10|I22|đúng|ab814fb3620b": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh Schirra chuẩn bị lên Gemini 6 đúng đợt đếm ngược mà lời đang giải thích vì sao đồng hồ chạy khi tên lửa vẫn đứng yên. [NASA](https://www.nasa.gov/mission/gemini-vi/)"
+ },
+ "ch05_5|F01 12:46-12:54|đúng|6592622c26cb": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Các khung hình ngoài quỹ đạo có thể minh họa câu về rendezvous, còn lời mở đầu mô tả cảnh vẫy cờ và châm xì gà ngay trong trung tâm điều khiển ở Houston. [NASA](https://www.nasa.gov/missions/gemini/55-years-ago-the-spirit-of-76-the-first-rendezvous-in-space/)"
+ },
+ "ch06_1|I27|đúng|005292d1395c": {
+  "verdict": "SAI",
+  "etype": "đứng thay bị gán ngày/nơi",
+  "note": "Ảnh Gemini 6A chụp từ Gemini 7 trong cuộc hẹn ngày 15/12 dễ bị hiểu là chính vật thể mà tổ bay báo qua vô tuyến ngày 16/12. [Ảnh NASA](https://www.nasa.gov/gallery/gemini-vii/) · [Niên biểu NASA](https://www.nasa.gov/wp-content/uploads/2023/04/1965.pdf#page=559)"
+ },
+ "ch06_7|I12|đúng|97d8e721604c": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Ảnh chụp tổ bay Gemini 7 kiểm tra hệ thống tại bệ phóng 19, trong khi lời kể Borman và Lovell đọc sách và nghe thông báo từ Houston khi đang bay. [Chú thích ảnh NASA](https://nasa.getarchive.net/media/technicians-assist-gemini-7-prime-crew-in-systems-checks-e5bd4d)"
+ },
+ "ch07_2|I22|đúng|7a94e82d368a": {
+  "verdict": "SAI",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Ảnh chụp Wally Schirra bắt tay Guenter Wendt trước lần phóng dự kiến của Gemini 6 ngày 12/12/1965, trong khi lời đang kể về Apollo 7 tháng 10/1968 và việc Wendt trở lại phụ trách đóng cửa khoang. [Chú thích ảnh NASA](https://nasa.getarchive.net/media/astronaut-walter-m-schirra-jr-misc-gemini-titan-gt-6-prelaunch-activity-cape-791ee5)"
+ },
+ "ch01_1|I28|đúng|cc9870bba1fb": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "NASA xác định đây là cảnh đội kỹ thuật giúp Schirra và Stafford vào khoang Gemini 6 tại bệ 19 cho lần thử phóng ngày 25/10/1965. [NASA](https://www.nasa.gov/missions/gemini/55-years-ago-the-spirit-of-76-the-first-rendezvous-in-space/)"
+ },
+ "ch02_5|F02 35:20-35:27|đúng|1b28ccb7f9d8": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh cho thấy Titan II đã gắn khoang Gemini 6A trên bệ 19 trong giai đoạn chuẩn bị phóng, còn ngày quay của riêng các khung này chưa được xác nhận. [Biên niên sử NASA](https://www.nasa.gov/history/SP-4002/p3a.htm)"
+ },
+ "ch03_3|I31|đúng|6f982508fa36": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Đây là Schirra đeo tai nghe trong buồng lái mô phỏng Gemini, nên tránh dựng như hình ghi lại lúc ông báo áp suất nhiên liệu tụt. [Ảnh tư liệu NASA](https://www.dvidshub.net/image/711220/astronaut-walter-schirra-cockpit-gemini-simulator)"
+ },
+ "ch03_12|I22|đúng|b695ee945fe9": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Ảnh ghi cảnh Wendt đón Schirra tại bệ 19 trước lần thử phóng ngày 12/12, còn lời kể việc Wendt quay lại mở cửa khoang và giúp tổ bay ra ngoài sau khi động cơ tắt. [Ảnh tư liệu NASA](https://nasa.getarchive.net/media/astronaut-walter-m-schirra-jr-misc-gemini-titan-gt-6-prelaunch-activity-cape-791ee5)"
+ },
+ "ch05_5|I33|đúng|6592622c26cb": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Phòng điều khiển đúng là ở Houston, nhưng mọi người trong ảnh đang xem họp báo sau khi lần phóng tháng 10 bị hủy vì Agena gặp sự cố, trong khi lời kể cảnh ăn mừng cuộc gặp trên quỹ đạo tháng 12. [Ảnh tư liệu NASA](https://picryl.com/media/mission-control-center-mcc-gemini-titan-gt-6-scrubbed-msc-125d45)"
+ },
+ "ch06_1|I30|đúng|005292d1395c": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh chụp vùng hồ Ethiopia từ chính Gemini 6A ngày 16/12/1965, phù hợp làm nền quỹ đạo cho đoạn liên lạc. [Ảnh tư liệu NASA](https://nasa.getarchive.net/media/gemini-6-earth-sky-ethiopia-outer-space-35bb04)"
+ },
+ "ch06_7|I08|đúng|97d8e721604c": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là phòng điều khiển Houston trong chuyến bay Gemini 7, khớp với câu về thông báo từ Houston gửi cho Borman và Lovell. [Ảnh NASA S65-60039](https://commons.wikimedia.org/wiki/File:Chris_Kraft_in_Mission_Control_Center_during_Gemini_7_spaceflight.jpg)"
+ },
+ "ch07_2|I32|đúng|7a94e82d368a": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Chân dung tổ bay Apollo 7 với chỉ huy Schirra ở giữa khớp phần giới thiệu sứ mệnh, nên chuyển hình khi lời sang việc Wendt đóng cửa khoang. [Chân dung tổ bay NASA](https://www.flickr.com/photos/nasacommons/9460155176)"
+ },
+ "ch00_1|I01|đúng|317e9db600ae": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh Titan II của Gemini 6 bốc khói nhưng vẫn đứng trên bệ 19 thuộc đúng lần đánh lửa ngày 12 tháng 12 năm 1965."
+ },
+ "ch00_1|I22|đúng|317e9db600ae": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh Wally Schirra mặc bộ đồ bay với kỹ thuật viên là tư liệu chuẩn bị trước lần phóng Gemini 6 mà lời đang kể."
+ },
+ "ch00_1|I07|đúng|317e9db600ae": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh tổ bay Gemini 6 đi trên lối dẫn ở khu vực bệ phóng thuộc đúng giai đoạn chuẩn bị, dù chưa phải lúc họ ngồi trong khoang."
+ },
+ "ch00_3|I01|đúng|ac6fa087387d": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Khói phụt quanh Titan II trong khi tên lửa vẫn đứng trên bệ là cảnh đúng lần đánh lửa rồi tắt động cơ của Gemini 6."
+ },
+ "ch00_4|I15|đúng|740849101caa": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Sơ đồ NASA minh họa trình tự thoát hiểm bằng ghế phóng, không nên dựng như thể Schirra đã kéo vòng và hai ghế thực sự phóng ra."
+ },
+ "ch00_4|I14|đúng|740849101caa": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Bản vẽ cắt bổ minh họa cách ghế phóng hoạt động trên tàu Gemini, không phải hình chiếc vòng chữ D hay thao tác của Schirra trong buồng lái hôm đó."
+ },
+ "ch00_5|F01 13:16-13:30|đúng|dd4ded4280fb": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là hình Gemini 7 trên quỹ đạo, đúng con tàu được nhắc là mục tiêu gặp gỡ, nhưng không nên để hình kéo sang câu nói về mục tiêu biến mất."
+ },
+ "ch00_5|I09|đúng|dd4ded4280fb": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Chân dung Frank Borman và Jim Lovell là ảnh đúng tổ bay Gemini 7, phù hợp với phần giới thiệu con tàu mục tiêu."
+ },
+ "ch00_5|F02 36:16-36:33|đúng|dd4ded4280fb": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh Gemini 7 trên quỹ đạo phù hợp với phần mở đầu về mục tiêu gặp nhau, nhưng không minh họa đoạn lùi lại gần bảy tuần."
+ },
+ "ch00_5|I04|đúng|dd4ded4280fb": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh Gemini 7 chụp từ Gemini 6A cho thấy đúng con tàu mà lời kể gọi là mục tiêu của cuộc gặp trên quỹ đạo."
+ },
+ "ch02_3|I12|đúng|3048701cc15b": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh kiểm tra hệ thống trên chính Gemini 7 cho thấy không gian chật quanh hai ghế, phù hợp với lời Borman mô tả."
+ },
+ "ch02_3|I19|đúng|3048701cc15b": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là ảnh tổ bay chính và dự bị của Gemini 7 bên mô hình khoang, nên không nên giới thiệu cả bốn người là những người đã bay."
+ },
+ "ch02_5|F02 35:20-35:27|đúng|fb7958441f93": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh Titan II và khoang Gemini tại bệ 19 phù hợp với giai đoạn chuẩn bị Gemini 6A, dù riêng khung hình không xác nhận ngày quay là 5 tháng 12."
+ },
+ "ch02_6|I16|đúng|f06d9d15f077": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh cho thấy đúng Guenter Wendt, người được nhắc trong lời kể, chứ không ghi lại lúc ông nhận lịch hoặc nói câu trích dẫn."
+ },
+ "ch03_3|I31|đúng|7ef75be7d65d": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Đây là Schirra trong buồng mô phỏng, nên tránh dựng như thể ảnh ghi đúng lúc ông báo qua vô tuyến rằng áp suất nhiên liệu đang giảm."
+ },
+ "ch03_6|I22|đúng|f0c45bcc66ad": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh cho thấy đúng Schirra trong khâu chuẩn bị phóng ngày 12 tháng 12, còn lời trích dẫn là hồi tưởng về một tình huống giả định."
+ },
+ "ch03_6|I14|đúng|f0c45bcc66ad": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Sơ đồ ghế phóng Gemini minh họa tình huống giả định trong lời Schirra, không phải cảnh ông đã phóng ghế."
+ },
+ "ch04_10|I01|đúng|df0de4a1774f": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh Titan II của Gemini 6 vẫn đứng trên bệ khi động cơ tắt khớp với vụ hủy phóng, dù không cho thấy đồng hồ trong buồng lái."
+ },
+ "ch04_10|I22|đúng|df0de4a1774f": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh Schirra chuẩn bị trước lần phóng Gemini 6 thuộc đúng giai đoạn, nhưng không ghi lại lúc đồng hồ trong buồng lái bắt đầu chạy."
+ },
+ "ch04_10|I15|đúng|df0de4a1774f": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Sơ đồ chỉ minh họa trình tự thoát hiểm bằng ghế phóng, không nên dựng như thể Schirra đã kéo cần trong lần hủy phóng."
+ },
+ "ch05_4|I02|đúng|ddd6a46bbe6a": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Hình Gemini 7 nhìn từ Gemini 6A khớp với cuộc gặp trên quỹ đạo; Florida chỉ là mốc giờ, không phải nơi diễn ra cuộc gặp."
+ },
+ "ch05_4|F01 13:16-13:30|đúng|ddd6a46bbe6a": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Các khung quay tàu Gemini từ tàu bạn thuộc đúng pha gặp nhau trên quỹ đạo, dù không tự xác nhận cự ly gần 40 mét."
+ },
+ "ch06_8|F01 15:12-15:44|đúng|3c4a706ca756": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh đón tổ bay Gemini 7 lên tàu thu hồi thuộc đúng giai đoạn sau khi khoang đáp xuống Đại Tây Dương."
+ },
+ "ch06_8|F02 37:58-38:19|đúng|3c4a706ca756": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Các khung cho thấy khoang Gemini 7 trên mặt biển và tổ bay được đưa lên tàu trong đợt thu hồi ở Đại Tây Dương."
+ }
+}

@@ -1,0 +1,866 @@
+{
+ "chapter": "ch05",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch05_1.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_1.s1",
+   "at": "ch05_1",
+   "seg": "ch05_1",
+   "text": "Mittwoch, 15. Dezember 1965. Acht Uhr siebenunddreißig.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@694.0",
+     "src": "F01",
+     "start": 699.0,
+     "end": 699.59,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@699.6",
+     "src": "F01",
+     "start": 699.59,
+     "end": 705.21,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F01@705.2",
+     "src": "F01",
+     "start": 705.21,
+     "end": 710.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch05_1.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_1.s2",
+   "at": "ch05_1:Schirra",
+   "seg": "ch05_1",
+   "text": "Schirra meldet sich knapp: „Zum dritten Mal: Go.“ Diesmal hebt die Titan II ab.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F02@2136.2",
+     "src": "F02",
+     "start": 2140.0,
+     "end": 2140.67,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F02@2140.7",
+     "src": "F02",
+     "start": 2140.67,
+     "end": 2147.93,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F02@2147.9",
+     "src": "F02",
+     "start": 2147.93,
+     "end": 2155.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch05_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_3.s1",
+   "at": "ch05_3",
+   "seg": "ch05_3",
+   "text": "Nach gut drei Stunden erfasst das Radar von Gemini 6A das Ziel.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@715.1",
+     "src": "F01",
+     "start": 722.0,
+     "end": 722.82,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@722.8",
+     "src": "F01",
+     "start": 722.82,
+     "end": 730.58,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F01@730.6",
+     "src": "F01",
+     "start": 730.58,
+     "end": 738.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch05_3.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_3.s2",
+   "at": "ch05_3:Aus",
+   "seg": "ch05_3",
+   "text": "Aus rund 400 Kilometern. Nach gut fünf Stunden sieht Schirra vor sich einen hellen Punkt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@715.1",
+     "src": "F01",
+     "start": 722.0,
+     "end": 722.82,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@722.8",
+     "src": "F01",
+     "start": 722.82,
+     "end": 730.58,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F02@2169.4",
+     "src": "F02",
+     "start": 2176.0,
+     "end": 2176.53,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch05_3.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_3.s3",
+   "at": "ch05_3:Ein#2",
+   "seg": "ch05_3",
+   "text": "Ein Stern oder Gemini 7? Stafford tippt auf Sirius.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F02@2169.4",
+     "src": "F02",
+     "start": 2176.0,
+     "end": 2176.53,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F02@2176.5",
+     "src": "F02",
+     "start": 2176.53,
+     "end": 2182.18,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F02@2182.2",
+     "src": "F02",
+     "start": 2182.18,
+     "end": 2187.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch05_3.s4",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_3.s4",
+   "at": "ch05_3:Es",
+   "seg": "ch05_3",
+   "text": "Es ist Gemini 7, die Kapsel spiegelt die Sonne, aus rund hundert Kilometern.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F02@2176.5",
+     "src": "F02",
+     "start": 2176.53,
+     "end": 2182.18,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F02@2182.2",
+     "src": "F02",
+     "start": 2182.18,
+     "end": 2187.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I02",
+     "src": "I02",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch05_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_4.s1",
+   "at": "ch05_4",
+   "seg": "ch05_4",
+   "text": "Gegen halb drei nachmittags Florida-Zeit ist es geschafft. Die beiden Kapseln stehen knapp 40 Meter voneinander entfernt. Still.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@796.3",
+     "src": "F01",
+     "start": 796.27,
+     "end": 803.51,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@803.5",
+     "src": "F01",
+     "start": 803.51,
+     "end": 810.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I02",
+     "src": "I02",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch05_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_4.s2",
+   "at": "ch05_4:Keine",
+   "seg": "ch05_4",
+   "text": "Keine Bewegung mehr zwischen ihnen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@796.3",
+     "src": "F01",
+     "start": 796.27,
+     "end": 803.51,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@803.5",
+     "src": "F01",
+     "start": 803.51,
+     "end": 810.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I02",
+     "src": "I02",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch05_5.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch05_5.s1",
+   "at": "ch05_5",
+   "seg": "ch05_5",
+   "text": "Im Kontrollzentrum in Houston werden kleine Fahnen geschwenkt. Die Chefs, unter ihnen Chris Kraft, zünden sich Zigarren an.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I08",
+     "src": "I08",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch05_5.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch05_5.s2",
+   "at": "ch05_5:Ein",
+   "seg": "ch05_5",
+   "text": "Ein Rendezvous, sagt Schirra, ist erst vorbei, wenn beide stillstehen, ganz still, ohne jede Bewegung zueinander. „Das ist Rendezvous!“",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I08",
+     "src": "I08",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_09.jpg",
+   "id": "ch05_7.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_7.s1",
+   "at": "ch05_7",
+   "seg": "ch05_7",
+   "text": "Mehr als drei Erdumrundungen lang bleiben die Kapseln zusammen. Gut fünf Stunden.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F02@2187.8",
+     "src": "F02",
+     "start": 2193.0,
+     "end": 2193.47,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F02@2193.5",
+     "src": "F02",
+     "start": 2193.47,
+     "end": 2198.92,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F02@2198.9",
+     "src": "F02",
+     "start": 2198.92,
+     "end": 2204.38,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_10.jpg",
+   "id": "ch05_7.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_7.s2",
+   "at": "ch05_7:Mal",
+   "seg": "ch05_7",
+   "text": "Mal 90 Meter auseinander, mal Nase an Nase. Manchmal fasst zwanzig Minuten lang niemand die Steuerung an.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@818.0",
+     "src": "F01",
+     "start": 820.0,
+     "end": 825.24,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F02@2204.4",
+     "src": "F02",
+     "start": 2204.38,
+     "end": 2209.83,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F02@2209.8",
+     "src": "F02",
+     "start": 2209.83,
+     "end": 2216.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_11.jpg",
+   "id": "ch05_7.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_7.s3",
+   "at": "ch05_7:Jim",
+   "seg": "ch05_7",
+   "text": "Jim Lovell in Gemini 7 beschreibt nach unten, was er sieht.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@825.2",
+     "src": "F01",
+     "start": 825.24,
+     "end": 832.49,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@832.5",
+     "src": "F01",
+     "start": 832.49,
+     "end": 835.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I04",
+     "src": "I04",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_12.jpg",
+   "id": "ch05_8.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch05_8.s1",
+   "at": "ch05_8",
+   "seg": "ch05_8",
+   "text": "Und es geht noch enger.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@730.6",
+     "src": "F01",
+     "start": 738.0,
+     "end": 738.33,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@738.3",
+     "src": "F01",
+     "start": 738.33,
+     "end": 745.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_13.jpg",
+   "id": "ch05_9.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_9.s1",
+   "at": "ch05_9",
+   "seg": "ch05_9",
+   "text": "Schirra fliegt Kreise um Gemini 7. Er kommt bis auf wenige Zentimeter heran, erinnert er sich, und das mit vollem Vertrauen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@738.3",
+     "src": "F01",
+     "start": 745.0,
+     "end": 745.34,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@745.3",
+     "src": "F01",
+     "start": 745.34,
+     "end": 752.35,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I03",
+     "src": "I03",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_14.jpg",
+   "id": "ch05_9.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_9.s2",
+   "at": "ch05_9:Zeitweise",
+   "seg": "ch05_9",
+   "text": "Zeitweise sind es nur rund 30 Zentimeter zwischen zwei Raumschiffen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@738.3",
+     "src": "F01",
+     "start": 745.0,
+     "end": 745.34,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@745.3",
+     "src": "F01",
+     "start": 745.34,
+     "end": 752.35,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F01@752.4",
+     "src": "F01",
+     "start": 752.35,
+     "end": 758.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_15.jpg",
+   "id": "ch05_10.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_10.s1",
+   "at": "ch05_10",
+   "seg": "ch05_10",
+   "text": "Borman funkt hinüber: „Bei euch hängt jede Menge Zeug rund ums Heck.“ Zwei Minuten später entdeckt Schirra auch an Gemini 7 einen Draht.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@752.4",
+     "src": "F01",
+     "start": 758.0,
+     "end": 759.36,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@759.4",
+     "src": "F01",
+     "start": 759.36,
+     "end": 766.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I04",
+     "src": "I04",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_15.jpg",
+   "id": "ch05_10.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_10.s2",
+   "at": "ch05_10:Borman#2",
+   "seg": "ch05_10",
+   "text": "Borman antwortet: „Genau da hängt bei euch auch einer.“ Hinter beiden Kapseln flattern meterlange Drähte.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@752.4",
+     "src": "F01",
+     "start": 758.0,
+     "end": 759.36,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@759.4",
+     "src": "F01",
+     "start": 759.36,
+     "end": 766.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I04",
+     "src": "I04",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_16.jpg",
+   "id": "ch05_11.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch05_11.s1",
+   "at": "ch05_11",
+   "seg": "ch05_11",
+   "text": "Dann taucht im Fenster von Gemini 6A ein Schild auf. Darauf steht: BEAT ARMY. Schlagt die Army.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I13",
+     "src": "I13",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I20",
+     "src": "I20",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_16.jpg",
+   "id": "ch05_11.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch05_11.s2",
+   "at": "ch05_11:Gemeint",
+   "seg": "ch05_11",
+   "text": "Gemeint ist Borman, als Einziger der vier ein Absolvent der Heeresakademie West Point.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I13",
+     "src": "I13",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I20",
+     "src": "I20",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_16.jpg",
+   "id": "ch05_11.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch05_11.s3",
+   "at": "ch05_11:Die#2",
+   "seg": "ch05_11",
+   "text": "Die anderen drei kommen von der Marineakademie.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I13",
+     "src": "I13",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I20",
+     "src": "I20",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_17.jpg",
+   "id": "ch05_12.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch05_12.s1",
+   "at": "ch05_12",
+   "seg": "ch05_12",
+   "text": "Dreißig Zentimeter zwischen zwei Raumschiffen. Drei Tage vorher hing dieses Treffen an einem Ring im Cockpit.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I01",
+     "src": "I01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I03",
+     "src": "I03",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_17.jpg",
+   "id": "ch05_12.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch05_12.s2",
+   "at": "ch05_12:Und",
+   "seg": "ch05_12",
+   "text": "Und an der Entscheidung eines Mannes, nicht daran zu ziehen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I01",
+     "src": "I01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I03",
+     "src": "I03",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_18.jpg",
+   "id": "ch05_13.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_13.s1",
+   "at": "ch05_13",
+   "seg": "ch05_13",
+   "text": "Am Abend trennen sich die beiden Kapseln für die Nacht. Und am nächsten Morgen meldet Gemini 6 ein unbekanntes Flugobjekt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F02@2259.7",
+     "src": "F02",
+     "start": 2265.0,
+     "end": 2265.82,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F02@2265.8",
+     "src": "F02",
+     "start": 2265.82,
+     "end": 2271.97,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F02@2272.0",
+     "src": "F02",
+     "start": 2271.97,
+     "end": 2278.0,
+     "still": null
+    }
+   ]
+  }
+ ],
+ "tokens": 28430,
+ "frames": {
+  "file": 108,
+  "cache": 19
+ }
+}

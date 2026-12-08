@@ -1,0 +1,511 @@
+{
+ "ts": "2026-12-09T00:59:25",
+ "rows": [
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M01.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "M01"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M02.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [
+    "chủ thể chạm biên ảnh 9% chu vi (có thể bị cắt cụt)"
+   ],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.4579,
+    "halo_light": 0.001,
+    "halo_dark": 0.0,
+    "halo": 0.001,
+    "soft": 0.994,
+    "touch": 0.093,
+    "ring": 7634
+   },
+   "name": "M02"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M03.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.4165,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 0.933,
+    "touch": 0.0,
+    "ring": 8846
+   },
+   "name": "M03"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M04.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.6066,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 5338
+   },
+   "name": "M04"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M11.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "M11"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M12.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.0859,
+    "halo_light": 0.005,
+    "halo_dark": 0.038,
+    "halo": 0.043,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 1806
+   },
+   "name": "M12"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M13.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "M13"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M14.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.5428,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 0
+   },
+   "name": "M14"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M15.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.6363,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 0
+   },
+   "name": "M15"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M31.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "M31"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M32.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "M32"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M33.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.2576,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 3444
+   },
+   "name": "M33"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M34.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "M34"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M35.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.0216,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 0.852,
+    "touch": 0.0,
+    "ring": 0
+   },
+   "name": "M35"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M36.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.4177,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.006,
+    "ring": 2088
+   },
+   "name": "M36"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M41.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "M41"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M42.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.4137,
+    "halo_light": 0.001,
+    "halo_dark": 0.0,
+    "halo": 0.001,
+    "soft": 0.999,
+    "touch": 0.0,
+    "ring": 5141
+   },
+   "name": "M42"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M43.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "M43"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M44.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.3921,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 0.992,
+    "touch": 0.0,
+    "ring": 3970
+   },
+   "name": "M44"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M45.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "M45"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M46.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.3725,
+    "halo_light": 0.016,
+    "halo_dark": 0.0,
+    "halo": 0.016,
+    "soft": 0.998,
+    "touch": 0.0,
+    "ring": 7324
+   },
+   "name": "M46"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M47.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "M47"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M48.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "M48"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M4a.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "M4a"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M4b.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.1007,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 0.985,
+    "touch": 0.0,
+    "ring": 4985
+   },
+   "name": "M4b"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M4c.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.3771,
+    "halo_light": 0.003,
+    "halo_dark": 0.0,
+    "halo": 0.003,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 5039
+   },
+   "name": "M4c"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M50.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.3642,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 0.999,
+    "touch": 0.0,
+    "ring": 2465
+   },
+   "name": "M50"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M51.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "M51"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M52.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.5977,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 0
+   },
+   "name": "M52"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M53.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.6605,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 0
+   },
+   "name": "M53"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M54.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "M54"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M55.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.5104,
+    "halo_light": 0.018,
+    "halo_dark": 0.026,
+    "halo": 0.044,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 5496
+   },
+   "name": "M55"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M61.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "M61"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M62.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.1026,
+    "halo_light": 0.0,
+    "halo_dark": 0.002,
+    "halo": 0.002,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 1190
+   },
+   "name": "M62"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M63.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.3156,
+    "halo_light": 0.0,
+    "halo_dark": 0.002,
+    "halo": 0.002,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 1606
+   },
+   "name": "M63"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/razorbill/episodes/E006_gemini6-7/media/img/M64.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "M64"
+  }
+ ],
+ "errors": [],
+ "warnings": [
+  "M02: chủ thể chạm biên ảnh 9% chu vi (có thể bị cắt cụt)"
+ ]
+}

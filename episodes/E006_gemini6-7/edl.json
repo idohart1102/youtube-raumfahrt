@@ -1,0 +1,5197 @@
+{
+  "year": 1965,
+  "chapter_bars": {
+    "ch01": {
+      "left": "25. Oktober 1965",
+      "right": "28. Oktober 1965"
+    },
+    "ch02": {
+      "left": "4. Dezember 1965",
+      "right": "12. Dezember 1965"
+    },
+    "ch03": {
+      "left": "9:54 Uhr · 12. Dez. 1965",
+      "right": "11:33 Uhr · Ausstieg"
+    },
+    "ch04": {
+      "left": "12. Dezember 1965",
+      "right": "13. Dezember 1965"
+    },
+    "ch05": {
+      "left": "15. Dez. 1965 · 8:37 EST",
+      "right": "19:33 UTC · Rendezvous"
+    },
+    "ch06": {
+      "left": "16. Dezember 1965",
+      "right": "18. Dezember 1965"
+    },
+    "ch07": {
+      "left": "1968 · Apollo 7 & 8",
+      "right": "1969 · Apollo 10"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s_ch00_01",
+      "at": "ch00_1",
+      "kind": "still",
+      "src": "I01",
+      "year": 1965,
+      "motion": "in",
+      "anchor": {
+        "x": 0.27,
+        "y": 0.62
+      },
+      "hook": "H01",
+      "_why": "Cảnh mở = hook_rank H01 (S65-59967, Titan II đứng trên bệ 19 trong khói sau tắt máy, đúng sáng 12/12/1965). Sạch tuyệt đối: không caption, không infocard. Đẩy chậm về chân tên lửa. Dài ~6,3 s, cắt đầu ở 'Eine' (~6,3-6,5 s)."
+    },
+    {
+      "id": "s_ch00_02",
+      "at": "ch00_1:Eine-0.2",
+      "kind": "clip",
+      "src": "F01",
+      "in": 694.0,
+      "speed": 0.58,
+      "year": 1965,
+      "_why": "Cú máy khác hẳn cảnh mở (phim màu, tele, tên lửa trắng cạnh tháp, trời trong). Đúng tên lửa GLV-6 trên bệ 19 (hook_rank H02, quay lần phóng 15/12); lời chỉ nói 'eine Titan II mit 136 t', không khẳng định ngày của hình. Speed 0,58 để ~4,3 s lời chỉ ăn ~2,5 s nguồn (694,0-696,5): KHÔNG để lọt khói đánh lửa bắt đầu ~696,8-697,0. Không thẻ tàu (sẽ chép lời; F17 dời ch02_5 nếu cần)."
+    },
+    {
+      "id": "s053",
+      "at": "ch00_1:Ganz",
+      "kind": "still",
+      "src": "I39",
+      "year": 1965,
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.2
+      },
+      "_why": "I07 ngày 12/12/1965: Schirra (đi trước, phù hiệu tên trên ngực) và Stafford (phía sau bên trái) ra bệ: đúng 'Wally Schirra und Tom Stafford'. Anchor giữ mặt kính mũ người trước và đầu người sau. Thẻ mốc đặt ở đây (ảnh đúng 12/12) thay vì cảnh 2 (phim ngày 15/12) để thẻ không gán ngày sai cho hình; facts F18 (12/12/1965), F15 (bệ 19)."
+    },
+    {
+      "id": "s_ch00_04",
+      "at": "ch00_1:Neun-0.2",
+      "kind": "clip",
+      "src": "F01",
+      "in": 686.15,
+      "speed": 0.68,
+      "year": 1965,
+      "_why": "Cận mặt phi hành gia Gemini 6A sau kính mũ, nằm trong khoang (hook_rank H03): câu 'Neun Uhr vierundfünfzig: Zündung.' nghe trên gương mặt người ngồi trên đỉnh tên lửa, không khẳng định hình là lúc đánh lửa. Cú cắt trong nguồn: trước 686,5 là góc trên cao, sau ~688,8 đổi góc → giữ trong 686,6-688,7 (speed 0,68 cho ~3 s cảnh). Người chạy máy kiểm lại khung ra bằng --zoom. Sửa gộp: in 686,15 để đoạn nguồn 686,15-688,55 nằm trọn cảnh danh mục F01@686.1 (trước vắt sang 690)."
+    },
+    {
+      "id": "s_ch00_05",
+      "at": "ch00_2",
+      "kind": "illus",
+      "depth": true,
+      "year": 1965,
+      "illus_method": "c",
+      "illus_reason": "Không có ảnh/phim phích cắm đuôi (tail plug) của Titan II GLV. Sa bàn chiều sâu (camera nghiêng + 3 lớp depth khác nhau): thân dưới tầng 1 Titan II (asset 9router đất sét, ref I01 + khung F01) trên nền bệ 9router, phích cắm nối đuôi và bệ, tín hiệu chạy tới đồng hồ buồng lái. Facts F19 (phích rời thì đồng hồ trong buồng lái chạy), F17 (Titan II). Rõ là mô hình đất sét, không giả ảnh thật.",
+      "illus": {
+        "method": "c",
+        "camera": {
+          "from": {
+            "s": 1.35,
+            "y": 120,
+            "x": -20,
+            "tilt": 8
+          },
+          "to": {
+            "s": 1.2,
+            "y": -150,
+            "x": 20,
+            "tilt": 4
+          }
+        },
+        "layers": [
+          {
+            "img": "M01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.1,
+            "h": 1.304,
+            "depth": 0
+          },
+          {
+            "img": "M04",
+            "role": "bg",
+            "x": 0.2,
+            "y": 0.66,
+            "w": 0.12,
+            "h": 0.213,
+            "depth": 0.6,
+            "pan": 30
+          },
+          {
+            "img": "M02",
+            "role": "bg",
+            "x": 0.56,
+            "y": 0.46,
+            "w": 0.3,
+            "h": 0.8,
+            "depth": 1,
+            "pan": 40
+          },
+          {
+            "img": "M03",
+            "role": "bg",
+            "x": 0.485,
+            "y": 0.825,
+            "w": 0.075,
+            "h": 0.133,
+            "depth": 1,
+            "pan": 40
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "x": 931,
+            "y": 891,
+            "r": 85,
+            "color": "ice",
+            "width": 4,
+            "dashed": true,
+            "at": "ch00_2:Rampe",
+            "dur": 0.6
+          },
+          {
+            "tag": "text",
+            "x": 820,
+            "y": 740,
+            "text": "STECKER",
+            "color": "ice",
+            "size": 40,
+            "font": "mono",
+            "anchor": "end",
+            "at": "ch00_2:Rampe+0.2",
+            "dur": 0.6
+          },
+          {
+            "tag": "path",
+            "d": "M900,880 C780,880 620,800 505,725",
+            "color": "ice",
+            "width": 4,
+            "dashed": true,
+            "grow": true,
+            "at": "ch00_2:Abheben",
+            "dur": 1.0
+          },
+          {
+            "tag": "circle",
+            "x": 384,
+            "y": 713,
+            "r": 140,
+            "color": "ice",
+            "width": 4,
+            "dashed": true,
+            "at": "ch00_2:Uhr",
+            "dur": 0.6
+          },
+          {
+            "tag": "text",
+            "x": 420,
+            "y": 500,
+            "text": "COCKPIT-UHR",
+            "color": "ice",
+            "size": 36,
+            "font": "mono",
+            "anchor": "middle",
+            "at": "ch00_2:Uhr+0.2",
+            "dur": 0.6
+          }
+        ]
+      },
+      "_why": "Camera hạ dọc thân từ giữa tầng 1 xuống đuôi trong câu 'Am Heck verbindet ein Stecker Rakete und Rampe'; vòng nét đứt + nhãn STECKER khi phích đã vào khung (từ 'Rampe'); đường tín hiệu nét đứt từ phích tới đồng hồ ở 'Abheben', khoanh đồng hồ ở 'Uhr'. Màu xanh băng = trạng thái bình thường (giả định). Không thẻ thông tin. Dự kiến ~7,5 s. Logo góc phải trên: không phần tử nào ở x>1650, y<200."
+    },
+    {
+      "id": "s_ch00_06",
+      "at": "ch00_3",
+      "kind": "illus",
+      "year": 1965,
+      "illus_method": "c",
+      "illus_reason": "Tiếp sa bàn s_ch00_05, cận đuôi: phích cắm rơi ra quá sớm, dòng thời gian Zündung → 1,2 s. Không có tư liệu thật cho khoảnh khắc phích rơi (F19: 1,2 s là mốc phích rơi, KHÔNG gắn với lúc tắt máy).",
+      "illus": {
+        "method": "c",
+        "camera": {
+          "from": {
+            "s": 1.1,
+            "y": -20,
+            "tilt": 5
+          },
+          "to": {
+            "s": 1.25,
+            "y": -90,
+            "tilt": 2
+          }
+        },
+        "layers": [
+          {
+            "img": "M01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.1,
+            "h": 1.304,
+            "depth": 0
+          },
+          {
+            "img": "M02",
+            "role": "bg",
+            "x": 0.6,
+            "y": 0.32,
+            "w": 0.42,
+            "h": 1.12,
+            "depth": 1,
+            "pan": 30
+          },
+          {
+            "img": "M03",
+            "role": "subject",
+            "x": 0.46,
+            "y": 0.68,
+            "w": 0.07,
+            "h": 0.124,
+            "depth": 1.2,
+            "pan": 30
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "x": 330,
+            "y": 300,
+            "r": 10,
+            "color": "ice",
+            "fill": "ice",
+            "width": 2,
+            "at": 0.2,
+            "dur": 0.4
+          },
+          {
+            "tag": "text",
+            "x": 330,
+            "y": 262,
+            "text": "ZÜNDUNG",
+            "color": "ice",
+            "size": 34,
+            "font": "mono",
+            "anchor": "start",
+            "at": 0.2,
+            "dur": 0.5
+          }
+        ]
+      },
+      "_why": "Mũi tên đỏ xuống + ổ cắm trống khoanh đỏ đúng từ 'heraus'; dòng thời gian mảnh ở vùng trời trái (trong khung nhìn cả lúc camera đẩy vào), 'ZÜNDUNG' ở 'Eins', vạch đỏ chạy tới '1,2 s' quanh 'Sekunden'. Số 1,2 s có ở F19. Không dấu X/FALSCH (để dành cú lật lớn). Dự kiến ~6,2 s; khối minh họa liền s05+s06 ~13,7 s (≤ 30 s)."
+    },
+    {
+      "id": "s_ch00_06b",
+      "at": "ch00_3:Eins",
+      "kind": "illus",
+      "year": 1965,
+      "illus_method": "c",
+      "illus_reason": "Tiếp sa bàn s_ch00_05, cận đuôi: phích cắm rơi ra quá sớm, dòng thời gian Zündung → 1,2 s. Không có tư liệu thật cho khoảnh khắc phích rơi (F19: 1,2 s là mốc phích rơi, KHÔNG gắn với lúc tắt máy).",
+      "illus": {
+        "method": "c",
+        "camera": {
+          "from": {
+            "s": 1.1,
+            "y": -20,
+            "tilt": 5
+          },
+          "to": {
+            "s": 1.25,
+            "y": -90,
+            "tilt": 2
+          }
+        },
+        "layers": [
+          {
+            "img": "M01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.1,
+            "h": 1.304,
+            "depth": 0
+          },
+          {
+            "img": "M02",
+            "role": "bg",
+            "x": 0.6,
+            "y": 0.32,
+            "w": 0.42,
+            "h": 1.12,
+            "depth": 1,
+            "pan": 30
+          },
+          {
+            "img": "M03",
+            "role": "subject",
+            "x": 0.5,
+            "y": 0.76,
+            "w": 0.07,
+            "h": 0.124,
+            "depth": 1.2,
+            "pan": 30
+          }
+        ],
+        "items": [
+          {
+            "tag": "path",
+            "d": "M880,690 L880,810",
+            "color": "red",
+            "width": 6,
+            "grow": true,
+            "at": 0.1,
+            "dur": 0.4
+          },
+          {
+            "tag": "path",
+            "d": "M858,782 L880,814 L902,782",
+            "color": "red",
+            "width": 6,
+            "at": 0.4,
+            "dur": 0.2
+          },
+          {
+            "tag": "line",
+            "x1": 330,
+            "y1": 450,
+            "x2": 900,
+            "y2": 450,
+            "color": "red",
+            "width": 5,
+            "grow": true,
+            "at": 0.1,
+            "dur": 0.6
+          },
+          {
+            "tag": "circle",
+            "x": 900,
+            "y": 450,
+            "r": 12,
+            "color": "red",
+            "fill": "red",
+            "width": 2,
+            "at": 0.5,
+            "dur": 0.3
+          },
+          {
+            "tag": "text",
+            "x": 900,
+            "y": 410,
+            "text": "1,2 s",
+            "color": "red",
+            "size": 52,
+            "font": "sans",
+            "anchor": "middle",
+            "at": 0.5,
+            "dur": 0.4
+          }
+        ]
+      },
+      "_why": "Mũi tên đỏ xuống + ổ cắm trống khoanh đỏ đúng từ 'heraus'; dòng thời gian mảnh ở vùng trời trái (trong khung nhìn cả lúc camera đẩy vào), 'ZÜNDUNG' ở 'Eins', vạch đỏ chạy tới '1,2 s' quanh 'Sekunden'. Số 1,2 s có ở F19. Không dấu X/FALSCH (để dành cú lật lớn). Dự kiến ~6,2 s; khối minh họa liền s05+s06 ~13,7 s (≤ 30 s)."
+    },
+    {
+      "id": "s046",
+      "at": "ch00_3:Die#2",
+      "kind": "clip",
+      "src": "F02",
+      "in": 1750.9,
+      "speed": 0.35,
+      "year": 1965,
+      "stand_in": "F02 cuộn tư liệu NASA (29:11, không rõ chuyến Gemini): Titan II GLV đứng cạnh tháp đỏ, khói đánh lửa cuộn ở chân bệ, tên lửa chưa rời bệ. Không phải ảnh sáng 12/12; lời chỉ kể 'Die Rakete steht ... verstummen die Triebwerke', không khẳng định hình là Gemini 6.",
+      "_why": "Thay I01 (hook_reuse không xác nhận được vì gpt_review reuse chỉ so cảnh video; I01 lặp 5 lần). Clip thật chưa dùng F02@1750.9: tên lửa đứng yên giữa khói ở chân bệ = 'Die Rakete steht, die Uhr läuft. Fast zugleich verstummen die Triebwerke.' Nguồn 1751,0-~1754,8 (speed 0,66 cho ~5,8 s cảnh); tên lửa rời bệ từ ~1755,3 nên không để lọt quá 1755,0. Không chữ, không thẻ."
+    },
+    {
+      "id": "s_ch00_13",
+      "at": "ch00_4",
+      "kind": "still",
+      "src": "I14",
+      "year": 1965,
+      "_why": "'Im Cockpit: ein Ring in Form eines D.': tay găng trên bảng công tắc khoang Gemini (F04@39.2), thay I05 (ảnh lặp 4 lần). Phát 0,67× cho đủ 3,3 s trong cảnh danh mục.",
+      "motion": "in",
+      "stand_in": "NASA-Technikzeichnung Gemini-Schleudersitz (1964)"
+    },
+    {
+      "id": "s093",
+      "at": "ch00_4:Zug-0.3",
+      "kind": "still",
+      "src": "I15",
+      "year": 1964,
+      "_why": "'Ein Zug, und beide Schleudersitze feuern.': tài liệu gốc NASA-S-64-2586 (chuỗi phóng ghế khỏi bệ), đẩy vào ô EJECTION (ghế bắn ra, lửa pháo dưới ghế) trong 0,3 s đầu, scale 2,4 (≥ 2,2). Chữ tiếng Anh tiêu đề chỉ lộ thoáng trước khi đẩy. I14 (300×280 px) quá nhỏ để làm cảnh: không dùng. ~3,5 s. Doc thứ 1/2 của chương.",
+      "motion": "in",
+      "anchor": {
+        "x": 0.45,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "s_ch00_03",
+      "at": "ch00_4:Nach",
+      "kind": "still",
+      "src": "I07",
+      "year": 1965,
+      "infocard": {
+        "type": "person",
+        "text": "Wally Schirra · Kommandant, 42",
+        "at": 0.3,
+        "dur": 3.5
+      },
+      "_why": "'Nach den Regeln muss Schirra jetzt ziehen…': chân dung Schirra mặc đồ bay (I17, ảnh 1962, năm cảnh ghi theo ảnh như tiền lệ chân dung c02_02), giữ thẻ nhân vật Schirra. Thay I22 (chuyển động nào cũng cắt mặt; I22 chỉ còn ở s_ch01_03 với motion none). anchor y 0,2 giữ trọn đầu.",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.2
+      }
+    },
+    {
+      "id": "s_ch00_14",
+      "at": "ch00_5",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2182.2,
+      "year": 1965,
+      "_why": "'Um das zu verstehen, gehen wir knapp sieben Wochen zurück.': khoang Gemini lùi vào nền tối (khung B1-B2), cú máy khác F01. Ra trước 2186,8 (sau đó máy lia xuống mây). ~3,4 s."
+    },
+    {
+      "id": "s065",
+      "at": "ch00_5:Warum",
+      "kind": "illus",
+      "year": 1965,
+      "_why": "Câu hỏi lớn 'Warum hätte ein einziger Zug ... das erste Treffen im All kosten können?' trên ảnh Gemini 7 chụp từ Gemini 6A trên nền Trái Đất (I04, theo ý đồ): giữ dài, không chữ. Ảnh vuông: anchor y 0,6 giữ trọn khoang + đáy lá vàng. ~6 s.",
+      "illus_method": "c",
+      "illus_reason": "Pha 2: lời chỉ vào vòng kéo ghế thoát hiểm; dùng sơ đồ buồng lái 2 ghế M34+M35.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "M34",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0
+          },
+          {
+            "img": "M35",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.54,
+            "w": 0.42,
+            "h": 0.74
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "x": 960,
+            "y": 640,
+            "r": 46,
+            "color": "red",
+            "width": 5,
+            "at": 0.2,
+            "dur": 0.4
+          },
+          {
+            "tag": "path",
+            "d": "M1180,640 L1015,640",
+            "color": "red",
+            "width": 5,
+            "grow": true,
+            "at": 0.3,
+            "dur": 0.4
+          },
+          {
+            "tag": "text",
+            "x": 1200,
+            "y": 652,
+            "text": "D-RING",
+            "color": "red",
+            "size": 44,
+            "font": "mono",
+            "anchor": "start",
+            "at": 0.4,
+            "dur": 0.4
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 140,
+            "text": "SCHLEUDERSITZ · GEMINI 6",
+            "color": "ice",
+            "size": 38,
+            "font": "mono",
+            "anchor": "middle",
+            "at": 0.2,
+            "dur": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "s049",
+      "at": "ch00_5:Warum+2.8",
+      "kind": "still",
+      "src": "I36",
+      "year": 1965,
+      "_why": "'Zu einem Ziel, das vom Himmel verschwindet.': chỉ còn mây trôi trên nền xanh, không vật thể nào (khung C) → không gán Gemini 7 thành 'mục tiêu biến mất' (mục tiêu đó là Agena, ch01). Mép kết cấu tối góc phải trên: không có chữ, logo vẫn đủ tương phản (máy tự thêm quầng nếu cần). Hết chương (~3,5 s).",
+      "motion": "in"
+    },
+    {
+      "id": "s_ch01_01",
+      "ch": "ch01",
+      "at": "ch01_1",
+      "kind": "still",
+      "src": "I28",
+      "year": 1965,
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.33
+      },
+      "infocard": {
+        "type": "time",
+        "text": "25. Oktober 1965 · Rampe 19",
+        "at": 3.6,
+        "dur": 3.5
+      }
+    },
+    {
+      "id": "s_ch01_02",
+      "ch": "ch01",
+      "at": "ch01_1:Hineingeholfen",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2083.3,
+      "year": 1965,
+      "stand_in": "Đội McDonnell đặt và giữ cửa khoang Gemini (F02 cuộn tư liệu 34:43, không rõ chuyến). Lời nói chung về đội đóng mọi khoang Mercury/Gemini trên bệ, không khẳng định hình là sáng 25/10"
+    },
+    {
+      "id": "c07_05",
+      "ch": "ch01",
+      "at": "ch01_1:Sein",
+      "kind": "still",
+      "src": "I16",
+      "year": 1965,
+      "infocard": {
+        "type": "person",
+        "text": "Guenter Wendt · Pad Leader, 42",
+        "at": 1.9,
+        "dur": 3.5
+      },
+      "motion": "none",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "_why": "'Sein Chef kommt aus Berlin. Guenter Wendt…': Wendt (nơ đen) bắt tay Schirra sáng 12/12 (I22), lần dùng duy nhất. motion none + anchor (0,5; 0,2) vì mọi chuyển động đều cắt mặt (checks.cut_faces); cảnh này không cộng sàn tư liệu."
+    },
+    {
+      "id": "s_ch01_04",
+      "ch": "ch01",
+      "at": "ch01_2",
+      "kind": "still",
+      "src": "I24",
+      "year": 1965,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.3
+      },
+      "infocard": {
+        "type": "craft",
+        "text": "Atlas-Agena · Rampe 14",
+        "at": 0.4,
+        "dur": 3.5
+      }
+    },
+    {
+      "id": "s_ch01_05",
+      "ch": "ch01",
+      "at": "ch01_2:Sie",
+      "kind": "still",
+      "src": "I23",
+      "year": 1965,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.74
+      },
+      "_why": " Sửa gộp: bỏ s_ch01_06 (cùng ảnh I23 lặp), cảnh kéo tới hết câu Agena ~10 s."
+    },
+    {
+      "id": "s002",
+      "ch": "ch01",
+      "at": "ch01_2:bricht",
+      "kind": "clip",
+      "src": "F01",
+      "year": 1965,
+      "in": 488.95,
+      "speed": 0.47,
+      "_why": "'… bricht jeder Kontakt ab. Ein Radar der Air Force verfolgt…': nhân viên đeo tai nghe trước dãy bàn điều khiển (F01@488.9, phim tổng kết Gemini 1965). Lời không gán nơi/giờ cho hình (không nói đây là phòng nào), nên không khai đứng thay. Thay I33 (cắt 2 mặt với mọi chuyển động); bỏ chú thích. 0,47× trong cảnh danh mục 4,1 s."
+    },
+    {
+      "id": "s_ch01_08",
+      "ch": "ch01",
+      "at": "ch01_3",
+      "kind": "illus",
+      "year": 1965,
+      "illus": {
+        "method": "a",
+        "camera": {
+          "from": {
+            "s": 1.0,
+            "tilt": 10,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "s": 1.08,
+            "tilt": 7,
+            "x": -40,
+            "y": 10
+          }
+        },
+        "layers": [
+          {
+            "img": "M11",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0
+          },
+          {
+            "img": "M12",
+            "role": "subject",
+            "x": 0.748,
+            "y": 0.242,
+            "w": 0.016,
+            "h": 0.2,
+            "depth": 1,
+            "pan": 20
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 1480,
+            "y": 360,
+            "text": "Cape Kennedy",
+            "font": "mono",
+            "size": 34,
+            "color": "white",
+            "at": "ch01_3+0.3",
+            "dur": 0.6
+          },
+          {
+            "tag": "circle",
+            "x": 442,
+            "y": 689,
+            "r": 11,
+            "color": "ice",
+            "fill": "ice",
+            "at": "ch01_3:Bodenstation",
+            "dur": 0.5
+          },
+          {
+            "tag": "text",
+            "x": 442,
+            "y": 745,
+            "text": "Carnarvon",
+            "font": "mono",
+            "size": 34,
+            "color": "ice",
+            "anchor": "middle",
+            "at": "ch01_3:Australien",
+            "dur": 0.6
+          },
+          {
+            "tag": "path",
+            "d": "M442,689 Q940,330 1437,369",
+            "color": "ice",
+            "width": 4,
+            "dashed": true,
+            "grow": true,
+            "at": "ch01_3:Fliegersprache",
+            "dur": 1.0
+          },
+          {
+            "tag": "text",
+            "x": 940,
+            "y": 260,
+            "text": "„No joy“",
+            "font": "sans",
+            "size": 112,
+            "color": "white",
+            "anchor": "middle",
+            "at": "ch01_3:No",
+            "dur": 0.4
+          },
+          {
+            "tag": "path",
+            "d": "M1395,380 L1480,380",
+            "color": "red",
+            "width": 6,
+            "grow": true,
+            "at": "ch01_3:Countdown",
+            "dur": 0.6
+          },
+          {
+            "tag": "text",
+            "x": 1480,
+            "y": 430,
+            "text": "10:54 Uhr",
+            "font": "mono",
+            "size": 40,
+            "color": "red",
+            "at": "ch01_3:abgebrochen",
+            "dur": 0.5
+          }
+        ]
+      },
+      "illus_reason": "F07: không có ảnh/phim trạm Carnarvon, lần hủy đếm ngược và tổ bay rời khoang ngày 25/10/1965 trong kho hợp pháp (I06, I05 là đợt 15/12; I29 đã loại ở bảng phủ lượt 3). Cách a: bản đồ đúng phép chiếu (nền 9router bám ảnh NASA Blue Marble), đường báo tin Carnarvon → Cape Kennedy, Titan II trên bệ 19 (asset có ref), giờ hủy 10:54"
+    },
+    {
+      "id": "s_ch01_08b",
+      "ch": "ch01",
+      "at": "ch01_3:Countdown-0.3",
+      "kind": "still",
+      "src": "I37",
+      "year": 1965,
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      },
+      "_why": "Pha 2: tư liệu thật NASA ngày 25/10/1965 sau khi hủy phóng Agena (I37)."
+    },
+    {
+      "id": "s051",
+      "ch": "ch01",
+      "at": "ch01_4",
+      "kind": "illus",
+      "year": 1965,
+      "illus_method": "c",
+      "illus_reason": "Pha 2: không có ảnh 2 quản lý McDonnell; sơ đồ chuyển mục tiêu Agena → Gemini 7.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "M13",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0
+          },
+          {
+            "img": "M15",
+            "role": "bg",
+            "x": 0.28,
+            "y": 0.52,
+            "w": 0.28,
+            "h": 0.36
+          },
+          {
+            "img": "M14",
+            "role": "bg",
+            "x": 0.72,
+            "y": 0.52,
+            "w": 0.28,
+            "h": 0.36
+          }
+        ],
+        "items": [
+          {
+            "tag": "line",
+            "x1": 760,
+            "y1": 560,
+            "x2": 1160,
+            "y2": 560,
+            "color": "ice",
+            "width": 5,
+            "grow": true,
+            "at": 0.3,
+            "dur": 0.8
+          },
+          {
+            "tag": "text",
+            "x": 540,
+            "y": 820,
+            "text": "GEMINI 6",
+            "color": "ice",
+            "size": 40,
+            "font": "mono",
+            "anchor": "middle",
+            "at": 0.2,
+            "dur": 0.4
+          },
+          {
+            "tag": "text",
+            "x": 1380,
+            "y": 820,
+            "text": "NEUES ZIEL: GEMINI 7",
+            "color": "ice",
+            "size": 40,
+            "font": "mono",
+            "anchor": "middle",
+            "at": 0.6,
+            "dur": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "s003",
+      "ch": "ch01",
+      "at": "ch01_4:Gemini",
+      "kind": "clip",
+      "src": "F01",
+      "year": 1965,
+      "in": 536.9,
+      "_why": "'Gemini 7 soll ohnehin bald starten…': đáy khoang Gemini (F01@759.4, nhóm 738.3). Thay I19 (cắt 2 mặt)."
+    },
+    {
+      "id": "s_ch01_11",
+      "ch": "ch01",
+      "at": "ch01_4:Warum",
+      "kind": "still",
+      "src": "I29",
+      "year": 1965,
+      "motion": "in",
+      "_why": "'Warum nicht Gemini 6 hinterherschicken…': tổ bay Gemini 6 đi xuống dốc sau lần hủy 25/10/1965 (I29, đúng ngày chương), lần dùng duy nhất. Thay I25 (I25 chuyển sang c07_09)."
+    },
+    {
+      "id": "s004",
+      "ch": "ch01",
+      "at": "ch01_4:Ein#4",
+      "kind": "clip",
+      "src": "F01",
+      "year": 1965,
+      "in": 839.78,
+      "_why": "'… bemanntes Raumschiff als Ziel für ein zweites.': thân Gemini 7 thật trong quỹ đạo (F01@839.7), đúng vật được nói tới. Thay I09 (I09 chỉ còn ở c02_03 với thẻ Lovell)."
+    },
+    {
+      "id": "s_ch01_13",
+      "ch": "ch01",
+      "at": "ch01_5",
+      "kind": "illus",
+      "year": 1965,
+      "illus": {
+        "method": "a",
+        "camera": {
+          "from": {
+            "s": 1.06,
+            "tilt": 6,
+            "x": 0,
+            "y": 10
+          },
+          "to": {
+            "s": 1.0,
+            "tilt": 3,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "layers": [
+          {
+            "img": "M13",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0
+          },
+          {
+            "img": "M14",
+            "role": "subject",
+            "x": 0.32,
+            "y": 0.58,
+            "w": 0.22,
+            "h": 0.36,
+            "depth": 1,
+            "pan": 30
+          },
+          {
+            "img": "M15",
+            "role": "subject",
+            "x": 0.68,
+            "y": 0.58,
+            "w": 0.14,
+            "h": 0.28,
+            "depth": 2,
+            "pan": 30
+          }
+        ],
+        "items": [
+          {
+            "tag": "line",
+            "x1": 360,
+            "y1": 130,
+            "x2": 1560,
+            "y2": 130,
+            "color": "dim",
+            "width": 3,
+            "grow": true,
+            "at": "ch01_5",
+            "dur": 1.0
+          },
+          {
+            "tag": "circle",
+            "x": 360,
+            "y": 130,
+            "r": 9,
+            "color": "ice",
+            "fill": "ice",
+            "at": "ch01_5",
+            "dur": 0.4
+          },
+          {
+            "tag": "path",
+            "d": "M360,130 L1560,130",
+            "color": "ice",
+            "width": 5,
+            "grow": true,
+            "at": "ch01_5:Tage",
+            "dur": 1.6
+          },
+          {
+            "tag": "circle",
+            "x": 1560,
+            "y": 130,
+            "r": 9,
+            "color": "white",
+            "fill": "white",
+            "at": "ch01_5:Oktober",
+            "dur": 0.4
+          },
+          {
+            "tag": "text",
+            "x": 1306,
+            "y": 845,
+            "text": "Gemini 6A",
+            "font": "mono",
+            "size": 44,
+            "color": "white",
+            "anchor": "middle",
+            "at": "ch01_5:Gemini#2",
+            "dur": 0.6
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 1005,
+            "text": "„Spirit of ’76“",
+            "font": "sans",
+            "size": 84,
+            "color": "white",
+            "anchor": "middle",
+            "at": "ch01_5:Spirit",
+            "dur": 0.6
+          },
+          {
+            "tag": "text",
+            "x": 614,
+            "y": 330,
+            "text": "7",
+            "font": "sans",
+            "size": 150,
+            "color": "ice",
+            "anchor": "middle",
+            "at": "ch01_5:Spirit+2.0",
+            "dur": 0.4
+          },
+          {
+            "tag": "text",
+            "x": 1306,
+            "y": 330,
+            "text": "6",
+            "font": "sans",
+            "size": 150,
+            "color": "ice",
+            "anchor": "middle",
+            "at": "ch01_5:Spirit+3.2",
+            "dur": 0.4
+          }
+        ]
+      },
+      "illus_reason": "F08, F09, F10: không có phim/ảnh họp báo Nhà Trắng ở Texas ngày 28/10/1965 (không dựng cảnh họp báo, không Johnson). Cách a: vạch thời gian 25 → 28/10 (ngày ghi ở thanh chương, không lặp chữ), Gemini 7 và Gemini 6A là ảnh thật NASA cắt nền (I04, I27), số 7 rồi 6 hiện đúng lúc lời đọc, „Spirit of ’76“"
+    },
+    {
+      "id": "s_ch01_14",
+      "ch": "ch01",
+      "at": "ch01_6",
+      "kind": "clip",
+      "src": "F01",
+      "in": 560.4,
+      "year": 1965
+    },
+    {
+      "id": "s005",
+      "ch": "ch01",
+      "at": "ch01_6:Erst",
+      "kind": "clip",
+      "src": "F02",
+      "year": 1965,
+      "in": 2147.98,
+      "_why": "'Erst Gemini 7. Dann, nur Tage später, Gemini 6A.': Titan II phóng nhìn từ xa trong cuộn GT-6A (F02@2147.9). Thay I01 (lặp 15 lần)."
+    },
+    {
+      "id": "c02_01",
+      "ch": "ch02",
+      "at": "ch02_1",
+      "kind": "clip",
+      "src": "F01",
+      "in": 553.0,
+      "year": 1965
+    },
+    {
+      "id": "c02_02",
+      "ch": "ch02",
+      "at": "ch02_1:Frank-0.6",
+      "kind": "still",
+      "src": "I20",
+      "year": 1964,
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.2
+      },
+      "infocard": {
+        "type": "person",
+        "text": "Frank Borman · Kommandant, 37",
+        "at": 0.0,
+        "dur": 3.5
+      }
+    },
+    {
+      "id": "c02_03",
+      "ch": "ch02",
+      "at": "ch02_1:Jim",
+      "kind": "still",
+      "src": "I09",
+      "year": 1965,
+      "motion": "in",
+      "anchor": {
+        "x": 0.37,
+        "y": 0.32
+      },
+      "infocard": {
+        "type": "person",
+        "text": "Jim Lovell · Pilot, 37",
+        "at": 0.25,
+        "dur": 3.5
+      }
+    },
+    {
+      "id": "s006",
+      "ch": "ch02",
+      "at": "ch02_1:Tage",
+      "kind": "clip",
+      "src": "F01",
+      "year": 1965,
+      "_why": "'Vor ihnen liegen fast vierzehn Tage in einer Kapsel. So klingt der Start…': tổ Gemini 7 mặc đồ trắng giữa đám đông (F01@532.5). Thay I10 (cắt 2 mặt với mọi chuyển động).",
+      "in": 542.2
+    },
+    {
+      "id": "c02_05",
+      "ch": "ch02",
+      "at": "o01",
+      "kind": "clip",
+      "src": "F01",
+      "year": 1965,
+      "in": 690.55,
+      "speed": 0.56,
+      "_why": "Tiếng gốc khởi phóng Gemini 7 trong phòng điều khiển: nhiều người trước bàn điều khiển (F01@690.5, phim tổng kết Gemini 6A/7, cùng phòng, cùng tháng 12/1965). Lời không gán ngày cho hình. Thay F01@560 (chồng đoạn với s_ch01_14)."
+    },
+    {
+      "id": "c02_06",
+      "ch": "ch02",
+      "at": "o01+6.0",
+      "kind": "clip",
+      "src": "F01",
+      "in": 573.4,
+      "year": 1965
+    },
+    {
+      "id": "c02_07",
+      "ch": "ch02",
+      "at": "o01+8.8",
+      "kind": "clip",
+      "src": "F01",
+      "in": 576.3,
+      "speed": 0.78,
+      "year": 1965,
+      "infocard": {
+        "type": "time",
+        "text": "4. Dezember 1965 · 14:30 Uhr · Rampe 19",
+        "at": 2.15,
+        "dur": 3.5
+      }
+    },
+    {
+      "id": "c02_08",
+      "ch": "ch02",
+      "at": "ch02_2:Acht",
+      "kind": "clip",
+      "src": "F01",
+      "in": 581.2,
+      "year": 1965
+    },
+    {
+      "id": "c02_09",
+      "ch": "ch02",
+      "at": "ch02_2:niemand",
+      "kind": "clip",
+      "src": "F01",
+      "in": 583.5,
+      "speed": 0.9,
+      "year": 1965
+    },
+    {
+      "id": "s007",
+      "ch": "ch02",
+      "at": "ch02_3",
+      "kind": "clip",
+      "src": "F01",
+      "year": 1965,
+      "in": 916.72,
+      "_why": "'Wie eng es in Gemini 7 ist, beschreibt Borman später…': tổ Gemini 7 rời trực thăng sau chuyến bay (F01@916.7) đúng chữ 'später'. Thay I19 (cắt 2 mặt)."
+    },
+    {
+      "id": "s008",
+      "ch": "ch02",
+      "at": "ch02_3:Die",
+      "kind": "clip",
+      "src": "F04",
+      "year": 1965,
+      "in": 34.72,
+      "speed": 0.58,
+      "stand_in": "F04 (2004): khoang Gemini dựng lại, hai găng tay giơ trong khoang chật; lời trích Borman về độ chật, không khẳng định là khoang Gemini 7.",
+      "_why": "'… kleiner gewesen als die Vordersitze eines VW Käfers.': khoang chật, găng tay chạm trần (F04@34.7). Thay I12 (I12 chỉ còn ở s_ch01_09)."
+    },
+    {
+      "id": "c02_12",
+      "ch": "ch02",
+      "at": "ch02_3:Zwei",
+      "kind": "clip",
+      "src": "F01",
+      "in": 593.2,
+      "year": 1965
+    },
+    {
+      "id": "c02_13",
+      "ch": "ch02",
+      "at": "ch02_4",
+      "kind": "clip",
+      "src": "F01",
+      "in": 547.6,
+      "year": 1965
+    },
+    {
+      "id": "c02_14",
+      "ch": "ch02",
+      "at": "ch02_4:Nach-0.1",
+      "kind": "clip",
+      "src": "F01",
+      "in": 609.0,
+      "year": 1965
+    },
+    {
+      "id": "s009",
+      "ch": "ch02",
+      "at": "ch02_4:Nach#2-0.1",
+      "kind": "clip",
+      "src": "F01",
+      "year": 1965,
+      "in": 614.35,
+      "speed": 0.55,
+      "_why": "'Nach langem Streit am Boden später auch Borman.': bóng Gemini trên rìa Trái Đất (F01@608.9, nối cảnh c02_14). Thay I08 (I08 chuyển sang s_ch05_10)."
+    },
+    {
+      "id": "c02_16",
+      "ch": "ch02",
+      "at": "ch02_5",
+      "kind": "clip",
+      "src": "F01",
+      "in": 662.3,
+      "year": 1965
+    },
+    {
+      "id": "c02_17",
+      "ch": "ch02",
+      "at": "ch02_5:Rampe",
+      "kind": "clip",
+      "src": "F02",
+      "year": 1965,
+      "in": 2019.05,
+      "_why": "'… 19 die nächste Titan II.': Titan II trong giàn đỏ trên bệ 19 ban đêm (F02@2019.0, cuộn GT-6A, đúng tên lửa GLV-6). Thay F02@2122.9 (máy thấy trùng khung với s_ch04_22)."
+    },
+    {
+      "id": "c02_18",
+      "ch": "ch02",
+      "at": "ch02_5:Darauf",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2120.45,
+      "speed": 0.66,
+      "year": 1965
+    },
+    {
+      "id": "c02_19",
+      "ch": "ch02",
+      "at": "ch02_6",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2105.6,
+      "year": 1965,
+      "_why": " Bỏ stand_in: đội McDonnell ở cửa khoang trong cuộn GT-6A (F02 đoạn 1991-2293), lời nói chung về lịch bệ của Wendt, không gán ngày cho hình (giảm hạn mức đứng thay F02, luật M9)."
+    },
+    {
+      "id": "c02_20",
+      "ch": "ch02",
+      "at": "ch02_6:Neun",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2244.1,
+      "speed": 0.78,
+      "year": 1965,
+      "_why": " Bỏ stand_in: Titan II rời bệ 19 trong cuộn Gemini 6A/7; lời nói về cả hai lần phóng ('vom Start der einen Kapsel bis zum Start der anderen'), hình là một trong hai (luật M9)."
+    },
+    {
+      "id": "s010",
+      "ch": "ch02",
+      "at": "ch02_6:Seine",
+      "kind": "clip",
+      "src": "F02",
+      "year": 1965,
+      "in": 2090.45,
+      "speed": 0.84,
+      "_why": "'Seine erste Reaktion… „Oh Mann, ihr seid verrückt!“': đội giữ cửa khoang trong cuộn GT-6A (F02@2090.4). Thay I22 (cắt mặt)."
+    },
+    {
+      "id": "s076",
+      "ch": "ch02",
+      "at": "ch02_7",
+      "kind": "still",
+      "src": "I40",
+      "year": 1965,
+      "_why": "'Doch die Teams sind schneller als geplant…': người quay phim với ống kính lớn ở bệ (F02@2136.2, cuộn GT-6A). Thay I06 (cắt mặt).",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.25
+      }
+    },
+    {
+      "id": "s012",
+      "ch": "ch02",
+      "at": "ch02_7:Neuer",
+      "kind": "clip",
+      "src": "F02",
+      "year": 1965,
+      "in": 2049.85,
+      "speed": 1.0,
+      "_why": "'Termin: Sonntag, der 12. Dezember. Am Morgen dieses Sonntags': bình minh trên mặt nước ở Cape (F02@2049.8). Cảnh trời, không gán vật/người. Thay I07 (I07 giữ ở s_ch00_03)."
+    },
+    {
+      "id": "s012b",
+      "ch": "ch02",
+      "at": "ch02_7:schließt",
+      "kind": "still",
+      "src": "I48",
+      "year": 1965,
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.3
+      },
+      "_why": "Pha 2c: tổ bay Gemini 6 tại cửa khoang White Room cùng đội bệ phóng (I48, NASA s65-56196)."
+    },
+    {
+      "id": "s094",
+      "ch": "ch03",
+      "at": "ch03_1",
+      "kind": "still",
+      "src": "I53",
+      "_why": "Đẩy vào đuôi Titan II đúng câu „Brennkammern … Stecker am Heck“ (F19); thẻ mốc F18 sau 3,2 s đầu chương, gọn trong cảnh ~7 s. Sửa gộp: bỏ s_ch03_01 (I01 lặp), cảnh doc mở chương từ ch03_1, focus +0,8 s, thẻ 9:54 dời 3,6 s cho sau tên chương.",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.4
+      }
+    },
+    {
+      "id": "s088",
+      "ch": "ch03",
+      "at": "ch03_1:Für+2.0",
+      "kind": "illus",
+      "year": 1965,
+      "_why": "'Für die Elektronik an Bord heißt das: Wir sind in der Luft. Die Uhr im Cockpit springt an.': hai người trong khoang hẹp (F01@682.7). Thay I05 (I05 chuyển sang s_ch03_08).",
+      "illus_method": "c",
+      "illus_reason": "QC ch03 v1: khoảnh khắc T+1,2 s đồng hồ buồng lái nhảy chạy khi tên lửa vẫn đứng yên trên bệ.",
+      "illus": {
+        "method": "c",
+        "camera": {
+          "from": {
+            "s": 1.0,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "s": 1.08,
+            "x": 0,
+            "y": -20
+          }
+        },
+        "layers": [
+          {
+            "img": "M01",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.15,
+            "h": 1.3
+          },
+          {
+            "img": "M02",
+            "role": "bg",
+            "x": 0.68,
+            "y": 0.34,
+            "w": 0.4,
+            "h": 1.05
+          }
+        ],
+        "items": [
+          {
+            "tag": "rect",
+            "x": 180,
+            "y": 340,
+            "w": 560,
+            "h": 180,
+            "color": "ice",
+            "width": 3,
+            "at": 0.2,
+            "dur": 0.4
+          },
+          {
+            "tag": "text",
+            "x": 460,
+            "y": 415,
+            "text": "MISSIONSUHR · 1,2 s",
+            "color": "red",
+            "size": 40,
+            "font": "mono",
+            "anchor": "middle",
+            "at": 0.3,
+            "dur": 0.5
+          },
+          {
+            "tag": "text",
+            "x": 460,
+            "y": 480,
+            "text": "RAKETE STEHT",
+            "color": "ice",
+            "size": 28,
+            "font": "mono",
+            "anchor": "middle",
+            "at": 0.5,
+            "dur": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "s_ch03_04",
+      "ch": "ch03",
+      "at": "ch03_2",
+      "kind": "still",
+      "src": "I01",
+      "motion": "out",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "reuse_ok": "I01: „Doch die Rakete steht … schaltet es die Triebwerke ab“ cần chính ảnh tên lửa đứng trên bệ sau tắt máy (S65-59967, ảnh thật duy nhất của khoảnh khắc 12/12); kéo ra toàn cảnh (khung khác doc s_ch03_02). Lần lặp 2/3 (s_ch00_07 đã đổi sang clip F02).",
+      "_why": "„Doch die Rakete steht“: kéo ra toàn cảnh tháp và khói (khung khác câu 9:54, ý đồ hình). Sửa lint: câu „Es wird still auf Rampe 19“ tách sang clip F02 (s_ch03_04b) để ảnh tĩnh dưới 10 s."
+    },
+    {
+      "id": "s_ch03_06",
+      "ch": "ch03",
+      "at": "ch03_3",
+      "kind": "still",
+      "src": "I33",
+      "motion": "none",
+      "why": "Phòng điều khiển Mission Control Center Houston trong sứ mệnh Gemini 6 năm 1965 (I33) nghe giọng Schirra qua radio."
+    },
+    {
+      "id": "s_ch03_07a",
+      "ch": "ch03",
+      "at": "ch03_4",
+      "kind": "still",
+      "src": "I49",
+      "year": 1965,
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "_why": "Pha 2: ảnh thật NASA Alan Bean khi lời giới thiệu ông theo dõi bệ 19."
+    },
+    {
+      "id": "s083",
+      "ch": "ch03",
+      "at": "ch03_4+2.6",
+      "kind": "illus",
+      "depth": true,
+      "illus_method": "b",
+      "illus_reason": "Không có ảnh/phim Al Bean hay phòng điều khiển ở Cape sáng 12/12 trong kho (I06, F01 11:50 đều đợt 15/12). Cách b: ảnh thật I01 cắt phần đuôi Titan II, đưa vào màn hình TV đen trắng 1960 (asset 9router, ref I06/I33); không vẽ người, không thẻ nhân vật Bean (F23, F24).",
+      "num_ok": [
+        "19"
+      ],
+      "illus": {
+        "method": "b",
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0
+          },
+          "to": {
+            "x": 0,
+            "y": 60,
+            "s": 1.1
+          }
+        },
+        "layers": [
+          {
+            "img": "M31",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0.2,
+            "pan": 30
+          },
+          {
+            "img": "M32",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.46,
+            "w": 0.44,
+            "h": 0.587,
+            "depth": 0.6,
+            "pan": 30
+          },
+          {
+            "img": "M33",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.47,
+            "w": 0.62,
+            "h": 0.83,
+            "depth": 0.6,
+            "pan": 30
+          }
+        ],
+        "items": [
+          {
+            "tag": "rect",
+            "at": "ch03_4:Er",
+            "x": 850,
+            "y": 520,
+            "w": 115,
+            "h": 260,
+            "color": "#8fd3ff",
+            "width": 3,
+            "dashed": true,
+            "grow": true,
+            "dur": 0.8
+          },
+          {
+            "tag": "line",
+            "at": "ch03_4:keine",
+            "x1": 700,
+            "y1": 778,
+            "x2": 1120,
+            "y2": 778,
+            "color": "#8fd3ff",
+            "width": 2,
+            "dashed": true,
+            "grow": true,
+            "dur": 1.0
+          },
+          {
+            "tag": "text",
+            "at": "ch03_4+0.8",
+            "x": 960,
+            "y": 880,
+            "text": "RAMPE 19",
+            "size": 30,
+            "font": "mono",
+            "anchor": "middle",
+            "color": "#e9eef5"
+          }
+        ]
+      },
+      "why": "Al Bean nhìn đuôi tên lửa qua màn hình (F23): khung nét đứt ở „Er sieht das untere Ende“, vạch nét đứt ngang chân bệ ở „keine Bewegung“ (không chép lời). ~15,7 s, khối liền < 30 s."
+    },
+    {
+      "id": "s_ch03_08",
+      "ch": "ch03",
+      "at": "ch03_5",
+      "kind": "still",
+      "src": "I05",
+      "motion": "in",
+      "year": 1965,
+      "_why": "'Oben in der Kapsel haben Schirra und Stafford auch keine gespürt. Stafford sagt später…': Stafford trong khoang Gemini 6A trước chuyến bay (I05), lần dùng duy nhất. Thay I18 (I18 giữ ở c07_06, năm 1966)."
+    },
+    {
+      "id": "s014",
+      "ch": "ch03",
+      "at": "ch03_5:Und#2-0.8",
+      "kind": "clip",
+      "src": "F01",
+      "in": 705.25,
+      "speed": 0.615,
+      "year": 1965,
+      "_why": "'… eine Rakete, die auch nur ein paar Zentimeter hoch ist und dann ihre Triebwerke verliert,': Titan II bay lên (F01@705.2). Lời giả định chung ('eine Rakete'), không gán ngày. Thay I15 (I15 chỉ còn ở s_ch00_09), bỏ chú thích."
+    },
+    {
+      "id": "s015",
+      "ch": "ch03",
+      "at": "ch03_5:fällt",
+      "kind": "clip",
+      "src": "F01",
+      "in": 571.32,
+      "speed": 0.43,
+      "year": 1965,
+      "_why": "'… fällt zurück auf die Rampe. Mit hundertsechsunddreißig Tonnen Treibstoff.': Titan II đứng trên bệ 19, khói bắt đầu cuộn (F01@571.3, lần phóng Gemini 7). Lời giả định, không gán ngày cho hình. Thay I01."
+    },
+    {
+      "id": "s016",
+      "ch": "ch03",
+      "at": "ch03_6",
+      "kind": "still",
+      "src": "I25",
+      "motion": "in",
+      "year": 1965,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "_why": "'„Wenn wir wirklich abgehoben hätten …“, sagt Schirra später.': Stafford và Schirra mặc đồ bay 22/10/1965 (I25), anchor y 0,25 giữ trọn đầu. Thay I17 (năm 1962, chuyển sang s_ch00_10)."
+    },
+    {
+      "id": "s089",
+      "ch": "ch03",
+      "at": "ch03_6:Dann#2",
+      "kind": "illus",
+      "year": 1965,
+      "_why": "„Dann heißt es: Tod oder Schleudersitz.“ + câu hỏi: mũ kính vàng phản chiếu (F04@127.8). Thay doc I15 lặp.",
+      "illus_method": "c",
+      "illus_reason": "QC ch03 v1 + GPT sheet: sơ đồ khoang Gemini chỉ rõ vòng giật D-Ring của ghế phóng.",
+      "illus": {
+        "method": "c",
+        "camera": {
+          "from": {
+            "s": 1.0,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "s": 1.08,
+            "x": 0,
+            "y": -15
+          }
+        },
+        "layers": [
+          {
+            "img": "M34",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.25,
+            "h": 1.25
+          },
+          {
+            "img": "M35",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.54,
+            "w": 0.44,
+            "h": 0.76
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "x": 960,
+            "y": 640,
+            "r": 46,
+            "color": "red",
+            "width": 5,
+            "at": 0.2,
+            "dur": 0.4
+          },
+          {
+            "tag": "path",
+            "d": "M1180,640 L1015,640",
+            "color": "red",
+            "width": 5,
+            "grow": true,
+            "at": 0.3,
+            "dur": 0.4
+          },
+          {
+            "tag": "text",
+            "x": 1200,
+            "y": 652,
+            "text": "D-RING",
+            "color": "red",
+            "size": 44,
+            "font": "mono",
+            "anchor": "start",
+            "at": 0.4,
+            "dur": 0.4
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 140,
+            "text": "SCHLEUDERSITZ · D-RING",
+            "color": "ice",
+            "size": 40,
+            "font": "mono",
+            "anchor": "middle",
+            "at": 0.2,
+            "dur": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "s018",
+      "ch": "ch03",
+      "at": "ch03_8-5.8",
+      "kind": "clip",
+      "src": "F04",
+      "in": 51.22,
+      "speed": 0.42,
+      "year": 1965,
+      "stand_in": "F04 (2004): hai mũ phi hành gia sau hai cửa khoang mở trong khoang Gemini dựng lại; lời nói chung về hai người ngồi ghế phóng.",
+      "_why": "'Erstens für die beiden Männer … Schleudersitz … mehr als das Zwanzigfache der Erdbeschleunigung.': hai người trong hai ghế sau hai cửa khoang (F04@51.2). Bỏ thẻ 'Schleudersitz · über 20 g' (chữ Schleudersitz không có trong facts.md; lời đã nói đủ số). Thay I05."
+    },
+    {
+      "id": "s019",
+      "ch": "ch03",
+      "at": "ch03_8:Selbst",
+      "kind": "clip",
+      "src": "F04",
+      "in": 72.12,
+      "speed": 0.56,
+      "year": 1965,
+      "stand_in": "F04 (2004): mép cửa khoang Gemini dựng lại và người đội mũ cạnh ô cửa; lời nói về chấn thương khi phóng ghế, không gán người/ngày.",
+      "_why": "'… kann sich dabei schwer verletzen. Stafford rechnet … Rückenschmerzen über Monate.': mép cửa khoang, người đội mũ (F04@72.1). Thay I18 (năm 1966)."
+    },
+    {
+      "id": "s073",
+      "ch": "ch03",
+      "at": "ch03_9+3.2",
+      "kind": "illus",
+      "depth": true,
+      "illus_method": "a",
+      "illus_reason": "Không có ảnh/phim thử ghế ở China Lake trong kho; GPT lượt 1 phán SAI I05, I14, I18 cho câu khẳng định China Lake. Sơ đồ: khoang Gemini đầy O₂ 15-16 psi cạnh khoang thử ở China Lake đầy N₂ (F28), chấm bản đồ China Lake. Không cảnh lửa, không hình Apollo 1 (luật cứng 5).",
+      "num_ok": [
+        "15",
+        "16",
+        "2"
+      ],
+      "illus": {
+        "method": "a",
+        "camera": {
+          "from": {
+            "x": 422,
+            "y": 0,
+            "s": 1.25
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0
+          }
+        },
+        "layers": [
+          {
+            "img": "M34",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.65,
+            "h": 1.35,
+            "depth": 0.15,
+            "pan": 30
+          },
+          {
+            "img": "M36",
+            "role": "bg",
+            "x": 0.86,
+            "y": 0.74,
+            "w": 0.16,
+            "h": 0.329,
+            "depth": 0.3,
+            "pan": 30
+          },
+          {
+            "img": "M35",
+            "role": "bg",
+            "x": 0.28,
+            "y": 0.58,
+            "w": 0.24,
+            "h": 0.427,
+            "depth": 0.5,
+            "pan": 30
+          },
+          {
+            "img": "M35",
+            "role": "bg",
+            "x": 0.62,
+            "y": 0.58,
+            "w": 0.24,
+            "h": 0.427,
+            "depth": 0.5,
+            "pan": 30
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "at": "ch03_9:Sauerstoff",
+            "x": 538,
+            "y": 640,
+            "r": 175,
+            "fill": "rgba(143,211,255,0.20)",
+            "color": "#8fd3ff",
+            "width": 0,
+            "dur": 1.2
+          },
+          {
+            "tag": "text",
+            "at": "ch03_9:Sauerstoff",
+            "x": 538,
+            "y": 330,
+            "text": "O₂",
+            "size": 80,
+            "font": "sans",
+            "anchor": "middle",
+            "color": "#8fd3ff"
+          },
+          {
+            "tag": "text",
+            "at": "ch03_9:Seit",
+            "x": 538,
+            "y": 378,
+            "text": "15–16 psi",
+            "size": 28,
+            "font": "mono",
+            "anchor": "middle",
+            "color": "#e9eef5"
+          },
+          {
+            "tag": "circle",
+            "at": "ch03_9:China",
+            "x": 1699,
+            "y": 859,
+            "r": 9,
+            "fill": "#8fd3ff",
+            "color": "#8fd3ff",
+            "width": 0
+          },
+          {
+            "tag": "circle",
+            "at": "ch03_9:China+0.2",
+            "x": 1699,
+            "y": 859,
+            "r": 22,
+            "fill": "none",
+            "color": "#8fd3ff",
+            "width": 2
+          },
+          {
+            "tag": "text",
+            "at": "ch03_9:China",
+            "x": 1080,
+            "y": 860,
+            "text": "China Lake",
+            "size": 26,
+            "font": "mono",
+            "anchor": "middle",
+            "color": "#e9eef5"
+          },
+          {
+            "tag": "path",
+            "at": "ch03_9:China+0.6",
+            "d": "M 1680 850 Q 1520 840 1420 700",
+            "color": "#8fd3ff",
+            "width": 2,
+            "dashed": true,
+            "grow": true,
+            "dur": 1.0
+          },
+          {
+            "tag": "circle",
+            "at": "ch03_9:Stickstoff",
+            "x": 1190,
+            "y": 640,
+            "r": 175,
+            "fill": "rgba(233,238,245,0.10)",
+            "color": "#e9eef5",
+            "width": 0,
+            "dur": 1.2
+          },
+          {
+            "tag": "text",
+            "at": "ch03_9:Stickstoff",
+            "x": 1190,
+            "y": 330,
+            "text": "N₂",
+            "size": 80,
+            "font": "sans",
+            "anchor": "middle",
+            "color": "#e9eef5"
+          }
+        ]
+      },
+      "_why": "Zweitens, khoang O₂ (F28): máy quay mở từ khoang trái sang toàn cảnh, lộ khoang thử + chấm China Lake đúng lúc lời nhắc. 4 nhãn, 6 chữ. ~19,6 s tới „beschreibt“. Sửa gộp: bắt đầu từ „Es gab Versuche in China Lake“ (đầu khối có clip s_ch03_15a); bỏ s_ch03_16 (I18) nên minh họa nối liền s_ch03_17, khối ~25 s."
+    },
+    {
+      "id": "s_ch03_17",
+      "ch": "ch03",
+      "at": "ch03_9:Was#2",
+      "kind": "illus",
+      "illus_method": "a",
+      "illus_reason": "Tiếp sơ đồ ch03_9 (cùng lớp, khối riêng ~7 s sau ảnh Stafford). Câu Apollo 1 chỉ nhắc, không hình cháy, không hình Apollo 1 (F28 ghi chú, luật cứng 5): chỉ đẩy lại vào khoang O₂ và một vòng đỏ nét đứt.",
+      "num_ok": [
+        "15",
+        "16",
+        "2"
+      ],
+      "illus": {
+        "method": "a",
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0
+          },
+          "to": {
+            "x": 422,
+            "y": 0,
+            "s": 1.25
+          }
+        },
+        "layers": [
+          {
+            "img": "M34",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.65,
+            "h": 1.35,
+            "depth": 0.15,
+            "pan": 30
+          },
+          {
+            "img": "M36",
+            "role": "bg",
+            "x": 0.86,
+            "y": 0.74,
+            "w": 0.16,
+            "h": 0.329,
+            "depth": 0.3,
+            "pan": 30
+          },
+          {
+            "img": "M35",
+            "role": "bg",
+            "x": 0.28,
+            "y": 0.58,
+            "w": 0.24,
+            "h": 0.427,
+            "depth": 0.5,
+            "pan": 30
+          },
+          {
+            "img": "M35",
+            "role": "bg",
+            "x": 0.62,
+            "y": 0.58,
+            "w": 0.24,
+            "h": 0.427,
+            "depth": 0.5,
+            "pan": 30
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "x": 538,
+            "y": 640,
+            "r": 175,
+            "fill": "rgba(143,211,255,0.20)",
+            "color": "#8fd3ff",
+            "width": 0
+          },
+          {
+            "tag": "text",
+            "x": 538,
+            "y": 330,
+            "text": "O₂",
+            "size": 80,
+            "font": "sans",
+            "anchor": "middle",
+            "color": "#8fd3ff"
+          },
+          {
+            "tag": "text",
+            "x": 538,
+            "y": 378,
+            "text": "15–16 psi",
+            "size": 28,
+            "font": "mono",
+            "anchor": "middle",
+            "color": "#e9eef5"
+          },
+          {
+            "tag": "circle",
+            "x": 1190,
+            "y": 640,
+            "r": 175,
+            "fill": "rgba(233,238,245,0.10)",
+            "color": "#e9eef5",
+            "width": 0
+          },
+          {
+            "tag": "text",
+            "x": 1190,
+            "y": 330,
+            "text": "N₂",
+            "size": 80,
+            "font": "sans",
+            "anchor": "middle",
+            "color": "#e9eef5"
+          },
+          {
+            "tag": "circle",
+            "x": 1699,
+            "y": 859,
+            "r": 9,
+            "fill": "#8fd3ff",
+            "color": "#8fd3ff",
+            "width": 0
+          },
+          {
+            "tag": "text",
+            "x": 1080,
+            "y": 860,
+            "text": "China Lake",
+            "size": 26,
+            "font": "mono",
+            "anchor": "middle",
+            "color": "#e9eef5"
+          },
+          {
+            "tag": "circle",
+            "at": "ch03_9:Apollo",
+            "x": 538,
+            "y": 630,
+            "r": 250,
+            "fill": "none",
+            "color": "#ff5a4f",
+            "width": 3,
+            "dashed": true,
+            "grow": true,
+            "dur": 1.5
+          }
+        ]
+      },
+      "why": "„Was reiner Sauerstoff in einer Kapsel anrichten kann … Apollo 1“: đẩy lại vào khoang O₂, vòng đỏ (màu nguy hiểm) ở „Apollo“; không lửa."
+    },
+    {
+      "id": "s021",
+      "ch": "ch03",
+      "at": "ch03_10",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2073.15,
+      "speed": 0.8,
+      "year": 1965,
+      "_why": "'Drittens die Mission. Nach dem Ausstieg per Schleudersitz wäre die Kapsel unbrauchbar gewesen.': kỹ thuật viên ở cửa khoang mở của Gemini 6A (F02@2073.1). Thay I01."
+    },
+    {
+      "id": "s_ch03_19",
+      "ch": "ch03",
+      "at": "ch03_10:Gemini",
+      "kind": "clip",
+      "src": "F02",
+      "infocard": {
+        "type": "craft",
+        "text": "Gemini 7 · Landung am 18. Dezember",
+        "at": 0.5,
+        "dur": 3.5
+      },
+      "in": 2176.58,
+      "speed": 0.9,
+      "year": 1965,
+      "_why": "'Gemini 7 aber hat an diesem Sonntag nur noch sechs Tage im Orbit.': khoang Gemini trên rìa Trái Đất (F02@2176.5), giữ thẻ Gemini 7. Thay F01@810.8 (chồng đoạn với s_ch05_12)."
+    },
+    {
+      "id": "s022",
+      "ch": "ch03",
+      "at": "ch03_10:wäre#2",
+      "kind": "clip",
+      "src": "F01",
+      "in": 832.55,
+      "speed": 0.79,
+      "year": 1965,
+      "_why": "'… wäre in dieser Zeit wohl kein Start mehr möglich gewesen. Ein Zug am Ring …': thân Gemini 7 trong quỹ đạo (F01@832.5), cái hẹn có thể đã mất. Thay I04 (I04 chỉ còn ở s_ch00_13)."
+    },
+    {
+      "id": "s023",
+      "ch": "ch03",
+      "at": "ch03_11",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2062.35,
+      "speed": 0.67,
+      "year": 1965,
+      "stand_in": "Schirra mặc đồ bạc đi xuống cầu thang ra xe sáng 15/12/1965 (F02@2062.3), không phải 12/12; lời „Schirra zieht nicht“ nói quyết định, không khẳng định hình là lúc đó.",
+      "_why": "'Schirra zieht nicht. Anfang 1966 wird eine NASA-Konferenz festhalten:': Schirra đi ra (F02@2062.3). Thay I31 (I31 giữ ở s_ch03_06)."
+    },
+    {
+      "id": "s024",
+      "ch": "ch03",
+      "at": "ch03_11:Die",
+      "kind": "clip",
+      "src": "F01",
+      "in": 677.3,
+      "speed": 0.72,
+      "year": 1965,
+      "_why": "'Die Crew hat richtig erkannt, dass ein Notausstieg nicht nötig war.': kỹ thuật viên cúi vào hai cửa khoang mở của Gemini 6A (F01@677.3). Lời trích kết luận hội nghị, không gán giờ cho hình. Thay I01."
+    },
+    {
+      "id": "s025",
+      "ch": "ch03",
+      "at": "ch03_12",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2097.95,
+      "speed": 0.5,
+      "year": 1965,
+      "_why": "'Als sich der Rauch verzogen hat, kehren Guenter Wendt und sein Team zur Kapsel zurück…': đội cửa khoang giữ hai nắp trong cuộn GT-6A (F02@2097.9). Thay I22 (cắt mặt); bỏ chú thích."
+    },
+    {
+      "id": "s090",
+      "ch": "ch03",
+      "at": "ch03_12:Dann+2.2",
+      "kind": "illus",
+      "year": 1965,
+      "_why": "'Dann öffnet Wendt die Luken … und hilft den beiden heraus.': phi hành gia ở cửa khoang giữa đội kỹ thuật (F01@199.5). Thay I22.",
+      "illus_method": "c",
+      "illus_reason": "Pha 2: không có phim thật mở cửa Gemini 6A 12/12; dùng sơ đồ 2 cửa khoang mở (M34+M35).",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "M34",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0
+          },
+          {
+            "img": "M35",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.52,
+            "w": 0.44,
+            "h": 0.78
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 140,
+            "text": "LUKEN GEÖFFNET",
+            "color": "ice",
+            "size": 42,
+            "font": "mono",
+            "anchor": "middle",
+            "at": 0.3,
+            "dur": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "s055",
+      "ch": "ch03",
+      "at": "ch03_12:Um",
+      "kind": "illus",
+      "year": 1965,
+      "_why": "'Um elf Uhr dreiunddreißig … steigen Schirra und Stafford aus.': người vịn khung cửa khoang (F01@207.5). Bỏ thẻ 11:33 (hình đứng thay không nhãn; thanh chương ch03 đã ghi 11:33 Uhr · Ausstieg). Thay I05.",
+      "illus_method": "a",
+      "illus_reason": "Pha 2: không có phim thật Schirra/Stafford rời khoang lúc 11:33; hiển thị mốc 11:33 bằng đồ họa (F32).",
+      "illus": {
+        "method": "a",
+        "layers": [
+          {
+            "img": "M13",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 480,
+            "text": "11:33 UHR",
+            "color": "ice",
+            "size": 96,
+            "font": "mono",
+            "anchor": "middle",
+            "at": 0.2,
+            "dur": 0.5
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 580,
+            "text": "AUSSTIEG · RAMPE 19",
+            "color": "dim",
+            "size": 38,
+            "font": "mono",
+            "anchor": "middle",
+            "at": 0.5,
+            "dur": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "s_ch03_26",
+      "ch": "ch03",
+      "at": "ch03_13",
+      "kind": "still",
+      "src": "I26",
+      "motion": "in",
+      "year": 1965,
+      "_why": "'Vor der Presse heißt es: Ein Stecker hat sich zu früh gelöst.': Schirra và Stafford ở họp báo (I26), lần dùng duy nhất. Thay I01."
+    },
+    {
+      "id": "s028",
+      "ch": "ch03",
+      "at": "ch03_14",
+      "kind": "clip",
+      "src": "F01",
+      "in": 498.85,
+      "speed": 0.48,
+      "year": 1965,
+      "_why": "'Nur ein Stecker … Bis jemand die Kurven der Schubmessung genauer ansieht.': người đeo kính đưa bút trên tờ giấy lớn cạnh dãy nút (F01@498.8). Lời không gán người cho hình. Thay I01."
+    },
+    {
+      "id": "s_ch04_01",
+      "at": "ch04_1",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2012.25,
+      "speed": 0.98,
+      "year": 1965,
+      "stand_in": "Titan II GLV trong giàn đỏ ban đêm, không rõ lần phóng nào; lời nói về đồ thị lực đẩy, không gán ngày/vật cho hình",
+      "_why": "Mở chương bằng tư liệu thật đẹp nhất của cụm (F02@2012.2, đẹp 9): thân tên lửa dựng đứng giữa khung đỏ, đèn tròn. Dài ~6,9 s (0 → 'Und'), đủ cho tên chương (≥ 3,5 s). Nguồn 2012,25-2018,9, speed 0,98. Không chữ."
+    },
+    {
+      "id": "s_ch04_02",
+      "at": "ch04_1:Und",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2006.5,
+      "speed": 0.78,
+      "year": 1965,
+      "stand_in": "Cụm hai động cơ tầng 1 Titan II nhìn từ dưới, ban đêm; không rõ tên lửa nào",
+      "_why": "'Und zwar bevor das System den Befehl zum Abschalten gibt. Irgendetwas stimmt mit Triebwerk Nummer zwei nicht.': hai loa phụt nhìn từ dưới, máy lia lên thân → câu 'Triebwerk Nummer zwei' rơi đúng trên hai động cơ. Nguồn 2006,5-2012,15 (5,65 s) cho ~6,6 s → speed 0,86. Sửa gộp: 0,78× từ 2006,5 để nằm trọn F02@2006.4 (trước vắt qua 2012,2, chồng s_ch04_01)."
+    },
+    {
+      "id": "s_ch04_03",
+      "at": "ch04_2",
+      "kind": "illus",
+      "depth": true,
+      "year": 1965,
+      "illus_method": "c",
+      "illus_reason": "Không có ảnh/phim kỹ sư Aerojet tháo động cơ đêm 12/12 (F35). Sa bàn đất sét: một cụm động cơ tầng 1 Titan II tách từng món trên sàn xưởng đêm, đèn trần.",
+      "illus": {
+        "method": "c",
+        "camera": {
+          "from": {
+            "s": 1.08,
+            "y": 40,
+            "tilt": 9
+          },
+          "to": {
+            "s": 1.2,
+            "x": -30,
+            "y": -20,
+            "tilt": 5
+          }
+        },
+        "layers": [
+          {
+            "img": "M41",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.1,
+            "h": 1.304,
+            "depth": 0
+          },
+          {
+            "img": "M42",
+            "role": "bg",
+            "x": 0.56,
+            "y": 0.6,
+            "w": 0.66,
+            "h": 0.782,
+            "depth": 0.8,
+            "pan": 30
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 1240,
+            "y": 250,
+            "text": "TURBOPUMPE",
+            "color": "ice",
+            "size": 36,
+            "font": "mono",
+            "anchor": "middle",
+            "at": "ch04_2:Aerojet+0.2",
+            "dur": 0.6
+          },
+          {
+            "tag": "path",
+            "d": "M760,560 L960,590",
+            "color": "dim",
+            "width": 3,
+            "dashed": true,
+            "at": "ch04_2:auseinander",
+            "dur": 0.6
+          },
+          {
+            "tag": "path",
+            "d": "M1180,600 L1380,560",
+            "color": "dim",
+            "width": 3,
+            "dashed": true,
+            "at": "ch04_2:auseinander+0.3",
+            "dur": 0.6
+          },
+          {
+            "tag": "circle",
+            "x": 860,
+            "y": 560,
+            "r": 62,
+            "color": "ice",
+            "width": 3,
+            "dashed": true,
+            "at": "ch04_2:Nacht",
+            "dur": 0.5
+          },
+          {
+            "tag": "circle",
+            "x": 1140,
+            "y": 620,
+            "r": 58,
+            "color": "ice",
+            "width": 3,
+            "dashed": true,
+            "at": "ch04_2:Nacht+0.7",
+            "dur": 0.5
+          },
+          {
+            "tag": "circle",
+            "x": 1420,
+            "y": 540,
+            "r": 62,
+            "color": "ice",
+            "width": 3,
+            "dashed": true,
+            "at": "ch04_2:nichts-0.5",
+            "dur": 0.5
+          }
+        ]
+      },
+      "infocard": {
+        "type": "time",
+        "text": "12. Dezember 1965 · Cape Kennedy",
+        "at": 0.4,
+        "dur": 3.5
+      },
+      "_why": "'Ab sieben Uhr abends ... auseinander. Die ganze Nacht. Sie finden nichts.': đường gióng nét đứt ở 'auseinander' (các món tách ra), ba vòng kiểm lần lượt theo 'Nacht' → 'nichts', toàn màu xanh băng (không thấy lỗi). Nhãn 'TRIEBWERK 2' (F38) góc trên, tránh logo (x<1650). Thẻ mốc F18/F35 + Cape (F11), góc dưới trái để trống. Tọa độ phần tử theo bố cục prompt M42 (ba món chính ngang giữa khung); người chạy máy chỉnh theo PNG thật. ~8,4 s."
+    },
+    {
+      "id": "s075",
+      "ch": "ch04",
+      "at": "ch04_3-4.8",
+      "kind": "clip",
+      "src": "F02",
+      "year": 1965,
+      "_why": "Pha 2: ngắt khối minh họa ≤ 30 s bằng ảnh thật NASA Gemini 6 tại Rampe 19 (I40).",
+      "in": 2000.72,
+      "stand_in": "F02 tên lửa Titan II ban đêm trên bệ 19 (chưa rõ chuyến); lời kể kỹ sư Aerojet kiểm tra động cơ suốt đêm 12–13/12/1965"
+    },
+    {
+      "id": "s_ch04_04",
+      "at": "ch04_3",
+      "kind": "illus",
+      "year": 1965,
+      "illus_method": "c",
+      "illus_reason": "Không có ảnh chiếc nắp chắn bụi và kỹ sư Aerojet sáng 13/12 (F36; F01 8:18-8:22 lượt 1 SAI). Nắp nhựa đất sét chung chung trên bàn thợ dưới đèn bàn, máy đẩy chậm; không người, không tay.",
+      "illus": {
+        "method": "c",
+        "camera": {
+          "from": {
+            "s": 1.0,
+            "tilt": 6
+          },
+          "to": {
+            "s": 1.45,
+            "x": -90,
+            "y": -40,
+            "tilt": 2
+          }
+        },
+        "layers": [
+          {
+            "img": "M43",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.1,
+            "h": 1.304,
+            "depth": 0
+          },
+          {
+            "img": "M44",
+            "role": "bg",
+            "x": 0.58,
+            "y": 0.62,
+            "w": 0.14,
+            "h": 0.249,
+            "depth": 1,
+            "pan": 20
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "x": 1114,
+            "y": 670,
+            "r": 150,
+            "color": "ice",
+            "width": 4,
+            "dashed": true,
+            "at": "ch04_3:Eine",
+            "dur": 0.6
+          },
+          {
+            "tag": "text",
+            "x": 1114,
+            "y": 880,
+            "text": "STAUBSCHUTZKAPPE",
+            "color": "ice",
+            "size": 38,
+            "font": "mono",
+            "anchor": "middle",
+            "at": "ch04_3:Kunststoff-0.3",
+            "dur": 0.6
+          }
+        ]
+      },
+      "_why": "'Am nächsten Morgen, gegen neun Uhr ... Er hat es gefunden. Eine Staubschutzkappe aus Kunststoff.': máy đẩy chậm từ bàn thợ vào nắp; vòng nét đứt đúng 'Eine', nhãn đúng 'Kunststoff'. Nền M43 sáng sớm (khác M41 đêm) cho mốc 'nächsten Morgen'. Khối minh họa ch04_2 + ch04_3 ≈ 17,4 s (13,5-30,9 s). ~9 s."
+    },
+    {
+      "id": "s070",
+      "at": "ch04_4",
+      "kind": "illus",
+      "depth": true,
+      "year": 1965,
+      "illus_method": "c",
+      "illus_reason": "Cơ chế máy sinh khí → tua-bin → bơm → buồng đốt không có tư liệu hình (F36). Sa bàn chiều sâu: mô hình cắt đất sét giản lược, dòng chảy do Remotion vẽ.",
+      "illus": {
+        "method": "c",
+        "camera": {
+          "from": {
+            "s": 1.05,
+            "tilt": 8
+          },
+          "to": {
+            "s": 1.12,
+            "y": -10,
+            "tilt": 4
+          }
+        },
+        "layers": [
+          {
+            "img": "M45",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.1,
+            "h": 1.304,
+            "depth": 0
+          },
+          {
+            "img": "M46",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.54,
+            "w": 0.8,
+            "h": 0.948,
+            "depth": 0.9,
+            "pan": 25
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "x": 622,
+            "y": 378,
+            "r": 100,
+            "color": "ice",
+            "width": 4,
+            "dashed": true,
+            "at": "ch04_4:Dieses",
+            "dur": 0.6
+          },
+          {
+            "tag": "text",
+            "x": 622,
+            "y": 240,
+            "text": "GASGENERATOR",
+            "color": "ice",
+            "size": 36,
+            "font": "mono",
+            "anchor": "middle",
+            "at": "ch04_4:Dieses+0.3",
+            "dur": 0.6
+          },
+          {
+            "tag": "path",
+            "d": "M700,390 C780,400 860,440 905,480",
+            "color": "ice",
+            "width": 5,
+            "grow": true,
+            "at": "ch04_4:Pumpen",
+            "dur": 0.8
+          },
+          {
+            "tag": "path",
+            "d": "M1010,520 C1150,540 1250,600 1300,650",
+            "color": "ice",
+            "width": 5,
+            "grow": true,
+            "at": "ch04_4:Treibstoff",
+            "dur": 0.9
+          },
+          {
+            "tag": "text",
+            "x": 1344,
+            "y": 960,
+            "text": "BRENNKAMMER",
+            "color": "ice",
+            "size": 34,
+            "font": "mono",
+            "anchor": "middle",
+            "at": "ch04_4:Brennkammer",
+            "dur": 0.6
+          }
+        ]
+      },
+      "_why": "Câu chức năng: khoanh + nhãn máy sinh khí ở 'Dieses', mũi tên khí nóng tới tua-bin/bơm ở 'Pumpen', dòng nhiên liệu vào buồng đốt ở 'Treibstoff', nhãn 'BRENNKAMMER'. Chưa có nắp ở cảnh này (nắp vào ở cảnh sau đúng 'Die Kappe'). Bố cục M46: máy sinh khí trên trái (~28%, 30% ảnh), tua-bin + 2 bơm giữa (~50%, 42%), buồng đốt + loa phụt phải dưới (~75%, 60%). ~5,2 s."
+    },
+    {
+      "id": "s_ch04_07",
+      "at": "ch04_4:Die#5",
+      "kind": "illus",
+      "depth": true,
+      "year": 1965,
+      "illus_method": "c",
+      "illus_reason": "Tiếp sa bàn s_ch04_06: nắp nhựa nằm ở cổng chất oxy hóa của máy sinh khí (F36, vị trí theo SP-4002/SP-4203), dòng oxy hóa bị chặn, lực đẩy không đủ (F38, không số phần trăm). Ví 'ngón tay trên vòi nước' bằng mũi tên, không vẽ tay.",
+      "illus": {
+        "method": "c",
+        "camera": {
+          "from": {
+            "s": 1.7,
+            "x": 330,
+            "y": 300,
+            "tilt": 2
+          },
+          "to": {
+            "s": 1.15,
+            "x": 120,
+            "y": 80,
+            "tilt": 3
+          }
+        },
+        "layers": [
+          {
+            "img": "M45",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.1,
+            "h": 1.304,
+            "depth": 0
+          },
+          {
+            "img": "M46",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.54,
+            "w": 0.8,
+            "h": 0.948,
+            "depth": 0.9,
+            "pan": 25
+          },
+          {
+            "img": "M44",
+            "role": "bg",
+            "x": 0.3,
+            "y": 0.256,
+            "w": 0.045,
+            "h": 0.08,
+            "depth": 0.9,
+            "pan": 25
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "x": 576,
+            "y": 276,
+            "r": 40,
+            "color": "red",
+            "width": 4,
+            "dashed": true,
+            "at": "ch04_4:Die#5+0.3",
+            "dur": 0.5
+          },
+          {
+            "tag": "text",
+            "x": 576,
+            "y": 100,
+            "text": "OXIDATOR",
+            "color": "ice",
+            "size": 30,
+            "font": "mono",
+            "anchor": "middle",
+            "at": "ch04_4:Oxidator",
+            "dur": 0.5
+          },
+          {
+            "tag": "path",
+            "d": "M576,120 L576,240",
+            "color": "ice",
+            "width": 6,
+            "grow": true,
+            "at": "ch04_4:Oxidator",
+            "dur": 0.7
+          },
+          {
+            "tag": "line",
+            "x1": 550,
+            "y1": 250,
+            "x2": 602,
+            "y2": 250,
+            "color": "red",
+            "width": 6,
+            "at": "ch04_4:Oxidator+0.6",
+            "dur": 0.3
+          },
+          {
+            "tag": "path",
+            "d": "M590,262 C600,300 610,330 622,350",
+            "color": "dim",
+            "width": 2,
+            "grow": true,
+            "at": "ch04_4:wenig",
+            "dur": 0.8
+          },
+          {
+            "tag": "rect",
+            "x": 1480,
+            "y": 380,
+            "w": 44,
+            "h": 300,
+            "color": "dim",
+            "width": 3,
+            "at": "ch04_4:Wie",
+            "dur": 0.6
+          },
+          {
+            "tag": "text",
+            "x": 1120,
+            "y": 540,
+            "text": "SCHUB",
+            "color": "ice",
+            "size": 30,
+            "font": "mono",
+            "anchor": "middle",
+            "at": "ch04_4:Wie+0.3",
+            "dur": 0.5
+          },
+          {
+            "tag": "rect",
+            "x": 1480,
+            "y": 560,
+            "w": 44,
+            "h": 120,
+            "color": "red",
+            "fill": "red",
+            "width": 2,
+            "at": "ch04_4:Schub-0.4",
+            "dur": 0.8
+          },
+          {
+            "tag": "path",
+            "d": "M1462,380 L1542,380",
+            "color": "ice",
+            "width": 3,
+            "dashed": true,
+            "at": "ch04_4:vollen",
+            "dur": 0.4
+          }
+        ]
+      },
+      "_why": "Mở cận cổng oxy hóa (camera zoom 1,7 vào máy sinh khí) → vòng đỏ quanh nắp ở 'Die Kappe'; mũi tên oxy hóa xanh dừng ở nắp, vạch đỏ chặn ('Oxidator'); dòng mảnh mờ lọt qua ở 'wenig'; camera lùi dần lộ cột lực đẩy: khung mờ ở 'Wie', vạch 'đầy' nét đứt ở 'vollen', cột đỏ chỉ lên một phần ở 'Schub' (không số). Không dấu X/FALSCH. Khối minh họa ch04_4: 'Dieses' → hết đoạn ≈ 17,4 s (33,4-50,8 s). ~12,2 s."
+    },
+    {
+      "id": "s_ch04_08",
+      "at": "ch04_5",
+      "kind": "clip",
+      "src": "F01",
+      "year": 1965,
+      "_why": "'Wie kommt eine Plastikkappe in eine Rakete?': xe chở tầng Titan của GLV-6 (F01@669.8). Không đứng thay.",
+      "in": 669.85
+    },
+    {
+      "id": "s_ch04_09",
+      "at": "ch04_5:Die",
+      "kind": "illus",
+      "depth": true,
+      "year": 1965,
+      "illus_method": "a",
+      "illus_reason": "Không có ảnh nhà máy Martin ở Baltimore hợp pháp trong kho. Bản đồ động (cách a) trên nền bản đồ nổi đất sét 9router có bản đồ tham chiếu: dấu vết từ Cape Kennedy (nơi tìm thấy nắp) ngược về Baltimore (F37, F11).",
+      "illus": {
+        "method": "a",
+        "camera": {
+          "from": {
+            "s": 1.0,
+            "y": 30,
+            "tilt": 14
+          },
+          "to": {
+            "s": 1.12,
+            "y": 60,
+            "tilt": 10
+          }
+        },
+        "layers": [
+          {
+            "img": "M47",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.185,
+            "depth": 0
+          },
+          {
+            "img": "M44",
+            "role": "bg",
+            "x": 0.456,
+            "y": 0.775,
+            "w": 0.04,
+            "h": 0.071,
+            "depth": 0.5,
+            "pan": 15
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "x": 876,
+            "y": 860,
+            "r": 10,
+            "color": "ice",
+            "fill": "ice",
+            "width": 2,
+            "at": "ch04_5:Die",
+            "dur": 0.4
+          },
+          {
+            "tag": "text",
+            "x": 916,
+            "y": 905,
+            "text": "CAPE KENNEDY",
+            "color": "ice",
+            "size": 32,
+            "font": "mono",
+            "anchor": "start",
+            "at": "ch04_5:Die+0.2",
+            "dur": 0.5
+          },
+          {
+            "tag": "path",
+            "d": "M876,860 C900,640 1000,380 1081,156",
+            "color": "ice",
+            "width": 4,
+            "dashed": true,
+            "grow": true,
+            "at": "ch04_5:Spur",
+            "dur": 1.2
+          },
+          {
+            "tag": "circle",
+            "x": 1081,
+            "y": 156,
+            "r": 12,
+            "color": "ice",
+            "fill": "ice",
+            "width": 2,
+            "at": "ch04_5:Baltimore",
+            "dur": 0.4
+          },
+          {
+            "tag": "circle",
+            "x": 1081,
+            "y": 156,
+            "r": 44,
+            "color": "ice",
+            "width": 3,
+            "dashed": true,
+            "grow": true,
+            "at": "ch04_5:Baltimore+0.1",
+            "dur": 0.6
+          },
+          {
+            "tag": "text",
+            "x": 1140,
+            "y": 150,
+            "text": "BALTIMORE",
+            "color": "ice",
+            "size": 34,
+            "font": "mono",
+            "anchor": "start",
+            "at": "ch04_5:Baltimore+0.2",
+            "dur": 0.5
+          },
+          {
+            "tag": "text",
+            "x": 1140,
+            "y": 192,
+            "text": "MARTIN",
+            "color": "dim",
+            "size": 28,
+            "font": "mono",
+            "anchor": "start",
+            "at": "ch04_5:Martin",
+            "dur": 0.5
+          }
+        ]
+      },
+      "_why": "'Die Spur führt nach Baltimore, ins Werk der Firma Martin.': chấm Cape + nhãn ở 'Die', đường dấu vết nét đứt chạy NGƯỢC lên Baltimore ở 'Spur', chấm/vòng/nhãn Baltimore, chữ 'MARTIN' mờ ở 'Martin'. Tọa độ Baltimore (1081,156) và Cape (876,860) tính từ khung bản đồ trong prompt M47 (97,5°W-60,5°W, 23,5°N-43,3°N, phủ kín 1920×1280, lệch trên 100 px); người chạy máy đo lại trên PNG thật. Nhãn Baltimore ở y 150 nhưng x < 1500, không đụng logo. ~4,2 s."
+    },
+    {
+      "id": "s_ch04_10",
+      "at": "ch04_5:Monate",
+      "kind": "illus",
+      "year": 1965,
+      "illus_method": "c",
+      "illus_reason": "Không có ảnh xưởng Martin tháo máy sinh khí (F37). Sa bàn: máy sinh khí đất sét trên bàn thợ trong xưởng chung chung, van một chiều đã tháo nằm cạnh, nắp nhựa trên cổng; không người, không tay.",
+      "illus": {
+        "method": "c",
+        "camera": {
+          "from": {
+            "s": 1.0,
+            "tilt": 6
+          },
+          "to": {
+            "s": 1.25,
+            "y": 40,
+            "tilt": 3
+          }
+        },
+        "layers": [
+          {
+            "img": "M48",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.1,
+            "h": 1.304,
+            "depth": 0
+          },
+          {
+            "img": "M4c",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.6,
+            "w": 0.3,
+            "h": 0.533,
+            "depth": 0.8,
+            "pan": 25
+          },
+          {
+            "img": "M44",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.4,
+            "w": 0.04,
+            "h": 0.071,
+            "depth": 0.8,
+            "pan": 25
+          },
+          {
+            "img": "M50",
+            "role": "bg",
+            "x": 0.74,
+            "y": 0.72,
+            "w": 0.12,
+            "h": 0.213,
+            "depth": 1,
+            "pan": 30
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "x": 1421,
+            "y": 778,
+            "r": 80,
+            "color": "ice",
+            "width": 3,
+            "dashed": true,
+            "at": "ch04_5:Rückschlagventil",
+            "dur": 0.5
+          },
+          {
+            "tag": "text",
+            "x": 1421,
+            "y": 900,
+            "text": "RÜCKSCHLAGVENTIL",
+            "color": "ice",
+            "size": 32,
+            "font": "mono",
+            "anchor": "middle",
+            "at": "ch04_5:Rückschlagventil+0.2",
+            "dur": 0.5
+          },
+          {
+            "tag": "path",
+            "d": "M1380,740 C1250,560 1080,450 995,432",
+            "color": "dim",
+            "width": 3,
+            "dashed": true,
+            "at": "ch04_5:Rückschlagventil+0.5",
+            "dur": 0.6
+          },
+          {
+            "tag": "circle",
+            "x": 960,
+            "y": 429,
+            "r": 36,
+            "color": "ice",
+            "width": 3,
+            "dashed": true,
+            "at": "ch04_5:Kappe",
+            "dur": 0.4
+          },
+          {
+            "tag": "path",
+            "d": "M1380,740 C1250,560 1080,450 995,432",
+            "color": "ice",
+            "width": 4,
+            "grow": true,
+            "at": "ch04_5:Zusammenbau",
+            "dur": 0.9
+          },
+          {
+            "tag": "circle",
+            "x": 960,
+            "y": 429,
+            "r": 48,
+            "color": "red",
+            "width": 4,
+            "dashed": true,
+            "at": "ch04_5:vergisst",
+            "dur": 0.5
+          }
+        ]
+      },
+      "_why": "'Monate zuvor ... ausgebaut. Ein Arbeiter entfernt ein Rückschlagventil und setzt ... eine Kappe auf die Öffnung. Beim Zusammenbau vergisst er sie.': khoanh van đã tháo + nhãn + đường nét đứt mờ về cổng (nơi van từng gắn); khoanh nắp ở 'Kappe'; mũi tên van quay về cổng (lắp lại) ở 'Zusammenbau'; vòng đỏ quanh nắp còn đó ở 'vergisst'. Lớp PNG tĩnh nên trình tự kể bằng mũi tên/vòng. Cổng của M4c phải ở giữa mép trên (~50%, 12% ảnh) để nắp M44 ngồi đúng chỗ. Khối minh họa ch04_5: 'Die' → hết đoạn ≈ 16,7 s (53,3-70,0 s). ~12,5 s."
+    },
+    {
+      "id": "s_ch04_11",
+      "at": "ch04_6",
+      "kind": "clip",
+      "src": "F01",
+      "year": 1965,
+      "_why": "'Das Ventil sitzt oben auf dem Triebwerk, direkt unter dem Treibstofftank.': thân tên lửa và cụm ống nhìn từ dưới giữa giàn (F01@13.3). Lời mô tả kỹ thuật chung, không gán chuyến bay cho hình. Thay F02@2003 (chồng đoạn s_ch04_02).",
+      "in": 13.32,
+      "speed": 0.94
+    },
+    {
+      "id": "s_ch04_12",
+      "at": "ch04_6:Gearbeitet",
+      "kind": "illus",
+      "year": 1965,
+      "illus_method": "c",
+      "illus_reason": "Chi tiết gương soi chỉ có ở SP-4203 (F37), không có hình. Sa bàn đất sét: khe chật giữa đỉnh động cơ và đáy thùng, gương soi cán dài + đèn pin; không người, không tay.",
+      "illus": {
+        "method": "c",
+        "camera": {
+          "from": {
+            "s": 1.0,
+            "tilt": 4
+          },
+          "to": {
+            "s": 1.3,
+            "x": -60,
+            "y": -20,
+            "tilt": 1
+          }
+        },
+        "layers": [
+          {
+            "img": "M4a",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.1,
+            "h": 1.304,
+            "depth": 0
+          },
+          {
+            "img": "M4b",
+            "role": "bg",
+            "x": 0.62,
+            "y": 0.62,
+            "w": 0.26,
+            "h": 0.462,
+            "depth": 1,
+            "pan": 30
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "x": 1091,
+            "y": 570,
+            "r": 70,
+            "color": "ice",
+            "width": 3,
+            "dashed": true,
+            "at": "ch04_6:Spiegel",
+            "dur": 0.5
+          },
+          {
+            "tag": "path",
+            "d": "M1091,570 L760,300",
+            "color": "ice",
+            "width": 3,
+            "dashed": true,
+            "at": "ch04_6:Spiegel+0.4",
+            "dur": 0.7
+          },
+          {
+            "tag": "circle",
+            "x": 749,
+            "y": 287,
+            "r": 50,
+            "color": "ice",
+            "width": 3,
+            "dashed": true,
+            "at": "ch04_6:Händen",
+            "dur": 0.5
+          }
+        ]
+      },
+      "_why": "'Gearbeitet wird dort mit einem Spiegel. Und mit den Händen, nach Gefühl.' rồi lặng 1 s: khoanh gương ở 'Spiegel', đường nhìn nét đứt từ gương tới chỗ van (M4a đặt khớp van ở ~40%, 32% ảnh), khoanh chỗ van ở 'Händen'. Không nhãn (khối này dành nhãn cho ch04_7). Cảnh kéo qua khoảng lặng PAUSE 1,0 s. ~5,9 s."
+    },
+    {
+      "id": "s042",
+      "at": "ch04_7",
+      "kind": "clip",
+      "year": 1965,
+      "_why": "'Zwei Fehler also, die nichts miteinander zu tun haben. Ein lockerer Stecker am Heck. Und eine vergessene Kappe aus Baltimore.': tháp bệ có đèn đỏ trên chân trời lúc chạng vạng (F02@2066.7, cuộn GT-6A), khoảng lặng tổng kết bằng tư liệu thật. Thay minh họa ghép đôi M03/M44 (hai vật đã thấy ở ch00, ch04_3) để nâng tư liệu thật đoạn 6:00-12:00.",
+      "src": "F02",
+      "in": 2066.63,
+      "speed": 0.73
+    },
+    {
+      "id": "s057",
+      "at": "ch04_8",
+      "kind": "still",
+      "src": "I42",
+      "year": 1965,
+      "_why": "'Stafford ist sich später sicher … „Wir hatten an diesem Morgen einen doppelten Fehler“, sagt er 1997.': tổ Gemini 6A bắt tay sĩ quan trên tàu thu hồi (F01@898.3). Thay I18.",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.2
+      }
+    },
+    {
+      "id": "s030",
+      "at": "ch04_8:Der",
+      "kind": "clip",
+      "year": 1965,
+      "_why": "'„Und das hat uns wirklich das Leben gerettet.“': tổ Gemini 6A ra khỏi khoang trên boong tàu Wasp (F01@873.1). Thay I26 (I26 giữ ở s_ch03_26).",
+      "src": "F01",
+      "in": 873.15,
+      "speed": 0.98,
+      "caption": "Gemini 6A nach der Landung am 16. Dezember 1965"
+    },
+    {
+      "id": "s_ch04_16",
+      "at": "ch04_9",
+      "kind": "doc",
+      "src": "D01",
+      "year": 1969,
+      "focus": {
+        "at": "ch04_9+0.8",
+        "x": 0.5,
+        "y": 0.45,
+        "scale": 2.4
+      },
+      "_why": "'... Ganz so einfach ist es nicht. Die NASA-Unterlagen lesen sich nüchterner.': trang thật SP-4002 (niên biểu NASA, mục 12/12/1965), đẩy vào dòng 'protective dust cap ... would have caused shutdown about 1 second later' (F36, F39) trong 1,5 s đầu. Tọa độ focus (x,y) người chạy máy đặt theo dòng đó trên trang đã render. CHƯA có trong footage.yaml: xem footage_needed D01. Không có D01 thì dùng phương án dự phòng ở _note. ~7,6 s. Sửa gộp: bỏ minh họa s_ch04_17, trang SP-4002 giữ suốt câu „Auch ohne den Stecker … etwa eine Sekunde später“ (dòng dust cap … 1 second later là chính nguồn của câu) để nâng tư liệu thật đoạn 6:00-12:00."
+    },
+    {
+      "id": "s_ch04_18",
+      "at": "ch04_9:Auf",
+      "kind": "doc",
+      "src": "D02",
+      "year": 1966,
+      "focus": {
+        "at": "ch04_9:Auf+0.6",
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 2.4
+      },
+      "_why": "'Auf einer Konferenz 1966 heißt es: Die automatische Abschaltung hat den Start verhindert.': trang thật hội nghị NASA SP-121 (02/1966), đẩy vào câu 'the automatic-shutdown capability was used successfully to prevent lift-off' (F39). Đúng tài liệu được trích. CHƯA có trong footage.yaml: xem footage_needed D02. ~6,6 s. Sửa gộp: bỏ s_ch04_19 (I28 lặp), trang SP-121 giữ tới hết câu „nicht allein vor einem Fehlstart bewahrt“."
+    },
+    {
+      "id": "s068",
+      "at": "ch04_10:Vor#2",
+      "kind": "still",
+      "src": "I47",
+      "year": 1965,
+      "_why": "'… hat er die Uhr im Cockpit anlaufen lassen … aus einer stehenden Rakete eine fliegende gemacht. Und damit genau die Lage geschaffen…': mặt trong mũ (F04@86.5). Gộp s_ch04_21 (I25). Thay I31.",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.4
+      }
+    },
+    {
+      "id": "s_ch04_22",
+      "at": "ch04_11",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2127.75,
+      "year": 1965,
+      "infocard": {
+        "type": "craft",
+        "text": "GLV-6 · Startrampe 19",
+        "at": 0.3,
+        "dur": 3.5
+      },
+      "_why": "'Ab jetzt bekommen die Gemini-Raketen einen festeren Stecker, gesichert mit einem Draht.' (F41): GLV-6 lại trên bệ 19 ban ngày, một người đi qua bãi cỏ (bảng phủ 'đúng', F41/F42). Chỉ dùng 35:27,8-35:32 (F02@2127.7), KHÔNG trùng ch02_5 (35:20-35:27). Thẻ tàu GLV-6 · bệ 19 (F15). ~4,2-4,7 s. Sửa gộp: 0,88× từ 2127,75 để nằm trọn F02@2127.7.",
+      "speed": 0.88
+    },
+    {
+      "id": "s043",
+      "at": "ch04_11:Der",
+      "kind": "clip",
+      "year": 1965,
+      "_why": "'Der Gasgenerator wird noch am 13. Dezember gereinigt und wieder eingebaut, unbeschädigt.': thân tên lửa giữa giàn thép đỏ (F01@18.0, phim Gemini 1965). Lời nói về bộ phận bên trong, không gán chuyến bay cho hình. Thay minh họa M4c (máy sinh khí đã thấy ở ch04_10) để nâng tư liệu thật đoạn 6:00-12:00.",
+      "src": "F01",
+      "in": 18.02,
+      "speed": 0.75
+    },
+    {
+      "id": "s032",
+      "at": "ch04_11:Statt",
+      "kind": "clip",
+      "src": "F02",
+      "year": 1965,
+      "_why": "'Statt 96 Stunden plant das Team bis zum nächsten Start nur noch 72.': máy quay lớn trên sàn nâng ở bệ (F02@2132.5, cuộn GT-6A). Thay I06 (cắt mặt).",
+      "in": 2132.51,
+      "speed": 0.54
+    },
+    {
+      "id": "s_ch04_25",
+      "at": "ch04_12",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2223.65,
+      "year": 1965,
+      "infocard": {
+        "type": "craft",
+        "text": "Gemini 7 · seit 4. Dezember 1965 im Orbit",
+        "at": 0.5,
+        "dur": 3.5
+      },
+      "_why": "'Gemini 7 kreist noch. Der nächste Versuch: in knapp drei Tagen.': Gemini 7 trên quỹ đạo (F02 36:56-37:10 theo bảng phủ; dùng F02@2223.6, thân tàu có gân, ô bầu dục, rõ nhất). Thẻ tàu: phóng 4/12/1965 (F11), thông tin mới. Kết chương ngắt nhẹ. ~5,5 s (nguồn còn tới 2230,0). Sửa gộp: 0,98× từ 2223,65 (không chồng s_ch05_19, s_ch06_14).",
+      "speed": 0.98
+    },
+    {
+      "id": "s_ch05_01",
+      "at": "ch05_1",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2140.7,
+      "speed": 0.7,
+      "infocard": {
+        "type": "time",
+        "text": "15. Dezember 1965 · 8:37 Uhr · Rampe 19",
+        "at": 3.5,
+        "dur": 3.5
+      },
+      "_why": "Mở chương 7,4 s (≥3,5; tên chương 0-3,2 s): toàn cảnh xa Rampe 19 qua hàng rào, khói đánh lửa bốc lên ở chân trời (F02 35:40, lần phóng Gemini 6A 15/12, bảng phủ đúng). 0,7× → nguồn 2140,7-2145,9: DỪNG trước lúc tên lửa rời bệ (~2146,5) để 'hebt ab' rơi đúng cảnh s03. Thẻ mốc 3,3-6,8 s (sau tên chương, trong cảnh), F43 + F15 (bệ 19).",
+      "ch": "ch05",
+      "year": 1965
+    },
+    {
+      "id": "s_ch05_02",
+      "at": "ch05_1:Zum",
+      "kind": "clip",
+      "src": "F01",
+      "in": 697.4,
+      "_why": "'Zum dritten Mal: Go.' (1,8 s): Titan II cạnh tháp, khói đánh lửa vừa cuộn (F01 697,4-699,2). ch00 đã dùng F01 694,0-696,5 (trước khói) → đoạn này mới. Cảnh <2 s duy nhất ở đây.",
+      "ch": "ch05",
+      "year": 1965
+    },
+    {
+      "id": "s_ch05_03",
+      "at": "ch05_1:Diesmal",
+      "kind": "clip",
+      "src": "F01",
+      "in": 699.6,
+      "_why": "'Diesmal hebt die Titan II ab': tên lửa rời bệ, khói trắng cuộn bên tháp (F01 699,6-702,5, ứng viên B, đốm đen nhỏ ở ~704,5 nằm ngoài đoạn dùng). ~2,9 s tới minh họa.",
+      "ch": "ch05",
+      "year": 1965,
+      "speed": 0.85
+    },
+    {
+      "id": "s077",
+      "at": "ch05_2",
+      "kind": "illus",
+      "depth": true,
+      "illus": {
+        "method": "a",
+        "camera": {
+          "from": {
+            "s": 1.0,
+            "tilt": 9,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "s": 1.06,
+            "tilt": 5,
+            "x": 40,
+            "y": -10
+          }
+        },
+        "layers": [
+          {
+            "img": "M51",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0
+          },
+          {
+            "img": "M52",
+            "role": "bg",
+            "x": 0.656,
+            "y": 0.324,
+            "w": 0.075,
+            "h": 0.13,
+            "depth": 1,
+            "pan": 15
+          },
+          {
+            "img": "M53",
+            "role": "bg",
+            "x": 0.1875,
+            "y": 0.467,
+            "w": 0.09,
+            "h": 0.107,
+            "depth": 2,
+            "pan": 60
+          }
+        ],
+        "items": [
+          {
+            "tag": "path",
+            "d": "M160,476 A2270,2270 0 0 1 1760,476",
+            "color": "dim",
+            "width": 3,
+            "grow": true,
+            "at": "ch05_2",
+            "dur": 1.0
+          },
+          {
+            "tag": "path",
+            "d": "M160,572 A2180,2180 0 0 1 1760,572",
+            "color": "dim",
+            "width": 3,
+            "grow": true,
+            "at": "ch05_2+0.4",
+            "dur": 1.0
+          },
+          {
+            "tag": "text",
+            "x": 360,
+            "y": 600,
+            "text": "Gemini 6A",
+            "font": "mono",
+            "size": 34,
+            "color": "ice",
+            "anchor": "middle",
+            "at": "ch05_2:Gemini",
+            "dur": 0.6
+          },
+          {
+            "tag": "path",
+            "d": "M360,411 A2270,2270 0 0 1 1260,350",
+            "color": "white",
+            "width": 3,
+            "dashed": true,
+            "at": "ch05_2:rund",
+            "dur": 1.0
+          },
+          {
+            "tag": "text",
+            "x": 810,
+            "y": 300,
+            "text": "~2.000 km",
+            "font": "mono",
+            "size": 40,
+            "color": "white",
+            "anchor": "middle",
+            "at": "ch05_2:Kilometer",
+            "dur": 0.5,
+            "num_ok": "F44: 1.992 km (SP-4203) / ~1.900 km (NASA), lời đọc 'rund 2.000 Kilometer'"
+          },
+          {
+            "tag": "text",
+            "x": 1260,
+            "y": 280,
+            "text": "Gemini 7",
+            "font": "mono",
+            "size": 34,
+            "color": "white",
+            "anchor": "middle",
+            "at": "ch05_2:Gemini#2",
+            "dur": 0.6
+          },
+          {
+            "tag": "path",
+            "d": "M360,504 A2180,2180 0 0 1 1380,461",
+            "color": "ice",
+            "width": 6,
+            "grow": true,
+            "at": "ch05_2:niedrigere",
+            "dur": 3.0
+          },
+          {
+            "tag": "path",
+            "d": "M1260,350 A2270,2270 0 0 1 1480,390",
+            "color": "white",
+            "width": 6,
+            "grow": true,
+            "at": "ch05_2:niedrigere",
+            "dur": 3.0
+          },
+          {
+            "tag": "text",
+            "x": 870,
+            "y": 540,
+            "text": "Innenbahn",
+            "font": "mono",
+            "size": 32,
+            "color": "ice",
+            "anchor": "middle",
+            "at": "ch05_2:Innenbahn",
+            "dur": 0.6
+          },
+          {
+            "tag": "circle",
+            "x": 1380,
+            "y": 461,
+            "r": 10,
+            "color": "ice",
+            "fill": "ice",
+            "grow": true,
+            "at": "ch05_2:kürzer",
+            "dur": 0.4
+          },
+          {
+            "tag": "circle",
+            "x": 1480,
+            "y": 390,
+            "r": 10,
+            "color": "white",
+            "fill": "white",
+            "grow": true,
+            "at": "ch05_2:kürzer",
+            "dur": 0.4
+          }
+        ]
+      },
+      "illus_method": "a",
+      "illus_reason": "F44: không có hình quay được cuộc rượt trên quỹ đạo. Cách a: nền 9router Trái Đất nhìn từ quỹ đạo (M51, lớp bg), hai cung quỹ đạo đồng tâm (ngoài = Gemini 7, trong/thấp = Gemini 6A, độ cao phóng đại có chủ ý), Gemini 7 và Gemini 6A là ảnh thật NASA cắt nền (M52 từ I02, M53 từ I13); ở 'niedrigere Bahn' cung trong vẽ dài gấp ~4 lần cung ngoài trong cùng 3 s (nhanh hơn, đuổi kịp), hai chấm cuối gần nhau ở 'kürzer… rückt auf'. Nhãn 4, 7 chữ.",
+      "_why": "Khối minh họa 17,9 s (≤30). Sơ đồ, không giả ảnh thật; chữ tiếng Đức ngắn.",
+      "ch": "ch05",
+      "year": 1965
+    },
+    {
+      "id": "s084",
+      "ch": "ch05",
+      "at": "ch05_2+4.0",
+      "kind": "illus",
+      "year": 1965,
+      "_why": "QC ch05 v1: giữ tư liệu thật Gemini 7 trên quỹ đạo sau sa bàn 2.000 km và bảo toàn sàn 6-12 phút >= 70%.",
+      "illus_method": "c",
+      "illus_reason": "Pha 2: tiếp nối sơ đồ s077 cho Gemini 6A đuổi kịp trên quỹ đạo thấp hơn.",
+      "illus": {
+        "method": "c",
+        "camera": {
+          "from": {
+            "s": 1.0,
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "s": 1.08,
+            "x": -30,
+            "y": -10
+          }
+        },
+        "layers": [
+          {
+            "img": "M51",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0
+          },
+          {
+            "img": "M15",
+            "role": "bg",
+            "x": 0.34,
+            "y": 0.54,
+            "w": 0.14,
+            "h": 0.18
+          },
+          {
+            "img": "M14",
+            "role": "bg",
+            "x": 0.72,
+            "y": 0.34,
+            "w": 0.14,
+            "h": 0.18
+          }
+        ],
+        "items": [
+          {
+            "tag": "path",
+            "d": "M680,580 Q980,520 1320,390",
+            "color": "ice",
+            "width": 4,
+            "dashed": true,
+            "grow": true,
+            "at": 0.2,
+            "dur": 1.2
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 200,
+            "text": "NIEDRIGERE BAHN · AUFHOLJAGD",
+            "color": "ice",
+            "size": 38,
+            "font": "mono",
+            "anchor": "middle",
+            "at": 0.3,
+            "dur": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "s_ch05_04c",
+      "ch": "ch05",
+      "at": "ch05_2+7.5",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2187.8,
+      "speed": 0.48,
+      "year": 1965,
+      "_why": "Pha 2: cảnh quỹ đạo Trái Đất thật F02@2187.8 (chưa dùng) trong lúc Gemini 6A bám đuổi trên quỹ đạo thấp hơn."
+    },
+    {
+      "id": "s_ch05_05",
+      "at": "ch05_3",
+      "kind": "clip",
+      "_why": "'erfasst das Radar … das Ziel. Aus rund 400 Kilometern.' (7,1 s): nhìn qua cửa sổ Gemini 6A có vạch chữ thập ngắm, tàu đích nhỏ trên nền Trái Đất (F01 781,2-788,3; cắt trước mối nối ~789,3). Lời không khẳng định khung là lúc 400 km. Thanh khoảng cách nhỏ 400 → 100 km trong ý đồ bỏ (không có trường dựng; số đã có trong lời).",
+      "ch": "ch05",
+      "year": 1965,
+      "src": "F01",
+      "in": 688.6,
+      "speed": 0.27
+    },
+    {
+      "id": "s_ch05_06",
+      "at": "ch05_3:Nach#2",
+      "kind": "clip",
+      "src": "F01",
+      "in": 791.17,
+      "_why": "'Nach gut fünf Stunden … einen hellen Punkt.' (3,9 s): trời đen lác đác điểm sáng, không biết điểm nào là sao (F01 791,0-794,9, đã soi từng khung: 793-794 tối hơn, không chữ). Hợp câu hỏi 'Stern oder Gemini 7?' kế tiếp.",
+      "ch": "ch05",
+      "year": 1965
+    },
+    {
+      "id": "s079",
+      "at": "ch05_3:Ein#2",
+      "kind": "illus",
+      "_why": "'Ein Stern oder Gemini 7? … Es ist Gemini 7, die Kapsel spiegelt die Sonne' (10,4 s ≤12): vật tròn sáng lớn dần rồi lóa vì phản nắng (F01 722,0-732,4; vào sau mối hòa hình phòng điều khiển ~720-721,8). 'spiegelt die Sonne' (~17,6 s) rơi vào đoạn lóa 726-729.",
+      "ch": "ch05",
+      "year": 1965,
+      "illus_method": "a",
+      "illus_reason": "QC ch05 v1: ở cự ly 100 km tàu chỉ là chấm sáng giống sao Sirius.",
+      "illus": {
+        "method": "a",
+        "layers": [
+          {
+            "img": "M54",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0
+          }
+        ],
+        "items": [
+          {
+            "tag": "circle",
+            "x": 1080,
+            "y": 420,
+            "r": 7,
+            "color": "#ffffff",
+            "fill": "#ffffff",
+            "width": 2,
+            "at": 0.2,
+            "dur": 0.5
+          },
+          {
+            "tag": "circle",
+            "x": 1080,
+            "y": 420,
+            "r": 26,
+            "color": "ice",
+            "width": 2,
+            "dashed": true,
+            "at": 1.2,
+            "dur": 0.6
+          },
+          {
+            "tag": "text",
+            "x": 1080,
+            "y": 495,
+            "text": "GEMINI 7 · 100 KM",
+            "color": "ice",
+            "size": 38,
+            "font": "mono",
+            "anchor": "middle",
+            "at": 1.5,
+            "dur": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "s_ch05_08",
+      "at": "ch05_4",
+      "kind": "clip",
+      "src": "F01",
+      "in": 796.4,
+      "speed": 0.88,
+      "_why": "'Gegen halb drei … ist es geschafft.': cận mũi Gemini 7 (chữ UNITED STATES là chữ thật trên vỏ tàu) trên nền Trái Đất, F01 796,4-799,6 phát 0,88×; RA TRƯỚC khung chồng hình 799,9. ch00 đã dùng 802,6-806,6.",
+      "ch": "ch05",
+      "year": 1965
+    },
+    {
+      "id": "s_ch05_09",
+      "at": "ch05_4:Die",
+      "kind": "still",
+      "src": "I02",
+      "motion": "in",
+      "anchor": {
+        "x": 0.72,
+        "y": 0.5
+      },
+      "infocard": {
+        "type": "time",
+        "text": "19:33 UTC · erstes bemanntes Rendezvous",
+        "at": 0.3,
+        "dur": 3.5
+      },
+      "_why": "'Die beiden Kapseln stehen knapp 40 Meter voneinander entfernt. Still. Keine Bewegung mehr…' (7,4 s): ảnh NASA S65-63188 Gemini 7 chụp từ Gemini 6A trên vành Trái Đất, đẩy rất chậm vào tàu. Một khung yên cho 'Still.' (thẻ tắt ở ~3,8 s, trước chữ 'Still.' ~7,7 s → khoảnh khắc 'Still.' không chữ). Thẻ mốc F47 (2:33 chiều EST, hội ngộ có người lái đầu tiên) — thông tin mới, không chép lời.",
+      "ch": "ch05",
+      "year": 1965
+    },
+    {
+      "id": "c02_15",
+      "at": "ch05_5",
+      "kind": "still",
+      "src": "I08",
+      "_why": "'Im Kontrollzentrum in Houston werden kleine Fahnen geschwenkt…': phòng điều khiển Houston (I08). Thay F01@715.3 (cắt A-B-A với s_ch05_07).",
+      "ch": "ch05",
+      "year": 1965,
+      "motion": "in"
+    },
+    {
+      "id": "s_ch05_11",
+      "at": "ch05_5:Ein",
+      "kind": "clip",
+      "src": "F01",
+      "in": 768.5,
+      "_why": "Lời trích Schirra F48 'Ein Rendezvous … ist erst vorbei, wenn beide stillstehen' (5,3 s): đáy lá đồng của Gemini 7 sát trước Gemini 6A, gần như đứng yên (F01 768,5-773,8, đúng ý đồ 12:46-12:54).",
+      "ch": "ch05",
+      "year": 1965
+    },
+    {
+      "id": "s_ch05_12",
+      "at": "ch05_5:Ganz",
+      "kind": "clip",
+      "src": "F01",
+      "in": 809.4,
+      "_why": "'Ganz still, ohne jede Bewegung zueinander. Das ist Rendezvous!' (5,9 s): toàn cảnh Gemini 7 nhỏ, đứng yên trên nền mây và biển (F01 809,4-815,3, sau mối hòa hình ~808). Khung rộng, tĩnh = đỉnh cảm xúc.",
+      "ch": "ch05",
+      "year": 1965
+    },
+    {
+      "id": "s_ch05_13",
+      "at": "ch05_6",
+      "kind": "illus",
+      "depth": true,
+      "year": 1962,
+      "illus": {
+        "method": "a",
+        "camera": {
+          "from": {
+            "s": 1.08,
+            "tilt": 4,
+            "x": -30,
+            "y": 0
+          },
+          "to": {
+            "s": 1.0,
+            "tilt": 10,
+            "x": 0,
+            "y": 10
+          }
+        },
+        "layers": [
+          {
+            "img": "M54",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0
+          },
+          {
+            "img": "M55",
+            "role": "bg",
+            "x": 0.396,
+            "y": 0.519,
+            "w": 0.27,
+            "h": 0.48,
+            "depth": 1,
+            "pan": 20
+          }
+        ],
+        "items": [
+          {
+            "tag": "path",
+            "d": "M327,484 A440,150 10 1 1 1193,636 A440,150 10 1 1 327,484",
+            "color": "white",
+            "width": 3,
+            "grow": true,
+            "at": "ch05_6:Wostok",
+            "dur": 1.2
+          },
+          {
+            "tag": "text",
+            "x": 1250,
+            "y": 668,
+            "text": "Wostok 3",
+            "font": "mono",
+            "size": 34,
+            "color": "white",
+            "at": "ch05_6:Wostok",
+            "dur": 0.6
+          },
+          {
+            "tag": "path",
+            "d": "M327,636 A440,150 -10 1 1 1193,484 A440,150 -10 1 1 327,636",
+            "color": "white",
+            "width": 3,
+            "grow": true,
+            "at": "ch05_6:Wostok#2",
+            "dur": 1.2
+          },
+          {
+            "tag": "text",
+            "x": 1250,
+            "y": 470,
+            "text": "Wostok 4",
+            "font": "mono",
+            "size": 34,
+            "color": "white",
+            "at": "ch05_6:Wostok#2",
+            "dur": 0.6
+          },
+          {
+            "tag": "circle",
+            "x": 1157,
+            "y": 548,
+            "r": 9,
+            "color": "white",
+            "fill": "white",
+            "grow": true,
+            "at": "ch05_6:fünf",
+            "dur": 0.4
+          },
+          {
+            "tag": "circle",
+            "x": 1157,
+            "y": 572,
+            "r": 9,
+            "color": "white",
+            "fill": "white",
+            "grow": true,
+            "at": "ch05_6:fünf",
+            "dur": 0.4
+          },
+          {
+            "tag": "text",
+            "x": 1060,
+            "y": 568,
+            "text": "~5 km",
+            "font": "mono",
+            "size": 34,
+            "color": "white",
+            "anchor": "end",
+            "at": "ch05_6:Kilometern",
+            "dur": 0.5
+          },
+          {
+            "tag": "path",
+            "d": "M1157,572 L1191,610",
+            "color": "white",
+            "width": 6,
+            "grow": true,
+            "at": "ch05_6:vorbei",
+            "dur": 0.8
+          },
+          {
+            "tag": "path",
+            "d": "M1157,548 L1191,510",
+            "color": "white",
+            "width": 6,
+            "grow": true,
+            "at": "ch05_6:vorbei",
+            "dur": 0.8
+          },
+          {
+            "tag": "path",
+            "d": "M290,560 A470,175 0 1 1 1230,560 A470,175 0 1 1 290,560",
+            "color": "ice",
+            "width": 4,
+            "grow": true,
+            "at": "ch05_6:Gemini",
+            "dur": 1.4
+          },
+          {
+            "tag": "text",
+            "x": 703,
+            "y": 800,
+            "text": "Gemini",
+            "font": "mono",
+            "size": 36,
+            "color": "ice",
+            "anchor": "middle",
+            "at": "ch05_6:Gemini",
+            "dur": 0.6
+          },
+          {
+            "tag": "circle",
+            "x": 719,
+            "y": 734,
+            "r": 10,
+            "color": "white",
+            "fill": "white",
+            "grow": true,
+            "at": "ch05_6:dagegen",
+            "dur": 0.4
+          },
+          {
+            "tag": "circle",
+            "x": 490,
+            "y": 703,
+            "r": 10,
+            "color": "ice",
+            "fill": "ice",
+            "grow": true,
+            "at": "ch05_6:dagegen",
+            "dur": 0.4
+          },
+          {
+            "tag": "path",
+            "d": "M490,703 A470,175 0 0 0 687,733",
+            "color": "ice",
+            "width": 6,
+            "grow": true,
+            "at": "ch05_6:einholen",
+            "dur": 1.2
+          },
+          {
+            "tag": "circle",
+            "x": 687,
+            "y": 733,
+            "r": 10,
+            "color": "ice",
+            "fill": "ice",
+            "grow": true,
+            "at": "ch05_6:bleiben",
+            "dur": 0.4
+          }
+        ]
+      },
+      "illus_method": "a",
+      "illus_reason": "F49: không có tư liệu Wostok 3/4 hợp pháp trong kho; không vẽ tàu Vostok. Cách a: nền 9router trời sao (M54) + quả cầu Trái Đất 9router bám ảnh NASA (M55, lớp bg để quỹ đạo nổi trên), hai elip quỹ đạo nghiêng ±10° cắt nhau, hai chấm lướt qua nhau cách '~5 km' rồi tách theo hai mặt phẳng ('vorbei'); sau đó quỹ đạo Gemini (xanh băng) – chấm 6A đuổi tới, dừng sát chấm 7 ('einholen, abbremsen und bleiben'). Nhãn 4, 7 chữ.",
+      "_why": "Khối minh họa 21,5 s (≤30), góc máy/bố cục khác minh họa 1 (nhìn từ cao, quả cầu, kéo lùi). year 1962 cho phần Wostok (lời kể 1962), không ảnh hiện đại.",
+      "ch": "ch05"
+    },
+    {
+      "id": "s_ch05_14",
+      "at": "ch05_7",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2193.6,
+      "_why": "'Mehr als drei Erdumrundungen … Gut fünf Stunden.' (5,3 s): Gemini nhìn thẳng mũi, đứng yên trên nền đen, khung kết cấu tàu bên kia ở góc phải trên (F02 2193,6-2198,9; không chữ).",
+      "ch": "ch05",
+      "year": 1965,
+      "speed": 0.99
+    },
+    {
+      "id": "s_ch05_15",
+      "at": "ch05_7:Mal",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2210.0,
+      "_why": "'Mal 90 Meter auseinander, mal Nase an Nase.' (3,7 s): cận thân Gemini 7 sát ống kính, chữ UNITED STATES thật trên vỏ (F02 2210,0-2213,7).",
+      "ch": "ch05",
+      "year": 1965
+    },
+    {
+      "id": "s_ch05_16",
+      "at": "ch05_7:Manchmal",
+      "kind": "clip",
+      "src": "F01",
+      "in": 820.3,
+      "_why": "'Manchmal fasst zwanzig Minuten lang niemand die Steuerung an. Jim Lovell in Gemini 7 beschreibt …' (9,0 s ≤12): cận mũi Gemini 7 có cờ Mỹ và cửa sổ khoang lái (chỗ Lovell ngồi), trôi rất chậm (F01 820,3-829,3).",
+      "ch": "ch05",
+      "year": 1965,
+      "speed": 0.65
+    },
+    {
+      "id": "s_ch05_17",
+      "at": "o02",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2204.5,
+      "_why": "O-TON o02 Lovell 'Nase an Nase, etwa viereinhalb Meter' (4,85 s gồm đệm): Gemini nhìn thẳng mũi, đúng điều ông tả (F02 2204,5-2209,35, cảnh danh mục F02@2204.4 khác s14 F02@2193.5). Không thẻ (phụ đề tiếng gốc đang hiện tên người nói). Không có hình Lovell năm 1965 chưa dùng → cần speaker_absent trong oton.yaml (xem notes).",
+      "ch": "ch05",
+      "year": 1965
+    },
+    {
+      "id": "s_ch05_18",
+      "at": "ch05_8",
+      "kind": "clip",
+      "src": "F01",
+      "in": 733.0,
+      "_why": "'Und es geht noch enger.' (2,6 s): vật sáng lóa chiếm gần kín khung (F01 733,0-735,6, đoạn sau s07 722,0-732,4, không chồng).",
+      "ch": "ch05",
+      "year": 1965
+    },
+    {
+      "id": "s_ch05_19",
+      "at": "ch05_9",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2216.72,
+      "_why": "'Schirra fliegt Kreise um Gemini 7. Er kommt bis auf wenige Zentimeter heran …' (8,9 s): cận sườn Gemini 7 trượt dần qua khung (máy quay vòng quanh), F02 2216,5-2225,4. F68 hồi tưởng 1998, lời gắn 'erinnert er sich'. Sửa gộp: từ 2216,72, 0,77× (không cắt A-B-A với s_ch05_15, không chồng s_ch04_25).",
+      "ch": "ch05",
+      "year": 1965,
+      "speed": 0.77
+    },
+    {
+      "id": "s033",
+      "at": "ch05_9:Zeitweise",
+      "kind": "clip",
+      "src": "F01",
+      "_why": "'Zeitweise sind es nur rund 30 Zentimeter zwischen zwei Raumschiffen.': thân Gemini 7 sát gần (F01@839.7), giữ thẻ khoảng cách. Thay I03 (I03 giữ ở c07_11).",
+      "ch": "ch05",
+      "year": 1965,
+      "in": 843.85,
+      "speed": 0.65
+    },
+    {
+      "id": "s_ch05_21",
+      "at": "ch05_10",
+      "kind": "still",
+      "src": "I27",
+      "motion": "in",
+      "anchor": {
+        "x": 0.72,
+        "y": 0.42
+      },
+      "_why": "'Borman funkt hinüber: „Bei euch hängt jede Menge Zeug rund ums Heck.“' (5,2 s): Gemini 6A chụp từ Gemini 7 ngày 15/12 (NASA S65-64040, góc nhìn của Borman), đẩy vào phần adapter phía đuôi. Lưu ý: I27 đã làm asset cắt nền M15 trong minh họa ch01, ở đây là ảnh nguyên khung lần đầu.",
+      "ch": "ch05",
+      "year": 1965
+    },
+    {
+      "id": "s_ch05_22",
+      "at": "ch05_10:Minuten",
+      "kind": "clip",
+      "src": "F01",
+      "in": 746.0,
+      "_why": "'Zwei Minuten später entdeckt Schirra auch an Gemini 7 einen Draht … Hinter beiden Kapseln flattern meterlange Drähte.' (11,6 s ≤12, một cú máy liền): đáy Gemini 7 với nhiều dây trắng lủng lẳng trên nền biển mây (F01 746,0-757,6, đúng ý đồ 12:25-12:46; F51).",
+      "ch": "ch05",
+      "year": 1965
+    },
+    {
+      "id": "s_ch05_23",
+      "at": "ch05_11",
+      "kind": "still",
+      "src": "I13",
+      "motion": "in",
+      "anchor": {
+        "x": 0.7,
+        "y": 0.62
+      },
+      "_why": "'Dann taucht im Fenster von Gemini 6A ein Schild auf. Darauf steht: BEAT ARMY.' (7,3 s): ảnh NASA tấm BEAT ARMY trong cửa sổ Gemini 6A, đẩy vào ô cửa sáng. Chữ thật trong ảnh, không lặp bằng thẻ.",
+      "ch": "ch05",
+      "year": 1965
+    },
+    {
+      "id": "s034",
+      "at": "ch05_11:Gemeint",
+      "kind": "clip",
+      "src": "F02",
+      "year": 1965,
+      "_why": "'Gemeint ist Borman … West Point. Die anderen drei kommen von der Marineakademie.': phi hành gia bước xuống trực thăng (F02@2286.6). Gộp s_ch05_25 (I26). Thay I20.",
+      "ch": "ch05",
+      "in": 2286.65,
+      "speed": 0.68
+    },
+    {
+      "id": "s_ch05_26",
+      "at": "ch05_12",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2272.3,
+      "_why": "'Dreißig Zentimeter zwischen zwei Raumschiffen.' (2,9 s): khoang Gemini vành sáng rất gần trên nền tối (F02 37:52, bảng phủ đúng 37:45-37:58).",
+      "ch": "ch05",
+      "year": 1965
+    },
+    {
+      "id": "s059",
+      "at": "ch05_12:Drei#2",
+      "kind": "illus",
+      "_why": "'Drei Tage vorher hing dieses Treffen an einem Ring im Cockpit. Und an der Entscheidung eines Mannes, nicht daran zu ziehen.': Titan II đứng trên bệ ban đêm (F02@2000.7, cuộn GT-6A), nhìn lại tên lửa đã đứng yên. Gộp s_ch05_28 (I01). Thay I31 (chú thích lặp 'Gemini'). I06 không dùng được: mặt sát mép ảnh, mọi khung đều cắt.",
+      "ch": "ch05",
+      "year": 1965,
+      "illus_method": "c",
+      "illus_reason": "Pha 2: hồi tưởng cú hủy phóng 12/12 và vòng ghế thoát hiểm; dùng sơ đồ buồng lái M34+M35.",
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "M34",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0
+          },
+          {
+            "img": "M35",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.54,
+            "w": 0.42,
+            "h": 0.74
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 140,
+            "text": "12. DEZEMBER 1965 · SCHLEUDERSITZ",
+            "color": "ice",
+            "size": 38,
+            "font": "mono",
+            "anchor": "middle",
+            "at": 0.2,
+            "dur": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "s_ch05_29",
+      "at": "ch05_13",
+      "kind": "clip",
+      "src": "F01",
+      "in": 848.6,
+      "_why": "'Am Abend trennen sich die beiden Kapseln für die Nacht.' (3,1 s): Gemini sáng nhỏ dần, lùi vào nền tối (F01 848,6-851,7).",
+      "ch": "ch05",
+      "year": 1965
+    },
+    {
+      "id": "s060",
+      "at": "ch05_13:Und",
+      "kind": "illus",
+      "_why": "'… meldet Gemini 6 ein unbekanntes Flugobjekt.': chấm trắng nhỏ trên nền tối (F02@2253.5). Thay I30 (I30 giữ ở s_ch06_02).",
+      "ch": "ch05",
+      "year": 1965,
+      "illus_method": "a",
+      "illus_reason": "Pha 2: tránh dùng chấm sáng gây hiểu nhầm ảnh vật thể lạ; dùng đồ họa trích liên lạc.",
+      "illus": {
+        "method": "a",
+        "layers": [
+          {
+            "img": "M54",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 500,
+            "text": "FUNKSPRUCH · GEMINI 6A",
+            "color": "ice",
+            "size": 44,
+            "font": "mono",
+            "anchor": "middle",
+            "at": 0.2,
+            "dur": 0.5
+          },
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 580,
+            "text": "16. DEZEMBER 1965",
+            "color": "dim",
+            "size": 34,
+            "font": "mono",
+            "anchor": "middle",
+            "at": 0.5,
+            "dur": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "s_ch06_02",
+      "ch": "ch06",
+      "at": "ch06_1",
+      "kind": "still",
+      "src": "I30",
+      "year": 1965,
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.75
+      },
+      "infocard": {
+        "type": "time",
+        "text": "16. Dezember 1965 · Gemini 6A",
+        "at": 3.5,
+        "dur": 3.5
+      },
+      "why": "Lời đùa 'Objekt… polare Bahn' (F53, nguồn lệch người nói nên không hình người): Trái Đất nhìn từ Gemini 6A đúng ngày 16/12/1965 (S65-63162), không chấm sáng nào để gán cho 'vật thể'. 9.7 s ≤ 10. Thẻ mốc ở ảnh đúng ngày (không đặt trên I27 ngày 15/12)."
+    },
+    {
+      "id": "s_ch06_03",
+      "ch": "ch06",
+      "at": "ch06_1:versuchen",
+      "kind": "clip",
+      "src": "F01",
+      "in": 283.25,
+      "year": 1965,
+      "stand_in": "Phòng điều khiển Houston thời Gemini (F01 Mission Review 1965), không chắc đúng ngày 16/12; lời không chỉ vào hình",
+      "why": "'…das Ding einzufangen.' / 'Dann, statt einer Positionsmeldung: Musik.': mặt đất chờ báo vị trí, hai người đứng trước bảng lớn ở phòng điều khiển (4.8 s, hết trước 288.03)."
+    },
+    {
+      "id": "s_ch06_04",
+      "ch": "ch06",
+      "at": "ch06_2:Musik",
+      "kind": "illus",
+      "depth": true,
+      "year": 1965,
+      "illus_method": "c",
+      "illus_reason": "F54, F55: không có ảnh/phim hợp pháp của kèn harmonica và chuông trên quỹ đạo (ảnh hiện vật Smithsonian không phải phạm vi công cộng, chỉ dùng làm ref). Cách c: kèn Hohner „Little Lady“ (M62) và chùm chuông nhỏ (M63) trôi trong khoang tối (nền M61), parallax 3 lớp; không người, không mặt AI.",
+      "illus": {
+        "method": "c",
+        "camera": {
+          "from": {
+            "s": 1.08,
+            "x": -20,
+            "y": 10,
+            "tilt": 6
+          },
+          "to": {
+            "s": 1.0,
+            "x": 20,
+            "y": 0,
+            "tilt": 3
+          }
+        },
+        "layers": [
+          {
+            "img": "M61",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.08,
+            "h": 1.08,
+            "depth": 0
+          },
+          {
+            "img": "M62",
+            "role": "bg",
+            "x": 0.38,
+            "y": 0.56,
+            "w": 0.3,
+            "h": 0.356,
+            "depth": 1.0,
+            "pan": 25
+          },
+          {
+            "img": "M63",
+            "role": "bg",
+            "x": 0.68,
+            "y": 0.45,
+            "w": 0.17,
+            "h": 0.302,
+            "depth": 1.4,
+            "pan": 35
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 180,
+            "text": "„Jingle Bells“",
+            "font": "sans",
+            "size": 100,
+            "color": "white",
+            "anchor": "middle",
+            "at": "ch06_2:Jingle",
+            "dur": 0.5
+          },
+          {
+            "tag": "circle",
+            "x": 730,
+            "y": 605,
+            "r": 210,
+            "color": "ice",
+            "width": 4,
+            "dashed": true,
+            "at": "ch06_2:Mundharmonika",
+            "dur": 0.6
+          },
+          {
+            "tag": "circle",
+            "x": 1306,
+            "y": 486,
+            "r": 150,
+            "color": "ice",
+            "width": 4,
+            "dashed": true,
+            "at": "ch06_2:Glöckchen",
+            "dur": 0.6
+          }
+        ]
+      },
+      "why": "Khối minh họa 1: ch06_2:Musik → ch06_3:Die#3 ≈ 14.8 s (≤ 30). „Jingle Bells“ hiện đúng chữ đọc; khoanh kèn ở 'Mundharmonika', khoanh chuông ở 'Glöckchen'. Câu chuông buộc giày ở Cape (ch06_3.s1) giữ trên cùng sa bàn, không dựng người/giày. Logo: không phần tử nào ở x>1650, y<200. 2 nhãn, 2 chữ."
+    },
+    {
+      "id": "s037",
+      "ch": "ch06",
+      "at": "ch06_3:Mundharmonika-0.5",
+      "kind": "clip",
+      "src": "F02",
+      "year": 1965,
+      "in": 2042.35,
+      "_why": "'Die Mundharmonika hat Schirra wenige Tage vor dem Flug geschenkt bekommen.': nhóm người đi ra xe trong cuộn GT-6A (F02@2042.3). Thay I31."
+    },
+    {
+      "id": "s_ch06_06",
+      "ch": "ch06",
+      "at": "ch06_3:Modell-0.5",
+      "kind": "illus",
+      "year": 1965,
+      "illus_method": "a",
+      "illus_reason": "F55, F56: 'Little Lady', hãng Hohner, thành lập 1857 ở Trossingen (nay Baden-Württemberg): không có tư liệu thật. Cách a: bản đồ đúng phép chiếu (nền M64 bám NASA Blue Marble), chấm Trossingen, vùng Baden-Württemberg, năm 1857, dùng lại asset kèn M62. Lời nói về hãng, không nói chiếc kèn làm ở Trossingen (F56).",
+      "infocard": {
+        "type": "craft",
+        "text": "Little Lady · 8 Töne",
+        "at": 1.4,
+        "dur": 3.5
+      },
+      "illus": {
+        "method": "a",
+        "camera": {
+          "from": {
+            "s": 1.0,
+            "x": 0,
+            "y": 0,
+            "tilt": 6
+          },
+          "to": {
+            "s": 1.06,
+            "x": -30,
+            "y": -10,
+            "tilt": 4
+          }
+        },
+        "layers": [
+          {
+            "img": "M64",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0,
+            "depth": 0
+          },
+          {
+            "img": "M62",
+            "role": "subject",
+            "x": 0.78,
+            "y": 0.56,
+            "w": 0.32,
+            "h": 0.379,
+            "depth": 1.0,
+            "pan": 20
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 1460,
+            "y": 300,
+            "text": "1857",
+            "font": "sans",
+            "size": 120,
+            "color": "ice",
+            "anchor": "middle",
+            "at": "ch06_3:1857",
+            "dur": 0.5
+          },
+          {
+            "tag": "path",
+            "d": "M1190,610 C1000,640 800,700 640,725",
+            "color": "ice",
+            "width": 4,
+            "dashed": true,
+            "grow": true,
+            "at": "ch06_3:Trossingen-0.6",
+            "dur": 1.0
+          },
+          {
+            "tag": "circle",
+            "x": 626,
+            "y": 729,
+            "r": 10,
+            "color": "ice",
+            "fill": "ice",
+            "width": 2,
+            "at": "ch06_3:Trossingen+0.3",
+            "dur": 0.4
+          },
+          {
+            "tag": "text",
+            "x": 648,
+            "y": 772,
+            "text": "Trossingen",
+            "font": "mono",
+            "size": 36,
+            "color": "white",
+            "anchor": "start",
+            "at": "ch06_3:Trossingen+0.4",
+            "dur": 0.6
+          },
+          {
+            "tag": "circle",
+            "x": 649,
+            "y": 672,
+            "r": 125,
+            "color": "ice",
+            "width": 3,
+            "dashed": true,
+            "at": "ch06_3:Baden",
+            "dur": 0.6
+          },
+          {
+            "tag": "text",
+            "x": 790,
+            "y": 590,
+            "text": "Baden-Württemberg",
+            "font": "mono",
+            "size": 32,
+            "color": "#ffffff",
+            "anchor": "start",
+            "at": "ch06_3:Baden+0.2",
+            "dur": 0.6
+          }
+        ]
+      },
+      "why": "Khối minh họa 2: ch06_3:Ein → ch06_4 ≈ 9.7 s. Thẻ thiết bị lúc 'Little' (F55: 8 nốt), xong trước khi '1857' hiện. Đường nét đứt từ kèn về Trossingen, chấm ở 'Trossingen', vùng bang ở 'Baden'. Tọa độ theo geo_check của M64. 3 nhãn, 3 chữ; nhãn không vào góc dưới trái (thẻ) và góc phải trên (logo)."
+    },
+    {
+      "id": "s091",
+      "ch": "ch06",
+      "at": "ch06_4",
+      "kind": "still",
+      "src": "I46",
+      "year": 1965,
+      "_why": "'„Wally hatte die Idee“ … „den Leuten am Boden haben wir natürlich nichts gesagt.“': người xem dưới đất ngước nhìn trời, giơ ống nhòm (F02@2169.4). Thay I18 (I18 giữ ở c07_06).",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    {
+      "id": "s080",
+      "ch": "ch06",
+      "at": "ch06_4:Das",
+      "kind": "illus",
+      "year": 1965,
+      "_why": "'Das Smithsonian-Museum zählt Mundharmonika und Glöckchen zu den ersten Musikinstrumenten…': cận cửa khoang mở, nội thất tối (F01@905.5). Thay I26 (I26 giữ ở s_ch03_26).",
+      "illus_method": "b",
+      "illus_reason": "QC ch06 v1: thay clip có biểu tượng tải góc phải trên bằng ảnh thật Smithsonian cắt nền (M62, M63).",
+      "illus": {
+        "method": "b",
+        "layers": [
+          {
+            "img": "M61",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0
+          },
+          {
+            "img": "M62",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.54,
+            "w": 0.48,
+            "h": 0.62
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 960,
+            "y": 160,
+            "text": "GEMINI 6A · 1965",
+            "color": "ice",
+            "size": 42,
+            "font": "mono",
+            "anchor": "middle",
+            "at": 0.3,
+            "dur": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "s_ch06_09",
+      "ch": "ch06",
+      "at": "ch06_5",
+      "kind": "still",
+      "src": "I11",
+      "year": 1965,
+      "motion": "in",
+      "anchor": {
+        "x": 0.55,
+        "y": 0.82
+      },
+      "why": "'Noch am selben Vormittag ist Gemini 6A zurück': biển chào 'Spirit of 76 / Schirra Stafford' trên USS Wasp ngày 16/12/1965 (S65-59990), đẩy vào dòng tên. 3.5 s."
+    },
+    {
+      "id": "s062",
+      "ch": "ch06",
+      "at": "ch06_5:Um",
+      "kind": "still",
+      "src": "I35",
+      "year": 1965,
+      "infocard": {
+        "type": "time",
+        "text": "10:28 Uhr · Westatlantik",
+        "at": 0.3,
+        "dur": 3.5
+      },
+      "why": "'Um 10:28 landet die Kapsel im westlichen Atlantik': toàn cảnh boong USS Wasp giữa biển, khoang Gemini 6A trên giá, biển USS WASP (F01 884.0-888.8). Thẻ mốc F57.",
+      "motion": "in"
+    },
+    {
+      "id": "s092",
+      "ch": "ch06",
+      "at": "ch06_5:Nach",
+      "kind": "still",
+      "src": "I52",
+      "year": 1965,
+      "why": "'Nach gut 25 Stunden… Die Crew bleibt in der Kapsel': tổ bay còn đội mũ trong khoang mở, đội McDonnell cúi bên cửa (F01 861.7-868.6, trước cận mặt bị che).",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "s085",
+      "ch": "ch06",
+      "at": "ch06_5:Kran",
+      "kind": "still",
+      "src": "I50",
+      "year": 1965,
+      "why": "Cắt vào 'Kran': móc cẩu trên khoang, biển USS WASP, thủy thủ áo phao (F01 879.5-883.6). Không thẻ tàu: lời đã đọc tên tàu và hình có biển tên.",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      }
+    },
+    {
+      "id": "s_ch06_13",
+      "ch": "ch06",
+      "at": "ch06_5:Zum",
+      "kind": "clip",
+      "src": "F01",
+      "in": 891.3,
+      "speed": 0.98,
+      "year": 1965,
+      "why": "'Zum ersten Mal… live per Satellit übertragen': Schirra và Stafford tươi cười gặp sĩ quan trên boong (F01 891.3-897.9), khoảnh khắc thu hồi đã truyền hình."
+    },
+    {
+      "id": "s_ch06_14",
+      "ch": "ch06",
+      "at": "ch06_6",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2230.45,
+      "speed": 0.98,
+      "year": 1965,
+      "why": "'Für Gemini 7 bleiben noch knapp zwei Tage…': Gemini 7 trên quỹ đạo, chữ UNITED STATES, phim quay từ 6A (F02 37:10, F59)."
+    },
+    {
+      "id": "s_ch06_15",
+      "ch": "ch06",
+      "at": "ch06_6:Die",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2237.35,
+      "speed": 0.87,
+      "year": 1965,
+      "why": "'Die Brennstoffzellen schwächeln…': tiếp Gemini 7 trôi (F02 2237.35-2243.9, phát 0.87× để đủ 7.6 s, không chạm cảnh Titan 2244.1 đã dùng ở ch02)."
+    },
+    {
+      "id": "s_ch06_16",
+      "ch": "ch06",
+      "at": "ch06_7",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2266.0,
+      "year": 1965,
+      "why": "'Borman liest Mark Twain… Lovell liest…': không có hình đọc sách; hình đúng nơi, khoang Gemini 7 nhìn từ phía đuôi trên quỹ đạo (F02 2266.0-2271.9), lời không gán hình cho lúc đọc. Không I20/I12 (đã dùng ở ch01-ch02), không I21 (ảnh Lovell 1970)."
+    },
+    {
+      "id": "s_ch06_17",
+      "ch": "ch06",
+      "at": "ch06_7:Unterwegs",
+      "kind": "clip",
+      "src": "F01",
+      "in": 277.8,
+      "speed": 0.94,
+      "year": 1965,
+      "stand_in": "Phòng điều khiển Houston thời Gemini (F01 Mission Review 1965), không rõ đúng chuyến; lời chỉ nói 'aus Houston'",
+      "why": "'aus Houston eine Durchsage': toàn cảnh phòng điều khiển với màn hình lớn (F01 277.8-280.1)."
+    },
+    {
+      "id": "s_ch06_18",
+      "ch": "ch06",
+      "at": "ch06_7:eine",
+      "kind": "clip",
+      "src": "F01",
+      "in": 288.1,
+      "year": 1965,
+      "stand_in": "Cùng nguồn phòng điều khiển Houston thời Gemini, không rõ đúng chuyến",
+      "why": "'…eine Durchsage gehört, auf die sie stolz sein können': nhân viên ngồi trước màn hình, giấy tờ (F01 288.1-291.9), dẫn vào tiếng gốc o03."
+    },
+    {
+      "id": "s063",
+      "ch": "ch06",
+      "at": "o03",
+      "kind": "still",
+      "src": "I44",
+      "year": 1965,
+      "why": "O-TON o03 (Houston báo kỷ lục, người nói vô danh nên không cần hình người nói): góc nhìn từ trong Gemini 7 (F01 588.6-592.8). Không thẻ khi phụ đề hiện.",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    {
+      "id": "s_ch06_20",
+      "ch": "ch06",
+      "at": "o03+4.2",
+      "kind": "clip",
+      "src": "F01",
+      "year": 1965,
+      "in": 601.12,
+      "_why": "Tiếng gốc Durchsage: vật thể tối trước rìa Trái Đất (F01@601.1). Thay F02@2272.7 (chồng đoạn với s_ch05_26)."
+    },
+    {
+      "id": "s_ch06_21",
+      "ch": "ch06",
+      "at": "ch06_8",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2278.15,
+      "speed": 0.84,
+      "year": 1965,
+      "infocard": {
+        "type": "time",
+        "text": "18. Dezember 1965 · 9:05 Uhr",
+        "at": 0.4,
+        "dur": 3.5
+      },
+      "why": "'Am 18. Dezember um 9:05 landet auch Gemini 7 im Atlantik': khoang Gemini 7 trong vòng phao cam, vệt nhuộm xanh trên biển (F02 2278.15-2282.3, 0.84×). Thẻ mốc F60, bắt đầu sau khi phụ đề o03 hết."
+    },
+    {
+      "id": "s_ch06_22",
+      "ch": "ch06",
+      "at": "ch06_8:Nach",
+      "kind": "clip",
+      "src": "F01",
+      "in": 913.0,
+      "year": 1965,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "why": "'Nach 206 Erdumrundungen': phi hành gia Gemini 7 cúi bước khỏi trực thăng RESCUE (F01 913.0-915.6)."
+    },
+    {
+      "id": "s_ch06_23",
+      "ch": "ch06",
+      "at": "ch06_8:Nach#2",
+      "kind": "clip",
+      "src": "F01",
+      "in": 924.0,
+      "year": 1965,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      },
+      "why": "'Nach 330 Stunden und 35 Minuten in dieser engen Kapsel': Borman và Lovell râu ria, bước cạnh nhau, rõ mặt (F01 924.0-929.2). Không thẻ tàu: '330 Stunden' chính là lời đọc."
+    },
+    {
+      "id": "s_ch06_24",
+      "ch": "ch06",
+      "at": "ch06_8:Kein",
+      "kind": "clip",
+      "src": "F01",
+      "in": 936.9,
+      "year": 1965,
+      "why": "'Kein Mensch bleibt länger im All': đoàn đi qua hàng thủy thủ dọc mép boong (F01 936.9-939.4)."
+    },
+    {
+      "id": "s064",
+      "ch": "ch06",
+      "at": "ch06_8:1970",
+      "kind": "illus",
+      "year": 1970,
+      "why": "Đoạn kỷ lục giữ hình bắt tay, không thêm chữ: tổ bay tới nhóm sĩ quan, bắt tay (F01 940.7-943.9, 0.915×). Không hình Sojus 9 (đúng chương, lời chỉ so sánh).",
+      "illus_method": "a",
+      "illus_reason": "Pha 2: không có tư liệu Sojus 9; đồ họa mốc kỷ lục 1965 → 1970.",
+      "illus": {
+        "method": "a",
+        "layers": [
+          {
+            "img": "M13",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "h": 1.0
+          }
+        ],
+        "items": [
+          {
+            "tag": "text",
+            "x": 520,
+            "y": 500,
+            "text": "1965 · GEMINI 7",
+            "color": "ice",
+            "size": 46,
+            "font": "mono",
+            "anchor": "middle",
+            "at": 0.2,
+            "dur": 0.4
+          },
+          {
+            "tag": "line",
+            "x1": 760,
+            "y1": 500,
+            "x2": 1140,
+            "y2": 500,
+            "color": "ice",
+            "width": 4,
+            "grow": true,
+            "at": 0.4,
+            "dur": 0.5
+          },
+          {
+            "tag": "text",
+            "x": 1400,
+            "y": 500,
+            "text": "1970 · SOJUS 9",
+            "color": "ice",
+            "size": 46,
+            "font": "mono",
+            "anchor": "middle",
+            "at": 0.6,
+            "dur": 0.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "s_ch06_26",
+      "ch": "ch06",
+      "at": "ch06_8:In#2",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2293.05,
+      "speed": 0.92,
+      "year": 1965,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      },
+      "why": "'In den USA hält der Rekord bis zu den Skylab-Flügen 1973': hai người tươi cười giữa đoàn đón, góc máy khác F01 (F02 2293.05-2299.3, 0.92×), giữ tới hết khoảng nghỉ chương."
+    },
+    {
+      "id": "c07_01",
+      "ch": "ch07",
+      "at": "ch07_1",
+      "kind": "still",
+      "src": "I34",
+      "year": 1968,
+      "_why": "'Drei Jahre später … Frank Borman und Jim Lovell wieder zusammen … Apollo 8.': chân dung Lovell (I21, ảnh 1970, năm cảnh ghi theo ảnh). Gộp c07_02. Thay I20 (I20 giữ ở c02_02 với thẻ Borman).",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.1
+      }
+    },
+    {
+      "id": "c07_03",
+      "ch": "ch07",
+      "at": "ch07_2",
+      "kind": "still",
+      "src": "I32",
+      "year": 1968,
+      "motion": "auto",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.3
+      },
+      "_why": "'Wally Schirra führt im Oktober 1968 Apollo 7 … Er bleibt der einzige Astronaut, der mit' (~9,4 s): tổ bay chính Apollo 7 năm 1968, Schirra giữa khung, đúng người đúng năm (F63). Anchor giữ mặt Schirra."
+    },
+    {
+      "id": "s040",
+      "ch": "ch07",
+      "at": "ch07_2:Mercury-0.2",
+      "kind": "clip",
+      "src": "F01",
+      "year": 1965,
+      "_why": "'… setzt durch, dass auf der Rampe wieder ein bestimmter Mann die Luke schließt.': đội cửa khoang đỡ phi hành gia (F01@215.5). Thay I22.",
+      "in": 215.55,
+      "stand_in": "Kỹ thuật viên đỡ phi hành gia ở cửa khoang, chuyến Gemini khác năm 1965 (F01@215.5); lời nói Schirra đòi Wendt đóng nắp trên bệ Apollo, không khẳng định hình là Apollo."
+    },
+    {
+      "id": "s066",
+      "ch": "ch07",
+      "at": "ch07_2:Wendt-0.8",
+      "kind": "still",
+      "src": "I45",
+      "year": 1965,
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.25
+      },
+      "_why": "Tên 'Guenter Wendt aus Berlin' rơi vào chân dung Wendt (~2,4 s, F63, F65). Không thẻ nhân vật lặp (đã đặt ở ch01)."
+    },
+    {
+      "id": "c07_06",
+      "ch": "ch07",
+      "at": "ch07_3",
+      "kind": "still",
+      "src": "I18",
+      "year": 1966,
+      "motion": "auto",
+      "anchor": {
+        "x": 0.47,
+        "y": 0.26
+      },
+      "infocard": {
+        "type": "craft",
+        "text": "Apollo 10 · zweiter bemannter Flug zum Mond",
+        "at": 1.0,
+        "dur": 3.5
+      },
+      "_why": "'Tom Stafford führt 1969 Apollo 10' (~6,8 s): chân dung Stafford (F64); lời không khẳng định năm của ảnh. Thẻ tàu mang tin mới không có trong lời (F64: chuyến có người lái thứ hai bay quanh Mặt Trăng), 7 chữ, ở giây ~32 của chương (> 3,2 s), gọn trong cảnh; cảnh không có caption. Người chạy máy: ý đồ hình ghi 'không thẻ ngoài thanh thời gian'; thẻ này theo brief điều phối, bỏ được mà không ảnh hưởng cảnh."
+    },
+    {
+      "id": "c07_07",
+      "ch": "ch07",
+      "at": "ch07_4",
+      "kind": "still",
+      "src": "I01",
+      "year": 1965,
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "_why": "Hồi về bệ 19 sáng 12/12 (ý đồ hình): 'Am Anfang des ersten Treffens im All steht also ein Moment, in dem nichts passiert. Ein Sonntagmorgen auf Rampe 19.' (~7,8 s), toàn cảnh tháp + khói sau tắt máy, đẩy chậm, không chữ. Sửa gộp: gộp c07_08 (cùng I01).",
+      "reuse_ok": "I01 khép tập: „Ein Sonntagmorgen auf Rampe 19. Eine Uhr, die läuft. Eine Rakete, die steht.“ gọi lại đúng ảnh mở tập (callback có chủ ý). Gộp c07_08. Lần lặp 3/3."
+    },
+    {
+      "id": "s041",
+      "ch": "ch07",
+      "at": "ch07_4:Und-0.2",
+      "kind": "clip",
+      "src": "F02",
+      "year": 1965,
+      "_why": "'Und ein Kommandant, der seinem Gefühl mehr traut als der Uhr.': Schirra dẫn tổ bay ra cửa, bước xuống cầu thang (F02@2058.0). Thay I07 (I07 giữ ở s_ch00_03).",
+      "in": 2057.99,
+      "speed": 0.775
+    },
+    {
+      "id": "c07_10",
+      "ch": "ch07",
+      "at": "ch07_5",
+      "kind": "clip",
+      "src": "F02",
+      "year": 1965,
+      "_why": "'Drei Tage später schweben zwei Raumschiffe dreißig Zentimeter voneinander entfernt.': tàu nhìn từ đầu, viền lưỡi liềm (F02@2198.9). Thay F02@2237.3 (A-B-A với s_ch06_15).",
+      "in": 2198.95
+    },
+    {
+      "id": "c07_11",
+      "ch": "ch07",
+      "at": "ch07_5:Jedes-0.2",
+      "kind": "still",
+      "src": "I03",
+      "year": 1965,
+      "motion": "in",
+      "anchor": {
+        "x": 0.48,
+        "y": 0.48
+      },
+      "_why": "Cảnh cuối: Gemini 7 nhìn từ mũi Gemini 6A trên nền Trái Đất, đẩy rất chậm và giữ tới hết 'Und stehen still.' (bảng phủ); ~6,7 s tới hết lời, phần đuôi để người chạy máy nối màn kết (tổng ảnh ≤ 10 s)."
+    }
+  ],
+  "cards": [],
+  "quotes": [],
+  "music": [
+    {
+      "at": "ch00_1",
+      "from": "ch00_1-0.5",
+      "to": "ch00_4:er+0.3",
+      "file": "tension/cinematic-standoff.mp3",
+      "gain_db": -18,
+      "_why": "Căng, dồn tới 'Zieht er?', cắt hẳn trước PAUSE (B.2: tắt nhạc ~1 s trước/đúng câu lật)."
+    },
+    {
+      "at": "ch00_5",
+      "from": "ch00_5",
+      "to": "ch01_1",
+      "file": "mystery/space-ambient-singularity.mp3",
+      "gain_db": -20,
+      "_why": "Sau màn lặng: nền bí ẩn mỏng cho câu hỏi lớn và cú lùi thời gian; phiên ch01 được đổi/kéo dài.",
+      "_note_swap": "Đổi từ mystery/space-ambient-aether.mp3 (đã dùng ≥3 lần trong 5 tập gần nhất) sang bài Bộ 2 (sửa gộp 2026-12-08)."
+    },
+    {
+      "file": "tension/ambient-drifting-memories.mp3",
+      "from": "ch01_1-1.0",
+      "to": "ch02_1",
+      "mute": [
+        [
+          "ch01_3:Fliegersprache-0.3",
+          "ch01_3:Der-0.3"
+        ]
+      ]
+    },
+    {
+      "file": "neutral/bed-icelandic-arpeggios.mp3",
+      "from": "ch02_1",
+      "to": "ch02_5",
+      "gain_db": -23
+    },
+    {
+      "file": "tension/ambient-obon-fog.mp3",
+      "from": "ch02_5",
+      "to": "ch03",
+      "gain_db": -22
+    },
+    {
+      "file": "tension/cinematic-in-battery.mp3",
+      "from": "ch03",
+      "to": "ch03_6$",
+      "mute": [
+        [
+          "ch03_2:Es#2",
+          "ch03_4"
+        ]
+      ],
+      "fade_in": 1.5,
+      "fade_out": 1.0,
+      "why": "Cao trào bệ phóng. Tắt nhạc từ „Es wird still auf Rampe 19“ qua giọng Schirra trên radio (lặng thật). Hết bài cuối ch03_6, khoảng PAUSE 1 s không nhạc trước câu hỏi lật „Was also hätte ein Zug am Ring bedeutet?“."
+    },
+    {
+      "file": "tension/slow-pulse-rapid-unscheduled-disassembly.mp3",
+      "from": "ch03_7",
+      "to": "ch03_14$",
+      "mute": [
+        [
+          "ch03_11-1.0",
+          "ch03_11:Anfang"
+        ]
+      ],
+      "fade_in": 1.0,
+      "fade_out": 0.6,
+      "why": "Đổi bài ở khối Erstens/Zweitens/Drittens; tắt 1 s trước cú lật „Schirra zieht nicht“; hết ở câu cuối để ch04 cắt thẳng.",
+      "_note_swap": "Đổi từ tension/dark-pulse-the-empty-moons-of-jupiter.mp3 (đã dùng ≥3 lần trong 5 tập gần nhất) sang bài Bộ 2 (sửa gộp 2026-12-08)."
+    },
+    {
+      "at": "ch04_1",
+      "from": "ch04_1-0.5",
+      "to": "ch04_6:Gefühl+0.3",
+      "file": "tension/ambient-drifting-memories.mp3",
+      "gain_db": -18,
+      "_why": "Màu điều tra kỹ thuật, đều, không trống: từ dữ liệu lực đẩy qua đêm tháo máy, chiếc nắp, Baltimore, gương soi. Tắt ở cuối 'nach Gefühl' để khoảng PAUSE 1 s là lặng thật trước 'Zwei Fehler also'.",
+      "_note_swap": "Đổi từ mystery/space-ambient-event-horizon.mp3 (đã dùng ≥3 lần trong 5 tập gần nhất) sang bài Bộ 2 (sửa gộp 2026-12-08)."
+    },
+    {
+      "at": "ch04_7",
+      "from": "ch04_7",
+      "to": "ch05_1",
+      "file": "tension/ambient-obon-fog.mp3",
+      "gain_db": -20,
+      "mute": [
+        [
+          "ch04_9:Ganz-1.0",
+          "ch04_9:Die"
+        ]
+      ],
+      "_why": "Bài mới sau khoảng lặng (cú rẽ: hai lỗi, Stafford, gỡ huyền thoại, sửa chữa). Câm từ ~1 s trước 'Ganz so einfach ist es nicht' tới hết câu (B.2: tắt nhạc trước câu lật). Kéo sang ch05; phiên ch05 đổi/cắt.",
+      "_note_swap": "Đổi từ mystery/space-ambient-aether.mp3 (đã dùng ≥3 lần trong 5 tập gần nhất) sang bài Bộ 2 (sửa gộp 2026-12-08)."
+    },
+    {
+      "file": "tension/cinematic-risen.mp3",
+      "at": "ch05_1",
+      "from": "ch05_1-0.5",
+      "to": "ch05_4",
+      "gain_db": -20,
+      "_why": "Phóng thành công → rượt đuổi → tiếp cận: nhịp đi lên."
+    },
+    {
+      "file": "hopeful/ambient-spaghettification.mp3",
+      "at": "ch05_4",
+      "from": "ch05_4",
+      "to": "ch05_13",
+      "gain_db": -21,
+      "mute": [
+        [
+          "ch05_9:Zeitweise-1.0",
+          "ch05_10"
+        ]
+      ],
+      "_why": "Hội ngộ, hùng tráng nhưng tiết chế; tắt 1 s trước khoảnh khắc 30 cm và giữ lặng hết ch05_9 (B.2). o02 có mute_music: true trong oton.yaml.",
+      "_note_swap": "Đổi từ hopeful/restrained-beyond.mp3 (đã dùng ≥3 lần trong 5 tập gần nhất) sang bài Bộ 2 (sửa gộp 2026-12-08)."
+    },
+    {
+      "file": "mystery/space-ambient-singularity.mp3",
+      "at": "ch05_13",
+      "from": "ch05_13",
+      "to": "ch06",
+      "gain_db": -21,
+      "_why": "Móc 'unbekanntes Flugobjekt' sang ch06; khác bài bí ẩn đã dùng ở ch00 (aether).",
+      "_note_swap": "Đổi từ mystery/space-ambient-event-horizon.mp3 (đã dùng ≥3 lần trong 5 tập gần nhất) sang bài Bộ 2 (sửa gộp 2026-12-08)."
+    },
+    {
+      "file": "calm/reflective-red-shift.mp3",
+      "from": "ch06_1-0.5",
+      "to": "ch06_5",
+      "gain_db": -22,
+      "_why": "Giọng nhẹ, ấm cho chuyện „Jingle Bells“; nền mỏng dưới lời trích và hai khối minh họa.",
+      "_note_swap": "Đổi từ calm/reflective-natural-light.mp3 (đã dùng ≥3 lần trong 5 tập gần nhất) sang bài Bộ 2 (sửa gộp 2026-12-08)."
+    },
+    {
+      "file": "hopeful/ambient-spaghettification.mp3",
+      "from": "ch06_5",
+      "to": "ch07",
+      "gain_db": -22,
+      "mute": [
+        [
+          "o03-0.3",
+          "ch06_8-0.2"
+        ]
+      ],
+      "_why": "Đổi bài ở cú rẽ hạ cánh 6A → kỷ lục Gemini 7: hy vọng, kiềm chế; tắt trong tiếng gốc o03 (oton mute_music).",
+      "_note_swap": "Đổi từ hopeful/restrained-beyond.mp3 (đã dùng ≥3 lần trong 5 tập gần nhất) sang bài Bộ 2 (sửa gộp 2026-12-08)."
+    },
+    {
+      "file": "tension/cinematic-risen.mp3",
+      "from": "ch07_1-1.0",
+      "to": "ch07_4$",
+      "gain_db": -21,
+      "fade_in": 1.5,
+      "fade_out": 1.2,
+      "_why": "Đoạn kết: di sản Apollo 7/8/10, ấm và hùng tráng nhẹ, hạ dần qua câu 'Kommandant'; hết ở cuối ch07_4 để [PAUSE 1.2s] lặng hẳn (ý đồ hình).",
+      "_note_swap": "Đổi từ hopeful/restrained-beyond.mp3 (đã dùng ≥3 lần trong 5 tập gần nhất) sang bài Bộ 2 (sửa gộp 2026-12-08)."
+    },
+    {
+      "file": "calm/reflective-red-shift.mp3",
+      "from": "ch07_5",
+      "to": "ch07_5:still$+2.0",
+      "gain_db": -22,
+      "fade_in": 1.0,
+      "fade_out": 2.0,
+      "_why": "Sau màn lặng: nền lắng cho hai tàu trôi cạnh nhau, tắt dần sau 'Und stehen still', không âm sắc mạnh ở cuối.",
+      "_note_swap": "Đổi từ calm/reflective-pulsar.mp3 (đã dùng ≥3 lần trong 5 tập gần nhất) sang bài Bộ 2 (sửa gộp 2026-12-08)."
+    }
+  ],
+  "sfx": [
+    {
+      "at": "ch00_1:Zündung",
+      "name": "subhit",
+      "gain_db": -10,
+      "vol": 0.45,
+      "_why": "Đánh lửa, trên cận mặt phi hành gia."
+    },
+    {
+      "at": "ch00_2",
+      "name": "whoosh",
+      "gain_db": -14,
+      "vol": 0.3,
+      "_why": "Vào sa bàn, nhỏ (Gemini chê whoosh to là màu trailer)."
+    },
+    {
+      "at": "ch00_3:heraus",
+      "name": "clunk",
+      "gain_db": -12,
+      "vol": 0.35,
+      "_why": "Phích cắm rơi khỏi đuôi, khớp mũi tên đỏ."
+    },
+    {
+      "name": "whoosh",
+      "at": "ch01_1",
+      "vol": 0.3
+    },
+    {
+      "name": "clunk",
+      "at": "ch01_1:verschließt+0.4",
+      "vol": 0.35
+    },
+    {
+      "name": "subhit",
+      "at": "ch01_2:zerbrochen",
+      "vol": 0.45
+    },
+    {
+      "name": "clunk",
+      "at": "ch01_3:abgebrochen",
+      "vol": 0.3
+    },
+    {
+      "name": "whoosh",
+      "at": "ch01_5",
+      "vol": 0.25
+    },
+    {
+      "name": "whoosh",
+      "at": "ch02_5-0.2",
+      "vol": 0.35
+    },
+    {
+      "name": "subhit",
+      "at": "ch02_6:Neun",
+      "vol": 0.4
+    },
+    {
+      "name": "clunk",
+      "at": "ch02_7:Luken",
+      "vol": 0.45
+    },
+    {
+      "name": "subhit",
+      "at": "ch02_7:Noch",
+      "vol": 0.45
+    },
+    {
+      "name": "subhit",
+      "at": "ch03_1:zünden",
+      "vol": 0.45
+    },
+    {
+      "name": "clunk",
+      "at": "ch03_1:Stecker",
+      "vol": 0.35
+    },
+    {
+      "name": "subhit",
+      "at": "ch03_2:schaltet",
+      "vol": 0.4
+    },
+    {
+      "name": "whoosh",
+      "at": "ch03_4-0.3",
+      "vol": 0.25
+    },
+    {
+      "name": "clunk",
+      "at": "ch03_7:Zug",
+      "vol": 0.3
+    },
+    {
+      "name": "whoosh",
+      "at": "ch03_9-0.3",
+      "vol": 0.25
+    },
+    {
+      "name": "subhit",
+      "at": "ch03_11",
+      "vol": 0.4
+    },
+    {
+      "name": "clunk",
+      "at": "ch03_12:öffnet",
+      "vol": 0.3
+    },
+    {
+      "at": "ch04_1:Doch",
+      "name": "subhit",
+      "gain_db": -12,
+      "vol": 0.35,
+      "_why": "Lực đẩy một động cơ tụt, trầm nhỏ."
+    },
+    {
+      "at": "ch04_2",
+      "name": "whoosh",
+      "gain_db": -14,
+      "vol": 0.25,
+      "_why": "Vào sa bàn xưởng đêm, nhỏ."
+    },
+    {
+      "at": "ch04_3:gefunden",
+      "name": "subhit",
+      "gain_db": -12,
+      "vol": 0.35,
+      "_why": "'Er hat es gefunden': điểm nhấn phát hiện."
+    },
+    {
+      "at": "ch04_4:Die#5+0.3",
+      "name": "clunk",
+      "gain_db": -12,
+      "vol": 0.3,
+      "_why": "Nắp nhựa hiện ở cổng oxy hóa, khớp vòng đỏ."
+    },
+    {
+      "at": "ch04_5:Spur",
+      "name": "whoosh",
+      "gain_db": -14,
+      "vol": 0.25,
+      "_why": "Đường dấu vết chạy về Baltimore."
+    },
+    {
+      "at": "ch04_7:Stecker",
+      "name": "clunk",
+      "gain_db": -13,
+      "vol": 0.28,
+      "_why": "Lỗi 1: phích cắm."
+    },
+    {
+      "at": "ch04_7:Kappe",
+      "name": "clunk",
+      "gain_db": -13,
+      "vol": 0.28,
+      "_why": "Lỗi 2: nắp, cặp với tiếng trên."
+    },
+    {
+      "at": "ch04_9:Sekunde",
+      "name": "subhit",
+      "gain_db": -13,
+      "vol": 0.3,
+      "_why": "Chấm đỏ tắt máy giả định do nắp."
+    },
+    {
+      "name": "subhit",
+      "at": "ch05_1:hebt",
+      "vol": 0.4,
+      "_why": "Titan II rời bệ."
+    },
+    {
+      "name": "whoosh",
+      "at": "ch05_2",
+      "vol": 0.25,
+      "_why": "Vào minh họa quỹ đạo 1, nhỏ."
+    },
+    {
+      "name": "whoosh",
+      "at": "ch05_6",
+      "vol": 0.25,
+      "_why": "Vào minh họa 2."
+    },
+    {
+      "name": "quindar_in",
+      "at": "o02-0.3",
+      "vol": 0.4,
+      "_why": "Mở kênh trước lời Lovell."
+    },
+    {
+      "name": "quindar_out",
+      "at": "o02$+0.05",
+      "vol": 0.4,
+      "_why": "Đóng kênh sau lời Lovell."
+    },
+    {
+      "name": "subhit",
+      "at": "ch05_9:Zeitweise",
+      "vol": 0.3,
+      "_why": "Khoảnh khắc 30 cm, nhạc đang tắt; trầm nhẹ."
+    },
+    {
+      "name": "whoosh",
+      "at": "ch06_2:Musik",
+      "vol": 0.25,
+      "_why": "Vào sa bàn kèn và chuông, nhỏ."
+    },
+    {
+      "name": "whoosh",
+      "at": "ch06_3:Ein",
+      "vol": 0.22,
+      "_why": "Vào bản đồ Trossingen."
+    },
+    {
+      "name": "clunk",
+      "at": "ch06_5:Kran+0.3",
+      "vol": 0.3,
+      "_why": "Móc cẩu trên khoang."
+    },
+    {
+      "name": "quindar_in",
+      "at": "o03-0.3",
+      "vol": 0.25,
+      "_why": "Mở kênh CAPCOM trước lời báo kỷ lục."
+    },
+    {
+      "name": "quindar_out",
+      "at": "o03+8.15",
+      "vol": 0.25,
+      "_why": "Đóng kênh sau lời báo."
+    },
+    {
+      "name": "whoosh",
+      "at": "ch07_1-0.3",
+      "vol": 0.25,
+      "_why": "Vào chương kết, nhảy thời gian 1968."
+    },
+    {
+      "name": "subhit",
+      "at": "ch07_1:Apollo",
+      "vol": 0.35,
+      "_why": "'Apollo 8.' chốt câu nối Gemini 7 → Mặt Trăng."
+    },
+    {
+      "name": "whoosh",
+      "at": "ch07_5-0.2",
+      "vol": 0.2,
+      "_why": "Sau màn lặng, vào quỹ đạo; nhỏ, không màu trailer."
+    }
+  ],
+  "bed": []
+}

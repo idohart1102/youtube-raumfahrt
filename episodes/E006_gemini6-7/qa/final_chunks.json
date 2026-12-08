@@ -1,0 +1,1157 @@
+{
+ "fps": 30,
+ "final_sha": "1836246b8e468c95",
+ "ts": "2026-12-09T01:13:04",
+ "core_ver": "579403433063",
+ "audio_sha": "70398dc995283f4b",
+ "chunks": [
+  {
+   "id": "s_ch00_01",
+   "ch": "ch00",
+   "from": 0,
+   "to": 211,
+   "name": "s_ch00_01__final_51711231dfa3.mp4"
+  },
+  {
+   "id": "s_ch00_02",
+   "ch": "ch00",
+   "from": 212,
+   "to": 349,
+   "name": "s_ch00_02__final_3a63c3523e04.mp4"
+  },
+  {
+   "id": "s053",
+   "ch": "ch00",
+   "from": 350,
+   "to": 491,
+   "name": "s053__final_21cac2c3f4fd.mp4"
+  },
+  {
+   "id": "s_ch00_04",
+   "ch": "ch00",
+   "from": 492,
+   "to": 597,
+   "name": "s_ch00_04__final_c3556ce979ff.mp4"
+  },
+  {
+   "id": "s_ch00_05",
+   "ch": "ch00",
+   "from": 598,
+   "to": 833,
+   "name": "s_ch00_05__final_ba1484c75211.mp4"
+  },
+  {
+   "id": "s_ch00_06",
+   "ch": "ch00",
+   "from": 834,
+   "to": 925,
+   "name": "s_ch00_06__final_087e0dc032e0.mp4"
+  },
+  {
+   "id": "s_ch00_06b",
+   "ch": "ch00",
+   "from": 926,
+   "to": 1009,
+   "name": "s_ch00_06b__final_4422d3c3efba.mp4"
+  },
+  {
+   "id": "s046",
+   "ch": "ch00",
+   "from": 1010,
+   "to": 1182,
+   "name": "s046__final_6dfc1a9cd739.mp4"
+  },
+  {
+   "id": "s_ch00_13",
+   "ch": "ch00",
+   "from": 1183,
+   "to": 1280,
+   "name": "s_ch00_13__final_0a9d7240b7ea.mp4"
+  },
+  {
+   "id": "s093",
+   "ch": "ch00",
+   "from": 1281,
+   "to": 1372,
+   "name": "s093__final_ffb9a19b2632.mp4"
+  },
+  {
+   "id": "s_ch00_03",
+   "ch": "ch00",
+   "from": 1373,
+   "to": 1644,
+   "name": "s_ch00_03__final_38eb16176325.mp4"
+  },
+  {
+   "id": "s_ch00_14",
+   "ch": "ch00",
+   "from": 1645,
+   "to": 1768,
+   "name": "s_ch00_14__final_6ecbf14c018c.mp4"
+  },
+  {
+   "id": "s065",
+   "ch": "ch00",
+   "from": 1769,
+   "to": 1852,
+   "name": "s065__final_078457afbf54.mp4"
+  },
+  {
+   "id": "s049",
+   "ch": "ch00",
+   "from": 1853,
+   "to": 2192,
+   "name": "s049__final_90664cc43af2.mp4"
+  },
+  {
+   "id": "s_ch01_01",
+   "ch": "ch01",
+   "from": 2193,
+   "to": 2476,
+   "name": "s_ch01_01__final_e10e60f825a9.mp4"
+  },
+  {
+   "id": "s_ch01_02",
+   "ch": "ch01",
+   "from": 2477,
+   "to": 2659,
+   "name": "s_ch01_02__final_ce73279a1f40.mp4"
+  },
+  {
+   "id": "c07_05",
+   "ch": "ch01",
+   "from": 2660,
+   "to": 2943,
+   "name": "c07_05__final_8f17e6577ba8.mp4"
+  },
+  {
+   "id": "s_ch01_04",
+   "ch": "ch01",
+   "from": 2944,
+   "to": 3109,
+   "name": "s_ch01_04__final_c91134f47f25.mp4"
+  },
+  {
+   "id": "s_ch01_05",
+   "ch": "ch01",
+   "from": 3110,
+   "to": 3408,
+   "name": "s_ch01_05__final_09443d7145cc.mp4"
+  },
+  {
+   "id": "s002",
+   "ch": "ch01",
+   "from": 3409,
+   "to": 3669,
+   "name": "s002__final_a92e3fd51e74.mp4"
+  },
+  {
+   "id": "s_ch01_08",
+   "ch": "ch01",
+   "from": 3670,
+   "to": 3923,
+   "name": "s_ch01_08__final_6947f2423548.mp4"
+  },
+  {
+   "id": "s_ch01_08b",
+   "ch": "ch01",
+   "from": 3924,
+   "to": 4142,
+   "name": "s_ch01_08b__final_c07214c48bf9.mp4"
+  },
+  {
+   "id": "s051",
+   "ch": "ch01",
+   "from": 4143,
+   "to": 4400,
+   "name": "s051__final_317033545f5b.mp4"
+  },
+  {
+   "id": "s003",
+   "ch": "ch01",
+   "from": 4401,
+   "to": 4559,
+   "name": "s003__final_ffd1d9b15f8a.mp4"
+  },
+  {
+   "id": "s_ch01_11",
+   "ch": "ch01",
+   "from": 4560,
+   "to": 4710,
+   "name": "s_ch01_11__final_bf199e69ce9b.mp4"
+  },
+  {
+   "id": "s004",
+   "ch": "ch01",
+   "from": 4711,
+   "to": 4829,
+   "name": "s004__final_5f034d9cabdf.mp4"
+  },
+  {
+   "id": "s_ch01_13",
+   "ch": "ch01",
+   "from": 4830,
+   "to": 5342,
+   "name": "s_ch01_13__final_23c4c07d8998.mp4"
+  },
+  {
+   "id": "s_ch01_14",
+   "ch": "ch01",
+   "from": 5343,
+   "to": 5473,
+   "name": "s_ch01_14__final_ceefc6c8bf18.mp4"
+  },
+  {
+   "id": "s005",
+   "ch": "ch01",
+   "from": 5474,
+   "to": 5673,
+   "name": "s005__final_71bc826e4c16.mp4"
+  },
+  {
+   "id": "c02_01",
+   "ch": "ch02",
+   "from": 5674,
+   "to": 5831,
+   "name": "c02_01__final_2f481a48eaef.mp4"
+  },
+  {
+   "id": "c02_02",
+   "ch": "ch02",
+   "from": 5832,
+   "to": 5939,
+   "name": "c02_02__final_92eaca45caa2.mp4"
+  },
+  {
+   "id": "c02_03",
+   "ch": "ch02",
+   "from": 5940,
+   "to": 6073,
+   "name": "c02_03__final_c7b11d408bae.mp4"
+  },
+  {
+   "id": "s006",
+   "ch": "ch02",
+   "from": 6074,
+   "to": 6211,
+   "name": "s006__final_8493c03edf2c.mp4"
+  },
+  {
+   "id": "c02_05",
+   "ch": "ch02",
+   "from": 6212,
+   "to": 6391,
+   "name": "c02_05__final_d855d967fcb8.mp4"
+  },
+  {
+   "id": "c02_06",
+   "ch": "ch02",
+   "from": 6392,
+   "to": 6475,
+   "name": "c02_06__final_30db1c87be4c.mp4"
+  },
+  {
+   "id": "c02_07",
+   "ch": "ch02",
+   "from": 6476,
+   "to": 6648,
+   "name": "c02_07__final_fd35c8565afa.mp4"
+  },
+  {
+   "id": "c02_08",
+   "ch": "ch02",
+   "from": 6649,
+   "to": 6712,
+   "name": "c02_08__final_28a78e738d08.mp4"
+  },
+  {
+   "id": "c02_09",
+   "ch": "ch02",
+   "from": 6713,
+   "to": 6774,
+   "name": "c02_09__final_edb191971393.mp4"
+  },
+  {
+   "id": "s007",
+   "ch": "ch02",
+   "from": 6775,
+   "to": 6944,
+   "name": "s007__final_0a4478937148.mp4"
+  },
+  {
+   "id": "s008",
+   "ch": "ch02",
+   "from": 6945,
+   "to": 7082,
+   "name": "s008__final_02d79c5109f9.mp4"
+  },
+  {
+   "id": "c02_12",
+   "ch": "ch02",
+   "from": 7083,
+   "to": 7221,
+   "name": "c02_12__final_b1bb000c6ce1.mp4"
+  },
+  {
+   "id": "c02_13",
+   "ch": "ch02",
+   "from": 7222,
+   "to": 7378,
+   "name": "c02_13__final_54a2c91e8e7d.mp4"
+  },
+  {
+   "id": "c02_14",
+   "ch": "ch02",
+   "from": 7379,
+   "to": 7537,
+   "name": "c02_14__final_7ebdea2cc74b.mp4"
+  },
+  {
+   "id": "s009",
+   "ch": "ch02",
+   "from": 7538,
+   "to": 7664,
+   "name": "s009__final_33ce296b8932.mp4"
+  },
+  {
+   "id": "c02_16",
+   "ch": "ch02",
+   "from": 7665,
+   "to": 7813,
+   "name": "c02_16__final_f819ce62cccb.mp4"
+  },
+  {
+   "id": "c02_17",
+   "ch": "ch02",
+   "from": 7814,
+   "to": 7892,
+   "name": "c02_17__final_09bc3d7b8c10.mp4"
+  },
+  {
+   "id": "c02_18",
+   "ch": "ch02",
+   "from": 7893,
+   "to": 8000,
+   "name": "c02_18__final_9fce88b87a99.mp4"
+  },
+  {
+   "id": "c02_19",
+   "ch": "ch02",
+   "from": 8001,
+   "to": 8115,
+   "name": "c02_19__final_d6598d3f1c56.mp4"
+  },
+  {
+   "id": "c02_20",
+   "ch": "ch02",
+   "from": 8116,
+   "to": 8292,
+   "name": "c02_20__final_aed70621530f.mp4"
+  },
+  {
+   "id": "s010",
+   "ch": "ch02",
+   "from": 8293,
+   "to": 8555,
+   "name": "s010__final_e06a4d182f96.mp4"
+  },
+  {
+   "id": "s076",
+   "ch": "ch02",
+   "from": 8556,
+   "to": 8736,
+   "name": "s076__final_e296697ac65c.mp4"
+  },
+  {
+   "id": "s012",
+   "ch": "ch02",
+   "from": 8737,
+   "to": 8886,
+   "name": "s012__final_eea4288549f2.mp4"
+  },
+  {
+   "id": "s012b",
+   "ch": "ch02",
+   "from": 8887,
+   "to": 9090,
+   "name": "s012b__final_5ffdfea5a9fa.mp4"
+  },
+  {
+   "id": "s094",
+   "ch": "ch03",
+   "from": 9091,
+   "to": 9494,
+   "name": "s094__final_10020454a028.mp4"
+  },
+  {
+   "id": "s088",
+   "ch": "ch03",
+   "from": 9495,
+   "to": 9626,
+   "name": "s088__final_60aa2caa11a3.mp4"
+  },
+  {
+   "id": "s_ch03_04",
+   "ch": "ch03",
+   "from": 9627,
+   "to": 9987,
+   "name": "s_ch03_04__final_b5654fccd516.mp4"
+  },
+  {
+   "id": "s_ch03_06",
+   "ch": "ch03",
+   "from": 9988,
+   "to": 10173,
+   "name": "s_ch03_06__final_113c893b49a5.mp4"
+  },
+  {
+   "id": "s_ch03_07a",
+   "ch": "ch03",
+   "from": 10174,
+   "to": 10251,
+   "name": "s_ch03_07a__final_b4ff5fbcdf5b.mp4"
+  },
+  {
+   "id": "s083",
+   "ch": "ch03",
+   "from": 10252,
+   "to": 10655,
+   "name": "s083__final_692331f0eb7c.mp4"
+  },
+  {
+   "id": "s_ch03_08",
+   "ch": "ch03",
+   "from": 10656,
+   "to": 10949,
+   "name": "s_ch03_08__final_212c99aa0cd2.mp4"
+  },
+  {
+   "id": "s014",
+   "ch": "ch03",
+   "from": 10950,
+   "to": 11220,
+   "name": "s014__final_68f2e6867283.mp4"
+  },
+  {
+   "id": "s015",
+   "ch": "ch03",
+   "from": 11221,
+   "to": 11364,
+   "name": "s015__final_139c80973f8b.mp4"
+  },
+  {
+   "id": "s016",
+   "ch": "ch03",
+   "from": 11365,
+   "to": 11598,
+   "name": "s016__final_e0f86b42d1f6.mp4"
+  },
+  {
+   "id": "s089",
+   "ch": "ch03",
+   "from": 11599,
+   "to": 11657,
+   "name": "s089__final_82509c762f72.mp4"
+  },
+  {
+   "id": "s018",
+   "ch": "ch03",
+   "from": 11658,
+   "to": 12099,
+   "name": "s018__final_c53a4f7eac0c.mp4"
+  },
+  {
+   "id": "s019",
+   "ch": "ch03",
+   "from": 12100,
+   "to": 12473,
+   "name": "s019__final_038c47c65661.mp4"
+  },
+  {
+   "id": "s073",
+   "ch": "ch03",
+   "from": 12474,
+   "to": 13113,
+   "name": "s073__final_993ecdc64212.mp4"
+  },
+  {
+   "id": "s_ch03_17",
+   "ch": "ch03",
+   "from": 13114,
+   "to": 13353,
+   "name": "s_ch03_17__final_e769d747f91b.mp4"
+  },
+  {
+   "id": "s021",
+   "ch": "ch03",
+   "from": 13354,
+   "to": 13546,
+   "name": "s021__final_dab99c804634.mp4"
+  },
+  {
+   "id": "s_ch03_19",
+   "ch": "ch03",
+   "from": 13547,
+   "to": 13729,
+   "name": "s_ch03_19__final_9059d2d680f2.mp4"
+  },
+  {
+   "id": "s022",
+   "ch": "ch03",
+   "from": 13730,
+   "to": 14000,
+   "name": "s022__final_b05a242bc3e7.mp4"
+  },
+  {
+   "id": "s023",
+   "ch": "ch03",
+   "from": 14001,
+   "to": 14189,
+   "name": "s023__final_864ff182b0f9.mp4"
+  },
+  {
+   "id": "s024",
+   "ch": "ch03",
+   "from": 14190,
+   "to": 14345,
+   "name": "s024__final_410462db19e7.mp4"
+  },
+  {
+   "id": "s025",
+   "ch": "ch03",
+   "from": 14346,
+   "to": 14664,
+   "name": "s025__final_68f5798981eb.mp4"
+  },
+  {
+   "id": "s090",
+   "ch": "ch03",
+   "from": 14665,
+   "to": 14746,
+   "name": "s090__final_f2716a3d3125.mp4"
+  },
+  {
+   "id": "s055",
+   "ch": "ch03",
+   "from": 14747,
+   "to": 14970,
+   "name": "s055__final_d0e29efc9cd6.mp4"
+  },
+  {
+   "id": "s_ch03_26",
+   "ch": "ch03",
+   "from": 14971,
+   "to": 15215,
+   "name": "s_ch03_26__final_f90e1d009c14.mp4"
+  },
+  {
+   "id": "s028",
+   "ch": "ch03",
+   "from": 15216,
+   "to": 15443,
+   "name": "s028__final_28aedf5f07c7.mp4"
+  },
+  {
+   "id": "s_ch04_01",
+   "ch": "ch04",
+   "from": 15444,
+   "to": 15645,
+   "name": "s_ch04_01__final_50538df0e7fa.mp4"
+  },
+  {
+   "id": "s_ch04_02",
+   "ch": "ch04",
+   "from": 15646,
+   "to": 15861,
+   "name": "s_ch04_02__final_90305c59cb58.mp4"
+  },
+  {
+   "id": "s_ch04_03",
+   "ch": "ch04",
+   "from": 15862,
+   "to": 15984,
+   "name": "s_ch04_03__final_c08901f3ae53.mp4"
+  },
+  {
+   "id": "s075",
+   "ch": "ch04",
+   "from": 15985,
+   "to": 16128,
+   "name": "s075__final_345863487bda.mp4"
+  },
+  {
+   "id": "s_ch04_04",
+   "ch": "ch04",
+   "from": 16129,
+   "to": 16409,
+   "name": "s_ch04_04__final_9816d95e83dc.mp4"
+  },
+  {
+   "id": "s070",
+   "ch": "ch04",
+   "from": 16410,
+   "to": 16639,
+   "name": "s070__final_c24fbedf06d2.mp4"
+  },
+  {
+   "id": "s_ch04_07",
+   "ch": "ch04",
+   "from": 16640,
+   "to": 17015,
+   "name": "s_ch04_07__final_6cfaabe6918e.mp4"
+  },
+  {
+   "id": "s_ch04_08",
+   "ch": "ch04",
+   "from": 17016,
+   "to": 17091,
+   "name": "s_ch04_08__final_9b6f2e0ad624.mp4"
+  },
+  {
+   "id": "s_ch04_09",
+   "ch": "ch04",
+   "from": 17092,
+   "to": 17215,
+   "name": "s_ch04_09__final_ff9f54a9056c.mp4"
+  },
+  {
+   "id": "s_ch04_10",
+   "ch": "ch04",
+   "from": 17216,
+   "to": 17606,
+   "name": "s_ch04_10__final_5f4995d66647.mp4"
+  },
+  {
+   "id": "s_ch04_11",
+   "ch": "ch04",
+   "from": 17607,
+   "to": 17754,
+   "name": "s_ch04_11__final_9e73be9fee34.mp4"
+  },
+  {
+   "id": "s_ch04_12",
+   "ch": "ch04",
+   "from": 17755,
+   "to": 17933,
+   "name": "s_ch04_12__final_591f6fc45c84.mp4"
+  },
+  {
+   "id": "s042",
+   "ch": "ch04",
+   "from": 17934,
+   "to": 18191,
+   "name": "s042__final_1cd52f942df2.mp4"
+  },
+  {
+   "id": "s057",
+   "ch": "ch04",
+   "from": 18192,
+   "to": 18441,
+   "name": "s057__final_ea703ff11358.mp4"
+  },
+  {
+   "id": "s030",
+   "ch": "ch04",
+   "from": 18442,
+   "to": 18606,
+   "name": "s030__final_02a9990d5ba5.mp4"
+  },
+  {
+   "id": "s_ch04_16",
+   "ch": "ch04",
+   "from": 18607,
+   "to": 19169,
+   "name": "s_ch04_16__final_ee08b122838f.mp4"
+  },
+  {
+   "id": "s_ch04_18",
+   "ch": "ch04",
+   "from": 19170,
+   "to": 19506,
+   "name": "s_ch04_18__final_4c200d93d9b4.mp4"
+  },
+  {
+   "id": "s068",
+   "ch": "ch04",
+   "from": 19507,
+   "to": 19862,
+   "name": "s068__final_405f7f704466.mp4"
+  },
+  {
+   "id": "s_ch04_22",
+   "ch": "ch04",
+   "from": 19863,
+   "to": 20022,
+   "name": "s_ch04_22__final_bd0d261d9d78.mp4"
+  },
+  {
+   "id": "s043",
+   "ch": "ch04",
+   "from": 20023,
+   "to": 20207,
+   "name": "s043__final_7a16916bcc67.mp4"
+  },
+  {
+   "id": "s032",
+   "ch": "ch04",
+   "from": 20208,
+   "to": 20405,
+   "name": "s032__final_d570b0e06cd5.mp4"
+  },
+  {
+   "id": "s_ch04_25",
+   "ch": "ch04",
+   "from": 20406,
+   "to": 20612,
+   "name": "s_ch04_25__final_64d4901b3f68.mp4"
+  },
+  {
+   "id": "s_ch05_01",
+   "ch": "ch05",
+   "from": 20613,
+   "to": 20833,
+   "name": "s_ch05_01__final_d68a9d96c27f.mp4"
+  },
+  {
+   "id": "s_ch05_02",
+   "ch": "ch05",
+   "from": 20834,
+   "to": 20887,
+   "name": "s_ch05_02__final_095b64ebb9ce.mp4"
+  },
+  {
+   "id": "s_ch05_03",
+   "ch": "ch05",
+   "from": 20888,
+   "to": 20976,
+   "name": "s_ch05_03__final_844a33c6219e.mp4"
+  },
+  {
+   "id": "s077",
+   "ch": "ch05",
+   "from": 20977,
+   "to": 21096,
+   "name": "s077__final_d4a51d975042.mp4"
+  },
+  {
+   "id": "s084",
+   "ch": "ch05",
+   "from": 21097,
+   "to": 21201,
+   "name": "s084__final_4a2699b2a0e1.mp4"
+  },
+  {
+   "id": "s_ch05_04c",
+   "ch": "ch05",
+   "from": 21202,
+   "to": 21515,
+   "name": "s_ch05_04c__final_258ea3c3a692.mp4"
+  },
+  {
+   "id": "s_ch05_05",
+   "ch": "ch05",
+   "from": 21516,
+   "to": 21729,
+   "name": "s_ch05_05__final_b5acd90f3f0a.mp4"
+  },
+  {
+   "id": "s_ch05_06",
+   "ch": "ch05",
+   "from": 21730,
+   "to": 21847,
+   "name": "s_ch05_06__final_d1f26f7eb48e.mp4"
+  },
+  {
+   "id": "s079",
+   "ch": "ch05",
+   "from": 21848,
+   "to": 22161,
+   "name": "s079__final_f8badf49ae2c.mp4"
+  },
+  {
+   "id": "s_ch05_08",
+   "ch": "ch05",
+   "from": 22162,
+   "to": 22271,
+   "name": "s_ch05_08__final_735c54540a56.mp4"
+  },
+  {
+   "id": "s_ch05_09",
+   "ch": "ch05",
+   "from": 22272,
+   "to": 22493,
+   "name": "s_ch05_09__final_bf9c5729211d.mp4"
+  },
+  {
+   "id": "c02_15",
+   "ch": "ch05",
+   "from": 22494,
+   "to": 22780,
+   "name": "c02_15__final_ba70a939a289.mp4"
+  },
+  {
+   "id": "s_ch05_11",
+   "ch": "ch05",
+   "from": 22781,
+   "to": 22939,
+   "name": "s_ch05_11__final_f051755135a2.mp4"
+  },
+  {
+   "id": "s_ch05_12",
+   "ch": "ch05",
+   "from": 22940,
+   "to": 23115,
+   "name": "s_ch05_12__final_75d9b8683a3b.mp4"
+  },
+  {
+   "id": "s_ch05_13",
+   "ch": "ch05",
+   "from": 23116,
+   "to": 23762,
+   "name": "s_ch05_13__final_a371f0bd0f52.mp4"
+  },
+  {
+   "id": "s_ch05_14",
+   "ch": "ch05",
+   "from": 23763,
+   "to": 23922,
+   "name": "s_ch05_14__final_fe963e485869.mp4"
+  },
+  {
+   "id": "s_ch05_15",
+   "ch": "ch05",
+   "from": 23923,
+   "to": 24034,
+   "name": "s_ch05_15__final_eb58a66f42d4.mp4"
+  },
+  {
+   "id": "s_ch05_16",
+   "ch": "ch05",
+   "from": 24035,
+   "to": 24304,
+   "name": "s_ch05_16__final_cef4baaa9754.mp4"
+  },
+  {
+   "id": "s_ch05_17",
+   "ch": "ch05",
+   "from": 24305,
+   "to": 24450,
+   "name": "s_ch05_17__final_cfbef1281508.mp4"
+  },
+  {
+   "id": "s_ch05_18",
+   "ch": "ch05",
+   "from": 24451,
+   "to": 24527,
+   "name": "s_ch05_18__final_bcf7370ad460.mp4"
+  },
+  {
+   "id": "s_ch05_19",
+   "ch": "ch05",
+   "from": 24528,
+   "to": 24793,
+   "name": "s_ch05_19__final_ffc067819280.mp4"
+  },
+  {
+   "id": "s033",
+   "ch": "ch05",
+   "from": 24794,
+   "to": 24933,
+   "name": "s033__final_0efb7f04ab4d.mp4"
+  },
+  {
+   "id": "s_ch05_21",
+   "ch": "ch05",
+   "from": 24934,
+   "to": 25090,
+   "name": "s_ch05_21__final_6ab56cc29515.mp4"
+  },
+  {
+   "id": "s_ch05_22",
+   "ch": "ch05",
+   "from": 25091,
+   "to": 25439,
+   "name": "s_ch05_22__final_da8dfdfe9ea1.mp4"
+  },
+  {
+   "id": "s_ch05_23",
+   "ch": "ch05",
+   "from": 25440,
+   "to": 25657,
+   "name": "s_ch05_23__final_d219ea3a6248.mp4"
+  },
+  {
+   "id": "s034",
+   "ch": "ch05",
+   "from": 25658,
+   "to": 25937,
+   "name": "s034__final_a9a7d0227565.mp4"
+  },
+  {
+   "id": "s_ch05_26",
+   "ch": "ch05",
+   "from": 25938,
+   "to": 26024,
+   "name": "s_ch05_26__final_c54edf5987df.mp4"
+  },
+  {
+   "id": "s059",
+   "ch": "ch05",
+   "from": 26025,
+   "to": 26291,
+   "name": "s059__final_860219e76bb5.mp4"
+  },
+  {
+   "id": "s_ch05_29",
+   "ch": "ch05",
+   "from": 26292,
+   "to": 26385,
+   "name": "s_ch05_29__final_8c08a0f19f2e.mp4"
+  },
+  {
+   "id": "s060",
+   "ch": "ch05",
+   "from": 26386,
+   "to": 26568,
+   "name": "s060__final_e4a56258403c.mp4"
+  },
+  {
+   "id": "s_ch06_02",
+   "ch": "ch06",
+   "from": 26569,
+   "to": 27065,
+   "name": "s_ch06_02__final_653e49f2c633.mp4"
+  },
+  {
+   "id": "s_ch06_03",
+   "ch": "ch06",
+   "from": 27066,
+   "to": 27208,
+   "name": "s_ch06_03__final_2bc127ff5e8e.mp4"
+  },
+  {
+   "id": "s_ch06_04",
+   "ch": "ch06",
+   "from": 27209,
+   "to": 27653,
+   "name": "s_ch06_04__final_987b523d285c.mp4"
+  },
+  {
+   "id": "s037",
+   "ch": "ch06",
+   "from": 27654,
+   "to": 27777,
+   "name": "s037__final_8f509c295ee7.mp4"
+  },
+  {
+   "id": "s_ch06_06",
+   "ch": "ch06",
+   "from": 27778,
+   "to": 28067,
+   "name": "s_ch06_06__final_ff0b5bc522b1.mp4"
+  },
+  {
+   "id": "s091",
+   "ch": "ch06",
+   "from": 28068,
+   "to": 28344,
+   "name": "s091__final_000b9360ea1f.mp4"
+  },
+  {
+   "id": "s080",
+   "ch": "ch06",
+   "from": 28345,
+   "to": 28580,
+   "name": "s080__final_9ca863bc4b02.mp4"
+  },
+  {
+   "id": "s_ch06_09",
+   "ch": "ch06",
+   "from": 28581,
+   "to": 28685,
+   "name": "s_ch06_09__final_8d09fe0795cc.mp4"
+  },
+  {
+   "id": "s062",
+   "ch": "ch06",
+   "from": 28686,
+   "to": 28829,
+   "name": "s062__final_077712f4f707.mp4"
+  },
+  {
+   "id": "s092",
+   "ch": "ch06",
+   "from": 28830,
+   "to": 29037,
+   "name": "s092__final_13e9b0da96fe.mp4"
+  },
+  {
+   "id": "s085",
+   "ch": "ch06",
+   "from": 29038,
+   "to": 29161,
+   "name": "s085__final_2e5270622699.mp4"
+  },
+  {
+   "id": "s_ch06_13",
+   "ch": "ch06",
+   "from": 29162,
+   "to": 29363,
+   "name": "s_ch06_13__final_bddbc37781ba.mp4"
+  },
+  {
+   "id": "s_ch06_14",
+   "ch": "ch06",
+   "from": 29364,
+   "to": 29570,
+   "name": "s_ch06_14__final_f4204a91e6da.mp4"
+  },
+  {
+   "id": "s_ch06_15",
+   "ch": "ch06",
+   "from": 29571,
+   "to": 29798,
+   "name": "s_ch06_15__final_02b453c2adaf.mp4"
+  },
+  {
+   "id": "s_ch06_16",
+   "ch": "ch06",
+   "from": 29799,
+   "to": 29976,
+   "name": "s_ch06_16__final_c7eae7905810.mp4"
+  },
+  {
+   "id": "s_ch06_17",
+   "ch": "ch06",
+   "from": 29977,
+   "to": 30049,
+   "name": "s_ch06_17__final_526b5fe6fa4a.mp4"
+  },
+  {
+   "id": "s_ch06_18",
+   "ch": "ch06",
+   "from": 30050,
+   "to": 30162,
+   "name": "s_ch06_18__final_fb1a02751011.mp4"
+  },
+  {
+   "id": "s063",
+   "ch": "ch06",
+   "from": 30163,
+   "to": 30288,
+   "name": "s063__final_4fb3db80376c.mp4"
+  },
+  {
+   "id": "s_ch06_20",
+   "ch": "ch06",
+   "from": 30289,
+   "to": 30416,
+   "name": "s_ch06_20__final_1990eb9ee3bd.mp4"
+  },
+  {
+   "id": "s_ch06_21",
+   "ch": "ch06",
+   "from": 30417,
+   "to": 30565,
+   "name": "s_ch06_21__final_1bc3c2712017.mp4"
+  },
+  {
+   "id": "s_ch06_22",
+   "ch": "ch06",
+   "from": 30566,
+   "to": 30645,
+   "name": "s_ch06_22__final_d511d3f361de.mp4"
+  },
+  {
+   "id": "s_ch06_23",
+   "ch": "ch06",
+   "from": 30646,
+   "to": 30800,
+   "name": "s_ch06_23__final_cf3da0e16be4.mp4"
+  },
+  {
+   "id": "s_ch06_24",
+   "ch": "ch06",
+   "from": 30801,
+   "to": 30875,
+   "name": "s_ch06_24__final_ef687e963f09.mp4"
+  },
+  {
+   "id": "s064",
+   "ch": "ch06",
+   "from": 30876,
+   "to": 30981,
+   "name": "s064__final_64fe7f4f98d4.mp4"
+  },
+  {
+   "id": "s_ch06_26",
+   "ch": "ch06",
+   "from": 30982,
+   "to": 31184,
+   "name": "s_ch06_26__final_1dd6cf541da5.mp4"
+  },
+  {
+   "id": "c07_01",
+   "ch": "ch07",
+   "from": 31185,
+   "to": 31541,
+   "name": "c07_01__final_9c111bdfa492.mp4"
+  },
+  {
+   "id": "c07_03",
+   "ch": "ch07",
+   "from": 31542,
+   "to": 31822,
+   "name": "c07_03__final_7a57fb047eaa.mp4"
+  },
+  {
+   "id": "s040",
+   "ch": "ch07",
+   "from": 31823,
+   "to": 32061,
+   "name": "s040__final_5677a98d1f05.mp4"
+  },
+  {
+   "id": "s066",
+   "ch": "ch07",
+   "from": 32062,
+   "to": 32144,
+   "name": "s066__final_e51dd9c39dc1.mp4"
+  },
+  {
+   "id": "c07_06",
+   "ch": "ch07",
+   "from": 32145,
+   "to": 32360,
+   "name": "c07_06__final_ffa948313f90.mp4"
+  },
+  {
+   "id": "c07_07",
+   "ch": "ch07",
+   "from": 32361,
+   "to": 32706,
+   "name": "c07_07__final_bac1bdbfdf81.mp4"
+  },
+  {
+   "id": "s041",
+   "ch": "ch07",
+   "from": 32707,
+   "to": 32873,
+   "name": "s041__final_1dc725041500.mp4"
+  },
+  {
+   "id": "c07_10",
+   "ch": "ch07",
+   "from": 32874,
+   "to": 33018,
+   "name": "c07_10__final_c24532ae026c.mp4"
+  },
+  {
+   "id": "c07_11",
+   "ch": "ch07",
+   "from": 33019,
+   "to": 33805,
+   "name": "c07_11__final_9320ae07932c.mp4"
+  }
+ ]
+}

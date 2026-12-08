@@ -1,0 +1,42 @@
+### Lưu ý kiểm tra thực tế
+- Thư mục tập hiện chưa có `brief.md`, `promise.md` và chưa có file media nào được tải về trong `footage.yaml`.
+- Báo cáo này chỉ tổng hợp các nguồn đã xác minh sự tồn tại qua tra cứu kho lưu trữ công khai (`images.nasa.gov`, `archive.org`, `catalog.archives.gov`, `commons.wikimedia.org`, `science.nasa.gov/3d-resources`). **Chưa xem/nghe trực tiếp được file media**, nên độ dài chính xác, số phút dùng được (ước lượng), tình trạng nhiễu băng/chữ đài TV và việc có nhạc bản quyền hay không **cần kiểm lại trực tiếp bằng `ffprobe` và soi hình sau khi tải về**.
+- **An toàn nội dung (băng tử nạn):** Cả Gemini 6A (Schirra, Stafford) và Gemini 7 (Borman, Lovell) đều hoàn thành sứ mệnh và hạ cánh an toàn (tháng 12/1965), không có tai nạn chết người → **không có băng tử nạn (`death_audio: false`)**.
+
+---
+
+### Bảng kiểm kê tư liệu đề xuất (E006 — Gemini 6A & 7)
+
+| Id đề xuất | Loại | Năm | Giấy phép | Link | Phút dùng được | Ghi chú |
+|---|---|---|---|---|---|---|
+| **F01** | Video (phim tài liệu NASA) | 1966 | Public Domain (NASA, cần đối chiếu trang hồ sơ NARA / metadata khi tải) | `https://archive.org/details/Jeff_Quitney_me` (tìm mục *Gemini VI - Gemini VII Proud Conquest*, 1966) và đối chiếu bản gốc tại `https://catalog.archives.gov/` (RG 255) | ~6–10 phút (ước lượng, chưa xem trực tiếp) | Phim màu NASA chính thức về sứ mệnh kép Gemini VI-A & VII: chuẩn bị, phóng từ LC-19, cuộc gặp trên quỹ đạo, 4 phi hành gia. **Bắt buộc tắt tiếng gốc** (có lời bình + nhạc nền). Chưa kiểm được viền đen 4:3/nhiễu băng. |
+| **F02** | Video (tư liệu NASA gốc) | 1965 | Public Domain (NASA — kiểm mô tả từng file để loại nguồn bên thứ ba) | `https://images.nasa.gov` (API: `https://images-api.nasa.gov/search?q=Gemini+6&media_type=video` và `q=Gemini+7&media_type=video`) | ~4–6 phút (ước lượng từ nhiều clip ngắn, chưa xem trực tiếp) | Kho chính thức ưu tiên số 1 cho cảnh phóng Titan II, tổ bay mặc đồ, phòng điều khiển Houston, phim 16mm quay trên tàu lúc rendezvous và vớt tàu. Cần chạy API kiểm danh sách `nasa_id` cụ thể và tắt tiếng nếu là clip dựng sẵn. |
+| **F03** | Video (phim 16mm gốc NARA RG 255) | 1965 | Public Domain (NARA RG 255 — **bắt buộc đọc mục "Use Restriction"** từng hồ sơ trước khi tải) | `https://catalog.archives.gov/` (tìm RG 255, loạt `255-WS` phim 16mm trên tàu và `255-S` kho cuộn phim Gemini VI / VII) | ~5–8 phút (ước lượng, kho dày nhất cho Gemini) | Nguồn gốc sạch nhất, không bị logo đài TV hay khung "restored by". Ưu tiên tìm cảnh tắt động cơ trên bệ ngày 12/12/1965 (LC-19), phóng ngày 15/12/1965 và phim 16mm quay Gemini 7 ở khoảng cách gần. |
+| **F04** | Video (bản tin thời sự) | 1965 | Public Domain (Universal Newsreel trên archive.org — kiểm `licenseurl` qua `archive.org/metadata/<id>`) | `https://archive.org/` (tìm *The Gemini Saga*, Universal Newsreel, 12/1965 trong bộ sưu tập `universal_newsreels`) | ~1–2 phút (ước lượng, chưa xem trực tiếp) | Ghi lại sự kiện hủy phóng ngày 12/12/1965, quyết định không kéo ghế phóng của Schirra/Stafford và lần phóng thành công sau đó. **Bắt buộc tắt tiếng gốc** (nhạc thời sự có thể dính bản quyền). Thường là phim đen trắng 4:3, cần kiểm nhiễu băng. |
+| **F05** | Video (mô phỏng / huấn luyện NASA) | 1963 | Public Domain (NASA, kiểm metadata khi tải) | `https://archive.org/details/Jeff_Quitney_me` (mục *Project Gemini Rendezvous Docking Simulator 1963*) | ~0,5–1 phút (ước lượng) | Dùng làm tư liệu thật minh họa quá trình huấn luyện rendezvous của chương trình Gemini (lưu ý `year: 1963`, nếu ghép vào đoạn kể năm 1965 thì khai `stand_in` theo Luật cứng 3). Tắt tiếng gốc. |
+| **O01** | Âm thanh (tiếng gốc O-Ton) | 1965 | Public Domain (NASA — kiểm `licenseurl` trước khi dùng) | `https://archive.org/details/Gemini_7_6A_Inflight_Music_Shortwave_Broadcasts_1965_December_06_07_SCOPED` và tìm thêm băng PAO / Air-to-Ground Gemini VI-A trên `catalog.archives.gov` (loạt `255-AVT`, `255-PAO`) | ~0,5–1,5 phút (trích đoạn ngắn làm O-Ton) | Dùng cho câu thoại lịch sử lúc tắt động cơ ("We have a shutdown"), trao đổi lúc gặp nhau trên quỹ đạo và đời sống 14 ngày của Borman & Lovell. **Lưu ý:** bản nhạc phát qua sóng ngắn (inflight music) có thể dính bản quyền âm nhạc thương mại → chỉ lấy phần thoại không-đất/PAO sạch, **không dùng đoạn nhạc**. `death_audio: false`. |
+| **I01** | Ảnh chụp thật (loạt ảnh Rendezvous) | 1965 | Public Domain (NASA JSC) | `https://images.nasa.gov` (các mã `S65-63188`, `S65-63189`, `S65-63192`, `S65-63220` trong loạt `S65-63101`–`S65-63292`) và `https://archive.org/details/GPN-2000-001488` | ~2–3 phút (ảnh thật có chuyển động camera, tính vào sàn tư liệu thật) | Bộ ảnh biểu tượng chụp Gemini 7 từ cửa sổ Gemini 6A ở khoảng cách rất gần trên nền Trái Đất. Độ phân giải cao, rất hợp làm cảnh đinh và nguyên liệu thumbnail. |
+| **I02** | Ảnh chụp thật (tổ bay & "Beat Army") | 1965 | Public Domain (NASA qua Wikimedia Commons — kiểm `extmetadata` qua API) | `https://commons.wikimedia.org/wiki/Category:Gemini_6`, `https://commons.wikimedia.org/wiki/Category:Gemini_7`, `https://commons.wikimedia.org/wiki/Category:Space_rendezvous_of_Gemini_6_and_Gemini_7` (gồm `File:Gemini 6 Beat Army sign.jpg`) | ~1,5–2,5 phút (ảnh thật có chuyển động camera) | Ảnh chân dung 4 phi hành gia (Schirra, Stafford, Borman, Lovell), ảnh bảng "Beat Army" giơ qua cửa sổ, ảnh khoang tàu chật hẹp 14 ngày, ảnh bệ phóng LC-19 và tàu Titan II. |
+| **I03** | Sơ đồ kỹ thuật gốc NASA | 1964–1965 | Public Domain (NASA qua Wikimedia Commons — kiểm `extmetadata` qua API) | `https://commons.wikimedia.org/wiki/File:Use_of_Gemini_ejection_seats.jpg` và `https://commons.wikimedia.org/wiki/File:Gemini_ejection_-_sequence_of_events.jpg` | ~0,5–1 phút | Sơ đồ gốc của NASA về cơ chế ghế phóng Gemini (rất quan trọng để giải thích tại sao kéo tay nắm trên bệ có thể giết cả 2 phi hành gia và phá hủy tàu). |
+| **M01** | Mô hình 3D NASA (hỗ trợ sa bàn) | — | Hướng dẫn hình ảnh NASA (miễn phí, không dùng logo NASA) | `https://science.nasa.gov/3d-resources` và `https://github.com/nasa/NASA-3D-Resources` (có mô hình đồ bay/thành phần Gemini) | Nằm trong phần minh họa (≤ 25%, không tính vào sàn tư liệu thật) | Dùng chụp PNG nền trong cho các cảnh sa bàn cần chiều sâu (đặc biệt: cơ chế nắp nhựa bỏ quên trong đường ống Titan II, 1,2 giây tắt máy, quỹ đạo bắt kịp 30 cm). |
+
+### Nguồn ĐÃ LOẠI (không đưa vào tập)
+- **Bản tin CBS / NBC** (ví dụ clip Walter Cronkite phát lại câu *"We have a shutdown"*): thuộc **Tầng C**, cấm dùng do bản quyền đài truyền hình.
+- **C-SPAN "Reel America"** và các kênh re-upload (Periscope Film, Free Documentary): thuộc **Tầng C**, chỉ dùng tên phim làm manh mối để lấy bản gốc từ NARA/NASA.
+- **Spacecraft Films** hoặc phim thương mại phục chế: thuộc **Tầng C**, rất dễ dính Content ID.
+
+---
+
+### Đánh giá ĐỦ hay THIẾU
+- **Kết luận: ĐỦ (khả thi cao đạt sàn ≥ 75% tư liệu thật cho nhóm độ dài 15–20 phút)**, nhưng **cần tải và kiểm chứng trực tiếp ở bước kế tiếp**.
+- **Lý do:**
+  - Nhóm độ dài `15–20` phút cần khoảng **11,5–15 phút tư liệu thật** (và ≥ 75% trong 6 phút đầu).
+  - Gemini 6A & 7 là sứ mệnh NASA năm 1965 có kho tư liệu Tầng A (Public Domain) rất dày: phim tài liệu NASA *Proud Conquest* (1966), kho video `images.nasa.gov`, kho phim 16mm `NARA RG 255` (`255-WS`, `255-S`), Universal Newsreel 12/1965 và hơn 190 khung ảnh gốc độ phân giải cao (`S65-63101`–`S65-63292`).
+- **Điểm thiếu cần bù bằng sa bàn / minh họa (nằm trong phần ≤ 25%):**
+  1. **Cảnh "nắp nhựa bỏ quên" (dust cap)** bên trong đường ống động cơ Titan II và **phích cắm dây rốn (umbilical plug)** rơi sớm 1,2 giây: gần như không có video quay cận cảnh bên trong động cơ lúc sự cố → cần dựng sa bàn (Remotion + PNG cắt nền/9router theo sổ tay B.5).
+  2. **Cơ chế ghế phóng Gemini trên bệ** (tại sao kéo tay nắm là thảm họa trong khoang oxy nguyên chất): kết hợp sơ đồ gốc `I03` với sa bàn động.
+  3. **Quỹ đạo bắt kịp (orbital mechanics)** để gặp Gemini 7 ở khoảng cách 30 cm: dùng sa bàn quỹ đạo.
+- **Việc cần làm ngay ở bước tải (`tu-lieu`):**
+  1. Gọi API `images-api.nasa.gov` cho từ khóa `"Gemini 6"`, `"Gemini 7"`, `"Gemini VI"`, `"Gemini VII"` để lấy danh sách `nasa_id` video thực tế và tải bản `~orig` / `~large.mp4`.
+  2. Tải *Proud Conquest* và bản tin Universal Newsreel *The Gemini Saga*, chạy `ffprobe` + soi hình để kiểm tra độ dài thực, viền đen, logo đài và tắt toàn bộ tiếng nền dựng sẵn.
+  3. Tìm đúng bản ghi âm PAO/Air-to-Ground gốc từ NARA (`255-PAO` / `255-AVT`) cho đoạn hủy phóng ngày 12/12/1965 (tránh lấy từ bản phát sóng CBS/NBC).

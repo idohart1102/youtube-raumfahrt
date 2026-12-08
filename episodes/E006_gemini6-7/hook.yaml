@@ -1,0 +1,17 @@
+# Ứng viên hình mở: cảnh mở là hình ấn tượng nhất, có tính hook nhất; chuyển cảnh đầu trong giây 5-8 (Sếp chốt 2026-12-06). Opus lập ở bước kịch bản (B3), 8-12 ứng viên:
+# cảnh danh mục có điểm "dep" cao, ảnh tĩnh, hoặc khung minh họa. GPT 6.2 sol xếp hạng: gpt_review.py hook <mã> → qa/hook_rank.json.
+# Tiêu chí: nét, bố cục mạnh, sức gợi đúng chuyện, không chữ phim gốc, không cảnh tử nạn (luật cứng 5).
+# Opus 5.5 High, phiên bang-phu lượt 1 (2026-12-08). Lời 5 giây đầu: „Sonntag, 12. Dezember 1965. Cape Kennedy, Florida, Startrampe 19.“
+# Mốc lấy từ qa/shots.md và đã chụp khung kiểm tay. Ảnh tĩnh: in 0. Ứng viên quỹ đạo (H07-H10) là cảnh của chương 5 (15/12),
+# ghi rõ trong note để người xếp hạng cân độ khớp với lời mở.
+candidates:
+  - {id: H01, src: I01, in: 0, dur: 6, note: "Ảnh NASA S65-59967: Titan II của Gemini 6 đứng trên bệ 19 sau khi tắt máy, khói cam cuộn quanh tháp, đúng sáng 12/12/1965; chính khoảnh khắc của tiêu đề, đúng lời mở"}
+  - {id: H02, src: F01, in: 694.0, dur: 5.6, note: "Titan II của Gemini 6A trắng sáng cạnh tháp bệ 19, khói bắt đầu bốc ở chân bệ (cùng tên lửa GLV-6, cùng bệ; quay lần phóng 15/12)"}
+  - {id: H03, src: F01, in: 682.7, dur: 6, note: "Phi hành gia Gemini 6A đồ bạc nằm trong khoang chật, đội bệ áo trắng cúi sát, rồi cận mặt sau kính mũ; gợi 'hai người ngồi trên đỉnh tên lửa'"}
+  - {id: H04, src: I07, in: 0, dur: 6, note: "Ảnh NASA ngày 12/12/1965: phi hành gia Gemini 6 đồ áp suất, kéo ống thở, bước trên sàn lưới giàn phóng bệ 19"}
+  - {id: H05, src: I05, in: 0, dur: 6, note: "Stafford đội mũ trong buồng lái Gemini 6A, ngửa nhìn lên cửa khoang viền đỏ; cận, chật, căng"}
+  - {id: H06, src: F02, in: 2082.9, dur: 7, note: "Đội bệ McDonnell (người của Guenter Wendt) áp tay đóng cửa khoang Gemini có ô kính; chữ MCDONNELL trên áo"}
+  - {id: H07, src: F01, in: 745.3, dur: 7, note: "Gemini 7 lơ lửng trên nền Trái Đất xanh, đáy phủ lá kim loại, dây lủng lẳng sau đuôi; quay từ Gemini 6A (cảnh chương 5, không phải sáng 12/12)"}
+  - {id: H08, src: F01, in: 810.8, dur: 7, note: "Gemini 7 trắng đen trôi trên biển mây, nhìn từ Gemini 6A (cảnh chương 5, không phải sáng 12/12)"}
+  - {id: H09, src: F02, in: 2209.8, dur: 6.9, note: "Cận Gemini 7 trên nền đen, vành kim loại sáng, chữ UNITED STATES trên thân tàu (cảnh chương 5)"}
+  - {id: H10, src: I03, in: 0, dur: 6, note: "Ảnh NASA S65-63189: Gemini 7 sát mũi Gemini 6A, mép tàu 6A ở góc dưới; khoảng cách 'dăm chục cm' (cảnh chương 5)"}

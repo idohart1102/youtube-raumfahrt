@@ -1,0 +1,25 @@
+{
+ "offer": {
+  "1": {
+   "file": "PA1-schirra-titan-vidiq100-vi-gemini-6-ong-ay-co-keo-khong.jpg",
+   "sha": "95fd3ba16da0d42a",
+   "vidiq": 100,
+   "ly_do": "Bản khuyên (vidIQ 100, Carbon 94, GPT ĐẠT): biến thể B con người (tránh A của E005), bán thân Wally Schirra I07 sáng rõ, ăn khớp trực tiếp câu móc tiêu đề về cú giật tay nắm",
+   "chu_tren_anh": "GEMINI 6 / ZIEHT ER? (Gemini 6 - ông ấy có kéo không?)",
+   "nguon": "I07 NASA S65-61916 (PD) + nền AI 9router ref I01 + hình mờ I15",
+   "vi": "gemini-6-ong-ay-co-keo-khong"
+  },
+  "2": {
+   "file": "PA2-orbit-jagt-vidiq98-vi-gemini-6-duoi-theo-gemini-7.jpg",
+   "sha": "bf9ff408750259ca",
+   "vidiq": 98,
+   "ly_do": "Khác hướng rõ về bố cục (C dữ liệu sơ đồ quỹ đạo), chủ thể (tàu Gemini 7 I03 trên quỹ đạo Trái Đất thay con người trên bệ) và cảm xúc (rượt đuổi vũ trụ thay thế khó trên bệ phóng); vidIQ 98",
+   "chu_tren_anh": "GEMINI 6 / JAGT GEMINI 7 (Gemini 6 đuổi theo Gemini 7)",
+   "nguon": "I03 NASA S65-63221 (PD) + nền AI 9router ref I02/I04/I30 + sơ đồ code + hình mờ I27",
+   "vi": "gemini-6-duoi-theo-gemini-7"
+  }
+ },
+ "recommended": "1",
+ "offered_ts": "2026-12-08T16:52:39",
+ "pick": null
+}

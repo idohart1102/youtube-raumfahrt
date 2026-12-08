@@ -1,0 +1,334 @@
+{
+ "chapter": "ch07",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch07_1.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch07_1.s1",
+   "at": "ch07_1",
+   "seg": "ch07_1",
+   "text": "Drei Jahre später, im Dezember 1968, sitzen Frank Borman und Jim Lovell wieder zusammen in einer Kapsel. Diesmal fliegen sie um den Mond. Apollo 8.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I20",
+     "src": "I20",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch07_2.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch07_2.s1",
+   "at": "ch07_2",
+   "seg": "ch07_2",
+   "text": "Wally Schirra führt im Oktober 1968 Apollo 7, den ersten bemannten Apollo-Flug.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I16",
+     "src": "I16",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I32",
+     "src": "I32",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch07_2.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch07_2.s2",
+   "at": "ch07_2:Er#2",
+   "seg": "ch07_2",
+   "text": "Er bleibt der einzige Astronaut, der mit Mercury, Gemini und Apollo geflogen ist.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I16",
+     "src": "I16",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I32",
+     "src": "I32",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch07_2.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch07_2.s3",
+   "at": "ch07_2:Und#2",
+   "seg": "ch07_2",
+   "text": "Und er setzt durch, dass auf der Rampe wieder ein bestimmter Mann die Luke schließt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I16",
+     "src": "I16",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I32",
+     "src": "I32",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch07_2.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch07_2.s4",
+   "at": "ch07_2:Guenter",
+   "seg": "ch07_2",
+   "text": "Guenter Wendt aus Berlin.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I16",
+     "src": "I16",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I32",
+     "src": "I32",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch07_3.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch07_3.s1",
+   "at": "ch07_3",
+   "seg": "ch07_3",
+   "text": "Tom Stafford führt 1969 Apollo 10, die Generalprobe für die Mondlandung.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I18",
+     "src": "I18",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch07_4.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch07_4.s1",
+   "at": "ch07_4",
+   "seg": "ch07_4",
+   "text": "Am Anfang des ersten Treffens im All steht also ein Moment, in dem nichts passiert.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I01",
+     "src": "I01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I07",
+     "src": "I07",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch07_4.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch07_4.s2",
+   "at": "ch07_4:Ein#2",
+   "seg": "ch07_4",
+   "text": "Ein Sonntagmorgen auf Rampe 19. Eine Uhr, die läuft. Eine Rakete, die steht.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I01",
+     "src": "I01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I07",
+     "src": "I07",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch07_4.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch07_4.s3",
+   "at": "ch07_4:Und",
+   "seg": "ch07_4",
+   "text": "Und ein Kommandant, der seinem Gefühl mehr traut als der Uhr.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I01",
+     "src": "I01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "I07",
+     "src": "I07",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch07_5.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch07_5.s1",
+   "at": "ch07_5",
+   "seg": "ch07_5",
+   "text": "Drei Tage später schweben zwei Raumschiffe dreißig Zentimeter voneinander entfernt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F02@2237.3",
+     "src": "F02",
+     "start": 2237.27,
+     "end": 2244.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "I03",
+     "src": "I03",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch07_5.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch07_5.s2",
+   "at": "ch07_5:Jedes",
+   "seg": "ch07_5",
+   "text": "Jedes Andocken im All beginnt mit genau diesem Schritt. Zwei Fahrzeuge finden sich. Und stehen still.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F02@2237.3",
+     "src": "F02",
+     "start": 2237.27,
+     "end": 2244.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "I03",
+     "src": "I03",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  }
+ ],
+ "tokens": 5360,
+ "frames": {
+  "file": 10
+ }
+}

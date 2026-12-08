@@ -1,0 +1,716 @@
+M01:
+  origin: ai
+  kind: illustration
+  prompt: 'Background plate for a HANDMADE tabletop clay diorama, landscape 3:2, that
+    must read instantly as a sculpted model and never as an outdoor photograph. A
+    flat 1960s concrete rocket launch pad deck on the flat Florida coast, seen from
+    a low three-quarter angle. Leave the center of the deck EMPTY (a rocket model
+    will be composited there later): no rocket, no service tower, no gantry, no vehicles,
+    no people. In the middle of the deck a simple dark rectangular flame-deflector
+    opening. Everything is sculpted from matte modelling clay and plaster: visible
+    soft hand-pressed fingertip marks and gentle tool strokes on the deck and terrain,
+    slightly rounded simplified edges, sandy scrub terrain as smooth low clay lumps,
+    a few low distant buildings as plain rounded clay blocks without windows or detail.
+    Lighting like a small studio table: soft DIFFUSE light from the upper left, only
+    very soft blurred shadows (no hard sun shadows), background noticeably out of
+    focus (macro tilt-shift depth of field) so the horizon melts into the backdrop.
+    The sky is a painted curved paper backdrop, a smooth gradient from deep navy (#05080f)
+    at the top to a pale, low-saturation ice blue (#8fd3ff) near the horizon, no clouds.
+    Muted palette, no orange, no yellow. No text, no lettering, no signs, no logos,
+    no flags. Clearly a handmade scale model, not a photograph, not photorealistic.'
+  facts:
+  - F15
+  - F18
+  year: 1965
+  size: 1536x1024
+  refs:
+  - media/raw/I01-Gemini-6-Titan-II-shutdown-on-LC-19-12-Dec-1965.jpg
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M02:
+  origin: ai
+  kind: sabaan
+  prompt: 'Matte white clay scale model of the LOWER part of the first stage of a
+    Titan II GLV (Gemini Launch Vehicle), standing vertically on its open steel-frame
+    launch stand, as at Launch Complex 19 in December 1965. Follow the reference photos
+    for shape, proportions and markings: a slender constant-diameter cylinder (about
+    3 m diameter) with subtle vertical skin panel seams; render areas that are black
+    in the reference as dark-grey clay and white areas as white clay. At the bottom:
+    the aft skirt with exactly TWO first-stage engine nozzles pointing straight down
+    into the opening of a simple open-frame launch stand (pedestal). On the left side
+    of the aft skirt, near the base, a small round EMPTY electrical connector socket
+    (the plug is a separate asset). The rocket body is cut off by the TOP edge of
+    the image (it continues upward out of frame); everything else fully inside the
+    frame with margin. No smoke, no flame, no umbilical tower, no people, no text,
+    no lettering, no flags, no logos. Soft studio light from the upper left, diorama
+    look. Transparent background (PNG with alpha).'
+  facts:
+  - F17
+  - F19
+  year: 1965
+  size: 1024x1536
+  refs:
+  - media/raw/I01-Gemini-6-Titan-II-shutdown-on-LC-19-12-Dec-1965.jpg
+  - media/ref/F01_694.5_titan2-lc19.jpg
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M03:
+  origin: ai
+  kind: sabaan
+  prompt: Matte white clay miniature of a generic 1960s heavy cylindrical multi-pin
+    electrical umbilical plug (a rugged round connector with a knurled coupling ring),
+    with a thick dark-grey clay cable leaving it toward the lower left and curving
+    out of the object area. Shown from a three-quarter side view, plug face pointing
+    to the right. Generic shape, no brand, no text, no lettering, no numbers. Soft
+    studio light from the upper left, diorama look matching a white clay rocket model.
+    Whole object inside the frame with margin. Transparent background (PNG with alpha).
+  facts:
+  - F19
+  year: 1965
+  size: 1024x1024
+  refs:
+  - media/raw/I01-Gemini-6-Titan-II-shutdown-on-LC-19-12-Dec-1965.jpg
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M04:
+  origin: ai
+  kind: sabaan
+  prompt: 'Matte white clay miniature of a generic round 1960s aircraft-style elapsed-time
+    clock instrument: thick bezel, a face with simple tick marks only (NO numerals,
+    NO text), two hands, a small knob at the lower right, slightly tilted toward the
+    camera. Generic, no brand, no lettering. Soft studio light from the upper left,
+    diorama look matching a white clay rocket model. Whole object inside the frame
+    with margin. Transparent background (PNG with alpha).'
+  facts:
+  - F19
+  year: 1965
+  size: 1024x1024
+  refs:
+  - media/raw/I05-Thomas-Stafford-inside-Gemini-6A-spacecraft-preflight.jpg
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M11:
+  origin: real_cutout
+  kind: illustration
+  source: NASA Visible Earth Blue Marble Next Generation (Pacific-centered 40E, media/ref/M11_ref_bluemarble_pacific40E.jpg)
+  license: Public Domain (NASA)
+  edit: 'bearbeitet: eingefärbt (Raumzeugen navy-slate)'
+  facts:
+  - F07
+  year: 1965
+M12:
+  origin: ai
+  kind: sabaan
+  prompt: 'Single isolated object on a fully transparent background (PNG alpha, clean
+    cut edges, no white fringe): an INTENTIONALLY UNMARKED matte silver-grey clay
+    scale model (no lettering, no flags, no text) of the Gemini-Titan II launch
+    vehicle of 1965 standing upright on a small plain launch stand, erector tower
+    lowered and not shown. Follow the reference photos exactly, top to bottom: (1)
+    the Gemini spacecraft on top is DARK (near-black charcoal clay), a slim blunt
+    cone whose small cylindrical nose section ends in a flat-topped, slightly rounded
+    tip, NOT a large rounded dome; (2) directly below it the WHITE adapter section,
+    a short truncated cone widening down to the rocket diameter, with a crisp horizontal
+    boundary between dark spacecraft and white adapter; (3) the Titan II body as a
+    SLENDER, NARROW constant-diameter cylinder with slender proportions matching
+    the reference photos (a tall, thin rocket; do not make it wide, stubby or bulky),
+    two stages; (4) BASE COLOUR: the unpainted rocket body is MATTE SILVER-GREY CLAY
+    (a soft, non-reflective metallic silver-grey matching the bare silver skin in
+    the reference photos), NOT plain white; keep the matte clay texture, no chrome
+    shine; (5) EXACTLY ONE physical seam on the whole rocket body: a single thin,
+    fine horizontal stage-joint gap at the height seen in the reference. This is
+    the ONLY groove, ridge or joint line on the model; NO other horizontal lines,
+    seams, grooves, ridges, bands, rings or panel lines anywhere on the body, and
+    NO raised ring, collar, lip or flange at the bottom of the body: the body meets
+    the stand directly with a plain straight lower edge; (6) the BLACK-and-WHITE paint
+    pattern on the rocket body exactly where the reference shows it, as near-black
+    and white paint on the silver-grey clay. All painted areas are COMPLETELY FLAT
+    and flush with the body: every boundary between black, white and silver-grey
+    is ONLY a colour change on a perfectly smooth surface, never a raised line, ridge,
+    step, groove, recess, outline or joint line, and no horizontal line crosses any
+    painted panel. Smooth surfaces: no invented ridges, bumps, rivets, knobs or panels;
+    wherever a reference detail is unclear leave the surface plain silver-grey.
+    Clean PNG alpha cut-out: crisp edges with NO white or light halo, fringe or glow
+    around the silhouette.
+    The real rocket carried lettering and flags; this clay model is INTENTIONALLY
+    UNMARKED by design: no lettering, numbers, flags, logos or text anywhere, leave
+    those areas plain paint. Matte clay-diorama look, soft
+    diffuse light from the upper left, gentle contact shadow only under the base,
+    whole vehicle visible with margin, vertical, centered. No smoke, no flame, no
+    people, no tower, no ground plane beyond the small stand.'
+  facts:
+  - F04
+  - F07
+  year: 1965
+  size: 1024x1536
+  refs:
+  - media/raw/I01-Gemini-6-Titan-II-shutdown-on-LC-19-12-Dec-1965.jpg
+  - media/ref/F02_2125.0.jpg
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M13:
+  origin: ai
+  kind: illustration
+  prompt: 'Empty background plate, 16:9: dark navy mission-planning board (#05080f
+    base) with a very faint ice-blue (#8fd3ff at about 8% opacity) engineering grid,
+    subtle paper texture, soft vignette and a gentle cool light falloff from the top
+    center, the quiet feel of a 1960s NASA planning room. Completely empty: no text,
+    no numbers, no symbols, no spacecraft, no rockets, no people, no logos, no calendar.'
+  facts:
+  - F09
+  - F10
+  year: 1965
+  size: 1536x1024
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M14:
+  origin: real_cutout
+  kind: sabaan
+  source: media/raw/I04-Gemini-7-in-orbit-photographed-from-Gemini-6A.jpg
+  license: Public Domain (NASA)
+  year: 1965
+M15:
+  origin: real_cutout
+  kind: sabaan
+  source: media/raw/I27-Gemini-6A-seen-from-Gemini-7-in-orbit-15-Dec-1965.jpg
+  license: Public Domain (NASA)
+  year: 1965
+M31:
+  origin: ai
+  kind: illustration
+  prompt: 'Matte technical illustration, not a photograph: interior of a 1960s rocket
+    launch-control blockhouse at Cape Kennedy, seen from a seated operator''s eye
+    level. Rows of grey-green steel consoles with toggle switches, round analog gauges,
+    small round indicator lamps, a low concrete ceiling with fluorescent tubes. Muted
+    palette built on deep navy #05080f with ice-blue #8fd3ff highlights, soft painterly
+    gradients, slight haze. The central area (middle 65% of width, 10-90% of height)
+    is darker and visually calm because a TV monitor will be composited there. No
+    people, no faces, no readable text, no logos, no modern equipment, no flat screens.
+    16:9, 1920x1080.'
+  facts:
+  - F23
+  year: 1965
+  size: 1536x1024
+  refs:
+  - media/raw/I06-Gemini-6-blockhouse-activity-at-Cape-Kennedy.jpg
+  - media/raw/I33-Mission-Control-Center-Houston-during-Gemini-6-1965.jpg
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M32:
+  origin: real_cutout
+  kind: sabaan
+  source: media/raw/I01-Gemini-6-Titan-II-shutdown-on-LC-19-12-Dec-1965.jpg
+  license: Public Domain (NASA)
+  year: 1965
+M33:
+  origin: ai
+  kind: sabaan
+  prompt: 'Flat ORTHOGRAPHIC front elevation (no perspective, camera exactly perpendicular
+    to the screen, top, bottom and side faces of the housing NOT visible) of a 1960s
+    black-and-white CRT television monitor front panel built into a grey steel console,
+    as used in NASA/Air Force launch blockhouses. Canvas 1536x1024 (3:2, landscape).
+    The housing front fills the canvas almost edge to edge. The screen opening is
+    a rectangle with only a SMALL, subtle corner radius (about 24 px, much less rounded
+    than a typical TV tube) EXACTLY CENTERED both horizontally and vertically, its
+    center at pixel (768, 512), NOT shifted upward: EXACTLY 71% of the canvas width
+    (1091 px wide, from x=223 to x=1313) and EXACTLY 71% of the canvas height (727
+    px high, from y=149 to y=875), NOT 75%, not larger, not smaller; equal bezel margin
+    left and right (223 px each) and equal bezel margin top and bottom (149 px each).
+    The opening MUST be
+    fully transparent (alpha 0): no glass, no screen, no reflection, no dark fill
+    inside. Dark grey matte enamel bezel; two small round knobs and a small blank
+    plate (no letters) in the lower bezel strip, light wear on edges. Everything outside
+    the housing also alpha 0. Hard clean anti-aliased alpha edges with NO white or
+    light outline, halo or fringe around the housing or around the opening. Matte
+    illustration style matching a technical-illustration scene, not photographic.
+    No text, no logos, no people.'
+  facts:
+  - F23
+  year: 1965
+  size: 1536x1024
+  refs:
+  - media/raw/I06-Gemini-6-blockhouse-activity-at-Cape-Kennedy.jpg
+  - media/raw/I33-Mission-Control-Center-Houston-during-Gemini-6-1965.jpg
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M34:
+  origin: ai
+  kind: illustration
+  prompt: 'Abstract background for a technical diagram: deep navy #05080f drafting
+    surface with very faint blueprint paper texture, extremely subtle fine technical
+    grid and a few soft ice-blue #8fd3ff light falloffs from the upper left, gentle
+    vignette. Calm, nearly empty, no objects, no text, no numbers, no symbols, no
+    spacecraft. Matte illustration, not photographic. 16:9, 1920x1080.'
+  facts:
+  - F28
+  year: 1965
+  size: 1536x1024
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M35:
+  origin: ai
+  kind: sabaan
+  prompt: 'Gemini spacecraft reentry module (crew capsule only, without the adapter
+    section), OUTLINE-ONLY technical line drawing, nose pointing up-right at about
+    35 degrees as in the NASA reference drawings: truncated cone with the cylindrical
+    nose section (RCS/rendezvous section) on top and the heat shield at the wide base.
+    NOSE-TO-BODY PROPORTIONS exactly as in the NASA reference drawings: a VERY SHORT,
+    STUBBY cylindrical nose tip (shorter than 1/4 of the total capsule length, narrow
+    diameter under half the heat-shield base); do NOT elongate or stretch the nose
+    section; below it a COMPACT, LOW conical crew cabin; the whole capsule reads as
+    a short, squat, compact cone.
+    The compact low conical crew cabin has EXACTLY TWO hatches, never three, as TWO SEPARATE hatch openings
+    (never merged into one large opening): each hatch opening sits directly above
+    one seat, and a clearly visible strip of the capsule''s metal body structure separates
+    the two hatch openings, exactly as in the NASA reference drawings. EXACTLY TWO
+    crew couches (ejection seats) placed SIDE BY SIDE, next to each other
+    at the same height (left seat and right seat, like a car''s two front seats),
+    NOT stacked one above the other and NOT one behind the other; each seat holds
+    one seated figure in a 1960s pressure suit drawn only as a simple outline. Exact
+    proportions, hatch count and seat arrangement follow the reference drawings. Drawing
+    style: PURE THIN LINE ART ONLY, ZERO GREY FILL; PURE WIREFRAME LINE ART drawn with a SINGLE CLEAN THIN STROKE: every edge
+    is drawn exactly ONCE as one single line of one uniform even thin weight, NEVER
+    doubled, traced twice, sketchy, offset or overlapping; NO repeated, parallel or
+    stacked outline strokes, NO double contours, NO thick or uneven outlines; off-white #e9eef5 main lines with ice-blue #8fd3ff accent lines; NO filled
+    shapes, NO grey or solid tone areas, NO shading, NO hatching; hatch latches, hinges
+    and hatch edges are drawn ONLY as thin outlines, NEVER as solid filled blobs or
+    thick solid bars.
+    Background fully transparent (alpha 0) and the whole interior of the cabin and
+    capsule fully transparent (alpha 0, no fill), so a coloured glow behind it shows
+    through; crisp line edges, no white bleed or halo. Square canvas, subject centered
+    with a 6% empty margin on every side. No text, no labels, no flags, no fire, no
+    seats being ejected.'
+  facts:
+  - F28
+  year: 1965
+  size: 1024x1024
+  refs:
+  - media/raw/I14-NASA-technical-diagram-Use-of-Gemini-ejection-seats.jpg
+  - media/raw/I15-NASA-technical-diagram-Gemini-ejection-sequence-of-events.jpg
+  - media/raw/I05-Thomas-Stafford-inside-Gemini-6A-spacecraft-preflight.jpg
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M36:
+  origin: real_cutout
+  kind: sabaan
+  source: NASA Visible Earth Blue Marble (PD)
+  license: Public Domain (NASA)
+  year: 1965
+M41:
+  origin: ai
+  kind: illustration
+  prompt: 'Background plate for a handmade miniature diorama, landscape 3:2: the inside
+    of a 1960s rocket-engine workshop hangar at night, seen from a low three-quarter
+    angle. Bare concrete floor with faint painted floor lines, a few simple steel
+    work stands and tool carts along the far walls, high dark ceiling with two hanging
+    industrial lamps casting soft cones of cool light onto the floor. Leave the CENTER
+    of the floor EMPTY and evenly lit (engine parts will be composited there later).
+    Night: windows dark navy. Matte white clay / plaster miniature look, soft diffuse
+    studio light from the upper left, gentle shallow depth of field. Muted palette:
+    deep navy (#05080f), pale low-saturation ice blue (#8fd3ff), greys and white clay;
+    no orange, no yellow. No text, no lettering, no numbers, no signs, no logos, no
+    flags, no people, no hands. Clearly a handmade scale model, not a photograph.'
+  facts:
+  - F35
+  year: 1965
+  size: 1536x1024
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M42:
+  origin: ai
+  kind: sabaan
+  prompt: 'Matte white clay scale model of ONLY the removed TURBOPUMP ASSEMBLY of
+    a Titan II first-stage LR87 rocket engine (Aerojet, 1960s), taken out of the engine
+    and resting alone on its side. It consists ONLY of: a central round turbine housing
+    with ONE short exhaust neck, on one shaft between two pump volutes (snail-shaped
+    housings), and a few short cut-off pipe stubs ending in open round flanges (open
+    holes, nothing connected). NOTHING ELSE: NO looping or connecting pipes, NO pipes
+    running between the housings or curving around the assembly, NO extra cylindrical
+    units, canisters or auxiliary cylinders, NO thrust frame, NO bracing struts, NO
+    mounting truss, NO thrust chamber, NO nozzle, NO gas generator, nothing attached
+    around it. Use
+    the reference frames only for the size and character of the pump housings and
+    pipe flanges, NOT for the installed engine layout or its frame. Isolated object
+    on a fully TRANSPARENT background (PNG alpha, alpha 0 everywhere outside the part),
+    clean smooth cut edges with NO white or jagged fringe and NO stray coloured pixels
+    or specks, entire object inside the frame with a clear margin, soft contact shadow
+    only. Matte modelling-clay surface with faint hand-sculpted texture, clearly not
+    metal. Matte white clay / plaster miniature look, soft diffuse studio light from
+    the upper left, gentle shallow depth of field. Muted palette: deep navy (#05080f),
+    pale low-saturation ice blue (#8fd3ff), greys and white clay; no orange, no yellow.
+    No text, no lettering, no numbers, no signs, no logos, no flags, no people, no
+    hands. Clearly a handmade scale model, not a photograph.'
+  facts:
+  - F35
+  - F38
+  year: 1965
+  size: 1536x1024
+  refs:
+  - media/ref/F02_2020.0_titan2-engines-close.jpg
+  - media/ref/F02_2004.0_titan2-engines-below.jpg
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M43:
+  origin: ai
+  kind: illustration
+  prompt: 'Background plate for a handmade miniature diorama, landscape 3:2: close
+    view of a 1960s steel workbench top in an engine workshop in early morning. A
+    simple articulated desk lamp at the upper left casts a soft pool of light on the
+    bench; pale cool morning light from a window in the far background. A few generic
+    clay tools lie near the edges (a wrench, a small parts tray). Leave the CENTER
+    and the lower-middle of the bench top EMPTY (objects will be composited there
+    later). Matte white clay / plaster miniature look, soft diffuse studio light from
+    the upper left, gentle shallow depth of field. Muted palette: deep navy (#05080f),
+    pale low-saturation ice blue (#8fd3ff), greys and white clay; no orange, no yellow.
+    No text, no lettering, no numbers, no signs, no logos, no flags, no people, no
+    hands. Clearly a handmade scale model, not a photograph.'
+  facts:
+  - F36
+  - F42
+  year: 1965
+  size: 1536x1024
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M44:
+  origin: ai
+  kind: sabaan
+  prompt: 'A single small generic 1960s push-on protective plastic DUST CAP for a
+    tube or valve port: a short round cup shape with a flat top, a slightly flared
+    rim and a small pull tab on one side, about the size of a thumb. Rendered as a
+    clay miniature with a slightly glossy surface to suggest plastic, off-white. Three-quarter
+    view from slightly above. Isolated object on a fully TRANSPARENT background (PNG
+    alpha), entire object inside the frame with a clear margin, soft contact shadow
+    only. Matte white clay / plaster miniature look, soft diffuse studio light from
+    the upper left, gentle shallow depth of field. Muted palette: deep navy (#05080f),
+    pale low-saturation ice blue (#8fd3ff), greys and white clay; no orange, no yellow.
+    No text, no lettering, no numbers, no signs, no logos, no flags, no people, no
+    hands. Clearly a handmade scale model, not a photograph.'
+  facts:
+  - F36
+  - F37
+  year: 1965
+  size: 1024x1024
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M45:
+  origin: ai
+  kind: illustration
+  prompt: 'Background plate for a handmade miniature diorama, landscape 3:2, that
+    must read as a sculpted illustration and NOT as a studio photograph: an empty
+    dark tabletop seen from a low angle. A backdrop painted as a simple flat gradient
+    from deep navy (#05080f) at the top to a slightly lighter navy-grey near the table,
+    with soft painterly brush texture. Across the lower third a tabletop made of pale
+    modelling clay with visible gentle hand-smoothed finger marks, simplified wide
+    clay strokes and a slightly uneven hand-pressed front edge; no realistic wood
+    grain, no photographic surface detail, no reflections. A soft, low-contrast pool
+    of light in the center with blurred edges. Completely empty: nothing on the table.
+    Matte white clay / plaster miniature look, soft diffuse studio light from the
+    upper left, gentle shallow depth of field. Muted palette: deep navy (#05080f),
+    pale low-saturation ice blue (#8fd3ff), greys and white clay; no orange, no yellow.
+    No text, no lettering, no numbers, no signs, no logos, no flags, no people, no
+    hands. Clearly a handmade scale model, not a photograph.'
+  facts:
+  - F36
+  year: 1965
+  size: 1536x1024
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M46:
+  origin: ai
+  kind: sabaan
+  prompt: 'Simplified CUTAWAY clay model explaining how a 1960s liquid rocket engine
+    turbopump is driven, standing on a small clay base. Fixed layout: UPPER LEFT (about
+    28% from the left, 30% from the top): a small cylindrical gas generator cut open
+    lengthwise, with TWO clearly SEPARATE small inlet ports on its top, spaced apart
+    with a visible gap between them, each shown as a HOLLOW open round pipe opening
+    (a dark hole inside a ring), NOT a solid knob, plug or button (the left one at
+    about 25% from the left, 20% from the top is the oxidizer inlet port); a short
+    duct leads right into the CENTER (about 50%, 42%): a turbine wheel housing cut
+    open, with two pump housings, one pump housing on each side of the turbine.
+    SHAFT vs PIPES must be clearly different: the SHAFT is a single HORIZONTAL MATTE-WHITE
+    solid rod that only connects the left pump housing, the central turbine and the
+    right pump housing in one straight line; it is NOT a pipe, carries nothing and
+    does not go to the combustion chamber. Separately, EXACTLY TWO PALE ICE-BLUE
+    fuel/propellant PIPES (a different colour from the white shaft): each pump
+    housing has EXACTLY ONE outlet pipe leaving from its right/lower side, and no
+    other pipe of any kind (never both pipes from the same pump housing). The two
+    pale-blue pipes run as two separate, parallel, FULLY EXPOSED pipes to the RIGHT,
+    never crossing, merging, looping or passing behind anything, and connect into
+    TWO SEPARATE, distinct inlet ports (spaced apart) on the combustion chamber on
+    the right. ABSOLUTELY NO extra pipe, branch, stub or loop at the bottom of either
+    pump housing, and no pipe segment hidden behind another pipe. RIGHT (about 75%,
+    60%): a larger main combustion chamber cut open with a bell nozzle pointing down. Clean diagrammatic shapes, no tiny details,
+    no labels. Isolated object on a fully TRANSPARENT background (PNG alpha), entire
+    object inside the frame with a clear margin, soft contact shadow only. Matte white
+    clay / plaster miniature look, soft diffuse studio light from the upper left,
+    gentle shallow depth of field. Muted palette: deep navy (#05080f), pale low-saturation
+    ice blue (#8fd3ff), greys and white clay; no orange, no yellow. No text, no lettering,
+    no numbers, no signs, no logos, no flags, no people, no hands. Clearly a handmade
+    scale model, not a photograph.'
+  facts:
+  - F36
+  - F38
+  year: 1965
+  size: 1536x1024
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M47:
+  origin: ai
+  kind: illustration
+  prompt: 'Handmade clay relief map, landscape 3:2, of the eastern United States,
+    geographically ACCURATE coastline following the reference map: map extent approximately
+    97.5°W to 60.5°W and 23.5°N to 43.3°N (equirectangular). Must show clearly the
+    Chesapeake Bay, the Atlantic coast and the whole Florida peninsula with Cape Canaveral''s
+    cape; land as matte pale grey-white clay with subtle low relief, ocean as smooth
+    deep navy (#05080f) clay with a faint ice-blue (#8fd3ff) shoreline glow. No borders,
+    no cities, no roads, no markers, no grid. Soft light from the upper left. No text,
+    no lettering, no numbers, no labels, no logos. Clearly a handmade model.'
+  facts:
+  - F37
+  - F11
+  year: 1965
+  size: 1536x1024
+  refs:
+  - media/ref/us-east-coast-pd-map.png
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M48:
+  origin: ai
+  kind: illustration
+  prompt: 'Background plate for a handmade miniature diorama, landscape 3:2: a generic
+    1960s aerospace factory floor in daytime, long hall with tall windows on one side,
+    overhead fluorescent light bars, a long steel workbench running across the lower
+    middle of the frame. Distant clay shapes of large cylindrical rocket-stage sections
+    on cradles, very simplified and out of focus. Leave the CENTER of the workbench
+    EMPTY. No company names, no logos, no flags. Matte white clay / plaster miniature
+    look, soft diffuse studio light from the upper left, gentle shallow depth of field.
+    Muted palette: deep navy (#05080f), pale low-saturation ice blue (#8fd3ff), greys
+    and white clay; no orange, no yellow. No text, no lettering, no numbers, no signs,
+    no logos, no flags, no people, no hands. Clearly a handmade scale model, not a
+    photograph.'
+  facts:
+  - F37
+  year: 1965
+  size: 1536x1024
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M49:
+  origin: ai
+  kind: illustration
+  prompt: 'Background plate for a handmade miniature diorama, landscape 3:2, seen
+    from above at a slight angle: a large blank sheet of pale clay ''graph paper''
+    with a very faint ice-blue grid lying on a dark navy desk; a few blank paper sheets
+    and a closed binder at the far edges. The central area of the sheet is EMPTY and
+    evenly lit (a timeline will be drawn on it). Matte white clay / plaster miniature
+    look, soft diffuse studio light from the upper left, gentle shallow depth of field.
+    Muted palette: deep navy (#05080f), pale low-saturation ice blue (#8fd3ff), greys
+    and white clay; no orange, no yellow. No text, no lettering, no numbers, no signs,
+    no logos, no flags, no people, no hands. Clearly a handmade scale model, not a
+    photograph.'
+  facts:
+  - F39
+  year: 1965
+  size: 1536x1024
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M50:
+  origin: ai
+  kind: sabaan
+  prompt: 'A single small generic 1960s in-line CHECK VALVE fitting: a short metal
+    cylinder with hexagonal nut sections at both ends and a flow arrow embossed as
+    a raised shape (no text), lying on its side. Matte white clay miniature. Three-quarter
+    view from slightly above. Isolated object on a fully TRANSPARENT background (PNG
+    alpha), entire object inside the frame with a clear margin, soft contact shadow
+    only. Matte white clay / plaster miniature look, soft diffuse studio light from
+    the upper left, gentle shallow depth of field. Muted palette: deep navy (#05080f),
+    pale low-saturation ice blue (#8fd3ff), greys and white clay; no orange, no yellow.
+    No text, no lettering, no numbers, no signs, no logos, no flags, no people, no
+    hands. Clearly a handmade scale model, not a photograph.'
+  facts:
+  - F37
+  - F42
+  year: 1965
+  size: 1024x1024
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M4a:
+  origin: ai
+  kind: illustration
+  prompt: 'Background plate for a handmade miniature diorama, landscape 3:2: a cramped,
+    dim view INTO the narrow gap between the TOP of a Titan II first-stage engine
+    (pipes, turbopump, struts of the thrust frame) and the rounded BOTTOM DOME of
+    the propellant tank directly above it. Follow the reference frames for the general
+    arrangement of the thrust frame struts, engine tops and tank bottom. Slightly
+    left of center near the top (about 40% from the left, 32% from the top) a small
+    round valve fitting is just visible deep in the gap. Low, cramped, partly in shadow;
+    a cool narrow light enters from the lower right. Leave the lower right quarter
+    fairly open (a tool will be composited there). Matte white clay / plaster miniature
+    look, soft diffuse studio light from the upper left, gentle shallow depth of field.
+    Muted palette: deep navy (#05080f), pale low-saturation ice blue (#8fd3ff), greys
+    and white clay; no orange, no yellow. No text, no lettering, no numbers, no signs,
+    no logos, no flags, no people, no hands. Clearly a handmade scale model, not a
+    photograph.'
+  facts:
+  - F37
+  year: 1965
+  size: 1536x1024
+  refs:
+  - media/ref/F02_2022.5_titan2-engine-top-tank.jpg
+  - media/ref/F02_2004.0_titan2-engines-below.jpg
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M4b:
+  origin: ai
+  kind: sabaan
+  prompt: 'Exactly two clay objects: a small round mechanic''s INSPECTION MIRROR on
+    a long thin telescopic handle, and a simple 1960s metal flashlight. Fixed layout
+    on the square canvas: the CENTER of the round mirror head sits at exactly 30%
+    of the image width from the left edge and 30% of the image height from the top
+    edge (pixel about 307, 307 on 1024x1024); its handle runs from there diagonally
+    down to the lower right. The flashlight lies on the RIGHT side of the image, diagonally,
+    clearly separate from the mirror, its beam not drawn. Matte white clay miniature,
+    the mirror face a slightly glossy pale ice-blue disc. No hands, no people. Isolated
+    objects on a FULLY TRANSPARENT background: PNG alpha 0 everywhere outside the
+    two objects, NO dark or black-grey backdrop, NO gradient, NO glow, halo or light
+    aura around the objects, no floor; at most a very faint soft contact shadow directly
+    under the objects. Clean cut edges. Entire objects inside the frame with a clear
+    margin. Matte white clay / plaster miniature look, soft diffuse studio light from
+    the upper left, gentle shallow depth of field. Muted palette: deep navy (#05080f),
+    pale low-saturation ice blue (#8fd3ff), greys and white clay; no orange, no yellow.
+    No text, no lettering, no numbers, no signs, no logos, no flags, no people, no
+    hands. Clearly a handmade scale model, not a photograph.'
+  facts:
+  - F37
+  year: 1965
+  size: 1024x1024
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M4c:
+  origin: ai
+  kind: sabaan
+  prompt: 'A generic 1960s rocket-engine GAS GENERATOR unit standing upright on a
+    bench: a compact cylindrical combustion body with a domed injector head on top,
+    short flanged pipes and a single open round INLET PORT on the very top center
+    of the head (at about 50% from the left, 12% from the top of the image), one side
+    port where a valve would attach, and an exhaust duct at the bottom. Matte white
+    clay miniature, three-quarter view. Isolated object on a fully TRANSPARENT background
+    (PNG alpha), entire object inside the frame with a clear margin, soft contact
+    shadow only. Matte white clay / plaster miniature look, soft diffuse studio light
+    from the upper left, gentle shallow depth of field. Muted palette: deep navy (#05080f),
+    pale low-saturation ice blue (#8fd3ff), greys and white clay; no orange, no yellow.
+    No text, no lettering, no numbers, no signs, no logos, no flags, no people, no
+    hands. Clearly a handmade scale model, not a photograph.'
+  facts:
+  - F37
+  - F42
+  year: 1965
+  size: 1024x1024
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M51:
+  origin: ai
+  kind: illustration
+  prompt: 'Empty background plate, 16:9, a clearly ILLUSTRATED graphic (flat painted
+    poster / 1960s NASA briefing-board style), never a photograph: Earth seen from
+    low orbit at dusk as a simple curved horizon (limb). Exact curve geometry: the
+    highest point of the arc is at the horizontal center at 62% of the frame height
+    from the top; the arc falls symmetrically so that it meets the left and right
+    image edges at 80% of the frame height from the top (a clearly visible curvature,
+    noticeably stronger than a gentle bend). Below the limb the night-side Earth as
+    smooth flat dark navy-blue color fields with only a few simplified, soft, flat
+    cloud shapes (no detailed cloud texture, no photographic detail). A thin, clean
+    ice-blue (#8fd3ff) atmospheric band along the horizon drawn as a smooth gradient
+    stroke. Deep navy-black space (#05080f) above with very sparse small flat stars.
+    Calm, desaturated, smooth clean gradients, NO film grain, NO noise, NO photographic
+    texture. Completely empty: no spacecraft, no satellites, no orbit lines, no text,
+    no numbers, no logos, no city lights, no sun disc, no modern elements.'
+  facts:
+  - F44
+  year: 1965
+  size: 1536x1024
+  refs:
+  - media/raw/I02-Gemini-7-seen-from-Gemini-6A-during-rendezvous.jpg
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M52:
+  origin: real_cutout
+  kind: sabaan
+  source: media/raw/I02-Gemini-7-seen-from-Gemini-6A-during-rendezvous.jpg
+  license: Public Domain (NASA)
+  year: 1965
+M53:
+  origin: real_cutout
+  kind: sabaan
+  source: media/raw/I13-Gemini-6-Beat-Army-sign-held-in-window-during-rendezvous.jpg
+  license: Public Domain (NASA)
+  year: 1965
+M54:
+  origin: ai
+  kind: illustration
+  prompt: 'Empty background plate, 16:9: deep space seen from high above Earth''s
+    orbit, deep navy-black (#05080f to #0a1220) with a sparse, even field of small
+    faint stars and a very soft cool vignette, the subdued look of a 1960s planning-board
+    illustration, subtle even grain. Completely empty: no Earth, no Moon, no sun,
+    no spacecraft, no lines, no text, no numbers, no logos, no nebula colors.'
+  facts:
+  - F49
+  year: 1965
+  size: 1536x1024
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M55:
+  origin: ai
+  kind: illustration
+  prompt: 'Single isolated object: a handmade MATTE MODELLING-CLAY globe of the Earth,
+    seen from far away, perfectly round, centered with small margin, showing the Atlantic
+    Ocean, Africa and Europe exactly as in the reference image (same continent shapes
+    and positions; do not move, mirror or invent geography). It must look like a sculpted
+    clay ball, NOT a 3D render with a satellite-photo texture: continents as smooth,
+    slightly raised flat clay shapes in muted sand-grey and soft grey-green, ocean
+    as smooth matte desaturated navy clay, clouds only as a few soft simplified pale
+    clay swirls or none, no fine terrain detail, no specular highlight, fine even
+    clay grain. Strongly desaturated, low-detail. Soft day side on the left fading
+    into a dark night side on the right, thin ice-blue atmospheric rim. The background
+    is REAL transparency (PNG alpha channel, alpha 0 everywhere outside the globe):
+    do NOT paint any checkerboard, grid, chequered pattern, grey/white squares or
+    any backdrop to suggest transparency; leave those pixels empty. Clean round edge,
+    no halo. No city lights, no satellites, no orbit lines, no text, no labels, no
+    logos, no Moon, no stars on the object.'
+  facts:
+  - F49
+  year: 1965
+  size: 1024x1024
+  refs:
+  - media/ref/M55_ref_bluemarble.jpg
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M61:
+  origin: ai
+  kind: illustration
+  prompt: Background plate for an illustration, landscape 3:2, no transparency. Soft,
+    out-of-focus interior of a cramped 1960s two-seat spacecraft cabin, seen from
+    close behind the seats toward one small trapezoid-shaped window. Through the window
+    the dark blue curve of the Earth's limb and black space. Instrument panels and
+    switches are only soft blurred bokeh shapes and dim silhouettes (shallow depth
+    of field), no readable labels, no numbers, no dials in focus. Leave the CENTER
+    and RIGHT-CENTER of the frame calm and dark (two small floating objects will be
+    composited there later). Tiny pale ice-blue and white indicator lights only, low
+    saturation; overall palette deep navy (#05080f), slate grey-blue, faint ice blue
+    (#8fd3ff); no orange, no amber, no yellow. Slightly painterly matte diorama look,
+    clearly an illustration and not a photograph. No people, no hands, no faces, no
+    helmets, no text, no logos, no flags.
+  facts:
+  - F53
+  - F54
+  - F55
+  year: 1965
+  size: 1536x1024
+  refs:
+  - media/raw/I31-Wally-Schirra-inside-Gemini-spacecraft-simulator-cockpit-196.jpg
+  - media/raw/I05-Thomas-Stafford-inside-Gemini-6A-spacecraft-preflight.jpg
+  - media/raw/I30-Earth-and-sky-seen-from-Gemini-6A-on-16-Dec-1965.jpg
+  tool: 9router/cx/gpt-image-2.6-sunburst
+M62:
+  origin: real_cutout
+  kind: sabaan
+  source: Smithsonian National Air and Space Museum (NASM-SI-2005-29578, Harmonica,
+    Gemini 6)
+  url: https://ids.si.edu/ids/deliveryService?id=NASM-SI-2005-29578&max_w=1200
+  license: CC0 (Smithsonian Open Access)
+  edit: 'bearbeitet: freigestellt'
+  facts:
+  - F57
+  year: 1965
+M63:
+  origin: real_cutout
+  kind: sabaan
+  source: Smithsonian National Air and Space Museum (NASM-SI-2005-29580, Sleigh Bells,
+    Gemini 6)
+  url: https://ids.si.edu/ids/deliveryService?id=NASM-SI-2005-29580&max_w=1200
+  license: CC0 (Smithsonian Open Access)
+  edit: 'bearbeitet: freigestellt'
+  facts:
+  - F57
+  year: 1965
+M64:
+  origin: real_cutout
+  kind: illustration
+  source: NASA Visible Earth Blue Marble Next Generation (Central Europe / Alps, media/ref/M64_ref_bluemarble_mitteleuropa.jpg)
+  license: Public Domain (NASA)
+  edit: 'bearbeitet: eingefärbt (Raumzeugen navy-slate)'
+  facts:
+  - F58
+  year: 1965

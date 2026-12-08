@@ -1,0 +1,66 @@
+# Plan thumbnail ghép layer AI E006 (luật v5.7 mục 3.6 điểm 3). Phiên Opus thumbnail lượt 1, 2026-12-08.
+# Mẫu: vidIQ vidiq_get_videos_by_ids 2026-12-08 (research/thumb-vidiq-samples.md); ảnh: research/thumb-mau/<id>.jpg
+nguon: vidiq
+ngay: 2026-12-08
+tieu_de: "Ein Zug am Griff hätte die NASA das erste Treffen im All gekostet"
+xoay_vong: "E005 dùng A (vật thể) → E006 tránh A: PA1 = B (con người), PA2 = C (dữ liệu / con số lớn) (luật 3.4)"
+mau:
+  - id: yixanGOSNFw
+    kenh: Terra X History
+    tieu_de: "5 Gründe warum die Mondlandung fast gescheitert wäre | Terra X"
+    views: 434028
+    duration_s: 904
+    duration_seconds: 904
+    lang: de
+    bo_cuc: "B người: người dẫn giữa khung, phi hành gia bên trái, cờ bên phải; chữ 2 dòng đáy giữa, câu hỏi 'fast gescheitert?'"
+    mau_sac: "xanh đêm tối + trắng bộ đồ bay, chữ trắng; điểm đỏ của logo đài"
+  - id: -0jm7V1phnk
+    kenh: NZZ
+    tieu_de: "Apollo 11: Wie die erste Mondlandung möglich wurde - und doch beinahe scheiterte"
+    views: 224659
+    duration_s: 481
+    duration_seconds: 481
+    lang: de
+    bo_cuc: "C dữ liệu: Mặt Trăng lớn giữa trên, quỹ đạo đỏ mảnh + 2 tàu nhỏ trên quỹ đạo; chữ serif trắng góc dưới trái"
+    mau_sac: "nền đen vũ trụ, Mặt Trăng xám, đường quỹ đạo đỏ, chữ trắng"
+  - id: luXAxVrI7NA
+    kenh: SENKRECHTSTARTER
+    tieu_de: "Starship: Warum die NASA ihre Astronauten nicht damit starten lässt | TECH"
+    views: 155757
+    duration_s: 1157
+    duration_seconds: 1157
+    lang: de
+    bo_cuc: "A vật thể: tên lửa trên bệ bên phải + ký hiệu cấm đỏ; khối chữ 4 dòng bên trái, câu phủ định + câu hỏi ('KEIN NOTAUSGANG')"
+    mau_sac: "nền đỏ cam, chữ trắng/vàng, sọc đỏ mép phải"
+  - id: wR-l1Y3jZjQ
+    kenh: SENKRECHTSTARTER
+    tieu_de: "Warum diese 40 Meter über die Mond-Zukunft entscheiden | DELTA"
+    views: 151696
+    duration_s: 1121
+    duration_seconds: 1121
+    lang: de
+    bo_cuc: "C dữ liệu: miệng hố Mặt Trăng toàn khung, vòng khoanh vật nhỏ bên phải; chữ 2 dòng bên trái với con số khoảng cách to ('40 METER')"
+    mau_sac: "xanh lam tối + xám đá, chữ trắng + vàng, vòng đỏ"
+  - id: lRVU4vR1pPI
+    kenh: Niklas Kolorz
+    tieu_de: "Explosion im All: Die unglaubliche Geschichte von Apollo 13"
+    views: 117594
+    duration_s: 1033
+    duration_seconds: 1033
+    lang: de
+    bo_cuc: "B người: 3 chân dung tổ bay thật đen trắng chiếm 2/3 trái, tàu + biến cố góc phải trên, mũi tên nối người với sự việc; không chữ"
+    mau_sac: "đen trắng lưu trữ + một điểm cam lửa; mũi tên trắng"
+nguyen_ly:
+  - "Người thật (ảnh lưu trữ, mặt nhìn được) gắn với một vật đang gặp nạn tạo cảm xúc nhanh nhất (Kolorz, Terra X): PA1 đặt Schirra thật cạnh Titan II bốc khói cùng buổi sáng."
+  - "Con số khoảng cách to + một vật nhỏ trong không gian lớn bán được cú lật 'gần đến khó tin' (DELTA '40 METER', NZZ quỹ đạo): PA2 dùng '30 CM' cạnh Gemini 7 thật."
+  - "Khối chữ tối giản bên trái 2-3 dòng, một dòng là câu hỏi hoặc con số (SENKRECHTSTARTER, Terra X 'fast gescheitert?'); chủ thể bên phải."
+  - "Ảnh lưu trữ đen trắng/màu cũ đặt trên nền tối có một điểm màu nóng (Kolorz) đọc được ở cỡ nhỏ; bộ áo Raumzeugen thay vàng/cam bằng trắng/ice/đỏ."
+  - "Mỗi thumbnail một chủ thể, nhận ra trong 1 giây (người mặc đồ bay / tàu Gemini), chữ mang từ khóa 'GEMINI 6'."
+khong_muon:
+  - "Không chép phong cách kênh nào: không sọc đỏ mép phải, ô chữ vàng/cam, nền đỏ cam (SENKRECHTSTARTER); không serif NZZ; không người dẫn (Terra X); không logo đài."
+  - "Không ký hiệu cấm / vòng tròn đỏ quanh vật không có thật, không mũi tên vào khoảng trống (luật 3.3)."
+  - "Không cảnh nổ, không ghế phóng bắn ra (chưa từng xảy ra ở Gemini 6), không lửa ghép với mặt người."
+  - "Không mặt người do AI vẽ; không logo NASA làm đồ họa; không chữ AI, không nhãn thời điểm, không logo R."
+tu_mau:
+  PA1: "Biến thể B (con người). Mượn từ lRVU4vR1pPI (Kolorz): chân dung lưu trữ thật đen trắng gắn với vật đang gặp nạn, một điểm màu nóng; từ yixanGOSNFw (Terra X): câu hỏi ngắn ở chữ ('ZIEHT ER?', đúng câu kết hook); từ luXAxVrI7NA: khối chữ trái, tên lửa trên bệ bên phải. Chủ thể: Wally Schirra thật (I22, 12/12/1965) bên phải, nền AI Titan II bốc khói nâu cam trên bệ 19 cùng buổi sáng; hình mờ sơ đồ phóng ghế thật của NASA (I15) sau chữ."
+  PA2: "Biến thể C (dữ liệu: sơ đồ quỹ đạo). Mượn từ -0jm7V1phnk (NZZ): một tàu thật trên nền vũ trụ tối với đường quỹ đạo mảnh làm điểm nhìn dữ liệu; từ wR-l1Y3jZjQ (DELTA): khối chữ trái lớn nêu cuộc đua khoảng cách. Chủ thể: Gemini 7 thật chụp từ Gemini 6A (I03) đặt trên vòng quỹ đạo ngoài, 6A là chấm trên quỹ đạo thấp với đường đuổi nét đứt (code), nền AI chân trời Trái Đất, hình mờ I27. Chữ 'GEMINI 6 / JAGT / GEMINI 7' (không số). Cảm xúc: cuộc đuổi chính xác trên quỹ đạo (khác PA1: thế khó trên bệ). Thay bản Titan II '1,2 SEKUNDEN' (Carbon qc-thumbnail_v1)."

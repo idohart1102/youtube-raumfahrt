@@ -1,0 +1,238 @@
+episode: E006
+slug: gemini6-7
+topic: 'Gemini 6A và 7 (12-16/12/1965): động cơ Titan II tắt trên bệ sau đánh lửa, Wally Schirra không kéo ghế phóng; nắp
+  nhựa bỏ quên; 3 ngày sau gặp Gemini 7 cách 30 cm; Borman và Lovell 14 ngày trong khoang'
+angle: Tắt máy trên bệ 1,2 giây, quyết định không kéo ghế phóng, nắp nhựa bỏ quên và cuộc gặp 30 cm trên quỹ đạo
+skin: raumzeugen
+length_group: 15-20
+created: '2026-12-08'
+step: trong-kho
+can_sep: false
+can_sep_reason: ''
+duration_s: 1126.866667
+real_ratio: 0.751
+video_ratio: 0.456
+still_ratio: 0.295
+ai_images:
+  ki: 0
+  illustration: 0
+cards: 0
+scenes: 164
+first_pass_sheet_fail: 0.184
+final_score: 89.3
+full_rerender: 0
+time_min:
+  kich-ban: 519
+  thu-ten-giong: 55
+  ke-hoach-canh-anh-ghep: 427
+  thumbnail-metadata: 506
+  cham-chuong: 158
+  ban-cuoi-chot: 193
+tokens_claude: null
+cost:
+  tts_chars: 23305
+  images: 58
+  vidiq_calls: 4
+  gpt_calls: 31
+  gemini_calls: 53
+drive_link: youtube-drive:10 Raumfahrt (Raumzeugen)/Kho/E006 - Ein Zug am Griff hätte die NASA das erste Treffen im All gekostet
+purge_at: 2026-12-09T13:52
+channel: ''
+published: ''
+core_ver: '579403433063'
+title_approved: Ein Zug am Griff hätte die NASA das erste Treffen im All gekostet
+title_approved_by: Sếp, 2026-12-08, duyệt trực tiếp PA3 (vidIQ 81, ngoại lệ ngoài bảng K & không tên sứ mệnh; đưa Gemini 6
+  vào thumbnail/mô tả/thẻ)
+updated: '2026-12-09T01:52:54'
+phan_vai: v5
+dieu_phoi: gemini-4-neon-medium
+est_minutes: 18.8
+thumb_choice: 2 phương án, Sếp chọn khi đăng
+voice_match: 0.9862
+cap_bonus:
+  voice: 2
+  sheet: 2
+  chapter:ch06: 1
+  chapter:ch03: 1
+metrics:
+  steps:
+    kich-ban:
+      tu: 07:34
+      den: '16:12'
+      phut: 519
+      luot: 13
+      truot: 4
+    thu-ten-giong:
+      tu: '16:22'
+      den: '17:17'
+      phut: 55
+      luot: 14
+      truot: 8
+    ke-hoach-canh-anh-ghep:
+      tu: '17:52'
+      den: 01:00
+      phut: 427
+      luot: 76
+      truot: 54
+    thumbnail-metadata:
+      tu: '16:38'
+      den: 01:04
+      phut: 506
+      luot: 13
+      truot: 6
+    cham-chuong:
+      tu: '22:26'
+      den: 01:04
+      phut: 158
+      luot: 20
+      truot: 10
+    ban-cuoi-chot:
+      tu: '22:14'
+      den: 01:27
+      phut: 193
+      luot: 6
+      truot: 1
+  gates:
+    promise:
+      luot: 1
+      truot: 0
+    facts:
+      luot: 2
+      truot: 1
+    script-machine:
+      luot: 8
+      truot: 2
+    coverage-machine:
+      luot: 18
+      truot: 2
+    coverage:
+      luot: 5
+      truot: 3
+    script:
+      luot: 2
+      truot: 1
+    lexicon:
+      luot: 6
+      truot: 5
+    thumbnail-vidiq:
+      luot: 4
+      truot: 2
+    thumbnail-gpt:
+      luot: 3
+      truot: 2
+    thumbnail:
+      luot: 2
+      truot: 1
+    voice-machine:
+      luot: 4
+      truot: 0
+    voice:
+      luot: 4
+      truot: 3
+    plan-lint:
+      luot: 52
+      truot: 34
+    asset:
+      luot: 12
+      truot: 11
+    meta:
+      luot: 4
+      truot: 1
+    prep-assets:
+      luot: 16
+      truot: 2
+    sheet-run:
+      luot: 12
+      truot: 9
+    audio-master:
+      luot: 1
+      truot: 0
+    frame-check:ch00:
+      luot: 5
+      truot: 2
+    frame-check:ch01:
+      luot: 1
+      truot: 0
+    chapter:
+      luot: 20
+      truot: 10
+    frame-check:ch02:
+      luot: 2
+      truot: 0
+    frame-check:ch03:
+      luot: 6
+      truot: 2
+    frame-check:ch04:
+      luot: 2
+      truot: 1
+    frame-check:ch05:
+      luot: 2
+      truot: 0
+    frame-check:ch06:
+      luot: 4
+      truot: 0
+    frame-check:ch07:
+      luot: 1
+      truot: 0
+    package:
+      luot: 2
+      truot: 1
+    render-check:
+      luot: 1
+      truot: 0
+    vs-reference:
+      luot: 1
+      truot: 0
+    final:
+      luot: 1
+      truot: 0
+  chuong:
+    so_chuong: 8
+    luot: 20
+    truot_luot_dau: 5
+    nhieu_nhat: ch06
+  tong_phut: 1438
+  da_giao_kho: false
+  dung:
+    go_co: 6
+    ap_bang: 5
+    cho_nguoi: 0
+    phut_cho: 0
+    ngoai_le_sep: 0
+  lam_that_phut: 471
+  cho_phut: 970
+  dung_luong:
+    tts_ky_tu: 23305
+    tts_ky_tu_kich_ban: 15043
+    tts_gap: 1.55
+    gemini_luot: 49
+    gemini_phut: 164
+    neon_high_luot: 38
+    gpt_ban_ghi: 200
+    vidiq_luot: 4
+    anh_ai: 27
+  tien_usd:
+    tts: 2.33
+    gemini: 14.7
+    gpt: 10.0
+    anh_ai: 2.7
+    vidiq: 0.4
+    tong_da_biet_gia: 30.13
+  nang_core:
+    sep:
+      truoc_render: 2
+      sau_render: 2
+    chan:
+      truoc_render: 0
+      sau_render: 1
+  token_claude:
+    luot: 974
+    doc_ngu_canh: 158838251
+    ghi_ngu_canh: 5640457
+    dau_ra: 1457319
+drive_url: https://drive.google.com/drive/folders/1z1OhBZh-9syuAbI34ZsweAinVSBQpBsv
+drive_video: Ein Zug am Griff hätte die NASA das erste Treffen im All gekostet.mp4
+drive_video_url: https://drive.google.com/file/d/1L56QXOlyzYFGV56jd4s1ganDqRMYFplc/view
+drive_md5_ok: '2026-12-09T01:52:54'
+thumb_delivered: '2026-12-09T01:52:54'
+thumb_hold_vidiq: false

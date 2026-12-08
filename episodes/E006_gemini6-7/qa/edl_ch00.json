@@ -1,0 +1,273 @@
+{
+  "chapter": "ch00",
+  "_note": "Opus 5.5 High, ke-hoach-chuong + minh-hoa ch00, 2026-12-08. Ước ~70 s (giả định khe giữa đoạn ~0,5 s). Tọa độ lớp PNG/phần tử sa bàn là bản đầu: người chạy máy ghép, render ảnh ghép rồi chỉnh theo PNG thật (vị trí phích cắm trên đuôi tên lửa) trước khi GPT soi. Mốc 'at' theo cú pháp timeline.py.",
+  "scenes": [
+    {
+      "id": "s_ch00_01",
+      "at": "ch00_1",
+      "kind": "still",
+      "src": "I01",
+      "year": 1965,
+      "motion": "in",
+      "anchor": {"x": 0.27, "y": 0.62},
+      "hook": "H01",
+      "_why": "Cảnh mở = hook_rank H01 (S65-59967, Titan II đứng trên bệ 19 trong khói sau tắt máy, đúng sáng 12/12/1965). Sạch tuyệt đối: không caption, không infocard. Đẩy chậm về chân tên lửa. Dài ~6,3 s, cắt đầu ở 'Eine' (~6,3-6,5 s)."
+    },
+    {
+      "id": "s_ch00_02",
+      "at": "ch00_1:Eine-0.2",
+      "kind": "clip",
+      "src": "F01",
+      "in": 694.0,
+      "speed": 0.58,
+      "year": 1965,
+      "_why": "Cú máy khác hẳn cảnh mở (phim màu, tele, tên lửa trắng cạnh tháp, trời trong). Đúng tên lửa GLV-6 trên bệ 19 (hook_rank H02, quay lần phóng 15/12); lời chỉ nói 'eine Titan II mit 136 t', không khẳng định ngày của hình. Speed 0,58 để ~4,3 s lời chỉ ăn ~2,5 s nguồn (694,0-696,5): KHÔNG để lọt khói đánh lửa bắt đầu ~696,8-697,0. Không thẻ tàu (sẽ chép lời; F17 dời ch02_5 nếu cần)."
+    },
+    {
+      "id": "s_ch00_03",
+      "at": "ch00_1:Ganz",
+      "kind": "still",
+      "src": "I07",
+      "year": 1965,
+      "motion": "in",
+      "anchor": {"x": 0.45, "y": 0.27},
+      "infocard": {"type": "time", "text": "12. Dezember 1965 · Startrampe 19", "at": 0.4, "dur": 3.5},
+      "_why": "I07 ngày 12/12/1965: Schirra (đi trước, phù hiệu tên trên ngực) và Stafford (phía sau bên trái) ra bệ: đúng 'Wally Schirra und Tom Stafford'. Anchor giữ mặt kính mũ người trước và đầu người sau. Thẻ mốc đặt ở đây (ảnh đúng 12/12) thay vì cảnh 2 (phim ngày 15/12) để thẻ không gán ngày sai cho hình; facts F18 (12/12/1965), F15 (bệ 19)."
+    },
+    {
+      "id": "s_ch00_04",
+      "at": "ch00_1:Neun-0.2",
+      "kind": "clip",
+      "src": "F01",
+      "in": 686.6,
+      "speed": 0.68,
+      "year": 1965,
+      "_why": "Cận mặt phi hành gia Gemini 6A sau kính mũ, nằm trong khoang (hook_rank H03): câu 'Neun Uhr vierundfünfzig: Zündung.' nghe trên gương mặt người ngồi trên đỉnh tên lửa, không khẳng định hình là lúc đánh lửa. Cú cắt trong nguồn: trước 686,5 là góc trên cao, sau ~688,8 đổi góc → giữ trong 686,6-688,7 (speed 0,68 cho ~3 s cảnh). Người chạy máy kiểm lại khung ra bằng --zoom."
+    },
+    {
+      "id": "s_ch00_05",
+      "at": "ch00_2",
+      "kind": "illus",
+      "depth": true,
+      "year": 1965,
+      "illus_method": "c",
+      "illus_reason": "Không có ảnh/phim phích cắm đuôi (tail plug) của Titan II GLV. Sa bàn chiều sâu (camera nghiêng + 3 lớp depth khác nhau): thân dưới tầng 1 Titan II (asset 9router đất sét, ref I01 + khung F01) trên nền bệ 9router, phích cắm nối đuôi và bệ, tín hiệu chạy tới đồng hồ buồng lái. Facts F19 (phích rời thì đồng hồ trong buồng lái chạy), F17 (Titan II). Rõ là mô hình đất sét, không giả ảnh thật.",
+      "illus": {
+        "method": "c",
+        "camera": {"from": {"s": 1.35, "y": 120, "x": -20, "tilt": 8}, "to": {"s": 1.2, "y": -150, "x": 20, "tilt": 4}},
+        "layers": [
+          {"img": "M01", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.1, "h": 1.304, "depth": 0},
+          {"img": "M04", "role": "subject", "x": 0.2, "y": 0.66, "w": 0.12, "h": 0.213, "depth": 0.6, "pan": 30},
+          {"img": "M02", "role": "subject", "x": 0.56, "y": 0.46, "w": 0.3, "h": 0.8, "depth": 1, "pan": 40},
+          {"img": "M03", "role": "subject", "x": 0.485, "y": 0.825, "w": 0.075, "h": 0.133, "depth": 1, "pan": 40}
+        ],
+        "items": [
+          {"tag": "circle", "x": 931, "y": 891, "r": 85, "color": "ice", "width": 4, "dashed": true, "at": "ch00_2:Rampe", "dur": 0.6},
+          {"tag": "text", "x": 820, "y": 905, "text": "STECKER", "color": "ice", "size": 40, "font": "mono", "anchor": "end", "at": "ch00_2:Rampe+0.2", "dur": 0.6},
+          {"tag": "path", "d": "M900,880 C780,880 620,800 505,725", "color": "ice", "width": 4, "dashed": true, "grow": true, "at": "ch00_2:Abheben", "dur": 1.0},
+          {"tag": "circle", "x": 384, "y": 713, "r": 140, "color": "ice", "width": 4, "dashed": true, "at": "ch00_2:Uhr", "dur": 0.6},
+          {"tag": "text", "x": 384, "y": 885, "text": "COCKPIT-UHR", "color": "ice", "size": 36, "font": "mono", "anchor": "middle", "at": "ch00_2:Uhr+0.2", "dur": 0.6}
+        ]
+      },
+      "_why": "Camera hạ dọc thân từ giữa tầng 1 xuống đuôi trong câu 'Am Heck verbindet ein Stecker Rakete und Rampe'; vòng nét đứt + nhãn STECKER khi phích đã vào khung (từ 'Rampe'); đường tín hiệu nét đứt từ phích tới đồng hồ ở 'Abheben', khoanh đồng hồ ở 'Uhr'. Màu xanh băng = trạng thái bình thường (giả định). Không thẻ thông tin. Dự kiến ~7,5 s. Logo góc phải trên: không phần tử nào ở x>1650, y<200."
+    },
+    {
+      "id": "s_ch00_06",
+      "at": "ch00_3",
+      "kind": "illus",
+      "year": 1965,
+      "illus_method": "c",
+      "illus_reason": "Tiếp sa bàn s_ch00_05, cận đuôi: phích cắm rơi ra quá sớm, dòng thời gian Zündung → 1,2 s. Không có tư liệu thật cho khoảnh khắc phích rơi (F19: 1,2 s là mốc phích rơi, KHÔNG gắn với lúc tắt máy).",
+      "illus": {
+        "method": "c",
+        "camera": {"from": {"s": 1.1, "y": -20, "tilt": 5}, "to": {"s": 1.25, "y": -90, "tilt": 2}},
+        "layers": [
+          {"img": "M01", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.1, "h": 1.304, "depth": 0},
+          {"img": "M02", "role": "subject", "x": 0.6, "y": 0.32, "w": 0.42, "h": 1.12, "depth": 1, "pan": 30},
+          {"img": "M03", "role": "subject", "x": 0.5, "y": 0.93, "w": 0.07, "h": 0.124, "depth": 1.2, "pan": 30}
+        ],
+        "items": [
+          {"tag": "path", "d": "M880,850 L880,990", "color": "red", "width": 6, "grow": true, "at": "ch00_3:heraus", "dur": 0.5},
+          {"tag": "path", "d": "M858,962 L880,994 L902,962", "color": "red", "width": 6, "at": "ch00_3:heraus+0.4", "dur": 0.3},
+          {"tag": "circle", "x": 1025, "y": 915, "r": 42, "color": "red", "width": 4, "dashed": true, "at": "ch00_3:heraus+0.4", "dur": 0.5},
+          {"tag": "line", "x1": 330, "y1": 300, "x2": 900, "y2": 300, "color": "dim", "width": 3, "at": "ch00_3:Eins", "dur": 0.6},
+          {"tag": "circle", "x": 330, "y": 300, "r": 10, "color": "ice", "fill": "ice", "width": 2, "at": "ch00_3:Eins", "dur": 0.4},
+          {"tag": "text", "x": 330, "y": 262, "text": "ZÜNDUNG", "color": "ice", "size": 34, "font": "mono", "anchor": "start", "at": "ch00_3:Eins", "dur": 0.5},
+          {"tag": "line", "x1": 330, "y1": 300, "x2": 900, "y2": 300, "color": "red", "width": 5, "grow": true, "at": "ch00_3:Sekunden-0.4", "dur": 0.8},
+          {"tag": "circle", "x": 900, "y": 300, "r": 12, "color": "red", "fill": "red", "width": 2, "at": "ch00_3:Sekunden+0.4", "dur": 0.4},
+          {"tag": "text", "x": 900, "y": 258, "text": "1,2 s", "color": "red", "size": 52, "font": "sans", "anchor": "middle", "at": "ch00_3:Sekunden+0.4", "dur": 0.5}
+        ]
+      },
+      "_why": "Mũi tên đỏ xuống + ổ cắm trống khoanh đỏ đúng từ 'heraus'; dòng thời gian mảnh ở vùng trời trái (trong khung nhìn cả lúc camera đẩy vào), 'ZÜNDUNG' ở 'Eins', vạch đỏ chạy tới '1,2 s' quanh 'Sekunden'. Số 1,2 s có ở F19. Không dấu X/FALSCH (để dành cú lật lớn). Dự kiến ~6,2 s; khối minh họa liền s05+s06 ~13,7 s (≤ 30 s)."
+    },
+    {
+      "id": "s_ch00_07",
+      "at": "ch00_3:Die#2",
+      "kind": "still",
+      "src": "I01",
+      "year": 1965,
+      "motion": "in",
+      "anchor": {"x": 0.25, "y": 0.6},
+      "hook_reuse": true,
+      "_why": "Dùng lại hình mở 1 lần ở cao trào (hook_reuse), khác khung: đẩy sát thân tên lửa giữa khói (anchor lệch trái, khác cảnh mở). 'Die Rakete steht ... verstummen die Triebwerke': đúng hình tên lửa đứng yên sau tắt máy ngày 12/12. Không chữ. ~5 s."
+    },
+    {
+      "id": "s_ch00_08",
+      "at": "ch00_4",
+      "kind": "still",
+      "src": "I05",
+      "year": 1965,
+      "motion": "in",
+      "anchor": {"x": 0.42, "y": 0.45},
+      "_why": "'Im Cockpit: ein Ring in Form eines D.': buồng lái thật Gemini 6A (Stafford ngồi ghế, đồ áp suất, trước chuyến bay). Ảnh KHÔNG chắc thấy vòng chữ D (vị trí vòng lệch nguồn, facts F25) nên không khoanh, không nhãn vòng; đẩy chậm vào giữa khoang. ~2,8 s."
+    },
+    {
+      "id": "s_ch00_09",
+      "at": "ch00_4:Zug-0.3",
+      "kind": "doc",
+      "src": "I15",
+      "year": 1964,
+      "focus": {"at": "ch00_4:Zug", "x": 0.25, "y": 0.58, "scale": 2.4},
+      "_why": "'Ein Zug, und beide Schleudersitze feuern.': tài liệu gốc NASA-S-64-2586 (chuỗi phóng ghế khỏi bệ), đẩy vào ô EJECTION (ghế bắn ra, lửa pháo dưới ghế) trong 0,3 s đầu, scale 2,4 (≥ 2,2). Chữ tiếng Anh tiêu đề chỉ lộ thoáng trước khi đẩy. I14 (300×280 px) quá nhỏ để làm cảnh: không dùng. ~3,5 s. Doc thứ 1/2 của chương."
+    },
+    {
+      "id": "s_ch00_10",
+      "at": "ch00_4:Nach",
+      "kind": "still",
+      "src": "I22",
+      "year": 1965,
+      "motion": "in",
+      "anchor": {"x": 0.62, "y": 0.2},
+      "infocard": {"type": "person", "text": "Wally Schirra · Kommandant, 42", "at": 0.3, "dur": 3.5},
+      "_why": "I22 ngày 12/12/1965: Schirra (đồ áp suất, mũ kính) bắt tay đội bệ trong phòng trắng. 'Nach den Regeln muss Schirra jetzt ziehen ... Zieht er?': đẩy chậm vào mặt Schirra, anchor giữ mặt kính mũ (không cắt mặt). Thẻ nhân vật lần đầu Schirra được gọi tên và đúng lúc quyết định của ông; facts F25 (chỉ huy), F66 (42 tuổi). Kết cảnh ở 'er' (~7,8 s)."
+    },
+    {
+      "id": "s_ch00_11",
+      "at": "ch00_4:er+0.4",
+      "kind": "black",
+      "_why": "[PAUSE 1.2s] sau 'Zieht er?': màn đen lặng, nhạc tắt hẳn (ý đồ ch00). Dự kiến ≥ 1,2 s (khe PAUSE 1,2 s + khe đoạn). Nếu timeline đo < 1,0 s thì bỏ cảnh này và kéo I22 tới ch00_5."
+    },
+    {
+      "id": "s_ch00_12",
+      "at": "ch00_5",
+      "kind": "clip",
+      "src": "F01",
+      "in": 802.6,
+      "year": 1965,
+      "_why": "'Über ihnen kreist seit fast acht Tagen ihr Ziel: Gemini 7.': phim Gemini 7 trên quỹ đạo quay từ Gemini 6A, cận thân (khung A3/B1/B2). In 802,6 để tránh khung chồng hình (dissolve) quanh 799,9; ra trước khung toàn cảnh ~809. ~4 s. Lời không khẳng định ngày của hình (phim ngày 15/12, cùng tàu)."
+    },
+    {
+      "id": "s_ch00_13",
+      "at": "ch00_5:Warum",
+      "kind": "still",
+      "src": "I04",
+      "year": 1965,
+      "motion": "in",
+      "anchor": {"x": 0.45, "y": 0.6},
+      "_why": "Câu hỏi lớn 'Warum hätte ein einziger Zug ... das erste Treffen im All kosten können?' trên ảnh Gemini 7 chụp từ Gemini 6A trên nền Trái Đất (I04, theo ý đồ): giữ dài, không chữ. Ảnh vuông: anchor y 0,6 giữ trọn khoang + đáy lá vàng. ~6 s."
+    },
+    {
+      "id": "s_ch00_14",
+      "at": "ch00_5:Um",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2182.2,
+      "year": 1965,
+      "_why": "'Um das zu verstehen, gehen wir knapp sieben Wochen zurück.': khoang Gemini lùi vào nền tối (khung B1-B2), cú máy khác F01. Ra trước 2186,8 (sau đó máy lia xuống mây). ~3,4 s."
+    },
+    {
+      "id": "s_ch00_15",
+      "at": "ch00_5:einem-0.3",
+      "kind": "clip",
+      "src": "F02",
+      "in": 2187.8,
+      "year": 1965,
+      "_why": "'Zu einem Ziel, das vom Himmel verschwindet.': chỉ còn mây trôi trên nền xanh, không vật thể nào (khung C) → không gán Gemini 7 thành 'mục tiêu biến mất' (mục tiêu đó là Agena, ch01). Mép kết cấu tối góc phải trên: không có chữ, logo vẫn đủ tương phản (máy tự thêm quầng nếu cần). Hết chương (~3,5 s)."
+    }
+  ],
+  "music": [
+    {"at": "ch00_1", "from": "ch00_1-0.5", "to": "ch00_4:er+0.3", "file": "tension/cinematic-standoff.mp3", "gain_db": -18, "_why": "Căng, dồn tới 'Zieht er?', cắt hẳn trước PAUSE (B.2: tắt nhạc ~1 s trước/đúng câu lật)."},
+    {"at": "ch00_5", "from": "ch00_5", "to": "ch01_1", "file": "mystery/space-ambient-aether.mp3", "gain_db": -20, "_why": "Sau màn lặng: nền bí ẩn mỏng cho câu hỏi lớn và cú lùi thời gian; phiên ch01 được đổi/kéo dài."}
+  ],
+  "sfx": [
+    {"at": "ch00_1:Zündung", "name": "subhit", "gain_db": -10, "vol": 0.45, "_why": "Đánh lửa, trên cận mặt phi hành gia."},
+    {"at": "ch00_2", "name": "whoosh", "gain_db": -14, "vol": 0.3, "_why": "Vào sa bàn, nhỏ (Gemini chê whoosh to là màu trailer)."},
+    {"at": "ch00_3:heraus", "name": "clunk", "gain_db": -12, "vol": 0.35, "_why": "Phích cắm rơi khỏi đuôi, khớp mũi tên đỏ."}
+  ],
+  "images_needed": [
+    {
+      "id": "M01",
+      "origin": "ai",
+      "tool": "9router/cx/gpt-image-2.6-sunburst",
+      "kind": "sabaan",
+      "file": "media/images/M01_pad19-diorama-bg.png",
+      "role": "bg",
+      "size": "1536x1024",
+      "year": 1965,
+      "prompt": "Background plate for a handmade miniature diorama, landscape 3:2. A flat 1960s concrete rocket launch pad deck on the flat Florida coast, seen from a low three-quarter angle. Leave the center of the deck EMPTY (a rocket model will be composited there later): no rocket, no service tower, no gantry, no vehicles, no people. In the middle of the deck a simple dark rectangular flame-deflector opening. Flat sandy scrub terrain and a few low distant buildings as simple matte clay shapes. Matte clay / plaster miniature look with soft diffuse studio light from the upper left, gentle shallow depth of field toward the horizon. Morning sky as a smooth gradient from deep navy (#05080f) at the top to a pale, low-saturation ice blue (#8fd3ff) near the horizon. Muted palette, no orange, no yellow. No text, no lettering, no signs, no logos, no flags. Clearly a scale model, not a photograph.",
+      "refs": ["media/raw/I01-Gemini-6-Titan-II-shutdown-on-LC-19-12-Dec-1965.jpg"],
+      "facts": ["F15", "F18"],
+      "scene_id": "s_ch00_05, s_ch00_06"
+    },
+    {
+      "id": "M02",
+      "origin": "ai",
+      "tool": "9router/cx/gpt-image-2.6-sunburst",
+      "kind": "sabaan",
+      "named": true,
+      "file": "media/images/M02_titan2-glv-aft-clay.png",
+      "role": "subject",
+      "size": "1024x1536",
+      "year": 1965,
+      "prompt": "Matte white clay scale model of the LOWER part of the first stage of a Titan II GLV (Gemini Launch Vehicle), standing vertically on its open steel-frame launch stand, as at Launch Complex 19 in December 1965. Follow the reference photos for shape, proportions and markings: a slender constant-diameter cylinder (about 3 m diameter) with subtle vertical skin panel seams; render areas that are black in the reference as dark-grey clay and white areas as white clay. At the bottom: the aft skirt with exactly TWO first-stage engine nozzles pointing straight down into the opening of a simple open-frame launch stand (pedestal). On the left side of the aft skirt, near the base, a small round EMPTY electrical connector socket (the plug is a separate asset). The rocket body is cut off by the TOP edge of the image (it continues upward out of frame); everything else fully inside the frame with margin. No smoke, no flame, no umbilical tower, no people, no text, no lettering, no flags, no logos. Soft studio light from the upper left, diorama look. Transparent background (PNG with alpha).",
+      "refs": [
+        "media/raw/I01-Gemini-6-Titan-II-shutdown-on-LC-19-12-Dec-1965.jpg",
+        "media/ref/F01_694.5_titan2-lc19.jpg (người chạy máy trích: ffmpeg -ss 694.5 -i media/raw/F01-Project-Gemini-Mission-Review-NASA-1965.webm -frames:v 1 media/ref/F01_694.5_titan2-lc19.jpg)"
+      ],
+      "facts": ["F17", "F19"],
+      "review": "Vật có tên (luật B.5 mục 3): soi 'đúng chi tiết' so ref (thân thon đều, 2 ống phụt tầng 1, vùng đen/trắng theo ảnh, giá phóng khung hở) ĐẠT mới dùng; sai thì làm lại. Chủ thể ảnh thật đã xét trước: I01 tên lửa chỉ ~60 px ngang, bị tháp đỏ và khói che; khung F01 ~40-60 px → không cắt được. Chưa thấy mô hình 3D NASA Titan II GLV trong footage.yaml: người chạy máy kiểm nasa3d trước khi gen.",
+      "scene_id": "s_ch00_05, s_ch00_06"
+    },
+    {
+      "id": "M03",
+      "origin": "ai",
+      "tool": "9router/cx/gpt-image-2.6-sunburst",
+      "kind": "sabaan",
+      "file": "media/images/M03_tail-plug-clay.png",
+      "role": "subject",
+      "size": "1024x1024",
+      "year": 1965,
+      "prompt": "Matte white clay miniature of a generic 1960s heavy cylindrical multi-pin electrical umbilical plug (a rugged round connector with a knurled coupling ring), with a thick dark-grey clay cable leaving it toward the lower left and curving out of the object area. Shown from a three-quarter side view, plug face pointing to the right. Generic shape, no brand, no text, no lettering, no numbers. Soft studio light from the upper left, diorama look matching a white clay rocket model. Whole object inside the frame with margin. Transparent background (PNG with alpha).",
+      "refs": ["media/raw/I01-Gemini-6-Titan-II-shutdown-on-LC-19-12-Dec-1965.jpg"],
+      "facts": ["F19"],
+      "review": "Không có ảnh/bản vẽ phích đuôi GLV thật (illus_reason): dựng phích CHUNG CHUNG, không tên, không chi tiết riêng của GLV; lời chỉ nói 'ein Stecker'. GPT soi: không giả là ảnh thật, đồng bộ ánh sáng với M02.",
+      "scene_id": "s_ch00_05, s_ch00_06"
+    },
+    {
+      "id": "M04",
+      "origin": "ai",
+      "tool": "9router/cx/gpt-image-2.6-sunburst",
+      "kind": "sabaan",
+      "file": "media/images/M04_cockpit-clock-clay.png",
+      "role": "subject",
+      "size": "1024x1024",
+      "year": 1965,
+      "prompt": "Matte white clay miniature of a generic round 1960s aircraft-style elapsed-time clock instrument: thick bezel, a face with simple tick marks only (NO numerals, NO text), two hands, a small knob at the lower right, slightly tilted toward the camera. Generic, no brand, no lettering. Soft studio light from the upper left, diorama look matching a white clay rocket model. Whole object inside the frame with margin. Transparent background (PNG with alpha).",
+      "refs": ["media/raw/I05-Thomas-Stafford-inside-Gemini-6A-spacecraft-preflight.jpg"],
+      "facts": ["F19"],
+      "review": "Đồng hồ chung chung (lời: 'im Cockpit eine Uhr'), không vẽ lại bảng điều khiển Gemini; không số trên mặt đồng hồ (tránh số không có trong facts).",
+      "scene_id": "s_ch00_05"
+    }
+  ],
+  "_checks": {
+    "first_cut": "s_ch00_02 tại ch00_1:Eine-0.2 ≈ 6,3 s (trong 5-8 s); cảnh 1 ảnh I01 toàn cảnh khói cam, cảnh 2 phim tele F01 trời trong: khác cú máy",
+    "open_clean": "s_ch00_01 không caption, không infocard",
+    "depth_before_2min": "s_ch00_05 illus depth (camera tilt + 3 mức depth lớp), ~18,8-26,3 s, ~7,5 s (6-15 s)",
+    "text_layers": "ch00 ~70 s: 2 infocard (time ~10,7 s ở cảnh I07, person ~43,8 s), 0 caption → ≤ 4/phút; không thẻ trong 8 s đầu; không chapter_bar ở ch00",
+    "illus_labels": "4 nhãn, 5 chữ cho cả khối sa bàn (STECKER, COCKPIT-UHR, ZÜNDUNG, 1,2 s)",
+    "real_ratio_est": "không phải tư liệu thật: s05+s06 ~13,7 s + màn đen ~1,3 s ≈ 15 s / ~70 s → tư liệu thật ~79%",
+    "short_scenes": "chỉ màn đen ~1,3 s dưới 2 s; không cảnh < 1 s (nếu màn đen đo < 1 s thì bỏ, xem s_ch00_11)",
+    "stills_once": "I01 dùng 2 lần (mở + hook_reuse khác khung); I07, I22, I05, I04, I15 mỗi ảnh 1 lần. Cần ch01+ tránh dùng lại các ảnh này.",
+    "not_used": "I14 (300×280 px, quá nhỏ); thẻ Stafford 'Tom Stafford · Pilot, 35' (F66) dời sang chương giới thiệu tổ bay để không dồn 3 thẻ vào 45 s đầu; thẻ tàu Titan II (F17) không đặt vì sẽ chép lời"
+  }
+}

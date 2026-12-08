@@ -1,0 +1,140 @@
+{
+ "episode": "E006",
+ "out": "PA2-titan-12sek.jpg",
+ "bo_cuc": "C (dữ liệu: con số lớn '1,2' chiếm khối chữ). Khác PA1: chủ thể là tên lửa + tháp rốn trên bệ 19 (PA1 là người), bố cục số lớn (PA1 chân dung + câu hỏi), cảm xúc giật mình vì máy hỏng trong tích tắc (PA1 là thế khó của một con người).",
+ "cam_xuc": "sốc, tích tắc kỹ thuật",
+ "thay_cho": "PA2-gemini7-30cm.json (trượt bước 5 dòng 13: '30 CM' không có trong 60 giây đầu kịch bản; điều phối chốt giữ kịch bản, đổi số)",
+ "scene_note": "Cảnh có thật 12/12/1965, 9:54 EST, bệ 19 Cape Kennedy: Titan II của Gemini 6 đánh lửa rồi tắt trên bệ (F18-F20), mây khói nâu cam bốc quanh bệ (F31). Chủ thể là chính tên lửa + tháp trên bệ cắt từ ảnh NASA S65-59967 chụp khoảnh khắc đó (I01); nền AI chỉ dựng lại bầu trời buổi sáng và mây khói của cùng ảnh đó (không tên lửa, không tháp thứ hai); hình mờ là chính ảnh I01. Không lửa, không nổ, không cất cánh. Số 1,2 giây có trong hook (F19).",
+ "layers": [
+  {
+   "id": "bg",
+   "role": "bg",
+   "file": "layers/PA2-bg-lc19-sky-smoke.png",
+   "origin": "ai",
+   "model": "cx/gpt-image-2.6-sunburst",
+   "prompt": "Photorealistic 1965 color film photograph look, wide 16:9 landscape, Cape Kennedy, Florida, clear December morning around 10 a.m. Deep blue sky darkening strongly toward the left edge. A large billowing reddish-brown / orange-brown nitrogen tetroxide cloud rises from ground level on the right half of the frame (centered about 70% from the left), drifting sideways along the flat sandy scrub terrain, exactly like the smoke cloud in the attached NASA photo S65-59967, but WITHOUT the rocket and WITHOUT any launch tower in this image: the right-center area just behind where a rocket would stand is filled with the brown smoke cloud; low horizon with a thin strip of distant low 1960s pad buildings far away. No flames, no fire, no explosion. Left 40% of the frame: dark, smooth blue-black sky with no detail (space for text). Moody low-key grade. No rocket, no tower, no people, no text, no logos, no letters, no modern structures.",
+   "refs": [
+    "../../media/raw/I01-Gemini-6-Titan-II-shutdown-on-LC-19-12-Dec-1965.jpg"
+   ],
+   "depicts": "event",
+   "facts": [
+    "F18",
+    "F19",
+    "F20",
+    "F31"
+   ],
+   "people": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "grade": {
+    "brightness": 0.85,
+    "contrast": 1.05,
+    "saturation": 0.95
+   },
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "runner": "gemini-4-neon-medium",
+   "gen_ts": "2026-12-08T16:35:46"
+  },
+  {
+   "id": "ghost",
+   "role": "ghost",
+   "file": "../../media/raw/I01-Gemini-6-Titan-II-shutdown-on-LC-19-12-Dec-1965.jpg",
+   "origin": "real",
+   "source": "I01 NASA S65-59967: Gemini 6 Titan II shutdown on LC-19, 12 Dec 1965",
+   "license": "Public Domain (NASA, US Government work)",
+   "blur": 20,
+   "opacity": 0.12,
+   "box": [
+    0.0,
+    0.0,
+    0.55,
+    1.0
+   ],
+   "gray": false,
+   "people": "none"
+  },
+  {
+   "id": "glow",
+   "role": "atmo",
+   "origin": "code",
+   "glow": {
+    "center": [
+     0.74,
+     0.8
+    ],
+    "radius": 0.4,
+    "color": "#c8643a",
+    "opacity": 0.3
+   }
+  },
+  {
+   "id": "subj",
+   "role": "subject",
+   "file": "layers/PA2-titan-I01.png",
+   "origin": "real_cutout",
+   "source": "I01 NASA S65-59967: Gemini 6 Titan II shutdown on LC-19, 12 Dec 1965 (Rakete + Nabelschnurturm freigestellt, bearbeitet)",
+   "license": "Public Domain (NASA, US Government work)",
+   "cutout": {
+    "src": "../../media/raw/I01-Gemini-6-Titan-II-shutdown-on-LC-19-12-Dec-1965.jpg",
+    "box": [
+     0.14,
+     0.4,
+     0.42,
+     0.88
+    ],
+    "mode": "vision-foreground",
+    "tool": "macOS Vision VNGenerateForegroundInstanceMaskRequest (1 instance) + MinFilter 3 + Gauss 1.0",
+    "note": "Tên lửa Titan II + tháp rốn + bệ, khói bị bỏ (nền AI dựng lại khói)."
+   },
+   "center": [
+    0.725,
+    0.485
+   ],
+   "height": 0.78,
+   "people": "none",
+   "grade": {
+    "brightness": 1.0,
+    "contrast": 1.08,
+    "saturation": 1.0
+   }
+  },
+  {
+   "id": "grain",
+   "role": "atmo",
+   "origin": "code",
+   "grain": 0.03
+  }
+ ],
+ "scrim": {
+  "solid": 0.43,
+  "fade": 0.28,
+  "alpha": 250
+ },
+ "lines": [
+  {
+   "text": "GEMINI 6",
+   "size": 120,
+   "color": "white"
+  },
+  {
+   "text": "1,2",
+   "size": 240,
+   "color": "ice"
+  },
+  {
+   "text": "SEKUNDEN",
+   "size": 120,
+   "color": "white"
+  },
+  {
+   "text": "STARTABBRUCH",
+   "size": 112,
+   "color": "red"
+  }
+ ],
+ "vi": "Gemini 6 - 1,2 giay - huy phong",
+ "text_x": 56,
+ "text_y": 40
+}

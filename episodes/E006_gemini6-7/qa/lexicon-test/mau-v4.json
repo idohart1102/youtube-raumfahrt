@@ -1,0 +1,20 @@
+[
+ {
+  "n": 1,
+  "term": "Gemini 6",
+  "sentence": "Ganz oben, in Gemini 6: Wally Schirra und Tom Stafford.",
+  "sent_to_tts": "Ganz oben, in Gemini 6: Wally Schirra und Tom Stafford.",
+  "lexicon": null,
+  "start": 0.0,
+  "end": 4.9
+ },
+ {
+  "n": 2,
+  "term": "Gemini 6A",
+  "sentence": "Aus Gemini 6 wird Gemini 6A.",
+  "sent_to_tts": "Aus Gemini 6 wird Gemini 6A.",
+  "lexicon": null,
+  "start": 6.1,
+  "end": 8.9
+ }
+]

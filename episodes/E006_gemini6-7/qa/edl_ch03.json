@@ -1,0 +1,339 @@
+{
+  "chapter": "ch03",
+  "chapter_bar": {"left": "9:54 Uhr · 12. Dez. 1965", "right": "11:33 Uhr · Ausstieg"},
+  "scenes": [
+    {
+      "id": "s_ch03_01", "ch": "ch03", "at": "ch03_1", "kind": "still", "src": "I01",
+      "motion": "in", "anchor": {"x": 0.35, "y": 0.6},
+      "why": "Mở chương bằng ảnh thật duy nhất của sự kiện 12/12 (S65-59967), đủ 4,9 s cho tên chương; câu 9:54 đánh lửa."
+    },
+    {
+      "id": "s_ch03_02", "ch": "ch03", "at": "ch03_1:In", "kind": "doc", "src": "I01",
+      "focus": {"at": "ch03_1:In+0.6", "x": 0.263, "y": 0.79, "scale": 2.2},
+      "infocard": {"type": "time", "text": "9:54 Uhr · 12. Dezember 1965", "at": 0.4, "dur": 3.5},
+      "why": "Đẩy vào đuôi Titan II đúng câu „Brennkammern … Stecker am Heck“ (F19); thẻ mốc F18 sau 3,2 s đầu chương, gọn trong cảnh ~7 s."
+    },
+    {
+      "id": "s_ch03_03", "ch": "ch03", "at": "ch03_1:Für", "kind": "still", "src": "I05",
+      "motion": "in", "anchor": {"x": 0.3, "y": 0.45},
+      "why": "„Elektronik an Bord … Uhr im Cockpit“: buồng lái thật Gemini 6A, Stafford trong ghế (S65-59961, cùng loạt ảnh 12/12 với I01)."
+    },
+    {
+      "id": "s_ch03_04", "ch": "ch03", "at": "ch03_2", "kind": "still", "src": "I01",
+      "motion": "out", "anchor": {"x": 0.5, "y": 0.5},
+      "why": "„Doch die Rakete steht“: kéo ra toàn cảnh tháp và khói (khung khác câu 9:54, ý đồ hình)."
+    },
+    {
+      "id": "s_ch03_05", "ch": "ch03", "at": "ch03_2:Sekundenbruchteile", "kind": "still", "src": "I01",
+      "motion": "in", "anchor": {"x": 0.5, "y": 0.5},
+      "why": "Tắt máy, „still auf Rampe 19“: cùng anchor với cảnh trước nên điểm cắt liền (out → in), tránh một ảnh tĩnh > 10 s; nhạc tắt từ „Es wird still“."
+    },
+    {
+      "id": "s_ch03_06", "ch": "ch03", "at": "ch03_3", "kind": "still", "src": "I31",
+      "motion": "in", "anchor": {"x": 0.4, "y": 0.55},
+      "caption": "Wally Schirra im Gemini-Simulator · 1965",
+      "stand_in": "I31 là buồng lái mô phỏng 1965, không phải khoang thật 12/12; lời chỉ nói giọng Schirra trên radio, không khẳng định hình là lúc đó. Chú thích chỉ mô tả cái trong hình.",
+      "why": "Schirra đeo tai nghe trong buồng lái cho câu „Im Funk ist Schirras Stimme“ (F22); bảng phủ chọn I31."
+    },
+    {
+      "id": "s_ch03_07", "ch": "ch03", "at": "ch03_4", "kind": "illus", "depth": true,
+      "illus_method": "b",
+      "illus_reason": "Không có ảnh/phim Al Bean hay phòng điều khiển ở Cape sáng 12/12 trong kho (I06, F01 11:50 đều đợt 15/12). Cách b: ảnh thật I01 cắt phần đuôi Titan II, đưa vào màn hình TV đen trắng 1960 (asset 9router, ref I06/I33); không vẽ người, không thẻ nhân vật Bean (F23, F24).",
+      "num_ok": ["19"],
+      "illus": {
+        "method": "b",
+        "camera": {"from": {"x": 0, "y": 0, "s": 1.0}, "to": {"x": 0, "y": 60, "s": 1.1}},
+        "layers": [
+          {"img": "M31", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.0, "h": 1.0, "depth": 0.2, "pan": 30},
+          {"img": "M32", "role": "bg", "x": 0.5, "y": 0.46, "w": 0.44, "h": 0.587, "depth": 0.6, "pan": 30},
+          {"img": "M33", "role": "subject", "x": 0.5, "y": 0.47, "w": 0.62, "h": 0.83, "depth": 0.6, "pan": 30}
+        ],
+        "items": [
+          {"tag": "rect", "at": "ch03_4:Er", "x": 850, "y": 520, "w": 115, "h": 260, "color": "#8fd3ff", "width": 3, "dashed": true, "grow": true, "dur": 0.8},
+          {"tag": "line", "at": "ch03_4:keine", "x1": 700, "y1": 778, "x2": 1120, "y2": 778, "color": "#8fd3ff", "width": 2, "dashed": true, "grow": true, "dur": 1.0},
+          {"tag": "text", "at": "ch03_4+0.8", "x": 960, "y": 1030, "text": "RAMPE 19", "size": 30, "font": "mono", "anchor": "middle", "color": "#e9eef5"}
+        ]
+      },
+      "why": "Al Bean nhìn đuôi tên lửa qua màn hình (F23): khung nét đứt ở „Er sieht das untere Ende“, vạch nét đứt ngang chân bệ ở „keine Bewegung“ (không chép lời). ~15,7 s, khối liền < 30 s."
+    },
+    {
+      "id": "s_ch03_08", "ch": "ch03", "at": "ch03_5", "kind": "still", "src": "I18",
+      "motion": "in", "anchor": {"x": 0.5, "y": 0.3},
+      "why": "„Stafford sagt später … Hosenboden … Uhr läuft“ (F24, lời Stafford): chân dung Stafford; cắt sớm 0,8 s trước „Und nach den Regeln“ để ảnh tĩnh ≤ 10 s."
+    },
+    {
+      "id": "s_ch03_09", "ch": "ch03", "at": "ch03_5:Und#2-0.8", "kind": "still", "src": "I15",
+      "motion": "in", "anchor": {"x": 0.55, "y": 0.45},
+      "caption": "Ablauf eines Notausstiegs von der Rampe",
+      "why": "„Nach den Regeln muss Schirra ziehen“ (F25, F21): sơ đồ gốc NASA chuỗi phóng ghế từ bệ; anchor giữa (dù, tách ghế), tránh dòng „1.1 SECONDS“ ở góc dưới trái dễ lẫn với 1,2 s."
+    },
+    {
+      "id": "s_ch03_10", "ch": "ch03", "at": "ch03_5:fällt", "kind": "still", "src": "I01",
+      "motion": "in", "anchor": {"x": 0.26, "y": 0.65},
+      "why": "„fällt zurück auf die Rampe. Mit 136 Tonnen Treibstoff“ (F17, F21): đẩy vào chính tên lửa đứng trên bệ; không vẽ cảnh rơi (ý đồ hình), không thẻ vì số đã đọc."
+    },
+    {
+      "id": "s_ch03_11", "ch": "ch03", "at": "ch03_6", "kind": "still", "src": "I17",
+      "motion": "in", "anchor": {"x": 0.5, "y": 0.3},
+      "why": "Lời trích Schirra (F27): chân dung Schirra mặc đồ bay. I22 để dành cho đoạn Wendt (ch03_12) nên không lặp I22 trong 120 s. Nếu ch01/ch02 đã dùng I17 thì đổi sang I22 anchor {x:0.65,y:0.2}."
+    },
+    {
+      "id": "s_ch03_12", "ch": "ch03", "at": "ch03_6:Dann#2", "kind": "doc", "src": "I15",
+      "focus": {"at": "ch03_6:Dann#2+0.5", "x": 0.2, "y": 0.72, "scale": 2.2},
+      "why": "„Tod oder Schleudersitz“ + lặng 1 s + „Was also hätte ein Zug am Ring bedeutet?“: đẩy vào ô EJECTION của sơ đồ gốc (I15 3000 px, nét). Không dùng I14 vì file chỉ 300×280 px, phóng toàn khung sẽ vỡ."
+    },
+    {
+      "id": "s_ch03_13", "ch": "ch03", "at": "ch03_8", "kind": "still", "src": "I05",
+      "motion": "out", "anchor": {"x": 0.35, "y": 0.55},
+      "infocard": {"type": "craft", "text": "Schleudersitz · über 20 g", "at": 1.0, "dur": 3.5},
+      "why": "„Erstens für die beiden Männer … Schleudersitz“: Stafford buộc dây trong ghế phóng thật; thẻ thiết bị F26 (20 g, không chép nguyên lời „Zwanzigfache der Erdbeschleunigung“)."
+    },
+    {
+      "id": "s_ch03_14", "ch": "ch03", "at": "ch03_8:Selbst", "kind": "still", "src": "I18",
+      "motion": "out", "anchor": {"x": 0.5, "y": 0.32},
+      "why": "„Selbst ein gut vorbereiteter Astronaut … Stafford rechnet … Rückenschmerzen“ (F26): Stafford."
+    },
+    {
+      "id": "s_ch03_15", "ch": "ch03", "at": "ch03_9", "kind": "illus", "depth": true,
+      "illus_method": "a",
+      "illus_reason": "Không có ảnh/phim thử ghế ở China Lake trong kho; GPT lượt 1 phán SAI I05, I14, I18 cho câu khẳng định China Lake. Sơ đồ: khoang Gemini đầy O₂ 15-16 psi cạnh khoang thử ở China Lake đầy N₂ (F28), chấm bản đồ China Lake. Không cảnh lửa, không hình Apollo 1 (luật cứng 5).",
+      "num_ok": ["15", "16", "2"],
+      "illus": {
+        "method": "a",
+        "camera": {"from": {"x": 422, "y": 0, "s": 1.25}, "to": {"x": 0, "y": 0, "s": 1.0}},
+        "layers": [
+          {"img": "M34", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.0, "h": 1.0, "depth": 0.15, "pan": 30},
+          {"img": "M36", "role": "bg", "x": 0.86, "y": 0.74, "w": 0.16, "h": 0.329, "depth": 0.3, "pan": 30},
+          {"img": "M35", "role": "subject", "x": 0.28, "y": 0.58, "w": 0.24, "h": 0.427, "depth": 0.5, "pan": 30},
+          {"img": "M35", "role": "subject", "x": 0.62, "y": 0.58, "w": 0.24, "h": 0.427, "depth": 0.5, "pan": 30}
+        ],
+        "items": [
+          {"tag": "circle", "at": "ch03_9:Sauerstoff", "x": 538, "y": 640, "r": 175, "fill": "rgba(143,211,255,0.20)", "color": "#8fd3ff", "width": 0, "dur": 1.2},
+          {"tag": "text", "at": "ch03_9:Sauerstoff", "x": 538, "y": 330, "text": "O₂", "size": 80, "font": "sans", "anchor": "middle", "color": "#8fd3ff"},
+          {"tag": "text", "at": "ch03_9:Seit", "x": 538, "y": 378, "text": "15–16 psi", "size": 28, "font": "mono", "anchor": "middle", "color": "#e9eef5"},
+          {"tag": "circle", "at": "ch03_9:China", "x": 1699, "y": 859, "r": 9, "fill": "#8fd3ff", "color": "#8fd3ff", "width": 0},
+          {"tag": "circle", "at": "ch03_9:China+0.2", "x": 1699, "y": 859, "r": 22, "fill": "none", "color": "#8fd3ff", "width": 2},
+          {"tag": "text", "at": "ch03_9:China", "x": 1699, "y": 1012, "text": "China Lake", "size": 26, "font": "mono", "anchor": "middle", "color": "#e9eef5"},
+          {"tag": "path", "at": "ch03_9:China+0.6", "d": "M 1680 850 Q 1520 840 1420 700", "color": "#8fd3ff", "width": 2, "dashed": true, "grow": true, "dur": 1.0},
+          {"tag": "circle", "at": "ch03_9:Stickstoff", "x": 1190, "y": 640, "r": 175, "fill": "rgba(233,238,245,0.10)", "color": "#e9eef5", "width": 0, "dur": 1.2},
+          {"tag": "text", "at": "ch03_9:Stickstoff", "x": 1190, "y": 330, "text": "N₂", "size": 80, "font": "sans", "anchor": "middle", "color": "#e9eef5"}
+        ]
+      },
+      "why": "Zweitens, khoang O₂ (F28): máy quay mở từ khoang trái sang toàn cảnh, lộ khoang thử + chấm China Lake đúng lúc lời nhắc. 4 nhãn, 6 chữ. ~19,6 s tới „beschreibt“."
+    },
+    {
+      "id": "s_ch03_16", "ch": "ch03", "at": "ch03_9:beschreibt", "kind": "still", "src": "I18",
+      "motion": "in", "anchor": {"x": 0.5, "y": 0.28},
+      "why": "Lời trích Stafford 1997 „zwei Römische Lichter“ (F28): xen ~3,6 s ảnh thật Stafford để khối minh họa liền < 30 s (ý đồ hình)."
+    },
+    {
+      "id": "s_ch03_17", "ch": "ch03", "at": "ch03_9:Was#2", "kind": "illus",
+      "illus_method": "a",
+      "illus_reason": "Tiếp sơ đồ ch03_9 (cùng lớp, khối riêng ~7 s sau ảnh Stafford). Câu Apollo 1 chỉ nhắc, không hình cháy, không hình Apollo 1 (F28 ghi chú, luật cứng 5): chỉ đẩy lại vào khoang O₂ và một vòng đỏ nét đứt.",
+      "num_ok": ["15", "16", "2"],
+      "illus": {
+        "method": "a",
+        "camera": {"from": {"x": 0, "y": 0, "s": 1.0}, "to": {"x": 422, "y": 0, "s": 1.25}},
+        "layers": [
+          {"img": "M34", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.0, "h": 1.0, "depth": 0.15, "pan": 30},
+          {"img": "M36", "role": "bg", "x": 0.86, "y": 0.74, "w": 0.16, "h": 0.329, "depth": 0.3, "pan": 30},
+          {"img": "M35", "role": "subject", "x": 0.28, "y": 0.58, "w": 0.24, "h": 0.427, "depth": 0.5, "pan": 30},
+          {"img": "M35", "role": "subject", "x": 0.62, "y": 0.58, "w": 0.24, "h": 0.427, "depth": 0.5, "pan": 30}
+        ],
+        "items": [
+          {"tag": "circle", "x": 538, "y": 640, "r": 175, "fill": "rgba(143,211,255,0.20)", "color": "#8fd3ff", "width": 0},
+          {"tag": "text", "x": 538, "y": 330, "text": "O₂", "size": 80, "font": "sans", "anchor": "middle", "color": "#8fd3ff"},
+          {"tag": "text", "x": 538, "y": 378, "text": "15–16 psi", "size": 28, "font": "mono", "anchor": "middle", "color": "#e9eef5"},
+          {"tag": "circle", "x": 1190, "y": 640, "r": 175, "fill": "rgba(233,238,245,0.10)", "color": "#e9eef5", "width": 0},
+          {"tag": "text", "x": 1190, "y": 330, "text": "N₂", "size": 80, "font": "sans", "anchor": "middle", "color": "#e9eef5"},
+          {"tag": "circle", "x": 1699, "y": 859, "r": 9, "fill": "#8fd3ff", "color": "#8fd3ff", "width": 0},
+          {"tag": "text", "x": 1699, "y": 1012, "text": "China Lake", "size": 26, "font": "mono", "anchor": "middle", "color": "#e9eef5"},
+          {"tag": "circle", "at": "ch03_9:Apollo", "x": 538, "y": 630, "r": 250, "fill": "none", "color": "#ff5a4f", "width": 3, "dashed": true, "grow": true, "dur": 1.5}
+        ]
+      },
+      "why": "„Was reiner Sauerstoff in einer Kapsel anrichten kann … Apollo 1“: đẩy lại vào khoang O₂, vòng đỏ (màu nguy hiểm) ở „Apollo“; không lửa."
+    },
+    {
+      "id": "s_ch03_18", "ch": "ch03", "at": "ch03_10", "kind": "still", "src": "I01",
+      "motion": "in", "anchor": {"x": 0.26, "y": 0.5},
+      "why": "„Drittens die Mission … Kapsel unbrauchbar“ (F29): khoang Gemini 6 trên đỉnh tên lửa ngày 12/12 (ý đồ hình: I01 khoang trên bệ)."
+    },
+    {
+      "id": "s_ch03_19", "ch": "ch03", "at": "ch03_10:Gemini", "kind": "clip", "src": "F01", "in": 810.8,
+      "infocard": {"type": "craft", "text": "Gemini 7 · Landung am 18. Dezember", "at": 0.5, "dur": 3.5},
+      "why": "„Gemini 7 … nur noch sechs Tage im Orbit“ (F30, F60): phim thật Gemini 7 trên quỹ đạo (F01@810.8, ứng viên B, một cú máy tới ~819.5 s); thẻ mốc hạ cánh F60, không chép „sechs Tage“."
+    },
+    {
+      "id": "s_ch03_20", "ch": "ch03", "at": "ch03_10:wäre#2", "kind": "still", "src": "I04",
+      "motion": "in", "anchor": {"x": 0.55, "y": 0.55},
+      "why": "„kein Start mehr möglich … das erste Treffen im All hätte wohl nicht stattgefunden“: ảnh Gemini 7 chụp từ Gemini 6A, chính cuộc hẹn đã suýt mất."
+    },
+    {
+      "id": "s_ch03_21", "ch": "ch03", "at": "ch03_11", "kind": "still", "src": "I31",
+      "motion": "in", "anchor": {"x": 0.42, "y": 0.6},
+      "stand_in": "I31 buồng lái mô phỏng 1965 (đã dùng ở s_ch03_06, cách ~130 s); lời không khẳng định hình là khoang thật 12/12.",
+      "why": "„Schirra zieht nicht“: Schirra tay trên bảng điều khiển, giữ nhịp im (nhạc tắt 1 s trước câu)."
+    },
+    {
+      "id": "s_ch03_22", "ch": "ch03", "at": "ch03_11:Die", "kind": "still", "src": "I01",
+      "motion": "out", "anchor": {"x": 0.5, "y": 0.5},
+      "why": "„Die Crew hat richtig erkannt … nicht nötig“ (F21): toàn cảnh tên lửa còn nguyên trên bệ."
+    },
+    {
+      "id": "s_ch03_23", "ch": "ch03", "at": "ch03_12", "kind": "still", "src": "I22",
+      "motion": "in", "anchor": {"x": 0.5, "y": 0.2},
+      "caption": "Weißer Raum, Rampe 19 · Morgen des 12. Dezember",
+      "stand_in": "I22 chụp sáng 12/12 trước giờ phóng (Wendt nơ đen, đeo kính, bắt tay Schirra); lời kể Wendt quay lại sau khi khói tan. Cùng ngày, cùng nơi, cùng người; chú thích ghi đúng thời điểm ảnh.",
+      "why": "Guenter Wendt và đội quay lại khoang (F31): I22 là ảnh rõ Wendt duy nhất đủ nét (I16 chỉ 131×298 px, không dùng toàn khung)."
+    },
+    {
+      "id": "s_ch03_24", "ch": "ch03", "at": "ch03_12:Dann", "kind": "still", "src": "I22",
+      "motion": "out", "anchor": {"x": 0.5, "y": 0.6},
+      "why": "„Dann öffnet Wendt die Luken … hilft den beiden heraus“: cắt vào dải dưới cùng ảnh (tay bắt tay, bộ đồ và ống thở), khung khác hẳn cảnh trước."
+    },
+    {
+      "id": "s_ch03_25", "ch": "ch03", "at": "ch03_12:Um", "kind": "still", "src": "I05",
+      "motion": "in", "anchor": {"x": 0.55, "y": 0.4},
+      "infocard": {"type": "time", "text": "11:33 Uhr · Ausstieg aus der Kapsel", "at": 0.5, "dur": 3.5},
+      "why": "„Um elf Uhr dreiunddreißig … steigen Schirra und Stafford aus“ (F31): cửa khoang mở, Stafford trong ghế; thẻ mốc 11:33 (ý đồ hình). I05 lần trước ở s_ch03_13 (~90 s)."
+    },
+    {
+      "id": "s_ch03_26", "ch": "ch03", "at": "ch03_13", "kind": "still", "src": "I01",
+      "motion": "out", "anchor": {"x": 0.5, "y": 0.5},
+      "why": "„Vor der Presse … Stecker … in vier Tagen“ (F33): toàn cảnh bệ (ý đồ hình); không có ảnh họp báo Preston đúng ngày."
+    },
+    {
+      "id": "s_ch03_27", "ch": "ch03", "at": "ch03_14", "kind": "still", "src": "I01",
+      "motion": "in", "anchor": {"x": 0.5, "y": 0.5},
+      "why": "Kết thúc giả „Nur ein Stecker“: cùng anchor cảnh trước nên liền (out → in), đẩy rất chậm; cảnh đầu ch04 cắt thẳng sang đồ thị lực đẩy."
+    }
+  ],
+  "music": [
+    {
+      "file": "tension/cinematic-in-battery.mp3",
+      "from": "ch03", "to": "ch03_6$",
+      "mute": [["ch03_2:Es#2", "ch03_4"]],
+      "fade_in": 1.5, "fade_out": 1.0,
+      "why": "Cao trào bệ phóng. Tắt nhạc từ „Es wird still auf Rampe 19“ qua giọng Schirra trên radio (lặng thật). Hết bài cuối ch03_6, khoảng PAUSE 1 s không nhạc trước câu hỏi lật „Was also hätte ein Zug am Ring bedeutet?“."
+    },
+    {
+      "file": "tension/dark-pulse-the-empty-moons-of-jupiter.mp3",
+      "from": "ch03_7", "to": "ch03_14$",
+      "mute": [["ch03_11-1.0", "ch03_11:Anfang"]],
+      "fade_in": 1.0, "fade_out": 0.6,
+      "why": "Đổi bài ở khối Erstens/Zweitens/Drittens; tắt 1 s trước cú lật „Schirra zieht nicht“; hết ở câu cuối để ch04 cắt thẳng."
+    }
+  ],
+  "sfx": [
+    {"name": "subhit", "at": "ch03_1:zünden", "vol": 0.45},
+    {"name": "clunk", "at": "ch03_1:Stecker", "vol": 0.35},
+    {"name": "subhit", "at": "ch03_2:schaltet", "vol": 0.4},
+    {"name": "whoosh", "at": "ch03_4-0.3", "vol": 0.25},
+    {"name": "clunk", "at": "ch03_7:Zug", "vol": 0.3},
+    {"name": "whoosh", "at": "ch03_9-0.3", "vol": 0.25},
+    {"name": "subhit", "at": "ch03_11", "vol": 0.4},
+    {"name": "clunk", "at": "ch03_12:öffnet", "vol": 0.3}
+  ],
+  "images_needed": [
+    {
+      "id": "M31",
+      "origin": "ai",
+      "tool": "9router/cx/gpt-image-2.6-sunburst",
+      "file": "media/images/M31_blockhouse_konsolen_bg.png",
+      "role": "bg",
+      "prompt": "Matte technical illustration, not a photograph: interior of a 1960s rocket launch-control blockhouse at Cape Kennedy, seen from a seated operator's eye level. Rows of grey-green steel consoles with toggle switches, round analog gauges, small round indicator lamps, a low concrete ceiling with fluorescent tubes. Muted palette built on deep navy #05080f with ice-blue #8fd3ff highlights, soft painterly gradients, slight haze. The central area (middle 65% of width, 10-90% of height) is darker and visually calm because a TV monitor will be composited there. No people, no faces, no readable text, no logos, no modern equipment, no flat screens. 16:9, 1920x1080.",
+      "refs": [
+        "media/raw/I06-Gemini-6-blockhouse-activity-at-Cape-Kennedy.jpg",
+        "media/raw/I33-Mission-Control-Center-Houston-during-Gemini-6-1965.jpg"
+      ],
+      "kind": "illustration",
+      "year": 1965,
+      "facts": ["F23"],
+      "scene_id": "s_ch03_07"
+    },
+    {
+      "id": "M32",
+      "origin": "real_cutout",
+      "src": "I01",
+      "license": "Public Domain (NASA, S65-59967)",
+      "file": "media/images/M32_I01_heck_tv.png",
+      "role": "bg",
+      "prompt": "",
+      "refs": ["media/raw/I01-Gemini-6-Titan-II-shutdown-on-LC-19-12-Dec-1965.jpg"],
+      "cutout_cmd": "magick media/raw/I01-Gemini-6-Titan-II-shutdown-on-LC-19-12-Dec-1965.jpg -crop 400x300+330+720 +repage -resize 1024x768! -colorspace Gray -level 6%,94% -blur 0x0.6 \\( -size 1024x768 pattern:horizontal2 -alpha set -channel A -evaluate set 14% +channel \\) -compose multiply -composite -attenuate 0.12 +noise Gaussian -vignette 0x40 media/images/M32_I01_heck_tv.png  # cắt chữ nhật 4:3 phần thân dưới + đuôi Titan II trên bệ (tên lửa ở ~44% bề ngang khung cắt), đen trắng, vạch quét, nhiễu nhẹ; mép chữ nhật nằm dưới khung M33 nên không cần alpha",
+      "facts": ["F23", "F24"],
+      "scene_id": "s_ch03_07"
+    },
+    {
+      "id": "M33",
+      "origin": "ai",
+      "tool": "9router/cx/gpt-image-2.6-sunburst",
+      "file": "media/images/M33_tv_monitor_1960_bezel.png",
+      "role": "subject",
+      "prompt": "Front view, perfectly straight-on, of a 1960s black-and-white CRT television monitor built into a grey steel console housing, as used in NASA/Air Force launch blockhouses. Canvas 1600x1200 (4:3). The screen opening is a slightly rounded rectangle exactly centered, 71% of canvas width and 71% of canvas height, and MUST be fully transparent (alpha 0) – no glass, no reflection inside the opening. Dark grey enamel bezel, two small round knobs and a small engraved-looking blank plate below the screen (no letters), light wear on edges. Everything outside the housing transparent. Matte illustration style matching a technical-illustration scene, not photographic. No text, no logos, no people.",
+      "refs": [
+        "media/raw/I06-Gemini-6-blockhouse-activity-at-Cape-Kennedy.jpg",
+        "media/raw/I33-Mission-Control-Center-Houston-during-Gemini-6-1965.jpg"
+      ],
+      "kind": "sabaan",
+      "year": 1965,
+      "check": "check_cutout.py; người chạy máy đo lỗ màn hình thật rồi chỉnh x/y/w/h của lớp M32 cho khớp mép trong khung (không để lộ mép chữ nhật M32 ngoài khung).",
+      "facts": ["F23"],
+      "scene_id": "s_ch03_07"
+    },
+    {
+      "id": "M34",
+      "origin": "ai",
+      "tool": "9router/cx/gpt-image-2.6-sunburst",
+      "file": "media/images/M34_zeichentisch_bg.png",
+      "role": "bg",
+      "prompt": "Abstract background for a technical diagram: deep navy #05080f drafting surface with very faint blueprint paper texture, extremely subtle fine technical grid and a few soft ice-blue #8fd3ff light falloffs from the upper left, gentle vignette. Calm, nearly empty, no objects, no text, no numbers, no symbols, no spacecraft. Matte illustration, not photographic. 16:9, 1920x1080.",
+      "refs": [],
+      "kind": "illustration",
+      "year": 1965,
+      "facts": ["F28"],
+      "scene_id": "s_ch03_15"
+    },
+    {
+      "id": "M35",
+      "origin": "ai",
+      "tool": "9router/cx/gpt-image-2.6-sunburst",
+      "file": "media/images/M35_gemini_kapsel_schnitt.png",
+      "role": "subject",
+      "prompt": "Gemini spacecraft reentry module (crew capsule only, without the adapter section), side cut-away technical line drawing, nose pointing up-right at about 35 degrees as in the NASA reference drawing: truncated cone with the cylindrical nose section (RCS/rendezvous section) on top, the large two-hatch crew cabin, two crew couches (ejection seats) side by side with two seated figures in 1960s pressure suits shown only as simple outlines, heat shield at the wide base. Exact proportions, number of hatches and seat arrangement must follow the reference drawings. Thin clean lines in off-white #e9eef5 with ice-blue #8fd3ff accent lines on a fully transparent background, square canvas 1000x1000, subject centered with 6% margin, no fill inside the cabin (interior transparent so a coloured gas glow behind it shows through). No text, no labels, no flags, no fire, no seats being ejected.",
+      "refs": [
+        "media/raw/I14-NASA-technical-diagram-Use-of-Gemini-ejection-seats.jpg",
+        "media/raw/I15-NASA-technical-diagram-Gemini-ejection-sequence-of-events.jpg",
+        "media/raw/I05-Thomas-Stafford-inside-Gemini-6A-spacecraft-preflight.jpg"
+      ],
+      "kind": "sabaan",
+      "named": true,
+      "year": 1965,
+      "check": "Vật có tên: bắt buộc soi „đúng chi tiết“ (review-brief Soi hình mục 11: hình nón, 2 cửa, 2 ghế cạnh nhau, tỉ lệ mũi/khoang/khiên nhiệt) ĐẠT mới dùng; check_cutout.py; lib-add --named --refs ... --review-ok.",
+      "facts": ["F28"],
+      "scene_id": "s_ch03_15"
+    },
+    {
+      "id": "M36",
+      "origin": "real_cutout",
+      "src": "NASA Visible Earth – Blue Marble Next Generation (world.topo.bathy, 21600x10800) + Natural Earth admin-1 (California polygon)",
+      "license": "Public Domain (NASA Visible Earth; Natural Earth public domain)",
+      "file": "media/images/M36_kalifornien_relief.png",
+      "role": "bg",
+      "prompt": "",
+      "refs": [],
+      "cutout_cmd": "Người chạy máy tải Blue Marble NG world.topo.bathy 21600x10800 (NASA Visible Earth, PD) và Natural Earth 10m admin-1 (PD), khai nguồn vào footage.yaml (cutout: true). Cắt pixel x 3330-3954, y 2874-3450 (lon -124.5..-114.1, lat 42.1..32.5, phép chiếu equirectangular), che ngoài đường biên California bằng polygon Natural Earth (alpha 0 ngoài bang), giảm bão hòa 40%, tối 25% cho hợp nền navy, rồi co bề ngang ×0.80 (cos 37°) để đúng tỉ lệ: ảnh ra ~500x577 px (rộng/cao 0.866). Vị trí China Lake (35.69 N, 117.69 W) = (0.655, 0.668) theo bề rộng/cao ảnh; với lớp x .86 y .74 w .16 h .329 thì chấm ở (1699, 859) px trên khung 1920x1080 như items. Đổi kích lớp thì tính lại chấm. check_cutout.py cho mép biên bang.",
+      "facts": ["F28"],
+      "scene_id": "s_ch03_15"
+    }
+  ],
+  "notes_for_runner": [
+    "Mốc thời lượng ước theo mốc giọng gói phiên (gap đoạn ~0,5 s). Cảnh ảnh tĩnh dài nhất: s_ch03_08 (~9,8 s, cắt tại ch03_5:Und#2-0.8), s_ch03_14 (~9,5 s); nếu timeline đo > 10 s thì báo lại Opus, không tự dời mốc.",
+    "Cảnh doc chỉ 2 (s_ch03_02 I01, s_ch03_12 I15), focus bắt đầu trong 1,5 s đầu, scale 2,2.",
+    "I14 (300×280 px) và I16 (131×298 px) không dùng toàn khung vì độ phân giải quá thấp; Wendt dùng I22 (thấy rõ Wendt bên Schirra, 12/12).",
+    "Cần kiểm chéo với chương khác trước khi ghép: I17 (nếu ch01/ch02 đã dùng thì đổi s_ch03_11 sang I22 anchor {x:0.65,y:0.2}); F01 810.8-817.3 (nếu chương hẹn gặp đã dùng đoạn này thì báo Opus chọn lại; F01@803.5 chỉ dài 0,8 s nên không thay được).",
+    "Lặp ảnh có chủ đích (ảnh sự kiện duy nhất / người kể): I01 ×9 khung khác nhau (ý đồ hình), I05 ×3, I18 ×3, I22 ×2 liền (cắt dải khác), I31 ×2 cách ~130 s, I15 ×2 (still rồi doc). Ghi để GPT soi biết là có chủ đích.",
+    "Mật độ chữ: thẻ 9:54 (~5 s), chú thích s_ch03_06 (~29 s), s_ch03_09 (~61 s), thẻ 20 g (~90 s), thẻ Gemini 7 (~144 s), chú thích s_ch03_23 (~169 s), thẻ 11:33 (~183 s): mọi khung 60 s ≤ 3 lớp. Nhãn minh họa không tính.",
+    "SFX 8 điểm (~2,3/phút). Thư mục nhạc: tên file theo đề bài, người chạy máy kiểm có trong music_library, thiếu thì báo."
+  ]
+}

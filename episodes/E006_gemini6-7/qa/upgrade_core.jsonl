@@ -1,0 +1,5 @@
+{"ts": "2026-12-08T07:13:35", "kind": "sep", "from": "dc0d9d777cb4", "to": "ac5ecd3f69c8", "after_render": false, "reason": "MrBeast quyết 2026-12-08: Sếp ghi rõ áp cho E006 (luật thumbnail ghép layer AI v5.7, commit 9ae58fb)"}
+{"ts": "2026-12-08T16:05:56", "kind": "sep", "from": "ac5ecd3f69c8", "to": "cc3ccafa1f25", "after_render": false, "reason": "MrBeast quyết 2026-12-08: Sếp ghi rõ áp cho E006 (đổi gpt-6.2-sol sang 9router cx/gpt-6.2-sol, commit 0f2462e)"}
+{"ts": "2026-12-08T20:37:50", "kind": "sep", "from": "cc3ccafa1f25", "to": "d18579ab3e8f", "after_render": true, "reason": "MrBeast quyết 2026-12-08: Sếp ghi rõ áp cho E006 phân vai model v5.1 (commit a30682c)"}
+{"ts": "2026-12-08T23:39:55", "kind": "sep", "from": "d18579ab3e8f", "to": "2cb0978ec2af", "after_render": true, "reason": "MrBeast quyết 2026-12-08: Sếp ghi rõ áp cho E006 hạ ngưỡng chặn cứng ổ đĩa A9 từ 20 GB xuống 10 GB (commit ea3306c)"}
+{"ts": "2026-12-09T00:00:43", "kind": "chan", "from": "2cb0978ec2af", "to": "579403433063", "after_render": true, "reason": "MrBeast quyết 2026-12-09: nâng ngưỡng swap_max_gb hàng đợi nặng từ 4,0 GB lên 8,0 GB (commit a6a34c9) gỡ treo heavy_slot cho E006"}

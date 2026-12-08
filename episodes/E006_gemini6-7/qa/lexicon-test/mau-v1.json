@@ -1,0 +1,407 @@
+[
+ {
+  "n": 1,
+  "term": "Cape Kennedy",
+  "sentence": "Cape Kennedy, Startrampe 19.",
+  "sent_to_tts": "Cape Kennedy, Startrampe 19.",
+  "lexicon": null,
+  "start": 0.0,
+  "end": 3.0
+ },
+ {
+  "n": 2,
+  "term": "Startrampe 19",
+  "sentence": "Cape Kennedy, Startrampe 19.",
+  "sent_to_tts": "Cape Kennedy, Startrampe 19.",
+  "lexicon": null,
+  "start": 4.2,
+  "end": 7.3
+ },
+ {
+  "n": 3,
+  "term": "Titan II",
+  "sentence": "Eine Titan II mit hundertsechsunddreißig Tonnen Treibstoff.",
+  "sent_to_tts": "Eine Titan II mit hundertsechsunddreißig Tonnen Treibstoff.",
+  "lexicon": null,
+  "start": 8.5,
+  "end": 13.1
+ },
+ {
+  "n": 4,
+  "term": "Gemini 6",
+  "sentence": "Ganz oben, in Gemini 6: Wally Schirra und Tom Stafford.",
+  "sent_to_tts": "Ganz oben, in Gemini 6: Wally Schirra und Tom Stafford.",
+  "lexicon": null,
+  "start": 14.3,
+  "end": 19.2
+ },
+ {
+  "n": 5,
+  "term": "Wally Schirra",
+  "sentence": "Ganz oben, in Gemini 6: Wally Schirra und Tom Stafford.",
+  "sent_to_tts": "Ganz oben, in Gemini 6: Wally Schirra und Tom Stafford.",
+  "lexicon": null,
+  "start": 20.4,
+  "end": 25.3
+ },
+ {
+  "n": 6,
+  "term": "Tom Stafford",
+  "sentence": "Ganz oben, in Gemini 6: Wally Schirra und Tom Stafford.",
+  "sent_to_tts": "Ganz oben, in Gemini 6: Wally Schirra und Tom Stafford.",
+  "lexicon": null,
+  "start": 26.5,
+  "end": 31.5
+ },
+ {
+  "n": 7,
+  "term": "Gemini 7",
+  "sentence": "Über ihnen kreist seit fast acht Tagen ihr Ziel: Gemini 7.",
+  "sent_to_tts": "Über ihnen kreist seit fast acht Tagen ihr Ziel: Gemini 7.",
+  "lexicon": null,
+  "start": 32.7,
+  "end": 37.4
+ },
+ {
+  "n": 8,
+  "term": "Berlin",
+  "sentence": "Sein Chef kommt aus Berlin.",
+  "sent_to_tts": "Sein Chef kommt aus Berlin.",
+  "lexicon": null,
+  "start": 38.6,
+  "end": 40.9
+ },
+ {
+  "n": 9,
+  "term": "Guenter Wendt",
+  "sentence": "Guenter Wendt, 42 Jahre alt, seit 1949 in den USA.",
+  "sent_to_tts": "Guenter Wendt, 42 Jahre alt, seit 1949 in den U-S-A.",
+  "lexicon": null,
+  "start": 42.1,
+  "end": 48.1
+ },
+ {
+  "n": 10,
+  "term": "Pad Leader",
+  "sentence": "Er ist der Pad Leader.",
+  "sent_to_tts": "Er ist der Pad Leader.",
+  "lexicon": null,
+  "start": 49.3,
+  "end": 51.5
+ },
+ {
+  "n": 11,
+  "term": "Agena",
+  "sentence": "Gemini 6 soll im Orbit an ein unbemanntes Ziel heranfliegen und andocken: die Agena.",
+  "sent_to_tts": "Gemini 6 soll im Orbit an ein unbemanntes Ziel heranfliegen und andocken: die Agena.",
+  "lexicon": null,
+  "start": 52.7,
+  "end": 59.0
+ },
+ {
+  "n": 12,
+  "term": "Air Force",
+  "sentence": "Ein Radar der Air Force verfolgt danach etwas, das wie rund fünf Teile aussieht.",
+  "sent_to_tts": "Ein Radar der Air Force verfolgt danach etwas, das wie rund fünf Teile aussieht.",
+  "lexicon": null,
+  "start": 60.2,
+  "end": 65.6
+ },
+ {
+  "n": 13,
+  "term": "No joy",
+  "sentence": "Knapp eine Stunde später kommt die Meldung einer Bodenstation in Australien, in Fliegersprache: „No joy.“",
+  "sent_to_tts": "Knapp eine Stunde später kommt die Meldung einer Bodenstation in Australien, in Fliegersprache: „No joy.“",
+  "lexicon": null,
+  "start": 66.8,
+  "end": 73.9
+ },
+ {
+  "n": 14,
+  "term": "McDonnell",
+  "sentence": "Noch am selben Tag haben zwei Manager des Kapselherstellers McDonnell eine Idee.",
+  "sent_to_tts": "Noch am selben Tag haben zwei Manager des Kapselherstellers McDonnell eine Idee.",
+  "lexicon": null,
+  "start": 75.1,
+  "end": 80.4
+ },
+ {
+  "n": 15,
+  "term": "Gemini 6A",
+  "sentence": "Aus Gemini 6 wird Gemini 6A.",
+  "sent_to_tts": "Aus Gemini 6 wird Gemini 6A.",
+  "lexicon": null,
+  "start": 81.6,
+  "end": 84.4
+ },
+ {
+  "n": 16,
+  "term": "Spirit of ’76",
+  "sentence": "Die beiden Flüge bekommen einen Spitznamen: „Spirit of ’76“.",
+  "sent_to_tts": "Die beiden Flüge bekommen einen Spitznamen: „Spirit of ’76“.",
+  "lexicon": null,
+  "start": 85.6,
+  "end": 90.0
+ },
+ {
+  "n": 17,
+  "term": "Frank Borman",
+  "sentence": "Frank Borman, 37, Kommandant.",
+  "sent_to_tts": "Frank Bormen, 37, Kommandant.",
+  "lexicon": null,
+  "start": 91.2,
+  "end": 95.1
+ },
+ {
+  "n": 18,
+  "term": "Jim Lovell",
+  "sentence": "Jim Lovell, 37, Pilot.",
+  "sent_to_tts": "Jim Lovell, 37, Pilot.",
+  "lexicon": null,
+  "start": 96.3,
+  "end": 99.7
+ },
+ {
+  "n": 19,
+  "term": "Liftoff",
+  "sentence": "Liftoff.",
+  "sent_to_tts": "Liftoff.",
+  "lexicon": null,
+  "start": 100.9,
+  "end": 102.2
+ },
+ {
+  "n": 20,
+  "term": "VW Käfer",
+  "sentence": "Die Kapsel sei kleiner gewesen als die Vordersitze eines VW Käfers.",
+  "sent_to_tts": "Die Kapsel sei kleiner gewesen als die Vordersitze eines VW Käfers.",
+  "lexicon": null,
+  "start": 103.4,
+  "end": 107.6
+ },
+ {
+  "n": 21,
+  "term": "Al Bean",
+  "sentence": "Im Kontrollraum am Cape sitzt Al Bean, selbst Astronaut, vor einem Bildschirm.",
+  "sent_to_tts": "Im Kontrollraum am Cape sitzt Al Bean, selbst Astronaut, vor einem Bildschirm.",
+  "lexicon": null,
+  "start": 108.8,
+  "end": 114.4
+ },
+ {
+  "n": 22,
+  "term": "China Lake",
+  "sentence": "Es gab Versuche in China Lake.",
+  "sent_to_tts": "Es gab Versuche in China Lake.",
+  "lexicon": null,
+  "start": 115.6,
+  "end": 118.0
+ },
+ {
+  "n": 23,
+  "term": "Apollo 1",
+  "sentence": "Was reiner Sauerstoff in einer Kapsel anrichten kann, wird die NASA bei Apollo 1 auf tragische Weise erfahren.",
+  "sent_to_tts": "Was reiner Sauerstoff in einer Kapsel anrichten kann, wird die NASA bei Apollo 1 auf tragische Weise erfahren.",
+  "lexicon": null,
+  "start": 119.2,
+  "end": 127.0
+ },
+ {
+  "n": 24,
+  "term": "Aerojet",
+  "sentence": "Ab sieben Uhr abends nehmen Ingenieure der Triebwerksfirma Aerojet das Triebwerk auseinander.",
+  "sent_to_tts": "Ab sieben Uhr abends nehmen Ingenieure der Triebwerksfirma Aerojet das Triebwerk auseinander.",
+  "lexicon": null,
+  "start": 128.2,
+  "end": 134.2
+ },
+ {
+  "n": 25,
+  "term": "Martin",
+  "sentence": "Die Spur führt nach Baltimore, ins Werk der Firma Martin.",
+  "sent_to_tts": "Die Spur führt nach Baltimore, ins Werk der Firma Martin.",
+  "lexicon": null,
+  "start": 135.4,
+  "end": 139.5
+ },
+ {
+  "n": 26,
+  "term": "Chris Kraft",
+  "sentence": "Die Chefs, unter ihnen Chris Kraft, zünden sich Zigarren an.",
+  "sent_to_tts": "Die Chefs, unter ihnen Chris Kraft, zünden sich Zigarren an.",
+  "lexicon": null,
+  "start": 140.7,
+  "end": 144.8
+ },
+ {
+  "n": 27,
+  "term": "Wostok 3",
+  "sentence": "Damals fliegen die sowjetischen Kapseln Wostok 3 und Wostok 4 in etwa fünf Kilometern Abstand aneinander vorbei.",
+  "sent_to_tts": "Damals fliegen die sowjetischen Kapseln Wostok 3 und Wostok 4 in etwa fünf Kilometern Abstand aneinander vorbei.",
+  "lexicon": null,
+  "start": 146.0,
+  "end": 154.1
+ },
+ {
+  "n": 28,
+  "term": "BEAT ARMY",
+  "sentence": "Darauf steht: BEAT ARMY.",
+  "sent_to_tts": "Darauf steht: BEAT ARMY.",
+  "lexicon": null,
+  "start": 155.3,
+  "end": 158.0
+ },
+ {
+  "n": 29,
+  "term": "West Point",
+  "sentence": "Gemeint ist Borman, als Einziger der vier ein Absolvent der Heeresakademie West Point.",
+  "sent_to_tts": "Gemeint ist Bormen, als Einziger der vier ein Absolvent der Heeresakademie West Point.",
+  "lexicon": null,
+  "start": 159.2,
+  "end": 165.8
+ },
+ {
+  "n": 30,
+  "term": "Jingle Bells",
+  "sentence": "„Jingle Bells.“",
+  "sent_to_tts": "„Jingle Bells.“",
+  "lexicon": null,
+  "start": 167.0,
+  "end": 168.5
+ },
+ {
+  "n": 31,
+  "term": "Little Lady",
+  "sentence": "Ein Modell namens „Little Lady“.",
+  "sent_to_tts": "Ein Modell namens „Little Lady“.",
+  "lexicon": null,
+  "start": 169.7,
+  "end": 172.2
+ },
+ {
+  "n": 32,
+  "term": "Hohner",
+  "sentence": "Von der Firma Hohner.",
+  "sent_to_tts": "Von der Firma Hohner.",
+  "lexicon": null,
+  "start": 173.4,
+  "end": 175.3
+ },
+ {
+  "n": 33,
+  "term": "Trossingen",
+  "sentence": "Gegründet 1857 in Trossingen, im heutigen Baden-Württemberg.",
+  "sent_to_tts": "Gegründet 1857 in Trossingen, im heutigen Baden-Württemberg.",
+  "lexicon": null,
+  "start": 176.5,
+  "end": 181.6
+ },
+ {
+  "n": 34,
+  "term": "Baden-Württemberg",
+  "sentence": "Gegründet 1857 in Trossingen, im heutigen Baden-Württemberg.",
+  "sent_to_tts": "Gegründet 1857 in Trossingen, im heutigen Baden-Württemberg.",
+  "lexicon": null,
+  "start": 182.8,
+  "end": 187.9
+ },
+ {
+  "n": 35,
+  "term": "Smithsonian-Museum",
+  "sentence": "Das Smithsonian-Museum zählt Mundharmonika und Glöckchen zu den ersten Musikinstrumenten, die im All gespielt wurden.",
+  "sent_to_tts": "Das Smithsonian-Museum zählt Mundharmonika und Glöckchen zu den ersten Musikinstrumenten, die im All gespielt wurden.",
+  "lexicon": null,
+  "start": 189.1,
+  "end": 197.1
+ },
+ {
+  "n": 36,
+  "term": "Atlantik",
+  "sentence": "Um zehn Uhr achtundzwanzig landet die Kapsel im westlichen Atlantik.",
+  "sent_to_tts": "Um zehn Uhr achtundzwanzig landet die Kapsel im westlichen Atlantik.",
+  "lexicon": null,
+  "start": 198.3,
+  "end": 203.0
+ },
+ {
+  "n": 37,
+  "term": "USS Wasp",
+  "sentence": "Die Crew bleibt in der Kapsel, als ein Kran sie an Bord des Flugzeugträgers USS Wasp hebt.",
+  "sent_to_tts": "Die Crew bleibt in der Kapsel, als ein Kran sie an Bord des Flugzeugträgers U-S-S Wasp hebt.",
+  "lexicon": null,
+  "start": 204.2,
+  "end": 210.9
+ },
+ {
+  "n": 38,
+  "term": "Mark Twain",
+  "sentence": "Borman liest Mark Twain, „Roughing It“.",
+  "sent_to_tts": "Bormen liest Mark Twain, „Roughing It“.",
+  "lexicon": null,
+  "start": 212.1,
+  "end": 215.5
+ },
+ {
+  "n": 39,
+  "term": "Roughing It",
+  "sentence": "Borman liest Mark Twain, „Roughing It“.",
+  "sent_to_tts": "Bormen liest Mark Twain, „Roughing It“.",
+  "lexicon": null,
+  "start": 216.7,
+  "end": 220.1
+ },
+ {
+  "n": 40,
+  "term": "Drums along the Mohawk",
+  "sentence": "Lovell liest „Drums along the Mohawk“.",
+  "sent_to_tts": "Lovell liest „Drums along the Mohawk“.",
+  "lexicon": null,
+  "start": 221.3,
+  "end": 224.9
+ },
+ {
+  "n": 41,
+  "term": "Sojus 9",
+  "sentence": "Kein Mensch bleibt länger im All, bis 1970 die sowjetische Sojus 9 fliegt.",
+  "sent_to_tts": "Kein Mensch bleibt länger im All, bis 1970 die sowjetische Sojus 9 fliegt.",
+  "lexicon": null,
+  "start": 226.1,
+  "end": 231.8
+ },
+ {
+  "n": 42,
+  "term": "Skylab",
+  "sentence": "In den USA hält der Rekord bis zu den Skylab-Flügen 1973.",
+  "sent_to_tts": "In den U-S-A hält der Rekord bis zu den Skylab-Flügen 1973.",
+  "lexicon": null,
+  "start": 233.0,
+  "end": 238.1
+ },
+ {
+  "n": 43,
+  "term": "Apollo 8",
+  "sentence": "Apollo 8.",
+  "sent_to_tts": "Apollo 8.",
+  "lexicon": null,
+  "start": 239.3,
+  "end": 240.7
+ },
+ {
+  "n": 44,
+  "term": "Apollo 7",
+  "sentence": "Wally Schirra führt im Oktober 1968 Apollo 7, den ersten bemannten Apollo-Flug.",
+  "sent_to_tts": "Wally Schirra führt im Oktober 1968 Apollo 7, den ersten bemannten Apollo-Flug.",
+  "lexicon": null,
+  "start": 241.9,
+  "end": 249.2
+ },
+ {
+  "n": 45,
+  "term": "Apollo 10",
+  "sentence": "Tom Stafford führt 1969 Apollo 10, die Generalprobe für die Mondlandung.",
+  "sent_to_tts": "Tom Stafford führt 1969 Apollo 10, die Generalprobe für die Mondlandung.",
+  "lexicon": null,
+  "start": 250.4,
+  "end": 257.1
+ }
+]

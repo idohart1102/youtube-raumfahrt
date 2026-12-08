@@ -1,0 +1,130 @@
+{
+ "episode": "E006",
+ "out": "PA2-orbit-jagt.jpg",
+ "bo_cuc": "C (dữ liệu: sơ đồ quỹ đạo hội ngộ). Khác PA1 về chủ thể (tàu Gemini 7 thật thay người), bố cục (sơ đồ hai quỹ đạo + đường đuổi thay chân dung bán thân) và cảm xúc (cuộc đuổi chính xác trên quỹ đạo thay thế khó trên bệ phóng); tránh A của E005 vì điểm nhìn là đồ họa quỹ đạo.",
+ "cam_xuc": "căng thẳng của cuộc đuổi, kinh ngạc",
+ "thay_cho": "PA2-titan-12sek.json (Carbon qc-thumbnail_v1: lơ lửng chân bệ, bố cục A đội lốt C, '1,2 SEKUNDEN STARTABBRUCH' trái F19-F20, chữ < 110 px)",
+ "scene_note": "Cảnh có thật 15/12/1965: Gemini 6A vào quỹ đạo thấp hơn (161 × 259 km), chậm sau Gemini 7 khoảng 1.900-2.000 km, bay nhanh hơn rồi đuổi kịp và áp sát (F43-F47). Chủ thể là ảnh thật Gemini 7 chụp từ Gemini 6A trong lúc hội ngộ (I03), hình mờ là ảnh thật Gemini 6A chụp từ Gemini 7 (I27). Nền AI chỉ là chân trời Trái Đất chung (generic). Sơ đồ dựng bằng code là đồ họa minh họa rõ ràng (vòng quỹ đạo, đường đuổi nét đứt, chấm 6A), không giả ảnh chụp, không tỉ lệ thật; không thêm vật nào chưa có.",
+ "layers": [
+  {
+   "id": "bg",
+   "role": "bg",
+   "file": "layers/PA2-bg-earth-limb.png",
+   "origin": "ai",
+   "model": "cx/gpt-image-2.6-sunburst",
+   "prompt": "Photorealistic view from low Earth orbit (about 300 km altitude), 1965 Gemini-era 70 mm Hasselblad color film look, wide 16:9 landscape. Pure black space fills the upper and left part of the frame. The curved Earth limb runs diagonally across the lower right: thin bright blue atmosphere line, white cloud bands over deep blue ocean, gentle curvature. The left 45% of the frame stays almost black with only a faint dark blue haze (space for text). No stars visible (daylight exposure). Match colors, grain and Earth appearance of the attached NASA photos taken from Gemini 6A and Gemini 7 in December 1965. Empty scene: no spacecraft, no satellites, no space station, no debris, no people, no text, no logos.",
+   "refs": [
+    "../../media/raw/I02-Gemini-7-seen-from-Gemini-6A-during-rendezvous.jpg",
+    "../../media/raw/I04-Gemini-7-in-orbit-photographed-from-Gemini-6A.jpg",
+    "../../media/raw/I30-Earth-and-sky-seen-from-Gemini-6A-on-16-Dec-1965.jpg"
+   ],
+   "depicts": "generic",
+   "people": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "grade": {
+    "brightness": 0.9,
+    "contrast": 1.05,
+    "saturation": 1.0
+   },
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "runner": "gemini-4-neon-medium",
+   "gen_ts": "2026-12-08T16:29:17"
+  },
+  {
+   "id": "orbits",
+   "role": "atmo",
+   "origin": "code",
+   "under": true,
+   "file": "layers/PA2-orbit-diagram.png",
+   "blend": "screen",
+   "opacity": 0.95,
+   "glow": {
+    "center": [
+     0.75,
+     0.3
+    ],
+    "radius": 0.3,
+    "color": "#8fd3ff",
+    "opacity": 0.18
+   },
+   "note": "Sơ đồ quỹ đạo dựng bằng code (PIL): vòng ngoài liền màu ice = quỹ đạo Gemini 7, vòng trong nét đứt xám = quỹ đạo thấp của Gemini 6A, đường nét đứt trắng = đường đuổi lên của 6A tới vị trí Gemini 7; đồng tâm với chân trời của nền. Script scratchpad orbit.py tham số 960 110 40, nét 5/3/5 px, chấm 6A 15 px."
+  },
+  {
+   "id": "ghost",
+   "role": "ghost",
+   "file": "../../media/raw/I27-Gemini-6A-seen-from-Gemini-7-in-orbit-15-Dec-1965.jpg",
+   "origin": "real",
+   "source": "I27 NASA: Gemini 6A seen from Gemini 7 in orbit, 15 Dec 1965",
+   "license": "Public Domain (NASA, US Government work)",
+   "blur": 18,
+   "opacity": 0.22,
+   "box": [
+    0.0,
+    0.0,
+    0.55,
+    1.0
+   ],
+   "gray": false,
+   "people": "none"
+  },
+  {
+   "id": "subj",
+   "role": "subject",
+   "file": "layers/PA2-gemini7-I03-v2.png",
+   "origin": "real_cutout",
+   "source": "I03 NASA: Gemini 7 close-up from Gemini 6A over Earth, 15 Dec 1965 (freigestellt, bearbeitet)",
+   "license": "Public Domain (NASA, US Government work)",
+   "cutout": {
+    "src": "../../media/raw/I03-Gemini-7-close-up-from-Gemini-6A-over-Earth.jpg",
+    "box": [
+     0.22,
+     0.32,
+     0.72,
+     0.78
+    ],
+    "mode": "vision-foreground",
+    "tool": "macOS Vision VNGenerateForegroundInstanceMaskRequest (1 instance) + MinFilter 3 + Gauss 1.2"
+   },
+   "center": [
+    0.75,
+    0.31
+   ],
+   "height": 0.48,
+   "people": "none"
+  },
+  {
+   "id": "grain",
+   "role": "atmo",
+   "origin": "code",
+   "grain": 0.03
+  }
+ ],
+ "scrim": {
+  "solid": 0.3,
+  "fade": 0.32,
+  "alpha": 240
+ },
+ "lines": [
+  {
+   "text": "GEMINI 6",
+   "size": 162,
+   "color": "white"
+  },
+  {
+   "text": "JAGT",
+   "size": 162,
+   "color": "ice"
+  },
+  {
+   "text": "GEMINI 7",
+   "size": 162,
+   "color": "white"
+  }
+ ],
+ "vi": "Gemini 6 duoi theo Gemini 7",
+ "text_x": 56,
+ "text_y": 80
+}

@@ -1,0 +1,95 @@
+{
+ "spec": "PA1-schirra-titan.json",
+ "episode": "E006",
+ "ts": "2026-12-08T16:45:21",
+ "errors": [],
+ "warnings": [
+  "subj: chủ thể chạm biên ảnh 15% chu vi (có thể bị cắt cụt)"
+ ],
+ "out": "PA1-schirra-titan.jpg",
+ "sha": "95fd3ba16da0d42a",
+ "metrics": {
+  "text": [
+   {
+    "text": "GEMINI 6",
+    "contrast_p95": 7.57,
+    "bg_std": 0.042,
+    "bg_mean": 0.14
+   },
+   {
+    "text": "ZIEHT",
+    "contrast_p95": 10.7,
+    "bg_std": 0.044,
+    "bg_mean": 0.133
+   },
+   {
+    "text": "ER?",
+    "contrast_p95": 11.31,
+    "bg_std": 0.045,
+    "bg_mean": 0.113
+   }
+  ],
+  "seam_jump": 0.036
+ },
+ "ok": true,
+ "layers": [
+  {
+   "id": "bg",
+   "role": "bg",
+   "file": "layers/PA1-bg-titan-lc19-dof.png",
+   "origin": "ai",
+   "model": "cx/gpt-image-2.6-sunburst",
+   "prompt": "Photorealistic 1965 color film photograph look, wide 16:9 landscape. A Gemini-Titan II launch vehicle (Titan II GLV: slender two-stage rocket, white upper section with black roll pattern bands and a small black-and-white Gemini capsule on top, no launch escape tower) standing upright on Launch Complex 19 at Cape Kennedy, Florida, on a clear December morning. The engines have just shut down a second after ignition: a dense reddish-brown / orange-brown nitrogen tetroxide cloud billows around the base and drifts sideways along the ground, the rocket itself intact, not lifting off, no flames, no explosion. The red service tower (erector) is lowered/retracted beside the pad, umbilical tower on the side, flat sandy scrub terrain, low horizon. Place the rocket slightly right of center (about 58% from left edge), rocket tip in the upper third. Left 40% of the frame: dark, calm sky and smoke gradient with no detail (space for text). Moody low-key grade, deep blue-gray sky darkened toward the left, warm brown-orange smoke as the only warm color. Match the vehicle, pad structures and smoke colour of the attached NASA photo S65-59967. No people, no text, no logos, no letters, no modern structures, no ISS, no SpaceX, no other rockets.",
+   "refs": [
+    "../../media/raw/I01-Gemini-6-Titan-II-shutdown-on-LC-19-12-Dec-1965.jpg"
+   ],
+   "depicts": "event",
+   "facts": [
+    "F18",
+    "F19",
+    "F20",
+    "F31"
+   ],
+   "people": "none",
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "runner": "gemini-4-neon-medium",
+   "sha": "f06bda3e042e5d5e"
+  },
+  {
+   "id": "ghost",
+   "role": "ghost",
+   "file": "../../media/raw/I15-NASA-technical-diagram-Gemini-ejection-sequence-of-events.jpg",
+   "origin": "real",
+   "source": "I15 NASA technical diagram: Gemini off-the-pad ejection sequence of events (NASA)",
+   "license": "Public Domain (NASA, US Government work)",
+   "people": "none",
+   "sha": "a4681cf11ecd03d8"
+  },
+  {
+   "id": "glow",
+   "role": "atmo",
+   "origin": "code"
+  },
+  {
+   "id": "subj",
+   "role": "subject",
+   "file": "layers/PA1-schirra-I07-halb-fade.png",
+   "origin": "real_cutout",
+   "source": "I07 NASA S65-61916: Gemini 6 prelaunch activity at Cape Kennedy, 12 Dec 1965 (Wally Schirra auf dem Weg zur Rampe 19; freigestellt, bearbeitet)",
+   "license": "Public Domain (NASA, US Government work)",
+   "people": "real_photo",
+   "sha": "7814210609a3eee2"
+  },
+  {
+   "id": "grain",
+   "role": "atmo",
+   "origin": "code"
+  }
+ ],
+ "scene_note": "Cảnh có thật trong cùng một buổi sáng 12/12/1965 ở bệ 19 Cape Kennedy: Titan II của Gemini 6 vừa tắt máy và bốc mây khói nâu cam quanh đuôi (ảnh thật I01, F18-F20, F31), Wally Schirra trong đồ bay thật đi ra bệ 19 sáng hôm đó (ảnh thật I07, S65-61916). Ghép là góc nhìn minh họa của cùng một sự kiện; không vẽ ghế phóng bắn ra, không lửa, không nổ (những thứ chưa từng xảy ra); hình mờ là sơ đồ phóng ghế khỏi bệ thật của NASA (I15), là quy trình có thật mà Schirra đã không kích hoạt (F25).",
+ "lines": [
+  "GEMINI 6",
+  "ZIEHT",
+  "ER?"
+ ]
+}

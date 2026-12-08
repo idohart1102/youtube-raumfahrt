@@ -1,0 +1,626 @@
+F01:
+  file: media/raw/F01-Project-Gemini-Mission-Review-NASA-1965.webm
+  kind: video
+  url: https://upload.wikimedia.org/wikipedia/commons/1/13/Project_Gemini_Mission_Review_NASA_1965.webm
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  archive: Wikimedia Commons / NASA
+  year: 1965
+  title: Project Gemini Mission Review NASA 1965
+  duration_s: 951.57
+  width: 678
+  height: 442
+  added: '2026-12-08'
+F02:
+  file: media/raw/F02-HD-049-Mercury-Gemini-Apollo-Resource-Reel-1-Silent.mp4
+  kind: video
+  url: https://images-assets.nasa.gov/video/HD%20049%20Mercury_Gemini_Apollo_Resource%20Reel%201/HD%20049%20Mercury_Gemini_Apollo_Resource%20Reel%201~medium.mp4
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  archive: NASA Image and Video Library
+  year: 1965
+  title: HD 049 Mercury Gemini Apollo Resource Reel 1 (Silent)
+  duration_s: 3603.67
+  width: 1280
+  height: 720
+  added: '2026-12-08'
+F03:
+  file: media/raw/F03-Small-Steps-Giant-Strides-NARA.mp4
+  title: Small Steps Giant Strides (NARA)
+  archive: archive.org / FedFlix (NARA ARC 1162395)
+  url: https://archive.org/download/gov.archives.arc.1162395/gov.archives.arc.1162395_512kb.mp4
+  license: CC0 1.0 Public Domain (NARA / FedFlix)
+  credit: NASA / National Archives (NARA)
+  year: 1973
+  kind: video
+  death_audio: false
+  rejected: không dùng trong edl.json cuối (dọn theo luật cứng 13)
+  deleted: '2026-12-08'
+F04:
+  file: media/raw/F04-NASA-Destination-Tomorrow-DT9-Project-Gemini.mp4
+  title: NASA Destination Tomorrow DT9 Project Gemini
+  archive: archive.org / NASA
+  url: https://archive.org/download/NasaDestinationTomorrow-Dt9-ProjectGemini/NASADT9-ProjectGemini.mp4
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  year: 2004
+  kind: video
+  death_audio: false
+A01:
+  file: media/raw/A01-Project-Gemini-Highlights-NASA-Audio.mp3
+  title: Project Gemini Highlights (NASA Audio)
+  archive: archive.org / NASA Audio Collection
+  url: https://archive.org/download/ProjectGeminiHighlights/ProjectGeminiHighlights.mp3
+  license: Public Domain Mark 1.0 (NASA JSC)
+  credit: NASA JSC
+  year: 1965
+  kind: audio
+  death_audio: false
+I01:
+  file: media/raw/I01-Gemini-6-Titan-II-shutdown-on-LC-19-12-Dec-1965.jpg
+  kind: image
+  url: https://images-assets.nasa.gov/image/S65-59967/S65-59967~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  archive: NASA Image and Video Library (S65-59967)
+  year: 1965
+  title: Gemini 6 Titan II shutdown on LC-19 (12 Dec 1965)
+  added: '2026-12-08'
+I02:
+  file: media/raw/I02-Gemini-7-seen-from-Gemini-6A-during-rendezvous.jpg
+  kind: image
+  url: https://images-assets.nasa.gov/image/S65-63188/S65-63188~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  archive: NASA Image and Video Library (S65-63188)
+  year: 1965
+  title: Gemini 7 seen from Gemini 6A during rendezvous
+  added: '2026-12-08'
+I03:
+  file: media/raw/I03-Gemini-7-close-up-from-Gemini-6A-over-Earth.jpg
+  kind: image
+  url: https://images-assets.nasa.gov/image/S65-63189/S65-63189~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  archive: NASA Image and Video Library (S65-63189)
+  year: 1965
+  title: Gemini 7 close-up from Gemini 6A over Earth
+  added: '2026-12-08'
+I04:
+  file: media/raw/I04-Gemini-7-in-orbit-photographed-from-Gemini-6A.jpg
+  kind: image
+  url: https://images-assets.nasa.gov/image/S65-63220/S65-63220~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  archive: NASA Image and Video Library (S65-63220)
+  year: 1965
+  title: Gemini 7 in orbit photographed from Gemini 6A
+  added: '2026-12-08'
+I05:
+  file: media/raw/I05-Thomas-Stafford-inside-Gemini-6A-spacecraft-preflight.jpg
+  kind: image
+  url: https://images-assets.nasa.gov/image/S65-59961/S65-59961~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  archive: NASA Image and Video Library (S65-59961)
+  year: 1965
+  title: Thomas Stafford inside Gemini 6A spacecraft preflight
+  added: '2026-12-08'
+I06:
+  file: media/raw/I06-Gemini-6-blockhouse-activity-at-Cape-Kennedy.jpg
+  kind: image
+  url: https://images-assets.nasa.gov/image/s65-61804/s65-61804~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  archive: NASA Image and Video Library (s65-61804)
+  year: 1965
+  title: Gemini 6 blockhouse activity at Cape Kennedy
+  added: '2026-12-08'
+I07:
+  file: media/raw/I07-Gemini-6-prelaunch-activity-at-Cape-Kennedy-12-Dec-1965.jpg
+  kind: image
+  url: https://images-assets.nasa.gov/image/s65-61916/s65-61916~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  archive: NASA Image and Video Library (s65-61916)
+  year: 1965
+  title: Gemini 6 prelaunch activity at Cape Kennedy (12 Dec 1965)
+  added: '2026-12-08'
+I08:
+  file: media/raw/I08-Mission-Control-Center-Houston-during-Gemini-7-Chris-Kraft.jpg
+  kind: image
+  url: https://images-assets.nasa.gov/image/s65-60039/s65-60039~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  archive: NASA Image and Video Library (s65-60039)
+  year: 1965
+  title: Mission Control Center Houston during Gemini 7 (Chris Kraft)
+  added: '2026-12-08'
+I09:
+  file: media/raw/I09-Gemini-7-prime-crew-Frank-Borman-and-Jim-Lovell-portrait.jpg
+  kind: image
+  url: https://images-assets.nasa.gov/image/s65-41825/s65-41825~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  archive: NASA Image and Video Library (s65-41825)
+  year: 1965
+  title: Gemini 7 prime crew Frank Borman and Jim Lovell portrait
+  added: '2026-12-08'
+I10:
+  file: media/raw/I10-Frank-Borman-preflight-physical-Gemini-7.jpg
+  kind: image
+  url: https://images-assets.nasa.gov/image/S65-60603/S65-60603~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  archive: NASA Image and Video Library (S65-60603)
+  year: 1965
+  title: Frank Borman preflight physical Gemini 7
+  added: '2026-12-08'
+I11:
+  file: media/raw/I11-Gemini-6-recovery-USS-Wasp-Spirit-of-76-sign-16-Dec-1965.jpg
+  kind: image
+  url: https://images-assets.nasa.gov/image/s65-59990/s65-59990~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  archive: NASA Image and Video Library (s65-59990)
+  year: 1965
+  title: Gemini 6 recovery USS Wasp Spirit of 76 sign (16 Dec 1965)
+  added: '2026-12-08'
+I12:
+  file: media/raw/I12-Technicians-assist-Gemini-7-prime-crew-in-systems-checks.jpg
+  kind: image
+  url: https://images-assets.nasa.gov/image/s65-61835/s65-61835~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  archive: NASA Image and Video Library (s65-61835)
+  year: 1965
+  title: Technicians assist Gemini 7 prime crew in systems checks
+  added: '2026-12-08'
+I13:
+  file: media/raw/I13-Gemini-6-Beat-Army-sign-held-in-window-during-rendezvous.jpg
+  kind: image
+  url: https://upload.wikimedia.org/wikipedia/commons/3/34/Gemini_6_Beat_Army_sign.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  archive: Wikimedia Commons / NASA
+  year: 1965
+  title: Gemini 6 Beat Army sign held in window during rendezvous
+  added: '2026-12-08'
+I14:
+  file: media/raw/I14-NASA-technical-diagram-Use-of-Gemini-ejection-seats.jpg
+  kind: doc
+  url: https://upload.wikimedia.org/wikipedia/commons/b/b3/Use_of_Gemini_ejection_seats.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  archive: Wikimedia Commons / NASA
+  year: 1964
+  title: 'NASA technical diagram: Use of Gemini ejection seats'
+  added: '2026-12-08'
+I15:
+  file: media/raw/I15-NASA-technical-diagram-Gemini-ejection-sequence-of-events.jpg
+  kind: doc
+  url: https://upload.wikimedia.org/wikipedia/commons/b/b5/Gemini_ejection_-_sequence_of_events.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  archive: Wikimedia Commons / NASA
+  year: 1964
+  title: 'NASA technical diagram: Gemini ejection sequence of events'
+  added: '2026-12-08'
+I16:
+  file: media/raw/I16-Pad-Leader-Guenter-Wendt-portrait-NASA.jpg
+  kind: image
+  url: https://upload.wikimedia.org/wikipedia/commons/b/bf/Guenter_Wendt.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  archive: Wikimedia Commons / NASA
+  year: 1965
+  title: Pad Leader Guenter Wendt portrait (NASA)
+  added: '2026-12-08'
+  person: Guenter Wendt
+I17:
+  file: media/raw/I17-Astronaut-Walter-M-Wally-Schirra-suited-portrait.jpg
+  kind: image
+  url: https://images-assets.nasa.gov/image/s62-08774/s62-08774~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  archive: NASA Image and Video Library (s62-08774)
+  year: 1962
+  title: Astronaut Walter M. Wally Schirra suited portrait
+  added: '2026-12-08'
+I18:
+  file: media/raw/I18-Astronaut-Thomas-P-Stafford-portrait.jpg
+  kind: image
+  url: https://images-assets.nasa.gov/image/s66-15994/s66-15994~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  archive: NASA Image and Video Library (s66-15994)
+  year: 1966
+  title: Astronaut Thomas P. Stafford portrait
+  added: '2026-12-08'
+  person: Thomas Stafford
+I19:
+  file: media/raw/I19-Gemini-7-prime-and-backup-crew-Borman-Lovell-White-Collins.jpg
+  kind: image
+  url: https://images-assets.nasa.gov/image/S65-41828/S65-41828~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  archive: NASA Image and Video Library (S65-41828)
+  year: 1965
+  title: Gemini 7 prime and backup crew (Borman, Lovell, White, Collins)
+  added: '2026-12-08'
+I20:
+  file: media/raw/I20-Astronaut-Frank-Borman-portrait.jpg
+  kind: image
+  url: https://images-assets.nasa.gov/image/9600918/9600918~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  archive: NASA Image and Video Library (9600918)
+  year: 1964
+  title: Astronaut Frank Borman portrait
+  added: '2026-12-08'
+  person: Frank Borman
+I21:
+  file: media/raw/I21-Astronaut-James-A-Lovell-Jr-portrait.jpg
+  kind: image
+  url: https://images-assets.nasa.gov/image/S70-34268/S70-34268~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  archive: NASA Image and Video Library (S70-34268)
+  year: 1970
+  title: Astronaut James A. Lovell Jr. portrait
+  added: '2026-12-08'
+  person: Jim Lovell
+I22:
+  file: media/raw/I22-Wally-Schirra-prelaunch-activity-Gemini-6-12-Dec-1965.jpg
+  title: Wally Schirra prelaunch activity Gemini 6 (12 Dec 1965)
+  archive: NASA Image and Video Library (s65-61912)
+  url: https://images-assets.nasa.gov/image/s65-61912/s65-61912~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  year: 1965
+  kind: image
+  death_audio: false
+  person: Wally Schirra
+I23:
+  file: media/raw/I23-Atlas-Agena-liftoff-for-Gemini-6-target-25-Oct-1965.jpg
+  title: Atlas-Agena liftoff for Gemini 6 target (25 Oct 1965)
+  archive: NASA Image and Video Library (S65-56161)
+  url: https://images-assets.nasa.gov/image/S65-56161/S65-56161~orig.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  year: 1965
+  kind: image
+  death_audio: false
+I24:
+  file: media/raw/I24-Atlas-Agena-on-Launch-Complex-14-for-Gemini-6-25-Oct-1965.jpg
+  title: Atlas-Agena on Launch Complex 14 for Gemini 6 (25 Oct 1965)
+  archive: NASA Image and Video Library (S65-57967)
+  url: https://images-assets.nasa.gov/image/S65-57967/S65-57967~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  year: 1965
+  kind: image
+  death_audio: false
+I25:
+  file: media/raw/I25-Thomas-Stafford-and-Wally-Schirra-suiting-up-22-Oct-1965.jpg
+  title: Thomas Stafford and Wally Schirra suiting up (22 Oct 1965)
+  archive: NASA Image and Video Library (S65-56151)
+  url: https://images-assets.nasa.gov/image/S65-56151/S65-56151~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  year: 1965
+  kind: image
+  death_audio: false
+I26:
+  file: media/raw/I26-Gemini-6-prime-crew-Schirra-and-Stafford-press-conference-19.jpg
+  title: Gemini 6 prime crew Schirra and Stafford press conference (1965)
+  archive: NASA Image and Video Library (s65-19406)
+  url: https://images-assets.nasa.gov/image/s65-19406/s65-19406~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  year: 1965
+  kind: image
+  death_audio: false
+I27:
+  file: media/raw/I27-Gemini-6A-seen-from-Gemini-7-in-orbit-15-Dec-1965.jpg
+  title: Gemini 6A seen from Gemini 7 in orbit (15 Dec 1965)
+  archive: NASA Image and Video Library (s65-64040)
+  url: https://images-assets.nasa.gov/image/s65-64040/s65-64040~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  year: 1965
+  kind: image
+  death_audio: false
+I28:
+  file: media/raw/I28-Gemini-6-prime-crew-insertion-on-LC-19-25-Oct-1965.jpg
+  title: Gemini 6 prime crew insertion on LC-19 (25 Oct 1965)
+  archive: NASA Image and Video Library (s65-56155)
+  url: https://images-assets.nasa.gov/image/s65-56155/s65-56155~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  year: 1965
+  kind: image
+  death_audio: false
+I29:
+  file: media/raw/I29-Gemini-6-crew-walking-down-ramp-after-25-Oct-1965-scrub.jpg
+  title: Gemini 6 crew walking down ramp after 25 Oct 1965 scrub
+  archive: NASA Image and Video Library (S65-57964)
+  url: https://images-assets.nasa.gov/image/S65-57964/S65-57964~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  year: 1965
+  kind: image
+  death_audio: false
+I30:
+  file: media/raw/I30-Earth-and-sky-seen-from-Gemini-6A-on-16-Dec-1965.jpg
+  title: Earth and sky seen from Gemini 6A on 16 Dec 1965
+  archive: NASA Image and Video Library (s65-63162)
+  url: https://images-assets.nasa.gov/image/s65-63162/s65-63162~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  year: 1965
+  kind: image
+  death_audio: false
+I31:
+  file: media/raw/I31-Wally-Schirra-inside-Gemini-spacecraft-simulator-cockpit-196.jpg
+  title: Wally Schirra inside Gemini spacecraft simulator cockpit (1965)
+  archive: NASA Image and Video Library (s65-13919)
+  url: https://images-assets.nasa.gov/image/s65-13919/s65-13919~large.jpg
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  year: 1965
+  kind: image
+  death_audio: false
+I32:
+  file: media/raw/I32-Apollo-7-Prime-Crew-with-Commander-Wally-Schirra-1968.jpg
+  title: Apollo 7 Prime Crew with Commander Wally Schirra (1968)
+  archive: Wikimedia Commons / NASA
+  url: https://upload.wikimedia.org/wikipedia/commons/4/42/The_Apollo_7_Prime_Crew_-_GPN-2000-001160.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  year: 1968
+  kind: image
+  death_audio: false
+I33:
+  file: media/raw/I33-Mission-Control-Center-Houston-during-Gemini-6-1965.jpg
+  title: Mission Control Center Houston during Gemini 6 (1965)
+  archive: Wikimedia Commons / NASA
+  url: https://upload.wikimedia.org/wikipedia/commons/9/94/MISSION_CONTROL_CENTER_%28MCC%29_-_GEMINI-TITAN_%28GT%29-6_-_SCRUBBED_-_MSC_%28s65-44401%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  license: Public Domain (NASA, US Government work)
+  credit: NASA
+  year: 1965
+  kind: image
+  death_audio: false
+D01:
+  file: media/raw/D01-NASA-SP-4002-12-Dec-1965.png
+  kind: doc
+  year: 1969
+  title: NASA SP-4002 Project Gemini Chronology (p. 243, 12 Dec 1965 dust cap)
+  url: https://www.nasa.gov/wp-content/uploads/2024/09/sp-4002.pdf
+  license: Public Domain (NASA, US Government work)
+D02:
+  file: media/raw/D02-NASA-SP-121-1966.png
+  kind: doc
+  year: 1966
+  title: NASA SP-121 Gemini Midprogram Conference (p. 18, automatic shutdown)
+  url: https://ntrs.nasa.gov/citations/19660020336
+  license: Public Domain (NASA, US Government work)
+I34:
+  file: media/raw/I34-Apollo-8-crew-Borman-Lovell-Anders-1968-NASA.jpg
+  kind: image
+  year: 1968
+  source: NASA / Wikimedia Commons (File:Apollo_8_crew.jpg)
+  url: https://commons.wikimedia.org/wiki/File:Apollo_8_crew.jpg
+  license: Public Domain (NASA)
+  person: Frank Borman, Jim Lovell, Bill Anders
+  note: 'Apollo 8 prime crew (1968): Jim Lovell, Bill Anders, Frank Borman'
+  credit: NASA
+  archive: Wikimedia Commons / NASA
+  title: 'Apollo 8 prime crew (1968): Jim Lovell, Bill Anders, Frank Borman'
+  added: '2026-12-08'
+I35:
+  file: media/raw/I35-Gemini-6-splashdown-recovery-Atlantic-16-Dec-1965.jpg
+  kind: image
+  year: 1965
+  source: US Navy / NASA / Wikimedia Commons (File:Gemini_6_recovery_December_1965.jpg)
+  url: https://commons.wikimedia.org/wiki/File:Gemini_6_recovery_December_1965.jpg
+  license: Public Domain (US Navy / NASA)
+  note: Gemini 6A splashdown floating in Western Atlantic with Navy helicopter, 16
+    Dec 1965
+  credit: NASA
+  archive: Wikimedia Commons / NASA
+  title: Gemini 6A splashdown floating in Western Atlantic with Navy helicopter, 16
+    Dec 1965
+  added: '2026-12-08'
+I36:
+  file: media/raw/I36-Atlas-Agena-6-launch-25-Oct-1965-NASA.jpg
+  kind: image
+  year: 1965
+  source: NASA / Wikimedia Commons (File:Atlas-Agena_6_Launch.jpg)
+  url: https://commons.wikimedia.org/wiki/File:Atlas-Agena_6_Launch.jpg
+  license: Public Domain (NASA)
+  note: Atlas-Agena target vehicle launch for Gemini 6, 25 Oct 1965
+  credit: NASA
+  archive: Wikimedia Commons / NASA
+  title: Atlas-Agena target vehicle launch for Gemini 6, 25 Oct 1965
+  added: '2026-12-08'
+I37:
+  file: media/raw/I37-Gemini-6-scrubbed-25-Oct-1965-NASA.jpg
+  kind: image
+  year: 1965
+  source: NASA / Wikimedia Commons (File:Gemini-6_scrubbed.jpg)
+  url: https://commons.wikimedia.org/wiki/File:Gemini-6_scrubbed.jpg
+  license: Public Domain (NASA)
+  note: Gemini 6 crew (Schirra & Stafford) leaving capsule after 25 Oct 1965 Agena
+    scrub
+  credit: NASA
+  archive: Wikimedia Commons / NASA
+  title: Gemini 6 crew (Schirra & Stafford) leaving capsule after 25 Oct 1965 Agena
+    scrub
+  added: '2026-12-08'
+I38:
+  file: media/raw/I38-Wally-Schirra-Gemini-6-1965-NASA.jpg
+  kind: image
+  year: 1965
+  source: NASA / Wikimedia Commons (Walter M. Schirra Jr. (seated), command pilot
+    of NASA's Gemini-6 spaceflight.jpg)
+  url: https://commons.wikimedia.org/wiki/File:Walter%20M.%20Schirra%20Jr.%20%28seated%29%2C%20command%20pilot%20of%20NASA%27s%20Gemini-6%20spaceflight.jpg
+  license: Public Domain (NASA)
+  note: Wally Schirra, command pilot of Gemini 6 (1965)
+  person: Wally Schirra
+  credit: NASA
+  archive: Wikimedia Commons / NASA
+  title: Wally Schirra, command pilot of Gemini 6 (1965)
+  added: '2026-12-08'
+I39:
+  file: media/raw/I39-Gemini-6-crew-Stafford-Schirra-1965-NASA.jpg
+  kind: image
+  year: 1965
+  source: NASA / Wikimedia Commons (Gemini 6 Crew (Stafford und Schirra).jpg)
+  url: https://commons.wikimedia.org/wiki/File:Gemini%206%20Crew%20%28Stafford%20und%20Schirra%29.jpg
+  license: Public Domain (NASA)
+  note: Gemini 6 prime crew Schirra and Stafford (1965)
+  person: Wally Schirra, Thomas Stafford
+  credit: NASA
+  archive: Wikimedia Commons / NASA
+  title: Gemini 6 prime crew Schirra and Stafford (1965)
+  added: '2026-12-08'
+I40:
+  file: media/raw/I40-Gemini-6-crew-Pad-19-countdown-1965-NASA.jpg
+  kind: image
+  year: 1965
+  source: NASA / Wikimedia Commons (Gemini-6 prime crew arrives at Pad 19 during the
+    Gemini-6 countdown.jpg)
+  url: https://commons.wikimedia.org/wiki/File:Gemini-6%20prime%20crew%20arrives%20at%20Pad%2019%20during%20the%20Gemini-6%20countdown.jpg
+  license: Public Domain (NASA)
+  note: Gemini 6 prime crew arrives at Pad 19 during countdown (1965)
+  person: Wally Schirra, Thomas Stafford
+  credit: NASA
+  archive: Wikimedia Commons / NASA
+  title: Gemini 6 prime crew arrives at Pad 19 during countdown (1965)
+  added: '2026-12-08'
+I42:
+  file: media/raw/I42-Thomas-Stafford-Gemini-6-countdown-1965-NASA.jpg
+  kind: image
+  year: 1965
+  source: NASA / Wikimedia Commons (Gemini 6 Stafford during countdown.jpg)
+  url: https://commons.wikimedia.org/wiki/File:Gemini%206%20Stafford%20during%20countdown.jpg
+  license: Public Domain (NASA)
+  note: Thomas Stafford during Gemini 6 countdown (1965)
+  person: Thomas Stafford
+  credit: NASA
+  archive: Wikimedia Commons / NASA
+  title: Thomas Stafford during Gemini 6 countdown (1965)
+  added: '2026-12-08'
+I44:
+  file: media/raw/I44-Mission-Control-Houston-Gemini-7-1965-NASA.jpg
+  kind: image
+  year: 1965
+  source: NASA / Wikimedia Commons (Manned Spacecraft Center's Mission Control Center
+    during Gemini-7 spaceflight.jpg)
+  url: https://commons.wikimedia.org/wiki/File:Manned%20Spacecraft%20Center%27s%20Mission%20Control%20Center%20during%20Gemini-7%20spaceflight.jpg
+  license: Public Domain (NASA)
+  note: Mission Control Center Houston during Gemini 7 (1965)
+  credit: NASA
+  archive: Wikimedia Commons / NASA
+  title: Mission Control Center Houston during Gemini 7 (1965)
+  added: '2026-12-08'
+I45:
+  file: media/raw/I45-Guenter-Wendt-NASA.jpg
+  kind: image
+  year: 1965
+  source: NASA / Wikimedia Commons (Guenter Wendt.jpg)
+  url: https://commons.wikimedia.org/wiki/File:Guenter_Wendt.jpg
+  license: Public Domain (NASA)
+  person: Guenter Wendt
+  note: Pad Leader Guenter Wendt (NASA)
+  credit: NASA
+  archive: Wikimedia Commons / NASA
+  title: Pad Leader Guenter Wendt (NASA)
+  added: '2026-12-08'
+I46:
+  file: media/raw/I46-Gemini-6-spacecraft-1965-NASA.jpg
+  kind: image
+  year: 1965
+  credit: NASA
+  archive: Wikimedia Commons / NASA
+  title: Wally Schirra and Tom Stafford in Gemini simulator.jpg
+  source: NASA / Wikimedia Commons (Wally Schirra and Tom Stafford in Gemini simulator.jpg)
+  url: https://commons.wikimedia.org/wiki/File:Wally%20Schirra%20and%20Tom%20Stafford%20in%20Gemini%20simulator.jpg
+  license: Public Domain (NASA)
+  person: Wally Schirra, Thomas Stafford
+  added: '2026-12-08'
+I47:
+  file: media/raw/I47-Gemini-6-prelaunch-12-Dec-1965-NASA.jpg
+  kind: image
+  year: 1965
+  credit: NASA
+  archive: NASA Image and Video Library (s65-61911)
+  title: Gemini-Titan (GT)-6 Prelaunch Activity in cockpit (12 Dec 1965)
+  url: https://images-assets.nasa.gov/image/s65-61911/s65-61911~medium.jpg
+  license: Public Domain (NASA, US Government work)
+  person: Wally Schirra, Thomas Stafford
+  added: '2026-12-08'
+I48:
+  file: media/raw/I48-Schirra-insertion-Gemini-6-1965-NASA.jpg
+  kind: image
+  year: 1965
+  credit: NASA
+  archive: NASA Image and Video Library (s65-56196)
+  title: Gemini-6 crew insertion at Pad 19 White Room (1965)
+  url: https://images-assets.nasa.gov/image/s65-56196/s65-56196~medium.jpg
+  license: Public Domain (NASA, US Government work)
+  person: Wally Schirra, Thomas Stafford
+  added: '2026-12-08'
+I49:
+  file: media/raw/I49-Alan-Bean-portrait-NASA.jpg
+  kind: image
+  year: 1965
+  credit: NASA
+  archive: Wikimedia Commons / NASA
+  title: Alan_Bean.jpg
+  url: https://commons.wikimedia.org/wiki/File:Alan_Bean.jpg
+  license: Public Domain (NASA)
+  person: Alan Bean
+  added: '2026-12-08'
+I50:
+  file: media/raw/I50-Gemini-6-USS-Wasp-recovery-16-Dec-1965-NASA.jpg
+  kind: image
+  year: 1965
+  credit: NASA
+  archive: NASA Image and Video Library (s65-61888)
+  title: Gemini-6 capsule hoisted by crane onto USS Wasp (16 Dec 1965)
+  url: https://images-assets.nasa.gov/image/s65-61888/s65-61888~medium.jpg
+  license: Public Domain (NASA, US Government work)
+  added: '2026-12-09'
+I51:
+  file: media/raw/I51-Schirra-Gemini-6-12-Dec-1965-NASA.jpg
+  kind: image
+  year: 1965
+  credit: NASA
+  archive: NASA Image and Video Library (s65-61912)
+  title: Wally Schirra inside Gemini 6 prelaunch (12 Dec 1965)
+  url: https://images-assets.nasa.gov/image/s65-61912/s65-61912~medium.jpg
+  license: Public Domain (NASA, US Government work)
+  person: Wally Schirra
+  added: '2026-12-09'
+I52:
+  file: media/raw/I52-Gemini-6-Atlantic-USS-Wasp-16-Dec-1965-NASA.jpg
+  kind: image
+  year: 1965
+  credit: NASA
+  archive: NASA Image and Video Library (s65-61824)
+  title: Gemini-6 floating in Atlantic with USS Wasp & Navy helicopter (16 Dec 1965)
+  url: https://images-assets.nasa.gov/image/s65-61824/s65-61824~medium.jpg
+  license: Public Domain (NASA, US Government work)
+  added: '2026-12-09'
+I53:
+  file: media/raw/I53-Gemini-6-blockhouse-Cape-1965-NASA.jpg
+  kind: image
+  year: 1965
+  credit: NASA
+  archive: NASA Image and Video Library (s65-61804)
+  title: Gemini-Titan (GT)-6 Blockhouse Activity Cape (1965)
+  url: https://images-assets.nasa.gov/image/s65-61804/s65-61804~medium.jpg
+  license: Public Domain (NASA, US Government work)
+  added: '2026-12-09'

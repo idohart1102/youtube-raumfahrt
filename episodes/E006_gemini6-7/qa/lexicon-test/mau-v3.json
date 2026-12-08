@@ -1,0 +1,56 @@
+[
+ {
+  "n": 1,
+  "term": "Gemini 6",
+  "sentence": "Ganz oben, in Gemini 6: Wally Schirra und Tom Stafford.",
+  "sent_to_tts": "Ganz oben, in Dschämmini 6: Wally Schirra und Tom Stafford.",
+  "lexicon": null,
+  "start": 0.0,
+  "end": 5.1
+ },
+ {
+  "n": 2,
+  "term": "Gemini",
+  "sentence": "Ganz oben, in Gemini 6: Wally Schirra und Tom Stafford.",
+  "sent_to_tts": "Ganz oben, in Dschämmini 6: Wally Schirra und Tom Stafford.",
+  "lexicon": "Dschämmini",
+  "start": 6.3,
+  "end": 11.5
+ },
+ {
+  "n": 3,
+  "term": "Gemini (chữ gốc)",
+  "sentence": "Ganz oben, in Gemini 6: Wally Schirra und Tom Stafford.",
+  "sent_to_tts": "Ganz oben, in Gemini 6: Wally Schirra und Tom Stafford.",
+  "lexicon": null,
+  "start": 12.7,
+  "end": 17.6
+ },
+ {
+  "n": 4,
+  "term": "Gemini 6A",
+  "sentence": "Aus Gemini 6 wird Gemini 6A.",
+  "sent_to_tts": "Aus Dschämmini 6 wird Dschämmini 6A.",
+  "lexicon": null,
+  "start": 18.8,
+  "end": 22.3
+ },
+ {
+  "n": 5,
+  "term": "Frank Borman",
+  "sentence": "Frank Borman, 37, Kommandant.",
+  "sent_to_tts": "Fränk Bormen, 37, Kommandant.",
+  "lexicon": "Fränk Bormen",
+  "start": 23.5,
+  "end": 27.2
+ },
+ {
+  "n": 6,
+  "term": "Frank Borman (chữ gốc)",
+  "sentence": "Frank Borman, 37, Kommandant.",
+  "sent_to_tts": "Frank Bormen, 37, Kommandant.",
+  "lexicon": null,
+  "start": 28.4,
+  "end": 32.3
+ }
+]

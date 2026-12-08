@@ -1,0 +1,209 @@
+{
+  "chapter": "ch01",
+  "author": "Opus 5.5 High, phiên ke-hoach-chuong + minh-hoa ch01, 2026-12-08",
+  "chapter_bar": {"left": "25. Oktober 1965", "right": "28. Oktober 1965"},
+  "scenes": [
+    {
+      "id": "s_ch01_01", "ch": "ch01", "at": "ch01_1", "kind": "still", "src": "I28", "year": 1965,
+      "motion": "in", "anchor": {"x": 0.5, "y": 0.33},
+      "infocard": {"type": "time", "text": "25. Oktober 1965 · Rampe 19", "at": 3.6, "dur": 3.5}
+    },
+    {
+      "id": "s_ch01_02", "ch": "ch01", "at": "ch01_1:Hineingeholfen", "kind": "clip", "src": "F02", "in": 2083.3, "year": 1965,
+      "stand_in": "Đội McDonnell đặt và giữ cửa khoang Gemini (F02 cuộn tư liệu 34:43, không rõ chuyến). Lời nói chung về đội đóng mọi khoang Mercury/Gemini trên bệ, không khẳng định hình là sáng 25/10"
+    },
+    {
+      "id": "s_ch01_03", "ch": "ch01", "at": "ch01_1:Sein", "kind": "still", "src": "I22", "year": 1965,
+      "motion": "in", "anchor": {"x": 0.32, "y": 0.2},
+      "infocard": {"type": "person", "text": "Guenter Wendt · Pad Leader, 42", "at": 1.9, "dur": 3.5}
+    },
+    {
+      "id": "s_ch01_04", "ch": "ch01", "at": "ch01_2", "kind": "still", "src": "I24", "year": 1965,
+      "anchor": {"x": 0.5, "y": 0.3},
+      "infocard": {"type": "craft", "text": "Atlas-Agena · Rampe 14", "at": 0.4, "dur": 3.5}
+    },
+    {
+      "id": "s_ch01_05", "ch": "ch01", "at": "ch01_2:Sie", "kind": "still", "src": "I23", "year": 1965,
+      "anchor": {"x": 0.5, "y": 0.74}
+    },
+    {
+      "id": "s_ch01_06", "ch": "ch01", "at": "ch01_2:Die#2", "kind": "still", "src": "I23", "year": 1965,
+      "anchor": {"x": 0.5, "y": 0.3}
+    },
+    {
+      "id": "s_ch01_07", "ch": "ch01", "at": "ch01_2:bricht", "kind": "still", "src": "I33", "year": 1965,
+      "anchor": {"x": 0.5, "y": 0.45},
+      "caption": "Kontrollzentrum Houston"
+    },
+    {
+      "id": "s_ch01_08", "ch": "ch01", "at": "ch01_3", "kind": "illus", "year": 1965,
+      "illus": {
+        "method": "a",
+        "camera": {"from": {"s": 1.0, "tilt": 10, "x": 0, "y": 0}, "to": {"s": 1.08, "tilt": 7, "x": -40, "y": 10}},
+        "layers": [
+          {"img": "M11", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.0, "h": 1.0, "depth": 0},
+          {"img": "M12", "role": "subject", "x": 0.748, "y": 0.242, "w": 0.016, "h": 0.2, "depth": 1, "pan": 20}
+        ],
+        "items": [
+          {"tag": "text", "x": 1480, "y": 360, "text": "Cape Kennedy", "font": "mono", "size": 34, "color": "white", "at": "ch01_3+0.3", "dur": 0.6},
+          {"tag": "circle", "x": 442, "y": 689, "r": 11, "color": "ice", "fill": "ice", "at": "ch01_3:Bodenstation", "dur": 0.5},
+          {"tag": "text", "x": 442, "y": 745, "text": "Carnarvon", "font": "mono", "size": 34, "color": "ice", "anchor": "middle", "at": "ch01_3:Australien", "dur": 0.6},
+          {"tag": "path", "d": "M442,689 Q940,330 1437,369", "color": "ice", "width": 4, "dashed": true, "grow": true, "at": "ch01_3:Fliegersprache", "dur": 1.0},
+          {"tag": "text", "x": 940, "y": 260, "text": "„No joy“", "font": "sans", "size": 112, "color": "white", "anchor": "middle", "at": "ch01_3:No", "dur": 0.4},
+          {"tag": "path", "d": "M1395,380 L1480,380", "color": "red", "width": 6, "grow": true, "at": "ch01_3:Countdown", "dur": 0.6},
+          {"tag": "text", "x": 1480, "y": 430, "text": "10:54 Uhr", "font": "mono", "size": 40, "color": "red", "at": "ch01_3:abgebrochen", "dur": 0.5}
+        ]
+      },
+      "illus_reason": "F07: không có ảnh/phim trạm Carnarvon, lần hủy đếm ngược và tổ bay rời khoang ngày 25/10/1965 trong kho hợp pháp (I06, I05 là đợt 15/12; I29 đã loại ở bảng phủ lượt 3). Cách a: bản đồ đúng phép chiếu (nền 9router bám ảnh NASA Blue Marble), đường báo tin Carnarvon → Cape Kennedy, Titan II trên bệ 19 (asset có ref), giờ hủy 10:54"
+    },
+    {
+      "id": "s_ch01_09", "ch": "ch01", "at": "ch01_4", "kind": "still", "src": "I12", "year": 1965,
+      "anchor": {"x": 0.5, "y": 0.45}
+    },
+    {
+      "id": "s_ch01_10", "ch": "ch01", "at": "ch01_4:Gemini", "kind": "still", "src": "I19", "year": 1965,
+      "anchor": {"x": 0.5, "y": 0.38}
+    },
+    {
+      "id": "s_ch01_11", "ch": "ch01", "at": "ch01_4:Warum", "kind": "still", "src": "I25", "year": 1965,
+      "anchor": {"x": 0.5, "y": 0.35}
+    },
+    {
+      "id": "s_ch01_12", "ch": "ch01", "at": "ch01_4:Ein#4", "kind": "still", "src": "I09", "year": 1965,
+      "anchor": {"x": 0.5, "y": 0.42}
+    },
+    {
+      "id": "s_ch01_13", "ch": "ch01", "at": "ch01_5", "kind": "illus", "year": 1965,
+      "illus": {
+        "method": "a",
+        "camera": {"from": {"s": 1.06, "tilt": 6, "x": 0, "y": 10}, "to": {"s": 1.0, "tilt": 3, "x": 0, "y": 0}},
+        "layers": [
+          {"img": "M13", "role": "bg", "x": 0.5, "y": 0.5, "w": 1.0, "h": 1.0, "depth": 0},
+          {"img": "M14", "role": "subject", "x": 0.32, "y": 0.58, "w": 0.22, "h": 0.36, "depth": 1, "pan": 30},
+          {"img": "M15", "role": "subject", "x": 0.68, "y": 0.58, "w": 0.14, "h": 0.28, "depth": 2, "pan": 30}
+        ],
+        "items": [
+          {"tag": "line", "x1": 360, "y1": 130, "x2": 1560, "y2": 130, "color": "dim", "width": 3, "grow": true, "at": "ch01_5", "dur": 1.0},
+          {"tag": "circle", "x": 360, "y": 130, "r": 9, "color": "ice", "fill": "ice", "at": "ch01_5", "dur": 0.4},
+          {"tag": "path", "d": "M360,130 L1560,130", "color": "ice", "width": 5, "grow": true, "at": "ch01_5:Tage", "dur": 1.6},
+          {"tag": "circle", "x": 1560, "y": 130, "r": 9, "color": "white", "fill": "white", "at": "ch01_5:Oktober", "dur": 0.4},
+          {"tag": "text", "x": 1306, "y": 845, "text": "Gemini 6A", "font": "mono", "size": 44, "color": "white", "anchor": "middle", "at": "ch01_5:Gemini#2", "dur": 0.6},
+          {"tag": "text", "x": 960, "y": 1005, "text": "„Spirit of ’76“", "font": "sans", "size": 84, "color": "white", "anchor": "middle", "at": "ch01_5:Spirit", "dur": 0.6},
+          {"tag": "text", "x": 614, "y": 330, "text": "7", "font": "sans", "size": 150, "color": "ice", "anchor": "middle", "at": "ch01_5:Spirit+2.0", "dur": 0.4},
+          {"tag": "text", "x": 1306, "y": 330, "text": "6", "font": "sans", "size": 150, "color": "ice", "anchor": "middle", "at": "ch01_5:Spirit+3.2", "dur": 0.4}
+        ]
+      },
+      "illus_reason": "F08, F09, F10: không có phim/ảnh họp báo Nhà Trắng ở Texas ngày 28/10/1965 (không dựng cảnh họp báo, không Johnson). Cách a: vạch thời gian 25 → 28/10 (ngày ghi ở thanh chương, không lặp chữ), Gemini 7 và Gemini 6A là ảnh thật NASA cắt nền (I04, I27), số 7 rồi 6 hiện đúng lúc lời đọc, „Spirit of ’76“"
+    },
+    {
+      "id": "s_ch01_14", "ch": "ch01", "at": "ch01_6", "kind": "clip", "src": "F01", "in": 560.4, "year": 1965
+    },
+    {
+      "id": "s_ch01_15", "ch": "ch01", "at": "ch01_6:Erst", "kind": "still", "src": "I01", "year": 1965,
+      "anchor": {"x": 0.5, "y": 0.5}
+    }
+  ],
+  "music": [
+    {
+      "file": "tension/ambient-drifting-memories.mp3", "from": "ch01_1-1.0", "to": "ch02_1",
+      "mute": [["ch01_3:Fliegersprache-0.3", "ch01_3:Der-0.3"]]
+    }
+  ],
+  "sfx": [
+    {"name": "whoosh", "at": "ch01_1", "vol": 0.3},
+    {"name": "clunk", "at": "ch01_1:verschließt+0.4", "vol": 0.35},
+    {"name": "subhit", "at": "ch01_2:zerbrochen", "vol": 0.45},
+    {"name": "clunk", "at": "ch01_3:abgebrochen", "vol": 0.3},
+    {"name": "whoosh", "at": "ch01_5", "vol": 0.25}
+  ],
+  "images_needed": [
+    {
+      "id": "M11",
+      "origin": "ai",
+      "tool": "9router/cx/gpt-image-2.6-sunburst",
+      "kind": "illustration",
+      "file": "media/images/M11_karte_carnarvon_cape.png",
+      "role": "bg",
+      "size": "1920x1080",
+      "prompt": "Stylized dark world map in exact equirectangular projection, Pacific-centered, longitude 40°E at the left edge to 0°/360°E at the right edge (320° wide), latitude 90°N at the top edge to 90°S at the bottom edge, filling the full 16:9 frame edge to edge. Keep every coastline exactly where and how it is in the reference image: same position, size and shape of every continent and island; do not move, redraw, mirror or simplify the geography. Look: deep navy ocean (#05080f to #0b1626), landmasses in muted slate blue-grey with thin ice-blue (#8fd3ff) coastline strokes at low opacity, a very faint latitude/longitude grid every 30 degrees, subtle even grain, the calm feel of a 1960s mission-control plotting board. No text, no labels, no place names, no markers, no city lights, no borders, no satellites, no logos, no modern elements.",
+      "refs": ["media/ref/M11_ref_bluemarble_pacific40E.jpg"],
+      "ref_prep": "Tải NASA Visible Earth Blue Marble (phạm vi công cộng) https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/73909/world.topo.bathy.200412.3x5400x2700.jpg vào media/ref/, rồi ghép lại cho kinh độ 40°E → 360°E: .venv/bin/python -c \"from PIL import Image; im=Image.open('media/ref/world.topo.bathy.200412.3x5400x2700.jpg'); a=im.crop((3300,0,5400,2700)); b=im.crop((0,0,2700,2700)); o=Image.new('RGB',(4800,2700)); o.paste(a,(0,0)); o.paste(b,(2100,0)); o.resize((1920,1080)).save('media/ref/M11_ref_bluemarble_pacific40E.jpg')\"",
+      "geo_check": "Vị trí trên khung 1920x1080 (x = (kinh độ Đông − 40) × 6, y = (90 − vĩ độ) × 6): Cape Kennedy bệ 19 (28,5°N 80,55°W) = (1437, 369); trạm Carnarvon (24,9°S 113,7°E) = (442, 689). GPT soi đè chấm thử 2 điểm này lên nền: lệch quá 15 px thì tạo lại; lệch mãi thì dùng thẳng ảnh ref đã ghép (NASA, phạm vi công cộng) nhuộm tối làm nền và ghi log.md.",
+      "facts": ["F07"],
+      "year": 1965,
+      "scene_id": "s_ch01_08"
+    },
+    {
+      "id": "M12",
+      "origin": "ai",
+      "tool": "9router/cx/gpt-image-2.6-sunburst",
+      "kind": "sabaan",
+      "named": true,
+      "file": "media/images/M12_gemini_titan2_rampe19.png",
+      "role": "subject",
+      "size": "1024x1536",
+      "prompt": "Single isolated object on a fully transparent background: a Gemini-Titan II launch vehicle of 1965 (Gemini spacecraft on top of a two-stage Titan II rocket) standing upright on a small launch stand, erector tower lowered and not shown. Follow the reference photos exactly for shape, proportions (about 1:11 width to height), number and position of stages, the dark Gemini spacecraft with white adapter section on top, the white rocket body and its dark markings. Do not invent or add any lettering, numbers, flags or logos; where the reference detail is unclear leave the surface plain. Matte clay-diorama look, soft light from upper left, gentle contact shadow only under the base, whole vehicle visible with margin, vertical, centered. No smoke, no flame, no people, no tower, no ground plane beyond the small stand.",
+      "refs": ["media/raw/I01-Gemini-6-Titan-II-shutdown-on-LC-19-12-Dec-1965.jpg", "media/ref/F02_2125.0.jpg"],
+      "ref_prep": "ffmpeg -ss 2125.0 -i media/raw/F02-HD-049-Mercury-Gemini-Apollo-Resource-Reel-1-Silent.mp4 -frames:v 1 media/ref/F02_2125.0.jpg (Titan II cạnh giàn đỏ, F02@2122.9)",
+      "review": "Soi đúng chi tiết (review-brief Soi hình mục 11): hình dáng, tỉ lệ, số tầng, màu, không chữ/cờ bịa; trượt thì làm lại, không dùng. Kiểm mép cắt check_cutout.py; lib-add --named --refs ... --review-ok khi ĐẠT.",
+      "facts": ["F04", "F07"],
+      "year": 1965,
+      "scene_id": "s_ch01_08"
+    },
+    {
+      "id": "M13",
+      "origin": "ai",
+      "tool": "9router/cx/gpt-image-2.6-sunburst",
+      "kind": "illustration",
+      "file": "media/images/M13_planungstafel_bg.png",
+      "role": "bg",
+      "size": "1920x1080",
+      "prompt": "Empty background plate, 16:9: dark navy mission-planning board (#05080f base) with a very faint ice-blue (#8fd3ff at about 8% opacity) engineering grid, subtle paper texture, soft vignette and a gentle cool light falloff from the top center, the quiet feel of a 1960s NASA planning room. Completely empty: no text, no numbers, no symbols, no spacecraft, no rockets, no people, no logos, no calendar.",
+      "refs": [],
+      "facts": ["F09", "F10"],
+      "year": 1965,
+      "scene_id": "s_ch01_13"
+    },
+    {
+      "id": "M14",
+      "origin": "real_cutout",
+      "file": "media/images/M14_gemini7_freigestellt.png",
+      "role": "subject",
+      "src_footage": "I04",
+      "source": "NASA Image and Video Library, Gemini 7 in orbit photographed from Gemini 6A (I04)",
+      "license": "Public Domain (NASA, US Government work)",
+      "cutout_cmd": "Tách nền con tàu Gemini 7 (cả khoang và adapter trắng, bỏ nền Trái Đất/không gian và phần mũi Gemini 6A ở góc dưới trái) từ media/raw/I04-Gemini-7-in-orbit-photographed-from-Gemini-6A.jpg → media/images/M14_gemini7_freigestellt.png bằng công cụ tách nền của máy (rembg/birefnet hoặc tương đương), rồi .venv/bin/python core/scripts/check_cutout.py file media/images/M14_gemini7_freigestellt.png (trượt: check_cutout.py ep E006 --soften). Khai footage.yaml mục M14 cutout: true, url, license; mô tả video ghi 'bearbeitet: freigestellt' không cần (PD) nhưng log.md ghi nguồn.",
+      "refs": ["media/raw/I04-Gemini-7-in-orbit-photographed-from-Gemini-6A.jpg"],
+      "facts": ["F10"],
+      "scene_id": "s_ch01_13"
+    },
+    {
+      "id": "M15",
+      "origin": "real_cutout",
+      "file": "media/images/M15_gemini6a_freigestellt.png",
+      "role": "subject",
+      "src_footage": "I27",
+      "source": "NASA Image and Video Library, Gemini 6A seen from Gemini 7 in orbit, 15 Dec 1965 (I27)",
+      "license": "Public Domain (NASA, US Government work)",
+      "cutout_cmd": "Tách nền con tàu Gemini 6A (khoang + adapter, giữ cả quầng sáng phản chiếu mặt trời ở mép adapter nhưng bỏ nền đen) từ media/raw/I27-Gemini-6A-seen-from-Gemini-7-in-orbit-15-Dec-1965.jpg → media/images/M15_gemini6a_freigestellt.png, rồi .venv/bin/python core/scripts/check_cutout.py file media/images/M15_gemini6a_freigestellt.png (trượt: --soften). Khai footage.yaml mục M15 cutout: true, url, license.",
+      "refs": ["media/raw/I27-Gemini-6A-seen-from-Gemini-7-in-orbit-15-Dec-1965.jpg"],
+      "facts": ["F01", "F10"],
+      "scene_id": "s_ch01_13"
+    }
+  ],
+  "notes": {
+    "timing": "Mốc đo từ voice/ch01_*.words.json (seg_gap 0,45, chapter_gap 1,3). Độ dài cảnh ước: s01 9,5 s | s02 6,1 s (F02 2083,3-2089,4) | s03 9,5 s | s04 5,5 s | s05 5,2 s | s06 4,7 s | s07 8,7 s | s08 minh họa 15,8 s | s09 8,6 s | s10 5,3 s | s11 5,0 s | s12 3,9 s | s13 minh họa 17,1 s | s14 4,4 s (F01 560,4-564,8) | s15 6,6 s (tới đầu ch02). Không cảnh dưới 3,5 s; ảnh tĩnh ≤ 10 s; hai khối minh họa 15,8 s và 17,1 s, không liền nhau (xen ch01_4 thật). Minh họa ch01 = 32,9 s / ~116 s, đúng mức bảng phủ đã tính (không thêm minh họa ngoài ý đồ).",
+    "layers": "Lớp chữ góc dưới trái trong 60 s đầu ch01: thẻ mốc s01 (3,6 s), thẻ nhân vật s03 (~17,5 s), thẻ tàu s04 (~25,4 s), chú thích s07 (~40,5 s) = 4, đúng trần. Nếu ch00 có thẻ/chú thích trong ~20 s cuối thì bỏ thẻ tàu s04 trước. Chương không có tiếng gốc (o01 nằm ở ch02), nên không có xung đột thẻ với phụ đề.",
+    "s01": "I28 (S65-56155) đúng tổ Gemini 6 vào khoang ở phòng trắng bệ 19, NASA ghi 25/10/1965; đủ dài cho tên chương; thẻ mốc từ giây 3,6 (sau tên chương 0-3,5 s).",
+    "s02": "Đứng thay có khai: F02 34:43 đội áo trắng chữ MCDONNELL đặt/giữ cửa khoang Gemini; câu là câu chung về đội bệ. Cắt đúng 'Hineingeholfen', tiếng clunk ở 'verschließt'. Điểm vào 2083,3 sau mối cắt 2082,9.",
+    "s03": "LỆCH Ý ĐỒ CÓ LÝ DO: I16 (chân dung Wendt) chỉ 131x298 px, phóng kín khung 1920 là vỡ hình. Dùng I22 (S65-61912, Wendt đeo kính, nơ, mũ trắng, bắt tay Schirra trong phòng trắng 12/12/1965), khung giữ phần trên, đẩy vào Wendt; lời đoạn này là tiểu sử, không gắn ngày. Cần MrBeast lưu ý: các chương ch02, ch03, ch07 cũng dự định I16, nên tìm bản lớn hơn (NASA/KSC) hoặc chuyển sang I22 khung khác.",
+    "s04_s06": "I24 (Atlas-Agena trên bệ 14 sáng 25/10) cho câu Agena, thẻ tàu 'Atlas-Agena · Rampe 14' (F05). I23 (S65-56161, rời bệ 14 lúc 10:00) dùng 2 khung liền: khung dưới (lửa, chân tháp) cho 'Sie startet ... Atlas-Rakete', khung trên (Agena trên đỉnh Atlas) cho 'Die Agena trennt sich sauber ... sechs Minuten'. Bỏ lớp chồng đường bay/T+375 s/5 chấm trên I23 của ý đồ: lớp chồng buộc cảnh thành illus, không còn tính tư liệu thật, sàn cả tập đang sát 75,3 %, và sẽ dính liền khối minh họa ch01_3.",
+    "s07": "I33 (MCC Houston thời Gemini 6, chú thích NASA: sau lần hủy 25/10) đặt ở 'bricht jeder Kontakt ab' tới hết đoạn: đúng ngày, đúng sự việc mất liên lạc, không gán hình cho radar. Chú thích nơi 'Kontrollzentrum Houston' vì người xem dễ tưởng là Cape. Ý đồ cũ cho I33 ở ch05_5: ch05 nên chỉ dùng I08 hoặc khung khác hẳn để không lặp.",
+    "s09_s12": "Ý McDonnell: I12 (kỹ thuật viên McDonnell trong khoang Gemini 7) cho 'Manager des Kapselherstellers McDonnell ... nehmt doch ein anderes' (không gán hình cho Burke/Yardley, không thẻ). I19 ở 'Gemini 7 soll ohnehin bald starten'. I25 (tổ Gemini 6 Stafford, Schirra) ở 'Warum nicht Gemini 6 hinterherschicken'. I09 (Borman, Lovell, mô hình Gemini) ở 'Ein bemanntes Raumschiff als Ziel für ein zweites'; ch00 cũng dùng I09, ch01 chọn khung giữa có mô hình tàu.",
+    "s14_s15": "F01@560.1 (giàn đỏ bệ 19 nhìn từ dưới lên) 560,4-564,8 cho 'Beide Kapseln müssen von derselben Rampe starten'; I01 (Titan II GT-6A trên bệ 19, 12/12) ở 'Erst Gemini 7, dann ... Gemini 6A' (cài trước cho ch03). Không dùng F01@553 (556-560) vì ch02 mở bằng F01 9:07-9:20. Lưu ý ch02: O-TON o01 dự định 'F01 9:20-9:31 giàn' trùng 560,4-564,8 đã dùng ở đây, ch02 phải bắt đầu từ 564,8 trở đi.",
+    "illus_numbers": "Số trên minh họa: 10:54 (F07), 7, 6, 6A, 76 (F01, F10). Mọi số trên thẻ: 25, 1965, 19 (F03, F04), 42 (F65), 14 (F05). Thanh chương: 25./28. Oktober 1965 (F03, F09).",
+    "music": "Một bài cho cả ch01 (chương ~2 phút), tắt nhạc từ 'Fliegersprache' tới trước 'Der Countdown' để „No joy. Kein Kontakt.“ đứng trong lặng. Bài của ch00 phải kết ở 'ch01_1-1.0'; ch02 tự chọn bài mới từ 'ch02_1'.",
+    "sfx": "5 điểm trong ~116 s (~2,6/phút): whoosh mở chương, clunk cửa khoang, subhit 'zerbrochen', clunk đồng hồ dừng 'abgebrochen', whoosh nhẹ mở minh họa Spirit of '76. Không dùng Quindar (câu do người kể đọc, không phải CAPCOM).",
+    "images": "Tạo bằng 9router: M11 (nền bản đồ, bám ảnh NASA Blue Marble đã ghép), M12 (Gemini-Titan II, vật có tên, ref I01 + khung F02, soi đúng chi tiết), M13 (nền bảng kế hoạch). Ảnh thật cắt nền: M14 (Gemini 7 từ I04), M15 (Gemini 6A từ I27). Đường dẫn 'media/images/' theo mẫu nhiệm vụ; thư mục ảnh thật của tập hiện là media/img/, người chạy máy đặt đúng chỗ bộ dựng đọc (build/public/img/<id>.png)."
+  }
+}

@@ -1,0 +1,1241 @@
+{
+ "s_ch00_01": {
+  "h0": "ffe90dc55a2c",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "d787b9a8ae70",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Ảnh toàn cảnh đúng bệ LC-19 và lần phóng bất thành ngày 12.12.1965. Cú cắt đầu ở giây 7,1 đúng nhịp mở."
+ },
+ "s_ch00_02": {
+  "h0": "43813ebf0f4b",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "d787b9a8ae70",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Các khung cho thấy tên lửa đúng kiểu Gemini–Titan II trên bệ, khớp với lời giới thiệu."
+ },
+ "s_ch00_04": {
+  "h0": "a810426e071d",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "d787b9a8ae70",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Cận cảnh phi hành gia tạo được nhịp chờ, nhưng cả ba khung đều không cho thấy khoảnh khắc đánh lửa mà lời nhấn mạnh."
+ },
+ "s_ch00_05": {
+  "h0": "9dead36ce754",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "9ca9cf423b5c",
+  "ts": "2026-12-09T00:24:01",
+  "note": "Ở hai khung cuối, nhãn «STECKER» chỉ được phích cắm nhưng chưa làm rõ nó nối đuôi tên lửa với bệ phóng ra sao."
+ },
+ "s_ch00_09": {
+  "h0": "22bbc4e27528",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e98caab3fe5f",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Sơ đồ NASA đúng chủ đề ghế phóng Gemini, nhưng dải đen hai bên làm chi tiết khó đọc ở cỡ khung hiện tại."
+ },
+ "s_ch00_14": {
+  "h0": "76ac9afafe57",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "9ca9cf423b5c",
+  "ts": "2026-12-09T00:24:01",
+  "note": "Ba khung cho thấy một tàu Gemini trên quỹ đạo, nhưng hình tối và tên cuộn F02 không đủ để xác nhận đây là Gemini 7."
+ },
+ "s_ch01_01": {
+  "h0": "0b5ff6117bf9",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "d89453700013",
+  "ts": "2026-12-08T21:25:24",
+  "note": ""
+ },
+ "s_ch01_02": {
+  "h0": "99589a83877c",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "d89453700013",
+  "ts": "2026-12-08T21:25:24",
+  "note": ""
+ },
+ "s_ch01_04": {
+  "h0": "0f61893b89c3",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "3f52353101a1",
+  "ts": "2026-12-08T21:25:24",
+  "note": ""
+ },
+ "s_ch01_05": {
+  "h0": "33818fa1606f",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "3f52353101a1",
+  "ts": "2026-12-08T21:25:24",
+  "note": ""
+ },
+ "s002": {
+  "h0": "4ed391093e9e",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "3f52353101a1",
+  "ts": "2026-12-08T21:25:24",
+  "note": ""
+ },
+ "s_ch01_11": {
+  "h0": "3d7d7678366f",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "81f1a33bea8e",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Ảnh tổ bay Gemini 6 phù hợp với lời nêu phương án phóng Gemini 6 sau Gemini 7; lời chưa khẳng định chuyến bay đã diễn ra."
+ },
+ "s004": {
+  "h0": "ad33ad905df2",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "81f1a33bea8e",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Cận cảnh tàu trên quỹ đạo minh họa được ý dùng một tàu có người lái làm mục tiêu cho tàu thứ hai. Lời không nói đây là cuộc gặp đã diễn ra trong tháng 10."
+ },
+ "s_ch01_13": {
+  "h0": "27ecbc3bd519",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "81f1a33bea8e",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Ở cả ba khung, Gemini 7 bên trái hiện cả phần đuôi loe, còn Gemini 6A bên phải trông như chỉ có khoang hồi quy. Hai góc nhìn và cách chiếu sáng làm cặp tàu khó so sánh."
+ },
+ "s_ch01_14": {
+  "h0": "d88d8ed1a1bc",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "81f1a33bea8e",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Cảnh cơ cấu giàn phục vụ khớp với lời về việc hai tàu phải dùng chung bệ phóng; không thấy chi tiết mâu thuẫn trong các khung mẫu."
+ },
+ "s005": {
+  "h0": "a00bbb3d47a7",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "81f1a33bea8e",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Bốn khung mẫu chỉ cho thấy một lần cất cánh, nên hình chưa làm rõ thứ tự hai chuyến bay mà lời kể nêu. Không đủ dấu hiệu để xác định chuyến bay từ khung hình."
+ },
+ "c02_01": {
+  "h0": "6022d2aa85a6",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "81f1a33bea8e",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Cảnh tổ bay và đội mặt đất tại giàn phù hợp với đoạn mở ở Bệ 19. Khung mẫu không tự xác nhận ngày quay, nhưng không có chi tiết cho thấy sai ngày hoặc sai bệ."
+ },
+ "c02_02": {
+  "h0": "5bfd2117f8e4",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "8203ca468be0",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Chân dung đúng Frank Borman, nhưng ảnh chụp năm 1964; tuổi 37 trên thẻ là tuổi khi bay Gemini 7 năm 1965."
+ },
+ "c02_03": {
+  "h0": "cbb598bc7f0a",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "8203ca468be0",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Jim Lovell đứng bên trái, đúng vị trí thẻ; ảnh tổ bay Gemini 7 khớp lời giới thiệu."
+ },
+ "c02_05": {
+  "h0": "34884eb39948",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "8203ca468be0",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Cảnh phòng điều khiển khớp đoạn đếm ngược; không thấy chi tiết sai thời đại trong các khung trích."
+ },
+ "c02_06": {
+  "h0": "c1ef5dfe9412",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "8203ca468be0",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Khung cuối gần trùng khung đầu c02_07, cùng góc máy khi tên lửa bắt đầu rời bệ."
+ },
+ "c02_07": {
+  "h0": "1062dceeda74",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "8203ca468be0",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Tên lửa rời bệ đúng lời «Liftoff»; thẻ ngày 4.12.1965, 14:30 và bệ 19 khớp vụ phóng Gemini 7."
+ },
+ "c02_08": {
+  "h0": "2e8d8d751e07",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "f57b3c35af0d",
+  "ts": "2026-12-08T21:25:24",
+  "note": ""
+ },
+ "c02_09": {
+  "h0": "eb98b1f9cecd",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "f57b3c35af0d",
+  "ts": "2026-12-08T21:25:24",
+  "note": ""
+ },
+ "s007": {
+  "h0": "8084e5d724cc",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "f57b3c35af0d",
+  "ts": "2026-12-08T21:25:24",
+  "note": ""
+ },
+ "s008": {
+  "h0": "c0b7a9842447",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "f57b3c35af0d",
+  "ts": "2026-12-08T21:25:24",
+  "note": ""
+ },
+ "c02_12": {
+  "h0": "e6dfd92da782",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "f57b3c35af0d",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Cả ba khung ngoài quỹ đạo không làm rõ hai người phải ở trong khoang chật suốt hai tuần."
+ },
+ "c02_13": {
+  "h0": "d86dfb497b65",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "f57b3c35af0d",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Khung giữa và cuối thấy bộ đồ từ xa, chưa cho thấy rõ mũ trùm mềm mà lời đang tả."
+ },
+ "c02_14": {
+  "h0": "2d93148bce80",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "24bb88f2d9f4",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Cả ba khung chỉ thấy đường chân trời Trái Đất; không thấy Jim Lovell hay việc anh cởi bộ đồ bay."
+ },
+ "s009": {
+  "h0": "8a6baed353ea",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "24bb88f2d9f4",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Khung đầu gần như trùng khung cuối c02_14; cả cảnh vẫn nhìn ra Trái Đất, không thấy Frank Borman."
+ },
+ "c02_16": {
+  "h0": "12617eb64a06",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "24bb88f2d9f4",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Cảnh vận chuyển tên lửa phù hợp với lời chuyển sang công tác chuẩn bị dưới mặt đất; cảnh kế tiếp cho thấy tên lửa dựng đứng."
+ },
+ "c02_17": {
+  "h0": "48d55a93f76b",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "24bb88f2d9f4",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Góc nhìn từ dưới lên cho thấy tên lửa dựng đứng trong giàn, khớp với lời về Titan II ở bệ 19."
+ },
+ "c02_18": {
+  "h0": "36612adf8c11",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "24bb88f2d9f4",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Các khung cho thấy khoang kiểu Gemini tại giàn, phù hợp với lời về việc lắp khoang Gemini 6A."
+ },
+ "c02_19": {
+  "h0": "c9fe9e5e826a",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "24bb88f2d9f4",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Cả ba khung quay lưng các kỹ thuật viên McDonnell; không nhận ra Guenter Wendt và không thấy lịch làm việc ở bệ phóng."
+ },
+ "c02_20": {
+  "h0": "a8ec76ccf6a4",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "7fa23d3c877e",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Các khung tên lửa rời bệ phù hợp với lời tóm tắt lịch phóng dự kiến. Mốc 12/12 là đầu mút thanh chương, không phải nhãn ngày quay."
+ },
+ "s010": {
+  "h0": "344cff84c963",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "7fa23d3c877e",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Không nhận ra Wendt trong các khung đội McDonnell quay lưng; hình cho thấy bối cảnh làm việc nhưng không giúp nhận diện người được trích lời."
+ },
+ "s011": {
+  "h0": "f19988934f3f",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "7fa23d3c877e",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Các khung chỉnh máy quay gợi không khí chuẩn bị, nhưng không cho thấy quyết định ngày 9/12 đưa lịch phóng lên sớm một ngày."
+ },
+ "s_ch03_02": {
+  "h0": "170b4944953a",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "ed42f78152b8",
+  "ts": "2026-12-09T00:24:01",
+  "note": "Ảnh đúng vụ hủy phóng Gemini 6 tại LC-19; khung còn dải đen dọc hai bên."
+ },
+ "s013": {
+  "h0": "a7138303b4f1",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "0777a7249ce6",
+  "ts": "2026-12-08T21:25:24",
+  "note": ""
+ },
+ "s_ch03_04": {
+  "h0": "d288e684fd24",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "0777a7249ce6",
+  "ts": "2026-12-08T21:25:24",
+  "note": ""
+ },
+ "s_ch03_08": {
+  "h0": "56428a2c4c75",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "0777a7249ce6",
+  "ts": "2026-12-08T21:25:24",
+  "note": ""
+ },
+ "s014": {
+  "h0": "518b319611ba",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "0777a7249ce6",
+  "ts": "2026-12-08T21:25:24",
+  "note": ""
+ },
+ "s015": {
+  "h0": "8923521f0e1a",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "b9997e31a252",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Các khung cho thấy tên lửa trên bệ, không biến giả thiết rơi trở lại bệ thành sự kiện đã xảy ra."
+ },
+ "s016": {
+  "h0": "b9fd351d4a03",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "b9997e31a252",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Ảnh đúng cặp phi hành gia: Stafford bên trái, Schirra bên phải, khớp lời dẫn trích Schirra."
+ },
+ "s018": {
+  "h0": "0faa1628d937",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "cd46c5b6869b",
+  "ts": "2026-12-09T00:32:27",
+  "note": ""
+ },
+ "s019": {
+  "h0": "77dc6e01bfb7",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "ddcc96ffc215",
+  "ts": "2026-12-08T22:04:33",
+  "note": "Cận cảnh mép cửa khoang và người đội mũ là hình đứng thay đã khai, phù hợp với câu nói chung về nguy cơ chấn thương. Thanh dưới là dòng thời gian chương, không phải nhãn của đoạn phim."
+ },
+ "s045": {
+  "h0": "b87928014a92",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "78501215ba0b",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Sơ đồ phân biệt rõ O₂ và N₂ ở China Lake. Khung đầu có dải đen dọc mép trái."
+ },
+ "s_ch03_17": {
+  "h0": "e4ecbf3da476",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "a1e926ef4218",
+  "ts": "2026-12-09T00:47:48",
+  "note": "Khung đầu gần trùng khung cuối s073; khi lời chuyển sang Apollo 1, hình vẫn giữ sơ đồ so sánh của Gemini."
+ },
+ "s021": {
+  "h0": "97d606eeec21",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "78501215ba0b",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Các khung cho thấy khoang Gemini và đội mặt đất, phù hợp với lời giải thích giả định về việc dùng ghế phóng."
+ },
+ "s_ch03_19": {
+  "h0": "2354ab2088d7",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "78501215ba0b",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Cảnh tàu trên quỹ đạo và thẻ Gemini 7 hạ cánh ngày 18/12 khớp với lời còn sáu ngày tính từ 12/12."
+ },
+ "s022": {
+  "h0": "23f87faec9d4",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "78501215ba0b",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Hình Gemini trên quỹ đạo minh họa cuộc gặp mà lời nói có thể đã không diễn ra; lời không khẳng định ghế phóng đã được kích hoạt."
+ },
+ "s023": {
+  "h0": "375545c70f05",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "78501215ba0b",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Cả hàng dùng cảnh ra xe sáng 15/12 đã khai đứng thay cho đoạn kể quyết định ngày 12/12. Thanh dòng thời gian chương hợp lệ, nhưng cảnh ra xe vẫn dễ bị hiểu là quay ngày 12/12."
+ },
+ "s024": {
+  "h0": "0dd2f50d5151",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "3a81aa329cad",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Các khung cho thấy cửa khoang mở và kỹ thuật viên bên ngoài, không mâu thuẫn với lời rằng tổ bay không cần thoát hiểm."
+ },
+ "s025": {
+  "h0": "3d108bd878d4",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "cd46c5b6869b",
+  "ts": "2026-12-09T00:32:27",
+  "note": "Các khung cho thấy đội mặt đất bên khoang, nhưng không nhận ra Guenter Wendt từ góc quay sau lưng."
+ },
+ "s_ch03_26": {
+  "h0": "98778738326a",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "3a81aa329cad",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Ảnh tĩnh đúng cặp Stafford và Schirra, nhưng nguồn khai chỉ xác nhận ảnh tổ bay, không xác nhận đây là buổi họp báo được kể."
+ },
+ "s028": {
+  "h0": "b5737393ae98",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "3a81aa329cad",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Các khung cho thấy người xem một bản ghi, nhưng không đọc được đường đo lực đẩy mà lời nhắc tới."
+ },
+ "s_ch04_01": {
+  "h0": "d066ffc61a0a",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "4f4b83a83744",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Các khung Titan II là hình đứng thay đã khai, nhưng không giúp người xem thấy diễn biến lực đẩy mà lời đang mô tả. Hai mốc dưới cùng là thanh chương, không phải nhãn của clip."
+ },
+ "s_ch04_02": {
+  "h0": "cff0a25a672f",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "4f4b83a83744",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Khung đầu nối với khung cuối cảnh trước bằng góc nhìn gần như trùng nhau: vẫn nhìn từ dưới lên Titan II trong giàn đỏ, chỉ thấy rõ hơn hai miệng phụt."
+ },
+ "s_ch04_04": {
+  "h0": "73f98cb52087",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "4f4b83a83744",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Mô hình nắp nhựa trên bàn và nhãn «STAUBSCHUTZKAPPE» ở khung cuối khớp với vật được phát hiện trong lời kể."
+ },
+ "s_ch04_06": {
+  "h0": "ffc167c84ace",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "4f4b83a83744",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Sơ đồ minh họa đúng ý chính, nhưng ở khung 2–3, hai cổ ống che một phần nhãn «GASGENERATOR»."
+ },
+ "s_ch04_07": {
+  "h0": "b95ed5ee72f0",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "cf959d1ee79c",
+  "ts": "2026-12-08T23:16:38",
+  "note": ""
+ },
+ "s_ch04_08": {
+  "h0": "b23424a6d61b",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "ba275a19eba2",
+  "ts": "2026-12-08T21:25:24",
+  "note": ""
+ },
+ "s_ch04_09": {
+  "h0": "ac7df0e8e284",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "ba275a19eba2",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Ở hai khung sau, chữ Baltimore nhỏ và khó đọc sát đường bờ, dù đây là địa điểm lời vừa nêu."
+ },
+ "s_ch04_10": {
+  "h0": "65bf811ba9c7",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "ba275a19eba2",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Khung cuối chỉ rõ van đã tháo, nhưng vòng đỏ ở miệng bộ sinh khí chưa cho thấy rõ nắp bụi bị bỏ quên khi lắp lại."
+ },
+ "s_ch04_11": {
+  "h0": "52485baa73e8",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "ba275a19eba2",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Các khung cho thấy cụm động cơ dưới thân tên lửa, nhưng không nhìn rõ chiếc van mà lời đang định vị."
+ },
+ "s_ch04_12": {
+  "h0": "8a47b9044127",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "ba275a19eba2",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Các khung cho thấy gương và chỗ thao tác chật, nhưng chưa thể hiện đoạn lời nói kỹ thuật viên phải dò bằng tay."
+ },
+ "s042": {
+  "h0": "01d6535652d1",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e78babbc24d1",
+  "ts": "2026-12-08T21:25:24",
+  "note": ""
+ },
+ "s_ch04_16": {
+  "h0": "92f1d11a0b2a",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e78babbc24d1",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Khung toàn trang niên biểu quá nhỏ để đọc đoạn NASA liên quan đến chiếc nắp."
+ },
+ "s_ch04_18": {
+  "h0": "07e6fbe10a47",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e78babbc24d1",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Khung toàn trang báo cáo hội nghị chưa cho thấy đoạn nói về cơ chế ngắt tự động."
+ },
+ "s031": {
+  "h0": "688e05787df4",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e78babbc24d1",
+  "ts": "2026-12-08T21:25:24",
+  "note": ""
+ },
+ "s_ch04_22": {
+  "h0": "1f94d14f04b1",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "3ab4991fa405",
+  "ts": "2026-12-08T21:25:24",
+  "note": ""
+ },
+ "s043": {
+  "h0": "0a12585cb9f3",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "3ab4991fa405",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Cả bốn khung cho thấy thân tàu trong giàn, không thấy bộ tạo khí hay thao tác tháo lắp."
+ },
+ "s032": {
+  "h0": "af66c2320c9e",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "3ab4991fa405",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Cả bốn khung cho thấy thiết bị trên sàn nâng, nhưng không làm rõ việc rút lịch từ 96 xuống 72 giờ."
+ },
+ "s_ch04_25": {
+  "h0": "d39fce7973e0",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "3ab4991fa405",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Bốn khung cận tàu không xác nhận được ngày quay; thẻ cho biết ngày Gemini 7 vào quỹ đạo chứ không phải ngày ghi hình."
+ },
+ "s_ch05_01": {
+  "h0": "30efa19e45d5",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "cf959d1ee79c",
+  "ts": "2026-12-08T23:16:38",
+  "note": "Thẻ ngày, giờ và bệ phóng vẫn hiện từ khung đầu đến khung cuối, lâu hơn chuẩn 3–4 giây."
+ },
+ "s_ch05_02": {
+  "h0": "2352e508d585",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "cf959d1ee79c",
+  "ts": "2026-12-08T23:16:38",
+  "note": ""
+ },
+ "s_ch05_03": {
+  "h0": "8bab90704235",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "cf959d1ee79c",
+  "ts": "2026-12-08T23:16:38",
+  "note": ""
+ },
+ "s_ch05_04": {
+  "h0": "03b899c0ea1a",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "b9f74241dd62",
+  "ts": "2026-12-08T21:25:24",
+  "note": ""
+ },
+ "s_ch05_05": {
+  "h0": "34026238c67d",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "2938bf8de8a9",
+  "ts": "2026-12-08T23:16:38",
+  "note": "Các khung cận khoang lái không cho thấy radar bắt mục tiêu ở khoảng 400 km."
+ },
+ "s_ch05_06": {
+  "h0": "25a724856ec9",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "2938bf8de8a9",
+  "ts": "2026-12-08T23:16:38",
+  "note": "Cú nhìn ra ngoài với các đốm sáng khớp lời Schirra thấy một điểm sáng; việc xác định đó là Gemini 7 được dành cho cảnh sau."
+ },
+ "s_ch05_07": {
+  "h0": "814e54d0da9a",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "b9f74241dd62",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Hai khung cuối đã cho thấy khoang tàu sáng lớn, trong khi lời vẫn mô tả đốm sáng mà tổ bay còn nhầm với sao Sirius ở khoảng 100 km."
+ },
+ "s_ch05_08": {
+  "h0": "c47d6ef4cd5b",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "2938bf8de8a9",
+  "ts": "2026-12-08T23:16:38",
+  "note": "Cận cảnh tàu ở cự ly gần khớp thời điểm rendezvous; 19:33 UTC tương ứng 14:33 giờ Florida."
+ },
+ "s_ch05_09": {
+  "h0": "1355696a1f85",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "2938bf8de8a9",
+  "ts": "2026-12-08T23:16:38",
+  "note": "Ảnh Gemini 7 chụp từ Gemini 6A đúng sự kiện. Góc rộng đủ khác cú cận trước đó, thẻ mốc không che tàu."
+ },
+ "c02_15": {
+  "h0": "2c9ca8822524",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "2938bf8de8a9",
+  "ts": "2026-12-08T23:16:38",
+  "note": "Ảnh đúng bối cảnh phòng điều khiển Houston, nhưng không thấy cảnh vẫy cờ hay châm xì gà; không nhận ra Chris Kraft trong khung."
+ },
+ "s_ch05_11": {
+  "h0": "8170a8aeda9e",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "eecb76de2d33",
+  "ts": "2026-12-08T23:16:38",
+  "note": "Cả ba khung đều rất tối, khó nhận ra khoang tàu. Lời chỉ dẫn lại nhận xét của Schirra, không giới thiệu ông."
+ },
+ "s_ch05_12": {
+  "h0": "370229d28fd2",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "eecb76de2d33",
+  "ts": "2026-12-08T23:16:38",
+  "note": "Khoang Gemini giữ vị trí gần như ổn định trong khung dù nền Trái Đất dịch chuyển, phù hợp với lời về chuyển động tương đối."
+ },
+ "s_ch05_13": {
+  "h0": "6b7ed4fe1e2a",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "eecb76de2d33",
+  "ts": "2026-12-08T23:16:38",
+  "note": "Khung cuối chỉ ghi «Gemini», nên khó đọc ngay cặp tàu nào đang giữ vị trí tương đối và phân biệt với hai quỹ đạo Wostok."
+ },
+ "s_ch05_14": {
+  "h0": "52523371ac81",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "eecb76de2d33",
+  "ts": "2026-12-08T23:16:38",
+  "note": "Cú máy từ một khoang nhìn sang khoang Gemini kia phù hợp với lời kể hai tàu tiếp tục bay cùng nhau."
+ },
+ "s_ch05_15": {
+  "h0": "dfa7c9576352",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "eecb76de2d33",
+  "ts": "2026-12-08T23:16:38",
+  "note": "Cận cảnh thân và mũi khoang Gemini phù hợp với vế hai tàu áp sát; hình không ngụ ý chúng đã ghép nối."
+ },
+ "s_ch05_17": {
+  "h0": "a6d88f597528",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "5a3f62a44d4e",
+  "ts": "2026-12-08T23:16:38",
+  "note": "Ba khung cho thấy tàu Gemini áp sát, nhưng 3 giây đầu tiếng gốc không thấy Jim Lovell."
+ },
+ "s_ch05_18": {
+  "h0": "5de7f34d8869",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "5a3f62a44d4e",
+  "ts": "2026-12-08T23:16:38",
+  "note": "Cả ba khung bị lóa ở phần thân tàu; khó thấy hai tàu đang tiến gần hơn."
+ },
+ "s_ch05_19": {
+  "h0": "b2c86e7f2802",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "5a3f62a44d4e",
+  "ts": "2026-12-08T23:16:38",
+  "note": "Bốn khung cận thân tàu hợp với đoạn áp sát, nhưng không cho thấy rõ Gemini 6A bay vòng quanh Gemini 7."
+ },
+ "s033": {
+  "h0": "26bc289a7e39",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "5a3f62a44d4e",
+  "ts": "2026-12-08T23:16:38",
+  "note": "Ba khung chỉ thấy một phần thân tàu ở mép dưới, nên không thấy được khe hở khoảng 30 cm mà lời nêu."
+ },
+ "s_ch05_21": {
+  "h0": "1adebcca004b",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "5a3f62a44d4e",
+  "ts": "2026-12-08T23:16:38",
+  "note": "Ảnh Gemini 6A đúng đối tượng Borman đang nói tới, nhưng góc nhìn từ phía mũi không cho thấy rõ phần dây quanh đuôi."
+ },
+ "s_ch05_22": {
+  "h0": "372510d31699",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "5a3f62a44d4e",
+  "ts": "2026-12-08T23:16:38",
+  "note": ""
+ },
+ "s_ch05_23": {
+  "h0": "eccfba103f34",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "9e90b3a27c9d",
+  "ts": "2026-12-08T23:16:38",
+  "note": "Ảnh đúng tư liệu, nhưng cửa sổ quá nhỏ để đọc được biển «BEAT ARMY» ở cỡ dựng hiện tại."
+ },
+ "s034": {
+  "h0": "dc483f4ca72b",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "9e90b3a27c9d",
+  "ts": "2026-12-08T23:16:38",
+  "note": "Không nhận ra Borman trong các khung cạnh trực thăng; các khung này chưa giúp người xem biết ai là người được nhắc đến."
+ },
+ "s_ch05_26": {
+  "h0": "17b9903f64a2",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "9e90b3a27c9d",
+  "ts": "2026-12-08T23:16:38",
+  "note": ""
+ },
+ "s_ch05_29": {
+  "h0": "3d7065c26c4c",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "9e90b3a27c9d",
+  "ts": "2026-12-08T23:16:38",
+  "note": ""
+ },
+ "s_ch06_03": {
+  "h0": "ab5825013af6",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "08bcee1c3424",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Cảnh phòng điều khiển đã khai đứng thay và không bị lời chỉ là đúng khoảnh khắc; chữ trên thanh chương khó đọc ở những vùng sáng sát mép dưới."
+ },
+ "s_ch06_04": {
+  "h0": "81c3186401ed",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "08bcee1c3424",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Minh họa phân biệt rõ kèn harmonica và cụm chuông, đúng trọng tâm lời kể về hai nhạc cụ."
+ },
+ "s037": {
+  "h0": "ecd55ae441a8",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "c888c496c40f",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Ba khung cho thấy nhóm người đi ra xe; không nhận ra Schirra đủ chắc và không thấy chiếc kèn mà lời đang kể."
+ },
+ "s_ch06_06": {
+  "h0": "eac0f2d6b025",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "b2f578595b77",
+  "ts": "2026-12-08T23:16:38",
+  "note": ""
+ },
+ "s038": {
+  "h0": "1b1a55acd27c",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "c888c496c40f",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Cả bốn khung là người dưới đất nhìn lên; chỉ ăn với vế cuối, không minh họa đoạn Stafford kể về ý tưởng và việc tập trước."
+ },
+ "s039": {
+  "h0": "cfdcafdc2363",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "c888c496c40f",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Bốn khung chỉ thấy cận cảnh khoang tàu, không thấy kèn hay chuông được nhắc trong lời."
+ },
+ "s_ch06_09": {
+  "h0": "c72db1f7e954",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "c888c496c40f",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Ảnh USS Wasp khớp đoạn thu hồi Gemini 6A; logo R không rõ ở góc trên phải của khung mẫu."
+ },
+ "s_ch06_11": {
+  "h0": "35cb21dc8d3a",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "9731d9d6de60",
+  "ts": "2026-12-08T21:25:24",
+  "note": ""
+ },
+ "s_ch06_13": {
+  "h0": "901b5e0ad300",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "9731d9d6de60",
+  "ts": "2026-12-08T21:25:24",
+  "note": ""
+ },
+ "s_ch06_14": {
+  "h0": "cf151f09abc9",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "9731d9d6de60",
+  "ts": "2026-12-08T21:25:24",
+  "note": ""
+ },
+ "s_ch06_15": {
+  "h0": "1bb2cfbab83c",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "9731d9d6de60",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Khung đầu gần trùng góc cận thân tàu ở khung cuối s_ch06_14, dù lời đã chuyển từ vòi điều khiển sang pin nhiên liệu."
+ },
+ "s_ch06_16": {
+  "h0": "88013c7e5dc6",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "9731d9d6de60",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Các khung chỉ cho thấy bên ngoài tàu; không thấy Borman, Lovell hay việc đọc sách mà lời kể nhắc tới."
+ },
+ "s_ch06_17": {
+  "h0": "d98a15a64e17",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "f88d7ac00d51",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Toàn cảnh phòng điều khiển Houston thời Gemini đã khai đứng thay; lời chỉ nói thông báo đến từ Houston."
+ },
+ "s_ch06_18": {
+  "h0": "bcdbabea3e27",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "f88d7ac00d51",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Góc cận bàn điều khiển nối hợp lý với toàn cảnh trước; lời không xác định người phát thông báo."
+ },
+ "s_ch06_20": {
+  "h0": "4e6df67dc961",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "f88d7ac00d51",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Khung đầu trông như nối tiếp cảnh quỹ đạo ngày 4/12 ở hàng trước, nhưng hàng này không ghi ngày quay hay khai đứng thay; không có lời riêng."
+ },
+ "s_ch06_21": {
+  "h0": "83d50fd08b17",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "f88d7ac00d51",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Cảnh thu hồi trên biển phù hợp với lời kể Gemini 7 đáp xuống Đại Tây Dương; thẻ ngày giờ không che khoang."
+ },
+ "s_ch06_22": {
+  "h0": "cbcc5d0d9d51",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "f88d7ac00d51",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Cảnh phi hành gia bước ra khỏi trực thăng nối hợp lý với đoạn thu hồi; lời tổng kết 206 vòng không gọi tên người trong khung."
+ },
+ "s_ch06_23": {
+  "h0": "a17defbf8916",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "8dbc17876929",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Cảnh Borman và Lovell sau khi được thu hồi khớp với lời tổng kết thời gian họ ở trong khoang Gemini 7."
+ },
+ "s_ch06_24": {
+  "h0": "e9cd7a79f9ce",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "8dbc17876929",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Toàn cảnh boong tàu tiếp nối cảnh thu hồi Gemini 7, phù hợp với vế nói về kỷ lục thời gian bay."
+ },
+ "s_ch06_26": {
+  "h0": "00e769ccf7b2",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "8dbc17876929",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Các khung cuối lặp lại góc cận Borman và Lovell đã thấy ở s_ch06_23. Hình vẫn đúng với kỷ lục của Gemini 7, nhưng chưa minh họa mốc Skylab 1973."
+ },
+ "c07_03": {
+  "h0": "71706f985d1c",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "8dbc17876929",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Ảnh tổ bay Apollo 7 năm 1968 có Wally Schirra, đúng người và đúng nhiệm vụ được nhắc trong lời."
+ },
+ "s040": {
+  "h0": "0fe60c4913b3",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "926da2e1b490",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Bốn khung cho thấy thao tác ở cửa khoang Gemini. Cảnh đã khai hình đứng thay và lời không nhận đây là cảnh Apollo."
+ },
+ "c07_05": {
+  "h0": "8263ba6a339c",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "ab8a0039868e",
+  "ts": "2026-12-08T21:53:19",
+  "note": ""
+ },
+ "c07_06": {
+  "h0": "117c7fa9a140",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "926da2e1b490",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Chân dung đúng Thomas Stafford. Thẻ dưới trái thêm diễn giải về chuyến bay thay vì chỉ định danh; ảnh là năm 1966 nhưng lời kể Apollo 10 năm 1969."
+ },
+ "c07_07": {
+  "h0": "b5a0ef48ccae",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "926da2e1b490",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Khung LC-19 cho thấy Titan II vẫn đứng trên bệ giữa khói, khớp lần phóng Gemini 6 bị ngắt."
+ },
+ "s041": {
+  "h0": "03efa25a36e3",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "926da2e1b490",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Ở khung 2–3, không nhận ra người mặc đồ bay có phải Wally Schirra không; nguồn F02 là tư liệu tổng hợp."
+ },
+ "c07_10": {
+  "h0": "64e34ed9cc4e",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "926da2e1b490",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Các khung tàu Gemini nhìn từ tàu bạn phù hợp với lời kể cuộc gặp trên quỹ đạo; riêng góc quay không xác nhận được khoảng cách 30 cm."
+ },
+ "c07_11": {
+  "h0": "2332244f9004",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "90f89a501d20",
+  "ts": "2026-12-08T21:25:24",
+  "note": "Ảnh Gemini 7 chụp từ Gemini 6A năm 1965 khớp với lời về bước gặp nhau trên quỹ đạo trước khi ghép nối. Các mốc Apollo ở mép dưới là thanh thời gian của chương, không phải nhãn của ảnh."
+ },
+ "s_ch00_06": {
+  "h0": "a31b9ca38f5a",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "2cb5fb2735f8",
+  "ts": "2026-12-08T21:53:19",
+  "note": "Cả ba khung vẫn cho thấy đầu cắm cạnh chân bệ khi lời đã nói nó rơi sớm; chuyển động rơi chỉ được thể hiện ở cảnh sau."
+ },
+ "s046": {
+  "h0": "4085b27b55d4",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "2cb5fb2735f8",
+  "ts": "2026-12-08T21:53:19",
+  "note": "Clip đã khai hình đứng thay và không có nhãn trên hình. Cả ba khung đều cho thấy Titan II còn đứng trên bệ; lời không giới thiệu clip là phim quay sáng 12/12."
+ },
+ "s_ch00_13": {
+  "h0": "6b83d5cdcf1d",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "2cb5fb2735f8",
+  "ts": "2026-12-08T21:53:19",
+  "note": "Bản vẽ NASA cho thấy đúng hệ ghế phóng Gemini, nhưng ở khung rộng không nhận ra vòng kéo chữ D mà lời đang tả."
+ },
+ "s_ch00_06b": {
+  "h0": "dd6480c3a48c",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e9ecfc64d812",
+  "ts": "2026-12-08T23:16:38",
+  "note": "Mốc đỏ “1,2 s” khá nhỏ và sát thân tên lửa ở cả ba khung."
+ },
+ "s_ch01_08": {
+  "h0": "df69a66ec89a",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "ab8a0039868e",
+  "ts": "2026-12-08T21:53:19",
+  "note": ""
+ },
+ "s049": {
+  "h0": "8ac78994074e",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "9ca9cf423b5c",
+  "ts": "2026-12-09T00:24:01",
+  "note": "Ảnh phóng Atlas–Agena khớp với đoạn chuyển về mục tiêu ban đầu của Gemini 6."
+ },
+ "s_ch01_08b": {
+  "h0": "0d571de72e51",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "ab8a0039868e",
+  "ts": "2026-12-08T21:53:19",
+  "note": ""
+ },
+ "s003": {
+  "h0": "b7a1864e439b",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "fda3f8498819",
+  "ts": "2026-12-08T21:53:19",
+  "note": "Khung giữa chỉ còn nền tối, logo R và thanh thời gian; không thấy chủ thể."
+ },
+ "s006": {
+  "h0": "7a0c332ee300",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "fda3f8498819",
+  "ts": "2026-12-08T21:53:19",
+  "note": "Khung đầu lặp lại góc xe NASA có chữ «GEMINI VII» ở cuối s003. Hình không cho thấy phòng điều khiển, nhưng lời chỉ dẫn vào âm thanh từ đó."
+ },
+ "s_ch03_06": {
+  "h0": "79789a4a09cd",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "432e698dd961",
+  "ts": "2026-12-09T01:00:01",
+  "note": "Khung duy nhất cho thấy phòng điều khiển Houston năm 1965, phù hợp với lời kể về liên lạc vô tuyến. Không nhận ra Schirra trong khung, nhưng lời nhắc đến giọng ông, không giới thiệu ông trên hình."
+ },
+ "s051": {
+  "h0": "ca89d1875d7d",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "fda3f8498819",
+  "ts": "2026-12-08T21:53:19",
+  "note": "Hai khoang trên nền lưới thể hiện rõ ý đổi mục tiêu sang Gemini 7; không thấy chi tiết sai chắc chắn trong các khung."
+ },
+ "s_ch04_03": {
+  "h0": "d32731c74c89",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "c39a52675c83",
+  "ts": "2026-12-08T22:04:33",
+  "note": "Cụm bơm nổi giữa nhà xưởng, chưa cho thấy nó nằm ở đâu trong động cơ Aerojet mà lời đang nhắc tới."
+ },
+ "s030": {
+  "h0": "60fa882a88dd",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "1d2220abb22c",
+  "ts": "2026-12-08T21:53:19",
+  "note": "Thẻ ghi rõ đây là cảnh sau khi hạ cánh ngày 16/12, nhưng nằm quá sát thanh thời gian 12–13/12 ở cả ba khung."
+ },
+ "s054": {
+  "h0": "319b0ff4d0fc",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "1d2220abb22c",
+  "ts": "2026-12-08T21:53:19",
+  "note": "Sơ đồ hai cửa khoang mở khớp với hành động Wendt mở cửa trong lời kể."
+ },
+ "s055": {
+  "h0": "62fc81ee22fa",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "1d2220abb22c",
+  "ts": "2026-12-08T21:53:19",
+  "note": "Thẻ 11:33 và dòng ghi thời điểm rời khoang ở bệ 19 khớp lời kể."
+ },
+ "s057": {
+  "h0": "a37c9b63c5c3",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "1d2220abb22c",
+  "ts": "2026-12-08T21:53:19",
+  "note": "Ảnh Stafford trong khoang đúng người và đúng bối cảnh sự cố năm 1965 mà ông hồi tưởng năm 1997."
+ },
+ "s_ch06_02": {
+  "h0": "3621fcac75bb",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "265ea7b56648",
+  "ts": "2026-12-08T22:04:33",
+  "note": "Ảnh Trái Đất chụp từ Gemini 6A khớp ngày 16/12/1965. Không thấy rõ logo R ở góc trên phải của khung xem trước."
+ },
+ "s067": {
+  "h0": "0e7776bc3c78",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "167f991616f0",
+  "ts": "2026-12-08T21:53:19",
+  "note": "Sơ đồ cho thấy Gemini 6A ở quỹ đạo thấp hơn và thu hẹp khoảng cách với Gemini 7, đúng lời kể."
+ },
+ "s059": {
+  "h0": "7830e9a7e1ff",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "9e90b3a27c9d",
+  "ts": "2026-12-08T23:16:38",
+  "note": "Sơ đồ và tiêu đề xác lập đúng mốc hồi tưởng, nhưng cả ba khung chỉ cho thấy tổng thể khoang, chưa chỉ ra vòng kéo ghế phóng mà lời nhấn mạnh."
+ },
+ "s060": {
+  "h0": "da17baa5cfde",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "9e90b3a27c9d",
+  "ts": "2026-12-08T23:16:38",
+  "note": ""
+ },
+ "s062": {
+  "h0": "418999bda0fc",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "a92ef7e303aa",
+  "ts": "2026-12-08T21:53:19",
+  "note": ""
+ },
+ "s063": {
+  "h0": "53355b493c33",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "a92ef7e303aa",
+  "ts": "2026-12-08T21:53:19",
+  "note": ""
+ },
+ "s064": {
+  "h0": "ecc8bd45b9af",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "a92ef7e303aa",
+  "ts": "2026-12-08T21:53:19",
+  "note": ""
+ },
+ "s066": {
+  "h0": "f6878e4c09cb",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "a92ef7e303aa",
+  "ts": "2026-12-08T21:53:19",
+  "note": "Ảnh khớp với tư liệu Guenter Wendt trong bảng tham chiếu, nhưng crop sát làm mặt hơi mờ và lộ hạt."
+ },
+ "s053": {
+  "h0": "708b975b6d6e",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "9ca9cf423b5c",
+  "ts": "2026-12-09T00:24:01",
+  "note": "Ảnh khớp bảng đối chiếu tổ bay: Stafford bên trái, Schirra bên phải."
+ },
+ "s065": {
+  "h0": "8c40d74a4070",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "9ca9cf423b5c",
+  "ts": "2026-12-09T00:24:01",
+  "note": "Sơ đồ làm nổi bật vòng kéo bằng nhãn «D-RING», khớp với câu hỏi trong lời dẫn."
+ },
+ "s073": {
+  "h0": "515ce8f582e6",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "a1e926ef4218",
+  "ts": "2026-12-09T00:47:48",
+  "note": "Đồ họa phân biệt khoang Gemini dùng O₂ và khoang thử dùng N₂ ở China Lake, đúng ý lời kể. Stafford được dẫn lời chứ không được giới thiệu trong cảnh này."
+ },
+ "s070": {
+  "h0": "1e020f555b18",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "c39a52675c83",
+  "ts": "2026-12-08T22:04:33",
+  "note": "Ở khung giữa và cuối, hai ống che một phần nhãn «Gasgenerator»."
+ },
+ "s074": {
+  "h0": "623945567ab5",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "c39a52675c83",
+  "ts": "2026-12-08T22:04:33",
+  "note": "Sơ đồ đặt Gemini 6A ở quỹ đạo thấp hơn Gemini 7, đúng với lời giải thích cách rút ngắn khoảng cách."
+ },
+ "s012": {
+  "h0": "cb6bd8af01cf",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "a2c7afdd6227",
+  "ts": "2026-12-08T22:10:31",
+  "note": "Toàn cảnh rạng sáng dẫn vào mốc 12/12/1965; thanh dưới là dòng thời gian chương."
+ },
+ "s068": {
+  "h0": "16f794911479",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "a2c7afdd6227",
+  "ts": "2026-12-08T22:10:31",
+  "note": "Ảnh cho thấy phi hành gia trong khoang Gemini 6, nhưng không thấy đồng hồ mà lời đang nhấn mạnh."
+ },
+ "s012b": {
+  "h0": "18338ae4c4d6",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "a2c7afdd6227",
+  "ts": "2026-12-08T22:10:31",
+  "note": "Ảnh đúng bối cảnh đưa tổ bay Gemini 6 vào khoang, nhưng không nhận ra Wendt và không thấy rõ thao tác đóng cửa."
+ },
+ "s075": {
+  "h0": "2e52f45e7a95",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "a2c7afdd6227",
+  "ts": "2026-12-08T22:10:31",
+  "note": "Cảnh Titan II ban đêm đã khai là hình đứng thay; khung cuối cho thấy cụm động cơ, không xác nhận đây là buổi kiểm tra đêm 12–13/12. Thanh dưới là dòng thời gian chương, không phải nhãn cảnh."
+ },
+ "s076": {
+  "h0": "cced2550aa63",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "e9ecfc64d812",
+  "ts": "2026-12-08T23:16:38",
+  "note": "Ảnh tổ bay đến bệ 19 đúng bối cảnh chuẩn bị Gemini 6 năm 1965; phần nguồn hiển thị không đủ để xác nhận ngày chụp."
+ },
+ "s077": {
+  "h0": "8278f371dcde",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "7375e9bd2889",
+  "ts": "2026-12-08T23:26:08",
+  "note": ""
+ },
+ "s079": {
+  "h0": "72936f35650f",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "2938bf8de8a9",
+  "ts": "2026-12-08T23:16:38",
+  "note": "Minh họa điểm sáng ở 100 km khớp lời, nhưng nhãn đã ghi Gemini 7 ngay ở khung đầu, làm lộ đáp án khi lời còn hỏi đó có phải một ngôi sao không."
+ },
+ "s_ch05_16": {
+  "h0": "b64597b017ce",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "7375e9bd2889",
+  "ts": "2026-12-08T23:26:08",
+  "note": "Cả bốn khung là ngoại cảnh tàu Gemini; không thấy Jim Lovell khi lời chuyển sang việc ông báo cáo từ Gemini 7."
+ },
+ "s081": {
+  "h0": "ca9396384b3d",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "49a36b93ba6e",
+  "ts": "2026-12-08T23:23:05",
+  "note": "Cả ba khung minh họa đúng góc nhìn qua màn hình theo dõi tên lửa ở bệ 19; hình không cho thấy tên lửa rời bệ, phù hợp với lời kể."
+ },
+ "s082": {
+  "h0": "02adc5fe808a",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "49a36b93ba6e",
+  "ts": "2026-12-08T23:23:05",
+  "note": "Trong cả ba khung, nét cong nối sát hai khoang dễ bị đọc thành dây nối thay vì đường quỹ đạo."
+ },
+ "s_ch05_04c": {
+  "h0": "efe9b5718f4a",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "49a36b93ba6e",
+  "ts": "2026-12-08T23:23:05",
+  "note": "Các khung mây nhìn từ quỹ đạo không mâu thuẫn với lời, nhưng không cho thấy sự chênh lệch độ cao mà câu đang giải thích."
+ },
+ "s080": {
+  "h0": "5790b7127473",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "7375e9bd2889",
+  "ts": "2026-12-08T23:26:08",
+  "note": "Ở cả ba khung, kèn harmonica dễ nhận ra nhưng cụm chuông quá nhỏ, trông như một khối sáng."
+ },
+ "s083": {
+  "h0": "c361dfb4ba33",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "7375e9bd2889",
+  "ts": "2026-12-08T23:26:08",
+  "note": "Cả ba khung cho thấy màn hình bệ 19, nhưng chân tên lửa nằm sát mép dưới màn hình, khó thấy vùng Bean đang quan sát."
+ },
+ "s084": {
+  "h0": "b2ccbe507511",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "7375e9bd2889",
+  "ts": "2026-12-08T23:26:08",
+  "note": "Ở cả ba khung, đường liền nối trực tiếp hai tàu dễ bị đọc thành dây nối thay vì quỹ đạo đuổi kịp."
+ },
+ "s085": {
+  "h0": "f2266ca7b3ba",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "ed42f78152b8",
+  "ts": "2026-12-09T00:24:01",
+  "note": "Ảnh tư liệu khớp với lời kể về việc cẩu khoang Gemini 6 lên USS Wasp."
+ },
+ "s089": {
+  "h0": "be3714d7022b",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "cd46c5b6869b",
+  "ts": "2026-12-09T00:32:27",
+  "note": ""
+ },
+ "s090": {
+  "h0": "0611083d615d",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "cd46c5b6869b",
+  "ts": "2026-12-09T00:32:27",
+  "note": ""
+ },
+ "s091": {
+  "h0": "95b4c4b7b1f6",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "6ede3898932a",
+  "ts": "2026-12-09T00:32:27",
+  "note": "Khung khoang Gemini phù hợp để minh họa lời hồi tưởng của Stafford. Góc chụp từ trên không đủ rõ để xác nhận từng người bằng khuôn mặt; khung cũng không cho thấy họ đang tập trò đùa."
+ },
+ "s092": {
+  "h0": "1f957c716cc0",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "6ede3898932a",
+  "ts": "2026-12-09T00:32:27",
+  "note": "Toàn cảnh thu hồi Gemini 6A trên Đại Tây Dương khớp với lời kể sau khi hạ cánh. Dải ngày dưới khung là thanh thời gian của chương."
+ },
+ "s093": {
+  "h0": "7ecbb95d13ef",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "a1e926ef4218",
+  "ts": "2026-12-09T00:47:48",
+  "note": "Sơ đồ kỹ thuật NASA năm 1964 đúng hệ thống ghế phóng Gemini; thấy rõ bước phóng ghế và các bước tiếp theo."
+ },
+ "s094": {
+  "h0": "813d1412e889",
+  "by": "cx/gpt-6.2-sol",
+  "page_sha": "a1e926ef4218",
+  "ts": "2026-12-09T00:47:48",
+  "note": "Ảnh phòng điều khiển GT-6 phù hợp với đoạn kể khởi động. Trang ghép chỉ xác nhận năm tư liệu, chưa xác nhận ảnh chụp ngày 12/12/1965; thanh dưới là mốc chương."
+ }
+}

@@ -1,0 +1,33 @@
+o01:
+  src: A01
+  in: 527.1
+  dur: 10.8
+  sub: „Fünf, vier, drei, zwei, eins … Zündung. Triebwerke laufen, wir haben Liftoff.“
+  who: Startkontrolle · 1965
+  speaker_checked: NASA Project Gemini Highlights (A01 08:47-08:58), Gemini VII launch
+    04.12.1965
+  mute_music: true
+  speaker_absent: Băng ghi âm phòng điều khiển phóng (launch control), cảnh quay cho
+    thấy tên lửa Titan II Gemini 7 rời bệ 19 đúng lúc đếm ngược
+o02:
+  src: A01
+  in: 611.0
+  dur: 4.5
+  sub: „Wir fliegen einfach Nase an Nase, etwa viereinhalb Meter voneinander entfernt.“
+  who: Jim Lovell · 15. Dezember 1965
+  speaker_checked: NASA Project Gemini Highlights (A01 10:11-10:15), Capcom confirms
+    "Roger, Jim" at 10:24
+  mute_music: true
+  speaker_absent: Không còn ảnh Lovell năm 1965 chưa dùng; cảnh quay góc nhìn từ buồng
+    lái Gemini 6A thấy tàu Gemini 7 của Lovell ngoài cửa sổ
+o03:
+  src: A01
+  in: 576.4
+  dur: 8.1
+  sub: „Mark – ihr habt soeben den Weltrekord für bemannte Raumflüge übertroffen.“
+  who: Flugkontrolle Houston · 1965
+  speaker_checked: NASA Project Gemini Highlights (A01 09:36-09:44), Gemini VII endurance
+    record callout
+  mute_music: true
+  speaker_absent: Băng ghi âm liên lạc radio quỹ đạo (Jingle Bells), không có phim
+    quay người nói trong khoang lúc phát nhạc

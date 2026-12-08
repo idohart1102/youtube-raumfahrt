@@ -1,0 +1,140 @@
+{
+ "episode": "E006",
+ "out": "PA1-schirra-titan.jpg",
+ "bo_cuc": "B (con người); E005 = A nên tránh A (luật 3.4). Chân dung đặt bên phải vì luật v5.7 mục 3.6 điểm 2 dành bên trái tối cho chữ.",
+ "cam_xuc": "căng thẳng, một quyết định trong tích tắc",
+ "scene_note": "Cảnh có thật trong cùng một buổi sáng 12/12/1965 ở bệ 19 Cape Kennedy: Titan II của Gemini 6 vừa tắt máy và bốc mây khói nâu cam quanh đuôi (ảnh thật I01, F18-F20, F31), Wally Schirra trong đồ bay thật đi ra bệ 19 sáng hôm đó (ảnh thật I07, S65-61916). Ghép là góc nhìn minh họa của cùng một sự kiện; không vẽ ghế phóng bắn ra, không lửa, không nổ (những thứ chưa từng xảy ra); hình mờ là sơ đồ phóng ghế khỏi bệ thật của NASA (I15), là quy trình có thật mà Schirra đã không kích hoạt (F25).",
+ "layers": [
+  {
+   "id": "bg",
+   "role": "bg",
+   "file": "layers/PA1-bg-titan-lc19-dof.png",
+   "origin": "ai",
+   "model": "cx/gpt-image-2.6-sunburst",
+   "prompt": "Photorealistic 1965 color film photograph look, wide 16:9 landscape. A Gemini-Titan II launch vehicle (Titan II GLV: slender two-stage rocket, white upper section with black roll pattern bands and a small black-and-white Gemini capsule on top, no launch escape tower) standing upright on Launch Complex 19 at Cape Kennedy, Florida, on a clear December morning. The engines have just shut down a second after ignition: a dense reddish-brown / orange-brown nitrogen tetroxide cloud billows around the base and drifts sideways along the ground, the rocket itself intact, not lifting off, no flames, no explosion. The red service tower (erector) is lowered/retracted beside the pad, umbilical tower on the side, flat sandy scrub terrain, low horizon. Place the rocket slightly right of center (about 58% from left edge), rocket tip in the upper third. Left 40% of the frame: dark, calm sky and smoke gradient with no detail (space for text). Moody low-key grade, deep blue-gray sky darkened toward the left, warm brown-orange smoke as the only warm color. Match the vehicle, pad structures and smoke colour of the attached NASA photo S65-59967. No people, no text, no logos, no letters, no modern structures, no ISS, no SpaceX, no other rockets.",
+   "refs": [
+    "../../media/raw/I01-Gemini-6-Titan-II-shutdown-on-LC-19-12-Dec-1965.jpg"
+   ],
+   "depicts": "event",
+   "facts": [
+    "F18",
+    "F19",
+    "F20",
+    "F31"
+   ],
+   "people": "none",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "grade": {
+    "brightness": 0.85,
+    "contrast": 1.08,
+    "saturation": 0.95
+   },
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "runner": "gemini-4-neon-medium",
+   "gen_ts": "2026-12-08T16:29:12",
+   "post": {
+    "from": "layers/PA1-bg-titan-lc19.png",
+    "op": "PIL GaussianBlur bán kính 11 px (quy về khung 1280), làm mờ hậu cảnh kiểu độ sâu trường ảnh",
+    "why": "thân tên lửa trắng là cột sáng hẹp ở x≈873 gây seam_jump 0.166 > 0.05; mờ 11 px → ~0.04, chủ thể Schirra sắc nét ở tiền cảnh",
+    "by": "Opus thumbnail lượt 2, 2026-12-08"
+   }
+  },
+  {
+   "id": "ghost",
+   "role": "ghost",
+   "file": "../../media/raw/I15-NASA-technical-diagram-Gemini-ejection-sequence-of-events.jpg",
+   "origin": "real",
+   "source": "I15 NASA technical diagram: Gemini off-the-pad ejection sequence of events (NASA)",
+   "license": "Public Domain (NASA, US Government work)",
+   "blur": 18,
+   "opacity": 0.16,
+   "box": [
+    0.0,
+    0.0,
+    0.55,
+    1.0
+   ],
+   "gray": true,
+   "people": "none"
+  },
+  {
+   "id": "glow",
+   "role": "atmo",
+   "origin": "code",
+   "glow": {
+    "center": [
+     0.6,
+     0.78
+    ],
+    "radius": 0.42,
+    "color": "#c8643a",
+    "opacity": 0.35
+   }
+  },
+  {
+   "id": "subj",
+   "role": "subject",
+   "file": "layers/PA1-schirra-I07-halb-fade.png",
+   "origin": "real_cutout",
+   "source": "I07 NASA S65-61916: Gemini 6 prelaunch activity at Cape Kennedy, 12 Dec 1965 (Wally Schirra auf dem Weg zur Rampe 19; freigestellt, bearbeitet)",
+   "license": "Public Domain (NASA, US Government work)",
+   "cutout": {
+    "src": "../../media/raw/I07-Gemini-6-prelaunch-activity-at-Cape-Kennedy-12-Dec-1965.jpg",
+    "mode": "vision-foreground",
+    "tool": "macOS Vision VNGenerateForegroundInstanceMaskRequest (1 instance) + MinFilter 3 + Gauss 1.2, crop bbox (215,248,880,1608)",
+    "note": "Lượt 3 (Carbon qc-thumbnail_v1 lỗi #1): cắt bán thân từ ngang hộp điều hòa trở lên (50% trên của PNG tách nền), mép cắt nằm sát đáy khung y=720",
+    "crop_rows": [
+     0.0,
+     0.5
+    ],
+    "face_lift": "nâng sáng vùng mặt sau kính mũ bằng mặt nạ elip mềm (gain tối đa 1,35), chỉ chỉnh sáng, không đổi nét mặt",
+    "edge_fade": "alpha mép trái chủ thể mờ dần theo x khung 540→660 px (smoothstep) để vai trái chìm vào lớp tối sau chữ"
+   },
+   "center": [
+    0.6,
+    0.51
+   ],
+   "height": 0.98,
+   "people": "real_photo",
+   "grade": {
+    "brightness": 1.04,
+    "contrast": 1.06,
+    "saturation": 1.0
+   }
+  },
+  {
+   "id": "grain",
+   "role": "atmo",
+   "origin": "code",
+   "grain": 0.03
+  }
+ ],
+ "scrim": {
+  "solid": 0.34,
+  "fade": 0.36,
+  "alpha": 248
+ },
+ "lines": [
+  {
+   "text": "GEMINI 6",
+   "size": 162,
+   "color": "ice"
+  },
+  {
+   "text": "ZIEHT",
+   "size": 162,
+   "color": "white"
+  },
+  {
+   "text": "ER?",
+   "size": 162,
+   "color": "white"
+  }
+ ],
+ "vi": "Gemini 6 - ong ay co keo khong?",
+ "text_x": 56,
+ "text_y": 80
+}
