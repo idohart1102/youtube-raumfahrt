@@ -316,6 +316,10 @@ r7 = sigs.pack_rotation(e7, rows=rows)
 check('ROT3 E007 K4 không lỗi khuôn; nhưng phương án biến thể A/C: không trùng B của E006', not r7, str(r7))
 r7b = sigs.pack_rotation(e7, bocuc={'B', 'C'}, rows=rows)
 check('ROT4 thumb-offer --bien B/C sau E006 B: LỖI biến thể', any('biến thể' in e for e in r7b), str(r7b))
+rows_ex = sigs._pack_rows(REG.replace('| E007 | raumzeugen | K4 | A/C |', '| E007 | raumzeugen | K4 | B / C (ngoại lệ MrBeast: sản xuất song song E006) |'))
+w_ex = []
+check('ROT4b sổ đóng gói ghi (ngoại lệ ...) ở cột Bố cục cho qua trùng biến thể tập sản xuất song song kèm cảnh báo',
+      not sigs.pack_rotation(e7, rows=rows_ex, warns=w_ex) and any('ngoại lệ' in x for x in w_ex), f'{w_ex}')
 check('ROT5 bộ áo khác tính riêng (E008 kanal2 K4 không đụng E007 raumzeugen K4)', not sigs.pack_rotation(e8, rows=rows))
 r9 = sigs.pack_rotation(mk('E009'), rows=rows)
 check('ROT6 tập chưa ghi sổ đóng gói: LỖI (phải ghi trước qc-promise)', any('chưa có dòng' in e for e in r9), str(r9))

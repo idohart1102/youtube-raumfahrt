@@ -141,10 +141,12 @@ def _pack_rows(text: str) -> dict:
             continue
         H = head if head and len(c) == n_head else None
         col = lambda name, pos: c[H[name]] if H and name in H else (c[pos] if not H and pos is not None and pos < len(c) else '')  # noqa: E731
-        lay = col('bố cục', 3).split('(')[0]
+        lay_raw = col('bố cục', 3)
+        lay = lay_raw.split('(')[0]
         posted = col('ngày đăng', 6)
         m = re.search(r'\d{4}-\d{2}-\d{2}', col('ngày chốt tiêu đề', None))
         out[c[0]] = {'skin': col('bộ áo', 1), 'khuon': col('khuôn', 2).upper(), 'bocuc': set(re.findall(r'\b([ABC])\b', lay.upper())),
+                     'bocuc_ngoai_le': 'ngoại lệ' in lay_raw.lower(),
                      'dau': col('có dấu ¦', 4).lower().startswith('có'), 'posted': bool(posted and posted not in ('-',)),
                      'chot': m.group(0) if m else ''}
     return out
@@ -220,8 +222,11 @@ def pack_rotation(ep, khuon: str | None = None, bocuc=None, rows: dict | None = 
         p = prev[-1]
         same = (me.get('bocuc') or set()) & p['bocuc']
         if same:
-            errs.append(f"{code}: biến thể thumbnail {sorted(same)} trùng tập ngay trước {p['code']} ({sorted(p['bocuc'])}); mục 3.4: "
-                        'cả 2 phương án giao kho phải khác biến thể tập trước')
+            if me.get('bocuc_ngoai_le'):
+                w.append(f"{code}: biến thể thumbnail {sorted(same)} trùng {p['code']} ({sorted(p['bocuc'])}) nhưng đã có ngoại lệ trong sổ đóng gói")
+            else:
+                errs.append(f"{code}: biến thể thumbnail {sorted(same)} trùng tập ngay trước {p['code']} ({sorted(p['bocuc'])}); mục 3.4: "
+                            'cả 2 phương án giao kho phải khác biến thể tập trước')
         if me.get('dau') and p['dau']:
             errs.append(f"{code}: tiêu đề có dấu '|' như tập ngay trước {p['code']}")
     return errs
