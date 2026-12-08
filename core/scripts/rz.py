@@ -829,15 +829,16 @@ def heavy_ready(st: dict | None = None) -> str:
         why.append(f"RAM trống {st['ram_free_gb']} GB < {k.get('ram_free_min_gb', 2.5)}")
     if st['swap_used_gb'] is not None and st['swap_used_gb'] > k.get('swap_max_gb', 4.0):
         why.append(f"swap {st['swap_used_gb']} GB > {k.get('swap_max_gb', 4.0)}")
-    if st['disk_free_gb'] < k.get('disk_free_min_gb', 20):
-        why.append(f"ổ trống {st['disk_free_gb']} GB < {k.get('disk_free_min_gb', 20)}")
+    if st['disk_free_gb'] < k.get('disk_free_min_gb', 10):
+        why.append(f"ổ trống {st['disk_free_gb']} GB < {k.get('disk_free_min_gb', 10)}")
     return '; '.join(why)
 
 
 def disk_block(free_gb: float, k: dict, what: str) -> None:
-    """A9 sau B7 (Sếp duyệt 2026-12-08: được xóa media sớm hơn 12 giờ khi Drive đã đối chiếu md5 và ổ dưới 30 GB): đã có đường
-    dọn, nên sau khi tự dọn mà ổ vẫn dưới v4.heavy.disk_free_min_gb (20) thì chặn cứng việc nặng, không chờ rồi chạy cố."""
-    lim = k.get('disk_free_min_gb', 20)
+    """A9 sau B7 (Sếp duyệt 2026-12-08: được xóa media sớm hơn 12 giờ khi Drive đã đối chiếu md5 và ổ dưới 30 GB;
+    hạ ngưỡng chặn cứng từ 20 GB xuống 10 GB, áp ngay cả E006 và E007): đã có đường dọn, nên sau khi tự dọn mà ổ vẫn
+    dưới v4.heavy.disk_free_min_gb (10) thì chặn cứng việc nặng, không chờ rồi chạy cố."""
+    lim = k.get('disk_free_min_gb', 10)
     if free_gb < lim:
         raise SystemExit(f'hàng đợi nặng: ổ trống {free_gb} GB < {lim} GB sau khi tự dọn media, không chạy {what}. Dọn ổ '
                          '(deliver.py --purge-due ở mọi worktree, prune.py) rồi chạy lại; vẫn đầy thì báo MrBeast')

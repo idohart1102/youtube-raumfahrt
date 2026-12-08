@@ -159,7 +159,7 @@ def role_misses() -> list[str]:
 def auto_purge(ms: dict | None = None, dry: bool = False) -> list[str]:
     """A9 (tổng kết E001-E005): ổ trống dưới v4.heavy.disk_low_gb (30) thì tự chạy deliver.py --purge-due ở mọi worktree có tập
     đã giao kho chưa dọn. deliver.py xóa tập đến hạn 12 giờ, và (B7, Sếp duyệt 2026-12-08) tập chưa đến hạn khi video đã trên
-    Drive và đối chiếu md5 xong. Ổ dưới v4.heavy.disk_free_min_gb (20) sau khi dọn thì hàng đợi nặng chặn cứng. Trả các dòng đã làm."""
+    Drive và đối chiếu md5 xong. Ổ dưới v4.heavy.disk_free_min_gb (10) sau khi dọn thì hàng đợi nặng chặn cứng. Trả các dòng đã làm."""
     k = (rz.CFG.get('v4') or {}).get('heavy') or {}
     ms = ms or rz.machine_state()
     low = k.get('disk_low_gb', 30)

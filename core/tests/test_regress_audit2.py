@@ -437,7 +437,7 @@ def run(scr):
             res[tag] = 'chặn' if 'tập mở sau' in str(e) else str(e)
     case('upgrade-core --kind sep: không ghi rõ tập thì chặn, Sếp ghi rõ áp cho tập đó thì nâng', res == {'chung': 'chặn', 'ro': 'nâng'}, str(res))
 
-    # Sếp duyệt 2026-12-08 (B7): xóa media sớm hơn 12 giờ khi video trên Drive, md5 khớp, ổ < 30 GB; A9 chặn cứng ổ < 20 GB
+    # Sếp duyệt 2026-12-08 (B7): xóa media sớm hơn 12 giờ khi video trên Drive, md5 khớp, ổ < 30 GB; A9 chặn cứng ổ < 10 GB (hạ từ 20 GB)
     import deliver as DL  # noqa: PLC0415
     epd = scr / 'E995_del'
     (epd / 'render').mkdir(parents=True)
@@ -456,13 +456,24 @@ def run(scr):
         DL.drive_md5 = real_md5
     case('xóa sớm: được khi ổ < 30 GB và md5 khớp (hoặc đã đối chiếu lúc giao); không khi ổ đủ, md5 lệch, chưa lên Drive',
          ok_low and no_disk and no_md5 and rec and no_drive, f'{ok_low} {no_disk} {no_md5} {rec} {no_drive}')
+    heavy_cfg = (rz.CFG.get('v4') or {}).get('heavy') or {}
+    cfg_ok = heavy_cfg.get('disk_free_min_gb') == 10 and heavy_cfg.get('disk_low_gb') == 30
     try:
-        rz.disk_block(15.0, {'disk_free_min_gb': 20}, 'render')
+        rz.disk_block(8.0, heavy_cfg, 'render')
         hard = False
     except SystemExit as e:
-        hard = '< 20 GB' in str(e)
-    rz.disk_block(25.0, {'disk_free_min_gb': 20}, 'render')
-    case('hàng đợi nặng chặn cứng khi ổ < 20 GB sau khi tự dọn (A9 sau B7), ổ 25 GB thì chạy', hard)
+        hard = '< 10 GB' in str(e)
+    try:
+        rz.disk_block(8.0, {}, 'render')
+        hard_def = False
+    except SystemExit as e:
+        hard_def = '< 10 GB' in str(e)
+    rz.disk_block(10.0, heavy_cfg, 'render')
+    rz.disk_block(15.0, {}, 'render')
+    ready_ok = not rz.heavy_ready({'ram_free_gb': 8.0, 'swap_used_gb': 0.0, 'disk_free_gb': 15.0}) and \
+               '< 10' in rz.heavy_ready({'ram_free_gb': 8.0, 'swap_used_gb': 0.0, 'disk_free_gb': 8.0})
+    case('hàng đợi nặng chặn cứng khi ổ < 10 GB sau khi tự dọn (A9 sau B7, hạ 20→10 GB), ổ ≥ 10 GB thì chạy, cảnh báo vẫn 30 GB',
+         cfg_ok and hard and hard_def and ready_ok, f'{cfg_ok} {hard} {hard_def} {ready_ok}')
 
     # chạy thử E990: giọng đọc đúng mà máy so giọng chặn (đoạn 10 từ: "Zwanzigster" ↔ "20.", "Eagle" ↔ "Igel" đã thử tên đạt)
     import voice

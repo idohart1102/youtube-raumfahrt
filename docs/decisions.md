@@ -354,7 +354,7 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
 ### 2026-12-08: Sếp duyệt bản rà soát lần 2 trước E006 (không qua Fable; `research/audit-truoc-e006.md` mục 6)
 - **Luật mới áp từ tập mở sau** (B2 tổng kết E001-E005): luật Sếp chốt mới mặc định áp từ tập mở sau; chỉ áp cho tập đang làm khi Sếp ghi rõ. Máy: `status.py upgrade-core --kind sep` từ chối khi lý do không chép lời Sếp ghi rõ áp cho đúng mã tập. Ghi `AGENTS.md` luật cứng 17.
 - **Đề có sàn tư liệu thật ước dưới 75%** (B4): trình kèm mức sàn đề nghị trong phiếu đề (cả tập, 6 phút đầu, mỗi đoạn 6 phút sau), Sếp duyệt một lần cùng đề; tiền lệ E005 55%, mỗi đoạn ≥ 50%. Máy: `phieu_de.py check` chặn phiếu thiếu sàn khi ước < 75%; `new_episode.py --phieu <file> --de <số>` không mở tập khi thiếu, có thì ghi `status.yaml floor_override` ("Sếp quyết <ngày>: duyệt sàn cùng đề"). Skill `quet-song`, `san-xuat-tap`.
-- **Xóa media sớm hơn mốc 12 giờ** (B7): được khi video đã lên Drive, đối chiếu md5 xong và ổ trống dưới 30 GB. Máy: `deliver.py` đối chiếu md5 lúc giao (`drive_md5_ok`), `--purge-due` xóa sớm khi đủ điều kiện và ghi log; `doctor` tự dọn mọi worktree có tập đã giao khi ổ < 30 GB. A9 làm tiếp phần chặn cứng: sau khi dọn mà ổ vẫn dưới 20 GB thì hàng đợi nặng dừng (`rz.disk_block`), không chờ rồi chạy cố. Luật cứng 13 phần dọn đồ bị loại giữ nguyên.
+- **Xóa media sớm hơn mốc 12 giờ** (B7): được khi video đã lên Drive, đối chiếu md5 xong và ổ trống dưới 30 GB. Máy: `deliver.py` đối chiếu md5 lúc giao (`drive_md5_ok`), `--purge-due` xóa sớm khi đủ điều kiện và ghi log; `doctor` tự dọn mọi worktree có tập đã giao khi ổ < 30 GB. A9 làm tiếp phần chặn cứng: sau khi dọn mà ổ vẫn dưới 20 GB thì hàng đợi nặng dừng (`rz.disk_block`), không chờ rồi chạy cố (cùng ngày 2026-12-08 Sếp chốt hạ xuống **10 GB**, xem mục bên dưới). Luật cứng 13 phần dọn đồ bị loại giữ nguyên.
 - **Luật thẻ thông tin**: Sếp đồng ý toàn bộ cách hiểu a-f (`card-rules.md` mục 7 bỏ chữ "cách hiểu tạm"). Điểm a chốt: thẻ trong 8 giây đầu chỉ từ giây 5-8, cảnh mở sạch (`config.yaml infocards.hook_from`, `plan_lint.infocard_checks`).
 - Quyết định MrBeast ở mục 4-6 của bản rà soát (2026-12-08, mục trên) giữ nguyên. Mục 7 (thumbnail vidIQ / khác hướng) làm riêng ở luật thumbnail ghép layer.
 
@@ -377,6 +377,12 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
 - Kho (từ E008): `goi-dang/sau-dang.md` (bình luận ghim Đức + Việt, end screen cùng mạch, danh sách phát Mondmissionen / Beinahe-Katastrophen im All / Kalter Krieg im All).
 - Ghi: hiến pháp 5.6 (Điều 3 mục 5, 7; Điều 7a; Điều 9 dòng 5, 11), `title-thumbnail-rules.md` v5.8 (2.1 điểm 14-15, 2.3, 2.4 điểm 8, 3.7, 5), sổ tay 1.27 (A.12, C.4, C.5), `pipeline.md` mục 14, `review-brief.md`, skill `tao-thumbnail`, `dat-tieu-de`, `viet-kich-ban`, `giong`, `dang-tai`, `dong-goi`, `quet-song`, `qc-tap`, `giao-kho`. Máy: `core/config.yaml pack_v58`, `check_title.py`, `thumb_layers.py`, `gpt_review.py`, `script_check.py`, `deliver.py`; test `test_pack_v58.py`, `test_sau_dang.py`, `test_thumb_layers.py`, `test_gpt_thumb_rule.py`.
 - Tập đang dựng không sửa (luật cứng 16, 17): E006 giữ nguyên (thumbnail + kịch bản đã ĐẠT); E007 phần thumbnail nhận qua `status.py upgrade-core` khi MrBeast cho.
+
+### 2026-12-08: hạ ngưỡng chặn cứng ổ đĩa A9 từ 20 GB xuống 10 GB (Sếp chốt, áp ngay cho cả E006 và E007)
+- Hạ ngưỡng dừng / chặn cứng hàng đợi việc nặng khi thiếu ổ đĩa (`v4.heavy.disk_free_min_gb`, `rz.disk_block`) từ **20 GB** xuống **10 GB** (thay mức cũ 20 GB ở bản rà soát lần 2 cùng ngày).
+- Giữ nguyên ngưỡng cảnh báo và tự dọn media sớm (`v4.heavy.disk_low_gb`): **< 30 GB** (`deliver.early_ok`, `doctor.py`).
+- Áp ngay cho cả **E006** và **E007** (Sếp ghi rõ, hợp lệ luật cứng 17).
+- Ghi: `core/config.yaml`, `core/scripts/rz.py`, `core/scripts/doctor.py`, `core/tests/test_regress_audit2.py`, `docs/pipeline.md`, `AGENTS.md`, skill `giao-kho`.
 
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library (bộ đầu đã tải bằng tài khoản Sếp 2026-12-05; mở rộng vẫn cần tài khoản này).
