@@ -63,6 +63,26 @@ def main():
     case('config v59.from = 8; cards59 tắt ở E007, bật ở E008 và tập thử E9xx',
          V['from'] == 8 and not rz.cards59(Path('E007_x')) and not rz.cards59(Path('E001_x')) and rz.cards59(Path('E008_x'))
          and rz.cards59(Path('E990_x')))
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        e6_on = root / 'E006_optin'
+        e6_on.mkdir()
+        (e6_on / 'status.yaml').write_text('cards59: true\n', encoding='utf-8')
+        e7_on = root / 'E007_optin'
+        e7_on.mkdir()
+        (e7_on / 'status.yaml').write_text('cards59: true\n', encoding='utf-8')
+        e6_def = root / 'E006_default'
+        e6_def.mkdir()
+        (e6_def / 'status.yaml').write_text('stage: draft\n', encoding='utf-8')
+        e8_off = root / 'E008_optout'
+        e8_off.mkdir()
+        (e8_off / 'status.yaml').write_text('cards59: false\n', encoding='utf-8')
+        case('opt-in status.yaml cards59: true bật v5.9 cho tập giả E006/E007',
+             rz.cards59(e6_on) and rz.cards59(e7_on))
+        case('tập giả E006 có status.yaml không khai cards59 mặc định vẫn False',
+             not rz.cards59(e6_def))
+        case('status.yaml cards59: false tắt rõ v5.9 kể cả trên E008',
+             not rz.cards59(e8_off))
     case('config: thẻ 3-6 s, hook_cut 5,0-6,5 s, hook ≤ 7,0 s, chủ thể ≥ 180 px, đáy 40 px, khe 12 px',
          V['card_dur'] == [3.0, 6.0] and V['hook_cut'] == [5.0, 6.5] and V['hook_card_by'] == 7.0
          and V['sabaan_min_bottom_px'] == 180 and V['bottom_safe_px'] == 40 and V['text_gap_px'] == 12)

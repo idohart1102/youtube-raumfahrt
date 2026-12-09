@@ -826,7 +826,10 @@ def v52(ep: Path) -> bool:
 def cards59(ep: Path) -> bool:
     """Đồ họa & thẻ v5.9 (Sếp duyệt 2026-12-09; card-rules mục 8): thẻ Cấp 1 hook ≤ 7,0 s, thẻ Cấp 2 Mono 38 đáy 104 px hiện 3-6 s,
     thanh chương đáy 40 px, chú thích kỹ thuật Callout / khung 4 góc thay chữ đặt tay và vòng nét đứt, kiểm va chạm mặt nạ.
-    Áp từ v59.from (E008); E001-E007 giữ nguyên."""
+    Áp mặc định từ v59.from (E008); tập cũ (E006/E007…) bật chọn qua `cards59: true` trong status.yaml (hoặc tắt rõ bằng `cards59: false`)."""
+    v = status(Path(ep)).get('cards59')
+    if isinstance(v, bool):
+        return v
     return ep_num(ep) >= int((CFG.get('v59') or {}).get('from', 10 ** 6))
 
 
