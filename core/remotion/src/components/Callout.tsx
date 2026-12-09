@@ -1,12 +1,14 @@
-// [v59 thử nghiệm] Chú thích kỹ thuật kiểu phim tài liệu (thay vòng tròn nét đứt + chữ đè vật):
+// [optin:file] Chú thích kỹ thuật (v5.9, Sếp duyệt 2026-12-09, từ E008 cờ Episode.cards59) kiểu phim tài liệu (thay vòng tròn nét đứt + chữ đè vật):
 //  - Callout: điểm neo (chấm + vòng mảnh) trên chi tiết, đường dẫn gập một lần (đoạn chéo 45° rồi đoạn ngang) kéo ra vùng trống,
 //    hộp nhãn nền tối mờ có vạch nhấn xanh băng ở cạnh đường dẫn chạm vào. Chữ Mono in hoa, không bo góc, không phát sáng, không mũi tên.
 //  - CornerBracket: khung 4 góc (chữ L) ôm chi tiết, thay vòng nét đứt; tâm ngắm "+" mảnh tùy chọn.
 // Mọi nét có viền tối bên dưới để đọc được trên vỏ tàu trắng và trên nền tối. Hộp nhãn và đoạn ngang KHÔNG được chạm vật (máy kiểm
 // bằng mặt nạ alpha của lớp PNG hoặc vùng cấm `keepout` khai cho ảnh nền: research/visual-v59-proto/src/check_overlap.py).
 import React from 'react';
-import {interpolate, useCurrentFrame} from 'remotion';
-import {C, FONT, V59, clamp, ease} from '../theme';
+import {interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {C, FONT, clamp, ease, toFrame} from '../theme';
+import type {Bracket59, Callout59} from '../types';
+import {V59} from './V59';
 
 export type CalloutSpec = {
   ax: number; ay: number; // điểm neo (px khung 1920x1080)
@@ -14,6 +16,7 @@ export type CalloutSpec = {
   lx: number; // mép hộp nhãn nơi đoạn ngang chạm (hộp nằm phải nếu lx > ex, trái nếu lx < ex)
   text: string; sub?: string;
   from?: number; // khung bắt đầu (trong cảnh)
+  to?: number; // khung tắt (trong cảnh), mờ ra 8 khung; bỏ trống = hiện tới hết cảnh
   noAnchor?: boolean; // neo ở góc khung 4 góc thì không vẽ chấm
   tone?: 'info' | 'danger';
 };
@@ -22,8 +25,22 @@ const Under: React.FC<{d: string; w: number}> = ({d, w}) => (
   <path d={d} stroke="rgba(5,8,15,0.6)" strokeWidth={w} fill="none" strokeLinecap="square" strokeLinejoin="miter" />
 );
 
+// Dữ liệu episode.json (mốc at/until giây tuyệt đối) → khung trong cảnh (startFrame = khung đầu cảnh)
+export const CalloutAt: React.FC<{c: Callout59; startFrame: number}> = ({c, startFrame}) => {
+  const {fps} = useVideoConfig();
+  const fr = (s?: number) => (s == null ? undefined : toFrame(s, fps) - startFrame);
+  return <Callout c={{...c, from: fr(c.at) ?? 0, to: fr(c.until)}} />;
+};
+
+export const BracketAt: React.FC<{b: Bracket59; startFrame: number}> = ({b, startFrame}) => {
+  const {fps} = useVideoConfig();
+  return <CornerBracket b={{...b, from: b.at == null ? 0 : toFrame(b.at, fps) - startFrame}} />;
+};
+
 export const Callout: React.FC<{c: CalloutSpec}> = ({c}) => {
-  const f = useCurrentFrame() - (c.from ?? 0);
+  const fr = useCurrentFrame();
+  const f = fr - (c.from ?? 0);
+  const kOut = c.to != null ? interpolate(fr, [c.to - 8, c.to], [1, 0], clamp) : 1;
   const K = V59.callout;
   const col = c.tone === 'danger' ? C.red : C.ice;
   const kDot = ease(interpolate(f, [0, 8], [0, 1], clamp));
@@ -32,8 +49,9 @@ export const Callout: React.FC<{c: CalloutSpec}> = ({c}) => {
   const right = c.lx >= c.ex;
   const d = `M${c.ax},${c.ay} L${c.ex},${c.ey} L${c.lx},${c.ey}`;
   const boxH = c.sub ? K.font * 1.1 + K.sub * 1.3 + K.padY * 2 + 4 : K.font * 1.1 + K.padY * 2;
+  if (kOut <= 0) return null;
   return (
-    <>
+    <div style={{position: 'absolute', inset: 0, opacity: kOut}}>
       <svg viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0, width: '100%', height: '100%', overflow: 'visible'}}>
         <g opacity={kLine}>
           <Under d={d} w={K.under} />
@@ -73,7 +91,7 @@ export const Callout: React.FC<{c: CalloutSpec}> = ({c}) => {
           <div style={{fontFamily: FONT.mono, fontWeight: 400, fontSize: K.sub, lineHeight: 1.3, letterSpacing: 0.6, color: col, marginTop: 4}}>{c.sub}</div>
         ) : null}
       </div>
-    </>
+    </div>
   );
 };
 

@@ -36,14 +36,3 @@ export const ease = (k: number) => {
   const x = Math.min(1, Math.max(0, k));
   return x * x * (3 - 2 * x);
 };
-
-// [v59 thử nghiệm, research/visual-v59-proto/proposal-qc.md] thông số chữ trên hình bản 5.9 (đề xuất, CHƯA duyệt; chỉ dùng khi Episode.cards59).
-// Vùng an toàn đáy: 0-40 px dành cho thanh điều khiển/thanh tiến độ YouTube (web + di động) và ảnh chụp màn hình bị xén; không chữ nào ở đây.
-export const V59 = {
-  bottomSafe: 40,
-  bar: {bottom: 40, height: 30, font: 26, dot: 10},
-  tier2: {font: 38, bottom: 104, left: 64, padY: 10, padL: 22, padR: 84, accent: 3},
-  tier1: {kicker: 30, head: 104, sub: 36, left: 96, bottom: 150, top: 132, maxW: 1240},
-  callout: {font: 32, sub: 24, stroke: 2.5, under: 7, dot: 6, ring: 15, padX: 18, padY: 10, accent: 3},
-  bracket: {stroke: 3, under: 7, armMin: 16, armMax: 44, armK: 0.22, pad: 14},
-} as const;

@@ -338,6 +338,31 @@ v52:           # tối ưu tốc độ + QC v5.2 Final (Sếp duyệt F1-F10, 20
     - cx/gpt-6.2-sol
     - gemini-4-neon-high
 
+v59:           # đồ họa & thẻ v5.9 (Sếp duyệt 2026-12-09 "Đưa vào luật để từ giờ trở đi theo phong cách này"; research/visual-v59-proto/proposal-qc.md;
+  from: 8      # card-rules mục 8). Cờ rz.cards59 / episode.json cards59. Áp từ E008; E001-E007 giữ nguyên hành vi và băm cảnh.
+  card_dur: [3.0, 6.0]          # thẻ Cấp 2 (thẻ thông tin) hiện 3-6 s; bỏ trống dur thì tự tính 2,0 + ký tự/15, kẹp 3-6 s, co vào cuối cảnh
+  card_dur_base: 2.0
+  card_cps: 15                  # ký tự đọc mỗi giây
+  hero_dur: [3.5, 6.0]          # thẻ Cấp 1 (hook + mốc trọng đại) hiện 3,5-6 s; tự tính 2,5 + ký tự/15
+  hero_dur_base: 2.5
+  hero_chars_max: 28            # dòng chính Barlow Condensed 104 px, một dòng
+  hero_max_per_ep: 4            # hook + tối đa 3 mốc trọng đại
+  hook_cut: [5.0, 6.5]          # lần chuyển cảnh đầu (thay 5-8 s của pace.hook_cut)
+  hook_card_by: 7.0             # bắt buộc thẻ Cấp 1 bắt đầu trước 7,0 s (sau lần chuyển cảnh đầu, cảnh mở sạch)
+  hook_card_after_cut: 0.3      # thẻ hook bắt đầu ≥ lần chuyển cảnh đầu + 0,3 s
+  bottom_safe_px: 40            # 0-40 px đáy: không chữ nào (thanh YouTube, ảnh chụp bị xén)
+  sabaan_min_bottom_px: 180     # chủ thể sa bàn/minh họa (lớp PNG, keepout) cách đáy ≥ 180 px (chỗ cho thanh chương + thẻ Cấp 2)
+  text_gap_px: 12               # hai hộp chữ cách nhau ≥ 12 px
+  alpha_min: 32                 # điểm ảnh lớp PNG có alpha > 32 là vật (mặt nạ va chạm)
+  callout_chars_max: 22         # nhãn chú thích kỹ thuật ≤ 22 ký tự, dòng phụ ≤ 28
+  callout_sub_chars_max: 28
+  callout_max_scene: 3          # ≤ 3 chú thích mỗi cảnh, ≤ 2 cùng lúc
+  callout_max_concurrent: 2
+  callout_angle_tol: 6          # đoạn chéo 45° ± 6°
+  callout_font_px: 32           # Mono 32 in hoa (cỡ ước khung chữ: 0,6 em/ký tự + đệm)
+  ban_illus_text: true          # chặn cứng tag "text" trên illus (thay bằng callouts)
+  ban_dashed_circle: true       # chặn cứng circle dashed (thay bằng brackets)
+
 frame_check:     # cổng soi khung render cảnh có chuyển động (sổ lỗi 83), trước chấm chương
   from: 4          # áp từ E004
   empty_luma: 14   # ô lưới 16x9 có độ sáng trung bình dưới mức này là ô trống/đen

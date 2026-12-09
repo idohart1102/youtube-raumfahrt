@@ -405,6 +405,11 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
 - **Các mục nháp đã bỏ**: không gộp `ke-hoach-chuong` thành 3 phiên, không đặt trần 8–10 asset/tập, không tắt A14, không bỏ điều kiện ổ < 30 GB của B7.
 - Ghi: `core/config.yaml`, `core/scripts/{rz,roles,status,gpt_review,facts_xcheck,coverage,checks,plan_lint,gen_images,prep_assets,ledger_main,doctor,gemini_run}.py`, `core/tests/test_v52.py`, `docs/{review-brief,craft-playbook,pipeline,decisions}.md`, `AGENTS.md`, skill `{san-xuat-tap,tu-lieu,dung-tap,giong,qc-tap,giao-kho}`. Không đụng `channel-dna.md`, `card-rules.md`, `title-thumbnail-rules.md`.
 
+### 2026-12-09: đồ họa & thẻ v5.9 (Sếp duyệt, qua MrBeast; áp từ E008, E001-E007 giữ nguyên)
+- Sếp xem 4 khung mẫu `research/visual-v59-proto/frames/` và duyệt toàn bộ: "Ok. Nhìn xịn hơn hẳn. Đưa vào luật để từ giờ trở đi theo phong cách này nhé". MrBeast duyệt sửa `docs/card-rules.md` (mục 8 mới) và `docs/visual-policy.md` (luật cứng 10).
+- Nội dung: thẻ 2 cấp (Cấp 1 Barlow Condensed 104 px cho thẻ hook + mốc trọng đại; Cấp 2 Mono 38 px đáy 104 px), **thẻ hook Cấp 1 bắt buộc** bật ≤ 7,0 s với lần chuyển cảnh đầu thu hẹp 5,0-6,5 s (cảnh mở vẫn sạch theo quyết định 2026-12-08), thẻ hiện 3-6 s tự co theo cảnh, thanh chương đáy 40 px Mono 26 px, vùng 40 px đáy không chữ, chủ thể sa bàn/minh họa cách đáy ≥ 180 px, chú thích kỹ thuật (neo + đường gập 45° + hộp nhãn) và khung 4 góc **thay chữ đặt tay và vòng tròn nét đứt** (máy chặn cứng), máy kiểm chữ đè vật theo mặt nạ từng điểm ảnh / `keepout`, GPT và Neon High xử chữ đè chủ thể / vòng nét đứt là **lỗi nặng bắt buộc sửa**.
+- Ghi: `core/config.yaml v59`, `core/scripts/{rz,timeline,render,plan_lint,gpt_review}.py`, `core/remotion/src/{types.ts,Episode.tsx,components/Illus.tsx,components/V59.tsx,components/Callout.tsx}`, `core/tests/test_v59.py`, `docs/{card-rules,visual-policy,craft-playbook,pipeline,review-brief}.md`, `AGENTS.md`, skill `dung-tap`, `qc-tap`.
+
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library (bộ đầu đã tải bằng tài khoản Sếp 2026-12-05; mở rộng vẫn cần tài khoản này).
 - Banner làm lại (logo đã chốt 2026-12-06, avatar mới chờ Sếp thay trên YouTube Studio); tên các kênh 2-3 và bộ áo của chúng.

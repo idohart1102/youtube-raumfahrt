@@ -18,6 +18,7 @@ Từ E003 (Sếp chốt 2026-12-06, config captions; caption_checks, doc_look_ch
 """
 import argparse
 import csv
+import math
 import re
 from pathlib import Path
 
@@ -414,8 +415,10 @@ def infocard_checks(epi, content_end, facts, E, W):
         why = credit_problem(txt)
         if why:
             E.append(f'{tag} là {why}: không nguồn/credit trên hình (luật cứng 14)')
-        if not K['dur_min'] - 0.01 <= d <= K['dur_max'] + 0.01:
-            E.append(f'{tag} hiện {d:.1f} s: thẻ hiện {K["dur_min"]:.0f}-{K["dur_max"]:.0f} s (Sếp chốt 2026-12-07)')
+        d0, d1 = (rz.CFG['v59']['card_dur'] if epi.get('cards59') else (K['dur_min'], K['dur_max']))  # v5.9 từ E008: 3-6 s
+        if not d0 - 0.01 <= d <= d1 + 0.01:
+            E.append(f'{tag} hiện {d:.1f} s: thẻ hiện {d0:.0f}-{d1:.0f} s (' + ('v5.9, Sếp duyệt 2026-12-09; thẻ tự co theo cảnh: cảnh còn '
+                     'dưới 3 s sau mốc thẻ thì dời thẻ sớm hơn hoặc đặt ở cảnh dài hơn)' if epi.get('cards59') else 'Sếp chốt 2026-12-07)'))
         if t < s['start'] - 0.01 or t + d > s['end'] + 0.01:
             E.append(f'{tag} lúc {t:.1f}-{t + d:.1f} s tràn ngoài cảnh ({s["start"]:.1f}-{s["end"]:.1f} s): thẻ nằm gọn trong cảnh của chủ thể')
         if s.get('caption'):
@@ -448,12 +451,14 @@ def infocard_checks(epi, content_end, facts, E, W):
             E.append(f'{tag}: {", ".join(miss)} không có trong facts.md: mọi tên, ngày, con số trên thẻ phải qua cổng kiểm sự thật (Sếp chốt 2026-12-07)')
         layers.append((t, t + d, sid, 'thẻ'))
     layers.sort()
+    win_layers = sorted(layers + ([(float(x['hero']['start']), float(x['hero']['start']) + float(x['hero']['dur']), x['id'], 'thẻ Cấp 1')
+                                   for x in scenes if x.get('hero')] if epi.get('cards59') else []))  # v5.9: Cấp 1 tính 1 lớp
     for (a0, a1, ia, ka), (b0, b1, ib, kb) in zip(layers, layers[1:]):
         if b0 < a1 + float(K['gap']) - 0.01:
             E.append(f'{ib}: {kb} lúc {b0:.1f} s chồng {ka} của {ia} (hiện tới {a1:.1f} s): hai lớp chữ góc dưới trái cách nhau từ {K["gap"]} s')
     win, mx = float(K['window']), int(K['layers_per_min'])
-    for i, (t0, *_r) in enumerate(layers):
-        inwin = [x for x in layers[i:] if x[0] - t0 < win - 0.01]
+    for i, (t0, *_r) in enumerate(win_layers):
+        inwin = [x for x in win_layers[i:] if x[0] - t0 < win - 0.01]
         if len(inwin) > mx:
             E.append(f'{len(inwin)} lớp chữ (thẻ thông tin + chú thích) trong {win:.0f} s từ {t0:.0f} s ({", ".join(x[2] for x in inwin)}): '
                      f'tối đa {mx} mỗi phút; thanh dòng thời gian chương không tính (Sếp chốt 2026-12-07)')
@@ -475,6 +480,256 @@ def infocard_checks(epi, content_end, facts, E, W):
             miss = [x for x in dict.fromkeys(NUMS.findall(v)) if not _in_facts(x, facts)]
             if miss:
                 E.append(f'{c["id"]}: thanh dòng thời gian "{v}": {", ".join(miss)} không có trong facts.md (cổng kiểm sự thật)')
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Đồ họa & thẻ v5.9 (Sếp duyệt 2026-12-09, áp từ E008, cờ rz.cards59 / episode.json cards59; card-rules mục 8,
+# research/visual-v59-proto/proposal-qc.md). Hình học khớp bộ dựng components/V59.tsx, Callout.tsx (khung 1920x1080).
+FW, FH = 1920, 1080
+MONO_EM = 0.6       # bề rộng ký tự IBM Plex Mono theo em
+COND_EM = 0.47      # Barlow Condensed in hoa ~0,45-0,5 em
+LOGO_BOX = (1920 - 52 - 88 - 8, 44 - 8, 1920, 44 + 88 + 8)   # skins.ts logo: size 88, right 52, top 44 (nới 8 px)
+V59_KEYS = {'hero', 'callouts', 'brackets', 'keepout'}
+
+
+def _v59():
+    return rz.CFG.get('v59') or {}
+
+
+def callout_box(c):
+    """Hộp nhãn của Callout.tsx: Mono 32 in hoa (giãn 2,5) + dòng phụ Mono 24, đệm 18/10, vạch nhấn 3 px."""
+    head = len(str(c.get('text', ''))) * (MONO_EM * 32 + 2.5)
+    sub = len(str(c.get('sub') or '')) * (MONO_EM * 24 + 0.6)
+    w = 18 * 2 + max(head, sub) + 3
+    h = 32 * 1.1 + 20 + (24 * 1.3 + 4 if c.get('sub') else 0)
+    x0 = c['lx'] if c['lx'] >= c['ex'] else c['lx'] - w
+    return (x0, c['ey'] - h / 2, x0 + w, c['ey'] + h / 2)
+
+
+def card2_box(text, top=False):
+    """Thẻ Cấp 2 (InfoCard2): Mono 38, đệm 10/84/10/22, mép trái 42 px, đáy 104 px (có phụ đề tiếng gốc: trên trái 60 px)."""
+    w = 22 + 84 + len(text or '') * (MONO_EM * 38 + 0.3)
+    h = 38 * 1.2 + 20
+    return (42, 60, 42 + w, 60 + h) if top else (42, FH - 104 - h, 42 + w, FH - 104)
+
+
+def hero_box(h):
+    """Thẻ Cấp 1 (HeroCard): vạch 4 px + khe 26, dòng trên Mono 30, dòng chính Barlow Condensed 104, dòng phụ Plex Sans 36."""
+    kw = len(h.get('kicker', '')) * (MONO_EM * 30 + 3)
+    hw = len(h.get('head', '')) * (COND_EM * 104 + 0.5)
+    sw = len(h.get('sub') or '') * (0.5 * 36)
+    w = min(1240, 30 + max(kw, hw, sw))
+    ht = 30 * 1.2 + 10 + 104 + (12 + 36 * 1.25 if h.get('sub') else 0)
+    return (96, 132, 96 + w, 132 + ht) if h.get('at') == 'tl' else (96, FH - 150 - ht, 96 + w, FH - 150)
+
+
+def _gap(a, b):
+    return max(b[0] - a[2], a[0] - b[2], b[1] - a[3], a[1] - b[3])
+
+
+def object_mask(ep, s, pl, W):
+    """Mặt nạ vật (numpy bool FHxFW) của cảnh: alpha > alpha_min của lớp PNG chủ thể (illus.layers role subject, sabaan.items, cả vị trí
+    đầu và cuối của moveTo) + vùng cấm keepout khai trong edl.json (hộp [x0, y0, x1, y1] px hoặc {"poly": [[x, y], ...]}) cho ảnh nền
+    phức tạp. Trả (mặt nạ, mặt nạ chủ thể sa bàn/minh họa) hoặc (None, None) khi không có gì để đo."""
+    import numpy as np  # noqa: PLC0415
+    from PIL import Image, ImageDraw  # noqa: PLC0415
+    amin = int(_v59().get('alpha_min', 32))
+    canvas = Image.new('L', (FW, FH), 0)
+    subj = Image.new('L', (FW, FH), 0)
+    pub = ep / 'build' / 'public'
+    placed = []
+    if s.get('kind') == 'illus':
+        for ly in (s.get('illus') or {}).get('layers', []):  # lớp role bg đã tách sang 'under' ở episode.json
+            if all(isinstance(ly.get(k), (int, float)) for k in ('x', 'y', 'w')):
+                placed.append((ly['src'], (ly['x'] - ly['w'] / 2) * FW, (ly['y'] - ly.get('h', ly['w']) / 2) * FH, ly['w'] * FW, False))
+    if s.get('kind') == 'sabaan':
+        for it in (s.get('sabaan') or {}).get('items', []):
+            for x, y in [(it['x'], it['y'])] + ([(it['moveTo']['x'], it['moveTo']['y'])] if it.get('moveTo') else []):
+                placed.append((it['src'], x * FW, y * FH, it['w'] * FW, True))
+    for src, x, y, w, centered in placed:
+        try:
+            with Image.open(pub / src) as im:
+                a = im.convert('RGBA').getchannel('A')
+        except OSError:
+            W.append(f"{s['id']}: không đọc được {src} để kiểm va chạm chữ ↔ vật (v5.9): chạy prep_assets.py rồi plan_lint lại")
+            continue
+        wi = max(1, round(w))
+        hi = max(1, round(a.height * wi / a.width))
+        m = a.resize((wi, hi), Image.BILINEAR).point(lambda v: 255 if v > amin else 0)
+        x0, y0 = (round(x - wi / 2), round(y - hi / 2)) if centered else (round(x), round(y))
+        canvas.paste(m, (x0, y0), m)
+        subj.paste(m, (x0, y0), m)
+    d = ImageDraw.Draw(canvas)
+    for k in (pl.get('keepout') or []):
+        if isinstance(k, dict) and k.get('poly'):
+            d.polygon([tuple(p) for p in k['poly']], fill=255)
+        elif isinstance(k, (list, tuple)) and len(k) == 4:
+            d.rectangle(tuple(k), fill=255)
+    if not placed and not pl.get('keepout'):
+        return None, None
+    return np.asarray(canvas) > 0, np.asarray(subj) > 0
+
+
+def v59_decl_checks(plan, on, E):
+    """Khóa v5.9 (hero, callouts, brackets, keepout) khai ở tập trước E008: bộ dựng không vẽ, báo thay vì bỏ im lặng."""
+    if on:
+        return
+    for s in plan.get('scenes', []):
+        keys = sorted((V59_KEYS & set(s)) | ({'illus.callouts'} if (s.get('illus') or {}).get('callouts') else set())
+                      | ({'illus.brackets'} if (s.get('illus') or {}).get('brackets') else set()))
+        if keys:
+            E.append(f"{s.get('id')}: khai {', '.join(keys)} nhưng tập này trước E008: đồ họa v5.9 áp từ E008 (Sếp duyệt 2026-12-09)")
+
+
+def v59_checks(ep, epi, plan, content_end, facts, E, W):
+    """v5.9 (từ E008). (a) chặn chữ đặt tay (illus.items tag "text") và vòng tròn nét đứt (circle dashed): dùng callouts / brackets;
+    hình học chú thích (đoạn chéo 45°, ≤ 22 ký tự, ≤ 3 mỗi cảnh, ≤ 2 cùng lúc). (b) thẻ hook Cấp 1 bắt buộc, bật sau lần chuyển
+    cảnh đầu + 0,3 s và ≤ 7,0 s; Cấp 1 ≤ 28 ký tự, số có trong facts.md, không chồng phụ đề tiếng gốc, tối đa 1 mỗi 120 s ngoài hook.
+    (c) va chạm theo mặt nạ từng điểm ảnh / keepout: 0 điểm vật trong hộp chữ (dung sai 0,5% quầng alpha), đoạn ngang đường dẫn không
+    chạm vật, hai hộp chữ cách ≥ 12 px, không chữ trong 40 px đáy, chủ thể sa bàn/minh họa cách đáy ≥ 180 px, chữ không vào hộp logo."""
+    V = _v59()
+    scenes = [s for s in epi['scenes'] if s['start'] < content_end]
+    tol = float(V.get('callout_angle_tol', 6))
+    floor = FH - int(V.get('sabaan_min_bottom_px', 180))
+    safe = FH - int(V.get('bottom_safe_px', 40))
+    gap_min = float(V.get('text_gap_px', 12))
+    otons = epi.get('otons', [])
+    # (b) thẻ hook Cấp 1
+    first = next((s for s in scenes if s['kind'] != 'black'), None)
+    cut = first['end'] if first else 0.0
+    heroes = [(s, s['hero']) for s in scenes if s.get('hero')]
+    by = float(V.get('hook_card_by', 7.0))
+    after = float(V.get('hook_card_after_cut', 0.3))
+    hook = [h for s, h in heroes if s is not first and h['start'] <= by + 0.01]
+    if not hook:
+        E.append(f'thiếu thẻ hook Cấp 1: bắt buộc một thẻ "hero" (kicker · head) ở cảnh sau lần chuyển cảnh đầu ({cut:.2f} s), bật từ '
+                 f'{cut + after:.1f} s, chậm nhất {by:.1f} s (v5.9, Sếp duyệt 2026-12-09; card-rules 8.2)')
+    for s, h in heroes:
+        tag = f'{s["id"]}: thẻ Cấp 1 "{h.get("head", "")}"'
+        if s is first:
+            E.append(f'{tag} trên cảnh mở: cảnh mở sạch, thẻ hook đặt ở cảnh sau lần chuyển cảnh đầu (Sếp chốt 2026-12-08)')
+        elif h['start'] <= by + 0.01 and h['start'] < cut + after - 0.01:
+            E.append(f'{tag} bật lúc {h["start"]:.2f} s: thẻ hook bật từ lần chuyển cảnh đầu + {after} s ({cut + after:.2f} s)')
+        if not h.get('head') or not h.get('kicker'):
+            E.append(f'{tag}: thẻ Cấp 1 cần đủ "kicker" (ngày · giờ · nơi) và "head" (dòng chính)')
+        if len(h.get('head', '')) > int(V.get('hero_chars_max', 28)):
+            E.append(f'{tag}: dòng chính {len(h["head"])} ký tự, tối đa {V.get("hero_chars_max", 28)} (Barlow Condensed 104 px một dòng)')
+        lo, hi = V.get('hero_dur', [3.5, 6.0])
+        if not lo - 0.01 <= h['dur'] <= hi + 0.01:
+            E.append(f'{tag} hiện {h["dur"]:.1f} s: thẻ Cấp 1 hiện {lo:g}-{hi:g} s, gọn trong cảnh (cảnh quá ngắn thì dời thẻ)')
+        txt = ' '.join(str(h.get(k) or '') for k in ('kicker', 'head', 'sub'))
+        if TYPE_WORD.search(txt) or AI_WORD.search(txt) or credit_problem(txt):
+            E.append(f'{tag} có chữ loại hình/AI/credit (luật cứng 12, 14)')
+        miss = [x for x in dict.fromkeys(NUMS.findall(txt)) if not _in_facts(x, facts)]
+        if miss:
+            E.append(f'{tag}: {", ".join(miss)} không có trong facts.md: chữ Cấp 1 qua cùng cổng sự thật như thẻ thông tin')
+        if any(overlap(h['start'], h['start'] + h['dur'], o['start'], o['start'] + o['dur']) for o in otons):
+            E.append(f'{tag} chồng phụ đề tiếng gốc: Cấp 1 không hiện cùng lúc phụ đề (v5.9 V1.7)')
+        for c in epi['chapters']:
+            if overlap(h['start'], h['start'] + h['dur'], c['start'], c['start'] + float(c.get('titleDur', 3.2)) + 0.3):
+                E.append(f'{tag} chồng tên chương "{c["title"]}"')
+    if len(heroes) > int(V.get('hero_max_per_ep', 4)):
+        E.append(f'{len(heroes)} thẻ Cấp 1: tối đa {V.get("hero_max_per_ep", 4)} mỗi tập (hook + mốc trọng đại)')
+    rest = sorted(h['start'] for s, h in heroes if h['start'] > by + 0.01)
+    for a, b in zip(rest, rest[1:]):
+        if b - a < 120 - 0.01:
+            E.append(f'hai thẻ Cấp 1 lúc {a:.0f} s và {b:.0f} s cách dưới 120 s: tối đa 1 thẻ Cấp 1 mỗi 120 s ngoài thẻ hook')
+    for s in scenes:
+        pl = plan.get(s['id']) or {}
+        il = s.get('illus') or {}
+        # (a) chữ đặt tay và vòng tròn nét đứt
+        for it in il.get('items', []):
+            if it.get('tag') == 'text' and V.get('ban_illus_text', True):
+                E.append(f'{s["id"]}: chữ đặt tay "{str(it.get("text", ""))[:30]}" (illus.items tag "text"): từ E008 nhãn trên minh họa phải là '
+                         'callouts (neo + đường gập 45° + hộp nhãn ở vùng trống, máy kiểm đè vật) (v5.9, Sếp duyệt 2026-12-09)')
+            if it.get('tag') == 'circle' and it.get('dashed') and V.get('ban_dashed_circle', True):
+                E.append(f'{s["id"]}: vòng tròn nét đứt quanh chi tiết: từ E008 dùng brackets (khung 4 góc) hoặc callouts (v5.9)')
+        for it in (s.get('sabaan') or {}).get('items', []):
+            if it.get('label'):
+                W.append(f'{s["id"]}: nhãn sa bàn "{it["label"]}" đặt dưới vật: từ E008 nên dùng callouts (máy kiểm đè vật)')
+        for m in (s.get('sabaan') or {}).get('marks', []):
+            if m.get('type') == 'dashed-rect':
+                W.append(f'{s["id"]}: dấu dashed-rect trên sa bàn: từ E008 nên dùng brackets (khung 4 góc)')
+        calls = list(il.get('callouts', [])) + list(s.get('callouts', []))
+        if len(calls) > int(V.get('callout_max_scene', 3)):
+            E.append(f'{s["id"]}: {len(calls)} chú thích kỹ thuật, tối đa {V.get("callout_max_scene", 3)} mỗi cảnh')
+        spans = [(float(c.get('at', s['start'])), float(c.get('until', s['end']))) for c in calls]  # until: mốc tắt (mờ ra 8 khung)
+        conc = max([sum(1 for a0, a1 in spans if a0 <= t + 0.01 and t < a1 - 0.01) for t, _ in spans] or [0])
+        if conc > int(V.get('callout_max_concurrent', 2)):
+            E.append(f'{s["id"]}: {conc} chú thích kỹ thuật cùng lúc (tối đa {V.get("callout_max_concurrent", 2)}): tách cảnh hoặc bỏ bớt')
+        for c in calls:
+            tag = f'{s["id"]}: chú thích "{c.get("text", "")}"'
+            if not all(isinstance(c.get(k), (int, float)) for k in ('ax', 'ay', 'ex', 'ey', 'lx')):
+                E.append(f'{tag} thiếu tọa độ ax, ay, ex, ey, lx (px khung 1920x1080)')
+                continue
+            if len(str(c.get('text', ''))) > int(V.get('callout_chars_max', 22)) or len(str(c.get('sub') or '')) > int(V.get('callout_sub_chars_max', 28)):
+                E.append(f'{tag}: dòng chính ≤ {V.get("callout_chars_max", 22)} ký tự, dòng phụ ≤ {V.get("callout_sub_chars_max", 28)}')
+            dx, dy = abs(c['ex'] - c['ax']), abs(c['ey'] - c['ay'])
+            ang = math.degrees(math.atan2(dy, dx)) if dx or dy else 0
+            if not (60 - 0.5 <= math.hypot(dx, dy) <= 255) or abs(ang - 45) > tol:
+                E.append(f'{tag}: đoạn chéo {ang:.0f}° dài {math.hypot(dx, dy):.0f} px: đúng 45° (± {tol:g}°), 60-180 px theo mỗi trục')
+            hl = abs(c['lx'] - c['ex'])
+            if not 40 - 0.5 <= hl <= 180 + 0.5:
+                E.append(f'{tag}: đoạn ngang {hl:.0f} px, cần 40-180 px')
+            txt = f'{c.get("text", "")} {c.get("sub") or ""}'
+            miss = [x for x in dict.fromkeys(NUMS.findall(txt)) if not _in_facts(x, facts)]
+            if miss and len(str(c.get('num_ok') or '').strip()) < 8:
+                E.append(f'{tag}: {", ".join(miss)} không có trong facts.md (hoặc khai "num_ok": "<lý do>")')
+        # (c) va chạm: hộp chữ của cảnh, theo thời gian
+        boxes = []  # (nhãn, hộp, t0, t1)
+        for c in calls:
+            if all(isinstance(c.get(k), (int, float)) for k in ('ax', 'ay', 'ex', 'ey', 'lx')):
+                boxes.append((f'chú thích "{c.get("text", "")}"', callout_box(c), float(c.get('at', s['start'])), float(c.get('until', s['end']))))
+        ic = s.get('infocard')
+        in_ot = lambda a, b: any(overlap(a, b, o['start'], o['start'] + o['dur']) for o in otons)  # noqa: E731
+        if ic:
+            a0, a1 = float(ic['start']), float(ic['start']) + float(ic['dur'])
+            boxes.append((f'thẻ "{ic.get("text", "")}"', card2_box(ic.get('text', ''), top=in_ot(a0, a1)), a0, a1))
+        if s.get('caption'):
+            a0 = s['start']
+            a1 = a0 + float(rz.CFG['captions'].get('show', 3.5))
+            boxes.append((f'chú thích hình "{s["caption"]}"', card2_box(s['caption'], top=in_ot(a0, a1)), a0, a1))
+        if s.get('hero'):
+            h = s['hero']
+            boxes.append((f'thẻ Cấp 1 "{h.get("head", "")}"', hero_box(h), float(h['start']), float(h['start']) + float(h['dur'])))
+        for lab, b, *_t in boxes:
+            if b[3] > safe + 0.5:
+                E.append(f'{s["id"]}: {lab} xuống tới {b[3]:.0f} px: không chữ nào trong {FH - safe} px đáy (thanh YouTube)')
+            if _gap(b, LOGO_BOX) < 0:
+                E.append(f'{s["id"]}: {lab} chạm hộp logo R góc phải trên')
+        for i in range(len(boxes)):
+            for j in range(i + 1, len(boxes)):
+                (la, ba, a0, a1), (lb, bb, b0, b1) = boxes[i], boxes[j]
+                if overlap(a0, a1, b0, b1) and _gap(ba, bb) < gap_min - 0.01:
+                    E.append(f'{s["id"]}: {la} ↔ {lb}: hai hộp chữ cách {_gap(ba, bb):.0f} px (cần ≥ {gap_min:g} px)')
+        mask, subj = object_mask(ep, s, pl, W)
+        if mask is None:
+            if calls and s['kind'] not in ('illus', 'sabaan'):
+                W.append(f'{s["id"]}: chú thích kỹ thuật trên ảnh/clip không có keepout: khai "keepout" (hộp px) quanh vật để máy kiểm đè')
+            continue
+        for lab, (x0, y0, x1, y1), *_t in boxes:
+            X0, Y0, X1, Y1 = (int(round(v)) for v in (x0 - 8, y0 - 8, x1 + 8, y1 + 8))
+            sub = mask[max(0, Y0):min(FH, Y1), max(0, X0):min(FW, X1)]
+            hit, area = int(sub.sum()), max(1, (X1 - X0) * (Y1 - Y0))
+            if hit > 0.005 * area:
+                E.append(f'{s["id"]}: {lab} đè vật ({hit} điểm ảnh vật trong hộp chữ, {100 * hit / area:.1f}%): dời ra vùng trống '
+                         '(LỖI NẶNG v5.9, Sếp duyệt 2026-12-09)')
+        for c in calls:
+            if not all(isinstance(c.get(k), (int, float)) for k in ('ax', 'ay', 'ex', 'ey', 'lx')):
+                continue
+            y = int(round(c['ey']))
+            if 0 <= y < FH:
+                xs = slice(max(0, int(min(c['ex'], c['lx']))), min(FW, int(max(c['ex'], c['lx']))))
+                if int(mask[y, xs].sum()) > 0:
+                    E.append(f'{s["id"]}: đoạn ngang đường dẫn của chú thích "{c.get("text", "")}" chạm vật: điểm gập phải ra ngoài vật')
+            n = int(max(abs(c['ex'] - c['ax']), abs(c['ey'] - c['ay'])))
+            inside = sum(1 for k in range(1, n + 1) if 0 <= int(c['ay'] + (c['ey'] - c['ay']) * k / n) < FH and 0 <= int(c['ax'] + (c['ex'] - c['ax']) * k / n) < FW
+                         and mask[int(c['ay'] + (c['ey'] - c['ay']) * k / n), int(c['ax'] + (c['ex'] - c['ax']) * k / n)]) * math.sqrt(2)
+            if inside > 120:
+                E.append(f'{s["id"]}: đoạn chéo của chú thích "{c.get("text", "")}" đi trong vật {inside:.0f} px (> 120): neo gần mép vật hơn')
+        if s['kind'] in ('illus', 'sabaan') and subj is not None and int(subj[floor:, :].sum()) > 0:
+            low = int(max(i for i in range(floor, FH) if subj[i].any()))
+            E.append(f'{s["id"]}: chủ thể sa bàn/minh họa xuống tới {low} px (cách đáy {FH - low} px): vật chính cách đáy ≥ '
+                     f'{FH - floor} px để thanh chương + thẻ Cấp 2 không đè (v5.9; co/kéo lên bằng camera, y, w)')
 
 
 def depth_check(ctx, scenes, E):
@@ -517,10 +772,11 @@ def pace_checks(epi, plan, content_end, E, W):
             else:
                 E.append(msg + ': gộp/kéo dài cảnh, hoặc nếu là dựng nhanh có chủ ý thì ghi montage_ok: "<lý do>" cho mọi cảnh trong chuỗi')
         run = []
-    c0, c1 = P['hook_cut']
+    c0, c1 = rz.CFG['v59']['hook_cut'] if epi.get('cards59') else P['hook_cut']  # v5.9 (từ E008): 5,0-6,5 s để thẻ hook bật ≤ 7,0 s
     if scenes and not (c0 - 0.01 <= scenes[0]['end'] <= c1 + 0.01):
-        E.append(f"lần chuyển cảnh đầu ở {scenes[0]['end']:.2f} s ({scenes[0]['id']}): phải nằm trong giây {c0:.0f}-{c1:.0f} "
-                 "(luật mở đầu, Sếp chốt 2026-12-06)")
+        E.append(f"lần chuyển cảnh đầu ở {scenes[0]['end']:.2f} s ({scenes[0]['id']}): phải nằm trong giây {c0:g}-{c1:g} "
+                 + ("(v5.9, Sếp duyệt 2026-12-09: thu hẹp từ 5-8 s để thẻ hook Cấp 1 bật ≤ 7,0 s, cảnh mở vẫn sạch)" if epi.get('cards59')
+                    else "(luật mở đầu, Sếp chốt 2026-12-06)"))
 
 
 def layer_unit_checks(plan, E):
@@ -940,6 +1196,9 @@ def main():
     if rz.cards6(ep):  # thẻ thông tin + thanh dòng thời gian chương (Sếp chốt 2026-12-07, từ E006)
         _facts = (ep / 'facts.md').read_text(encoding='utf-8') if (ep / 'facts.md').exists() else ''
         infocard_checks(epi, content_end, _facts, E, W)
+    v59_decl_checks(rz.load_json(ep / 'edl.json', {}), rz.cards59(ep), E)
+    if rz.cards59(ep):  # đồ họa & thẻ v5.9 (Sếp duyệt 2026-12-09, từ E008; card-rules mục 8)
+        v59_checks(ep, epi, _plan, content_end, (ep / 'facts.md').read_text(encoding='utf-8') if (ep / 'facts.md').exists() else '', E, W)
     # 1c. mỗi ảnh tĩnh, tài liệu hay sa bàn chỉ dùng 1 lần cả tập (sổ lỗi 41: E001 lặp LM-3, Lovell 3 lần)
     seen = {}
     for s in epi['scenes']:

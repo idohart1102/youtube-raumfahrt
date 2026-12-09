@@ -49,10 +49,15 @@ export type IllusEl = {
 };
 export type IllusLayer = {src: string; x: number; y: number; w: number; h?: number; depth?: number; pan?: number};
 export type Unify = {tint?: string; tintOpacity?: number; blend?: string; grain?: number}; // [optin] lớp phủ đồng bộ sa bàn (components/Unify.tsx)
+export type Callout59 = {ax: number; ay: number; ex: number; ey: number; lx: number; text: string; sub?: string; at?: number; until?: number; noAnchor?: boolean; tone?: 'info' | 'danger'}; // [optin] v5.9 (từ E008): chú thích kỹ thuật neo + đường gập 45° + hộp nhãn (components/Callout.tsx)
+export type Bracket59 = {x: number; y: number; w: number; h: number; at?: number; cross?: boolean; tone?: 'info' | 'danger'}; // [optin] v5.9: khung 4 góc ôm chi tiết, thay vòng tròn nét đứt
+export type Hero59 = {start: number; dur: number; kicker: string; head: string; sub?: string; at?: 'bl' | 'tl'; tone?: 'info' | 'danger'}; // [optin] v5.9: thẻ Cấp 1 (hook ≤ 7,0 s, mốc trọng đại)
 export type Illus = {
   method: 'a' | 'b' | 'c' | 'd';
   items?: IllusEl[];
   layers?: IllusLayer[];
+  callouts?: Callout59[]; // [optin] v5.9 (Episode.cards59): thay chữ đặt tay tag "text" (plan_lint chặn từ E008)
+  brackets?: Bracket59[]; // [optin] v5.9: thay vòng tròn nét đứt
   under?: IllusLayer[]; // [optin] lớp PNG nền, vẽ DƯỚI SVG (edl.json layers[].role: "bg"); layers vẽ trên SVG như cũ (role "subject")
   camera?: {from?: {x?: number; y?: number; s?: number; tilt?: number}; to?: {x?: number; y?: number; s?: number; tilt?: number}};
 };
@@ -74,6 +79,9 @@ export type Scene = {
   illus?: Illus; // kind 'illus' (components/Illus.tsx)
   fadeIn?: number; // giây, mặc định 0 (cắt thẳng)
   push?: boolean; // clip: máy đẩy chậm 1,03 → 1,06 (mặc định đứng yên 1,03; chỉ cảnh ≥ 6 s, rà "khuôn mẫu" 2026-12-06 M4)
+  hero?: Hero59; // [optin] v5.9 (Episode.cards59): thẻ Cấp 1 của cảnh
+  callouts?: Callout59[]; // [optin] v5.9: chú thích kỹ thuật cho cảnh không phải illus (sa bàn, ảnh), vẽ trên cảnh
+  brackets?: Bracket59[]; // [optin] v5.9: khung 4 góc cho cảnh không phải illus
   unify?: Unify | false; // [optin] ghi đè lớp phủ đồng bộ của tập cho cảnh này; false = tắt
   modern?: boolean; // nguồn từ năm doc_look.modern_from (1990) hoặc mô phỏng: không lọc màu, không viền tối, không hạt phim (M5)
 };
@@ -98,6 +106,7 @@ export type Episode = {
   captionShow?: number; // giây chú thích hiện ở đầu cảnh (config captions.show, 3,5)
   captionFade?: number; // giây mờ vào/ra (config captions.fade, 0,5)
   cards6?: boolean; // từ E006: vẽ thẻ thông tin (Scene.infocard) và thanh dòng thời gian chương (Chapter.bar)
+  cards59?: boolean; // [optin] v5.9 (Sếp duyệt 2026-12-09, từ E008): thẻ Cấp 1/Cấp 2 mới, thanh chương đáy 40 px, chú thích kỹ thuật
   cardFade?: number; // giây mờ vào/ra của thẻ thông tin (config infocards.fade)
   scenes: Scene[];
   chapters: Chapter[];

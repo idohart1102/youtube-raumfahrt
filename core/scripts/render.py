@@ -97,7 +97,8 @@ def optin_sha():
 def uses_optin(epi: dict, s: dict) -> bool:
     """Cảnh có dùng lớp chọn bật: lớp phủ đồng bộ (của tập áp cho cảnh sa bàn/minh họa, như Unify.tsx resolveUnify; hoặc khai
     riêng ở cảnh) hay lớp PNG nền dưới SVG (illus.under). Cảnh tư liệu của tập bật lớp phủ giữ băm cũ."""
-    return bool((epi.get('unify') and s.get('kind') in ('illus', 'sabaan')) or 'unify' in s or (s.get('illus') or {}).get('under'))
+    # v5.9 (từ E008): tập cards59 vẽ thẻ/thanh/chú thích bằng components/V59.tsx, Callout.tsx (file chọn bật) nên mọi cảnh băm thêm
+    return bool(epi.get('cards59') or (epi.get('unify') and s.get('kind') in ('illus', 'sabaan')) or 'unify' in s or (s.get('illus') or {}).get('under'))
 
 
 def link_brand(ep):

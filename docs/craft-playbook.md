@@ -377,6 +377,14 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 8. **Tính sàn tư liệu thật** (sửa 2026-12-06, Sếp chốt): sàn 75/75/70% (`plan_lint.py` mục 1) đếm video tư liệu **và** ảnh chụp / trang tài liệu gốc đúng sự kiện có chuyển động camera (B.1). Cảnh sa bàn dựng từ ảnh thật là tư liệu thật được dùng lại (nguồn hợp pháp ở `footage.yaml`, không phải ảnh AI, không tính vào phần "ảnh AI"), nhưng **không** cộng vào sàn: nó nằm trong phần tối đa khoảng 25% minh họa. Asset cắt nền khai `cutout: true` nên dù dùng làm cảnh `still` cũng không cộng. Asset 9router không bao giờ tính là tư liệu thật. Asset ảnh thật/3D NASA khai ở `footage.yaml` (có `license`, `url`, `cutout: true` hoặc `nasa3d: true`); asset 9router khai ở `images.yaml`.
 9. **Dọn đồ bị loại** (luật cứng 13) vẫn áp: asset/PNG bị loại đã có bản thay đạt, không còn trong danh sách cảnh: ghi `log.md` (tên file, nguồn, lý do) rồi xóa ngay (`prune.py`).
 
+
+### B.6 Đồ họa & thẻ v5.9 (Sếp duyệt 2026-12-09, áp từ E008; `card-rules.md` mục 8)
+1. **Nhãn trên sa bàn / minh họa chỉ bằng `callouts`** (neo + đoạn chéo 45° + đoạn ngang + hộp nhãn ở vùng trống) và **`brackets`** (khung 4 góc). Không `tag: "text"` đặt tay, không `circle` nét đứt (máy chặn). Chú thích ≤ 22 ký tự, ≤ 2 cùng lúc, ≤ 3 mỗi cảnh (`until` để tắt trước khi bật cái tiếp).
+2. **Bố cục chừa đáy**: chủ thể sa bàn / minh họa cách đáy ≥ 180 px; 40 px đáy không chữ. Kế hoạch cảnh đặt `y`, `w`, `camera` sao cho vật nằm trên dải thanh chương + thẻ Cấp 2.
+3. **Ảnh nền phức tạp** (ảnh thật, phông 9router, `under`): khai `keepout` (hộp px hoặc đa giác) quanh vật để máy kiểm chữ đè; PNG nền trong máy tự đo bằng mặt nạ alpha từng điểm.
+4. **Thẻ hook Cấp 1 bắt buộc**: cảnh mở sạch, cắt sang cảnh thứ hai ở 5,0-6,5 s, `hero` bật từ cut + 0,3 s, chậm nhất 7,0 s; dòng chính là con số / sự việc gây tò mò nhất có trong `facts.md`. Cấp 1 cho mốc trọng đại tối đa 1 mỗi 120 s.
+5. **Thẻ Cấp 2 3-6 s**: bỏ trống `dur` để máy tự tính theo độ dài chữ và co vào cuối cảnh.
+6. Mẫu: `research/visual-v59-proto/frames/*.jpg` (01 sa bàn chú thích không đè, 02 cỡ và độ cao thẻ, 03 chú thích kỹ thuật, 04 thẻ hook + mốc năm, 05 kiểm 480p).
 ## C. Đóng gói và trang tập
 - **Tiêu đề và thumbnail** theo `title-thumbnail-rules.md` v4.9, làm bằng skill `dong-goi` (Sếp chốt 2026-12-04; cách đặt tiêu đề ở skill `dat-tieu-de`, cách làm thumbnail ở skill `tao-thumbnail`, 2026-12-06):
   - **Giai đoạn 1, trước khi viết**: chốt góc kể, tiêu đề (từ 2-3 phương án), ý thumbnail. Xuất "phiếu lời hứa" để kịch bản trả đúng lời hứa.

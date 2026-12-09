@@ -58,7 +58,9 @@ else:
 
 # 2. dòng [optin] an toàn
 SAFE = [r'^\s*import .* // \[optin\]', r'^\s*export type \w+ = \{.*\}; // \[optin\]', r'^\s*\w+\?: .*; // \[optin\]',
-        r'\? <[A-Z]\w* .*/> : null /\* \[optin\]', r'\(\w+(\.\w+)? \?\? \[\]\)\.map\(']
+        r'\? <[A-Z]\w* .*/> : null /\* \[optin\]', r'\(\w+(\.\w+)? \?\? \[\]\)\.map\(',
+        r'^\s*// \[optin\]',  # dòng chú giải
+        r'\bep\.cards59 \?|^\s*if \(ep\.cards59\) \{']  # v5.9 (từ E008): chỉ chạy khi episode.json có cờ cards59, tập cũ không đổi
 bad = []
 for f in sorted((REPO / 'core' / 'remotion' / 'src').rglob('*.ts*')):
     lines = f.read_text(encoding='utf-8').splitlines()

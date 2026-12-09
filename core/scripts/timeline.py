@@ -48,6 +48,11 @@ def words_in(tl, st, en, eps=None):
     return ' '.join(w['w'] for sg in tl['segs'].values() for w in sg['words'] if st - eps <= w['s'] < en - eps)
 
 
+def v59_marks(x, A, sid):
+    """Chú thích kỹ thuật / khung 4 góc v5.9: mốc at, until (neo theo lời như sa bàn) đổi ra giây tuyệt đối."""
+    return {**x, **{k: A(x[k], sid) for k in ('at', 'until') if k in x}}
+
+
 def grid(x, up=False):
     """Đưa mốc giây về lưới khung hình. Mọi đoạn giọng bắt đầu ở khung nguyên và mọi mốc neo cũng làm tròn theo khung,
     nên khi phía trước dời thời gian thì mọi khoảng cách phía sau giữ nguyên tính theo khung: cache cảnh, duyệt ảnh ghép
@@ -329,6 +334,7 @@ def main():
         sys.exit('LỖI kế hoạch cảnh: motion "auto" chỉ dùng từ tập có config motion_auto.from (E005 trở đi) hoặc status.yaml motion_auto: optin')
     auto_motion = motion_auto.resolve(raw, auto_default=mmode == 'default') if mmode != 'off' else {}
     C6, IC = rz.cards6(ep), rz.CFG.get('infocards') or {}
+    C59 = rz.cards59(ep)  # v5.9 (Sếp duyệt 2026-12-09, từ E008): thẻ 3-6 s tự co, thẻ Cấp 1, chú thích kỹ thuật; tập cũ không thêm khóa nào
     for i, (s, st) in enumerate(zip(raw, starts)):
         en = starts[i + 1] if i + 1 < len(raw) else duration
         if en - st < 0.5:
@@ -346,6 +352,20 @@ def main():
             ic = s['infocard']
             out['infocard'] = {'type': ic.get('type'), 'text': str(ic.get('text') or '').strip(),
                                'start': grid(st + float(ic.get('at', 0.0))), 'dur': float(ic.get('dur', IC.get('dur', 3.5)))}
+            if C59:  # v5.9: bỏ trống dur thì tự tính theo độ dài chữ (3-6 s); luôn co vào cuối cảnh (plan_lint chặn khi dưới 3 s)
+                d0 = float(ic['dur']) if 'dur' in ic else rz.v59_dur(out['infocard']['text'])
+                out['infocard']['dur'] = round(max(0.0, min(d0, en - out['infocard']['start'])), 3)
+        if C59 and isinstance(s.get('hero'), dict):  # thẻ Cấp 1 (hook ≤ 7,0 s, mốc trọng đại; card-rules 8.2)
+            h = s['hero']
+            hs = grid(st + float(h.get('at', 0.0)))
+            hd = float(h['dur']) if 'dur' in h else rz.v59_dur(f"{h.get('kicker', '')}{h.get('head', '')}", 'hero')
+            out['hero'] = {'start': hs, 'dur': round(max(0.0, min(hd, en - hs)), 3), 'kicker': str(h.get('kicker') or '').strip(),
+                           'head': str(h.get('head') or '').strip(), **({'sub': str(h['sub']).strip()} if h.get('sub') else {}),
+                           **({'at': h['pos']} if h.get('pos') in ('bl', 'tl') else {}), **({'tone': h['tone']} if h.get('tone') else {})}
+        if C59 and kind != 'illus':  # chú thích kỹ thuật / khung 4 góc trên sa bàn, ảnh, clip (tọa độ px khung 1920x1080)
+            for k59 in ('callouts', 'brackets'):
+                if s.get(k59):
+                    out[k59] = [v59_marks(x, A, s['id']) for x in s[k59]]
         if kind == 'clip' and s.get('push'):  # máy đẩy chậm trên clip (mặc định đứng yên; rà "khuôn mẫu" 2026-12-06 M4)
             out['push'] = True
         # hình hiện đại hoặc mô phỏng: không lọc màu, viền tối, hạt phim (M5). Năm từ footage/images, cờ simulation khai tay.
@@ -412,6 +432,10 @@ def main():
             under = [ly for ly, r in zip(layers, il.get('layers', [])) if r.get('role') == 'bg']
             if under:
                 out['illus']['under'] = under
+            if C59:  # v5.9: chú thích kỹ thuật + khung 4 góc (chỉ thêm khóa khi có; tập cũ giữ băm)
+                for k59 in ('callouts', 'brackets'):
+                    if il.get(k59):
+                        out['illus'][k59] = [v59_marks(x, A, s['id']) for x in il[k59]]
             bad = sorted({str(r.get('role')) for r in il.get('layers', []) if r.get('role') not in (None, 'bg', 'subject')})
             if bad:
                 errors.append(f"{s['id']}: illus.layers role {', '.join(bad)} không hợp lệ (bg | subject)")
@@ -467,6 +491,7 @@ def main():
         **({'labels3': True, 'captionShow': float(rz.CFG['captions'].get('show', 3.5)),
             'captionFade': float(rz.CFG['captions'].get('fade', 0.5))} if L3 else {}),
         **({'cards6': True, 'cardFade': float(IC.get('fade', 0.4))} if C6 else {}),
+        **({'cards59': True} if C59 else {}),
         'scenes': [{k: v for k, v in s.items() if not k.startswith('_')} for s in scenes],
         'chapters': [{'id': c['id'], 'num': c['num'], 'title': c['title'], 'start': c['start'], 'titleDur': T['chapter_title_dur'],
                       **chapter_bar(c, chs, bars, sources_start)}

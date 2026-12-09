@@ -21,8 +21,14 @@ Một trang, dùng chung cho mọi người soi hình: GPT 6.2 sol (ảnh ghép,
 - **Không có câu hay nhãn nào báo AI.**
 - **Logo chữ R** của kênh ở góc phải trên, đậm 80%, là thành phần hợp lệ (không chấm là "logo, watermark"). Logo, watermark, chữ đài truyền hình **của bên khác** là lỗi.
 
+## Đồ họa & thẻ v5.9 (Sếp duyệt 2026-12-09; áp từ E008, `card-rules.md` mục 8)
+- **Không chữ nào đè chủ thể** (vỏ tàu, người, thiết bị, chi tiết đang được nói tới), kể cả chạm mép: chữ đè vật là **lỗi nặng**.
+- Chỉ dấu chi tiết bằng **chú thích neo + đường gập 45° + hộp nhãn ở vùng trống**, hoặc **khung 4 góc**. Vòng tròn nét đứt, khoanh tay thô, chữ đặt tay trên minh họa là **lỗi nặng**.
+- 40 px sát đáy khung không có chữ. Chủ thể sa bàn / minh họa cách đáy ≥ 180 px (thanh chương + thẻ Cấp 2 nằm dưới). Hai hộp chữ không chạm nhau.
+- Thẻ Cấp 1 (Barlow Condensed lớn) cho thẻ hook ≤ 7,0 s và mốc trọng đại; thẻ Cấp 2 (Mono 38, đáy 104 px) cho thẻ thông tin và chú thích hình; thanh chương Mono 26 đáy 40 px.
+
 ## Nhịp mở đầu
-- Cảnh mở là hình ấn tượng nhất, có tính hook nhất của tập; lần chuyển cảnh đầu nằm trong giây 5-8, sang cú máy khác (Sếp chốt 2026-12-06).
+- Cảnh mở là hình ấn tượng nhất, có tính hook nhất của tập; lần chuyển cảnh đầu nằm trong giây 5-8, sang cú máy khác (Sếp chốt 2026-12-06). **Từ E008 (v5.9)**: lần chuyển cảnh đầu 5,0-6,5 s và bắt buộc thẻ hook Cấp 1 ở cảnh thứ hai, bật chậm nhất 7,0 s.
 - Không cảnh nào dưới 1 giây. Không quá 3 cảnh dưới 2 giây liền nhau, trừ đoạn dựng nhanh có chủ ý đã khai (`montage_ok`).
 
 ## Dấu hiệu khuôn mẫu (rà E002 2026-12-06, Fable 5.2 vòng 1)
@@ -31,6 +37,6 @@ Một trang, dùng chung cho mọi người soi hình: GPT 6.2 sol (ảnh ghép,
 - Tiếng gốc của người có tên mà không thấy người đó (3 s đầu khối): lỗi nhẹ, trừ khi khai lý do.
 
 ## Mức lỗi
-- **Nặng**: hình làm người xem hiểu sai sự việc (sai vật, sai phe, sai nơi dưới câu khẳng định cụ thể), chữ nguồn/nhãn AI trên hình, cảnh tử nạn phô bày.
+- **Nặng**: hình làm người xem hiểu sai sự việc (sai vật, sai phe, sai nơi dưới câu khẳng định cụ thể), chữ nguồn/nhãn AI trên hình, cảnh tử nạn phô bày. Từ E008 (v5.9): chữ / thẻ / chú thích đè chủ thể, vòng tròn nét đứt hay khoanh thô, chữ trong 40 px đáy, hai hộp chữ chạm nhau.
 - **Nhẹ**: đứng thay đúng luật nhưng yếu, lặp cảnh, khung hơi mờ, viền.
 - Không báo lỗi khi hình đứng thay đúng luật trên (câu không khẳng định cụ thể).

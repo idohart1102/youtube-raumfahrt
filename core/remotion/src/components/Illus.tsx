@@ -7,6 +7,7 @@ import React from 'react';
 import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {IllusEl, IllusLayer, Scene} from '../types';
 import {C, FONT, clamp, ease, toFrame} from '../theme';
+import {BracketAt, CalloutAt} from './Callout'; // [optin]
 
 const GRID = 'rgba(143,211,255,0.07)';
 const COLOR: Record<string, string> = {ice: C.ice, red: C.red, white: C.white, dim: 'rgba(233,238,245,0.45)'};
@@ -73,6 +74,8 @@ export const Illus: React.FC<{scene: Scene; d: number; startFrame: number}> = ({
           {(il.items ?? []).map((el, i) => <El key={i} el={el} startFrame={startFrame} />)}
         </svg>
         {(il.layers ?? []).map((ly, i) => <Layer key={i} ly={ly} k={k} />)}
+        {(il.brackets ?? []).map((b, i) => <BracketAt key={`b${i}`} b={b} startFrame={startFrame} />) /* [optin] v5.9 khung 4 góc */}
+        {(il.callouts ?? []).map((c, i) => <CalloutAt key={`c${i}`} c={c} startFrame={startFrame} />) /* [optin] v5.9 chú thích kỹ thuật */}
       </AbsoluteFill>
     </AbsoluteFill>
   );

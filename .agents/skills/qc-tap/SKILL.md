@@ -21,7 +21,7 @@ Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` m�
 2. **Bản cuối**: `render.py <mã> --final`. (Từ E004 mọi chương đã qua cổng `frame-check:chNN` của `frame_check.py` trước khi chấm chương; `status.py signoff` đòi đủ cổng. Chương sửa sau đó phải chạy lại `frame_check.py` ở chương đó.)
    - Ghép từ cache, không render lại; máy kiểm chuẩn file.
    - Cắt 3 đoạn 480p vào `qa/review/`.
-3. **Lớp chặn 4 (Neon High)**: `gemini_run.py --role qc-final <mã>`. Luồng v4: chạy song song với `qc-package` và `vs-reference` (khi bắt buộc), mỗi lượt một tiến trình. Nếu tập có cổng soi hình chạy bằng dự phòng F2 (`fallback: true` trong `gates.jsonl`), `gemini_run.py` tự nhắc Neon High soi kỹ lại độ khớp hình–lời ở các cảnh đó.
+3. **Lớp chặn 4 (Neon High)**: `gemini_run.py --role qc-final <mã>`. Từ E008 (v5.9, `card-rules.md` mục 8; `review-brief.md` Soi hình mục 16): chữ/thẻ đè chủ thể, vòng nét đứt, chữ trong 40 px đáy, hộp chữ chạm nhau, thiếu thẻ hook Cấp 1 ≤ 7,0 s là lỗi nặng; Opus chốt mắt soi lại các điểm này trên bản 480p trước khi điền Điều 9. Luồng v4: chạy song song với `qc-package` và `vs-reference` (khi bắt buộc), mỗi lượt một tiến trình. Nếu tập có cổng soi hình chạy bằng dự phòng F2 (`fallback: true` trong `gates.jsonl`), `gemini_run.py` tự nhắc Neon High soi kỹ lại độ khớp hình–lời ở các cảnh đó.
    - 3 lượt, mỗi lượt kèm toàn bộ kịch bản, phiếu lời hứa, metadata.
    - Đạt khi ≥ 85 điểm và 0 lỗi nặng; mục tiêu ≥ 90. Tối đa 2 vòng sửa; mỗi lần sửa là sửa cảnh, render chương, rồi ghép lại.
 4. **So kênh mẫu**: `gemini_run.py --role vs-reference <mã>`. Bắt buộc ở 3 tập đầu của mỗi kênh (máy chặn chốt). Sau đó tự giác làm mỗi 5 tập (máy không chặn).

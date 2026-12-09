@@ -8,8 +8,7 @@ import {applySkin} from './skins';
 import {Grain, Vignette} from './components/Fx';
 import {Callout, CornerBracket} from './components/Callout';
 import type {BracketSpec, CalloutSpec} from './components/Callout';
-import {ChapterBar59, InfoCard2} from './components/Labels';
-import {HeroCard} from './components/CardView';
+import {ChapterBar59, HeroCard, InfoCard2} from './components/V59'; // từ 2026-12-09 bộ dựng v5.9 nằm ở components/V59.tsx
 import {LogoBug} from './components/LogoBug';
 
 export type ProtoProps = {f: '01' | '02' | '03' | '04'};

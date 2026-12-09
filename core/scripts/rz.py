@@ -822,6 +822,22 @@ def v52(ep: Path) -> bool:
     return ep_num(ep) >= int((CFG.get('v52') or {}).get('from', 8))
 
 
+
+def cards59(ep: Path) -> bool:
+    """Đồ họa & thẻ v5.9 (Sếp duyệt 2026-12-09; card-rules mục 8): thẻ Cấp 1 hook ≤ 7,0 s, thẻ Cấp 2 Mono 38 đáy 104 px hiện 3-6 s,
+    thanh chương đáy 40 px, chú thích kỹ thuật Callout / khung 4 góc thay chữ đặt tay và vòng nét đứt, kiểm va chạm mặt nạ.
+    Áp từ v59.from (E008); E001-E007 giữ nguyên."""
+    return ep_num(ep) >= int((CFG.get('v59') or {}).get('from', 10 ** 6))
+
+
+def v59_dur(text: str, kind: str = 'card') -> float:
+    """Thời lượng tự tính của thẻ v5.9: base + ký tự / cps, kẹp trong khoảng của loại thẻ (card: 3-6 s, hero: 3,5-6 s)."""
+    V = CFG.get('v59') or {}
+    lo, hi = V.get('hero_dur' if kind == 'hero' else 'card_dur', [3.0, 6.0])
+    base = float(V.get('hero_dur_base' if kind == 'hero' else 'card_dur_base', 2.0))
+    return round(max(float(lo), min(float(hi), base + len(text or '') / float(V.get('card_cps', 15)))), 2)
+
+
 def machine_state() -> dict:
     """RAM trống (gồm bộ nhớ có thể lấy lại), swap đã dùng, ổ trống của thư mục tập. Chỉ macOS; máy khác trả None."""
     out = {'ram_free_gb': None, 'swap_used_gb': None, 'disk_free_gb': round(shutil.disk_usage(EPISODES if EPISODES.exists() else ROOT).free / 2 ** 30, 1)}
