@@ -1,0 +1,16 @@
+{
+  "g6a": {"left": 236, "top": 318, "width": 470},
+  "g7": {"left": 930, "top": 556, "width": 800, "rot": 14},
+  "f01": [
+    {"ax": 512, "ay": 437, "ex": 652, "ey": 297, "lx": 712, "text": "Gemini 6A", "sub": "Schirra · Stafford"},
+    {"ax": 1398, "ay": 688, "ex": 1228, "ey": 518, "lx": 1168, "text": "Gemini 7", "sub": "Borman · Lovell"}
+  ],
+  "f02_keepout": [[430, 255, 900, 880], [860, 320, 1440, 860], [1055, 800, 1275, 945], [1300, 280, 1730, 840]],
+  "f02_card": [42, 914, 880, 976],
+  "f03": [
+    {"ax": 808, "ay": 186, "ex": 894, "ey": 100, "lx": 940, "text": "Gasgenerator", "sub": "treibt die Turbine an"},
+    {"ax": 944, "ay": 365, "ex": 1099, "ey": 210, "lx": 1300, "text": "Turbine", "sub": "eine Welle, zwei Pumpen"}
+  ],
+  "f04_keepout": [[300, 495, 660, 1010], [1310, 455, 1600, 1010]],
+  "f04_card": [96, 132, 950, 340]
+}

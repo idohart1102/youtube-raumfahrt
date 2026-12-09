@@ -1,0 +1,6 @@
+# luật 9: media để ở máy/Drive. Chỉ giữ bản JPG nhẹ của 5 khung mẫu (frames/*.jpg) trong Git.
+bg/
+public/proto/
+public/fonts
+public/brand
+frames/*.png

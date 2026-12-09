@@ -1,0 +1,17 @@
+01 sa bàn 2 tàu: ĐẠT
+  callout Gemini 6A                  hộp  704, 244-1029, 350  điểm vật trong hộp      0 ( 0.0%)  ĐẠT
+  callout Gemini 7                   hộp  896, 465-1176, 571  điểm vật trong hộp      0 ( 0.0%)  ĐẠT
+  ChapterBar (40-70 px)              hộp   56,1002-1864,1048  điểm vật trong hộp      0 ( 0.0%)  ĐẠT
+  đường dẫn ngang Gemini 6A          đoạn ngang y=297 x 652-712: điểm vật 0  ĐẠT
+  đường dẫn ngang Gemini 7           đoạn ngang y=518 x 1228-1168: điểm vật 0  ĐẠT
+02 thẻ Cấp 2 + thanh: ĐẠT
+  thẻ Cấp 2 (đáy 104 px, 38 px)      hộp   34, 906- 888, 984  điểm vật trong hộp      0 ( 0.0%)  ĐẠT
+  ChapterBar                         hộp   56,1002-1864,1048  điểm vật trong hộp      0 ( 0.0%)  ĐẠT
+03 sơ đồ cắt lớp: ĐẠT
+  callout Gasgenerator               hộp  932,  47-1302, 153  điểm vật trong hộp      0 ( 0.0%)  ĐẠT
+  callout Turbine                    hộp 1292, 157-1692, 263  điểm vật trong hộp      0 ( 0.0%)  ĐẠT
+  ChapterBar                         hộp   56,1002-1864,1048  điểm vật trong hộp      0 ( 0.0%)  ĐẠT
+  đường dẫn ngang Gasgenerator       đoạn ngang y=100 x 894-940: điểm vật 0  ĐẠT
+  đường dẫn ngang Turbine            đoạn ngang y=210 x 1099-1300: điểm vật 0  ĐẠT
+04 thẻ Cấp 1 (trên trái): ĐẠT
+  thẻ Cấp 1                          hộp   88, 124- 958, 348  điểm vật trong hộp      0 ( 0.0%)  ĐẠT

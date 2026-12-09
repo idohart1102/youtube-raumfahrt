@@ -1,6 +1,7 @@
 import React from 'react';
 import {Composition} from 'remotion';
 import {Episode} from './Episode';
+import {Proto} from './Proto'; // [v59 thử nghiệm]
 import type {Episode as EpisodeProps} from './types';
 
 // Bộ props nhỏ để Studio mở được khi chưa có tập nào (không cần media, chỉ cần public/fonts).
@@ -23,6 +24,8 @@ const fixture: EpisodeProps = {
 };
 
 export const Root: React.FC = () => (
+  <>
+  <Composition id="ProtoV59" component={Proto} defaultProps={{f: '01' as const}} fps={30} width={1920} height={1080} durationInFrames={150} />
   <Composition
     id="Episode"
     component={Episode}
@@ -38,4 +41,5 @@ export const Root: React.FC = () => (
       height: props.height,
     })}
   />
+  </>
 );
