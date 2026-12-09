@@ -103,18 +103,24 @@ def burn_caption(im, text):
     return im
 
 
-def burn_bar(im, bar):
+def burn_bar(im, bar, v59=False):
     """Thanh dòng thời gian chương (từ E006) như bản render: đường mảnh sát mép dưới, hai mốc nhỏ hai đầu (Fable 5.2 vòng 1: ảnh ghép
-    phải có mọi lớp chữ của bản render để GPT thấy thẻ/thanh che chủ thể, cùng lớp lỗi sổ lỗi 56)."""
+    phải có mọi lớp chữ của bản render để GPT thấy thẻ/thanh che chủ thể, cùng lớp lỗi sổ lỗi 56).
+    Khi v59=True (cards59): vẽ ở đúng cao độ ChapterBar59 (đáy 40 px trên 1080p, tâm ~55 px đáy → giữ trống vùng 0-40 px đáy)."""
     if not bar:
         return im
     d = ImageDraw.Draw(im)
     f = ImageFont.truetype(str(FONTB), 8)
     l, r = str(bar.get('left') or ''), str(bar.get('right') or '')
-    y = TH - 5
-    x0 = 6 + d.textlength(l, font=f) + 4
-    x1 = TW - 6 - d.textlength(r, font=f) - 4
-    d.text((6, y - 5), l, font=f, fill=(233, 238, 245))
+    if v59:
+        y = TH - round(55 * TH / RENDER_H) - 1
+        pad = round(96 * TW / RENDER_W)
+    else:
+        y = TH - 5
+        pad = 6
+    x0 = pad + d.textlength(l, font=f) + 4
+    x1 = TW - pad - d.textlength(r, font=f) - 4
+    d.text((pad, y - 5), l, font=f, fill=(233, 238, 245))
     d.text((x1 + 4, y - 5), r, font=f, fill=(233, 238, 245))
     d.line((x0, y, x1, y), fill=(200, 205, 215), width=1)
     return im
@@ -127,7 +133,43 @@ def scene_bar(ep, s):
 
 
 RENDER_W = 1920  # khung gốc của bản render; ô ảnh ghép thu nhỏ theo tỉ lệ TW / RENDER_W
+RENDER_H = RENDER_W * 9 // 16  # 1080
 LOGO_DEFAULT = {'src': 'brand/raumzeugen-r-bug-color-256.png', 'size': 88, 'right': 52, 'top': 44, 'opacity': 0.8}
+V59_KEYS = ('hero', 'infocard', 'caption', 'callouts', 'brackets')
+
+
+def use_remotion(s, v59=False) -> bool:
+    """Cảnh cần chụp bằng Remotion (render_chunks.mjs) để ảnh ghép giống 100% bản render:
+    luôn gồm cảnh illus; khi cards59 bật, gồm thêm mọi cảnh có phần tử v5.9 (hero Cấp 1, infocard Cấp 2, caption, callouts, brackets)."""
+    if s.get('kind') == 'illus':
+        return True
+    return bool(v59 and any(s.get(k) for k in V59_KEYS))
+
+
+def remotion_times(s) -> list:
+    """Mốc lấy khung (giây tương đối từ s['start']) khi chụp bằng Remotion: khớp số ô expected_frames(s),
+    và bảo đảm có ít nhất một khung nằm giữa khoảng hiện thẻ hero / infocard / caption để người soi thấy rõ thẻ."""
+    d = max(0.4, s['end'] - s['start'])
+    if s.get('kind') == 'illus':
+        return [0.3, d / 2, max(0.3, d - 0.3)]
+    n = expected_frames(s)
+    focus = None
+    for k in ('hero', 'infocard'):
+        obj = s.get(k)
+        if isinstance(obj, dict) and 'start' in obj and 'dur' in obj:
+            mid = (obj['start'] + obj['dur'] / 2) - s['start']
+            focus = max(0.2, min(d - 0.25, mid))
+            break
+    if focus is None and s.get('caption'):
+        focus = max(0.2, min(d - 0.25, min(1.5, d / 2)))
+    if n <= 1:
+        return [focus if focus is not None else d / 2]
+    ts = frame_times(d, n)
+    if focus is not None and all(abs(t - focus) > 0.8 for t in ts):
+        mid_i = min(range(1, n - 1), key=lambda i: abs(ts[i] - focus)) if n > 2 else 0
+        ts[mid_i] = focus
+        ts.sort()
+    return ts
 
 
 def skin_logo(name='raumzeugen'):
@@ -188,11 +230,22 @@ def cover(im, anchor=None):
     return im.crop((x0, y0, x0 + TW, y0 + TH))
 
 
-def grab(ep, s, n, illus=None, stamp=None):
+def grab(ep, s, n, illus=None, stamp=None, v59=None):
+    if v59 is None:
+        v59 = bool((rz.load_json(ep / 'build' / 'episode.json', {}) or {}).get('cards59'))
     pub = ep / 'build' / 'public'
     d = s['end'] - s['start']
     times = frame_times(d, n)
     out = []
+    if illus and s['id'] in illus:
+        for p in illus.get(s['id'], []):
+            try:
+                im = Image.open(p).convert('RGB')
+                im.thumbnail((TW, TH))
+                out.append(im)
+            except Exception:  # noqa: BLE001
+                out.append(Image.new('RGB', (TW, TH), (80, 0, 0)))
+        return out
     if s['kind'] == 'clip':
         for t in times:
             with tempfile.NamedTemporaryFile(suffix='.jpg', delete=False) as f:
@@ -227,10 +280,10 @@ def grab(ep, s, n, illus=None, stamp=None):
                 out.append(Image.new('RGB', (TW, TH), (80, 0, 0)))
     else:
         out = [Image.new('RGB', (TW, TH), (5, 8, 15))]
-    if s['kind'] != 'illus':  # cảnh minh họa đã render đủ lớp chữ
+    if s['kind'] != 'illus':  # cảnh chụp bằng Remotion đã trả ở trên (đủ lớp chữ + logo)
         text = s.get('caption') or (s.get('infocard') or {}).get('text')  # thẻ thông tin (từ E006) cùng góc, cùng kiểu chữ chú thích
         bar = scene_bar(ep, s)
-        out = [burn_logo(burn_bar(burn_caption(im, text), bar), stamp) for im in out]  # cảnh minh họa: bộ dựng đã vẽ logo
+        out = [burn_logo(burn_bar(burn_caption(im, text), bar, v59=v59), stamp) for im in out]  # cảnh minh họa: bộ dựng đã vẽ logo
     return out
 
 
@@ -374,8 +427,8 @@ def main():
     if miss:
         raise SystemExit(f'KHÔNG dựng ảnh ghép: {len(miss)} cảnh thiếu media (chạy prep_assets.py tới khi ĐẠT):\n- '
                          + '\n- '.join(f"{k}: {'; '.join(v)}" for k, v in list(miss.items())[:30]))
-    ill = illus_stills(ep, [s for s in scenes if s['kind'] == 'illus'],
-                       lambda s: [0.3, (s['end'] - s['start']) / 2, max(0.3, s['end'] - s['start'] - 0.3)])
+    v59 = bool(epi.get('cards59')) or rz.cards59(ep)
+    ill = illus_stills(ep, [s for s in scenes if use_remotion(s, v59)], remotion_times)
     sd = ep / 'qa' / 'sheet'
     sd.mkdir(parents=True, exist_ok=True)
     man = rz.load_json(sd / 'manifest.json', {}) if only else {}
@@ -409,7 +462,7 @@ def main():
             d.multiline_text((10, y + 26), '\n'.join(wrapped), font=f,
                              fill=(233, 238, 245), spacing=3)
             n = 4 if s['kind'] == 'clip' and s['end'] - s['start'] > 6 else 3
-            ims = grab(ep, s, n, ill, stamp)[:4]
+            ims = grab(ep, s, n, ill, stamp, v59=v59)[:4]
             want = expected_frames(s)
             bad = [k for k, im in enumerate(ims) if cell_blank(im)] + list(range(len(ims), want))
             if bad:

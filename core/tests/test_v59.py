@@ -11,6 +11,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'scripts'))
+import contact_sheet as CS  # noqa: E402
+import gpt_review as GR  # noqa: E402
 import plan_lint as PL  # noqa: E402
 import render  # noqa: E402
 import rz  # noqa: E402
@@ -224,6 +226,61 @@ def main():
     s = {'id': 's001', 'kind': 'clip'}
     case('uses_optin: tập cũ (không cards59) giữ băm cũ, tập cards59 băm thêm optin_sha',
          not render.uses_optin({}, s) and render.uses_optin({'cards59': True}, s))
+
+    # bản sửa contact_sheet.py (v5.9 Remotion cho mọi cảnh có phần tử v5.9 + burn_bar đáy 40 px) và gpt_review.py V59_SEVERE
+    s_plain = sc(10, 10.0, 5.0, kind='clip')
+    s_hero = sc(11, 5.7, 6.3, kind='clip', hero=dict(HERO))
+    s_ic = sc(12, 20.0, 8.0, kind='still', infocard={'type': 'person', 'text': 'Walter Schirra · Kommandant, 42', 'start': 24.5, 'dur': 3.0})
+    s_cap = sc(13, 30.0, 6.0, kind='doc', caption='Startkomplex 19')
+    s_cal = sc(14, 40.0, 5.0, kind='still', callouts=[{'ax': 900, 'ay': 500, 'ex': 1000, 'ey': 400, 'lx': 1080, 'text': 'Tank'}])
+    s_brk = sc(15, 50.0, 5.0, kind='still', brackets=[{'x': 800, 'y': 400, 'w': 200, 'h': 200}])
+    s_ill = sc(16, 60.0, 6.0, kind='illus')
+    case('contact_sheet.use_remotion: cards59=False chỉ chụp illus',
+         CS.use_remotion(s_ill, False) and not any(CS.use_remotion(x, False) for x in (s_plain, s_hero, s_ic, s_cap, s_cal, s_brk)))
+    case('contact_sheet.use_remotion: cards59=True chụp illus + mọi cảnh có hero/infocard/caption/callouts/brackets',
+         all(CS.use_remotion(x, True) for x in (s_ill, s_hero, s_ic, s_cap, s_cal, s_brk)) and not CS.use_remotion(s_plain, True))
+
+    t_hero = CS.remotion_times(s_hero)
+    t_ic = CS.remotion_times(s_ic)
+    t_ill = CS.remotion_times(s_ill)
+    case('contact_sheet.remotion_times: khớp expected_frames và lấy trúng giữa thẻ hero/infocard',
+         len(t_hero) == CS.expected_frames(s_hero) == 4
+         and any(6.0 <= s_hero['start'] + t <= 10.5 for t in t_hero)
+         and len(t_ic) == CS.expected_frames(s_ic) == 1
+         and 24.5 <= s_ic['start'] + t_ic[0] <= 27.5
+         and len(t_ill) == 3)
+
+    from PIL import Image
+    def _ink(im, box):
+        return sum(1 for x in range(box[0], box[2]) for y in range(box[1], box[3]) if sum(im.getpixel((x, y))) > 200)
+    bar_spec = {'left': '20:05 UTC', 'right': '20:17 UTC'}
+    im_old = CS.burn_bar(Image.new('RGB', (CS.TW, CS.TH), (0, 0, 0)), bar_spec, v59=False)
+    im_v59 = CS.burn_bar(Image.new('RGB', (CS.TW, CS.TH), (0, 0, 0)), bar_spec, v59=True)
+    # 40 px trên 1080p = 7 px trên TH=189: bản v5.9 giữ trống 7 px đáy và vẽ thanh ở dải trên (TH-16..TH-7)
+    case('contact_sheet.burn_bar(v59=True): giữ trống vùng 40 px đáy (7 px trên 189p), vẽ thanh phía trên',
+         _ink(im_old, (0, CS.TH - 6, CS.TW, CS.TH)) > 20
+         and _ink(im_v59, (0, CS.TH - 7, CS.TW, CS.TH)) == 0
+         and _ink(im_v59, (0, CS.TH - 16, CS.TW, CS.TH - 7)) > 20)
+
+    with tempfile.TemporaryDirectory() as td:
+        ep_cs = Path(td) / 'E006_cs'
+        (ep_cs / 'build' / 'public').mkdir(parents=True)
+        rz.save_json(ep_cs / 'build' / 'episode.json', {
+            'cards59': True,
+            'chapters': [{'id': 'ch01', 'num': 1, 'title': 'X', 'start': 0.0, 'end': 30.0, 'bar': bar_spec}],
+        })
+        rem_img = Path(td) / 'rem.jpg'
+        Image.new('RGB', (CS.TW, CS.TH), (10, 40, 10)).save(rem_img, quality=95)
+        got_rem = CS.grab(ep_cs, s_hero, 4, illus={s_hero['id']: [rem_img]}, v59=True)[0]
+        got_bar = CS.grab(ep_cs, {'id': 's999', 'ch': 'ch01', 'kind': 'black', 'start': 5.0, 'end': 9.0}, 3)[0]
+        # cảnh chụp bằng Remotion giữ nguyên khung Remotion (không vẽ đè burn_bar/burn_caption PIL); cảnh thường có cards59 vẽ burn_bar ở 40 px
+        case('contact_sheet.grab: cảnh trong illus dùng thẳng ảnh Remotion; cảnh thường cards59 dùng burn_bar 40 px',
+             _ink(got_rem, (0, CS.TH - 16, CS.TW, CS.TH)) == 0
+             and _ink(got_bar, (0, CS.TH - 7, CS.TW, CS.TH)) == 0
+             and _ink(got_bar, (0, CS.TH - 16, CS.TW, CS.TH - 7)) > 20)
+
+    case('gpt_review.V59_SEVERE: ghi rõ ChapterBar59 cố định 40 px, không bắt lỗi trên ảnh ghép thu nhỏ 336×189',
+         'ChapterBar59' in GR.V59_SEVERE and '336×189' in GR.V59_SEVERE and 'KHÔNG bắt lỗi độ cao 40 px' in GR.V59_SEVERE)
     print(f'\n{sum(R)}/{len(R)} ĐẠT')
     return 0 if all(R) else 1
 

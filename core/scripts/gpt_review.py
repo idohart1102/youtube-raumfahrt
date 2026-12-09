@@ -55,8 +55,12 @@ SCHEMA_ASSET = {
 V59_SEVERE = ('\n\nTIÊU CHÍ LỖI NẶNG v5.9 (bắt buộc SỬA, không được ĐẠT kèm ghi chú): (1) chữ, nhãn, chú thích hay thẻ thông tin nằm ĐÈ '
               'lên chủ thể/vật chính (vỏ tàu, người, thiết bị, chi tiết đang được nói tới), kể cả chạm mép; (2) vòng tròn nét đứt '
               'hay khoanh tay thô quanh chi tiết (đúng kiểu là khung 4 góc hoặc chú thích neo + đường gập 45° + hộp nhãn ở vùng trống); '
-              '(3) chữ nằm trong dải 40 px sát đáy khung, hoặc chủ thể sa bàn/minh họa sát đáy dưới khoảng 180 px khiến thanh chương '
-              'và thẻ đè lên vật; (4) hai hộp chữ chạm/chồng nhau. Gặp một trong bốn lỗi này: verdict SỬA, issue ghi "LỖI NẶNG v5.9: ..." '
+              '(3) chữ nhãn/chú thích/thẻ nằm lọt dưới thanh chương (dải 40 px sát đáy khung 1080p) hoặc chủ thể sa bàn/minh họa sát đáy '
+              'dưới khoảng 180 px khiến thanh chương và thẻ đè lên vật — LƯU Ý QUAN TRỌNG: thanh chương ChapterBar59 (thanh tiến độ mảnh '
+              'ở đáy có hai mốc hai đầu) do bộ dựng Remotion cố định cứng đúng 40 px từ đáy trên khung 1080p (khi thu nhỏ về ô ảnh ghép '
+              '336×189 chỉ còn ~7 px từ mép đáy), KHÔNG bắt lỗi độ cao 40 px của thanh chương trên ảnh ghép thu nhỏ 336×189, chỉ bắt lỗi '
+              'nếu chữ nhãn/chú thích/thẻ khác lọt dưới thanh chương hoặc đè lên vật thể/thanh chương; '
+              '(4) hai hộp chữ chạm/chồng nhau. Gặp một trong bốn lỗi này: verdict SỬA, issue ghi "LỖI NẶNG v5.9: ..." '
               'và fix nêu cụ thể dời nhãn ra vùng trống nào hoặc thay vòng nét đứt bằng khung 4 góc/chú thích neo.')
 
 
