@@ -168,3 +168,54 @@ terms:
   ESA-Mission: {say: E-Es-A-Mission, src: E007 thử tên lượt 4 (qc-lexicon)}
   ESA-Ausbildung: {say: null, src: E007 thử tên lượt 4 (qc-lexicon) chữ gốc}
   ESA-Astronaut: {say: null, src: E007 thử tên lượt 4 (qc-lexicon) chữ gốc}
+  San Francisco: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Milchstraße: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  National Reconnaissance Office: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Heidelberg: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Jared Isaacman: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Rochester: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  ITT Exelis: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Planetary Society: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Jackie Townsend: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  KH-11: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Future Imagery Architecture: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  New York Times: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Teledyne: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Nashville: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Goddard: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Nancy Grace Roman Space Telescope: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Jim Bridenstine: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Scientific American: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Startrampe 39A: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Falcon Heavy: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  SpaceX: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  {'7:26 Uhr': {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}}
+  Booster: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Lagrange-Punkt L2: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  L2: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Webb-Teleskop: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Koronagraphen: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  CGI: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Shawn Domagal-Goldman: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Max-Planck-Institut für Astronomie: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  JPL: {say: Jot-Pe-El, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Precision Alignment Mechanisms: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Oliver Krause: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  von Hoerner und Sulger: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Schwetzingen: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Millibogensekunden: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  American Geophysical Union: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Carina-Nebel: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Große Magellansche Wolke: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Orionnebel: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Fornax A: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Nicky Fox: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  HiRISE: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Mars Reconnaissance Orbiter: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
+  Nancy-Grace-Roman-Weltraumteleskops: {say: Nancy-Grace-Rohmen-Weltraumteleskops, src: E008 thử tên lượt 2 (qc-lexicon)}
+  WFIRST: {say: Weh-Först, src: E008 thử tên lượt 2 (qc-lexicon)}
+  Julie McEnery: {say: Dschuli McEnery, src: E008 thử tên lượt 2 (qc-lexicon)}
+  New Norcia: {say: Nju Norscha, src: E008 thử tên lượt 2 (qc-lexicon)}
+  Abell 3128: {say: Abell einunddreißig achtundzwanzig, src: E008 thử tên lượt 2 (qc-lexicon)}
+  Beta Carinae: {say: Beta Karihnä, src: E008 thử tên lượt 3 (qc-lexicon)}
+  PAM: {say: Peh A Em, src: E008 thử tên lượt 4 (qc-lexicon)}
