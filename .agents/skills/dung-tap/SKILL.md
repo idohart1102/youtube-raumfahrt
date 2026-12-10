@@ -50,7 +50,7 @@ Bộ mẫu: `core/remotion/` (bộ áo theo kênh, `docs/bo-ao.md`). Hợp đồ
 7. Opus đọc `qa/sheet_review.md` (phiếu gốc của GPT) và sửa gộp `edl.json` một lượt cho mọi cảnh trượt, rồi chạy lại `timeline.py`, `plan_lint.py`, `prep_assets.py`. (Vai `builder-p2` của Neon Med còn trong máy nhưng luồng v4 không dùng: E001-E002 có 0 lượt, thực tế Opus sửa.)
    - Dựng lại ảnh ghép cho mọi cảnh chưa duyệt ở bản hiện tại (gồm cả cảnh kề bị đổi độ dài): `contact_sheet.py <mã> --stale`, rồi `gpt_review.py sheet <mã>`. Script tự chấm đúng các trang mới; trang đã chấm đủ thì không chấm lại.
    - Trần tính theo từng cảnh: một cảnh trượt 2 lượt thì máy đặt `can_sep`.
-   - Ảnh nghi bị chấm nhầm: Opus ghi `qa/asset_override.md` (cảnh, h0, lý do).
+   - Ảnh nghi bị chấm nhầm: Opus ghi `qa/asset_override.md` (cảnh, h0, lý do). Ảnh AI (cổng `asset`) ghi dòng `| <tên>.png | <mã băm 10 ký tự> | lý do |` (đuôi `.png` bắt buộc; mã băm: `shasum -a 256 media/img/<tên>.png | cut -c1-10`).
 
 ## Âm thanh và nháp theo chương
 8. `mix_audio.py <mã>`: trộn liền cả tập, master -14 LUFS. Nhạc lấy từ thư viện nhạc (`docs/music-library.md`) hoặc `media/music/`.

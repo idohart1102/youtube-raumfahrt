@@ -107,7 +107,8 @@ def cmd_override(a):
     if neon:
         sys.exit(f'cổng {a.gate} là cổng Neon High: không có ngoại lệ. Quá trần thì can_sep → Sếp quyết (docs/pipeline.md mục 6).')
     if a.gate in ('sheet', 'asset'):
-        sys.exit('ngoại lệ ảnh ghép/ảnh AI ghi theo từng cảnh ở qa/asset_override.md (cảnh, h0, lý do), không ghi cả cổng')
+        sys.exit('ngoại lệ ảnh ghép/ảnh AI ghi từng dòng ở qa/asset_override.md, không ghi cả cổng: '
+                 'cảnh `| cảnh | h0 | lý do |`; ảnh AI `| tên.png | mã băm 10 ký tự | lý do |`')
     rz.gate_log(ep, f'override:{a.gate}', 'ĐẠT', 'opus (ngoại lệ)', note=a.reason, in_sha=sigs.current(ep, a.gate))
     rz.log(ep, f'Opus cho ngoại lệ cổng {a.gate}: {a.reason}')
     print('đã ghi ngoại lệ')

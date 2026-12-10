@@ -580,13 +580,39 @@ def current(ep: Path, gate: str):
     return None
 
 
+ASSET_OV = re.compile(r'^\|[ \t]*([^|\n]+?)\.png[ \t]*\|[ \t]*([0-9a-f]{10,64})[ \t]*\|[ \t]*[^|\s]', re.M)
+
+
+def asset_overridden(ep) -> set:
+    """Ảnh AI có ngoại lệ Opus CÒN hiệu lực: dòng `| <tên>.png | <mã băm ≥ 10 ký tự> | lý do |` trong qa/asset_override.md,
+    mã băm khớp file media/img/<tên>.png hiện tại (đổi ảnh thì ngoại lệ mất). Đuôi .png bắt buộc: dòng cảnh của ảnh ghép
+    (contact_sheet.overrides, trần dòng ở render.sheet_gate) không bao giờ khớp dòng ảnh và ngược lại."""
+    f = ep / 'qa' / 'asset_override.md'
+    if not f.exists():
+        return set()
+    return {k for k, h in ASSET_OV.findall(f.read_text(encoding='utf-8'))
+            if (ep / 'media' / 'img' / f'{k}.png').is_file() and rz.file_sha(ep / 'media' / 'img' / f'{k}.png', 64).startswith(h)}
+
+
+def thumbs_overridden(ep) -> bool:
+    """Ngoại lệ Opus cổng thumbnail-gpt (status.py override, qa/gates.jsonl) cho ĐÚNG bộ thumbnail hiện tại (thumbs_sig: tên
+    gốc + mã băm từng file). Không xét thứ tự so với lượt GPT: ảnh đã chấm không được chấm lại, lượt gpt_review sau ngoại lệ
+    trên cùng bộ chỉ ghi lại kết luận cũ. Đổi, thêm, bớt file thì ngoại lệ mất hiệu lực."""
+    cur = thumbs_sig(ep)
+    return any(g['gate'] == 'override:thumbnail-gpt' and g['verdict'] == 'ĐẠT' and g['by'] == 'opus (ngoại lệ)'
+               and g.get('in_sha') == cur for g in rz.gates(ep))
+
+
 def asset_missing(ep):
     """Ảnh AI (origin ai, thiếu origin, hoặc dấu hiệu AI: rz.ai_images) chưa có dòng ĐẠT đúng mã băm hiện tại trong
     qa/asset_check.md. Ảnh thật cắt nền / 3D NASA không qua lượt soi kiểu ảnh AI (đi theo check_cutout); kết quả soi cũ của
-    chúng bị bỏ qua, không xóa."""
+    chúng bị bỏ qua, không xóa. Ảnh có ngoại lệ còn hiệu lực (asset_overridden) không tính thiếu."""
     done = (ep / 'qa' / 'asset_check.md').read_text(encoding='utf-8') if (ep / 'qa' / 'asset_check.md').exists() else ''
     miss = []
+    ov = asset_overridden(ep)
     for k in rz.ai_images(ep):
+        if k in ov:
+            continue
         p = ep / 'media' / 'img' / f'{k}.png'
         if not p.exists() or not re.search(rf'\|\s*{re.escape(k)}\.png@{rz.file_sha(p, 10)}\s*\|\s*ĐẠT', done):
             miss.append(k)
@@ -643,11 +669,14 @@ def thumbs_done(ep):
 
 
 def thumbs_missing(ep):
-    """Thumbnail chưa có dòng ĐẠT đúng mã băm hiện tại trong qa/thumb_check.md (GPT 6.2 sol)."""
+    """Thumbnail chưa có dòng ĐẠT đúng mã băm hiện tại trong qa/thumb_check.md (GPT 6.2 sol); bộ có ngoại lệ Opus đúng bản
+    (thumbs_overridden) thì không thiếu file nào."""
     done = (ep / 'qa' / 'thumb_check.md').read_text(encoding='utf-8') if (ep / 'qa' / 'thumb_check.md').exists() else ''
     th = rz.thumbs(ep)
     if not th:
         return ['(chưa có thumbnail)']
+    if thumbs_overridden(ep):
+        return []
     # dòng ghi trước hay sau khi đổi tên theo điểm vidIQ đều khớp (so tên gốc + mã băm)
     return [p.name for p in th if not re.search(rf'\|\s*{re.escape(Path(thumb_base(p.name)).stem)}(?:-vidiq\d+)?(?:-vi-[a-z0-9-]+)?\.png@{rz.file_sha(p, 10)}\s*\|\s*ĐẠT', done)]
 
@@ -661,10 +690,13 @@ def state(ep, gate):
         return (not miss, 'mọi cảnh đã duyệt' if not miss else f'{len(miss)} cảnh chưa duyệt ở bản hiện tại')
     if gate == 'thumbnail-gpt':
         miss = thumbs_missing(ep)
-        return (not miss, 'mọi thumbnail ĐẠT' if not miss else f'chưa ĐẠT: {", ".join(miss)}')
+        okw = 'ngoại lệ Opus' if not miss and thumbs_overridden(ep) else 'mọi thumbnail ĐẠT'
+        return (not miss, okw if not miss else f'chưa ĐẠT: {", ".join(miss)}')
     if gate == 'asset':
         miss = asset_missing(ep)
-        return (not miss, 'mọi ảnh AI ĐẠT' if not miss else f'chưa ĐẠT: {", ".join(miss)}')
+        n = len(asset_overridden(ep) & set(rz.ai_images(ep)))
+        okw = 'mọi ảnh AI ĐẠT' + (f' ({n} ngoại lệ Opus)' if n else '')
+        return (not miss, okw if not miss else f'chưa ĐẠT: {", ".join(miss)}')
     try:
         cur = current(ep, gate)
     except Exception:  # noqa: BLE001  (thiếu file đầu vào)

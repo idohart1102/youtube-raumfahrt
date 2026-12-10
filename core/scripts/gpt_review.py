@@ -580,7 +580,9 @@ def do_asset(a, ep, thumb=False):
     # cổng tính trên MỌI ảnh hiện có (ảnh LOẠI không được chấm lại nên lượt chạy sau không được làm cổng thành ĐẠT)
     miss = sigs.asset_missing(ep) if not thumb else sigs.thumbs_missing(ep)
     bad = bad or miss
-    rz.gate_log(ep, gate, 'ĐẠT' if not bad else 'KHÔNG ĐẠT', gate_model, out, note=f'chưa ĐẠT: {", ".join(bad) or "không"}',
+    exc = sigs.thumbs_overridden(ep) if thumb else sigs.asset_overridden(ep)
+    rz.gate_log(ep, gate, 'ĐẠT' if not bad else 'KHÔNG ĐẠT', gate_model, out, note=f'chưa ĐẠT: {", ".join(bad) or "không"}'
+                + ('; có ngoại lệ Opus' if exc else ''),
                 in_sha=sigs.current(ep, gate), fallback=any_fb)
     print('\n'.join(rows) or 'không có ảnh cần duyệt')
 
