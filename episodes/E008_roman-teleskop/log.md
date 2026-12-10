@@ -352,3 +352,4 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-11T02:32:18 CẢNH BÁO bản lược: script.vi.md tóm bản kịch bản cũ (script.de.md đã sửa sau đó): chạy lại gemini_run.py --role script-vi
 - 2026-12-11T02:32:18 Opus chốt: đủ cổng, Điều 9 đạt, khóa bản cuối 671bb5f12ffe2923
 - 2026-12-11T03:08:06 giao kho youtube-drive:10 Raumfahrt (Raumzeugen)/Kho/E008 - Nancy Grace Roman – Warum ein Geheimdienst sein Teleskop verschenkte; xóa media trên máy sau 2026-12-11T15:08; thumbnail CHƯA giao (thumbnail chưa có điểm vidIQ (PA1-warum-spione-vi-vi-sao-gian-diep-lai-tang-thu-nay.jpg, PA2-spiegel-roman-vi-tam-guong-gian-diep-nay-nhin-thay-gi.jpg)), giữ ở máy
+- 2026-12-11T03:11:16 ledger_main: sổ chung lên main (docs/footage-used.tsv, docs/music-used.tsv, docs/kho.md, research/so-dong-goi.md, docs/error-log.md, core/lexicon.yaml, core/lexicon-heard.yaml)
