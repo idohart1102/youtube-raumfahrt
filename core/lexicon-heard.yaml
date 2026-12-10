@@ -189,7 +189,7 @@ terms:
   Startrampe 39A: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
   Falcon Heavy: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
   SpaceX: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
-  {'7:26 Uhr': {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}}
+  7:26 Uhr: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
   Booster: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
   Lagrange-Punkt L2: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
   L2: {say: null, src: E008 thử tên lượt 1 (qc-lexicon)}
