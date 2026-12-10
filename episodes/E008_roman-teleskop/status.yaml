@@ -1,0 +1,250 @@
+episode: E008
+slug: roman-teleskop
+topic: 'Nancy Grace Roman: das Weltraumteleskop mit dem Spiegel eines US-Geheimdienstes'
+angle: ''
+skin: raumzeugen
+length_group: 22-26
+created: '2026-12-10'
+step: trong-kho
+can_sep: false
+can_sep_reason: ''
+duration_s: 1404.5
+real_ratio: 0.763
+video_ratio: 0.629
+still_ratio: 0.134
+ai_images:
+  ki: 0
+  illustration: 0
+cards: 0
+scenes: 278
+first_pass_sheet_fail: 0.434
+final_score: 93.3
+full_rerender: 0
+time_min: &id001
+  kich-ban: 815
+  thu-ten-giong: 32
+  ke-hoach-canh-anh-ghep: 727
+  thumbnail-metadata: 50
+  cham-chuong: 394
+  ban-cuoi-chot: 414
+tokens_claude: null
+cost:
+  tts_chars: 22586
+  images: 34
+  vidiq_calls: 0
+  gpt_calls: 21
+  gemini_calls: 77
+drive_link: youtube-drive:10 Raumfahrt (Raumzeugen)/Kho/E008 - Nancy Grace Roman – Warum ein Geheimdienst sein Teleskop verschenkte
+purge_at: 2026-12-11T15:08
+channel: ''
+published: ''
+core_ver: 782337beddfc
+title_approved: 'Nancy Grace Roman: Warum ein Geheimdienst sein Teleskop verschenkte'
+title_approved_by: Sếp, 2026-12-10, qua MrBeast task_b1b049fd7d9e
+updated: '2026-12-11T03:08:06'
+phan_vai: v5
+dieu_phoi: gemini-4-neon-medium
+est_minutes: 23.1
+voice_match: 0.9939
+cap_bonus:
+  sheet: 2
+  chapter:ch03: 1
+  chapter:ch05: 1
+  chapter:ch01: 1
+  chapter:ch06: 1
+vidiq_pending:
+  reason: hết credit vidIQ (còn 4), MrBeast duyệt A msg_9f53fac6580d; PA1 bản đầu đạt 82, hai bản hiện tại chưa chấm, chấm
+    bù trước khi đăng
+  thumbs_sha: 409fcc7c24c1
+  ts: '2026-12-11T00:48:14'
+thumb_choice: 2 phương án, Sếp chọn khi đăng
+metrics:
+  step: 6c-chot
+  steps:
+    kich-ban:
+      tu: 09:42
+      den: '23:16'
+      phut: 815
+      luot: 59
+      truot: 19
+    thu-ten-giong:
+      tu: '12:56'
+      den: '13:28'
+      phut: 32
+      luot: 8
+      truot: 5
+    ke-hoach-canh-anh-ghep:
+      tu: '13:59'
+      den: 02:06
+      phut: 727
+      luot: 199
+      truot: 98
+    thumbnail-metadata:
+      tu: 00:28
+      den: 01:18
+      phut: 50
+      luot: 8
+      truot: 6
+    cham-chuong:
+      tu: '19:39'
+      den: 02:13
+      phut: 394
+      luot: 86
+      truot: 17
+    ban-cuoi-chot:
+      tu: '19:35'
+      den: 02:30
+      phut: 414
+      luot: 14
+      truot: 3
+  time_min: *id001
+  gates:
+    promise:
+      luot: 2
+      truot: 0
+    facts:
+      luot: 4
+      truot: 0
+    script-machine:
+      luot: 17
+      truot: 2
+    coverage-machine:
+      luot: 28
+      truot: 12
+    coverage:
+      luot: 6
+      truot: 5
+    script:
+      luot: 2
+      truot: 0
+    lexicon:
+      luot: 4
+      truot: 4
+    voice-machine:
+      luot: 2
+      truot: 0
+    voice:
+      luot: 2
+      truot: 1
+    plan-lint:
+      luot: 159
+      truot: 81
+    asset:
+      luot: 5
+      truot: 5
+    prep-assets:
+      luot: 28
+      truot: 6
+    sheet-run:
+      luot: 7
+      truot: 6
+    audio-master:
+      luot: 5
+      truot: 0
+    frame-check:ch00:
+      luot: 4
+      truot: 0
+    frame-check:ch01:
+      luot: 4
+      truot: 3
+    frame-check:ch02:
+      luot: 5
+      truot: 0
+    frame-check:ch03:
+      luot: 4
+      truot: 0
+    frame-check:ch04:
+      luot: 5
+      truot: 1
+    frame-check:ch05:
+      luot: 6
+      truot: 1
+    frame-check:ch06:
+      luot: 5
+      truot: 0
+    frame-check:ch07:
+      luot: 4
+      truot: 0
+    frame-check:ch08:
+      luot: 4
+      truot: 0
+    frame-check:ch09:
+      luot: 5
+      truot: 0
+    chapter:
+      luot: 40
+      truot: 12
+    thumbnail-gpt:
+      luot: 4
+      truot: 4
+    thumbnail:
+      luot: 2
+      truot: 2
+    meta:
+      luot: 2
+      truot: 0
+    render-check:
+      luot: 3
+      truot: 0
+    package:
+      luot: 2
+      truot: 1
+    vs-reference:
+      luot: 1
+      truot: 0
+    final:
+      luot: 3
+      truot: 2
+  chuong:
+    so_chuong: 10
+    luot: 40
+    truot_luot_dau: 7
+    nhieu_nhat: ch01
+  tong_phut: 1013
+  da_giao_kho: false
+  dung:
+    go_co: 6
+    ap_bang: 4
+    cho_nguoi: 0
+    phut_cho: 0
+    ngoai_le_sep: 0
+  lam_that_phut: 879
+  cho_phut: 136
+  chet_phut:
+    cho_luat: 0
+    cho_nguoi: 0
+    cho_hang_doi_nang: 10
+    khac: 136
+    tong: 146
+  dung_luong:
+    tts_ky_tu: 22586
+    tts_ky_tu_kich_ban: 17667
+    tts_gap: 1.28
+    gemini_luot: 68
+    gemini_phut: 244
+    neon_high_luot: 52
+    gpt_ban_ghi: 293
+    vidiq_luot: 0
+    anh_ai: 30
+  tien_usd:
+    tts: 2.26
+    gemini: 20.4
+    gpt: 14.65
+    anh_ai: 3.0
+    vidiq: 0.0
+    tong_da_biet_gia: 40.31
+  nang_core:
+    chan:
+      truoc_render: 0
+      sau_render: 1
+  token_claude:
+    luot: 2382
+    doc_ngu_canh: 390286963
+    ghi_ngu_canh: 11821472
+    dau_ra: 2211169
+drive_url: https://drive.google.com/drive/folders/1vXX0PLLYoC3xOsEhxKwwTfi-SOyzMkVZ
+drive_video: Nancy Grace Roman – Warum ein Geheimdienst sein Teleskop verschenkte.mp4
+drive_video_url: https://drive.google.com/file/d/1ZduPv_Rao1cJaYFLbx-ERTJjCOxd5JC-/view
+drive_md5_ok: '2026-12-11T03:08:06'
+thumb_delivered: ''
+thumb_hold_vidiq: true

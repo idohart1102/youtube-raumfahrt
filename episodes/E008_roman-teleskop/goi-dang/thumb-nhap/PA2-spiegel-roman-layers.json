@@ -1,0 +1,72 @@
+{
+ "spec": "PA2-spiegel-roman.json",
+ "episode": "E008",
+ "ts": "2026-12-11T00:46:46",
+ "errors": [],
+ "warnings": [],
+ "devices": "PA2-spiegel-roman-devices.jpg",
+ "out": "PA2-spiegel-roman.jpg",
+ "sha": "f58121941b37b40d",
+ "metrics": {
+  "text": [
+   {
+    "text": "WAS SIEHT DIESER",
+    "contrast_p95": 14.74,
+    "bg_std": 0.023,
+    "bg_mean": 0.063
+   },
+   {
+    "text": "SPIONAGESPIEGEL?",
+    "contrast_p95": 12.42,
+    "bg_std": 0.022,
+    "bg_mean": 0.059
+   }
+  ],
+  "seam_jump": 0.021
+ },
+ "ok": true,
+ "layers": [
+  {
+   "id": "bg",
+   "role": "bg",
+   "file": "bg-pa2.png",
+   "origin": "real",
+   "source": "F103 NASA khảm Dải Ngân Hà 07/12/2026; khung so sánh và mũi tên vẽ code",
+   "license": "PD (NASA)",
+   "people": "none",
+   "sha": "1d15adcbdfe4f408"
+  },
+  {
+   "id": "ghost",
+   "role": "ghost",
+   "file": "../../media/raw/F122-NRO-headquarters-Chantilly-aerial-at-night.jpg",
+   "origin": "real",
+   "source": "F122 Wikimedia Commons, Trevor Paglen: trụ sở NRO Chantilly",
+   "license": "CC0",
+   "people": "none",
+   "sha": "e1a6ac36ec5882a2"
+  },
+  {
+   "id": "subj",
+   "role": "subject",
+   "file": "subj-f120-rot.png",
+   "origin": "real_cutout",
+   "source": "F120 NASA/Chris Gunn: soi gương chính Roman (Wikimedia Commons); tách nền, xoay 56 độ (bearbeitet)",
+   "license": "PD (NASA)",
+   "people": "none",
+   "sha": "33476a7ec83c8233"
+  },
+  {
+   "id": "sodo",
+   "role": "atmo",
+   "origin": "code",
+   "file": "overlay-pa2.png",
+   "sha": "08c3206d3e1a963e"
+  }
+ ],
+ "scene_note": "Sơ đồ so sánh trường nhìn (khung nhỏ Hubble, khung lớn Roman ≥100 lần) trên ảnh khảm thật; kính Roman thật tách nền; không dựng cảnh chưa xảy ra",
+ "lines": [
+  "WAS SIEHT DIESER",
+  "SPIONAGESPIEGEL?"
+ ]
+}

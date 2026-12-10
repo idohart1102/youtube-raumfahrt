@@ -1,0 +1,660 @@
+{
+ "chapter": "ch07",
+ "chapter_bar": {
+  "left": "30.08.2026",
+  "right": "07.12.2026"
+ },
+ "notes": [
+  "ch07_2 giữ tư liệu thật F27 (theo bảng phủ lượt 2) để bảo đảm tỷ lệ tư liệu thật ≥ 80% cả chương; chỉ ch07_9 và ch07_10 dùng minh họa cách a (tổng liền nhau ~28,5 s ≤ 30 s).",
+  "F84 (CC BY-SA, MPIA Heidelberg) dùng đúng 1 lần tại ch07_5 khi giới thiệu Viện Max-Planck về Thiên văn học, ghi bearbeitet nếu cắt khung.",
+  "F62 (PIA25435) dùng đúng 1 lần tại ch07_1.s2 để đa dạng nguồn ngoài F27.",
+  "Thẻ nhân vật Shawn Domagal-Goldman đặt ở ch07_3 trước tiếng gốc o06; thẻ Oliver Krause đặt ở ch07_6 trên cảnh phòng sạch không lộ mặt."
+ ],
+ "scenes": [
+  {
+   "id": "ch07_s01",
+   "ch": "ch07",
+   "at": "ch07_1",
+   "kind": "clip",
+   "src": "F27",
+   "in": 181.4,
+   "year": 2024,
+   "why": "Cận cảnh khí cụ CGI thật trong phòng sạch (F27@181.4, 7,7 s) mở đầu chương ≥ 3,5 s; không đặt thẻ để tên chương hiện sạch."
+  },
+  {
+   "id": "ch07_s02",
+   "ch": "ch07",
+   "at": "ch07_1:Er#2",
+   "kind": "still",
+   "src": "F62",
+   "motion": "auto",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "year": 2022,
+   "why": "Ảnh thật kỹ sư JPL lắp tầng điện tử của CGI (F62, PIA25435, ~5,5 s ≤ 10 s), đa dạng nguồn ngoài F27."
+  },
+  {
+   "id": "ch07_s03",
+   "ch": "ch07",
+   "at": "ch07_2",
+   "kind": "clip",
+   "src": "F27",
+   "in": 132.8,
+   "year": 2024,
+   "why": "Cụm CGI nhìn từ trên cao, bàn tay đeo găng vươn vào (F27@132.8, 6,9 s), khớp ẩn dụ bàn tay bằng lời."
+  },
+  {
+   "id": "ch07_s04",
+   "ch": "ch07",
+   "at": "ch07_2:Erst",
+   "kind": "clip",
+   "src": "F27",
+   "in": 140.0,
+   "year": 2024,
+   "why": "Khung giằng CGI giữa hai thanh đỡ trong phòng sạch (F27@140.0, 7,1 s), tiếp mạch tư liệu thật."
+  },
+  {
+   "id": "ch07_s05",
+   "ch": "ch07",
+   "at": "ch07_2:Beim",
+   "kind": "clip",
+   "src": "F27",
+   "in": 111.4,
+   "year": 2024,
+   "why": "Kéo tấm phủ đen để lộ khung giằng và cụm quang học bên trong CGI (F27@111.4, 7,1 s) đúng câu chuyển vào bên trong khí cụ."
+  },
+  {
+   "id": "ch07_s06",
+   "ch": "ch07",
+   "at": "ch07_2:Und",
+   "kind": "clip",
+   "src": "F27",
+   "in": 89.9,
+   "year": 2024,
+   "why": "Kỹ sư phòng sạch thao tác quanh cụm CGI (F27@89.9, 7,2 s), kết đoạn giải thích độ chênh sáng."
+  },
+  {
+   "id": "ch07_s07",
+   "ch": "ch07",
+   "at": "ch07_3",
+   "kind": "clip",
+   "src": "F01",
+   "in": 1052.6,
+   "year": 2026,
+   "infocard": {
+    "type": "person",
+    "text": "Shawn Domagal-Goldman · NASA-Astrophysik",
+    "at": 0.3
+   },
+   "why": "Shawn Domagal-Goldman trên sân khấu AGU San Francisco (F01@1052.6, 7,8 s) giới thiệu nhân vật ngay trước o06."
+  },
+  {
+   "id": "ch07_s08",
+   "ch": "ch07",
+   "at": "o06",
+   "kind": "clip",
+   "src": "F01b",
+   "in": 6.6,
+   "speaker_shot": true,
+   "year": 2026,
+   "why": "Tiếng gốc o06: Shawn Domagal-Goldman mô tả độ chính xác chặn 10 tỷ photon sao trên 1 photon hành tinh."
+  },
+  {
+   "id": "ch07_s09",
+   "ch": "ch07",
+   "at": "ch07_4",
+   "kind": "clip",
+   "src": "F27",
+   "in": 196.8,
+   "year": 2024,
+   "why": "Cận cảnh các cụm bọc lá vàng nằm sau khung giằng kim loại bên trong CGI (F27@196.7) nhấn mạnh yêu cầu gần như bất động."
+  },
+  {
+   "id": "ch07_s10",
+   "ch": "ch07",
+   "at": "ch07_5",
+   "kind": "still",
+   "src": "F84",
+   "motion": "auto",
+   "anchor": {
+    "x": 0.45,
+    "y": 0.5
+   },
+   "year": 2018,
+   "why": "Không ảnh thật Viện Max-Planck về Thiên văn học tại Heidelberg (F84, CC BY-SA, ~6,2 s ≤ 10 s), khớp đúng câu giới thiệu viện."
+  },
+  {
+   "id": "ch07_s11",
+   "ch": "ch07",
+   "at": "ch07_5:Den",
+   "kind": "clip",
+   "src": "F27",
+   "in": 154.3,
+   "year": 2024,
+   "why": "Cận cảnh khung giằng bạc và cụm bọc vàng của CGI (F27@154.3, 6,8 s) khi nói Heidelberg không chế tạo gương chính."
+  },
+  {
+   "id": "ch07_s12",
+   "ch": "ch07",
+   "at": "ch07_5:Mechanismen",
+   "kind": "clip",
+   "src": "F27",
+   "in": 161.1,
+   "year": 2024,
+   "why": "Tay đeo găng chỉnh cận cụm cơ cấu trong CGI (F27@161.1, 6,7 s) khớp câu về cơ cấu giữ và căn chỉnh mặt nạ, gương, bộ lọc."
+  },
+  {
+   "id": "ch07_s13",
+   "ch": "ch07",
+   "at": "ch07_5:Sie",
+   "kind": "clip",
+   "src": "F27",
+   "in": 212.2,
+   "year": 2024,
+   "caption": "Precision Alignment Mechanisms · PAM",
+   "why": "Bàn quang học CGI nhìn từ trên (F27@212.0, 7,7 s) kèm chú thích tên PAM đúng lúc gọi tên; không neo mũi tên vì khung hình không chỉ ra riêng được cơ cấu PAM."
+  },
+  {
+   "id": "ch07_s14",
+   "ch": "ch07",
+   "at": "ch07_6",
+   "kind": "clip",
+   "src": "F27",
+   "in": 219.7,
+   "year": 2024,
+   "brackets": [
+    {
+     "x": 520,
+     "y": 210,
+     "w": 840,
+     "h": 540
+    }
+   ],
+   "why": "Kỹ sư phòng sạch lắp đặt quanh khung CGI trên giá đỡ (F27@219.7, 7,6 s) kèm khung 4 góc đánh dấu cụm khí cụ."
+  },
+  {
+   "id": "ch07_s15",
+   "ch": "ch07",
+   "at": "ch07_6:Eines",
+   "kind": "clip",
+   "src": "F27",
+   "in": 227.3,
+   "year": 2024,
+   "infocard": {
+    "type": "person",
+    "text": "Oliver Krause · Projektleiter PAM",
+    "at": 0.3
+   },
+   "why": "Góc ngang CGI bọc màng bạc dưới dầm nâng (F27@227.3, 7,2 s), không lộ mặt ai, đặt thẻ nhân vật Oliver Krause."
+  },
+  {
+   "id": "ch07_s16",
+   "ch": "ch07",
+   "at": "ch07_6:Unterstützt",
+   "kind": "clip",
+   "src": "F27",
+   "in": 293.3,
+   "year": 2024,
+   "why": "Cụm CGI treo cạnh buồng thử nghiệm chân không nhiệt trong phòng sạch (F27@293.3, 7,9 s), đa dạng góc máy."
+  },
+  {
+   "id": "ch07_s17",
+   "ch": "ch07",
+   "at": "ch07_7",
+   "kind": "clip",
+   "src": "F27",
+   "in": 189.1,
+   "year": 2024,
+   "infocard": {
+    "type": "craft",
+    "text": "PAM · max. 40 Millibogensekunden",
+    "at": 0.3
+   },
+   "why": "Cận cảnh khung kim loại và các cụm quang học CGI (F27@189.1, 7,6 s) kèm thẻ thông số độ ổn định 40 Millibogensekunden."
+  },
+  {
+   "id": "ch07_s18",
+   "ch": "ch07",
+   "at": "ch07_7:Das-0.7",
+   "kind": "clip",
+   "src": "F27",
+   "in": 204.4,
+   "year": 2024,
+   "why": "Khung giàn tam giác CGI với hai tấm phản sáng (F27@204.4, 7,3 s), cắt sớm 0,8 s để cả hai clip gọn trong danh mục.",
+   "montage_ok": "góc khác của cụm lắp ráp (giàn tấm phản sáng, không phải cụm lá vàng), cách 53 s"
+  },
+  {
+   "id": "ch07_s19",
+   "ch": "ch07",
+   "at": "ch07_8",
+   "kind": "clip",
+   "src": "F27",
+   "in": 241.6,
+   "year": 2024,
+   "why": "Nâng cụm CGI bọc màng bạc bằng dây dẫn hướng (F27@241.6, 7,2 s), mở đầu nhận định của Oliver Krause."
+  },
+  {
+   "id": "ch07_s20",
+   "ch": "ch07",
+   "at": "ch07_8:optische",
+   "kind": "clip",
+   "src": "F27",
+   "in": 317.1,
+   "year": 2024,
+   "why": "Toàn cảnh CGI treo trước buồng tròn mở (F27@317.1, 7,9 s), giữ nhịp cắt ~4,3 s và không lặp thẻ Krause."
+  },
+  {
+   "id": "ch07_s21",
+   "ch": "ch07",
+   "at": "ch07_9",
+   "kind": "illus",
+   "illus_method": "b",
+   "illus_reason": "Không có tư liệu quay riêng phần cứng ESA trên Roman (F33): ảnh thật F54 cắt nền (đầu khối tàu mẹ, nhìn từ dưới lên) + khung 4 góc cho cảm biến sao, pin; chip máy dò sa bàn 9router chung chung bên phải, chấm photon đi vào khi nói đếm từng hạt ánh sáng.",
+   "year": 2026,
+   "illus": {
+    "method": "b",
+    "layers": [
+     {
+      "img": "bg_ch07_esa_space",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "h": 1.185,
+      "depth": 0.2,
+      "pan": 10
+     },
+     {
+      "img": "subj_roman_bus_unten",
+      "role": "subject",
+      "x": 0.36,
+      "y": 0.43,
+      "w": 0.3,
+      "h": 0.533,
+      "depth": 0.6,
+      "pan": 24
+     },
+     {
+      "img": "subj_detektor_chip",
+      "role": "subject",
+      "x": 0.7767,
+      "y": 0.4423,
+      "w": 0.1934,
+      "h": 0.2287,
+      "depth": 0.85,
+      "pan": -30
+     }
+    ],
+    "items": [
+     {
+      "tag": "line",
+      "x1": 990,
+      "y1": 470,
+      "x2": 1230,
+      "y2": 476,
+      "color": "dim",
+      "width": 1.5,
+      "dashed": true,
+      "at": "ch07_9:Detektor",
+      "dur": 0.8
+     },
+     {
+      "tag": "circle",
+      "x": 1020,
+      "y": 471,
+      "r": 6,
+      "grow": true,
+      "color": "ice",
+      "fill": "ice",
+      "width": 1,
+      "at": "ch07_9:einzelne",
+      "dur": 0.25
+     },
+     {
+      "tag": "circle",
+      "x": 1065,
+      "y": 472,
+      "r": 6,
+      "grow": true,
+      "color": "ice",
+      "fill": "ice",
+      "width": 1,
+      "at": "ch07_9:einzelne+0.35",
+      "dur": 0.25
+     },
+     {
+      "tag": "circle",
+      "x": 1110,
+      "y": 473,
+      "r": 6,
+      "grow": true,
+      "color": "ice",
+      "fill": "ice",
+      "width": 1,
+      "at": "ch07_9:einzelne+0.7",
+      "dur": 0.25
+     },
+     {
+      "tag": "circle",
+      "x": 1155,
+      "y": 474,
+      "r": 6,
+      "grow": true,
+      "color": "ice",
+      "fill": "ice",
+      "width": 1,
+      "at": "ch07_9:einzelne+1.05",
+      "dur": 0.25
+     },
+     {
+      "tag": "circle",
+      "x": 1200,
+      "y": 475,
+      "r": 6,
+      "grow": true,
+      "color": "ice",
+      "fill": "ice",
+      "width": 1,
+      "at": "ch07_9:einzelne+1.4",
+      "dur": 0.25
+     }
+    ],
+    "callouts": [
+     {
+      "at": "ch07_9:Sternsensoren",
+      "until": "ch07_9:Detektor",
+      "ax": 470,
+      "ay": 420,
+      "ex": 420,
+      "ey": 370,
+      "lx": 360,
+      "noAnchor": true,
+      "text": "STERNSENSOREN",
+      "sub": "ESA"
+     },
+     {
+      "at": "ch07_9:Batterien",
+      "until": "ch07_9:Er",
+      "ax": 470,
+      "ay": 740,
+      "ex": 420,
+      "ey": 790,
+      "lx": 360,
+      "noAnchor": true,
+      "text": "BATTERIEN",
+      "sub": "ESA"
+     },
+     {
+      "at": "ch07_9:Detektor",
+      "ax": 1335,
+      "ay": 470,
+      "ex": 1405,
+      "ey": 400,
+      "lx": 1465,
+      "text": "DETEKTOR CGI",
+      "sub": "ESA"
+     }
+    ],
+    "brackets": [
+     {
+      "at": "ch07_9:Sternsensoren",
+      "x": 470,
+      "y": 420,
+      "w": 440,
+      "h": 320
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0,
+      "x": 40,
+      "y": 0,
+      "tilt": 4
+     },
+     "to": {
+      "s": 1.1,
+      "x": -60,
+      "y": 0,
+      "tilt": 0
+     }
+    }
+   },
+   "why": "Phần ESA trên Roman: khối tàu mẹ thật (F54 cắt nền) với khung 4 góc + 2 chú thích cảm biến sao, pin; rồi lia sang chip máy dò, chấm photon đi vào từng hạt (F33). Tối đa 2 chú thích cùng lúc."
+  },
+  {
+   "id": "ch07_s22",
+   "ch": "ch07",
+   "at": "ch07_9:eine",
+   "kind": "illus",
+   "illus_method": "c",
+   "illus_reason": "Sa bàn nổi nước Úc (9router, đất sét) trên mặt bàn biển tối, bản đồ nghiêng, chấm trạm ESA New Norcia và đường thu dữ liệu từ trên trời xuống (F33); không có tư liệu New Norcia hợp pháp trong tập.",
+   "year": 2026,
+   "illus": {
+    "method": "c",
+    "layers": [
+     {
+      "img": "bg_ch07_aus_map",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "h": 1.185,
+      "depth": 0.2,
+      "pan": 12
+     },
+     {
+      "img": "subj_australien_relief",
+      "role": "subject",
+      "x": 0.5497,
+      "y": 0.4633,
+      "w": 0.6065,
+      "h": 0.7192,
+      "depth": 0.55,
+      "pan": 22
+     }
+    ],
+    "items": [
+     {
+      "tag": "line",
+      "x1": 520,
+      "y1": 40,
+      "x2": 820,
+      "y2": 597,
+      "color": "ice",
+      "width": 2,
+      "dashed": true,
+      "at": "ch07_9:eine",
+      "dur": 1.0
+     }
+    ],
+    "callouts": [
+     {
+      "at": "ch07_9:New",
+      "ax": 820,
+      "ay": 597,
+      "ex": 720,
+      "ey": 497,
+      "lx": 680,
+      "text": "NEW NORCIA",
+      "sub": "ESA · ANTENNE 35 M"
+     }
+    ],
+    "brackets": [],
+    "camera": {
+     "from": {
+      "s": 1.0,
+      "x": 0,
+      "y": 0,
+      "tilt": 18
+     },
+     "to": {
+      "s": 1.1,
+      "x": 70,
+      "y": -20,
+      "tilt": 8
+     }
+    }
+   },
+   "why": "Bản đồ nghiêng sa bàn Úc, đường thu dữ liệu xuống trạm ESA New Norcia đúng câu kể về ăng-ten (F33)."
+  },
+  {
+   "id": "ch07_s23",
+   "ch": "ch07",
+   "at": "ch07_10",
+   "kind": "illus",
+   "illus_method": "c",
+   "illus_reason": "Trời sao phía nam (9router) với ngôi sao sáng xanh trắng là chủ thể PNG (9router), khung 4 góc khóa vào Beta Carinae rồi khung rộng vùng trống quanh sao (F63); ảnh kết quả thật để dành ch08_5.",
+   "year": 2026,
+   "illus": {
+    "method": "c",
+    "layers": [
+     {
+      "img": "bg_ch07_carina_sky",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "h": 1.185,
+      "depth": 0.25,
+      "pan": 14
+     },
+     {
+      "img": "subj_beta_carinae_stern",
+      "role": "subject",
+      "x": 0.52,
+      "y": 0.42,
+      "w": 0.2,
+      "h": 0.237,
+      "depth": 0.6,
+      "pan": -18
+     }
+    ],
+    "items": [],
+    "callouts": [
+     {
+      "at": "ch07_10:Beta",
+      "until": "ch07_10:kein",
+      "ax": 998,
+      "ay": 454,
+      "ex": 1098,
+      "ey": 354,
+      "lx": 1140,
+      "text": "BETA CARINAE",
+      "sub": "ERSTES CGI-ZIEL"
+     },
+     {
+      "at": "ch07_10:kein",
+      "ax": 760,
+      "ay": 658,
+      "ex": 710,
+      "ey": 708,
+      "lx": 650,
+      "noAnchor": true,
+      "text": "KEIN PLANET BEKANNT"
+     }
+    ],
+    "brackets": [
+     {
+      "at": "ch07_10:Beta",
+      "x": 930,
+      "y": 386,
+      "w": 136,
+      "h": 136,
+      "cross": true
+     },
+     {
+      "at": "ch07_10:kein",
+      "x": 760,
+      "y": 250,
+      "w": 476,
+      "h": 408
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.15,
+      "x": 0,
+      "y": 0
+     },
+     "to": {
+      "s": 1.0,
+      "x": 0,
+      "y": 0
+     }
+    }
+   },
+   "why": "Kéo lùi từ ngôi sao Beta Carinae ra vùng trời quanh nó: khung hẹp khóa sao, rồi khung rộng + chú thích 'KEIN PLANET BEKANNT' (F63)."
+  },
+  {
+   "id": "ch07_s24",
+   "ch": "ch07",
+   "at": "ch07_11-1.2",
+   "kind": "clip",
+   "src": "F01",
+   "in": 2207.7,
+   "year": 2026,
+   "why": "Sân khấu hội nghị AGU của NASA ngày 7/12/2026 (F01@2207.5), cầu nối sang chương 8; vào sớm 1,2 s để khối minh họa liền ≤ 30 s."
+  }
+ ],
+ "assets_can_tao": [
+  {
+   "id": "bg_ch07_esa_space",
+   "role": "bg",
+   "kind": "9router",
+   "scenes": [
+    "ch07_s21"
+   ]
+  },
+  {
+   "id": "subj_roman_bus_unten",
+   "role": "subject",
+   "kind": "real_cutout",
+   "src": "F54",
+   "scenes": [
+    "ch07_s21"
+   ]
+  },
+  {
+   "id": "subj_detektor_chip",
+   "role": "subject",
+   "kind": "9router",
+   "scenes": [
+    "ch07_s21"
+   ]
+  },
+  {
+   "id": "bg_ch07_aus_map",
+   "role": "bg",
+   "kind": "9router",
+   "scenes": [
+    "ch07_s22"
+   ]
+  },
+  {
+   "id": "subj_australien_relief",
+   "role": "subject",
+   "kind": "9router",
+   "scenes": [
+    "ch07_s22"
+   ]
+  },
+  {
+   "id": "bg_ch07_carina_sky",
+   "role": "bg",
+   "kind": "9router",
+   "scenes": [
+    "ch07_s23"
+   ]
+  },
+  {
+   "id": "subj_beta_carinae_stern",
+   "role": "subject",
+   "kind": "9router",
+   "scenes": [
+    "ch07_s23"
+   ]
+  }
+ ]
+}

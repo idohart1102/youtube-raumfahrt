@@ -1,0 +1,774 @@
+{
+ "chapter": "ch02",
+ "chapter_bar": {
+  "left": "Aug. 2011",
+  "right": "Juni 2012"
+ },
+ "notes": [
+  "ch02_6 (~23.3 s) in zwei illus-Szenen (ch02_s16 ~12.3 s, ch02_s17 ~11.0 s) geteilt, damit jede Einzel-illus <= 20 s bleibt und der Gesamtblock <= 30 s.",
+  "F24@29.0 endet nach 2.7 s (bei 31.7 s), sicher vor der englischen Texteinblendung 'SO WE WENT TO WORK BUILDING IT' bei 33.3 s.",
+  "F24@59.9 erst ab 62.3 s genutzt, sicher nach der englischen Texteinblendung 'PARTNERS DEVELOPED KEY HARDWARE' bei 60.4 s.",
+  "Drei kurze Einstellungen auf ch02_2.s2 (F16@52.0, F16@56.0, F25@73.2) als Pointe fuer 'nicht nach unten', ohne Infocard."
+ ],
+ "scenes": [
+  {
+   "id": "ch02_s01",
+   "ch": "ch02",
+   "at": "ch02",
+   "kind": "illus",
+   "illus_method": "b",
+   "illus_reason": "Kein Archivmaterial der vertraulichen NASA-Zusage im August 2011; Lager-Diorama Rochester (echter Teleskopkoerper F24 freigestellt) mit Zeitstrahl 08/2011 -> 06/2012 (y_do, F02).",
+   "year": 2012,
+   "why": "Einstieg Kapitel 2: Teleskopkoerper im Lager, Zeitstrahl von der Zusage 08/2011 bis zur Veroeffentlichung am 4. Juni 2012; Klammer auf 'Bedingung'",
+   "infocard": {
+    "type": "time",
+    "text": "4. Juni 2012 · Geschenk öffentlich",
+    "at": 3.6
+   },
+   "illus": {
+    "method": "b",
+    "layers": [
+     {
+      "img": "bg_rochester_reinraum",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "h": 1.185,
+      "depth": 0.25,
+      "pan": 24
+     },
+     {
+      "img": "subj_teleskop_body",
+      "role": "subject",
+      "x": 0.66,
+      "y": 0.4,
+      "w": 0.24,
+      "h": 0.427,
+      "depth": 0.7,
+      "pan": -22
+     }
+    ],
+    "items": [
+     {
+      "tag": "line",
+      "x1": 240,
+      "y1": 800,
+      "x2": 1680,
+      "y2": 800,
+      "color": "dim",
+      "width": 2,
+      "at": "ch02_1",
+      "dur": 1.2
+     },
+     {
+      "tag": "circle",
+      "x": 420,
+      "y": 800,
+      "r": 8,
+      "fill": "ice",
+      "color": "ice",
+      "width": 2,
+      "grow": true,
+      "at": "ch02_1",
+      "dur": 0.5
+     },
+     {
+      "tag": "line",
+      "x1": 420,
+      "y1": 800,
+      "x2": 1500,
+      "y2": 800,
+      "color": "ice",
+      "width": 3,
+      "at": "ch02_1:Öffentlich",
+      "dur": 1.0
+     },
+     {
+      "tag": "circle",
+      "x": 1500,
+      "y": 800,
+      "r": 8,
+      "fill": "ice",
+      "color": "ice",
+      "width": 2,
+      "grow": true,
+      "at": "ch02_1:Öffentlich+0.9",
+      "dur": 0.5
+     }
+    ],
+    "callouts": [
+     {
+      "at": "ch02_1",
+      "ax": 420,
+      "ay": 800,
+      "ex": 500,
+      "ey": 720,
+      "lx": 540,
+      "text": "AUG. 2011",
+      "sub": "NASA sagt zu"
+     }
+    ],
+    "brackets": [
+     {
+      "at": "ch02_1:Bedingung",
+      "x": 1060,
+      "y": 220,
+      "w": 420,
+      "h": 420
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.04,
+      "x": 60,
+      "y": 0,
+      "tilt": 0
+     },
+     "to": {
+      "s": 1.08,
+      "x": -60,
+      "y": 0,
+      "tilt": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "ch02_s02",
+   "ch": "ch02",
+   "at": "ch02_2",
+   "kind": "clip",
+   "src": "F26",
+   "in": 93.1,
+   "year": 2024,
+   "why": "Verpackte Hardware auf dem Gestell im Reinraum zu 'Wissenschaft mit der Hardware'"
+  },
+  {
+   "id": "ch02_s03",
+   "ch": "ch02",
+   "at": "ch02_2:Nur",
+   "kind": "clip",
+   "src": "F26",
+   "in": 100.4,
+   "year": 2024,
+   "why": "Simuliertes Raumfahrzeug im All zur Bedingung 'nicht zurueck auf die Erde'"
+  },
+  {
+   "id": "ch02_s04",
+   "ch": "ch02",
+   "at": "ch02_2:Spiegel",
+   "kind": "clip",
+   "src": "F26",
+   "in": 44.4,
+   "year": 2024,
+   "why": "Technikergruppe um silberne Zylinder-Hardware zu 'Spiegel aus dem Bestand'"
+  },
+  {
+   "id": "ch02_s05",
+   "ch": "ch02",
+   "at": "ch02_2:Spiegel+2.3",
+   "kind": "clip",
+   "src": "F16",
+   "in": 52.0,
+   "year": 2026,
+   "montage_ok": "Drei kurze Einstellungen auf die Hardware fuer die Pointe 'nicht nach unten'",
+   "why": "Untersicht auf folienverkleidete Teleskop-Oeffnung (y_do F16 0:52)"
+  },
+  {
+   "id": "ch02_s06",
+   "ch": "ch02",
+   "at": "ch02_2:Spiegel+3.6",
+   "kind": "clip",
+   "src": "F16",
+   "in": 56.0,
+   "year": 2026,
+   "montage_ok": "Drei kurze Einstellungen auf die Hardware fuer die Pointe 'nicht nach unten'",
+   "why": "Haengende Teleskop-Hardware im Reinraum von unten (y_do F16 0:56)"
+  },
+  {
+   "id": "ch02_s07",
+   "ch": "ch02",
+   "at": "ch02_2:Spiegel+5.3",
+   "kind": "clip",
+   "src": "F25",
+   "in": 73.2,
+   "year": 2024,
+   "montage_ok": "Drei kurze Einstellungen auf die Hardware fuer die Pointe 'nicht nach unten'",
+   "why": "Grosse silbern verpackte Hardware aus tiefer Perspektive zu 'nicht mehr schauen'"
+  },
+  {
+   "id": "ch02_s08",
+   "ch": "ch02",
+   "at": "ch02_3",
+   "kind": "clip",
+   "src": "F25",
+   "in": 87.0,
+   "year": 2024,
+   "why": "Optische Teleskop-Baugruppe zur Titelfrage nach dem Geheimdienst-Geschenk"
+  },
+  {
+   "id": "ch02_s08b",
+   "ch": "ch02",
+   "at": "ch02_3+4.1",
+   "kind": "clip",
+   "src": "F27",
+   "in": 234.5,
+   "year": 2024,
+   "why": "Silbern abgedeckte Hardware im Reinraum zu 'so etwas ueberhaupt her'"
+  },
+  {
+   "id": "ch02_s09",
+   "ch": "ch02",
+   "at": "ch02_4",
+   "kind": "doc",
+   "src": "F82",
+   "motion": "auto",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "focus": {
+    "at": 0.3,
+    "x": 0.55,
+    "y": 0.4,
+    "scale": 2.4
+   },
+   "year": 1971,
+   "why": "Freigegebene NRO-Konstruktionszeichnung HEXAGON zur Verschwiegenheit der Behoerde (y_do F82)"
+  },
+  {
+   "id": "ch02_s10",
+   "ch": "ch02",
+   "at": "ch02_5",
+   "kind": "clip",
+   "src": "F26",
+   "in": 56.3,
+   "year": 2024,
+   "why": "Technikergruppe von hinten an der Hardware zur knappen offiziellen Antwort"
+  },
+  {
+   "id": "ch02_s11",
+   "ch": "ch02",
+   "at": "ch02_5+2.2",
+   "kind": "clip",
+   "src": "F25",
+   "in": 77.2,
+   "year": 2024,
+   "why": "Verpackte Hardware neben dunkler Strukturplatte im Reinraum"
+  },
+  {
+   "id": "ch02_s12",
+   "ch": "ch02",
+   "at": "ch02_5+4.1",
+   "kind": "clip",
+   "src": "F25",
+   "in": 75.2,
+   "year": 2024,
+   "why": "Eingehuellte Hardware im Transportrahmen fuer nicht mehr benoetigte Aufklaerungstechnik"
+  },
+  {
+   "id": "ch02_s13",
+   "ch": "ch02",
+   "at": "ch02_5:Mehr#2",
+   "kind": "clip",
+   "src": "F24",
+   "in": 47.3,
+   "year": 2024,
+   "why": "Handschuh-Hand an Halterung mit gelben Kabeln zu 'Mehr erklaert die NRO nicht'"
+  },
+  {
+   "id": "ch02_s14",
+   "ch": "ch02",
+   "at": "ch02_5:Mehr#2+1.9",
+   "kind": "clip",
+   "src": "F24",
+   "in": 62.3,
+   "year": 2024,
+   "why": "Foliengeschuetzte Baugruppe im Reinraum (sauber nach Textkarte bei 60.4 s)"
+  },
+  {
+   "id": "ch02_s15",
+   "ch": "ch02",
+   "at": "ch02_5:Mehr#2+3.2",
+   "kind": "clip",
+   "src": "F26",
+   "in": 96.7,
+   "year": 2024,
+   "why": "Person im Reinraumanzug vor verpackter Hardware als Uebergang zu den Vermutungen"
+  },
+  {
+   "id": "ch02_s16",
+   "ch": "ch02",
+   "at": "ch02_6",
+   "kind": "illus",
+   "illus_method": "b",
+   "illus_reason": "Keine oeffentlichen Fotos von KH-11 Block III oder FIA (kein KH-9 als Ersatz); der echte freigestellte Teleskopkoerper (F24) liegt auf einem Analysetisch, zwei Hypothesen-Callouts mit '?' (y_do, F15).",
+   "year": 2012,
+   "why": "Zwei moegliche Herkuenfte: KH-11 Block III und Future Imagery Architecture; Aufsicht auf die Hardware, um deren Herkunft es geht",
+   "illus": {
+    "method": "b",
+    "layers": [
+     {
+      "img": "bg_analyse_tisch",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "h": 1.185,
+      "depth": 0.2,
+      "pan": 14
+     },
+     {
+      "img": "subj_teleskop_body",
+      "role": "subject",
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.22,
+      "h": 0.391,
+      "depth": 0.6,
+      "pan": -12
+     }
+    ],
+    "items": [],
+    "callouts": [
+     {
+      "at": "ch02_6:Die",
+      "ax": 800,
+      "ay": 470,
+      "ex": 720,
+      "ey": 550,
+      "lx": 680,
+      "text": "KH-11 BLOCK III ?",
+      "sub": "Hypothese 1"
+     },
+     {
+      "at": "ch02_6:Die#3",
+      "ax": 1120,
+      "ay": 470,
+      "ex": 1200,
+      "ey": 550,
+      "lx": 1240,
+      "text": "FUTURE IMAGERY ARCH. ?",
+      "sub": "Hypothese 2"
+     }
+    ],
+    "brackets": [
+     {
+      "at": "ch02_6",
+      "x": 730,
+      "y": 200,
+      "w": 460,
+      "h": 460,
+      "cross": true
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0,
+      "x": 0,
+      "y": -20,
+      "tilt": 12
+     },
+     "to": {
+      "s": 1.07,
+      "x": 0,
+      "y": 0,
+      "tilt": 4
+     }
+    }
+   }
+  },
+  {
+   "id": "ch02_s17",
+   "ch": "ch02",
+   "at": "ch02_6:In",
+   "kind": "illus",
+   "illus_method": "c",
+   "illus_reason": "FIA: keine oeffentlichen Bilder; bewusst generischer, unfertiger Satelliten-Rohbau als Tonmodell (9router) in naechtlicher Montagehalle, kein Bezug auf eine reale Bauform (y_do, F15).",
+   "year": 1999,
+   "why": "1990er-Projekt fuer neue Spionagesatelliten, spaeter abgebrochen; unfertiger Rohbau, Rueckfahrt der Kamera, Klammer auf 'Beweise'",
+   "illus": {
+    "method": "c",
+    "layers": [
+     {
+      "img": "bg_werkhalle_nacht",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "h": 1.185,
+      "depth": 0.3,
+      "pan": -16
+     },
+     {
+      "img": "subj_satellit_rohbau",
+      "role": "subject",
+      "x": 0.4184,
+      "y": 0.345,
+      "w": 0.6412,
+      "h": 0.7596,
+      "depth": 0.7,
+      "pan": 12
+     }
+    ],
+    "items": [],
+    "callouts": [
+     {
+      "at": "ch02_6:In",
+      "until": "ch02_6:Es",
+      "ax": 900,
+      "ay": 288,
+      "ex": 1000,
+      "ey": 188,
+      "lx": 1060,
+      "text": "FIA · 1990ER",
+      "sub": "NRO-Projekt"
+     },
+     {
+      "at": "ch02_6:Es",
+      "ax": 1150,
+      "ay": 508,
+      "ex": 1250,
+      "ey": 608,
+      "lx": 1290,
+      "text": "ABGEBROCHEN",
+      "tone": "danger"
+     }
+    ],
+    "brackets": [
+     {
+      "at": "ch02_6:Beweise",
+      "x": 380,
+      "y": 78,
+      "w": 860,
+      "h": 570
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.14,
+      "x": 70,
+      "y": 10,
+      "tilt": 0
+     },
+     "to": {
+      "s": 1.0,
+      "x": 0,
+      "y": 0,
+      "tilt": 6
+     }
+    }
+   }
+  },
+  {
+   "id": "ch02_s18",
+   "ch": "ch02",
+   "at": "ch02_7",
+   "kind": "clip",
+   "src": "F24",
+   "in": 23.8,
+   "year": 2024,
+   "why": "Luftbild des NASA-Goddard-Gelaendes (sauber nach Aufblende) zu laufenden Lagerkosten"
+  },
+  {
+   "id": "ch02_s19",
+   "ch": "ch02",
+   "at": "ch02_7:Ein#2",
+   "kind": "clip",
+   "src": "F24",
+   "in": 29.0,
+   "year": 2024,
+   "why": "NASA-Reinraumgebaeude von aussen zu 'Ein Reinraum kostet, jedes Jahr' (endet sicher vor Text bei 33.3 s)"
+  },
+  {
+   "id": "ch02_s20",
+   "ch": "ch02",
+   "at": "ch02_7:Ein#2+2.7",
+   "kind": "clip",
+   "src": "F26",
+   "in": 60.1,
+   "year": 2024,
+   "why": "Steriler Reinraum mit silberverpackter Hardware fuer die 100.000-Dollar-Lagerkosten (F11)",
+   "infocard": {
+    "type": "craft",
+    "text": "Lagerung · rund 100.000 $ pro Jahr",
+    "at": 0.4
+   }
+  },
+  {
+   "id": "ch02_s21",
+   "ch": "ch02",
+   "at": "ch02_7:Was",
+   "kind": "clip",
+   "src": "F27",
+   "in": 104.5,
+   "year": 2024,
+   "why": "Handschuh-Haende halten schwarze Abdeckung: offene Frage nach frueheren NRO-Kosten"
+  },
+  {
+   "id": "ch02_s22",
+   "ch": "ch02",
+   "at": "ch02_7:Was+3.8",
+   "kind": "clip",
+   "src": "F24",
+   "in": 40.8,
+   "year": 2024,
+   "why": "Gabelstapler mit verpackter Grosskiste: Hardware wird bewegt"
+  },
+  {
+   "id": "ch02_s23",
+   "ch": "ch02",
+   "at": "ch02_7:Wer+1.8",
+   "kind": "clip",
+   "src": "F26",
+   "in": 161.6,
+   "year": 2024,
+   "why": "Techniker gibt Handzeichen zum Fazit ueber die Abgabe"
+  },
+  {
+   "id": "ch02_s24",
+   "ch": "ch02",
+   "at": "ch02_8",
+   "kind": "illus",
+   "illus_method": "b",
+   "illus_reason": "Im Juni 2012 existiert noch keine Mission; echter freigestellter Teleskopkoerper (F24) im Lager-Diorama Rochester, daneben leerer Platz mit Klammer 'MISSION: ?' (y_do, F08).",
+   "year": 2012,
+   "why": "Offene Frage im Juni 2012: Spiegel angenommen, Mission fehlt; Kamera faehrt vom Teleskop zum leeren Platz",
+   "illus": {
+    "method": "b",
+    "layers": [
+     {
+      "img": "bg_rochester_reinraum",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "h": 1.185,
+      "depth": 0.3,
+      "pan": -18
+     },
+     {
+      "img": "subj_teleskop_body",
+      "role": "subject",
+      "x": 0.34,
+      "y": 0.42,
+      "w": 0.3,
+      "h": 0.533,
+      "depth": 0.8,
+      "pan": 16
+     }
+    ],
+    "items": [],
+    "callouts": [
+     {
+      "at": "ch02_8",
+      "until": "ch02_8:Eine",
+      "ax": 800,
+      "ay": 300,
+      "ex": 880,
+      "ey": 220,
+      "lx": 920,
+      "text": "JUNI 2012",
+      "sub": "Spiegel im Lager"
+     },
+     {
+      "at": "ch02_8:Eine+0.4",
+      "ax": 1640,
+      "ay": 720,
+      "ex": 1560,
+      "ey": 800,
+      "lx": 1520,
+      "noAnchor": true,
+      "text": "MISSION: ?",
+      "sub": "noch keine"
+     }
+    ],
+    "brackets": [
+     {
+      "at": "ch02_8:Eine",
+      "x": 1200,
+      "y": 280,
+      "w": 440,
+      "h": 440,
+      "cross": true
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0,
+      "x": 40,
+      "y": 0,
+      "tilt": 6
+     },
+     "to": {
+      "s": 1.1,
+      "x": -60,
+      "y": -10,
+      "tilt": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "ch02_s25",
+   "ch": "ch02",
+   "at": "ch02_9",
+   "kind": "clip",
+   "src": "F27",
+   "in": 47.5,
+   "year": 2024,
+   "why": "NASA-Modell des geplanten Roman/WFIRST-Teleskops im All"
+  },
+  {
+   "id": "ch02_s26",
+   "ch": "ch02",
+   "at": "ch02_9:Das#2-0.2",
+   "kind": "clip",
+   "src": "F29",
+   "in": 11.0,
+   "year": 2019,
+   "why": "Weitfeld-Infrarot-Himmelsdurchmusterung aus der WFIRST-Animation passend zu 'Weitfeld-Teleskop'"
+  },
+  {
+   "id": "ch02_s27",
+   "ch": "ch02",
+   "at": "ch02_9:Ein#3",
+   "kind": "clip",
+   "src": "F27",
+   "in": 301.3,
+   "year": 2024,
+   "why": "Verpackte Hardware am Haken im Reinraum zur Aussage ueber die Ersparnis (kein Gesicht bei NYT-Zitat)"
+  },
+  {
+   "id": "ch02_s28",
+   "ch": "ch02",
+   "at": "ch02_9:Bis",
+   "kind": "clip",
+   "src": "F24",
+   "in": 51.4,
+   "year": 2024,
+   "why": "Echter blauer WFI-Detektor im Reinraum zur geschaetzten Ersparnis von 250 Mio. Dollar (y_do, F12)",
+   "infocard": {
+    "type": "craft",
+    "text": "WFIRST · bis zu 250 Mio. $ gespart",
+    "at": 0.3
+   }
+  },
+  {
+   "id": "ch02_s29",
+   "ch": "ch02",
+   "at": "ch02_9:Bis+3.8",
+   "kind": "clip",
+   "src": "F26",
+   "in": 115.8,
+   "year": 2024,
+   "why": "Nahaufnahme Handschuh-Haende an kleinen Duesen zum Gesamtbudget"
+  },
+  {
+   "id": "ch02_s30",
+   "ch": "ch02",
+   "at": "ch02_10",
+   "kind": "clip",
+   "src": "F27",
+   "in": 125.8,
+   "year": 2024,
+   "why": "Instrumentenbau im Reinraum: die Kamera muss erst gebaut werden"
+  },
+  {
+   "id": "ch02_s31",
+   "ch": "ch02",
+   "at": "ch02_10:Solarzellen",
+   "kind": "clip",
+   "src": "F26",
+   "in": 89.6,
+   "year": 2024,
+   "why": "Simuliertes Raumfahrzeug mit Solarpaneelen auf 'Solarzellen'"
+  },
+  {
+   "id": "ch02_s32",
+   "ch": "ch02",
+   "at": "ch02_10:Gespart+0.5",
+   "kind": "clip",
+   "src": "F26",
+   "in": 112.5,
+   "year": 2024,
+   "why": "Haende mit roter Kappe am Bauteil zu 'nicht beim Rest'"
+  },
+  {
+   "id": "ch02_s33",
+   "ch": "ch02",
+   "at": "ch02_11",
+   "kind": "clip",
+   "src": "F24",
+   "in": 156.6,
+   "year": 2024,
+   "why": "Grosse dunkle Scheibe im Reinraum als Auftakt zum Hubble-Vergleich"
+  },
+  {
+   "id": "ch02_s34",
+   "ch": "ch02",
+   "at": "ch02_11+1.9",
+   "kind": "still",
+   "src": "F72",
+   "motion": "auto",
+   "anchor": {
+    "x": 0.45,
+    "y": 0.5
+   },
+   "year": 1990,
+   "why": "Originalfoto Hubble 1990 (STS-31) als Bruecke zu Kapitel 3 (y_do F72)"
+  }
+ ],
+ "assets_can_tao": [
+  {
+   "id": "bg_rochester_reinraum",
+   "role": "bg",
+   "kind": "9router",
+   "prompt": "Đã khai ở ch01 (images.yaml); dùng lại, khác góc máy",
+   "scenes": [
+    "ch02_s01",
+    "ch02_s24"
+   ]
+  },
+  {
+   "id": "subj_teleskop_body",
+   "role": "subject",
+   "kind": "real_cutout",
+   "from": "F24 @184.9",
+   "prompt": "Đã khai ở ch01 (images.yaml); cùng PNG, khác cỡ/vị trí/camera",
+   "scenes": [
+    "ch02_s01",
+    "ch02_s16",
+    "ch02_s24"
+   ]
+  },
+  {
+   "id": "bg_analyse_tisch",
+   "role": "bg",
+   "kind": "9router",
+   "prompt": "Xem images.yaml",
+   "scenes": [
+    "ch02_s16"
+   ]
+  },
+  {
+   "id": "bg_werkhalle_nacht",
+   "role": "bg",
+   "kind": "9router",
+   "prompt": "Xem images.yaml",
+   "scenes": [
+    "ch02_s17"
+   ]
+  },
+  {
+   "id": "subj_satellit_rohbau",
+   "role": "subject",
+   "kind": "9router",
+   "prompt": "Xem images.yaml; khung vệ tinh chung chung, không giống vật thật nào",
+   "scenes": [
+    "ch02_s17"
+   ]
+  }
+ ]
+}

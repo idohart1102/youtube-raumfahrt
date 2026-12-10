@@ -1,0 +1,77 @@
+# Tiếng gốc dùng trong tập (sổ tay A.8, B.2). Khai ở đây rồi đặt [O-TON o01] trong kịch bản.
+# src: id nguồn trong footage.yaml. in/dur: giây trong file nguồn. sub: phụ đề tiếng Đức (ngoặc „…“).
+# who: người nói · ngày (đã kiểm người nói bằng bản ghi lời gốc, không tin Whisper). mute_music: tắt nhạc khi phát (mặc định true).
+# o01:
+#   src: F05
+#   in: 743.8
+#   dur: 1.9
+#   sub: „Houston, wir hatten hier ein Problem.“
+#   who: Jack Swigert · 13. April 1970
+#   speaker_checked: AFJ transcript 55:55:20
+
+o01:
+  src: F01a
+  in: 5.7
+  dur: 12.65
+  sub: '„Roman begann als eine Chance: ein 2,4-Meter-Spiegel, den uns unsere Freunde beim National Reconnaissance Office zur Verfügung stellten, in den Händen eines unglaublich talentierten NASA-Teams.“'
+  who: Jared Isaacman · 2026
+  speaker_checked: 'Bauchbinde NASA-Übertragung AGU 07.12.2026; Originalton „Now, Roman itself began as an opportunity. It was a 2.4-meter mirror made available by our friends at the National Reconnaissance Office and was placed in the hands of an incredibly talented NASA team.“'
+  mute_music: true
+o02:
+  src: F12a
+  in: 5.5
+  dur: 11.35
+  sub: '„Wir mussten die Struktur verändern, damit das Teleskop bei tieferen Temperaturen arbeiten kann. Einfach anstecken und loslegen, das ging nicht.“'
+  who: Julie McEnery · 2026
+  speaker_checked: 'NASA L-30-Briefing GSFC 29.07.2026 (Vorstellung der Runde im Briefing); Originalton „We needed to change some of the structure so that it could operate at lower temperatures. It certainly wasn''t just plug and play.“'
+  mute_music: true
+o03:
+  src: F12a
+  in: 18.4
+  dur: 12.35
+  sub: '„Unser Ingenieurteam sieht es so: Wir haben einen Satz gut getesteter Teile bekommen, mit hoch kalibrierten optischen Systemen.“'
+  who: Jackie Townsend · 2026
+  speaker_checked: 'NASA L-30-Briefing GSFC 29.07.2026 (Vorstellung der Runde im Briefing); Originalton „I think our engineering team thinks of it as we received a set of well-tested parts that included highly calibrated optical systems.“'
+  mute_music: true
+o04:
+  src: F12b
+  in: 4.85
+  dur: 5.15
+  sub: '„Kurz gesagt: Meines Wissens hat die NASA derzeit keine Pläne dafür.“'
+  who: Shawn Domagal-Goldman · 2026
+  speaker_checked: 'NASA L-30-Briefing GSFC 29.07.2026, Antwort auf die Frage nach dem zweiten Spiegel; Originalton „The short answer is there''s no current plans that NASA has that I''m aware of.“'
+  mute_music: true
+o05:
+  src: F06a
+  in: 5.15
+  dur: 8.55
+  sub: '„Es beginnt mit unserem Sichtfeld: Auf einen Blick sieht Roman mehr als hundertmal so viel Himmel wie Hubble. Aber das ist nicht alles.“'
+  who: Julie McEnery · 2026
+  speaker_checked: 'NASA Science Briefing KSC 29.08.2026; Originalton „It starts with our field of view. At any instance, Roman will see more than 100 times the amount of sky that Hubble can see. But it''s more than that.“'
+  mute_music: true
+o06:
+  src: F01b
+  in: 6.6
+  dur: 15.5
+  sub: '„Die Sterne blenden unsere Detektoren, wenn wir ihr Licht nicht extrem genau auslöschen: zehn Milliarden Lichtteilchen des Sterns für jedes einzelne, das wir von einer bewohnbaren Welt nebenan einfangen wollen.“'
+  who: Shawn Domagal-Goldman · 2026
+  speaker_checked: 'Bauchbinde NASA-Übertragung AGU 07.12.2026; Originalton „And the host stars will blind our detectors, unless we cancel that light with extraordinary precision, ultimately blocking out 10 billion photons of light from the star for every single precious photon we want to capture from a potentially habitable world right next door.“'
+  mute_music: true
+o07:
+  src: F01c
+  in: 6.15
+  dur: 14.4
+  sub: '„Und dieses Bild ist ein Monster: nicht eines, nicht vier, sondern 28 Sichtfelder von Roman. Ein Mosaik aus mehr als zehn Milliarden Pixeln.“'
+  who: Moderation, NASA-Übertragung · 2026
+  speaker_checked: 'NASA-Übertragung AGU 07.12.2026 (Bild Galaktisches Zentrum); Originalton „And as images go, this one is a monster. It''s not one, not four, but 28 of Roman''s fields of view. A mosaic containing over 10 billion pixels.“'
+  speaker_absent: Im Bild ist das Mosaik selbst, die Stimme kommt aus dem Saal.
+  mute_music: true
+o08:
+  src: F04
+  in: 98.6
+  dur: 12.4
+  sub: '„Zehn, neun, acht, sieben, sechs, fünf, vier, drei, zwei, eins, Zündung und Abheben.“'
+  who: Sprecher, NASA-Livestream · 2026
+  speaker_checked: 'NASA KSC Startaufnahmen 30.08.2026; Originalton „T-minus 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, ignition and liftoff.“'
+  speaker_absent: Im Bild ist die startende Rakete, die Stimme ist der Startkommentar.
+  mute_music: true

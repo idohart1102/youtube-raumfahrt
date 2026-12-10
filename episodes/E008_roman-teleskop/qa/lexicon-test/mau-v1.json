@@ -1,0 +1,470 @@
+[
+ {
+  "n": 1,
+  "term": "San Francisco",
+  "sentence": "Montag, 7. Dezember 2026, San Francisco.",
+  "sent_to_tts": "Montag, 7. Dezember 2026, San Francisco.",
+  "lexicon": null,
+  "start": 0.0,
+  "end": 4.8
+ },
+ {
+  "n": 2,
+  "term": "Milchstraße",
+  "sentence": "Auf einer großen Leinwand erscheint das Zentrum der Milchstraße.",
+  "sent_to_tts": "Auf einer großen Leinwand erscheint das Zentrum der Milchstraße.",
+  "lexicon": null,
+  "start": 6.0,
+  "end": 9.9
+ },
+ {
+  "n": 3,
+  "term": "Nancy-Grace-Roman-Weltraumteleskops",
+  "sentence": "Es ist eines der ersten Bilder des Nancy-Grace-Roman-Weltraumteleskops.",
+  "sent_to_tts": "Es ist eines der ersten Bilder des Nancy-Grace-Roman-Weltraumteleskops.",
+  "lexicon": null,
+  "start": 11.1,
+  "end": 16.3
+ },
+ {
+  "n": 4,
+  "term": "National Reconnaissance Office",
+  "sentence": "Er stammt aus dem Besitz des National Reconnaissance Office, kurz NRO.",
+  "sent_to_tts": "Er stammt aus dem Besitz des National Reconnaissance Office, kurz En-Er-O.",
+  "lexicon": null,
+  "start": 17.5,
+  "end": 23.4
+ },
+ {
+  "n": 5,
+  "term": "Heidelberg",
+  "sentence": "Ein Teil davon kommt am Ende sogar aus Heidelberg.",
+  "sent_to_tts": "Ein Teil davon kommt am Ende sogar aus Heidelberg.",
+  "lexicon": null,
+  "start": 24.6,
+  "end": 27.9
+ },
+ {
+  "n": 6,
+  "term": "Jared Isaacman",
+  "sentence": "Auf der Bühne in San Francisco erzählt NASA-Chef Jared Isaacman, wie alles angefangen hat.",
+  "sent_to_tts": "Auf der Bühne in San Francisco erzählt NASA-Chef Jared Isaacman, wie alles angefangen hat.",
+  "lexicon": null,
+  "start": 29.1,
+  "end": 35.8
+ },
+ {
+  "n": 7,
+  "term": "Rochester",
+  "sentence": "Die Hardware steht in Rochester im Bundesstaat New York.",
+  "sent_to_tts": "Die Hardware steht in Rochester im Bundesstaat New York.",
+  "lexicon": null,
+  "start": 37.0,
+  "end": 40.7
+ },
+ {
+  "n": 8,
+  "term": "ITT Exelis",
+  "sentence": "Bei der Firma ITT Exelis, in einem Reinraum.",
+  "sent_to_tts": "Bei der Firma ITT Exelis, in einem Reinraum.",
+  "lexicon": null,
+  "start": 41.9,
+  "end": 46.3
+ },
+ {
+  "n": 9,
+  "term": "Planetary Society",
+  "sentence": "Die Planetary Society zählt es später nüchtern auf.",
+  "sent_to_tts": "Die Planetary Society zählt es später nüchtern auf.",
+  "lexicon": null,
+  "start": 47.5,
+  "end": 51.7
+ },
+ {
+  "n": 10,
+  "term": "Jackie Townsend",
+  "sentence": "Jackie Townsend ist Projektleiterin von Roman.",
+  "sent_to_tts": "Jackie Townsend ist Projektleiterin von Rohmen.",
+  "lexicon": null,
+  "start": 52.9,
+  "end": 56.3
+ },
+ {
+  "n": 11,
+  "term": "KH-11",
+  "sentence": "Die großen Spionagesatelliten der Serie KH-11 tragen ebenfalls Spiegel von 2,4 Metern.",
+  "sent_to_tts": "Die großen Spionagesatelliten der Serie KH-11 tragen ebenfalls Spiegel von 2,4 Metern.",
+  "lexicon": null,
+  "start": 57.5,
+  "end": 64.5
+ },
+ {
+  "n": 12,
+  "term": "Future Imagery Architecture",
+  "sentence": "Die zweite: ein Programm namens Future Imagery Architecture.",
+  "sent_to_tts": "Die zweite: ein Programm namens Future Imagery Architecture.",
+  "lexicon": null,
+  "start": 65.7,
+  "end": 70.5
+ },
+ {
+  "n": 13,
+  "term": "WFIRST",
+  "sentence": "Sie plant damals ein Teleskop namens WFIRST.",
+  "sent_to_tts": "Sie plant damals ein Teleskop namens WFIRST.",
+  "lexicon": null,
+  "start": 71.7,
+  "end": 75.4
+ },
+ {
+  "n": 14,
+  "term": "New York Times",
+  "sentence": "Ein Verantwortlicher der NASA-Astrophysik sagt damals der New York Times, was die Spiegel sparen könnten.",
+  "sent_to_tts": "Ein Verantwortlicher der NASA-Astrophysik sagt damals der New York Times, was die Spiegel sparen könnten.",
+  "lexicon": null,
+  "start": 76.6,
+  "end": 83.3
+ },
+ {
+  "n": 15,
+  "term": "Julie McEnery",
+  "sentence": "Julie McEnery ist leitende Wissenschaftlerin des Projekts.",
+  "sent_to_tts": "Julie McEnery ist leitende Wissenschaftlerin des Projekts.",
+  "lexicon": null,
+  "start": 84.5,
+  "end": 88.7
+ },
+ {
+  "n": 16,
+  "term": "Teledyne",
+  "sentence": "18 Detektoren der Firma Teledyne.",
+  "sent_to_tts": "18 Detektoren der Firma Teledyne.",
+  "lexicon": null,
+  "start": 89.9,
+  "end": 93.1
+ },
+ {
+  "n": 17,
+  "term": "Nashville",
+  "sentence": "Nancy Grace Roman kommt am 16. Mai 1925 in Nashville zur Welt.",
+  "sent_to_tts": "Nancy Grace Rohmen kommt am 16. Mai 1925 in Nashville zur Welt.",
+  "lexicon": null,
+  "start": 94.3,
+  "end": 100.3
+ },
+ {
+  "n": 18,
+  "term": "Goddard",
+  "sentence": "Noch 2017, mit über 90 Jahren, gibt sie der NASA in Goddard ein Interview.",
+  "sent_to_tts": "Noch 2017, mit über 90 Jahren, gibt sie der NASA in Goddard ein Interview.",
+  "lexicon": null,
+  "start": 101.5,
+  "end": 107.2
+ },
+ {
+  "n": 19,
+  "term": "Nancy Grace Roman Space Telescope",
+  "sentence": "Ab jetzt heißt es Nancy Grace Roman Space Telescope.",
+  "sent_to_tts": "Ab jetzt heißt es Nancy Grace Rohmen Space Telescope.",
+  "lexicon": null,
+  "start": 108.4,
+  "end": 112.5
+ },
+ {
+  "n": 20,
+  "term": "Jim Bridenstine",
+  "sentence": "NASA-Chef ist damals Jim Bridenstine.",
+  "sent_to_tts": "NASA-Chef ist damals Jim Bridenstine.",
+  "lexicon": null,
+  "start": 113.7,
+  "end": 116.6
+ },
+ {
+  "n": 21,
+  "term": "Scientific American",
+  "sentence": "Laut Scientific American ist es das vierte Mal, dass das Weiße Haus das Geld für Roman streichen will.",
+  "sent_to_tts": "Laut Scientific American ist es das vierte Mal, dass das Weiße Haus das Geld für Rohmen streichen will.",
+  "lexicon": null,
+  "start": 117.8,
+  "end": 124.3
+ },
+ {
+  "n": 22,
+  "term": "Startrampe 39A",
+  "sentence": "Startrampe 39A.",
+  "sent_to_tts": "Startrampe 39A.",
+  "lexicon": null,
+  "start": 125.5,
+  "end": 128.1
+ },
+ {
+  "n": 23,
+  "term": "Falcon Heavy",
+  "sentence": "Auf der Rampe steht eine Falcon Heavy von SpaceX.",
+  "sent_to_tts": "Auf der Rampe steht eine Falcon Heavy von SpaceX.",
+  "lexicon": null,
+  "start": 129.3,
+  "end": 133.0
+ },
+ {
+  "n": 24,
+  "term": "SpaceX",
+  "sentence": "Auf der Rampe steht eine Falcon Heavy von SpaceX.",
+  "sent_to_tts": "Auf der Rampe steht eine Falcon Heavy von SpaceX.",
+  "lexicon": null,
+  "start": 134.2,
+  "end": 137.8
+ },
+ {
+  "n": 25,
+  "term": "7:26 Uhr",
+  "sentence": "Es ist 7:26 Uhr Ortszeit.",
+  "sent_to_tts": "Es ist 7:26 Uhr Ortszeit.",
+  "lexicon": null,
+  "start": 139.0,
+  "end": 142.1
+ },
+ {
+  "n": 26,
+  "term": "Booster",
+  "sentence": "Die seitlichen Booster trennen sich.",
+  "sent_to_tts": "Die seitlichen Booster trennen sich.",
+  "lexicon": null,
+  "start": 143.3,
+  "end": 145.8
+ },
+ {
+  "n": 27,
+  "term": "Lagrange-Punkt L2",
+  "sentence": "Das Ziel ist der Lagrange-Punkt L2.",
+  "sent_to_tts": "Das Ziel ist der Lagrange-Punkt L2.",
+  "lexicon": null,
+  "start": 147.0,
+  "end": 150.1
+ },
+ {
+  "n": 28,
+  "term": "L2",
+  "sentence": "Das Ziel ist der Lagrange-Punkt L2.",
+  "sent_to_tts": "Das Ziel ist der Lagrange-Punkt L2.",
+  "lexicon": null,
+  "start": 151.3,
+  "end": 154.5
+ },
+ {
+  "n": 29,
+  "term": "Webb-Teleskop",
+  "sentence": "Ein Ort, den auch das Webb-Teleskop nutzt.",
+  "sent_to_tts": "Ein Ort, den auch das Webb-Teleskop nutzt.",
+  "lexicon": null,
+  "start": 155.7,
+  "end": 158.8
+ },
+ {
+  "n": 30,
+  "term": "Koronagraphen",
+  "sentence": "Den Koronagraphen, kurz CGI.",
+  "sent_to_tts": "Den Koronagraphen, kurz CGI.",
+  "lexicon": null,
+  "start": 160.0,
+  "end": 163.3
+ },
+ {
+  "n": 31,
+  "term": "CGI",
+  "sentence": "Den Koronagraphen, kurz CGI.",
+  "sent_to_tts": "Den Koronagraphen, kurz CGI.",
+  "lexicon": null,
+  "start": 164.5,
+  "end": 167.9
+ },
+ {
+  "n": 32,
+  "term": "Shawn Domagal-Goldman",
+  "sentence": "Shawn Domagal-Goldman arbeitet in der Astrophysik der NASA.",
+  "sent_to_tts": "Shawn Domagal-Goldman arbeitet in der Astrophysik der NASA.",
+  "lexicon": null,
+  "start": 169.1,
+  "end": 173.9
+ },
+ {
+  "n": 33,
+  "term": "Max-Planck-Institut für Astronomie",
+  "sentence": "Das Max-Planck-Institut für Astronomie in Heidelberg ist direkter Partner von NASA und JPL beim CGI.",
+  "sent_to_tts": "Das Max-Planck-Institut für Astronomie in Heidelberg ist direkter Partner von NASA und Jot-Pe-El beim CGI.",
+  "lexicon": null,
+  "start": 175.1,
+  "end": 182.8
+ },
+ {
+  "n": 34,
+  "term": "JPL",
+  "sentence": "Das Max-Planck-Institut für Astronomie in Heidelberg ist direkter Partner von NASA und JPL beim CGI.",
+  "sent_to_tts": "Das Max-Planck-Institut für Astronomie in Heidelberg ist direkter Partner von NASA und Jot-Pe-El beim CGI.",
+  "lexicon": "Jot-Pe-El",
+  "start": 184.0,
+  "end": 191.7
+ },
+ {
+  "n": 35,
+  "term": "JPL (chữ gốc)",
+  "sentence": "Das Max-Planck-Institut für Astronomie in Heidelberg ist direkter Partner von NASA und JPL beim CGI.",
+  "sent_to_tts": "Das Max-Planck-Institut für Astronomie in Heidelberg ist direkter Partner von NASA und JPL beim CGI.",
+  "lexicon": null,
+  "start": 192.9,
+  "end": 200.7
+ },
+ {
+  "n": 36,
+  "term": "Precision Alignment Mechanisms",
+  "sentence": "Sie heißen Precision Alignment Mechanisms, kurz PAM.",
+  "sent_to_tts": "Sie heißen Precision Alignment Mechanisms, kurz PAM.",
+  "lexicon": null,
+  "start": 201.9,
+  "end": 206.6
+ },
+ {
+  "n": 37,
+  "term": "PAM",
+  "sentence": "Sie heißen Precision Alignment Mechanisms, kurz PAM.",
+  "sent_to_tts": "Sie heißen Precision Alignment Mechanisms, kurz PAM.",
+  "lexicon": null,
+  "start": 207.8,
+  "end": 212.6
+ },
+ {
+  "n": 38,
+  "term": "Oliver Krause",
+  "sentence": "Oliver Krause leitet das Projekt.",
+  "sent_to_tts": "Oliver Krause leitet das Projekt.",
+  "lexicon": null,
+  "start": 213.8,
+  "end": 216.3
+ },
+ {
+  "n": 39,
+  "term": "von Hoerner und Sulger",
+  "sentence": "Unterstützt wird der Bau von der Firma von Hoerner und Sulger aus Schwetzingen.",
+  "sent_to_tts": "Unterstützt wird der Bau von der Firma von Hoerner und Sulger aus Schwetzingen.",
+  "lexicon": null,
+  "start": 217.5,
+  "end": 222.1
+ },
+ {
+  "n": 40,
+  "term": "Schwetzingen",
+  "sentence": "Unterstützt wird der Bau von der Firma von Hoerner und Sulger aus Schwetzingen.",
+  "sent_to_tts": "Unterstützt wird der Bau von der Firma von Hoerner und Sulger aus Schwetzingen.",
+  "lexicon": null,
+  "start": 223.3,
+  "end": 227.9
+ },
+ {
+  "n": 41,
+  "term": "Millibogensekunden",
+  "sentence": "Während einer Beobachtung von acht Stunden dürfen die Teile um höchstens 40 Millibogensekunden kippen.",
+  "sent_to_tts": "Während einer Beobachtung von acht Stunden dürfen die Teile um höchstens 40 Millibogensekunden kippen.",
+  "lexicon": null,
+  "start": 229.1,
+  "end": 235.6
+ },
+ {
+  "n": 42,
+  "term": "New Norcia",
+  "sentence": "Und eine Antenne der ESA in New Norcia, Australien, hilft beim Empfang der Daten.",
+  "sent_to_tts": "Und eine Antenne der E-S-A in New Norcia, Australien, hilft beim Empfang der Daten.",
+  "lexicon": null,
+  "start": 236.8,
+  "end": 245.2
+ },
+ {
+  "n": 43,
+  "term": "Beta Carinae",
+  "sentence": "Für den ersten Test wählt das Team einen hellen Stern: Beta Carinae.",
+  "sent_to_tts": "Für den ersten Test wählt das Team einen hellen Stern: Beta Carinae.",
+  "lexicon": null,
+  "start": 246.4,
+  "end": 252.0
+ },
+ {
+  "n": 44,
+  "term": "American Geophysical Union",
+  "sentence": "San Francisco, Jahrestagung der American Geophysical Union.",
+  "sent_to_tts": "San Francisco, Jahrestagung der American Geophysical Union.",
+  "lexicon": null,
+  "start": 253.2,
+  "end": 258.0
+ },
+ {
+  "n": 45,
+  "term": "Carina-Nebel",
+  "sentence": "Eines davon zeigt den Carina-Nebel.",
+  "sent_to_tts": "Eines davon zeigt den Carina-Nebel.",
+  "lexicon": null,
+  "start": 259.2,
+  "end": 261.9
+ },
+ {
+  "n": 46,
+  "term": "Große Magellansche Wolke",
+  "sentence": "Ein anderes Bild zeigt die Große Magellansche Wolke.",
+  "sent_to_tts": "Ein anderes Bild zeigt die Große Magellansche Wolke.",
+  "lexicon": null,
+  "start": 263.1,
+  "end": 266.7
+ },
+ {
+  "n": 47,
+  "term": "Orionnebel",
+  "sentence": "Dazu der Orionnebel, der Galaxienhaufen Abell 3128 und Fornax A, ein Paar aus zwei Galaxien.",
+  "sent_to_tts": "Dazu der Orionnebel, der Galaxienhaufen Abell 3128 und Fornax A, ein Paar aus zwei Galaxien.",
+  "lexicon": null,
+  "start": 267.9,
+  "end": 277.9
+ },
+ {
+  "n": 48,
+  "term": "Abell 3128",
+  "sentence": "Dazu der Orionnebel, der Galaxienhaufen Abell 3128 und Fornax A, ein Paar aus zwei Galaxien.",
+  "sent_to_tts": "Dazu der Orionnebel, der Galaxienhaufen Abell 3128 und Fornax A, ein Paar aus zwei Galaxien.",
+  "lexicon": null,
+  "start": 279.1,
+  "end": 289.1
+ },
+ {
+  "n": 49,
+  "term": "Fornax A",
+  "sentence": "Dazu der Orionnebel, der Galaxienhaufen Abell 3128 und Fornax A, ein Paar aus zwei Galaxien.",
+  "sent_to_tts": "Dazu der Orionnebel, der Galaxienhaufen Abell 3128 und Fornax A, ein Paar aus zwei Galaxien.",
+  "lexicon": null,
+  "start": 290.3,
+  "end": 300.3
+ },
+ {
+  "n": 50,
+  "term": "Nicky Fox",
+  "sentence": "Nicky Fox leitet die Wissenschaftsabteilung der NASA.",
+  "sent_to_tts": "Nicky Fox leitet die Wissenschaftsabteilung der NASA.",
+  "lexicon": null,
+  "start": 301.5,
+  "end": 305.2
+ },
+ {
+  "n": 51,
+  "term": "HiRISE",
+  "sentence": "Von dort aus könnte er die Oberfläche etwa viermal schärfer fotografieren als die Kamera HiRISE der Sonde Mars Reconnaissance Orbiter.",
+  "sent_to_tts": "Von dort aus könnte er die Oberfläche etwa viermal schärfer fotografieren als die Kamera HiRISE der Sonde Mars Reconnaissance Orbiter.",
+  "lexicon": null,
+  "start": 306.4,
+  "end": 314.9
+ },
+ {
+  "n": 52,
+  "term": "Mars Reconnaissance Orbiter",
+  "sentence": "Von dort aus könnte er die Oberfläche etwa viermal schärfer fotografieren als die Kamera HiRISE der Sonde Mars Reconnaissance Orbiter.",
+  "sent_to_tts": "Von dort aus könnte er die Oberfläche etwa viermal schärfer fotografieren als die Kamera HiRISE der Sonde Mars Reconnaissance Orbiter.",
+  "lexicon": null,
+  "start": 316.1,
+  "end": 324.6
+ }
+]

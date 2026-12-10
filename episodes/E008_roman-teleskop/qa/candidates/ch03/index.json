@@ -1,0 +1,685 @@
+{
+ "chapter": "ch03",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch03_1.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch03_1.s1",
+   "at": "ch03_1",
+   "seg": "ch03_1",
+   "text": "Auf den ersten Blick sieht es so aus. Der Hauptspiegel ist 2,4 Meter groß. Genau wie bei Hubble.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F16@30.6",
+     "src": "F16",
+     "start": 30.63,
+     "end": 38.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F74",
+     "src": "F74",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch03_2.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch03_2.s1",
+   "at": "ch03_2",
+   "seg": "ch03_2",
+   "text": "In manchen Videos heißt es deshalb, Roman sei hundertmal stärker als Hubble. Das stimmt so nicht. Roman sieht nicht schärfer. Nicht weiter. Und nicht stärker.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F29@86.8",
+     "src": "F29",
+     "start": 86.8,
+     "end": 94.4,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F69",
+     "src": "F69",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch03_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_3.s1",
+   "at": "ch03_3",
+   "seg": "ch03_3",
+   "text": "Roman beobachtet vor allem im nahen Infrarot. Das ist Licht knapp jenseits von Rot, das unser Auge nicht mehr sieht.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F06@360.0*",
+     "src": "F06",
+     "start": 360.0,
+     "end": 365.1,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F06@377.7*",
+     "src": "F06",
+     "start": 377.7,
+     "end": 383.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F102",
+     "src": "F102",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch03_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_3.s2",
+   "at": "ch03_3:In#2",
+   "seg": "ch03_3",
+   "text": "In diesem Bereich ist die Auflösung sehr ähnlich wie bei Hubble. Einzelne Sterne erscheinen also nicht feiner. Der Unterschied liegt woanders.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F06@360.0*",
+     "src": "F06",
+     "start": 360.0,
+     "end": 365.1,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F06@377.7*",
+     "src": "F06",
+     "start": 377.7,
+     "end": 383.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F102",
+     "src": "F102",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch03_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_3.s3",
+   "at": "ch03_3:Julie",
+   "seg": "ch03_3",
+   "text": "Julie McEnery ist leitende Wissenschaftlerin des Projekts. Am Tag vor dem Start erklärt sie, worum es eigentlich geht.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F06@360.0*",
+     "src": "F06",
+     "start": 360.0,
+     "end": 365.1,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F06@377.7*",
+     "src": "F06",
+     "start": 377.7,
+     "end": 383.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F102",
+     "src": "F102",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch03_4.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch03_4.s1",
+   "at": "ch03_4",
+   "seg": "ch03_4",
+   "text": "Das ist der Kern. Nicht mehr Schärfe, sondern mehr Fläche. Die Kamera von Roman erfasst ein Feld von 0,8 mal 0,4 Grad.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F106",
+     "src": "F106",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch03_4.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch03_4.s2",
+   "at": "ch03_4:Das#2",
+   "seg": "ch03_4",
+   "text": "Das ist etwas mehr als die Fläche des Vollmonds. In einer einzigen Aufnahme.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F106",
+     "src": "F106",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch03_5.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_5.s1",
+   "at": "ch03_5",
+   "seg": "ch03_5",
+   "text": "Warum ist das so wichtig? Viele Fragen der Astronomie lassen sich nicht an einem einzelnen Objekt beantworten.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@1783.2",
+     "src": "F01",
+     "start": 1783.23,
+     "end": 1791.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F101",
+     "src": "F101",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "C",
+     "sid": "F105",
+     "src": "F105",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch03_5.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_5.s2",
+   "at": "ch03_5:Man",
+   "seg": "ch03_5",
+   "text": "Man braucht Millionen Galaxien, Millionen Sterne, verteilt über große Teile des Himmels.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@1783.2",
+     "src": "F01",
+     "start": 1783.23,
+     "end": 1791.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F101",
+     "src": "F101",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "C",
+     "sid": "F105",
+     "src": "F105",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch03_5.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_5.s3",
+   "at": "ch03_5:Mit",
+   "seg": "ch03_5",
+   "text": "Mit einem kleinen Bildfeld dauert so eine Durchmusterung Jahrzehnte.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@1783.2",
+     "src": "F01",
+     "start": 1783.23,
+     "end": 1791.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F101",
+     "src": "F101",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "C",
+     "sid": "F105",
+     "src": "F105",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch03_6.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch03_6.s1",
+   "at": "ch03_6",
+   "seg": "ch03_6",
+   "text": "Ein Bild hilft. Hubble schaut durch ein Schlüsselloch. Roman schaut durch ein Fenster. Die Schärfe ist dieselbe. Aber Roman sieht das ganze Zimmer.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@572.8",
+     "src": "F01",
+     "start": 572.8,
+     "end": 580.34,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F110",
+     "src": "F110",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch03_7.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch03_7.s1",
+   "at": "ch03_7",
+   "seg": "ch03_7",
+   "text": "Dafür sorgt vor allem die Kamera, die die NASA hinter den Spiegel setzt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@45.8",
+     "src": "F01",
+     "start": 45.83,
+     "end": 47.8,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F24@51.4",
+     "src": "F24",
+     "start": 51.4,
+     "end": 55.57,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch03_7.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch03_7.s2",
+   "at": "ch03_7:18",
+   "seg": "ch03_7",
+   "text": "18 Detektoren der Firma Teledyne. Zusammen rund 300 Megapixel.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@45.8",
+     "src": "F01",
+     "start": 45.83,
+     "end": 47.8,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F24@51.4",
+     "src": "F24",
+     "start": 51.4,
+     "end": 55.57,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch03_8.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch03_8.s1",
+   "at": "ch03_8",
+   "seg": "ch03_8",
+   "text": "Und noch etwas unterscheidet die beiden Zwillinge. Der Hauptspiegel von Hubble wiegt 828 Kilogramm.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F25@93.2",
+     "src": "F25",
+     "start": 93.2,
+     "end": 95.07,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F64",
+     "src": "F64",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch03_8.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch03_8.s2",
+   "at": "ch03_8:Der#2",
+   "seg": "ch03_8",
+   "text": "Der von Roman nur 186. Mehr als viermal leichter.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F25@93.2",
+     "src": "F25",
+     "start": 93.2,
+     "end": 95.07,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F64",
+     "src": "F64",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_09.jpg",
+   "id": "ch03_9.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_9.s1",
+   "at": "ch03_9",
+   "seg": "ch03_9",
+   "text": "Ein Teleskop, das in einem Zug riesige Flächen des Himmels abfotografiert, ist genau das, was die Astronomie sich für WFIRST wünscht.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F29@17.9",
+     "src": "F29",
+     "start": 17.9,
+     "end": 25.53,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F30@0.0",
+     "src": "F30",
+     "start": 0.0,
+     "end": 6.27,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F30@6.3",
+     "src": "F30",
+     "start": 6.27,
+     "end": 8.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_09.jpg",
+   "id": "ch03_9.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_9.s2",
+   "at": "ch03_9:Nur",
+   "seg": "ch03_9",
+   "text": "Nur der Name WFIRST bleibt nicht. Das Teleskop bekommt den Namen einer Frau, die man die Mutter von Hubble nennt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F29@17.9",
+     "src": "F29",
+     "start": 17.9,
+     "end": 25.53,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F30@0.0",
+     "src": "F30",
+     "start": 0.0,
+     "end": 6.27,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F30@6.3",
+     "src": "F30",
+     "start": 6.27,
+     "end": 8.0,
+     "still": null
+    }
+   ]
+  }
+ ],
+ "tokens": 12330,
+ "frames": {
+  "file": 44
+ },
+ "more": [
+  {
+   "page": "more_ch03_7.s1_1_01.jpg",
+   "id": "ch03_7.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_7.s1",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F25@83.2",
+     "src": "F25",
+     "start": 83.2,
+     "end": 85.23
+    },
+    {
+     "tag": "D",
+     "sid": "F25@91.2",
+     "src": "F25",
+     "start": 91.17,
+     "end": 93.2
+    },
+    {
+     "tag": "E",
+     "sid": "F25@52.6",
+     "src": "F25",
+     "start": 52.57,
+     "end": 55.27
+    }
+   ]
+  },
+  {
+   "page": "more_ch03_7.s1_2_01.jpg",
+   "id": "ch03_7.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_7.s1",
+   "cands": [
+    {
+     "tag": "F",
+     "sid": "F24@95.4",
+     "src": "F24",
+     "start": 95.4,
+     "end": 98.27
+    },
+    {
+     "tag": "G",
+     "sid": "F24@67.6",
+     "src": "F24",
+     "start": 67.57,
+     "end": 69.87
+    },
+    {
+     "tag": "H",
+     "sid": "F24@59.9",
+     "src": "F24",
+     "start": 59.92,
+     "end": 64.27
+    }
+   ]
+  },
+  {
+   "page": "more_ch03_7.s2_1_01.jpg",
+   "id": "ch03_7.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_7.s2",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F24@95.4",
+     "src": "F24",
+     "start": 95.4,
+     "end": 98.27
+    },
+    {
+     "tag": "D",
+     "sid": "F24@67.6",
+     "src": "F24",
+     "start": 67.57,
+     "end": 69.87
+    },
+    {
+     "tag": "E",
+     "sid": "F24@59.9",
+     "src": "F24",
+     "start": 59.92,
+     "end": 64.27
+    }
+   ]
+  }
+ ]
+}

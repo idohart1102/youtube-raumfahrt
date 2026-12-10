@@ -1,0 +1,423 @@
+[
+ {
+  "id": "bg_rochester_reinraum",
+  "role": "bg",
+  "kind": "9router",
+  "prompt": "Dimly lit aerospace cleanroom storage hall in Rochester, tall dark steel walls, soft cool blue-grey industrial lighting, subtle floor reflections, empty center space for a telescope assembly, realistic documentary style, no text, no logos, 16:9",
+  "scenes": [
+   "ch01_s01",
+   "ch01_s12"
+  ]
+ },
+ {
+  "id": "subj_teleskop_body",
+  "role": "subject",
+  "kind": "real_cutout",
+  "from": "F24 @184.9",
+  "prompt": "Ảnh thật cắt nền (images.yaml), xuất vuông 1024x1024, chừa lề trong suốt ~8%; kiểm check_cutout.py",
+  "scenes": [
+   "ch01_s01",
+   "ch01_s12"
+  ]
+ },
+ {
+  "id": "bg_ny_map_dark",
+  "role": "bg",
+  "kind": "9router",
+  "prompt": "xem images.yaml",
+  "scenes": [
+   "ch01_s06"
+  ]
+ },
+ {
+  "id": "subj_ny_relief",
+  "role": "subject",
+  "kind": "9router",
+  "prompt": "xem images.yaml",
+  "scenes": [
+   "ch01_s06"
+  ]
+ },
+ {
+  "id": "bg_itt_building_geo",
+  "role": "bg",
+  "kind": "9router",
+  "prompt": "xem images.yaml",
+  "scenes": [
+   "ch01_s07"
+  ]
+ },
+ {
+  "id": "subj_lagerhalle",
+  "role": "subject",
+  "kind": "9router",
+  "prompt": "xem images.yaml",
+  "scenes": [
+   "ch01_s07"
+  ]
+ },
+ {
+  "id": "bg_rochester_reinraum",
+  "role": "bg",
+  "kind": "9router",
+  "prompt": "Đã khai ở ch01 (images.yaml); dùng lại, khác góc máy",
+  "scenes": [
+   "ch02_s01",
+   "ch02_s24"
+  ]
+ },
+ {
+  "id": "subj_teleskop_body",
+  "role": "subject",
+  "kind": "real_cutout",
+  "from": "F24 @184.9",
+  "prompt": "Đã khai ở ch01 (images.yaml); cùng PNG, khác cỡ/vị trí/camera",
+  "scenes": [
+   "ch02_s01",
+   "ch02_s16",
+   "ch02_s24"
+  ]
+ },
+ {
+  "id": "bg_analyse_tisch",
+  "role": "bg",
+  "kind": "9router",
+  "prompt": "Xem images.yaml",
+  "scenes": [
+   "ch02_s16"
+  ]
+ },
+ {
+  "id": "bg_werkhalle_nacht",
+  "role": "bg",
+  "kind": "9router",
+  "prompt": "Xem images.yaml",
+  "scenes": [
+   "ch02_s17"
+  ]
+ },
+ {
+  "id": "subj_satellit_rohbau",
+  "role": "subject",
+  "kind": "9router",
+  "prompt": "Xem images.yaml; khung vệ tinh chung chung, không giống vật thật nào",
+  "scenes": [
+   "ch02_s17"
+  ]
+ },
+ {
+  "id": "bg_us_map_1925",
+  "role": "bg",
+  "kind": "9router",
+  "prompt": "Dark archival-style topographic and astronomical map of the eastern and midwestern United States in deep navy, slate blue, and muted warm brass contour lines, subtle vintage paper grain, clean minimalist documentary aesthetic, no text, no labels, no logos, 16:9 widescreen",
+  "scenes": [
+   "ch04_s01"
+  ]
+ },
+ {
+  "id": "sub_roman_1960s",
+  "role": "subject",
+  "kind": "real_cutout",
+  "from": "F85",
+  "prompt": "Clean portrait cutout of Nancy Grace Roman from F85 (1960s NASA black-and-white photograph) on transparent background, soft feathered edges, subtle warm archival tone",
+  "scenes": [
+   "ch04_s01"
+  ]
+ },
+ {
+  "id": "bg_deep_space_2020",
+  "role": "bg",
+  "kind": "9router",
+  "scenes": [
+   "ch04_s09"
+  ],
+  "note": "prompt ở images.yaml"
+ },
+ {
+  "id": "subj_teleskop_body",
+  "role": "subject",
+  "kind": "real_cutout",
+  "from": "F24",
+  "scenes": [
+   "ch04_s09"
+  ],
+  "note": "đã khai ở images.yaml (ch01), dùng lại"
+ },
+ {
+  "id": "bg_budget_desk",
+  "role": "bg",
+  "kind": "9router",
+  "scenes": [
+   "ch04_s12"
+  ],
+  "note": "prompt ở images.yaml"
+ },
+ {
+  "id": "subj_haushalt_band",
+  "role": "subject",
+  "kind": "9router",
+  "scenes": [
+   "ch04_s12"
+  ],
+  "note": "prompt ở images.yaml"
+ },
+ {
+  "id": "bg_haushalt_ch05",
+  "role": "bg",
+  "kind": "9router",
+  "scenes": [
+   "ch05_s01",
+   "ch05_s34"
+  ],
+  "note": "khai ở images.yaml (ch05)"
+ },
+ {
+  "id": "subj_vorschlag_mappe",
+  "role": "subject",
+  "kind": "9router",
+  "scenes": [
+   "ch05_s01",
+   "ch05_s34"
+  ],
+  "note": "khai ở images.yaml (ch05), vật chung chung"
+ },
+ {
+  "id": "subj_kongress_hammer",
+  "role": "subject",
+  "kind": "9router",
+  "scenes": [
+   "ch05_s01"
+  ],
+  "note": "khai ở images.yaml (ch05), vật chung chung"
+ },
+ {
+  "id": "bg_budget_entwurf_ch05",
+  "role": "bg",
+  "kind": "9router",
+  "scenes": [
+   "ch05_s15"
+  ],
+  "note": "khai ở images.yaml (ch05)"
+ },
+ {
+  "id": "subj_entwurf_blatt",
+  "role": "subject",
+  "kind": "9router",
+  "scenes": [
+   "ch05_s15"
+  ],
+  "note": "khai ở images.yaml (ch05), trang trống không chữ"
+ },
+ {
+  "id": "subj_roman_observatorium",
+  "role": "subject",
+  "kind": "real_cutout",
+  "from": "F55",
+  "scenes": [
+   "ch05_s27"
+  ],
+  "note": "khai ở images.yaml (ch05); không dùng F63 vì F63 vừa hiện ở ch05_s26 ngay trước"
+ },
+ {
+  "id": "subj_teleskop_body",
+  "role": "subject",
+  "kind": "real_cutout",
+  "from": "F24",
+  "scenes": [
+   "ch05_s34",
+   "ch05_s27"
+  ],
+  "note": "đã khai ở images.yaml (ch01), dùng lại"
+ },
+ {
+  "id": "bg_rochester_reinraum",
+  "role": "bg",
+  "kind": "9router",
+  "scenes": [
+   "ch05_s27"
+  ],
+  "note": "đã khai ở images.yaml (ch01), dùng lại có chủ ý: callback kho Rochester"
+ },
+ {
+  "id": "bg_earth_orbit_dark",
+  "role": "bg",
+  "kind": "9router",
+  "prompt": "Dark deep space orbital view above Earth's curved night-side horizon with a thin cool blue atmospheric glow along the lower third, subtle realistic starfield, documentary aerospace diorama background, no text, no labels, 16:9",
+  "scenes": [
+   "ch06_s15"
+  ]
+ },
+ {
+  "id": "subj_fh_oberstufe",
+  "role": "subject",
+  "kind": "9router",
+  "prompt": "siehe images.yaml (refs F49, F44)",
+  "scenes": [
+   "ch06_s15"
+  ]
+ },
+ {
+  "id": "subj_roman_observatorium",
+  "role": "subject",
+  "kind": "real_cutout",
+  "prompt": "bereits in images.yaml (ch05, F55 freigestellt), wiederverwendet",
+  "scenes": [
+   "ch06_s15",
+   "ch06_s21",
+   "ch06_s22"
+  ]
+ },
+ {
+  "id": "bg_deep_space_l2",
+  "role": "bg",
+  "kind": "9router",
+  "prompt": "siehe images.yaml",
+  "scenes": [
+   "ch06_s21",
+   "ch06_s22"
+  ]
+ },
+ {
+  "id": "subj_erde",
+  "role": "subject",
+  "kind": "9router",
+  "prompt": "siehe images.yaml",
+  "scenes": [
+   "ch06_s21",
+   "ch06_s22"
+  ]
+ },
+ {
+  "id": "subj_mond",
+  "role": "subject",
+  "kind": "9router",
+  "prompt": "siehe images.yaml",
+  "scenes": [
+   "ch06_s21",
+   "ch06_s22"
+  ]
+ },
+ {
+  "id": "bg_ch07_esa_space",
+  "role": "bg",
+  "kind": "9router",
+  "scenes": [
+   "ch07_s21"
+  ]
+ },
+ {
+  "id": "subj_roman_bus_unten",
+  "role": "subject",
+  "kind": "real_cutout",
+  "src": "F54",
+  "scenes": [
+   "ch07_s21"
+  ]
+ },
+ {
+  "id": "subj_detektor_chip",
+  "role": "subject",
+  "kind": "9router",
+  "scenes": [
+   "ch07_s21"
+  ]
+ },
+ {
+  "id": "bg_ch07_aus_map",
+  "role": "bg",
+  "kind": "9router",
+  "scenes": [
+   "ch07_s22"
+  ]
+ },
+ {
+  "id": "subj_australien_relief",
+  "role": "subject",
+  "kind": "9router",
+  "scenes": [
+   "ch07_s22"
+  ]
+ },
+ {
+  "id": "bg_ch07_carina_sky",
+  "role": "bg",
+  "kind": "9router",
+  "scenes": [
+   "ch07_s23"
+  ]
+ },
+ {
+  "id": "subj_beta_carinae_stern",
+  "role": "subject",
+  "kind": "9router",
+  "scenes": [
+   "ch07_s23"
+  ]
+ },
+ {
+  "id": "bg_rochester_lager",
+  "role": "bg",
+  "kind": "9router",
+  "prompt": "Dimly lit aerospace cleanroom storage warehouse interior, tall industrial steel trusses, muted cool grey and deep blue ambient lighting, empty assembly bay floor, realistic documentary diorama background, no text, no people, 16:9",
+  "scenes": [
+   "ch09_s09",
+   "ch09_s10"
+  ]
+ },
+ {
+  "id": "subj_teleskop_body",
+  "role": "subject",
+  "kind": "real_cutout",
+  "from": "F24 @184.9 (đã khai ở ch01 images.yaml, dùng lại)",
+  "scenes": [
+   "ch09_s01",
+   "ch09_s02",
+   "ch09_s04"
+  ]
+ },
+ {
+  "id": "bg_rochester_reinraum",
+  "role": "bg",
+  "kind": "9router",
+  "from": "đã khai ở ch01, dùng lại cho callback ch09_1",
+  "scenes": [
+   "ch09_s01"
+  ]
+ },
+ {
+  "id": "subj_erde",
+  "role": "subject",
+  "kind": "9router",
+  "from": "đã khai ở ch06, dùng lại",
+  "scenes": [
+   "ch09_s04"
+  ]
+ },
+ {
+  "id": "subj_teleskop_verhuellt",
+  "role": "subject",
+  "kind": "9router",
+  "scenes": [
+   "ch09_s09",
+   "ch09_s10"
+  ]
+ },
+ {
+  "id": "subj_teile_kisten",
+  "role": "subject",
+  "kind": "9router",
+  "scenes": [
+   "ch09_s09"
+  ]
+ },
+ {
+  "id": "bg_mars_orbit",
+  "role": "bg",
+  "kind": "9router",
+  "prompt": "Curved rusty red Mars horizon seen from low orbital altitude against pitch-black starry space, subtle dusty atmospheric limb glow, cinematic technical diorama background, clearly stylized not a real HiRISE photo, no text, 16:9",
+  "scenes": [
+   "ch09_s02",
+   "ch09_s04"
+  ]
+ }
+]

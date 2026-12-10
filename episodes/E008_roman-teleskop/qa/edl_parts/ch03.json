@@ -1,0 +1,357 @@
+{
+ "chapter": "ch03",
+ "chapter_bar": {
+  "left": "Hubble · 1990",
+  "right": "Roman · 2026"
+ },
+ "notes": [
+  "ch03_4 theo bảng phủ lượt 2 (ảnh thật F106 + chú thích kỹ thuật), không dựng sa bàn như y_do. F106 là khung cắt 16:9, chưa có nguồn nào ghi cỡ khung này theo độ: hai khung 4 góc chỉ đúng tỉ lệ VỚI NHAU (Roman 960×480 px, Hubble 67×67 px), không phải thang đo của ảnh. Người soi cần xác nhận cách hiểu này; không đạt thì chuyển sang sa bàn.",
+  "Không vẽ đĩa Trăng tròn: khung 4 góc chỉ vẽ được hình chữ nhật, nên ý Vollmond chỉ ghi ở dòng phụ của nhãn ROMAN.",
+  "Chừa F101, F102, F110 cho ch08 (y_do ch08 dùng, mỗi ảnh 1 lần cả tập): ch03 dùng F105, F106, F108 và cảnh F01.",
+  "Đổi so với bảng phủ để không trùng đoạn chương khác đã dùng: F16 30.6, F24 51.4, F25 93.2, F29 17.9.",
+  "Không dùng dấu FALSCH."
+ ],
+ "scenes": [
+  {
+   "id": "ch03_s01",
+   "ch": "ch03",
+   "at": "ch03_1",
+   "kind": "still",
+   "src": "F74",
+   "motion": "auto",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "year": 1990,
+   "why": "Hubble thật trước khi thả (STS-31), mở câu hỏi cặp song sinh; ≥ 3,5 s cho tên chương."
+  },
+  {
+   "id": "ch03_s02",
+   "ch": "ch03",
+   "at": "ch03_1:Meter-0.8",
+   "kind": "clip",
+   "src": "F16",
+   "in": 64.1,
+   "year": 2026,
+   "infocard": {
+    "type": "craft",
+    "text": "Roman · Hauptspiegel 2,4 m",
+    "at": 0.2
+   },
+   "why": "Toàn thân Roman trong phòng sạch, đối cảnh với Hubble đúng câu gương 2,4 m (F18)."
+  },
+  {
+   "id": "ch03_s03",
+   "ch": "ch03",
+   "at": "ch03_2",
+   "kind": "still",
+   "src": "F69",
+   "motion": "auto",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "year": 1990,
+   "why": "Hubble rời khoang tàu con thoi khi lời so Roman với Hubble."
+  },
+  {
+   "id": "ch03_s04",
+   "ch": "ch03",
+   "at": "ch03_2:Das",
+   "kind": "clip",
+   "src": "F29",
+   "in": 87.8,
+   "year": 2019,
+   "why": "Mô hình Roman cho câu bác huyền thoại: Roman không nét hơn, không xa hơn."
+  },
+  {
+   "id": "ch03_s05",
+   "ch": "ch03",
+   "at": "ch03_3",
+   "kind": "clip",
+   "src": "F01",
+   "in": 534.8,
+   "year": 2026,
+   "why": "Ảnh hồng ngoại Carina của Roman cho câu ánh sáng ngoài vùng đỏ."
+  },
+  {
+   "id": "ch03_s06",
+   "ch": "ch03",
+   "at": "ch03_3:In",
+   "kind": "still",
+   "src": "F105",
+   "motion": "auto",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "year": 2026,
+   "why": "Ảnh thiên hà thật của Roman cho câu độ phân giải tương đương Hubble."
+  },
+  {
+   "id": "ch03_s07",
+   "ch": "ch03",
+   "at": "ch03_3:Julie-3.4",
+   "kind": "clip",
+   "src": "F01",
+   "in": 1838.4,
+   "year": 2026,
+   "why": "Trường thiên hà của Roman, nối ý độ phân giải trước khi giới thiệu McEnery."
+  },
+  {
+   "id": "ch03_s08",
+   "ch": "ch03",
+   "at": "ch03_3:erklärt-2.4",
+   "kind": "clip",
+   "src": "F06a",
+   "in": 0.0,
+   "speaker_shot": true,
+   "year": 2026,
+   "infocard": {
+    "type": "person",
+    "text": "Julie McEnery · Chefwissenschaftlerin Roman",
+    "at": 0.3
+   },
+   "why": "McEnery, một cú máy liền chạy thẳng vào tiếng gốc o05."
+  },
+  {
+   "id": "ch03_s09",
+   "ch": "ch03",
+   "at": "o05",
+   "kind": "clip",
+   "src": "F06a",
+   "in": 5.15,
+   "speaker_shot": true,
+   "year": 2026,
+   "why": "Tiếng gốc o05: McEnery nói về trường nhìn."
+  },
+  {
+   "id": "ch03_s10",
+   "ch": "ch03",
+   "at": "ch03_4",
+   "kind": "clip",
+   "src": "F01",
+   "in": 1830.3,
+   "year": 2026,
+   "why": "Trường thiên hà rộng của Roman: không phải nét hơn mà là diện tích lớn hơn."
+  },
+  {
+   "id": "ch03_s11",
+   "ch": "ch03",
+   "at": "ch03_4:erfasst-0.4",
+   "kind": "still",
+   "src": "F106",
+   "motion": "auto",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "year": 2026,
+   "brackets": [
+    {
+     "x": 480,
+     "y": 300,
+     "w": 960,
+     "h": 480
+    },
+    {
+     "x": 620,
+     "y": 620,
+     "w": 67,
+     "h": 67
+    }
+   ],
+   "callouts": [
+    {
+     "ax": 1200,
+     "ay": 300,
+     "ex": 1260,
+     "ey": 240,
+     "lx": 1340,
+     "text": "ROMAN · 0,8° × 0,4°",
+     "sub": "mehr als der Vollmond"
+    },
+    {
+     "ax": 687,
+     "ay": 620,
+     "ex": 757,
+     "ey": 550,
+     "lx": 840,
+     "text": "HUBBLE",
+     "sub": "0,056° × 0,056°"
+    }
+   ],
+   "why": "Ảnh đầu tiên thật của Roman, hai khung so cỡ trường nhìn Roman và Hubble theo F21."
+  },
+  {
+   "id": "ch03_s12",
+   "ch": "ch03",
+   "at": "ch03_5",
+   "kind": "clip",
+   "src": "F01",
+   "in": 1783.23,
+   "year": 2026,
+   "why": "Bay qua cụm thiên hà: câu hỏi không trả lời được bằng một vật thể."
+  },
+  {
+   "id": "ch03_s13",
+   "ch": "ch03",
+   "at": "ch03_5:Man",
+   "kind": "clip",
+   "src": "F01",
+   "in": 1869.6,
+   "year": 2026,
+   "why": "Trường dày đặc thiên hà đúng ý hàng triệu thiên hà và sao."
+  },
+  {
+   "id": "ch03_s14",
+   "ch": "ch03",
+   "at": "ch03_5:Mit",
+   "kind": "clip",
+   "src": "F01",
+   "in": 1798.9,
+   "year": 2026,
+   "why": "Cận hai thiên hà, khung hẹp tương phản với trường rộng khi nói bildfeld nhỏ."
+  },
+  {
+   "id": "ch03_s15",
+   "ch": "ch03",
+   "at": "ch03_6",
+   "kind": "still",
+   "src": "F108",
+   "motion": "auto",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "year": 2026,
+   "why": "Cận một mảng Carina, như nhìn qua lỗ khóa."
+  },
+  {
+   "id": "ch03_s16",
+   "ch": "ch03",
+   "at": "ch03_6:Roman",
+   "kind": "clip",
+   "src": "F01",
+   "in": 572.8,
+   "year": 2026,
+   "why": "Toàn cảnh Carina: cả căn phòng qua cửa sổ."
+  },
+  {
+   "id": "ch03_s17",
+   "ch": "ch03",
+   "at": "ch03_7",
+   "kind": "clip",
+   "src": "F25",
+   "in": 55.35,
+   "year": 2024,
+   "why": "Wide Field Instrument được cẩu trong phòng sạch, đúng chữ die Kamera."
+  },
+  {
+   "id": "ch03_s18",
+   "ch": "ch03",
+   "at": "ch03_7:die#2-0.2",
+   "kind": "clip",
+   "src": "F01",
+   "in": 45.8,
+   "year": 2026,
+   "why": "Tay lắp ô máy dò thật."
+  },
+  {
+   "id": "ch03_s19",
+   "ch": "ch03",
+   "at": "ch03_7:setzt",
+   "kind": "clip",
+   "src": "F24",
+   "in": 55.6,
+   "year": 2024,
+   "why": "Chính diện mảng 18 máy dò đúng chữ 18 Detektoren; phải cắt trước giây 58 vì sau đó là thẻ chữ PARTNERS."
+  },
+  {
+   "id": "ch03_s20",
+   "ch": "ch03",
+   "at": "ch03_7:Teledyne",
+   "kind": "clip",
+   "src": "F29",
+   "in": 67.5,
+   "year": 2019,
+   "infocard": {
+    "type": "craft",
+    "text": "Wide Field Instrument · 18 Detektoren",
+    "at": 0.2
+   },
+   "why": "Đồ họa NASA lưới 18 máy dò và điểm ảnh cho câu 300 megapixel (F23)."
+  },
+  {
+   "id": "ch03_s21",
+   "ch": "ch03",
+   "at": "ch03_8",
+   "kind": "still",
+   "src": "F64",
+   "motion": "auto",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "year": 1979,
+   "why": "Gương chính Hubble khi chế tạo, đúng câu 828 kg."
+  },
+  {
+   "id": "ch03_s22",
+   "ch": "ch03",
+   "at": "ch03_8:Der#2+1.7",
+   "kind": "clip",
+   "src": "F23",
+   "in": 44.55,
+   "year": 2024,
+   "infocard": {
+    "type": "craft",
+    "text": "Roman · Hauptspiegel 186 kg statt 828 kg",
+    "at": 0.2
+   },
+   "why": "Cụm gương chính Roman được treo lắp trong phòng sạch, đúng gương đang so khối lượng."
+  },
+  {
+   "id": "ch03_s23",
+   "ch": "ch03",
+   "at": "ch03_9",
+   "kind": "clip",
+   "src": "F01",
+   "in": 40.6,
+   "year": 2026,
+   "why": "Mô hình kính chụp bầu trời cho câu về một kính quét vùng trời rộng."
+  },
+  {
+   "id": "ch03_s24",
+   "ch": "ch03",
+   "at": "ch03_9:ist",
+   "kind": "clip",
+   "src": "F30",
+   "in": 0.0,
+   "year": 2019,
+   "why": "Phần cứng và biển WFIRST thật tại Goddard 2019, đúng lúc lời đọc tên WFIRST."
+  },
+  {
+   "id": "ch03_s25",
+   "ch": "ch03",
+   "at": "ch03_9:Nur",
+   "kind": "clip",
+   "src": "F01",
+   "in": 35.4,
+   "year": 2026,
+   "why": "Mô hình kính xoay khi lời nói kính sẽ đổi tên."
+  },
+  {
+   "id": "ch03_s26",
+   "ch": "ch03",
+   "at": "ch03_9:Teleskop#2+0.9",
+   "kind": "clip",
+   "src": "F16",
+   "in": 69.2,
+   "year": 2026,
+   "why": "Roman hoàn chỉnh ở Goddard, dẫn vào chương Nancy Roman; tránh hình phụ nữ khác gây nhầm là bà."
+  }
+ ],
+ "assets_can_tao": []
+}

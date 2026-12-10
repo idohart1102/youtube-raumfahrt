@@ -1,0 +1,119 @@
+[
+ {
+  "n": 1,
+  "term": "Nancy-Grace-Roman-Weltraumteleskops",
+  "sentence": "Es ist eines der ersten Bilder des Nancy-Grace-Roman-Weltraumteleskops.",
+  "sent_to_tts": "Es ist eines der ersten Bilder des Nancy-Grace-Rohmen-Weltraumteleskops.",
+  "lexicon": "Nancy-Grace-Rohmen-Weltraumteleskops",
+  "start": 0.0,
+  "end": 4.9
+ },
+ {
+  "n": 2,
+  "term": "Nancy-Grace-Roman-Weltraumteleskops (chữ gốc)",
+  "sentence": "Es ist eines der ersten Bilder des Nancy-Grace-Roman-Weltraumteleskops.",
+  "sent_to_tts": "Es ist eines der ersten Bilder des Nancy-Grace-Roman-Weltraumteleskops.",
+  "lexicon": null,
+  "start": 6.1,
+  "end": 11.2
+ },
+ {
+  "n": 3,
+  "term": "WFIRST",
+  "sentence": "Sie plant damals ein Teleskop namens WFIRST.",
+  "sent_to_tts": "Sie plant damals ein Teleskop namens Weh-Först.",
+  "lexicon": "Weh-Först",
+  "start": 12.4,
+  "end": 16.0
+ },
+ {
+  "n": 4,
+  "term": "WFIRST (chữ gốc)",
+  "sentence": "Sie plant damals ein Teleskop namens WFIRST.",
+  "sent_to_tts": "Sie plant damals ein Teleskop namens WFIRST.",
+  "lexicon": null,
+  "start": 17.2,
+  "end": 20.9
+ },
+ {
+  "n": 5,
+  "term": "Julie McEnery",
+  "sentence": "Julie McEnery ist leitende Wissenschaftlerin des Projekts.",
+  "sent_to_tts": "Dschuli McEnery ist leitende Wissenschaftlerin des Projekts.",
+  "lexicon": "Dschuli McEnery",
+  "start": 22.1,
+  "end": 26.2
+ },
+ {
+  "n": 6,
+  "term": "Julie McEnery (chữ gốc)",
+  "sentence": "Julie McEnery ist leitende Wissenschaftlerin des Projekts.",
+  "sent_to_tts": "Julie McEnery ist leitende Wissenschaftlerin des Projekts.",
+  "lexicon": null,
+  "start": 27.4,
+  "end": 31.7
+ },
+ {
+  "n": 7,
+  "term": "PAM",
+  "sentence": "Sie heißen Precision Alignment Mechanisms, kurz PAM.",
+  "sent_to_tts": "Sie heißen Precision Alignment Mechanisms, kurz Pe-A-Em.",
+  "lexicon": "Pe-A-Em",
+  "start": 32.9,
+  "end": 38.0
+ },
+ {
+  "n": 8,
+  "term": "PAM (chữ gốc)",
+  "sentence": "Sie heißen Precision Alignment Mechanisms, kurz PAM.",
+  "sent_to_tts": "Sie heißen Precision Alignment Mechanisms, kurz PAM.",
+  "lexicon": null,
+  "start": 39.2,
+  "end": 44.0
+ },
+ {
+  "n": 9,
+  "term": "New Norcia",
+  "sentence": "Und eine Antenne der ESA in New Norcia, Australien, hilft beim Empfang der Daten.",
+  "sent_to_tts": "Und eine Antenne der E-S-A in Nju Norscha, Australien, hilft beim Empfang der Daten.",
+  "lexicon": "Nju Norscha",
+  "start": 45.2,
+  "end": 50.6
+ },
+ {
+  "n": 10,
+  "term": "New Norcia (chữ gốc)",
+  "sentence": "Und eine Antenne der ESA in New Norcia, Australien, hilft beim Empfang der Daten.",
+  "sent_to_tts": "Und eine Antenne der E-S-A in New Norcia, Australien, hilft beim Empfang der Daten.",
+  "lexicon": null,
+  "start": 51.8,
+  "end": 60.3
+ },
+ {
+  "n": 11,
+  "term": "Beta Carinae",
+  "sentence": "Für den ersten Test wählt das Team einen hellen Stern: Beta Carinae.",
+  "sent_to_tts": "Für den ersten Test wählt das Team einen hellen Stern: Beta Karinä.",
+  "lexicon": "Beta Karinä",
+  "start": 61.5,
+  "end": 66.5
+ },
+ {
+  "n": 12,
+  "term": "Beta Carinae (chữ gốc)",
+  "sentence": "Für den ersten Test wählt das Team einen hellen Stern: Beta Carinae.",
+  "sent_to_tts": "Für den ersten Test wählt das Team einen hellen Stern: Beta Carinae.",
+  "lexicon": null,
+  "start": 67.7,
+  "end": 73.3
+ },
+ {
+  "n": 13,
+  "term": "Abell 3128",
+  "sentence": "Dazu der Orionnebel, der Galaxienhaufen Abell 3128 und Fornax A, ein Paar aus zwei Galaxien.",
+  "sent_to_tts": "Dazu der Orionnebel, der Galaxienhaufen Abell einunddreißig achtundzwanzig und Fornax A, ein Paar aus zwei Galaxien.",
+  "lexicon": "Abell einunddreißig achtundzwanzig",
+  "start": 74.5,
+  "end": 84.8
+ }
+]

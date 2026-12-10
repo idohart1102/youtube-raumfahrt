@@ -1,0 +1,20 @@
+subj_f120_lift.png:
+  nguon: F120 NASA/Chris Gunn, tách nền Vision
+subj-f120-rot.png:
+  nguon: F120 xoay, làm mềm mép
+earth.png:
+  nguon: NASA AS17-148-22727, tách nền
+src-earth/as17-148-22727.jpg:
+  nguon: images.nasa.gov AS17-148-22727 PD
+bg-pa1.png:
+  nguon: F103
+overlay-pa1.png:
+  nguon: AS17-148-22727 + mũi tên code
+overlay-pa2.png:
+  nguon: khung, mũi tên code
+bg-pa2.png:
+  nguon: F103 + khung, mũi tên code
+PA1-warum-spione.jpg:
+  nguon: ghép bg-pa1 + F122 + F120
+PA2-spiegel-roman.jpg:
+  nguon: ghép bg-pa2 + F122 + F120

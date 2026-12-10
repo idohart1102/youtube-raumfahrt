@@ -1,0 +1,382 @@
+{
+ "music": [
+  {
+   "from": "ch00_1",
+   "to": "ch01_1",
+   "file": "mystery/space-ambient-event-horizon.mp3",
+   "db": -21
+  },
+  {
+   "from": "ch01_1",
+   "to": "ch02_1",
+   "file": "neutral/bed-laniakea.mp3",
+   "db": -22
+  },
+  {
+   "from": "ch02_1",
+   "to": "ch03_1",
+   "file": "tension/slow-pulse-false-vacuum-decay.mp3",
+   "db": -22
+  },
+  {
+   "from": "ch03_1",
+   "to": "ch04_1",
+   "file": "mystery/space-ambient-aether.mp3",
+   "db": -22
+  },
+  {
+   "from": "ch04_1",
+   "to": "ch05_1",
+   "file": "calm/reflective-natural-light.mp3",
+   "db": -21
+  },
+  {
+   "from": "ch05_1",
+   "to": "ch06_1",
+   "file": "tension/dark-pulse-the-empty-moons-of-jupiter.mp3",
+   "db": -22
+  },
+  {
+   "from": "ch06_1",
+   "to": "ch07_1",
+   "file": "tension/cinematic-in-battery.mp3",
+   "db": -22
+  },
+  {
+   "from": "ch07_1",
+   "to": "ch08_1",
+   "file": "calm/reflective-pulsar.mp3",
+   "db": -22
+  },
+  {
+   "from": "ch08_1",
+   "to": "ch09_1",
+   "file": "hopeful/restrained-beyond.mp3",
+   "db": -21
+  },
+  {
+   "from": "ch09_1",
+   "to": "end",
+   "file": "mystery/space-ambient-event-horizon.mp3",
+   "db": -22
+  }
+ ],
+ "sfx": [
+  {
+   "at": 6.57,
+   "name": "subhit",
+   "vol": 0.3
+  },
+  {
+   "at": 44.07,
+   "name": "clunk",
+   "vol": 0.2
+  },
+  {
+   "at": 70.73,
+   "name": "whoosh",
+   "vol": 0.18
+  },
+  {
+   "at": 102.83,
+   "name": "clunk",
+   "vol": 0.25
+  },
+  {
+   "at": 130.2,
+   "name": "clunk",
+   "vol": 0.25
+  },
+  {
+   "at": 157.7,
+   "name": "clunk",
+   "vol": 0.25
+  },
+  {
+   "at": 179.87,
+   "name": "clunk",
+   "vol": 0.2
+  },
+  {
+   "at": 190.17,
+   "name": "clunk",
+   "vol": 0.2
+  },
+  {
+   "at": 211.63,
+   "name": "whoosh",
+   "vol": 0.18
+  },
+  {
+   "at": 247.57,
+   "name": "clunk",
+   "vol": 0.2
+  },
+  {
+   "at": 267.1,
+   "name": "subhit",
+   "vol": 0.35
+  },
+  {
+   "at": 298.0,
+   "name": "whoosh",
+   "vol": 0.15
+  },
+  {
+   "at": 318.23,
+   "name": "clunk",
+   "vol": 0.25
+  },
+  {
+   "at": 330.53,
+   "name": "clunk",
+   "vol": 0.25
+  },
+  {
+   "at": 350.93,
+   "name": "whoosh",
+   "vol": 0.18
+  },
+  {
+   "at": 367.73,
+   "name": "clunk",
+   "vol": 0.25
+  },
+  {
+   "at": 401.67,
+   "name": "whoosh",
+   "vol": 0.18
+  },
+  {
+   "at": 423.0,
+   "name": "whoosh",
+   "vol": 0.15
+  },
+  {
+   "at": 432.23,
+   "name": "subhit",
+   "vol": 0.35
+  },
+  {
+   "at": 453.37,
+   "name": "whoosh",
+   "vol": 0.15
+  },
+  {
+   "at": 469.33,
+   "name": "whoosh",
+   "vol": 0.18
+  },
+  {
+   "at": 492.33,
+   "name": "clunk",
+   "vol": 0.2
+  },
+  {
+   "at": 519.9,
+   "name": "whoosh",
+   "vol": 0.15
+  },
+  {
+   "at": 536.47,
+   "name": "whoosh",
+   "vol": 0.18
+  },
+  {
+   "at": 549.77,
+   "name": "whoosh",
+   "vol": 0.18
+  },
+  {
+   "at": 572.33,
+   "name": "subhit",
+   "vol": 0.35
+  },
+  {
+   "at": 592.17,
+   "name": "whoosh",
+   "vol": 0.18
+  },
+  {
+   "at": 602.67,
+   "name": "whoosh",
+   "vol": 0.15
+  },
+  {
+   "at": 618.07,
+   "name": "subhit",
+   "vol": 0.3
+  },
+  {
+   "at": 635.3,
+   "name": "clunk",
+   "vol": 0.25
+  },
+  {
+   "at": 653.93,
+   "name": "whoosh",
+   "vol": 0.15
+  },
+  {
+   "at": 663.9,
+   "name": "clunk",
+   "vol": 0.25
+  },
+  {
+   "at": 686.83,
+   "name": "subhit",
+   "vol": 0.35
+  },
+  {
+   "at": 696.63,
+   "name": "clunk",
+   "vol": 0.25
+  },
+  {
+   "at": 753.3,
+   "name": "clunk",
+   "vol": 0.25
+  },
+  {
+   "at": 806.5,
+   "name": "clunk",
+   "vol": 0.25
+  },
+  {
+   "at": 846.9,
+   "name": "subhit",
+   "vol": 0.35
+  },
+  {
+   "at": 860.97,
+   "name": "whoosh",
+   "vol": 0.15
+  },
+  {
+   "at": 914.6,
+   "name": "clunk",
+   "vol": 0.25
+  },
+  {
+   "at": 925.7,
+   "name": "whoosh",
+   "vol": 0.15
+  },
+  {
+   "at": 938.63,
+   "name": "whoosh",
+   "vol": 0.15
+  },
+  {
+   "at": 948.4,
+   "name": "clunk",
+   "vol": 0.25
+  },
+  {
+   "at": 961.57,
+   "name": "clunk",
+   "vol": 0.25
+  },
+  {
+   "at": 987.9,
+   "name": "subhit",
+   "vol": 0.35
+  },
+  {
+   "at": 1018.93,
+   "name": "whoosh",
+   "vol": 0.18
+  },
+  {
+   "at": 1049.8,
+   "name": "whoosh",
+   "vol": 0.15
+  },
+  {
+   "at": 1077.93,
+   "name": "whoosh",
+   "vol": 0.18
+  },
+  {
+   "at": 1089.23,
+   "name": "whoosh",
+   "vol": 0.18
+  },
+  {
+   "at": 1113.4,
+   "name": "clunk",
+   "vol": 0.25
+  },
+  {
+   "at": 1124.83,
+   "name": "clunk",
+   "vol": 0.25
+  },
+  {
+   "at": 1150.03,
+   "name": "subhit",
+   "vol": 0.35
+  },
+  {
+   "at": 1162.6,
+   "name": "whoosh",
+   "vol": 0.18
+  },
+  {
+   "at": 1180.43,
+   "name": "whoosh",
+   "vol": 0.18
+  },
+  {
+   "at": 1192.77,
+   "name": "whoosh",
+   "vol": 0.15
+  },
+  {
+   "at": 1226.4,
+   "name": "whoosh",
+   "vol": 0.15
+  },
+  {
+   "at": 1246.57,
+   "name": "whoosh",
+   "vol": 0.18
+  },
+  {
+   "at": 1267.0,
+   "name": "subhit",
+   "vol": 0.35
+  },
+  {
+   "at": 1290.9,
+   "name": "clunk",
+   "vol": 0.25
+  },
+  {
+   "at": 1318.53,
+   "name": "clunk",
+   "vol": 0.25
+  },
+  {
+   "at": 1335.93,
+   "name": "clunk",
+   "vol": 0.25
+  },
+  {
+   "at": 1358.53,
+   "name": "whoosh",
+   "vol": 0.15
+  },
+  {
+   "at": 1369.5,
+   "name": "whoosh",
+   "vol": 0.15
+  },
+  {
+   "at": 1379.83,
+   "name": "whoosh",
+   "vol": 0.15
+  }
+ ],
+ "bed": []
+}

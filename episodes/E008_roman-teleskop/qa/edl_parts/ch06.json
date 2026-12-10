@@ -1,0 +1,715 @@
+{
+ "chapter": "ch06",
+ "chapter_bar": {
+  "left": "30.08.2026 · 7:26",
+  "right": "+31 min"
+ },
+ "notes": [
+  "ch06_1 aufgeteilt (4,0 s + 4,5 s), damit Kapiteltitel und Hero-Karte Cấp 1 sich nicht überlappen.",
+  "ch06_2 zeigt komplette Vorbereitung in Florida: Endprüfung F10, Solarzellenreinigung F56, Montage/Gedenktafel F22, Nutzlastverkleidung F09, Nachttransport zur Rampe F07.",
+  "o08 liegt ungeschnitten auf F04 42.2-54.6 s (Rauch, Zündung bei ~52,7 s, Abheben bei 53,5-54,6 s); F03 und F02 mit +0-Einblendung gemieden.",
+  "ch06_7 nutzt echte Start- und Feierfotos vom 30.08./01.09.2026 (F47 Start, F45 Kontrollraumteam, F46 Jared Isaacman im Roman-Kontrollzentrum, F52 Sonnentransit); keine Personen-Infocard auf F45.",
+  "ch06_9 in zwei aufeinanderfolgende Illus-Szenen (11,5 s + 14,8 s = 26,3 s ≤ 30 s) geteilt, jeweils ≤ 20 s."
+ ],
+ "scenes": [
+  {
+   "id": "ch06_s01",
+   "ch": "ch06",
+   "at": "ch06_1",
+   "kind": "clip",
+   "src": "F04",
+   "in": 30.2,
+   "year": 2026,
+   "why": "Drohnentotale der Startrampe 39A am Morgen des 30. August 2026, sauber für Kapiteltitel (≥ 3,5 s)"
+  },
+  {
+   "id": "ch06_s02",
+   "ch": "ch06",
+   "at": "ch06_1+4.0",
+   "kind": "clip",
+   "src": "F04",
+   "in": 119.0,
+   "year": 2026,
+   "hero": {
+    "kicker": "30.08.2026 · 7:26 UHR · LC-39A",
+    "head": "FALCON HEAVY",
+    "sub": "13:26 Uhr MESZ",
+    "at": 0.3,
+    "pos": "bl"
+   },
+   "why": "Gegenlichtaufnahme der Rakete im Sonnenaufgang auf Rampe 39A mit Cấp-1-Mốc-Karte"
+  },
+  {
+   "id": "ch06_s03",
+   "ch": "ch06",
+   "at": "ch06_2",
+   "kind": "clip",
+   "src": "F10",
+   "in": 7.0,
+   "year": 2026,
+   "why": "Roman-Teleskop im Reinraum am Kennedy Space Center (PHSF, Florida) bei den letzten Prüfungen"
+  },
+  {
+   "id": "ch06_s04",
+   "ch": "ch06",
+   "at": "ch06_2:Die",
+   "kind": "still",
+   "src": "F56",
+   "motion": "auto",
+   "anchor": {
+    "x": 0.45,
+    "y": 0.55
+   },
+   "year": 2026,
+   "why": "Techniker reinigen die Solarzellen von Roman im PHSF-Reinraum (Juli 2026)"
+  },
+  {
+   "id": "ch06_s05",
+   "ch": "ch06",
+   "at": "ch06_2:eine",
+   "kind": "clip",
+   "src": "F22",
+   "in": 357.5,
+   "year": 2026,
+   "why": "Techniker im Reinraum befestigt Bauteil mit Drehmomentschlüssel am Roman-Strukturpanel"
+  },
+  {
+   "id": "ch06_s06",
+   "ch": "ch06",
+   "at": "ch06_2:Dann",
+   "kind": "clip",
+   "src": "F09",
+   "in": 7.0,
+   "year": 2026,
+   "why": "Hälften der Nutzlastverkleidung umschließen das Roman-Teleskop im Reinraum"
+  },
+  {
+   "id": "ch06_s07",
+   "ch": "ch06",
+   "at": "ch06_2:und",
+   "kind": "clip",
+   "src": "F07",
+   "in": 72.0,
+   "year": 2026,
+   "why": "Nächtlicher Transport der weißen Roman-Nutzlastverkleidung zur Startrampe 39A"
+  },
+  {
+   "id": "ch06_s08",
+   "ch": "ch06",
+   "at": "ch06_3",
+   "kind": "clip",
+   "src": "F04",
+   "in": 69.6,
+   "year": 2026,
+   "why": "Totale der Falcon Heavy mit drei Erststufen nebeneinander auf Startrampe 39A"
+  },
+  {
+   "id": "ch06_s09",
+   "ch": "ch06",
+   "at": "ch06_3:An",
+   "kind": "clip",
+   "src": "F04",
+   "in": 97.6,
+   "year": 2026,
+   "why": "Nahaufnahme der weißen Nutzlastverkleidung mit NASA- und Roman-Logo an der Spitze"
+  },
+  {
+   "id": "ch06_s10",
+   "ch": "ch06",
+   "at": "ch06_3:Es",
+   "kind": "clip",
+   "src": "F04",
+   "in": 274.8,
+   "year": 2026,
+   "why": "Falcon Heavy auf der Rampe neben dem Wasserturm, Dampf am Fuß, zur Ortszeit 7:26 Uhr"
+  },
+  {
+   "id": "ch06_s11",
+   "ch": "ch06",
+   "at": "ch06_4",
+   "kind": "clip",
+   "src": "F04",
+   "in": 140.3,
+   "year": 2026,
+   "why": "Ferne Totale der Rampe mit Rakete und Türmen als Überleitung zum NASA-Countdown"
+  },
+  {
+   "id": "ch06_s12",
+   "ch": "ch06",
+   "at": "o08",
+   "kind": "clip",
+   "src": "F04",
+   "in": 42.2,
+   "year": 2026,
+   "why": "Ungeschnittene Countdown-Einstellung von T-10 über Dampfwolken und Zündung bis zum Abheben"
+  },
+  {
+   "id": "ch06_s13",
+   "ch": "ch06",
+   "at": "ch06_5",
+   "kind": "clip",
+   "src": "F04",
+   "in": 181.2,
+   "year": 2026,
+   "why": "Falcon Heavy hebt kraftvoll direkt neben dem Startturm in einer hellen Feuersäule ab"
+  },
+  {
+   "id": "ch06_s14",
+   "ch": "ch06",
+   "at": "ch06_5:Die#2",
+   "kind": "clip",
+   "src": "F04",
+   "in": 376.7,
+   "year": 2026,
+   "why": "Steigflug der Falcon Heavy hoch in die Wolken über dem Atlantik"
+  },
+  {
+   "id": "ch06_s15",
+   "ch": "ch06",
+   "at": "ch06_6",
+   "kind": "illus",
+   "year": 2026,
+   "illus_method": "b",
+   "illus_reason": "Keine Originalaufnahme der Nutzlasttrennung im Orbit (F49). Diorama: echtes Roman-Observatorium (F55 freigestellt) loest sich von der Oberstufe (9router mit Startfotos als Referenz) ueber dem Erdrand; Parallaxe treibt beide auseinander, inkl. 1,5-s-Pause.",
+   "illus": {
+    "method": "b",
+    "layers": [
+     {
+      "img": "bg_earth_orbit_dark",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "h": 1.185,
+      "depth": 0.2,
+      "pan": 18
+     },
+     {
+      "img": "subj_fh_oberstufe",
+      "role": "subject",
+      "x": 0.3034,
+      "y": 0.548,
+      "w": 0.4327,
+      "h": 0.5129,
+      "depth": 0.6,
+      "pan": -70
+     },
+     {
+      "img": "subj_roman_observatorium",
+      "role": "subject",
+      "x": 0.7,
+      "y": 0.36,
+      "w": 0.19,
+      "h": 0.338,
+      "depth": 0.9,
+      "pan": 90
+     }
+    ],
+    "items": [
+     {
+      "tag": "line",
+      "x1": 930,
+      "y1": 410,
+      "x2": 1240,
+      "y2": 520,
+      "color": "dim",
+      "width": 2,
+      "at": "ch06_6:trennt",
+      "dur": 1.0
+     }
+    ],
+    "callouts": [
+     {
+      "at": "ch06_6:trennt",
+      "ax": 880,
+      "ay": 430,
+      "ex": 800,
+      "ey": 350,
+      "lx": 760,
+      "text": "OBERSTUFE",
+      "sub": "Falcon Heavy"
+     }
+    ],
+    "brackets": [],
+    "camera": {
+     "from": {
+      "s": 1.0,
+      "x": 20,
+      "tilt": 6
+     },
+     "to": {
+      "s": 1.1,
+      "x": -30,
+      "y": -10,
+      "tilt": 2
+     }
+    }
+   },
+   "why": "Diorama der Trennung von Roman und Falcon-Heavy-Oberstufe 31 Minuten nach dem Start"
+  },
+  {
+   "id": "ch06_s16",
+   "ch": "ch06",
+   "at": "ch06_7",
+   "kind": "still",
+   "src": "F47",
+   "motion": "auto",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.45
+   },
+   "year": 2026,
+   "why": "Originalfoto des Roman-Starts am 30. August 2026 zum Satz, dass der Spiegel im All ist"
+  },
+  {
+   "id": "ch06_s17",
+   "ch": "ch06",
+   "at": "ch06_7:Julie",
+   "kind": "still",
+   "src": "F45",
+   "motion": "auto",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "year": 2026,
+   "why": "NASA-Startteam mit Headsets am Starttag 30.08.2026 (Kontext zum Zitat von Julie McEnery, ohne fremde Personen-Infocard)"
+  },
+  {
+   "id": "ch06_s18",
+   "ch": "ch06",
+   "at": "ch06_7:Jared",
+   "kind": "still",
+   "src": "F46",
+   "motion": "none",
+   "anchor": {
+    "x": 0.35,
+    "y": 0.45
+   },
+   "year": 2026,
+   "why": "NASA-Chef Jared Isaacman gratuliert dem Roman-Betriebsteam im Kontrollzentrum (01.09.2026)"
+  },
+  {
+   "id": "ch06_s19",
+   "ch": "ch06",
+   "at": "ch06_7:Ein",
+   "kind": "still",
+   "src": "F52",
+   "motion": "auto",
+   "anchor": {
+    "x": 0.4,
+    "y": 0.5
+   },
+   "year": 2026,
+   "why": "Symbolträchtige Startaufnahme der Falcon Heavy vor der aufgehenden Sonne am 30.08.2026"
+  },
+  {
+   "id": "ch06_s20",
+   "ch": "ch06",
+   "at": "ch06_8",
+   "kind": "still",
+   "src": "F48",
+   "motion": "auto",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.4
+   },
+   "year": 2026,
+   "why": "Ruhige Startaufnahme für den Abo-Hinweis, ohne Karten oder Grafiken"
+  },
+  {
+   "id": "ch06_s21",
+   "ch": "ch06",
+   "at": "ch06_9",
+   "kind": "illus",
+   "year": 2026,
+   "illus_method": "b",
+   "illus_reason": "Schematische Geometrie Sonne-Erde-L2 (F50, F72) massstabsnah: Erde-L2 rund 4x Mondbahn, L2 auf der sonnenabgewandten Achse; Transferbahn zeichnet sich, echtes Roman-Observatorium (F55 freigestellt) treibt per Parallaxe Richtung L2; Kamera faehrt von der Erde zurueck.",
+   "illus": {
+    "method": "b",
+    "layers": [
+     {
+      "img": "bg_deep_space_l2",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "h": 1.185,
+      "depth": 0.2,
+      "pan": 20
+     },
+     {
+      "img": "subj_erde",
+      "role": "subject",
+      "x": 0.3646,
+      "y": 0.4808,
+      "w": 0.1857,
+      "h": 0.2202,
+      "depth": 0.45,
+      "pan": 10
+     },
+     {
+      "img": "subj_mond",
+      "role": "subject",
+      "x": 0.4418,
+      "y": 0.3445,
+      "w": 0.0493,
+      "h": 0.0581,
+      "depth": 0.5,
+      "pan": 10
+     },
+     {
+      "img": "subj_roman_observatorium",
+      "role": "subject",
+      "x": 0.6,
+      "y": 0.31,
+      "w": 0.09,
+      "h": 0.16,
+      "depth": 0.9,
+      "pan": 140
+     }
+    ],
+    "items": [
+     {
+      "tag": "circle",
+      "x": 700,
+      "y": 520,
+      "r": 210,
+      "color": "dim",
+      "width": 1.5,
+      "at": "ch06_9",
+      "dur": 1.0
+     },
+     {
+      "tag": "path",
+      "d": "M775,470 C980,290 1300,320 1508,508",
+      "color": "ice",
+      "width": 3,
+      "at": "ch06_9",
+      "dur": 5.0
+     },
+     {
+      "tag": "circle",
+      "x": 1520,
+      "y": 520,
+      "r": 9,
+      "fill": "ice",
+      "color": "ice",
+      "width": 2,
+      "grow": true,
+      "at": "ch06_9:Ziel",
+      "dur": 0.5
+     },
+     {
+      "tag": "circle",
+      "x": 1520,
+      "y": 520,
+      "r": 24,
+      "color": "ice",
+      "width": 1.5,
+      "at": "ch06_9:Ziel",
+      "dur": 0.8
+     },
+     {
+      "tag": "line",
+      "x1": 40,
+      "y1": 520,
+      "x2": 1860,
+      "y2": 520,
+      "color": "dim",
+      "width": 1.5,
+      "at": "ch06_9:Rund#2",
+      "dur": 1.4
+     }
+    ],
+    "callouts": [
+     {
+      "at": "ch06_9:Ziel",
+      "ax": 1520,
+      "ay": 520,
+      "ex": 1440,
+      "ey": 600,
+      "lx": 1400,
+      "text": "LAGRANGE-PUNKT L2",
+      "sub": "System Sonne-Erde"
+     }
+    ],
+    "brackets": [],
+    "camera": {
+     "from": {
+      "s": 1.14,
+      "x": 170,
+      "y": 0
+     },
+     "to": {
+      "s": 1.0,
+      "x": 0,
+      "y": 0
+     }
+    }
+   },
+   "why": "Tiefendiorama Sonne-Erde-Mond-L2 mit Flugbahn von Roman zum Lagrange-Punkt L2"
+  },
+  {
+   "id": "ch06_s22",
+   "ch": "ch06",
+   "at": "ch06_9:Dort",
+   "kind": "illus",
+   "year": 2026,
+   "illus_method": "b",
+   "illus_reason": "Gegenschuss am L2 (F72): echtes Roman-Observatorium (F55 freigestellt) gross im Vordergrund, Sonne (Lichtkante), Erde und Mond klein alle auf einer Seite, Klammer + Sichtlinien zeigen die Ausrichtung;  (9router, Referenz F40) als Nachbar; Kacheln fuer die Himmelsdurchmusterung (F51).",
+   "illus": {
+    "method": "b",
+    "layers": [
+     {
+      "img": "bg_deep_space_l2",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "h": 1.185,
+      "depth": 0.2,
+      "pan": 16
+     },
+     {
+      "img": "subj_erde",
+      "role": "subject",
+      "x": 0.2187,
+      "y": 0.4355,
+      "w": 0.1301,
+      "h": 0.1546,
+      "depth": 0.35,
+      "pan": 20
+     },
+     {
+      "img": "subj_mond",
+      "role": "subject",
+      "x": 0.2709,
+      "y": 0.3703,
+      "w": 0.0361,
+      "h": 0.0438,
+      "depth": 0.35,
+      "pan": 20
+     },
+     {
+      "img": "subj_roman_observatorium",
+      "role": "subject",
+      "x": 0.66,
+      "y": 0.45,
+      "w": 0.26,
+      "h": 0.462,
+      "depth": 0.85,
+      "pan": -40
+     }
+    ],
+    "items": [
+     {
+      "tag": "line",
+      "x1": 1060,
+      "y1": 500,
+      "x2": 120,
+      "y2": 520,
+      "color": "dim",
+      "width": 1.5,
+      "at": "ch06_9:Dort",
+      "dur": 1.0
+     },
+     {
+      "tag": "line",
+      "x1": 1060,
+      "y1": 500,
+      "x2": 480,
+      "y2": 470,
+      "color": "dim",
+      "width": 1.5,
+      "at": "ch06_9:Dort+0.3",
+      "dur": 1.0
+     },
+     {
+      "tag": "line",
+      "x1": 1060,
+      "y1": 500,
+      "x2": 535,
+      "y2": 400,
+      "color": "dim",
+      "width": 1.5,
+      "at": "ch06_9:Dort+0.6",
+      "dur": 1.0
+     },
+     {
+      "tag": "rect",
+      "x": 760,
+      "y": 100,
+      "w": 60,
+      "h": 50,
+      "color": "ice",
+      "width": 2,
+      "at": "ch06_9:Fünf",
+      "dur": 0.4
+     },
+     {
+      "tag": "rect",
+      "x": 828,
+      "y": 100,
+      "w": 60,
+      "h": 50,
+      "color": "ice",
+      "width": 2,
+      "at": "ch06_9:Fünf+0.4",
+      "dur": 0.4
+     },
+     {
+      "tag": "rect",
+      "x": 896,
+      "y": 100,
+      "w": 60,
+      "h": 50,
+      "color": "ice",
+      "width": 2,
+      "at": "ch06_9:Fünf+0.8",
+      "dur": 0.4
+     },
+     {
+      "tag": "rect",
+      "x": 964,
+      "y": 100,
+      "w": 60,
+      "h": 50,
+      "color": "ice",
+      "width": 2,
+      "at": "ch06_9:Fünf+1.2",
+      "dur": 0.4
+     },
+     {
+      "tag": "rect",
+      "x": 1032,
+      "y": 100,
+      "w": 60,
+      "h": 50,
+      "color": "ice",
+      "width": 2,
+      "at": "ch06_9:Fünf+1.6",
+      "dur": 0.4
+     },
+     {
+      "tag": "rect",
+      "x": 1100,
+      "y": 100,
+      "w": 60,
+      "h": 50,
+      "color": "ice",
+      "width": 2,
+      "at": "ch06_9:Fünf+2.0",
+      "dur": 0.4
+     }
+    ],
+    "callouts": [],
+    "brackets": [
+     {
+      "at": "ch06_9:Dort",
+      "x": 40,
+      "y": 340,
+      "w": 560,
+      "h": 290
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.12,
+      "x": -130,
+      "y": 10,
+      "tilt": 8
+     },
+     "to": {
+      "s": 1.0,
+      "x": 30,
+      "y": 0,
+      "tilt": 0
+     }
+    }
+   },
+   "why": "L2-Geometrie: Sonne, Erde und Mond auf einer Seite halten Instrumente kalt, Webb als Punkt an L2"
+  },
+  {
+   "id": "ch06_s23",
+   "ch": "ch06",
+   "at": "ch06_10",
+   "kind": "clip",
+   "src": "F27",
+   "in": 118.5,
+   "year": 2024,
+   "why": "Der freigelegte Roman-Koronagraph mit silbernem Strebenrahmen im Reinraum"
+  },
+  {
+   "id": "ch06_s24",
+   "ch": "ch06",
+   "at": "ch06_10:dass",
+   "kind": "clip",
+   "src": "F27",
+   "in": 167.8,
+   "year": 2024,
+   "why": "Draufsicht auf den echten Koronagraphen mit Techniker als Brücke zu Kapitel 7"
+  }
+ ],
+ "assets_can_tao": [
+  {
+   "id": "bg_earth_orbit_dark",
+   "role": "bg",
+   "kind": "9router",
+   "prompt": "Dark deep space orbital view above Earth's curved night-side horizon with a thin cool blue atmospheric glow along the lower third, subtle realistic starfield, documentary aerospace diorama background, no text, no labels, 16:9",
+   "scenes": [
+    "ch06_s15"
+   ]
+  },
+  {
+   "id": "subj_fh_oberstufe",
+   "role": "subject",
+   "kind": "9router",
+   "prompt": "siehe images.yaml (refs F49, F44)",
+   "scenes": [
+    "ch06_s15"
+   ]
+  },
+  {
+   "id": "subj_roman_observatorium",
+   "role": "subject",
+   "kind": "real_cutout",
+   "prompt": "bereits in images.yaml (ch05, F55 freigestellt), wiederverwendet",
+   "scenes": [
+    "ch06_s15",
+    "ch06_s21",
+    "ch06_s22"
+   ]
+  },
+  {
+   "id": "bg_deep_space_l2",
+   "role": "bg",
+   "kind": "9router",
+   "prompt": "siehe images.yaml",
+   "scenes": [
+    "ch06_s21",
+    "ch06_s22"
+   ]
+  },
+  {
+   "id": "subj_erde",
+   "role": "subject",
+   "kind": "9router",
+   "prompt": "siehe images.yaml",
+   "scenes": [
+    "ch06_s21",
+    "ch06_s22"
+   ]
+  },
+  {
+   "id": "subj_mond",
+   "role": "subject",
+   "kind": "9router",
+   "prompt": "siehe images.yaml",
+   "scenes": [
+    "ch06_s21",
+    "ch06_s22"
+   ]
+  }
+ ]
+}

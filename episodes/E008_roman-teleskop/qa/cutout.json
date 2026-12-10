@@ -1,0 +1,477 @@
+{
+ "ts": "2026-12-11T02:06:08",
+ "rows": [
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/bg_analyse_tisch.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "bg_analyse_tisch"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/bg_budget_desk.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "bg_budget_desk"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/bg_budget_entwurf_ch05.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "bg_budget_entwurf_ch05"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/bg_ch07_aus_map.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "bg_ch07_aus_map"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/bg_ch07_carina_sky.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "bg_ch07_carina_sky"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/bg_ch07_esa_space.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "bg_ch07_esa_space"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/bg_deep_space_l2.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "bg_deep_space_l2"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/bg_earth_orbit_dark.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "bg_earth_orbit_dark"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/bg_haushalt_ch05.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "bg_haushalt_ch05"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/bg_itt_building_geo.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "bg_itt_building_geo"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/bg_mars_orbit.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "bg_mars_orbit"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/bg_ny_map_dark.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "bg_ny_map_dark"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/bg_rochester_lager.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "bg_rochester_lager"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/bg_rochester_reinraum.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "bg_rochester_reinraum"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/bg_us_map_1925.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "bg_us_map_1925"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/bg_werkhalle_nacht.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "bg_werkhalle_nacht"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/sub_roman_1960s.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [
+    "chủ thể chạm biên ảnh 16% chu vi (có thể bị cắt cụt)"
+   ],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.5449,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.157,
+    "ring": 0
+   },
+   "name": "sub_roman_1960s"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/subj_australien_relief.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.2218,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 215
+   },
+   "name": "subj_australien_relief"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/subj_detektor_chip.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.2196,
+    "halo_light": 0.0,
+    "halo_dark": 0.054,
+    "halo": 0.054,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 314
+   },
+   "name": "subj_detektor_chip"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/subj_entwurf_blatt.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.6889,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 0
+   },
+   "name": "subj_entwurf_blatt"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/subj_erde.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.3344,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 0
+   },
+   "name": "subj_erde"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/subj_haushalt_band.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.2161,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 0
+   },
+   "name": "subj_haushalt_band"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/subj_kongress_hammer.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.1975,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 203
+   },
+   "name": "subj_kongress_hammer"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/subj_lagerhalle.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.292,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 10
+   },
+   "name": "subj_lagerhalle"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/subj_mond.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.3226,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 0
+   },
+   "name": "subj_mond"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/subj_ny_relief.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.1629,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 0
+   },
+   "name": "subj_ny_relief"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/subj_roman_bus_unten.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.6125,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.02,
+    "ring": 0
+   },
+   "name": "subj_roman_bus_unten"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/subj_roman_observatorium.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.4606,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.004,
+    "ring": 0
+   },
+   "name": "subj_roman_observatorium"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/subj_roman_observatorium_flip.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.4606,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.004,
+    "ring": 0
+   },
+   "name": "subj_roman_observatorium_flip"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/subj_satellit_rohbau.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.1908,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 348
+   },
+   "name": "subj_satellit_rohbau"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/subj_teile_kisten.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.3427,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 74
+   },
+   "name": "subj_teile_kisten"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/subj_teleskop_body.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.7153,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.046,
+    "ring": 0
+   },
+   "name": "subj_teleskop_body"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/subj_teleskop_verhuellt.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.2853,
+    "halo_light": 0.0,
+    "halo_dark": 0.012,
+    "halo": 0.012,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 86
+   },
+   "name": "subj_teleskop_verhuellt"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/media/img/subj_vorschlag_mappe.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.2648,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 97
+   },
+   "name": "subj_vorschlag_mappe"
+  }
+ ],
+ "errors": [],
+ "warnings": [
+  "sub_roman_1960s: chủ thể chạm biên ảnh 16% chu vi (có thể bị cắt cụt)"
+ ]
+}

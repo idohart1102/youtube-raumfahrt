@@ -1,0 +1,632 @@
+bg_rochester_reinraum:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Background plate for a documentary diorama illustration, 16:9. A dim, quiet aerospace cleanroom storage hall seen
+    at eye level: smooth pale-grey epoxy floor with soft reflections, tall matte white wall panels with a row of ceiling HEPA
+    filter grilles, a few rolled-up plastic covers and empty equipment stands pushed to the far walls, cool blue-grey light
+    falling from above. The CENTER and the left third of the frame stay open and uncluttered (empty floor and wall) so a telescope
+    model can be placed there. Slightly stylized matte-painted illustration look, muted desaturated palette (graphite, slate,
+    cold ice-blue highlights), gentle vignette, fine even grain. Not a photograph. No people, no telescope, no machinery in
+    the center, no text, no signs, no logos, no flags.'
+  refs: []
+  facts:
+  - F07
+  - F01
+  year: 2011
+  size: 1536x1024
+subj_teleskop_body:
+  kind: sabaan
+  origin: real_cutout
+  src: media/raw/F24-NASAsRomanSpaceTelescopeSystemsAssemble-1080-2024-10-02-NASA.mp4
+  footage: F24
+  at: 184.9
+  license: Public Domain (NASA)
+  credit: NASA
+  url: https://images-assets.nasa.gov/video/NASAsRomanSpaceTelescopeSystemsAssemble_1080/NASAsRomanSpaceTelescopeSystemsAssemble_1080~large.mp4
+  note: Thân kính quang học (khung tròn đen, nhìn chính diện) của Roman = một trong hai thân kính 2,4 m NRO tặng. Tách nền
+    bằng công cụ tách nền, giữ trọn khung tròn và thanh giằng, bỏ người/giàn nâng; xuất PNG vuông 1024x1024 nền trong, chủ
+    thể giữa, lề trong ~8% (edl đặt h = w*16/9). Qua check_cutout.py (soften nếu viền). Dùng ở ch01_s01, ch01_s12, ch02_s01,
+    ch02_s16, ch02_s24 (bộ sa bàn kho Rochester xuyên tập theo y_do; mỗi lần khác cỡ/vị trí/camera).
+  facts:
+  - F01
+  - F03
+  - F18
+  year: 2024
+  size: 1024x1024
+bg_ny_map_dark:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Background plate for a map diorama, 16:9. Deep near-black slate-blue tabletop surface seen from above with a very
+    faint fine survey grid and subtle cool ice-blue haze in the middle, soft vignette, fine even grain. Completely empty:
+    no land shapes, no map, no coastlines, no objects, no text, no labels, no logos. Muted matte infographic look, not a photograph.'
+  refs: []
+  facts:
+  - F07
+  year: 2011
+  size: 1536x1024
+subj_ny_relief:
+  kind: sabaan
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Matte light-grey clay relief model of the US state of New York ONLY, seen from directly above (north up), accurate
+    state outline: Long Island at the lower right, the Hudson valley, the long Lake Ontario shoreline along the north-west
+    edge, the short Lake Erie edge at the far west, Adirondack mountains as gentle raised relief in the north-east. Lakes,
+    oceans, Canada and neighbouring states are NOT drawn: they are 100% transparent. A small slightly raised ice-blue dot
+    marks the city of Rochester on the southern shore of Lake Ontario, west-central part of the state. Soft top-left light
+    with gentle shadows. Model centred, filling about 85% of the frame height, generous transparent margin on all sides. Pure
+    transparent background (PNG alpha), crisp anti-aliased edges, no text, no labels, no city names, no borders of counties,
+    no logos.'
+  refs: []
+  facts:
+  - F07
+  year: 2011
+  size: 1536x1024
+  note: Soi đúng địa lý (hình bang NY, vị trí Rochester bờ nam hồ Ontario). Sau khi tạo, người chạy máy dời neo callout ch01_s06
+    (ax, ay) về đúng chấm Rochester và kiểm hộp nhãn nằm trên vùng trong suốt (hồ Ontario).
+bg_itt_building_geo:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Background plate for an architectural diorama, 16:9. A dark night-time tabletop ground plane in graphite and slate
+    blue, a faint isometric grid of streets and parking lots fading into the distance, low cool haze, one soft spotlight pool
+    in the centre, gentle vignette, fine even grain. Completely empty centre: no buildings, no vehicles, no people, no text,
+    no signs, no logos. Matte stylized illustration, not a photograph.'
+  refs: []
+  facts:
+  - F07
+  year: 2011
+  size: 1536x1024
+subj_lagerhalle:
+  kind: sabaan
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: Isometric 3D diorama model in matte white clay of a generic large windowless industrial building (flat roof, loading
+    dock doors, rooftop ventilation units), viewed from a 3/4 high angle. Part of the roof is cut away like an architectural
+    model, revealing one brightly lit interior bay with clean white walls and soft cool-blue cleanroom light; the bay is empty
+    except for two small dark round shapes under pale protective covers. Generous transparent margin (about 18%) on all sides,
+    building centred. Pure transparent background (PNG alpha), crisp anti-aliased edges, no text, no company names, no logos,
+    no signs, no flags, no people, no cars.
+  refs: []
+  facts:
+  - F07
+  year: 2011
+  size: 1536x1024
+  note: Tòa nhà chung chung, không giả tòa nhà thật của ITT Exelis (không có ảnh thật hợp pháp). Neo callout ch01_s07 (1000,360)
+    đặt vào khoang phòng sạch lộ ra sau khi có ảnh.
+bg_analyse_tisch:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Background plate for a documentary diorama, 16:9. A large dark matte slate-grey analyst work table seen from almost
+    directly above: very faint fine ice-blue survey grid, a few blank pale paper sheets, closed blank cardboard folders and
+    a ruler pushed to the outer edges and corners, soft cool overhead light pooling in the centre, gentle vignette, fine even
+    grain. The CENTRE of the table (about 45% of the width) stays completely empty so a model can be placed there. Muted graphite
+    and slate palette with cold ice-blue highlights, stylized matte illustration, not a photograph. No writing on any paper,
+    no text, no numbers, no maps, no photos, no logos, no stamps, no people, no hands.'
+  refs: []
+  facts:
+  - F15
+  year: 2012
+  size: 1536x1024
+bg_werkhalle_nacht:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Background plate for a documentary diorama, 16:9. A large, empty, dark spacecraft assembly hall at night seen from
+    a slightly high angle: smooth dark epoxy floor with soft reflections, tall walls with a gantry crane rail near the ceiling,
+    a few unused work platforms and rolled-up covers pushed to the far walls, most lights switched off, a single cool overhead
+    light pool on the floor left of centre. The left and centre of the frame stay open (empty floor) so a model can be placed
+    there. Stylized matte-painted illustration, muted graphite and slate palette with cold ice-blue highlights, gentle vignette,
+    fine even grain. Not a photograph. No spacecraft, no people, no text, no signs, no logos, no flags.'
+  refs: []
+  facts:
+  - F15
+  year: 1999
+  size: 1536x1024
+subj_satellit_rohbau:
+  kind: sabaan
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Matte white clay diorama model of an UNFINISHED, deliberately GENERIC satellite structure standing on a simple
+    low assembly stand, viewed from a 3/4 high angle: an open box-shaped truss frame with bare struts, a few loose panels
+    leaning against the stand, some cables hanging loose, one empty round opening at the top, no solar panels, no antennas,
+    no instruments, no telescope tube. It looks abandoned mid-build. It must NOT resemble any real satellite or spacecraft
+    design. Soft top-left light with gentle contact shadow under the stand. Model centred, filling about 75% of the frame
+    height, generous transparent margin on all sides. Pure transparent background (PNG alpha), crisp anti-aliased edges, no
+    text, no labels, no logos, no flags, no people.'
+  refs: []
+  facts:
+  - F15
+  year: 1999
+  size: 1536x1024
+  note: 'Không có ảnh công khai của FIA: vật chung chung có chủ ý, không phải vật có tên nên không cần refs; GPT soi "không
+    giống vệ tinh thật nào" (không giống KH-11/KH-9/Hubble). Sau khi có ảnh, người chạy máy dời neo callout ch02_s17 (900,380)
+    và (1150,600) vào khung trên/mép phải của khối và kiểm hộp nhãn nằm ngoài mặt nạ alpha.'
+bg_us_map_1925:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Background plate for a map diorama, 16:9. Dark matte relief map of the EASTERN HALF of the contiguous United States
+    seen from directly above, north up: the Great Lakes at the top, the Gulf of Mexico at the bottom, the Atlantic coast on
+    the right. Geographically accurate coastlines and Great Lakes shapes. Framing: the south-western tip of Lake Michigan
+    (Chicago area) sits at about 35% from the left and 30% from the top of the image; central Tennessee (Nashville area) sits
+    at about 40% from the left and 62% from the top. Land in deep slate blue with very faint warm brass contour lines and
+    faint thin state borders, water in near-black navy, subtle vintage paper grain, gentle vignette. The right third (Atlantic
+    side) is darker and calmer. No text, no labels, no city names, no dots, no markers, no roads, no logos, no compass rose.
+    Muted matte infographic look, not a photograph.'
+  refs: []
+  facts:
+  - F35
+  year: 1925
+  size: 1536x1024
+  note: 'Soi đúng địa lý (Hồ Michigan, Tennessee). Sau khi tạo, người chạy máy dời neo ch04_s01 (Nashville 768,694; Chicago
+    672,284; đường cong trong items) về đúng vị trí thật trên ảnh (khung hiển thị: w=1.0, h=1.185, lệch -100 px phía trên),
+    giữ đúng chéo 45° và hộp nhãn nằm trên vùng trống.'
+sub_roman_1960s:
+  kind: sabaan
+  origin: real_cutout
+  src: media/raw/F85-Nancy-Grace-Roman-in-the-1960s.jpg
+  footage: F85
+  license: Public Domain (NASA)
+  credit: NASA
+  url: https://upload.wikimedia.org/wikipedia/commons/1/11/Nancy_Grace_Roman_in_the_1960s_%2841304995814%29.jpg
+  note: Tách nền chân dung Nancy Grace Roman (đầu, tóc, kính, vai, ngực trên tới khoảng ngang khuỷu tay); bỏ giá sách, cuốn
+    sách đang cầm, ghế và cánh tay vươn sang trái. Mép dưới mờ dần sang trong suốt (~12% chiều cao) để không có vết cắt ngang
+    cứng. Giữ ảnh đen trắng gốc. Xuất PNG vuông 1024x1024 nền trong, chủ thể giữa, lề ~8% (edl h = w*16/9). Ảnh đã chỉnh ghi
+    "bearbeitet" ở mô tả. Qua check_cutout.py. Dùng ở ch04_s01 (bản đồ Nashville → Chicago, khung 4 góc "NASA · 1959").
+  facts:
+  - F35
+  - F36
+  year: 1965
+  size: 1024x1024
+bg_deep_space_2020:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Background plate for a documentary diorama, 16:9. Deep dark space: a sparse, fine starfield with a few faint distant
+    galaxies and a very soft cool ice-blue haze left of centre, graphite-black overall with gentle vignette and fine even
+    grain. The centre-right of the frame stays calm and empty so a telescope model can be placed there. Stylized matte illustration,
+    not a photograph. No planets, no Earth, no Sun, no spacecraft, no recognisable nebula, no text, no logos.'
+  refs: []
+  facts:
+  - F38
+  year: 2020
+  size: 1536x1024
+bg_budget_desk:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Background plate for a documentary diorama, 16:9. A dark matte slate-grey government office desk seen from a slightly
+    high angle: a very faint fine ice-blue grid on the surface, a closed blank folder and a pen pushed to the far top-right
+    corner, soft cool overhead light pooling left of centre, gentle vignette, fine even grain. The left half and the right
+    middle of the desk stay empty. Muted graphite and slate palette, stylized matte illustration, not a photograph. No writing,
+    no text, no numbers, no charts, no seals, no flags, no logos, no people, no hands.'
+  refs: []
+  facts:
+  - F43
+  year: 2020
+  size: 1536x1024
+subj_haushalt_band:
+  kind: sabaan
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Matte light-grey clay diorama model of a thick generic government budget volume: a closed, heavy bound book lying
+    slightly angled, seen from a 3/4 high angle, with a few dozen thin pale paper tabs sticking out of the right edge and
+    one small cool ice-blue ribbon bookmark. The cover is completely BLANK: no title, no seal, no eagle, no emblem. Soft top-left
+    light with a gentle contact shadow. Model centred, filling about 70% of the frame height, generous transparent margin
+    on all sides. Pure transparent background (PNG alpha), crisp anti-aliased edges, no text, no letters, no numbers, no logos,
+    no flags, no people.'
+  refs: []
+  facts:
+  - F43
+  year: 2020
+  size: 1536x1024
+  note: Vật chung chung có chủ ý (không giả bản ngân sách thật của Nhà Trắng), không cần refs. Sau khi có ảnh, người chạy
+    máy dời neo callout ch04_s12 (560,330) lên mặt bìa và kiểm hộp "HAUSHALT 2021" nằm ngoài mặt nạ alpha.
+bg_haushalt_ch05:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Background plate for a documentary diorama, 16:9. A long dark matte graphite conference table seen from a slightly
+    high angle, receding into soft darkness, a very faint fine ice-blue survey grid on the surface, two soft cool overhead
+    light pools: one left of centre and one right of centre, with calm dark space between them. Gentle vignette, fine even
+    grain. Muted graphite and slate palette with cold ice-blue highlights, stylized matte illustration, not a photograph.
+    No objects on the table, no papers, no chairs, no people, no hands, no text, no numbers, no flags, no seals, no logos.'
+  refs: []
+  facts:
+  - F41
+  - F43
+  year: 2021
+  size: 1536x1024
+subj_vorschlag_mappe:
+  kind: sabaan
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Matte light-grey clay diorama model of a generic proposal folder: a slim closed document folder lying flat with
+    a small neat stack of blank pages peeking out of its edge and one thin cool ice-blue paper clip, seen from a 3/4 high
+    angle. The cover is completely BLANK: no title, no seal, no eagle, no emblem. Soft top-left light with a gentle contact
+    shadow. Model centred, filling about 65% of the frame height, generous transparent margin on all sides. Pure transparent
+    background (PNG alpha), crisp anti-aliased edges, no text, no letters, no numbers, no logos, no flags, no people.'
+  refs: []
+  facts:
+  - F41
+  - F43
+  year: 2021
+  size: 1536x1024
+  note: Vật chung chung có chủ ý (không giả văn bản thật của Nhà Trắng), không cần refs; phải khác hẳn subj_haushalt_band
+    của ch04 (mỏng, mở mép, không phải cuốn sách dày). Sau khi có ảnh, người chạy máy dời neo callout ch05_s01 (560,360) lên
+    mép trên mappe và kiểm hộp "WEISSES HAUS" ngoài mặt nạ alpha.
+subj_kongress_hammer:
+  kind: sabaan
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: Matte light-grey clay diorama model of a generic wooden-style gavel resting diagonally on its round sound block,
+    seen from a 3/4 high angle, simple clean shapes, one thin cool ice-blue band around the gavel handle. Soft top-left light
+    with a gentle contact shadow. Model centred, filling about 60% of the frame height, generous transparent margin on all
+    sides. Pure transparent background (PNG alpha), crisp anti-aliased edges, no text, no letters, no engravings, no seals,
+    no logos, no flags, no people, no hands.
+  refs: []
+  facts:
+  - F41
+  - F43
+  year: 2021
+  size: 1536x1024
+  note: Ký hiệu chung cho quyền quyết ngân sách của Quốc hội, không giả tòa nhà/biểu tượng thật. Người chạy máy dời neo callout
+    ch05_s01 (1440,440) lên đầu búa, hộp "KONGRESS" (lx 1580) ngoài mặt nạ alpha.
+bg_budget_entwurf_ch05:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: Background plate for a documentary diorama, 16:9. A dark matte charcoal-navy desk surface seen from above at a slight
+    angle, lit by a single narrow cool ice-blue light strip from the upper right, as if from a half-open door, the rest falling
+    off into deep shadow; a faint fine survey grid, gentle vignette, fine even grain. The centre-left stays empty and calm
+    so a paper sheet model can be placed there. Muted graphite and slate palette, stylized matte illustration, not a photograph.
+    No papers, no documents, no text, no letters, no numbers, no seals, no logos, no people, no hands.
+  refs: []
+  facts:
+  - F40
+  year: 2025
+  size: 1536x1024
+subj_entwurf_blatt:
+  kind: sabaan
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Matte off-white clay diorama model of a single portrait A4 paper sheet lying almost flat with one corner slightly
+    curled up, seen from a high angle (nearly top-down, small tilt). On the sheet there are ONLY abstract raised grey bars
+    in place of text: one short thick bar at the top as a heading, then about 12 thin horizontal bars of varying length evenly
+    spaced as lines; the bar at about 65% of the sheet height is slightly darker. Absolutely no readable letters, words, numbers,
+    seals or logos. Soft top-left light with a gentle contact shadow. Sheet centred, filling about 85% of the frame height,
+    transparent margin on all sides. Pure transparent background (PNG alpha), crisp anti-aliased edges, no text, no people,
+    no hands.'
+  refs: []
+  facts:
+  - F40
+  year: 2025
+  size: 1536x1024
+  note: Trang đồ họa rõ là sa bàn, không giả tài liệu thật (y_do, F40). Sau khi có ảnh, người chạy máy dời khung 4 góc đỏ
+    ch05_s15 (620,535,380x54) và neo callout thứ 2 (1000,562) về đúng thanh đậm ở ~65% chiều cao trang; neo callout 1 (990,230)
+    về góc trên phải trang; kiểm hai hộp nhãn (lx 1150/1160) nằm ngoài mặt nạ alpha.
+subj_roman_observatorium:
+  kind: sabaan
+  origin: real_cutout
+  src: media/raw/F55-Roman-Space-Telescope-Rotate-to-Vertical-2026-06-25-KSC-2026.jpg
+  footage: F55
+  license: Public Domain (NASA)
+  credit: NASA
+  url: https://images-assets.nasa.gov/image/KSC-20260625-PH-SER01_0001/KSC-20260625-PH-SER01_0001~large.jpg
+  note: 'Tách nền đài quan sát Roman hoàn chỉnh (thân bọc bạc, tấm pin mặt trời nâu đỏ, khối tàu mẹ phía dưới) tới vòng nối
+    ngay trên giá xoay trắng; bỏ giá xoay KOIKE, người, cờ, logo trên tường. Xoay khoảng -25° cho trục dọc đứng thẳng (kính
+    "đứng một mình"). Mép dưới ở vòng nối mờ dần sang trong suốt (~8% chiều cao) để không có vết cắt cứng. Xuất PNG vuông
+    1024x1024 nền trong, chủ thể giữa, lề ~8% (edl h = w*16/9). Nền gốc trắng sáng: soi kỹ viền bạc/trắng, chạy check_cutout.py
+    --soften nếu viền sáng. Ảnh chụp KSC 2026 của chính chiếc kính đã xong; dùng ở ch05_s27 (giả định "kính xong mà không
+    phóng", 2025) chỉ như sa bàn, không khẳng định là cảnh thật năm 2025. Không dùng F63 vì F63 vừa hiện ở ch05_s26 ngay trước.'
+  facts:
+  - F40
+  - F07
+  year: 2026
+  size: 1024x1024
+bg_earth_orbit_dark:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Background plate for a documentary space diorama, 16:9. Deep black space with a sparse, fine starfield in the upper
+    two thirds. Along the bottom fifth of the frame the large curved limb of planet Earth: dark ocean and faint cloud bands,
+    a soft day-night terminator with a little sunlight on the far right, and a thin cool blue atmospheric glow line tracing
+    the curve. The upper and middle area stays calm and empty so two spacecraft models can be placed there. Stylized matte
+    illustration with a slight graphite tint, gentle vignette, fine even grain, not a photograph. No spacecraft, no rocket,
+    no Moon, no Sun disc, no city lights, no text, no labels, no logos.'
+  refs: []
+  facts:
+  - F49
+  year: 2026
+  size: 1536x1024
+  note: Trái Đất chung chung (không vẽ châu lục nhận ra được để khỏi khẳng định vị trí lúc tách). Rìa Trái Đất nằm ở 1/5 dưới,
+    chủ thể (tầng trên, Roman) đặt cao hơn, cách đáy >= 180 px.
+subj_fh_oberstufe:
+  kind: sabaan
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Diorama model, slightly stylized, of the upper (second) stage of a SpaceX Falcon Heavy rocket floating in space
+    after payload separation, matching the reference launch photos: a long slender WHITE cylindrical propellant tank, at its
+    top end a short open conical payload adapter ring (empty, nothing mounted on it), small grey cold-gas thruster pods near
+    the top, and at the bottom a single Merlin Vacuum engine with a very large, long, dark charcoal-grey bell-shaped nozzle
+    extension. No fairing, no first stage, no side boosters, no grid fins, no landing legs. The stage lies diagonally, engine
+    at the lower left, payload adapter pointing to the upper right at about 35 degrees. Soft cool sunlight from the upper
+    right with gentle shading, matte surfaces. Model centred, filling about 80% of the frame width, generous transparent margin
+    on all sides. Pure transparent background (PNG alpha), crisp anti-aliased edges, no text, no letters, no SpaceX logo,
+    no flags, no numbers, no exhaust plume.'
+  refs:
+  - media/raw/F49-Nancy-Grace-Roman-Space-Telescope-Launch-2026-08-30-NHQ20260.jpg
+  - media/raw/F44-Nancy-Grace-Roman-Space-Telescope-Launch-2026-08-30-NHQ20260.jpg
+  facts:
+  - F49
+  - F72
+  year: 2026
+  size: 1536x1024
+  note: 'Vật có tên, không có ảnh thật tầng trên trong vũ trụ: 9router + refs ảnh phóng (tỉ lệ thân trắng, động cơ), bắt buộc
+    soi "đúng chi tiết" (một động cơ chân không loe lớn, thân trắng, không chụp mũi, không logo). Sau khi có ảnh, người chạy
+    máy dời neo callout ch06_s15 (880,430) lên vòng nối tải ở đầu tầng và đầu đường tách (930,410); kiểm hộp "OBERSTUFE" (lx
+    760, ey 350) nằm ngoài mặt nạ alpha.'
+  rejected: Không còn dùng trong edl.json (cảnh ch06 đã bỏ asset này); lượt soi cuối LOẠI vì vòi phun cách đáy ~85 px < 180
+    px (Opus soát 2026-12-10).
+  deleted: '2026-12-10'
+bg_deep_space_l2:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: Background plate for a documentary astronomy diagram, 16:9. Deep navy-black space with a sparse, fine starfield,
+    a strong warm golden sunlight glow coming in from beyond the far LEFT edge (the Sun itself is outside the frame, only
+    a soft bright edge glow fading across the left fifth), the rest calm and dark, gentle vignette, fine even grain. The centre
+    and right side stay empty. Stylized matte illustration, not a photograph. No planets, no Earth, no Moon, no Sun disc,
+    no spacecraft, no nebula, no grid, no text, no labels, no logos.
+  refs: []
+  facts:
+  - F50
+  - F72
+  year: 2026
+  size: 1536x1024
+  note: Ánh Mặt Trời từ mép trái = phía Mặt Trời; L2 ở phía phải (phía khuất Mặt Trời). Dùng ở ch06_s21 và ch06_s22.
+subj_erde:
+  kind: sabaan
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'A small model of planet Earth as a single sphere seen from space, blue oceans, soft white cloud swirls, no clearly
+    recognisable continent outlines, lit by sunlight coming from the LEFT: the left half bright, a soft terminator, the right
+    half in deep shadow, a thin blue atmospheric rim. Sphere centred, diameter about 80% of the frame HEIGHT, the rest fully
+    transparent. Pure transparent background (PNG alpha), crisp anti-aliased round edge, no stars, no Moon, no text, no labels,
+    no logos, no grid.'
+  refs: []
+  facts:
+  - F50
+  - F72
+  year: 2026
+  size: 1536x1024
+  note: Đường kính Trái Đất trên khung = 0,533 x w x 1920 px (ch06_s21 ~170 px, ch06_s22 ~120 px). Bóng tối nằm bên phải,
+    khớp Mặt Trời ở mép trái bg_deep_space_l2.
+subj_mond:
+  kind: sabaan
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: A small model of the Moon as a single grey sphere with soft crater shading, lit by sunlight from the LEFT (left
+    side bright, right side in shadow). Sphere centred, diameter about 80% of the frame HEIGHT, the rest fully transparent.
+    Pure transparent background (PNG alpha), crisp anti-aliased round edge, no stars, no Earth, no text, no labels, no logos.
+  refs: []
+  facts:
+  - F72
+  year: 2026
+  size: 1536x1024
+  note: Đặt trên vòng quỹ đạo Mặt Trăng (SVG r 210 quanh tâm Trái Đất 700,520) ở ch06_s21; tỉ lệ Trái Đất/Mặt Trăng ~3,7.
+bg_ch07_esa_space:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: Background plate for a documentary space diorama, 16:9. Deep graphite-navy space with a sparse, very fine starfield
+    and a very faint ice-blue technical blueprint grid fading out towards the edges, a soft cool light pool left of centre
+    and a second, smaller one right of centre, calm dark gap between them, gentle vignette, fine even grain. The left-centre
+    and right-centre stay empty so two models can be placed there. Stylized matte illustration, not a photograph. No spacecraft,
+    no planets, no Earth, no Sun, no nebula, no text, no numbers, no labels, no logos.
+  refs: []
+  facts:
+  - F33
+  year: 2026
+  size: 1536x1024
+bg_ch07_aus_map:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Background plate for a map diorama, 16:9. A dark matte near-black navy ocean tabletop seen from above, with a very
+    faint fine latitude-longitude graticule in ice-blue, subtle soft wave-like texture, a gentle cool light pool slightly
+    right of centre, gentle vignette, fine even grain. Completely empty: no land, no continents, no islands, no coastlines,
+    no text, no labels, no numbers, no compass rose, no logos. Muted matte infographic look, not a photograph.'
+  refs: []
+  facts:
+  - F33
+  year: 2026
+  size: 1536x1024
+subj_detektor_chip:
+  kind: sabaan
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Matte light-grey clay diorama model of a deliberately GENERIC small square image sensor in a simple flat package:
+    a square dark slate sensor surface with a faint fine pixel grid texture, framed by a thin plain metal rim on a slightly
+    larger square base plate with a few short pins on two sides, seen from a 3/4 high angle, the sensor face tilted towards
+    the LEFT. One thin cool ice-blue edge highlight on the sensor face. Soft top-left light with a gentle contact shadow.
+    Model centred, filling about 60% of the frame height, generous transparent margin on all sides. Pure transparent background
+    (PNG alpha), crisp anti-aliased edges, no text, no letters, no numbers, no logos, no flags, no circuit board traces, no
+    people, no hands.'
+  refs: []
+  facts:
+  - F33
+  year: 2026
+  size: 1536x1024
+  note: Vật chung chung có chủ ý (F33 không nêu loại/hình dạng máy dò; không giả máy dò thật của ESA), rõ là sa bàn đất sét,
+    không cần refs. Mặt cảm biến quay sang trái để đón chuỗi chấm photon SVG (1020-1200, y ~473). Sau khi có ảnh, người chạy
+    máy dời neo DETEKTOR CGI (1335,470) lên mặt cảm biến, đầu đường photon (x2 1230) chạm mép trái mặt cảm biến; kiểm hộp
+    (lx 1450, ey 300) ngoài mặt nạ alpha.
+bg_ch07_carina_sky:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Background plate for a documentary astronomy diagram, 16:9. Deep navy-black southern night sky: a fine, natural
+    starfield of many faint stars of slightly varied colour, a very soft diffuse band of the Milky Way crossing diagonally
+    from lower left to upper right, the area around the centre a little calmer with only faint stars, gentle vignette, fine
+    even grain. No single bright dominant star, no nebula close-up, no planets, no Moon, no constellation lines, no grid,
+    no text, no labels, no logos. Stylized matte illustration, not a photograph.'
+  refs: []
+  facts:
+  - F63
+  year: 2026
+  size: 1536x1024
+subj_australien_relief:
+  kind: sabaan
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Matte light-grey clay relief model of the Australian mainland ONLY, seen from directly above (north up), geographically
+    accurate outline: Cape York peninsula at the top right, the Gulf of Carpentaria, the Top End, the broad west coast bulge,
+    the Great Australian Bight along the south, the south-east coast and the Great Dividing Range as gentle raised relief
+    along the east. Tasmania may be included as a small separate island at the bottom right. Oceans and other countries are
+    NOT drawn: they are 100% transparent. A small slightly raised ice-blue dot marks a point in the far south-west, about
+    120 km north of Perth and a little inland from the west coast. Soft top-left light with gentle shadows. Model centred,
+    filling about 85% of the frame height, generous transparent margin on all sides. Pure transparent background (PNG alpha),
+    crisp anti-aliased edges, no text, no labels, no city names, no state borders, no logos, no flags.'
+  refs: []
+  facts:
+  - F33
+  year: 2026
+  size: 1536x1024
+  note: Soi đúng địa lý (hình nước Úc, chấm New Norcia ở tây nam, ~31° Nam, phía bắc Perth). Sau khi tạo, người chạy máy dời
+    neo callout ch07_s22 (820,597) và đầu đường thu dữ liệu (x2,y2) về đúng chấm, giữ đoạn chéo 45°, kiểm hộp "NEW NORCIA"
+    (lx 680, ey 497) nằm trên vùng trong suốt (Ấn Độ Dương).
+subj_beta_carinae_stern:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'A single bright blue-white star as seen through a telescope, isolated: a small intense white core with a soft round
+    blue-white glow falling off smoothly, plus four thin faint symmetric diffraction spikes (horizontal and vertical). Centred,
+    the glow about 40% of the frame height, the spikes reaching about 70% of the frame width. Everything outside the glow
+    is 100% transparent. Pure transparent background (PNG alpha) with a smooth alpha falloff, no hard edges, no other stars,
+    no nebula, no planets, no text, no labels, no logos.'
+  refs: []
+  facts:
+  - F63
+  year: 2026
+  size: 1536x1024
+  note: 'Beta Carinae chỉ là điểm sáng (không có chi tiết bề mặt): sao chung chung, không cần refs. Lõi sao phải nằm đúng
+    tâm (998,454 trên khung) để khớp neo BETA CARINAE và tâm ngắm khung 4 góc hẹp (930,386,136x136); khung rộng (760,250,476x408)
+    và hộp "KEIN PLANET BEKANNT" (lx 680, ey 708) nằm ngoài quầng sáng. Alpha mềm: không chạy --soften nếu check_cutout báo
+    viền do quầng mờ là chủ ý; ghi log.md.'
+  rejected: 'Không còn dùng trong edl.json: nền ca-rô hỏng, sao Beta Carinae ở ch07 dựng trực tiếp bằng SVG Remotion (Opus
+    soát 2026-12-10).'
+  deleted: '2026-12-10'
+bg_mars_orbit:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Background plate for a space diorama, 16:9. The curved limb of planet Mars seen from low orbit fills the LOWER
+    third of the frame: rusty red-ochre surface with soft, generalized crater and dune shading, a thin pale dusty-orange atmospheric
+    glow along the curved horizon. The upper two thirds are near-black space with sparse faint stars. The centre and upper
+    right stay calm and empty so a model can be placed there. Stylized matte-painted illustration (clearly not a satellite
+    photograph, no sharp surface detail), muted palette, gentle vignette, fine even grain. No spacecraft, no moons, no Earth,
+    no Sun disc, no text, no labels, no grid, no logos.'
+  refs: []
+  facts:
+  - F14
+  year: 2012
+  size: 1536x1024
+  note: 'Dùng ở ch09_s02 (lia phải sang trái) và ch09_s04 (cận, lùi máy). Chân trời ở 1/3 dưới: thân kính (đáy 602 px ở s02,
+    720 px ở s04) nằm trong vùng trời, cách đáy > 180 px. Góc trên phải để trống cho Trái Đất nhỏ ở s04.'
+bg_rochester_lager:
+  kind: illustration
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Background plate for a documentary diorama, 16:9. A very dark, quiet industrial storage hall seen from a slightly
+    high 3/4 angle: smooth dark concrete floor with faint reflections, tall steel roof trusses fading into shadow, a few empty
+    pallet racks and folded protective covers along the far walls, almost all lights off, one weak cool ice-blue light shaft
+    falling on the floor left of centre and a second fainter pool at the right. The centre and the right half of the floor
+    stay open and uncluttered so models can be placed there. Stylized matte-painted illustration, muted graphite and slate
+    palette with cold ice-blue highlights, heavy vignette, fine even grain. Not a photograph. No telescope, no spacecraft,
+    no people, no vehicles, no text, no signs, no logos, no flags.'
+  refs: []
+  facts:
+  - F17c
+  year: 2026
+  size: 1536x1024
+  note: 'Kho tối chung chung (vị trí thật của kính thứ hai không công bố): khác bg_rochester_reinraum (phòng sạch sáng ch01/ch09_1)
+    để không đứng thay cho nơi cụ thể. Dùng ở ch09_s09 (góc 3/4, đẩy vào) và ch09_s10 (toàn cảnh, lùi xa).'
+subj_teile_kisten:
+  kind: sabaan
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: Diorama model of a small group of three closed equipment shipping crates of different sizes on a low pallet, plain
+    matte light-grey surfaces with simple metal corner brackets, one crate partly draped with a pale protective cover. Viewed
+    from a 3/4 front angle, soft cool top light from the upper left matching a dark storage hall, gentle shadows. Matte clay-model
+    look, not a photograph. Group centred, filling about 70% of the frame height, generous transparent margin. Pure transparent
+    background (PNG alpha), crisp anti-aliased edges, no text, no stencil markings, no labels, no logos, no flags, no people.
+  refs: []
+  facts:
+  - F17c
+  year: 2026
+  size: 1536x1024
+  note: Kiện linh kiện cho kính thứ ba (câu "die Teile für ein drittes"), chung chung, không vật có tên nên không cần refs.
+    Đặt bên phải kính phủ bạt ở ch09_s09 (x 0.74, w 0.2), nằm trong khung 4 góc.
+subj_teleskop_verhuellt:
+  kind: sabaan
+  origin: ai
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  prompt: 'Diorama model of a large round space-telescope body standing upright on a low wheeled transport stand, completely
+    wrapped in a pale silver-grey protective cover sheet that is cinched with straps; only the overall shape shows through
+    the sheet: a short wide cylinder with a circular front frame and a few struts at the back, matching the silhouette in
+    the reference image. Viewed from a 3/4 front angle, soft cool top light from the upper left, gentle shadows. Matte clay-model
+    look, not a photograph. Object centred, filling about 80% of the frame height, generous transparent margin on all sides.
+    Pure transparent background (PNG alpha), crisp anti-aliased edges, no text, no labels, no logos, no flags, no people.'
+  refs:
+  - media/ref/F24_184.jpg
+  facts:
+  - F01
+  - F17c
+  year: 2026
+  size: 1024x1024
+  note: 'Kính thứ hai dưới tấm phủ, chung chung: không lộ chi tiết phần cứng Roman (không chiếu gương Roman ở câu lỗi gương),
+    không vẽ vết lỗi. Ref F24 @184.9 chỉ để bám dáng khung tròn 2,4 m. PNG vuông, edl h = w*16/9. Neo callout TELESKOP 2 (980,330)
+    ở mép trên phải tấm phủ ch09_s09. Qua check_cutout.py.'
+subj_roman_bus_unten:
+  kind: sabaan
+  origin: real_cutout
+  src: media/raw/F54-Roman-Space-Telescope-Lift-to-Work-Stand-2026-06-26-KSC-2026.jpg
+  footage: F54
+  license: Public Domain (NASA)
+  credit: NASA
+  url: https://images-assets.nasa.gov/image/KSC-20260626-PH-SER01_0007/KSC-20260626-PH-SER01_0007~large.jpg
+  note: 'Tách nền đài quan sát Roman treo trên cẩu, nhìn từ dưới lên: giữ trọn khối tàu mẹ bọc bạc (lục giác, các khối đỡ
+    đỏ), vòng nối và đĩa ăng-ten đen ở đầu dưới, tấm pin nâu đỏ và tấm chắn bạc phía trên tới mép trên của tấm chắn; bỏ trần,
+    đèn, tường, dây cáp/dây treo trắng (xóa cả đoạn dây chạy ngang qua đĩa đen), biển EDERER. Xuất PNG vuông 1024x1024 nền
+    trong, chủ thể giữa, lề ~8% (edl h = w*16/9). Nền gốc trắng sáng: soi kỹ viền bạc, chạy check_cutout.py --soften nếu viền
+    sáng. Dùng ở ch07_s21 (x 0.36, w 0.30). Sau khi có ảnh, người chạy máy dời khung 4 góc (470,420,440x320) ôm đúng khối
+    tàu mẹ lục giác + đĩa đen (phần cảm biến sao, pin nằm ở khối này theo F33; chú thích neo ở góc khung, noAnchor, không
+    chỉ vào linh kiện cụ thể), kiểm hộp STERNSENSOREN (lx 390, ey 370) và BATTERIEN (lx 390, ey 790) ngoài mặt nạ alpha.'
+  facts:
+  - F33
+  year: 2026
+  size: 1024x1024
+subj_roman_observatorium_flip:
+  kind: sabaan
+  origin: real_cutout
+  src: media/raw/F55-Roman-Space-Telescope-Rotate-to-Vertical-2026-06-25-KSC-2026.jpg
+  footage: F55
+  license: Public Domain (NASA)
+  credit: NASA
+  url: https://images-assets.nasa.gov/image/KSC-20260625-PH-SER01_0001/KSC-20260625-PH-SER01_0001~large.jpg
+  edit: 'bearbeitet: freigestellt, gespiegelt (lật ngang để tấm chắn nắng quay về Mặt Trời trong sa bàn L2)'
+  note: 'Tách nền đài quan sát Roman hoàn chỉnh (thân bọc bạc, tấm pin mặt trời nâu đỏ, khối tàu mẹ phía dưới) tới vòng nối
+    ngay trên giá xoay trắng; bỏ giá xoay KOIKE, người, cờ, logo trên tường. Xoay khoảng -25° cho trục dọc đứng thẳng (kính
+    "đứng một mình"). Mép dưới ở vòng nối mờ dần sang trong suốt (~8% chiều cao) để không có vết cắt cứng. Xuất PNG vuông
+    1024x1024 nền trong, chủ thể giữa, lề ~8% (edl h = w*16/9). Nền gốc trắng sáng: soi kỹ viền bạc/trắng, chạy check_cutout.py
+    --soften nếu viền sáng. Ảnh chụp KSC 2026 của chính chiếc kính đã xong; dùng ở ch05_s27 (giả định "kính xong mà không
+    phóng", 2025) chỉ như sa bàn, không khẳng định là cảnh thật năm 2025. Không dùng F63 vì F63 vừa hiện ở ch05_s26 ngay trước.'
+  facts:
+  - F40
+  - F07
+  year: 2026
+  size: 1024x1024

@@ -1,0 +1,783 @@
+{
+ "chapter": "ch05",
+ "chapter_bar": {
+  "left": "2021",
+  "right": "Aug. 2026"
+ },
+ "notes": [
+  "Ba đoạn minh họa ch05_1 (a), ch05_5 (a), ch05_8 (b + PAUSE 1.5s) bám sát y_do, dùng khung 4 góc và chú thích kỹ thuật 45 độ, chủ thể cách đáy >= 180 px.",
+  "ch05_2 không đặt thẻ nhân vật cho Julie McEnery vì đã/sẽ hiện ngay ở phụ đề tiếng gốc o02.",
+  "ch05_6 đặt thẻ Cấp 1 hero (APRIL 2025 / FAST FERTIG · 3,5 MRD. $) trên cảnh F23@21.8 kéo dài ~4 s.",
+  "ch05_9 dùng F17@57.8 (gương Roman) + F16@30.6 + F23@96.7 (kính hoàn chỉnh) để khép vòng tròn câu chuyện."
+ ],
+ "scenes": [
+  {
+   "id": "ch05_s01",
+   "ch": "ch05",
+   "at": "ch05_1",
+   "kind": "illus",
+   "year": 2021,
+   "why": "Sơ đồ hai khối Nhà Trắng đề xuất -> Quốc hội quyết tiền theo y_do.",
+   "illus_method": "a",
+   "illus_reason": "Giải thích cơ chế ngân sách Mỹ (Nhà Trắng đề xuất, Quốc hội phê duyệt), không có tư liệu phim thật phù hợp.",
+   "illus": {
+    "method": "a",
+    "layers": [
+     {
+      "img": "bg_haushalt_ch05",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "h": 1.185,
+      "depth": 0.2,
+      "pan": 12
+     },
+     {
+      "img": "subj_vorschlag_mappe",
+      "role": "subject",
+      "x": 0.2775,
+      "y": 0.4374,
+      "w": 0.3421,
+      "h": 0.4059,
+      "depth": 0.55,
+      "pan": 14
+     },
+     {
+      "img": "subj_kongress_hammer",
+      "role": "subject",
+      "x": 0.6999,
+      "y": 0.4261,
+      "w": 0.3502,
+      "h": 0.4155,
+      "depth": 0.7,
+      "pan": -14
+     }
+    ],
+    "items": [
+     {
+      "tag": "line",
+      "x1": 740,
+      "y1": 454,
+      "x2": 1140,
+      "y2": 454,
+      "color": "ice",
+      "width": 3,
+      "at": "ch05_1:Kongress",
+      "dur": 1.0
+     },
+     {
+      "tag": "path",
+      "d": "M1112,436 L1142,454 L1112,472",
+      "color": "ice",
+      "width": 3,
+      "at": "ch05_1:Kongress+0.9",
+      "dur": 0.3
+     }
+    ],
+    "brackets": [],
+    "callouts": [
+     {
+      "at": "ch05_1:Weiße",
+      "ax": 560,
+      "ay": 360,
+      "ex": 440,
+      "ey": 240,
+      "lx": 400,
+      "text": "WEISSES HAUS",
+      "sub": "Haushaltsvorschlag"
+     },
+     {
+      "at": "ch05_1:Kongress+0.3",
+      "ax": 1490,
+      "ay": 525,
+      "ex": 1560,
+      "ey": 455,
+      "lx": 1600,
+      "text": "KONGRESS",
+      "sub": "bewilligt das Geld"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.08,
+      "tilt": 8,
+      "x": 0,
+      "y": 10
+     },
+     "to": {
+      "s": 1.0,
+      "tilt": 0,
+      "x": 0,
+      "y": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "ch05_s34",
+   "ch": "ch05",
+   "at": "ch05_1:Im",
+   "kind": "illus",
+   "year": 2021,
+   "why": "Dòng Roman trống ở đề xuất 2021 rồi được Quốc hội giữ.",
+   "illus_method": "a",
+   "illus_reason": "Giải thích cơ chế ngân sách Mỹ (Nhà Trắng đề xuất, Quốc hội phê duyệt), không có tư liệu phim thật phù hợp.",
+   "illus": {
+    "method": "a",
+    "layers": [
+     {
+      "img": "bg_haushalt_ch05",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "h": 1.185,
+      "depth": 0.2,
+      "pan": -12
+     },
+     {
+      "img": "subj_vorschlag_mappe",
+      "role": "subject",
+      "x": 0.1585,
+      "y": 0.4104,
+      "w": 0.2052,
+      "h": 0.2429,
+      "depth": 0.35,
+      "pan": 10
+     },
+     {
+      "img": "subj_teleskop_body",
+      "role": "subject",
+      "x": 0.62,
+      "y": 0.42,
+      "w": 0.28,
+      "h": 0.498,
+      "depth": 0.7,
+      "pan": -18
+     }
+    ],
+    "items": [],
+    "brackets": [
+     {
+      "at": "ch05_1:Der#2",
+      "x": 964,
+      "y": 228,
+      "w": 452,
+      "h": 452
+     }
+    ],
+    "callouts": [
+     {
+      "at": "ch05_1:fehlt",
+      "until": "ch05_1:Der#2",
+      "ax": 1030,
+      "ay": 300,
+      "ex": 910,
+      "ey": 180,
+      "lx": 870,
+      "text": "ROMAN · 2021",
+      "sub": "nicht im Vorschlag",
+      "tone": "danger"
+     },
+     {
+      "at": "ch05_1:Der#2+0.3",
+      "ax": 1380,
+      "ay": 600,
+      "ex": 1480,
+      "ey": 700,
+      "lx": 1520,
+      "text": "KONGRESS",
+      "sub": "finanziert weiter"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0,
+      "x": 40,
+      "y": 0
+     },
+     "to": {
+      "s": 1.12,
+      "x": -70,
+      "y": -10
+     }
+    }
+   }
+  },
+  {
+   "id": "ch05_s02",
+   "ch": "ch05",
+   "at": "ch05_2",
+   "kind": "clip",
+   "src": "F26",
+   "in": 25.0,
+   "year": 2024,
+   "why": "Kỹ sư phòng sạch ngước nhìn thiết bị, khớp lời các kỹ sư phải chế tạo tiếp mà chưa biết có được phóng."
+  },
+  {
+   "id": "ch05_s03",
+   "ch": "ch05",
+   "at": "ch05_2+1.9",
+   "kind": "clip",
+   "src": "F26",
+   "in": 68.1,
+   "year": 2024,
+   "why": "Nhóm kỹ sư phòng sạch giữ và quan sát cụm hình trụ đang treo, nối nhịp chế tạo khẩn trương."
+  },
+  {
+   "id": "ch05_s04",
+   "ch": "ch05",
+   "at": "ch05_2+5.6",
+   "kind": "clip",
+   "src": "F26",
+   "in": 79.8,
+   "year": 2024,
+   "why": "Kỹ thuật viên trao đổi cạnh cụm thiết bị bọc bạc trong phòng sạch, khớp câu họ có rất nhiều việc phải làm."
+  },
+  {
+   "id": "ch05_s05",
+   "ch": "ch05",
+   "at": "ch05_2:Denn",
+   "kind": "clip",
+   "src": "F25",
+   "in": 91.2,
+   "year": 2024,
+   "why": "Cận cảnh mặt gương chính hình tròn của Roman, cắt đúng từ mở đầu câu nói về chiếc gương gián điệp."
+  },
+  {
+   "id": "ch05_s06",
+   "ch": "ch05",
+   "at": "ch05_2:Denn+1.9",
+   "kind": "clip",
+   "src": "F25",
+   "in": 52.6,
+   "year": 2024,
+   "why": "Cấu trúc che sáng đen bung lên trong buồng thử cùng kỹ sư, thể hiện quá trình cải tạo toàn diện."
+  },
+  {
+   "id": "ch05_s07",
+   "ch": "ch05",
+   "at": "ch05_2:Julie",
+   "kind": "clip",
+   "src": "F16",
+   "in": 26.4,
+   "year": 2026,
+   "why": "Tay găng xanh đưa một chi tiết qua trước cụm thiết bị Roman: công việc cải tạo."
+  },
+  {
+   "id": "ch05_s08",
+   "ch": "ch05",
+   "at": "ch05_2:wie",
+   "kind": "clip",
+   "src": "F26",
+   "in": 84.3,
+   "year": 2024,
+   "why": "Tay găng xanh bên cụm điều khiển, khớp lượng công việc trong khâu cải tạo, dẫn vào o02."
+  },
+  {
+   "id": "ch05_s09",
+   "ch": "ch05",
+   "at": "o02",
+   "kind": "clip",
+   "src": "F12a",
+   "in": 5.35,
+   "speaker_shot": true,
+   "year": 2026,
+   "why": "Tiếng gốc o02: Julie McEnery giải thích phải cải tạo cấu trúc để kính hoạt động ở nhiệt độ thấp."
+  },
+  {
+   "id": "ch05_s10",
+   "ch": "ch05",
+   "at": "ch05_3",
+   "kind": "clip",
+   "src": "F25",
+   "in": 61.2,
+   "year": 2024,
+   "why": "Cửa buồng thử chân không nhiệt khổng lồ trượt mở (F25 1:01.2 theo y_do), minh chứng món quà không tự lắp thành kính."
+  },
+  {
+   "id": "ch05_s11",
+   "ch": "ch05",
+   "at": "ch05_3+1.9",
+   "kind": "clip",
+   "src": "F25",
+   "in": 36.9,
+   "year": 2024,
+   "why": "Kiện phần cứng lớn được cẩu cạnh bàn nâng: kính không tự dựng lên được."
+  },
+  {
+   "id": "ch05_s12",
+   "ch": "ch05",
+   "at": "ch05_4",
+   "kind": "clip",
+   "src": "F26",
+   "in": 120.0,
+   "year": 2024,
+   "why": "Kỹ thuật viên với tay móc cẩu cạnh cụm thiết bị bọc bạc (F26 2:00 theo y_do), mở chuỗi lắp ráp từng năm."
+  },
+  {
+   "id": "ch05_s13",
+   "ch": "ch05",
+   "at": "ch05_4:Spiegel",
+   "kind": "clip",
+   "src": "F16",
+   "in": 44.5,
+   "year": 2026,
+   "why": "Khối thiết bị treo trên sàn thao tác khi bắt đầu liệt kê gương, camera."
+  },
+  {
+   "id": "ch05_s36",
+   "ch": "ch05",
+   "at": "ch05_4:Gehäuse",
+   "kind": "clip",
+   "src": "F16",
+   "in": 17.9,
+   "year": 2026,
+   "why": "Cụm pin mặt trời lớn mở ra, khớp 'Gehäuse, Solarzellen'."
+  },
+  {
+   "id": "ch05_s14",
+   "ch": "ch05",
+   "at": "ch05_4:Im+0.7",
+   "kind": "clip",
+   "src": "F16",
+   "in": 22.5,
+   "year": 2026,
+   "why": "Nắp che đen dựng lên từ thân kính bọc bạc nhìn từ trên cao (F16 0:22.5 theo y_do), khớp mùa xuân 2025 gần hoàn thành."
+  },
+  {
+   "id": "ch05_s15",
+   "ch": "ch05",
+   "at": "ch05_5",
+   "kind": "illus",
+   "year": 2025,
+   "why": "Trang đồ họa tối giản thể hiện dự thảo ngân sách 2026 rò rỉ với dòng gạch tên Roman theo y_do (không giả tài liệu thật).",
+   "illus_method": "a",
+   "illus_reason": "Tài liệu dự thảo ngân sách rò rỉ tháng 4/2025 không có tư liệu công cộng hợp pháp, dựng đồ họa kỹ thuật rõ ràng (F40).",
+   "illus": {
+    "method": "a",
+    "layers": [
+     {
+      "img": "bg_budget_entwurf_ch05",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "h": 1.185,
+      "depth": 0.2,
+      "pan": 10
+     },
+     {
+      "img": "subj_entwurf_blatt",
+      "role": "subject",
+      "x": 0.4185,
+      "y": 0.459,
+      "w": 0.344,
+      "h": 0.864,
+      "depth": 0.6,
+      "pan": -12
+     }
+    ],
+    "items": [],
+    "brackets": [
+     {
+      "at": "ch05_5:Darin",
+      "x": 570,
+      "y": 297,
+      "w": 345,
+      "h": 42,
+      "tone": "danger"
+     }
+    ],
+    "callouts": [
+     {
+      "at": "ch05_5+0.4",
+      "until": "ch05_5:Darin",
+      "ax": 1040,
+      "ay": 250,
+      "ex": 1150,
+      "ey": 140,
+      "lx": 1200,
+      "text": "BUDGETENTWURF 2026",
+      "sub": "durchgesickert · April 2025"
+     },
+     {
+      "at": "ch05_5:Darin+0.5",
+      "ax": 1010,
+      "ay": 320,
+      "ex": 1140,
+      "ey": 450,
+      "lx": 1190,
+      "text": "ROMAN: STREICHEN",
+      "sub": "Vorschlag des Präsidenten",
+      "tone": "danger"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0,
+      "tilt": 10,
+      "x": 0,
+      "y": 20
+     },
+     "to": {
+      "s": 1.12,
+      "tilt": 0,
+      "x": 80,
+      "y": -60
+     }
+    }
+   }
+  },
+  {
+   "id": "ch05_s16",
+   "ch": "ch05",
+   "at": "ch05_6",
+   "kind": "clip",
+   "src": "F25",
+   "in": 49.2,
+   "year": 2024,
+   "why": "Tấm che khẩu độ trên khung chờ lắp: đang chờ tích hợp cuối và thử nghiệm."
+  },
+  {
+   "id": "ch05_s17",
+   "ch": "ch05",
+   "at": "ch05_6+3.0",
+   "kind": "clip",
+   "src": "F17",
+   "in": 53.0,
+   "year": 2026,
+   "why": "Kỹ thuật viên trên sàn nâng kéo tấm phủ bạc khỏi kính (F17 0:53 theo y_do), giữ nhịp gọn trước cảnh tích hợp."
+  },
+  {
+   "id": "ch05_s18",
+   "ch": "ch05",
+   "at": "ch05_6+4.4",
+   "kind": "clip",
+   "src": "F17",
+   "in": 55.9,
+   "year": 2026,
+   "why": "Cụm thiết bị bọc bạc treo trên cao xoay góc trong nhà lắp ráp, chuyển mượt sang cảnh cẩu ghép chính."
+  },
+  {
+   "id": "ch05_s19",
+   "ch": "ch05",
+   "at": "ch05_6:Es",
+   "kind": "clip",
+   "src": "F23",
+   "in": 62.4,
+   "year": 2024,
+   "why": "Kỹ thuật viên trên sàn nâng làm việc quanh cụm kính Roman, khớp tiến độ có thể phóng thu 2026.",
+   "caption": "Integration im Reinraum · NASA Goddard"
+  },
+  {
+   "id": "ch05_s35",
+   "ch": "ch05",
+   "at": "ch05_6:Zugesagt",
+   "kind": "clip",
+   "src": "F23",
+   "in": 31.4,
+   "year": 2024,
+   "why": "Nắp thùng trượt ra để lộ cụm quang học, khớp câu hẹn phóng tháng 5/2027."
+  },
+  {
+   "id": "ch05_s20",
+   "ch": "ch05",
+   "at": "ch05_6:Ein",
+   "kind": "clip",
+   "src": "F23",
+   "in": 21.8,
+   "year": 2024,
+   "why": "Cụm thiết bị Roman trên khung đỡ trong phòng sạch lớn, thẻ Cấp 1 mốc 3,5 tỷ USD theo y_do."
+  },
+  {
+   "id": "ch05_s21",
+   "ch": "ch05",
+   "at": "ch05_6:Fast",
+   "kind": "clip",
+   "src": "F26",
+   "in": 124.2,
+   "year": 2024,
+   "why": "Toàn cảnh phòng sạch lớn từ trên cao với đầy đủ giàn đỡ và kỹ sư, nhấn quy mô đài thiên văn sắp xong nhưng bị đưa vào danh sách cắt."
+  },
+  {
+   "id": "ch05_s22",
+   "ch": "ch05",
+   "at": "ch05_7",
+   "kind": "clip",
+   "src": "F26",
+   "in": 72.2,
+   "year": 2024,
+   "why": "Cận cảnh kỹ sư giữ cạnh trụ kim loại có gân trong phòng sạch khi nhắc lần thứ tư Nhà Trắng muốn cắt ngân sách."
+  },
+  {
+   "id": "ch05_s23",
+   "ch": "ch05",
+   "at": "ch05_7+2.6",
+   "kind": "clip",
+   "src": "F23",
+   "in": 28.6,
+   "year": 2024,
+   "why": "Thùng vận chuyển bạc cỡ lớn tiến qua cửa nhà xưởng NASA, nối nhịp công việc thực tế đối lập với tranh cãi ngân sách."
+  },
+  {
+   "id": "ch05_s24",
+   "ch": "ch05",
+   "at": "ch05_7+5.3",
+   "kind": "clip",
+   "src": "F24",
+   "in": 67.6,
+   "year": 2024,
+   "why": "Cầu trục di chuyển kiện phần cứng qua nhóm kỹ sư dưới cờ Mỹ trong nhà xưởng khi nhắc Quốc hội Mỹ nhiều lần cứu chương trình."
+  },
+  {
+   "id": "ch05_s25",
+   "ch": "ch05",
+   "at": "ch05_7+7.4",
+   "kind": "clip",
+   "src": "F25",
+   "in": 26.9,
+   "year": 2024,
+   "why": "Tấm chắn pin mặt trời trên giá đỡ, nối sang ảnh F63."
+  },
+  {
+   "id": "ch05_s26",
+   "ch": "ch05",
+   "at": "ch05_7+9.8",
+   "kind": "still",
+   "src": "F63",
+   "motion": "auto",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.45
+   },
+   "year": 2025,
+   "why": "Ảnh thật GSFC chụp 02/07/2025 (đúng năm theo y_do) kính Roman dưới ánh đèn xanh lục ấn tượng, khớp câu đài thiên văn được chờ đợi nhưng lại bị đem ra bàn cãi."
+  },
+  {
+   "id": "ch05_s27",
+   "ch": "ch05",
+   "at": "ch05_8",
+   "kind": "illus",
+   "year": 2025,
+   "why": "Sa bàn kính hoàn chỉnh đứng một mình trong hall tối đèn tắt dần, gợi lại kho Rochester theo y_do, giữ khung tối cuối cho [PAUSE 1.5s].",
+   "illus_method": "b",
+   "illus_reason": "Kịch bản giả định kính hoàn chỉnh phải nằm kho nếu bị hủy, hồi tưởng kho Rochester; không có tư liệu phim. Ảnh thật F55 (đài quan sát hoàn chỉnh) và F24 (thân kính) cắt nền trên nền hall Rochester của ch01, máy lia ngang từ kính hoàn chỉnh sang thân kính.",
+   "illus": {
+    "method": "b",
+    "layers": [
+     {
+      "img": "bg_rochester_reinraum",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "h": 1.185,
+      "depth": 0.25,
+      "pan": 14
+     },
+     {
+      "img": "subj_roman_observatorium",
+      "role": "subject",
+      "x": 0.34,
+      "y": 0.39,
+      "w": 0.3,
+      "h": 0.533,
+      "depth": 0.75,
+      "pan": 16
+     },
+     {
+      "img": "subj_teleskop_body",
+      "role": "subject",
+      "x": 0.74,
+      "y": 0.45,
+      "w": 0.2,
+      "h": 0.356,
+      "depth": 0.4,
+      "pan": 8
+     }
+    ],
+    "items": [],
+    "brackets": [
+     {
+      "at": "ch05_8:Genau",
+      "x": 1260,
+      "y": 325,
+      "w": 322,
+      "h": 322
+     }
+    ],
+    "callouts": [
+     {
+      "at": "ch05_8+0.6",
+      "until": "ch05_8:Genau",
+      "ax": 760,
+      "ay": 286,
+      "ex": 880,
+      "ey": 166,
+      "lx": 920,
+      "text": "ROMAN",
+      "sub": "fertig · ohne Start"
+     },
+     {
+      "at": "ch05_8:In#2",
+      "ax": 1440,
+      "ay": 630,
+      "ex": 1540,
+      "ey": 730,
+      "lx": 1500,
+      "text": "ROCHESTER, NEW YORK",
+      "sub": "Reinraum"
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.12,
+      "x": 260,
+      "y": 0
+     },
+     "to": {
+      "s": 1.12,
+      "x": -200,
+      "y": -10
+     }
+    }
+   }
+  },
+  {
+   "id": "ch05_s28",
+   "ch": "ch05",
+   "at": "ch05_9",
+   "kind": "clip",
+   "src": "F17",
+   "in": 57.8,
+   "year": 2026,
+   "why": "Cận gương tròn ánh xanh của Roman dưới biểu ngữ NASA Goddard khi lời nói khép lại vòng tròn với câu hỏi tiêu đề."
+  },
+  {
+   "id": "ch05_s29",
+   "ch": "ch05",
+   "at": "ch05_9+2.0",
+   "kind": "clip",
+   "src": "F16",
+   "in": 30.6,
+   "year": 2026,
+   "why": "Cụm kính Roman phủ đen giữa sàn nâng đỏ (y_do F16 0:30.6): khép vòng tròn khi nhắc NRO cho gương vì không cần nữa."
+  },
+  {
+   "id": "ch05_s30",
+   "ch": "ch05",
+   "at": "ch05_9:Jetzt",
+   "kind": "clip",
+   "src": "F23",
+   "in": 96.7,
+   "year": 2024,
+   "why": "Kính hoàn chỉnh và hai sàn nâng nhìn từ trên cao: chính chiếc kính đã xong lại đứng trước nguy cơ bị bỏ."
+  },
+  {
+   "id": "ch05_s31",
+   "ch": "ch05",
+   "at": "ch05_10",
+   "kind": "clip",
+   "src": "F08",
+   "in": 75.6,
+   "year": 2026,
+   "why": "Xe kéo đưa vỏ chóp NASA ROMAN ra khỏi nhà xưởng vào ban đêm (F08 theo y_do), mở bước ngoặt Roman vẫn tiếp tục theo kế hoạch."
+  },
+  {
+   "id": "ch05_s33",
+   "ch": "ch05",
+   "at": "ch05_10:Ende",
+   "kind": "clip",
+   "src": "F28",
+   "in": 75.7,
+   "year": 2026,
+   "why": "Tên lửa Falcon Heavy mang kính Roman đứng trên bệ phóng 39A ven biển Florida (quay 29/08/2026), khớp chính xác mốc cuối tháng 8/2026.",
+   "infocard": {
+    "type": "time",
+    "text": "Ende August 2026 · Kennedy Space Center",
+    "at": 0.3
+   }
+  }
+ ],
+ "assets_can_tao": [
+  {
+   "id": "bg_haushalt_ch05",
+   "role": "bg",
+   "kind": "9router",
+   "scenes": [
+    "ch05_s01",
+    "ch05_s34"
+   ],
+   "note": "khai ở images.yaml (ch05)"
+  },
+  {
+   "id": "subj_vorschlag_mappe",
+   "role": "subject",
+   "kind": "9router",
+   "scenes": [
+    "ch05_s01",
+    "ch05_s34"
+   ],
+   "note": "khai ở images.yaml (ch05), vật chung chung"
+  },
+  {
+   "id": "subj_kongress_hammer",
+   "role": "subject",
+   "kind": "9router",
+   "scenes": [
+    "ch05_s01"
+   ],
+   "note": "khai ở images.yaml (ch05), vật chung chung"
+  },
+  {
+   "id": "bg_budget_entwurf_ch05",
+   "role": "bg",
+   "kind": "9router",
+   "scenes": [
+    "ch05_s15"
+   ],
+   "note": "khai ở images.yaml (ch05)"
+  },
+  {
+   "id": "subj_entwurf_blatt",
+   "role": "subject",
+   "kind": "9router",
+   "scenes": [
+    "ch05_s15"
+   ],
+   "note": "khai ở images.yaml (ch05), trang trống không chữ"
+  },
+  {
+   "id": "subj_roman_observatorium",
+   "role": "subject",
+   "kind": "real_cutout",
+   "from": "F55",
+   "scenes": [
+    "ch05_s27"
+   ],
+   "note": "khai ở images.yaml (ch05); không dùng F63 vì F63 vừa hiện ở ch05_s26 ngay trước"
+  },
+  {
+   "id": "subj_teleskop_body",
+   "role": "subject",
+   "kind": "real_cutout",
+   "from": "F24",
+   "scenes": [
+    "ch05_s34",
+    "ch05_s27"
+   ],
+   "note": "đã khai ở images.yaml (ch01), dùng lại"
+  },
+  {
+   "id": "bg_rochester_reinraum",
+   "role": "bg",
+   "kind": "9router",
+   "scenes": [
+    "ch05_s27"
+   ],
+   "note": "đã khai ở images.yaml (ch01), dùng lại có chủ ý: callback kho Rochester"
+  }
+ ]
+}

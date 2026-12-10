@@ -1,0 +1,77 @@
+{
+ "episode": "E008",
+ "out": "PA1-warum-spione.jpg",
+ "scene_note": "Sơ đồ đồ họa: Trái Đất thật + mũi tên trắng vẽ ra bầu trời, ảnh khảm thật, kính Roman thật tách nền; không dựng cảnh trên quỹ đạo, ai cũng thấy là đồ họa ghép",
+ "layers": [
+  {
+   "id": "bg",
+   "role": "bg",
+   "file": "bg-pa1.png",
+   "origin": "real",
+   "source": "F103 NASA khảm Dải Ngân Hà 07/12/2026 + NASA AS17-148-22727 (Trái Đất, Apollo 17); mũi tên vẽ code",
+   "license": "PD (NASA)",
+   "people": "none"
+  },
+  {
+   "id": "ghost",
+   "role": "ghost",
+   "file": "../../media/raw/F122-NRO-headquarters-Chantilly-aerial-at-night.jpg",
+   "origin": "real",
+   "source": "F122 Wikimedia Commons, Trevor Paglen: trụ sở NRO Chantilly",
+   "license": "CC0",
+   "people": "none",
+   "blur": 18,
+   "opacity": 0.1,
+   "box": [
+    0.0,
+    0.55,
+    0.6,
+    1.0
+   ]
+  },
+  {
+   "id": "subj",
+   "role": "subject",
+   "file": "subj-f120-rot.png",
+   "origin": "real_cutout",
+   "source": "F120 NASA/Chris Gunn: soi gương chính Roman (Wikimedia Commons); tách nền, xoay 56 độ (bearbeitet)",
+   "license": "PD (NASA)",
+   "center": [
+    0.815,
+    0.5
+   ],
+   "height": 1.02,
+   "people": "none",
+   "shadow": true
+  },
+  {
+   "id": "sodo",
+   "role": "atmo",
+   "origin": "code",
+   "grain": 0,
+   "file": "overlay-pa1.png",
+   "opacity": 1.0,
+   "blend": "screen"
+  }
+ ],
+ "scrim": {
+  "solid": 0.0,
+  "fade": 0.3,
+  "alpha": 40
+ },
+ "lines": [
+  {
+   "text": "WARUM SCHENKTEN",
+   "size": 104,
+   "color": "white"
+  },
+  {
+   "text": "SPIONE DAS?",
+   "size": 160,
+   "color": "yellow"
+  }
+ ],
+ "text_x": 34,
+ "text_y": 424,
+ "line_gap": 4
+}

@@ -1,0 +1,1090 @@
+{
+ "chapter": "ch01",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch01_2.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch01_2.s1",
+   "at": "ch01_2",
+   "seg": "ch01_2",
+   "text": "Wieso hat ein Geheimdienst überhaupt übrige Teleskope? Weil Spionagesatelliten im Kern Teleskope sind.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F80",
+     "src": "F80",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "F82",
+     "src": "F82",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_01.jpg",
+   "id": "ch01_2.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch01_2.s2",
+   "at": "ch01_2:Nur",
+   "seg": "ch01_2",
+   "text": "Nur zeigen sie nicht ins All, sondern auf die Erde. Und wer solche Satelliten baut, hat manchmal mehr Teile, als am Ende fliegen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F80",
+     "src": "F80",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "F82",
+     "src": "F82",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch01_4.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch01_4.s1",
+   "at": "ch01_4",
+   "seg": "ch01_4",
+   "text": "Eine Sprecherin der NRO nennt immerhin das Alter. Gebaut wurde die Hardware Ende der Neunzigerjahre und Anfang der Zweitausender.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@38.8",
+     "src": "F24",
+     "start": 38.83,
+     "end": 40.8,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F24@40.8",
+     "src": "F24",
+     "start": 40.83,
+     "end": 43.1,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch01_4.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch01_4.s2",
+   "at": "ch01_4:Seitdem",
+   "seg": "ch01_4",
+   "text": "Seitdem wartet sie.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@38.8",
+     "src": "F24",
+     "start": 38.83,
+     "end": 40.8,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F24@40.8",
+     "src": "F24",
+     "start": 40.83,
+     "end": 43.1,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch01_6.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch01_6.s1",
+   "at": "ch01_6",
+   "seg": "ch01_6",
+   "text": "Daneben die Teile für ein drittes.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F23@40.1",
+     "src": "F23",
+     "start": 40.13,
+     "end": 44.5,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch01_7.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_7.s1",
+   "at": "ch01_7",
+   "seg": "ch01_7",
+   "text": "Was genau steht da also im Reinraum? Die Planetary Society zählt es später nüchtern auf. Teleskopkörper. Spiegel.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@184.3",
+     "src": "F24",
+     "start": 184.3,
+     "end": 185.7,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F25@87.0",
+     "src": "F25",
+     "start": 88.5,
+     "end": 91.17,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F25@96.7",
+     "src": "F25",
+     "start": 96.7,
+     "end": 99.5,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch01_7.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_7.s2",
+   "at": "ch01_7:Und",
+   "seg": "ch01_7",
+   "text": "Und ein Radiator, der Wärme abführt. Die kleineren Fangspiegel lassen sich sogar bewegen und nachjustieren.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@184.3",
+     "src": "F24",
+     "start": 184.3,
+     "end": 185.7,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F25@87.0",
+     "src": "F25",
+     "start": 88.5,
+     "end": 91.17,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F25@96.7",
+     "src": "F25",
+     "start": 96.7,
+     "end": 99.5,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch01_8.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch01_8.s1",
+   "at": "ch01_8",
+   "seg": "ch01_8",
+   "text": "Was fehlt, ist alles, womit ein Teleskop tatsächlich ein Bild macht.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@101.0",
+     "src": "F24",
+     "start": 101.0,
+     "end": 108.3,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F24@115.5",
+     "src": "F24",
+     "start": 115.53,
+     "end": 117.9,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch01_8.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch01_8.s2",
+   "at": "ch01_8:Keine",
+   "seg": "ch01_8",
+   "text": "Keine Sternsensoren, um sich am Himmel auszurichten. Keine Filter. Keine Detektoren.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@101.0",
+     "src": "F24",
+     "start": 101.0,
+     "end": 108.3,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F24@115.5",
+     "src": "F24",
+     "start": 115.53,
+     "end": 117.9,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch01_8.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch01_8.s3",
+   "at": "ch01_8:Die",
+   "seg": "ch01_8",
+   "text": "Die Elektronik und die Bildsensoren hat man ausgebaut.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@101.0",
+     "src": "F24",
+     "start": 101.0,
+     "end": 108.3,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F24@115.5",
+     "src": "F24",
+     "start": 115.53,
+     "end": 117.9,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch01_9.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_9.s1",
+   "at": "ch01_9",
+   "seg": "ch01_9",
+   "text": "Man kann es sich wie ein teures Kameraobjektiv vorstellen. Erstklassige Optik. Aber ohne Kamera dahinter.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F25@95.1",
+     "src": "F25",
+     "start": 95.1,
+     "end": 95.7,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F25@95.7",
+     "src": "F25",
+     "start": 95.7,
+     "end": 95.73,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F25@96.2",
+     "src": "F25",
+     "start": 96.23,
+     "end": 96.7,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch01_9.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_9.s2",
+   "at": "ch01_9:Damit",
+   "seg": "ch01_9",
+   "text": "Damit macht man kein einziges Foto.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@45.8",
+     "src": "F24",
+     "start": 45.83,
+     "end": 47.3,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F25@95.7",
+     "src": "F25",
+     "start": 95.7,
+     "end": 95.73,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F25@96.2",
+     "src": "F25",
+     "start": 96.23,
+     "end": 96.7,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch01_10.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_10.s1",
+   "at": "ch01_10",
+   "seg": "ch01_10",
+   "text": "Wie wertvoll die Teile trotzdem sind, sieht man erst Jahre später. Jackie Townsend ist Projektleiterin von Roman.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F12@1812.5*",
+     "src": "F12",
+     "start": 1812.5,
+     "end": 1815.4,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F12@1835.0*",
+     "src": "F12",
+     "start": 1835.0,
+     "end": 1838.5,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F12@1838.5*",
+     "src": "F12",
+     "start": 1838.5,
+     "end": 1842.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch01_10.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_10.s2",
+   "at": "ch01_10:Im",
+   "seg": "ch01_10",
+   "text": "Im Juli 2026, kurz vor dem Start, blickt sie auf diese Hardware zurück.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F12@1812.5*",
+     "src": "F12",
+     "start": 1812.5,
+     "end": 1815.4,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F12@1835.0*",
+     "src": "F12",
+     "start": 1835.0,
+     "end": 1838.5,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F12@1838.5*",
+     "src": "F12",
+     "start": 1838.5,
+     "end": 1842.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_09.jpg",
+   "id": "ch01_11.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch01_11.s1",
+   "at": "ch01_11",
+   "seg": "ch01_11",
+   "text": "Für Ingenieure ist das viel wert. Diese Arbeit muss die NASA nicht noch einmal machen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F12@1828.0*",
+     "src": "F12",
+     "start": 1828.0,
+     "end": 1831.5,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F12@1831.5*",
+     "src": "F12",
+     "start": 1831.5,
+     "end": 1835.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_10.jpg",
+   "id": "ch01_12.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch01_12.s1",
+   "at": "ch01_12",
+   "seg": "ch01_12",
+   "text": "Woher solche Spiegel kommen, sagt die NRO nicht. Bekannt ist nur eines.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@69.9",
+     "src": "F24",
+     "start": 72.0,
+     "end": 75.5,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F73",
+     "src": "F73",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_10.jpg",
+   "id": "ch01_12.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch01_12.s2",
+   "at": "ch01_12:Die#2",
+   "seg": "ch01_12",
+   "text": "Die großen Spionagesatelliten der Serie KH-11 tragen ebenfalls Spiegel von 2,4 Metern.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@69.9",
+     "src": "F24",
+     "start": 72.0,
+     "end": 75.5,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F73",
+     "src": "F73",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_10.jpg",
+   "id": "ch01_12.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch01_12.s3",
+   "at": "ch01_12:Genau",
+   "seg": "ch01_12",
+   "text": "Genau so groß ist auch der Spiegel von Hubble. Ob die Teile in Rochester zu diesen Satelliten gehören, ist offiziell nie bestätigt worden.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@69.9",
+     "src": "F24",
+     "start": 72.0,
+     "end": 75.5,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F73",
+     "src": "F73",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_11.jpg",
+   "id": "ch01_13.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_13.s1",
+   "at": "ch01_13",
+   "seg": "ch01_13",
+   "text": "Klar ist dagegen, dass die NRO ihr Angebot nicht ohne Bedingung macht.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F17@49.1",
+     "src": "F17",
+     "start": 49.1,
+     "end": 50.53,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F17@50.5",
+     "src": "F17",
+     "start": 50.53,
+     "end": 51.3,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F17@52.1",
+     "src": "F17",
+     "start": 52.07,
+     "end": 53.0,
+     "still": null
+    }
+   ]
+  }
+ ],
+ "tokens": 15730,
+ "frames": {
+  "file": 66,
+  "cache": 6
+ },
+ "more": [
+  {
+   "page": "more_ch01_13.s1_1_01.jpg",
+   "id": "ch01_13.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch01_13.s1",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F17@51.3",
+     "src": "F17",
+     "start": 51.3,
+     "end": 52.07
+    }
+   ]
+  },
+  {
+   "page": "more_ch01_4.s1_1_01.jpg",
+   "id": "ch01_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_4.s1",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F24@29.0",
+     "src": "F24",
+     "start": 28.97,
+     "end": 33.9
+    },
+    {
+     "tag": "D",
+     "sid": "F24@33.9",
+     "src": "F24",
+     "start": 33.9,
+     "end": 38.0
+    },
+    {
+     "tag": "E",
+     "sid": "F24@21.7",
+     "src": "F24",
+     "start": 21.73,
+     "end": 28.97
+    }
+   ]
+  },
+  {
+   "page": "more_ch01_7.s1_1_01.jpg",
+   "id": "ch01_7.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_7.s1",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F24@95.4",
+     "src": "F24",
+     "start": 95.4,
+     "end": 98.27
+    },
+    {
+     "tag": "E",
+     "sid": "F24@75.5",
+     "src": "F24",
+     "start": 78.0,
+     "end": 78.37
+    },
+    {
+     "tag": "F",
+     "sid": "F24@84.1",
+     "src": "F24",
+     "start": 84.1,
+     "end": 89.83
+    }
+   ]
+  },
+  {
+   "page": "more_ch01_9.s1_1_01.jpg",
+   "id": "ch01_9.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_9.s1",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F24@151.4",
+     "src": "F24",
+     "start": 151.37,
+     "end": 154.6
+    },
+    {
+     "tag": "E",
+     "sid": "F24@171.7",
+     "src": "F24",
+     "start": 171.7,
+     "end": 177.2
+    },
+    {
+     "tag": "F",
+     "sid": "F24@148.9",
+     "src": "F24",
+     "start": 150.0,
+     "end": 151.37
+    }
+   ]
+  },
+  {
+   "page": "more_ch01_12.s1_1_01.jpg",
+   "id": "ch01_12.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_12.s1",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F25@83.2",
+     "src": "F25",
+     "start": 83.2,
+     "end": 85.23
+    },
+    {
+     "tag": "D",
+     "sid": "F25@91.2",
+     "src": "F25",
+     "start": 91.17,
+     "end": 93.2
+    },
+    {
+     "tag": "E",
+     "sid": "F25@61.2",
+     "src": "F25",
+     "start": 61.17,
+     "end": 63.2
+    }
+   ]
+  },
+  {
+   "page": "more_ch01_13.s1_2_01.jpg",
+   "id": "ch01_13.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_13.s1",
+   "cands": [
+    {
+     "tag": "E",
+     "sid": "F23@28.6",
+     "src": "F23",
+     "start": 28.57,
+     "end": 31.43
+    },
+    {
+     "tag": "F",
+     "sid": "F23@31.4",
+     "src": "F23",
+     "start": 31.43,
+     "end": 36.2
+    },
+    {
+     "tag": "G",
+     "sid": "F23@15.0",
+     "src": "F23",
+     "start": 15.0,
+     "end": 21.79
+    }
+   ]
+  },
+  {
+   "page": "more_ch01_4.s1_2_01.jpg",
+   "id": "ch01_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_4.s1",
+   "cands": [
+    {
+     "tag": "F",
+     "sid": "F24@67.6",
+     "src": "F24",
+     "start": 67.57,
+     "end": 69.87
+    },
+    {
+     "tag": "G",
+     "sid": "F24@59.9",
+     "src": "F24",
+     "start": 59.92,
+     "end": 64.27
+    },
+    {
+     "tag": "H",
+     "sid": "F24@49.2",
+     "src": "F24",
+     "start": 49.23,
+     "end": 51.37
+    }
+   ]
+  },
+  {
+   "page": "more_ch01_8.s2_1_01.jpg",
+   "id": "ch01_8.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_8.s2",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F24@117.9",
+     "src": "F24",
+     "start": 120.0,
+     "end": 122.07
+    },
+    {
+     "tag": "D",
+     "sid": "F24@131.9",
+     "src": "F24",
+     "start": 131.93,
+     "end": 135.0
+    },
+    {
+     "tag": "E",
+     "sid": "F24@143.3",
+     "src": "F24",
+     "start": 143.27,
+     "end": 146.17
+    }
+   ]
+  },
+  {
+   "page": "more_ch01_9.s1_2_01.jpg",
+   "id": "ch01_9.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_9.s1",
+   "cands": [
+    {
+     "tag": "G",
+     "sid": "F25@52.6",
+     "src": "F25",
+     "start": 52.57,
+     "end": 55.27
+    },
+    {
+     "tag": "H",
+     "sid": "F25@23.2",
+     "src": "F25",
+     "start": 23.17,
+     "end": 25.2
+    },
+    {
+     "tag": "I",
+     "sid": "F25@30.4",
+     "src": "F25",
+     "start": 30.4,
+     "end": 35.2
+    }
+   ]
+  },
+  {
+   "page": "more_ch01_13.s1_3_01.jpg",
+   "id": "ch01_13.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_13.s1",
+   "cands": [
+    {
+     "tag": "H",
+     "sid": "F17@36.9",
+     "src": "F17",
+     "start": 36.87,
+     "end": 44.77
+    },
+    {
+     "tag": "I",
+     "sid": "F17@21.6",
+     "src": "F17",
+     "start": 21.6,
+     "end": 28.8
+    },
+    {
+     "tag": "J",
+     "sid": "F17@14.4",
+     "src": "F17",
+     "start": 20.0,
+     "end": 21.6
+    }
+   ]
+  },
+  {
+   "page": "more_ch01_12.s1_2_01.jpg",
+   "id": "ch01_12.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch01_12.s1",
+   "cands": [
+    {
+     "tag": "F",
+     "sid": "F25@99.5",
+     "src": "F25",
+     "start": 100.0,
+     "end": 104.03
+    },
+    {
+     "tag": "G",
+     "sid": "F25@104.0",
+     "src": "F25",
+     "start": 104.03,
+     "end": 109.59
+    }
+   ]
+  },
+  {
+   "page": "more_ch01_9.s2_1_01.jpg",
+   "id": "ch01_9.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_9.s2",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F24@185.7",
+     "src": "F24",
+     "start": 186.0,
+     "end": 188.5
+    },
+    {
+     "tag": "E",
+     "sid": "F24@188.5",
+     "src": "F24",
+     "start": 188.5,
+     "end": 194.93
+    },
+    {
+     "tag": "F",
+     "sid": "F24@194.9",
+     "src": "F24",
+     "start": 194.93,
+     "end": 199.98
+    }
+   ]
+  },
+  {
+   "page": "more_ch01_10.s1_1_01.jpg",
+   "id": "ch01_10.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_10.s1",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F24@14.5",
+     "src": "F24",
+     "start": 14.48,
+     "end": 21.0
+    },
+    {
+     "tag": "E",
+     "sid": "F24@0.0",
+     "src": "F24",
+     "start": 0.0,
+     "end": 7.24
+    },
+    {
+     "tag": "F",
+     "sid": "F24@7.2",
+     "src": "F24",
+     "start": 7.24,
+     "end": 14.48
+    }
+   ]
+  },
+  {
+   "page": "more_ch01_12.s2_1_01.jpg",
+   "id": "ch01_12.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_12.s2",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F23@48.9",
+     "src": "F23",
+     "start": 48.87,
+     "end": 53.2
+    },
+    {
+     "tag": "D",
+     "sid": "F23@67.2",
+     "src": "F23",
+     "start": 67.2,
+     "end": 74.58
+    },
+    {
+     "tag": "E",
+     "sid": "F23@53.2",
+     "src": "F23",
+     "start": 53.2,
+     "end": 57.53
+    }
+   ]
+  }
+ ]
+}

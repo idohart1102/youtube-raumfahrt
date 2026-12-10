@@ -1,0 +1,26 @@
+{
+ "ch00_s19": {
+  "verdict": "KHÁC CẢNH",
+  "partner": null,
+  "note": "máy không thấy cảnh trùng nào",
+  "h": null,
+  "ts": "2026-12-10T19:23:55",
+  "by": "máy"
+ },
+ "ch01_s42": {
+  "verdict": "KHÁC CẢNH",
+  "partner": null,
+  "note": "máy không thấy cảnh trùng nào",
+  "h": null,
+  "ts": "2026-12-10T19:23:55",
+  "by": "máy"
+ },
+ "ch05_s14": {
+  "verdict": "KHÁC CẢNH",
+  "partner": null,
+  "note": "máy không thấy cảnh trùng nào",
+  "h": null,
+  "ts": "2026-12-10T19:23:55",
+  "by": "máy"
+ }
+}

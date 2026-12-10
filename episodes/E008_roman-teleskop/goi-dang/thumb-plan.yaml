@@ -1,0 +1,68 @@
+nguon: vidiq
+mau:
+- id: OzZetWbAW70
+  views: 139671
+  lang: de
+  bo_cuc: kính Roman trái-giữa, người dẫn phải, dải chữ 2 dòng đáy
+  mau_sac: vàng đen, chữ trắng viền, nền vũ trụ nâu
+- id: RQiD2OKRrP4
+  views: 1437297
+  lang: de
+  bo_cuc: một vật lớn giữa trên, chữ 2 dòng đáy trái, dòng 2 nhấn màu
+  mau_sac: nền đen, trắng + đỏ
+- id: _KYclU27GSw
+  views: 510506
+  lang: de
+  bo_cuc: ảnh thiên văn tràn khung, người phải, chữ 2 dòng đáy
+  mau_sac: tinh vân cam xanh, chữ đỏ và vàng
+- id: X6kweklFQ6A
+  views: 149950
+  lang: de
+  bo_cuc: thiết bị lớn trái, người giữa, số lớn góc phải trên
+  mau_sac: xanh thép, trắng + cam
+- id: Dh5Wb5_zOrk
+  views: 554105
+  lang: de
+  bo_cuc: một hiện tượng sáng giữa, chữ 2 dòng đáy trái
+  mau_sac: đen cam, chữ trắng
+- id: sxp8TGhSUWU
+  views: 756427
+  lang: de
+  bo_cuc: màn hình dữ liệu + người, câu hỏi lớn trên
+  mau_sac: xanh tím, trắng + xanh lá
+- id: nvtzHocWoUA
+  views: 2479828
+  lang: de
+  bo_cuc: sơ đồ địa điểm, logo cơ quan, mũi tên vàng chỉ
+  mau_sac: nền tối, xanh dương + vàng
+nguyen_ly:
+- một chủ thể lớn sáng tách hẳn nền
+- hook 2 dòng đáy trái, dòng 2 to và nhấn màu
+- mũi tên dày dẫn mắt từ vật nhỏ sang vật lớn
+- nền ảnh thật màu giàu nhưng tối dưới chữ
+khong_muon:
+- mặt người dẫn
+- logo CIA/NRO, huy hiệu
+- tông sốc hoặc chết chóc
+- ảnh AI dựng vật thể
+tu_mau:
+  PA1: hook 2 dòng đáy trái dòng 2 nhấn màu (RQiD2OKRrP4); mũi tên dẫn mắt (nvtzHocWoUA);
+    theo ảnh mẫu Sếp gửi
+  PA2: số lớn một con (X6kweklFQ6A); ảnh thiên văn thật tràn khung (_KYclU27GSw);
+    theo ảnh mẫu Sếp gửi
+cam_xuc:
+  PA1: to_mo
+  PA2: ky_thu
+doi_thu:
+- id: OzZetWbAW70
+  file: ../research/thumb-mau/OzZetWbAW70.jpg
+- id: RQiD2OKRrP4
+  file: ../research/thumb-mau/RQiD2OKRrP4.jpg
+- id: _KYclU27GSw
+  file: ../research/thumb-mau/_KYclU27GSw.jpg
+- id: X6kweklFQ6A
+  file: ../research/thumb-mau/X6kweklFQ6A.jpg
+- id: nvtzHocWoUA
+  file: ../research/thumb-mau/nvtzHocWoUA.jpg
+- id: sxp8TGhSUWU
+  file: ../research/thumb-mau/sxp8TGhSUWU.jpg

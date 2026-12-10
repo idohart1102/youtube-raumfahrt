@@ -1,0 +1,316 @@
+{
+ "chapter": "ch00",
+ "chapter_bar": null,
+ "notes": [
+  "Cảnh mở F01@2101.4 sạch chữ dài ~5.5s (5.0-6.5s); cảnh 2 F01@2161.4 gắn thẻ hero Cấp 1 bật lúc ~5.8s (≤7.0s), pos bl tránh 3 màn chiếu.",
+  "Bỏ F80, F103 (ảnh đã dùng ở chương khác); thay bằng cảnh phần cứng chưa dùng.",
+  "ch00_3 dùng callouts 45° HAUPTSPIEGEL / 2,4 m trên F25@93.2. Bỏ brackets vì F24@185.7 đã dùng ở ch01.",
+  "ch00_4 gắn thẻ nhân vật Jared Isaacman · NASA-Chef trước o01 để không trùng phụ đề tiếng gốc; o01 dùng F01a@5.7 speaker_shot.",
+  "Không thanh chương và không minh họa trong ch00."
+ ],
+ "scenes": [
+  {
+   "id": "ch00_s01",
+   "ch": "ch00",
+   "at": "ch00_1",
+   "kind": "clip",
+   "src": "F01",
+   "in": 2101.4,
+   "year": 2026,
+   "why": "Cảnh mở hạng 1 hook: bay qua mảng sao tâm Ngân Hà, sạch chữ, dài ~5.5s."
+  },
+  {
+   "id": "ch00_s02",
+   "ch": "ch00",
+   "at": "ch00_1:Auf+1.2",
+   "kind": "clip",
+   "src": "F01",
+   "in": 2161.4,
+   "year": 2026,
+   "hero": {
+    "kicker": "07.12.2026 · SAN FRANCISCO",
+    "head": "300 MILLIONEN STERNE",
+    "sub": "Zehn Milliarden Pixel",
+    "at": 0.3,
+    "pos": "bl"
+   },
+   "why": "Mây bụi tâm Ngân Hà chuyển sang toàn cảnh 3 màn chiếu AGU; gắn thẻ hero Cấp 1 góc dưới trái."
+  },
+  {
+   "id": "ch00_s03",
+   "ch": "ch00",
+   "at": "ch00_1:Mehr+3.0",
+   "kind": "clip",
+   "src": "F01",
+   "in": 2032.8,
+   "year": 2026,
+   "why": "Trường sao tâm Ngân Hà trong buổi công bố, khớp câu 300 triệu sao và ảnh đầu tiên của Roman."
+  },
+  {
+   "id": "ch00_s04",
+   "ch": "ch00",
+   "at": "ch00_2",
+   "kind": "clip",
+   "src": "F24",
+   "in": 69.9,
+   "year": 2024,
+   "why": "Cắt cứng từ ánh sao sang mặt gương thật."
+  },
+  {
+   "id": "ch00_s05",
+   "ch": "ch00",
+   "at": "ch00_2+2.0",
+   "kind": "clip",
+   "src": "F24",
+   "in": 64.3,
+   "year": 2024,
+   "why": "Các tấm đen cao quanh bệ kim loại: phần cứng khác xa vẻ đẹp bầu sao, giữ câu gương không dành cho sao."
+  },
+  {
+   "id": "ch00_s06",
+   "ch": "ch00",
+   "at": "ch00_2:Er-0.1",
+   "kind": "clip",
+   "src": "F24",
+   "in": 43.1,
+   "year": 2024,
+   "why": "Cụm khung kim loại trong phòng sạch khớp câu nguồn gốc từ NRO."
+  },
+  {
+   "id": "ch00_s07",
+   "ch": "ch00",
+   "at": "ch00_2:Er+2.55",
+   "kind": "clip",
+   "src": "F27",
+   "in": 256.0,
+   "year": 2024,
+   "why": "Tấm đen dựng giữa các bệ thiết bị và kỹ thuật viên khớp câu NRO."
+  },
+  {
+   "id": "ch00_s08",
+   "ch": "ch00",
+   "at": "ch00_2:Das",
+   "kind": "clip",
+   "src": "F24",
+   "in": 171.8,
+   "year": 2024,
+   "why": "Đĩa đen xoay dưới cụm thiết bị, giữ nhịp câu về cơ quan tình báo."
+  },
+  {
+   "id": "ch00_s09",
+   "ch": "ch00",
+   "at": "ch00_2:Das+3.9",
+   "kind": "clip",
+   "src": "F24",
+   "in": 146.2,
+   "year": 2024,
+   "why": "Kiện trắng lớn ở cửa xưởng, gợi hàng được chuyển giao."
+  },
+  {
+   "id": "ch00_s10",
+   "ch": "ch00",
+   "at": "ch00_3",
+   "kind": "clip",
+   "src": "F24",
+   "in": 166.0,
+   "year": 2024,
+   "why": "Cụm hình trụ tấm đỏ trên bệ: chưa phải kính hoàn chỉnh."
+  },
+  {
+   "id": "ch00_s11",
+   "ch": "ch00",
+   "at": "ch00_3+3.5",
+   "kind": "clip",
+   "src": "F24",
+   "in": 89.8,
+   "year": 2024,
+   "why": "Khung giằng bạc trong buồng thử khớp câu hai thân kính."
+  },
+  {
+   "id": "ch00_s12",
+   "ch": "ch00",
+   "at": "ch00_3+6.35",
+   "kind": "clip",
+   "src": "F25",
+   "in": 93.2,
+   "year": 2024,
+   "callouts": [
+    {
+     "ax": 1180,
+     "ay": 360,
+     "ex": 1280,
+     "ey": 260,
+     "lx": 1420,
+     "text": "HAUPTSPIEGEL",
+     "sub": "2,4 m"
+    }
+   ],
+   "keepout": [
+    [
+     660,
+     280,
+     1220,
+     840
+    ]
+   ],
+   "why": "Cận ống trụ trước mặt gương, chú thích kỹ thuật gương chính 2,4 m."
+  },
+  {
+   "id": "ch00_s13",
+   "ch": "ch00",
+   "at": "ch00_3+8.2",
+   "kind": "clip",
+   "src": "F24",
+   "in": 105.1,
+   "year": 2024,
+   "why": "Kiện thiết bị bọc bạc: các phần được trao."
+  },
+  {
+   "id": "ch00_s14",
+   "ch": "ch00",
+   "at": "ch00_3+11.25",
+   "kind": "clip",
+   "src": "F25",
+   "in": 79.28,
+   "year": 2024,
+   "why": "Kiện hộp trên dây cẩu khớp câu linh kiện cho thiết bị thứ ba."
+  },
+  {
+   "id": "ch00_s15",
+   "ch": "ch00",
+   "at": "ch00_3:Eingelagert-0.3",
+   "kind": "clip",
+   "src": "F24",
+   "in": 163.1,
+   "year": 2024,
+   "why": "Toàn cảnh phòng sạch lớn khớp câu cất kho trong phòng sạch."
+  },
+  {
+   "id": "ch00_s16",
+   "ch": "ch00",
+   "at": "ch00_3+17.6",
+   "kind": "clip",
+   "src": "F24",
+   "in": 137.7,
+   "year": 2024,
+   "why": "Các tấm có lỗ trống chờ lắp khớp câu thiếu detector."
+  },
+  {
+   "id": "ch00_s17",
+   "ch": "ch00",
+   "at": "ch00_3+19.5",
+   "kind": "clip",
+   "src": "F24",
+   "in": 76.1,
+   "year": 2024,
+   "why": "Cụm linh kiện ánh vàng và tay đeo găng khớp câu điện tử, cảm biến sao."
+  },
+  {
+   "id": "ch00_s18",
+   "ch": "ch00",
+   "at": "ch00_3+21.5",
+   "kind": "clip",
+   "src": "F23",
+   "in": 91.3,
+   "year": 2024,
+   "why": "Kính dựng trên thân tàu khớp câu NASA tự chế phần còn lại."
+  },
+  {
+   "id": "ch00_s19",
+   "ch": "ch00",
+   "at": "ch00_3+26.6",
+   "kind": "clip",
+   "src": "F26",
+   "in": 20.0,
+   "year": 2024,
+   "why": "Cụm thiết bị treo trước vách ô lưới khớp câu phần từ Heidelberg."
+  },
+  {
+   "id": "ch00_s20",
+   "ch": "ch00",
+   "at": "ch00_3+29.65",
+   "kind": "clip",
+   "src": "F26",
+   "in": 143.2,
+   "year": 2024,
+   "why": "Cụm thiết bị treo trên nhóm kỹ thuật viên khớp câu hỏi vì sao tặng."
+  },
+  {
+   "id": "ch00_s21",
+   "ch": "ch00",
+   "at": "ch00_4",
+   "kind": "clip",
+   "src": "F01",
+   "in": 100.5,
+   "year": 2026,
+   "infocard": {
+    "type": "person",
+    "text": "Jared Isaacman · NASA-Chef",
+    "at": 0.3
+   },
+   "why": "Jared Isaacman trên sân khấu AGU San Francisco kèm thẻ nhân vật Cấp 2 trước khi vào o01."
+  },
+  {
+   "id": "ch00_s22",
+   "ch": "ch00",
+   "at": "o01",
+   "kind": "clip",
+   "src": "F01a",
+   "in": 5.7,
+   "speaker_shot": true,
+   "year": 2026,
+   "why": "Tiếng gốc o01 của Jared Isaacman nói về cơ hội với gương 2,4m từ NRO."
+  },
+  {
+   "id": "ch00_s23",
+   "ch": "ch00",
+   "at": "ch00_5",
+   "kind": "clip",
+   "src": "F01a",
+   "in": 18.8,
+   "year": 2026,
+   "why": "Nối tiếp mượt hình Isaacman trên sân khấu ngay câu Eine Chance, sagt er."
+  },
+  {
+   "id": "ch00_s24",
+   "ch": "ch00",
+   "at": "ch00_5:Und",
+   "kind": "clip",
+   "src": "F25",
+   "in": 44.6,
+   "year": 2024,
+   "why": "Cụm thiết bị treo cầu trục khớp câu hỏi NRO đòi gì."
+  },
+  {
+   "id": "ch00_s25",
+   "ch": "ch00",
+   "at": "ch00_5:Um",
+   "kind": "clip",
+   "src": "F25",
+   "in": 47.2,
+   "year": 2024,
+   "why": "Khối thiết bị siết đai đỏ mở nhịp quay về quá khứ."
+  },
+  {
+   "id": "ch00_s26",
+   "ch": "ch00",
+   "at": "ch00_5:Um+1.95",
+   "kind": "clip",
+   "src": "F26",
+   "in": 15.0,
+   "year": 2024,
+   "why": "Cụm thiết bị treo trên khung nâng giữ nhịp quay về quá khứ."
+  },
+  {
+   "id": "ch00_s27",
+   "ch": "ch00",
+   "at": "ch00_5:Um+4.1",
+   "kind": "clip",
+   "src": "F26",
+   "in": 128.9,
+   "year": 2024,
+   "why": "Khung kim loại logo NASA treo cao, dẫn sang ch01."
+  }
+ ],
+ "assets_can_tao": []
+}

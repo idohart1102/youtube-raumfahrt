@@ -1,0 +1,774 @@
+{
+ "chapter": "ch01",
+ "chapter_bar": {
+  "left": "Jan. 2011",
+  "right": "Aug. 2011"
+ },
+ "notes": [
+  "Sa bàn có chiều sâu trước 2:00 ở ch01_s01 và quay lại ở ch01_s12 (ch01_5 + PAUSE 1.0 s) theo y_do.",
+  "F25@87.0 bị loại vì có dòng chữ tiếng Anh OPTICAL TELESCOPE ASSEMBLY ở khung 1-2.",
+  "F23@40.1 (ch01_s13, stand_in 2,2 s) chỉ dùng đoạn 40.1-42.3 s trước khi chữ tiếng Anh hiện ở ~44.0 s.",
+  "Không dùng F80/F82/F73 (chương khác đã dùng); ch01_2 dùng clip đứng thay có khai stand_in, so sánh Hubble dùng F75. Không ảnh KH-9."
+ ],
+ "scenes": [
+  {
+   "id": "ch01_s01",
+   "ch": "ch01",
+   "at": "ch01",
+   "kind": "illus",
+   "year": 2011,
+   "why": "Sa bàn phòng sạch Rochester có chiều sâu trước 2:00, mở đầu lời NRO liên hệ NASA tháng 1/2011",
+   "illus_method": "b",
+   "illus_reason": "Không có tư liệu thật trong kho Rochester năm 2011; sa bàn có chiều sâu theo ý đồ hình.",
+   "illus": {
+    "method": "b",
+    "layers": [
+     {
+      "img": "bg_rochester_reinraum",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "depth": 0.25,
+      "pan": 18
+     },
+     {
+      "img": "subj_teleskop_body",
+      "role": "subject",
+      "x": 0.56,
+      "y": 0.45,
+      "w": 0.3,
+      "h": 0.533,
+      "depth": 0.75,
+      "pan": -14
+     }
+    ],
+    "items": [],
+    "callouts": [
+     {
+      "at": "ch01_1:Sie",
+      "ax": 870,
+      "ay": 330,
+      "ex": 780,
+      "ey": 240,
+      "lx": 720,
+      "text": "TELESKOPKÖRPER",
+      "sub": "2,4-m-Klasse"
+     }
+    ],
+    "brackets": [],
+    "camera": {
+     "from": {
+      "s": 1.0,
+      "tilt": 5,
+      "x": -40,
+      "y": 0
+     },
+     "to": {
+      "s": 1.1,
+      "tilt": 0,
+      "x": -60,
+      "y": 10
+     }
+    }
+   },
+   "infocard": {
+    "type": "time",
+    "text": "Januar 2011 · NRO und NASA",
+    "at": 4.0
+   }
+  },
+  {
+   "id": "ch01_s02",
+   "ch": "ch01",
+   "at": "ch01_2",
+   "kind": "clip",
+   "src": "F24",
+   "in": 33.9,
+   "year": 2011,
+   "stand_in": "verpackte Hardware bei Goddard, nicht die NRO-Teile",
+   "why": "Khối thiết bị bọc màng nằm chờ trên bệ gỗ cho câu hỏi về kính thiên văn dư"
+  },
+  {
+   "id": "ch01_s03",
+   "ch": "ch01",
+   "at": "ch01_2:Weil",
+   "kind": "clip",
+   "src": "F26",
+   "in": 33.9,
+   "year": 2011,
+   "stand_in": "Roman-Hardware, kein Spionagesatellit",
+   "why": "Kỹ thuật viên thao tác cạnh cụm bình và thiết bị cho câu vệ tinh gián điệp về bản chất là kính thiên văn"
+  },
+  {
+   "id": "ch01_s04",
+   "ch": "ch01",
+   "at": "ch01_2:Nur",
+   "kind": "clip",
+   "src": "F31",
+   "in": 92.6,
+   "year": 2011,
+   "stand_in": "Erde aus dem Orbit, EVA-Aufnahme",
+   "why": "Đường cong Trái Đất nhìn từ quỹ đạo cho câu vệ tinh hướng xuống Trái Đất"
+  },
+  {
+   "id": "ch01_s05",
+   "ch": "ch01",
+   "at": "ch01_2:Und",
+   "kind": "clip",
+   "src": "F27",
+   "in": 97.1,
+   "year": 2011,
+   "stand_in": "Roman-Koronograph, keine Spionagesatelliten-Teile",
+   "why": "Kỹ thuật viên nâng tấm phủ lộ thiết bị cho câu người chế tạo có khi dư linh kiện"
+  },
+  {
+   "id": "ch01_s06",
+   "ch": "ch01",
+   "at": "ch01_3",
+   "kind": "illus",
+   "year": 2011,
+   "why": "Bản đồ tối giản bang New York định vị Rochester theo ý đồ hình",
+   "illus_method": "a",
+   "illus_reason": "Không có tư liệu thật cơ sở ITT Exelis tại Rochester năm 2011; bản đồ định vị địa điểm theo ý đồ hình.",
+   "illus": {
+    "method": "a",
+    "layers": [
+     {
+      "img": "bg_ny_map_dark",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "depth": 0.2,
+      "pan": 12
+     },
+     {
+      "img": "subj_ny_relief",
+      "role": "subject",
+      "x": 0.5,
+      "y": 0.4502,
+      "w": 0.7433,
+      "h": 0.8819,
+      "depth": 0.6,
+      "pan": 8
+     }
+    ],
+    "items": [],
+    "callouts": [
+     {
+      "at": "ch01_3:Rochester",
+      "ax": 794,
+      "ay": 412,
+      "ex": 704,
+      "ey": 322,
+      "lx": 640,
+      "text": "ROCHESTER",
+      "sub": "New York"
+     }
+    ],
+    "brackets": [],
+    "camera": {
+     "from": {
+      "s": 1.0,
+      "tilt": 0,
+      "x": 0,
+      "y": 0
+     },
+     "to": {
+      "s": 1.15,
+      "tilt": 8,
+      "x": 70,
+      "y": 30
+     }
+    }
+   }
+  },
+  {
+   "id": "ch01_s07",
+   "ch": "ch01",
+   "at": "ch01_3:Eine#2",
+   "kind": "illus",
+   "year": 2011,
+   "why": "Khối nhà hình học ITT Exelis không logo thật, nối sang phòng sạch theo ý đồ hình",
+   "illus_method": "a",
+   "illus_reason": "Không có phim quay tòa nhà ITT Exelis năm 2011; khối hình học tối giản theo ý đồ hình.",
+   "illus": {
+    "method": "a",
+    "layers": [
+     {
+      "img": "bg_itt_building_geo",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "depth": 0.25,
+      "pan": 30
+     },
+     {
+      "img": "subj_lagerhalle",
+      "role": "subject",
+      "x": 0.499,
+      "y": 0.4409,
+      "w": 0.6414,
+      "h": 0.7607,
+      "depth": 0.8,
+      "pan": -20
+     }
+    ],
+    "items": [],
+    "callouts": [
+     {
+      "at": "ch01_3:Eine#2",
+      "ax": 1030,
+      "ay": 330,
+      "ex": 1160,
+      "ey": 200,
+      "lx": 1250,
+      "text": "ITT EXELIS",
+      "sub": "Reinraum, Rochester"
+     }
+    ],
+    "brackets": [],
+    "camera": {
+     "from": {
+      "s": 1.05,
+      "x": 60,
+      "y": 0
+     },
+     "to": {
+      "s": 1.12,
+      "x": -60,
+      "y": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "ch01_s08",
+   "ch": "ch01",
+   "at": "ch01_4",
+   "kind": "clip",
+   "src": "F25",
+   "in": 30.4,
+   "year": 2024,
+   "why": "Cụm tấm kết cấu phần cứng trong phòng sạch cho câu phát ngôn viên NRO nêu tuổi phần cứng"
+  },
+  {
+   "id": "ch01_s09",
+   "ch": "ch01",
+   "at": "ch01_4:Gebaut",
+   "kind": "clip",
+   "src": "F24",
+   "in": 112.4,
+   "year": 2024,
+   "why": "Cụm thiết bị đen di chuyển trong giàn nâng khi nói phần cứng được chế tạo cuối thập niên 90"
+  },
+  {
+   "id": "ch01_s10",
+   "ch": "ch01",
+   "at": "ch01_4:und",
+   "kind": "clip",
+   "src": "F26",
+   "in": 135.9,
+   "year": 2024,
+   "why": "Mặt dưới khung kim loại và vành tròn trong phòng sạch cho đoạn đầu thập niên 2000"
+  },
+  {
+   "id": "ch01_s11",
+   "ch": "ch01",
+   "at": "ch01_4:Seitdem",
+   "kind": "clip",
+   "src": "F24",
+   "in": 143.3,
+   "year": 2024,
+   "why": "Kiện phần cứng đóng thùng chờ vận chuyển đúng nghĩa 'Seitdem wartet sie'"
+  },
+  {
+   "id": "ch01_s12",
+   "ch": "ch01",
+   "at": "ch01_5",
+   "kind": "illus",
+   "year": 2011,
+   "why": "Sa bàn kho Rochester lùi camera lộ thân kính thứ hai kèm khung 4 góc không chữ, giữ im lặng 1 s",
+   "illus_method": "b",
+   "illus_reason": "Không có ảnh thật chụp đồng thời hai thân kính trong kho Rochester; sa bàn nối tiếp ch01_s01 theo ý đồ hình.",
+   "illus": {
+    "method": "b",
+    "layers": [
+     {
+      "img": "bg_rochester_reinraum",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "depth": 0.25,
+      "pan": -16
+     },
+     {
+      "img": "subj_teleskop_body",
+      "role": "subject",
+      "x": 0.7,
+      "y": 0.42,
+      "w": 0.22,
+      "h": 0.391,
+      "depth": 0.45,
+      "pan": 10
+     },
+     {
+      "img": "subj_teleskop_body",
+      "role": "subject",
+      "x": 0.36,
+      "y": 0.47,
+      "w": 0.3,
+      "h": 0.533,
+      "depth": 0.8,
+      "pan": 18
+     }
+    ],
+    "items": [],
+    "callouts": [],
+    "brackets": [
+     {
+      "at": "ch01_5:zwei",
+      "x": 420,
+      "y": 230,
+      "w": 540,
+      "h": 556
+     },
+     {
+      "at": "ch01_5:zwei",
+      "x": 1145,
+      "y": 250,
+      "w": 400,
+      "h": 404
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.15,
+      "x": 300,
+      "y": 0
+     },
+     "to": {
+      "s": 1.0,
+      "x": 0,
+      "y": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "ch01_s13",
+   "ch": "ch01",
+   "at": "ch01_6",
+   "kind": "clip",
+   "src": "F23",
+   "in": 40.1,
+   "year": 2011,
+   "stand_in": "Hauptspiegel und Optik von Roman (nicht Teile des dritten Teleskops)",
+   "why": "Gương chính và cụm quang học thật nâng trong phòng sạch (đứng thay, cắt trước khi chữ tiếng Anh xuất hiện)"
+  },
+  {
+   "id": "ch01_s14",
+   "ch": "ch01",
+   "at": "ch01_7",
+   "kind": "clip",
+   "src": "F24",
+   "in": 131.9,
+   "year": 2024,
+   "why": "Khung kết cấu và bó dây bọc bạc bên trong phần cứng cho câu hỏi trong phòng sạch có gì"
+  },
+  {
+   "id": "ch01_s15",
+   "ch": "ch01",
+   "at": "ch01_7:Die",
+   "kind": "clip",
+   "src": "F26",
+   "in": 152.7,
+   "year": 2024,
+   "why": "Vành kim loại phía trên các khối trụ bọc bạc khi giới thiệu danh sách Planetary Society"
+  },
+  {
+   "id": "ch01_s16",
+   "ch": "ch01",
+   "at": "ch01_7:Teleskopkörper",
+   "kind": "clip",
+   "src": "F24",
+   "in": 184.3,
+   "year": 2024,
+   "montage_ok": "Aufzählung der Hardware-Komponenten im Wortrhythmus",
+   "why": "Cụm thân kính quang học khung tròn đen nhìn chính diện khớp đúng từ Teleskopkörper"
+  },
+  {
+   "id": "ch01_s17",
+   "ch": "ch01",
+   "at": "ch01_7:Spiegel",
+   "kind": "clip",
+   "src": "F24",
+   "in": 158.6,
+   "year": 2024,
+   "montage_ok": "Aufzählung der Hardware-Komponenten im Wortrhythmus",
+   "why": "Đĩa đen lớn của cụm gương nhìn từ dưới khớp từ Spiegel"
+  },
+  {
+   "id": "ch01_s18",
+   "ch": "ch01",
+   "at": "ch01_7:Radiator",
+   "kind": "clip",
+   "src": "F26",
+   "in": 133.7,
+   "year": 2024,
+   "why": "Khối kim loại treo bằng cáp trong phòng sạch cho câu về Radiator"
+  },
+  {
+   "id": "ch01_s19",
+   "ch": "ch01",
+   "at": "ch01_7:Die#2",
+   "kind": "clip",
+   "src": "F24",
+   "in": 120.0,
+   "year": 2024,
+   "why": "Khung quang học bọc bạc trong phòng sạch chuyển sang phần gương phụ"
+  },
+  {
+   "id": "ch01_s20",
+   "ch": "ch01",
+   "at": "ch01_7:sogar",
+   "kind": "clip",
+   "src": "F25",
+   "in": 96.7,
+   "year": 2024,
+   "callouts": [
+    {
+     "ax": 960,
+     "ay": 440,
+     "ex": 1060,
+     "ey": 340,
+     "lx": 1220,
+     "text": "FANGSPIEGEL",
+     "sub": "beweglich"
+    }
+   ],
+   "why": "Các vòng kim loại đồng tâm và thanh giằng đỡ gương phụ kèm chú thích kỹ thuật FANGSPIEGEL theo ý đồ hình"
+  },
+  {
+   "id": "ch01_s21",
+   "ch": "ch01",
+   "at": "ch01_8",
+   "kind": "clip",
+   "src": "F24",
+   "in": 101.0,
+   "year": 2024,
+   "why": "Thân kính bọc màng treo dưới buồng trống cho câu thiếu toàn bộ khí cụ chụp ảnh"
+  },
+  {
+   "id": "ch01_s22",
+   "ch": "ch01",
+   "at": "ch01_8:Keine-0.3",
+   "kind": "clip",
+   "src": "F25",
+   "in": 23.2,
+   "year": 2024,
+   "why": "Tấm kết cấu chưa gắn cảm biến sao khi nói 'Keine Sternsensoren'"
+  },
+  {
+   "id": "ch01_s23",
+   "ch": "ch01",
+   "at": "ch01_8:um",
+   "kind": "clip",
+   "src": "F26",
+   "in": 54.0,
+   "year": 2024,
+   "why": "Kỹ thuật viên nhìn sang cụm thiết bị chưa lắp khí cụ khi nói định hướng trên trời"
+  },
+  {
+   "id": "ch01_s24",
+   "ch": "ch01",
+   "at": "ch01_8:Keine#2",
+   "kind": "clip",
+   "src": "F24",
+   "in": 115.5,
+   "year": 2024,
+   "brackets": [
+    {
+     "x": 580,
+     "y": 240,
+     "w": 760,
+     "h": 540
+    }
+   ],
+   "why": "Khoang khung đa giác chưa lắp bộ lọc và đầu dò kèm khung 4 góc theo ý đồ hình"
+  },
+  {
+   "id": "ch01_s25",
+   "ch": "ch01",
+   "at": "ch01_8:Die",
+   "kind": "clip",
+   "src": "F26",
+   "in": 76.7,
+   "year": 2024,
+   "why": "Hai cụm hình trụ trên bệ cho câu điện tử và cảm biến đã tháo rời"
+  },
+  {
+   "id": "ch01_s26",
+   "ch": "ch01",
+   "at": "ch01_8:hat",
+   "kind": "clip",
+   "src": "F24",
+   "in": 149.0,
+   "year": 2024,
+   "why": "Cụm phần cứng bọc màng treo lơ lửng hoàn tất câu 'hat man ausgebaut'"
+  },
+  {
+   "id": "ch01_s27",
+   "ch": "ch01",
+   "at": "ch01_9",
+   "kind": "clip",
+   "src": "F27",
+   "in": 73.0,
+   "year": 2024,
+   "why": "Cụm thiết bị quang học bọc vàng bạc trong khung, minh họa phép so sánh với ống kính đắt tiền"
+  },
+  {
+   "id": "ch01_s28",
+   "ch": "ch01",
+   "at": "ch01_9:Erstklassige",
+   "kind": "clip",
+   "src": "F24",
+   "in": 186.0,
+   "year": 2024,
+   "why": "Khung quang học hình chóp đen và gương chính trong phòng sạch khớp câu 'Erstklassige Optik'"
+  },
+  {
+   "id": "ch01_s29",
+   "ch": "ch01",
+   "at": "ch01_9:Aber",
+   "kind": "clip",
+   "src": "F24",
+   "in": 188.5,
+   "year": 2024,
+   "why": "Mặt đáy cụm quang học bọc bạc nhìn từ dưới lên cho câu không có thân máy ảnh phía sau"
+  },
+  {
+   "id": "ch01_s30",
+   "ch": "ch01",
+   "at": "ch01_9:kein",
+   "kind": "clip",
+   "src": "F26",
+   "in": 165.6,
+   "year": 2024,
+   "why": "Kỹ thuật viên vươn tay vào cụm thiết bị phủ bạc, nhấn mạnh không chụp được tấm ảnh nào"
+  },
+  {
+   "id": "ch01_s31",
+   "ch": "ch01",
+   "at": "ch01_10",
+   "kind": "clip",
+   "src": "F23",
+   "in": 53.2,
+   "year": 2024,
+   "why": "Cụm quang học Roman hạ xuống khung giàn dẫn vào giá trị thực tế nhiều năm sau"
+  },
+  {
+   "id": "ch01_s32",
+   "ch": "ch01",
+   "at": "ch01_10:Jackie",
+   "kind": "clip",
+   "src": "F12a",
+   "in": 38.0,
+   "year": 2026,
+   "infocard": {
+    "type": "person",
+    "text": "Jackie Townsend · Projektleiterin Roman",
+    "at": 0.3
+   },
+   "why": "Cận cảnh Jackie Townsend đang nói kèm thẻ nhân vật"
+  },
+  {
+   "id": "ch01_s33",
+   "ch": "ch01",
+   "at": "ch01_10:blickt",
+   "kind": "clip",
+   "src": "F26",
+   "in": 29.9,
+   "year": 2024,
+   "why": "Kỹ thuật viên quay đầu nhìn về cụm thiết bị, khớp câu bà nhìn lại phần cứng này"
+  },
+  {
+   "id": "ch01_s34",
+   "ch": "ch01",
+   "at": "o03",
+   "kind": "clip",
+   "src": "F12a",
+   "in": 18.4,
+   "speaker_shot": true,
+   "year": 2026,
+   "why": "Tiếng gốc o03 của Jackie Townsend về bộ phần cứng quang học đã kiểm thử kỹ"
+  },
+  {
+   "id": "ch01_s35",
+   "ch": "ch01",
+   "at": "ch01_11",
+   "kind": "clip",
+   "src": "F26",
+   "in": 138.5,
+   "year": 2024,
+   "why": "Kỹ thuật viên quay lưng nhìn cụm thiết bị cho câu giá trị với kỹ sư"
+  },
+  {
+   "id": "ch01_s36",
+   "ch": "ch01",
+   "at": "ch01_11:Diese",
+   "kind": "clip",
+   "src": "F26",
+   "in": 148.2,
+   "year": 2024,
+   "why": "Cụm khung kim loại đã dựng xong nhìn từ dưới cho câu NASA không phải làm lại"
+  },
+  {
+   "id": "ch01_s37",
+   "ch": "ch01",
+   "at": "ch01_12",
+   "kind": "clip",
+   "src": "F23",
+   "in": 82.0,
+   "year": 2024,
+   "why": "Cụm quang học trên thân tàu cho câu NRO không tiết lộ nguồn gốc cặp gương"
+  },
+  {
+   "id": "ch01_s38",
+   "ch": "ch01",
+   "at": "ch01_12:Bekannt",
+   "kind": "clip",
+   "src": "F26",
+   "in": 48.0,
+   "year": 2024,
+   "why": "Hai cụm hình trụ chóp bạc trên bệ khi dẫn vào điều duy nhất được biết"
+  },
+  {
+   "id": "ch01_s39",
+   "ch": "ch01",
+   "at": "ch01_12:der",
+   "kind": "clip",
+   "src": "F24",
+   "in": 38.8,
+   "year": 2024,
+   "why": "Khối phần cứng bọc màng bí mật khi nhắc tới dòng vệ tinh KH-11 (tuyệt đối không dùng ảnh KH-9)"
+  },
+  {
+   "id": "ch01_s40",
+   "ch": "ch01",
+   "at": "ch01_12:tragen",
+   "kind": "clip",
+   "src": "F24",
+   "in": 72.0,
+   "year": 2024,
+   "callouts": [
+    {
+     "ax": 880,
+     "ay": 500,
+     "ex": 980,
+     "ey": 400,
+     "lx": 1100,
+     "text": "HAUPTSPIEGEL",
+     "sub": "2,4 m"
+    }
+   ],
+   "why": "Mặt gương tròn 2,4 m của Roman kèm chú thích kỹ thuật 2,4 m theo ý đồ hình"
+  },
+  {
+   "id": "ch01_s41",
+   "ch": "ch01",
+   "at": "ch01_12:Genau",
+   "kind": "still",
+   "src": "F75",
+   "motion": "auto",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.42
+   },
+   "year": 1989,
+   "why": "Ảnh thật kính Hubble trong nhà xưởng KSC (1989) khớp câu so sánh gương Hubble"
+  },
+  {
+   "id": "ch01_s42",
+   "ch": "ch01",
+   "at": "ch01_13",
+   "kind": "clip",
+   "src": "F24",
+   "in": 84.1,
+   "year": 2024,
+   "why": "Giàn thử nghiệm công nghiệp quy mô lớn dẫn vào điều kiện đi kèm lời đề nghị của NRO"
+  },
+  {
+   "id": "ch01_s43",
+   "ch": "ch01",
+   "at": "ch01_13:ohne",
+   "kind": "clip",
+   "src": "F26",
+   "in": 167.9,
+   "year": 2024,
+   "why": "Toàn cảnh cụm thiết bị phủ bạc nhìn từ trên cao cắt sang chương 2"
+  }
+ ],
+ "assets_can_tao": [
+  {
+   "id": "bg_rochester_reinraum",
+   "role": "bg",
+   "kind": "9router",
+   "prompt": "Dimly lit aerospace cleanroom storage hall in Rochester, tall dark steel walls, soft cool blue-grey industrial lighting, subtle floor reflections, empty center space for a telescope assembly, realistic documentary style, no text, no logos, 16:9",
+   "scenes": [
+    "ch01_s01",
+    "ch01_s12"
+   ]
+  },
+  {
+   "id": "subj_teleskop_body",
+   "role": "subject",
+   "kind": "real_cutout",
+   "from": "F24 @184.9",
+   "prompt": "Ảnh thật cắt nền (images.yaml), xuất vuông 1024x1024, chừa lề trong suốt ~8%; kiểm check_cutout.py",
+   "scenes": [
+    "ch01_s01",
+    "ch01_s12"
+   ]
+  },
+  {
+   "id": "bg_ny_map_dark",
+   "role": "bg",
+   "kind": "9router",
+   "prompt": "xem images.yaml",
+   "scenes": [
+    "ch01_s06"
+   ]
+  },
+  {
+   "id": "subj_ny_relief",
+   "role": "subject",
+   "kind": "9router",
+   "prompt": "xem images.yaml",
+   "scenes": [
+    "ch01_s06"
+   ]
+  },
+  {
+   "id": "bg_itt_building_geo",
+   "role": "bg",
+   "kind": "9router",
+   "prompt": "xem images.yaml",
+   "scenes": [
+    "ch01_s07"
+   ]
+  },
+  {
+   "id": "subj_lagerhalle",
+   "role": "subject",
+   "kind": "9router",
+   "prompt": "xem images.yaml",
+   "scenes": [
+    "ch01_s07"
+   ]
+  }
+ ]
+}

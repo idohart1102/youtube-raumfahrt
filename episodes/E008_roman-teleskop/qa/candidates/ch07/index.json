@@ -1,0 +1,688 @@
+{
+ "chapter": "ch07",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch07_1.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch07_1.s1",
+   "at": "ch07_1",
+   "seg": "ch07_1",
+   "text": "Roman hat ein zweites Instrument an Bord. Den Koronagraphen, kurz CGI. Er ist ein Technik-Test.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F27@181.4",
+     "src": "F27",
+     "start": 181.4,
+     "end": 189.06,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F62",
+     "src": "F62",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_01.jpg",
+   "id": "ch07_1.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch07_1.s2",
+   "at": "ch07_1:Er#2",
+   "seg": "ch07_1",
+   "text": "Er soll das Licht eines Sterns so stark abdecken, dass Planeten daneben sichtbar werden.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F27@181.4",
+     "src": "F27",
+     "start": 181.4,
+     "end": 189.06,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F62",
+     "src": "F62",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch07_2.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch07_2.s1",
+   "at": "ch07_2",
+   "seg": "ch07_2",
+   "text": "Man kennt das im Kleinen. Wer gegen die Sonne schaut, hält die Hand davor.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F27@125.7",
+     "src": "F27",
+     "start": 132.0,
+     "end": 132.83,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F27@132.8",
+     "src": "F27",
+     "start": 132.83,
+     "end": 139.7,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F27@140.0",
+     "src": "F27",
+     "start": 139.99,
+     "end": 147.1,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch07_2.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch07_2.s2",
+   "at": "ch07_2:Erst",
+   "seg": "ch07_2",
+   "text": "Erst dann sieht man das Flugzeug direkt daneben. Beim CGI ist die Hand eine winzige Maske im Inneren des Teleskops.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F27@125.7",
+     "src": "F27",
+     "start": 132.0,
+     "end": 132.83,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F27@132.8",
+     "src": "F27",
+     "start": 132.83,
+     "end": 139.7,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F27@140.0",
+     "src": "F27",
+     "start": 139.99,
+     "end": 147.1,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch07_2.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch07_2.s3",
+   "at": "ch07_2:Und",
+   "seg": "ch07_2",
+   "text": "Und der Unterschied in der Helligkeit ist unvorstellbar groß.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F27@125.7",
+     "src": "F27",
+     "start": 132.0,
+     "end": 132.83,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F27@132.8",
+     "src": "F27",
+     "start": 132.83,
+     "end": 139.7,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F27@140.0",
+     "src": "F27",
+     "start": 139.99,
+     "end": 147.1,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch07_3.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch07_3.s1",
+   "at": "ch07_3",
+   "seg": "ch07_3",
+   "text": "Shawn Domagal-Goldman arbeitet in der Astrophysik der NASA. In San Francisco beschreibt er, wie genau diese Hand sein muss.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@1052.6",
+     "src": "F01",
+     "start": 1052.63,
+     "end": 1060.4,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch07_4.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch07_4.s1",
+   "at": "ch07_4",
+   "seg": "ch07_4",
+   "text": "Damit das klappt, darf sich im Inneren fast nichts bewegen. Und hier kommt Heidelberg ins Spiel.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F27@147.1",
+     "src": "F27",
+     "start": 147.14,
+     "end": 154.3,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F84",
+     "src": "F84",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch07_5.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch07_5.s1",
+   "at": "ch07_5",
+   "seg": "ch07_5",
+   "text": "Das Max-Planck-Institut für Astronomie in Heidelberg ist direkter Partner von NASA und JPL beim CGI.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F27@154.3",
+     "src": "F27",
+     "start": 154.3,
+     "end": 161.08,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F27@161.1",
+     "src": "F27",
+     "start": 161.08,
+     "end": 167.85,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch07_5.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch07_5.s2",
+   "at": "ch07_5:Den",
+   "seg": "ch07_5",
+   "text": "Den Spiegel hat Heidelberg nicht gebaut. Wohl aber kleine Mechanismen, die im Koronagraphen Masken, Spiegel und Filter halten und ausrichten.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F27@154.3",
+     "src": "F27",
+     "start": 154.3,
+     "end": 161.08,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F27@161.1",
+     "src": "F27",
+     "start": 161.08,
+     "end": 167.85,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch07_5.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch07_5.s3",
+   "at": "ch07_5:Sie",
+   "seg": "ch07_5",
+   "text": "Sie heißen Precision Alignment Mechanisms, kurz PAM.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F27@154.3",
+     "src": "F27",
+     "start": 154.3,
+     "end": 161.08,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F27@161.1",
+     "src": "F27",
+     "start": 161.08,
+     "end": 167.85,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch07_6.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch07_6.s1",
+   "at": "ch07_6",
+   "seg": "ch07_6",
+   "text": "Das Institut entwirft und baut sechs Flugmodelle. Dazu sechs weitere Modelle für Tests am Boden.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F84",
+     "src": "F84",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch07_6.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch07_6.s2",
+   "at": "ch07_6:Eines",
+   "seg": "ch07_6",
+   "text": "Eines davon muss beweisen, dass die Mechanik auch nach langer Zeit noch funktioniert. Oliver Krause leitet das Projekt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F84",
+     "src": "F84",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch07_6.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch07_6.s3",
+   "at": "ch07_6:Unterstützt",
+   "seg": "ch07_6",
+   "text": "Unterstützt wird der Bau von der Firma von Hoerner und Sulger aus Schwetzingen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F84",
+     "src": "F84",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch07_7.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch07_7.s1",
+   "at": "ch07_7",
+   "seg": "ch07_7",
+   "text": "Die Anforderung ist extrem. Während einer Beobachtung von acht Stunden dürfen die Teile um höchstens 40 Millibogensekunden kippen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F27@189.1",
+     "src": "F27",
+     "start": 189.1,
+     "end": 196.71,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F27@204.4",
+     "src": "F27",
+     "start": 204.4,
+     "end": 211.7,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch07_7.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch07_7.s2",
+   "at": "ch07_7:Das",
+   "seg": "ch07_7",
+   "text": "Das ist etwa der Winkel, unter dem ein Zentimeter aus rund 50 Kilometern Entfernung erscheint.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F27@189.1",
+     "src": "F27",
+     "start": 189.1,
+     "end": 196.71,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F27@204.4",
+     "src": "F27",
+     "start": 204.4,
+     "end": 211.7,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch07_8.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch07_8.s1",
+   "at": "ch07_8",
+   "seg": "ch07_8",
+   "text": "Für Oliver Krause ist das CGI das anspruchsvollste optische Beobachtungsinstrument, das je für die Forschung im All eingesetzt wurde.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F27@241.6",
+     "src": "F27",
+     "start": 241.64,
+     "end": 248.79,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F27@317.1",
+     "src": "F27",
+     "start": 317.11,
+     "end": 325.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_09.jpg",
+   "id": "ch07_11.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch07_11.s1",
+   "at": "ch07_11",
+   "seg": "ch07_11",
+   "text": "Ob es funktioniert hat, zeigt die NASA am 7. Dezember.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@2242.1",
+     "src": "F01",
+     "start": 2242.1,
+     "end": 2247.07,
+     "still": null
+    }
+   ]
+  }
+ ],
+ "tokens": 10390,
+ "frames": {
+  "file": 41,
+  "cache": 1
+ },
+ "more": [
+  {
+   "page": "more_ch07_6.s1_1_01.jpg",
+   "id": "ch07_6.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch07_6.s1",
+   "cands": [
+    {
+     "tag": "B",
+     "sid": "F27@111.4",
+     "src": "F27",
+     "start": 111.37,
+     "end": 118.52
+    },
+    {
+     "tag": "C",
+     "sid": "F27@47.4",
+     "src": "F27",
+     "start": 47.38,
+     "end": 54.97
+    },
+    {
+     "tag": "D",
+     "sid": "F27@89.9",
+     "src": "F27",
+     "start": 89.9,
+     "end": 97.06
+    }
+   ]
+  },
+  {
+   "page": "more_ch07_2.s3_1_01.jpg",
+   "id": "ch07_2.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch07_2.s3",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F27@111.4",
+     "src": "F27",
+     "start": 111.37,
+     "end": 118.52
+    },
+    {
+     "tag": "E",
+     "sid": "F27@47.4",
+     "src": "F27",
+     "start": 47.38,
+     "end": 54.97
+    },
+    {
+     "tag": "F",
+     "sid": "F27@89.9",
+     "src": "F27",
+     "start": 89.9,
+     "end": 97.06
+    }
+   ]
+  },
+  {
+   "page": "more_ch07_6.s2_1_01.jpg",
+   "id": "ch07_6.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch07_6.s2",
+   "cands": [
+    {
+     "tag": "B",
+     "sid": "F27@111.4",
+     "src": "F27",
+     "start": 111.37,
+     "end": 118.52
+    },
+    {
+     "tag": "C",
+     "sid": "F27@47.4",
+     "src": "F27",
+     "start": 47.38,
+     "end": 54.97
+    },
+    {
+     "tag": "D",
+     "sid": "F27@89.9",
+     "src": "F27",
+     "start": 89.9,
+     "end": 97.06
+    }
+   ]
+  },
+  {
+   "page": "more_ch07_6.s1_2_01.jpg",
+   "id": "ch07_6.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch07_6.s1",
+   "cands": [
+    {
+     "tag": "E",
+     "sid": "F27@212.0",
+     "src": "F27",
+     "start": 212.02,
+     "end": 219.68
+    },
+    {
+     "tag": "F",
+     "sid": "F27@219.7",
+     "src": "F27",
+     "start": 219.68,
+     "end": 227.33
+    },
+    {
+     "tag": "G",
+     "sid": "F27@227.3",
+     "src": "F27",
+     "start": 227.33,
+     "end": 234.48
+    }
+   ]
+  },
+  {
+   "page": "more_ch07_6.s3_1_01.jpg",
+   "id": "ch07_6.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch07_6.s3",
+   "cands": [
+    {
+     "tag": "B",
+     "sid": "F27@255.9",
+     "src": "F27",
+     "start": 255.94,
+     "end": 263.09
+    },
+    {
+     "tag": "C",
+     "sid": "F27@293.3",
+     "src": "F27",
+     "start": 293.28,
+     "end": 301.22
+    },
+    {
+     "tag": "D",
+     "sid": "F27@248.8",
+     "src": "F27",
+     "start": 250.0,
+     "end": 255.94
+    }
+   ]
+  }
+ ]
+}

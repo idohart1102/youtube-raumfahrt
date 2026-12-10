@@ -1,0 +1,1127 @@
+{
+ "ch00_1|F01 35:01.4-35:07.4|đúng|0b0c8fe8fc2c": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh cận trường sao thuộc bản phát sóng công bố ảnh Roman, dù riêng khung này không cho thấy màn chiếu hay hội trường."
+ },
+ "ch00_1|F01 36:01.2-36:09.2|đúng|0b0c8fe8fc2c": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đoạn tư liệu cho thấy ảnh vùng trung tâm Ngân Hà rồi chuyển sang đúng cảnh ảnh được chiếu trong hội trường."
+ },
+ "ch00_1|F103|đúng|0b0c8fe8fc2c": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là chính ảnh ghép vùng trung tâm Ngân Hà của Roman được công bố, không phải cảnh quay màn chiếu."
+ },
+ "ch00_2|F24 1:09.9-1:15.5|đúng|156e08e08607": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh lắp ráp cho thấy cụm gương của chính Roman mà lời nhắc tới, chứ không ghi lại việc NRO bàn giao gương."
+ },
+ "ch00_2|F80|đúng|156e08e08607": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Sơ đồ KH-9 HEXAGON minh họa hoạt động vệ tinh do thám của NRO, nhưng không được dựng như thể đó là vệ tinh đã cung cấp gương cho Roman."
+ },
+ "ch00_3|F25 1:31.2-1:35.1|đúng|bbc5f9ffedf5": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh cận cụm quang học Roman phù hợp với phần nói về phần cứng NASA dùng để làm kính, nhưng không cho thấy toàn bộ số thiết bị NRO bàn giao."
+ },
+ "ch00_3|F24 3:05.7-3:08.5|đúng|bbc5f9ffedf5": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh cho thấy cụm kính Roman trong phòng sạch ở giai đoạn NASA lắp ráp, không phải lúc các thiết bị còn được NRO cất giữ."
+ },
+ "ch00_3|F23 1:07.2-1:14.6|đúng|bbc5f9ffedf5": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh hạ cụm tải trọng Roman vào vị trí lắp ráp khớp với câu cuối về phần việc NASA phải tự thực hiện."
+ },
+ "ch00_4|F01a 0:00-0:05.7|đúng|980c5eb6934f": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Khung sân khấu tối có logo NASA và cảnh phòng sạch không cho thấy Jared Isaacman đang phát biểu tại San Francisco."
+ },
+ "ch00_5|F01a 0:18.4-0:23.0|đúng|0d96302db0c2": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Cảnh phòng sạch trong buổi phát sóng về Roman không xác lập đây là phòng sạch ở Rochester mà lời dẫn đưa người xem trở về."
+ },
+ "ch00_5|F01 37:17.1-37:22.1|đúng|0d96302db0c2": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Hình cho thấy một diễn giả trên sân khấu AGU, không phải phòng sạch ở Rochester mà lời dẫn vừa nêu."
+ },
+ "ch01_2|F80|đúng|33cc74d23a1c": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Đồ họa KH-9 HEXAGON minh họa hệ quang học của vệ tinh do thám, nhưng lời không nên ngụ ý các kính được tặng là linh kiện KH-9."
+ },
+ "ch01_2|F82|đúng|33cc74d23a1c": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Bản vẽ kỹ thuật HEXAGON minh họa cách bố trí camera trên vệ tinh do thám, không phải bản vẽ của lô thiết bị được tặng."
+ },
+ "ch01_4|F24 2:51.7-2:57.2|đúng|81019a2718f8": {
+  "verdict": "SAI",
+  "etype": "sai thời đại/vật hiện đại",
+  "note": "Cảnh lắp ráp Roman năm 2024 dễ khiến người xem tưởng bộ phận đang thấy chính là phần cứng được chế tạo từ cuối thập niên 1990 hoặc đầu thập niên 2000 rồi cất kho."
+ },
+ "ch01_6|F24 2:36.6-2:40.2|đứng thay|891af84227c6": {
+  "verdict": "SAI",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Đĩa đen trong cảnh lắp ráp Roman là ăng-ten, không phải chiếc gương chính thứ ba mà lời đang kể."
+ },
+ "ch01_7|F24 2:31.4-2:34.6|đúng|734cdb5448b7": {
+  "verdict": "SAI",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Cảnh lắp ráp khung Roman khiến người xem dễ tưởng đó là các bộ phận của lô thiết bị trong phòng sạch mà Planetary Society liệt kê."
+ },
+ "ch01_7|F24 3:04.3-3:05.7|đúng|734cdb5448b7": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cụm kính Roman trong phòng sạch Goddard phù hợp với phần giới thiệu phần cứng; Planetary Society chỉ được dẫn làm nguồn."
+ },
+ "ch01_7|F25 1:36.7-1:39.5|đúng|734cdb5448b7": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cận cảnh cụm quang học Roman phù hợp với đoạn nói về các gương, dù không cho thấy thao tác chỉnh gương."
+ },
+ "ch01_8|F24 1:55.5-1:57.9|đúng|790eb59a128d": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Có thể dùng cận cảnh phần cứng Roman làm nền, nhưng đừng nói rằng khung hình cho thấy cảm biến hay thiết bị điện tử đã được tháo."
+ },
+ "ch01_8|F24 1:41.0-1:48.3|đúng|790eb59a128d": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh hạ một cụm phần cứng phủ bạt dùng được làm nền, nhưng đừng gán đó là cảnh tháo thiết bị ghi hình."
+ },
+ "ch01_9|F25 1:35.1-1:36.7|đúng|8ef2597b3f15": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh cụm quang học Roman trong phòng sạch phù hợp với phép ví von về một ống kính chưa có máy ảnh phía sau."
+ },
+ "ch01_9|F24 0:45.8-0:47.3|đúng|8ef2597b3f15": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh kết cấu có lỗ lớn dùng được làm nền kỹ thuật, nhưng đừng giới thiệu nó là cụm quang học đang được ví với ống kính."
+ },
+ "ch01_10|F12a 0:15.5-0:18.4|đúng|b26622f8e733": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Đồ họa thiên hà không cho thấy Jackie Townsend đang nhìn lại phần cứng Roman tại buổi họp báo tháng 7 năm 2026."
+ },
+ "ch01_10|F16 1:04.1-1:09.2|đúng|b26622f8e733": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Cảnh phòng sạch từ tư liệu tháng 4 năm 2026 không cho thấy Jackie Townsend phát biểu vào tháng 7 như lời kể."
+ },
+ "ch01_11|F12a 0:31.0-0:38.0|đúng|d647fa4a08c4": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Đồ họa trường thiên hà minh họa mục tiêu khoa học; đừng giới thiệu đây là ảnh Roman chụp hay cảnh NASA thực hiện phần việc kỹ thuật đang nói tới."
+ },
+ "ch01_12|F24 1:12.0-1:15.5|đúng|fd5c4aa45b60": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Đây là cụm quang học Roman trong quá trình lắp ráp; đừng gán nó cho KH-11, dùng nó để xác nhận nguồn gốc linh kiện hay giới thiệu đây là cảnh quay tại Rochester."
+ },
+ "ch01_12|F73|đúng|fd5c4aa45b60": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là chính kính Hubble khi được triển khai trong STS-31, phù hợp với câu so sánh kích thước gương dù ảnh không cho thấy mặt gương."
+ },
+ "ch01_13|F17 0:49.1-0:53.0|đúng|0909e75708ec": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh phòng sạch của Roman có thể minh họa dự án nhận thiết bị, nhưng không nên giới thiệu là cảnh NRO đưa ra đề nghị hoặc đặt điều kiện."
+ },
+ "ch02_2|F16 0:52.0-0:53.4|đúng|3b9fd756641f": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh thao tác với phần cứng Roman phù hợp với đoạn nói về việc NASA dùng thiết bị cho khoa học; điều kiện không hướng kính về Trái Đất do lời kể cung cấp."
+ },
+ "ch02_2|F16 0:56.0-0:57.7|đúng|3b9fd756641f": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh nâng cụm thiết bị Roman trong phòng sạch cho thấy chính dự án khoa học của NASA mà lời đang nói tới."
+ },
+ "ch02_2|F24 0:45.8-0:47.3|đúng|3b9fd756641f": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh lắp ráp thuộc chính dự án Roman, nhưng không nên chỉ vào kết cấu dạng vòng và gọi nó là gương được chuyển giao."
+ },
+ "ch02_3|F81|đúng|6b4608c26d59": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Sơ đồ KH-9 HEXAGON có thể minh họa hoạt động trinh sát, nhưng đừng để người xem hiểu đây là KH-11 hay vệ tinh đã cung cấp gương cho Roman."
+ },
+ "ch02_4|F82|đúng|32208ca6a946": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Bản vẽ HEXAGON minh họa hoạt động vệ tinh của cơ quan, nhưng không nên giới thiệu nó là món quà được công bố."
+ },
+ "ch02_5|F24 1:07.6-1:09.9|đúng|5933a78e4c64": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Cảnh lắp ráp Roman của NASA năm 2024 không cho thấy NRO đưa ra lời giải thích chính thức về thiết bị trinh sát."
+ },
+ "ch02_5|F25 0:47.2-0:49.2|đúng|5933a78e4c64": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Cảnh cẩu kiện thiết bị Roman năm 2024 không phải tư liệu về tuyên bố của NRO rằng thiết bị không còn cần cho nhiệm vụ trinh sát."
+ },
+ "ch02_7|F24 0:38.8-0:40.8|đúng|1ee6f7198c2a": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Cảnh xử lý thiết bị Roman không cho thấy việc lưu kho mà lời kể nói NASA chi trả sau bàn giao."
+ },
+ "ch02_7|F25 0:44.6-0:47.2|đúng|1ee6f7198c2a": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Cảnh cẩu thiết bị Roman không phải cảnh lưu kho mà lời kể, dẫn Planetary Society, nói NASA trả khoảng 100.000 đô la mỗi năm."
+ },
+ "ch02_9|F29 0:05.5-0:11.0|đúng|3481e7707d9f": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Mô phỏng đúng kính WFIRST nhưng không có Michael Moore, người được dẫn lời về khoản tiết kiệm."
+ },
+ "ch02_9|F29 0:56.2-1:03.9|đúng|3481e7707d9f": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Đồ họa minh họa đường quang và cảm biến của WFIRST, không phải tư liệu về phát biểu của Michael Moore với New York Times."
+ },
+ "ch02_9|F24 0:51.4-0:55.6|đúng|3481e7707d9f": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Cảnh kỹ thuật Roman năm 2024 thuộc giai đoạn lắp ráp sau này và không có Michael Moore, người được dẫn lời về dự toán thời WFIRST."
+ },
+ "ch02_10|F16 0:17.9-0:22.5|đúng|7a3fa0740abd": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Các tấm pin đúng là của Roman, nhưng đây là cảnh giới thiệu kính đã hoàn tất, nên tránh dựng như thể NASA đang chế tạo hoặc lắp các tấm pin."
+ },
+ "ch02_10|F24 0:49.2-0:51.4|đúng|7a3fa0740abd": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh thao tác với phần cứng Roman trong phòng sạch khớp với đoạn kể về việc NASA chế tạo và tích hợp các hệ thống của kính."
+ },
+ "ch02_10|F26 1:00.0-1:08.0|đúng|7a3fa0740abd": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh di chuyển phần cứng hệ đẩy của Roman minh họa phần chế tạo thân tàu và các hệ thống ngoài gương."
+ },
+ "ch02_11|F72|đúng|5b690ff8ade4": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là chính kính Hubble trong tư liệu STS-31, phù hợp làm đối tượng so sánh khi lời hỏi Roman có phải là một Hubble thứ hai hay không."
+ },
+ "ch02_11|F25 1:31.2-1:33.2|đúng|5b690ff8ade4": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh phần cứng quang học của Roman minh họa đúng phía Roman trong câu hỏi so sánh với Hubble."
+ },
+ "ch03_1|F74|đúng|4d78d34f1a86": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh cho thấy chính kính Hubble được nhắc tới để đối chiếu, dù không cho thấy trực tiếp gương chính."
+ },
+ "ch03_1|F16 0:30.6-0:38.0|đúng|4d78d34f1a86": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh cho thấy chính kính Roman, còn kích thước gương 2,4 mét là thông tin do lời dẫn cung cấp chứ không phải số đo đọc được từ hình."
+ },
+ "ch03_2|F69|đúng|351a50055036": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh cho thấy chính kính Hubble làm mốc so sánh, không hàm ý đây là một trong các video đưa ra tuyên bố «mạnh gấp trăm lần»."
+ },
+ "ch03_2|F29 1:26.8-1:34.4|đúng|351a50055036": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Đồ họa WFIRST/Roman minh họa thiết bị, nhưng không nên dựng như cảnh quay thật hoặc như bằng chứng trực tiếp về độ phân giải so với Hubble."
+ },
+ "ch03_3|F29 1:11.5-1:19.2|đúng|246953dea23c": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Các khung trường sao minh họa phần nói về hồng ngoại nhưng không cho thấy Julie McEnery khi lời kể chuyển sang việc bà giải thích mục tiêu sứ mệnh trước ngày phóng."
+ },
+ "ch03_3|F06a 0:00-0:05.1|đúng|246953dea23c": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Các khung chỉ hiện bảng chờ phát sóng của NASA, không có Julie McEnery đang phát biểu như lời dẫn giới thiệu."
+ },
+ "ch03_5|F101|đúng|c9b97faf4007": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh ghép cụm Abell 3128 của Roman cho thấy nhiều thiên hà trong cùng một trường, phù hợp với lời giải thích vì sao cần khảo sát diện rộng."
+ },
+ "ch03_5|F105|đúng|c9b97faf4007": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh Roman lấy một hệ thiên hà làm trọng tâm, phù hợp để minh họa vế nói về một đối tượng riêng lẻ trước khi chuyển sang khảo sát diện rộng."
+ },
+ "ch03_5|F01 29:43.2-29:51.0|đúng|c9b97faf4007": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Các khung công bố ảnh đầu tiên của Roman cho thấy một trường dày đặc thiên hà, phù hợp với lời kể về nhu cầu quan sát số lượng lớn đối tượng."
+ },
+ "ch03_6|F110|đúng|11c0dc932ce7": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh tinh vân Carina của Roman minh họa vế «nhìn qua cửa sổ» trong phép ví von, không phải ảnh Hubble hay phép đo độ phân giải."
+ },
+ "ch03_6|F01 9:32.8-9:40.4|đúng|11c0dc932ce7": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Các khung trình chiếu ảnh Carina của Roman minh họa trường nhìn của Roman mà không đánh tráo ảnh này thành ảnh Hubble."
+ },
+ "ch03_7|F01 0:45.8-0:47.8|đúng|89fdaf4296f2": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cận cảnh cụm đầu dò của camera Roman minh họa trực tiếp phần lời về 18 đầu dò."
+ },
+ "ch03_7|F24 0:51.4-0:55.6|đúng|89fdaf4296f2": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh kỹ thuật viên kiểm tra cụm đầu dò trong quá trình lắp ráp Roman khớp với phần giới thiệu camera."
+ },
+ "ch03_8|F64|đúng|69af98b6fe20": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Tư liệu chế tạo gương chính Hubble minh họa đúng chiếc gương được nhắc ở vế đầu của phép so sánh."
+ },
+ "ch03_8|F25 1:33.2-1:35.1|đúng|69af98b6fe20": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cận cảnh cụm gương Roman phù hợp với vế nói về gương Roman nhẹ hơn gương Hubble."
+ },
+ "ch03_9|F29 0:17.9-0:25.6|đúng|9718d10297e5": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Đồ họa đúng thiết kế WFIRST, nhưng chỉ nên dùng để minh họa thiết bị trường rộng, không trình bày như cảnh quay thật hay tư liệu về lễ đổi tên."
+ },
+ "ch03_9|F30 0:00-0:08.0|đúng|9718d10297e5": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Biển WFIRST đúng với giai đoạn dự án còn mang tên này, nhưng nên cắt khỏi cảnh có Jody Davis trước câu về «mẹ của Hubble» để tránh nhầm người."
+ },
+ "ch04_1|F85|đúng|30747289e9ce": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Đây là chân dung đúng Nancy Grace Roman nhưng chụp nhiều năm sau, không phải tư liệu về nơi bà sinh ở Nashville hay về việc bà nhận bằng tiến sĩ tại Đại học Chicago."
+ },
+ "ch04_2|F31 0:05.3-0:10.6|đúng|6d23ceac003e": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh mái vòm đài quan sát trong tư liệu về OAO-2 không minh họa việc Roman gia nhập NASA năm 1959 hay đảm nhiệm vai trò lãnh đạo tại cơ quan này."
+ },
+ "ch04_2|F31 0:00-0:05.3|đúng|6d23ceac003e": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Khung chỉ hiện bảng tựa “Seas of Infinity”, không phải tư liệu về việc Roman gia nhập NASA năm 1959."
+ },
+ "ch04_3|F40|đúng|ba47a3fb6e57": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Ảnh cho thấy Roman cầm một mô hình nhỏ trong chuyến thăm năm 2017; không nên giới thiệu đây là hình trích từ cuộc phỏng vấn ở Goddard."
+ },
+ "ch04_3|F41|đúng|ba47a3fb6e57": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Ảnh cho thấy Roman trò chuyện tại bàn, nhưng không có căn cứ để gọi đây là cảnh phỏng vấn lưu trong kho tư liệu NASA."
+ },
+ "ch04_4|F42|đúng|1c858d80e6f9": {
+  "verdict": "SAI",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Kính James Webb nổi bật sau lưng Roman dễ bị hiểu nhầm là WFIRST khi lời kể chuyển sang quyết định đổi tên kính."
+ },
+ "ch04_4|F29 1:34.4-1:41.0|đúng|1c858d80e6f9": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Đồ họa năm 2019 minh họa đúng WFIRST, nhưng không nên giới thiệu như hình tư liệu ghi lại quyết định đổi tên ngày 20 tháng 5 năm 2020."
+ },
+ "ch04_6|F43|đúng|cd6692ef45fc": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh bắt tay minh họa được người mà kính mang tên, nhưng không nên gắn cảnh này với việc bàn giao gương hay đặt tên kính."
+ },
+ "ch04_6|F23 1:29.3-1:36.7|đúng|cd6692ef45fc": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là cảnh tích hợp phần tải trọng của chính kính Roman, phù hợp khi lời nhắc đến kính mang tên bà."
+ },
+ "ch04_8|F23 0:28.6-0:31.4|đúng|21b923e37438": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh di chuyển thùng chuyên dụng trong quá trình tích hợp kính Roman phù hợp với câu chuyển về việc bảo vệ kính."
+ },
+ "ch05_2|F25 1:23.2-1:25.2|đúng|582c88facc4f": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Cảnh kỹ sư làm việc trên Roman phù hợp với phần kể về lắp ráp, nhưng không cho thấy Julie McEnery phát biểu vào tháng 7/2026."
+ },
+ "ch05_2|F12a 0:00-0:05.3|đúng|582c88facc4f": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Dù nguồn là buổi họp báo, ba khung chỉ cho thấy đồ họa thiên hà chứ không cho thấy Julie McEnery đang phát biểu."
+ },
+ "ch05_3|F25 1:01.2-1:04.0|đúng|bd7cb0abdaf9": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh đội kỹ thuật di chuyển phần cứng Roman phù hợp với lời kể rằng món quà không tự biến thành một kính thiên văn hoàn chỉnh."
+ },
+ "ch05_4|F26 2:00.0-2:08.0|đúng|6adf432d430d": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh xử lý phần cứng Roman năm 2024 khớp với phần kể về quá trình lắp ráp qua từng năm."
+ },
+ "ch05_4|F16 0:22.5-0:26.3|đúng|6adf432d430d": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Cảnh triển khai tấm che của Roman minh họa tiến độ kỹ thuật, nhưng ngày họp báo năm 2026 không xác nhận cảnh này được quay vào mùa xuân 2025."
+ },
+ "ch05_4|F24 2:31.4-2:34.6|đúng|6adf432d430d": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh kỹ thuật viên làm việc trên kết cấu Roman năm 2024 khớp với phần kể về quá trình tích hợp các hệ thống."
+ },
+ "ch05_6|F25 1:04.0-1:07.2|đúng|192dcd8fc94d": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Cảnh đưa phần cứng Roman vào buồng thử năm 2024 có thể minh họa công tác thử nghiệm, nhưng không nên giới thiệu là đợt thử cuối ở thời điểm lời kể."
+ },
+ "ch05_6|F17 0:53.0-0:57.8|đúng|192dcd8fc94d": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Đoạn dựng từ họp báo năm 2026 minh họa công việc trên Roman, nhưng không nên dùng như hình ghi lại thời điểm kính còn chờ tích hợp và thử nghiệm cuối."
+ },
+ "ch05_7|F63|đúng|08a48b200dd4": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh Roman trong phòng sạch năm 2025 minh họa đúng tình trạng đài quan sát đang tiến gần hoàn thiện khi ngân sách lại bị tranh luận."
+ },
+ "ch05_7|F24 2:43.3-2:46.2|đúng|08a48b200dd4": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Đây là tư liệu lắp ráp Roman từ năm 2024, dùng được để giới thiệu dự án nhưng không nên dựng như cảnh ghi nhận đợt tranh luận ngân sách hiện tại."
+ },
+ "ch05_9|F16 0:30.6-0:38.0|đúng|3f87d70e3620": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh Roman trong phòng sạch thuộc mốc công bố hoàn tất, khớp với vế nói về chính chiếc kính đã hoàn thiện."
+ },
+ "ch05_9|F81|đúng|3f87d70e3620": {
+  "verdict": "SAI",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Sơ đồ mô tả vệ tinh KH-9 HEXAGON chứ không phải các gương NRO chuyển giao cho NASA."
+ },
+ "ch05_10|F07 1:00.0-1:20.0|đúng|e135312426bd": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Hình cho thấy Roman trong vỏ tải trọng đang được vận chuyển, chưa phải cảnh kính đã ở trên bệ phóng."
+ },
+ "ch05_10|F08 1:00.0-1:10.0|đúng|e135312426bd": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Vỏ tải trọng mang chữ Roman vẫn ở trong nhà, không khớp với câu khẳng định kính đã ở trên bệ phóng."
+ },
+ "ch06_1|F28 1:08.5-1:15.7|đúng|4c3a798d21c3": {
+  "verdict": "SAI",
+  "etype": "đứng thay bị gán ngày/nơi",
+  "note": "Hình đúng bệ 39A nhưng được quay ngày 29 tháng 8, trong khi lời mở cảnh bằng ngày 30 tháng 8 năm 2026."
+ },
+ "ch06_1|F04 1:59.0-2:04.8|đúng|4c3a798d21c3": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh tên lửa mang Roman tại bệ 39A thuộc tư liệu phóng ngày 30 tháng 8 năm 2026, khớp với ngày và nơi lời nêu."
+ },
+ "ch06_2|F56|đúng|cd865261e9e7": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Kỹ thuật viên đang vệ sinh dàn pin mặt trời của Roman, đúng công đoạn chuẩn bị trước khi phóng."
+ },
+ "ch06_2|F22 5:54.9-6:02.7|đúng|cd865261e9e7": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Các khung hình cho thấy kỹ thuật viên thao tác tại tấm bảng kỷ niệm mang tên Roman, đúng công đoạn lời kể nhắc đến."
+ },
+ "ch06_2|F09 0:07.0-0:12.0|đúng|cd865261e9e7": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Tư liệu cho thấy công đoạn đưa Roman vào vỏ tải trọng trong nhà, chưa phải cảnh đưa tên lửa ra bệ."
+ },
+ "ch06_3|F04 1:37.6-1:43.4|đúng|ff3b32e82601": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cận cảnh vỏ tải trọng mang tên Roman trên tên lửa tại bệ phóng khớp với lời kể, dù góc này không cho thấy cả ba lõi."
+ },
+ "ch06_3|F28 1:30.0-1:37.2|đúng|ff3b32e82601": {
+  "verdict": "SAI",
+  "etype": "đứng thay bị gán ngày/nơi",
+  "note": "Đây là toàn cảnh đúng bệ và đúng tên lửa nhưng quay ngày 29/8, nên không đặt dưới câu xác định 7:26 sáng của ngày phóng 30/8."
+ },
+ "ch06_3|F04 2:04.8-2:10.6|đúng|ff3b32e82601": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Góc nhìn từ trên cao cho thấy tên lửa tại bệ trong tư liệu ngày phóng Roman, đúng giai đoạn lời kể."
+ },
+ "ch06_4|F04 0:40.6-0:54.7|đúng|2d56c388d384": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh tên lửa còn trên bệ và luồng khí tăng ở chân bệ phù hợp với những giây đếm ngược cuối, nhưng ảnh tĩnh không xác nhận được tiếng bình luận của NASA."
+ },
+ "ch06_5|F04 2:56.5-3:04.5|đúng|20d56bbaf695": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Hình cho thấy tên lửa Roman rời bệ và bắt đầu bay lên, khớp câu mở đầu nhưng chưa cho thấy cảnh tách booster hay tầng trên hoạt động riêng."
+ },
+ "ch06_5|F04 6:16.7-6:24.0|đúng|20d56bbaf695": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Hình cho thấy tên lửa Roman đang bay lên, nhưng chưa thấy hai tầng đẩy phụ tách ra hay tầng trên bay riêng."
+ },
+ "ch06_5|F02 0:20.0-0:30.0|đúng|20d56bbaf695": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là cảnh tên lửa Roman rời bệ, phù hợp với phần đầu lời kể chứ không phải cảnh tách tầng."
+ },
+ "ch06_7|F45|đúng|ba6eda6be28b": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Cận cảnh nhân sự đeo tai nghe không cho thấy Julie McEnery hay Jared Isaacman phát biểu và dễ khiến người xem gán lời cho người trong hình."
+ },
+ "ch06_7|F47|đúng|ba6eda6be28b": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh ghi đúng vụ phóng Roman, phù hợp với câu kể về việc đưa kính lên không gian, nhưng không minh họa trực tiếp hai phát biểu được dẫn."
+ },
+ "ch06_7|F28 0:07.8-0:15.6|đúng|ba6eda6be28b": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh Isaacman trong buồng lái thuộc chuyến bay trước ngày phóng, không phải cảnh ông nhận xét về thành công của Roman."
+ },
+ "ch06_8|F48|đúng|6a100281056e": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh đúng vụ phóng Roman và dùng làm nền cho lời mời đăng ký mà không gán thêm sự kiện nào cho hình."
+ },
+ "ch06_10|F27 1:51.4-1:58.5|đúng|4eb4b2d9db6d": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Có thể dùng cảnh chuẩn bị thiết bị dưới đất để giới thiệu nhiệm vụ che ánh sao, nhưng không nên trình bày đây là cảnh thử nghiệm trên quỹ đạo."
+ },
+ "ch07_1|F27 3:01.4-3:09.1|đúng|6a46eab0dd9c": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cận cảnh cho thấy chính thiết bị CGI mà lời đang giới thiệu, không phải hình ảnh kết quả quan sát của nó."
+ },
+ "ch07_1|F61|đúng|6a46eab0dd9c": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là bàn quang học của chính CGI trên Roman, phù hợp với đoạn giới thiệu thiết bị và chức năng che ánh sao."
+ },
+ "ch07_3|F01b 0:00-0:06.6|đúng|19e379246231": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Khung sân khấu tối và cảnh phòng sạch Roman không cho thấy Shawn Domagal-Goldman đang phát biểu tại San Francisco."
+ },
+ "ch07_4|F27 2:27.1-2:34.3|đúng|defaaec75309": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cận cảnh chính CGI phù hợp với câu về độ ổn định bên trong thiết bị; nên cắt sang ảnh 4 khi lời chuyển sang Heidelberg."
+ },
+ "ch07_4|F84|đúng|defaaec75309": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Toàn cảnh đúng Viện Max Planck về Thiên văn học ở Heidelberg, phù hợp với câu chuyển giới thiệu vai trò của Heidelberg."
+ },
+ "ch07_5|F62|đúng|b522650514ca": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Ảnh cho thấy việc lắp tầng điện tử của CGI, không phải cảnh chế tạo các cơ cấu căn chỉnh PAM mà lời quy cho nhóm Heidelberg."
+ },
+ "ch07_5|F27 2:34.3-2:48.0|đúng|b522650514ca": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Cận cảnh đúng CGI nhưng không chỉ ra được bộ phận nào là PAM, nên chỉ dùng để minh họa thiết bị chung, không giới thiệu đây là cận cảnh PAM."
+ },
+ "ch07_6|F84|đúng|357cfeb1088c": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Toàn cảnh đúng viện được nhắc ở đầu đoạn; nên đổi hình trước khi lời chuyển sang Oliver Krause và công ty ở Schwetzingen."
+ },
+ "ch07_6|F27 3:16.8-3:24.4|đúng|357cfeb1088c": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Cận cảnh CGI tại JPL không cho thấy Oliver Krause, công ty von Hoerner & Sulger ở Schwetzingen hay công việc chế tạo và thử các mẫu PAM được kể."
+ },
+ "ch07_6|F27 2:19.7-2:27.1|đúng|357cfeb1088c": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Đây là cảnh thiết bị CGI tại JPL, không phải tư liệu về Oliver Krause chỉ đạo dự án hay về phần chế tạo có sự hỗ trợ của von Hoerner & Sulger ở Schwetzingen."
+ },
+ "ch07_7|F27 3:09.1-3:16.8|đúng|34ad9f60b70a": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cận cảnh đúng thiết bị CGI để minh họa yêu cầu ổn định góc, không cần cho thấy phép đo."
+ },
+ "ch07_7|F27 3:24.4-3:31.7|đúng|34ad9f60b70a": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cận cảnh đúng cụm thiết bị CGI trong đoạn giải thích giới hạn nghiêng khi quan sát."
+ },
+ "ch07_8|F27 4:01.6-4:08.8|đúng|e797f2ea690a": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh thao tác với đúng thiết bị CGI minh họa cho nhận định của Krause mà không cần cho thấy ông."
+ },
+ "ch07_8|F27 5:17.1-5:25.0|đúng|e797f2ea690a": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh nâng thiết bị CGI trong phòng sạch cho thấy đúng thiết bị mà lời đang đánh giá."
+ },
+ "ch07_10|F27 3:24.4-3:31.7|đúng|a0474b82df1a": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Cận cảnh CGI trên mặt đất không cho thấy Beta Carinae hay việc chọn ngôi sao này làm mục tiêu thử đầu tiên."
+ },
+ "ch07_10|F27 2:12.0-2:19.7|đúng|a0474b82df1a": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Góc toàn cảnh CGI trong phòng sạch không cho thấy Beta Carinae hay việc chọn ngôi sao này làm mục tiêu thử đầu tiên."
+ },
+ "ch07_11|F01 37:22.1-37:27.1|đúng|68dc8ffa026d": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh sân khấu có logo NASA và AGU thuộc đúng buổi công bố ngày 7 tháng 12, dù các khung này chưa cho thấy kết quả."
+ },
+ "ch08_1|F01 37:39.5-37:46.6|đúng|c7b559b71476": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là cảnh sân khấu trong buổi NASA công bố ảnh đầu tiên của Roman tại hội nghị AGU."
+ },
+ "ch08_1|F109|đúng|c7b559b71476": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh ghép cho thấy chính bộ bảy ảnh đầu tiên của Roman mà lời kể nhắc tới."
+ },
+ "ch08_2|F110|đúng|fcff75a8a54b": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là ảnh ghép Tinh vân Carina do Roman chụp, đúng với đối tượng được nêu trong lời."
+ },
+ "ch08_2|F01 10:18.3-10:26.3|đúng|fcff75a8a54b": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đoạn phát sóng cho thấy cận cảnh vùng tinh vân trong phần giới thiệu ảnh Carina, không phải toàn bộ ảnh ghép."
+ },
+ "ch08_3|F107|đúng|4d087823e830": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là ảnh ghép Đám Mây Magellan Lớn của Roman, đúng với đối tượng được nêu trong lời."
+ },
+ "ch08_4|F104|đúng|2907086713b6": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh ghép Tinh vân Orion của Roman khớp với câu mở đầu; nên chuyển hình khi lời sang Abell 3128."
+ },
+ "ch08_4|F101|đúng|2907086713b6": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh Roman chụp cụm thiên hà Abell 3128 khớp với phần lời giới thiệu cụm này."
+ },
+ "ch08_4|F01 30:14.6-30:22.5|đúng|2907086713b6": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đoạn phát sóng chuyển từ ảnh Abell 3128 sang hình minh họa quang phổ, phù hợp với câu giải thích cách ánh sáng được tách thành các màu."
+ },
+ "ch08_5|F102|đúng|867d59569e80": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh cặp thiên hà Fornax A khớp với phần lời giới thiệu Fornax A."
+ },
+ "ch08_5|F01 20:20.2-20:26.8|đúng|867d59569e80": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ba khung cho thấy kết quả thử nghiệm che ánh sáng của Beta Carinae, đúng với phần lời về thiết bị che sao."
+ },
+ "ch08_6|F01 36:01.2-36:09.2|đúng|610f53d20bcb": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh khảm được chiếu trên các màn hình tại buổi công bố, khớp với lời giới thiệu bức ảnh lớn nhất trong ngày."
+ },
+ "ch08_7|F103|đúng|ef452e720cb6": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là ảnh khảm vùng trung tâm Dải Ngân Hà mà lời đang mô tả."
+ },
+ "ch08_7|F01 35:13.3-35:21.3|đúng|ef452e720cb6": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Các khung phóng vào một phần của ảnh khảm trung tâm Dải Ngân Hà, không phải một trường sao dùng thay."
+ },
+ "ch08_8|F01 3:05.0-3:12.0|đúng|8633bfcd87e3": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Jared Isaacman xuất hiện trên sân khấu, khớp với phần lời dẫn phát biểu của ông."
+ },
+ "ch08_8|F01 12:05.0-12:12.0|đúng|8633bfcd87e3": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Nicky Fox xuất hiện trên sân khấu, khớp với phần lời nói về bà và ý nghĩa của những bức ảnh."
+ },
+ "ch08_8|F109|đúng|8633bfcd87e3": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh ghép cho thấy chính bộ ảnh đầu tiên của Roman mà lời nhắc đến, không phải cảnh hai người phát biểu."
+ },
+ "ch08_9|F01 37:27.1-37:33.3|đúng|1e07ef7d723e": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh diễn giả trên sân khấu NASA phù hợp với sự kiện công bố đang được nhắc tới, khi câu hỏi về gương thứ hai vẫn chưa được trả lời."
+ },
+ "ch09_3|F12b 0:00-0:04.8|đúng|d5a80dbc413c": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Khung hình chỉ có đồ họa thiên hà, không cho thấy Shawn Domagal-Goldman tại buổi họp báo tháng 7."
+ },
+ "ch09_4|F12b 0:10.2-0:15.0|đúng|62a4d63b401e": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Đồ họa thiên hà không minh họa việc NASA không tiếp nhận các kính còn lại, lỗi trên gương hay tình trạng chưa rõ của chiếc kính thứ hai."
+ },
+ "ch09_4|F82|đúng|62a4d63b401e": {
+  "verdict": "SAI",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Bản vẽ mô tả vệ tinh trinh sát HEXAGON, không phải chiếc kính thứ hai mà lời kể đang đề cập."
+ },
+ "ch09_6|F23 1:14.6-1:21.9|đúng|91878032bf44": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh tích hợp Roman minh họa số phận của một trong hai gương, nhưng không nên dựng như tư liệu về kho lưu trữ hay chương trình trinh sát ban đầu."
+ },
+ "ch09_6|F108|đúng|91878032bf44": {
+  "verdict": "SAI",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Đây là ảnh Vách đá Vũ trụ trong tinh vân Carina của James Webb, không phải ảnh đầu tiên của Roman như mốc tư liệu ghi."
+ },
+ "ch09_7|F107|đúng|4d3ff89ec5b5": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Ảnh trường sao dùng được làm nền cho câu hỏi giả định, miễn là lời không giới thiệu nó như ảnh chụp bằng gương thứ hai."
+ },
+ "ch09_7|F104|đúng|4d3ff89ec5b5": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Ảnh ghép tinh vân Orion dùng được làm nền cho câu hỏi giả định, miễn là lời không ngụ ý chiếc Roman thứ hai đã được chế tạo và chụp ảnh này."
+ },
+ "ch09_8|F108|đúng|9c5546cd1a79": {
+  "verdict": "SAI",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Đây là ảnh Vách đá Vũ trụ trong tinh vân Carina do James Webb chụp, nên đặt dưới lời về chiếc gương của Roman dễ khiến người xem tưởng đây là ảnh do Roman chụp."
+ },
+ "ch09_8|F80|đúng|9c5546cd1a79": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Sơ đồ KH-9 HEXAGON minh họa hoạt động trinh sát hướng xuống Trái Đất, nhưng không nên giới thiệu nó là thiết bị đã mang chiếc gương được chuyển cho Roman."
+ },
+ "ch09_9|F70|đúng|207f258c0619": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh cho thấy chính kính Hubble trong đợt triển khai năm 1990, phù hợp với lời dẫn giới thiệu câu chuyện về trục trặc của gương."
+ },
+ "ch09_9|F73|đúng|207f258c0619": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh cận cảnh cho thấy chính kính Hubble trong đợt triển khai STS-31, còn lời dẫn không nói đây là lúc phát hiện lỗi gương."
+ },
+ "ch00_4|F01 1:40.5-1:46.5|đúng|980c5eb6934f": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là cảnh Jared Isaacman phát biểu trên sân khấu AGU ở San Francisco, đúng với bối cảnh lời dẫn."
+ },
+ "ch00_5|F01 3:57.4-4:02.0|đúng|0d96302db0c2": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Cận cảnh Isaacman hợp với câu «Eine Chance, sagt er», nhưng không nên giữ đến phần lời chuyển về phòng sạch ở Rochester."
+ },
+ "ch00_5|F01 2:12.2-2:19.0|đúng|0d96302db0c2": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Toàn cảnh sân khấu AGU dùng được cho câu mở đầu về Isaacman, nhưng không phù hợp khi lời dẫn quay về phòng sạch ở Rochester mười lăm năm trước."
+ },
+ "ch01_4|F24 0:38.8-0:40.8|đúng|81019a2718f8": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Kiện thiết bị bọc màng có thể minh họa cho phần nói về phần cứng, nhưng hình không xác nhận đó là thiết bị NRO đang được nhắc tới hay cho biết nó được chế tạo khi nào."
+ },
+ "ch01_4|F24 0:40.8-0:43.1|đúng|81019a2718f8": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh xe nâng chỉ minh họa việc vận chuyển, nên đừng giới thiệu đây là cảnh phần cứng NRO nằm chờ hoặc được chuyển giao."
+ },
+ "ch01_6|F23 0:40.1-0:44.5|đứng thay|891af84227c6": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Cảnh tích hợp Roman có thể minh họa công việc với cụm quang học, nhưng không nên gọi cụm đang được nâng là gương chính thứ ba."
+ },
+ "ch01_7|F25 1:28.5-1:31.2|đúng|734cdb5448b7": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Hình ghi rõ đây là cảnh căn chỉnh cụm quang học tại L3Harris, nên đừng dùng nó như cảnh kiểm kê ban đầu hay ngụ ý mọi bộ phận được liệt kê đều hiện diện trong khung."
+ },
+ "ch01_10|F12 30:35.0-30:42.0|đúng|b26622f8e733": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh Jackie Townsend tại buổi báo cáo Roman cuối tháng 7 năm 2026 khớp với đoạn bà nhìn lại phần cứng trước vụ phóng."
+ },
+ "ch01_10|F12 30:12.5-30:15.4|đúng|b26622f8e733": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh lấy từ buổi briefing Roman tháng 7/2026, đúng bối cảnh Jackie Townsend nhìn lại phần cứng của dự án."
+ },
+ "ch01_11|F12 30:28.0-30:35.0|đúng|d647fa4a08c4": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh cận tại cùng buổi briefing Roman phù hợp với lời nhận xét về phần việc kỹ thuật NASA không phải làm lại."
+ },
+ "ch02_5|F80|đúng|5933a78e4c64": {
+  "verdict": "SAI",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Sơ đồ ghi rõ KH-9 HEXAGON, dễ khiến người xem hiểu nhầm đây là phần cứng NRO bàn giao cho NASA."
+ },
+ "ch02_7|F24 0:23.0-0:33.9|đúng|1ee6f7198c2a": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh toàn khu NASA dùng được để giới thiệu cơ quan, nhưng đừng gán tòa nhà trong hình là nơi lưu kho được nhắc tới."
+ },
+ "ch02_7|F25 1:19.3-1:23.2|đúng|1ee6f7198c2a": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Đây là cảnh kỹ thuật viên làm việc với phần cứng Roman trong phòng sạch, không phải cảnh lưu kho thiết bị chưa sử dụng mà lời đang kể."
+ },
+ "ch02_9|F29 0:05.5-0:11.0|đúng|667ea48709c0": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Đồ họa minh họa đúng kính WFIRST, nhưng đừng giới thiệu nó là hình tư liệu từ thời điểm NASA cân nhắc nhận phần cứng."
+ },
+ "ch02_9|F29 0:56.2-1:03.9|đúng|667ea48709c0": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Đồ họa đường quang và dãy cảm biến minh họa thiết bị trường rộng của WFIRST, không phải hình ghi lại cấu hình kính vào thời điểm lập dự toán."
+ },
+ "ch02_9|F24 0:51.4-0:55.6|đúng|667ea48709c0": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh thiết bị Roman trong phòng sạch năm 2024 dùng được để cho thấy phần cứng về sau, nhưng đừng trình bày như cảnh từ giai đoạn WFIRST còn đang được hoạch định."
+ },
+ "ch03_3|F102|đúng|246953dea23c": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Ảnh thiên hà của Roman sau phóng minh họa phần nói về quan sát hồng ngoại, nhưng không nên dùng như cảnh Julie McEnery giải thích trước ngày phóng."
+ },
+ "ch03_3|F06 6:00.0-6:05.1|đúng|246953dea23c": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Julie McEnery xuất hiện tại buổi họp báo khoa học của Roman trước khi phóng, đúng người và đúng bối cảnh lời dẫn."
+ },
+ "ch03_3|F06 6:17.7-6:23.0|đúng|246953dea23c": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là một đoạn khác của Julie McEnery tại cùng buổi họp báo khoa học trước khi phóng Roman."
+ },
+ "ch03_4|F106|đúng|41adee7ee994": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh trường thiên hà của Roman phù hợp để minh họa lợi thế trường nhìn rộng, dù riêng khung hình không xác nhận kích thước trường hay số lần phơi sáng."
+ },
+ "ch04_2|F85|đúng|6d23ceac003e": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Chân dung Nancy Grace Roman năm 1965 đúng người và thuộc giai đoạn đầu bà làm việc tại NASA, nhưng không phải ảnh ngày bà gia nhập năm 1959."
+ },
+ "ch04_4|F41|đúng|1c858d80e6f9": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Ảnh Nancy Grace Roman trong chuyến thăm dự án Webb năm 2017 minh họa người được lấy tên, không phải cảnh NASA công bố đổi tên WFIRST ngày 20 tháng 5 năm 2020."
+ },
+ "ch05_2|F12 23:00.2-23:05.0|đúng|582c88facc4f": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Toàn cảnh cho thấy Julie McEnery trong nhóm diễn giả tại buổi họp báo Roman tháng 7 năm 2026, dù không cho thấy bà đang phát biểu."
+ },
+ "ch05_2|F12 29:57.0-30:02.3|đúng|582c88facc4f": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cận cảnh cho thấy Julie McEnery đang nói tại buổi họp báo Roman tháng 7 năm 2026, đúng người và đúng bối cảnh lời dẫn."
+ },
+ "ch05_9|F17 0:57.8-1:00.0|đúng|3f87d70e3620": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Hình cho thấy kính Roman đã hoàn thiện, đúng vật mà lời kể nói từng có nguy cơ bị loại bỏ."
+ },
+ "ch05_10|F28 1:15.7-1:30.0|đúng|e135312426bd": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh quay trước vụ phóng cho thấy tên lửa mang Roman trên bệ phóng ở Florida vào cuối tháng 8 năm 2026."
+ },
+ "ch06_1|F04 0:30.2-0:37.3|đúng|4c3a798d21c3": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Toàn cảnh bệ 39A tại Trung tâm Vũ trụ Kennedy trong ngày phóng Roman khớp với địa điểm và ngày lời kể nêu."
+ },
+ "ch06_3|F04 1:09.6-1:15.4|đúng|ff3b32e82601": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Hình cho thấy Falcon Heavy mang Roman còn đứng trên bệ 39A trước khi cất cánh."
+ },
+ "ch06_7|F04 1:21.5-1:27.6|đúng|ba6eda6be28b": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Cảnh cất cánh đúng vụ phóng Roman nhưng không có Julie McEnery hay Jared Isaacman khi lời kể dẫn phát biểu của họ."
+ },
+ "ch06_7|F50|đúng|ba6eda6be28b": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Góc quay đen trắng ghi đúng vụ phóng Roman nhưng không cho thấy hai người được nêu tên là Julie McEnery và Jared Isaacman."
+ },
+ "ch07_1|F62|đúng|6a46eab0dd9c": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh kỹ sư lắp ráp phần điện tử cho thấy chính thiết bị CGI của Roman mà lời kể đang giới thiệu."
+ },
+ "ch07_2|F27 2:12.0-2:19.7|đúng|a39501bdfae3": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Hình cho thấy chính thiết bị CGI của Roman, dù không nhìn thấy riêng mặt nạ nhỏ mà lời kể mô tả."
+ },
+ "ch07_2|F27 2:19.7-2:27.1|đúng|a39501bdfae3": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là chính thiết bị CGI của Roman; cảnh tổng thể phù hợp với lời giải thích nguyên lý che sáng dù không cho thấy rõ mặt nạ nhỏ."
+ },
+ "ch07_3|F01 17:32.6-17:40.4|đúng|19e379246231": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Bảng tên xác nhận người đang phát biểu là Shawn Domagal-Goldman của NASA, và tư liệu AGU khớp với sự kiện ở San Francisco."
+ },
+ "ch07_5|F61|đúng|b522650514ca": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Ảnh cho thấy bàn quang học của CGI, nhưng không cho thấy công việc tại viện Max Planck ở Heidelberg hay chỉ rõ cụm PAM do viện chế tạo."
+ },
+ "ch09_3|F12 22:50.0-22:54.8|đúng|d5a80dbc413c": {
+  "verdict": "SAI",
+  "etype": "sai người",
+  "note": "Cảnh đúng buổi họp báo về Roman, nhưng người đang phát biểu trong khung không phải Shawn Domagal-Goldman."
+ },
+ "ch09_6|F105|đúng|91878032bf44": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Ảnh thiên hà do Roman chụp cho thấy kết quả quan sát, không phải giai đoạn hai tấm gương được chế tạo cho nhiệm vụ bí mật rồi bị loại khỏi kế hoạch."
+ },
+ "ch09_8|F109|đúng|9c5546cd1a79": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh ghép từ các quan sát đầu tiên của Roman cho thấy tấm gương thứ nhất nay được dùng để quan sát vũ trụ thay vì nhìn xuống Trái Đất."
+ },
+ "ch00_5|F25 0:44.6-0:49.2|đúng|0d96302db0c2": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Cảnh nâng thiết bị Roman năm 2024 không cho thấy phòng sạch ở Rochester vào thời điểm lời kể quay về."
+ },
+ "ch00_5|F24 2:23.3-2:26.2|đúng|0d96302db0c2": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Cảnh xe nâng chở kiện hàng ngoài nhà xưởng năm 2024 không phải cảnh bên trong phòng sạch Rochester mà lời dẫn nêu đích danh."
+ },
+ "ch02_5|F25 1:13.2-1:17.2|đúng|5933a78e4c64": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Có thể dùng cảnh thao tác với thiết bị Roman để minh họa phần cứng, nhưng tránh khiến người xem tưởng đây là thiết bị trinh sát trong tay NRO khi cơ quan này đưa ra lời giải thích."
+ },
+ "ch09_3|F01 17:48.2-17:56.0|đúng|d5a80dbc413c": {
+  "verdict": "SAI",
+  "etype": "đứng thay bị gán ngày/nơi",
+  "note": "Tư liệu ghi buổi phát sóng tại AGU tháng 12/2026, không phải cuộc họp báo tháng 7/2026 mà lời kể nêu."
+ },
+ "ch09_6|F24 1:49.1-1:52.3|đúng|91878032bf44": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh di chuyển thiết bị Roman có thể minh họa phần tổng kết, nhưng không nên dựng như thể đây là kho chứa hai gương hoặc cảnh chúng bị loại khỏi nhiệm vụ ban đầu."
+ },
+ "ch00_5|F25 0:44.6-0:49.2|đúng|df5699974893": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh nâng phần cứng Roman năm 2024 dùng được để minh họa dự án hiện nay, nhưng đừng để người xem tưởng đây là tư liệu về lời đề nghị của cơ quan tình báo mười lăm năm trước."
+ },
+ "ch00_5|F24 2:23.3-2:26.2|đúng|df5699974893": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh xe nâng vận chuyển kiện hàng trong tư liệu Roman năm 2024 chỉ nên dùng làm hình nền chuyển đoạn, không nên dựng như cảnh bàn giao gắn với lời đề nghị ban đầu."
+ },
+ "ch09_3|F12 23:00.5-23:06.0|đúng|d5a80dbc413c": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Toàn cảnh thuộc đúng buổi họp báo Roman tháng 7/2026, dù các khung tĩnh không cho biết ai đang nói."
+ },
+ "ch00_3|F25 1:31.2-1:35.1|đúng|44fe55a0d2e7": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cận cảnh phần cứng Roman phù hợp với câu NASA phải tự hoàn thiện kính, nhưng không xác nhận linh kiện nào đến từ Heidelberg."
+ },
+ "ch00_3|F24 3:05.7-3:08.5|đúng|44fe55a0d2e7": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cụm kính Roman trong phòng sạch phù hợp với phần kể về quá trình NASA lắp ráp, không phải cảnh hai thân kính còn nằm trong kho của NRO."
+ },
+ "ch00_3|F23 1:07.2-1:14.6|đúng|44fe55a0d2e7": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh nâng cụm tải trọng Roman trong phòng sạch khớp với phần lời kể NASA tích hợp những hệ thống còn thiếu."
+ },
+ "ch00_5|F25 0:44.6-0:49.2|đúng|2a95fb8c4d7c": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Có thể dùng cảnh cẩu kiện thiết bị năm 2024 để chuyển đoạn, nhưng không nên để người xem tưởng đây là tư liệu về lời đề nghị ban đầu của NRO."
+ },
+ "ch00_5|F24 2:23.3-2:26.2|đúng|2a95fb8c4d7c": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh xe nâng chở kiện hàng chỉ phù hợp làm hình chuyển đoạn, không nên dựng như cảnh NRO đưa ra lời đề nghị hay bàn giao thiết bị."
+ },
+ "ch01_4|F24 0:38.8-0:40.8|đúng|645d1905d46d": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh người đội mũ bảo hộ bên kiện bọc chỉ minh họa việc xử lý thiết bị; đừng giới thiệu người này là phát ngôn viên NRO hoặc dùng cảnh để xác nhận tuổi kiện hàng."
+ },
+ "ch01_4|F24 0:40.8-0:43.1|đúng|645d1905d46d": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh xe nâng di chuyển kiện bọc có thể minh họa việc vận chuyển phần cứng, nhưng không nên gán cho cảnh này niên đại chế tạo hay thời gian lưu kho nêu trong lời."
+ },
+ "ch01_6|F23 0:40.1-0:44.5|đứng thay|41747333cc9a": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Đây là cảnh tích hợp phần cứng Roman, chỉ nên dùng để minh họa loại thiết bị chứ không giới thiệu cụm đang được nâng là các bộ phận dành cho kính thứ ba."
+ },
+ "ch01_10|F12 30:35.0-30:42.0|đúng|f326b59d7085": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cận cảnh Jackie Townsend tại buổi thông tin về Roman tháng 7 năm 2026 khớp với đoạn bà nhìn lại phần cứng của sứ mệnh."
+ },
+ "ch01_10|F12 30:12.5-30:15.4|đúng|f326b59d7085": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Jackie Townsend xuất hiện bên trái trong khung hình hai người tại đúng buổi thông tin về Roman, dù người bên phải đang nói."
+ },
+ "ch02_7|F24 0:23.0-0:33.9|đúng|59b4fa738afc": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Toàn cảnh cơ sở NASA có thể minh họa chi phí duy trì cơ sở, nhưng không nên giới thiệu tòa nhà trong hình là nơi cất giữ số phần cứng được nhắc tới."
+ },
+ "ch04_3|F40|đúng|1a6fb3097ac8": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Ảnh chụp đúng Nancy Grace Roman tại Goddard năm 2017, nhưng là ảnh chuyến thăm kính Webb nên không được giới thiệu là hình trích từ cuộc phỏng vấn."
+ },
+ "ch05_7|F63|đúng|74f6aa796b7d": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Hình kính Roman trong phòng sạch năm 2025 phù hợp với đoạn nói về đài quan sát khi dự án đã gần hoàn tất."
+ },
+ "ch05_7|F24 2:43.3-2:46.2|đúng|74f6aa796b7d": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Đây là tư liệu lắp ráp Roman năm 2024, dùng được để minh họa dự án nhưng không nên giới thiệu là tình trạng của kính vào lúc ngân sách lại bị tranh luận."
+ },
+ "ch06_3|F04 1:37.6-1:43.4|đúng|333e93b69038": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cận cảnh chóp bảo vệ mang dấu hiệu Roman thuộc đúng tư liệu phóng và khớp với lời mô tả vị trí của kính trên tên lửa."
+ },
+ "ch06_3|F04 1:09.6-1:15.4|đúng|333e93b69038": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Toàn cảnh Falcon Heavy trên bệ trong tư liệu phóng Roman khớp với giai đoạn ngay trước khi cất cánh."
+ },
+ "ch06_3|F04 2:04.8-2:10.6|đúng|333e93b69038": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh Falcon Heavy trên bệ phù hợp với lời dẫn trước khi phóng, nhưng khung hình không tự xác nhận tải trọng dưới chóp hay giờ 7:26."
+ },
+ "ch06_5|F04 2:56.5-3:04.5|đúng|c7ce44c5804b": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh khai hỏa và rời bệ khớp với phần đầu lời kể về tên lửa bay lên, chưa cho thấy các tầng tách ra."
+ },
+ "ch06_5|F04 6:16.7-6:24.0|đúng|c7ce44c5804b": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Tên lửa đang lên cao với các tầng đẩy bên còn gắn, đúng với đoạn bay lên trước khi tách tầng."
+ },
+ "ch06_5|F02 0:20.0-0:30.0|đúng|c7ce44c5804b": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Góc quay tại bệ cho thấy tên lửa bắt đầu cất cánh, nên đặt ở câu mở đầu về lúc bay lên, không dùng như cảnh tách tầng."
+ },
+ "ch07_6|F84|đúng|906af3b9ec3b": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là cảnh toàn viện ở Heidelberg để giới thiệu đơn vị thực hiện dự án, không phải cảnh Oliver Krause hay cơ sở của hãng tại Schwetzingen."
+ },
+ "ch07_7|F27 3:09.1-3:16.8|đúng|d543ab4bb4c6": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cận cảnh thiết bị coronagraph của Roman phù hợp để minh họa yêu cầu ổn định, nhưng không phải hình ghi lại phép đo độ nghiêng."
+ },
+ "ch07_7|F27 3:24.4-3:31.7|đúng|d543ab4bb4c6": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Góc rộng hơn vẫn cho thấy chính thiết bị coronagraph của Roman, phù hợp làm nền khi giải thích giới hạn dao động."
+ },
+ "ch08_4|F104|đúng|6b833744a80b": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Ảnh khảm cho thấy đúng Tinh vân Orion, nhưng chỉ nên dùng khi nhắc đến Orion và không giới thiệu đây là ảnh đầu tiên do Roman chụp."
+ },
+ "ch08_4|F101|đúng|6b833744a80b": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh cho thấy cụm thiên hà Abell 3128, một trong ba đối tượng được nêu trong lời."
+ },
+ "ch08_4|F01 30:14.6-30:22.5|đúng|6b833744a80b": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Khung phát sóng có ảnh cụm thiên hà ở bên trái; các dải màu bên cạnh là đồ họa, không phải ảnh của Tinh vân Orion hay Fornax A."
+ },
+ "ch08_5|F102|đúng|b9fd48e4ca33": {
+  "verdict": "SAI",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Đây là ảnh Fornax A, không phải ảnh thử nghiệm vành nhật hoa che ánh sáng của sao Beta Carinae."
+ },
+ "ch08_5|F01 20:20.2-20:26.8|đúng|b9fd48e4ca33": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Chuỗi khung thử nghiệm Beta Carinae cho thấy nguồn sáng trung tâm bị che ở khung cuối, phù hợp với lời kể."
+ },
+ "ch09_9|F70|đúng|845efab83fdb": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Tư liệu cho thấy chính kính Hubble trên quỹ đạo, phù hợp với lời dẫn giới thiệu câu chuyện về lỗi gương."
+ },
+ "ch09_9|F73|đúng|845efab83fdb": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh cho thấy chính kính Hubble khi được triển khai trong STS-31, phù hợp với lời dẫn không khẳng định đây là lúc phát hiện lỗi gương."
+ },
+ "ch08_5|F01 20:20.2-20:33.3|đúng|b9fd48e4ca33": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Ba khung chỉ cho thấy một vùng sáng xanh, không đủ để xác nhận đây là ảnh Beta Carinae trong lần thử đầu tiên của thiết bị vành nhật hoa như lời kể khẳng định."
+ }
+}

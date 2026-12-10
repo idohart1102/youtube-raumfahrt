@@ -1,0 +1,20 @@
+[
+ {
+  "n": 1,
+  "term": "PAM",
+  "sentence": "Sie heißen Precision Alignment Mechanisms, kurz PAM.",
+  "sent_to_tts": "Sie heißen Precision Alignment Mechanisms, kurz Peh A Em.",
+  "lexicon": "Peh A Em",
+  "start": 0.0,
+  "end": 5.0
+ },
+ {
+  "n": 2,
+  "term": "PAM (chữ gốc)",
+  "sentence": "Sie heißen Precision Alignment Mechanisms, kurz PAM.",
+  "sent_to_tts": "Sie heißen Precision Alignment Mechanisms, kurz PAM.",
+  "lexicon": null,
+  "start": 6.2,
+  "end": 10.9
+ }
+]

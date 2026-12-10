@@ -1,0 +1,285 @@
+{
+ "chapter": "ch08",
+ "chapter_bar": {
+  "left": "07.12.2026",
+  "right": "AGU · San Francisco"
+ },
+ "notes": [
+  "Toàn bộ tư liệu thật (clip F01/F01a/F01c, ảnh F101-F104, F110), không minh họa, không stand_in.",
+  "Đồng hồ đếm ngược 'NEXT IMAGE IN' đè góc trên trái ở hầu hết cảnh sân khấu F01 khoảng 1:55-13:50. Isaacman lấy F01a@0.1 (khung crop sẵn, sạch đồng hồ, không trùng đoạn o01 từ 5.7). Nicky Fox lấy F01 710.9-714.1 (sau thanh tên, trước khi đồng hồ hiện ở khoảng 713.6-716.5): người soi cần xem kỹ đầu và đuôi cảnh ch08_s17.",
+  "F104 là ảnh Orion duy nhất tìm được: giữ ở ch08_4; ch09_s16 phải đổi ảnh khác. F107 và F109 nhường ch09.",
+  "Thẻ Nicky Fox không ghi tuổi: facts.md không có tuổi.",
+  "ch08_s12 dài hơn 12 s do tiếng gốc o07.",
+  "F01 36:01 (2161) đã dùng ở ch00 nên ch08_6 lấy F01 2153.3.",
+  "F01 2247.2 né đoạn 2242.1 của ch07_11; từ 'Wo' nối sang cú máy liền sau (2253.4, cùng diễn giả)."
+ ],
+ "scenes": [
+  {
+   "id": "ch08_s01",
+   "ch": "ch08",
+   "at": "ch08_1",
+   "kind": "clip",
+   "src": "F01",
+   "in": 2259.6,
+   "year": 2026,
+   "infocard": {
+    "type": "time",
+    "text": "San Francisco · 99 Tage nach dem Start",
+    "at": 3.5
+   },
+   "why": "Toàn cảnh hội trường AGU San Francisco ngày công bố; thẻ mốc 99 ngày (F65)."
+  },
+  {
+   "id": "ch08_s02",
+   "ch": "ch08",
+   "at": "ch08_1:Die",
+   "kind": "clip",
+   "src": "F01",
+   "in": 897.2,
+   "year": 2026,
+   "why": "Màn chiếu của buổi công bố trên sân khấu AGU, đúng câu 'Die NASA zeigt'."
+  },
+  {
+   "id": "ch08_s03",
+   "ch": "ch08",
+   "at": "ch08_2",
+   "kind": "still",
+   "src": "F110",
+   "motion": "in",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "year": 2026,
+   "infocard": {
+    "type": "craft",
+    "text": "Carina-Nebel · 9 Stunden",
+    "at": 2.4
+   },
+   "why": "Ảnh Roman tinh vân Carina; thẻ số F58."
+  },
+  {
+   "id": "ch08_s04",
+   "ch": "ch08",
+   "at": "ch08_2:Frühere",
+   "kind": "clip",
+   "src": "F01",
+   "in": 618.3,
+   "year": 2026,
+   "why": "Bay vào tinh vân Carina, thấy độ nét trên diện rộng."
+  },
+  {
+   "id": "ch08_s05",
+   "ch": "ch08",
+   "at": "ch08_3",
+   "kind": "clip",
+   "src": "F01",
+   "in": 973.2,
+   "year": 2026,
+   "why": "Cung tinh vân trong trường sao của Đám mây Magellan Lớn đúng lúc gọi tên."
+  },
+  {
+   "id": "ch08_s06",
+   "ch": "ch08",
+   "at": "ch08_3:Alle",
+   "kind": "clip",
+   "src": "F01",
+   "in": 904.8,
+   "year": 2026,
+   "infocard": {
+    "type": "craft",
+    "text": "Große Magellansche Wolke · 28 h · 2,5 TB",
+    "at": 0.3
+   },
+   "why": "Lướt trong trường sao dày với hai đám tinh vân tím của ảnh LMC; thẻ số F59."
+  },
+  {
+   "id": "ch08_s07",
+   "ch": "ch08",
+   "at": "ch08_4",
+   "kind": "still",
+   "src": "F104",
+   "motion": "in",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "year": 2026,
+   "why": "Ảnh tinh vân Orion đúng từ Orionnebel."
+  },
+  {
+   "id": "ch08_s08",
+   "ch": "ch08",
+   "at": "ch08_4:Galaxienhaufen",
+   "kind": "still",
+   "src": "F101",
+   "motion": "out",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "year": 2026,
+   "infocard": {
+    "type": "craft",
+    "text": "Abell 3128 · 800 Mio. Lichtjahre",
+    "at": 0.2
+   },
+   "why": "Ảnh cụm thiên hà Abell 3128; thẻ F61."
+  },
+  {
+   "id": "ch08_s09",
+   "ch": "ch08",
+   "at": "ch08_4:Fornax",
+   "kind": "still",
+   "src": "F102",
+   "motion": "in",
+   "anchor": {
+    "x": 0.45,
+    "y": 0.5
+   },
+   "year": 2026,
+   "why": "Ảnh Fornax A, hai thiên hà, đúng lời."
+  },
+  {
+   "id": "ch08_s10",
+   "ch": "ch08",
+   "at": "ch08_5",
+   "kind": "clip",
+   "src": "F01",
+   "in": 1220.4,
+   "year": 2026,
+   "why": "Ảnh coronagraph Beta Carinae trình ở AGU: đốm sao tối dần khi bị che, trước nhãn STEP."
+  },
+  {
+   "id": "ch08_s10b",
+   "ch": "ch08",
+   "at": "ch08_5:Genau",
+   "kind": "clip",
+   "src": "F01",
+   "in": 1226.9,
+   "year": 2026,
+   "why": "Đốm xanh mờ còn lại sau khi ngôi sao bị che, đúng câu thử coronagraph."
+  },
+  {
+   "id": "ch08_s11",
+   "ch": "ch08",
+   "at": "ch08_6",
+   "kind": "clip",
+   "src": "F01",
+   "in": 2153.3,
+   "year": 2026,
+   "why": "Mây bụi tâm Ngân Hà, báo trước ảnh lớn nhất; đoạn chưa dùng ở ch00."
+  },
+  {
+   "id": "ch08_s12",
+   "ch": "ch08",
+   "at": "o07",
+   "kind": "clip",
+   "src": "F01c",
+   "in": 6.15,
+   "year": 2026,
+   "speaker_shot": true,
+   "why": "Tiếng gốc o07 trên mosaic lùi ra, không thẻ."
+  },
+  {
+   "id": "ch08_s13",
+   "ch": "ch08",
+   "at": "ch08_7",
+   "kind": "still",
+   "src": "F103",
+   "motion": "out",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "year": 2026,
+   "why": "Ảnh tâm Ngân Hà ở cao trào (F57)."
+  },
+  {
+   "id": "ch08_s14",
+   "ch": "ch08",
+   "at": "ch08_7:Aufgenommen",
+   "kind": "clip",
+   "src": "F01",
+   "in": 2113.3,
+   "year": 2026,
+   "why": "Bay gần qua trường sao tâm Ngân Hà mà gương đã ghi lại."
+  },
+  {
+   "id": "ch08_s15",
+   "ch": "ch08",
+   "at": "ch08_8",
+   "kind": "clip",
+   "src": "F01a",
+   "in": 0.1,
+   "year": 2026,
+   "why": "Jared Isaacman trên sân khấu AGU khi lời nhắc ông; khung crop sạch đồng hồ."
+  },
+  {
+   "id": "ch08_s16",
+   "ch": "ch08",
+   "at": "ch08_8:Diese",
+   "kind": "clip",
+   "src": "F01",
+   "in": 519.7,
+   "year": 2026,
+   "why": "Ảnh ghép tinh vân và trường sao của Roman đúng câu 'Diese Bilder'."
+  },
+  {
+   "id": "ch08_s17",
+   "ch": "ch08",
+   "at": "ch08_8:Nicky",
+   "kind": "clip",
+   "src": "F01",
+   "in": 710.9,
+   "year": 2026,
+   "infocard": {
+    "type": "person",
+    "text": "Nicky Fox · Leiterin NASA-Wissenschaft",
+    "at": 0.2
+   },
+   "why": "Nicky Fox trên sân khấu AGU, không thanh tên lớn; thẻ nhân vật F64."
+  },
+  {
+   "id": "ch08_s18",
+   "ch": "ch08",
+   "at": "ch08_8:Für",
+   "kind": "clip",
+   "src": "F01",
+   "in": 666.2,
+   "year": 2026,
+   "why": "Hình ảnh đầu tiên (tinh vân bay gần) minh cho lời trích của Fox."
+  },
+  {
+   "id": "ch08_s19",
+   "ch": "ch08",
+   "at": "ch08_8:das#2",
+   "kind": "clip",
+   "src": "F01",
+   "in": 1885.4,
+   "year": 2026,
+   "why": "Trường thiên hà sâu đúng cụm 'das Universum zu verstehen', giữ qua khoảng lặng."
+  },
+  {
+   "id": "ch08_s20",
+   "ch": "ch08",
+   "at": "ch08_9",
+   "kind": "clip",
+   "src": "F01",
+   "in": 2247.2,
+   "year": 2026,
+   "why": "Diễn giả trên sân khấu AGU, câu hỏi không ai trả lời."
+  },
+  {
+   "id": "ch08_s21",
+   "ch": "ch08",
+   "at": "ch08_9:Wo",
+   "kind": "clip",
+   "src": "F01",
+   "in": 2253.4,
+   "year": 2026,
+   "why": "Cùng diễn giả, cú máy liền sau; cầu sang chương 9."
+  }
+ ],
+ "assets_can_tao": []
+}

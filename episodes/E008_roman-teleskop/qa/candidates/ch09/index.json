@@ -1,0 +1,902 @@
+{
+ "chapter": "ch09",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch09_3.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch09_3.s1",
+   "at": "ch09_3",
+   "seg": "ch09_3",
+   "text": "Bei einer Pressekonferenz im Juli 2026 kommt die Frage nach dem zweiten Spiegel noch einmal auf.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F12@1380.5*",
+     "src": "F12",
+     "start": 1380.5,
+     "end": 1386.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_01.jpg",
+   "id": "ch09_3.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch09_3.s2",
+   "at": "ch09_3:Shawn",
+   "seg": "ch09_3",
+   "text": "Shawn Domagal-Goldman antwortet knapp.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F12@1380.5*",
+     "src": "F12",
+     "start": 1380.5,
+     "end": 1386.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch09_6.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch09_6.s1",
+   "at": "ch09_6",
+   "seg": "ch09_6",
+   "text": "Zwei Spiegel, ein Lager, ein Geheimdienst. Von einem der beiden kennen wir jetzt die ganze Geschichte. Vom anderen nur den Anfang.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F23@74.6",
+     "src": "F23",
+     "start": 74.6,
+     "end": 81.9,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F24@109.1",
+     "src": "F24",
+     "start": 109.1,
+     "end": 112.3,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch09_6.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch09_6.s2",
+   "at": "ch09_6:Und",
+   "seg": "ch09_6",
+   "text": "Und dieser Anfang ist derselbe: gebaut für einen Auftrag, der nie öffentlich wurde, dann aussortiert.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F23@74.6",
+     "src": "F23",
+     "start": 74.6,
+     "end": 81.9,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F24@109.1",
+     "src": "F24",
+     "start": 109.1,
+     "end": 112.3,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch09_7.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch09_7.s1",
+   "at": "ch09_7",
+   "seg": "ch09_7",
+   "text": "Deshalb die Frage an euch. Was hättet ihr mit dem zweiten Spiegel gemacht: zum Mars schicken, ein zweites Roman bauen oder im Lager lassen?",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F104",
+     "src": "F104",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "F107",
+     "src": "F107",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch09_8.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch09_8.s1",
+   "at": "ch09_8",
+   "seg": "ch09_8",
+   "text": "Der erste Spiegel hat seine Antwort gefunden. Er stammt von einer Behörde, die nach unten schaut.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F109",
+     "src": "F109",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "F80",
+     "src": "F80",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch09_8.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch09_8.s2",
+   "at": "ch09_8:Jetzt",
+   "seg": "ch09_8",
+   "text": "Jetzt schaut er in jede Richtung. Nur nicht nach Hause.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F109",
+     "src": "F109",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "F80",
+     "src": "F80",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch09_9.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch09_9.s1",
+   "at": "ch09_9",
+   "seg": "ch09_9",
+   "text": "Dass ein Spiegel von 2,4 Metern ein ganzes Teleskop beinahe scheitern lassen kann, zeigt Hubble.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F70",
+     "src": "F70",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "F73",
+     "src": "F73",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch09_9.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch09_9.s2",
+   "at": "ch09_9:Wie",
+   "seg": "ch09_9",
+   "text": "Wie knapp das war, seht ihr in diesem Video.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F70",
+     "src": "F70",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "F73",
+     "src": "F73",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  }
+ ],
+ "tokens": 5930,
+ "frames": {
+  "file": 15
+ },
+ "more": [
+  {
+   "page": "more_ch09_3.s1_1_01.jpg",
+   "id": "ch09_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_3.s1",
+   "cands": [
+    {
+     "tag": "B",
+     "sid": "F12b@5.5",
+     "src": "F12b",
+     "start": 5.47,
+     "end": 10.23
+    },
+    {
+     "tag": "C",
+     "sid": "F12b@10.2",
+     "src": "F12b",
+     "start": 10.23,
+     "end": 15.0
+    },
+    {
+     "tag": "D",
+     "sid": "F12b@0.0",
+     "src": "F12b",
+     "start": 0.0,
+     "end": 5.47
+    }
+   ]
+  },
+  {
+   "page": "more_ch09_9.s2_1_01.jpg",
+   "id": "ch09_9.s2",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch09_9.s2",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F71",
+     "src": "F71",
+     "start": 0.0,
+     "end": 0.0
+    }
+   ]
+  },
+  {
+   "page": "more_ch09_3.s2_1_01.jpg",
+   "id": "ch09_3.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_3.s2",
+   "cands": [
+    {
+     "tag": "B",
+     "sid": "F12@1721.3",
+     "src": "F12",
+     "start": 1721.3,
+     "end": 1728.38
+    },
+    {
+     "tag": "C",
+     "sid": "F12@1728.4",
+     "src": "F12",
+     "start": 1728.38,
+     "end": 1735.45
+    },
+    {
+     "tag": "D",
+     "sid": "F12@1735.5",
+     "src": "F12",
+     "start": 1735.45,
+     "end": 1742.52
+    }
+   ]
+  },
+  {
+   "page": "more_ch09_3.s1_2_01.jpg",
+   "id": "ch09_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_3.s1",
+   "cands": [
+    {
+     "tag": "E",
+     "sid": "F12@1721.3",
+     "src": "F12",
+     "start": 1721.3,
+     "end": 1728.38
+    },
+    {
+     "tag": "F",
+     "sid": "F12@1728.4",
+     "src": "F12",
+     "start": 1728.38,
+     "end": 1735.45
+    },
+    {
+     "tag": "G",
+     "sid": "F12@1735.5",
+     "src": "F12",
+     "start": 1735.45,
+     "end": 1742.52
+    }
+   ]
+  },
+  {
+   "page": "more_ch09_6.s1_1_01.jpg",
+   "id": "ch09_6.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_6.s1",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F03@34.5",
+     "src": "F03",
+     "start": 34.53,
+     "end": 41.7
+    },
+    {
+     "tag": "D",
+     "sid": "F03@27.4",
+     "src": "F03",
+     "start": 27.36,
+     "end": 34.53
+    },
+    {
+     "tag": "E",
+     "sid": "F03@20.2",
+     "src": "F03",
+     "start": 20.2,
+     "end": 27.36
+    }
+   ]
+  },
+  {
+   "page": "more_ch09_6.s2_1_01.jpg",
+   "id": "ch09_6.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_6.s2",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F24@95.4",
+     "src": "F24",
+     "start": 95.4,
+     "end": 98.27
+    },
+    {
+     "tag": "D",
+     "sid": "F24@67.6",
+     "src": "F24",
+     "start": 67.57,
+     "end": 69.87
+    },
+    {
+     "tag": "E",
+     "sid": "F24@59.9",
+     "src": "F24",
+     "start": 59.92,
+     "end": 64.27
+    }
+   ]
+  },
+  {
+   "page": "more_ch09_6.s2_2_01.jpg",
+   "id": "ch09_6.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_6.s2",
+   "cands": [
+    {
+     "tag": "F",
+     "sid": "F24@95.4",
+     "src": "F24",
+     "start": 95.4,
+     "end": 98.27
+    },
+    {
+     "tag": "G",
+     "sid": "F24@67.6",
+     "src": "F24",
+     "start": 67.57,
+     "end": 69.87
+    },
+    {
+     "tag": "H",
+     "sid": "F24@59.9",
+     "src": "F24",
+     "start": 59.92,
+     "end": 64.27
+    }
+   ]
+  },
+  {
+   "page": "more_ch09_7.s1_1_01.jpg",
+   "id": "ch09_7.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch09_7.s1",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F108",
+     "src": "F108",
+     "start": 0.0,
+     "end": 0.0
+    }
+   ]
+  },
+  {
+   "page": "more_ch09_8.s2_1_01.jpg",
+   "id": "ch09_8.s2",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch09_8.s2",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F105",
+     "src": "F105",
+     "start": 0.0,
+     "end": 0.0
+    }
+   ]
+  },
+  {
+   "page": "more_ch09_7.s1_2_01.jpg",
+   "id": "ch09_7.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch09_7.s1",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F106",
+     "src": "F106",
+     "start": 0.0,
+     "end": 0.0
+    }
+   ]
+  },
+  {
+   "page": "more_ch09_2.s3_1_01.jpg",
+   "id": "ch09_2.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_2.s3",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F11@7.0",
+     "src": "F11",
+     "start": 7.0,
+     "end": 12.77
+    },
+    {
+     "tag": "B",
+     "sid": "F11@16.8",
+     "src": "F11",
+     "start": 16.82,
+     "end": 20.87
+    },
+    {
+     "tag": "C",
+     "sid": "F11@59.4",
+     "src": "F11",
+     "start": 59.4,
+     "end": 64.8
+    }
+   ]
+  },
+  {
+   "page": "more_ch09_2.s4_1_01.jpg",
+   "id": "ch09_2.s4",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_2.s4",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F25@83.2",
+     "src": "F25",
+     "start": 83.2,
+     "end": 85.23
+    },
+    {
+     "tag": "B",
+     "sid": "F25@91.2",
+     "src": "F25",
+     "start": 91.17,
+     "end": 93.2
+    },
+    {
+     "tag": "C",
+     "sid": "F25@52.6",
+     "src": "F25",
+     "start": 52.57,
+     "end": 55.27
+    }
+   ]
+  },
+  {
+   "page": "more_ch09_2.s3_2_01.jpg",
+   "id": "ch09_2.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_2.s3",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F24@95.4",
+     "src": "F24",
+     "start": 95.4,
+     "end": 98.27
+    },
+    {
+     "tag": "E",
+     "sid": "F24@67.6",
+     "src": "F24",
+     "start": 67.57,
+     "end": 69.87
+    },
+    {
+     "tag": "F",
+     "sid": "F24@59.9",
+     "src": "F24",
+     "start": 59.92,
+     "end": 64.27
+    }
+   ]
+  },
+  {
+   "page": "more_ch09_4.s1_1_01.jpg",
+   "id": "ch09_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_4.s1",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F12b@5.5",
+     "src": "F12b",
+     "start": 5.47,
+     "end": 10.23
+    },
+    {
+     "tag": "B",
+     "sid": "F12b@10.2",
+     "src": "F12b",
+     "start": 10.23,
+     "end": 15.0
+    },
+    {
+     "tag": "C",
+     "sid": "F12b@0.0",
+     "src": "F12b",
+     "start": 0.0,
+     "end": 5.47
+    }
+   ]
+  },
+  {
+   "page": "more_ch09_6.s1_2_01.jpg",
+   "id": "ch09_6.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_6.s1",
+   "cands": [
+    {
+     "tag": "F",
+     "sid": "F23@48.9",
+     "src": "F23",
+     "start": 48.87,
+     "end": 53.2
+    },
+    {
+     "tag": "G",
+     "sid": "F23@67.2",
+     "src": "F23",
+     "start": 67.2,
+     "end": 74.58
+    },
+    {
+     "tag": "H",
+     "sid": "F23@28.6",
+     "src": "F23",
+     "start": 28.57,
+     "end": 31.43
+    }
+   ]
+  },
+  {
+   "page": "more_ch09_4.s2_1_01.jpg",
+   "id": "ch09_4.s2",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch09_4.s2",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F82",
+     "src": "F82",
+     "start": 0.0,
+     "end": 0.0
+    }
+   ]
+  },
+  {
+   "page": "more_ch09_2.s3_3_01.jpg",
+   "id": "ch09_2.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_2.s3",
+   "cands": [
+    {
+     "tag": "G",
+     "sid": "F24@95.4",
+     "src": "F24",
+     "start": 95.4,
+     "end": 98.27
+    },
+    {
+     "tag": "H",
+     "sid": "F24@67.6",
+     "src": "F24",
+     "start": 67.57,
+     "end": 69.87
+    },
+    {
+     "tag": "I",
+     "sid": "F24@59.9",
+     "src": "F24",
+     "start": 59.92,
+     "end": 64.27
+    }
+   ]
+  },
+  {
+   "page": "more_ch09_3.s1_3_01.jpg",
+   "id": "ch09_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_3.s1",
+   "cands": [
+    {
+     "tag": "H",
+     "sid": "F12@1721.3",
+     "src": "F12",
+     "start": 1721.3,
+     "end": 1728.38
+    },
+    {
+     "tag": "I",
+     "sid": "F12@1728.4",
+     "src": "F12",
+     "start": 1728.38,
+     "end": 1735.45
+    },
+    {
+     "tag": "J",
+     "sid": "F12@1735.5",
+     "src": "F12",
+     "start": 1735.45,
+     "end": 1742.52
+    }
+   ]
+  },
+  {
+   "page": "more_ch09_3.s2_2_01.jpg",
+   "id": "ch09_3.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_3.s2",
+   "cands": [
+    {
+     "tag": "E",
+     "sid": "F12@1721.3",
+     "src": "F12",
+     "start": 1721.3,
+     "end": 1728.38
+    },
+    {
+     "tag": "F",
+     "sid": "F12@1728.4",
+     "src": "F12",
+     "start": 1728.38,
+     "end": 1735.45
+    },
+    {
+     "tag": "G",
+     "sid": "F12@1735.5",
+     "src": "F12",
+     "start": 1735.45,
+     "end": 1742.52
+    }
+   ]
+  },
+  {
+   "page": "more_ch09_9.s1_1_01.jpg",
+   "id": "ch09_9.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch09_9.s1",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F12@1850.7",
+     "src": "F12",
+     "start": 1850.73,
+     "end": 1855.23
+    },
+    {
+     "tag": "D",
+     "sid": "F12@1855.2",
+     "src": "F12",
+     "start": 1855.23,
+     "end": 1859.7
+    }
+   ]
+  },
+  {
+   "page": "more_ch09_8.s1_1_01.jpg",
+   "id": "ch09_8.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch09_8.s1",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F01@4.9",
+     "src": "F01",
+     "start": 4.93,
+     "end": 9.87
+    }
+   ]
+  },
+  {
+   "page": "more_ch09_7.s1_3_01.jpg",
+   "id": "ch09_7.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch09_7.s1",
+   "cands": [
+    {
+     "tag": "E",
+     "sid": "F23@89.3",
+     "src": "F23",
+     "start": 89.33,
+     "end": 96.71
+    },
+    {
+     "tag": "F",
+     "sid": "F23@96.7",
+     "src": "F23",
+     "start": 96.71,
+     "end": 104.08
+    }
+   ]
+  }
+ ]
+}

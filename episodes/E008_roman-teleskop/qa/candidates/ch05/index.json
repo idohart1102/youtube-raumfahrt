@@ -1,0 +1,996 @@
+{
+ "chapter": "ch05",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch05_2.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch05_2.s1",
+   "at": "ch05_2",
+   "seg": "ch05_2",
+   "text": "Für die Ingenieure heißt das: weiterbauen, ohne zu wissen, ob das Ergebnis je startet. Und sie haben viel zu tun.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F12@1380.2*",
+     "src": "F12",
+     "start": 1380.2,
+     "end": 1385.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F12@1797.0*",
+     "src": "F12",
+     "start": 1797.0,
+     "end": 1802.3,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_01.jpg",
+   "id": "ch05_2.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch05_2.s2",
+   "at": "ch05_2:Denn",
+   "seg": "ch05_2",
+   "text": "Denn der Spionagespiegel war für ein anderes Leben gebaut. Julie McEnery beschreibt im Juli 2026, wie viel Arbeit im Umbau steckte.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F12@1380.2*",
+     "src": "F12",
+     "start": 1380.2,
+     "end": 1385.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F12@1797.0*",
+     "src": "F12",
+     "start": 1797.0,
+     "end": 1802.3,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch05_3.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch05_3.s1",
+   "at": "ch05_3",
+   "seg": "ch05_3",
+   "text": "Das Geschenk spart also Geld. Aber es baut sich nicht von selbst.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F25@61.2",
+     "src": "F25",
+     "start": 61.2,
+     "end": 63.2,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F25@63.2",
+     "src": "F25",
+     "start": 63.2,
+     "end": 63.97,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch05_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_4.s1",
+   "at": "ch05_4",
+   "seg": "ch05_4",
+   "text": "Jahr für Jahr wächst das Teleskop zusammen. Spiegel, Kamera, Gehäuse, Solarzellen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F16@22.5",
+     "src": "F16",
+     "start": 22.5,
+     "end": 26.3,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F26@119.4",
+     "src": "F26",
+     "start": 120.0,
+     "end": 124.23,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F26@124.2",
+     "src": "F26",
+     "start": 124.23,
+     "end": 128.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch05_4.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_4.s2",
+   "at": "ch05_4:Im",
+   "seg": "ch05_4",
+   "text": "Im Frühjahr 2025 ist es fast fertig.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F16@22.5",
+     "src": "F16",
+     "start": 22.5,
+     "end": 26.3,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F24@151.4",
+     "src": "F24",
+     "start": 151.4,
+     "end": 154.6,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F26@124.2",
+     "src": "F26",
+     "start": 124.23,
+     "end": 128.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch05_6.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_6.s1",
+   "at": "ch05_6",
+   "seg": "ch05_6",
+   "text": "Zu diesem Zeitpunkt wartet das Teleskop nur noch auf die letzte Integration und die Tests.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F17@53.0",
+     "src": "F17",
+     "start": 53.0,
+     "end": 54.5,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F17@54.5",
+     "src": "F17",
+     "start": 54.5,
+     "end": 55.9,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F25@64.0",
+     "src": "F25",
+     "start": 64.0,
+     "end": 67.2,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch05_6.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_6.s2",
+   "at": "ch05_6:Es",
+   "seg": "ch05_6",
+   "text": "Es könnte schon im Herbst 2026 starten. Zugesagt war der Mai 2027.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F17@53.0",
+     "src": "F17",
+     "start": 53.0,
+     "end": 54.5,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F17@54.5",
+     "src": "F17",
+     "start": 54.5,
+     "end": 55.9,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F25@64.0",
+     "src": "F25",
+     "start": 64.0,
+     "end": 67.2,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch05_6.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_6.s3",
+   "at": "ch05_6:Ein",
+   "seg": "ch05_6",
+   "text": "Ein Observatorium für rund 3,5 Milliarden Dollar. Fast fertig. Und auf der Streichliste.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F17@53.0",
+     "src": "F17",
+     "start": 53.0,
+     "end": 54.5,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F17@54.5",
+     "src": "F17",
+     "start": 54.5,
+     "end": 55.9,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F17@55.9",
+     "src": "F17",
+     "start": 55.9,
+     "end": 57.8,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch05_7.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch05_7.s1",
+   "at": "ch05_7",
+   "seg": "ch05_7",
+   "text": "Laut Scientific American ist es das vierte Mal, dass das Weiße Haus das Geld für Roman streichen will.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@163.0",
+     "src": "F24",
+     "start": 163.3,
+     "end": 165.93,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F63",
+     "src": "F63",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch05_7.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch05_7.s2",
+   "at": "ch05_7:Bei",
+   "seg": "ch05_7",
+   "text": "Bei den früheren Versuchen hat jedes Mal der Kongress das Programm gerettet.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@163.0",
+     "src": "F24",
+     "start": 163.3,
+     "end": 165.93,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F63",
+     "src": "F63",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch05_7.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch05_7.s3",
+   "at": "ch05_7:Die",
+   "seg": "ch05_7",
+   "text": "Die Zeitschrift nennt Roman ein mit Spannung erwartetes Observatorium.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@163.0",
+     "src": "F24",
+     "start": 163.3,
+     "end": 165.93,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F63",
+     "src": "F63",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch05_7.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch05_7.s4",
+   "at": "ch05_7:Und",
+   "seg": "ch05_7",
+   "text": "Und nun steht es kurz vor dem Ziel wieder zur Debatte.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@163.0",
+     "src": "F24",
+     "start": 163.3,
+     "end": 165.93,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F63",
+     "src": "F63",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch05_9.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch05_9.s1",
+   "at": "ch05_9",
+   "seg": "ch05_9",
+   "text": "Hier schließt sich ein Kreis zur Titelfrage. Die NRO hat ihre Spiegel hergegeben, weil sie sie nicht mehr brauchte.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F16@30.6",
+     "src": "F16",
+     "start": 30.63,
+     "end": 38.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F17@57.8",
+     "src": "F17",
+     "start": 57.8,
+     "end": 60.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch05_9.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch05_9.s2",
+   "at": "ch05_9:Jetzt",
+   "seg": "ch05_9",
+   "text": "Jetzt soll das fertige Teleskop selbst wegfallen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F16@30.6",
+     "src": "F16",
+     "start": 30.63,
+     "end": 38.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F17@57.8",
+     "src": "F17",
+     "start": 57.8,
+     "end": 60.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_09.jpg",
+   "id": "ch05_10.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch05_10.s1",
+   "at": "ch05_10",
+   "seg": "ch05_10",
+   "text": "Doch diesmal geht es anders aus. Roman bleibt im Plan.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F28@75.7",
+     "src": "F28",
+     "start": 75.7,
+     "end": 82.86,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F28@82.9",
+     "src": "F28",
+     "start": 82.86,
+     "end": 90.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_09.jpg",
+   "id": "ch05_10.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch05_10.s2",
+   "at": "ch05_10:Ende",
+   "seg": "ch05_10",
+   "text": "Ende August 2026 steht es in Florida auf der Startrampe.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F28@75.7",
+     "src": "F28",
+     "start": 75.7,
+     "end": 82.86,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F28@82.9",
+     "src": "F28",
+     "start": 82.86,
+     "end": 90.0,
+     "still": null
+    }
+   ]
+  }
+ ],
+ "tokens": 13300,
+ "frames": {
+  "file": 53,
+  "cache": 11
+ },
+ "more": [
+  {
+   "page": "more_ch05_2.s1_1_01.jpg",
+   "id": "ch05_2.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_2.s1",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F25@83.2",
+     "src": "F25",
+     "start": 83.2,
+     "end": 85.23
+    },
+    {
+     "tag": "D",
+     "sid": "F25@91.2",
+     "src": "F25",
+     "start": 91.17,
+     "end": 93.2
+    },
+    {
+     "tag": "E",
+     "sid": "F25@52.6",
+     "src": "F25",
+     "start": 52.57,
+     "end": 55.27
+    }
+   ]
+  },
+  {
+   "page": "more_ch05_3.s1_1_01.jpg",
+   "id": "ch05_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_3.s1",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F26@68.1",
+     "src": "F26",
+     "start": 68.07,
+     "end": 72.2
+    },
+    {
+     "tag": "D",
+     "sid": "F26@72.2",
+     "src": "F26",
+     "start": 72.2,
+     "end": 75.0
+    },
+    {
+     "tag": "E",
+     "sid": "F26@79.8",
+     "src": "F26",
+     "start": 79.77,
+     "end": 84.3
+    }
+   ]
+  },
+  {
+   "page": "more_ch05_6.s1_1_01.jpg",
+   "id": "ch05_6.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_6.s1",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F17@36.9",
+     "src": "F17",
+     "start": 36.87,
+     "end": 44.77
+    },
+    {
+     "tag": "E",
+     "sid": "F17@21.6",
+     "src": "F17",
+     "start": 21.6,
+     "end": 28.8
+    },
+    {
+     "tag": "F",
+     "sid": "F17@14.4",
+     "src": "F17",
+     "start": 14.4,
+     "end": 21.6
+    }
+   ]
+  },
+  {
+   "page": "more_ch05_7.s1_1_01.jpg",
+   "id": "ch05_7.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_7.s1",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F24@95.4",
+     "src": "F24",
+     "start": 95.4,
+     "end": 98.27
+    },
+    {
+     "tag": "D",
+     "sid": "F24@67.6",
+     "src": "F24",
+     "start": 67.57,
+     "end": 69.87
+    },
+    {
+     "tag": "E",
+     "sid": "F24@59.9",
+     "src": "F24",
+     "start": 59.92,
+     "end": 64.27
+    }
+   ]
+  },
+  {
+   "page": "more_ch05_10.s1_1_01.jpg",
+   "id": "ch05_10.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_10.s1",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F07@71.3",
+     "src": "F07",
+     "start": 71.35,
+     "end": 78.61
+    },
+    {
+     "tag": "D",
+     "sid": "F07@78.6",
+     "src": "F07",
+     "start": 78.61,
+     "end": 85.87
+    },
+    {
+     "tag": "E",
+     "sid": "F07@27.8",
+     "src": "F07",
+     "start": 27.8,
+     "end": 35.06
+    }
+   ]
+  },
+  {
+   "page": "more_ch05_6.s2_1_01.jpg",
+   "id": "ch05_6.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_6.s2",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F26@68.1",
+     "src": "F26",
+     "start": 68.07,
+     "end": 72.2
+    },
+    {
+     "tag": "E",
+     "sid": "F26@72.2",
+     "src": "F26",
+     "start": 72.2,
+     "end": 75.0
+    },
+    {
+     "tag": "F",
+     "sid": "F26@79.8",
+     "src": "F26",
+     "start": 79.77,
+     "end": 84.3
+    }
+   ]
+  },
+  {
+   "page": "more_ch05_6.s3_1_01.jpg",
+   "id": "ch05_6.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_6.s3",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F16@17.9",
+     "src": "F16",
+     "start": 17.93,
+     "end": 21.67
+    },
+    {
+     "tag": "E",
+     "sid": "F16@21.7",
+     "src": "F16",
+     "start": 21.67,
+     "end": 22.47
+    },
+    {
+     "tag": "F",
+     "sid": "F16@6.9",
+     "src": "F16",
+     "start": 6.9,
+     "end": 13.8
+    }
+   ]
+  },
+  {
+   "page": "more_ch05_7.s2_1_01.jpg",
+   "id": "ch05_7.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_7.s2",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F25@83.2",
+     "src": "F25",
+     "start": 83.2,
+     "end": 85.23
+    },
+    {
+     "tag": "D",
+     "sid": "F25@91.2",
+     "src": "F25",
+     "start": 91.17,
+     "end": 93.2
+    },
+    {
+     "tag": "E",
+     "sid": "F25@52.6",
+     "src": "F25",
+     "start": 52.57,
+     "end": 55.27
+    }
+   ]
+  },
+  {
+   "page": "more_ch05_7.s3_1_01.jpg",
+   "id": "ch05_7.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_7.s3",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F16@17.9",
+     "src": "F16",
+     "start": 17.93,
+     "end": 21.67
+    },
+    {
+     "tag": "D",
+     "sid": "F16@21.7",
+     "src": "F16",
+     "start": 21.67,
+     "end": 22.47
+    },
+    {
+     "tag": "E",
+     "sid": "F16@6.9",
+     "src": "F16",
+     "start": 6.9,
+     "end": 13.8
+    }
+   ]
+  },
+  {
+   "page": "more_ch05_7.s4_1_01.jpg",
+   "id": "ch05_7.s4",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_7.s4",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F26@68.1",
+     "src": "F26",
+     "start": 68.07,
+     "end": 72.2
+    },
+    {
+     "tag": "D",
+     "sid": "F26@72.2",
+     "src": "F26",
+     "start": 72.2,
+     "end": 75.0
+    },
+    {
+     "tag": "E",
+     "sid": "F26@79.8",
+     "src": "F26",
+     "start": 79.77,
+     "end": 84.3
+    }
+   ]
+  },
+  {
+   "page": "more_ch05_9.s1_1_01.jpg",
+   "id": "ch05_9.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch05_9.s1",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F81",
+     "src": "F81",
+     "start": 0.0,
+     "end": 0.0
+    }
+   ]
+  },
+  {
+   "page": "more_ch05_10.s2_1_01.jpg",
+   "id": "ch05_10.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_10.s2",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F08@12.8",
+     "src": "F08",
+     "start": 12.85,
+     "end": 18.7
+    },
+    {
+     "tag": "D",
+     "sid": "F08@75.6",
+     "src": "F08",
+     "start": 75.57,
+     "end": 82.13
+    },
+    {
+     "tag": "E",
+     "sid": "F08@88.7",
+     "src": "F08",
+     "start": 88.7,
+     "end": 92.63
+    }
+   ]
+  },
+  {
+   "page": "more_ch05_6.s2_2_01.jpg",
+   "id": "ch05_6.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_6.s2",
+   "cands": [
+    {
+     "tag": "G",
+     "sid": "F07@71.3",
+     "src": "F07",
+     "start": 71.35,
+     "end": 78.61
+    },
+    {
+     "tag": "H",
+     "sid": "F07@78.6",
+     "src": "F07",
+     "start": 78.61,
+     "end": 85.87
+    },
+    {
+     "tag": "I",
+     "sid": "F07@27.8",
+     "src": "F07",
+     "start": 27.8,
+     "end": 35.06
+    }
+   ]
+  },
+  {
+   "page": "more_ch05_7.s1_2_01.jpg",
+   "id": "ch05_7.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_7.s1",
+   "cands": [
+    {
+     "tag": "F",
+     "sid": "F23@48.9",
+     "src": "F23",
+     "start": 48.87,
+     "end": 53.2
+    },
+    {
+     "tag": "G",
+     "sid": "F23@67.2",
+     "src": "F23",
+     "start": 67.2,
+     "end": 74.58
+    },
+    {
+     "tag": "H",
+     "sid": "F23@28.6",
+     "src": "F23",
+     "start": 28.57,
+     "end": 31.43
+    }
+   ]
+  }
+ ]
+}

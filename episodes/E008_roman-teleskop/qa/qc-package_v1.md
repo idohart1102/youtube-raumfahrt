@@ -1,0 +1,23 @@
+Báo cáo chấm gói đăng tập **E008** ([metadata.md](file:///Users/admin/orca/workspaces/8.%20niche%20Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/goi-dang/metadata.md), [chapters.txt](file:///Users/admin/orca/workspaces/8.%20niche%20Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/goi-dang/chapters.txt)), đối chiếu với [promise.md](file:///Users/admin/orca/workspaces/8.%20niche%20Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/promise.md), [facts.md](file:///Users/admin/orca/workspaces/8.%20niche%20Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/facts.md), [footage.yaml](file:///Users/admin/orca/workspaces/8.%20niche%20Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/footage.yaml), [images.yaml](file:///Users/admin/orca/workspaces/8.%20niche%20Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/images.yaml), [oton.yaml](file:///Users/admin/orca/workspaces/8.%20niche%20Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/oton.yaml), [script.de.md](file:///Users/admin/orca/workspaces/8.%20niche%20Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/script.de.md) và [edl.json](file:///Users/admin/orca/workspaces/8.%20niche%20Raumfahrt/ep-e008-roman/episodes/E008_roman-teleskop/edl.json).
+
+### Ghi chú phạm vi kiểm
+- Không mở xem video dựng cuối trong phiên này nên chưa kiểm trực quan từng khung chuyển chương trên bản dựng; mốc và tên 10 chương đã được đối chiếu khớp giữa `metadata.md`, `chapters.txt` và `script.de.md`.
+- Các mục đạt tốt: dòng đầu mô tả mở bằng cảnh có thời điểm + địa điểm (`7. Dezember 2026, San Francisco`) và câu hỏi lớn, khớp lời hứa, không lộ cú lật; 3 từ khóa chính (`Nancy Grace Roman`, `Weltraumteleskop`, `Spionagespiegel`) nằm tự nhiên; không có link và không có tên kênh (giữ `[KANAL]`); nguồn chữ (`Quellen`), tiếng gốc (`oton.yaml`), 3 hashtag và 17 tag đúng nội dung, không nhồi.
+
+### Bảng lỗi
+
+| Mục | Mức | Lỗi | Sửa thành (tiếng Đức) |
+|---|---|---|---|
+| Transparenz | Nặng | Sai sự thật so với `images.yaml`: mô tả ghi chỉ một vài phông nền dùng AI và khẳng định `die Hauptmotive darin sind echte NASA-Aufnahmen`. Thực tế có 14 phông nền (`bg_*`) và 13 chủ thể/mô hình sa bàn đang dùng (`subj_ny_relief`, `subj_lagerhalle`, `subj_satellit_rohbau`, `subj_haushalt_band`, `subj_vorschlag_mappe`, `subj_kongress_hammer`, `subj_entwurf_blatt`, `subj_erde`, `subj_mond`, `subj_detektor_chip`, `subj_australien_relief`, `subj_teile_kisten`, `subj_teleskop_verhuellt`) được tạo bằng công cụ ảnh AI; chỉ 4 chủ thể cắt nền là ảnh thật NASA. | `Hintergründe und schematische Modell-Elemente der Erklär-Sequenzen (etwa Reinraum-Kulissen, Kartenreliefs, symbolische Modelle und Planetenansichten) wurden mithilfe von KI-Bildwerkzeugen erstellt; einzelne darin eingesetzte Hauptmotive (wie Teleskopkörper, Observatorium und Porträt) sind freigestellte echte NASA-Aufnahmen.` |
+| Bild- und Tonmaterial | Nhẹ | Thiếu nguồn ảnh có dùng trong tập: (1) ảnh vệ tinh KH-8 GAMBIT-3 (`F123`, dùng ở `s003`, `Public Domain (US Air Force)`, credit `U.S. Air Force/Ken LaRock`); (2) đồng ghi nguồn `STScI` cho bộ 7 ảnh Roman đầu tiên (`F101`–`F110`, `credit: NASA, STScI`); (3) ảnh trụ sở NRO ban đêm (`F122`, dùng ở `s002`, `Trevor Paglen, CC0`). Ngoài ra, mục NASA chỉ ghi năm `2026` cho tư liệu Roman, thiếu giai đoạn 2019–2025 và ảnh chân dung Nancy Grace Roman. | Sửa dòng NASA thành: `- NASA / NASA Image and Video Library / NASA Science / STScI (Goddard, Kennedy, Headquarters, JPL, Marshall, Johnson): Aufnahmen von Bau, Transport und Start des Roman-Teleskops (2019–2026), Pressekonferenzen (L-30-Briefing 29.07.2026, Science Briefing 29.08.2026, AGU 07.12.2026), die ersten sieben Roman-Bilder vom 07.12.2026, historische Aufnahmen von Nancy Grace Roman und Hubble (1960er–2017, STS-31), gemeinfrei (Public Domain / Public Use)`<br>Và bổ sung:<br>`- U.S. Air Force / National Museum of the U.S. Air Force (Ken LaRock): Aufklärungssatellit KH-8 GAMBIT-3 im Museum (2016), Wikimedia Commons, gemeinfrei (Public Domain)`<br>`- Trevor Paglen: Hauptquartier des NRO in Chantilly, Luftaufnahme 2013, Wikimedia Commons, CC0` |
+| Tiếng Đức (Beschreibung, đoạn 4) | Nhẹ | Lệch thì động từ nhẹ trong đoạn tổng kết sự kiện đã xảy ra: `baute` và `startete` dùng Präteritum nhưng câu giữa dùng Präsens (`liefert`). | `Die ESA lieferte Sternsensoren, Batterien und den Detektor des Koronagraphen.` |
+
+### Bảng điểm
+- Dòng đầu mô tả, khớp lời hứa, không lộ cú lật: **25/25**
+- Chương cụ thể, mốc khớp bản dựng: **15/15**
+- Quellen, Bild- und Tonmaterial, Zitate: **20/25**
+- Transparenz: **5/15**
+- Hashtag và tag: **10/10**
+- Tiếng Đức, chính tả, trung tính: **9/10**
+
+KẾT LUẬN: KHÔNG ĐẠT; ĐIỂM: 84; LỖI NẶNG: 1

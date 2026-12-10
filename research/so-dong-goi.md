@@ -15,3 +15,4 @@ Ghi ngay khi chốt tiêu đề ở giai đoạn 1 (để tập gối đầu sau
 | E005 | raumzeugen | K3 | A | không | Apollo 11: Der 26-Jährige, der trotz Alarm „Go“ sagte | 2026-12-06 |  |  |  |  |
 | E006 | raumzeugen | ngoài bảng (Sếp duyệt) | B hoặc C (dự kiến) | không | Ein Zug am Griff hätte die NASA das erste Treffen im All gekostet | 2026-12-08 |  |  |  |  |
 | E007 | raumzeugen | ngoài bảng (Sếp duyệt) | B (PA1) / C (PA2) (ngoại lệ MrBeast 2026-12-09: sản xuất song song E006 cùng ngày 2026-12-08, Sếp chọn PA/thứ tự đăng tránh trùng) | không | An der ISS ertrank ein Astronaut beinahe – in 1,5 Litern Wasser | 2026-12-08 |  |  |  |  |
+| E008 | raumzeugen | K5 | chưa định (thumbnail hoãn, Sếp hướng dẫn sau) | không | Nancy Grace Roman: Warum ein Geheimdienst sein Teleskop verschenkte | 2026-12-10 |  |  |  |  |

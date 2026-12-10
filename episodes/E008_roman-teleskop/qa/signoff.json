@@ -1,0 +1,14 @@
+{
+ "ts": "2026-12-11T02:32:17",
+ "by": "opus",
+ "final_sha": "671bb5f12ffe2923",
+ "metadata_sha": "7b81805968745c52",
+ "srt_sha": "e9a97ff87371e965",
+ "thumbs": {
+  "PA1-warum-spione-vi-vi-sao-gian-diep-lai-tang-thu-nay.jpg": "1eaf3f889aaae898",
+  "PA2-spiegel-roman-vi-tam-guong-gian-diep-nay-nhin-thay-gi.jpg": "f58121941b37b40d"
+ },
+ "thumb_choice": null,
+ "vidiq_pending": "hết credit vidIQ (còn 4), MrBeast duyệt A msg_9f53fac6580d; PA1 bản đầu đạt 82, hai bản hiện tại chưa chấm, chấm bù trước khi đăng",
+ "vi_stale": "script.vi.md tóm bản kịch bản cũ (script.de.md đã sửa sau đó): chạy lại gemini_run.py --role script-vi"
+}

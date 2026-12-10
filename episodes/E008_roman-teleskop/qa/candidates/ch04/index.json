@@ -1,0 +1,534 @@
+{
+ "chapter": "ch04",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch04_2.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch04_2.s1",
+   "at": "ch04_2",
+   "seg": "ch04_2",
+   "text": "1959 geht sie zur NASA. Die Behörde ist da gerade sechs Monate alt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F85",
+     "src": "F85",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_01.jpg",
+   "id": "ch04_2.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch04_2.s2",
+   "at": "ch04_2:Roman",
+   "seg": "ch04_2",
+   "text": "Roman wird die erste Leiterin der Astronomie bei der NASA. Und die erste Frau in der Führungsebene der Behörde.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F85",
+     "src": "F85",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch04_3.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch04_3.s1",
+   "at": "ch04_3",
+   "seg": "ch04_3",
+   "text": "Später nennt man sie bei der NASA die Mutter von Hubble. Noch 2017, mit über 90 Jahren, gibt sie der NASA in Goddard ein Interview.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F40",
+     "src": "F40",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch04_3.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch04_3.s2",
+   "at": "ch04_3:Die#2",
+   "seg": "ch04_3",
+   "text": "Die Aufnahmen liegen bis heute im Archiv der Behörde.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F40",
+     "src": "F40",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch04_4.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch04_4.s1",
+   "at": "ch04_4",
+   "seg": "ch04_4",
+   "text": "Nancy Grace Roman stirbt 2018. Zwei Jahre später, am 20.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F29@94.4",
+     "src": "F29",
+     "start": 94.44,
+     "end": 101.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F41",
+     "src": "F41",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch04_4.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch04_4.s2",
+   "at": "ch04_4:Mai",
+   "seg": "ch04_4",
+   "text": "Mai 2020, entscheidet die NASA. WFIRST bekommt einen neuen Namen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F29@94.4",
+     "src": "F29",
+     "start": 94.44,
+     "end": 101.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F41",
+     "src": "F41",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch04_4.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch04_4.s3",
+   "at": "ch04_4:Ab",
+   "seg": "ch04_4",
+   "text": "Ab jetzt heißt es Nancy Grace Roman Space Telescope.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F29@94.4",
+     "src": "F29",
+     "start": 94.44,
+     "end": 101.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F41",
+     "src": "F41",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch04_4.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch04_4.s4",
+   "at": "ch04_4:Der",
+   "seg": "ch04_4",
+   "text": "Der alte Name beschrieb, was das Teleskop tun soll. Der neue erzählt, woher die Idee dahinter kommt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F29@94.4",
+     "src": "F29",
+     "start": 94.44,
+     "end": 101.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F41",
+     "src": "F41",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch04_6.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch04_6.s1",
+   "at": "ch04_6",
+   "seg": "ch04_6",
+   "text": "Ein Spiegel aus dem Bestand eines Geheimdienstes. Ein Teleskop mit dem Namen der Mutter von Hubble.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F23@89.3",
+     "src": "F23",
+     "start": 89.33,
+     "end": 96.7,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F43",
+     "src": "F43",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch04_6.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch04_6.s2",
+   "at": "ch04_6:Es",
+   "seg": "ch04_6",
+   "text": "Es klingt wie der richtige Schluss einer Geschichte.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F23@89.3",
+     "src": "F23",
+     "start": 89.33,
+     "end": 96.7,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F43",
+     "src": "F43",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch04_8.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch04_8.s1",
+   "at": "ch04_8",
+   "seg": "ch04_8",
+   "text": "Der Name allein schützt das Teleskop nicht.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F23@28.6",
+     "src": "F23",
+     "start": 28.6,
+     "end": 31.4,
+     "still": null
+    }
+   ]
+  }
+ ],
+ "tokens": 4790,
+ "frames": {
+  "file": 13
+ },
+ "more": [
+  {
+   "page": "more_ch04_2.s2_1_01.jpg",
+   "id": "ch04_2.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch04_2.s2",
+   "cands": [
+    {
+     "tag": "B",
+     "sid": "F31@197.1",
+     "src": "F31",
+     "start": 197.1,
+     "end": 205.07
+    },
+    {
+     "tag": "C",
+     "sid": "F31@143.8",
+     "src": "F31",
+     "start": 143.78,
+     "end": 146.45
+    },
+    {
+     "tag": "D",
+     "sid": "F31@229.0",
+     "src": "F31",
+     "start": 229.0,
+     "end": 236.97
+    }
+   ]
+  },
+  {
+   "page": "more_ch04_4.s3_1_01.jpg",
+   "id": "ch04_4.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch04_4.s3",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F29@56.2",
+     "src": "F29",
+     "start": 56.16,
+     "end": 63.81
+    },
+    {
+     "tag": "D",
+     "sid": "F29@63.8",
+     "src": "F29",
+     "start": 63.81,
+     "end": 71.47
+    },
+    {
+     "tag": "E",
+     "sid": "F29@5.5",
+     "src": "F29",
+     "start": 5.5,
+     "end": 11.0
+    }
+   ]
+  },
+  {
+   "page": "more_ch04_4.s4_1_01.jpg",
+   "id": "ch04_4.s4",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch04_4.s4",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F30@11.2",
+     "src": "F30",
+     "start": 11.2,
+     "end": 14.9
+    },
+    {
+     "tag": "D",
+     "sid": "F30@18.9",
+     "src": "F30",
+     "start": 18.87,
+     "end": 20.93
+    },
+    {
+     "tag": "E",
+     "sid": "F30@110.5",
+     "src": "F30",
+     "start": 110.55,
+     "end": 117.61
+    }
+   ]
+  },
+  {
+   "page": "more_ch04_3.s1_1_01.jpg",
+   "id": "ch04_3.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch04_3.s1",
+   "cands": [
+    {
+     "tag": "B",
+     "sid": "F73",
+     "src": "F73",
+     "start": 0.0,
+     "end": 0.0
+    }
+   ]
+  },
+  {
+   "page": "more_ch04_2.s1_1_01.jpg",
+   "id": "ch04_2.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch04_2.s1",
+   "cands": [
+    {
+     "tag": "B",
+     "sid": "F31@197.1",
+     "src": "F31",
+     "start": 197.1,
+     "end": 205.07
+    },
+    {
+     "tag": "C",
+     "sid": "F31@143.8",
+     "src": "F31",
+     "start": 143.78,
+     "end": 146.45
+    },
+    {
+     "tag": "D",
+     "sid": "F31@229.0",
+     "src": "F31",
+     "start": 229.0,
+     "end": 236.97
+    }
+   ]
+  },
+  {
+   "page": "more_ch04_4.s2_1_01.jpg",
+   "id": "ch04_4.s2",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch04_4.s2",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F58",
+     "src": "F58",
+     "start": 0.0,
+     "end": 0.0
+    }
+   ]
+  },
+  {
+   "page": "more_ch04_2.s1_2_01.jpg",
+   "id": "ch04_2.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch04_2.s1",
+   "cands": [
+    {
+     "tag": "E",
+     "sid": "F86",
+     "src": "F86",
+     "start": 0.0,
+     "end": 0.0
+    }
+   ]
+  },
+  {
+   "page": "more_ch04_2.s1_3_01.jpg",
+   "id": "ch04_2.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch04_2.s1",
+   "cands": [
+    {
+     "tag": "F",
+     "sid": "F31@197.1",
+     "src": "F31",
+     "start": 197.1,
+     "end": 205.07
+    },
+    {
+     "tag": "G",
+     "sid": "F31@143.8",
+     "src": "F31",
+     "start": 143.78,
+     "end": 146.45
+    },
+    {
+     "tag": "H",
+     "sid": "F31@229.0",
+     "src": "F31",
+     "start": 229.0,
+     "end": 236.97
+    }
+   ]
+  }
+ ]
+}

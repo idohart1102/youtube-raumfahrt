@@ -1,0 +1,5 @@
+| Ảnh | Kết quả | Ghi chú |
+|---|---|---|
+| bg_us_map_1925.png@a7d8e7ddca | LOẠI | Nền minh họa 16:9 đúng tông tối, không có chữ, nhãn hay watermark. Tuy nhiên, đầu tây nam hồ Michigan nằm thấp hơn mốc 30%, vùng Nashville lệch lên trên và sang trái so với mốc 40%/62%, và mũi Florida bị cắt. Sửa prompt: dùng đường bờ và ranh giới từ dữ liệu bản đồ chuẩn, neo Chicago và Nashville theo tọa độ khung yêu cầu, giữ trọn mũi Florida và giảm độ sáng viền xanh ven bờ. [cx/gpt-6.2-sol] |
+| subj_ny_relief.png@8952c976e2 | LOẠI | Đúng dáng bang và vị trí Rochester; không thấy chữ, logo hay watermark. Sa bàn chỉ chiếm khoảng 66% chiều cao khung, thấp hơn mức 85% yêu cầu. Sửa prompt: phóng sa bàn tới khoảng 85% trong PNG có kênh alpha, rồi chừa tối thiểu 180 px dưới chủ thể khi ghép cảnh. [cx/gpt-6.2-sol] |
+| subj_mond.png@1845396ede | LOẠI | Đúng hình cầu, đúng cỡ và hướng sáng trái, nhưng bề mặt chi tiết đến mức dễ nhầm với ảnh chụp thiên văn. Vùng ngoài hiện đen; không thể xác nhận kênh alpha từ bản xem trước. Sửa prompt: nhấn rõ kiểu mô hình sa bàn, làm dịu chi tiết hố va chạm và xuất PNG với alpha = 0 ngoài hình cầu. [cx/gpt-6.2-sol] |

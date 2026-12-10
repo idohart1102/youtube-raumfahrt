@@ -1,0 +1,72 @@
+{
+ "spec": "PA1-warum-spione.json",
+ "episode": "E008",
+ "ts": "2026-12-11T00:35:59",
+ "errors": [],
+ "warnings": [],
+ "devices": "PA1-warum-spione-devices.jpg",
+ "out": "PA1-warum-spione.jpg",
+ "sha": "1eaf3f889aaae898",
+ "metrics": {
+  "text": [
+   {
+    "text": "WARUM SCHENKTEN",
+    "contrast_p95": 12.93,
+    "bg_std": 0.035,
+    "bg_mean": 0.08
+   },
+   {
+    "text": "SPIONE DAS?",
+    "contrast_p95": 12.22,
+    "bg_std": 0.023,
+    "bg_mean": 0.063
+   }
+  ],
+  "seam_jump": 0.028
+ },
+ "ok": true,
+ "layers": [
+  {
+   "id": "bg",
+   "role": "bg",
+   "file": "bg-pa1.png",
+   "origin": "real",
+   "source": "F103 NASA khảm Dải Ngân Hà 07/12/2026 + NASA AS17-148-22727 (Trái Đất, Apollo 17); mũi tên vẽ code",
+   "license": "PD (NASA)",
+   "people": "none",
+   "sha": "44e05cccdfae887e"
+  },
+  {
+   "id": "ghost",
+   "role": "ghost",
+   "file": "../../media/raw/F122-NRO-headquarters-Chantilly-aerial-at-night.jpg",
+   "origin": "real",
+   "source": "F122 Wikimedia Commons, Trevor Paglen: trụ sở NRO Chantilly",
+   "license": "CC0",
+   "people": "none",
+   "sha": "e1a6ac36ec5882a2"
+  },
+  {
+   "id": "subj",
+   "role": "subject",
+   "file": "subj-f120-rot.png",
+   "origin": "real_cutout",
+   "source": "F120 NASA/Chris Gunn: soi gương chính Roman (Wikimedia Commons); tách nền, xoay 56 độ (bearbeitet)",
+   "license": "PD (NASA)",
+   "people": "none",
+   "sha": "33476a7ec83c8233"
+  },
+  {
+   "id": "sodo",
+   "role": "atmo",
+   "origin": "code",
+   "file": "overlay-pa1.png",
+   "sha": "54bb949507929242"
+  }
+ ],
+ "scene_note": "Sơ đồ đồ họa: Trái Đất thật + mũi tên trắng vẽ ra bầu trời, ảnh khảm thật, kính Roman thật tách nền; không dựng cảnh trên quỹ đạo, ai cũng thấy là đồ họa ghép",
+ "lines": [
+  "WARUM SCHENKTEN",
+  "SPIONE DAS?"
+ ]
+}

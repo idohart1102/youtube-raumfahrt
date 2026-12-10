@@ -1,0 +1,26 @@
+{
+ "offer": {
+  "1": {
+   "file": "PA1-warum-spione-vi-vi-sao-gian-diep-lai-tang-thu-nay.jpg",
+   "sha": "1eaf3f889aaae898",
+   "vidiq": null,
+   "ly_do": "Trái Đất và mũi tên kể cú quay ống kính từ mặt đất ra bầu trời, theo ảnh mẫu Sếp gửi",
+   "chu_tren_anh": "WARUM SCHENKTEN SPIONE DAS? (Vì sao gián điệp lại tặng thứ này?)",
+   "nguon": "F120 NASA/Chris Gunn; F103 NASA; AS17-148-22727 NASA; F122 CC0",
+   "vi": "vi-sao-gian-diep-lai-tang-thu-nay"
+  },
+  "2": {
+   "file": "PA2-spiegel-roman-vi-tam-guong-gian-diep-nay-nhin-thay-gi.jpg",
+   "sha": "f58121941b37b40d",
+   "vidiq": null,
+   "ly_do": "Cận cảnh tấm gương gián điệp và so khung nhìn Hubble với Roman",
+   "chu_tren_anh": "WAS SIEHT DIESER SPIONAGESPIEGEL? (Tấm gương gián điệp này nhìn thấy gì?)",
+   "nguon": "F120 NASA/Chris Gunn; F103 NASA; F122 CC0",
+   "vi": "tam-guong-gian-diep-nay-nhin-thay-gi",
+   "khac_huong": "bố cục và chủ thể: cận cảnh gương, sơ đồ so khung nhìn thay cho Trái Đất"
+  }
+ },
+ "recommended": "1",
+ "offered_ts": "2026-12-11T01:06:47",
+ "pick": null
+}

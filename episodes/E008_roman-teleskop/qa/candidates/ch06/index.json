@@ -1,0 +1,819 @@
+{
+ "chapter": "ch06",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch06_1.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch06_1.s1",
+   "at": "ch06_1",
+   "seg": "ch06_1",
+   "text": "Sonntag, 30. August 2026. Kennedy Space Center, Florida. Startrampe 39A.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F04@30.2",
+     "src": "F04",
+     "start": 30.25,
+     "end": 37.3,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F04@119.0",
+     "src": "F04",
+     "start": 119.0,
+     "end": 124.76,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch06_2.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_2.s1",
+   "at": "ch06_2",
+   "seg": "ch06_2",
+   "text": "In den Wochen davor wird das Teleskop in Florida ein letztes Mal geprüft.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F09@7.0",
+     "src": "F09",
+     "start": 7.0,
+     "end": 12.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F22@354.9",
+     "src": "F22",
+     "start": 354.9,
+     "end": 362.7,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F56",
+     "src": "F56",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch06_2.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_2.s2",
+   "at": "ch06_2:Die",
+   "seg": "ch06_2",
+   "text": "Die Solarzellen werden gereinigt, eine Gedenktafel angebracht. Dann verschwindet Roman in der Nutzlastverkleidung und fährt zur Rampe.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F09@7.0",
+     "src": "F09",
+     "start": 7.0,
+     "end": 12.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F22@354.9",
+     "src": "F22",
+     "start": 354.9,
+     "end": 362.7,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F56",
+     "src": "F56",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch06_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_3.s1",
+   "at": "ch06_3",
+   "seg": "ch06_3",
+   "text": "Auf der Rampe steht eine Falcon Heavy von SpaceX. Drei Erststufen nebeneinander, zusammen 27 Triebwerke.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F04@69.4",
+     "src": "F04",
+     "start": 69.6,
+     "end": 75.4,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F04@97.6",
+     "src": "F04",
+     "start": 97.6,
+     "end": 103.39,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F04@124.8",
+     "src": "F04",
+     "start": 124.8,
+     "end": 130.54,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch06_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_3.s2",
+   "at": "ch06_3:An",
+   "seg": "ch06_3",
+   "text": "An der Spitze, unter der Verkleidung, sitzt Roman. Es ist 7:26 Uhr Ortszeit.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F04@69.4",
+     "src": "F04",
+     "start": 69.6,
+     "end": 75.4,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F04@97.6",
+     "src": "F04",
+     "start": 97.6,
+     "end": 103.39,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F04@124.8",
+     "src": "F04",
+     "start": 124.8,
+     "end": 130.54,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch06_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_3.s3",
+   "at": "ch06_3:In",
+   "seg": "ch06_3",
+   "text": "In Deutschland ist es 13:26 Uhr.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F04@69.4",
+     "src": "F04",
+     "start": 69.6,
+     "end": 75.4,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F04@97.6",
+     "src": "F04",
+     "start": 97.6,
+     "end": 103.39,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F04@124.8",
+     "src": "F04",
+     "start": 124.8,
+     "end": 130.54,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch06_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_4.s1",
+   "at": "ch06_4",
+   "seg": "ch06_4",
+   "text": "Der NASA-Kommentar zählt die letzten Sekunden herunter.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F04@41.3",
+     "src": "F04",
+     "start": 41.33,
+     "end": 47.36,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F04@47.4",
+     "src": "F04",
+     "start": 47.36,
+     "end": 53.38,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F04@53.4",
+     "src": "F04",
+     "start": 53.38,
+     "end": 54.7,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch06_5.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_5.s1",
+   "at": "ch06_5",
+   "seg": "ch06_5",
+   "text": "Die Rakete steigt über den Atlantik. Die seitlichen Booster trennen sich. Später auch die mittlere Stufe.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F02@20.2",
+     "src": "F02",
+     "start": 20.2,
+     "end": 27.36,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F04@176.5",
+     "src": "F04",
+     "start": 176.54,
+     "end": 184.49,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F04@376.7",
+     "src": "F04",
+     "start": 376.7,
+     "end": 383.91,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch06_5.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_5.s2",
+   "at": "ch06_5:Dann",
+   "seg": "ch06_5",
+   "text": "Dann arbeitet die Oberstufe allein weiter.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F02@20.2",
+     "src": "F02",
+     "start": 20.2,
+     "end": 27.36,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F02@27.4",
+     "src": "F02",
+     "start": 27.36,
+     "end": 30.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F04@376.7",
+     "src": "F04",
+     "start": 376.7,
+     "end": 383.91,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch06_7.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch06_7.s1",
+   "at": "ch06_7",
+   "seg": "ch06_7",
+   "text": "Fünfzehn Jahre nach dem Angebot der NRO ist der Spiegel im All.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F47",
+     "src": "F47",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch06_7.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch06_7.s2",
+   "at": "ch06_7:Julie",
+   "seg": "ch06_7",
+   "text": "Julie McEnery sagt an diesem Tag, man habe das Universum noch nie mit solchen Augen sehen können.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F47",
+     "src": "F47",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch06_7.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch06_7.s3",
+   "at": "ch06_7:Jared",
+   "seg": "ch06_7",
+   "text": "Jared Isaacman nennt Roman genau die Art Erfolgsgeschichte, die er sich überall bei der NASA wünscht.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F47",
+     "src": "F47",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch06_7.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch06_7.s4",
+   "at": "ch06_7:Ein",
+   "seg": "ch06_7",
+   "text": "Ein Teleskop, das mehrfach gestrichen werden sollte, als Vorbild.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F47",
+     "src": "F47",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch06_8.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch06_8.s1",
+   "at": "ch06_8",
+   "seg": "ch06_8",
+   "text": "Wenn euch solche Geschichten interessieren: Abonniert Raumzeugen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F48",
+     "src": "F48",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_09.jpg",
+   "id": "ch06_10.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch06_10.s1",
+   "at": "ch06_10",
+   "seg": "ch06_10",
+   "text": "Aber ein Teleskop im All beweist noch nichts. Zuerst muss es zeigen, dass es auch die schwierigste Aufgabe an Bord schafft. Einen Stern auszublenden.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F27@111.4",
+     "src": "F27",
+     "start": 111.4,
+     "end": 118.5,
+     "still": null
+    }
+   ]
+  }
+ ],
+ "tokens": 11990,
+ "frames": {
+  "file": 49,
+  "cache": 5
+ },
+ "more": [
+  {
+   "page": "more_ch06_2.s1_1_01.jpg",
+   "id": "ch06_2.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_2.s1",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F10@7.0",
+     "src": "F10",
+     "start": 7.0,
+     "end": 14.02
+    },
+    {
+     "tag": "E",
+     "sid": "F10@21.1",
+     "src": "F10",
+     "start": 21.05,
+     "end": 28.07
+    },
+    {
+     "tag": "F",
+     "sid": "F10@14.0",
+     "src": "F10",
+     "start": 14.02,
+     "end": 21.05
+    }
+   ]
+  },
+  {
+   "page": "more_ch06_2.s2_1_01.jpg",
+   "id": "ch06_2.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_2.s2",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F07@71.3",
+     "src": "F07",
+     "start": 71.35,
+     "end": 78.61
+    },
+    {
+     "tag": "E",
+     "sid": "F07@78.6",
+     "src": "F07",
+     "start": 78.61,
+     "end": 85.87
+    },
+    {
+     "tag": "F",
+     "sid": "F07@27.8",
+     "src": "F07",
+     "start": 27.8,
+     "end": 35.06
+    }
+   ]
+  },
+  {
+   "page": "more_ch06_7.s3_1_01.jpg",
+   "id": "ch06_7.s3",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch06_7.s3",
+   "cands": [
+    {
+     "tag": "B",
+     "sid": "F52",
+     "src": "F52",
+     "start": 0.0,
+     "end": 0.0
+    }
+   ]
+  },
+  {
+   "page": "more_ch06_10.s1_1_01.jpg",
+   "id": "ch06_10.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_10.s1",
+   "cands": [
+    {
+     "tag": "B",
+     "sid": "F27@181.4",
+     "src": "F27",
+     "start": 181.4,
+     "end": 189.06
+    },
+    {
+     "tag": "C",
+     "sid": "F27@47.4",
+     "src": "F27",
+     "start": 47.38,
+     "end": 54.97
+    },
+    {
+     "tag": "D",
+     "sid": "F27@89.9",
+     "src": "F27",
+     "start": 89.9,
+     "end": 97.06
+    }
+   ]
+  },
+  {
+   "page": "more_ch06_7.s3_2_01.jpg",
+   "id": "ch06_7.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_7.s3",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F28@249.3",
+     "src": "F28",
+     "start": 249.33,
+     "end": 256.99
+    },
+    {
+     "tag": "D",
+     "sid": "F28@33.1",
+     "src": "F28",
+     "start": 33.07,
+     "end": 37.9
+    },
+    {
+     "tag": "E",
+     "sid": "F28@47.0",
+     "src": "F28",
+     "start": 46.97,
+     "end": 54.15
+    }
+   ]
+  },
+  {
+   "page": "more_ch06_7.s4_1_01.jpg",
+   "id": "ch06_7.s4",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch06_7.s4",
+   "cands": [
+    {
+     "tag": "B",
+     "sid": "F45",
+     "src": "F45",
+     "start": 0.0,
+     "end": 0.0
+    }
+   ]
+  },
+  {
+   "page": "more_ch06_3.s1_1_01.jpg",
+   "id": "ch06_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_3.s1",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F04@81.5",
+     "src": "F04",
+     "start": 81.52,
+     "end": 87.56
+    },
+    {
+     "tag": "E",
+     "sid": "F04@103.4",
+     "src": "F04",
+     "start": 103.39,
+     "end": 109.18
+    },
+    {
+     "tag": "F",
+     "sid": "F04@75.5",
+     "src": "F04",
+     "start": 75.47,
+     "end": 81.52
+    }
+   ]
+  },
+  {
+   "page": "more_ch06_7.s3_3_01.jpg",
+   "id": "ch06_7.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_7.s3",
+   "cands": [
+    {
+     "tag": "F",
+     "sid": "F28@249.3",
+     "src": "F28",
+     "start": 249.33,
+     "end": 256.99
+    },
+    {
+     "tag": "G",
+     "sid": "F28@33.1",
+     "src": "F28",
+     "start": 33.07,
+     "end": 37.9
+    },
+    {
+     "tag": "H",
+     "sid": "F28@47.0",
+     "src": "F28",
+     "start": 46.97,
+     "end": 54.15
+    }
+   ]
+  },
+  {
+   "page": "more_ch06_7.s2_1_01.jpg",
+   "id": "ch06_7.s2",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch06_7.s2",
+   "cands": [
+    {
+     "tag": "B",
+     "sid": "F46",
+     "src": "F46",
+     "start": 0.0,
+     "end": 0.0
+    }
+   ]
+  },
+  {
+   "page": "more_ch06_7.s2_2_01.jpg",
+   "id": "ch06_7.s2",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch06_7.s2",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F49",
+     "src": "F49",
+     "start": 0.0,
+     "end": 0.0
+    }
+   ]
+  },
+  {
+   "page": "more_ch06_7.s4_2_01.jpg",
+   "id": "ch06_7.s4",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch06_7.s4",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F50",
+     "src": "F50",
+     "start": 0.0,
+     "end": 0.0
+    }
+   ]
+  },
+  {
+   "page": "more_ch06_5.s2_1_01.jpg",
+   "id": "ch06_5.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_5.s2",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F04@81.5",
+     "src": "F04",
+     "start": 81.52,
+     "end": 87.56
+    },
+    {
+     "tag": "E",
+     "sid": "F04@103.4",
+     "src": "F04",
+     "start": 103.39,
+     "end": 109.18
+    },
+    {
+     "tag": "F",
+     "sid": "F04@75.5",
+     "src": "F04",
+     "start": 75.47,
+     "end": 81.52
+    }
+   ]
+  }
+ ]
+}

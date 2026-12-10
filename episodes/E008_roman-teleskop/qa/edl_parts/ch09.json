@@ -1,0 +1,610 @@
+{
+ "chapter": "ch09",
+ "chapter_bar": {
+  "left": "2011",
+  "right": "heute"
+ },
+ "notes": [
+  "ch09_1 + ch09_2 ngắt khối minh họa bằng clip thật F24@95.4 (2.8 s) tại ch09_2:Ein#2 để khối illus liền nhau không vượt 30 s.",
+  "ch09_3 dùng F12b@0.0 (4.5 s) nối sang cận cảnh Domagal-Goldman F12@1851.0 (F12b là bản cắt của F12 1370-1385 s nên không dùng F12@1380.5); o04 vào hình F12b@5.55 từ o04+0.7 để không vắt qua điểm cắt 5.47 s.",
+  "ch09_4 giữ liền toàn cảnh F12b qua câu 'Keine Pläne also', từ 'Laut' chuyển sang sa bàn kho tối (không chiếu gương Roman ở câu lỗi gương, không dùng F82 HEXAGON để tránh lệch vệ tinh).",
+  "ch09_6 cắt F23@74.6 trước mốc 81.0 s để tránh hộp chữ tiếng Anh ở khung A3; bổ sung F23@67.2, F23@48.9 và F24@109.2 đều sạch chữ.",
+  "ch09_7 dùng ảnh F107 rồi clip F01@5.0 (F104 đã dùng ở ch08), tính cả PAUSE 1.5 s; không đặt thẻ chữ chép câu hỏi.",
+  "ch09_9 dùng F70 và F73 (Hubble 1990), 8.9 s cuối hoàn toàn sạch chữ theo y_do."
+ ],
+ "scenes": [
+  {
+   "id": "ch09_s01",
+   "ch": "ch09",
+   "at": "ch09",
+   "kind": "illus",
+   "year": 2026,
+   "why": "Callback sa bàn phòng sạch Rochester của ch01 từ góc thấp ngước lên: thân kính trái nhỏ, cao (đã rời đi, callout ROMAN · L2 ở 'Einer'), thân kính phải ở lại trong khung 4 góc ở 'Es waren zwei'.",
+   "illus_method": "b",
+   "illus_reason": "Không có tư liệu thật quay hai thân kính song song trong kho Rochester; dùng lại nền + ảnh thật F24 cắt nền của ch01_1, khác góc máy và bố cục.",
+   "illus": {
+    "method": "b",
+    "layers": [
+     {
+      "img": "bg_rochester_reinraum",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "depth": 0.25,
+      "pan": 14
+     },
+     {
+      "img": "subj_teleskop_body",
+      "role": "subject",
+      "x": 0.3,
+      "y": 0.3,
+      "w": 0.18,
+      "h": 0.32,
+      "depth": 0.45,
+      "pan": -8
+     },
+     {
+      "img": "subj_teleskop_body",
+      "role": "subject",
+      "x": 0.66,
+      "y": 0.5,
+      "w": 0.26,
+      "h": 0.462,
+      "depth": 0.8,
+      "pan": 10
+     }
+    ],
+    "items": [],
+    "callouts": [
+     {
+      "at": "ch09_1:Einer",
+      "ax": 640,
+      "ay": 300,
+      "ex": 730,
+      "ey": 210,
+      "lx": 790,
+      "text": "ROMAN",
+      "sub": "Ziel: Sonne–Erde-L2"
+     }
+    ],
+    "brackets": [
+     {
+      "at": "ch09_1:Es",
+      "x": 1005,
+      "y": 280,
+      "w": 525,
+      "h": 520
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0,
+      "x": 0,
+      "y": 30,
+      "tilt": -4
+     },
+     "to": {
+      "s": 1.06,
+      "x": 20,
+      "y": 70,
+      "tilt": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "ch09_s02",
+   "ch": "ch09",
+   "at": "ch09_2",
+   "kind": "illus",
+   "year": 2012,
+   "why": "Toàn cảnh sa bàn quỹ đạo Sao Hỏa: thân kính (ảnh thật F24 cắt nền) trôi vào từ phải phía trên chân trời đỏ ở câu đề xuất của NASA; một callout '≈ 4× schärfer als HiRISE' đúng câu 'Von dort aus' (không callout trỏ vào khoảng trống).",
+   "illus_method": "b",
+   "illus_reason": "Ý tưởng đưa gương thứ hai lên quỹ đạo Sao Hỏa chỉ là đề xuất chưa thực hiện, không có tư liệu thật; ảnh thật thân kính cắt nền trên nền 9router.",
+   "illus": {
+    "method": "b",
+    "layers": [
+     {
+      "img": "bg_mars_orbit",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "depth": 0.3,
+      "pan": 20
+     },
+     {
+      "img": "subj_teleskop_body",
+      "role": "subject",
+      "x": 0.62,
+      "y": 0.38,
+      "w": 0.2,
+      "h": 0.356,
+      "depth": 0.75,
+      "pan": -14
+     }
+    ],
+    "items": [],
+    "callouts": [
+     {
+      "at": "ch09_2:Von",
+      "ax": 1050,
+      "ay": 360,
+      "ex": 960,
+      "ey": 270,
+      "lx": 900,
+      "text": "≈ 4× SCHÄRFER",
+      "sub": "als HiRISE (MRO)"
+     }
+    ],
+    "brackets": [],
+    "camera": {
+     "from": {
+      "s": 1.0,
+      "x": 140,
+      "y": 0,
+      "tilt": 5
+     },
+     "to": {
+      "s": 1.1,
+      "x": 0,
+      "y": -10,
+      "tilt": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "ch09_s03",
+   "ch": "ch09",
+   "at": "ch09_2:Ein#2",
+   "kind": "clip",
+   "src": "F24",
+   "in": 95.4,
+   "year": 2024,
+   "why": "Chèn cảnh thật kỹ sư thao tác cụm phần cứng Roman (2.8 s) tại câu 'Ein Spionagespiegel' để ngắt khối minh họa dưới 30 s."
+  },
+  {
+   "id": "ch09_s04",
+   "ch": "ch09",
+   "at": "ch09_2:Ein#2+2.8",
+   "kind": "illus",
+   "year": 2012,
+   "why": "Cận cảnh thân kính lớn bên trái trên quỹ đạo Sao Hỏa, máy lùi ra lộ Trái Đất nhỏ ở xa góc trên phải; khung 4 góc ôm Trái Đất ở câu 'Nur eben nicht auf die Erde'.",
+   "illus_method": "b",
+   "illus_reason": "Minh họa hướng quan sát của gương đề xuất trên quỹ đạo Sao Hỏa; ảnh thật thân kính cắt nền, Trái Đất và nền 9router.",
+   "illus": {
+    "method": "b",
+    "layers": [
+     {
+      "img": "bg_mars_orbit",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "depth": 0.3,
+      "pan": -16
+     },
+     {
+      "img": "subj_erde",
+      "role": "subject",
+      "x": 0.8498,
+      "y": 0.1804,
+      "w": 0.1,
+      "h": 0.119,
+      "depth": 0.15,
+      "pan": 6
+     },
+     {
+      "img": "subj_teleskop_body",
+      "role": "subject",
+      "x": 0.42,
+      "y": 0.4,
+      "w": 0.3,
+      "h": 0.533,
+      "depth": 0.8,
+      "pan": 12
+     }
+    ],
+    "items": [],
+    "callouts": [],
+    "brackets": [
+     {
+      "at": "ch09_2:Nur",
+      "x": 1565,
+      "y": 128,
+      "w": 135,
+      "h": 132
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.12,
+      "x": 60,
+      "y": 40
+     },
+     "to": {
+      "s": 1.0,
+      "x": 0,
+      "y": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "ch09_s05",
+   "ch": "ch09",
+   "at": "ch09_3",
+   "kind": "clip",
+   "src": "F12b",
+   "in": 0.0,
+   "year": 2026,
+   "why": "Cảnh họp báo NASA tháng 7/2026 mở đoạn kể câu hỏi về chiếc gương thứ hai (dừng ở 4.5 s trước o04)."
+  },
+  {
+   "id": "ch09_s06",
+   "ch": "ch09",
+   "at": "ch09_3+4.5",
+   "kind": "clip",
+   "src": "F12",
+   "in": 1851.0,
+   "year": 2026,
+   "why": "Cận cảnh Shawn Domagal-Goldman tại họp báo tháng 7/2026, khớp câu 'Shawn Domagal-Goldman antwortet knapp', kéo sang 0.7 s đầu o04."
+  },
+  {
+   "id": "ch09_s07",
+   "ch": "ch09",
+   "at": "o04+0.7",
+   "kind": "clip",
+   "src": "F12b",
+   "in": 5.55,
+   "speaker_shot": true,
+   "year": 2026,
+   "why": "Tiếng gốc o04 (hình khớp giây: 4.85+0.7), toàn cảnh bàn họp báo, giữ liền qua câu 'Keine Pläne also'."
+  },
+  {
+   "id": "ch09_s09",
+   "ch": "ch09",
+   "at": "ch09_4:Laut",
+   "kind": "illus",
+   "year": 2026,
+   "why": "Sa bàn kho tối lướt qua thân kính thứ hai dưới tấm phủ; callout ghi rõ nguồn Scientific American, không chiếu gương Roman ở câu lỗi gương.",
+   "illus_method": "b",
+   "illus_reason": "Vị trí hiện tại của kính thứ hai không được công bố và không có ảnh thật về phần cứng dư bị bỏ lại.",
+   "illus": {
+    "method": "b",
+    "layers": [
+     {
+      "img": "bg_rochester_lager",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "depth": 0.25,
+      "pan": 18
+     },
+     {
+      "img": "subj_teile_kisten",
+      "role": "subject",
+      "x": 0.7394,
+      "y": 0.5269,
+      "w": 0.2366,
+      "h": 0.2803,
+      "depth": 0.5,
+      "pan": -6
+     },
+     {
+      "img": "subj_teleskop_verhuellt",
+      "role": "subject",
+      "x": 0.421,
+      "y": 0.4667,
+      "w": 0.4208,
+      "h": 0.7476,
+      "depth": 0.7,
+      "pan": -10
+     }
+    ],
+    "items": [],
+    "callouts": [
+     {
+      "at": "ch09_4:Eines",
+      "until": "ch09_4:Wo",
+      "ax": 500,
+      "ay": 190,
+      "ex": 450,
+      "ey": 140,
+      "lx": 400,
+      "noAnchor": true,
+      "text": "SPIEGELFEHLER",
+      "sub": "eines der übrigen"
+     },
+     {
+      "at": "ch09_4:Wo",
+      "ax": 980,
+      "ay": 330,
+      "ex": 1080,
+      "ey": 230,
+      "lx": 1140,
+      "text": "TELESKOP 2",
+      "sub": "Verbleib unbekannt"
+     }
+    ],
+    "brackets": [
+     {
+      "at": "ch09_4:Also#2",
+      "x": 500,
+      "y": 190,
+      "w": 1140,
+      "h": 610
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.0,
+      "x": -60,
+      "y": 0,
+      "tilt": 6
+     },
+     "to": {
+      "s": 1.08,
+      "x": 30,
+      "y": 10,
+      "tilt": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "ch09_s10",
+   "ch": "ch09",
+   "at": "ch09_5",
+   "kind": "illus",
+   "year": 2026,
+   "why": "Toàn cảnh kho tối rộng, máy lùi xa ngang mặt sàn: thân kính phủ bạt chỉ còn nhỏ ở sâu bên phải trong khung 4 góc ở câu 'Vielleicht steht es noch in einem Reinraum'; không chữ khi NRO im lặng.",
+   "illus_method": "b",
+   "illus_reason": "Không có tư liệu thật vì NRO không công bố hiện trạng chiếc kính thứ hai; mô hình phủ bạt chung chung trên nền 9router.",
+   "illus": {
+    "method": "b",
+    "layers": [
+     {
+      "img": "bg_rochester_lager",
+      "role": "bg",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 1.0,
+      "depth": 0.3,
+      "pan": -10
+     },
+     {
+      "img": "subj_teleskop_verhuellt",
+      "role": "subject",
+      "x": 0.6805,
+      "y": 0.5036,
+      "w": 0.2244,
+      "h": 0.3984,
+      "depth": 0.55,
+      "pan": 8
+     }
+    ],
+    "items": [],
+    "callouts": [],
+    "brackets": [
+     {
+      "at": "ch09_5",
+      "x": 1145,
+      "y": 365,
+      "w": 320,
+      "h": 350
+     }
+    ],
+    "camera": {
+     "from": {
+      "s": 1.14,
+      "x": -120,
+      "y": -20
+     },
+     "to": {
+      "s": 1.0,
+      "x": 0,
+      "y": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "ch09_s11",
+   "ch": "ch09",
+   "at": "ch09_6",
+   "kind": "clip",
+   "src": "F23",
+   "in": 67.2,
+   "year": 2024,
+   "why": "Cần trục hạ cụm quang học bọc bạc xuống thân tàu Roman trong phòng sạch (sạch chữ, khớp câu 'die ganze Geschichte')."
+  },
+  {
+   "id": "ch09_s12",
+   "ch": "ch09",
+   "at": "ch09_6:Vom",
+   "kind": "clip",
+   "src": "F23",
+   "in": 74.6,
+   "year": 2024,
+   "why": "Cụm quang học tiếp tục hạ giữa giàn thao tác; cắt trước mốc 81.0 s để tránh hộp chữ tiếng Anh."
+  },
+  {
+   "id": "ch09_s13",
+   "ch": "ch09",
+   "at": "ch09_6:Und",
+   "kind": "clip",
+   "src": "F23",
+   "in": 48.9,
+   "year": 2024,
+   "why": "Cụm kính bọc bạc treo trên khung đỡ phòng sạch Goddard cho câu khởi đầu giống nhau của hai chiếc gương."
+  },
+  {
+   "id": "ch09_s14",
+   "ch": "ch09",
+   "at": "ch09_6:Auftrag+1.1",
+   "kind": "clip",
+   "src": "F24",
+   "in": 109.2,
+   "year": 2024,
+   "why": "Kiện thiết bị bọc bạc đẩy qua cửa buồng lớn, gợi không khí nhiệm vụ bí mật rồi bị loại ra."
+  },
+  {
+   "id": "ch09_s15",
+   "ch": "ch09",
+   "at": "ch09_7",
+   "kind": "still",
+   "src": "F107",
+   "motion": "auto",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "year": 2026,
+   "why": "Ảnh đầu tiên của Roman chụp Đám mây Magellan Lớn cho câu hỏi bình luận, không thẻ chữ chép câu hỏi."
+  },
+  {
+   "id": "ch09_s16",
+   "ch": "ch09",
+   "at": "ch09_7:Mars+0.9",
+   "kind": "clip",
+   "src": "F27",
+   "in": 248.9,
+   "year": 2024,
+   "why": "Kỹ sư làm việc quanh kính Roman đang lắp, khớp câu 'ein zweites Roman bauen' và khoảng lặng 1.5 s."
+  },
+  {
+   "id": "ch09_s17",
+   "ch": "ch09",
+   "at": "ch09_8",
+   "kind": "doc",
+   "src": "F80",
+   "motion": "auto",
+   "focus": {
+    "at": 0.3,
+    "x": 0.49,
+    "y": 0.47,
+    "scale": 2.4
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "year": 1971,
+   "why": "Sơ đồ giải mật vệ tinh trinh sát KH-9 HEXAGON của NRO nhìn xuống Trái Đất (trả cú cài #2)."
+  },
+  {
+   "id": "ch09_s18",
+   "ch": "ch09",
+   "at": "ch09_8:Jetzt",
+   "kind": "still",
+   "src": "F109",
+   "motion": "auto",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "year": 2026,
+   "why": "Ảnh ghép 7 bức đầu tiên của Roman hướng ra mọi phía vũ trụ cho câu kết 'Nur nicht nach Hause'."
+  },
+  {
+   "id": "ch09_s19",
+   "ch": "ch09",
+   "at": "ch09_9",
+   "kind": "still",
+   "src": "F70",
+   "motion": "auto",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "year": 1990,
+   "why": "Ảnh thật Hubble triển khai năm 1990 làm cầu nối sang E003; giữ sạch hoàn toàn không chữ."
+  },
+  {
+   "id": "ch09_s20",
+   "ch": "ch09",
+   "at": "ch09_9:Wie",
+   "kind": "still",
+   "src": "F73",
+   "motion": "auto",
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "year": 1990,
+   "why": "Ảnh thật Hubble phía trên khoang tàu Discovery STS-31 kết thúc cầu nối; sạch chữ, không màn kết đồ họa."
+  }
+ ],
+ "assets_can_tao": [
+  {
+   "id": "bg_rochester_lager",
+   "role": "bg",
+   "kind": "9router",
+   "prompt": "Dimly lit aerospace cleanroom storage warehouse interior, tall industrial steel trusses, muted cool grey and deep blue ambient lighting, empty assembly bay floor, realistic documentary diorama background, no text, no people, 16:9",
+   "scenes": [
+    "ch09_s09",
+    "ch09_s10"
+   ]
+  },
+  {
+   "id": "subj_teleskop_body",
+   "role": "subject",
+   "kind": "real_cutout",
+   "from": "F24 @184.9 (đã khai ở ch01 images.yaml, dùng lại)",
+   "scenes": [
+    "ch09_s01",
+    "ch09_s02",
+    "ch09_s04"
+   ]
+  },
+  {
+   "id": "bg_rochester_reinraum",
+   "role": "bg",
+   "kind": "9router",
+   "from": "đã khai ở ch01, dùng lại cho callback ch09_1",
+   "scenes": [
+    "ch09_s01"
+   ]
+  },
+  {
+   "id": "subj_erde",
+   "role": "subject",
+   "kind": "9router",
+   "from": "đã khai ở ch06, dùng lại",
+   "scenes": [
+    "ch09_s04"
+   ]
+  },
+  {
+   "id": "subj_teleskop_verhuellt",
+   "role": "subject",
+   "kind": "9router",
+   "scenes": [
+    "ch09_s09",
+    "ch09_s10"
+   ]
+  },
+  {
+   "id": "subj_teile_kisten",
+   "role": "subject",
+   "kind": "9router",
+   "scenes": [
+    "ch09_s09"
+   ]
+  },
+  {
+   "id": "bg_mars_orbit",
+   "role": "bg",
+   "kind": "9router",
+   "prompt": "Curved rusty red Mars horizon seen from low orbital altitude against pitch-black starry space, subtle dusty atmospheric limb glow, cinematic technical diorama background, clearly stylized not a real HiRISE photo, no text, 16:9",
+   "scenes": [
+    "ch09_s02",
+    "ch09_s04"
+   ]
+  }
+ ]
+}

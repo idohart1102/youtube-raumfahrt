@@ -1,0 +1,98 @@
+{
+ "rank": [
+  "h1",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "h11",
+  "h2",
+  "h9",
+  "h8",
+  "h10",
+  "h7"
+ ],
+ "note": "h1 đứng đầu vì cú bay qua trường sao vàng rực vừa hút mắt ngay giây đầu, vừa cho thấy đúng vùng tâm Ngân Hà mà lời mở nhắc tới.",
+ "candidates": [
+  {
+   "id": "h1",
+   "src": "F01",
+   "in": 2101.4,
+   "dur": 6,
+   "note": "Bay qua ảnh ghép tâm Ngân Hà của Roman (trình chiếu AGU), sao vàng dày đặc trên nền đỏ cam; dep 9; khớp đúng câu mở"
+  },
+  {
+   "id": "h2",
+   "src": "F103",
+   "in": 0,
+   "dur": 6,
+   "note": "Ảnh tĩnh tâm Ngân Hà 10 gigapixel (ảnh đầu của Roman), đẩy chậm vào lõi; đúng vật câu mở"
+  },
+  {
+   "id": "h3",
+   "src": "F01c",
+   "in": 0,
+   "dur": 6,
+   "note": "Ảnh ghép tâm Ngân Hà lùi dần ra (đoạn o07), dep 9; lộ quy mô ảnh"
+  },
+  {
+   "id": "h4",
+   "src": "F01",
+   "in": 2113.3,
+   "dur": 6,
+   "note": "Trường sao nhiều màu với dải bụi tối và đám sáng tím trong ảnh ghép tâm Ngân Hà, dep 9"
+  },
+  {
+   "id": "h5",
+   "src": "F01",
+   "in": 666.2,
+   "dur": 6,
+   "note": "Tinh vân Carina, lõi xanh lam viền cam đỏ (ảnh đầu Roman), dep 10; đẹp nhất danh mục nhưng không khớp câu mở"
+  },
+  {
+   "id": "h6",
+   "src": "F24",
+   "in": 69.9,
+   "dur": 5.5,
+   "note": "Mặt gương 2,4 m phản chiếu, ống đen ở tâm: chính chiếc gương của NRO, dep 9; hook về 'gương của ai'"
+  },
+  {
+   "id": "h7",
+   "src": "F25",
+   "in": 91.2,
+   "dur": 2.0,
+   "note": "Gương tròn của kính Roman với các thanh đỡ vắt qua, dep 9 (ngắn 2 s, phải ghép cảnh sau)"
+  },
+  {
+   "id": "h8",
+   "src": "F23",
+   "in": 67.2,
+   "dur": 6,
+   "note": "Cụm kính bọc bạc được cẩu lên trên thân tàu ở Goddard, dep 9"
+  },
+  {
+   "id": "h9",
+   "src": "F04",
+   "in": 176.5,
+   "dur": 6,
+   "note": "Falcon Heavy cất cánh sát tháp giàn, lửa cam, dep 9; mạnh nhưng không khớp câu mở"
+  },
+  {
+   "id": "h10",
+   "src": "F16",
+   "in": 17.9,
+   "dur": 3.7,
+   "note": "Cụm pin mặt trời lớn đang mở trong phòng sạch, dep 9"
+  },
+  {
+   "id": "h11",
+   "src": "F110",
+   "in": 0,
+   "dur": 6,
+   "note": "Ảnh tĩnh tinh vân Carina toàn cảnh (ảnh đầu Roman)"
+  }
+ ],
+ "by": "cx/gpt-6.2-sol",
+ "ts": "2026-12-10T11:45:02",
+ "sheet_sha": "067f89db6715"
+}

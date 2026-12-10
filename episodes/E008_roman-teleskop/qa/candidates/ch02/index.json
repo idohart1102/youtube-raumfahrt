@@ -1,0 +1,884 @@
+{
+ "chapter": "ch02",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch02_2.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_2.s1",
+   "at": "ch02_2",
+   "seg": "ch02_2",
+   "text": "Die NASA darf mit der Hardware Wissenschaft machen. Nur eines ist ausgeschlossen: der direkte Blick zurück auf die Erde.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F16@52.0",
+     "src": "F16",
+     "start": 52.0,
+     "end": 53.4,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F16@56.0",
+     "src": "F16",
+     "start": 56.03,
+     "end": 57.7,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F24@45.8",
+     "src": "F24",
+     "start": 45.83,
+     "end": 47.3,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_01.jpg",
+   "id": "ch02_2.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_2.s2",
+   "at": "ch02_2:Spiegel",
+   "seg": "ch02_2",
+   "text": "Spiegel aus dem Bestand eines Spionagedienstes. Und ausgerechnet nach unten dürfen sie nicht mehr schauen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F16@52.0",
+     "src": "F16",
+     "start": 52.0,
+     "end": 53.4,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F16@56.0",
+     "src": "F16",
+     "start": 56.03,
+     "end": 57.7,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F24@45.8",
+     "src": "F24",
+     "start": 45.83,
+     "end": 47.3,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch02_3.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch02_3.s1",
+   "at": "ch02_3",
+   "seg": "ch02_3",
+   "text": "Bleibt die Frage aus dem Titel. Warum gibt ein Geheimdienst so etwas überhaupt her?",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F81",
+     "src": "F81",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch02_4.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch02_4.s1",
+   "at": "ch02_4",
+   "seg": "ch02_4",
+   "text": "Eine Behörde, die über ihre Satelliten fast nie spricht, macht ein Geschenk öffentlich. Das allein ist schon ungewöhnlich.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F82",
+     "src": "F82",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch02_5.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch02_5.s1",
+   "at": "ch02_5",
+   "seg": "ch02_5",
+   "text": "Die offizielle Antwort ist kurz. Die Hardware wird für Aufgaben der Aufklärung nicht mehr gebraucht.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F25@73.2",
+     "src": "F25",
+     "start": 73.2,
+     "end": 75.17,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F25@75.2",
+     "src": "F25",
+     "start": 75.17,
+     "end": 77.17,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch02_5.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch02_5.s2",
+   "at": "ch02_5:Mehr#2",
+   "seg": "ch02_5",
+   "text": "Mehr erklärt die NRO öffentlich nicht. Alles Weitere sind Vermutungen von außen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F25@73.2",
+     "src": "F25",
+     "start": 73.2,
+     "end": 75.17,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F25@75.2",
+     "src": "F25",
+     "start": 75.17,
+     "end": 77.17,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch02_7.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch02_7.s1",
+   "at": "ch02_7",
+   "seg": "ch02_7",
+   "text": "Ein Grund lässt sich aber leicht nachvollziehen. Ungenutzte Hardware kostet Geld.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@21.7",
+     "src": "F24",
+     "start": 23.0,
+     "end": 28.97,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F24@29.0",
+     "src": "F24",
+     "start": 28.97,
+     "end": 33.9,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch02_7.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch02_7.s2",
+   "at": "ch02_7:Ein#2",
+   "seg": "ch02_7",
+   "text": "Ein Reinraum kostet, jedes Jahr. Laut der Planetary Society zahlt die NASA nach der Übergabe rund 100.000 Dollar im Jahr allein für diese Lagerung.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@21.7",
+     "src": "F24",
+     "start": 23.0,
+     "end": 28.97,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F24@29.0",
+     "src": "F24",
+     "start": 28.97,
+     "end": 33.9,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch02_7.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch02_7.s3",
+   "at": "ch02_7:Was",
+   "seg": "ch02_7",
+   "text": "Was die NRO selbst vorher bezahlt hat, sagt sie nicht.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@21.7",
+     "src": "F24",
+     "start": 23.0,
+     "end": 28.97,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F24@29.0",
+     "src": "F24",
+     "start": 28.97,
+     "end": 33.9,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch02_7.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch02_7.s4",
+   "at": "ch02_7:Wer",
+   "seg": "ch02_7",
+   "text": "Wer etwas nicht mehr braucht, aber jedes Jahr dafür zahlt, gibt es irgendwann ab.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@21.7",
+     "src": "F24",
+     "start": 23.0,
+     "end": 28.97,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F24@29.0",
+     "src": "F24",
+     "start": 28.97,
+     "end": 33.9,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch02_9.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_9.s1",
+   "at": "ch02_9",
+   "seg": "ch02_9",
+   "text": "Für die NASA klingt das Angebot trotzdem gut. Sie plant damals ein Teleskop namens WFIRST.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@51.4",
+     "src": "F24",
+     "start": 51.4,
+     "end": 55.57,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F29@5.5",
+     "src": "F29",
+     "start": 5.5,
+     "end": 11.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F29@56.2",
+     "src": "F29",
+     "start": 56.2,
+     "end": 63.81,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch02_9.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_9.s2",
+   "at": "ch02_9:Das#2",
+   "seg": "ch02_9",
+   "text": "Das steht für ein Weitfeld-Teleskop, das den Himmel im Infrarot durchmustern soll.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@51.4",
+     "src": "F24",
+     "start": 51.4,
+     "end": 55.57,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F29@5.5",
+     "src": "F29",
+     "start": 5.5,
+     "end": 11.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F29@56.2",
+     "src": "F29",
+     "start": 56.2,
+     "end": 63.81,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch02_9.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_9.s3",
+   "at": "ch02_9:Ein#3",
+   "seg": "ch02_9",
+   "text": "Ein Verantwortlicher der NASA-Astrophysik sagt damals der New York Times, was die Spiegel sparen könnten.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@51.4",
+     "src": "F24",
+     "start": 51.4,
+     "end": 55.57,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F29@5.5",
+     "src": "F29",
+     "start": 5.5,
+     "end": 11.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F29@56.2",
+     "src": "F29",
+     "start": 56.2,
+     "end": 63.81,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch02_9.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_9.s4",
+   "at": "ch02_9:Bis",
+   "seg": "ch02_9",
+   "text": "Bis zu 250 Millionen Dollar. Das Budget liegt bei rund 1,5 Milliarden.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@51.4",
+     "src": "F24",
+     "start": 51.4,
+     "end": 55.57,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F29@5.5",
+     "src": "F29",
+     "start": 5.5,
+     "end": 11.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F29@56.2",
+     "src": "F29",
+     "start": 56.2,
+     "end": 63.81,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch02_10.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_10.s1",
+   "at": "ch02_10",
+   "seg": "ch02_10",
+   "text": "Doch ein Geschenk ohne Kamera ist noch kein Teleskop. Die NASA muss die Instrumente bauen, das Raumschiff, die Solarzellen, die Steuerung.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F16@17.9",
+     "src": "F16",
+     "start": 17.93,
+     "end": 21.67,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F16@21.7",
+     "src": "F16",
+     "start": 21.67,
+     "end": 22.47,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F24@49.2",
+     "src": "F24",
+     "start": 49.23,
+     "end": 51.37,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch02_10.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_10.s2",
+   "at": "ch02_10:Gespart",
+   "seg": "ch02_10",
+   "text": "Gespart wird beim Spiegel, nicht beim Rest.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F16@21.7",
+     "src": "F16",
+     "start": 21.67,
+     "end": 22.47,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F24@49.2",
+     "src": "F24",
+     "start": 49.23,
+     "end": 51.37,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F26@60.1",
+     "src": "F26",
+     "start": 60.1,
+     "end": 68.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_09.jpg",
+   "id": "ch02_11.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch02_11.s1",
+   "at": "ch02_11",
+   "seg": "ch02_11",
+   "text": "Und dann ist da noch eine Frage, die bis heute im Netz kursiert. Wenn der Spiegel genau so groß ist wie bei Hubble, baut die NASA dann einfach ein zweites Hubble?",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F25@91.2",
+     "src": "F25",
+     "start": 91.2,
+     "end": 93.2,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F72",
+     "src": "F72",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  }
+ ],
+ "tokens": 12160,
+ "frames": {
+  "file": 50,
+  "cache": 4
+ },
+ "more": [
+  {
+   "page": "more_ch02_2.s1_1_01.jpg",
+   "id": "ch02_2.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_2.s1",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F16@22.5",
+     "src": "F16",
+     "start": 22.47,
+     "end": 26.33
+    },
+    {
+     "tag": "E",
+     "sid": "F16@6.9",
+     "src": "F16",
+     "start": 6.9,
+     "end": 13.8
+    },
+    {
+     "tag": "F",
+     "sid": "F16@30.6",
+     "src": "F16",
+     "start": 30.63,
+     "end": 38.07
+    }
+   ]
+  },
+  {
+   "page": "more_ch02_5.s1_1_01.jpg",
+   "id": "ch02_5.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_5.s1",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F24@95.4",
+     "src": "F24",
+     "start": 95.4,
+     "end": 98.27
+    },
+    {
+     "tag": "D",
+     "sid": "F24@67.6",
+     "src": "F24",
+     "start": 67.57,
+     "end": 69.87
+    },
+    {
+     "tag": "E",
+     "sid": "F24@59.9",
+     "src": "F24",
+     "start": 59.92,
+     "end": 64.27
+    }
+   ]
+  },
+  {
+   "page": "more_ch02_5.s2_1_01.jpg",
+   "id": "ch02_5.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_5.s2",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F25@83.2",
+     "src": "F25",
+     "start": 83.2,
+     "end": 85.23
+    },
+    {
+     "tag": "D",
+     "sid": "F25@52.6",
+     "src": "F25",
+     "start": 52.57,
+     "end": 55.27
+    },
+    {
+     "tag": "E",
+     "sid": "F25@61.2",
+     "src": "F25",
+     "start": 61.17,
+     "end": 63.2
+    }
+   ]
+  },
+  {
+   "page": "more_ch02_7.s2_1_01.jpg",
+   "id": "ch02_7.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_7.s2",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F24@95.4",
+     "src": "F24",
+     "start": 95.4,
+     "end": 98.27
+    },
+    {
+     "tag": "D",
+     "sid": "F24@67.6",
+     "src": "F24",
+     "start": 67.57,
+     "end": 69.87
+    },
+    {
+     "tag": "E",
+     "sid": "F24@59.9",
+     "src": "F24",
+     "start": 59.92,
+     "end": 64.27
+    }
+   ]
+  },
+  {
+   "page": "more_ch02_9.s3_1_01.jpg",
+   "id": "ch02_9.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_9.s3",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F29@63.8",
+     "src": "F29",
+     "start": 63.81,
+     "end": 71.47
+    },
+    {
+     "tag": "E",
+     "sid": "F29@11.0",
+     "src": "F29",
+     "start": 11.0,
+     "end": 17.87
+    },
+    {
+     "tag": "F",
+     "sid": "F29@17.9",
+     "src": "F29",
+     "start": 17.87,
+     "end": 25.53
+    }
+   ]
+  },
+  {
+   "page": "more_ch02_7.s2_2_01.jpg",
+   "id": "ch02_7.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_7.s2",
+   "cands": [
+    {
+     "tag": "F",
+     "sid": "F26@68.1",
+     "src": "F26",
+     "start": 68.07,
+     "end": 72.2
+    },
+    {
+     "tag": "G",
+     "sid": "F26@72.2",
+     "src": "F26",
+     "start": 72.2,
+     "end": 75.0
+    },
+    {
+     "tag": "H",
+     "sid": "F26@79.8",
+     "src": "F26",
+     "start": 79.77,
+     "end": 84.3
+    }
+   ]
+  },
+  {
+   "page": "more_ch02_7.s3_1_01.jpg",
+   "id": "ch02_7.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_7.s3",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F26@68.1",
+     "src": "F26",
+     "start": 68.07,
+     "end": 72.2
+    },
+    {
+     "tag": "D",
+     "sid": "F26@72.2",
+     "src": "F26",
+     "start": 72.2,
+     "end": 75.0
+    },
+    {
+     "tag": "E",
+     "sid": "F26@79.8",
+     "src": "F26",
+     "start": 79.77,
+     "end": 84.3
+    }
+   ]
+  },
+  {
+   "page": "more_ch02_7.s4_1_01.jpg",
+   "id": "ch02_7.s4",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_7.s4",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F25@83.2",
+     "src": "F25",
+     "start": 83.2,
+     "end": 85.23
+    },
+    {
+     "tag": "D",
+     "sid": "F25@52.6",
+     "src": "F25",
+     "start": 52.57,
+     "end": 55.27
+    },
+    {
+     "tag": "E",
+     "sid": "F25@61.2",
+     "src": "F25",
+     "start": 61.17,
+     "end": 63.2
+    }
+   ]
+  },
+  {
+   "page": "more_ch02_10.s2_1_01.jpg",
+   "id": "ch02_10.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_10.s2",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F16@22.5",
+     "src": "F16",
+     "start": 22.47,
+     "end": 26.33
+    },
+    {
+     "tag": "E",
+     "sid": "F16@6.9",
+     "src": "F16",
+     "start": 6.9,
+     "end": 13.8
+    },
+    {
+     "tag": "F",
+     "sid": "F16@30.6",
+     "src": "F16",
+     "start": 30.63,
+     "end": 38.07
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+[
+ {
+  "n": 1,
+  "term": "PAM",
+  "sentence": "Sie heißen Precision Alignment Mechanisms, kurz PAM.",
+  "sent_to_tts": "Sie heißen Precision Alignment Mechanisms, kurz Peh-A-Em.",
+  "lexicon": "Peh-A-Em",
+  "start": 0.0,
+  "end": 5.6
+ },
+ {
+  "n": 2,
+  "term": "PAM (chữ gốc)",
+  "sentence": "Sie heißen Precision Alignment Mechanisms, kurz PAM.",
+  "sent_to_tts": "Sie heißen Precision Alignment Mechanisms, kurz PAM.",
+  "lexicon": null,
+  "start": 6.8,
+  "end": 11.5
+ },
+ {
+  "n": 3,
+  "term": "Beta Carinae",
+  "sentence": "Für den ersten Test wählt das Team einen hellen Stern: Beta Carinae.",
+  "sent_to_tts": "Für den ersten Test wählt das Team einen hellen Stern: Beta Karihnä.",
+  "lexicon": "Beta Karihnä",
+  "start": 12.7,
+  "end": 18.2
+ },
+ {
+  "n": 4,
+  "term": "Beta Carinae (chữ gốc)",
+  "sentence": "Für den ersten Test wählt das Team einen hellen Stern: Beta Carinae.",
+  "sent_to_tts": "Für den ersten Test wählt das Team einen hellen Stern: Beta Carinae.",
+  "lexicon": null,
+  "start": 19.4,
+  "end": 24.9
+ }
+]

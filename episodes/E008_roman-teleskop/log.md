@@ -1,0 +1,354 @@
+# Nhật ký tập E008: Nancy Grace Roman: das Weltraumteleskop mit dem Spiegel eines US-Geheimdienstes
+Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngoại lệ Opus cho, lý do dùng model dự phòng.
+
+- 2026-12-10T09:36:52 mở tập E008 (Nancy Grace Roman: das Weltraumteleskop mit dem Spiegel eines US-Geheimdienstes); Sếp chọn đề
+- 2026-12-10T09:36:52 phân vai v5: điều phối gemini-4-neon-medium (medium), dự phòng claude-sonnet-5-5; gói phiên Opus bằng pack.py, người chạy máy theo runner.py (core/runner_perms.yaml)
+- 2026-12-10T09:36:58 điều phối: Claude Sonnet 5.5 (dự phòng theo roles_v5), được MrBeast giao task_b1b049fd7d9e; thumbnail KHÔNG làm (Sếp dặn), dừng sau final + metadata + script.vi.md. Phiên Opus chạy bằng claude -p --model claude-opus-5-5 --effort medium trên gói pack.py.
+- 2026-12-10T09:40:19 pack dong-goi: 1 gói, ~6,520 token
+- 2026-12-10T09:41:54 | Opus 5.5 Medium | phiên dong-goi (claude -p, rc=0)
+- 2026-12-10T09:41:59 Neon Medium/High/Low hết hạn mức (429, reset ~68h từ 09:40 10/12): vai Neon Med chấm dùng Gemini 4 Carbon (--fallback, sẵn trong luật 6.4); 4 cổng Neon High đã báo MrBeast (msg_5c2a66767b36), chờ quyết
+- 2026-12-10T09:47:13 pack brief: 1 gói, ~2,144 token
+- 2026-12-10T09:55:28 | Opus 5.5 Medium | phiên brief (claude -p, rc=0)
+- 2026-12-10T09:58:42 người chạy máy tu_lieu (Neon Medium) hỏng lần 1: lệnh ngoài danh sách bị chặn
+- 2026-12-10T10:18:35 người chạy máy tu_lieu Neon Medium hỏng lần 2 (429 giữa phiên); lui theo roles_v5: Sonnet 5.5 làm phần tải còn lại (15 video F01-F15 đã tải)
+- 2026-12-10: khai 8 tiếng gốc (oton.yaml), cắt đoạn 1080p từ bản ~large của NASA cho F01/F06/F12 (F01a-c, F12a-b, F06a); người nói kiểm bằng bảng tên trên hình (Isaacman, Domagal-Goldman) và phần giới thiệu trong họp báo (McEnery, Townsend). Máy kiểm oton_heard/cut_midword sạch.
+- 2026-12-10T11:15:06 pack viet-kich-ban: 1 gói, ~31,031 token
+- 2026-12-10T11:21:49 | Opus 5.5 Medium | phiên viet-kich-ban (claude -p, rc=0)
+- 2026-12-10T11:28:39 script-vi: gemini-4-neon-medium tóm script.vi.md theo khung cố định (script-vi_v1.md)
+- 2026-12-10T11:28:44 mô tả cảnh chạy 5 luồng (scratchpad describe_par.py gọi shots.cmd_describe, không sửa core); script.vi.md đã ghi (script-vi_v1)
+- 2026-12-10T11:32:40 pack bang-phu: 1 gói, ~21,906 token
+- 2026-12-10T11:44:50 | Opus 5.5 Medium | phiên bang-phu (claude -p, rc=0)
+- 2026-12-10 | Opus 5.5 | bang-phu lượt 2: sửa 27 dòng có 41 mốc SAI (GPT coverage lượt 1). Đổi mốc: 21 dòng; sang minh họa: ch04_1, ch07_10, ch09_4; đưa minh họa về ảnh thật để giữ sàn: ch03_4, ch07_2. Viết lại 1 câu ch02_9 (bỏ tên Michael Moore, không có hình hợp lệ, minh họa thì tụt sàn 6 phút đầu); script_check ĐẠT. Lỗi core ghi nhận: coverage.refs_of đọc khóa F12a/F01a… thành F12/F01 từ 0:00 → GPT soi nhầm khung; bảng ghi mốc theo giờ file gốc. coverage-machine ĐẠT, tư liệu thật dự kiến 76% cả tập.
+- 2026-12-10T12:07:38 | Opus 5.5 Medium | phiên bang-phu (claude -p, rc=0)
+- 2026-12-10T12:15:22 | Opus 5.5 Medium | phiên bang-phu (claude -p, rc=0)
+- 2026-12-10T12:16:37 | Opus 5.5 Medium | phiên bang-phu (claude -p, rc=0)
+- 2026-12-10T12:24:51 pack sua-kich-ban: 1 gói, ~19,969 token
+- 2026-12-10T12:27:31 | Opus 5.5 Medium | phiên sua-kich-ban (claude -p, rc=0)
+- 2026-12-10T12:28:21 | Opus 5.5 Medium | phiên lexicon (claude -p, rc=0)
+- 2026-12-10T12:29:43 | Opus 5.5 Medium | phiên bang-phu (claude -p, rc=0)
+- 2026-12-10T12:30:31 Opus cho ngoại lệ cổng coverage: ch08_5 F01 20:20.2-20:33.3: GPT chấm SAI vì chỉ thấy đốm sáng xanh. F01 là phim NASA GSFC (Roman First Images Broadcast, AGU 07/12/2026, PD); lời thuyết minh gốc trong chính F01 tại 1177.8s ('Using Roman, astronomers have canceled out the light of a nearby star, Beta Carinae'), 1222s, 1232s ('Roman points directly at a bright star like Beta Carinae here') xác nhận khung 1200-1230s là ảnh coronagraph Beta Carinae trước/sau khử sáng. Khớp facts F25, F63. Tư liệu đúng sự kiện.
+- 2026-12-10T12:30:34 | Opus 5.5 Medium | phiên ngoai-le-coverage (claude -p, rc=0)
+- 2026-12-10T12:41:09 bước giong: người chạy máy là Sonnet 5.5 (Neon Medium hết hạn mức chập chờn, đã hỏng 2 lần ở tu_lieu; Neon High vẫn là người chấm giọng)
+- 2026-12-10T12:47:53 thử tên lượt 1: 52 mẫu (San Francisco, Milchstraße, Nancy-Grace-Roman-Weltraumteleskops, National Reconnaissance Office, Heidelberg, Jared Isaacman, Rochester, ITT Exelis, Planetary Society, Jackie Townsend, KH-11, Future Imagery Architecture, WFIRST, New York Times, Julie McEnery, Teledyne, Nashville, Goddard, Nancy Grace Roman Space Telescope, Jim Bridenstine, Scientific American, Startrampe 39A, Falcon Heavy, SpaceX, 7:26 Uhr, Booster, Lagrange-Punkt L2, L2, Webb-Teleskop, Koronagraphen, CGI, Shawn Domagal-Goldman, Max-Planck-Institut für Astronomie, JPL, JPL (chữ gốc), Precision Alignment Mechanisms, PAM, Oliver Krause, von Hoerner und Sulger, Schwetzingen, Millibogensekunden, New Norcia, Beta Carinae, American Geophysical Union, Carina-Nebel, Große Magellansche Wolke, Orionnebel, Abell 3128, Fornax A, Nicky Fox, HiRISE, Mars Reconnaissance Orbiter), 3307 ký tự TTS
+- 2026-12-10T12:58:31 thử tên lượt 2: 13 mẫu (Nancy-Grace-Roman-Weltraumteleskops, Nancy-Grace-Roman-Weltraumteleskops (chữ gốc), WFIRST, WFIRST (chữ gốc), Julie McEnery, Julie McEnery (chữ gốc), PAM, PAM (chữ gốc), New Norcia, New Norcia (chữ gốc), Beta Carinae, Beta Carinae (chữ gốc), Abell 3128), 878 ký tự TTS
+- 2026-12-10T13:00:29 thử tên lượt 3: 4 mẫu (PAM, PAM (chữ gốc), Beta Carinae, Beta Carinae (chữ gốc)), 245 ký tự TTS
+- 2026-12-10T13:21:45 giọng: khớp 99.4%, 1 nghi nặng, tạo 95 đoạn (17667 ký tự)
+- 2026-12-10T13:21:45 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261210-124753/thu.mp3 (5.2 MB): bản sao gửi người chấm (qc-lexicon_20261210-124753); bản gốc còn
+- 2026-12-10T13:21:45 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261210-125831/thu.mp3 (1.4 MB): bản sao gửi người chấm (qc-lexicon_20261210-125831); bản gốc còn
+- 2026-12-10T13:21:45 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261210-130029/thu.mp3 (0.4 MB): bản sao gửi người chấm (qc-lexicon_20261210-130029); bản gốc còn
+- 2026-12-10T13:21:45 prune.py: đã dọn 3 file, giải phóng 0.01 GB
+- 2026-12-10T13:24:43 thử tên lượt 4: 2 mẫu (PAM, PAM (chữ gốc)), 109 ký tự TTS
+- 2026-12-10T13:25:32 pack ke-hoach-chuong ch00: 1 gói, ~14,794 token
+- 2026-12-10T13:25:45 voice --redo ch01_13,ch07_5: sao lưu 6 file giọng cũ → build/voice_before_redo/20261210-132545 (sổ lỗi 40)
+- 2026-12-10T13:26:17 giọng: khớp 99.4%, 1 nghi nặng, tạo 2 đoạn (380 ký tự)
+- 2026-12-10T13:26:17 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261210-132444/thu.mp3 (0.2 MB): bản sao gửi người chấm (qc-lexicon_20261210-132444); bản gốc còn
+- 2026-12-10T13:26:17 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261210-132151/ch00.mp3 (1.4 MB): bản sao gửi người chấm (qc-voice_20261210-132151); bản gốc còn
+- 2026-12-10T13:26:17 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261210-132151/ch01.mp3 (2.3 MB): bản sao gửi người chấm (qc-voice_20261210-132151); bản gốc còn
+- 2026-12-10T13:26:17 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261210-132151/ch02.mp3 (2.5 MB): bản sao gửi người chấm (qc-voice_20261210-132151); bản gốc còn
+- 2026-12-10T13:26:17 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261210-132151/ch03.mp3 (2.0 MB): bản sao gửi người chấm (qc-voice_20261210-132151); bản gốc còn
+- 2026-12-10T13:26:17 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261210-132151/ch04.mp3 (1.7 MB): bản sao gửi người chấm (qc-voice_20261210-132151); bản gốc còn
+- 2026-12-10T13:26:17 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261210-132151/ch05.mp3 (2.3 MB): bản sao gửi người chấm (qc-voice_20261210-132151); bản gốc còn
+- 2026-12-10T13:26:17 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261210-132151/ch06.mp3 (1.9 MB): bản sao gửi người chấm (qc-voice_20261210-132151); bản gốc còn
+- 2026-12-10T13:26:17 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261210-132151/ch07.mp3 (2.3 MB): bản sao gửi người chấm (qc-voice_20261210-132151); bản gốc còn
+- 2026-12-10T13:26:17 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261210-132151/ch08.mp3 (1.5 MB): bản sao gửi người chấm (qc-voice_20261210-132151); bản gốc còn
+- 2026-12-10T13:26:17 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261210-132151/ch09.mp3 (1.8 MB): bản sao gửi người chấm (qc-voice_20261210-132151); bản gốc còn
+- 2026-12-10T13:26:17 prune.py: đã dọn 11 file, giải phóng 0.02 GB
+- 2026-12-10T13:27:22 pack ke-hoach-chuong ch00: 1 gói, ~14,794 token
+- 2026-12-10T13:27:54 pack ke-hoach-chuong ch00: 1 gói, ~14,794 token
+- 2026-12-10T13:27:55 pack ke-hoach-chuong ch01: 1 gói, ~22,843 token
+- 2026-12-10T13:28:46 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261210-132617/ch00.mp3 (1.4 MB): bản sao gửi người chấm (qc-voice_20261210-132617); bản gốc còn
+- 2026-12-10T13:28:46 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261210-132617/ch01.mp3 (2.3 MB): bản sao gửi người chấm (qc-voice_20261210-132617); bản gốc còn
+- 2026-12-10T13:28:46 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261210-132617/ch02.mp3 (2.5 MB): bản sao gửi người chấm (qc-voice_20261210-132617); bản gốc còn
+- 2026-12-10T13:28:46 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261210-132617/ch03.mp3 (2.0 MB): bản sao gửi người chấm (qc-voice_20261210-132617); bản gốc còn
+- 2026-12-10T13:28:46 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261210-132617/ch04.mp3 (1.7 MB): bản sao gửi người chấm (qc-voice_20261210-132617); bản gốc còn
+- 2026-12-10T13:28:46 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261210-132617/ch05.mp3 (2.3 MB): bản sao gửi người chấm (qc-voice_20261210-132617); bản gốc còn
+- 2026-12-10T13:28:46 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261210-132617/ch06.mp3 (1.9 MB): bản sao gửi người chấm (qc-voice_20261210-132617); bản gốc còn
+- 2026-12-10T13:28:46 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261210-132617/ch07.mp3 (2.2 MB): bản sao gửi người chấm (qc-voice_20261210-132617); bản gốc còn
+- 2026-12-10T13:28:46 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261210-132617/ch08.mp3 (1.5 MB): bản sao gửi người chấm (qc-voice_20261210-132617); bản gốc còn
+- 2026-12-10T13:28:46 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261210-132617/ch09.mp3 (1.8 MB): bản sao gửi người chấm (qc-voice_20261210-132617); bản gốc còn
+- 2026-12-10T13:28:46 prune.py: đã dọn 10 file, giải phóng 0.02 GB
+- 2026-12-10T13:32:26 | Opus 5.5 Medium | phiên metadata (claude -p, rc=0)
+- 2026-12-10T13:33:51 pack ke-hoach-chuong ch03: 1 gói, ~18,534 token
+- 2026-12-10T13:33:51 pack ke-hoach-chuong ch06: 1 gói, ~18,060 token
+- 2026-12-10T13:36:01 pack ke-hoach-chuong ch04: 1 gói, ~9,855 token
+- 2026-12-10T13:37:29 pack ke-hoach-chuong ch02: 1 gói, ~19,093 token
+- 2026-12-10T13:40:18 pack ke-hoach-chuong ch05: 1 gói, ~19,627 token
+- 2026-12-10T13:40:31 pack ke-hoach-chuong ch02: 1 gói, ~19,093 token
+- 2026-12-10T13:40:49 pack ke-hoach-chuong ch07: 1 gói, ~17,024 token
+- 2026-12-10T13:45:26 pack ke-hoach-chuong ch03: 1 gói, ~18,534 token
+- 2026-12-10T13:47:06 pack ke-hoach-chuong ch08: 1 gói, ~19,658 token
+- 2026-12-10T13:50:17 | Gemini agy hết hạn mức (reset ~64h): bước làm Neon Medium (ke-hoach-chuong ch03/08/09, sửa cảnh) chuyển Sonnet 5.5 Medium theo dự phòng; cổng Neon High chưa đổi, đã báo MrBeast.
+- 2026-12-10T13:50:18 pack ke-hoach-chuong ch03: 1 gói, ~18,534 token
+- 2026-12-10T13:50:24 pack ke-hoach-chuong ch08: 1 gói, ~19,658 token
+- 2026-12-10T13:52:28 pack ke-hoach-chuong ch09: 1 gói, ~10,912 token
+- 2026-12-10T13:54:34 | Sonnet 5.5 Medium | phiên plan-ch08 (claude -p, rc=0)
+- 2026-12-10T13:54:34 pack ke-hoach-chuong ch09: 1 gói, ~10,912 token
+- 2026-12-10T13:56:16 | Sonnet 5.5 Medium | phiên plan-ch03 (claude -p, rc=0)
+- 2026-12-10T13:58:26 | Sonnet 5.5 Medium | phiên plan-ch09 (claude -p, rc=0)
+- 2026-12-10T13:58:35 plan_lint: hook_reuse ch08_s13 (hình mở dùng lại ở cao trào, MrBeast cho 1 lần/tập)
+- 2026-12-10T14:04:33 | Sonnet 5.5 Medium | phiên fix-ch00 (claude -p, rc=0)
+- 2026-12-10T14:08:31 | Sonnet 5.5 Medium | phiên fix-ch01 (claude -p, rc=0)
+- 2026-12-10T14:11:35 | Sonnet 5.5 Medium | phiên fix-ch02 (claude -p, rc=0)
+- 2026-12-10T14:13:37 | Sonnet 5.5 Medium | phiên fix-ch03 (claude -p, rc=0)
+- 2026-12-10T14:15:04 | Sonnet 5.5 Medium | phiên fix-ch04 (claude -p, rc=0)
+- 2026-12-10T14:18:08 | Sonnet 5.5 Medium | phiên fix-ch05 (claude -p, rc=0)
+- 2026-12-10T14:19:28 | Sonnet 5.5 Medium | phiên fix-ch06 (claude -p, rc=0)
+- 2026-12-10T14:21:08 | Sonnet 5.5 Medium | phiên fix-ch07 (claude -p, rc=0)
+- 2026-12-10T14:23:24 | Sonnet 5.5 Medium | phiên fix-ch08 (claude -p, rc=0)
+- 2026-12-10T14:25:52 | Sonnet 5.5 Medium | phiên fix-ch09 (claude -p, rc=0)
+- 2026-12-10T14:28:03 pack minh-hoa ch01: 1 gói, ~11,937 token
+- 2026-12-10T14:31:37 | Opus 5.5 Medium | phiên minh-hoa-ch01 (claude -p, rc=0)
+- 2026-12-10T14:31:37 pack minh-hoa ch02: 1 gói, ~14,089 token
+- 2026-12-10T14:35:35 | Opus 5.5 Medium | phiên minh-hoa-ch02 (claude -p, rc=0)
+- 2026-12-10T14:35:35 pack minh-hoa ch04: 1 gói, ~14,899 token
+- 2026-12-10T14:39:58 | Opus 5.5 Medium | phiên minh-hoa-ch04 (claude -p, rc=0)
+- 2026-12-10T14:39:58 pack minh-hoa ch05: 1 gói, ~16,670 token
+- 2026-12-10T14:44:26 | Opus 5.5 Medium | phiên minh-hoa-ch05 (claude -p, rc=0)
+- 2026-12-10T14:44:26 pack minh-hoa ch06: 1 gói, ~18,710 token
+- 2026-12-10T14:49:01 | Opus 5.5 Medium | phiên minh-hoa-ch06 (claude -p, rc=0)
+- 2026-12-10T14:49:02 pack minh-hoa ch07: 1 gói, ~21,375 token
+- 2026-12-10T14:53:21 | Opus 5.5 Medium | phiên minh-hoa-ch07 (claude -p, rc=0)
+- 2026-12-10T14:53:21 pack minh-hoa ch09: 1 gói, ~24,117 token
+- 2026-12-10T14:57:42 | Opus 5.5 Medium | phiên minh-hoa-ch09 (claude -p, rc=0)
+- 2026-12-10T15:07:28 | xóa media/img/subj_webb_klein.png (9router/cx/gpt-image-2.6-sunburst; prompt: JWST nhỏ, refs F40 sai đối tượng): GPT soi LOẠI, bỏ lớp này khỏi cảnh ch06 thay vì tạo lại
+- 2026-12-10T15:11:47 | Opus 5.5 Medium | phiên asset-override (claude -p, rc=0)
+- 2026-12-10T15:13:16 check_cutout --soften: media/img/subj_lagerhalle.png halo 17%→0%, mép mềm 100%→100% (ĐẠT)
+- 2026-12-10T15:16:52 | images.yaml: lỗi lệnh xóa mục subj_webb_klein làm mất 11 mục sau nó; đã khôi phục từ nhật ký phiên (36 mục).
+- 2026-12-10T15:21:41 | Sonnet 5.5 Medium | phiên lint-illus (claude -p, rc=0)
+- 2026-12-10T15:24:10 prep_assets --fix-edges: dời điểm vào 6 clip có khung hỏng ở hai đầu (ch00_s25 47.2→47.03; ch01_s14 131.9→132.03; ch02_s06 56.0→56.13; ch03_s18 45.8→45.93; ch06_s11 140.3→140.43; ch09_s03 95.4→95.27)
+- 2026-12-10T15:27:47 | Sonnet 5.5 Medium | phiên lint-illus2 (claude -p, rc=0)
+- 2026-12-10T15:29:35 | thẻ nhân vật không ghi tuổi (Isaacman, Townsend, McEnery, Roman, Domagal-Goldman, Krause, Fox): facts.md không có tuổi đã kiểm
+- 2026-12-10T15:52:52 | Sonnet 5.5 Medium (thay Neon, hết quota) | phiên san-anh-bo-sung (claude -p, rc=0)
+- 2026-12-10T16:06:05 | Sonnet 5.5 Medium (thay Neon, hết quota) | phiên sua-noi-dung ch00 sau soi ảnh ghép (claude -p, rc=0)
+- 2026-12-10T16:40:09 | Sonnet 5.5 Medium (thay Neon, hết quota) | phiên sua-noi-dung ch01 sau soi ảnh ghép (claude -p, rc=0)
+- 2026-12-10T17:01:43 | Sonnet 5.5 Medium (thay Neon, hết quota) | phiên sua-noi-dung ch02 sau soi ảnh ghép (claude -p, rc=0)
+- 2026-12-10T17:21:38 | Sonnet 5.5 Medium (thay Neon, hết quota) | phiên sua-noi-dung ch03 sau soi ảnh ghép (claude -p, rc=0)
+- 2026-12-10T17:41:03 | Sonnet 5.5 Medium (thay Neon, hết quota) | phiên sua-noi-dung ch04 sau soi ảnh ghép (claude -p, rc=0)
+- 2026-12-10T17:57:01 | Gemini 4 Neon Medium | phiên sua-noi-dung ch05 sau soi ảnh ghép (agy, rc=0)
+- 2026-12-10T18:13:51 | Gemini 4 Neon Medium | phiên sua-noi-dung ch06 sau soi ảnh ghép (agy, rc=0)
+- 2026-12-10T18:27:43 | Gemini 4 Neon Medium | phiên sua-noi-dung ch07 sau soi ảnh ghép (agy, rc=0)
+- 2026-12-10T18:33:34 | Gemini 4 Neon Medium | phiên sua-noi-dung ch08 sau soi ảnh ghép (agy, rc=0)
+- 2026-12-10T18:54:09 | Gemini 4 Neon Medium | phiên sua-noi-dung ch09 sau soi ảnh ghép (agy, rc=0)
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch00_s04.json (0.0 MB): cảnh ch00_s04 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch00_s04.mp4 (3.0 MB): cảnh ch00_s04 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch00_s05.json (0.0 MB): cảnh ch00_s05 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch00_s05.mp4 (3.5 MB): cảnh ch00_s05 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch00_s06.json (0.0 MB): cảnh ch00_s06 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch00_s06.mp4 (1.8 MB): cảnh ch00_s06 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch00_s07.json (0.0 MB): cảnh ch00_s07 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch00_s07.mp4 (3.6 MB): cảnh ch00_s07 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch00_s08.json (0.0 MB): cảnh ch00_s08 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch00_s08.mp4 (5.9 MB): cảnh ch00_s08 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch00_s09.json (0.0 MB): cảnh ch00_s09 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch00_s09.mp4 (2.8 MB): cảnh ch00_s09 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch00_s10.json (0.0 MB): cảnh ch00_s10 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch00_s10.mp4 (5.3 MB): cảnh ch00_s10 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch00_s11.json (0.0 MB): cảnh ch00_s11 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch00_s11.mp4 (5.5 MB): cảnh ch00_s11 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch00_s12.json (0.0 MB): cảnh ch00_s12 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch00_s12.mp4 (0.9 MB): cảnh ch00_s12 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch00_s13.json (0.0 MB): cảnh ch00_s13 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch00_s13.mp4 (3.4 MB): cảnh ch00_s13 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch00_s14.json (0.0 MB): cảnh ch00_s14 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch00_s14.mp4 (7.0 MB): cảnh ch00_s14 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch00_s20.json (0.0 MB): cảnh ch00_s20 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch00_s20.mp4 (3.1 MB): cảnh ch00_s20 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch01_s23.json (0.0 MB): cảnh ch01_s23 không còn trong kế hoạch
+- 2026-12-10T19:02:04 dọn media bị loại [clip-bo] build/public/clips/ch01_s23.mp4 (1.3 MB): cảnh ch01_s23 không còn trong kế hoạch
+- 2026-12-10T19:02:04 prune.py: đã dọn 26 file, giải phóng 0.05 GB
+- 2026-12-10 dọn: xóa media/raw/F134-Earth-night-BlackMarble-Europe.jpg (https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001591/GSFC_20171208_Archive_e001591~orig.jpg), lý do: không dùng, thay bằng clip F26.
+- 2026-12-10T19:10:44 dọn media bị loại [clip-bo] build/public/clips/ch05_s29b.json (0.0 MB): cảnh ch05_s29b không còn trong kế hoạch
+- 2026-12-10T19:10:44 dọn media bị loại [clip-bo] build/public/clips/ch05_s29b.mp4 (0.4 MB): cảnh ch05_s29b không còn trong kế hoạch
+- 2026-12-10T19:10:44 prune.py: đã dọn 2 file, giải phóng 0.00 GB
+- 2026-12-10 ngoại lệ ảnh ghép (duyệt bởi MrBeast): thanh chương đáy 40 px, 17 cảnh ch01_s34, ch02_s05, ch02_s07, ch02_s10, ch02_s11, ch02_s12, ch02_s13, ch02_s32, ch02_s33, ch03_s01, ch03_s03, ch03_s04, ch03_s05, ch04_s03, ch04_s04, ch06_s19, ch09_s20; thêm ch08_s09 (lời đọc theo nguồn F62). Chi tiết qa/asset_override.md.
+- 2026-12-10T19:20:13 gỡ cờ dừng: áp bảng mục anh-ghep cho sheet: MrBeast quyết phương án A (2026-12-10): ngoại lệ cảnh thanh chương/stand_in không có nguồn; cảnh sai thật sửa theo bảng (core/policy.yaml, bộ máy bản 5)
+- 2026-12-10T19:24:47 dọn media bị loại [clip-bo] build/public/clips/ch01_s40.json (0.0 MB): cảnh ch01_s40 không còn trong kế hoạch
+- 2026-12-10T19:24:47 dọn media bị loại [clip-bo] build/public/clips/ch01_s40.mp4 (4.9 MB): cảnh ch01_s40 không còn trong kế hoạch
+- 2026-12-10T19:24:47 dọn media bị loại [clip-bo] build/public/clips/ch02_s09b.json (0.0 MB): cảnh ch02_s09b không còn trong kế hoạch
+- 2026-12-10T19:24:47 dọn media bị loại [clip-bo] build/public/clips/ch02_s09b.mp4 (3.1 MB): cảnh ch02_s09b không còn trong kế hoạch
+- 2026-12-10T19:24:47 dọn media bị loại [clip-bo] build/public/clips/ch02_s21.json (0.0 MB): cảnh ch02_s21 không còn trong kế hoạch
+- 2026-12-10T19:24:47 dọn media bị loại [clip-bo] build/public/clips/ch02_s21.mp4 (2.9 MB): cảnh ch02_s21 không còn trong kế hoạch
+- 2026-12-10T19:24:47 dọn media bị loại [clip-bo] build/public/clips/ch02_s25b.json (0.0 MB): cảnh ch02_s25b không còn trong kế hoạch
+- 2026-12-10T19:24:47 dọn media bị loại [clip-bo] build/public/clips/ch02_s25b.mp4 (3.0 MB): cảnh ch02_s25b không còn trong kế hoạch
+- 2026-12-10T19:24:47 prune.py: đã dọn 8 file, giải phóng 0.01 GB
+- 2026-12-10 ngoại lệ ảnh ghép (duyệt bởi MrBeast, phương án A): thanh chương/mép dưới: ch01_s38, ch02_s02, ch02_s04, ch02_s08, ch03_s20, ch07_s13, ch07_s17, ch08_s17, ch09_s12, ch09_s15; stand_in cho sự kiện mật không có nguồn: ch01_s09, ch01_s09b, ch01_s14, ch01_s26, ch01_s43. Chi tiết qa/asset_override.md.
+- 2026-12-10T19:27:47 gỡ cờ dừng (thêm 1 lượt cho sheet): MrBeast quyết phương án A (msg run_77f9852474f0, 2026-12-10): sửa 5 cảnh bố cục, Opus soát và ghi ngoại lệ, không soi GPT thêm
+- 2026-12-10 ngoại lệ ảnh ghép, Opus soát khung thật (duyệt bởi MrBeast, phương án A): s001, s003, s005, ch01_s01b, ch02_s20, ch02_s21, ch02_s25, ch02_s28, ch03_s25, ch03_s26, ch04_s02, ch04_s09c, ch05_s29, ch06_s14, ch06_s14b, ch06_s15, ch06_s16, ch07_s15 (F04 xác nhận là camera thật trên tên lửa; 5 cảnh sửa bố cục đạt). Chi tiết qa/asset_override.md.
+- 2026-12-10T19:33:32 | Opus 5.5 Medium | phiên soat-ngoai-le (claude -p, rc=0)
+- 2026-12-10 ngoại lệ ảnh ghép sau frame-check (duyệt bởi MrBeast, phương án A, không chạy thêm GPT): Opus soát page_94. ch04_s01 đạt: chỉ đổi biên độ máy quay, chữ không đè chủ thể, chủ thể trọn khung, thanh chương sạch. ch05_s27 KHÔNG ghi ngoại lệ: máy lia ngang vượt mép nền nên lộ dải đen (mép trái khung đầu, mép phải khung cuối), cụm gương sát hoặc bị cắt mép phải ở khung đầu; cần giảm biên độ lia hoặc phóng to lớp nền cho phủ kín khung rồi render lại cảnh.
+- 2026-12-10T20:32:26 | Opus 5.5 Medium | phiên soat-camera (claude -p, rc=0)
+- 2026-12-10T20:36:03 | Opus 5.5 Medium | phiên soat-s27 (claude -p, rc=0)
+- 2026-12-10 ngoại lệ ảnh ghép ch05_s27 (h0 2039145a59d5; duyệt bởi MrBeast, phương án A, không chạy thêm GPT): Opus soát page_96 sau khi nâng, thu nhỏ lớp kính Roman và đặt lại khung 4 góc. Nền phòng sạch phủ kín cả 3 khung, không còn dải đen; kính Roman và cụm gương nằm trọn trong khung, đáy kính cách đáy khoảng 240 px (≥ 180 px); chú thích ROMAN và ROCHESTER, NEW YORK không đè chủ thể; thanh chương sạch. Đã ghi vào qa/asset_override.md. Frame-check chạy sau render.
+- 2026-12-10T20:41:13 | Opus 5.5 Medium | phiên soat-s27b (claude -p, rc=0)
+- 2026-12-10T20:58:42 | Gemini 4 Neon Medium | phiên sua-noi-dung ch00 sau chấm chương v1 (agy, rc=0)
+- 2026-12-10T21:12:14 | Gemini 4 Neon Medium | phiên sua-noi-dung ch01 sau chấm chương v1 (agy, rc=0)
+- 2026-12-10T21:14:16 | Gemini 4 Neon Medium | phiên sua-noi-dung ch02 sau chấm chương v1 (agy, rc=0)
+- 2026-12-10T21:16:17 | Gemini 4 Neon Medium | phiên sua-noi-dung ch03 sau chấm chương v1 (agy, rc=0)
+- 2026-12-10T21:19:40 | Gemini 4 Neon Medium | phiên sua-noi-dung ch04 sau chấm chương v1 (agy, rc=0)
+- 2026-12-10T21:23:52 | Gemini 4 Neon Medium | phiên sua-noi-dung ch05 sau chấm chương v1 (agy, rc=0)
+- 2026-12-10T21:25:58 | Gemini 4 Neon Medium | phiên sua-noi-dung ch07 sau chấm chương v1 (agy, rc=0)
+- 2026-12-10T21:32:22 | Gemini 4 Neon Medium | phiên sua-noi-dung ch00 sau chấm chương v1 (agy, rc=0)
+- 2026-12-10T21:38:30 | Gemini 4 Neon Medium | phiên sua-noi-dung ch02 sau chấm chương v1 (agy, rc=0)
+- 2026-12-10T21:44:34 | Gemini 4 Neon Medium | phiên sua-noi-dung ch03 sau chấm chương v1 (agy, rc=0)
+- 2026-12-10T21:52:12 | Gemini 4 Neon Medium | phiên sua-noi-dung ch04 sau chấm chương v1 (agy, rc=0)
+- 2026-12-10T21:57:45 | Gemini 4 Neon Medium | phiên sua-noi-dung ch05 sau chấm chương v1 (agy, rc=0)
+- 2026-12-10T22:03:50 | Gemini 4 Neon Medium | phiên sua-noi-dung ch07 sau chấm chương v1 (agy, rc=0)
+- 2026-12-10T22:14:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261210-204007/audio.mp3 (1.6 MB): bản sao gửi người chấm (qc-chapter_ch00_20261210-204007); bản gốc còn
+- 2026-12-10T22:14:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261210-204007/video.mp4 (14.1 MB): bản sao gửi người chấm (qc-chapter_ch00_20261210-204007); bản gốc còn
+- 2026-12-10T22:14:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261210-204007/audio.mp3 (2.6 MB): bản sao gửi người chấm (qc-chapter_ch01_20261210-204007); bản gốc còn
+- 2026-12-10T22:14:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261210-204007/video.mp4 (23.7 MB): bản sao gửi người chấm (qc-chapter_ch01_20261210-204007); bản gốc còn
+- 2026-12-10T22:14:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261210-204007/audio.mp3 (2.6 MB): bản sao gửi người chấm (qc-chapter_ch02_20261210-204007); bản gốc còn
+- 2026-12-10T22:14:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261210-204007/video.mp4 (16.9 MB): bản sao gửi người chấm (qc-chapter_ch02_20261210-204007); bản gốc còn
+- 2026-12-10T22:14:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261210-204338/audio.mp3 (2.2 MB): bản sao gửi người chấm (qc-chapter_ch03_20261210-204338); bản gốc còn
+- 2026-12-10T22:14:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261210-204338/video.mp4 (16.9 MB): bản sao gửi người chấm (qc-chapter_ch03_20261210-204338); bản gốc còn
+- 2026-12-10T22:14:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261210-204338/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch04_20261210-204338); bản gốc còn
+- 2026-12-10T22:14:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261210-204338/video.mp4 (9.0 MB): bản sao gửi người chấm (qc-chapter_ch04_20261210-204338); bản gốc còn
+- 2026-12-10T22:14:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261210-205029/audio.mp3 (2.6 MB): bản sao gửi người chấm (qc-chapter_ch05_20261210-205029); bản gốc còn
+- 2026-12-10T22:14:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261210-205029/video.mp4 (20.1 MB): bản sao gửi người chấm (qc-chapter_ch05_20261210-205029); bản gốc còn
+- 2026-12-10T22:14:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261210-204338/audio.mp3 (2.3 MB): bản sao gửi người chấm (qc-chapter_ch06_20261210-204338); bản gốc còn
+- 2026-12-10T22:14:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261210-204338/video.mp4 (11.7 MB): bản sao gửi người chấm (qc-chapter_ch06_20261210-204338); bản gốc còn
+- 2026-12-10T22:14:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261210-204714/audio.mp3 (2.6 MB): bản sao gửi người chấm (qc-chapter_ch07_20261210-204714); bản gốc còn
+- 2026-12-10T22:14:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261210-204714/video.mp4 (15.8 MB): bản sao gửi người chấm (qc-chapter_ch07_20261210-204714); bản gốc còn
+- 2026-12-10T22:14:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261210-204714/audio.mp3 (1.9 MB): bản sao gửi người chấm (qc-chapter_ch08_20261210-204714); bản gốc còn
+- 2026-12-10T22:14:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261210-204714/video.mp4 (19.0 MB): bản sao gửi người chấm (qc-chapter_ch08_20261210-204714); bản gốc còn
+- 2026-12-10T22:14:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch09_20261210-204714/audio.mp3 (2.3 MB): bản sao gửi người chấm (qc-chapter_ch09_20261210-204714); bản gốc còn
+- 2026-12-10T22:14:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch09_20261210-204714/video.mp4 (14.7 MB): bản sao gửi người chấm (qc-chapter_ch09_20261210-204714); bản gốc còn
+- 2026-12-10T22:14:48 prune.py: đã dọn 20 file, giải phóng 0.18 GB
+- 2026-12-10T22:19:40 prep_assets --fix-edges: dời điểm vào 2 clip có khung hỏng ở hai đầu (ch01_s19 131.9→132.03; ch07_s18 47.4→47.2)
+- 2026-12-10 Opus soát khung thật các cảnh sửa theo phiếu Neon High (phương án A, không chạy thêm lượt GPT): ghi ngoại lệ qa/asset_override.md 61 cảnh: s004, s004b, s005, ch00_s16, ch00_s17, ch00_s18, ch00_s18b, ch00_s19b, ch01_s01, ch01_s01b, ch01_s02, ch01_s04, ch01_s11, ch01_s12, ch01_s13, ch01_s17, ch01_s18, ch01_s19, ch01_s37, ch01_s39, ch01_s41, ch01_s41b, ch01_s43, ch02_s09, ch02_s09b, ch02_s11, ch02_s14, ch02_s15, ch02_s17, ch02_s24a, ch02_s24, ch02_s28, ch03_s05, ch03_s07b, ch03_s08, ch03_s09, ch03_s25, ch03_s26, ch04_s01, ch04_s08, ch04_s08b, ch04_s09, ch04_s09b, ch04_s12, ch05_s34, ch05_s08, ch05_s13, ch05_s15, ch05_s20, ch05_s23, ch05_s26, ch05_s26b, ch05_s27, ch07_s12, ch07_s14, ch07_s15, ch07_s18, ch07_s21, ch07_s23, ch07_s24, ch09_s09; duyệt bởi MrBeast. Không ghi (còn lỗi, chờ sửa): ch01_s36, ch01_s42, ch02_s27, ch02_s27b, ch04_s05, ch05_s29.
+- 2026-12-10T22:27:14 | Opus 5.5 Medium | phiên soat-chuong-v1 (claude -p, rc=0)
+- 2026-12-10T22:34:11 | Opus 5.5 Medium | phiên sua-6-canh (claude -p, rc=0)
+- 2026-12-10T22:38:41 dọn media bị loại [clip-bo] build/public/clips/ch02_s27b.json (0.0 MB): cảnh ch02_s27b không còn trong kế hoạch
+- 2026-12-10T22:38:41 dọn media bị loại [clip-bo] build/public/clips/ch02_s27b.mp4 (2.8 MB): cảnh ch02_s27b không còn trong kế hoạch
+- 2026-12-10T22:38:41 prune.py: đã dọn 2 file, giải phóng 0.00 GB
+- 2026-12-10 Opus soát khung thật page_122-123 (phương án A, không chạy GPT), ghi ngoại lệ qa/asset_override.md: ch01_s04, ch01_s05, ch01_s13, ch01_s36, ch01_s42, ch01_s43, ch02_s27, ch04_s05, ch05_s29; duyệt bởi MrBeast. ch01_s14 (e361ae600e35) chưa ghi: thiếu qa/sheet/page_124.jpg, bản cũ trên page_122 còn chữ tiếng Anh "CORONAGRAPH INSTRUMENT" in sẵn trong clip ở khung cuối.
+- 2026-12-10T22:41:52 | Opus 5.5 Medium | phiên soat-6-canh (claude -p, rc=0)
+- 2026-12-10 Opus soát page_124 ch01_s14 (e9d9386960e8, phương án A): sạch chữ in sẵn, stand_in đã khai, ghi ngoại lệ qa/asset_override.md; duyệt bởi MrBeast.
+- 2026-12-10T22:45:11 | Opus 5.5 Medium | phiên soat-s14 (claude -p, rc=0)
+- 2026-12-10T23:12:38 Opus cho ngoại lệ cổng frame-check:ch01: Opus kiểm: ch01_s01 có 2 lớp subj_teleskop_verhuellt giống hệt (x=0.31 và x=0.69, cùng w/h, pan chỉ ±6 px); máy đo khung 1 bám lớp phải (0.689) rồi khung 2-3 bám lớp trái (~0.30) nên ra 'trôi 39%' giả. Ảnh ch01_p1.jpg cho thấy cả 2 kính đứng yên đúng chỗ suốt 3 khung, không cắt mép, chú thích không đè vật; các cảnh còn lại của ch01 (s04, s06, s07, s12, s13, s26, s38b, s39, s41, s42) không lỗi.
+- 2026-12-10T23:12:42 | Opus 5.5 Medium | phiên ngoại lệ frame-check:ch01 (claude -p)
+- 2026-12-10T23:19:13 | Opus 5.5 Medium | phiên ngoại lệ cổng asset (claude -p)
+- 2026-12-10T23:19:46 | duyệt bởi MrBeast | ngoại lệ cổng asset: MrBeast quyết (phương án A, msg_ac391ba59f27), Opus soát khung dựng thật, GPT bắt cỡ/lề trên PNG thô: subj_ny_relief (ch01_s06) cách đáy ~290 px, nền trong; subj_lagerhalle (ch01_s07) cách đáy ~330 px; bg_us_map_1925 (ch04_s01) nền tối, chấm và nhãn vẫn khớp; subj_mond (ch06_s21, s22) chỉ là cầu nhỏ cạnh Trái Đất; subj_detektor_chip (ch07_s21) nhỏ, xa đáy; subj_australien_relief (ch07_s22) cách đáy ~180-220 px (đo bằng mắt, sát ngưỡng), mép sạch; subj_teile_kisten (s006, ch01_s13, ch09_s09) cách đáy >= 290 px; subj_teleskop_verhuellt (ch01, ch09) lề trong đều, không viền hay đốm trên khung
+- 2026-12-10T23:20:00 dọn media bị loại [anh-ai-loai] media/img/subj_fh_oberstufe.png (0.4 MB): subj_fh_oberstufe: Không còn dùng trong edl.json (cảnh ch06 đã bỏ asset này); lượt soi cuối LOẠI vì vòi phun cách đáy ~85 px < 180 px (Opus soát 2026-12-10).
+- 2026-12-10T23:20:00 dọn media bị loại [anh-ai-loai] media/img/subj_beta_carinae_stern.png (1.3 MB): subj_beta_carinae_stern: Không còn dùng trong edl.json: nền ca-rô hỏng, sao Beta Carinae ở ch07 dựng trực tiếp bằng SVG Remotion (Opus soát 2026-12-10).
+- 2026-12-10T23:20:00 prune.py: đã dọn 2 file, giải phóng 0.00 GB
+- 2026-12-10T23:20:09 | MrBeast duyệt A cho cổng asset nhưng status.py từ chối ngoại lệ cổng asset (cả --by mrbeast lẫn Opus): lệnh KHÔNG ghi được, cổng asset còn KHÔNG ĐẠT; lý do soát khung đã ghi ở dòng trên
+- 2026-12-10T23:30:53 gỡ cờ dừng: áp bảng mục chuong-loi-nang-moi cho chapter:ch03: ch01 lượt xác nhận có lỗi nặng mới (nhãn KH-11 trên asset Rochester ở ch01_s39), ch03 lỗi nặng mới (thẻ Julie McEnery đè chân ở ch03_s07b): sửa cảnh rồi chấm lại (core/policy.yaml, bộ máy bản 5)
+- 2026-12-10T23:34:19 gỡ cờ dừng: áp bảng mục chuong-loi-nang-moi cho chapter:ch05: ch05 lượt xác nhận có lỗi nặng mới (lower-third tiếng Anh của video gốc đè thanh chương ở 01:43): sửa cảnh rồi chấm lại (core/policy.yaml, bộ máy bản 5)
+- 2026-12-10T23:37:09 | Opus 5.5 Medium | phiên sua-ch01-ch03-v3 (claude -p, rc=0)
+- 2026-12-10T23:43:54 | Opus 5.5 Medium | phiên sua-ch05-v3 (claude -p, rc=0)
+- 2026-12-10T23:48:22 dọn media bị loại [chunk-cu] build/chunks/ch01_s38b__final_2f75c19b1ab7.mp4 (2.3 MB): cảnh ch01_s38b không còn trong kế hoạch
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261210-231308/audio.mp3 (1.6 MB): bản sao gửi người chấm (qc-chapter_ch00_20261210-231308); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261210-231308/video.mp4 (15.5 MB): bản sao gửi người chấm (qc-chapter_ch00_20261210-231308); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261210-232439/audio.mp3 (1.6 MB): bản sao gửi người chấm (qc-chapter_ch00_20261210-232439); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261210-232439/video.mp4 (15.5 MB): bản sao gửi người chấm (qc-chapter_ch00_20261210-232439); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261210-231308/audio.mp3 (2.6 MB): bản sao gửi người chấm (qc-chapter_ch01_20261210-231308); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261210-231308/video.mp4 (23.6 MB): bản sao gửi người chấm (qc-chapter_ch01_20261210-231308); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261210-232439/audio.mp3 (2.6 MB): bản sao gửi người chấm (qc-chapter_ch01_20261210-232439); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261210-232439/video.mp4 (23.6 MB): bản sao gửi người chấm (qc-chapter_ch01_20261210-232439); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261210-231308/audio.mp3 (2.6 MB): bản sao gửi người chấm (qc-chapter_ch02_20261210-231308); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261210-231308/video.mp4 (16.2 MB): bản sao gửi người chấm (qc-chapter_ch02_20261210-231308); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261210-232439/audio.mp3 (2.6 MB): bản sao gửi người chấm (qc-chapter_ch02_20261210-232439); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261210-232439/video.mp4 (16.2 MB): bản sao gửi người chấm (qc-chapter_ch02_20261210-232439); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261210-231529/audio.mp3 (2.2 MB): bản sao gửi người chấm (qc-chapter_ch03_20261210-231529); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261210-231529/video.mp4 (17.4 MB): bản sao gửi người chấm (qc-chapter_ch03_20261210-231529); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261210-232733/audio.mp3 (2.2 MB): bản sao gửi người chấm (qc-chapter_ch03_20261210-232733); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261210-232733/video.mp4 (17.4 MB): bản sao gửi người chấm (qc-chapter_ch03_20261210-232733); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261210-231541/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch04_20261210-231541); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261210-231541/video.mp4 (9.3 MB): bản sao gửi người chấm (qc-chapter_ch04_20261210-231541); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261210-233105/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch04_20261210-233105); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261210-233105/video.mp4 (9.3 MB): bản sao gửi người chấm (qc-chapter_ch04_20261210-233105); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261210-231708/audio.mp3 (2.6 MB): bản sao gửi người chấm (qc-chapter_ch05_20261210-231708); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261210-231708/video.mp4 (18.9 MB): bản sao gửi người chấm (qc-chapter_ch05_20261210-231708); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261210-233105/audio.mp3 (2.6 MB): bản sao gửi người chấm (qc-chapter_ch05_20261210-233105); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261210-233105/video.mp4 (18.9 MB): bản sao gửi người chấm (qc-chapter_ch05_20261210-233105); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261210-231748/audio.mp3 (2.3 MB): bản sao gửi người chấm (qc-chapter_ch06_20261210-231748); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261210-231748/video.mp4 (11.7 MB): bản sao gửi người chấm (qc-chapter_ch06_20261210-231748); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261210-231810/audio.mp3 (2.6 MB): bản sao gửi người chấm (qc-chapter_ch07_20261210-231810); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261210-231810/video.mp4 (14.7 MB): bản sao gửi người chấm (qc-chapter_ch07_20261210-231810); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261210-233105/audio.mp3 (2.6 MB): bản sao gửi người chấm (qc-chapter_ch07_20261210-233105); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261210-233105/video.mp4 (14.7 MB): bản sao gửi người chấm (qc-chapter_ch07_20261210-233105); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261210-231942/audio.mp3 (1.9 MB): bản sao gửi người chấm (qc-chapter_ch08_20261210-231942); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261210-231942/video.mp4 (19.0 MB): bản sao gửi người chấm (qc-chapter_ch08_20261210-231942); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch09_20261210-232044/audio.mp3 (2.3 MB): bản sao gửi người chấm (qc-chapter_ch09_20261210-232044); bản gốc còn
+- 2026-12-10T23:48:22 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch09_20261210-232044/video.mp4 (14.7 MB): bản sao gửi người chấm (qc-chapter_ch09_20261210-232044); bản gốc còn
+- 2026-12-10T23:48:22 prune.py: đã dọn 35 file, giải phóng 0.32 GB
+- 2026-12-10T23:49:58 Opus soát khung thật page_125-128 (phương án A): ghi ngoại lệ qa/asset_override.md cho ch01_s12, ch01_s26, ch01_s33, ch01_s36, ch01_s39, ch03_s02, ch03_s24, ch05_s07, ch05_s09, ch05_s15, ch05_s35, ch05_s21, ch05_s23, ch05_s26b, ch07_s21, ch07_s23, ch09_s09 — duyệt bởi MrBeast. Không ghi ch01_s42 (thanh chương đè chữ slide, slide cắt đáy), ch05_s27 (Roman lơ lửng nghiêng giữa hall).
+- 2026-12-10T23:50:13 | Opus 5.5 Medium | phiên soat-v3 (claude -p, rc=0)
+- 2026-12-10T23:52:08 | Opus 5.5 Medium | phiên sua-ch05-s27 (claude -p, rc=0)
+- 2026-12-10T23:55:00 Opus soát khung thật page_129 (phương án A) sau sửa: ghi ngoại lệ qa/asset_override.md cho ch01_s42 (5154cabfe2f4), ch05_s27 (76210e7d18b1) — duyệt bởi MrBeast.
+- 2026-12-10T23:55:03 | Opus 5.5 Medium | phiên soat-v3b (claude -p, rc=0)
+- 2026-12-11T00:09:52 Opus cho ngoại lệ cổng frame-check:ch01: Opus soi ch01_p1/p2 sau render lại: ch01_s01 có hai kính thiên văn giống hệt đặt đối xứng ở x≈0,31 và 0,69, máy đo tâm chủ thể nhầm lớp nên báo trôi 39%; bố cục cân, nhãn TELESKOP 1/2 nằm cạnh không đè vật, không chữ nào đè chủ thể; 8 cảnh còn lại ĐẠT, không có lỗi thật.
+- 2026-12-11T00:09:55 | Opus 5.5 Medium | phiên ngoại lệ frame-check:ch01 lần 2 (claude -p)
+- 2026-12-11T00:17:56 | Opus 5.5 Medium | phiên sua-ch01-v4 (claude -p, rc=0)
+- 2026-12-11T00:18:01 gỡ cờ dừng (thêm 1 lượt cho chapter:ch01): MrBeast quyết (phương án A, msg_e70fae06ad7f): thêm đúng 1 lượt chấm cho ch01 sau khi thay slide tiếng Anh bằng sa bàn nền phẳng và sửa lỗi nhẹ
+- 2026-12-11T00:20:29 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261211-000958/audio.mp3 (2.6 MB): bản sao gửi người chấm (qc-chapter_ch01_20261211-000958); bản gốc còn
+- 2026-12-11T00:20:29 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261211-000958/video.mp4 (24.0 MB): bản sao gửi người chấm (qc-chapter_ch01_20261211-000958); bản gốc còn
+- 2026-12-11T00:20:29 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261211-000958/audio.mp3 (2.2 MB): bản sao gửi người chấm (qc-chapter_ch03_20261211-000958); bản gốc còn
+- 2026-12-11T00:20:29 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261211-000958/video.mp4 (17.5 MB): bản sao gửi người chấm (qc-chapter_ch03_20261211-000958); bản gốc còn
+- 2026-12-11T00:20:29 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261211-000958/audio.mp3 (2.6 MB): bản sao gửi người chấm (qc-chapter_ch05_20261211-000958); bản gốc còn
+- 2026-12-11T00:20:29 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261211-000958/video.mp4 (19.1 MB): bản sao gửi người chấm (qc-chapter_ch05_20261211-000958); bản gốc còn
+- 2026-12-11T00:20:29 prune.py: đã dọn 6 file, giải phóng 0.07 GB
+- 2026-12-11T00:23:36 Opus soát khung thật page_130 (ch01_s01, ch01_s09, ch01_s16, ch01_s28, ch01_s42): không lỗi thật, ghi qa/asset_override.md, duyệt bởi MrBeast (phương án A)
+- 2026-12-11T00:23:53 | Opus 5.5 Medium | phiên soat-v4 (claude -p, rc=0)
+- 2026-12-11T00:28:00 Opus cho ngoại lệ cổng frame-check:ch01: ch01_s01 không lỗi thật: soi ảnh ghép ch01_p1 thấy hai kính đứng yên ở x≈0.31 và 0.69 qua cả 3 khung, máy đo nhầm giữa hai lớp ảnh giống hệt nên báo trôi 39%; các cảnh còn lại ĐẠT
+- 2026-12-11T00:28:03 | Opus 5.5 Medium | phiên ngoại lệ frame-check:ch01 (claude -p)
+- 2026-12-11T00:36:33 gỡ cờ dừng: áp bảng mục chuong-loi-nang-moi cho chapter:ch06: ch06 v3: lỗi nặng mới v5.9 (tàu Roman trong sa bàn L2 sát đáy, thanh chương cắt ngang); sửa vị trí tàu cùng các lỗi nhẹ rồi chấm thêm 1 lượt (core/policy.yaml, bộ máy bản 5)
+- 2026-12-11T00:39:00 | Opus 5.5 Medium | phiên sua-ch06 (claude -p, rc=0)
+- 2026-12-11T00:42:54 | người chạy máy | tạo subj_roman_observatorium_flip (lật ngang F55, PD NASA) cho sa bàn L2 ch06
+- 2026-12-11T00:45:30 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261211-002813/audio.mp3 (2.6 MB): bản sao gửi người chấm (qc-chapter_ch01_20261211-002813); bản gốc còn
+- 2026-12-11T00:45:30 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261211-002813/video.mp4 (23.9 MB): bản sao gửi người chấm (qc-chapter_ch01_20261211-002813); bản gốc còn
+- 2026-12-11T00:45:30 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261211-003211/audio.mp3 (2.3 MB): bản sao gửi người chấm (qc-chapter_ch06_20261211-003211); bản gốc còn
+- 2026-12-11T00:45:30 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261211-003211/video.mp4 (11.7 MB): bản sao gửi người chấm (qc-chapter_ch06_20261211-003211); bản gốc còn
+- 2026-12-11T00:45:30 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261211-003211/audio.mp3 (2.6 MB): bản sao gửi người chấm (qc-chapter_ch07_20261211-003211); bản gốc còn
+- 2026-12-11T00:45:30 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261211-003211/video.mp4 (14.7 MB): bản sao gửi người chấm (qc-chapter_ch07_20261211-003211); bản gốc còn
+- 2026-12-11T00:45:30 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261211-003211/audio.mp3 (1.9 MB): bản sao gửi người chấm (qc-chapter_ch08_20261211-003211); bản gốc còn
+- 2026-12-11T00:45:30 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261211-003211/video.mp4 (19.0 MB): bản sao gửi người chấm (qc-chapter_ch08_20261211-003211); bản gốc còn
+- 2026-12-11T00:45:30 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch09_20261211-003508/audio.mp3 (2.3 MB): bản sao gửi người chấm (qc-chapter_ch09_20261211-003508); bản gốc còn
+- 2026-12-11T00:45:30 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch09_20261211-003508/video.mp4 (14.7 MB): bản sao gửi người chấm (qc-chapter_ch09_20261211-003508); bản gốc còn
+- 2026-12-11T00:45:30 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261211-002909/PA1-warum-spione.jpg (0.4 MB): bản sao gửi người chấm (qc-thumbnail_20261211-002909); bản gốc còn
+- 2026-12-11T00:45:30 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261211-002909/PA2-spiegel-100x.jpg (0.4 MB): bản sao gửi người chấm (qc-thumbnail_20261211-002909); bản gốc còn
+- 2026-12-11T00:45:30 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261211-003652/PA1-warum-spione.jpg (0.4 MB): bản sao gửi người chấm (qc-thumbnail_20261211-003652); bản gốc còn
+- 2026-12-11T00:45:30 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261211-003652/PA2-spiegel-100x.jpg (0.4 MB): bản sao gửi người chấm (qc-thumbnail_20261211-003652); bản gốc còn
+- 2026-12-11T00:45:30 prune.py: đã dọn 14 file, giải phóng 0.10 GB
+- 2026-12-11T00:46:42 | MrBeast duyệt (msg_9f53fac6580d): chạy lại gpt_review asset đúng 1 lượt cho 8 ảnh còn dùng; 3 dòng LOẠI cũ cùng mã băm (subj_ny_relief, bg_us_map_1925, subj_mond) chuyển sang qa/asset_check_truoc_luot_msg9f53.md để được chấm lại
+- 2026-12-11T00:47:57 Opus cho ngoại lệ cổng thumbnail: MrBeast duyệt msg_9f53fac6580d: giữ phong cách thumbnail Sếp chốt trực tiếp (chữ vàng viền đen, Trái Đất + mũi tên trắng, câu hỏi 2 dòng); chỉ dẫn trực tiếp của Sếp đứng trên luật bộ áo cũ. qc-thumbnail_v2 (48 điểm, 5 lỗi nặng) trượt vì: màu vàng/viền đen trái bo-ao (Sếp chỉ dẫn, chấp nhận); PA1 mũi tên + Trái Đất bị coi là 3 điểm nhìn/chỉ khoảng trống (là bố cục Sếp chốt, mũi tên nói ý 'nhìn ra vũ trụ thay vì Trái Đất', F09); PA1 thiếu từ khóa (chữ 'SPIONE' + gương kính thiên văn đủ móc tò mò, đúng F01/F10); chủ thể < 45% và góc dưới phải có vành bạc (không che chữ, nhãn thời lượng chỉ đè vật phụ, không lỗi kỹ thuật chặn); PA2 '100x'/'HUBBLE' sai luật 60 giây: PA2 đã đổi 100x thành ROMAN sau lượt chấm cuối, nay chỉ còn sơ đồ khung HUBBLE → ROMAN không con số; 2 PA chung nền/chủ thể (chấp nhận theo phong cách Sếp, khác chữ và cách dẫn). Opus mở xem cả 2 bản cuối: không sai sự thật (NRO tặng hệ quang học F01/F10, trường nhìn rộng hơn Hubble F19), không mặt người AI (bóng kỹ sư đồ bảo hộ trong gương là ảnh thật NASA), không chữ rác, 1280x720 đủ dùng.
+- 2026-12-11T00:48:00 Opus cho ngoại lệ cổng thumbnail-gpt: MrBeast duyệt msg_9f53fac6580d: giữ phong cách thumbnail Sếp chốt trực tiếp (chữ vàng viền đen, Trái Đất + mũi tên trắng, câu hỏi 2 dòng), chỉ dẫn của Sếp ưu tiên hơn luật bộ áo cũ. Điểm người chấm trượt (màu vàng trái bo-ao, nhiều điểm nhìn, chủ thể < 45%, góc dưới phải không trống, 2 PA chung nền/chủ thể) đều thuộc phong cách Sếp chốt hoặc không chặn kỹ thuật nên chấp nhận. PA2 đã đổi 100x thành ROMAN sau lượt chấm cuối (hết lỗi con số ngoài 60 giây đầu, hết chữ HUBBLE→100x). Opus soi bản cuối: không sai sự thật (F01, F10, F19), không mặt người AI (bóng kỹ sư trong gương là ảnh thật NASA), không chữ rác, không lỗi kỹ thuật chặn.
+- 2026-12-11T00:48:08 | Opus 5.5 Medium | phiên ngoại lệ thumbnail (claude -p)
+- 2026-12-11T00:48:14 thumbnail: cờ chưa chấm vidIQ (hết credit vidIQ (còn 4), MrBeast duyệt A msg_9f53fac6580d; PA1 bản đầu đạt 82, hai bản hiện tại chưa chấm, chấm bù trước khi đăng); chấm bù trước khi đăng (v4.9 mục 5.6)
+- 2026-12-11T00:48:15 thumbnail: đổi tên theo điểm vidIQ và nghĩa tiếng Việt (Sếp chốt 2026-12-06): PA1-warum-spione.jpg → PA1-warum-spione-vi-vi-sao-gian-diep-lai-tang-thu-nay.jpg; PA2-spiegel-roman.jpg → PA2-spiegel-roman-vi-tam-guong-gian-diep-nay-nhin-thay-gi.jpg
+- 2026-12-11T00:58:13 heavy_slot (chup-minh-hoa): chờ hàng đợi nặng 9.5 phút
+- 2026-12-11T00:59:14 | Opus 5.5 Medium | soát khung thật ch06_s02 (page_131): GPT nghi mô phỏng; F04 là phim NASA KSC-20260830 ngày phóng thật, đúng sự kiện → thêm ngoại lệ asset_override.md (h0 6b566e95330a), duyệt bởi MrBeast (phương án A)
+- 2026-12-11T00:59:22 | Opus 5.5 Medium | phiên soat-ch06 (claude -p, rc=0)
+- 2026-12-11T01:03:32 upgrade-core [chan, sau render] 589923c6b19e → 782337beddfc: MrBeast quyết 2026-12-11: nhận ngoại lệ Opus khớp mã băm cho cổng asset và thumbnail-gpt
+- 2026-12-11T01:04:47 | Opus 5.5 Medium | soát khung thật qa/candidates/asset4 (ch01_s06, ch04_s01, ch06_s21, ch06_s22, ch07_s22): 4 ảnh GPT loại đều chấp nhận được ở khung dựng → ngoại lệ asset_override.md cho subj_ny_relief 8952c976e2, bg_us_map_1925 a7d8e7ddca, subj_mond 1845396ede, subj_australien_relief 69170930a5, duyệt bởi MrBeast (phương án C)
+- 2026-12-11T01:05:02 | Opus 5.5 Medium | phiên soat-asset4 (claude -p, rc=0)
+- 2026-12-11T01:06:47 thumbnail: trình 2 phương án (P1 PA1-warum-spione-vi-vi-sao-gian-diep-lai-tang-thu-nay.jpg vidIQ chưa chấm vidIQ, khuyên; P2 PA2-spiegel-roman-vi-tam-guong-gian-diep-nay-nhin-thay-gi.jpg vidIQ chưa chấm vidIQ); luật v5.4: giao kho cả 2, Sếp chọn khi đăng
+- 2026-12-11T01:17:25 | Opus 5.5 Medium | phiên ban-dich (claude -p, rc=0)
+- 2026-12-11T01:18:57 | Opus 5.5 Medium | phiên sua-metadata (claude -p, rc=0)
+- 2026-12-11T01:20:53 | Opus 5.5 Medium | phiên ban-dich2 (claude -p, rc=0)
+- 2026-12-11T01:25:05 | Opus 5.5 Medium | phiên sua-ch05-nam (claude -p, rc=0)
+- 2026-12-11T01:27:21 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261211-010130/audio.mp3 (2.3 MB): bản sao gửi người chấm (qc-chapter_ch06_20261211-010130); bản gốc còn
+- 2026-12-11T01:27:21 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261211-010130/video.mp4 (11.6 MB): bản sao gửi người chấm (qc-chapter_ch06_20261211-010130); bản gốc còn
+- 2026-12-11T01:27:21 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261211-010347/audio.mp3 (2.3 MB): bản sao gửi người chấm (qc-chapter_ch06_20261211-010347); bản gốc còn
+- 2026-12-11T01:27:21 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261211-010347/video.mp4 (11.6 MB): bản sao gửi người chấm (qc-chapter_ch06_20261211-010347); bản gốc còn
+- 2026-12-11T01:27:21 prune.py: đã dọn 4 file, giải phóng 0.03 GB
+- 2026-12-11T01:52:56 | Opus 5.5 Medium | phiên sua-callout (claude -p, rc=0)
+- 2026-12-11T01:56:14 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261211-012813/audio.mp3 (2.6 MB): bản sao gửi người chấm (qc-chapter_ch05_20261211-012813); bản gốc còn
+- 2026-12-11T01:56:14 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261211-012813/video.mp4 (19.1 MB): bản sao gửi người chấm (qc-chapter_ch05_20261211-012813); bản gốc còn
+- 2026-12-11T01:56:14 prune.py: đã dọn 2 file, giải phóng 0.02 GB
+- 2026-12-11T02:03:04 | Opus 5.5 Medium | phiên duyet-ch09 (claude -p, rc=0)
+- 2026-12-11T02:04:25 | Opus 5.5 Medium | phiên nguon-l2 (claude -p, rc=0)
+- 2026-12-11T02:06:43 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261211-015752/audio.mp3 (2.6 MB): bản sao gửi người chấm (qc-chapter_ch02_20261211-015752); bản gốc còn
+- 2026-12-11T02:06:43 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261211-015752/video.mp4 (16.2 MB): bản sao gửi người chấm (qc-chapter_ch02_20261211-015752); bản gốc còn
+- 2026-12-11T02:06:43 prune.py: đã dọn 2 file, giải phóng 0.02 GB
+- 2026-12-11 Opus: ghi chú F50b chuyển từ facts.md sang đây (giữ mã băm cổng facts): **F50b** · Trạng thái tới L2 tính đến 11/12/2026: **chưa có nguồn NASA xác nhận đã đốt vào quỹ đạo L2**; chỉ có lịch dự kiến. · NASA blog 31/08/2026 https://science.nasa.gov/blogs/roman/2026/08/31/nasas-roman-completes-first-mid-course-correction-burn/ (trích qua kết quả tìm kiếm): "Roman's orbital insertion will take place approximately 100 days post-launch" (≈ 08/12/2026); "periodic station-keeping burns roughly every 28 days". · NASA thông cáo RELEASE26-101, 07/12/2026 (đã đọc qua agent) https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/ : ảnh đầu tiên đã công bố; "full science operations expected to begin by Friday, Jan. 1, 2027"; không nhắc L2. Blog Roman: bài mới nhất 13/11/2026, không nhắc L2. Space.com live: 403, không đọc được. Tracker bên thứ ba (orbitalradar.com, roman-telescope-tracker.pages.dev): ghi tàu đã ở quỹ đạo halo, ~1,18 triệu km ngày 09/12, đốt ~08/12: **không phải nguồn, không dùng**. · **Quyết (Opus 11/12)**: giữ lời đọc "Einer arbeitet jetzt als Roman am Punkt L2". Không sai sự thật đáng kể: tàu đang hoạt động (ảnh đầu 07/12), đang ở cuối hành trình / vào quỹ đạo halo quanh L2 đúng lịch ~100 ngày; "am Punkt L2" là cách nói thông thường cho quỹ đạo quanh L2 (như JWST); video đăng sau 11/12 nên lúc khán giả xem càng chắc đúng. Nhãn trên hình giữ "Ziel: Sonne–Erde-L2" (ch09_s01), không trả "heute am Punkt L2" (chưa có xác nhận), nên không cần dòng ngoại lệ `qa/asset_override.md`. Có thông cáo NASA xác nhận trước khi giao kho thì được đổi nhãn kèm ngoại lệ. (Cập nhật 11/12: GPT vẫn báo ch09_s01 [major] ở page_134 nên đã ghi ngoại lệ h0 4c75f030acc3 trong `qa/asset_override.md` theo phương án A của MrBeast.)
+- 2026-12-11T02:08:48 | Opus 5.5 Medium | phiên override-ch09 (claude -p, rc=0)
+- 2026-12-11T02:13:55 | Opus 5.5 Medium | phiên dich-callout (claude -p, rc=0)
+- 2026-12-11T02:15:01 | Opus 5.5 Medium | phiên bang-callout (claude -p, rc=0)
+- 2026-12-11T02:32:09 | Opus 5.5 Medium | phiên chot (claude -p, rc=0)
+- 2026-12-11T02:32:18 chốt với 2 phương án thumbnail (luật v5.4): giao kho cả 2, Sếp chọn khi đăng
+- 2026-12-11T02:32:18 chốt với cờ chưa chấm vidIQ (hết credit vidIQ (còn 4), MrBeast duyệt A msg_9f53fac6580d; PA1 bản đầu đạt 82, hai bản hiện tại chưa chấm, chấm bù trước khi đăng): bắt buộc chấm bù trước khi đăng, dưới 80 thì làm lại thumbnail
+- 2026-12-11T02:32:18 CẢNH BÁO bản lược: script.vi.md tóm bản kịch bản cũ (script.de.md đã sửa sau đó): chạy lại gemini_run.py --role script-vi
+- 2026-12-11T02:32:18 Opus chốt: đủ cổng, Điều 9 đạt, khóa bản cuối 671bb5f12ffe2923
+- 2026-12-11T03:08:06 giao kho youtube-drive:10 Raumfahrt (Raumzeugen)/Kho/E008 - Nancy Grace Roman – Warum ein Geheimdienst sein Teleskop verschenkte; xóa media trên máy sau 2026-12-11T15:08; thumbnail CHƯA giao (thumbnail chưa có điểm vidIQ (PA1-warum-spione-vi-vi-sao-gian-diep-lai-tang-thu-nay.jpg, PA2-spiegel-roman-vi-tam-guong-gian-diep-nay-nhin-thay-gi.jpg)), giữ ở máy

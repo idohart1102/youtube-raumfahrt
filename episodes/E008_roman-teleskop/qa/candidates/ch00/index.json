@@ -1,0 +1,920 @@
+{
+ "chapter": "ch00",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch00_1.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_1.s1",
+   "at": "ch00_1",
+   "seg": "ch00_1",
+   "text": "Montag, 7. Dezember 2026, San Francisco.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@2101.4",
+     "src": "F01",
+     "start": 2101.4,
+     "end": 2107.34,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@2161.2",
+     "src": "F01",
+     "start": 2161.2,
+     "end": 2169.12,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F103",
+     "src": "F103",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_01.jpg",
+   "id": "ch00_1.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_1.s2",
+   "at": "ch00_1:Auf",
+   "seg": "ch00_1",
+   "text": "Auf einer großen Leinwand erscheint das Zentrum der Milchstraße. Ein einziges Bild.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@2101.4",
+     "src": "F01",
+     "start": 2101.4,
+     "end": 2107.34,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@2161.2",
+     "src": "F01",
+     "start": 2161.2,
+     "end": 2169.12,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F103",
+     "src": "F103",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_01.jpg",
+   "id": "ch00_1.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_1.s3",
+   "at": "ch00_1:Mehr",
+   "seg": "ch00_1",
+   "text": "Mehr als zehn Milliarden Pixel. Rund 300 Millionen Sterne.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@2101.4",
+     "src": "F01",
+     "start": 2101.4,
+     "end": 2107.34,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@2161.2",
+     "src": "F01",
+     "start": 2161.2,
+     "end": 2169.12,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F103",
+     "src": "F103",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_01.jpg",
+   "id": "ch00_1.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_1.s4",
+   "at": "ch00_1:Es",
+   "seg": "ch00_1",
+   "text": "Es ist eines der ersten Bilder des Nancy-Grace-Roman-Weltraumteleskops.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@2101.4",
+     "src": "F01",
+     "start": 2101.4,
+     "end": 2107.34,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@2161.2",
+     "src": "F01",
+     "start": 2161.2,
+     "end": 2169.12,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F103",
+     "src": "F103",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch00_2.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch00_2.s1",
+   "at": "ch00_2",
+   "seg": "ch00_2",
+   "text": "Der Spiegel, der dieses Licht gesammelt hat, war nie für Sterne gedacht.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@69.9",
+     "src": "F24",
+     "start": 69.9,
+     "end": 75.5,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F80",
+     "src": "F80",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch00_2.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch00_2.s2",
+   "at": "ch00_2:Er",
+   "seg": "ch00_2",
+   "text": "Er stammt aus dem Besitz des National Reconnaissance Office, kurz NRO.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@69.9",
+     "src": "F24",
+     "start": 69.9,
+     "end": 75.5,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F80",
+     "src": "F80",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch00_2.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch00_2.s3",
+   "at": "ch00_2:Das",
+   "seg": "ch00_2",
+   "text": "Das ist der Geheimdienst, der die Spionagesatelliten der USA betreibt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@69.9",
+     "src": "F24",
+     "start": 69.9,
+     "end": 75.5,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F80",
+     "src": "F80",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch00_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_3.s1",
+   "at": "ch00_3",
+   "seg": "ch00_3",
+   "text": "Hergegeben hat die NRO aber kein fertiges Teleskop. Sondern zwei Teleskopkörper mit je einem Hauptspiegel von 2,4 Metern.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@185.7",
+     "src": "F24",
+     "start": 185.7,
+     "end": 188.5,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F25@91.2",
+     "src": "F25",
+     "start": 91.2,
+     "end": 93.2,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F25@93.2",
+     "src": "F25",
+     "start": 93.2,
+     "end": 95.07,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch00_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_3.s2",
+   "at": "ch00_3:Dazu",
+   "seg": "ch00_3",
+   "text": "Dazu einen dritten Hauptspiegel und Teile für ein drittes Gerät.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@185.7",
+     "src": "F24",
+     "start": 185.7,
+     "end": 188.5,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F25@91.2",
+     "src": "F25",
+     "start": 91.2,
+     "end": 93.2,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F25@93.2",
+     "src": "F25",
+     "start": 93.2,
+     "end": 95.07,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch00_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_3.s3",
+   "at": "ch00_3:Eingelagert",
+   "seg": "ch00_3",
+   "text": "Eingelagert in einem Reinraum, ohne Aufgabe. Es fehlen Detektoren, Elektronik und Sternsensoren.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@185.7",
+     "src": "F24",
+     "start": 185.7,
+     "end": 188.5,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F25@91.2",
+     "src": "F25",
+     "start": 91.2,
+     "end": 93.2,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F25@93.2",
+     "src": "F25",
+     "start": 93.2,
+     "end": 95.07,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch00_3.s4",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_3.s4",
+   "at": "ch00_3:Den",
+   "seg": "ch00_3",
+   "text": "Den Rest muss die NASA selbst bauen. Ein Teil davon kommt am Ende sogar aus Heidelberg.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F23@67.2",
+     "src": "F23",
+     "start": 67.2,
+     "end": 74.58,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F24@185.7",
+     "src": "F24",
+     "start": 185.7,
+     "end": 188.5,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F25@93.2",
+     "src": "F25",
+     "start": 93.2,
+     "end": 95.07,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch00_3.s4",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_3.s5",
+   "at": "ch00_3:Doch",
+   "seg": "ch00_3",
+   "text": "Doch warum verschenkt ein Geheimdienst so etwas überhaupt?",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F23@67.2",
+     "src": "F23",
+     "start": 67.2,
+     "end": 74.58,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F24@185.7",
+     "src": "F24",
+     "start": 185.7,
+     "end": 188.5,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F25@93.2",
+     "src": "F25",
+     "start": 93.2,
+     "end": 95.07,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch00_4.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch00_4.s1",
+   "at": "ch00_4",
+   "seg": "ch00_4",
+   "text": "Auf der Bühne in San Francisco erzählt NASA-Chef Jared Isaacman, wie alles angefangen hat.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@100.0",
+     "src": "F01",
+     "start": 100.5,
+     "end": 106.5,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch00_5.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_5.s1",
+   "at": "ch00_5",
+   "seg": "ch00_5",
+   "text": "Eine Chance, sagt er. Und was verlangt die NRO dafür?",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@143.3",
+     "src": "F24",
+     "start": 143.3,
+     "end": 146.17,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F25@44.6",
+     "src": "F25",
+     "start": 44.6,
+     "end": 47.2,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F25@47.2",
+     "src": "F25",
+     "start": 47.2,
+     "end": 49.2,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch00_5.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_5.s2",
+   "at": "ch00_5:Um",
+   "seg": "ch00_5",
+   "text": "Um das zu verstehen, müssen wir fünfzehn Jahre zurück. Zu einem Angebot, mit dem alles beginnt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@143.3",
+     "src": "F24",
+     "start": 143.3,
+     "end": 146.17,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F25@44.6",
+     "src": "F25",
+     "start": 44.6,
+     "end": 47.2,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F25@47.2",
+     "src": "F25",
+     "start": 47.2,
+     "end": 49.2,
+     "still": null
+    }
+   ]
+  }
+ ],
+ "tokens": 8830,
+ "frames": {
+  "file": 36,
+  "cache": 5
+ },
+ "more": [
+  {
+   "page": "more_ch00_2.s2_1_01.jpg",
+   "id": "ch00_2.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_2.s2",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F24@95.4",
+     "src": "F24",
+     "start": 95.4,
+     "end": 98.27
+    },
+    {
+     "tag": "D",
+     "sid": "F24@67.6",
+     "src": "F24",
+     "start": 67.57,
+     "end": 69.87
+    },
+    {
+     "tag": "E",
+     "sid": "F24@59.9",
+     "src": "F24",
+     "start": 59.92,
+     "end": 64.27
+    }
+   ]
+  },
+  {
+   "page": "more_ch00_3.s1_1_01.jpg",
+   "id": "ch00_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_3.s1",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F25@83.2",
+     "src": "F25",
+     "start": 83.2,
+     "end": 85.23
+    },
+    {
+     "tag": "E",
+     "sid": "F25@52.6",
+     "src": "F25",
+     "start": 52.57,
+     "end": 55.27
+    },
+    {
+     "tag": "F",
+     "sid": "F25@61.2",
+     "src": "F25",
+     "start": 61.17,
+     "end": 63.2
+    }
+   ]
+  },
+  {
+   "page": "more_ch00_3.s3_1_01.jpg",
+   "id": "ch00_3.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_3.s3",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F24@95.4",
+     "src": "F24",
+     "start": 95.4,
+     "end": 98.27
+    },
+    {
+     "tag": "E",
+     "sid": "F24@67.6",
+     "src": "F24",
+     "start": 67.57,
+     "end": 69.87
+    },
+    {
+     "tag": "F",
+     "sid": "F24@59.9",
+     "src": "F24",
+     "start": 59.92,
+     "end": 64.27
+    }
+   ]
+  },
+  {
+   "page": "more_ch00_3.s4_1_01.jpg",
+   "id": "ch00_3.s4",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_3.s4",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F23@48.9",
+     "src": "F23",
+     "start": 48.87,
+     "end": 53.2
+    },
+    {
+     "tag": "E",
+     "sid": "F23@28.6",
+     "src": "F23",
+     "start": 28.57,
+     "end": 31.43
+    },
+    {
+     "tag": "F",
+     "sid": "F23@53.2",
+     "src": "F23",
+     "start": 53.2,
+     "end": 57.53
+    }
+   ]
+  },
+  {
+   "page": "more_ch00_4.s1_1_01.jpg",
+   "id": "ch00_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_4.s1",
+   "cands": [
+    {
+     "tag": "B",
+     "sid": "F01@534.8",
+     "src": "F01",
+     "start": 534.76,
+     "end": 542.36
+    },
+    {
+     "tag": "C",
+     "sid": "F01@666.2",
+     "src": "F01",
+     "start": 666.19,
+     "end": 674.17
+    },
+    {
+     "tag": "D",
+     "sid": "F01@1885.3",
+     "src": "F01",
+     "start": 1885.27,
+     "end": 1893.12
+    }
+   ]
+  },
+  {
+   "page": "more_ch00_5.s2_1_01.jpg",
+   "id": "ch00_5.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_5.s2",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F25@83.2",
+     "src": "F25",
+     "start": 83.2,
+     "end": 85.23
+    },
+    {
+     "tag": "E",
+     "sid": "F25@52.6",
+     "src": "F25",
+     "start": 52.57,
+     "end": 55.27
+    },
+    {
+     "tag": "F",
+     "sid": "F25@61.2",
+     "src": "F25",
+     "start": 61.17,
+     "end": 63.2
+    }
+   ]
+  },
+  {
+   "page": "more_ch00_4.s1_2_01.jpg",
+   "id": "ch00_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_4.s1",
+   "cands": [
+    {
+     "tag": "E",
+     "sid": "F01a@7.7",
+     "src": "F01a",
+     "start": 7.67,
+     "end": 15.33
+    },
+    {
+     "tag": "F",
+     "sid": "F01a@0.0",
+     "src": "F01a",
+     "start": 0.0,
+     "end": 7.67
+    },
+    {
+     "tag": "G",
+     "sid": "F01a@15.3",
+     "src": "F01a",
+     "start": 15.33,
+     "end": 23.0
+    }
+   ]
+  },
+  {
+   "page": "more_ch00_3.s2_1_01.jpg",
+   "id": "ch00_3.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_3.s2",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F23@48.9",
+     "src": "F23",
+     "start": 48.87,
+     "end": 53.2
+    },
+    {
+     "tag": "E",
+     "sid": "F23@28.6",
+     "src": "F23",
+     "start": 28.57,
+     "end": 31.43
+    },
+    {
+     "tag": "F",
+     "sid": "F23@53.2",
+     "src": "F23",
+     "start": 53.2,
+     "end": 57.53
+    }
+   ]
+  },
+  {
+   "page": "more_ch00_4.s1_3_01.jpg",
+   "id": "ch00_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_4.s1",
+   "cands": [
+    {
+     "tag": "H",
+     "sid": "F01@534.8",
+     "src": "F01",
+     "start": 534.76,
+     "end": 542.36
+    },
+    {
+     "tag": "I",
+     "sid": "F01@666.2",
+     "src": "F01",
+     "start": 666.19,
+     "end": 674.17
+    },
+    {
+     "tag": "J",
+     "sid": "F01@1885.3",
+     "src": "F01",
+     "start": 1885.27,
+     "end": 1893.12
+    }
+   ]
+  },
+  {
+   "page": "more_ch00_3.s2_2_01.jpg",
+   "id": "ch00_3.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_3.s2",
+   "cands": [
+    {
+     "tag": "G",
+     "sid": "F24@95.4",
+     "src": "F24",
+     "start": 95.4,
+     "end": 98.27
+    },
+    {
+     "tag": "H",
+     "sid": "F24@67.6",
+     "src": "F24",
+     "start": 67.57,
+     "end": 69.87
+    },
+    {
+     "tag": "I",
+     "sid": "F24@59.9",
+     "src": "F24",
+     "start": 59.92,
+     "end": 64.27
+    }
+   ]
+  },
+  {
+   "page": "more_ch00_3.s5_1_01.jpg",
+   "id": "ch00_3.s5",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_3.s5",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F25@83.2",
+     "src": "F25",
+     "start": 83.2,
+     "end": 85.23
+    },
+    {
+     "tag": "E",
+     "sid": "F25@52.6",
+     "src": "F25",
+     "start": 52.57,
+     "end": 55.27
+    },
+    {
+     "tag": "F",
+     "sid": "F25@61.2",
+     "src": "F25",
+     "start": 61.17,
+     "end": 63.2
+    }
+   ]
+  }
+ ]
+}

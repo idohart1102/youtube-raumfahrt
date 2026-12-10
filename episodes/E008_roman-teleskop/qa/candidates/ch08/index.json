@@ -1,0 +1,973 @@
+{
+ "chapter": "ch08",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch08_1.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch08_1.s1",
+   "at": "ch08_1",
+   "seg": "ch08_1",
+   "text": "San Francisco, Jahrestagung der American Geophysical Union. 99 Tage nach dem Start.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@2259.5",
+     "src": "F01",
+     "start": 2259.53,
+     "end": 2266.6,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F109",
+     "src": "F109",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_01.jpg",
+   "id": "ch08_1.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch08_1.s2",
+   "at": "ch08_1:Die",
+   "seg": "ch08_1",
+   "text": "Die NASA zeigt sieben Bilder von Roman.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@2259.5",
+     "src": "F01",
+     "start": 2259.53,
+     "end": 2266.6,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F109",
+     "src": "F109",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch08_2.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch08_2.s1",
+   "at": "ch08_2",
+   "seg": "ch08_2",
+   "text": "Eines davon zeigt den Carina-Nebel. Für dieses Mosaik braucht Roman neun Stunden.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@618.3",
+     "src": "F01",
+     "start": 618.33,
+     "end": 626.3,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F110",
+     "src": "F110",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch08_2.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch08_2.s2",
+   "at": "ch08_2:Frühere",
+   "seg": "ch08_2",
+   "text": "Frühere Teleskope hätten für eine so große Fläche in ähnlicher Schärfe mehr als einen Monat gebraucht.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@618.3",
+     "src": "F01",
+     "start": 618.33,
+     "end": 626.3,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F110",
+     "src": "F110",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch08_3.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch08_3.s1",
+   "at": "ch08_3",
+   "seg": "ch08_3",
+   "text": "Ein anderes Bild zeigt die Große Magellansche Wolke. Rund 28 Stunden Belichtung. Alle acht Filter. 2,5 Terabyte Daten. Für ein einziges Motiv.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F107",
+     "src": "F107",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch08_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_4.s1",
+   "at": "ch08_4",
+   "seg": "ch08_4",
+   "text": "Dazu der Orionnebel, der Galaxienhaufen Abell 3128 und Fornax A, ein Paar aus zwei Galaxien.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@1814.6",
+     "src": "F01",
+     "start": 1814.62,
+     "end": 1822.47,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F101",
+     "src": "F101",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "C",
+     "sid": "F104",
+     "src": "F104",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch08_5.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch08_5.s1",
+   "at": "ch08_5",
+   "seg": "ch08_5",
+   "text": "Und dann das Bild von Beta Carinae. Der Stern ist ausgeblendet. Genau das sollte der erste Test des Koronagraphen zeigen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@1220.2",
+     "src": "F01",
+     "start": 1220.25,
+     "end": 1226.77,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@1226.8",
+     "src": "F01",
+     "start": 1226.77,
+     "end": 1233.3,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch08_6.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch08_6.s1",
+   "at": "ch08_6",
+   "seg": "ch08_6",
+   "text": "Dann kommt das größte Bild des Tages. Bei der Präsentation wird es angekündigt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@2161.2",
+     "src": "F01",
+     "start": 2161.2,
+     "end": 2169.12,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch08_7.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch08_7.s1",
+   "at": "ch08_7",
+   "seg": "ch08_7",
+   "text": "Das ist das Bild vom Anfang. Rund 300 Millionen Sterne aus dem Zentrum der Milchstraße.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@2113.3",
+     "src": "F01",
+     "start": 2113.3,
+     "end": 2121.28,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F103",
+     "src": "F103",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch08_7.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch08_7.s2",
+   "at": "ch08_7:Aufgenommen",
+   "seg": "ch08_7",
+   "text": "Aufgenommen mit einem Spiegel, der jahrelang in einem Lager stand.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@2113.3",
+     "src": "F01",
+     "start": 2113.3,
+     "end": 2121.28,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F103",
+     "src": "F103",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch08_8.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_8.s1",
+   "at": "ch08_8",
+   "seg": "ch08_8",
+   "text": "NASA-Chef Jared Isaacman sagt, das Team habe etwas Außergewöhnliches gebaut.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@181.4",
+     "src": "F01",
+     "start": 185.0,
+     "end": 186.35,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@186.3",
+     "src": "F01",
+     "start": 186.35,
+     "end": 191.27,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F01@191.3",
+     "src": "F01",
+     "start": 191.27,
+     "end": 192.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_09.jpg",
+   "id": "ch08_8.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_8.s2",
+   "at": "ch08_8:Diese",
+   "seg": "ch08_8",
+   "text": "Diese Bilder seien der erste Beweis dafür, was es kann. Nicky Fox leitet die Wissenschaftsabteilung der NASA.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@181.4",
+     "src": "F01",
+     "start": 185.0,
+     "end": 186.35,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@191.3",
+     "src": "F01",
+     "start": 191.27,
+     "end": 192.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F01@725.3",
+     "src": "F01",
+     "start": 725.28,
+     "end": 732.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_10.jpg",
+   "id": "ch08_8.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_8.s3",
+   "at": "ch08_8:Für",
+   "seg": "ch08_8",
+   "text": "Für sie erinnern die Bilder daran, dass die größten Reisen der Menschheit mit einem einfachen Wunsch beginnen: das Universum zu verstehen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@191.3",
+     "src": "F01",
+     "start": 191.27,
+     "end": 192.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@725.3",
+     "src": "F01",
+     "start": 725.28,
+     "end": 732.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F109",
+     "src": "F109",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_11.jpg",
+   "id": "ch08_9.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch08_9.s1",
+   "at": "ch08_9",
+   "seg": "ch08_9",
+   "text": "Eine Frage beantwortet an diesem Tag allerdings niemand auf der Bühne. Wo ist eigentlich der zweite Spiegel?",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@2247.1",
+     "src": "F01",
+     "start": 2247.1,
+     "end": 2253.3,
+     "still": null
+    }
+   ]
+  }
+ ],
+ "tokens": 14190,
+ "frames": {
+  "file": 46,
+  "cache": 9
+ },
+ "more": [
+  {
+   "page": "more_ch08_4.s1_1_01.jpg",
+   "id": "ch08_4.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch08_4.s1",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F102",
+     "src": "F102",
+     "start": 0.0,
+     "end": 0.0
+    }
+   ]
+  },
+  {
+   "page": "more_ch08_8.s2_1_01.jpg",
+   "id": "ch08_8.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_8.s2",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F01@534.8",
+     "src": "F01",
+     "start": 534.76,
+     "end": 542.36
+    },
+    {
+     "tag": "E",
+     "sid": "F01@666.2",
+     "src": "F01",
+     "start": 666.19,
+     "end": 674.17
+    },
+    {
+     "tag": "F",
+     "sid": "F01@1885.3",
+     "src": "F01",
+     "start": 1885.27,
+     "end": 1893.12
+    }
+   ]
+  },
+  {
+   "page": "more_ch08_8.s3_1_01.jpg",
+   "id": "ch08_8.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_8.s3",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F01@534.8",
+     "src": "F01",
+     "start": 534.76,
+     "end": 542.36
+    },
+    {
+     "tag": "E",
+     "sid": "F01@666.2",
+     "src": "F01",
+     "start": 666.19,
+     "end": 674.17
+    },
+    {
+     "tag": "F",
+     "sid": "F01@1885.3",
+     "src": "F01",
+     "start": 1885.27,
+     "end": 1893.12
+    }
+   ]
+  },
+  {
+   "page": "more_ch08_3.s1_1_01.jpg",
+   "id": "ch08_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_3.s1",
+   "cands": [
+    {
+     "tag": "B",
+     "sid": "F01@534.8",
+     "src": "F01",
+     "start": 534.76,
+     "end": 542.36
+    },
+    {
+     "tag": "C",
+     "sid": "F01@666.2",
+     "src": "F01",
+     "start": 666.19,
+     "end": 674.17
+    },
+    {
+     "tag": "D",
+     "sid": "F01@1885.3",
+     "src": "F01",
+     "start": 1885.27,
+     "end": 1893.12
+    }
+   ]
+  },
+  {
+   "page": "more_ch08_3.s1_2_01.jpg",
+   "id": "ch08_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_3.s1",
+   "cands": [
+    {
+     "tag": "E",
+     "sid": "F01@904.8",
+     "src": "F01",
+     "start": 904.77,
+     "end": 912.35
+    },
+    {
+     "tag": "F",
+     "sid": "F01@973.0",
+     "src": "F01",
+     "start": 972.99,
+     "end": 980.57
+    },
+    {
+     "tag": "G",
+     "sid": "F01@981.2",
+     "src": "F01",
+     "start": 981.2,
+     "end": 988.25
+    }
+   ]
+  },
+  {
+   "page": "more_ch08_3.s1_3_01.jpg",
+   "id": "ch08_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_3.s1",
+   "cands": [
+    {
+     "tag": "H",
+     "sid": "F01@1445.6",
+     "src": "F01",
+     "start": 1445.58,
+     "end": 1453.28
+    },
+    {
+     "tag": "I",
+     "sid": "F01@1461.0",
+     "src": "F01",
+     "start": 1460.97,
+     "end": 1468.66
+    },
+    {
+     "tag": "J",
+     "sid": "F01@1561.0",
+     "src": "F01",
+     "start": 1560.96,
+     "end": 1568.65
+    }
+   ]
+  },
+  {
+   "page": "more_ch08_8.s2_2_01.jpg",
+   "id": "ch08_8.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_8.s2",
+   "cands": [
+    {
+     "tag": "G",
+     "sid": "F01@226.1",
+     "src": "F01",
+     "start": 226.08,
+     "end": 230.0
+    },
+    {
+     "tag": "H",
+     "sid": "F01@198.2",
+     "src": "F01",
+     "start": 198.23,
+     "end": 205.19
+    },
+    {
+     "tag": "I",
+     "sid": "F01@205.2",
+     "src": "F01",
+     "start": 205.19,
+     "end": 212.15
+    }
+   ]
+  },
+  {
+   "page": "more_ch08_8.s3_2_01.jpg",
+   "id": "ch08_8.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_8.s3",
+   "cands": [
+    {
+     "tag": "G",
+     "sid": "F01@733.1",
+     "src": "F01",
+     "start": 733.09,
+     "end": 740.89
+    },
+    {
+     "tag": "H",
+     "sid": "F01@740.9",
+     "src": "F01",
+     "start": 740.89,
+     "end": 748.69
+    },
+    {
+     "tag": "I",
+     "sid": "F01@756.5",
+     "src": "F01",
+     "start": 756.5,
+     "end": 764.3
+    }
+   ]
+  },
+  {
+   "page": "more_ch08_8.s1_1_01.jpg",
+   "id": "ch08_8.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_8.s1",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F01@534.8",
+     "src": "F01",
+     "start": 534.76,
+     "end": 542.36
+    },
+    {
+     "tag": "E",
+     "sid": "F01@666.2",
+     "src": "F01",
+     "start": 666.19,
+     "end": 674.17
+    },
+    {
+     "tag": "F",
+     "sid": "F01@1885.3",
+     "src": "F01",
+     "start": 1885.27,
+     "end": 1893.12
+    }
+   ]
+  },
+  {
+   "page": "more_ch08_8.s1_2_01.jpg",
+   "id": "ch08_8.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_8.s1",
+   "cands": [
+    {
+     "tag": "G",
+     "sid": "F01@159.2",
+     "src": "F01",
+     "start": 159.23,
+     "end": 166.6
+    },
+    {
+     "tag": "H",
+     "sid": "F01@137.0",
+     "src": "F01",
+     "start": 137.03,
+     "end": 144.43
+    },
+    {
+     "tag": "I",
+     "sid": "F01@144.4",
+     "src": "F01",
+     "start": 144.43,
+     "end": 151.83
+    }
+   ]
+  },
+  {
+   "page": "more_ch08_9.s1_1_01.jpg",
+   "id": "ch08_9.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch08_9.s1",
+   "cands": [
+    {
+     "tag": "B",
+     "sid": "F01@166.6",
+     "src": "F01",
+     "start": 166.63,
+     "end": 174.03
+    },
+    {
+     "tag": "C",
+     "sid": "F01@174.0",
+     "src": "F01",
+     "start": 174.03,
+     "end": 181.0
+    }
+   ]
+  },
+  {
+   "page": "more_ch08_6.s1_1_01.jpg",
+   "id": "ch08_6.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch08_6.s1",
+   "cands": [
+    {
+     "tag": "B",
+     "sid": "F01@709.7",
+     "src": "F01",
+     "start": 709.67,
+     "end": 717.48
+    },
+    {
+     "tag": "C",
+     "sid": "F01@701.9",
+     "src": "F01",
+     "start": 701.9,
+     "end": 709.67
+    }
+   ]
+  },
+  {
+   "page": "more_ch08_7.s1_1_01.jpg",
+   "id": "ch08_7.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_7.s1",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F01a@7.7",
+     "src": "F01a",
+     "start": 7.67,
+     "end": 15.33
+    },
+    {
+     "tag": "D",
+     "sid": "F01a@0.0",
+     "src": "F01a",
+     "start": 0.0,
+     "end": 7.67
+    },
+    {
+     "tag": "E",
+     "sid": "F01a@15.3",
+     "src": "F01a",
+     "start": 15.33,
+     "end": 23.0
+    }
+   ]
+  },
+  {
+   "page": "more_ch08_7.s2_1_01.jpg",
+   "id": "ch08_7.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_7.s2",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F01@114.8",
+     "src": "F01",
+     "start": 114.83,
+     "end": 122.23
+    },
+    {
+     "tag": "D",
+     "sid": "F01@122.2",
+     "src": "F01",
+     "start": 122.23,
+     "end": 129.6
+    },
+    {
+     "tag": "E",
+     "sid": "F01@107.4",
+     "src": "F01",
+     "start": 107.43,
+     "end": 114.83
+    }
+   ]
+  },
+  {
+   "page": "more_ch08_5.s1_1_01.jpg",
+   "id": "ch08_5.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_5.s1",
+   "cands": [
+    {
+     "tag": "C",
+     "sid": "F01@904.8",
+     "src": "F01",
+     "start": 904.8,
+     "end": 912.35
+    },
+    {
+     "tag": "D",
+     "sid": "F01@912.4",
+     "src": "F01",
+     "start": 912.35,
+     "end": 919.93
+    },
+    {
+     "tag": "E",
+     "sid": "F01@919.9",
+     "src": "F01",
+     "start": 919.93,
+     "end": 927.5
+    }
+   ]
+  },
+  {
+   "page": "more_ch08_5.s1_2_01.jpg",
+   "id": "ch08_5.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch08_5.s1",
+   "cands": [
+    {
+     "tag": "F",
+     "sid": "F01@2153.2",
+     "src": "F01",
+     "start": 2153.2,
+     "end": 2160.9
+    }
+   ]
+  },
+  {
+   "page": "more_ch08_6.s1_2_01.jpg",
+   "id": "ch08_6.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_6.s1",
+   "cands": [
+    {
+     "tag": "D",
+     "sid": "F01c@0.0",
+     "src": "F01c",
+     "start": 0.0,
+     "end": 6.5
+    },
+    {
+     "tag": "E",
+     "sid": "F01c@6.5",
+     "src": "F01c",
+     "start": 6.5,
+     "end": 13.0
+    },
+    {
+     "tag": "F",
+     "sid": "F01c@13.0",
+     "src": "F01c",
+     "start": 13.0,
+     "end": 19.5
+    }
+   ]
+  }
+ ]
+}

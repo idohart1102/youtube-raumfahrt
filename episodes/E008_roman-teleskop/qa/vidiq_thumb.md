@@ -1,0 +1,2 @@
+| PA1-warum-spione.jpg@1eaf3f889a | chưa chấm vidIQ | 2026-12-11T00:48:14 | hết credit vidIQ (còn 4), MrBeast duyệt A msg_9f53fac6580d; PA1 bản đầu đạt 82, hai bản hiện tại chưa chấm, chấm bù trước khi đăng |
+| PA2-spiegel-roman.jpg@f58121941b | chưa chấm vidIQ | 2026-12-11T00:48:14 | hết credit vidIQ (còn 4), MrBeast duyệt A msg_9f53fac6580d; PA1 bản đầu đạt 82, hai bản hiện tại chưa chấm, chấm bù trước khi đăng |

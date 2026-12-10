@@ -1,0 +1,77 @@
+{
+ "episode": "E008",
+ "out": "PA2-spiegel-roman.jpg",
+ "scene_note": "Sơ đồ so sánh trường nhìn (khung nhỏ Hubble, khung lớn Roman ≥100 lần) trên ảnh khảm thật; kính Roman thật tách nền; không dựng cảnh chưa xảy ra",
+ "layers": [
+  {
+   "id": "bg",
+   "role": "bg",
+   "file": "bg-pa2.png",
+   "origin": "real",
+   "source": "F103 NASA khảm Dải Ngân Hà 07/12/2026; khung so sánh và mũi tên vẽ code",
+   "license": "PD (NASA)",
+   "people": "none"
+  },
+  {
+   "id": "ghost",
+   "role": "ghost",
+   "file": "../../media/raw/F122-NRO-headquarters-Chantilly-aerial-at-night.jpg",
+   "origin": "real",
+   "source": "F122 Wikimedia Commons, Trevor Paglen: trụ sở NRO Chantilly",
+   "license": "CC0",
+   "people": "none",
+   "blur": 18,
+   "opacity": 0.1,
+   "box": [
+    0.0,
+    0.55,
+    0.6,
+    1.0
+   ]
+  },
+  {
+   "id": "subj",
+   "role": "subject",
+   "file": "subj-f120-rot.png",
+   "origin": "real_cutout",
+   "source": "F120 NASA/Chris Gunn: soi gương chính Roman (Wikimedia Commons); tách nền, xoay 56 độ (bearbeitet)",
+   "license": "PD (NASA)",
+   "center": [
+    0.825,
+    0.31
+   ],
+   "height": 1.38,
+   "people": "none",
+   "shadow": true
+  },
+  {
+   "id": "sodo",
+   "role": "atmo",
+   "origin": "code",
+   "grain": 0,
+   "file": "overlay-pa2.png",
+   "opacity": 1.0,
+   "blend": "screen"
+  }
+ ],
+ "scrim": {
+  "solid": 0.0,
+  "fade": 0.3,
+  "alpha": 40
+ },
+ "lines": [
+  {
+   "text": "WAS SIEHT DIESER",
+   "size": 106,
+   "color": "white"
+  },
+  {
+   "text": "SPIONAGESPIEGEL?",
+   "size": 112,
+   "color": "yellow"
+  }
+ ],
+ "text_x": 34,
+ "text_y": 444,
+ "line_gap": 4
+}
