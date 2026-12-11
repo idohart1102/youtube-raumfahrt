@@ -9,7 +9,7 @@ description: Bước 3 của Raumzeugen - số liệu thô, brief, facts.md, k�
 Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` mục 12; máy: `roles.py`, `runner.py`, `core/runner_perms.yaml`. Toàn bộ phiên Opus ở mức **`medium`** (không còn Opus `high`). Người chạy máy chỉ làm việc cơ học (danh sách 4.4), lệnh lấy từ `runner.py cmd <bước> --ep <mã>`; hỏng 2 lần cùng việc thì `--skip 1` (người kế), ghi `log.md`. Mọi việc đổi chữ kịch bản, ngoại lệ về Opus Medium. Phiên Opus nhận đúng một gói `pack.py <mã> --session <phiên>` (≤ 60k token), không tự mở `edl.json` cả tập, `gates.jsonl`, `log.md`, phiếu nguyên file.
 - 3a số liệu thô: Carbon Medium (`gemini_run.py --role research`).
 - 3b brief + facts: Opus Medium (gói `pack.py <mã> --session brief`: raw tóm tắt, `qa/facts_nghi.md`). Kiểm: Neon Medium `fact-check` **và** GPT `facts_xcheck.py <mã>` (một lượt mỗi bản `facts.md`; tự gộp thành `qa/facts_nghi.md`). Người chạy máy bước này là Sonnet (Neon Medium và GPT đều chấm).
-- 3c kịch bản: **Opus Medium viết toàn bộ** (gói `--session viet-kich-ban`: lời hứa, brief, facts, sổ tay đạo diễn H, sổ tay A, tư liệu tóm tắt). Sửa theo `--session sua-kich-ban` (dòng lỗi Neon High + A.9), ≤ 2 vòng. Chấm: máy A.9, Neon High `qc-script`.
+- 3c kịch bản: **Opus Medium viết toàn bộ** (gói `--session viet-kich-ban`: lời hứa, brief, facts, sổ tay đạo diễn H, sổ tay A, tư liệu tóm tắt). Sửa theo `--session sua-kich-ban` (dòng lỗi Neon High + A.9), ≤ 2 vòng. Chấm: máy A.9, Neon High `qc-script` (từ E010 bảng 6 mục, mục 6 dưới).
 - 3c+ `script.vi.md`: Neon Medium `gemini_run.py --role script-vi <mã>` tóm theo khung cố định (máy kiểm khung rồi mới ghi; lệch khung thì giữ ở `qa/`), không chặn. Opus không viết bản lược nữa.
 - 3d bảng phủ + hình mở + ý đồ hình: Opus Medium (gói `--session bang-phu`); ghi ý đồ 10-15 dòng mỗi chương ở `y_do.md` (mục `## chNN`), phiên kế hoạch cảnh (`gemini-4-neon-medium`) đọc mục này. `coverage.py` báo nguồn tập trung.
 
@@ -45,6 +45,9 @@ Luật: hiến pháp; sổ tay A (A.1-A.12); `promise.md`; `docs/review-brief.md
    - **Lối thoát** (luồng v4, V10): câu khẳng định cụ thể không có tư liệu hợp pháp thì đổi dòng đó sang `minh họa` (4 cách, `illus_reason`) hoặc viết lại câu. Ngoại lệ Opus (`status.py override --gate coverage`) chỉ khi cả hai không được, ghi rõ vì sao.
 5c. **Tự kiểm 6 tiêu chí kênh mẫu** (luồng v4, V11; `docs/review-brief.md` mục "Kịch bản"): trước khi gửi cổng kịch bản, Opus tự soát kịch bản theo 6 tiêu chí và sửa. Tập trên `core_ver` cũ (E004, E005) làm bước này dù cổng chưa chấm tiêu chí.
 6. **Cổng kịch bản (Neon High, tối đa 3 vòng)**: `gemini_run.py --role qc-script <mã>`.
+   - **Từ E010** (Sếp duyệt 2026-12-11; `docs/qc-checklist.md` mục "Kịch bản"): chấm 100 điểm gồm Hook 30 giây 15, Giữ chân 15 (re-hook mỗi 2-3 phút, không "thung lũng chán" ở phút 5-15), Cốt truyện 15, Dữ kiện + lời hứa 25 (con số/móc tiêu đề trong 60 s đầu, trả trước mốc 75%), Tiếng Đức 20, Điều mới 10. Viết và tự soát theo 6 mục này trước khi gửi cổng.
+   - Từ E010, vi phạm là LỖI NẶNG: câu khai báo AI trong lời đọc; đạo đức (người chết, phê phán Quốc xã); thiếu một trong 3 CTA v5.8 (1 câu mời đăng ký sau điểm giải tỏa, câu hỏi tranh luận gần cuối, 8-10 s cuối là cầu nối không lời chào).
+   - Phiếu có **Bản đồ rủi ro tụt retention theo phút** (gói `--session sua-kich-ban` kèm sẵn): Opus gọt các đoạn rủi ro cao cùng lượt sửa lỗi.
    - Opus sửa gộp mọi lỗi trong một lượt rồi chạy lại.
    - Quá 3 vòng thì máy đặt `can_sep`, dừng và báo MrBeast.
 7. Tên, số, viết tắt dễ đọc sai: thêm vào `core/lexicon.yaml` **trước** bước giọng.

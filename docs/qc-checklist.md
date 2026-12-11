@@ -8,7 +8,26 @@ Thang trừ chung, áp ở mọi bảng dưới:
 - Mỗi **lỗi nặng** trừ hết điểm của mục đó, và cổng không được ĐẠT dù tổng điểm cao.
 - Mỗi **lỗi nhẹ** trừ 1-3 điểm, tùy mức người xem nhận ra.
 
-## Kịch bản (Neon High, tối đa 3 vòng)
+## Kịch bản (Neon High, tối đa 3 vòng, tổng 100 điểm; từ E010, Sếp duyệt 2026-12-11)
+| Mục | Điểm | Nội dung chấm |
+|---|---:|---|
+| 1. Hook 30 giây đầu và khoảng trống tò mò | 15 | 3 câu đầu có kéo người vừa bấm thumbnail ở lại không? Có mở khoảng trống tò mò mạnh buộc người xem chờ câu trả lời không? |
+| 2. Giữ chân (retention, open loops, chống tụt nhịp) | 15 | Mỗi 2-3 phút có đóng vòng cũ và mở vòng tò mò mới (re-hook) không? Bắt thẳng các "thung lũng chán" (tiểu sử khô, đọc số liệu dài) dễ làm người xem tua hoặc tắt ở phút 5-15. |
+| 3. Sức hút cốt truyện (căng thẳng, cao trào, giải tỏa) | 15 | Có xung đột hoặc đánh cược rõ (stakes), điểm lắng cảm xúc, cú lật đáng giá; tránh văn phong đọc bài Wikipedia. |
+| 4. Dữ kiện khớp `facts.md` và trả lời hứa của tiêu đề | 25 | Dữ kiện đúng `facts.md`, không câu nào thiếu căn cứ (15đ); lời hứa của tiêu đề trả trước mốc 75% và con số hoặc móc của tiêu đề rõ trong 60 giây đầu (10đ). |
+| 5. Tiếng Đức tự nhiên, nhịp nói cuốn | 20 | Văn nói phim tài liệu gọn, sắc, giàu hình ảnh, đọc thành tiếng trôi chảy, có nhịp. |
+| 6. Điều mới và góc nhìn riêng | 10 | Khác biệt rõ so với các video tiếng Đức cùng chủ đề. |
+
+**Điều kiện bắt buộc Đạt/Trượt** (0 điểm; vi phạm một điều là **LỖI NẶNG**, trượt cổng ngay):
+1. **Tuyệt đối không khai báo AI trong kịch bản, lời đọc** (không nhắc giọng tổng hợp, ảnh AI hay bất kỳ câu báo AI nào; khai báo AI chỉ đặt ở mô tả video).
+2. **Đạo đức**: tôn trọng người chết; phê phán rõ khi dính Quốc xã.
+3. **Đủ 3 CTA luật v5.8** (sổ tay A.12): đúng 1 câu mời đăng ký sau điểm giải tỏa; câu hỏi tranh luận gần cuối; 8-10 giây cuối là cầu nối sang video kế tiếp, không lời chào.
+
+Báo cáo bắt buộc có mục **Bản đồ rủi ro tụt retention theo phút** (`docs/review-brief.md` mục "Kịch bản").
+
+## Bảng cũ cho kịch bản E001-E009 (Neon High, tối đa 3 vòng)
+Tập đang chạy không đổi bảng chấm (luật cứng 17). `gemini_run.py` tự chọn bảng theo mã tập (`core/config.yaml script_rubric.from`).
+
 | Mục | Điểm |
 |---|---|
 | Dữ kiện khớp `facts.md`, không câu nào thiếu căn cứ | 20 |

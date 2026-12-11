@@ -217,6 +217,7 @@ Căn cứ: `research/thumb-title-rules-2026-12-08/report.md` và số giữ châ
 3. **Đúng 1 câu mời đăng ký, 3-5 giây**, đặt ngay **sau một điểm giải tỏa** (một nút thắt vừa gỡ, người xem đang thở ra); không giữa cao trào, không trong 60 giây đầu (A.1 mục 1 vẫn cấm trong 2 phút đầu). Máy: hơn 1 câu là LỖI, thiếu hoặc dài là cảnh báo.
 4. **Câu hỏi gợi tranh luận gần cuối** (chương cuối): một câu hỏi thật mà người xem có thể trả lời bằng ý kiến ("Hättet ihr den Funk abgeschaltet?" – các bạn có tắt radio không?). Cùng câu đó (hoặc bản gọn) vào **bình luận ghim** trong gói sau đăng (C.5).
 5. **8-10 giây cuối là cầu nối** sang video kế tiếp (end screen hiện lúc này): một câu nối mạch sang video gợi ý ở C.5, **không lời chào** (tschüss, bis zum nächsten Mal, danke fürs Zuschauen…). Máy: lời chào trong khoảng 10 giây cuối là LỖI.
+6. **Từ E010** (Sếp duyệt 2026-12-11): đủ 3 CTA (mục 3, 4, 5) là điều kiện Đạt/Trượt của cổng kịch bản; thiếu một cái là lỗi nặng (`docs/qc-checklist.md` mục "Kịch bản").
 
 ---
 

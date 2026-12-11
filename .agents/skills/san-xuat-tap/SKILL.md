@@ -16,7 +16,7 @@ Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` m�
 | 2b đóng gói gđ1 | người chạy máy `dong_goi`: 9router `cx/gpt-6.2-sol` → Sonnet (Neon Medium chấm) | Neon Medium `qc-promise` | `dong-goi` (Opus Medium): góc, tiêu đề trình (`dat-tieu-de`) | `pack.py --session dong-goi` |
 | 3a số liệu thô | Carbon Medium | — | — | `gemini_run.py --role research` |
 | 3b brief + facts | người chạy máy `brief`: Sonnet | Neon Medium `fact-check` + GPT `facts_xcheck.py` (một lượt) | `brief` (Opus Medium): xử lý `qa/facts_nghi.md` | `facts_xcheck.py`; `pack.py --session brief` |
-| 3c kịch bản | **Opus Medium toàn bộ** | máy A.9; Neon High `qc-script` (≤ 3 vòng) | `viet-kich-ban`, `sua-kich-ban` (Opus Medium) | `script_check.py`; `pack.py --session viet-kich-ban` |
+| 3c kịch bản | **Opus Medium toàn bộ** | máy A.9; Neon High `qc-script` (≤ 3 vòng; từ E010 bảng 6 mục + bản đồ rủi ro retention) | `viet-kich-ban`, `sua-kich-ban` (Opus Medium) | `script_check.py`; `pack.py --session viet-kich-ban` |
 | 3c+ script.vi | Neon Medium `script-vi` (không chặn) | — | — | `gemini_run.py --role script-vi` |
 | 3d bảng phủ, hình mở, ý đồ | máy + cảnh báo nguồn tập trung → người chạy máy + Neon Low tìm thêm | GPT `coverage --review`, `hook` | `bang-phu` (Opus Medium): `coverage.md`, `hook.yaml`, `y_do.md` (mục `## chNN`) | `coverage.py`; `pack.py --session bang-phu` |
 | 4a giọng | người chạy máy `giong`: Neon Medium → 9router `cx/gpt-6.2-sol` → Sonnet | Neon High | chỉ khi phải đổi chữ kịch bản | `runner.py cmd giong` |

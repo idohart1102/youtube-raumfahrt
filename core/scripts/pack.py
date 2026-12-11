@@ -84,6 +84,14 @@ def error_lines(p: Path | None, chapter='', cap=80) -> str:
     return f'(trích {len(keep[:cap])} dòng từ {p.name})\n' + '\n'.join(keep[:cap]) if keep else ''
 
 
+def retention_map(p: Path | None) -> str:
+    """Mục "Bản đồ rủi ro tụt retention theo phút" của phiếu qc-script (từ E010): error_lines bỏ sót dòng không có chữ nặng/nhẹ."""
+    if not p or not p.exists():
+        return ''
+    m = re.search(r'^#{1,4}[^\n]*Bản đồ rủi ro tụt retention.*?(?=^#{1,4} |^\**KẾT LUẬN|\Z)', p.read_text(encoding='utf-8'), re.M | re.S)
+    return m.group(0).strip()[:6000] if m else ''
+
+
 def status_summary(ep) -> str:
     import status  # noqa: PLC0415
     buf = io.StringIO()
@@ -245,6 +253,7 @@ def S(ep, a):
                                  ('Tư liệu tóm tắt', lambda: footage_summary(ep), 2), ('Tiếng gốc', lambda: read(ep, '@oton.yaml'), 2)],
         'sua-kich-ban': adds + [('Máy A.9', lambda: read(ep, '@qa/script_check.md', cap=8000), 1),
                                 ('Phiếu Neon High (dòng lỗi)', lambda: error_lines(last(ep, 'qa/qc-script_v*.md')), 1),
+                                ('Bản đồ rủi ro retention', lambda: retention_map(last(ep, 'qa/qc-script_v*.md')), 2),
                                 ('Kịch bản', lambda: read(ep, '@script.de.md'), 1), ('facts.md', lambda: read(ep, '@facts.md'), 2)],
         'bang-phu': adds + [('Đề đã duyệt', lambda: ep_head(ep), 1), ('Kịch bản', lambda: read(ep, '@script.de.md'), 1),
                             ('Danh mục cảnh tóm tắt theo nguồn', lambda: shots_summary(ep), 1),

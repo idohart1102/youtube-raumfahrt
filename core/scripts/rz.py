@@ -147,6 +147,12 @@ def cards6(ep: Path) -> bool:
     return ep_num(ep) >= int((CFG.get('infocards') or {}).get('from', 10 ** 6))
 
 
+def script_rubric10(ep: Path) -> bool:
+    """True từ E010 (config script_rubric.from; Sếp duyệt 2026-12-11): bảng chấm kịch bản 6 mục, 3 điều kiện Đạt/Trượt, bản đồ rủi
+    ro tụt retention. E001-E009 giữ bảng cũ."""
+    return ep_num(ep) >= int((CFG.get('script_rubric') or {}).get('from', 10))
+
+
 def motion_auto_mode(ep: Path) -> str:
     """Hướng Ken Burns ổn định theo nội dung (motion_auto.py, sổ lỗi 85). 'off': không giải "auto" (tập khóa core cũ); 'optin': giải
     `motion: "auto"` khai ở cảnh (không đổi băm cảnh nào đã có); 'default': cảnh still/ai bỏ trống `motion` cũng tự chọn.

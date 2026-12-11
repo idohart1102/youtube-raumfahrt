@@ -418,6 +418,14 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
 - Bối cảnh: ở E008 Carbon (48 điểm) và GPT trượt đúng phong cách này, Opus phải ghi ngoại lệ hai cổng (`log.md` E008 2026-12-11).
 - Ghi: `docs/{title-thumbnail-rules,bo-ao,pipeline,review-brief,visual-policy,qc-checklist,craft-playbook,decisions}.md`, `AGENTS.md`, skill `{tao-thumbnail,dong-goi}`, `core/config.yaml thumb_e008`, `core/scripts/{thumb_layers,gpt_review,sigs,status}.py`, `check_title.py`, brief `qc-thumbnail`/`qc-promise`, `core/tests/test_thumb_e008.py`. Skin video (`skins.ts`) và hiến pháp không đổi.
 
+### 2026-12-11: bảng chấm kịch bản mới (Sếp duyệt, qua MrBeast; áp từ E010)
+- Neon High, tối đa 3 vòng, 100 điểm: Hook 30 giây và khoảng trống tò mò 15; Giữ chân (retention, open loops, chống tụt nhịp) 15; Sức hút cốt truyện 15; Dữ kiện khớp `facts.md` 15 + lời hứa tiêu đề 10; Tiếng Đức tự nhiên, nhịp nói 20; Điều mới và góc nhìn riêng 10. Thay bảng 7 mục cũ.
+- Điều kiện Đạt/Trượt (0 điểm, vi phạm là lỗi nặng): không khai báo AI trong lời đọc; đạo đức; đủ 3 CTA luật v5.8 (thiếu CTA từ nay là lỗi nặng, trước là lỗi nhẹ).
+- Phiếu `qc-script` bắt buộc có "Bản đồ rủi ro tụt retention theo phút"; gói `sua-kich-ban` mang mục này cho Opus.
+- Thang lỗi nặng/nhẹ và dòng kết luận giữ nguyên (`ĐẠT|KHÔNG ĐẠT`; parser nhận thêm `SỬA` và tính như không ĐẠT).
+- E001-E009 giữ bảng cũ (luật cứng 17); máy chọn bảng theo `core/config.yaml script_rubric.from: 10`.
+- Ghi: `docs/{qc-checklist,review-brief,craft-playbook,pipeline,decisions}.md`, `AGENTS.md`, skill `{viet-kich-ban,san-xuat-tap}`, `core/config.yaml`, `core/scripts/{rz,gemini_run,pack}.py`, `core/templates/briefs/qc-script-e010.md`, `core/tests/test_script_rubric.py`.
+
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library (bộ đầu đã tải bằng tài khoản Sếp 2026-12-05; mở rộng vẫn cần tài khoản này).
 - Banner làm lại (logo đã chốt 2026-12-06, avatar mới chờ Sếp thay trên YouTube Studio); tên các kênh 2-3 và bộ áo của chúng.

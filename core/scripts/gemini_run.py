@@ -67,6 +67,7 @@ ROLES = {
 }
 # Model đọc từ core/config.yaml roles_v5.gemini_roles cho tập từ roles_v5.from (roles.gemini_model); bảng trên là bản cũ (cùng model)
 # cho E004, E005 (luật cứng 16). Thêm vai mới thì thêm cả hai chỗ.
+OLD_SCRIPT_TABLE = 'docs/qc-checklist.md#Bảng cũ cho kịch bản E001-E009'
 CAP_GATE = {'script': 'script', 'voice': 'voice', 'chapter': 'chapter', 'final': 'final', 'thumbnail': 'thumbnail'}
 HIGH_GATES = {'script', 'voice', 'chapter', 'final'}
 LEXI_ROW = re.compile(r'^\|\s*\d+\s*\|\s*([^|]+?)\s*\|\s*\**\s*(ĐÚNG|SAI)\b', re.M)
@@ -199,6 +200,13 @@ def lexicon_results(ep, report):
     return ok, bad
 
 
+def script_specs(ep, specs):
+    """Cổng kịch bản của tập trước script_rubric.from nhận bảng chấm cũ thay cho mục "Kịch bản" (luật cứng 17)."""
+    if rz.script_rubric10(ep):
+        return specs
+    return [OLD_SCRIPT_TABLE if s == 'docs/qc-checklist.md#Kịch bản' else s for s in specs]
+
+
 def section(text, head):
     i = text.find(head)
     if i < 0:
@@ -321,7 +329,7 @@ def run_agy(model, prompt, cwd, timeout):
         return 124, '', 'timeout', round(time.time() - t0, 1)
 
 
-VERDICT = re.compile(r'KẾT LUẬN:\s*(ĐẠT|KHÔNG ĐẠT)\s*;\s*ĐIỂM:\s*(\d+(?:[.,]\d+)?)\s*;\s*LỖI NẶNG:\s*(\d+)', re.I)
+VERDICT = re.compile(r'KẾT LUẬN:\s*(ĐẠT|KHÔNG ĐẠT|SỬA)\s*;\s*ĐIỂM:\s*(\d+(?:[.,]\d+)?)\s*;\s*LỖI NẶNG:\s*(\d+)', re.I)
 
 
 def main():
@@ -399,6 +407,10 @@ def main():
     tpl = (rz.CORE / 'templates' / 'briefs' / f'{a.role}.md').read_text(encoding='utf-8')
     if scope:
         tpl += '\n\n' + (rz.CORE / 'templates' / 'briefs' / 'qc-chapter-scope.md').read_text(encoding='utf-8') + '\n\n' + scope
+    if ep and a.role == 'qc-script':
+        specs = script_specs(ep, specs)
+        if rz.script_rubric10(ep):
+            tpl += '\n\n' + (rz.CORE / 'templates' / 'briefs' / 'qc-script-e010.md').read_text(encoding='utf-8')
     if ep and a.role == 'qc-script' and (ep / 'facts.md').exists():  # sổ lỗi 88: dòng facts một nguồn, người chấm soi kỹ
         import facts_xcheck  # noqa: PLC0415
         one = facts_xcheck.single_source(ep)

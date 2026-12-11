@@ -64,7 +64,12 @@ Người chấm: Neon High. Máy đã kiểm khuôn câu cấm, xưng "Sie", đ�
   4. Một nhân vật (người hoặc máy) làm sợi chỉ cảm xúc, được dừng lại kể, không chỉ điểm tên lướt qua.
   5. Chạm khán giả Đức/Áo/Thụy Sĩ trong 3 phút đầu khi đề có chất liệu thật (có nguồn); không có thì ghi "không áp dụng".
   6. Không kể liệt kê biên niên ở giữa tập (chuỗi sự kiện phải có câu nối đẩy căng thẳng).
-- **Luật v5.8 từ E008** (sổ tay A.12, Sếp duyệt 2026-12-08): đúng 1 câu mời đăng ký 3-5 s, đặt sau một điểm giải tỏa (không giữa cao trào, không trong 60 s đầu); có câu hỏi gợi tranh luận gần cuối; 8-10 s cuối là cầu nối sang video kế tiếp, không lời chào. Thiếu là lỗi nhẹ; lời chào cuối hoặc câu mời giữa cao trào là lỗi nặng.
+- **Luật v5.8 từ E008** (sổ tay A.12, Sếp duyệt 2026-12-08): đúng 1 câu mời đăng ký 3-5 s, đặt sau một điểm giải tỏa (không giữa cao trào, không trong 60 s đầu); có câu hỏi gợi tranh luận gần cuối; 8-10 s cuối là cầu nối sang video kế tiếp, không lời chào. Thiếu là lỗi nhẹ (E008-E009; từ E010 là lỗi nặng, xem dưới); lời chào cuối hoặc câu mời giữa cao trào là lỗi nặng.
+
+### Từ E010: bảng chấm 6 mục (Sếp duyệt 2026-12-11)
+Thang 100 điểm ở `docs/qc-checklist.md` mục "Kịch bản": Hook 30 giây 15, Giữ chân 15, Cốt truyện 15, Dữ kiện và lời hứa 25 (15 + 10), Tiếng Đức 20, Điều mới 10. Mức lỗi nặng/nhẹ và các gạch đầu dòng ở trên giữ nguyên. Hai điểm thay luật cũ:
+- **Điều kiện Đạt/Trượt** (0 điểm; vi phạm là **LỖI NẶNG**): (a) lời đọc có bất kỳ câu khai báo AI nào; (b) không tôn trọng người chết, hoặc dính Quốc xã mà không phê phán rõ; (c) thiếu một trong 3 CTA v5.8: đúng 1 câu mời đăng ký sau điểm giải tỏa, câu hỏi tranh luận gần cuối, 8-10 giây cuối là cầu nối sang video kế tiếp không lời chào. Thiếu CTA từ E010 là lỗi nặng, không còn là lỗi nhẹ.
+- **Bản đồ rủi ro tụt retention theo phút** (bắt buộc, đặt trước dòng kết luận): tiêu đề `## Bản đồ rủi ro tụt retention theo phút`, bảng `| Phút | Chương | Mức rủi ro | Lý do | Gợi ý gọt (cho Opus) |`. Chỉ rõ đoạn phút và chương dễ làm người xem tua hoặc tắt nhất, xếp rủi ro cao nhất trước; gợi ý là việc gọt ngay trên giấy (cắt câu nào, chuyển đoạn nào, câu re-hook tiếng Đức nào). Phút ước theo số từ (khoảng 130 từ/phút, cộng thời lượng tiếng gốc). Không có đoạn rủi ro cao vẫn ghi đoạn yếu nhất.
 
 ## Giọng
 Người chấm: Neon High. Nghe toàn bộ, soi kỹ danh sách nghi của máy ở `qa/voice_check.md`:

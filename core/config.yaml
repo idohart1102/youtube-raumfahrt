@@ -389,6 +389,9 @@ frame_check:     # cổng soi khung render cảnh có chuyển động (sổ l�
 script:
   v5_from: 3       # từ E003: thiếu tiếng gốc trong 6 phút đầu và kịch bản giống tập khác là LỖI (trước đó chỉ cảnh báo)
 
+script_rubric:     # bảng chấm kịch bản 6 mục + 3 điều kiện Đạt/Trượt + bản đồ rủi ro retention (Sếp duyệt 2026-12-11; qc-checklist "Kịch bản")
+  from: 10         # E001-E009 giữ bảng cũ (qc-checklist "Bảng cũ cho kịch bản E001-E009")
+
 pass:
   final_min: 85     # điểm tối thiểu bản cuối, 0 lỗi nặng
   final_goal: 90
