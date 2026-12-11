@@ -465,7 +465,8 @@ def review_rows(ep):
     if not p.exists():
         return out
     t = p.read_text(encoding='utf-8')
-    part = t.split('## Đạt')[0]
+    i = t.find('## Cần sửa')
+    part = t[i:].split('\n## ', 1)[0] if i >= 0 else t.split('## Đạt')[0]
     for l in part.splitlines():
         c = [x.strip() for x in l.strip().strip('|').split('|')]
         if len(c) >= 4 and re.fullmatch(r'[a-z]?\d{2,4}[a-z]?', c[1]):
@@ -540,11 +541,23 @@ def main():
               + ''.join(f'\n  {m}' for m in miss))
         return
     if not a.chapter:
-        sys.exit('cần --chapter chNN (hoặc --more/--zoom/--replace)')
-    items, pages, hows, illus, empty = cmd_chapter(ep, a.chapter, a.remote)
-    uniq = {p['page']: p for p in pages}
-    print(f"{a.chapter}: {len(uniq)} trang / {len(items)} mốc, ~{sum(p['tokens'] for p in uniq.values()):,} token ảnh; khung {hows}; "
-          f"{len(illus)} đoạn minh họa, {len(empty)} mốc không có ứng viên → {ep / 'qa' / 'candidates' / a.chapter / 'index.md'}")
+        sys.exit('cần --chapter chNN[,chMM,...] (hoặc --more/--zoom/--replace)')
+    chs = [c.strip() for c in a.chapter.split(',') if c.strip()]
+    max_par = int((rz.CFG.get('v53') or {}).get('parallel_chapters_max', 4))
+    if len(chs) > max_par:
+        sys.exit(f'song song tối đa {max_par} chương mỗi lô (đang truyền {len(chs)}: {", ".join(chs)}; v5.3)')
+    def _run_one(ch):
+        items, pages, hows, illus, empty = cmd_chapter(ep, ch, a.remote)
+        uniq = {p['page']: p for p in pages}
+        return (f"{ch}: {len(uniq)} trang / {len(items)} mốc, ~{sum(p['tokens'] for p in uniq.values()):,} token ảnh; khung {hows}; "
+                f"{len(illus)} đoạn minh họa, {len(empty)} mốc không có ứng viên → {ep / 'qa' / 'candidates' / ch / 'index.md'}")
+    if len(chs) == 1:
+        print(_run_one(chs[0]))
+    else:
+        from concurrent.futures import ThreadPoolExecutor  # noqa: PLC0415
+        with ThreadPoolExecutor(max_workers=min(len(chs), max_par)) as ex:
+            for msg in ex.map(_run_one, chs):
+                print(msg)
 
 
 if __name__ == '__main__':

@@ -17,9 +17,12 @@ Từ E003 (Sếp chốt 2026-12-06, config captions; caption_checks, doc_look_ch
 "Vai trò, nguồn · năm".
 """
 import argparse
+import copy
 import csv
 import math
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import rz
@@ -1116,9 +1119,572 @@ def reuse_errors(cuts, plan):
     return E
 
 
+def _shift_at(ref, delta: float):
+    """Dịch mốc `at` trong edl.json thêm `delta` giây (dương = muộn hơn, âm = sớm hơn), luôn giữ phần thập phân cho timeline.py."""
+    if isinstance(ref, (int, float)):
+        return round(max(0.0, float(ref) + delta), 2)
+    m = re.match(r'^(.*?)([+-]\d+\.\d+)?$', str(ref).strip())
+    if not m:
+        return ref
+    base, off = m.group(1), float(m.group(2) or 0.0)
+    new_off = round(off + delta, 2)
+    if abs(new_off) < 0.01:
+        return base
+    return f'{base}{new_off:+.2f}'
+
+
+def _shot_allows(sdb: dict, sc: dict, new_dur: float) -> bool:
+    """True nếu không có shots.json, cảnh không phải clip, hoặc kéo dài tới new_dur vẫn nằm trọn trong cùng cảnh danh mục."""
+    if not sdb or sc.get('kind') != 'clip' or not sc.get('src') or sc.get('in') is None:
+        return True
+    import shots as _shots  # noqa: PLC0415
+    t0 = float(sc['in'])
+    sp = rz.clip_speed(sc)
+    return bool(_shots.within(sdb, sc['src'], t0, t0 + new_dur * sp))
+
+
+def _is_special_scene(sc: dict) -> bool:
+    """Cảnh mang yếu tố cấu trúc không nên xóa/gộp tự động."""
+    return bool(sc.get('hero') or sc.get('infocard') or sc.get('speaker_shot') or sc.get('kind') in ('illus', 'sabaan', 'doc'))
+
+
+def _png_alpha_bounds(ep: Path, img_id: str, w_px: float, amin: int) -> tuple[int, int, int, int] | None:
+    """Đo (top_px, bottom_px, w_px, h_px) thực tế của điểm ảnh alpha > amin trong PNG đã co theo bề rộng w_px."""
+    from PIL import Image  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415
+    for p in (ep / 'build' / 'public' / 'img' / f'{img_id}.png', ep / 'media' / 'img' / f'{img_id}.png'):
+        if p.exists():
+            try:
+                with Image.open(p) as im:
+                    a = im.convert('RGBA').getchannel('A')
+                wi = max(1, round(w_px))
+                hi = max(1, round(a.height * wi / a.width))
+                arr = np.asarray(a.resize((wi, hi), Image.BILINEAR)) > amin
+                ys = np.where(arr.any(axis=1))[0]
+                if len(ys):
+                    return int(ys[0]), int(ys[-1]), wi, hi
+                return None
+            except OSError:
+                return None
+    return None
+
+
+def _relocate_callout(c: dict, other_boxes: list, mask, safe: int, gap_min: float) -> dict | None:
+    """Tìm vị trí mới cho chú thích kỹ thuật v5.9 (đúng 45°, ngang 40-180 px, trong khung, không chạm logo/hộp chữ khác/vật)."""
+    ax, ay = float(c['ax']), float(c['ay'])
+    # ưu tiên hướng góc phần tư hiện tại trước, rồi 3 góc còn lại
+    cur_sx = 1 if float(c.get('ex', ax + 80)) >= ax else -1
+    cur_sy = 1 if float(c.get('ey', ay - 80)) >= ay else -1
+    quads = [(cur_sx, cur_sy), (-cur_sx, cur_sy), (cur_sx, -cur_sy), (-cur_sx, -cur_sy)]
+    for leg in (75, 105, 135, 165):
+        for hl in (60, 95, 130):
+            for sx, sy in quads:
+                ex = round(ax + sx * leg)
+                ey = round(ay + sy * leg)
+                lx = round(ex + sx * hl)
+                cand = {**c, 'ex': ex, 'ey': ey, 'lx': lx}
+                b = callout_box(cand)
+                if b[0] < 16 or b[2] > FW - 16 or b[1] < 16 or b[3] > safe - 2:
+                    continue
+                if _gap(b, LOGO_BOX) < gap_min:
+                    continue
+                if any(_gap(b, ob) < gap_min for ob in other_boxes):
+                    continue
+                if mask is not None:
+                    X0, Y0, X1, Y1 = (int(round(v)) for v in (b[0] - 8, b[1] - 8, b[2] + 8, b[3] + 8))
+                    sub = mask[max(0, Y0):min(FH, Y1), max(0, X0):min(FW, X1)]
+                    area = max(1, (X1 - X0) * (Y1 - Y0))
+                    if int(sub.sum()) > 0.005 * area:
+                        continue
+                    y_int = int(round(ey))
+                    if 0 <= y_int < FH:
+                        xs = slice(max(0, int(min(ex, lx))), min(FW, int(max(ex, lx))))
+                        if int(mask[y_int, xs].sum()) > 0:
+                            continue
+                    n = max(1, int(max(abs(ex - ax), abs(ey - ay))))
+                    inside = sum(1 for k in range(1, n + 1)
+                                 if 0 <= int(ay + (ey - ay) * k / n) < FH and 0 <= int(ax + (ex - ax) * k / n) < FW
+                                 and mask[int(ay + (ey - ay) * k / n), int(ax + (ex - ax) * k / n)]) * math.sqrt(2)
+                    if inside > 120:
+                        continue
+                return cand
+    return None
+
+
+def auto_fix_edl(ep: Path, plan: dict, epi: dict, tl: dict, foot: dict, imgs: dict) -> tuple[dict, list[str], list[str]]:
+    """Tự sửa an toàn & idempotent các lỗi cơ học phổ biến trong edl.json (v5.3, Sếp duyệt 2026-12-11).
+    Chỉ sửa cơ học (nhịp < 1 s, chuỗi > 3 cảnh < 2 s, đẩy vật chính khỏi vùng đáy < 180 px, chồng lấn thẻ/callout v5.9,
+    thiếu/sai trường chuẩn); KHÔNG bịa dữ kiện, KHÔNG đổi lời hay ngữ nghĩa. Trả (plan_mới, đã_sửa, cần_AI)."""
+    fixed = copy.deepcopy(plan)
+    applied: list[str] = []
+    skipped: list[str] = []
+    scenes_raw = fixed.get('scenes') or []
+    if not scenes_raw or not epi or not epi.get('scenes'):
+        return fixed, applied, skipped
+
+    content_end = float((tl or {}).get('sources_start', epi.get('duration', 1e9)))
+    by_epi = {s['id']: s for s in epi['scenes']}
+    chs_t = sorted(epi.get('chapters') or [], key=lambda c: c['start'])
+    tl_chs = (tl or {}).get('chapters') or []
+    sdb = rz.load_json(ep / 'qa' / 'shots.json', {}) or {}
+    c6 = rz.cards6(ep)
+    c59 = rz.cards59(ep)
+    V = _v59()
+    P = rz.CFG['pace']
+    K_ic = rz.CFG['infocards']
+    K_dl = rz.CFG['doc_look']
+    K_cap = rz.CFG['captions']
+    floor = FH - int(V.get('sabaan_min_bottom_px', 180))
+    safe = FH - int(V.get('bottom_safe_px', 40))
+    gap_min = float(V.get('text_gap_px', 12))
+    tol = float(V.get('callout_angle_tol', 6))
+    amin = int(V.get('alpha_min', 32))
+
+    # --- 1. Trường chuẩn / nhãn cấm / khóa thừa cơ học ---
+    seen_caps: dict[str, str] = {}
+    for s in scenes_raw:
+        sid = s.get('id', '?')
+        es = by_epi.get(sid)
+        if not rz.symbolbild_legacy(ep) and s.get('label') == 'symbolbild':
+            s.pop('label', None)
+            applied.append(f'{sid}: bỏ nhãn cấm label="symbolbild" (từ E002 chỉ dùng stand_in)')
+        if not rz.ai_label_legacy(ep) and s.get('label') == 'ki':
+            s.pop('label', None)
+            applied.append(f'{sid}: bỏ nhãn cấm label="ki" (từ E002 không nhãn báo AI trên hình)')
+        if rz.pace(ep) and 'short_ok' in s:
+            s.pop('short_ok', None)
+            applied.append(f'{sid}: bỏ trường cũ short_ok (đã thay bằng luật nhịp cảnh)')
+        if es and es.get('start', 0) < content_end and s.get('ch'):
+            exp = [c['id'] for c in chs_t if c['start'] <= es['start'] + 0.05]
+            exp_id = exp[-1] if exp else (tl_chs[0]['id'] if tl_chs else 'ch00')
+            if s['ch'] != exp_id and not (exp_id == 'ch00' and s['ch'] in ('', 'ch00')):
+                old_ch = s.pop('ch')
+                applied.append(f'{sid}: bỏ ô ch="{old_ch}" lệch chương theo thời gian ({exp_id}) để timeline.py tự gán')
+        if s.get('kind') == 'clip' and s.get('push') and es:
+            d = min(es['end'], content_end) - es['start']
+            if d < K_dl['push_min'] - 0.01:
+                s.pop('push', None)
+                applied.append(f'{sid}: bỏ push trên clip {d:.1f} s (< {K_dl["push_min"]:.0f} s, M4)')
+        if isinstance(s.get('caption'), str):
+            norm_c = re.sub(r'\s+', ' ', s['caption']).strip()
+            if norm_c != s['caption']:
+                s['caption'] = norm_c
+                applied.append(f'{sid}: chuẩn hóa khoảng trắng caption')
+            low_c = norm_c.lower()
+            if low_c and low_c in seen_caps:
+                s.pop('caption', None)
+                applied.append(f'{sid}: bỏ caption trùng lặp nguyên văn với {seen_caps[low_c]}')
+            elif low_c:
+                seen_caps[low_c] = sid
+        if c6 and isinstance(s.get('infocard'), dict):
+            ic = s['infocard']
+            extra = sorted(set(ic) - IC_KEYS)
+            if extra:
+                for k in extra:
+                    ic.pop(k, None)
+                applied.append(f'{sid}: bỏ khóa lạ {extra} trong infocard')
+            if isinstance(ic.get('text'), str):
+                nt = re.sub(r'\s+', ' ', ic['text']).strip()
+                if nt != ic['text']:
+                    ic['text'] = nt
+                    applied.append(f'{sid}: chuẩn hóa khoảng trắng infocard.text')
+        if s.get('kind') == 'illus':
+            il = s.setdefault('illus', {})
+            if il.get('method') not in ('a', 'b', 'c', 'd'):
+                lays = il.get('layers') or []
+                if any((imgs or {}).get(ly.get('img'), {}).get('origin') == 'ai' for ly in lays if isinstance(ly, dict)):
+                    il['method'] = 'c'
+                elif lays:
+                    il['method'] = 'b'
+                else:
+                    il['method'] = 'a'
+                applied.append(f'{sid}: bổ sung trường chuẩn illus.method="{il["method"]}"')
+            if not s.get('illus_reason') and rz.v3(ep):
+                skipped.append(f'{sid}: thiếu illus_reason (cần AI ghi lý do nội dung)')
+            # v5.9: đổi vòng tròn nét đứt sang khung 4 góc brackets
+            if c59 and V.get('ban_dashed_circle', True):
+                kept_items, converted = [], []
+                for it in il.get('items') or []:
+                    if isinstance(it, dict) and it.get('tag') == 'circle' and it.get('dashed'):
+                        cx = float(it.get('x', it.get('cx', 960)))
+                        cy = float(it.get('y', it.get('cy', 540)))
+                        r = max(20.0, float(it.get('r', 60)))
+                        br = {'x': round(cx - r), 'y': round(cy - r), 'w': round(2 * r), 'h': round(2 * r)}
+                        for tk in ('at', 'until', 'color'):
+                            if tk in it:
+                                br[tk] = it[tk]
+                        il.setdefault('brackets', []).append(br)
+                        converted.append(br)
+                    else:
+                        kept_items.append(it)
+                if converted:
+                    il['items'] = kept_items
+                    applied.append(f'{sid}: chuyển {len(converted)} vòng tròn nét đứt (circle dashed) sang brackets 4 góc (v5.9)')
+
+    # thẻ lớn góc phải trên (tr) đè logo → dời sang góc trái trên (tl)
+    for c in fixed.get('cards') or []:
+        if isinstance(c, dict) and c.get('pos') == 'tr':
+            c['pos'] = 'tl'
+            applied.append(f'thẻ "{c.get("text", "")}": đổi pos "tr" → "tl" tránh logo R góc phải trên')
+
+    # --- 2. Đẩy vật chính sa bàn / minh họa khỏi vùng đáy < 180 px (v5.9) ---
+    if c59:
+        for s in scenes_raw:
+            sid = s.get('id', '?')
+            if s.get('kind') == 'illus':
+                for ly in (s.get('illus') or {}).get('layers', []):
+                    if ly.get('role', 'subject') == 'bg' or not all(isinstance(ly.get(k), (int, float)) for k in ('x', 'y', 'w')):
+                        continue
+                    img_id = ly.get('img', '')
+                    bnds = _png_alpha_bounds(ep, img_id, ly['w'] * FW, amin)
+                    h_frac = float(ly.get('h', ly['w']))
+                    y0 = (float(ly['y']) - h_frac / 2.0) * FH
+                    if bnds:
+                        top_px, bot_px, _, hi = bnds
+                        low = y0 + bot_px
+                        top_abs = y0 + top_px
+                    else:
+                        low = (float(ly['y']) + h_frac / 2.0) * FH
+                        top_abs = y0
+                    if low > floor:
+                        shift_px = (low - floor) + 12.0
+                        old_y, old_w = ly['y'], ly['w']
+                        if top_abs - shift_px < 40.0 and low > top_abs:
+                            # vật quá cao: co nhẹ tỉ lệ + kéo lên để lọt gọn trong [40, floor - 12]
+                            avail = max(120.0, (floor - 12.0) - 40.0)
+                            scale = min(0.95, avail / max(1.0, low - top_abs))
+                            ly['w'] = round(float(ly['w']) * scale, 4)
+                            if 'h' in ly:
+                                ly['h'] = round(float(ly['h']) * scale, 4)
+                            new_h_frac = float(ly.get('h', ly['w']))
+                            ly['y'] = round(max(0.08 + new_h_frac / 2.0, (floor - 12.0) / FH - (new_h_frac / 2.0)), 4)
+                            applied.append(f'{sid}: đẩy & co lớp {img_id} khỏi vùng đáy < 180 px (y {old_y}→{ly["y"]}, w {old_w}→{ly["w"]})')
+                        else:
+                            ly['y'] = round(float(ly['y']) - shift_px / FH, 4)
+                            applied.append(f'{sid}: đẩy lớp {img_id} lên khỏi vùng đáy < 180 px (y {old_y}→{ly["y"]}, đáy {low:.0f}→≤{floor} px)')
+            elif s.get('kind') == 'sabaan':
+                for it in (s.get('sabaan') or {}).get('items', []):
+                    if not all(isinstance(it.get(k), (int, float)) for k in ('x', 'y', 'w')):
+                        continue
+                    img_id = it.get('img', '')
+                    bnds = _png_alpha_bounds(ep, img_id, it['w'] * FW, amin)
+                    for target_obj, lbl in [(it, 'vị trí đầu')] + ([(it['moveTo'], 'moveTo')] if isinstance(it.get('moveTo'), dict) and isinstance(it['moveTo'].get('y'), (int, float)) else []):
+                        cy = float(target_obj['y']) * FH
+                        if bnds:
+                            top_px, bot_px, _, hi = bnds
+                            low = (cy - hi / 2.0) + bot_px
+                            top_abs = (cy - hi / 2.0) + top_px
+                        else:
+                            hi = float(it['w']) * FW
+                            low = cy + hi / 2.0
+                            top_abs = cy - hi / 2.0
+                        if low > floor:
+                            shift_px = (low - floor) + 12.0
+                            old_y = target_obj['y']
+                            if top_abs - shift_px < 40.0 and target_obj is it:
+                                avail = max(120.0, (floor - 12.0) - 40.0)
+                                scale = min(0.95, avail / max(1.0, low - top_abs))
+                                it['w'] = round(float(it['w']) * scale, 4)
+                            target_obj['y'] = round(max(0.12, float(target_obj['y']) - shift_px / FH), 4)
+                            applied.append(f'{sid}: đẩy vật sa bàn {img_id} ({lbl}) khỏi vùng đáy < 180 px (y {old_y}→{target_obj["y"]})')
+
+    # --- 3. Xử lý chồng lấn thẻ & chú thích v5.9 cơ học ---
+    if c6 or c59:
+        otons = epi.get('otons') or []
+        first_id = next((x['id'] for x in epi['scenes'] if x['kind'] != 'black'), None)
+        first_end = by_epi[first_id]['end'] if first_id in by_epi else 0.0
+        by_raw = {s['id']: s for s in scenes_raw}
+
+        for s in scenes_raw:
+            sid = s.get('id', '?')
+            es = by_epi.get(sid)
+            if not es or es['start'] >= content_end:
+                continue
+            sdur = min(es['end'], content_end) - es['start']
+            # (3a) infocard timing/dur & chapter title overlap
+            if c6 and isinstance(s.get('infocard'), dict):
+                ic = s['infocard']
+                d0, d1 = (V['card_dur'] if c59 else (K_ic['dur_min'], K_ic['dur_max']))
+                at_rel = float(ic.get('at', 0.0))
+                if c59 and 'dur' in ic:
+                    cur_d = float(ic['dur'])
+                    eff_d = min(cur_d, sdur - at_rel)
+                    if not (d0 - 0.01 <= eff_d <= d1 + 0.01):
+                        if sdur >= d0:
+                            ic.pop('dur', None)
+                            if sdur - at_rel < d0:
+                                ic['at'] = round(max(0.0, sdur - d0), 2)
+                            applied.append(f'{sid}: bỏ dur cứng trên infocard để máy tự tính 3-6 s gọn trong cảnh (v5.9)')
+                elif not c59 and 'dur' in ic:
+                    cur_d = float(ic['dur'])
+                    clamped = round(max(d0, min(d1, cur_d, sdur - at_rel)), 2)
+                    if abs(clamped - cur_d) >= 0.05 and d0 - 0.01 <= clamped <= d1 + 0.01:
+                        ic['dur'] = clamped
+                        applied.append(f'{sid}: kẹp infocard.dur {cur_d:.1f}→{clamped:.1f} s')
+                # chồng tên chương → dời sang sau tên chương nếu cảnh còn đủ >= d0
+                ic_start = es['start'] + float(ic.get('at', 0.0))
+                ic_dur = float(ic.get('dur', rz.v59_dur(ic.get('text', '')) if c59 else K_ic['dur']))
+                for ch in chs_t:
+                    t_end = ch['start'] + float(ch.get('titleDur', 3.2)) + 0.35
+                    if overlap(ic_start, ic_start + ic_dur, ch['start'], t_end):
+                        new_at = round(max(0.0, t_end - es['start']), 2)
+                        if es['end'] - (es['start'] + new_at) >= d0:
+                            ic['at'] = new_at
+                            applied.append(f'{sid}: dời infocard.at={new_at} s ra sau tên chương {ch["id"]}')
+                        else:
+                            skipped.append(f'{sid}: infocard chồng tên chương {ch["id"]} nhưng cảnh quá ngắn để dời')
+                        break
+
+            # (3b) hero card (v5.9): hook timing, chapter overlap, dur, bl↔tl collision flip
+            if c59 and isinstance(s.get('hero'), dict):
+                h = s['hero']
+                lo_h, hi_h = V.get('hero_dur', [3.5, 6.0])
+                after = float(V.get('hook_card_after_cut', 0.3))
+                by_lim = float(V.get('hook_card_by', 7.0))
+                h_start = es['start'] + float(h.get('at', 0.0))
+                if sid != first_id and h_start <= by_lim + 0.01 and h_start < first_end + after - 0.01:
+                    new_at = round(max(0.0, first_end + after - es['start']), 2)
+                    if es['start'] + new_at <= by_lim + 0.01:
+                        h['at'] = new_at
+                        applied.append(f'{sid}: chỉnh hero.at={new_at} s để bật từ lần chuyển cảnh đầu + {after} s (v5.9)')
+                if 'dur' in h:
+                    hd = float(h['dur'])
+                    if not (lo_h - 0.01 <= min(hd, es['end'] - (es['start'] + float(h.get('at', 0.0)))) <= hi_h + 0.01) and sdur >= lo_h:
+                        h.pop('dur', None)
+                        applied.append(f'{sid}: bỏ hero.dur cứng ({hd:.1f} s) để máy tự tính {lo_h:g}-{hi_h:g} s (v5.9)')
+                h_start = es['start'] + float(h.get('at', 0.0))
+                h_dur = float(h.get('dur', rz.v59_dur(f"{h.get('kicker', '')}{h.get('head', '')}", 'hero')))
+                for ch in chs_t:
+                    t_end = ch['start'] + float(ch.get('titleDur', 3.2)) + 0.35
+                    if overlap(h_start, h_start + h_dur, ch['start'], t_end):
+                        new_at = round(max(0.0, t_end - es['start']), 2)
+                        if es['end'] - (es['start'] + new_at) >= lo_h:
+                            h['at'] = new_at
+                            applied.append(f'{sid}: dời hero.at={new_at} s ra sau tên chương {ch["id"]}')
+                        break
+                # lật pos bl ↔ tl nếu chồng infocard/caption góc dưới trái
+                has_bl_card = bool(s.get('infocard') or s.get('caption'))
+                if has_bl_card and h.get('pos', 'bl') == 'bl':
+                    hb = hero_box({**h, 'at': 'bl'})
+                    txt2 = (s.get('infocard') or {}).get('text') or s.get('caption') or ''
+                    c2b = card2_box(txt2, top=False)
+                    if _gap(hb, c2b) < gap_min:
+                        h['pos'] = 'tl'
+                        applied.append(f'{sid}: đổi hero.pos "bl" → "tl" tránh chồng thẻ/chú thích góc dưới trái (v5.9)')
+
+            # (3c) callouts v5.9: ép góc 45°, đoạn ngang 40-180 px, né vùng đáy 40 px / logo / hộp chữ / vật
+            if c59:
+                call_lists = []
+                if isinstance((s.get('illus') or {}).get('callouts'), list):
+                    call_lists.append(s['illus']['callouts'])
+                if isinstance(s.get('callouts'), list):
+                    call_lists.append(s['callouts'])
+                if call_lists:
+                    W_dummy: list[str] = []
+                    es_eff = copy.deepcopy(es)
+                    if es_eff.get('kind') == 'illus' and isinstance(s.get('illus'), dict):
+                        by_img = {ly.get('img'): ly for ly in (s['illus'].get('layers') or []) if isinstance(ly, dict)}
+                        for ely in (es_eff.get('illus') or {}).get('layers', []):
+                            img_k = Path(str(ely.get('src', ''))).stem
+                            if img_k in by_img:
+                                for fk in ('x', 'y', 'w', 'h'):
+                                    if fk in by_img[img_k]:
+                                        ely[fk] = by_img[img_k][fk]
+                    elif es_eff.get('kind') == 'sabaan' and isinstance(s.get('sabaan'), dict):
+                        for eit, sit in zip((es_eff.get('sabaan') or {}).get('items', []), s['sabaan'].get('items') or []):
+                            for fk in ('x', 'y', 'w'):
+                                if fk in sit:
+                                    eit[fk] = sit[fk]
+                            if isinstance(sit.get('moveTo'), dict) and isinstance(eit.get('moveTo'), dict):
+                                for fk in ('x', 'y'):
+                                    if fk in sit['moveTo']:
+                                        eit['moveTo'][fk] = sit['moveTo'][fk]
+                    mask, _ = object_mask(ep, es_eff, s, W_dummy)
+                    fixed_boxes = []
+                    in_ot = lambda a, b: any(overlap(a, b, o['start'], o['start'] + o['dur']) for o in otons)  # noqa: E731
+                    if s.get('infocard'):
+                        ic_s = es['start'] + float(s['infocard'].get('at', 0.0))
+                        ic_e = ic_s + float(s['infocard'].get('dur', 3.5))
+                        fixed_boxes.append(card2_box(s['infocard'].get('text', ''), top=in_ot(ic_s, ic_e)))
+                    if s.get('caption'):
+                        fixed_boxes.append(card2_box(s['caption'], top=in_ot(es['start'], es['start'] + float(K_cap.get('show', 3.5)))))
+                    if s.get('hero'):
+                        h0 = s['hero']
+                        fixed_boxes.append(hero_box({**h0, 'at': h0.get('pos', 'bl')}))
+                    placed_boxes = list(fixed_boxes)
+                    for clist in call_lists:
+                        for c in clist:
+                            if not all(isinstance(c.get(k), (int, float)) for k in ('ax', 'ay', 'ex', 'ey', 'lx')):
+                                continue
+                            ax, ay, ex, ey, lx = float(c['ax']), float(c['ay']), float(c['ex']), float(c['ey']), float(c['lx'])
+                            dx, dy = abs(ex - ax), abs(ey - ay)
+                            ang = math.degrees(math.atan2(dy, dx)) if dx or dy else 0.0
+                            hl = abs(lx - ex)
+                            geom_bad = not (60 - 0.5 <= math.hypot(dx, dy) <= 255) or abs(ang - 45) > tol or not (40 - 0.5 <= hl <= 180 + 0.5)
+                            b = callout_box(c)
+                            pos_bad = (b[3] > safe + 0.5 or _gap(b, LOGO_BOX) < 0 or any(_gap(b, ob) < gap_min - 0.01 for ob in placed_boxes))
+                            mask_bad = False
+                            if mask is not None and not pos_bad:
+                                X0, Y0, X1, Y1 = (int(round(v)) for v in (b[0] - 8, b[1] - 8, b[2] + 8, b[3] + 8))
+                                sub = mask[max(0, Y0):min(FH, Y1), max(0, X0):min(FW, X1)]
+                                area = max(1, (X1 - X0) * (Y1 - Y0))
+                                if int(sub.sum()) > 0.005 * area:
+                                    mask_bad = True
+                                else:
+                                    y_int = int(round(ey))
+                                    if 0 <= y_int < FH:
+                                        xs = slice(max(0, int(min(ex, lx))), min(FW, int(max(ex, lx))))
+                                        if int(mask[y_int, xs].sum()) > 0:
+                                            mask_bad = True
+                            if geom_bad or pos_bad or mask_bad:
+                                reloc = _relocate_callout(c, placed_boxes, mask, safe, gap_min)
+                                if reloc is not None:
+                                    old_pos = f'({c["ex"]},{c["ey"]},{c["lx"]})'
+                                    c['ex'], c['ey'], c['lx'] = reloc['ex'], reloc['ey'], reloc['lx']
+                                    applied.append(f'{sid}: chỉnh callout "{c.get("text", "")}" {old_pos}→({c["ex"]},{c["ey"]},{c["lx"]}) (45°/né chồng lấn v5.9)')
+                                else:
+                                    # tối thiểu vẫn chuẩn hóa góc 45° + đoạn ngang nếu chỉ lỗi hình học
+                                    if geom_bad and not pos_bad and not mask_bad:
+                                        sx = 1 if ex >= ax else -1
+                                        sy = 1 if ey >= ay else -1
+                                        leg = min(180, max(60, round((dx + dy) / 2.0)))
+                                        nhl = min(180, max(40, round(hl)))
+                                        c['ex'], c['ey'] = round(ax + sx * leg), round(ay + sy * leg)
+                                        c['lx'] = round(c['ex'] + sx * nhl)
+                                        applied.append(f'{sid}: chuẩn hóa hình học 45°/đoạn ngang cho callout "{c.get("text", "")}"')
+                                    else:
+                                        skipped.append(f'{sid}: không tìm được vị trí tự động cho callout "{c.get("text", "")}" (cần chỉnh tay/AI)')
+                            placed_boxes.append(callout_box(c))
+
+        # (3d) Hai lớp chữ góc dưới trái (infocard/caption) chồng nhau < 0,3 s → đẩy at của thẻ sau hoặc thu gọn dur thẻ trước
+        if c6:
+            bl_layers = []
+            for s in scenes_raw:
+                es = by_epi.get(s.get('id', ''))
+                if not es or es['start'] >= content_end:
+                    continue
+                if s.get('caption') and not s.get('infocard'):
+                    bl_layers.append((es['start'], es['start'] + float(K_cap.get('show', 3.5)), s['id'], 'caption'))
+                elif isinstance(s.get('infocard'), dict):
+                    ic = s['infocard']
+                    t0 = es['start'] + float(ic.get('at', 0.0))
+                    d0_ic = float(ic.get('dur', rz.v59_dur(ic.get('text', '')) if c59 else K_ic['dur']))
+                    bl_layers.append((t0, t0 + d0_ic, s['id'], 'infocard'))
+            bl_layers.sort()
+            ic_gap = float(K_ic.get('gap', 0.3))
+            dmin_ic = float(V['card_dur'][0] if c59 else K_ic['dur_min'])
+            for (a0, a1, ia, ka), (b0, b1, ib, kb) in zip(bl_layers, bl_layers[1:]):
+                if b0 < a1 + ic_gap - 0.01:
+                    need = round((a1 + ic_gap + 0.05) - b0, 2)
+                    sb = by_raw.get(ib)
+                    esb = by_epi.get(ib)
+                    if kb == 'infocard' and sb and esb and esb['end'] - (b0 + need) >= dmin_ic:
+                        sb['infocard']['at'] = round(float(sb['infocard'].get('at', 0.0)) + need, 2)
+                        applied.append(f'{ib}: đẩy infocard.at thêm +{need:.2f} s để cách {ka} của {ia} ≥ {ic_gap} s')
+                    else:
+                        sa = by_raw.get(ia)
+                        if ka == 'infocard' and sa and (a1 - a0) - need >= dmin_ic:
+                            sa['infocard']['dur'] = round(max(dmin_ic, (b0 - ic_gap - 0.05) - a0), 2)
+                            applied.append(f'{ia}: rút gọn infocard.dur còn {sa["infocard"]["dur"]:.2f} s để cách {kb} của {ib} ≥ {ic_gap} s')
+
+    # --- 4. Nhịp cảnh: cảnh < 1 s và > 3 cảnh < 2 s liền nhau (luật pace, từ E002) ---
+    if rz.pace(ep):
+        min_sc = float(P.get('min_scene', 1.0))
+        short_lt = float(P.get('short_lt', 2.0))
+        run_max = int(P.get('short_run_max', 3))
+        # dựng danh sách làm việc (index trong scenes_raw, start, end, ch) cho các cảnh trước content_end
+        work = []
+        for s in scenes_raw:
+            es = by_epi.get(s.get('id', ''))
+            if es:
+                work.append({'s': s, 'start': float(es['start']), 'end': min(float(es['end']), content_end) if es['start'] < content_end else float(es['end']),
+                             'ch': es.get('ch') or s.get('ch') or '', 'in_content': es['start'] < content_end})
+
+        # 4a. Cảnh < 1 s: gộp an toàn vào cảnh liền trước (cùng chương, không phải cảnh đặc biệt) hoặc dịch nhẹ mốc biên
+        i = 0
+        while i < len(work):
+            w = work[i]
+            dur_w = w['end'] - w['start']
+            if not w['in_content'] or w['s'].get('kind') == 'black' or dur_w >= min_sc - 0.01:
+                i += 1
+                continue
+            sid = w['s'].get('id', '?')
+            merged = False
+            if i > 0 and work[i - 1]['ch'] == w['ch'] and work[i - 1]['s'].get('kind') != 'black' and not _is_special_scene(w['s']):
+                prev_w = work[i - 1]
+                new_prev_dur = (w['end'] - prev_w['start'])
+                if _shot_allows(sdb, prev_w['s'], new_prev_dur):
+                    prev_w['end'] = w['end']
+                    work.pop(i)
+                    applied.append(f'{sid}: gộp cảnh ngắn {dur_w:.2f} s (< {min_sc:.0f} s) vào cảnh liền trước {prev_w["s"].get("id")}')
+                    merged = True
+            if merged:
+                continue
+            # nếu không gộp được vào trước (vd cảnh đặc biệt hoặc đầu chương): thử đẩy mốc cảnh sau muộn hơn hoặc kéo mốc cảnh này sớm hơn
+            need = round(min_sc + 0.08 - dur_w, 2)
+            if i + 1 < len(work) and work[i + 1]['in_content'] and work[i + 1]['ch'] == w['ch'] and (work[i + 1]['end'] - work[i + 1]['start']) - need >= 1.5 and work[i + 1]['s'].get('at') is not None:
+                nxt = work[i + 1]
+                nxt['s']['at'] = _shift_at(nxt['s']['at'], +need)
+                w['end'] = round(w['end'] + need, 3)
+                nxt['start'] = w['end']
+                applied.append(f'{sid}: đẩy mốc {nxt["s"].get("id")} +{need:.2f} s để {sid} đủ ≥ {min_sc:.0f} s ({dur_w:.2f}→{w["end"] - w["start"]:.2f} s)')
+            elif i > 0 and work[i - 1]['ch'] == w['ch'] and (work[i - 1]['end'] - work[i - 1]['start']) - need >= 1.5 and w['s'].get('at') is not None:
+                prev_w = work[i - 1]
+                w['s']['at'] = _shift_at(w['s']['at'], -need)
+                prev_w['end'] = round(prev_w['end'] - need, 3)
+                w['start'] = prev_w['end']
+                applied.append(f'{sid}: kéo mốc {sid} -{need:.2f} s để đủ ≥ {min_sc:.0f} s ({dur_w:.2f}→{w["end"] - w["start"]:.2f} s)')
+            else:
+                skipped.append(f'{sid}: cảnh {dur_w:.2f} s (< {min_sc:.0f} s) không thể tự gộp/dịch an toàn (cần AI sửa)')
+            i += 1
+
+        # 4b. > 3 cảnh < 2 s liền nhau (không montage_ok): gộp cặp an toàn trong chuỗi để phá chuỗi thành ≤ 3
+        changed_run = True
+        while changed_run:
+            changed_run = False
+            run_idx: list[int] = []
+            for idx in range(len(work) + 1):
+                w = work[idx] if idx < len(work) else None
+                is_short = bool(w and w['in_content'] and w['s'].get('kind') != 'black' and (w['end'] - w['start']) < short_lt - 0.01)
+                if is_short:
+                    run_idx.append(idx)
+                    continue
+                if len(run_idx) > run_max:
+                    montage_all = all(isinstance(work[k]['s'].get('montage_ok'), str) and work[k]['s']['montage_ok'].strip() for k in run_idx)
+                    if not montage_all:
+                        # ưu tiên gộp cặp tại điểm phá chuỗi (run_idx[2] + run_idx[3]), rồi các cặp khác cùng chương
+                        cand_pos = [min(run_max, len(run_idx) - 1)] + [p for p in range(1, len(run_idx)) if p != min(run_max, len(run_idx) - 1)]
+                        broke = False
+                        for pos in cand_pos:
+                            k_drop = run_idx[pos]
+                            k_keep = run_idx[pos - 1]
+                            wd, wk = work[k_drop], work[k_keep]
+                            if wd['ch'] == wk['ch'] and not _is_special_scene(wd['s']) and _shot_allows(sdb, wk['s'], wd['end'] - wk['start']):
+                                wk['end'] = wd['end']
+                                drop_id = wd['s'].get('id', '?')
+                                keep_id = wk['s'].get('id', '?')
+                                work.pop(k_drop)
+                                applied.append(f'{keep_id}+{drop_id}: gộp để phá chuỗi {len(run_idx)} cảnh < {short_lt:.0f} s liền nhau (tối đa {run_max})')
+                                changed_run = True
+                                broke = True
+                                break
+                        if broke:
+                            break
+                        skipped.append(f'{work[run_idx[0]]["s"].get("id")}..{work[run_idx[-1]]["s"].get("id")}: chuỗi {len(run_idx)} cảnh < {short_lt:.0f} s không tự gộp được (cần AI sửa hoặc khai montage_ok)')
+                run_idx = []
+
+        # giữ nguyên mọi cảnh không có trong by_epi nếu có (tránh mất cảnh ngoài timeline)
+        untracked = [s for s in scenes_raw if s.get('id', '') not in by_epi]
+        fixed['scenes'] = [w['s'] for w in work] + untracked
+
+    return fixed, applied, skipped
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('episode')
+    ap.add_argument('--auto-fix', action='store_true', help='v5.3: tự sửa an toàn các lỗi cơ học EDL rồi chạy lại timeline + lint (idempotent)')
+    ap.add_argument('--dry-run', action='store_true', help='với --auto-fix: chỉ báo các dòng sẽ tự sửa, không ghi edl.json')
     a = ap.parse_args()
     ep = rz.episode_dir(a.episode)
     rz.guard(ep)
@@ -1129,6 +1695,29 @@ def main():
     foot = rz.load_yaml(ep / 'footage.yaml')
     imgs = rz.load_yaml(ep / 'images.yaml')
     oton = rz.load_yaml(ep / 'oton.yaml')
+    auto_applied: list[str] = []
+    auto_skipped: list[str] = []
+    if a.auto_fix:
+        edl_path = ep / 'edl.json'
+        plan0 = rz.load_json(edl_path, {})
+        fixed_plan, auto_applied, auto_skipped = auto_fix_edl(ep, plan0, epi, tl, foot, imgs)
+        if auto_applied and not a.dry_run:
+            rz.save_json(edl_path, fixed_plan)
+            rz.log(ep, f'plan_lint --auto-fix: tự sửa {len(auto_applied)} lỗi cơ học trong edl.json')
+            if (ep / 'script.de.md').exists() and (ep / 'voice').exists():
+                r_tl = subprocess.run([sys.executable, str(Path(__file__).parent / 'timeline.py'), str(ep)],
+                                      capture_output=True, text=True)
+                if r_tl.returncode != 0:
+                    raise SystemExit(f'plan_lint --auto-fix: timeline.py lỗi sau khi tự sửa:\n{r_tl.stderr or r_tl.stdout}')
+                tl, epi, cuts, aud = (rz.load_json(b / n) for n in ('timeline.json', 'episode.json', 'cuts.json', 'audio_plan.json'))
+        if a.dry_run:
+            print(f'# plan_lint --auto-fix --dry-run ({rz.code_of(ep)})')
+            print(f'Đã tìm thấy {len(auto_applied)} lỗi cơ học tự sửa được, {len(auto_skipped)} mục cần AI sửa:')
+            for x in auto_applied:
+                print(f'  [TỰ SỬA] {x}')
+            for x in auto_skipped:
+                print(f'  [CẦN AI] {x}')
+            return
     ctx = {s['id']: s for s in tl['scenes_ctx']}
     E, W = [], []
     content_end = tl['sources_start']
@@ -1380,13 +1969,20 @@ def main():
             W.append(f'bài {m["file"]} chạy {(m["to"] - m["from"]) / 60:.1f} phút (B.2: đổi bài ở cú rẽ, khoảng 2,5-3 phút)')
 
     out = ep / 'qa' / 'plan_lint.md'
+    auto_block = ''
+    if a.auto_fix:
+        auto_block = ('\n## Tự sửa cơ học (--auto-fix)\n'
+                      + (''.join(f'- [ĐÃ TỰ SỬA] {x}\n' for x in auto_applied) if auto_applied else '- Không có lỗi cơ học nào cần tự sửa (idempotent).\n')
+                      + (''.join(f'- [KHÔNG TỰ SỬA, CẦN AI] {x}\n' for x in auto_skipped) if auto_skipped else '')
+                      + f'- Tổng kết --auto-fix: đã tự sửa **{len(auto_applied)}** mục, còn **{len(E)}** lỗi cần AI/người sửa.\n')
+    err_hdr = '## Lỗi (còn cần AI/người sửa)\n' if a.auto_fix else '## Lỗi\n'
     out.write_text('# Lớp chặn 1: kiểm kế hoạch cảnh\n\n'
                    f'Kết luận: **{"ĐẠT" if not E else "KHÔNG ĐẠT"}** ({len(E)} lỗi, {len(W)} cảnh báo)\n\n'
                    f'- Nội dung {minutes:.1f} phút, {len(epi["scenes"])} cảnh, tư liệu thật {ratio:.1%} (video thuần {vratio:.1%}, '
                    f'ảnh/tài liệu gốc có chuyển động {aratio:.1%}; sàn {lo_total:.0%}/{lo_first:.0%}/{lo_win:.0%}{", sàn riêng" if F.get("by") else ""})\n'
                    f'- Từng đoạn 6 phút: {"; ".join(win_rows)}\n'
-                   f'- Thẻ {len(cards)}/{budget}; ảnh AI trông như thật {ki} cảnh, minh họa {ill} cảnh; sa bàn {len(sab)} khối\n\n'
-                   '## Lỗi\n' + ''.join(f'- {x}\n' for x in E) + '\n## Cảnh báo\n' + ''.join(f'- {x}\n' for x in W), encoding='utf-8')
+                   f'- Thẻ {len(cards)}/{budget}; ảnh AI trông như thật {ki} cảnh, minh họa {ill} cảnh; sa bàn {len(sab)} khối\n'
+                   + auto_block + '\n' + err_hdr + ''.join(f'- {x}\n' for x in E) + '\n## Cảnh báo\n' + ''.join(f'- {x}\n' for x in W), encoding='utf-8')
     rz.gate_log(ep, 'plan-lint', 'ĐẠT' if not E else 'KHÔNG ĐẠT', 'plan_lint.py', out, note=f'{len(E)} lỗi',
                 in_sha=sigs.current(ep, 'plan-lint'))
     rz.set_status(ep, real_ratio=round(ratio, 3), video_ratio=round(vratio, 3), still_ratio=round(aratio, 3), cards=len(cards), ai_images={'ki': ki, 'illustration': ill}, step='4b-ke-hoach')

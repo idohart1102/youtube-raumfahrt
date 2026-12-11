@@ -1,6 +1,8 @@
-"""Gói đầu vào cho từng phiên làm việc (luồng v5 / v5.1, research/model-roles-v5.md 4.3, 4.5; áp từ E006). Người điều phối/người chạy máy
-chạy lệnh này, đưa model làm việc (Opus 5.5 Medium hoặc Neon Medium ở ke-hoach-chuong / sua-noi-dung) đúng một file gói
-(qa/packs/<phiên>[_chNN].md) thay vì để tự mở file lớn.
+"""Gói đầu vào cho từng phiên làm việc (luồng v5 / v5.3, Sếp duyệt 2026-12-11; áp từ E010+). Người điều phối/người chạy máy
+chạy lệnh này, đưa Opus 5.5 Medium (11 vai sáng tạo cố định) đúng một file gói (qa/packs/<phiên>[_chNN].md) thay vì tự mở file lớn.
+Luật cứng chống nổ ngữ cảnh (v5.3): mỗi phiên ≤ 35 lượt, chỉ 1 chương hoặc nhóm tối đa 2 chương (--chapter ch01,ch02);
+cấm gom 8-10 chương hay toàn bộ ảnh ghép vào 1 phiên dài. Sửa lỗi cơ học (plan_lint, căn đáy ≥ 180 px, YAML/JSON):
+chạy plan_lint.py --auto-fix trước, còn sót mới gọi Gemini 4 Neon Medium, cấm gọi Opus.
 
   .venv/bin/python core/scripts/pack.py E006 --session viet-kich-ban
   .venv/bin/python core/scripts/pack.py E006 --session ke-hoach-chuong --chapter ch03     # cần candidates.py --chapter ch03 trước
@@ -29,7 +31,10 @@ import roles
 import rz
 
 R = rz.CFG.get('roles_v5') or {}
+V53 = rz.CFG.get('v53') or {}
 MAX = int(R.get('pack_max_tokens', 60000))
+MAX_CH = int(V53.get('max_chapters_per_session', 2))
+MAX_TURNS = int(V53.get('max_turns_per_session', 35))
 CPT = 2.8
 FORBID = [re.compile(p) for p in (r'(^|/)edl\.json$', r'(^|/)qa/gates\.jsonl$', r'(^|/)log\.md$', r'(^|/)qa/qc-[^/]+\.md$',
                                   r'(^|/)qa/vs-reference[^/]*\.md$', r'(^|/)qa/sheet_review\.md$', r'(^|/)qa/gemini_runs\.jsonl$',
@@ -231,10 +236,32 @@ def images_of(paths, each=1700):
     return [(p, each) for p in paths if p.exists()]
 
 
+def parse_chapters(ch_arg: str) -> list[str]:
+    """Tách danh sách chương từ --chapter (vd 'ch01' hoặc 'ch01,ch02'). Chặn khi > v53.max_chapters_per_session (2 chương/phiên)."""
+    chs = [c.strip() for c in str(ch_arg or '').split(',') if c.strip()]
+    if len(chs) > MAX_CH:
+        sys.exit(f'CHẶN chống nổ ngữ cảnh (v5.3): một phiên chỉ nhận tối đa {MAX_CH} chương (đang truyền {len(chs)}: {", ".join(chs)}). '
+                 f'Chia thành nhiều phiên ngắn (≤ {MAX_TURNS} lượt/phiên), có thể chạy song song 3-4 chương bằng nhiều phiên độc lập.')
+    return chs
+
+
+def _join_ch(fn, ep, chs: list[str]) -> str:
+    parts = [fn(ep, c) for c in chs]
+    return '\n\n'.join(p for p in parts if p)
+
+
+def _join_cand_pages(ep, chs: list[str]) -> list[tuple[Path, int]]:
+    out = []
+    for c in chs:
+        out += cand_pages(ep, c)
+    return out
+
+
 # ---------- phiên (bảng 4.3) ----------
 # (nhãn, hàm → chữ | ('img', [(đường dẫn, token)]), ưu tiên 1 = giữ nhất)
 def S(ep, a):
-    ch = a.chapter
+    chs = parse_chapters(a.chapter) if a.chapter else []
+    ch = '+'.join(chs)
     playbook = ('Sổ tay đạo diễn (craft-playbook H)', lambda: read(ep, 'docs/craft-playbook.md', 'H. Sổ tay đạo diễn'), 1)
     adds = [(f'Thêm: {x}', (lambda x=x: read(ep, x, cap=40000)), 2) for x in a.add]
     return {
@@ -260,20 +287,20 @@ def S(ep, a):
                             ('Tư liệu tóm tắt', lambda: footage_summary(ep), 2), ('Ứng viên hình mở', lambda: read(ep, '@hook.yaml'), 2),
                             ('Bảng phủ hiện tại', lambda: read(ep, '@coverage.md'), 2),
                             ('Thực thể (facts.md)', lambda: read(ep, '@facts.md', 'Thực thể'), 2)],
-        'ke-hoach-chuong': adds + [(f'Kịch bản {ch} + mốc giọng', lambda: script_chapter(ep, ch), 1),
-                                   (f'Ý đồ hình {ch}', lambda: chapter_intent(ep, ch), 1), playbook,
-                                   (f'Tờ ứng viên {ch} (chỉ mục)', lambda: read(ep, f'@qa/candidates/{ch}/index.md'), 1),
-                                   (f'Lỗi lint mang nghĩa {ch}', lambda: lint_lines(ep, ch), 2),
-                                   (f'Cảnh hiện có {ch} (edl theo chương)', lambda: edl_chapter(ep, ch), 3),
-                                   (f'Trang tờ ứng viên {ch}', lambda: ('img', cand_pages(ep, ch)), 1)],
-        'minh-hoa': adds + [(f'Đoạn minh họa {ch} + dữ kiện', lambda: illus_rows(ep, ch), 1),
+        'ke-hoach-chuong': adds + [(f'Kịch bản {ch} + mốc giọng', lambda: _join_ch(script_chapter, ep, chs), 1),
+                                   (f'Ý đồ hình {ch}', lambda: _join_ch(chapter_intent, ep, chs), 1), playbook,
+                                   (f'Tờ ứng viên {ch} (chỉ mục)', lambda: '\n\n'.join(read(ep, f'@qa/candidates/{c}/index.md') for c in chs if read(ep, f'@qa/candidates/{c}/index.md')), 1),
+                                   (f'Lỗi lint mang nghĩa {ch}', lambda: _join_ch(lint_lines, ep, chs), 2),
+                                   (f'Cảnh hiện có {ch} (edl theo chương)', lambda: _join_ch(edl_chapter, ep, chs), 3),
+                                   (f'Trang tờ ứng viên {ch}', lambda: ('img', _join_cand_pages(ep, chs)), 1)],
+        'minh-hoa': adds + [(f'Đoạn minh họa {ch} + dữ kiện', lambda: _join_ch(illus_rows, ep, chs), 1),
                             ('Ảnh/asset đã khai (images.yaml)', lambda: read(ep, '@images.yaml'), 2),
                             ('Luật sa bàn (sổ tay B.5)', lambda: read(ep, 'docs/craft-playbook.md', 'B. Hình và âm thanh', cap=30000), 2),
-                            (f'Kịch bản {ch} + mốc giọng', lambda: script_chapter(ep, ch), 2)],
-        'sua-noi-dung': adds + [(f'GPT soi ảnh ghép {ch} (dòng cần sửa)', lambda: sheet_rows(ep, ch), 1),
-                                (f'Phiếu chương {ch} (dòng lỗi)', lambda: error_lines(last(ep, f'qa/qc-chapter_{ch}_v*.md'), ch), 1),
+                            (f'Kịch bản {ch} + mốc giọng', lambda: _join_ch(script_chapter, ep, chs), 2)],
+        'sua-noi-dung': adds + [(f'GPT soi ảnh ghép {ch} (dòng cần sửa)', lambda: _join_ch(sheet_rows, ep, chs), 1),
+                                (f'Phiếu chương {ch} (dòng lỗi)', lambda: '\n\n'.join(error_lines(last(ep, f'qa/qc-chapter_{c}_v*.md'), c) for c in chs if error_lines(last(ep, f'qa/qc-chapter_{c}_v*.md'), c)), 1),
                                 ('Tờ thay thế (chỉ mục)', lambda: read(ep, '@qa/candidates/thay/index.md'), 1),
-                                (f'Cảnh {ch} (edl theo chương)', lambda: edl_chapter(ep, ch), 2),
+                                (f'Cảnh {ch} (edl theo chương)', lambda: _join_ch(edl_chapter, ep, chs), 2),
                                 ('Trang tờ thay thế', lambda: ('img', cand_pages(ep, 'thay')), 1)],
         'thumbnail': adds + [('Đề đã duyệt', lambda: ep_head(ep), 1), ('Tờ mẫu tao-thumbnail', lambda: read(ep, '@goi-dang/thumb-phieu.md', cap=12000), 1),
                              ('Máy kiểm metadata', lambda: read(ep, '@qa/meta_check.md', cap=6000), 1), ('Lời hứa', lambda: read(ep, '@promise.md'), 1),
@@ -332,7 +359,8 @@ def fit(parts, budget):
 
 
 def write(ep, a, parts, dropped, part_no=0, n_parts=1):
-    name = a.session + (f'_{a.chapter}' if a.chapter else '') + (f'_p{part_no}' if n_parts > 1 else '')
+    ch_tag = a.chapter.replace(',', '-') if a.chapter else ''
+    name = a.session + (f'_{ch_tag}' if ch_tag else '') + (f'_p{part_no}' if n_parts > 1 else '')
     out_dir = (ep / 'qa' / 'packs') if ep else (rz.ROOT / 'research' / 'runs' / 'packs')
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / f'{name}.md'
@@ -342,6 +370,7 @@ def write(ep, a, parts, dropped, part_no=0, n_parts=1):
     L = [f"# Gói phiên {who}: {a.session}{' ' + a.chapter if a.chapter else ''}{f' (phần {part_no}/{n_parts})' if n_parts > 1 else ''}"
          f"{' · ' + rz.code_of(ep) if ep else ''}",
          f"Model {spec['model']}, mức **{spec['effort']}** ({spec['source']}). Ước **{total:,} token** / trần {MAX:,}.",
+         f"Luật cứng chống nổ ngữ cảnh (v5.3): tối đa **{MAX_TURNS} lượt/phiên** (1 chương hoặc tối đa {MAX_CH} chương/phiên); cấm gom 8-10 chương hay toàn bộ ảnh ghép vào 1 phiên dài. Lỗi cơ học (plan_lint, căn đáy ≥ 180 px, YAML/JSON): chạy `plan_lint.py --auto-fix` trước, còn sót mới gọi `gemini-4-neon-medium`, cấm gọi Opus.",
          'Không mở edl.json cả tập, qa/gates.jsonl, log.md, phiếu chấm nguyên file (4.3, 4.5); cần thêm thì xin người chạy máy trích.', '',
          '| Phần | Ước token | Ghi chú |', '|---|---|---|']
     L += [f"| {p['label']} | {p['tokens']:,} | {'bỏ (ưu tiên thấp)' if p.get('dropped') else 'chưa có' if p.get('missing') else ''} |"

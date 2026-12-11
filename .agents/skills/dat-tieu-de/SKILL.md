@@ -5,9 +5,9 @@ description: Đặt và chọn tiêu đề video cho kênh Raumzeugen (và kênh
 
 # Đặt tiêu đề từ mẫu thắng thật (Sếp duyệt phương pháp 2026-12-06)
 
-## Phân vai v5 (từ E006; E004, E005 giữ cách cũ bên dưới)
-Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` mục 12; máy: `roles.py`, `runner.py`, `core/runner_perms.yaml`. Người chạy máy chỉ làm việc cơ học (danh sách 4.4), lệnh lấy từ `runner.py cmd <bước> --ep <mã>`; hỏng 2 lần cùng việc thì `--skip 1` (người kế), ghi `log.md`. Mọi việc đổi chữ kịch bản, nguồn, nghĩa cảnh, ngoại lệ về Opus. Phiên Opus nhận đúng một gói `pack.py <mã> --session <phiên>` (≤ 60k token), không tự mở `edl.json` cả tập, `gates.jsonl`, `log.md`, phiếu nguyên file.
-- vidIQ (nhánh A, chấm `vidiq_score_title`): Sonnet 5.5 Medium (điều phối bước này là Sonnet). Rút khung, viết nháp, chọn top 3: Opus Medium trong phiên `loc-de` (phiếu đề) hoặc `dong-goi` (gđ1). Sếp duyệt qua MrBeast.
+## Phân vai & tốc độ cố định v5.3 (từ E010+; E006–E009 theo v5/v5.1; E004–E005 cách cũ)
+Căn cứ: `docs/pipeline.md` mục 12 & 17; `core/config.yaml` (`roles_v5`, `v53`); máy: `roles.py`, `runner.py`, `core/runner_perms.yaml`. Điều phối tập mở trên Antigravity (`gemini-4-neon-medium`), cấm mở phiên dài Claude điều phối cả tập. Phiên Opus nhận đúng một gói `pack.py <mã> --session <phiên>` (≤ 60k token, ≤ 35 lượt/phiên).
+- vidIQ (nhánh A, chấm `vidiq_score_title`): Sonnet 5.5 Medium **chỉ gọi đơn bước ngắn** (vidIQ chỉ nối vào Claude); hết credit/quota thì tự chuyển nhánh B không dừng chờ `can_sep` (báo MrBeast nạp). Rút khung, viết nháp, chọn top 3: Opus 5.5 Medium trong phiên `loc-de` (phiếu đề) hoặc `dong-goi` (gđ1). Sếp duyệt qua MrBeast.
 
 Đây là **chỗ duy nhất** quy định cách đặt và chọn tiêu đề. `quet-song`, `dong-goi`, `san-xuat-tap`, `docs/pipeline.md` trỏ về đây. Cách cũ (tự nghĩ vài tiêu đề rồi chấm điểm) bỏ.
 

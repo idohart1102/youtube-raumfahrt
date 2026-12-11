@@ -621,18 +621,21 @@ def asset_missing(ep):
 
 
 def vidiq_state(ep):
-    """Cổng thumbnail-vidiq (luật tiêu đề/thumbnail v4.9 mục 5.6, MrBeast chốt 2026-12-06): ĐẠT khi điểm vidIQ ≥ 80 đúng bản
-    hiện tại; hoặc cờ "chưa chấm vidIQ" (status.py vidiq --pending, thiếu credit) gắn đúng bộ thumbnail hiện tại và chưa có
-    lượt chấm thật KHÔNG ĐẠT cho bộ đó. Cờ này cho xong tập và vào kho; chấm bù bắt buộc trước khi đăng (skill dang-tai)."""
+    """Cổng thumbnail-vidiq (luật tiêu đề/thumbnail v4.9 mục 5.6, MrBeast chốt 2026-12-06; v5.3 tự bỏ qua khi hết credit):
+    ĐẠT khi điểm vidIQ đạt ngưỡng đúng bản hiện tại; hoặc cờ thumb_hold_vidiq / vidiq_pending (thiếu credit/quota)
+    gắn đúng bộ thumbnail hiện tại và chưa có lượt chấm thật KHÔNG ĐẠT cho bộ đó. Cho xong tập và vào kho; chấm bù bắt buộc trước khi đăng."""
     ok, why = state(ep, 'thumbnail-vidiq')
     if ok:
         return ok, why
-    pend = rz.status(ep).get('vidiq_pending') or {}
+    st = rz.status(ep)
+    pend = st.get('vidiq_pending') or {}
     cur = thumbs_sig(ep)
-    if pend and pend.get('thumbs_sha') == cur:
-        failed = [g for g in rz.gates(ep) if g['gate'] == 'thumbnail-vidiq' and g.get('in_sha') == cur and g['verdict'] == 'KHÔNG ĐẠT']
-        if not failed:
-            return True, f"chưa chấm vidIQ (cờ: {pend.get('reason')}); chấm bù trước khi đăng"
+    failed = [g for g in rz.gates(ep) if g['gate'] == 'thumbnail-vidiq' and g.get('in_sha') == cur and g['verdict'] == 'KHÔNG ĐẠT']
+    if pend and pend.get('thumbs_sha') == cur and not failed:
+        return True, f"chưa chấm vidIQ (cờ: {pend.get('reason')}); chấm bù trước khi đăng"
+    if rz.v53(ep) and st.get('thumb_hold_vidiq') and cur != 'missing' and not failed:
+        reason = st.get('thumb_hold_vidiq_reason') or pend.get('reason') or 'hết credit/quota vidIQ'
+        return True, f"chưa chấm vidIQ (thumb_hold_vidiq: {reason}); chấm bù trước khi đăng"
     return ok, why
 
 

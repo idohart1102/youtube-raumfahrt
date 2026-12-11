@@ -149,12 +149,14 @@ def runner_problem(runner: str) -> str:
     return ''
 
 
-def asset_retry_limit() -> int:
+def asset_retry_limit(ep=None) -> int:
+    if ep is not None and rz.v53(ep):
+        return int((rz.CFG.get('v53') or {}).get('asset_retry_max', 2))
     return int((rz.CFG.get('v52') or {}).get('asset_retry_max', 2))
 
 
 def asset_attempts(ep) -> dict[str, int]:
-    """F6 v5.2: đếm số lượt tạo thành công của từng asset AI từ media/img/manifest.jsonl."""
+    """F6 v5.2 / v5.3: đếm số lượt tạo thành công của từng asset AI từ media/img/manifest.jsonl."""
     mf = ep / 'media' / 'img' / 'manifest.jsonl'
     counts: dict[str, int] = {}
     if not mf.exists():
@@ -171,23 +173,61 @@ def asset_attempts(ep) -> dict[str, int]:
     return counts
 
 
+def mark_asset_fallback(ep: Path, iid: str, attempts: int, reason: str = '') -> dict:
+    """v5.3 (áp từ E010+): quá trần 2 lượt ảnh AI không đạt → tự động đánh dấu fallback sang ảnh thật NASA hoặc đồ họa tối giản
+    (ghi qa/asset_fallback.json, cập nhật images.yaml và log.md; không cho lặp AI vô tận)."""
+    fb_path = ep / 'qa' / 'asset_fallback.json'
+    db = rz.load_json(fb_path, {}) or {}
+    why = reason or f'vượt trần cứng {attempts}/{asset_retry_limit(ep)} lượt ảnh AI (v5.3)'
+    rec = {
+        'id': iid,
+        'attempts': attempts,
+        'fallback': 'nasa_real_or_minimal',
+        'options': ['ảnh thật NASA PD cắt nền / tư liệu thật', 'đồ họa tối giản (Remotion/SVG sạch)'],
+        'reason': why,
+        'ts': rz.now(),
+    }
+    already = db.get(iid, {}).get('fallback') == 'nasa_real_or_minimal'
+    db[iid] = rec
+    rz.save_json(fb_path, db)
+    img_p = ep / 'images.yaml'
+    if img_p.exists():
+        imgs = rz.load_yaml(img_p) or {}
+        if isinstance(imgs.get(iid), dict) and imgs[iid].get('fallback') != 'nasa_real_or_minimal':
+            imgs[iid]['fallback'] = 'nasa_real_or_minimal'
+            imgs[iid].setdefault('rejected', f'{why} → chuyển fallback sang ảnh thật NASA hoặc đồ họa tối giản')
+            rz.save_yaml(img_p, imgs)
+    if not already:
+        rz.log(ep, f'v5.3 asset fallback tự động: {iid} ({attempts} lượt AI không đạt) → chuyển sang ảnh thật NASA hoặc đồ họa tối giản ({why})')
+    return rec
+
+
 def check_retry_cap(ep, todo: list[str], force: str = '') -> tuple[list[str], list[str]]:
-    """F6 v5.2 (áp từ v52.from = 8): kiểm trần lượt mỗi asset AI (asset_retry_max = 2). Trả (lỗi_chặn, cảnh_báo)."""
+    """F6 v5.2 (E008-E009) & v5.3 (E010+): kiểm trần 2 lượt/ảnh AI.
+    - E008-E009 (F6): chặn khi >= 2 lượt, cho phép --force "<lý do>".
+    - E010+ (v5.3): TRẦN CỨNG 2 lượt (không cho --force lặp vô tận); vượt trần tự động đánh dấu fallback sang ảnh thật NASA
+      hoặc đồ họa tối giản (qa/asset_fallback.json + images.yaml)."""
     if not rz.v52(ep):
         return [], []
-    lim = asset_retry_limit()
+    is_v53 = rz.v53(ep)
+    lim = asset_retry_limit(ep)
     att = asset_attempts(ep)
     errs, warns = [], []
     for iid in todo:
         n = att.get(iid, 0)
         if n >= lim:
-            if force:
+            if is_v53:
+                mark_asset_fallback(ep, iid, n, f'đã chạm trần cứng {n}/{lim} lượt ảnh AI (v5.3)')
+                errs.append(f'{iid}: đã tạo {n}/{lim} lượt (TRẦN CỨNG {lim} lượt/ảnh AI, v5.3 — không cho lặp thêm'
+                            f'{", bỏ qua --force" if force else ""}): ĐÃ TỰ ĐỘNG ĐÁNH DẤU FALLBACK sang ảnh thật NASA '
+                            'hoặc đồ họa tối giản (xem qa/asset_fallback.json & images.yaml)')
+            elif force:
                 warns.append(f'{iid}: đã tạo {n}/{lim} lượt, chạy thêm bằng --force ({force})')
             else:
                 errs.append(f'{iid}: đã tạo {n}/{lim} lượt (trần {lim} lượt/asset, F6 v5.2): đổi phương án theo sổ tay B.5 '
                             '(vẽ code/Remotion, ảnh thật cắt nền, hoặc bỏ cảnh minh họa dùng tư liệu); thật sự cần tạo thêm thì --force "<lý do>"')
         elif n == lim - 1:
-            warns.append(f'{iid}: lượt tạo thứ {n + 1}/{lim} (lượt cuối trước khi đổi phương án theo B.5)')
+            warns.append(f'{iid}: lượt tạo thứ {n + 1}/{lim} (lượt cuối trước khi tự động fallback sang ảnh thật NASA / đồ họa tối giản)')
     return errs, warns
 
 

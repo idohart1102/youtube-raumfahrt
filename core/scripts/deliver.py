@@ -230,7 +230,8 @@ def kho_note(ep, video, video_url, sig_pending):
         else:
             note += '; Thumbnail: 2 phương án (PA1 khuyên), Sếp chọn khi đăng'
     if st.get('thumb_hold_vidiq') and not st.get('thumb_delivered'):
-        note += f"; THUMBNAIL CHƯA VÀO KHO: chưa có điểm vidIQ ({sig_pending or 'chưa chấm'}); chấm rồi deliver.py thumb"
+        why_v = sig_pending or st.get('thumb_hold_vidiq_reason') or 'chưa chấm'
+        note += f"; THUMBNAIL CHƯA VÀO KHO: chưa có điểm vidIQ ({why_v}); chấm rồi deliver.py thumb"
     return note
 
 
@@ -312,7 +313,8 @@ def deliver(a):
     purge = (dt.datetime.now() + dt.timedelta(hours=D['purge_hours'])).isoformat(timespec='minutes')
     st = rz.set_status(ep, drive_link=dest, drive_url=url, drive_video=video, drive_video_url=video_url, purge_at=purge,
                        drive_md5_ok='' if bad_md5 else rz.now(),
-                       step='trong-kho', thumb_delivered=rz.now() if thumbs else '', thumb_hold_vidiq=hold)
+                       step='trong-kho', thumb_delivered=rz.now() if thumbs else '', thumb_hold_vidiq=hold,
+                       **({'thumb_hold_vidiq_reason': ''} if thumbs else {}))
     dur = st.get('duration_s') or 0
     kho_update(code, **{'Nhóm độ dài': st.get('length_group') or '', 'Thời lượng': f'{int(dur) // 60}:{int(dur) % 60:02d}',
                         'Ngày xong': rz.now()[:10], 'Trạng thái': 'trong kho', 'Link Drive': url or dest,
@@ -359,7 +361,7 @@ def deliver_thumb(a):
     bad = [t for s, t in plan if not sizes or sizes.get(t) != s.stat().st_size]
     if bad:
         sys.exit(f'dung lượng trên Drive không khớp: {bad}')
-    rz.set_status(ep, thumb_delivered=rz.now(), thumb_hold_vidiq=False)
+    rz.set_status(ep, thumb_delivered=rz.now(), thumb_hold_vidiq=False, thumb_hold_vidiq_reason='')
     sig_pending = (rz.load_json(ep / 'qa' / 'signoff.json') or {}).get('vidiq_pending')
     kho_update(code, **{'Ghi chú': kho_note(ep, st.get('drive_video', ''), st.get('drive_video_url', ''), sig_pending)})
     rz.log(ep, f"giao thumbnail ({', '.join(t for _, t in plan)}) → {dest}")

@@ -18,8 +18,13 @@ from pathlib import Path
 import rz
 
 R = rz.CFG.get('roles_v5') or {}
+V53 = rz.CFG.get('v53') or {}
 M = rz.CFG['models']
 NEVER_RUN = {M['gemini_high'], M['claude_opus']}  # Neon High chỉ chấm; Opus chỉ quyết nội dung (phiên riêng)
+CORE_OPUS_V53 = (
+    'loc-de', 'dong-goi', 'brief', 'viet-kich-ban', 'sua-kich-ban',
+    'bang-phu', 'ke-hoach-chuong', 'minh-hoa', 'sua-noi-dung', 'thumbnail', 'chot',
+)
 
 
 def applies(ep: Path | None) -> bool:
@@ -74,19 +79,22 @@ def runner(step: str, skip: int = 0) -> dict:
 
 
 def orchestrator(step: str | None = None, vidiq: bool = False, gemini_down: bool = False) -> dict:
-    """Điều phối tập (mục 11.1): Neon Medium mặc định; Sonnet 5.5 Medium khi Gemini hết hạn mức/hỏng 2 lần cùng việc, bước cần vidIQ,
-    hoặc Neon Medium là người chấm của chính bước đó (điều phối kiêm chạy máy thì khác model với người chấm)."""
+    """Điều phối tập (v5.3): bắt buộc mở worker trên Antigravity (Gemini 4 Neon Medium); cấm mở 1 phiên dài Claude Sonnet/Opus
+    điều phối xuyên suốt tập. Sonnet chỉ dùng đơn bước ngắn khi bước cần vidIQ hoặc Gemini hết hạn mức/chấm chính bước đó."""
     o = R.get('orchestrator') or {}
     d, fb = o.get('default') or {}, o.get('fallback') or {}
     why = ''
     if vidiq:
-        why = 'bước cần vidIQ (vidIQ chỉ nối vào Claude)'
+        why = 'đơn bước ngắn cần vidIQ (vidIQ chỉ nối vào Claude; không mở phiên dài điều phối cả tập)'
     elif gemini_down:
-        why = 'Gemini hết hạn mức hoặc hỏng 2 lần cùng việc'
+        why = 'đơn bước ngắn do Gemini hết hạn mức hoặc hỏng 2 lần cùng việc'
     elif step and d.get('model') in graders(step):
-        why = f'{d.get("model")} là người chấm của bước {step}'
+        why = f'đơn bước ngắn vì {d.get("model")} là người chấm của bước {step}'
     pick = fb if why else d
-    return {'model': pick.get('model'), 'effort': pick.get('effort', 'medium'), 'why': why or 'mặc định'}
+    return {'model': pick.get('model'), 'effort': pick.get('effort', 'medium'),
+            'agent': pick.get('agent', 'claude-short' if why else 'antigravity'),
+            'forbid_long_claude': bool(o.get('forbid_long_claude', True)),
+            'why': why or 'mặc định (worker Antigravity)'}
 
 
 def gemini_model(role: str, ep: Path | None, legacy: str) -> str:
@@ -136,7 +144,7 @@ def opus_effort(session: str) -> str:
 
 
 def session_spec(session: str) -> dict:
-    """Thông tin model + effort của một phiên gói pack.py (v5.1: 9 phiên Opus medium + 2 phiên Neon Medium)."""
+    """Thông tin model + effort của một phiên gói pack.py (v5.3: 11 vai sáng tạo cốt lõi cố định Opus 5.5 Medium)."""
     os_ = R.get('opus_sessions') or {}
     if session in os_:
         return {'session': session, 'model': M['claude_opus'], 'effort': str(os_[session]), 'source': 'roles_v5.opus_sessions', 'step': ''}
@@ -151,7 +159,7 @@ def session_spec(session: str) -> dict:
 
 def check() -> list[str]:
     """Vấn đề cấu hình: bước không còn người chạy máy, người chạy máy trùng người chấm, Neon High/Opus trong chuỗi,
-    phiên pack.py (opus_sessions / neon_sessions) trùng khóa hoặc vi phạm Điều 8."""
+    phiên pack.py (11 vai Opus 5.5 Medium cố định v5.3) trùng khóa hoặc vi phạm Điều 8, điều phối Antigravity và ngưỡng v5.3."""
     P = []
     steps = R.get('steps') or {}
     for st in steps:
@@ -172,11 +180,27 @@ def check() -> list[str]:
     dup = set(os_) & set(ns)
     if dup:
         P.append(f'opus_sessions và neon_sessions trùng phiên: {sorted(dup)}')
+    miss_opus = [k for k in CORE_OPUS_V53 if k not in os_]
+    if miss_opus:
+        P.append(f'opus_sessions thiếu vai sáng tạo cốt lõi v5.3: {miss_opus}')
     for k, v in os_.items():
         if str(v) == 'high':
-            P.append(f'opus_sessions.{k}: mức high (v5.1 hạ toàn bộ Opus về medium)')
+            P.append(f'opus_sessions.{k}: mức high (v5.3 cố định toàn bộ 11 vai Opus về medium)')
     if (R.get('efforts') or {}).get('opus', {}).get('high'):
-        P.append('efforts.opus.high còn phần tử (v5.1 hạ toàn bộ Opus về medium)')
+        P.append('efforts.opus.high còn phần tử (v5.3 cố định toàn bộ Opus về medium)')
+    orch_d = (R.get('orchestrator') or {}).get('default') or {}
+    if orch_d.get('model') != M['gemini_med']:
+        P.append(f'orchestrator.default.model phải là {M["gemini_med"]} (v5.3)')
+    if orch_d.get('agent') != 'antigravity':
+        P.append('orchestrator.default.agent phải là antigravity (v5.3: cấm mở 1 phiên dài Claude điều phối tập)')
+    if int(V53.get('max_turns_per_session', 999)) > 35:
+        P.append(f'v53.max_turns_per_session = {V53.get("max_turns_per_session")} (> 35, luật cứng chống nổ ngữ cảnh)')
+    if int(V53.get('max_chapters_per_session', 99)) > 2:
+        P.append(f'v53.max_chapters_per_session = {V53.get("max_chapters_per_session")} (> 2)')
+    if int(V53.get('asset_retry_max', 99)) > 2:
+        P.append(f'v53.asset_retry_max = {V53.get("asset_retry_max")} (> 2)')
+    if int(V53.get('sheet_retry_max', 99)) > 2:
+        P.append(f'v53.sheet_retry_max = {V53.get("sheet_retry_max")} (> 2)')
     for k, cfg in ns.items():
         m = (cfg or {}).get('model', '')
         st = (cfg or {}).get('step', '')

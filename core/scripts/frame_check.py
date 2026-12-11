@@ -423,21 +423,29 @@ def check_chapter(ep, ch, force=False, chunks=None, epi=None, log=True) -> dict:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('episode')
-    ap.add_argument('--chapter', default='')
+    ap.add_argument('--chapter', default='', help='một chương hoặc nhiều chương cách dấu phẩy (vd ch01,ch02,ch03; v5.3)')
     ap.add_argument('--chapters', action='store_true')
     ap.add_argument('--force', action='store_true')
+    ap.add_argument('--jobs', type=int, default=0, help='số chương kiểm song song (trần v53.parallel_chapters_max=4)')
     a = ap.parse_args()
     ep = rz.episode_dir(a.episode)
     rz.guard(ep)
     import render  # noqa: PLC0415
     epi = rz.load_json(ep / 'build' / 'episode.json')
     chunks = render.plan_chunks(ep, epi, 'final')[0]
-    chs = sorted({c['ch'] for c in chunks}) if a.chapters else [a.chapter]
-    if not chs or not chs[0]:
-        sys.exit('chọn --chapter chNN hoặc --chapters')
+    chs = sorted({c['ch'] for c in chunks}) if a.chapters else [c.strip() for c in a.chapter.split(',') if c.strip()]
+    if not chs:
+        sys.exit('chọn --chapter chNN[,chMM,...] hoặc --chapters')
+    max_par = int((rz.CFG.get('v53') or {}).get('parallel_chapters_max', 4))
+    jobs = min(len(chs), max_par, a.jobs if a.jobs > 0 else (int((rz.CFG.get('v53') or {}).get('parallel_chapters_default', 3)) if len(chs) > 1 else 1))
     worst = 0
-    for ch in chs:
-        r = check_chapter(ep, ch, a.force, chunks, epi)
+    if jobs > 1:
+        from concurrent.futures import ThreadPoolExecutor  # noqa: PLC0415
+        with ThreadPoolExecutor(max_workers=jobs) as ex:
+            results = list(ex.map(lambda ch: (ch, check_chapter(ep, ch, a.force, chunks, epi)), chs))
+    else:
+        results = [(ch, check_chapter(ep, ch, a.force, chunks, epi)) for ch in chs]
+    for ch, r in results:
         bad = [x for x in r['rows'] if x['issues']]
         print(f"{ch}: {'ĐẠT' if r['ok'] else 'KHÔNG ĐẠT'} ({len(r['rows'])} cảnh) → {r['page']}")
         for x in bad:

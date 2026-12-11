@@ -61,14 +61,14 @@ check('1j tập cũ giữ model bảng cũ, tập v5 đọc config', roles.gemin
       and roles.gemini_model('qc-chapter', e6, 'cu') == M['gemini_high'])
 check('1k ảnh AI v5 = 9router gpt-image-2.6 sunburst; GPT soi Medium', roles.image_model(e6) == 'cx/gpt-image-2.6-sunburst'
       and roles.gpt(e6) == (M['gpt_review'], 'medium'))
-check('1l v5.1: toàn bộ 9 phiên Opus mức medium, không còn Opus high',
+check('1l v5.3: toàn bộ 11 vai sáng tạo Opus 5.5 cố định mức medium, không còn Opus high',
       all(roles.opus_effort(s) == 'medium' for s in rz.CFG['roles_v5']['opus_sessions'])
-      and len(rz.CFG['roles_v5']['opus_sessions']) == 9
+      and len(rz.CFG['roles_v5']['opus_sessions']) == 11
       and not rz.CFG['roles_v5']['efforts']['opus']['high'])
-check('1m v5.1: ke-hoach-chuong và sua-noi-dung chạy gemini-4-neon-medium (sạch Điều 8)',
-      all(roles.session_spec(s)['model'] == M['gemini_med'] and roles.session_spec(s)['effort'] == 'medium'
-          and M['gemini_med'] not in roles.graders('dung')
-          for s in ('ke-hoach-chuong', 'sua-noi-dung')))
+check('1m v5.3: ke-hoach-chuong và sua-noi-dung cố định Opus 5.5 Medium; điều phối trên Antigravity',
+      all(roles.session_spec(s)['model'] == M['claude_opus'] and roles.session_spec(s)['effort'] == 'medium'
+          for s in ('ke-hoach-chuong', 'sua-noi-dung'))
+      and roles.orchestrator('giong')['agent'] == 'antigravity')
 
 # (2) gen_images
 import gen_images  # noqa: E402
@@ -168,9 +168,9 @@ parts = pack.build(ep, a)
 dropped = pack.fit(parts, pack.MAX)
 out, total = pack.write(ep, a, parts, dropped)
 txt = out.read_text()
-check('5a gói kế hoạch cảnh ≤ 60k, ghi đúng gemini-4-neon-medium mức medium, có trang ảnh và mốc giọng',
-      total <= pack.MAX and f"Model {M['gemini_med']}, mức **medium**" in txt
-      and 'page_01.jpg' in txt and '{ch00_1.s1 @' in txt, f'{total}')
+check('5a gói kế hoạch cảnh ≤ 60k, ghi đúng claude-opus-5-5 mức medium (v5.3), có trang ảnh và mốc giọng',
+      total <= pack.MAX and f"Model {M['claude_opus']}, mức **medium**" in txt
+      and 'page_01.jpg' in txt and '{ch00_1.s1 @' in txt and '35 lượt/phiên' in txt, f'{total}')
 a_vb = type('A', (), {'session': 'viet-kich-ban', 'chapter': '', 'add': []})()
 p_vb = pack.build(ep, a_vb)
 o_vb, _ = pack.write(ep, a_vb, p_vb, pack.fit(p_vb, pack.MAX))

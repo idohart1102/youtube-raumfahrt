@@ -426,6 +426,21 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
 - E001-E009 giữ bảng cũ (luật cứng 17); máy chọn bảng theo `core/config.yaml script_rubric.from: 10`.
 - Ghi: `docs/{qc-checklist,review-brief,craft-playbook,pipeline,decisions}.md`, `AGENTS.md`, skill `{viet-kich-ban,san-xuat-tap}`, `core/config.yaml`, `core/scripts/{rz,gemini_run,pack}.py`, `core/templates/briefs/qc-script-e010.md`, `core/tests/test_script_rubric.py`.
 
+### 2026-12-11: luật phân vai & tốc độ cố định v5.3 (Sếp duyệt, áp từ E010+, không đụng E009)
+- Mục tiêu: **6–8 giờ/tập**, chi phí Claude **~$55–$70/tập**, chống nổ ngữ cảnh và xử lý dứt điểm 4 nút thắt tốc độ.
+- **Phân vai cố định**:
+  - **Điều phối tập**: bắt buộc mở worker trên **Antigravity (`gemini-4-neon-medium`)**; cấm mở 1 phiên dài Claude Sonnet/Opus điều phối xuyên suốt tập.
+  - **11 vai sáng tạo cốt lõi cố định Opus 5.5 Medium**: `loc-de`, `brief`, `viet-kich-ban`, `sua-kich-ban`, `bang-phu`, `ke-hoach-chuong`, `minh-hoa`, `sua-noi-dung` (chỉ lỗi nội dung thật), `thumbnail`, `dong-goi`, `chot`.
+  - **Luật cứng chống nổ ngữ cảnh**: chia phiên ngắn **≤ 35 lượt/phiên** (1 chương hoặc tối đa 2 chương/phiên, `pack.py` chặn > 2); cấm gom 8–10 chương hay toàn bộ ảnh ghép vào 1 phiên dài 150–230 lượt.
+  - **Sửa lỗi cơ học (`plan_lint`, căn đáy ≥ 180 px, YAML/JSON)**: cấm gọi Opus — chạy `plan_lint.py --auto-fix` trước, còn sót mới gọi `gemini-4-neon-medium`.
+  - **Giữ sạch Điều 8 & SOUL**: Neon High chỉ chấm; 9router `cx/gpt-6.2-sol` soi hình/bảng phủ/kiểm chéo; Carbon nghiên cứu & chấm thumbnail; `cx/gpt-image-2.6-sunburst` tạo ảnh AI; giữ nguyên luật dọn ngay media bị loại có log trước khi xóa (luật cứng 13).
+- **4 nút thắt tốc độ trong `core/`**:
+  1. `plan_lint.py --auto-fix`: tự sửa an toàn & idempotent lỗi cơ học EDL (nhịp `< 1 s`, `> 3` cảnh `< 2 s`, đẩy vật chính khỏi đáy `< 180 px`, chồng lấn thẻ/callout v5.9, vòng nét đứt, trường chuẩn) rồi báo rõ mục đã tự sửa vs còn cần AI sửa.
+  2. Siết trần `asset` (cứng 2 lượt/ảnh AI → tự động đánh dấu fallback sang ảnh thật NASA hoặc đồ họa tối giản ở `qa/asset_fallback.json` & `images.yaml`) và `sheet-run` (tách LỖI NẶNG chặn vs cảnh báo nhẹ không chặn; cứng trần 2 lượt sửa ảnh ghép, phần còn lại tự chuyển vòng chấm chương Neon High ở `qa/sheet_handoff.json`).
+  3. Song song tối đa 3–4 chương ở EDL (`candidates.py`, nhiều phiên `pack.py` ngắn), render nháp/chương (`render.py --chapter ch01,ch02,ch03` trong 1 `heavy_slot` có kiểm RAM), `frame_check.py`, và chấm chương (`gemini_run.py --role qc-chapter --chapter ch01,ch02,ch03`).
+  4. Tự động bỏ qua vidIQ khi hết credit/quota (`status.py vidiq --error / --balance / --pending` tự gắn `thumb_hold_vidiq=true` + lý do trong `status.yaml`, tiếp tục chốt & giao kho, chấm bù trước khi đăng, không dựng `can_sep`).
+- Ghi: `AGENTS.md`, `core/config.yaml`, `core/scripts/{rz,roles,pack,plan_lint,gen_images,gpt_review,candidates,render,frame_check,gemini_run,status,sigs,deliver}.py`, `core/tests/{test_v5,test_v53}.py`, `docs/{pipeline,decisions,review-brief}.md`, skill `{san-xuat-tap,dung-tap,qc-tap,viet-kich-ban,tao-thumbnail,dat-tieu-de,giao-kho}`. Không đụng `channel-dna.md`, `card-rules.md`, `title-thumbnail-rules.md` và các worktree tập đang chạy (E009).
+
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library (bộ đầu đã tải bằng tài khoản Sếp 2026-12-05; mở rộng vẫn cần tài khoản này).
 - Banner làm lại (logo đã chốt 2026-12-06, avatar mới chờ Sếp thay trên YouTube Studio); tên các kênh 2-3 và bộ áo của chúng.

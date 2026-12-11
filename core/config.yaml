@@ -63,7 +63,7 @@ v4:
     - {pat: 'ít nhất 7 đề mỗi tuần \(đủ 1 tập', note: 'mục tiêu tối thiểu 2 tập/ngày (Fable vòng 3, quet-song:15)'}
     - {pat: '[Cc]ả 2 phương án (đều )?(cần|phải) ?≥ ?80|[Mm]ọi (thumbnail|phương án) cần ≥ ?80|[Cc]ả (2|hai)[^.|]{0,160}vidIQ ≥ ?80|[Cc]ả (2|hai) (bản|phương án) [^.|]{0,40}≥ ?80', note: 'luật cũ cả 2 phương án vidIQ ≥ 80; từ E006 PA1 ≥ 80, PA2 ≥ 70 khi khác hướng rõ (title-thumbnail-rules v5.7 mục 3.6, Sếp duyệt 2026-12-08); ghi rõ E001-E005 nếu nhắc ngưỡng cũ'}
     - {pat: 'nhắm khoảng 1 tập/ngày|để đạt khoảng 1 tập/ngày|sản lượng khoảng 1 tập/ngày', note: 'mục tiêu Sếp đặt 2026-12-06: tối thiểu 2 tập/ngày (kèm điều kiện phần cứng)'}
-    - {pat: 'Opus (5\.5 )?High|ke-hoach-chuong\s*\(High\)|sua-noi-dung\s*\(High\)', note: 'luật phân vai v5.1 (Sếp chốt 2026-12-08): toàn bộ phiên Opus 5.5 hạ về medium (không còn Opus High); ke-hoach-chuong và sua-noi-dung chuyển sang gemini-4-neon-medium'}
+    - {pat: 'Opus (5\.5 )?High|ke-hoach-chuong\s*\(High\)|sua-noi-dung\s*\(High\)', note: 'luật phân vai v5.3 (Sếp duyệt 2026-12-11, áp từ E010+; kế thừa v5.1): toàn bộ 11 vai Opus 5.5 cố định ở mức medium (không còn Opus High)'}
 
 # nhịp cảnh (Sếp chốt 2026-12-06, thay min_scene 3 s và hook_cut 3-5 s của v3), áp từ E002 bản dựng lại. Kèm theo từ E002:
 # sa bàn/minh họa có chiều sâu trước 2:00 (v3.depth_*) và bỏ màn hình QUELLEN. E001 giữ luật cũ (cảnh dưới 1,5 s, short_ok).
@@ -255,18 +255,19 @@ models:
 roles_v5:        # phân vai model v5 (Sếp chốt 2026-12-07; research/model-roles-v5.md mục 11; docs/pipeline.md mục 12). Máy đọc qua core/scripts/roles.py
                  # (gemini_run.py, gpt_review.py, gen_images.py, pack.py, facts_xcheck.py); tập trước 'from' giữ bảng cũ (cùng model id).
   from: 6        # áp từ E006; E004, E005 giữ cách cũ tới khi xong
-  orchestrator:  # điều phối tập: không quyết nội dung, không tự chấm
-    default: {model: gemini-4-neon-medium, effort: medium}
-    fallback: {model: claude-sonnet-5-5, effort: medium}   # khi Gemini hết hạn mức / hỏng 2 lần cùng việc / bước cần vidIQ
+  orchestrator:  # điều phối tập (v5.3: bắt buộc mở worker trên Antigravity / Gemini 4 Neon Medium; cấm mở 1 phiên dài Claude Sonnet/Opus điều phối xuyên suốt tập)
+    default: {model: gemini-4-neon-medium, effort: medium, agent: antigravity}
+    fallback: {model: claude-sonnet-5-5, effort: medium, scope: short_single_step_only}   # chỉ gọi ngắn đơn bước khi bước cần vidIQ hoặc Gemini hỏng/chấm chính bước đó; CẤM mở phiên dài điều phối cả tập
+    forbid_long_claude: true
   machine_runner:        # người chạy máy; luôn khác model với người chấm của bước
     chain: [gemini-4-neon-medium, cx/gpt-6.2-sol, claude-sonnet-5-5]
     codex: {model: cx/gpt-6.2-sol, effort: medium}
     thumbnail_chain: [gemini-4-neon-low, claude-sonnet-5-5]
   efforts:
-    opus: {high: [], medium: [loc_de, dong_goi_gd1, brief, viet_kich_ban, sua_kich_ban, bang_phu, minh_hoa, thumbnail_metadata, chot]}
+    opus: {high: [], medium: [loc_de, dong_goi_gd1, brief, viet_kich_ban, sua_kich_ban, bang_phu, ke_hoach_chuong, minh_hoa, sua_noi_dung, thumbnail_metadata, chot]}
     sonnet: medium
     gpt_review: medium                 # như gpt_review.py (model_reasoning_effort=medium)
-    gemini: theo tên model             # Neon High chỉ chấm; Neon Medium chạy máy + kế hoạch cảnh (ke-hoach-chuong) + sửa nội dung (sua-noi-dung) + 100% lỗi plan_lint + chấm dữ kiện/lời hứa/gói + tóm script.vi.md + quét sóng + sau đăng; Neon Low tìm tư liệu + chạy máy thumbnail; Carbon Medium nghiên cứu + chấm thumbnail
+    gemini: theo tên model             # Neon High chỉ chấm; Neon Medium điều phối tập trên Antigravity + chạy máy + sửa lỗi cơ học plan_lint còn sót sau --auto-fix + chấm dữ kiện/lời hứa/gói + tóm script.vi.md + quét sóng + sau đăng; Neon Low tìm tư liệu + chạy máy thumbnail; Carbon Medium nghiên cứu + chấm thumbnail
   image_gen:             # vai tạo ảnh AI: Opus viết ý đồ/prompt → người chạy máy gọi 9router (gen_images.py) → GPT soi
     model: cx/gpt-image-2.6-sunburst
     scope: [minh_hoa, sa_ban, thumbnail] # thumbnail: layer nền / không khí / chủ thể khi không có ảnh thật (title-thumbnail-rules v5.7 mục 3.6, Sếp duyệt 2026-12-08); thứ tự asset: ảnh thật cắt nền → mô hình 3D NASA → 9router (nền luôn 9router; chủ thể kể cả vật có tên nếu không có ảnh thật/3D NASA, kèm ref + soi "đúng chi tiết" ĐẠT; 2026-12-07); không tính vào sàn tư liệu thật
@@ -304,11 +305,12 @@ roles_v5:        # phân vai model v5 (Sếp chốt 2026-12-07; research/model-r
     analyst: gemini_med
     script-vi: gemini_med              # tóm script.vi.md theo khung cố định (core/templates/briefs/script-vi.md), không chặn
     playbook-check: gemini_med         # đối chiếu sổ tay đạo diễn với luật kênh (một lần, cập nhật mỗi 5 tập)
-  # phiên gói pack.py (bảng 4.3; phân vai v5.1 Cách A, Sếp chốt 2026-12-08):
-  # - Toàn bộ 9 phiên Opus 5.5 còn lại hạ về mức medium (không còn vai Opus high).
-  # - ke-hoach-chuong (#7) và sua-noi-dung (#9) chuyển sang gemini-4-neon-medium (sạch Điều 8:
-  #   Neon Medium làm ≠ cx/gpt-6.2-sol soi ảnh ghép ≠ Neon High chấm chương/bản cuối).
-  # - Luật cứng: cấm gọi Opus sửa lỗi cơ học plan_lint — 100% lỗi plan_lint do người chạy máy (gemini-4-neon-medium) xử lý.
+  # phiên gói pack.py (bảng 4.3; phân vai cố định v5.3, Sếp duyệt 2026-12-11, áp từ E010+):
+  # - 11 vai sáng tạo cốt lõi GIỮ CỐ ĐỊNH Opus 5.5 Medium (không còn Opus high):
+  #   loc-de, brief, viet-kich-ban, sua-kich-ban, bang-phu, ke-hoach-chuong, minh-hoa, sua-noi-dung (chỉ lỗi nội dung thật),
+  #   thumbnail, dong-goi, chot.
+  # - Luật cứng chống nổ ngữ cảnh: <= 35 lượt/phiên (1 chương hoặc tối đa 2 chương/phiên); cấm gom 8-10 chương hay toàn bộ ảnh ghép vào 1 phiên dài.
+  # - Sửa lỗi cơ học (plan_lint, căn đáy >= 180 px, định dạng YAML/JSON): cấm gọi Opus — chạy plan_lint --auto-fix trước, còn sót mới gọi gemini-4-neon-medium.
   opus_sessions:
     loc-de: medium
     dong-goi: medium
@@ -316,12 +318,12 @@ roles_v5:        # phân vai model v5 (Sếp chốt 2026-12-07; research/model-r
     viet-kich-ban: medium
     sua-kich-ban: medium
     bang-phu: medium
+    ke-hoach-chuong: medium
     minh-hoa: medium
+    sua-noi-dung: medium
     thumbnail: medium
     chot: medium
-  neon_sessions:
-    ke-hoach-chuong: {model: gemini-4-neon-medium, effort: medium, step: dung}
-    sua-noi-dung: {model: gemini-4-neon-medium, effort: medium, step: dung}
+  neon_sessions: {}
   pack_max_tokens: 60000          # gói đầu vào mỗi phiên Opus, kể cả ảnh (model-roles-v5 4.3)
   concentration_max: 0.40         # coverage.py: một nguồn quá phần này của thời lượng dự kiến một chương thì cảnh báo (4.2, bước 3d)
   candidates:                     # tờ ứng viên (candidates.py; 4.2 bước 4b, 4.5 mục 5)
@@ -346,6 +348,18 @@ v52:           # tối ưu tốc độ + QC v5.2 Final (Sếp duyệt F1-F10, 20
   fallback_review:              # F2: chuỗi dự phòng cho soi hình/kiểm chéo khi cx/gpt-6.2-sol (9router) lỗi 2 lần liên tiếp (ngoại lệ đứng sẵn Điều 8)
     - cx/gpt-6.2-sol
     - gemini-4-neon-high
+
+v53:           # luật phân vai & tốc độ cố định v5.3 (Sếp duyệt 2026-12-11, áp từ E010+; không đụng E009 đang chạy). Mục tiêu 6-8 giờ/tập, Claude ~$55-$70/tập.
+  from: 10
+  orchestrator_agent: antigravity     # bắt buộc mở worker trên Antigravity (Gemini 4 Neon Medium); cấm mở 1 phiên dài Claude Sonnet/Opus điều phối cả tập
+  orchestrator_model: gemini-4-neon-medium
+  max_turns_per_session: 35           # luật cứng chống nổ ngữ cảnh: <= 35 lượt/phiên (1 chương hoặc tối đa 2 chương)
+  max_chapters_per_session: 2         # tối đa 2 chương mỗi phiên pack.py (cấm gom 8-10 chương vào 1 phiên)
+  parallel_chapters_default: 3        # song song mặc định 3 chương (tối đa 4) ở EDL, render nháp, chấm chương
+  parallel_chapters_max: 4
+  asset_retry_max: 2                  # cứng trần tối đa 2 lượt/ảnh AI; quá 2 lượt không đạt tự động chuyển/đánh dấu fallback sang ảnh thật NASA hoặc đồ họa tối giản
+  sheet_retry_max: 2                  # cứng trần tối đa 2 lượt sửa ảnh ghép; chỉ LỖI NẶNG chặn, cảnh báo nhẹ không chặn, còn lại chuyển vòng chấm chương Neon High
+  vidiq_auto_skip_on_empty: true      # hết credit/quota vidIQ tự động gắn thumb_hold_vidiq=true + lý do vào status.yaml, cho phép giao kho (chấm bù trước khi đăng), không dựng can_sep
 
 v59:           # đồ họa & thẻ v5.9 (Sếp duyệt 2026-12-09 "Đưa vào luật để từ giờ trở đi theo phong cách này"; research/visual-v59-proto/proposal-qc.md;
   from: 8      # card-rules mục 8). Cờ rz.cards59 / episode.json cards59. Áp từ E008; E001-E007 giữ nguyên hành vi và băm cảnh.

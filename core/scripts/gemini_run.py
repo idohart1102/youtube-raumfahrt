@@ -332,11 +332,69 @@ def run_agy(model, prompt, cwd, timeout):
 VERDICT = re.compile(r'KẾT LUẬN:\s*(ĐẠT|KHÔNG ĐẠT|SỬA)\s*;\s*ĐIỂM:\s*(\d+(?:[.,]\d+)?)\s*;\s*LỖI NẶNG:\s*(\d+)', re.I)
 
 
+def sheet_handoff_block(ep: Path, ch: str) -> str:
+    """v5.3: chèn ghi chú các cảnh trong chương này có cảnh báo nhẹ hoặc đã hết trần 2 lượt ảnh ghép (chuyển sang vòng chấm chương Neon High)."""
+    epi = rz.load_json(ep / 'build' / 'episode.json', {}) or {}
+    ch_ids = {s['id'] for s in epi.get('scenes', []) if s.get('ch') == ch}
+    if not ch_ids:
+        return ''
+    handoff = rz.load_json(ep / 'qa' / 'sheet_handoff.json', {}) or {}
+    ok = rz.load_json(ep / 'qa' / 'sheet_ok.json', {}) or {}
+    lines = []
+    for sid in sorted(ch_ids):
+        if sid in handoff:
+            h = handoff[sid]
+            lines.append(f"- {sid} [CHUYỂN TỪ ẢNH GHÉP sau {h.get('rounds', 2)}/{h.get('cap', 2)} lượt]: {h.get('issue', '')} (gợi ý: {h.get('fix', '')})")
+        elif (ok.get(sid) or {}).get('minor_warn'):
+            lines.append(f"- {sid} [cảnh báo nhẹ ảnh ghép]: {ok[sid]['minor_warn']}")
+    if not lines:
+        return ''
+    return ('\n\nLƯU Ý ẢNH GHÉP v5.3 (các cảnh chuyển sang vòng chấm chương Neon High — soi kỹ trong chương này):\n'
+            + '\n'.join(lines))
+
+
+def run_parallel_chapters(a, chs: list[str]) -> int:
+    """v5.3: chấm song song tối đa 3-4 chương cùng lúc bằng các tiến trình gemini_run.py độc lập (an toàn ep_lock/review_lock)."""
+    from concurrent.futures import ThreadPoolExecutor  # noqa: PLC0415
+    max_par = int((rz.CFG.get('v53') or {}).get('parallel_chapters_max', 4))
+    def_par = int((rz.CFG.get('v53') or {}).get('parallel_chapters_default', 3))
+    workers = min(len(chs), max_par, a.parallel if a.parallel > 0 else def_par)
+    if len(chs) > max_par:
+        sys.exit(f'qc-chapter song song tối đa {max_par} chương mỗi lô (v5.3; đang truyền {len(chs)}: {", ".join(chs)})')
+
+    def _one(ch: str):
+        cmd = [sys.executable, str(Path(__file__).resolve()), '--role', a.role, a.episode, '--chapter', ch,
+               '--timeout', str(a.timeout)]
+        if a.note:
+            cmd += ['--note', a.note]
+        if a.full:
+            cmd.append('--full')
+        if a.measure:
+            cmd.append('--measure')
+        if a.fallback:
+            cmd.append('--fallback')
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        return ch, r.returncode, r.stdout, r.stderr
+
+    worst = 0
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        for ch, rc, out, err in ex.map(_one, chs):
+            print(f'=== {ch} (rc={rc}) ===')
+            if out.strip():
+                print(out.strip())
+            if err.strip():
+                print(err.strip(), file=sys.stderr)
+            if rc != 0:
+                worst = rc
+    return worst
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--role', required=True, choices=sorted(ROLES))
     ap.add_argument('episode', nargs='?')
-    ap.add_argument('--chapter', default='')
+    ap.add_argument('--chapter', default='', help='một chương (ch01) hoặc lô tối đa 4 chương cách dấu phẩy (ch01,ch02,ch03; v5.3)')
+    ap.add_argument('--parallel', type=int, default=0, help='số chương chạy song song khi --chapter có nhiều chương (mặc định 3, trần 4; v5.3)')
     ap.add_argument('--note', default='')
     ap.add_argument('--timeout', type=int, default=1500)
     ap.add_argument('--full', action='store_true', help='qc-chapter: ép chấm toàn chương (không chấm có phạm vi)')
@@ -344,6 +402,9 @@ def main():
                     help='A14: chấm lại đúng bản đã chấm để ĐO độ dao động người chấm; không ghi sổ cổng, ghi qa/judge_variance.jsonl')
     ap.add_argument('--fallback', action='store_true', help='Neon Med lỗi 2 lần: dùng Gemini 4 Carbon cho vai Neon Med (không áp cho 4 cổng Neon High)')
     a = ap.parse_args()
+    if a.role == 'qc-chapter' and ',' in a.chapter:
+        chs = [c.strip() for c in a.chapter.split(',') if c.strip()]
+        sys.exit(run_parallel_chapters(a, chs))
     model, gate, specs, media = ROLES[a.role]
     ep = rz.episode_dir(a.episode) if a.episode else None
     model = roles.gemini_model(a.role, ep, model)
@@ -419,6 +480,8 @@ def main():
                     + '; '.join(f'{k}: {v[:70]}' for k, v in one.items()))
     if ep and a.role in ('qc-chapter', 'qc-final') and rz.labels3(ep):  # chú thích hình khó hiểu (Sếp chốt 2026-12-06, từ E003)
         tpl += '\n' + caption_block(ep, a.chapter if a.role == 'qc-chapter' else None)
+    if ep and a.role == 'qc-chapter' and rz.v53(ep):
+        tpl += sheet_handoff_block(ep, a.chapter)
     if ep and a.role == 'qc-final':
         fb_gates = [g['gate'] for g in rz.gates(ep) if g.get('fallback')]
         if fb_gates:

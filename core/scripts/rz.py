@@ -828,6 +828,17 @@ def v52(ep: Path) -> bool:
     return ep_num(ep) >= int((CFG.get('v52') or {}).get('from', 8))
 
 
+def v53(ep: Path) -> bool:
+    """Luật phân vai & tốc độ cố định v5.3 (Sếp duyệt 2026-12-11): áp từ v53.from (E010+); không đụng E009 đang chạy.
+    Tập giả E9xx áp từ E910 (900 + from) để giữ nguyên các bài thử cũ E900–E909; có thể bật/tắt rõ bằng `v53: true|false` trong status.yaml."""
+    v = status(Path(ep)).get('v53')
+    if isinstance(v, bool):
+        return v
+    frm = int((CFG.get('v53') or {}).get('from', 10))
+    n = ep_num(ep)
+    return (n >= 900 + frm) if n >= 900 else (n >= frm)
+
+
 
 def cards59(ep: Path) -> bool:
     """Đồ họa & thẻ v5.9 (Sếp duyệt 2026-12-09; card-rules mục 8): thẻ Cấp 1 hook ≤ 7,0 s, thẻ Cấp 2 Mono 38 đáy 104 px hiện 3-6 s,

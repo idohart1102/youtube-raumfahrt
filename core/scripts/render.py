@@ -480,11 +480,12 @@ def main():
     ap.add_argument('episode')
     ap.add_argument('--restore-chunks', action='store_true', help='sửa sau giao kho: tách final.mp4 lại thành cache cảnh')
     ap.add_argument('--assume-unchanged', default='', help='với --restore-chunks khi chưa có final_chunks.json: chương không đổi')
-    ap.add_argument('--chapter', default='')
+    ap.add_argument('--chapter', default='', help='một chương hoặc lô tối đa 4 chương cách dấu phẩy (vd ch01,ch02,ch03; v5.3)')
     ap.add_argument('--chapters', action='store_true')
     ap.add_argument('--final', action='store_true')
     ap.add_argument('--draft', action='store_true')
     ap.add_argument('--force', default='')
+    ap.add_argument('--jobs', type=int, default=0, help='số luồng ghép chương song song (mặc định tự chọn 1-3 theo RAM, trần v53.parallel_chapters_max=4)')
     a = ap.parse_args()
     ep = rz.episode_dir(a.episode)
     rz.guard(ep)
@@ -512,11 +513,15 @@ def main():
     elif a.chapters:
         sel = chunks
     elif a.chapter:
-        sel = [c for c in chunks if c['ch'] == a.chapter]
+        req_chs = [c.strip() for c in a.chapter.split(',') if c.strip()]
+        max_par = int((rz.CFG.get('v53') or {}).get('parallel_chapters_max', 4))
+        if len(req_chs) > max_par:
+            sys.exit(f'lô --chapter tối đa {max_par} chương cùng lúc để giữ an toàn heavy_slot/RAM (v5.3; đang truyền {len(req_chs)})')
+        sel = [c for c in chunks if c['ch'] in set(req_chs)]
         if not sel:
             sys.exit(f'không có cảnh nào thuộc {a.chapter}')
     else:
-        sys.exit('chọn --chapter chNN, --chapters hoặc --final')
+        sys.exit('chọn --chapter chNN[,chMM,...], --chapters hoặc --final')
     if not a.draft:
         miss = sheet_gate(ep, [c['id'] for c in sel])
         if miss:
@@ -570,17 +575,41 @@ def main():
         return
 
     chs = sorted({c['ch'] for c in sel}) if (a.chapters or a.chapter) else []
-    for chid in chs:
+    max_par = int((rz.CFG.get('v53') or {}).get('parallel_chapters_max', 4))
+    def_par = int((rz.CFG.get('v53') or {}).get('parallel_chapters_default', 3))
+    # ghép các chương song song tối đa 3-4 chương trong 1 heavy_slot (an toàn RAM/swap: tự hạ về 1 nếu máy đang thiếu RAM)
+    jobs = min(len(chs), max_par, a.jobs if a.jobs > 0 else (def_par if len(chs) > 1 else 1))
+    if jobs > 1 and rz.heavy_ready():
+        jobs = 1
+
+    def _concat_one(chid):
         cs = [c for c in chunks if c['ch'] == chid]
         t0, t1 = cs[0]['from'] / FPS, (cs[-1]['to'] + 1) / FPS
         out = ep / 'qa' / 'chapters' / (f'{chid}_draft.mp4' if a.draft else f'{chid}.mp4')  # nháp không bao giờ được chấm
         concat(cs, audio, out, t0, t1, scale=720, crf=24)
         if not a.draft:
             rz.save_json(out.with_suffix('.json'), {'sig': sigs.chapter_sig(ep, chid), 'ts': rz.now()})
-        print(f'{out} ({t1 - t0:.1f} s, {len(cs)} cảnh)')
+        msg = f'{out} ({t1 - t0:.1f} s, {len(cs)} cảnh)'
+        carry_msg = ''
         if not a.draft and chid in (rz.load_json(ep / sigs.CARRY_FILE, {}).get('auto_pending') or {}):  # A0: carry tự động sau nâng core
             ok, why = sigs.auto_carry_finish(ep, chid)
-            print(f'  carry tự động {chid}: {"ĐẠT, không cần chấm lại" if ok else "không áp, chấm lại"} ({why})')
+            carry_msg = f'  carry tự động {chid}: {"ĐẠT, không cần chấm lại" if ok else "không áp, chấm lại"} ({why})'
+        return msg, carry_msg
+
+    if jobs > 1:
+        from concurrent.futures import ThreadPoolExecutor  # noqa: PLC0415
+        with rz.heavy_slot('concat-chapters', rz.code_of(ep)):
+            with ThreadPoolExecutor(max_workers=jobs) as ex:
+                for msg, cmsg in ex.map(_concat_one, chs):
+                    print(msg)
+                    if cmsg:
+                        print(cmsg)
+    else:
+        for chid in chs:
+            msg, cmsg = _concat_one(chid)
+            print(msg)
+            if cmsg:
+                print(cmsg)
     rz.set_status(ep, step='4e-chuong')
     import prune  # noqa: PLC0415  luật cứng 13: dọn chunk cũ, clip bỏ, bản sao chấm cuối bước dựng
     prune.auto(ep, 'dung-tap')
