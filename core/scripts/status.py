@@ -361,7 +361,7 @@ def cmd_thumb_offer(a):
             sys.exit('thumbnail ghép layer (luật v5.7 mục 3.6) chưa đạt: ' + '; '.join(lp))
         s2 = vidiq_scores(ep).get(a.p2)
         hi = int((rz.CFG.get('thumb_layers') or {}).get('vidiq_min_pa1', 80))
-        if s2 is not None and s2 < hi and not re.match(r'(chủ thể|bố cục|cảm xúc|chu-the|bo-cuc|cam-xuc)\s*:\s*\S', khac2, re.I):
+        if s2 is not None and s2 < hi and not re.match(r'(chủ thể|bố cục|cảm xúc|đồ họa|câu hỏi|chu-the|bo-cuc|cam-xuc|do-hoa|cau-hoi)\s*:\s*\S', khac2, re.I):
             sys.exit(f'PA2 vidIQ {s2} < {hi}: chỉ được ≥ 70 khi khác hướng rõ (luật v5.7 mục 3.6); khai --khac2 '
                      '"<chủ thể|bố cục|cảm xúc>: <khác gì so với PA1>" (chỉ đổi màu, chữ, cỡ, vị trí chữ không tính)')
     tc0 = sigs.thumb_choice(ep)

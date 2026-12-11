@@ -244,15 +244,15 @@ assert 'không đọc được' in TL.plan_problems(e6, pp)[0]
 ok('plan: ≥ 3 mẫu vidIQ tiếng Đức, video dài, ≥ 100.000 view, có bố cục/màu; thiếu nguyên lý / tu_mau / nguồn sai thì chặn; YAML hỏng báo rõ')
 
 # ---- 5. thumb-offer từ E006: cần plan + báo cáo layer khớp mã băm; PA2 70-79 cần --khac2
-e7 = mk('E907')
+e7 = mk('E008')
 sd = e7 / 'goi-dang' / 'thumb-nhap'
 assets(sd)
 for n in ('PA1-hawaii', 'PA2-orbit'):
-    r = TL.render(spec(sd, n, episode='E907'))
+    r = TL.render(spec(sd, n, episode='E008'))
     assert not r['ok'] and any('plan' in e for e in r['errors'])   # từ E006 render đòi plan
-plan7 = copy.deepcopy(good_plan)   # E907 ≥ pack_v58.thumb_from: plan cần cam_xuc + 5 thumbnail đối thủ (R2b, R11)
+plan7 = copy.deepcopy(good_plan)   # E008 ≥ pack_v58.thumb_from: plan cần cam_xuc + 5 thumbnail đối thủ (R2b, R11)
 rz.save_yaml(e7 / 'goi-dang' / 'thumb-plan.yaml', plan7)
-r = TL.render(spec(sd, 'PA1-hawaii', episode='E907'))
+r = TL.render(spec(sd, 'PA1-hawaii', episode='E008'))
 assert not r['ok'] and any('cam_xuc' in e for e in r['errors']) and any('R11' in e for e in r['errors']), r['errors']
 (e7 / 'goi-dang' / 'doi-thu').mkdir()
 for i in range(5):
@@ -260,7 +260,7 @@ for i in range(5):
 plan7.update(cam_xuc={'PA1': 'ky_thu', 'PA2': 'to_mo'}, doi_thu=[{'id': f'r{i}', 'file': f'doi-thu/r{i}.jpg'} for i in range(5)])
 rz.save_yaml(e7 / 'goi-dang' / 'thumb-plan.yaml', plan7)
 for n, mut in (('PA1-hawaii', None), ('PA2-orbit', lambda s: layer(s, 'subj').update(center=[0.7, 0.45], height=0.6))):
-    r = TL.render(spec(sd, n, mut, episode='E907'))
+    r = TL.render(spec(sd, n, mut, episode='E008'))
     assert r['ok'], r['errors']
     shutil.copy(sd / f'{n}.jpg', e7 / 'goi-dang/thumb' / f'{n}.jpg')
 probs = TL.offer_problems(e7, rz.thumbs(e7))
@@ -304,10 +304,10 @@ def two_subj(s):
 for mut, want in ((two_subj, 'R3'),
                   (lambda s: layer(s, 'subj').update(people='face', origin='real_cutout'), 'R4'),
                   (lambda s: s.update(lines=[{'text': '3 TAGE', 'size': 140}, {'text': '400 KM', 'size': 120}]), 'R5')):
-    E, _ = TL.lint(json.loads(spec(sd, 'v58', mut, episode='E907').read_text()), sd, e7)
+    E, _ = TL.lint(json.loads(spec(sd, 'v58', mut, episode='E008').read_text()), sd, e7)
     assert any(want in e for e in E), (want, E)
 E, Wn = TL.lint(json.loads(spec(sd, 'v58', lambda s: s.update(lines=[{'text': 'TÖDLICHE FALLE IM ALL', 'size': 120},
-                                                                       {'text': 'OHNE LUFT', 'size': 120}]), episode='E907').read_text()), sd, e7)
+                                                                       {'text': 'OHNE LUFT', 'size': 120}]), episode='E008').read_text()), sd, e7)
 assert any('R1' in w for w in Wn) and any('R2a' in w for w in Wn), Wn
 E, _ = TL.lint(json.loads(spec(sd, 'v58', two_subj, episode='E006').read_text()), sd, e6)
 assert not any(e.startswith('R3') for e in E)

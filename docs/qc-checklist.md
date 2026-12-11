@@ -52,7 +52,7 @@ Chấm theo từng cảnh, ĐẠT hoặc SỬA; không chấm điểm. Chỉ ti�
 | 15-20 giây cuối trống; không chữ nguồn, credit, giấy phép trên hình (từ E003; E001-E002: màn hình nguồn có) | 5 |
 
 ## Thumbnail (Carbon Med, tối đa 3 vòng; vidIQ chấm bắt buộc, hết credit thì báo MrBeast)
-Theo `title-thumbnail-rules.md`. Đạt khi không vi phạm luật cứng và đọc được ở cỡ 168×94. vidIQ: dưới 80 thì sửa, từ 85 thì dừng.
+Theo `title-thumbnail-rules.md`. **Từ E009 chấm theo mục 3.8** (chuẩn bố cục E008, thắng mọi điểm cũ xung đột): chữ vàng viền đen, mũi tên trắng + đồ họa bên trái-trên cùng chủ thể lớn bên phải, chủ thể chạm đáy/góc dưới phải không có chữ đều là ĐÚNG. Đạt khi không vi phạm luật cứng và đọc được ở cỡ 168×94. vidIQ: dưới 80 thì sửa, từ 85 thì dừng.
 
 ## Gói đăng (Neon Med)
 | Mục | Điểm |

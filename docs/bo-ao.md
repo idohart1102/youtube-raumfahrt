@@ -11,11 +11,12 @@ Sếp chốt 2026-12-05: **mỗi kênh trong ngách một bộ áo riêng**, đ�
 - Tên chương trên hình chỉ ghi tên chương, không chữ "KAPITEL" và không số chương (Sếp chốt 2026-12-06, hiệu lực ngay); bộ áo không thêm dòng chữ nhỏ (kicker) trên tên chương.
 - Nhãn trên hình kiểu phim tài liệu (Sếp chốt 2026-12-06, hiệu lực ngay; `card-rules.md` mục 6): nhãn Mono chỉ ghi người/nơi/thời điểm, chỉ ở lần đầu, không giải thích loại hình, không đặt trên hình đứng thay; dấu FALSCH / X đỏ tối đa 1 mỗi tập. Bộ áo chỉ đổi kiểu chữ, màu của nhãn, không đổi các luật này.
 - Chữ trên thẻ từ 58 px, nhãn từ 24 px. Font phải có giấy phép OFL hoặc tương đương, đủ ä ö ü ß và ngoặc kép „…“.
-- Không dùng màu cam, vàng hổ phách hay khuôn đồ họa của Sternenakte và Tiefe & Ferne.
+- Không dùng màu cam, vàng hổ phách hay khuôn đồ họa của Sternenakte và Tiefe & Ferne. **Áp cho hình trong video**; thumbnail từ E009 được chữ vàng ở dòng nhấn (`title-thumbnail-rules.md` mục 3.8, Sếp chốt 2026-12-11).
 
 ## Thumbnail theo bộ áo
 - Thumbnail dùng font và màu nhấn của bộ áo; luật bố cục chung theo `title-thumbnail-rules.md`.
-- Bộ áo raumzeugen: Barlow Condensed ExtraBold, trắng cộng xanh băng, đỏ cho nguy hiểm. `render_thumb.py` của skill `dong-goi` hiện chỉ có bộ áo này.
+- Bộ áo raumzeugen, **từ E009** (`title-thumbnail-rules.md` mục 3.8, Sếp chốt 2026-12-11): Barlow Condensed ExtraBold IN HOA, dòng 1 trắng `#FFFFFF`, dòng 2 vàng rực `#FFD400` / `#FFC800`, viền đen + đổ bóng; mũi tên trắng dày. Dựng bằng `core/scripts/thumb_layers.py`.
+- E001-E008: Barlow Condensed ExtraBold, trắng cộng xanh băng, đỏ cho nguy hiểm (`render_thumb.py` của skill `dong-goi` và `thumb_layers.py`).
 - Thêm bộ áo mới thì thêm thông số thumbnail vào `render_thumb.py`, cùng lúc với `skins.ts`.
 
 ## Danh sách

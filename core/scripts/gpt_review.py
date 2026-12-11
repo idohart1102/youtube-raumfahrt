@@ -511,6 +511,24 @@ THUMB_V58 = ('Thêm 3 câu hỏi thumbnail (luật v5.8 mục 3.7): (a) TÔNG: t
              'Mặt người minh họa chung chung hoặc nét mặt lệch lời hứa thì LOẠI (R4). ')
 
 
+THUMB_E008 = ('CHUẨN BỐ CỤC CỦA KÊNH (Sếp chốt 2026-12-11, title-thumbnail-rules mục 3.8), THAY mọi câu hay luật ở trên nếu xung đột: '
+              'chủ thể lớn là ảnh thật bên PHẢI tràn sát mép trên-dưới; bên TRÁI-TRÊN là đồ họa chuyển đổi / quy mô (khối tương phản, vật '
+              'nhỏ như Trái Đất, khung so sánh) + MŨI TÊN TRẮNG DÀY + mốc năm / nhãn ngắn; hook 2 dòng IN HOA ở góc DƯỚI-TRÁI, dòng 1 '
+              'trắng, dòng 2 to hơn màu VÀNG, viền đen. TẤT CẢ các điểm này là ĐÚNG LUẬT, không được LOẠI hay trừ điểm vì: chữ vàng / '
+              'cam hoặc viền đen; cặp "đồ họa + mũi tên bên trái-trên và chủ thể bên phải" (đó là một đường dẫn mắt có chủ đích, KHÔNG '
+              'phải 2 điểm nhìn, KHÔNG phải 2 chủ thể); mũi tên chỉ vào bầu trời, nền sao hay vùng đích của sự chuyển đổi (KHÔNG phải '
+              '"mũi tên chỉ khoảng trống"); chủ thể lớn chạm đáy, mép phải hay góc dưới phải khi chỗ đó không có chữ hay chi tiết quan '
+              'trọng; chữ gần mép dưới (luật dải 40 px đáy và 180 px chỉ áp cho khung video, không áp thumbnail); chữ không chứa tên '
+              'chủ đề khi ảnh + đồ họa + chữ cùng cho biết chuyện gì; hai phương án dùng chung bố cục, nền hay chủ thể. Vẫn LOẠI khi: '
+              'sai sự thật, sai thời đại hay sai vật, bịa chi tiết, mặt người AI, chữ rác, logo, nhãn AI, tông sốc / chết chóc, chữ '
+              'đè lên chi tiết chính của chủ thể, hoặc chữ nằm ở góc dưới phải. ')
+
+
+def thumb_e008(ep) -> bool:
+    """Chuẩn bố cục thumbnail E008: từ thumb_e008.from (E009); ep None (thử) cũng dùng."""
+    return ep is None or rz.ep_num(ep) >= int((rz.CFG.get('thumb_e008') or {}).get('from', 9))
+
+
 def thumb_v58(ep) -> bool:
     """Câu hỏi v5.8 cho thumbnail: từ pack_v58.thumb_from (E007); ep None (thử) cũng hỏi."""
     return ep is None or rz.ep_num(ep) >= int((rz.CFG.get('pack_v58') or {}).get('thumb_from', 7))
@@ -519,10 +537,11 @@ def thumb_v58(ep) -> bool:
 def asset_prompt(ep, v: dict, thumb: bool, R: str) -> str:
     """Câu dặn GPT 6.2 sol cho một ảnh AI (asset) hoặc thumbnail (thumb)."""
     return ('Bạn là người duyệt ảnh độc lập (GPT 6.2 sol) cho phim tài liệu lịch sử vũ trụ dựng từ tư liệu thật. '
-                  + (f'Ảnh đầu là THUMBNAIL của video {THUMB_RULE} ' + (THUMB_V58 if thumb_v58(ep) else '') if thumb else
+                  + (f'Ảnh đầu là THUMBNAIL của video {THUMB_RULE} ' + (THUMB_V58 if thumb_v58(ep) else '') + (THUMB_E008 if thumb_e008(ep) else '') if thumb else
                      'Ảnh ĐẦU TIÊN là ảnh AI cần duyệt; các ảnh sau là ảnh tham chiếu thật (ground truth). ')
                   + f"Loại: {v.get('kind')}; năm của cảnh: {v.get('year', '?')}; mô tả: {str(v.get('prompt', ''))[:1200]}\n\n"
-                  f'LUẬT:\n{R}\n\nCÁCH LÀM: (1) liệt kê mọi vật nhìn thấy; (2) với từng vật hỏi: có đúng thời đại và đúng tham chiếu '
+                  f'LUẬT:\n{R}\n\n' + (f'NHẮC LẠI (thắng mọi câu xung đột trong LUẬT):\n{THUMB_E008}\n\n' if thumb and thumb_e008(ep) else '') +
+                  f'CÁCH LÀM: (1) liệt kê mọi vật nhìn thấy; (2) với từng vật hỏi: có đúng thời đại và đúng tham chiếu '
                   'không, có bịa chi tiết không; (3) có gương mặt nhận diện được của người thật, chữ rác, logo, watermark không; '
                   '(4) looks_photo = ảnh có dễ bị nhầm là ảnh chụp thật không. '
                   + ('' if thumb else ('Nhãn "KI-Illustration" do khung dựng gắn lúc render (chỉ tập E001): KHÔNG trừ điểm vì ảnh chưa có nhãn. ' if rz.ai_label_legacy(ep) else 'Từ E002 trên hình KHÔNG có nhãn báo AI (hiến pháp 4.8): không đòi nhãn, ảnh có chữ báo AI là lỗi. ')

@@ -161,6 +161,15 @@ sabaan_assets:
 thumb_choice:
   from: 2
 
+# thumbnail chuẩn bố cục E008 (Sếp chốt 2026-12-11; title-thumbnail-rules mục 3.8): chủ thể thật lớn bên phải tràn trên-dưới, đồ
+# họa chuyển đổi + mũi tên trắng bên trái-trên, hook 2 dòng IN HOA trắng / vàng góc dưới-trái, viền đen. Thay các điểm xung đột
+# của luật cũ (cấm vàng, hình mờ bắt buộc, chủ thể 45-55%, xoay vòng A/B/C). Áp từ E009; E001-E008 giữ nguyên.
+thumb_e008:
+  from: 9
+  subject_width: [0.30, 0.45]  # chủ thể ~35-40% chiều ngang (cảnh báo khi ngoài khoảng)
+  subject_edge: 0.05           # "tràn sát mép trên-dưới": cách mép tối đa 5% chiều cao (cảnh báo)
+  stroke: 0.06                 # viền đen = tỉ lệ cỡ chữ
+
 # thumbnail ghép layer AI (Sếp duyệt 2026-12-08; title-thumbnail-rules v5.7 mục 3.6): ảnh ghép nền / chủ thể / không khí-ánh sáng
 # / hình mờ, layer AI qua 9router (roles_v5.image_gen), chữ giữ luật cũ. Áp từ E006; E001-E005 giữ nguyên, trừ tập CTR thấp làm
 # lại (thumb_layers.py optin). Máy: thumb_layers.py (plan, gen, cutout, render), status.py vidiq / thumb-offer.

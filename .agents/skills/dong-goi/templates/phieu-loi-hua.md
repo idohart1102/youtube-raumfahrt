@@ -32,6 +32,8 @@ Từ khóa chính có trong tiêu đề: có / không (không thì đưa vào th
 Nhánh: <A vidIQ / B miễn phí> (credit lúc kiểm <…>, ước <…>; dùng chung danh sách video mẫu mục 2a: có / không)
 Nguyên lý mượn từ mẫu: <nguyên lý → video mẫu số …>. Phong cách không mượn: <…>
 
+Từ E009 cả 2 phương án theo chuẩn bố cục E008 (luật 3.8): ô "Bố cục" ghi đồ họa chuyển đổi + chủ thể bên phải.
+
 | Phương án | Bố cục | Chữ thumbnail ≤ 6 từ (nghĩa tiếng Việt) | Từ khóa chủ đề + chủ thể (phép thử 1 giây) | Ảnh tư liệu dự kiến (nguồn, giấy phép) | Đối chiếu nguyên tắc kênh (12 dòng) |
 |---|---|---|---|---|---|
 | 1 (khuyên) | | | | | đạt / loại vì dòng … |

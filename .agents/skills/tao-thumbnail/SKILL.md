@@ -1,9 +1,11 @@
 ---
 name: tao-thumbnail
-description: Làm và chọn thumbnail cho kênh Raumzeugen (và kênh/ngôn ngữ khác theo tham số thị trường) bằng mẫu thắng thật, cùng phương pháp với dat-tieu-de - kiểm credit vidIQ rồi đi nhánh A (thumbnail video dài cùng ngách từ 100.000 view qua vidIQ, chấm vidiq_score_thumbnail kèm tiêu đề đã duyệt) hoặc nhánh B (yt-dlp + thư viện mẫu, tự chấm theo luật, chấm bù vidIQ trước khi chốt), rút nguyên lý (không chép phong cách kênh khác), làm ĐÚNG 2 phương án (1 = bản MrBeast khuyên, 2 = khác hướng rõ), BẮT BUỘC qua bước đối chiếu nguyên tắc kênh (trượt là loại dù điểm cao), thumb-offer rồi giao kho cả 2 (không chờ Sếp chọn, Sếp chọn khi đăng, luật v5.4); từ E006 ảnh ghép layer AI (nền / chủ thể / không khí / hình mờ qua thumb_layers.py, luật v5.7 mục 3.6), phương án 1 vidIQ ≥ 80, phương án 2 ≥ 70 khi khác hướng rõ. Dùng khi phác ý thumbnail (dong-goi gđ 1), dựng thumbnail thật (dong-goi gđ 2 / qc-tap bước 1), hoặc đổi thumbnail sau đăng (dong-goi gđ 3). Không dùng cho tiêu đề.
+description: Làm và chọn thumbnail cho kênh Raumzeugen (và kênh/ngôn ngữ khác theo tham số thị trường) bằng mẫu thắng thật, cùng phương pháp với dat-tieu-de - kiểm credit vidIQ rồi đi nhánh A (thumbnail video dài cùng ngách từ 100.000 view qua vidIQ, chấm vidiq_score_thumbnail kèm tiêu đề đã duyệt) hoặc nhánh B (yt-dlp + thư viện mẫu, tự chấm theo luật, chấm bù vidIQ trước khi chốt), rút nguyên lý (không chép phong cách kênh khác), làm ĐÚNG 2 phương án (1 = bản MrBeast khuyên, 2 = khác hướng rõ), BẮT BUỘC qua bước đối chiếu nguyên tắc kênh (trượt là loại dù điểm cao), thumb-offer rồi giao kho cả 2 (không chờ Sếp chọn, Sếp chọn khi đăng, luật v5.4); từ E006 ảnh ghép layer AI (nền / chủ thể / không khí / hình mờ qua thumb_layers.py, luật v5.7 mục 3.6), phương án 1 vidIQ ≥ 80, phương án 2 ≥ 70 khi khác hướng rõ; từ E009 chuẩn bố cục E008 (mục 3C, luật 3.8: chủ thể thật lớn bên phải, đồ họa + mũi tên trắng bên trái-trên, hook 2 dòng trắng/vàng góc dưới-trái). Dùng khi phác ý thumbnail (dong-goi gđ 1), dựng thumbnail thật (dong-goi gđ 2 / qc-tap bước 1), hoặc đổi thumbnail sau đăng (dong-goi gđ 3). Không dùng cho tiêu đề.
 ---
 
 # Làm thumbnail từ mẫu thắng thật, dưới nguyên tắc kênh, Sếp chọn khi đăng (2026-12-06; luật v5.0, v5.4: giao kho cả 2 không chờ, v5.2: phép thử 1 giây, ≤ 6 từ, từ khóa chủ đề được trùng tiêu đề, không ô nhãn thời điểm; v5.7, Sếp duyệt 2026-12-08: ghép layer AI từ E006, mục 3A; v5.8, Sếp duyệt 2026-12-08: luật dữ liệu thắng/thua R1-R5, R11 từ E007, mục 3B)
+
+> **Từ E009 (Sếp chốt 2026-12-11): làm theo mục 3C (chuẩn bố cục E008, luật 3.8).** Mục 3C thắng mọi dòng cũ xung đột trong file này (màu vàng/cam, hình mờ, tỉ lệ chủ thể, mũi tên, từ khóa trong chữ, xoay vòng A/B/C).
 
 ## Phân vai v5 (từ E006; E004, E005 giữ cách cũ bên dưới)
 Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` mục 12; máy: `roles.py`, `runner.py`, `core/runner_perms.yaml`. Người chạy máy chỉ làm việc cơ học (danh sách 4.4), lệnh lấy từ `runner.py cmd <bước> --ep <mã>`; hỏng 2 lần cùng việc thì `--skip 1` (người kế), ghi `log.md`. Mọi việc đổi chữ kịch bản, nguồn, nghĩa cảnh, ngoại lệ về Opus. Phiên Opus nhận đúng một gói `pack.py <mã> --session <phiên>` (≤ 60k token), không tự mở `edl.json` cả tập, `gates.jsonl`, `log.md`, phiếu nguyên file.
@@ -87,7 +89,7 @@ Bảng tổng hợp ghi vào phiếu, mỗi thumbnail một dòng:
 
 Sau bảng, rút ra hai danh sách:
 - **Nguyên lý mượn được** (chung cho mọi kênh): một chủ thể rõ, độ tương phản, ít chữ (≤ 6 từ, có từ khóa chủ đề), con số lớn, chữ thumbnail bổ sung cho tiêu đề, khoảng trống, ánh sáng chủ thể… Mỗi nguyên lý ghi video mẫu nó lấy từ đó.
-- **Phong cách riêng không mượn** (thuộc nhận diện kênh khác hoặc trái luật mình): màu nhận diện của họ (vd cam/vàng của Sternenakte, Tiefe & Ferne), font đặc trưng, mặt người dẫn + mũi tên, huy hiệu kiểu "ECHTES FOTO"/"echte Aufnahmen" (chữ ký Tiefe & Ferne), ảnh AI dựng vật thể kiểu Sternenakte, vòng tròn đỏ, khung tin giả… Ghi rõ để phương án không trôi về phía đó.
+- **Phong cách riêng không mượn** (thuộc nhận diện kênh khác hoặc trái luật mình): màu nhận diện của họ (vd cam/vàng của Sternenakte, Tiefe & Ferne; từ E009 chữ vàng ở dòng nhấn theo luật 3.8 là của kênh mình, được dùng), font đặc trưng, mặt người dẫn + mũi tên, huy hiệu kiểu "ECHTES FOTO"/"echte Aufnahmen" (chữ ký Tiefe & Ferne), ảnh AI dựng vật thể kiểu Sternenakte, vòng tròn đỏ, khung tin giả… Ghi rõ để phương án không trôi về phía đó.
 
 **Lưu thư viện mẫu** `research/thu-vien-mau-thumbnail.md`: thêm mọi thumbnail đã giữ (một dòng mỗi video, khóa là link; đã có thì cập nhật view và ngày). Ảnh tải về không vào Git; thư viện chỉ ghi link ảnh (`https://i.ytimg.com/vi/<id>/hqdefault.jpg`) và mô tả.
 
@@ -128,6 +130,22 @@ Căn cứ `research/thumb-title-rules-2026-12-08/report.md`. Giữ mọi luật 
 7. **Kiểm đa thiết bị** (R11): `thumb-plan.yaml` thêm `doi_thu: [{id, file}]` = **5 thumbnail đối thủ tiếng Đức** cùng đề (tải bằng `vidiq_get_images` hoặc yt-dlp về `research/thumb-mau/`; đường dẫn tính từ `goi-dang/` hoặc gốc repo). `render` ghi thêm `<ảnh>-devices.jpg` (168×94 giữa 5 đối thủ trên nền tối YouTube, 360 px nền tối và nền sáng, 1280 px TV); thiếu 5 đối thủ thì chặn. Opus trả lời 2 câu trong phiếu: nhận ra chủ thể không, đọc được chữ không (ở cả 3 cỡ).
 8. **vidIQ** (R10) giữ làm sàn kỹ thuật như cũ.
 
+## 3C. Chuẩn bố cục E008 (luật 3.8, Sếp chốt 2026-12-11; bắt buộc từ E009, gồm cả làm lại thumbnail E009)
+Mẫu: 2 thumbnail E008 Sếp chốt và 4 mẫu triệu view Sếp gửi. Máy: `thumb_layers.py` + `core/config.yaml thumb_e008`. Plan, nguồn layer, QC 2 lượt, vidIQ, tên file, `thumb-offer`, giao kho giữ như mục 3A, 4, 6.
+1. **Bố cục**: bên phải chủ thể ảnh thật NASA/ESA tách nền cỡ lớn (rộng ~35-40%, `height` ≈ 1.0-1.1 để tràn mép trên-dưới, `center` x ≈ 0,8); bên trái-trên đồ họa chuyển đổi / hướng đi / quy mô (khối tương phản, vật nhỏ, khung so sánh) + **mũi tên trắng dày** + mốc năm / nhãn cực ngắn; hook góc dưới-trái.
+2. **Spec**: 1 `bg`, 1 `subject`, 1 `graphic` (PNG nền trong 1280×720, vẽ mũi tên, khối, nhãn bằng code; khai `"labels": [...]`), `ghost` tùy chọn (≤ 1), `atmo` tùy ý.
+   ```json
+   {"id": "graphic", "role": "graphic", "file": "overlay.png", "origin": "code", "labels": ["HUBBLE", "ROMAN"]}
+   "lines": [{"text": "WARUM SCHENKTEN", "size": 104, "color": "white"},
+             {"segments": [{"text": "SPIONE DAS?", "color": "yellow"}], "size": 160}],
+   "text_x": 34, "text_y": 424
+   ```
+3. **Chữ**: đúng 2 dòng IN HOA (câu hỏi tò mò cực ngắn hoặc mệnh đề rất gợi), 2-4 từ (trần 6), dòng 1 trắng, dòng 2 to hơn màu `yellow` (`#FFD400`) hoặc `amber` (`#FFC800`), phối trắng được. Máy tự thêm viền đen + đổ bóng. Không `quote`.
+4. **Số**: mọi con số và mốc năm (cả trên đồ họa) đúng, có trong `facts.md` và trong 60 giây đầu; không thì dùng nhãn sự vật / tên sứ mệnh.
+5. **Kiểm chữ**: `check_title.py … --thumb "<chữ>" --topic "<…>" --e008` (không bắt buộc từ khóa; chỉ lỗi khi lặp nguyên cụm ≥ 3 từ của tiêu đề).
+6. **2 phương án** cùng chuẩn này, khác ít nhất đồ họa chuyển đổi, chủ thể hoặc câu hỏi (`--khac2 "đồ họa: …" | "chủ thể: …" | "câu hỏi: …"`). Không xoay vòng A/B/C.
+7. Bảng bước 5 cho E009+: dòng 1 (màu: trắng + vàng theo mục này), dòng 12 (chủ thể ~35-40% tràn mép; góc dưới phải chỉ cấm chữ / chi tiết quan trọng; chữ ≥ 100 px, không bắt lớp tối ≥ 60% khi máy đo tương phản ĐẠT; không đòi khác biến thể) đọc theo mục này. Cổng GPT và Carbon đã nhận chuẩn này (câu dặn `THUMB_E008`, brief `qc-thumbnail`).
+
 ## 4A. Chấm nhánh A (Sonnet)
 1. `vidiq_upload_image` từng phương án (0 credit) → `imageId`. File cục bộ thì làm theo hướng dẫn của công cụ (gọi không `image` lấy `uploadUrl`, `curl -X PUT --data-binary @file`, gọi lại với `transferId`).
 2. `vidiq_score_thumbnail`: `imageId`, `title` = **tiêu đề đã duyệt** (đúng chữ), `videoId` = một video mẫu cùng chủ đề trong danh sách (chỗ gắn ảnh; ghi lại id đã dùng để các lần chấm so được với nhau). Thumbnail cũ (khi đổi sau đăng) chấm luôn để so.
@@ -145,7 +163,7 @@ Chạy cho **từng phương án**. **Trượt một dòng là loại**, dù đi
 
 | # | Kiểm | Căn cứ |
 |---|---|---|
-| 1 | **Nhận diện Raumzeugen**: font bộ áo (Barlow Condensed ExtraBold; câu nói thật: ExtraBold Italic; **không có ô nhãn thời điểm** từ v5.2); màu trắng `#e9eef5` + xanh băng `#8fd3ff`, đỏ `#ff5a4f` **chỉ** cho nguy hiểm / con số mất mát; **không cam, không vàng**; nền tối `#05080f`. Kênh khác: theo bộ áo của kênh đích | luật 3.1 điểm 3-5, `bo-ao.md`, sổ tay B.1 |
+| 1 | **Nhận diện Raumzeugen**: font bộ áo (Barlow Condensed ExtraBold; câu nói thật: ExtraBold Italic; **không có ô nhãn thời điểm** từ v5.2); màu trắng `#e9eef5` + xanh băng `#8fd3ff`, đỏ `#ff5a4f` **chỉ** cho nguy hiểm / con số mất mát; **không cam, không vàng** (E001-E008; **từ E009 dòng 2 vàng `#FFD400`/`#FFC800`, dòng 1 trắng**, luật 3.8); nền tối `#05080f`. Kênh khác: theo bộ áo của kênh đích | luật 3.1 điểm 3-5, `bo-ao.md`, sổ tay B.1 |
 | 2 | **Không logo** R (hay logo kênh nào) trên thumbnail; không logo NASA/ESA làm đồ họa (logo sẵn trên bộ đồ, thân tàu thì được) | luật 3.3, hiến pháp Điều 7 (logo), luật cứng 15 |
 | 3 | **Thứ tự nền** (luật v4.9 3.1 điểm 2; từ E006 đọc theo luật 3.6: nền là layer 9router, chủ thể ảnh thật NASA tách nền trước, không vẽ cảnh chưa từng xảy ra): (1) ảnh thật / tư liệu thật có giấy phép, ưu tiên khung hình đã dùng trong video → (2) khi không có ảnh thật phù hợp: asset 9router hoặc ảnh minh họa tách nền → (3) ảnh AI khác. Nền (2), (3) **không trông như ảnh chụp thật của một sự kiện cụ thể đến mức đánh lừa**. Đúng vật, đúng năm; không thiết bị sai thời đại | luật 3.1 điểm 2, 3.2, 3.3; hiến pháp Điều 3 mục 3-4; luật cứng 1, 3 |
 | 4 | **Ảnh AI / asset 9router / ảnh refine vidIQ** (đều theo thứ tự dòng 3): dựng một cảnh có thật, bám ảnh tham chiếu thật và `facts.md`, prompt + model ghi `images.yaml`/`log.md`; không ghi "ảnh thật" lên ảnh AI; ghi trong mô tả; bật nhãn nội dung tổng hợp khi trông như thật | luật 3.2 (v4.9), hiến pháp Điều 3 mục 3, AGENTS "Ảnh AI" |
@@ -153,7 +171,7 @@ Chạy cho **từng phương án**. **Trượt một dòng là loại**, dù đi
 | 6 | **Không chữ nguồn, credit, giấy phép** trên thumbnail (ghi công ảnh CC nằm trong mô tả, ghi "bearbeitet") | luật cứng 14, hiến pháp Điều 3 mục 4, luật 3.2 |
 | 7 | **Không giả mạo người thật** (luật v4.9 3.3): người thật (phi hành gia, nhà khoa học…) **chỉ bằng ảnh thật có giấy phép**, trong bối cảnh sứ mệnh (người còn sống không ảnh đời tư); **cấm mặt người thật do AI vẽ hoặc AI sửa** (kể cả refine vidIQ; chỉnh màu, cắt, làm mềm nhẹ thì được); nhân vật minh họa không giống một người thật cụ thể; không ghép mặt người đã chết với lửa/nổ; không câu trích bịa, câu nói thật có nguồn trong `facts.md` và qua điều kiện K9 | luật 3.1 điểm 8, 3.2, 3.3; hiến pháp Điều 3 mục 1, 5 |
 | 8 | **Giấy phép**: ảnh nền có dòng trong `footage.yaml`/`images.yaml`; không ESA ngoài CC BY-SA 3.0 IGO, không NC/ND, không ảnh trang NASA mà credit là hãng riêng, không ảnh phim truyện, không Roscosmos chưa rõ | luật 3.3, luật cứng 2, hiến pháp Điều 3 mục 2, 11 |
-| 9 | **Không hứa điều video không có**: con số, sự việc, cảm xúc trên thumbnail có trong video và `facts.md`; không vòng tròn đỏ/mũi tên vào khoảng trống; không khung tin giả (EILMELDUNG, LIVE) | luật 2.3, 3.3, 5 điểm 3; hiến pháp Điều 3 mục 7; luật cứng 7 |
+| 9 | **Không hứa điều video không có**: con số, sự việc, cảm xúc trên thumbnail có trong video và `facts.md`; không vòng tròn đỏ/mũi tên vào khoảng trống (mũi tên chuyển đổi của chuẩn 3.8 đi tới bầu trời / vùng đích không tính); không khung tin giả (EILMELDUNG, LIVE) | luật 2.3, 3.3, 5 điểm 3; hiến pháp Điều 3 mục 7; luật cứng 7 |
 | 10 | **Không chép kênh khác**: không màu nhận diện, font, bố cục đặc trưng, huy hiệu, chữ của họ; ý không trùng gần hết một thumbnail có sẵn (`vidiq_similar_thumbnails` khi nghi) | hiến pháp Điều 3 mục 8, AGENTS (kênh tham chiếu), sổ tay A.1 |
 | 11 | **Đề nhạy cảm**: đề có người chết dùng cảnh trước biến cố; không ký hiệu Quốc xã, không chân dung Hitler | luật 3.3, luật cứng 5, 6 |
 | 12 | **Kỹ thuật**: 1280×720, < 2 MB; góc dưới phải trống ~220×90; chữ ≥ 110 px (câu nói ≥ 90 px), ≤ 30% diện tích, lớp tối ≥ 60% sau chữ; chủ thể sáng, chiếm 45-55% khung; **không ô nhãn thời điểm**, chữ ≤ 6 từ (v5.2); **đạt phép thử 1 giây** (luật 3.1 điểm 0) và qua thử 168×94, trắng đen; khác biến thể tập trước cùng kênh | luật 3.1, 3.4, 5 điểm 4, 6 |
@@ -161,7 +179,7 @@ Chạy cho **từng phương án**. **Trượt một dòng là loại**, dù đi
 | 14 | **Ảnh nền đúng thời điểm và sự vật** chữ trên ảnh nói tới (không ảnh ngày khác cho một khoảnh khắc cụ thể; E005: ảnh `I03`, `I13` bị Carbon chê) | luật cứng 3, luật 3.2 |
 | 15 | **Luật v5.8** (từ E007, mục 3B): chữ 2-4 từ (≤ 6); không tông sốc/chết chóc; `cam_xuc` ky_thu/to_mo/cang_thang; một chủ thể; mặt người chỉ khi là chuyện, ảnh thật, nét mặt khớp lời hứa; ≤ 1 con số; đã xem `-devices.jpg` (168 px giữa 5 đối thủ, 360 px tối/sáng, 1280 px) | luật 3.7 |
 
-**Mẫu ngoài mâu thuẫn với nguyên tắc kênh** (vd mẫu thắng dùng chữ cam, mặt người dẫn, ảnh AI dựng vật thể, huy hiệu "ECHTES FOTO"): **nguyên tắc kênh thắng**. Ghi vào phiếu mục "Mâu thuẫn mẫu ngoài ↔ nguyên tắc kênh": mẫu nào, yếu tố nào, luật nào chặn, mình thay bằng gì. MrBeast đọc mục này; muốn đổi luật thì MrBeast quyết (luật cứng 10), agent không tự đổi.
+**Mẫu ngoài mâu thuẫn với nguyên tắc kênh** (vd mẫu thắng dùng khung tin giả, mặt người dẫn, ảnh AI dựng vật thể, huy hiệu "ECHTES FOTO"): **nguyên tắc kênh thắng**. Ghi vào phiếu mục "Mâu thuẫn mẫu ngoài ↔ nguyên tắc kênh": mẫu nào, yếu tố nào, luật nào chặn, mình thay bằng gì. MrBeast đọc mục này; muốn đổi luật thì MrBeast quyết (luật cứng 10), agent không tự đổi.
 
 Sau bước 5 mới chạy hai cổng soi hình: `gpt_review.py thumb <mã>` (đúng thời đại, đúng vật) và `gemini_run.py --role qc-thumbnail <mã>` (Carbon Med, tối đa 3 vòng).
 
@@ -209,5 +227,5 @@ Sau bước 5 mới chạy hai cổng soi hình: `gpt_review.py thumb <mã>` (đ
 ## Ví dụ ghi thư viện (E003 Hubble, mẫu Mars Chroniken)
 - Thumbnail mẫu `X6kweklFQ6A`: mặt người dẫn chống cằm ở giữa, ống kính lớn bên trái, chữ cực to „3.200“ trắng + „MEGAPIXEL“ cam ở góc trên phải.
 - **Mượn**: con số lớn + đơn vị ngắn (2 chữ), một vật kỹ thuật lớn chiếm nửa khung, chữ bổ sung cho tiêu đề (tiêu đề nói "quan trọng nhất", thumbnail nói cỡ con số).
-- **Không mượn**: mặt người dẫn (kênh mình không có, luật 1 điểm 5), chữ cam (cấm, luật 3.1 điểm 4), ảnh dựng 3D thay ảnh thật.
+- **Không mượn** (thời E003): mặt người dẫn (kênh mình không có, luật 1 điểm 5), chữ cam (khi đó cấm; từ E009 xem luật 3.8), ảnh dựng 3D thay ảnh thật.
 - Áp cho E003 (chỉ là hướng, chưa phải phương án): ảnh NASA thật nhận ra ngay là Hubble (tên neo vắng khỏi tiêu đề, `dat-tieu-de` mục 6), một con số **khác** của tập có trong `facts.md` (không lặp "2 Mikrometern", "Teleskop", "blind" của tiêu đề), chữ trắng + xanh băng.

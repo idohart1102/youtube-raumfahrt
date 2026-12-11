@@ -39,6 +39,11 @@ Luật v5.8 (title-thumbnail-rules mục 3.7, từ config pack_v58.thumb_from = 
 cang_thang; cấm soc/chet_choc, R2a-R2b) và doi_thu (≥ 5 file thumbnail đối thủ Đức, R11); spec: một chủ thể (R3, nhiều layer thì
 subject_group), mặt người cần face_note (R4), ≤ 1 con số (R5), cảnh báo > 4 từ (R1) và chữ tông chết chóc (R2a); render ghi thêm
 <out>-devices.jpg (168 px giữa 5 đối thủ, 360 px nền tối/sáng, 1280 px).
+Chuẩn bố cục E008 (title-thumbnail-rules mục 3.8, Sếp chốt 2026-12-11; từ config thumb_e008.from = E009): chủ thể ảnh thật tách
+nền cỡ lớn bên PHẢI tràn mép trên-dưới; bên trái-trên là đồ họa chuyển đổi + mũi tên trắng dày + mốc năm/nhãn ngắn (layer role
+"graphic", PNG nền trong, đặt trên chủ thể, dưới chữ; nhãn khai ở "labels"); hook 2 dòng IN HOA góc DƯỚI-TRÁI, dòng 1 trắng
+nhỏ hơn, dòng 2 vàng to hơn ("segments": [{"text", "color"}] để phối vàng + trắng), viền đen + bóng đổ; hình mờ không bắt buộc.
+  {"id": "graphic", "role": "graphic", "file": "overlay.png", "origin": "code", "labels": ["HUBBLE", "ROMAN"]}
 """
 import argparse
 import base64
@@ -66,6 +71,98 @@ def v58_on(ep) -> bool:
     return ep is not None and rz.ep_num(ep) >= int(P58.get('thumb_from', 7))
 
 
+def e008_on(ep) -> bool:
+    """Chuẩn bố cục thumbnail E008 (title-thumbnail-rules mục 3.8, Sếp chốt 2026-12-11): từ thumb_e008.from (E009)."""
+    return ep is not None and rz.ep_num(ep) >= int(E.get('from', 9))
+
+
+def segments(line: dict) -> list[dict]:
+    """Một dòng chữ thành các đoạn {text, color}: "segments" (phối vàng + trắng) hoặc text + color như cũ."""
+    segs = line.get('segments') or [{'text': line.get('text', ''), 'color': line.get('color', 'white')}]
+    return [{'text': str(s.get('text', '')), 'color': s.get('color', 'white')} for s in segs]
+
+
+def line_text(line: dict) -> str:
+    return ''.join(s['text'] for s in segments(line))
+
+
+def lint_e008(spec: dict, base: Path, ep: Path | None) -> tuple[list, list]:
+    """Luật mục 3.8 kiểm được bằng máy trên spec (chưa dựng)."""
+    Er, Wn = [], []
+    layers = spec.get('layers') or []
+    lines = spec.get('lines') or []
+    if spec.get('quote'):
+        Er.append('E008: hook là chữ IN HOA, không dùng kiểu câu nói nghiêng (quote) từ E009 (mục 3.8)')
+    if len(lines) != 2:
+        Er.append(f'E008: hook đúng 2 dòng (có {len(lines)})')
+    else:
+        upper = [line_text(l) for l in lines]
+        low = [t for t in upper if any(c.islower() and c != 'ß' for c in t)]
+        if low:
+            Er.append(f'E008: hook phải IN HOA: {low}')
+        s1, s2 = segments(lines[0]), segments(lines[1])
+        if any(s['color'] != 'white' for s in s1):
+            Er.append('E008: dòng 1 màu trắng ("white")')
+        yellow = {'yellow', 'amber', '#ffd400', '#ffc800'}
+        if not any(str(s['color']).lower() in yellow for s in s2):
+            Er.append('E008: dòng 2 phải có màu vàng rực ("yellow" #FFD400 hoặc "amber" #FFC800; được phối với trắng)')
+        if any(str(s['color']).lower() not in yellow | {'white'} for s in s2):
+            Er.append('E008: dòng 2 chỉ vàng hoặc vàng + trắng')
+        if int(lines[1].get('size', 0)) <= int(lines[0].get('size', 0)):
+            Er.append('E008: dòng 2 phải to hơn dòng 1 (điểm nhấn)')
+    graphics = [l for l in layers if l.get('role') == 'graphic']
+    if not graphics:
+        Er.append('E008: thiếu layer "graphic" (đồ họa chuyển đổi + mũi tên trắng dày bên trái-trên)')
+    for l in graphics:
+        if l.get('file') and spec_path(base, l['file']).exists():
+            im = Image.open(spec_path(base, l['file']))
+            if 'A' not in im.getbands() or im.getchannel('A').getextrema()[0] > 0:
+                Er.append(f'{l.get("id")}: layer graphic phải là PNG nền trong')
+    for l in layers:
+        if l.get('role') == 'subject':
+            if float((l.get('center') or [0.72, 0.5])[0]) < 0.55:
+                Er.append(f'{l.get("id")}: E008: chủ thể đặt bên PHẢI (center x ≥ 0.55)')
+            if l.get('origin') == 'ai':
+                Wn.append(f'{l.get("id")}: E008: chuẩn là ảnh thật NASA/ESA tách nền; chủ thể AI chỉ khi đủ điều kiện mục 3.6 điểm 5.1')
+    labels = [str(x) for l in graphics for x in (l.get('labels') or [])]
+    facts = (ep / 'facts.md').read_text(encoding='utf-8') if ep and (ep / 'facts.md').exists() else ''
+    nums = sorted({n for t in labels for n in re.findall(r'\d+(?:[.,]\d+)?', t)})
+    if nums:
+        miss = [n for n in nums if facts and n not in facts]
+        if miss:
+            Er.append(f'E008: số trên đồ họa không có trong facts.md: {", ".join(miss)}')
+        Wn.append(f'E008: số trên đồ họa {nums}: phải đúng và xuất hiện trong 60 giây đầu video (không thì dùng nhãn sự vật)')
+    if graphics and not labels:
+        Wn.append('E008: layer graphic chưa khai "labels" (mốc năm / nhãn có trên đồ họa), máy không kiểm được số trên đồ họa')
+    return Er, Wn
+
+
+def subject_geometry(l: dict, base: Path) -> list[str]:
+    """E008: chủ thể ~35-40% chiều ngang, tràn sát mép trên-dưới (cảnh báo, vì dáng ảnh thật mỗi cái một khác)."""
+    im = Image.open(spec_path(base, l['file'])).convert('RGBA')
+    if 'height' in l:
+        h = int(H * float(l['height']))
+        w = int(im.width * h / im.height)
+    else:
+        w = int(W * float(l.get('width', 0.45)))
+        h = int(im.height * w / im.width)
+    cx, cy = l.get('center', [0.72, 0.5])
+    x, y = int(cx * W - w / 2), int(cy * H - h / 2)
+    bb = im.getchannel('A').point(lambda v: 255 if v > 32 else 0).getbbox()
+    if not bb:
+        return [f'{l.get("id")}: chủ thể trong suốt hoàn toàn']
+    x0, x1 = max(0, x + bb[0] * w // im.width), min(W, x + bb[2] * w // im.width)
+    y0, y1 = max(0, y + bb[1] * h // im.height), min(H, y + bb[3] * h // im.height)
+    out, wf = [], (x1 - x0) / W
+    lo, hi = E.get('subject_width') or [0.30, 0.45]
+    if not lo <= wf <= hi:
+        out.append(f'{l.get("id")}: E008: chủ thể rộng {wf:.0%} khung, chuẩn khoảng 35-40%')
+    m = float(E.get('subject_edge', 0.05))
+    if y0 > H * m or y1 < H * (1 - m):
+        out.append(f'{l.get("id")}: E008: chủ thể chưa tràn sát mép trên-dưới (từ {y0 / H:.0%} tới {y1 / H:.0%} chiều cao)')
+    return out
+
+
 def rival_files(ep, d: dict | None = None) -> list[Path]:
     """Thumbnail đối thủ Đức (R11) khai ở thumb-plan.yaml doi_thu: [{id, file}], file tính từ goi-dang/ hoặc gốc repo."""
     if d is None:
@@ -84,9 +181,11 @@ def rival_files(ep, d: dict | None = None) -> list[Path]:
     return out
 W, H = 1280, 720
 BG = (5, 8, 15)
-COLORS = {'white': (233, 238, 245), 'ice': (143, 211, 255), 'red': (255, 90, 79)}
+COLORS = {'white': (233, 238, 245), 'ice': (143, 211, 255), 'red': (255, 90, 79), 'yellow': (255, 212, 0), 'amber': (255, 200, 0)}
+E = rz.CFG.get('thumb_e008') or {}
+COLORS_E008 = {'white': (255, 255, 255)}  # chuẩn E008 (mục 3.8): dòng 1 trắng thuần; tập cũ giữ trắng bộ áo
 FONTS = {'eb': 'BarlowCondensed-ExtraBold.ttf', 'ebi': 'BarlowCondensed-ExtraBoldItalic.ttf'}
-ROLES = ('bg', 'ghost', 'subject', 'atmo')
+ROLES = ('bg', 'ghost', 'subject', 'atmo', 'graphic')
 
 
 # ---------- tiện ích ----------
@@ -243,7 +342,10 @@ def lint(spec: dict, base: Path, ep: Path | None) -> tuple[list, list]:
         E.append(f'cần đúng 1 layer nền (bg), có {roles.count("bg")}')
     if not roles.count('subject'):
         E.append('cần ít nhất 1 layer chủ thể (subject)')
-    if roles.count('ghost') != 1:
+    if e008_on(ep):  # mục 3.8: hình mờ không bắt buộc
+        if roles.count('ghost') > 1:
+            E.append(f'tối đa 1 hình mờ (ghost), có {roles.count("ghost")}')
+    elif roles.count('ghost') != 1:
         E.append('cần đúng 1 hình mờ (ghost) phía sau khối chữ bên trái (luật v5.7 mục 3.6 điểm 2)')
     if not str(spec.get('scene_note', '')).strip():
         E.append('thiếu scene_note: ghi vì sao cảnh ghép không vẽ điều chưa từng xảy ra (điều kiện 3)')
@@ -256,7 +358,7 @@ def lint(spec: dict, base: Path, ep: Path | None) -> tuple[list, list]:
         if org not in origins:
             E.append(f'{lid}: origin "{org}" không hợp lệ ({", ".join(sorted(origins))})')
             continue
-        if org != 'code' and not l.get('file'):
+        if (org != 'code' or role == 'graphic') and not l.get('file'):
             E.append(f'{lid}: thiếu file')
         elif l.get('file') and not spec_path(base, l['file']).exists():
             E.append(f'{lid}: không có file {l["file"]}')
@@ -305,7 +407,7 @@ def lint(spec: dict, base: Path, ep: Path | None) -> tuple[list, list]:
                 E.append(f'{lid}: hình mờ nhoè {l.get("blur", 0)} px < {K.get("ghost_blur_min", 14)} (nhoè mạnh, không tranh với chữ)')
             if not lo <= float(l.get('opacity', 0)) <= hi:
                 E.append(f'{lid}: độ đậm hình mờ {l.get("opacity")} ngoài [{lo}, {hi}]')
-        if org == 'code' and not any(k in l for k in ('glow', 'grain', 'tint')):
+        if org == 'code' and role != 'graphic' and not any(k in l for k in ('glow', 'grain', 'tint')):
             E.append(f'{lid}: layer code cần glow, grain hoặc tint')
     sc = spec.get('scrim') or {}
     if float(sc.get('fade', 0.30)) < float(K.get('fade_min', 0.25)):
@@ -313,7 +415,7 @@ def lint(spec: dict, base: Path, ep: Path | None) -> tuple[list, list]:
     lines = spec.get('lines') or []
     if not lines:
         E.append('thiếu chữ (lines)')
-    nw = sum(len(str(l.get('text', '')).split()) for l in lines)
+    nw = sum(len(line_text(l).split()) for l in lines)
     if nw > 6:
         E.append(f'chữ {nw} từ, tối đa 6 (luật v5.2 mục 3.1 điểm 3)')
     if spec.get('label') or spec.get('corner'):
@@ -327,7 +429,7 @@ def lint(spec: dict, base: Path, ep: Path | None) -> tuple[list, list]:
         for l in layers:
             if l.get('people') == 'face' and not str(l.get('face_note', '')).strip():
                 E.append(f'{l.get("id")}: R4 mặt người cần face_note (mặt người là chính câu chuyện, ảnh thật, nét mặt khớp lời hứa)')
-        txt = ' '.join(str(l.get('text', '')) for l in lines)
+        txt = ' '.join(line_text(l) for l in lines)
         nums = re.findall(r'\d+(?:[.,]\d+)?', txt)
         if len(nums) > int(P58.get('thumb_numbers_max', 1)):
             E.append(f'R5: {len(nums)} con số trên thumbnail {nums}; tối đa 1')
@@ -336,6 +438,10 @@ def lint(spec: dict, base: Path, ep: Path | None) -> tuple[list, list]:
         tone = [w for w in re.findall(r'[a-zäöüß]+', txt.lower()) if w in P58.get('thumb_tone_warn', []) or w.startswith(('tödlich', 'schock'))]
         if tone:
             Wn.append(f'R2a: tông sốc/chết chóc {sorted(set(tone))}: ưu tiên điều lạ có thật; GPT soi tông')
+    if e008_on(ep):
+        er, wn = lint_e008(spec, base, ep)
+        E += er
+        Wn += wn
     if ep is not None and rz.ep_num(ep) >= int(K.get('from', 6)):
         E += [f'plan: {x}' for x in plan_problems(ep)]
     return E, Wn
@@ -450,21 +556,43 @@ def place_ghost(canvas: Image.Image, l: dict, base: Path) -> Image.Image:
     return out
 
 
-def draw_text(img: Image.Image, spec: dict) -> tuple[Image.Image, list]:
+def draw_text(img: Image.Image, spec: dict, e008=False) -> tuple[Image.Image, list]:
     o = img.convert('RGBA')
-    d = ImageDraw.Draw(o, 'RGBA')
+    outline = bool(spec.get('stroke', e008)) or e008   # chuẩn E008: viền đen + bóng đổ chắc, đọc được ở 168 px
+    pal = COLORS_E008 if e008 else {}
+    fill = lambda c: pal.get(c) or hexrgb(c)  # noqa: E731
     fkey = 'ebi' if spec.get('quote') else 'eb'
     lines = spec['lines']
     total = sum(int(l['size']) for l in lines)
     y = int(spec.get('text_y', max(90, (H - total) // 2 - 20)))
-    boxes = []
+    placed, boxes = [], []
+    d = ImageDraw.Draw(o, 'RGBA')
     for l in lines:
-        f = font(fkey, int(l['size']))
+        size = int(l['size'])
+        f = font(fkey, size)
         x = int(spec.get('text_x', 56))
-        bb = d.textbbox((x, y), l['text'], font=f)
-        d.text((x, y), l['text'], font=f, fill=hexrgb(l.get('color', 'white')))
-        boxes.append({'text': l['text'], 'color': l.get('color', 'white'), 'box': [int(v) for v in bb]})
-        y += d.textbbox((0, 0), l['text'], font=f)[3] + int(spec.get('line_gap', 0))
+        sw = max(3, round(size * float(E.get('stroke', 0.06)))) if outline else 0
+        full = line_text(l)
+        bb = d.textbbox((x, y), full, font=f, stroke_width=sw)
+        placed.append((x, y, f, sw, segments(l)))
+        segs = segments(l)
+        color = next((s['color'] for s in segs if s['color'] != 'white'), segs[0]['color'])
+        boxes.append({'text': full, 'color': color, 'rgbs': [fill(s['color']) for s in segs], 'box': [int(v) for v in bb]})
+        y += d.textbbox((0, 0), full, font=f)[3] + int(spec.get('line_gap', 0))
+    if outline:  # bóng đổ mềm dưới cả khối chữ
+        sh = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        ds = ImageDraw.Draw(sh)
+        for x, ly, f, sw, segs in placed:
+            ds.text((x + 4, ly + 6), ''.join(s['text'] for s in segs), font=f, fill=(0, 0, 0, 200), stroke_width=sw,
+                    stroke_fill=(0, 0, 0, 200))
+        o.alpha_composite(sh.filter(ImageFilter.GaussianBlur(7)))
+        d = ImageDraw.Draw(o, 'RGBA')
+    for x, ly, f, sw, segs in placed:
+        done = ''
+        for s in segs:
+            d.text((x + d.textlength(done, font=f), ly), s['text'], font=f, fill=fill(s['color']), stroke_width=sw,
+                   stroke_fill=(0, 0, 0))
+            done += s['text']
     return o.convert('RGB'), boxes
 
 
@@ -478,9 +606,9 @@ def checks(pre: Image.Image, stage: Image.Image, boxes: list, spec: dict) -> tup
         x0, y0, x1, y1 = max(0, x0 - 6), max(0, y0 - 6), min(W, x1 + 6), min(H, y1 + 6)
         reg = arr[y0:y1, x0:x1].reshape(-1, 3)
         Lb = rel_lum(reg)
-        lt = float(rel_lum(np.array(hexrgb(b['color']))))
         lb95 = float(np.percentile(Lb, 95))
-        cr = (max(lt, lb95) + 0.05) / (min(lt, lb95) + 0.05)
+        cr = min((max(lt, lb95) + 0.05) / (min(lt, lb95) + 0.05)   # nhiều màu một dòng: lấy màu tương phản kém nhất
+                 for lt in (float(rel_lum(np.array(c))) for c in b.get('rgbs') or [hexrgb(b['color'])]))
         yreg = Y[y0:y1, x0:x1]
         row = {'text': b['text'], 'contrast_p95': round(cr, 2), 'bg_std': round(float(yreg.std()), 3), 'bg_mean': round(float(yreg.mean()), 3)}
         rows.append(row)
@@ -525,9 +653,17 @@ def render(spec_file: Path, lint_only=False) -> dict:
     for l in L['atmo']:
         if not l.get('under'):
             canvas = apply_atmo(canvas, l, base)
+    for l in L['graphic']:  # đồ họa chuyển đổi + mũi tên (PNG nền trong), trên cùng, dưới chữ
+        g = cover(Image.open(spec_path(base, l['file'])).convert('RGBA'), (W, H), l.get('focus', [0.5, 0.5]))
+        canvas = Image.alpha_composite(canvas.convert('RGBA'), g).convert('RGB')
     pre = canvas
-    img, boxes = draw_text(pre, spec)
+    img, boxes = draw_text(pre, spec, e008_on(ep))
     m, E2 = checks(pre, stage, boxes, spec)
+    if e008_on(ep):
+        for l in L['subject']:
+            Wn += subject_geometry(l, base)
+        if any(b['box'][0] > W * 0.10 or b['box'][1] < H * 0.45 for b in boxes):
+            E2.append('E008: hook phải ở góc DƯỚI-TRÁI (mép trái ≤ 10% chiều ngang, bắt đầu dưới 45% chiều cao)')
     out = spec_path(base, spec['out'])
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out, quality=int(spec.get('quality', 92)))
@@ -547,9 +683,9 @@ def render(spec_file: Path, lint_only=False) -> dict:
     rep['errors'] = E + E2
     rep.update(out=out.name, sha=sha(out), metrics=m, ok=not (E + E2),
                layers=[{k: v for k, v in l.items() if k in ('id', 'role', 'origin', 'file', 'source', 'license', 'model', 'tool', 'prompt',
-                                                             'refs', 'depicts', 'facts', 'people', 'review_ok', 'real_search', 'runner')}
+                                                             'refs', 'depicts', 'facts', 'people', 'review_ok', 'real_search', 'runner', 'labels')}
                        | ({'sha': sha(spec_path(base, l['file']))} if l.get('file') else {}) for l in spec['layers']],
-               scene_note=spec.get('scene_note'), lines=[l['text'] for l in spec['lines']])
+               scene_note=spec.get('scene_note'), lines=[line_text(l) for l in spec['lines']])
     out.with_name(out.stem + '-layers.json').write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding='utf-8')
     return rep
 

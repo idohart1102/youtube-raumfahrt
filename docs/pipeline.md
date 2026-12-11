@@ -360,3 +360,7 @@ Căn cứ: `research/visual-v59-proto/proposal-qc.md` (3 vòng QC Opus 5.5, ản
 4. **Soi ảnh ghép** (`gpt_review.py`, `cx/gpt-6.2-sol`): từ E008 lời dặn thêm tiêu chí **LỖI NẶNG v5.9** (chữ đè chủ thể, vòng nét đứt/khoanh thô, chữ trong 40 px đáy hoặc chủ thể sát đáy, hộp chữ chạm nhau) → bắt buộc SỬA. Neon High chương / bản cuối soi cùng tiêu chí (`review-brief.md` Soi hình mục 16, mục Chương và bản cuối).
 5. Ghi: `core/config.yaml v59`, `core/scripts/{rz,timeline,render,plan_lint,gpt_review}.py`, `core/remotion/src/{types.ts,Episode.tsx,components/Illus.tsx,components/V59.tsx,components/Callout.tsx}`, `core/tests/test_v59.py`.
 
+## 17. Thumbnail chuẩn bố cục E008 (Sếp chốt 2026-12-11; áp từ E009)
+- Luật: `title-thumbnail-rules.md` v6.0 mục 3.8 (thắng mọi điểm cũ xung đột). Quy trình: skill `tao-thumbnail` mục 3C. Máy: `thumb_layers.py` (layer `graphic`, hook 2 dòng trắng/vàng viền đen góc dưới-trái, hình mờ không bắt buộc), `core/config.yaml thumb_e008.from: 9`.
+- Cổng: GPT `thumbnail-gpt` nhận câu dặn `THUMB_E008`; Carbon theo `core/templates/briefs/qc-thumbnail.md`; `sigs.pack_rotation` không xoay biến thể A/B/C từ E009; `check_title.py --e008`.
+- E001-E008 giữ nguyên. Làm lại thumbnail E009: nhánh tập nhận core mới bằng `status.py upgrade-core` (chạy trên `core_ver` cũ thì máy và người chấm vẫn theo luật cũ).

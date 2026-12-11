@@ -24,6 +24,7 @@ Một trang, dùng chung cho mọi người soi hình: GPT 6.2 sol (ảnh ghép,
 ## Đồ họa & thẻ v5.9 (Sếp duyệt 2026-12-09; áp từ E008, `card-rules.md` mục 8)
 - **Không chữ nào đè chủ thể** (vỏ tàu, người, thiết bị, chi tiết đang được nói tới), kể cả chạm mép: chữ đè vật là **lỗi nặng**.
 - Chỉ dấu chi tiết bằng **chú thích neo + đường gập 45° + hộp nhãn ở vùng trống**, hoặc **khung 4 góc**. Vòng tròn nét đứt, khoanh tay thô, chữ đặt tay trên minh họa là **lỗi nặng**.
+- (Mục này là luật khung video; thumbnail theo `title-thumbnail-rules.md`, từ E009 mục 3.8.)
 - 40 px sát đáy khung không có chữ. Chủ thể sa bàn / minh họa cách đáy ≥ 180 px (thanh chương + thẻ Cấp 2 nằm dưới). Hai hộp chữ không chạm nhau.
 - Thẻ Cấp 1 (Barlow Condensed lớn) cho thẻ hook ≤ 7,0 s và mốc trọng đại; thẻ Cấp 2 (Mono 38, đáy 104 px) cho thẻ thông tin và chú thích hình; thanh chương Mono 26 đáy 40 px.
 

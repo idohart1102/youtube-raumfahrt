@@ -220,7 +220,8 @@ def pack_rotation(ep, khuon: str | None = None, bocuc=None, rows: dict | None = 
             errs.append(f'{code}: khuôn {k} đã dùng ở 2 tập gần nhất cùng bộ áo {skin} ({used}); mục 2.2: chỉ dùng lại sau ít nhất 2 tập khác khuôn')
     if prev:
         p = prev[-1]
-        same = (me.get('bocuc') or set()) & p['bocuc']
+        e008 = rz.ep_num(ep) >= int((rz.CFG.get('thumb_e008') or {}).get('from', 9))
+        same = set() if e008 else (me.get('bocuc') or set()) & p['bocuc']   # từ E009 một bố cục chuẩn (mục 3.8), không xoay A/B/C
         if same:
             if me.get('bocuc_ngoai_le'):
                 w.append(f"{code}: biến thể thumbnail {sorted(same)} trùng {p['code']} ({sorted(p['bocuc'])}) nhưng đã có ngoại lệ trong sổ đóng gói")

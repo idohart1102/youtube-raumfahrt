@@ -410,6 +410,14 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
 - Nội dung: thẻ 2 cấp (Cấp 1 Barlow Condensed 104 px cho thẻ hook + mốc trọng đại; Cấp 2 Mono 38 px đáy 104 px), **thẻ hook Cấp 1 bắt buộc** bật ≤ 7,0 s với lần chuyển cảnh đầu thu hẹp 5,0-6,5 s (cảnh mở vẫn sạch theo quyết định 2026-12-08), thẻ hiện 3-6 s tự co theo cảnh, thanh chương đáy 40 px Mono 26 px, vùng 40 px đáy không chữ, chủ thể sa bàn/minh họa cách đáy ≥ 180 px, chú thích kỹ thuật (neo + đường gập 45° + hộp nhãn) và khung 4 góc **thay chữ đặt tay và vòng tròn nét đứt** (máy chặn cứng), máy kiểm chữ đè vật theo mặt nạ từng điểm ảnh / `keepout`, GPT và Neon High xử chữ đè chủ thể / vòng nét đứt là **lỗi nặng bắt buộc sửa**.
 - Ghi: `core/config.yaml v59`, `core/scripts/{rz,timeline,render,plan_lint,gpt_review}.py`, `core/remotion/src/{types.ts,Episode.tsx,components/Illus.tsx,components/V59.tsx,components/Callout.tsx}`, `core/tests/test_v59.py`, `docs/{card-rules,visual-policy,craft-playbook,pipeline,review-brief}.md`, `AGENTS.md`, skill `dung-tap`, `qc-tap`.
 
+### 2026-12-11: thumbnail chuẩn bố cục E008 (Sếp chốt, qua MrBeast; áp từ E009, dùng để làm lại thumbnail E009)
+- Chuẩn: chủ thể ảnh thật NASA/ESA tách nền lớn bên phải (~35-40%, tràn trên-dưới); đồ họa chuyển đổi + mũi tên trắng dày + mốc năm / nhãn ngắn bên trái-trên; hook 2 dòng IN HOA góc dưới-trái, dòng 1 trắng, dòng 2 to hơn màu vàng `#FFD400`/`#FFC800`, viền đen. Vẫn đúng 2 phương án khác hướng rõ.
+- **Gỡ lệnh cấm chữ vàng/cam trên thumbnail** (bộ áo raumzeugen, câu dặn người chấm). Màu trong video không đổi.
+- Luật cũ bị thay (chỉ thumbnail, E009+): hình mờ bắt buộc, chủ thể 45-55%, góc dưới phải trống tuyệt đối, "mũi tên + đồ họa = 2 điểm nhìn / chỉ khoảng trống", xoay vòng biến thể A/B/C.
+- **Hai cách hiểu của người cài luật, MrBeast đổi được**: (a) phép thử 1 giây xét cả ảnh + đồ họa + chữ, chữ không bắt buộc có từ khóa chủ đề (PA1 E008 đã chốt không có); (b) bỏ xoay vòng A/B/C vì chuẩn chỉ có một bố cục.
+- Bối cảnh: ở E008 Carbon (48 điểm) và GPT trượt đúng phong cách này, Opus phải ghi ngoại lệ hai cổng (`log.md` E008 2026-12-11).
+- Ghi: `docs/{title-thumbnail-rules,bo-ao,pipeline,review-brief,visual-policy,qc-checklist,craft-playbook,decisions}.md`, `AGENTS.md`, skill `{tao-thumbnail,dong-goi}`, `core/config.yaml thumb_e008`, `core/scripts/{thumb_layers,gpt_review,sigs,status}.py`, `check_title.py`, brief `qc-thumbnail`/`qc-promise`, `core/tests/test_thumb_e008.py`. Skin video (`skins.ts`) và hiến pháp không đổi.
+
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library (bộ đầu đã tải bằng tài khoản Sếp 2026-12-05; mở rộng vẫn cần tài khoản này).
 - Banner làm lại (logo đã chốt 2026-12-06, avatar mới chờ Sếp thay trên YouTube Studio); tên các kênh 2-3 và bộ áo của chúng.

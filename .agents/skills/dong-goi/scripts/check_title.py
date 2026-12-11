@@ -48,6 +48,8 @@ def main():
     ap.add_argument("title")
     ap.add_argument("--anchor", required=True, help="tên riêng hoặc danh xưng neo, phải nằm trong tiêu đề")
     ap.add_argument("--thumb", default="", help="chữ trên thumbnail: tối đa 6 từ, không lặp chữ tiêu đề trừ từ khóa chủ đề (luật v5.2)")
+    ap.add_argument("--e008", action="store_true",
+                    help="tập từ E009 (chuẩn bố cục E008, mục 3.8): chữ không bắt buộc có từ khóa chủ đề; chỉ lỗi khi lặp nguyên cụm ≥ 3 từ của tiêu đề")
     ap.add_argument("--topic", default="", help="từ khóa chủ đề của thumbnail, cách nhau bằng dấu phẩy; được trùng tiêu đề (luật v5.2 mục 2.3, 3.1 điểm 0)")
     ap.add_argument("--register", default="", help="sổ đóng gói để kiểm xoay vòng")
     ap.add_argument("--skin", default="raumzeugen", help="bộ áo = kênh; xoay vòng chỉ so các tập cùng bộ áo")
@@ -125,11 +127,19 @@ def main():
         if len(nums) > int(P.get("thumb_numbers_max", 1)):
             warns.append(f"R5: thumbnail có {len(nums)} con số {nums}; tối đa 1, và chỉ khi con số là điều lạ (luật v5.8 mục 3.7).")
         topic = {w for k in a.topic.split(",") for w in words(k)}
-        if not topic:
+        if a.e008:  # mục 3.8: phép thử 1 giây xét cả ảnh + đồ họa + chữ; cộng hưởng tiêu đề, không lặp nguyên văn dài
+            seq = lambda s: " " + " ".join(re.findall(r"[a-zäöüß0-9]+", s.lower())) + " "  # noqa: E731
+            hook = seq(a.thumb).split()
+            copied = [" ".join(hook[i:i + 3]) for i in range(len(hook) - 2) if " " + " ".join(hook[i:i + 3]) + " " in seq(t)]
+            if copied:
+                errs.append(f"Chữ thumbnail lặp nguyên văn cụm của tiêu đề: '{copied[0]}' (mục 3.8).")
+            if topic and not (words(a.thumb) & topic):
+                warns.append("Chữ thumbnail không có từ khóa chủ đề: ảnh + đồ họa phải cho biết chủ đề trong 1 giây (mục 3.8).")
+        elif not topic:
             warns.append("Chưa khai --topic: phép thử 1 giây cần chữ thumbnail có từ khóa chủ đề (luật v5.2 mục 3.1 điểm 0).")
         elif not (words(a.thumb) & topic):
             errs.append(f"Chữ thumbnail không có từ khóa chủ đề nào trong {sorted(topic)} (luật v5.2 mục 3.1 điểm 0).")
-        shared = (words(t) & words(a.thumb)) - STOP - topic
+        shared = set() if a.e008 else (words(t) & words(a.thumb)) - STOP - topic
         if shared:
             errs.append(f"Chữ thumbnail lặp chữ tiêu đề ngoài từ khóa chủ đề: {sorted(shared)}.")
     if a.register and a.khuon:
