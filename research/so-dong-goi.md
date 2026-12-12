@@ -16,3 +16,4 @@ Ghi ngay khi chốt tiêu đề ở giai đoạn 1 (để tập gối đầu sau
 | E006 | raumzeugen | ngoài bảng (Sếp duyệt) | B hoặc C (dự kiến) | không | Ein Zug am Griff hätte die NASA das erste Treffen im All gekostet | 2026-12-08 |  |  |  |  |
 | E007 | raumzeugen | ngoài bảng (Sếp duyệt) | B (PA1) / C (PA2) (ngoại lệ MrBeast 2026-12-09: sản xuất song song E006 cùng ngày 2026-12-08, Sếp chọn PA/thứ tự đăng tránh trùng) | không | An der ISS ertrank ein Astronaut beinahe – in 1,5 Litern Wasser | 2026-12-08 |  |  |  |  |
 | E008 | raumzeugen | K5 | chưa định (thumbnail hoãn, Sếp hướng dẫn sau) | không | Nancy Grace Roman: Warum ein Geheimdienst sein Teleskop verschenkte | 2026-12-10 |  |  |  |  |
+| E010 | raumzeugen | ngoài bảng (Sếp duyệt) | A (PA1) / C (PA2) (dự kiến, bố cục 2 vùng kiểu E008) | không | Eis bei 430 Grad: Das Rätsel am Merkur, das zwei Sonden lösen sollen | 2026-12-12 |  |  |  |  |
