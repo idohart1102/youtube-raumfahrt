@@ -401,7 +401,7 @@ def _probe_ninerouter() -> dict:
     headers = {'User-Agent': 'raumzeugen-preflight/1.0'}
     try:
         import gpt_review  # noqa: PLC0415
-        key = gpt_review._api_key()
+        key = gpt_review.ninerouter_key()
         if key:
             headers['Authorization'] = f'Bearer {key}'
     except Exception:  # noqa: BLE001

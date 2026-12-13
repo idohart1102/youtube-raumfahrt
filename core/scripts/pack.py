@@ -186,10 +186,45 @@ def script_chapter(ep, chapter) -> str:
     return '\n'.join(L)
 
 
+def _chapter_scene_ids(ep: Path, chapter: str) -> set[str]:
+    """Tập id cảnh thuộc `chapter`: ưu tiên ánh xạ chính xác `id -> ch` từ `build/episode.json` (giữ đủ cảnh
+    `at: o01` [O-TON] và cảnh bỏ trống `ch`); chưa có `episode.json` thì lui về `edl.json` (`ch` / `at.startswith`)."""
+    epi = rz.load_json(ep / 'build' / 'episode.json', {}) or {}
+    if epi.get('scenes'):
+        ids = {s['id'] for s in epi['scenes'] if str(s.get('ch') or '').strip() == chapter and s.get('id')}
+        epi_ids = {s.get('id') for s in epi['scenes'] if s.get('id')}
+        edl = rz.load_json(ep / 'edl.json', {}) or {}
+        for s in edl.get('scenes') or []:
+            sid = s.get('id')
+            if sid and sid not in epi_ids and (str(s.get('ch') or '').strip() == chapter or str(s.get('at', '')).startswith(chapter)):
+                ids.add(sid)
+        return ids
+    edl = rz.load_json(ep / 'edl.json', {}) or {}
+    return {s['id'] for s in edl.get('scenes') or []
+            if s.get('id') and (str(s.get('ch') or '').strip() == chapter or str(s.get('at', '')).startswith(chapter))}
+
+
+def _extract_sections(path: Path, prefixes: tuple[str, ...]) -> str:
+    """Trích chọn lọc các mục (## / ###) có tiêu đề bắt đầu bằng tiền tố trong `prefixes` (không cắt cụt giữa mục)."""
+    if not path.exists():
+        return ''
+    t = path.read_text(encoding='utf-8')
+    parts = re.split(r'(?m)^(?=##+ )', t)
+    return '\n\n'.join(p.strip() for p in parts
+                       if p.splitlines() and any(p.splitlines()[0].startswith(pr) for pr in prefixes))
+
+
+def title_thumb_rules_core() -> str:
+    """Trích đúng các mục hiện hành cốt lõi của docs/title-thumbnail-rules.md (2.1 luật cứng tiêu đề,
+    2.3 ghép tiêu đề với thumbnail/hook text, 3.8 chuẩn bố cục E008) để tránh cắt mất phần E008."""
+    return _extract_sections(rz.ROOT / 'docs' / 'title-thumbnail-rules.md', ('### 2.1 ', '### 2.3 ', '### 3.8 '))
+
+
 def edl_chapter(ep, chapter) -> str:
-    """Cảnh của một chương trong edl.json (không đưa cả tập)."""
+    """Cảnh của một chương trong edl.json (không đưa cả tập; giữ đủ cảnh neo [O-TON] theo episode.json)."""
     edl = rz.load_json(ep / 'edl.json', {})
-    sc = [s for s in edl.get('scenes', []) if str(s.get('at', '')).startswith(chapter)]
+    ids = _chapter_scene_ids(ep, chapter)
+    sc = [s for s in edl.get('scenes', []) if s.get('id') in ids]
     return '\n'.join(json.dumps({k: v for k, v in s.items() if k != 'illus'} | ({'illus': '(code minh họa, xem edl)'} if 'illus' in s else {}),
                                 ensure_ascii=False) for s in sc)
 
@@ -212,7 +247,7 @@ def lint_lines(ep, chapter='') -> str:
 def sheet_rows(ep, chapter='') -> str:
     import gpt_review  # noqa: PLC0415
     edl = rz.load_json(ep / 'edl.json', {})
-    ids = {s['id'] for s in edl.get('scenes', []) if not chapter or str(s.get('at', '')).startswith(chapter)}
+    ids = _chapter_scene_ids(ep, chapter) if chapter else {s['id'] for s in edl.get('scenes', []) if s.get('id')}
     rows = gpt_review.open_sheet_rows(ep, ids)  # mọi lượt soi (sheet_review.md chỉ giữ lượt cuối)
     L = [f'| {sid} | {iss} | {fix} | {pg} |' for sid, lst in sorted(rows.items()) for iss, fix, pg in lst]
     return ('(cảnh có lượt soi ảnh ghép mới nhất là SỬA, từ qa/gpt_review.jsonl)\n| Cảnh | Lỗi | Cách sửa | Trang |\n|---|---|---|---|\n'
@@ -263,12 +298,10 @@ def _join_cand_pages(ep, chs: list[str]) -> list[tuple[Path, int]]:
 
 
 def count_scenes_for_chapters(ep: Path, chs: list[str]) -> int:
-    """Đếm số cảnh xử lý cho các chương (V1 v5.4): lấy max(số cảnh edl.json, số mốc candidates.mocs/index.json) mỗi chương."""
-    edl = rz.load_json(ep / 'edl.json', {}) or {}
-    scenes = edl.get('scenes') or []
+    """Đếm số cảnh xử lý cho các chương (V1 v5.4): lấy max(số cảnh chương từ episode.json/edl.json, số mốc candidates.mocs/index.json)."""
     total = 0
     for c in chs:
-        n_edl = sum(1 for s in scenes if str(s.get('ch') or '').strip() == c or str(s.get('at', '')).startswith(c))
+        n_edl = len(_chapter_scene_ids(ep, c))
         n_moc = 0
         try:
             import candidates  # noqa: PLC0415
@@ -286,9 +319,7 @@ def count_scenes_for_chapters(ep: Path, chs: list[str]) -> int:
 def count_error_scenes_for_chapters(ep: Path, chs: list[str]) -> int:
     """Đếm số cảnh lỗi riêng biệt trong các chương (V1 v5.4: từ sheet_rows + dòng lỗi qc-chapter)."""
     ids: set[str] = set()
-    edl = rz.load_json(ep / 'edl.json', {}) or {}
-    by_ch = {c: {s['id'] for s in edl.get('scenes', [])
-                 if str(s.get('ch') or '').strip() == c or str(s.get('at', '')).startswith(c)} for c in chs}
+    by_ch = {c: _chapter_scene_ids(ep, c) for c in chs}
     try:
         import gpt_review  # noqa: PLC0415
         for c in chs:
@@ -351,7 +382,7 @@ def S(ep, a):
         'dong-goi': adds + [('Đề đã duyệt', lambda: ep_head(ep), 1), ('Trạng thái', lambda: status_summary(ep), 3),
                             ('Brief', lambda: read(ep, '@brief.md'), 1),
                             ('Tư liệu (footage.yaml tóm tắt)', lambda: footage_summary(ep), 2),
-                            ('Luật tiêu đề/thumbnail', lambda: read(ep, 'docs/title-thumbnail-rules.md', cap=14000), 3)],
+                            ('Luật tiêu đề/thumbnail (2.1 + 2.3 + 3.8 E008)', lambda: title_thumb_rules_core(), 3)],
         'brief': adds + [('Đề đã duyệt', lambda: ep_head(ep), 1), ('raw.md tóm tắt', lambda: raw_summary(ep), 1),
                          ('Danh sách nghi gộp (Neon + GPT)', lambda: read(ep, '@qa/facts_nghi.md'), 1),
                          ('brief.md hiện tại', lambda: read(ep, '@brief.md'), 2), ('facts.md hiện tại', lambda: read(ep, '@facts.md'), 2)],

@@ -746,7 +746,7 @@ def gen(spec_file: Path, lid: str, runner: str, no_log=False) -> dict:
         raise SystemExit(f'{lid}: chủ thể AI phải có ảnh/bản vẽ tham chiếu (điều kiện 1)')
     model = roles.image_model(ep) if ep else rz.CFG['models']['image']
     if ep is None or roles.applies(ep):
-        why = gen_images.runner_problem(runner)
+        why = gen_images.runner_problem(runner, step='thumbnail')
         if why:
             raise SystemExit(why)
     refs = [spec_path(base, r) for r in l.get('refs') or []]

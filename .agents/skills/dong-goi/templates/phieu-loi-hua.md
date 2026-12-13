@@ -25,7 +25,10 @@ Khung rút ra: <khung → video mẫu số …>
 | 1 | | | | | | | |
 
 Top 3: #<…>, #<…>, #<…>. Khuyên: #<…>. Lý do: <…>
-Tiêu đề được duyệt: <…> (Sếp, <ngày>, qua MrBeast). Dự phòng cho Test & Compare / sửa sau đăng: #<…>
+- **Tiêu đề đã chốt**: `<…>` (nghĩa VI: `<…>` · Sếp duyệt `<ngày>`, qua MrBeast). Dự phòng cho Test & Compare / sửa sau đăng: #<…>
+- **Hook text thumbnail đã chốt (từ E011+, v6.1)**:
+  - **PA1 (bắt buộc giữ nguyên khi dựng ảnh)**: Dòng 1 trắng `<…>` / Dòng 2 vàng `<…>` (nghĩa VI: `<…>`)
+  - **PA2 (nếu Sếp chốt kèm; nếu chưa chốt thì dựng hướng bổ trợ khác rõ chuẩn E008)**: Dòng 1 trắng `<…>` / Dòng 2 vàng `<…>` (nghĩa VI: `<…>`)
 Từ khóa chính có trong tiêu đề: có / không (không thì đưa vào thumbnail, câu đầu mô tả, thẻ)
 
 ## 3. Ý thumbnail (skill `tao-thumbnail`)
@@ -43,13 +46,13 @@ Mâu thuẫn mẫu ngoài ↔ nguyên tắc kênh (cho MrBeast): <mẫu, yếu t
 
 - Chữ thumbnail: có từ khóa chủ đề, ngoài từ khóa không lặp chữ tiêu đề (luật v5.2): đã kiểm bằng `check_title.py --thumb … --topic …`.
 - Bố cục khác tập trước (sổ `research/so-dong-goi.md`), cả 2 phương án: <…>
-- Sếp chọn ở gđ 2 (luật v5.0 mục 3.5), khi đã có ảnh thật.
+- Dựng xong ảnh thật ở gđ 2 (`tao-thumbnail`, `thumb-offer`), giao kho cả 2 phương án không chờ Sếp chọn ảnh; **Sếp tự chọn phương án khi đăng** (luật v5.4 mục 3.5).
 
 ## 4. Lời hứa kịch bản phải trả
 | Lời hứa | Ở đâu trong video | Trạng thái dữ kiện |
 |---|---|---|
-| Con số trên tiêu đề hoặc thumbnail: <…> | Trong 60 giây đầu | chưa kiểm / đã có trong `facts.md` |
-| Câu hỏi hoặc tình huống tiêu đề treo: <…> | Trả lời trước mốc 75% | |
+| Con số / chi tiết móc trên tiêu đề hoặc Hook text thumbnail đã chốt: <…> | Trong 60 giây đầu | chưa kiểm / đã có trong `facts.md` |
+| Câu hỏi hoặc tình huống tiêu đề và Hook text thumbnail treo: <…> | Trả lời trước mốc 75% | |
 | Chi tiết cụ thể tiêu đề nhắc: <…> | <…> | |
 | Câu trích (nếu dùng K9): nguyên văn, người nói, nguồn, biến cố không có người chết | <…> | |
 

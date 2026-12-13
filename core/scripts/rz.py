@@ -102,13 +102,47 @@ def image_origin(name: str, it: dict | None) -> tuple[str, list[str]]:
     return o, P
 
 
+def _edl_image_refs(ep: Path) -> set[str]:
+    """Mọi chuỗi / tên file / stem được tham chiếu trong edl.json (khóa kép X6 cho fallback images.yaml)."""
+    edl = load_json(Path(ep) / 'edl.json', {}) or {}
+    refs: set[str] = set()
+
+    def _walk(o):
+        if isinstance(o, dict):
+            for val in o.values():
+                _walk(val)
+        elif isinstance(o, list):
+            for val in o:
+                _walk(val)
+        elif isinstance(o, str) and o:
+            refs.add(o)
+            p = Path(o)
+            refs.add(p.name)
+            refs.add(p.stem)
+
+    _walk(edl)
+    return refs
+
+
 def image_origins(ep: Path) -> tuple[dict, list[str]]:
-    """({tên: nguồn} của mọi mục images.yaml còn file (bỏ mục đã `deleted`), [vấn đề])."""
-    imgs = load_yaml(Path(ep) / 'images.yaml') or {}
+    """({tên: nguồn} của mọi mục images.yaml còn dùng (bỏ mục đã `deleted`, hoặc mục `fallback: nasa_real_or_minimal`
+    khi tập đã qua 4b VÀ mục đó không còn tham chiếu ở bất kỳ đâu trong edl.json), [vấn đề])."""
+    ep = Path(ep)
+    imgs = load_yaml(ep / 'images.yaml') or {}
+    past = past_4b(ep)
+    edl_refs = _edl_image_refs(ep) if past else set()
     out, P = {}, []
     for k, v in imgs.items():
         if isinstance(v, dict) and v.get('deleted'):
             continue
+        if isinstance(v, dict) and v.get('fallback') == 'nasa_real_or_minimal' and past:
+            ks = str(k)
+            cands = {ks, f'{ks}.png', f'{ks}.jpg', f'{ks}.webp'}
+            if v.get('file'):
+                fp = Path(str(v['file']))
+                cands |= {str(v['file']), fp.name, fp.stem}
+            if not (cands & edl_refs):
+                continue
         o, p = image_origin(str(k), v)
         out[k] = o
         P += p

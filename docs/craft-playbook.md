@@ -332,11 +332,11 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 - **Phong cách**:
   - Nền `#05080f`, lưới xanh băng mờ, máy quay đẩy chậm.
   - **Chuẩn chủ thể từ E011+ (Sếp chốt 2026-12-13, thay luật cũ đất sét trắng của E001-E010)**: **Mô hình 3D kỹ thuật có màu vật liệu chuẩn (`3D Technical Studio Model`)** cho tàu, thiết bị và vật thể thật — chất liệu mờ-satin (`matte-satin`), giữ đúng màu vật liệu thực tế (ví dụ: vỏ sứ trắng, lớp bọc vàng chống nhiệt MLI ánh kim mờ, cánh pin mặt trời xanh cobalt có lưới cell, động cơ kim loại tối màu), ánh sáng studio mềm 2 nguồn + viền sáng xanh băng `#8fd3ff` (cool rim-light) giúp hòa khối trên nền tối `#05080f`. Nhìn rõ 100% là **mô hình 3D kỹ thuật/sa bàn**, TUYỆT ĐỐI không giả ảnh/phim chụp thật (không hạt phim giả, không lens flare, không nền ảnh chụp giả). **Ngoại lệ giữ đơn sắc**: chỉ dùng kiểu đất sét trắng/đơn sắc (`kind: sabaan_abstract`) cho các **khối trừu tượng không có màu thật** (như hộp lọc vuông/lỗ tròn, khối so sánh lực/áp suất). **Thứ tự nguồn (luật dựng sa bàn B.5, Sếp chốt 2026-12-06)**: chủ thể là asset PNG nền trong theo thứ tự ảnh thật cắt nền → mô hình 3D NASA → 9router (nền luôn 9router; chủ thể không có ảnh thật/3D NASA cũng 9router, kể cả vật có tên khi có `refs` + bảng màu vật liệu thật trong prompt + soi "đúng chi tiết" ĐẠT; 2026-12-07); code chỉ vẽ camera, mũi tên, quỹ đạo, nhãn.
-  - Khung nét đứt xanh băng để chỉ hình dạng. Dấu X đỏ cho chỗ "không được", tối đa 1 dấu X/FALSCH mỗi tập (Sếp chốt 2026-12-06).
+  - **Chỉ định chi tiết & nhãn (v5.9 từ E008, thay vòng nét đứt cũ của E001-E007)**: dùng **khung 4 góc (`brackets`)** và **chú thích kỹ thuật (`callouts`: điểm neo + đoạn chéo 45° + đoạn ngang + hộp nhãn ở vùng trống)**; **cấm vòng tròn nét đứt** và cấm đặt chữ đè lên chủ thể. Dấu X đỏ cho chỗ "không được", tối đa 1 dấu X/FALSCH mỗi tập (Sếp chốt 2026-12-06).
   - Nhãn tên vật ngắn, font IBM Plex Mono, ví dụ KOMMANDOKAPSEL, MONDFÄHRE.
 - **Chuyển động** theo mốc từng từ:
   - Vật hiện ra đúng lúc lời nhắc tới.
-  - Khung nét đứt hiện ở chữ chỉ hình dạng.
+  - Khung 4 góc (`brackets`) hoặc chú thích kỹ thuật (`callouts`) hiện đúng lúc lời chỉ tới chi tiết/hình dạng (từ E008 theo v5.9; thay khung nét đứt cũ của E001-E007).
   - Va và X đỏ ngay sau chữ chốt.
 - **Hướng nâng cấp** (Gemini góp ý, chờ thử):
   - Đổi sang nét bản vẽ kỹ thuật cho hợp chất phim 1970.

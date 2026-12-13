@@ -54,11 +54,17 @@ def _thumbs(ep):
 
 
 def _screen_texts(plan):
-    """Chữ hiện trên hình khai trong edl.json: thẻ, chú thích hình, chữ trên sa bàn/minh họa, nhãn cũ (E001)."""
+    """Chữ hiện trên hình khai trong edl.json: thẻ hook HeroCard, thẻ, chú thích hình, callouts v5.9, chữ trên sa bàn/minh họa, nhãn cũ (E001)."""
     cards = [' · '.join(str(c[k]) for k in ('text', 'sub') if c.get(k)) for c in plan.get('cards', [])]
-    caps, graph, labels = [], [], []
+    heroes, caps, callouts, graph, labels = [], [], [], [], []
     for s in plan.get('scenes', []):
+        h = s.get('hero')
+        if isinstance(h, dict):
+            heroes.append(' · '.join(str(h[k]) for k in ('kicker', 'head', 'sub') if h.get(k)))
         caps.append(s.get('caption'))
+        for co in list(s.get('callouts') or []) + list((s.get('illus') or {}).get('callouts') or []):
+            if isinstance(co, dict):
+                callouts.append(' · '.join(str(co[k]) for k in ('text', 'sub') if co.get(k)))
         graph += [i.get('text') for i in (s.get('illus') or {}).get('items', [])]
         graph += [i.get('label') for i in (s.get('sabaan') or {}).get('items', [])]
         labels.append({'ki': 'KI-Illustration', 'symbolbild': 'Symbolbild'}.get(s.get('label'), s.get('label')))
@@ -66,8 +72,10 @@ def _screen_texts(plan):
     # thẻ thông tin + thanh dòng thời gian chương (Sếp chốt 2026-12-07, từ E006): bản dịch có thêm phần dịch các thẻ
     info = [(s.get('infocard') or {}).get('text') for s in plan.get('scenes', []) if isinstance(s.get('infocard'), dict)]
     bars = [' → '.join(str(b.get(k) or '') for k in ('left', 'right')) for b in (plan.get('chapter_bars') or {}).values() if isinstance(b, dict)]
-    return [('Thẻ trên hình', uniq(cards)), ('Thẻ thông tin (nhân vật / mốc / tàu-thiết bị)', uniq(info)),
-            ('Thanh dòng thời gian chương', uniq(bars)), ('Chú thích hình', uniq(caps)), ('Chữ trên sa bàn / đồ họa', uniq(graph)),
+    return [('Thẻ hook / Cấp 1 (HeroCard)', uniq(heroes)), ('Thẻ trên hình', uniq(cards)),
+            ('Thẻ thông tin (nhân vật / mốc / tàu-thiết bị)', uniq(info)),
+            ('Thanh dòng thời gian chương', uniq(bars)), ('Chú thích hình', uniq(caps)),
+            ('Chú thích kỹ thuật (Callouts v5.9)', uniq(callouts)), ('Chữ trên sa bàn / đồ họa', uniq(graph)),
             ('Nhãn trên hình', uniq(labels))]
 
 

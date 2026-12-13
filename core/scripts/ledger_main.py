@@ -27,7 +27,7 @@ import rz
 TSV = ['docs/footage-used.tsv', 'docs/music-used.tsv']
 TABLE = ['docs/kho.md', 'research/so-dong-goi.md']
 ERRLOG = 'docs/error-log.md'
-LEXICON = [('core/lexicon.yaml', 'entries'), ('core/lexicon-heard.yaml', 'terms')]  # F7 v5.2: gộp từ điển phát âm về main sau mỗi tập
+LEXICON = [('core/lexicon.yaml', 'entries'), ('core/lexicon.yaml', 'regex_entries'), ('core/lexicon-heard.yaml', 'terms')]  # F7 v5.2 + v5.4: gộp từ điển phát âm (cả regex_entries) về main sau mỗi tập
 
 
 def git(*args, cwd=None, check=True):
@@ -100,9 +100,10 @@ def merge_errlog(src: str, dst: str, code: str = '', taken: set | None = None) -
 
 
 def merge_lexicon(src: str, dst: str, section: str) -> tuple[str, list[str]]:
-    """F7 v5.2: gộp core/lexicon.yaml (entries) và core/lexicon-heard.yaml (terms) theo khóa vào main.
-    - Khóa mới ở nhánh tập: thêm vào cuối file main (giữ nguyên chú thích và định dạng cũ của main).
-    - Khóa đã có ở main với cùng giá trị (entries: giá trị; terms: ô say): bỏ qua.
+    """F7 v5.2 + v5.4: gộp core/lexicon.yaml (entries, regex_entries) và core/lexicon-heard.yaml (terms) theo khóa vào main.
+    - Khóa mới ở nhánh tập: chèn vào cuối ĐÚNG khối `section:` của main (ngay trước top-level key kế tiếp như `regex_entries:`,
+      giữ nguyên chú thích và định dạng cũ của main).
+    - Khóa đã có ở main với cùng giá trị (entries/regex_entries: giá trị; terms: ô say): bỏ qua.
     - Khóa trùng nhưng KHÁC giá trị: KHÔNG ghi đè main, trả danh sách cảnh báo xung đột để báo MrBeast."""
     import yaml  # noqa: PLC0415
     s_map = (yaml.safe_load(src) or {}).get(section) or {}
@@ -111,10 +112,19 @@ def merge_lexicon(src: str, dst: str, section: str) -> tuple[str, list[str]]:
         return dst, []
     if not isinstance(d_map, dict):
         d_map = {}
-    # tìm dòng gốc cho từng khóa trong src để giữ chú thích nếu là một dòng
+    # tìm dòng gốc cho từng khóa CHỈ trong đúng khối `section:` của src để giữ chú thích nếu là một dòng
+    top_re = re.compile(r'^([^\s#][^:]*):')
+    key_re = re.compile(r'^  (\'[^\']*\'|"[^"]*"|[^#\s][^:]*?):\s+(.*)$')
     src_lines = {}
+    in_sec = False
     for l in src.splitlines():
-        m = re.match(r'^  ([^#\s][^:]*?):\s+(.*)$', l)
+        tm = top_re.match(l)
+        if tm:
+            in_sec = tm.group(1).strip().strip("'\"") == section
+            continue
+        if not in_sec:
+            continue
+        m = key_re.match(l)
         if m:
             k_raw = m.group(1).strip().strip("'\"")
             src_lines[k_raw] = l
@@ -139,10 +149,29 @@ def merge_lexicon(src: str, dst: str, section: str) -> tuple[str, list[str]]:
             add_lines.extend('  ' + ln for ln in dumped.splitlines())
     if not add_lines:
         return dst, conflicts
-    base = dst.rstrip('\n')
-    if not base:
-        base = f'{section}:'
-    return base + '\n' + '\n'.join(add_lines) + '\n', conflicts
+    lines = dst.splitlines()
+    sec_start = None
+    for i, l in enumerate(lines):
+        tm = top_re.match(l)
+        if tm and tm.group(1).strip().strip("'\"") == section:
+            sec_start = i
+            break
+    if sec_start is None:
+        base = dst.rstrip('\n')
+        prefix = (base + '\n\n') if base else ''
+        return prefix + f'{section}:\n' + '\n'.join(add_lines) + '\n', conflicts
+    if lines[sec_start].strip() == f'{section}: {{}}':
+        lines[sec_start] = f'{section}:'
+    next_top = len(lines)
+    for i in range(sec_start + 1, len(lines)):
+        if top_re.match(lines[i]):
+            next_top = i
+            break
+    insert_at = next_top
+    while insert_at > sec_start + 1 and (lines[insert_at - 1].strip() == '' or lines[insert_at - 1].startswith('#')):
+        insert_at -= 1
+    out_lines = lines[:insert_at] + add_lines + lines[insert_at:]
+    return '\n'.join(out_lines) + '\n', conflicts
 
 
 def main():
@@ -175,7 +204,8 @@ def main():
                 clashes += c
             if out != d:
                 dp.write_bytes(out.encode('utf-8'))
-                changed.append(rel)
+                if rel not in changed:
+                    changed.append(rel)
         for rel, sec in LEXICON:
             sp, dp = src_root / rel, wt / rel
             if not sp.exists():
@@ -185,7 +215,8 @@ def main():
             lex_conflicts += lc
             if out != d:
                 dp.write_bytes(out.encode('utf-8'))
-                changed.append(rel)
+                if rel not in changed:
+                    changed.append(rel)
         if clashes:
             print('sổ lỗi: đánh số lại dòng trùng số với main (nhánh tập giữ số cũ):')
             for l in clashes:

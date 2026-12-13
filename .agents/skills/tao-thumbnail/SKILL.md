@@ -140,7 +140,8 @@ Mẫu: 2 thumbnail E008 Sếp chốt và 4 mẫu triệu view Sếp gửi. Máy:
              {"segments": [{"text": "SPIONE DAS?", "color": "yellow"}], "size": 160}],
    "text_x": 34, "text_y": 424
    ```
-3. **Chữ**: đúng 2 dòng IN HOA (câu hỏi tò mò cực ngắn hoặc mệnh đề rất gợi), 2-4 từ (trần 6), dòng 1 trắng, dòng 2 to hơn màu `yellow` (`#FFD400`) hoặc `amber` (`#FFC800`), phối trắng được. Máy tự thêm viền đen + đổ bóng. Không `quote`.
+3. **Chữ (Hook text)**: đúng 2 dòng IN HOA (câu hỏi tò mò cực ngắn hoặc mệnh đề rất gợi), 2-4 từ (trần 6), dòng 1 trắng, dòng 2 to hơn màu `yellow` (`#FFD400`) hoặc `amber` (`#FFC800`), phối trắng được. Máy tự thêm viền đen + đổ bóng. Không `quote`.
+   - **Bám Hook text đã chốt (v6.1, Sếp chốt 2026-12-13, áp từ E011+)**: **PA1 (bản khuyên) bắt buộc dùng đúng Hook text Sếp đã chốt ở Bước 2** (ghi trong `promise.md`; không tự ý đổi chữ khác nếu chưa báo Sếp). Nếu Sếp chốt cả hook text cho PA2 thì bám đúng; nếu Sếp chỉ chốt 1 hook text cho tập thì PA2 tạo hướng bổ trợ khác rõ đúng chuẩn E008. Vẫn giao kho đủ cả 2 phương án ảnh thumbnail không chờ Sếp chọn ảnh (Sếp tự chọn khi đăng).
 4. **Số**: mọi con số và mốc năm (cả trên đồ họa) đúng, có trong `facts.md` và trong 60 giây đầu; không thì dùng nhãn sự vật / tên sứ mệnh.
 5. **Kiểm chữ**: `check_title.py … --thumb "<chữ>" --topic "<…>" --e008` (không bắt buộc từ khóa; chỉ lỗi khi lặp nguyên cụm ≥ 3 từ của tiêu đề).
 6. **2 phương án** cùng chuẩn này, khác ít nhất đồ họa chuyển đổi, chủ thể hoặc câu hỏi (`--khac2 "đồ họa: …" | "chủ thể: …" | "câu hỏi: …"`). Không xoay vòng A/B/C.
@@ -186,7 +187,7 @@ Sau bước 5 mới chạy hai cổng soi hình: `gpt_review.py thumb <mã>` (đ
 **Thứ tự cổng (luồng v4, V6)**: rẻ trước, đắt sau, nháp trượt bước trước không gửi bước sau: (1) máy: `render_thumb.py` + tờ `-check.jpg` + `.venv/bin/python .agents/skills/dong-goi/scripts/check_title.py "<tiêu đề>" --anchor "<tên neo>" --thumb "<chữ>" --topic "<từ khóa,…>"` (`--anchor` bắt buộc; chạy thử E990: lệnh không đường dẫn không chạy được từ gốc dự án); (2) Opus đối chiếu bảng bước 5 (đủ 14 dòng; từ E007 đủ 15 dòng); (3) vidIQ theo ngưỡng luật 3.6 điểm 8 (Sonnet, bước 4A; từ E006 sau `thumb_layers.py render` ĐẠT); (4) GPT `gpt_review.py thumb`; (5) **Carbon chỉ chấm 2 phương án cuối**.
 
 ## 6. Trình 2 phương án, giao kho cả 2 (luật v5.4 mục 3.5, Sếp chốt 2026-12-06)
-**Không chờ Sếp chọn.** MrBeast không tự chốt; Sếp tự chọn 1 trong 2 lúc đăng. Điều kiện trước khi trình: `goi-dang/thumb/` chứa **đúng 2 file** (P1, P2), cả 2 ĐẠT bước 5 và đủ cổng (Carbon, GPT, vidIQ theo ngưỡng luật 3.6 điểm 8 hoặc cờ "chưa chấm vidIQ"; từ E006 thêm plan + báo cáo ghép layer ĐẠT).
+**Không chờ Sếp chọn ảnh.** MrBeast không tự chốt; Sếp tự chọn 1 trong 2 lúc đăng (từ E011+, PA1 bắt buộc giữ đúng Hook text Sếp đã chốt ở Bước 2 trong `promise.md`; PA2 bám đúng nếu Sếp chốt hoặc hướng bổ trợ khác rõ). Điều kiện trước khi trình: `goi-dang/thumb/` chứa **đúng 2 file** (P1, P2), cả 2 ĐẠT bước 5 và đủ cổng (Carbon, GPT, vidIQ theo ngưỡng luật 3.6 điểm 8 hoặc cờ "chưa chấm vidIQ"; từ E006 thêm plan + báo cáo ghép layer ĐẠT).
 1. Máy khóa cặp và soạn phiếu:
    ```sh
    .venv/bin/python core/scripts/status.py thumb-offer <mã> --p1 <P1.jpg> --p2 <P2.jpg> \

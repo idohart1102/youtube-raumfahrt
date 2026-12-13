@@ -395,13 +395,20 @@ def run(a, ep):
             errs.append(f'{rel}: thiếu file {src.relative_to(ep)}')
             continue
         dst = pub / rel
-        if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
-            if is_foot_still:
-                cr = prep_still(src, dst, foot.get(name))
+        if is_foot_still:
+            f_cfg = foot.get(name) or {}
+            st_stat = src.stat()
+            still_meta = dst.with_suffix('.json')
+            still_h = rz.sha(str(src), st_stat.st_size, int(st_stat.st_mtime_ns),
+                             bool(f_cfg.get('no_crop', False)), str(f_cfg.get('crop') or ''))
+            old_h = (rz.load_json(still_meta, {}) or {}).get('hash')
+            if not dst.exists() or dst.stat().st_mtime < st_stat.st_mtime or old_h != still_h:
+                cr = prep_still(src, dst, f_cfg)
+                rz.save_json(still_meta, {'hash': still_h, 'no_crop': bool(f_cfg.get('no_crop', False)), 'crop': f_cfg.get('crop')})
                 if cr:
                     print(f'  tự cắt viền đen ảnh tĩnh {name} (V9): {cr}')
-            else:
-                shutil.copy2(src, dst)
+        elif not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
+            shutil.copy2(src, dst)
 
     # LUẬT DỰNG SA BÀN (Sếp chốt 2026-12-06): kiểm mép cắt mọi PNG lớp/vật sa bàn, minh họa (check_cutout.py, qa/cutout.json).
     # Chặn từ sabaan_assets.from (E005); tập trước chỉ cảnh báo. F6 v5.2 (E008+): tự --soften nếu còn viền/răng cưa.

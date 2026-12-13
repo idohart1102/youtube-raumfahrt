@@ -28,8 +28,10 @@ Ngoại lệ (chỉ Opus): status.py override E004 --gate frame-check:ch00 --rea
 """
 import argparse
 import json
+import os
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 import numpy as np
@@ -50,6 +52,7 @@ TEXT_MARGIN = float(K.get('text_margin', 0.01))
 SW, SH = 480, 270           # cỡ khung phân tích/ảnh ghép
 W, H = 1920, 1080
 ORIGIN = (0.5, 0.6)         # transformOrigin của camera Illus.tsx
+_STORE_LOCK = threading.Lock()
 
 
 def code_sha() -> str:
@@ -62,7 +65,7 @@ def applies(ep) -> bool:
 
 
 def needs_check(s) -> str:
-    """Lý do cảnh cần kiểm (có chuyển động camera/minh họa), '' nếu cảnh tĩnh."""
+    """Lý do cảnh cần kiểm (có chuyển động camera/minh họa/đồ họa v5.9), '' nếu cảnh tĩnh."""
     k = s.get('kind')
     if k == 'black':
         return ''
@@ -72,14 +75,14 @@ def needs_check(s) -> str:
         return 'minh họa'
     if s.get('unify'):
         return 'unify'
+    if s.get('callouts') or s.get('hero') or s.get('infocard'):
+        return 'đồ họa v5.9'
     if k == 'doc':
         return 'doc có focus' if s.get('focus') else ''
     if k in ('still', 'ai'):
         return 'ảnh tĩnh có motion' if s.get('motion', 'in') != 'none' else ''
     if k == 'clip':
         return 'clip có push' if s.get('push') else ''
-    if s.get('callouts') or s.get('hero'):
-        return 'đồ họa v5.9'
     return ''
 
 
@@ -539,9 +542,10 @@ def check_chapter(ep, ch, force=False, chunks=None, epi=None, log=True) -> dict:
     scenes = {s['id']: s for s in epi['scenes']}
     pub = ep / 'build' / 'public'
     store_p = ep / 'qa' / 'frame_check.json'
-    store = rz.load_json(store_p, {})
+    with _STORE_LOCK:
+        store = rz.load_json(store_p, {}) or {}
     cv = code_sha()
-    rows, missing = [], []
+    rows, missing, updates = [], [], {}
     for c in cs:
         s = scenes[c['id']]
         reason = needs_check(s)
@@ -567,13 +571,19 @@ def check_chapter(ep, ch, force=False, chunks=None, epi=None, log=True) -> dict:
                 bi = blank_issue(blank_runs(chunk, render.FPS))
                 if bi:
                     res['issues'].append(bi)
-            store[c['id']] = {'key': key, 'issues': res['issues'], 'metrics': res['metrics'], 'ts': rz.now()}
+            updates[c['id']] = {'key': key, 'issues': res['issues'], 'metrics': res['metrics'], 'ts': rz.now()}
             cached = False
         rows.append({'id': c['id'], 'kind': s['kind'], 'reason': reason, 'issues': res['issues'], 'frames': frames, 'cached': cached})
     if missing:
         raise SystemExit(f'chưa có file render của cảnh {", ".join(missing)}: chạy render.py --chapter {ch} (bản thật) trước')
-    store_clean = {k: v for k, v in store.items() if k in scenes}
-    rz.save_json(store_p, store_clean)
+    with _STORE_LOCK:
+        cur = rz.load_json(store_p, {}) or {}
+        cur.update(updates)
+        store_clean = {k: v for k, v in cur.items() if k in scenes}
+        store_p.parent.mkdir(parents=True, exist_ok=True)
+        tmp_p = store_p.with_name(f'.{store_p.name}.{threading.get_ident()}.tmp')
+        tmp_p.write_text(json.dumps(store_clean, ensure_ascii=False, indent=2), encoding='utf-8')
+        os.replace(tmp_p, store_p)
     page = sheet(ep, ch, rows)
     bad = [r for r in rows if r['issues']]
     rep = ep / 'qa' / 'frame_check' / f'{ch}.md'

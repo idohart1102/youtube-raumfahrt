@@ -29,6 +29,7 @@ import rz
 
 P = rz.load_yaml(rz.CORE / 'runner_perms.yaml') or {}
 EMPTY_MCP = '{"mcpServers":{}}'
+VIDIQ_MCP_STEPS = {'thumbnail'}  # chỉ bước cần vidIQ MCP mới giữ MCP khi người chạy máy là Sonnet
 WEEKLY_LIMIT_EXIT = 75  # EX_TEMPFAIL: chạm giới hạn tuần Claude — dừng sạch checkpoint, báo Sếp, TUYỆT ĐỐI không tự đổi model
 WEEKLY_LIMIT_PATS = (
     re.compile(r'weekly\s+(?:usage\s+)?limit', re.I),
@@ -80,10 +81,12 @@ def validate_opus_chapters(chapters: str = '', prompt: str = '') -> list[str]:
 
 
 def claude_cmd(prompt: str, model: str = '', effort: str = '', max_turns: int | None = None,
-               mcp_config: str = '', settings: dict | None = None, chapters: str = '') -> list[str]:
+               mcp_config: str = '', settings: dict | None = None, chapters: str = '',
+               enforce_opus_chapters: bool = True, allow_mcp: bool = False) -> list[str]:
     """Dựng lệnh `claude -p` chuẩn v5.4: mặc định --max-turns 35, --strict-mcp-config (rỗng nếu không cần MCP),
-    chặn > 2 chương/phiên, tuyệt đối không gắn --fallback-model."""
-    validate_opus_chapters(chapters, prompt)
+    chặn > 2 chương/phiên Opus (`enforce_opus_chapters=True`), tuyệt đối không gắn --fallback-model."""
+    if enforce_opus_chapters:
+        validate_opus_chapters(chapters, prompt)
     cc = _v54_claude_cfg()
     turns = int(max_turns if max_turns is not None else cc.get('max_turns', 35))
     if turns < 1 or turns > 35:
@@ -93,7 +96,7 @@ def claude_cmd(prompt: str, model: str = '', effort: str = '', max_turns: int | 
     args = ['claude', '--model', m, '--effort', eff, '--max-turns', str(turns)]
     if mcp_config:
         args += ['--strict-mcp-config', '--mcp-config', mcp_config]
-    elif cc.get('strict_mcp_empty', True):
+    elif not allow_mcp and cc.get('strict_mcp_empty', True):
         args += ['--strict-mcp-config', '--mcp-config', EMPTY_MCP]
     if settings is not None:
         args += ['--settings', json.dumps(settings, ensure_ascii=False)]
@@ -196,7 +199,9 @@ def cmd(step: str, skip: int, prompt: str) -> list[str]:
         return ['agy', '--model', m, '--settings', json.dumps(agy_settings(step), ensure_ascii=False), '--mode', 'accept-edits', '-p', prompt]
     if m == rz.CFG['models']['gpt_review']:
         return codex_args(step) + [prompt]
-    return claude_cmd(prompt, model=m, effort=r.get('effort') or 'medium', settings=claude_settings(step))
+    is_opus = m == rz.CFG['models']['claude_opus']
+    return claude_cmd(prompt, model=m, effort=r.get('effort') or 'medium', settings=claude_settings(step),
+                      enforce_opus_chapters=is_opus, allow_mcp=(not is_opus and step in VIDIQ_MCP_STEPS))
 
 
 def check() -> list[str]:
@@ -209,7 +214,7 @@ def check() -> list[str]:
                 f = rz.ROOT / x[len('.venv/bin/python '):].split()[0]
                 if not f.exists():
                     P_.append(f'{st}: {x} (không có file)')
-            elif x.startswith(('python3 .agents', 'uv run')):
+            elif x.startswith(('python3 .agents', '.venv/bin/python .agents', 'uv run')):
                 f = rz.ROOT / next(w for w in x.split() if w.startswith('.agents'))
                 if not f.exists():
                     P_.append(f'{st}: {x} (không có file)')

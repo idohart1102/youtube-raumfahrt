@@ -19,7 +19,7 @@ import {Sources} from './components/Sources';
 import {LogoBug} from './components/LogoBug'; // [logo]
 import {UnifyLayer, resolveUnify} from './components/Unify'; // [optin]
 import {ChapterBar59, HeroAt, InfoCard2} from './components/V59'; // [optin] v5.9 (từ E008, cờ ep.cards59)
-import {BracketAt, CalloutAt} from './components/Callout'; // [optin]
+import {SceneCallouts59} from './components/Callout'; // [optin]
 
 export const CHAPTER_TITLE_DUR = 3.2;
 // người đọc lời phim vô danh (Off-Sprecher): không hiện tên dưới phụ đề (rà "khuôn mẫu" 2026-12-06, M1)
@@ -130,8 +130,7 @@ export const Episode: React.FC<EpisodeProps> = (ep) => {
       {barCh?.bar && bar59 > 0 ? <ChapterBar59 left={barCh.bar.left} right={barCh.bar.right} progress={barProgress} opacity={bar59} /> : null /* [optin] */}
       {ep.labels3 && scene?.caption && cap59 > 0 ? <InfoCard2 text={scene.caption} opacity={cap59} top={inOTon} accent={false} /> : null /* [optin] */}
       {ic59 ? <InfoCard2 text={ic59.text} opacity={ic59o} top={inOTon} /> : null /* [optin] */}
-      {ep.cards59 && scene && scene.kind !== 'illus' ? (scene.brackets ?? []).map((b, i) => <BracketAt key={`sb${i}`} b={b} startFrame={F(scene.start)} />) : null /* [optin] */}
-      {ep.cards59 && scene && scene.kind !== 'illus' ? (scene.callouts ?? []).map((c, i) => <CalloutAt key={`sc${i}`} c={c} startFrame={F(scene.start)} />) : null /* [optin] */}
+      {ep.cards59 && scene && scene.kind !== 'illus' ? <SceneCallouts59 sceneId={scene.id} sceneStart={scene.start} sceneEnd={scene.end} endF={endF} brackets={scene.brackets} callouts={scene.callouts} /> : null /* [optin] */}
       {ep.cards59 && scene?.hero ? <HeroAt hero={scene.hero} sceneEnd={scene.end} endF={endF} /> : null /* [optin] thẻ Cấp 1 trên Cấp 2 */}
       {barCh?.bar && barOpacity > 0 ? <ChapterBar left={barCh.bar.left} right={barCh.bar.right} progress={barProgress} opacity={barOpacity} /> : null}
 

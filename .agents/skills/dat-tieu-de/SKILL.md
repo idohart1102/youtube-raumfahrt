@@ -6,7 +6,7 @@ description: Đặt và chọn tiêu đề video cho kênh Raumzeugen (và kênh
 # Đặt tiêu đề từ mẫu thắng thật (Sếp duyệt phương pháp 2026-12-06)
 
 ## Phân vai & tốc độ cố định v5.3 (từ E010+; E006–E009 theo v5/v5.1; E004–E005 cách cũ)
-Căn cứ: `docs/pipeline.md` mục 12 & 17; `core/config.yaml` (`roles_v5`, `v53`); máy: `roles.py`, `runner.py`, `core/runner_perms.yaml`. Điều phối tập mở trên Antigravity (`gemini-4-neon-medium`), cấm mở phiên dài Claude điều phối cả tập. Phiên Opus nhận đúng một gói `pack.py <mã> --session <phiên>` (≤ 60k token, ≤ 35 lượt/phiên).
+Căn cứ: `docs/pipeline.md` mục 12, 18 & 19; `core/config.yaml` (`roles_v5`, `v53`, `v54`); máy: `roles.py`, `runner.py`, `core/runner_perms.yaml`. Điều phối tập mở trên Antigravity (`gemini-4-neon-medium`), cấm mở phiên dài Claude điều phối cả tập. Phiên Opus nhận đúng một gói `pack.py <mã> --session <phiên>` (≤ 60k token, ≤ 35 lượt/phiên).
 - vidIQ (nhánh A, chấm `vidiq_score_title`): Sonnet 5.5 Medium **chỉ gọi đơn bước ngắn** (vidIQ chỉ nối vào Claude); hết credit/quota thì tự chuyển nhánh B không dừng chờ `can_sep` (báo MrBeast nạp). Rút khung, viết nháp, chọn top 3: Opus 5.5 Medium trong phiên `loc-de` (phiếu đề) hoặc `dong-goi` (gđ1). Sếp duyệt qua MrBeast.
 
 Đây là **chỗ duy nhất** quy định cách đặt và chọn tiêu đề. `quet-song`, `dong-goi`, `san-xuat-tap`, `docs/pipeline.md` trỏ về đây. Cách cũ (tự nghĩ vài tiêu đề rồi chấm điểm) bỏ.
@@ -93,14 +93,15 @@ Ghi mỗi khung kèm video mẫu nó lấy từ đó. **Ranh giới chép** (fil
 - Ghi điểm tự chấm dạng đạt/không từng tiêu chí và xếp top 3. Mọi tiêu đề ghi rõ **"chưa chấm vidIQ"**.
 - **Chấm bù**: khi có credit lại, nếu tập **chưa đăng** thì chạy 4A cho top 3 (và tiêu đề đã duyệt) **trước khi chốt**; điểm < 85 hoặc thua rõ phương án khác thì trình Sếp lại. Ghi kết quả chấm bù vào phiếu.
 
-## 5. Trình Sếp (qua MrBeast)
-Gửi MrBeast, tiếng Việt, ngắn:
+## 5. Trình Sếp (qua MrBeast) — Đồng thời Tiêu đề & Hook text trên thumbnail (từ E011+, Sếp chốt 2026-12-13)
+Ngay sau khi Sếp chốt chủ đề ở Bước 1, gửi MrBeast, tiếng Việt, ngắn:
 0. **Nhánh đã đi** (A/B) và số credit lúc kiểm.
 1. **Bảng tổng hợp**: video mẫu (tiêu đề + nghĩa tiếng Việt, kênh, số người theo dõi, lượt xem, breakout), chủ đề đang kéo view, khung thắng, kênh nhỏ bứt phá.
-2. **Các phương án** (top 3 + tiêu đề cũ nếu có): tiêu đề tiếng Đức, **bản dịch tiếng Việt (bắt buộc với mọi tiêu đề)**, điểm vidIQ (nhánh B: kết quả tự chấm, ghi "chưa chấm vidIQ"), khung/khuôn, lý do, ghi chú độ chính xác (con số, mốc, nguồn trong `facts.md`).
-3. **Khuyên 1 phương án**, nói vì sao.
+2. **Các phương án Tiêu đề** (top 3 + tiêu đề cũ nếu có): tiêu đề tiếng Đức (45–70 ký tự, không tên riêng ít người biết hay mã kỹ thuật đứng trơ), **bản dịch tiếng Việt (bắt buộc với mọi tiêu đề)**, điểm vidIQ (nhánh B: kết quả tự chấm, ghi "chưa chấm vidIQ"), khung/khuôn, lý do, ghi chú độ chính xác (con số, mốc, nguồn trong `facts.md`).
+3. **Hook text trên thumbnail đi kèm (bắt buộc từ E011+, luật v6.1)**: 2 dòng chữ IN HOA ngắn gọn 2–6 từ đúng chuẩn E008 (`docs/title-thumbnail-rules.md` mục 3.8: dòng 1 trắng, dòng 2 vàng rực, kèm **bản dịch tiếng Việt**), **không lặp lại chữ tiêu đề**, bổ trợ cho tiêu đề theo phép thử 1 giây; có thể kèm 2 hướng (**PA1 khuyến nghị** / **PA2 khác hướng rõ**).
+4. **Khuyên 1 bộ đôi (Tiêu đề + Hook text thumbnail)**, nói vì sao.
 
-Không chốt khi chưa có duyệt. Thumbnail làm theo skill `tao-thumbnail`: đúng 2 phương án, **Sếp chọn** trên item của tập (luật v5.0 mục 3.5); không chặn tập, chỉ chặn phần thumbnail vào kho.
+Không chốt vào kịch bản / sản xuất tập khi Sếp chưa duyệt **cả Tiêu đề lẫn Hook text thumbnail**; lưu cặp đã chốt vào `promise.md`. Ảnh thumbnail thật dựng theo skill `tao-thumbnail` (PA1 bắt buộc giữ đúng Hook text Sếp đã chốt ở bước này): đúng 2 phương án (`thumb-offer` đủ cổng + điểm vidIQ), **giao kho cả 2 phương án không chờ Sếp chọn ảnh** — **Sếp tự chọn khi đăng** (luật v5.4 mục 3.5; Sếp có chọn trước thì ghi `status.py thumb-choice`, không bắt buộc).
 
 ## 6. Từ khóa chính vắng khỏi tiêu đề
 Nếu từ khóa chính (tên neo, vd "Hubble") không có trong tiêu đề được chọn thì **bắt buộc** đưa nó vào: chữ hoặc chủ thể nhận ra được trên thumbnail, câu đầu mô tả video, và thẻ (tags). `dong-goi` gđ 2 và `qc-tap` kiểm điểm này.

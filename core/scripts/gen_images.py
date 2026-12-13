@@ -177,15 +177,15 @@ def mark_origin(ep, ids):
     return todo
 
 
-def runner_problem(runner: str) -> str:
-    """'' nếu người gọi hợp lệ cho bước tao_anh (thuộc chuỗi, khác người soi); ngược lại lý do."""
-    ok = roles.chain('tao_anh')
+def runner_problem(runner: str, step: str = 'tao_anh') -> str:
+    """'' nếu người gọi hợp lệ cho bước `step` (thuộc chuỗi, khác người soi/chấm); ngược lại lý do."""
+    ok = roles.chain(step)
     if not runner:
-        return f'luồng v5: thiếu --runner (người chạy máy gọi 9router; chuỗi bước tao_anh: {" → ".join(ok)})'
-    if runner in roles.graders('tao_anh'):
-        return f'{runner} là người soi ảnh AI (gpt_review.py asset): không được tự gọi tạo ảnh (người làm không tự chấm)'
+        return f'luồng v5: thiếu --runner (người chạy máy gọi 9router; chuỗi bước {step}: {" → ".join(ok)})'
+    if runner in roles.graders(step):
+        return f'{runner} là người soi/chấm của bước {step}: không được tự gọi tạo ảnh (người làm không tự chấm)'
     if runner not in ok:
-        return f'{runner} không thuộc chuỗi người chạy máy của bước tao_anh ({" → ".join(ok)})'
+        return f'{runner} không thuộc chuỗi người chạy máy của bước {step} ({" → ".join(ok)})'
     return ''
 
 

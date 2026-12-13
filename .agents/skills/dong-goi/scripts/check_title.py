@@ -89,7 +89,7 @@ def main():
             errs.append(f"Từ in hoa cả chữ '{w}' (chỉ viết tắt mới in hoa).")
     if EMOJI.search(t):
         errs.append("Có emoji.")
-    if re.search(r"\S-\S", t) and " – " not in t and re.search(r"\w - \w", t):
+    if re.search(r"\s-\s", t):
         errs.append("Dùng ' - ' thay vì gạch ngang ' – '.")
     if re.search(r'"[^"]+"', t):
         errs.append('Dùng ngoặc kép "…", phải là „…“.')

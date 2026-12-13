@@ -5,7 +5,7 @@
 // Mọi nét có viền tối bên dưới để đọc được trên vỏ tàu trắng và trên nền tối. Hộp nhãn và đoạn ngang KHÔNG được chạm vật (máy kiểm
 // bằng mặt nạ alpha của lớp PNG hoặc vùng cấm `keepout` khai cho ảnh nền: research/visual-v59-proto/src/check_overlap.py).
 import React from 'react';
-import {interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Sequence, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, FONT, clamp, ease, toFrame} from '../theme';
 import type {Bracket59, Callout59} from '../types';
 import {V59} from './V59';
@@ -35,6 +35,29 @@ export const CalloutAt: React.FC<{c: Callout59; startFrame: number}> = ({c, star
 export const BracketAt: React.FC<{b: Bracket59; startFrame: number}> = ({b, startFrame}) => {
   const {fps} = useVideoConfig();
   return <CornerBracket b={{...b, from: b.at == null ? 0 : toFrame(b.at, fps) - startFrame}} />;
+};
+
+// Khung & chú thích kỹ thuật v5.9 cho cảnh ngoài `illus`: bọc trong <Sequence> theo khung tương đối của cảnh
+// để useCurrentFrame() khớp với startFrame (tránh callout có `until` bị kOut <= 0 hoặc bật sớm đầu cảnh).
+export const SceneCallouts59: React.FC<{
+  sceneId: string;
+  sceneStart: number;
+  sceneEnd: number;
+  endF: number;
+  brackets?: Bracket59[];
+  callouts?: Callout59[];
+}> = ({sceneId, sceneStart, sceneEnd, endF, brackets, callouts}) => {
+  const {fps} = useVideoConfig();
+  if (!(brackets?.length || callouts?.length)) return null;
+  const a = toFrame(sceneStart, fps);
+  const b = Math.min(toFrame(sceneEnd, fps), endF);
+  if (b <= a) return null;
+  return (
+    <Sequence key={`sc59-${sceneId}`} from={a} durationInFrames={Math.max(1, b - a)} name={`Callouts59 ${sceneId}`}>
+      {(brackets ?? []).map((br, i) => <BracketAt key={`sb${i}`} b={br} startFrame={a} />)}
+      {(callouts ?? []).map((co, i) => <CalloutAt key={`sc${i}`} c={co} startFrame={a} />)}
+    </Sequence>
+  );
 };
 
 export const Callout: React.FC<{c: CalloutSpec}> = ({c}) => {

@@ -1431,9 +1431,10 @@ def auto_fix_edl(ep: Path, plan: dict, epi: dict, tl: dict, foot: dict, imgs: di
                         cy = float(it.get('y', it.get('cy', 540)))
                         r = max(20.0, float(it.get('r', 60)))
                         br = {'x': round(cx - r), 'y': round(cy - r), 'w': round(2 * r), 'h': round(2 * r)}
-                        for tk in ('at', 'until', 'color'):
-                            if tk in it:
-                                br[tk] = it[tk]
+                        if 'at' in it:
+                            br['at'] = it['at']
+                        if it.get('color') == 'red':
+                            br['tone'] = 'danger'
                         il.setdefault('brackets', []).append(br)
                         converted.append(br)
                     else:
@@ -1801,6 +1802,51 @@ def auto_fix_edl(ep: Path, plan: dict, epi: dict, tl: dict, foot: dict, imgs: di
     return fixed, applied, skipped
 
 
+def fallback_rejected_image_checks(plan_raw: dict, imgs: dict, E: list[str]):
+    """Khóa kép X6: chặn cứng mọi cảnh trong edl.json còn tham chiếu ảnh AI đã bị gắn `fallback` hoặc `rejected` trong images.yaml."""
+    if not isinstance(imgs, dict):
+        return
+    bad = {}
+    for k, v in imgs.items():
+        if isinstance(v, dict) and (v.get('fallback') or v.get('rejected')):
+            ks = str(k)
+            tags = [t for t in (f"fallback={v.get('fallback')}" if v.get('fallback') else '',
+                                'rejected' if v.get('rejected') else '') if t]
+            info = (ks, ', '.join(tags))
+            bad[ks] = info
+            bad[f'{ks}.png'] = info
+            bad[f'img/{ks}.png'] = info
+            if v.get('file'):
+                fp = Path(str(v['file']))
+                bad[str(v['file'])] = info
+                bad[fp.name] = info
+                bad[fp.stem] = info
+    if not bad:
+        return
+
+    def _refs(o):
+        if isinstance(o, dict):
+            for kk, vv in o.items():
+                if kk in ('src', 'img', 'bg', 'file', 'image') and isinstance(vv, str) and vv:
+                    yield vv
+                else:
+                    yield from _refs(vv)
+        elif isinstance(o, list):
+            for vv in o:
+                yield from _refs(vv)
+
+    for s in (plan_raw or {}).get('scenes') or []:
+        sid = s.get('id', '?')
+        reported = set()
+        for r in _refs(s):
+            p = Path(r)
+            hit = bad.get(r) or bad.get(p.name) or bad.get(p.stem)
+            if hit and hit[0] not in reported:
+                reported.add(hit[0])
+                E.append(f"{sid}: cảnh còn tham chiếu ảnh '{hit[0]}' đã bị gắn {hit[1]} trong images.yaml "
+                         "(phải thay sang ảnh thật NASA / đồ họa tối giản trong edl.json trước khi qua cổng)")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('episode')
@@ -1887,8 +1933,9 @@ def main():
             E.append(f'đoạn {tag}: tư liệu thật chỉ {rw:.0%} ({mixw}; đoạn {"đầu" if w0 == 0 else "6 phút"} phải từ khoảng {lo:.0%}; sổ lỗi 41)')
         elif rw < lo + 0.02:
             W.append(f'đoạn {tag}: tư liệu thật {rw:.0%} ({mixw}), sát ngưỡng {lo:.0%}')
-    # V4 (#119) + V5 (#120): chặn cứng sfx[].vol ngoài (0, 1.0], chapter_forbid_tags, khớp năm nguồn ↔ infocard/caption
+    # V4 (#119) + V5 (#120) + X6: chặn cứng sfx[].vol ngoài (0, 1.0], chapter_forbid_tags, khớp năm nguồn, ảnh AI fallback/rejected
     _plan_raw = rz.load_json(ep / 'edl.json', {})
+    fallback_rejected_image_checks(_plan_raw, imgs, E)
     sfx_checks(_plan_raw, aud, E, W)
     stage_tag_and_era_checks(ep, epi, _plan_raw, ctx, foot, content_end, E, W)
     if V3:

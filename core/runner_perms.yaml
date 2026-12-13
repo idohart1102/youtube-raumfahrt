@@ -45,6 +45,7 @@ steps:
     - '{py}gemini_run.py --role qc-promise'
     - '{py}pack.py'
     - python3 .agents/skills/dong-goi/scripts/check_title.py
+    - .venv/bin/python .agents/skills/dong-goi/scripts/check_title.py
   brief:                    # 3a-3b
     - '{py}gemini_run.py --role research'
     - '{py}gemini_run.py --role fact-check'
@@ -88,8 +89,11 @@ steps:
     - '{py}check_cutout.py'
     - '{py}gpt_review.py asset'
   thumbnail:                # 5 (Neon Low → Sonnet)
+    - '{py}thumb_layers.py'
+    - '{py}check_cutout.py'
     - uv run --with pillow python .agents/skills/dong-goi/scripts/render_thumb.py
     - python3 .agents/skills/dong-goi/scripts/check_title.py
+    - .venv/bin/python .agents/skills/dong-goi/scripts/check_title.py
     - '{py}gpt_review.py thumb'
     - '{py}gemini_run.py --role qc-thumbnail'
     - '{py}status.py thumb-offer'

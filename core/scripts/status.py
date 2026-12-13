@@ -921,7 +921,8 @@ def claude_tokens(t0, t1) -> dict:
     if not d.exists():
         return tot
     a, b = (t.astimezone(dt.timezone.utc) if t.tzinfo else t.astimezone().astimezone(dt.timezone.utc) for t in (t0, t1))
-    seen = set()
+    seen: dict[str, tuple[int, int, int, int]] = {}  # mid -> (rank, doc_ngu_canh, ghi_ngu_canh, dau_ra)
+    anon_idx = 0
     for f in list(d.glob('*.jsonl')) + list(d.glob('*/subagents/*.jsonl')):
         for line in f.open(encoding='utf-8', errors='ignore'):
             if '"usage"' not in line:
@@ -933,16 +934,27 @@ def claude_tokens(t0, t1) -> dict:
             m = r.get('message') or {}
             u = m.get('usage') if isinstance(m, dict) else None
             ts = r.get('timestamp')
-            if not u or not ts or m.get('id') in seen:
+            if not u or not ts:
                 continue
             t = dt.datetime.fromisoformat(ts.replace('Z', '+00:00'))
             if not a <= t <= b:
                 continue
-            seen.add(m.get('id'))
-            tot['luot'] += 1
-            tot['doc_ngu_canh'] += u.get('cache_read_input_tokens') or 0
-            tot['ghi_ngu_canh'] += (u.get('cache_creation_input_tokens') or 0) + (u.get('input_tokens') or 0)
-            tot['dau_ra'] += u.get('output_tokens') or 0
+            mid = str(m.get('id') or '')
+            if not mid:
+                anon_idx += 1
+                mid = f'_anon_{f.name}_{anon_idx}'
+            doc_in = int(u.get('cache_read_input_tokens') or 0)
+            ghi_in = int(u.get('cache_creation_input_tokens') or 0) + int(u.get('input_tokens') or 0)
+            out_tok = int(u.get('output_tokens') or 0)
+            rank = out_tok * 10**9 + int(u.get('cache_creation_input_tokens') or 0) + doc_in
+            prev = seen.get(mid)
+            if prev is None or rank >= prev[0]:
+                seen[mid] = (rank, doc_in, ghi_in, out_tok)
+    tot['luot'] = len(seen)
+    for _, doc_in, ghi_in, out_tok in seen.values():
+        tot['doc_ngu_canh'] += doc_in
+        tot['ghi_ngu_canh'] += ghi_in
+        tot['dau_ra'] += out_tok
     return tot
 
 
