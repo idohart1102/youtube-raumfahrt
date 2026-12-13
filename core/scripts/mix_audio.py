@@ -58,6 +58,95 @@ def db(x):
     return 10 ** (x / 20)
 
 
+def resolve_sfx_vol(x: dict, idx: int = 0) -> float:
+    """V4 (v5.4, sổ lỗi #119): chặn cứng sfx[].vol ngoài (0, 1.0]; cấm khai đồng thời vol và db.
+    Trả hệ số tuyến tính hợp lệ (0 < vol <= 1.0) trước khi gọi ffmpeg."""
+    tag = f"sfx[{idx}] ({x.get('name') or x.get('file') or '?'})"
+    has_vol = 'vol' in x and x['vol'] is not None
+    has_db = 'db' in x and x['db'] is not None
+    if has_vol and has_db:
+        raise ValueError(f'{tag}: cấm khai đồng thời cả vol và db (chỉ chọn vol tuyến tính trong (0, 1.0] hoặc db âm)')
+    if has_db:
+        v_db = x['db']
+        if isinstance(v_db, bool) or not isinstance(v_db, (int, float)):
+            raise ValueError(f'{tag}: db={v_db!r} phải là số âm (vd -28..-6)')
+        if not -60.0 <= float(v_db) <= 0.0:
+            raise ValueError(f'{tag}: db={v_db} ngoài khoảng [-60, 0] dB')
+        return float(db(float(v_db)))
+    v = 0.5 if not has_vol else x['vol']
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        raise ValueError(f'{tag}: vol={v!r} phải là số tuyến tính trong (0, 1.0] (gợi ý 0.03–0.45)')
+    fv = float(v)
+    if not (0.0 < fv <= 1.0):
+        raise ValueError(f'{tag}: vol={fv} ngoài khoảng (0, 1.0] — vol là hệ số tuyến tính, KHÔNG phải dB (sổ lỗi #119; gợi ý 0.03–0.45)')
+    return fv
+
+
+def validate_sfx_list(sfx_list: list[dict]) -> list[float]:
+    """Kiểm toàn bộ danh sách sfx trong audio_plan trước khi gọi ffmpeg; lỗi đầu tiên raise ValueError."""
+    return [resolve_sfx_vol(x, i) for i, x in enumerate(sfx_list or [])]
+
+
+def check_sfx_peaks(wav_path: Path, plan: dict, margin_db: float | None = None, sr: int = 16000) -> list[str]:
+    """V4 (v5.4, sổ lỗi #119): kiểm đỉnh ngắn (cửa sổ 0,2 s) sau trộn quanh mỗi điểm SFX so với RMS lời đọc
+    để bắt bất thường nổ SFX trước khi đóng cổng audio-master."""
+    sfx_list = plan.get('sfx') or []
+    if not sfx_list or not Path(wav_path).exists():
+        return []
+    if margin_db is None:
+        margin_db = float((rz.CFG.get('v54') or {}).get('sfx_peak_margin_db', 15.0))
+    raw = subprocess.run(
+        ['ffmpeg', '-nostdin', '-loglevel', 'error', '-i', str(wav_path), '-ac', '1', '-ar', str(sr), '-f', 'f32le', '-'],
+        capture_output=True,
+    ).stdout
+    if not raw:
+        return []
+    sig = np.frombuffer(raw, dtype=np.float32)
+    if not len(sig):
+        return []
+    # đo RMS lời đọc trên các khoảng speech ngoài vùng SFX (dùng trung vị cửa sổ 0,2 s để SFX nổ không làm phình nền speech)
+    win = max(1, int(0.2 * sr))
+    hop = max(1, int(0.05 * sr))
+    sfx_mask = np.zeros(len(sig), dtype=bool)
+    for x in sfx_list:
+        t0 = float(x.get('start', 0.0))
+        sfx_mask[max(0, int((t0 - 0.1) * sr)):min(len(sig), int((t0 + 1.8) * sr))] = True
+    sp_wins = []
+    for a, b in (plan.get('speech') or []):
+        i0, i1 = max(0, int(float(a) * sr)), min(len(sig), int(float(b) * sr))
+        for pos in range(i0, max(i0, i1 - win + 1), win):
+            if not sfx_mask[pos:pos + win].any():
+                r = float(np.sqrt(np.mean(sig[pos:pos + win].astype(np.float64) ** 2) + 1e-12))
+                if r > 1e-4:
+                    sp_wins.append(r)
+    if sp_wins:
+        speech_rms = float(np.median(sp_wins))
+    else:
+        speech_rms = float(np.sqrt(np.mean(sig.astype(np.float64) ** 2) + 1e-12))
+    speech_db = 20.0 * math.log10(max(speech_rms, 1e-6))
+
+    issues = []
+    for i, x in enumerate(sfx_list):
+        t0 = float(x.get('start', 0.0))
+        i0 = max(0, int((t0 - 0.05) * sr))
+        i1 = min(len(sig), int((t0 + 1.8) * sr))
+        seg = sig[i0:i1]
+        if len(seg) < win:
+            continue
+        best_rms = 0.0
+        for pos in range(0, len(seg) - win + 1, hop):
+            r = float(np.sqrt(np.mean(seg[pos:pos + win].astype(np.float64) ** 2) + 1e-12))
+            if r > best_rms:
+                best_rms = r
+        peak_db = 20.0 * math.log10(max(best_rms, 1e-6))
+        if peak_db > speech_db + margin_db:
+            issues.append(
+                f"sfx[{i}] ({x.get('name') or x.get('file') or '?'} @{t0:.1f}s): đỉnh ngắn 0,2 s đạt {peak_db:.1f} dBFS "
+                f"vượt RMS lời đọc ({speech_db:.1f} dBFS) +{peak_db - speech_db:.1f} dB (> +{margin_db:.0f} dB, nổ SFX #119)"
+            )
+    return issues
+
+
 def synth(name, table, out):
     out = out.with_name(f'{out.stem}_{rz.sha(table[name], n=8)}{out.suffix}')  # đổi công thức thì tạo lại
     if not out.exists():
@@ -199,6 +288,9 @@ def main():
                 return base / f
         raise SystemExit(f'không thấy file âm thanh {f}')
 
+    # V4 (sổ lỗi #119): kiểm cứng sfx[].vol trước khi trộn hoặc dùng cache
+    sfx_vols = validate_sfx_list(plan.get('sfx') or [])
+
     files = [find(v['file']) for v in plan['voice']] + [find(o['file']) for o in plan['oton']] + [find(m['file']) for m in plan['music']]
     files += [find(x['file']) for x in plan['sfx'] + plan['bed'] if x.get('file')]
     h = rz.sha(plan, [rz.file_sha(f) for f in files], A, SFX, BED, ENV_SR, rz.file_sha(Path(__file__)))
@@ -235,9 +327,9 @@ def main():
               f"highpass=f=250,lowpass=f=3800,loudnorm=I=-16:TP=-2,afade=t=in:d=0.05,afade=t=out:st={max(0, o['dur'] - 0.15):.2f}:d=0.15",
               '-ar', SR, wav)
         delayed(add_input(['-i', str(wav)]), o['start'], vol=db(o.get('gain_db', 0)))
-    for x in plan['sfx']:
+    for i, x in enumerate(plan['sfx']):
         f = find(x['file']) if x.get('file') else synth(x['name'], SFX, ad / 'sfx' / f"{x['name']}.wav")
-        delayed(add_input(['-i', str(f)]), x['start'], vol=x.get('vol', 0.5))
+        delayed(add_input(['-i', str(f)]), x['start'], vol=sfx_vols[i])
     for bd in plan['bed']:
         f = find(bd['file']) if bd.get('file') else synth(bd['name'], BED, ad / 'sfx' / f"bed_{bd['name']}.wav")
         dur = bd['to'] - bd['from']
@@ -267,6 +359,11 @@ def main():
     resource.setrlimit(resource.RLIMIT_NOFILE, (min(max(soft, 4096), hard), hard))
     size = ff_guarded([*inputs, '-/filter_complex', gf, '-map', '[out]', '-ac', 2, '-c:a', 'pcm_s24le'], mix, dur_ep + 1.0)
     check_out(mix, dur_ep, size)
+    sfx_bad = check_sfx_peaks(mix, plan)
+    if sfx_bad:
+        rz.gate_log(ep, 'audio-master', 'KHÔNG ĐẠT', 'mix_audio.py', note='; '.join(sfx_bad)[:300],
+                    in_sha=sigs.current(ep, 'audio-master'))
+        raise SystemExit('BẤT THƯỜNG SFX SAU TRỘN (V4 #119):\n- ' + '\n- '.join(sfx_bad))
     lufs, peak = master(mix, mst, dur_ep)
     rz.save_json(ad / 'mix.json', {'hash': h, 'plan_sha': rz.file_sha(ep / 'build' / 'audio_plan.json'), 'lufs': lufs, 'peak': peak,
                                     'ts': rz.now()})

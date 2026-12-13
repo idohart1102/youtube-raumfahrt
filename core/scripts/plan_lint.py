@@ -960,6 +960,127 @@ def v3_checks(ep, epi, tl, ctx, plan, content_end, E, W):
 
 
 
+YEAR_4 = re.compile(r'\b(1[89]\d{2}|20\d{2})\b')
+
+
+def sfx_checks(plan_raw: dict, aud: dict, E: list[str], W: list[str]):
+    """V4 (v5.4, sổ lỗi #119): chặn cứng sfx[].vol <= 0 hoặc > 1.0 (hệ số tuyến tính (0, 1.0], gợi ý 0.03-0.45);
+    cấm khai đồng thời cả vol và db; nếu dùng db âm thì phải nằm trong [-60, 0]."""
+    seen: set[tuple] = set()
+    sources = [('edl.json', (plan_raw or {}).get('sfx') or []), ('audio_plan.json', (aud or {}).get('sfx') or [])]
+    for src_name, items in sources:
+        for i, x in enumerate(items):
+            if not isinstance(x, dict):
+                continue
+            tag = f"sfx[{i}] ({x.get('name') or x.get('file') or '?'})"
+            has_vol = 'vol' in x and x['vol'] is not None
+            has_db = 'db' in x and x['db'] is not None
+            if has_vol and has_db:
+                key = ('both', i, x.get('name'), x.get('vol'), x.get('db'))
+                if key not in seen:
+                    seen.add(key)
+                    E.append(f'{tag} ({src_name}): cấm khai đồng thời vol={x["vol"]} và db={x["db"]} (chỉ chọn vol tuyến tính trong (0, 1.0] hoặc db âm; V4 #119)')
+                continue
+            if has_vol:
+                v = x['vol']
+                if isinstance(v, bool) or not isinstance(v, (int, float)) or not (0.0 < float(v) <= 1.0):
+                    key = ('vol', i, x.get('name'), str(v))
+                    if key not in seen:
+                        seen.add(key)
+                        E.append(f'{tag} ({src_name}): sfx[].vol={v!r} ngoài khoảng (0, 1.0] — vol là hệ số tuyến tính, KHÔNG phải dB (gợi ý 0.03–0.45; chặn cứng V4 #119)')
+            elif has_db:
+                d = x['db']
+                if isinstance(d, bool) or not isinstance(d, (int, float)) or not (-60.0 <= float(d) <= 0.0):
+                    key = ('db', i, x.get('name'), str(d))
+                    if key not in seen:
+                        seen.add(key)
+                        E.append(f'{tag} ({src_name}): sfx[].db={d!r} ngoài khoảng [-60, 0] dB (chặn cứng V4 #119)')
+
+
+def _parse_year_int(val) -> int | None:
+    if isinstance(val, bool) or val is None:
+        return None
+    if isinstance(val, (int, float)):
+        y = int(val)
+        return y if 1800 <= y <= 2100 else None
+    m = YEAR_4.search(str(val))
+    return int(m.group(1)) if m else None
+
+
+def _tags_of(f: dict | None) -> set[str]:
+    if not isinstance(f, dict):
+        return set()
+    raw = f.get('tags')
+    if isinstance(raw, list):
+        return {str(t).strip() for t in raw if str(t).strip()}
+    if isinstance(raw, str) and raw.strip():
+        return {t.strip() for t in re.split(r'[,;\s]+', raw) if t.strip()}
+    return set()
+
+
+def stage_tag_and_era_checks(ep: Path, epi: dict, plan_raw: dict, ctx: dict, foot: dict, content_end: float, E: list[str], W: list[str]):
+    """V5 (v5.4, sổ lỗi #120):
+    1. chapter_forbid_tags trên edl.json ({ch07: [has_mtm], ...}) + tags trên footage.yaml: chặn cứng mọi cảnh dùng nguồn mang tag bị cấm trong chương đó.
+    2. Khớp năm thẻ-nguồn: năm của nguồn (footage.yaml year) lệch > 2 năm so với năm hiển thị trên infocard (type: time) hoặc caption của chính cảnh đó
+       (trừ khi cảnh khai stand_in hoặc era_ok: true) → lỗi chặn cứng."""
+    plan_by_id = {s['id']: s for s in (plan_raw or {}).get('scenes', []) if isinstance(s, dict) and s.get('id')}
+    forbid_raw = (plan_raw or {}).get('chapter_forbid_tags') or {}
+    forbid = {str(ch).strip(): ({str(t).strip() for t in tags if str(t).strip()} if isinstance(tags, list) else {str(tags).strip()})
+              for ch, tags in forbid_raw.items() if tags}
+    max_diff = int((rz.CFG.get('v54') or {}).get('era_year_max_diff', 2))
+
+    for s in epi.get('scenes', []):
+        if float(s.get('start', 0.0)) >= content_end:
+            continue
+        sid = s.get('id', '?')
+        pl = plan_by_id.get(sid) or {}
+        c = ctx.get(sid) or {}
+        ch = str(s.get('ch') or pl.get('ch') or '').strip()
+
+        # thu thập mọi khóa nguồn footage.yaml gắn với cảnh
+        src_keys: list[str] = []
+        primary_src = c.get('src') or pl.get('src') or pl.get('img')
+        if primary_src:
+            src_keys.append(str(primary_src))
+        for ly in (pl.get('illus') or {}).get('layers', []):
+            if isinstance(ly, dict) and ly.get('img') and ly['img'] in (foot or {}):
+                src_keys.append(str(ly['img']))
+        for it in (pl.get('sabaan') or {}).get('items', []):
+            if isinstance(it, dict) and it.get('img') and it['img'] in (foot or {}):
+                src_keys.append(str(it['img']))
+
+        # 1. Ràng buộc tag bị cấm theo chương (tách tầng / cấu hình)
+        if ch and ch in forbid:
+            ban = forbid[ch]
+            for sk in dict.fromkeys(src_keys):
+                tags = _tags_of((foot or {}).get(sk))
+                hit = sorted(tags & ban)
+                if hit:
+                    E.append(f'{sid} ({ch}): nguồn {sk} mang tag bị cấm {hit} trong chương {ch} '
+                             '(chapter_forbid_tags, V5 #120 — đổi sang nguồn đúng giai đoạn/cấu hình)')
+
+        # 2. Khớp năm nguồn vs năm hiển thị trên infocard (type: time) hoặc caption
+        if pl.get('stand_in') or c.get('stand_in') or pl.get('era_ok'):
+            continue
+        f_entry = (foot or {}).get(primary_src) if primary_src else None
+        src_yr = _parse_year_int((f_entry or {}).get('year'))
+        if src_yr is None:
+            continue
+        disp_sources: list[tuple[str, str]] = []
+        ic = pl.get('infocard') if isinstance(pl.get('infocard'), dict) else (s.get('infocard') if isinstance(s.get('infocard'), dict) else None)
+        if ic and str(ic.get('type') or '').strip() == 'time' and ic.get('text'):
+            disp_sources.append(('infocard(time)', str(ic['text'])))
+        cap = s.get('caption') or pl.get('caption')
+        if cap:
+            disp_sources.append(('caption', str(cap)))
+        for where, txt in disp_sources:
+            years = [int(y) for y in YEAR_4.findall(txt)]
+            for dy in dict.fromkeys(years):
+                if abs(src_yr - dy) > max_diff:
+                    E.append(f'{sid}: nguồn {primary_src} (năm {src_yr}) lệch {abs(src_yr - dy)} năm (> {max_diff}) '
+                             f'so với năm {dy} trên {where} "{txt[:60]}" (V5 #120; đổi nguồn đúng thời đại hoặc khai stand_in / era_ok: true)')
+
+
 def oton_checks(ep, oton, foot, E, W):
     """Tiếng gốc: băng ghi lúc tổ bay tử nạn cấm phát (Điều 3 mục 5); luôn có phụ đề tiếng Đức; đã kiểm người nói (sổ lỗi 1, lỗi từ E006)."""
     for k, o in oton.items():
@@ -1686,6 +1807,8 @@ def main():
     ap.add_argument('--auto-fix', action='store_true', help='v5.3: tự sửa an toàn các lỗi cơ học EDL rồi chạy lại timeline + lint (idempotent)')
     ap.add_argument('--dry-run', action='store_true', help='với --auto-fix: chỉ báo các dòng sẽ tự sửa, không ghi edl.json')
     a = ap.parse_args()
+    auto_fix = bool(a.auto_fix)
+    dry_run = bool(a.dry_run)
     ep = rz.episode_dir(a.episode)
     rz.guard(ep)
     b = ep / 'build'
@@ -1697,11 +1820,11 @@ def main():
     oton = rz.load_yaml(ep / 'oton.yaml')
     auto_applied: list[str] = []
     auto_skipped: list[str] = []
-    if a.auto_fix:
+    if auto_fix:
         edl_path = ep / 'edl.json'
         plan0 = rz.load_json(edl_path, {})
         fixed_plan, auto_applied, auto_skipped = auto_fix_edl(ep, plan0, epi, tl, foot, imgs)
-        if auto_applied and not a.dry_run:
+        if auto_applied and not dry_run:
             rz.save_json(edl_path, fixed_plan)
             rz.log(ep, f'plan_lint --auto-fix: tự sửa {len(auto_applied)} lỗi cơ học trong edl.json')
             if (ep / 'script.de.md').exists() and (ep / 'voice').exists():
@@ -1710,7 +1833,7 @@ def main():
                 if r_tl.returncode != 0:
                     raise SystemExit(f'plan_lint --auto-fix: timeline.py lỗi sau khi tự sửa:\n{r_tl.stderr or r_tl.stdout}')
                 tl, epi, cuts, aud = (rz.load_json(b / n) for n in ('timeline.json', 'episode.json', 'cuts.json', 'audio_plan.json'))
-        if a.dry_run:
+        if dry_run:
             print(f'# plan_lint --auto-fix --dry-run ({rz.code_of(ep)})')
             print(f'Đã tìm thấy {len(auto_applied)} lỗi cơ học tự sửa được, {len(auto_skipped)} mục cần AI sửa:')
             for x in auto_applied:
@@ -1764,6 +1887,10 @@ def main():
             E.append(f'đoạn {tag}: tư liệu thật chỉ {rw:.0%} ({mixw}; đoạn {"đầu" if w0 == 0 else "6 phút"} phải từ khoảng {lo:.0%}; sổ lỗi 41)')
         elif rw < lo + 0.02:
             W.append(f'đoạn {tag}: tư liệu thật {rw:.0%} ({mixw}), sát ngưỡng {lo:.0%}')
+    # V4 (#119) + V5 (#120): chặn cứng sfx[].vol ngoài (0, 1.0], chapter_forbid_tags, khớp năm nguồn ↔ infocard/caption
+    _plan_raw = rz.load_json(ep / 'edl.json', {})
+    sfx_checks(_plan_raw, aud, E, W)
+    stage_tag_and_era_checks(ep, epi, _plan_raw, ctx, foot, content_end, E, W)
     if V3:
         v3_checks(ep, epi, tl, ctx, _plan, content_end, E, W)
     if rz.pace(ep):
@@ -1905,18 +2032,18 @@ def main():
         _pos = {s['id']: (k, s['start']) for k, s in enumerate(epi['scenes'])}
         _rows = sorted((_pos[c['id']][1], _pos[c['id']][0], c['id'], _shots.within(_sdb, c['src'], *rz.src_span(c)))
                        for c in cuts if c['id'] in _pos)
-        for i, (t, k, a, sh) in enumerate(_rows):
+        for i, (t, k, _a, sh) in enumerate(_rows):
             for t2, k2, b2, sh2 in _rows[i + 1:]:
                 if t2 - t > 120:
                     break
                 # hai mảnh ~8 s khác nhau của cùng một cú máy dài (shot_root) chỉ tính là lặp khi hình trông giống nhau: camera
                 # đứng yên thì lặp (chạy thử E990: s018/s011 lọt, trung vị dHash 20), phim hạ cánh qua cửa sổ đổi cảnh liên tục thì không (≥ 53)
                 same = sh and (sh == sh2 or (_shots.shot_root(_sdb, sh) == _shots.shot_root(_sdb, sh2)
-                                             and checks.look_alike(_hashes.get(a), _hashes.get(b2), rz.CFG['v3'].get('same_shot_dhash', 32))))
-                if same and abs(k2 - k) > 1 and not any((plan.get(z) or {}).get(f) for z in (a, b2)
+                                             and checks.look_alike(_hashes.get(_a), _hashes.get(b2), rz.CFG['v3'].get('same_shot_dhash', 32))))
+                if same and abs(k2 - k) > 1 and not any((plan.get(z) or {}).get(f) for z in (_a, b2)
                                                                     for f in ('reuse_ok', 'montage_ok', 'hook_reuse')):
                     (E if rz.ep_num(ep) >= 6 else W).append(
-                        f'{a} và {b2}: cắt cùng cảnh danh mục {sh} hai lần cách {t2 - t:.0f} s, xen cảnh khác (người chấm thấy lặp góc máy / '
+                        f'{_a} và {b2}: cắt cùng cảnh danh mục {sh} hai lần cách {t2 - t:.0f} s, xen cảnh khác (người chấm thấy lặp góc máy / '
                         'cắt A-B-A): gộp thành một cảnh liền, đổi một cảnh, hoặc ghi reuse_ok/montage_ok kèm lý do')
     # 4. tiếng gốc: băng tử nạn, phụ đề, đã kiểm người nói (tách hàm để test hồi quy sổ lỗi 1, luật phụ đề O-Ton)
     oton_checks(ep, oton, foot, E, W)
@@ -1970,12 +2097,12 @@ def main():
 
     out = ep / 'qa' / 'plan_lint.md'
     auto_block = ''
-    if a.auto_fix:
+    if auto_fix:
         auto_block = ('\n## Tự sửa cơ học (--auto-fix)\n'
                       + (''.join(f'- [ĐÃ TỰ SỬA] {x}\n' for x in auto_applied) if auto_applied else '- Không có lỗi cơ học nào cần tự sửa (idempotent).\n')
                       + (''.join(f'- [KHÔNG TỰ SỬA, CẦN AI] {x}\n' for x in auto_skipped) if auto_skipped else '')
                       + f'- Tổng kết --auto-fix: đã tự sửa **{len(auto_applied)}** mục, còn **{len(E)}** lỗi cần AI/người sửa.\n')
-    err_hdr = '## Lỗi (còn cần AI/người sửa)\n' if a.auto_fix else '## Lỗi\n'
+    err_hdr = '## Lỗi (còn cần AI/người sửa)\n' if auto_fix else '## Lỗi\n'
     out.write_text('# Lớp chặn 1: kiểm kế hoạch cảnh\n\n'
                    f'Kết luận: **{"ĐẠT" if not E else "KHÔNG ĐẠT"}** ({len(E)} lỗi, {len(W)} cảnh báo)\n\n'
                    f'- Nội dung {minutes:.1f} phút, {len(epi["scenes"])} cảnh, tư liệu thật {ratio:.1%} (video thuần {vratio:.1%}, '

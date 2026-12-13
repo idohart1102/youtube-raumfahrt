@@ -517,7 +517,9 @@ def main():
         'oton': [{'id': k, 'file': foot[o['src']]['file'], 'in': float(o['in']), 'dur': o['dur'], 'start': o['start'],
                   'mute_music': o.get('mute_music', True), 'gain_db': o.get('gain_db', 0)} for k, o in tl['otons'].items()],
         'music': music,
-        'sfx': [{'name': x.get('name'), 'file': x.get('file'), 'start': A(x['at'], 'sfx') + x.get('offset', 0), 'vol': x.get('vol', 0.5)}
+        'sfx': [{'name': x.get('name'), 'file': x.get('file'), 'start': A(x['at'], 'sfx') + x.get('offset', 0),
+                 **({'vol': x['vol']} if 'vol' in x else ({} if 'db' in x else {'vol': 0.5})),
+                 **({'db': x['db']} if 'db' in x else {})}
                 for x in plan.get('sfx', [])],
         'bed': [{'name': b.get('name'), 'file': b.get('file'), 'from': A(b['from'], 'bed'), 'to': A(b['to'], 'bed'),
                  'db': b.get('db', rz.CFG['audio']['bed_db'])} for b in plan.get('bed', [])],

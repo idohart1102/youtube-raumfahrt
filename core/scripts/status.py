@@ -792,20 +792,42 @@ def _ts(x):
     return dt.datetime.fromisoformat(x)
 
 
+def _cluster_minutes(timestamps: list, gap_min: float | None = None) -> int:
+    """V10 (v5.4): tổng thời lượng các cụm sự kiện liền kề, ngắt cụm khi khoảng nghỉ > gap_min (mặc định 30 phút)
+    để time_min từng bước không bị phình giả khi sửa muộn."""
+    if len(timestamps) < 2:
+        return 0
+    if gap_min is None:
+        gap_min = float((rz.CFG.get('v54') or {}).get('metrics_cluster_gap_min', 30.0))
+    ts = sorted(timestamps)
+    total_s = 0.0
+    c0 = prev = ts[0]
+    for cur in ts[1:]:
+        if (cur - prev).total_seconds() / 60.0 > gap_min:
+            total_s += (prev - c0).total_seconds()
+            c0 = cur
+        prev = cur
+    total_s += (prev - c0).total_seconds()
+    return round(total_s / 60.0)
+
+
 def metrics(ep):
-    """Số đo một tập từ sổ cổng, nhật ký và lượt chạy model (bộ máy bản 5, đợt 1 phần 3; F9 v5.2). Không cần ghi tay."""
+    """Số đo một tập từ sổ cổng, nhật ký và lượt chạy model (bộ máy bản 5, đợt 1 phần 3; F9 v5.2; V10 v5.4). Không cần ghi tay."""
     import json  # noqa: PLC0415
     G_all = rz.gates(ep)
     G = [g for g in G_all if not g['gate'].startswith('override:')]
     logl = (ep / 'log.md').read_text(encoding='utf-8').splitlines() if (ep / 'log.md').exists() else []
     lt = [(_ts(m.group(1)), m.group(2)) for l in logl if (m := re.match(r'^- (\d{4}-\d\d-\d\dT[\d:]+) (.*)', l))]
     out = {'step': _step_from_gates(ep, G_all, rz.status(ep)), 'steps': {}, 'time_min': {}, 'gates': {}}
+    gap_min = float((rz.CFG.get('v54') or {}).get('metrics_cluster_gap_min', 30.0))
     for name, pre in STEPS:
         gs = [g for g in G if any(g['gate'] == p or (p.endswith(':') and g['gate'].startswith(p)) for p in pre)]
         if gs:
-            t0, t1 = _ts(gs[0]['ts']), _ts(gs[-1]['ts'])
-            phut = round((t1 - t0).total_seconds() / 60)
+            tss = [_ts(g['ts']) for g in gs]
+            phut = _cluster_minutes(tss, gap_min=gap_min)
+            wall_phut = round((max(tss) - min(tss)).total_seconds() / 60)
             out['steps'][name] = {'tu': gs[0]['ts'][11:16], 'den': gs[-1]['ts'][11:16], 'phut': phut,
+                                  'wall_clock_phut': wall_phut,
                                   'luot': len(gs), 'truot': sum(g['verdict'] == 'KHÔNG ĐẠT' for g in gs)}
             out['time_min'][name] = phut
     for g in G:
@@ -829,6 +851,7 @@ def metrics(ep):
     if opened:
         end = done or (_ts(G[-1]['ts']) if G else opened)
         out['tong_phut'] = round((end - opened).total_seconds() / 60)
+        out['wall_clock_phut'] = out['tong_phut']
         out['da_giao_kho'] = bool(done)
     # dừng: mỗi lần gỡ cờ, thời gian chờ = từ lượt chấm KHÔNG ĐẠT/LỖI gần nhất trước đó tới lúc gỡ
     stops = [(t, x) for t, x in lt if x.startswith('gỡ cờ dừng')]

@@ -109,6 +109,7 @@ steps:
   giao_kho:                 # 6d
     - '{py}deliver.py'
     - '{py}ban_dich.py'
+    - '{py}gemini_run.py --role ban-dich'
     - '{py}prune.py'
     - rclone lsf
     - rclone size

@@ -441,6 +441,22 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   4. Tự động bỏ qua vidIQ khi hết credit/quota (`status.py vidiq --error / --balance / --pending` tự gắn `thumb_hold_vidiq=true` + lý do trong `status.yaml`, tiếp tục chốt & giao kho, chấm bù trước khi đăng, không dựng `can_sep`).
 - Ghi: `AGENTS.md`, `core/config.yaml`, `core/scripts/{rz,roles,pack,plan_lint,gen_images,gpt_review,candidates,render,frame_check,gemini_run,status,sigs,deliver}.py`, `core/tests/{test_v5,test_v53}.py`, `docs/{pipeline,decisions,review-brief}.md`, skill `{san-xuat-tap,dung-tap,qc-tap,viet-kich-ban,tao-thumbnail,dat-tieu-de,giao-kho}`. Không đụng `channel-dna.md`, `card-rules.md`, `title-thumbnail-rules.md` và các worktree tập đang chạy (E009).
 
+### 2026-12-13: gói tối ưu v5.4 — Bản Thuần Opus + `ban-dich` Neon Low (Sếp chốt, áp từ E011+)
+- **Phân vai cốt lõi**: giữ **100% tay Opus 5.5 Medium** cho toàn bộ 11 vai sáng tạo (`loc-de`, `brief`, `viet-kich-ban`, `sua-kich-ban`, `bang-phu`, `ke-hoach-chuong`, `minh-hoa`, `sua-noi-dung` *mọi vòng*, `thumbnail`, `dong-goi`, `chot`).
+- **Cấm tự đổi model khi chạm `weekly limit` Claude**: gặp `weekly limit` / quota tuần phải dừng sạch ngay tại checkpoint (ghi `HANDOFF.md` + trạng thái chương đã xong/đang dở + giờ reset) và báo Sếp tự quyết chờ reset hoặc chọn model thay thế.
+- **Duy nhất 1 đổi vai**: dịch `goi-dang/ban-dich-vi.md` (chỉ lưu Drive cho Sếp đọc, không vào video) chuyển sang **Gemini 4 Neon Low ("Neon Light", `gemini-4-neon-low`)** qua `gemini_run.py --role ban-dich` / `ban_dich.py --translate`.
+- **9 hạng mục kỹ thuật (V1, V2, V4–V10)**:
+  - **V1**: `pack.py` gom 2 chương/phiên Opus cho `ke-hoach-chuong` & `sua-noi-dung` khi đồng thời thỏa ≤ 60.000 token VÀ ≤ 35 cảnh (≤ 12 cảnh lỗi với `sua-noi-dung`), vượt ngưỡng tự tách về 1 chương/phiên; cấm mở phiên Opus lẻ cho ≤ 3 cảnh lỗi; `runner.py claude` ép mặc định `--max-turns 35`, tắt MCP thừa (`--strict-mcp-config`), chặn > 2 chương/phiên, nhận diện `weekly limit` thoát mã `75` + ghi checkpoint `HANDOFF.md`.
+  - **V2**: `doctor.py --quota` quét `~/.claude/projects/*/*.jsonl` & `*/subagents/*.jsonl` 7 ngày gần nhất, khử trùng `message.id`, quy đổi API-eq USD theo `gia-claude.md`, cảnh báo **VÀNG ≥ $1.000**, **ĐỎ ≥ $1.400**.
+  - **V4 (đóng `#119`)**: `plan_lint.py` + `mix_audio.py` chặn cứng `sfx[].vol` ngoài `(0, 1.0]` & cấm khai đồng thời `vol`/`db` + kiểm đỉnh ngắn 0,2 s sau trộn so với RMS lời đọc.
+  - **V5 (đóng `#120`)**: `plan_lint.py` hỗ trợ `footage.yaml tags` + `edl.json chapter_forbid_tags` và chặn lệch > 2 năm giữa năm nguồn với năm trên `infocard(type: time)` / `caption` (trừ `stand_in` / `era_ok: true`).
+  - **V6 (đóng `#116`, `#118`)**: `frame_check.py` quét va chạm pixel thật hộp chữ v5.9 (`callout`/`hero`/`infocard`) với mặt nạ alpha > 32 chủ thể PNG và `ChapterBar59` 40 px đáy; vá `#118` (`Mio.` → `Millionen` chỉ sau chữ số trong `lexicon.yaml regex_entries`); vá `#116` (`coverage.refs_of` nhận đuôi chữ `F12a`, `I14b`).
+  - **V7**: `doctor.py --preflight` (< 10 s: KingCong TTS `< 250` ĐỎ, `agy`, `9router`, Claude `--quota`, vidIQ) tích hợp trong `new_episode.py` (`--skip-preflight` cho test offline).
+  - **V8**: `new_episode.py` chặn mở tập khi tụt sau `origin/main` (`--allow-behind`); `run_all.py` thêm smoke-test `plan_lint.py --auto-fix --dry-run` & đầy đủ chống lỗi kiểu `#117`.
+  - **V9**: `coverage.py` tiền kiểm ảnh chân dung xác minh `P0x` cho nhân vật thật; `prep_assets.py` mở rộng tự cắt viền đen đều 4:3 (`≤ 30%`, không cắt nhầm nền vũ trụ đen) cho ảnh tĩnh `still`.
+  - **V10**: `status.py metrics` tính `time_min` theo tổng cụm sự kiện liền kề (ngắt khoảng nghỉ > 30 phút), giữ nguyên `wall_clock_phut` tổng.
+- Ghi: `core/config.yaml`, `core/lexicon.yaml`, `core/runner_perms.yaml`, `core/templates/briefs/ban-dich.md`, `core/scripts/{rz,roles,pack,runner,doctor,new_episode,timeline,plan_lint,mix_audio,frame_check,coverage,prep_assets,status,ban_dich,gemini_run}.py`, `core/tests/{run_all,test_v54}.py`, `AGENTS.md`, `docs/{pipeline,decisions,error-log}.md`, skill `{san-xuat-tap,dung-tap,giao-kho}`.
+
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library (bộ đầu đã tải bằng tài khoản Sếp 2026-12-05; mở rộng vẫn cần tài khoản này).
 - Banner làm lại (logo đã chốt 2026-12-06, avatar mới chờ Sếp thay trên YouTube Studio); tên các kênh 2-3 và bộ áo của chúng.

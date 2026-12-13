@@ -75,7 +75,8 @@ def parse_table(ep):
 def refs_of(cell):
     out = []
     for part in [x.strip() for x in cell.split(';') if x.strip()]:
-        m = re.match(r'^([A-Za-z]+\d+)\s*(?:(\d+):(\d+(?:[.,]\d+)?)\s*[-–]\s*(\d+):(\d+(?:[.,]\d+)?))?', part)
+        # sổ lỗi #116 (V6 v5.4): hỗ trợ mã nguồn có đuôi chữ như F12a, I14b
+        m = re.match(r'^([A-Za-z]+\d+[A-Za-z]*)\s*(?:(\d+):(\d+(?:[.,]\d+)?)\s*[-–]\s*(\d+):(\d+(?:[.,]\d+)?))?', part)
         if not m:
             out.append({'raw': part, 'key': None})
             continue
@@ -87,13 +88,62 @@ def refs_of(cell):
     return out
 
 
+PORTRAIT_KEY = re.compile(r'^P\d+[A-Za-z]*$', re.I)
+PERSON_TYPES = {'người', 'nguoi', 'nhân vật', 'nhan vat', 'person'}
+
+
+def missing_person_portraits(ep, ss=None) -> list[str]:
+    """V9 (v5.4): tiền kiểm ảnh nhân vật thật ở coverage. Mọi nhân vật có tên trong khối `## Thực thể` (loại người/person)
+    và được nhắc trong kịch bản phải có mã ảnh chân dung xác minh `P0x` (P\\d+[a-z]?) hợp lệ trong footage.yaml."""
+    ent = entities(ep)
+    if not ent:
+        return []
+    people = [name for name, kind in ent.items() if str(kind).strip().lower() in PERSON_TYPES]
+    if not people:
+        return []
+    ss = segs(ep) if ss is None else ss
+    script_blob = '\n'.join(text for _, text in ss)
+    foot = rz.load_yaml(ep / 'footage.yaml') or {}
+    portraits = []
+    for k, v in foot.items():
+        if not isinstance(v, dict) or v.get('deleted') or v.get('rejected'):
+            continue
+        if not PORTRAIT_KEY.match(str(k)):
+            continue
+        lic = str(v.get('license', '')).strip().lower()
+        if not lic or lic in ('?', 'unknown', 'unklar', 'chưa rõ'):
+            continue
+        blob = ' '.join(str(v.get(f) or '') for f in ('person', 'title', 'who', 'note', 'credit')).lower()
+        portraits.append((str(k), blob))
+    miss = []
+    for name in people:
+        if not re.search(rf'\b{re.escape(name)}\b', script_blob):
+            continue
+        parts = [p.lower() for p in re.findall(r'[A-Za-zÄÖÜäöüß\-]+', name) if len(p) >= 3]
+        last_name = parts[-1] if parts else name.lower()
+        ok = any((name.lower() in blob) or (len(last_name) >= 3 and re.search(rf'\b{re.escape(last_name)}\b', blob))
+                 for _, blob in portraits)
+        if not ok:
+            miss.append(name)
+    return miss
+
+
 def cmd_init(ep):
     p = ep / 'coverage.md'
     if p.exists():
         sys.exit(f'{p} đã có')
-    rows = ''.join(f'| {i} | {t[:70]}… |  |  |  |\n' for i, t in segs(ep))
+    ss = segs(ep)
+    rows = ''.join(f'| {i} | {t[:70]}… |  |  |  |\n' for i, t in ss)
+    miss_p = missing_person_portraits(ep, ss)
+    warn_hdr = ''
+    if miss_p:
+        msg = (f'CẢNH BÁO tiền kiểm nhân vật (V9 v5.4): nhân vật thật có tên trong kịch bản chưa có mã ảnh P0x xác minh trong footage.yaml: '
+               f'{", ".join(miss_p)} — tải & khai P01, P02... trước cổng coverage!')
+        print(msg)
+        warn_hdr = f'> {msg}\n\n'
     p.write_text(f'# Bảng phủ tư liệu theo đoạn lời ({rz.code_of(ep)})\n'
-                 'Tư liệu: `F05 7:15-7:45; F01 1:02-1:10` hoặc `I02`. Loại: đúng / đứng thay / thiếu. Cách điền: đầu file '
+                 + warn_hdr
+                 + 'Tư liệu: `F05 7:15-7:45; F01 1:02-1:10` hoặc `I02`. Loại: đúng / đứng thay / thiếu. Cách điền: đầu file '
                  '`core/scripts/coverage.py`.\n\n| Đoạn | Lời (đầu đoạn) | Tư liệu | Loại | Ghi chú |\n|---|---|---|---|---|\n' + rows,
                  encoding='utf-8')
     print(p)
@@ -156,6 +206,11 @@ def check(ep):
         W += concentration_warnings(ep, ss, rows)
     if rz.v52(ep):  # F3 v5.2 (E008+): cảnh báo khi stand_in > 15% thời lượng một chương
         W += stand_in_chapter_warnings(ep, ss, rows)
+    miss_p = missing_person_portraits(ep, ss)
+    if miss_p:  # V9 v5.4 (E011+ chặn; trước E011 cảnh báo): nhân vật thật trong kịch bản phải có mã ảnh P0x xác minh trong footage.yaml
+        target = E if rz.v54(ep) else W
+        target.append(f'tiền kiểm nhân vật (V9 v5.4): thiếu ảnh chân dung xác minh mã P0x trong footage.yaml cho nhân vật thật: '
+                      f'{", ".join(miss_p)} (tải ảnh hợp pháp đúng người và khai P01, P02... kèm tên trong title/person)')
     return ss, rows, E, W
 
 

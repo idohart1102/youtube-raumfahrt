@@ -1,14 +1,18 @@
 """Bản dịch tiếng Việt của tập, đi cùng gói đăng trong kho (Sếp chốt 2026-12-07, mọi tập).
 
-  .venv/bin/python core/scripts/ban_dich.py E006            # máy lập goi-dang/ban-dich-vi.md: đủ chữ tiếng Đức, dòng VI để trống
-  .venv/bin/python core/scripts/ban_dich.py E006 --check    # đủ dòng VI và tiếng Đức đúng bản hiện tại (deliver.py kiểm y vậy)
+  .venv/bin/python core/scripts/ban_dich.py E011            # máy lập goi-dang/ban-dich-vi.md: đủ chữ tiếng Đức, dòng VI để trống
+  .venv/bin/python core/scripts/ban_dich.py E011 --translate # lập khung + gọi Gemini 4 Neon Low ("Neon Light", v5.4) dịch tự động + kiểm
+  .venv/bin/python core/scripts/ban_dich.py E011 --check    # đủ dòng VI và tiếng Đức đúng bản hiện tại (deliver.py kiểm y vậy)
 
-Opus điền các dòng "VI:". Lập lại sau khi file gốc đổi thì giữ bản dịch của những câu không đổi. Không sửa file gốc tiếng Đức.
+Từ E011+ (luật v5.4, Sếp chốt 2026-12-13): chuyển khâu dịch goi-dang/ban-dich-vi.md (chỉ lưu Drive cho Sếp đọc, không vào video)
+sang Gemini 4 Neon Low ("Neon Light": gemini-4-neon-low) qua `gemini_run.py --role ban-dich <mã>` hoặc `ban_dich.py <mã> --translate`.
+Lập lại sau khi file gốc đổi thì giữ bản dịch của những câu không đổi. Không sửa file gốc tiếng Đức.
 Trên kho: `<Tiêu đề chính> - ban dich tieng Viet.md` (deliver.py <mã>; tập đã vào kho: deliver.py dich <mã>).
 """
 import argparse
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -112,11 +116,29 @@ def render(ep, old=''):
     return '\n'.join(out) + '\n'
 
 
+def translator_model(ep=None) -> str:
+    """Model dịch ban-dich-vi.md (v5.4, Sếp chốt 2026-12-13, từ E011+): Gemini 4 Neon Low ("Neon Light")."""
+    v54 = rz.CFG.get('v54') or {}
+    return str(v54.get('ban_dich_model') or rz.CFG['models']['gemini_low'])
+
+
+def merge_translation(ep, translated_text: str, path=None) -> list[str]:
+    """Ghép các cặp DE/VI từ bản dịch của Gemini 4 Neon Low vào goi-dang/ban-dich-vi.md mà không bao giờ đổi chữ tiếng Đức gốc."""
+    ep = Path(ep)
+    p = Path(path or ep / REL)
+    old = p.read_text(encoding='utf-8') if p.exists() else ''
+    # ưu tiên bản dịch mới cho các câu mới có VI, giữ nguyên câu đã dịch trước đó nếu bản mới bỏ trống
+    combined = old + '\n' + (translated_text or '')
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(render(ep, combined), encoding='utf-8')
+    return problems(ep, p)
+
+
 def problems(ep, path=None):
     """[] khi file dịch đủ và khớp tiếng Đức hiện tại."""
     p = Path(path or Path(ep) / REL)
     if not p.exists():
-        return [f'thiếu {REL}: ban_dich.py {rz.code_of(Path(ep))} rồi Opus điền dòng VI']
+        return [f'thiếu {REL}: ban_dich.py {rz.code_of(Path(ep))} rồi dịch bằng {translator_model(ep)} (--translate hoặc gemini_run.py --role ban-dich)']
     got = PAIR.findall(p.read_text(encoding='utf-8'))
     want = [de for _, items in sections(Path(ep)) for de in items]
     out = []
@@ -132,6 +154,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('episode', help='mã tập hoặc đường dẫn thư mục tập')
     ap.add_argument('--check', action='store_true')
+    ap.add_argument('--translate', action='store_true', help='lập khung rồi gọi Gemini 4 Neon Low ("Neon Light", v5.4) dịch tự động')
     ap.add_argument('--out', help='ghi/kiểm ở đường dẫn khác (hồ sơ tập nằm ở nhánh khác)')
     a = ap.parse_args()
     ep = rz.episode_dir(a.episode)
@@ -142,7 +165,17 @@ def main():
         return
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(render(ep, p.read_text(encoding='utf-8') if p.exists() else ''), encoding='utf-8')
-    print(f'{p}: {sum(len(i) for _, i in sections(ep))} câu; Opus điền dòng VI rồi --check')
+    n_items = sum(len(i) for _, i in sections(ep))
+    model = translator_model(ep)
+    if a.translate:
+        r = subprocess.run([sys.executable, str(rz.CORE / 'scripts' / 'gemini_run.py'), '--role', 'ban-dich', str(ep)],
+                           capture_output=False)
+        if r.returncode != 0:
+            sys.exit(r.returncode)
+        bad = problems(ep, p)
+        sys.exit('\n'.join(bad)) if bad else print(f'bản dịch tiếng Việt ({model}): ĐẠT')
+        return
+    print(f'{p}: {n_items} câu; chạy `gemini_run.py --role ban-dich {rz.code_of(ep)}` ({model}, Neon Light) hoặc `--translate` rồi --check')
 
 
 if __name__ == '__main__':

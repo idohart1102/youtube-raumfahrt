@@ -175,6 +175,90 @@ def inset(crop: str, k: float = 0.01) -> str:
     return f'{w - 2 * dx}:{h - 2 * dy}:{x + dx}:{y + dy}'
 
 
+def still_crop_box(src: Path, f: dict | None = None) -> tuple[int, int, int, int] | None:
+    """V9 (v5.4, mở rộng chuẩn #82 cho ảnh tĩnh still): phát hiện dải đen đều 4:3 (pillarbox / letterbox, biên đen đều ≤ 30%
+    để không cắt nhầm nền vũ trụ đen). Khai tay no_crop / crop trong footage.yaml luôn thắng dò máy.
+    Trả (x0, y0, x1, y1) cần cắt, hoặc None nếu không cắt."""
+    import numpy as np  # noqa: PLC0415
+    from PIL import Image  # noqa: PLC0415
+    f = f or {}
+    if f.get('no_crop'):
+        return None
+    if f.get('crop'):
+        m = re.fullmatch(r'(\d+):(\d+):(\d+):(\d+)', str(f['crop']).strip())
+        if m:
+            cw, ch, cx, cy = map(int, m.groups())
+            return (cx, cy, cx + cw, cy + ch)
+        return None
+    try:
+        with Image.open(src) as im:
+            w, h = im.size
+            if w < 64 or h < 64:
+                return None
+            # ảnh PNG nền trong (cutout/đồ họa): không cắt viền đen
+            if im.mode in ('RGBA', 'LA', 'PA') or 'transparency' in im.info:
+                a = np.asarray(im.convert('RGBA').getchannel('A'))
+                if a.min() < 250:
+                    return None
+            g = np.asarray(im.convert('L'), dtype=np.int16)
+    except OSError:
+        return None
+
+    cap_w, cap_h = int(w * 0.45), int(h * 0.45)
+    raw = {
+        'l': _bar_width(g.T, cap_w),
+        'r': _bar_width(g.T[::-1], cap_w),
+        't': _bar_width(g, cap_h),
+        'b': _bar_width(g[::-1], cap_h),
+    }
+    dim = {'l': w, 'r': w, 't': h, 'b': h}
+    # nếu toàn ảnh là nền tối/đen (1 chiều vượt cap) thì không cắt
+    if any(raw[e] > int(dim[e] * 0.45) for e in raw):
+        return None
+    cut = {e: (k if k >= max(3, int(0.005 * dim[e])) else 0) for e, k in raw.items()}
+    big = {e for e in cut if cut[e] > THIN * dim[e]}
+    if not big:
+        return None  # ảnh tĩnh chỉ tự cắt khi có dải đen đóng khung thật (> 3%), tránh xén ảnh thường
+    if (big & {'l', 'r'}) and (big & {'t', 'b'}):
+        return None  # tối cả hai chiều: vật thể đứng giữa nền vũ trụ đen, không cắt
+    if any(cut[e] > BAR_MAX * dim[e] for e in cut):
+        return None  # biên > 30%: cảnh tối / không gian đen, không cắt
+    # dải lớn phải đều hai phía (pillarbox trái-phải hoặc letterbox trên-dưới)
+    kept = {'l': 0, 'r': 0, 't': 0, 'b': 0}
+    for a, b, n in (('l', 'r', w), ('t', 'b', h)):
+        if a in big and b in big and abs(cut[a] - cut[b]) <= 0.02 * n + 4:
+            kept[a], kept[b] = cut[a], cut[b]
+    if not any(kept.values()):
+        return None
+    kept = {e: (k + EDGE_PAD if k else 0) for e, k in kept.items()}
+    x0, x1 = kept['l'], w - kept['r']
+    y0, y1 = kept['t'], h - kept['b']
+    x0, y0 = x0 + (x0 % 2), y0 + (y0 % 2)
+    x1, y1 = x1 - ((x1 - x0) % 2), y1 - ((y1 - y0) % 2)
+    if x1 - x0 < 32 or y1 - y0 < 32:
+        return None
+    return (x0, y0, x1, y1)
+
+
+def prep_still(src: Path, dst: Path, f: dict | None = None) -> str | None:
+    """Chuẩn bị ảnh tĩnh vào build/public/img/: tự cắt viền đen 4:3 nếu phát hiện (V9 v5.4), ngược lại chép nguyên."""
+    box = still_crop_box(src, f)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if box is None:
+        shutil.copy2(src, dst)
+        return None
+    from PIL import Image  # noqa: PLC0415
+    with Image.open(src) as im:
+        cropped = im.crop(box)
+        fmt = im.format
+        if dst.suffix.lower() in ('.jpg', '.jpeg') or fmt == 'JPEG':
+            cropped.convert('RGB').save(dst, format='JPEG', quality=95)
+        else:
+            cropped.save(dst)
+    x0, y0, x1, y1 = box
+    return f'{x1 - x0}:{y1 - y0}:{x0}:{y0}'
+
+
 def flags(clip: Path):
     r = subprocess.run(['ffmpeg', '-nostdin', '-i', str(clip), '-vf', 'blackdetect=d=0.25:pix_th=0.08,freezedetect=n=0.003:d=1.5',
                         '-f', 'null', '-'], capture_output=True, text=True).stderr
@@ -298,10 +382,12 @@ def run(a, ep):
             need_img.add(ly['src'])
     for rel in sorted(need_img):
         name = Path(rel).stem
+        is_foot_still = False
         if name in imgs:
             src = ep / 'media' / 'img' / f'{name}.png'
         elif name in foot:
             src = ep / foot[name]['file']
+            is_foot_still = True
         else:
             errs.append(f'{rel}: không rõ nguồn ảnh')
             continue
@@ -310,7 +396,12 @@ def run(a, ep):
             continue
         dst = pub / rel
         if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
-            shutil.copy2(src, dst)
+            if is_foot_still:
+                cr = prep_still(src, dst, foot.get(name))
+                if cr:
+                    print(f'  tự cắt viền đen ảnh tĩnh {name} (V9): {cr}')
+            else:
+                shutil.copy2(src, dst)
 
     # LUẬT DỰNG SA BÀN (Sếp chốt 2026-12-06): kiểm mép cắt mọi PNG lớp/vật sa bàn, minh họa (check_cutout.py, qa/cutout.json).
     # Chặn từ sabaan_assets.from (E005); tập trước chỉ cảnh báo. F6 v5.2 (E008+): tự --soften nếu còn viền/răng cưa.

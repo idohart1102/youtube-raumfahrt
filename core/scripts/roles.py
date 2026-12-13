@@ -19,6 +19,7 @@ import rz
 
 R = rz.CFG.get('roles_v5') or {}
 V53 = rz.CFG.get('v53') or {}
+V54 = rz.CFG.get('v54') or {}
 M = rz.CFG['models']
 NEVER_RUN = {M['gemini_high'], M['claude_opus']}  # Neon High chỉ chấm; Opus chỉ quyết nội dung (phiên riêng)
 CORE_OPUS_V53 = (
@@ -201,6 +202,13 @@ def check() -> list[str]:
         P.append(f'v53.asset_retry_max = {V53.get("asset_retry_max")} (> 2)')
     if int(V53.get('sheet_retry_max', 99)) > 2:
         P.append(f'v53.sheet_retry_max = {V53.get("sheet_retry_max")} (> 2)')
+    if V54:
+        if V54.get('no_auto_fallback_on_weekly_limit') is not True:
+            P.append('v54.no_auto_fallback_on_weekly_limit phải là true (Sếp chốt 2026-12-13: cấm tự đổi model dự phòng khi chạm weekly limit Claude)')
+        if V54.get('ban_dich_model') != M['gemini_low']:
+            P.append(f'v54.ban_dich_model phải là {M["gemini_low"]} (Neon Low / "Neon Light")')
+        if (R.get('gemini_roles') or {}).get('ban-dich') != 'gemini_low':
+            P.append('roles_v5.gemini_roles.ban-dich phải trỏ tới gemini_low')
     for k, cfg in ns.items():
         m = (cfg or {}).get('model', '')
         st = (cfg or {}).get('step', '')

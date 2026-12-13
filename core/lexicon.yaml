@@ -56,7 +56,7 @@ entries:
   # viết tắt văn bản
   z. B.: zum Beispiel
   ca.: circa
-  Mio.: Millionen
+  # Mio.: chuyển xuống regex_entries (sổ lỗi #118: chỉ đọc Millionen sau chữ số, không ăn nhầm tên riêng tàu "Mio")
   Mrd.: Milliarden
   Nr.: Nummer
   km/h: Kilometer pro Stunde
@@ -161,3 +161,8 @@ entries:
   "1.024": "eintausendvierundzwanzig"
   "552": "fünfhundertzweiundfünfzig"
   "21. November": "einundzwanzigster November"
+
+# Quy tắc ngữ cảnh bằng regex (sổ lỗi #118, v5.4): chỉ áp khi khớp ngữ cảnh, tránh ăn nhầm tên riêng.
+regex_entries:
+  '(?<=\d\s)Mio\.(?![\w-])': Millionen
+  '(?<=\d)Mio\.(?![\w-])': Millionen

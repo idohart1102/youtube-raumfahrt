@@ -48,6 +48,24 @@ def kho_add(code: str, topic: str, angle: str, skin: str, length_group: str = ''
     p.write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
+def check_origin_main_uptodate(root: Path | None = None) -> str:
+    """V8 (v5.4): kiểm tra HEAD phải chứa commit mới nhất của origin/main; trả lý do chặn nếu tụt sau, '' nếu đạt hoặc không có origin/main."""
+    import subprocess  # noqa: PLC0415
+    repo = str(root or rz.ROOT)
+    chk = subprocess.run(['git', '-C', repo, 'rev-parse', '--verify', 'origin/main'],
+                         capture_output=True, text=True, timeout=10)
+    if chk.returncode != 0:
+        return ''
+    anc = subprocess.run(['git', '-C', repo, 'merge-base', '--is-ancestor', 'origin/main', 'HEAD'],
+                         capture_output=True, text=True, timeout=10)
+    if anc.returncode != 0:
+        behind = subprocess.run(['git', '-C', repo, 'rev-list', '--count', 'HEAD..origin/main'],
+                                capture_output=True, text=True, timeout=10).stdout.strip() or '?'
+        return (f'nhánh hiện tại đang tụt sau origin/main {behind} commit (V8 v5.4): '
+                'chạy `git fetch origin && git rebase origin/main` trước khi mở tập (hoặc truyền --allow-behind nếu cố ý)')
+    return ''
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--slug', required=True, help='chữ thường, gạch nối, không dấu')
@@ -59,12 +77,24 @@ def main():
     ap.add_argument('--skin', default='raumzeugen', help='bộ áo = kênh đích (docs/bo-ao.md); Sếp chỉ định khi chọn đề')
     ap.add_argument('--code', default='', help='mã tập MrBeast cấp (vd E006); bỏ trống thì máy lấy số lớn nhất đã dùng + 1')
     ap.add_argument('--allow-dirty-core', action='store_true', help='chỉ cho tập giả E9xx khi thử core/')
+    ap.add_argument('--allow-behind', action='store_true', help='V8 v5.4: bỏ qua chặn tụt sau origin/main (chỉ khi thử/ngoại lệ)')
+    ap.add_argument('--skip-preflight', action='store_true', help='V7 v5.4: bỏ qua pre-flight tài nguyên/credit (khi chạy test offline)')
     ap.add_argument('--phieu', default='', help='phiếu đề Sếp đã duyệt (research/phieu-de-<ngày>.md); kèm --de')
     ap.add_argument('--de', default='', help='số đề trong phiếu (vd 3): ước tư liệu thật < 75%% thì ghi sàn đề nghị Sếp đã duyệt '
                                          'vào status.yaml floor_override; phiếu thiếu sàn thì không mở tập (Sếp duyệt 2026-12-08)')
     a = ap.parse_args()
     if bool(a.phieu) != bool(a.de):
         sys.exit('--phieu và --de đi cùng nhau')
+    if not a.allow_behind:
+        behind_err = check_origin_main_uptodate(rz.ROOT)
+        if behind_err:
+            sys.exit(behind_err)
+    if not a.skip_preflight:
+        import doctor  # noqa: PLC0415
+        pf = doctor.preflight()
+        print(doctor.format_preflight(pf))
+        if not pf['ok']:
+            sys.exit('Pre-flight chưa đạt (có mục ĐỎ): xử lý trước khi mở tập hoặc truyền --skip-preflight khi chạy test offline.')
     fov = None
     if a.phieu:
         import phieu_de  # noqa: PLC0415

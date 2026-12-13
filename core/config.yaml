@@ -267,7 +267,7 @@ roles_v5:        # phân vai model v5 (Sếp chốt 2026-12-07; research/model-r
     opus: {high: [], medium: [loc_de, dong_goi_gd1, brief, viet_kich_ban, sua_kich_ban, bang_phu, ke_hoach_chuong, minh_hoa, sua_noi_dung, thumbnail_metadata, chot]}
     sonnet: medium
     gpt_review: medium                 # như gpt_review.py (model_reasoning_effort=medium)
-    gemini: theo tên model             # Neon High chỉ chấm; Neon Medium điều phối tập trên Antigravity + chạy máy + sửa lỗi cơ học plan_lint còn sót sau --auto-fix + chấm dữ kiện/lời hứa/gói + tóm script.vi.md + quét sóng + sau đăng; Neon Low tìm tư liệu + chạy máy thumbnail; Carbon Medium nghiên cứu + chấm thumbnail
+    gemini: theo tên model             # Neon High chỉ chấm; Neon Medium điều phối tập trên Antigravity + chạy máy + sửa lỗi cơ học plan_lint còn sót sau --auto-fix + chấm dữ kiện/lời hứa/gói + tóm script.vi.md + quét sóng + sau đăng; Neon Low ("Neon Light") tìm tư liệu + chạy máy thumbnail + dịch ban-dich-vi.md (v5.4, E011+); Carbon Medium nghiên cứu + chấm thumbnail
   image_gen:             # vai tạo ảnh AI: Opus viết ý đồ/prompt → người chạy máy gọi 9router (gen_images.py) → GPT soi
     model: cx/gpt-image-2.6-sunburst
     scope: [minh_hoa, sa_ban, thumbnail] # thumbnail: layer nền / không khí / chủ thể khi không có ảnh thật (title-thumbnail-rules v5.7 mục 3.6, Sếp duyệt 2026-12-08); thứ tự asset: ảnh thật cắt nền → mô hình 3D NASA → 9router (nền luôn 9router; chủ thể kể cả vật có tên nếu không có ảnh thật/3D NASA, kèm ref + soi "đúng chi tiết" ĐẠT; 2026-12-07); không tính vào sàn tư liệu thật
@@ -304,6 +304,7 @@ roles_v5:        # phân vai model v5 (Sếp chốt 2026-12-07; research/model-r
     vs-reference: gemini_high
     analyst: gemini_med
     script-vi: gemini_med              # tóm script.vi.md theo khung cố định (core/templates/briefs/script-vi.md), không chặn
+    ban-dich: gemini_low               # v5.4 (Sếp chốt 2026-12-13, từ E011+): dịch goi-dang/ban-dich-vi.md (lưu Drive cho Sếp đọc, không vào video) bằng Gemini 4 Neon Low ("Neon Light")
     playbook-check: gemini_med         # đối chiếu sổ tay đạo diễn với luật kênh (một lần, cập nhật mỗi 5 tập)
   # phiên gói pack.py (bảng 4.3; phân vai cố định v5.3, Sếp duyệt 2026-12-11, áp từ E010+):
   # - 11 vai sáng tạo cốt lõi GIỮ CỐ ĐỊNH Opus 5.5 Medium (không còn Opus high):
@@ -360,6 +361,33 @@ v53:           # luật phân vai & tốc độ cố định v5.3 (Sếp duyệt
   asset_retry_max: 2                  # cứng trần tối đa 2 lượt/ảnh AI; quá 2 lượt không đạt tự động chuyển/đánh dấu fallback sang ảnh thật NASA hoặc đồ họa tối giản
   sheet_retry_max: 2                  # cứng trần tối đa 2 lượt sửa ảnh ghép; chỉ LỖI NẶNG chặn, cảnh báo nhẹ không chặn, còn lại chuyển vòng chấm chương Neon High
   vidiq_auto_skip_on_empty: true      # hết credit/quota vidIQ tự động gắn thumb_hold_vidiq=true + lý do vào status.yaml, cho phép giao kho (chấm bù trước khi đăng), không dựng can_sep
+
+v54:           # gói tối ưu v5.4 — Bản Thuần Opus (Sếp chốt 2026-12-13, áp từ E011+):
+               # giữ 100% tay Opus 5.5 Medium cho toàn bộ 11 vai sáng tạo cốt lõi; TUYỆT ĐỐI không tự đổi model dự phòng khi chạm weekly limit Claude;
+               # duy nhất 1 đổi vai: dịch goi-dang/ban-dich-vi.md chuyển sang Gemini 4 Neon Low ("Neon Light").
+  from: 11
+  no_auto_fallback_on_weekly_limit: true
+  ban_dich_model: gemini-4-neon-low   # Sếp gọi "Neon Light" — khớp models.gemini_low; chỉ lưu Drive cho Sếp đọc, không vào video
+  pack_batch:                         # V1: chốt chặn gom 2 chương/phiên Opus
+    max_chapters: 2
+    max_tokens: 60000
+    max_scenes: 35                    # ke-hoach-chuong: tổng số cảnh xử lý tối đa khi gom 2 chương
+    max_error_scenes: 12              # sua-noi-dung: tổng số cảnh lỗi tối đa khi gom 2 chương
+    min_error_scenes_single: 4        # cấm mở phiên Opus lẻ cho <= 3 cảnh lỗi (gom lô >= 2 chương)
+  claude_runner:
+    max_turns: 35                     # bỏ mức 25 từng cắt ngang 6 phiên Opus ở E010
+    strict_mcp_empty: true            # --strict-mcp-config --mcp-config '{"mcpServers":{}}'
+  quota:                              # V2: cảnh báo sớm hạn mức tuần Claude toàn máy (API-eq USD / 7 ngày)
+    window_days: 7
+    warn_usd: 1000.0                  # VÀNG >= $1.000
+    red_usd: 1400.0                   # ĐỎ >= $1.400
+  preflight:                          # V7: ngưỡng pre-flight trước khi mở tập
+    tts_min_credits: 250              # ĐỎ nếu < 250 credits
+    vidiq_min_credits: 10             # gợi ý đặt thumb_hold_vidiq nếu < 10
+  sfx_vol_range: [0.0001, 1.0]        # V4 (#119): hệ số tuyến tính (0, 1.0], khuyến nghị 0.03-0.45
+  sfx_peak_margin_db: 15.0            # V4: đỉnh ngắn 0,2 s sau trộn quanh SFX không vượt RMS lời đọc quá mức này
+  era_year_max_diff: 2                # V5 (#120): năm nguồn lệch > 2 năm so với năm trên infocard (time) / caption
+  metrics_cluster_gap_min: 30         # V10: ngắt cụm sự kiện khi khoảng nghỉ > 30 phút để tính time_min thật
 
 v59:           # đồ họa & thẻ v5.9 (Sếp duyệt 2026-12-09 "Đưa vào luật để từ giờ trở đi theo phong cách này"; research/visual-v59-proto/proposal-qc.md;
   from: 8      # card-rules mục 8). Cờ rz.cards59 / episode.json cards59. Áp từ E008; E001-E007 giữ nguyên hành vi và băm cảnh.

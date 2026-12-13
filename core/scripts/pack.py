@@ -32,9 +32,14 @@ import rz
 
 R = rz.CFG.get('roles_v5') or {}
 V53 = rz.CFG.get('v53') or {}
-MAX = int(R.get('pack_max_tokens', 60000))
-MAX_CH = int(V53.get('max_chapters_per_session', 2))
-MAX_TURNS = int(V53.get('max_turns_per_session', 35))
+V54 = rz.CFG.get('v54') or {}
+PB = V54.get('pack_batch') or {}
+MAX = int(PB.get('max_tokens', R.get('pack_max_tokens', 60000)))
+MAX_CH = int(PB.get('max_chapters', V53.get('max_chapters_per_session', 2)))
+MAX_TURNS = int((V54.get('claude_runner') or {}).get('max_turns', V53.get('max_turns_per_session', 35)))
+BATCH_MAX_SCENES = int(PB.get('max_scenes', 35))
+BATCH_MAX_ERR_SCENES = int(PB.get('max_error_scenes', 12))
+MIN_ERR_SINGLE = int(PB.get('min_error_scenes_single', 4))
 CPT = 2.8
 FORBID = [re.compile(p) for p in (r'(^|/)edl\.json$', r'(^|/)qa/gates\.jsonl$', r'(^|/)log\.md$', r'(^|/)qa/qc-[^/]+\.md$',
                                   r'(^|/)qa/vs-reference[^/]*\.md$', r'(^|/)qa/sheet_review\.md$', r'(^|/)qa/gemini_runs\.jsonl$',
@@ -257,6 +262,82 @@ def _join_cand_pages(ep, chs: list[str]) -> list[tuple[Path, int]]:
     return out
 
 
+def count_scenes_for_chapters(ep: Path, chs: list[str]) -> int:
+    """Đếm số cảnh xử lý cho các chương (V1 v5.4): lấy max(số cảnh edl.json, số mốc candidates.mocs/index.json) mỗi chương."""
+    edl = rz.load_json(ep / 'edl.json', {}) or {}
+    scenes = edl.get('scenes') or []
+    total = 0
+    for c in chs:
+        n_edl = sum(1 for s in scenes if str(s.get('ch') or '').strip() == c or str(s.get('at', '')).startswith(c))
+        n_moc = 0
+        try:
+            import candidates  # noqa: PLC0415
+            if (ep / 'script.de.md').exists() and (ep / 'voice').is_dir():
+                n_moc = len(candidates.mocs(ep, c))
+        except Exception:  # noqa: BLE001
+            n_moc = 0
+        if not n_moc:
+            idx = rz.load_json(ep / 'qa' / 'candidates' / c / 'index.json', {}) or {}
+            n_moc = len(idx.get('pages') or [])
+        total += max(n_edl, n_moc)
+    return total
+
+
+def count_error_scenes_for_chapters(ep: Path, chs: list[str]) -> int:
+    """Đếm số cảnh lỗi riêng biệt trong các chương (V1 v5.4: từ sheet_rows + dòng lỗi qc-chapter)."""
+    ids: set[str] = set()
+    edl = rz.load_json(ep / 'edl.json', {}) or {}
+    by_ch = {c: {s['id'] for s in edl.get('scenes', [])
+                 if str(s.get('ch') or '').strip() == c or str(s.get('at', '')).startswith(c)} for c in chs}
+    try:
+        import gpt_review  # noqa: PLC0415
+        for c in chs:
+            if by_ch[c]:
+                ids |= set(gpt_review.open_sheet_rows(ep, by_ch[c]).keys())
+    except Exception:  # noqa: BLE001
+        pass
+    for c in chs:
+        txt = error_lines(last(ep, f'qa/qc-chapter_{c}_v*.md'), c)
+        for m in re.finditer(r'\b([sp]\d{2,4})\b', txt):
+            ids.add(m.group(1))
+    return len(ids)
+
+
+def check_batch_guardrails(ep: Path, session: str, chs: list[str], raw_tokens: int) -> tuple[bool, str]:
+    """Chốt chặn V1 (v5.4) bảo vệ chất lượng Opus khi gom 2 chương/phiên:
+    Chỉ gom 2 chương khi ĐỒNG THỜI thỏa:
+    - tổng gói đầu vào <= 60.000 token (pack_batch.max_tokens)
+    - ke-hoach-chuong: tổng số cảnh xử lý <= 35 cảnh (pack_batch.max_scenes)
+    - sua-noi-dung: tổng số cảnh lỗi <= 12 cảnh lỗi (pack_batch.max_error_scenes)
+    Vượt bất kỳ ngưỡng nào -> trả (True, lý do) để pack.py tự động tách về 1 chương/phiên."""
+    if len(chs) <= 1 or session not in ('ke-hoach-chuong', 'sua-noi-dung'):
+        return False, ''
+    reasons = []
+    if raw_tokens > MAX:
+        reasons.append(f'tổng gói ~{raw_tokens:,} token > {MAX:,}')
+    if session == 'ke-hoach-chuong':
+        n_sc = count_scenes_for_chapters(ep, chs)
+        if n_sc > BATCH_MAX_SCENES:
+            reasons.append(f'tổng {n_sc} cảnh > {BATCH_MAX_SCENES}')
+    elif session == 'sua-noi-dung':
+        n_err = count_error_scenes_for_chapters(ep, chs)
+        if n_err > BATCH_MAX_ERR_SCENES:
+            reasons.append(f'tổng {n_err} cảnh lỗi > {BATCH_MAX_ERR_SCENES}')
+    return (True, '; '.join(reasons)) if reasons else (False, '')
+
+
+def check_small_error_batch(ep: Path, session: str, chs: list[str], allow_small: bool = False) -> str:
+    """V1 (v5.4): cấm mở phiên Opus lẻ (1 chương) cho sua-noi-dung khi chỉ có 1..3 cảnh lỗi nếu còn chương khác lỗi hoặc chưa --allow-small."""
+    if session != 'sua-noi-dung' or len(chs) != 1 or allow_small:
+        return ''
+    n_err = count_error_scenes_for_chapters(ep, chs)
+    if 0 < n_err < MIN_ERR_SINGLE:
+        return (f'CHẶN V1 (v5.4): {chs[0]} chỉ có {n_err} cảnh lỗi (≤ {MIN_ERR_SINGLE - 1}); '
+                f'cấm mở phiên Opus lẻ cho ≤ {MIN_ERR_SINGLE - 1} cảnh lỗi — hãy gom lô 2 chương (--chapter {chs[0]},chXX) '
+                'để tiết kiệm thuế cache_creation (hoặc truyền --allow-small nếu là chương lỗi cuối cùng của tập).')
+    return ''
+
+
 # ---------- phiên (bảng 4.3) ----------
 # (nhãn, hàm → chữ | ('img', [(đường dẫn, token)]), ưu tiên 1 = giữ nhất)
 def S(ep, a):
@@ -421,6 +502,7 @@ def main():
     ap.add_argument('--add', action='append', default=[], help='file chữ thêm vào gói (đường dẫn repo, hoặc @đường dẫn trong tập)')
     ap.add_argument('--list', action='store_true')
     ap.add_argument('--no-log', action='store_true', help='không ghi dòng log.md (chạy khô)')
+    ap.add_argument('--allow-small', action='store_true', help='cho phép mở phiên sua-noi-dung lẻ 1 chương có ≤ 3 cảnh lỗi (chỉ khi là chương lỗi cuối)')
     a = ap.parse_args()
     ep = rz.episode_dir(a.episode) if a.episode else None
     if ep:
@@ -434,7 +516,33 @@ def main():
         sys.exit('cần --session (xem --list)')
     if a.session != 'loc-de' and not ep:
         sys.exit(f'phiên {a.session} cần mã tập')
+    chs = parse_chapters(a.chapter) if a.chapter else []
+    if ep:
+        small_err = check_small_error_batch(ep, a.session, chs, allow_small=a.allow_small)
+        if small_err:
+            sys.exit(small_err)
     parts = build(ep or rz.ROOT, a)
+    raw_tokens = sum(p['tokens'] for p in parts)
+    if ep and len(chs) == 2:
+        split, why = check_batch_guardrails(ep, a.session, chs, raw_tokens)
+        if split:
+            print(f'TỰ ĐỘNG TÁCH 2 → 1 chương/phiên (V1 v5.4): {why}')
+            all_res = []
+            for c in chs:
+                sub_a = argparse.Namespace(**{**vars(a), 'chapter': c})
+                sub_parts = build(ep, sub_a)
+                sub_dropped = fit(sub_parts, MAX)
+                sub_groups = split_images(sub_parts, MAX) if sum(p['tokens'] for p in sub_parts) > MAX else [sub_parts]
+                sub_res = [write(ep, sub_a, g, sub_dropped, k + 1, len(sub_groups)) for k, g in enumerate(sub_groups)]
+                all_res.extend(sub_res)
+            over = [str(o) for o, t in all_res if t > MAX]
+            for o, t in all_res:
+                print(f'{o} (~{t:,} token)')
+            if not a.no_log:
+                rz.log(ep, f'pack {a.session} {a.chapter} → tách 1 chương/phiên ({why}): {len(all_res)} gói, ~{sum(t for _, t in all_res):,} token')
+            if over:
+                sys.exit(f'quá trần {MAX:,} token sau khi bỏ/cắt: {", ".join(over)}')
+            return
     dropped = fit(parts, MAX)
     groups = split_images(parts, MAX) if sum(p['tokens'] for p in parts) > MAX else [parts]
     res = [write(ep, a, g, dropped, k + 1, len(groups)) for k, g in enumerate(groups)]

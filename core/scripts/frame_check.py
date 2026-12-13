@@ -78,6 +78,8 @@ def needs_check(s) -> str:
         return 'ảnh tĩnh có motion' if s.get('motion', 'in') != 'none' else ''
     if k == 'clip':
         return 'clip có push' if s.get('push') else ''
+    if s.get('callouts') or s.get('hero'):
+        return 'đồ họa v5.9'
     return ''
 
 
@@ -278,6 +280,172 @@ def text_issues(s: dict) -> list[str]:
     return out
 
 
+# ---------- V6 (v5.4): quét va chạm pixel thật đồ họa v5.9 ----------
+def _animated_subject_mask(s: dict, pub: Path, k: float, amin: int = 32) -> np.ndarray | None:
+    """Mặt nạ pixel thật (HxW bool, alpha > amin) của mọi lớp PNG chủ thể tại tiến độ k (0..1),
+    có tính chuyển động camera/parallax (Illus.tsx) và moveTo (sabaan)."""
+    placed = []
+    if s.get('kind') == 'illus':
+        il = s.get('illus') or {}
+        cam = _cam(il, k)
+        for ly in il.get('layers') or []:
+            if not all(isinstance(ly.get(f), (int, float)) for f in ('x', 'y', 'w')):
+                continue
+            p = pub / ly['src']
+            if not p.exists():
+                continue
+            wpx = float(ly['w']) * W
+            try:
+                with Image.open(p) as im:
+                    asp = im.height / max(1, im.width)
+            except OSError:
+                continue
+            hpx = wpx * asp
+            dx = (ly.get('depth') or 0) * (ly.get('pan') if ly.get('pan') is not None else 40) * (k - 0.5)
+            sc = 1.0 + (ly.get('depth') or 0) * 0.04 * k
+            left = float(ly['x']) * W - wpx / 2.0
+            top = (float(ly['y']) - float(ly.get('h') or ly['w']) / 2.0) * H
+            icx, icy = left + wpx / 2.0, top + hpx / 2.0
+            x0_raw = icx + (left - icx) * sc + dx
+            y0_raw = icy + (top - icy) * sc
+            x1_raw = icx + (left + wpx - icx) * sc + dx
+            y1_raw = icy + (top + hpx - icy) * sc
+            p0 = _project(x0_raw, y0_raw, cam)
+            p1 = _project(x1_raw, y1_raw, cam)
+            placed.append((p, p0[0], p0[1], p1[0] - p0[0], p1[1] - p0[1]))
+    elif s.get('kind') == 'sabaan':
+        for it in (s.get('sabaan') or {}).get('items') or []:
+            p = pub / it['src']
+            if not p.exists():
+                continue
+            x, y = float(it['x']), float(it['y'])
+            if it.get('moveTo'):
+                m = it['moveTo']
+                d = max(1e-6, float(s.get('end', 1.0)) - float(s.get('start', 0.0)))
+                m0 = (float(m['at']) - float(s.get('start', 0.0))) / d
+                m1 = (float(m['at']) + float(m['dur']) - float(s.get('start', 0.0))) / d
+                kk = _smooth((k - m0) / max(1e-6, m1 - m0))
+                x = x + (float(m['x']) - x) * kk
+                y = y + (float(m['y']) - y) * kk
+            wpx = float(it['w']) * W
+            try:
+                with Image.open(p) as im:
+                    hpx = wpx * im.height / max(1, im.width)
+            except OSError:
+                continue
+            placed.append((p, x * W - wpx / 2.0, y * H - hpx / 2.0, wpx, hpx))
+    elif s.get('kind') in ('still', 'ai') and s.get('src'):
+        # hỗ trợ ảnh tách nền PNG có alpha < 255
+        p = pub / s['src']
+        if p.exists() and p.suffix.lower() == '.png':
+            try:
+                with Image.open(p) as im:
+                    if im.mode in ('RGBA', 'LA', 'PA') or 'transparency' in im.info:
+                        a = np.asarray(im.convert('RGBA').getchannel('A'))
+                        if a.min() < 250:
+                            placed.append((p, 0.0, 0.0, float(W), float(H)))
+            except OSError:
+                pass
+    if not placed:
+        return None
+    canvas = Image.new('L', (W, H), 0)
+    for p, x0, y0, wp, hp in placed:
+        wi, hi = max(1, round(wp)), max(1, round(hp))
+        try:
+            with Image.open(p) as im:
+                a = im.convert('RGBA').getchannel('A')
+                m = a.resize((wi, hi), Image.BILINEAR).point(lambda v: 255 if v > amin else 0)
+            canvas.paste(m, (round(x0), round(y0)), m)
+        except OSError:
+            continue
+    arr = np.asarray(canvas) > 0
+    return arr if arr.any() else None
+
+
+def v59_collision_issues(s: dict, pub: Path, epi: dict | None = None) -> list[str]:
+    """V6 (v5.4): quét va chạm pixel thật giữa hộp chữ v5.9 (callout / hero / infocard — đồng bộ tọa độ V59.tsx & Callout.tsx
+    qua plan_lint) với mặt nạ alpha > 32 của chủ thể PNG (tại khung đầu/giữa/cuối có tính chuyển động camera/moveTo)
+    và vùng ChapterBar59 + đáy 40 px."""
+    import plan_lint  # noqa: PLC0415
+    V = rz.CFG.get('v59') or {}
+    amin = int(V.get('alpha_min', 32))
+    safe_y = H - int(V.get('bottom_safe_px', 40))       # 1040 px (V59.bottomSafe = 40)
+    bar_top = H - 40 - 30                               # 1010 px (V59.bar: bottom=40, height=30)
+    bar_box = (64.0, float(bar_top), float(W - 64), float(safe_y))
+
+    il = s.get('illus') or {}
+    calls = list(il.get('callouts') or []) + list(s.get('callouts') or [])
+    hero = s.get('hero') if isinstance(s.get('hero'), dict) else None
+    ic = s.get('infocard') if isinstance(s.get('infocard'), dict) else None
+    if not (calls or hero or ic):
+        return []
+
+    otons = (epi or {}).get('otons') or []
+    ch_bars = (epi or {}).get('chapter_bars') or {}
+    ch_id = str(s.get('ch') or '')
+    has_bar = bool(ch_bars.get(ch_id)) or (bool(epi and epi.get('cards59')) and ch_id not in ('', 'ch00'))
+
+    def in_oton(a0: float, a1: float) -> bool:
+        return any(a0 < float(o['start']) + float(o['dur']) and float(o['start']) < a1 for o in otons)
+
+    s0, s1 = float(s.get('start', 0.0)), float(s.get('end', 1.0))
+    boxes: list[tuple[str, tuple[float, float, float, float], float, float]] = []
+    for c in calls:
+        if all(isinstance(c.get(f), (int, float)) for f in ('ax', 'ay', 'ex', 'ey', 'lx')):
+            boxes.append((f'callout "{c.get("text", "")}"', plan_lint.callout_box(c),
+                          float(c.get('at', s0)), float(c.get('until', s1))))
+    if hero:
+        h_norm = {**hero, 'at': hero.get('at') if hero.get('at') in ('bl', 'tl') else (hero.get('pos') or 'bl')}
+        h_s = float(hero.get('start', s0))
+        h_e = h_s + float(hero.get('dur', 4.0))
+        boxes.append((f'hero "{hero.get("head", "")}"', plan_lint.hero_box(h_norm), h_s, h_e))
+    if ic:
+        ic_s = float(ic.get('start', s0))
+        ic_e = ic_s + float(ic.get('dur', 3.5))
+        boxes.append((f'infocard "{ic.get("text", "")}"', plan_lint.card2_box(ic.get('text', ''), top=in_oton(ic_s, ic_e)),
+                      ic_s, ic_e))
+
+    issues: list[str] = []
+    seen: set[str] = set()
+
+    def add(msg: str, key: str):
+        if key not in seen:
+            seen.add(key)
+            issues.append(msg)
+
+    # 1. Kiểm hộp chữ với vùng đáy 40 px và ChapterBar59
+    for lab, b, *_ in boxes:
+        if b[3] > safe_y + 0.5:
+            add(f'v5.9 {lab} xâm phạm vùng đáy 40 px (y={b[3]:.0f} > {safe_y})', f'safe:{lab}')
+        if has_bar and plan_lint._gap(b, bar_box) < 0:
+            add(f'v5.9 {lab} đè thanh chương ChapterBar59 (y={b[1]:.0f}..{b[3]:.0f} vs bar {bar_top}..{safe_y})', f'bar:{lab}')
+
+    # 2. Kiểm giao cắt pixel thật giữa hộp chữ và mặt nạ alpha > 32 của chủ thể PNG qua các khung (đầu/giữa/cuối)
+    frame_labels = ((0.0, 'đầu'), (0.5, 'giữa'), (1.0, 'cuối'))
+    for k, flab in frame_labels:
+        t_cur = s0 + (s1 - s0) * k
+        mask = _animated_subject_mask(s, pub, k, amin=amin)
+        if mask is None:
+            continue
+        if has_bar and int(mask[bar_top:, :].sum()) > 0:
+            low_y = int(max(i for i in range(bar_top, H) if mask[i].any()))
+            add(f'v5.9 chủ thể PNG đè vùng ChapterBar59 / đáy 40 px ở khung {flab} (xuống tới y={low_y} px > {bar_top} px)', 'subj:bar')
+        for lab, (x0, y0, x1, y1), t0, t1 in boxes:
+            if not (t0 - 0.05 <= t_cur <= t1 + 0.05):
+                continue
+            X0, Y0 = max(0, int(round(x0 - 4))), max(0, int(round(y0 - 4)))
+            X1, Y1 = min(W, int(round(x1 + 4))), min(H, int(round(y1 + 4)))
+            if X1 <= X0 or Y1 <= Y0:
+                continue
+            sub = mask[Y0:Y1, X0:X1]
+            hit = int(sub.sum())
+            area = max(1, (X1 - X0) * (Y1 - Y0))
+            if hit > 0.005 * area:
+                add(f'v5.9 {lab} đè pixel chủ thể PNG ở khung {flab} ({hit} px alpha>{amin}, {100 * hit / area:.1f}% hộp chữ)',
+                    f'pix:{lab}')
+    return issues
+
+
 # ---------- trích khung và chạy ----------
 def grab_frames(chunk: Path, nf: int) -> list[np.ndarray]:
     """Khung đầu/giữa/cuối của file cảnh đã render, thu về SWxSH RGB."""
@@ -317,10 +485,11 @@ def blank_issue(er: list[float], step: float = 0.5) -> str | None:
             'hoặc rút cảnh') if best * step > lim else None
 
 
-def analyze_scene(s: dict, frames: list[np.ndarray], pub: Path) -> dict:
+def analyze_scene(s: dict, frames: list[np.ndarray], pub: Path, epi: dict | None = None) -> dict:
     issues, met = pixel_issues(frames, s.get('kind', ''), s)
     gi, gm = geom_issues(s, pub)
-    return {'issues': issues + gi, 'metrics': {**met, **gm}}
+    v59_i = v59_collision_issues(s, pub, epi=epi)
+    return {'issues': issues + gi + v59_i, 'metrics': {**met, **gm}}
 
 
 def chapter_sig(chunks_ch) -> str:
@@ -393,7 +562,7 @@ def check_chapter(ep, ch, force=False, chunks=None, epi=None, log=True) -> dict:
             res = {'issues': rec['issues'], 'metrics': rec.get('metrics', {})}
             cached = True
         else:
-            res = analyze_scene(s, frames, pub)
+            res = analyze_scene(s, frames, pub, epi=epi)
             if s.get('kind') in ('sabaan', 'illus') and rz.ep_num(ep) >= int(K.get('blank_from', 6)):
                 bi = blank_issue(blank_runs(chunk, render.FPS))
                 if bi:

@@ -62,6 +62,8 @@ ROLES = {
     'analyst': (M['gemini_med'], None, ['@log.md', '@status.yaml', '@goi-dang/metadata.md'], None),
     # luồng v5 (roles_v5.gemini_roles): tóm script.vi.md theo khung cố định, không chặn; đối chiếu sổ tay đạo diễn với luật kênh
     'script-vi': (M['gemini_med'], None, ['@promise.md', '@script.de.md'], None),
+    # v5.4 (Sếp chốt 2026-12-13, từ E011+): dịch goi-dang/ban-dich-vi.md (chỉ lưu Drive cho Sếp đọc, không vào video) bằng Neon Low ("Neon Light")
+    'ban-dich': (M['gemini_low'], None, ['@goi-dang/ban-dich-vi.md'], None),
     'playbook-check': (M['gemini_med'], None, ['AGENTS.md#Luật cứng', 'docs/channel-dna.md', 'docs/card-rules.md', 'docs/visual-policy.md',
                                                'docs/craft-playbook.md#H. Sổ tay đạo diễn'], None),
 }
@@ -576,6 +578,14 @@ def main():
             rz.save_json(ep / 'qa' / 'script_vi.json', {'ts': rz.now(), 'de_sha': rz.file_sha(ep / 'script.de.md'), 'out': out.name})
             rz.log(ep, f'script-vi: {model} tóm script.vi.md theo khung cố định ({out.name})')
             print(f'script.vi.md ← {out.name}')
+    if a.role == 'ban-dich' and ep:  # v5.4: Gemini 4 Neon Low ("Neon Light") dịch goi-dang/ban-dich-vi.md
+        import ban_dich  # noqa: PLC0415
+        bad_bd = ban_dich.merge_translation(ep, reports[0])
+        if bad_bd:
+            print('CẢNH BÁO ban-dich chưa đầy đủ sau khi ghép:\n  ' + '\n  '.join(bad_bd))
+        else:
+            rz.log(ep, f'ban-dich: {model} (Neon Light, v5.4) dịch đủ goi-dang/ban-dich-vi.md ({out.name})')
+            print(f'goi-dang/ban-dich-vi.md ← {out.name} ({model}, ĐẠT)')
     if a.role == 'builder-p2':  # bản edl.json mới để điều phối kiểm lint rồi mới thay (không tự ghi đè)
         m = re.findall(r'```json\s*(\{.*?\})\s*```', reports[0], re.S)
         if m:

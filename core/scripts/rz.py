@@ -577,10 +577,13 @@ def seg_text(seg: dict) -> str:
 
 
 def load_lexicon() -> list[tuple[re.Pattern, str]]:
-    lx = load_yaml(CORE / 'lexicon.yaml', default={}).get('entries', {})
+    data = load_yaml(CORE / 'lexicon.yaml', default={}) or {}
+    lx = data.get('entries') or {}
     out = []
     for written, say in lx.items():
         out.append((re.compile(r'(?<![\w-])' + re.escape(str(written)) + r'(?![\w-])'), str(say)))
+    for pat, say in (data.get('regex_entries') or {}).items():
+        out.append((re.compile(str(pat)), str(say)))
     return out
 
 
@@ -835,6 +838,18 @@ def v53(ep: Path) -> bool:
     if isinstance(v, bool):
         return v
     frm = int((CFG.get('v53') or {}).get('from', 10))
+    n = ep_num(ep)
+    return (n >= 900 + frm) if n >= 900 else (n >= frm)
+
+
+def v54(ep: Path) -> bool:
+    """Gói tối ưu v5.4 — Bản Thuần Opus (Sếp chốt 2026-12-13, áp từ E011+): giữ 100% tay Opus 5.5 Medium cho 11 vai sáng tạo,
+    cấm tự đổi model dự phòng khi chạm weekly limit Claude, chuyển ban-dich-vi.md sang Gemini 4 Neon Low ("Neon Light").
+    Tập giả E9xx áp từ E911 (900 + from); có thể bật/tắt rõ bằng `v54: true|false` trong status.yaml."""
+    v = status(Path(ep)).get('v54')
+    if isinstance(v, bool):
+        return v
+    frm = int((CFG.get('v54') or {}).get('from', 11))
     n = ep_num(ep)
     return (n >= 900 + frm) if n >= 900 else (n >= frm)
 

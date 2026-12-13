@@ -9,9 +9,9 @@ description: Bước 6d của Raumzeugen - đưa tập đã được Opus chốt
 Căn cứ: `research/model-roles-v5.md` 4.2-4.5, mục 11; `docs/pipeline.md` mục 12; máy: `roles.py`, `runner.py`, `core/runner_perms.yaml`. Người chạy máy chỉ làm việc cơ học (danh sách 4.4), lệnh lấy từ `runner.py cmd <bước> --ep <mã>`; hỏng 2 lần cùng việc thì `--skip 1` (người kế), ghi `log.md`. Mọi việc đổi chữ kịch bản, nguồn, nghĩa cảnh, ngoại lệ về Opus. Phiên Opus nhận đúng một gói `pack.py <mã> --session <phiên>` (≤ 60k token), không tự mở `edl.json` cả tập, `gates.jsonl`, `log.md`, phiếu nguyên file.
 - Người chạy máy `giao_kho`: Neon Medium → 9router `cx/gpt-6.2-sol` Medium → Sonnet 5.5 Medium (`runner.py cmd giao_kho --ep <mã>`). Commit/push sổ kho: người có quyền ghi `.git` (9router `cx/gpt-6.2-sol` khi lui, hoặc MrBeast).
 
-0. **Bản dịch tiếng Việt** (Sếp chốt 2026-12-07, mọi tập), làm sau `signoff`:
+0. **Bản dịch tiếng Việt** (Sếp chốt 2026-12-07, mọi tập; **v5.4 Sếp chốt 2026-12-13 từ E011+**: chuyển sang **Gemini 4 Neon Low / "Neon Light"**), làm sau `signoff`:
    - `ban_dich.py <mã>`: máy lập `goi-dang/ban-dich-vi.md` đủ chữ tiếng Đức của tập, dòng `VI:` để trống.
-   - **Opus** (Medium) điền mọi dòng `VI:`, dịch tự nhiên, đúng thuật ngữ vũ trụ; không sửa dòng `DE:` hay file gốc. Đây là việc nội dung, người chạy máy không dịch.
+   - **Gemini 4 Neon Low ("Neon Light", `gemini-4-neon-low`)** điền mọi dòng `VI:` bằng `ban_dich.py <mã> --translate` (hoặc `gemini_run.py --role ban-dich <mã>`), dịch tự nhiên, đúng thuật ngữ vũ trụ; máy tự ghép vào khung mà không bao giờ sửa dòng `DE:` hay file gốc. (Tài liệu này chỉ lưu Drive cho Sếp đọc, không đi vào video.)
    - `ban_dich.py <mã> --check` phải ĐẠT. Thiếu file là **chưa đủ kho**: `deliver.py` từ chối giao.
    - Trên kho: `<Tiêu đề chính> - ban dich tieng Viet.md`, cùng thư mục tập. Sửa tiêu đề/mô tả/lời sau khi đã giao: chạy lại `ban_dich.py` (giữ câu không đổi), dịch phần mới, `deliver.py dich <mã>`.
 0b. **Gói sau đăng** (luật v5.8, từ E008; sổ tay C.5): `goi-dang/sau-dang.md` (bình luận ghim Đức + Việt, gợi ý end screen, danh sách phát) do Opus viết ở `qc-tap` bước 1; thiếu hoặc trống mục là **chưa đủ kho**, `deliver.py` từ chối. Trên kho: `<mã>_sau-dang.md`.
