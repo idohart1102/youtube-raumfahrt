@@ -599,19 +599,36 @@ def thumb_v58(ep) -> bool:
     return ep is None or rz.ep_num(ep) >= int((rz.CFG.get('pack_v58') or {}).get('thumb_from', 7))
 
 
+def sabaan_3d_color(ep) -> bool:
+    """Chuẩn sa bàn 3D có màu vật liệu chuẩn (3D Technical Studio Model, Sếp chốt 2026-12-13): áp từ E011+."""
+    frm = int((rz.CFG.get('sabaan_assets') or {}).get('style_3d_color_from', 11))
+    return ep is None or rz.ep_num(ep) >= frm
+
+
 def asset_prompt(ep, v: dict, thumb: bool, R: str) -> str:
     """Câu dặn GPT 6.2 sol cho một ảnh AI (asset) hoặc thumbnail (thumb)."""
+    kind = v.get('kind')
+    sabaan_hint = ''
+    if not thumb and sabaan_3d_color(ep):
+        if kind == 'sabaan':
+            sabaan_hint = (' Chuẩn sa bàn 3D từ E011+ (3D Technical Studio Model): phải nhìn rõ 100% là mô hình 3D kỹ thuật '
+                           'chất liệu mờ-satin có màu vật liệu đúng thực tế + viền sáng xanh băng #8fd3ff; TUYỆT ĐỐI không giả '
+                           'ảnh chụp thật (không hạt phim giả, không lens flare, không nền ảnh chụp giả); với tàu/thiết bị có tên '
+                           'kiểm kỹ hình dáng, số bộ phận và màu vật liệu khớp ảnh tham chiếu.')
+        elif kind == 'sabaan_abstract':
+            sabaan_hint = (' Chuẩn sabaan_abstract (ngoại lệ đơn sắc từ E011+): chỉ cho khối trừu tượng không có màu thật '
+                           '(kiểu đất sét trắng/đơn sắc sa bàn), không giả ảnh chụp thật.')
     return ('Bạn là người duyệt ảnh độc lập (GPT 6.2 sol) cho phim tài liệu lịch sử vũ trụ dựng từ tư liệu thật. '
                   + (f'Ảnh đầu là THUMBNAIL của video {THUMB_RULE} ' + (THUMB_V58 if thumb_v58(ep) else '') + (THUMB_E008 if thumb_e008(ep) else '') if thumb else
                      'Ảnh ĐẦU TIÊN là ảnh AI cần duyệt; các ảnh sau là ảnh tham chiếu thật (ground truth). ')
-                  + f"Loại: {v.get('kind')}; năm của cảnh: {v.get('year', '?')}; mô tả: {str(v.get('prompt', ''))[:1200]}\n\n"
+                  + f"Loại: {kind}; năm của cảnh: {v.get('year', '?')}; mô tả: {str(v.get('prompt', ''))[:1200]}\n\n"
                   f'LUẬT:\n{R}\n\n' + (f'NHẮC LẠI (thắng mọi câu xung đột trong LUẬT):\n{THUMB_E008}\n\n' if thumb and thumb_e008(ep) else '') +
                   f'CÁCH LÀM: (1) liệt kê mọi vật nhìn thấy; (2) với từng vật hỏi: có đúng thời đại và đúng tham chiếu '
                   'không, có bịa chi tiết không; (3) có gương mặt nhận diện được của người thật, chữ rác, logo, watermark không; '
                   '(4) looks_photo = ảnh có dễ bị nhầm là ảnh chụp thật không. '
                   + ('' if thumb else ('Nhãn "KI-Illustration" do khung dựng gắn lúc render (chỉ tập E001): KHÔNG trừ điểm vì ảnh chưa có nhãn. ' if rz.ai_label_legacy(ep) else 'Từ E002 trên hình KHÔNG có nhãn báo AI (hiến pháp 4.8): không đòi nhãn, ảnh có chữ báo AI là lỗi. ')
                      + '(5) Nếu ảnh AI gần như chép lại một ảnh tham chiếu thật (cùng góc, cùng bố cục, cùng vật): LOẠI, ghi '
-                     '"dùng thẳng ảnh thật thay ảnh AI" (luật tư liệu trước). ')
+                     '"dùng thẳng ảnh thật thay ảnh AI" (luật tư liệu trước).' + sabaan_hint + ' ')
                   + 'LOẠI khi chắc chắn sai. note tiếng Việt, ngắn, kèm cách sửa prompt.')
 
 
@@ -652,8 +669,8 @@ def do_asset(a, ep, thumb=False):
             bad.append(k)
             continue
         note = r['note'].replace('|', '/').replace('\n', ' ')
-        if not thumb and v.get('kind') == 'illustration' and r['looks_photo']:
-            r['verdict'], note = 'LOẠI', note + ' | ảnh khai "illustration" nhưng trông như ảnh thật: đổi sang photoreal (để người đăng bật ô nhãn YouTube; E001 còn nhãn trên hình) hoặc làm lại kiểu minh họa'
+        if not thumb and v.get('kind') in ('illustration', 'sabaan', 'sabaan_abstract') and r['looks_photo']:
+            r['verdict'], note = 'LOẠI', note + f' | ảnh khai "{v.get("kind")}" nhưng trông như ảnh thật: tuyệt đối không giả ảnh chụp thật (đổi sang photoreal nếu cần ảnh thật, hoặc làm lại đúng kiểu mô hình 3D kỹ thuật/minh họa)'
         rows.append(f"| {k}.png@{h} | {r['verdict']} | {note} [{used_m}] |")
         if r['verdict'] != 'ĐẠT':
             bad.append(k)

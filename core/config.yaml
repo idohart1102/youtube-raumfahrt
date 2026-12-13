@@ -154,6 +154,12 @@ sabaan_assets:
     tintOpacity: 0.18
     blend: soft-light
     grain: 0.05             # hạt nhẹ đều để hòa asset khác nguồn (không viền phim, không rung, không xước)
+  # chuẩn chủ thể 3D sa bàn (Sếp chốt 2026-12-13, áp từ E011+; không dựng lại E001-E010; sổ tay B.3/B.4/B.5):
+  # mô hình 3D kỹ thuật có màu vật liệu chuẩn (3D Technical Studio Model, matte-satin, studio 2 nguồn + rim-light #8fd3ff),
+  # tuyệt đối không giả ảnh chụp; chỉ giữ đất sét trắng/đơn sắc (sabaan_abstract) cho khối trừu tượng không có màu thật.
+  style_3d_color_from: 11
+  style_default: 3d_technical_studio_model
+  rim_light_color: '#8fd3ff'
 
 # thumbnail 2 phương án (luật tiêu đề/thumbnail v5.0; v5.4 Sếp chốt 2026-12-06): thumb-offer đủ 2 phương án đạt cổng, có điểm
 # vidIQ trong tên là giao kho cả 2, Sếp chọn khi đăng; thumb-choice không bắt buộc (status.py, deliver.py, prune.py mục 7).

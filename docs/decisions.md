@@ -457,6 +457,14 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   - **V10**: `status.py metrics` tính `time_min` theo tổng cụm sự kiện liền kề (ngắt khoảng nghỉ > 30 phút), giữ nguyên `wall_clock_phut` tổng.
 - Ghi: `core/config.yaml`, `core/lexicon.yaml`, `core/runner_perms.yaml`, `core/templates/briefs/ban-dich.md`, `core/scripts/{rz,roles,pack,runner,doctor,new_episode,timeline,plan_lint,mix_audio,frame_check,coverage,prep_assets,status,ban_dich,gemini_run}.py`, `core/tests/{run_all,test_v54}.py`, `AGENTS.md`, `docs/{pipeline,decisions,error-log}.md`, skill `{san-xuat-tap,dung-tap,giao-kho}`.
 
+### 2026-12-13: chuẩn sa bàn 3D có màu vật liệu chuẩn (`3D Technical Studio Model`) (Sếp chốt, áp từ E011+)
+- Sau khi xem ảnh mẫu so sánh, Sếp chốt đổi chuẩn mặc định cho chủ thể sa bàn/minh họa 3D từ **"đất sét trắng (clay white)"** sang **"Mô hình 3D Kỹ thuật Có màu Vật liệu Chuẩn (`3D Technical Studio Model`)"**, áp từ **E011+** (không dựng lại tập cũ E001–E010).
+- **Phong cách chuẩn mới cho tàu/thiết bị/vật thể thật**: mô hình 3D kỹ thuật chất liệu mờ-satin (`matte-satin`), giữ đúng màu vật liệu thực tế (ví dụ: vỏ sứ trắng, lớp bọc vàng chống nhiệt MLI ánh kim mờ, cánh pin mặt trời xanh cobalt có lưới cell, động cơ kim loại tối màu), ánh sáng studio mềm 2 nguồn + viền sáng xanh băng `#8fd3ff` (cool rim-light) giúp hòa khối trên nền tối `#05080f`.
+- **Ràng buộc bất biến**: nhìn rõ 100% là **mô hình 3D kỹ thuật/sa bàn**, TUYỆT ĐỐI không giả ảnh/phim chụp thật (không hạt phim giả, không lens flare, không nền ảnh chụp giả); `gpt_review.py asset` tự động LOẠI khi `looks_photo: true` cho cả `illustration`, `sabaan`, `sabaan_abstract`.
+- **Ngoại lệ giữ đơn sắc**: chỉ dùng kiểu đất sét trắng/đơn sắc (`kind: sabaan_abstract` trong `gen_images.py` / `images.yaml`) cho các **khối trừu tượng không có màu thật** (như hộp lọc vuông/lỗ tròn, khối so sánh lực/áp suất).
+- **Thứ tự nguồn & quy trình soi giữ nguyên**: ảnh thật cắt nền → mô hình 3D NASA → 9router (`cx/gpt-image-2.6-sunburst`). Khi tạo tàu/thiết bị có tên qua 9router, bắt buộc kèm ảnh/bản vẽ tham chiếu (`refs`) **+ ghi rõ bảng màu vật liệu thật trong prompt** (trường `materials` hoặc trong `prompt`) để GPT soi "đúng chi tiết" đạt nhanh.
+- Ghi: `docs/{craft-playbook,decisions,review-brief,visual-policy}.md`, `AGENTS.md`, `core/config.yaml`, `core/scripts/{gen_images,gpt_review}.py`, `core/templates/episode/images.yaml`, `core/remotion/src/components/Sabaan.tsx`, `core/tests/test_sabaan_style.py`, skill `{dung-tap,tu-lieu}`.
+
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library (bộ đầu đã tải bằng tài khoản Sếp 2026-12-05; mở rộng vẫn cần tài khoản này).
 - Banner làm lại (logo đã chốt 2026-12-06, avatar mới chờ Sếp thay trên YouTube Studio); tên các kênh 2-3 và bộ áo của chúng.

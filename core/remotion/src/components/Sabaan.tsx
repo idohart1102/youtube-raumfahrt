@@ -1,4 +1,4 @@
-// Sa bàn giải thích (craft-playbook.md B.3): lưới xanh băng mờ trên nền tối, vật thể đất sét trắng,
+// Sa bàn giải thích (craft-playbook.md B.3): lưới xanh băng mờ trên nền tối, mô hình 3D kỹ thuật có màu vật liệu chuẩn (từ E011+; chỉ giữ đất sét trắng cho khối trừu tượng),
 // khung nét đứt chỉ hình dạng, dấu X đỏ cho chỗ "không được". Mốc 'at' là giây tuyệt đối trong tập.
 import React from 'react';
 import {AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';

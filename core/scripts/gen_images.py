@@ -7,8 +7,13 @@ Luật (hiến pháp Điều 3 mục 3, sổ tay B.1; Sếp chốt 2026-12-04):
 - kind:
   photoreal    trông như ảnh thật, đúng thời đại → E001: khung dựng gắn nhãn "KI-Illustration"; từ E002 không nhãn trên hình,
                người đăng bật ô nhãn nội dung tổng hợp của YouTube (hiến pháp 4.8 Điều 3 mục 9)
-  illustration minh họa, không giả ảnh chụp → không nhãn
-  sabaan       vật thể đất sét trắng, nền trong suốt cho sa bàn (B.3)
+  illustration    minh họa, không giả ảnh chụp → không nhãn
+  sabaan          mô hình 3D kỹ thuật có màu vật liệu chuẩn (3D Technical Studio Model, matte-satin,
+                  ánh sáng studio 2 nguồn + cool rim-light #8fd3ff, nền trong suốt, không giả ảnh chụp;
+                  Sếp chốt 2026-12-13, áp từ E011+, sổ tay B.3/B.5). Với tàu/thiết bị có tên: bắt buộc refs
+                  + ghi rõ bảng màu vật liệu thật (trường tùy chọn `materials` hoặc trong `prompt`).
+  sabaan_abstract ngoại lệ đơn sắc đất sét trắng, nền trong suốt — CHỈ dùng cho khối trừu tượng không có màu thật
+                  (như hộp lọc vuông/lỗ tròn, khối so sánh lực/áp suất).
 - Không bịa chi tiết không có trong refs/facts; không gương mặt nhận diện được của người thật; không khoảnh khắc có người chết.
 - Không ghi đè ảnh đã có (trừ --redo). Ghi media/img/<id>.png và media/img/manifest.jsonl. Không in key.
 Lỗi 9router: giữ lỗi upstream, dừng; không tự chuyển sang tuyến khác (runbook 9router-images).
@@ -35,18 +40,34 @@ import rz
 BASE = os.environ.get('NINEROUTER_BASE_URL', 'http://localhost:20128/v1')
 MODEL = rz.CFG['models']['image']  # tập v5 đọc roles.image_model(ep) trong main()
 
+TRANSPARENT_KINDS = {'sabaan', 'sabaan_abstract'}
+
 STYLE = {
     'photoreal': ('Photorealistic archival-style photograph, historically accurate for the year {year}: equipment, materials, '
                   'clothing, film grain and color rendition typical of {year} photography. Match the reference images exactly '
                   'in shapes, proportions, markings and layout; invent nothing that is not visible in the references or stated '
                   'in the facts. No text, no logos except those visible in the references, no watermark. '
                   'Never show a recognizable face of a real person; people only from behind, in silhouette or out of focus.'),
-    'illustration': ('Clean documentary illustration, clearly an illustration and not a photograph, muted palette on dark '
-                     'navy background (#05080f), ice-blue accents (#8fd3ff). Technically accurate to the references and facts. '
+    'illustration': ('Clean documentary illustration, clearly an illustration / 3D technical diorama scene and strictly NOT a '
+                     'photograph (no film grain, no lens flare, no fake photographic backdrop), muted palette on dark navy '
+                     'background (#05080f), ice-blue accents (#8fd3ff). Technically accurate to the references and facts. '
                      'No text, no logos, no watermark, no recognizable faces.'),
-    'sabaan': ('A single object sculpted from smooth matte white clay, like a museum model, soft studio light, isolated on a '
-               'fully transparent background, nothing else in frame, the whole object inside the frame with margin. '
-               'Shape and proportions exactly as in the reference images. No text, no labels.'),
+    'sabaan': ('3D Technical Studio Model of a single real aerospace/engineering object, clean matte-satin surface finish '
+               'with historically accurate real-world material colors (e.g. matte white ceramic/thermal coating, muted satin '
+               'gold MLI thermal insulation foil, cobalt-blue solar arrays with fine cell grid, dark metallic/graphite '
+               'thrusters and structural hardware). Soft two-point studio lighting plus a subtle cool ice-blue rim-light '
+               '(#8fd3ff) along the silhouette edges so the model integrates cleanly onto a dark navy diorama (#05080f). '
+               'Clearly 100% a 3D technical studio model / diorama piece — strictly NOT a photograph or real footage: '
+               'no film grain, no lens flare, no photorealistic space backdrop, no motion blur. '
+               'Isolated on a fully transparent background, nothing else in frame, the whole object completely inside the '
+               'frame with clean margin. Shape, proportions, component count, markings and real material colors strictly '
+               'faithful to the attached reference images and facts. No text, no labels, no watermark.'),
+    'sabaan_abstract': ('A single abstract conceptual object (no real-world material color, e.g. geometric block, filter box, '
+                        'force/pressure diagram block) sculpted from smooth matte white clay in a minimalist monochrome '
+                        '3D technical studio model style. Soft two-point studio light with subtle cool ice-blue rim-light '
+                        '(#8fd3ff), strictly NOT a photograph (no film grain, no lens flare, no fake photographic backdrop). '
+                        'Isolated on a fully transparent background, nothing else in frame, the whole object completely '
+                        'inside the frame with clean margin. No text, no labels, no watermark.'),
 }
 
 
@@ -73,6 +94,29 @@ def facts_lines(ep, ids):
     return '\n'.join(out)
 
 
+def build_prompt(ep: Path, job: dict) -> str:
+    """Dựng prompt hoàn chỉnh theo STYLE[kind], trường materials (bảng màu vật liệu thật), facts.md và refs."""
+    kind = job.get('kind', 'photoreal')
+    year = job.get('year', '')
+    prompt = STYLE[kind].format(year=year) + '\n\nScene: ' + job['prompt'].strip()
+    mats = job.get('materials')
+    if mats:
+        mat_txt = ', '.join(str(x).strip() for x in mats if str(x).strip()) if isinstance(mats, list) else str(mats).strip()
+        if mat_txt:
+            prompt += '\n\nTrue-to-life material color palette (reproduce accurately in clean matte-satin 3D studio finish): ' + mat_txt
+    fl = facts_lines(ep, job.get('facts'))
+    if fl:
+        prompt += '\n\nVerified facts to respect (from the research file):\n' + fl
+    refs = job.get('refs') or []
+    if refs:
+        if kind == 'sabaan':
+            prompt += (f'\n\nUse the {len(refs)} attached reference image(s) as the ground truth for exact geometry, '
+                       'proportions, component layout, markings, and real-world material colors.')
+        else:
+            prompt += f'\n\nUse the {len(refs)} attached reference image(s) as the ground truth for what the objects look like.'
+    return prompt
+
+
 def gen(ep, iid, job, k, runner=''):
     out_dir = ep / 'media' / 'img'
     target = out_dir / f'{iid}.png'
@@ -84,14 +128,10 @@ def gen(ep, iid, job, k, runner=''):
     if kind == 'photoreal' and not refs:
         return {'id': iid, 'outcome': 'error', 'error': 'photoreal phải có refs (Sếp chốt 2026-12-04)'}
     year = job.get('year', '')
-    prompt = STYLE[kind].format(year=year) + '\n\nScene: ' + job['prompt'].strip()
-    fl = facts_lines(ep, job.get('facts'))
-    if fl:
-        prompt += '\n\nVerified facts to respect (from the research file):\n' + fl
-    if refs:
-        prompt += f'\n\nUse the {len(refs)} attached reference image(s) as the ground truth for what the objects look like.'
-    body = {'model': MODEL, 'prompt': prompt, 'size': job.get('size', '1024x1024' if kind == 'sabaan' else '1536x1024')}
-    body.update({'background': 'transparent', 'output_format': 'png'} if kind == 'sabaan' else {'background': 'opaque'})
+    prompt = build_prompt(ep, job)
+    is_tr = kind in TRANSPARENT_KINDS
+    body = {'model': MODEL, 'prompt': prompt, 'size': job.get('size', '1024x1024' if is_tr else '1536x1024')}
+    body.update({'background': 'transparent', 'output_format': 'png'} if is_tr else {'background': 'opaque'})
     if refs:
         body['images'] = [base64.b64encode(p.read_bytes()).decode() for p in refs]
     req = urllib.request.Request(BASE + '/images/generations', data=json.dumps(body).encode(),
@@ -241,7 +281,7 @@ def auto_soften(ep, ok_items: list[dict], jobs: dict) -> list[str]:
         target = ep / 'media' / 'img' / f'{iid}.png'
         if not target.exists():
             continue
-        want_alpha = job.get('kind') == 'sabaan' or bool(job.get('transparent')) or job.get('background') == 'transparent'
+        want_alpha = job.get('kind') in TRANSPARENT_KINDS or bool(job.get('transparent')) or job.get('background') == 'transparent'
         chk = check_cutout.check_file(target, need_alpha=False)
         if not (want_alpha or chk['metrics'].get('alpha')):
             continue
