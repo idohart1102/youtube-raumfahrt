@@ -2,8 +2,7 @@
 //  - Callout: điểm neo (chấm + vòng mảnh) trên chi tiết, đường dẫn gập một lần (đoạn chéo 45° rồi đoạn ngang) kéo ra vùng trống,
 //    hộp nhãn nền tối mờ có vạch nhấn xanh băng ở cạnh đường dẫn chạm vào. Chữ Mono in hoa, không bo góc, không phát sáng, không mũi tên.
 //  - CornerBracket: khung 4 góc (chữ L) ôm chi tiết, thay vòng nét đứt; tâm ngắm "+" mảnh tùy chọn.
-// Mọi nét có viền tối bên dưới để đọc được trên vỏ tàu trắng và trên nền tối. Hộp nhãn và đoạn ngang KHÔNG được chạm vật (máy kiểm
-// bằng mặt nạ alpha của lớp PNG hoặc vùng cấm `keepout` khai cho ảnh nền: research/visual-v59-proto/src/check_overlap.py).
+// Thuần HTML/CSS div (0 thẻ SVG — khóa luật CẤM SVG 2026-12-13), giữ nguyên 100% thẩm mỹ và hình học v5.9 (viền tối bên dưới để đọc trên vỏ tàu trắng và nền tối).
 import React from 'react';
 import {Sequence, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, FONT, clamp, ease, toFrame} from '../theme';
@@ -21,9 +20,35 @@ export type CalloutSpec = {
   tone?: 'info' | 'danger';
 };
 
-const Under: React.FC<{d: string; w: number}> = ({d, w}) => (
-  <path d={d} stroke="rgba(5,8,15,0.6)" strokeWidth={w} fill="none" strokeLinecap="square" strokeLinejoin="miter" />
-);
+const UNDER_COL = 'rgba(5,8,15,0.6)';
+
+// Đoạn thẳng thuần HTML/CSS div từ (x1, y1) tới (x2, y2) với độ dày w, đầu vuông khớp mượt tại điểm gập 45°/90°.
+const Segment: React.FC<{x1: number; y1: number; x2: number; y2: number; w: number; color: string; opacity?: number}> = ({
+  x1, y1, x2, y2, w, color, opacity = 1,
+}) => {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const len = Math.hypot(dx, dy);
+  if (len <= 0.01 || opacity <= 0) return null;
+  const deg = (Math.atan2(dy, dx) * 180) / Math.PI;
+  const half = w / 2;
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: x1 - half,
+        top: y1 - half,
+        width: len + w,
+        height: w,
+        background: color,
+        opacity,
+        transformOrigin: `${half}px ${half}px`,
+        transform: `rotate(${deg}deg)`,
+        pointerEvents: 'none',
+      }}
+    />
+  );
+};
 
 // Dữ liệu episode.json (mốc at/until giây tuyệt đối) → khung trong cảnh (startFrame = khung đầu cảnh)
 export const CalloutAt: React.FC<{c: Callout59; startFrame: number}> = ({c, startFrame}) => {
@@ -70,26 +95,48 @@ export const Callout: React.FC<{c: CalloutSpec}> = ({c}) => {
   const kLine = ease(interpolate(f, [5, 17], [0, 1], clamp));
   const kBox = ease(interpolate(f, [14, 24], [0, 1], clamp));
   const right = c.lx >= c.ex;
-  const d = `M${c.ax},${c.ay} L${c.ex},${c.ey} L${c.lx},${c.ey}`;
   const boxH = c.sub ? K.font * 1.1 + K.sub * 1.3 + K.padY * 2 + 4 : K.font * 1.1 + K.padY * 2;
   if (kOut <= 0) return null;
+
+  // Vẽ dần đường dẫn gập 2 đoạn: (ax, ay) -> (ex, ey) -> (lx, ey)
+  const len1 = Math.hypot(c.ex - c.ax, c.ey - c.ay);
+  const len2 = Math.abs(c.lx - c.ex);
+  const total = Math.max(1, len1 + len2);
+  const drawn = kLine * total;
+  const t1 = len1 > 0 ? Math.min(1, drawn / len1) : 1;
+  const t2 = len2 > 0 ? Math.max(0, Math.min(1, (drawn - len1) / len2)) : 0;
+  const p1x = c.ax + (c.ex - c.ax) * t1;
+  const p1y = c.ay + (c.ey - c.ay) * t1;
+  const p2x = c.ex + (c.lx - c.ex) * t2;
+
+  const outerRingR = K.ring + 2;
+  const innerRingR = K.ring * (0.6 + 0.4 * kDot);
+  const outerDotR = K.dot + 2;
+
   return (
-    <div style={{position: 'absolute', inset: 0, opacity: kOut}}>
-      <svg viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0, width: '100%', height: '100%', overflow: 'visible'}}>
-        <g opacity={kLine}>
-          <Under d={d} w={K.under} />
-          <path d={d} pathLength={1} strokeDasharray="1" strokeDashoffset={1 - kLine} stroke={col} strokeWidth={K.stroke} fill="none"
-            strokeLinecap="square" strokeLinejoin="miter" />
-        </g>
-        {c.noAnchor ? null : (
-          <g opacity={kDot}>
-            <circle cx={c.ax} cy={c.ay} r={K.ring + 2} fill="none" stroke="rgba(5,8,15,0.55)" strokeWidth={5} />
-            <circle cx={c.ax} cy={c.ay} r={K.ring * (0.6 + 0.4 * kDot)} fill="none" stroke={col} strokeWidth={1.5} opacity={0.75} />
-            <circle cx={c.ax} cy={c.ay} r={K.dot + 2} fill="rgba(5,8,15,0.7)" />
-            <circle cx={c.ax} cy={c.ay} r={K.dot} fill={col} />
-          </g>
-        )}
-      </svg>
+    <div style={{position: 'absolute', inset: 0, opacity: kOut, pointerEvents: 'none'}}>
+      {kLine > 0 ? (
+        <div style={{position: 'absolute', inset: 0, opacity: kLine}}>
+          {/* viền tối dưới nét */}
+          <Segment x1={c.ax} y1={c.ay} x2={c.ex} y2={c.ey} w={K.under} color={UNDER_COL} />
+          <Segment x1={c.ex} y1={c.ey} x2={c.lx} y2={c.ey} w={K.under} color={UNDER_COL} />
+          {/* nét chính vẽ dần */}
+          <Segment x1={c.ax} y1={c.ay} x2={p1x} y2={p1y} w={K.stroke} color={col} />
+          {t2 > 0 ? <Segment x1={c.ex} y1={c.ey} x2={p2x} y2={c.ey} w={K.stroke} color={col} /> : null}
+        </div>
+      ) : null}
+      {c.noAnchor || kDot <= 0 ? null : (
+        <div style={{position: 'absolute', inset: 0, opacity: kDot}}>
+          <div style={{position: 'absolute', left: c.ax - outerRingR, top: c.ay - outerRingR, width: outerRingR * 2, height: outerRingR * 2,
+            borderRadius: '50%', border: '5px solid rgba(5,8,15,0.55)', boxSizing: 'border-box'}} />
+          <div style={{position: 'absolute', left: c.ax - innerRingR, top: c.ay - innerRingR, width: innerRingR * 2, height: innerRingR * 2,
+            borderRadius: '50%', border: `1.5px solid ${col}`, opacity: 0.75, boxSizing: 'border-box'}} />
+          <div style={{position: 'absolute', left: c.ax - outerDotR, top: c.ay - outerDotR, width: outerDotR * 2, height: outerDotR * 2,
+            borderRadius: '50%', background: 'rgba(5,8,15,0.7)'}} />
+          <div style={{position: 'absolute', left: c.ax - K.dot, top: c.ay - K.dot, width: K.dot * 2, height: K.dot * 2,
+            borderRadius: '50%', background: col}} />
+        </div>
+      )}
       <div
         style={{
           position: 'absolute',
@@ -125,6 +172,7 @@ export const CornerBracket: React.FC<{b: BracketSpec}> = ({b}) => {
   const K = V59.bracket;
   const col = b.tone === 'danger' ? C.red : C.ice;
   const k = ease(interpolate(f, [0, 11], [0, 1], clamp));
+  if (k <= 0) return null;
   const s = 1.12 - 0.12 * k; // khép từ ngoài vào
   const cx = b.x + b.w / 2;
   const cy = b.y + b.h / 2;
@@ -132,24 +180,29 @@ export const CornerBracket: React.FC<{b: BracketSpec}> = ({b}) => {
   const h = b.h * s;
   const x0 = cx - w / 2, y0 = cy - h / 2, x1 = cx + w / 2, y1 = cy + h / 2;
   const a = Math.max(K.armMin, Math.min(K.armMax, K.armK * Math.min(b.w, b.h)));
-  const d = [
-    `M${x0},${y0 + a} L${x0},${y0} L${x0 + a},${y0}`,
-    `M${x1 - a},${y0} L${x1},${y0} L${x1},${y0 + a}`,
-    `M${x1},${y1 - a} L${x1},${y1} L${x1 - a},${y1}`,
-    `M${x0 + a},${y1} L${x0},${y1} L${x0},${y1 - a}`,
-  ].join(' ');
+  const arms: [number, number, number, number][] = [
+    [x0, y0 + a, x0, y0], [x0, y0, x0 + a, y0],
+    [x1 - a, y0, x1, y0], [x1, y0, x1, y0 + a],
+    [x1, y1 - a, x1, y1], [x1, y1, x1 - a, y1],
+    [x0 + a, y1, x0, y1], [x0, y1, x0, y1 - a],
+  ];
   const t = 9;
-  const cross = `M${cx - t},${cy} L${cx + t},${cy} M${cx},${cy - t} L${cx},${cy + t}`;
   return (
-    <svg viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: k}}>
-      <Under d={d} w={K.under} />
-      <path d={d} stroke={col} strokeWidth={K.stroke} fill="none" strokeLinecap="square" strokeLinejoin="miter" />
+    <div style={{position: 'absolute', inset: 0, opacity: k, pointerEvents: 'none'}}>
+      {arms.map(([ax1, ay1, ax2, ay2], i) => (
+        <Segment key={`u${i}`} x1={ax1} y1={ay1} x2={ax2} y2={ay2} w={K.under} color={UNDER_COL} />
+      ))}
+      {arms.map(([ax1, ay1, ax2, ay2], i) => (
+        <Segment key={`f${i}`} x1={ax1} y1={ay1} x2={ax2} y2={ay2} w={K.stroke} color={col} />
+      ))}
       {b.cross ? (
         <>
-          <Under d={cross} w={5} />
-          <path d={cross} stroke={col} strokeWidth={1.5} fill="none" opacity={0.85} />
+          <Segment x1={cx - t} y1={cy} x2={cx + t} y2={cy} w={5} color={UNDER_COL} />
+          <Segment x1={cx} y1={cy - t} x2={cx} y2={cy + t} w={5} color={UNDER_COL} />
+          <Segment x1={cx - t} y1={cy} x2={cx + t} y2={cy} w={1.5} color={col} opacity={0.85} />
+          <Segment x1={cx} y1={cy - t} x2={cx} y2={cy + t} w={1.5} color={col} opacity={0.85} />
         </>
       ) : null}
-    </svg>
+    </div>
   );
 };

@@ -7,9 +7,9 @@
 #   sabaan_abstract (ngoại lệ đất sét trắng/đơn sắc, nền trong suốt — CHỈ dùng cho khối trừu tượng không có màu thật)
 # refs: ảnh thật hoặc tài liệu để bám (bắt buộc với photoreal và tàu/thiết bị có tên); facts: dòng trong facts.md làm căn cứ.
 # materials: (tùy chọn, khuyên dùng cho kind: sabaan với tàu/thiết bị có tên) ghi rõ bảng màu vật liệu thật để GPT soi "đúng chi tiết" đạt nhanh.
-# Luật dựng sa bàn (Sếp chốt 2026-12-06, sổ tay B.5): nền/background sa bàn luôn do 9router tạo (trời sao, địa hình, bề mặt,
-# Trái Đất, ánh sáng). Chủ thể: ảnh thật cắt nền > mô hình 3D NASA (khai ở footage.yaml) > 9router (Sếp chốt 2026-12-07: kể cả tàu/thiết bị
-# thật có tên khi không có ảnh thật/3D dùng được; BẮT BUỘC refs ảnh/bản vẽ gốc + bảng màu vật liệu thật trong prompt + soi "đúng chi tiết" ĐẠT, sai thì làm lại). Mọi PNG nền trong qua check_cutout.py.
+# Luật dựng sa bàn & CẤM SVG (Sếp chốt 2026-12-13 từ E011+, sổ tay B.5): TUYỆT ĐỐI không dùng SVG vẽ vật thể trong video.
+# Nền/background sa bàn luôn do 9router tạo (trời sao, địa hình, bề mặt, Trái Đất, ánh sáng). Chủ thể bắt buộc PNG nền trong theo thứ tự ưu tiên:
+# #1 (Tốt nhất) PNG 3D Technical Studio Model qua 9router (lưu tái sử dụng kho asset_library; tàu/thiết bị có tên BẮT BUỘC refs ảnh/bản vẽ gốc + bảng màu vật liệu thật trong prompt + soi "đúng chi tiết" ĐẠT) → #2 Ảnh thật NASA/ESA đã xóa nền (khai ở footage.yaml). Mọi PNG nền trong qua check_cutout.py.
 # year: năm của cảnh. Không dựng gương mặt nhận diện được của người thật; không dùng cho khoảnh khắc có người chết.
 # sab01:
 #   kind: sabaan

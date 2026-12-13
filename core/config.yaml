@@ -161,6 +161,12 @@ sabaan_assets:
   style_3d_color_from: 11
   style_default: 3d_technical_studio_model
   rim_light_color: '#8fd3ff'
+  # luật CẤM SVG trong video (Sếp chốt 2026-12-13, áp từ E011+; không sửa E010 trở về trước):
+  # TUYỆT ĐỐI không dùng <svg> / đồ họa vẽ bằng SVG (bỏ illus.method="a" thuần SVG, cấm illus.items vẽ hình học/vòng tròn/hộp/path);
+  # mọi đối tượng trong cảnh minh họa/sa bàn bắt buộc PNG nền trong:
+  #   #1 (tốt nhất) PNG 3D Technical Studio Model qua 9router (lưu tái sử dụng trong paths.asset_library)
+  #   #2 Ảnh thật NASA/ESA đã xóa nền (PNG nền trong)
+  no_svg_from: 11
 
 # thumbnail 2 phương án (luật tiêu đề/thumbnail v5.0; v5.4 Sếp chốt 2026-12-06): thumb-offer đủ 2 phương án đạt cổng, có điểm
 # vidIQ trong tên là giao kho cả 2, Sếp chọn khi đăng; thumb-choice không bắt buộc (status.py, deliver.py, prune.py mục 7).
@@ -365,7 +371,7 @@ v53:           # luật phân vai & tốc độ cố định v5.3 (Sếp duyệt
   max_chapters_per_session: 2         # tối đa 2 chương mỗi phiên pack.py (cấm gom 8-10 chương vào 1 phiên)
   parallel_chapters_default: 3        # song song mặc định 3 chương (tối đa 4) ở EDL, render nháp, chấm chương
   parallel_chapters_max: 4
-  asset_retry_max: 2                  # cứng trần tối đa 2 lượt/ảnh AI; quá 2 lượt không đạt tự động chuyển/đánh dấu fallback sang ảnh thật NASA hoặc đồ họa tối giản
+  asset_retry_max: 2                  # cứng trần tối đa 2 lượt/ảnh AI; quá 2 lượt không đạt tự động đánh dấu fallback sang ảnh thật PD/CC/Wikimedia hoặc ảnh thật NASA/ESA xóa nền (cấm rơi về nền đen + SVG)
   sheet_retry_max: 2                  # cứng trần tối đa 2 lượt sửa ảnh ghép; chỉ LỖI NẶNG chặn, cảnh báo nhẹ không chặn, còn lại chuyển vòng chấm chương Neon High
   vidiq_auto_skip_on_empty: true      # hết credit/quota vidIQ tự động gắn thumb_hold_vidiq=true + lý do vào status.yaml, cho phép giao kho (chấm bù trước khi đăng), không dựng can_sep
 

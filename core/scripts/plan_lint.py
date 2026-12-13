@@ -826,17 +826,75 @@ def label_under_subject(ep, plan, W):
                          'nên bị che (Illus vẽ SVG dưới lớp chủ thể); nhãn phải đè chủ thể thì khai lớp đó "role": "bg"')
 
 
-def sabaan_asset_checks(ep, scenes, ctx, E, W):
-    """LUẬT DỰNG SA BÀN (Sếp chốt 2026-12-06, sổ tay B.5, config sabaan_assets): sa bàn minh họa (cảnh illus có chiều sâu) dựng bằng
-    asset PNG nền trong, Remotion chỉ lo chuyển động; không để Remotion tự vẽ khối/đường/mặt phẳng làm chủ thể. Cảnh illus có chiều
-    sâu mà không có lớp PNG nào: lỗi từ tập sabaan_assets.from, cảnh báo ở tập trước (E003-E004 chỉ cảnh sửa mới/còn soi theo luật)."""
+SVG_ILLUS_KEYS = ('items', 'shapes', 'elements', 'paths', 'circles', 'lines', 'rects', 'svg')
+
+
+def _no_svg_from() -> int:
+    return int((rz.CFG.get('sabaan_assets') or {}).get('no_svg_from', 11))
+
+
+def _subject_png_layers(il: dict, pl_il: dict | None = None) -> list:
+    """Đếm riêng lớp PNG chủ thể (role != 'bg'); TUYỆT ĐỐI không tính lớp nền under hay role == 'bg'."""
+    raw_layers = il.get('layers')
+    if raw_layers is None and pl_il:
+        raw_layers = pl_il.get('layers')
+    return [ly for ly in (raw_layers or []) if isinstance(ly, dict) and ly.get('role', 'subject') != 'bg']
+
+
+def sabaan_asset_checks(ep, scenes, ctx, E, W, plan=None):
+    """LUẬT DỰNG SA BÀN (Sếp chốt 2026-12-06, sổ tay B.5, config sabaan_assets) & KHÓA LUẬT CẤM SVG (Sếp chốt 2026-12-13, áp từ E011+):
+    - Không tính `under` / lớp `role: "bg"` là lớp chủ thể PNG; phải đếm riêng lớp chủ thể PNG (`role != "bg"`).
+    - Từ E011+ (`sabaan_assets.no_svg_from`, mặc định 11): báo lỗi cứng (`E`) cho MỌI cảnh `kind == "illus"` nếu:
+      (1) dùng `illus.method == "a"` thuần SVG;
+      (2) có bất kỳ phần tử vẽ SVG nào (`items`, `shapes`, `elements`, `paths`, `circles`, `lines`, `rects`, `svg`);
+      (3) không có ít nhất 1 lớp PNG chủ thể (`role != "bg"`).
+    - Tập cũ (< E011): giữ phạm vi kiểm cũ cho cảnh `illus` có `depth`, nhưng không tính `under`/`role: "bg"` làm chủ thể PNG."""
     frm = int((rz.CFG.get('sabaan_assets') or {}).get('from', 10 ** 6))
-    out = E if rz.ep_num(ep) >= frm else W
+    no_svg_from = _no_svg_from()
+    ep_n = rz.ep_num(ep)
+    if ep_n >= no_svg_from:
+        for s in scenes:
+            if s.get('kind') != 'illus':
+                continue
+            sid = s.get('id', '?')
+            il = s.get('illus') or {}
+            pl = (plan or {}).get(sid) or {}
+            pl_il = pl.get('illus') or {}
+            m_il = il.get('method')
+            m_pl = pl_il.get('method') or pl.get('illus_method')
+            if m_il == 'a' or m_pl == 'a':
+                E.append(f"{sid}: CẤM SVG (từ E011+): illus.method='a' (vẽ bằng SVG/code thuần) đã bị bỏ hoàn toàn — "
+                         "mọi đối tượng minh họa/sa bàn bắt buộc PNG nền trong (#1 3D Technical Studio Model qua 9router "
+                         "[method='c'] + lưu kho asset_library → #2 ảnh thật NASA/ESA xóa nền [method='b'])")
+            svg_found = []
+            for k in SVG_ILLUS_KEYS:
+                v = il.get(k) if il.get(k) else pl_il.get(k)
+                if v:
+                    svg_found.append(f"{k}({len(v) if isinstance(v, (list, dict)) else 1})")
+            if svg_found:
+                E.append(f"{sid}: CẤM SVG (từ E011+): cảnh illus chứa phần tử vẽ SVG [{', '.join(svg_found)}] — "
+                         "TUYỆT ĐỐI không vẽ hình tròn/hộp/path/đường nét bằng SVG; dựng bằng PNG nền trong "
+                         "(3D 9router hoặc ảnh thật NASA/ESA xóa nền) và nhãn/khung bằng callouts/brackets v5.9")
+            subj = _subject_png_layers(il, pl_il)
+            if not subj:
+                has_bg = bool(il.get('under')) or any(
+                    isinstance(ly, dict) and ly.get('role') == 'bg'
+                    for ly in ((il.get('layers') or []) + (pl_il.get('layers') or []))
+                )
+                bg_note = ' (lớp nền under / role="bg" KHÔNG được tính là lớp chủ thể PNG)' if has_bg else ''
+                E.append(f"{sid}: CẤM SVG / thiếu lớp PNG chủ thể (từ E011+): cảnh illus không có lớp PNG chủ thể nào "
+                         f"(role != 'bg'){bg_note} — bắt buộc có ≥ 1 lớp PNG nền trong chủ thể "
+                         "(#1 3D Technical Studio Model qua 9router → #2 ảnh thật NASA/ESA xóa nền)")
+        return
+
+    out = E if ep_n >= frm else W
     for s in scenes:
-        if s['kind'] == 'illus' and (ctx.get(s['id']) or {}).get('depth') and not ((s.get('illus') or {}).get('layers') or (s.get('illus') or {}).get('under')):
-            out.append(f"{s['id']}: sa bàn minh họa không có lớp PNG nào (Remotion tự vẽ chủ thể): dựng bằng asset PNG nền trong "
-                       '(ảnh thật cắt nền > mô hình 3D NASA > 9router: nền, và chủ thể không có ảnh thật/3D NASA, vật có tên kèm ref + soi đúng chi tiết), Remotion chỉ lo camera, mũi tên, quỹ đạo, '
-                       'nhãn (luật sa bàn, sổ tay B.5)')
+        if s.get('kind') == 'illus' and (ctx.get(s['id']) or {}).get('depth'):
+            il = s.get('illus') or {}
+            pl_il = ((plan or {}).get(s['id']) or {}).get('illus') or {}
+            if not _subject_png_layers(il, pl_il):
+                out.append(f"{s['id']}: sa bàn minh họa không có lớp PNG chủ thể nào (role != 'bg', không tính lớp nền under/bg; Remotion tự vẽ chủ thể): dựng bằng asset PNG nền trong "
+                           '(3D Technical Studio Model 9router hoặc ảnh thật NASA/ESA cắt nền), Remotion chỉ lo camera/chuyển động/nhãn (luật sa bàn, sổ tay B.5)')
 
 
 def v3_checks(ep, epi, tl, ctx, plan, content_end, E, W):
@@ -863,7 +921,7 @@ def v3_checks(ep, epi, tl, ctx, plan, content_end, E, W):
             if len(texts) > K['illus_labels_max'] or sum(len(t.split()) for t in texts) > K['illus_words_max']:
                 E.append(f"{s['id']}: {len(texts)} nhãn, {sum(len(t.split()) for t in texts)} chữ trong minh họa "
                          f"(tối đa {K['illus_labels_max']} nhãn, {K['illus_words_max']} chữ mỗi khối)")
-    sabaan_asset_checks(ep, scenes, ctx, E, W)
+    sabaan_asset_checks(ep, scenes, ctx, E, W, plan=plan)
     layer_unit_checks(plan, E)
     label_under_subject(ep, plan, W)
     # hình đứng thay: trần theo thời lượng tư liệu
@@ -1413,13 +1471,18 @@ def auto_fix_edl(ep: Path, plan: dict, epi: dict, tl: dict, foot: dict, imgs: di
             il = s.setdefault('illus', {})
             if il.get('method') not in ('a', 'b', 'c', 'd'):
                 lays = il.get('layers') or []
-                if any((imgs or {}).get(ly.get('img'), {}).get('origin') == 'ai' for ly in lays if isinstance(ly, dict)):
+                subj_lays = [ly for ly in lays if isinstance(ly, dict) and ly.get('role', 'subject') != 'bg']
+                if any((imgs or {}).get(ly.get('img'), {}).get('origin') == 'ai' for ly in subj_lays):
                     il['method'] = 'c'
-                elif lays:
+                    applied.append(f'{sid}: bổ sung trường chuẩn illus.method="c"')
+                elif subj_lays:
                     il['method'] = 'b'
+                    applied.append(f'{sid}: bổ sung trường chuẩn illus.method="b"')
+                elif rz.ep_num(ep) >= _no_svg_from():
+                    skipped.append(f'{sid}: cảnh illus thiếu lớp PNG chủ thể (cấm gán illus.method="a" SVG từ E011+; cần AI bổ sung PNG 3D 9router [method="c"] hoặc ảnh thật NASA/ESA xóa nền [method="b"])')
                 else:
                     il['method'] = 'a'
-                applied.append(f'{sid}: bổ sung trường chuẩn illus.method="{il["method"]}"')
+                    applied.append(f'{sid}: bổ sung trường chuẩn illus.method="a"')
             if not s.get('illus_reason') and rz.v3(ep):
                 skipped.append(f'{sid}: thiếu illus_reason (cần AI ghi lý do nội dung)')
             # v5.9: đổi vòng tròn nét đứt sang khung 4 góc brackets
@@ -1844,7 +1907,7 @@ def fallback_rejected_image_checks(plan_raw: dict, imgs: dict, E: list[str]):
             if hit and hit[0] not in reported:
                 reported.add(hit[0])
                 E.append(f"{sid}: cảnh còn tham chiếu ảnh '{hit[0]}' đã bị gắn {hit[1]} trong images.yaml "
-                         "(phải thay sang ảnh thật NASA / đồ họa tối giản trong edl.json trước khi qua cổng)")
+                         "(phải thay sang ảnh thật PD/CC/Wikimedia hoặc ảnh thật NASA/ESA xóa nền trong edl.json trước khi qua cổng; cấm rơi về nền đen + SVG)")
 
 
 def main():

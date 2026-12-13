@@ -95,17 +95,17 @@ ep = fake_ep('E905_unify')
 pub = ep / 'build' / 'public' / 'img'
 pub.mkdir(parents=True, exist_ok=True)
 Image.new('RGBA', (1920, 1080), (200, 30, 30, 255)).save(pub / 'bg.png')
-Image.new('RGBA', (300, 300), (30, 200, 30, 255)).save(pub / 'subj.png')
+Image.new('RGBA', (400, 400), (30, 30, 220, 255)).save(pub / 'subj.png')
 Image.new('RGB', (64, 36), (90, 90, 90)).save(pub / 'still.png')
 
 
 def epi(unify=None, under=False, scene_unify=None):
-    il = {'method': 'b', 'items': [{'tag': 'rect', 'x': 760, 'y': 340, 'w': 400, 'h': 400, 'fill': '#0000ff', 'color': '#0000ff'}],
-          'camera': {}, 'layers': [{'src': 'img/subj.png', 'x': 0.15, 'y': 0.2, 'w': 0.1}]}
+    il = {'method': 'b', 'items': [],
+          'camera': {}, 'layers': [{'src': 'img/subj.png', 'x': 0.5, 'y': 0.5, 'w': 0.25}]}
     if under:
         il['under'] = [{'src': 'img/bg.png', 'x': 0.5, 'y': 0.5, 'w': 1.0}]
     else:
-        il['layers'] = [{'src': 'img/bg.png', 'x': 0.5, 'y': 0.5, 'w': 1.0}] + il['layers']
+        il['layers'] = il['layers'] + [{'src': 'img/bg.png', 'x': 0.5, 'y': 0.5, 'w': 1.0}]
     s2 = {'id': 's2', 'ch': 'ch01', 'start': 1.0, 'end': 2.0, 'kind': 'illus', 'illus': il}
     if scene_unify is not None:
         s2['unify'] = scene_unify
@@ -168,8 +168,8 @@ else:
     if len(px) == 4:
         blue = lambda p: p[2] > 150 and p[0] < 100  # noqa: E731
         red = lambda p: p[0] > 150 and p[2] < 100  # noqa: E731
-        check('5a không role (cũ): ảnh nền vẽ TRÊN SVG (giữa khung đỏ)', red(px['old'][1]), px['old'][1])
-        check('5b role bg: ảnh nền DƯỚI SVG (giữa khung xanh, ngoài khung đỏ)', blue(px['under'][1]) and red(px['under'][2]),
+        check('5a không role (cũ): ảnh nền vẽ TRÊN chủ thể (giữa khung đỏ)', red(px['old'][1]), px['old'][1])
+        check('5b role bg: ảnh nền DƯỚI chủ thể (giữa khung xanh, ngoài khung đỏ)', blue(px['under'][1]) and red(px['under'][2]),
               (px['under'][1], px['under'][2]))
         diff = max(abs(a - b) for a, b in zip(px['unify'][2], px['under'][2]))
         check('5c unify đổi màu khung sa bàn', diff >= 4, (px['unify'][2], px['under'][2]))

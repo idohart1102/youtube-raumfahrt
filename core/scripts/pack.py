@@ -369,12 +369,30 @@ def check_small_error_batch(ep: Path, session: str, chs: list[str], allow_small:
     return ''
 
 
+def no_svg_guidance(ep) -> str:
+    """Luật cứng CẤM SVG (Sếp chốt 2026-12-13, áp từ E011+): đưa vào gói ke-hoach-chuong, minh-hoa, sua-noi-dung."""
+    frm = int((rz.CFG.get('sabaan_assets') or {}).get('no_svg_from', 11))
+    if ep is not None and rz.ep_num(ep) < frm:
+        return ''
+    return (
+        'LUẬT CỨNG CẤM SVG TRONG VIDEO (Sếp chốt 2026-12-13, áp từ E011+):\n'
+        '- TUYỆT ĐỐI KHÔNG tạo cảnh `illus.method: "a"` thuần SVG và KHÔNG dùng `illus.items` (`path`/`line`/`circle`/`rect`/`text`/shapes) để vẽ hình tròn, hộp, đường nét hay vật thể phẳng.\n'
+        '- Mọi cảnh minh họa (`kind: "illus"`) BẮT BUỘC có ≥ 1 lớp PNG nền trong chủ thể (`role: "subject"`, mặc định) — KHÔNG tính lớp nền `role: "bg"` / `under`.\n'
+        '- Thứ tự ưu tiên tạo đối tượng PNG nền trong:\n'
+        '  1. Ưu tiên #1 (Tốt nhất): Dựng **3D Technical Studio Model** (`method: "c"`, `kind: "sabaan"`, có `materials` + `refs` cho tàu/thiết bị có tên, rim-light `#8fd3ff`, không giả ảnh chụp) qua 9router; tra và lưu tái sử dụng cho vật thể dùng nhiều tập trong kho chung `asset_library` (`config.yaml paths.asset_library`, `check_cutout.py lib-add`).\n'
+        '  2. Ưu tiên #2: Dùng **ảnh thật NASA/ESA đã xóa nền** (PNG nền trong, `method: "b"`, `origin: real_cutout`).\n'
+        '- Nhãn/khung chỉ dùng `callouts` và `brackets` v5.9 (HTML/CSS thuần, 0 `<svg>`).\n'
+        '- Khi ảnh AI vượt trần `asset=2` (`qa/asset_fallback.json`): **CẤM rơi về nền đen + hình vẽ SVG/vòng tròn trống** — bắt buộc chuyển sang **ảnh thật PD/CC/Wikimedia** (tư liệu thật) hoặc **ảnh thật NASA/ESA xóa nền**.'
+    )
+
+
 # ---------- phiên (bảng 4.3) ----------
 # (nhãn, hàm → chữ | ('img', [(đường dẫn, token)]), ưu tiên 1 = giữ nhất)
 def S(ep, a):
     chs = parse_chapters(a.chapter) if a.chapter else []
     ch = '+'.join(chs)
     playbook = ('Sổ tay đạo diễn (craft-playbook H)', lambda: read(ep, 'docs/craft-playbook.md', 'H. Sổ tay đạo diễn'), 1)
+    no_svg_rule = ('Luật cứng CẤM SVG & thứ tự tạo PNG (từ E011+)', lambda: no_svg_guidance(ep), 1)
     adds = [(f'Thêm: {x}', (lambda x=x: read(ep, x, cap=40000)), 2) for x in a.add]
     return {
         'loc-de': adds + [('Đã làm (docs/kho.md)', lambda: read(ep, 'docs/kho.md', cap=8000), 3),
@@ -399,17 +417,17 @@ def S(ep, a):
                             ('Tư liệu tóm tắt', lambda: footage_summary(ep), 2), ('Ứng viên hình mở', lambda: read(ep, '@hook.yaml'), 2),
                             ('Bảng phủ hiện tại', lambda: read(ep, '@coverage.md'), 2),
                             ('Thực thể (facts.md)', lambda: read(ep, '@facts.md', 'Thực thể'), 2)],
-        'ke-hoach-chuong': adds + [(f'Kịch bản {ch} + mốc giọng', lambda: _join_ch(script_chapter, ep, chs), 1),
+        'ke-hoach-chuong': adds + [no_svg_rule, (f'Kịch bản {ch} + mốc giọng', lambda: _join_ch(script_chapter, ep, chs), 1),
                                    (f'Ý đồ hình {ch}', lambda: _join_ch(chapter_intent, ep, chs), 1), playbook,
                                    (f'Tờ ứng viên {ch} (chỉ mục)', lambda: '\n\n'.join(read(ep, f'@qa/candidates/{c}/index.md') for c in chs if read(ep, f'@qa/candidates/{c}/index.md')), 1),
                                    (f'Lỗi lint mang nghĩa {ch}', lambda: _join_ch(lint_lines, ep, chs), 2),
                                    (f'Cảnh hiện có {ch} (edl theo chương)', lambda: _join_ch(edl_chapter, ep, chs), 3),
                                    (f'Trang tờ ứng viên {ch}', lambda: ('img', _join_cand_pages(ep, chs)), 1)],
-        'minh-hoa': adds + [(f'Đoạn minh họa {ch} + dữ kiện', lambda: _join_ch(illus_rows, ep, chs), 1),
+        'minh-hoa': adds + [no_svg_rule, (f'Đoạn minh họa {ch} + dữ kiện', lambda: _join_ch(illus_rows, ep, chs), 1),
                             ('Ảnh/asset đã khai (images.yaml)', lambda: read(ep, '@images.yaml'), 2),
                             ('Luật sa bàn (sổ tay B.5)', lambda: read(ep, 'docs/craft-playbook.md', 'B. Hình và âm thanh', cap=30000), 2),
                             (f'Kịch bản {ch} + mốc giọng', lambda: _join_ch(script_chapter, ep, chs), 2)],
-        'sua-noi-dung': adds + [(f'GPT soi ảnh ghép {ch} (dòng cần sửa)', lambda: _join_ch(sheet_rows, ep, chs), 1),
+        'sua-noi-dung': adds + [no_svg_rule, (f'GPT soi ảnh ghép {ch} (dòng cần sửa)', lambda: _join_ch(sheet_rows, ep, chs), 1),
                                 (f'Phiếu chương {ch} (dòng lỗi)', lambda: '\n\n'.join(error_lines(last(ep, f'qa/qc-chapter_{c}_v*.md'), c) for c in chs if error_lines(last(ep, f'qa/qc-chapter_{c}_v*.md'), c)), 1),
                                 ('Tờ thay thế (chỉ mục)', lambda: read(ep, '@qa/candidates/thay/index.md'), 1),
                                 (f'Cảnh {ch} (edl theo chương)', lambda: _join_ch(edl_chapter, ep, chs), 2),

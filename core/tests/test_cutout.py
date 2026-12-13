@@ -134,9 +134,9 @@ row = (rz.load_yaml(SCR / 'lib' / 'index.yaml') or {}).get('wolken-c') or {}
 check('9e3 asset 9router: origin ai + tool 9router/<model>', row.get('origin') == 'ai' and row.get('tool') == '9router/m1', row)
 check('9f không ghi đè id đã có', must_fail(lambda: cc.lib_add(clean, 'mond-seitlich', 'x', 'a', 's', 'l')))
 
-# 10: plan_lint sa bàn không có PNG
+# 10: plan_lint sa bàn không có PNG (tập cũ E004-E010) & luật CẤM SVG từ E011+
 import plan_lint  # noqa: E402
-for code, want_err in (('E905_x', True), ('E004_x', False)):
+for code, want_err in (('E005_x', True), ('E004_x', False)):
     E, W = [], []
     scenes = [{'id': 'd1', 'kind': 'illus', 'start': 30.0, 'end': 40.0, 'illus': {'method': 'a', 'layers': []}},
               {'id': 'd2', 'kind': 'illus', 'start': 40.0, 'end': 48.0, 'illus': {'method': 'b', 'layers': [{'src': 'img/cut01.png'}]}},
@@ -146,6 +146,14 @@ for code, want_err in (('E905_x', True), ('E004_x', False)):
     hit = [x for x in (E if want_err else W) if 'd1' in x]
     check(f'10 {code}: sa bàn không PNG → {"lỗi" if want_err else "cảnh báo"}, cảnh có PNG/không chiều sâu không báo',
           len(hit) == 1 and not [x for x in E + W if 'd2' in x or 'd3' in x], (E, W))
+
+E11, W11 = [], []
+scenes11 = [{'id': 'd1', 'kind': 'illus', 'start': 30.0, 'end': 40.0, 'illus': {'method': 'a', 'layers': []}},
+            {'id': 'd2', 'kind': 'illus', 'start': 40.0, 'end': 48.0, 'illus': {'method': 'b', 'layers': [{'src': 'img/cut01.png'}]}},
+            {'id': 'd3', 'kind': 'illus', 'start': 48.0, 'end': 56.0, 'illus': {'method': 'a', 'under': [{'src': 'img/bg01.png'}], 'layers': []}}]
+plan_lint.sabaan_asset_checks(Path('E011_x'), scenes11, {'d1': {'depth': True}, 'd2': {'depth': True}, 'd3': {}}, E11, W11)
+check('10b E011+: chặn mọi cảnh illus method=a / thiếu chủ thể PNG (không tính under), d2 đạt',
+      any('d1' in x for x in E11) and any('d3' in x for x in E11) and not any('d2' in x for x in E11 + W11), (E11, W11))
 
 print(f'\n{len(OK)}/{len(OK) + len(BAD)} ĐẠT' + (f'; trượt: {", ".join(BAD)}' if BAD else ''))
 print(json.dumps({'scratch': str(SCR)}))
