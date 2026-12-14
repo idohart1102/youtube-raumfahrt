@@ -61,14 +61,28 @@ def strip_optin(name: str, b: bytes) -> bytes:
     return b
 
 
-def code_sha(neutral=False):
+def _skin_logo_bytes(skin: str = '') -> list[bytes]:
+    """Chỉ băm đúng file logo của bộ áo đang dùng (Profile Contract mục 11), đọc từ profile/brand/ trước rồi public/brand/."""
+    import contact_sheet  # noqa: PLC0415
+    sk = skin or rz.default_skin()
+    cfg = contact_sheet.skin_logo(sk)
+    if not cfg or not cfg.get('src'):
+        return []
+    rel = str(cfg['src'])
+    sub = rel[len('brand/'):] if rel.startswith('brand/') else rel
+    for cand in (rz.brand_dir() / sub, REM / 'public' / rel):
+        if cand.is_file():
+            return [cand.read_bytes()]
+    return []
+
+
+def code_sha(neutral=False, skin: str = ''):
     """Băm code bộ mẫu. neutral=True: bỏ lớp logo góc (components/LogoBug.tsx và mọi dòng mang dấu [logo]) và ảnh
-    public/brand, để chữ ký cổng chương (sigs.chapter_sig) không đổi khi chỉ thêm/sửa lớp logo (sổ lỗi 54, MrBeast duyệt
-    2026-12-06). Băm cache cảnh luôn dùng bản đủ. Cả hai bản bỏ phần chọn bật [optin] (xem OPTIN_TAG, optin_sha)."""
+    brand, để chữ ký cổng chương (sigs.chapter_sig) không đổi khi chỉ thêm/sửa lớp logo (sổ lỗi 54, MrBeast duyệt
+    2026-12-06). Băm cache cảnh luôn dùng bản đủ, nhưng chỉ băm đúng logo của skin đang dùng. Cả hai bản bỏ [optin]."""
     files = _src_files()
     if not neutral:
-        return rz.sha(*[strip_optin(f.name, f.read_bytes()) for f in files],
-                      *[f.read_bytes() for f in sorted((REM / 'public' / 'brand').glob('*'))])
+        return rz.sha(*[strip_optin(f.name, f.read_bytes()) for f in files], *_skin_logo_bytes(skin))
     out = []
     for f in files:
         if f.name == 'LogoBug.tsx':
@@ -95,18 +109,22 @@ def optin_sha():
 
 
 def uses_optin(epi: dict, s: dict) -> bool:
-    """Cảnh có dùng lớp chọn bật: lớp phủ đồng bộ (của tập áp cho cảnh sa bàn/minh họa, như Unify.tsx resolveUnify; hoặc khai
-    riêng ở cảnh) hay lớp PNG nền dưới SVG (illus.under). Cảnh tư liệu của tập bật lớp phủ giữ băm cũ."""
-    # v5.9 (từ E008): tập cards59 vẽ thẻ/thanh/chú thích bằng components/V59.tsx, Callout.tsx (file chọn bật) nên mọi cảnh băm thêm
-    return bool(epi.get('cards59') or (epi.get('unify') and s.get('kind') in ('illus', 'sabaan')) or 'unify' in s or (s.get('illus') or {}).get('under'))
+    """Cảnh có dùng lớp chọn bật: lớp phủ đồng bộ, lớp PNG nền dưới SVG, cards59, hoặc skin ngoài mặc định (skins.extra.ts)."""
+    sk = epi.get('skin') or ''
+    extra_skin = bool(sk and sk != 'raumzeugen')
+    return bool(epi.get('cards59') or extra_skin or (epi.get('unify') and s.get('kind') in ('illus', 'sabaan'))
+                or 'unify' in s or (s.get('illus') or {}).get('under'))
 
 
 def link_brand(ep):
-    """Nối tắt core/remotion/public/brand vào build/public/brand của tập (ảnh logo góc)."""
+    """Nối tắt thư mục brand (profile/brand/ của kênh nếu có, ngược lại core/remotion/public/brand) vào build/public/brand."""
     p = ep / 'build' / 'public' / 'brand'
+    target = rz.brand_dir()
+    if p.is_symlink() and p.resolve() != target.resolve():
+        p.unlink()
     if not p.exists() and not p.is_symlink():
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.symlink_to(REM / 'public' / 'brand')
+        p.symlink_to(target)
 
 
 def logo_local(lg, a, b, f0):
@@ -140,7 +158,7 @@ def plan_chunks(ep, epi, mode, code=None):
     """code: mã băm bộ mẫu (neutral) thay cho bản hiện tại; chỉ sigs.chapter_carry dùng để tính lại chữ ký chương với mã cũ."""
     pub = ep / 'build' / 'public'
     code = code or code_sha(neutral=True)
-    code_full = code_sha()
+    code_full = code_sha(skin=(epi or {}).get('skin') or rz.default_skin())
     optin = optin_sha()
     if not epi:  # build/episode.json thiếu (tập đã dọn media / chưa dựng): báo rõ thay vì AttributeError (A3, 2026-12-07)
         raise FileNotFoundError(f'{ep}/build/episode.json chưa có hoặc rỗng: chạy timeline.py trước (timeline ghi build/episode.json)')

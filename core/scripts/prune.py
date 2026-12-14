@@ -154,14 +154,15 @@ def candidates(ep: Path):
                 continue
             out.append(('anh-ai-loai', p, f"{k}: {v['rejected']}"))
     # 5. giọng thừa
-    sc = rz.parse_script((ep / 'script.de.md').read_text(encoding='utf-8')) if (ep / 'script.de.md').exists() else None
+    sp = rz.script_path(ep)
+    sc = rz.parse_script(sp.read_text(encoding='utf-8')) if sp.exists() else None
     if sc:
         segs = {it['id'] for ch in sc['chapters'] for it in ch['items'] if it['type'] == 'seg'}
         extra = [p for p in sorted((ep / 'voice').glob('*.mp3')) if p.stem not in segs]
         if extra:
             ok, why = sigs.state(ep, 'voice')
             if ok:
-                out += [('giong-thua', p, f'đoạn {p.stem} không còn trong script.de.md') for p in extra]
+                out += [('giong-thua', p, f'đoạn {p.stem} không còn trong {sp.name}') for p in extra]
             else:
                 notes.append(f'{len(extra)} đoạn giọng thừa, chờ cổng giọng ĐẠT mới xóa ({why})')
     # 6. bản sao gửi người chấm

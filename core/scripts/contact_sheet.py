@@ -172,13 +172,22 @@ def remotion_times(s) -> list:
     return ts
 
 
-def skin_logo(name='raumzeugen'):
-    """Ô logo của bộ áo trong skins.ts (cùng nguồn với LogoBug). Bộ áo không có ô logo: None. Không đọc được bộ áo: mặc định."""
-    ts = (rz.CORE / 'remotion' / 'src' / 'skins.ts').read_text(encoding='utf-8')
-    blk = re.search(rf"\n  {re.escape(name)}: \{{(.*?)\n  \}},", ts, re.S)
+def skin_logo(name=None):
+    """Ô logo của bộ áo trong skins.ts / skins.extra.ts (cùng nguồn với LogoBug). Bộ áo không có ô logo: None."""
+    name = name or rz.default_skin()
+    src_dir = rz.CORE / 'remotion' / 'src'
+    blk = None
+    for fname in ('skins.ts', 'skins.extra.ts'):
+        fp = src_dir / fname
+        if not fp.exists():
+            continue
+        ts = fp.read_text(encoding='utf-8')
+        blk = re.search(rf"\n  {re.escape(name)}: \{{(.*?)\n  \}},", ts, re.S)
+        if blk:
+            break
     if not blk:
         return dict(LOGO_DEFAULT)
-    m = re.search(r"\n    logo: \{(.*?)\}", blk.group(1))
+    m = re.search(r"\n    logo: \{(.*?)\}", blk.group(1), re.S)
     if not m:
         return None
     out = {k: (v.strip("'") if v.startswith("'") else float(v))
@@ -191,10 +200,12 @@ def logo_stamp(ep, epi):
     import logo  # noqa: PLC0415
     if not logo.on(ep):
         return None
-    cfg = skin_logo(epi.get('skin') or rz.status(ep).get('skin') or 'raumzeugen')
+    cfg = skin_logo(epi.get('skin') or rz.status(ep).get('skin') or rz.default_skin())
     if not cfg:
         return None
-    src = next((p for p in (ep / 'build' / 'public' / cfg['src'], rz.CORE / 'remotion' / 'public' / cfg['src']) if p.exists()), None)
+    rel = str(cfg['src'])
+    sub = rel[len('brand/'):] if rel.startswith('brand/') else rel
+    src = next((p for p in (ep / 'build' / 'public' / rel, rz.brand_dir() / sub, rz.CORE / 'remotion' / 'public' / rel) if p.exists()), None)
     if not src:
         raise SystemExit(f"thiếu ảnh logo {cfg['src']} (bộ áo): ảnh ghép không logo sẽ bị soi trượt")
     # dựng lớp logo ở khung gốc 1920x1080 đúng như LogoBug (right/top/size/opacity), rồi thu nhỏ cả lớp về cỡ ô: hình học khớp bản render

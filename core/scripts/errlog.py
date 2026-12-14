@@ -20,7 +20,8 @@ from pathlib import Path
 
 import rz
 
-REL = 'docs/error-log.md'
+_el = rz.ledger_path('error_log', 'docs/error-log.md')
+REL = str(_el.relative_to(rz.ROOT)) if _el.is_relative_to(rz.ROOT) else 'docs/error-log.md'
 NUM = re.compile(r'^\|\s*(\d+)([a-z]?)\s*\|')
 BRANCH = re.compile(r'(^|/)ep[/-][Ee]\d{3}')
 

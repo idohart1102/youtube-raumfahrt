@@ -56,10 +56,15 @@ def forbidden(path: str) -> bool:
 
 # ---------- trích ----------
 def read(ep, path, head='', cap=0):
-    """File chữ (tương đối tập nếu bắt đầu '@', ngược lại tương đối repo), tùy chọn chỉ một mục '## head'; cap ký tự."""
+    """File chữ (tương đối tập nếu bắt đầu '@', ngược lại giải qua rz.doc_path), tùy chọn chỉ một mục '## head'; cap ký tự."""
     if forbidden(path.lstrip('@')):
         raise SystemExit(f'pack: không đưa nguyên file {path} vào gói (4.3); dùng phần trích')
-    p = (ep / path[1:]) if path.startswith('@') else (rz.ROOT / path)
+    if path == '@script.de.md':
+        p = rz.script_path(ep)
+    elif path.startswith('@'):
+        p = ep / path[1:]
+    else:
+        p = rz.doc_path(path)
     if not p.exists():
         return ''
     t = p.read_text(encoding='utf-8')
@@ -168,7 +173,7 @@ def raw_summary(ep, cap=24000) -> str:
 def script_chapter(ep, chapter) -> str:
     """Đoạn kịch bản của chương kèm mốc giọng: giây đầu mỗi đoạn lời, mốc từng câu (theo candidates.mocs)."""
     import candidates  # noqa: PLC0415
-    sc = rz.parse_script((ep / 'script.de.md').read_text(encoding='utf-8'))
+    sc = rz.parse_script(rz.script_path(ep).read_text(encoding='utf-8'))
     ch = next((c for c in sc['chapters'] if c['id'] == chapter), None)
     if not ch:
         return ''
@@ -215,9 +220,9 @@ def _extract_sections(path: Path, prefixes: tuple[str, ...]) -> str:
 
 
 def title_thumb_rules_core() -> str:
-    """Trích đúng các mục hiện hành cốt lõi của docs/title-thumbnail-rules.md (2.1 luật cứng tiêu đề,
+    """Trích đúng các mục hiện hành cốt lõi của title-thumbnail-rules.md qua profile (2.1 luật cứng tiêu đề,
     2.3 ghép tiêu đề với thumbnail/hook text, 3.8 chuẩn bố cục E008) để tránh cắt mất phần E008."""
-    return _extract_sections(rz.ROOT / 'docs' / 'title-thumbnail-rules.md', ('### 2.1 ', '### 2.3 ', '### 3.8 '))
+    return _extract_sections(rz.doc_path('docs/title-thumbnail-rules.md'), ('### 2.1 ', '### 2.3 ', '### 3.8 '))
 
 
 def edl_chapter(ep, chapter) -> str:
@@ -305,7 +310,7 @@ def count_scenes_for_chapters(ep: Path, chs: list[str]) -> int:
         n_moc = 0
         try:
             import candidates  # noqa: PLC0415
-            if (ep / 'script.de.md').exists() and (ep / 'voice').is_dir():
+            if rz.script_path(ep).exists() and (ep / 'voice').is_dir():
                 n_moc = len(candidates.mocs(ep, c))
         except Exception:  # noqa: BLE001
             n_moc = 0

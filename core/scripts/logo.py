@@ -32,12 +32,16 @@ from pathlib import Path
 
 import rz
 
-LOGO_FIRST = 2  # E001 giữ bản không logo (Sếp chốt 2026-12-06)
+def logo_first() -> int:
+    return int((rz.CFG.get('brand') or {}).get('logo_from', 2))
+
+
+LOGO_FIRST = logo_first()  # DE: E001 giữ bản không logo (2); kênh mới đặt brand.logo_from: 1
 
 
 def legacy(ep: Path) -> bool:
     m = re.match(r'E(\d{3})', Path(ep).name)
-    return bool(m) and int(m.group(1)) < LOGO_FIRST
+    return bool(m) and int(m.group(1)) < logo_first()
 
 
 def on(ep: Path) -> bool:

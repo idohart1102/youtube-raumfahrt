@@ -50,8 +50,56 @@ _TEEN = {'zehn': 10, 'elf': 11, 'zwölf': 12, 'dreizehn': 13, 'vierzehn': 14, 'f
 _TENS = {'zwanzig': 20, 'dreißig': 30, 'vierzig': 40, 'fünfzig': 50, 'sechzig': 60, 'siebzig': 70, 'achtzig': 80, 'neunzig': 90}
 _ORD_IRR = {'erst': 1, 'dritt': 3, 'siebt': 7, 'acht': 8}
 
+# Bộ đọc số thuần Python cho tiếng Anh (Profile Contract mục 9: không cài thêm thư viện ngoài)
+_EN_UNIT = {'zero': 0, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9}
+_EN_TEEN = {'ten': 10, 'eleven': 11, 'twelve': 12, 'thirteen': 13, 'fourteen': 14, 'fifteen': 15, 'sixteen': 16,
+            'seventeen': 17, 'eighteen': 18, 'nineteen': 19}
+_EN_TENS = {'twenty': 20, 'thirty': 30, 'forty': 40, 'fifty': 50, 'sixty': 60, 'seventy': 70, 'eighty': 80, 'ninety': 90}
+_EN_ORD = {'first': 1, 'second': 2, 'third': 3, 'fourth': 4, 'fifth': 5, 'sixth': 6, 'seventh': 7, 'eighth': 8, 'ninth': 9,
+           'tenth': 10, 'eleventh': 11, 'twelfth': 12, 'thirteenth': 13, 'fourteenth': 14, 'fifteenth': 15, 'sixteenth': 16,
+           'seventeenth': 17, 'eighteenth': 18, 'nineteenth': 19, 'twentieth': 20, 'thirtieth': 30, 'fortieth': 40,
+           'fiftieth': 50, 'sixtieth': 60, 'seventieth': 70, 'eightieth': 80, 'ninetieth': 90, 'hundredth': 100}
+_EN_SCALE = {'hundred': 100, 'thousand': 1000, 'million': 1000000, 'billion': 1000000000}
+
+
+def _card_en(w: str):
+    w = w.replace('-', '')
+    if w in _EN_UNIT:
+        return _EN_UNIT[w]
+    if w in _EN_TEEN:
+        return _EN_TEEN[w]
+    if w in _EN_TENS:
+        return _EN_TENS[w]
+    if w in _EN_SCALE:
+        return _EN_SCALE[w]
+    for tw, tv in _EN_TENS.items():
+        if w.startswith(tw):
+            rem = w[len(tw):]
+            if rem in _EN_UNIT and _EN_UNIT[rem] > 0:
+                return tv + _EN_UNIT[rem]
+    return None
+
+
+def _ord_en(w: str):
+    w = w.replace('-', '')
+    if w in _EN_ORD:
+        return _EN_ORD[w]
+    m = re.fullmatch(r'(\d+)(?:st|nd|rd|th)', w)
+    if m:
+        return int(m.group(1))
+    for tw, tv in _EN_TENS.items():
+        if w.startswith(tw):
+            rem = w[len(tw):]
+            if rem in _EN_ORD and 1 <= _EN_ORD[rem] <= 9:
+                return tv + _EN_ORD[rem]
+    return None
+
 
 def _card(w: str):
+    if rz.lang() == 'en':
+        c = _card_en(w)
+        if c is not None:
+            return c
     if w in ('null',):
         return 0
     if w in _UNIT and w != 'ein':
@@ -65,14 +113,21 @@ def _card(w: str):
 
 
 def num_word(w: str):
-    """Số đếm/số thứ tự tiếng Đức viết bằng chữ (0-99) → chuỗi số. Chạy thử E990: kịch bản viết "Zwanzigster Juli",
-    Whisper chép "20." → đoạn 10 từ tụt dưới 85% và chặn cổng giọng dù máy đọc đúng."""
+    """Số đếm/số thứ tự viết bằng chữ (DE hoặc EN tùy studio-profile.yaml) → chuỗi số."""
+    if rz.lang() == 'en':
+        c = _card_en(w)
+        if c is not None:
+            return str(c)
+        o = _ord_en(w)
+        if o is not None:
+            return str(o)
+        return None
     if w in NUMW:
         return NUMW[w]
     c = _card(w)
     if c is not None:
         return str(c)
-    for end in ('e', 'er', 'en', 'es', 'em'):  # số thứ tự: <gốc>t / <gốc>st + đuôi biến cách (hai bên cùng chuẩn hóa nên từ trùng âm vô hại)
+    for end in ('e', 'er', 'en', 'es', 'em'):
         if not w.endswith(end):
             continue
         b = w[:-len(end)]
@@ -133,15 +188,103 @@ def num_form(n: str):
     return 'ord' if num_word(n) else None
 
 
+def _merge_en_number_phrases(toks: list[tuple]) -> list[tuple]:
+    """Gộp cụm số nhiều từ tiếng Anh bằng pure Python (vd 'nineteen sixty-nine' -> '1969',
+    'twenty twenty-six' -> '2026', 'two thousand twenty-four' -> '2024', 'one hundred twenty' -> '120')."""
+    if rz.lang() != 'en' or not toks:
+        return toks
+    out: list[tuple] = []
+    i = 0
+    n = len(toks)
+    while i < n:
+        t0 = toks[i]
+        v0 = int(t0[0]) if t0[0].isdigit() else None
+        if v0 is None:
+            out.append(t0)
+            i += 1
+            continue
+        # 1) Năm hai vế: "nineteen sixty-nine" (19 + 69 -> 1969), "nineteen sixty nine" (19 + 60 + 9 -> 1969), "twenty twenty-six" (20 + 26 -> 2026)
+        if 11 <= v0 <= 29 and i + 1 < n and toks[i + 1][0].isdigit():
+            v1 = int(toks[i + 1][0])
+            if 10 <= v1 <= 99:
+                # kiểm xem v1 là hàng chục (20,30..90) + đơn vị (1..9) tách rời không
+                if v1 % 10 == 0 and v1 >= 20 and i + 2 < n and toks[i + 2][0].isdigit() and 1 <= int(toks[i + 2][0]) <= 9:
+                    val = v0 * 100 + v1 + int(toks[i + 2][0])
+                    out.append((str(val), f'{t0[1]} {toks[i + 1][1]} {toks[i + 2][1]}', t0[2]))
+                    i += 3
+                    continue
+                val = v0 * 100 + v1
+                out.append((str(val), f'{t0[1]} {toks[i + 1][1]}', t0[2]))
+                i += 2
+                continue
+        # 2) Cụm số tiêu chuẩn với hundred / thousand / million / billion (+ tùy chọn 'and' + phần dư)
+        total = 0
+        cur = v0
+        j = i + 1
+        consumed = False
+        while j < n:
+            tj = toks[j]
+            if tj[0] == 'and' and j + 1 < n and toks[j + 1][0].isdigit():
+                j += 1
+                continue
+            if not tj[0].isdigit():
+                break
+            vj = int(tj[0])
+            if vj == 100 and cur < 100:
+                cur *= 100
+                consumed = True
+                j += 1
+            elif vj in (1000, 1000000, 1000000000):
+                total += (cur if cur else 1) * vj
+                cur = 0
+                consumed = True
+                j += 1
+            elif vj < 100 and (cur >= 100 or total >= 1000 or (cur >= 20 and cur % 10 == 0 and vj < 10)):
+                cur += vj
+                consumed = True
+                j += 1
+            else:
+                break
+        if consumed:
+            val = total + cur
+            raw = ' '.join(x[1] for x in toks[i:j])
+            out.append((str(val), raw, t0[2]))
+            i = j
+            continue
+        out.append(t0)
+        i += 1
+    return out
+
+
 def merge_nums(toks):
-    """Gộp số bị Whisper tách ("321" ".000" -> "321000")."""
+    """Gộp số bị Whisper tách ('321' '.000' -> '321000') và cụm số nhiều từ tiếng Anh."""
     out = []
     for t in toks:
         if out and t[0].isdigit() and out[-1][0].isdigit() and (t[1].startswith('.') or t[1].startswith(',')):
             out[-1] = (out[-1][0] + t[0], out[-1][1] + t[1], out[-1][2])
         else:
             out.append(t)
-    return out
+    return _merge_en_number_phrases(out)
+
+
+def check_tts_budget(chars_needed: int, probe_fn=None) -> tuple[bool, str]:
+    """Chốt bảo vệ sàn TTS 55.000 credits cho kênh phụ (B4):
+    Kiểm `credits - chars_needed * 1.15 >= tts_min` TRƯỚC khi gọi TTS; không đọc được số dư thì CHẶN."""
+    if rz.profile().get('priority') != 'secondary':
+        return True, 'kênh chính'
+    import doctor  # noqa: PLC0415
+    pcfg = ((rz.CFG.get('v54') or {}).get('preflight') or {})
+    tts_min = int(pcfg.get('tts_min_credits', 55000))
+    res = (probe_fn or doctor._probe_tts)(tts_min)
+    cr = res.get('credits')
+    if cr is None:
+        return False, f"CHẶN TTS (kênh phụ): không đọc được số dư KingCong TTS ({res.get('detail')})"
+    need = round(float(chars_needed) * 1.15, 1)
+    remain = float(cr) - need
+    if remain < tts_min:
+        return False, (f'CHẶN TTS (kênh phụ): số dư {cr:,.0f} - dự kiến {need:,.0f} (1,15× {chars_needed} ký tự) '
+                       f'= {remain:,.0f} < sàn bảo vệ DE {tts_min:,} credits')
+    return True, f'TTS đạt: còn {cr:,.0f}, sau lượt này ước còn {remain:,.0f} ≥ {tts_min:,}'
 
 
 def words_of(text):
@@ -156,7 +299,8 @@ def words_of(text):
 def tts(text, out: Path, v: dict) -> None:
     with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False, encoding='utf-8') as f:
         f.write(text)
-    cmd = ['tts', 'say', '--file', f.name, '--out', str(out), '--project', 'raumfahrt', '--provider', v['provider'],
+    proj = str(rz.profile().get('tts_project') or 'raumfahrt')
+    cmd = ['tts', 'say', '--file', f.name, '--out', str(out), '--project', proj, '--provider', v['provider'],
            '--voice', v['voice_id'], '--model', v['model']]
     for k in ('stability', 'similarity', 'style', 'speed'):
         if v.get(k) is not None:
@@ -170,12 +314,14 @@ def tts(text, out: Path, v: dict) -> None:
 
 
 def align(files: list[Path], vdir: Path) -> None:
+    import os  # noqa: PLC0415
     py = rz.HUB / rz.CFG['paths']['whisper_python']
     if not py.exists():
         sys.exit(f'không thấy Python căn chữ {py}')
+    env = {**os.environ, 'RZ_WHISPER_LANG': rz.whisper_lang()}
     with rz.heavy_slot('whisper', vdir.parent.name[:4]):  # luồng v4 (V12): hàng đợi việc nặng toàn máy
         subprocess.run([str(py), '-I', str(rz.CORE / 'scripts' / 'whisper_words.py'), rz.CFG['paths']['whisper_model'],
-                        str(vdir), *map(str, files)], check=True)
+                        str(vdir), *map(str, files)], env=env, check=True)
 
 
 def breaths(mp3, words, floor_db=-32.0):
@@ -298,6 +444,11 @@ def audition(ep, terms_arg: str) -> None:
     GAP = 1.2
     parts = []
     work = audition_work(terms, lex, names.say_of)
+    est_chars = sum(len(rz.tts_text(cand.get(term) or next((l for l in names.spoken_lines(ep) if term in l), term), lx))
+                    for _, term, lx in work)
+    ok_tts, why_tts = check_tts_budget(est_chars)
+    if not ok_tts:
+        sys.exit(why_tts)
     for k, (label, term, lx) in enumerate(work, 1):
         sent = cand.get(term) or next((l for l in names.spoken_lines(ep) if term in l), term)
         say = rz.tts_text(sent, lx)
@@ -421,10 +572,11 @@ def fit_sentence(room: float, L: float, pre: float, post: float) -> tuple[float,
 
 
 def redo_sentence(ep, seg_id: str) -> None:
-    sc = rz.parse_script((ep / 'script.de.md').read_text(encoding='utf-8'))
+    sp = rz.script_path(ep)
+    sc = rz.parse_script(sp.read_text(encoding='utf-8'))
     seg = next((it for ch in sc['chapters'] for it in ch['items'] if it['type'] == 'seg' and it['id'] == seg_id), None)
     if not seg:
-        sys.exit(f'không có đoạn {seg_id} trong script.de.md')
+        sys.exit(f'không có đoạn {seg_id} trong {sp.name}')
     v, lex, vdir = rz.CFG['voice'], rz.load_lexicon(), ep / 'voice'
     orig = rz.seg_text(seg)
     text = rz.tts_text(orig, lex)
@@ -437,6 +589,9 @@ def redo_sentence(ep, seg_id: str) -> None:
         sys.exit(f'{seg_id}: chữ không đổi so với bản đã đọc')
     dur = rz.duration(mp3)
     pl = sentence_plan(meta['text'], text, wj['words'], dur)
+    ok_tts, why_tts = check_tts_budget(len(pl['new']))
+    if not ok_tts:
+        sys.exit(why_tts)
     backup_before_redo(ep, vdir, {seg_id})
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
@@ -500,7 +655,7 @@ def main():
             sys.exit(f'còn {len(left)} tên chưa nghe đạt ({", ".join(left[:12])}): chạy voice.py {rz.code_of(ep)} --audition trước')
         if left:
             rz.log(ep, f'bỏ qua thử tên cho {", ".join(left)}: {a.skip_audition}')
-    sc = rz.parse_script((ep / 'script.de.md').read_text(encoding='utf-8'))
+    sc = rz.parse_script(rz.script_path(ep).read_text(encoding='utf-8'))
     v = rz.CFG['voice']
     lex = rz.load_lexicon()
     vdir = ep / 'voice'
@@ -509,6 +664,20 @@ def main():
     if redo and not a.check_only:
         backup_before_redo(ep, vdir, redo)
     segs = [it for ch in sc['chapters'] for it in ch['items'] if it['type'] == 'seg']
+    if not a.check_only:
+        est_new_chars = 0
+        for s in segs:
+            orig_e = rz.seg_text(s)
+            text_e = rz.tts_text(orig_e, lex)
+            h_e = rz.sha(text_e, {k: v.get(k) for k in ('voice_id', 'model', 'stability', 'similarity', 'style', 'speed')})
+            mp3_e, meta_e = vdir / f"{s['id']}.mp3", vdir / f"{s['id']}.json"
+            old_e = rz.load_json(meta_e, {})
+            if s['id'] in redo or old_e.get('hash') != h_e or not mp3_e.exists():
+                est_new_chars += len(text_e)
+        if est_new_chars > 0:
+            ok_tts, why_tts = check_tts_budget(est_new_chars)
+            if not ok_tts:
+                sys.exit(why_tts)
     made, chars = [], 0
     for s in segs:
         orig = rz.seg_text(s)

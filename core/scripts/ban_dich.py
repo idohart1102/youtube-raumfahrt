@@ -20,7 +20,22 @@ import rz
 
 REL = Path('goi-dang') / 'ban-dich-vi.md'
 SUFFIX = ' - ban dich tieng Viet.md'
-PAIR = re.compile(r'^- DE: (.*)\n  - VI:[ \t]*(.*)$', re.M)
+
+
+def lang_tag() -> str:
+    return str((rz.CFG.get('ban_dich') or {}).get('lang_tag') or rz.lang().upper())
+
+
+def desc_heading() -> str:
+    return str((rz.CFG.get('ban_dich') or {}).get('desc_heading')
+               or (rz.CFG.get('meta') or {}).get('desc_heading') or 'Beschreibung')
+
+
+def pair_re() -> re.Pattern:
+    return re.compile(rf'^- {re.escape(lang_tag())}: (.*)\n  - VI:[ \t]*(.*)$', re.M)
+
+
+PAIR = pair_re()
 
 
 def _block(md, head):
@@ -87,9 +102,11 @@ def sections(ep):
         sys.exit('metadata.md thiếu tiêu đề số 1')
     out = [('## 1. Tiêu đề video', [m.group(1)]), ('## 2. Chữ trên thumbnail', [])]
     out += [(f'### {k}', [t]) for k, t in _thumbs(ep)]
-    out += [('## 3. Mô tả video và tag', []), ('### Mô tả (cả danh sách chương)', _block(md, 'Beschreibung')),
+    d_head = desc_heading()
+    desc_lines = _block(md, d_head) or (_block(md, 'Description') if d_head == 'Beschreibung' else _block(md, 'Beschreibung'))
+    out += [('## 3. Mô tả video và tag', []), ('### Mô tả (cả danh sách chương)', desc_lines),
             ('### Tag', _block(md, 'Tags')), ('### Từ khóa chính', [' · '.join(_block(md, 'Keywords'))])]
-    sc = rz.parse_script((ep / 'script.de.md').read_text(encoding='utf-8'))
+    sc = rz.parse_script(rz.script_path(ep).read_text(encoding='utf-8'))
     oton = rz.load_yaml(ep / 'oton.yaml')
     times = [l.split(' ', 1) for l in (ep / 'goi-dang' / 'chapters.txt').read_text(encoding='utf-8').splitlines() if l.strip()]
     stamp = {t.strip(): s for s, t in times}
@@ -113,14 +130,16 @@ def sections(ep):
 
 
 def render(ep, old=''):
-    done = {de: vi for de, vi in PAIR.findall(old) if vi.strip()}
+    tag = lang_tag()
+    pre = pair_re()
+    done = {src: vi for src, vi in pre.findall(old) if vi.strip()}
     secs = sections(ep)
-    out = [f'# {rz.code_of(ep)} · Bản dịch tiếng Việt', '', 'Mỗi mục: câu tiếng Đức gốc (DE), ngay dưới là bản dịch (VI).']
+    out = [f'# {rz.code_of(ep)} · Bản dịch tiếng Việt', '', f'Mỗi mục: câu gốc ({tag}), ngay dưới là bản dịch (VI).']
     for head, items in secs:
         if head == '### Từ khóa chính' and not items:  # tập cũ chưa có mục Keywords
             continue
         out += ['', head] + ([''] if items else [])
-        out += [f'- DE: {de}\n  - VI: {done.get(de, "")}'.rstrip() for de in items]
+        out += [f'- {tag}: {src}\n  - VI: {done.get(src, "")}'.rstrip() for src in items]
     return '\n'.join(out) + '\n'
 
 
@@ -143,15 +162,15 @@ def merge_translation(ep, translated_text: str, path=None) -> list[str]:
 
 
 def problems(ep, path=None):
-    """[] khi file dịch đủ và khớp tiếng Đức hiện tại."""
+    """[] khi file dịch đủ và khớp nguyên bản hiện tại."""
     p = Path(path or Path(ep) / REL)
     if not p.exists():
         return [f'thiếu {REL}: ban_dich.py {rz.code_of(Path(ep))} rồi dịch bằng {translator_model(ep)} (--translate hoặc gemini_run.py --role ban-dich)']
-    got = PAIR.findall(p.read_text(encoding='utf-8'))
-    want = [de for _, items in sections(Path(ep)) for de in items]
+    got = pair_re().findall(p.read_text(encoding='utf-8'))
+    want = [src for _, items in sections(Path(ep)) for src in items]
     out = []
-    if [de for de, _ in got] != want:
-        out.append('tiếng Đức trong file dịch khác bản hiện tại của tập: chạy lại ban_dich.py (giữ câu không đổi), dịch phần mới')
+    if [src for src, _ in got] != want:
+        out.append(f'chữ gốc ({lang_tag()}) trong file dịch khác bản hiện tại của tập: chạy lại ban_dich.py (giữ câu không đổi), dịch phần mới')
     empty = sum(1 for _, vi in got if not vi.strip())
     if empty:
         out.append(f'còn {empty} dòng VI trống')

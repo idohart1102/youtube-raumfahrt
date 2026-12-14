@@ -1147,8 +1147,8 @@ def oton_checks(ep, oton, foot, E, W):
             E.append(f'{k}: tiếng gốc từ băng ghi lúc tổ bay tử nạn, cấm phát (Điều 3 mục 5)')
         if not str(o.get('sub') or '').strip():  # audit trước E006: tiếng gốc luôn có phụ đề tiếng Đức (luật phụ đề O-Ton)
             E.append(f'{k}: tiếng gốc thiếu phụ đề tiếng Đức (ô sub trong oton.yaml)')
-        if not o.get('speaker_checked'):  # sổ lỗi 1; audit trước E006: từ E006 là lỗi (cảnh báo bị bỏ qua thì gán nhầm người nói lọt)
-            (E if rz.ep_num(ep) >= 6 else W).append(f'{k}: chưa ghi đã kiểm người nói (speaker_checked), Whisper từng gán nhầm người nói')
+        if not o.get('speaker_checked'):  # sổ lỗi 1; từ v4.from là lỗi
+            (E if rz.v4(ep) else W).append(f'{k}: chưa ghi đã kiểm người nói (speaker_checked), Whisper từng gán nhầm người nói')
 
 
 TIME_PAT = re.compile(r'\b(\d{1,2}:\d{2}(?::\d{2})?(?:\s*(?:UTC|GMT|MEZ|MESZ|Uhr))?|\d{1,2}\s+Uhr(?:\s+\d{1,2})?)\b', re.I)
@@ -1936,7 +1936,7 @@ def main():
         if auto_applied and not dry_run:
             rz.save_json(edl_path, fixed_plan)
             rz.log(ep, f'plan_lint --auto-fix: tự sửa {len(auto_applied)} lỗi cơ học trong edl.json')
-            if (ep / 'script.de.md').exists() and (ep / 'voice').exists():
+            if rz.script_path(ep).exists() and (ep / 'voice').exists():
                 r_tl = subprocess.run([sys.executable, str(Path(__file__).parent / 'timeline.py'), str(ep)],
                                       capture_output=True, text=True)
                 if r_tl.returncode != 0:
@@ -2018,7 +2018,7 @@ def main():
     if L3:
         caption_checks(epi, ctx, _plan, foot, content_end, E, W)
     infocard_decl_checks(rz.load_json(ep / 'edl.json', {}), epi, rz.cards6(ep), E)
-    drawn_text_facts(epi, (ep / 'facts.md').read_text(encoding='utf-8') if (ep / 'facts.md').exists() else '', E, W, rz.ep_num(ep) >= 6)
+    drawn_text_facts(epi, (ep / 'facts.md').read_text(encoding='utf-8') if (ep / 'facts.md').exists() else '', E, W, rz.v4(ep))
     if rz.cards6(ep):  # thẻ thông tin + thanh dòng thời gian chương (Sếp chốt 2026-12-07, từ E006)
         _facts = (ep / 'facts.md').read_text(encoding='utf-8') if (ep / 'facts.md').exists() else ''
         infocard_checks(epi, content_end, _facts, E, W)
@@ -2083,7 +2083,7 @@ def main():
     # 3. tư liệu dùng hai lần trong tập; trùng tập khác trong kho
     plan = {s['id']: s for s in rz.load_json(ep / 'edl.json')['scenes']}
     E += reuse_errors(cuts, plan)
-    idx = rz.ROOT / 'docs' / 'footage-used.tsv'
+    idx = rz.ledger_path('footage_used', 'docs/footage-used.tsv')
     if idx.exists():
         rows = list(csv.DictReader(idx.open(encoding='utf-8'), delimiter='\t'))
         me = rz.code_of(ep)
@@ -2133,7 +2133,7 @@ def main():
 
     # 3b. tiếng gốc phải nghe ra lời đã kiểm (A2 2026-12-07, E005 ch07 lượt đầu: o05/o07 chỉ còn tiếng rè + bíp); E006 trở đi chặn
     for e in checks.oton_heard(ep, oton, foot):
-        (E if rz.ep_num(ep) >= 6 else W).append(e)
+        (E if rz.v4(ep) else W).append(e)
     # 3c. cùng một cảnh danh mục cắt ra hai lần cách nhau ≤ 120 s mà không liền nhau (A-B-A, "lặp góc máy"; sổ lỗi 41, 45, 55, 64:
     #     dhash không bắt vì khác giây nguồn); E006 trở đi chặn, cần reuse_ok/montage_ok có lý do
     import shots as _shots  # noqa: PLC0415
@@ -2152,7 +2152,7 @@ def main():
                                              and checks.look_alike(_hashes.get(_a), _hashes.get(b2), rz.CFG['v3'].get('same_shot_dhash', 32))))
                 if same and abs(k2 - k) > 1 and not any((plan.get(z) or {}).get(f) for z in (_a, b2)
                                                                     for f in ('reuse_ok', 'montage_ok', 'hook_reuse')):
-                    (E if rz.ep_num(ep) >= 6 else W).append(
+                    (E if rz.v4(ep) else W).append(
                         f'{_a} và {b2}: cắt cùng cảnh danh mục {sh} hai lần cách {t2 - t:.0f} s, xen cảnh khác (người chấm thấy lặp góc máy / '
                         'cắt A-B-A): gộp thành một cảnh liền, đổi một cảnh, hoặc ghi reuse_ok/montage_ok kèm lý do')
     # 4. tiếng gốc: băng tử nạn, phụ đề, đã kiểm người nói (tách hàm để test hồi quy sổ lỗi 1, luật phụ đề O-Ton)
@@ -2162,7 +2162,7 @@ def main():
         oton_v52_checks(ep, oton, foot, E, W)
 
     # 5. thẻ + tên chương (tách hàm để test hồi quy sổ lỗi 6, 42, 47)
-    cards, budget = card_checks(epi, tl, minutes, E, W, strict=rz.ep_num(ep) >= 6)
+    cards, budget = card_checks(epi, tl, minutes, E, W, strict=rz.v4(ep))
     endscreen = epi['duration'] - epi['endscreen']['start']
     if endscreen < 15:
         E.append(f'vùng màn hình kết chỉ {endscreen:.0f} s (cần 15-20 s, sổ tay B.1); chỉ bản thử mới được rút')
@@ -2190,9 +2190,9 @@ def main():
     if not aud['music']:
         W.append('chưa có nhạc (sổ tay B.2: không bỏ nhạc)')
     lib = rz.HUB / rz.CFG['paths']['music_library']
-    mu = rz.ROOT / 'docs' / 'music-used.tsv'
+    mu = rz.ledger_path('music_used', 'docs/music-used.tsv')
     if mu.exists():  # một bài không quá 2 lần trong 5 tập gần nhất cùng bộ áo (docs/music-library.md)
-        skin = rz.status(ep).get('skin') or 'raumzeugen'
+        skin = rz.status(ep).get('skin') or rz.default_skin()
         rows = [l.split('\t') for l in mu.read_text(encoding='utf-8').splitlines()[1:] if l.count('\t') == 2]
         eps = [e for e in dict.fromkeys(r[0] for r in rows if r[1] == skin) if e != rz.code_of(ep)][-5:]
         for m in aud['music']:

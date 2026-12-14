@@ -68,16 +68,55 @@ def thumb_pa(name: str) -> int:
     return int(m.group(1) or m.group(2)) if m else 0
 
 
-def vidiq_min(ep, name: str) -> int:
-    """Ngưỡng vidIQ của một thumbnail. Luật ghép layer (v5.7 mục 3.6, Sếp duyệt 2026-12-08): PA1 ≥ 80, PA2 ≥ 70 (khác hướng rõ,
-    thumb-offer --khac2 kiểm); tên không có PA<n> tính như PA1. Tập chưa áp luật: mọi phương án ≥ 80 (v4.9)."""
+def thumb_v2_on(ep) -> bool:
+    """Bộ luật Thumbnail chuẩn toàn hệ thống v2.0 (Space Studio Thumbnail Standard v2.0): DE từ E011+, kênh mới EN/JA/ES từ E001."""
+    return rz.thumb_v2_on(ep)
+
+
+def vidiq_grade_v2(score: float, hook_approved: bool = False, opt_rounds: int = 0) -> tuple[bool, str]:
+    """Thang điểm vidIQ v2.0 (Tầng 2):
+      ≥ 80: Tốt (ĐẠT)
+      70–79: Đạt (ĐẠT)
+      65–69: Chỉ ĐẠT khi là đúng Hook Sếp đã chốt VÀ đã tối ưu tương phản/bố cục ≥ 1 vòng
+      < 65: Trượt — bắt buộc làm lại hình (giữ nguyên Hook Sếp chốt)
+    """
+    v2 = rz.CFG.get('thumb_v2') or {}
+    t_good = float(v2.get('vidiq_good', 80))
+    t_pass = float(v2.get('vidiq_pass', 70))
+    t_app = float(v2.get('vidiq_approved_min', 65))
+    s = float(score)
+    if s >= t_good:
+        return True, 'Tốt'
+    if s >= t_pass:
+        return True, 'Đạt'
+    if s >= t_app:
+        if hook_approved and int(opt_rounds) >= 1:
+            return True, 'Đạt (Hook Sếp chốt + đã tối ưu hình ≥ 1 vòng)'
+        return False, 'Chưa đạt (65-69 chỉ ĐẠT khi là đúng Hook Sếp chốt VÀ đã tối ưu tương phản/bố cục ≥ 1 vòng)'
+    return False, f'Trượt (< {int(t_app)}: bắt buộc làm lại hình, giữ nguyên Hook Sếp chốt)'
+
+
+def vidiq_min(ep, name: str, hook_approved: bool = False, opt_rounds: int = 0) -> int:
+    """Ngưỡng vidIQ của một thumbnail.
+    - v2.0 (từ thumb_v2.from): ≥ 80 Tốt, 70-79 Đạt, 65-69 chỉ ĐẠT khi Hook Sếp chốt + ≥ 1 vòng tối ưu hình, < 65 Trượt.
+    - Luật ghép layer cũ (v5.7 mục 3.6, E006-E010): PA1 ≥ 80, PA2 ≥ 70 (khác hướng rõ).
+    - Tập chưa áp luật ghép layer (E001-E005): mọi phương án ≥ 80 (v4.9)."""
+    if ep is not None and thumb_v2_on(ep):
+        v2 = rz.CFG.get('thumb_v2') or {}
+        if hook_approved and int(opt_rounds) >= 1:
+            return int(v2.get('vidiq_approved_min', 65))
+        return int(v2.get('vidiq_pass', 70))
     k = rz.CFG.get('thumb_layers') or {}
     if not thumb_layers_on(ep):
         return int(k.get('vidiq_min_legacy', 80))
     return int(k.get('vidiq_min_pa2', 70)) if thumb_pa(name) == 2 else int(k.get('vidiq_min_pa1', 80))
 
 
-CODE_TEXT_FROM = 6  # luật "mã kỹ thuật kèm chữ giải thích" ở tiêu đề + chữ thumbnail (Sếp chốt 2026-12-07; máy kiểm từ E006)
+def code_text_from() -> int:
+    return int((rz.CFG.get('packaging') or {}).get('code_text_from', 6))
+
+
+CODE_TEXT_FROM = code_text_from()  # DE: E006; kênh mới đặt packaging.code_text_from: 1
 _CODE_STOP = {'der', 'die', 'das', 'den', 'dem', 'des', 'ein', 'eine', 'einen', 'und', 'oder', 'im', 'in', 'am', 'an', 'auf', 'aus',
               'bei', 'mit', 'von', 'vom', 'zu', 'zum', 'zur', 'für', 'nach', 'vor', 'über', 'unter', 'ist', 'war', 'wie', 'was', 'nur',
               'noch', 'schon', 'nie', 'kein', 'keine', 'nicht', 'the', 'and', 'of'}
@@ -117,13 +156,17 @@ def bare_codes(text) -> list:
     return out
 
 
-ROTATION_FROM = 6  # audit trước E006: E004 và E005 cùng khuôn K3 vì check_title.py --register --khuon là tùy chọn; từ E006 máy chặn
+def rotation_from() -> int:
+    return int((rz.CFG.get('packaging') or {}).get('rotation_from', 6))
+
+
+ROTATION_FROM = rotation_from()  # DE: E006; kênh mới đặt packaging.rotation_from: 1
 
 
 def rotation_on(ep) -> bool:
-    """Máy kiểm xoay vòng đóng gói: tập thật từ E006, và tập chạy thử E9xx có probe: true (tập E9xx của test thì không)."""
+    """Máy kiểm xoay vòng đóng gói: tập thật từ packaging.rotation_from, và tập chạy thử E9xx có probe: true."""
     n = rz.ep_num(ep)
-    return ROTATION_FROM <= n < 900 or rz.probe(ep)
+    return rotation_from() <= n < 900 or rz.probe(ep)
 
 
 def _pack_rows(text: str) -> dict:
@@ -156,14 +199,16 @@ def pack_rows(root=None) -> dict:
     """Sổ đóng gói của worktree này gộp với bản trên origin/main (tập gối đầu ở nhánh khác ghi sổ lên main qua ledger_main)."""
     root = Path(root or rz.ROOT)
     rows = {}
+    sdg = rz.ledger_path('so_dong_goi', 'research/so-dong-goi.md')
+    rel_sdg = str(sdg.relative_to(rz.ROOT)) if sdg.is_relative_to(rz.ROOT) else 'research/so-dong-goi.md'
     try:
         import subprocess  # noqa: PLC0415
-        r = subprocess.run(['git', '-C', str(root), 'show', 'origin/main:research/so-dong-goi.md'], capture_output=True, text=True, timeout=20)
+        r = subprocess.run(['git', '-C', str(root), 'show', f'origin/main:{rel_sdg}'], capture_output=True, text=True, timeout=20)
         if r.returncode == 0:
             rows.update(_pack_rows(r.stdout))
     except Exception:  # noqa: BLE001
         pass
-    p = root / 'research' / 'so-dong-goi.md'
+    p = root / rel_sdg
     if p.exists():
         rows.update(_pack_rows(p.read_text(encoding='utf-8')))
     return rows
@@ -198,7 +243,7 @@ def pack_rotation(ep, khuon: str | None = None, bocuc=None, rows: dict | None = 
     me = dict(rows.get(code) or {})
     if not me and khuon is None:
         return [f'{code} chưa có dòng trong research/so-dong-goi.md (ghi ngay khi chốt tiêu đề, skill dong-goi gđ 1)']
-    skin = me.get('skin') or rz.status(ep).get('skin') or 'raumzeugen'
+    skin = me.get('skin') or rz.status(ep).get('skin') or rz.default_skin()
     if khuon:
         me['khuon'] = khuon.upper()
     if bocuc:
@@ -328,7 +373,7 @@ def _f(ep, *rel):
 
 
 def voice_sig(ep):
-    sc = rz.parse_script((ep / 'script.de.md').read_text(encoding='utf-8'))
+    sc = rz.parse_script(rz.script_path(ep).read_text(encoding='utf-8'))
     ids = [it['id'] for ch in sc['chapters'] for it in ch['items'] if it['type'] == 'seg']
     return rz.sha([(i, rz.file_sha(ep / 'voice' / f'{i}.mp3')) for i in ids])
 
@@ -538,12 +583,13 @@ def thumbs_sig(ep):
 
 def current(ep: Path, gate: str):
     """Trả mã băm đầu vào hiện tại của cổng, hoặc None nếu cổng không gắn với bản cụ thể."""
+    sname = rz.script_name()
     if gate in ('script-machine', 'script'):
-        return _f(ep, 'script.de.md')
+        return _f(ep, sname)
     if gate in ('voice-machine', 'voice'):
         return voice_sig(ep)
     if gate in ('coverage', 'coverage-machine'):
-        return _f(ep, 'coverage.md', 'script.de.md', 'footage.yaml')
+        return _f(ep, 'coverage.md', sname, 'footage.yaml')
     if gate == 'lexicon':
         return _f(ep, 'qa/lexicon-test/mau.json')
     if gate == 'facts':
@@ -632,10 +678,11 @@ def vidiq_state(ep):
     cur = thumbs_sig(ep)
     failed = [g for g in rz.gates(ep) if g['gate'] == 'thumbnail-vidiq' and g.get('in_sha') == cur and g['verdict'] == 'KHÔNG ĐẠT']
     if pend and pend.get('thumbs_sha') == cur and not failed:
-        return True, f"chưa chấm vidIQ (cờ: {pend.get('reason')}); chấm bù trước khi đăng"
+        why_p = pend.get('reason') or 'thiếu credit'
+        return True, f"vidiq: SKIPPED ({why_p}) — chưa chấm vidIQ; chấm bù trước khi đăng"
     if rz.v53(ep) and st.get('thumb_hold_vidiq') and cur != 'missing' and not failed:
         reason = st.get('thumb_hold_vidiq_reason') or pend.get('reason') or 'hết credit/quota vidIQ'
-        return True, f"chưa chấm vidIQ (thumb_hold_vidiq: {reason}); chấm bù trước khi đăng"
+        return True, f"vidiq: SKIPPED ({reason}) — chưa chấm vidIQ (thumb_hold_vidiq); chấm bù trước khi đăng"
     return ok, why
 
 

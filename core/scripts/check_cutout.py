@@ -213,17 +213,166 @@ def check_episode(ep: Path, soften: bool = False) -> dict:
     return {'rows': rows, 'errors': E, 'warnings': W}
 
 
-# ---------- kho asset chung ----------
+# ---------- kho asset chung (per-asset sidecar + asset_lib.lock + rclone copy + trần cache ≤ 2 GB) ----------
 def lib_dir() -> Path:
     import os  # noqa: PLC0415
     if os.environ.get('RZ_ASSET_LIB'):
-        return Path(os.environ['RZ_ASSET_LIB'])
-    return rz.HUB / rz.CFG['paths']['asset_library']
+        return Path(os.environ['RZ_ASSET_LIB']).expanduser()
+    raw = str(rz.CFG['paths']['asset_library'])
+    p = Path(raw).expanduser()
+    return p if p.is_absolute() else (rz.HUB / p)
+
+
+def lib_remote() -> str:
+    return str((rz.CFG.get('paths') or {}).get('shared_asset_remote') or 'youtube-drive:00_Space_Studio_Shared/asset_library')
+
+
+def lib_cache_max_gb() -> float:
+    return float((rz.CFG.get('paths') or {}).get('shared_asset_cache_max_gb', 2.0))
+
+
+def _guard_rclone_lib(remote: str) -> None:
+    import os  # noqa: PLC0415
+    if os.environ.get('RZ_TEST_NO_REAL_DRIVE') == '1' and not str(remote).startswith(':local:'):
+        raise SystemExit(f'CHẶN AN TOÀN TEST: cấm gọi rclone kho asset tới Drive thật ({remote}) khi RZ_TEST_NO_REAL_DRIVE=1')
+
+
+def _remote_png_names(remote: str) -> set[str] | None:
+    """Liệt kê tên file đã có thật trên remote Drive qua `rclone lsjson`; trả None nếu không xác minh được (KHÔNG xóa local)."""
+    import os  # noqa: PLC0415
+    import subprocess  # noqa: PLC0415
+    if os.environ.get('RZ_TEST_NO_REAL_DRIVE') == '1' and not str(remote).startswith(':local:'):
+        return None
+    try:
+        r = subprocess.run(['rclone', 'lsjson', remote], capture_output=True, text=True, timeout=30)
+        if r.returncode != 0:
+            return None
+        return {str(x.get('Name') or '') for x in json.loads(r.stdout) if not x.get('IsDir')}
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return None
+
+
+def _asset_lib_lock():
+    """Khóa ghi kho asset chung tại ~/.space-studio/locks/asset_lib.lock (chống race condition khi nhiều kênh ghi cùng lúc)."""
+    import contextlib  # noqa: PLC0415
+    import fcntl  # noqa: PLC0415
+
+    @contextlib.contextmanager
+    def _cm():
+        lp = rz.asset_lib_lock_path()
+        lp.parent.mkdir(parents=True, exist_ok=True)
+        with open(lp, 'a', encoding='utf-8') as f:
+            fcntl.flock(f, fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(f, fcntl.LOCK_UN)
+
+    return _cm()
+
+
+def lib_entries(d: Path | None = None) -> dict:
+    """Đọc toàn bộ metadata kho asset từ các sidecar <asset_id>.meta.yaml (ưu tiên) + tương thích ngược index.yaml cũ."""
+    d = d or lib_dir()
+    out = dict(rz.load_yaml(d / 'index.yaml') or {}) if (d / 'index.yaml').exists() else {}
+    if d.exists():
+        for mp in sorted(d.glob('*.meta.yaml')):
+            aid = mp.name[:-len('.meta.yaml')]
+            meta = rz.load_yaml(mp) or {}
+            if isinstance(meta, dict):
+                out[aid] = meta
+    return out
+
+
+def lib_prune_cache(max_gb: float | None = None, d: Path | None = None,
+                    remote_files: set[str] | None = None, verify_remote: bool = True) -> list[str]:
+    """Giữ dung lượng cache local kho asset ≤ max_gb (mặc định 2.0 GB).
+    CHỐT AN TOÀN B5 (bảo vệ tuyệt đối asset DE):
+    1) CHỈ xét các PNG có file sidecar `<id>.meta.yaml` đi kèm (tuyệt đối không đụng PNG cũ của DE chỉ ghi trong index.yaml);
+    2) CHỈ được xóa khi đã xác nhận file tồn tại thật trên remote Drive (`rclone lsjson` hoặc `remote_files`);
+       không xác minh được hoặc chưa đẩy lên Drive thì TUYỆT ĐỐI không xóa."""
+    d = d or lib_dir()
+    lim_bytes = int((lib_cache_max_gb() if max_gb is None else float(max_gb)) * (2 ** 30))
+    if not d.exists():
+        return []
+    removed: list[str] = []
+    with _asset_lib_lock():
+        all_pngs = sorted((p for p in d.glob('*.png') if p.is_file()), key=lambda p: p.stat().st_mtime)
+        total = sum(p.stat().st_size for p in all_pngs)
+        if total <= lim_bytes:
+            return []
+        confirmed = remote_files
+        if confirmed is None and verify_remote:
+            confirmed = _remote_png_names(lib_remote())
+        if confirmed is None:
+            print('CẢNH BÁO lib_prune_cache: không xác minh được danh sách file trên remote Drive, bỏ qua xóa để bảo vệ dữ liệu', file=sys.stderr)
+            return []
+        for p in all_pngs:
+            if total <= lim_bytes:
+                break
+            if not p.with_suffix('.meta.yaml').exists():
+                continue  # bảo vệ tuyệt đối asset cũ (DE index.yaml)
+            if p.name not in confirmed:
+                continue  # chưa xác nhận có trên Drive thì tuyệt đối không xóa
+            sz = p.stat().st_size
+            p.unlink(missing_ok=True)
+            total -= sz
+            removed.append(p.name)
+    return removed
+
+
+def lib_push(aid: str = '', dry_run: bool = False) -> list[str]:
+    """Đẩy asset mới lên Drive bằng `rclone copy` (CHỈ THÊM MỚI, CẤM `rclone sync` có cờ xóa; bỏ qua index.yaml)."""
+    import subprocess  # noqa: PLC0415
+    d = lib_dir()
+    remote = lib_remote()
+    _guard_rclone_lib(remote)
+    cmd = ['rclone', 'copy']
+    if dry_run:
+        cmd.append('--dry-run')
+    if aid:
+        files = [d / f'{aid}.png', d / f'{aid}.meta.yaml']
+        miss = [str(p) for p in files if not p.exists()]
+        if miss:
+            raise SystemExit('thiếu file asset để đẩy Drive: ' + ', '.join(miss))
+        for p in files:
+            r = subprocess.run([*cmd, str(p), remote], capture_output=True, text=True)
+            if r.returncode != 0:
+                raise SystemExit(f'rclone copy lỗi ({p.name}): {r.stderr[-300:]}')
+        return [p.name for p in files]
+    cmd += ['--include', '*.png', '--include', '*.meta.yaml', '--exclude', 'index.yaml', str(d), remote]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise SystemExit(f'rclone copy kho asset lỗi: {r.stderr[-300:]}')
+    return [f'{d} -> {remote}']
+
+
+def lib_pull(aid: str = '', dry_run: bool = False) -> list[str]:
+    """Kéo asset từ Drive về cache local bằng `rclone copy` (không bao giờ xóa local) rồi giữ trần cache ≤ 2 GB."""
+    import subprocess  # noqa: PLC0415
+    d = lib_dir()
+    d.mkdir(parents=True, exist_ok=True)
+    remote = lib_remote()
+    _guard_rclone_lib(remote)
+    cmd = ['rclone', 'copy']
+    if dry_run:
+        cmd.append('--dry-run')
+    if aid:
+        cmd += ['--include', f'{aid}.png', '--include', f'{aid}.meta.yaml', remote, str(d)]
+    else:
+        cmd += ['--include', '*.png', '--include', '*.meta.yaml', '--exclude', 'index.yaml', remote, str(d)]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise SystemExit(f'rclone copy kéo kho asset lỗi: {r.stderr[-300:]}')
+    if not dry_run:
+        lib_prune_cache(d=d)
+    return [f'{remote} -> {d}']
 
 
 def lib_add(src: Path, aid: str, subject: str, method: str, source: str, license_: str, url: str = '', edit: str = '',
             prompt: str = '', model: str = '', named: bool = False, episode: str = '', refs: str = '', review_ok: bool = False) -> Path:
-    """Chép asset ĐẠT vào kho chung + ghi index.yaml (nguồn, giấy phép từng file). Không ghi đè id đã có."""
+    """Chép asset ĐẠT vào kho chung dưới khóa ~/.space-studio/locks/asset_lib.lock + ghi per-asset sidecar
+    `<aid>.meta.yaml` (và cập nhật local index.yaml cho tương thích ngược). Không ghi đè id đã có."""
     if method not in ('a', 'b', 'c'):
         raise SystemExit('--method: a = ảnh thật cắt nền, b = mô hình 3D NASA chụp ra PNG, c = 9router')
     if not source or not license_:
@@ -238,20 +387,27 @@ def lib_add(src: Path, aid: str, subject: str, method: str, source: str, license
         raise SystemExit(f"{src.name} chưa ĐẠT kiểm mép: {'; '.join(r['errors'])}")
     d = lib_dir()
     d.mkdir(parents=True, exist_ok=True)
-    idx_p = d / 'index.yaml'
-    idx = rz.load_yaml(idx_p) or {}
-    if aid in idx:
-        raise SystemExit(f'id {aid} đã có trong kho ({idx[aid].get("file")}); chọn id khác')
-    dst = d / f'{aid}.png'
-    shutil.copy2(src, dst)
-    idx[aid] = {k: v for k, v in {
-        'file': dst.name, 'subject': subject, 'method': {'a': 'ảnh thật cắt nền', 'b': 'mô hình 3D NASA', 'c': '9router'}[method],
-        'origin': {'a': 'real_cutout', 'b': 'nasa3d', 'c': 'ai'}[method],  # cùng trường images.yaml (sổ lỗi 80)
-        'tool': f'9router/{model}' if method == 'c' else '',
-        'source': source, 'url': url, 'license': license_, 'edit': edit, 'prompt': prompt, 'model': model, 'refs': refs, 'named': named,
-        'real_footage': method in ('a', 'b'), 'from_episode': episode, 'added': date.today().isoformat(),
-        'cutout': {k2: r['metrics'][k2] for k2 in ('halo', 'soft')}}.items() if v not in ('', None)}
-    rz.save_yaml(idx_p, idx)
+    with _asset_lib_lock():
+        meta_p = d / f'{aid}.meta.yaml'
+        idx_p = d / 'index.yaml'
+        idx = rz.load_yaml(idx_p) or {}
+        if meta_p.exists() or aid in idx:
+            raise SystemExit(f'id {aid} đã có trong kho ({(idx.get(aid) or {}).get("file", f"{aid}.png")}); chọn id khác')
+        dst = d / f'{aid}.png'
+        shutil.copy2(src, dst)
+        entry = {k: v for k, v in {
+            'id': aid, 'file': dst.name, 'subject': subject,
+            'method': {'a': 'ảnh thật cắt nền', 'b': 'mô hình 3D NASA', 'c': '9router'}[method],
+            'origin': {'a': 'real_cutout', 'b': 'nasa3d', 'c': 'ai'}[method],  # cùng trường images.yaml (sổ lỗi 80)
+            'tool': f'9router/{model}' if method == 'c' else '',
+            'source': source, 'url': url, 'license': license_, 'edit': edit, 'prompt': prompt, 'model': model,
+            'refs': refs, 'named': named, 'real_footage': method in ('a', 'b'), 'from_episode': episode,
+            'channel': rz.default_channel(), 'added': date.today().isoformat(),
+            'cutout': {k2: r['metrics'][k2] for k2 in ('halo', 'soft')}}.items() if v not in ('', None)}
+        rz.save_yaml(meta_p, entry)
+        idx[aid] = {k: v for k, v in entry.items() if k != 'id'}
+        rz.save_yaml(idx_p, idx)
+    lib_prune_cache(d=d)
     return dst
 
 
@@ -282,6 +438,15 @@ def main():
     p.add_argument('--refs', default='', help='ảnh/bản vẽ tham chiếu (vật có tên)')
     p.add_argument('--review-ok', action='store_true', help='soi "đúng chi tiết" đã ĐẠT')
     p.add_argument('--episode', default='')
+    sub.add_parser('lib-list')
+    p = sub.add_parser('lib-push')
+    p.add_argument('--id', default='')
+    p.add_argument('--dry-run', action='store_true')
+    p = sub.add_parser('lib-pull')
+    p.add_argument('--id', default='')
+    p.add_argument('--dry-run', action='store_true')
+    p = sub.add_parser('lib-prune-cache')
+    p.add_argument('--max-gb', type=float, default=None)
     a = ap.parse_args()
     if a.cmd == 'file':
         res = [check_file(Path(f)) for f in a.files]
@@ -307,7 +472,17 @@ def main():
     if a.cmd == 'lib-add':
         dst = lib_add(Path(a.file), a.id, a.subject, a.method, a.source, a.license, a.url, a.edit, a.prompt, a.model, a.named,
                       a.episode, a.refs, a.review_ok)
-        print(f'đã vào kho asset: {dst}')
+        print(f'đã vào kho asset: {dst} (+ {dst.with_suffix(".meta.yaml").name})')
+    if a.cmd == 'lib-list':
+        for k, v in sorted(lib_entries().items()):
+            print(f"{k:28} {v.get('origin', '?'):12} {v.get('license', '')}  {v.get('subject', '')}")
+    if a.cmd == 'lib-push':
+        print('đã đẩy (rclone copy):', ', '.join(lib_push(a.id, a.dry_run)))
+    if a.cmd == 'lib-pull':
+        print('đã kéo (rclone copy):', ', '.join(lib_pull(a.id, a.dry_run)))
+    if a.cmd == 'lib-prune-cache':
+        rem = lib_prune_cache(a.max_gb)
+        print(f'dọn cache kho asset: xóa {len(rem)} PNG cũ ({", ".join(rem[:10])})')
 
 
 if __name__ == '__main__':

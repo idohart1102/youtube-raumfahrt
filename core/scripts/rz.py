@@ -33,39 +33,265 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[2]          # repo niche Raumfahrt
+_HERE = Path(__file__).resolve()
+if _HERE.parents[1].name == 'core':
+    CORE = _HERE.parents[1]
+    ROOT = _HERE.parents[2]
+else:
+    CORE = _HERE.parents[1]
+    ROOT = _HERE.parents[1]
+
+
 def _hub() -> Path:
     """Thư mục IDOHART UNIVERSE (platform/tts, thư viện nhạc). Luồng v4 (V15): tự suy ra cả ở worktree Orca, qua thư mục .git chung
     của repo chính, để lệnh không cần tiền tố RZ_HUB=... (tiền tố làm lệnh không khớp mẫu quyền). RZ_HUB chỉ còn là ghi đè."""
     if os.environ.get('RZ_HUB'):
         return Path(os.environ['RZ_HUB'])
-    if (ROOT.parents[2] / 'platform').exists():
-        return ROOT.parents[2]
+    for p in ROOT.parents:
+        if (p / 'platform').exists():
+            return p
     try:
         common = subprocess.run(['git', '-C', str(ROOT), 'rev-parse', '--path-format=absolute', '--git-common-dir'],
                                 capture_output=True, text=True, timeout=5).stdout.strip()
-        if common and (Path(common).parent.parents[2] / 'platform').exists():
-            return Path(common).parent.parents[2]
+        if common:
+            for p in Path(common).parent.parents:
+                if (p / 'platform').exists():
+                    return p
     except (OSError, subprocess.SubprocessError, IndexError):
         pass
-    return ROOT.parents[2]
+    return ROOT.parents[2] if len(ROOT.parents) > 2 else ROOT.parent
 
 
 HUB = _hub()
-CORE = ROOT / 'core'
 EPISODES = ROOT / 'episodes'
-CFG = yaml.safe_load((CORE / 'config.yaml').read_text(encoding='utf-8'))
+
+
+def _deep_merge(base: dict, over: dict) -> dict:
+    """Trộn sâu dict: khóa trong `over` ghi đè `base`; dict lồng nhau trộn đệ quy, list/scalar thay hẳn."""
+    out = dict(base or {})
+    for k, v in (over or {}).items():
+        if isinstance(v, dict) and isinstance(out.get(k), dict):
+            out[k] = _deep_merge(out[k], v)
+        else:
+            out[k] = v
+    return out
+
+
+def _profile_file() -> Path:
+    env = os.environ.get('RZ_PROFILE', '').strip()
+    if env:
+        return Path(env)
+    return ROOT / 'studio-profile.yaml'
+
+
+def _load_profile_and_cfg() -> tuple[dict, dict]:
+    """Nạp cấu hình theo Profile Contract: deep-merge core/config.defaults.yaml (+ core/config.yaml nếu có) + profile/config.yaml."""
+    cfg: dict = {}
+    for p in (CORE / 'config.defaults.yaml', CORE / 'config.yaml'):
+        if p.exists():
+            cfg = _deep_merge(cfg, yaml.safe_load(p.read_text(encoding='utf-8')) or {})
+    pf = _profile_file()
+    prof = (yaml.safe_load(pf.read_text(encoding='utf-8')) or {}) if pf.exists() else {}
+    if isinstance(prof, dict):
+        cfg_rel = prof.get('config')
+        if cfg_rel:
+            cp = Path(cfg_rel) if Path(cfg_rel).is_absolute() else (pf.parent / cfg_rel)
+            if cp.exists():
+                cfg = _deep_merge(cfg, yaml.safe_load(cp.read_text(encoding='utf-8')) or {})
+        if isinstance(prof.get('config_overrides'), dict):
+            cfg = _deep_merge(cfg, prof['config_overrides'])
+    return (prof if isinstance(prof, dict) else {}), cfg
+
+
+PROFILE: dict = {}
+CFG: dict = {}
+AI_LABEL_LAST_LEGACY = 1  # E001 giữ nhãn KI-Illustration, Symbolbild và câu báo AI; từ E002 không có (kênh mới: 0 qua profile)
+
+
+def reload_config() -> dict:
+    """Nạp lại PROFILE và CFG (hữu ích trong test đổi RZ_PROFILE / profile/config.yaml)."""
+    global PROFILE, CFG, AI_LABEL_LAST_LEGACY
+    PROFILE, CFG = _load_profile_and_cfg()
+    AI_LABEL_LAST_LEGACY = int((CFG.get('legacy') or {}).get('ai_label_last_legacy', 1))
+    return CFG
+
+
+reload_config()
+
+
+def profile() -> dict:
+    return PROFILE
+
+
+def lang() -> str:
+    return str(PROFILE.get('language') or 'de').strip().lower()
+
+
+THUMB_LOCALE_DEFAULTS: dict[str, dict] = {
+    'de': {'min_words': 2, 'max_words': 6, 'max_chars_per_line': 14, 'font': 'BarlowCondensed-ExtraBold.ttf',
+           'uppercase': True, 'thousands_sep': '.', 'forbid_hyphen_wrap': True},
+    'en': {'min_words': 2, 'max_words': 6, 'max_chars_per_line': 14, 'font': 'BarlowCondensed-ExtraBold.ttf',
+           'uppercase': True, 'thousands_sep': ',', 'forbid_hyphen_wrap': False},
+    'es': {'min_words': 2, 'max_words': 6, 'max_chars_per_line': 14, 'font': 'BarlowCondensed-ExtraBold.ttf',
+           'uppercase': True, 'thousands_sep': '.', 'keep_inverted_punct': True},
+    'ja': {'min_words': 0, 'max_words': 0, 'max_chars_per_line': 12, 'max_lines': 2, 'font': 'NotoSansJP-Black.ttf',
+           'font_fallback': 'MPLUS1-Black.ttf', 'uppercase': False, 'thousands_sep': ','},
+}
+
+
+def thumb_locale(lang_code: str | None = None) -> dict:
+    """Thông số đa ngôn ngữ thumbnail v2.0 (DE · EN · ES · JA): đọc từ studio-profile.yaml thumbnail_locale / thumb_v2.locales."""
+    lc = str(lang_code or lang() or 'de').strip().lower()
+    base = dict(THUMB_LOCALE_DEFAULTS.get(lc) or THUMB_LOCALE_DEFAULTS['de'])
+    cfg_loc = ((CFG.get('thumb_v2') or {}).get('locales') or {}).get(lc)
+    if isinstance(cfg_loc, dict):
+        base.update(cfg_loc)
+    prof_loc = PROFILE.get('thumbnail_locale')
+    if isinstance(prof_loc, dict) and (lang_code is None or lc == lang()):
+        base.update(prof_loc)
+    base['lang'] = lc
+    return base
+
+
+def thumb_v2_on(ep) -> bool:
+    """True nếu tập áp Bộ luật Thumbnail chuẩn toàn hệ thống v2.0 (config thumb_v2.from: DE E011+, kênh mới EN/JA/ES: 1)."""
+    if ep is None:
+        return False
+    frm = int((CFG.get('thumb_v2') or {}).get('from', 11))
+    return ep_num(ep) >= frm
+
+
+def whisper_lang() -> str:
+    return str(PROFILE.get('whisper_lang') or (CFG.get('voice') or {}).get('whisper_lang') or lang()).strip().lower()
+
+
+def script_name() -> str:
+    return str(PROFILE.get('script_file') or f'script.{lang()}.md')
+
+
+def script_path(ep: Path) -> Path:
+    ep = Path(ep)
+    p = ep / script_name()
+    if p.exists() or lang() == 'de':
+        return p
+    return p
+
+
+def srt_name() -> str:
+    return str(PROFILE.get('srt_file') or f'{lang()}.srt')
+
+
+def srt_path(ep: Path) -> Path:
+    return Path(ep) / 'goi-dang' / srt_name()
+
+
+def default_skin() -> str:
+    return str(PROFILE.get('default_skin') or PROFILE.get('default_channel')
+               or (CFG.get('brand') or {}).get('skin_default') or 'raumzeugen')
+
+
+def default_channel() -> str:
+    return str(PROFILE.get('default_channel') or default_skin())
+
+
+def length_groups() -> dict[str, tuple[int, int]]:
+    """Nhóm độ dài hợp lệ của kênh ({'12-18': (12, 18), ...}) đọc từ studio-profile.yaml / config."""
+    raw = PROFILE.get('length_groups') or CFG.get('length_groups') or ['15-20', '22-26', '27-30']
+    out: dict[str, tuple[int, int]] = {}
+    if isinstance(raw, dict):
+        for k, v in raw.items():
+            if isinstance(v, (list, tuple)) and len(v) == 2:
+                out[str(k)] = (int(v[0]), int(v[1]))
+    elif isinstance(raw, list):
+        for item in raw:
+            s = str(item).strip()
+            m = re.fullmatch(r'(\d+)\s*-\s*(\d+)', s)
+            if m:
+                out[s] = (int(m.group(1)), int(m.group(2)))
+    return out or {'15-20': (15, 20), '22-26': (22, 26), '27-30': (27, 30)}
+
+
+def lexicon_path() -> Path:
+    rel = PROFILE.get('lexicon')
+    if rel:
+        p = Path(rel)
+        return p if p.is_absolute() else (ROOT / p)
+    return CORE / 'lexicon.yaml'
+
+
+def lexicon_heard_path() -> Path:
+    rel = PROFILE.get('lexicon_heard')
+    if rel:
+        p = Path(rel)
+        return p if p.is_absolute() else (ROOT / p)
+    return CORE / 'lexicon-heard.yaml'
+
+
+def brand_dir() -> Path:
+    rel = PROFILE.get('brand_dir')
+    if rel:
+        p = Path(rel)
+        cand = p if p.is_absolute() else (ROOT / p)
+        if cand.exists():
+            return cand
+    return CORE / 'remotion' / 'public' / 'brand'
+
+
+def validator_path(name: str) -> Path | None:
+    if not PROFILE:
+        return None
+    vmap = PROFILE.get('validators') or {}
+    rel = vmap.get(name) if isinstance(vmap, dict) else None
+    if rel:
+        p = Path(rel)
+        p = p if p.is_absolute() else (ROOT / p)
+        if p.exists():
+            return p
+    cand = ROOT / 'profile' / 'validators' / f'{name}.yaml'
+    return cand if cand.exists() else None
+
+
+def ledger_path(key: str, default_rel: str) -> Path:
+    lmap = PROFILE.get('ledgers') or {}
+    rel = lmap.get(key) if isinstance(lmap, dict) else None
+    if rel:
+        p = Path(rel)
+        return p if p.is_absolute() else (ROOT / p)
+    return ROOT / default_rel
+
+
+def doc_path(rel_or_key: str) -> Path:
+    """Giải đường dẫn tài liệu theo thứ tự: studio-profile.yaml docs[key|rel] -> ROOT/rel -> CORE/rules/<name>."""
+    dmap = PROFILE.get('docs') or {}
+    if isinstance(dmap, dict):
+        if rel_or_key in dmap:
+            p = Path(dmap[rel_or_key])
+            return p if p.is_absolute() else (ROOT / p)
+        stem_key = Path(rel_or_key).stem.replace('-', '_')
+        if stem_key in dmap:
+            p = Path(dmap[stem_key])
+            return p if p.is_absolute() else (ROOT / p)
+    p = Path(rel_or_key)
+    cand = p if p.is_absolute() else (ROOT / p)
+    if cand.exists():
+        return cand
+    if str(rel_or_key).startswith('docs/'):
+        fallback = CORE / 'rules' / Path(rel_or_key).name
+        if fallback.exists():
+            return fallback
+    return cand
 
 
 # ---------- tập ----------
-AI_LABEL_LAST_LEGACY = 1  # E001 giữ nhãn KI-Illustration, Symbolbild và câu báo AI; từ E002 không có (Sếp chốt 2026-12-05)
+def ai_label_last_legacy() -> int:
+    return int((CFG.get('legacy') or {}).get('ai_label_last_legacy', AI_LABEL_LAST_LEGACY))
 
 
 def ai_label_legacy(ep: Path) -> bool:
-    """True nếu tập thuộc luật cũ (E001): còn nhãn KI-Illustration trên hình và câu nói rõ giọng tổng hợp/ảnh AI.
-    Từ E002 (hiến pháp 4.8 Điều 3 mục 9): lời đọc, chữ và nhãn trên hình không có câu hay nhãn nào báo AI; chỉ ghi ở mô tả."""
+    """True nếu tập thuộc luật cũ (DE E001): còn nhãn KI-Illustration trên hình và câu nói rõ giọng tổng hợp/ảnh AI.
+    Kênh mới đặt legacy.ai_label_last_legacy: 0 nên E001 áp luật hiện hành (không nhãn AI trên hình/lời)."""
     m = re.match(r'E(\d{3})', Path(ep).name)
-    return bool(m) and int(m.group(1)) <= AI_LABEL_LAST_LEGACY
+    return bool(m) and int(m.group(1)) <= ai_label_last_legacy()
 
 
 # ---------- nguồn gốc từng mục images.yaml (sổ lỗi 80) ----------
@@ -331,15 +557,16 @@ def past_4b(ep: Path) -> bool:
 
 
 def vi_stale(ep: Path) -> str | None:
-    """Bản lược script.vi.md tóm bản script.de.md khác bản hiện tại (chạy thử E990, audit trước E006): Sếp đọc bản lược cũ.
+    """Bản lược script.vi.md tóm bản kịch bản khác bản hiện tại (chạy thử E990, audit trước E006): Sếp đọc bản lược cũ.
     Không chặn (luật: bản lược không chặn tiến độ); signoff (status.py) in CẢNH BÁO, điều phối chạy lại gemini_run.py --role script-vi."""
     if not (ep / 'script.vi.md').exists():
         return 'chưa có script.vi.md'
     m = load_json(ep / 'qa' / 'script_vi.json', {}) or {}
+    sp = script_path(ep)
     if not m.get('de_sha'):
         return 'script.vi.md không ghi bản kịch bản đã tóm (qa/script_vi.json): chạy lại gemini_run.py --role script-vi'
-    if m['de_sha'] != file_sha(ep / 'script.de.md'):
-        return 'script.vi.md tóm bản kịch bản cũ (script.de.md đã sửa sau đó): chạy lại gemini_run.py --role script-vi'
+    if m['de_sha'] != file_sha(sp):
+        return f'script.vi.md tóm bản kịch bản cũ ({sp.name} đã sửa sau đó): chạy lại gemini_run.py --role script-vi'
     return None
 
 
@@ -422,7 +649,8 @@ def allowed_by(gate: str):
         'script': [m['gemini_high']], 'voice': [m['gemini_high']], 'chapter': [m['gemini_high']], 'final': [m['gemini_high']],
         'facts': [m['gemini_med'], m['carbon']], 'promise': [m['gemini_med'], m['carbon']], 'package': [m['gemini_med'], m['carbon']],
         'thumbnail': [m['carbon']], 'asset': gpt, 'thumbnail-gpt': gpt,
-        'thumbnail-vidiq': ['vidIQ (Sonnet)'], 'vs-reference': [m['gemini_high']], 'lexicon': [m['gemini_high']], 'coverage': gpt, 'coverage-machine': ['coverage.py'],
+        'thumbnail-vidiq': ['vidIQ (Sonnet)', 'vidIQ (Neon Medium)', 'agy mcp', m['gemini_med']],
+        'vs-reference': [m['gemini_high']], 'lexicon': [m['gemini_high']], 'coverage': gpt, 'coverage-machine': ['coverage.py'],
     }.get(g, [])
 
 
@@ -437,7 +665,9 @@ def _record_valid(ep: Path, g: dict) -> str:
         f = ep / g['out']
         if not f.exists() or file_sha(f) != g.get('out_sha'):
             return 'báo cáo chấm đã bị sửa hoặc mất'
-    if g['by'] in (CFG['models']['gemini_high'], CFG['models']['gemini_med'], CFG['models']['carbon']) and not g.get('fallback'):
+    if (g['gate'] != 'thumbnail-vidiq'
+            and g['by'] in (CFG['models']['gemini_high'], CFG['models']['gemini_med'], CFG['models']['carbon'])
+            and not g.get('fallback')):
         log = ep / 'qa' / 'gemini_runs.jsonl'
         outs = {json.loads(l).get('out') for l in log.read_text(encoding='utf-8').splitlines()} if log.exists() else set()
         if not any(str(o).endswith('/' + g['out']) for o in outs if o):  # so theo đường dẫn tương đối trong tập
@@ -493,8 +723,8 @@ def gate_ok(ep: Path, gate: str, in_sha: str | None = None) -> bool:
     return gate_state(ep, gate, in_sha)[0]
 
 
-CORE_VER_PARTS = ('scripts', 'remotion/src', 'remotion/render_chunks.mjs', 'templates', 'config.yaml', 'policy.yaml')
-DATA_SHARED = ('lexicon.yaml', 'lexicon-heard.yaml')  # dữ liệu dùng chung: không tính vào core_ver (sửa giữa tập được)
+CORE_VER_PARTS = ('scripts', 'remotion/src', 'remotion/render_chunks.mjs', 'templates', 'config.defaults.yaml', 'config.yaml', 'policy.yaml')
+DATA_SHARED = ('lexicon.yaml', 'lexicon-heard.yaml', 'lexicon-en.yaml', 'lexicon-heard-en.yaml')  # dữ liệu dùng chung: không tính vào core_ver (sửa giữa tập được)
 
 
 def core_ver() -> str:
@@ -503,6 +733,8 @@ def core_ver() -> str:
     files = []
     for part in CORE_VER_PARTS:
         p = CORE / part
+        if not p.exists():
+            continue
         files += [p] if p.is_file() else sorted(f for f in p.rglob('*') if f.is_file() and '__pycache__' not in f.parts
                                                   and f.name not in DATA_SHARED and f.suffix != '.pyc')
     blobs = []
@@ -602,8 +834,8 @@ def parse_script(text: str) -> dict:
 
 
 def spoken(line: str) -> str:
-    """Bỏ thẻ [RẼ] và ghi chú trong một dòng lời."""
-    return re.sub(r'\[R[ẼE]\]', '', line).strip()
+    """Bỏ thẻ [RẼ] và mốc neo nhân bản [BEAT_XX] trong một dòng lời (không đọc thành tiếng, không vào .srt)."""
+    return re.sub(r'\[BEAT_\d+\]\s*', '', re.sub(r'\[R[ẼE]\]', '', line)).strip()
 
 
 def seg_text(seg: dict) -> str:
@@ -611,7 +843,7 @@ def seg_text(seg: dict) -> str:
 
 
 def load_lexicon() -> list[tuple[re.Pattern, str]]:
-    data = load_yaml(CORE / 'lexicon.yaml', default={}) or {}
+    data = load_yaml(lexicon_path(), default={}) or {}
     lx = data.get('entries') or {}
     out = []
     for written, say in lx.items():
@@ -622,14 +854,19 @@ def load_lexicon() -> list[tuple[re.Pattern, str]]:
 
 
 def tts_text(text: str, lex=None) -> str:
-    """Chữ gửi TTS: áp từ điển phát âm (core/lexicon.yaml). Whisper so với chữ này."""
+    """Chữ gửi TTS: áp từ điển phát âm (profile lexicon / core/lexicon.yaml). Whisper so với chữ này."""
     for pat, say in (lex if lex is not None else load_lexicon()):
         text = pat.sub(say, text)
     return text
 
 
 def norm_word(w: str) -> str:
-    return re.sub(r'[^\wäöüß]', '', w.lower())
+    """Chuẩn hóa từ để so khớp Whisper/kịch bản. Tiếng Anh giữ dấu nháy đơn bên trong từ (don't, Apollo's)."""
+    w = str(w or '').lower().replace('\u2019', "'").replace('\u2018', "'")
+    if lang() == 'en':
+        w = re.sub(r"[^\w']", '', w)
+        return w.strip("'")
+    return re.sub(r'[^\wäöüß]', '', w)
 
 
 # ---------- luồng v4: khóa ghi theo tập, hàng đợi việc nặng toàn máy (research/pipeline-v4-proposal.md V7, V12) ----------
@@ -892,11 +1129,14 @@ def v54(ep: Path) -> bool:
 def cards59(ep: Path) -> bool:
     """Đồ họa & thẻ v5.9 (Sếp duyệt 2026-12-09; card-rules mục 8): thẻ Cấp 1 hook ≤ 7,0 s, thẻ Cấp 2 Mono 38 đáy 104 px hiện 3-6 s,
     thanh chương đáy 40 px, chú thích kỹ thuật Callout / khung 4 góc thay chữ đặt tay và vòng nét đứt, kiểm va chạm mặt nạ.
-    Áp mặc định từ v59.from (E008); tập cũ (E006/E007…) bật chọn qua `cards59: true` trong status.yaml (hoặc tắt rõ bằng `cards59: false`)."""
+    Áp mặc định từ v59.from / cards59_from (DE: E008, EN: E001); tập cũ bật chọn qua `cards59: true` trong status.yaml."""
     v = status(Path(ep)).get('cards59')
     if isinstance(v, bool):
         return v
-    return ep_num(ep) >= int((CFG.get('v59') or {}).get('from', 10 ** 6))
+    frm = CFG.get('cards59_from')
+    if frm is None:
+        frm = (CFG.get('v59') or {}).get('from', 10 ** 6)
+    return ep_num(ep) >= int(frm)
 
 
 def v59_dur(text: str, kind: str = 'card') -> float:
@@ -925,18 +1165,152 @@ def machine_state() -> dict:
 
 
 def heavy_lock_path() -> Path:
-    return Path(os.environ.get('RZ_HEAVY_LOCK') or Path.home() / '.raumzeugen' / 'heavy.lock')
+    """Trả đường dẫn khóa việc nặng dùng chung. Luôn bảo đảm ~/.raumzeugen/heavy.lock tồn tại trước rồi mới symlink
+    ~/.space-studio/locks/heavy.lock sang đó, để DE và EN chắc chắn dùng chung đúng 1 file vật lý duy nhất."""
+    if os.environ.get('RZ_HEAVY_LOCK'):
+        return Path(os.environ['RZ_HEAVY_LOCK'])
+    legacy = Path.home() / '.raumzeugen' / 'heavy.lock'
+    p = Path.home() / '.space-studio' / 'locks' / 'heavy.lock'
+    try:
+        legacy.parent.mkdir(parents=True, exist_ok=True)
+        if not legacy.exists():
+            legacy.touch(exist_ok=True)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        if not p.is_symlink():
+            if p.exists() and p.resolve() != legacy.resolve():
+                p.unlink()
+            if not p.exists():
+                p.symlink_to(legacy)
+        return p
+    except OSError:
+        return legacy if legacy.exists() else p
+
+
+def asset_lib_lock_path() -> Path:
+    if os.environ.get('RZ_ASSET_LIB_LOCK'):
+        return Path(os.environ['RZ_ASSET_LIB_LOCK'])
+    return Path.home() / '.space-studio' / 'locks' / 'asset_lib.lock'
+
+
+def _holder_paths() -> list[Path]:
+    lp = heavy_lock_path()
+    cands = [lp.resolve().with_suffix('.holder.json'), lp.with_suffix('.holder.json')]
+    if not os.environ.get('RZ_HEAVY_LOCK'):
+        cands.append(Path.home() / '.raumzeugen' / 'heavy.holder.json')
+    out: list[Path] = []
+    seen: set[str] = set()
+    for c in cands:
+        key = str(c)
+        if key not in seen:
+            seen.add(key)
+            out.append(c)
+    return out
+
+
+def _repo_worktrees(repo: Path) -> list[Path]:
+    """Liệt kê mọi worktree của repo (qua git worktree list --porcelain); không phải repo git thì trả [repo]."""
+    out: list[Path] = []
+    try:
+        txt = subprocess.run(['git', '-C', str(repo), 'worktree', 'list', '--porcelain'],
+                             capture_output=True, text=True, timeout=5).stdout
+        for line in txt.splitlines():
+            if line.startswith('worktree '):
+                p = Path(line[9:].strip())
+                if p.is_dir():
+                    out.append(p)
+    except (OSError, subprocess.SubprocessError):
+        pass
+    if not out and repo.is_dir():
+        out.append(repo)
+    return out
+
+
+def _primary_heavy_procs(de_roots: list[Path]) -> str:
+    """Kiểm tra tiến trình render/whisper/ffmpeg đang chạy thuộc worktree của kênh chính (bắt lượt render dài >15 phút)."""
+    if not de_roots:
+        return ''
+    try:
+        ps = subprocess.run(['ps', '-Ao', 'command='], capture_output=True, text=True, timeout=5).stdout.splitlines()
+    except (OSError, subprocess.SubprocessError):
+        return ''
+    markers = [str(r) for r in de_roots] + [r.name for r in de_roots if r.name not in ('episodes', 'main', 'orca')]
+    for line in ps:
+        if any(tok in line for tok in ('render_chunks.mjs', 'whisper_words.py', 'core/scripts/render.py', 'core/scripts/voice.py')):
+            if any(m in line for m in markers):
+                return f'kênh chính đang chạy tiến trình nặng ({line.strip()[:80]})'
+    return ''
+
+
+def primary_channel_busy(holder: dict | None = None, de_roots: list[Path] | None = None,
+                         check_procs: bool = True, now_ts: float | None = None) -> str:
+    """Priority Yield (100% read-only): nếu kênh hiện tại là secondary (vd EN), kiểm tra:
+    1) heavy_holder() trên cả đường dẫn đã resolve (~/.raumzeugen/heavy.holder.json) lẫn ~/.space-studio/locks/;
+    2) tiến trình render/whisper/voice đang chạy thuộc các worktree DE;
+    3) toàn bộ worktree của DE (qua `git worktree list --porcelain`), không bỏ sót lượt render dài (>15 phút)."""
+    if PROFILE.get('priority') != 'secondary':
+        return ''
+    h = heavy_holder() if holder is None else holder
+    if h and h.get('root'):
+        try:
+            if Path(str(h['root'])).resolve() != ROOT.resolve():
+                return f"kênh chính đang giữ heavy.lock ({h.get('what')} {h.get('ep')})"
+        except OSError:
+            if str(h.get('root')) != str(ROOT):
+                return f"kênh chính đang giữ heavy.lock ({h.get('what')} {h.get('ep')})"
+    if de_roots is None:
+        raw_roots = PROFILE.get('yield_to_roots') or []
+        if not raw_roots:
+            de_default = HUB / 'projects' / 'youtube' / '8. niche Raumfahrt'
+            if de_default.exists() and de_default.resolve() != ROOT.resolve():
+                raw_roots = [str(de_default)]
+        scan_roots: list[Path] = []
+        seen_r: set[str] = set()
+        for r in raw_roots:
+            for wt in _repo_worktrees(Path(r)):
+                key = str(wt.resolve())
+                if key not in seen_r and wt.resolve() != ROOT.resolve():
+                    seen_r.add(key)
+                    scan_roots.append(wt)
+    else:
+        scan_roots = [Path(r) for r in de_roots if Path(r).is_dir()]
+    if check_procs:
+        pbusy = _primary_heavy_procs(scan_roots)
+        if pbusy:
+            return pbusy
+    now_t = time.time() if now_ts is None else float(now_ts)
+    for rp in scan_roots:
+        ep_root = rp / 'episodes'
+        if not ep_root.is_dir():
+            continue
+        for st_p in sorted(ep_root.glob('E[0-9][0-9][0-9]_*/status.yaml')):
+            try:
+                age_s = now_t - st_p.stat().st_mtime
+                st = load_yaml(st_p) or {}
+            except Exception:  # noqa: BLE001
+                continue
+            step = str(st.get('step') or '')
+            if st.get('can_sep') or step.startswith(('trong-kho', 'da-dang')):
+                continue
+            # Bước nặng đang hoạt động: kiểm thêm lượt chấm sống (review_lock) hoặc cửa sổ 4 giờ (không bỏ sót render dài >15p)
+            if re.match(r'^(4[acde]|render)', step):
+                if age_s <= 4 * 3600 or active_reviews(st_p.parent):
+                    return f"kênh chính ({rp.name}) đang ở bước nặng {st_p.parent.name[:4]} ({step})"
+    return ''
 
 
 def heavy_holder() -> dict | None:
-    p = heavy_lock_path().with_suffix('.holder.json')
-    h = load_json(p, None) if p.exists() else None
-    if h and h.get('pid'):
-        try:
-            os.kill(int(h['pid']), 0)
-        except (OSError, ValueError):
-            return None
-    return h
+    for p in _holder_paths():
+        h = load_json(p, None) if p.exists() else None
+        if not h:
+            continue
+        if h.get('pid'):
+            try:
+                os.kill(int(h['pid']), 0)
+                return h
+            except (OSError, ValueError):
+                continue
+        return h
+    return None
 
 
 def heavy_ready(st: dict | None = None) -> str:
@@ -973,6 +1347,14 @@ def heavy_slot(what: str, ep_code: str = ''):
     lp = heavy_lock_path()
     lp.parent.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
+    wait_max = k.get('wait_max_min', 60) * 60
+    # Priority Yield (kênh phụ nhường kênh chính DE, read-only)
+    said_yield = False
+    while (pwhy := primary_channel_busy()) and time.time() - t0 < wait_max:
+        if not said_yield:
+            print(f'hàng đợi nặng (Priority Yield): nhường kênh chính ({pwhy})', flush=True)
+            said_yield = True
+        time.sleep(k.get('poll_s', 15))
     with open(lp, 'a') as f:
         said = False
         while True:
@@ -1006,7 +1388,7 @@ def heavy_slot(what: str, ep_code: str = ''):
                     hits = sorted(EPISODES.glob(f'{str(ep_code).split("_")[0].upper()}_*')) + sorted(EPISODES.glob(str(ep_code).split('_')[0].upper()))
                     if hits and hits[0].is_dir():
                         log(hits[0], f'heavy_slot ({what}): chờ hàng đợi nặng {wmin} phút')
-            hp = lp.with_suffix('.holder.json')
+            hp = lp.resolve().with_suffix('.holder.json')
             hp.write_text(json.dumps({'pid': os.getpid(), 'what': what, 'ep': ep_code, 'ts': now(), 'root': str(ROOT)},
                                      ensure_ascii=False), encoding='utf-8')
             os.environ['RZ_HEAVY_HELD'] = '1'

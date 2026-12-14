@@ -4,6 +4,7 @@
 // ghi vào docs/bo-ao.md, chạy thử một tập giả dưới 60 giây trước khi dùng cho tập thật.
 import {C, FONT, LOOK} from './theme';
 import type {LogoSkin} from './components/LogoBug'; // [logo]
+import {EXTRA_SKINS} from './skins.extra'; // [optin]
 
 export type Skin = {
   name: string;
@@ -31,6 +32,7 @@ export const SKINS: Record<string, Skin> = {
     logo: {src: 'brand/raumzeugen-r-bug-color-256.png', size: 88, right: 52, top: 44, opacity: 0.8, fade: 0}, // [logo] Sếp chốt 2026-12-06: 3 màu, đậm 80% (Sếp đổi từ 85% cùng ngày); Sếp sửa 2026-12-06: hiện liên tục cả video, không ẩn, không mờ
   },
 };
+Object.assign(SKINS, EXTRA_SKINS); // [optin]
 
 export const applySkin = (name?: string): Skin => {
   const sk = SKINS[name ?? 'raumzeugen'];

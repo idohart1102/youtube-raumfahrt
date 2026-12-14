@@ -297,7 +297,7 @@ def main():
         a.draft = True
     ep = rz.episode_dir(a.episode)
     rz.guard(ep)
-    sc = rz.parse_script((ep / 'script.de.md').read_text(encoding='utf-8'))
+    sc = rz.parse_script(rz.script_path(ep).read_text(encoding='utf-8'))
     oton = rz.load_yaml(ep / 'oton.yaml')
     foot = rz.load_yaml(ep / 'footage.yaml')
     imgs = rz.load_yaml(ep / 'images.yaml')
@@ -485,7 +485,7 @@ def main():
     src_lines = ['QUELLEN'] + [f'Bild- und Tonmaterial: {x}' for x in lines] + \
         ['Musik: YouTube Audio Library', 'Vollständige Quellen in der Videobeschreibung']
     episode = {
-        'episode': rz.code_of(ep), 'skin': rz.status(ep).get('skin') or 'raumzeugen', 'fps': rz.CFG['render']['fps'], 'width': rz.CFG['render']['width'],
+        'episode': rz.code_of(ep), 'skin': rz.status(ep).get('skin') or rz.default_skin(), 'fps': rz.CFG['render']['fps'], 'width': rz.CFG['render']['width'],
         'height': rz.CFG['render']['height'], 'duration': duration, 'legacyAiLabel': rz.ai_label_legacy(ep),
         'legacySymbolbild': rz.symbolbild_legacy(ep),
         **({'labels3': True, 'captionShow': float(rz.CFG['captions'].get('show', 3.5)),
@@ -543,7 +543,7 @@ def main():
     rz.save_json(b / 'plan_src.json', {'edl_sha': rz.file_sha(plan_path), 'draft': bool(a.draft),
                                        'plan': plan_path.name, 'ts': rz.now()})
     (ep / 'goi-dang').mkdir(exist_ok=True)
-    (ep / 'goi-dang' / 'de.srt').write_text(make_srt(tl), encoding='utf-8')
+    rz.srt_path(ep).write_text(make_srt(tl), encoding='utf-8')
     chap_txt = '\n'.join(f"{mmss(0 if i == 0 else c['start'])} {c['title'] or 'Prolog'}" for i, c in enumerate(chs))
     (ep / 'goi-dang' / 'chapters.txt').write_text(chap_txt + '\n', encoding='utf-8')
     rz.set_status(ep, duration_s=duration, scenes=len(scenes))

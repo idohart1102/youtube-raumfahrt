@@ -89,10 +89,11 @@ def merge_short(sents, ww, k0=0):
 
 def mocs(ep, chapter):
     """[(mốc id, đoạn, chỉ số câu, câu, mốc at, giây đầu trong đoạn, độ dài giây)] của chương."""
-    sc = rz.parse_script((ep / 'script.de.md').read_text(encoding='utf-8'))
+    sp = rz.script_path(ep)
+    sc = rz.parse_script(sp.read_text(encoding='utf-8'))
     ch = next((c for c in sc['chapters'] if c['id'] == chapter), None)
     if not ch:
-        sys.exit(f'không có chương {chapter} trong script.de.md')
+        sys.exit(f'không có chương {chapter} trong {sp.name}')
     out = []
     wpm = rz.CFG['voice'].get('words_per_min', 130)
     for it in ch['items']:

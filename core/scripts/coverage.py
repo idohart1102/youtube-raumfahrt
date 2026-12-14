@@ -56,7 +56,7 @@ def sentences(text):
 
 
 def segs(ep):
-    sc = rz.parse_script((ep / 'script.de.md').read_text(encoding='utf-8'))
+    sc = rz.parse_script(rz.script_path(ep).read_text(encoding='utf-8'))
     return [(it['id'], rz.seg_text(it)) for ch in sc['chapters'] for it in ch['items'] if it['type'] == 'seg']
 
 

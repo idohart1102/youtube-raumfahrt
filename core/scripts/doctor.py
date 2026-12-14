@@ -125,10 +125,13 @@ def board() -> list[dict]:
 
 def retired_hits() -> list[str]:
     pats = [(re.compile(r['pat'], re.I), r['note']) for r in ((rz.CFG.get('v4') or {}).get('retired') or [])]
-    files = [rz.ROOT / 'AGENTS.md'] + sorted((rz.ROOT / 'docs').glob('*.md')) + sorted((rz.ROOT / '.agents' / 'skills').glob('*/SKILL.md'))
+    files = ([rz.ROOT / 'AGENTS.md'] if (rz.ROOT / 'AGENTS.md').exists() else []) + \
+        sorted((rz.ROOT / 'docs').glob('*.md')) + \
+        sorted((rz.ROOT / 'profile' / 'docs').glob('*.md')) + \
+        sorted((rz.ROOT / '.agents' / 'skills').glob('*/SKILL.md'))
     hits = []
     for f in files:
-        if f.name in ('decisions.md', 'error-log.md'):  # sổ ghi lịch sử: được nhắc luật cũ
+        if not f.exists() or f.name in ('decisions.md', 'error-log.md'):  # sổ ghi lịch sử: được nhắc luật cũ
             continue
         for n, line in enumerate(f.read_text(encoding='utf-8').splitlines(), 1):
             if any(h in line for h in LEGACY_HINTS) or re.match(r'\s*- \d+\.\d+ \(\d{4}-', line):  # dòng lịch sử phiên bản
@@ -142,9 +145,10 @@ def retired_hits() -> list[str]:
 def script_refs() -> list[str]:
     """Tên script .py được nhắc trong luật, skill, brief, cấu hình và code mà không có file (audit trước E006: render.py nhắc
     script dựng tập không tồn tại). Sổ lịch sử (decisions, error-log) được nhắc tên cũ."""
-    have = {p.name for d in ('core/scripts', 'core/tests') for p in (rz.ROOT / d).glob('*.py')} | \
+    have = {p.name for d in (rz.CORE / 'scripts', rz.CORE / 'scripts' / 'adaptation', rz.CORE / 'tests') for p in d.glob('*.py')} | \
         {p.name for p in (rz.ROOT / '.agents' / 'skills').rglob('*.py')}
-    files = [rz.ROOT / 'AGENTS.md', rz.CORE / 'config.yaml', rz.CORE / 'runner_perms.yaml'] + sorted((rz.ROOT / 'docs').glob('*.md')) + \
+    files = [rz.ROOT / 'AGENTS.md', rz.CORE / 'config.yaml', rz.CORE / 'config.defaults.yaml', rz.CORE / 'runner_perms.yaml'] + \
+        sorted((rz.ROOT / 'docs').glob('*.md')) + sorted((rz.ROOT / 'profile' / 'docs').glob('*.md')) + \
         sorted((rz.ROOT / '.agents' / 'skills').glob('*/SKILL.md')) + sorted((rz.CORE / 'templates' / 'briefs').glob('*.md')) + \
         sorted((rz.CORE / 'scripts').glob('*.py'))
     out = []
@@ -166,11 +170,90 @@ def role_misses() -> list[str]:
             path = sp.partition('#')[0]
             if path.startswith('@'):
                 continue
-            if not (rz.ROOT / path).exists():
+            resolved = rz.lexicon_path() if path == 'core/lexicon.yaml' else rz.doc_path(path)
+            if not resolved.exists():
                 miss.append(f'{role}: {path}')
-            elif '#' in sp and '## ' + sp.partition('#')[2] not in (rz.ROOT / path).read_text(encoding='utf-8'):
+            elif '#' in sp and '## ' + sp.partition('#')[2] not in resolved.read_text(encoding='utf-8'):
                 miss.append(f'{role}: {path} không có mục "## {sp.partition("#")[2]}" (người chấm nhận cả file, sổ lỗi 65)')
     return miss
+
+
+def core_manifest_problems() -> list[str]:
+    """Kiểm khớp SHA256 từng file trong core/.core-manifest.json (cấm sửa tay lệch Bộ Máy Lõi; loại trừ lexicon*.yaml)."""
+    mp = rz.CORE / '.core-manifest.json'
+    if not mp.exists():
+        return []
+    man = rz.load_json(mp, {}) or {}
+    files_sha = man.get('files_sha256') or {}
+    bad = []
+    import hashlib  # noqa: PLC0415
+    for rel, want in sorted(files_sha.items()):
+        if Path(rel).name in rz.DATA_SHARED:
+            continue
+        p = rz.ROOT / rel
+        if not p.exists():
+            bad.append(f'{rel}: thiếu file (khai trong core/.core-manifest.json)')
+            continue
+        got = hashlib.sha256(p.read_bytes()).hexdigest()
+        if got != want:
+            bad.append(f'{rel}: SHA256 lệch Lõi ({got[:12]} ≠ {want[:12]}); sửa ở space-studio-core rồi chạy core_sync.py')
+    return bad
+
+
+def _parse_semver(tag: str) -> tuple[int, int, int] | None:
+    m = re.match(r'^v?(\d+)\.(\d+)\.(\d+)', str(tag or '').strip())
+    return (int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
+
+
+def core_lag_warning() -> str:
+    """Cảnh báo nếu kênh tụt sau tag Lõi mới nhất > 1 phiên bản phụ (Profile Contract mục 12)."""
+    mp = rz.CORE / '.core-manifest.json'
+    if not mp.exists():
+        return ''
+    man = rz.load_json(mp, {}) or {}
+    cur = _parse_semver(man.get('tag', ''))
+    if not cur:
+        return ''
+    core_repo = rz.profile().get('core_repo') or str(rz.ROOT.parent / 'space-studio-core')
+    cp = Path(core_repo) if Path(core_repo).is_absolute() else (rz.ROOT / core_repo)
+    if not (cp / '.git').exists():
+        return ''
+    try:
+        tags = subprocess.run(['git', '-C', str(cp), 'tag', '--list', 'v*'], capture_output=True, text=True, timeout=5).stdout.splitlines()
+    except (OSError, subprocess.SubprocessError):
+        return ''
+    parsed = [(v, t) for t in tags if (v := _parse_semver(t)) is not None]
+    if not parsed:
+        return ''
+    latest_v, latest_t = max(parsed, key=lambda x: x[0])
+    if latest_v[0] > cur[0] or (latest_v[0] == cur[0] and latest_v[1] - cur[1] > 1):
+        return (f"CẢNH BÁO tụt phiên bản Lõi: kênh đang ở {man.get('tag')} trong khi space-studio-core đã có {latest_t} "
+                '(lệch > 1 phiên bản phụ); chạy core_sync.py ở khoảng nghỉ giữa tập')
+    return ''
+
+
+def en_quota_guard(q: dict | None = None, mode: str = 'standalone') -> dict:
+    """Công thức chặn cứng Quỹ tuần Claude cho kênh phụ/EN (Final v7.0 mục 4 & Phụ lục C):
+    quỹ_7_ngày + $140 (dự phòng DE 48h) + đệm_EN ($35 adapt / $60 standalone) <= $1.000 (exit 75 nếu vượt)."""
+    q = q or claude_quota()
+    qcfg = ((rz.CFG.get('v54') or {}).get('quota') or {})
+    de_res = float(qcfg.get('de_reserve_usd', 140.0))
+    buf = float(qcfg.get('en_buffer_adapt_usd', 35.0) if mode == 'adapt' else qcfg.get('en_buffer_standalone_usd', 60.0))
+    cap = float(qcfg.get('en_cap_usd', 1000.0))
+    projected = round(float(q['total_usd']) + de_res + buf, 2)
+    ok = projected <= cap
+    return {
+        'ok': ok,
+        'mode': mode,
+        'total_usd': q['total_usd'],
+        'de_reserve_usd': de_res,
+        'en_buffer_usd': buf,
+        'projected_usd': projected,
+        'cap_usd': cap,
+        'exit_code': 0 if ok else 75,
+        'detail': (f"quỹ 7 ngày ${q['total_usd']:,.2f} + dự phòng DE ${de_res:,.0f} + đệm EN ({mode}) ${buf:,.0f} "
+                   f"= ${projected:,.2f} {'≤' if ok else '>'} trần ${cap:,.0f}"),
+    }
 
 
 def auto_purge(ms: dict | None = None, dry: bool = False) -> list[str]:
@@ -352,8 +435,10 @@ def format_quota(q: dict) -> str:
 
 # ---------- V7 (v5.4): Pre-flight kiểm tra tài nguyên & credit trước khi mở tập (--preflight) ----------
 def _probe_tts(min_credits: int) -> dict:
+    strict_sec = rz.profile().get('priority') == 'secondary'
     if not shutil.which('tts'):
-        return {'status': 'CẢNH BÁO', 'ok': True, 'credits': None, 'detail': 'không thấy lệnh tts trong PATH'}
+        return {'status': 'ĐỎ' if strict_sec else 'CẢNH BÁO', 'ok': not strict_sec, 'credits': None,
+                'detail': 'không thấy lệnh tts trong PATH' + (' (kênh phụ bắt buộc đọc được số dư TTS)' if strict_sec else '')}
     try:
         r = subprocess.run(['tts', 'credits'], capture_output=True, text=True, timeout=4)
         raw = (r.stdout or '') + '\n' + (r.stderr or '')
@@ -372,14 +457,15 @@ def _probe_tts(min_credits: int) -> dict:
             if m_num:
                 credits = float(m_num.group(1).replace(',', ''))
         if credits is None:
-            return {'status': 'CẢNH BÁO', 'ok': True, 'credits': None,
+            return {'status': 'ĐỎ' if strict_sec else 'CẢNH BÁO', 'ok': not strict_sec, 'credits': None,
                     'detail': f'không đọc được số dư KingCong TTS (rc={r.returncode}): {raw.strip()[:120]}'}
         if credits < min_credits:
             return {'status': 'ĐỎ', 'ok': False, 'credits': credits,
                     'detail': f'KingCong TTS chỉ còn {credits:,.0f} credits (< {min_credits}): nạp thêm trước khi mở tập'}
         return {'status': 'XANH', 'ok': True, 'credits': credits, 'detail': f'KingCong TTS còn {credits:,.0f} credits (≥ {min_credits})'}
     except (OSError, subprocess.SubprocessError) as e:
-        return {'status': 'CẢNH BÁO', 'ok': True, 'credits': None, 'detail': f'không gọi được `tts credits`: {e}'}
+        return {'status': 'ĐỎ' if strict_sec else 'CẢNH BÁO', 'ok': not strict_sec, 'credits': None,
+                'detail': f'không gọi được `tts credits`: {e}'}
 
 
 def _probe_agy() -> dict:
@@ -450,8 +536,27 @@ def _probe_vidiq(min_credits: int) -> dict:
             'detail': f'vidIQ còn {val:g} credits (≥ {min_credits})'}
 
 
-def preflight(probe_tts=None, probe_agy=None, probe_9router=None, probe_quota=None, probe_vidiq=None) -> dict:
-    """V7 (v5.4): kiểm nhanh tài nguyên & credit trước khi mở tập (< 10 giây), chạy song song các đầu dò."""
+def vidiq_en_allowed(need_credits: int = 10, n_episodes: int = 1, probe_fn=None) -> tuple[bool, str]:
+    """Chốt bảo vệ quỹ vidIQ cho kênh phụ EN (B4): luôn chừa cứng `vidiq_de_reserve` (120) cho DE.
+    Cần số dư rõ ràng >= max(vidiq_min_credits (130), 120 + need_credits * n_episodes).
+    Không đọc được số dư hoặc dưới sàn -> trả (False, lý do) để ép rẽ Nhánh B (allow_mcp=False)."""
+    if rz.profile().get('priority') != 'secondary':
+        return True, 'kênh chính'
+    pcfg = ((rz.CFG.get('v54') or {}).get('preflight') or {})
+    de_res = int(pcfg.get('vidiq_de_reserve', 120))
+    en_min = int(pcfg.get('vidiq_min_credits', 130))
+    req = max(en_min, de_res + int(need_credits) * max(1, int(n_episodes)))
+    res = (probe_fn or _probe_vidiq)(req)
+    cr = res.get('credits')
+    if cr is None:
+        return False, f'không đọc được số dư vidIQ (cần ≥ {req}, chừa {de_res} cho DE) -> rẽ Nhánh B (tắt MCP)'
+    if float(cr) < req:
+        return False, f'vidIQ chỉ còn {cr:g} credits < {req} (chừa {de_res} cho DE) -> rẽ Nhánh B (tắt MCP)'
+    return True, f'vidIQ còn {cr:g} credits (≥ {req})'
+
+
+def preflight(probe_tts=None, probe_agy=None, probe_9router=None, probe_quota=None, probe_vidiq=None, mode: str = 'standalone') -> dict:
+    """V7 (v5.4) + chốt bảo vệ đa kênh: kiểm nhanh tài nguyên, credit, sàn TTS/vidIQ và công thức quỹ tuần EN."""
     from concurrent.futures import ThreadPoolExecutor  # noqa: PLC0415
     pcfg = ((rz.CFG.get('v54') or {}).get('preflight') or {})
     tts_min = int(pcfg.get('tts_min_credits', 250))
@@ -463,13 +568,15 @@ def preflight(probe_tts=None, probe_agy=None, probe_9router=None, probe_quota=No
         f_q = ex.submit(probe_quota or claude_quota)
         f_vq = ex.submit(probe_vidiq or _probe_vidiq, vidiq_min)
         tts_r, agy_r, nr_r, q_r, vq_r = f_tts.result(), f_agy.result(), f_nr.result(), f_q.result(), f_vq.result()
-    ok = bool(tts_r['ok'] and agy_r['ok'] and nr_r['ok'])
+    eq = en_quota_guard(q_r, mode=mode) if rz.profile().get('priority') == 'secondary' else None
+    ok = bool(tts_r['ok'] and agy_r['ok'] and nr_r['ok'] and (eq is None or eq['ok']))
     return {
         'ok': ok,
         'tts': tts_r,
         'agy': agy_r,
         'ninerouter': nr_r,
         'quota': q_r,
+        'en_quota': eq,
         'vidiq': vq_r,
     }
 
@@ -482,6 +589,11 @@ def format_preflight(pf: dict) -> str:
         f"- Antigravity (agy): [{pf['agy']['status']}] {pf['agy']['detail']}",
         f"- 9router (GPT soi): [{pf['ninerouter']['status']}] {pf['ninerouter']['detail']}",
         f"- Claude tuần (7 ngày): [{q['level']}] ${q['total_usd']:,.2f} / VÀNG ${q['warn_usd']:,.0f} / ĐỎ ${q['red_usd']:,.0f}",
+    ]
+    if pf.get('en_quota'):
+        eq = pf['en_quota']
+        lines.append(f"- Chốt quỹ EN ({eq['mode']}): [{'XANH' if eq['ok'] else 'ĐỎ (exit 75)'}] {eq['detail']}")
+    lines += [
         f"- vidIQ: [{pf['vidiq']['status']}] {pf['vidiq']['detail']}",
         f"Kết luận pre-flight: {'ĐẠT' if pf['ok'] else 'CHẶN (có mục ĐỎ)'}",
     ]
@@ -495,15 +607,22 @@ def main():
     ap.add_argument('--no-purge', action='store_true', help='ổ thấp: chỉ chạy thử --purge-due, không xóa')
     ap.add_argument('--quota', action='store_true', help='V2 v5.4: báo cáo hạn mức tuần Claude toàn máy (7 ngày gần nhất, API-eq USD)')
     ap.add_argument('--preflight', action='store_true', help='V7 v5.4: kiểm tra nhanh tài nguyên & credit trước khi mở tập (< 10 s)')
+    ap.add_argument('--mode', choices=['adapt', 'standalone'], default='standalone', help='chế độ tập EN để tính đệm quỹ tuần Claude ($35/$60)')
     a = ap.parse_args()
     if a.quota and not a.preflight and not a.strict:
-        print(format_quota(claude_quota()))
+        q = claude_quota()
+        print(format_quota(q))
+        if rz.profile().get('priority') == 'secondary':
+            eq = en_quota_guard(q, mode=a.mode)
+            print(f"Chốt quỹ EN ({a.mode}): {'ĐẠT' if eq['ok'] else 'CHẶN'} — {eq['detail']}")
+            if not eq['ok']:
+                sys.exit(eq['exit_code'])
         return
     if a.preflight:
-        pf = preflight()
+        pf = preflight(mode=a.mode)
         print(format_preflight(pf))
         if not pf['ok']:
-            sys.exit(1)
+            sys.exit(75 if pf.get('en_quota') and not pf['en_quota']['ok'] else 1)
         if not a.strict:
             return
     ms = rz.machine_state()
@@ -557,10 +676,17 @@ def main():
     print(f'\n== Tên dùng mà không định nghĩa trong core/scripts, core/tests: {len(un)}')
     for m in un:
         print('  ' + m)
+    cm = core_manifest_problems()
+    print(f'\n== Khớp SHA Bộ Máy Lõi (.core-manifest.json): {len(cm)} lệch')
+    for m in cm:
+        print('  ' + m)
+    clag = core_lag_warning()
+    if clag:
+        print(f'\n{clag}')
     tl = tmp_leak()
     if tl:
         print(f'\nCẢNH BÁO thư mục thử sót: {tl}')
-    if a.strict and (hits or miss or rp or ec or sr or un):
+    if a.strict and (hits or miss or rp or ec or sr or un or cm):
         sys.exit(1)
 
 

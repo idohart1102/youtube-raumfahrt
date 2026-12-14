@@ -26,6 +26,7 @@ import argparse
 import csv
 import datetime as dt
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -39,30 +40,39 @@ import sigs
 D = rz.CFG['drive']
 P58 = rz.CFG.get('pack_v58') or {}
 SAU_DANG = 'goi-dang/sau-dang.md'
-SAU_DANG_PARTS = {  # tiêu đề mục bắt buộc trong goi-dang/sau-dang.md (sổ tay C.5, luật v5.8)
-    '## Angepinnter Kommentar': 'bình luận ghim tiếng Đức (câu hỏi gợi tranh luận gần cuối video)',
-    '## Bình luận ghim (dịch Việt)': 'bản dịch tiếng Việt của bình luận ghim',
-    '## End screen': 'gợi ý video end screen cùng mạch chủ đề',
-    '## Playlist': 'danh sách phát',
-}
+
+
+def _sau_dang_parts() -> dict[str, str]:
+    p58 = rz.CFG.get('pack_v58') or {}
+    pinned = str(p58.get('pinned_heading') or '## Angepinnter Kommentar')
+    return {
+        pinned: 'bình luận ghim ngôn ngữ chính (câu hỏi gợi tranh luận gần cuối video)',
+        '## Bình luận ghim (dịch Việt)': 'bản dịch tiếng Việt của bình luận ghim',
+        '## End screen': 'gợi ý video end screen cùng mạch chủ đề',
+        '## Playlist': 'danh sách phát',
+    }
+
+
+SAU_DANG_PARTS = _sau_dang_parts()
 
 
 def sau_dang_problems(ep) -> list[str]:
-    """Gói sau đăng (từ pack_v58.kho_from = E008): bình luận ghim Đức + Việt, gợi ý end screen, danh sách phát hợp lệ."""
-    if rz.ep_num(ep) < int(P58.get('kho_from', 8)):
+    """Gói sau đăng (từ pack_v58.kho_from): bình luận ghim + Việt, gợi ý end screen, danh sách phát hợp lệ."""
+    p58 = rz.CFG.get('pack_v58') or {}
+    if rz.ep_num(ep) < int(p58.get('kho_from', 8)):
         return []
     p = ep / SAU_DANG
     if not p.exists():
-        return [f'thiếu {SAU_DANG} (bình luận ghim Đức + Việt, gợi ý end screen, danh sách phát; sổ tay C.5)']
+        return [f'thiếu {SAU_DANG} (bình luận ghim + Việt, gợi ý end screen, danh sách phát; sổ tay C.5)']
     txt = p.read_text(encoding='utf-8')
     out = []
-    for h, why in SAU_DANG_PARTS.items():
+    for h, why in _sau_dang_parts().items():
         i = txt.find(h)
         body = txt[i + len(h):].split('\n## ')[0].strip() if i >= 0 else ''
         if not body:
             out.append(f'{SAU_DANG}: thiếu hoặc trống mục "{h}" ({why})')
-        elif h == '## Playlist' and not any(pl in body for pl in P58.get('playlists', [])):
-            out.append(f'{SAU_DANG}: danh sách phát phải là một trong {P58.get("playlists")}')
+        elif h == '## Playlist' and not any(pl in body for pl in p58.get('playlists', [])):
+            out.append(f'{SAU_DANG}: danh sách phát phải là một trong {p58.get("playlists")}')
     return out
 MEDIA = {'.mp4', '.mov', '.mp3', '.wav', '.png', '.jpg', '.jpeg', '.webp', '.m4a', '.f32'}
 
@@ -76,7 +86,13 @@ def title_of(ep):
     return re.sub(r'[\\/*?"<>|]', '', t).strip()
 
 
+def _guard_rclone(dest: str) -> None:
+    if os.environ.get('RZ_TEST_NO_REAL_DRIVE') == '1' and not str(dest).startswith(':local:'):
+        sys.exit(f'CHẶN AN TOÀN TEST: cấm gọi rclone tới Drive thật ({dest}) khi RZ_TEST_NO_REAL_DRIVE=1')
+
+
 def lsjson(dest):
+    _guard_rclone(dest)
     r = subprocess.run(['rclone', 'lsjson', dest], capture_output=True, text=True)
     if r.returncode != 0:
         return None
@@ -85,6 +101,7 @@ def lsjson(dest):
 
 def drive_md5(dest) -> dict:
     """{tên file: md5} trên Drive (rclone lsjson --hash). Rỗng khi lỗi hoặc remote không trả md5."""
+    _guard_rclone(dest)
     r = subprocess.run(['rclone', 'lsjson', '--hash', '--hash-type', 'MD5', dest], capture_output=True, text=True)
     try:
         return {x['Name']: (x.get('Hashes') or {}).get('md5', '').lower() for x in json.loads(r.stdout)}
@@ -113,6 +130,7 @@ def md5_verify(ep, dest, video) -> str:
 
 
 def file_ids(dest):
+    _guard_rclone(dest)
     r = subprocess.run(['rclone', 'lsjson', dest], capture_output=True, text=True)
     try:
         return {x['Name']: x.get('ID') for x in json.loads(r.stdout)}
@@ -121,7 +139,7 @@ def file_ids(dest):
 
 
 def kho_update(code, **cells):
-    p = rz.ROOT / 'docs' / 'kho.md'
+    p = rz.ledger_path('kho', 'docs/kho.md')
     lines = p.read_text(encoding='utf-8').splitlines()
     head = next(i for i, l in enumerate(lines) if l.startswith('| Mã |'))
     cols = [c.strip() for c in lines[head].strip('|').split('|')]
@@ -140,6 +158,7 @@ def kho_update(code, **cells):
 
 def drive_url(dest):
     """Link Drive thật của thư mục tập (chỉ người có quyền mở được; không tạo link công khai)."""
+    _guard_rclone(dest)
     parent, name = dest.rsplit('/', 1)
     r = subprocess.run(['rclone', 'lsjson', '--dirs-only', parent], capture_output=True, text=True)
     try:
@@ -151,8 +170,8 @@ def drive_url(dest):
 
 def record_music(ep):
     """Ghi bài nhạc đã dùng theo tập và bộ áo vào docs/music-used.tsv (plan_lint cảnh báo bài lặp trong 5 tập cùng kênh)."""
-    p = rz.ROOT / 'docs' / 'music-used.tsv'
-    code, skin = rz.code_of(ep), rz.status(ep).get('skin') or 'raumzeugen'
+    p = rz.ledger_path('music_used', 'docs/music-used.tsv')
+    code, skin = rz.code_of(ep), rz.status(ep).get('skin') or rz.default_skin()
     rows = [l for l in p.read_text(encoding='utf-8').splitlines()[1:] if l and not l.startswith(code + '\t')] if p.exists() else []
     for m in rz.load_json(ep / 'build' / 'audio_plan.json', {}).get('music', []):
         rows.append(f"{code}\t{skin}\t{m['file']}")
@@ -164,7 +183,7 @@ def check_signoff(ep):
     if not sig:
         sys.exit('chưa có qa/signoff.json: Opus chưa chốt (status.py signoff)')
     now = {'final_sha': rz.file_sha(ep / 'render' / 'final.mp4', 16), 'metadata_sha': rz.file_sha(ep / 'goi-dang' / 'metadata.md', 16),
-           'srt_sha': rz.file_sha(ep / 'goi-dang' / 'de.srt', 16),
+           'srt_sha': rz.file_sha(rz.srt_path(ep), 16),
            'thumbs': {sigs.thumb_base(p.name): rz.file_sha(p, 16) for p in rz.thumbs(ep)}}  # tên gốc: đổi tên theo điểm vidIQ không phải đổi ảnh
     sig = dict(sig, thumbs={sigs.thumb_base(n): h for n, h in (sig.get('thumbs') or {}).items()})
     if sigs.thumb_choice_active(ep):  # v5.0/v5.4: bản không chọn có thể đã dọn (Sếp có ghi pick); file còn lại phải đúng mã băm lúc chốt
@@ -236,7 +255,7 @@ def kho_note(ep, video, video_url, sig_pending):
 
 
 def record_footage(ep):
-    p = rz.ROOT / 'docs' / 'footage-used.tsv'
+    p = rz.ledger_path('footage_used', 'docs/footage-used.tsv')
     new = not p.exists()
     foot = rz.load_yaml(ep / 'footage.yaml')
     cuts = rz.load_json(ep / 'build' / 'cuts.json', [])
@@ -261,16 +280,21 @@ def deliver(a):
     bad_sd = sau_dang_problems(ep)
     if bad_sd:
         sys.exit('chưa đủ kho, gói sau đăng: ' + '; '.join(bad_sd))
-    if rz.ep_num(ep) >= 6 and not (rz.status(ep).get('metrics') or {}).get('steps'):  # A6 tổng kết E001-E005: số đo tập là đầu vào tổng kết
+    if rz.v4(ep) and not (rz.status(ep).get('metrics') or {}).get('steps'):  # A6 tổng kết E001-E005: số đo tập là đầu vào tổng kết
         sys.exit('chưa đủ kho: thiếu số đo tập (status.yaml metrics). Chạy status.py metrics <mã> --save rồi giao lại')
     sig_pending = (rz.load_json(ep / 'qa' / 'signoff.json') or {}).get('vidiq_pending')
     code, title = rz.code_of(ep), title_of(ep)
-    dest = f"{D['remote']}:{D['kho']}/{code} - {title}"
+    drv = D  # tôn trọng deliver.D khi test ghi đè sang :local
+    if os.environ.get('RZ_TEST_NO_REAL_DRIVE') == '1' and drv.get('remote') != ':local':
+        sys.exit(f"CHẶN AN TOÀN TEST: cấm chạm Drive thật ({drv.get('remote')}) khi RZ_TEST_NO_REAL_DRIVE=1")
+    p58 = rz.CFG.get('pack_v58') or {}
+    ch_suf = (rz.CFG.get('meta') or {}).get('chapter_file_suffix', 'kapitel.txt')
+    dest = f"{drv['remote']}:{drv['kho']}/{code} - {title}"
     video = f'{title}.mp4'
     plan = [(ep / 'render' / 'final.mp4', video), (ep / 'goi-dang' / 'metadata.md', f'{code}_metadata.md'),
-            (ep / 'goi-dang' / 'de.srt', f'{code}_de.srt'), (ep / 'goi-dang' / 'chapters.txt', f'{code}_kapitel.txt'),
+            (rz.srt_path(ep), f'{code}_{rz.srt_name()}'), (ep / 'goi-dang' / 'chapters.txt', f'{code}_{ch_suf}'),
             (ep / ban_dich.REL, title + ban_dich.SUFFIX)]
-    if rz.ep_num(ep) >= int(P58.get('kho_from', 8)):
+    if rz.ep_num(ep) >= int(p58.get('kho_from', 8)):
         plan.append((ep / SAU_DANG, f'{code}_sau-dang.md'))
     thumbs = chosen_thumbs(ep)
     if thumbs is None:
@@ -290,6 +314,7 @@ def deliver(a):
     if a.dry_run:
         return
     for s, t in plan:
+        _guard_rclone(dest)
         r = subprocess.run(['rclone', 'copyto', str(s), f'{dest}/{t}'], capture_output=True, text=True)
         if r.returncode != 0:
             sys.exit(f'rclone lỗi {t}: {r.stderr[-300:]}')
@@ -354,6 +379,7 @@ def deliver_thumb(a):
     if a.dry_run:
         return
     for s, t in plan:
+        _guard_rclone(dest)
         r = subprocess.run(['rclone', 'copyto', str(s), f'{dest}/{t}'], capture_output=True, text=True)
         if r.returncode != 0:
             sys.exit(f'rclone lỗi {t}: {r.stderr[-300:]}')
@@ -381,6 +407,7 @@ def deliver_dich(a):
     print(f'{"(thử) " if a.dry_run else ""}{ban_dich.REL} → {dest}/{name}')
     if a.dry_run:
         return
+    _guard_rclone(dest)
     r = subprocess.run(['rclone', 'copyto', str(src), f'{dest}/{name}'], capture_output=True, text=True)
     if r.returncode != 0:
         sys.exit(f'rclone lỗi: {r.stderr[-300:]}')
@@ -448,6 +475,7 @@ def restore(a):
     dest = rz.status(ep).get('drive_link')
     if not dest:
         sys.exit('tập chưa giao kho')
+    _guard_rclone(dest)
     for sub in ('voice', 'media/img', 'media/ref'):
         subprocess.run(['rclone', 'copy', f'{dest}/nguyen-lieu/{sub}', str(ep / sub)], check=False)
     subprocess.run([sys.executable, str(Path(__file__).parent / 'footage.py'), 'refetch', str(ep)], check=True)
@@ -459,10 +487,18 @@ def restore(a):
 def published(a):
     ep = rz.episode_dir(a.episode)
     st = rz.status(ep)
-    ao = (rz.ROOT / 'docs' / 'bo-ao.md').read_text(encoding='utf-8')
-    m = re.search(rf'^\|\s*`{re.escape(st.get("skin", ""))}`\s*\|\s*([^|]+?)\s*\|', ao, re.M)
-    if m and m.group(1).strip() != a.channel:
-        sys.exit(f'video mang bộ áo {st.get("skin")} của kênh {m.group(1).strip()}, không đăng lên {a.channel} (docs/bo-ao.md)')
+    ao_p = rz.ROOT / 'docs' / 'bo-ao.md'
+    if ao_p.exists():
+        ao = ao_p.read_text(encoding='utf-8')
+        m = re.search(rf'^\|\s*`{re.escape(st.get("skin", ""))}`\s*\|\s*([^|]+?)\s*\|', ao, re.M)
+        if m and m.group(1).strip() != a.channel:
+            sys.exit(f'video mang bộ áo {st.get("skin")} của kênh {m.group(1).strip()}, không đăng lên {a.channel} (docs/bo-ao.md)')
+    else:
+        prof = rz.profile()
+        exp_ch = prof.get('channel_name') or ''
+        exp_sk = prof.get('default_skin') or ''
+        if exp_ch and exp_sk and st.get('skin') == exp_sk and a.channel and a.channel != exp_ch:
+            sys.exit(f'video mang bộ áo {st.get("skin")} của kênh {exp_ch}, không đăng lên {a.channel} (studio-profile.yaml)')
     if st.get('thumb_hold_vidiq') and not st.get('thumb_delivered'):
         sys.exit('thumbnail chưa giao kho (chưa có điểm vidIQ): status.py vidiq rồi deliver.py thumb trước khi đăng')
     if sigs.thumb_choice_active(ep) and not st.get('thumb_delivered'):
@@ -470,6 +506,8 @@ def published(a):
     src = st.get('drive_link')
     dest = f"{D['remote']}:{D['published']}/{a.channel}/{Path(src.split(':', 1)[1]).name}"
     if not a.dry_run:
+        _guard_rclone(src)
+        _guard_rclone(dest)
         r = subprocess.run(['rclone', 'moveto', src, dest], capture_output=True, text=True)
         if r.returncode != 0:
             sys.exit(f'rclone lỗi: {r.stderr[-300:]}')

@@ -19,7 +19,12 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[1]
+if HERE.parent.name == 'core':
+    REPO = HERE.parents[1]
+    SCRIPTS = REPO / 'core' / 'scripts'
+else:
+    REPO = HERE.parent
+    SCRIPTS = REPO / 'scripts'
 
 
 def smoke_test_plan_lint_autofix(timeout: int = 120) -> tuple[int, str]:
@@ -91,13 +96,13 @@ def smoke_test_plan_lint_autofix(timeout: int = 120) -> tuple[int, str]:
         }), encoding='utf-8')
         env = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1', 'RZ_CORE_ANY': '1', 'TMPDIR': str(tmp)}
         # 1. --auto-fix --dry-run phải chạy sạch, không traceback
-        r1 = subprocess.run([sys.executable, str(REPO / 'core' / 'scripts' / 'plan_lint.py'), str(ep), '--auto-fix', '--dry-run'],
+        r1 = subprocess.run([sys.executable, str(SCRIPTS / 'plan_lint.py'), str(ep), '--auto-fix', '--dry-run'],
                             cwd=REPO, capture_output=True, text=True, timeout=timeout, env=env)
         out1 = (r1.stdout or '') + (r1.stderr or '')
         if r1.returncode != 0 or 'Traceback' in out1:
             return 1, f'dry-run failed (rc={r1.returncode}): {out1[-300:]}'
         # 2. --auto-fix đầy đủ (đi qua cả vòng _rows và cuối main() từng crash #117) phải KHÔNG crash Traceback/AttributeError
-        r2 = subprocess.run([sys.executable, str(REPO / 'core' / 'scripts' / 'plan_lint.py'), str(ep), '--auto-fix'],
+        r2 = subprocess.run([sys.executable, str(SCRIPTS / 'plan_lint.py'), str(ep), '--auto-fix'],
                             cwd=REPO, capture_output=True, text=True, timeout=timeout, env=env)
         out2 = (r2.stdout or '') + (r2.stderr or '')
         if 'Traceback' in out2 or 'AttributeError' in out2:
@@ -122,9 +127,13 @@ def main() -> int:
     for f in files:
         t0 = time.time()
         tmp = Path(tempfile.mkdtemp(prefix=f'rz-run-{f.stem}-'))
+        env = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1', 'TMPDIR': str(tmp), 'RZ_TEST_NO_REAL_DRIVE': '1'}
+        # Các bộ test hồi quy lõi DE cũ kiểm giá trị mặc định DE (config.defaults.yaml);
+        # test_profile_en_e001 và test_v4 (kiểm doctor --strict của repo hiện tại) chạy với profile thật của repo
+        if f.name not in ('test_profile_en_e001.py', 'test_v4.py') and (REPO / 'studio-profile.yaml').exists() and not os.environ.get('RZ_PROFILE'):
+            env['RZ_PROFILE'] = '/dev/null'
         try:
-            p = subprocess.run([sys.executable, str(f)], cwd=REPO, capture_output=True, text=True, timeout=a.timeout,
-                               env={**os.environ, 'PYTHONDONTWRITEBYTECODE': '1', 'TMPDIR': str(tmp)})
+            p = subprocess.run([sys.executable, str(f)], cwd=REPO, capture_output=True, text=True, timeout=a.timeout, env=env)
             rc, out = p.returncode, (p.stdout or '') + (p.stderr or '')
         except subprocess.TimeoutExpired as e:
             rc, out = 124, f'quá {a.timeout} s\n{e.stdout or ""}'

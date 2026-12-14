@@ -31,7 +31,11 @@ def main():
     a = ap.parse_args()
     if a.cmd == 'status':
         h = rz.heavy_holder()
+        print('khóa:', str(rz.heavy_lock_path()))
         print('hàng đợi nặng:', json.dumps(h, ensure_ascii=False) if h else 'trống')
+        pwhy = rz.primary_channel_busy()
+        if pwhy:
+            print('priority yield:', pwhy)
         print('máy:', json.dumps(rz.machine_state(), ensure_ascii=False))
         return
     argv = a.argv[1:] if a.argv[:1] == ['--'] else a.argv

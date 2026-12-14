@@ -217,13 +217,23 @@ def section(text, head):
     return text[i:j if j > 0 else None]
 
 
+def _resolve_role_file(ep, path: str) -> Path:
+    if path == '@script.de.md':
+        return rz.script_path(ep)
+    if path.startswith('@'):
+        return ep / path[1:]
+    if path == 'core/lexicon.yaml':
+        return rz.lexicon_path()
+    return rz.doc_path(path)
+
+
 def inline(ep, specs):
     parts = []
     for sp in specs:
         path, _, head = sp.partition('#')
         if ep is None and path.startswith('@'):
             continue
-        p = (ep / path[1:]) if path.startswith('@') else (rz.ROOT / path)
+        p = _resolve_role_file(ep, path)
         if not p.exists():
             if not path.startswith('@'):  # tờ luật của repo thiếu = người chấm chấm không có luật (sổ lỗi 65): dừng, không chạy
                 raise SystemExit(f'tờ luật {path} không có: người chấm sẽ không nhận luật (sổ lỗi 65); sửa ROLES trong gemini_run.py')
@@ -236,15 +246,35 @@ def inline(ep, specs):
             t = section(t, '## ' + head)
             if not t.strip() and not path.startswith('@'):
                 raise SystemExit(f'mục "## {head}" trong {path} rỗng hoặc đã đổi tên: người chấm sẽ không nhận luật (sổ lỗi 65)')
-        parts.append(f'=== FILE {path.lstrip("@")} ===\n{t.strip()}\n=== HẾT {path.lstrip("@")} ===')
+        parts.append(f'=== FILE {p.name if path.startswith("@") else path} ===\n{t.strip()}\n=== HẾT {p.name if path.startswith("@") else path} ===')
     return '\n\n'.join(parts)
+
+
+def golden_thumb_refs(lang_code: str | None = None) -> list[Path]:
+    """Trả 2 ảnh mẫu chuẩn từ core/assets/thumb-golden-refs/ theo ngôn ngữ kênh (Standard v2.0)."""
+    v2 = rz.CFG.get('thumb_v2') or {}
+    rel = str(v2.get('golden_refs_dir') or 'assets/thumb-golden-refs')
+    gdir = Path(rel) if Path(rel).is_absolute() else (rz.CORE / rel)
+    if not gdir.is_dir():
+        return []
+    lc = str(lang_code or rz.lang() or 'de').strip().lower()
+    cfg = rz.load_yaml(gdir / 'refs.yaml') or {}
+    picked = (cfg.get('by_lang') or {}).get(lc) or cfg.get('default') or []
+    out = [gdir / n for n in picked if (gdir / n).is_file()]
+    if len(out) < 2:
+        for p in sorted(gdir.glob('*.jpg')):
+            if p not in out:
+                out.append(p)
+            if len(out) >= 2:
+                break
+    return out[:2]
 
 
 def stage_media(ep, kind, run, chapter):
     """Chép media cần nghe/xem vào thư mục chạy. Trả danh sách tên file."""
     names = []
     if kind == 'voice':
-        sc = rz.parse_script((ep / 'script.de.md').read_text(encoding='utf-8'))
+        sc = rz.parse_script(rz.script_path(ep).read_text(encoding='utf-8'))
         for ch in sc['chapters']:  # ghép các đoạn của một chương thành một file để nghe liền
             segs = [ep / 'voice' / f"{it['id']}.mp3" for it in ch['items'] if it['type'] == 'seg']
             if not segs:  # chương chỉ có tiếng gốc
@@ -275,6 +305,11 @@ def stage_media(ep, kind, run, chapter):
         for p in rz.thumbs(ep):
             shutil.copy2(p, run / p.name)
             names.append(p.name)
+        if rz.thumb_v2_on(ep):  # v2.0: đính kèm 2 ảnh mẫu chuẩn để chấm "Độ giống phong cách ≥ 80/100"
+            for i, ref in enumerate(golden_thumb_refs(), 1):
+                dst = run / f'GOLDEN_REF_{i}_{ref.name}'
+                shutil.copy2(ref, dst)
+                names.append(f'{dst.name} (ảnh mẫu chuẩn v2.0 — đối chiếu Độ giống phong cách ≥ 80/100)')
     elif kind == 'final':
         pj = rz.load_json(ep / 'qa' / 'review' / 'parts.json', {})
         if pj.get('final_sha') != rz.file_sha(ep / 'render' / 'final.mp4', 16):
@@ -309,7 +344,7 @@ def vi_frame_problems(ep, text):
         P.append(f'thiếu dòng đầu "# {rz.code_of(ep)} – Bản lược tiếng Việt"')
     if not VI_TITLE.search(t):
         P.append('thiếu dòng "Tiêu đề: „<tiếng Đức>“ (<nghĩa Việt>). Khoảng <n> phút."')
-    n_ch = len(rz.parse_script((ep / 'script.de.md').read_text(encoding='utf-8'))['chapters'])
+    n_ch = len(rz.parse_script(rz.script_path(ep).read_text(encoding='utf-8'))['chapters'])
     paras = VI_PARA.findall(t)
     want = ['Mở đầu'] + [str(k) for k in range(1, n_ch)]
     got = ['Mở đầu' if p[0] == 'Mở đầu' else p[1] for p in paras]
@@ -575,7 +610,7 @@ def main():
             print('CẢNH BÁO script-vi lệch khung, chưa ghi script.vi.md:\n  ' + '\n  '.join(P))
         else:
             (ep / 'script.vi.md').write_text(vi_clean(reports[0]), encoding='utf-8')
-            rz.save_json(ep / 'qa' / 'script_vi.json', {'ts': rz.now(), 'de_sha': rz.file_sha(ep / 'script.de.md'), 'out': out.name})
+            rz.save_json(ep / 'qa' / 'script_vi.json', {'ts': rz.now(), 'de_sha': rz.file_sha(rz.script_path(ep)), 'out': out.name})
             rz.log(ep, f'script-vi: {model} tóm script.vi.md theo khung cố định ({out.name})')
             print(f'script.vi.md ← {out.name}')
     if a.role == 'ban-dich' and ep:  # v5.4: Gemini 4 Neon Low ("Neon Light") dịch goi-dang/ban-dich-vi.md

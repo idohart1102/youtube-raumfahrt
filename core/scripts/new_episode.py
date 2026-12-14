@@ -27,7 +27,8 @@ def used_codes() -> set[int]:
     nums = set()
     for r in roots:
         nums |= {int(m.group(1)) for p in (r / 'episodes').glob('E*') if (m := re.match(r'E(\d{3})_', p.name)) and int(m.group(1)) < 900}
-    kho = (rz.ROOT / 'docs' / 'kho.md').read_text(encoding='utf-8')
+    kho_p = rz.ledger_path('kho', 'docs/kho.md')
+    kho = kho_p.read_text(encoding='utf-8') if kho_p.exists() else ''
     nums |= {int(n) for n in re.findall(r'^\|\s*E(\d{3})\s*\|', kho, re.M)}
     nums |= {int(n) for n in re.findall(r'(?:^|/)ep[/-][Ee](\d{3})\b', br, re.M)}
     return nums
@@ -39,7 +40,7 @@ def next_code() -> str:
 
 
 def kho_add(code: str, topic: str, angle: str, skin: str, length_group: str = '') -> None:
-    p = rz.ROOT / 'docs' / 'kho.md'
+    p = rz.ledger_path('kho', 'docs/kho.md')
     txt = p.read_text(encoding='utf-8')
     row = f'| {code} | {topic} | {angle} | {skin} | {length_group} |  |  | đang làm |  |  |'  # sổ lỗi 30: ghi nhóm độ dài
     lines = txt.splitlines()
@@ -71,14 +72,16 @@ def main():
     ap.add_argument('--slug', required=True, help='chữ thường, gạch nối, không dấu')
     ap.add_argument('--topic', required=True)
     ap.add_argument('--angle', default='')
-    ap.add_argument('--length-group', default='', choices=['', '15-20', '22-26', '27-30'], help='nhóm độ dài từ phiếu đề xuất (hiến pháp Điều 7)')
-    ap.add_argument('--title-approved', default='', help='tiêu đề tiếng Đức Sếp đã duyệt cùng đề ở phiếu lô (bộ máy bản 5)')
+    lg_choices = [''] + list(rz.length_groups().keys())
+    ap.add_argument('--length-group', default='', choices=lg_choices, help='nhóm độ dài từ phiếu đề xuất (hiến pháp Điều 7)')
+    ap.add_argument('--title-approved', default='', help='tiêu đề Sếp đã duyệt cùng đề ở phiếu lô (bộ máy bản 5)')
     ap.add_argument('--title-by', default='', help='ai duyệt, ngày, nguồn phiếu (vd "Sếp, 2026-12-08, research/phieu-de-2026-12-08.md")')
-    ap.add_argument('--skin', default='raumzeugen', help='bộ áo = kênh đích (docs/bo-ao.md); Sếp chỉ định khi chọn đề')
+    ap.add_argument('--skin', default=rz.default_skin(), help='bộ áo = kênh đích; Sếp chỉ định khi chọn đề')
     ap.add_argument('--code', default='', help='mã tập MrBeast cấp (vd E006); bỏ trống thì máy lấy số lớn nhất đã dùng + 1')
     ap.add_argument('--allow-dirty-core', action='store_true', help='chỉ cho tập giả E9xx khi thử core/')
     ap.add_argument('--allow-behind', action='store_true', help='V8 v5.4: bỏ qua chặn tụt sau origin/main (chỉ khi thử/ngoại lệ)')
     ap.add_argument('--skip-preflight', action='store_true', help='V7 v5.4: bỏ qua pre-flight tài nguyên/credit (khi chạy test offline)')
+    ap.add_argument('--mode', choices=['adapt', 'standalone'], default='standalone', help='chế độ tập EN để tính đệm quỹ tuần Claude ($35/$60)')
     ap.add_argument('--phieu', default='', help='phiếu đề Sếp đã duyệt (research/phieu-de-<ngày>.md); kèm --de')
     ap.add_argument('--de', default='', help='số đề trong phiếu (vd 3): ước tư liệu thật < 75%% thì ghi sàn đề nghị Sếp đã duyệt '
                                          'vào status.yaml floor_override; phiếu thiếu sàn thì không mở tập (Sếp duyệt 2026-12-08)')
@@ -91,9 +94,19 @@ def main():
             sys.exit(behind_err)
     if not a.skip_preflight:
         import doctor  # noqa: PLC0415
-        pf = doctor.preflight()
+        pf = doctor.preflight(mode=a.mode)
         print(doctor.format_preflight(pf))
         if not pf['ok']:
+            if pf.get('en_quota') and not pf['en_quota']['ok']:
+                import runner  # noqa: PLC0415
+                eq = pf['en_quota']
+                hf = runner.write_weekly_limit_checkpoint(
+                    None,
+                    {'matched': eq['detail'], 'reset_hint': f"chờ quỹ 7 ngày dưới ${eq['cap_usd'] - eq['de_reserve_usd'] - eq['en_buffer_usd']:,.0f}"},
+                    session=f'new_episode ({a.slug})',
+                )
+                print(f'CHẶN QUỸ TUẦN EN (mã thoát 75): dừng sạch, không mở tập khi vượt trần bảo vệ kênh Đức (checkpoint: {hf}).', file=sys.stderr)
+                sys.exit(75)
             sys.exit('Pre-flight chưa đạt (có mục ĐỎ): xử lý trước khi mở tập hoặc truyền --skip-preflight khi chạy test offline.')
     fov = None
     if a.phieu:
@@ -116,6 +129,18 @@ def main():
         sys.exit(f'{code} đã có trong episodes/')
     ep = rz.EPISODES / f'{code}_{a.slug}'
     shutil.copytree(rz.CORE / 'templates' / 'episode', ep)
+    if rz.script_name() != 'script.de.md' and (ep / 'script.de.md').exists():
+        (ep / 'script.de.md').rename(ep / rz.script_name())
+    # Phủ bộ template riêng của kênh (vd profile/templates/episode cho EN: metadata.md tiếng Anh, script.en.md)
+    tpl_rel = rz.profile().get('episode_templates')
+    if tpl_rel:
+        tpl_dir = Path(tpl_rel) if Path(tpl_rel).is_absolute() else (rz.ROOT / tpl_rel)
+        if tpl_dir.is_dir():
+            for src_f in sorted(tpl_dir.rglob('*')):
+                if src_f.is_file():
+                    dst_f = ep / src_f.relative_to(tpl_dir)
+                    dst_f.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(src_f, dst_f)
     for d in ('voice', 'media/raw', 'media/img', 'media/ref', 'media/oton', 'qa', 'render', 'goi-dang/thumb'):
         (ep / d).mkdir(parents=True, exist_ok=True)
     for f in ep.rglob('*'):

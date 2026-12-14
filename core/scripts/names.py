@@ -13,7 +13,7 @@ from pathlib import Path
 
 import rz
 
-HEARD = rz.CORE / 'lexicon-heard.yaml'
+HEARD = rz.lexicon_heard_path()
 FOREIGN = re.compile(r'th|sh|ee|oo|ou|ea|ay|ey$|aw|ow$|^C[aou]|^Wh|[a-z]y[a-z]|^[A-Z][a-z]+ll$|^Mc')
 STOP = {'Kapitel', 'Und', 'Der', 'Die', 'Das', 'Ein', 'Eine', 'Im', 'In', 'Am', 'An', 'Auf', 'Mit', 'Von', 'Vom', 'Zum', 'Zur', 'Es',
         'Er', 'Sie', 'Wir', 'Ihr', 'Ich', 'Doch', 'Aber', 'Dann', 'Denn', 'Nach', 'Vor', 'Bei', 'Um', 'Als', 'Wie', 'Was', 'Wer',
@@ -23,11 +23,12 @@ STOP = {'Kapitel', 'Und', 'Der', 'Die', 'Das', 'Ein', 'Eine', 'Im', 'In', 'Am', 
 
 
 def heard() -> dict:
-    return (rz.load_yaml(HEARD, default={}) or {}).get('terms', {}) or {}
+    p = rz.lexicon_heard_path()
+    return (rz.load_yaml(p, default={}) or {}).get('terms', {}) or {}
 
 
 def lex_map() -> dict:
-    return {str(k): str(v) for k, v in (rz.load_yaml(rz.CORE / 'lexicon.yaml', default={}).get('entries', {}) or {}).items()}
+    return {str(k): str(v) for k, v in (rz.load_yaml(rz.lexicon_path(), default={}).get('entries', {}) or {}).items()}
 
 
 def say_of(term: str, lex: dict | None = None):
@@ -42,7 +43,7 @@ def is_heard(term: str, H: dict | None = None, lex: dict | None = None) -> bool:
 
 
 def spoken_lines(ep: Path) -> list[str]:
-    sc = rz.parse_script((ep / 'script.de.md').read_text(encoding='utf-8'))
+    sc = rz.parse_script(rz.script_path(ep).read_text(encoding='utf-8'))
     return [rz.spoken(l) for ch in sc['chapters'] for it in ch['items'] if it['type'] == 'seg' for l in it['lines']]
 
 

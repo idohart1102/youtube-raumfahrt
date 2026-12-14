@@ -24,10 +24,23 @@ from pathlib import Path
 
 import rz
 
-TSV = ['docs/footage-used.tsv', 'docs/music-used.tsv']
-TABLE = ['docs/kho.md', 'research/so-dong-goi.md']
-ERRLOG = 'docs/error-log.md'
-LEXICON = [('core/lexicon.yaml', 'entries'), ('core/lexicon.yaml', 'regex_entries'), ('core/lexicon-heard.yaml', 'terms')]  # F7 v5.2 + v5.4: gộp từ điển phát âm (cả regex_entries) về main sau mỗi tập
+def _rel_ledger(key: str, default: str) -> str:
+    p = rz.ledger_path(key, default)
+    return str(p.relative_to(rz.ROOT)) if p.is_relative_to(rz.ROOT) else default
+
+
+def _rel_lexicon() -> list[tuple[str, str]]:
+    lp = rz.lexicon_path()
+    lhp = rz.lexicon_heard_path()
+    l_rel = str(lp.relative_to(rz.ROOT)) if lp.is_relative_to(rz.ROOT) else 'core/lexicon.yaml'
+    lh_rel = str(lhp.relative_to(rz.ROOT)) if lhp.is_relative_to(rz.ROOT) else 'core/lexicon-heard.yaml'
+    return [(l_rel, 'entries'), (l_rel, 'regex_entries'), (lh_rel, 'terms')]
+
+
+TSV = [_rel_ledger('footage_used', 'docs/footage-used.tsv'), _rel_ledger('music_used', 'docs/music-used.tsv')]
+TABLE = [_rel_ledger('kho', 'docs/kho.md'), _rel_ledger('so_dong_goi', 'research/so-dong-goi.md')]
+ERRLOG = _rel_ledger('error_log', 'docs/error-log.md')
+LEXICON = _rel_lexicon()  # F7 v5.2 + v5.4 + Profile Contract: đọc từ studio-profile.yaml
 
 
 def git(*args, cwd=None, check=True):
@@ -188,14 +201,18 @@ def main():
     git('worktree', 'add', '--detach', str(wt), 'origin/main')
     try:
         changed, clashes, lex_conflicts = [], [], []
-        for rel in TSV + TABLE + [ERRLOG]:
+        tsv_list = [_rel_ledger('footage_used', 'docs/footage-used.tsv'), _rel_ledger('music_used', 'docs/music-used.tsv')]
+        table_list = [_rel_ledger('kho', 'docs/kho.md'), _rel_ledger('so_dong_goi', 'research/so-dong-goi.md')]
+        errlog_rel = _rel_ledger('error_log', 'docs/error-log.md')
+        lex_list = _rel_lexicon()
+        for rel in tsv_list + table_list + [errlog_rel]:
             sp, dp = src_root / rel, wt / rel
             if not sp.exists():
                 continue
             s, d = sp.read_bytes().decode('utf-8'), dp.read_bytes().decode('utf-8') if dp.exists() else ''  # giữ CRLF
-            if rel in TSV:
+            if rel in tsv_list:
                 out = merge_tsv(s, d, code)
-            elif rel in TABLE:
+            elif rel in table_list:
                 out = merge_table(s, d, code)
             else:
                 import errlog  # noqa: PLC0415
@@ -203,10 +220,11 @@ def main():
                 out, c = merge_errlog(s, d, code, taken)
                 clashes += c
             if out != d:
+                dp.parent.mkdir(parents=True, exist_ok=True)
                 dp.write_bytes(out.encode('utf-8'))
                 if rel not in changed:
                     changed.append(rel)
-        for rel, sec in LEXICON:
+        for rel, sec in lex_list:
             sp, dp = src_root / rel, wt / rel
             if not sp.exists():
                 continue
@@ -214,6 +232,7 @@ def main():
             out, lc = merge_lexicon(s, d, sec)
             lex_conflicts += lc
             if out != d:
+                dp.parent.mkdir(parents=True, exist_ok=True)
                 dp.write_bytes(out.encode('utf-8'))
                 if rel not in changed:
                     changed.append(rel)
