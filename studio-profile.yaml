@@ -1,4 +1,4 @@
-# Hồ sơ Kênh (Profile Contract — Space Studio Core v1.3.0)
+# Hồ sơ Kênh (Profile Contract — Space Studio Core v1.4.0)
 channel_id: raumzeugen
 channel_name: Raumzeugen
 language: de
@@ -45,6 +45,22 @@ thumb_brand:
     T4: 1.0
     T5: 0.8
   style_tone: "Raumzeugen DE — vàng rực #FFD400, khung 4 góc #FFD400, vùng chữ mặc định bl"
+
+cta_brand:
+  channel_name: "Raumzeugen"
+  signature: "Wir waren nicht dabei. Aber die Protokolle waren es. Das ist Raumzeugen."
+  pronoun: "du"
+  style_note: "Linh hoạt biến tấu cùng tinh thần biên bản/nhân chứng, dùng ngôi du, câu mời Like + Comment nối lại câu hỏi Nhịp 2."
+
+native_voice:
+  standard: "100% Native Spoken Documentary"
+  benchmark: "ARTE / Terra X / Simplicissimus (DACH cao cấp)"
+  pronoun: "du"
+  forbid:
+    - "Giọng hành chính khô cứng (Amtsdeutsch, kiểu 'Wer ..., kann ... abonnieren')"
+    - "Dấu vết dịch từ tiếng Anh/Việt (calque)"
+    - "Cấu trúc bị động rườm rà, câu văn viết sách giáo khoa"
+  scope: "Toàn bộ kịch bản và cả 3 nhịp CTA v6.0"
 
 ledgers:
   kho: docs/kho.md
