@@ -1,4 +1,4 @@
-# Hồ sơ Kênh (Profile Contract — Space Studio Core v1.1.0)
+# Hồ sơ Kênh (Profile Contract — Space Studio Core v1.3.0)
 channel_id: raumzeugen
 channel_name: Raumzeugen
 language: de
@@ -26,6 +26,25 @@ thumbnail_locale:
   thousands_sep: "."
   forbid_hyphen_wrap: true
   accent: yellow
+
+thumb_brand:
+  accent_color: "#FFD400"
+  accent_name: yellow
+  ice_color: "#8FD3FF"
+  line1_color: "#FFFFFF"
+  accessory_color: "#FFD400"
+  text_zone_default: bl
+  allowed_text_zones: ["bl", "tl", "bc"]
+  font: BarlowCondensed-ExtraBold.ttf
+  stroke_ratio: 0.062
+  stroke_color: "#000000"
+  layout_weights:
+    T1: 1.0
+    T2: 1.0
+    T3: 0.9
+    T4: 1.0
+    T5: 0.8
+  style_tone: "Raumzeugen DE — vàng rực #FFD400, khung 4 góc #FFD400, vùng chữ mặc định bl"
 
 ledgers:
   kho: docs/kho.md
