@@ -526,3 +526,14 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   - `storytelling_v15.py`: cập nhật miễn trừ `brand` ở 25 s cuối (`close_n`) nhận diện bằng tín hiệu CTA kết (Like/Comment/kênh chung chung hoặc `cta_brand.signature` mới không chứa tên kênh).
   - `studio-profile.yaml` (DE & EN): cập nhật `cta_brand.signature` bỏ hẳn tên kênh và khai rõ `forbidden_channel_names`.
 - **Phạm vi áp dụng:** từ `cta_v6.from` (DE `E013+`, EN `E001+`); không đụng `episodes/` lịch sử.
+
+### 2026-12-17 — Hook Standard v1.7: H1–H6 (`space-studio-core v1.7.0`)
+- **Người duyệt:** Sếp duyệt (2026-12-17) qua MrBeast; bản luật qua 3 vòng Neon High QC (62 → 91 → 94/100, 0 lỗi nặng). Đồng bộ cả DE & EN.
+- **Bằng chứng:** vidIQ 17/12/2026, 9/9 outlier EN 3–6 tháng ngách tàu vũ trụ (kênh nhỏ, bứt phá 25x–2.781x) xoay quanh 1 bí ẩn cụ thể; đọc 4 transcript (Rocketyard, Rewynd3D, Beyond Measure, Charlotte M. Quin). Nhãn **[S] cho EN**, **[T] cho DE** (không có outlier DE đúng ngách trong 6 tháng → ngoại suy).
+- **Nội dung:**
+  - Sổ tay A.4 thay "Hook: hai cách mặc định" bằng **H1–H6**: H1 giây 0–7 cảnh cụ thể (nơi chốn + người/vật + 1 con số) hoặc O-Ton tự rõ nghĩa; H2 khoảng trống trung tâm (câu hỏi hoặc câu khẳng định treo) trước giây 35 lời đọc ≈ 76 chữ DE / 90 từ EN và trước Nhịp 1 (mở bằng O-Ton ≥ 12 s: ≤ 20–25 s); H3 người/nhóm cụ thể ≤ 30 s, người có tên ≤ 90 s; H4 hé 1–3 vật chứng hoặc 1 độ vênh trước Nhịp 1; H5 neo lại mỗi 25–30% kèm bằng chứng mới; **H6 bỏ hook dài 95–140 s** (liệt kê điều lạ dời sang mở Chương 1 bằng câu khẳng định, lộ trình gộp vào câu Nhịp 1 dùng hết suất meta AI-09).
+  - `qc-checklist.md` Mục 1 (15đ): H1 4 · H2 5 · H3 3 (2 + 1) · H4 3; Mục 2: `H5` −1 mỗi dải 25–30% không neo, trong trần −6 v1.5; Mục 4 giữ nguyên (không chấm kép).
+  - Máy `hook_v17.py` (gọi từ `script_check.py`): chỉ cảnh báo/info, **0 `errs`**. Cờ rollback `hook_v17.enabled`.
+  - Giữ nguyên: L0–L7, AI-01…AI-15, CTA v6.0 (Nhịp 1 0:35–0:60), Ad-Safety, cấm tên kênh, Zero Spoiler, 100% Native.
+- **Phạm vi áp dụng (luật cứng 16/17):** DE từ **E013+**, EN từ **E003+** (`hook_v17.from`); tập cũ không bị chấm; không đụng `episodes/`.
+- **Hiệu lực:** thí nghiệm 3 tập; đo giữ chân 30 s / 60 s khi có số liệu; giữ hoặc bỏ sau 3 tập. CTA Nhịp 1 chỉ xét dời khi vidIQ nối kênh và có biểu đồ giữ chân phút 0–2 của ≥ 3 tập.
