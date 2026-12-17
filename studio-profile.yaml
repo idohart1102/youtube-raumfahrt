@@ -1,6 +1,7 @@
-# Hồ sơ Kênh (Profile Contract — Space Studio Core v1.5.0)
+# Hồ sơ Kênh (Profile Contract — Space Studio Core v1.6.1)
 channel_id: raumzeugen
 channel_name: Raumzeugen
+forbidden_channel_names: ["Raumzeugen", "Raumfahrt Archiv"]
 language: de
 whisper_lang: de
 priority: primary
@@ -51,9 +52,10 @@ thumb_brand:
 
 cta_brand:
   channel_name: "Raumzeugen"
-  signature: "Wir waren nicht dabei. Aber die Protokolle waren es. Das ist Raumzeugen."
+  forbidden_channel_names: ["Raumzeugen", "Raumfahrt Archiv"]
+  signature: "Wir waren nicht dabei. Aber die Protokolle waren es — und genau die holen wir hier auf dem Kanal wieder ans Licht."
   pronoun: "du"
-  style_note: "Linh hoạt biến tấu cùng tinh thần biên bản/nhân chứng, dùng ngôi du, câu mời Like + Comment nối lại câu hỏi Nhịp 2."
+  style_note: "Linh hoạt biến tấu cùng tinh thần biên bản/nhân chứng, dùng ngôi du; chỉ nói chung chung là kênh ('diesen Kanal', 'hier auf dem Kanal'), TUYỆT ĐỐI KHÔNG nhắc tên kênh chính xác; câu mời Like + Comment nối lại câu hỏi Nhịp 2."
 
 native_voice:
   standard: "100% Native Spoken Documentary"

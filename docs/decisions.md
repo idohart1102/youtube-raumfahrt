@@ -516,3 +516,13 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
      - `gemini_run.py`: bỏ hardcode chuỗi `"kênh YouTube tiếng Đức 'Raumzeugen'"`, đọc động tên kênh & ngôn ngữ từ `studio-profile.yaml` (`channel_prompt_header`).
   4. **Đồng bộ `DE/core/config.yaml`:** bổ sung đủ 5 khóa `v54.quota`/`v54.preflight` còn thiếu (`de_reserve_usd`, `en_buffer_adapt_usd`, `en_buffer_standalone_usd`, `en_cap_usd`, `vidiq_de_reserve`) cùng `roles_v5`, `v52.fallback_review`, `chapter_high_escalation`.
 - **Kiểm soát rủi ro:** theo dõi tỷ lệ `qc-final` ĐẠT ngay vòng 1 trên 3 tập đầu áp dụng (mục tiêu ≥ 80%, điểm ≥ 88); có thể tinh chỉnh dải `chapter_high_escalation.borderline_score` ngay trong config nếu cần.
+
+### 2026-12-17 — Cấm nhắc tên kênh chính xác trong kịch bản (`space-studio-core v1.6.1`)
+- **Người duyệt:** Sếp chốt trực tiếp (2026-12-17, đồng bộ cả DE & EN từ `space-studio-core v1.6.1`).
+- **Nội dung:**
+  - **TUYỆT ĐỐI KHÔNG nhắc chính xác tên kênh vào trong lời đọc kịch bản** (cấm *Raumzeugen*, *Raumfahrt Archiv*, *Spaceflight Archive*, hoặc bất kỳ alias nào khai trong `studio-profile.yaml` `forbidden_channel_names`).
+  - Khi cần nhắc đến kênh (ở CTA Nhịp 1, Nhịp 3 hoặc bất kỳ chỗ nào trong lời đọc), **chỉ nói chung chung là kênh** (*DE: „diesen Kanal“, „diesem Kanal“, „den Kanal“, „hier auf dem Kanal“; EN: „this channel“, „the channel“*).
+  - `script_check.py`: gỡ yêu cầu cũ bắt buộc có tên kênh trong 25 s cuối (`close_tail`), thêm chốt chặn cứng (`errs`) theo word-boundary (không phân biệt hoa thường) cho mọi tên/alias trong `rz.forbidden_channel_names()` xuất hiện trong lời đọc (không tính comment/metadata).
+  - `storytelling_v15.py`: cập nhật miễn trừ `brand` ở 25 s cuối (`close_n`) nhận diện bằng tín hiệu CTA kết (Like/Comment/kênh chung chung hoặc `cta_brand.signature` mới không chứa tên kênh).
+  - `studio-profile.yaml` (DE & EN): cập nhật `cta_brand.signature` bỏ hẳn tên kênh và khai rõ `forbidden_channel_names`.
+- **Phạm vi áp dụng:** từ `cta_v6.from` (DE `E013+`, EN `E001+`); không đụng `episodes/` lịch sử.
