@@ -1,4 +1,4 @@
-# Hồ sơ Kênh (Profile Contract — Space Studio Core v1.4.0)
+# Hồ sơ Kênh (Profile Contract — Space Studio Core v1.5.0)
 channel_id: raumzeugen
 channel_name: Raumzeugen
 language: de
@@ -16,6 +16,9 @@ brand_dir: core/remotion/public/brand
 lexicon: core/lexicon.yaml
 lexicon_heard: core/lexicon-heard.yaml
 length_groups: ["15-20", "22-26", "27-30"]
+
+validators:
+  script_rules: profile/validators/script_rules.yaml
 
 thumbnail_locale:
   font: BarlowCondensed-ExtraBold.ttf

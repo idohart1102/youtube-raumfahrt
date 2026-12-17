@@ -502,3 +502,14 @@ cost_unit:   # giá đơn vị để status.py metrics quy ra tiền (USD). MrBe
 
 carry:
   auto_max_diff: 3.0   # A0 (tổng kết E001-E005): carry tự động sau upgrade-core khi khung khác bản đã chấm ≤ mức này (RGB trung bình ngoài ô logo; E002 đo tay ≤ 2,1)
+
+storytelling_v15:      # Cinema Storytelling & Anti-AI Fingerprint Standard v1.5 (MrBeast/Sếp duyệt 2026-12-17; L0-L7 + AI-01..AI-15)
+  enabled: true        # false = tắt hẳn (rollback), script_check quay về số đo A.9 cũ
+  from: E013           # DE áp từ E013+; tập E012 trở về trước giữ nguyên chuẩn cũ (luật cứng 16/17)
+  warn_cap_to_reviewer: 60
+  warn_priority_first: [L0, L2, L3, L4, L6, AI-08, AI-11]
+  warn_priority_last: [AI-06s]
+  self_fix_codes: [L0, L2, L3, L4, AI-03, AI-05, AI-06, AI-07, AI-08, AI-09, AI-11, AI-13, AI-14, AI-15]
+  self_fix_max_rounds: 1
+  close_sec: 25
+  close_min_words: 40

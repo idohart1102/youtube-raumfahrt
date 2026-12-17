@@ -492,3 +492,12 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
 - Banner làm lại (logo đã chốt 2026-12-06, avatar mới chờ Sếp thay trên YouTube Studio); tên các kênh 2-3 và bộ áo của chúng.
 - Thư viện nhạc mở rộng lên 40-60 bài (18 bài trong thư viện, đếm 2026-12-07; E001-E005 dùng 17 bài khác nhau): cần tài khoản Google có kênh YouTube; chặn nhịp 1 tập/ngày từ khoảng E004.
 - rclone đang dùng client_id chung của rclone, sẽ ngừng chạy trong năm 2026. Cần tạo client_id riêng cho remote `youtube-drive`.
+
+### 2026-12-17 — Phát hành Cinema Storytelling & Anti-AI Fingerprint Standard v1.5 (`space-studio-core v1.5.0`)
+- **Người duyệt:** MrBeast & Sếp (luật cứng 10; đổi sổ tay Điều 6 trên bằng chứng chẩn đoán & đo thực nghiệm E011/E012 DE và E001 EN tại `research/storytelling-v15-calib.md`).
+- **Nội dung:**
+  - Chuẩn kể chuyện điện ảnh **L0–L7** (sổ tay A.13 DE / blueprint §5 EN) và danh mục chống dấu vân tay AI **AI-01…AI-15** trên 3 tầng (T1 Opus viết, T2 `storytelling_v15.py` + `script_check.py` chỉ trả `warns`/`rows`/`info` với **0 `errs` mới**, T3 Neon High `qc-script` chấm nguyên tắc "một bệnh, một mục, một mã").
+  - **Ngoại lệ L0 > 5 mốc ngày lịch (Sếp chốt 2026-12-17):** giữ trần mặc định ≤ 5 mốc/tập (tập ngắn DE 15–20p / EN 12–18p: ≤ 4), nhưng **chấp nhận ngoại lệ > 5 (hoặc > 4) nếu mốc thời gian đó thực sự rất quan trọng và người xem cần biết chính xác**. Máy vẫn cảnh báo mềm `[L0]`, Neon High ghi `bỏ: [L0] ~dòng N — mốc bản lề đặc biệt quan trọng cần biết chính xác (ngoại lệ L0)` (0 điểm trừ); ngược lại ngày phụ/ngày họp/ký biên bản/nộp báo cáo vẫn bị trừ −2 ở `L0-ii` kể cả khi dưới trần 5.
+  - Luồng tự sửa 1 lượt (`self_fix` ≤ 6 lượt trong cùng phiên Opus ≤ 35 lượt) + bắt buộc chạy lại `script_check.py` chốt `in_sha`.
+  - Mục 5 DE tách **12 Native + 8 Anti-AI**; Mục 5 EN giữ **14 Native + 6 TTS** + nhãn `ai-fingerprint` trần 6 (Phương án C).
+- **Phạm vi áp dụng (Luật cứng 16/17):** DE từ **E013+** (`core/config.yaml storytelling_v15.from: E013`), EN từ **E002+** (`profile/config.yaml storytelling_v15.from: E002`). Tập đang chạy giữ chuẩn cũ. Rollback tức thì bằng `storytelling_v15.enabled: false`.
