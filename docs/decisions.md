@@ -501,3 +501,18 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   - Luồng tự sửa 1 lượt (`self_fix` ≤ 6 lượt trong cùng phiên Opus ≤ 35 lượt) + bắt buộc chạy lại `script_check.py` chốt `in_sha`.
   - Mục 5 DE tách **12 Native + 8 Anti-AI**; Mục 5 EN giữ **14 Native + 6 TTS** + nhãn `ai-fingerprint` trần 6 (Phương án C).
 - **Phạm vi áp dụng (Luật cứng 16/17):** DE từ **E013+** (`core/config.yaml storytelling_v15.from: E013`), EN từ **E002+** (`profile/config.yaml storytelling_v15.from: E002`). Tập đang chạy giữ chuẩn cũ. Rollback tức thì bằng `storytelling_v15.enabled: false`.
+
+### 2026-12-17 — Tối ưu mức Reasoning/Effort `High` (Phương án 1, `space-studio-core v1.6.0`)
+- **Người duyệt:** Sếp chốt trực tiếp Phương án 1 (căn cứ báo cáo thực đo `E010`/`E011` DE và `E001` EN: riêng `qc-chapter` chiếm 81,6% tổng compute-time `Neon High`, trong khi `Neon Medium` nhanh hơn 35–40% và `qc-final` ở High đóng vai trò lưới an toàn cuối).
+- **Nội dung triển khai (`space-studio-core v1.6.0`, đồng bộ cả DE & EN):**
+  1. **Phân tầng lại Gemini 4 Neon:**
+     - **Giữ `gemini_high` (`gemini-4-neon-high`) cho đúng 3 cổng:** `qc-final`, `qc-script`, `qc-voice`.
+     - **Hạ xuống `gemini_med` (`gemini-4-neon-medium`) cho 4 hạng mục:** `qc-chapter` (mặc định Medium + escalation lên High có điều kiện), `vs-reference`, `qc-lexicon`, và `v52.fallback_review` (F2 dự phòng khi `cx/gpt-6.2-sol` lỗi 2 lần).
+  2. **Cơ chế escalation có điều kiện cho `qc-chapter` (`chapter_high_escalation` trong `config.defaults.yaml` / `core/config.yaml` & `gemini_run.py`):** tự động nâng lên `gemini-4-neon-high` khi thỏa một trong 3 điều kiện: (a) chương vào lượt cuối `3/3` (`--full`) sau 2 lượt trượt; (b) điểm chấm Medium nằm vùng sát ngưỡng `[80, 86]` và `0 lỗi nặng` → gọi xác nhận High ngay (không tính vượt trần `<= 3` vòng); (c) chương có cờ dự phòng F2 (`fallback: true` từ `gpt_review.py`). Ghi rõ model thực chạy + lý do escalation vào `qa/gemini_runs.jsonl` và `qa/gates.jsonl`.
+  3. **Vá 4 lỗi kiến trúc & bất nhất:**
+     - `roles.py` (Điều 8 bước `dung`): tách bạch `authors` (`claude-opus-5-5`), `mechanical_runner_ok` (`gemini-4-neon-medium` chạy lệnh máy cơ học), và `graders` (`cx/gpt-6.2-sol`, `gemini-4-neon-medium`, `gemini-4-neon-high`) → `roles.py runner dung` vẫn giữ `gemini-4-neon-medium` (không đẩy sang `claude-sonnet-5-5`) và `roles.check()` PASS 100%.
+     - `rz.py allowed_by()`: bỏ hardcode `[m['gemini_high']]`, đọc động từ `roles_v5.gemini_roles`; `chapter` nhận cả `gemini_med` & `gemini_high`; `lexicon`/`vs-reference` nhận `gemini_med` + tương thích lịch sử `gemini_high`; `_record_valid()` PASS cả bản ghi cũ lẫn mới (gồm F2 fallback).
+     - `core/templates/briefs/qc-thumbnail.md`: sửa dòng 1 về đúng `gemini-4-carbon-medium` (tối đa 3 vòng).
+     - `gemini_run.py`: bỏ hardcode chuỗi `"kênh YouTube tiếng Đức 'Raumzeugen'"`, đọc động tên kênh & ngôn ngữ từ `studio-profile.yaml` (`channel_prompt_header`).
+  4. **Đồng bộ `DE/core/config.yaml`:** bổ sung đủ 5 khóa `v54.quota`/`v54.preflight` còn thiếu (`de_reserve_usd`, `en_buffer_adapt_usd`, `en_buffer_standalone_usd`, `en_cap_usd`, `vidiq_de_reserve`) cùng `roles_v5`, `v52.fallback_review`, `chapter_high_escalation`.
+- **Kiểm soát rủi ro:** theo dõi tỷ lệ `qc-final` ĐẠT ngay vòng 1 trên 3 tập đầu áp dụng (mục tiêu ≥ 80%, điểm ≥ 88); có thể tinh chỉnh dải `chapter_high_escalation.borderline_score` ngay trong config nếu cần.

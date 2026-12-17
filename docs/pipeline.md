@@ -411,3 +411,20 @@ Căn cứ: quyết định Sếp 2026-12-13 (`core/config.yaml v54`, `rz.v54(ep)
   3. Chạy lại `script_check.py <mã>` **LẦN CUỐI, BẮT BUỘC** để chốt `in_sha` mới ở `gate_log 'script-machine'` với `0 errs` (nếu lượt tự sửa sinh `errs` mới thì hoàn nguyên đúng câu đó theo `git diff` rồi chạy lại).
   4. Neon High `qc-script` (≤ 3 vòng). Vòng sửa sau phiếu Neon (`sua-kich-ban`) kết thúc bằng 1 lần chạy `script_check.py <mã>`, không thêm lượt tự sửa máy.
 - **Rollback tức thì:** đặt `storytelling_v15.enabled: false` trong `core/config.yaml` (hoặc `profile/config.yaml`) → `script_check.py` quay về hành vi v1.4.0 nguyên trạng.
+
+## 21. Tối ưu mức Reasoning/Effort `High` — Phương án 1 (`space-studio-core v1.6.0`, 2026-12-17)
+- **Căn cứ:** Sếp chốt Phương án 1 ngày 2026-12-17 từ số liệu thực đo (`E010`/`E011` DE, `E001` EN): `qc-chapter` chiếm 81,6% tổng compute-time `Neon High`, trong khi `Neon Medium` nhanh hơn 35–40%.
+- **Phân tầng Gemini 4 Neon (`config.defaults.yaml` & `DE/core/config.yaml`):**
+  - **Giữ `gemini-4-neon-high` (3 cổng cốt lõi):** `qc-script`, `qc-voice`, `qc-final`.
+  - **Hạ xuống `gemini-4-neon-medium` (4 hạng mục):** `qc-chapter` (mặc định Medium + escalation lên High có điều kiện), `qc-lexicon`, `vs-reference`, và `v52.fallback_review` (F2 dự phòng cho `gpt_review.py`).
+- **Cơ chế escalation có điều kiện cho `qc-chapter` (`chapter_high_escalation` trong `gemini_run.py`):**
+  - Mặc định chạy `gemini-4-neon-medium`.
+  - Tự động nâng lên `gemini-4-neon-high` khi thỏa **ít nhất 1 trong 3 điều kiện**:
+    1. **(a)** Chương bước vào lượt cuối `3/3` (`--full`) sau 2 lượt trượt;
+    2. **(b)** Điểm chấm Medium nằm vùng sát ngưỡng **`80 <= score <= 86`** và **`0 lỗi nặng`** → gọi xác nhận High ngay trong cùng lượt (không tính vượt trần cứng `<= 3` vòng);
+    3. **(c)** Chương đó có cờ dự phòng F2 (`fallback: true` từ `gpt_review.py`).
+  - Mọi lượt escalation ghi rõ model thực chạy + lý do vào `qa/gemini_runs.jsonl` và `qa/gates.jsonl`.
+- **Điều 8 bước `dung` (`roles.py`) & `rz.allowed_by()`:**
+  - Bước `dung` tách rõ `authors: [claude-opus-5-5]`, `mechanical_runner_ok: [gemini-4-neon-medium]` (chỉ chạy lệnh máy cơ học như `render.py`, `frame_check.py`), và `graders: [cx/gpt-6.2-sol, gemini-4-neon-medium, gemini-4-neon-high]` (chấm trên phiên cách ly `agy`). `roles.py runner dung` tiếp tục chọn `gemini-4-neon-medium` (không đẩy sang `claude-sonnet-5-5`).
+  - `rz.allowed_by()` đọc động từ `roles_v5.gemini_roles` (`chapter` nhận cả `gemini_med` & `gemini_high`; `lexicon`/`vs-reference` nhận `gemini_med` + tương thích lịch sử `gemini_high`; `script`/`voice`/`final` giữ `gemini_high`).
+  - `gemini_run.py` đọc động tên kênh & ngôn ngữ từ `studio-profile.yaml` (`channel_prompt_header`), không hardcode `"Raumzeugen"` cho kênh EN.
