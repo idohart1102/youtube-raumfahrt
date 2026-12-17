@@ -1,0 +1,41 @@
+episode: E012
+slug: starliner-iss
+topic: 'Boeing Starliner & die ISS: Wie aus 8 Tagen im All neun Monate wurden'
+angle: Gỡ huyền thoại bị bỏ rơi trên vũ trụ; bài toán kỹ thuật động cơ đẩy RCS quá nhiệt & rò heli, căng thẳng quản trị rủi
+  ro NASA-Boeing, đưa Starliner hạ cánh không người lái 09/2024, chuyển Butch Wilmore & Suni Williams sang Crew-9 (SpaceX)
+  trở về 03/2025, kết nối mạch thời sự Starliner-1 chuẩn bị bay lại đầu năm 2027
+skin: raumzeugen
+length_group: 22-26
+created: '2026-12-16'
+step: 3c-cho-duyet-kich-ban
+can_sep: false
+can_sep_reason: ''
+duration_s: null
+real_ratio: null
+video_ratio: null
+still_ratio: null
+ai_images:
+  ki: 0
+  illustration: 0
+cards: null
+scenes: null
+first_pass_sheet_fail: null
+final_score: null
+full_rerender: 0
+time_min: {}
+tokens_claude: null
+cost:
+  tts_chars: 0
+  images: 0
+  vidiq_calls: 0
+  gpt_calls: 1
+  gemini_calls: 13
+drive_link: ''
+purge_at: ''
+channel: ''
+published: ''
+core_ver: 577b3abce986
+updated: '2026-12-17T11:20:47'
+phan_vai: v5
+dieu_phoi: gemini-4-neon-medium
+est_minutes: 21.7

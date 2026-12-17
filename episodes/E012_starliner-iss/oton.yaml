@@ -1,0 +1,127 @@
+# Tiếng gốc dùng trong tập E012 (sổ tay A.8, B.2). Khai ở đây rồi đặt [O-TON oNN] trong kịch bản.
+# src: id nguồn trong footage.yaml (TBD_NASA = chưa tải; người chạy máy thay bằng mã footage.yaml sau checkpoint tư liệu).
+# in/dur: giây trong file nguồn (in 0.0 = chưa đo; dur = ước theo câu, đo lại khi có băng).
+# sub: phụ đề tiếng Đức (ngoặc „…“), dịch sát nghĩa theo facts.md.
+# who: người nói · ngày. speaker_checked: false cho tới khi đối chiếu bản ghi lời gốc (không tin Whisper).
+# Toàn bộ là nguồn NASA Public Domain. Q05 (CNN) KHÔNG có ở đây: chỉ diễn giải trong lời. Q02, Q08 không băng.
+# Đánh số theo thứ tự xuất hiện trong script.de.md.
+
+o01:
+  src: TBD_NASA
+  in: 0.0
+  dur: 6
+  sub: '„Schön, an der großen Stadt am Himmel angedockt zu sein.“'
+  who: 'Butch Wilmore · 6. Juni 2024'
+  en: 'Nice to be attached to the big city in the sky.'
+  facts: 'Q01, OT02, F17'
+  speaker_checked: false
+  mute_music: true
+  note: 'NASA PD (NASA-YT, Video „Starliner Docks to Station“, ca. 00:45-01:35; NASA-CFTBLOG). Chờ tải media sau checkpoint. Mở đầu, khoảng 1:10.'
+
+o02:
+  src: TBD_NASA
+  in: 0.0
+  dur: 8
+  sub: '„Los, Atlas! Los, Centaur! Los, Starliner!“'
+  who: 'Startkommentar NASA/ULA · 5. Juni 2024 (Sprecher am Band prüfen)'
+  en: 'Go Atlas, go Centaur, go Starliner!'
+  facts: 'OT01, F12'
+  speaker_checked: false
+  mute_music: true
+  note: 'NASA PD (NASA-YT, luồng phát sóng phóng CFT, ca. 03:59:10-04:00:30). ⚠ Câu theo raw.md, phải đối chiếu băng; không khớp thì chỉ dùng câu nghe rõ trên băng (ví dụ "Let''s put some fire in this rocket") và sửa sub + who. Chờ tải media sau checkpoint. Ch2, khoảng 5:40.'
+
+o03:
+  src: TBD_NASA
+  in: 0.0
+  dur: 18
+  sub: '„Und ein Testflug ist von Natur aus weder sicher noch Routine. Die Entscheidung, Butch und Suni an Bord der Internationalen Raumstation zu lassen und Boeings Starliner ohne Besatzung zurückzuholen, ist das Ergebnis unseres Bekenntnisses zur Sicherheit: unser Grundwert und unser Polarstern.“'
+  who: 'Bill Nelson, NASA-Administrator · 24. August 2024'
+  en: 'And a test flight, by nature, is neither safe nor routine. The decision to keep Butch and Suni aboard the International Space Station and bring Boeing''s Starliner home uncrewed is the result of our commitment to safety: our core value and our North Star.'
+  facts: 'Q03 (câu 2 + câu 3), OT03, F24'
+  speaker_checked: false
+  mute_music: true
+  note: 'NASA PD (NASA-YT, họp báo JSC 24/08/2024, Nelson ca. 00:01:15-00:03:10). ⚠ Đối chiếu từng chữ trên băng; giữ ≤ 20 s. Chờ tải media sau checkpoint. Ch5.'
+
+o04:
+  src: TBD_NASA
+  in: 0.0
+  dur: 7
+  sub: '„Unterm Strich: Für die Rückkehr mit Starliner gab es einfach zu viel Unsicherheit in der Vorhersage der Triebwerke.“'
+  who: 'Steve Stich, Leiter Commercial Crew Program (NASA) · 24. August 2024'
+  en: 'The bottom line relative to bringing Starliner back is there was just too much uncertainty in the prediction of the thrusters.'
+  facts: 'Q04, OT03, F21, F24'
+  speaker_checked: false
+  mute_music: true
+  note: 'NASA PD (NASA-YT, cùng họp báo 24/08/2024). ⚠ Đối chiếu băng. Đây là câu trả lời hứa tiêu đề PA#1. Chờ tải media sau checkpoint. Ch5.'
+
+o05:
+  src: TBD_NASA
+  in: 0.0
+  dur: 10
+  sub: '„Aus dem Lautsprecher kommt ein seltsames Geräusch … Ich weiß nicht, woher es kommt.“ – „Eine Art pulsierendes Geräusch, fast wie ein Sonar-Ping.“'
+  who: 'Butch Wilmore / Houston (CAPCOM) · 31. August 2024'
+  en: 'There''s a strange noise coming through the speaker… I don''t know what''s making it. / It was kind of like a pulsing noise, almost like a sonar ping.'
+  facts: 'OT04, F26'
+  speaker_checked: false
+  mute_music: true
+  note: 'NASA PD (NASA-YT / NASA-CFTBLOG, đoạn trao đổi ca. 1:35). ⚠ Chỉ dùng bản thu loop gốc của NASA, không lấy bản đài lồng nhạc; đối chiếu từng chữ; hai người nói, phụ đề tách 2 dòng. Chờ tải media sau checkpoint. Ch6.'
+
+o06:
+  src: TBD_NASA
+  in: 0.0
+  dur: 5
+  sub: '„Sie ist auf dem Weg nach Hause …“'
+  who: 'Suni Williams · 6. September 2024'
+  en: 'She is on her way home…'
+  facts: 'OT05, F27'
+  speaker_checked: false
+  mute_music: true
+  note: 'NASA PD (NASA-YT, phát sóng tách trạm 06/09/2024 22:04 UTC; NASA-24-111). ⚠ Đối chiếu băng, xác nhận người nói là Williams. Chờ tải media sau checkpoint. Ch6.'
+
+o07:
+  src: TBD_NASA
+  in: 0.0
+  dur: 5
+  sub: '„Das ist mein Glücksort. Ich liebe es, hier oben im All zu sein.“'
+  who: 'Suni Williams · 13. September 2024'
+  en: 'This is my happy place. I love being up here in space.'
+  facts: 'Q06'
+  speaker_checked: false
+  mute_music: true
+  note: 'NASA PD (NASA-YT, họp báo trực tuyến từ ISS 13/09/2024; NASA-ISSBLOG). Chờ tải media sau checkpoint. Ch6.'
+
+o08:
+  src: TBD_NASA
+  in: 0.0
+  dur: 6
+  sub: '„Splashdown bestätigt – willkommen zu Hause, Crew-9.“'
+  who: 'Kommentar NASA-Übertragung · 18. März 2025 (Sprecher am Band prüfen)'
+  en: 'TBD (câu xác nhận đáp biển trên luồng NASA)'
+  facts: 'OT06, F35'
+  speaker_checked: false
+  mute_music: true
+  note: 'NASA PD (NASA-YT, luồng đáp biển Crew-9 21:57 UTC; NASA-25-034). ⚠ Nguyên văn theo băng: người chạy máy chép câu gốc vào en, sửa sub cho sát nghĩa. Chờ tải media sau checkpoint. Ch7.'
+
+o09:
+  src: TBD_NASA
+  in: 0.0
+  dur: 18
+  sub: '„Ich fange bei mir an. Es gab Fragen, die ich als Kommandant des Raumschiffs hätte stellen sollen – und ich habe sie nicht gestellt. Damals wusste ich nicht, dass ich sie stellen musste, vielleicht nennt man das Weisheit im Nachhinein. Aber ich fange an, zeige mit dem Finger auf mich und gebe mir selbst die Schuld.“'
+  who: 'Butch Wilmore · 31. März 2025'
+  en: 'I''ll start with me. There were questions that I, as the commander of the spacecraft, that I should have asked, and I did not. At the time I didn''t know I needed to, and maybe you could call that hindsight, but I''ll start and point the finger and I''ll blame me.'
+  facts: 'Q07 (đoạn A, liền mạch, không lược), OT06b'
+  speaker_checked: false
+  mute_music: true
+  note: 'NASA PD (NASA-YT / NASA-CREW9, họp báo hậu sứ mệnh Crew-9, JSC Houston, ca. 00:05:00-00:18:00). ⚠ Đo mốc giây, nghe đối chiếu từng chữ; nếu > 20 s thì cắt tại "...and I did not." (khoảng 8 s) và chuyển phần còn lại sang lời kể. CẤM dựng chuỗi „Hat Boeing versagt? Ja …“, cấm gán „Ich habe versagt“. Chờ tải media sau checkpoint. Ch8.'
+
+o10:
+  src: TBD_NASA
+  in: 0.0
+  dur: 10
+  sub: '„Verantwortung bei Boeing? Ja. Verantwortung bei der NASA? Ja. Die ganze Kette rauf und runter. Wir alle sind verantwortlich. Wir alle tragen das.“'
+  who: 'Butch Wilmore · 31. März 2025'
+  en: 'Responsibility with Boeing? Yes. Responsibility with NASA? Yes. All the way up and down the chain. We all are responsible. We all own this.'
+  facts: 'Q07 (đoạn B, cắt riêng sau dấu lược), OT06b'
+  speaker_checked: false
+  mute_music: true
+  note: 'NASA PD (NASA-YT / NASA-CREW9, cùng họp báo 31/03/2025). ⚠ Đoạn cắt riêng (sau "..." trong Q07), không ghép liền với o09; đối chiếu từng chữ. Sau đoạn này có [PAUSE 1.2s]. Chờ tải media sau checkpoint. Ch8.'

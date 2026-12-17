@@ -1,0 +1,32 @@
+# Nhật ký tập E012: Boeing Starliner & die ISS: Wie aus 8 Tagen im All neun Monate wurden
+Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngoại lệ Opus cho, lý do dùng model dự phòng.
+
+- 2026-12-16T19:26:20 mở tập E012 (Boeing Starliner & die ISS: Wie aus 8 Tagen im All neun Monate wurden); Sếp chọn đề
+- 2026-12-16T19:26:20 phân vai v5: điều phối gemini-4-neon-medium (medium), dự phòng claude-sonnet-5-5; gói phiên Opus bằng pack.py, người chạy máy theo runner.py (core/runner_perms.yaml)
+- 2026-12-16T19:34:36 pack brief: 1 gói, ~1,910 token
+- 2026-12-16T19:46:29 pack dong-goi: 1 gói, ~14,734 token
+- 2026-12-16T20:01:31 pack viet-kich-ban: 1 gói, ~39,049 token
+- 2026-12-16T20:16:49 qc-script (Neon High tiền-coverage) vòng 1: KHÔNG ĐẠT (88.0 điểm, 1 lỗi nặng) → qa/qc-script_v1.md
+- 2026-12-16T20:17:07 pack sua-kich-ban: 1 gói, ~24,902 token
+- 2026-12-16T20:26:20 qc-script (Neon High tiền-coverage) vòng 2: ĐẠT (91.0 điểm, 0 lỗi nặng) → qa/qc-script_v2.md
+- 2026-12-16T20:27:51 dịch bản FINAL bằng gemini-4-neon-low: 93/93 đoạn → goi-dang/ban-dich-vi.md & script.vi.md
+- 2026-12-16: xóa file nháp trung gian `qa/opus_brief_out.txt` (nguồn: stdout phiên Opus 5.5 Medium; lý do: đã trích xuất sang file chính thức đạt cổng).
+- 2026-12-16: xóa file nháp trung gian `qa/opus_donggoi_out.txt` (nguồn: stdout phiên Opus 5.5 Medium; lý do: đã trích xuất sang file chính thức đạt cổng).
+- 2026-12-16: xóa file nháp trung gian `qa/opus_facts_v2_out.txt` (nguồn: stdout phiên Opus 5.5 Medium; lý do: đã trích xuất sang file chính thức đạt cổng).
+- 2026-12-16: xóa file nháp trung gian `qa/opus_script_v1_out.txt` (nguồn: stdout phiên Opus 5.5 Medium; lý do: đã trích xuất sang file chính thức đạt cổng).
+- 2026-12-16: xóa file nháp trung gian `qa/opus_script_v2_out.txt` (nguồn: stdout phiên Opus 5.5 Medium; lý do: đã trích xuất sang file chính thức đạt cổng).
+- 2026-12-16T21:14:53 upgrade-core [sep] b72870b7fb1a → 7d9badfbe1b1: MrBeast quyết 2026-12-16: Sếp ghi rõ áp cho E012 (và các tập từ E012+) luật 4 CTA kịch bản — thêm CTA #1 đăng ký khéo tại cao trào đầu video
+- 2026-12-16T21:16:47 cập nhật CTA #1 cao trào đầu video (2:05) + dịch lại đoạn đổi bằng gemini-4-neon-low → goi-dang/ban-dich-vi.md & script.vi.md
+- 2026-12-16: xóa file nháp trung gian `qa/opus_cta1_out.txt` (nguồn: stdout phiên Opus 5.5 Medium chèn CTA #1; lý do: đã áp vào script.de.md đạt script_check.py).
+- 2026-12-16T21:44:45 upgrade-core [sep] 7d9badfbe1b1 → 88bf91703730: MrBeast quyết 2026-12-16: Sếp ghi rõ áp cho E012 (và E012+) luật 100% Native Spoken Documentary German + chuẩn CTA #1 đầu video
+- 2026-12-16T21:45:13 pack sua-kich-ban: 1 gói, ~25,214 token
+- 2026-12-16T21:54:25 qc-script (Neon High tiền-coverage) vòng 3: ĐẠT (95.0 điểm, 0 lỗi nặng) → qa/qc-script_v3.md
+- 2026-12-16T21:55:25 dịch bản FINAL bằng gemini-4-neon-low: 93/93 đoạn → goi-dang/ban-dich-vi.md & script.vi.md
+- 2026-12-16: xóa file nháp trung gian `qa/opus_native_v3_out.txt` (nguồn: stdout phiên Opus 5.5 Medium đánh bóng 100% Native German v3; lý do: đã trích xuất sang script.de.md v3 ĐẠT 95/100).
+- 2026-12-17T10:46:36 upgrade-core [sep] 88bf91703730 → 577b3abce986: MrBeast quyết 2026-12-17: Sếp ghi rõ áp cho E012 chuẩn space-studio-core v1.6.0 (CTA v6.0 + Native + Storytelling v1.5)
+- 2026-12-17T10:46:36 pack viet-kich-ban: 1 gói, ~45,237 token
+- 2026-12-17T11:20:26 dịch bản FINAL v5 (v1.6.0, 92/100) bằng gemini-4-neon-low: 81/81 đoạn → goi-dang/ban-dich-vi.md & script.vi.md
+- 2026-12-17T11:20:47 xóa file nháp trung gian qa/opus_v16_prompt.txt (nguồn: phiên Opus 5.5 Medium viết/sửa lại E012 v1.6.0; lý do: đã trích xuất sang script.de.md FINAL ĐẠT 92/100).
+- 2026-12-17T11:20:47 xóa file nháp trung gian qa/opus_v16_draft1.md (nguồn: phiên Opus 5.5 Medium viết/sửa lại E012 v1.6.0; lý do: đã trích xuất sang script.de.md FINAL ĐẠT 92/100).
+- 2026-12-17T11:20:47 xóa file nháp trung gian qa/opus_v16_fix_prompt.txt (nguồn: phiên Opus 5.5 Medium viết/sửa lại E012 v1.6.0; lý do: đã trích xuất sang script.de.md FINAL ĐẠT 92/100).
+- 2026-12-17T11:20:47 xóa file nháp trung gian qa/opus_v16_draft2.md (nguồn: phiên Opus 5.5 Medium viết/sửa lại E012 v1.6.0; lý do: đã trích xuất sang script.de.md FINAL ĐẠT 92/100).
