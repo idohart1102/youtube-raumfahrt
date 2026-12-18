@@ -1,4 +1,4 @@
-# Bộ máy sản xuất Raumzeugen (bộ máy bản 4 + tầng thực thi; đợt 1 của bản 5 ở mục 9; luồng v3 mục 10; luồng v4 mục 11; phân vai model v5 mục 12)
+# Bộ máy sản xuất Raumzeugen (bộ máy bản 4 + tầng thực thi; đợt 1 của bản 5 ở mục 9; luồng v3 mục 10; luồng v4 mục 11; phân vai model v5 mục 12; mục 13-19 các đợt luật 2026-12-08 tới 2026-12-13 (v5.2-v5.9); chuẩn core v1.5-v1.7 mục 20-22)
 Sếp duyệt bản 4 ngày 2026-12-04. Tầng thực thi (script, bộ mẫu dựng, skill) dựng ngày 2026-12-05 theo Sếp giao ("bộ thực thi cần đầy đủ để vận hành theo mục tiêu"), đã chạy thử trọn đường ống trên một tập giả.
 - **Luật nội dung** theo `AGENTS.md`, hiến pháp, luật chuyên đề, sổ tay. File này chỉ quy định vận hành; nếu lệch nhau thì luật nội dung thắng.
 - Học **cách phối hợp** từ niche AI Story (chỉ đọc, không sửa repo đó).
@@ -24,7 +24,7 @@ Sếp duyệt bản 4 ngày 2026-12-04. Tầng thực thi (script, bộ mẫu d�
 ## 1. Học được gì từ AI Story
 | # | Cách làm | Áp vào Raumfahrt |
 |---|---|---|
-| 1 | Một **kiến trúc sư trưởng** (Opus 5.5 Med) giữ các khâu cốt lõi; việc lặp giao model rẻ hơn theo vai | Opus giữ 7 khâu (mục 2) |
+| 1 | Một **kiến trúc sư trưởng** (Opus 5.5 Med) giữ các khâu cốt lõi; việc lặp giao model rẻ hơn theo vai | Opus giữ 7 khâu (mục 2, E001-E005); từ E010 là 11 vai sáng tạo Opus 5.5 Medium (mục 12, 18) |
 | 2 | **Người làm không tự chấm**; người chấm là phiên mới, chỉ đọc tờ luật 1 trang cộng đúng mục mình chấm | `docs/review-brief.md` |
 | 3 | **Máy chạy trước, người chỉ soi cái máy không bắt** | Script kiểm ở mọi cổng |
 | 4 | **Sổ lỗi**: lỗi chỉ đóng khi có luật máy, cổng hoặc mục checklist chặn | `docs/error-log.md`, nạp sẵn lỗi đã gặp (mục 5) |
@@ -65,9 +65,9 @@ Sếp duyệt bản 4 ngày 2026-12-04. Tầng thực thi (script, bộ mẫu d�
 | Chạy vòng máy tầng C (render, gửi chấm chương, ghi `qa/fixlist_chNN.md` trỏ dòng phiếu gốc), đưa vào kho, dọn máy | **Sonnet 5.5** (luồng v4; không sửa cảnh, không ghi ngoại lệ, không chốt) | Việc máy móc, ngữ cảnh nhỏ |
 | Phân tích số liệu và bài học | Gemini 4 Neon Med (số vidIQ do Sonnet kéo) | |
 
-**Opus giữ 7 khâu cốt lõi**: lọc đề, đóng gói giai đoạn 1, brief, kịch bản, kế hoạch cảnh, thumbnail và metadata, chốt cuối.
+**Opus giữ 7 khâu cốt lõi** (bản 4, E001-E005): lọc đề, đóng gói giai đoạn 1, brief, kịch bản, kế hoạch cảnh, thumbnail và metadata, chốt cuối. Hiện hành: **11 vai sáng tạo Opus 5.5 Medium** (v5.3 từ E010, v5.4 từ E011; mục 12, 18, 19).
 
-**Neon High giữ 4 cổng tiếng Đức**: kịch bản, giọng, từng chương, bản cuối. Nếu sau vài tập thấy nghẽn thì có thể hạ cổng kịch bản về Med; việc này ghi ở bản nâng cấp.
+**Neon High giữ 4 cổng tiếng Đức** (bản 4): kịch bản, giọng, từng chương, bản cuối. Hiện hành (`space-studio-core v1.6.0`, 2026-12-17, mục 21): Neon High chỉ còn **3 cổng** `qc-script`, `qc-voice`, `qc-final`; `qc-chapter` chạy Neon Medium, tự nâng High theo `chapter_high_escalation`.
 
 ## 3. Luồng một tập
 Thứ tự theo lịch sản xuất ở sổ tay D. Mọi người chấm là phiên mới.
@@ -136,10 +136,10 @@ Mục tiêu: lỗi bị bắt càng sớm càng rẻ, **không bao giờ render 
 4. **Dự phòng model**:
    - Bước **làm** của 11 vai sáng tạo Opus 5.5 Medium (viết, dựng nội dung, đóng gói, chốt — v5.4 mục 19): **TUYỆT ĐỐI không tự đổi model dự phòng khi chạm `weekly limit` / lỗi hạn mức Claude** — dừng sạch tại checkpoint (`runner.py claude` mã thoát `75`, ghi `HANDOFF.md` + giờ reset) và báo Sếp quyết định chờ reset hay chỉ định model thay thế. Với bước **người chạy máy** cơ học: hỏng 2 lần cùng việc thì lui người kế trong chuỗi `roles.py runner <bước> --skip 1`, ghi lý do vào `log.md`.
    - Bước **chấm** tác phẩm do Claude làm: không dùng Claude dự phòng. Thử lại; vẫn lỗi thì dùng model khác họ Claude cùng loại việc: phần hình dùng GPT 6.2 sol; vai Neon Med (facts, promise, package) chạy lại với `gemini_run.py --fallback` (Gemini 4 Carbon). Ghi lý do vào `log.md`.
-   - **Bốn cổng Neon High** (kịch bản, giọng, chương, bản cuối): lỗi thì thử lại; vẫn lỗi thì không đổi model, đặt `can_sep: true`, báo MrBeast.
+   - **Các cổng Neon High** (`qc-script`, `qc-voice`, `qc-final`; `qc-chapter` khi đã nâng lên High, v1.6.0 mục 21): lỗi thì thử lại; vẫn lỗi thì không đổi model, đặt `can_sep: true`, báo MrBeast.
    - Hết credit vidIQ ở bất kỳ bước nào: báo MrBeast nạp thêm.
 5. **Gối đầu** (luồng v4, mục 11): mục tiêu tối thiểu 2 tập/ngày (Sếp đặt 2026-12-06), cần 3 làn tập chạy song song cộng MrBeast; đạt chắc khi có phần cứng (`research/pipeline-v4-proposal.md` mục 3.2, 4; kiến nghị K1). Trên Mac mini M2 16 GB: tối đa 3 làn, máy chỉ chạy Raumfahrt. Việc nặng (render, Whisper, nén nguồn) chạy lần lượt qua hàng đợi `heavy.py`; tải tư liệu chạy nền từ bước 2a.
-6. **Chi phí Opus**: 7 khâu mỗi tập. Riêng chốt mắt ở 6c tốn khoảng 10-15 nghìn token. Đo `tokens_claude` từng tập; nếu chạm giới hạn thì xem lại phân vai ở bản nâng cấp.
+6. **Chi phí Opus**: 11 vai sáng tạo mỗi tập (v5.3 từ E010, mục 18; bản 4 là 7 khâu). Riêng chốt mắt ở 6c tốn khoảng 10-15 nghìn token. Đo `tokens_claude` từng tập; nếu chạm giới hạn thì xem lại phân vai ở bản nâng cấp.
 7. **Chỉ tiêu mỗi tập** (ghi vào `status.yaml`):
    - Kịch bản ≤ 3 vòng.
    - Cảnh trượt bảng ảnh vòng 1 ≤ 5%.
@@ -285,7 +285,7 @@ Căn cứ: `research/model-roles-v5.md` (Fable 5.2 vòng 3 ĐẠT 84/100; mục 
 1. **11 vai sáng tạo cốt lõi cố định Opus 5.5 Medium (v5.3, không còn Opus `high`)**: `loc-de`, `dong-goi` (gđ1), `brief`, `viet-kich-ban`, `sua-kich-ban`, `bang-phu` (bảng phủ + ý đồ hình), `ke-hoach-chuong` (chọn cảnh theo chương), `minh-hoa` (code minh họa + ý đồ/prompt ảnh), `sua-noi-dung` (**chỉ sửa lỗi nội dung thật** theo phiếu ảnh ghép/chương), `thumbnail` (thumbnail + metadata), `chot` (chốt cuối, ngoại lệ). Một phiên một việc, gói đầu vào gọn (`pack.py`, **≤ 35 lượt/phiên, tối đa 2 chương/phiên**). **Cấm gọi Opus sửa lỗi cơ học** (`plan_lint`, căn đáy ≥ 180 px, định dạng YAML/JSON) — chạy `plan_lint.py --auto-fix` trước, còn sót mới gọi `gemini-4-neon-medium`.
 2. **Điều phối tập (v5.3)**: **bắt buộc mở worker trên Antigravity (`gemini-4-neon-medium`)**; **cấm mở 1 phiên dài Claude Sonnet/Opus điều phối xuyên suốt tập**. Sonnet 5.5 Medium chỉ dùng đơn bước ngắn khi bước cần vidIQ hoặc Gemini hết hạn mức/chấm chính bước đó. Điều phối không quyết nội dung, không ghi ngoại lệ, không chốt.
 3. **Người chạy máy** (việc cơ học, danh sách đóng ở `research/model-roles-v5.md` 4.4, cộng xử lý lỗi cơ học `plan_lint` còn sót sau `--auto-fix`): Neon Medium → 9router `cx/gpt-6.2-sol` (Medium) → Sonnet 5.5 Medium; bước GPT soi bỏ `cx/gpt-6.2-sol`; thumbnail: Neon Low → Sonnet. Luôn khác model với người chấm của bước; hỏng 2 lần cùng việc thì lui người kế (ghi `log.md`).
-4. **Chấm (giữ sạch Điều 8)**: Neon High chỉ chấm 4 cổng tiếng Đức + so kênh mẫu; Neon Medium chấm dữ kiện/lời hứa/gói; Carbon Medium nghiên cứu & chấm thumbnail; 9router `cx/gpt-6.2-sol` (Medium) soi hình/bảng phủ/kiểm chéo; vidIQ do Sonnet 5.5 Medium kéo (tự bỏ qua khi hết credit, mục 18).
+4. **Chấm (giữ sạch Điều 8)**: Neon High chỉ chấm 3 cổng tiếng Đức `qc-script`, `qc-voice`, `qc-final` (v1.6.0, mục 21; `qc-chapter` và so kênh mẫu chạy Neon Medium, `qc-chapter` tự nâng High có điều kiện); Neon Medium chấm dữ kiện/lời hứa/gói; Carbon Medium nghiên cứu & chấm thumbnail; 9router `cx/gpt-6.2-sol` (Medium) soi hình/bảng phủ/kiểm chéo; vidIQ do Sonnet 5.5 Medium kéo (tự bỏ qua khi hết credit, mục 18).
 5. **Gemini theo tên model**: Neon High chỉ chấm; Neon Medium điều phối trên Antigravity, chạy máy, sửa lỗi cơ học `plan_lint` còn sót sau `--auto-fix`, chấm dữ kiện/lời hứa/gói, tóm `script.vi.md`, quét sóng, số liệu sau đăng; Neon Low tìm tư liệu + chạy máy thumbnail; Carbon Medium nghiên cứu + chấm thumbnail.
 6. **Vai tạo ảnh AI**: 9router `cx/gpt-image-2.6-sunburst`. Chỉ ở chỗ luật đã cho ảnh 9router (minh họa/sa bàn; thứ tự ảnh thật cắt nền → 3D NASA → 9router; nền luôn 9router; chủ thể là tàu/thiết bị thật có tên chỉ khi không có ảnh thật/3D NASA, kèm ảnh/bản vẽ ref trong prompt + soi "đúng chi tiết" ĐẠT (2026-12-07); **không tính** vào sàn tư liệu thật 75%). Chuỗi: Opus viết ý đồ + prompt → người chạy máy gọi `gen_images.py` → GPT soi `gpt_review.py asset`.
 Bảng đầy đủ hạng mục → model → mức: `research/model-roles-v5.md` mục 11.3.
@@ -338,7 +338,7 @@ Mốc áp ở `core/config.yaml pack_v58` (luật cứng 17: tập đang dựng 
 Căn cứ: `research/pipeline-v52-speed-qc.md` (đo thời gian thật trên E006 và E007, 2 vòng QC Opus 5.5). Áp từ **E008** (`config.yaml v52.from: 8`), không đụng E006/E007. Mục tiêu: cắt thời gian chết 20–39% (F1, F2), giảm lặp chấm chương 1–2 vòng (F3, F4), nâng sản lượng tin cậy trên Mac mini 16 GB bằng chạy lệch pha (F5).
 
 1. **F1 — "Tập đang chạy không chờ luật" (thu hẹp luật cứng 17)**: từ lúc mở tập tới khi giao kho, mọi luật/core mới chỉ áp cho tập mở sau. Ngoại lệ duy nhất là lỗi chặn (`--kind chan`: API chết, ổ < 10 GB, swap treo). Không gỡ cờ để chờ luật mới. `status.py upgrade-core --kind sep` khi tập đã vào/qua bước `4b` bị máy từ chối, trừ khi lý do chép lời Sếp có cụm `"chấp nhận dừng tập"`.
-2. **F2 — Đường lui hạ tầng tự động cho soi hình / kiểm chéo (ngoại lệ đứng sẵn Điều 8)**: `config.yaml v52.fallback_review: [cx/gpt-6.2-sol, gemini-4-neon-high]`. Khi `cx/gpt-6.2-sol` (9router) lỗi 2 lần liên tiếp ở `gpt_review.py` (sheet, asset, thumb, reuse, hook), `facts_xcheck.py` hoặc `coverage.py --review`, máy tự chuyển sang `gemini-4-neon-high` (`roles.fallback_review_model`), ghi `fallback: true` vào `qa/gates.jsonl` và ghi một dòng `log.md`; không dừng chờ Sếp. Ở bản cuối (`qc-final`), Neon High nhận nhắc soi kỹ lại các cảnh đã duyệt bằng người dự phòng. 4 cổng Neon High gốc giữ nguyên.
+2. **F2 — Đường lui hạ tầng tự động cho soi hình / kiểm chéo (ngoại lệ đứng sẵn Điều 8)**: `config.yaml v52.fallback_review: [cx/gpt-6.2-sol, gemini-4-neon-high]`. Khi `cx/gpt-6.2-sol` (9router) lỗi 2 lần liên tiếp ở `gpt_review.py` (sheet, asset, thumb, reuse, hook), `facts_xcheck.py` hoặc `coverage.py --review`, máy tự chuyển sang `gemini-4-neon-high` (`roles.fallback_review_model`), ghi `fallback: true` vào `qa/gates.jsonl` và ghi một dòng `log.md`; không dừng chờ Sếp. Ở bản cuối (`qc-final`), Neon High nhận nhắc soi kỹ lại các cảnh đã duyệt bằng người dự phòng. Các cổng Neon High gốc giữ nguyên (từ v1.6.0 còn 3 cổng và F2 dự phòng hạ xuống `gemini-4-neon-medium`, mục 21).
 3. **F3 — Săn tư liệu đúng sự kiện trước khi lập kế hoạch**: ở bước `tu-lieu`, với đoạn `coverage.md` loại "đúng" mà chỉ có ảnh, bắt buộc tra kho ảnh NASA PD theo ngày/sứ mệnh (`S-`, `ISS0xx-E-`) và trang báo cáo gốc (MIB, PAO), đánh dấu `time_of_day` / `event_date` trong `footage.yaml` (trần tìm 45 phút). `coverage.py` và `plan_lint.py` cảnh báo khi `stand_in` > 15% thời lượng một chương (`v52.stand_in_max_ratio_ch: 0.15`).
 4. **F4 — Đồng bộ tiêu chí ảnh ghép với chấm chương + máy bắt `stand_in` và tiếng gốc**:
    - `docs/review-brief.md` mục 13 "Khớp lời": GPT soi ảnh ghép dùng đúng 3 câu hỏi bắt buộc cho ảnh tĩnh / `stand_in` (đúng vật? đúng thời điểm ngày-đêm/trong-ngoài? đúng sắc thái?).

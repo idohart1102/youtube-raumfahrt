@@ -118,6 +118,7 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   - **Sonnet kéo số vidIQ**, vì vidIQ chỉ nối vào Claude. Bước 1 bắt buộc có số vidIQ; hết credit thì dừng, nhắn Sếp.
   - **Bốn lớp chặn trước bản cuối**: kiểm kế hoạch, ảnh ghép từng cảnh, nháp theo chương, ghép bản cuối từ cache. Hình render theo cảnh, âm thanh trộn liền cả tập; không render lại cả tập.
   - Bước Neon High lỗi thì dừng, báo Sếp, không đổi model.
+- 2026-12-04: Bản thử Laika (Gemini chấm 7,0/10) và Apollo 13 (phong cách B, 8,5/10; chi tiết sổ tay B, research/apollo13-test/ket-qua.md).
 
 - 2026-12-05: Sếp trả lời rà soát lần 2 (`research/audit-2026-12-04/lan-2-tong-hop.md`); Opus dựng tầng thực thi và chạy thử trọn đường ống trên tập giả.
   1. **Tầng thực thi do Claude làm**: bộ mẫu Remotion dùng chung `core/remotion/`, 18 script ở `core/scripts/`, 10 skill, tài liệu QC. Xem `docs/pipeline.md` mục 7.
@@ -333,6 +334,9 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
 - Phương án A+B, trần 4 lớp chữ mỗi phút (thẻ thông tin + chú thích hình khó hiểu; thanh dòng thời gian chương không tính), CÓ thẻ trong 8 giây đầu. Ba loại thẻ: nhân vật (tên · vai trò, tuổi lúc đó), mốc (ngày · giờ · nơi, mỗi mốc then chốt 1 lần, thay luật "nhãn thời gian/địa điểm chỉ lần đầu"), tàu/thiết bị (tên · 1 con số). Cảnh quan trọng được có thẻ khi mang thông tin mới; mỗi chương có thanh dòng thời gian chạy. Thẻ ≤ 10 chữ, góc dưới trái, 3-4 s, cùng kiểu chữ chú thích; không nguồn/loại hình/AI; không đè phụ đề tiếng gốc, không thẻ nhân vật khi phụ đề hiện tên người nói; tên/ngày/số qua cổng kiểm sự thật; bản dịch tiếng Việt có phần thẻ; logo R không đổi.
 - Ghi: `docs/card-rules.md` mục 7 (6.4, 6.7 thêm chú thích chuyển tiếp), `AGENTS.md` luật cứng 4, `core/config.yaml infocards`, `plan_lint.infocard_checks`, `timeline.py` (`infocard`, `chapter_bars`), bộ dựng `cards6` (`DocCaption`, `ChapterBar`), `gemini_run.infocard_block`, `ban_dich.py`, test `core/tests/test_infocards.py`. Cách hiểu máy đang dùng ở các chỗ luật chưa nói rõ (a-f, `research/audit-truoc-e006.md` mục 6.3): Sếp duyệt toàn bộ 2026-12-08 (mục dưới).
 
+### 2026-12-07: bản dịch tiếng Việt mỗi tập trong kho (Sếp chốt, mọi tập)
+- Mỗi thư mục tập trên kho Drive có <Tiêu đề chính> - ban dich tieng Viet.md (ban_dich.py; deliver.py không giao khi thiếu). E001-E004 đã bổ sung. Từ E011+ khâu dịch chuyển sang Gemini 4 Neon Low (v5.4, mục 2026-12-13).
+
 ### 2026-12-08: các mục của audit trước E006 (MrBeast quyết, `research/audit-truoc-e006.md` mục 6 và 8)
 - **Mã kỹ thuật kèm chữ giải thích** (Sếp chốt 2026-12-07): mã/thuật ngữ kỹ thuật khó hiểu trong **tiêu đề và chữ thumbnail** phải kèm chữ giải thích („Alarm 1202“, không để „1202“ trơ một mình); lời đọc không thuộc luật này. Ghi `title-thumbnail-rules.md` v5.6 mục 2.1 điểm 6b, 3.1 điểm 3b; máy `sigs.bare_codes` (`meta_check.py`, `status.py thumb-offer`, `check_title.py`), chặn từ E006.
 - **Sửa thumbnail sau đăng** (v5.5): chưa làm máy chặn; người sửa ghi tay vào `log.md` của tập ngày đổi và vòng thứ mấy.
@@ -491,12 +495,6 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   4. **Nâng mức lỗi ở mọi cổng chấm**: vẽ vật thể/đồ họa bằng SVG hoặc hình tròn/hộp/nét phẳng thay vì PNG 3D 9router / ảnh thật tách nền là **LỖI NẶNG (CHẶN)** ở `plan_lint.py` (`E`), `gpt_review.py` (`severity == "major"`, `is_sheet_blocking`), và Neon High (`qc-chapter`, `qc-final`).
 - Ghi: `AGENTS.md`, `core/config.yaml`, `docs/{visual-policy,review-brief,craft-playbook,pipeline,decisions}.md`, `core/templates/{briefs/qc-chapter.md,briefs/qc-final.md,episode/images.yaml}`, `core/scripts/{plan_lint,gpt_review,pack,gen_images}.py`, `core/remotion/src/components/{Illus,Callout,Sabaan,Fx}.tsx`, `.agents/skills/{dung-tap,tu-lieu,qc-tap,san-xuat-tap}/SKILL.md`, `core/tests/{test_no_svg,test_cutout,test_unify}.py`.
 
-## Đang chờ
-- **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library (bộ đầu đã tải bằng tài khoản Sếp 2026-12-05; mở rộng vẫn cần tài khoản này).
-- Banner làm lại (logo đã chốt 2026-12-06, avatar mới chờ Sếp thay trên YouTube Studio); tên các kênh 2-3 và bộ áo của chúng.
-- Thư viện nhạc mở rộng lên 40-60 bài (18 bài trong thư viện, đếm 2026-12-07; E001-E005 dùng 17 bài khác nhau): cần tài khoản Google có kênh YouTube; chặn nhịp 1 tập/ngày từ khoảng E004.
-- rclone đang dùng client_id chung của rclone, sẽ ngừng chạy trong năm 2026. Cần tạo client_id riêng cho remote `youtube-drive`.
-
 ### 2026-12-17 — Phát hành Cinema Storytelling & Anti-AI Fingerprint Standard v1.5 (`space-studio-core v1.5.0`)
 - **Người duyệt:** MrBeast & Sếp (luật cứng 10; đổi sổ tay Điều 6 trên bằng chứng chẩn đoán & đo thực nghiệm E011/E012 DE và E001 EN tại `research/storytelling-v15-calib.md`).
 - **Nội dung:**
@@ -541,3 +539,9 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   - Giữ nguyên: L0–L7, AI-01…AI-15, CTA v6.0 (Nhịp 1 0:35–0:60), Ad-Safety, cấm tên kênh, Zero Spoiler, 100% Native.
 - **Phạm vi áp dụng (luật cứng 16/17):** DE từ **E013+**, EN từ **E003+** (`hook_v17.from`); tập cũ không bị chấm; không đụng `episodes/`.
 - **Hiệu lực:** thí nghiệm 3 tập; đo giữ chân 30 s / 60 s khi có số liệu; giữ hoặc bỏ sau 3 tập. CTA Nhịp 1 chỉ xét dời khi vidIQ nối kênh và có biểu đồ giữ chân phút 0–2 của ≥ 3 tập.
+
+## Đang chờ
+- **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library (bộ đầu đã tải bằng tài khoản Sếp 2026-12-05; mở rộng vẫn cần tài khoản này).
+- Banner làm lại (logo đã chốt 2026-12-06, avatar mới chờ Sếp thay trên YouTube Studio); tên các kênh 2-3 và bộ áo của chúng.
+- Thư viện nhạc mở rộng lên 40-60 bài (18 bài trong thư viện, đếm 2026-12-07; E001-E005 dùng 17 bài khác nhau): cần tài khoản Google có kênh YouTube; chặn nhịp 1 tập/ngày từ khoảng E004.
+- rclone đang dùng client_id chung của rclone, sẽ ngừng chạy trong năm 2026. Cần tạo client_id riêng cho remote `youtube-drive`.
