@@ -26,6 +26,10 @@ Sếp chốt 2026-12-05: **mỗi kênh trong ngách một bộ áo riêng**, đ�
 | (kênh 2) | chưa đặt tên | | | chờ Sếp đặt tên kênh |
 | (kênh 3) | chưa đặt tên | | | chờ Sếp đặt tên kênh |
 
+## Nhận diện kênh Raumzeugen (Raumfahrt Archiv)
+- Sếp chốt 2026-12-12: **logo phương án 1**, **banner phương án 2**.
+- Mô tả kênh tiếng Đức (`docs/channel-page.md`): **không hứa hẹn lịch đăng video**; chứa từ khoá hot chuẩn SEO, lấy từ vidIQ.
+
 ## Quy trình
 1. **Khi chọn đề**, Sếp chọn luôn kênh đích. Kênh đích quyết định bộ áo: `new_episode.py --skin <bộ áo>`.
 2. **Video trong kho** đã mang bộ áo của kênh đích. Muốn đổi kênh thì chỉ được đổi sang kênh cùng bộ áo, hoặc render lại hình với bộ áo khác. Render lại thì làm lại lớp chặn 3 và 4.

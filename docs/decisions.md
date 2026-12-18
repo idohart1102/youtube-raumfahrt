@@ -388,6 +388,10 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
 - Lý do: trên macOS Apple Silicon 16 GB, hệ điều hành thường giữ 5–6 GB trang nền trong swap ngay cả khi RAM trống + lấy lại được còn 7–8 GB, khiến mỗi lệnh trong `heavy_slot` (`contact_sheet`, `render`) phải treo 60 phút chờ vô ích. Khóa đơn `heavy.lock` và ngưỡng `ram_free_min_gb: 2.5` đã chống OOM; nâng `v4.heavy.swap_max_gb` từ `4.0` lên `8.0` vẫn chặn swap bão hòa trong khi gỡ treo cho E006 và E007.
 - Ghi: `core/config.yaml`, `core/scripts/rz.py`, `core/tests/test_regress_audit2.py`.
 
+### 2026-12-08: nhịp đăng video (Sếp chốt)
+- **10 video đầu**: đăng mỗi ngày 1 video. **Sau đó**: 2–3 video/tuần.
+- Sản xuất vẫn theo kế hoạch (mục tiêu tối thiểu 2 tập/ngày); phần dư làm **kho đệm** (`docs/kho.md`). Sếp vẫn tự lấy từ kho và chọn lịch đăng.
+
 ### 2026-12-09: tối ưu tốc độ + QC v5.2 Final — F1–F10 (Sếp duyệt toàn bộ, áp từ E008+, không đụng E006/E007)
 - Căn cứ: `research/pipeline-v52-speed-qc.md` (đo thời gian thật trên E006 18,3 giờ và E007 ≥ 14,7 giờ; 2 vòng QC Opus 5.5).
 - **Quyết định cấp Sếp (xung đột luật)**:
