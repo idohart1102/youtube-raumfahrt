@@ -38,7 +38,7 @@ v3:            # luồng v3 (docs/decisions.md 2026-12-06; research/pipeline-v3-
 v4:
   from: 6
   heavy:                      # hàng đợi việc nặng toàn máy (heavy.py, rz.heavy_slot): render, Whisper, nén nguồn, chụp minh họa
-    ram_free_min_gb: 2.5      # RAM trống (gồm bộ nhớ lấy lại được) tối thiểu trước khi bắt đầu
+    ram_free_min_gb: 2.0      # lõi v1.7.2 (Sếp chốt 2026-12-19, trước 2.5): RAM trống tối thiểu để mở thêm 1 việc nặng; 2 slot toàn máy, đêm 22–7 1 tập ở core/config.defaults.yaml
     swap_max_gb: 8.0          # nâng từ 4.0 -> 8.0 (2026-12-08): macOS Apple Silicon 16 GB thường giữ 5-6 GB swap nền dù còn 7-8 GB RAM trống; ram_free_min_gb + heavy.lock đã chống OOM, mức 8.0 vẫn chặn swap bão hòa
     disk_free_min_gb: 10      # A9 sau B7 (Sếp chốt 2026-12-08 hạ từ 20 GB xuống 10 GB, áp ngay cả E006 & E007): sau khi tự dọn vẫn dưới mức này thì hàng đợi nặng chặn cứng (không chạy cố)
     disk_low_gb: 30          # A9: dưới mức này doctor.py và hàng đợi nặng tự chạy deliver.py --purge-due; B7 (Sếp duyệt 2026-12-08): được xóa sớm hơn 12 giờ khi video trên Drive đã đối chiếu md5
@@ -255,27 +255,38 @@ render:
   draft: {crf: 23, preset: veryfast, scale: 0.5}
 
 models:
-  gemini_high: gemini-4-neon-high
-  gemini_med: gemini-4-neon-medium
-  gemini_low: gemini-4-neon-low
-  carbon: gemini-4-carbon-medium
+  # NGOẠI LỆ SẾP QUYẾT 2026-12-19 (E012, --by sep): agy 1.6.0 (2026-12-19 02:02) gỡ hết gemini-4-neon-*/carbon → mọi chỗ dùng
+  # Gemini 4 Neon High/Medium/Low (và Carbon) chạy bằng Opus 5.5 effort medium qua phiên `claude -p` cách ly.
+  # Từ lõi v1.7.2 (sync 2026-12-19): đường chạy Claude nằm sẵn trong lõi (gemini_run.run_claude_grader, có heavy_slot);
+  # bản ghi cổng cũ của các id Gemini vẫn hợp lệ qua models_legacy (rz._with_legacy). core/scripts/claude_judge.py giữ làm bản tham chiếu, lõi không gọi.
+  gemini_high: claude-opus-5-5
+  gemini_med: claude-opus-5-5
+  gemini_low: claude-opus-5-5
+  carbon: claude-opus-5-5
+  legacy_gemini: [gemini-4-neon-high, gemini-4-neon-medium, gemini-4-neon-low, gemini-4-carbon-medium]
   gpt_review: cx/gpt-6.2-sol     # gọi qua 9router (/v1/chat/completions)
   gpt_low: cx/gpt-6.2-sol        # 9router, chạy với reasoning_effort=low khi giao kho
   image: cx/gpt-image-2.6-sunburst   # vai TẠO ẢNH AI (Sếp chốt 2026-12-07): 9router, gpt-image-2.6 sunburst; chỉ ở chỗ luật cho ảnh 9router (docs/pipeline.md mục 12)
   claude_opus: claude-opus-5-5
   claude_sonnet: claude-sonnet-5-5
 
+models_legacy:   # ngoại lệ Sếp quyết 2026-12-19 (E012): models.gemini_*/carbon trỏ Opus 5.5 → bản ghi cổng lịch sử do Gemini chấm vẫn hợp lệ (lõi v1.6.3+)
+  gemini_high: [gemini-4-neon-high]
+  gemini_med: [gemini-4-neon-medium]
+  gemini_low: [gemini-4-neon-low]
+  carbon: [gemini-4-carbon-medium]
+
 roles_v5:        # phân vai model v5 (Sếp chốt 2026-12-07; research/model-roles-v5.md mục 11; docs/pipeline.md mục 12). Máy đọc qua core/scripts/roles.py
                  # (gemini_run.py, gpt_review.py, gen_images.py, pack.py, facts_xcheck.py); tập trước 'from' giữ bảng cũ (cùng model id).
   from: 6        # áp từ E006; E004, E005 giữ cách cũ tới khi xong
   orchestrator:  # điều phối tập (v5.3: bắt buộc mở worker trên Antigravity / Gemini 4 Neon Medium; cấm mở 1 phiên dài Claude Sonnet/Opus điều phối xuyên suốt tập)
-    default: {model: gemini-4-neon-medium, effort: medium, agent: antigravity}
+    default: {model: claude-opus-5-5, effort: medium, agent: antigravity}   # ngoại lệ Sếp quyết 2026-12-19 (E012)
     fallback: {model: claude-sonnet-5-5, effort: medium, scope: short_single_step_only}   # chỉ gọi ngắn đơn bước khi bước cần vidIQ hoặc Gemini hỏng/chấm chính bước đó; CẤM mở phiên dài điều phối cả tập
     forbid_long_claude: true
   machine_runner:        # người chạy máy; luôn khác model với người chấm của bước
-    chain: [gemini-4-neon-medium, cx/gpt-6.2-sol, claude-sonnet-5-5]
+    chain: [claude-opus-5-5, cx/gpt-6.2-sol, claude-sonnet-5-5]   # ngoại lệ Sếp quyết 2026-12-19 (E012): Neon → Opus
     codex: {model: cx/gpt-6.2-sol, effort: medium}
-    thumbnail_chain: [gemini-4-neon-low, claude-sonnet-5-5]
+    thumbnail_chain: [claude-opus-5-5, claude-sonnet-5-5]   # ngoại lệ Sếp quyết 2026-12-19 (E012)
   efforts:
     opus: {high: [], medium: [loc_de, dong_goi_gd1, brief, viet_kich_ban, sua_kich_ban, bang_phu, ke_hoach_chuong, minh_hoa, sua_noi_dung, thumbnail_metadata, chot]}
     sonnet: medium
@@ -390,7 +401,7 @@ v52:           # tối ưu tốc độ + QC v5.2 Final (Sếp duyệt F1-F10, 20
     - gemini-4-neon-medium
 
 chapter_high_escalation:        # v1.6.0 (Sếp chốt 2026-12-17): qc-chapter mặc định gemini_med, tự nâng gemini_high khi thỏa >= 1 điều kiện
-  enabled: true
+  enabled: false   # ngoại lệ Sếp quyết 2026-12-19 (E012): High = Medium = Opus 5.5, không nâng tầng
   on_final_round: true          # (a) lượt cuối 3/3 (--full) sau 2 lượt trượt
   borderline_score: [80, 86]    # (b) điểm Medium nằm trong [80, 86] và 0 lỗi nặng → gọi xác nhận High ngay (không tính vượt trần vòng)
   on_f2_fallback: true          # (c) chương có cờ dự phòng F2 (fallback: true từ gpt_review.py)
@@ -412,7 +423,7 @@ v54:           # gói tối ưu v5.4 — Bản Thuần Opus (Sếp chốt 2026-1
                # duy nhất 1 đổi vai: dịch goi-dang/ban-dich-vi.md chuyển sang Gemini 4 Neon Low ("Neon Light").
   from: 11
   no_auto_fallback_on_weekly_limit: true
-  ban_dich_model: gemini-4-neon-low   # Sếp gọi "Neon Light" — khớp models.gemini_low; chỉ lưu Drive cho Sếp đọc, không vào video
+  ban_dich_model: claude-opus-5-5   # Sếp gọi "Neon Light" — khớp models.gemini_low; chỉ lưu Drive cho Sếp đọc, không vào video
   pack_batch:                         # V1: chốt chặn gom 2 chương/phiên Opus
     max_chapters: 2
     max_tokens: 60000
@@ -516,6 +527,10 @@ cost_unit:   # giá đơn vị để status.py metrics quy ra tiền (USD). MrBe
 
 carry:
   auto_max_diff: 3.0   # A0 (tổng kết E001-E005): carry tự động sau upgrade-core khi khung khác bản đã chấm ≤ mức này (RGB trung bình ngoài ô logo; E002 đo tay ≤ 2,1)
+
+hook_v17:              # Hook Standard v1.7 (Sếp duyệt 2026-12-17; sổ tay A.4 H1–H6). Máy chỉ cảnh báo; ngưỡng ở config.defaults.yaml
+  enabled: true        # false = tắt hẳn (rollback)
+  from: E013           # DE áp từ E013+; tập E012 trở về trước không bị chấm (luật cứng 16/17)
 
 storytelling_v15:      # Cinema Storytelling & Anti-AI Fingerprint Standard v1.5 (MrBeast/Sếp duyệt 2026-12-17; L0-L7 + AI-01..AI-15)
   enabled: true        # false = tắt hẳn (rollback), script_check quay về số đo A.9 cũ
