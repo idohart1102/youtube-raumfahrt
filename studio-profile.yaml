@@ -6,7 +6,7 @@ language: de
 whisper_lang: de
 priority: primary
 tts_project: raumfahrt-de
-core_repo: /Users/admin/IDOHART UNIVERSE/projects/youtube/space-studio-core
+core_repo: /Users/admin/IDOHART UNIVERSE/platform/space-studio-core
 default_channel: raumzeugen
 default_skin: raumzeugen
 script_file: script.de.md

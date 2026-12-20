@@ -16,6 +16,7 @@
 
 ## Bộ máy sản xuất
 - Chi tiết: `docs/pipeline.md` (mục 0 ai quyết, 3 luồng, 6 vận hành, 7 lệnh; phân vai 12, 18, 19; chuẩn core 20-22). Skill `san-xuat-tap` điều phối: `quet-song` → `tu-lieu` → `dong-goi` → `viet-kich-ban` → `giong` → `dung-tap` → `dong-goi` → `qc-tap` → `giao-kho` → `dang-tai`. Tiêu đề chỉ theo `dat-tieu-de`, thumbnail chỉ theo `tao-thumbnail`.
+- Lõi `core/` và skill `.agents/skills/` là bản đồng bộ từ engine dùng chung `/Users/admin/IDOHART UNIVERSE/platform/space-studio-core` (`studio-profile.yaml` `core_repo`; `core/scripts/core_sync.py --from <đường dẫn đó> --to <tag> --target .`, kiểm SHA bằng `core/.core-manifest.json`). Không sửa tay; sửa ở space-studio-core rồi sync.
 - Script: `.venv/bin/python core/scripts/<x>.py`; dựng `core/remotion/`; cấu hình `core/config.yaml`; tập ở `episodes/<E0xx_slug>/`.
 - **11 vai sáng tạo Opus 5.5 Medium** (v5.3 từ E010, v5.4 từ E011): `loc-de`, `brief`, `viet-kich-ban`, `sua-kich-ban`, `bang-phu`, `ke-hoach-chuong`, `minh-hoa`, `sua-noi-dung`, `thumbnail`, `dong-goi`, `chot`. Điều phối: worker Antigravity Neon Medium, **cấm phiên dài Claude điều phối cả tập**. Người chạy máy: Neon Medium → `cx/gpt-6.2-sol` → Sonnet 5.5 Medium.
 - **Chấm**: Neon High chỉ chấm `qc-script`, `qc-voice`, `qc-final` (người duyệt tiếng Đức duy nhất); `qc-chapter` Neon Medium tự nâng High (v1.6.0). GPT 6.2 sol (9router) soi hình; Carbon chấm thumbnail; Sonnet kéo vidIQ; ảnh AI `cx/gpt-image-2.6-sunburst`; bản dịch Việt Neon Low. Người làm không tự chấm; cổng ghi `qa/gates.jsonl` qua script; chỉ Opus ghi ngoại lệ.
