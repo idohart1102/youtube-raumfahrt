@@ -1,0 +1,74 @@
+[
+ {
+  "n": 1,
+  "term": "Crew-8",
+  "sentence": "Müsste sie geräumt werden, stiegen Wilmore und Williams in die angedockte Crew Dragon Endeavour von Crew-8.",
+  "sent_to_tts": "Müsste sie geräumt werden, stiegen Wilmore und Williams in die angedockte Crew Dragon Endèwwer von Crew acht.",
+  "lexicon": "Crew acht",
+  "start": 0.0,
+  "end": 7.3
+ },
+ {
+  "n": 2,
+  "term": "Crew-9",
+  "sentence": "Stattdessen werden Wilmore und Williams Teil der Stammbesatzung und fliegen mit der nächsten regulären Mission heim, Crew-9.",
+  "sent_to_tts": "Stattdessen werden Wilmore und Williams Teil der Stammbesatzung und fliegen mit der nächsten regulären Mission heim, Crew neun.",
+  "lexicon": "Crew neun",
+  "start": 8.5,
+  "end": 16.3
+ },
+ {
+  "n": 3,
+  "term": "Steve Stich",
+  "sentence": "Steve Stich, der das Commercial-Crew-Programm der NASA leitet, fasst die Abwägung in einem Satz zusammen.",
+  "sent_to_tts": "Stihf Stitsch, der das Commercial-Crew-Programm der NASA leitet, fasst die Abwägung in einem Satz zusammen.",
+  "lexicon": "Stihf Stitsch",
+  "start": 17.5,
+  "end": 24.3
+ },
+ {
+  "n": 4,
+  "term": "Steve Stich (chữ gốc)",
+  "sentence": "Steve Stich, der das Commercial-Crew-Programm der NASA leitet, fasst die Abwägung in einem Satz zusammen.",
+  "sent_to_tts": "Steve Stich, der das Commercial-Crew-Programm der NASA leitet, fasst die Abwägung in einem Satz zusammen.",
+  "lexicon": null,
+  "start": 25.5,
+  "end": 32.2
+ },
+ {
+  "n": 5,
+  "term": "GPS-Signal",
+  "sentence": "Für kurze Zeit verliert die Navigation auch das GPS-Signal.",
+  "sent_to_tts": "Für kurze Zeit verliert die Navigation auch das Ge-Pe-Es-Signal.",
+  "lexicon": "Ge-Pe-Es-Signal",
+  "start": 33.4,
+  "end": 38.2
+ },
+ {
+  "n": 6,
+  "term": "GPS-Signal (chữ gốc)",
+  "sentence": "Für kurze Zeit verliert die Navigation auch das GPS-Signal.",
+  "sent_to_tts": "Für kurze Zeit verliert die Navigation auch das GPS-Signal.",
+  "lexicon": null,
+  "start": 39.4,
+  "end": 44.0
+ },
+ {
+  "n": 7,
+  "term": "Zena Cardman",
+  "sentence": "Zena Cardman und Stephanie Wilson, beide bereits für Crew-9 eingeteilt, bleiben am Boden.",
+  "sent_to_tts": "Sina Kardmän und Stephanie Wilson, beide bereits für Crew neun eingeteilt, bleiben am Boden.",
+  "lexicon": "Sina Kardmän",
+  "start": 45.2,
+  "end": 51.6
+ },
+ {
+  "n": 8,
+  "term": "Zena Cardman (chữ gốc)",
+  "sentence": "Zena Cardman und Stephanie Wilson, beide bereits für Crew-9 eingeteilt, bleiben am Boden.",
+  "sent_to_tts": "Zena Cardman und Stephanie Wilson, beide bereits für Crew neun eingeteilt, bleiben am Boden.",
+  "lexicon": null,
+  "start": 52.8,
+  "end": 58.7
+ }
+]

@@ -1,0 +1,41 @@
+=== 18:09:42 ch06 budget=1209
+rc=0
+episodes/E012_starliner-iss/qa/fix_v5_ch06.md
+**Có.** `precheck.sh … --apply`: „ĐÃ ÁP vào edl.json". Đã kiểm lại: s224 `img: I46`, s279 `in: 201.5`.
+edl_pre_v5_182126.json
+=== 18:21:57 ch01 budget=1241
+rc=0
+episodes/E012_starliner-iss/qa/fix_v5_ch01.md
+edl_pre_v5_183356.json
+=== 18:34:26 ch03 budget=1276
+rc=0
+episodes/E012_starliner-iss/qa/fix_v5_ch03.md
+**Đã `--apply`**: „ĐÃ ÁP vào edl.json (bản cũ lưu ở qa/edl_v4_backups/)“, 0 lỗi mới, CH02 không đổi.
+edl_pre_v5_184257.json
+=== 18:46:39 ch10 budget=1306
+rc=0
+episodes/E012_starliner-iss/qa/fix_v5_ch10.md
+edl_pre_v5_185529.json
+=== 18:56:03 ch09 budget=1337
+rc=0
+episodes/E012_starliner-iss/qa/fix_v5_ch09.md
+edl_pre_v5_191032.json
+=== 19:11:09 ch05 budget=1366
+rc=0
+episodes/E012_starliner-iss/qa/fix_v5_ch05.md
+edl_pre_v5_192422.json
+=== 19:25:06 ch08 budget=1393
+rc=0
+episodes/E012_starliner-iss/qa/fix_v5_ch08.md
+edl_pre_v5_193454.json
+=== 19:35:31 ch04 budget=1422
+rc=0
+episodes/E012_starliner-iss/qa/fix_v5_ch04.md
+Kết quả: ĐÃ --apply (ĐÃ ÁP vào edl.json (bản cũ lưu ở qa/edl_v4_backups/))
+edl_pre_v5_195035.json
+=== 19:50:49 ch07 budget=1457
+rc=0
+episodes/E012_starliner-iss/qa/fix_v5_ch07.md
+**Đã `--apply`.** precheck trả «ĐÃ ÁP vào edl.json».
+edl_pre_v5_200729.json
+DONE

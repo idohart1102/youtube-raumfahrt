@@ -1,0 +1,9 @@
+Bạn là phiên `sua-noi-dung` (vòng sửa theo phiếu soi ảnh ghép GPT) của tập E012 (Starliner & ISS, kênh Đức Raumzeugen). Cwd là gốc repo; EP = episodes/E012_starliner-iss. Chương của phiên: {CH}. Có quyền Bash/Read/Edit/Write.
+
+Phiếu: EP/qa/sheet_review.md, mục "Cần sửa", CHỈ các cảnh: {IDS}. Xem trang ảnh ghép tương ứng ở EP/qa/sheet/page_*.jpg bằng Read. Cảnh trong edl: `python3 -c` đọc EP/edl.json theo id; mốc và lời: EP/build/timeline.json scenes_ctx.
+Sửa:
+- Lỗi chữ/thanh chương đè người hoặc chữ gốc của phim: dời `anchor` (y nhỏ hơn = lấy phần trên ảnh) và/hoặc thêm phóng nhẹ theo các trường mà cảnh khác trong edl đã dùng (xem cách cảnh khác khai zoom/crop/anchor), sao cho chủ thể nằm trên dải đáy 180 px.
+- Lỗi sai pha/sai sự kiện: thay bằng nguồn đã khai trong footage.yaml/images.yaml đúng pha (tìm bằng `.venv/bin/python core/scripts/candidates.py E012 --chapter <ch> --more <mốc>` hoặc đọc mô tả images.yaml); không có thì khai `stand_in` đúng sự thật và chọn hình trung tính hơn, lời không đổi.
+Không đổi lời, `at`, audio, oton. Chỉ cảnh trong danh sách. Không đụng ch02. Không SVG, không nhãn.
+GHI: `cp EP/edl.json EP/qa/v5_tools/cand_sheet_{TAG}.json` → sửa bản chép → `EP/qa/v5_tools/precheck.sh EP/qa/v5_tools/cand_sheet_{TAG}.json` tới khi "LỖI MỚI ... 0" và "CH02: KHÔNG ĐỔI" → chạy lại với `--apply`. CẤM ghi edl.json cách khác, CẤM chạy plan_lint/timeline/render/status/gpt_review trên tập thật.
+Cuối cùng ghi EP/qa/fix_v5_sheet_{TAG}.md (cảnh, cũ → mới, lý do, đã --apply chưa). Trần 25 lượt, ở lượt ~20 phải --apply.

@@ -1,0 +1,82 @@
+{
+  "episode": "E012",
+  "out": "PA1-starliner-200m.jpg",
+  "layout": "T4",
+  "text_zone": "bl",
+  "scene_note": "Ảnh thật NASA PD tàu Starliner CFT tách nền (I03 iss071e182991, xoay dựng thẳng) đặt trên nền không gian quỹ đạo Trái Đất (ai_bg) và nằm TRÊN lớp scrim tối để 100% thân tàu sáng rõ; con số 200 M là khoảng cách điểm chờ có thật trong facts.md (F16) và câu đầu kịch bản.",
+  "number_note": "200 M = khoảng cách điểm chờ 200 mét trước ISS (facts.md F16, câu đầu kịch bản).",
+  "layers": [
+    {
+      "id": "bg",
+      "role": "bg",
+      "file": "bg-pa1-orbit.png",
+      "origin": "ai_bg",
+      "depicts": "generic",
+      "people": "none",
+      "prompt": "Cinematic documentary view of low Earth orbit from space, wide 16:9 composition. Left half is deep dark navy-black outer space filled with subtle crisp pinpoint stars and faint natural cosmic dust depth (not flat solid black). Bottom-right and right side feature the dramatic curved Earth horizon with a vivid glowing bright electric-blue atmospheric limb and softly lit sunlit white clouds over deep ocean blue. Clean empty background ready for compositing a spacecraft on the right. Strictly NO spacecraft, NO satellite, NO ISS, NO text, NO logos, NO people, NO lens flare.",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "grade": {
+        "brightness": 1.0,
+        "contrast": 1.08,
+        "saturation": 1.15
+      },
+      "model": "cx/gpt-image-2.6-sunburst",
+      "tool": "9router/cx/gpt-image-2.6-sunburst",
+      "runner": "gemini-4-neon-low",
+      "gen_ts": "2026-12-17T20:34:43"
+    },
+    {
+      "id": "subj",
+      "role": "subject",
+      "file": "starliner-i03-tilted-v2.png",
+      "origin": "real_cutout",
+      "source": "I03 NASA iss071e182991 (bearbeitet: freigestellt, gedreht)",
+      "license": "Public Domain (NASA)",
+      "people": "none",
+      "upscale": "none",
+      "center": [
+        0.76,
+        0.4
+      ],
+      "height": 1.04,
+      "grade": {
+        "brightness": 1.02,
+        "contrast": 1.12,
+        "saturation": 1.08
+      }
+    },
+    {
+      "id": "grain",
+      "role": "atmo",
+      "origin": "code",
+      "grain": 0.015
+    }
+  ],
+  "scrim": {
+    "solid": 0.33,
+    "fade": 0.34,
+    "alpha": 228
+  },
+  "stat": {
+    "text": "200 M",
+    "size": 225,
+    "color": "white"
+  },
+  "lines": [
+    {
+      "text": "STARLINER",
+      "size": 76,
+      "color": "white"
+    },
+    {
+      "text": "STEUERUNG WEG?",
+      "size": 110,
+      "color": "accent"
+    }
+  ],
+  "text_x": 52,
+  "text_y": 210
+}

@@ -1,0 +1,14 @@
+```json
+{
+  "replace": [
+    {"id": "s003_ch04", "ch": "ch04", "at": "ch04_1:Vor", "kind": "still", "img": "I73", "motion": "in", "year": 2024},
+    {"id": "s007_ch04_b", "ch": "ch04", "at": "428.1", "kind": "clip", "src": "F08", "in": 128.5, "year": 2019},
+    {"id": "s008_ch04_b", "ch": "ch04", "at": "433.9", "kind": "clip", "src": "F09", "in": 14.95, "year": 2019},
+    {"id": "s055", "ch": "ch04", "at": "ch04_4", "kind": "still", "img": "I71", "motion": "in", "year": 2024, "anchor": {"x": 0.5, "y": 0.4}},
+    {"id": "s055_p2", "ch": "ch04", "at": "449.03", "kind": "still", "img": "I70", "motion": "out", "year": 2024},
+    {"id": "s013_ch04", "ch": "ch04", "at": "470.17", "kind": "still", "img": "I72", "motion": "in", "year": 2024},
+    {"id": "s131_b", "ch": "ch04", "at": "474.4", "kind": "still", "img": "I84", "motion": "in", "year": 2019, "anchor": {"x": 0.5, "y": 0.45}}
+  ],
+  "remove": []
+}
+```

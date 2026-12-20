@@ -1,0 +1,612 @@
+{
+ "ch00_1|I01|đúng|962bf8a43d75": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là Starliner của chuyến CFT trong đợt tiếp cận ISS ngày 6/6/2024, dù ảnh không tự xác nhận khoảng cách 200 mét hay chế độ lái tay."
+ },
+ "ch00_1|F28 0:20-0:45|đúng|962bf8a43d75": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh NASA TV cho thấy Starliner trong cùng đợt tiếp cận và ghép nối với ISS, nhưng không xác nhận đây là lúc Wilmore giữ tàu ở điểm dừng."
+ },
+ "ch00_1|F01 1:10-1:30|đúng|962bf8a43d75": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Các khung hình cho thấy Starliner của chuyến CFT trong ngày tiếp cận và ghép nối với ISS, không nhất thiết đúng khoảnh khắc dừng ở 200 mét."
+ },
+ "ch00_2|F29 0:30-0:55|đúng|f0b3d7561ca9": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Phòng điều khiển đang theo dõi chính đợt tiếp cận và ghép nối của chuyến CFT, dù khung hình không cho thấy từng động cơ bị ngắt."
+ },
+ "ch00_2|I01|đúng|f0b3d7561ca9": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh cho thấy chính Starliner trong giai đoạn tiếp cận ISS mà lời kể đề cập, nhưng không thể nhìn ra động cơ nào đã ngừng hoạt động."
+ },
+ "ch00_3|I08|đúng|30e517f59a5e": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Chân dung đúng hai phi hành gia của chuyến CFT, phù hợp với phần giới thiệu kế hoạch ban đầu mà không phải là cảnh họ trở về."
+ },
+ "ch00_3|F30 0:20-0:35|đúng|30e517f59a5e": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là cảnh thu hồi tàu SpaceX Crew-9 sau khi đáp biển trong chuyến đưa Wilmore và Williams trở về, đúng với lời kể rằng họ không về bằng tàu Boeing."
+ },
+ "ch00_4|F01 2:00-2:15|đúng|2a87d979b9e1": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Tư liệu Starliner trong ngày ghép nối phù hợp làm nền cho câu chuyển sang phần phân tích hồ sơ, vì lời không nói rằng hồ sơ đang xuất hiện trên màn hình."
+ },
+ "ch01_2|F28 0:50-1:15|đúng|08d667c2bd79": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh cận Starliner áp sát cổng ghép nối ISS thuộc đúng giai đoạn lời kể."
+ },
+ "ch01_2|F01 3:00-3:20|đúng|08d667c2bd79": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh Starliner tiếp cận ISS thuộc đúng chuyến bay CFT và đúng giai đoạn ghép nối, dù không cho thấy lúc hai cổng chạm nhau."
+ },
+ "ch01_3|F01 5:10-5:35|đúng|ab6a488bf652": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là Starliner của chuyến bay chở Suni Williams, phù hợp với phần nói về con tàu ban đầu, nhưng nên đổi hình khi lời chuyển sang tàu SpaceX."
+ },
+ "ch01_4|F29 1:10-1:30|đúng|f9d9ad68d601": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Phòng điều khiển đang theo dõi chính chuyến Starliner CFT trong giai đoạn tiếp cận và ghép nối mà lời kể nhắc tới."
+ },
+ "ch01_5|F27 2:10-2:35|đúng|12050d58feb5": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Bảng chờ họp báo NASA có thể minh họa sự chú ý của truyền thông, nhưng đừng giới thiệu nó là ảnh các tiêu đề báo hay tư liệu về tiếng động trên tàu."
+ },
+ "ch01_6|I15|đúng|c8441b9ac29e": {
+  "verdict": "SAI",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Ảnh tập trung vào khoang lái hình nón của Starliner, không phải ảnh cận bốn hộp trên mô-đun dịch vụ mà lời dẫn nhắc tới."
+ },
+ "ch01_6|F28 1:30-1:50|đúng|c8441b9ac29e": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh đúng tàu Starliner CFT ở giai đoạn áp sát ISS, nhưng không trực tiếp cho thấy động cơ hỏng hay bốn hộp trên mô-đun dịch vụ."
+ },
+ "ch02_2|F10 3:00-3:25|đúng|ebf8a9fd339d": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là cảnh phóng đúng chuyến thử không người lái OFT-1 năm 2019, không phải hình ghi lại lỗi đồng hồ hay cuộc rà soát sau chuyến bay."
+ },
+ "ch02_2|F10 12:40-13:00|đúng|ebf8a9fd339d": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là cảnh bay của chính OFT-1 cuối năm 2019, phù hợp khi kể về chuyến thử, dù hình không cho thấy đồng hồ hay nhóm rà soát."
+ },
+ "ch02_3|F11 6:10-6:35|đúng|4cf6c7945de4": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Cảnh hồng ngoại cho thấy khoang tàu đang hạ bằng dù, không có Suni Williams trong sự kiện đặt tên Calypso mà lời kể nêu."
+ },
+ "ch02_3|F11 8:20-8:40|đúng|4cf6c7945de4": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Cảnh khoang tàu hạ dưới dù gần mặt đất không cho thấy Suni Williams thực hiện việc đặt tên Calypso."
+ },
+ "ch02_4|F12 1:30-1:50|đứng thay|c291e54bfdbb": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "đứng thay bị gán ngày/nơi",
+  "note": "Cảnh đưa OFT-2 ra bệ năm 2022 có thể minh họa khâu chuẩn bị phóng, nhưng không được giới thiệu là cảnh tại bệ khi 13 van bị kẹt vào mùa hè 2021."
+ },
+ "ch02_4|F13 4:00-4:20|đứng thay|c291e54bfdbb": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Đồ họa Demo 6 minh họa Starliner lùi ra khi cách ISS 180 mét, nên không được giới thiệu là cảnh ghép nối thật hay cảnh xảy ra trục trặc."
+ },
+ "ch02_5|F07 15:00-15:25|đúng|99dbb01f0abb": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Đây là cảnh huấn luyện tổ bay CFT năm 2024, không phải cảnh kiểm tra lỗi dù và băng quấn dây hay cảnh thông báo hoãn chuyến bay."
+ },
+ "ch02_7|F05 0:30-1:00|đúng|bcdab8b2c273": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh đưa chính Starliner CFT ra bệ cho thấy giai đoạn chuẩn bị trước chuyến bay có người đầu tiên, phù hợp với lời kể."
+ },
+ "ch03_1|F06 0:30-0:55|đúng|da6ff460688d": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Hình cho thấy đúng Butch Wilmore và Suni Williams trong giai đoạn chuẩn bị cho chuyến CFT mà lời kể đang giới thiệu."
+ },
+ "ch03_1|F07 2:00-2:20|đúng|da6ff460688d": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Hình cho thấy Butch Wilmore và Suni Williams trong buổi chuẩn bị của tổ bay Starliner CFT."
+ },
+ "ch03_2|F02 0:00-0:20|đúng|9126f4f655a8": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh tổ bay Starliner CFT mặc đồ bay phù hợp với phần kể về chuyến bay có người lái, còn Gordon Cooper chỉ là mốc so sánh lịch sử."
+ },
+ "ch03_2|F03 3:00-3:20|đúng|9126f4f655a8": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cận cảnh các miệng phụt của Atlas V khi tên lửa còn trên bệ phù hợp với phần giới thiệu tên lửa, nhưng không cho thấy lần hủy phóng nào."
+ },
+ "ch03_3|F05 2:00-2:30|đúng|2377a7a07ad8": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Dùng cảnh Atlas V và Starliner được đưa ra bệ làm hình nền trước phóng, nhưng đừng giới thiệu đó là lúc van gặp trục trặc hoặc đồng hồ đếm ngược dừng."
+ },
+ "ch03_3|F03 2:00-2:20|đúng|2377a7a07ad8": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Đoạn có khói phụt khi phóng và bảng kỹ thuật, trong khi lời kể về hai lần đếm ngược bị dừng trước khi tên lửa cất cánh."
+ },
+ "ch03_4|F04 1:10-1:35|đúng|4f0128260901": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Hình cho thấy phi hành gia thao tác trong khoang, không phải mô-đun dịch vụ, mặt bích bị rò hay công việc đánh giá chỗ rò."
+ },
+ "ch03_5|F03 10:00-10:30|đúng|6f41ace30b95": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Hình ghi lại Atlas V mang Starliner CFT đang bay lên trong lần phóng thành công từ Cape Canaveral."
+ },
+ "ch03_5|I04|đúng|6f41ace30b95": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh chụp lần phóng Starliner CFT ngày 5 tháng 6 cho thấy người xem dõi theo vệt khói của Atlas V từ mặt đất."
+ },
+ "ch03_6|F01 0:20-0:45|đúng|2a9bdfc4b07d": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Đây là cảnh bình luận và điều khiển ngày ghép nối của CFT; không nên giới thiệu là hình ghi lại lúc phát hiện rò rỉ trong đêm đầu."
+ },
+ "ch03_6|F29 2:00-2:20|đúng|2a9bdfc4b07d": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Phòng điều khiển thuộc đúng chuyến CFT nhưng tư liệu là từ giai đoạn tiếp cận và ghép nối, nên tránh gán cảnh này cho lúc đóng van heli trong đêm đầu."
+ },
+ "ch03_7|F17 0:30-0:55|đúng|b859162f9c63": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh thao tác với thiết bị nghiên cứu trong ISS không cho thấy Calypso đã ghép nối hay các hộp trên mô-đun dịch vụ của tàu."
+ },
+ "ch03_7|F01 8:20-8:40|đúng|b859162f9c63": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh nhìn qua cửa khoang từ bên trong ISS thuộc đúng đợt ghép nối của Calypso, dù không cho thấy các hộp bên ngoài hay chỗ rò."
+ },
+ "ch04_1|F16 4:00-4:30|đúng|9813f18e5e96": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Hình theo dõi đúng lần trở về của Starliner CFT, nhưng điểm sáng không đủ để xác định đó là mô-đun dịch vụ đang cháy."
+ },
+ "ch04_3|I14|đúng|f7e4668dde34": {
+  "verdict": "SAI",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Vật được cẩu trong ảnh là khoang phi hành đoàn, không phải mô-đun dịch vụ mang các cụm động cơ và hộp Doghouse mà lời mô tả."
+ },
+ "ch04_5|F08 1:30-1:50|đúng|1af1958ec96c": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Đây là thử đốt động cơ Starliner năm 2019, nên chỉ dùng để minh họa thử nghiệm mặt đất, không giới thiệu là lần tái hiện hiện tượng sụt lực đẩy."
+ },
+ "ch05_2|F01 6:00-6:25|đúng|33bd3e1d5fd2": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh phòng điều khiển ngày ghép nối không minh họa được lớp cách nhiệt, vị trí các động cơ hay sự tích nhiệt bên trong Doghouse."
+ },
+ "ch05_4|F17 2:00-2:25|đúng|c823db4e97db": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh Wilmore và Williams làm việc bên trong ISS không phải cảnh thử động cơ điều khiển của Calypso."
+ },
+ "ch05_4|F01 7:30-7:50|đúng|c823db4e97db": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh cửa khoang thuộc ngày Starliner cập ISS, không phải đợt thử động cơ diễn ra bảy tuần sau."
+ },
+ "ch05_5|F14 6:00-6:30|đúng|43954c82f65c": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Họp báo NASA về chính chuyến bay Starliner phù hợp với đoạn giải thích vì sao cơ quan này chưa thể loại trừ rủi ro khi tàu trở về."
+ },
+ "ch05_6|I07|đúng|65788056ffe5": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh cho thấy chính Calypso đang gắn tại cổng mô-đun Harmony, đúng trạng thái được mô tả."
+ },
+ "ch06_1|F14b 0:30-0:55|đúng|777236e1e868": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Toàn cảnh họp báo NASA ngày 24 tháng 8 khớp với phần công bố quyết định, nhưng không nên giới thiệu đây là cảnh phiên họp nội bộ."
+ },
+ "ch06_1|F14b 2:10-2:30|đúng|777236e1e868": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cận cảnh Bill Nelson tại họp báo ngày 24 tháng 8 khớp với phần lời dẫn phát biểu của ông về quyết định của NASA."
+ },
+ "ch06_2|F14 2:00-2:25|đúng|c285a2601615": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là đúng buổi họp báo được nhắc tới, dù riêng góc cận không cho thấy toàn bộ thành phần trên bục."
+ },
+ "ch06_4|F20 0:40-1:05|đúng|340bb797935f": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh phóng đúng chuyến Crew-9, minh họa sứ mệnh được chọn để đưa Wilmore và Williams về chứ không phải cảnh họ trở về."
+ },
+ "ch06_5|F14 8:00-8:25|đúng|0a438ca1b5bd": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là buổi họp báo của NASA về quyết định đưa Starliner về không người lái, đúng bối cảnh phát biểu của Steve Stich."
+ },
+ "ch07_1|I03|đúng|f31bd24f19d5": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Ảnh cho thấy Starliner ghép với ISS từ bên ngoài hồi tháng 6, không phải cảnh Wilmore đưa micro lại gần loa trong khoang tàu."
+ },
+ "ch07_1|F17 5:00-5:20|đúng|f31bd24f19d5": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh thao tác với thiết bị nghiên cứu trên ISS không phải cảnh Wilmore kiểm tra tiếng động từ loa trong Starliner."
+ },
+ "ch07_2|F15 2:00-2:25|đúng|bbdb954544bc": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Phòng điều khiển trong buổi tường thuật tách tàu không phải cảnh NASA giải thích tiếng động là do hồi tiếp âm thanh."
+ },
+ "ch07_3|F15 20:00-20:30|đúng|809841736a41": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Tư liệu cho thấy Calypso tách khỏi cổng ghép của ISS trong chuyến trở về không người lái."
+ },
+ "ch07_3|I16|đúng|809841736a41": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh chụp từ ISS cho thấy chính Calypso đang rời trạm, đúng giai đoạn lời kể."
+ },
+ "ch07_4|F15 35:00-35:25|đúng|ee9f777fc6ef": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là Calypso đang bay xa ISS trong chặng đầu trở về, dù không thể thấy các trục trặc động cơ hay GPS từ góc quay này."
+ },
+ "ch07_5|F16 5:30-6:00|đúng|6eee4cc7be9d": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Tư liệu ghi lại Calypso trong pha hạ độ cao bằng dù ở New Mexico, dù các khung này chưa cho thấy túi khí hay lúc chạm đất tại White Sands."
+ },
+ "ch07_5|I05|đúng|6eee4cc7be9d": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh thu hồi đúng khoang Calypso tại White Sands, ngay sau lần hạ cánh không có tổ bay."
+ },
+ "ch07_6|F27 3:00-3:25|đúng|f2535d22c727": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là phần mở đầu buổi họp báo của Williams và Wilmore từ ISS, dù các khung này chưa cho thấy Williams phát biểu."
+ },
+ "ch07_7|F21 3:00-3:25|đúng|496285ff358d": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là cảnh phóng Crew‑9 đưa Dragon Freedom lên quỹ đạo, đúng chuyến bay lời kể nhắc đến."
+ },
+ "ch07_8|I17|đúng|26c7846f1279": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Đây là ảnh tập thể trên ISS, không phải cảnh Freedom ghép nối hay cảnh hai ghế trống và hai bộ đồ trong khoang."
+ },
+ "ch07_8|F21 15:00-15:20|đúng|26c7846f1279": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Các khung cho thấy tầng đẩy Falcon 9 trong chuyến phóng Crew‑9, không phải Freedom ghép nối với ISS ngày hôm sau."
+ },
+ "ch08_1|F27 10:00-10:25|đúng|fa307fb9a1d7": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Williams xuất hiện cùng Wilmore trong buổi họp báo, không phải trong lễ nhận quyền chỉ huy ISS từ Oleg Kononenko."
+ },
+ "ch08_2|F18 0:10-0:35|đúng|8708a5eb8601": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Tư liệu cho thấy hoạt động nghiên cứu của chính nhóm Crew‑9 trên ISS, phù hợp với phần lời tổng kết thí nghiệm và giờ nghiên cứu."
+ },
+ "ch08_2|F17 3:00-3:20|đúng|8708a5eb8601": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Có thể dùng cảnh Wilmore và Williams làm thí nghiệm để minh họa công việc trên ISS, nhưng không nên nói các khung này cho thấy Hague cùng làm hoặc xác nhận các thí nghiệm được tính vào tổng số của Crew‑9."
+ },
+ "ch08_3|F19 0:20-0:50|đúng|a67797928b07": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Khung thao tác ngoài ISS khớp với đoạn kể về chuyến EVA lập kỷ lục của Williams; không dùng khung người dẫn hay cảnh phố để nhận diện Peggy Whitson."
+ },
+ "ch08_3|I06|đúng|a67797928b07": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh Williams làm việc bên ngoài ISS trong chuyến EVA tháng 1 năm 2025 khớp với sự kiện chính, còn Peggy Whitson chỉ được nhắc để đối chiếu kỷ lục."
+ },
+ "ch08_4|F18 1:00-1:25|đúng|8b32538cbc9a": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Các khung thiết bị bên ngoài ISS và ảnh bề mặt Trái Đất không cho thấy phòng thí nghiệm Columbus hay trung tâm DLR ở Oberpfaffenhofen mà lời kể nêu đích danh."
+ },
+ "ch08_5|F18 2:00-2:25|đúng|a8dc7cb28681": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Các cảnh thí nghiệm, quỹ đạo và tập luyện trên ISS không phải cảnh Wilmore trả lời phỏng vấn CNN."
+ },
+ "ch08_6|F22 5:00-5:25|đúng|6c7652184ff2": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh Crew-10 tiếp cận ISS khớp với câu mở đầu về ê-kíp thay ca; cần cắt sang tư liệu Crew-9 khi lời chuyển sang Freedom rời trạm và đáp biển."
+ },
+ "ch08_6|F30 1:00-1:30|đúng|6c7652184ff2": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh xuồng và tàu thu hồi tiếp cận khoang Freedom ngay sau khi đáp biển khớp với phần kết của lời kể."
+ },
+ "ch09_1|F23 4:00-4:25|đúng|df97728e9d75": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh Crew-9 tái nhập trước khi bung dù hãm phù hợp với lời tổng kết thời gian và số vòng bay khi chuyến đi sắp kết thúc."
+ },
+ "ch09_1|I19|đúng|df97728e9d75": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh theo dõi khoang Crew-9 hạ xuống bằng dù trên màn hình phù hợp với lời tổng kết hành trình trở về của Wilmore và Williams."
+ },
+ "ch09_2|F30 2:00-2:25|đúng|52bea9b8c6a5": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh thu hồi Crew‑9 minh họa chặng trở về của tổ bay vừa được nhắc tới, còn Frank Rubio chỉ là mốc so sánh chứ không phải người được hình giới thiệu."
+ },
+ "ch09_3|F24 0:10-0:35|đúng|65111b6416ca": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Khung toàn cho thấy Wilmore ngồi tại đúng buổi họp báo sau chuyến bay Crew‑9, còn hai khung sau cho thấy người đặt câu hỏi."
+ },
+ "ch09_4|F24 2:30-2:55|đúng|2383ab405042": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Các khung thuộc đúng buổi họp báo và khung toàn có Wilmore, dù hai khung cận không cho thấy ông trực tiếp nói câu được thuật lại."
+ },
+ "ch09_5|F24 4:30-4:50|đúng|ccd3a2da9eb5": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cận cảnh Wilmore phát biểu tại buổi họp báo Crew‑9 phù hợp với câu hỏi giả định dựa trên những điều ông nhìn nhận sau chuyến bay."
+ },
+ "ch09_7|F28 0:00-0:15|đúng|e1f6c6548390": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là tư liệu Starliner CFT tiếp cận ISS, đúng giai đoạn lời kể đề cập, dù các khung hình không tự chứng minh tàu đã mất điều khiển."
+ },
+ "ch09_8|F14b 6:30-6:55|đúng|3360d9677331": {
+  "verdict": "SAI",
+  "etype": "sai người",
+  "note": "Hình là buổi họp báo cập nhật tình trạng Starliner năm 2024, không phải cảnh Isaacman trình bày nhận định về NASA mà lời đang thuật lại."
+ },
+ "ch09_9|F06 1:05-1:25|đúng|c0b27fbaabf0": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh tổ bay Starliner CFT tại bãi phóng minh họa đúng những người và sứ mệnh NASA đưa lên quỹ đạo, chứ không phải phát biểu sau này của Isaacman."
+ },
+ "ch09_9|F03 20:00-20:25|đúng|c0b27fbaabf0": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Theo mốc nguồn, đây là tư liệu ghi cảnh phóng Starliner CFT, đúng sự kiện lời nhắc tới, nhưng thẻ kỹ thuật và hai khung mờ chưa cho thấy rõ tên lửa."
+ },
+ "ch10_3|F01 12:00-12:30|đúng|ae749f7c10b8": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh tổ bay trên ISS năm 2024 dùng được làm tư liệu nền, miễn là lời giữ rõ 2028 và 2030 là các mốc kế hoạch chứ không phải thời điểm của cảnh quay."
+ },
+ "ch10_4|F25 0:10-0:40|đúng|62939f73110c": {
+  "verdict": "SAI",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Hình chủ yếu cho thấy khoang Orion của Artemis II, không phải mô-đun dịch vụ châu Âu và các động cơ điều khiển mà lời đang mô tả."
+ },
+ "ch10_4|F26 3:00-3:25|đúng|62939f73110c": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh thử tấm pin của mô-đun Artemis II có thể minh họa phần nói chung về mô-đun châu Âu, nhưng không nên dùng như hình lắp động cơ ở Bremen, cung ứng từ Lampoldshausen hay vận hành trên Artemis I."
+ },
+ "ch10_5|F24 5:00-5:30|đúng|2a38e1e4f29b": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Họp báo sau chuyến bay có đúng Wilmore và Williams, phù hợp với phần tổng kết chuyến bay cuối của họ."
+ },
+ "ch10_6|F19 1:30-1:55|đúng|b5be37c96921": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Đây là cuộc phỏng vấn đúng Williams trên ISS vào tháng 10 năm 2024, nên chỉ dùng làm tư liệu chân dung, không gán cho lúc bà nghỉ hưu hay lúc đặt tên Calypso."
+ },
+ "ch10_7|F28 1:15-1:30|đúng|a48f1de4ec13": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh đúng đợt Starliner CFT tiếp cận và ghép nối với ISS, dù khung hình không tự xác nhận cự ly 200 mét hay thao tác lái tay."
+ },
+ "ch10_8|F29 2:30-2:55|đúng|af5c0f3806fd": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh phòng điều khiển và tàu trong đúng đợt tiếp cận của Starliner CFT phù hợp làm nền cho lời kết nhắc lại hồ sơ nhiệm vụ."
+ },
+ "ch00_4|D01|đúng|2a87d979b9e1": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Trang ký của báo cáo điều tra hệ thống đẩy Starliner CFT khớp với lời dẫn về hồ sơ."
+ },
+ "ch01_4|D01|đúng|f9d9ad68d601": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là báo cáo điều tra chính thức về trục trặc hệ thống đẩy của Starliner CFT mà lời kể nhắc tới."
+ },
+ "ch02_3|I20|đúng|4cf6c7945de4": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh cho thấy Suni Williams bên khoang Starliner Calypso trong đúng bối cảnh cuối năm 2019, dù khung hình không tự xác nhận giây phút công bố tên."
+ },
+ "ch02_3|P02|đúng|4cf6c7945de4": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Đúng là Suni Williams, nhưng cảnh trên ISS năm 2024 không phải cảnh bà đặt tên Calypso năm 2019 và không cho thấy khoang tàu."
+ },
+ "ch02_5|I21|đúng|99dbb01f0abb": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh thử thả dù Starliner năm 2020 minh họa hệ thống dù, nhưng không nên giới thiệu là phép thử đã phát hiện điểm nối chịu tải kém."
+ },
+ "ch03_3|F05 2:00-2:30|đứng thay|2377a7a07ad8": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh đưa Starliner CFT ra bệ minh họa công tác chuẩn bị phóng, nhưng không nên gán nó cho một trong hai lần dừng đếm ngược."
+ },
+ "ch03_4|F05 0:10-0:30|đúng|4f0128260901": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Cảnh đưa chính Starliner CFT ra bệ phù hợp với giai đoạn chuẩn bị phóng, dù không cho thấy mặt bích bị rò."
+ },
+ "ch03_4|F03 0:30-0:55|đúng|4f0128260901": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Góc máy ghi cảnh phóng của chính Starliner CFT có thể minh họa quyết định vẫn bay, nhưng không nên dựng màn khói như hình ảnh của vụ rò heli."
+ },
+ "ch04_3|F09 0:20-0:45|đúng|f7e4668dde34": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh ghép mô-đun Starliner dùng được để giới thiệu con tàu, nhưng đừng dẫn như thể các cụm động cơ trong doghouse đang hiện rõ."
+ },
+ "ch04_3|I26|đúng|f7e4668dde34": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Ảnh cho thấy khoang phi hành đoàn được nâng cạnh mô-đun dịch vụ, nhưng không nên dùng như ảnh chỉ vị trí các vòi phun trong doghouse."
+ },
+ "ch04_4|F08 0:30-0:55|đúng|0ddfc5ed9b57": {
+  "verdict": "SAI",
+  "etype": "sai sứ mệnh/vật",
+  "note": "Đây là cảnh thử đốt mô-đun dịch vụ tại White Sands năm 2019, không phải phép thử một động cơ cùng loại để tái hiện chuỗi xung của chuyến bay có người lái."
+ },
+ "ch04_5|D01|đúng|1af1958ec96c": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Trang ký của báo cáo điều tra không cho thấy phép thử trên mặt đất hay kết quả sụt lực đẩy mà lời đang kể."
+ },
+ "ch05_2|F09 0:00-0:25|đúng|33bd3e1d5fd2": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh ghép mô-đun OFT chỉ dùng làm nền, không nên dẫn như thể nó cho thấy lớp cách nhiệt hay nhiệt tích tụ bên trong doghouse."
+ },
+ "ch05_2|I26|đúng|33bd3e1d5fd2": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Ảnh lắp ráp dùng được để minh họa mô-đun dịch vụ, nhưng không cho thấy lớp cách nhiệt hay đường truyền nhiệt từ các động cơ lớn."
+ },
+ "ch05_4|I07|đúng|c823db4e97db": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh cho thấy đúng tàu Calypso đang ghép với cổng Harmony trong giai đoạn lưu lại ISS, dù không ghi lại lúc khai hỏa."
+ },
+ "ch05_4|F01 4:00-4:25|đúng|c823db4e97db": {
+  "verdict": "SAI",
+  "etype": "đứng thay bị gán ngày/nơi",
+  "note": "Đồ họa và hình dẫn đường thuộc ngày Starliner ghép trạm, không phải đợt thử động cơ tại trạm bảy tuần sau đó."
+ },
+ "ch07_1|I22|đúng|f31bd24f19d5": {
+  "verdict": "SAI",
+  "etype": "sai người",
+  "note": "Ảnh chụp Suni Williams trong khoang Starliner, còn lời kể Wilmore đưa micrô lại gần loa."
+ },
+ "ch07_1|F07 10:00-10:25|đúng|f31bd24f19d5": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Đây là cảnh huấn luyện trong mô hình khoang Starliner, không phải trên chính con tàu nơi Wilmore nghe tiếng động."
+ },
+ "ch07_8|F20 0:20-0:40|đúng|26c7846f1279": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh tổ bay Crew-9 ra xe trước giờ phóng không cho thấy Freedom cập ISS hay hai ghế trống trong khoang."
+ },
+ "ch07_8|F21 1:00-1:25|đúng|26c7846f1279": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Đây là cảnh phóng Crew-9 từ mặt đất, không phải cảnh Freedom cập ISS ngày hôm sau."
+ },
+ "ch08_1|P02|đúng|fa307fb9a1d7": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Ảnh chụp đúng Suni Williams trên ISS vào tháng 11 năm 2024, trong thời gian bà giữ quyền chỉ huy."
+ },
+ "ch08_1|P10|đúng|fa307fb9a1d7": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác",
+  "note": "Có thể dùng chân dung tư liệu để giới thiệu đúng Oleg Kononenko, nhưng không nên giới thiệu đây là ảnh chụp lúc ông bàn giao quyền chỉ huy năm 2024."
+ },
+ "ch08_1|F17 1:00-1:25|đúng|fa307fb9a1d7": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Cảnh thao tác với thiết bị nghiên cứu trên ISS không phải cảnh Kononenko bàn giao quyền chỉ huy cho Williams."
+ },
+ "ch08_4|I25|đúng|8b32538cbc9a": {
+  "verdict": "SAI",
+  "etype": "sai người",
+  "note": "Ảnh chụp đúng phòng thí nghiệm Columbus, nhưng người làm việc trong ảnh năm 2019 không phải Wilmore hay Williams như lời kể."
+ },
+ "ch08_4|F17 0:10-0:30|đúng|8b32538cbc9a": {
+  "verdict": "SAI",
+  "etype": "thiếu chính nơi/người có tên",
+  "note": "Cảnh thao tác trên ISS không đủ để xác nhận đây là phòng thí nghiệm Columbus, nơi lời dẫn nói hai phi hành gia làm việc."
+ },
+ "ch08_5|F27 15:00-15:25|đúng|a8dc7cb28681": {
+  "verdict": "SAI",
+  "etype": "đứng thay bị gán ngày/nơi",
+  "note": "Đây là họp báo NASA từ ISS ngày 13/9/2024, không phải cuộc phỏng vấn CNN gần năm tuần trước khi hạ cánh mà lời dẫn mô tả."
+ },
+ "ch09_6|D01|đúng|1db62c48aae8": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là đúng báo cáo điều tra hệ đẩy Starliner CFT; ngày 5/2 trên trang ký không phải ngày công bố 19/2 mà lời dẫn nhắc tới."
+ },
+ "ch09_7|D01|đúng|e1f6c6548390": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Trang ký thuộc đúng báo cáo điều tra Starliner đang được nhắc đến, dù không hiển thị đoạn nói về việc mất điều khiển theo sáu bậc tự do."
+ },
+ "ch09_8|P06|đúng|3360d9677331": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Ảnh cho thấy Isaacman phát biểu tại Farnborough; tránh dựng như thể đây là lúc ông đưa ra nhận định về các quyết định của NASA đối với Starliner."
+ },
+ "ch09_8|D01|đúng|3360d9677331": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Đây là đúng báo cáo điều tra làm bối cảnh cho phần nhận định về NASA, dù trang ký không hiển thị nhận định được thuật lại."
+ },
+ "ch10_1|D01|đúng|51163758ad22": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Trang ký báo cáo điều tra sự cố hệ đẩy không phải tài liệu sửa đổi hợp đồng hay thông báo về chuyến chở hàng tiếp theo."
+ },
+ "ch10_1|F05 3:00-3:30|đúng|51163758ad22": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Có thể dùng cảnh Starliner CFT ở bệ phóng năm 2024 làm tư liệu minh họa, nhưng tránh để người xem tưởng đó là chuyến chở hàng tiếp theo hoặc cảnh ghi vào mùa thu sau khi tàu hạ cánh."
+ },
+ "ch10_7|D01|đúng|a48f1de4ec13": {
+  "verdict": "ĐÚNG",
+  "etype": "-",
+  "note": "Trang ký của báo cáo điều tra NASA về hệ đẩy Starliner CFT khớp với tài liệu được nhắc trong lời, dù trang này không hiển thị phần tường thuật thao tác lái tay của Wilmore."
+ },
+ "ch04_5|F08 1:30-1:50|đứng thay|1af1958ec96c": {
+  "verdict": "ĐỨNG THAY",
+  "etype": "khác cảnh lời kể",
+  "note": "Đây là cảnh thử đốt động cơ Starliner tại White Sands năm 2019; cần ghi rõ là tư liệu minh họa, không để người xem tưởng đây là lần tái hiện hiện tượng sụt lực đẩy."
+ },
+ "ch05_3|F08 0:00-0:25|đứng thay|9ae96b97aa21": {
+  "verdict": "SAI",
+  "etype": "khác cảnh lời kể",
+  "note": "Tư liệu giới thiệu phép thử hủy phóng ở độ cao thấp với nhiều động cơ cùng khai hỏa, không phải cảnh thử từng động cơ riêng lẻ như lời kể."
+ }
+}

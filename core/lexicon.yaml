@@ -161,6 +161,17 @@ entries:
   "1.024": "eintausendvierundzwanzig"
   "552": "fünfhundertzweiundfünfzig"
   "21. November": "einundzwanzigster November"
+  # E012 Starliner (số La Mã, viết tắt & tên riêng)
+  "Atlas V": "Atlas fünf"
+  "Artemis I": "Artemis eins"
+  "GPS": "Ge-Pe-Es"
+  "GPS-Signal": "Ge-Pe-Ess Signal"
+  "Crew-8": "Crew acht"
+  "Crew-9": "Crew neun"
+  "Steve Stich": "Steve Stitch"
+  "Zena Cardman": "Sina Kardmän"
+  "Isaacman": "Aisäkmen"
+  "Pressekonferenz selbst": "Pressekonferenz, selbst"
 
 # Quy tắc ngữ cảnh bằng regex (sổ lỗi #118, v5.4): chỉ áp khi khớp ngữ cảnh, tránh ăn nhầm tên riêng.
 regex_entries:

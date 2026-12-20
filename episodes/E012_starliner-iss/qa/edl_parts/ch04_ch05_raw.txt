@@ -1,0 +1,69 @@
+Em đã xem xong 16 trang ứng viên và đối chiếu với `timeline.py` và `plan_lint`. Dưới đây là kế hoạch cảnh Pha 1 cho ch04 và ch05.
+
+Có 6 điểm cần Sếp nắm trước khi người chạy máy ghép `edl.json`:
+
+1. **F08 có thẻ chữ của phim gốc.** Từ khoảng giây 106,5 trở đi có thẻ "Boeing's CST-100 … White Sands, May 22, 2019". Em cho cảnh cuối ch04 vào ở 97,5, nên phải cắt trước 106. F08 là cảnh đứng thay (lần đốt thử năm 2019), em đã khai `stand_in` và không gắn nhãn. Em cũng bỏ đồ thị D01 vì bảng phủ ghi D01 SAI.
+2. **Ảnh I07 dùng 3 lần**, cho ch04_1.s4, ch05_4 và ch05_6. Đó là ảnh duy nhất đúng cảnh Calypso đậu ở Harmony tháng 7/2024. Mỗi lần em cho chuyển động khác nhau: cận khoang lái, rộng thấy Trái Đất, rồi lùi ra để kết chương. Nếu GPT báo dùng lại quá nhiều thì xin thêm ảnh bằng `--more ch05_4`.
+3. **F09 có thẻ tiêu đề NASA ở 0–5 s và một khung đen quanh 5,6 s**, nên em đều cho vào sau giây 7. Các đoạn F09 của ch04 và ch05 không trùng nhau.
+4. **Một ý trong ý đồ hình không làm được.** Ý đồ hình định đặt ẩn dụ bình giữ nhiệt lên hình thật F01, nhưng F01 không có trong tờ ứng viên và đã bị GPT loại. Em thay bằng F09 cận lớp vỏ cách nhiệt.
+5. **Phần minh họa có 6 cảnh, chia thành 4 khối liền nhau.** Khối dài nhất là ch05_1, khoảng 26 s, vẫn dưới trần 30 s. Hai khối sa bàn của ch05 cách nhau một đoạn hình thật.
+6. **Tọa độ lớp ảnh** là tỷ lệ 0–1 tính theo tâm, theo cách `plan_lint` tính. Em chưa đo đáy thật, nên `plan_lint.py --auto-fix` sẽ phải kiểm lại mức cách đáy ≥ 180 px khi đã có ảnh PNG.
+
+Có 2 chỗ máy cần kiểm khi ghép. Một là ngày "Juli 2024" trên thẻ thông tin và các thanh chương phải có trong `facts.md`. Hai là em đã kiểm nghĩa của `motion` (in/out/left/right) và `chapter_bars` (left/right) trong `plan_lint`, nhưng cụ thể các giá trị `push`, `stand_in` và `illus.motion` thì chưa kiểm.
+
+```json
+{
+  "scenes": [
+    {"id": "s001_ch04", "ch": "ch04", "at": "ch04_1", "kind": "clip", "src": "F16", "in": 240.0, "year": 2024, "push": "in"},
+    {"id": "s002_ch04", "ch": "ch04", "at": "ch04_1:Bei#2", "kind": "clip", "src": "F16", "in": 246.0, "year": 2024},
+    {"id": "s003_ch04", "ch": "ch04", "at": "ch04_1:Vor", "kind": "clip", "src": "F16", "in": 252.0, "year": 2024, "caption": "Infrarotaufnahme: Calypso beim Wiedereintritt, 2024"},
+    {"id": "s004_ch04", "ch": "ch04", "at": "ch04_1:Was", "kind": "clip", "src": "F16", "in": 262.0, "year": 2024},
+    {"id": "s005_ch04", "ch": "ch04", "at": "ch04_1:Calypso", "kind": "still", "img": "I07", "year": 2024, "motion": "in", "anchor": {"x": 0.45, "y": 0.72}, "archival": true},
+    {"id": "s006_ch04", "ch": "ch04", "at": "ch04_2", "kind": "illus", "year": 2024,
+     "illus": {"method": "c", "motion": "orbit-slow", "layers": [{"img": "img/e012_sm_rcs28_cm12_3d", "role": "subject", "x": 0.5, "y": 0.42, "w": 0.62}]},
+     "illus_method": "c", "illus_reason": "Không có tư liệu đếm vị trí 28 + 12 động cơ RCS; sa bàn 3D Technical Studio Model cho thấy cụm trên mô-đun dịch vụ và 12 vòi ở khoang lái."},
+    {"id": "s007_ch04", "ch": "ch04", "at": "ch04_3", "kind": "clip", "src": "F09", "in": 25.0, "year": 2019, "stand_in": "Lắp ghép Starliner OFT tại KSC 2019; đúng loại mô-đun dịch vụ, không phải chính Calypso."},
+    {"id": "s008_ch04", "ch": "ch04", "at": "ch04_3:Die", "kind": "clip", "src": "F09", "in": 35.0, "year": 2019, "stand_in": "Cận thân mô-đun dịch vụ Starliner OFT 2019."},
+    {"id": "s009_ch04", "ch": "ch04", "at": "ch04_3:Die#3", "kind": "still", "img": "I26", "year": 2022, "motion": "in", "anchor": {"x": 0.35, "y": 0.8}, "archival": true},
+    {"id": "s010_ch04", "ch": "ch04", "at": "ch04_4", "kind": "illus", "year": 2024,
+     "illus": {"method": "c", "motion": "push-in", "layers": [{"img": "img/e012_whitesands_teststand_3d", "role": "subject", "x": 0.52, "y": 0.42, "w": 0.6}]},
+     "illus_method": "c", "illus_reason": "Không có hình công khai lần thử năm 2024 ở White Sands; sa bàn 3D bệ thử kẹp 1 động cơ RCS bắn chuỗi xung."},
+    {"id": "s011_ch04", "ch": "ch04", "at": "ch04_4:Wilmore", "kind": "illus", "year": 2024,
+     "illus": {"method": "c", "motion": "drift-right", "layers": [{"img": "img/e012_iss_harmony_calypso_3d", "role": "subject", "x": 0.5, "y": 0.4, "w": 0.66}]},
+     "illus_method": "c", "illus_reason": "Câu nói về tổ bay chờ trên trạm; không có tư liệu đúng ngoài I07 (đã dùng 3 lần), nên dùng sa bàn 3D ISS có Calypso đậu ở Harmony."},
+    {"id": "s012_ch04", "ch": "ch04", "at": "ch04_5", "kind": "clip", "src": "F08", "in": 90.0, "year": 2019, "stand_in": "Lần đốt thử mô-đun dịch vụ Starliner ở White Sands ngày 22/5/2019, không phải lần thử năm 2024; lời không khẳng định đây là lần thử 2024."},
+    {"id": "s013_ch04", "ch": "ch04", "at": "ch04_5:Der#4", "kind": "clip", "src": "F08", "in": 97.5, "year": 2019, "stand_in": "F08 2019 như trên; cắt trước 106.0 (thẻ chữ phim gốc từ khoảng 106.5)."},
+
+    {"id": "s001_ch05", "ch": "ch05", "at": "ch05_1", "kind": "illus", "year": 2024,
+     "illus": {"method": "c", "motion": "push-in", "layers": [{"img": "img/e012_oxvalve_teflon_cutaway_3d", "role": "subject", "x": 0.5, "y": 0.42, "w": 0.6}]},
+     "illus_method": "c", "illus_reason": "Cơ chế bên trong van oxy hóa (gioăng Teflon mềm, phồng, làm hẹp đường ống) không thể quay được; mặt cắt 3D theo facts."},
+    {"id": "s002_ch05", "ch": "ch05", "at": "ch05_1:Zugleich", "kind": "illus", "year": 2024,
+     "illus": {"method": "c", "motion": "drift-left", "layers": [{"img": "img/e012_oxline_vapor_bubbles_3d", "role": "subject", "x": 0.5, "y": 0.42, "w": 0.62}]},
+     "illus_method": "c", "illus_reason": "Oxy hóa bay hơi thành bọt khí trong ống, không có tư liệu; mặt cắt 3D ống dẫn có bọt khí."},
+    {"id": "s003_ch05", "ch": "ch05", "at": "ch05_2", "kind": "clip", "src": "F09", "in": 7.0, "year": 2019, "stand_in": "Starliner OFT ở KSC 2019; đúng loại tàu, khác chiếc."},
+    {"id": "s004_ch05", "ch": "ch05", "at": "ch05_2:Beim", "kind": "clip", "src": "F09", "in": 15.0, "year": 2019, "stand_in": "Cận lớp vỏ cách nhiệt Starliner OFT 2019."},
+    {"id": "s005_ch05", "ch": "ch05", "at": "ch05_2:Die#6", "kind": "clip", "src": "F09", "in": 40.0, "year": 2019, "stand_in": "Mô-đun dịch vụ OFT 2019 lúc lắp ghép."},
+    {"id": "s006_ch05", "ch": "ch05", "at": "ch05_3", "kind": "illus", "year": 2024,
+     "illus": {"method": "c", "motion": "pull-out", "layers": [{"img": "img/e012_doghouse_single_vs_full_3d", "role": "subject", "x": 0.5, "y": 0.42, "w": 0.64}]},
+     "illus_method": "c", "illus_reason": "So sánh thử từng vòi riêng và cả doghouse chịu đủ chu kỳ nhiệt chưa từng được thử; chỉ dựng được bằng sa bàn 3D. Giữ hình qua câu hỏi và 1 s lặng."},
+    {"id": "s007_ch05", "ch": "ch05", "at": "ch05_4", "kind": "still", "img": "I07", "year": 2024, "motion": "out", "anchor": {"x": 0.5, "y": 0.5}, "archival": true, "infocard": "Calypso am Harmony-Modul · Juli 2024"},
+    {"id": "s008_ch05", "ch": "ch05", "at": "ch05_5", "kind": "clip", "src": "F14", "in": 377.8, "year": 2024},
+    {"id": "s009_ch05", "ch": "ch05", "at": "ch05_5:Unklar", "kind": "clip", "src": "F14", "in": 366.0, "year": 2024},
+    {"id": "s010_ch05", "ch": "ch05", "at": "ch05_5:Bei#3", "kind": "clip", "src": "F14", "in": 384.2, "year": 2024},
+    {"id": "s011_ch05", "ch": "ch05", "at": "ch05_5:Mit", "kind": "clip", "src": "F14", "in": 360.0, "year": 2024},
+    {"id": "s012_ch05", "ch": "ch05", "at": "ch05_6", "kind": "still", "img": "I07", "year": 2024, "motion": "in", "anchor": {"x": 0.42, "y": 0.6}, "archival": true}
+  ],
+  "chapter_bars": {
+    "ch04": {"left": "Juni 2024", "right": "Juli 2024"},
+    "ch05": {"left": "Juli 2024", "right": "August 2024"}
+  },
+  "illustrations_needed": [
+    {"img": "img/e012_sm_rcs28_cm12_3d", "scene": "s006_ch04", "method": "c", "kind": "sabaan", "subject": "Starliner Calypso (khoang lái + mô-đun dịch vụ), 3D Technical Studio Model, góc 3/4 nhìn từ dưới, thấy rõ 4 doghouse nhô ra quanh mô-đun dịch vụ và các vòi RCS nhỏ trên khoang lái", "materials": "vỏ khoang lái trắng-xám sứ có băng đen, mô-đun dịch vụ trắng, doghouse màu xám nhạt, vòi động cơ kim loại tối, pin mặt trời xanh cobalt có lưới cell ở đáy", "refs": ["I26", "I07", "F09@25.0"], "style": "matte-satin, ánh sáng studio mềm 2 nguồn, viền sáng #8fd3ff, nền trong; không hạt phim, không lens flare", "callouts": "dùng callouts v5.9 (HTML/CSS): '28 Steuertriebwerke' chỉ vào mô-đun dịch vụ, '12 an der Kapsel' chỉ vào khoang lái; neo ngoài khung chủ thể", "bottom_margin_px": 180, "library": "lưu vào asset_library (Starliner dùng nhiều tập)"},
+    {"img": "img/e012_whitesands_teststand_3d", "scene": "s010_ch04", "method": "c", "kind": "sabaan", "subject": "Bệ thử động cơ trong buồng chân không ở NASA White Sands, kẹp 1 động cơ RCS Aerojet của Starliner, ống dẫn và cảm biến; mô hình 3D kỹ thuật", "materials": "khung bệ thép xám tối, động cơ RCS kim loại tối có vòi ánh đồng, ống dẫn inox, cáp cảm biến màu cam", "refs": ["F08@90.0"], "style": "matte-satin, studio 2 nguồn, rim #8fd3ff, nền trong", "anim": "chuỗi chớp sáng ngắn ở miệng vòi (lớp PNG phụ 'plume' bật/tắt) cho các xung đốt; không dùng SVG", "callouts": "1 callout v5.9: 'baugleiches Flugtriebwerk'", "bottom_margin_px": 180},
+    {"img": "img/e012_iss_harmony_calypso_3d", "scene": "s011_ch04", "method": "c", "kind": "sabaan", "subject": "Đoạn ISS quanh mô-đun Harmony có Calypso đậu ở cổng phía trước, góc nhìn rộng; mô hình 3D kỹ thuật, không giả ảnh chụp", "materials": "mô-đun ISS trắng-bạc có MLI trắng, Calypso trắng-xám có băng đen, pin mặt trời Calypso xanh cobalt", "refs": ["I07"], "style": "matte-satin, studio 2 nguồn, rim #8fd3ff, nền #05080f trong", "callouts": "không", "bottom_margin_px": 180, "library": "lưu vào asset_library"},
+    {"img": "img/e012_oxvalve_teflon_cutaway_3d", "scene": "s001_ch05", "method": "c", "kind": "sabaan", "subject": "Mặt cắt 3D van oxy hóa của động cơ RCS: thân van kim loại cắt đôi, gioăng Teflon trắng-sữa ở chỗ đóng/mở; 2 trạng thái (bình thường / gioăng phồng làm hẹp đường) thành 2 lớp PNG đổi dần", "materials": "thân van inox/titan xám, mặt cắt tô đỏ gạch nhạt, gioăng PTFE trắng-sữa mờ, dòng oxy hóa màu cam nâu (N2O4) trong lòng ống", "refs": ["facts.md dòng nguyên nhân Teflon (người chạy máy trích)"], "style": "matte-satin, studio 2 nguồn, rim #8fd3ff, nền trong; rõ là mặt cắt kỹ thuật", "callouts": "callouts v5.9: 'Teflondichtung' + khung 4 góc quanh chỗ phồng; không vòng nét đứt", "bottom_margin_px": 180},
+    {"img": "img/e012_oxline_vapor_bubbles_3d", "scene": "s002_ch05", "method": "c", "kind": "sabaan", "subject": "Mặt cắt ống dẫn oxy hóa có bọt khí bay hơi làm đứt dòng chảy; nối tiếp cảnh van (cùng bảng màu)", "materials": "ống inox mặt cắt đỏ gạch nhạt, chất lỏng cam nâu, bọt khí trong suốt ánh xanh nhạt", "refs": ["facts.md dòng bọt khí/bay hơi"], "style": "matte-satin, rim #8fd3ff, nền trong", "callouts": "1 callout: 'Gasblasen'", "bottom_margin_px": 180},
+    {"img": "img/e012_doghouse_single_vs_full_3d", "scene": "s006_ch05", "method": "c", "kind": "sabaan", "subject": "Bên trái: 1 vòi RCS riêng trên bệ thử (cách thử trước bay). Bên phải: cả 1 doghouse kín có lớp cách nhiệt, nhiều vòi bó chung + động cơ lớn OMAC ngay cạnh; nhiệt dồn trong hộp (ánh cam ấm bên trong, lớp PNG glow)", "materials": "doghouse xám nhạt, lớp cách nhiệt MLI vàng mờ ở mặt cắt, vòi kim loại tối, động cơ lớn kim loại tối viền đồng", "refs": ["I26", "F09@35.0"], "style": "matte-satin, studio 2 nguồn, rim #8fd3ff, nền trong", "callouts": "callouts v5.9: 'einzeln getestet' / 'nie im Ganzen'; không chữ đè vật", "bottom_margin_px": 180, "library": "doghouse lưu asset_library"}
+  ]
+}
+```

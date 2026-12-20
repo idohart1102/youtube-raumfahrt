@@ -1,0 +1,24 @@
+{
+ "round": 3,
+ "items": [
+  {
+   "n": 1,
+   "term": "Steve Stich",
+   "sentence": "Steve Stich, der das Commercial-Crew-Programm der NASA leitet, fasst die Abwägung in einem Satz zusammen.",
+   "sent_to_tts": "Steve Stitch, der das Commercial-Crew-Programm der NASA leitet, fasst die Abwägung in einem Satz zusammen.",
+   "lexicon": "Steve Stitch",
+   "start": 0.0,
+   "end": 6.7
+  },
+  {
+   "n": 2,
+   "term": "Steve Stich (chữ gốc)",
+   "sentence": "Steve Stich, der das Commercial-Crew-Programm der NASA leitet, fasst die Abwägung in einem Satz zusammen.",
+   "sent_to_tts": "Steve Stich, der das Commercial-Crew-Programm der NASA leitet, fasst die Abwägung in einem Satz zusammen.",
+   "lexicon": null,
+   "start": 7.9,
+   "end": 14.6
+  }
+ ],
+ "audio": "v3/thu.mp3"
+}

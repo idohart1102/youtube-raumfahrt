@@ -1,0 +1,29 @@
+```json
+{
+  "s046": {"id": "s046", "ch": "ch07", "at": "ch07_2", "kind": "clip", "year": 2024, "src": "F17", "in": 100.1},
+  "s022_ch07": {"id": "s022_ch07", "ch": "ch07", "at": "ch07_3:Eine", "kind": "clip", "year": 2024, "src": "F15", "in": 700.0},
+  "s118": {"id": "s118", "ch": "ch07", "at": "o06", "kind": "clip", "year": 2024, "src": "F15", "in": 710.1},
+  "s025_ch07": {"id": "s025_ch07", "ch": "ch07", "at": "ch07_4", "kind": "clip", "year": 2024, "src": "F01", "in": 148.0},
+  "s027_ch07": {"id": "s027_ch07", "ch": "ch07", "at": "ch07_4:Für", "kind": "clip", "year": 2024, "src": "F15", "in": 749.4},
+  "s023": {"id": "s023", "ch": "ch07", "at": "ch07_4:Es", "kind": "clip", "year": 2024, "src": "F16", "in": 251.0},
+  "s029_ch07": {"id": "s029_ch07", "ch": "ch07", "at": "ch07_4:Mit", "kind": "clip", "year": 2024, "src": "F16", "in": 125.0},
+  "s033": {"id": "s033", "ch": "ch07", "at": "ch07_5:Airbags", "kind": "clip", "year": 2024, "src": "F16", "in": 213.0},
+  "s032_ch07": {"id": "s032_ch07", "ch": "ch07", "at": "ch07_5:Die", "kind": "still", "year": 2024, "img": "I05", "motion": "in", "anchor": {"x": 0.5, "y": 0.25}},
+  "s121": {"id": "s121", "ch": "ch07", "at": 834.3, "kind": "still", "year": 2019, "img": "P09", "motion": "in", "anchor": {"x": 0.5, "y": 0.2}},
+  "s039_ch07": [
+    {"id": "s039_ch07", "ch": "ch07", "at": "ch07_7:Nick", "kind": "still", "year": 2024, "img": "P05", "motion": "in"},
+    {"id": "s039_ch07_r2", "ch": "ch07", "at": 843.8, "kind": "still", "year": 2024, "img": "P07", "motion": "in"}
+  ],
+  "s047": [
+    {"id": "s047", "ch": "ch07", "at": "ch07_8", "kind": "clip", "year": 2025, "src": "F22", "in": 30.0},
+    {"id": "s047_r2", "ch": "ch07", "at": 850.1, "kind": "clip", "year": 2025, "src": "F23", "in": 215.2}
+  ]
+}
+```
+
+Sếp lưu ý 4 điểm:
+
+- **2 cảnh chưa chắc sửa được lỗi chữ đè (`s032_ch07`, `s121`)**: em chỉ đổi `anchor` và `motion` vì trong kho không có ảnh khác thay được I05 hay P09. Nếu phóng ảnh không nâng được chủ thể lên khỏi chữ `Sept. 2024` thì lỗi vẫn còn, phải chạy máy hoặc soi lại mới biết.
+- **Cảnh `s047` dùng tư liệu năm 2025 cho chuyện năm 2024**: F22 là trạm ISS nhìn từ tàu Crew-10, F23 là bên trong khoang Freedom lúc Crew-9 bay về. Năm lệch nằm trong mức ±2 năm, nhưng F23 có 4 người ngồi kín ghế chứ không phải 2 ghế trống như lời kể.
+- **Cảnh `s025_ch07` dùng tư liệu tháng 6/2024**: F01 quay tàu Starliner lúc tiếp cận ISS tháng 6, em không gắn `stand_in` vì luật F4 cấm.
+- **Các lỗi nhẹ em để nguyên**: đổi ảnh Butch cười, chia cú máy họp báo 15 s ở `s058`, cảnh tối 8 s ở `s008`, cắt logo NASA TV. Hai lỗi tiếng gốc ở `o06` và `o07` (nhãn `Sprecherin`, điểm vào và điểm ra) nằm trong `oton.yaml`, không sửa được trong khối này.

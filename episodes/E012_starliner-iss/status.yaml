@@ -5,37 +5,298 @@ angle: Gỡ huyền thoại bị bỏ rơi trên vũ trụ; bài toán kỹ thu�
   ro NASA-Boeing, đưa Starliner hạ cánh không người lái 09/2024, chuyển Butch Wilmore & Suni Williams sang Crew-9 (SpaceX)
   trở về 03/2025, kết nối mạch thời sự Starliner-1 chuẩn bị bay lại đầu năm 2027
 skin: raumzeugen
+title_approved: 'Starliner: Warum die NASA die Crew nicht mit Boeing zurückholte'
+title_approved_by: Sếp, 2026-12-17 (qua MrBeast); PA#1 vidIQ 83; khuôn K5; PA1 T4 (200 M / STARLINER / STEUERUNG WEG?), PA2
+  T2 (DIESE BOX / WAR SCHULD?)
+thumb_hook_pa1: STARLINER / STEUERUNG WEG?
+thumb_hook_pa2: DIESE BOX / WAR SCHULD?
 length_group: 22-26
 created: '2026-12-16'
-step: 3c-cho-duyet-kich-ban
+step: trong-kho
 can_sep: false
 can_sep_reason: ''
-duration_s: null
-real_ratio: null
-video_ratio: null
-still_ratio: null
+duration_s: 1280.533333
+real_ratio: 0.883
+video_ratio: 0.551
+still_ratio: 0.332
 ai_images:
   ki: 0
   illustration: 0
-cards: null
-scenes: null
-first_pass_sheet_fail: null
-final_score: null
+cards: 0
+scenes: 228
+first_pass_sheet_fail: 0.582
+final_score: 74.0
 full_rerender: 0
-time_min: {}
+time_min: &id001
+  kich-ban: 88
+  thu-ten-giong: 10
+  ke-hoach-canh-anh-ghep: 553
+  thumbnail-metadata: 19
+  cham-chuong: 293
+  ban-cuoi-chot: 33
 tokens_claude: null
 cost:
-  tts_chars: 0
-  images: 0
-  vidiq_calls: 0
-  gpt_calls: 1
-  gemini_calls: 13
-drive_link: ''
-purge_at: ''
+  tts_chars: 7868
+  images: 45
+  vidiq_calls: 2
+  gpt_calls: 44
+  gemini_calls: 109
+drive_link: youtube-drive:10 Raumfahrt (Raumzeugen)/Kho/E012 - Starliner – Warum die NASA die Crew nicht mit Boeing zurückholte
+purge_at: 2026-12-21T00:13
 channel: ''
 published: ''
-core_ver: 577b3abce986
-updated: '2026-12-17T11:20:47'
+core_ver: 2c18d26f572e
+updated: '2026-12-20T12:13:58'
 phan_vai: v5
 dieu_phoi: gemini-4-neon-medium
-est_minutes: 21.7
+est_minutes: 21.8
+floor_override:
+  video_min_total: 0.75
+  video_min_first6: 0.75
+  video_min_window: 0.65
+  by: 'Sếp quyết 2026-12-17: ngoại lệ sàn cửa sổ 6 phút (66% vs 70%) cho chương kỹ thuật ch04-ch05, tổng tập 76% và 6p đầu
+    79% đều đạt'
+  set: '2026-12-17T18:43:35'
+cap_bonus: {}
+sep_cap_override:
+  coverage: 1
+  lexicon: 1
+  thumbnail: 1
+  plan-lint: 13
+  chapter:ch00: 2
+  chapter:ch01: 5
+  chapter:ch04: 8
+  chapter:ch05: 5
+  chapter:ch06: 2
+  chapter:ch07: 4
+  chapter:ch08: 5
+  chapter:ch09: 2
+  chapter:ch10: 3
+  chapter:ch03: 6
+vidiq_v2_meta:
+  PA1-starliner-200m.jpg:
+    hook_approved: true
+    opt_round: 0
+  PA2-doghouse-beweis.jpg:
+    hook_approved: true
+    opt_round: 0
+voice_match: 0.9836
+thumb_choice: 2 phương án, Sếp chọn khi đăng
+opus_judge_turns: 21
+sep_opus_budget_bonus: 2000
+opus_turns_warned: true
+opus_turns_used: 983
+metrics:
+  step: 6c-chot
+  steps:
+    kich-ban:
+      tu: '19:50'
+      den: '18:47'
+      phut: 88
+      wall_clock_phut: 1376
+      luot: 32
+      truot: 10
+    thu-ten-giong:
+      tu: '18:56'
+      den: 01:06
+      phut: 10
+      wall_clock_phut: 370
+      luot: 7
+      truot: 4
+    ke-hoach-canh-anh-ghep:
+      tu: 01:18
+      den: '11:06'
+      phut: 553
+      wall_clock_phut: 3468
+      luot: 189
+      truot: 72
+    thumbnail-metadata:
+      tu: '18:53'
+      den: '11:41'
+      phut: 19
+      wall_clock_phut: 3887
+      luot: 15
+      truot: 9
+    cham-chuong:
+      tu: 00:13
+      den: '11:14'
+      phut: 293
+      wall_clock_phut: 2101
+      luot: 167
+      truot: 64
+    ban-cuoi-chot:
+      tu: 01:29
+      den: '11:48'
+      phut: 33
+      wall_clock_phut: 3499
+      luot: 7
+      truot: 2
+  time_min: *id001
+  gates:
+    facts:
+      luot: 2
+      truot: 1
+    promise:
+      luot: 1
+      truot: 0
+    script-machine:
+      luot: 10
+      truot: 2
+    script:
+      luot: 3
+      truot: 0
+    coverage-machine:
+      luot: 12
+      truot: 4
+    coverage:
+      luot: 4
+      truot: 3
+    thumbnail-gpt:
+      luot: 2
+      truot: 2
+    lexicon:
+      luot: 3
+      truot: 3
+    thumbnail:
+      luot: 4
+      truot: 3
+    thumbnail-vidiq:
+      luot: 2
+      truot: 1
+    voice-machine:
+      luot: 2
+      truot: 0
+    voice:
+      luot: 2
+      truot: 1
+    plan-lint:
+      luot: 105
+      truot: 44
+    asset:
+      luot: 7
+      truot: 5
+    audio-master:
+      luot: 2
+      truot: 0
+    prep-assets:
+      luot: 44
+      truot: 8
+    sheet-run:
+      luot: 33
+      truot: 15
+    meta:
+      luot: 7
+      truot: 3
+    package:
+      luot: 3
+      truot: 1
+    frame-check:ch02:
+      luot: 5
+      truot: 0
+    frame-check:ch00:
+      luot: 6
+      truot: 0
+    frame-check:ch01:
+      luot: 8
+      truot: 0
+    frame-check:ch03:
+      luot: 10
+      truot: 0
+    chapter:
+      luot: 75
+      truot: 64
+    frame-check:ch04:
+      luot: 13
+      truot: 0
+    frame-check:ch06:
+      luot: 6
+      truot: 0
+    frame-check:ch05:
+      luot: 11
+      truot: 0
+    frame-check:ch07:
+      luot: 8
+      truot: 0
+    frame-check:ch10:
+      luot: 8
+      truot: 0
+    frame-check:ch09:
+      luot: 8
+      truot: 0
+    frame-check:ch08:
+      luot: 9
+      truot: 0
+    render-check:
+      luot: 1
+      truot: 0
+    final:
+      luot: 1
+      truot: 1
+  chuong:
+    so_chuong: 11
+    luot: 75
+    truot_luot_dau: 11
+    nhieu_nhat: ch03
+  tong_phut: 5302
+  wall_clock_phut: 5302
+  da_giao_kho: false
+  dung:
+    go_co: 68
+    ap_bang: 0
+    cho_nguoi: 50
+    phut_cho: 8177
+    ngoai_le_sep: 11
+  lam_that_phut: 976
+  cho_phut: 4327
+  chet_phut:
+    cho_luat: 1379
+    cho_nguoi: 2667
+    cho_hang_doi_nang: 12
+    khac: 281
+    tong: 4338
+  tts_ghi_chu: 'bộ đếm 7868 ký tự < kịch bản 17046: giọng lượt đầu tạo ở phiên khác hoặc từ cache; tính tối thiểu = kịch bản'
+  dung_luong:
+    tts_ky_tu: 17046
+    tts_ky_tu_kich_ban: 17046
+    tts_gap: 1.0
+    gemini_luot: 110
+    gemini_phut: 278
+    neon_high_luot: 53
+    gpt_ban_ghi: 344
+    vidiq_luot: 2
+    anh_ai: 7
+  tien_usd:
+    tts: 1.7
+    gemini: 33.0
+    gpt: 17.2
+    anh_ai: 0.7
+    vidiq: 0.2
+    tong_da_biet_gia: 52.8
+  nang_core:
+    sep:
+      truoc_render: 4
+      sau_render: 0
+    chan:
+      truoc_render: 0
+      sau_render: 3
+  token_claude:
+    luot: 1978
+    doc_ngu_canh: 257992719
+    ghi_ngu_canh: 10284324
+    dau_ra: 1918213
+  opus_budget:
+    turns: 1978
+    warn: 400
+    hard_stop: 2600
+    base_hard_stop: 600
+    sep_bonus: 2000
+    level: WARN
+    ok: true
+    detail: 1978/2600 lượt Opus (cảnh báo ≥ 400, dừng cứng ≥ 2600, Sếp cộng +2000)
+drive_url: https://drive.google.com/drive/folders/1s_sn8x6XvWGtJxTu3YuwuD-v45Ya1PM8
+drive_video: Starliner – Warum die NASA die Crew nicht mit Boeing zurückholte.mp4
+drive_video_url: https://drive.google.com/file/d/16LjrvsFHUGdS7mbb4Xoq0F_0VCb1B0ga/view
+drive_md5_ok: '2026-12-20T12:13:58'
+thumb_delivered: '2026-12-20T12:13:58'
+thumb_hold_vidiq: false
+thumb_hold_vidiq_reason: ''

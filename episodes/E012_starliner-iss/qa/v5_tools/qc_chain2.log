@@ -1,0 +1,15 @@
+=== 20:55:17 qc ch03,ch04
+DỪNG: chapter:ch03 đã 5/5 lượt không đạt → can_sep: true (trần cứng v1.2.0 ≤ 3). Vượt trần chỉ Sếp mở ngoại lệ: status.py resume E012 --gate chapter:ch03 --by sep --reason "Sếp quyết <ngày>: <lý do>"
+chapter:ch03 vòng 5 (claude-opus-5-5): KHÔNG ĐẠT (64.0 điểm, 3 lỗi nặng) → /Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/qc-chapter_ch03_v5.md
+DỪNG: chapter:ch04 đã 5/5 lượt không đạt → can_sep: true (trần cứng v1.2.0 ≤ 3). Vượt trần chỉ Sếp mở ngoại lệ: status.py resume E012 --gate chapter:ch04 --by sep --reason "Sếp quyết <ngày>: <lý do>"
+chapter:ch04 vòng 5 (claude-opus-5-5): KHÔNG ĐẠT (61.0 điểm, 5 lỗi nặng) → /Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/qc-chapter_ch04_v5.md
+=== 20:58:33 qc ch05,ch06
+tập E012_starliner-iss đang dừng chờ Sếp (can_sep): chapter:ch03 quá trần 5 lượt chấm. Sếp quyết xong thì: status.py resume <mã> --reason "..."
+tập E012_starliner-iss đang dừng chờ Sếp (can_sep): chapter:ch03 quá trần 5 lượt chấm. Sếp quyết xong thì: status.py resume <mã> --reason "..."
+=== 20:58:34 qc ch07,ch08
+tập E012_starliner-iss đang dừng chờ Sếp (can_sep): chapter:ch03 quá trần 5 lượt chấm. Sếp quyết xong thì: status.py resume <mã> --reason "..."
+tập E012_starliner-iss đang dừng chờ Sếp (can_sep): chapter:ch03 quá trần 5 lượt chấm. Sếp quyết xong thì: status.py resume <mã> --reason "..."
+=== 20:58:34 qc ch09,ch10
+tập E012_starliner-iss đang dừng chờ Sếp (can_sep): chapter:ch03 quá trần 5 lượt chấm. Sếp quyết xong thì: status.py resume <mã> --reason "..."
+tập E012_starliner-iss đang dừng chờ Sếp (can_sep): chapter:ch03 quá trần 5 lượt chấm. Sếp quyết xong thì: status.py resume <mã> --reason "..."
+DONE

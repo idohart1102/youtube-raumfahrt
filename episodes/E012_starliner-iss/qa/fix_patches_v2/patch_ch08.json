@@ -1,0 +1,119 @@
+{
+  "s026": {
+    "id": "s026",
+    "ch": "ch08",
+    "at": "ch08_2",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F01",
+    "in": 232.4
+  },
+  "s027": {
+    "id": "s027",
+    "ch": "ch08",
+    "at": "ch08_2:Zusammen+5.0",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F17",
+    "in": 84.25
+  },
+  "s048": {
+    "id": "s048",
+    "ch": "ch08",
+    "at": "ch08_4",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F17",
+    "in": 202.3
+  },
+  "s051": {
+    "id": "s051",
+    "ch": "ch08",
+    "at": "ch08_5:mit",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F17",
+    "in": 263.2
+  },
+  "s139": {
+    "id": "s139",
+    "ch": "ch08",
+    "at": 934.03,
+    "kind": "clip",
+    "year": 2024,
+    "src": "F17",
+    "in": 219.2
+  },
+  "s139_x1": {
+    "id": "s139_x1",
+    "ch": "ch08",
+    "at": 936.55,
+    "kind": "clip",
+    "year": 2024,
+    "src": "F17",
+    "in": 238.2
+  },
+  "s139_x2": {
+    "id": "s139_x2",
+    "ch": "ch08",
+    "at": 939.06,
+    "kind": "clip",
+    "year": 2024,
+    "src": "F17",
+    "in": 247.7
+  },
+  "s124": {
+    "id": "s124",
+    "ch": "ch08",
+    "at": 941.58,
+    "kind": "clip",
+    "year": 2024,
+    "src": "F17",
+    "in": 100.1
+  },
+  "s015_ch08": [
+    {
+      "id": "s015_ch08",
+      "ch": "ch08",
+      "at": "ch08_6",
+      "kind": "clip",
+      "year": 2025,
+      "src": "F22",
+      "in": 300.0,
+      "push": true,
+      "infocard": {
+        "type": "time",
+        "text": "16. März 2025 · Ankunft Crew-10",
+        "at": 0.3
+      }
+    },
+    {
+      "id": "s015_ch08_r2",
+      "ch": "ch08",
+      "at": 956.3,
+      "kind": "clip",
+      "year": 2025,
+      "src": "F23",
+      "in": 215.2
+    }
+  ],
+  "s016_ch08": {
+    "id": "s016_ch08",
+    "ch": "ch08",
+    "at": "ch08_6:Vor",
+    "kind": "clip",
+    "year": 2025,
+    "src": "F23",
+    "in": 350.9
+  },
+  "s017_ch08": {
+    "id": "s017_ch08",
+    "ch": "ch08",
+    "at": "ch08_6:Delfine",
+    "kind": "clip",
+    "year": 2025,
+    "src": "F30",
+    "in": 121.0,
+    "push": true
+  }
+}

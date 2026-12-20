@@ -1,0 +1,208 @@
+{
+  "s011_ch01": [
+    {
+      "id": "s011_ch01",
+      "ch": "ch01",
+      "at": "ch01_1",
+      "kind": "illus",
+      "year": 2024,
+      "illus": {
+        "method": "b",
+        "layers": [
+          {
+            "img": "e012_bg_orbit_dark",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "depth": 0
+          },
+          {
+            "img": "ch01_1_starliner_cutout",
+            "role": "subject",
+            "x": 0.5,
+            "y": 0.1804,
+            "w": 0.25,
+            "depth": 2
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -0.02,
+            "y": 0,
+            "s": 1.03,
+            "tilt": 0
+          }
+        }
+      },
+      "illus_method": "b",
+      "illus_reason": "fallback v5.3: ảnh thật NASA PD tách nền (I03) + nền quỹ đạo 3D (e012_bg_orbit_dark) có chiều sâu trước 2:00; v2 thu nhỏ chủ thể và giảm zoom, bỏ tilt để đáy tàu cách đáy >= 180 px",
+      "depth": true
+    },
+    {
+      "id": "s011_ch01_r2",
+      "ch": "ch01",
+      "at": 68.4,
+      "kind": "clip",
+      "year": 2024,
+      "src": "F29",
+      "in": 69.0
+    }
+  ],
+  "s012_ch01": {
+    "id": "s012_ch01",
+    "ch": "ch01",
+    "at": 73.87,
+    "kind": "clip",
+    "year": 2024,
+    "src": "F01",
+    "in": 140.5
+  },
+  "s128_b": {
+    "id": "s128_b",
+    "ch": "ch01",
+    "at": 77.0,
+    "kind": "clip",
+    "year": 2024,
+    "src": "F01",
+    "in": 27.6
+  },
+  "s103": {
+    "id": "s103",
+    "ch": "ch01",
+    "at": "o01",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F01",
+    "in": 186.3
+  },
+  "s001_ch08": {
+    "id": "s001_ch08",
+    "ch": "ch01",
+    "at": "ch01_3",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F01",
+    "in": 576.1
+  },
+  "s104": {
+    "id": "s104",
+    "ch": "ch01",
+    "at": 97.4,
+    "kind": "clip",
+    "year": 2024,
+    "src": "F01",
+    "in": 194.0
+  },
+  "s017_ch01": {
+    "id": "s017_ch01",
+    "ch": "ch01",
+    "at": 100.93,
+    "kind": "clip",
+    "year": 2024,
+    "src": "F17",
+    "in": 263.2
+  },
+  "s017_ch01_x1": {
+    "id": "s017_ch01_x1",
+    "ch": "ch01",
+    "at": 103.87,
+    "kind": "clip",
+    "year": 2025,
+    "src": "F23",
+    "in": 337.0
+  },
+  "s136": {
+    "id": "s136",
+    "ch": "ch01",
+    "at": 106.8,
+    "kind": "clip",
+    "year": 2024,
+    "src": "F01",
+    "in": 148.0
+  },
+  "s130_b": {
+    "id": "s130_b",
+    "ch": "ch01",
+    "at": 110.5,
+    "kind": "still",
+    "year": 2026,
+    "img": "D01",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.4
+    },
+    "motion": "in"
+  },
+  "s019_ch01": [
+    {
+      "id": "s019_ch01",
+      "ch": "ch01",
+      "at": "ch01_4:Wilmore",
+      "kind": "clip",
+      "year": 2025,
+      "src": "F24",
+      "in": 86.95
+    },
+    {
+      "id": "s019_ch01_r2",
+      "ch": "ch01",
+      "at": 118.33,
+      "kind": "clip",
+      "year": 2024,
+      "src": "F01",
+      "in": 170.9
+    }
+  ],
+  "s020_ch01": {
+    "id": "s020_ch01",
+    "ch": "ch01",
+    "at": "ch01_4:Damit",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F29",
+    "in": 75.7
+  },
+  "s021_ch01": {
+    "id": "s021_ch01",
+    "ch": "ch01",
+    "at": "ch01_5",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F01",
+    "in": 232.4
+  },
+  "s022_ch01": {
+    "id": "s022_ch01",
+    "ch": "ch01",
+    "at": "ch01_5:Aus",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F01",
+    "in": 201.6
+  },
+  "s023_ch01": {
+    "id": "s023_ch01",
+    "ch": "ch01",
+    "at": "ch01_6",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F01",
+    "in": 163.2
+  },
+  "s024_ch01": {
+    "id": "s024_ch01",
+    "ch": "ch01",
+    "at": "ch01_6:Weshalb",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F14",
+    "in": 126.4
+  }
+}

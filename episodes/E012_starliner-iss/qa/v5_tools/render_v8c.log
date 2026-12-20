@@ -1,0 +1,12 @@
+Kết luận: **ĐẠT** (0 lỗi, 20 cảnh báo)
+=== sheet
+- edl.json đã đổi sau lần timeline.py cuối: chạy timeline.py, plan_lint.py, prep_assets.py
+- prep_assets.py chưa ĐẠT ở bản edl hiện tại (bản đã đổi sau lượt chấm ĐẠT (chấm lại)): chạy prep_assets.py <mã> tới khi ĐẠT, mỗi bước một lệnh
+KHÔNG soi ảnh ghép:
+- edl.json đã đổi sau lần timeline.py cuối: chạy timeline.py, plan_lint.py, prep_assets.py
+- prep_assets.py chưa ĐẠT ở bản edl hiện tại (bản đã đổi sau lượt chấm ĐẠT (chấm lại)): chạy prep_assets.py <mã> tới khi ĐẠT, mỗi bước một lệnh
+=== 01:50:34 render ch03,ch04
+cổng ảnh ghép: 1 cảnh chưa được GPT 6.2 sol duyệt ở bản hiện tại (s321). Chạy contact_sheet.py rồi gpt_review.py sheet.
+--- frame_check ch03,ch04
+chưa có file render của cảnh s220: chạy render.py --chapter ch03 (bản thật) trước
+DONE

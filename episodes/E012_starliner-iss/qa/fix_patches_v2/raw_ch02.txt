@@ -1,0 +1,19 @@
+```json
+{
+  "s106": {"id": "s106", "ch": "ch02", "at": "ch02_1", "kind": "still", "year": 2014, "img": "I29", "motion": "in"},
+  "s040_p2": {"id": "s040_p2", "ch": "ch02", "at": 163.88, "kind": "still", "year": 2014, "img": "I30", "motion": "left"},
+  "s107": {"id": "s107", "ch": "ch02", "at": 167.18, "kind": "still", "year": 2014, "img": "I34", "motion": "right"},
+  "s005_ch02": {"id": "s005_ch02", "ch": "ch02", "at": "ch02_2:Ein", "kind": "still", "year": 2020, "img": "I31", "motion": "in"},
+  "s010_ch02": {"id": "s010_ch02", "ch": "ch02", "at": "ch02_4:Die#3", "kind": "clip", "year": 2022, "src": "F13", "in": 175.8, "infocard": {"type": "time", "text": "20. Mai 2022 · Testflug OFT-2", "at": 0.5}},
+  "s013_ch02": {"id": "s013_ch02", "ch": "ch02", "at": "ch02_5:Der#2", "kind": "clip", "year": 2024, "src": "F14", "in": 119.0, "stand_in": "Pressekonferenz 2024 statt Verschiebungs-Briefing Juni 2023; lời không chỉ vào hình"}
+}
+```
+
+Sếp lưu ý: khối trên chỉ sửa 6 cảnh lỗi nặng, 3 lỗi nhẹ trong phiếu em để nguyên (nhịp chùng ở `s053`, hạ nhạc trước cú lật, lặp mô-típ cuối chương). Có 4 chỗ cần soát trước khi áp:
+
+- **`s013_ch02` vẫn lệch năm.** Catalog không có tư liệu Starliner năm 2023, nên em dùng cảnh họp báo 2024 và khai `stand_in`. Câu hoãn chuyến bay có người lái không có tên riêng nào trong danh sách F4, nên em nghĩ máy không chặn. Tuy vậy câu trước nó nhắc Boeing; nếu F4 xét cả câu đó thì cảnh này sẽ bị chặn và phải tìm tư liệu 2023.
+- **`s005_ch02` chỉ khớp một phần.** Ảnh I31 là Starliner trong xưởng tháng 1/2020: đúng năm, nhưng không phải cảnh nhóm rà soát công bố 80 khuyến nghị.
+- **`s010_ch02` có hai điểm em chưa kiểm được.**
+  - Em đoán vật tròn đen trắng ở F13 175.8 là Starliner đang tiếp cận trạm, chỉ dựa vào mô tả trong catalog, chưa xem hình.
+  - Ngày 20/5/2022 trên thẻ là ngày phiếu QC đề nghị, em chưa đối chiếu với `facts.md`. Giờ cập trạm (khoảng 20:28 EDT) sang giờ UTC đã là ngày 21/5; nếu `facts.md` không có đúng ngày này thì nên bỏ thẻ.
+- **Ba ảnh hợp đồng 2014 (I29, I30, I34) chạy liền nhau khoảng 13 giây** ở đầu chương. Em cho mỗi ảnh một kiểu chuyển động khác nhau, nhưng nếu còn đơn điệu thì nên thay một ảnh.

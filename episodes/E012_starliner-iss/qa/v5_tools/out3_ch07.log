@@ -1,0 +1,32 @@
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/docs/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/docs/**) instead (Edit rules cover all file-editing tools).
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/.agents/skills/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/.agents/skills/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in can end at any time from now until 2026-12-20. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+Em đã sửa được 5/6 lỗi nặng của ch07 và ghi vào `edl.json` qua `precheck.sh --apply`. Lỗi nặng ở cảnh mở chương (s045) vẫn còn. Lần tiền kiểm cuối: 0 lỗi mới, CH02: KHÔNG ĐỔI; còn 1 lỗi gốc là s291, thuộc ch10. Bản này chưa render nên chưa ai xem hình thật.
+
+**Đã sửa:**
+
+| Cảnh | Mốc trong chương | Cũ → mới | Lý do |
+|---|---|---|---|
+| s300 (tiếng gốc o05) | 10,1–17,1 s | I76 → I39, khai `stand_in` | I76 thật ra là Crew Dragon trên nền đen, đúng như người chấm nghi. I39 là Starliner đang cập ISS năm 2024 |
+| s023 | 78,6–83,0 s | clip F15@757 → ảnh I127 | Clip cũ có người áo trắng bị chữ thanh chương đè. I127 là khoang Calypso năm 2024, khớp câu „Fehler … an der Kapsel selbst“ (lỗi ở chính khoang tàu) |
+| s030_ch07 | 88,9–93,9 s | F16@354,9 → F16@385,3 | Đoạn mới thấy rõ 3 dù, khoang cách đáy khoảng 216 px. Sửa luôn lỗi nhẹ "chỉ thấy 2 dù" |
+| s281 | 93,9–98,9 s | clip khoang còn treo dù → ảnh I90 | Xe thu hồi STARLINER trên cát White Sands, đêm tiếp đất |
+| s032_ch07 | 98,9–106,2 s | I90 → I28 | Đội đón ở bãi đáp, đêm 6/9/2024 |
+| s121 | 124,6–127,8 s | bỏ cảnh, ảnh Cardman (s120) kéo dài lấp chỗ | Ảnh Wilson là khổ 4:3, bà đứng bên trái, đổi khung kiểu nào thì áo vẫn nằm dưới chữ thanh chương |
+
+**Vẫn còn:**
+- **s045 (0–5,6 s), lỗi nặng:** vẫn là phòng thí nghiệm ISS. Em thử 3 cách, cả 3 đều trượt tiền kiểm nên đã trả về bản gốc:
+  - Ảnh I03 (Starliner ở Harmony): đã dùng ở ch05, muốn dùng lại phải có GPT duyệt.
+  - Ảnh I39: máy báo trùng hình với cảnh s257.
+  - Khai `stand_in`: bị chặn vì câu có tên „Starliner“.
+
+  Hướng tiếp: người chạy máy chạy `gpt_review.py reuse` để duyệt I03 cho s045, hoặc tìm một đoạn clip F01/F28 có Starliner đang cập trạm.
+- **Hình chưa khớp hẳn lời:**
+  - Cảnh s281 không có cú chạm đất bằng túi khí, vì trong tư liệu đã khai không có đoạn này. Ảnh I05 có khoang trên đất nhưng vỏ khoang tràn góc dưới trái, đặt vào sẽ thành lỗi chữ đè vật.
+  - Chương không còn ảnh Stephanie Wilson, dù lời vẫn nêu tên bà.
+- **Khoảng 12 lỗi nhẹ chưa làm** vì giới hạn lượt; danh sách nằm trong báo cáo.
+- **Khi render cần soi lại:**
+  - Chữ thanh chương ở góc dưới trái trên 3 ảnh I39, I127, I28.
+  - Khoang ở đoạn F16@385,3 có giữ đủ ≥ 180 px suốt 5 giây không.
+
+Báo cáo đầy đủ ở `episodes/E012_starliner-iss/qa/fix_v5_ch07.md`.

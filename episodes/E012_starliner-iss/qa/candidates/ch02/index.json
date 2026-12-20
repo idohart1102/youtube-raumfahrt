@@ -1,0 +1,398 @@
+{
+ "chapter": "ch02",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch02_2.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_2.s1",
+   "at": "ch02_2",
+   "seg": "ch02_2",
+   "text": "Schon beim ersten Testflug ohne Besatzung Ende 2019 geht die Borduhr um elf Stunden falsch.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F10@180.0*",
+     "src": "F10",
+     "start": 180.0,
+     "end": 185.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F10@185.0*",
+     "src": "F10",
+     "start": 185.0,
+     "end": 190.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F10@190.0*",
+     "src": "F10",
+     "start": 190.0,
+     "end": 195.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch02_2.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_2.s2",
+   "at": "ch02_2:Die#2",
+   "seg": "ch02_2",
+   "text": "Die Kapsel verbrennt Treibstoff zur falschen Zeit und verfehlt die Station.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F10@195.0*",
+     "src": "F10",
+     "start": 195.0,
+     "end": 200.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F10@200.0*",
+     "src": "F10",
+     "start": 200.0,
+     "end": 205.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F10@760.0*",
+     "src": "F10",
+     "start": 760.0,
+     "end": 765.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch02_2.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_2.s3",
+   "at": "ch02_2:Ein",
+   "seg": "ch02_2",
+   "text": "Ein Prüfteam von NASA und Boeing listet danach 80 Empfehlungen auf.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F10@765.0*",
+     "src": "F10",
+     "start": 765.0,
+     "end": 770.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F10@770.0*",
+     "src": "F10",
+     "start": 770.0,
+     "end": 775.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F10@775.0*",
+     "src": "F10",
+     "start": 775.0,
+     "end": 780.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch02_3.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch02_3.s1",
+   "at": "ch02_3",
+   "seg": "ch02_3",
+   "text": "Suni Williams tauft diese Kapsel noch im selben Monat. Sie nennt sie Calypso, nach dem Forschungsschiff von Jacques-Yves Cousteau.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I20",
+     "src": "I20",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch02_3.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch02_3.s2",
+   "at": "ch02_3:Dieselbe",
+   "seg": "ch02_3",
+   "text": "Dieselbe Kapsel soll Jahre später mit Menschen fliegen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I20",
+     "src": "I20",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch02_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_4.s1",
+   "at": "ch02_4",
+   "seg": "ch02_4",
+   "text": "Noch auf der Startrampe sitzen im Sommer 2021 gleich 13 Ventile im Antrieb fest.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F12@90.0*",
+     "src": "F12",
+     "start": 90.0,
+     "end": 95.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F12@95.0*",
+     "src": "F12",
+     "start": 95.0,
+     "end": 100.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F12@100.0*",
+     "src": "F12",
+     "start": 100.0,
+     "end": 105.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch02_4.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_4.s2",
+   "at": "ch02_4:Feuchtigkeit",
+   "seg": "ch02_4",
+   "text": "Feuchtigkeit hat mit dem Oxidator Salpetersäure gebildet, und die Säure hat die Ventile angegriffen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F12@100.0*",
+     "src": "F12",
+     "start": 100.0,
+     "end": 105.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F12@105.0*",
+     "src": "F12",
+     "start": 105.0,
+     "end": 110.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F13@240.0*",
+     "src": "F13",
+     "start": 240.0,
+     "end": 245.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch02_4.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_4.s3",
+   "at": "ch02_4:Die#3",
+   "seg": "ch02_4",
+   "text": "Die Station erreicht die Kapsel erst im Jahr darauf, mit Störungen an Triebwerken und an der Kühlung.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F13@245.0*",
+     "src": "F13",
+     "start": 245.0,
+     "end": 250.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F13@250.0*",
+     "src": "F13",
+     "start": 250.0,
+     "end": 255.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F13@255.0*",
+     "src": "F13",
+     "start": 255.0,
+     "end": 260.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch02_5.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch02_5.s1",
+   "at": "ch02_5",
+   "seg": "ch02_5",
+   "text": "Die nächsten Mängel stecken in den Fallschirmen, deren Verbindungen weniger Last aushalten als berechnet.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I21",
+     "src": "I21",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch02_5.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch02_5.s2",
+   "at": "ch02_5:Zudem",
+   "seg": "ch02_5",
+   "text": "Zudem kann ein Klebeband um die Kabelbündel unter bestimmten Bedingungen brennen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I21",
+     "src": "I21",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch02_5.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch02_5.s3",
+   "at": "ch02_5:Der#2",
+   "seg": "ch02_5",
+   "text": "Der erste Crewflug wird auf unbestimmte Zeit verschoben.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I21",
+     "src": "I21",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_09.jpg",
+   "id": "ch02_7.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch02_7.s1",
+   "at": "ch02_7",
+   "seg": "ch02_7",
+   "text": "Kein einziger Mensch ist bis zum Sommer 2024 mit einem Starliner ins All geflogen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F05@30.0*",
+     "src": "F05",
+     "start": 30.0,
+     "end": 36.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F05@36.0*",
+     "src": "F05",
+     "start": 36.0,
+     "end": 42.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F05@42.0*",
+     "src": "F05",
+     "start": 42.0,
+     "end": 48.0,
+     "still": null
+    }
+   ]
+  }
+ ],
+ "tokens": 13360,
+ "frames": {
+  "file": 64,
+  "cache": 1
+ }
+}

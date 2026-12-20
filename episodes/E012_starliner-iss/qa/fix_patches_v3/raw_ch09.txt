@@ -1,0 +1,21 @@
+```json
+{
+  "replace": [
+    {"id": "s003_ch09", "ch": "ch09", "at": "ch09_3", "kind": "clip", "src": "F24", "in": 316.50, "year": 2025},
+    {"id": "s005_ch09_p2", "ch": "ch09", "at": 1030.04, "kind": "clip", "src": "F24", "in": 91.13, "year": 2025},
+    {"id": "s005_ch09_p3", "ch": "ch09", "at": 1036.22, "kind": "clip", "src": "F24", "in": 55.63, "year": 2025},
+    {"id": "s029_z1", "ch": "ch09", "at": 1045.38, "kind": "clip", "src": "F14b", "in": 39.69, "year": 2024},
+    {"id": "s029_z2", "ch": "ch09", "at": 1047.8, "kind": "clip", "src": "F14", "in": 186.10, "year": 2024},
+    {"id": "s030", "ch": "ch09", "at": "ch09_6", "kind": "clip", "src": "F14", "in": 133.53, "year": 2024},
+    {"id": "s030_z1", "ch": "ch09", "at": 1056.44, "kind": "clip", "src": "F14", "in": 479.00, "year": 2024},
+    {"id": "s030_z2", "ch": "ch09", "at": 1060.26, "kind": "clip", "src": "F14", "in": 119.00, "year": 2024},
+    {"id": "s140", "ch": "ch09", "at": "ch09_7:Erst", "kind": "clip", "src": "F14", "in": 140.80, "year": 2024},
+    {"id": "s125_x1", "ch": "ch09", "at": 1093.33, "kind": "clip", "src": "F14", "in": 181.50, "year": 2024},
+    {"id": "s126", "ch": "ch09", "at": "ch09_8", "kind": "still", "img": "I88", "motion": "out", "year": 2026, "anchor": {"x": 0.5, "y": 0.3}},
+    {"id": "s013_ch09", "ch": "ch09", "at": "ch09_8:Die#2", "kind": "still", "img": "I89", "motion": "in", "year": 2026, "anchor": {"x": 0.5, "y": 0.25}},
+    {"id": "s015_ch09", "ch": "ch09", "at": "ch09_9:Wilmore", "kind": "clip", "src": "F24", "in": 98.16, "year": 2025},
+    {"id": "s015_ch09_z1", "ch": "ch09", "at": 1124.3, "kind": "clip", "src": "F24", "in": 105.20, "year": 2025}
+  ],
+  "remove": []
+}
+```

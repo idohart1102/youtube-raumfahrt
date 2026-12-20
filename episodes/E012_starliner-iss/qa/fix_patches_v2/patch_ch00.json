@@ -1,0 +1,58 @@
+{
+  "s002_ch00": {
+    "id": "s002_ch00",
+    "ch": "ch00",
+    "at": "ch00_1+5.5",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F28",
+    "in": 20.0,
+    "hero": {
+      "at": 0.3,
+      "pos": "bl",
+      "kicker": "6. Juni 2024 · 200 m vor der ISS",
+      "head": "5 Triebwerke aus",
+      "tone": "danger"
+    }
+  },
+  "s004_ch00": {
+    "id": "s004_ch00",
+    "ch": "ch00",
+    "at": "ch00_1:Kommandant",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F01",
+    "in": 178.6
+  },
+  "s006_ch00": {
+    "id": "s006_ch00",
+    "ch": "ch00",
+    "at": "ch00_2:Fünf",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F01",
+    "in": 147.8
+  },
+  "s063": {
+    "id": "s063",
+    "ch": "ch00",
+    "at": "ch00_2:Gehorcht",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F29",
+    "in": 69.2
+  },
+  "s102": {
+    "id": "s102",
+    "ch": "ch00",
+    "at": "ch00_3",
+    "kind": "still",
+    "year": 2024,
+    "img": "I32",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.4
+    },
+    "motion": "in"
+  }
+}

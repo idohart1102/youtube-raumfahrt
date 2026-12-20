@@ -1,0 +1,15 @@
+Kết luận: **ĐẠT** (0 lỗi, 20 cảnh báo)
+=== sheet
+7 cảnh, trang mới: 175,176 → /Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/sheet
+tiếp: gpt_review.py sheet E012 (tự chấm các trang có cảnh chưa duyệt)
+|---|---|---|---|
+| page_175.jpg | s321 | [major] Ảnh tĩnh cho thấy khoang CFT được hạ xuống để ghép với mô-đun dịch vụ trong xưởng, ngược với thao tác tách trước khi hạ cánh mà lời đang kể. | Thay bằng tư liệu đúng pha tách của Starliner CFT; nếu không có, dùng mô hình kỹ thuật PNG thể hiện hai mô-đun tách nhau. |
+
+## Đạt (6)
+s042, s042_b, s220, s317, s320, s313
+
+=== 01:37:33 render ch03,ch04
+cổng ảnh ghép: 1 cảnh chưa được GPT 6.2 sol duyệt ở bản hiện tại (s321). Chạy contact_sheet.py rồi gpt_review.py sheet.
+--- frame_check ch03,ch04
+chưa có file render của cảnh s220: chạy render.py --chapter ch03 (bản thật) trước
+DONE

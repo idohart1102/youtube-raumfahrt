@@ -1,0 +1,16 @@
+# Bảng kiểm hiến pháp Điều 9 (E012)
+Opus điền "Có", "Không" hoặc "Không áp dụng", kèm căn cứ (file, cổng, mốc giây).
+
+| # | Câu hỏi | Có/Không | Căn cứ |
+|---|---|---|---|
+| 1 | Mọi con số, ngày tháng, lời trích đều có nguồn trong `facts.md`? | Có | Cổng facts vòng 2 ĐẠT 94 (`qa/fact-check_v2.md`); thẻ/chú thích kiểm qua `plan_lint.infocard_checks` ĐẠT; Q02 chỉ diễn giải, không ngoặc kép (facts.md). |
+| 2 | Mọi tư liệu đều có giấy phép ghi trong bảng nguồn? | Có | `footage.yaml` mọi mục đang dùng có `license` (NASA Public Domain; F32 lễ bàn giao 22/9/2024 thêm 2026-12-20 qua `footage.py add`); ảnh AI ghi prompt + model trong `images.yaml`; plan-lint ĐẠT 2026-12-20 11:06. |
+| 3 | Tư liệu thật chiếm từ khoảng 75% thời lượng, cả tập và 6 phút đầu? Có sa bàn hoặc minh họa có chiều sâu trước 2:00? | Có | plan_lint: tư liệu thật 87,9% cả tập, 0:00–6:00 97%, 6:00–12:00 74% (sàn riêng 65%, Sếp quyết 2026-12-17), 12:00–18:00 92%, 18:00–21:02 89%; cảnh minh họa có chiều sâu s011_ch01 (ch01, trước 2:00). |
+| 4 | Không có chữ nguồn, credit, giấy phép nào trên hình? Không còn lỗi sai thời đại chưa sửa? Hình đứng thay đã khai stand_in và lời không khẳng định? Chú thích đúng, chỉ ở hình khó hiểu? Người nói không rõ tên có vai trò + nguồn + năm? | Có | plan_lint quét mẫu credit ĐẠT; qc-final mục "Không chữ nguồn/credit" 5/5; stand_in khai ở edl.json (vd s323 I191, s322 I193, s264 F08), không câu tên riêng (plan_lint F4); chú thích duy nhất „ISS · 13. Juni 2024“ (s016_ch01, ảnh NASA iss071e182991). Lỗi còn lại ở qc-final là lề chữ v5.9 và câu kết ch03, đã được MrBeast override theo ủy quyền Sếp 2026-12-20 (gates.jsonl). |
+| 5 | Không phô cảnh cái chết, không phát âm thanh lúc tổ bay tử nạn? Thumbnail không tông sốc/chết chóc, mặt người chỉ khi là chuyện? | Có | Đề không có người chết; oton.yaml `death_audio: false`; thumbnail PA1 Starliner 200 m, PA2 doghouse, không mặt người (thumbnail ĐẠT 90). |
+| 6 | Đề dính Quốc xã có phê phán rõ? | Không áp dụng | Đề Starliner CFT 2024–2026, không dính Quốc xã. |
+| 7 | Tiêu đề và thumbnail hứa gì, video đã trả đúng? | Có | qc-final mục "Lời hứa" 14/15; package ĐẠT 93; PA2 „DIESE BOX“ trả ở câu kết ch03 và ch04–ch05 (doghouse). |
+| 8 | Không có câu, khuôn câu, hình, bảng màu chép của đối thủ? | Có | script_check A.1 ĐẠT (qa/script_check.md), qc-script 92; bộ áo raumzeugen; tư liệu NASA PD và ảnh AI riêng. |
+| 9 | Mô tả có dòng minh bạch AI? Lời, chữ và nhãn trên hình không báo AI? Ô nhãn nội dung tổng hợp đã ghi cho người đăng? | Có | metadata.md dòng 46: giọng KI-generiert + 7 đồ họa KI-gestützt (sửa 2026-12-20 cho khớp 7 ảnh AI đang dùng); không nhãn AI trên hình (plan_lint); ảnh AI chỉ là nền và mô hình 3D kỹ thuật, không giống ảnh thật về người/sự kiện → không bắt buộc bật nhãn nội dung tổng hợp, ghi trong metadata cho người đăng. |
+| 10 | Tập này khác tập trước, và có góc kể, nhân chứng hoặc tư liệu khác video tiếng Đức dẫn đầu cùng đề? | Có | Góc „bằng chứng cháy mất“ (doghouse, mô-đun dịch vụ không thu hồi được) + PIT NASA 19/2/2026 (D01–D05) + O-Ton ISS (A01) — ghi trong log.md và promise.md. |
+| 11 | Gói đăng đủ và đã ghi vào sổ kho? | Có (sổ kho ghi khi deliver.py chạy) | goi-dang/: metadata.md, chapters.txt, de.srt, ban-dich-vi.md (ĐẠT), sau-dang.md (bình luận ghim Đức + Việt, end screen, playlist), 2 thumbnail (thumb/); `deliver.py` ghi docs/kho.md. |

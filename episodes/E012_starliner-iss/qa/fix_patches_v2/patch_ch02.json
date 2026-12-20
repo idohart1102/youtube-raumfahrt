@@ -1,0 +1,62 @@
+{
+  "s106": {
+    "id": "s106",
+    "ch": "ch02",
+    "at": "ch02_1",
+    "kind": "still",
+    "year": 2014,
+    "img": "I29",
+    "motion": "in"
+  },
+  "s040_p2": {
+    "id": "s040_p2",
+    "ch": "ch02",
+    "at": 163.88,
+    "kind": "still",
+    "year": 2014,
+    "img": "I30",
+    "motion": "left"
+  },
+  "s107": {
+    "id": "s107",
+    "ch": "ch02",
+    "at": 167.18,
+    "kind": "still",
+    "year": 2014,
+    "img": "I34",
+    "motion": "right"
+  },
+  "s005_ch02": {
+    "id": "s005_ch02",
+    "ch": "ch02",
+    "at": "ch02_2:Ein",
+    "kind": "still",
+    "year": 2020,
+    "img": "I31",
+    "motion": "in"
+  },
+  "s010_ch02": {
+    "id": "s010_ch02",
+    "ch": "ch02",
+    "at": "ch02_4:Die#3",
+    "kind": "clip",
+    "year": 2022,
+    "src": "F13",
+    "in": 175.8,
+    "infocard": {
+      "type": "time",
+      "text": "20. Mai 2022 · Testflug OFT-2",
+      "at": 0.5
+    }
+  },
+  "s013_ch02": {
+    "id": "s013_ch02",
+    "ch": "ch02",
+    "at": "ch02_5:Der#2",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F14",
+    "in": 119.0,
+    "stand_in": "Pressekonferenz 2024 statt Verschiebungs-Briefing Juni 2023; lời không chỉ vào hình"
+  }
+}

@@ -1,0 +1,22 @@
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/docs/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/docs/**) instead (Edit rules cover all file-editing tools).
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/.agents/skills/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/.agents/skills/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in can end at any time from now until 2026-12-20. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+Sếp ơi, phiên ch08 đã sửa 3/4 lỗi nặng và ghi vào `edl.json`. Lỗi chữ mốc đè chân dung Peggy Whitson (s303) chưa sửa được trong edl, phải đụng `core/` hoặc làm cảnh minh họa mới. Tiền kiểm cuối: 0 lỗi mới, CH02: KHÔNG ĐỔI. Còn 1 lỗi gốc ở s291, thuộc ch10, không phải chương này.
+
+**Đã sửa:**
+- **Câu mở chương (Williams nhận quyền chỉ huy):** cảnh phóng Crew-9 chỉ còn dưới cụm „Kurz vor dem Start von Crew-9“ (ngay trước khi Crew-9 phóng). Em thêm cảnh s122b là ảnh tổ Expedition 72 tháng 10/2024, Williams ngồi giữa trong vai chỉ huy.
+- **Câu rẽ về phỏng vấn CNN (s051–s124):** bỏ cảnh phòng thí nghiệm, thay bằng:
+  - 2 đoạn F27: Wilmore và Williams cầm micrô nói từ trạm.
+  - Ảnh Wilmore (I167) và ảnh Williams (P02).
+  - Bỏ cảnh s139_x1 để gộp thành một cảnh liền.
+- **Chữ mốc „Sept. 2024“ đè chân dung ESA (s304):** thay chân dung bằng ảnh Dragon Freedom tiến tới ISS (I165), cũng khớp ý của phiếu cho đoạn này.
+
+**Sếp cần biết:**
+- **F27 không phải buổi phỏng vấn CNN.** Đó là buổi họp báo từ trạm ngày 13/09/2024: đúng người, đúng nơi, lệch thời điểm. Tiền kiểm cấm khai `stand_in` (trường đánh dấu hình đứng thay) ở câu có tên riêng „CNN“, nên các cảnh này không đánh dấu hình đứng thay. Người chấm có thể bắt lại điểm này.
+- **Ảnh I165 em chưa xem kỹ.** Lúc soi ảnh ghép cần kiểm góc dưới trái có còn bị chữ mốc đè không.
+- **Cách sửa s303 đề nghị:** khung ảnh tĩnh của bộ dựng luôn phủ kín màn hình nên không thu nhỏ chân dung được, mà kho không có ảnh Whitson khác. Em thử dựng dạng trang tài liệu thì máy kiểm bắt phải phóng to, lại phủ kín khung, nên em trả về bản cũ. Có 2 hướng:
+  - Thêm chế độ chân dung thu nhỏ vào bộ dựng: phải sửa `core/`, cần MrBeast cho phép.
+  - Làm cảnh minh họa dùng ảnh Whitson đã xóa nền.
+- **Lỗi nhẹ chưa làm:** Columbus/Oberpfaffenhofen, tàu Progress, cảnh Crew-10 chia ô, watermark NASA, điểm vào cảnh tiếng gốc o08, ngữ điệu „und?“. Lý do từng lỗi có trong báo cáo.
+
+Báo cáo đầy đủ ở `episodes/E012_starliner-iss/qa/fix_v5_ch08.md`, bản `edl.json` cũ lưu ở `qa/edl_v4_backups/`.

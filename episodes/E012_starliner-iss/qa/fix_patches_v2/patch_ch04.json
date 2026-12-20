@@ -1,0 +1,103 @@
+{
+  "s003_ch04": {
+    "id": "s003_ch04",
+    "ch": "ch04",
+    "at": "ch04_1:Vor",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F16",
+    "in": 176.8
+  },
+  "s007_ch04_b": {
+    "id": "s007_ch04_b",
+    "ch": "ch04",
+    "at": 428.1,
+    "kind": "clip",
+    "year": 2024,
+    "src": "F01",
+    "in": 193.85
+  },
+  "s008_ch04_b": {
+    "id": "s008_ch04_b",
+    "ch": "ch04",
+    "at": 433.9,
+    "kind": "clip",
+    "year": 2024,
+    "src": "F01",
+    "in": 163.08
+  },
+  "s055": [
+    {
+      "id": "s055",
+      "ch": "ch04",
+      "at": "ch04_4",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F04",
+      "in": 21.63
+    },
+    {
+      "id": "s055_r2",
+      "ch": "ch04",
+      "at": 443.37,
+      "kind": "clip",
+      "year": 2024,
+      "src": "F04",
+      "in": 23.8
+    },
+    {
+      "id": "s055_r3",
+      "ch": "ch04",
+      "at": 445.5,
+      "kind": "clip",
+      "year": 2024,
+      "src": "F29",
+      "in": 69.0
+    }
+  ],
+  "s055_p2": {
+    "id": "s055_p2",
+    "ch": "ch04",
+    "at": 449.03,
+    "kind": "still",
+    "year": 2026,
+    "img": "D01",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.45
+    },
+    "motion": "in"
+  },
+  "s015": {
+    "id": "s015",
+    "ch": "ch04",
+    "at": "ch04_4:Wilmore",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F17",
+    "in": 84.25
+  },
+  "s013_ch04": {
+    "id": "s013_ch04",
+    "ch": "ch04",
+    "at": 470.17,
+    "kind": "still",
+    "year": 2020,
+    "img": "I31",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.45
+    },
+    "motion": "in",
+    "stand_in": "Starliner trên mặt đất trong xưởng C3PF tháng 1/2020, không phải bệ thử White Sands 2024; lời chỉ nói chung là lặp lại lỗi trên mặt đất."
+  },
+  "s131_b": {
+    "id": "s131_b",
+    "ch": "ch04",
+    "at": 474.4,
+    "kind": "clip",
+    "year": 2024,
+    "src": "F01",
+    "in": 201.54
+  }
+}

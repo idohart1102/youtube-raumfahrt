@@ -1,0 +1,22 @@
+=== 22:49:50 timeline+plan_lint
+18:52 Nach heutigem Stand
+sàn tư liệu thật riêng của tập (plan_lint.py): cả tập 75%, 6 phút đầu 75%, mỗi đoạn 6 phút sau 65% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-17: ngoại lệ sàn cửa sổ 6 phút (66% vs 70%) cho chương kỹ thuật ch04-ch05, tổng tập 76% và 6p đầu 79% đều đạt
+Kết luận: **ĐẠT** (0 lỗi, 20 cảnh báo)
+=== 22:50:54 prep_assets
+  → xem qa/asset_flags.md mục "Hai đầu clip"; sửa tay hoặc chạy lại với --fix-edges
+đã xóa 7 file, giải phóng 0.01 GB
+prune (tự động, cuối bước dung-tap): 7 file, 0.01 GB
+=== 22:51:51 render ch01,ch03
+cổng ảnh ghép: 7 cảnh chưa được GPT 6.2 sol duyệt ở bản hiện tại (s251, s013_ch01, s257, s315, s016_ch03, s316, s220). Chạy contact_sheet.py rồi gpt_review.py sheet.
+--- frame_check ch01,ch03
+chưa có file render của cảnh s173, s315, s016_ch03, s220: chạy render.py --chapter ch03 (bản thật) trước
+=== 22:51:55 render ch04,ch05
+cổng ảnh ghép: 11 cảnh chưa được GPT 6.2 sol duyệt ở bản hiện tại (s264, s313, s265, s265c, s265b, s312, s012_ch04, s061, s309, s273, s010_ch05). Chạy contact_sheet.py rồi gpt_review.py sheet.
+--- frame_check ch04,ch05
+chưa có file render của cảnh s313: chạy render.py --chapter ch04 (bản thật) trước
+=== 22:52:00 render ch09,ch10
+cổng ảnh ghép: 2 cảnh chưa được GPT 6.2 sol duyệt ở bản hiện tại (s010_ch09, s289). Chạy contact_sheet.py rồi gpt_review.py sheet.
+--- frame_check ch09,ch10
+ch09: ĐẠT (8 cảnh) → /Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/frame_check/ch09.jpg
+ch10: ĐẠT (14 cảnh) → /Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/frame_check/ch10_p1.jpg
+DONE

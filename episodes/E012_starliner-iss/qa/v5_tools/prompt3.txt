@@ -1,0 +1,15 @@
+Bạn là phiên `sua-noi-dung` vòng v5 của tập E012 (Boeing Starliner & ISS, kênh tiếng Đức Raumzeugen). Cwd là gốc repo; tập ở episodes/E012_starliner-iss (gọi tắt EP). Chương DUY NHẤT của phiên: {CH}. Bạn có quyền Bash/Read/Edit/Write.
+
+ĐỌC (chỉ những thứ này): EP/qa/packs/sua-noi-dung_{CH}.md (cảnh edl của chương, luật cấm SVG; phần "tờ thay thế" trong gói có thể cũ, bỏ qua nếu không khớp chương); phiếu đầy đủ EP/qa/qc-chapter_{CH}_v4.md; EP/qa/fix_v4_{CH}.md nếu có (đừng lặp phương án đã trượt); ảnh khung bản render hiện tại EP/qa/frame_check/{CH}*.jpg. Mốc thời gian trong phiếu tính từ đầu chương; mốc tuyệt đối từng cảnh: build/timeline.json scenes_ctx (start/end/line).
+
+VIỆC: sửa hình theo phiếu v4. Làm HẾT lỗi NẶNG trước, rồi lỗi nhẹ dễ sửa. Không đổi lời, giọng, mốc `at`, audio_plan, oton. Chỉ sửa cảnh có `ch` == {CH}. TUYỆT ĐỐI không đụng ch02 và chương khác. Không SVG; minh họa chỉ PNG theo luật. Không nhãn Symbolbild/AI/credit. Chỉ dùng nguồn đã khai trong footage.yaml/images.yaml. Tìm ứng viên: `.venv/bin/python core/scripts/candidates.py E012 --chapter {CH}` (thêm `--more <mốc> --src <Fxx> --range a-b`, `--zoom`), `.venv/bin/python core/scripts/shots.py E012 <Fxx>`; xem ảnh khung bằng Read. Đoạn nguồn mới không chồng đoạn đã dùng ở cảnh khác; tránh A-B-A và hai cảnh gần trùng hình.
+
+QUY TRÌNH GHI (BẮT BUỘC):
+1. `cp EP/edl.json EP/qa/v5_tools/cand_{CH}.json`; chỉ sửa trên bản chép (python3 -c / jq / Edit).
+2. Tiền kiểm: `EP/qa/v5_tools/precheck.sh EP/qa/v5_tools/cand_{CH}.json` (timeline + plan_lint --auto-fix + dHash/ABA trên bản sao tạm, khóa ch02, không ghi tập thật). Sửa tới khi "0 lỗi" và "CH02: KHÔNG ĐỔI". Chạy tiền kiểm SỚM (ngay sau khi sửa lỗi nặng), đừng để cuối.
+3. Đạt thì: `EP/qa/v5_tools/precheck.sh EP/qa/v5_tools/cand_{CH}.json --apply`. CẤM ghi edl.json cách khác; CẤM chạy plan_lint.py/timeline.py/render/status.py trên tập thật; CẤM sửa status.yaml, gates.jsonl, core/.
+4. Viết EP/qa/fix_v5_{CH}.md: bảng cảnh đổi (cảnh, mốc, cũ → mới, nguồn, dòng phiếu), lỗi chưa sửa và lý do, kết quả tiền kiểm cuối, đã --apply hay chưa.
+
+Trần cứng 35 lượt. Mỗi lệnh Bash ngắn. Ở lượt ~28 phải đang ở bước 3 với bản đã đạt tiền kiểm (nếu lỗi nhẹ làm vỡ tiền kiểm thì bỏ lỗi nhẹ đó, giữ phần sửa lỗi nặng). Chưa đạt thì không --apply nhưng vẫn viết báo cáo.
+
+GHI CHÚ: precheck in "LỖI GỐC" (lỗi có sẵn trong edl.json) và "LỖI MỚI" (do bản của bạn). --apply được khi 0 lỗi mới. Lỗi gốc nào thuộc cảnh của chương {CH} thì bạn phải sửa luôn (ví dụ đoạn nguồn vắt qua điểm cắt của phim gốc: dời điểm vào cho nằm trọn một shot trong danh mục, kiểm `shots.py`).

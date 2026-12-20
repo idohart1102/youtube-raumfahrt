@@ -1,0 +1,71 @@
+{
+ "spec": "PA2-doghouse-beweis.json",
+ "episode": "E012",
+ "ts": "2026-12-17T20:43:58",
+ "errors": [],
+ "warnings": [],
+ "layout": "T2",
+ "text_zone": "bl",
+ "brand": {
+  "channel_id": "raumzeugen",
+  "accent_color": "#FFD400",
+  "accent_name": "yellow",
+  "ice_color": "#8FD3FF",
+  "accessory_color": "#FFD400",
+  "text_zone_default": "bl"
+ },
+ "devices": "PA2-doghouse-beweis-devices.jpg",
+ "out": "PA2-doghouse-beweis.jpg",
+ "sha": "0c007d0d3856db02",
+ "metrics": {
+  "text": [
+   {
+    "text": "DIESE BOX",
+    "contrast_p95": 19.04,
+    "bg_std": 0.015,
+    "bg_mean": 0.037
+   },
+   {
+    "text": "WAR SCHULD?",
+    "contrast_p95": 13.25,
+    "bg_std": 0.016,
+    "bg_mean": 0.038
+   }
+  ],
+  "seam_jump": 0.049,
+  "seam_jump_1px": 0.009,
+  "bg_left_std": 0.0892,
+  "bg_full_std": 0.1656,
+  "bg_left_hp_std": 0.01655,
+  "bg_full_hp_std": 0.0333
+ },
+ "ok": true,
+ "layers": [
+  {
+   "id": "plate",
+   "role": "plate",
+   "file": "pa2-doghouse-macro.jpg",
+   "origin": "real",
+   "source": "I03 NASA iss071e182991 (bearbeitet: Zuschnitt, Vignette)",
+   "license": "Public Domain (NASA)",
+   "people": "none",
+   "sha": "05107c6daa1a16d9"
+  },
+  {
+   "id": "bracket",
+   "role": "accessory",
+   "kind": "focus-bracket",
+   "origin": "code"
+  },
+  {
+   "id": "grain",
+   "role": "atmo",
+   "origin": "code"
+  }
+ ],
+ "scene_note": "Ảnh thật NASA PD Starliner CFT (I03 iss071e182991, xoay 180 độ) cắt cận cảnh macro 1603x887 (không upscale AI) trực tiếp vào khối hộp cách nhiệt động cơ Doghouse với 2 họng đẩy đen; làm mờ/dìm tối vùng vỏ tàu xung quanh để tạo độ tương phản bằng chứng T2, khác hướng hoàn toàn với góc toàn thân tàu của PA1.",
+ "lines": [
+  "DIESE BOX",
+  "WAR SCHULD?"
+ ]
+}

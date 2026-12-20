@@ -1,0 +1,20 @@
+Kết luận: **ĐẠT** (0 lỗi, 20 cảnh báo)
+=== sheet
+2 cảnh, trang mới: 180 → /Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/sheet
+tiếp: gpt_review.py sheet E012 (tự chấm các trang có cảnh chưa duyệt)
+|---|---|---|---|
+| page_180.jpg | s016_ch01 | [major · 2/2] LỖI NẶNG v5.9: Thẻ «Starliner an der ISS · 13. Juni 2024» đè lên phần dưới của thân tàu Starliner. Tư liệu đúng vật, đúng thời điểm và phù hợp với lời kể. | Thu nhỏ nhẹ và dịch tàu sang phải để tạo vùng trống bên trái cho toàn bộ thẻ thông tin, không chạm thân tàu hoặc thanh chương. |
+
+## Đạt (1)
+s323
+
+=== 08:17:10 render ch04,ch05
+done 434 frames (14.5s video) in 24.9s render = 1.72 s/s
+render 2/38 cảnh: s323, s016_ch01
+/Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/chapters/ch04.mp4 (93.8 s, 19 cảnh)
+/Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/chapters/ch05.mp4 (107.1 s, 19 cảnh)
+--- frame_check ch04,ch05
+  e005-thumb-mond: bỏ qua, thiếu .venv
+ch04: ĐẠT (8 cảnh) → /Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/frame_check/ch04.jpg
+ch05: ĐẠT (10 cảnh) → /Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/frame_check/ch05_p1.jpg
+DONE

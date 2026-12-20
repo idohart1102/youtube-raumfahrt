@@ -1,0 +1,21 @@
+[CẢNH BÁO QUỸ LƯỢT OPUS v1.2.0] E012: 1017/1400 lượt Opus (cảnh báo ≥ 400, dừng cứng ≥ 1400, Sếp cộng +800) — kiểm tra vòng lặp sớm trước khi chạm trần 1400!
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/docs/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/docs/**) instead (Edit rules cover all file-editing tools).
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/.agents/skills/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/.agents/skills/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in can end at any time from now until 2026-12-20. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+Em dừng ở đây, Sếp: **chưa sửa được gì**. Phiên này bị chặn quyền ghi, nên edl.json thật, bản chép và mọi file khác đều không đổi.
+
+**Bị chặn ở đâu**
+- Không đọc hay ghi được thư mục `/tmp/e012_tools/`: lệnh chép `edl.json` sang `cand_ch01-ch09.json` và lệnh đọc `precheck.sh` đều bị từ chối. Bước 1 và bước 2 bắt buộc vì thế không chạy được.
+- Ghi file trong repo cũng bị từ chối, kể cả file báo cáo `qa/fix_v5_ch01-ch09.md`, nên báo cáo bước 4 chưa có.
+- Lệnh bash có heredoc hoặc nối nhiều lệnh cũng bị chặn. Chỉ lệnh đọc đơn như `jq` chạy được.
+
+**Đã làm được (chỉ đọc):** đọc gói `sua-noi-dung_ch01-ch09.md`, báo cáo sửa cũ `fix_v4s_ch00-ch01.md`, và lấy danh sách cảnh ch01/ch09 từ edl.json. Em chưa đọc phiếu chấm đầy đủ v4 của hai chương, cũng chưa xem ảnh khung nào.
+
+**Cách em định sửa 5 lỗi nặng.** Em chưa xem khung nào và chưa chạy tiền kiểm, nên đây chỉ là hướng làm, chưa chắc đúng. Em giả định ch01 bắt đầu ở khoảng 63 s, suy từ cảnh s157 mốc 97,4 = 00:34, nên việc gán lỗi vào cảnh cũng là suy ra:
+1. **ch01 s157** (ảnh I22, Williams bị chữ và thanh chương đè): thêm anchor đẩy khung lên (y khoảng 0,25–0,3) và phóng khoảng 1,15; không được thì đổi sang ảnh Williams có nền trống ở đáy.
+2. **ch01 ~00:56 → có lẽ là s257** (F01@163,2, tàu sát đáy khung): lấy đoạn khác của F01, lúc tàu ở giữa khung và cách đáy ít nhất 180 px.
+3. **ch01 00:06–00:22 → có lẽ là s249, s251, s013_ch01** (logo „NASA · LIVE“ đè logo R): phóng cắt 110–115% neo dưới-trái, hoặc thay bằng bản phim sạch không logo.
+4. **ch09 s010c_ch09** (F15@1206 là cảnh tàu rời trạm 6/9, nằm dưới câu mất điều khiển ngày 6/6): thay bằng tư liệu pha tiếp cận ngày 6/6/2024, có thể là một đoạn khác của F28.
+5. **ch09 s013_ch09** (ảnh I89, quầy đồ ăn có băng rôn nhãn hàng): thay bằng trang báo cáo PIT (D04 hoặc D02) với khung cắt khác, phóng vào gạch đầu dòng về văn hóa CCP.
+
+**Cần làm để chạy tiếp:** mở lại phiên `sua-noi-dung` ch01,ch09 có quyền đọc/ghi `/tmp/e012_tools/` và ghi vào `episodes/E012_starliner-iss/qa/`. Khi đó em làm trọn quy trình 4 bước: bản chép, tiền kiểm, `--apply`, rồi viết báo cáo `fix_v5_ch01-ch09.md`.

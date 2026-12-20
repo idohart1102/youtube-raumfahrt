@@ -1,0 +1,174 @@
+```json
+{
+  "scenes": [
+    {
+      "id": "s001_ch00", "ch": "ch00", "at": "ch00_1", "kind": "still", "img": "I01", "year": 2024,
+      "motion": { "type": "push_in", "from": 1.0, "to": 1.08, "focus": [0.33, 0.47] },
+      "hook_open": true,
+      "why": "Hook h3 hạng 1 (hook_rank.json): Starliner trôi một mình trên nền Trái Đất. Cảnh sạch: không chữ, không thẻ, không chú thích."
+    },
+    {
+      "id": "s002_ch00", "ch": "ch00", "at": "ch00_1:kommt+0.3", "kind": "clip", "src": "F28", "in": 20.0, "year": 2024,
+      "hero": { "at": 0.3, "pos": "bl", "kicker": "6. Juni 2024 · 200 m vor der ISS", "head": "5 Triebwerke aus", "tone": "danger" },
+      "why": "Ước 30 âm tiết / 6,3 s nên 'kommt' rơi khoảng 5,0 s; cộng 0,3 để lần chuyển cảnh đầu nằm chắc khoảng 5,3 s (cửa sổ 5,0-6,5). Thẻ hook Cấp 1 bật khoảng 5,6 s (≤ 7,0). Cảnh tiếp cận thật, ngày 06/2024. Khung A1-A3 sạch, không chữ phim gốc."
+    },
+    {
+      "id": "s003_ch00", "ch": "ch00", "at": "ch00_1:Auftrag", "kind": "clip", "src": "F01", "in": 120.0, "year": 2024,
+      "why": "'...zum ersten Mal Menschen zur ISS': góc xa, Starliner nhỏ cạnh mép ISS và đường chân trời, đổi góc sau F28."
+    },
+    {
+      "id": "s004_ch00", "ch": "ch00", "at": "ch00_1:Kommandant", "kind": "clip", "src": "F01", "in": 75.0, "year": 2024,
+      "why": "'hält die Kapsel auf ihrem Haltepunkt': khoang tàu đứng gần như yên trên nền mây (B1-B3), đúng trạng thái đang giữ điểm chờ."
+    },
+    {
+      "id": "s005_ch00", "ch": "ch00", "at": "ch00_2", "kind": "clip", "src": "F29", "in": 30.0, "year": 2024,
+      "caption": { "at": 0.6, "text": "Mission Control · Houston" },
+      "why": "Không có hình tư liệu mô-đun dịch vụ; phòng điều khiển cùng ngày là hình bối cảnh đúng sự kiện. Chú thích nơi chốn, lần đầu."
+    },
+    {
+      "id": "s006_ch00", "ch": "ch00", "at": "ch00_2:Fünf", "kind": "clip", "src": "F28", "in": 40.0, "year": 2024,
+      "why": "'Spielraum schrumpft': quay lại cảnh tiếp cận cự ly gần (C1-C3) để xen F29 / F28 / F29 theo ý đồ, không bám một góc máy."
+    },
+    {
+      "id": "s007_ch00", "ch": "ch00", "at": "ch00_2:Gehorcht", "kind": "clip", "src": "F29", "in": 50.0, "year": 2024,
+      "why": "Luật bay buộc lùi khỏi trạm: phòng điều khiển là nơi ra quyết định. Đoạn 50-55 khác đoạn 30-35."
+    },
+    {
+      "id": "s008_ch00", "ch": "ch00", "at": "ch00_3", "kind": "still", "img": "I08", "year": 2024,
+      "motion": { "type": "push_in", "from": 1.0, "to": 1.06, "focus": [0.5, 0.45] },
+      "infocard": { "at": 0.8, "type": "person", "head": "Butch Wilmore · Suni Williams", "sub": "Kommandant · Pilotin" },
+      "why": "Ý đồ: chân dung tổ bay cho 'acht Tage... Wilmore und seine Pilotin'. Thẻ nhân vật khi giới thiệu lần đầu (≤ 10 chữ)."
+    },
+    {
+      "id": "s009_ch00", "ch": "ch00", "at": "ch00_3:erst", "kind": "clip", "src": "F30", "in": 25.0, "year": 2025,
+      "why": "Cú lật 'erst nach 286 Tagen... nicht mit Boeing': Dragon trên biển năm 2025, thấy đường chân trời (B2-B3). Không giải thích."
+    },
+    {
+      "id": "s010_ch00", "ch": "ch00", "at": "ch00_4", "kind": "still", "img": "D01", "year": 2026, "archival": true,
+      "motion": { "type": "pan_down", "from": 1.12, "to": 1.18, "focus": [0.5, 0.2] },
+      "why": "'steht heute in den Akten' + Nhịp 1 CTA: trang bìa báo cáo PIT, camera trượt chậm từ tên báo cáo xuống. Không thẻ."
+    },
+
+    {
+      "id": "s011_ch01", "ch": "ch01", "at": "ch01_1", "kind": "illus", "year": 2024,
+      "illus": {
+        "method": "c",
+        "kind": "sabaan",
+        "layers": [
+          { "role": "bg", "img": "img/ch01_1_bg_orbit.png" },
+          { "role": "subject", "img": "img/ch01_1_iss_pma_ida.png", "x": 0.80, "y": 0.40, "scale": 0.55 },
+          { "role": "subject", "img": "img/ch01_1_starliner_cft.png", "x": 0.32, "y": 0.46, "scale": 0.42 }
+        ],
+        "camera": { "type": "slow_orbit_push", "from": 1.0, "to": 1.12 },
+        "anim": [
+          { "at": "ch01_1:Sie", "layer": "img/ch01_1_starliner_cft.png", "fx": "rcs_pulse", "note": "5 đốm RCS phía sau nháy xung thử (lớp PNG phát sáng, không vẽ hình)" }
+        ],
+        "callouts": [
+          { "at": 1.2, "anchor": [0.55, 0.44], "text": "Haltepunkt · ~200 m" },
+          { "at": "ch01_1:Sie", "anchor": [0.30, 0.56], "text": "Servicemodul · RCS" }
+        ],
+        "keepout_bottom_px": 180
+      },
+      "illus_reason": "Không có hình nào cho thấy điểm chờ 200 m và các RCS bị tắt trên mô-đun dịch vụ. Sa bàn 3D đầu tiên (trước 2:00, khoảng 11,7 s): Starliner giữ điểm chờ trước cổng ghép, xung thử tới các động cơ đã tắt. Không có SVG, không dùng items.",
+      "why": "Ý đồ ch01: sa bàn 3D đầu tiên, 10-12 s, từ ch01_1 tới ch01_1:Vier (khoảng 11,7 s)."
+    },
+    {
+      "id": "s012_ch01", "ch": "ch01", "at": "ch01_1:Vier", "kind": "clip", "src": "F29", "in": 70.0, "year": 2024,
+      "why": "'Vier der fünf springen wieder an': phản ứng ở Houston, quay lại hình thật sau sa bàn."
+    },
+    {
+      "id": "s013_ch01", "ch": "ch01", "at": "ch01_2", "kind": "clip", "src": "F28", "in": 55.0, "year": 2024,
+      "why": "'dockt schließlich an': cổng ghép áp sát (B1-B3), khoảnh khắc ghép nối theo bảng phủ."
+    },
+    {
+      "id": "s014_ch01", "ch": "ch01", "at": "ch01_2:Über", "kind": "clip", "src": "F28", "in": 70.0, "year": 2024,
+      "why": "Vòng ghép sát nhất (C1-C3) dẫn vào o01. Bỏ F01@180 vì đó là trạng thái trước ghép, lời đang nói sau ghép."
+    },
+    {
+      "id": "s015_ch01", "ch": "ch01", "at": "o01", "until": "o01$", "kind": "oton", "src": "o01", "year": 2024,
+      "why": "Tiếng gốc Wilmore qua radio; phụ đề người nói theo oton.yaml, không thêm thẻ nhân vật."
+    },
+    {
+      "id": "s016_ch01", "ch": "ch01", "at": "ch01_3", "kind": "still", "img": "I08", "year": 2024,
+      "motion": { "type": "push_in", "from": 1.25, "to": 1.35, "focus": [0.30, 0.42] },
+      "pending": "candidates.py E012 --more ch01_3 --src F01 --range 335-420 (tìm cảnh mở cửa sập / Williams vào ISS)",
+      "why": "Lời giới thiệu Williams (H.4 mục 2) nhưng F01 310-335 chỉ có vòng ghép, không thấy người. Tạm dùng I08 cắt sát Williams, khung khác ch00. Có cảnh Williams vào trạm thì thay."
+    },
+    {
+      "id": "s017_ch01", "ch": "ch01", "at": "ch01_3:Daraus", "kind": "clip", "src": "F30", "in": 20.0, "year": 2025,
+      "why": "'heim in einer Kapsel von SpaceX': Dragon trên biển, đoạn 20-25 (ch00 đã dùng 25-30)."
+    },
+    {
+      "id": "s018_ch01", "ch": "ch01", "at": "ch01_4", "kind": "still", "img": "D01", "year": 2026, "archival": true,
+      "motion": { "type": "push_in", "from": 1.2, "to": 1.45, "focus": [0.5, 0.14] },
+      "why": "Cài trước #1: đẩy sát vào tên báo cáo, khung khác ch00_4 (toàn trang). Không chú thích vì lời đã nói 'offizieller Bericht'."
+    },
+    {
+      "id": "s019_ch01", "ch": "ch01", "at": "ch01_4:Wilmore", "kind": "clip", "src": "F29", "in": 80.0, "year": 2024,
+      "pending": "tùy chọn: --more ch01_4.s2 tìm Wilmore kể lại (họp báo 2024/2025)",
+      "why": "Câu nói về những phút trước trạm: phòng điều khiển là hình bối cảnh cùng ngày. Không khẳng định hình là Wilmore đang nói."
+    },
+    {
+      "id": "s020_ch01", "ch": "ch01", "at": "ch01_4:Damit", "kind": "clip", "src": "F28", "in": 90.0, "year": 2024,
+      "why": "'nicht von der Station wegmusste': tàu đã sát cổng ghép trên trạm. Đổi góc để không có 11 s phòng điều khiển liền."
+    },
+    {
+      "id": "s021_ch01", "ch": "ch01", "at": "ch01_5", "kind": "clip", "src": "F27", "in": null, "year": 2024,
+      "pending": "candidates.py E012 --more ch01_5 --src F27 --range 155-400 (họp báo tổ bay từ ISS 13/09/2024)",
+      "why": "Loại F27 130-155: toàn thẻ 'STARTING SOON' chữ tiếng Anh, là rác tư liệu (H.4 mục 7). Cần hình tổ bay trên ISS năm 2024, không dựng ảnh báo chí."
+    },
+    {
+      "id": "s022_ch01", "ch": "ch01", "at": "ch01_5:Aus", "kind": "clip", "src": "F27", "in": null, "year": 2024,
+      "pending": "cùng lượt --more ch01_5 (lấy đoạn khác s021 của buổi họp báo)",
+      "why": "'Geräusch aus dem Lautsprecher': tổ bay trên ISS, tháng 09/2024. Khung slate bị loại như trên."
+    },
+    {
+      "id": "s023_ch01", "ch": "ch01", "at": "ch01_6", "kind": "clip", "src": "F28", "in": 95.0, "year": 2024,
+      "why": "Câu hỏi 'kurz vor dem Ziel': hình tối, chậm ở cổng ghép, ít cắt theo nhịp Haltepunkt."
+    },
+    {
+      "id": "s024_ch01", "ch": "ch01", "at": "ch01_6:Weshalb", "kind": "clip", "src": "F28", "in": 100.0, "year": 2024,
+      "why": "Câu hỏi thứ hai, giữ cùng không khí và hình chậm."
+    },
+    {
+      "id": "s025_ch01", "ch": "ch01", "at": "ch01_6:Spur", "kind": "still", "img": "I15", "year": 2024,
+      "motion": { "type": "push_in", "from": 1.0, "to": 1.1, "focus": [0.5, 0.5] },
+      "pending": "người chạy máy xác nhận I15 (cận 4 hộp động cơ / doghouse) có trong images.yaml; tờ ứng viên không có trang của I15",
+      "why": "Ý đồ: kết chương bằng I15 cận 4 hộp động cơ làm vật treo câu hỏi, rơi đúng 'vier Kästen am Servicemodul'."
+    }
+  ],
+  "chapter_bars": [
+    { "ch": "ch01", "label": "Der Haltepunkt", "from": "ch01_1" }
+  ],
+  "illustrations_needed": [
+    {
+      "scene": "s011_ch01",
+      "method": "c",
+      "kind": "sabaan",
+      "duration_s": 11.7,
+      "layers": [
+        {
+          "file": "img/ch01_1_starliner_cft.png", "role": "subject", "source": "9router cx/gpt-image-2.6-sunburst",
+          "refs": ["I01", "F01@75.0 khung B2", "F28@55.0", "ảnh NASA Starliner CFT tiếp cận ISS 06/06/2024"],
+          "materials": "khoang tổ bay mặt ngoài trắng-bạc mờ satin, sọc xanh Boeing; tấm chắn nhiệt đáy màu than; mô-đun dịch vụ trắng xám, đáy là pin mặt trời đen-xanh cobalt có lưới cell; 4 hộp động cơ (doghouse) quanh mô-đun dịch vụ, vỏ kim loại tối",
+          "prompt": "3D Technical Studio Model, Boeing CST-100 Starliner (Crew Flight Test 2024) mit Servicemodul, 3/4-Ansicht von hinten-seitlich, vier Triebwerksgehäuse (doghouses) sichtbar, matte-satin Materialien in echten Farben, weiches 2-Licht-Studio, eisblaues Randlicht #8fd3ff, transparenter Hintergrund, eindeutig Modell, kein Fotolook, kein Filmkorn, kein Lens Flare, keine Schrift",
+          "note": "Tách riêng thêm 1 lớp PNG phát sáng cho 5 đầu RCS phía sau (để làm hiệu ứng 'rcs_pulse'); tuyệt đối không vẽ vòng tròn bằng SVG."
+        },
+        {
+          "file": "img/ch01_1_iss_pma_ida.png", "role": "subject", "source": "ưu tiên kho asset_library (cổng ghép ISS / IDA); không có thì 9router",
+          "refs": ["F28@50.0 (vòng ghép, đèn đỏ/xanh)", "ảnh NASA IDA-2/PMA-2 Harmony forward"],
+          "materials": "bọc MLI trắng mờ, vòng ghép kim loại xám nhạt, đèn mục tiêu đỏ và xanh",
+          "prompt": "3D Technical Studio Model, ISS Harmony-Modul vorne mit PMA-2 und International Docking Adapter, matte-satin, echte Materialfarben, Studio-Licht, Randlicht #8fd3ff, transparenter Hintergrund, keine Schrift"
+        },
+        {
+          "file": "img/ch01_1_bg_orbit.png", "role": "bg", "source": "9router",
+          "prompt": "dunkler Studiohintergrund #05080f mit angedeuteter Erdkrümmung unten als weicher blauer Verlauf, sehr dezent, keine Sterne-Kitsch, keine Schrift"
+        }
+      ],
+      "composition": "Starliner bên trái, cổng ghép ISS bên phải; khoảng trống giữa hai vật là điểm chờ. Chủ thể cách đáy ≥ 180 px, 40 px đáy không chữ. Nhãn chỉ bằng callout kỹ thuật HTML/CSS (đường gập 45°), không đặt chữ tay, không dùng vòng nét đứt.",
+      "facts_check": "28 RCS ở mô-đun dịch vụ, 5 bị tắt, 4 bật lại, 1 tắt tới hết chuyến; điểm chờ khoảng 200 m; 4 hộp động cơ: đối chiếu facts.md trước khi gửi soi (H.4 mục 11).",
+      "library": "Sau khi đạt soi 'đúng chi tiết' thì lưu Starliner và cổng ghép ISS vào asset_library (check_cutout.py lib-add --named --refs) để các chương sau dùng lại."
+    }
+  ]
+}
+```

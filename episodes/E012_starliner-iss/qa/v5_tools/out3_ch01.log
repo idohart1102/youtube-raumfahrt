@@ -1,0 +1,25 @@
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/docs/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/docs/**) instead (Edit rules cover all file-editing tools).
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/.agents/skills/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/.agents/skills/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in can end at any time from now until 2026-12-20. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+Sếp ơi, ch01 mới sửa xong 2 trong 3 lỗi nặng. Lỗi logo NASA LIVE thì chỉ hết ở quãng cuối, đoạn 00:06–00:17 vẫn còn. Bản sửa đã qua tiền kiểm (0 lỗi gốc, 0 lỗi mới, ch02 không đổi) và em đã `--apply` vào `edl.json`. Bản cũ lưu ở `qa/edl_v4_backups/`.
+
+**Đã sửa:**
+- **s157 (00:35, chữ thanh chương đè áo Suni Williams):** bỏ ảnh I22, thay bằng clip F15@1094 quay khoang Starliner đang nối ISS. Hình này khớp câu „Dieselbe Kapsel…“ (cùng con tàu đó). Clip quay ngày 6/9/2024, không phải ngày ghép 6/6, nên em đã khai `stand_in`.
+- **s257 (00:57, tàu sát đáy):** đổi sang F01@170.8. Em chưa tự xem khung này, chỉ đọc mô tả trong danh mục, nên chưa chắc tàu đã cách đáy đủ 180 px. Vòng chấm sau cần nhìn lại đúng cảnh này.
+- **s013 (00:17–00:22, logo NASA LIVE):** đổi sang F01@299.3, cận vành ghép nối, không có logo.
+
+**Chưa sửa được: logo NASA LIVE ở s249 và s251 (00:06–00:17).**
+- Bộ dựng không cắt khung được cho clip, chỉ phóng 1,03 từ tâm. Cách "phóng cắt dưới trái" trong phiếu vì vậy không làm được; muốn bỏ logo chỉ còn cách thay đoạn khác.
+- Em đã thử 4 đoạn thay. Tiền kiểm chặn hết, vì trùng hình với cảnh khác (s258, s023, s003_ch00, s291) hoặc chồng lên đoạn đã dùng.
+- Em trả 2 cảnh này về bản cũ để giữ phần đã sửa được.
+- Hướng cho vòng sau:
+  - dùng F01@27.5 (phòng điều khiển, chỉ dài 4,3 s) kèm `reuse_ok` hoặc tách cảnh;
+  - hoặc thêm trường cắt khung cho clip trong `core/`, việc này MrBeast phải quyết.
+
+**Lỗi nhẹ (5 lỗi) chưa làm vì hết lượt:**
+- trang báo cáo điều tra ở 00:49;
+- hai ảnh ở 01:04–01:08 không khớp lời;
+- cảnh phòng điều khiển dưới câu „an Bord“ ở 01:10;
+- cảnh Starliner lặp ở 01:16.
+
+Bảng cảnh đổi, các phương án đã trượt và kết quả tiền kiểm ghi ở `episodes/E012_starliner-iss/qa/fix_v5_ch01.md`.

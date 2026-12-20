@@ -1,0 +1,229 @@
+Em đã đọc xong gói và 16 trang ứng viên. Dưới đây là kế hoạch cảnh ch10.
+
+```json
+{
+  "scenes": [
+    {
+      "id": "s001_ch10", "ch": "ch10", "at": "ch10_1", "kind": "clip",
+      "src": "F05", "in": 180.5, "year": 2024,
+      "stand_in": "Starliner CFT auf der Rampe 2024 steht fuer die Vertragskuerzung; Lied behauptet nicht, das Bild sei die Kuerzung",
+      "reason": "Drohnenflug Starliner/Atlas V am Turm, durchgehende Einstellung 180.5-189.5 ohne Schnitt; Kapsel klar erkennbar"
+    },
+    {
+      "id": "s002_ch10", "ch": "ch10", "at": "ch10_1:Die#3", "kind": "clip",
+      "src": "F05", "in": 191.0, "year": 2024,
+      "stand_in": "Nahaufnahme Kapsel am Turm fuer 'gestrichene Fluege als Option'",
+      "reason": "neue Einstellung (Nah) ab 191.0, wechselt Bildgroesse gegenueber s001"
+    },
+    {
+      "id": "s003_ch10", "ch": "ch10", "at": "ch10_1:Der#3", "kind": "clip",
+      "src": "F05", "in": 200.5, "year": 2024,
+      "stand_in": "Starliner-Startrampe 2024 als Platzhalter fuer den naechsten, unbemannten Starliner",
+      "reason": "Totale mit Rampe und VIF, kein Kontakt mit Crew im Bild, passt zu 'ohne Menschen an Bord'"
+    },
+    {
+      "id": "s004_ch10", "ch": "ch10", "at": "ch10_2", "kind": "illus", "year": 2026,
+      "illus": {
+        "method": "c",
+        "layers": [
+          { "img": "e012_bg_studio_dark_ch10", "role": "bg" },
+          { "img": "e012_starliner_sm_doghouse_cutaway", "role": "subject" }
+        ],
+        "callouts": [
+          { "text": "Hitzeschutz", "target": "doghouse_insulation" },
+          { "text": "Ventildichtungen", "target": "valve_seals" }
+        ]
+      },
+      "push": "in",
+      "illus_method": "c",
+      "illus_reason": "Kein Bild der verbesserten Hundehuetten/Dichtungen vorhanden; Satz beschreibt konkrete technische Aenderung (Luft 1, B.4)"
+    },
+    {
+      "id": "s005_ch10", "ch": "ch10", "at": "ch10_2:Nach", "kind": "illus", "year": 2026,
+      "illus": {
+        "method": "c",
+        "layers": [
+          { "img": "e012_bg_orbit_dark_ch10", "role": "bg" },
+          { "img": "e012_starliner_full_uncrewed_3q", "role": "subject" }
+        ]
+      },
+      "push": "left",
+      "infocard": { "type": "craft", "text": "Starliner-1 · frühestens Anfang 2027 · ohne Crew", "at": "ch10_2:Nach+1.0" },
+      "illus_method": "c",
+      "illus_reason": "Starliner-1 ist noch nicht geflogen, es gibt kein Filmmaterial; Satz nennt zukuenftigen Flug und Dichtungstest"
+    },
+    {
+      "id": "s006_ch10", "ch": "ch10", "at": "ch10_3", "kind": "clip",
+      "src": "F01", "in": 720.5, "year": 2024,
+      "stand_in": "Ankunft Wilmore/Williams auf der ISS 2024 als Bild fuer 'Menschen koennten 2028 wieder fliegen'",
+      "reason": "Crew mit Starliner-Besatzung auf der ISS, Plan-Satz behauptet nicht das Bild"
+    },
+    {
+      "id": "s007_ch10", "ch": "ch10", "at": "ch10_3:Um", "kind": "clip",
+      "src": "F01", "in": 744.5, "year": 2024,
+      "stand_in": "ISS-Innenraum 2024 fuer Satz ueber Ausserdienststellung um 2030",
+      "reason": "Station mit voller Crew, nicht direkt an s006 anschliessend (Sprung 720 -> 744)"
+    },
+    {
+      "id": "s008_ch10", "ch": "ch10", "at": "ch10_4", "kind": "clip",
+      "src": "F26", "in": 180.5, "year": 2018,
+      "stand_in": "Solarfluegel-Test des Europaeischen Servicemoduls bei Airbus als Bild fuer das ESM",
+      "reason": "Airbus-/ESA-/Orion-Schilder im Bild, Techniker bewegen ein Paneel (A1-A2)"
+    },
+    {
+      "id": "s009_ch10", "ch": "ch10", "at": "ch10_4:Airbus", "kind": "clip",
+      "src": "F26", "in": 186.0, "year": 2018,
+      "stand_in": "gleiche Reinraum-Halle, Satz nennt Bremen und Lampoldshausen ohne auf das Bild zu zeigen",
+      "infocard": { "type": "craft", "text": "Europäisches Servicemodul · 24 Lageregelungstriebwerke", "at": "ch10_4:Airbus+1.5" },
+      "reason": "Techniker am Paneel rechts, Bewegung im Bild; Infokarte traegt Name + eine Zahl"
+    },
+    {
+      "id": "s010_ch10", "ch": "ch10", "at": "ch10_4:Beim", "kind": "clip",
+      "src": "F26", "in": 197.0, "year": 2018,
+      "stand_in": "Reinraum statt Artemis-I-Flug; Satz sagt nur, dass das Modul nach Plan arbeitete",
+      "reason": "Techniker geht durchs Bild (C3 199.4), anderer Moment als s008/s009"
+    },
+    {
+      "id": "s011_ch10", "ch": "ch10", "at": "ch10_4:Vergleichen", "kind": "illus", "year": 2026,
+      "illus": {
+        "method": "c",
+        "layers": [
+          { "img": "e012_bg_studio_dark_ch10b", "role": "bg" },
+          { "img": "e012_orion_esm_3q", "role": "subject" },
+          { "img": "e012_starliner_sm_3q", "role": "subject" }
+        ],
+        "brackets": [
+          { "target": "orion_esm" },
+          { "target": "starliner_sm" }
+        ]
+      },
+      "push": "out",
+      "illus_method": "c",
+      "illus_reason": "Satz stellt zwei Servicemodule nebeneinander; kein Archivbild zeigt beide; 4 Sekunden F26 mehr waeren eine einzige Einstellung 25 s lang (H.4 Nr. 10)"
+    },
+    {
+      "id": "s012_ch10", "ch": "ch10", "at": "ch10_5", "kind": "clip",
+      "src": "F24", "in": 300.5, "year": 2025,
+      "reason": "Pressekonferenz nach der Rueckkehr: Wilmore und Williams nebeneinander, richtige Personen, nach dem Flug"
+    },
+    {
+      "id": "s013_ch10", "ch": "ch10", "at": "ch10_5:Wilmore#2", "kind": "clip",
+      "src": "F24", "in": 324.5, "year": 2025,
+      "reason": "Nahaufnahme Wilmore genau beim Satz ueber seinen Abschied von der NASA"
+    },
+    {
+      "id": "s014_ch10", "ch": "ch10", "at": "ch10_6", "kind": "clip",
+      "src": "F19", "in": 97.5, "year": 2024,
+      "reason": "Williams in der Cupola auf der ISS; Einstieg nach 97.5, damit die englische Einblendung 'October 16, 2024 / Interview with WGBH' (92.5-96.5) nicht im Bild ist"
+    },
+    {
+      "id": "s015_ch10", "ch": "ch10", "at": "ch10_6:Sie", "kind": "clip",
+      "src": "F24", "in": 318.5, "year": 2025,
+      "reason": "beide wieder auf der Erde nebeneinander zum Satz 'nach Hause gebracht hat sie keiner von beiden'; anderer Ausschnitt als s012"
+    },
+    {
+      "id": "s016_ch10", "ch": "ch10", "at": "ch10_7", "kind": "still",
+      "img": "D01", "year": 2026,
+      "motion": "in", "anchor": { "x": 0.5, "y": 0.22 },
+      "archival": true,
+      "reason": "Titelseite NASA-Untersuchungsbericht genau zum Satz 'stehen heute im Bericht der NASA'; Kamerafahrt auf den Titel"
+    },
+    {
+      "id": "s017_ch10", "ch": "ch10", "at": "ch10_7:Rund", "kind": "clip",
+      "src": "F28", "in": 75.0, "year": 2024,
+      "reason": "Starliner-Lichter naehern sich dem ISS-Andockring, echte CFT-Annaeherung; lange ruhige Einstellung laeuft durch ch10_8.s1 (75.0-89.0) als Rueckblende zum Anfang"
+    },
+    {
+      "id": "s018_ch10", "ch": "ch10", "at": "ch10_8:Aber", "kind": "clip",
+      "src": "F29", "in": 170.0, "year": 2024,
+      "reason": "Starliner vor der Station aus ISS-Kamera, ruhiges Schlussbild ohne Gruss, Bruecke statt Abschied"
+    }
+  ],
+  "chapter_bars": [
+    { "ch": "ch10", "text": "Nach heutigem Stand", "at": "ch10_1" }
+  ],
+  "illustrations_needed": [
+    {
+      "scene": "s004_ch10",
+      "img": "e012_starliner_sm_doghouse_cutaway",
+      "kind": "sabaan",
+      "method": "c",
+      "role": "subject",
+      "subject": "Starliner Service Module (CFT/Starliner-1 Bauweise), Ausschnitt einer 'doghouse' Triebwerkskammer im Schnitt: RCS-Triebwerke, verbesserte Waermedaemmung als Schicht um die Kammer, Ventilblock mit Dichtungen sichtbar",
+      "style": "3D Technical Studio Model, matte-satin, Studio-Licht 2 Quellen, Randlicht #8fd3ff, Hintergrund #05080f; eindeutig 3D-Modell, kein Fotolook, kein Filmkorn, kein Lens Flare",
+      "materials": "Servicemodul-Huelle weiss/hellgrau, Daemmung gold-matt MLI, Triebwerksduesen dunkles Metall, Ventilblock gebuerstetes Titan, Dichtungen dunkelgrau",
+      "refs": ["NASA Boeing CFT Service Module Fotos (doghouse Paneele)", "NASA CFT Propulsion Anomalies Investigation Report Abbildungen (D01)"],
+      "facts": "facts.md: Hitzeschutz in Hundehuetten verbessert, Material und Aufbau der Ventildichtungen geaendert",
+      "layout": "Subjekt rechts der Mitte, Unterkante >= 180 px ueber Bildunterkante; Callouts v5.9 (Anker + 45-Grad-Linie) 'Hitzeschutz', 'Ventildichtungen' links, kein Text ueber dem Subjekt",
+      "motion": "langsamer Push-in 6 s",
+      "asset_library": "ja (Starliner SM wiederverwendbar)"
+    },
+    {
+      "scene": "s004_ch10",
+      "img": "e012_bg_studio_dark_ch10",
+      "role": "bg",
+      "subject": "dunkler Studiohintergrund #05080f mit weichem Verlauf, leichtes Korn passend zur Unify-Schicht",
+      "method": "c"
+    },
+    {
+      "scene": "s005_ch10",
+      "img": "e012_starliner_full_uncrewed_3q",
+      "kind": "sabaan",
+      "method": "c",
+      "role": "subject",
+      "subject": "Starliner komplett (Crewkapsel + Servicemodul) in 3/4-Ansicht, ohne Astronauten, ohne Fenster-Lichter, im Orbit-Studio schwebend",
+      "style": "3D Technical Studio Model, matte-satin, Randlicht #8fd3ff, Hintergrund #05080f, kein Fotolook",
+      "materials": "Kapsel weiss mit blauem Boeing-Streifen, Hitzeschild unten dunkelbraun, Servicemodul weiss/silber, Solarzellen-Segmente am Servicemodul dunkelblau-kobalt mit Zellraster",
+      "refs": ["NASA Starliner CFT Fotos Rampe/Orbit 2024 (F05, F29)"],
+      "facts": "facts.md: Starliner-1 frühestens Anfang 2027, unbemannt; erst dieser Flug zeigt, ob die neuen Dichtungen halten",
+      "layout": "Subjekt rechts, Unterkante >= 180 px; Infokarte unten links frei halten",
+      "motion": "langsame Drift nach links 10 s",
+      "asset_library": "ja (Starliner wiederverwendbar; vorhandenes Asset zuerst pruefen)"
+    },
+    {
+      "scene": "s005_ch10",
+      "img": "e012_bg_orbit_dark_ch10",
+      "role": "bg",
+      "subject": "dunkler Orbit-Hintergrund, Erdrand nur angedeutet unten links unscharf, kein Fotolook",
+      "method": "c"
+    },
+    {
+      "scene": "s011_ch10",
+      "img": "e012_orion_esm_3q",
+      "kind": "sabaan",
+      "method": "c",
+      "role": "subject",
+      "subject": "Europaeisches Servicemodul (ESM) fuer Orion, 3/4-Ansicht, vier ausgeklappte Solarfluegel angedeutet (gekuerzt im Bild), Haupttriebwerk und Steuertriebwerke am Umfang",
+      "style": "3D Technical Studio Model, matte-satin, Randlicht #8fd3ff, Hintergrund #05080f, kein Fotolook",
+      "materials": "Huelle silber/weiss MLI, Solarfluegel dunkelblau-kobalt mit Zellraster, Triebwerke dunkles Metall",
+      "refs": ["ESA/NASA ESM Fotos Airbus Bremen", "NASA Artemis I Orion ESM Fotos"],
+      "facts": "facts.md: ESM von Airbus in Bremen montiert, 24 Lageregelungstriebwerke von ArianeGroup Lampoldshausen, Artemis I nach Plan",
+      "layout": "linke Bildhaelfte, Unterkante >= 180 px; Klammer v5.9 (4 Ecken), keine Beschriftung ueber dem Modul",
+      "motion": "langsamer Pull-out 8.8 s",
+      "asset_library": "ja (ESM fuer kuenftige Artemis-Folgen)"
+    },
+    {
+      "scene": "s011_ch10",
+      "img": "e012_starliner_sm_3q",
+      "kind": "sabaan",
+      "method": "c",
+      "role": "subject",
+      "subject": "Starliner Servicemodul allein, 3/4-Ansicht, gleicher Massstab-Eindruck wie ESM, keine Vergleichspfeile, keine Zahlen",
+      "style": "identisch zu e012_orion_esm_3q (gleiche Lichtsetzung, gleiche Kamera-Hoehe)",
+      "materials": "Huelle weiss/silber, Solarzellen-Segmente dunkelblau-kobalt, Doghouse-Paneele gold-matt, Duesen dunkles Metall",
+      "refs": ["NASA Boeing CFT Service Module Fotos"],
+      "facts": "facts.md: Vergleich kaum moeglich (Bauweise, Hitzebelastung verschieden) - Bild darf keinen Vergleich ausdruecken, nur nebeneinander stellen",
+      "layout": "rechte Bildhaelfte, Unterkante >= 180 px, Abstand zum ESM klar; Klammer v5.9",
+      "motion": "zusammen mit ESM im Pull-out",
+      "asset_library": "ja"
+    },
+    {
+      "scene": "s011_ch10",
+      "img": "e012_bg_studio_dark_ch10b",
+      "role": "bg",
+      "subject": "dunkler Studio-Hintergrund #05080f, breiter Verlauf fuer zwei Objekte",
+      "method": "c"
+    }
+  ]
+}
+```

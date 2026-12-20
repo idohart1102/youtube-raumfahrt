@@ -1,0 +1,24 @@
+[CẢNH BÁO QUỸ LƯỢT OPUS v1.2.0] E012: 1069/1400 lượt Opus (cảnh báo ≥ 400, dừng cứng ≥ 1400, Sếp cộng +800) — kiểm tra vòng lặp sớm trước khi chạm trần 1400!
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/docs/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/docs/**) instead (Edit rules cover all file-editing tools).
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/.agents/skills/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/.agents/skills/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in can end at any time from now until 2026-12-20. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+Em chưa sửa được gì vòng v5 này, Sếp ạ. **Em không ghi gì cả: `edl.json` giữ nguyên, chưa chạy `--apply`, và báo cáo `fix_v5_ch06-ch10.md` cũng chưa có.** Phiên này thiếu quyền ở 4 chỗ nên quy trình bắt buộc không chạy được:
+- Không chép được `edl.json` sang `/tmp/e012_tools/cand_ch06-ch10.json`, cũng không đọc được `precheck.sh`.
+- Lệnh `.venv/bin/python` bị chặn.
+- Không ghi được file nào trong `qa/`: cả script vá lẫn báo cáo đều bị từ chối.
+- Vì vậy tiền kiểm chưa chạy lần nào.
+
+**Phương án em chọn được (cần người chạy máy áp lên bản chép rồi chạy tiền kiểm):**
+
+| Cảnh | Mốc | Cũ → mới | Lý do |
+|---|---|---|---|
+| s247 (ch10), lỗi nặng | ~1:23,5–1:30 | I184 (tiệc tiếp khách, Wilmore quay lưng) → ảnh **I182** (iss072e629219, ngày 19/2/2025), `year: 2025`, `motion: "in"`, `anchor {x: 0.66, y: 0.33}`; bỏ `stand_in` nếu có | Ảnh NASA phạm vi công cộng, đã khai trong `footage.yaml`, chưa dùng ở đâu trong tập. Em đã xem ảnh: Wilmore đứng một mình, nhìn nghiêng vẫn nhận ra mặt, mặt nằm ở nửa trên nên xa đáy hơn 180 px. |
+| s224 (ch06), lỗi nặng | 0:40–0:44 | I144 (cận vỏ kín khung) → **chưa chọn được** | Mọi ảnh Starliner đậu ở Harmony đã khai đều dùng rồi: I03 (ch05), I07 (ch04), I38 (ch10), I143 (ch00), I147, I148. Riêng I03 là ảnh dọc, cắt sang 16:9 thì vỏ tàu vẫn kín khung. |
+
+Cho s224 cần thêm một trong hai việc:
+- Chạy `candidates.py E012 --more s224` trên nguồn F01 hoặc F28 để tìm đoạn Starliner đậu ở Harmony nhìn rộng. Đoạn mới không được chồng lên F01 194–212 đã dùng.
+- Hoặc tải thêm một ảnh rộng loạt iss071e chụp Starliner đậu ở Harmony rồi khai bằng `footage.py add`.
+
+**Toàn bộ lỗi nhẹ của ch06 và ch10 cũng chưa sửa.** Đáng làm nhất là vùng màn hình kết ch10 (2:07–2:28): cảnh s291 (F15@1900) có tàu nhỏ trôi và lọt đuôi clip mô phỏng có chữ. Nên cắt ở 2:08,7, từ đó tới hết chỉ để nền tối và logo R.
+
+Để chạy lại vòng này, cần cấp cho phiên quyền đọc/ghi `/tmp/e012_tools/`, chạy `.venv/bin/python` và ghi vào `episodes/E012_starliner-iss/qa/`.

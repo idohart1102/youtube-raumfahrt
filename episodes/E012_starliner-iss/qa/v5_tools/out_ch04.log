@@ -1,0 +1,42 @@
+[CẢNH BÁO QUỸ LƯỢT OPUS v1.2.0] E012: 1030/1400 lượt Opus (cảnh báo ≥ 400, dừng cứng ≥ 1400, Sếp cộng +800) — kiểm tra vòng lặp sớm trước khi chạm trần 1400!
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/docs/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/docs/**) instead (Edit rules cover all file-editing tools).
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/.agents/skills/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/.agents/skills/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in can end at any time from now until 2026-12-20. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+Sếp ơi, em chưa sửa được ch04 vòng v5: `edl.json` không đổi, ch02 cũng không đổi. Tiền kiểm chưa chạy, nên em không `--apply` đúng như luật dặn. File báo cáo `qa/fix_v5_ch04.md` cũng chưa ghi được, vì lệnh ghi file bị chặn chờ duyệt.
+
+Phiên này chưa được cấp quyền cho các lệnh sau:
+- đọc hoặc ghi thư mục `/tmp/e012_tools/`, nên không chép được bản `cand_ch04.json` và không chạy được `precheck.sh`;
+- chạy `.venv/bin/python core/scripts/*.py` (`shots.py`, `candidates.py`) và `ffmpeg`;
+- ghi file vào thư mục `qa/`.
+
+Em đã chọn sẵn nguồn bằng danh mục cảnh `qa/shots.json` và xem trực tiếp 3 khung F08 (89,0 / 98,4 / 110,6 s). Báo cáo em để luôn ở đây.
+
+**Vì sao không phóng clip như phiếu khuyên.** Bộ dựng chưa có phóng hay cắt khung riêng cho từng cảnh clip, chỉ cắt theo cả nguồn trong `footage.yaml`. Đổi cách cắt của F08 thì các cảnh F08 ở ch05 cũng đổi theo, mà luật cấm đụng chương khác. Theo `shots.json`, mọi đoạn F08 từ 20 đến 56,9 s (góc nhìn ngửa lên đáy mô-đun) đều có chữ ghi hình cháy sẵn ở đáy khung („WSTF 300 AREA“, mã giờ). Đoạn 61,9–115 s (cụm doghouse, tức hộp động cơ gắn ngoài thành mô-đun, trên bệ thử White Sands) và đoạn phòng điều khiển từ 122,4 s thì sạch chữ. Vì vậy phương án là bỏ hẳn 4 lần dùng góc đáy có chữ.
+
+**Phương án đề xuất** (ch04 bắt đầu ở 383,63 s; không đổi mốc `at` của câu nào):
+
+| Cảnh | Mốc | Cũ → Mới | Dòng phiếu |
+|---|---|---|---|
+| s007_ch04 | 424,83–430,60 | F08 45,2 (có chữ ở đáy) → F08 62,0 (cụm động cơ bắt đầu phun lửa, sạch chữ), giữ nhãn nội bộ `stand_in` 2019 | Nặng 0:43 |
+| s264 | 436,67–441,20 | F08 72,5 → ảnh thật „Boeing CFT Service Module close-up“ (đã khai trong `footage.yaml`, còn phải tra mã), đẩy chậm về phía doghouse | Nhẹ 0:52, tránh lặp góc với cảnh sau |
+| s178a | 441,20–444,30 | ảnh I28 (đám đông giao ban ban đêm) → xóa, s178 kéo dài phủ khoảng này | **Nặng 0:56** |
+| s178 + s265 | 441,20–452,00 | ảnh I160 (mô-đun thử của ESA) và F08 20,3 → clip F08 84,0–94,8: doghouse Starliner trên bệ thử, khai `stand_in` 2019 | **Nặng 1:00**, nặng 0:43 |
+| s265b | 452,00–455,30 | F28 24,0 (dấu „NASA +LIVE“ đè logo R) → F08 136,4, phòng điều khiển White Sands | **Nặng 1:09** |
+| s265c | 455,30–458,07 | F08 28,0 (có chữ, góc đáy) → F08 140,0, phòng điều khiển | Nhẹ: lặp góc, nghi có chữ ở 1:13 |
+| s012_ch04 | 463,03–469,45 | F08 34,52 (có chữ) → F08 98,4 (lửa và khói nâu đổi dần, gần ý lực đẩy sụt nhất) | Nhẹ 1:18 |
+| s184 | 469,45–477,43 | ảnh đứng yên → thêm đẩy chậm, neo vào doghouse | Nhẹ 1:24 |
+
+Sau khi đổi, 5 đoạn F08 trong ch04 không chồng nhau và không còn cảnh góc đáy có chữ.
+
+**Còn phải kiểm khi chạy được máy:**
+- Độ dài cảnh `s010_ch05` (F08 bắt đầu ở 122,37 s): nếu dài hơn khoảng 14 s thì chồng lên đoạn 136,4. Khi đó đổi s265b/s265c sang F08 128,5 / 132,0.
+- Độ trùng hình (dHash) giữa s007 (F08 62,0) và s178 (F08 84,0), vì hai cảnh lấy từ cùng một lượt quay liền.
+
+**Lỗi nhẹ chưa sửa:**
+- Bảng số đo của camera hồng ngoại F16 ở 0:11–0:22: không cắt được khung riêng cho cảnh.
+- Khung tối ở 0:05–0:11 và 0:28–0:34: kho không có cận cụm động cơ của mô-đun. Muốn sửa phải làm sa bàn PNG 3D, cần một phiên `minh-hoa` riêng.
+- Cảnh s001 ở 0:01–0:04: kho không có tư liệu động cơ máy bay trên bệ thử.
+- Ảnh s025 ở 0:46–0:52: nếu đổi sang doghouse thì lặp góc với các cảnh sau.
+- Khoảng nghỉ trước câu rẽ ở ~0:53: thuộc phần âm thanh, phiên này không được đổi.
+
+Để làm tiếp, cần cấp quyền chạy `precheck.sh`, `.venv/bin/python` và ghi vào thư mục tập (hoặc giao cho người chạy máy). Khi đó chỉ cần áp bảng trên vào bản chép, chạy tiền kiểm, đạt thì `--apply`, rồi ghi báo cáo này thành `qa/fix_v5_ch04.md`.

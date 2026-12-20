@@ -1,0 +1,21 @@
+=== 01:35:22 timeline+plan_lint
+18:52 Nach heutigem Stand
+sàn tư liệu thật riêng của tập (plan_lint.py): cả tập 75%, 6 phút đầu 75%, mỗi đoạn 6 phút sau 65% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-17: ngoại lệ sàn cửa sổ 6 phút (66% vs 70%) cho chương kỹ thuật ch04-ch05, tổng tập 76% và 6p đầu 79% đều đạt
+Kết luận: **ĐẠT** (0 lỗi, 20 cảnh báo)
+=== 01:36:24 prep_assets
+  → xem qa/asset_flags.md mục "Hai đầu clip"; sửa tay hoặc chạy lại với --fix-edges
+đã xóa 13 file, giải phóng 0.05 GB
+prune (tự động, cuối bước dung-tap): 13 file, 0.05 GB
+=== sheet
+KHÔNG dựng ảnh ghép:
+- plan_lint.py chưa ĐẠT ở bản edl hiện tại (bản đã đổi sau lượt chấm ĐẠT (chấm lại)): chạy plan_lint.py <mã> tới khi ĐẠT, mỗi bước một lệnh
+usage: gpt_review.py [-h] [--reason REASON] [--page PAGE] [--dry-run]
+                     [--pages PAGES] [--images IMAGES] [--jobs JOBS]
+                     {sheet,asset,thumb,reuse,hook,void-round} episode
+                     [ids ...]
+gpt_review.py: error: argument mode: invalid choice: 'E012' (choose from sheet, asset, thumb, reuse, hook, void-round)
+=== 01:36:55 render ch03,ch04
+lớp chặn 1 (plan_lint.py) chưa ĐẠT ở bản hiện tại: bản đã đổi sau lượt chấm ĐẠT (chấm lại)
+--- frame_check ch03,ch04
+chưa có file render của cảnh s220: chạy render.py --chapter ch03 (bản thật) trước
+DONE

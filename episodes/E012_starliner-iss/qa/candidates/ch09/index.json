@@ -1,0 +1,609 @@
+{
+ "chapter": "ch09",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch09_1.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_1.s1",
+   "at": "ch09_1",
+   "seg": "ch09_1",
+   "text": "286 Tage liegen hinter Wilmore und Williams, dazu 4.576 Erdumrundungen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F23@240.0*",
+     "src": "F23",
+     "start": 240.0,
+     "end": 245.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F23@245.0*",
+     "src": "F23",
+     "start": 245.0,
+     "end": 250.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I19",
+     "src": "I19",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch09_2.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_2.s1",
+   "at": "ch09_2",
+   "seg": "ch09_2",
+   "text": "Sie haben rund 195 Millionen Kilometer zurückgelegt, und doch ist das kein amerikanischer Rekord, denn Frank Rubio blieb länger oben.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F30@120.0*",
+     "src": "F30",
+     "start": 120.0,
+     "end": 125.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F30@125.0*",
+     "src": "F30",
+     "start": 125.0,
+     "end": 130.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F30@130.0*",
+     "src": "F30",
+     "start": 130.0,
+     "end": 135.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch09_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_3.s1",
+   "at": "ch09_3",
+   "seg": "ch09_3",
+   "text": "Knapp zwei Wochen nach der Landung tritt Wilmore im Johnson Space Center in Houston vor die Presse.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@10.0*",
+     "src": "F24",
+     "start": 10.0,
+     "end": 15.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F24@15.0*",
+     "src": "F24",
+     "start": 15.0,
+     "end": 20.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F24@20.0*",
+     "src": "F24",
+     "start": 20.0,
+     "end": 25.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch09_3.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_3.s2",
+   "at": "ch09_3:Als",
+   "seg": "ch09_3",
+   "text": "Als es um die Verantwortung geht, beginnt er nicht bei Boeing.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@20.0*",
+     "src": "F24",
+     "start": 20.0,
+     "end": 25.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F24@25.0*",
+     "src": "F24",
+     "start": 25.0,
+     "end": 30.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F24@30.0*",
+     "src": "F24",
+     "start": 30.0,
+     "end": 35.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch09_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_4.s1",
+   "at": "ch09_4",
+   "seg": "ch09_4",
+   "text": "Er hätte Fragen stellen können, sagt er, und die Antworten darauf hätten das Blatt wenden können. Dann zieht er den Kreis weiter.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@150.0*",
+     "src": "F24",
+     "start": 150.0,
+     "end": 155.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F24@155.0*",
+     "src": "F24",
+     "start": 155.0,
+     "end": 160.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F24@160.0*",
+     "src": "F24",
+     "start": 160.0,
+     "end": 165.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch09_5.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_5.s1",
+   "at": "ch09_5",
+   "seg": "ch09_5",
+   "text": "Hättest du als Kommandant die unbequemen Fragen gestellt, die Wilmore im Nachhinein vermisst – oder den Fachleuten am Boden vertraut?",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@270.0*",
+     "src": "F24",
+     "start": 270.0,
+     "end": 275.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F24@275.0*",
+     "src": "F24",
+     "start": 275.0,
+     "end": 280.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F24@280.0*",
+     "src": "F24",
+     "start": 280.0,
+     "end": 285.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch09_6.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch09_6.s1",
+   "at": "ch09_6",
+   "seg": "ch09_6",
+   "text": "Mit dem Bericht vom 19. Februar 2026 stuft NASA-Chef Jared Isaacman den Flug als Type-A Mishap ein, die höchste Stufe der NASA-Unfallklassifizierung.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "D01",
+     "src": "D01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch09_6.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch09_6.s2",
+   "at": "ch09_6:Die#2",
+   "seg": "ch09_6",
+   "text": "Die Einstufung gilt einem Flug, von dem alle Beteiligten wohlbehalten zurückkamen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "D01",
+     "src": "D01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch09_6.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch09_6.s3",
+   "at": "ch09_6:Als#2",
+   "seg": "ch09_6",
+   "text": "Als technische Ursachen nennt der Bericht verformte Teflondichtungen und Oxidator, der in heißen Leitungen verdampfte.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "D01",
+     "src": "D01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch09_7.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_7.s1",
+   "at": "ch09_7",
+   "seg": "ch09_7",
+   "text": "Darin steht auch, was vor der Station geschah, denn Starliner hatte vorübergehend die Steuerung in allen sechs Freiheitsgraden verloren.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "D01",
+     "src": "D01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "F28@0.0*",
+     "src": "F28",
+     "start": 0.0,
+     "end": 5.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F28@5.0*",
+     "src": "F28",
+     "start": 5.0,
+     "end": 10.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch09_7.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_7.s2",
+   "at": "ch09_7:Damals",
+   "seg": "ch09_7",
+   "text": "Damals hieß es nur, einige Triebwerke seien abgeschaltet worden.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "D01",
+     "src": "D01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "F28@0.0*",
+     "src": "F28",
+     "start": 0.0,
+     "end": 5.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F28@5.0*",
+     "src": "F28",
+     "start": 5.0,
+     "end": 10.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_09.jpg",
+   "id": "ch09_7.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_7.s3",
+   "at": "ch09_7:Erst",
+   "seg": "ch09_7",
+   "text": "Erst knapp zwei Jahre später steht es in einem offiziellen Bericht.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F28@0.0*",
+     "src": "F28",
+     "start": 0.0,
+     "end": 5.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F28@5.0*",
+     "src": "F28",
+     "start": 5.0,
+     "end": 10.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F28@10.0*",
+     "src": "F28",
+     "start": 10.0,
+     "end": 15.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_10.jpg",
+   "id": "ch09_8.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch09_8.s1",
+   "at": "ch09_8",
+   "seg": "ch09_8",
+   "text": "Dann richtet Isaacman den Blick auf die eigene Behörde. Der NASA sei es wichtig gewesen, zwei Anbieter für Flüge ins All zu haben.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "D01",
+     "src": "D01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "P06",
+     "src": "P06",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_10.jpg",
+   "id": "ch09_8.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch09_8.s2",
+   "at": "ch09_8:Die#2",
+   "seg": "ch09_8",
+   "text": "Die Behörde habe zugelassen, dass dieses Ziel Entscheidungen zu Technik und Betrieb beeinflusste, vor allem während und direkt nach der Mission.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "D01",
+     "src": "D01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "P06",
+     "src": "P06",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_11.jpg",
+   "id": "ch09_9.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_9.s1",
+   "at": "ch09_9",
+   "seg": "ch09_9",
+   "text": "Boeing habe Starliner gebaut, räumt er ein, doch die NASA habe ihn abgenommen und zwei Astronauten damit ins All geschickt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F06@65.0*",
+     "src": "F06",
+     "start": 65.0,
+     "end": 70.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F06@70.0*",
+     "src": "F06",
+     "start": 70.0,
+     "end": 75.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F06@75.0*",
+     "src": "F06",
+     "start": 75.0,
+     "end": 80.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_12.jpg",
+   "id": "ch09_9.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_9.s2",
+   "at": "ch09_9:Wilmore",
+   "seg": "ch09_9",
+   "text": "Wilmore zeigt auf sich selbst, Isaacman auf seine Behörde, und beide nennen Boeing.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F03@1200.0*",
+     "src": "F03",
+     "start": 1200.0,
+     "end": 1205.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F03@1205.0*",
+     "src": "F03",
+     "start": 1205.0,
+     "end": 1210.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F06@80.0*",
+     "src": "F06",
+     "start": 80.0,
+     "end": 85.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_13.jpg",
+   "id": "ch09_9.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch09_9.s3",
+   "at": "ch09_9:Wir",
+   "seg": "ch09_9",
+   "text": "„Wir korrigieren diese Fehler“, schreibt Isaacman zum Schluss.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F03@1210.0*",
+     "src": "F03",
+     "start": 1210.0,
+     "end": 1215.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F03@1215.0*",
+     "src": "F03",
+     "start": 1215.0,
+     "end": 1220.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F03@1220.0*",
+     "src": "F03",
+     "start": 1220.0,
+     "end": 1225.0,
+     "still": null
+    }
+   ]
+  }
+ ],
+ "tokens": 20730,
+ "frames": {
+  "file": 91,
+  "cache": 7
+ }
+}

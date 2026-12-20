@@ -1,0 +1,361 @@
+{
+ "chapter": "ch04",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch04_1.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch04_1.s1",
+   "at": "ch04_1",
+   "seg": "ch04_1",
+   "text": "Bei einem Flugzeug würden Techniker das defekte Triebwerk jetzt ausbauen und auf den Prüfstand legen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F16@240.0*",
+     "src": "F16",
+     "start": 240.0,
+     "end": 246.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F16@246.0*",
+     "src": "F16",
+     "start": 246.0,
+     "end": 252.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F16@252.0*",
+     "src": "F16",
+     "start": 252.0,
+     "end": 258.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_01.jpg",
+   "id": "ch04_1.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch04_1.s2",
+   "at": "ch04_1:Bei#2",
+   "seg": "ch04_1",
+   "text": "Bei Starliner geht das nicht, denn das Servicemodul hat keinen Hitzeschild. Vor der Landung trennt es sich von der Kapsel und verglüht in der Atmosphäre, samt allen defekten Teilen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F16@240.0*",
+     "src": "F16",
+     "start": 240.0,
+     "end": 246.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F16@246.0*",
+     "src": "F16",
+     "start": 246.0,
+     "end": 252.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F16@252.0*",
+     "src": "F16",
+     "start": 252.0,
+     "end": 258.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch04_1.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch04_1.s3",
+   "at": "ch04_1:Was",
+   "seg": "ch04_1",
+   "text": "Was dort versagt, kann niemand ausbauen – die Ingenieure müssen es am Boden nachstellen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F16@246.0*",
+     "src": "F16",
+     "start": 246.0,
+     "end": 252.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F16@252.0*",
+     "src": "F16",
+     "start": 252.0,
+     "end": 258.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F16@258.0*",
+     "src": "F16",
+     "start": 258.0,
+     "end": 264.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch04_1.s4",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch04_1.s4",
+   "at": "ch04_1:Calypso",
+   "seg": "ch04_1",
+   "text": "Calypso bleibt den Sommer über angedockt, damit sich jeder Befund vom Boden noch im Orbit gegenprüfen lässt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F16@252.0*",
+     "src": "F16",
+     "start": 252.0,
+     "end": 258.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F16@258.0*",
+     "src": "F16",
+     "start": 258.0,
+     "end": 264.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F16@264.0*",
+     "src": "F16",
+     "start": 264.0,
+     "end": 270.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch04_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch04_3.s1",
+   "at": "ch04_3",
+   "seg": "ch04_3",
+   "text": "Daneben hat das Modul zwanzig große Triebwerke, jedes rund 18-mal so stark wie ein kleines.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F09@20.0*",
+     "src": "F09",
+     "start": 20.0,
+     "end": 25.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F09@25.0*",
+     "src": "F09",
+     "start": 25.0,
+     "end": 30.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F09@30.0*",
+     "src": "F09",
+     "start": 30.0,
+     "end": 35.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch04_3.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch04_3.s2",
+   "at": "ch04_3:Die",
+   "seg": "ch04_3",
+   "text": "Die meisten Düsen stecken gebündelt in Kästen, die außen am Modul hervorstehen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F09@25.0*",
+     "src": "F09",
+     "start": 25.0,
+     "end": 30.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F09@35.0*",
+     "src": "F09",
+     "start": 35.0,
+     "end": 40.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F09@40.0*",
+     "src": "F09",
+     "start": 40.0,
+     "end": 45.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch04_3.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch04_3.s3",
+   "at": "ch04_3:Die#3",
+   "seg": "ch04_3",
+   "text": "Die Ingenieure nennen sie Doghouses, Hundehütten.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F09@35.0*",
+     "src": "F09",
+     "start": 35.0,
+     "end": 40.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F09@40.0*",
+     "src": "F09",
+     "start": 40.0,
+     "end": 45.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I26",
+     "src": "I26",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch04_5.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch04_5.s1",
+   "at": "ch04_5",
+   "seg": "ch04_5",
+   "text": "In der Wüste passiert dasselbe wie im Orbit. Der Schub des Testtriebwerks bricht ein, so wie vor der Station.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F08@90.0*",
+     "src": "F08",
+     "start": 90.0,
+     "end": 95.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F08@95.0*",
+     "src": "F08",
+     "start": 95.0,
+     "end": 100.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F08@100.0*",
+     "src": "F08",
+     "start": 100.0,
+     "end": 105.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch04_5.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch04_5.s2",
+   "at": "ch04_5:Der#4",
+   "seg": "ch04_5",
+   "text": "Der Ausfall lässt sich am Boden wiederholen, nur die Ursache steckt noch irgendwo in der Hundehütte.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F08@95.0*",
+     "src": "F08",
+     "start": 95.0,
+     "end": 100.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F08@100.0*",
+     "src": "F08",
+     "start": 100.0,
+     "end": 105.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F08@105.0*",
+     "src": "F08",
+     "start": 105.0,
+     "end": 110.0,
+     "still": null
+    }
+   ]
+  }
+ ],
+ "tokens": 13600,
+ "frames": {
+  "file": 50,
+  "cache": 20
+ }
+}

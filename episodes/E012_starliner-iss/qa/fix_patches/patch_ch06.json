@@ -1,0 +1,32 @@
+{
+  "s003_ch06": {"id": "s003_ch06", "ch": "ch06", "at": "ch06_1:Wilmore", "kind": "clip", "year": 2024, "src": "F27", "in": 420.5},
+  "s004_ch06": {"id": "s004_ch06", "ch": "ch06", "at": "ch06_1:Bill", "kind": "still", "year": 2021, "img": "P03", "motion": "in"},
+  "s005_ch06": [
+    {"id": "s005_ch06", "ch": "ch06", "at": "o03", "kind": "clip", "year": 2024, "src": "F14b", "in": 134.6},
+    {"id": "s005_ch06_b", "ch": "ch06", "at": 622.83, "kind": "clip", "year": 2024, "src": "F14", "in": 484.4}
+  ],
+  "s006_ch06": {"id": "s006_ch06", "ch": "ch06", "at": "ch06_2", "kind": "clip", "year": 2024, "src": "F28", "in": 84.0},
+  "s007_ch06": {"id": "s007_ch06", "ch": "ch06", "at": "ch06_2:Auf", "kind": "clip", "year": 2024, "src": "F14b", "in": 38.2},
+  "s008_ch06": {"id": "s008_ch06", "ch": "ch06", "at": "ch06_2:Für#2", "kind": "clip", "year": 2024, "src": "F01", "in": 74.5},
+  "s019": [
+    {"id": "s019", "ch": "ch06", "at": "ch06_3", "kind": "clip", "year": 2025, "src": "F22", "in": 30.2, "stand_in": "ISS-Außenansicht beim Crew-10-Anflug März 2025, nicht Endeavour"},
+    {"id": "s019_b", "ch": "ch06", "at": 657.63, "kind": "still", "year": 2024, "img": "I23", "motion": "in", "stand_in": "Crew Dragon Freedom (Crew-9) an der ISS, nicht Endeavour"}
+  ],
+  "s043": [
+    {"id": "s043", "ch": "ch06", "at": "ch06_3:Für#2", "kind": "clip", "year": 2024, "src": "F20", "in": 46.9, "stand_in": "Sitze in Crew-9-Dragon Freedom, Sept. 2024, nicht Endeavour"},
+    {"id": "s043_b", "ch": "ch06", "at": 662.13, "kind": "clip", "year": 2024, "src": "F21", "in": 127.0, "stand_in": "Crew-9-Dragon auf der Falcon 9, Sept. 2024, nicht Endeavour"}
+  ],
+  "s044": [
+    {"id": "s044", "ch": "ch06", "at": "ch06_3:Ihre", "kind": "clip", "year": 2024, "src": "F02", "in": 2.9},
+    {"id": "s044_b", "ch": "ch06", "at": 669.27, "kind": "clip", "year": 2024, "src": "F20", "in": 14.0, "stand_in": "SpaceX-Anzüge der Crew-9 zum Vergleich, Sept. 2024"}
+  ],
+  "s020": {"id": "s020", "ch": "ch06", "at": "ch06_4", "kind": "clip", "year": 2024, "src": "F21", "in": 131.0},
+  "s015_ch06": {"id": "s015_ch06", "ch": "ch06", "at": "ch06_5", "kind": "still", "year": 2024, "img": "P04", "motion": "in"},
+  "s021": [
+    {"id": "s021", "ch": "ch06", "at": "o04", "kind": "clip", "year": 2024, "src": "F14", "in": 383.4},
+    {"id": "s021_b", "ch": "ch06", "at": 705.6, "kind": "clip", "year": 2024, "src": "F14", "in": 479.1}
+  ],
+  "__overrides__": [
+    {"id": "s001_ch06", "reason": "F14b 30.0-38.07 nằm trọn trong grp F14b@29.0, là toàn cảnh họp báo NASA tại JSC Houston đúng ngày 24/08/2024, ngay sau phiên rà soát sẵn sàng bay. Phiên họp kín không có tư liệu hình công khai; đây là tư liệu thật gần nhất, đúng sự kiện, đúng ngày, đúng thành phần lãnh đạo."}
+  ]
+}

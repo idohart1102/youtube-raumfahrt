@@ -1,0 +1,25 @@
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/docs/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/docs/**) instead (Edit rules cover all file-editing tools).
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/.agents/skills/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/.agents/skills/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in can end at any time from now until 2026-12-20. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+Sếp ơi, em đã sửa cả 3 lỗi nặng của ch05 và ghi vào `edl.json` qua `precheck.sh --apply`. Tiền kiểm cuối: 0 lỗi mới, ch02 không đổi. Ch05 chưa render lại nên chưa xem được trên hình.
+
+**3 lỗi nặng đã sửa:**
+- **0:01, tên chương đè van (s267):** em thu van nhỏ lại (rộng 0,54 thay cho 0,66) và đẩy sang phải, lên trên. Đáy ống van giờ ở khoảng y 0,63, chữ ở khoảng y 0,8, cách nhau hơn 40 px theo tính toán.
+- **0:57, chữ mốc đè vỏ tàu (s159, máy đổi tên thành s309):** ảnh I39 không cắt được vì vỏ tàu phủ kín cả đáy khung. Em thay bằng đoạn F08 110,8–114,8 s, cảnh các vòi lần lượt khai hỏa ở White Sands 2019, có khai `stand_in`. Ảnh I07 có bố cục tốt hơn nhưng đã dùng ở ch04. Dùng lại thì phải có GPT xác nhận trên bản render thật, nên em bỏ.
+- **1:05, khung đen (s273):** em thay F09 @5.1 bằng F08 132,1–135,9 s, kỹ sư trong phòng điều khiển bài thử 2019, có khai `stand_in`. Đổi cảnh này cũng bỏ luôn cảnh xưởng lắp thứ ba mà phiếu chê.
+
+**Đã thử rồi bỏ:** đổi s271 sang cảnh F08 thử từng vòi. Tiền kiểm báo lỗi mới "hơn 3 cảnh đứng thay liền nhau cùng nguồn F08", nên em trả s271 về như cũ.
+
+**Cần để ý khi render lại:**
+- Shot F08 dùng cho s309 có viền đen hai bên theo danh mục. Cần `frame_check` xem có bị coi là khung đen hay không.
+- Phần cảnh đứng thay của ch05 tăng (s061, s309, s273, s010_ch05 đều là F08 2019), có thể vượt ngưỡng cảnh báo 15%.
+
+**Lỗi nhẹ chưa sửa:**
+- 3 chỗ cần người chạy máy tạo asset 9router mới: gioăng Teflon phồng, van đổi kiểu giữa 0:09 và 0:11, van có tay quay ở 0:20.
+- Chưa sửa: chú thích chỉ gioăng, hình mờ s061, chữ "August 2024" chạm công nhân ở 0:45.
+- Chưa có nguồn thay đã khai: hình Boeing cho câu "Boeing hält…", ảnh tổ bay dùng lại, họp báo F14.
+- Chỗ nghi phát âm "Service-Moduls" thuộc phần giọng.
+
+Lỗi còn lại trong tiền kiểm là s291 ở ch10, có sẵn từ trước, không thuộc ch05 nên em không đụng.
+
+Báo cáo đầy đủ: `episodes/E012_starliner-iss/qa/fix_v5_ch05.md`. Bước tiếp theo là render lại ch05, chạy `frame_check` rồi chấm lại chương.

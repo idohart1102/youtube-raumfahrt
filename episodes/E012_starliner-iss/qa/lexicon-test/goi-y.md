@@ -1,0 +1,23 @@
+# Gợi ý tên lạ (máy, names.py) — Opus chép tên thật vào terms.txt
+
+- Ausfall: Fünf von achtundzwanzig sind inzwischen weg, und mit jedem Ausfall schrumpft der Spielraum für den Piloten.
+- Prüfteam: Ein Prüfteam von NASA und Boeing listet danach 80 Empfehlungen auf.
+- Cousteau: Sie nennt sie Calypso, nach dem Forschungsschiff von Jacques-Yves Cousteau.
+- Cooper: Die Atlas V unter ihnen ist die erste Rakete ihrer Familie mit Menschen an Bord seit Gordon Cooper, 61 Jahre zuvor.
+- Countdown: Beim zweiten stoppt ein Bodencomputer den Countdown knapp vier Minuten vor dem Start.
+- Teams: Nach dem ersten Abbruch entdecken die Teams außerdem ein kleines Heliumleck am Servicemodul, an einem Flansch zu einem Steuertriebwerk.
+- Cape: Einen Tag vor dem Anflug hebt die Atlas V in Cape Canaveral ab, beim dritten Versuch.
+- Canaveral: Einen Tag vor dem Anflug hebt die Atlas V in Cape Canaveral ab, beim dritten Versuch.
+- White: Auf dem NASA-Testgelände White Sands in New Mexico spannen Techniker ein baugleiches Flugtriebwerk in einen Prüfstand.
+- Hitzezyklen: Eine komplette Hundehütte mit allen Hitzezyklen eines echten Anflugs hat vor dem Start niemand im Ganzen geprüft.
+- Bill: NASA-Chef Bill Nelson nennt die Entscheidung einstimmig und erinnert an Challenger und Columbia, die beiden verlorenen Shuttles.
+- Notfall: Für den Notfall hat die Station längst einen Plan.
+- Rettungsboot: Eine leere Dragon als Rettungsboot hinaufzuschicken, hält die NASA nicht für nötig, weil an Bord kein Notfall herrscht.
+- Commercial-Crew-Programm: Steve Stich, der das Commercial-Crew-Programm der NASA leitet, fasst die Abwägung in einem Satz zusammen.
+- Aufprall: Airbags fangen den Aufprall ab, und Calypso landet sicher in White Sands.
+- Cardman: Zena Cardman und Stephanie Wilson, beide bereits für Crew-9 eingeteilt, bleiben am Boden.
+- Gorbunow: Die Dragon Freedom startet Ende September mit nur zwei Astronauten, Nick Hague und dem Kosmonauten Alexander Gorbunow.
+- NASA-Team: Zusammen mit Nick Hague kommt das NASA-Team von Crew-9 auf mehr als 150 Experimente und rund 900 Stunden Forschung.
+- Whitson: Den bisherigen Rekord hielt Peggy Whitson.
+- Matthias: Für Alexander Gerst, Matthias Maurer oder den Schweizer Marco Sieber zählt damit jeder Platz.
+- Mishap: Mit dem Bericht vom 19. Februar 2026 stuft NASA-Chef Jared Isaacman den Flug als Type-A Mishap ein, die höchste Stufe der NASA-Unfallklassifizierung.

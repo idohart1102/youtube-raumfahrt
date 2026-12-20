@@ -1,0 +1,31 @@
+Sếp, em đã sửa cả 11 cảnh lỗi nặng của ch05. Em chưa chạy `plan_lint`; mọi lựa chọn chỉ dựa trên gói sửa.
+
+```json
+{
+  "replace": [
+    {"id": "s056", "ch": "ch05", "at": "ch05_1", "kind": "clip", "year": 2024, "src": "F14b", "in": 135.61},
+    {"id": "s056_b", "ch": "ch05", "at": 483.4, "kind": "clip", "year": 2019, "src": "F09", "in": 14.93},
+    {"id": "s012_ch01", "ch": "ch05", "at": 489.4, "kind": "clip", "year": 2024, "src": "F14", "in": 119.0},
+    {"id": "s139_x2", "ch": "ch05", "at": 495.4, "kind": "clip", "year": 2019, "src": "F09", "in": 12.23},
+    {"id": "s005_ch05", "ch": "ch05", "at": "ch05_2", "kind": "still", "year": 2022, "img": "I86", "motion": "in", "anchor": {"x": 0.5, "y": 0.4}},
+    {"id": "s057", "ch": "ch05", "at": "ch05_3", "kind": "still", "year": 2019, "img": "I85", "motion": "in"},
+    {"id": "s062", "ch": "ch05", "at": "ch05_4", "kind": "still", "year": 2019, "img": "I25", "motion": "out"},
+    {"id": "s062_r2", "ch": "ch05", "at": 539.0, "kind": "clip", "year": 2024, "src": "F14b", "in": 39.69},
+    {"id": "s016", "ch": "ch05", "at": 542.82, "kind": "clip", "year": 2024, "src": "F14", "in": 181.5},
+    {"id": "s132_b", "ch": "ch05", "at": 546.8, "kind": "still", "year": 2022, "img": "I27", "motion": "in"},
+    {"id": "s010_ch05", "ch": "ch05", "at": "ch05_5:Bei#3", "kind": "clip", "year": 2024, "src": "F14", "in": 140.8}
+  ],
+  "remove": []
+}
+```
+
+Mọi `in` của clip đều nằm trong đoạn quay được phép, và mỗi đoạn đủ dài cho cảnh của nó. Không ảnh nào dùng hai lần, không cảnh nào bật `stand_in`, mỗi cảnh giữ nguyên `id`, `ch`, `at`.
+
+Bốn chỗ có thể còn bị chấm trượt ở vòng cuối:
+
+- **Nhiều cảnh họp báo:** 5 trong 11 cảnh dùng họp báo NASA ngày 24/8/2024 (`F14`/`F14b`): `s056`, `s012_ch01`, `s062_r2`, `s016`, `s010_ch05`. Từ 01:01 đến 01:38 họp báo chiếm phần lớn hình. Vòng trước người chấm đã chê lặp họp báo, dù chỉ là lỗi nhẹ. Kho tư liệu của chương không có cảnh nào cho thấy van, vòng đệm Teflon hay vỏ động cơ (*Hundehütte*, "chuồng chó") của Starliner. Người chấm đề nghị dựng mô hình 3D qua 9router cho các câu này, nhưng gói sửa chỉ cho dùng ảnh và đoạn quay có sẵn.
+- **`s062`:** dùng ảnh mô-đun Columbus trên ISS năm 2019 cho câu thử động cơ khi tàu đang ghép ở ISS (7/2024). Đúng nơi nhưng không đúng tàu, đúng năm.
+- **`s057`:** vẫn dài 13,4 s, quá trần 12 s (lỗi nhẹ). Định dạng chỉ cho thay hoặc xóa, không tạo được mã cảnh mới để tách đôi. Em đã thay ảnh khán giả xem phóng bằng ảnh thử động cơ thoát hiểm Starliner năm 2019.
+- **Ảnh dọc và nền sáng:** `I86` dùng cho `s005_ch05` là ảnh dọc, góc dưới sáng (164/170). Em đặt điểm neo ở 0,4 chiều cao. Ảnh `I85`, `I25` cũng có góc dưới sáng hơn mức 60 mà gói khuyên; chỉ `I27` gần đạt (65/88).
+
+Ảnh `I106`, `I108` (tên lửa Atlas V) không hợp lời nên em không dùng.

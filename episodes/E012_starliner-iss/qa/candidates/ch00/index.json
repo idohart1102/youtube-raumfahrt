@@ -1,0 +1,322 @@
+{
+ "chapter": "ch00",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch00_1.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_1.s1",
+   "at": "ch00_1",
+   "seg": "ch00_1",
+   "text": "Rund zweihundert Meter vor der Internationalen Raumstation hängt ein Raumschiff im All und kommt nicht mehr weiter.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F28@20.0*",
+     "src": "F28",
+     "start": 20.0,
+     "end": 25.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F28@25.0*",
+     "src": "F28",
+     "start": 25.0,
+     "end": 30.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I01",
+     "src": "I01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch00_1.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_1.s2",
+   "at": "ch00_1:Es",
+   "seg": "ch00_1",
+   "text": "Es ist Boeings Starliner, der an diesem 6. Juni 2024 im Auftrag der NASA zum ersten Mal Menschen zur ISS bringt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F28@30.0*",
+     "src": "F28",
+     "start": 30.0,
+     "end": 35.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F28@35.0*",
+     "src": "F28",
+     "start": 35.0,
+     "end": 40.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F28@40.0*",
+     "src": "F28",
+     "start": 40.0,
+     "end": 45.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch00_1.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_1.s3",
+   "at": "ch00_1:Kommandant",
+   "seg": "ch00_1",
+   "text": "Kommandant Butch Wilmore hat auf Handsteuerung umgeschaltet und hält die Kapsel auf ihrem Haltepunkt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@70.0*",
+     "src": "F01",
+     "start": 70.0,
+     "end": 75.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@75.0*",
+     "src": "F01",
+     "start": 75.0,
+     "end": 80.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F01@80.0*",
+     "src": "F01",
+     "start": 80.0,
+     "end": 85.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch00_2.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_2.s1",
+   "at": "ch00_2",
+   "seg": "ch00_2",
+   "text": "Am Servicemodul schaltet die Bordsoftware ein Steuertriebwerk nach dem anderen ab, weil der Schub einbricht.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F29@30.0*",
+     "src": "F29",
+     "start": 30.0,
+     "end": 35.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F29@35.0*",
+     "src": "F29",
+     "start": 35.0,
+     "end": 40.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F29@40.0*",
+     "src": "F29",
+     "start": 40.0,
+     "end": 45.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch00_2.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_2.s2",
+   "at": "ch00_2:Fünf",
+   "seg": "ch00_2",
+   "text": "Fünf von achtundzwanzig sind inzwischen weg, und mit jedem Ausfall schrumpft der Spielraum für den Piloten.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F29@35.0*",
+     "src": "F29",
+     "start": 35.0,
+     "end": 40.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F29@45.0*",
+     "src": "F29",
+     "start": 45.0,
+     "end": 50.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F29@50.0*",
+     "src": "F29",
+     "start": 50.0,
+     "end": 55.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch00_2.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_2.s3",
+   "at": "ch00_2:Gehorcht",
+   "seg": "ch00_2",
+   "text": "Gehorcht die Kapsel nicht mehr, verlangen die Flugregeln den Rückzug von der Station, ohne anzudocken.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F29@45.0*",
+     "src": "F29",
+     "start": 45.0,
+     "end": 50.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F29@50.0*",
+     "src": "F29",
+     "start": 50.0,
+     "end": 55.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I01",
+     "src": "I01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch00_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_3.s1",
+   "at": "ch00_3",
+   "seg": "ch00_3",
+   "text": "Geplant waren rund acht Tage an der Station. Tatsächlich kehren Wilmore und seine Pilotin erst nach 286 Tagen zurück – und nicht mit Boeing.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F30@20.0*",
+     "src": "F30",
+     "start": 20.0,
+     "end": 25.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F30@25.0*",
+     "src": "F30",
+     "start": 25.0,
+     "end": 30.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I08",
+     "src": "I08",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch00_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch00_4.s1",
+   "at": "ch00_4",
+   "seg": "ch00_4",
+   "text": "Wie es so weit kommen konnte, steht heute in den Akten – abonnier diesen Kanal, dann gehen wir sie zusammen durch.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "D01",
+     "src": "D01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "F01@120.0*",
+     "src": "F01",
+     "start": 120.0,
+     "end": 125.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F01@125.0*",
+     "src": "F01",
+     "start": 125.0,
+     "end": 130.0,
+     "still": null
+    }
+   ]
+  }
+ ],
+ "tokens": 13600,
+ "frames": {
+  "file": 57,
+  "cache": 7
+ }
+}

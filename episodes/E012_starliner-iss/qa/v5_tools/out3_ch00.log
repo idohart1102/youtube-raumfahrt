@@ -1,0 +1,24 @@
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/docs/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/docs/**) instead (Edit rules cover all file-editing tools).
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/.agents/skills/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/.agents/skills/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in can end at any time from now until 2026-12-20. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+Sếp ơi, em đã sửa xong phần ch00 trên bản ứng viên nhưng **chưa ghi vào `edl.json`**. Tiền kiểm còn đúng 1 lỗi, và lỗi đó nằm ở s279 thuộc ch06, ngoài phạm vi phiên này. Bản `edl.json` gốc chưa sửa cũng báo lỗi này. Phần ch02 không đổi.
+
+Lúc mở ra em thấy `edl.json` hiện tại đã mất các sửa của vòng v4 (s240, s217, s009 quay về bản cũ), nên em làm lại 4 cảnh:
+
+| Cảnh | Cũ → mới | Ghi chú |
+|---|---|---|
+| s240 (lỗi nặng, 17,4–24,2 s) | Ảnh Wilmore sửa thiết bị trong ISS → clip F01 từ 307,2 s | Camera của chính Starliner nhìn về cổng ISS, ngày 6/6/2024. Hình đã ở khá gần cổng, không đúng khoảng cách 200 m. Các cảnh quay xa hơn trong F01 đều bị máy báo trùng hình với cảnh khác. |
+| s217 (36,6–43,3 s) | Ảnh Starliner đã ghép → clip F01 từ 225,4 s | Tàu và cổng còn cách nhau, không lộ trước kết cục. |
+| s005_ch00 | F01 từ 219,0 → 217,0 s | Hết lỗi đoạn vắt qua điểm cắt của phim gốc. |
+| s009_ch00 | Thêm `push` | Giảm logo NASA dưới logo R, chưa chắc hết hẳn. |
+
+Còn 3 lỗi nhẹ chưa sửa:
+- **Cảnh „Servicemodul“ (24–30 s):** hình chưa thấy khoang dịch vụ. Kho không có ảnh thật khoang dịch vụ nào còn trống.
+- **Hai cảnh Starliner chụp thẳng gần giống nhau (12–16 s và 30–36 s):** chưa đổi, vì các cảnh Starliner khác trong F01 đều bị máy báo trùng hình.
+- **Logo NASA trên F30:** muốn hết hẳn phải cắt khung theo từng cảnh trong `core/`, hoặc khai thêm nguồn sạch.
+
+Lần chuyển cảnh đầu ở 6,3 s, đã đúng khoảng 5,0–6,5 s nên không cần sửa.
+
+Để áp được, phiên sửa ch06 cần dời s279 vào trọn một cảnh quay của F01. Dời sang 201,54 s vẫn vượt mép 209,23 s một chút, nên phải rút ngắn cảnh hoặc chọn đoạn khác. Sau đó chạy `precheck.sh … --apply` trên bản đã gộp cả 4 cảnh ch00.
+
+Báo cáo đầy đủ ở `qa/fix_v5_ch00.md`, bản ứng viên ở `qa/v5_tools/cand_ch00.json`.

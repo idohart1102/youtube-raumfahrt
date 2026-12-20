@@ -1,0 +1,71 @@
+nguon: vidiq
+ngay_kiem: '2026-12-17'
+credit_luc_kiem: 997
+dung_chung_dat_tieu_de: true
+mau:
+  - id: 5QpGaMpSXiU
+    title: Was die Apollo-Astronauten wirklich auf dem Mond sahen – und warum Deutschland mitflog
+    lang: de
+    views: 105300
+    duration_s: 2437
+    bo_cuc: chủ thể lớn bên phải, chữ IN HOA 2 dòng trắng/vàng góc trái trên nền vũ trụ tối
+    mau_sac: nền đen vũ trụ sâu, chữ trắng lớn + nhấn vàng rực, tương phản cao
+  - id: luXAxVrI7NA
+    title: 'Starship: Warum die NASA ihre Astronauten nicht damit starten lässt | DELTA'
+    lang: de
+    views: 158900
+    duration_s: 1157
+    bo_cuc: 1 tàu tên lửa nổi bật bên phải, tiêu đề ngắn gợi câu hỏi bên trái, khoảng tối chuyển mượt
+    mau_sac: nền xanh tối không gian, tàu sáng rõ, chữ tương phản mạnh
+  - id: cjROX8__aeY
+    title: Aus für Crew Dragon, Starship startklar & Chinas Geheim-Raumgleiter | SPACE NEWS
+    lang: de
+    views: 209800
+    duration_s: 1491
+    bo_cuc: chủ thể vũ trụ sắc nét chiếm 50% khung phải, nền tối sạch bên trái đặt hook
+    mau_sac: xanh băng + trắng + nền tối sâu
+  - id: xQjaQmMGpyE
+    title: 'Du landest auf dem Mars: Sieben Minuten an Bord von Perseverance – echte Aufnahmen'
+    lang: de
+    views: 133900
+    duration_s: 1050
+    bo_cuc: ảnh thật NASA cận cảnh chiếm nửa phải, hook số/câu hỏi ngắn bên trái
+    mau_sac: tông thật giàu chi tiết, scrim tối dưới chữ
+  - id: _KA3MGD5ylA
+    title: 'Keine Tragflächen. Kein Rumpf: Der Focke Rochen – Deutschlands fliegende Scheibe'
+    lang: de
+    views: 259700
+    duration_s: 582
+    bo_cuc: một vật thể duy nhất góc chéo tạo chiều sâu, chữ ngắn 2 dòng dưới-trái
+    mau_sac: nền tối điện ảnh, viền sáng làm nổi chủ thể
+
+nguyen_ly:
+  - Một chủ thể ảnh thật NASA duy nhất cực nét đặt bên phải, nhận ra ngay trong 1 giây ở cỡ 168x94.
+  - Nền không gian tối sâu có chiều sâu thật (đường cong Trái Đất / khí quyển / sao), chuyển mượt scrim sang trái để chữ đạt tương phản >= 4.5.
+  - Hook cực ngắn 2 dòng IN HOA góc dưới-trái (trắng + vàng #FFD400 chuẩn Raumzeugen), bổ sung cho tiêu đề, không lộ kết cục (Zero Spoiler).
+  - 'Không lặp nguyên cụm tiêu đề; tối đa 1 con số neo ở PA1 (T4 Con số: 200 M), tối đa 1 phụ kiện ở PA2 (T2 Bằng chứng: focus-bracket #FFD400 vào hộp doghouse).'
+
+khong_muon:
+  - Không dùng huy hiệu "ECHTES FOTO" kiểu Tiefe & Ferne.
+  - Không dùng vòng tròn đỏ, mũi tên PowerPoint, khung tin giả EILMELDUNG, hay mặt người dẫn.
+  - Không dùng chữ tông chết chóc/sốc (R2a) hay cặp "Geplant für 8 Tage".
+
+tu_mau:
+  PA1: Mượn nguyên lý 1 con số neo cực lớn + 1 tàu thật bên phải (từ xQjaQmMGpyE & sample2_T4_con_so_hubble), kết hợp ảnh thật Starliner CFT I01/I03 và hook 2 dòng STARLINER / STEUERUNG WEG? (Sếp chốt 2026-12-17). Khuôn T4 Con số, 0 mũi tên.
+  PA2: Mượn nguyên lý cận cảnh ảnh thật NASA + khung focus-bracket 4 góc (từ sample3_T2_bang_chung_apollo12) khóa thẳng vào hộp doghouse trên ảnh thật Starliner CFT I03 (iss071e182991), hook DIESE BOX / WAR SCHULD? (Sếp chốt 2026-12-17). Khuôn T2 Bằng chứng, khác hẳn PA1 về khuôn, chủ thể cắt cận và cảm xúc tò mò kỹ thuật.
+
+cam_xuc:
+  PA1: cang_thang
+  PA2: to_mo
+
+doi_thu:
+  - id: m66TPuxE6ao
+    file: ../research/thumb-mau/m66TPuxE6ao.jpg
+  - id: BbJMZoLBTmA
+    file: ../research/thumb-mau/BbJMZoLBTmA.jpg
+  - id: NUtk8FaCGfc
+    file: ../research/thumb-mau/NUtk8FaCGfc.jpg
+  - id: dmUXZVlQ2eQ
+    file: ../research/thumb-mau/dmUXZVlQ2eQ.jpg
+  - id: jYsA0uHBry0
+    file: ../research/thumb-mau/jYsA0uHBry0.jpg

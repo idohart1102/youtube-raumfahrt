@@ -46,7 +46,7 @@
 - **CTA v6.0:**
   - Nhịp 1: ngay sau câu móc, mệnh lệnh ngôi du, 18 chữ, duy nhất 1 lần nhắc đăng ký.
   - Nhịp 2: sau o10 và [PAUSE 1.2s], khoảng 83% thời lượng ước tính. Một câu hỏi ngôi du, đã sửa nghĩa: tự trách vì *không* hỏi. Không nhắc bình luận.
-  - Nhịp 3: khoảng 28 chữ cuối, gồm lời mời Comment và Like nối lại câu hỏi Nhịp 2, rồi chữ ký `Raumzeugen` (cta_brand). Không cầu nối End Screen, không lời chào.
+  - Nhịp 3: khoảng 36 chữ cuối, gồm lời mời Comment và Like nối lại câu hỏi Nhịp 2, rồi dấu ấn kênh chung (cta_brand v1.6.1, không nhắc tên kênh chính xác). Không cầu nối End Screen, không lời chào.
 - **Xưng hô:** du ở 3 chỗ: Nhịp 1 „abonnier“, Nhịp 2 „Hättest du“, Nhịp 3 „Schreib … ob du … lass“. Không có ihr/euch gọi người xem, không có Sie ngài.
 - **O-Ton:**
   - o01 (Haltepunkt, khoảng 1:40) và o02 (Leck, khoảng 5:45) đều trong 6 phút đầu.
@@ -81,7 +81,7 @@ Gehorcht die Kapsel nicht mehr, verlangen die Flugregeln den Rückzug von der St
 Geplant waren rund acht Tage an der Station.
 Tatsächlich kehren Wilmore und seine Pilotin erst nach 286 Tagen zurück – und nicht mit Boeing.
 
-Wie es so weit kommen konnte, steht heute in den Akten – abonnier Raumzeugen, dann gehen wir sie zusammen durch.
+Wie es so weit kommen konnte, steht heute in den Akten – abonnier diesen Kanal, dann gehen wir sie zusammen durch.
 
 [KAPITEL: Der Haltepunkt]
 
@@ -381,4 +381,4 @@ Die Protokolle jener Minuten vor der Station stehen heute im Bericht der NASA.
 Rund zweihundert Meter vor dem Ziel hat Wilmore die Kapsel damals von Hand gehalten, bis sie andocken durfte.
 
 Schreib in die Kommentare, ob du diese Fragen gestellt hättest – und lass ein Like da.
-Wir waren nicht dabei. Aber die Protokolle waren es. Das ist Raumzeugen.
+Wir waren nicht dabei. Aber die Protokolle waren es — und genau die holen wir hier auf dem Kanal wieder ans Licht.

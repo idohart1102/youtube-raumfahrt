@@ -1,0 +1,147 @@
+{
+  "s002_ch00": {
+    "id": "s002_ch00",
+    "ch": "ch00",
+    "at": "ch00_1+5.5",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F01",
+    "in": 74.0,
+    "hero": {
+      "at": 0.3,
+      "pos": "tl",
+      "kicker": "6. Juni 2024 · 200 m vor der ISS",
+      "head": "5 Triebwerke aus",
+      "tone": "danger"
+    }
+  },
+  "s004_ch00": {
+    "id": "s004_ch00",
+    "ch": "ch00",
+    "at": "ch00_1:Kommandant",
+    "kind": "still",
+    "year": 2024,
+    "img": "P01",
+    "motion": "in"
+  },
+  "s008_ch00": {
+    "id": "s008_ch00",
+    "ch": "ch00",
+    "at": "ch00_3",
+    "kind": "still",
+    "year": 2024,
+    "img": "I08",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.15
+    },
+    "motion": "in"
+  },
+  "s012_ch01": {
+    "id": "s012_ch01",
+    "ch": "ch01",
+    "at": "ch01_1:Vier",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F29",
+    "in": 49.0
+  },
+  "s015_ch01": {
+    "id": "s015_ch01",
+    "ch": "ch01",
+    "at": "o01",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F28",
+    "in": 83.55
+  },
+  "s016_ch01": [
+    {
+      "id": "s016_ch01",
+      "ch": "ch01",
+      "at": "ch01_3",
+      "kind": "still",
+      "year": 2024,
+      "img": "P02",
+      "motion": "in"
+    },
+    {
+      "id": "s016_ch01_b",
+      "ch": "ch01",
+      "at": 97.4,
+      "kind": "still",
+      "year": 2024,
+      "img": "I03",
+      "motion": "out"
+    }
+  ],
+  "s017_ch01": {
+    "id": "s017_ch01",
+    "ch": "ch01",
+    "at": "ch01_3:Daraus",
+    "kind": "clip",
+    "year": 2025,
+    "src": "F30",
+    "in": 19.0
+  },
+  "s018_ch01": {
+    "id": "s018_ch01",
+    "ch": "ch01",
+    "at": "ch01_4",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F29",
+    "in": 75.57
+  },
+  "s019_ch01": {
+    "id": "s019_ch01",
+    "ch": "ch01",
+    "at": "ch01_4:Wilmore",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F27",
+    "in": 420.0
+  },
+  "s020_ch01": {
+    "id": "s020_ch01",
+    "ch": "ch01",
+    "at": "ch01_4:Damit",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F01",
+    "in": 57.5
+  },
+  "s021_ch01": {
+    "id": "s021_ch01",
+    "ch": "ch01",
+    "at": "ch01_5",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F01",
+    "in": 719.5
+  },
+  "s022_ch01": {
+    "id": "s022_ch01",
+    "ch": "ch01",
+    "at": "ch01_5:Aus",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F01",
+    "in": 439.0
+  },
+  "s024_ch01": {
+    "id": "s024_ch01",
+    "ch": "ch01",
+    "at": "ch01_6:Weshalb",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F14",
+    "in": 63.3
+  },
+  "__overrides__": [
+    {
+      "id": "s025_ch01",
+      "reason": "I15 đúng là mô-đun dịch vụ CFT; nhãn 200 m vor ISS là thanh chương."
+    }
+  ]
+}

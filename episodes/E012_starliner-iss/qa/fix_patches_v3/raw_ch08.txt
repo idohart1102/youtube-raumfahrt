@@ -1,0 +1,68 @@
+```json
+{
+  "replace": [
+    {
+      "id": "s026",
+      "ch": "ch08",
+      "at": "ch08_2",
+      "kind": "still",
+      "dur": 5.9,
+      "img": "I94",
+      "motion": "in",
+      "year": 2024,
+      "anchor": {"x": 0.5, "y": 0.4}
+    },
+    {
+      "id": "s027",
+      "ch": "ch08",
+      "at": "ch08_2:Zusammen+5.0",
+      "kind": "still",
+      "dur": 4.4,
+      "img": "I69",
+      "motion": "out",
+      "year": 2025,
+      "anchor": {"x": 0.5, "y": 0.3}
+    },
+    {
+      "id": "s015_ch08_r2",
+      "ch": "ch08",
+      "at": "956.3",
+      "kind": "still",
+      "dur": 6.6,
+      "img": "I96",
+      "motion": "in",
+      "year": 2025,
+      "anchor": {"x": 0.5, "y": 0.35}
+    },
+    {
+      "id": "s016_ch08",
+      "ch": "ch08",
+      "at": "ch08_6:Vor",
+      "kind": "still",
+      "dur": 8.2,
+      "img": "I55",
+      "motion": "in",
+      "year": 2025,
+      "anchor": {"x": 0.5, "y": 0.3}
+    },
+    {
+      "id": "s017_ch08",
+      "ch": "ch08",
+      "at": "ch08_6:Delfine",
+      "kind": "still",
+      "dur": 9.9,
+      "img": "I56",
+      "motion": "out",
+      "year": 2025,
+      "anchor": {"x": 0.5, "y": 0.35}
+    }
+  ],
+  "remove": []
+}
+```
+
+Sếp lưu ý:
+- **Đã sửa đủ 5 lỗi nặng**, và tất cả đều chuyển sang ảnh chụp đứng yên (`still`). Nhóm cảnh dù và cá heo (F23, F30) không còn đoạn clip sạch nào dài ≥ 8,2 s và ≥ 9,9 s để thay được.
+- **`s016_ch08`** dùng I55 (Dragon đang hạ cánh): đúng sự kiện nhất trong danh sách ảnh được phép, nhưng góc tối chỉ khoảng 101 và 119, chưa đạt mức < 60 mà gói sửa khuyên.
+- **`s017_ch08`** dùng I56 (đội cứu hộ cạnh khoang tàu trên biển) vì trong danh sách không có ảnh cá heo. Như vậy hình sẽ không còn cá heo đúng lúc lời kể nhắc "Delfine" (cá heo).
+- **3 lỗi nhẹ** chưa sửa vì khuôn trả về chỉ thay cảnh: nhịp `s049`, nhạc ở chỗ `[RẼ]` 01:08 và nhãn `Sprecher` → `Sprecherin` ("người nói nữ") của `o08` trong `oton.yaml`. Bản này chưa chạy `plan_lint`.

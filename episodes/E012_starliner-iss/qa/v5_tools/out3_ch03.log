@@ -1,0 +1,28 @@
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/docs/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/docs/**) instead (Edit rules cover all file-editing tools).
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/.agents/skills/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/.agents/skills/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in can end at any time from now until 2026-12-20. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+Em đang chờ tiền kiểm bản sửa thứ hai (đổi sang ảnh thật I22, I143, I142).
+
+Lỗi nặng duy nhất của ch03 đã sửa xong và đã ghi vào `edl.json` qua `precheck.sh --apply`. Chương chưa được render hay chấm lại.
+
+**Kết quả tiền kiểm:** ĐẠT, 0 lỗi gốc, 0 lỗi mới, CH02 không đổi, tư liệu thật 91,4%.
+
+**Cảnh đã đổi** (lúc ghi, máy đánh lại mã cảnh, nên có mã cũ → mã mới):
+- **Lỗi nặng, 1:25.9–1:31.7, câu „Während der Schlafphase…“ (khi tổ bay ngủ…), cảnh s005 → s157:** hình tổ bay ngồi giao ban ở phòng điều khiển mặt đất được thay bằng ảnh I22: Suni Williams trong khoang Starliner trên quỹ đạo, tháng 6/2024, ảnh NASA phạm vi công cộng. Đã bỏ trường `stand_in` (hình đứng thay).
+- **Lỗi nhẹ, 1:20.0–1:25.9, câu „In der ersten Nacht im Orbit…“ (đêm đầu trên quỹ đạo…), cảnh s018_ch03 → s218:** cảnh Trái Đất ban ngày có chấm đen được thay bằng ảnh I142: Starliner trên quỹ đạo ban đêm có cực quang, dời lên từ cảnh sau đúng như phiếu gợi ý.
+- **1:31.7–1:36.6, câu „Nach dem Andocken…“ (sau khi cập trạm…), cảnh s218 → s217:** vì I142 đã dời lên, cảnh này dùng ảnh I143: Starliner đã cập ISS, ảnh NASA phạm vi công cộng chưa dùng ở đâu khác.
+
+**Phương án đã thử rồi bỏ:**
+- Hai đoạn phim F01 (Starliner ở xa trên nền vũ trụ) bị máy so hình báo gần trùng 100% với cảnh khác cùng cuộn.
+- Ảnh I15 đã dùng ở ch04, mà mỗi ảnh tĩnh chỉ được dùng 1 lần cả tập.
+
+**Lỗi nhẹ chưa sửa:**
+- Cảnh phóng bị đảo trình tự ở 1:04–1:20: phải căn lại theo tiếng gốc o02.
+- Phụ đề o02 ghi „Atlas fünf“ thay vì „Atlas V“: nằm trong `oton.yaml`, phiên này không được sửa.
+- Số in cứng của phim nguồn „4182“ và „41Ø1“ ở góc dưới trái: chưa cắt khung.
+- Đoạn flycam nhìn xuống bệ phóng dùng 2 lần trong 10 giây: đã thử I15 nhưng bị chặn. Vòng sau có thể dùng một ảnh I126–I131 „Lift and Mate“ (ghép khoang tàu) chưa dùng, cần xem ảnh trước.
+- Câu phát hiện rò heli (0:38–0:40) chưa có hình đúng ý; nhịp 0:15–1:03 vẫn nhiều cảnh bệ phóng.
+- Vế „Gordon Cooper“: có thể dùng ảnh P13 chân dung Cooper (chưa dùng) ở vòng sau.
+- Âm „Helium-Leg“ và „Vielen Dank“ (cảm ơn nhiều) ở đuôi chương thuộc khâu giọng, ngoài phạm vi phiên.
+
+Báo cáo đầy đủ ở `EP/qa/fix_v5_ch03.md`.

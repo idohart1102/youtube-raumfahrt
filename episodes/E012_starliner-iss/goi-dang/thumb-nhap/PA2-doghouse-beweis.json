@@ -1,0 +1,67 @@
+{
+  "episode": "E012",
+  "out": "PA2-doghouse-beweis.jpg",
+  "layout": "T2",
+  "text_zone": "bl",
+  "scene_note": "Ảnh thật NASA PD Starliner CFT (I03 iss071e182991, xoay 180 độ) cắt cận cảnh macro 1603x887 (không upscale AI) trực tiếp vào khối hộp cách nhiệt động cơ Doghouse với 2 họng đẩy đen; làm mờ/dìm tối vùng vỏ tàu xung quanh để tạo độ tương phản bằng chứng T2, khác hướng hoàn toàn với góc toàn thân tàu của PA1.",
+  "layers": [
+    {
+      "id": "plate",
+      "role": "plate",
+      "file": "pa2-doghouse-macro.jpg",
+      "origin": "real",
+      "source": "I03 NASA iss071e182991 (bearbeitet: Zuschnitt, Vignette)",
+      "license": "Public Domain (NASA)",
+      "people": "none",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "grade": {
+        "brightness": 0.82,
+        "contrast": 1.04,
+        "saturation": 1.08
+      }
+    },
+    {
+      "id": "bracket",
+      "role": "accessory",
+      "kind": "focus-bracket",
+      "origin": "code",
+      "center": [
+        0.7,
+        0.47
+      ],
+      "size": [
+        255,
+        320
+      ],
+      "color": "#FFD400"
+    },
+    {
+      "id": "grain",
+      "role": "atmo",
+      "origin": "code",
+      "grain": 0.015
+    }
+  ],
+  "scrim": {
+    "solid": 0.44,
+    "fade": 0.48,
+    "alpha": 245
+  },
+  "lines": [
+    {
+      "text": "DIESE BOX",
+      "size": 78,
+      "color": "white"
+    },
+    {
+      "text": "WAR SCHULD?",
+      "size": 118,
+      "color": "accent"
+    }
+  ],
+  "text_x": 52,
+  "text_y": 430
+}

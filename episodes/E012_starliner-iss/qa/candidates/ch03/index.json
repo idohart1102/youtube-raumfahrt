@@ -1,0 +1,634 @@
+{
+ "chapter": "ch03",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch03_1.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_1.s1",
+   "at": "ch03_1",
+   "seg": "ch03_1",
+   "text": "Butch Wilmore ist 61 Jahre alt, Suni Williams 58.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F06@30.0*",
+     "src": "F06",
+     "start": 30.0,
+     "end": 35.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F06@35.0*",
+     "src": "F06",
+     "start": 35.0,
+     "end": 40.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F06@40.0*",
+     "src": "F06",
+     "start": 40.0,
+     "end": 45.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch03_1.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_1.s2",
+   "at": "ch03_1:Beide",
+   "seg": "ch03_1",
+   "text": "Beide sind ehemalige Testpiloten der US Navy, und für beide ist es der dritte Flug ins All.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F06@45.0*",
+     "src": "F06",
+     "start": 45.0,
+     "end": 50.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F06@50.0*",
+     "src": "F06",
+     "start": 50.0,
+     "end": 55.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F07@120.0*",
+     "src": "F07",
+     "start": 120.0,
+     "end": 125.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch03_1.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_1.s3",
+   "at": "ch03_1:Wilmore#2",
+   "seg": "ch03_1",
+   "text": "Wilmore führt als Kommandant, Williams fliegt als Pilotin.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F07@125.0*",
+     "src": "F07",
+     "start": 125.0,
+     "end": 130.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F07@130.0*",
+     "src": "F07",
+     "start": 130.0,
+     "end": 135.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F07@135.0*",
+     "src": "F07",
+     "start": 135.0,
+     "end": 140.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch03_2.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_2.s1",
+   "at": "ch03_2",
+   "seg": "ch03_2",
+   "text": "Die Atlas V unter ihnen ist die erste Rakete ihrer Familie mit Menschen an Bord seit Gordon Cooper, 61 Jahre zuvor.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F02@0.0*",
+     "src": "F02",
+     "start": 0.0,
+     "end": 5.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F02@5.0*",
+     "src": "F02",
+     "start": 5.0,
+     "end": 10.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F02@10.0*",
+     "src": "F02",
+     "start": 10.0,
+     "end": 15.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch03_2.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_2.s2",
+   "at": "ch03_2:Zwei",
+   "seg": "ch03_2",
+   "text": "Zwei Anläufe brechen trotzdem ab, bevor sie überhaupt abhebt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F03@180.0*",
+     "src": "F03",
+     "start": 180.0,
+     "end": 185.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F03@185.0*",
+     "src": "F03",
+     "start": 185.0,
+     "end": 190.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F03@190.0*",
+     "src": "F03",
+     "start": 190.0,
+     "end": 195.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch03_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_3.s1",
+   "at": "ch03_3",
+   "seg": "ch03_3",
+   "text": "Beim ersten Versuch summt ein Ventil an der Oberstufe. Beim zweiten stoppt ein Bodencomputer den Countdown knapp vier Minuten vor dem Start.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F05@120.0*",
+     "src": "F05",
+     "start": 120.0,
+     "end": 126.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F05@126.0*",
+     "src": "F05",
+     "start": 126.0,
+     "end": 132.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F05@132.0*",
+     "src": "F05",
+     "start": 132.0,
+     "end": 138.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch03_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_4.s1",
+   "at": "ch03_4",
+   "seg": "ch03_4",
+   "text": "Nach dem ersten Abbruch entdecken die Teams außerdem ein kleines Heliumleck am Servicemodul, an einem Flansch zu einem Steuertriebwerk.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F05@10.0*",
+     "src": "F05",
+     "start": 10.0,
+     "end": 15.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F05@15.0*",
+     "src": "F05",
+     "start": 15.0,
+     "end": 20.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F05@20.0*",
+     "src": "F05",
+     "start": 20.0,
+     "end": 25.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch03_4.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_4.s2",
+   "at": "ch03_4:Helium#2",
+   "seg": "ch03_4",
+   "text": "Helium drückt dort den Treibstoff zu den Düsen. NASA und Boeing entscheiden, das Modul nicht zu zerlegen und mit dem Leck zu fliegen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F03@30.0*",
+     "src": "F03",
+     "start": 30.0,
+     "end": 35.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F05@15.0*",
+     "src": "F05",
+     "start": 15.0,
+     "end": 20.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F05@25.0*",
+     "src": "F05",
+     "start": 25.0,
+     "end": 30.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_09.jpg",
+   "id": "ch03_4.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_4.s3",
+   "at": "ch03_4:Nach#2",
+   "seg": "ch03_4",
+   "text": "Nach ihrer Rechnung bliebe Starliner sogar dann sicher, wenn das Leck hundertmal schlimmer würde.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F03@35.0*",
+     "src": "F03",
+     "start": 35.0,
+     "end": 40.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F03@40.0*",
+     "src": "F03",
+     "start": 40.0,
+     "end": 45.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F05@25.0*",
+     "src": "F05",
+     "start": 25.0,
+     "end": 30.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_10.jpg",
+   "id": "ch03_4.s4",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_4.s4",
+   "at": "ch03_4:Die#2",
+   "seg": "ch03_4",
+   "text": "Die Dichtung bleibt, wo sie ist, und mit ihr das Leck.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F03@40.0*",
+     "src": "F03",
+     "start": 40.0,
+     "end": 45.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F03@45.0*",
+     "src": "F03",
+     "start": 45.0,
+     "end": 50.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F03@50.0*",
+     "src": "F03",
+     "start": 50.0,
+     "end": 55.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_11.jpg",
+   "id": "ch03_5.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_5.s1",
+   "at": "ch03_5",
+   "seg": "ch03_5",
+   "text": "Einen Tag vor dem Anflug hebt die Atlas V in Cape Canaveral ab, beim dritten Versuch.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F03@600.0*",
+     "src": "F03",
+     "start": 600.0,
+     "end": 606.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F03@606.0*",
+     "src": "F03",
+     "start": 606.0,
+     "end": 612.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I04",
+     "src": "I04",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_12.jpg",
+   "id": "ch03_6.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_6.s1",
+   "at": "ch03_6",
+   "seg": "ch03_6",
+   "text": "In der ersten Nacht im Orbit tauchen zwei neue Heliumlecks auf, jetzt sind es drei.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@20.0*",
+     "src": "F01",
+     "start": 20.0,
+     "end": 25.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@25.0*",
+     "src": "F01",
+     "start": 25.0,
+     "end": 30.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F01@30.0*",
+     "src": "F01",
+     "start": 30.0,
+     "end": 35.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_13.jpg",
+   "id": "ch03_6.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_6.s2",
+   "at": "ch03_6:Während",
+   "seg": "ch03_6",
+   "text": "Während der Schlafphase bleiben die Heliumventile geschlossen, damit der Druck hält.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@40.0*",
+     "src": "F01",
+     "start": 40.0,
+     "end": 45.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F29@120.0*",
+     "src": "F29",
+     "start": 120.0,
+     "end": 125.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F29@125.0*",
+     "src": "F29",
+     "start": 125.0,
+     "end": 130.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_14.jpg",
+   "id": "ch03_7.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_7.s1",
+   "at": "ch03_7",
+   "seg": "ch03_7",
+   "text": "Nach dem Andocken finden die Teams ein viertes Leck, eine Woche darauf ein fünftes.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@500.0*",
+     "src": "F01",
+     "start": 500.0,
+     "end": 505.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@505.0*",
+     "src": "F01",
+     "start": 505.0,
+     "end": 510.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F01@510.0*",
+     "src": "F01",
+     "start": 510.0,
+     "end": 515.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_14.jpg",
+   "id": "ch03_7.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_7.s2",
+   "at": "ch03_7:An#2",
+   "seg": "ch03_7",
+   "text": "An der Station hängt nun ein Raumschiff, das an mehreren Stellen Druckgas verliert und dessen Triebwerke im Anflug ausgefallen sind.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@500.0*",
+     "src": "F01",
+     "start": 500.0,
+     "end": 505.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@505.0*",
+     "src": "F01",
+     "start": 505.0,
+     "end": 510.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F01@510.0*",
+     "src": "F01",
+     "start": 510.0,
+     "end": 515.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_15.jpg",
+   "id": "ch03_7.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch03_7.s3",
+   "at": "ch03_7:Calypso",
+   "seg": "ch03_7",
+   "text": "Calypso hat angedockt, und an ihrem Servicemodul sitzen vier Kästen, in die im Orbit niemand hineinschauen kann.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@505.0*",
+     "src": "F01",
+     "start": 505.0,
+     "end": 510.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@510.0*",
+     "src": "F01",
+     "start": 510.0,
+     "end": 515.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F01@515.0*",
+     "src": "F01",
+     "start": 515.0,
+     "end": 520.0,
+     "still": null
+    }
+   ]
+  }
+ ],
+ "tokens": 25500,
+ "frames": {
+  "file": 123,
+  "cache": 10
+ }
+}

@@ -1,0 +1,1244 @@
+{
+ "s002_ch00": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_64.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: khung 2–3 có dòng mốc ngày màu đỏ chạm vùng đèn phía dưới Starliner. Cả 4 khung còn logo NASA LIVE và thiếu logo R của kênh. Tư liệu đúng sự kiện.",
+  "fix": "Giữ tư liệu ngày 6/6/2024, chuyển cả cụm chữ hook sang vùng không gian trống bên phải, tránh thân tàu và đèn. Loại logo NASA LIVE bằng cắt khung phù hợp và bổ sung logo R.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s004_ch00": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_64.jpg",
+  "severity": "major",
+  "issue": "Sai người ở cả 4 khung: lời giới thiệu chỉ huy Butch Wilmore chuyển sang điều khiển bằng tay, nhưng hình là Suni Williams tại họp báo sau chuyến bay năm 2025.",
+  "fix": "Thay bằng tư liệu Butch Wilmore trong nhiệm vụ Starliner CFT năm 2024, ưu tiên hình ông tại vị trí điều khiển hoặc tư liệu huấn luyện điều khiển Starliner có chú thích thời điểm phù hợp.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s012_ch01": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_72.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là toàn cảnh bãi phóng CFT, không khớp đoạn giải thích nhiệt tích tụ làm gioăng mềm, phồng và biến dạng.",
+  "fix": "Đổi sang ảnh kiểm tra đúng cụm van hoặc mô hình PNG 3D kỹ thuật cho thấy gioăng trước và sau khi biến dạng.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s001_ch08": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_35.jpg",
+  "severity": "major",
+  "issue": "Đúng người Suni Williams theo bảng tham chiếu, nhưng ảnh chụp trong ISS tháng 11/2024, không phải trong Starliner ngày 6/6/2024. LỖI NẶNG v5.9: chữ bên phải thanh chương còn đè lên bàn tay của Williams.",
+  "fix": "Dùng ảnh Williams trong khoang Starliner thuộc chuyến CFT tháng 6/2024. Chỉnh bố cục để chữ thanh chương nằm ngoài cơ thể nhân vật.",
+  "ts": "2026-12-18T23:56:22"
+ },
+ "s020_ch01": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_67.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung đúng Suni Williams nhưng lấy từ họp báo sau chuyến bay năm 2025, trong khi lời kể việc miễn áp dụng quy tắc bay khi Starliner tiếp cận ISS tháng 6/2024. Thiếu nhãn phân biệt thời điểm.",
+  "fix": "Dùng tư liệu Starliner tiếp cận ISS ngày 6/6/2024 hoặc giữ đoạn hồi tưởng của Williams và thêm mốc thời gian họp báo năm 2025 tại vùng trống.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s021_ch01": {
+  "rounds": 4,
+  "cap": 2,
+  "page": "page_87.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung cho thấy tàu Orion gần Mặt Trăng, không phải Starliner. Lời đang kể về các tin tức quốc tế liên quan đến sự cố Starliner năm 2024.",
+  "fix": "Thay bằng hình các tiêu đề báo chí quốc tế thực tế về sự cố Starliner năm 2024 hoặc tư liệu Starliner trên quỹ đạo Trái Đất.",
+  "ts": "2026-12-19T01:32:29"
+ },
+ "s040_p2": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_37.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là Starliner OFT-2 năm 2022, không phải tư liệu về hợp đồng 4,2 tỉ USD NASA trao Boeing năm 2014; chưa khai hình đứng thay.",
+  "fix": "Dùng thông báo hoặc tài liệu gốc của NASA về hợp đồng Boeing năm 2014 và sửa mốc sự kiện thành 2014.",
+  "ts": "2026-12-18T23:56:22"
+ },
+ "s005_ch02": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_37.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung phòng điều khiển lấy từ buổi thử đốt động cơ năm 2019, không phải cuộc rà soát sau OFT-1 mà lời kể nhắc tới. Nhóm NASA–Boeing công bố 80 khuyến nghị năm 2020.",
+  "fix": "Thay bằng tài liệu công bố 80 khuyến nghị hoặc tư liệu đúng cuộc rà soát NASA–Boeing năm 2020; sửa mốc sự kiện thành 2020.",
+  "ts": "2026-12-18T23:56:22"
+ },
+ "s010_ch03": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_69.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là khoang Orion thuộc Artemis II năm 2023, trong khi lời đang kể việc hoãn phóng Starliner chưa đầy bốn phút trước giờ xuất phát. Sai tàu và thời điểm.",
+  "fix": "Thay bằng tư liệu Starliner trên tên lửa Atlas V ngày 1/6/2024, ưu tiên đoạn đếm ngược bị dừng. Sửa năm sự kiện trong dữ liệu thành 2024.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s001_ch04": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_40.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là tên lửa trên bệ phóng, trong khi lời mô tả việc kỹ thuật viên tháo động cơ máy bay bị lỗi để đưa lên bệ thử. Hình đứng thay đã khai nhưng không đúng loại thiết bị và thao tác.",
+  "fix": "Dùng tư liệu thật về kỹ thuật viên tháo động cơ máy bay hoặc kiểm tra động cơ trên bệ thử, khai stand_in nội bộ, không thêm nhãn trên hình.",
+  "ts": "2026-12-18T23:56:22"
+ },
+ "s003_ch04": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_70.jpg",
+  "severity": "major",
+  "issue": "Khung 1–4 là ảnh hồng ngoại theo dõi khoang hồi quyển, không cho thấy mô-đun dịch vụ tách ra hay cháy rụi như lời kể.",
+  "fix": "Dùng sa bàn PNG 3D đúng cấu hình CFT để phân biệt khoang và mô-đun khi tách; chỉ dùng ảnh hồng ngoại ở đoạn nói về khoang hồi quyển.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s007_ch04_b": {
+  "rounds": 4,
+  "cap": 2,
+  "page": "page_101.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Mốc trái của thanh chương đè lên áo nhân viên ở cả ba khung. Cảnh phòng điều khiển cũng không cho thấy hai loại động cơ đang được so sánh.",
+  "fix": "Dùng đoạn thử năm 2019 thấy rõ động cơ, hoặc minh họa kỹ thuật hai loại động cơ. Bố cục để chữ mốc nằm trên vùng nền trống, không đè chủ thể.",
+  "ts": "2026-12-19T02:29:14"
+ },
+ "s008_ch04_b": {
+  "rounds": 4,
+  "cap": 2,
+  "page": "page_101.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Mốc trái của thanh chương đè lên vỏ Starliner ở hai khung đầu. Các góc này cũng không chỉ rõ cụm nhô ra ngoài mô-đun dịch vụ.",
+  "fix": "Đổi sang góc cận thành mô-đun dịch vụ thấy rõ phần nhô ra; bố cục để hai mốc nằm trên nền trống hai bên.",
+  "ts": "2026-12-19T02:29:14"
+ },
+ "s055": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_42.jpg",
+  "severity": "major",
+  "issue": "Cả 4 khung lấy từ sự kiện Starliner rời ISS ngày 6/9/2024, trong khi lời kể cụ thể việc kỹ thuật viên lắp động cơ lên bệ thử tại White Sands. Sai sự kiện, địa điểm và thời điểm.",
+  "fix": "Dùng tư liệu thử nghiệm động cơ Starliner tại White Sands tháng 7/2024. Nếu thiếu tư liệu, dựng sa bàn kỹ thuật bằng asset PNG đúng thiết bị.",
+  "ts": "2026-12-18T23:56:22"
+ },
+ "s055_p2": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_71.jpg",
+  "severity": "major",
+  "issue": "Cả bốn khung là cảnh phi hành đoàn giao lưu trên ISS. Lời đang mô tả phép thử động cơ với hàng trăm xung kích hoạt liên tiếp, không phải hoạt động của phi hành đoàn.",
+  "fix": "Thay bằng tư liệu thử động cơ tại White Sands năm 2024 hoặc sa bàn kỹ thuật 3D mô phỏng chuỗi xung kích hoạt động cơ Starliner.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s013_ch04": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_71.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là bảng thông tin sản xuất của tư liệu Boeing năm 2019, chứa tiêu đề tiếng Anh, thời lượng, tên, số điện thoại và email liên hệ. Đây là bảng kỹ thuật của phim nguồn lọt vào bản dựng, không minh họa việc tái hiện sự cố động cơ trên mặt đất.",
+  "fix": "Loại bỏ toàn bộ đoạn bảng chữ. Thay bằng cảnh vận hành bệ thử, kiểm tra động cơ hoặc tư liệu kỹ thuật đúng phép thử tái hiện sự cố.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s056": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_72.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung chiếu cảnh đón tổ bay ngày ghép nối, không phải cảnh kỹ sư xác định vấn đề ở van cấp chất oxy hóa.",
+  "fix": "Dùng tư liệu kiểm tra đúng van của Starliner; nếu không có, dùng mô hình PNG 3D kỹ thuật đối chiếu ảnh tham chiếu để chỉ vị trí van.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s056_b": {
+  "rounds": 4,
+  "cap": 2,
+  "page": "page_102.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: chữ mốc của thanh chương đè lên áo người ở các khung. Clip phòng điều khiển năm 2019 cũng không cho thấy gioăng Teflon trong van đang được mô tả.",
+  "fix": "Thay bằng ảnh chi tiết hoặc mô hình kỹ thuật PNG nền trong của van và gioăng; bố cục chi tiết ở nửa trên, chừa dải nền trống cho hai mốc chương.",
+  "ts": "2026-12-19T02:29:14"
+ },
+ "s056_c": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_43.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là họp báo NASA, không phải phòng điều khiển như khai nội bộ, cũng không minh họa được diễn biến then chốt: vòng đệm nóng lên, phồng và biến dạng.",
+  "fix": "Thay bằng tư liệu kiểm tra đúng vòng đệm hoặc mô hình 3D kỹ thuật dựa trên tài liệu Starliner, cho thấy vòng đệm trước và sau biến dạng.",
+  "ts": "2026-12-18T23:56:22"
+ },
+ "s056_d": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_44.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Hai khung đầu có chữ mốc trên thanh chương đè lên mép dưới vỏ Starliner. Tư liệu lắp ráp năm 2019 đã được khai đứng thay hợp lệ.",
+  "fix": "Dùng góc máy rộng như khung cuối hoặc điều chỉnh bố cục để vỏ tàu nằm hoàn toàn phía trên thanh chương.",
+  "ts": "2026-12-18T23:56:22"
+ },
+ "s005_ch05": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_72.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung chỉ thấy nhân sự theo dõi thử nghiệm năm 2019, không thấy cụm vỏ động cơ «doghouse» hay lớp cách nhiệt mà lời mô tả.",
+  "fix": "Chọn góc tư liệu năm 2019 thấy rõ cụm vỏ động cơ; nếu không có góc cho thấy lớp cách nhiệt, dùng mô hình cắt bổ PNG 3D đối chiếu ảnh kỹ thuật.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s057": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_103.jpg",
+  "severity": "major",
+  "issue": "Ảnh thử thoát hiểm Pad Abort năm 2019 cho thấy Starliner khai hỏa động cơ thoát hiểm, không phải thử riêng từng vòi phun điều khiển RCS hay chu trình nhiệt của cụm Doghouse.",
+  "fix": "Thay bằng tư liệu thử động cơ RCS Starliner trên bệ thử hoặc mô hình 3D kỹ thuật thể hiện sự khác biệt giữa thử từng vòi phun và thử toàn bộ cụm Doghouse qua nhiều chu trình nhiệt.",
+  "ts": "2026-12-19T02:29:14"
+ },
+ "s062": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_72.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là thao tác nghiên cứu trong ISS, không phải lần thử đốt động cơ Starliner khoảng bảy tuần sau ghép nối.",
+  "fix": "Đổi sang tư liệu Starliner đang ghép ISS hoặc phòng điều khiển trong đúng buổi thử ngày 27.07.2024.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s016": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_73.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là ảnh theo dõi Starliner tái nhập khí quyển ngày 7/9/2024, trong khi lời mô tả lực đẩy của các động cơ điều hướng được thử nghiệm khi tàu còn tại ISS vào tháng 7/2024. Sai sự kiện. Chữ đo đạc của tư liệu còn chồng lên vùng logo R.",
+  "fix": "Thay bằng tư liệu thử động cơ Starliner tại ISS ngày 27/7/2024, hoặc minh họa kỹ thuật đúng hệ thống động cơ Starliner. Giữ vùng logo R sạch chữ.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s003_ch06": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_45.jpg",
+  "severity": "major",
+  "issue": "Lời nói Wilmore và Williams ở lại ISS, nhưng cả ba khung là cảnh chuẩn bị phóng dưới đất. LỖI NẶNG v5.9: chữ “Entscheidung” còn đè lên người ở tiền cảnh.",
+  "fix": "Đổi sang tư liệu hai phi hành gia trên ISS trong giai đoạn quyết định tháng 8/2024; chọn bố cục để chữ hai đầu thanh chương nằm trên nền trống.",
+  "ts": "2026-12-18T23:56:22"
+ },
+ "s006_ch06": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_47.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Cả ba khung có chữ «Entscheidung» đè lên cụm ghép nối Starliner. Logo NASA LIVE nằm dưới logo R.",
+  "fix": "Dùng góc ghép nối Starliner sạch logo nguồn, bố cục để đầu phải thanh chương nằm trên nền đen. Ghi ngày ghép nối ở vùng trống để phân biệt với ngày Boeing phản hồi quyết định.",
+  "ts": "2026-12-18T23:56:22"
+ },
+ "s007_ch06": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_47.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là cảnh phóng Starliner, không phải bục họp báo ngày 24/8/2024 mà lời mô tả.",
+  "fix": "Thay bằng toàn cảnh bục họp báo NASA ngày 24/8/2024, đủ rộng để thấy thành phần ngồi trên bục.",
+  "ts": "2026-12-18T23:56:22"
+ },
+ "s008_ch06": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_47.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Chữ telemetry góc dưới phải chồng lên thanh chương và lọt xuống dưới thanh. Cả bốn khung là Crew-9 tái nhập năm 2025, không phải Starliner trong phương án hồi quyển có người.",
+  "fix": "Thay bằng tư liệu sạch về cụm động cơ Starliner hoặc sa bàn kỹ thuật PNG đúng tàu để minh họa phương án, không trình bày như chuyến bay đã diễn ra. Giữ hai đầu thanh chương trên nền trống.",
+  "ts": "2026-12-18T23:56:22"
+ },
+ "s019": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_47.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Chữ «Entscheidung» đè lên cụm ghép nối. Cả bốn khung dùng lại góc Starliner trong khi lời chỉ rõ Crew Dragon Endeavour của Crew-8.",
+  "fix": "Thay bằng tư liệu Endeavour của Crew-8 đang ghép với ISS trong giai đoạn đó; chọn bố cục để chữ thanh chương không chạm tàu.",
+  "ts": "2026-12-18T23:56:22"
+ },
+ "s043": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_47.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Mốc bên trái thanh chương đè lên bộ đồ phi hành gia tiền cảnh. Cả ba khung là Crew-9 chuẩn bị phóng, không cho thấy chỗ tạm dưới ghế trong khoang Endeavour của Crew-8.",
+  "fix": "Dùng tư liệu xác thực về bố trí chỗ tạm trong khoang Endeavour; nếu không có, dựng sa bàn kỹ thuật bằng PNG theo bố trí đã kiểm chứng. Chừa vùng trống dưới chủ thể cho thanh chương.",
+  "ts": "2026-12-18T23:56:22"
+ },
+ "s044": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_48.jpg",
+  "severity": "major",
+  "issue": "Lời giải thích sự không tương thích giữa bộ đồ Boeing và các đầu nối oxy, làm mát của SpaceX, nhưng ảnh chỉ cho thấy phi hành đoàn trong phòng mô phỏng, không có bộ đồ áp suất hay đầu nối được nhắc tới.",
+  "fix": "Thay bằng ảnh NASA chụp bộ đồ áp suất Boeing Starliner màu xanh, ưu tiên góc thấy các đầu nối; có thể đối chiếu với bộ đồ SpaceX màu trắng.",
+  "ts": "2026-12-18T23:56:22"
+ },
+ "s020": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_48.jpg",
+  "severity": "major",
+  "issue": "Đúng loại tàu Dragon, nhưng tư liệu phóng Crew-9 ngày 28.09.2024 có sau quyết định ngày 24.08.2024. Hình chưa khai stand_in, dễ khiến người xem hiểu nhầm thời điểm hoặc tưởng đây là chuyến cứu hộ không người lái.",
+  "fix": "Khai stand_in vì lời chỉ đề cập phương án giả định. Giữ thanh chương nhưng không thêm nhãn riêng trên hình đứng thay.",
+  "ts": "2026-12-18T23:56:22"
+ },
+ "s022_ch07": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_74.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG CẤM SVG: Cả bốn khung biểu diễn ISS bằng nét phẳng. Sơ đồ Crew-10 năm 2025 cũng không minh họa đúng cảnh Starliner rời ISS tháng 9/2024.",
+  "fix": "Dùng tư liệu Starliner rời ISS tháng 9/2024. Nếu cần dựng lại, dùng PNG 3D 9router có ảnh tham chiếu, lưu vào asset_library, hoặc ảnh NASA/ESA tách nền; bỏ các mốc tiếp cận Crew-10.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s027_ch07": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_75.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là tên lửa Falcon 9 phóng Crew-9, trong khi lời kể Starliner Calypso tạm thời mất tín hiệu GPS. Sai tàu, sai sự kiện.",
+  "fix": "Thay bằng tư liệu Starliner CFT trong quá trình rời ISS và trở về Trái Đất, hoặc minh họa kỹ thuật hệ thống định vị của Starliner.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s033": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_50.jpg",
+  "severity": "major",
+  "issue": "Ảnh đội mặt đất tại White Sands lấy từ tư liệu thử nghiệm, không thể hiện túi khí giảm chấn hay khoảnh khắc Calypso hạ cánh thành công. Hình không khớp sự kiện kết thúc quan trọng.",
+  "fix": "Dùng đoạn hạ cánh thực tế đêm 6/9/2024 theo giờ New Mexico, ưu tiên cảnh khoang Calypso tiếp đất hoặc nằm trên các túi khí sau khi hạ cánh.",
+  "ts": "2026-12-18T23:56:22"
+ },
+ "s047": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_51.jpg",
+  "severity": "major",
+  "issue": "Ảnh đúng tàu Freedom nhưng chụp khi tàu còn ở bệ phóng; lời kể tàu đã ghép nối ISS và mô tả ghế cùng bộ đồ trong khoang.",
+  "fix": "Dùng tư liệu Freedom ghép nối ISS ngày 29.09.2024; khi lời chuyển vào khoang, cắt sang tư liệu đúng khoang Crew-9.",
+  "ts": "2026-12-18T23:56:22"
+ },
+ "s026": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_76.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là cảnh tổ bay Starliner cạnh ô tô, không minh họa việc tàu hàng Mỹ và Nga tiếp tế ISS.",
+  "fix": "Thay bằng tư liệu Cargo Dragon hoặc Cygnus và Progress đang tiếp cận hoặc ghép nối với ISS, ưu tiên các chuyến năm 2024.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s027": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_76.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Ở khung cuối, mốc bên phải của thanh chương đè lên tay đang thao tác với thiết bị thí nghiệm.",
+  "fix": "Giữ thanh chương ở vị trí chuẩn; chọn góc rộng hơn hoặc chỉnh bố cục để tay và thiết bị nằm hẳn phía trên thanh.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s048": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_52.jpg",
+  "severity": "major",
+  "issue": "Ảnh Columbus năm 2019 thuộc một tổ bay khác, không phải Wilmore và Williams trong nhiệm vụ 2024–2025. Lời khẳng định cụ thể hai người làm việc tại Columbus nhưng hình lại cho thấy một phi hành gia khác. Không khai stand_in.",
+  "fix": "Thay bằng ảnh hoặc video Wilmore và Williams làm việc trong Columbus năm 2024–2025. Có thể chuyển sang tư liệu đúng giai đoạn của trung tâm điều khiển Columbus tại Oberpfaffenhofen khi lời nhắc đến DLR.",
+  "ts": "2026-12-18T23:56:22"
+ },
+ "s030": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_79.jpg",
+  "severity": "major",
+  "issue": "Lời chuyển sang báo cáo ngày 19/02/2026, nhưng cả ba khung vẫn là cảnh huấn luyện Starliner năm 2024, không có báo cáo được nhắc tới.",
+  "fix": "Thay bằng trang bìa hoặc nội dung báo cáo chính thức của NASA ngày 19/02/2026, có chuyển động camera nhẹ.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s001_ch10": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_55.jpg",
+  "severity": "major",
+  "issue": "Cả bốn khung là phòng điều khiển lúc Starliner tách trạm năm 2024, không phải sự kiện NASA giảm số chuyến đã cam kết từ sáu xuống bốn vào năm 2025.",
+  "fix": "Dùng thông báo sửa hợp đồng NASA–Boeing năm 2025 và chỉnh năm sự kiện trong hồ sơ cảnh.",
+  "ts": "2026-12-18T23:56:22"
+ },
+ "s003_ch10": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_80.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là thử nghiệm tiếp cận ISS của OFT-2 năm 2022, trong khi lời nói về kế hoạch chuyến Starliner kế tiếp chỉ chở hàng. Bảng tiếng Anh «DEMO 6» càng làm hai sự kiện dễ bị lẫn.",
+  "fix": "Thay bằng thông báo gốc về kế hoạch chở hàng không người, lia nhẹ qua dòng xác nhận; bỏ bảng «DEMO 6» và sửa năm sự kiện trong metadata theo thông báo.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s060": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_81.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là hoạt động của phi hành đoàn Crew-9 trong ISS, không phải tàu Starliner-1 mà lời đang giới thiệu.",
+  "fix": "Thay bằng tư liệu Starliner trong nhà xưởng hoặc trên bệ phóng, kết hợp mốc dự kiến năm 2027.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s006_ch10": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_56.jpg",
+  "severity": "major",
+  "issue": "Cả 4 khung là tàu Crew Dragon của SpaceX trên tên lửa Falcon 9 trong chuyến Crew-9 năm 2024, trong khi lời nói về khả năng Starliner chở người trở lại năm 2028. Sai tàu.",
+  "fix": "Thay bằng tư liệu Starliner CFT hoặc Starliner trên tên lửa Atlas V; khai stand_in nếu dùng chuyến bay cũ để minh họa kế hoạch tương lai.",
+  "ts": "2026-12-18T23:56:22"
+ },
+ "s010_ch10": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_56.jpg",
+  "severity": "major",
+  "issue": "Lời khẳng định mô-đun hoạt động đúng kế hoạch trong chuyến Artemis I năm 2022, nhưng cả 3 khung là thử nghiệm cánh pin Artemis II năm 2023 trên mặt đất. Sai sứ mệnh và giai đoạn hoạt động; đồng thời hình gần như lặp cảnh trước.",
+  "fix": "Thay bằng tư liệu Artemis I năm 2022, ưu tiên hình Orion và mô-đun dịch vụ châu Âu đang hoạt động trong không gian.",
+  "ts": "2026-12-18T23:56:22"
+ },
+ "s038": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_56.jpg",
+  "severity": "major",
+  "issue": "Cả 3 khung là cảnh phóng Starliner CFT từ mặt đất, trong khi lời kết nhắc đến biên bản của những phút tiếp cận ISS được ghi trong báo cáo NASA. Sai giai đoạn sự kiện.",
+  "fix": "Thay bằng cảnh Starliner CFT tiếp cận ISS ngày 6/6/2024 hoặc trang báo cáo NASA thực sự ghi lại diễn biến tiếp cận trạm, có chuyển động camera nhẹ.",
+  "ts": "2026-12-18T23:56:22"
+ },
+ "s017_ch10": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_82.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung nhìn từ trong ISS ra cửa hầm, không cho thấy Starliner ở pha tiếp cận cách trạm khoảng 200 m; không nhận ra Wilmore đang điều khiển tàu.",
+  "fix": "Dùng góc quay Starliner tiếp cận ISS trong chuyến CFT 2024; giữ cảnh cửa hầm cho đoạn sau khi ghép nối.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s102": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_58.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là Nick Hague và Alexander Gorbunov chuẩn bị phóng Crew-9, không phải Butch Wilmore và Suni Williams đang được nhắc trong lời kể. Sai nhân vật và sứ mệnh.",
+  "fix": "Thay bằng cảnh Wilmore và Williams chuẩn bị phóng Starliner CFT tháng 6/2024 hoặc tư liệu đúng hai người khi trở về bằng Crew Dragon tháng 3/2025, tùy phần lời.",
+  "ts": "2026-12-18T23:58:45"
+ },
+ "s103": {
+  "rounds": 4,
+  "cap": 2,
+  "page": "page_86.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là cảnh chuẩn bị dưới đất, trong khi tiếng gốc của Butch Wilmore nói Starliner đã ghép nối với ISS.",
+  "fix": "Dùng hình Wilmore sau khi ghép nối hoặc cảnh Starliner đã ghép nối với ISS ngày 6.6.2024.",
+  "ts": "2026-12-19T01:32:29"
+ },
+ "s017_ch01_x1": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_66.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Cả ba khung đều có chữ telemetry ở mép dưới chồng lên và lọt dưới thanh chương. Cảnh Dragon dưới dù khớp lời.",
+  "fix": "Dùng góc quay sạch của Crew-9 khi hạ xuống dưới dù, hoặc cắt phần telemetry ở mép mà vẫn giữ được khoang và dù. Giữ nguyên vị trí thanh chương.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s136": {
+  "rounds": 4,
+  "cap": 2,
+  "page": "page_86.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung quay Suni Williams đi trên sân bay, không khớp lời kể về những phút Starliner ở ngay trước ISS.",
+  "fix": "Thay bằng tư liệu Starliner tiếp cận ISS ngày 6.6.2024, ưu tiên góc nhìn từ trạm.",
+  "ts": "2026-12-19T01:32:29"
+ },
+ "s130_b": {
+  "rounds": 4,
+  "cap": 2,
+  "page": "page_87.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là cuộc trao đổi của tổ bay và nhân viên trong tư liệu năm 2024, trong khi lời nói về báo cáo chính thức xuất hiện gần hai năm sau sự cố. Hình dễ khiến người xem nhầm đây là cuộc họp công bố báo cáo.",
+  "fix": "Dùng trang bìa báo cáo chính thức, tài liệu điều tra hoặc tư liệu công bố báo cáo đúng thời điểm.",
+  "ts": "2026-12-19T01:32:29"
+ },
+ "s106": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_59.jpg",
+  "severity": "major",
+  "issue": "Cả bốn khung là vụ phóng Crew-9 năm 2024, trong khi lời kể NASA trao hai hợp đồng vận chuyển phi hành gia năm 2014. Mục năm sự kiện cũng đang ghi 2024.",
+  "fix": "Đổi sang thông cáo hoặc họp báo NASA về đợt trao hợp đồng năm 2014; sửa năm sự kiện thành 2014.",
+  "ts": "2026-12-18T23:58:45"
+ },
+ "s107": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_59.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung cho thấy thí nghiệm trên ISS trong tư liệu Crew-9, không liên quan trực tiếp đến hợp đồng 2,6 tỷ USD NASA trao cho SpaceX năm 2014. Mục năm sự kiện đang ghi 2025.",
+  "fix": "Dùng đoạn có khoản 2,6 tỷ USD trong thông cáo trao hợp đồng năm 2014; sửa năm sự kiện thành 2014.",
+  "ts": "2026-12-18T23:58:45"
+ },
+ "s131_b": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_71.jpg",
+  "severity": "major",
+  "issue": "Lời xác định nguyên nhân còn nằm đâu đó bên trong cụm vỏ động cơ Doghouse, nhưng cả ba khung chỉ cho thấy nhân viên trong phòng điều khiển năm 2019. Sai đối tượng kỹ thuật trọng tâm.",
+  "fix": "Dùng ảnh cận cụm Doghouse của mô-đun dịch vụ Starliner hoặc sa bàn 3D kỹ thuật đúng cấu tạo, làm rõ vị trí các động cơ bên trong cụm vỏ.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s132_b": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_73.jpg",
+  "severity": "major",
+  "issue": "Hình Nick Hague thuộc nhiệm vụ Crew-9 năm 2025 không minh họa đúng đánh giá của Boeing về khả năng đưa Butch và Suni trở về bằng Calypso. LỖI NẶNG v5.9: Khung 2–3 có bảng tên tiếng Anh của NASA đè lên phần thân dưới nhân vật.",
+  "fix": "Thay bằng tư liệu Starliner Calypso tại ISS hoặc tư liệu cuộc họp của Boeing về khả năng đưa tổ bay trở về trong năm 2024. Chọn đoạn không có bảng tên nguồn.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s110": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_60.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Chữ “Entscheidung” đè lên vai áo Nelson. Ảnh đúng người nhưng là chân dung năm 2021, không phải lúc công bố quyết định năm 2024; nụ cười cũng lệch sắc thái khi lời nhắc Challenger và Columbia.",
+  "fix": "Dùng đoạn NASA ghi Bill Nelson công bố quyết định ngày 24.08.2024; chọn khung có nền trống ở hai đầu thanh chương và sửa năm sự kiện trong bảng dựng thành 2024.",
+  "ts": "2026-12-18T23:58:45"
+ },
+ "s137": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_73.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là Crew-9 chuẩn bị phóng cuối tháng 9/2024, không phải sự kiện NASA công bố quyết định ngày 24/8/2024. Câu tiếng gốc trích quyết định của Bill Nelson nhưng chưa thấy người phát biểu.",
+  "fix": "Mở đoạn tiếng gốc bằng tư liệu Bill Nelson tại cuộc họp báo NASA ngày 24/8/2024. Sau đó có thể chuyển sang Starliner tại ISS hoặc hình Butch và Suni đúng giai đoạn.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s133_b": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_60.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Chữ “Entscheidung” ở góc dưới phải đè lên bộ đồ xanh của phi hành gia trong cảnh đón tổ bay trên ISS.",
+  "fix": "Chọn góc khác của cùng cảnh đón tổ bay hoặc chỉnh khuôn để phi hành gia nằm cao hơn, chừa nền trống dưới phải cho chữ của thanh chương.",
+  "ts": "2026-12-18T23:58:45"
+ },
+ "s133_c_x1": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_74.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Cả ba khung đều có bảng tên gốc đè lên ngực Butch Wilmore.",
+  "fix": "Dùng bản phỏng vấn sạch chữ. Nếu cần giữ tên, đặt thẻ ở vùng trống bên phải, không chạm người hay thanh chương.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s112": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_60.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Chữ “Entscheidung” đè lên bộ đồ xanh của người đứng sát mép phải trong cả ba khung.",
+  "fix": "Đổi sang góc trước phóng không có người đứng ở tiền cảnh phải, để chữ của thanh chương nằm trên phần sàn trống.",
+  "ts": "2026-12-18T23:58:45"
+ },
+ "s134_b": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_61.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung ghi cảnh chuẩn bị của tổ bay Crew-9 tháng 9/2024, không phải ngày NASA công bố quyết định 24/8/2024.",
+  "fix": "Dùng tư liệu buổi công bố quyết định hoặc chuyển cảnh này sang đoạn kể về Crew-9, ghi đúng thời điểm quay ở lần xuất hiện đầu tiên.",
+  "ts": "2026-12-18T23:58:45"
+ },
+ "s134_b_x1": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_61.jpg",
+  "severity": "major",
+  "issue": "Hai phi hành gia mặc bộ đồ SpaceX đi qua hành lang dẫn tới khoang tàu trong đợt phóng Crew-9 tháng 9/2024. Cảnh chưa được phân biệt với sự kiện ngày 24/8.",
+  "fix": "Chuyển cảnh sang phần kể về chuyến bay Crew-9 hoặc thay bằng tư liệu đúng sự kiện ngày 24/8/2024.",
+  "ts": "2026-12-18T23:58:45"
+ },
+ "s115": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_61.jpg",
+  "severity": "major",
+  "issue": "Khung 2–3 cho thấy Suni Williams trên mặt đất trong giai đoạn chuẩn bị Starliner CFT. Ngày 24/8/2024, bà đang ở ISS, nên hình dễ gây hiểu sai diễn biến.",
+  "fix": "Thay bằng tư liệu Williams trên ISS trong tháng 8/2024. Nếu muốn hồi tưởng giai đoạn chuẩn bị chuyến bay, phải xác lập rõ mốc thời gian thực tế.",
+  "ts": "2026-12-18T23:58:45"
+ },
+ "s118": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_74.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung cho thấy Starliner trên tên lửa ở bệ phóng, trái với tiếng gốc báo tàu đã lên đường về.",
+  "fix": "Giữ tiếng gốc NASA và thay hình bằng cảnh Starliner đã tách ISS hoặc đang bay rời trạm tháng 9/2024.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s139_x2": {
+  "rounds": 4,
+  "cap": 2,
+  "page": "page_103.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung đều là cảnh lắp ráp Starliner năm 2019, không thể hiện gioăng biến dạng làm thu hẹp đường dẫn nhiên liệu như lời kể.",
+  "fix": "Dùng mô hình 3D kỹ thuật dạng mặt cắt của van và gioăng, thể hiện phần gioăng trương nở lấn vào tiết diện đường dẫn nhiên liệu. Dùng asset PNG nền trong, đúng cấu tạo thực tế.",
+  "ts": "2026-12-19T02:29:14"
+ },
+ "s140": {
+  "rounds": 4,
+  "cap": 2,
+  "page": "page_111.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung chiếu Suni Williams tại họp báo năm 2025, trong khi lời chuyển tới báo cáo chính thức được công bố gần hai năm sau sự cố Starliner, tức năm 2026. Sai mốc thời gian của sự kiện đang kể.",
+  "fix": "Thay bằng tư liệu công bố báo cáo điều tra Starliner tháng 2/2026 và đồng bộ năm sự kiện trong metadata.",
+  "ts": "2026-12-19T02:29:14"
+ },
+ "s125_x1": {
+  "rounds": 4,
+  "cap": 2,
+  "page": "page_111.jpg",
+  "severity": "major",
+  "issue": "Lời nhắc trực tiếp đến báo cáo chính thức năm 2026 nhưng cả ba khung vẫn chiếu Williams tại họp báo năm 2025. Điểm cắt từ s140 cũng gần như trùng bố cục.",
+  "fix": "Chiếu trang bìa hoặc đoạn nội dung liên quan trong báo cáo điều tra Starliner năm 2026, có chuyển động camera nhẹ để làm nổi bật tài liệu.",
+  "ts": "2026-12-19T02:29:14"
+ },
+ "s126": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_80.jpg",
+  "severity": "major",
+  "issue": "Không nhận ra người cầm mic trong bốn khung là Isaacman. Cảnh từ họp báo Crew-9 dễ khiến người xem gán phát biểu về hai nhà cung cấp cho nhầm người.",
+  "fix": "Dùng đoạn phát biểu đã xác minh của Isaacman về hai nhà cung cấp; đối chiếu bản ghi và ngày trước khi dựng.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s127": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_82.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là cảnh phóng SpaceX Crew-9, trong khi lời kể Wilmore giữ Starliner bằng tay khi chờ được phép ghép nối.",
+  "fix": "Thay bằng tư liệu Starliner CFT 2024 ở pha tiếp cận ISS, ưu tiên đoạn tàu giữ vị trí trước khi được phép ghép nối.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s017_ch01": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_97.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: cả ba khung đều có chữ mốc bên phải thanh chương đè lên quần của phi hành gia. Nội dung nghiên cứu trên ISS phù hợp với lời kể về thời gian lưu trú kéo dài.",
+  "fix": "Chọn đoạn tư liệu có bố cục thoáng hơn hoặc điều chỉnh khung hình để phi hành gia không nằm dưới chữ mốc bên phải, giữ thanh chương đúng vị trí chuẩn.",
+  "ts": "2026-12-19T02:29:14"
+ },
+ "s035": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_81.jpg",
+  "severity": "major",
+  "issue": "Cả bốn khung cho thấy khoang phi hành đoàn Orion hình nón, trong khi lời nói về quá trình Airbus lắp ráp mô-đun dịch vụ châu Âu (ESM) tại Bremen và 24 động cơ điều khiển tư thế do ArianeGroup cung cấp. Sai mô-đun.",
+  "fix": "Thay bằng tư liệu mô-đun ESM tại nhà máy Airbus Bremen, ưu tiên góc thấy các cụm động cơ điều khiển tư thế hoặc tư liệu sản xuất động cơ tại Lampoldshausen.",
+  "ts": "2026-12-19T01:18:35"
+ },
+ "s006_ch00": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_85.jpg",
+  "severity": "major",
+  "issue": "Cả 4 khung là thao tác thí nghiệm khoa học trên ISS, không liên quan đến sự cố 5 trong 28 động cơ điều khiển của Starliner. Hình không khớp tình huống nguy cấp mà lời đang kể.",
+  "fix": "Thay bằng tư liệu Starliner tiếp cận ISS ngày 6/6/2024, phòng điều khiển xử lý sự cố hoặc hình cận cụm động cơ RCS của Starliner.",
+  "ts": "2026-12-19T01:32:29"
+ },
+ "s011_ch01_r2": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_85.jpg",
+  "severity": "major",
+  "issue": "Cả 3 khung là tên lửa Atlas V đang phóng ngày 5/6/2024, không phải các xung thử động cơ RCS của Starliner khi tiếp cận ISS ngày 6/6/2024. Sai thiết bị, thời điểm và giai đoạn bay.",
+  "fix": "Thay bằng tư liệu Starliner trên quỹ đạo trong quá trình tiếp cận ISS ngày 6/6/2024 hoặc mô hình 3D kỹ thuật đúng cụm động cơ RCS.",
+  "ts": "2026-12-19T01:32:29"
+ },
+ "s143": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_85.jpg",
+  "severity": "major",
+  "issue": "Cả 3 khung cho thấy phi hành đoàn vui mừng chào đón nhau bên trong ISS sau khi ghép nối thành công. Lời đang kể thời điểm chỉ 4 trong 5 động cơ khởi động lại, khi sự cố vẫn chưa được giải quyết hoàn toàn.",
+  "fix": "Dùng tư liệu Starliner còn bên ngoài ISS hoặc phòng điều khiển theo dõi kết quả thử động cơ. Chuyển cảnh chào đón sang đoạn kể sau khi ghép nối thành công.",
+  "ts": "2026-12-19T01:32:29"
+ },
+ "s019_ch01_r2": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_87.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là cảnh phóng tên lửa từ mặt đất, trong khi lời mô tả Starliner chỉ cách nguy cơ mất khả năng điều khiển thêm một lỗi kỹ thuật. Sai giai đoạn xảy ra sự cố.",
+  "fix": "Thay bằng tư liệu Starliner tiếp cận ISS ngày 6.6.2024 hoặc minh họa kỹ thuật hệ thống động cơ điều khiển của Starliner bằng mô hình 3D PNG đúng cấu tạo.",
+  "ts": "2026-12-19T01:32:29"
+ },
+ "s023_ch01": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_88.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là thao tác nghiên cứu bên trong ISS, không phải Starliner gặp trục trặc động cơ khi còn cách trạm 200 m.",
+  "fix": "Đổi sang tư liệu Starliner tiếp cận ISS ngày 6/6/2024 hoặc màn hình điều khiển ghi lại trục trặc động cơ trong chính lần tiếp cận đó.",
+  "ts": "2026-12-19T01:32:29"
+ },
+ "s001_ch03": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_89.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung chỉ chiếu màn hình kỹ thuật ghép nối, trong khi lời giới thiệu Butch Wilmore, 61 tuổi, và Suni Williams, 58 tuổi. Không thấy hai nhân vật được nhắc tên.",
+  "fix": "Thay bằng tư liệu tổ bay CFT năm 2024 có cả Butch Wilmore (P01) và Suni Williams (P02), hoặc lần lượt chiếu đúng từng người.",
+  "ts": "2026-12-19T01:32:29"
+ },
+ "s022_ch03": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_89.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là Starliner OFT-2 chuẩn bị phóng năm 2022, không phải Calypso của nhiệm vụ CFT đã ghép nối ISS năm 2024. Sai tàu, thời điểm và trạng thái so với lời; chưa khai stand_in.",
+  "fix": "Thay bằng tư liệu Calypso ghép nối ISS ngày 6.6.2024, ưu tiên góc nhìn thấy mô-đun dịch vụ. Sửa năm sự kiện trong metadata thành 2024.",
+  "ts": "2026-12-19T01:32:29"
+ },
+ "s014": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_89.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là cận cảnh vỏ Starliner OFT-2 năm 2022, nối tiếp lời mô tả bốn cụm thiết bị trên mô-đun dịch vụ của Calypso. Khác tàu, chưa khai stand_in và không thấy bốn cụm thiết bị đang được giải thích.",
+  "fix": "Dùng tư liệu đúng mô-đun dịch vụ Calypso hoặc mô hình kỹ thuật NASA/Boeing thể hiện chính xác bốn cụm thiết bị chứa động cơ điều khiển. Sửa năm sự kiện thành 2024.",
+  "ts": "2026-12-19T01:32:29"
+ },
+ "s062_r2": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_89.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung lấy từ buổi điều khiển Starliner rời ISS ngày 6.9.2024, trong khi lời đang kể kết quả thử động cơ khi tàu còn ghép nối với trạm trong giai đoạn tháng 7–8.2024. Khác sự kiện và chưa khai stand_in.",
+  "fix": "Thay bằng tư liệu phòng điều khiển hoặc hình Starliner tại ISS trong đợt thử động cơ ngày 27.7.2024.",
+  "ts": "2026-12-19T01:32:29"
+ },
+ "s151": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_90.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là cảnh huấn luyện, không phải cảnh túi khí giảm chấn khi Calypso hạ cánh ở White Sands.",
+  "fix": "Thay bằng tư liệu NASA ghi đúng cú chạm đất của Calypso tại White Sands; ưu tiên góc thấy rõ túi khí.",
+  "ts": "2026-12-19T01:32:29"
+ },
+ "s152": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_90.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là xe mui trần trong tư liệu rollout Starliner, không phải Freedom ghép nối với ISS.",
+  "fix": "Dùng cảnh Dragon Freedom của Crew-9 tiếp cận và ghép nối với ISS ngày 29/09/2024.",
+  "ts": "2026-12-19T01:32:29"
+ },
+ "s047_r2": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_90.jpg",
+  "severity": "major",
+  "issue": "Cả bốn khung cho thấy ghế có người trong chuyến trở về tháng 3/2025, trái với lời kể về hai ghế trống khi Freedom đến ISS tháng 9/2024. LỖI NẶNG v5.9: bảng «DROGUES DEPLOY» đè lên phần chân phi hành gia.",
+  "fix": "Thay bằng cảnh trong khoang Freedom lúc Crew-9 đến ISS, thấy hai ghế trống và dùng cận cảnh riêng cho hai bộ đồ SpaceX nếu cần. Chọn bản sạch không có bảng báo bung dù; nếu cần chú thích, đặt ở vùng trống ngoài ghế và người.",
+  "ts": "2026-12-19T01:32:29"
+ },
+ "s015_ch08_r2": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_90.jpg",
+  "severity": "major",
+  "issue": "Cả bốn khung là họp báo Starliner năm 2024, không phải chuyến Freedom rời ISS ngày 18/03/2025. LỖI NẶNG v5.9: thẻ tên Norm Knight đè lên thân người.",
+  "fix": "Thay bằng tư liệu NASA về Freedom tách khỏi ISS ngày 18/03/2025, bỏ thẻ họp báo và sửa năm sự kiện thành 2025. Nếu cần thẻ ngày, đặt ở vùng không gian trống bên cạnh tàu, trên thanh chương.",
+  "ts": "2026-12-19T01:32:29"
+ },
+ "s016_ch08": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_91.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Cả 4 khung có chữ telemetry của nguồn chồng lên thanh thời gian và lọt xuống sát đáy. Logo NASA gây xung đột với vị trí logo R. Tư liệu Crew-9 đúng sự kiện.",
+  "fix": "Dùng bản ghi sạch không có telemetry hoặc cắt bỏ các vùng chứa thông số và logo NASA. Giữ đủ khoang tàu, dù và logo R.",
+  "ts": "2026-12-19T01:32:29"
+ },
+ "s030_z1": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_91.jpg",
+  "severity": "major",
+  "issue": "Cả 3 khung chiếu Wilmore, Williams và nhân viên trong buổi huấn luyện năm 2024, trong khi lời nói về Jared Isaacman và việc phân loại chuyến bay là Type-A Mishap. Không thấy Isaacman hoặc sự kiện phân loại.",
+  "fix": "Thay bằng tư liệu đúng Jared Isaacman, phát biểu của ông hoặc tài liệu NASA chính thức về quyết định phân loại Type-A Mishap.",
+  "ts": "2026-12-19T01:32:29"
+ },
+ "s015_ch09_z1": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_111.jpg",
+  "severity": "major",
+  "issue": "Tiếp tục chiếu người đàn ông trong khu vực khán giả của cảnh trước, trong khi lời nói về trách nhiệm của NASA và Boeing được Wilmore và Isaacman đề cập. Sai trọng tâm nhân vật và lặp tư liệu liền kề.",
+  "fix": "Thay bằng tư liệu đúng về Isaacman, báo cáo điều tra NASA năm 2026 hoặc hình Boeing Starliner của chính sứ mệnh đang được phân tích.",
+  "ts": "2026-12-19T02:29:14"
+ },
+ "s060_r2": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_112.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung lấy từ OFT-2 năm 2022, trong khi cụm «dieser Flug» chỉ chuyến Starliner-1 không người lái dự kiến.",
+  "fix": "Thay bằng tài liệu kế hoạch Starliner-1. Nếu giữ cảnh OFT-2, khai stand_in, không gắn nhãn và chỉnh lời để tách rõ cảnh bay thử cũ khỏi nhiệm vụ dự kiến.",
+  "ts": "2026-12-19T02:29:14"
+ },
+ "s011_ch01_r2_s2": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_93.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung cho thấy cảnh qua cửa khoang sau khi ghép nối, trong khi lời kể việc kích hoạt lại động cơ đẩy trước khi ghép nối.",
+  "fix": "Dùng hình Starliner còn đang tiếp cận ISS hoặc tư liệu phòng điều khiển đúng lúc xử lý sự cố động cơ đẩy.",
+  "ts": "2026-12-19T01:33:07"
+ },
+ "s103_s1": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_93.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Chữ ở hai đầu thanh chương đè lên bề mặt hành tinh. Cảnh mô phỏng quỹ đạo Sao Hỏa cũng sai bối cảnh Starliner tiếp cận ISS.",
+  "fix": "Thay bằng tư liệu Starliner tiếp cận ISS trên quỹ đạo Trái Đất, chọn khung có vùng trống ở đáy cho thanh chương.",
+  "ts": "2026-12-19T01:33:07"
+ },
+ "s103_s2": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_93.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là hình mô phỏng Sao Hỏa, không phải bối cảnh Starliner tiếp cận ISS; đặt dưới thanh chương hiện tại dễ khiến người xem hiểu sai địa điểm.",
+  "fix": "Thay bằng góc khác của Starliner và ISS trên quỹ đạo Trái Đất, tránh lặp cú máy ngay trước điểm cắt.",
+  "ts": "2026-12-19T01:33:07"
+ },
+ "s108": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_100.jpg",
+  "severity": "major",
+  "issue": "Lời nhắc Gordon Cooper và chuyến bay 61 năm trước, tức năm 1963, nhưng hình là tên lửa Atlas V hiện đại năm 2024. Sai thời đại và sai đối tượng lịch sử đang được nhắc tới.",
+  "fix": "Dùng ảnh Gordon Cooper hoặc tư liệu chuyến bay Mercury-Atlas 9 (Faith 7) năm 1963.",
+  "ts": "2026-12-19T02:29:14"
+ },
+ "s121": {
+  "rounds": 4,
+  "cap": 2,
+  "page": "page_139.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: chữ mốc bên trái của thanh chương đè lên phần áo phi hành gia Stephanie Wilson. Đúng người và sắc thái, nhưng ảnh chân dung chụp năm 2019, trước sự kiện Crew-9 năm 2024.",
+  "fix": "Ưu tiên ảnh Stephanie Wilson thuộc giai đoạn chuẩn bị Crew-9 năm 2024. Bố cục lại ảnh để phần thân người không nằm dưới chữ thanh chương, giữ nguyên vị trí chuẩn của ChapterBar59.",
+  "ts": "2026-12-19T05:13:28"
+ },
+ "s158": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_115.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Chữ mốc bên phải đè lên trang phục người phụ nữ. Ngoài ra, hình mọi người tươi cười trong phòng điều khiển chưa diễn đạt tốt việc một động cơ vẫn ngừng hoạt động.",
+  "fix": "Thay bằng tư liệu kỹ thuật về hệ thống động cơ Starliner hoặc cảnh kỹ sư theo dõi thông số. Giữ vùng đặt thanh chương không đè lên chủ thể.",
+  "ts": "2026-12-19T02:40:20"
+ },
+ "s164": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_116.jpg",
+  "severity": "major",
+  "issue": "Lời nói về báo cáo chính thức công bố gần hai năm sau sự cố, nhưng hình là họp báo sau khi phóng Starliner năm 2024. Sai sự kiện và thời điểm.",
+  "fix": "Thay bằng trang bìa, nội dung hoặc hình công bố báo cáo điều tra chính thức năm 2026.",
+  "ts": "2026-12-19T02:40:20"
+ },
+ "s159": {
+  "rounds": 4,
+  "cap": 2,
+  "page": "page_162.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Trong ảnh tĩnh, chữ «Freedom dockt an» của thanh chương đè lên mép vỏ Starliner.",
+  "fix": "Thu nhỏ và nâng ảnh Starliner trong bố cục để chữ của thanh chương nằm trên vùng trống, không chạm vỏ tàu.",
+  "ts": "2026-12-19T20:19:48"
+ },
+ "s177": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_118.jpg",
+  "severity": "major",
+  "issue": "Ảnh lắp thiết bị thử năm 2017 không cho thấy mô-đun dịch vụ CFT tách khỏi khoang và cháy khi tái nhập năm 2024.",
+  "fix": "Dùng tư liệu đúng pha tách mô-đun dịch vụ CFT; nếu không có, dựng sa bàn kỹ thuật phân biệt rõ mô-đun dịch vụ và khoang hồi quy.",
+  "ts": "2026-12-19T02:40:20"
+ },
+ "s178": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_131.jpg",
+  "severity": "major",
+  "issue": "Ảnh năm 2022 cho thấy kỹ thuật viên lắp mô-đun thử hệ đẩy ESA PQM, không phải thiết bị Starliner. Lời Đức nói «ein baugleiches», tức một thiết bị cùng thiết kế. Hình đứng thay khác hệ thống không đáp ứng khẳng định cụ thể này.",
+  "fix": "Thay bằng tư liệu kỹ thuật viên lắp động cơ hoặc cụm thử nghiệm Starliner tại White Sands trong đợt thử năm 2024.",
+  "ts": "2026-12-19T05:13:28"
+ },
+ "s179": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_118.jpg",
+  "severity": "major",
+  "issue": "Khung năm 2022 cho thấy mô-đun đang được cẩu, không phải động cơ đang chạy chuỗi xung mô phỏng lần tiếp cận ISS của CFT.",
+  "fix": "Dùng clip thử động cơ ở White Sands tháng 7/2024 hoặc bản ghi chuỗi xung đã xác minh của chính đợt thử.",
+  "ts": "2026-12-19T02:40:20"
+ },
+ "s180": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_118.jpg",
+  "severity": "major",
+  "issue": "Ảnh lắp mô-đun năm 2017 bị dùng như hình của đợt thử tái hiện lỗi CFT năm 2024; khung không cho thấy phép thử hay kết quả.",
+  "fix": "Thay bằng tư liệu hoặc tài liệu kết quả đã xác minh của đợt thử White Sands tháng 7/2024.",
+  "ts": "2026-12-19T02:40:20"
+ },
+ "s235": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_118.jpg",
+  "severity": "major",
+  "issue": "Khung cho thấy tháp lắp ráp, không phải cụm vỏ chứa động cơ đẩy trên mô-đun dịch vụ mà lời gọi là «Hundehütte».",
+  "fix": "Cắt sang cận ảnh đúng cụm vỏ chứa động cơ đẩy của Starliner CFT hoặc mô hình kỹ thuật đã đối chiếu với ảnh gốc.",
+  "ts": "2026-12-19T02:40:20"
+ },
+ "s169": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_119.jpg",
+  "severity": "major",
+  "issue": "Lời nêu đích danh Wilmore và Williams ở lại ISS. Khung nhận ra Williams, nhưng không nhận ra Wilmore; nguồn ảnh lại nêu Mike Barratt, dễ khiến người xem nhận nhầm.",
+  "fix": "Dùng ảnh NASA có cả Wilmore và Williams trên ISS, với hai gương mặt đủ rõ để nhận diện.",
+  "ts": "2026-12-19T02:40:20"
+ },
+ "s174": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_119.jpg",
+  "severity": "major",
+  "issue": "Khung lắp ráp tên lửa không cho thấy gioăng van mà lời đang mô tả bị mềm, phồng và biến dạng do nhiệt.",
+  "fix": "Thay bằng ảnh kiểm tra đúng gioăng, hoặc mô hình cắt lớp 3D PNG của van với gioăng ở hai trạng thái.",
+  "ts": "2026-12-19T02:40:20"
+ },
+ "s176": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_119.jpg",
+  "severity": "major",
+  "issue": "Ảnh nâng khoang Starliner trước phóng không cho thấy van cấp chất oxy hóa mà lời xác định là vị trí phát hiện vấn đề.",
+  "fix": "Dùng ảnh kỹ thuật đúng cụm van hoặc mô hình cắt lớp 3D PNG đối chiếu với tài liệu kỹ thuật.",
+  "ts": "2026-12-19T02:40:20"
+ },
+ "s185": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_119.jpg",
+  "severity": "major",
+  "issue": "Ảnh họp báo trước phóng không khớp sự kiện lời kể: thử đốt động cơ khoảng bảy tuần sau khi Starliner ghép với ISS.",
+  "fix": "Thay bằng tư liệu lần thử ngày 27/7/2024 hoặc ảnh Starliner đang ghép với ISS chụp đúng đợt thử.",
+  "ts": "2026-12-19T02:40:20"
+ },
+ "s225": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_120.jpg",
+  "severity": "major",
+  "issue": "Khung là Nick Hague và Alexander Gorbunov chuẩn bị phóng Crew-9 tháng 9/2024, không phải Butch Wilmore và Suni Williams. Hình dễ gây nhận nhầm người khi phát nguyên văn tuyên bố ngày 24/8 của Bill Nelson.",
+  "fix": "Dùng tư liệu Bill Nelson phát biểu tại họp báo ngày 24/8/2024, sau đó chuyển sang ảnh Butch và Suni trên ISS.",
+  "ts": "2026-12-19T02:40:20"
+ },
+ "s190": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_120.jpg",
+  "severity": "major",
+  "issue": "Lời nói về việc không có đại diện Boeing trên bục họp báo ngày 24/8/2024, nhưng khung là cảnh theo dõi vụ phóng Crew-8 tháng 3/2024. Sai sự kiện, không minh chứng nội dung lời kể.",
+  "fix": "Thay bằng toàn cảnh bục họp báo NASA ngày 24/8/2024, cho thấy thành phần thực tế tham dự.",
+  "ts": "2026-12-19T02:40:20"
+ },
+ "s192": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_120.jpg",
+  "severity": "major",
+  "issue": "Lời mô tả chỗ ngồi khẩn cấp tạm thời trên sàn khoang Dragon Endeavour của Crew-8, nhưng khung là ngoại cảnh Dragon Freedom của Crew-9. Sai tàu và không thể hiện bố trí chỗ ngồi.",
+  "fix": "Dùng ảnh nội thất Endeavour hoặc dựng sa bàn kỹ thuật bằng PNG 3D đúng cấu hình khoang Crew-8, thể hiện vị trí tạm thời bên dưới ghế chính.",
+  "ts": "2026-12-19T02:40:20"
+ },
+ "s157": {
+  "rounds": 4,
+  "cap": 2,
+  "page": "page_160.jpg",
+  "severity": "major",
+  "issue": "Ảnh Suni Williams trong khoang Starliner chụp từ giai đoạn tàu đã đến ISS, không đúng thời điểm ngủ đêm đầu tiên trước khi ghép trạm. Ảnh cũng không thể hiện trạng thái đóng van helium.",
+  "fix": "Dùng tư liệu đúng giai đoạn bay ngày 5–6/6/2024 hoặc minh họa kỹ thuật hệ thống van helium bằng PNG 3D đúng cấu tạo.",
+  "ts": "2026-12-19T20:19:48"
+ },
+ "s226": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_121.jpg",
+  "severity": "major",
+  "issue": "Lời dẫn vào báo cáo ngày 19.02.2026, nhưng khung là cảnh lắp Starliner CFT năm 2024, không phải tư liệu về báo cáo. Trường năm sự kiện cũng ghi 2024, trái với lời.",
+  "fix": "Dùng trang bìa hoặc trang kết luận của báo cáo gốc ngày 19.02.2026, thêm chuyển động máy nhẹ và sửa năm sự kiện thành 2026.",
+  "ts": "2026-12-19T02:40:20"
+ },
+ "s196": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_121.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Ở khung thu hồi tại White Sands, chữ «Sept. 2024» đè lên vỏ Calypso ở góc dưới trái.",
+  "fix": "Giữ thanh chương ở vị trí chuẩn; đổi sang góc thu hồi có nền trống phía dưới để hai mốc không đè lên tàu.",
+  "ts": "2026-12-19T02:40:20"
+ },
+ "s231": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_122.jpg",
+  "severity": "major",
+  "issue": "Lời nêu thời điểm phóng sớm nhất vào đầu năm 2027, nhưng ảnh thuộc đợt chuẩn bị CFT năm 2024, chưa khai đứng thay.",
+  "fix": "Thay bằng thông báo lịch phóng chính thức hoặc khai stand_in. Nên đổi góc hình để tránh lặp chuỗi ảnh lắp đặt ở s229–s230.",
+  "ts": "2026-12-19T02:40:20"
+ },
+ "s234": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_122.jpg",
+  "severity": "major",
+  "issue": "Ảnh lắp ráp tên lửa năm 2024 không thể hiện việc NASA xếp sự cố Starliner vào cấp tai nạn nghiêm trọng nhất trong giai đoạn 2025–2026. Chưa khai stand_in.",
+  "fix": "Thay bằng báo cáo hoặc thông báo chính thức của NASA về phân loại Type A Mishap; nếu giữ ảnh tên lửa thì khai stand_in.",
+  "ts": "2026-12-19T02:40:20"
+ },
+ "s241": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_125.jpg",
+  "severity": "major",
+  "issue": "Khung Atlas V trên bệ dễ khiến người xem hiểu nhầm lời nói về việc kích hoạt lại động cơ đẩy Starliner trên quỹ đạo là nói về động cơ tên lửa phóng.",
+  "fix": "Dùng tư liệu Starliner trong pha tiếp cận ISS hoặc sa bàn 3D chỉ đúng cụm động cơ đẩy đang được nói tới.",
+  "ts": "2026-12-19T02:43:17"
+ },
+ "s242": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_125.jpg",
+  "severity": "major",
+  "issue": "Khung đưa tên lửa ra bệ không khớp sự cố trên quỹ đạo: bốn trong năm động cơ đẩy hoạt động trở lại. Thanh chương chỉ pha cách ISS 200 m, không phải thời điểm của ảnh.",
+  "fix": "Dùng sa bàn 3D Starliner với chú thích ở vùng trống, phân biệt bốn động cơ hoạt động lại và một động cơ còn lỗi.",
+  "ts": "2026-12-19T02:43:17"
+ },
+ "s243": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_125.jpg",
+  "severity": "major",
+  "issue": "Khung tháp phục vụ trước phóng sai giai đoạn: lời đang nói đến nguy cơ chỉ còn cách mất khả năng điều khiển một lỗi nữa khi Starliner ở gần ISS.",
+  "fix": "Thay bằng tư liệu phòng điều khiển đúng pha tiếp cận hoặc sa bàn 3D giải thích mức dự phòng còn lại.",
+  "ts": "2026-12-19T02:43:17"
+ },
+ "s244": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_125.jpg",
+  "severity": "major",
+  "issue": "Khung đưa Atlas V/Starliner ra bệ không khớp quyết định miễn áp dụng quy tắc bay để Starliner không phải rời xa ISS.",
+  "fix": "Dùng tư liệu phòng điều khiển đúng thời điểm ra quyết định hoặc trích trang báo cáo gốc ghi việc miễn áp dụng quy tắc.",
+  "ts": "2026-12-19T02:43:17"
+ },
+ "s248": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_126.jpg",
+  "severity": "major",
+  "issue": "Đúng tàu Starliner và năm 2024 nhưng sai giai đoạn nhiệm vụ. Khung hình cho thấy tên lửa đang được vận chuyển tới bệ phóng, trong khi lời kể về điều khiển Starliner bằng tay trước khi ghép nối với ISS.",
+  "fix": "Thay bằng tư liệu Starliner tiếp cận ISS ngày 6/6/2024 hoặc hình tổ bay điều khiển Starliner trong chuyến bay CFT trước khi ghép nối.",
+  "ts": "2026-12-19T02:43:17"
+ },
+ "s007_ch04": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_131.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Chữ kỹ thuật tiếng Anh của tư liệu gốc, gồm chữ STARBOARD, nằm dưới và chồng lên thanh chương ở các khung hình cuối. Tư liệu thử nghiệm năm 2019 đã khai hình đứng thay hợp lệ.",
+  "fix": "Phóng và căn lại khung để loại bỏ chữ kỹ thuật sát đáy, giữ rõ cụm động cơ và không làm biến dạng hình.",
+  "ts": "2026-12-19T05:13:28"
+ },
+ "s023": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_138.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Mốc trái của thanh chương đè lên áo nhân viên tiền cảnh ở cả ba khung. Tư liệu phòng điều khiển đúng sứ mệnh.",
+  "fix": "Giữ thanh chương ở vị trí chuẩn; đổi góc máy hoặc căn lại khung để mốc trái nằm trên vùng trống, không chạm người.",
+  "ts": "2026-12-19T05:13:28"
+ },
+ "s002_ch08": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_141.jpg",
+  "severity": "major",
+  "issue": "Đúng chân dung Oleg Kononenko (P10), nhưng ảnh năm 2022 không phải sự kiện bàn giao quyền chỉ huy ISS cho Suni Williams ngày 22/09/2024. Năm sự kiện khai trong dữ liệu cũng sai.",
+  "fix": "Thay bằng ảnh hoặc video NASA ghi lại lễ bàn giao quyền chỉ huy ngày 22/09/2024 giữa Kononenko và Williams; sửa năm sự kiện thành 2024.",
+  "ts": "2026-12-19T05:13:28"
+ },
+ "s139": {
+  "rounds": 4,
+  "cap": 2,
+  "page": "page_164.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung cho thấy Suni Williams cầm mic phát biểu, trong khi lời «widerspricht er» quy lời bác bỏ cho Butch Wilmore.",
+  "fix": "Dùng đoạn Wilmore trực tiếp phát biểu trong cùng buổi phỏng vấn; giữ cảnh Williams cho phần lời nói về bà.",
+  "ts": "2026-12-19T20:19:48"
+ },
+ "s247": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_165.jpg",
+  "severity": "major",
+  "issue": "Đúng Butch Wilmore theo ảnh tham chiếu, nhưng ảnh chụp trên ISS tháng 6/2024, trong khi lời kể việc ông rời NASA tháng 8/2025, năm tháng sau khi trở về Trái Đất. Ảnh hồi cố chưa có nhãn thời điểm; năm sự kiện khai trong metadata cũng sai.",
+  "fix": "Ưu tiên ảnh Wilmore sau khi trở về hoặc tư liệu liên quan đến việc nghỉ hưu năm 2025. Nếu giữ ảnh trên ISS, thêm nhãn thời điểm «Juni 2024» tại vùng trống, không đè người. Sửa năm sự kiện trong metadata thành 2025.",
+  "ts": "2026-12-19T20:19:48"
+ },
+ "s045": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_182.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Ở khung đầu, mốc phải của thanh chương đè lên áo Wilmore. F31 là đoạn tham quan Starliner, không phải bản ghi sự cố loa mà lời đang kể.",
+  "fix": "Dùng bản ghi liên lạc đúng sự cố kèm hình thiết bị đã xác minh hoặc minh họa kỹ thuật đúng khoang. Giữ thanh chương ở vị trí chuẩn và chừa nền trống dưới hai mốc.",
+  "ts": "2026-12-20T09:37:36"
+ },
+ "s281": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_155.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung vẫn cho thấy Calypso đang hạ bằng dù, trong khi lời đã kể túi khí đỡ cú chạm đất và tàu hạ cánh an toàn.",
+  "fix": "Cắt tới đoạn Calypso chạm đất trong tư liệu White Sands ngày 7/9/2024, đúng nhịp câu nói về túi khí.",
+  "ts": "2026-12-19T06:18:16"
+ },
+ "s295": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_156.jpg",
+  "severity": "major",
+  "issue": "Khung duy nhất cho thấy khu trưng bày ở trụ sở NASA, không phải báo cáo chính thức mà lời đang nhấn mạnh.",
+  "fix": "Thay bằng trang gốc của báo cáo NASA năm 2026, lia chậm tới đoạn xác nhận sự cố.",
+  "ts": "2026-12-19T06:18:16"
+ },
+ "s287": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_156.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Đường kẻ của thanh chương cắt ngang thân và bàn tay Isaacman ở khung duy nhất.",
+  "fix": "Đổi bố cục hoặc chọn góc ảnh để người và tay nằm hẳn trên thanh chương; giữ thanh ở vị trí chuẩn.",
+  "ts": "2026-12-19T06:18:16"
+ },
+ "s045_b": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_158.jpg",
+  "severity": "major",
+  "issue": "Khung duy nhất cho thấy các phi hành gia làm việc trên ISS, không cho thấy thao tác đưa micrô lại gần để Houston nghe như lời kể.",
+  "fix": "Thay bằng đoạn tư liệu đúng cuộc liên lạc năm 2024, có góc thấy rõ micrô và thao tác đưa micrô lại gần.",
+  "ts": "2026-12-19T06:34:50"
+ },
+ "s303": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_184.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: mốc «18. März 2025» ở góc dưới phải đè lên bộ đồ bay của Peggy Whitson.",
+  "fix": "Thu nhỏ và nâng chân dung trong khung, chừa nền trống ở góc dưới phải cho mốc cuối thanh chương.",
+  "ts": "2026-12-20T10:00:11"
+ },
+ "s304": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_163.jpg",
+  "severity": "major",
+  "issue": "Hình Dragon Freedom thuộc Crew-9, chuyến bay không chở phi hành gia châu Âu. Tư liệu đang dùng để minh họa phương thức tiếp cận ISS của châu Âu nhưng chưa khai stand_in.",
+  "fix": "Đổi sang tư liệu Dragon chở phi hành gia ESA, chẳng hạn chuyến Ax-3 tháng 1 năm 2024 có Marcus Wandt; hoặc khai stand_in vì lời chỉ nói về phương thức tiếp cận ISS nói chung.",
+  "ts": "2026-12-19T20:19:48"
+ },
+ "s218": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_160.jpg",
+  "severity": "major",
+  "issue": "Ảnh Starliner chụp từ ISS thuộc giai đoạn tiếp cận hoặc ghép trạm, không đúng đêm đầu tiên bay độc lập trên quỹ đạo. Không có chú thích phân biệt thời điểm.",
+  "fix": "Thay bằng tư liệu Starliner trên quỹ đạo đêm 5–6/6/2024 trước khi ghép ISS, hoặc minh họa kỹ thuật các điểm rò rỉ helium.",
+  "ts": "2026-12-19T20:19:48"
+ },
+ "s122b": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_167.jpg",
+  "severity": "major",
+  "issue": "Khung tĩnh là ảnh tập thể Expedition 72 chụp tháng 10/2024, không phải lễ bàn giao quyền chỉ huy ISS ngày 22/9/2024 mà lời đang kể. Thanh chương không ghi ngày chụp.",
+  "fix": "Đổi sang tư liệu NASA ghi cảnh Suni Williams nhận quyền chỉ huy ISS ngày 22/9/2024.",
+  "ts": "2026-12-19T20:41:58"
+ },
+ "s289": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_171.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Mốc «2028» ở đầu phải thanh chương đè lên vành ghép nối trong cả ba khung.",
+  "fix": "Giữ thanh chương ở cao độ chuẩn; đổi đoạn tư liệu hoặc chỉnh bố cục để vành ghép nối không nằm dưới mốc «2028».",
+  "ts": "2026-12-19T22:55:23"
+ },
+ "s324": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_184.jpg",
+  "severity": "major",
+  "issue": "Cả ba khung là phòng điều khiển trong buổi Starliner rời ISS ngày 6/9, không phải lúc Wilmore đưa mic lại gần loa để Houston nghe tiếng lạ.",
+  "fix": "Dùng bản ghi liên lạc đúng vụ tiếng lạ, kèm tư liệu Starliner đang ghép với ISS vào thời điểm đó; bỏ clip phòng điều khiển ngày 6/9.",
+  "ts": "2026-12-20T10:00:11"
+ },
+ "s050_m": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_186.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Hai mốc chữ của thanh chương đè lên phần dưới bộ đồ phi hành gia của Matthias Maurer.",
+  "fix": "Thu nhỏ và nâng chân dung, chừa dải nền tối dưới bộ đồ cho cả hai mốc; giữ nguyên độ cao chuẩn của thanh chương.",
+  "ts": "2026-12-20T10:09:07"
+ },
+ "s050_s": {
+  "rounds": 2,
+  "cap": 2,
+  "page": "page_186.jpg",
+  "severity": "major",
+  "issue": "LỖI NẶNG v5.9: Mốc ngày bên phải đè lên tay áo xanh của Marco Sieber.",
+  "fix": "Đổi bố cục hoặc chọn ảnh Sieber năm 2024 có khoảng nền trống dưới hai đầu thanh chương, để chữ không chạm người.",
+  "ts": "2026-12-20T10:09:07"
+ },
+ "s325": {
+  "rounds": 3,
+  "cap": 2,
+  "page": "page_188.jpg",
+  "severity": "major",
+  "issue": "Khung tĩnh đúng tàu Starliner nhưng chỉ cho thấy ngoại cảnh, không khớp sự kiện cụ thể trong khoang: Wilmore đưa micro lại gần loa để Houston nghe tiếng lạ.",
+  "fix": "Dùng tư liệu trong khoang đúng sự kiện nếu có. Nếu không, dùng bản ghi liên lạc Wilmore–Houston kèm minh họa kỹ thuật đúng vị trí loa và micro trong khoang Starliner.",
+  "ts": "2026-12-20T10:13:38"
+ }
+}

@@ -1,0 +1,61 @@
+{
+  "s003_ch09": {
+    "id": "s003_ch09",
+    "ch": "ch09",
+    "at": "ch09_3",
+    "kind": "clip",
+    "year": 2025,
+    "src": "F24",
+    "in": 316.5,
+    "infocard": {
+      "type": "time",
+      "text": "31. März 2025 · Pressekonferenz",
+      "at": 0.3
+    }
+  },
+  "s015_ch09": {
+    "id": "s015_ch09",
+    "ch": "ch09",
+    "at": "ch09_9:Wilmore",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F17",
+    "in": 84.25
+  },
+  "s030": {
+    "id": "s030",
+    "ch": "ch09",
+    "at": "ch09_6",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F15",
+    "in": 709.97
+  },
+  "s140": {
+    "id": "s140",
+    "ch": "ch09",
+    "at": "ch09_7:Erst",
+    "kind": "clip",
+    "year": 2025,
+    "src": "F23",
+    "in": 300.0
+  },
+  "s125_x1": {
+    "id": "s125_x1",
+    "ch": "ch09",
+    "at": 1093.33,
+    "kind": "clip",
+    "year": 2025,
+    "src": "F23",
+    "in": 304.1
+  },
+  "s126": {
+    "id": "s126",
+    "ch": "ch09",
+    "at": "ch09_8",
+    "kind": "clip",
+    "year": 2025,
+    "src": "F24",
+    "in": 91.13
+  }
+}

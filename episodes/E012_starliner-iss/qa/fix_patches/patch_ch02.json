@@ -1,0 +1,20 @@
+{
+  "s040": {"id": "s040", "ch": "ch02", "at": "ch02_1", "kind": "clip", "year": 2025, "src": "F22", "in": 30.0, "stand_in": "ISS-Aufnahme 2025, allgemein fuer Ausschreibung 2014"},
+  "s040_p2": [
+    {"id": "s040_p2", "ch": "ch02", "at": 163.88, "kind": "clip", "year": 2022, "src": "F12", "in": 40.5, "stand_in": "Starliner-Huelle OFT-2 2022 statt Vertragsvergabe Boeing 2014"},
+    {"id": "s040_p2_b", "ch": "ch02", "at": 167.18, "kind": "clip", "year": 2024, "src": "F21", "in": 126.9, "stand_in": "SpaceX-Dragon Crew-9 2024 statt Vertragsvergabe SpaceX 2014"}
+  ],
+  "s053": {"id": "s053", "ch": "ch02", "at": "ch02_1:Beide", "kind": "clip", "year": 2024, "src": "F03", "in": 404.13, "stand_in": "Startrampe CFT 2024, allgemein unter Erklaerung Festpreisvertrag 2014"},
+  "s001": {"id": "s001", "ch": "ch02", "at": "ch02_2:Borduhr", "kind": "clip", "year": 2024, "src": "F01", "in": 74.0, "stand_in": "Starliner im Orbit CFT 2024 statt OFT-1 2019"},
+  "s005_ch02": {"id": "s005_ch02", "ch": "ch02", "at": "ch02_2:Ein", "kind": "clip", "year": 2019, "src": "F08", "in": 122.4, "stand_in": "Boeing-Team beim Triebwerkstest 2019, nicht das Pruefteam"},
+  "s006_ch02": {"id": "s006_ch02", "ch": "ch02", "at": "ch02_3", "kind": "still", "year": 2019, "img": "I20", "motion": "in"},
+  "s002": {"id": "s002", "ch": "ch02", "at": "ch02_4:Feuchtigkeit", "kind": "clip", "year": 2022, "src": "F12", "in": 34.2, "stand_in": "OFT-2-Kapsel am Turm 2022, nicht der Ventilfehler 2021"},
+  "s010_ch02": [
+    {"id": "s010_ch02", "ch": "ch02", "at": "ch02_4:Die#3", "kind": "clip", "year": 2022, "src": "F13", "in": 79.3, "infocard": {"type": "time", "text": "19. Mai 2022 · Testflug OFT-2", "at": 0.5}},
+    {"id": "s010_ch02_b", "ch": "ch02", "at": 227.5, "kind": "clip", "year": 2024, "src": "F28", "in": 83.6, "stand_in": "Andockring ISS bei CFT 2024 statt OFT-2 2022"}
+  ],
+  "s013": {"id": "s013", "ch": "ch02", "at": "ch02_5:Zudem", "kind": "still", "year": 2023, "img": "I14", "motion": "in", "stand_in": "Crew-Modul CFT Jan 2023, Kabelbuendel nicht im Detail"},
+  "s013_ch02": {"id": "s013_ch02", "ch": "ch02", "at": "ch02_5:Der#2", "kind": "clip", "year": 2019, "src": "F09", "in": 14.95, "stand_in": "Starliner-Kapsel in der Fertigungshalle 2019 statt Verschiebung 2023"},
+  "s041": {"id": "s041", "ch": "ch02", "at": "ch02_6", "kind": "clip", "year": 2024, "src": "F20", "in": 13.63, "stand_in": "Crew-9 2024 als Beispiel fuer regulaeren SpaceX-Dienst seit 2020"},
+  "__overrides__": []
+}

@@ -1,0 +1,36 @@
+=== 20:42:18 render ch00,ch01
+render 7/32 cảnh: s003_ch00, s305, s005_ch00, s306, s013_ch01, s307, s257
+/Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/chapters/ch00.mp4 (62.2 s, 10 cảnh)
+/Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/chapters/ch01.mp4 (95.0 s, 22 cảnh)
+--- frame_check ch00,ch01
+ch00: ĐẠT (5 cảnh) → /Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/frame_check/ch00.jpg
+ch01: ĐẠT (11 cảnh) → /Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/frame_check/ch01_p1.jpg
+=== 20:43:39 render ch03,ch04
+render 9/43 cảnh: s218, s157, s217, s311, s025_ch01, s313, s265, s265c, s312
+/Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/chapters/ch03.mp4 (114.4 s, 24 cảnh)
+/Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/chapters/ch04.mp4 (93.8 s, 19 cảnh)
+--- frame_check ch03,ch04
+ch03: ĐẠT (10 cảnh) → /Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/frame_check/ch03_p1.jpg
+ch04: ĐẠT (5 cảnh) → /Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/frame_check/ch04.jpg
+=== 20:44:52 render ch05,ch06
+render 10/35 cảnh: s267, s061, s309, s166, s273, s167, s277, s224, s278, s279
+/Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/chapters/ch05.mp4 (107.1 s, 19 cảnh)
+/Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/chapters/ch06.mp4 (125.2 s, 16 cảnh)
+--- frame_check ch05,ch06
+ch05: ĐẠT (10 cảnh) → /Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/frame_check/ch05_p1.jpg
+ch06: ĐẠT (5 cảnh) → /Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/frame_check/ch06.jpg
+=== 20:46:55 render ch07,ch08
+render 16/54 cảnh: s159, s314, s029_ch07, s030_ch07, s032_ch07, s178a, s120, s122, s122b, s002_ch08, s304, s051, s139, s240, s310, s014_ch08
+/Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/chapters/ch07.mp4 (148.5 s, 28 cảnh)
+/Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/chapters/ch08.mp4 (122.8 s, 26 cảnh)
+--- frame_check ch07,ch08
+ch07: ĐẠT (12 cảnh) → /Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/frame_check/ch07_p1.jpg
+ch08: ĐẠT (13 cảnh) → /Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/frame_check/ch08_p1.jpg
+=== 20:49:03 render ch09,ch10
+render 13/48 cảnh: s010_ch09, s010c_ch09, s299, s295, s296, s013_ch09, s014_ch09, s219, s247, s014_ch10, s015_ch10, s308, s289
+/Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/chapters/ch09.mp4 (151.3 s, 22 cảnh)
+/Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/chapters/ch10.mp4 (148.2 s, 26 cảnh)
+--- frame_check ch09,ch10
+ch09: ĐẠT (8 cảnh) → /Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/frame_check/ch09.jpg
+ch10: ĐẠT (14 cảnh) → /Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/qa/frame_check/ch10_p1.jpg
+DONE

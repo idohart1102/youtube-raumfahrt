@@ -1,5 +1,51 @@
-# Ứng viên hình mở: cảnh mở là hình ấn tượng nhất, có tính hook nhất; chuyển cảnh đầu trong 5,0–6,5 s (v5.9 từ E008, nhường chỗ thẻ hook HeroCard ≤ 7,0 s; E002-E007 cũ là 5-8 s). Opus lập ở bước kịch bản (B3), 8-12 ứng viên:
-# cảnh danh mục có điểm "dep" cao, ảnh tĩnh, hoặc khung minh họa. GPT 6.2 sol xếp hạng: gpt_review.py hook <mã> → qa/hook_rank.json.
-# Tiêu chí: nét, bố cục mạnh, sức gợi đúng chuyện, không chữ phim gốc, không cảnh tử nạn (luật cứng 5).
 candidates:
-  # - {id: h1, src: F05, in: 255.0, dur: 4, note: "Thor rời bệ ban đêm"}
+  - id: h1
+    src: F28
+    in: 25.0
+    dur: 5
+    note: "Starliner treo trước ISS, cận cảnh tiếp cận 06/2024"
+  - id: h2
+    src: F29
+    in: 35.0
+    dur: 5
+    note: "Góc camera ISS nhìn Starliner tiến sát, nền Trái Đất"
+  - id: h3
+    src: I01
+    in: 0.0
+    dur: 5
+    note: "Ảnh Starliner tiến về ISS, đẩy chậm vào mô-đun dịch vụ"
+  - id: h4
+    src: I02
+    in: 0.0
+    dur: 5
+    note: "Starliner tiếp cận, góc 2, tàu nhỏ giữa nền đen"
+  - id: h5
+    src: F01
+    in: 75.0
+    dur: 5
+    note: "Khoảnh khắc tiếp cận cuối trong ngày ghép nối"
+  - id: h6
+    src: F03
+    in: 610.0
+    dur: 5
+    note: "Atlas V cất cánh với Starliner, góc riêng"
+  - id: h7
+    src: F15
+    in: 1205.0
+    dur: 5
+    note: "Calypso trống rời ISS 09/2024"
+  - id: h8
+    src: F16
+    in: 335.0
+    dur: 5
+    note: "Ba dù mở trên New Mexico ban đêm"
+  - id: h9
+    src: F30
+    in: 65.0
+    dur: 5
+    note: "Cá heo bơi quanh Freedom sau khi đáp biển"
+  - id: h10
+    src: F23
+    in: 245.0
+    dur: 5
+    note: "Freedom chạm mặt biển vịnh Mexico 18/03/2025"

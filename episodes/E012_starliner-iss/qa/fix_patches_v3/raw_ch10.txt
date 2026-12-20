@@ -1,0 +1,30 @@
+```json
+{
+  "replace": [
+    {"id": "s001_ch10", "ch": "ch10", "at": "ch10_1", "kind": "clip", "src": "F01", "in": 163.08, "year": 2024},
+    {"id": "s003_ch10", "ch": "ch10", "at": "ch10_1:Der#3", "kind": "clip", "src": "F01", "in": 186.15, "year": 2024},
+    {"id": "s059", "ch": "ch10", "at": "ch10_2", "kind": "clip", "src": "F13", "in": 210.44, "year": 2022},
+    {"id": "s060", "ch": "ch10", "at": "ch10_2:Nach", "kind": "clip", "src": "F09", "in": 14.93, "year": 2019},
+    {"id": "s060_z1", "ch": "ch10", "at": 1160.32, "kind": "clip", "src": "F13", "in": 189.65, "year": 2022},
+    {"id": "s060_r2", "ch": "ch10", "at": 1163.27, "kind": "clip", "src": "F13", "in": 192.6, "year": 2022},
+    {"id": "s060_r2_z1", "ch": "ch10", "at": 1166.24, "kind": "clip", "src": "F13", "in": 203.51, "year": 2022},
+    {"id": "s006_ch10", "ch": "ch10", "at": "ch10_3", "kind": "clip", "src": "F01", "in": 140.0, "year": 2024},
+    {"id": "s035", "ch": "ch10", "at": "ch10_4:Airbus", "kind": "still", "img": "I83", "motion": "in", "year": 2021, "anchor": {"x": 0.5, "y": 0.4}},
+    {"id": "s010_ch10", "ch": "ch10", "at": "ch10_4:Beim", "kind": "still", "img": "I33", "motion": "out", "year": 2022, "anchor": {"x": 0.5, "y": 0.4}},
+    {"id": "s038", "ch": "ch10", "at": "ch10_7", "kind": "clip", "src": "F01", "in": 172.4, "year": 2024},
+    {"id": "s017_ch10", "ch": "ch10", "at": "ch10_7:Rund", "kind": "clip", "src": "F01", "in": 178.46, "year": 2024},
+    {"id": "s127", "ch": "ch10", "at": 1246.37, "kind": "clip", "src": "F01", "in": 182.4, "year": 2024},
+    {"id": "s127_z1", "ch": "ch10", "at": 1249.57, "kind": "clip", "src": "F01", "in": 232.31, "year": 2024},
+    {"id": "s127_z2", "ch": "ch10", "at": 1252.77, "kind": "clip", "src": "F13", "in": 206.6, "year": 2022},
+    {"id": "s039_z1", "ch": "ch10", "at": 1258.5, "kind": "clip", "src": "F13", "in": 217.37, "year": 2022}
+  ],
+  "remove": []
+}
+```
+
+Sếp lưu ý 2 điểm, em chưa chạy `plan_lint` hay dựng thử:
+
+- **`s001_ch10` có thể bị máy chặn.** Không có đoạn sạch nào dài đủ 9,23 s. Em lấy `F01` từ 163.08, chạy tới 172.31, tức vượt cuối đoạn (170.77) sang đoạn liền sau trong cùng một cảnh quay Starliner bay ngoài vũ trụ. Bước này phạm luật "`shot.end - in >= dur`" của phiếu sửa, mà luật đó có thể tính theo từng đoạn. Nếu bị chặn, chỉ còn cách dùng ảnh đứng trong bucket. Nhưng cả 4 ảnh đều là ESM/Orion, chưa ảnh nào là Starliner, nên đổi sang ảnh thì cảnh sẽ sai tàu.
+- **Một số cảnh vẫn có thể bị chê lệch năm.** Phiếu sửa không có tư liệu năm 2025 về hợp đồng. Vì vậy các cảnh về Starliner nói chung dùng phim Starliner bay ngoài vũ trụ của chuyến CFT 2024 (`F01`) và OFT-2 2022 (`F13`), cùng cảnh xưởng 2019 (`F09`). Hai cảnh ESM được ảnh đúng: Artemis I bay năm 2022 (`I33`) cho `s010_ch10`, ESM về nhà máy (`I83`) cho `s035`.
+
+Em chưa sửa 5 lỗi nhẹ (nhạc, jump cut, End Screen) vì phiếu chỉ yêu cầu lỗi nặng.

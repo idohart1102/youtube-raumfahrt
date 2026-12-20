@@ -1,0 +1,33 @@
+```json
+{"replace": [
+  {"id": "s003_ch06", "ch": "ch06", "at": "ch06_1:Wilmore", "kind": "still", "img": "I17", "motion": "in", "year": 2024, "anchor": {"x": 0.5, "y": 0.35}},
+  {"id": "s137", "ch": "ch06", "at": "o03", "kind": "clip", "src": "F14b", "in": 135.61, "year": 2024},
+  {"id": "s155", "ch": "ch06", "at": "611.32", "kind": "clip", "src": "F14b", "in": 142.22, "year": 2024},
+  {"id": "s133_b", "ch": "ch06", "at": "613.7", "kind": "clip", "src": "F14", "in": 479.0, "year": 2024},
+  {"id": "s133_b_x1", "ch": "ch06", "at": "616.1", "kind": "clip", "src": "F14", "in": 119.0, "year": 2024},
+  {"id": "s133_c", "ch": "ch06", "at": "618.5", "kind": "clip", "src": "F14", "in": 133.53, "year": 2024},
+  {"id": "s133_c_x1", "ch": "ch06", "at": "620.66", "kind": "clip", "src": "F14", "in": 140.8, "year": 2024},
+  {"id": "s007_ch06", "ch": "ch06", "at": "ch06_2:Auf", "kind": "still", "img": "I75", "motion": "in", "year": 2024, "anchor": {"x": 0.5, "y": 0.4}},
+  {"id": "s008_ch06", "ch": "ch06", "at": "ch06_2:Für#2", "kind": "still", "img": "I77", "motion": "out", "year": 2024, "anchor": {"x": 0.5, "y": 0.4}},
+  {"id": "s043", "ch": "ch06", "at": "ch06_3:Für#2", "kind": "still", "img": "I63", "motion": "in", "year": 2024, "anchor": {"x": 0.5, "y": 0.3}},
+  {"id": "s020", "ch": "ch06", "at": "ch06_4", "kind": "still", "img": "I64", "motion": "out", "year": 2024, "anchor": {"x": 0.5, "y": 0.3}},
+  {"id": "s138", "ch": "ch06", "at": "o04", "kind": "clip", "src": "F14", "in": 181.5, "year": 2024},
+  {"id": "s138_x1", "ch": "ch06", "at": "697.9", "kind": "clip", "src": "F14", "in": 186.1, "year": 2024},
+  {"id": "s134_b", "ch": "ch06", "at": "700.5", "kind": "clip", "src": "F14b", "in": 39.69, "year": 2024},
+  {"id": "s134_b_x1", "ch": "ch06", "at": "703.05", "kind": "clip", "src": "F14b", "in": 139.2, "year": 2024},
+  {"id": "s115", "ch": "ch06", "at": "705.6", "kind": "still", "img": "I76", "motion": "in", "year": 2024, "anchor": {"x": 0.5, "y": 0.4}}
+], "remove": []}
+```
+
+Em đã thay đủ 16 cảnh, Sếp. Em chưa chạy `plan_lint`. Em cũng chưa đọc kịch bản, chỉ đọc gói sửa (fix pack). Vì vậy, chuyện ảnh nào khớp câu nào là em đoán theo mốc cảnh.
+
+- **Ảnh tĩnh:** 6 ảnh trong nhóm của ch06, mỗi ảnh dùng đúng 1 lần, đặt vào 6 cảnh dài:
+  - `s003_ch06` (đoạn nói về Wilmore) dùng I17, ảnh chân dung đoàn Expedition 72.
+  - `s007_ch06`, `s008_ch06` và `s115` dùng I75, I77 và I76, ảnh tàu Dragon Endeavour.
+  - `s043` và `s020` dùng I63 và I64, ảnh tổng duyệt phóng Crew-9.
+  - `s008_ch06` dài 7,67 s, không đoạn video sạch nào đủ dài nên phải dùng ảnh tĩnh.
+- **Video:** 10 cảnh ngắn quanh 2 đoạn tiếng gốc o03 (Bill Nelson) và o04 (Steve Stich) dùng F14/F14b, cuộc họp báo ngày 24/8/2024. Các đoạn cắt không chồng lên nhau, đều nằm trong khoảng cho phép, và mỗi đoạn đủ dài cho cảnh của nó.
+- **Ba chỗ Sếp nên biết:**
+  - **Ghép ảnh–lời:** `s008_ch06` em gán ảnh Dragon, nhưng nếu câu đó nói về Crew-9 thì nên đổi chỗ với I63/I64. `s115` em cũng chọn ảnh Dragon mà không biết câu đọc nói gì.
+  - **Góc ảnh không tối:** I63, I64 và I17 có góc dưới không tối (bl/br 91–126, trên mức 60 mà luật ưu tiên), nên có thể vướng thanh dòng thời gian ở đáy.
+  - **Lỗi tiếng gốc o03:** gói sửa này không xử lý lỗi nặng thứ hai của o03 (Bill Nelson thiếu câu cuối), vì phải sửa trong `oton.yaml`. Cần một bước riêng: hoặc cắt vế *"unser Grundwert und unser Polarstern"*, hoặc kéo dài o03 thêm khoảng 4–5 s.

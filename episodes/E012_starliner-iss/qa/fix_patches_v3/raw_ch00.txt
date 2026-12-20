@@ -1,0 +1,75 @@
+ch00 có 4 lỗi nặng: s002_ch00, s004_ch00, s006_ch00 và s141. Bản sửa dưới đây xử lý cả 4, kèm 2 lỗi nhẹ (logo NASA LIVE đè logo R ở s002 và thiếu Suni Williams ở s142):
+
+```json
+{
+  "replace": [
+    {
+      "id": "s002_ch00",
+      "ch": "ch00",
+      "at": "ch00_1+5.5",
+      "kind": "still",
+      "year": 2024,
+      "img": "I37",
+      "anchor": {"x": 0.6, "y": 0.4},
+      "motion": "in",
+      "hero": {
+        "at": 0.3,
+        "pos": "bl",
+        "kicker": "6. Juni 2024 · 200 m vor der ISS",
+        "head": "5 Triebwerke aus",
+        "tone": "danger"
+      }
+    },
+    {
+      "id": "s004_ch00",
+      "ch": "ch00",
+      "at": "ch00_1:Kommandant",
+      "kind": "still",
+      "year": 2024,
+      "img": "I22",
+      "anchor": {"x": 0.5, "y": 0.35},
+      "motion": "in"
+    },
+    {
+      "id": "s006_ch00",
+      "ch": "ch00",
+      "at": "ch00_2:Fünf",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F01",
+      "in": 140.0
+    },
+    {
+      "id": "s141",
+      "ch": "ch00",
+      "at": "ch00_2:Gehorcht",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F01",
+      "in": 170.77
+    },
+    {
+      "id": "s142",
+      "ch": "ch00",
+      "at": "ch00_3",
+      "kind": "still",
+      "year": 2024,
+      "img": "I50",
+      "anchor": {"x": 0.5, "y": 0.4},
+      "motion": "in"
+    }
+  ],
+  "remove": []
+}
+```
+
+Em chọn ảnh theo dòng mô tả một dòng trong pack, chưa mở xem ảnh và chưa tra được mục của chúng trong `images.yaml`. Có 3 chỗ cần soi lại ở vòng chấm:
+- **s002_ch00:** Em đoán ảnh I37 (chụp từ cupola, cửa sổ quan sát của ISS, ngày 6/6/2024) có Starliner đang tiếp cận. Pack chỉ ghi "view from a window on the cupola". Nếu trong ảnh không có Starliner thì cảnh này sai lời kể. Thẻ hook giữ vị trí dưới-trái đúng luật pack; góc đó của I37 rất tối (bl=5) nên chữ không còn đè đèn tàu.
+- **s004_ch00:** I22 là ảnh khoang lái Starliner, không phải Wilmore đang lái tay đúng lúc đó. Bucket không có ảnh nào khớp hơn. Mô tả không nói trong ảnh có người hay không.
+- **s006_ch00 và s141:** Hai đoạn F01 mới chỉ được mô tả là tàu vũ trụ trên nền Trái Đất. Em hiểu đó là Starliner lúc tiếp cận, chưa xác nhận.
+
+Các phần còn lại:
+- **s142:** I50 có cả Wilmore và Williams nhưng góc dưới-trái sáng (108). Lỗi này nhẹ nên chấp nhận được.
+- **Chưa sửa, đều là lỗi nhẹ:** logo NASA LIVE / NASA đè logo R ở s005_ch00 và s009_ch00, và chú thích "Mission Control, Houston" khó đọc ở s005_ch00. Mọi đoạn F29 còn lại đều có chữ NASA, và bucket không có ảnh thay phù hợp.
+
+Hai đoạn F01 vừa đủ dài cho cảnh và không trùng đoạn s003_ch00 đang dùng. Không cảnh nào đặt `stand_in`, không ảnh nào dùng hai lần.

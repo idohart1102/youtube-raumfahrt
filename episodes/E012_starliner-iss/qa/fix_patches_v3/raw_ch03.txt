@@ -1,0 +1,21 @@
+```json
+{
+  "replace": [
+    {"id": "s001_ch03", "ch": "ch03", "at": "ch03_1", "kind": "still", "img": "I118", "motion": "in", "year": 2024, "anchor": {"x": 0.55, "y": 0.35}},
+    {"id": "s108", "ch": "ch03", "at": "ch03_2:Gordon", "kind": "still", "img": "I107", "motion": "out", "year": 2024, "anchor": {"x": 0.5, "y": 0.3}},
+    {"id": "s008_ch03", "ch": "ch03", "at": "ch03_3", "kind": "clip", "src": "F05", "in": 179.5, "year": 2024},
+    {"id": "s040", "ch": "ch03", "at": "ch03_3:Beim#2", "kind": "clip", "src": "F05", "in": 131.19, "year": 2024},
+    {"id": "s010_ch03", "ch": "ch03", "at": "ch03_3:knapp", "kind": "still", "img": "I49", "motion": "in", "year": 2024, "anchor": {"x": 0.5, "y": 0.25}},
+    {"id": "s020_ch03", "ch": "ch03", "at": "ch03_7", "kind": "still", "img": "I47", "motion": "out", "year": 2024, "anchor": {"x": 0.5, "y": 0.3}},
+    {"id": "s022_ch03", "ch": "ch03", "at": "ch03_7:Calypso", "kind": "still", "img": "I113", "motion": "in", "year": 2024, "anchor": {"x": 0.5, "y": 0.3}},
+    {"id": "s014", "ch": "ch03", "at": "ch03_7:vier#2", "kind": "still", "img": "I46", "motion": "in", "year": 2024, "anchor": {"x": 0.5, "y": 0.4}}
+  ],
+  "remove": []
+}
+```
+
+Sếp lưu ý: gói này sửa cả 8 lỗi nặng, nhưng 2 cảnh `s022_ch03` (I113) và `s014` (I46) vẫn có thể bị Neon High trượt lần nữa. Lời đọc nói Calypso đã cập trạm (*„Calypso hat angedockt“* — Calypso đã cập trạm), mà trong bucket ch03 không có ảnh nào chụp lúc đã cập ISS. Em chỉ chọn được ảnh đúng con tàu CFT năm 2024 chụp dưới mặt đất. Vì đây là lượt sửa cuối, nếu muốn chắc ăn thì cần thêm vào bucket một ảnh hoặc clip Calypso lúc đã ghép vào ISS ngày 6/6/2024.
+
+- Em không đặt `scale` cho `s108` như báo cáo gợi ý, vì em không chắc khuôn cảnh có nhận trường đó. Thay vào đó em đổi chân dung Gordon Cooper sang ảnh Atlas V nằm ngang, góc tối (I107), đúng chủ ngữ của câu „Die Atlas V…“ (quả Atlas V…).
+- Cả 7 lỗi nhẹ em chưa sửa, để giữ thay đổi ít nhất.
+- Em không chạy `plan_lint` để kiểm gói này. Lệnh Python đọc `edl.json` bị chặn chờ duyệt.

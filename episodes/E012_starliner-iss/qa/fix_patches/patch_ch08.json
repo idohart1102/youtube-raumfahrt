@@ -1,0 +1,21 @@
+{
+  "s001_ch08": {"id": "s001_ch08", "ch": "ch08", "at": "ch08", "kind": "clip", "year": 2024, "src": "F27", "in": 417.0, "stand_in": "Williams an Bord der ISS, Pressekonferenz 13.09.2024, nicht die Kommandoübergabe 22.09.2024"},
+  "s002_ch08": {"id": "s002_ch08", "ch": "ch08", "at": "ch08_1:Oleg", "kind": "still", "year": 2022, "img": "P10", "anchor": {"x": 0.5, "y": 0.15}, "motion": "out", "stand_in": "Offizielles Porträt Kononenko, nicht die Übergabe 09/2024"},
+  "s026": {"id": "s026", "ch": "ch08", "at": "ch08_2", "kind": "clip", "year": 2025, "src": "F22", "in": 30.0, "stand_in": "ISS im Anflug (Crew-10, 2025), keine Frachter-Aufnahme"},
+  "s004_ch08": {"id": "s004_ch08", "ch": "ch08", "at": "ch08_2:Zusammen", "kind": "clip", "year": 2025, "src": "F18", "in": 14.6},
+  "s027": {"id": "s027", "ch": "ch08", "at": "ch08_2:Zusammen+5.0", "kind": "clip", "year": 2024, "src": "F17", "in": 47.5},
+  "s048": {"id": "s048", "ch": "ch08", "at": "ch08_4", "kind": "still", "year": 2019, "img": "I25", "motion": "in", "stand_in": "Columbus-Labor 2019, ohne Williams/Wilmore, nicht Crew-9-Zeitraum"},
+  "s051": [
+    {"id": "s051", "ch": "ch08", "at": "ch08_5:mit", "kind": "clip", "year": 2025, "src": "F24", "in": 328.6, "stand_in": "Wilmore, Crew-9-Pressekonferenz 31.03.2025, nicht das CNN-Interview"},
+    {"id": "s051_b", "ch": "ch08", "at": 934.03, "kind": "clip", "year": 2025, "src": "F24", "in": 316.6, "stand_in": "Crew-9-Pressekonferenz 31.03.2025, nicht das CNN-Interview"},
+    {"id": "s051_c", "ch": "ch08", "at": 941.58, "kind": "clip", "year": 2025, "src": "F24", "in": 119.1, "stand_in": "Williams, Crew-9-Pressekonferenz 31.03.2025"}
+  ],
+  "s015_ch08": [
+    {"id": "s015_ch08", "ch": "ch08", "at": "ch08_6", "kind": "clip", "year": 2025, "src": "F22", "in": 300.0, "push": true, "infocard": {"type": "time", "text": "16. März 2025 · Ankunft Crew-10", "at": 0.3}},
+    {"id": "s015_ch08_b", "ch": "ch08", "at": "ch08_6:Zwei", "kind": "still", "year": 2024, "img": "I23", "motion": "out", "stand_in": "Dragon Freedom an der ISS (2024), nicht das Abdocken am 18.03.2025"}
+  ],
+  "__overrides__": [
+    {"id": "s048", "reason": "Kho tư liệu không có cảnh Williams/Wilmore trong Columbus 2024–2025; giữ ảnh Columbus 2019 và khai stand_in, lời đọc mô tả công việc chung ở Columbus/DLR."},
+    {"id": "s026", "reason": "Catalog không có tư liệu sạch Cargo Dragon/Cygnus/Progress; dùng cảnh ISS tiếp cận 2025 (F22) và khai stand_in, thay F18 còn sót watermark."}
+  ]
+}

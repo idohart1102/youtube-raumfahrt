@@ -1,0 +1,129 @@
+{
+ "ts": "2026-12-20T11:06:04",
+ "rows": [
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/media/img/ch01_1_starliner_cutout.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.6254,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 0
+   },
+   "name": "ch01_1_starliner_cutout"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/media/img/e012_bg_orbit_dark.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "e012_bg_orbit_dark"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/media/img/e012_bg_studio_dark.png",
+   "verdict": "NỀN ĐẶC",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": false
+   },
+   "name": "e012_bg_studio_dark"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/media/img/e012_doghouse_heat_trapped_3d.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.571,
+    "halo_light": 0.053,
+    "halo_dark": 0.001,
+    "halo": 0.054,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 811
+   },
+   "name": "e012_doghouse_heat_trapped_3d"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/media/img/e012_doghouse_pod_3d.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.5378,
+    "halo_light": 0.0,
+    "halo_dark": 0.0,
+    "halo": 0.0,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 349
+   },
+   "name": "e012_doghouse_pod_3d"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/media/img/e012_ox_valve_poppet_3d.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.3273,
+    "halo_light": 0.092,
+    "halo_dark": 0.0,
+    "halo": 0.092,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 1735
+   },
+   "name": "e012_ox_valve_poppet_3d"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/media/img/e012_ox_valve_seal_swollen_3d.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.4324,
+    "halo_light": 0.013,
+    "halo_dark": 0.0,
+    "halo": 0.013,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 1047
+   },
+   "name": "e012_ox_valve_seal_swollen_3d"
+  },
+  {
+   "file": "/Users/admin/orca/workspaces/8. niche Raumfahrt/e012-starliner-iss/episodes/E012_starliner-iss/media/img/e012_oxline_vapor_bubbles_3d.png",
+   "verdict": "ĐẠT",
+   "errors": [],
+   "warnings": [],
+   "metrics": {
+    "alpha": true,
+    "coverage": 0.386,
+    "halo_light": 0.002,
+    "halo_dark": 0.0,
+    "halo": 0.002,
+    "soft": 1.0,
+    "touch": 0.0,
+    "ring": 1624
+   },
+   "name": "e012_oxline_vapor_bubbles_3d"
+  }
+ ],
+ "errors": [],
+ "warnings": []
+}

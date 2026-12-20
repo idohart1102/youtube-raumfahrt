@@ -1,0 +1,27 @@
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/docs/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/docs/**) instead (Edit rules cover all file-editing tools).
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/.agents/skills/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/.agents/skills/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in can end at any time from now until 2026-12-20. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+Em đã sửa được 3 trên 4 lỗi nặng của ch04 và đã ghi vào `edl.json`. Lỗi nặng thứ 4 (bug „NASA +LIVE“ ở 1:09) chưa sửa được. Tiền kiểm cuối: 0 lỗi mới, „CH02: KHÔNG ĐỔI“, đã chạy `--apply`. Kết quả này chưa qua render và chưa chấm lại.
+
+**Đã sửa:**
+- **0:43–0:46, chữ gốc nằm ở dải đáy (s007_ch04):** clip F08 ghi chữ ngay trên hình và bộ dựng không phóng cắt được clip, nên em đổi sang ảnh I85: Starliner thử thoát hiểm trên bệ ở White Sands năm 2019, động cơ đang khai hỏa. Có khai stand_in (hình đứng thay).
+- **0:57–1:00, đám đông ban đêm không khớp lời (s178a):** đổi sang ảnh I05, Starliner CFT ở White Sands năm 2024. Câu này chỉ nêu địa điểm nên không cần stand_in.
+- **1:00–1:05, mô-đun thử của ESA dưới câu nói về động cơ Starliner (s178):** đổi sang clip F08 20,3: mô-đun dịch vụ Starliner trên bệ thử ở White Sands năm 2019, có khai stand_in.
+- **Lỗi nhẹ về lặp góc máy:** dời điểm vào của s265 (sang F08 28,0) và s265c (sang F08 41,0). Clip góc nhìn ngửa lên đáy mô-đun giảm từ 4 lần xuống 3 lần, và hết kiểu cắt đi rồi quay lại ở 1:07 → 1:11. Các đoạn nguồn không chồng lên nhau.
+
+**Chưa sửa: bug NASA ở 1:09 (s265b, F28).** Bug nằm trên suốt cuộn F28. Em đã thử 3 phương án thay, tiền kiểm đều chặn:
+- Clip cụm doghouse của F08: camera đặt cố định nên trùng hình 100% với s264. Câu này lại có tên „Starliner“, nên cấm đặt hình đứng thay.
+- F01 147,7 và F01 163,4: trùng hình với các cảnh s003_ch00, s291, s257 ở chương khác.
+- Ảnh Starliner tiếp cận ISS năm 2024 (I01, I02, I35, I36, I141) đều đã dùng ở chương khác.
+
+Muốn sửa lỗi này cần một trong ba việc, do MrBeast quyết:
+1. Thêm chức năng phóng/cắt theo từng cảnh cho clip vào `core/`.
+2. Khai thêm nguồn cảnh Starliner tiếp cận ISS năm 2024 không có bug.
+3. Cho phép dùng lại ảnh I35 hoặc I141 kèm `reuse_ok`.
+
+**Còn lại:**
+- Các lỗi nhẹ khác chưa sửa: HUD hồng ngoại của F16, khung tối ở s042, viền đen 4:3 của F08, ảnh đứng yên ở s184, và chữ mã giờ gốc còn ở dải đáy của s265c/s012.
+- Khoảng nghỉ trước câu rẽ (~0:53) thuộc phần âm thanh, ngoài phạm vi phiên này.
+- Lỗi gốc s291 thuộc chương khác, em không đụng tới.
+
+Báo cáo chi tiết ở `qa/fix_v5_ch04.md`. Bản `edl.json` cũ được lưu trong `qa/edl_v4_backups/`.

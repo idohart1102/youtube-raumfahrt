@@ -1,0 +1,21 @@
+{
+  "s001_ch10": {"id": "s001_ch10", "ch": "ch10", "at": "ch10_1", "kind": "clip", "year": 2024, "src": "F14", "in": 126.3, "stand_in": "NASA-Pressekonferenz Aug 2024 statt Vertragsänderung Herbst; ohne Nennung"},
+  "s003_ch10": {"id": "s003_ch10", "ch": "ch10", "at": "ch10_1:Der#3", "kind": "clip", "year": 2022, "src": "F12", "in": 34.2, "stand_in": "OFT-2 (unbemannt, 2022) als Bild für künftigen unbemannten Frachtflug"},
+  "s059": {"id": "s059", "ch": "ch10", "at": "ch10_2", "kind": "still", "year": 2023, "img": "I15", "motion": "in", "stand_in": "CFT-Servicemodul Nahaufnahme (2023) für Doghouse/Ventildichtungen"},
+  "s060": [
+    {"id": "s060", "ch": "ch10", "at": "ch10_2:Nach", "kind": "clip", "year": 2022, "src": "F12", "in": 40.5, "stand_in": "OFT-2-Kapsel (2022) für geplanten Starliner-1, kein Label"},
+    {"id": "s060_b", "ch": "ch10", "at": 1163.57, "kind": "clip", "year": 2024, "src": "F05", "in": 199.6, "stand_in": "CFT-Rakete am Pad (2024) für geplanten Starliner-1, kein Label"}
+  ],
+  "s006_ch10": {"id": "s006_ch10", "ch": "ch10", "at": "ch10_3", "kind": "still", "year": 2024, "img": "I03", "motion": "out", "stand_in": "Starliner an Harmony 2024 für bemannten Flug frühestens 2028 / ISS-Zeitfenster"},
+  "s010_ch10": {"id": "s010_ch10", "ch": "ch10", "at": "ch10_4:Beim", "kind": "clip", "year": 2023, "src": "F26", "in": 183.0, "stand_in": "ESM-Hardware Artemis II (2023) statt ESM im Flug Artemis I 2022"},
+  "s015_ch10": {"id": "s015_ch10", "ch": "ch10", "at": "ch10_6:Sie", "kind": "clip", "year": 2024, "src": "F16", "in": 329.0},
+  "s038": {"id": "s038", "ch": "ch10", "at": "ch10_7", "kind": "clip", "year": 2024, "src": "F01", "in": 74.0},
+  "s017_ch10": [
+    {"id": "s017_ch10", "ch": "ch10", "at": "ch10_7:Rund", "kind": "clip", "year": 2024, "src": "F01", "in": 78.9},
+    {"id": "s017_ch10_b", "ch": "ch10", "at": 1246.37, "kind": "clip", "year": 2024, "src": "F29", "in": 69.5}
+  ],
+  "s039_p2": {"id": "s039_p2", "ch": "ch10", "at": 1263.56, "kind": "still", "year": 2025, "img": "I19", "motion": "in"},
+  "__overrides__": [
+    {"id": "s035", "reason": "Catalog không có shot sạch nào quay cảnh Airbus lắp ESM ở Bremen hay cận cảnh động cơ ArianeGroup (F25 không có shot sạch). F26 là phần cứng ESM thật cho Artemis II, nằm trong grp F26@135.2, không trùng s008_ch10. Hình đúng hạng mục ESM nên giữ nguyên."}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+ "ts": "2026-12-20T11:49:06",
+ "by": "opus",
+ "final_sha": "6d2443427077a4f1",
+ "metadata_sha": "4e6c126753957f82",
+ "srt_sha": "be91f3aadcfc6840",
+ "thumbs": {
+  "PA1-starliner-200m-vidiq93-vi-200-m-starliner-mat-dieu-khien.jpg": "1abd98b37c8151c0",
+  "PA2-doghouse-beweis-vidiq90-vi-cai-hop-nay-la-thu-pham.jpg": "0c007d0d3856db02"
+ },
+ "thumb_choice": null,
+ "vi_stale": "script.vi.md không ghi bản kịch bản đã tóm (qa/script_vi.json): chạy lại gemini_run.py --role script-vi"
+}

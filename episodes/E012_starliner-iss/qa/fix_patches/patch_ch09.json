@@ -1,0 +1,15 @@
+{
+  "s003_ch09": {"id": "s003_ch09", "ch": "ch09", "at": "ch09_3", "kind": "clip", "year": 2025, "src": "F24", "in": 316.6, "infocard": {"type": "time", "text": "31. März 2025 · Pressekonferenz", "at": 0.3}},
+  "s005_ch09_p2": {"id": "s005_ch09_p2", "ch": "ch09", "at": 1030.04, "kind": "clip", "year": 2024, "src": "F27", "in": 420.1},
+  "s005_ch09_p3": {"id": "s005_ch09_p3", "ch": "ch09", "at": 1036.22, "kind": "still", "year": 2024, "img": "P01", "anchor": {"x": 0.5, "y": 0.35}, "motion": "in"},
+  "s030": [
+    {"id": "s030", "ch": "ch09", "at": "ch09_6", "kind": "still", "year": 2026, "img": "P06", "anchor": {"x": 0.33, "y": 0.4}, "motion": "in"},
+    {"id": "s030_b", "ch": "ch09", "at": 1058.0, "kind": "clip", "year": 2024, "src": "F16", "in": 329.1}
+  ],
+  "s033": {"id": "s033", "ch": "ch09", "at": "ch09_7:Erst", "kind": "still", "year": 2026, "img": "D01", "anchor": {"x": 0.5, "y": 0.72}, "motion": "in"},
+  "s012_ch09": {"id": "s012_ch09", "ch": "ch09", "at": "ch09_8", "kind": "clip", "year": 2024, "src": "F14b", "in": 135.7},
+  "s013_ch09": {"id": "s013_ch09", "ch": "ch09", "at": "ch09_8:Die#2", "kind": "clip", "year": 2024, "src": "F14", "in": 119.1},
+  "s015_ch09": {"id": "s015_ch09", "ch": "ch09", "at": "ch09_9:Wilmore", "kind": "clip", "year": 2024, "src": "F03", "in": 418.1},
+  "s034": {"id": "s034", "ch": "ch09", "at": "ch09_9:Wir", "kind": "still", "year": 2026, "img": "P06", "anchor": {"x": 0.5, "y": 0.35}, "motion": "out"},
+  "__overrides__": []
+}

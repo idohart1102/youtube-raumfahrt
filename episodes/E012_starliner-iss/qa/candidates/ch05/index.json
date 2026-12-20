@@ -1,0 +1,375 @@
+{
+ "chapter": "ch05",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch05_2.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_2.s1",
+   "at": "ch05_2",
+   "seg": "ch05_2",
+   "text": "Die Hundehütten sind isoliert, damit die Leitungen in der Kälte des Alls warm bleiben.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F09@0.0*",
+     "src": "F09",
+     "start": 0.0,
+     "end": 5.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F09@5.0*",
+     "src": "F09",
+     "start": 5.0,
+     "end": 10.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F09@10.0*",
+     "src": "F09",
+     "start": 10.0,
+     "end": 15.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch05_2.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_2.s2",
+   "at": "ch05_2:Beim",
+   "seg": "ch05_2",
+   "text": "Beim Dauerfeuer hält dieselbe Isolierung die Wärme fest, wie eine Thermoskanne, die nichts mehr herauslässt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F09@5.0*",
+     "src": "F09",
+     "start": 5.0,
+     "end": 10.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F09@15.0*",
+     "src": "F09",
+     "start": 15.0,
+     "end": 20.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F09@20.0*",
+     "src": "F09",
+     "start": 20.0,
+     "end": 25.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch05_2.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_2.s3",
+   "at": "ch05_2:Die#6",
+   "seg": "ch05_2",
+   "text": "Die großen Triebwerke direkt daneben heizen den Kasten zusätzlich auf.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F09@15.0*",
+     "src": "F09",
+     "start": 15.0,
+     "end": 20.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F09@20.0*",
+     "src": "F09",
+     "start": 20.0,
+     "end": 25.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I26",
+     "src": "I26",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch05_4.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch05_4.s1",
+   "at": "ch05_4",
+   "seg": "ch05_4",
+   "text": "Sieben Wochen nach dem Andocken zünden die Teams die Triebwerke direkt an der Station.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I07",
+     "src": "I07",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch05_4.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch05_4.s2",
+   "at": "ch05_4:Bis",
+   "seg": "ch05_4",
+   "text": "Bis auf eines laufen alle Steuertriebwerke, und ihr Schub liegt fast im Normalbereich.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I07",
+     "src": "I07",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch05_4.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch05_4.s3",
+   "at": "ch05_4:Boeing",
+   "seg": "ch05_4",
+   "text": "Boeing hält das für ausreichend, um die Crew mit Calypso heimzubringen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I07",
+     "src": "I07",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch05_5.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_5.s1",
+   "at": "ch05_5",
+   "seg": "ch05_5",
+   "text": "Die Ingenieure der NASA widersprechen, weil sich das Verhalten der Teflondichtungen nicht vorhersagen lässt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F14@360.0*",
+     "src": "F14",
+     "start": 360.0,
+     "end": 366.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F14@366.0*",
+     "src": "F14",
+     "start": 366.0,
+     "end": 372.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F14@372.0*",
+     "src": "F14",
+     "start": 372.0,
+     "end": 378.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch05_5.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_5.s2",
+   "at": "ch05_5:Unklar",
+   "seg": "ch05_5",
+   "text": "Unklar bleibt, wie die Ventile beim Bremsmanöver vor dem Wiedereintritt reagieren und beim Abtrennen des Servicemoduls.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F14@360.0*",
+     "src": "F14",
+     "start": 360.0,
+     "end": 366.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F14@366.0*",
+     "src": "F14",
+     "start": 366.0,
+     "end": 372.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F14@372.0*",
+     "src": "F14",
+     "start": 372.0,
+     "end": 378.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch05_5.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_5.s3",
+   "at": "ch05_5:Bei#3",
+   "seg": "ch05_5",
+   "text": "Bei diesen Manövern gibt es keine Station mehr, an der man warten und neu zünden könnte.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F14@366.0*",
+     "src": "F14",
+     "start": 366.0,
+     "end": 372.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F14@372.0*",
+     "src": "F14",
+     "start": 372.0,
+     "end": 378.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F14@378.0*",
+     "src": "F14",
+     "start": 378.0,
+     "end": 384.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch05_5.s4",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch05_5.s4",
+   "at": "ch05_5:Mit",
+   "seg": "ch05_5",
+   "text": "Mit Wilmore und Williams an Bord gäbe es in diesem Moment keinen zweiten Versuch.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F14@372.0*",
+     "src": "F14",
+     "start": 372.0,
+     "end": 378.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F14@378.0*",
+     "src": "F14",
+     "start": 378.0,
+     "end": 384.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F14@384.0*",
+     "src": "F14",
+     "start": 384.0,
+     "end": 390.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch05_6.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch05_6.s1",
+   "at": "ch05_6",
+   "seg": "ch05_6",
+   "text": "Am Harmony-Modul hängt Calypso, startklar nach Ansicht von Boeing, für die NASA ein ungelöstes Rätsel.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "I07",
+     "src": "I07",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  }
+ ],
+ "tokens": 11660,
+ "frames": {
+  "file": 40,
+  "cache": 14
+ }
+}

@@ -1,0 +1,384 @@
+{
+ "chapter": "ch08",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch08_1.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch08_1.s1",
+   "at": "ch08_1",
+   "seg": "ch08_1",
+   "text": "Kurz vor dem Start von Crew-9 übernimmt Suni Williams das Kommando über die ISS, zum zweiten Mal in ihrer Laufbahn.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "P02",
+     "src": "P02",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "P10",
+     "src": "P10",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_01.jpg",
+   "id": "ch08_1.s1",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "ch08_1.s2",
+   "at": "ch08_1:Oleg",
+   "seg": "ch08_1",
+   "text": "Oleg Kononenko übergibt ihr die Station, und sie behält das Kommando bis in den März.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "P02",
+     "src": "P02",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "P10",
+     "src": "P10",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch08_2.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_2.s1",
+   "at": "ch08_2",
+   "seg": "ch08_2",
+   "text": "Frachter aus den USA und aus Russland versorgen die Station in regelmäßigen Abständen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F18@10.0*",
+     "src": "F18",
+     "start": 10.0,
+     "end": 15.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F18@15.0*",
+     "src": "F18",
+     "start": 15.0,
+     "end": 20.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F18@20.0*",
+     "src": "F18",
+     "start": 20.0,
+     "end": 25.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch08_2.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_2.s2",
+   "at": "ch08_2:Zusammen",
+   "seg": "ch08_2",
+   "text": "Zusammen mit Nick Hague kommt das NASA-Team von Crew-9 auf mehr als 150 Experimente und rund 900 Stunden Forschung.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F17@180.0*",
+     "src": "F17",
+     "start": 180.0,
+     "end": 185.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F17@185.0*",
+     "src": "F17",
+     "start": 185.0,
+     "end": 190.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F18@30.0*",
+     "src": "F18",
+     "start": 30.0,
+     "end": 35.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch08_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_3.s1",
+   "at": "ch08_3",
+   "seg": "ch08_3",
+   "text": "Im Winter steigen Williams und Wilmore gemeinsam aus, für fast fünfeinhalb Stunden im offenen All.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F19@20.0*",
+     "src": "F19",
+     "start": 20.0,
+     "end": 26.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F19@26.0*",
+     "src": "F19",
+     "start": 26.0,
+     "end": 32.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F19@32.0*",
+     "src": "F19",
+     "start": 32.0,
+     "end": 38.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch08_3.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_3.s2",
+   "at": "ch08_3:Danach",
+   "seg": "ch08_3",
+   "text": "Danach hat Williams insgesamt 62 Stunden bei Außeneinsätzen verbracht, mehr als jede andere Frau.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F19@26.0*",
+     "src": "F19",
+     "start": 26.0,
+     "end": 32.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F19@38.0*",
+     "src": "F19",
+     "start": 38.0,
+     "end": 44.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F19@44.0*",
+     "src": "F19",
+     "start": 44.0,
+     "end": 50.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch08_3.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_3.s3",
+   "at": "ch08_3:Den",
+   "seg": "ch08_3",
+   "text": "Den bisherigen Rekord hielt Peggy Whitson.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F19@38.0*",
+     "src": "F19",
+     "start": 38.0,
+     "end": 44.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F19@44.0*",
+     "src": "F19",
+     "start": 44.0,
+     "end": 50.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I06",
+     "src": "I06",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch08_6.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_6.s1",
+   "at": "ch08_6",
+   "seg": "ch08_6",
+   "text": "Mitte März trifft mit Crew-10 die Ablösung ein. Zwei Tage später legt Freedom mit Hague, Gorbunow, Wilmore und Williams ab.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F22@300.0*",
+     "src": "F22",
+     "start": 300.0,
+     "end": 305.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F22@305.0*",
+     "src": "F22",
+     "start": 305.0,
+     "end": 310.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F22@310.0*",
+     "src": "F22",
+     "start": 310.0,
+     "end": 315.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch08_6.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_6.s2",
+   "at": "ch08_6:Vor",
+   "seg": "ch08_6",
+   "text": "Vor der Küste von Tallahassee im Golf von Mexiko wassert die Kapsel am 18.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F22@315.0*",
+     "src": "F22",
+     "start": 315.0,
+     "end": 320.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F22@320.0*",
+     "src": "F22",
+     "start": 320.0,
+     "end": 325.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F30@60.0*",
+     "src": "F30",
+     "start": 60.0,
+     "end": 66.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_09.jpg",
+   "id": "ch08_6.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch08_6.s3",
+   "at": "ch08_6:März#2",
+   "seg": "ch08_6",
+   "text": "März 2025, und Delfine ziehen ihre Kreise um sie.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F30@66.0*",
+     "src": "F30",
+     "start": 66.0,
+     "end": 72.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F30@72.0*",
+     "src": "F30",
+     "start": 72.0,
+     "end": 78.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F30@78.0*",
+     "src": "F30",
+     "start": 78.0,
+     "end": 84.0,
+     "still": null
+    }
+   ]
+  }
+ ],
+ "tokens": 14900,
+ "frames": {
+  "file": 65,
+  "cache": 7
+ }
+}

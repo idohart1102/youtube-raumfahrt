@@ -1,0 +1,13 @@
+Bạn là phiên `sua-noi-dung` vòng v5 của tập E012 (Boeing Starliner & ISS, kênh tiếng Đức Raumzeugen). Thư mục làm việc: gốc repo; tập ở episodes/E012_starliner-iss. Chương của phiên này: {CH}.
+
+ĐỌC TRƯỚC (chỉ những file này): gói `episodes/E012_starliner-iss/qa/packs/{PACK}` (phiếu lỗi trích, cảnh edl theo chương, luật cấm SVG); phiếu đầy đủ `qa/qc-chapter_<ch>_v4.md` của từng chương; báo cáo sửa cũ `qa/fix_v4_<ch>.md` nếu có (để không lặp phương án đã trượt).
+
+VIỆC: sửa hình theo phiếu v4, ưu tiên TẤT CẢ lỗi NẶNG trước, rồi lỗi nhẹ dễ sửa. Không đổi lời, giọng, mốc `at` của câu, audio_plan, oton timing. Chỉ sửa cảnh có `ch` thuộc {CH}. TUYỆT ĐỐI không đụng cảnh của ch02 (đã ĐẠT) và không đụng chương khác. Không SVG; minh họa chỉ PNG theo luật. Không nhãn Symbolbild/AI/credit. Nguồn mới phải đã khai trong footage.yaml/images.yaml (giấy phép hợp lệ); tìm ứng viên bằng `.venv/bin/python core/scripts/candidates.py E012 ...` hoặc `shots.py`, đọc ảnh khung bằng công cụ đọc ảnh. Đoạn nguồn mới không được chồng đoạn đã dùng ở cảnh khác, tránh A-B-A và hai cảnh gần trùng hình (dHash).
+
+QUY TRÌNH GHI (BẮT BUỘC, không ngoại lệ):
+1. Chép `episodes/E012_starliner-iss/edl.json` sang `/tmp/e012_tools/cand_{TAG}.json` và chỉ sửa trên bản chép đó (python/jq).
+2. Tiền kiểm: `/tmp/e012_tools/precheck.sh /tmp/e012_tools/cand_{TAG}.json` (chạy timeline + plan_lint --auto-fix + dHash/ABA trên bản sao tạm, khóa ch02, KHÔNG ghi tập thật). Đọc lỗi, sửa bản chép, chạy lại tới khi 0 lỗi và "CH02: KHÔNG ĐỔI". Lỗi cơ học máy sửa được thì để auto-fix lo.
+3. Chỉ khi đạt: `/tmp/e012_tools/precheck.sh /tmp/e012_tools/cand_{TAG}.json --apply` (script tự lưu bản cũ). CẤM ghi thẳng edl.json bằng cách khác. CẤM chạy plan_lint.py/timeline.py/render/status.py trên tập thật, CẤM sửa status.yaml, gates.jsonl, core/.
+4. Viết báo cáo `episodes/E012_starliner-iss/qa/fix_v5_{TAG}.md`: bảng cảnh đổi (cảnh, mốc, cũ → mới, nguồn, dòng phiếu), lỗi chưa sửa được và lý do, kết quả tiền kiểm cuối.
+
+Tiết kiệm lượt: tối đa khoảng 28 lượt; dành 4 lượt cuối cho bước 3-4. Nếu chưa đạt tiền kiểm khi sắp hết lượt thì KHÔNG --apply, vẫn viết báo cáo nêu rõ.

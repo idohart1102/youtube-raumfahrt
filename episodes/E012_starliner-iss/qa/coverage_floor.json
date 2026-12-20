@@ -1,0 +1,288 @@
+{
+ "ok": true,
+ "total_s": 1214.8,
+ "total_ratio": 0.7629,
+ "total_vid_ratio": 0.6843,
+ "first6_ratio": 0.7949,
+ "min_window_ratio": 0.6615,
+ "floors": {
+  "video_min_total": 0.75,
+  "video_min_first6": 0.75,
+  "video_min_window": 0.65,
+  "by": "Sếp quyết 2026-12-17: ngoại lệ sàn cửa sổ 6 phút (66% vs 70%) cho chương kỹ thuật ch04-ch05, tổng tập 76% và 6p đầu 79% đều đạt"
+ },
+ "windows": [
+  {
+   "w0": 0.0,
+   "w1": 360.0,
+   "tag": "0:00-6:00",
+   "ratio": 0.7949,
+   "vid_ratio": 0.7603,
+   "floor": 0.75,
+   "ok": true,
+   "chapters": [
+    "ch00",
+    "ch01",
+    "ch02",
+    "ch03"
+   ]
+  },
+  {
+   "w0": 360.0,
+   "w1": 720.0,
+   "tag": "6:00-12:00",
+   "ratio": 0.6615,
+   "vid_ratio": 0.5936,
+   "floor": 0.65,
+   "ok": true,
+   "chapters": [
+    "ch03",
+    "ch04",
+    "ch05",
+    "ch06",
+    "ch07"
+   ]
+  },
+  {
+   "w0": 720.0,
+   "w1": 1080.0,
+   "tag": "12:00-18:00",
+   "ratio": 0.7872,
+   "vid_ratio": 0.6244,
+   "floor": 0.65,
+   "ok": true,
+   "chapters": [
+    "ch07",
+    "ch08",
+    "ch09",
+    "ch10"
+   ]
+  },
+  {
+   "w0": 1080.0,
+   "w1": 1214.8,
+   "tag": "18:00-20:14",
+   "ratio": 0.8836,
+   "vid_ratio": 0.8836,
+   "floor": 0.65,
+   "ok": true,
+   "chapters": [
+    "ch10"
+   ]
+  }
+ ],
+ "failed_windows": [],
+ "chapters": [
+  {
+   "ch": "ch00",
+   "dur_s": 66.0,
+   "real_s": 66.0,
+   "ratio": 1.0,
+   "vid_ratio": 1.0,
+   "stand_in_ratio": 0.0,
+   "illus_ratio": 0.0,
+   "floor": 0.75,
+   "short": false,
+   "non_real_segs": []
+  },
+  {
+   "ch": "ch01",
+   "dur_s": 100.6,
+   "real_s": 80.3,
+   "ratio": 0.7982,
+   "vid_ratio": 0.7982,
+   "stand_in_ratio": 0.1284,
+   "illus_ratio": 0.2018,
+   "floor": 0.75,
+   "short": false,
+   "non_real_segs": [
+    "ch01_1(minh họa)"
+   ]
+  },
+  {
+   "ch": "ch02",
+   "dur_s": 110.3,
+   "real_s": 56.8,
+   "ratio": 0.5146,
+   "vid_ratio": 0.4017,
+   "stand_in_ratio": 0.3264,
+   "illus_ratio": 0.3473,
+   "floor": 0.75,
+   "short": true,
+   "non_real_segs": [
+    "ch02_1(minh họa)",
+    "ch02_5(đúng)",
+    "ch02_6(minh họa)"
+   ]
+  },
+  {
+   "ch": "ch03",
+   "dur_s": 113.5,
+   "real_s": 113.5,
+   "ratio": 1.0,
+   "vid_ratio": 1.0,
+   "stand_in_ratio": 0.4675,
+   "illus_ratio": 0.0,
+   "floor": 0.75,
+   "short": false,
+   "non_real_segs": []
+  },
+  {
+   "ch": "ch04",
+   "dur_s": 96.9,
+   "real_s": 66.0,
+   "ratio": 0.681,
+   "vid_ratio": 0.681,
+   "stand_in_ratio": 0.3238,
+   "illus_ratio": 0.319,
+   "floor": 0.65,
+   "short": false,
+   "non_real_segs": [
+    "ch04_2(minh họa)",
+    "ch04_4(minh họa)"
+   ]
+  },
+  {
+   "ch": "ch05",
+   "dur_s": 114.5,
+   "real_s": 70.2,
+   "ratio": 0.6129,
+   "vid_ratio": 0.3992,
+   "stand_in_ratio": 0.1573,
+   "illus_ratio": 0.3871,
+   "floor": 0.65,
+   "short": true,
+   "non_real_segs": [
+    "ch05_1(minh họa)",
+    "ch05_3(minh họa)"
+   ]
+  },
+  {
+   "ch": "ch06",
+   "dur_s": 96.9,
+   "real_s": 71.5,
+   "ratio": 0.7381,
+   "vid_ratio": 0.7381,
+   "stand_in_ratio": 0.0,
+   "illus_ratio": 0.2619,
+   "floor": 0.65,
+   "short": false,
+   "non_real_segs": [
+    "ch06_3(minh họa)"
+   ]
+  },
+  {
+   "ch": "ch07",
+   "dur_s": 133.4,
+   "real_s": 90.0,
+   "ratio": 0.6747,
+   "vid_ratio": 0.6747,
+   "stand_in_ratio": 0.0,
+   "illus_ratio": 0.3253,
+   "floor": 0.65,
+   "short": false,
+   "non_real_segs": [
+    "ch07_1(minh họa)",
+    "ch07_2(minh họa)",
+    "ch07_8(minh họa)"
+   ]
+  },
+  {
+   "ch": "ch08",
+   "dur_s": 121.4,
+   "real_s": 66.9,
+   "ratio": 0.5513,
+   "vid_ratio": 0.4183,
+   "stand_in_ratio": 0.2548,
+   "illus_ratio": 0.4487,
+   "floor": 0.65,
+   "short": true,
+   "non_real_segs": [
+    "ch08_4(minh họa)",
+    "ch08_5(minh họa)"
+   ]
+  },
+  {
+   "ch": "ch09",
+   "dur_s": 125.5,
+   "real_s": 125.5,
+   "ratio": 1.0,
+   "vid_ratio": 0.6618,
+   "stand_in_ratio": 0.1618,
+   "illus_ratio": 0.0,
+   "floor": 0.65,
+   "short": false,
+   "non_real_segs": []
+  },
+  {
+   "ch": "ch10",
+   "dur_s": 135.7,
+   "real_s": 120.0,
+   "ratio": 0.8844,
+   "vid_ratio": 0.8844,
+   "stand_in_ratio": 0.5646,
+   "illus_ratio": 0.1156,
+   "floor": 0.65,
+   "short": false,
+   "non_real_segs": [
+    "ch10_2(minh họa)"
+   ]
+  }
+ ],
+ "short_chapters": [
+  {
+   "ch": "ch02",
+   "dur_s": 110.3,
+   "real_s": 56.8,
+   "ratio": 0.5146,
+   "vid_ratio": 0.4017,
+   "stand_in_ratio": 0.3264,
+   "illus_ratio": 0.3473,
+   "floor": 0.75,
+   "short": true,
+   "non_real_segs": [
+    "ch02_1(minh họa)",
+    "ch02_5(đúng)",
+    "ch02_6(minh họa)"
+   ]
+  },
+  {
+   "ch": "ch05",
+   "dur_s": 114.5,
+   "real_s": 70.2,
+   "ratio": 0.6129,
+   "vid_ratio": 0.3992,
+   "stand_in_ratio": 0.1573,
+   "illus_ratio": 0.3871,
+   "floor": 0.65,
+   "short": true,
+   "non_real_segs": [
+    "ch05_1(minh họa)",
+    "ch05_3(minh họa)"
+   ]
+  },
+  {
+   "ch": "ch08",
+   "dur_s": 121.4,
+   "real_s": 66.9,
+   "ratio": 0.5513,
+   "vid_ratio": 0.4183,
+   "stand_in_ratio": 0.2548,
+   "illus_ratio": 0.4487,
+   "floor": 0.65,
+   "short": true,
+   "non_real_segs": [
+    "ch08_4(minh họa)",
+    "ch08_5(minh họa)"
+   ]
+  }
+ ],
+ "achievable": {
+  "total": 0.75,
+  "first6": 0.75,
+  "window": 0.65,
+  "below_hard_min": false
+ },
+ "recommended_cmd": ".venv/bin/python core/scripts/status.py floor E012 --total 0.75 --first6 0.75 --window 0.65 --reason \"Sếp quyết <ngày>: ngoại lệ sàn tư liệu thật 1 lần từ tiền kiểm coverage\"",
+ "source": "gpt-review"
+}

@@ -1,0 +1,26 @@
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/docs/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/docs/**) instead (Edit rules cover all file-editing tools).
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/.agents/skills/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/.agents/skills/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in can end at any time from now until 2026-12-20. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+Thưa Sếp, em đã sửa xong 2 lỗi nặng của ch09. Bản sửa qua tiền kiểm với 0 lỗi mới, ch02 không bị đổi, và em đã `--apply` vào `edl.json` (bản cũ lưu ở `qa/edl_v4_backups/`). Chương chưa được render lại hay chấm lại sau khi sửa.
+
+**Cảnh đã đổi:**
+
+| Cảnh | Mốc trong chương | Cũ → Mới |
+|---|---|---|
+| s010c_ch09 (nặng) | 01:40.6–01:45.3 | Starliner rời trạm ngày 6/9/2024 (sai thời điểm) → phòng điều khiển trong ngày tiếp cận 6/6/2024 (F29@152.8), đúng câu „mất điều khiển cả 6 bậc tự do“ (sechs Freiheitsgrade) |
+| s299 (nặng, đoạn sau) | 01:45.3–01:49.9 | Cảnh rời trạm dùng hình đứng thay → phòng điều khiển cùng ngày (F29@163.4), bỏ khai `stand_in` |
+| s013_ch09 (nặng) | 02:03–02:13 | Quầy bán đồ ăn có băng rôn nhãn hàng và pizza → bàn họp báo lãnh đạo NASA và Boeing về chuyến CFT, 5/6/2024 (I110) |
+| s010_ch09 (nhẹ) | 01:36.6–01:40.6 | Giữ cảnh, thêm phóng về trái-dưới để đẩy chữ „NASA ● LIVE“ ra khỏi vùng logo R |
+
+**Phương án đã trượt tiền kiểm** (ghi trong báo cáo để vòng sau không lặp):
+- **Trang báo cáo PIT:** mỗi chương chỉ được tối đa 2 cảnh tài liệu và mỗi ảnh chỉ dùng 1 lần, mà ch09 đã có 2 cảnh tài liệu.
+- **Cảnh tàu ở xa lúc tiếp cận** (F01@140, F01@148, F29@177): máy báo trùng hình 100% với cảnh ở ch00, ch01 và ch10.
+
+**Lỗi chưa sửa:**
+- **s295** (sảnh trưng bày Artemis dưới câu nói về báo cáo chính thức, lỗi nhẹ): muốn thay bằng trang báo cáo thì vướng đúng hai luật trên. Hướng cho vòng sau: xin `reuse_ok` cho trang bìa D01 kèm ngoại lệ trần tài liệu, hoặc khai thêm ảnh thông cáo NASA ngày 19/2/2026.
+- **Các lỗi nhẹ khác** (Fincke dưới lời của Isaacman, Isaacman ở Farnborough, logo nguồn dưới logo R, cảnh flycam dài 18 s, cận Wilmore 46 s): chưa làm trong trần lượt.
+- **Hai việc về giọng** nằm ngoài phạm vi phiên vì phiên này không được đổi giọng: Whisper bỏ trống đoạn 01:01–01:30, và nghi đọc „räumte“ thay cho „räumt“. Cần người chạy máy nghe lại.
+
+**Còn lại:** một lỗi có sẵn từ trước ở s291 (ch10) không thuộc ch09 nên em không đụng. Ch09 cần render nháp lại rồi chấm `qc-chapter` vòng v5.
+
+Báo cáo đầy đủ ở `episodes/E012_starliner-iss/qa/fix_v5_ch09.md`.

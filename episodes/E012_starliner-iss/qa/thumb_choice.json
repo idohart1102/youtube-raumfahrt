@@ -1,0 +1,26 @@
+{
+ "offer": {
+  "1": {
+   "file": "PA1-starliner-200m-vidiq93-vi-200-m-starliner-mat-dieu-khien.jpg",
+   "sha": "1abd98b37c8151c0",
+   "vidiq": 93,
+   "ly_do": "T4 Con so (vidIQ 93, qc-thumbnail 94/100): toan canh tau Starliner that NASA PD tren nen quy dao Trai Dat, noi khoi va nhan dien tuc thi",
+   "chu_tren_anh": "200 M / STARLINER / STEUERUNG WEG? (200 m / Starliner: mat dieu khien?)",
+   "nguon": "I03 NASA PD (cutout) + bg-pa1-orbit.png (9router)",
+   "vi": "200-m-starliner-mat-dieu-khien"
+  },
+  "2": {
+   "file": "PA2-doghouse-beweis-vidiq90-vi-cai-hop-nay-la-thu-pham.jpg",
+   "sha": "0c007d0d3856db02",
+   "vidiq": 90,
+   "ly_do": "T2 Bang chung (vidIQ 90, qc-thumbnail 86/100): can canh macro hop doghouse + 2 hong day den co khung ngam vang, goc dieu tra ky thuat khac huong hoan toan",
+   "chu_tren_anh": "DIESE BOX / WAR SCHULD? (Cai hop nay la thu pham?)",
+   "nguon": "I03 NASA PD (macro crop 1603x887)",
+   "vi": "cai-hop-nay-la-thu-pham",
+   "khac_huong": "chu the & bo cuc: can canh macro chi tiet hop doghouse (to mo) vs toan canh tau tren quy dao (cang thang)"
+  }
+ },
+ "recommended": "1",
+ "offered_ts": "2026-12-18T01:50:12",
+ "pick": null
+}

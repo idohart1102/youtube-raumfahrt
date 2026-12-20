@@ -1,0 +1,88 @@
+{
+ "spec": "PA1-starliner-200m.json",
+ "episode": "E012",
+ "ts": "2026-12-17T20:43:26",
+ "errors": [],
+ "warnings": [
+  "subj: E008: chủ thể chưa tràn sát mép trên-dưới (từ 0% tới 90% chiều cao)"
+ ],
+ "layout": "T4",
+ "text_zone": "bl",
+ "brand": {
+  "channel_id": "raumzeugen",
+  "accent_color": "#FFD400",
+  "accent_name": "yellow",
+  "ice_color": "#8FD3FF",
+  "accessory_color": "#FFD400",
+  "text_zone_default": "bl"
+ },
+ "devices": "PA1-starliner-200m-devices.jpg",
+ "out": "PA1-starliner-200m.jpg",
+ "sha": "1abd98b37c8151c0",
+ "metrics": {
+  "text": [
+   {
+    "text": "200 M",
+    "contrast_p95": 19.3,
+    "bg_std": 0.02,
+    "bg_mean": 0.028
+   },
+   {
+    "text": "STARLINER",
+    "contrast_p95": 19.32,
+    "bg_std": 0.015,
+    "bg_mean": 0.027
+   },
+   {
+    "text": "STEUERUNG WEG?",
+    "contrast_p95": 7.93,
+    "bg_std": 0.075,
+    "bg_mean": 0.092
+   }
+  ],
+  "seam_jump": 0.031,
+  "seam_jump_1px": 0.008,
+  "bg_left_std": 0.2194,
+  "bg_full_std": 0.278,
+  "bg_left_hp_std": 0.03057,
+  "bg_full_hp_std": 0.0449
+ },
+ "ok": true,
+ "layers": [
+  {
+   "id": "bg",
+   "role": "bg",
+   "file": "bg-pa1-orbit.png",
+   "origin": "ai_bg",
+   "depicts": "generic",
+   "people": "none",
+   "prompt": "Cinematic documentary view of low Earth orbit from space, wide 16:9 composition. Left half is deep dark navy-black outer space filled with subtle crisp pinpoint stars and faint natural cosmic dust depth (not flat solid black). Bottom-right and right side feature the dramatic curved Earth horizon with a vivid glowing bright electric-blue atmospheric limb and softly lit sunlit white clouds over deep ocean blue. Clean empty background ready for compositing a spacecraft on the right. Strictly NO spacecraft, NO satellite, NO ISS, NO text, NO logos, NO people, NO lens flare.",
+   "model": "cx/gpt-image-2.6-sunburst",
+   "tool": "9router/cx/gpt-image-2.6-sunburst",
+   "runner": "gemini-4-neon-low",
+   "sha": "97e86bc2319ea05a"
+  },
+  {
+   "id": "subj",
+   "role": "subject",
+   "file": "starliner-i03-tilted-v2.png",
+   "origin": "real_cutout",
+   "source": "I03 NASA iss071e182991 (bearbeitet: freigestellt, gedreht)",
+   "license": "Public Domain (NASA)",
+   "people": "none",
+   "upscale": "none",
+   "sha": "28be687bd53afe3b"
+  },
+  {
+   "id": "grain",
+   "role": "atmo",
+   "origin": "code"
+  }
+ ],
+ "scene_note": "Ảnh thật NASA PD tàu Starliner CFT tách nền (I03 iss071e182991, xoay dựng thẳng) đặt trên nền không gian quỹ đạo Trái Đất (ai_bg) và nằm TRÊN lớp scrim tối để 100% thân tàu sáng rõ; con số 200 M là khoảng cách điểm chờ có thật trong facts.md (F16) và câu đầu kịch bản.",
+ "lines": [
+  "STARLINER",
+  "STEUERUNG WEG?"
+ ],
+ "stat": "200 M"
+}

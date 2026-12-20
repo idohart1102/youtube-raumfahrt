@@ -1,0 +1,673 @@
+{
+ "chapter": "ch10",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch10_1.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch10_1.s1",
+   "at": "ch10_1",
+   "seg": "ch10_1",
+   "text": "Für Boeing schlägt sich der Flug im Vertrag nieder. Im Herbst nach der Wasserung kürzt die NASA die fest zugesagten Starliner-Flüge von sechs auf vier.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F05@180.0*",
+     "src": "F05",
+     "start": 180.0,
+     "end": 186.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F05@186.0*",
+     "src": "F05",
+     "start": 186.0,
+     "end": 192.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F05@192.0*",
+     "src": "F05",
+     "start": 192.0,
+     "end": 198.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch10_1.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch10_1.s2",
+   "at": "ch10_1:Die#3",
+   "seg": "ch10_1",
+   "text": "Die beiden gestrichenen Flüge bleiben nur noch als Option im Vertrag.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F05@180.0*",
+     "src": "F05",
+     "start": 180.0,
+     "end": 186.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F05@186.0*",
+     "src": "F05",
+     "start": 186.0,
+     "end": 192.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F05@198.0*",
+     "src": "F05",
+     "start": 198.0,
+     "end": 204.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch10_1.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch10_1.s3",
+   "at": "ch10_1:Der#3",
+   "seg": "ch10_1",
+   "text": "Der nächste Starliner soll nur noch Fracht bringen, ohne Menschen an Bord.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F05@192.0*",
+     "src": "F05",
+     "start": 192.0,
+     "end": 198.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F05@198.0*",
+     "src": "F05",
+     "start": 198.0,
+     "end": 204.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F05@204.0*",
+     "src": "F05",
+     "start": 204.0,
+     "end": 210.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch10_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch10_3.s1",
+   "at": "ch10_3",
+   "seg": "ch10_3",
+   "text": "Menschen könnte die Kapsel frühestens 2028 wieder fliegen, so sieht es der Plan vor.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@720.0*",
+     "src": "F01",
+     "start": 720.0,
+     "end": 726.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@726.0*",
+     "src": "F01",
+     "start": 726.0,
+     "end": 732.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F01@732.0*",
+     "src": "F01",
+     "start": 732.0,
+     "end": 738.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch10_3.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch10_3.s2",
+   "at": "ch10_3:Um",
+   "seg": "ch10_3",
+   "text": "Um 2030 soll die ISS außer Dienst gehen, und das Zeitfenster für Starliner an der Station wird schmal.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@732.0*",
+     "src": "F01",
+     "start": 732.0,
+     "end": 738.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@738.0*",
+     "src": "F01",
+     "start": 738.0,
+     "end": 744.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F01@744.0*",
+     "src": "F01",
+     "start": 744.0,
+     "end": 750.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch10_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch10_4.s1",
+   "at": "ch10_4",
+   "seg": "ch10_4",
+   "text": "Ein Servicemodul voller Steuertriebwerke baut auch Europa, für die Orion-Kapsel der NASA.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F26@180.0*",
+     "src": "F26",
+     "start": 180.0,
+     "end": 185.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F26@185.0*",
+     "src": "F26",
+     "start": 185.0,
+     "end": 190.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F26@190.0*",
+     "src": "F26",
+     "start": 190.0,
+     "end": 195.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch10_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch10_4.s2",
+   "at": "ch10_4:Airbus",
+   "seg": "ch10_4",
+   "text": "Airbus montiert es in Bremen, die 24 Lageregelungstriebwerke liefert ArianeGroup aus Lampoldshausen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F26@180.0*",
+     "src": "F26",
+     "start": 180.0,
+     "end": 185.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F26@185.0*",
+     "src": "F26",
+     "start": 185.0,
+     "end": 190.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F26@190.0*",
+     "src": "F26",
+     "start": 190.0,
+     "end": 195.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch10_4.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch10_4.s3",
+   "at": "ch10_4:Beim",
+   "seg": "ch10_4",
+   "text": "Beim Flug Artemis I arbeitete das Modul nach Plan.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F26@185.0*",
+     "src": "F26",
+     "start": 185.0,
+     "end": 190.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F26@190.0*",
+     "src": "F26",
+     "start": 190.0,
+     "end": 195.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F26@195.0*",
+     "src": "F26",
+     "start": 195.0,
+     "end": 200.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch10_4.s4",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch10_4.s4",
+   "at": "ch10_4:Vergleichen",
+   "seg": "ch10_4",
+   "text": "Vergleichen lassen sich beide kaum, weil Bauweise und Hitzebelastung verschieden sind, und doch hat die NASA dieses Bauteil Europa anvertraut.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F26@190.0*",
+     "src": "F26",
+     "start": 190.0,
+     "end": 195.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F26@195.0*",
+     "src": "F26",
+     "start": 195.0,
+     "end": 200.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F26@200.0*",
+     "src": "F26",
+     "start": 200.0,
+     "end": 205.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_09.jpg",
+   "id": "ch10_5.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch10_5.s1",
+   "at": "ch10_5",
+   "seg": "ch10_5",
+   "text": "Für Butch Wilmore und Suni Williams war es der letzte Flug ihrer Laufbahn.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@300.0*",
+     "src": "F24",
+     "start": 300.0,
+     "end": 306.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F24@306.0*",
+     "src": "F24",
+     "start": 306.0,
+     "end": 312.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F24@312.0*",
+     "src": "F24",
+     "start": 312.0,
+     "end": 318.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_10.jpg",
+   "id": "ch10_5.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch10_5.s2",
+   "at": "ch10_5:Wilmore#2",
+   "seg": "ch10_5",
+   "text": "Wilmore verlässt die NASA fünf Monate nach der Rückkehr, nach 25 Jahren.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F24@312.0*",
+     "src": "F24",
+     "start": 312.0,
+     "end": 318.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F24@318.0*",
+     "src": "F24",
+     "start": 318.0,
+     "end": 324.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F24@324.0*",
+     "src": "F24",
+     "start": 324.0,
+     "end": 330.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_11.jpg",
+   "id": "ch10_6.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch10_6.s1",
+   "at": "ch10_6",
+   "seg": "ch10_6",
+   "text": "Williams geht zum Jahresende 2025 in den Ruhestand, nach 27 Jahren und insgesamt 608 Tagen im All.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F19@90.0*",
+     "src": "F19",
+     "start": 90.0,
+     "end": 95.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F19@95.0*",
+     "src": "F19",
+     "start": 95.0,
+     "end": 100.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F19@100.0*",
+     "src": "F19",
+     "start": 100.0,
+     "end": 105.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_12.jpg",
+   "id": "ch10_6.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch10_6.s2",
+   "at": "ch10_6:Sie",
+   "seg": "ch10_6",
+   "text": "Sie hat Calypso getauft, er hat sie geflogen, nach Hause gebracht hat sie keiner von beiden.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F19@100.0*",
+     "src": "F19",
+     "start": 100.0,
+     "end": 105.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F19@105.0*",
+     "src": "F19",
+     "start": 105.0,
+     "end": 110.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F19@110.0*",
+     "src": "F19",
+     "start": 110.0,
+     "end": 115.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_13.jpg",
+   "id": "ch10_7.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch10_7.s1",
+   "at": "ch10_7",
+   "seg": "ch10_7",
+   "text": "Die Protokolle jener Minuten vor der Station stehen heute im Bericht der NASA.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "D01",
+     "src": "D01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "F28@75.0*",
+     "src": "F28",
+     "start": 75.0,
+     "end": 80.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F28@80.0*",
+     "src": "F28",
+     "start": 80.0,
+     "end": 85.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_14.jpg",
+   "id": "ch10_7.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch10_7.s2",
+   "at": "ch10_7:Rund",
+   "seg": "ch10_7",
+   "text": "Rund zweihundert Meter vor dem Ziel hat Wilmore die Kapsel damals von Hand gehalten, bis sie andocken durfte.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F28@75.0*",
+     "src": "F28",
+     "start": 75.0,
+     "end": 80.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F28@80.0*",
+     "src": "F28",
+     "start": 80.0,
+     "end": 85.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F28@85.0*",
+     "src": "F28",
+     "start": 85.0,
+     "end": 90.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_15.jpg",
+   "id": "ch10_8.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch10_8.s1",
+   "at": "ch10_8",
+   "seg": "ch10_8",
+   "text": "Schreib in die Kommentare, ob du diese Fragen gestellt hättest – und lass ein Like da. Wir waren nicht dabei.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F29@150.0*",
+     "src": "F29",
+     "start": 150.0,
+     "end": 155.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F29@155.0*",
+     "src": "F29",
+     "start": 155.0,
+     "end": 160.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F29@160.0*",
+     "src": "F29",
+     "start": 160.0,
+     "end": 165.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_16.jpg",
+   "id": "ch10_8.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch10_8.s2",
+   "at": "ch10_8:Aber",
+   "seg": "ch10_8",
+   "text": "Aber die Protokolle waren es — und genau die holen wir hier auf dem Kanal wieder ans Licht.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F29@160.0*",
+     "src": "F29",
+     "start": 160.0,
+     "end": 165.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F29@165.0*",
+     "src": "F29",
+     "start": 165.0,
+     "end": 170.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F29@170.0*",
+     "src": "F29",
+     "start": 170.0,
+     "end": 175.0,
+     "still": null
+    }
+   ]
+  }
+ ],
+ "tokens": 27200,
+ "frames": {
+  "file": 116,
+  "cache": 26
+ }
+}

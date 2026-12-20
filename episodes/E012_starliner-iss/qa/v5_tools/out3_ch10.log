@@ -1,0 +1,20 @@
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/docs/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/docs/**) instead (Edit rules cover all file-editing tools).
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/.agents/skills/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/.agents/skills/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in can end at any time from now until 2026-12-20. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+Sếp ơi, em đã sửa xong lỗi nặng duy nhất của ch10 và đã ghi vào `edl.json`. Riêng vùng màn hình kết vẫn còn một lỗi có sẵn từ trước mà em chưa sửa được.
+
+**Đã sửa:**
+- **s247 (lỗi nặng):** câu Wilmore rời NASA trước đây đặt trên ảnh buổi tiếp khách, không nhận ra mặt ông. Em đổi sang ảnh **P01**: chân dung Wilmore rõ mặt trên ISS (NASA, phạm vi công cộng), máy đẩy vào chậm. Ảnh này đã khai trong `footage.yaml` và tập chưa dùng chỗ nào khác.
+- **s213 (lỗi nhẹ):** câu „im Bericht der NASA" (trong báo cáo của NASA) trước đây đặt trên cánh tay robot Canadarm2. Em đổi sang **D03**, một trang của báo cáo điều tra NASA 19/02/2026, phóng vào mục dữ liệu telemetry. Máy tự đổi mã cảnh này thành s308.
+
+**Tiền kiểm cuối:** 0 lỗi mới, ch02 không đổi, nên máy cho ghi (bản cũ lưu ở `qa/edl_v4_backups/`). Máy vẫn còn 1 lỗi có sẵn từ trước, chính là s291 dưới đây.
+
+**Chưa sửa:**
+- **s291 / vùng màn hình kết (2:07–2:28):** đoạn phim F15 vắt qua điểm cắt của phim gốc, nên capsule vẫn trôi và đuôi mô phỏng có chữ lọt vào 6 giây cuối. Em đã thử tách thành 4 cảnh nằm trọn từng shot. Lỗi vắt điểm cắt hết, nhưng máy so hình lại báo 3 cặp trùng nhau vì các khung gần đen giống hệt nhau, nên em bỏ bản tách.
+  - Bộ dựng hiện chưa có kiểu cảnh "nền tối thuần" cho màn hình kết, và sửa phần này phải đụng `core/`, nằm ngoài quyền của phiên.
+  - Em đề xuất: thêm kiểu cảnh nền tối vào core, hoặc cắt ngắn s291 rồi nối một nguồn tối khác và nhờ GPT xác nhận cho dùng lại.
+- **Hết lượt nên chưa làm, đều là lỗi nhẹ:** hai thẻ logo Boeing và NASA (s059, s230a), khung gần đen ở s297, khung đỡ trống ở s210, logo „NASA LIVE" đè logo R ở s290.
+- **Giữ nguyên:** cảnh thử thoát hiểm 2019 ở s288, vì đã khai là hình đứng thay và lời không khẳng định đó là bản mới.
+- **Ngoài phạm vi sửa hình:** Whisper ghi „Lager-/Lampholzhausen" là việc của khâu giọng.
+
+Báo cáo đầy đủ ở `episodes/E012_starliner-iss/qa/fix_v5_ch10.md`.

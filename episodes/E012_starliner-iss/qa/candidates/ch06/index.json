@@ -1,0 +1,384 @@
+{
+ "chapter": "ch06",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch06_1.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_1.s1",
+   "at": "ch06_1",
+   "seg": "ch06_1",
+   "text": "In Houston kommt die Führung der NASA am 24. August 2024 zur letzten Prüfung der Flugbereitschaft zusammen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F14b@29.0",
+     "src": "F14b",
+     "start": 30.0,
+     "end": 34.34,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F14b@34.3",
+     "src": "F14b",
+     "start": 34.34,
+     "end": 39.69,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F14b@39.7",
+     "src": "F14b",
+     "start": 39.69,
+     "end": 45.03,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch06_1.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_1.s2",
+   "at": "ch06_1:Die#2",
+   "seg": "ch06_1",
+   "text": "Die Runde entscheidet, dass Starliner ohne Besatzung zurückfliegt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F14b@34.3",
+     "src": "F14b",
+     "start": 34.34,
+     "end": 39.69,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F14b@129.0",
+     "src": "F14b",
+     "start": 130.0,
+     "end": 135.61,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F14b@135.6",
+     "src": "F14b",
+     "start": 135.61,
+     "end": 142.22,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch06_1.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_1.s3",
+   "at": "ch06_1:Wilmore",
+   "seg": "ch06_1",
+   "text": "Wilmore und Williams bleiben an der ISS. NASA-Chef Bill Nelson nennt die Entscheidung einstimmig und erinnert an Challenger und Columbia, die beiden verlorenen Shuttles.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F14b@129.0",
+     "src": "F14b",
+     "start": 130.0,
+     "end": 135.61,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F14b@135.6",
+     "src": "F14b",
+     "start": 135.61,
+     "end": 142.22,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F14b@142.2",
+     "src": "F14b",
+     "start": 142.22,
+     "end": 148.83,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch06_2.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_2.s1",
+   "at": "ch06_2",
+   "seg": "ch06_2",
+   "text": "Boeing hält seine Kapsel weiterhin für sicher, beugt sich aber der Entscheidung.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F14@119.0",
+     "src": "F14",
+     "start": 120.0,
+     "end": 126.27,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F14@126.3",
+     "src": "F14",
+     "start": 126.27,
+     "end": 133.53,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F14@133.5",
+     "src": "F14",
+     "start": 133.53,
+     "end": 140.8,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch06_2.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_2.s2",
+   "at": "ch06_2:Auf",
+   "seg": "ch06_2",
+   "text": "Auf dem Podium der Pressekonferenz sitzt an diesem Tag niemand von Boeing.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F14@119.0",
+     "src": "F14",
+     "start": 120.0,
+     "end": 126.27,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F14@126.3",
+     "src": "F14",
+     "start": 126.27,
+     "end": 133.53,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F14@133.5",
+     "src": "F14",
+     "start": 133.53,
+     "end": 140.8,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch06_2.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_2.s3",
+   "at": "ch06_2:Für#2",
+   "seg": "ch06_2",
+   "text": "Für den Heimflug müssten die Triebwerke mehrmals zünden, ohne Station in der Nähe und mit Menschen an Bord.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F14@126.3",
+     "src": "F14",
+     "start": 126.27,
+     "end": 133.53,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F14@133.5",
+     "src": "F14",
+     "start": 133.53,
+     "end": 140.8,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F14@140.8",
+     "src": "F14",
+     "start": 140.8,
+     "end": 145.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch06_2.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_2.s4",
+   "at": "ch06_2:Bewiesen",
+   "seg": "ch06_2",
+   "text": "Bewiesen ist kein Defekt, der diesen Flug gefährdet, ausschließen kann ihn aber auch niemand.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F14@126.3",
+     "src": "F14",
+     "start": 126.27,
+     "end": 133.53,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F14@133.5",
+     "src": "F14",
+     "start": 133.53,
+     "end": 140.8,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F14@140.8",
+     "src": "F14",
+     "start": 140.8,
+     "end": 145.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch06_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_4.s1",
+   "at": "ch06_4",
+   "seg": "ch06_4",
+   "text": "Eine leere Dragon als Rettungsboot hinaufzuschicken, hält die NASA nicht für nötig, weil an Bord kein Notfall herrscht.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F20@37.9",
+     "src": "F20",
+     "start": 40.0,
+     "end": 40.47,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F20@40.0",
+     "src": "F20",
+     "start": 40.0,
+     "end": 40.47,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F20@44.0",
+     "src": "F20",
+     "start": 44.03,
+     "end": 46.83,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch06_4.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch06_4.s2",
+   "at": "ch06_4:Stattdessen",
+   "seg": "ch06_4",
+   "text": "Stattdessen werden Wilmore und Williams Teil der Stammbesatzung und fliegen mit der nächsten regulären Mission heim, Crew-9.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F20@46.8",
+     "src": "F20",
+     "start": 46.83,
+     "end": 49.6,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F20@57.3",
+     "src": "F20",
+     "start": 57.33,
+     "end": 63.43,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F20@63.4",
+     "src": "F20",
+     "start": 63.43,
+     "end": 65.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch06_5.s1",
+   "size": [
+    1434,
+    382
+   ],
+   "tokens": 730,
+   "moc": "ch06_5.s1",
+   "at": "ch06_5",
+   "seg": "ch06_5",
+   "text": "Steve Stich, der das Commercial-Crew-Programm der NASA leitet, fasst die Abwägung in einem Satz zusammen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F14@479.0",
+     "src": "F14",
+     "start": 480.0,
+     "end": 486.4,
+     "still": null
+    }
+   ]
+  }
+ ],
+ "tokens": 12630,
+ "frames": {
+  "file": 53,
+  "cache": 13
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "ch01_1_iss_pma_ida": {
+  "id": "ch01_1_iss_pma_ida",
+  "attempts": 2,
+  "fallback": "nasa_real_or_minimal",
+  "options": [
+   "ảnh thật PD/CC/Wikimedia (tư liệu thật)",
+   "ảnh thật NASA/ESA xóa nền (PNG nền trong, lưu kho asset_library)"
+  ],
+  "reason": "trượt soi ảnh AI 2/2 lượt (v5.3): Rõ là mô hình 3D, không thấy chữ, logo hay watermark. Nền đen chuyển sắc và quầng sáng ngoài mép vi phạm yêu cầu PNG trong suốt. Ảnh tham chiếu chủ yếu cho thấy",
+  "ts": "2026-12-18T01:30:34"
+ },
+ "ch01_1_starliner_cft": {
+  "id": "ch01_1_starliner_cft",
+  "attempts": 2,
+  "fallback": "nasa_real_or_minimal",
+  "options": [
+   "ảnh thật PD/CC/Wikimedia (tư liệu thật)",
+   "ảnh thật NASA/ESA xóa nền (PNG nền trong, lưu kho asset_library)"
+  ],
+  "reason": "trượt soi ảnh AI 2/2 lượt (v5.3): Lỗi nặng: các ô pin xanh hiện trên mặt cong ở mép sau, thay vì chỉ nằm trên mặt đáy phẳng. Sửa prompt: giữ toàn bộ thành trụ trắng đến mép sau, đặt đĩa pin lùi ",
+  "ts": "2026-12-18T01:30:34"
+ },
+ "ch07_2b_feedback_loop": {
+  "id": "ch07_2b_feedback_loop",
+  "attempts": 2,
+  "fallback": "nasa_real_or_minimal",
+  "options": [
+   "ảnh thật PD/CC/Wikimedia (tư liệu thật)",
+   "ảnh thật NASA/ESA xóa nền (PNG nền trong, lưu kho asset_library)"
+  ],
+  "reason": "trượt soi ảnh AI 2/2 lượt (v5.3): Đúng ý đồ sa bàn 3D khái niệm; không chép ảnh tham chiếu, không có mặt người, chữ, logo hay watermark. Mép cắt còn vệt trắng, cyan và xanh đậm loang ra ngoài. S",
+  "ts": "2026-12-18T01:30:34"
+ },
+ "e012_ch02_fixed_price_blocks": {
+  "id": "e012_ch02_fixed_price_blocks",
+  "attempts": 2,
+  "fallback": "nasa_real_or_minimal",
+  "options": [
+   "ảnh thật PD/CC/Wikimedia (tư liệu thật)",
+   "ảnh thật NASA/ESA xóa nền (PNG nền trong, lưu kho asset_library)"
+  ],
+  "reason": "trượt soi ảnh AI 2/2 lượt (v5.3): Đúng bố cục sa bàn 3D trừu tượng, không chép ảnh tham chiếu; không có mặt người, chữ hay logo. Tuy nhiên, có mảng trắng răng cưa và đốm xanh ngoài mép khối. Sửa",
+  "ts": "2026-12-18T01:30:34"
+ },
+ "e012_ch02_starliner_cost_column": {
+  "id": "e012_ch02_starliner_cost_column",
+  "attempts": 2,
+  "fallback": "nasa_real_or_minimal",
+  "options": [
+   "ảnh thật PD/CC/Wikimedia (tư liệu thật)",
+   "ảnh thật NASA/ESA xóa nền (PNG nền trong, lưu kho asset_library)"
+  ],
+  "reason": "trượt soi ảnh AI 2/2 lượt (v5.3): Đúng ý minh họa chi phí tăng, không sao chép ảnh tham chiếu; không có mặt người, chữ, logo hay watermark. Mép tách nền bị răng cưa, có quầng trắng và đốm màu ng",
+  "ts": "2026-12-18T01:30:34"
+ },
+ "e012_doghouse_single_vs_full_3d": {
+  "id": "e012_doghouse_single_vs_full_3d",
+  "attempts": 2,
+  "fallback": "nasa_real_or_minimal",
+  "options": [
+   "ảnh thật PD/CC/Wikimedia (tư liệu thật)",
+   "ảnh thật NASA/ESA xóa nền (PNG nền trong, lưu kho asset_library)"
+  ],
+  "reason": "trượt soi ảnh AI 2/2 lượt (v5.3): Đúng bố cục so sánh và rõ là sa bàn 3D, không có chữ hay logo. Ảnh Starliner tham chiếu không cho thấy cụm vòi đẩy để đối chiếu chi tiết. Viền tách nền có đốm t",
+  "ts": "2026-12-18T01:30:34"
+ },
+ "e012_oxvalve_teflon_cutaway_3d": {
+  "id": "e012_oxvalve_teflon_cutaway_3d",
+  "attempts": 2,
+  "fallback": "nasa_real_or_minimal",
+  "options": [
+   "ảnh thật PD/CC/Wikimedia (tư liệu thật)",
+   "ảnh thật NASA/ESA xóa nền (PNG nền trong, lưu kho asset_library)"
+  ],
+  "reason": "trượt soi ảnh AI 2/2 lượt (v5.3): Mô hình CAD thể hiện vòng trắng thu hẹp đường dẫn, nhưng nền tối chuyển sắc và quầng xanh ngoài vật thể vi phạm yêu cầu nền trong suốt. Ảnh tham chiếu chỉ cho t",
+  "ts": "2026-12-18T01:30:34"
+ },
+ "e012_starliner_sm_doghouse_cutaway": {
+  "id": "e012_starliner_sm_doghouse_cutaway",
+  "attempts": 2,
+  "fallback": "nasa_real_or_minimal",
+  "options": [
+   "ảnh thật PD/CC/Wikimedia (tư liệu thật)",
+   "ảnh thật NASA/ESA xóa nền (PNG nền trong, lưu kho asset_library)"
+  ],
+  "reason": "trượt soi ảnh AI 2/2 lượt (v5.3): Rõ là mô hình 3D, không có người, chữ, logo hay watermark. Lỗi chặn: nền chuyển sắc tối và quầng sáng thay cho nền trong. Ảnh Starliner không cho thấy cụm bên t",
+  "ts": "2026-12-18T01:30:34"
+ },
+ "e012_whitesands_teststand_3d": {
+  "id": "e012_whitesands_teststand_3d",
+  "attempts": 2,
+  "fallback": "nasa_real_or_minimal",
+  "options": [
+   "ảnh thật PD/CC/Wikimedia (tư liệu thật)",
+   "ảnh thật NASA/ESA xóa nền (PNG nền trong, lưu kho asset_library)"
+  ],
+  "reason": "trượt soi ảnh AI 2/2 lượt (v5.3): Đúng chủ đề minh họa nguyên lý, không sao chép ảnh Starliner; ảnh tham chiếu không cho thấy động cơ để đối chiếu chi tiết. Không thấy người, chữ, logo hay water",
+  "ts": "2026-12-18T01:30:34"
+ },
+ "e012_sm_sep_burn_3d": {
+  "id": "e012_sm_sep_burn_3d",
+  "attempts": 2,
+  "fallback": "nasa_real_or_minimal",
+  "options": [
+   "ảnh thật PD/CC/Wikimedia (tư liệu thật)",
+   "ảnh thật NASA/ESA xóa nền (PNG nền trong, lưu kho asset_library)"
+  ],
+  "reason": "trượt soi ảnh AI 2/2 lượt (v5.3): Đúng loại tàu và thời đại 2024, phong cách mô hình 3D kỹ thuật rõ ràng, màu vật liệu khá tốt. Tuy nhiên, mô-đun dịch vụ sai chi tiết: các cụm doghouse bị biến t",
+  "ts": "2026-12-20T10:58:14"
+ },
+ "e012_sm_four_doghouses_3d": {
+  "id": "e012_sm_four_doghouses_3d",
+  "attempts": 2,
+  "fallback": "nasa_real_or_minimal",
+  "options": [
+   "ảnh thật PD/CC/Wikimedia (tư liệu thật)",
+   "ảnh thật NASA/ESA xóa nền (PNG nền trong, lưu kho asset_library)"
+  ],
+  "reason": "trượt soi ảnh AI 2/2 lượt (v5.3): Đúng dáng Starliner và rõ là mô hình 3D, nhưng có ký hiệu giả chữ trên dải đen và thân tàu kéo xuống gần 80% chiều cao khung. Sửa prompt: cấm cả ký hiệu giả chữ",
+  "ts": "2026-12-20T10:59:46"
+ }
+}

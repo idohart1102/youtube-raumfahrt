@@ -18,7 +18,7 @@ Trên mô-đun dịch vụ, phần mềm trên tàu lần lượt ngắt hết �
 
 Kế hoạch ban đầu là khoảng tám ngày trên trạm. Trên thực tế, Wilmore và nữ phi công của ông phải mất tới 286 ngày mới trở về – và không phải trên tàu của Boeing.
 
-Chuyện gì đã dẫn đến cơ sự này nay đều nằm trong hồ sơ – hãy đăng ký kênh Raumzeugen, chúng ta sẽ cùng nhau lật giở từng trang.
+Chuyện gì đã dẫn đến cơ sự này nay đều nằm trong hồ sơ – hãy đăng ký kênh này, chúng ta sẽ cùng nhau lật giở từng trang.
 
 ### 01:06 · Chương 1: Der Haltepunkt
 
@@ -192,4 +192,4 @@ Williams nghỉ hưu vào cuối năm 2025, sau 27 năm làm việc và tổng c
 
 Biên bản của những phút giây ấy trước cửa trạm nay đã nằm trong báo cáo của NASA. Cách đích khoảng hai trăm mét, Wilmore khi đó đã giữ ổn định khoang tàu bằng tay, cho đến khi được phép ghép nối.
 
-Hãy viết xuống phần bình luận xem bạn có đặt ra những câu hỏi ấy không – và để lại một lượt thích nhé. Chúng ta không có mặt ở đó. Nhưng những bản biên bản thì có. Đây là Raumzeugen.
+Hãy viết xuống phần bình luận xem bạn có đặt ra những câu hỏi ấy không – và để lại một lượt thích nhé. Chúng ta không có mặt ở đó. Nhưng những bản biên bản thì có — và chính những biên bản ấy là thứ chúng ta đưa trở lại ánh sáng ngay trên kênh này.

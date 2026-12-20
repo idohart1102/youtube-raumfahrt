@@ -1,0 +1,24 @@
+```json
+{
+  "s001_ch10": [
+    {"id": "s001_ch10", "ch": "ch10", "at": "ch10_1", "kind": "still", "year": 2014, "src": "I29", "move": "push_in", "archival": true},
+    {"id": "s001_ch10_r2", "ch": "ch10", "at": 1136.93, "kind": "still", "year": 2014, "src": "I34", "move": "pan_right", "archival": true}
+  ],
+  "s003_ch10": {"id": "s003_ch10", "ch": "ch10", "at": "ch10_1:Der#3", "kind": "clip", "year": 2022, "src": "F13", "in": 175.79},
+  "s059": {"id": "s059", "ch": "ch10", "at": "ch10_2", "kind": "still", "year": 2020, "src": "I31", "move": "push_in", "archival": true},
+  "s060": [
+    {"id": "s060", "ch": "ch10", "at": "ch10_2:Nach", "kind": "clip", "year": 2024, "src": "F01", "in": 186.15},
+    {"id": "s060_r2", "ch": "ch10", "at": 1163.27, "kind": "clip", "year": 2022, "src": "F13", "in": 210.44}
+  ],
+  "s006_ch10": {"id": "s006_ch10", "ch": "ch10", "at": "ch10_3", "kind": "still", "year": 2024, "src": "I32", "move": "push_in", "archival": true},
+  "s007_ch10": {"id": "s007_ch10", "ch": "ch10", "at": "ch10_3:Um", "kind": "clip", "year": 2022, "src": "F13", "in": 223.25},
+  "s035": {"id": "s035", "ch": "ch10", "at": "ch10_4:Airbus", "kind": "clip", "year": 2023, "src": "F25", "in": 36.63},
+  "s010_ch10": {"id": "s010_ch10", "ch": "ch10", "at": "ch10_4:Beim", "kind": "still", "year": 2022, "src": "I33", "move": "push_in", "archival": true},
+  "s038": {"id": "s038", "ch": "ch10", "at": "ch10_7", "kind": "still", "year": 2026, "src": "D01", "move": "pan_down", "archival": true},
+  "s017_ch10": {"id": "s017_ch10", "ch": "ch10", "at": "ch10_7:Rund", "kind": "clip", "year": 2024, "src": "F01", "in": 140.0},
+  "s127": {"id": "s127", "ch": "ch10", "at": 1246.37, "kind": "clip", "year": 2024, "src": "F01", "in": 163.08},
+  "s039": {"id": "s039", "ch": "ch10", "at": "ch10_8:Aber", "kind": "clip", "year": 2024, "src": "F01", "in": 232.31},
+  "s039_p2": {"id": "s039_p2", "ch": "ch10", "at": 1263.56, "kind": "clip", "year": 2024, "src": "F16", "in": 124.5},
+  "s039_p3": {"id": "s039_p3", "ch": "ch10", "at": 1271.74, "kind": "clip", "year": 2022, "src": "F13", "in": 182.72}
+}
+```

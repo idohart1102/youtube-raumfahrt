@@ -1,0 +1,120 @@
+# E012 Starliner — Assets (v3 fallback v5.3: 3 PASSED AI + 1 NASA PD real_cutout)
+ch01_1_starliner_cutout:
+  facts:
+  - F15
+  kind: sabaan
+  license: Public Domain (NASA)
+  origin: real_cutout
+  refs:
+  - media/raw/I03-Starliner-docked-ISS-Harmony.jpg
+  size: 1024x1024
+  source: 'NASA Public Domain (I03-Starliner-docked-ISS-Harmony.jpg, bearbeitet: freigestellt)'
+  year: 2024
+e012_bg_orbit_dark:
+  facts:
+  - F15
+  kind: illustration
+  origin: ai
+  prompt: 'Dark deep-space orbital background plate centered on #05080f void with a very soft, subtle curved Earth horizon limb glowing pale ice-blue
+    (#8fd3ff) in the far lower-right distance, sparse tiny crisp stars. Minimalist dark aerospace documentary background plate in deep midnight
+    navy-black (#05080f) with very subtle soft volumetric haze, faint cool ice-blue radial ambient glow (#8fd3ff at low opacity), and delicate
+    fine atmospheric grain. No text, no logos, no foreground objects, 16:9 widescreen composition.'
+  refs:
+  - media/raw/I03-Starliner-docked-ISS-Harmony.jpg
+  size: 1536x1024
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  year: 2024
+e012_bg_studio_dark:
+  facts:
+  - F15
+  kind: illustration
+  origin: ai
+  prompt: 'Dark technical studio backdrop for a space engineering 3D model, subtle deep blue-slate gradient vignette into #05080f. Minimalist
+    dark aerospace documentary background plate in deep midnight navy-black (#05080f) with very subtle soft volumetric haze, faint cool ice-blue
+    radial ambient glow (#8fd3ff at low opacity), and delicate fine atmospheric grain. No text, no logos, no foreground objects, 16:9 widescreen
+    composition.'
+  refs:
+  - media/raw/I03-Starliner-docked-ISS-Harmony.jpg
+  size: 1536x1024
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  year: 2024
+e012_oxline_vapor_bubbles_3d:
+  facts:
+  - F15
+  kind: sabaan
+  materials: ống inox mặt cắt đỏ gạch nhạt, chất lỏng cam nâu, bọt khí trong suốt ánh xanh nhạt
+  origin: ai
+  prompt: 'Mặt cắt ống dẫn oxy hóa có bọt khí bay hơi làm đứt dòng chảy; nối tiếp cảnh van (cùng bảng màu). 3D Technical Studio Model cutaway/diorama
+    on a pure transparent background (alpha channel). Matte-satin realistic aerospace materials, soft two-point studio lighting with crisp cool
+    ice-blue rim light (#8fd3ff) so it blends seamlessly over a #05080f dark background. Clean architectural/engineering visualization model,
+    100% clearly a technical 3D studio model — NO photorealistic film grain, NO lens flare, NO text labels, NO letters, NO numbers, NO watermarks.'
+  refs:
+  - media/raw/I15-Starliner-CFT-service-module-mate-2.jpg
+  size: 1024x1024
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  year: 2024
+e012_ox_valve_poppet_3d:
+  facts:
+  - F20
+  - F13
+  kind: sabaan
+  materials: thân van titan xám satin mặt cắt đỏ gạch nhạt, poppet thép không gỉ, gioăng Teflon (PTFE) trắng ngà mờ, cuộn solenoid đồng sẫm, đường dẫn oxy hóa N2O4 màu cam nâu
+  origin: ai
+  prompt: 'Cutaway of a compact spacecraft RCS thruster oxidizer valve (solenoid-actuated poppet valve, aerospace propulsion hardware, about fist-sized, NOT an industrial gate valve, NO handwheel): satin grey titanium body sliced in half with pale brick-red cut faces, dark copper solenoid coil, stainless poppet, a small off-white matte Teflon (PTFE) poppet seal ring clearly visible and intact at the valve seat, a clean open flow passage with orange-brown oxidizer liquid flowing through, a short feed line entering and leaving. Same palette as the follow-up pipe cutaway scenes. Object centred in the upper two thirds of the frame, empty space below. 3D Technical Studio Model cutaway/diorama on a pure transparent background (alpha channel). Matte-satin realistic aerospace materials, soft two-point studio lighting with crisp cool ice-blue rim light (#8fd3ff) so it blends seamlessly over a #05080f dark background. Clean engineering visualization model, 100% clearly a technical 3D studio model — NO photorealistic film grain, NO lens flare, NO text labels, NO letters, NO numbers, NO watermarks.'
+  refs:
+  - media/ref/F08_doghouse_90s.jpg
+  size: 1536x1024
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  year: 2024
+e012_ox_valve_seal_swollen_3d:
+  facts:
+  - F20
+  kind: sabaan
+  materials: thân van titan xám satin mặt cắt đỏ gạch nhạt, gioăng Teflon trắng ngà mềm phồng ánh nhiệt cam, dòng oxy hóa cam nâu bị bóp hẹp
+  origin: ai
+  prompt: 'Same compact spacecraft RCS oxidizer poppet valve cutaway as before (satin grey titanium body, pale brick-red cut faces, dark copper solenoid coil, NOT an industrial gate valve, NO handwheel), but now overheated: the small off-white Teflon (PTFE) poppet seal stays small and seated in its groove, with only ONE local edge softened and bulging slightly out into the flow passage, leaving a narrow gap (no large rolled folds, seal remains clearly a small ring); a warm soft orange heat glow around the seal area; the orange-brown oxidizer stream squeezed into a thin restricted trickle past the deformed seal. Object centred in the upper two thirds of the frame, empty space below. 3D Technical Studio Model cutaway/diorama on a pure transparent background (alpha channel). Matte-satin realistic aerospace materials, soft two-point studio lighting with crisp cool ice-blue rim light (#8fd3ff) so it blends seamlessly over a #05080f dark background. 100% clearly a technical 3D studio model — NO photorealistic film grain, NO lens flare, NO text labels, NO letters, NO numbers, NO watermarks.'
+  refs:
+  - media/ref/F08_doghouse_90s.jpg
+  size: 1536x1024
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  year: 2024
+e012_doghouse_pod_3d:
+  facts:
+  - F13
+  - F20b
+  kind: sabaan
+  materials: hộp doghouse bọc cách nhiệt trắng xám mờ, cụm vòi RCS nhỏ kim loại tối, vòi OMAC lớn hơn bên cạnh, tấm vỏ module dịch vụ trắng có hàng đinh tán
+  origin: ai
+  prompt: 'One complete Boeing Starliner service-module "doghouse" thruster pod as a technical 3D studio model, matching the reference test hardware: a tall rounded-rectangle insulated housing in matte off-white/light grey thermal blanket, mounted on a curved white service-module panel section, with a cluster of small dark-metal RCS thruster nozzles and plumbing inside the pod, and the larger OMAC engine nozzles directly beside it at the bottom. Subtle faint cyan arrows looping around the whole pod suggesting repeated heat cycles. Model occupies the upper two thirds of the frame, empty space below. Pure transparent background (alpha channel). Matte-satin realistic aerospace materials, soft two-point studio lighting with crisp cool ice-blue rim light (#8fd3ff) so it blends over a #05080f dark background. 100% clearly a technical 3D studio model — NO photorealistic film grain, NO lens flare, NO text labels, NO letters, NO numbers, NO logos, NO watermarks.'
+  refs:
+  - media/ref/F08_doghouse_90s.jpg
+  - media/raw/I15-Starliner-CFT-service-module-mate-2.jpg
+  size: 1536x1024
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  year: 2024
+e012_doghouse_heat_trapped_3d:
+  facts:
+  - F20
+  - F20a
+  kind: sabaan
+  materials: doghouse mặt cắt, lớp cách nhiệt trắng xám dày, bên trong ánh nhiệt cam đỏ dồn ứ, ống dẫn và van nhỏ, vòi OMAC lớn tối màu bên cạnh tỏa nhiệt
+  origin: ai
+  prompt: 'Cutaway of a Boeing Starliner service-module "doghouse" thruster pod as a technical 3D studio model: thick matte off-white insulation walls sliced open, inside the small RCS thrusters, feed lines and tiny valves glowing with trapped warm orange-red heat that cannot escape (like heat sealed inside a thermos flask), while the larger dark OMAC engine nozzle right next to the pod radiates additional soft orange heat into the box. Model occupies the upper two thirds of the frame, empty space below. Pure transparent background (alpha channel). Matte-satin realistic aerospace materials, soft two-point studio lighting with crisp cool ice-blue rim light (#8fd3ff) so it blends over a #05080f dark background. 100% clearly a technical 3D studio model — NO photorealistic film grain, NO lens flare, NO text labels, NO letters, NO numbers, NO logos, NO watermarks.'
+  refs:
+  - media/ref/F08_doghouse_90s.jpg
+  size: 1536x1024
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  year: 2024
+e012_sm_sep_burn_3d:
+  facts:
+  - F18
+  kind: sabaan
+  materials: khoang Starliner vỏ trắng sứ mờ + dải xanh lam, đáy chắn nhiệt tối; mô-đun dịch vụ hình trụ ngắn vỏ trắng, pin mặt trời xanh cobalt lưới cell ở đáy, cụm doghouse trắng xám, vòi động cơ kim loại tối; mép trước SM đỏ cam phát sáng do nhiệt
+  origin: ai
+  prompt: 'Technical 3D studio model of the Boeing Starliner spacecraft at the moment of service-module separation before re-entry, matching the reference spacecraft: in the upper-left, the crew capsule (matte off-white porcelain shell with a thin blue stripe band, dark heat shield underneath) moving away; in the lower-right, the short cylindrical service module (matte white shell, dark cobalt-blue solar cell array with visible cell grid on its aft face, off-white insulated "doghouse" thruster pods around the rim with dark-metal nozzles) tumbling away and slightly tilted, clearly burning up from re-entry heating: its whole leading side glowing bright orange-red and white-hot, a thick orange-yellow plasma sheath wrapping that side and streaming back into a long fiery tail toward the upper right, several solar-cell panels and doghouse pieces breaking off as glowing fragments. The capsule stays cool, intact and unheated. Clear gap between capsule and service module. Both objects occupy the upper two thirds of the frame, empty space below. Pure transparent background (alpha channel). Matte-satin realistic aerospace materials, soft two-point studio lighting with crisp cool ice-blue rim light (#8fd3ff) so it blends over a #05080f dark background. 100% clearly a technical 3D studio model — NO photorealistic film grain, NO lens flare, NO Earth photo, NO text labels, NO letters, NO numbers, NO logos, NO watermarks.'
+  refs:
+  - media/raw/I191-KSC-20191016-PH-BOE01_0001.jpg
+  - media/raw/I03-Starliner-docked-ISS-Harmony.jpg
+  size: 1536x1024
+  tool: 9router/cx/gpt-image-2.6-sunburst
+  year: 2024

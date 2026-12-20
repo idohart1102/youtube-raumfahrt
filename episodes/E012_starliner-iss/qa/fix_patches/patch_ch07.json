@@ -1,0 +1,25 @@
+{
+  "s018_ch07": [
+    {"id": "s018_ch07", "ch": "ch07", "at": "o05", "kind": "clip", "year": 2024, "src": "F29", "in": 69.0, "stand_in": "Kontrollraum Houston, CFT Juni 2024 (Funkspruch 31.08.2024 ohne Kamerabild)"},
+    {"id": "s018_ch07_b", "ch": "ch07", "at": 726.77, "kind": "still", "year": 2024, "img": "P01", "motion": "in", "stand_in": "Butch Wilmore an Bord der ISS, Juni 2024"}
+  ],
+  "s046": {"id": "s046", "ch": "ch07", "at": "ch07_2", "kind": "clip", "year": 2024, "src": "F01", "in": 78.4, "stand_in": "Starliner über der Erde, Anflug Juni 2024 (nicht das Netz-Echo Ende August)"},
+  "s022_ch07": {"id": "s022_ch07", "ch": "ch07", "at": "ch07_3:Eine", "kind": "clip", "year": 2024, "src": "F28", "in": 97.9, "stand_in": "ISS-Andockring aus CFT-Kamerafeed Juni 2024, nicht das Abdocken"},
+  "s023_ch07": {"id": "s023_ch07", "ch": "ch07", "at": "ch07_3:Suni", "kind": "still", "year": 2024, "img": "P02", "motion": "in", "stand_in": "Suni Williams an Bord der ISS, Nov. 2024"},
+  "s022": {"id": "s022", "ch": "ch07", "at": "o06", "kind": "clip", "year": 2024, "src": "F15", "in": 645.0},
+  "s025_ch07": {"id": "s025_ch07", "ch": "ch07", "at": "ch07_4", "kind": "clip", "year": 2024, "src": "F16", "in": 244.5},
+  "s027_ch07": {"id": "s027_ch07", "ch": "ch07", "at": "ch07_4:Für", "kind": "clip", "year": 2024, "src": "F16", "in": 251.0},
+  "s030_ch07": {"id": "s030_ch07", "ch": "ch07", "at": "ch07_5", "kind": "clip", "year": 2024, "src": "F16", "in": 354.9},
+  "s031_ch07": {"id": "s031_ch07", "ch": "ch07", "at": "ch07_5:Airbags", "kind": "still", "year": 2024, "img": "I28", "motion": "in"},
+  "s032_ch07": {"id": "s032_ch07", "ch": "ch07", "at": "ch07_5:Die", "kind": "still", "year": 2022, "img": "I27", "motion": "out", "stand_in": "Suni Williams mit Starliner, Dez. 2022"},
+  "s025": {"id": "s025", "ch": "ch07", "at": "o07", "kind": "clip", "year": 2024, "src": "F27", "in": 418.3},
+  "s037_ch07": [
+    {"id": "s037_ch07", "ch": "ch07", "at": "ch07_7:Zena", "kind": "still", "year": 2024, "img": "P08", "motion": "in"},
+    {"id": "s037_ch07_b", "ch": "ch07", "at": 834.3, "kind": "still", "year": 2019, "img": "P09", "motion": "out", "stand_in": "Offizielles Porträt Stephanie Wilson, 2019"}
+  ],
+  "s047": [
+    {"id": "s047", "ch": "ch07", "at": "ch07_8", "kind": "clip", "year": 2025, "src": "F22", "in": 30.0, "stand_in": "Dragon-Anflug an die ISS, Crew-10 März 2025, nicht Crew-9"},
+    {"id": "s047_b", "ch": "ch07", "at": 853.8, "kind": "still", "year": 2024, "img": "I08", "motion": "in", "stand_in": "CFT-Crewporträt Williams und Wilmore"}
+  ],
+  "__overrides__": []
+}

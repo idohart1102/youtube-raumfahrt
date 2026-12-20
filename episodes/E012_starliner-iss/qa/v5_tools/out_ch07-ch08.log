@@ -1,0 +1,32 @@
+[CẢNH BÁO QUỸ LƯỢT OPUS v1.2.0] E012: 1095/1400 lượt Opus (cảnh báo ≥ 400, dừng cứng ≥ 1400, Sếp cộng +800) — kiểm tra vòng lặp sớm trước khi chạm trần 1400!
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/docs/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/docs/**) instead (Edit rules cover all file-editing tools).
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/.agents/skills/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/.agents/skills/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in can end at any time from now until 2026-12-20. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+Sếp ơi, em **chưa sửa được gì** cho ch07 và ch08. Phiên này không được cấp quyền: chép edl.json sang `/tmp/e012_tools/`, chạy `precheck.sh` (kể cả `--help`), chạy `.venv/bin/python` (candidates.py, shots.py), và ghi báo cáo `qa/fix_v5_ch07-ch08.md` đều bị chặn vì cần duyệt. Không có tiền kiểm thì theo quy trình em không được `--apply`, nên `edl.json`, `status.yaml`, `gates.jsonl`, `core/` vẫn y nguyên, ch02 cũng không đổi.
+
+Em chỉ đọc được tài liệu nên dùng phần đó để soạn phương án. Phiên sau có quyền thì chỉ việc áp rồi chạy tiền kiểm.
+
+**Hai điều em đã xác minh:**
+- **s300 (ch07, o05) đặt sai tàu.** Ảnh I76 thật ra là Dragon Endeavour chụp ngày 2/5/2024, theo ghi chú NASA trong footage.yaml. Trường `stand_in` lại ghi "Starliner nahe ISS" (Starliner gần ISS), như vậy là sai. Lỗi nặng phiếu ghi là đúng.
+- **F16 không có cảnh chạm đất.** Danh mục cảnh chỉ tới khoảng 425 s, toàn là khoang đang treo dù, nên cắt lại clip nào trong F16 cũng không sửa được s281.
+
+**Phương án cho 10 lỗi nặng.** Tất cả nguồn đã khai trong footage.yaml, giấy phép NASA PD. Các ảnh I05, I17, I23, I25, I43, I68, P01, P02 chưa dùng ở đâu trong edl.
+
+| Cảnh | Phương án |
+|---|---|
+| s281 „Airbags… landet sicher“ (túi khí đỡ cú chạm, Calypso hạ cánh an toàn) | Thay bằng ảnh I05: khoang Calypso đã nằm trên mặt đất White Sands, đêm 6–7/9/2024. Em đã mở ảnh xem, khớp lời. |
+| s300 o05 | Bỏ I76. Thay bằng ảnh Starliner đang tiếp cận hoặc cập trạm tháng 6/2024. Chưa chọn được ảnh cụ thể vì phải chạy máy kiểm chồng đoạn và trùng hình. Sửa luôn chữ trong `stand_in`. |
+| s045, câu mở chương „Lautsprecher in Starliner“ (loa trong Starliner) | Ảnh I22 (nội thất Starliner) nếu rút I22 khỏi cảnh đang dùng. Nếu không, dùng P01 (Wilmore trên ISS 6/2024) kèm `stand_in`. |
+| s023, chữ mốc đè áo người tiền cảnh | Đổi sang đoạn phòng điều khiển không có người sát đáy: F15@741.4 hoặc F15@705.0. |
+| s030_ch07, khoang sát đáy | Đổi sang F16@398.0: khoang ở cao, thấy đủ 3 dù. Sửa luôn lỗi nhẹ „drei Fallschirme“ (ba chiếc dù). |
+| s121 Wilson | Căn khung lại (anchor y 0,6, motion out). Nếu vẫn đè chữ thì thay bằng I23 (Dragon Freedom của Crew-9). |
+| s122, câu mở ch08 (Williams nhận chỉ huy) | Thay cảnh phóng Crew-9 bằng P02 (Williams trên ISS 11/2024) kèm `stand_in`. Footage.yaml không có tư liệu lễ bàn giao ngày 22/9. |
+| s051 + s139, câu rẽ chương (Wilmore bác chữ „gestrandet“, tức mắc kẹt) | Dùng F18@46.7 (Wilmore và Williams cầm micrô nói vào camera, 2025), nối sang ảnh I68 (hai người, 2025), kèm `stand_in`. |
+| s303 Whitson | Căn khung lại (anchor y 0,1, motion out) để chừa chỗ cho chữ mốc. |
+| s304, chân dung ESA | Thay bằng ảnh I25 (module Columbus). Sửa luôn 2 lỗi nhẹ: hình không nhận ra Columbus, và chân dung Maurer hiện sớm. |
+
+**Cần MrBeast hoặc người chạy máy làm một trong hai việc:**
+1. Mở lại phiên này, cấp quyền ghi vào `/tmp/e012_tools/` và chạy `precheck.sh`.
+2. Hoặc người chạy máy tự áp bảng trên qua precheck.
+
+Nếu muốn s122 khớp đúng lễ bàn giao chỉ huy ngày 22/9/2024 thì cần bước `tu-lieu` tải thêm tư liệu NASA về buổi lễ đó.

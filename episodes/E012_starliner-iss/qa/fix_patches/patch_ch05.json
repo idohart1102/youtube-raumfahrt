@@ -1,0 +1,22 @@
+{
+  "s056": {"id": "s056", "ch": "ch05", "at": "ch05_1", "kind": "still", "year": 2023, "img": "I14", "motion": "in", "stand_in": "Starliner CFT Crew-/Servicemodul-Montage Jan 2023 (Hardware des Flugs, kein Ventil-Detail)"},
+  "s056_b": [
+    {"id": "s056_b", "ch": "ch05", "at": 483.4, "kind": "clip", "year": 2019, "src": "F09", "in": 15.0, "stand_in": "Starliner Kapsel/Servicemodul-Montage 2019 (gleiche Bauart)"},
+    {"id": "s056_b_b", "ch": "ch05", "at": 487.6, "kind": "clip", "year": 2019, "src": "F09", "in": 29.1, "stand_in": "Starliner Servicemodul von unten, Montage 2019"}
+  ],
+  "s056_c": {"id": "s056_c", "ch": "ch05", "at": 489.4, "kind": "clip", "year": 2019, "src": "F08", "in": 122.4, "stand_in": "Kontrollraum Heißfeuertest Servicemodul 2019"},
+  "s056_d": {"id": "s056_d", "ch": "ch05", "at": 495.4, "kind": "clip", "year": 2019, "src": "F09", "in": 31.6, "stand_in": "Starliner Kapsel über Servicemodul, Montage 2019"},
+  "s005_ch05": {"id": "s005_ch05", "ch": "ch05", "at": "ch05_2", "kind": "still", "year": 2023, "img": "I15", "motion": "out", "stand_in": "Starliner CFT Servicemodul Nahaufnahme Jan 2023 (Triebwerksgehäuse)"},
+  "s057": [
+    {"id": "s057", "ch": "ch05", "at": "ch05_3", "kind": "clip", "year": 2019, "src": "F08", "in": 139.9, "stand_in": "Heißfeuertest Servicemodul 2019, Kontrollraum (Triebwerkstests vor dem Flug)"},
+    {"id": "s057_b", "ch": "ch05", "at": 527.3, "kind": "clip", "year": 2024, "src": "F28", "in": 83.6}
+  ],
+  "s062": {"id": "s062", "ch": "ch05", "at": "ch05_4", "kind": "clip", "year": 2024, "src": "F15", "in": 607.6, "stand_in": "Starliner-Kontrollraum Sept 2024 (nicht der Testtag 27.07.2024)"},
+  "s016": [
+    {"id": "s016", "ch": "ch05", "at": 542.82, "kind": "clip", "year": 2024, "src": "F01", "in": 74.05},
+    {"id": "s016_b", "ch": "ch05", "at": 549.82, "kind": "still", "year": 2024, "img": "I08", "motion": "in"}
+  ],
+  "s010_ch05": {"id": "s010_ch05", "ch": "ch05", "at": "ch05_5:Bei#3", "kind": "clip", "year": 2024, "src": "F14", "in": 126.3},
+  "s017": {"id": "s017", "ch": "ch05", "at": "ch05_6", "kind": "still", "year": 2024, "img": "I03", "motion": "out"},
+  "__overrides__": []
+}

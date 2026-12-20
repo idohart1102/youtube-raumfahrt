@@ -1,0 +1,27 @@
+```json
+{
+  "replace": [
+    {
+      "id": "s148",
+      "ch": "ch02",
+      "at": "167.18",
+      "kind": "still",
+      "img": "I44",
+      "motion": "in",
+      "year": 2014,
+      "anchor": {"x": 0.5, "y": 0.4}
+    },
+    {
+      "id": "s013_ch02",
+      "ch": "ch02",
+      "at": "ch02_5:Der#2",
+      "kind": "still",
+      "img": "I45",
+      "motion": "in",
+      "year": 2023,
+      "anchor": {"x": 0.5, "y": 0.3}
+    }
+  ],
+  "remove": ["s013_ch02_s1"]
+}
+```

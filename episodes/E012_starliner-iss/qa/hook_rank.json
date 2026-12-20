@@ -1,0 +1,90 @@
+{
+ "rank": [
+  "h3",
+  "h6",
+  "h4",
+  "h7",
+  "h9",
+  "h5",
+  "h1",
+  "h2",
+  "h8",
+  "h10"
+ ],
+ "note": "h3 mở phim mạnh nhất nhờ đường cong Trái Đất cắt chéo khung hình, con tàu nổi bật trên nền đen và không có logo hay chữ làm phân tâm, khiến người xem muốn biết nó đang tiến về đâu.",
+ "candidates": [
+  {
+   "id": "h1",
+   "src": "F28",
+   "in": 25.0,
+   "dur": 5,
+   "note": "Starliner treo trước ISS, cận cảnh tiếp cận 06/2024"
+  },
+  {
+   "id": "h2",
+   "src": "F29",
+   "in": 35.0,
+   "dur": 5,
+   "note": "Góc camera ISS nhìn Starliner tiến sát, nền Trái Đất"
+  },
+  {
+   "id": "h3",
+   "src": "I01",
+   "in": 0.0,
+   "dur": 5,
+   "note": "Ảnh Starliner tiến về ISS, đẩy chậm vào mô-đun dịch vụ"
+  },
+  {
+   "id": "h4",
+   "src": "I02",
+   "in": 0.0,
+   "dur": 5,
+   "note": "Starliner tiếp cận, góc 2, tàu nhỏ giữa nền đen"
+  },
+  {
+   "id": "h5",
+   "src": "F01",
+   "in": 75.0,
+   "dur": 5,
+   "note": "Khoảnh khắc tiếp cận cuối trong ngày ghép nối"
+  },
+  {
+   "id": "h6",
+   "src": "F03",
+   "in": 610.0,
+   "dur": 5,
+   "note": "Atlas V cất cánh với Starliner, góc riêng"
+  },
+  {
+   "id": "h7",
+   "src": "F15",
+   "in": 1205.0,
+   "dur": 5,
+   "note": "Calypso trống rời ISS 09/2024"
+  },
+  {
+   "id": "h8",
+   "src": "F16",
+   "in": 335.0,
+   "dur": 5,
+   "note": "Ba dù mở trên New Mexico ban đêm"
+  },
+  {
+   "id": "h9",
+   "src": "F30",
+   "in": 65.0,
+   "dur": 5,
+   "note": "Cá heo bơi quanh Freedom sau khi đáp biển"
+  },
+  {
+   "id": "h10",
+   "src": "F23",
+   "in": 245.0,
+   "dur": 5,
+   "note": "Freedom chạm mặt biển vịnh Mexico 18/03/2025"
+  }
+ ],
+ "by": "cx/gpt-6.2-sol",
+ "ts": "2026-12-17T18:07:08",
+ "sheet_sha": "933aa80f575f"
+}

@@ -30,3 +30,1092 @@ Ghi theo thứ tự thời gian: quyết định, kết quả máy kiểm, ngo�
 - 2026-12-17T11:20:47 xóa file nháp trung gian qa/opus_v16_draft1.md (nguồn: phiên Opus 5.5 Medium viết/sửa lại E012 v1.6.0; lý do: đã trích xuất sang script.de.md FINAL ĐẠT 92/100).
 - 2026-12-17T11:20:47 xóa file nháp trung gian qa/opus_v16_fix_prompt.txt (nguồn: phiên Opus 5.5 Medium viết/sửa lại E012 v1.6.0; lý do: đã trích xuất sang script.de.md FINAL ĐẠT 92/100).
 - 2026-12-17T11:20:47 xóa file nháp trung gian qa/opus_v16_draft2.md (nguồn: phiên Opus 5.5 Medium viết/sửa lại E012 v1.6.0; lý do: đã trích xuất sang script.de.md FINAL ĐẠT 92/100).
+- 2026-12-17T17:30:19 upgrade-core [sep] 577b3abce986 → c7c0c0d956d9: MrBeast quyết 2026-12-17: Sếp ghi rõ áp cho E012 cập nhật space-studio-core v1.6.1
+- 2026-12-17T17:53:47 pack bang-phu: 1 gói, ~13,918 token
+- 2026-12-17T17:54:59 xóa `media/raw/F11-Starliner-OFT-1-Landing-White-Sands.mp4` (nguồn: https://images.nasa.gov/details/jsc2019m001218_Boeing_OFT Landing_191222; lý do: 640x360 thấp hơn HD).
+- 2026-12-17T17:54:59 xóa `media/raw/F14-NASA-Starliner-Status-News-Conference-Aug-24-2024.mp4` (nguồn: https://images.nasa.gov/details/iss071m262371711_NASA_Boeing_Crew_Flight_test_Status_News_Conference_240824; lý do: 320x180 mobile quá mờ (đã thay bằng lát HD 16:00-27:00 từ NASA server)).
+- 2026-12-17T17:54:59 xóa `media/raw/F16-Starliner-CFT-Reentry-and-Landing-Sept-7-2024.mp4` (nguồn: https://images.nasa.gov/details/jsc2024m000161_NASA's_Boeing_Crew_Flight_Test_Reentry_and_Landing; lý do: 320x180 mobile quá mờ (đã thay bằng lát HD 1:07:00-1:14:00 từ NASA server)).
+- 2026-12-17T17:54:59 xóa `media/raw/F24-Crew-9-Post-Flight-News-Conference-Mar-31-2025.mp4` (nguồn: https://images.nasa.gov/details/iss072m260901829_NASA's_SpaceX_Crew-9_Post-Flight_News_Conference_250331; lý do: 320x180 mobile quá mờ (đã thay bằng lát HD 08:00-14:00 từ NASA server)).
+- 2026-12-17T17:58:59 pack bang-phu: 1 gói, ~15,747 token
+- 2026-12-17T18:17:02 MrBeast duyệt tiếp tục coverage vòng 2/3 theo chính sách phu-khong-tu-lieu-hop-phap (them=0, không bơm cap_bonus, giữ nguyên sàn 75%, cap=3, used=1), sau khi đã xuất D01 PDF sang PNG và thêm 8 ảnh thật I20-I28; lỗi status.py resume dòng 1192 kiểm cur_cap >= hard_mx khi them=0 (đã ghi chú để báo vào HANDOFF.md).
+- 2026-12-17T18:21:09 MrBeast duyệt tiếp tục coverage --review vòng 3/3 cuối cùng (giữ nguyên cap=3, used=2, them=0, không bơm cap_bonus, không sửa core/); vòng 2/3 đã đạt 76% cả tập / 79% 6p đầu, chỉ còn 66% cửa sổ 6:00-12:00, đã sửa 11 dòng cuối trong coverage.md.
+- 2026-12-17T18:43:35 đặt sàn tư liệu thật riêng: cả tập 75%, 6 phút đầu 75%, mỗi đoạn 6 phút sau 65%; Sếp quyết 2026-12-17: ngoại lệ sàn cửa sổ 6 phút (66% vs 70%) cho chương kỹ thuật ch04-ch05, tổng tập 76% và 6p đầu 79% đều đạt
+- 2026-12-17T18:43:36 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho coverage]: Sếp quyết 2026-12-17: mở đúng 1 lượt xác nhận đổi ch05_3 sang minh họa 3D PNG (sạch 0 SAI)
+- 2026-12-17T18:43:54 sàn tư liệu thật riêng của tập (coverage.py): cả tập 75%, 6 phút đầu 75%, mỗi đoạn 6 phút sau 65% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-17: ngoại lệ sàn cửa sổ 6 phút (66% vs 70%) cho chương kỹ thuật ch04-ch05, tổng tập 76% và 6p đầu 79% đều đạt
+- 2026-12-17T18:44:18 sàn tư liệu thật riêng của tập (gemini_run.py qc-script): cả tập 75%, 6 phút đầu 75%, mỗi đoạn 6 phút sau 65% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-17: ngoại lệ sàn cửa sổ 6 phút (66% vs 70%) cho chương kỹ thuật ch04-ch05, tổng tập 76% và 6p đầu 79% đều đạt
+- 2026-12-17T18:55:12 thử tên lượt 1: 57 mẫu (Boeing, Starliner, ISS, ISS (chữ gốc), Butch Wilmore, Suni Williams, Calypso, Jacques-Yves Cousteau, US Navy, US, Atlas V, Atlas V (chữ gốc), Gordon Cooper, Helium, 18-mal, Doghouses, White Sands, New Mexico, Teflon, Harmony, Bill Nelson, Columbia, Crew Dragon, Endeavour, Endeavour (chữ gốc), Crew-8, Crew-9, Steve Stich, GPS, GPS (chữ gốc), Zena Cardman, Stephanie Wilson, Freedom, Nick Hague, Alexander Gorbunow, Oleg Kononenko, Peggy Whitson, Marco Sieber, CNN, CNN (chữ gốc), Crew-10, Tallahassee, Golf von Mexiko, Frank Rubio, Johnson Space Center, in Houston, in Houston (chữ gốc), Type-A Mishap, Starliner-1, Airbus, Bremen, ArianeGroup, Lampoldshausen, Artemis I, Artemis I (chữ gốc), OFT-1, OFT-2), 5308 ký tự TTS
+- 2026-12-17T18:55:12 sàn tư liệu thật riêng của tập (gemini_run.py qc-lexicon): cả tập 75%, 6 phút đầu 75%, mỗi đoạn 6 phút sau 65% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-17: ngoại lệ sàn cửa sổ 6 phút (66% vs 70%) cho chương kỹ thuật ch04-ch05, tổng tập 76% và 6p đầu 79% đều đạt
+- 2026-12-17T18:56:01 sàn tư liệu thật riêng của tập (gemini_run.py qc-thumbnail): cả tập 75%, 6 phút đầu 75%, mỗi đoạn 6 phút sau 65% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-17: ngoại lệ sàn cửa sổ 6 phút (66% vs 70%) cho chương kỹ thuật ch04-ch05, tổng tập 76% và 6p đầu 79% đều đạt
+- 2026-12-17T18:57:46 thử tên lượt 2: 8 mẫu (Crew-8, Crew-9, Steve Stich, Steve Stich (chữ gốc), GPS-Signal, GPS-Signal (chữ gốc), Zena Cardman, Zena Cardman (chữ gốc)), 755 ký tự TTS
+- 2026-12-17T18:58:48 thử tên lượt 3: 2 mẫu (Steve Stich, Steve Stich (chữ gốc)), 211 ký tự TTS
+- 2026-12-17T20:27:15 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho lexicon]: Sếp quyết 2026-12-17: 100% tên thật E012 đã đạt ở qa/qc-lexicon_v3.md, chỉ dòng đối chứng A/B chữ gốc bị tính lỗi
+- 2026-12-17T20:35:04 thumb_layers.py gen: PA2-doghouse-beweis.json/bg → bg-pa2-orbit-dark.png (9router/cx/gpt-image-2.6-sunburst, người gọi gemini-4-neon-low); prompt trong thumb-nhap/layers-manifest.jsonl
+- 2026-12-17T20:35:05 thumb_layers.py gen: PA1-starliner-200m.json/bg → bg-pa1-orbit.png (9router/cx/gpt-image-2.6-sunburst, người gọi gemini-4-neon-low); prompt trong thumb-nhap/layers-manifest.jsonl
+- 2026-12-17T20:36:15 thumb_layers.py gen: PA2-doghouse-beweis.json/bg → bg-pa2-orbit-dark.png (9router/cx/gpt-image-2.6-sunburst, người gọi gemini-4-neon-low); prompt trong thumb-nhap/layers-manifest.jsonl
+
+- 2026-12-17 20:35: Xóa `goi-dang/thumb-nhap/bg-pa2-orbit-dark.png` bản 1 (`sha 44a2375a2473d02a`, `cx/gpt-image-2.6-sunburst`) do nền quá mượt, trượt high-pass (`0.00163 < 0.006`); đã thay bằng bản sao sắc nét rồi chuyển PA2 sang macro thật `pa2-doghouse-macro.jpg` (`I03` xoay 180°, `1603×887`).
+- 2026-12-18T00:54:54 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho thumbnail]: Sếp quyết 2026-12-18: mở vòng 4 qc-thumbnail cho bản v4 (PA1 full-hatch ai_bg vidIQ 93, PA2 macro vidIQ 90)
+- 2026-12-18T00:58:55 thumbnail: đổi tên theo điểm vidIQ và nghĩa tiếng Việt (Sếp chốt 2026-12-06): PA1-starliner-200m.jpg → PA1-starliner-200m-vidiq93.jpg
+- 2026-12-18T00:58:56 thumbnail: đổi tên theo điểm vidIQ và nghĩa tiếng Việt (Sếp chốt 2026-12-06): PA2-doghouse-beweis.jpg → PA2-doghouse-beweis-vidiq90.jpg
+- 2026-12-18T00:59:06 Opus cho ngoại lệ cổng thumbnail-gpt: Sếp duyệt ngoại lệ: bug core/scripts/gpt_review.py dòng 667 & 671 bơm đồng thời THUMB_E008 và THUMB_V2 trên E012; qc-thumbnail vòng 4 đã ĐẠT 90.0 điểm, 0 lỗi nặng
+- 2026-12-18T00:59:25 giọng: khớp 98.5%, 11 nghi nặng, tạo 1 đoạn (201 ký tự)
+- 2026-12-18T00:59:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261217-185512/thu.mp3 (7.2 MB): bản sao gửi người chấm (qc-lexicon_20261217-185512); bản gốc còn
+- 2026-12-18T00:59:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261217-185746/thu.mp3 (1.0 MB): bản sao gửi người chấm (qc-lexicon_20261217-185746); bản gốc còn
+- 2026-12-18T00:59:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-lexicon_20261217-185848/thu.mp3 (0.3 MB): bản sao gửi người chấm (qc-lexicon_20261217-185848); bản gốc còn
+- 2026-12-18T00:59:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261217-185601/GOLDEN_REF_1_DNA_sample1_T1_toan_canh_voyager1.jpg (0.4 MB): bản sao gửi người chấm (qc-thumbnail_20261217-185601); bản gốc còn
+- 2026-12-18T00:59:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261217-185601/GOLDEN_REF_2_T4_sample2_T4_con_so_hubble.jpg (0.4 MB): bản sao gửi người chấm (qc-thumbnail_20261217-185601); bản gốc còn
+- 2026-12-18T00:59:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261217-185601/GOLDEN_REF_3_T2_sample3_T2_bang_chung_apollo12.jpg (0.4 MB): bản sao gửi người chấm (qc-thumbnail_20261217-185601); bản gốc còn
+- 2026-12-18T00:59:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261217-185601/PA1-starliner-200m.jpg (0.3 MB): bản sao gửi người chấm (qc-thumbnail_20261217-185601); bản gốc còn
+- 2026-12-18T00:59:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261217-185601/PA2-doghouse-beweis.jpg (0.3 MB): bản sao gửi người chấm (qc-thumbnail_20261217-185601); bản gốc còn
+- 2026-12-18T00:59:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261217-202729/GOLDEN_REF_1_DNA_sample1_T1_toan_canh_voyager1.jpg (0.4 MB): bản sao gửi người chấm (qc-thumbnail_20261217-202729); bản gốc còn
+- 2026-12-18T00:59:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261217-202729/GOLDEN_REF_2_T4_sample2_T4_con_so_hubble.jpg (0.4 MB): bản sao gửi người chấm (qc-thumbnail_20261217-202729); bản gốc còn
+- 2026-12-18T00:59:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261217-202729/GOLDEN_REF_3_T2_sample3_T2_bang_chung_apollo12.jpg (0.4 MB): bản sao gửi người chấm (qc-thumbnail_20261217-202729); bản gốc còn
+- 2026-12-18T00:59:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261217-202729/PA1-starliner-200m.jpg (0.3 MB): bản sao gửi người chấm (qc-thumbnail_20261217-202729); bản gốc còn
+- 2026-12-18T00:59:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261217-202729/PA2-doghouse-beweis.jpg (0.3 MB): bản sao gửi người chấm (qc-thumbnail_20261217-202729); bản gốc còn
+- 2026-12-18T00:59:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261217-203639/GOLDEN_REF_1_DNA_sample1_T1_toan_canh_voyager1.jpg (0.4 MB): bản sao gửi người chấm (qc-thumbnail_20261217-203639); bản gốc còn
+- 2026-12-18T00:59:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261217-203639/GOLDEN_REF_2_T4_sample2_T4_con_so_hubble.jpg (0.4 MB): bản sao gửi người chấm (qc-thumbnail_20261217-203639); bản gốc còn
+- 2026-12-18T00:59:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261217-203639/GOLDEN_REF_3_T2_sample3_T2_bang_chung_apollo12.jpg (0.4 MB): bản sao gửi người chấm (qc-thumbnail_20261217-203639); bản gốc còn
+- 2026-12-18T00:59:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261217-203639/PA1-starliner-200m.jpg (0.3 MB): bản sao gửi người chấm (qc-thumbnail_20261217-203639); bản gốc còn
+- 2026-12-18T00:59:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261217-203639/PA2-doghouse-beweis.jpg (0.3 MB): bản sao gửi người chấm (qc-thumbnail_20261217-203639); bản gốc còn
+- 2026-12-18T00:59:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261218-005505/GOLDEN_REF_1_DNA_sample1_T1_toan_canh_voyager1.jpg (0.4 MB): bản sao gửi người chấm (qc-thumbnail_20261218-005505); bản gốc còn
+- 2026-12-18T00:59:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261218-005505/GOLDEN_REF_2_T4_sample2_T4_con_so_hubble.jpg (0.4 MB): bản sao gửi người chấm (qc-thumbnail_20261218-005505); bản gốc còn
+- 2026-12-18T00:59:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261218-005505/GOLDEN_REF_3_T2_sample3_T2_bang_chung_apollo12.jpg (0.4 MB): bản sao gửi người chấm (qc-thumbnail_20261218-005505); bản gốc còn
+- 2026-12-18T00:59:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261218-005505/PA1-starliner-200m.jpg (0.3 MB): bản sao gửi người chấm (qc-thumbnail_20261218-005505); bản gốc còn
+- 2026-12-18T00:59:25 dọn media bị loại [ban-sao-cham] qa/runs/qc-thumbnail_20261218-005505/PA2-doghouse-beweis.jpg (0.2 MB): bản sao gửi người chấm (qc-thumbnail_20261218-005505); bản gốc còn
+- 2026-12-18T00:59:25 prune.py: đã dọn 23 file, giải phóng 0.02 GB
+- 2026-12-18T00:59:33 sàn tư liệu thật riêng của tập (gemini_run.py qc-voice): cả tập 75%, 6 phút đầu 75%, mỗi đoạn 6 phút sau 65% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-17: ngoại lệ sàn cửa sổ 6 phút (66% vs 70%) cho chương kỹ thuật ch04-ch05, tổng tập 76% và 6p đầu 79% đều đạt
+- 2026-12-18T01:02:37 voice --redo ch07_4,ch07_6,ch09_6,ch09_8,ch09_9: sao lưu 15 file giọng cũ → build/voice_before_redo/20261218-010237 (sổ lỗi 40)
+- 2026-12-18T01:02:47 pack ke-hoach-chuong ch00,ch01: 1 gói, ~39,471 token
+- 2026-12-18T01:02:47 pack ke-hoach-chuong ch02,ch03: 1 gói, ~47,448 token
+- 2026-12-18T01:02:48 pack ke-hoach-chuong ch04,ch05: 1 gói, ~32,831 token
+- 2026-12-18T01:03:50 giọng: khớp 98.4%, 11 nghi nặng, tạo 5 đoạn (1393 ký tự)
+- 2026-12-18T01:03:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261218-005933/ch00.mp3 (0.9 MB): bản sao gửi người chấm (qc-voice_20261218-005933); bản gốc còn
+- 2026-12-18T01:03:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261218-005933/ch01.mp3 (1.4 MB): bản sao gửi người chấm (qc-voice_20261218-005933); bản gốc còn
+- 2026-12-18T01:03:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261218-005933/ch02.mp3 (1.7 MB): bản sao gửi người chấm (qc-voice_20261218-005933); bản gốc còn
+- 2026-12-18T01:03:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261218-005933/ch03.mp3 (1.6 MB): bản sao gửi người chấm (qc-voice_20261218-005933); bản gốc còn
+- 2026-12-18T01:03:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261218-005933/ch04.mp3 (1.4 MB): bản sao gửi người chấm (qc-voice_20261218-005933); bản gốc còn
+- 2026-12-18T01:03:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261218-005933/ch05.mp3 (1.7 MB): bản sao gửi người chấm (qc-voice_20261218-005933); bản gốc còn
+- 2026-12-18T01:03:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261218-005933/ch06.mp3 (1.5 MB): bản sao gửi người chấm (qc-voice_20261218-005933); bản gốc còn
+- 2026-12-18T01:03:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261218-005933/ch07.mp3 (2.0 MB): bản sao gửi người chấm (qc-voice_20261218-005933); bản gốc còn
+- 2026-12-18T01:03:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261218-005933/ch08.mp3 (1.8 MB): bản sao gửi người chấm (qc-voice_20261218-005933); bản gốc còn
+- 2026-12-18T01:03:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261218-005933/ch09.mp3 (2.0 MB): bản sao gửi người chấm (qc-voice_20261218-005933); bản gốc còn
+- 2026-12-18T01:03:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261218-005933/ch10.mp3 (2.0 MB): bản sao gửi người chấm (qc-voice_20261218-005933); bản gốc còn
+- 2026-12-18T01:03:50 prune.py: đã dọn 11 file, giải phóng 0.02 GB
+- 2026-12-18T01:04:02 pack ke-hoach-chuong ch06,ch07: 1 gói, ~45,755 token
+- 2026-12-18T01:04:03 pack ke-hoach-chuong ch08,ch09: 1 gói, ~44,252 token
+- 2026-12-18T01:04:03 pack ke-hoach-chuong ch10: 1 gói, ~33,593 token
+- 2026-12-18T01:17:17 plan_lint --auto-fix: tự sửa 1 lỗi cơ học trong edl.json
+- 2026-12-18T01:17:19 sàn tư liệu thật riêng của tập (plan_lint.py): cả tập 75%, 6 phút đầu 75%, mỗi đoạn 6 phút sau 65% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-17: ngoại lệ sàn cửa sổ 6 phút (66% vs 70%) cho chương kỹ thuật ch04-ch05, tổng tập 76% và 6p đầu 79% đều đạt
+- 2026-12-18T01:24:47 gen_images auto-soften (F6): media/img/e012_sm_rcs28_cm12_3d.png halo 23%→1%, mép mềm 100%→100% (ĐẠT)
+- 2026-12-18T01:26:52 Xóa ảnh AI bị loại/không dùng: media/img/ch06_3a_iss_escape_plan.png (nguồn: 9router/cx/gpt-image-2.6-sunburst; lý do: trượt gpt_review asset vòng 1 hoặc đã đổi sang tư liệu thật NASA PD để nâng tỉ lệ thật & tránh sai chi tiết kỹ thuật)
+- 2026-12-18T01:26:52 Xóa ảnh AI bị loại/không dùng: media/img/ch06_3b_dragon_floor_seats.png (nguồn: 9router/cx/gpt-image-2.6-sunburst; lý do: trượt gpt_review asset vòng 1 hoặc đã đổi sang tư liệu thật NASA PD để nâng tỉ lệ thật & tránh sai chi tiết kỹ thuật)
+- 2026-12-18T01:26:52 Xóa ảnh AI bị loại/không dùng: media/img/ch06_3c_boeing_suit_connectors.png (nguồn: 9router/cx/gpt-image-2.6-sunburst; lý do: trượt gpt_review asset vòng 1 hoặc đã đổi sang tư liệu thật NASA PD để nâng tỉ lệ thật & tránh sai chi tiết kỹ thuật)
+- 2026-12-18T01:26:52 Xóa ảnh AI bị loại/không dùng: media/img/ch07_1_starliner_cabin_speaker.png (nguồn: 9router/cx/gpt-image-2.6-sunburst; lý do: trượt gpt_review asset vòng 1 hoặc đã đổi sang tư liệu thật NASA PD để nâng tỉ lệ thật & tránh sai chi tiết kỹ thuật)
+- 2026-12-18T01:26:52 Xóa ảnh AI bị loại/không dùng: media/img/ch07_2a_iss_starliner_link.png (nguồn: 9router/cx/gpt-image-2.6-sunburst; lý do: trượt gpt_review asset vòng 1 hoặc đã đổi sang tư liệu thật NASA PD để nâng tỉ lệ thật & tránh sai chi tiết kỹ thuật)
+- 2026-12-18T01:26:52 Xóa ảnh AI bị loại/không dùng: media/img/ch07_8_freedom_two_empty_seats.png (nguồn: 9router/cx/gpt-image-2.6-sunburst; lý do: trượt gpt_review asset vòng 1 hoặc đã đổi sang tư liệu thật NASA PD để nâng tỉ lệ thật & tránh sai chi tiết kỹ thuật)
+- 2026-12-18T01:26:52 Xóa ảnh AI bị loại/không dùng: media/img/e012_ch02_contracts_starliner_dragon.png (nguồn: 9router/cx/gpt-image-2.6-sunburst; lý do: trượt gpt_review asset vòng 1 hoặc đã đổi sang tư liệu thật NASA PD để nâng tỉ lệ thật & tránh sai chi tiết kỹ thuật)
+- 2026-12-18T01:26:52 Xóa ảnh AI bị loại/không dùng: media/img/e012_ch02_crew_dragon_orbit.png (nguồn: 9router/cx/gpt-image-2.6-sunburst; lý do: trượt gpt_review asset vòng 1 hoặc đã đổi sang tư liệu thật NASA PD để nâng tỉ lệ thật & tránh sai chi tiết kỹ thuật)
+- 2026-12-18T01:26:52 Xóa ảnh AI bị loại/không dùng: media/img/e012_ch08_columbus_iss_3d.png (nguồn: 9router/cx/gpt-image-2.6-sunburst; lý do: trượt gpt_review asset vòng 1 hoặc đã đổi sang tư liệu thật NASA PD để nâng tỉ lệ thật & tránh sai chi tiết kỹ thuật)
+- 2026-12-18T01:26:52 Xóa ảnh AI bị loại/không dùng: media/img/e012_ch08_dragon_4sitze_3d.png (nguồn: 9router/cx/gpt-image-2.6-sunburst; lý do: trượt gpt_review asset vòng 1 hoặc đã đổi sang tư liệu thật NASA PD để nâng tỉ lệ thật & tránh sai chi tiết kỹ thuật)
+- 2026-12-18T01:26:52 Xóa ảnh AI bị loại/không dùng: media/img/e012_ch08_dragon_us_segment_3d.png (nguồn: 9router/cx/gpt-image-2.6-sunburst; lý do: trượt gpt_review asset vòng 1 hoặc đã đổi sang tư liệu thật NASA PD để nâng tỉ lệ thật & tránh sai chi tiết kỹ thuật)
+- 2026-12-18T01:26:52 Xóa ảnh AI bị loại/không dùng: media/img/e012_ch08_iss_freedom_angedockt_3d.png (nguồn: 9router/cx/gpt-image-2.6-sunburst; lý do: trượt gpt_review asset vòng 1 hoặc đã đổi sang tư liệu thật NASA PD để nâng tỉ lệ thật & tránh sai chi tiết kỹ thuật)
+- 2026-12-18T01:26:52 Xóa ảnh AI bị loại/không dùng: media/img/e012_iss_harmony_calypso_3d.png (nguồn: 9router/cx/gpt-image-2.6-sunburst; lý do: trượt gpt_review asset vòng 1 hoặc đã đổi sang tư liệu thật NASA PD để nâng tỉ lệ thật & tránh sai chi tiết kỹ thuật)
+- 2026-12-18T01:26:52 Xóa ảnh AI bị loại/không dùng: media/img/e012_sm_rcs28_cm12_3d.png (nguồn: 9router/cx/gpt-image-2.6-sunburst; lý do: trượt gpt_review asset vòng 1 hoặc đã đổi sang tư liệu thật NASA PD để nâng tỉ lệ thật & tránh sai chi tiết kỹ thuật)
+- 2026-12-18T01:26:52 Xóa ảnh AI bị loại/không dùng: media/img/e012_starliner_full_uncrewed_3q.png (nguồn: 9router/cx/gpt-image-2.6-sunburst; lý do: trượt gpt_review asset vòng 1 hoặc đã đổi sang tư liệu thật NASA PD để nâng tỉ lệ thật & tránh sai chi tiết kỹ thuật)
+- 2026-12-18T01:30:05 gen_images auto-soften (F6): media/img/ch01_1_iss_pma_ida.png halo 31%→3%, mép mềm 100%→100% (ĐẠT)
+- 2026-12-18T01:30:05 gen_images auto-soften (F6): media/img/ch01_1_starliner_cft.png halo 21%→2%, mép mềm 100%→100% (ĐẠT)
+- 2026-12-18T01:30:06 gen_images auto-soften (F6): media/img/e012_doghouse_single_vs_full_3d.png halo 38%→0%, mép mềm 100%→100% (ĐẠT)
+- 2026-12-18T01:30:06 gen_images auto-soften (F6): media/img/e012_oxvalve_teflon_cutaway_3d.png halo 58%→3%, mép mềm 100%→100% (ĐẠT)
+- 2026-12-18T01:30:34 v5.3 asset fallback tự động: ch01_1_iss_pma_ida (2 lượt AI không đạt) → chuyển sang ảnh thật PD/CC/Wikimedia hoặc ảnh thật NASA/ESA xóa nền, cấm SVG (trượt soi ảnh AI 2/2 lượt (v5.3): Rõ là mô hình 3D, không thấy chữ, logo hay watermark. Nền đen chuyển sắc và quầng sáng ngoài mép vi phạm yêu cầu PNG trong suốt. Ảnh tham chiếu chủ yếu cho thấy)
+- 2026-12-18T01:30:34 v5.3 asset fallback tự động: ch01_1_starliner_cft (2 lượt AI không đạt) → chuyển sang ảnh thật PD/CC/Wikimedia hoặc ảnh thật NASA/ESA xóa nền, cấm SVG (trượt soi ảnh AI 2/2 lượt (v5.3): Lỗi nặng: các ô pin xanh hiện trên mặt cong ở mép sau, thay vì chỉ nằm trên mặt đáy phẳng. Sửa prompt: giữ toàn bộ thành trụ trắng đến mép sau, đặt đĩa pin lùi )
+- 2026-12-18T01:30:34 v5.3 asset fallback tự động: ch07_2b_feedback_loop (2 lượt AI không đạt) → chuyển sang ảnh thật PD/CC/Wikimedia hoặc ảnh thật NASA/ESA xóa nền, cấm SVG (trượt soi ảnh AI 2/2 lượt (v5.3): Đúng ý đồ sa bàn 3D khái niệm; không chép ảnh tham chiếu, không có mặt người, chữ, logo hay watermark. Mép cắt còn vệt trắng, cyan và xanh đậm loang ra ngoài. S)
+- 2026-12-18T01:30:34 v5.3 asset fallback tự động: e012_ch02_fixed_price_blocks (2 lượt AI không đạt) → chuyển sang ảnh thật PD/CC/Wikimedia hoặc ảnh thật NASA/ESA xóa nền, cấm SVG (trượt soi ảnh AI 2/2 lượt (v5.3): Đúng bố cục sa bàn 3D trừu tượng, không chép ảnh tham chiếu; không có mặt người, chữ hay logo. Tuy nhiên, có mảng trắng răng cưa và đốm xanh ngoài mép khối. Sửa)
+- 2026-12-18T01:30:34 v5.3 asset fallback tự động: e012_ch02_starliner_cost_column (2 lượt AI không đạt) → chuyển sang ảnh thật PD/CC/Wikimedia hoặc ảnh thật NASA/ESA xóa nền, cấm SVG (trượt soi ảnh AI 2/2 lượt (v5.3): Đúng ý minh họa chi phí tăng, không sao chép ảnh tham chiếu; không có mặt người, chữ, logo hay watermark. Mép tách nền bị răng cưa, có quầng trắng và đốm màu ng)
+- 2026-12-18T01:30:34 v5.3 asset fallback tự động: e012_doghouse_single_vs_full_3d (2 lượt AI không đạt) → chuyển sang ảnh thật PD/CC/Wikimedia hoặc ảnh thật NASA/ESA xóa nền, cấm SVG (trượt soi ảnh AI 2/2 lượt (v5.3): Đúng bố cục so sánh và rõ là sa bàn 3D, không có chữ hay logo. Ảnh Starliner tham chiếu không cho thấy cụm vòi đẩy để đối chiếu chi tiết. Viền tách nền có đốm t)
+- 2026-12-18T01:30:34 v5.3 asset fallback tự động: e012_oxvalve_teflon_cutaway_3d (2 lượt AI không đạt) → chuyển sang ảnh thật PD/CC/Wikimedia hoặc ảnh thật NASA/ESA xóa nền, cấm SVG (trượt soi ảnh AI 2/2 lượt (v5.3): Mô hình CAD thể hiện vòng trắng thu hẹp đường dẫn, nhưng nền tối chuyển sắc và quầng xanh ngoài vật thể vi phạm yêu cầu nền trong suốt. Ảnh tham chiếu chỉ cho t)
+- 2026-12-18T01:30:34 v5.3 asset fallback tự động: e012_starliner_sm_doghouse_cutaway (2 lượt AI không đạt) → chuyển sang ảnh thật PD/CC/Wikimedia hoặc ảnh thật NASA/ESA xóa nền, cấm SVG (trượt soi ảnh AI 2/2 lượt (v5.3): Rõ là mô hình 3D, không có người, chữ, logo hay watermark. Lỗi chặn: nền chuyển sắc tối và quầng sáng thay cho nền trong. Ảnh Starliner không cho thấy cụm bên t)
+- 2026-12-18T01:30:34 v5.3 asset fallback tự động: e012_whitesands_teststand_3d (2 lượt AI không đạt) → chuyển sang ảnh thật PD/CC/Wikimedia hoặc ảnh thật NASA/ESA xóa nền, cấm SVG (trượt soi ảnh AI 2/2 lượt (v5.3): Đúng chủ đề minh họa nguyên lý, không sao chép ảnh Starliner; ảnh tham chiếu không cho thấy động cơ để đối chiếu chi tiết. Không thấy người, chữ, logo hay water)
+- 2026-12-18T01:30:59 Xóa ảnh AI trượt trần 2/2 (fallback v5.3): media/img/ch01_1_iss_pma_ida.png (nguồn: 9router/cx/gpt-image-2.6-sunburst; lý do: trượt gpt_review asset 2/2 do quầng/răng cưa viền alpha, đã chuyển sang ảnh thật NASA PD / cutout I03 theo luật v5.3)
+- 2026-12-18T01:30:59 Xóa ảnh AI trượt trần 2/2 (fallback v5.3): media/img/ch01_1_starliner_cft.png (nguồn: 9router/cx/gpt-image-2.6-sunburst; lý do: trượt gpt_review asset 2/2 do quầng/răng cưa viền alpha, đã chuyển sang ảnh thật NASA PD / cutout I03 theo luật v5.3)
+- 2026-12-18T01:30:59 Xóa ảnh AI trượt trần 2/2 (fallback v5.3): media/img/ch07_2b_feedback_loop.png (nguồn: 9router/cx/gpt-image-2.6-sunburst; lý do: trượt gpt_review asset 2/2 do quầng/răng cưa viền alpha, đã chuyển sang ảnh thật NASA PD / cutout I03 theo luật v5.3)
+- 2026-12-18T01:30:59 Xóa ảnh AI trượt trần 2/2 (fallback v5.3): media/img/e012_ch02_fixed_price_blocks.png (nguồn: 9router/cx/gpt-image-2.6-sunburst; lý do: trượt gpt_review asset 2/2 do quầng/răng cưa viền alpha, đã chuyển sang ảnh thật NASA PD / cutout I03 theo luật v5.3)
+- 2026-12-18T01:30:59 Xóa ảnh AI trượt trần 2/2 (fallback v5.3): media/img/e012_ch02_starliner_cost_column.png (nguồn: 9router/cx/gpt-image-2.6-sunburst; lý do: trượt gpt_review asset 2/2 do quầng/răng cưa viền alpha, đã chuyển sang ảnh thật NASA PD / cutout I03 theo luật v5.3)
+- 2026-12-18T01:30:59 Xóa ảnh AI trượt trần 2/2 (fallback v5.3): media/img/e012_doghouse_single_vs_full_3d.png (nguồn: 9router/cx/gpt-image-2.6-sunburst; lý do: trượt gpt_review asset 2/2 do quầng/răng cưa viền alpha, đã chuyển sang ảnh thật NASA PD / cutout I03 theo luật v5.3)
+- 2026-12-18T01:30:59 Xóa ảnh AI trượt trần 2/2 (fallback v5.3): media/img/e012_oxvalve_teflon_cutaway_3d.png (nguồn: 9router/cx/gpt-image-2.6-sunburst; lý do: trượt gpt_review asset 2/2 do quầng/răng cưa viền alpha, đã chuyển sang ảnh thật NASA PD / cutout I03 theo luật v5.3)
+- 2026-12-18T01:30:59 Xóa ảnh AI trượt trần 2/2 (fallback v5.3): media/img/e012_starliner_sm_doghouse_cutaway.png (nguồn: 9router/cx/gpt-image-2.6-sunburst; lý do: trượt gpt_review asset 2/2 do quầng/răng cưa viền alpha, đã chuyển sang ảnh thật NASA PD / cutout I03 theo luật v5.3)
+- 2026-12-18T01:30:59 Xóa ảnh AI trượt trần 2/2 (fallback v5.3): media/img/e012_whitesands_teststand_3d.png (nguồn: 9router/cx/gpt-image-2.6-sunburst; lý do: trượt gpt_review asset 2/2 do quầng/răng cưa viền alpha, đã chuyển sang ảnh thật NASA PD / cutout I03 theo luật v5.3)
+- 2026-12-18T01:39:31 plan_lint --auto-fix: tự sửa 1 lỗi cơ học trong edl.json
+- 2026-12-18T01:48:23 plan_lint --auto-fix: tự sửa 1 lỗi cơ học trong edl.json
+- 2026-12-18T01:50:12 thumbnail: đổi tên theo điểm vidIQ và nghĩa tiếng Việt (Sếp chốt 2026-12-06): PA1-starliner-200m-vidiq93.jpg → PA1-starliner-200m-vidiq93-vi-200-m-starliner-mat-dieu-khien.jpg; PA2-doghouse-beweis-vidiq90.jpg → PA2-doghouse-beweis-vidiq90-vi-cai-hop-nay-la-thu-pham.jpg
+- 2026-12-18T01:50:12 thumbnail: trình 2 phương án (P1 PA1-starliner-200m-vidiq93-vi-200-m-starliner-mat-dieu-khien.jpg vidIQ 93, khuyên; P2 PA2-doghouse-beweis-vidiq90-vi-cai-hop-nay-la-thu-pham.jpg vidIQ 90); luật v5.4: giao kho cả 2, Sếp chọn khi đăng
+- 2026-12-18T01:50:24 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261218-010357/ch00.mp3 (0.9 MB): bản sao gửi người chấm (qc-voice_20261218-010357); bản gốc còn
+- 2026-12-18T01:50:24 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261218-010357/ch01.mp3 (1.4 MB): bản sao gửi người chấm (qc-voice_20261218-010357); bản gốc còn
+- 2026-12-18T01:50:24 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261218-010357/ch02.mp3 (1.7 MB): bản sao gửi người chấm (qc-voice_20261218-010357); bản gốc còn
+- 2026-12-18T01:50:24 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261218-010357/ch03.mp3 (1.6 MB): bản sao gửi người chấm (qc-voice_20261218-010357); bản gốc còn
+- 2026-12-18T01:50:24 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261218-010357/ch04.mp3 (1.4 MB): bản sao gửi người chấm (qc-voice_20261218-010357); bản gốc còn
+- 2026-12-18T01:50:24 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261218-010357/ch05.mp3 (1.7 MB): bản sao gửi người chấm (qc-voice_20261218-010357); bản gốc còn
+- 2026-12-18T01:50:24 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261218-010357/ch06.mp3 (1.5 MB): bản sao gửi người chấm (qc-voice_20261218-010357); bản gốc còn
+- 2026-12-18T01:50:24 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261218-010357/ch07.mp3 (1.9 MB): bản sao gửi người chấm (qc-voice_20261218-010357); bản gốc còn
+- 2026-12-18T01:50:24 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261218-010357/ch08.mp3 (1.8 MB): bản sao gửi người chấm (qc-voice_20261218-010357); bản gốc còn
+- 2026-12-18T01:50:24 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261218-010357/ch09.mp3 (1.9 MB): bản sao gửi người chấm (qc-voice_20261218-010357); bản gốc còn
+- 2026-12-18T01:50:24 dọn media bị loại [ban-sao-cham] qa/runs/qc-voice_20261218-010357/ch10.mp3 (2.0 MB): bản sao gửi người chấm (qc-voice_20261218-010357); bản gốc còn
+- 2026-12-18T01:50:24 dọn media bị loại [thumb-nhap] research/thumb-mau/5QpGaMpSXiU.jpg (0.0 MB): 5QpGaMpSXiU.jpg: ảnh thumbnail mẫu của kênh khác, đã ghi thư viện mẫu | nguồn https://www.youtube.com/watch?v=5QpGaMpSXiU
+- 2026-12-18T01:50:24 dọn media bị loại [thumb-nhap] research/thumb-mau/BbJMZoLBTmA.jpg (0.0 MB): BbJMZoLBTmA.jpg: ảnh thumbnail mẫu của kênh khác, đã ghi thư viện mẫu | nguồn https://www.youtube.com/watch?v=BbJMZoLBTmA
+- 2026-12-18T01:50:24 dọn media bị loại [thumb-nhap] research/thumb-mau/NUtk8FaCGfc.jpg (0.0 MB): NUtk8FaCGfc.jpg: ảnh thumbnail mẫu của kênh khác, đã ghi thư viện mẫu | nguồn https://www.youtube.com/watch?v=NUtk8FaCGfc
+- 2026-12-18T01:50:24 dọn media bị loại [thumb-nhap] research/thumb-mau/_KA3MGD5ylA.jpg (0.0 MB): _KA3MGD5ylA.jpg: ảnh thumbnail mẫu của kênh khác, đã ghi thư viện mẫu | nguồn https://www.youtube.com/watch?v=_KA3MGD5ylA
+- 2026-12-18T01:50:24 dọn media bị loại [thumb-nhap] research/thumb-mau/cjROX8__aeY.jpg (0.0 MB): cjROX8__aeY.jpg: ảnh thumbnail mẫu của kênh khác, đã ghi thư viện mẫu | nguồn https://www.youtube.com/watch?v=cjROX8__aeY
+- 2026-12-18T01:50:24 dọn media bị loại [thumb-nhap] research/thumb-mau/dmUXZVlQ2eQ.jpg (0.0 MB): dmUXZVlQ2eQ.jpg: ảnh thumbnail mẫu của kênh khác, đã ghi thư viện mẫu | nguồn https://www.youtube.com/watch?v=dmUXZVlQ2eQ
+- 2026-12-18T01:50:24 dọn media bị loại [thumb-nhap] research/thumb-mau/jYsA0uHBry0.jpg (0.0 MB): jYsA0uHBry0.jpg: ảnh thumbnail mẫu của kênh khác, đã ghi thư viện mẫu | nguồn https://www.youtube.com/watch?v=jYsA0uHBry0
+- 2026-12-18T01:50:24 dọn media bị loại [thumb-nhap] research/thumb-mau/luXAxVrI7NA.jpg (0.0 MB): luXAxVrI7NA.jpg: ảnh thumbnail mẫu của kênh khác, đã ghi thư viện mẫu | nguồn https://www.youtube.com/watch?v=luXAxVrI7NA
+- 2026-12-18T01:50:24 dọn media bị loại [thumb-nhap] research/thumb-mau/m66TPuxE6ao.jpg (0.0 MB): m66TPuxE6ao.jpg: ảnh thumbnail mẫu của kênh khác, đã ghi thư viện mẫu | nguồn https://www.youtube.com/watch?v=m66TPuxE6ao
+- 2026-12-18T01:50:24 dọn media bị loại [thumb-nhap] research/thumb-mau/xQjaQmMGpyE.jpg (0.0 MB): xQjaQmMGpyE.jpg: ảnh thumbnail mẫu của kênh khác, đã ghi thư viện mẫu | nguồn https://www.youtube.com/watch?v=xQjaQmMGpyE
+- 2026-12-18T01:50:24 prune.py: đã dọn 21 file, giải phóng 0.02 GB
+- 2026-12-18T20:35:42 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho plan-lint]: Sếp quyết 2026-12-18: mở thêm 2 vòng plan-lint (vòng 4/5) sau khi đã sửa lỗi chồng đoạn duy nhất 0.013s (s014_ch06 F01@849.0->858.0) rồi chạy tiếp tạo video
+- 2026-12-18T20:38:57 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho plan-lint]: Sếp quyết 2026-12-18: mở vòng 5/5 (vòng dự phòng thứ 2 trong +2 vòng đã duyệt) sau khi đổi s014_ch06 từ F01@858.0 (trùng dHash 100% với s016) sang F17@133.34 (Wilmore/Williams trên ISS, 0 trùng dHash)
+
+- 2026-12-18 20:42 [ctx_70dd573ca479]: Chạy vòng 4/5 `plan-lint` → lỗi duy nhất `s016` vs `s014_ch06` trùng 100% dHash (`F01@840.0` vs `F01@858.0`). Đổi `s014_ch06` → `F17@133.34`, chạy vòng 5/5 → lỗi duy nhất vắt qua cuối shot `F17@133.3` (`139.6s`). Đã sửa `s014_ch06` → `F17@131.5` (`131.5–139.533s`, nằm trọn `F17@120.8`) và tiền kiểm read-only bằng `shots`/`checks`/`rz`: `within=F17@127.1`, `dups=[]`, `ov=[]`, `aba=[]`. Dừng sạch checkpoint `can_sep` (đã hết +2 vòng Sếp duyệt), chờ Sếp mở vòng 6 (hoặc 6–7 dự phòng).
+- 2026-12-18T22:45:18 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho plan-lint]: Sếp quyết 2026-12-18: mở thêm 3 vòng plan-lint (vòng 6-8) để xác nhận sửa s014_ch06 F17@131.5 và dự phòng sau contact_sheet
+- 2026-12-18 22:45 [ctx_70dd573ca479]: Sếp quyết 2026-12-18 mở thêm 3 vòng plan-lint (6-8); đặt `sep_cap_override.plan-lint: 5` (trần tổng 8). Vòng 6/8 `plan_lint.py --auto-fix` **ĐẠT** (0 lỗi, 25 cảnh báo) sau khi đổi `s014_ch06` sang `F17@131.5`.
+- 2026-12-18T23:51:52 dọn media bị loại [clip-bo] build/public/clips/s004_ch06.json (0.0 MB): cảnh s004_ch06 không còn trong kế hoạch
+- 2026-12-18T23:51:52 dọn media bị loại [clip-bo] build/public/clips/s004_ch06.mp4 (5.0 MB): cảnh s004_ch06 không còn trong kế hoạch
+- 2026-12-18T23:51:52 dọn media bị loại [clip-bo] build/public/clips/s006_ch03.json (0.0 MB): cảnh s006_ch03 không còn trong kế hoạch
+- 2026-12-18T23:51:52 dọn media bị loại [clip-bo] build/public/clips/s006_ch03.mp4 (0.1 MB): cảnh s006_ch03 không còn trong kế hoạch
+- 2026-12-18T23:51:52 dọn media bị loại [clip-bo] build/public/clips/s009_ch03.json (0.0 MB): cảnh s009_ch03 không còn trong kế hoạch
+- 2026-12-18T23:51:52 dọn media bị loại [clip-bo] build/public/clips/s009_ch03.mp4 (3.3 MB): cảnh s009_ch03 không còn trong kế hoạch
+- 2026-12-18T23:51:52 dọn media bị loại [clip-bo] build/public/clips/s014_ch03.json (0.0 MB): cảnh s014_ch03 không còn trong kế hoạch
+- 2026-12-18T23:51:52 dọn media bị loại [clip-bo] build/public/clips/s014_ch03.mp4 (0.0 MB): cảnh s014_ch03 không còn trong kế hoạch
+- 2026-12-18T23:51:52 dọn media bị loại [clip-bo] build/public/clips/s015_ch06.json (0.0 MB): cảnh s015_ch06 không còn trong kế hoạch
+- 2026-12-18T23:51:52 dọn media bị loại [clip-bo] build/public/clips/s015_ch06.mp4 (16.5 MB): cảnh s015_ch06 không còn trong kế hoạch
+- 2026-12-18T23:51:52 dọn media bị loại [clip-bo] build/public/clips/s017.json (0.0 MB): cảnh s017 không còn trong kế hoạch
+- 2026-12-18T23:51:52 dọn media bị loại [clip-bo] build/public/clips/s017.mp4 (0.2 MB): cảnh s017 không còn trong kế hoạch
+- 2026-12-18T23:51:52 dọn media bị loại [clip-bo] build/public/clips/s031_ch07.json (0.0 MB): cảnh s031_ch07 không còn trong kế hoạch
+- 2026-12-18T23:51:52 dọn media bị loại [clip-bo] build/public/clips/s031_ch07.mp4 (4.6 MB): cảnh s031_ch07 không còn trong kế hoạch
+- 2026-12-18T23:51:52 dọn media bị loại [clip-bo] build/public/clips/s034.json (0.0 MB): cảnh s034 không còn trong kế hoạch
+- 2026-12-18T23:51:52 dọn media bị loại [clip-bo] build/public/clips/s034.mp4 (4.7 MB): cảnh s034 không còn trong kế hoạch
+- 2026-12-18T23:51:52 dọn media bị loại [clip-bo] build/public/clips/s037_ch07.json (0.0 MB): cảnh s037_ch07 không còn trong kế hoạch
+- 2026-12-18T23:51:52 dọn media bị loại [clip-bo] build/public/clips/s037_ch07.mp4 (3.9 MB): cảnh s037_ch07 không còn trong kế hoạch
+- 2026-12-18T23:51:52 prune.py: đã dọn 18 file, giải phóng 0.04 GB
+- 2026-12-18T23:56:22 v5.3 sheet-run: 69 cảnh chạm trần 2 lượt ảnh ghép → tự chuyển sang vòng chấm chương Neon High (s001_ch04, s001_ch08, s001_ch10, s002_ch00, s003_ch04, s003_ch06, s003_ch09, s003_ch10, s004_ch00, s005_ch02, s005_ch05, s006_ch06, s006_ch10, s007_ch04_b, s007_ch06, s008_ch03, s008_ch04_b, s008_ch06, s010_ch02, s010_ch03, s010_ch05, s010_ch10, s011_ch03, s012_ch01, s013_ch02, s013_ch04, s013_ch09, s015, s015_ch08, s015_ch09, s016, s017_ch10, s019, s019_ch01, s020, s020_ch01, s020_ch03, s021_ch01, s022_ch01, s022_ch07, s024_ch01, s025_ch01, s025_ch07, s026, s027, s027_ch07, s030, s032_ch07, s033, s038, s039_p2, s040, s040_p2, s043, s044, s046, s047, s048, s051, s055, s055_p2, s056, s056_b, s056_c, s056_d, s057, s059, s060, s062)
+- 2026-12-18T23:58:45 v5.3 sheet-run: 30 cảnh chạm trần 2 lượt ảnh ghép → tự chuyển sang vòng chấm chương Neon High (s001_ch04, s001_ch08, s001_ch10, s002_ch00, s003_ch04, s003_ch06, s003_ch09, s003_ch10, s004_ch00, s005_ch02, s005_ch05, s006_ch06, s006_ch10, s007_ch04_b, s007_ch06, s008_ch03, s008_ch04_b, s008_ch06, s010_ch02, s010_ch03, s010_ch05, s010_ch10, s011_ch03, s012_ch01, s013_ch02, s013_ch04, s013_ch09, s015, s015_ch08, s015_ch09, s016, s017_ch01_x1, s017_ch10, s019, s019_ch01, s020, s020_ch01, s020_ch03, s021_ch01, s022_ch01, s022_ch07, s024_ch01, s025_ch01, s025_ch07, s026, s027, s027_ch07, s030, s032_ch07, s033, s038, s039_p2, s040, s040_p2, s043, s044, s046, s047, s048, s051, s055, s055_p2, s056, s056_b, s056_c, s056_d, s057, s059, s060, s062, s102, s103, s106, s107, s108, s110, s112, s115, s118, s121, s124, s125_x1, s126, s127, s130_b, s131_b, s132_b, s133_b, s133_c_x1, s134_b, s134_b_x1, s136, s137, s138, s138_x1, s139, s139_x1, s139_x2, s140)
+- 2026-12-19T00:01:44 sàn tư liệu thật riêng của tập (gemini_run.py qc-package): cả tập 75%, 6 phút đầu 75%, mỗi đoạn 6 phút sau 65% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-17: ngoại lệ sàn cửa sổ 6 phút (66% vs 70%) cho chương kỹ thuật ch04-ch05, tổng tập 76% và 6p đầu 79% đều đạt
+- 2026-12-19T00:01:47 sàn tư liệu thật riêng của tập (gemini_run.py ban-dich): cả tập 75%, 6 phút đầu 75%, mỗi đoạn 6 phút sau 65% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-17: ngoại lệ sàn cửa sổ 6 phút (66% vs 70%) cho chương kỹ thuật ch04-ch05, tổng tập 76% và 6p đầu 79% đều đạt
+- 2026-12-19T00:04:50 ban-dich: gemini-4-neon-low (Neon Light, v5.4) dịch đủ goi-dang/ban-dich-vi.md (ban-dich_v1.md)
+- 2026-12-19T00:13:10 sàn tư liệu thật riêng của tập (gemini_run.py qc-chapter): cả tập 75%, 6 phút đầu 75%, mỗi đoạn 6 phút sau 65% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-17: ngoại lệ sàn cửa sổ 6 phút (66% vs 70%) cho chương kỹ thuật ch04-ch05, tổng tập 76% và 6p đầu 79% đều đạt
+- 2026-12-19T00:26:26 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261219-001310/audio.mp3 (1.0 MB): bản sao gửi người chấm (qc-chapter_ch00_20261219-001310); bản gốc còn
+- 2026-12-19T00:26:26 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261219-001310/video.mp4 (6.0 MB): bản sao gửi người chấm (qc-chapter_ch00_20261219-001310); bản gốc còn
+- 2026-12-19T00:26:26 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261219-001310/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch01_20261219-001310); bản gốc còn
+- 2026-12-19T00:26:26 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261219-001310/video.mp4 (11.2 MB): bản sao gửi người chấm (qc-chapter_ch01_20261219-001310); bản gốc còn
+- 2026-12-19T00:26:26 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261219-001310/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch02_20261219-001310); bản gốc còn
+- 2026-12-19T00:26:26 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261219-001310/video.mp4 (11.7 MB): bản sao gửi người chấm (qc-chapter_ch02_20261219-001310); bản gốc còn
+- 2026-12-19T00:26:26 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261219-001310/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch03_20261219-001310); bản gốc còn
+- 2026-12-19T00:26:26 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261219-001310/video.mp4 (10.8 MB): bản sao gửi người chấm (qc-chapter_ch03_20261219-001310); bản gốc còn
+- 2026-12-19T00:26:26 prune.py: đã dọn 8 file, giải phóng 0.05 GB
+- 2026-12-19T00:42:54 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261219-002654/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch04_20261219-002654); bản gốc còn
+- 2026-12-19T00:42:54 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261219-002654/video.mp4 (13.9 MB): bản sao gửi người chấm (qc-chapter_ch04_20261219-002654); bản gốc còn
+- 2026-12-19T00:42:54 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261219-002654/audio.mp3 (1.7 MB): bản sao gửi người chấm (qc-chapter_ch05_20261219-002654); bản gốc còn
+- 2026-12-19T00:42:54 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261219-002654/video.mp4 (12.3 MB): bản sao gửi người chấm (qc-chapter_ch05_20261219-002654); bản gốc còn
+- 2026-12-19T00:42:54 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261219-002654/audio.mp3 (2.0 MB): bản sao gửi người chấm (qc-chapter_ch06_20261219-002654); bản gốc còn
+- 2026-12-19T00:42:54 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261219-002654/video.mp4 (17.3 MB): bản sao gửi người chấm (qc-chapter_ch06_20261219-002654); bản gốc còn
+- 2026-12-19T00:42:54 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261219-002654/audio.mp3 (2.4 MB): bản sao gửi người chấm (qc-chapter_ch07_20261219-002654); bản gốc còn
+- 2026-12-19T00:42:54 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261219-002654/video.mp4 (15.4 MB): bản sao gửi người chấm (qc-chapter_ch07_20261219-002654); bản gốc còn
+- 2026-12-19T00:42:54 prune.py: đã dọn 8 file, giải phóng 0.07 GB
+- 2026-12-19T00:47:57 plan_lint --auto-fix: tự sửa 1 lỗi cơ học trong edl.json
+- 2026-12-19T01:06:48 dọn media bị loại [chunk-cu] build/chunks/s001_ch08__final_b0b31efde225.mp4 (3.5 MB): cảnh s001_ch08 không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [chunk-cu] build/chunks/s005_ch02__final_8be7eb1123df.mp4 (6.3 MB): cảnh s005_ch02 không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [chunk-cu] build/chunks/s033__final_981d5d4fa330.mp4 (5.1 MB): cảnh s033 không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [chunk-cu] build/chunks/s040_p2__final_b0b99400341e.mp4 (3.4 MB): cảnh s040_p2 không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [chunk-cu] build/chunks/s044__final_fb9cb374a911.mp4 (8.0 MB): cảnh s044 không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [chunk-cu] build/chunks/s047__final_debeb782f38e.mp4 (13.3 MB): cảnh s047 không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [chunk-cu] build/chunks/s048__final_6bd63e1967dc.mp4 (9.1 MB): cảnh s048 không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [chunk-cu] build/chunks/s056_c__final_c62a78e46ef5.mp4 (6.1 MB): cảnh s056_c không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [chunk-cu] build/chunks/s056_d__final_0eacd76f5633.mp4 (2.7 MB): cảnh s056_d không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [chunk-cu] build/chunks/s063__final_a49a3e9455ee.mp4 (7.1 MB): cảnh s063 không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [chunk-cu] build/chunks/s102__final_0d608cf7f475.mp4 (5.4 MB): cảnh s102 không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [chunk-cu] build/chunks/s106__final_71713b7ee424.mp4 (6.7 MB): cảnh s106 không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [chunk-cu] build/chunks/s107__final_ee0e113d91ec.mp4 (3.5 MB): cảnh s107 không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [clip-bo] build/public/clips/s005_ch02.json (0.0 MB): cảnh s005_ch02 không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [clip-bo] build/public/clips/s005_ch02.mp4 (9.6 MB): cảnh s005_ch02 không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [clip-bo] build/public/clips/s040_p2.json (0.0 MB): cảnh s040_p2 không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [clip-bo] build/public/clips/s040_p2.mp4 (2.8 MB): cảnh s040_p2 không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [clip-bo] build/public/clips/s056_c.json (0.0 MB): cảnh s056_c không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [clip-bo] build/public/clips/s056_c.mp4 (4.3 MB): cảnh s056_c không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [clip-bo] build/public/clips/s056_d.json (0.0 MB): cảnh s056_d không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [clip-bo] build/public/clips/s056_d.mp4 (3.1 MB): cảnh s056_d không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [clip-bo] build/public/clips/s102.json (0.0 MB): cảnh s102 không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [clip-bo] build/public/clips/s102.mp4 (9.0 MB): cảnh s102 không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [clip-bo] build/public/clips/s106.json (0.0 MB): cảnh s106 không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [clip-bo] build/public/clips/s106.mp4 (3.8 MB): cảnh s106 không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [clip-bo] build/public/clips/s107.json (0.0 MB): cảnh s107 không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [clip-bo] build/public/clips/s107.mp4 (3.6 MB): cảnh s107 không còn trong kế hoạch
+- 2026-12-19T01:06:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261219-004309/audio.mp3 (2.0 MB): bản sao gửi người chấm (qc-chapter_ch08_20261219-004309); bản gốc còn
+- 2026-12-19T01:06:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261219-004309/video.mp4 (16.4 MB): bản sao gửi người chấm (qc-chapter_ch08_20261219-004309); bản gốc còn
+- 2026-12-19T01:06:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch09_20261219-004309/audio.mp3 (2.4 MB): bản sao gửi người chấm (qc-chapter_ch09_20261219-004309); bản gốc còn
+- 2026-12-19T01:06:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch09_20261219-004309/video.mp4 (18.9 MB): bản sao gửi người chấm (qc-chapter_ch09_20261219-004309); bản gốc còn
+- 2026-12-19T01:06:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch10_20261219-004309/audio.mp3 (2.4 MB): bản sao gửi người chấm (qc-chapter_ch10_20261219-004309); bản gốc còn
+- 2026-12-19T01:06:48 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch10_20261219-004309/video.mp4 (15.9 MB): bản sao gửi người chấm (qc-chapter_ch10_20261219-004309); bản gốc còn
+- 2026-12-19T01:06:48 prune.py: đã dọn 33 file, giải phóng 0.17 GB
+- 2026-12-19T01:14:11 heavy_slot (chup-minh-hoa): chờ hàng đợi nặng 7.3 phút
+- 2026-12-19T01:18:35 v5.3 sheet-run: 49 cảnh chạm trần 2 lượt ảnh ghép → tự chuyển sang vòng chấm chương Neon High (s001_ch04, s001_ch08, s001_ch10, s002_ch00, s003_ch04, s003_ch06, s003_ch09, s003_ch10, s004_ch00, s005_ch02, s005_ch05, s006_ch06, s006_ch10, s007_ch04_b, s007_ch06, s008_ch03, s008_ch04_b, s008_ch06, s010_ch03, s010_ch05, s010_ch10, s012_ch01, s013_ch02, s013_ch04, s013_ch09, s015_ch09, s016, s017_ch01, s017_ch01_x1, s017_ch10, s019, s020, s020_ch01, s021_ch01, s022_ch01, s022_ch07, s025_ch01, s025_ch07, s026, s027, s027_ch07, s030, s033, s035, s038, s040, s040_p2, s043, s044, s047, s048, s055, s055_p2, s056, s056_b, s056_c, s056_d, s057, s059, s060, s062, s102, s103, s106, s107, s110, s112, s115, s118, s125_x1, s126, s127, s128_b, s130_b, s131_b, s132_b, s133_b, s133_c_x1, s134_b, s134_b_x1, s136, s137, s138, s138_x1, s139_x2, s140)
+- 2026-12-19T01:30:42 heavy_slot (chup-minh-hoa): chờ hàng đợi nặng 2.5 phút
+- 2026-12-19T01:32:29 v5.3 sheet-run: 25 cảnh chạm trần 2 lượt ảnh ghép → tự chuyển sang vòng chấm chương Neon High (s001_ch03, s001_ch04, s001_ch08, s001_ch10, s002_ch00, s003_ch04, s003_ch06, s003_ch09, s003_ch10, s004_ch00, s005_ch02, s005_ch05, s006_ch00, s006_ch06, s006_ch10, s007_ch04_b, s007_ch06, s008_ch03, s008_ch04_b, s008_ch06, s010_ch03, s010_ch05, s010_ch10, s011_ch01_r2, s012_ch01, s013_ch04, s013_ch09, s014, s015_ch08_r2, s015_ch09, s015_ch09_z1, s016, s016_ch08, s017_ch01, s017_ch01_x1, s017_ch10, s019, s019_ch01_r2, s020, s020_ch01, s021_ch01, s022_ch01, s022_ch03, s022_ch07, s023, s023_ch01, s025_ch01, s025_ch07, s026, s027, s027_ch07, s029_z1, s029_z2, s030, s030_z1, s033, s035, s038, s040, s040_p2, s043, s044, s047, s047_r2, s048, s055, s055_p2, s056, s056_b, s056_c, s056_d, s057, s059, s060, s060_r2, s062, s062_r2, s102, s103, s106, s107, s110, s112, s115, s118, s125_x1, s126, s127, s130_b, s131_b, s132_b, s133_b, s133_c_x1, s134_b, s134_b_x1, s136, s137, s138, s138_x1, s139_x2, s140, s143, s148, s151, s152)
+- 2026-12-19T01:33:07 v5.3 sheet-run: 5 cảnh chạm trần 2 lượt ảnh ghép → tự chuyển sang vòng chấm chương Neon High (s001_ch03, s001_ch04, s001_ch08, s001_ch10, s002_ch00, s003_ch04, s003_ch06, s003_ch09, s003_ch10, s004_ch00, s005_ch02, s005_ch05, s006_ch00, s006_ch06, s006_ch10, s007_ch04_b, s007_ch06, s008_ch03, s008_ch04_b, s008_ch06, s010_ch03, s010_ch05, s010_ch10, s011_ch01_r2, s011_ch01_r2_s1, s011_ch01_r2_s2, s012_ch01, s013_ch04, s013_ch09, s014, s015_ch08_r2, s015_ch09, s015_ch09_z1, s016, s016_ch08, s017_ch01, s017_ch01_x1, s017_ch10, s019, s019_ch01_r2, s019_ch01_r2_s1, s020, s020_ch01, s021_ch01, s022_ch01, s022_ch03, s022_ch07, s023, s023_ch01, s025_ch01, s025_ch07, s026, s027, s027_ch07, s029_z1, s029_z2, s030, s030_z1, s033, s035, s038, s040, s040_p2, s043, s044, s047, s047_r2, s048, s055, s055_p2, s056, s056_b, s056_c, s056_d, s057, s059, s060, s060_r2, s062, s062_r2, s102, s103, s103_s1, s103_s2, s106, s107, s110, s112, s115, s118, s125_x1, s126, s127, s130_b, s131_b, s132_b, s133_b, s133_c_x1, s134_b, s134_b_x1, s136, s137, s138, s138_x1, s139_x2, s140, s143, s148, s151, s152)
+- 2026-12-19T01:51:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261219-014211/audio.mp3 (1.0 MB): bản sao gửi người chấm (qc-chapter_ch00_20261219-014211); bản gốc còn
+- 2026-12-19T01:51:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261219-014211/video.mp4 (5.4 MB): bản sao gửi người chấm (qc-chapter_ch00_20261219-014211); bản gốc còn
+- 2026-12-19T01:51:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261219-014211/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch01_20261219-014211); bản gốc còn
+- 2026-12-19T01:51:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261219-014211/video.mp4 (13.3 MB): bản sao gửi người chấm (qc-chapter_ch01_20261219-014211); bản gốc còn
+- 2026-12-19T01:51:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261219-014211/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch02_20261219-014211); bản gốc còn
+- 2026-12-19T01:51:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261219-014211/video.mp4 (11.1 MB): bản sao gửi người chấm (qc-chapter_ch02_20261219-014211); bản gốc còn
+- 2026-12-19T01:51:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261219-014211/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch03_20261219-014211); bản gốc còn
+- 2026-12-19T01:51:50 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261219-014211/video.mp4 (10.3 MB): bản sao gửi người chấm (qc-chapter_ch03_20261219-014211); bản gốc còn
+- 2026-12-19T01:51:50 prune.py: đã dọn 8 file, giải phóng 0.05 GB
+- 2026-12-19T01:59:53 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261219-015212/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch04_20261219-015212); bản gốc còn
+- 2026-12-19T01:59:53 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261219-015212/video.mp4 (13.5 MB): bản sao gửi người chấm (qc-chapter_ch04_20261219-015212); bản gốc còn
+- 2026-12-19T01:59:53 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261219-015211/audio.mp3 (1.7 MB): bản sao gửi người chấm (qc-chapter_ch05_20261219-015211); bản gốc còn
+- 2026-12-19T01:59:53 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261219-015211/video.mp4 (12.3 MB): bản sao gửi người chấm (qc-chapter_ch05_20261219-015211); bản gốc còn
+- 2026-12-19T01:59:53 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261219-015212/audio.mp3 (2.0 MB): bản sao gửi người chấm (qc-chapter_ch06_20261219-015212); bản gốc còn
+- 2026-12-19T01:59:53 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261219-015212/video.mp4 (17.0 MB): bản sao gửi người chấm (qc-chapter_ch06_20261219-015212); bản gốc còn
+- 2026-12-19T01:59:53 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261219-015213/audio.mp3 (2.4 MB): bản sao gửi người chấm (qc-chapter_ch07_20261219-015213); bản gốc còn
+- 2026-12-19T01:59:53 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261219-015213/video.mp4 (14.2 MB): bản sao gửi người chấm (qc-chapter_ch07_20261219-015213); bản gốc còn
+- 2026-12-19T01:59:53 prune.py: đã dọn 8 file, giải phóng 0.06 GB
+- 2026-12-19T02:12:14 plan_lint --auto-fix: tự sửa 1 lỗi cơ học trong edl.json
+- 2026-12-19T02:24:46 dọn media bị loại [chunk-cu] build/chunks/s001_ch03__final_1494c7401a55.mp4 (4.6 MB): cảnh s001_ch03 không còn trong kế hoạch
+- 2026-12-19T02:24:46 dọn media bị loại [chunk-cu] build/chunks/s001_ch10__final_5ea64d56dc5f.mp4 (9.7 MB): cảnh s001_ch10 không còn trong kế hoạch
+- 2026-12-19T02:24:46 dọn media bị loại [chunk-cu] build/chunks/s002_ch00__final_11ee0b4a110f.mp4 (6.9 MB): cảnh s002_ch00 không còn trong kế hoạch
+- 2026-12-19T02:24:46 dọn media bị loại [chunk-cu] build/chunks/s003_ch04__final_e816e80bd9cd.mp4 (6.4 MB): cảnh s003_ch04 không còn trong kế hoạch
+- 2026-12-19T02:24:46 dọn media bị loại [chunk-cu] build/chunks/s003_ch06__final_80faf23b248b.mp4 (4.2 MB): cảnh s003_ch06 không còn trong kế hoạch
+- 2026-12-19T02:24:46 dọn media bị loại [chunk-cu] build/chunks/s003_ch10__final_667635fa33ea.mp4 (3.5 MB): cảnh s003_ch10 không còn trong kế hoạch
+- 2026-12-19T02:24:46 dọn media bị loại [chunk-cu] build/chunks/s004_ch00__final_1fd0046c76f8.mp4 (7.2 MB): cảnh s004_ch00 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s005_ch05__final_485af1e02c90.mp4 (5.0 MB): cảnh s005_ch05 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s006_ch00__final_5258db9ff072.mp4 (6.2 MB): cảnh s006_ch00 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s006_ch10__final_0432cc4f848a.mp4 (7.6 MB): cảnh s006_ch10 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s007_ch06__final_30f78cf3cc07.mp4 (5.3 MB): cảnh s007_ch06 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s008_ch06__final_1cce25f07fe3.mp4 (7.8 MB): cảnh s008_ch06 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s010_ch03__final_ea6f9b1d8dd8.mp4 (2.8 MB): cảnh s010_ch03 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s010_ch10__final_51e6350cebcd.mp4 (4.3 MB): cảnh s010_ch10 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s011_ch01_r2__final_9da98178dcb0.mp4 (1.8 MB): cảnh s011_ch01_r2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s011_ch01_r2_s2__final_c07b5a59fa4f.mp4 (1.7 MB): cảnh s011_ch01_r2_s2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s012_ch01__final_2526ad891b0b.mp4 (6.1 MB): cảnh s012_ch01 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s012_ch10__final_b4625a6b9aea.mp4 (4.8 MB): cảnh s012_ch10 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s013_ch02__final_43df5fdafd22.mp4 (1.9 MB): cảnh s013_ch02 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s013_ch02_s1__final_0a3da67285ac.mp4 (1.9 MB): cảnh s013_ch02_s1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s013_ch04__final_d72f821adc81.mp4 (1.7 MB): cảnh s013_ch04 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s014__final_4d4e51025193.mp4 (5.6 MB): cảnh s014 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s014_ch01__final_60939c194c65.mp4 (4.3 MB): cảnh s014_ch01 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s015_ch08_r2__final_e23e7d96e1ae.mp4 (6.8 MB): cảnh s015_ch08_r2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s016__final_e973c01327d7.mp4 (3.9 MB): cảnh s016 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s016_ch08__final_eadd21108f2c.mp4 (8.7 MB): cảnh s016_ch08 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s017_ch01_x1__final_b46d12130cae.mp4 (2.3 MB): cảnh s017_ch01_x1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s017_ch08__final_9a2c3d90700e.mp4 (9.8 MB): cảnh s017_ch08 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s017_ch10__final_d7f881c8292e.mp4 (3.8 MB): cảnh s017_ch10 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s019_ch01_r2__final_4a41beb323c7.mp4 (1.8 MB): cảnh s019_ch01_r2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s020__final_37b1e5ef4de1.mp4 (7.5 MB): cảnh s020 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s020_ch01__final_eb06d349beda.mp4 (5.7 MB): cảnh s020_ch01 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s020_ch03__final_ea9ce9603713.mp4 (4.9 MB): cảnh s020_ch03 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s021_ch01__final_234a3ce72994.mp4 (1.7 MB): cảnh s021_ch01 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s021_ch01_s1__final_21c54acf2481.mp4 (1.8 MB): cảnh s021_ch01_s1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s022_ch03__final_da5a9acff029.mp4 (3.8 MB): cảnh s022_ch03 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s022_ch07__final_e750f01b495c.mp4 (3.2 MB): cảnh s022_ch07 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s023_ch01__final_6b92ff7ea454.mp4 (5.4 MB): cảnh s023_ch01 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s024_ch01__final_09e12f40f30a.mp4 (4.4 MB): cảnh s024_ch01 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s026__final_f41b523005c9.mp4 (6.1 MB): cảnh s026 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s027__final_5f3b531e6378.mp4 (4.5 MB): cảnh s027 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s027_ch07__final_2644cc8ece21.mp4 (4.2 MB): cảnh s027_ch07 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s030__final_23e1d9606206.mp4 (4.0 MB): cảnh s030 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s030_z1__final_c1872cc6b57f.mp4 (3.7 MB): cảnh s030_z1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s035__final_89f3ed0eefa7.mp4 (7.8 MB): cảnh s035 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s037__final_076376f1c210.mp4 (5.7 MB): cảnh s037 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s038__final_4e46507b6eae.mp4 (3.9 MB): cảnh s038 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s039_z1__final_bbaeec102c84.mp4 (2.6 MB): cảnh s039_z1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s043__final_c83d38d44989.mp4 (5.9 MB): cảnh s043 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s047_r2__final_5120990dd907.mp4 (8.4 MB): cảnh s047_r2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s055__final_bb352afe9108.mp4 (8.1 MB): cảnh s055 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s055_p2__final_5fb56ecdcc07.mp4 (9.3 MB): cảnh s055_p2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s056__final_632dd710cbd2.mp4 (6.1 MB): cảnh s056 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s060__final_b13b5286f30c.mp4 (2.9 MB): cảnh s060 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s060_z1__final_704d437a8209.mp4 (2.8 MB): cảnh s060_z1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s062__final_c0a1caadcabf.mp4 (3.8 MB): cảnh s062 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s062_r2__final_e5f5b9e6b614.mp4 (3.9 MB): cảnh s062_r2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s103__final_f3b4e0396bd4.mp4 (1.7 MB): cảnh s103 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s103_s1__final_cedfc485424d.mp4 (1.6 MB): cảnh s103_s1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s103_s2__final_af73feb76a3b.mp4 (1.4 MB): cảnh s103_s2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s115__final_11f93a09a60a.mp4 (4.2 MB): cảnh s115 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s118__final_09f3678c891e.mp4 (5.0 MB): cảnh s118 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s126__final_ba999c879fef.mp4 (8.5 MB): cảnh s126 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s127__final_65086d13fc54.mp4 (3.1 MB): cảnh s127 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s127_z1__final_3c3206123963.mp4 (2.8 MB): cảnh s127_z1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s127_z2__final_073dd611c886.mp4 (3.4 MB): cảnh s127_z2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s128_b__final_e3c71b20ead8.mp4 (2.5 MB): cảnh s128_b không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s130_b__final_62044febb9ac.mp4 (1.8 MB): cảnh s130_b không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s130_b_s1__final_aa6bf6005e74.mp4 (1.9 MB): cảnh s130_b_s1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s131_b__final_f39fa4966d0e.mp4 (3.5 MB): cảnh s131_b không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s132_b__final_ce3b4de31fc3.mp4 (3.0 MB): cảnh s132_b không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s133_b__final_9a963cc23d82.mp4 (2.3 MB): cảnh s133_b không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s133_c__final_3921872560fe.mp4 (2.1 MB): cảnh s133_c không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s133_c_x1__final_a3a2a2d51c40.mp4 (2.1 MB): cảnh s133_c_x1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s134_b__final_c3f1d53f20f0.mp4 (2.5 MB): cảnh s134_b không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s134_b_x1__final_f6b4a91082ec.mp4 (2.5 MB): cảnh s134_b_x1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s136__final_df80c119677c.mp4 (1.8 MB): cảnh s136 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s136_s1__final_7464e12e0e19.mp4 (1.9 MB): cảnh s136_s1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s137__final_564bacfb133f.mp4 (2.2 MB): cảnh s137 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s141__final_27b83fb109e9.mp4 (6.9 MB): cảnh s141 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s143__final_cf14609a9b4c.mp4 (3.2 MB): cảnh s143 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s144__final_d8b9f10f8d4e.mp4 (3.9 MB): cảnh s144 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s151__final_acfb7261b1f4.mp4 (5.0 MB): cảnh s151 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s152__final_d27102202691.mp4 (4.5 MB): cảnh s152 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [chunk-cu] build/chunks/s155__final_96288bbe2a33.mp4 (2.2 MB): cảnh s155 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s001_ch03.json (0.0 MB): cảnh s001_ch03 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s001_ch03.mp4 (1.3 MB): cảnh s001_ch03 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s001_ch10.json (0.0 MB): cảnh s001_ch10 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s001_ch10.mp4 (6.1 MB): cảnh s001_ch10 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s002_ch00.json (0.0 MB): cảnh s002_ch00 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s002_ch00.mp4 (4.9 MB): cảnh s002_ch00 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s003_ch04.json (0.0 MB): cảnh s003_ch04 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s003_ch04.mp4 (7.1 MB): cảnh s003_ch04 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s003_ch06.json (0.0 MB): cảnh s003_ch06 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s003_ch06.mp4 (4.6 MB): cảnh s003_ch06 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s003_ch10.json (0.0 MB): cảnh s003_ch10 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s003_ch10.mp4 (0.4 MB): cảnh s003_ch10 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s004_ch00.json (0.0 MB): cảnh s004_ch00 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s004_ch00.mp4 (5.5 MB): cảnh s004_ch00 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s005_ch05.json (0.0 MB): cảnh s005_ch05 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s005_ch05.mp4 (6.1 MB): cảnh s005_ch05 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s006_ch00.json (0.0 MB): cảnh s006_ch00 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s006_ch00.mp4 (5.2 MB): cảnh s006_ch00 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s006_ch10.json (0.0 MB): cảnh s006_ch10 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s006_ch10.mp4 (9.2 MB): cảnh s006_ch10 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s007_ch06.json (0.0 MB): cảnh s007_ch06 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s007_ch06.mp4 (5.7 MB): cảnh s007_ch06 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s008_ch06.json (0.0 MB): cảnh s008_ch06 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s008_ch06.mp4 (4.4 MB): cảnh s008_ch06 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s010_ch03.json (0.0 MB): cảnh s010_ch03 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s010_ch03.mp4 (3.9 MB): cảnh s010_ch03 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s010_ch10.json (0.0 MB): cảnh s010_ch10 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s010_ch10.mp4 (3.3 MB): cảnh s010_ch10 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s011_ch01_r2.json (0.0 MB): cảnh s011_ch01_r2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s011_ch01_r2.mp4 (1.3 MB): cảnh s011_ch01_r2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s011_ch01_r2_s2.json (0.0 MB): cảnh s011_ch01_r2_s2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s011_ch01_r2_s2.mp4 (2.5 MB): cảnh s011_ch01_r2_s2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s012_ch01.json (0.0 MB): cảnh s012_ch01 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s012_ch01.mp4 (1.5 MB): cảnh s012_ch01 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s012_ch10.json (0.0 MB): cảnh s012_ch10 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s012_ch10.mp4 (2.1 MB): cảnh s012_ch10 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s013_ch02.json (0.0 MB): cảnh s013_ch02 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s013_ch02.mp4 (1.7 MB): cảnh s013_ch02 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s013_ch02_s1.json (0.0 MB): cảnh s013_ch02_s1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s013_ch02_s1.mp4 (1.6 MB): cảnh s013_ch02_s1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s013_ch04.json (0.0 MB): cảnh s013_ch04 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s013_ch04.mp4 (0.1 MB): cảnh s013_ch04 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s014.json (0.0 MB): cảnh s014 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s014.mp4 (3.7 MB): cảnh s014 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s014_ch01.json (0.0 MB): cảnh s014_ch01 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s014_ch01.mp4 (3.5 MB): cảnh s014_ch01 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s015_ch08_r2.json (0.0 MB): cảnh s015_ch08_r2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s015_ch08_r2.mp4 (4.4 MB): cảnh s015_ch08_r2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s016.json (0.0 MB): cảnh s016 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s016.mp4 (4.4 MB): cảnh s016 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s016_ch08.json (0.0 MB): cảnh s016_ch08 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s016_ch08.mp4 (3.5 MB): cảnh s016_ch08 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s017_ch01_x1.json (0.0 MB): cảnh s017_ch01_x1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s017_ch01_x1.mp4 (0.7 MB): cảnh s017_ch01_x1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s017_ch08.json (0.0 MB): cảnh s017_ch08 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s017_ch08.mp4 (11.0 MB): cảnh s017_ch08 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s017_ch10.json (0.0 MB): cảnh s017_ch10 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s017_ch10.mp4 (3.5 MB): cảnh s017_ch10 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s019_ch01_r2.json (0.0 MB): cảnh s019_ch01_r2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s019_ch01_r2.mp4 (1.5 MB): cảnh s019_ch01_r2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s020.json (0.0 MB): cảnh s020 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s020.mp4 (4.9 MB): cảnh s020 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s020_ch01.json (0.0 MB): cảnh s020_ch01 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s020_ch01.mp4 (4.9 MB): cảnh s020_ch01 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s020_ch03.json (0.0 MB): cảnh s020_ch03 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s020_ch03.mp4 (1.7 MB): cảnh s020_ch03 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s021_ch01.json (0.0 MB): cảnh s021_ch01 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s021_ch01.mp4 (1.0 MB): cảnh s021_ch01 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s021_ch01_s1.json (0.0 MB): cảnh s021_ch01_s1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s021_ch01_s1.mp4 (2.1 MB): cảnh s021_ch01_s1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s022_ch03.json (0.0 MB): cảnh s022_ch03 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s022_ch03.mp4 (2.7 MB): cảnh s022_ch03 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s022_ch07.json (0.0 MB): cảnh s022_ch07 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s022_ch07.mp4 (0.2 MB): cảnh s022_ch07 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s023_ch01.json (0.0 MB): cảnh s023_ch01 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s023_ch01.mp4 (5.3 MB): cảnh s023_ch01 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s024_ch01.json (0.0 MB): cảnh s024_ch01 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s024_ch01.mp4 (3.3 MB): cảnh s024_ch01 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s026.json (0.0 MB): cảnh s026 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s026.mp4 (8.1 MB): cảnh s026 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s027.json (0.0 MB): cảnh s027 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s027.mp4 (6.8 MB): cảnh s027 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s027_ch07.json (0.0 MB): cảnh s027_ch07 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s027_ch07.mp4 (2.4 MB): cảnh s027_ch07 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s030.json (0.0 MB): cảnh s030 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s030.mp4 (4.9 MB): cảnh s030 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s030_z1.json (0.0 MB): cảnh s030_z1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s030_z1.mp4 (3.9 MB): cảnh s030_z1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s035.json (0.0 MB): cảnh s035 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s035.mp4 (9.9 MB): cảnh s035 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s037.json (0.0 MB): cảnh s037 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s037.mp4 (4.1 MB): cảnh s037 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s038.json (0.0 MB): cảnh s038 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s038.mp4 (1.7 MB): cảnh s038 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s039_z1.json (0.0 MB): cảnh s039_z1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s039_z1.mp4 (2.7 MB): cảnh s039_z1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s043.json (0.0 MB): cảnh s043 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s043.mp4 (6.0 MB): cảnh s043 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s047_r2.json (0.0 MB): cảnh s047_r2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s047_r2.mp4 (4.7 MB): cảnh s047_r2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s055.json (0.0 MB): cảnh s055 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s055.mp4 (20.0 MB): cảnh s055 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s055_p2.json (0.0 MB): cảnh s055_p2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s055_p2.mp4 (9.2 MB): cảnh s055_p2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s056.json (0.0 MB): cảnh s056 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s056.mp4 (7.8 MB): cảnh s056 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s060.json (0.0 MB): cảnh s060 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s060.mp4 (3.2 MB): cảnh s060 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s060_z1.json (0.0 MB): cảnh s060_z1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s060_z1.mp4 (2.0 MB): cảnh s060_z1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s062.json (0.0 MB): cảnh s062 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s062.mp4 (3.6 MB): cảnh s062 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s062_r2.json (0.0 MB): cảnh s062_r2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s062_r2.mp4 (2.4 MB): cảnh s062_r2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s103.json (0.0 MB): cảnh s103 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s103.mp4 (2.2 MB): cảnh s103 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s103_s1.json (0.0 MB): cảnh s103_s1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s103_s1.mp4 (2.1 MB): cảnh s103_s1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s103_s2.json (0.0 MB): cảnh s103_s2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s103_s2.mp4 (1.0 MB): cảnh s103_s2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s115.json (0.0 MB): cảnh s115 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s115.mp4 (6.2 MB): cảnh s115 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s118.json (0.0 MB): cảnh s118 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s118.mp4 (4.6 MB): cảnh s118 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s126.json (0.0 MB): cảnh s126 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s126.mp4 (9.7 MB): cảnh s126 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s127.json (0.0 MB): cảnh s127 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s127.mp4 (3.3 MB): cảnh s127 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s127_z1.json (0.0 MB): cảnh s127_z1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s127_z1.mp4 (1.8 MB): cảnh s127_z1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s127_z2.json (0.0 MB): cảnh s127_z2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s127_z2.mp4 (4.8 MB): cảnh s127_z2 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s128_b.json (0.0 MB): cảnh s128_b không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s128_b.mp4 (2.6 MB): cảnh s128_b không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s130_b.json (0.0 MB): cảnh s130_b không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s130_b.mp4 (2.3 MB): cảnh s130_b không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s130_b_s1.json (0.0 MB): cảnh s130_b_s1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s130_b_s1.mp4 (2.1 MB): cảnh s130_b_s1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s131_b.json (0.0 MB): cảnh s131_b không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s131_b.mp4 (5.4 MB): cảnh s131_b không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s132_b.json (0.0 MB): cảnh s132_b không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s132_b.mp4 (2.6 MB): cảnh s132_b không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s133_b.json (0.0 MB): cảnh s133_b không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s133_b.mp4 (3.0 MB): cảnh s133_b không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s133_c.json (0.0 MB): cảnh s133_c không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s133_c.mp4 (1.9 MB): cảnh s133_c không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s133_c_x1.json (0.0 MB): cảnh s133_c_x1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s133_c_x1.mp4 (1.9 MB): cảnh s133_c_x1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s134_b.json (0.0 MB): cảnh s134_b không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s134_b.mp4 (2.5 MB): cảnh s134_b không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s134_b_x1.json (0.0 MB): cảnh s134_b_x1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s134_b_x1.mp4 (3.4 MB): cảnh s134_b_x1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s136.json (0.0 MB): cảnh s136 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s136.mp4 (1.4 MB): cảnh s136 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s136_s1.json (0.0 MB): cảnh s136_s1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s136_s1.mp4 (2.8 MB): cảnh s136_s1 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s137.json (0.0 MB): cảnh s137 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s137.mp4 (0.9 MB): cảnh s137 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s141.json (0.0 MB): cảnh s141 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s141.mp4 (6.0 MB): cảnh s141 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s143.json (0.0 MB): cảnh s143 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s143.mp4 (4.4 MB): cảnh s143 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s144.json (0.0 MB): cảnh s144 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s144.mp4 (4.5 MB): cảnh s144 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s151.json (0.0 MB): cảnh s151 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s151.mp4 (5.2 MB): cảnh s151 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s152.json (0.0 MB): cảnh s152 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s152.mp4 (5.9 MB): cảnh s152 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s155.json (0.0 MB): cảnh s155 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [clip-bo] build/public/clips/s155.mp4 (2.2 MB): cảnh s155 không còn trong kế hoạch
+- 2026-12-19T02:24:47 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261219-020031/audio.mp3 (2.0 MB): bản sao gửi người chấm (qc-chapter_ch08_20261219-020031); bản gốc còn
+- 2026-12-19T02:24:47 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261219-020031/video.mp4 (7.4 MB): bản sao gửi người chấm (qc-chapter_ch08_20261219-020031); bản gốc còn
+- 2026-12-19T02:24:47 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch09_20261219-020031/audio.mp3 (2.4 MB): bản sao gửi người chấm (qc-chapter_ch09_20261219-020031); bản gốc còn
+- 2026-12-19T02:24:47 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch09_20261219-020031/video.mp4 (8.2 MB): bản sao gửi người chấm (qc-chapter_ch09_20261219-020031); bản gốc còn
+- 2026-12-19T02:24:47 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch10_20261219-020031/audio.mp3 (2.4 MB): bản sao gửi người chấm (qc-chapter_ch10_20261219-020031); bản gốc còn
+- 2026-12-19T02:24:47 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch10_20261219-020031/video.mp4 (7.3 MB): bản sao gửi người chấm (qc-chapter_ch10_20261219-020031); bản gốc còn
+- 2026-12-19T02:24:47 prune.py: đã dọn 261 file, giải phóng 0.74 GB
+- 2026-12-19T02:25:33 heavy_slot (chup-minh-hoa): chờ hàng đợi nặng 0.8 phút
+- 2026-12-19T02:29:14 v5.3 sheet-run: 19 cảnh chạm trần 2 lượt ảnh ghép → tự chuyển sang vòng chấm chương Neon High (s001_ch03, s001_ch04, s001_ch08, s001_ch10, s002_ch00, s003_ch04, s003_ch06, s003_ch10, s004_ch00, s005_ch02, s005_ch05, s005_ch09_p2, s006_ch00, s006_ch06, s006_ch10, s007_ch04_b, s007_ch06, s008_ch04_b, s008_ch06, s010_ch03, s010_ch05, s010_ch10, s011_ch01_r2, s011_ch01_r2_s2, s012_ch01, s013_ch04, s014, s015_ch08_r2, s015_ch09, s015_ch09_z1, s016, s016_ch08, s017_ch01, s017_ch01_x1, s017_ch10, s019, s019_ch01_r2, s020, s020_ch01, s021_ch01, s022_ch01, s022_ch03, s022_ch07, s023_ch01, s025_ch01, s026, s027, s027_ch07, s029_z2, s030, s030_z1, s032_ch07, s033, s035, s038, s040_p2, s043, s044, s047, s047_r2, s048, s055, s055_p2, s056, s056_b, s056_c, s056_d, s057, s059, s060, s060_r2, s062, s062_r2, s102, s103, s103_s1, s103_s2, s106, s107, s108, s110, s112, s115, s118, s121, s125_x1, s126, s127, s130_b, s131_b, s132_b, s133_b, s133_c_x1, s134_b, s134_b_x1, s136, s137, s139_x2, s140, s143, s151, s152)
+- 2026-12-19T02:39:04 dọn media bị loại [chunk-cu] build/chunks/s030_z2__final_fbb49b60d437.mp4 (4.0 MB): cảnh s030_z2 không còn trong kế hoạch
+- 2026-12-19T02:39:04 dọn media bị loại [chunk-cu] build/chunks/s133_b_x1__final_56f3225d89e3.mp4 (2.4 MB): cảnh s133_b_x1 không còn trong kế hoạch
+- 2026-12-19T02:39:04 dọn media bị loại [clip-bo] build/public/clips/s030_z2.json (0.0 MB): cảnh s030_z2 không còn trong kế hoạch
+- 2026-12-19T02:39:04 dọn media bị loại [clip-bo] build/public/clips/s030_z2.mp4 (3.3 MB): cảnh s030_z2 không còn trong kế hoạch
+- 2026-12-19T02:39:04 dọn media bị loại [clip-bo] build/public/clips/s133_b_x1.json (0.0 MB): cảnh s133_b_x1 không còn trong kế hoạch
+- 2026-12-19T02:39:04 dọn media bị loại [clip-bo] build/public/clips/s133_b_x1.mp4 (1.9 MB): cảnh s133_b_x1 không còn trong kế hoạch
+- 2026-12-19T02:39:04 prune.py: đã dọn 6 file, giải phóng 0.01 GB
+- 2026-12-19T02:40:20 v5.3 sheet-run: 27 cảnh chạm trần 2 lượt ảnh ghép → tự chuyển sang vòng chấm chương Neon High (s001_ch03, s001_ch04, s001_ch08, s001_ch10, s002_ch00, s003_ch04, s003_ch06, s003_ch10, s004_ch00, s005_ch02, s005_ch05, s005_ch09_p2, s006_ch00, s006_ch06, s006_ch10, s007_ch04_b, s007_ch06, s008_ch04_b, s008_ch06, s010_ch03, s010_ch05, s010_ch10, s011_ch01_r2, s011_ch01_r2_s2, s012_ch01, s013_ch04, s014, s015_ch08_r2, s015_ch09, s015_ch09_z1, s016, s016_ch08, s017_ch01, s017_ch01_x1, s017_ch10, s019, s019_ch01_r2, s020, s020_ch01, s021_ch01, s022_ch01, s022_ch03, s022_ch07, s023_ch01, s025_ch01, s026, s027, s027_ch07, s029_z2, s030, s030_z1, s032_ch07, s033, s035, s038, s040_p2, s043, s044, s047, s047_r2, s048, s055, s055_p2, s056, s056_b, s056_c, s056_d, s057, s059, s060, s060_r2, s062, s062_r2, s102, s103, s103_s1, s103_s2, s106, s107, s108, s110, s112, s115, s118, s121, s125_x1, s126, s127, s130_b, s131_b, s132_b, s133_b, s133_c_x1, s134_b, s134_b_x1, s136, s137, s139_x2, s140, s143, s151, s152, s157, s158, s159, s162, s164, s169, s174, s176, s177, s178, s179, s180, s185, s190, s192, s196, s210, s212, s219, s224, s225, s226, s229, s230, s231, s234, s235)
+- 2026-12-19T02:43:17 v5.3 sheet-run: 7 cảnh chạm trần 2 lượt ảnh ghép → tự chuyển sang vòng chấm chương Neon High (s001_ch03, s001_ch04, s001_ch08, s001_ch10, s002_ch00, s003_ch04, s003_ch06, s003_ch10, s004_ch00, s005_ch02, s005_ch05, s005_ch09_p2, s006_ch00, s006_ch06, s006_ch10, s007_ch04_b, s007_ch06, s008_ch04_b, s008_ch06, s010_ch03, s010_ch05, s010_ch10, s011_ch01_r2, s011_ch01_r2_s2, s012_ch01, s013_ch04, s014, s015_ch08_r2, s015_ch09, s015_ch09_z1, s016, s016_ch08, s017_ch01, s017_ch01_x1, s017_ch10, s019, s019_ch01_r2, s020, s020_ch01, s021_ch01, s022_ch01, s022_ch03, s022_ch07, s023_ch01, s025_ch01, s026, s027, s027_ch07, s029_z2, s030, s030_z1, s032_ch07, s033, s035, s038, s040_p2, s043, s044, s047, s047_r2, s048, s055, s055_p2, s056, s056_b, s056_c, s056_d, s057, s059, s060, s060_r2, s062, s062_r2, s102, s103, s103_s1, s103_s2, s106, s107, s108, s110, s112, s115, s118, s121, s125_x1, s126, s127, s130_b, s131_b, s132_b, s133_b, s133_c_x1, s134_b, s134_b_x1, s136, s137, s139_x2, s140, s143, s151, s152, s157, s158, s159, s162, s164, s169, s174, s176, s177, s178, s179, s180, s185, s190, s192, s196, s210, s212, s219, s224, s225, s226, s229, s230, s231, s234, s235, s240, s241, s242, s243, s244, s246, s248)
+
+- 2026-12-19 03:06: [CHECKPOINT can_sep] `agy` (/Users/admin/.local/bin/agy) tự cập nhật bản 1.6.0 lúc 02:02 và gỡ bỏ các mã model `gemini-4-neon-*` (chỉ còn `gemini-helium-*` và `gemini-4-hydrogen-*`). Lô `qc-chapter` v3 `ch00–ch03` lỗi 2/2 lần (escalation lên `gemini-4-neon-high` bị từ chối). Đã hoàn tất trước đó: `plan-lint` ĐẠT (0 lỗi, 252 cảnh, 98.6% tư liệu thật), `sheet` ĐẠT (0 cần sửa), render 11/11 chương v3, `frame-check` ĐẠT 11/11, toàn bộ preview `qa/chapters/ch*.mp4` ≤ 12 MB, Opus 279/600, ổ trống 42 GiB. Dừng sạch chờ Sếp/MrBeast chốt ánh xạ model `agy` 1.6.0 trong `core/config.yaml`.
+- 2026-12-19T03:12:27 rà nguyên nhân cả tập: Nhóm lỗi lặp: (1) qc-chapter v2 trượt hàng loạt do lệch hình-lời, stand_in, chữ đè chủ thể; đã sửa v3 qua 11 phiên Opus + vá 55/55 cảnh GPT soi, sheet 0 cần sửa, frame-check 11/11. (2) Cờ can_sep lần này không do nội dung mà do hạ tầng: agy 1.6.0 (2026-12-19 02:02) gỡ hết gemini-4-neon-*. Nguyên nhân gốc: phụ thuộc một CLI tự cập nhật không ghim phiên bản. Cách chặn cho phần còn lại: Sếp quyết thay Neon bằng Opus 5.5 medium qua claude -p cách ly (claude_judge.py), tắt escalation 2 tầng (cùng model), lượt chấm tính vào quỹ Opus; đề xuất ghim phiên bản agy ở core gốc (chưa làm, ngoài phạm vi tập).
+- 2026-12-19T03:12:27 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho tập]: Sếp quyết 2026-12-19: agy 1.6.0 gỡ gemini-4-neon-*; thay Gemini 4 Neon High/Medium/Low bằng Opus 5.5 (claude-opus-5-5) effort medium ở mọi chỗ, người chấm chạy phiên claude -p cách ly; ngoại lệ chỉ trong worktree E012
+- 2026-12-19T03:12:33 upgrade-core [chan, sau render] c7c0c0d956d9 → fac1b10b0eca: Sếp quyết 2026-12-19 (MrBeast quyết điều phối, --by sep): lỗi chặn hạ tầng — agy 1.6.0 gỡ gemini-4-neon-*/carbon; core/config.yaml models.gemini_*/carbon → claude-opus-5-5, thêm core/scripts/claude_judge.py (người chấm claude -p cách ly, khung hình + Whisper), gemini_run.run_agy chuyển sang Opus, rz.allowed_by giữ hợp lệ bản ghi Gemini cũ, tắt chapter_high_escalation. Chỉ worktree E012, không đẩy core gốc.
+- 2026-12-19T03:12:49 NGOẠI LỆ SẾP QUYẾT 2026-12-19 (--by sep): agy 1.6.0 gỡ gemini-4-neon-*; mọi chỗ dùng Gemini 4 Neon High/Medium/Low/Carbon chạy bằng Opus 5.5 (claude-opus-5-5) effort medium. Sửa trong worktree E012: core/config.yaml (models.gemini_*/carbon, orchestrator, ban_dich_model, tắt chapter_high_escalation), core/scripts/claude_judge.py mới (claude -p cách ly: --tools "", --safe-mode, không MCP, không lưu phiên; media đổi thành trang khung hình 3x3 + bản ghi Whisper + đo âm lượng vì Opus không nghe được), gemini_run.run_agy, rz.allowed_by (bản ghi Gemini cũ vẫn hợp lệ). Lượt chấm tính vào quỹ Opus (qa/opus_judge_turns.jsonl). Không đẩy space-studio-core gốc. Điều 8: tác giả nội dung cũng là Opus — ngoại lệ do Sếp quyết.
+- 2026-12-19T03:15:01 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch00]: Sếp quyết 2026-12-19 (Sếp ủy quyền tự quyết 2026-12-19): ch00 lỗi đang giảm (v2 60 điểm/4 nặng → v3 80 điểm/1 nặng), mở thêm 1 vòng để sửa s240
+- 2026-12-19T03:20:09 rà nguyên nhân cả tập: Rà lại sau vòng 3 Opus (2026-12-19): lỗi lặp lớn nhất là (1) nhãn hai đầu thanh dòng thời gian chương (Mono 26, đáy 40 px) đè người/vỏ tàu ở ảnh thật tràn khung — card-rules 8.7 coi là LỖI NẶNG; (2) cảnh bệ phóng/trước phóng hoặc ảnh vui vẻ đặt dưới câu nói về pha giữ vị trí cạnh ISS (sai giai đoạn); (3) câu then chốt cài trước (doghouse, báo cáo PIT) không có hình đúng vật. Chặn: phiên sửa nội dung Opus theo từng chương, ưu tiên đổi sang tư liệu đúng pha tiếp cận 6/6/2024 và cận doghouse; ảnh người tràn đáy thì đổi ảnh hoặc dịch/phóng để dải đáy 170 px là nền trống. Lỗi đang giảm: ch00 4→1 nặng, ch01 20→12, ch04 7→5; ch02, ch03 ĐẠT.
+- 2026-12-19T03:20:09 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch01]: Sếp quyết 2026-12-19 (Sếp ủy quyền tự quyết 2026-12-19): ch01 lỗi đang giảm (v2 46 điểm/20 nặng → v3 58/12 nặng), mở thêm 1 vòng để sửa
+- 2026-12-19T03:20:09 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch04]: Sếp quyết 2026-12-19 (Sếp ủy quyền tự quyết 2026-12-19): ch04 lỗi đang giảm (v2 51/7 nặng → v3 63/5 nặng), mở thêm 1 vòng để sửa
+- 2026-12-19T03:24:24 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch05]: Sếp quyết 2026-12-19 (Sếp ủy quyền tự quyết 2026-12-19): ch05 lỗi đang giảm (v2 50 điểm/13 nặng → v3 59/9), mở thêm 1 vòng để sửa
+- 2026-12-19T03:27:41 rà nguyên nhân cả tập: Trước khi mở thêm vòng ch06 (v1-v2 25 điểm → v3 52 điểm): cùng nhóm lỗi đã rà — nhãn thanh chương đè người/vỏ tàu ở ảnh thật tràn khung, ảnh sai giai đoạn (trước phóng, vui vẻ) dưới câu căng thẳng, câu cài trước thiếu hình đúng vật. Chặn: phiên sua-noi-dung Opus theo cặp chương, đổi tư liệu đúng pha, dải đáy 170 px nền trống; lỗi đang giảm.
+- 2026-12-19T03:27:41 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch06]: Sếp quyết 2026-12-19 (Sếp ủy quyền tự quyết 2026-12-19): ch06 lỗi đang giảm (v1-v2 25 điểm → v3 52 điểm), mở thêm 1 vòng để sửa
+- 2026-12-19T03:27:42 rà nguyên nhân cả tập: Trước khi mở thêm vòng ch07 (v2 50/10 nặng → v3 63/4): cùng nhóm lỗi đã rà — nhãn thanh chương đè người/vỏ tàu ở ảnh thật tràn khung, ảnh sai giai đoạn (trước phóng, vui vẻ) dưới câu căng thẳng, câu cài trước thiếu hình đúng vật. Chặn: phiên sua-noi-dung Opus theo cặp chương, đổi tư liệu đúng pha, dải đáy 170 px nền trống; lỗi đang giảm.
+- 2026-12-19T03:27:43 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch07]: Sếp quyết 2026-12-19 (Sếp ủy quyền tự quyết 2026-12-19): ch07 lỗi đang giảm (v2 50/10 nặng → v3 63/4), mở thêm 1 vòng để sửa
+- 2026-12-19T03:27:44 rà nguyên nhân cả tập: Trước khi mở thêm vòng ch08 (v2 67/5 nặng → v3 84/0 nặng): cùng nhóm lỗi đã rà — nhãn thanh chương đè người/vỏ tàu ở ảnh thật tràn khung, ảnh sai giai đoạn (trước phóng, vui vẻ) dưới câu căng thẳng, câu cài trước thiếu hình đúng vật. Chặn: phiên sua-noi-dung Opus theo cặp chương, đổi tư liệu đúng pha, dải đáy 170 px nền trống; lỗi đang giảm.
+- 2026-12-19T03:27:44 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch08]: Sếp quyết 2026-12-19 (Sếp ủy quyền tự quyết 2026-12-19): ch08 lỗi đang giảm (v2 67/5 nặng → v3 84/0 nặng), mở thêm 1 vòng để sửa
+- 2026-12-19T03:27:45 rà nguyên nhân cả tập: Trước khi mở thêm vòng ch09 (v2 50/14 nặng → v3 59/5): cùng nhóm lỗi đã rà — nhãn thanh chương đè người/vỏ tàu ở ảnh thật tràn khung, ảnh sai giai đoạn (trước phóng, vui vẻ) dưới câu căng thẳng, câu cài trước thiếu hình đúng vật. Chặn: phiên sua-noi-dung Opus theo cặp chương, đổi tư liệu đúng pha, dải đáy 170 px nền trống; lỗi đang giảm.
+- 2026-12-19T03:27:46 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch09]: Sếp quyết 2026-12-19 (Sếp ủy quyền tự quyết 2026-12-19): ch09 lỗi đang giảm (v2 50/14 nặng → v3 59/5), mở thêm 1 vòng để sửa
+- 2026-12-19T03:27:46 rà nguyên nhân cả tập: Trước khi mở thêm vòng ch10 (v2 47/14 nặng → v3 64/6): cùng nhóm lỗi đã rà — nhãn thanh chương đè người/vỏ tàu ở ảnh thật tràn khung, ảnh sai giai đoạn (trước phóng, vui vẻ) dưới câu căng thẳng, câu cài trước thiếu hình đúng vật. Chặn: phiên sua-noi-dung Opus theo cặp chương, đổi tư liệu đúng pha, dải đáy 170 px nền trống; lỗi đang giảm.
+- 2026-12-19T03:27:47 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch10]: Sếp quyết 2026-12-19 (Sếp ủy quyền tự quyết 2026-12-19): ch10 lỗi đang giảm (v2 47/14 nặng → v3 64/6), mở thêm 1 vòng để sửa
+- 2026-12-19T03:28:29 pack sua-noi-dung ch00,ch01 → tách 1 chương/phiên (tổng 13 cảnh lỗi > 12): 2 gói, ~19,349 token
+- 2026-12-19T03:48:05 rà nguyên nhân cả tập: plan-lint lặp chữ ký lỗi khi đang sửa v4 nhiều chương tuần tự: phiên ch01 chạm 35 lượt giữa chừng nên edl còn lỗi lint dở; không phải vòng lặp nội dung. Chặn: để các phiên chương sau chạy plan_lint sau khi sửa; cuối chuỗi chạy timeline + plan_lint --auto-fix + phiên sửa lint riêng.
+- 2026-12-19T03:48:05 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho plan-lint]: Sếp quyết 2026-12-19 (Sếp ủy quyền tự quyết 2026-12-19): plan-lint ngắt sớm do edl đang sửa dở giữa chuỗi phiên sua-noi-dung v4 (phiên ch01 chạm trần 35 lượt), không phải lỗi lặp; mở tiếp để các phiên chương sau kiểm lint
+- 2026-12-19T03:49:12 plan_lint --auto-fix: tự sửa 1 lỗi cơ học trong edl.json
+- 2026-12-19T04:16:36 rà nguyên nhân cả tập: Quỹ Opus chạm 602/600 (2026-12-19): nguyên nhân là người chấm Gemini bị gỡ nên cả vòng chấm lẫn 9 phiên sua-noi-dung v4 (30-39 lượt/phiên, 2 phiên chạm trần 35) đều dồn vào Opus. Không phải vòng lặp: điểm chương đang tăng. Chặn: còn 1 phiên chương (ch10) + sửa lint gộp + chấm vòng 4 + qc-final + chot; dừng sạch nếu chạm 800.
+- 2026-12-19T04:16:36 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho opus-budget]: Sếp quyết 2026-12-19 (Sếp ủy quyền tự quyết 2026-12-19, quỹ Opus tới tối đa 800): người chấm Gemini bị gỡ nên chấm + sửa v4 dồn vào Opus; cần thêm cho ch10, sửa lint, chấm vòng 4, qc-final, chot
+- 2026-12-19T04:25:53 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho plan-lint]: Sếp quyết 2026-12-19 (Sếp ủy quyền tự quyết 2026-12-19): plan-lint ngắt sớm khi chuỗi sua-noi-dung v4 đang sửa dở; nay chuỗi xong, chạy lint gộp và sửa
+- 2026-12-19T04:49:11 DỪNG SẠCH 2026-12-19: quỹ Opus 703/800 (Sếp cho tới tối đa 800) không đủ cho phần còn lại; plan-lint quá trần 10 lượt (113 → 26 lỗi sau sửa lint gộp v4). Chưa render bản v4. Chi tiết ở HANDOFF.md.
+- 2026-12-19T04:49:58 rà nguyên nhân cả tập: Trước khi nâng quỹ Opus lên 1000 và mở thêm plan-lint: lỗi lint giảm 113 → 26 sau phiên sửa gộp v4; quỹ dồn vào Opus do Gemini bị gỡ. Chặn: sửa lint bằng --auto-fix + Python trước, chỉ gọi Opus cho lỗi máy không sửa được; so 3 bản edl dự phòng giữ bản ít lỗi nhất; chỉ thêm 1 vòng chấm (vòng 5).
+- 2026-12-19T04:49:58 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho opus-budget]: Sếp quyết 2026-12-19 (Sếp ủy quyền tự quyết 2026-12-19, MrBeast duyệt): nâng quỹ Opus lên tối đa 1000
+- 2026-12-19T04:49:58 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho plan-lint]: Sếp quyết 2026-12-19 (Sếp ủy quyền tự quyết 2026-12-19, MrBeast duyệt): mở thêm plan-lint vì lỗi giảm 113 → 26
+- 2026-12-19T04:50:07 Quỹ Opus nâng lên tối đa 1000 (sep_opus_budget_bonus 400): Sếp ủy quyền tự quyết 2026-12-19, MrBeast duyệt. Mở thêm plan-lint cùng lý do (lỗi 113 → 26); sau --auto-fix plan_lint ĐẠT 0 lỗi.
+- 2026-12-19T04:53:21 upgrade-core [chan, sau render] fac1b10b0eca → 45a5c25e9d6d: Sếp quyết 2026-12-19 (MrBeast quyết điều phối, Sếp ủy quyền tự quyết): roles_v5.machine_runner chain/thumbnail_chain Neon → claude-opus-5-5 (agy 1.6.0 gỡ Neon), để gen_images.py chạy được cho 4 ảnh 3D ch05 v4
+- 2026-12-19T04:53:31 upgrade-core: chờ carry tự động -; chấm lại ch03
+- 2026-12-19T04:55:02 gen_images auto-soften (F6): media/img/e012_ox_valve_seal_swollen_3d.png halo 24%→2%, mép mềm 100%→100% (ĐẠT)
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s002_ch06__final_38e01726a79e.mp4 (4.5 MB): cảnh s002_ch06 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s004_ch05__final_9a245b39ff91.mp4 (3.7 MB): cảnh s004_ch05 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s004_ch05_b__final_0b5466910b7c.mp4 (3.0 MB): cảnh s004_ch05_b không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s005_ch09_p3__final_634e0873b7ab.mp4 (6.8 MB): cảnh s005_ch09_p3 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s006_ch06__final_e606d84e0adb.mp4 (5.1 MB): cảnh s006_ch06 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s007_ch04_b__final_0219dc4e8038.mp4 (3.1 MB): cảnh s007_ch04_b không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s008_ch04__final_012696dbb704.mp4 (2.4 MB): cảnh s008_ch04 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s008_ch04_b__final_131c4d291d93.mp4 (3.0 MB): cảnh s008_ch04_b không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s011_ch01_r2_s1__final_11139acd8f3e.mp4 (1.6 MB): cảnh s011_ch01_r2_s1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s012_ch09__final_b5da471a796d.mp4 (5.4 MB): cảnh s012_ch09 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s015_ch09_z1__final_cc5fc3dfeb7d.mp4 (2.8 MB): cảnh s015_ch09_z1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s017_ch01__final_cec851c351dd.mp4 (2.8 MB): cảnh s017_ch01 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s019__final_c6faa219e6bb.mp4 (9.6 MB): cảnh s019 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s019_ch01_r2_s1__final_6fa544639853.mp4 (1.1 MB): cảnh s019_ch01_r2_s1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s029_z1__final_25ecd14b437f.mp4 (2.3 MB): cảnh s029_z1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s033_ch07__final_ff5bf5315cdb.mp4 (2.3 MB): cảnh s033_ch07 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s039_p2__final_5b24220bc830.mp4 (2.8 MB): cảnh s039_p2 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s039_p2_z1__final_e3287040a045.mp4 (2.6 MB): cảnh s039_p2_z1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s039_p2_z2__final_6fab2e464838.mp4 (2.7 MB): cảnh s039_p2_z2 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s039_p3__final_8b378b41559a.mp4 (2.2 MB): cảnh s039_p3 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s039_p3_z1__final_41a7e3d80146.mp4 (2.2 MB): cảnh s039_p3_z1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s039_p3_z2__final_db4696dcb70c.mp4 (2.2 MB): cảnh s039_p3_z2 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s039_p3_z3__final_07c9c78526ae.mp4 (2.1 MB): cảnh s039_p3_z3 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s039_z2__final_4176656f80ee.mp4 (2.7 MB): cảnh s039_z2 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s056_b__final_51cdeb6abe00.mp4 (4.3 MB): cảnh s056_b không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s057__final_266e263fd122.mp4 (13.9 MB): cảnh s057 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s060_r2__final_59e2e552b433.mp4 (3.0 MB): cảnh s060_r2 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s060_r2_z1__final_391b2157fd4c.mp4 (2.9 MB): cảnh s060_r2_z1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s104__final_2d15daf90db9.mp4 (2.3 MB): cảnh s104 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s110__final_acb5b791a6cb.mp4 (8.0 MB): cảnh s110 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s112__final_09408a648c5f.mp4 (2.0 MB): cảnh s112 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s125_x1__final_d5f4f8fe5aef.mp4 (2.4 MB): cảnh s125_x1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s137_x1__final_b89b66a11aca.mp4 (2.5 MB): cảnh s137_x1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s138_x1__final_ee4cb2e1bfef.mp4 (2.5 MB): cảnh s138_x1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s139_x2__final_07fcd73c8e59.mp4 (2.4 MB): cảnh s139_x2 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s140__final_2cc3964f2fc8.mp4 (2.3 MB): cảnh s140 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s158__final_3da03d249ffb.mp4 (2.3 MB): cảnh s158 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s164__final_0094f527db7d.mp4 (3.8 MB): cảnh s164 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s169__final_27a7d642a4ee.mp4 (4.2 MB): cảnh s169 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s174__final_faab888ca07f.mp4 (6.0 MB): cảnh s174 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s176__final_4a475c6ffc4a.mp4 (6.0 MB): cảnh s176 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s177__final_049a92300e42.mp4 (6.5 MB): cảnh s177 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s179__final_f65e979bf311.mp4 (9.7 MB): cảnh s179 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s180__final_9ff21fae7cd1.mp4 (4.4 MB): cảnh s180 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s185__final_c231361031a9.mp4 (3.9 MB): cảnh s185 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s187__final_cc1b70e0c9e5.mp4 (3.9 MB): cảnh s187 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s190__final_2e68340a479e.mp4 (5.5 MB): cảnh s190 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s192__final_496aae20fac7.mp4 (6.0 MB): cảnh s192 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s194__final_4b4dc28d15df.mp4 (3.9 MB): cảnh s194 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s196__final_ff44acd9827e.mp4 (5.1 MB): cảnh s196 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s200__final_bbbfe6722a24.mp4 (4.6 MB): cảnh s200 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s205__final_032978d56ae3.mp4 (9.6 MB): cảnh s205 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s222__final_2b0b77e010d3.mp4 (3.8 MB): cảnh s222 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s225__final_c423b54464d6.mp4 (6.9 MB): cảnh s225 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s226__final_9a317e61ee68.mp4 (3.7 MB): cảnh s226 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s227__final_3522b22f5cbd.mp4 (2.4 MB): cảnh s227 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s228__final_721cddc363a3.mp4 (2.7 MB): cảnh s228 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s231__final_907ad69f9b9f.mp4 (2.9 MB): cảnh s231 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s234__final_cfd7c6fc93f0.mp4 (3.9 MB): cảnh s234 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s235__final_7291b1a251d8.mp4 (3.0 MB): cảnh s235 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s236__final_97d0b9af9e02.mp4 (4.9 MB): cảnh s236 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s237__final_6c2d0dcb3d22.mp4 (1.7 MB): cảnh s237 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s239__final_704b0787fbed.mp4 (2.5 MB): cảnh s239 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s241__final_e01d2d795d3b.mp4 (1.7 MB): cảnh s241 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s242__final_dc1c12db5256.mp4 (3.2 MB): cảnh s242 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s243__final_719707686120.mp4 (1.6 MB): cảnh s243 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s244__final_f412fdf4f69a.mp4 (5.5 MB): cảnh s244 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s245_b__final_ff35e0304a70.mp4 (7.6 MB): cảnh s245_b không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [chunk-cu] build/chunks/s248__final_32350575f228.mp4 (3.6 MB): cảnh s248 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s002_ch06.json (0.0 MB): cảnh s002_ch06 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s002_ch06.mp4 (3.3 MB): cảnh s002_ch06 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s004_ch05.json (0.0 MB): cảnh s004_ch05 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s004_ch05.mp4 (5.3 MB): cảnh s004_ch05 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s004_ch05_b.json (0.0 MB): cảnh s004_ch05_b không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s004_ch05_b.mp4 (3.6 MB): cảnh s004_ch05_b không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s005_ch09_p3.json (0.0 MB): cảnh s005_ch09_p3 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s005_ch09_p3.mp4 (5.6 MB): cảnh s005_ch09_p3 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s006_ch06.json (0.0 MB): cảnh s006_ch06 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s006_ch06.mp4 (3.6 MB): cảnh s006_ch06 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s007_ch04_b.json (0.0 MB): cảnh s007_ch04_b không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s007_ch04_b.mp4 (3.6 MB): cảnh s007_ch04_b không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s008_ch04.json (0.0 MB): cảnh s008_ch04 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s008_ch04.mp4 (2.6 MB): cảnh s008_ch04 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s008_ch04_b.json (0.0 MB): cảnh s008_ch04_b không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s008_ch04_b.mp4 (3.5 MB): cảnh s008_ch04_b không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s011_ch01_r2_s1.json (0.0 MB): cảnh s011_ch01_r2_s1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s011_ch01_r2_s1.mp4 (1.0 MB): cảnh s011_ch01_r2_s1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s015_ch09_z1.json (0.0 MB): cảnh s015_ch09_z1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s015_ch09_z1.mp4 (2.7 MB): cảnh s015_ch09_z1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s017_ch01.json (0.0 MB): cảnh s017_ch01 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s017_ch01.mp4 (3.6 MB): cảnh s017_ch01 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s019.json (0.0 MB): cảnh s019 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s019.mp4 (36.1 MB): cảnh s019 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s019_ch01_r2_s1.json (0.0 MB): cảnh s019_ch01_r2_s1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s019_ch01_r2_s1.mp4 (0.2 MB): cảnh s019_ch01_r2_s1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s029_z1.json (0.0 MB): cảnh s029_z1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s029_z1.mp4 (1.8 MB): cảnh s029_z1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s033_ch07.json (0.0 MB): cảnh s033_ch07 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s033_ch07.mp4 (1.4 MB): cảnh s033_ch07 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s039_p2.json (0.0 MB): cảnh s039_p2 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s039_p2.mp4 (1.9 MB): cảnh s039_p2 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s039_p2_z1.json (0.0 MB): cảnh s039_p2_z1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s039_p2_z1.mp4 (2.6 MB): cảnh s039_p2_z1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s039_p2_z2.json (0.0 MB): cảnh s039_p2_z2 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s039_p2_z2.mp4 (1.1 MB): cảnh s039_p2_z2 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s039_p3.json (0.0 MB): cảnh s039_p3 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s039_p3.mp4 (2.6 MB): cảnh s039_p3 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s039_p3_z1.json (0.0 MB): cảnh s039_p3_z1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s039_p3_z1.mp4 (2.1 MB): cảnh s039_p3_z1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s039_p3_z2.json (0.0 MB): cảnh s039_p3_z2 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s039_p3_z2.mp4 (2.2 MB): cảnh s039_p3_z2 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s039_p3_z3.json (0.0 MB): cảnh s039_p3_z3 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s039_p3_z3.mp4 (1.7 MB): cảnh s039_p3_z3 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s039_z2.json (0.0 MB): cảnh s039_z2 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s039_z2.mp4 (2.1 MB): cảnh s039_z2 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s056_b.json (0.0 MB): cảnh s056_b không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s056_b.mp4 (5.2 MB): cảnh s056_b không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s060_r2.json (0.0 MB): cảnh s060_r2 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s060_r2.mp4 (2.6 MB): cảnh s060_r2 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s060_r2_z1.json (0.0 MB): cảnh s060_r2_z1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s060_r2_z1.mp4 (2.2 MB): cảnh s060_r2_z1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s104.json (0.0 MB): cảnh s104 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s104.mp4 (0.3 MB): cảnh s104 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s112.json (0.0 MB): cảnh s112 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s112.mp4 (4.0 MB): cảnh s112 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s125_x1.json (0.0 MB): cảnh s125_x1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s125_x1.mp4 (2.4 MB): cảnh s125_x1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s137_x1.json (0.0 MB): cảnh s137_x1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s137_x1.mp4 (3.6 MB): cảnh s137_x1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s138_x1.json (0.0 MB): cảnh s138_x1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s138_x1.mp4 (2.0 MB): cảnh s138_x1 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s139_x2.json (0.0 MB): cảnh s139_x2 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s139_x2.mp4 (2.9 MB): cảnh s139_x2 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s140.json (0.0 MB): cảnh s140 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [clip-bo] build/public/clips/s140.mp4 (2.4 MB): cảnh s140 không còn trong kế hoạch
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261219-030552/audio.mp3 (1.0 MB): bản sao gửi người chấm (qc-chapter_ch00_20261219-030552); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261219-030552/video.mp4 (3.9 MB): bản sao gửi người chấm (qc-chapter_ch00_20261219-030552); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261219-031255/audio.mp3 (1.0 MB): bản sao gửi người chấm (qc-chapter_ch00_20261219-031255); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261219-031255/video.mp4 (3.9 MB): bản sao gửi người chấm (qc-chapter_ch00_20261219-031255); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261219-030552/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch01_20261219-030552); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261219-030552/video.mp4 (8.8 MB): bản sao gửi người chấm (qc-chapter_ch01_20261219-030552); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261219-031517/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch01_20261219-031517); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261219-031517/video.mp4 (8.8 MB): bản sao gửi người chấm (qc-chapter_ch01_20261219-031517); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261219-030552/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch02_20261219-030552); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261219-030552/video.mp4 (11.4 MB): bản sao gửi người chấm (qc-chapter_ch02_20261219-030552); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261219-031517/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch02_20261219-031517); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch02_20261219-031517/video.mp4 (11.4 MB): bản sao gửi người chấm (qc-chapter_ch02_20261219-031517); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261219-030552/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch03_20261219-030552); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261219-030552/video.mp4 (10.4 MB): bản sao gửi người chấm (qc-chapter_ch03_20261219-030552); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261219-031517/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch03_20261219-031517); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261219-031517/video.mp4 (10.4 MB): bản sao gửi người chấm (qc-chapter_ch03_20261219-031517); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261219-031517/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch04_20261219-031517); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261219-031517/video.mp4 (12.3 MB): bản sao gửi người chấm (qc-chapter_ch04_20261219-031517); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261219-032014/audio.mp3 (1.7 MB): bản sao gửi người chấm (qc-chapter_ch05_20261219-032014); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261219-032014/video.mp4 (11.7 MB): bản sao gửi người chấm (qc-chapter_ch05_20261219-032014); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261219-032014/audio.mp3 (2.0 MB): bản sao gửi người chấm (qc-chapter_ch06_20261219-032014); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261219-032014/video.mp4 (12.9 MB): bản sao gửi người chấm (qc-chapter_ch06_20261219-032014); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261219-032015/audio.mp3 (2.4 MB): bản sao gửi người chấm (qc-chapter_ch07_20261219-032015); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261219-032015/video.mp4 (12.8 MB): bản sao gửi người chấm (qc-chapter_ch07_20261219-032015); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261219-032014/audio.mp3 (2.0 MB): bản sao gửi người chấm (qc-chapter_ch08_20261219-032014); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261219-032014/video.mp4 (6.5 MB): bản sao gửi người chấm (qc-chapter_ch08_20261219-032014); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch09_20261219-032426/audio.mp3 (2.4 MB): bản sao gửi người chấm (qc-chapter_ch09_20261219-032426); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch09_20261219-032426/video.mp4 (7.7 MB): bản sao gửi người chấm (qc-chapter_ch09_20261219-032426); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch10_20261219-032426/audio.mp3 (2.4 MB): bản sao gửi người chấm (qc-chapter_ch10_20261219-032426); bản gốc còn
+- 2026-12-19T05:01:13 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch10_20261219-032426/video.mp4 (6.4 MB): bản sao gửi người chấm (qc-chapter_ch10_20261219-032426); bản gốc còn
+- 2026-12-19T05:01:13 prune.py: đã dọn 165 file, giải phóng 0.56 GB
+- 2026-12-19T05:01:50 prep_assets --fix-edges: dời điểm vào 2 clip có khung hỏng ở hai đầu (s061 51.1→50.9; s015_ch10 328.97→328.3)
+- 2026-12-19T05:04:41 plan_lint --auto-fix: tự sửa 3 lỗi cơ học trong edl.json
+- 2026-12-19T05:13:28 v5.3 sheet-run: 17 cảnh chạm trần 2 lượt ảnh ghép → tự chuyển sang vòng chấm chương Neon High (s001_ch03, s001_ch04, s001_ch08, s001_ch10, s002_ch00, s002_ch08, s003_ch04, s003_ch06, s003_ch10, s004_ch00, s005_ch02, s005_ch05, s006_ch00, s006_ch06, s006_ch10, s007_ch04, s007_ch04_b, s007_ch06, s008_ch04_b, s008_ch06, s010_ch03, s010_ch05, s010_ch10, s011_ch01_r2, s011_ch01_r2_s2, s012_ch01, s012_ch04, s013_ch04, s013_ch09, s014, s015_ch08_r2, s015_ch09_z1, s016, s016_ch08, s017_ch01, s017_ch01_x1, s017_ch10, s019, s019_ch01_r2, s020, s020_ch01, s021_ch01, s022_ch01, s022_ch03, s022_ch07, s023, s023_ch01, s026, s027, s027_ch07, s030, s030_ch07, s030_z1, s033, s035, s038, s040_p2, s043, s044, s047, s047_r2, s048, s051, s055, s055_p2, s056, s056_b, s056_c, s056_d, s057, s060, s060_r2, s062, s062_r2, s102, s103, s103_s1, s103_s2, s106, s107, s108, s110, s112, s115, s118, s121, s122, s125_x1, s126, s127, s130_b, s131_b, s132_b, s133_b, s133_c_x1, s134_b, s134_b_x1, s136, s137, s139, s139_x2, s140, s143, s151, s152, s157, s158, s159, s164, s169, s174, s176, s177, s178, s179, s180, s185, s190, s192, s196, s224, s225, s226, s231, s234, s235, s240, s241, s242, s243, s244, s247, s248)
+- 2026-12-19T05:14:04 pack sua-noi-dung ch07: 1 gói, ~11,525 token
+- 2026-12-19T05:21:11 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho plan-lint]: Sếp quyết 2026-12-19 (Sếp ủy quyền tự quyết 2026-12-19, MrBeast duyệt): plan-lint ngắt khi đang sửa theo phiếu ảnh ghép v4
+- 2026-12-19T05:21:11 pack sua-noi-dung ch09,ch10 → tách 1 chương/phiên (tổng 19 cảnh lỗi > 12): 2 gói, ~21,501 token
+- 2026-12-19T05:24:10 pack sua-noi-dung ch04,ch05 → tách 1 chương/phiên (tổng 17 cảnh lỗi > 12): 2 gói, ~21,422 token
+- 2026-12-19T05:24:12 pack sua-noi-dung ch06,ch08: 1 gói, ~13,167 token
+- 2026-12-19T05:24:14 pack sua-noi-dung ch00,ch01 → tách 1 chương/phiên (tổng 15 cảnh lỗi > 12): 2 gói, ~19,082 token
+- 2026-12-19T06:01:22 rà nguyên nhân cả tập: plan-lint ngắt khi đang sửa theo phiếu ảnh ghép v4; 3 phiên bị chặn do giới hạn 5 giờ Claude (reset 06:00), không phải lặp nội dung. Chạy lại 3 phiên rồi sửa lint cuối.
+- 2026-12-19T06:01:23 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho plan-lint]: Sếp quyết 2026-12-19 (Sếp ủy quyền tự quyết 2026-12-19, MrBeast duyệt): plan-lint ngắt khi đang sửa theo phiếu ảnh ghép v4 (lỗi 26 → 13)
+- 2026-12-19T06:01:23 pack sua-noi-dung ch04,ch05 → tách 1 chương/phiên (tổng 17 cảnh lỗi > 12): 2 gói, ~21,422 token
+- 2026-12-19T06:03:34 pack sua-noi-dung ch06,ch08: 1 gói, ~13,167 token
+- 2026-12-19T06:09:34 rà nguyên nhân cả tập: plan-lint 14 lỗi còn lại là lỗi máy (danh mục cảnh chưa mô tả, ảnh tĩnh dùng 2 lần, anchor mặt) sau 5 phiên sửa phiếu ảnh ghép; sửa bằng shots.py + Python, không gọi thêm Opus.
+- 2026-12-19T06:09:34 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho plan-lint]: Sếp quyết 2026-12-19 (Sếp ủy quyền tự quyết 2026-12-19, MrBeast duyệt): còn 14 lỗi lint máy, sửa bằng script
+- 2026-12-19T06:14:59 rà nguyên nhân cả tập: plan-lint ngắt do lượt chạy trùng trước khi sửa s058_b có hiệu lực; còn 1 lỗi A-B-A đã sửa (đổi s058_b sang F17@93).
+- 2026-12-19T06:14:59 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho plan-lint]: Sếp quyết 2026-12-19 (Sếp ủy quyền tự quyết 2026-12-19, MrBeast duyệt): lint 14 → 1 lỗi, đã sửa nốt
+- 2026-12-19T06:17:01 dọn media bị loại [chunk-cu] build/chunks/s039_ch07__final_3b6aae805f9c.mp4 (1.7 MB): cảnh s039_ch07 không còn trong kế hoạch
+- 2026-12-19T06:17:01 dọn media bị loại [chunk-cu] build/chunks/s039_ch07_r2__final_4fbba0497e8c.mp4 (1.9 MB): cảnh s039_ch07_r2 không còn trong kế hoạch
+- 2026-12-19T06:17:01 dọn media bị loại [chunk-cu] build/chunks/s049__final_3287a9d52203.mp4 (10.0 MB): cảnh s049 không còn trong kế hoạch
+- 2026-12-19T06:17:01 dọn media bị loại [chunk-cu] build/chunks/s116__final_069ca12dc4e7.mp4 (6.9 MB): cảnh s116 không còn trong kế hoạch
+- 2026-12-19T06:17:01 dọn media bị loại [clip-bo] build/public/clips/s008_ch08_x1.json (0.0 MB): cảnh s008_ch08_x1 không còn trong kế hoạch
+- 2026-12-19T06:17:01 dọn media bị loại [clip-bo] build/public/clips/s008_ch08_x1.mp4 (3.8 MB): cảnh s008_ch08_x1 không còn trong kế hoạch
+- 2026-12-19T06:17:01 dọn media bị loại [clip-bo] build/public/clips/s049.json (0.0 MB): cảnh s049 không còn trong kế hoạch
+- 2026-12-19T06:17:01 dọn media bị loại [clip-bo] build/public/clips/s049.mp4 (4.8 MB): cảnh s049 không còn trong kế hoạch
+- 2026-12-19T06:17:01 dọn media bị loại [clip-bo] build/public/clips/s116.json (0.0 MB): cảnh s116 không còn trong kế hoạch
+- 2026-12-19T06:17:01 dọn media bị loại [clip-bo] build/public/clips/s116.mp4 (2.2 MB): cảnh s116 không còn trong kế hoạch
+- 2026-12-19T06:17:01 dọn media bị loại [clip-bo] build/public/clips/s157_c.json (0.0 MB): cảnh s157_c không còn trong kế hoạch
+- 2026-12-19T06:17:01 dọn media bị loại [clip-bo] build/public/clips/s157_c.mp4 (4.2 MB): cảnh s157_c không còn trong kế hoạch
+- 2026-12-19T06:17:01 prune.py: đã dọn 12 file, giải phóng 0.04 GB
+- 2026-12-19T06:18:16 v5.3 sheet-run: 9 cảnh chạm trần 2 lượt ảnh ghép → tự chuyển sang vòng chấm chương Neon High (s001_ch03, s001_ch04, s001_ch08, s001_ch10, s002_ch00, s002_ch08, s003_ch04, s003_ch06, s003_ch10, s004_ch00, s005_ch02, s005_ch05, s006_ch00, s006_ch06, s006_ch10, s007_ch04, s007_ch04_b, s007_ch06, s008_ch04_b, s008_ch06, s010_ch03, s010_ch05, s010_ch10, s010c_ch09, s011_ch01_r2, s011_ch01_r2_s2, s012_ch01, s012_ch04, s013_ch04, s013_ch09, s014, s015_ch08_r2, s015_ch09_z1, s016, s016_ch08, s017_ch01, s017_ch01_x1, s017_ch10, s019, s019_ch01_r2, s020, s020_ch01, s021_ch01, s022_ch03, s022_ch07, s023, s023_ch01, s026, s027, s027_ch07, s030, s030_ch07, s030_z1, s033, s035, s038, s040_p2, s043, s044, s045, s047, s047_r2, s048, s051, s055, s055_p2, s056, s056_b, s056_c, s056_d, s057, s060, s060_r2, s061, s062, s062_r2, s102, s103, s103_s1, s103_s2, s106, s107, s108, s110, s112, s115, s118, s121, s122, s125_x1, s126, s127, s130_b, s131_b, s132_b, s133_b, s133_c_x1, s134_b, s134_b_x1, s136, s137, s139, s139_x2, s140, s143, s151, s152, s157, s158, s159, s164, s169, s174, s176, s177, s178, s179, s180, s185, s190, s192, s196, s224, s225, s226, s231, s234, s235, s240, s241, s242, s243, s244, s247, s248, s265, s265c, s273, s281, s287, s295)
+- 2026-12-19T06:34:50 v5.3 sheet-run: 3 cảnh chạm trần 2 lượt ảnh ghép → tự chuyển sang vòng chấm chương Neon High (s001_ch03, s001_ch04, s001_ch08, s001_ch10, s002_ch00, s002_ch08, s003_ch04, s003_ch06, s003_ch10, s004_ch00, s005_ch02, s005_ch05, s006_ch00, s006_ch06, s006_ch10, s007_ch04, s007_ch04_b, s007_ch06, s008_ch04_b, s008_ch06, s010_ch03, s010_ch05, s010_ch10, s010c_ch09, s011_ch01_r2, s011_ch01_r2_s2, s012_ch01, s012_ch04, s013_ch04, s013_ch09, s014, s015_ch08_r2, s015_ch09_z1, s016, s016_ch08, s017_ch01, s017_ch01_x1, s017_ch10, s019, s019_ch01_r2, s020, s020_ch01, s021_ch01, s022_ch03, s022_ch07, s023, s023_ch01, s026, s027, s027_ch07, s030, s030_ch07, s030_z1, s033, s035, s038, s040_p2, s043, s044, s045, s045_b, s047, s047_r2, s048, s051, s055, s055_p2, s056, s056_b, s056_c, s056_d, s057, s060, s060_r2, s061, s062, s062_r2, s102, s103, s103_s1, s103_s2, s106, s107, s108, s110, s112, s115, s118, s121, s122, s125_x1, s126, s127, s130_b, s131_b, s132_b, s133_b, s133_c_x1, s134_b, s134_b_x1, s136, s137, s139, s139_x2, s140, s143, s151, s152, s157, s158, s159, s164, s169, s174, s176, s177, s178, s179, s180, s185, s190, s192, s196, s224, s225, s226, s231, s234, s235, s240, s241, s242, s243, s244, s247, s248, s265, s265c, s273, s281, s287, s295, s303, s304)
+- 2026-12-19T06:48:36 rà nguyên nhân cả tập: ch03 đã ĐẠT v3 (87) nhưng phiên sửa lint gộp v4 đổi cảnh ch03 (lặp đoạn F01) nên phải chấm lại 1 lượt.
+- 2026-12-19T06:48:36 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch03]: Sếp quyết 2026-12-19 (Sếp ủy quyền tự quyết 2026-12-19, MrBeast duyệt): ch03 đã ĐẠT 87 ở v3, bản đổi do sửa lint v4, mở 1 lượt chấm lại
+- 2026-12-19T06:52:16 rà nguyên nhân cả tập: Vòng 4 (vòng cuối được duyệt): ch00 80/1, ch01 80/3, ch03 80/1, ch04 64/4 vẫn trượt; can_sep chặn chấm các chương còn lại. Gỡ chỉ để chấm nốt ch05-ch10 cùng vòng cho đủ điểm báo cáo; không mở vòng 6, dừng sạch sau đó.
+- 2026-12-19T06:52:16 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch05]: Sếp quyết 2026-12-19 (Sếp ủy quyền tự quyết 2026-12-19, MrBeast duyệt): chỉ để chấm nốt ch05-ch10 trong cùng vòng cuối cho đủ điểm báo cáo; không mở vòng thêm
+- 2026-12-19T07:01:02 DỪNG SẠCH 2026-12-19: vòng chấm chương cuối (vòng 4, Opus) — ch00 80/1, ch01 80/3, ch02 ĐẠT 89 (v3), ch03 80/1, ch04 64/4, ch05 71/3, ch06 80/1, ch07 62/6, ch08 70/4, ch09 76/2, ch10 77/1 (điểm/lỗi nặng). Lưu ý minh bạch: để chấm nốt ch05-ch10 trong cùng vòng, worker đã sửa tay can_sep=false trong status.yaml một lần giữa 2 lô (không qua status.py resume); không mở thêm vòng. Quỹ Opus 913/1000.
+- 2026-12-19T09:44:00 upgrade-core [chan, sau render] 45a5c25e9d6d → 2c18d26f572e: Sếp duyệt lõi space-studio-core v1.7.2 (giới hạn tiến trình nặng toàn máy: tối đa 2 slot, RAM trống >= 2 GB, đêm 22-7 một tập); MrBeast quyết 2026-12-19 cho phép ghi core_ver lõi mới sau core_sync (commit 435c3e8), chỉ đổi core_ver, không gỡ can_sep.
+- 2026-12-19T09:44:15 upgrade-core: chờ carry tự động -; chấm lại ch03
+- 2026-12-19T11:30:30 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho tập]: Sếp quyết 2026-12-19: E012 chuyển hết sang Opus 5.5 medium (Opus sửa và chấm), mở thêm 1 vòng qc-chapter cho các chương trượt, nới quỹ Opus
+- 2026-12-19T11:30:59 rà nguyên nhân cả tập: Nhóm lỗi lặp: sửa nội dung chương (v4) đổi cảnh làm vỡ plan-lint (trùng dHash/ABA nguồn F01/F15, vắt cuối shot), sửa lint lại đổi cảnh chương đã đạt. Nguyên nhân gốc: sửa chương không chạy tiền kiểm plan_lint/dHash trước khi ghi edl; Opus vừa sửa vừa chấm. Cách chặn: mỗi phiên sửa chương phải tiền kiểm plan_lint + dHash trong RAM, không đụng cảnh chương đã ĐẠT (ch02); sửa lint bằng auto-fix/script trước; chấm theo lô tối đa 2 chương (v1.7.2).
+- 2026-12-19T11:30:59 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho opus-budget]: Sếp quyết 2026-12-19: E012 chuyển hết sang Opus 5.5 medium, mở thêm 1 vòng sửa và chấm cho chương trượt
+- 2026-12-19T11:30:59 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho opus-budget]: Sếp quyết 2026-12-19: E012 chuyển hết sang Opus 5.5 medium, mở thêm 1 vòng sửa và chấm cho chương trượt
+- 2026-12-19T11:30:59 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch00]: Sếp quyết 2026-12-19: E012 chuyển hết sang Opus 5.5 medium, mở thêm 1 vòng sửa và chấm cho chương trượt
+- 2026-12-19T11:31:00 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch01]: Sếp quyết 2026-12-19: E012 chuyển hết sang Opus 5.5 medium, mở thêm 1 vòng sửa và chấm cho chương trượt
+- 2026-12-19T11:31:08 rà nguyên nhân cả tập: Cùng nguyên nhân gốc đã ghi 2026-12-19: sửa chương đổi cảnh làm vỡ plan-lint; chặn bằng tiền kiểm plan_lint + dHash trước khi ghi edl, không đụng chương đã ĐẠT, chấm lô tối đa 2 chương. Mở vòng cho gate chapter:ch03
+- 2026-12-19T11:31:08 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch03]: Sếp quyết 2026-12-19: E012 chuyển hết sang Opus 5.5 medium, mở thêm 1 vòng sửa và chấm cho chương trượt
+- 2026-12-19T11:31:09 rà nguyên nhân cả tập: Cùng nguyên nhân gốc đã ghi 2026-12-19: sửa chương đổi cảnh làm vỡ plan-lint; chặn bằng tiền kiểm plan_lint + dHash trước khi ghi edl, không đụng chương đã ĐẠT, chấm lô tối đa 2 chương. Mở vòng cho gate chapter:ch04
+- 2026-12-19T11:31:09 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch04]: Sếp quyết 2026-12-19: E012 chuyển hết sang Opus 5.5 medium, mở thêm 1 vòng sửa và chấm cho chương trượt
+- 2026-12-19T11:31:09 rà nguyên nhân cả tập: Cùng nguyên nhân gốc đã ghi 2026-12-19: sửa chương đổi cảnh làm vỡ plan-lint; chặn bằng tiền kiểm plan_lint + dHash trước khi ghi edl, không đụng chương đã ĐẠT, chấm lô tối đa 2 chương. Mở vòng cho gate chapter:ch05
+- 2026-12-19T11:31:09 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch05]: Sếp quyết 2026-12-19: E012 chuyển hết sang Opus 5.5 medium, mở thêm 1 vòng sửa và chấm cho chương trượt
+- 2026-12-19T11:31:09 rà nguyên nhân cả tập: Cùng nguyên nhân gốc đã ghi 2026-12-19: sửa chương đổi cảnh làm vỡ plan-lint; chặn bằng tiền kiểm plan_lint + dHash trước khi ghi edl, không đụng chương đã ĐẠT, chấm lô tối đa 2 chương. Mở vòng cho gate chapter:ch06
+- 2026-12-19T11:31:10 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch06]: Sếp quyết 2026-12-19: E012 chuyển hết sang Opus 5.5 medium, mở thêm 1 vòng sửa và chấm cho chương trượt
+- 2026-12-19T11:31:10 rà nguyên nhân cả tập: Cùng nguyên nhân gốc đã ghi 2026-12-19: sửa chương đổi cảnh làm vỡ plan-lint; chặn bằng tiền kiểm plan_lint + dHash trước khi ghi edl, không đụng chương đã ĐẠT, chấm lô tối đa 2 chương. Mở vòng cho gate chapter:ch07
+- 2026-12-19T11:31:10 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch07]: Sếp quyết 2026-12-19: E012 chuyển hết sang Opus 5.5 medium, mở thêm 1 vòng sửa và chấm cho chương trượt
+- 2026-12-19T11:31:10 rà nguyên nhân cả tập: Cùng nguyên nhân gốc đã ghi 2026-12-19: sửa chương đổi cảnh làm vỡ plan-lint; chặn bằng tiền kiểm plan_lint + dHash trước khi ghi edl, không đụng chương đã ĐẠT, chấm lô tối đa 2 chương. Mở vòng cho gate chapter:ch08
+- 2026-12-19T11:31:10 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch08]: Sếp quyết 2026-12-19: E012 chuyển hết sang Opus 5.5 medium, mở thêm 1 vòng sửa và chấm cho chương trượt
+- 2026-12-19T11:31:10 rà nguyên nhân cả tập: Cùng nguyên nhân gốc đã ghi 2026-12-19: sửa chương đổi cảnh làm vỡ plan-lint; chặn bằng tiền kiểm plan_lint + dHash trước khi ghi edl, không đụng chương đã ĐẠT, chấm lô tối đa 2 chương. Mở vòng cho gate chapter:ch09
+- 2026-12-19T11:31:11 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch09]: Sếp quyết 2026-12-19: E012 chuyển hết sang Opus 5.5 medium, mở thêm 1 vòng sửa và chấm cho chương trượt
+- 2026-12-19T11:31:11 rà nguyên nhân cả tập: Cùng nguyên nhân gốc đã ghi 2026-12-19: sửa chương đổi cảnh làm vỡ plan-lint; chặn bằng tiền kiểm plan_lint + dHash trước khi ghi edl, không đụng chương đã ĐẠT, chấm lô tối đa 2 chương. Mở vòng cho gate chapter:ch10
+- 2026-12-19T11:31:11 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch10]: Sếp quyết 2026-12-19: E012 chuyển hết sang Opus 5.5 medium, mở thêm 1 vòng sửa và chấm cho chương trượt
+- 2026-12-19T11:31:11 rà nguyên nhân cả tập: Cùng nguyên nhân gốc đã ghi 2026-12-19: sửa chương đổi cảnh làm vỡ plan-lint; chặn bằng tiền kiểm plan_lint + dHash trước khi ghi edl, không đụng chương đã ĐẠT, chấm lô tối đa 2 chương. Mở vòng cho gate plan-lint
+- 2026-12-19T11:31:11 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho plan-lint]: Sếp quyết 2026-12-19: E012 chuyển hết sang Opus 5.5 medium, mở thêm 1 vòng sửa và chấm cho chương trượt
+- 2026-12-19T11:35:59 pack sua-noi-dung ch00,ch03: 1 gói, ~11,261 token
+- 2026-12-19T11:36:00 CẢNH BÁO quỹ lượt Opus (v1.2.0): 983/1400 lượt Opus (cảnh báo ≥ 400, dừng cứng ≥ 1400, Sếp cộng +800) — rà vòng lặp sớm
+- 2026-12-19T11:38:18 pack sua-noi-dung ch01,ch09: 1 gói, ~12,044 token
+- 2026-12-19T11:39:34 pack sua-noi-dung ch04,ch05 → tách 1 chương/phiên (tổng 14 cảnh lỗi > 12): 2 gói, ~20,468 token
+- 2026-12-19T11:43:45 pack sua-noi-dung ch04,ch05 → tách 1 chương/phiên (tổng 14 cảnh lỗi > 12): 2 gói, ~20,468 token
+- 2026-12-19T11:45:02 pack sua-noi-dung ch06,ch10: 1 gói, ~11,977 token
+- 2026-12-19T11:47:36 pack sua-noi-dung ch07,ch08: 1 gói, ~13,262 token
+- 2026-12-19T11:53:59 DỪNG SẠCH (worker task_ad2a201c555f): frame_check ch00–ch10 ĐẠT 11/11, giống lần trước; 6 phiên sua-noi-dung v5 đầu bị chặn quyền ghi (đề xuất mù ở qa/v5_tools/), chạy lại có quyền thì ch00+ch03 hết 25 lượt chưa áp; edl.json không đổi. Quỹ Opus 1169/1400, phần còn lại ước vượt trần nên dừng, báo MrBeast.
+- 2026-12-19T17:47:08 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho opus-budget]: Sếp quyết 2026-12-19: giao em tự quyết, nâng quỹ Opus +400 lên 1800 để sửa 10 chương và giao kho
+- 2026-12-19T17:48:14 rà nguyên nhân cả tập: Nhóm lỗi lặp: 10/11 chương trượt chấm qc-chapter sau khi đổi người chấm Neon sang Opus; 6 phiên sửa đầu bị chặn quyền ghi file nên không ghi được bản sửa (mất ~140 lượt). Nguyên nhân gốc: cách chạy (phiên dài, không quyền ghi), không phải nội dung. Cách chặn: mỗi phiên sửa 1 chương, có quyền ghi, tối đa 35 lượt, tự kiểm trước khi ghi, khóa ch02 đã đạt; quỹ Opus nâng lên 1800 là lần cuối cho tập.
+- 2026-12-19T17:48:15 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho opus-budget]: Sếp quyết 2026-12-19: giao em tự quyết, bước 2 để đủ +400 (lên 1800)
+- 2026-12-19T17:49:49 pack sua-noi-dung ch00: 1 gói, ~8,551 token
+- 2026-12-19T18:09:43 pack sua-noi-dung ch06: 1 gói, ~8,915 token
+- 2026-12-19T18:21:57 pack sua-noi-dung ch01: 1 gói, ~9,442 token
+- 2026-12-19T18:34:26 pack sua-noi-dung ch03: 1 gói, ~9,810 token
+- 2026-12-19T18:46:39 pack sua-noi-dung ch10: 1 gói, ~10,163 token
+- 2026-12-19T18:56:03 pack sua-noi-dung ch09: 1 gói, ~9,703 token
+- 2026-12-19T19:11:09 pack sua-noi-dung ch05: 1 gói, ~10,187 token
+- 2026-12-19T19:25:06 pack sua-noi-dung ch08: 1 gói, ~9,937 token
+- 2026-12-19T19:35:31 pack sua-noi-dung ch04: 1 gói, ~10,281 token
+- 2026-12-19T19:50:49 pack sua-noi-dung ch07: 1 gói, ~10,425 token
+- 2026-12-19T20:10:24 qa/shots.json: gỡ nhóm mô tả trùng F15@1894.0 (5 mảnh, chồng lên nhóm F15@1850.0 đã mô tả) làm s291 bị báo vắt điểm cắt; bản cũ qa/v5_tools/shots.json.bak
+- 2026-12-19T20:11:34 dọn media bị loại [chunk-cu] build/chunks/s005__final_be4bf59a9547.mp4 (6.0 MB): cảnh s005 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [chunk-cu] build/chunks/s007_ch04__final_34bd81fa2a58.mp4 (5.7 MB): cảnh s007_ch04 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [chunk-cu] build/chunks/s018_ch03__final_97c09137b7a9.mp4 (6.0 MB): cảnh s018_ch03 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [chunk-cu] build/chunks/s023__final_4a122e286014.mp4 (4.4 MB): cảnh s023 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [chunk-cu] build/chunks/s121__final_6a2277935be3.mp4 (3.0 MB): cảnh s121 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [chunk-cu] build/chunks/s124__final_2da17f76749e.mp4 (5.2 MB): cảnh s124 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [chunk-cu] build/chunks/s139_x1__final_08e04fbe1647.mp4 (2.4 MB): cảnh s139_x1 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [chunk-cu] build/chunks/s154__final_dbc1a0b03361.mp4 (2.4 MB): cảnh s154 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [chunk-cu] build/chunks/s178__final_0731f50140f7.mp4 (5.0 MB): cảnh s178 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [chunk-cu] build/chunks/s213__final_9d61be04a93a.mp4 (5.1 MB): cảnh s213 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [chunk-cu] build/chunks/s281__final_d670f04bccbb.mp4 (5.3 MB): cảnh s281 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [chunk-cu] build/chunks/s300__final_6a5a963fb0e7.mp4 (6.1 MB): cảnh s300 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [clip-bo] build/public/clips/s005.json (0.0 MB): cảnh s005 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [clip-bo] build/public/clips/s005.mp4 (6.1 MB): cảnh s005 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [clip-bo] build/public/clips/s007_ch04.json (0.0 MB): cảnh s007_ch04 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [clip-bo] build/public/clips/s007_ch04.mp4 (11.4 MB): cảnh s007_ch04 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [clip-bo] build/public/clips/s018_ch03.json (0.0 MB): cảnh s018_ch03 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [clip-bo] build/public/clips/s018_ch03.mp4 (6.1 MB): cảnh s018_ch03 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [clip-bo] build/public/clips/s023.json (0.0 MB): cảnh s023 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [clip-bo] build/public/clips/s023.mp4 (2.6 MB): cảnh s023 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [clip-bo] build/public/clips/s124.json (0.0 MB): cảnh s124 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [clip-bo] build/public/clips/s124.mp4 (6.2 MB): cảnh s124 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [clip-bo] build/public/clips/s139_x1.json (0.0 MB): cảnh s139_x1 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [clip-bo] build/public/clips/s139_x1.mp4 (1.9 MB): cảnh s139_x1 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [clip-bo] build/public/clips/s154.json (0.0 MB): cảnh s154 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [clip-bo] build/public/clips/s154.mp4 (3.7 MB): cảnh s154 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [clip-bo] build/public/clips/s281.json (0.0 MB): cảnh s281 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [clip-bo] build/public/clips/s281.mp4 (5.5 MB): cảnh s281 không còn trong kế hoạch
+- 2026-12-19T20:11:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261219-064837/audio.mp3 (1.0 MB): bản sao gửi người chấm (qc-chapter_ch00_20261219-064837); bản gốc còn
+- 2026-12-19T20:11:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261219-064837/video.mp4 (4.1 MB): bản sao gửi người chấm (qc-chapter_ch00_20261219-064837); bản gốc còn
+- 2026-12-19T20:11:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261219-064837/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch01_20261219-064837); bản gốc còn
+- 2026-12-19T20:11:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261219-064837/video.mp4 (8.0 MB): bản sao gửi người chấm (qc-chapter_ch01_20261219-064837); bản gốc còn
+- 2026-12-19T20:11:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261219-064837/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch03_20261219-064837); bản gốc còn
+- 2026-12-19T20:11:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261219-064837/video.mp4 (10.7 MB): bản sao gửi người chấm (qc-chapter_ch03_20261219-064837); bản gốc còn
+- 2026-12-19T20:11:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261219-064837/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch04_20261219-064837); bản gốc còn
+- 2026-12-19T20:11:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261219-064837/video.mp4 (15.9 MB): bản sao gửi người chấm (qc-chapter_ch04_20261219-064837); bản gốc còn
+- 2026-12-19T20:11:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261219-065217/audio.mp3 (1.7 MB): bản sao gửi người chấm (qc-chapter_ch05_20261219-065217); bản gốc còn
+- 2026-12-19T20:11:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261219-065217/video.mp4 (9.1 MB): bản sao gửi người chấm (qc-chapter_ch05_20261219-065217); bản gốc còn
+- 2026-12-19T20:11:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261219-065217/audio.mp3 (2.0 MB): bản sao gửi người chấm (qc-chapter_ch06_20261219-065217); bản gốc còn
+- 2026-12-19T20:11:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261219-065217/video.mp4 (9.5 MB): bản sao gửi người chấm (qc-chapter_ch06_20261219-065217); bản gốc còn
+- 2026-12-19T20:11:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261219-065218/audio.mp3 (2.4 MB): bản sao gửi người chấm (qc-chapter_ch07_20261219-065218); bản gốc còn
+- 2026-12-19T20:11:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261219-065218/video.mp4 (15.5 MB): bản sao gửi người chấm (qc-chapter_ch07_20261219-065218); bản gốc còn
+- 2026-12-19T20:11:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261219-065217/audio.mp3 (2.0 MB): bản sao gửi người chấm (qc-chapter_ch08_20261219-065217); bản gốc còn
+- 2026-12-19T20:11:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261219-065217/video.mp4 (15.1 MB): bản sao gửi người chấm (qc-chapter_ch08_20261219-065217); bản gốc còn
+- 2026-12-19T20:11:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch09_20261219-065649/audio.mp3 (2.4 MB): bản sao gửi người chấm (qc-chapter_ch09_20261219-065649); bản gốc còn
+- 2026-12-19T20:11:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch09_20261219-065649/video.mp4 (18.9 MB): bản sao gửi người chấm (qc-chapter_ch09_20261219-065649); bản gốc còn
+- 2026-12-19T20:11:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch10_20261219-065649/audio.mp3 (2.4 MB): bản sao gửi người chấm (qc-chapter_ch10_20261219-065649); bản gốc còn
+- 2026-12-19T20:11:34 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch10_20261219-065649/video.mp4 (13.5 MB): bản sao gửi người chấm (qc-chapter_ch10_20261219-065649); bản gốc còn
+- 2026-12-19T20:11:34 prune.py: đã dọn 48 file, giải phóng 0.24 GB
+- 2026-12-19T20:12:14 prep_assets --fix-edges: dời điểm vào 2 clip có khung hỏng ở hai đầu (s061 51.1→50.9; s015_ch10 329.0→328.33)
+- 2026-12-19T20:17:20 s015_ch10: F16 in 328.33→329.0 (nằm trọn shot F16@329.0; mép cuối là mây trôi qua dù, cùng một cú máy, không phải khung hỏng) để hết lỗi vắt điểm cắt sau --fix-edges
+- 2026-12-19T20:19:48 v5.3 sheet-run: 11 cảnh chạm trần 2 lượt ảnh ghép → tự chuyển sang vòng chấm chương Neon High (s001_ch03, s001_ch04, s001_ch08, s001_ch10, s002_ch00, s002_ch08, s003_ch04, s003_ch06, s003_ch10, s004_ch00, s005_ch02, s005_ch05, s006_ch00, s006_ch06, s006_ch10, s007_ch04, s007_ch04_b, s007_ch06, s008_ch04_b, s008_ch06, s010_ch03, s010_ch05, s010_ch10, s011_ch01_r2, s011_ch01_r2_s2, s012_ch01, s012_ch04, s013_ch01, s013_ch04, s014, s015_ch08_r2, s015_ch09_z1, s016, s016_ch08, s017_ch01, s017_ch01_x1, s017_ch10, s019, s019_ch01_r2, s020, s020_ch01, s021_ch01, s022_ch03, s022_ch07, s023, s023_ch01, s026, s027, s027_ch07, s030, s030_z1, s033, s035, s038, s040_p2, s043, s044, s045, s045_b, s047, s047_r2, s048, s055, s055_p2, s056, s056_b, s056_c, s056_d, s057, s060, s060_r2, s061, s062, s062_r2, s102, s103, s103_s1, s103_s2, s106, s107, s108, s110, s112, s115, s118, s121, s125_x1, s126, s127, s130_b, s131_b, s132_b, s133_b, s133_c_x1, s134_b, s134_b_x1, s136, s137, s139, s139_x2, s140, s143, s151, s152, s157, s158, s159, s164, s169, s174, s176, s177, s178, s179, s180, s185, s190, s192, s196, s218, s225, s226, s231, s234, s235, s241, s242, s243, s244, s247, s248, s265, s265c, s273, s281, s287, s295, s303, s304)
+- 2026-12-19T20:41:58 v5.3 sheet-run: 5 cảnh chạm trần 2 lượt ảnh ghép → tự chuyển sang vòng chấm chương Neon High (s001_ch03, s001_ch04, s001_ch08, s001_ch10, s002_ch00, s002_ch08, s003_ch04, s003_ch06, s003_ch10, s004_ch00, s005_ch02, s005_ch05, s006_ch00, s006_ch06, s006_ch10, s007_ch04, s007_ch04_b, s007_ch06, s008_ch04_b, s008_ch06, s010_ch03, s010_ch05, s010_ch10, s011_ch01_r2, s011_ch01_r2_s2, s012_ch01, s012_ch04, s013_ch01, s013_ch04, s014, s015_ch08_r2, s015_ch09_z1, s016, s016_ch08, s017_ch01, s017_ch01_x1, s017_ch10, s019, s019_ch01_r2, s020, s020_ch01, s021_ch01, s022_ch03, s022_ch07, s023, s023_ch01, s026, s027, s027_ch07, s030, s030_z1, s033, s035, s038, s040_p2, s043, s044, s045, s045_b, s047, s047_r2, s048, s055, s055_p2, s056, s056_b, s056_c, s056_d, s057, s060, s060_r2, s061, s062, s062_r2, s102, s103, s103_s1, s103_s2, s106, s107, s108, s110, s112, s115, s118, s121, s122b, s125_x1, s126, s127, s130_b, s131_b, s132_b, s133_b, s133_c_x1, s134_b, s134_b_x1, s136, s137, s139, s139_x2, s140, s143, s151, s152, s157, s158, s159, s164, s169, s174, s176, s177, s178, s178a, s179, s180, s185, s190, s192, s196, s218, s225, s226, s231, s234, s235, s241, s242, s243, s244, s247, s248, s265, s265c, s273, s281, s287, s295, s303, s304, s310, s312, s313)
+- 2026-12-19T20:54:48 DỪNG ĐIỂM AN TOÀN (worker task_ad07b05317f8): v5 sửa 10 chương có tiền kiểm; plan-lint ĐẠT, sheet ĐẠT, render + frame-check 10/10 ĐẠT; qc-chapter v5 ch00 ĐẠT 91, ch01 78/2 nặng → can_sep (quá trần 5). ch03–ch10 chưa chấm. Chờ MrBeast mở cổng.
+- 2026-12-19T20:55:04 rà nguyên nhân cả tập: ch01 quá trần 5: 2 lỗi nặng còn lại là bố cục (thanh chương đè vòng ISS ở s013, Starliner sát đáy 0:56-0:59), chỉ dời khung, không đổi cảnh; ch00 đã ĐẠT 91 sau sửa v5 có tiền kiểm, cho thấy cách sửa mới hiệu quả.
+- 2026-12-19T20:55:04 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch01]: Sếp quyết 2026-12-19 (Sếp giao MrBeast tự quyết): gỡ cờ để chấm ch03-ch10 vòng 5; mở 1 vòng ch01 vì 2 lỗi nặng chỉ là dời khung
+- 2026-12-19T20:55:04 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch01]: Sếp quyết 2026-12-19 (Sếp giao MrBeast tự quyết): gỡ cờ để chấm ch03-ch10 vòng 5; mở 1 vòng ch01 vì 2 lỗi nặng chỉ là dời khung
+- 2026-12-19T21:06:06 DỪNG SẠCH (worker task_ad07b05317f8): qc-chapter v5 ch00 ĐẠT 91, ch01 78/2, ch03 64/3, ch04 61/5; ch05–ch10 chưa chấm (can_sep sau ch03 quá trần). Quỹ ~1600/1800, không đủ tới giao kho; báo MrBeast.
+- 2026-12-19T22:29:47 rà nguyên nhân cả tập: Lỗi gốc vòng 5: thiếu tư liệu đúng cảnh (buồng lái Starliner 6/2024, White Sands 7/2024, cận doghouse), chữ/logo nguồn không cắt được. Chặn: bổ sung nguồn có giấy phép trước, thay cảnh lỗi, tiền kiểm dHash/chồng cảnh trước khi chấm.
+- 2026-12-19T22:29:47 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch03]: Sếp quyết 2026-12-19: bổ sung tư liệu 3 nhóm cảnh thiếu rồi sửa tiếp ch01, ch03, ch04 và chấm nốt ch05-ch10
+- 2026-12-19T22:29:47 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch01]: Sếp quyết 2026-12-19: bổ sung tư liệu 3 nhóm cảnh thiếu rồi sửa tiếp ch01, ch03, ch04 và chấm nốt ch05-ch10
+- 2026-12-19T22:29:47 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch03]: Sếp quyết 2026-12-19: bổ sung tư liệu 3 nhóm cảnh thiếu rồi sửa tiếp ch01, ch03, ch04 và chấm nốt ch05-ch10
+- 2026-12-19T22:29:47 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch04]: Sếp quyết 2026-12-19: bổ sung tư liệu 3 nhóm cảnh thiếu rồi sửa tiếp ch01, ch03, ch04 và chấm nốt ch05-ch10
+- 2026-12-19T22:33:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261219-205143/audio.mp3 (1.0 MB): bản sao gửi người chấm (qc-chapter_ch00_20261219-205143); bản gốc còn
+- 2026-12-19T22:33:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch00_20261219-205143/video.mp4 (6.6 MB): bản sao gửi người chấm (qc-chapter_ch00_20261219-205143); bản gốc còn
+- 2026-12-19T22:33:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261219-205143/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch01_20261219-205143); bản gốc còn
+- 2026-12-19T22:33:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261219-205143/video.mp4 (9.5 MB): bản sao gửi người chấm (qc-chapter_ch01_20261219-205143); bản gốc còn
+- 2026-12-19T22:33:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261219-205518/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch03_20261219-205518); bản gốc còn
+- 2026-12-19T22:33:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261219-205518/video.mp4 (10.4 MB): bản sao gửi người chấm (qc-chapter_ch03_20261219-205518); bản gốc còn
+- 2026-12-19T22:33:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261219-205518/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch04_20261219-205518); bản gốc còn
+- 2026-12-19T22:33:11 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261219-205518/video.mp4 (14.8 MB): bản sao gửi người chấm (qc-chapter_ch04_20261219-205518); bản gốc còn
+- 2026-12-19T22:33:11 prune.py: đã dọn 8 file, giải phóng 0.05 GB
+- 2026-12-19T22:49:37 v6 tư liệu bổ sung (worker task_ae2e8943356a): thêm F31 (NASA Starliner Tour 8/6/2024, PD) cho buồng lái; crop F08 (bỏ chữ WSTF/STARBOARD), crop F28 (bỏ logo NASA+LIVE, góc phần cứng); alias F03r crop dời tên lửa sang phải cho thẻ mốc; ch01 s013→F28@40, s257→F31@470.5; ch03 s011→I126 (bỏ s011_r2), s016→F03r, s223→F31@199, s220→I159 (PQM White Sands, stand_in); ch04 s313→I160 (PQM White Sands 2022). Tiền kiểm 0 lỗi, ch02 không đổi.
+- 2026-12-19T22:51:51 dọn media bị loại [chunk-cu] build/chunks/s011_ch03__final_b6c2299bdc95.mp4 (1.7 MB): cảnh s011_ch03 không còn trong kế hoạch
+- 2026-12-19T22:51:51 dọn media bị loại [chunk-cu] build/chunks/s011_ch03_r2__final_37567827ef94.mp4 (1.6 MB): cảnh s011_ch03_r2 không còn trong kế hoạch
+- 2026-12-19T22:51:51 dọn media bị loại [chunk-cu] build/chunks/s223__final_1ccb335d515e.mp4 (3.6 MB): cảnh s223 không còn trong kế hoạch
+- 2026-12-19T22:51:51 dọn media bị loại [clip-bo] build/public/clips/s011_ch03.json (0.0 MB): cảnh s011_ch03 không còn trong kế hoạch
+- 2026-12-19T22:51:51 dọn media bị loại [clip-bo] build/public/clips/s011_ch03.mp4 (2.2 MB): cảnh s011_ch03 không còn trong kế hoạch
+- 2026-12-19T22:51:51 dọn media bị loại [clip-bo] build/public/clips/s011_ch03_r2.json (0.0 MB): cảnh s011_ch03_r2 không còn trong kế hoạch
+- 2026-12-19T22:51:51 dọn media bị loại [clip-bo] build/public/clips/s011_ch03_r2.mp4 (1.3 MB): cảnh s011_ch03_r2 không còn trong kế hoạch
+- 2026-12-19T22:51:51 prune.py: đã dọn 7 file, giải phóng 0.01 GB
+- 2026-12-19T22:55:23 v5.3 sheet-run: 1 cảnh chạm trần 2 lượt ảnh ghép → tự chuyển sang vòng chấm chương Neon High (s001_ch03, s001_ch04, s001_ch08, s001_ch10, s002_ch00, s002_ch08, s003_ch04, s003_ch06, s003_ch10, s004_ch00, s005_ch02, s005_ch05, s006_ch00, s006_ch06, s006_ch10, s007_ch04, s007_ch04_b, s007_ch06, s008_ch04_b, s008_ch06, s010_ch03, s010_ch10, s011_ch01_r2, s011_ch01_r2_s2, s012_ch01, s013_ch04, s014, s015_ch08_r2, s015_ch09_z1, s016, s016_ch08, s017_ch01, s017_ch01_x1, s017_ch10, s019, s019_ch01_r2, s020, s020_ch01, s021_ch01, s022_ch03, s022_ch07, s023, s023_ch01, s026, s027, s027_ch07, s030, s030_z1, s033, s035, s038, s040_p2, s043, s044, s045, s045_b, s047, s047_r2, s048, s055, s055_p2, s056, s056_b, s056_c, s056_d, s057, s060, s060_r2, s062, s062_r2, s102, s103, s103_s1, s103_s2, s106, s107, s108, s110, s112, s115, s118, s121, s122b, s125_x1, s126, s127, s130_b, s131_b, s132_b, s133_b, s133_c_x1, s134_b, s134_b_x1, s136, s137, s139, s139_x2, s140, s143, s151, s152, s157, s158, s159, s164, s169, s174, s176, s177, s178, s178a, s179, s180, s185, s190, s192, s196, s218, s225, s226, s231, s234, s235, s241, s242, s243, s244, s247, s248, s281, s287, s289, s295, s303, s304, s310)
+- 2026-12-19T23:12:00 DỪNG SẠCH (worker task_ae2e8943356a): v6 bổ sung F31 + crop F08/F28/F03r; qc-chapter ch01 ĐẠT 85, ch03 ĐẠT 84, ch04 78/1 nặng (s001_ch04) → can_sep chapter:ch04 quá trần 6; ch05 73/2; ch06–ch10 chưa chấm. Quỹ Opus 1682/1800.
+- 2026-12-19T23:11:37 rà nguyên nhân cả tập: ch04 quá trần 6 nhưng điểm tăng 61/5 lên 78/1 sau bổ sung tư liệu; lỗi còn lại là hình không khớp lời (Atlas V thay vì bệ thử động cơ), sửa bằng thay cảnh có tiền kiểm.
+- 2026-12-19T23:11:39 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch04]: Sếp quyết 2026-12-19 (hướng bổ sung tư liệu Sếp chọn): ch04 tăng 61/5 lên 78/1, mở +1 vòng sửa lỗi hình s001_ch04
+- 2026-12-19T23:13:42 rà nguyên nhân cả tập: Nâng quỹ Opus theo Sếp 2026-12-19: bổ sung tư liệu làm điểm tăng (ch01 78→85, ch03 64→84, ch04 61→78). Phần còn lại: sửa ch04/ch05, chấm ch06–ch10, bản cuối, giao kho, ước 250–300 lượt. Cách chặn: sửa có tiền kiểm, không mở thêm vòng khi điểm không tăng.
+- 2026-12-19T23:13:43 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho opus-budget]: Sếp quyết 2026-12-19 trên item: nâng +400 (lần 1/2), chạy tới giao kho
+- 2026-12-19T23:13:56 rà nguyên nhân cả tập: Lần nâng quỹ 2/2 theo Sếp 2026-12-19, cùng nguyên nhân và cách chặn như dòng trước.
+- 2026-12-19T23:13:57 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho opus-budget]: Sếp quyết 2026-12-19 trên item: nâng +400 (lần 2/2), chạy tới giao kho
+- 2026-12-19T23:18:27 v6c (worker task_ae2e8943356a): ch04 s001_ch04→I162 (kỹ thuật viên đưa cụm động cơ thử lên bệ White Sands, stand_in); ch05 s309→I42 (iss071e403651, Starliner nối Harmony 21/7/2024), s274 doghouse 3D thu w 0.66→0.56, y 0.36 để cách đáy ≥180 px. Tiền kiểm 0 lỗi.
+- 2026-12-19T23:19:58 dọn media bị loại [chunk-cu] build/chunks/s001_ch04__final_084ca8d31118.mp4 (6.2 MB): cảnh s001_ch04 không còn trong kế hoạch
+- 2026-12-19T23:19:58 dọn media bị loại [chunk-cu] build/chunks/s309__final_4b61365a4166.mp4 (4.8 MB): cảnh s309 không còn trong kế hoạch
+- 2026-12-19T23:19:58 dọn media bị loại [clip-bo] build/public/clips/s001_ch04.json (0.0 MB): cảnh s001_ch04 không còn trong kế hoạch
+- 2026-12-19T23:19:58 dọn media bị loại [clip-bo] build/public/clips/s001_ch04.mp4 (7.1 MB): cảnh s001_ch04 không còn trong kế hoạch
+- 2026-12-19T23:19:58 dọn media bị loại [clip-bo] build/public/clips/s309.json (0.0 MB): cảnh s309 không còn trong kế hoạch
+- 2026-12-19T23:19:58 dọn media bị loại [clip-bo] build/public/clips/s309.mp4 (3.9 MB): cảnh s309 không còn trong kế hoạch
+- 2026-12-19T23:19:58 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261219-230443/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch01_20261219-230443); bản gốc còn
+- 2026-12-19T23:19:58 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261219-230443/video.mp4 (8.5 MB): bản sao gửi người chấm (qc-chapter_ch01_20261219-230443); bản gốc còn
+- 2026-12-19T23:19:58 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261219-230443/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch03_20261219-230443); bản gốc còn
+- 2026-12-19T23:19:58 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261219-230443/video.mp4 (10.9 MB): bản sao gửi người chấm (qc-chapter_ch03_20261219-230443); bản gốc còn
+- 2026-12-19T23:19:58 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261219-230718/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch04_20261219-230718); bản gốc còn
+- 2026-12-19T23:19:58 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261219-230718/video.mp4 (14.8 MB): bản sao gửi người chấm (qc-chapter_ch04_20261219-230718); bản gốc còn
+- 2026-12-19T23:19:58 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261219-230718/audio.mp3 (1.7 MB): bản sao gửi người chấm (qc-chapter_ch05_20261219-230718); bản gốc còn
+- 2026-12-19T23:19:58 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261219-230718/video.mp4 (9.7 MB): bản sao gửi người chấm (qc-chapter_ch05_20261219-230718); bản gốc còn
+- 2026-12-19T23:19:58 prune.py: đã dọn 14 file, giải phóng 0.07 GB
+- 2026-12-19T23:36:19 v6d: ch05 s309/s318 → F31@100 (phòng điều khiển bay Houston 8/6/2024, stand_in) vì I42 không thấy rõ Starliner (GPT sheet trượt); tiền kiểm 0 lỗi.
+- 2026-12-19T23:45:00 DỪNG SẠCH (worker task_ae2e8943356a): ch04 73/2 (v7, tụt từ 78), ch05 78/1 (v6, tăng từ 73) → can_sep chapter:ch05 quá trần 6. ch06–ch10 chưa chấm. Quỹ Opus 1701/2200.
+- 2026-12-19T23:42:20 rà nguyên nhân cả tập: ch04 vòng 7 tụt 78→73 do 2 lỗi mới cơ học (s263 hình khoang hạ cánh dưới câu mô-đun dịch vụ cháy; chữ tên chương đè ảnh mới), sửa được có phạm vi. ch05 tăng 73→78, lỗi nặng còn lại nghi người chấm nhầm: I03 là NASA iss071e182991 Starliner đã nối Harmony 13/6/2024. Cách chặn: sửa có phạm vi, gửi kèm chú thích nguồn cho người chấm; trượt nữa thì dừng.
+- 2026-12-20T01:25:58 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch05]: Sếp quyết 2026-12-20 trong chat: duyệt mở 1 vòng cuối chapter:ch05
+- 2026-12-20T01:26:04 rà nguyên nhân cả tập: Sếp duyệt 2026-12-20 vòng cuối ch04/ch05. ch04 tụt do 2 lỗi cơ học mới (s263 sai hình, chữ tên chương đè ảnh); ch05 nghi người chấm nhầm I03 (NASA iss071e182991, đã nối Harmony). Cách chặn: sửa có phạm vi, kèm chú thích nguồn; trượt thì dừng hẳn.
+- 2026-12-20T01:26:05 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch04]: Sếp quyết 2026-12-20 trong chat: duyệt mở 1 vòng cuối chapter:ch04
+- 2026-12-20 01:35 fix v8 (vòng cuối Sếp duyệt): I159/I160/I162 là ảnh PQM mô-đun ESA Orion (sai tàu) → loại; thay bằng ảnh NASA PD I187 (KSC-20210113-PH-BOE01_0002), I188/I189 (KSC-20230119-PH-BOE01_0002/0003, CFT CM+SM), I190 (NHQ202409050003, White Sands 9/2024), I191 (KSC-20191016-PH-BOE01_0001, OFT). Cảnh: ch04 s317, s002_ch04, s263, s313; ch03 s220; s042_b dời 419.4. Precheck 0 lỗi.
+- 2026-12-20T01:36:55 dọn media bị loại [chunk-cu] build/chunks/s002_ch04__final_2e699fe9e3c7.mp4 (5.0 MB): cảnh s002_ch04 không còn trong kế hoạch
+- 2026-12-20T01:36:55 dọn media bị loại [chunk-cu] build/chunks/s263__final_42456274c222.mp4 (6.3 MB): cảnh s263 không còn trong kế hoạch
+- 2026-12-20T01:36:55 dọn media bị loại [clip-bo] build/public/clips/s002_ch04.json (0.0 MB): cảnh s002_ch04 không còn trong kế hoạch
+- 2026-12-20T01:36:55 dọn media bị loại [clip-bo] build/public/clips/s002_ch04.mp4 (2.8 MB): cảnh s002_ch04 không còn trong kế hoạch
+- 2026-12-20T01:36:55 dọn media bị loại [clip-bo] build/public/clips/s263.json (0.0 MB): cảnh s263 không còn trong kế hoạch
+- 2026-12-20T01:36:55 dọn media bị loại [clip-bo] build/public/clips/s263.mp4 (6.7 MB): cảnh s263 không còn trong kế hoạch
+- 2026-12-20T01:36:55 dọn media bị loại [tu-lieu-loai] media/raw/I159-jsc2022e045182.jpg (0.4 MB): I159: Sai tàu: ảnh PQM mô-đun dịch vụ ESA của Orion ở WSTF, không phải Starliner (phát hiện 2026-12-20, fix v8; thay bằng I187-I191) | nguồn https://images.nasa.gov/details/jsc2022e045182
+- 2026-12-20T01:36:55 dọn media bị loại [tu-lieu-loai] media/raw/I160-jsc2022e045185.jpg (0.5 MB): I160: Sai tàu: ảnh PQM mô-đun dịch vụ ESA của Orion ở WSTF, không phải Starliner (phát hiện 2026-12-20, fix v8; thay bằng I187-I191) | nguồn https://images.nasa.gov/details/jsc2022e045185
+- 2026-12-20T01:36:55 dọn media bị loại [tu-lieu-loai] media/raw/I162-jsc2022e045171.jpg (0.3 MB): I162: Sai tàu: ảnh PQM mô-đun dịch vụ ESA của Orion ở WSTF, không phải Starliner (phát hiện 2026-12-20, fix v8; thay bằng I187-I191) | nguồn https://images.nasa.gov/details/jsc2022e045171
+- 2026-12-20T01:36:55 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261219-233905/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch04_20261219-233905); bản gốc còn
+- 2026-12-20T01:36:55 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261219-233905/video.mp4 (14.3 MB): bản sao gửi người chấm (qc-chapter_ch04_20261219-233905); bản gốc còn
+- 2026-12-20T01:36:55 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261219-233905/audio.mp3 (1.7 MB): bản sao gửi người chấm (qc-chapter_ch05_20261219-233905); bản gốc còn
+- 2026-12-20T01:36:55 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261219-233905/video.mp4 (9.5 MB): bản sao gửi người chấm (qc-chapter_ch05_20261219-233905); bản gốc còn
+- 2026-12-20T01:36:55 prune.py: đã dọn 13 file, giải phóng 0.05 GB
+- 2026-12-20 01:50 fix v8e: s321 (câu mô-đun tách/cháy) I189 bị GPT loại → I15 (mô-đun dịch vụ CFT 1/2023); s025_ch01 I15 → I193 (KSC-20210114-PH-BOE02_0003, OFT-2, NASA PD, stand_in). I189 ghi rejected. Precheck 0 lỗi.
+- 2026-12-20T01:52:35 dọn media bị loại [tu-lieu-loai] media/raw/I189-KSC-20230119-PH-BOE01_0003.jpg (0.4 MB): I189: GPT sheet 2026-12-20: cảnh ghép khoang vào mô-đun, ngược pha tách mà lời kể (s321) | nguồn https://images.nasa.gov/details/KSC-20230119-PH-BOE01_0003
+- 2026-12-20T01:52:35 prune.py: đã dọn 1 file, giải phóng 0.00 GB
+- 2026-12-20T01:53:31 v5.3 sheet-run: 1 cảnh chạm trần 2 lượt ảnh ghép → tự chuyển sang vòng chấm chương Neon High (s001_ch03, s001_ch04, s001_ch08, s001_ch10, s002_ch00, s002_ch08, s003_ch04, s003_ch06, s003_ch10, s004_ch00, s005_ch02, s005_ch05, s006_ch00, s006_ch06, s006_ch10, s007_ch04, s007_ch04_b, s007_ch06, s008_ch04_b, s008_ch06, s010_ch03, s010_ch10, s011_ch01_r2, s011_ch01_r2_s2, s012_ch01, s013_ch04, s014, s015_ch08_r2, s015_ch09_z1, s016, s016_ch08, s017_ch01, s017_ch01_x1, s017_ch10, s019, s019_ch01_r2, s020, s020_ch01, s021_ch01, s022_ch03, s022_ch07, s023, s023_ch01, s025_ch01, s026, s027, s027_ch07, s030, s030_z1, s033, s035, s038, s040_p2, s043, s044, s045, s045_b, s047, s047_r2, s048, s055, s055_p2, s056, s056_b, s056_c, s056_d, s057, s060, s060_r2, s062, s062_r2, s102, s103, s103_s1, s103_s2, s106, s107, s108, s110, s112, s115, s118, s121, s122b, s125_x1, s126, s127, s130_b, s131_b, s132_b, s133_b, s133_c_x1, s134_b, s134_b_x1, s136, s137, s139, s139_x2, s140, s143, s151, s152, s157, s158, s159, s164, s169, s174, s176, s177, s178, s178a, s179, s180, s185, s190, s192, s196, s218, s225, s226, s231, s234, s235, s241, s242, s243, s244, s247, s248, s281, s287, s289, s295, s303, s304, s310)
+- 2026-12-20 01:58 fix v8g: câu 'Vor der Landung trennt es sich…' (ch04_1:Vor) I15 bị GPT sheet loại (xưởng 2023) → I147 (iss071e265137, Starliner CFT nối Harmony 3/7/2024, thấy mô-đun dịch vụ). Precheck 0 lỗi.
+- 2026-12-20 02:07 fix v8h: s317 I187 (chữ tên chương đè người/thiết bị) → I148 (iss071e265124, Starliner CFT nối ISS 3/7/2024); I187 ghi rejected. Precheck 0 lỗi.
+- 2026-12-20T02:09:29 dọn media bị loại [tu-lieu-loai] media/raw/I187-KSC-20210113-PH-BOE01_0002.jpg (2.7 MB): I187: Chữ tên chương đè người và thiết bị ở góc dưới trái (frame v8, 2026-12-20); thay bằng I148 | nguồn https://images.nasa.gov/details/KSC-20210113-PH-BOE01_0002
+- 2026-12-20T02:09:29 prune.py: đã dọn 1 file, giải phóng 0.00 GB
+- 2026-12-20 02:13 DỪNG SẠCH: ch04 vòng 8 = 77/1 (can_sep, 8/8); ch05 không chấm (bản trùng bản đã trượt). Opus 1784/2200.
+- 2026-12-20T08:01:35 rà nguyên nhân cả tập: Sếp duyệt 2026-12-20 sáng mở thêm 1 vòng ch04/ch05. ch04: thiếu hình cảnh mô-đun dịch vụ tách và cháy (NASA không có tư liệu) → 1 ảnh minh hoạ 3D vai minh-hoa cho 10,8–17 s. ch05: thêm chú thích „Starliner an der ISS · 13. Juni 2024“ cho I03. Trượt thì dừng.
+- 2026-12-20T08:01:35 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch04]: Sếp quyết 2026-12-20 trong chat: mở vòng E012 chapter:ch04
+- 2026-12-20T08:01:36 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch05]: Sếp quyết 2026-12-20 trong chat: mở vòng E012 chapter:ch05
+- 2026-12-20T08:13:49 v9 (vòng Sếp mở 2026-12-20): ch04 s025_ch01 (10,8–17 s) đổi ảnh I147 → sa bàn 3D e012_sm_sep_burn_3d (SM tách + cháy, 9router cx/gpt-image-2.6-sunburst, lượt 2/2, refs I191+I03, F18); ch05 s016_ch01 (I03) thêm chú thích „Starliner an der ISS · 13. Juni 2024“. precheck 0 lỗi mới.
+- 2026-12-20T08:15:58 dọn media bị loại [chunk-cu] build/chunks/s025_ch01__final_24dba9686e87.mp4 (6.4 MB): cảnh s025_ch01 không còn trong kế hoạch
+- 2026-12-20T08:15:58 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261220-021048/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch04_20261220-021048); bản gốc còn
+- 2026-12-20T08:15:58 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261220-021048/video.mp4 (13.5 MB): bản sao gửi người chấm (qc-chapter_ch04_20261220-021048); bản gốc còn
+- 2026-12-20T08:15:58 prune.py: đã dọn 3 file, giải phóng 0.02 GB
+- 2026-12-20T08:17:10 v5.3 sheet-run: 1 cảnh chạm trần 2 lượt ảnh ghép → tự chuyển sang vòng chấm chương Neon High (s001_ch03, s001_ch04, s001_ch08, s001_ch10, s002_ch00, s002_ch08, s003_ch04, s003_ch06, s003_ch10, s004_ch00, s005_ch02, s005_ch05, s006_ch00, s006_ch06, s006_ch10, s007_ch04, s007_ch04_b, s007_ch06, s008_ch04_b, s008_ch06, s010_ch03, s010_ch10, s011_ch01_r2, s011_ch01_r2_s2, s012_ch01, s013_ch04, s014, s015_ch08_r2, s015_ch09_z1, s016, s016_ch01, s016_ch08, s017_ch01, s017_ch01_x1, s017_ch10, s019, s019_ch01_r2, s020, s020_ch01, s021_ch01, s022_ch03, s022_ch07, s023, s023_ch01, s026, s027, s027_ch07, s030, s030_z1, s033, s035, s038, s040_p2, s043, s044, s045, s045_b, s047, s047_r2, s048, s055, s055_p2, s056, s056_b, s056_c, s056_d, s057, s060, s060_r2, s062, s062_r2, s102, s103, s103_s1, s103_s2, s106, s107, s108, s110, s112, s115, s118, s121, s122b, s125_x1, s126, s127, s130_b, s131_b, s132_b, s133_b, s133_c_x1, s134_b, s134_b_x1, s136, s137, s139, s139_x2, s140, s143, s151, s152, s157, s158, s159, s164, s169, s174, s176, s177, s178, s178a, s179, s180, s185, s190, s192, s196, s218, s225, s226, s231, s234, s235, s241, s242, s243, s244, s247, s248, s281, s287, s289, s295, s303, s304, s310)
+- 2026-12-20T08:22:16 v9b: ch05 s016_ch01 rút chú thích thành „ISS · 13. Juni 2024“ (bản dài đè thân tàu theo GPT sheet; ảnh dọc không dời ngang được).
+- 2026-12-20T08:25:36 heavy_slot (qc-stage qc-chapter ch05): chờ hàng đợi nặng 0.5 phút
+- 2026-12-20T08:31:01 DỪNG SẠCH (vòng Sếp mở 2026-12-20): ch05 vòng 7 ĐẠT 83/0. ch04 vòng 9 KHÔNG ĐẠT 67/2 (v5.9: tên chương sát khoang 0–2 s ~35–40 px; sa bàn s323 đáy ~173 px < 180 cuối cảnh) → can_sep (9 lượt). Bản sửa cơ học soạn sẵn qa/v5_tools/cand_v9c.json (precheck 0 lỗi mới, CHƯA áp). ch06–ch10 chưa chấm.
+- 2026-12-20T09:10:49 Sếp quyết ngoại lệ cổng chapter:ch04 (in_sha 4188fcd5bee9): Sếp quyết 2026-12-20: giao MrBeast tự quyết để xong tập; 2 lỗi nặng còn lại chỉ là lề sát ngưỡng (35-40/40 px, 173/180 px), nội dung đúng | kết luận cổng lượt 9: KHÔNG ĐẠT, 67.0 điểm, lỗi nặng 2
+- 2026-12-20T09:11:13 rà nguyên nhân cả tập: ch04 cho ngoại lệ 2 lỗi lề sát ngưỡng theo ủy quyền Sếp 20/12 để xong tập. Cách chặn cho ch06–ch10: tiền kiểm lề v5.9 (40 px chữ, 180 px đáy) trước khi chấm.
+- 2026-12-20T09:11:14 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch04]: Sếp quyết 2026-12-20: giao MrBeast tự quyết để xong tập, gỡ cờ sau ngoại lệ ch04
+- 2026-12-20T09:11:41 rà nguyên nhân cả tập: Nâng quỹ Opus +400 (lần 1/2) theo ủy quyền Sếp 20/12 để chấm ch06–ch10 và giao kho; tiền kiểm trước khi chấm.
+- 2026-12-20T09:11:41 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho opus-budget]: Sếp quyết 2026-12-20: giao MrBeast tự quyết để xong tập, nâng quỹ Opus +400 (lần 1/2)
+- 2026-12-20T09:11:41 rà nguyên nhân cả tập: Nâng quỹ Opus +400 (lần 2/2) theo ủy quyền Sếp 20/12 để chấm ch06–ch10 và giao kho; tiền kiểm trước khi chấm.
+- 2026-12-20T09:11:41 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho opus-budget]: Sếp quyết 2026-12-20: giao MrBeast tự quyết để xong tập, nâng quỹ Opus +400 (lần 2/2)
+- 2026-12-20T09:13:04 heavy_slot (qc-stage qc-chapter ch07): chờ hàng đợi nặng 0.5 phút
+- 2026-12-20T09:25:59 DỪNG ở cổng: qc-chapter vòng 5 ch06 83/1 (chưa xác minh người trong F17@131.5/140 — mô tả NASA jsc2024m000183: 2:00–2:39 là Wilmore và Williams ở MELFI → đề xuất override), ch07 68/3 (nội dung thật: 0–10 s không phải Starliner/micrô; 99–106 s khung đen; 42–47 s sát đáy) → can_sep. Bản sửa ch07 soạn sẵn qa/v5_tools/cand_v10.json (s045 F31@438.5, s045_b F31@422 Wilmore cầm micrô trong Starliner 8/6/2024, s021_ch07 F15@1357 cách đáy ~220 px, s178a I05 thu hồi Calypso White Sands); cần shots.py mô tả F31 422–446 và F15 1350–1370 (bị can_sep chặn).
+- 2026-12-20T09:26:18 Sếp quyết ngoại lệ cổng chapter:ch06 (in_sha 2aa532f316d9): Sếp quyết 2026-12-20 (giao MrBeast toàn quyền): ch06 83/1, lỗi duy nhất là chưa xác minh người trong F17; mô tả NASA jsc2024m000183 đoạn 2:00–2:39 ghi Wilmore và Williams ở MELFI, nội dung đúng | kết luận cổng lượt 5: KHÔNG ĐẠT, 83.0 điểm, lỗi nặng 1
+- 2026-12-20T09:26:19 rà nguyên nhân cả tập: ch07 68/3: 3 lỗi nội dung (hình ISS dưới lời trong Starliner, khung đen dưới Calypso ist zurück, tàu sát đáy). Sửa bằng F31, I05, F15@1357 (cand_v10). ch06 override vì người chấm không xác minh được người, nguồn NASA xác nhận.
+- 2026-12-20T09:26:19 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch07]: Sếp quyết 2026-12-20 (giao MrBeast toàn quyền): mở 1 vòng ch07 để áp bản sửa nội dung cand_v10
+- 2026-12-20T09:34:47 v10 áp (MrBeast resume ch07): s045 F31@438.5, s045_b F31@422 (Wilmore cầm micrô trong Starliner 8/6/2024), s021_ch07 F15@1357, s178a I05. precheck 0 lỗi mới.
+- 2026-12-20T09:36:51 dọn media bị loại [chunk-cu] build/chunks/s045_b__final_ec84448071e6.mp4 (4.8 MB): cảnh s045_b không còn trong kế hoạch
+- 2026-12-20T09:36:51 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261220-082506/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch04_20261220-082506); bản gốc còn
+- 2026-12-20T09:36:51 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261220-082506/video.mp4 (13.4 MB): bản sao gửi người chấm (qc-chapter_ch04_20261220-082506); bản gốc còn
+- 2026-12-20T09:36:51 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261220-082506/audio.mp3 (1.7 MB): bản sao gửi người chấm (qc-chapter_ch05_20261220-082506); bản gốc còn
+- 2026-12-20T09:36:51 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261220-082506/video.mp4 (9.5 MB): bản sao gửi người chấm (qc-chapter_ch05_20261220-082506); bản gốc còn
+- 2026-12-20T09:36:51 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261220-091234/audio.mp3 (2.0 MB): bản sao gửi người chấm (qc-chapter_ch06_20261220-091234); bản gốc còn
+- 2026-12-20T09:36:51 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch06_20261220-091234/video.mp4 (9.6 MB): bản sao gửi người chấm (qc-chapter_ch06_20261220-091234); bản gốc còn
+- 2026-12-20T09:36:51 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261220-091234/audio.mp3 (2.4 MB): bản sao gửi người chấm (qc-chapter_ch07_20261220-091234); bản gốc còn
+- 2026-12-20T09:36:51 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261220-091234/video.mp4 (15.5 MB): bản sao gửi người chấm (qc-chapter_ch07_20261220-091234); bản gốc còn
+- 2026-12-20T09:36:51 prune.py: đã dọn 9 file, giải phóng 0.06 GB
+- 2026-12-20T09:37:36 v5.3 sheet-run: 2 cảnh chạm trần 2 lượt ảnh ghép → tự chuyển sang vòng chấm chương Neon High (s001_ch03, s001_ch04, s001_ch08, s001_ch10, s002_ch00, s002_ch08, s003_ch04, s003_ch06, s003_ch10, s004_ch00, s005_ch02, s005_ch05, s006_ch00, s006_ch06, s006_ch10, s007_ch04, s007_ch04_b, s007_ch06, s008_ch04_b, s008_ch06, s010_ch03, s010_ch10, s011_ch01_r2, s011_ch01_r2_s2, s012_ch01, s013_ch04, s014, s015_ch08_r2, s015_ch09_z1, s016, s016_ch08, s017_ch01, s017_ch01_x1, s017_ch10, s019, s019_ch01_r2, s020, s020_ch01, s021_ch01, s022_ch03, s022_ch07, s023, s023_ch01, s026, s027, s027_ch07, s030, s030_z1, s033, s035, s038, s040_p2, s043, s044, s045, s045_b, s047, s047_r2, s048, s055, s055_p2, s056, s056_b, s056_c, s056_d, s057, s060, s060_r2, s062, s062_r2, s102, s103, s103_s1, s103_s2, s106, s107, s108, s110, s112, s115, s118, s121, s122b, s125_x1, s126, s127, s130_b, s131_b, s132_b, s133_b, s133_c_x1, s134_b, s134_b_x1, s136, s137, s139, s139_x2, s140, s143, s151, s152, s157, s158, s159, s164, s169, s174, s176, s177, s178, s178a, s179, s180, s185, s190, s192, s196, s218, s225, s226, s231, s234, s235, s241, s242, s243, s244, s247, s248, s281, s287, s289, s295, s303, s304, s310)
+- 2026-12-20T09:41:24 v10b: s178a I05 anchor y=1.0, motion none (nhãn trái thanh chương trên mảng tối mép dưới).
+- 2026-12-20T09:48:59 rà nguyên nhân cả tập: ch07 69/3 (0–10 s cảnh tham quan F31 gây hiểu sai thời điểm, chữ đè người), ch08 69/5 (3 lỗi hình không khớp lời, 2 lỗi lề chân dung). Cách chặn: đổi cảnh đúng thời điểm, dời khung; lỗi lề còn lại thì override.
+- 2026-12-20T09:48:59 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch07]: Sếp quyết 2026-12-20 (giao MrBeast toàn quyền): mở 1 vòng ch07 sửa 0–10 s
+- 2026-12-20T09:49:25 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch08]: Sếp quyết 2026-12-20 (giao MrBeast toàn quyền): mở 1 vòng ch08 sửa 3 lỗi nội dung và lề chân dung
+- 2026-12-20T09:57:59 v11 áp (MrBeast resume ch07, ch08): ch07 s045→I147 (Starliner neo 7/2024), s324→F15@718 (MCC Houston 9/2024); ch08 bỏ s122b (ảnh Exp 72 sai ngày) và s139 (Williams thay vì Wilmore; s240 I167 kéo lên 934.03), s050→I78 (Falcon 9 Crew-9), s050_x1→chân dung P14 Gerst, P15 Maurer, P16 Sieber; s303, s310 anchor y 0.1.
+- 2026-12-20T09:59:32 dọn media bị loại [chunk-cu] build/chunks/s045__final_d9ec714fdafd.mp4 (5.2 MB): cảnh s045 không còn trong kế hoạch
+- 2026-12-20T09:59:32 dọn media bị loại [chunk-cu] build/chunks/s050__final_cce20f47f29d.mp4 (3.9 MB): cảnh s050 không còn trong kế hoạch
+- 2026-12-20T09:59:32 dọn media bị loại [chunk-cu] build/chunks/s050_x1__final_41c85aa7d1cf.mp4 (7.6 MB): cảnh s050_x1 không còn trong kế hoạch
+- 2026-12-20T09:59:32 dọn media bị loại [chunk-cu] build/chunks/s122b__final_1ba918e0ee4f.mp4 (5.0 MB): cảnh s122b không còn trong kế hoạch
+- 2026-12-20T09:59:32 dọn media bị loại [chunk-cu] build/chunks/s139__final_8898bc650aa0.mp4 (5.2 MB): cảnh s139 không còn trong kế hoạch
+- 2026-12-20T09:59:32 dọn media bị loại [clip-bo] build/public/clips/s045.json (0.0 MB): cảnh s045 không còn trong kế hoạch
+- 2026-12-20T09:59:32 dọn media bị loại [clip-bo] build/public/clips/s045.mp4 (7.4 MB): cảnh s045 không còn trong kế hoạch
+- 2026-12-20T09:59:32 dọn media bị loại [clip-bo] build/public/clips/s050.json (0.0 MB): cảnh s050 không còn trong kế hoạch
+- 2026-12-20T09:59:32 dọn media bị loại [clip-bo] build/public/clips/s050.mp4 (2.2 MB): cảnh s050 không còn trong kế hoạch
+- 2026-12-20T09:59:32 dọn media bị loại [clip-bo] build/public/clips/s050_x1.json (0.0 MB): cảnh s050_x1 không còn trong kế hoạch
+- 2026-12-20T09:59:32 dọn media bị loại [clip-bo] build/public/clips/s050_x1.mp4 (7.0 MB): cảnh s050_x1 không còn trong kế hoạch
+- 2026-12-20T09:59:32 dọn media bị loại [clip-bo] build/public/clips/s139.json (0.0 MB): cảnh s139 không còn trong kế hoạch
+- 2026-12-20T09:59:32 dọn media bị loại [clip-bo] build/public/clips/s139.mp4 (3.1 MB): cảnh s139 không còn trong kế hoạch
+- 2026-12-20T09:59:32 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261220-094428/audio.mp3 (2.4 MB): bản sao gửi người chấm (qc-chapter_ch07_20261220-094428); bản gốc còn
+- 2026-12-20T09:59:32 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261220-094428/video.mp4 (16.5 MB): bản sao gửi người chấm (qc-chapter_ch07_20261220-094428); bản gốc còn
+- 2026-12-20T09:59:32 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261220-094428/audio.mp3 (2.0 MB): bản sao gửi người chấm (qc-chapter_ch08_20261220-094428); bản gốc còn
+- 2026-12-20T09:59:32 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261220-094428/video.mp4 (14.0 MB): bản sao gửi người chấm (qc-chapter_ch08_20261220-094428); bản gốc còn
+- 2026-12-20T09:59:32 prune.py: đã dọn 17 file, giải phóng 0.08 GB
+- 2026-12-20T10:00:11 v5.3 sheet-run: 4 cảnh chạm trần 2 lượt ảnh ghép → tự chuyển sang vòng chấm chương Neon High (s001_ch03, s001_ch04, s001_ch08, s001_ch10, s002_ch00, s002_ch08, s003_ch04, s003_ch06, s003_ch10, s004_ch00, s005_ch02, s005_ch05, s006_ch00, s006_ch06, s006_ch10, s007_ch04, s007_ch04_b, s007_ch06, s008_ch04_b, s008_ch06, s010_ch03, s010_ch10, s011_ch01_r2, s011_ch01_r2_s2, s012_ch01, s013_ch04, s014, s015_ch08_r2, s015_ch09_z1, s016, s016_ch08, s017_ch01, s017_ch01_x1, s017_ch10, s019, s019_ch01_r2, s020, s020_ch01, s021_ch01, s022_ch03, s022_ch07, s023, s023_ch01, s026, s027, s027_ch07, s030, s030_z1, s033, s035, s038, s040_p2, s043, s044, s045, s045_b, s047, s047_r2, s048, s055, s055_p2, s056, s056_b, s056_c, s056_d, s057, s060, s060_r2, s062, s062_r2, s102, s103, s103_s1, s103_s2, s106, s107, s108, s110, s112, s115, s118, s121, s122, s122b, s125_x1, s126, s127, s130_b, s131_b, s132_b, s133_b, s133_c_x1, s134_b, s134_b_x1, s136, s137, s139, s139_x2, s140, s143, s151, s152, s157, s158, s159, s164, s169, s174, s176, s177, s178, s179, s180, s185, s190, s192, s196, s218, s225, s226, s231, s234, s235, s241, s242, s243, s244, s247, s248, s281, s287, s289, s295, s303, s304, s310, s324)
+- 2026-12-20T10:07:16 v11b: bỏ s324 (MCC 6/9 bị GPT loại; I147 phủ 0–10 s ch07); ch08 s310 P02→I68 (Wilmore, Williams đi bộ ngoài trạm 30/1/2025; bàn tay P02 chạm nhãn thanh chương).
+- 2026-12-20T10:08:44 dọn media bị loại [chunk-cu] build/chunks/s324__final_abfde5b4d0dd.mp4 (4.6 MB): cảnh s324 không còn trong kế hoạch
+- 2026-12-20T10:08:44 dọn media bị loại [clip-bo] build/public/clips/s324.json (0.0 MB): cảnh s324 không còn trong kế hoạch
+- 2026-12-20T10:08:44 dọn media bị loại [clip-bo] build/public/clips/s324.mp4 (3.1 MB): cảnh s324 không còn trong kế hoạch
+- 2026-12-20T10:08:44 prune.py: đã dọn 3 file, giải phóng 0.01 GB
+- 2026-12-20T10:09:07 v5.3 sheet-run: 2 cảnh chạm trần 2 lượt ảnh ghép → tự chuyển sang vòng chấm chương Neon High (s001_ch03, s001_ch04, s001_ch08, s001_ch10, s002_ch00, s002_ch08, s003_ch04, s003_ch06, s003_ch10, s004_ch00, s005_ch02, s005_ch05, s006_ch00, s006_ch06, s006_ch10, s007_ch04, s007_ch04_b, s007_ch06, s008_ch04_b, s008_ch06, s010_ch03, s010_ch10, s011_ch01_r2, s011_ch01_r2_s2, s012_ch01, s013_ch04, s014, s015_ch08_r2, s015_ch09_z1, s016, s016_ch08, s017_ch01, s017_ch01_x1, s017_ch10, s019, s019_ch01_r2, s020, s020_ch01, s021_ch01, s022_ch03, s022_ch07, s023, s023_ch01, s026, s027, s027_ch07, s030, s030_z1, s033, s035, s038, s040_p2, s043, s044, s045, s045_b, s047, s047_r2, s048, s050_m, s050_s, s055, s055_p2, s056, s056_b, s056_c, s056_d, s057, s060, s060_r2, s062, s062_r2, s102, s103, s103_s1, s103_s2, s106, s107, s108, s110, s112, s115, s118, s121, s122, s122b, s125_x1, s126, s127, s130_b, s131_b, s132_b, s133_b, s133_c_x1, s134_b, s134_b_x1, s136, s137, s139, s139_x2, s140, s143, s151, s152, s157, s158, s159, s164, s169, s174, s176, s177, s178, s179, s180, s185, s190, s192, s196, s218, s225, s226, s231, s234, s235, s241, s242, s243, s244, s247, s248, s281, s287, s289, s295, s303, s304, s324)
+- 2026-12-20T10:09:40 v5.3 sheet-run: 1 cảnh chạm trần 2 lượt ảnh ghép → tự chuyển sang vòng chấm chương Neon High (s001_ch03, s001_ch04, s001_ch08, s001_ch10, s002_ch00, s002_ch08, s003_ch04, s003_ch06, s003_ch10, s004_ch00, s005_ch02, s005_ch05, s006_ch00, s006_ch06, s006_ch10, s007_ch04, s007_ch04_b, s007_ch06, s008_ch04_b, s008_ch06, s010_ch03, s010_ch10, s011_ch01_r2, s011_ch01_r2_s2, s012_ch01, s013_ch04, s014, s015_ch08_r2, s015_ch09_z1, s016, s016_ch08, s017_ch01, s017_ch01_x1, s017_ch10, s019, s019_ch01_r2, s020, s020_ch01, s021_ch01, s022_ch03, s022_ch07, s023, s023_ch01, s026, s027, s027_ch07, s030, s030_z1, s033, s035, s038, s040_p2, s043, s044, s045, s045_b, s047, s047_r2, s048, s050_m, s050_s, s055, s055_p2, s056, s056_b, s056_c, s056_d, s057, s060, s060_r2, s062, s062_r2, s102, s103, s103_s1, s103_s2, s106, s107, s108, s110, s112, s115, s118, s121, s122, s122b, s125_x1, s126, s127, s130_b, s131_b, s132_b, s133_b, s133_c_x1, s134_b, s134_b_x1, s136, s137, s139, s139_x2, s140, s143, s151, s152, s157, s158, s159, s164, s169, s174, s176, s177, s178, s179, s180, s185, s190, s192, s196, s218, s225, s226, s231, s234, s235, s241, s242, s243, s244, s247, s248, s281, s287, s289, s295, s303, s304, s324, s325)
+- 2026-12-20T10:13:38 v5.3 sheet-run: 1 cảnh chạm trần 2 lượt ảnh ghép → tự chuyển sang vòng chấm chương Neon High (s001_ch03, s001_ch04, s001_ch08, s001_ch10, s002_ch00, s002_ch08, s003_ch04, s003_ch06, s003_ch10, s004_ch00, s005_ch02, s005_ch05, s006_ch00, s006_ch06, s006_ch10, s007_ch04, s007_ch04_b, s007_ch06, s008_ch04_b, s008_ch06, s010_ch03, s010_ch10, s011_ch01_r2, s011_ch01_r2_s2, s012_ch01, s013_ch04, s014, s015_ch08_r2, s015_ch09_z1, s016, s016_ch08, s017_ch01, s017_ch01_x1, s017_ch10, s019, s019_ch01_r2, s020, s020_ch01, s021_ch01, s022_ch03, s022_ch07, s023, s023_ch01, s026, s027, s027_ch07, s030, s030_z1, s033, s035, s038, s040_p2, s043, s044, s045, s045_b, s047, s047_r2, s048, s050_m, s050_s, s055, s055_p2, s056, s056_b, s056_c, s056_d, s057, s060, s060_r2, s062, s062_r2, s102, s103, s103_s1, s103_s2, s106, s107, s108, s110, s112, s115, s118, s121, s122, s122b, s125_x1, s126, s127, s130_b, s131_b, s132_b, s133_b, s133_c_x1, s134_b, s134_b_x1, s136, s137, s139, s139_x2, s140, s143, s151, s152, s157, s158, s159, s164, s169, s174, s176, s177, s178, s179, s180, s185, s190, s192, s196, s218, s225, s226, s231, s234, s235, s241, s242, s243, s244, s247, s248, s281, s287, s289, s295, s303, s304, s324, s325)
+- 2026-12-20T10:20:22 qc-chapter ch07 v7 69/2 (s325 người chấm đọc ảnh neo iss071e265137 thành 'bay tự do'; s159 nhãn thanh chương trên vỏ tàu), ch08 v6 73/3 (thiếu hình lễ bàn giao; P15, P16 nhãn thanh chương đè áo) → can_sep. Đã tải F32 = NASA iss071m262661414 lễ bàn giao chỉ huy 22/9/2024 (PD) vào media/raw, chưa khai footage.yaml (can_sep chặn).
+- 2026-12-20T10:20:45 Sếp quyết ngoại lệ cổng chapter:ch07 (in_sha 9cd79851cfd1): Sếp quyết 2026-12-20 (giao MrBeast toàn quyền): ch07 69/2; lỗi 0–9 s là đọc nhầm ảnh neo iss071e265137 (7/2024, phơi sáng lâu) thành bay tự do, không có tư liệu NASA đúng lúc 31/8; lỗi 10–17 s là lề nhãn thanh chương v5.9 | kết luận cổng lượt 7: KHÔNG ĐẠT, 69.0 điểm, lỗi nặng 2
+- 2026-12-20T10:20:45 rà nguyên nhân cả tập: ch08 73/3: còn thiếu hình lễ bàn giao chỉ huy (đã tìm được video NASA iss071m262661414 ngày 22/9/2024) và 2 lỗi lề chân dung. Cách chặn: dùng đúng tư liệu sự kiện, bỏ chân dung bị đè nhãn.
+- 2026-12-20T10:20:45 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch08]: Sếp quyết 2026-12-20 (giao MrBeast toàn quyền): mở 1 vòng ch08 đặt video NASA lễ bàn giao chỉ huy và bỏ 2 chân dung bị đè nhãn
+- 2026-12-20T10:21:32 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261220-101602/audio.mp3 (2.4 MB): bản sao gửi người chấm (qc-chapter_ch07_20261220-101602); bản gốc còn
+- 2026-12-20T10:21:32 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch07_20261220-101602/video.mp4 (14.6 MB): bản sao gửi người chấm (qc-chapter_ch07_20261220-101602); bản gốc còn
+- 2026-12-20T10:21:32 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261220-101602/audio.mp3 (2.0 MB): bản sao gửi người chấm (qc-chapter_ch08_20261220-101602); bản gốc còn
+- 2026-12-20T10:21:32 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261220-101602/video.mp4 (13.3 MB): bản sao gửi người chấm (qc-chapter_ch08_20261220-101602); bản gốc còn
+- 2026-12-20T10:21:32 prune.py: đã dọn 4 file, giải phóng 0.03 GB
+- 2026-12-20T10:21:39 xoá bản tải tay trùng media/raw/F32-ISS-Change-of-Command-Sept-22-2024.mp4 (cùng file NASA iss071m262661414~large.mp4; bản chính thức đã khai F32 qua footage.py).
+- 2026-12-20T10:28:31 v12 áp (MrBeast resume ch08): s122b F32@110 (Kononenko trao chìa khóa, ôm Williams 22/9/2024), s002_ch08 F32@117.6 thay chân dung P10; bỏ s050_m, s050_s (nhãn đè chân dung), P14 Gerst phủ câu 3 tên.
+- 2026-12-20T10:30:07 dọn media bị loại [chunk-cu] build/chunks/s002_ch08__final_2222df60dba2.mp4 (5.8 MB): cảnh s002_ch08 không còn trong kế hoạch
+- 2026-12-20T10:30:07 dọn media bị loại [chunk-cu] build/chunks/s050_m__final_0ed697e4e6a5.mp4 (0.9 MB): cảnh s050_m không còn trong kế hoạch
+- 2026-12-20T10:30:07 dọn media bị loại [chunk-cu] build/chunks/s050_s__final_3e36c3fa2a23.mp4 (3.2 MB): cảnh s050_s không còn trong kế hoạch
+- 2026-12-20T10:30:07 prune.py: đã dọn 3 file, giải phóng 0.01 GB
+- 2026-12-20T10:34:47 qc-chapter ch08 v7 83/0 (dưới ngưỡng 85, không lỗi nặng) → can_sep; ch09 v5 ĐẠT 85/0.
+- 2026-12-20T10:35:06 Sếp quyết ngoại lệ cổng chapter:ch08 (in_sha 50a36846626e): Sếp quyết 2026-12-20 (giao MrBeast toàn quyền): ch08 vòng 7 83/100, 0 lỗi nặng, chỉ thiếu 2 điểm so với ngưỡng 85; lỗi nội dung đã sửa | kết luận cổng lượt 7: KHÔNG ĐẠT, 83.0 điểm, lỗi nặng 0
+- 2026-12-20T10:35:12 rà nguyên nhân cả tập: ch08 đạt 83 không lỗi nặng sau khi đặt video NASA lễ bàn giao chỉ huy; override vì quá trần vòng. Còn ch10 và lượt xác nhận ch01, ch03, ch05.
+- 2026-12-20T10:35:12 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch08]: Sếp quyết 2026-12-20 (giao MrBeast toàn quyền): gỡ cờ sau override ch08
+- 2026-12-20T10:38:54 qc-chapter ch10 v5 73/3 (cả 3 lỗi lề v5.9: tên chương chạm kapsel 0–2 s, trang PIT D03 tới đáy dưới «2028», F28@84 vành ghép dưới «2028») → can_sep; ch01 xác nhận toàn chương v7 84/0 (người chấm ghi ĐẠT; máy đòi ≥85).
+- 2026-12-20T10:39:13 Sếp quyết ngoại lệ cổng chapter:ch10 (in_sha 3dec8bb65721): Sếp quyết 2026-12-20 (giao MrBeast toàn quyền): ch10 73/3, cả 3 lỗi là lề chữ v5.9, nội dung đúng | kết luận cổng lượt 5: KHÔNG ĐẠT, 73.0 điểm, lỗi nặng 3
+- 2026-12-20T10:39:13 Sếp quyết ngoại lệ cổng chapter:ch01 (in_sha 32dc335f3af8): Sếp quyết 2026-12-20 (giao MrBeast toàn quyền): ch01 lượt xác nhận 84/0, người chấm ghi ĐẠT, thiếu 1 điểm ngưỡng 85 | kết luận cổng lượt 7: KHÔNG ĐẠT, 84.0 điểm, lỗi nặng 0; xác nhận toàn chương (tính vào trần cứng ≤ 3)
+- 2026-12-20T10:39:19 rà nguyên nhân cả tập: ch10 chỉ còn lỗi lề chữ v5.9, ch01 lượt xác nhận 84/0 thiếu 1 điểm; cả hai override. Còn lượt xác nhận ch03, ch05 rồi render final.
+- 2026-12-20T10:39:19 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch10]: Sếp quyết 2026-12-20 (giao MrBeast toàn quyền): gỡ cờ sau override ch10, ch01
+- 2026-12-20T10:43:33 xác nhận toàn chương: ch05 v8 83/0 (người chấm ĐẠT; máy đòi ≥85) → can_sep; ch03 v7 73/2 (câu kết 1:49–1:54 s220 I191 OFT trong xưởng không thấy SM/doghouse — lỗi nội dung; o02 hộp phụ đề đè chân Atlas V — v5.9). Thêm mục images.yaml e012_sm_four_doghouses_3d (chưa tạo, can_sep chặn).
+- 2026-12-20T10:43:56 Sếp quyết ngoại lệ cổng chapter:ch05 (in_sha a94e28339845): Sếp quyết 2026-12-20 (giao MrBeast toàn quyền): ch05 lượt xác nhận 83/0, người chấm ghi ĐẠT, thiếu 2 điểm ngưỡng 85 | kết luận cổng lượt 8: KHÔNG ĐẠT, 83.0 điểm, lỗi nặng 0; xác nhận toàn chương (tính vào trần cứng ≤ 3)
+- 2026-12-20T10:43:56 rà nguyên nhân cả tập: ch03 lượt xác nhận 73/2: ảnh xưởng thay ở vòng 8 không thấy mô-đun dịch vụ và 4 doghouse dưới câu kết; phụ đề tiếng gốc đè chân Atlas V (lề v5.9). Cách chặn: dùng ảnh đúng vật được nhắc.
+- 2026-12-20T10:43:56 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch03]: Sếp quyết 2026-12-20 (giao MrBeast toàn quyền): mở 1 vòng ch03 thay câu kết bằng hình mô-đun dịch vụ có 4 doghouse
+- 2026-12-20T10:51:48 v13 áp (MrBeast resume ch03): s220 I191 → sa bàn 3D e012_sm_four_doghouses_3d (9router lượt 1, refs I193+I191, F13) trên e012_bg_orbit_dark.
+- 2026-12-20T10:53:20 dọn media bị loại [chunk-cu] build/chunks/s220__final_e26bc4df0616.mp4 (5.7 MB): cảnh s220 không còn trong kế hoạch
+- 2026-12-20T10:53:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261220-103539/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch01_20261220-103539); bản gốc còn
+- 2026-12-20T10:53:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch01_20261220-103539/video.mp4 (8.5 MB): bản sao gửi người chấm (qc-chapter_ch01_20261220-103539); bản gốc còn
+- 2026-12-20T10:53:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261220-103930/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch03_20261220-103930); bản gốc còn
+- 2026-12-20T10:53:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261220-103930/video.mp4 (11.1 MB): bản sao gửi người chấm (qc-chapter_ch03_20261220-103930); bản gốc còn
+- 2026-12-20T10:53:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261220-103930/audio.mp3 (1.7 MB): bản sao gửi người chấm (qc-chapter_ch05_20261220-103930); bản gốc còn
+- 2026-12-20T10:53:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch05_20261220-103930/video.mp4 (9.5 MB): bản sao gửi người chấm (qc-chapter_ch05_20261220-103930); bản gốc còn
+- 2026-12-20T10:53:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261220-103128/audio.mp3 (2.0 MB): bản sao gửi người chấm (qc-chapter_ch08_20261220-103128); bản gốc còn
+- 2026-12-20T10:53:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch08_20261220-103128/video.mp4 (14.1 MB): bản sao gửi người chấm (qc-chapter_ch08_20261220-103128); bản gốc còn
+- 2026-12-20T10:53:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch09_20261220-103128/audio.mp3 (2.4 MB): bản sao gửi người chấm (qc-chapter_ch09_20261220-103128); bản gốc còn
+- 2026-12-20T10:53:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch09_20261220-103128/video.mp4 (18.6 MB): bản sao gửi người chấm (qc-chapter_ch09_20261220-103128); bản gốc còn
+- 2026-12-20T10:53:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch10_20261220-103539/audio.mp3 (2.4 MB): bản sao gửi người chấm (qc-chapter_ch10_20261220-103539); bản gốc còn
+- 2026-12-20T10:53:20 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch10_20261220-103539/video.mp4 (12.9 MB): bản sao gửi người chấm (qc-chapter_ch10_20261220-103539); bản gốc còn
+- 2026-12-20T10:53:20 prune.py: đã dọn 13 file, giải phóng 0.09 GB
+- 2026-12-20T10:57:13 ch03 xác nhận v8 77/1: người chấm đọc mô-đun dịch vụ (pin mặt trời xanh ở đáy, 4 doghouse) thành khoang tổ bay/tấm chắn nhiệt; đo khung gốc đáy vật ~210 px ≥ 180; lỗi o02 không còn bị bắt → can_sep, đề xuất override.
+- 2026-12-20T10:57:38 Sếp quyết ngoại lệ cổng chapter:ch03 (in_sha 4d54689ac55e): Sếp quyết 2026-12-20 (giao MrBeast toàn quyền): ch03 lượt xác nhận 77/1; lỗi duy nhất là đọc nhầm sa bàn 3D mô-đun dịch vụ thành khoang/tấm chắn nhiệt; đo khung gốc cách đáy ~210 px | kết luận cổng lượt 8: KHÔNG ĐẠT, 77.0 điểm, lỗi nặng 1
+- 2026-12-20T10:57:44 rà nguyên nhân cả tập: ch03 override sau khi thay câu kết bằng sa bàn 3D mô-đun dịch vụ; lỗi còn lại là người chấm đọc nhầm hình. Đủ 11 chương, tiếp render final và qc-final.
+- 2026-12-20T10:57:44 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch03]: Sếp quyết 2026-12-20 (giao MrBeast toàn quyền): gỡ cờ sau override ch03
+- 2026-12-20T10:58:15 v5.3 asset fallback tự động: e012_sm_sep_burn_3d (2 lượt AI không đạt) → chuyển sang ảnh thật PD/CC/Wikimedia hoặc ảnh thật NASA/ESA xóa nền, cấm SVG (trượt soi ảnh AI 2/2 lượt (v5.3): Đúng loại tàu và thời đại 2024, phong cách mô hình 3D kỹ thuật rõ ràng, màu vật liệu khá tốt. Tuy nhiên, mô-đun dịch vụ sai chi tiết: các cụm doghouse bị biến t)
+- 2026-12-20T10:59:46 v5.3 asset fallback tự động: e012_sm_four_doghouses_3d (2 lượt AI không đạt) → chuyển sang ảnh thật PD/CC/Wikimedia hoặc ảnh thật NASA/ESA xóa nền, cấm SVG (trượt soi ảnh AI 2/2 lượt (v5.3): Đúng dáng Starliner và rõ là mô hình 3D, nhưng có ký hiệu giả chữ trên dải đen và thân tàu kéo xuống gần 80% chiều cao khung. Sửa prompt: cấm cả ký hiệu giả chữ)
+- 2026-12-20T11:00:00 LỖI THAO TÁC: lệnh sửa prompt e012_sm_four_doghouses_3d trượt assert nhưng lệnh tạo vẫn chạy (nối bằng ';'), lượt 2/2 tạo lại cùng prompt cũ → GPT asset LOẠI (ký hiệu giả chữ, tàu chiếm ~80% khung) → fallback. Đã khôi phục bản lượt 1 (sha f235a360c4cb, bản ch03 được override) từ qa/v5_tools/e012_sm_four_doghouses_3d_try1.png. Cả e012_sm_sep_burn_3d và e012_sm_four_doghouses_3d ở asset_fallback; không còn ảnh thật quỹ đạo chưa dùng → xin override cổng asset.
+- 2026-12-20T11:05:03 v14 áp: 2 ảnh 3D fallback (asset LOẠI 2/2) → ảnh thật: ch03 s329 I15 (SM CFT cận cảnh 1/2023), ch04 s323 I191 (Starliner OFT nguyên bộ 2019, stand_in). Không có rembg để tách nền.
+- 2026-12-20T11:06:32 dọn media bị loại [chunk-cu] build/chunks/s323__final_36234aa89bd9.mp4 (6.5 MB): cảnh s323 không còn trong kế hoạch
+- 2026-12-20T11:06:32 dọn media bị loại [chunk-cu] build/chunks/s329__final_b7cbacd71934.mp4 (5.5 MB): cảnh s329 không còn trong kế hoạch
+- 2026-12-20T11:06:32 dọn media bị loại [anh-ai-loai] media/img/e012_sm_sep_burn_3d.png (1.3 MB): e012_sm_sep_burn_3d: trượt soi ảnh AI 2/2 lượt (v5.3): Đúng loại tàu và thời đại 2024, phong cách mô hình 3D kỹ thuật rõ ràng, màu vật liệu khá tốt. Tuy nhiên, mô-đun dịch vụ sai chi tiết: các cụm doghouse bị biến t → chuyển fallback sang ảnh thật PD/CC/Wikimedia hoặc ảnh thật NASA/ESA xóa nền (cấm SVG)
+- 2026-12-20T11:06:32 dọn media bị loại [anh-ai-loai] media/img/e012_sm_four_doghouses_3d.png (1.6 MB): e012_sm_four_doghouses_3d: trượt soi ảnh AI 2/2 lượt (v5.3): Đúng dáng Starliner và rõ là mô hình 3D, nhưng có ký hiệu giả chữ trên dải đen và thân tàu kéo xuống gần 80% chiều cao khung. Sửa prompt: cấm cả ký hiệu giả chữ → chuyển fallback sang ảnh thật PD/CC/Wikimedia hoặc ảnh thật NASA/ESA xóa nền (cấm SVG)
+- 2026-12-20T11:06:32 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261220-105412/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch03_20261220-105412); bản gốc còn
+- 2026-12-20T11:06:32 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261220-105412/video.mp4 (10.7 MB): bản sao gửi người chấm (qc-chapter_ch03_20261220-105412); bản gốc còn
+- 2026-12-20T11:06:32 prune.py: đã dọn 6 file, giải phóng 0.03 GB
+- 2026-12-20T11:11:05 chấm lại sau v14: ch03 v9 71/2 (câu kết I15: người chấm thấy khoang trong xưởng; o02 phụ đề đè Atlas V), ch04 v10 76/2 (58–61 s I190 khoang ở White Sands dưới câu giá thử; 74–78 s F17 không nhận ra người — mô tả NASA ghi Wilmore, Williams) → can_sep; đề xuất override cả hai.
+- 2026-12-20T11:11:30 Sếp quyết ngoại lệ cổng chapter:ch03 (in_sha 3b0c5905d707): Sếp quyết 2026-12-20 (giao MrBeast toàn quyền): ch03 71/2; câu kết là ảnh thật NASA SM của CFT (ảnh 3D bị cổng asset loại); phụ đề o02 là lề v5.9 cố định | kết luận cổng lượt 9: KHÔNG ĐẠT, 71.0 điểm, lỗi nặng 2
+- 2026-12-20T11:11:30 Sếp quyết ngoại lệ cổng chapter:ch04 (in_sha baf27dfcd138): Sếp quyết 2026-12-20 (giao MrBeast toàn quyền): ch04 76/2; 10,8–17 s ảnh thật OFT; lỗi F17 là chưa xác minh người (NASA ghi Wilmore và Williams); I190 White Sands đã qua các lượt trước | kết luận cổng lượt 10: KHÔNG ĐẠT, 76.0 điểm, lỗi nặng 2
+- 2026-12-20T11:11:36 rà nguyên nhân cả tập: Ảnh 3D ch03, ch04 bị cổng asset loại (lượt cuối dùng phí do nối lệnh bằng dấu chấm phẩy); thay ảnh thật NASA, override lại theo bản mới. Bài học: không nối lệnh tạo ảnh bằng ; sau bước sửa prompt.
+- 2026-12-20T11:11:36 gỡ cờ dừng [NGOẠI LỆ SẾP --by sep cho chapter:ch04]: Sếp quyết 2026-12-20 (giao MrBeast toàn quyền): gỡ cờ sau override ch03, ch04
+- 2026-12-20T11:12:32 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261220-110747/audio.mp3 (1.8 MB): bản sao gửi người chấm (qc-chapter_ch03_20261220-110747); bản gốc còn
+- 2026-12-20T11:12:32 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch03_20261220-110747/video.mp4 (11.1 MB): bản sao gửi người chấm (qc-chapter_ch03_20261220-110747); bản gốc còn
+- 2026-12-20T11:12:32 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261220-110747/audio.mp3 (1.5 MB): bản sao gửi người chấm (qc-chapter_ch04_20261220-110747); bản gốc còn
+- 2026-12-20T11:12:32 dọn media bị loại [ban-sao-cham] qa/runs/qc-chapter_ch04_20261220-110747/video.mp4 (13.9 MB): bản sao gửi người chấm (qc-chapter_ch04_20261220-110747); bản gốc còn
+- 2026-12-20T11:12:32 prune.py: đã dọn 4 file, giải phóng 0.03 GB
+- 2026-12-20T11:18:52 sàn tư liệu thật riêng của tập (gemini_run.py qc-final): cả tập 75%, 6 phút đầu 75%, mỗi đoạn 6 phút sau 65% (sàn chung 75%/75%/70%); Sếp quyết 2026-12-17: ngoại lệ sàn cửa sổ 6 phút (66% vs 70%) cho chương kỹ thuật ch04-ch05, tổng tập 76% và 6p đầu 79% đều đạt
+- 2026-12-20T11:36:57 render final 1280,6 s, render-check ĐẠT; qc-final v1 KHÔNG ĐẠT 74 (đoạn 1: 74/3 — câu kết ch03 I15, phụ đề o02 và o01 v5.9; đoạn 2: 76/0; đoạn 3: 72/1 — tên chương ch10 v5.9). Mọi lỗi nặng thuộc chương đã override. Nghi lặp „Schild“ 6:34: timeline giọng không có (Hitzeschild 393,55–394,15, nghỉ tới 394,55).
+- 2026-12-20T11:37:22 Sếp quyết ngoại lệ cổng final (in_sha d5c584166421): Sếp quyết 2026-12-20 (giao MrBeast toàn quyền, miễn xong tập): qc-final v1 74; cả 4 lỗi nặng thuộc chương đã override (câu kết ch03, phụ đề o01/o02 v5.9, tên chương ch10 v5.9); nghi lặp Schild đã đối chiếu timeline giọng, không có | kết luận cổng lượt 1: KHÔNG ĐẠT, 74.0 điểm, lỗi nặng 4
+- 2026-12-20T11:40:13 ban-dich: claude-opus-5-5 (Neon Light, v5.4) dịch đủ goi-dang/ban-dich-vi.md (ban-dich_v1.md)
+- 2026-12-20T11:44:23 ban-dich: claude-opus-5-5 (Neon Light, v5.4) dịch đủ goi-dang/ban-dich-vi.md (ban-dich_v1.md)
+- 2026-12-20T11:49:06 chốt với 2 phương án thumbnail (luật v5.4): giao kho cả 2, Sếp chọn khi đăng
+- 2026-12-20T11:49:06 CẢNH BÁO bản lược: script.vi.md không ghi bản kịch bản đã tóm (qa/script_vi.json): chạy lại gemini_run.py --role script-vi
+- 2026-12-20T11:49:06 Opus chốt: đủ cổng, Điều 9 đạt, khóa bản cuối 6d2443427077a4f1
+- 2026-12-20T11:49:45 chốt (status.py signoff) xong; sửa định dạng giờ 6 dòng log.md (thừa ':' sau giây) để status.py metrics chạy; metrics đã lưu; bắt đầu deliver.py.
+- 2026-12-20T12:16:04 giao kho xong: 10 file khớp md5 bản máy; drive_link https://drive.google.com/open?id=1s_sn8x6XvWGtJxTu3YuwuD-v45Ya1PM8

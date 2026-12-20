@@ -162,7 +162,6 @@ terms:
   Mission Beyond: {say: 'Mission, Beyond', src: E007 thử tên lượt 2 (qc-lexicon)}
   David Korth: {say: Dehwid Kort, src: E007 thử tên lượt 3 (qc-lexicon)}
   ISS-Programms: {say: Ih-Äss-Äss-Programms, src: E007 thử tên lượt 3 (qc-lexicon)}
-  ISS: {say: Ih-Äss-Äss, src: E007 thử tên lượt 4 (qc-lexicon)}
   '3011': {say: dreißig elf, src: E007 thử tên lượt 4 (qc-lexicon)}
   innere Luke: {say: innere Luhke, src: E007 thử tên lượt 4 (qc-lexicon)}
   ESA-Mission: {say: E-Es-A-Mission, src: E007 thử tên lượt 4 (qc-lexicon)}
@@ -272,3 +271,53 @@ terms:
   IWF: {say: null, src: E010 thử tên lượt 1 (qc-lexicon) chữ gốc}
   Mio: {say: null, src: E010 thử tên lượt 2 (qc-lexicon)}
   Mariner 10: {say: Märriner zehn, src: E010 thử tên lượt 2 (qc-lexicon)}
+  Boeing: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Starliner: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  ISS: {say: I-S-S, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Butch Wilmore: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Suni Williams: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Calypso: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Jacques-Yves Cousteau: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  US Navy: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  US: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Atlas V: {say: Atlas fünf, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Gordon Cooper: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Helium: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  18-mal: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Doghouses: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  White Sands: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  New Mexico: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Teflon: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Harmony: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Bill Nelson: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Columbia: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Crew Dragon: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Endeavour: {say: Endèwwer, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Stephanie Wilson: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Freedom: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Nick Hague: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Alexander Gorbunow: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Oleg Kononenko: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Peggy Whitson: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Marco Sieber: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Crew-10: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Tallahassee: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Golf von Mexiko: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Frank Rubio: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Johnson Space Center: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  in Houston: {say: in Hjuuston, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Type-A Mishap: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Starliner-1: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Airbus: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Bremen: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  ArianeGroup: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Lampoldshausen: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  Artemis I: {say: Artemis eins, src: E012 thử tên lượt 1 (qc-lexicon)}
+  OFT-1: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  OFT-2: {say: null, src: E012 thử tên lượt 1 (qc-lexicon)}
+  CNN: {say: null, src: E012 thử tên lượt 1 (qc-lexicon) chữ gốc}
+  Crew-8: {say: Crew acht, src: E012 thử tên lượt 2 (qc-lexicon)}
+  Crew-9: {say: Crew neun, src: E012 thử tên lượt 2 (qc-lexicon)}
+  GPS-Signal: {say: Ge-Pe-Es-Signal, src: E012 thử tên lượt 2 (qc-lexicon)}
+  Zena Cardman: {say: Sina Kardmän, src: E012 thử tên lượt 2 (qc-lexicon)}
+  Steve Stich: {say: Steve Stitch, src: E012 thử tên lượt 3 (qc-lexicon)}

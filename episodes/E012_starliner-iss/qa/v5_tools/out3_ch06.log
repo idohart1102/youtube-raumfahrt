@@ -1,0 +1,21 @@
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/docs/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/docs/**) instead (Edit rules cover all file-editing tools).
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/.agents/skills/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/.agents/skills/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in can end at any time from now until 2026-12-20. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+Sếp ơi, em đã sửa xong lỗi nặng duy nhất của ch06, tiền kiểm ĐẠT với 0 lỗi và ch02 không đổi, rồi đã áp vào `edl.json`. Bản này chưa render: cần dựng lại timeline, render nháp ch06 và chấm qc-chapter v5 mới biết chắc lỗi đã hết trên hình.
+
+**Đã sửa:**
+- **s224 (0:40, lỗi nặng thanh chương đè vỏ Starliner):** em thay ảnh cận cảnh I144 bằng I46. Đây là ảnh NASA năm 2024 chụp khoang Starliner đang được cẩu lên để lắp, đã khai giấy phép trong `footage.yaml` và chưa dùng ở cảnh nào. Khoang nằm ở nửa trên khung, phía dưới là lan can và sàn. Em đặt điểm neo zoom ở đáy ảnh để mép dưới khoang đứng yên, cách đáy hơn 180 px, nên thanh chương rơi lên lan can chứ không đè tàu.
+- **s279 (0:50):** tiền kiểm báo một lỗi có sẵn từ trước: đoạn phim F01 vắt qua điểm cắt của phim gốc. Em dời điểm vào từ 197,6 s sang 201,5 s để đoạn nằm trọn một shot. Hình vẫn cùng loại (mặt trước Starliner trên nền đen) và không chồng đoạn nào cảnh khác đã dùng.
+
+**Lỗi nhẹ chưa sửa:**
+- **Bộ đồ xanh Boeing (1:20):** trong kho không có ảnh nào chưa dùng có bộ đồ này. Ảnh duy nhất có là I32 thì đã dùng ở cảnh khác. Vì cảnh này chưa đổi nên lỗi hai cảnh cùng cửa nối cũng còn.
+- **Trùng hình F17 (0:12 và 1:34):** cả đoạn hai người trong F17 là một góc máy, dời điểm vào vẫn trùng. Các ảnh nhóm trên trạm đều đã dùng hết.
+- **Dragon Endeavour (1:04–1:20):** chưa có ảnh nào xác minh được là Endeavour, cũng không có ảnh bên trong khoang có giấy phép. Hai cảnh vẫn khai là hình đứng thay.
+
+Hai lỗi đầu cần tải thêm ảnh ở bước tư liệu. Lỗi Dragon cần ảnh có giấy phép đúng tàu Endeavour hoặc ảnh trong khoang Dragon, hoặc một hình 3D khoang Dragon do người chạy máy tạo.
+
+**Ngoài phạm vi phiên này:**
+- Phụ đề o04 chạy 3 dòng nằm trong `oton.yaml`, phiên này không được sửa. Người chạy máy ngắt lại thành 2 dòng: „sondern eine technische Meinungsverschiedenheit / über das Risiko für die Triebwerke."
+- Từ „Commercial-Crew-Programm" (1:43) và tiếng gốc o03 cần người nghe lại.
+
+Báo cáo chi tiết ở `episodes/E012_starliner-iss/qa/fix_v5_ch06.md`.

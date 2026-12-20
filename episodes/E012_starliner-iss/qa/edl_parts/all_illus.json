@@ -1,0 +1,634 @@
+[
+  {
+    "scene": "s011_ch01",
+    "method": "c",
+    "kind": "sabaan",
+    "duration_s": 11.7,
+    "layers": [
+      {
+        "file": "img/ch01_1_starliner_cft.png",
+        "role": "subject",
+        "source": "9router cx/gpt-image-2.6-sunburst",
+        "refs": [
+          "I01",
+          "F01@75.0 khung B2",
+          "F28@55.0",
+          "ảnh NASA Starliner CFT tiếp cận ISS 06/06/2024"
+        ],
+        "materials": "khoang tổ bay mặt ngoài trắng-bạc mờ satin, sọc xanh Boeing; tấm chắn nhiệt đáy màu than; mô-đun dịch vụ trắng xám, đáy là pin mặt trời đen-xanh cobalt có lưới cell; 4 hộp động cơ (doghouse) quanh mô-đun dịch vụ, vỏ kim loại tối",
+        "prompt": "3D Technical Studio Model, Boeing CST-100 Starliner (Crew Flight Test 2024) mit Servicemodul, 3/4-Ansicht von hinten-seitlich, vier Triebwerksgehäuse (doghouses) sichtbar, matte-satin Materialien in echten Farben, weiches 2-Licht-Studio, eisblaues Randlicht #8fd3ff, transparenter Hintergrund, eindeutig Modell, kein Fotolook, kein Filmkorn, kein Lens Flare, keine Schrift",
+        "note": "Tách riêng thêm 1 lớp PNG phát sáng cho 5 đầu RCS phía sau (để làm hiệu ứng 'rcs_pulse'); tuyệt đối không vẽ vòng tròn bằng SVG."
+      },
+      {
+        "file": "img/ch01_1_iss_pma_ida.png",
+        "role": "subject",
+        "source": "ưu tiên kho asset_library (cổng ghép ISS / IDA); không có thì 9router",
+        "refs": [
+          "F28@50.0 (vòng ghép, đèn đỏ/xanh)",
+          "ảnh NASA IDA-2/PMA-2 Harmony forward"
+        ],
+        "materials": "bọc MLI trắng mờ, vòng ghép kim loại xám nhạt, đèn mục tiêu đỏ và xanh",
+        "prompt": "3D Technical Studio Model, ISS Harmony-Modul vorne mit PMA-2 und International Docking Adapter, matte-satin, echte Materialfarben, Studio-Licht, Randlicht #8fd3ff, transparenter Hintergrund, keine Schrift"
+      },
+      {
+        "file": "img/ch01_1_bg_orbit.png",
+        "role": "bg",
+        "source": "9router",
+        "prompt": "dunkler Studiohintergrund #05080f mit angedeuteter Erdkrümmung unten als weicher blauer Verlauf, sehr dezent, keine Sterne-Kitsch, keine Schrift"
+      }
+    ],
+    "composition": "Starliner bên trái, cổng ghép ISS bên phải; khoảng trống giữa hai vật là điểm chờ. Chủ thể cách đáy ≥ 180 px, 40 px đáy không chữ. Nhãn chỉ bằng callout kỹ thuật HTML/CSS (đường gập 45°), không đặt chữ tay, không dùng vòng nét đứt.",
+    "facts_check": "28 RCS ở mô-đun dịch vụ, 5 bị tắt, 4 bật lại, 1 tắt tới hết chuyến; điểm chờ khoảng 200 m; 4 hộp động cơ: đối chiếu facts.md trước khi gửi soi (H.4 mục 11).",
+    "library": "Sau khi đạt soi 'đúng chi tiết' thì lưu Starliner và cổng ghép ISS vào asset_library (check_cutout.py lib-add --named --refs) để các chương sau dùng lại.",
+    "_part": "ch00_ch01"
+  },
+  {
+    "img": "img/e012_ch02_contracts_starliner_dragon.png",
+    "scene": "s001_ch02",
+    "kind": "sabaan",
+    "method": "c",
+    "prompt": "3D Technical Studio Model, matte-satin: Boeing CST-100 Starliner (white capsule, black/blue band, service module gray with dark nozzles) left, SpaceX Crew Dragon (white capsule, black trunk with solar cells) right, side-by-side on #05080f, soft 2-source studio light, ice-blue rim #8fd3ff; no photo look, no film grain",
+    "refs": [
+      "NASA Starliner CFT press kit render",
+      "NASA Crew Dragon press kit render"
+    ],
+    "materials": "Starliner vỏ trắng sứ, dải xanh lam Boeing; Dragon trắng, trunk đen có pin mặt trời",
+    "reuse_lib": true,
+    "note": "chủ thể cách đáy ≥ 180 px; callout chỉ tên tàu",
+    "_part": "ch02_ch03"
+  },
+  {
+    "img": "img/e012_ch02_fixed_price_blocks.png",
+    "scene": "s002_ch02",
+    "kind": "sabaan_abstract",
+    "method": "c",
+    "prompt": "white clay abstract: one fixed-height block labelled zone (contract price) and a taller rising column whose overflow part is tinted darker (cost borne by company), studio light, #05080f, rim #8fd3ff",
+    "note": "không chữ số trên khối; trừu tượng, không màu thật",
+    "_part": "ch02_ch03"
+  },
+  {
+    "img": "img/e012_ch02_oft1_orbit_miss.png",
+    "scene": "s004_ch02",
+    "kind": "sabaan",
+    "method": "c",
+    "prompt": "3D Technical Studio Model Starliner OFT-1 in low orbit above Earth limb, small engine plume at wrong moment, ISS tiny far ahead on a higher orbit, clear sense of distance, rim #8fd3ff",
+    "refs": [
+      "NASA OFT-1 graphics",
+      "facts F02"
+    ],
+    "materials": "như s001 Starliner",
+    "note": "ISS dùng lớp riêng e012_iss_far_small.png; khớp F02: MET lệch 11 h, đốt sai, không tới trạm",
+    "_part": "ch02_ch03"
+  },
+  {
+    "img": "img/e012_ch02_valve_corrosion_cutaway.png",
+    "scene": "s009_ch02",
+    "kind": "sabaan",
+    "method": "c",
+    "prompt": "3D technical cutaway of a spacecraft propellant isolation valve (stainless steel body, cut open), moisture droplets and greenish corrosion on the valve seat/stem, a row of identical valves behind (13), matte-satin, #05080f, rim #8fd3ff",
+    "refs": [
+      "NASA OFT-2 valve issue 2021 blog"
+    ],
+    "materials": "thép không gỉ, vệt ăn mòn xanh lục",
+    "note": "không chữ hóa học trên hình",
+    "_part": "ch02_ch03"
+  },
+  {
+    "img": "img/e012_ch02_tape_cable_bundle.png",
+    "scene": "s012_ch02",
+    "kind": "sabaan",
+    "method": "c",
+    "prompt": "3D Technical Studio Model of a spacecraft wire harness bundle wrapped in glossy gray adhesive tape, a small orange glow at one wrap (flammability), matte-satin, #05080f, rim #8fd3ff",
+    "refs": [
+      "NASA CCP blog 01/06/2023"
+    ],
+    "materials": "bó dây nhiều màu, băng dính xám",
+    "_part": "ch02_ch03"
+  },
+  {
+    "img": "img/e012_ch02_crew_dragon_orbit.png",
+    "scene": "s014_ch02",
+    "kind": "sabaan",
+    "method": "c",
+    "prompt": "3D Technical Studio Model SpaceX Crew Dragon with trunk in orbit, Earth limb below, matte-satin, rim #8fd3ff",
+    "refs": [
+      "NASA Crew Dragon press kit"
+    ],
+    "materials": "Dragon trắng, trunk đen + pin mặt trời",
+    "reuse_lib": true,
+    "note": "có thể cắt từ asset s001",
+    "_part": "ch02_ch03"
+  },
+  {
+    "img": "img/e012_ch02_starliner_cost_column.png",
+    "scene": "s016_ch02",
+    "kind": "sabaan",
+    "method": "c",
+    "prompt": "3D Technical Studio Model Starliner (reuse) beside a white-clay abstract column rising step by step, #05080f, rim #8fd3ff",
+    "materials": "Starliner như s001; cột đất sét trắng",
+    "note": "không con số trên cột",
+    "_part": "ch02_ch03"
+  },
+  {
+    "img": "img/e012_ch03_sm_doghouse_flange.png",
+    "scene": "s012_ch03",
+    "kind": "sabaan",
+    "method": "c",
+    "prompt": "3D Technical Studio Model close-up of Boeing Starliner service module: one 'doghouse' thruster housing with RCS nozzles, a helium line with a flange leading to a thruster highlighted, gold MLI matte, gray module, dark metal nozzles, #05080f, rim #8fd3ff",
+    "refs": [
+      "NASA CFT service module diagram",
+      "facts F13"
+    ],
+    "materials": "MLI vàng mờ, vỏ xám, vòi kim loại tối",
+    "reuse_lib": true,
+    "note": "callout Flansch/Helium theo v5.9 (HTML), chủ thể ≥ 180 px từ đáy; asset gốc dùng lại cho s019, s023",
+    "_part": "ch02_ch03"
+  },
+  {
+    "img": "img/e012_ch03_sm_three_leaks_valves_closed.png",
+    "scene": "s019_ch03",
+    "kind": "sabaan",
+    "method": "c",
+    "prompt": "same Starliner service module model (reuse), three small leak points marked by faint gas wisps, helium valve shown closed, night-side Earth background, rim #8fd3ff",
+    "materials": "như s012_ch03",
+    "note": "khung 4 góc cho 3 điểm rò; không vòng nét đứt",
+    "_part": "ch02_ch03"
+  },
+  {
+    "img": "img/e012_ch03_starliner_docked_harmony.png",
+    "scene": "s021_ch03",
+    "kind": "sabaan",
+    "method": "c",
+    "prompt": "3D Technical Studio Model Starliner docked at ISS Harmony forward port (PMA/IDA), several faint gas wisps on service module, a few thrusters dark, Earth limb, matte-satin, rim #8fd3ff",
+    "refs": [
+      "NASA CFT docking imagery 06/06/2024"
+    ],
+    "materials": "Starliner như s001; ISS module trắng/bạc, MLI",
+    "note": "lớp ISS riêng e012_iss_harmony_forward_section.png; lưu kho asset",
+    "_part": "ch02_ch03"
+  },
+  {
+    "img": "img/e012_ch03_sm_four_doghouses.png",
+    "scene": "s023_ch03",
+    "kind": "sabaan",
+    "method": "c",
+    "prompt": "Starliner service module model (reuse) full view showing all four doghouse thruster housings, slow orbit, #05080f, rim #8fd3ff",
+    "refs": [
+      "facts F13"
+    ],
+    "materials": "như s012_ch03",
+    "note": "khung 4 góc v5.9 cho từng doghouse, không chữ đặt tay",
+    "_part": "ch02_ch03"
+  },
+  {
+    "img": "img/e012_iss_far_small.png",
+    "scene": "s004_ch02",
+    "kind": "sabaan",
+    "method": "c",
+    "prompt": "3D Technical Studio Model ISS full, small scale, matte-satin, transparent PNG",
+    "refs": [
+      "NASA ISS 3D model"
+    ],
+    "reuse_lib": true,
+    "_part": "ch02_ch03"
+  },
+  {
+    "img": "img/e012_iss_harmony_forward_section.png",
+    "scene": "s021_ch03",
+    "kind": "sabaan",
+    "method": "c",
+    "prompt": "3D Technical Studio Model ISS forward section (Harmony node with docking adapter), transparent PNG",
+    "refs": [
+      "NASA ISS 3D model"
+    ],
+    "reuse_lib": true,
+    "_part": "ch02_ch03"
+  },
+  {
+    "img": "img/e012_bg_dark_studio_ch02.png",
+    "role": "bg",
+    "method": "9router",
+    "prompt": "dark technical studio background #05080f, subtle gradient, no objects",
+    "_part": "ch02_ch03"
+  },
+  {
+    "img": "img/e012_bg_dark_studio_ch03.png",
+    "role": "bg",
+    "method": "9router",
+    "prompt": "dark technical studio background #05080f, subtle gradient, no objects",
+    "_part": "ch02_ch03"
+  },
+  {
+    "img": "img/e012_bg_earth_limb_orbit.png",
+    "role": "bg",
+    "method": "9router",
+    "prompt": "Earth limb from low orbit, dark space, stylized technical, not photoreal",
+    "_part": "ch02_ch03"
+  },
+  {
+    "img": "img/e012_bg_earth_night_orbit.png",
+    "role": "bg",
+    "method": "9router",
+    "prompt": "night-side Earth from orbit with faint city lights, stylized technical, not photoreal",
+    "_part": "ch02_ch03"
+  },
+  {
+    "img": "img/e012_sm_rcs28_cm12_3d",
+    "scene": "s006_ch04",
+    "method": "c",
+    "kind": "sabaan",
+    "subject": "Starliner Calypso (khoang lái + mô-đun dịch vụ), 3D Technical Studio Model, góc 3/4 nhìn từ dưới, thấy rõ 4 doghouse nhô ra quanh mô-đun dịch vụ và các vòi RCS nhỏ trên khoang lái",
+    "materials": "vỏ khoang lái trắng-xám sứ có băng đen, mô-đun dịch vụ trắng, doghouse màu xám nhạt, vòi động cơ kim loại tối, pin mặt trời xanh cobalt có lưới cell ở đáy",
+    "refs": [
+      "I26",
+      "I07",
+      "F09@25.0"
+    ],
+    "style": "matte-satin, ánh sáng studio mềm 2 nguồn, viền sáng #8fd3ff, nền trong; không hạt phim, không lens flare",
+    "callouts": "dùng callouts v5.9 (HTML/CSS): '28 Steuertriebwerke' chỉ vào mô-đun dịch vụ, '12 an der Kapsel' chỉ vào khoang lái; neo ngoài khung chủ thể",
+    "bottom_margin_px": 180,
+    "library": "lưu vào asset_library (Starliner dùng nhiều tập)",
+    "_part": "ch04_ch05"
+  },
+  {
+    "img": "img/e012_whitesands_teststand_3d",
+    "scene": "s010_ch04",
+    "method": "c",
+    "kind": "sabaan",
+    "subject": "Bệ thử động cơ trong buồng chân không ở NASA White Sands, kẹp 1 động cơ RCS Aerojet của Starliner, ống dẫn và cảm biến; mô hình 3D kỹ thuật",
+    "materials": "khung bệ thép xám tối, động cơ RCS kim loại tối có vòi ánh đồng, ống dẫn inox, cáp cảm biến màu cam",
+    "refs": [
+      "F08@90.0"
+    ],
+    "style": "matte-satin, studio 2 nguồn, rim #8fd3ff, nền trong",
+    "anim": "chuỗi chớp sáng ngắn ở miệng vòi (lớp PNG phụ 'plume' bật/tắt) cho các xung đốt; không dùng SVG",
+    "callouts": "1 callout v5.9: 'baugleiches Flugtriebwerk'",
+    "bottom_margin_px": 180,
+    "_part": "ch04_ch05"
+  },
+  {
+    "img": "img/e012_iss_harmony_calypso_3d",
+    "scene": "s011_ch04",
+    "method": "c",
+    "kind": "sabaan",
+    "subject": "Đoạn ISS quanh mô-đun Harmony có Calypso đậu ở cổng phía trước, góc nhìn rộng; mô hình 3D kỹ thuật, không giả ảnh chụp",
+    "materials": "mô-đun ISS trắng-bạc có MLI trắng, Calypso trắng-xám có băng đen, pin mặt trời Calypso xanh cobalt",
+    "refs": [
+      "I07"
+    ],
+    "style": "matte-satin, studio 2 nguồn, rim #8fd3ff, nền #05080f trong",
+    "callouts": "không",
+    "bottom_margin_px": 180,
+    "library": "lưu vào asset_library",
+    "_part": "ch04_ch05"
+  },
+  {
+    "img": "img/e012_oxvalve_teflon_cutaway_3d",
+    "scene": "s001_ch05",
+    "method": "c",
+    "kind": "sabaan",
+    "subject": "Mặt cắt 3D van oxy hóa của động cơ RCS: thân van kim loại cắt đôi, gioăng Teflon trắng-sữa ở chỗ đóng/mở; 2 trạng thái (bình thường / gioăng phồng làm hẹp đường) thành 2 lớp PNG đổi dần",
+    "materials": "thân van inox/titan xám, mặt cắt tô đỏ gạch nhạt, gioăng PTFE trắng-sữa mờ, dòng oxy hóa màu cam nâu (N2O4) trong lòng ống",
+    "refs": [
+      "facts.md dòng nguyên nhân Teflon (người chạy máy trích)"
+    ],
+    "style": "matte-satin, studio 2 nguồn, rim #8fd3ff, nền trong; rõ là mặt cắt kỹ thuật",
+    "callouts": "callouts v5.9: 'Teflondichtung' + khung 4 góc quanh chỗ phồng; không vòng nét đứt",
+    "bottom_margin_px": 180,
+    "_part": "ch04_ch05"
+  },
+  {
+    "img": "img/e012_oxline_vapor_bubbles_3d",
+    "scene": "s002_ch05",
+    "method": "c",
+    "kind": "sabaan",
+    "subject": "Mặt cắt ống dẫn oxy hóa có bọt khí bay hơi làm đứt dòng chảy; nối tiếp cảnh van (cùng bảng màu)",
+    "materials": "ống inox mặt cắt đỏ gạch nhạt, chất lỏng cam nâu, bọt khí trong suốt ánh xanh nhạt",
+    "refs": [
+      "facts.md dòng bọt khí/bay hơi"
+    ],
+    "style": "matte-satin, rim #8fd3ff, nền trong",
+    "callouts": "1 callout: 'Gasblasen'",
+    "bottom_margin_px": 180,
+    "_part": "ch04_ch05"
+  },
+  {
+    "img": "img/e012_doghouse_single_vs_full_3d",
+    "scene": "s006_ch05",
+    "method": "c",
+    "kind": "sabaan",
+    "subject": "Bên trái: 1 vòi RCS riêng trên bệ thử (cách thử trước bay). Bên phải: cả 1 doghouse kín có lớp cách nhiệt, nhiều vòi bó chung + động cơ lớn OMAC ngay cạnh; nhiệt dồn trong hộp (ánh cam ấm bên trong, lớp PNG glow)",
+    "materials": "doghouse xám nhạt, lớp cách nhiệt MLI vàng mờ ở mặt cắt, vòi kim loại tối, động cơ lớn kim loại tối viền đồng",
+    "refs": [
+      "I26",
+      "F09@35.0"
+    ],
+    "style": "matte-satin, studio 2 nguồn, rim #8fd3ff, nền trong",
+    "callouts": "callouts v5.9: 'einzeln getestet' / 'nie im Ganzen'; không chữ đè vật",
+    "bottom_margin_px": 180,
+    "library": "doghouse lưu asset_library",
+    "_part": "ch04_ch05"
+  },
+  {
+    "img": "img/ch06_3a_iss_escape_plan.png",
+    "scene": "s010_ch06",
+    "kind": "sabaan",
+    "method": "c",
+    "desc": "Mô hình 3D kỹ thuật (3D Technical Studio Model), nền trong: một đoạn ISS (Harmony/các cổng ghép) với Starliner Calypso ghép cổng trước và Crew Dragon Endeavour (Crew-8) ghép cổng khác; phương án sơ tán thể hiện bằng callout/khung HTML, không vẽ mũi tên SVG. Vật liệu: Starliner trắng sứ, vành xanh Boeing, khoang phục vụ xám bạc; Dragon trắng, vây đen, tấm pin trên thân; ISS trắng satin, MLI vàng mờ. Ánh sáng studio mềm 2 nguồn, viền #8fd3ff, nền #05080f. Chủ thể cách đáy ≥ 180 px.",
+    "refs": [
+      "ảnh NASA Starliner ghép Harmony forward 2024",
+      "ảnh NASA Crew Dragon Endeavour Crew-8 ghép ISS"
+    ],
+    "facts": "ch06_3",
+    "_part": "ch06_ch07"
+  },
+  {
+    "img": "img/ch06_3b_dragon_floor_seats.png",
+    "scene": "s011_ch06",
+    "kind": "sabaan",
+    "method": "c",
+    "desc": "Mặt cắt 3D cabin Crew Dragon: 4 ghế chính quy, bên dưới sàn cabin 2 chỗ nằm tạm (đệm/khung đơn giản) cho Wilmore và Williams; chỉ đánh dấu bằng khung 4 góc HTML. Vật liệu: ghế carbon đen, đệm trắng, nội thất trắng-xám satin. Rim #8fd3ff, nền #05080f. Không có người.",
+    "refs": [
+      "ảnh nội thất Crew Dragon NASA/SpaceX"
+    ],
+    "facts": "ch06_3",
+    "_part": "ch06_ch07"
+  },
+  {
+    "img": "img/ch06_3c_boeing_suit_connectors.png",
+    "scene": "s012_ch06",
+    "kind": "sabaan",
+    "method": "c",
+    "desc": "Mô hình 3D: bộ đồ Boeing Blue (xanh dương, mũ mềm liền) đặt cạnh cụm đầu nối umbilical của ghế Dragon (oxy, làm mát); hai đầu nối rõ ràng không khớp nhau. Chỉ dùng callout kỹ thuật HTML. Vật liệu: vải xanh Boeing mờ, khóa kim loại bạc, đầu nối SpaceX đen/bạc. Rim #8fd3ff, nền #05080f, không có mặt người.",
+    "refs": [
+      "ảnh NASA bộ đồ Boeing Blue CFT",
+      "ảnh SpaceX suit umbilical"
+    ],
+    "facts": "ch06_3",
+    "_part": "ch06_ch07"
+  },
+  {
+    "img": "img/ch07_1_starliner_cabin_speaker.png",
+    "scene": "s017_ch07",
+    "kind": "sabaan",
+    "method": "c",
+    "desc": "Mặt cắt 3D khoang kíp lái Starliner Calypso trống: bảng điều khiển, ghế, một loa gắn vách và micro cầm tay đưa gần loa (không có người). Vật liệu: nội thất trắng-xám satin, màn hình tối, ghế xanh-xám. Rim #8fd3ff, nền #05080f; đánh dấu loa bằng khung 4 góc HTML.",
+    "refs": [
+      "ảnh NASA nội thất Starliner CFT"
+    ],
+    "facts": "ch07_1",
+    "_part": "ch06_ch07"
+  },
+  {
+    "img": "img/ch07_2a_iss_starliner_link.png",
+    "scene": "s019_ch07",
+    "kind": "sabaan",
+    "method": "c",
+    "desc": "Sa bàn 3D: Starliner Calypso ghép cổng trước module Harmony của ISS, góc 3/4; đường liên lạc trạm–tàu chỉ bằng callout HTML (không vẽ sóng SVG). Vật liệu như s010. Rim #8fd3ff, nền #05080f.",
+    "refs": [
+      "ảnh NASA Starliner ghép ISS 2024"
+    ],
+    "facts": "ch07_2",
+    "_part": "ch06_ch07"
+  },
+  {
+    "img": "img/ch07_2b_feedback_loop.png",
+    "scene": "s020_ch07",
+    "kind": "sabaan",
+    "method": "c",
+    "desc": "Mô hình 3D cận cảnh: loa trong module trạm và micro/loa trong Starliner đặt hai bên cổng ghép mở; vòng hồi tiếp thể hiện bằng 2 khung 4 góc + callout 'Rückkopplung' (HTML), không vẽ đường SVG. Vật liệu thiết bị điện tử xám đen, vỏ trắng satin. Rim #8fd3ff, nền #05080f.",
+    "refs": [
+      "ảnh NASA nội thất Harmony/Starliner"
+    ],
+    "facts": "ch07_2",
+    "_part": "ch06_ch07"
+  },
+  {
+    "img": "img/ch07_4_calypso_rcs_fault.png",
+    "scene": "s026_ch07,s028_ch07",
+    "kind": "sabaan",
+    "method": "c",
+    "desc": "Mô hình 3D khoang kíp lái Calypso đã tách khoang phục vụ, nhìn 3/4 từ dưới: thấy rõ cụm động cơ điều hướng RCS của khoang (12 động cơ); một động cơ tối, không có luồng xả, đánh dấu bằng khung 4 góc HTML; các động cơ khác có ánh xả nhỏ. Vật liệu: vỏ trắng sứ, vành xanh Boeing, khiên nhiệt đáy nâu tối. Rim #8fd3ff, nền #05080f, cách đáy ≥ 180 px. s028 cùng asset, máy quay đẩy sâu hơn vào khoang.",
+    "refs": [
+      "ảnh NASA Starliner crew module RCS doghouse",
+      "bản vẽ Boeing CST-100"
+    ],
+    "facts": "ch07_4",
+    "_part": "ch06_ch07"
+  },
+  {
+    "img": "img/ch07_8_freedom_two_empty_seats.png",
+    "scene": "s040_ch07",
+    "kind": "sabaan",
+    "method": "c",
+    "desc": "Mặt cắt 3D Crew Dragon Freedom ghép ISS: 4 ghế, 2 ghế có người ngồi (dáng mờ, không mặt), 2 ghế trống, trên mỗi ghế trống treo 1 bộ đồ SpaceX trắng-xám đen; bộ đồ đánh dấu bằng khung 4 góc HTML. Vật liệu: Dragon trắng vây đen, nội thất trắng, ghế carbon đen. Rim #8fd3ff, nền #05080f.",
+    "refs": [
+      "ảnh NASA Crew-9 Freedom ghép ISS 29/09/2024",
+      "ảnh bộ đồ SpaceX"
+    ],
+    "facts": "ch07_8",
+    "_part": "ch06_ch07"
+  },
+  {
+    "img": "e012_ch08_frachter_dragon_progress_3d",
+    "scene": "s003_ch08",
+    "at": "ch08_2",
+    "dur_s": 5.9,
+    "method": "c",
+    "kind": "sabaan",
+    "subject": "3D Technical Studio Model: ISS thu nhỏ ở giữa, một Cargo Dragon (SpaceX, vỏ trắng, mũi mở) đang tiến về cổng phía Mỹ và một Progress MS (Nga, thân xanh lá ô liu bọc MLI, 2 cánh pin mặt trời) đang tiến về cổng phía Nga. Hai tàu ở hai bên khung, cùng hướng về trạm.",
+    "materials": "ISS: module trắng sứ matte-satin, giàn kim loại xám, pin mặt trời vàng đồng/xanh cobalt có lưới cell; Cargo Dragon: vỏ trắng, dải tản nhiệt đen; Progress MS: MLI xanh ô liu mờ, pin xanh cobalt",
+    "refs": "ảnh NASA Cargo Dragon CRS-31 (11/2024) và Progress MS-29 (11/2024) cập ISS",
+    "camera": "dolly chậm vào trạm, 2 tàu dịch vào 3-5 %; chủ thể cách đáy ≥ 180 px",
+    "callouts": [
+      "USA",
+      "Russland"
+    ],
+    "style": "rim-light #8fd3ff trên nền #05080f, studio mềm 2 nguồn, rõ là mô hình, không hạt phim, không lens flare",
+    "facts": "lời ch08_2.s1 (nói chung, không nêu tên chuyến)",
+    "_part": "ch08_ch09"
+  },
+  {
+    "img": "e012_ch08_columbus_iss_3d",
+    "scene": "s009_ch08",
+    "at": "ch08_4",
+    "dur_s": 7.8,
+    "method": "c",
+    "kind": "sabaan",
+    "subject": "3D Technical Studio Model module Columbus của ESA (trụ trắng, đầu mút có khung giá thí nghiệm bên ngoài) gắn vào Harmony; phần còn lại của ISS mờ dần ra sau. Callout kỹ thuật v5.9 (neo + gập 45°) nối từ Columbus sang khung nhỏ góc trái: 'Oberpfaffenhofen · DLR'.",
+    "materials": "vỏ Columbus trắng sứ satin có tấm chống thiên thạch xám nhạt, giá thí nghiệm ngoài kim loại tối, MLI vàng mờ ở khớp nối",
+    "refs": "ảnh NASA/ESA Columbus trên ISS (sau 2008), sơ đồ ESA-COL",
+    "camera": "quay quanh 10° rồi push-in nhẹ vào Columbus",
+    "callouts": [
+      "Columbus",
+      "Oberpfaffenhofen · DLR"
+    ],
+    "facts": "F42",
+    "_part": "ch08_ch09"
+  },
+  {
+    "img": "e012_ch08_dragon_us_segment_3d",
+    "scene": "s010_ch08",
+    "at": "ch08_4:Europas",
+    "dur_s": 9.7,
+    "method": "c",
+    "kind": "sabaan",
+    "subject": "3D Technical Studio Model phía Mỹ của ISS (Harmony) có một Crew Dragon cập cổng trước; cổng chờ Starliner bên cạnh để trống, không có tàu. Khung 4 góc (brackets v5.9) bao Crew Dragon.",
+    "materials": "Crew Dragon: vỏ trắng sứ, thân dưới đen, nắp mũi mở; Harmony trắng satin",
+    "refs": "ảnh NASA Crew Dragon cập Harmony 2024-2025",
+    "camera": "pan ngang chậm từ cổng trống sang Dragon",
+    "callouts": [
+      "Crew Dragon"
+    ],
+    "facts": "lời ch08_4.s2-s3; F42",
+    "_part": "ch08_ch09"
+  },
+  {
+    "img": "e012_ch08_dragon_4sitze_3d",
+    "scene": "s011_ch08",
+    "at": "ch08_4:Für",
+    "dur_s": 6.7,
+    "method": "c",
+    "kind": "sabaan",
+    "subject": "Mặt cắt 3D Technical Studio Model khoang Crew Dragon nhìn nghiêng, thấy 4 ghế (vỏ ghế trắng-xám, đệm đen) xếp hàng dưới bảng màn hình; một ghế được khung 4 góc làm nổi. Không người, không mặt người.",
+    "materials": "ghế: vỏ composite trắng-xám, đệm đen; bảng điều khiển màn hình tối; vỏ khoang trắng satin",
+    "refs": "ảnh NASA nội thất Crew Dragon (Crew-9)",
+    "camera": "push-in chậm vào hàng ghế",
+    "callouts": [],
+    "facts": "lời ch08_4.s4 (Gerst, Maurer, Sieber chỉ nói trong lời, không đặt tên trên hình)",
+    "_part": "ch08_ch09"
+  },
+  {
+    "img": "e012_ch08_iss_freedom_angedockt_3d",
+    "scene": "s013_ch08",
+    "at": "ch08_5:mit",
+    "dur_s": 15.5,
+    "method": "c",
+    "kind": "sabaan",
+    "subject": "3D Technical Studio Model toàn ISS nhìn 3/4, Crew Dragon 'Freedom' cập trạm được rim-light làm nổi: chuyến về của tổ luôn ở đó. Không chữ trích dẫn trên hình (không chép lời), không logo CNN, không hình CNN.",
+    "materials": "như bộ ISS ở s003_ch08 (dùng lại asset, đổi góc máy và ánh sáng để không trùng); Freedom vỏ trắng sứ, thân dưới đen",
+    "refs": "ảnh NASA Crew-9 Dragon Freedom cập ISS (09/2024-03/2025)",
+    "camera": "quay quanh chậm 15° trong 15 s, kết thúc push-in vào Freedom ở 'vorbereitet und entschlossen'",
+    "callouts": [
+      "Freedom"
+    ],
+    "facts": "Q05 (chỉ diễn giải bằng lời), F35",
+    "_part": "ch08_ch09"
+  },
+  {
+    "img": "e012_ch09_doghouse_teflon_3d",
+    "scene": "s009_ch09",
+    "at": "ch09_6:Als#2",
+    "dur_s": 8.2,
+    "method": "c",
+    "kind": "sabaan",
+    "subject": "Mặt cắt 3D Technical Studio Model một cụm động cơ 'doghouse' của mô-đun dịch vụ Starliner: các động cơ đẩy nhỏ, ống dẫn chất oxy hóa đỏ cam ánh nhiệt, van poppet với gioăng Teflon biến dạng (phồng méo) được khung 4 góc làm nổi; hơi chất oxy hóa thể hiện bằng làn khí mờ trong ống. KHÁC bố cục và góc máy so với mọi sa bàn doghouse ở các chương trước (luật cứng 8); có asset doghouse trong asset_library thì dùng lại PNG nhưng dựng góc mới.",
+    "materials": "vỏ doghouse kim loại xám tối, MLI vàng mờ, ống titan xám, gioăng Teflon trắng đục, vùng nóng chuyển cam",
+    "refs": "hình báo cáo NASA PIT 19/02/2026 (D01) và ảnh mô-đun dịch vụ Starliner của Boeing/NASA",
+    "camera": "push-in chậm từ doghouse vào van, 2 nhịp: 'Teflondichtungen' → 'Oxidator'",
+    "callouts": [
+      "Teflondichtung",
+      "Oxidatorleitung"
+    ],
+    "facts": "F38, lời ch09_6.s3",
+    "_part": "ch08_ch09"
+  },
+  {
+    "scene": "s004_ch10",
+    "img": "e012_starliner_sm_doghouse_cutaway",
+    "kind": "sabaan",
+    "method": "c",
+    "role": "subject",
+    "subject": "Starliner Service Module (CFT/Starliner-1 Bauweise), Ausschnitt einer 'doghouse' Triebwerkskammer im Schnitt: RCS-Triebwerke, verbesserte Waermedaemmung als Schicht um die Kammer, Ventilblock mit Dichtungen sichtbar",
+    "style": "3D Technical Studio Model, matte-satin, Studio-Licht 2 Quellen, Randlicht #8fd3ff, Hintergrund #05080f; eindeutig 3D-Modell, kein Fotolook, kein Filmkorn, kein Lens Flare",
+    "materials": "Servicemodul-Huelle weiss/hellgrau, Daemmung gold-matt MLI, Triebwerksduesen dunkles Metall, Ventilblock gebuerstetes Titan, Dichtungen dunkelgrau",
+    "refs": [
+      "NASA Boeing CFT Service Module Fotos (doghouse Paneele)",
+      "NASA CFT Propulsion Anomalies Investigation Report Abbildungen (D01)"
+    ],
+    "facts": "facts.md: Hitzeschutz in Hundehuetten verbessert, Material und Aufbau der Ventildichtungen geaendert",
+    "layout": "Subjekt rechts der Mitte, Unterkante >= 180 px ueber Bildunterkante; Callouts v5.9 (Anker + 45-Grad-Linie) 'Hitzeschutz', 'Ventildichtungen' links, kein Text ueber dem Subjekt",
+    "motion": "langsamer Push-in 6 s",
+    "asset_library": "ja (Starliner SM wiederverwendbar)",
+    "_part": "ch10"
+  },
+  {
+    "scene": "s004_ch10",
+    "img": "e012_bg_studio_dark_ch10",
+    "role": "bg",
+    "subject": "dunkler Studiohintergrund #05080f mit weichem Verlauf, leichtes Korn passend zur Unify-Schicht",
+    "method": "c",
+    "_part": "ch10"
+  },
+  {
+    "scene": "s005_ch10",
+    "img": "e012_starliner_full_uncrewed_3q",
+    "kind": "sabaan",
+    "method": "c",
+    "role": "subject",
+    "subject": "Starliner komplett (Crewkapsel + Servicemodul) in 3/4-Ansicht, ohne Astronauten, ohne Fenster-Lichter, im Orbit-Studio schwebend",
+    "style": "3D Technical Studio Model, matte-satin, Randlicht #8fd3ff, Hintergrund #05080f, kein Fotolook",
+    "materials": "Kapsel weiss mit blauem Boeing-Streifen, Hitzeschild unten dunkelbraun, Servicemodul weiss/silber, Solarzellen-Segmente am Servicemodul dunkelblau-kobalt mit Zellraster",
+    "refs": [
+      "NASA Starliner CFT Fotos Rampe/Orbit 2024 (F05, F29)"
+    ],
+    "facts": "facts.md: Starliner-1 frühestens Anfang 2027, unbemannt; erst dieser Flug zeigt, ob die neuen Dichtungen halten",
+    "layout": "Subjekt rechts, Unterkante >= 180 px; Infokarte unten links frei halten",
+    "motion": "langsame Drift nach links 10 s",
+    "asset_library": "ja (Starliner wiederverwendbar; vorhandenes Asset zuerst pruefen)",
+    "_part": "ch10"
+  },
+  {
+    "scene": "s005_ch10",
+    "img": "e012_bg_orbit_dark_ch10",
+    "role": "bg",
+    "subject": "dunkler Orbit-Hintergrund, Erdrand nur angedeutet unten links unscharf, kein Fotolook",
+    "method": "c",
+    "_part": "ch10"
+  },
+  {
+    "scene": "s011_ch10",
+    "img": "e012_orion_esm_3q",
+    "kind": "sabaan",
+    "method": "c",
+    "role": "subject",
+    "subject": "Europaeisches Servicemodul (ESM) fuer Orion, 3/4-Ansicht, vier ausgeklappte Solarfluegel angedeutet (gekuerzt im Bild), Haupttriebwerk und Steuertriebwerke am Umfang",
+    "style": "3D Technical Studio Model, matte-satin, Randlicht #8fd3ff, Hintergrund #05080f, kein Fotolook",
+    "materials": "Huelle silber/weiss MLI, Solarfluegel dunkelblau-kobalt mit Zellraster, Triebwerke dunkles Metall",
+    "refs": [
+      "ESA/NASA ESM Fotos Airbus Bremen",
+      "NASA Artemis I Orion ESM Fotos"
+    ],
+    "facts": "facts.md: ESM von Airbus in Bremen montiert, 24 Lageregelungstriebwerke von ArianeGroup Lampoldshausen, Artemis I nach Plan",
+    "layout": "linke Bildhaelfte, Unterkante >= 180 px; Klammer v5.9 (4 Ecken), keine Beschriftung ueber dem Modul",
+    "motion": "langsamer Pull-out 8.8 s",
+    "asset_library": "ja (ESM fuer kuenftige Artemis-Folgen)",
+    "_part": "ch10"
+  },
+  {
+    "scene": "s011_ch10",
+    "img": "e012_starliner_sm_3q",
+    "kind": "sabaan",
+    "method": "c",
+    "role": "subject",
+    "subject": "Starliner Servicemodul allein, 3/4-Ansicht, gleicher Massstab-Eindruck wie ESM, keine Vergleichspfeile, keine Zahlen",
+    "style": "identisch zu e012_orion_esm_3q (gleiche Lichtsetzung, gleiche Kamera-Hoehe)",
+    "materials": "Huelle weiss/silber, Solarzellen-Segmente dunkelblau-kobalt, Doghouse-Paneele gold-matt, Duesen dunkles Metall",
+    "refs": [
+      "NASA Boeing CFT Service Module Fotos"
+    ],
+    "facts": "facts.md: Vergleich kaum moeglich (Bauweise, Hitzebelastung verschieden) - Bild darf keinen Vergleich ausdruecken, nur nebeneinander stellen",
+    "layout": "rechte Bildhaelfte, Unterkante >= 180 px, Abstand zum ESM klar; Klammer v5.9",
+    "motion": "zusammen mit ESM im Pull-out",
+    "asset_library": "ja",
+    "_part": "ch10"
+  },
+  {
+    "scene": "s011_ch10",
+    "img": "e012_bg_studio_dark_ch10b",
+    "role": "bg",
+    "subject": "dunkler Studio-Hintergrund #05080f, breiter Verlauf fuer zwei Objekte",
+    "method": "c",
+    "_part": "ch10"
+  }
+]

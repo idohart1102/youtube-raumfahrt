@@ -1,0 +1,18 @@
+{
+  "s002_ch03": {"id": "s002_ch03", "ch": "ch03", "at": "ch03_1:Beide", "kind": "clip", "year": 2024, "src": "F06", "in": 30.8},
+  "s005_ch03": {"id": "s005_ch03", "ch": "ch03", "at": "ch03_2", "kind": "clip", "year": 2024, "src": "F05", "in": 119.8},
+  "s006_ch03": {"id": "s006_ch03", "ch": "ch03", "at": "ch03_2:Gordon", "kind": "still", "year": 1964, "img": "P13", "motion": "in"},
+  "s008_ch03": {"id": "s008_ch03", "ch": "ch03", "at": "ch03_3", "kind": "clip", "year": 2024, "src": "F05", "in": 149.6, "stand_in": "Atlas V CFT trên bệ (rollout), không gán ngày hủy phóng 6/5"},
+  "s009_ch03": {"id": "s009_ch03", "ch": "ch03", "at": "ch03_3:Beim#2", "kind": "clip", "year": 2024, "src": "F03", "in": 292.73, "stand_in": "bảng đếm ngược CFT ngày phóng, không gán ngày hủy 1/6"},
+  "s010_ch03": {"id": "s010_ch03", "ch": "ch03", "at": "ch03_3:knapp", "kind": "clip", "year": 2024, "src": "F01", "in": 27.51, "stand_in": "phòng điều khiển CFT ngày khác, không gán ngày hủy 1/6"},
+  "s011_ch03": {"id": "s011_ch03", "ch": "ch03", "at": "ch03_4", "kind": "still", "year": 2023, "img": "I15", "motion": "in"},
+  "s014_ch03": {"id": "s014_ch03", "ch": "ch03", "at": "ch03_4:Nach#2", "kind": "still", "year": 2023, "img": "I14", "motion": "out"},
+  "s018_ch03": {"id": "s018_ch03", "ch": "ch03", "at": "ch03_6", "kind": "clip", "year": 2024, "src": "F01", "in": 74.0},
+  "s020_ch03": {"id": "s020_ch03", "ch": "ch03", "at": "ch03_7", "kind": "still", "year": 2024, "img": "I03", "motion": "in"},
+  "__overrides__": [
+    {"id": "s002_ch03", "reason": "Bỏ infocard người đè thân Williams thay vì đổi khung; giữ clip F06 29.80-36.60 sạch (in 30.8 + 4.80 = 35.6 trong shot)."},
+    {"id": "s008_ch03", "reason": "Không có tư liệu PD quay lần hủy phóng 6/5/2024 trong catalog; giữ stand_in Atlas V CFT trên bệ, lời không khẳng định hình là lúc hủy."},
+    {"id": "s009_ch03", "reason": "Không có tư liệu đúng ngày hủy 1/6/2024; dùng bảng đếm ngược CFT (F03 292.73-296.80) làm stand_in khớp ý Countdown."},
+    {"id": "s010_ch03", "reason": "Không có tư liệu đúng mốc dừng; dùng phòng điều khiển CFT (F01 27.51-31.80) làm stand_in thay cảnh rollout lặp lại."}
+  ]
+}

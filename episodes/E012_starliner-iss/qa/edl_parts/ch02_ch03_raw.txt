@@ -1,0 +1,154 @@
+Kế hoạch cảnh Pha 1 cho ch02 và ch03 nằm ở khối JSON dưới đây. Em chưa chạy `plan_lint` và chưa ghép vào `edl.json`, việc đó người chạy máy làm.
+
+Có 4 điểm Sếp cần biết trước khi duyệt:
+
+1. **ch02 có quá nhiều minh họa: ước khoảng 49 s trên khoảng 106 s (≈ 46%).** Bảng phủ đã định sẵn minh họa cho ch02_1 (22,5 s) và ch02_6. Em thêm 3 đoạn ngắn vì câu kể vật cụ thể mà không có hình đúng: đồng hồ lệch và lần đốt sai, van bị axit ăn, băng dính quanh bó dây. Ở ch02_6 em đổi s2 sang tư liệu thật F05 để bớt phần không phải tư liệu thật. Vẫn cần người chạy máy đo sàn tư liệu thật cho đoạn 6 phút chứa ch02 (luật ≥ 70%). Nếu trượt, em đề nghị xin thêm tư liệu thật bằng `--more` cho ch02_1.s3 và ch02_5.s2.
+2. **Ứng viên bị loại:**
+   - Toàn bộ F13 (ch02_4.s3) vì có chữ tiếng Anh "DEMO 6…". Em dùng F12 thay, vì F12 chính là đợt lăn bệ OFT-2 năm 2022.
+   - F03 khoảng 30–41 s và 180–190 s: khói phủ kín, khung đen, thẻ chữ "TRT".
+   - F01 20–26 s: dòng tên tiếng Anh của người dẫn.
+   - F29: có đồ họa NASA tiếng Anh và logo góc.
+3. **o02 em không biết dài bao nhiêu.** Em đặt cảnh tên lửa đang bay lên (F03 606 s) chạy hết đoạn tiếng gốc. Nếu o02 dài hơn khoảng 8 s thì cần kiểm F03 sau giây 612 còn đúng cảnh không.
+4. **Thẻ nhân vật** ghi "NASA-Astronaut/in" thay vì vai trò và tuổi, vì tuổi và vai trò đã có trong lời đọc. Mọi ngày giờ trên thẻ đều có trong `facts.md` (F02, F04, F12, F29). Riêng tên "Harmony" ở chú thích ch03_7 em lấy từ ý đồ hình, chưa thấy dòng `facts.md` nào; cần kiểm trước khi dựng.
+
+Một số chỗ người chạy máy nên soi lại:
+- **Chữ nhỏ trên nguồn:** F03 190,8 s có mã máy quay nhỏ "4182", F03 42–51 s có "4101". Cần phóng khung xem có phải cắt bớt không.
+- **Cắt ngay trong nguồn:** F06 khoảng 38,5 s nhảy từ cảnh trung sang cận.
+- **F05 dùng nhiều:** 6 cảnh trong ch03 và 3 cảnh trong ch02. Máy có thể báo nguồn tập trung.
+
+```json
+{
+  "scenes": [
+    {"id": "s001_ch02", "ch": "ch02", "at": "ch02_1", "kind": "illus", "img": "img/e012_ch02_contracts_starliner_dragon.png", "year": 2014,
+     "illus": {"method": "c", "layers": [{"img": "img/e012_bg_dark_studio_ch02.png", "role": "bg", "depth": 0}, {"img": "img/e012_ch02_contracts_starliner_dragon.png", "role": "subject", "depth": 1}], "cam": "slow_push_parallax"},
+     "illus_reason": "Hợp đồng Commercial Crew 2014 (2 hãng, 2 tàu) không có tư liệu thật đúng năm; sa bàn 3D Starliner cạnh Crew Dragon"},
+    {"id": "s002_ch02", "ch": "ch02", "at": "ch02_1:Beide", "kind": "illus", "img": "img/e012_ch02_fixed_price_blocks.png", "year": 2014,
+     "illus": {"method": "c", "layers": [{"img": "img/e012_bg_dark_studio_ch02.png", "role": "bg", "depth": 0}, {"img": "img/e012_ch02_fixed_price_blocks.png", "role": "subject", "depth": 1}], "cam": "slow_tilt_up"},
+     "illus_reason": "Khái niệm giá cố định / hãng tự chịu phần vượt là trừu tượng; khối so sánh đất sét (sabaan_abstract)"},
+
+    {"id": "s003_ch02", "ch": "ch02", "at": "ch02_2", "kind": "clip", "src": "F10", "in": 180.6, "year": 2019,
+     "infocard": {"type": "time", "text": "20. Dezember 2019 · Testflug OFT-1", "at": 0.5},
+     "note": "phóng OFT-1 lúc trời tối; ra trước 185.6 (sau đó khung đen)"},
+    {"id": "s004_ch02", "ch": "ch02", "at": "ch02_2:Borduhr", "kind": "illus", "img": "img/e012_ch02_oft1_orbit_miss.png", "year": 2019,
+     "illus": {"method": "c", "layers": [{"img": "img/e012_bg_earth_limb_orbit.png", "role": "bg", "depth": 0}, {"img": "img/e012_ch02_oft1_orbit_miss.png", "role": "subject", "depth": 1}, {"img": "img/e012_iss_far_small.png", "role": "subject", "depth": 2}], "cam": "slow_pan_right"},
+     "illus_reason": "Đồng hồ lệch 11 giờ + đốt sai thời điểm, trượt trạm (F02): không có hình quỹ đạo thật trong ứng viên"},
+    {"id": "s005_ch02", "ch": "ch02", "at": "ch02_2:Ein", "kind": "clip", "src": "F10", "in": 765.6, "year": 2019,
+     "stand_in": "hình trên tàu OFT-1 (cùng sứ mệnh) cho câu nhóm rà soát; lời không khẳng định hình là buổi rà soát"},
+
+    {"id": "s006_ch02", "ch": "ch02", "at": "ch02_3", "kind": "still", "img": "I20", "year": 2019, "motion": "push_in",
+     "infocard": {"type": "time", "text": "22. Dezember 2019 · White Sands, New Mexico", "at": 0.5}},
+    {"id": "s007_ch02", "ch": "ch02", "at": "ch02_3:Dieselbe", "kind": "clip", "src": "F05", "in": 39.2, "year": 2024,
+     "note": "chính khoang Calypso trên Atlas V năm 2024 (drone CFT)"},
+
+    {"id": "s008_ch02", "ch": "ch02", "at": "ch02_4", "kind": "clip", "src": "F12", "in": 90.6, "year": 2022,
+     "stand_in": "F12 lăn bệ OFT-2 năm 2022 thay bệ năm 2021 (±1 năm); lời không chỉ vào hình"},
+    {"id": "s009_ch02", "ch": "ch02", "at": "ch02_4:Feuchtigkeit", "kind": "illus", "img": "img/e012_ch02_valve_corrosion_cutaway.png", "year": 2021,
+     "illus": {"method": "c", "layers": [{"img": "img/e012_bg_dark_studio_ch02.png", "role": "bg", "depth": 0}, {"img": "img/e012_ch02_valve_corrosion_cutaway.png", "role": "subject", "depth": 1}], "cam": "slow_push_in"},
+     "illus_reason": "Hơi ẩm + chất oxy hóa thành axit nitric ăn van: cơ chế bên trong, không có tư liệu"},
+    {"id": "s010_ch02", "ch": "ch02", "at": "ch02_4:Die#3", "kind": "clip", "src": "F12", "in": 100.8, "year": 2022,
+     "infocard": {"type": "time", "text": "19. Mai 2022 · Testflug OFT-2", "at": 0.5},
+     "note": "khoang OFT-2 trên Atlas V trong tháp VIF, đúng năm 2022; ra trước 107.5"},
+
+    {"id": "s011_ch02", "ch": "ch02", "at": "ch02_5", "kind": "still", "img": "I21", "year": 2020, "motion": "pan_right",
+     "note": "ảnh thật thử dù Starliner"},
+    {"id": "s012_ch02", "ch": "ch02", "at": "ch02_5:Zudem", "kind": "illus", "img": "img/e012_ch02_tape_cable_bundle.png", "year": 2023,
+     "illus": {"method": "c", "layers": [{"img": "img/e012_bg_dark_studio_ch02.png", "role": "bg", "depth": 0}, {"img": "img/e012_ch02_tape_cable_bundle.png", "role": "subject", "depth": 1}], "cam": "slow_orbit_left"},
+     "illus_reason": "Băng dính quanh bó dây có thể cháy: vật cụ thể không có tư liệu"},
+    {"id": "s013_ch02", "ch": "ch02", "at": "ch02_5:Der#2", "kind": "clip", "src": "F07", "in": 125.8, "year": 2024,
+     "stand_in": "phòng họp/mô phỏng của tổ bay CFT; lời không khẳng định đây là buổi quyết định hoãn"},
+
+    {"id": "s014_ch02", "ch": "ch02", "at": "ch02_6", "kind": "illus", "img": "img/e012_ch02_crew_dragon_orbit.png", "year": 2020,
+     "illus": {"method": "c", "layers": [{"img": "img/e012_bg_earth_limb_orbit.png", "role": "bg", "depth": 0}, {"img": "img/e012_ch02_crew_dragon_orbit.png", "role": "subject", "depth": 1}], "cam": "slow_push_parallax"},
+     "illus_reason": "Theo bảng phủ: Crew Dragon bay thường kỳ từ 2020; không có tư liệu SpaceX trong ứng viên"},
+    {"id": "s015_ch02", "ch": "ch02", "at": "ch02_6:Boeing", "kind": "clip", "src": "F05", "in": 43.0, "year": 2024,
+     "stand_in": "Starliner trên bệ năm 2024, hình chung cho câu lỗ tài chính; lời không chỉ vào hình"},
+    {"id": "s016_ch02", "ch": "ch02", "at": "ch02_6:Jede", "kind": "illus", "img": "img/e012_ch02_starliner_cost_column.png", "year": 2024,
+     "illus": {"method": "c", "layers": [{"img": "img/e012_bg_dark_studio_ch02.png", "role": "bg", "depth": 0}, {"img": "img/e012_ch02_starliner_cost_column.png", "role": "subject", "depth": 1}], "cam": "slow_tilt_up"},
+     "illus_reason": "Theo bảng phủ: chậm trễ = Boeing tự trả; Starliner 3D cạnh cột chi phí trừu tượng dâng lên"},
+
+    {"id": "s017_ch02", "ch": "ch02", "at": "ch02_7", "kind": "clip", "src": "F05", "in": 31.0, "year": 2024,
+     "note": "drone CFT chậm, giữ 1-2 s im lặng đến hết chương"},
+
+    {"id": "s001_ch03", "ch": "ch03", "at": "ch03_1", "kind": "clip", "src": "F06", "in": 36.0, "year": 2024,
+     "infocard": {"type": "person", "text": "Butch Wilmore · NASA-Astronaut", "at": 0.4}},
+    {"id": "s002_ch03", "ch": "ch03", "at": "ch03_1:Beide", "kind": "clip", "src": "F06", "in": 30.8, "year": 2024,
+     "infocard": {"type": "person", "text": "Suni Williams · NASA-Astronautin", "at": 0.3},
+     "note": "Williams một mình bên xe đỏ; ra trước 35.4"},
+    {"id": "s003_ch03", "ch": "ch03", "at": "ch03_1:dritte", "kind": "clip", "src": "F06", "in": 46.0, "year": 2024},
+    {"id": "s004_ch03", "ch": "ch03", "at": "ch03_1:Wilmore#2", "kind": "clip", "src": "F07", "in": 136.4, "year": 2024,
+     "note": "Wilmore (trái), Williams (giữa) đọc tài liệu"},
+
+    {"id": "s005_ch03", "ch": "ch03", "at": "ch03_2", "kind": "clip", "src": "F02", "in": 0.6, "year": 2024,
+     "note": "tổ bay mặc đồ bay Boeing xanh trong phòng mặc đồ, ngày phóng"},
+    {"id": "s006_ch03", "ch": "ch03", "at": "ch03_2:Gordon", "kind": "clip", "src": "F03", "in": 42.6, "year": 2024,
+     "note": "Starliner trên Atlas V cận cảnh; mã máy quay nhỏ 4101 góc dưới trái: phóng khung kiểm"},
+    {"id": "s007_ch03", "ch": "ch03", "at": "ch03_2:Zwei", "kind": "clip", "src": "F03", "in": 190.8, "year": 2024,
+     "note": "động cơ Atlas V trên bệ, chưa rời bệ; tránh thẻ chữ TRT trước 190.0"},
+
+    {"id": "s008_ch03", "ch": "ch03", "at": "ch03_3", "kind": "clip", "src": "F05", "in": 120.8, "year": 2024,
+     "stand_in": "video trước phóng, không gán ngày hủy phóng (bảng phủ)"},
+    {"id": "s009_ch03", "ch": "ch03", "at": "ch03_3:Beim#2", "kind": "clip", "src": "F05", "in": 127.0, "year": 2024,
+     "stand_in": "video trước phóng, không gán ngày hủy phóng"},
+    {"id": "s010_ch03", "ch": "ch03", "at": "ch03_3:knapp", "kind": "clip", "src": "F05", "in": 133.0, "year": 2024,
+     "stand_in": "video trước phóng, không gán ngày hủy phóng"},
+
+    {"id": "s011_ch03", "ch": "ch03", "at": "ch03_4", "kind": "clip", "src": "F05", "in": 10.6, "year": 2024},
+    {"id": "s012_ch03", "ch": "ch03", "at": "ch03_4:Heliumleck", "kind": "illus", "img": "img/e012_ch03_sm_doghouse_flange.png", "year": 2024,
+     "illus": {"method": "c", "layers": [{"img": "img/e012_bg_dark_studio_ch03.png", "role": "bg", "depth": 0}, {"img": "img/e012_ch03_sm_doghouse_flange.png", "role": "subject", "depth": 1}], "cam": "slow_push_in",
+               "callouts": [{"text": "Flansch", "at": "ch03_4:Flansch"}, {"text": "Helium", "at": "ch03_4:Helium#2"}]},
+     "illus_reason": "Rò heli ở mặt bích tới động cơ điều hướng trên Module Dịch vụ + heli đẩy nhiên liệu tới vòi (F13): chi tiết bên trong, không có tư liệu"},
+    {"id": "s013_ch03", "ch": "ch03", "at": "ch03_4:NASA", "kind": "clip", "src": "F05", "in": 25.3, "year": 2024,
+     "note": "giữ lâu ~5,6 s cho quyết định bay khi còn rò; ra trước 31.0 (s017_ch02 dùng từ 31.0)"},
+    {"id": "s014_ch03", "ch": "ch03", "at": "ch03_4:Nach#2", "kind": "clip", "src": "F03", "in": 45.6, "year": 2024,
+     "note": "cận Starliner trên Atlas V; ra trước 52.0 (dây rốn bung khi đánh lửa)"},
+    {"id": "s015_ch03", "ch": "ch03", "at": "ch03_4:Die#2", "kind": "clip", "src": "F05", "in": 17.6, "year": 2024,
+     "note": "tháp VIF đóng kín: con dấu ở yên chỗ cũ"},
+
+    {"id": "s016_ch03", "ch": "ch03", "at": "ch03_5", "kind": "clip", "src": "F03", "in": 600.7, "year": 2024,
+     "infocard": {"type": "time", "text": "5. Juni 2024 · 10:52 Uhr · SLC-41", "at": 0.5}},
+    {"id": "s017_ch03", "ch": "ch03", "at": "o02", "kind": "clip", "src": "F03", "in": 606.2, "year": 2024,
+     "note": "tên lửa leo trời, đặt sát o02; người chạy máy kiểm F03 sau 612 nếu o02 dài hơn ~8 s"},
+
+    {"id": "s018_ch03", "ch": "ch03", "at": "ch03_6", "kind": "clip", "src": "F01", "in": 27.2, "year": 2024,
+     "note": "phòng điều khiển Starliner, màn hình quỹ đạo; vào sau dòng tên tiếng Anh (cắt khoảng 26.5)"},
+    {"id": "s019_ch03", "ch": "ch03", "at": "ch03_6:Während", "kind": "illus", "img": "img/e012_ch03_sm_three_leaks_valves_closed.png", "year": 2024,
+     "illus": {"method": "c", "layers": [{"img": "img/e012_bg_earth_night_orbit.png", "role": "bg", "depth": 0}, {"img": "img/e012_ch03_sm_three_leaks_valves_closed.png", "role": "subject", "depth": 1}], "cam": "slow_orbit_right",
+               "brackets": [{"target": "leak_1"}, {"target": "leak_2"}, {"target": "leak_3"}]},
+     "illus_reason": "3 điểm rò + van heli đóng trong giờ ngủ: trạng thái bên trong, không có tư liệu"},
+
+    {"id": "s020_ch03", "ch": "ch03", "at": "ch03_7", "kind": "clip", "src": "F01", "in": 500.6, "year": 2024,
+     "caption": "Harmony-Modul der ISS, Luke zu Calypso"},
+    {"id": "s021_ch03", "ch": "ch03", "at": "ch03_7:An#2", "kind": "illus", "img": "img/e012_ch03_starliner_docked_harmony.png", "year": 2024,
+     "illus": {"method": "c", "layers": [{"img": "img/e012_bg_earth_limb_orbit.png", "role": "bg", "depth": 0}, {"img": "img/e012_iss_harmony_forward_section.png", "role": "subject", "depth": 1}, {"img": "img/e012_ch03_starliner_docked_harmony.png", "role": "subject", "depth": 2}], "cam": "slow_push_parallax"},
+     "illus_reason": "Tàu đã ghép nối nhưng rò khí nhiều chỗ và mất động cơ lúc tiếp cận: không có hình ngoài trạm đúng lúc"},
+    {"id": "s022_ch03", "ch": "ch03", "at": "ch03_7:Calypso", "kind": "clip", "src": "F01", "in": 506.0, "year": 2024},
+    {"id": "s023_ch03", "ch": "ch03", "at": "ch03_7:vier#2", "kind": "illus", "img": "img/e012_ch03_sm_four_doghouses.png", "year": 2024,
+     "illus": {"method": "c", "layers": [{"img": "img/e012_bg_dark_studio_ch03.png", "role": "bg", "depth": 0}, {"img": "img/e012_ch03_sm_four_doghouses.png", "role": "subject", "depth": 1}], "cam": "slow_orbit_left",
+               "brackets": [{"target": "doghouse_1"}, {"target": "doghouse_2"}, {"target": "doghouse_3"}, {"target": "doghouse_4"}]},
+     "illus_reason": "Nhấn 'vier Kästen' (4 doghouse, F13): không ai nhìn vào được trên quỹ đạo, chỉ minh họa được"}
+  ],
+  "chapter_bars": {
+    "ch02": {"left": "2014", "right": "2024"},
+    "ch03": {"left": "Mai 2024", "right": "Juni 2024"}
+  },
+  "illustrations_needed": [
+    {"img": "img/e012_ch02_contracts_starliner_dragon.png", "scene": "s001_ch02", "kind": "sabaan", "method": "c", "prompt": "3D Technical Studio Model, matte-satin: Boeing CST-100 Starliner (white capsule, black/blue band, service module gray with dark nozzles) left, SpaceX Crew Dragon (white capsule, black trunk with solar cells) right, side-by-side on #05080f, soft 2-source studio light, ice-blue rim #8fd3ff; no photo look, no film grain", "refs": ["NASA Starliner CFT press kit render", "NASA Crew Dragon press kit render"], "materials": "Starliner vỏ trắng sứ, dải xanh lam Boeing; Dragon trắng, trunk đen có pin mặt trời", "reuse_lib": true, "note": "chủ thể cách đáy ≥ 180 px; callout chỉ tên tàu"},
+    {"img": "img/e012_ch02_fixed_price_blocks.png", "scene": "s002_ch02", "kind": "sabaan_abstract", "method": "c", "prompt": "white clay abstract: one fixed-height block labelled zone (contract price) and a taller rising column whose overflow part is tinted darker (cost borne by company), studio light, #05080f, rim #8fd3ff", "note": "không chữ số trên khối; trừu tượng, không màu thật"},
+    {"img": "img/e012_ch02_oft1_orbit_miss.png", "scene": "s004_ch02", "kind": "sabaan", "method": "c", "prompt": "3D Technical Studio Model Starliner OFT-1 in low orbit above Earth limb, small engine plume at wrong moment, ISS tiny far ahead on a higher orbit, clear sense of distance, rim #8fd3ff", "refs": ["NASA OFT-1 graphics", "facts F02"], "materials": "như s001 Starliner", "note": "ISS dùng lớp riêng e012_iss_far_small.png; khớp F02: MET lệch 11 h, đốt sai, không tới trạm"},
+    {"img": "img/e012_ch02_valve_corrosion_cutaway.png", "scene": "s009_ch02", "kind": "sabaan", "method": "c", "prompt": "3D technical cutaway of a spacecraft propellant isolation valve (stainless steel body, cut open), moisture droplets and greenish corrosion on the valve seat/stem, a row of identical valves behind (13), matte-satin, #05080f, rim #8fd3ff", "refs": ["NASA OFT-2 valve issue 2021 blog"], "materials": "thép không gỉ, vệt ăn mòn xanh lục", "note": "không chữ hóa học trên hình"},
+    {"img": "img/e012_ch02_tape_cable_bundle.png", "scene": "s012_ch02", "kind": "sabaan", "method": "c", "prompt": "3D Technical Studio Model of a spacecraft wire harness bundle wrapped in glossy gray adhesive tape, a small orange glow at one wrap (flammability), matte-satin, #05080f, rim #8fd3ff", "refs": ["NASA CCP blog 01/06/2023"], "materials": "bó dây nhiều màu, băng dính xám"},
+    {"img": "img/e012_ch02_crew_dragon_orbit.png", "scene": "s014_ch02", "kind": "sabaan", "method": "c", "prompt": "3D Technical Studio Model SpaceX Crew Dragon with trunk in orbit, Earth limb below, matte-satin, rim #8fd3ff", "refs": ["NASA Crew Dragon press kit"], "materials": "Dragon trắng, trunk đen + pin mặt trời", "reuse_lib": true, "note": "có thể cắt từ asset s001"},
+    {"img": "img/e012_ch02_starliner_cost_column.png", "scene": "s016_ch02", "kind": "sabaan", "method": "c", "prompt": "3D Technical Studio Model Starliner (reuse) beside a white-clay abstract column rising step by step, #05080f, rim #8fd3ff", "materials": "Starliner như s001; cột đất sét trắng", "note": "không con số trên cột"},
+    {"img": "img/e012_ch03_sm_doghouse_flange.png", "scene": "s012_ch03", "kind": "sabaan", "method": "c", "prompt": "3D Technical Studio Model close-up of Boeing Starliner service module: one 'doghouse' thruster housing with RCS nozzles, a helium line with a flange leading to a thruster highlighted, gold MLI matte, gray module, dark metal nozzles, #05080f, rim #8fd3ff", "refs": ["NASA CFT service module diagram", "facts F13"], "materials": "MLI vàng mờ, vỏ xám, vòi kim loại tối", "reuse_lib": true, "note": "callout Flansch/Helium theo v5.9 (HTML), chủ thể ≥ 180 px từ đáy; asset gốc dùng lại cho s019, s023"},
+    {"img": "img/e012_ch03_sm_three_leaks_valves_closed.png", "scene": "s019_ch03", "kind": "sabaan", "method": "c", "prompt": "same Starliner service module model (reuse), three small leak points marked by faint gas wisps, helium valve shown closed, night-side Earth background, rim #8fd3ff", "materials": "như s012_ch03", "note": "khung 4 góc cho 3 điểm rò; không vòng nét đứt"},
+    {"img": "img/e012_ch03_starliner_docked_harmony.png", "scene": "s021_ch03", "kind": "sabaan", "method": "c", "prompt": "3D Technical Studio Model Starliner docked at ISS Harmony forward port (PMA/IDA), several faint gas wisps on service module, a few thrusters dark, Earth limb, matte-satin, rim #8fd3ff", "refs": ["NASA CFT docking imagery 06/06/2024"], "materials": "Starliner như s001; ISS module trắng/bạc, MLI", "note": "lớp ISS riêng e012_iss_harmony_forward_section.png; lưu kho asset"},
+    {"img": "img/e012_ch03_sm_four_doghouses.png", "scene": "s023_ch03", "kind": "sabaan", "method": "c", "prompt": "Starliner service module model (reuse) full view showing all four doghouse thruster housings, slow orbit, #05080f, rim #8fd3ff", "refs": ["facts F13"], "materials": "như s012_ch03", "note": "khung 4 góc v5.9 cho từng doghouse, không chữ đặt tay"},
+    {"img": "img/e012_iss_far_small.png", "scene": "s004_ch02", "kind": "sabaan", "method": "c", "prompt": "3D Technical Studio Model ISS full, small scale, matte-satin, transparent PNG", "refs": ["NASA ISS 3D model"], "reuse_lib": true},
+    {"img": "img/e012_iss_harmony_forward_section.png", "scene": "s021_ch03", "kind": "sabaan", "method": "c", "prompt": "3D Technical Studio Model ISS forward section (Harmony node with docking adapter), transparent PNG", "refs": ["NASA ISS 3D model"], "reuse_lib": true},
+    {"img": "img/e012_bg_dark_studio_ch02.png", "role": "bg", "method": "9router", "prompt": "dark technical studio background #05080f, subtle gradient, no objects"},
+    {"img": "img/e012_bg_dark_studio_ch03.png", "role": "bg", "method": "9router", "prompt": "dark technical studio background #05080f, subtle gradient, no objects"},
+    {"img": "img/e012_bg_earth_limb_orbit.png", "role": "bg", "method": "9router", "prompt": "Earth limb from low orbit, dark space, stylized technical, not photoreal"},
+    {"img": "img/e012_bg_earth_night_orbit.png", "role": "bg", "method": "9router", "prompt": "night-side Earth from orbit with faint city lights, stylized technical, not photoreal"}
+  ]
+}
+```

@@ -1,0 +1,120 @@
+{
+  "s001_ch03": {
+    "id": "s001_ch03",
+    "ch": "ch03",
+    "at": "ch03_1",
+    "kind": "still",
+    "year": 2024,
+    "img": "I32",
+    "motion": "in",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.3
+    }
+  },
+  "s108": {
+    "id": "s108",
+    "ch": "ch03",
+    "at": "ch03_2:Gordon",
+    "kind": "still",
+    "year": 1964,
+    "img": "P13",
+    "motion": "out",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.18
+    },
+    "scale": 0.82
+  },
+  "s008_ch03": {
+    "id": "s008_ch03",
+    "ch": "ch03",
+    "at": "ch03_3",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F29",
+    "in": 69.2,
+    "stand_in": "phòng điều khiển Starliner CFT 2024 (ngày khác), không gán buổi hủy phóng đêm 6/5"
+  },
+  "s040": {
+    "id": "s040",
+    "ch": "ch03",
+    "at": "ch03_3:Beim#2",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F15",
+    "in": 710.2,
+    "stand_in": "phòng điều khiển Starliner 2024 (ngày khác), không gán lần dừng đếm ngược 1/6"
+  },
+  "s010_ch03": {
+    "id": "s010_ch03",
+    "ch": "ch03",
+    "at": "ch03_3:knapp",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F15",
+    "in": 600.2,
+    "stand_in": "toàn cảnh phòng điều khiển 2024 (ngày khác), không gán buổi hủy phóng 1/6"
+  },
+  "s011_ch03": [
+    {
+      "id": "s011_ch03",
+      "ch": "ch03",
+      "at": "ch03_4",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F04",
+      "in": 21.7
+    },
+    {
+      "id": "s011_ch03_r2",
+      "ch": "ch03",
+      "at": 309.0,
+      "kind": "clip",
+      "year": 2024,
+      "src": "F04",
+      "in": 23.9
+    }
+  ],
+  "s016_ch03": {
+    "id": "s016_ch03",
+    "ch": "ch03",
+    "at": "ch03_5",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F03",
+    "in": 600.7,
+    "infocard": {
+      "type": "time",
+      "text": "5. Juni 2024 · 10:52 Uhr EDT · SLC-41",
+      "at": 0.5
+    }
+  },
+  "s020_ch03": {
+    "id": "s020_ch03",
+    "ch": "ch03",
+    "at": "ch03_7",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F29",
+    "in": 75.7
+  },
+  "s022_ch03": {
+    "id": "s022_ch03",
+    "ch": "ch03",
+    "at": "ch03_7:Calypso",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F01",
+    "in": 194.0
+  },
+  "s014": {
+    "id": "s014",
+    "ch": "ch03",
+    "at": "ch03_7:vier#2",
+    "kind": "clip",
+    "year": 2024,
+    "src": "F01",
+    "in": 201.7
+  }
+}

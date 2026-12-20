@@ -1,0 +1,17 @@
+```json
+{
+  "replace": [
+    {"id": "s022_ch07", "ch": "ch07", "at": "ch07_3:Eine", "kind": "still", "img": "I74", "motion": "out", "year": 2024, "anchor": {"x": 0.5, "y": 0.35}},
+    {"id": "s118", "ch": "ch07", "at": "o06", "kind": "clip", "src": "F15", "in": 717.83, "year": 2024},
+    {"id": "s025_ch07", "ch": "ch07", "at": "ch07_4", "kind": "clip", "src": "F15", "in": 630.0, "year": 2024},
+    {"id": "s027_ch07", "ch": "ch07", "at": "ch07_4:Für", "kind": "clip", "src": "F15", "in": 607.5, "year": 2024},
+    {"id": "s023", "ch": "ch07", "at": "ch07_4:Es", "kind": "clip", "src": "F15", "in": 757.13, "year": 2024},
+    {"id": "s151", "ch": "ch07", "at": "ch07_5:Airbags", "kind": "still", "img": "I91", "motion": "in", "year": 2024, "anchor": {"x": 0.5, "y": 0.3}},
+    {"id": "s032_ch07", "ch": "ch07", "at": "ch07_5:Die", "kind": "still", "img": "I92", "motion": "out", "year": 2024, "anchor": {"x": 0.5, "y": 0.3}},
+    {"id": "s121", "ch": "ch07", "at": "834.3", "kind": "still", "img": "I61", "motion": "in", "year": 2024, "anchor": {"x": 0.5, "y": 0.25}},
+    {"id": "s152", "ch": "ch07", "at": "ch07_8", "kind": "still", "img": "I23", "motion": "in", "year": 2024, "anchor": {"x": 0.55, "y": 0.25}},
+    {"id": "s047_r2", "ch": "ch07", "at": "850.1", "kind": "still", "img": "I62", "motion": "out", "year": 2024, "anchor": {"x": 0.5, "y": 0.25}}
+  ],
+  "remove": []
+}
+```

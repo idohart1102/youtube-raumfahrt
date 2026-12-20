@@ -1,0 +1,517 @@
+{
+ "chapter": "ch07",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch07_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch07_3.s1",
+   "at": "ch07_3",
+   "seg": "ch07_3",
+   "text": "Calypso legt wenige Tage danach ohne Besatzung von der Station ab.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F15@1200.0*",
+     "src": "F15",
+     "start": 1200.0,
+     "end": 1206.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F15@1206.0*",
+     "src": "F15",
+     "start": 1206.0,
+     "end": 1212.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F15@1212.0*",
+     "src": "F15",
+     "start": 1212.0,
+     "end": 1218.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch07_3.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch07_3.s2",
+   "at": "ch07_3:Eine",
+   "seg": "ch07_3",
+   "text": "Eine Folge kurzer Zündstöße bringt sie rasch auf Abstand, damit sich die Steuertriebwerke nicht wieder aufheizen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F15@1206.0*",
+     "src": "F15",
+     "start": 1206.0,
+     "end": 1212.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F15@1218.0*",
+     "src": "F15",
+     "start": 1218.0,
+     "end": 1224.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F15@1224.0*",
+     "src": "F15",
+     "start": 1224.0,
+     "end": 1230.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch07_3.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch07_3.s3",
+   "at": "ch07_3:Suni",
+   "seg": "ch07_3",
+   "text": "Suni Williams sieht ihr von der Station aus nach.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F15@1218.0*",
+     "src": "F15",
+     "start": 1218.0,
+     "end": 1224.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F15@1224.0*",
+     "src": "F15",
+     "start": 1224.0,
+     "end": 1230.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I16",
+     "src": "I16",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch07_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch07_4.s1",
+   "at": "ch07_4",
+   "seg": "ch07_4",
+   "text": "Auf dem Rückweg läuft ein Triebwerk am Servicemodul heißer als erwartet. Dann zündet eines der zwölf Steuertriebwerke der Kapsel gar nicht, ein Fehler, den bis dahin niemand kannte.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F15@2100.0*",
+     "src": "F15",
+     "start": 2100.0,
+     "end": 2105.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F15@2105.0*",
+     "src": "F15",
+     "start": 2105.0,
+     "end": 2110.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F15@2110.0*",
+     "src": "F15",
+     "start": 2110.0,
+     "end": 2115.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch07_4.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch07_4.s2",
+   "at": "ch07_4:Für",
+   "seg": "ch07_4",
+   "text": "Für kurze Zeit verliert die Navigation auch das GPS-Signal. Es ist ein neuer, dritter Fehler, diesmal an der Kapsel selbst.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F15@2100.0*",
+     "src": "F15",
+     "start": 2100.0,
+     "end": 2105.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F15@2105.0*",
+     "src": "F15",
+     "start": 2105.0,
+     "end": 2110.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F15@2115.0*",
+     "src": "F15",
+     "start": 2115.0,
+     "end": 2120.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch07_4.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch07_4.s3",
+   "at": "ch07_4:Mit",
+   "seg": "ch07_4",
+   "text": "Mit genau diesen Düsen hätte Calypso beim Wiedereintritt auch eine Crew stabil halten müssen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F15@2110.0*",
+     "src": "F15",
+     "start": 2110.0,
+     "end": 2115.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F15@2115.0*",
+     "src": "F15",
+     "start": 2115.0,
+     "end": 2120.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F15@2120.0*",
+     "src": "F15",
+     "start": 2120.0,
+     "end": 2125.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch07_5.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch07_5.s1",
+   "at": "ch07_5",
+   "seg": "ch07_5",
+   "text": "Über New Mexico öffnen sich spät am Abend Ortszeit drei Fallschirme.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F16@330.0*",
+     "src": "F16",
+     "start": 330.0,
+     "end": 336.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F16@336.0*",
+     "src": "F16",
+     "start": 336.0,
+     "end": 342.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F16@342.0*",
+     "src": "F16",
+     "start": 342.0,
+     "end": 348.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch07_5.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch07_5.s2",
+   "at": "ch07_5:Airbags",
+   "seg": "ch07_5",
+   "text": "Airbags fangen den Aufprall ab, und Calypso landet sicher in White Sands.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F16@336.0*",
+     "src": "F16",
+     "start": 336.0,
+     "end": 342.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F16@348.0*",
+     "src": "F16",
+     "start": 348.0,
+     "end": 354.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F16@354.0*",
+     "src": "F16",
+     "start": 354.0,
+     "end": 360.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_09.jpg",
+   "id": "ch07_5.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch07_5.s3",
+   "at": "ch07_5:Die",
+   "seg": "ch07_5",
+   "text": "Die Kapsel, der Suni Williams ihren Namen gegeben hat, ist zurück, nur ohne sie.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F16@348.0*",
+     "src": "F16",
+     "start": 348.0,
+     "end": 354.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F16@354.0*",
+     "src": "F16",
+     "start": 354.0,
+     "end": 360.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "I05",
+     "src": "I05",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  },
+  {
+   "page": "page_10.jpg",
+   "id": "ch07_6.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch07_6.s1",
+   "at": "ch07_6",
+   "seg": "ch07_6",
+   "text": "Aus dem All meldet sich Williams eine Woche später in einer Pressekonferenz selbst zu Wort.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F27@180.0*",
+     "src": "F27",
+     "start": 180.0,
+     "end": 185.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F27@185.0*",
+     "src": "F27",
+     "start": 185.0,
+     "end": 190.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F27@190.0*",
+     "src": "F27",
+     "start": 190.0,
+     "end": 195.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_11.jpg",
+   "id": "ch07_7.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch07_7.s1",
+   "at": "ch07_7",
+   "seg": "ch07_7",
+   "text": "Für den Rückflug muss die NASA nun zwei Plätze auf der nächsten regulären Mission freimachen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F21@180.0*",
+     "src": "F21",
+     "start": 180.0,
+     "end": 185.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F21@185.0*",
+     "src": "F21",
+     "start": 185.0,
+     "end": 190.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F21@190.0*",
+     "src": "F21",
+     "start": 190.0,
+     "end": 195.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_12.jpg",
+   "id": "ch07_7.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch07_7.s2",
+   "at": "ch07_7:Zena",
+   "seg": "ch07_7",
+   "text": "Zena Cardman und Stephanie Wilson, beide bereits für Crew-9 eingeteilt, bleiben am Boden.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F21@180.0*",
+     "src": "F21",
+     "start": 180.0,
+     "end": 185.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F21@185.0*",
+     "src": "F21",
+     "start": 185.0,
+     "end": 190.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F21@195.0*",
+     "src": "F21",
+     "start": 195.0,
+     "end": 200.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_13.jpg",
+   "id": "ch07_7.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch07_7.s3",
+   "at": "ch07_7:Die#2",
+   "seg": "ch07_7",
+   "text": "Die Dragon Freedom startet Ende September mit nur zwei Astronauten, Nick Hague und dem Kosmonauten Alexander Gorbunow.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F21@190.0*",
+     "src": "F21",
+     "start": 190.0,
+     "end": 195.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F21@195.0*",
+     "src": "F21",
+     "start": 195.0,
+     "end": 200.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F21@200.0*",
+     "src": "F21",
+     "start": 200.0,
+     "end": 205.0,
+     "still": null
+    }
+   ]
+  }
+ ],
+ "tokens": 22100,
+ "frames": {
+  "file": 80,
+  "cache": 33
+ }
+}

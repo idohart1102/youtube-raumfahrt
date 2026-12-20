@@ -1,0 +1,31 @@
+[CẢNH BÁO QUỸ LƯỢT OPUS v1.2.0] E012: 1058/1400 lượt Opus (cảnh báo ≥ 400, dừng cứng ≥ 1400, Sếp cộng +800) — kiểm tra vòng lặp sớm trước khi chạm trần 1400!
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/docs/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/docs/**) instead (Edit rules cover all file-editing tools).
+Permission allow rule (../../../../IDOHART UNIVERSE/projects/youtube/8. niche Raumfahrt/.claude/settings.local.json): Write(/.agents/skills/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/.agents/skills/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in can end at any time from now until 2026-12-20. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+Sếp ơi, ch05 chưa sửa được gì. `edl.json` và mọi file của tập vẫn y nguyên.
+
+**Bị chặn ở đâu:** phiên này không được cấp quyền cho các thao tác quy trình bắt buộc:
+- Chép `edl.json` sang `/tmp/e012_tools/cand_ch05.json`: bị chặn.
+- Chạy `/tmp/e012_tools/precheck.sh`: bị chặn, kể cả lệnh `--help`.
+- Chạy `.venv/bin/python` (chỉ để đọc): cũng phải xin duyệt.
+- Ghi báo cáo `qa/fix_v5_ch05.md` ngay trong repo: bị chặn nốt.
+
+Luật phiên cấm ghi `edl.json` bằng đường khác và cấm `--apply` khi chưa qua tiền kiểm, nên em dừng. ch02 và các chương khác không bị đụng.
+
+**Phương án em định làm** (đọc từ edl, chưa tiền kiểm, chưa xem khung hình):
+
+| Cảnh | Lỗi phiếu v4 | Đề xuất |
+|---|---|---|
+| s267 (0:01) | **nặng**: tên chương chạm ống van | Lớp van: x 0.5→0.60, y 0.34→0.30, w 0.66→0.54 (đẩy sang phải, lên trên, thu nhỏ). Thêm khung 4 góc và chú thích „Teflondichtung" (gioăng Teflon) bằng HTML/CSS, không SVG. Cần xem ảnh van để lấy tọa độ gioăng. |
+| s159 (0:57) | **nặng**: mốc ngày đè vỏ Starliner | Đổi điểm neo ảnh I39 sang anchor y 1.0 để đáy khung là trời/mây. Nếu I39 không có khoảng trống ở đáy thì phải đổi sang ảnh Starliner ghép trạm khác. Hai ứng viên trong tờ thay là vành ISS, không dùng được. |
+| s273 (1:05) | **nặng**: đầu clip có khung đen | Dời điểm vào qua hết đoạn đen. Phải chạy `shots.py E012 F09` mới biết đoạn đen dài bao lâu. Có thể thay hẳn bằng đoạn F08 cảnh khai hỏa (khai stand_in). |
+| s271, s009_ch04 | nhẹ | Đẩy khung s271 lên để chữ không chạm công nhân. Rút s009_ch04 xuống ≤ 6 s bằng cách dùng lại mô hình doghouse 3D. |
+| s010_ch05 | nhẹ: thiếu stand_in | edl hiện tại **đã có** `stand_in`, không cần sửa. |
+
+Các lỗi còn lại cần tạo ảnh mới qua `gen_images.py`. Phần này là việc của người chạy máy:
+- s109/s268: dựng 2–3 trạng thái gioăng.
+- s002_ch05: tạo lại ảnh van, bản hiện tại là van có tay quay.
+
+**Cần Sếp hoặc MrBeast làm một trong hai việc:**
+1. Cấp quyền cho phiên `sua-noi-dung` đọc, ghi và chạy trong `/tmp/e012_tools/`, chạy được `.venv/bin/python`, và ghi được `qa/` trong repo. Sau đó mở lại phiên ch05.
+2. Hoặc nhờ người chạy máy chạy `shots.py E012 F09` và trích ảnh `e012_ox_valve_poppet_3d` và I39 cho em, để em đặt tọa độ rồi đưa qua tiền kiểm.

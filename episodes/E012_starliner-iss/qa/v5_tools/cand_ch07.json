@@ -1,0 +1,2947 @@
+{
+  "year": 2024,
+  "chapter_bars": {
+    "ch01": {
+      "left": "6. Juni 2024",
+      "right": "200 m vor ISS"
+    },
+    "ch02": {
+      "left": "2014",
+      "right": "2024"
+    },
+    "ch03": {
+      "left": "Mai 2024",
+      "right": "Juni 2024"
+    },
+    "ch04": {
+      "left": "Juni 2024",
+      "right": "Juli 2024"
+    },
+    "ch05": {
+      "left": "Juli 2024",
+      "right": "August 2024"
+    },
+    "ch06": {
+      "left": "24. Aug. 2024",
+      "right": "Entscheidung"
+    },
+    "ch07": {
+      "left": "Ende Aug. 2024",
+      "right": "Freedom dockt an"
+    },
+    "ch08": {
+      "left": "Sept. 2024",
+      "right": "18. März 2025"
+    },
+    "ch09": {
+      "left": "März 2025",
+      "right": "Feb. 2026"
+    },
+    "ch10": {
+      "left": "Herbst 2025",
+      "right": "2028"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s001_ch00",
+      "ch": "ch00",
+      "at": "ch00_1",
+      "kind": "still",
+      "year": 2024,
+      "img": "I01",
+      "anchor": {
+        "x": 0.33,
+        "y": 0.47
+      },
+      "motion": "in"
+    },
+    {
+      "id": "s156",
+      "ch": "ch00",
+      "at": "ch00_1+5.5",
+      "kind": "still",
+      "year": 2024,
+      "img": "I37",
+      "anchor": {
+        "x": 0.6,
+        "y": 0.4
+      },
+      "motion": "in",
+      "hero": {
+        "at": 0.3,
+        "pos": "tl",
+        "kicker": "6. Juni 2024 · 200 m vor der ISS",
+        "head": "5 Triebwerke aus",
+        "tone": "danger"
+      }
+    },
+    {
+      "id": "s003_ch00",
+      "ch": "ch00",
+      "at": "ch00_1:Auftrag",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F01",
+      "in": 178.6
+    },
+    {
+      "id": "s305",
+      "ch": "ch00",
+      "at": "ch00_1:Kommandant",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F01",
+      "in": 307.2
+    },
+    {
+      "id": "s005_ch00",
+      "ch": "ch00",
+      "at": "ch00_2",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F01",
+      "in": 217.0
+    },
+    {
+      "id": "s216",
+      "ch": "ch00",
+      "at": "ch00_2:Fünf",
+      "kind": "still",
+      "year": 2024,
+      "img": "I141",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.12
+      }
+    },
+    {
+      "id": "s306",
+      "ch": "ch00",
+      "at": "ch00_2:Gehorcht",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F01",
+      "in": 225.4
+    },
+    {
+      "id": "s142",
+      "ch": "ch00",
+      "at": "ch00_3",
+      "kind": "still",
+      "year": 2024,
+      "img": "I50",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.4
+      },
+      "motion": "in"
+    },
+    {
+      "id": "s009_ch00",
+      "ch": "ch00",
+      "at": "ch00_3:erst",
+      "kind": "clip",
+      "year": 2025,
+      "src": "F30",
+      "in": 5.0
+    },
+    {
+      "id": "s010_ch00",
+      "ch": "ch00",
+      "at": "ch00_4",
+      "kind": "still",
+      "year": 2024,
+      "img": "I02",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.2
+      },
+      "motion": "in"
+    },
+    {
+      "id": "s011_ch01",
+      "ch": "ch01",
+      "at": "ch01_1",
+      "kind": "illus",
+      "year": 2024,
+      "illus": {
+        "method": "b",
+        "layers": [
+          {
+            "img": "e012_bg_orbit_dark",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0,
+            "depth": 0
+          },
+          {
+            "img": "ch01_1_starliner_cutout",
+            "role": "subject",
+            "x": 0.5,
+            "y": 0.1804,
+            "w": 0.25,
+            "depth": 2
+          }
+        ],
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 0,
+            "s": 1.0,
+            "tilt": 0
+          },
+          "to": {
+            "x": -0.02,
+            "y": 0,
+            "s": 1.03,
+            "tilt": 0
+          }
+        }
+      },
+      "illus_method": "b",
+      "illus_reason": "fallback v5.3: ảnh thật NASA PD tách nền (I03) + nền quỹ đạo 3D (e012_bg_orbit_dark) có chiều sâu trước 2:00",
+      "depth": true
+    },
+    {
+      "id": "s249",
+      "ch": "ch01",
+      "at": 68.4,
+      "kind": "clip",
+      "src": "F29",
+      "in": 69.0,
+      "year": 2024,
+      "ref": "F01"
+    },
+    {
+      "id": "s251",
+      "ch": "ch01",
+      "at": 73.87,
+      "kind": "clip",
+      "src": "F28",
+      "in": 8.0,
+      "year": 2024,
+      "ref": "F01"
+    },
+    {
+      "id": "s013_ch01",
+      "ch": "ch01",
+      "at": "ch01_2",
+      "kind": "clip",
+      "ref": "F01",
+      "src": "F01",
+      "in": 299.3,
+      "year": 2024
+    },
+    {
+      "id": "s253",
+      "ch": "ch01",
+      "at": "ch01_2:Über",
+      "kind": "clip",
+      "src": "F01",
+      "in": 400.0,
+      "year": 2024,
+      "ref": "F01"
+    },
+    {
+      "id": "s160",
+      "ch": "ch01",
+      "at": "o01",
+      "kind": "still",
+      "ref": "I41",
+      "img": "I41",
+      "motion": "out",
+      "year": 2024,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    {
+      "id": "s221",
+      "ch": "ch01",
+      "at": "ch01_3",
+      "kind": "still",
+      "ref": "I145",
+      "img": "I145",
+      "motion": "in",
+      "year": 2024,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.25
+      }
+    },
+    {
+      "id": "s307",
+      "ch": "ch01",
+      "at": 97.4,
+      "kind": "clip",
+      "year": 2024,
+      "src": "F15",
+      "in": 1094.0,
+      "ref": "F15",
+      "stand_in": "Starliner nối ISS ngày 6/9/2024 (trước khi rời trạm), thay khoang lúc mới ghép 6/6/2024; lời chỉ nói “dieselbe Kapsel”, không khẳng định thời điểm"
+    },
+    {
+      "id": "s254",
+      "ch": "ch01",
+      "at": 100.93,
+      "kind": "still",
+      "ref": "I169",
+      "img": "I169",
+      "motion": "in",
+      "year": 2024,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    {
+      "id": "s162",
+      "ch": "ch01",
+      "at": 103.87,
+      "kind": "still",
+      "ref": "I87",
+      "img": "I54",
+      "motion": "out",
+      "year": 2025,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    {
+      "id": "s163",
+      "ch": "ch01",
+      "at": 106.8,
+      "kind": "still",
+      "ref": "F01",
+      "year": 2024,
+      "img": "I36",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    {
+      "id": "s256",
+      "ch": "ch01",
+      "at": 110.5,
+      "kind": "doc",
+      "year": 2026,
+      "img": "D01",
+      "motion": "in",
+      "focus": {
+        "at": 0.5,
+        "x": 0.5,
+        "y": 0.42,
+        "scale": 2.4
+      }
+    },
+    {
+      "id": "s019_ch01",
+      "ch": "ch01",
+      "at": "ch01_4:Wilmore",
+      "kind": "clip",
+      "year": 2025,
+      "src": "F24",
+      "in": 86.95
+    },
+    {
+      "id": "s257",
+      "ch": "ch01",
+      "at": 118.33,
+      "kind": "clip",
+      "ref": "F01",
+      "src": "F01",
+      "in": 170.8,
+      "year": 2024
+    },
+    {
+      "id": "s258",
+      "ch": "ch01",
+      "at": "ch01_4:Damit",
+      "kind": "clip",
+      "src": "F01",
+      "in": 45.2,
+      "year": 2024,
+      "ref": "F01"
+    },
+    {
+      "id": "s168",
+      "ch": "ch01",
+      "at": "ch01_5",
+      "kind": "still",
+      "ref": "I102",
+      "img": "I102",
+      "motion": "in",
+      "year": 2024,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.3
+      }
+    },
+    {
+      "id": "s212",
+      "ch": "ch01",
+      "at": 129.29,
+      "kind": "still",
+      "ref": "I87",
+      "img": "I87",
+      "motion": "out",
+      "year": 2024,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    {
+      "id": "s021_ch01_s2",
+      "ch": "ch01",
+      "at": 131.14,
+      "kind": "clip",
+      "year": 2024,
+      "src": "F04",
+      "in": 137.57
+    },
+    {
+      "id": "s022_ch01",
+      "ch": "ch01",
+      "at": "ch01_5:Aus",
+      "kind": "clip",
+      "src": "F15",
+      "in": 419.6,
+      "year": 2024,
+      "ref": "F15",
+      "stand_in": "Mission Control Houston 6/9/2024 (Starliner còn nối ISS, trước khi rời trạm), thay buổi nghe tiếng lạ từ loa 31/8/2024; lời không chỉ vào hình"
+    },
+    {
+      "id": "s170",
+      "ch": "ch01",
+      "at": "ch01_6",
+      "kind": "still",
+      "ref": "F01",
+      "year": 2024,
+      "img": "I35",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    {
+      "id": "s259",
+      "ch": "ch01",
+      "at": "ch01_6:Weshalb",
+      "kind": "clip",
+      "src": "F15",
+      "in": 1400.0,
+      "year": 2024,
+      "ref": "F15"
+    },
+    {
+      "id": "s161",
+      "ch": "ch01",
+      "at": "ch01_6:Spur",
+      "kind": "still",
+      "ref": "I40",
+      "img": "I40",
+      "motion": "in",
+      "year": 2024,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    {
+      "id": "s146",
+      "ch": "ch02",
+      "at": "ch02_1",
+      "kind": "still",
+      "year": 2014,
+      "img": "I29",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.45
+      }
+    },
+    {
+      "id": "s147",
+      "ch": "ch02",
+      "at": 163.88,
+      "kind": "still",
+      "year": 2014,
+      "img": "I30",
+      "motion": "left"
+    },
+    {
+      "id": "s148",
+      "ch": "ch02",
+      "at": 167.18,
+      "kind": "still",
+      "img": "I44",
+      "motion": "in",
+      "year": 2014,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.4
+      }
+    },
+    {
+      "id": "s053",
+      "ch": "ch02",
+      "at": "ch02_1:Beide",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F03",
+      "in": 404.13,
+      "stand_in": "Startrampe CFT 2024, allgemein unter Erklaerung Festpreisvertrag 2014"
+    },
+    {
+      "id": "s003_ch02",
+      "ch": "ch02",
+      "at": "ch02_2",
+      "kind": "clip",
+      "year": 2019,
+      "src": "F10",
+      "in": 180.6,
+      "infocard": {
+        "type": "time",
+        "text": "20. Dezember 2019 · Testflug OFT-1",
+        "at": 0.5
+      }
+    },
+    {
+      "id": "s001",
+      "ch": "ch02",
+      "at": "ch02_2:Borduhr",
+      "kind": "clip",
+      "year": 2019,
+      "src": "F10",
+      "in": 765.0
+    },
+    {
+      "id": "s149",
+      "ch": "ch02",
+      "at": "ch02_2:Ein",
+      "kind": "still",
+      "year": 2020,
+      "img": "I31",
+      "motion": "in"
+    },
+    {
+      "id": "s006_ch02",
+      "ch": "ch02",
+      "at": "ch02_3",
+      "kind": "still",
+      "year": 2019,
+      "img": "I20",
+      "motion": "in"
+    },
+    {
+      "id": "s007_ch02",
+      "ch": "ch02",
+      "at": "ch02_3:Dieselbe",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F05",
+      "in": 6.07
+    },
+    {
+      "id": "s008_ch02",
+      "ch": "ch02",
+      "at": "ch02_4",
+      "kind": "clip",
+      "year": 2022,
+      "src": "F12",
+      "in": 90.6,
+      "stand_in": "F12 lăn bệ OFT-2 năm 2022 thay bệ năm 2021 (±1 năm); lời không chỉ vào hình"
+    },
+    {
+      "id": "s002",
+      "ch": "ch02",
+      "at": "ch02_4:Feuchtigkeit",
+      "kind": "clip",
+      "year": 2022,
+      "src": "F12",
+      "in": 34.2,
+      "stand_in": "OFT-2-Kapsel am Turm 2022, nicht der Ventilfehler 2021"
+    },
+    {
+      "id": "s010_ch02",
+      "ch": "ch02",
+      "at": "ch02_4:Die#3",
+      "kind": "clip",
+      "year": 2022,
+      "src": "F13",
+      "in": 175.8,
+      "infocard": {
+        "type": "time",
+        "text": "20. Mai 2022 · Testflug OFT-2",
+        "at": 0.5
+      }
+    },
+    {
+      "id": "s011_ch02",
+      "ch": "ch02",
+      "at": "ch02_5",
+      "kind": "still",
+      "year": 2020,
+      "img": "I21",
+      "motion": "right"
+    },
+    {
+      "id": "s013",
+      "ch": "ch02",
+      "at": "ch02_5:Zudem",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F14",
+      "in": 388.61
+    },
+    {
+      "id": "s171",
+      "ch": "ch02",
+      "at": "ch02_5:Der#2",
+      "kind": "still",
+      "img": "I45",
+      "motion": "in",
+      "year": 2023,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.3
+      }
+    },
+    {
+      "id": "s041",
+      "ch": "ch02",
+      "at": "ch02_6",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F20",
+      "in": 13.63
+    },
+    {
+      "id": "s015_ch02",
+      "ch": "ch02",
+      "at": "ch02_6:Boeing",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F05",
+      "in": 56.3
+    },
+    {
+      "id": "s054",
+      "ch": "ch02",
+      "at": "ch02_6:Jede",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F05",
+      "in": 50.28
+    },
+    {
+      "id": "s017_ch02",
+      "ch": "ch02",
+      "at": "ch02_7",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F05",
+      "in": 16.3
+    },
+    {
+      "id": "s172",
+      "ch": "ch03",
+      "at": "ch03_1",
+      "kind": "still",
+      "img": "I32",
+      "motion": "in",
+      "year": 2024,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.2
+      }
+    },
+    {
+      "id": "s002_ch03",
+      "ch": "ch03",
+      "at": "ch03_1:Beide",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F06",
+      "in": 30.8
+    },
+    {
+      "id": "s003_ch03",
+      "ch": "ch03",
+      "at": "ch03_1:dritte",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F06",
+      "in": 46.0
+    },
+    {
+      "id": "s004_ch03",
+      "ch": "ch03",
+      "at": "ch03_1:Wilmore#2",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F07",
+      "in": 134.4
+    },
+    {
+      "id": "s005_ch03",
+      "ch": "ch03",
+      "at": "ch03_2",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F05",
+      "in": 119.8
+    },
+    {
+      "id": "s108",
+      "ch": "ch03",
+      "at": "ch03_2:Gordon",
+      "kind": "still",
+      "img": "I107",
+      "motion": "out",
+      "year": 2024,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.3
+      }
+    },
+    {
+      "id": "s007_ch03",
+      "ch": "ch03",
+      "at": "ch03_2:Zwei",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F03",
+      "in": 190.8
+    },
+    {
+      "id": "s008_ch03",
+      "ch": "ch03",
+      "at": "ch03_3",
+      "kind": "clip",
+      "src": "F05",
+      "in": 179.5,
+      "year": 2024
+    },
+    {
+      "id": "s040",
+      "ch": "ch03",
+      "at": "ch03_3:Beim#2",
+      "kind": "clip",
+      "src": "F05",
+      "in": 131.19,
+      "year": 2024
+    },
+    {
+      "id": "s173",
+      "ch": "ch03",
+      "at": "ch03_3:knapp",
+      "kind": "still",
+      "img": "I49",
+      "motion": "in",
+      "year": 2024,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.25
+      }
+    },
+    {
+      "id": "s011_ch03",
+      "ch": "ch03",
+      "at": "ch03_4",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F04",
+      "in": 21.7
+    },
+    {
+      "id": "s011_ch03_r2",
+      "ch": "ch03",
+      "at": 309.0,
+      "kind": "clip",
+      "year": 2024,
+      "src": "F04",
+      "in": 23.9
+    },
+    {
+      "id": "s004",
+      "ch": "ch03",
+      "at": "ch03_4:Heliumleck",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F03",
+      "in": 41.4
+    },
+    {
+      "id": "s013_ch03",
+      "ch": "ch03",
+      "at": "ch03_4:NASA",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F05",
+      "in": 25.3
+    },
+    {
+      "id": "s018_ch01",
+      "ch": "ch03",
+      "at": "ch03_4:Nach#2",
+      "kind": "still",
+      "year": 2023,
+      "img": "I14",
+      "motion": "out"
+    },
+    {
+      "id": "s015_ch03",
+      "ch": "ch03",
+      "at": "ch03_4:Die#2",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F05",
+      "in": 31.56
+    },
+    {
+      "id": "s016_ch03",
+      "ch": "ch03",
+      "at": "ch03_5",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F03",
+      "in": 600.7,
+      "infocard": {
+        "type": "time",
+        "text": "5. Juni 2024 · 10:52 Uhr EDT · SLC-41",
+        "at": 0.5
+      }
+    },
+    {
+      "id": "s017_ch03",
+      "ch": "ch03",
+      "at": "o02",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F03",
+      "in": 133.87
+    },
+    {
+      "id": "s218",
+      "ch": "ch03",
+      "at": "ch03_6",
+      "kind": "still",
+      "year": 2024,
+      "img": "I142",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    {
+      "id": "s157",
+      "ch": "ch03",
+      "at": "ch03_6:Während",
+      "kind": "still",
+      "year": 2024,
+      "img": "I22",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.4
+      }
+    },
+    {
+      "id": "s217",
+      "ch": "ch03",
+      "at": "ch03_7",
+      "kind": "still",
+      "year": 2024,
+      "img": "I143",
+      "motion": "out",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "s006",
+      "ch": "ch03",
+      "at": "ch03_7:An#2",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F01",
+      "in": 500.0
+    },
+    {
+      "id": "s223",
+      "ch": "ch03",
+      "at": "ch03_7:Calypso",
+      "kind": "still",
+      "img": "I147",
+      "motion": "in",
+      "year": 2024,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    {
+      "id": "s220",
+      "ch": "ch03",
+      "at": "ch03_7:vier#2",
+      "kind": "still",
+      "img": "I148",
+      "motion": "out",
+      "year": 2024,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    {
+      "id": "s001_ch04",
+      "ch": "ch04",
+      "at": "ch04_1",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F05",
+      "in": 199.55,
+      "stand_in": "Starliner OFT-2 2022"
+    },
+    {
+      "id": "s002_ch04",
+      "ch": "ch04",
+      "at": "ch04_1:Bei#2",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F01",
+      "in": 57.55
+    },
+    {
+      "id": "s263",
+      "ch": "ch04",
+      "at": "ch04_1:Vor",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F16",
+      "in": 202.0,
+      "stand_in": "Khoang hồi quy CFT lúc vào khí quyển 7/9/2024 (camera hồng ngoại), không phải mô-đun dịch vụ đang cháy; lời không khẳng định hình là mô-đun."
+    },
+    {
+      "id": "s004_ch04",
+      "ch": "ch04",
+      "at": "ch04_1:Was",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F16",
+      "in": 261.87,
+      "stand_in": "Khoang hồi quy CFT hạ dù 7/9/2024 (hồng ngoại); lời không khẳng định hình là mô-đun dịch vụ."
+    },
+    {
+      "id": "s005_ch04",
+      "ch": "ch04",
+      "at": "ch04_1:Calypso",
+      "kind": "still",
+      "year": 2024,
+      "img": "I07",
+      "anchor": {
+        "x": 0.45,
+        "y": 0.72
+      },
+      "motion": "in"
+    },
+    {
+      "id": "s042",
+      "ch": "ch04",
+      "at": "ch04_2",
+      "kind": "clip",
+      "year": 2022,
+      "src": "F13",
+      "in": 79.3,
+      "stand_in": "OFT-2 trên quỹ đạo 2022"
+    },
+    {
+      "id": "s042_b",
+      "ch": "ch04",
+      "at": 417.7,
+      "kind": "clip",
+      "year": 2019,
+      "src": "F09",
+      "in": 36.81
+    },
+    {
+      "id": "s042_c",
+      "ch": "ch04",
+      "at": 421.6,
+      "kind": "clip",
+      "year": 2019,
+      "src": "F09",
+      "in": 25.2
+    },
+    {
+      "id": "s311",
+      "ch": "ch04",
+      "at": "ch04_3",
+      "kind": "still",
+      "year": 2019,
+      "img": "I85",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.6
+      },
+      "stand_in": "Thử thoát hiểm trên bệ của Starliner ở White Sands 11/2019 (động cơ thoát hiểm + OMAC khai hỏa), không phải tàu CFT; lời không khẳng định hình là tàu CFT."
+    },
+    {
+      "id": "s025_ch01",
+      "ch": "ch04",
+      "at": 430.6,
+      "kind": "still",
+      "year": 2023,
+      "img": "I15"
+    },
+    {
+      "id": "s264",
+      "ch": "ch04",
+      "at": "ch04_3:Die#3",
+      "kind": "clip",
+      "year": 2019,
+      "src": "F08",
+      "in": 72.5,
+      "stand_in": "Bắn thử mô-đun dịch vụ Starliner (mẫu thử) ở White Sands 22-23/5/2019, không phải đợt thử 7/2024 hay tàu CFT; lời không khẳng định hình là đợt 2024."
+    },
+    {
+      "id": "s178a",
+      "ch": "ch04",
+      "at": "ch04_4",
+      "kind": "still",
+      "year": 2024,
+      "img": "I05",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.45
+      }
+    },
+    {
+      "id": "s265",
+      "ch": "ch04",
+      "at": 444.3,
+      "kind": "clip",
+      "year": 2019,
+      "src": "F08",
+      "in": 20.3,
+      "stand_in": "Bắn thử mô-đun dịch vụ Starliner (mẫu thử) ở White Sands 22-23/5/2019, không phải đợt thử 7/2024 hay tàu CFT; lời không khẳng định hình là đợt 2024."
+    },
+    {
+      "id": "s265c",
+      "ch": "ch04",
+      "at": 449.03,
+      "kind": "clip",
+      "year": 2019,
+      "src": "F08",
+      "in": 28.0,
+      "stand_in": "Bắn thử mô-đun dịch vụ Starliner (mẫu thử) ở White Sands 22-23/5/2019, không phải đợt thử 7/2024 hay tàu CFT; lời không khẳng định hình là đợt 2024."
+    },
+    {
+      "id": "s265b",
+      "ch": "ch04",
+      "at": 452.0,
+      "kind": "clip",
+      "year": 2024,
+      "src": "F28",
+      "in": 24.0
+    },
+    {
+      "id": "s312",
+      "ch": "ch04",
+      "at": 455.3,
+      "kind": "clip",
+      "year": 2019,
+      "src": "F08",
+      "in": 41.0,
+      "stand_in": "Bắn thử mô-đun dịch vụ Starliner (mẫu thử) ở White Sands 22-23/5/2019, không phải đợt thử 7/2024 hay tàu CFT; lời không khẳng định hình là đợt 2024."
+    },
+    {
+      "id": "s015",
+      "ch": "ch04",
+      "at": "ch04_4:Wilmore",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F17",
+      "in": 84.25
+    },
+    {
+      "id": "s012_ch04",
+      "ch": "ch04",
+      "at": "ch04_5",
+      "kind": "clip",
+      "year": 2019,
+      "src": "F08",
+      "in": 34.52,
+      "stand_in": "Bắn thử mô-đun dịch vụ Starliner (mẫu thử) ở White Sands 22-23/5/2019, không phải đợt thử 7/2024 hay tàu CFT; lời không khẳng định hình là đợt 2024."
+    },
+    {
+      "id": "s184",
+      "ch": "ch04",
+      "at": 469.45,
+      "kind": "still",
+      "year": 2022,
+      "img": "I86",
+      "stand_in": "Ghép mô-đun dịch vụ mới với khoang Starliner OFT-2 (KSC 3/2022), không phải phần cứng CFT; lời không khẳng định"
+    },
+    {
+      "id": "s267",
+      "ch": "ch05",
+      "at": "ch05_1",
+      "kind": "illus",
+      "year": 2024,
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "e012_bg_studio_dark",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0
+          },
+          {
+            "img": "e012_ox_valve_poppet_3d",
+            "role": "subject",
+            "x": 0.56,
+            "y": 0.3,
+            "w": 0.54
+          }
+        ]
+      },
+      "illus_method": "c",
+      "illus_reason": "Van oxy hóa poppet của động cơ RCS có gioăng Teflon (F20): không có ảnh thật bên trong van; mặt cắt 3D Technical Studio Model, nối tiếp sang trạng thái gioăng phồng."
+    },
+    {
+      "id": "s109",
+      "ch": "ch05",
+      "at": 487.6,
+      "kind": "clip",
+      "year": 2019,
+      "src": "F09",
+      "in": 29.1,
+      "stand_in": "Starliner Servicemodul von unten, Montage 2019"
+    },
+    {
+      "id": "s268",
+      "ch": "ch05",
+      "at": 489.4,
+      "kind": "illus",
+      "year": 2024,
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "e012_bg_studio_dark",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0
+          },
+          {
+            "img": "e012_ox_valve_seal_swollen_3d",
+            "role": "subject",
+            "x": 0.5,
+            "y": 0.4,
+            "w": 0.66
+          }
+        ]
+      },
+      "illus_method": "c",
+      "illus_reason": "Gioăng Teflon mềm, phồng, trồi vào đường dẫn, bóp dòng oxy hóa (F20): cùng mô hình van ở trạng thái quá nhiệt."
+    },
+    {
+      "id": "s002_ch05",
+      "ch": "ch05",
+      "at": "ch05_1:Zugleich",
+      "kind": "illus",
+      "year": 2024,
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "e012_bg_studio_dark",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0
+          },
+          {
+            "img": "e012_oxline_vapor_bubbles_3d",
+            "role": "subject",
+            "x": 0.5,
+            "y": 0.42,
+            "w": 0.62
+          }
+        ]
+      },
+      "illus_method": "c",
+      "illus_reason": "Oxy hóa bay hơi thành bọt khí trong ống, không có tư liệu; mặt cắt 3D ống dẫn có bọt khí."
+    },
+    {
+      "id": "s274",
+      "ch": "ch05",
+      "at": "ch05_2",
+      "kind": "illus",
+      "year": 2024,
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "e012_bg_studio_dark",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0
+          },
+          {
+            "img": "e012_doghouse_pod_3d",
+            "role": "subject",
+            "x": 0.5,
+            "y": 0.3874,
+            "w": 0.66
+          }
+        ]
+      },
+      "illus_method": "c",
+      "illus_reason": "Hundehütte cách nhiệt giữ ấm đường dẫn (F13, F20a): mô hình 3D cụm doghouse trên module dịch vụ."
+    },
+    {
+      "id": "s270",
+      "ch": "ch05",
+      "at": "ch05_2:Beim",
+      "kind": "illus",
+      "year": 2024,
+      "illus": {
+        "method": "c",
+        "layers": [
+          {
+            "img": "e012_bg_studio_dark",
+            "role": "bg",
+            "x": 0.5,
+            "y": 0.5,
+            "w": 1.0
+          },
+          {
+            "img": "e012_doghouse_heat_trapped_3d",
+            "role": "subject",
+            "x": 0.5,
+            "y": 0.36,
+            "w": 0.5
+          }
+        ]
+      },
+      "illus_method": "c",
+      "illus_reason": "Nghịch lý bình giữ nhiệt (F20a): lớp cách nhiệt doghouse giữ nhiệt bên trong, OMAC bên cạnh nung thêm; không có ảnh thật mặt cắt."
+    },
+    {
+      "id": "s061",
+      "ch": "ch05",
+      "at": "ch05_2:Die#6",
+      "kind": "clip",
+      "year": 2019,
+      "src": "F08",
+      "in": 51.1,
+      "stand_in": "Hundehütte (Doghouse) am Starliner-Servicemodul-Testmodul, Heißfeuertest White Sands 2019"
+    },
+    {
+      "id": "s271",
+      "ch": "ch05",
+      "at": "ch05_3",
+      "kind": "clip",
+      "year": 2019,
+      "src": "F09",
+      "in": 31.6,
+      "stand_in": "Khoang + mô-đun dịch vụ Starliner lắp ráp 2019, không phải CFT"
+    },
+    {
+      "id": "s009_ch04",
+      "ch": "ch05",
+      "at": 524.9,
+      "kind": "still",
+      "img": "I26",
+      "year": 2022,
+      "stand_in": "Mô-đun dịch vụ Starliner OFT-2 (KSC 3/2022) với các doghouse, không phải phần cứng CFT; lời không khẳng định"
+    },
+    {
+      "id": "s309",
+      "ch": "ch05",
+      "at": "ch05_4",
+      "kind": "clip",
+      "year": 2019,
+      "src": "F08",
+      "in": 110.8,
+      "stand_in": "Steuerdüsen des Servicemodul-Testmoduls feuern nacheinander, Heißfeuertest White Sands 2019; lời không khẳng định là lần thử 7/2024 ở trạm"
+    },
+    {
+      "id": "s166",
+      "ch": "ch05",
+      "at": 539.0,
+      "kind": "still",
+      "year": 2024,
+      "img": "I100",
+      "motion": "out",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.25
+      }
+    },
+    {
+      "id": "s273",
+      "ch": "ch05",
+      "at": 542.82,
+      "kind": "clip",
+      "year": 2019,
+      "src": "F08",
+      "in": 132.1,
+      "stand_in": "Testteam im Kontrollraum, Heißfeuertest White Sands 2019; lời không khẳng định là đội 2024"
+    },
+    {
+      "id": "s167",
+      "ch": "ch05",
+      "at": 546.6,
+      "kind": "still",
+      "year": 2024,
+      "img": "I111",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.2
+      }
+    },
+    {
+      "id": "s008_ch00",
+      "ch": "ch05",
+      "at": 549.82,
+      "kind": "still",
+      "year": 2024,
+      "img": "I08",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.15
+      }
+    },
+    {
+      "id": "s008_ch05",
+      "ch": "ch05",
+      "at": "ch05_5",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F14",
+      "in": 376.8
+    },
+    {
+      "id": "s009_ch05",
+      "ch": "ch05",
+      "at": "ch05_5:Unklar",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F14",
+      "in": 5.0
+    },
+    {
+      "id": "s010_ch05",
+      "ch": "ch05",
+      "at": "ch05_5:Bei#3",
+      "kind": "clip",
+      "year": 2019,
+      "src": "F08",
+      "in": 122.37,
+      "stand_in": "Kontrollraum des Testteams, Heißfeuertest White Sands 2019"
+    },
+    {
+      "id": "s011_ch05",
+      "ch": "ch05",
+      "at": "ch05_5:Mit",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F14",
+      "in": 360.0
+    },
+    {
+      "id": "s016_ch01",
+      "ch": "ch05",
+      "at": "ch05_6",
+      "kind": "still",
+      "year": 2024,
+      "img": "I03",
+      "motion": "out"
+    },
+    {
+      "id": "s001_ch06",
+      "ch": "ch06",
+      "at": "ch06_1",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F14b",
+      "in": 30.0
+    },
+    {
+      "id": "s302",
+      "ch": "ch06",
+      "at": "ch06_1:Die#2",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F14b",
+      "in": 95.0
+    },
+    {
+      "id": "s275",
+      "ch": "ch06",
+      "at": "ch06_1:Wilmore",
+      "year": 2024,
+      "kind": "clip",
+      "src": "F17",
+      "in": 140.0
+    },
+    {
+      "id": "s276",
+      "ch": "ch06",
+      "at": "ch06_1:Bill",
+      "year": 2024,
+      "kind": "clip",
+      "src": "F14b",
+      "in": 175.0
+    },
+    {
+      "id": "s277",
+      "ch": "ch06",
+      "at": "o03",
+      "year": 2024,
+      "kind": "clip",
+      "src": "F14b",
+      "in": 214.9
+    },
+    {
+      "id": "s224",
+      "ch": "ch06",
+      "at": "ch06_2",
+      "year": 2024,
+      "kind": "still",
+      "img": "I46",
+      "motion": "out",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.85
+      }
+    },
+    {
+      "id": "s278",
+      "ch": "ch06",
+      "at": "ch06_2:Auf",
+      "year": 2024,
+      "kind": "clip",
+      "src": "F14b",
+      "in": 400.5
+    },
+    {
+      "id": "s279",
+      "ch": "ch06",
+      "at": "ch06_2:Für#2",
+      "year": 2024,
+      "kind": "clip",
+      "src": "F01",
+      "in": 201.5,
+      "stand_in": "Starliner CFT bay tự do lúc tiếp cận 6.6.2024 (khai hỏa RCS) thay chuyến về; lời ở thể giả định „müssten“"
+    },
+    {
+      "id": "s018",
+      "ch": "ch06",
+      "at": "ch06_2:Bewiesen",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F17",
+      "in": 38.32
+    },
+    {
+      "id": "s280",
+      "ch": "ch06",
+      "at": "ch06_3",
+      "year": 2024,
+      "kind": "still",
+      "img": "I75",
+      "motion": "in",
+      "focus": {
+        "at": 0.5,
+        "x": 0.58,
+        "y": 0.55,
+        "scale": 2.4
+      }
+    },
+    {
+      "id": "s191",
+      "ch": "ch06",
+      "at": "ch06_3:Für#2",
+      "year": 2024,
+      "kind": "still",
+      "img": "I77",
+      "motion": "out",
+      "focus": {
+        "at": 0.5,
+        "x": 0.22,
+        "y": 0.4,
+        "scale": 2.4
+      },
+      "stand_in": "Crew Dragon chụp từ ISS 2024 (cùng chuỗi iss071e0479xx); không có ảnh nội thất Endeavour có giấy phép"
+    },
+    {
+      "id": "s150",
+      "ch": "ch06",
+      "at": "ch06_3:Ihre",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F17",
+      "in": 30.04
+    },
+    {
+      "id": "s193",
+      "ch": "ch06",
+      "at": "ch06_4",
+      "kind": "still",
+      "img": "I166",
+      "motion": "out",
+      "year": 2024,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    {
+      "id": "s014_ch06",
+      "ch": "ch06",
+      "at": "ch06_4:Stattdessen",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F17",
+      "in": 131.5
+    },
+    {
+      "id": "s113",
+      "ch": "ch06",
+      "at": "ch06_5",
+      "kind": "still",
+      "year": 2024,
+      "img": "P04",
+      "motion": "in"
+    },
+    {
+      "id": "s138",
+      "ch": "ch06",
+      "at": "o04",
+      "year": 2024,
+      "kind": "clip",
+      "src": "F14",
+      "in": 540.0
+    },
+    {
+      "id": "s045",
+      "ch": "ch07",
+      "at": "ch07_1",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F17",
+      "in": 151.8
+    },
+    {
+      "id": "s045_b",
+      "ch": "ch07",
+      "at": 715.24,
+      "kind": "still",
+      "year": 2024,
+      "img": "I99",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "s300",
+      "ch": "ch07",
+      "at": "o05",
+      "kind": "still",
+      "year": 2024,
+      "stand_in": "Starliner an der ISS, Juni 2024 (Funkspruch 31.08.2024 ohne Kamerabild)",
+      "img": "I39",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.0
+      },
+      "motion": "out"
+    },
+    {
+      "id": "s117",
+      "ch": "ch07",
+      "at": 726.77,
+      "kind": "still",
+      "year": 2024,
+      "img": "I170",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "stand_in": "Wilmore auf der ISS 2024 (Raumanzug-Wartung), nicht der 31.08."
+    },
+    {
+      "id": "s046",
+      "ch": "ch07",
+      "at": "ch07_2",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F17",
+      "in": 100.1
+    },
+    {
+      "id": "s058",
+      "ch": "ch07",
+      "at": "ch07_2:Die#4",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F17",
+      "in": 159.35
+    },
+    {
+      "id": "s058_c",
+      "ch": "ch07",
+      "at": 741.35,
+      "kind": "clip",
+      "year": 2024,
+      "src": "F17",
+      "in": 163.94
+    },
+    {
+      "id": "s058_b",
+      "ch": "ch07",
+      "at": 745.9,
+      "kind": "clip",
+      "year": 2024,
+      "src": "F17",
+      "in": 93.05
+    },
+    {
+      "id": "s021_ch07",
+      "ch": "ch07",
+      "at": "ch07_3",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F15",
+      "in": 1200.0
+    },
+    {
+      "id": "s195",
+      "ch": "ch07",
+      "at": "ch07_3:Eine",
+      "kind": "still",
+      "img": "I74",
+      "motion": "out",
+      "year": 2024,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    {
+      "id": "s023_ch07",
+      "ch": "ch07",
+      "at": "ch07_3:Suni",
+      "kind": "still",
+      "year": 2024,
+      "img": "I16"
+    },
+    {
+      "id": "s232",
+      "ch": "ch07",
+      "at": "o06",
+      "kind": "still",
+      "year": 2024,
+      "img": "I140",
+      "motion": "out",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    {
+      "id": "s025_ch07",
+      "ch": "ch07",
+      "at": "ch07_4",
+      "kind": "clip",
+      "src": "F15",
+      "in": 630.0,
+      "year": 2024
+    },
+    {
+      "id": "s008",
+      "ch": "ch07",
+      "at": "ch07_4:Dann",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F15",
+      "in": 2105.0
+    },
+    {
+      "id": "s233",
+      "ch": "ch07",
+      "at": "ch07_4:Für",
+      "kind": "still",
+      "year": 2024,
+      "img": "I139",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    {
+      "id": "s023",
+      "ch": "ch07",
+      "at": "ch07_4:Es",
+      "kind": "still",
+      "year": 2024,
+      "img": "I127",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.3
+      },
+      "motion": "in"
+    },
+    {
+      "id": "s029_ch07",
+      "ch": "ch07",
+      "at": "ch07_4:Mit",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F16",
+      "in": 125.0
+    },
+    {
+      "id": "s030_ch07",
+      "ch": "ch07",
+      "at": "ch07_5",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F16",
+      "in": 385.3
+    },
+    {
+      "id": "s281",
+      "ch": "ch07",
+      "at": "ch07_5:Airbags",
+      "kind": "still",
+      "year": 2024,
+      "img": "I90",
+      "anchor": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "motion": "in"
+    },
+    {
+      "id": "s032_ch07",
+      "ch": "ch07",
+      "at": "ch07_5:Die",
+      "kind": "still",
+      "img": "I28",
+      "motion": "out",
+      "year": 2024,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.0
+      }
+    },
+    {
+      "id": "s024",
+      "ch": "ch07",
+      "at": "ch07_6:Williams",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F27",
+      "in": 837.7
+    },
+    {
+      "id": "s119",
+      "ch": "ch07",
+      "at": "o07",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F27",
+      "in": 420.05
+    },
+    {
+      "id": "s036_ch07",
+      "ch": "ch07",
+      "at": "ch07_7",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F20",
+      "in": 69.23
+    },
+    {
+      "id": "s120",
+      "ch": "ch07",
+      "at": "ch07_7:Zena",
+      "kind": "still",
+      "year": 2024,
+      "img": "P08",
+      "motion": "in"
+    },
+    {
+      "id": "s038_ch07",
+      "ch": "ch07",
+      "at": "ch07_7:Die#2",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F21",
+      "in": 195.0
+    },
+    {
+      "id": "s301",
+      "ch": "ch07",
+      "at": "ch07_7:Nick",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F20",
+      "in": 19.9
+    },
+    {
+      "id": "s197",
+      "ch": "ch07",
+      "at": "ch07_8",
+      "kind": "still",
+      "img": "I163",
+      "motion": "out",
+      "year": 2024,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    {
+      "id": "s293",
+      "ch": "ch07",
+      "at": 853.67,
+      "kind": "still",
+      "year": 2024,
+      "img": "I164",
+      "motion": "none",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.0
+      }
+    },
+    {
+      "id": "s122",
+      "ch": "ch08",
+      "at": "ch08",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F21",
+      "in": 179.05
+    },
+    {
+      "id": "s122b",
+      "ch": "ch08",
+      "at": "ch08_1:Kommando",
+      "kind": "still",
+      "year": 2024,
+      "img": "I17",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    {
+      "id": "s002_ch08",
+      "ch": "ch08",
+      "at": "ch08_1:Oleg",
+      "kind": "still",
+      "year": 2022,
+      "img": "P10",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.15
+      },
+      "motion": "out"
+    },
+    {
+      "id": "s199",
+      "ch": "ch08",
+      "at": "ch08_2",
+      "kind": "still",
+      "dur": 5.9,
+      "img": "I94",
+      "motion": "in",
+      "year": 2024,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.4
+      }
+    },
+    {
+      "id": "s004_ch08",
+      "ch": "ch08",
+      "at": "ch08_2:Zusammen",
+      "kind": "clip",
+      "year": 2025,
+      "src": "F18",
+      "in": 14.6
+    },
+    {
+      "id": "s006_ch08",
+      "ch": "ch08",
+      "at": "ch08_2:Zusammen+2.5",
+      "kind": "clip",
+      "year": 2025,
+      "src": "F18",
+      "in": 26.8
+    },
+    {
+      "id": "s006b_ch08",
+      "ch": "ch08",
+      "at": 883.7,
+      "kind": "clip",
+      "year": 2025,
+      "src": "F18",
+      "in": 50.2
+    },
+    {
+      "id": "s007_ch08",
+      "ch": "ch08",
+      "at": "ch08_3",
+      "kind": "clip",
+      "year": 2025,
+      "src": "F19",
+      "in": 44.5,
+      "infocard": {
+        "type": "time",
+        "text": "30. Januar 2025 · Außeneinsatz US-EVA 92",
+        "at": 0.3
+      }
+    },
+    {
+      "id": "s008_ch08",
+      "ch": "ch08",
+      "at": "ch08_3:Danach",
+      "kind": "still",
+      "year": 2025,
+      "img": "I06",
+      "anchor": {
+        "x": 0.55,
+        "y": 0.5
+      },
+      "motion": "left"
+    },
+    {
+      "id": "s303",
+      "ch": "ch08",
+      "at": "ch08_3:Den",
+      "kind": "still",
+      "year": 2001,
+      "img": "P11",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.3
+      }
+    },
+    {
+      "id": "s153",
+      "ch": "ch08",
+      "at": "ch08_4",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F17",
+      "in": 202.3
+    },
+    {
+      "id": "s298",
+      "ch": "ch08",
+      "at": "ch08_4:betreut",
+      "kind": "clip",
+      "year": 2024,
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "src": "F17",
+      "in": 207.9
+    },
+    {
+      "id": "s304",
+      "ch": "ch08",
+      "at": "ch08_4:Europas",
+      "kind": "still",
+      "year": 2024,
+      "img": "I165",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "s050",
+      "ch": "ch08",
+      "at": "ch08_4:Solange",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F05",
+      "in": 38.23
+    },
+    {
+      "id": "s050_x1",
+      "ch": "ch08",
+      "at": "ch08_4:Crew",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F21",
+      "in": 58.0
+    },
+    {
+      "id": "s012_ch08",
+      "ch": "ch08",
+      "at": "ch08_5",
+      "kind": "clip",
+      "year": 2025,
+      "src": "F18",
+      "in": 18.7
+    },
+    {
+      "id": "s051",
+      "ch": "ch08",
+      "at": "ch08_5:mit",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F27",
+      "in": 214.0
+    },
+    {
+      "id": "s139",
+      "ch": "ch08",
+      "at": 934.03,
+      "kind": "clip",
+      "year": 2024,
+      "src": "F27",
+      "in": 398.3
+    },
+    {
+      "id": "s240",
+      "ch": "ch08",
+      "at": 939.06,
+      "kind": "still",
+      "year": 2024,
+      "img": "I167",
+      "motion": "in",
+      "anchor": {
+        "x": 0.6,
+        "y": 0.4
+      }
+    },
+    {
+      "id": "s310",
+      "ch": "ch08",
+      "at": 941.58,
+      "kind": "still",
+      "year": 2024,
+      "img": "P02",
+      "motion": "in",
+      "anchor": {
+        "x": 0.4,
+        "y": 0.3
+      }
+    },
+    {
+      "id": "s014_ch08",
+      "ch": "ch08",
+      "at": "ch08_5:Die#3",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F17",
+      "in": 180.5
+    },
+    {
+      "id": "s015_ch08",
+      "ch": "ch08",
+      "at": "ch08_6",
+      "kind": "clip",
+      "year": 2025,
+      "src": "F22",
+      "in": 300.0,
+      "infocard": {
+        "type": "time",
+        "text": "16. März 2025 · Ankunft Crew-10",
+        "at": 0.3
+      }
+    },
+    {
+      "id": "s201",
+      "ch": "ch08",
+      "at": 956.3,
+      "kind": "still",
+      "dur": 6.6,
+      "img": "I96",
+      "motion": "in",
+      "year": 2025,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    {
+      "id": "s202",
+      "ch": "ch08",
+      "at": "ch08_6:Vor",
+      "kind": "still",
+      "dur": 8.2,
+      "img": "I55",
+      "motion": "in",
+      "year": 2025,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.3
+      }
+    },
+    {
+      "id": "s202_x1",
+      "ch": "ch08",
+      "at": "ch08_6:und#2",
+      "kind": "clip",
+      "year": 2025,
+      "src": "F30",
+      "in": 123.0
+    },
+    {
+      "id": "s203",
+      "ch": "ch08",
+      "at": 973.833,
+      "kind": "still",
+      "dur": 9.9,
+      "img": "I19",
+      "motion": "in",
+      "year": 2025,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    {
+      "id": "s001_ch09",
+      "ch": "ch09",
+      "at": "ch09",
+      "kind": "clip",
+      "year": 2025,
+      "src": "F30",
+      "in": 72.0
+    },
+    {
+      "id": "s028",
+      "ch": "ch09",
+      "at": "ch09_2",
+      "kind": "clip",
+      "year": 2025,
+      "src": "F30",
+      "in": 97.9
+    },
+    {
+      "id": "s003_ch09",
+      "ch": "ch09",
+      "at": "ch09_3",
+      "kind": "clip",
+      "src": "F24",
+      "in": 316.5,
+      "year": 2025
+    },
+    {
+      "id": "s004_ch09",
+      "ch": "ch09",
+      "at": "ch09_3:Presse",
+      "kind": "clip",
+      "year": 2025,
+      "src": "F24",
+      "in": 269.3
+    },
+    {
+      "id": "s005_ch09",
+      "ch": "ch09",
+      "at": "ch09_4",
+      "kind": "clip",
+      "year": 2025,
+      "src": "F24",
+      "in": 216.2
+    },
+    {
+      "id": "s005_ch09_p2",
+      "ch": "ch09",
+      "at": 1030.04,
+      "kind": "clip",
+      "year": 2025,
+      "src": "F24",
+      "in": 222.07
+    },
+    {
+      "id": "s029",
+      "ch": "ch09",
+      "at": 1042.967,
+      "kind": "clip",
+      "year": 2025,
+      "src": "F24",
+      "in": 4.2
+    },
+    {
+      "id": "s029_z2",
+      "ch": "ch09",
+      "at": 1047.8,
+      "kind": "clip",
+      "year": 2025,
+      "src": "F24",
+      "in": 186.3
+    },
+    {
+      "id": "s283",
+      "ch": "ch09",
+      "at": "ch09_6",
+      "kind": "doc",
+      "year": 2026,
+      "img": "D04",
+      "motion": "in",
+      "focus": {
+        "at": 0.3,
+        "x": 0.45,
+        "y": 0.17,
+        "scale": 2.4
+      }
+    },
+    {
+      "id": "s246",
+      "ch": "ch09",
+      "at": 1056.44,
+      "kind": "still",
+      "year": 2026,
+      "img": "I176",
+      "motion": "in",
+      "anchor": {
+        "x": 0.33,
+        "y": 0.35
+      }
+    },
+    {
+      "id": "s031",
+      "ch": "ch09",
+      "at": "ch09_6:Die#2",
+      "kind": "clip",
+      "year": 2025,
+      "src": "F30",
+      "in": 43.3
+    },
+    {
+      "id": "s032",
+      "ch": "ch09",
+      "at": "ch09_6:Als#2",
+      "kind": "doc",
+      "year": 2026,
+      "img": "D02",
+      "motion": "in",
+      "focus": {
+        "at": 0.3,
+        "x": 0.4,
+        "y": 0.55,
+        "scale": 2.4
+      }
+    },
+    {
+      "id": "s010_ch09",
+      "ch": "ch09",
+      "at": "ch09_7",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F28",
+      "in": 0.0,
+      "motion": "in",
+      "anchor": {
+        "x": 0.42,
+        "y": 0.6
+      }
+    },
+    {
+      "id": "s010c_ch09",
+      "ch": "ch09",
+      "at": 1081.6,
+      "kind": "clip",
+      "year": 2024,
+      "src": "F29",
+      "in": 152.8
+    },
+    {
+      "id": "s299",
+      "ch": "ch09",
+      "at": 1086.3,
+      "kind": "clip",
+      "year": 2024,
+      "src": "F29",
+      "in": 163.4
+    },
+    {
+      "id": "s295",
+      "ch": "ch09",
+      "at": "ch09_7:Erst",
+      "kind": "still",
+      "year": 2026,
+      "img": "I88",
+      "motion": "in"
+    },
+    {
+      "id": "s204",
+      "ch": "ch09",
+      "at": "ch09_8",
+      "kind": "still",
+      "year": 2026,
+      "img": "I179",
+      "motion": "in",
+      "anchor": {
+        "x": 0.7,
+        "y": 0.45
+      },
+      "stand_in": "Jared Isaacman (đúng người), Farnborough 07/2026, khác dịp; lời không khẳng định cảnh"
+    },
+    {
+      "id": "s296",
+      "ch": "ch09",
+      "at": 1099.22,
+      "kind": "still",
+      "year": 2014,
+      "img": "I34",
+      "motion": "in"
+    },
+    {
+      "id": "s013_ch09",
+      "ch": "ch09",
+      "at": "ch09_8:Die#2",
+      "kind": "still",
+      "year": 2024,
+      "img": "I110",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.45
+      }
+    },
+    {
+      "id": "s014_ch09",
+      "ch": "ch09",
+      "at": "ch09_9",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F06",
+      "in": 65.0
+    },
+    {
+      "id": "s015_ch09",
+      "ch": "ch09",
+      "at": "ch09_9:Wilmore",
+      "kind": "clip",
+      "year": 2025,
+      "src": "F24",
+      "in": 251.5
+    },
+    {
+      "id": "s287",
+      "ch": "ch09",
+      "at": 1124.3,
+      "kind": "still",
+      "year": 2026,
+      "img": "I180",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.25
+      }
+    },
+    {
+      "id": "s214",
+      "ch": "ch10",
+      "at": "ch10_1",
+      "kind": "still",
+      "year": 2024,
+      "img": "I38",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.3
+      }
+    },
+    {
+      "id": "s002_ch10",
+      "ch": "ch10",
+      "at": "ch10_1:Die#3",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F05",
+      "in": 185.3
+    },
+    {
+      "id": "s229",
+      "ch": "ch10",
+      "at": 1147.1,
+      "kind": "still",
+      "year": 2024,
+      "img": "I124",
+      "motion": "out",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      },
+      "stand_in": "Starliner CFT 2024 beim Heben in der VIF (Stand-in für künftige Starliner-Flüge); lời không khẳng định hình là chuyến chở hàng"
+    },
+    {
+      "id": "s059",
+      "ch": "ch10",
+      "at": 1150.8,
+      "kind": "clip",
+      "year": 2024,
+      "src": "F01",
+      "in": 848.0
+    },
+    {
+      "id": "s288",
+      "ch": "ch10",
+      "at": 1153.0,
+      "kind": "still",
+      "year": 2019,
+      "img": "I84",
+      "motion": "in",
+      "anchor": {
+        "x": 0.78,
+        "y": 0.5
+      },
+      "stand_in": "Starliner Pad Abort Test 2019: Bahn- und Lageregelungstriebwerke der Hundehütten zünden (Stand-in cho phần cứng doghouse/van trước sửa đổi); lời nói về sửa đổi, không khẳng định hình là bản mới"
+    },
+    {
+      "id": "s230a",
+      "ch": "ch10",
+      "at": "ch10_2:Nach",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F01",
+      "in": 840.5
+    },
+    {
+      "id": "s230",
+      "ch": "ch10",
+      "at": 1160.6,
+      "kind": "still",
+      "year": 2024,
+      "img": "I125",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      },
+      "stand_in": "Starliner CFT 2024 beim Heben in der VIF (Stand-in cho Starliner-1); lời không khẳng định hình là Starliner-1"
+    },
+    {
+      "id": "s297",
+      "ch": "ch10",
+      "at": 1163.27,
+      "kind": "still",
+      "year": 2024,
+      "img": "I92",
+      "stand_in": "Starliner CFT không người lái hạ cánh White Sands 7/9/2024 thay chuyến Starliner-1 không người lái; lời không khẳng định hình là Starliner-1"
+    },
+    {
+      "id": "s209",
+      "ch": "ch10",
+      "at": "ch10_3",
+      "kind": "still",
+      "year": 2024,
+      "img": "I112",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    {
+      "id": "s007_ch10",
+      "ch": "ch10",
+      "at": "ch10_3:Um",
+      "kind": "clip",
+      "year": 2022,
+      "src": "F13",
+      "in": 223.25
+    },
+    {
+      "id": "s008_ch10",
+      "ch": "ch10",
+      "at": "ch10_4",
+      "kind": "clip",
+      "year": 2023,
+      "src": "F26",
+      "in": 190.15
+    },
+    {
+      "id": "s210",
+      "ch": "ch10",
+      "at": "ch10_4:Airbus",
+      "kind": "still",
+      "year": 2021,
+      "img": "I81",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    {
+      "id": "s211",
+      "ch": "ch10",
+      "at": "ch10_4:Beim",
+      "kind": "still",
+      "img": "I33",
+      "motion": "out",
+      "year": 2022,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.4
+      }
+    },
+    {
+      "id": "s036",
+      "ch": "ch10",
+      "at": "ch10_4:Vergleichen",
+      "kind": "clip",
+      "year": 2023,
+      "src": "F25",
+      "in": 36.7,
+      "stand_in": "Khoang Orion Artemis II tại KSC 2023, dưới câu so sánh Orion với Starliner"
+    },
+    {
+      "id": "s036b",
+      "ch": "ch10",
+      "at": "ch10_4:und#2",
+      "kind": "still",
+      "year": 2021,
+      "img": "I83",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.45
+      }
+    },
+    {
+      "id": "s219",
+      "ch": "ch10",
+      "at": "ch10_5",
+      "kind": "still",
+      "year": 2024,
+      "img": "I146",
+      "motion": "in",
+      "anchor": {
+        "x": 0.45,
+        "y": 0.3
+      }
+    },
+    {
+      "id": "s247",
+      "ch": "ch10",
+      "at": "ch10_5:Wilmore#2",
+      "kind": "still",
+      "year": 2024,
+      "img": "P01",
+      "motion": "in",
+      "anchor": {
+        "x": 0.52,
+        "y": 0.45
+      }
+    },
+    {
+      "id": "s014_ch10",
+      "ch": "ch10",
+      "at": "ch10_6",
+      "kind": "clip",
+      "year": 2025,
+      "src": "F19",
+      "in": 97.5
+    },
+    {
+      "id": "s015_ch10",
+      "ch": "ch10",
+      "at": "ch10_6:Sie",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F16",
+      "in": 329.0
+    },
+    {
+      "id": "s308",
+      "ch": "ch10",
+      "at": "ch10_7",
+      "kind": "doc",
+      "year": 2026,
+      "img": "D03",
+      "motion": "in",
+      "focus": {
+        "at": 0.3,
+        "x": 0.45,
+        "y": 0.12,
+        "scale": 2.4
+      }
+    },
+    {
+      "id": "s289",
+      "ch": "ch10",
+      "at": "ch10_7:Rund",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F28",
+      "in": 84.0
+    },
+    {
+      "id": "s290",
+      "ch": "ch10",
+      "at": 1246.37,
+      "kind": "clip",
+      "year": 2024,
+      "src": "F01",
+      "in": 290.0
+    },
+    {
+      "id": "s215",
+      "ch": "ch10",
+      "at": 1249.57,
+      "kind": "still",
+      "year": 2024,
+      "img": "I152",
+      "motion": "out",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      }
+    },
+    {
+      "id": "s238",
+      "ch": "ch10",
+      "at": 1252.77,
+      "kind": "still",
+      "year": 2024,
+      "img": "I151",
+      "motion": "in",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.1
+      }
+    },
+    {
+      "id": "s039",
+      "ch": "ch10",
+      "at": "ch10_8:Aber",
+      "kind": "clip",
+      "year": 2024,
+      "src": "F04",
+      "in": 66.11
+    },
+    {
+      "id": "s291",
+      "ch": "ch10",
+      "at": 1258.5,
+      "kind": "clip",
+      "year": 2024,
+      "src": "F15",
+      "in": 1900.0,
+      "stand_in": "Starliner CFT không người lái trôi xa ISS 6/9/2024, nền tối cho phần kết/end screen; lời không chỉ vào hình"
+    }
+  ],
+  "cards": [],
+  "quotes": [],
+  "music": [
+    {
+      "file": "tension/slow-pulse-rapid-unscheduled-disassembly.mp3",
+      "from": "ch00_1-0.5",
+      "to": "ch02_1-1.0",
+      "gain_db": -22
+    },
+    {
+      "file": "neutral/bed-icelandic-arpeggios.mp3",
+      "from": "ch02_1-1.0",
+      "to": "ch03_1-1.0",
+      "gain_db": -23
+    },
+    {
+      "file": "tension/cinematic-in-battery.mp3",
+      "from": "ch03_1-1.0",
+      "to": "ch04_1-1.0",
+      "gain_db": -22
+    },
+    {
+      "file": "tension/cinematic-standoff.mp3",
+      "from": "ch04_1-1.0",
+      "to": "ch05_1-1.0",
+      "gain_db": -22
+    },
+    {
+      "file": "mystery/space-ambient-singularity.mp3",
+      "from": "ch05_1-1.0",
+      "to": "ch06_1-1.0",
+      "gain_db": -22
+    },
+    {
+      "file": "tension/ambient-obon-fog.mp3",
+      "from": "ch06_1-1.0",
+      "to": "ch07_1-1.0",
+      "gain_db": -22
+    },
+    {
+      "file": "mystery/space-ambient-aether.mp3",
+      "from": "ch07_1-1.0",
+      "to": "ch08_1-1.0",
+      "gain_db": -22
+    },
+    {
+      "file": "calm/reflective-red-shift.mp3",
+      "from": "ch08_1-1.0",
+      "to": "ch09_1-1.0",
+      "gain_db": -23
+    },
+    {
+      "file": "calm/reflective-natural-light.mp3",
+      "from": "ch09_1-1.0",
+      "to": "ch10_1-1.0",
+      "gain_db": -23
+    },
+    {
+      "file": "hopeful/ambient-spaghettification.mp3",
+      "from": "ch10_1-1.0",
+      "to": "video_end",
+      "gain_db": -22
+    }
+  ],
+  "sfx": [
+    {
+      "name": "subhit",
+      "at": "ch01-0.2",
+      "vol": 0.12
+    },
+    {
+      "name": "whoosh",
+      "at": "ch01+0.0",
+      "vol": 0.09
+    },
+    {
+      "name": "subhit",
+      "at": "ch02-0.2",
+      "vol": 0.12
+    },
+    {
+      "name": "whoosh",
+      "at": "ch02+0.0",
+      "vol": 0.09
+    },
+    {
+      "name": "subhit",
+      "at": "ch03-0.2",
+      "vol": 0.12
+    },
+    {
+      "name": "whoosh",
+      "at": "ch03+0.0",
+      "vol": 0.09
+    },
+    {
+      "name": "subhit",
+      "at": "ch04-0.2",
+      "vol": 0.12
+    },
+    {
+      "name": "whoosh",
+      "at": "ch04+0.0",
+      "vol": 0.09
+    },
+    {
+      "name": "subhit",
+      "at": "ch05-0.2",
+      "vol": 0.12
+    },
+    {
+      "name": "whoosh",
+      "at": "ch05+0.0",
+      "vol": 0.09
+    },
+    {
+      "name": "subhit",
+      "at": "ch06-0.2",
+      "vol": 0.12
+    },
+    {
+      "name": "whoosh",
+      "at": "ch06+0.0",
+      "vol": 0.09
+    },
+    {
+      "name": "subhit",
+      "at": "ch07-0.2",
+      "vol": 0.12
+    },
+    {
+      "name": "whoosh",
+      "at": "ch07+0.0",
+      "vol": 0.09
+    },
+    {
+      "name": "subhit",
+      "at": "ch08-0.2",
+      "vol": 0.12
+    },
+    {
+      "name": "whoosh",
+      "at": "ch08+0.0",
+      "vol": 0.09
+    },
+    {
+      "name": "subhit",
+      "at": "ch09-0.2",
+      "vol": 0.12
+    },
+    {
+      "name": "whoosh",
+      "at": "ch09+0.0",
+      "vol": 0.09
+    },
+    {
+      "name": "subhit",
+      "at": "ch10-0.2",
+      "vol": 0.12
+    },
+    {
+      "name": "whoosh",
+      "at": "ch10+0.0",
+      "vol": 0.09
+    },
+    {
+      "name": "quindar_in",
+      "at": "o01-0.15",
+      "vol": 0.08
+    },
+    {
+      "name": "quindar_out",
+      "at": "o01$+0.05",
+      "vol": 0.08
+    },
+    {
+      "name": "quindar_in",
+      "at": "o05-0.15",
+      "vol": 0.08
+    },
+    {
+      "name": "quindar_out",
+      "at": "o05$+0.05",
+      "vol": 0.08
+    },
+    {
+      "name": "quindar_in",
+      "at": "o06-0.15",
+      "vol": 0.08
+    },
+    {
+      "name": "quindar_out",
+      "at": "o06$+0.05",
+      "vol": 0.08
+    },
+    {
+      "name": "quindar_in",
+      "at": "o08-0.15",
+      "vol": 0.08
+    },
+    {
+      "name": "quindar_out",
+      "at": "o08$+0.05",
+      "vol": 0.08
+    },
+    {
+      "name": "whoosh",
+      "at": "ch01_1",
+      "vol": 0.06
+    },
+    {
+      "name": "whoosh",
+      "at": "ch02_1",
+      "vol": 0.06
+    },
+    {
+      "name": "whoosh",
+      "at": "ch02_1:Beide",
+      "vol": 0.06
+    },
+    {
+      "name": "whoosh",
+      "at": "ch02_6",
+      "vol": 0.06
+    },
+    {
+      "name": "whoosh",
+      "at": "ch02_6:Jede",
+      "vol": 0.06
+    },
+    {
+      "name": "whoosh",
+      "at": "ch04_2",
+      "vol": 0.06
+    },
+    {
+      "name": "whoosh",
+      "at": "ch04_4",
+      "vol": 0.06
+    },
+    {
+      "name": "whoosh",
+      "at": "ch05_1",
+      "vol": 0.06
+    },
+    {
+      "name": "whoosh",
+      "at": "ch05_1:Zugleich",
+      "vol": 0.06
+    },
+    {
+      "name": "whoosh",
+      "at": "ch05_3",
+      "vol": 0.06
+    },
+    {
+      "name": "whoosh",
+      "at": "ch06_3:Für#2",
+      "vol": 0.06
+    },
+    {
+      "name": "whoosh",
+      "at": "ch06_3:Ihre",
+      "vol": 0.06
+    },
+    {
+      "name": "whoosh",
+      "at": "ch07_1",
+      "vol": 0.06
+    },
+    {
+      "name": "whoosh",
+      "at": "ch07_2",
+      "vol": 0.06
+    }
+  ],
+  "bed": []
+}

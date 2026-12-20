@@ -1,0 +1,40 @@
+{
+ "chapter": "thay",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "s122b",
+   "size": [
+    1434,
+    680
+   ],
+   "tokens": 1300,
+   "moc": "s122b",
+   "at": "ch08_1:Kommando",
+   "seg": "ch08_1",
+   "text": "",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "P02",
+     "src": "P02",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "P10",
+     "src": "P10",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    }
+   ]
+  }
+ ],
+ "tokens": 1300,
+ "frames": {
+  "cache": 2
+ }
+}

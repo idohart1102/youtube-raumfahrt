@@ -1,0 +1,107 @@
+```json
+{
+  "scenes": [
+    {"id": "s001_ch08", "ch": "ch08", "at": "ch08", "kind": "still", "src": "P02", "year": 2024, "motion": "in", "anchor": {"x": 0.45, "y": 0.35}},
+    {"id": "s002_ch08", "ch": "ch08", "at": "ch08_1:Oleg", "kind": "still", "src": "P10", "year": 2023, "motion": "in", "anchor": {"x": 0.5, "y": 0.3}, "infocard": {"type": "person", "text": "Oleg Kononenko · Kosmonaut", "at": "ch08_1:Oleg+0.5"}},
+    {"id": "s003_ch08", "ch": "ch08", "at": "ch08_2", "kind": "illus", "year": 2024, "illus": {"method": "c", "layers": [{"img": "e012_ch08_frachter_dragon_progress_3d", "role": "subject"}]}, "illus_reason": "Câu khẳng định tàu hàng Mỹ và Nga; tờ ứng viên F18 chỉ có cảnh thí nghiệm trong trạm, không có tàu hàng → sa bàn 3D thay vì chọn cảnh gần đúng (H.2, H.4 #8)"},
+    {"id": "s004_ch08", "ch": "ch08", "at": "ch08_2:Zusammen", "kind": "clip", "src": "F18", "in": 12.0, "year": 2024},
+    {"id": "s005_ch08", "ch": "ch08", "at": "ch08_2:Zusammen+2.5", "kind": "clip", "src": "F18", "in": 15.4, "year": 2024},
+    {"id": "s006_ch08", "ch": "ch08", "at": "ch08_2:Zusammen+5.0", "kind": "clip", "src": "F18", "in": 22.3, "year": 2024},
+    {"id": "s007_ch08", "ch": "ch08", "at": "ch08_3", "kind": "clip", "src": "F19", "in": 44.5, "year": 2025, "infocard": {"type": "milestone", "text": "30. Januar 2025 · Außeneinsatz US-EVA 92", "at": "ch08_3+0.5"}},
+    {"id": "s008_ch08", "ch": "ch08", "at": "ch08_3:Danach", "kind": "still", "src": "I06", "year": 2025, "motion": "in", "anchor": {"x": 0.55, "y": 0.5}},
+    {"id": "s009_ch08", "ch": "ch08", "at": "ch08_4", "kind": "illus", "year": 2025, "illus": {"method": "c", "layers": [{"img": "e012_ch08_columbus_iss_3d", "role": "subject"}]}, "illus_reason": "Không có tư liệu Columbus/Col-CC trong bảng phủ; sa bàn 3D module Columbus gắn vào ISS, callout Oberpfaffenhofen (F42)"},
+    {"id": "s010_ch08", "ch": "ch08", "at": "ch08_4:Europas", "kind": "illus", "year": 2025, "illus": {"method": "c", "layers": [{"img": "e012_ch08_dragon_us_segment_3d", "role": "subject"}]}, "illus_reason": "Giải thích chỗ ngồi châu Âu đi qua phía Mỹ, hiện chỉ Crew Dragon chở người; không có tư liệu thật cho ý trừu tượng này"},
+    {"id": "s011_ch08", "ch": "ch08", "at": "ch08_4:Für", "kind": "illus", "year": 2025, "illus": {"method": "c", "layers": [{"img": "e012_ch08_dragon_4sitze_3d", "role": "subject"}]}, "illus_reason": "Mỗi ghế đều quý: mặt cắt 3D 4 ghế Crew Dragon; khối minh họa liền ch08_4 = 24,2 s (< 30 s)"},
+    {"id": "s012_ch08", "ch": "ch08", "at": "ch08_5", "kind": "clip", "src": "F18", "in": 18.7, "year": 2024},
+    {"id": "s013_ch08", "ch": "ch08", "at": "ch08_5:mit", "kind": "illus", "year": 2025, "illus": {"method": "c", "layers": [{"img": "e012_ch08_iss_freedom_angedockt_3d", "role": "subject"}]}, "illus_reason": "Hình CNN bị cấm (Q05 không PD); bác bỏ chữ 'gestrandet' bằng dữ kiện: Freedom đang cập trạm, là chuyến về của cả tổ; cắt Wilmore thật ở trước để khối minh họa không nối liền với ch08_4 quá 30 s"},
+    {"id": "s014_ch08", "ch": "ch08", "at": "ch08_5:Die#3", "kind": "clip", "src": "F17", "in": 180.5, "year": 2024},
+    {"id": "s015_ch08", "ch": "ch08", "at": "ch08_6", "kind": "clip", "src": "F22", "in": 300.0, "year": 2025, "push": {"from": 1.0, "to": 2.05, "anchor": {"x": 0.67, "y": 0.44}}, "infocard": {"type": "milestone", "text": "16. März 2025 · Ankunft Crew-10", "at": "ch08_6+0.5"}},
+    {"id": "s016_ch08", "ch": "ch08", "at": "ch08_6:Vor", "kind": "clip", "src": "F30", "in": 60.5, "year": 2025},
+    {"id": "s017_ch08", "ch": "ch08", "at": "ch08_6:Delfine", "kind": "clip", "src": "F30", "in": 121.0, "year": 2025},
+
+    {"id": "s001_ch09", "ch": "ch09", "at": "ch09", "kind": "clip", "src": "F30", "in": 72.0, "year": 2025},
+    {"id": "s002_ch09", "ch": "ch09", "at": "ch09_2", "kind": "clip", "src": "F30", "in": 125.0, "year": 2025},
+    {"id": "s003_ch09", "ch": "ch09", "at": "ch09_3", "kind": "clip", "src": "F24", "in": 12.5, "year": 2025, "infocard": {"type": "milestone", "text": "31. März 2025 · Pressekonferenz", "at": "ch09_3+0.5"}},
+    {"id": "s004_ch09", "ch": "ch09", "at": "ch09_3:Presse", "kind": "clip", "src": "F24", "in": 19.0, "year": 2025},
+    {"id": "s005_ch09", "ch": "ch09", "at": "ch09_4", "kind": "clip", "src": "F24", "in": 270.3, "year": 2025},
+    {"id": "s006_ch09", "ch": "ch09", "at": "o10$", "kind": "clip", "src": "F24", "in": 278.0, "year": 2025},
+    {"id": "s007_ch09", "ch": "ch09", "at": "ch09_6", "kind": "doc", "src": "D01", "year": 2026, "motion": "in", "anchor": {"x": 0.5, "y": 0.12}},
+    {"id": "s008_ch09", "ch": "ch09", "at": "ch09_6:Die#2", "kind": "clip", "src": "F30", "in": 79.0, "year": 2025},
+    {"id": "s009_ch09", "ch": "ch09", "at": "ch09_6:Als#2", "kind": "illus", "year": 2024, "illus": {"method": "c", "layers": [{"img": "e012_ch09_doghouse_teflon_3d", "role": "subject"}]}, "illus_reason": "Nguyên nhân kỹ thuật (gioăng Teflon biến dạng, chất oxy hóa bay hơi trong ống nóng) không có tư liệu thật; D01 chỉ có trang bìa → sa bàn 3D cụm động cơ doghouse"},
+    {"id": "s010_ch09", "ch": "ch09", "at": "ch09_7", "kind": "clip", "src": "F28", "in": 0.0, "year": 2024, "push": {"from": 1.0, "to": 1.15, "anchor": {"x": 0.3, "y": 0.45}}, "caption": "Starliner beim Anflug auf die ISS, Juni 2024"},
+    {"id": "s011_ch09", "ch": "ch09", "at": "ch09_7:Erst", "kind": "doc", "src": "D01", "year": 2026, "motion": "out", "anchor": {"x": 0.5, "y": 0.3}},
+    {"id": "s012_ch09", "ch": "ch09", "at": "ch09_8", "kind": "still", "src": "P06", "year": 2026, "motion": "in", "anchor": {"x": 0.33, "y": 0.6}, "infocard": {"type": "person", "text": "Jared Isaacman · NASA-Administrator", "at": "ch09_8+0.5"}},
+    {"id": "s013_ch09", "ch": "ch09", "at": "ch09_8:Die#2", "kind": "still", "src": "I19", "year": 2025, "motion": "in", "anchor": {"x": 0.5, "y": 0.35}, "stand_in": "NASA-Leitung verfolgt die Wasserung Crew-9 (18.03.2025); steht für 'die Behörde', Lời không khẳng định cảnh này là quyết định nào"},
+    {"id": "s014_ch09", "ch": "ch09", "at": "ch09_9", "kind": "clip", "src": "F06", "in": 65.0, "year": 2024},
+    {"id": "s015_ch09", "ch": "ch09", "at": "ch09_9:Wilmore", "kind": "clip", "src": "F06", "in": 80.0, "year": 2024},
+    {"id": "s016_ch09", "ch": "ch09", "at": "ch09_9:Wir", "kind": "doc", "src": "D01", "year": 2026, "motion": "left", "anchor": {"x": 0.5, "y": 0.5}}
+  ],
+  "chapter_bars": [
+    {"ch": "ch08", "title": "Neun Monate", "at": "ch08"},
+    {"ch": "ch09", "title": "Die Verantwortung", "at": "ch09"}
+  ],
+  "illustrations_needed": [
+    {
+      "img": "e012_ch08_frachter_dragon_progress_3d",
+      "scene": "s003_ch08", "at": "ch08_2", "dur_s": 5.9, "method": "c", "kind": "sabaan",
+      "subject": "3D Technical Studio Model: ISS thu nhỏ ở giữa, một Cargo Dragon (SpaceX, vỏ trắng, mũi mở) đang tiến về cổng phía Mỹ và một Progress MS (Nga, thân xanh lá ô liu bọc MLI, 2 cánh pin mặt trời) đang tiến về cổng phía Nga. Hai tàu ở hai bên khung, cùng hướng về trạm.",
+      "materials": "ISS: module trắng sứ matte-satin, giàn kim loại xám, pin mặt trời vàng đồng/xanh cobalt có lưới cell; Cargo Dragon: vỏ trắng, dải tản nhiệt đen; Progress MS: MLI xanh ô liu mờ, pin xanh cobalt",
+      "refs": "ảnh NASA Cargo Dragon CRS-31 (11/2024) và Progress MS-29 (11/2024) cập ISS",
+      "camera": "dolly chậm vào trạm, 2 tàu dịch vào 3-5 %; chủ thể cách đáy ≥ 180 px",
+      "callouts": ["USA", "Russland"],
+      "style": "rim-light #8fd3ff trên nền #05080f, studio mềm 2 nguồn, rõ là mô hình, không hạt phim, không lens flare",
+      "facts": "lời ch08_2.s1 (nói chung, không nêu tên chuyến)"
+    },
+    {
+      "img": "e012_ch08_columbus_iss_3d",
+      "scene": "s009_ch08", "at": "ch08_4", "dur_s": 7.8, "method": "c", "kind": "sabaan",
+      "subject": "3D Technical Studio Model module Columbus của ESA (trụ trắng, đầu mút có khung giá thí nghiệm bên ngoài) gắn vào Harmony; phần còn lại của ISS mờ dần ra sau. Callout kỹ thuật v5.9 (neo + gập 45°) nối từ Columbus sang khung nhỏ góc trái: 'Oberpfaffenhofen · DLR'.",
+      "materials": "vỏ Columbus trắng sứ satin có tấm chống thiên thạch xám nhạt, giá thí nghiệm ngoài kim loại tối, MLI vàng mờ ở khớp nối",
+      "refs": "ảnh NASA/ESA Columbus trên ISS (sau 2008), sơ đồ ESA-COL",
+      "camera": "quay quanh 10° rồi push-in nhẹ vào Columbus",
+      "callouts": ["Columbus", "Oberpfaffenhofen · DLR"],
+      "facts": "F42"
+    },
+    {
+      "img": "e012_ch08_dragon_us_segment_3d",
+      "scene": "s010_ch08", "at": "ch08_4:Europas", "dur_s": 9.7, "method": "c", "kind": "sabaan",
+      "subject": "3D Technical Studio Model phía Mỹ của ISS (Harmony) có một Crew Dragon cập cổng trước; cổng chờ Starliner bên cạnh để trống, không có tàu. Khung 4 góc (brackets v5.9) bao Crew Dragon.",
+      "materials": "Crew Dragon: vỏ trắng sứ, thân dưới đen, nắp mũi mở; Harmony trắng satin",
+      "refs": "ảnh NASA Crew Dragon cập Harmony 2024-2025",
+      "camera": "pan ngang chậm từ cổng trống sang Dragon",
+      "callouts": ["Crew Dragon"],
+      "facts": "lời ch08_4.s2-s3; F42"
+    },
+    {
+      "img": "e012_ch08_dragon_4sitze_3d",
+      "scene": "s011_ch08", "at": "ch08_4:Für", "dur_s": 6.7, "method": "c", "kind": "sabaan",
+      "subject": "Mặt cắt 3D Technical Studio Model khoang Crew Dragon nhìn nghiêng, thấy 4 ghế (vỏ ghế trắng-xám, đệm đen) xếp hàng dưới bảng màn hình; một ghế được khung 4 góc làm nổi. Không người, không mặt người.",
+      "materials": "ghế: vỏ composite trắng-xám, đệm đen; bảng điều khiển màn hình tối; vỏ khoang trắng satin",
+      "refs": "ảnh NASA nội thất Crew Dragon (Crew-9)",
+      "camera": "push-in chậm vào hàng ghế",
+      "callouts": [],
+      "facts": "lời ch08_4.s4 (Gerst, Maurer, Sieber chỉ nói trong lời, không đặt tên trên hình)"
+    },
+    {
+      "img": "e012_ch08_iss_freedom_angedockt_3d",
+      "scene": "s013_ch08", "at": "ch08_5:mit", "dur_s": 15.5, "method": "c", "kind": "sabaan",
+      "subject": "3D Technical Studio Model toàn ISS nhìn 3/4, Crew Dragon 'Freedom' cập trạm được rim-light làm nổi: chuyến về của tổ luôn ở đó. Không chữ trích dẫn trên hình (không chép lời), không logo CNN, không hình CNN.",
+      "materials": "như bộ ISS ở s003_ch08 (dùng lại asset, đổi góc máy và ánh sáng để không trùng); Freedom vỏ trắng sứ, thân dưới đen",
+      "refs": "ảnh NASA Crew-9 Dragon Freedom cập ISS (09/2024-03/2025)",
+      "camera": "quay quanh chậm 15° trong 15 s, kết thúc push-in vào Freedom ở 'vorbereitet und entschlossen'",
+      "callouts": ["Freedom"],
+      "facts": "Q05 (chỉ diễn giải bằng lời), F35"
+    },
+    {
+      "img": "e012_ch09_doghouse_teflon_3d",
+      "scene": "s009_ch09", "at": "ch09_6:Als#2", "dur_s": 8.2, "method": "c", "kind": "sabaan",
+      "subject": "Mặt cắt 3D Technical Studio Model một cụm động cơ 'doghouse' của mô-đun dịch vụ Starliner: các động cơ đẩy nhỏ, ống dẫn chất oxy hóa đỏ cam ánh nhiệt, van poppet với gioăng Teflon biến dạng (phồng méo) được khung 4 góc làm nổi; hơi chất oxy hóa thể hiện bằng làn khí mờ trong ống. KHÁC bố cục và góc máy so với mọi sa bàn doghouse ở các chương trước (luật cứng 8); có asset doghouse trong asset_library thì dùng lại PNG nhưng dựng góc mới.",
+      "materials": "vỏ doghouse kim loại xám tối, MLI vàng mờ, ống titan xám, gioăng Teflon trắng đục, vùng nóng chuyển cam",
+      "refs": "hình báo cáo NASA PIT 19/02/2026 (D01) và ảnh mô-đun dịch vụ Starliner của Boeing/NASA",
+      "camera": "push-in chậm từ doghouse vào van, 2 nhịp: 'Teflondichtungen' → 'Oxidator'",
+      "callouts": ["Teflondichtung", "Oxidatorleitung"],
+      "facts": "F38, lời ch09_6.s3"
+    }
+  ]
+}
+```

@@ -1,0 +1,439 @@
+{
+ "chapter": "ch01",
+ "pages": [
+  {
+   "page": "page_01.jpg",
+   "id": "ch01_2.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_2.s1",
+   "at": "ch01_2",
+   "seg": "ch01_2",
+   "text": "Mit mehr als einer Stunde Verspätung dockt Starliner schließlich an der Station an.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F28@50.0*",
+     "src": "F28",
+     "start": 50.0,
+     "end": 55.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F28@55.0*",
+     "src": "F28",
+     "start": 55.0,
+     "end": 60.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F28@60.0*",
+     "src": "F28",
+     "start": 60.0,
+     "end": 65.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_02.jpg",
+   "id": "ch01_2.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_2.s2",
+   "at": "ch01_2:Über",
+   "seg": "ch01_2",
+   "text": "Über Funk klingt Wilmore danach fast beiläufig.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@180.0*",
+     "src": "F01",
+     "start": 180.0,
+     "end": 185.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@185.0*",
+     "src": "F01",
+     "start": 185.0,
+     "end": 190.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F28@70.0*",
+     "src": "F28",
+     "start": 70.0,
+     "end": 75.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_03.jpg",
+   "id": "ch01_3.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_3.s1",
+   "at": "ch01_3",
+   "seg": "ch01_3",
+   "text": "An Bord ist auch Pilotin Suni Williams. Dieselbe Kapsel sollte die beiden nach gut einer Woche wieder nach Hause bringen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@310.0*",
+     "src": "F01",
+     "start": 310.0,
+     "end": 315.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@315.0*",
+     "src": "F01",
+     "start": 315.0,
+     "end": 320.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F01@320.0*",
+     "src": "F01",
+     "start": 320.0,
+     "end": 325.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_04.jpg",
+   "id": "ch01_3.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_3.s2",
+   "at": "ch01_3:Daraus",
+   "seg": "ch01_3",
+   "text": "Daraus werden mehr als neun Monate, und heim fliegen sie in einer Kapsel von SpaceX.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F01@320.0*",
+     "src": "F01",
+     "start": 320.0,
+     "end": 325.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F01@325.0*",
+     "src": "F01",
+     "start": 325.0,
+     "end": 330.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F01@330.0*",
+     "src": "F01",
+     "start": 330.0,
+     "end": 335.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_05.jpg",
+   "id": "ch01_4.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_4.s1",
+   "at": "ch01_4",
+   "seg": "ch01_4",
+   "text": "Was in diesen Minuten vor der Station genau passiert, hält erst knapp zwei Jahre danach ein offizieller Bericht fest.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "D01",
+     "src": "D01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "F29@70.0*",
+     "src": "F29",
+     "start": 70.0,
+     "end": 75.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F29@75.0*",
+     "src": "F29",
+     "start": 75.0,
+     "end": 80.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_06.jpg",
+   "id": "ch01_4.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_4.s2",
+   "at": "ch01_4:Wilmore",
+   "seg": "ch01_4",
+   "text": "Wilmore erzählt später, dass sie nach dem zweiten Ausfall nur noch ein einziger weiterer Fehler vom Verlust der Steuerung trennte.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "D01",
+     "src": "D01",
+     "start": 0.0,
+     "end": 0.0,
+     "still": true
+    },
+    {
+     "tag": "B",
+     "sid": "F29@70.0*",
+     "src": "F29",
+     "start": 70.0,
+     "end": 75.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F29@80.0*",
+     "src": "F29",
+     "start": 80.0,
+     "end": 85.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_07.jpg",
+   "id": "ch01_4.s3",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_4.s3",
+   "at": "ch01_4:Damit",
+   "seg": "ch01_4",
+   "text": "Damit Starliner nicht von der Station wegmusste, wurde eine Flugregel ausgesetzt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F29@75.0*",
+     "src": "F29",
+     "start": 75.0,
+     "end": 80.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F29@80.0*",
+     "src": "F29",
+     "start": 80.0,
+     "end": 85.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F29@85.0*",
+     "src": "F29",
+     "start": 85.0,
+     "end": 90.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_08.jpg",
+   "id": "ch01_5.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_5.s1",
+   "at": "ch01_5",
+   "seg": "ch01_5",
+   "text": "Bald melden Schlagzeilen weltweit zwei gestrandete Astronauten, im All zurückgelassen.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F27@130.0*",
+     "src": "F27",
+     "start": 130.0,
+     "end": 135.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F27@135.0*",
+     "src": "F27",
+     "start": 135.0,
+     "end": 140.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F27@140.0*",
+     "src": "F27",
+     "start": 140.0,
+     "end": 145.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_09.jpg",
+   "id": "ch01_5.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_5.s2",
+   "at": "ch01_5:Aus",
+   "seg": "ch01_5",
+   "text": "Aus einem Lautsprecher an Bord dringt später sogar ein Geräusch, über das man rund um den Globus rätselt.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F27@140.0*",
+     "src": "F27",
+     "start": 140.0,
+     "end": 145.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F27@145.0*",
+     "src": "F27",
+     "start": 145.0,
+     "end": 150.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F27@150.0*",
+     "src": "F27",
+     "start": 150.0,
+     "end": 155.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_10.jpg",
+   "id": "ch01_6.s1",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_6.s1",
+   "at": "ch01_6",
+   "seg": "ch01_6",
+   "text": "Warum versagen an einem neuen Raumschiff ausgerechnet kurz vor dem Ziel die Triebwerke?",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F28@90.0*",
+     "src": "F28",
+     "start": 90.0,
+     "end": 95.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F28@95.0*",
+     "src": "F28",
+     "start": 95.0,
+     "end": 100.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F28@100.0*",
+     "src": "F28",
+     "start": 100.0,
+     "end": 105.0,
+     "still": null
+    }
+   ]
+  },
+  {
+   "page": "page_11.jpg",
+   "id": "ch01_6.s2",
+   "size": [
+    1434,
+    978
+   ],
+   "tokens": 1700,
+   "moc": "ch01_6.s2",
+   "at": "ch01_6:Weshalb",
+   "seg": "ch01_6",
+   "text": "Weshalb holt die NASA ihre Crew danach nicht mit Boeing zurück? Die Spur führt zu vier Kästen am Servicemodul und zu einem Vertrag, der zehn Jahre älter ist.",
+   "cands": [
+    {
+     "tag": "A",
+     "sid": "F28@95.0*",
+     "src": "F28",
+     "start": 95.0,
+     "end": 100.0,
+     "still": null
+    },
+    {
+     "tag": "B",
+     "sid": "F28@100.0*",
+     "src": "F28",
+     "start": 100.0,
+     "end": 105.0,
+     "still": null
+    },
+    {
+     "tag": "C",
+     "sid": "F28@105.0*",
+     "src": "F28",
+     "start": 105.0,
+     "end": 110.0,
+     "still": null
+    }
+   ]
+  }
+ ],
+ "tokens": 18700,
+ "frames": {
+  "file": 83,
+  "cache": 12
+ }
+}
