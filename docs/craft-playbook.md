@@ -76,14 +76,19 @@ Lấy từ video nhiều view nhất của Sternenakte: "Spinne ins All" (con nh
 | 10 | Giọng nói, không phải giọng văn viết | Mở bằng liên từ (*Und, Doch, Aber, Dann, Also, Denn, Oder*) ≤ 12% câu, không 2 câu liền, không dùng làm khuôn móc. Lời bình của người kể 2-3 lần mỗi tập |
 
 ### A.4 Khung tập theo độ dài
-**Chọn nhóm độ dài** (hiến pháp Điều 7). Đề quyết định độ dài, ghi trong phiếu đề xuất:
+**Chọn nhóm độ dài** (hiến pháp Điều 7). **Từ E014 chuẩn là 12-16 phút** (Sếp chốt 2026-12-23); ba nhóm dưới bảng chỉ dùng cho E013 trở về trước. Ghi nhóm trong phiếu đề xuất:
 | Nhóm | Hợp với | Thang câu hỏi | Chương | Số chữ (130 chữ/phút, trừ phần không lời) |
 |---|---|---|---|---|
-| **15-20 phút** | Một thí nghiệm, một chi tiết lạ, một quyết định, sóng nóng cần làm nhanh | 4-5 bậc, 1-2 đơn vị câu chuyện | 6-8 chương | 15 phút: khoảng 1.650 chữ; 18 phút: khoảng 2.050; 20 phút: khoảng 2.300 (trừ khoảng 2 phút) |
-| **22-26 phút (chuẩn)** | Một sự cố có nhân vật, có điều tra, có hệ quả | 6-7 bậc, 2-3 đơn vị | 8-10 chương | 22 phút: khoảng 2.550; 24 phút: khoảng 2.850; 26 phút: khoảng 3.100 (trừ 2-2,5 phút) |
-| **27-30 phút** | Chuyện lớn, kho tư liệu rất dày, nhiều tầng | 8-9 bậc, 3 đơn vị | 10-11 chương | 27 phút: khoảng 3.200; 30 phút: khoảng 3.600 (trừ 2-2,5 phút) |
+| **12-16 phút (chuẩn từ E014)** | Một câu chuyện, một câu hỏi lớn, một cú lật; chuyện lớn thì thu hẹp góc | 3-4 bậc, 1-2 đơn vị câu chuyện | 5-7 chương | 12 phút: khoảng 1.400 chữ; 14 phút: khoảng 1.650; 16 phút: khoảng 1.900 (trừ khoảng 1,3 phút: tiếng gốc ~1 phút và màn hình kết) |
+| **15-20 phút** (E013 trở về trước) | Một thí nghiệm, một chi tiết lạ, một quyết định, sóng nóng cần làm nhanh | 4-5 bậc, 1-2 đơn vị câu chuyện | 6-8 chương | 15 phút: khoảng 1.650 chữ; 18 phút: khoảng 2.050; 20 phút: khoảng 2.300 (trừ khoảng 2 phút) |
+| **22-26 phút** (chuẩn cũ, E013 trở về trước) | Một sự cố có nhân vật, có điều tra, có hệ quả | 6-7 bậc, 2-3 đơn vị | 8-10 chương | 22 phút: khoảng 2.550; 24 phút: khoảng 2.850; 26 phút: khoảng 3.100 (trừ 2-2,5 phút) |
+| **27-30 phút** (E013 trở về trước) | Chuyện lớn, kho tư liệu rất dày, nhiều tầng | 8-9 bậc, 3 đơn vị | 10-11 chương | 27 phút: khoảng 3.200; 30 phút: khoảng 3.600 (trừ 2-2,5 phút) |
 
-**[S]** Căn cứ chọn mức chuẩn:
+**Khung nhóm 12-16 phút** (từ E014). **[T]** Số bậc, số chương và số chữ là mức suy ra từ nhóm 15-20 và tốc độ Konrad, chưa đo trên tập thật; chỉnh sau 3 tập.
+- Mốc theo % giữ như bảng dưới, gộp "Đơn vị 3: ý nghĩa" vào hậu chuyện. Kết thúc giả tối đa 1 lần.
+- Hook 30-60 giây, CTA Nhịp 1 vẫn ở 0:35-0:60. Hook v1.7, CTA v6.0, sàn tư liệu thật và luật 6 phút đầu không đổi.
+
+**[S]** Căn cứ chọn mức chuẩn cũ 22-26 phút (giữ để so):
 - Trong mẫu khoảng 400 video của 13 kênh, nhóm 24-31 phút có view gấp 1,27-1,36 lần trung vị của kênh, cao nhất các nhóm.
 - Trong cùng kênh lớn, video 20-35 phút hơn video 12-20 phút khoảng 1,4 lần.
 - Hit lớn nhất của ngách (Nhện, Leonov, Venera) dài 9-13 phút, đến từ kênh lớn hoặc ăn đúng sóng. Vì vậy chuyện nhỏ, lạ vẫn có chỗ ở nhóm 15-20 phút.
@@ -93,12 +98,12 @@ Lấy từ video nhiều view nhất của Sternenakte: "Spinne ins All" (con nh
 - Mốc theo % giữ như bảng dưới, gộp "Đơn vị 3: ý nghĩa" vào phần hậu chuyện.
 - Kết thúc giả 1-2 lần. Câu hỏi thật 4-6 câu. Hook ngắn (30-60 giây).
 
-Phần còn lại của A.4 tả **khung dài**, dùng cho nhóm chuẩn và nhóm dài. Bảng mốc tính cho bản 27 phút; với bản 22-26 phút thì giữ nguyên % và đổi ra phút.
+Phần còn lại của A.4 tả **khung dài**, dùng cho nhóm 22-26 và 27-30 (E013 trở về trước); tập 12-16 phút lấy % và áp khung nhóm 12-16 ở trên. Bảng mốc tính cho bản 27 phút; với bản 22-26 phút thì giữ nguyên % và đổi ra phút.
 Ghép hai nguồn:
 - **Tay nghề từng câu và nhịp nhỏ** lấy từ video Nhện.
 - **Khung lớn** lấy từ các video dài thắng. Gần với kênh mình nhất là **Challenger của Akte Ernstfall** (31:42, tư liệu NASA/NARA, 14 chương có tên, 51k view). Thêm Apollo 40 phút của Kosmos Archiv (71,5k và 49,8k).
 
-**Thang câu hỏi.** Mỗi tập có một câu hỏi lớn, chia thành nhiều bậc: **4-5 bậc** ở nhóm 15-20 phút, **6-7** ở nhóm chuẩn, **8-9** ở nhóm dài (**[T]**).
+**Thang câu hỏi.** Mỗi tập có một câu hỏi lớn, chia thành nhiều bậc: **3-4 bậc** ở nhóm 12-16 phút (từ E014), **4-5** ở nhóm 15-20, **6-7** ở nhóm 22-26, **8-9** ở nhóm 27-30 (**[T]**).
 - Mỗi bậc được trả lời thì mở ra bậc sau, lớn hơn bậc trước.
 - Video Nhện có 4 bậc trong 12 phút.
 - Video Challenger đi từ "cô ấy là ai" → "vì sao không ai thấy" → "các kỹ sư tìm thấy gì" → "họ có biết mình ngồi trên cái gì không".
@@ -158,10 +163,10 @@ Nhãn bằng chứng: **[S] cho EN** (tín hiệu mỏng: vidIQ 17/12/2026, 9/9 
 - **[S]** Nhện đọc 126 chữ/phút, Challenger khoảng 145. Kênh AI đọc 160-170 chữ/phút bị chê "lải nhải".
 - 25 phút: khoảng 2.950 chữ. 27 phút: khoảng 3.200. 30 phút: khoảng 3.600. `script_check.py` ước độ dài theo tốc độ này.
 
-**Đề thiếu chất liệu**: số bậc câu hỏi hoặc tư liệu không đủ cho nhóm đã chọn thì Opus tự chuyển xuống nhóm ngắn hơn (hiến pháp Điều 7). Nhóm 15-20 phút vẫn không đủ khoảng 75% tư liệu thật thì trả đề về Sếp. Không kể chậm để kéo dài.
+**Đề thiếu chất liệu**: số bậc câu hỏi hoặc tư liệu không đủ cho nhóm đã chọn thì Opus tự chuyển xuống nhóm ngắn hơn (hiến pháp Điều 7). Từ E014 không có nhóm nào ngắn hơn 12-16: vẫn không đủ khoảng 75% tư liệu thật (hoặc sàn riêng Sếp duyệt) thì trả đề về Sếp. E013 trở về trước: mốc trả đề là nhóm 15-20 phút. Không kể chậm để kéo dài.
 
 ### A.5 Nhịp giữ chân
-| Thiết bị | Mặc định cho khung dài (nhóm 15-20 phút: giảm theo tỉ lệ) | Căn cứ |
+| Thiết bị | Mặc định cho khung dài (nhóm 12-16 và 15-20 phút: giảm theo tỉ lệ) | Căn cứ |
 |---|---|---|
 | **Cú rẽ nhỏ** | Cú rẽ = thông tin hoặc hệ quả mới, khoảng 30–90 giây một cú. Đo bằng nội dung, không bằng từ nối *Doch/Aber* hay `[RẼ]` | A.13 (v1.5) |
 | **Câu móc cuối chương** | Mỗi chương một câu, cụ thể, luân phiên 3 kiểu (L5) | Challenger khoảng 10 câu trong 31 phút |
@@ -198,7 +203,7 @@ Dịch ý: Tối thứ Hai theo giờ Houston, 13/4/1970. Apollo 13 đã bay g�
 - Sau đoạn tiếng gốc: **1 câu** hệ quả hoặc ý nghĩa, không diễn lại / dịch lại lời trích.
 - Tiếng gốc là "nhân chứng" của kênh. Dùng ở chỗ trả lời một bậc câu hỏi hoặc ở cú lật.
 - **Tiếng gốc sớm** (bài học E001, sổ lỗi 43): trong 6 phút đầu có ít nhất 1-2 đoạn tiếng gốc hoặc lời nhân chứng có nguồn (băng, phỏng vấn, biên bản). Không để đoạn mở toàn lời kể biên niên.
-- **Mật độ tiếng gốc** (một chuẩn duy nhất, dùng chung với B.2): khoảng 2,5-3 phút một đoạn, mỗi đoạn 5-20 giây, có phụ đề tiếng Đức dịch sát nghĩa (`title-thumbnail-rules.md` K9). Theo nhóm độ dài: 15-20 phút có 4-6 đoạn; 22-26 phút có 6-9 đoạn; 27-30 phút có 8-11 đoạn. Tập thiếu băng gốc thì ít hơn.
+- **Mật độ tiếng gốc** (một chuẩn duy nhất, dùng chung với B.2): khoảng 2,5-3 phút một đoạn, mỗi đoạn 5-20 giây, có phụ đề tiếng Đức dịch sát nghĩa (`title-thumbnail-rules.md` K9). Theo nhóm độ dài: 12-16 phút (từ E014) có 3-5 đoạn; 15-20 phút có 4-6 đoạn; 22-26 phút có 6-9 đoạn; 27-30 phút có 8-11 đoạn. Tập thiếu băng gốc thì ít hơn.
 - Không phát âm thanh lúc tổ bay tử nạn (hiến pháp Điều 3 mục 5). Được nói rằng băng đó tồn tại, và trích 1 câu ngắn bằng phụ đề nếu thật cần, kèm nguồn.
 
 ### A.9 Kiểm tự động trước khi chạy TTS
@@ -337,7 +342,7 @@ Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản te
 - Đồ họa dữ liệu (quỹ đạo, dòng thời gian, so sánh) chỉ ở chỗ lời khó hình dung. Cơ chế kỹ thuật thì dùng sa bàn (B.3).
 - **Thẻ** theo `card-rules.md`.
   - Ánh xạ 5 hồi của card-rules (mở đầu, chuẩn bị, cao trào, cú lật, kết) sang các mốc ở A.4: mở giữa cảnh và đảo khung → con người và bối cảnh → đơn vị 1 và 2 → lật lớn → hệ quả, ý nghĩa và kết.
-  - Ngân sách theo nhóm độ dài ở `card-rules.md` (15-20 phút khoảng 13 thẻ; từ 20 phút khoảng 18 thẻ), mỗi chương tối đa 2 thẻ, cách nhau ít nhất 30 giây.
+  - Ngân sách theo nhóm độ dài ở `card-rules.md` (12-16 phút tối đa khoảng 13 thẻ, từ E014; 15-20 phút khoảng 13 thẻ; từ 20 phút khoảng 18 thẻ), mỗi chương tối đa 2 thẻ, cách nhau ít nhất 30 giây (video dưới 15 phút: 20 giây).
   - Không đặt thẻ khi đang chạy phụ đề tiếng gốc.
 - **Phụ đề tiếng gốc**: chữ trắng, nền đen mờ, giữa phía dưới. Lần đầu xuất hiện ghi tên người nói và năm.
   - Kiểu phụ đề TV Đức (rà "khuôn mẫu" 2026-12-06, Fable 5.2 SỬA; bộ dựng tự làm): không ngoặc kép bao ngoài; mỗi khối tối đa 2 dòng, ≤ 84 ký tự, câu dài tự chia theo câu/dấu phẩy; tên người nói + ngày ("Tên · ngày", ≤ 36 ký tự, không tên phim) chỉ ở **khối phụ đề đầu tiên** của lời trích, và chỉ ở lời trích **quan trọng**: (1) lần đầu người đó nói; (2) lời trích then chốt của tập (đỉnh, cú lật) do Opus đánh dấu `edl.json` → `otons: {"<id>": {"speaker": true}}`, tối đa 3 mỗi tập; (3) người đó nói lại sau khi đã có người khác nói (tiếng gốc khác xen giữa) hoặc cách lần trước trên ~60 giây. Người đọc lời phim vô danh không ghi tên. Máy tự quyết (`timeline.who_plan`), `plan_lint` kiểm trần và id (Sếp chốt 2026-12-06, hiệu lực ngay); `oton.yaml` `who` của người đọc vô danh để trống.
@@ -701,7 +706,7 @@ Người đăng gắn cả 3 lúc đăng (skill `dang-tai`).
   - Số đo ở ngày 7 và ngày 28.
 
 ## E. Đo lường
-- Ghi **nhóm độ dài** của tập (15-20 / 22-26 / 27-30 phút) để so giữa các nhóm.
+- Ghi **nhóm độ dài** của tập (12-16 từ E014; 15-20 / 22-26 / 27-30 ở tập cũ) để so giữa các nhóm.
 - Ở ngày 7 và ngày 28 ghi: CTR, % thời lượng xem trung bình, AVD, view/ngày, tổng giờ xem, sub/1.000 view, tỉ lệ bình luận.
 - Xem **biểu đồ giữ chân**: những chỗ người xem rời đi nhiều nhất, đối chiếu với kịch bản. Đây là bằng chứng chính cho tay nghề.
 - **Mốc tham chiếu [S]**, để so chứ không phải mục tiêu:
@@ -764,6 +769,7 @@ Tầng sổ tay: không thêm luật, không nới hay siết luật nào. Mỗi
 - Đoạn có tiếng gốc: kiểm ở `oton.yaml` rằng câu trích nghe được rõ; mốc vào/ra lệch là việc máy (`research/model-roles-v5.md` 4.4), câu trích không nghe được là việc nội dung (E005 ch07 `o05`, `o07`).
 
 ## Lịch sử sổ tay
+- 1.31 (2026-12-23): Sếp chốt chuẩn độ dài **12-16 phút, áp từ E014**; E013 trở về trước giữ 22-26. A.4 thêm nhóm, khung, số chữ 12-16 phút (**[T]**, chưa đo); sửa thang câu hỏi, mốc trả đề, mật độ tiếng gốc, ngân sách thẻ, mục ghi nhóm.
 - 1.30 (2026-12-17): Sếp duyệt **Hook Standard v1.7** (`space-studio-core v1.7.0`, Neon High QC 3 vòng 94/100): A.4 thay "Hook: hai cách mặc định" bằng **H1–H6** (giây 0–7 cảnh cụ thể; khoảng trống trung tâm ≤ 35 s lời đọc ≈ 76 chữ DE / 90 từ EN và trước Nhịp 1; con người ≤ 30 s, người có tên ≤ 90 s; hé 1–3 vật chứng trước Nhịp 1; neo lại mỗi 25–30%; **bỏ hook dài 95–140 s**, phần liệt kê dời sang mở Chương 1, lộ trình gộp vào câu Nhịp 1 dùng hết suất meta AI-09). Nhãn [S] EN / [T] DE, bảng 4 video mẫu. Chấm qc-checklist mục 1 (H1 4 · H2 5 · H3 3 · H4 3) và mục 2 (H5). Máy `hook_v17.py` chỉ cảnh báo. Thí nghiệm 3 tập, áp từ `hook_v17.from`: DE E013+, EN E003+.
 - 1.29 (2026-12-17): Sếp chốt (`space-studio-core v1.6.1`, cập nhật A.12 CTA v6.0): **TUYỆT ĐỐI KHÔNG nhắc chính xác tên kênh vào trong lời đọc kịch bản** (cấm *Raumzeugen*, *Raumfahrt Archiv*, *Spaceflight Archive* hoặc bất kỳ alias nào trong `studio-profile.yaml` `forbidden_channel_names`); khi cần nhắc kênh ở Nhịp 1/Nhịp 3/thân bài **chỉ nói chung chung là kênh** (*DE: „diesen Kanal“ / „hier auf dem Kanal“; EN: „this channel“*). `script_check.py` gỡ yêu cầu cũ phải có tên kênh ở 25 s cuối và thêm chốt chặn cứng (`errs`) khi phát hiện tên kênh chính xác; `storytelling_v15.py` nhận diện miễn trừ `brand` ở 25 s cuối bằng tín hiệu CTA kết (Like/Comment/Kanal/channel hoặc `cta_brand.signature` mới không tên kênh).
 - 1.28 (2026-12-16): Sếp duyệt **Bộ luật CTA 3 Nhịp Chuẩn Mới (`CTA Standard v6.0` / `space-studio-core v1.4.0`)** thay bộ 3 CTA v5.8 và bộ 4 CTA cũ (A.1 mục 1, A.12, C.5): Nhịp 1 đăng ký duy nhất cuối Hook (~0:35–0:60, cấm 0–30 s đầu, cấm lần 2), Nhịp 2 câu hỏi suy ngẫm trực diện ~70–85% không nhắc "comment", Nhịp 3 (10–15 s cuối) chữ ký nhớ tên kênh (`studio-profile.yaml cta_brand`) + mời Like & Comment nối Nhịp 2, bỏ yêu cầu lời đọc cầu nối End Screen cũ, cấm câu chào tạm biệt sáo rỗng. Áp từ tập mở sau (`cta_v6.from`: DE E013+, EN E001+).

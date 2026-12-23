@@ -1,5 +1,5 @@
 # Quy tắc thẻ trên hình
-Sếp duyệt ngày 2026-12-03. Sửa ngày 2026-12-04 (Sếp duyệt): ngân sách theo nhóm độ dài 15-30 phút, mật độ theo chương, nhãn ảnh AI theo hiến pháp 4.5, font nhãn IBM Plex. Sửa ngày 2026-12-05 (Sếp duyệt): mã màu theo bộ áo của kênh, nghĩa của màu giữ chung. Sửa ngày 2026-12-05 (Sếp chốt): từ E002 bỏ nhãn "KI-Illustration", không nhãn nào báo AI trên hình; bỏ cả nhãn "Symbolbild". Sửa ngày 2026-12-06 (MrBeast ghi theo quyết định Sếp, từ E003): chữ trong minh họa không tính ngân sách thẻ (tối đa 4 nhãn, 8 chữ mỗi khối); không chữ nguồn, credit, giấy phép trên hình; bỏ màn hình ghi nguồn. Sửa ngày 2026-12-06 (Sếp chốt, hiệu lực ngay): tên chương trên hình chỉ ghi tên chương, không chữ "KAPITEL" và không số chương. Sửa ngày 2026-12-06 (Sếp chốt, hiệu lực ngay): thêm mục 6 nhãn kiểu phim tài liệu (không nhãn loại hình, không nhãn trên hình đứng thay, dấu FALSCH / X đỏ tối đa 1 mỗi tập, nhãn Mono chỉ lần đầu). Sửa ngày 2026-12-09 (Sếp duyệt v5.9, áp từ E008): thêm mục 8 đồ họa & thẻ v5.9 (thẻ 2 cấp, thẻ hook bắt buộc ≤ 7,0 s, thẻ 3-6 s, thanh chương đáy 40 px, chú thích kỹ thuật thay chữ đặt tay và vòng nét đứt, máy chặn chữ đè vật).
+Sửa ngày 2026-12-23 (Sếp chốt chuẩn 12-16 phút, từ E014): thêm ngân sách thẻ cho nhóm 12-16 phút. Sếp duyệt ngày 2026-12-03. Sửa ngày 2026-12-04 (Sếp duyệt): ngân sách theo nhóm độ dài 15-30 phút, mật độ theo chương, nhãn ảnh AI theo hiến pháp 4.5, font nhãn IBM Plex. Sửa ngày 2026-12-05 (Sếp duyệt): mã màu theo bộ áo của kênh, nghĩa của màu giữ chung. Sửa ngày 2026-12-05 (Sếp chốt): từ E002 bỏ nhãn "KI-Illustration", không nhãn nào báo AI trên hình; bỏ cả nhãn "Symbolbild". Sửa ngày 2026-12-06 (MrBeast ghi theo quyết định Sếp, từ E003): chữ trong minh họa không tính ngân sách thẻ (tối đa 4 nhãn, 8 chữ mỗi khối); không chữ nguồn, credit, giấy phép trên hình; bỏ màn hình ghi nguồn. Sửa ngày 2026-12-06 (Sếp chốt, hiệu lực ngay): tên chương trên hình chỉ ghi tên chương, không chữ "KAPITEL" và không số chương. Sửa ngày 2026-12-06 (Sếp chốt, hiệu lực ngay): thêm mục 6 nhãn kiểu phim tài liệu (không nhãn loại hình, không nhãn trên hình đứng thay, dấu FALSCH / X đỏ tối đa 1 mỗi tập, nhãn Mono chỉ lần đầu). Sửa ngày 2026-12-09 (Sếp duyệt v5.9, áp từ E008): thêm mục 8 đồ họa & thẻ v5.9 (thẻ 2 cấp, thẻ hook bắt buộc ≤ 7,0 s, thẻ 3-6 s, thanh chương đáy 40 px, chú thích kỹ thuật thay chữ đặt tay và vòng nét đứt, máy chặn chữ đè vật).
 
 Mặc định là **không đặt thẻ**. Một chi tiết phải tự giành được chỗ trên màn hình. Ghi nguồn không tính là thẻ (xem mục 5).
 
@@ -16,19 +16,20 @@ Mặc định là **không đặt thẻ**. Một chi tiết phải tự giành �
 
 ## 3. Luật lọc (áp theo thứ tự)
 1. **Ngân sách cố định**, tính cả hạng A và B:
+   - Video 12-16 phút (chuẩn từ E014): tối đa khoảng 13 thẻ (dưới 13 phút: 12 thẻ).
    - Video 15-20 phút: tối đa khoảng 13 thẻ.
    - Video trên 20 đến 30 phút: tối đa khoảng 18 thẻ.
-   - Video ngắn hơn (bản thử, clip): tối đa khoảng 1 thẻ mỗi phút.
+   - Video dưới 12 phút (bản thử, clip): tối đa khoảng 1 thẻ mỗi phút.
    - **Tên chương trên hình** (Sếp chốt 2026-12-06, hiệu lực ngay): chỉ ghi tên chương (nội dung chương), kiểu phim tài liệu; không chữ "KAPITEL"/"Kapitel", không số chương ("1.", "Teil 2", "II."). Danh sách chương trong mô tả YouTube giữ nguyên. `plan_lint` bắt tên chương mở bằng Kapitel/số.
    - **Không tính vào ngân sách**: tên chương, nhãn "Symbolbild" và "KI-Illustration" (chỉ E001), nhãn thời điểm trên ảnh tư liệu, phụ đề tiếng gốc, chữ trong cảnh minh họa (từ E003; tối đa 4 nhãn và 8 chữ mỗi khối, vẫn không chép lời đọc), logo kênh.
 2. **Mật độ theo phần của câu chuyện.** Câu chuyện có 5 hồi: mở đầu, chuẩn bị, cao trào, cú lật, kết.
-   - Video 15-30 phút: mỗi chương tối đa 2 thẻ.
-   - Video ngắn hơn: mỗi hồi tối đa 1-2 thẻ. Cách ánh xạ 5 hồi sang các mốc của tập dài ở `craft-playbook.md` B.1.
+   - Video 12-30 phút: mỗi chương tối đa 2 thẻ.
+   - Video dưới 12 phút: mỗi hồi tối đa 1-2 thẻ. Cách ánh xạ 5 hồi sang các mốc của tập dài ở `craft-playbook.md` B.1.
 3. **Phép thử "bỏ đi có mất gì không"**: nếu lời đọc cộng hình đã đủ để hiểu và nhớ, thì bỏ thẻ.
 4. **Thứ tự ưu tiên**: tương phản > con số gây sốc > hình giải thích > tên người.
    - Tên người chỉ được chú thích khi người đó xuất hiện ít nhất 2 lần hoặc nói một lời trích nguyên văn.
    - Ngày và nơi đã có trong lời đọc thì không chú thích.
-5. **Hai thẻ cách nhau ít nhất khoảng 20 giây** (video 15-30 phút: ít nhất 30 giây). Gần hơn thì giữ thẻ có điểm cao hơn. Không đặt thẻ khi đang chạy phụ đề tiếng gốc.
+5. **Hai thẻ cách nhau ít nhất khoảng 20 giây** (video từ 15 phút trở lên: ít nhất 30 giây). Gần hơn thì giữ thẻ có điểm cao hơn. Không đặt thẻ khi đang chạy phụ đề tiếng gốc.
 6. **Gộp** hai thẻ cùng chủ đề thành một. Ví dụ "162 Tage" làm dòng phụ trong thẻ "2.570 Erdumrundungen".
 
 ## 4. Luật trình bày

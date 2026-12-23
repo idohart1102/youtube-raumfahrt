@@ -1,5 +1,5 @@
 # La bàn đề tài Raumzeugen
-Bản 1.8, 2026-12-05. Đây là **tầng 3** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
+Bản 1.10, 2026-12-23. Đây là **tầng 3** dưới hiến pháp (`docs/channel-dna.md` Điều 5).
 
 La bàn **chỉ hướng, không chốt đề**. Sếp duyệt chủ đề từ danh sách đề xuất đã xếp hạng, qua MrBeast (người điều phối, từ 2026-12-05); MrBeast chốt kênh đích. Mọi đề phải nằm trong lời hứa của kênh (hiến pháp Điều 1) và không phạm Điều 3.
 
@@ -101,7 +101,7 @@ Sóng đang bám:
 Góc mới: điều các video khác chưa kể
 Tư liệu: kho video dự kiến (nguồn, số phút ước tính), chỗ phải dùng ảnh AI
 Tiếng gốc (O-Ton): dày / mỏng / không có
-Độ dài dự kiến: 15-20 / 22-26 (chuẩn) / 27-30 phút, kèm số bậc câu hỏi và lý do
+Độ dài dự kiến: 12-16 phút (chuẩn từ E014), kèm số bậc câu hỏi (3-4) và cách thu hẹp góc kể cho vừa
 Kiểu cấu trúc gợi ý: K1-K4 (craft-playbook.md A.6)
 Kênh đích đề xuất: [kênh / bộ áo] (docs/bo-ao.md; MrBeast chốt cùng lúc Sếp duyệt đề)
 Vì sao xếp hạng này: 1-2 câu
@@ -114,7 +114,7 @@ Vì sao xếp hạng này: 1-2 câu
 | Đà của sóng | 2 |
 | Độ chặt của mối nối với câu chuyện | 2 |
 | Góc mới, ít trùng | 2 |
-| Kịp sóng: nhóm độ dài dự kiến dựng kịp tuổi thọ của sóng (sóng nóng thường hợp nhóm 15-20 phút) | 1 |
+| Kịp sóng: nhóm độ dài dự kiến dựng kịp tuổi thọ của sóng (từ E014 mọi tập 12-16 phút) | 1 |
 
 ### Bước 6. Đóng gói
 Sếp duyệt đề và MrBeast chốt kênh đích thì mở tập bằng `new_episode.py` và chuyển sang skill `san-xuat-tap`: kiểm kê tư liệu (`tu-lieu`) cùng lúc với `dong-goi` giai đoạn 1 (tiêu đề, thumbnail, phiếu lời hứa).
@@ -156,6 +156,7 @@ Dùng để biết mình đang đứng ở đâu, và để thêm từ khóa qu�
 - Tin tức không có câu chuyện lịch sử đi kèm.
 
 ## Lịch sử la bàn
+- 1.10 (2026-12-23): Sếp chốt chuẩn 12-16 phút từ E014: sửa ô độ dài và tiêu chí kịp sóng trong phiếu.
 - 1.9 (2026-12-05): MrBeast điều phối thay Sếp; Sếp chỉ duyệt chủ đề (và tiêu đề) qua MrBeast; hết credit báo MrBeast.
 - 1.8 (2026-12-05): hết credit vidIQ thì nhắn Sếp nâng gói; mỗi đề đề xuất kèm kênh đích (bộ áo); quét bằng skill `quet-song`.
 - 1.7 (2026-12-04): khớp bộ máy bản 4: vidIQ bắt buộc ở bước 1 (hết credit thì dừng, nhắn Sếp); nhịp khoảng 1 tập/ngày.

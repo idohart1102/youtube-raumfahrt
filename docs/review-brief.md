@@ -2,7 +2,7 @@
 Người chấm là phiên mới, không làm ra nội dung đang chấm. Chỉ đọc tờ này cộng đúng mục của bước mình chấm trong `docs/qc-checklist.md`. Luật gốc nằm ở hiến pháp `docs/channel-dna.md`; nếu tờ này lệch với hiến pháp thì hiến pháp thắng.
 
 ## Chung
-- Kênh: phim tài liệu YouTube tiếng Đức (DACH) kể chuyện có thật của ngành vũ trụ, dài 15-30 phút. Nền là tư liệu thật (NASA, NARA, archive). Giọng kể là giọng tổng hợp (Konrad).
+- Kênh: phim tài liệu YouTube tiếng Đức (DACH) kể chuyện có thật của ngành vũ trụ, dài 12-16 phút từ E014 (E013 trở về trước: 15-30 phút, chuẩn 22-26). Nền là tư liệu thật (NASA, NARA, archive). Giọng kể là giọng tổng hợp (Konrad).
 - Ghi **mọi** lỗi trong một lượt, theo id cảnh hoặc mốc giây. Mỗi lỗi kèm cách sửa cụ thể.
 - Hai mức lỗi:
   - **Nặng**: sai sự thật; sai thời đại; thiếu nhãn bắt buộc; phô cảnh cái chết; chép đối thủ; lỗi đọc tên, số, năm; tiếng hỏng; nhạc lấn giọng; hình không khớp lời ở chỗ then chốt.

@@ -10,7 +10,7 @@ Chốt 2026-12-04 sau bài thử TTS (Sếp giao: "test ngắn và lựa chọn 
 | similarity | 0,8 |
 | style | 0,15 |
 | speed | 1,0 |
-| Tốc độ đo được | khoảng 130 chữ/phút, gồm khoảng nghỉ trong đoạn. Tập 22-26 phút cần khoảng 2.550-3.100 chữ lời đọc (sổ tay A.4) |
+| Tốc độ đo được | khoảng 130 chữ/phút, gồm khoảng nghỉ trong đoạn. Tập 12-16 phút (chuẩn từ E014) cần khoảng 1.400-1.900 chữ lời đọc; tập 22-26 phút (E013 trở về trước) khoảng 2.550-3.100 (sổ tay A.4) |
 
 ## Bài thử
 Cùng một đoạn tiếng Đức khoảng 62 giây về Apollo 13, gồm ngày, giờ, số lớn, năm, điện áp và 5 tên người Mỹ. Whisper chép lại cả 7 bản đúng gần như từng chữ. Gemini 4 Neon High nghe mù, không biết bản nào là thông số nào.

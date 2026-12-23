@@ -16,7 +16,8 @@ episode_templates: core/templates/episode
 brand_dir: core/remotion/public/brand
 lexicon: core/lexicon.yaml
 lexicon_heard: core/lexicon-heard.yaml
-length_groups: ["15-20", "22-26", "27-30"]
+# 12-16: chuẩn từ E014 (Sếp chốt 2026-12-23, hiến pháp Điều 7). Ba nhóm sau chỉ giữ cho E001-E013; máy chưa tự chặn theo mã tập.
+length_groups: ["12-16", "15-20", "22-26", "27-30"]
 
 validators:
   script_rules: profile/validators/script_rules.yaml

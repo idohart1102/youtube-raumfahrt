@@ -40,3 +40,6 @@ episodes/**/.*.tmp
 # nghiên cứu thumbnail CTR 2026-12-06: ảnh mẫu, khung tư liệu, font để ở máy (luật 9)
 research/thumbnail-ctr-2026-12-06/*.jpg
 research/thumbnail-ctr-2026-12-06/src/
+# nháp thumbnail sau đăng 2026-12-23: ảnh và báo cáo máy để ở máy (luật 9)
+research/thumb-sau-dang-2026-12-23/**/*.jpg
+research/thumb-sau-dang-2026-12-23/*-layers.json

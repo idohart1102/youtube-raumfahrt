@@ -2,7 +2,7 @@
 `AGENTS.md` là bản duy nhất; `CLAUDE.md` chỉ chứa `@AGENTS.md`. "Sếp" là người dùng. Tên kênh: **Raumzeugen** (chốt 2026-12-04). File này giữ thứ mọi phiên cần; chi tiết ở file được trỏ.
 
 ## Nhiệm vụ
-- Video dài 16:9, faceless, tiếng Đức, khán giả DACH; 15-30 phút, chuẩn 22-26; không kể chậm để kéo dài (hiến pháp Điều 7).
+- Video dài 16:9, faceless, tiếng Đức, khán giả DACH; **12-16 phút từ E014** (Sếp chốt 2026-12-23); E013 trở về trước giữ 15-30, chuẩn 22-26; không kể chậm để kéo dài (hiến pháp Điều 7).
 - Mục tiêu ≥ 2 tập/ngày (cần phần cứng, `docs/pipeline.md` mục 6). Tập xong vào kho Drive kèm gói đăng; Sếp chọn lịch đăng.
 - 2-3 kênh, mỗi kênh một bộ áo (`docs/bo-ao.md`), MrBeast chốt kênh đích lúc chọn đề; metadata để `[KANAL]`; mỗi video một kênh (Điều 7a, `docs/kho.md`).
 - Thứ bậc: hiến pháp `docs/channel-dna.md` > `title-thumbnail-rules.md`, `card-rules.md` > sổ tay `craft-playbook.md` (làm khác phải có bằng chứng hoặc khai thí nghiệm). Đề theo `topic-compass.md`; agent không tự chốt đề.
@@ -59,5 +59,5 @@ Giữ nguyên số luật (nhiều file trỏ theo số). Ngoại lệ tập cũ
 
 ## Trạng thái
 - Tập đã giao: `docs/kho.md`. Lịch sử theo ngày: `docs/decisions.md`.
-- Chuẩn mới nhất: v5.4 (E011+); core v1.7.0 (phân tầng Neon v1.6.0); thumbnail v2.1 (E011+); kể chuyện v1.5, CTA v6.0, v1.6.1, hook v1.7 (thử 3 tập) từ E013.
+- Chuẩn mới nhất: độ dài 12-16 phút (E014+); v5.4 (E011+); core v1.7.0 (phân tầng Neon v1.6.0); thumbnail v2.1 (E011+); kể chuyện v1.5, CTA v6.0, v1.6.1, hook v1.7 (thử 3 tập) từ E013.
 - Đang chờ: thư viện nhạc (cần tài khoản có kênh YouTube; 18/40-60 bài), banner, tên và bộ áo kênh 2-3, rclone client_id riêng, Shorts; K1-K5 chờ Sếp.

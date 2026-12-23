@@ -76,7 +76,7 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   - Sau đó Sếp chốt **bỏ cả chữ "KI-Illustration" trên thumbnail**: `title-thumbnail-rules.md` lên v4.4, sửa skill `dong-goi` theo.
   - Thay dòng "Ảnh AI … luôn có chữ nhỏ KI-Illustration" ở các mục trên.
 
-- 2026-12-04: Sếp duyệt **độ dài 15-30 phút, mức chuẩn khoảng 22-26 phút** (hiến pháp 4.4, sổ tay 1.6, la bàn 1.5, `card-rules.md`):
+- 2026-12-04 (đã thay từ E014 bằng chuẩn 12-16 phút, 2026-12-23): Sếp duyệt **độ dài 15-30 phút, mức chuẩn khoảng 22-26 phút** (hiến pháp 4.4, sổ tay 1.6, la bàn 1.5, `card-rules.md`):
   - Chất liệu của chuyện quyết định độ dài. Độ dài chốt từ lúc đề xuất đề, kèm số bậc câu hỏi.
   - 3 nhóm:
     - 15-20 phút: chi tiết lạ, một thí nghiệm, sóng nóng; 4-5 bậc câu hỏi.
@@ -539,6 +539,14 @@ Quyết định ghi theo thứ tự thời gian. **Quyết định sau thay quy�
   - Giữ nguyên: L0–L7, AI-01…AI-15, CTA v6.0 (Nhịp 1 0:35–0:60), Ad-Safety, cấm tên kênh, Zero Spoiler, 100% Native.
 - **Phạm vi áp dụng (luật cứng 16/17):** DE từ **E013+**, EN từ **E003+** (`hook_v17.from`); tập cũ không bị chấm; không đụng `episodes/`.
 - **Hiệu lực:** thí nghiệm 3 tập; đo giữ chân 30 s / 60 s khi có số liệu; giữ hoặc bỏ sau 3 tập. CTA Nhịp 1 chỉ xét dời khi vidIQ nối kênh và có biểu đồ giữ chân phút 0–2 của ≥ 3 tập.
+
+### 2026-12-23 — Chuẩn độ dài kênh Đức: 12-16 phút, áp từ E014
+- **Người duyệt:** Sếp chốt 2026-12-23.
+- **Nội dung:** tập mở sau (**E014+**) dài **12-16 phút**, thay chuẩn 22-26 (khung 15-30) của 2026-12-04. **E013 đang chạy giữ 22-26**, tập cũ không đụng (luật cứng 16, 17).
+- **Đã sửa:** `AGENTS.md`, `studio-profile.yaml` (`length_groups` thêm `12-16`), hiến pháp 5.8 Điều 7, sổ tay 1.31 A.4, `card-rules.md` mục 3, la bàn 1.10, `pipeline.md` mục 0 và lệnh mở tập, `voice-konrad.md`, `review-brief.md`.
+- **Số đi kèm là mức suy ra [T], chưa đo:** 3-4 bậc câu hỏi, 5-7 chương, khoảng 1.400-1.900 chữ, 3-5 đoạn tiếng gốc. Chỉnh sau 3 tập.
+- **Mở tập:** `new_episode.py --length-group 12-16`. Ba nhóm cũ còn trong cấu hình cho E013 trở về trước; `core/` chưa chặn theo mã tập, nên người mở tập phải chọn đúng nhóm.
+- **Chưa sửa vì là bản đồng bộ:** `core/rules/*.md`, skill `tu-lieu` và `viet-kich-ban` còn nêu ví dụ 22-26; sửa ở `space-studio-core` rồi sync.
 
 ## Đang chờ
 - **Thư viện nhạc**: Chrome cần một tài khoản có kênh YouTube (kênh nào cũng được) để vào Audio Library (bộ đầu đã tải bằng tài khoản Sếp 2026-12-05; mở rộng vẫn cần tài khoản này).
