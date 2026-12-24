@@ -1,7 +1,7 @@
 {
-  "tag": "fb756dd",
+  "tag": "v1.7.3",
   "commit_sha": "fb756dd76c248facc11569ff376235e6befd73c4",
-  "synced_at": "2026-12-24T23:56:21",
+  "synced_at": "2026-12-25T00:06:27",
   "source_repo": "space-studio-core",
   "excluded": [
     "lexicon*.yaml",
