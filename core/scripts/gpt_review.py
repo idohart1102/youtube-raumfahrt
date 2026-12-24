@@ -624,7 +624,12 @@ THUMB_V2 = (
     '(5) Zero Spoiler (cả chữ lẫn hình) & Curiosity Gap: LOẠI chữ Hook tiết lộ đáp án ("THE ANSWER", "SOLVED", "LÖSUNG", "RESPUESTA", "答え"...) '
     'hoặc mã kỹ thuật khô đứng trơ, VÀ LOẠI ngay Spoiler bằng hình (ảnh lộ kết cục mà câu Hook đang hỏi); '
     'cho phép giữ từ khóa neo chủ đề (tên tàu/hành tinh/sứ mệnh) trong Hook; KHÔNG đánh rớt oan cách diễn đạt tự nhiên mạnh cho sự cố phần cứng/thiết bị có thật '
-    '(ví dụ "FUEL CELLS DEAD" khi 3/3 pin nhiên liệu ngắt kết nối — đây là trạng thái thiết bị, KHÔNG phải giật tít chết chóc con người). '
+    '(ví dụ "FUEL CELLS DEAD" khi 3/3 pin nhiên liệu ngắt kết nối — đây là trạng thái thiết bị, KHÔNG phải giật tít chết chóc con người); '
+    # (6): phần của THUMB_E008 còn đúng với v2.1 (tập v2 không nhận THUMB_E008 nữa)
+    '(6) Không được LOẠI hay trừ điểm vì: chữ vàng / cam hoặc viền đen; chủ thể lớn chạm đáy, mép phải hay góc dưới phải khi chỗ đó '
+    'không có chữ hay chi tiết quan trọng; chữ gần mép dưới (luật dải 40 px đáy và 180 px chỉ áp cho khung video, không áp thumbnail). '
+    'Vẫn LOẠI khi: sai sự thật, sai thời đại hay sai vật, bịa chi tiết, mặt người AI, chữ rác, logo, nhãn AI, tông sốc / chết chóc, '
+    'chữ đè lên chi tiết chính của chủ thể, hoặc chữ nằm ở góc dưới phải. '
 )
 
 
@@ -636,6 +641,11 @@ def thumb_e008(ep) -> bool:
 def thumb_v2(ep) -> bool:
     """Bộ luật Thumbnail chuẩn toàn hệ thống v2.0: từ thumb_v2.from (DE E011+, kênh mới EN/JA/ES E001+); ep None cũng bật."""
     return ep is None or rz.thumb_v2_on(ep)
+
+
+def thumb_layout_rule(ep) -> str:
+    """Đúng một chuẩn bố cục cho mỗi tập: v2.1 thay hẳn E008 từ thumb_v2.from (title-thumbnail-rules), không ghép cả hai."""
+    return THUMB_V2 if thumb_v2(ep) else THUMB_E008 if thumb_e008(ep) else ''
 
 
 def thumb_v58(ep) -> bool:
@@ -664,12 +674,11 @@ def asset_prompt(ep, v: dict, thumb: bool, R: str) -> str:
                            '(kiểu đất sét trắng/đơn sắc sa bàn), không giả ảnh chụp thật.')
     return ('Bạn là người duyệt ảnh độc lập (GPT 6.2 sol) cho phim tài liệu lịch sử vũ trụ dựng từ tư liệu thật. '
                   + (f'Ảnh đầu là THUMBNAIL của video {THUMB_RULE} ' + (THUMB_V58 if thumb_v58(ep) else '')
-                     + (THUMB_E008 if thumb_e008(ep) else '') + (THUMB_V2 if thumb_v2(ep) else '') if thumb else
+                     + thumb_layout_rule(ep) if thumb else
                      'Ảnh ĐẦU TIÊN là ảnh AI cần duyệt; các ảnh sau là ảnh tham chiếu thật (ground truth). ')
                   + f"Loại: {kind}; năm của cảnh: {v.get('year', '?')}; mô tả: {str(v.get('prompt', ''))[:1200]}\n\n"
                   f'LUẬT:\n{R}\n\n'
-                  + (f'NHẮC LẠI (thắng mọi câu xung đột trong LUẬT):\n{THUMB_E008}'
-                     + (f'\n{THUMB_V2}' if thumb_v2(ep) else '') + '\n\n' if thumb and thumb_e008(ep) else '') +
+                  + (f'NHẮC LẠI (thắng mọi câu xung đột trong LUẬT):\n{thumb_layout_rule(ep)}\n\n' if thumb and thumb_layout_rule(ep) else '') +
                   f'CÁCH LÀM: (1) liệt kê mọi vật nhìn thấy; (2) với từng vật hỏi: có đúng thời đại và đúng tham chiếu '
                   'không, có bịa chi tiết không; (3) có gương mặt nhận diện được của người thật, chữ rác, logo, watermark không; '
                   '(4) looks_photo = ảnh có dễ bị nhầm là ảnh chụp thật không. '

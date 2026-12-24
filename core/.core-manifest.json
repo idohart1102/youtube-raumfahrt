@@ -1,14 +1,14 @@
 {
-  "tag": "v1.7.2",
-  "commit_sha": "1cdb15f4fc46670f62d5d4a56be7776fdc1c051c",
-  "synced_at": "2026-12-19T09:31:21",
+  "tag": "fb756dd",
+  "commit_sha": "fb756dd76c248facc11569ff376235e6befd73c4",
+  "synced_at": "2026-12-24T23:56:21",
   "source_repo": "space-studio-core",
   "excluded": [
     "lexicon*.yaml",
     "core/config.yaml",
     "core/remotion/node_modules"
   ],
-  "files_count": 223,
+  "files_count": 224,
   "files_sha256": {
     ".agents/skills/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     ".agents/skills/dang-tai/SKILL.md": "d0d30283a6e307fc45e64c01e05a28cbcbd0491d2f301b56003d387e5a01191c",
@@ -109,7 +109,7 @@
     "core/scripts/frame_check.py": "2db3cbbc9f8593c85651fa765235f644ddaca6f54fec5854e47d092e55431c6a",
     "core/scripts/gemini_run.py": "540fbf8cff35d23c7e6488277ffe2be7bfd33c3711d959144d49ccc8b3e5a78c",
     "core/scripts/gen_images.py": "c6e18aaaf9e1c09e7dd99f157cedfb3a4bfaa285ebfc516064929dd3e51f1324",
-    "core/scripts/gpt_review.py": "ff1769faeed93cbb41fce6a77c3687a8e9d869a18f16a9966654e1cfb82699db",
+    "core/scripts/gpt_review.py": "3dd30b176c0d9d30d97e5181c8651a0bdf60d4db43f8eac8204f3d0d7e72e950",
     "core/scripts/heavy.py": "dec3558b2847cd1b5fbe262edc0d81c263c1f1b8018a005d0721e9657450fbc2",
     "core/scripts/heavy_slots.py": "6a42dc3c0b0336ab5dd8db07073e648a1fd4df63b856f091a242baafa3010c55",
     "core/scripts/hook_v17.py": "cb13a046458c6515bb021891b4c03d3c0da53ef84e13994a35564f7287f05a1a",
@@ -193,6 +193,7 @@
     "core/tests/test_floor.py": "a5670d8db21ef2815cb06c215837d0de503dc31664ca1e066abb991e4176d1fd",
     "core/tests/test_frame_check.py": "faa5db8b7f3cc7b9b7dff8e163bdeda6c62d3f07e579d738ef1a0f8c9559ff4d",
     "core/tests/test_gate_override.py": "ea849fa9f4e401e1d621474b330907245a656a2f6409f7cf1f4cb5c2bb14d15f",
+    "core/tests/test_gpt_thumb_layout.py": "232b9c1b24e8766f5a710da505a272f8fa16b54fe2be9b06ac0d6d4869d21277",
     "core/tests/test_gpt_thumb_rule.py": "0b20a374a275745f0311481398a32069921558a2c25489dbacb340d2a12b2caa",
     "core/tests/test_heavy_slots.py": "ff396111b35f3622627c02a0262c5d376f659bdf856ea7a228f0efe22f6cdc61",
     "core/tests/test_high_effort_v16.py": "5bd9b449c6a5b4363554d0c59ec2dbafc0f844e21f490df9881d0360f0862bb4",
