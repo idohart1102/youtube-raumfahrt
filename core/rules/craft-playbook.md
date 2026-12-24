@@ -301,6 +301,9 @@ Căn cứ: quyết định Sếp duyệt 2026-12-16 (`space-studio-core v1.4.0`,
 
 ---
 
+### A.14 Soi văn AI (Sếp chốt 2026-12-25; DE E014+, EN E004+)
+Kịch bản viết xong phải qua một người đọc khác người viết: `van_ai.py soi <mã>` (pipeline mục "Soi văn AI trong kịch bản"). Người soi đọc cả bài như khán giả bản xứ, để ý cụm sáo, khuôn "không X mà là Y", bộ ba liệt kê, câu cụt nối nhau, câu kết châm ngôn, câu hỏi tu từ dày, tính từ phóng đại, mở câu giống nhau, chữ dịch máy. Đây là gợi ý để nghe cho kỹ, không phải danh sách cấm: dấu hiệu đứng đúng chỗ thì giữ. Khác với A.13 (số đo và cảnh báo của máy), bước này là phán đoán của người đọc và là điều kiện để cổng kịch bản chấm.
+
 ## B. Hình và âm thanh
 Mặc định là **phong cách B**, Sếp duyệt ngày 2026-12-04 sau bản test Apollo 13. Gemini so 3 bản cạnh nhau: B 8,5, bản chỉ có tư liệu và nhạc 7,0, bản không nhạc 5,5. Chi tiết ở `research/apollo13-test/ket-qua.md`; bộ mẫu dựng dùng chung ở `core/remotion/` (bộ áo theo kênh: `docs/bo-ao.md`). Phong cách B gồm:
 - Tư liệu gốc là nền.

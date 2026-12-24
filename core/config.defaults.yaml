@@ -331,6 +331,14 @@ hook_v17:                      # Hook Standard v1.7 (Sếp duyệt 2026-12-17; s
     review_after: 3
     evidence: {en: S, de: T}   # [S] tín hiệu mỏng (4 transcript vidIQ EN) / [T] ngoại suy cho DE
 
+van_ai:                        # Soi văn AI (Sếp chốt 2026-12-25; van_ai.py, templates/briefs/van-ai.md): một phiên AI đọc cả bài, không có danh sách cấm
+  enabled: true                # false = tắt hẳn: cổng script không đòi qa/van-ai.md
+  from: {de: E014, en: E004}   # tập trước mốc không đổi. Kênh ngôn ngữ mới thêm khóa riêng; chưa khai = chưa áp
+  model: claude-opus-5-6-medium   # phiên mới, khác người viết (models.claude_opus)
+  max_rounds: 2                # có sửa thì đọc lại cả bài đúng một lượt nữa
+  len_tol: 0.03                # độ dài cả bài lệch tối đa 3%
+  timeout: 1500
+
 timeline:
   lead_in: 0.8           # giây trước câu đầu
   seg_gap: 0.45          # giữa hai đoạn giọng trong một chương

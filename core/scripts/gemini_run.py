@@ -730,6 +730,11 @@ def main():
         ok, why = sigs.state(ep, PRE[gate])
         if not ok:
             sys.exit(f'máy kiểm {PRE[gate]} chưa ĐẠT ở bản hiện tại ({why}): chạy máy kiểm trước người chấm')
+    if gate == 'script':  # soi văn AI (từ van_ai.from): trước bảng phủ, vì bước soi có thể đổi chữ kịch bản
+        import van_ai  # noqa: PLC0415
+        ok, why = van_ai.state(ep)
+        if not ok:
+            sys.exit(f'chưa soi văn AI ở bản hiện tại ({why}): chạy van_ai.py soi {rz.code_of(ep)}, rồi script_check.py, trước cổng kịch bản')
     if gate == 'script' and int((re.match(r'E(\d{3})', ep.name) or [0, '0'])[1]) >= int((rz.CFG.get('script') or {}).get('v5_from', 3)):
         ok, why = sigs.state(ep, 'coverage')  # bộ máy bản 5 (B4): bảng phủ tư liệu do GPT soi phải ĐẠT trước cổng kịch bản
         if not ok:

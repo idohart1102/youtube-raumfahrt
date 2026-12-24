@@ -417,3 +417,13 @@ Căn cứ: quyết định Sếp 2026-12-13 (`core/config.yaml v54`, `rz.v54(ep)
 - **Luật:** `docs/craft-playbook.md` A.4 "Hook v1.7: H1–H6" (thay "Hook: hai cách mặc định"; bỏ hook dài 95–140 s). EN thêm `docs/script-blueprint-en.md` Cold Open.
 - **Không thêm cổng, không thêm vòng, 0 `errs` mới:** T1 Opus viết theo H1–H6 (câu khẳng định treo dùng cho H2 thì đặt `<!-- H2 -->` ngay sau câu); T2 `script_check.py` gọi `hook_v17.py` → mục `## Hook v1.7` + cảnh báo `Hook v1.7 [H1/H2/H3]` và `info` `[H1/H3/H6]` trong `qa/script_check.md`; T3 Neon High `qc-script` chấm Mục 1 (H1 4 · H2 5 · H3 3 · H4 3) và `H5` ở Mục 2 (trong trần −6 v1.5), Mục 4 giữ nguyên.
 - **Rollback tức thì:** `hook_v17.enabled: false` trong `core/config.yaml` (hoặc `profile/config.yaml`) → `script_check.py` bỏ mục Hook v1.7, hành vi v1.6.1 nguyên trạng.
+
+## 22. Soi văn AI trong kịch bản (Sếp chốt 2026-12-25; `van_ai.py`)
+- **Phạm vi áp dụng (Luật cứng 16/17):** `config.defaults.yaml van_ai.from` — **DE từ E014**, **EN từ E004**; tập trước mốc không đổi. Kênh ngôn ngữ khác thêm khóa riêng trong `van_ai.from`.
+- **Chỗ đứng:** sau bản nháp và `script_check.py`, **trước** bảng phủ (`coverage.py`), cổng `script` và giọng đọc. Bước này đổi chữ kịch bản, nên soi xong chạy lại `script_check.py`.
+- **Cách làm:** `van_ai.py soi <mã>` mở một phiên Opus 5.6 medium **mới, không phải người viết**, đọc toàn bộ kịch bản từng chương, từng câu như khán giả bản xứ và viết lại tối thiểu những câu nghe như máy hoặc như dịch. Người soi tự xét theo ngữ cảnh (`core/templates/briefs/van-ai.md`); **không có danh sách cụm cấm, không đếm mật độ**.
+- **Hai vòng:** vòng 1 có sửa thì vòng 2 là một phiên mới đọc lại cả bài và so từng câu đã sửa với câu cũ. Dừng ở vòng 2.
+- **Máy chỉ giữ an toàn khi áp câu sửa:** con số, lời trích trong ngoặc kép, thẻ `[…]`, ba nhịp CTA, hook Sếp chốt không đổi; cả bài lệch tối đa 3% số chữ. Câu không qua thì không áp và ghi lại.
+- **Kết quả:** `qa/van-ai.md` ghi từng chương đã đọc, câu cũ, câu mới, lý do, câu cân nhắc mà giữ, và mã băm kịch bản. `gemini_run.py --role qc-script` từ chối chấm khi file này thiếu hoặc không đúng mã băm bản hiện tại.
+- **Sửa kịch bản sau phiếu chấm:** chạy lại `van_ai.py soi <mã>`; đây là một lượt bổ sung, người soi vẫn đọc cả bài nhưng chỉ được sửa dòng vừa đổi.
+- **Tắt:** `van_ai.enabled: false`.
