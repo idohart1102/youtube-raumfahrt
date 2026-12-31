@@ -89,3 +89,9 @@ docs:
   docs/pipeline.md: docs/pipeline.md
   docs/qc-checklist.md: docs/qc-checklist.md
   docs/visual-policy.md: docs/visual-policy.md
+
+config_overrides:
+  # Sếp duyệt 31/12/2026: tắt lớp tự dọn media khi ổ thấp, dondep của Trump dọn tập đã giao. Chặn cứng disk_free_min_gb giữ nguyên.
+  v4:
+    heavy:
+      disk_low_gb: 0
