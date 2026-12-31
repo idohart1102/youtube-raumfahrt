@@ -426,7 +426,14 @@ def early_ok(ep, st, free_gb: float, low_gb: float) -> str:
     return f'xóa sớm hơn mốc 12 giờ (B7, Sếp duyệt 2026-12-08): ổ trống {free_gb} GB < {low_gb} GB, video trên Drive đã đối chiếu md5'
 
 
+# Sếp duyệt 31/12/2026: việc dọn tập đã giao do dondep của Trump làm. Trump đọc dấu này để nghiệm thu, đừng đổi tên.
+DON_TAP_DO_DONDEP = True
+
+
 def purge(a):
+    if DON_TAP_DO_DONDEP:
+        print('dondep của Trump làm việc này')
+        return
     low = ((rz.CFG.get('v4') or {}).get('heavy') or {}).get('disk_low_gb', 30)
     free = rz.machine_state()['disk_free_gb']
     for sp in sorted(rz.EPISODES.glob('E*/status.yaml')):
