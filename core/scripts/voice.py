@@ -496,7 +496,7 @@ def audition(ep, terms_arg: str) -> None:
 
 def backup_before_redo(ep, vdir: Path, ids) -> Path | None:
     """G8 / sổ lỗi 40: chép voice/<đoạn>.mp3/.json/.words.json sang build/voice_before_redo/<giờ>/ TRƯỚC khi --redo ghi đè (bản đã
-    chấm có thể còn cần khi một quyết định còn treo). build/ ngoài Git, bị dọn cùng media sau giao kho (deliver.py --purge-due)."""
+    chấm có thể còn cần khi một quyết định còn treo). build/ ngoài Git; dondep của Trump giữ lại thư mục này khi dọn tập đã giao."""
     import shutil  # noqa: PLC0415
     import time  # noqa: PLC0415
     files = [f for i in sorted(ids) for f in (vdir / f'{i}.mp3', vdir / f'{i}.json', vdir / f'{i}.words.json') if f.exists()]

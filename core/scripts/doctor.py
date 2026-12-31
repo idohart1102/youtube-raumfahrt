@@ -257,30 +257,9 @@ def en_quota_guard(q: dict | None = None, mode: str = 'standalone') -> dict:
 
 
 def auto_purge(ms: dict | None = None, dry: bool = False) -> list[str]:
-    """A9 (tổng kết E001-E005): ổ trống dưới v4.heavy.disk_low_gb (30) thì tự chạy deliver.py --purge-due ở mọi worktree có tập
-    đã giao kho chưa dọn. deliver.py xóa tập đến hạn 12 giờ, và (B7, Sếp duyệt 2026-12-08) tập chưa đến hạn khi video đã trên
-    Drive và đối chiếu md5 xong. Ổ dưới v4.heavy.disk_free_min_gb (10) sau khi dọn thì hàng đợi nặng chặn cứng. Trả các dòng đã làm."""
-    k = (rz.CFG.get('v4') or {}).get('heavy') or {}
-    ms = ms or rz.machine_state()
-    low = k.get('disk_low_gb', 30)
-    if ms['disk_free_gb'] >= low:
-        return []
-    today = dt.datetime.now().isoformat(timespec='minutes')
-    done = []
-    for wt in {r['worktree']: r for r in board() if r['purge_at']}:  # B7: cả tập chưa đến hạn (deliver.py tự xét md5 + ổ)
-        root = next((w for w in worktrees() if w.name == wt), None)
-        py = root / '.venv' / 'bin' / 'python' if root else None
-        if not py or not py.exists():
-            done.append(f'{wt}: bỏ qua, thiếu .venv')
-            continue
-        cmd = [str(py), str(root / 'core' / 'scripts' / 'deliver.py'), '--purge-due'] + (['--dry-run'] if dry else [])
-        r = subprocess.run(cmd, cwd=root, capture_output=True, text=True, timeout=1800)
-        done.append(f'{wt}: deliver.py --purge-due{" --dry-run" if dry else ""} → ' + (r.stdout.strip().replace(chr(10), '; ') or r.stderr[-200:]))
-    if done:
-        print(f'ổ trống {ms["disk_free_gb"]} GB < {low} GB: tự dọn media đến hạn')
-        for d in done:
-            print('  ' + d)
-    return done
+    """Đã tắt (Sếp duyệt 31/12/2026): không dọn tập nào, luôn trả []. dondep của Trump dọn media của tập đã giao; luật A9/B7 cũ
+    (ổ thấp thì tự chạy deliver.py --purge-due ở mọi worktree) hết hiệu lực. Giữ hàm vì rz.heavy_slot và main() còn gọi."""
+    return []
 
 
 def tmp_leak(limit_gb: float = 1.0) -> str:
@@ -604,7 +583,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--strict', action='store_true')
     ap.add_argument('--no-board', action='store_true')
-    ap.add_argument('--no-purge', action='store_true', help='ổ thấp: chỉ chạy thử --purge-due, không xóa')
+    ap.add_argument('--no-purge', action='store_true', help='giữ cho lệnh cũ, không còn tác dụng: doctor không tự dọn media nữa')
     ap.add_argument('--quota', action='store_true', help='V2 v5.4: báo cáo hạn mức tuần Claude toàn máy (7 ngày gần nhất, API-eq USD)')
     ap.add_argument('--preflight', action='store_true', help='V7 v5.4: kiểm tra nhanh tài nguyên & credit trước khi mở tập (< 10 s)')
     ap.add_argument('--mode', choices=['adapt', 'standalone'], default='standalone', help='chế độ tập EN để tính đệm quỹ tuần Claude ($35/$60)')
@@ -631,7 +610,7 @@ def main():
     print(f"RAM trống {ms['ram_free_gb']} GB, swap {ms['swap_used_gb']} GB, ổ trống {ms['disk_free_gb']} GB; tiến trình {procs()}")
     low = ((rz.CFG.get('v4') or {}).get('heavy') or {}).get('disk_low_gb', 30)
     if ms['disk_free_gb'] < low:
-        print(f'CẢNH BÁO ổ trống {ms["disk_free_gb"]} GB < {low} GB (A9): dọn media đến hạn' + (' (chạy thử)' if a.no_purge else ''))
+        print(f'CẢNH BÁO ổ trống {ms["disk_free_gb"]} GB < {low} GB: báo Trump (dondep dọn tập đã giao); doctor không tự xóa')
         auto_purge(ms, dry=a.no_purge)
     import heavy_slots  # noqa: PLC0415  v1.7.2: slot việc nặng toàn máy
     hsnap = heavy_slots.snapshot(heavy_slots.settings((rz.CFG.get('v4') or {}).get('heavy') or {}),
@@ -645,7 +624,7 @@ def main():
         today = dt.datetime.now().isoformat(timespec='minutes')
         rows = board()
         for r in rows:
-            due = ' XÓA MEDIA ĐẾN HẠN' if r['purge_at'] and str(r['purge_at']) <= today else ''
+            due = ' quá hạn giữ media, chờ dondep của Trump' if r['purge_at'] and str(r['purge_at']) <= today else ''
             print(f"{r['ma']}  {r['buoc'] or '-':<14} {'DỪNG ' if r['can_sep'] else ''}core {r['core_ver'] or '-'}  [{r['worktree']}]{due}")
         hpw = heavy_phase_warning(rows)
         if hpw:

@@ -439,25 +439,23 @@ def run(scr):
             res[tag] = 'chặn' if 'tập mở sau' in str(e) else str(e)
     case('upgrade-core --kind sep: không ghi rõ tập thì chặn, Sếp ghi rõ áp cho tập đó thì nâng', res == {'chung': 'chặn', 'ro': 'nâng'}, str(res))
 
-    # Sếp duyệt 2026-12-08 (B7): xóa media sớm hơn 12 giờ khi video trên Drive, md5 khớp, ổ < 30 GB; A9 chặn cứng ổ < 10 GB (hạ từ 20 GB)
+    # Sếp duyệt 31/12/2026: B7 (xóa sớm hơn 12 giờ khi ổ thấp, md5 khớp) hết hiệu lực, purge() đã tắt; A9 chặn cứng ổ < 10 GB giữ nguyên
     import deliver as DL  # noqa: PLC0415
     epd = scr / 'E995_del'
     (epd / 'render').mkdir(parents=True)
     (epd / 'render' / 'final.mp4').write_bytes(b'video')
-    st0 = {'drive_link': 'kho:E995', 'drive_video': 'T.mp4'}
-    real_md5 = DL.drive_md5
+    rz.save_yaml(epd / 'status.yaml', {'drive_link': 'kho:E995', 'drive_video': 'T.mp4', 'drive_md5_ok': '2026-12-08T10:00', 'purge_at': '2099-01-01T00:00'})
+    real = DL.drive_md5, DL.lsjson, rz.machine_state, rz.EPISODES
     try:
         DL.drive_md5 = lambda d: {'T.mp4': DL.local_md5(epd / 'render' / 'final.mp4')}
-        ok_low = bool(DL.early_ok(epd, st0, 25.0, 30))
-        no_disk = not DL.early_ok(epd, st0, 45.0, 30)
-        DL.drive_md5 = lambda d: {'T.mp4': '0' * 32}
-        no_md5 = not DL.early_ok(epd, st0, 25.0, 30)
-        rec = bool(DL.early_ok(epd, dict(st0, drive_md5_ok='2026-12-08T10:00'), 25.0, 30))
-        no_drive = not DL.early_ok(epd, {}, 10.0, 30)
+        DL.lsjson = lambda d: {'T.mp4': 5}
+        rz.machine_state = lambda: {'disk_free_gb': 5.0, 'ram_free_gb': 8.0, 'swap_used_gb': 0.0}
+        rz.EPISODES = scr
+        DL.purge(argparse.Namespace(dry_run=False))
     finally:
-        DL.drive_md5 = real_md5
-    case('xóa sớm: được khi ổ < 30 GB và md5 khớp (hoặc đã đối chiếu lúc giao); không khi ổ đủ, md5 lệch, chưa lên Drive',
-         ok_low and no_disk and no_md5 and rec and no_drive, f'{ok_low} {no_disk} {no_md5} {rec} {no_drive}')
+        DL.drive_md5, DL.lsjson, rz.machine_state, rz.EPISODES = real
+    case('xóa sớm B7 hết hiệu lực: ổ 5 GB, md5 khớp, purge() vẫn không xóa gì',
+         (epd / 'render' / 'final.mp4').exists() and not rz.load_yaml(epd / 'status.yaml').get('purged'))
     heavy_cfg = (rz.CFG.get('v4') or {}).get('heavy') or {}
     cfg_ok = heavy_cfg.get('disk_free_min_gb') == 10 and heavy_cfg.get('disk_low_gb') == 30 and heavy_cfg.get('swap_max_gb') == 8.0
     try:
@@ -475,7 +473,7 @@ def run(scr):
     ready_ok = not rz.heavy_ready({'ram_free_gb': 8.0, 'swap_used_gb': 5.5, 'disk_free_gb': 15.0}) and \
                '> 8.0' in rz.heavy_ready({'ram_free_gb': 8.0, 'swap_used_gb': 8.5, 'disk_free_gb': 15.0}) and \
                '< 10' in rz.heavy_ready({'ram_free_gb': 8.0, 'swap_used_gb': 0.0, 'disk_free_gb': 8.0})
-    case('hàng đợi nặng chặn cứng khi ổ < 10 GB sau khi tự dọn (A9 sau B7, hạ 20→10 GB), swap_max_gb = 8.0, ổ ≥ 10 GB thì chạy, cảnh báo vẫn 30 GB',
+    case('hàng đợi nặng chặn cứng khi ổ < 10 GB (A9, hạ 20→10 GB), swap_max_gb = 8.0, ổ ≥ 10 GB thì chạy, cảnh báo vẫn 30 GB',
          cfg_ok and hard and hard_def and ready_ok, f'{cfg_ok} {hard} {hard_def} {ready_ok}')
 
     # chạy thử E990: giọng đọc đúng mà máy so giọng chặn (đoạn 10 từ: "Zwanzigster" ↔ "20.", "Eagle" ↔ "Igel" đã thử tên đạt)

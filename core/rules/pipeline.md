@@ -176,7 +176,7 @@ Mọi lệnh chạy từ gốc repo: `.venv/bin/python core/scripts/<script>.py`
 | 5 | skill `dong-goi` + `tao-thumbnail`, `thumb_layers.py` (từ E006), `gpt_review.py thumb`, `gemini_run.py --role qc-thumbnail / qc-package`, `meta_check.py`, `status.py thumb-offer / thumb-choice` | Thumbnail (2 phương án, giao kho cả 2, Sếp chọn khi đăng), metadata | Opus, GPT 6.2 sol, Carbon Med, Neon Med, Sếp |
 | 6a-6b | `render.py --final`, `gemini_run.py --role qc-final / vs-reference` | Ghép từ cache, 3 đoạn 480p; **lớp chặn 4** | máy, Neon High |
 | 6c | `preview.py`, `status.py dieu9 / signoff` | Chốt mắt, bảng kiểm Điều 9, khóa mã băm | Opus |
-| 6d | `ban_dich.py`, `deliver.py`, `deliver.py thumb`, `deliver.py dich`, `deliver.py --purge-due` | Lên Drive, sổ kho, giao cả 2 phương án thumbnail, xóa media sau 12 giờ (giữ thumbnail ở máy khi chưa giao) | Sonnet 5.5 |
+| 6d | `ban_dich.py`, `deliver.py`, `deliver.py thumb`, `deliver.py dich` | Lên Drive, sổ kho, giao cả 2 phương án thumbnail; media trên máy do dondep của Trump dọn (Sếp duyệt 31/12/2026) | Sonnet 5.5 |
 | 7 | `deliver.py published`, `gemini_run.py --role analyst` | Ghi đăng, bài học | Sếp, Neon Med |
 | mọi lúc | `status.py list / show / override / resume` | Trạng thái, trần vòng, ngoại lệ của Opus | Opus |
 
@@ -310,7 +310,7 @@ Bảng đầy đủ hạng mục → model → mức: `research/model-roles-v5.m
     - **A4**: `upgrade-core --kind sep|chan|cai-tien`; `cai-tien` bị từ chối khi đã có `edl.json` (qua 4b); `status.py metrics` đếm theo loại, tách trước/sau lần render đầu (`qa/upgrade_core.jsonl`).
     - **A6**: `deliver.py` chặn khi thiếu `status.yaml metrics` (`status.py metrics <mã> --save`); `deliver.py published … --video-id <11 ký tự>` bắt buộc.
     - **A7**: sau giao kho, `ledger_main.py <mã> --push` đưa dòng sổ chung của tập lên main (skill `giao-kho` bước 6).
-    - **A9**: ổ trống < `v4.heavy.disk_low_gb` (30) thì `doctor.py` và hàng đợi nặng tự chạy `deliver.py --purge-due` ở mọi worktree có tập đến hạn (chỉ luật 12 giờ; B7 và chặn cứng được duyệt 2026-12-08, ngưỡng chặn cứng hạ xuống 10 GB).
+    - **A9** (sửa 31/12/2026, Sếp duyệt): `doctor.py` và hàng đợi nặng không tự xóa media nữa; ổ thấp thì báo Trump, dondep dọn tập đã giao. `deliver.py --purge-due` đã tắt. Chặn cứng việc nặng khi ổ dưới `v4.heavy.disk_free_min_gb` giữ nguyên.
     - **A11**: `coverage.py --review` ghi cột "Loại lỗi" và dòng đếm theo loại.
     - **A15**: từ lần gỡ cờ/ngoại lệ thứ 7 của tập phải có `status.py ra-nguyen-nhan <mã> --text "…"` (rà nguyên nhân cả tập) ghi sau lần chạm trần, `resume` mới nhận.
     - **A2** (soi hình): luật soi hình mục 13 "Khớp lời" trong `docs/review-brief.md`; bảng nhận diện người `qa/people_refs.jpg` từ ô `person:` (skill `tu-lieu` bước 3b); `frame_check` bắt khung chỉ còn nền > 2 s ở cảnh sa bàn/minh họa; `plan_lint` kiểm tiếng gốc bằng Whisper (lời nghe được khớp câu trích) và cắt A-B-A cùng cảnh danh mục trong 120 s (lỗi từ E006).
@@ -321,7 +321,7 @@ Bảng đầy đủ hạng mục → model → mức: `research/model-roles-v5.m
 ### 13. Sếp duyệt bản rà soát lần 2 trước E006 (2026-12-08; `research/audit-truoc-e006.md`, `docs/decisions.md`)
 - **Luật mới áp từ tập mở sau** (luật cứng 17): `status.py upgrade-core --kind sep` chỉ nhận khi lý do chép lời Sếp ghi rõ áp cho đúng mã tập.
 - **Đề ước tư liệu thật < 75%**: phiếu đề ghi `- **Sàn đề nghị**: cả tập …%, 6 phút đầu …%, mỗi đoạn 6 phút sau …%`, Sếp duyệt cùng đề. `phieu_de.py check` chặn phiếu thiếu; `new_episode.py --phieu <file> --de <số>` không mở tập khi thiếu, có thì ghi `floor_override`.
-- **Xóa media sớm hơn 12 giờ** (B7): video đã lên Drive + md5 khớp (`deliver.py` đối chiếu lúc giao, ô `drive_md5_ok`) + ổ < 30 GB thì `--purge-due` xóa sớm; `doctor` tự dọn mọi worktree có tập đã giao. **A9 chặn cứng**: sau khi tự dọn mà ổ < 10 GB (Sếp chốt 2026-12-08 hạ từ 20 GB xuống 10 GB, áp ngay cả E006 và E007) thì `rz.heavy_slot` dừng việc nặng (`rz.disk_block`).
+- **Xóa media sớm hơn 12 giờ** (B7 ngày 08/12): hết hiệu lực từ 31/12/2026 (Sếp duyệt). dondep của Trump dọn tập đã giao, bot làm tập không tự xóa; `deliver.py` vẫn đối chiếu md5 lúc giao (`drive_md5_ok`) và ghi `purge_at`. **A9 chặn cứng**: ổ < 10 GB (Sếp chốt 2026-12-08 hạ từ 20 GB xuống 10 GB, áp ngay cả E006 và E007) thì `rz.heavy_slot` dừng việc nặng (`rz.disk_block`).
 - **Thẻ thông tin**: a-f chốt; thẻ trong 8 giây đầu chỉ từ giây 5-8, cảnh mở sạch (`infocards.hook_from`).
 
 

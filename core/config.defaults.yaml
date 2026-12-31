@@ -47,7 +47,7 @@ v4:
     slots_ramp_s: 45          # việc vừa mở chưa đủ 45 s (Whisper nạp ~2,8 GB trong ~75 s) thì chưa đo RAM để mở việc kế
     swap_max_gb: 8.0          # nâng từ 4.0 -> 8.0 (2026-12-08): macOS Apple Silicon 16 GB thường giữ 5-6 GB swap nền dù còn 7-8 GB RAM trống; ram_free_min_gb + heavy.lock đã chống OOM, mức 8.0 vẫn chặn swap bão hòa
     disk_free_min_gb: 10      # A9 sau B7 (Sếp chốt 2026-12-08 hạ từ 20 GB xuống 10 GB, áp ngay cả E006 & E007): sau khi tự dọn vẫn dưới mức này thì hàng đợi nặng chặn cứng (không chạy cố)
-    disk_low_gb: 30          # A9: dưới mức này doctor.py và hàng đợi nặng tự chạy deliver.py --purge-due; B7 (Sếp duyệt 2026-12-08): được xóa sớm hơn 12 giờ khi video trên Drive đã đối chiếu md5
+    disk_low_gb: 30          # mức cảnh báo ổ thấp của doctor.py. Từ 31/12/2026 (Sếp duyệt) không còn tự xóa media dưới mức này: dondep của Trump dọn tập đã giao, luật B7 ngày 08/12 hết hiệu lực
     wait_max_min: 60          # chờ quá thì vẫn chạy, in cảnh báo (không treo tập)
     poll_s: 15
   render_concurrency:         # luồng Remotion; không vào mã băm cảnh. Máy 16 GB: 3 ban ngày; ban đêm 4 (RAM đã tính ở đề xuất mục 3.2)
@@ -637,7 +637,7 @@ drive:
   remote: youtube-drive
   kho: "10 Raumfahrt (Raumzeugen)/Kho"
   published: "10 Raumfahrt (Raumzeugen)/Đã đăng"
-  purge_hours: 12
+  purge_hours: 12             # chỉ để ghi purge_at lúc giao (giờ giao + 12); không máy nào ở core xóa theo mốc này nữa
 
 paths:
   # tương đối với thư mục gốc IDOHART UNIVERSE (ROOT.parents[2]); không ghi đường dẫn tuyệt đối riêng máy

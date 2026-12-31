@@ -6,7 +6,7 @@ media trong qa/runs khi một lượt chấm (gemini_run, gpt_review, coverage -
 Ca: (1) không có lượt chấm: prune dọn bản sao qa/runs như cũ; (2) lượt chấm đang chạy (khóa giữ trong tiến trình khác):
 prune.auto bỏ qua qa/runs, in cảnh báo, không lỗi, vẫn dọn mục khác (clip-bo); (3) tiến trình chấm chết (kill -9): khóa tự hết,
 lần dọn sau xóa được; (4) lượt chấm bắt đầu giữa lúc lập danh sách và lúc xóa: apply() vẫn giữ qa/runs; (5) review_lock gỡ
-khóa khi xong và khi lỗi; (6) deliver purge giữ qa/runs khi có lượt chấm sống; (7) gemini_run bọc lượt chấm trong review_lock.
+khóa khi xong và khi lỗi; (6) deliver --purge-due đã tắt (31/12/2026): không xóa gì, có hay không có lượt chấm sống; (7) gemini_run bọc lượt chấm trong review_lock.
 """
 import contextlib, io, os, shutil, signal, subprocess, sys, tempfile, time
 from pathlib import Path
@@ -128,7 +128,7 @@ with rz.review_lock(None, 'x'):
     pass
 check('5 không có tập: không đặt khóa', True)
 
-# (6) deliver --purge-due giữ qa/runs khi có lượt chấm sống (Drive giả: đã có video)
+# (6) deliver --purge-due đã tắt (Sếp duyệt 31/12/2026, dondep của Trump dọn): không xóa gì dù tập quá hạn (Drive giả: đã có video)
 import deliver  # noqa: E402
 deliver.lsjson = lambda link: {'E995.mp4': 1}
 
@@ -152,13 +152,14 @@ ep, run = mk('E995')
 p = hold(ep)
 try:
     out = purge(ep)
-    check('6 purge giữ bản sao qa/runs khi đang chấm', (run / 'video.mp4').exists() and 'CẢNH BÁO' in out, out)
-    check('6 purge vẫn xóa media khác (build/)', not (ep / 'build').exists(), out)
+    check('6 purge đã tắt: giữ bản sao qa/runs khi đang chấm', (run / 'video.mp4').exists() and 'dondep' in out, out)
+    check('6 purge đã tắt: giữ cả media khác (build/)', (ep / 'build' / 'public' / 'clips' / 'S99.mp4').exists(), out)
 finally:
     p.send_signal(signal.SIGKILL)
     p.wait()
 out = purge(ep)
-check('6 đối chứng: hết lượt chấm thì purge xóa bản sao', not (run / 'video.mp4').exists(), out)
+check('6 hết lượt chấm: purge vẫn không xóa gì, không ghi purged', (run / 'video.mp4').exists() and (ep / 'build').exists()
+      and not rz.status(ep).get('purged'), out)
 
 # (7) gemini_run và gpt_review, coverage bọc lượt chấm trong khóa
 src = (REPO / 'core/scripts/gemini_run.py').read_text(encoding='utf-8')

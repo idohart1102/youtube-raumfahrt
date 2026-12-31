@@ -6,7 +6,7 @@
 
 NGUYÊN TẮC ZERO-INTERFERENCE:
 - TUYỆT ĐỐI chỉ đọc từ thư mục tập DE (không ghi, không đổi mtime, không tạo file tạm trong repo Đức).
-- Chạy ngay sau khi tập DE có `qa/signoff.json` và TRƯỚC `deliver.py --purge-due`.
+- Chạy ngay sau khi tập DE có `qa/signoff.json` và TRƯỚC khi dondep của Trump dọn media của tập.
 - Đóng gói: `script.de.md`, `edl.json`, `footage.yaml` (giữ tags V5, P0x V9), `oton.yaml` (kèm kiểm tra
   `transcript_orig` nguyên văn tiếng Anh NASA — cấm dịch ngược từ phụ đề Đức), `media/oton/` thô,
   `media_used/` (chỉ tư liệu được edl/oton tham chiếu), `saban_assets/` (PNG 3D + sidecar), và `manifest.json` (MD5).

@@ -1,7 +1,7 @@
 """Giao tập vào kho trên Drive, dọn máy, ghi sổ kho (bộ máy bản 4, bước 6d; GPT 6.2 sol Low chạy, chỉ sau khi Opus chốt).
 
-  .venv/bin/python core/scripts/deliver.py E001 [--dry-run]       # lên Drive, đối chiếu dung lượng, ghi docs/kho.md, hẹn xóa sau 12 giờ
-  .venv/bin/python core/scripts/deliver.py --purge-due [--dry-run] # xóa media trên máy của các tập đã quá hạn giữ (Drive còn khớp)
+  .venv/bin/python core/scripts/deliver.py E001 [--dry-run]       # lên Drive, đối chiếu dung lượng, ghi docs/kho.md, ghi purge_at (giờ giao + 12 giờ)
+  .venv/bin/python core/scripts/deliver.py --purge-due [--dry-run] # ĐÃ TẮT (Sếp duyệt 31/12/2026): không xóa gì, chỉ báo dondep của Trump làm việc này
   .venv/bin/python core/scripts/deliver.py published E001 --channel Raumzeugen --date 2026-12-20 --video-id <11 ký tự>   # Sếp đăng xong: chuyển thư mục, ghi sổ
   .venv/bin/python core/scripts/deliver.py restore E001        # lấy lại nguyên liệu từ Drive + tải lại tư liệu (sửa sau khi đã dọn máy)
   .venv/bin/python core/scripts/deliver.py thumb E006 [--dry-run]   # giao thumbnail còn treo (vào kho khi chưa có điểm vidIQ)
@@ -16,7 +16,8 @@
 - Gói sau đăng (luật v5.8, từ E008, config pack_v58.kho_from): goi-dang/sau-dang.md có 4 mục `## Angepinnter Kommentar`,
   `## Bình luận ghim (dịch Việt)`, `## End screen`, `## Playlist` (một trong pack_v58.playlists); thiếu là chưa đủ kho.
 - Sau khi giao: ghi đoạn tư liệu đã dùng vào docs/footage-used.tsv (máy lọc trùng cho tập sau), purge_at = giờ giao + 12 giờ.
-- Xóa media: mọi file mp4/mov/mp3/wav/png/jpg/webp + build/ + media/ của tập; giữ file chữ (md, yaml, json, srt) để còn sổ sách.
+- Dọn media của tập đã giao: dondep của Trump làm (Sếp duyệt 31/12/2026, thay --purge-due và luật B7 ngày 08/12). Script này
+  chỉ còn xóa file dựng tạm ngay lúc giao (qa/chapters, qa/review, qa/runs, build/chunks); purge_at vẫn ghi vì chỗ khác còn đọc.
 - Thumbnail (luật tiêu đề/thumbnail v5.4, Sếp chốt 2026-12-06, thay v5.0): KHÔNG chờ Sếp chọn. Đã thumb-offer đúng 2 phương án
   (đúng mã băm lúc trình, đủ cổng, điểm vidIQ trong tên) là giao kho cả 2, tên v5.3 `<mã>_thumb_PA<n>-<mô tả>-vidiq<điểm>-vi-<nghĩa
   không dấu>.jpg`; Sếp tự chọn khi đăng. Sếp có ghi pick (status.py thumb-choice, không bắt buộc) trước khi giao thì chỉ giao bản
@@ -350,9 +351,9 @@ def deliver(a):
         print(f"CẢNH BÁO: {len(live)} lượt chấm đang chạy ({', '.join(x.get('who', '?') for x in live)}): giữ qa/runs, dọn sau")
     for d in ('qa/chapters', 'qa/review', 'build/chunks') + (() if live else ('qa/runs',)):
         shutil.rmtree(ep / d, ignore_errors=True)
-    rz.log(ep, f'giao kho {dest}; xóa media trên máy sau {purge}'
+    rz.log(ep, f'giao kho {dest}; purge_at {purge}, dondep của Trump dọn media trên máy'
            + ('' if thumbs else f"; thumbnail CHƯA giao ({why_hold if hold else 'chưa thumb-offer'}), giữ ở máy"))
-    print(f'đã giao {len(plan)} file → {url or dest}; video: {video} {video_url}; hẹn xóa media {purge}')
+    print(f'đã giao {len(plan)} file → {url or dest}; video: {video} {video_url}; purge_at {purge} (dondep của Trump dọn media)')
 
 
 def deliver_thumb(a):
@@ -417,7 +418,7 @@ def deliver_dich(a):
 
 
 def early_ok(ep, st, free_gb: float, low_gb: float) -> str:
-    """B7 (Sếp duyệt 2026-12-08): xóa media sớm hơn mốc 12 giờ khi video đã lên Drive, đối chiếu md5 xong và ổ trống dưới
+    """HẾT HIỆU LỰC từ 31/12/2026 (chỉ purge() gọi, mà purge() đã tắt). B7 cũ (Sếp duyệt 2026-12-08): xóa media sớm hơn mốc 12 giờ khi video đã lên Drive, đối chiếu md5 xong và ổ trống dưới
     low_gb (30). Trả lời ghi log nếu được, '' nếu không."""
     if free_gb >= low_gb or not st.get('drive_link') or not st.get('drive_video'):
         return ''
@@ -527,7 +528,7 @@ def published(a):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('args', nargs='*')
-    ap.add_argument('--purge-due', action='store_true')
+    ap.add_argument('--purge-due', action='store_true', help='đã tắt, không xóa gì: dondep của Trump dọn tập đã giao')
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--channel', default='')
     ap.add_argument('--date', default='')

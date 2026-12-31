@@ -30,7 +30,7 @@ Chỉ xóa thứ đã bị loại VÀ đã có bản thay, không còn được 
 Không bao giờ đụng: cache cảnh đang dùng, qa/chapters (bản đang chấm), build/audio, media/raw đang dùng hoặc chưa có
 ô `rejected`, thư viện nhạc chung, file của tập khác, thứ ngoài thư mục tập. Tư liệu tải về nhưng chưa khai trong
 footage.yaml chỉ được liệt kê để Opus quyết (khai rồi đánh `rejected` thì lần sau mới xóa).
-Luật xóa 12 giờ sau giao kho (`deliver.py --purge-due`) giữ nguyên.
+Media của tập đã giao kho do dondep của Trump dọn (Sếp duyệt 31/12/2026); `deliver.py --purge-due` đã tắt.
 """
 import argparse
 import datetime as dt

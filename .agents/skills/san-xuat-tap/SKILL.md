@@ -66,7 +66,7 @@ Luật: hiến pháp `docs/channel-dna.md` → luật chuyên đề → sổ tay
 
 ## Trước mỗi phiên
 1. `doctor.py`: máy (RAM, swap, ổ, hàng đợi nặng), bảng làn mọi worktree, chữ luật cũ, vai Gemini. Rồi `status.py list`: xem các tập đang làm, cờ dừng `can_sep`, cổng còn thiếu. Tập có `can_sep: true`: chạy `status.py policy <mã>`; mục nào của bảng soạn sẵn (`core/policy.yaml`) áp được thì làm theo và `status.py resume <mã> --policy <mục> --reason …`; không áp được thì báo MrBeast, không tự chạy tiếp.
-2. `deliver.py --purge-due`: xóa media trên máy của các tập đã giao quá 12 giờ.
+2. Không tự xóa media của tập đã giao: dondep của Trump làm việc này (Sếp duyệt 31/12/2026), `deliver.py --purge-due` đã tắt. Ổ thấp thì báo Trump.
 3. Gối đầu theo làn (luồng v4): 3 làn tập lệch bước + MrBeast; việc nặng xếp hàng qua `heavy.py`; tải tư liệu chạy nền.
 
 ## Các bước và skill

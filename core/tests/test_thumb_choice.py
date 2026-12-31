@@ -130,19 +130,20 @@ ok('deliver khi Sếp chưa chọn: giao cả 2 phương án tên v5.3, sổ kho
 expect_exit(deliver.deliver_thumb, ns(episode=str(ep), dry_run=False), contains='đã giao'); ok('deliver.py thumb: không giao lại')
 rz.set_status(ep, purge_at=(dt.datetime.now() - dt.timedelta(hours=1)).isoformat(timespec='minutes'))
 deliver.purge(ns(dry_run=False))
-assert not (ep / 'goi-dang/thumb/P1-vidiq87-vi-1-450-km.png').exists() and not (ep / 'render/final.mp4').exists()
-ok('purge 12 giờ: thumbnail đã giao nên xóa cả goi-dang/thumb/')
+assert (ep / 'goi-dang/thumb/P1-vidiq87-vi-1-450-km.png').exists() and (ep / 'render/final.mp4').exists() and not rz.status(ep).get('purged')
+ok('purge đã tắt (31/12/2026, dondep của Trump dọn): quá hạn 12 giờ vẫn giữ goi-dang/thumb/ và render/final.mp4')
 deliver.published(ns(episode=str(ep), channel='Raumzeugen', date='2026-12-20', video_id='abcdefghijk', dry_run=True))
 ok('published được ngay, không cần Sếp chọn')
 expect_exit(status.cmd_thumb_choice, ns(episode=str(ep), pick='2', note='ngắn'), contains='--note'); ok('thumb-choice cần --note')
 status.cmd_thumb_choice(ns(episode=str(ep), pick='2', note='Sếp chọn khi đăng E901, 2026-12-20 09:00'))
 assert rz.load_json(ep / 'qa/signoff.json')['thumb_choice'] == ['P2-vidiq82-vi-mot-minh.png']
 assert 'Sếp chọn' in (ep / 'goi-dang/thumb-phieu.md').read_text() and 'Sếp chọn phương án 2' in (ep / 'log.md').read_text()
-assert not [i for i in prune.candidates(ep)[0] if i[0].startswith('thumb')]
+kinds = sorted((k, p.name) for k, p, _ in prune.candidates(ep)[0] if k.startswith('thumb'))
+assert kinds and {k for k, _ in kinds} == {'thumb-khong-chon'} and all(n.startswith('P1') for _, n in kinds), kinds
 _kn = deliver.kho_note(ep, 'E901.mp4', '', None)
 assert '(PA2-vidiq82-vi-mot-minh.png)' in _kn, _kn  # Fable vòng 3: sổ kho in tên PA như trên kho, không in tên nháp ở máy
 ok('sổ kho ghi bản Sếp chọn theo tên PA trên kho')
-ok('thumb-choice sau khi giao + purge (không bắt buộc): vẫn ghi được, prune không còn gì để xóa')
+ok('thumb-choice sau khi giao (không bắt buộc): vẫn ghi được, prune chỉ đề nghị bản Sếp không chọn')
 
 # ---- B: tập E902, Sếp chọn TRƯỚC khi chốt, prune trước khi chốt
 ep = mk('E902'); gates_pass(ep); offer(ep)

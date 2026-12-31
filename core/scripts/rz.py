@@ -1536,12 +1536,13 @@ def heavy_ready(st: dict | None = None) -> str:
 
 def disk_block(free_gb: float, k: dict, what: str) -> None:
     """A9 sau B7 (Sếp duyệt 2026-12-08: được xóa media sớm hơn 12 giờ khi Drive đã đối chiếu md5 và ổ dưới 30 GB;
-    hạ ngưỡng chặn cứng từ 20 GB xuống 10 GB, áp ngay cả E006 và E007): đã có đường dọn, nên sau khi tự dọn mà ổ vẫn
-    dưới v4.heavy.disk_free_min_gb (10) thì chặn cứng việc nặng, không chờ rồi chạy cố."""
+    hạ ngưỡng chặn cứng từ 20 GB xuống 10 GB, áp ngay cả E006 và E007): ổ dưới
+    v4.heavy.disk_free_min_gb (10) thì chặn cứng việc nặng, không chờ rồi chạy cố. Từ 31/12/2026 (Sếp duyệt) phần xóa sớm và tự
+    dọn hết hiệu lực: dondep của Trump dọn tập đã giao, ở đây chỉ chặn."""
     lim = k.get('disk_free_min_gb', 10)
     if free_gb < lim:
-        raise SystemExit(f'hàng đợi nặng: ổ trống {free_gb} GB < {lim} GB sau khi tự dọn media, không chạy {what}. Dọn ổ '
-                         '(deliver.py --purge-due ở mọi worktree, prune.py) rồi chạy lại; vẫn đầy thì báo MrBeast')
+        raise SystemExit(f'hàng đợi nặng: ổ trống {free_gb} GB < {lim} GB, không chạy {what}. Báo Trump '
+                         'dọn ổ (dondep dọn tập đã giao), rồi chạy lại; vẫn đầy thì báo MrBeast')
 
 
 @contextlib.contextmanager
@@ -1562,7 +1563,7 @@ def heavy_slot(what: str, ep_code: str = ''):
             print(f'hàng đợi nặng (Priority Yield): nhường kênh chính ({pwhy})', flush=True)
             said_yield = True
         time.sleep(k.get('poll_s', 15))
-    if machine_state()['disk_free_gb'] < k.get('disk_low_gb', 30):  # A9: ổ thấp thì dọn media đến hạn trước khi chạy việc nặng
+    if machine_state()['disk_free_gb'] < k.get('disk_low_gb', 30):  # auto_purge đã tắt từ 31/12/2026 (dondep của Trump dọn), không xóa gì
         try:
             import doctor  # noqa: PLC0415
             doctor.auto_purge()
